@@ -1588,7 +1588,7 @@ export default {
           "kind": "MCQ",
           "points": 0.081,
           "prompt": "<div class=\"ml-vi\"><p>📄 <b>Chỉ có ở đề FE7</b></p></div><div class=\"ml-en\"><p>📄 <b>Only in paper FE7</b></p></div><div class=\"ml-en\"><p>Which team typically oversees penetration test operations and adherence to the rules of engagement (RoE)?</p></div><div class=\"ml-vi\"><p>Đội nào thường giám sát các hoạt động kiểm tra xâm nhập và việc tuân thủ bộ quy tắc giao ước (RoE)?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q27.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q28.png",
           "options": [
             {
               "text": "Purple team|||Đội tím (Purple team)"
@@ -1612,7 +1612,7 @@ export default {
           "kind": "MCQ",
           "points": 0.081,
           "prompt": "<div class=\"ml-vi\"><p>📄 <b>Chỉ có ở đề FE7</b></p></div><div class=\"ml-en\"><p>📄 <b>Only in paper FE7</b></p></div><div class=\"ml-en\"><p>What is the Turing test used for?</p></div><div class=\"ml-vi\"><p>Phép thử Turing (Turing test) được dùng để làm gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q41.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q42.png",
           "options": [
             {
               "text": "To test whether an AI system is availability.|||Để kiểm tra một hệ thống AI có sẵn sàng hay không."
@@ -1639,16 +1639,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE8-v3/q20.png",
           "options": [
             {
-              "text": "Computer security immediate readiness tools|||Computer security immediate readiness tools"
+              "text": "Computer security immediate readiness tools|||Công cụ sẵn sàng tức thời cho an ninh máy tính"
             },
             {
               "text": "Cybersecurity incident response team|||Cybersecurity incident response team (Đội ứng phó sự cố an ninh mạng)"
             },
             {
-              "text": "Conformance strategy, immutability, reliability, trustworthiness|||Conformance strategy, immutability, reliability, trustworthiness"
+              "text": "Conformance strategy, immutability, reliability, trustworthiness|||Chiến lược tuân thủ, tính bất biến, độ tin cậy, sự đáng tin"
             },
             {
-              "text": "Computer science, Internet, real-time interaction, technology|||Computer science, Internet, real-time interaction, technology"
+              "text": "Computer science, Internet, real-time interaction, technology|||Khoa học máy tính, Internet, tương tác thời gian thực, công nghệ"
             }
           ],
           "correctIndexes": [
@@ -2790,7 +2790,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE12/q42.png",
           "options": [
             {
-              "text": "Focus on cultural values only|||Focus on cultural values only"
+              "text": "Focus on cultural values only|||Chỉ tập trung vào giá trị văn hoá"
             },
             {
               "text": "Maximizing overall happiness|||Maximizing overall happiness"
@@ -2862,16 +2862,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE12/q49.png",
           "options": [
             {
-              "text": "To promote marketing goals|||To promote marketing goals"
+              "text": "To promote marketing goals|||Để thúc đẩy mục tiêu tiếp thị"
             },
             {
-              "text": "To embed ethical principles from the start|||To embed ethical principles from the start"
+              "text": "To embed ethical principles from the start|||Để đưa nguyên tắc đạo đức vào ngay từ đầu"
             },
             {
-              "text": "To allow faster deployment|||To allow faster deployment"
+              "text": "To allow faster deployment|||Để triển khai được nhanh hơn"
             },
             {
-              "text": "To bypass legal requirements|||To bypass legal requirements"
+              "text": "To bypass legal requirements|||Để né các yêu cầu pháp lý"
             }
           ],
           "correctIndexes": [

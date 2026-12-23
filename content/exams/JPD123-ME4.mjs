@@ -568,7 +568,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>たべます (to eat) is written with 食. Answer: C (食べません). Note: option A&#39;s kanji is a low-resolution/hard-to-read glyph in the source screenshot resembling 漆 (an unrelated distractor kanji); this does not affect the correct answer.</p></div><div class=\"ml-vi\"><p>たべます (ăn) viết bằng chữ 食. Đáp án: C (食べません). Ghi chú: chữ kanji ở đáp án A trong ảnh gốc có độ phân giải thấp/khó đọc, trông giống chữ 漆 (một chữ nhiễu không liên quan); điều này không ảnh hưởng đến đáp án đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>たべます (to eat) is written with 食. Answer: C (食べません). </p></div><div class=\"ml-vi\"><p>たべます (ăn) viết bằng chữ 食. Đáp án: C (食べません). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -784,7 +784,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The reply starts with はい (yes), so the question must be a yes/no question, not an open &quot;where&quot; question (どこ would elicit a location, not はい). The blank must be a noun connected by の, ruling out どう (adverb, doesn&#39;t fit の + noun pattern). Since B repeats まんなか (&quot;Yes, it&#39;s the middle of Thailand&quot;), the question is アユタヤは タイの(まんなか)ですか (&quot;Is Ayutthaya the middle of Thailand?&quot;). Answer: D. (Note: a pre-existing checkmark in the source image on C/どう was NOT used, as it does not fit grammatically or match B&#39;s reply.)</p></div><div class=\"ml-vi\"><p>Câu trả lời bắt đầu bằng はい (vâng), nên câu hỏi phải là câu hỏi có/không, không phải câu hỏi mở &quot;ở đâu&quot; (どこ sẽ dẫn đến câu trả lời về vị trí, không phải はい). Chỗ trống phải là danh từ nối bằng の, loại trừ どう (trạng từ, không hợp mẫu の + danh từ). Vì B lặp lại まんなか (&quot;Vâng, đó là trung tâm Thái Lan&quot;), câu hỏi là アユタヤは タイの(まんなか)ですか (&quot;Ayutthaya có phải là trung tâm Thái Lan không?&quot;). Đáp án: D. (Lưu ý: dấu tick có sẵn trong ảnh gốc ở đáp án C/どう KHÔNG được dùng làm căn cứ, vì nó không hợp ngữ pháp và không khớp với câu trả lời của B.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The reply starts with はい (yes), so the question must be a yes/no question, not an open &quot;where&quot; question (どこ would elicit a location, not はい). The blank must be a noun connected by の, ruling out どう (adverb, doesn&#39;t fit の + noun pattern). Since B repeats まんなか (&quot;Yes, it&#39;s the middle of Thailand&quot;), the question is アユタヤは タイの(まんなか)ですか (&quot;Is Ayutthaya the middle of Thailand?&quot;). Answer: D. </p></div><div class=\"ml-vi\"><p>Câu trả lời bắt đầu bằng はい (vâng), nên câu hỏi phải là câu hỏi có/không, không phải câu hỏi mở &quot;ở đâu&quot; (どこ sẽ dẫn đến câu trả lời về vị trí, không phải はい). Chỗ trống phải là danh từ nối bằng の, loại trừ どう (trạng từ, không hợp mẫu の + danh từ). Vì B lặp lại まんなか (&quot;Vâng, đó là trung tâm Thái Lan&quot;), câu hỏi là アユタヤは タイの(まんなか)ですか (&quot;Ayutthaya có phải là trung tâm Thái Lan không?&quot;). Đáp án: D. </p></div>"
         },
         {
           "kind": "MCQ",

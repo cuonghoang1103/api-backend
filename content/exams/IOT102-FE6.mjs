@@ -118,7 +118,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What type of communication does the RX and TX pins on the Arduino Uno facilitate?</p></div><div class=\"ml-vi\"><p>Chân RX và TX trên Arduino Uno hỗ trợ loại giao tiếp nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE6/q5.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "Power transfer|||Truyền nguồn"
@@ -142,7 +142,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is the maximum input voltage limit for an Arduino Uno?</p></div><div class=\"ml-vi\"><p>Giới hạn điện áp ngõ vào tối đa cho Arduino Uno là bao nhiêu?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE6/q6.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "6-20 V|||6-20 V"
@@ -454,16 +454,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE6/q19.png",
           "options": [
             {
-              "text": "Volume, Velocity, Value, Variability.|||Volume, Velocity, Value, Variability."
+              "text": "Volume, Velocity, Value, Variability.|||Khối lượng (Volume), Tốc độ (Velocity), Giá trị (Value), Tính biến thiên (Variability)."
             },
             {
-              "text": "Velocity, Versatility, Verification, Viscosity.|||Velocity, Versatility, Verification, Viscosity."
+              "text": "Velocity, Versatility, Verification, Viscosity.|||Tốc độ (Velocity), Đa năng (Versatility), Kiểm chứng (Verification), Độ nhớt (Viscosity)."
             },
             {
-              "text": "Volume, Velocity, Variety, Veracity.|||Volume, Velocity, Variety, Veracity."
+              "text": "Volume, Velocity, Variety, Veracity.|||Khối lượng (Volume), Tốc độ (Velocity), Đa dạng (Variety), Độ xác thực (Veracity)."
             },
             {
-              "text": "Volatility, Vibration, Visualization, Viability.|||Volatility, Vibration, Visualization, Viability."
+              "text": "Volatility, Vibration, Visualization, Viability.|||Biến động (Volatility), Rung động (Vibration), Trực quan hoá (Visualization), Khả năng tồn tại (Viability)."
             }
           ],
           "correctIndexes": [

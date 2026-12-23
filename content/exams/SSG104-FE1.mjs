@@ -592,9 +592,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In the &#39;power within / power to / power with / power over&#39; framework, Power-with describes a collaborative group dynamic where members&#39; individual voices and capacities are recognized and respected, and work is shared according to strengths — matching this scenario&#39;s description of free expression plus tasks matched to personal capacity within a group.</p></div><div class=\"ml-vi\"><p>Trong khung lý thuyết &#39;quyền lực-từ-bên-trong / quyền lực-để-làm / quyền lực-cùng-nhau / quyền lực-áp-đặt&#39;, Quyền lực-cùng-nhau (Power-with) mô tả động lực nhóm hợp tác, nơi tiếng nói và năng lực cá nhân của từng thành viên được công nhận, tôn trọng và công việc được chia theo thế mạnh — khớp với mô tả trong câu hỏi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides link power-from-within to &quot;words that convey our needs and thoughts&quot;: you can be yourself and use your own strengths. Power-with is about influence among equals. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide gắn power-from-within với &quot;words that convey our needs and thoughts&quot;: được là chính mình và dùng đúng thế mạnh. Power-with nói về ảnh hưởng giữa những người ngang hàng. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

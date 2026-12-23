@@ -769,16 +769,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE14/q33.png",
           "options": [
             {
-              "text": "Application, Decision Support Tools, Big Data Stores, Network and Telecommunication Equipment, Connected devices|||Application, Decision Support Tools, Big Data Stores, Network and Telecommunication Equipment, Connected devices"
+              "text": "Application, Decision Support Tools, Big Data Stores, Network and Telecommunication Equipment, Connected devices|||Ứng dụng, Công cụ hỗ trợ ra quyết định, Kho dữ liệu lớn, Thiết bị mạng và viễn thông, Thiết bị kết nối"
             },
             {
               "text": "None of them|||Không đáp án nào"
             },
             {
-              "text": "Big Data, Monitors, Tele-communication, Remote control|||Big Data, Monitors, Tele-communication, Remote control"
+              "text": "Big Data, Monitors, Tele-communication, Remote control|||Dữ liệu lớn, Màn hình theo dõi, Viễn thông, Điều khiển từ xa"
             },
             {
-              "text": "Application, Protocols, Electricity, Hardware, Connected devices|||Application, Protocols, Electricity, Hardware, Connected devices"
+              "text": "Application, Protocols, Electricity, Hardware, Connected devices|||Ứng dụng, Giao thức, Điện, Phần cứng, Thiết bị kết nối"
             }
           ],
           "correctIndexes": [

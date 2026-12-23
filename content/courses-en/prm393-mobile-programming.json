@@ -1,0 +1,7 @@
+{
+"476a1b62a5307a51": "<strong>PRM393 — Mobile Programming</strong> (Term 8) builds <strong>cross-platform mobile apps with Flutter &amp; Dart</strong> (one codebase running on Android + iOS). It goes from <strong>Dart &amp; the widget tree</strong> (Stateless/Stateful) → <strong>state management &amp; navigation</strong> (setState, Provider, Navigator) → <strong>asynchronous programming &amp; REST APIs</strong> (Future/async-await, http, jsonDecode, FutureBuilder) → <strong>local storage &amp; notifications</strong> (SharedPreferences, SQLite, local &amp; push/FCM). It follows the FLM syllabus (syl 13822), is bilingual, and includes runnable Dart code and a quiz for each chapter.",
+"5be1402854123ed2": "Dart basics, Stateless/Stateful, layout.",
+"60ddf393b571c84a": "Why Flutter, Dart, the widget tree.",
+"666985640bdea616": "Dart (types, null safety, classes); widgets and layout (Column/Row/Container, Stateless vs Stateful); setState and Provider; Navigator push/pop and passing data; Future/async/await; making HTTP calls + parsing JSON into models; FutureBuilder; SharedPreferences vs SQLite; local and push notifications (FCM).",
+"a5f99e4c3d0a995c": "You have taken PRO192 (OOP). Familiarity with Java/C# helps you learn Dart faster. You need the Flutter SDK installed and an emulator/device."
+}

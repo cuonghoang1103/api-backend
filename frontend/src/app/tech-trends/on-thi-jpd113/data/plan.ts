@@ -118,9 +118,9 @@ export const lesson123 = (slug: string) => `${COURSE_123}?lessonSlug=${slug}`;
  * chip SPEAKING. Dùng sai tên chip thì trang lọc ra danh sách rỗng.
  * Giá trị hợp lệ: ALL · PT · FE · PE · READING · SPEAKING.
  */
-export const EXAM_FE = '/exam?course=JPD113&kind=FE';
-export const EXAM_READING = '/exam?course=JPD113&kind=READING';
-export const EXAM_SPEAKING = '/exam?course=JPD113&kind=SPEAKING';
+export const EXAM_FE = '/exam/JPD113?the=fe';
+export const EXAM_READING = '/exam/JPD113?the=fe';
+export const EXAM_SPEAKING = '/exam/JPD113?the=pe';
 
 /** My Language — luyện SRS ngoài giờ */
 export const ML_VOCAB = '/language/ja/vocab';

@@ -199,7 +199,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Abstract labor exists only under commodity production, not in every economy in general, so it is a category belonging to every commodity economy. Confirmed by sibling bank FE1 (same options, same answer).</p></div><div class=\"ml-vi\"><p>Lao động trừu tượng chỉ tồn tại trong nền sản xuất hàng hoá, không tồn tại trong mọi nền kinh tế nói chung, nên là phạm trù của mọi nền kinh tế hàng hoá. Đã đối chiếu khớp với ngân hàng đề FE1.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Abstract labor exists only under commodity production, not in every economy in general, so it is a category belonging to every commodity economy. Confirmed by sibling bank FE1 (same options, same answer).</p></div><div class=\"ml-vi\"><p>Lao động trừu tượng chỉ tồn tại trong nền sản xuất hàng hoá, không tồn tại trong mọi nền kinh tế nói chung, nên là phạm trù của mọi nền kinh tế hàng hoá. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -363,7 +363,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Both rest on the general concept of socially necessary labor; they differ in that industry uses average conditions as the standard while agriculture uses the worst conditions. Confirmed by sibling bank FE6.</p></div><div class=\"ml-vi\"><p>Cả hai đều dựa trên hao phí lao động xã hội cần thiết nói chung; điểm khác là công nghiệp lấy điều kiện trung bình còn nông nghiệp lấy điều kiện xấu nhất làm chuẩn. Đã đối chiếu khớp với ngân hàng đề FE6.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Both rest on the general concept of socially necessary labor; they differ in that industry uses average conditions as the standard while agriculture uses the worst conditions. Confirmed by sibling bank FE6.</p></div><div class=\"ml-vi\"><p>Cả hai đều dựa trên hao phí lao động xã hội cần thiết nói chung; điểm khác là công nghiệp lấy điều kiện trung bình còn nông nghiệp lấy điều kiện xấu nhất làm chuẩn. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -387,7 +387,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>This definition of the socialist-oriented market economy was officially introduced at the 9th Congress (2001). Confirmed by sibling bank FE4.</p></div><div class=\"ml-vi\"><p>Khái niệm &#39;kinh tế thị trường định hướng xã hội chủ nghĩa&#39; với định nghĩa này được nêu chính thức tại Đại hội IX (2001). Đã đối chiếu khớp với ngân hàng đề FE4.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This definition of the socialist-oriented market economy was officially introduced at the 9th Congress (2001). Confirmed by sibling bank FE4.</p></div><div class=\"ml-vi\"><p>Khái niệm &#39;kinh tế thị trường định hướng xã hội chủ nghĩa&#39; với định nghĩa này được nêu chính thức tại Đại hội IX (2001). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -411,7 +411,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>An industrial revolution is defined as a qualitative leap in the level of development of the means of labor. Confirmed by sibling bank FE4.</p></div><div class=\"ml-vi\"><p>Cách mạng công nghiệp được định nghĩa là bước phát triển nhảy vọt về chất trình độ của tư liệu lao động. Đã đối chiếu khớp với ngân hàng đề FE4.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An industrial revolution is defined as a qualitative leap in the level of development of the means of labor. Confirmed by sibling bank FE4.</p></div><div class=\"ml-vi\"><p>Cách mạng công nghiệp được định nghĩa là bước phát triển nhảy vọt về chất trình độ của tư liệu lao động. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -459,7 +459,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The textbook states Vietnam&#39;s socialist-oriented market economy carries both universal traits (common to any market economy) and particular traits tied to Vietnam&#39;s conditions. Confirmed by sibling bank FE5.</p></div><div class=\"ml-vi\"><p>Giáo trình khẳng định nền KTTT định hướng XHCN ở VN vừa mang tính phổ biến vừa mang tính đặc thù. Đã đối chiếu khớp với ngân hàng đề FE5.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook states Vietnam&#39;s socialist-oriented market economy carries both universal traits (common to any market economy) and particular traits tied to Vietnam&#39;s conditions. Confirmed by sibling bank FE5.</p></div><div class=\"ml-vi\"><p>Giáo trình khẳng định nền KTTT định hướng XHCN ở VN vừa mang tính phổ biến vừa mang tính đặc thù. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -480,7 +480,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Labor power becomes a commodity under two conditions: the worker is personally free, and the worker lacks means of production and so must sell their labor power. Confirmed by siblings FE2/FE5/FE6.</p></div><div class=\"ml-vi\"><p>Sức lao động trở thành hàng hoá khi có hai điều kiện: người lao động tự do về thân thể và không có tư liệu sản xuất nên phải bán sức lao động. Đã đối chiếu khớp với các ngân hàng đề FE2/FE5/FE6.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Labor power becomes a commodity under two conditions: the worker is personally free, and the worker lacks means of production and so must sell their labor power. Confirmed by siblings FE2/FE5/FE6.</p></div><div class=\"ml-vi\"><p>Sức lao động trở thành hàng hoá khi có hai điều kiện: người lao động tự do về thân thể và không có tư liệu sản xuất nên phải bán sức lao động. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -573,7 +573,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Vietnam officially joined the WTO in January 2007 (it had joined APEC in 1998, AFTA/ASEAN in 1995, and was a founding member of ASEM in 1996). Confirmed by sibling bank FE1.</p></div><div class=\"ml-vi\"><p>Việt Nam chính thức gia nhập WTO vào tháng 1/2007 (APEC từ 1998, AFTA/ASEAN từ 1995, ASEM là thành viên sáng lập từ 1996). Đã đối chiếu khớp với ngân hàng đề FE1.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Vietnam officially joined the WTO in January 2007 (it had joined APEC in 1998, AFTA/ASEAN in 1995, and was a founding member of ASEM in 1996). Confirmed by sibling bank FE1.</p></div><div class=\"ml-vi\"><p>Việt Nam chính thức gia nhập WTO vào tháng 1/2007 (APEC từ 1998, AFTA/ASEAN từ 1995, ASEM là thành viên sáng lập từ 1996). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -735,13 +735,13 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The &quot;great wheel of circulation&quot; metaphor for money is Adam Smith&#39;s, from The Wealth of Nations, used to argue (against mercantilism) that money itself is not wealth but merely the mechanism that circulates real goods — a correct and historically important insight. Note: no sibling bank file contained this question, and the exact grading intent (whether the course treats this classical insight as fully &quot;correct&quot; or as an incomplete view meriting Marxist critique) could not be independently confirmed, so confidence is low.</p></div><div class=\"ml-vi\"><p>Ẩn dụ &quot;bánh xe vĩ đại của lưu thông&quot; về tiền tệ là của Adam Smith, trong Của cải của các dân tộc, dùng để lập luận (phản bác chủ nghĩa trọng thương) rằng bản thân tiền không phải là của cải mà chỉ là công cụ giúp lưu thông hàng hoá thực — một nhận định đúng và có ý nghĩa lịch sử. Lưu ý: không tìm thấy câu hỏi này ở các đề khác để đối chiếu, và không chắc chắn hoàn toàn về ý đồ chấm điểm của môn học (xem đây là đúng hoàn toàn hay là quan điểm cổ điển chưa đầy đủ cần phê phán), nên độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The &quot;great wheel of circulation&quot; metaphor for money is Adam Smith&#39;s, from The Wealth of Nations, used to argue (against mercantilism) that money itself is not wealth but merely the mechanism that circulates real goods — a correct and historically important insight. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Ẩn dụ &quot;bánh xe vĩ đại của lưu thông&quot; về tiền tệ là của Adam Smith, trong Của cải của các dân tộc, dùng để lập luận (phản bác chủ nghĩa trọng thương) rằng bản thân tiền không phải là của cải mà chỉ là công cụ giúp lưu thông hàng hoá thực — một nhận định đúng và có ý nghĩa lịch sử. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>Which type of money is understood to be a means of payment whose value or purchasing power as money far exceeds the cost of producing it, or its value if used for another purpose (not as money)?</p></div><div class=\"ml-vi\"><p>Loại tiền nào được hiểu là phương tiện thanh toán mà giá trị hay sức mua của nó với tư cách là tiền vượt xa chi phí sản xuất ra nó hay giá trị của nó khi dùng vào việc khác, chứ không dùng làm tiền?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE11/q33.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE11/q32.png",
           "options": [
             {
               "text": "Conventional (fiat) money|||Tiền quy ước"
@@ -759,13 +759,13 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>This describes money whose nominal value/purchasing power as a means of payment (fixed by law/convention) far exceeds its material/production cost — the standard definition of &quot;tiền quy ước&quot; (fiat/conventional money), as opposed to gold money whose intrinsic value matches its purchasing power. Note: sibling bank files are split on this exact question, one giving the same answer and another giving &quot;tiền tượng trưng&quot; instead — the two Vietnamese terms overlap significantly in meaning, so confidence is low.</p></div><div class=\"ml-vi\"><p>Đây là mô tả loại tiền có giá trị danh nghĩa/sức mua với tư cách phương tiện thanh toán (do luật pháp/quy ước ấn định) vượt xa giá trị vật chất/chi phí sản xuất ra nó — định nghĩa chuẩn của &quot;tiền quy ước&quot;, khác với tiền vàng có giá trị nội tại tương xứng với sức mua. Lưu ý: các đề khác cũng gặp câu hỏi giống hệt và không thống nhất, một đề chọn cùng đáp án còn một đề khác chọn &quot;tiền tượng trưng&quot; — hai khái niệm này khá gần nghĩa nhau trong tiếng Việt, nên độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This describes money whose nominal value/purchasing power as a means of payment (fixed by law/convention) far exceeds its material/production cost — the standard definition of &quot;tiền quy ước&quot; (fiat/conventional money), as opposed to gold money whose intrinsic value matches its purchasing power. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đây là mô tả loại tiền có giá trị danh nghĩa/sức mua với tư cách phương tiện thanh toán (do luật pháp/quy ước ấn định) vượt xa giá trị vật chất/chi phí sản xuất ra nó — định nghĩa chuẩn của &quot;tiền quy ước&quot;, khác với tiền vàng có giá trị nội tại tương xứng với sức mua. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>During which period did the second industrial revolution take place?</p></div><div class=\"ml-vi\"><p>Cách mạng công nghiệp lần thứ hai diễn ra trong giai đoạn nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE11/q32.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE11/q33.png",
           "options": [
             {
               "text": "From the second half of the 19th century to the early 20th century|||Từ nửa cuối thế kỷ XIX đến đầu thế kỷ XX"
@@ -972,7 +972,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>John Kay invented the flying shuttle in 1733, an important improvement to the handloom that helped drive the first industrial revolution in the textile industry. (Note: option D&#39;s death year for James Watt is given as 1891 in the source, though historically it was 1819 — likely a typo in the original exam, kept as-is.)</p></div><div class=\"ml-vi\"><p>John Kay phát minh ra con thoi bay (flying shuttle) năm 1733, một cải tiến quan trọng của khung dệt tay, góp phần thúc đẩy cách mạng công nghiệp lần thứ nhất trong ngành dệt. (Ghi chú: năm mất của James Watt ghi 1891 theo đúng ảnh nguồn, dù thực tế lịch sử là 1819 — giữ nguyên như đề gốc.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>John Kay invented the flying shuttle in 1733, an important improvement to the handloom that helped drive the first industrial revolution in the textile industry. (Note: option D&#39;s death year for James Watt is given as 1891 in the source, though historically it was 1819 — likely a typo in the original exam, kept as-is.)</p></div><div class=\"ml-vi\"><p>John Kay phát minh ra con thoi bay (flying shuttle) năm 1733, một cải tiến quan trọng của khung dệt tay, góp phần thúc đẩy cách mạng công nghiệp lần thứ nhất trong ngành dệt. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1185,7 +1185,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The textbook generally dates the Third Industrial Revolution (computers/automation) from around the early 1960s to the end of the 20th century. Flagged low confidence: three near-duplicate questions already in this bank (across other FE exams) give three different answers (1950s, 1960s, 1970s) for the same question, showing genuine unresolved disagreement in the source material.</p></div><div class=\"ml-vi\"><p>Giáo trình thường xác định cách mạng công nghiệp lần thứ ba (máy tính, tự động hoá) diễn ra từ khoảng đầu thập niên 60 đến cuối thế kỷ XX. Đánh dấu tin cậy thấp: ba câu gần trùng trong ngân hàng đề (ở các đề FE khác) đưa ra ba đáp án khác nhau (50s, 60s, 70s) cho cùng một câu hỏi, cho thấy sự thiếu thống nhất thật sự trong nguồn tài liệu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The textbook generally dates the Third Industrial Revolution (computers/automation) from around the early 1960s to the end of the 20th century. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Giáo trình thường xác định cách mạng công nghiệp lần thứ ba (máy tính, tự động hoá) diễn ra từ khoảng đầu thập niên 60 đến cuối thế kỷ XX. Đánh dấu tin cậy thấp: ba câu gần trùng trong ngân hàng đề (ở các đề FE khác) đưa ra ba đáp án khác nhau (50s, 60s, 70s) cho cùng một câu hỏi, cho thấy sự thiếu thống nhất thật sự trong nguồn tài liệu.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

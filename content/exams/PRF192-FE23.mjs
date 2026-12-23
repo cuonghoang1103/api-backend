@@ -484,7 +484,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Declaring a variable of a given type is the basic way memory gets allocated for data in C (option text partly obscured by a scan watermark in the source image).</p></div><div class=\"ml-vi\"><p>Khai báo một biến thuộc kiểu dữ liệu cụ thể là cách cơ bản để cấp phát bộ nhớ cho dữ liệu trong C (văn bản đáp án A bị watermark che một phần trong ảnh gốc).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Declaring a variable of a given type is the basic way memory gets allocated for data in C.</p></div><div class=\"ml-vi\"><p>Khai báo một biến thuộc kiểu dữ liệu cụ thể là cách cơ bản để cấp phát bộ nhớ cho dữ liệu trong C.</p></div>"
         },
         {
           "kind": "MCQ",

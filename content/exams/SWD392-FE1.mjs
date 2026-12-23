@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q2.png",
           "options": [
             {
-              "text": "The actor who goes on stage first|||The actor who goes on stage first"
+              "text": "The actor who goes on stage first|||Actor xuất hiện đầu tiên"
             },
             {
-              "text": "The actor that starts the use case|||The actor that starts the use case"
+              "text": "The actor that starts the use case|||Actor khởi động use case"
             },
             {
-              "text": "An actor that participates in the use case|||An actor that participates in the use case"
+              "text": "An actor that participates in the use case|||Một actor tham gia vào use case"
             },
             {
-              "text": "An object inside the system|||An object inside the system"
+              "text": "An object inside the system|||Một object bên trong hệ thống"
             }
           ],
           "correctIndexes": [
@@ -73,16 +73,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q3.png",
           "options": [
             {
-              "text": "An object inside the system|||An object inside the system"
+              "text": "An object inside the system|||Một object bên trong hệ thống"
             },
             {
-              "text": "A person who performs on stage|||A person who performs on stage"
+              "text": "A person who performs on stage|||Một người biểu diễn trên sân khấu"
             },
             {
-              "text": "An external entity that interacts with the system|||An external entity that interacts with the system"
+              "text": "An external entity that interacts with the system|||Một thực thể bên ngoài tương tác với hệ thống"
             },
             {
-              "text": "The customer to whom the system will be delivered|||The customer to whom the system will be delivered"
+              "text": "The customer to whom the system will be delivered|||Khách hàng mà hệ thống sẽ được bàn giao cho"
             }
           ],
           "correctIndexes": [
@@ -97,22 +97,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q4.png",
           "options": [
             {
-              "text": "A view in terms of a module hierarchy|||A view in terms of a module hierarchy"
+              "text": "A view in terms of a module hierarchy|||Một góc nhìn theo cây phân cấp module"
             },
             {
-              "text": "A view in terms of components and connectors|||A view in terms of components and connectors"
+              "text": "A view in terms of components and connectors|||Một góc nhìn theo component và connector"
             },
             {
-              "text": "A view of the physical configuration in terms of nodes and interconnections|||A view of the physical configuration in terms of nodes and interconnections"
+              "text": "A view of the physical configuration in terms of nodes and interconnections|||Khung nhìn về cấu hình vật lý theo node và liên kết giữa chúng."
             },
             {
-              "text": "A view in terms of objects and messages|||A view in terms of objects and messages"
+              "text": "A view in terms of objects and messages|||Khung nhìn theo object và message."
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In the standard classification of architectural views (module views / component-and-connector views / allocation views), the component-and-connector (C&amp;C) view shows the runtime structure of the system — components as runtime entities interacting through connectors — which is the dynamic view. Module hierarchy (A) is the static/decomposition view; physical nodes and interconnections (C) is the allocation/deployment view; objects and messages (D) describes an object-interaction (sequence) diagram, not an architectural view category.</p></div><div class=\"ml-vi\"><p>Trong cách phân loại chuẩn các khung nhìn kiến trúc (module views / component-and-connector views / allocation views), khung nhìn component-and-connector (C&amp;C) thể hiện cấu trúc thời gian chạy của hệ thống — các component là thực thể runtime tương tác qua connector — đây chính là dynamic view. Module hierarchy (A) là khung nhìn tĩnh/phân rã; nodes và interconnections vật lý (C) là khung nhìn allocation/deployment; objects và messages (D) mô tả sequence diagram tương tác đối tượng, không phải một loại khung nhìn kiến trúc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The dynamic view shows the system while it runs: objects and the messages they exchange. Module hierarchy is the static view, components and connectors form the structural view, and nodes with links form the deployment view. (Gomaa, Software Modeling and Design, chapter 12 exercises.)</p></div><div class=\"ml-vi\"><p>Góc nhìn động cho thấy hệ thống lúc đang chạy: các đối tượng và thông điệp chúng gửi nhau. Cây mô-đun là góc nhìn tĩnh, component và connector là góc nhìn cấu trúc, các nút và liên kết là góc nhìn triển khai. (Bài tập chương 12, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -130,7 +130,7 @@ export default {
               "text": "A client or server in the system|||A client or server in the system"
             },
             {
-              "text": "A collection of objects with the same characteristics|||A collection of objects with the same characteristics"
+              "text": "A collection of objects with the same characteristics|||Một tập hợp các object có cùng đặc điểm"
             }
           ],
           "correctIndexes": [
@@ -145,22 +145,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q6.png",
           "options": [
             {
-              "text": "A member of the SPL only composed of kernel classes|||A member of the SPL only composed of kernel classes"
+              "text": "A member of the SPL only composed of kernel classes|||Một thành viên của SPL chỉ gồm các kernel class"
             },
             {
-              "text": "A member of the SPL composed of kernel classes and possibly some default classes|||A member of the SPL composed of kernel classes and possibly some default classes"
+              "text": "A member of the SPL composed of kernel classes and possibly some default classes|||Một sản phẩm của SPL gồm kernel class và có thể có một số default class"
             },
             {
-              "text": "A member of the SPL composed of kernel classes and possibly some optional classes|||A member of the SPL composed of kernel classes and possibly some optional classes"
+              "text": "A member of the SPL composed of kernel classes and possibly some optional classes|||Một sản phẩm của SPL gồm kernel class và có thể có một số optional class"
             },
             {
-              "text": "A member of the SPL composed of kernel classes and possibly some entity classes|||A member of the SPL composed of kernel classes and possibly some entity classes"
+              "text": "A member of the SPL composed of kernel classes and possibly some entity classes|||Một sản phẩm của SPL gồm kernel class và có thể có một số entity class"
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest possible member of a software product line, consisting only of the mandatory kernel classes/features common to every product in the line — no optional, variant, or default classes are included.</p></div><div class=\"ml-vi\"><p>Kernel system là sản phẩm nhỏ nhất có thể có trong một software product line, chỉ gồm các kernel class/feature bắt buộc chung cho mọi sản phẩm trong dòng sản phẩm — không bao gồm bất kỳ class optional, variant hay default nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest member of a product line: all kernel classes plus any default classes it cannot run without. Optional classes are what other members add on top. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên nhỏ nhất của dòng sản phẩm: mọi lớp kernel cộng những lớp default mà thiếu thì không chạy được. Lớp optional là phần các thành viên khác thêm vào. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -169,16 +169,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q7.png",
           "options": [
             {
-              "text": "A message sent to several recipients|||A message sent to several recipients"
+              "text": "A message sent to several recipients|||Một thông điệp gửi đến vài người nhận"
             },
             {
-              "text": "A message sent to a specific recipient|||A message sent to a specific recipient"
+              "text": "A message sent to a specific recipient|||Một thông điệp gửi đến một người nhận cụ thể"
             },
             {
-              "text": "A message sent to all recipients|||A message sent to all recipients"
+              "text": "A message sent to all recipients|||Một thông điệp gửi đến tất cả người nhận"
             },
             {
-              "text": "A message sent to recipients who have joined a group|||A message sent to recipients who have joined a group"
+              "text": "A message sent to recipients who have joined a group|||Một message được gửi đến các recipient đã tham gia một nhóm"
             }
           ],
           "correctIndexes": [
@@ -193,16 +193,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q8.png",
           "options": [
             {
-              "text": "An occurrence at a point in time|||An occurrence at a point in time"
+              "text": "An occurrence at a point in time|||Một sự xảy ra tại một thời điểm"
             },
             {
-              "text": "A cause of a state transition|||A cause of a state transition"
+              "text": "A cause of a state transition|||Một nguyên nhân gây ra state transition"
             },
             {
-              "text": "An interval between two successive events|||An interval between two successive events"
+              "text": "An interval between two successive events|||Một khoảng thời gian giữa hai sự kiện liên tiếp"
             },
             {
-              "text": "A computation that executes as a result of a state transition|||A computation that executes as a result of a state transition"
+              "text": "A computation that executes as a result of a state transition|||Một tính toán thực thi như kết quả của một state transition"
             }
           ],
           "correctIndexes": [
@@ -265,16 +265,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q11.png",
           "options": [
             {
-              "text": "The sequence of external objects communicating with each other|||The sequence of external objects communicating with each other"
+              "text": "The sequence of external objects communicating with each other|||Trình tự các external object giao tiếp với nhau"
             },
             {
-              "text": "Classes and their relationships|||Classes and their relationships"
+              "text": "Classes and their relationships|||Các class và quan hệ giữa chúng"
             },
             {
-              "text": "Software objects and the sequence of their interactions|||Software objects and the sequence of their interactions"
+              "text": "Software objects and the sequence of their interactions|||Các software object và trình tự tương tác giữa chúng"
             },
             {
-              "text": "The external objects communicating with the system|||The external objects communicating with the system"
+              "text": "The external objects communicating with the system|||Các external object giao tiếp với hệ thống"
             }
           ],
           "correctIndexes": [
@@ -289,16 +289,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q12.png",
           "options": [
             {
-              "text": "An object that depends on other objects|||An object that depends on other objects"
+              "text": "An object that depends on other objects|||Một đối tượng phụ thuộc vào các đối tượng khác"
             },
             {
-              "text": "An object that communicates with an external object|||An object that communicates with an external object"
+              "text": "An object that communicates with an external object|||Một đối tượng giao tiếp với một đối tượng bên ngoài"
             },
             {
-              "text": "An object that controls other objects|||An object that controls other objects"
+              "text": "An object that controls other objects|||Một đối tượng điều khiển các đối tượng khác"
             },
             {
-              "text": "An object that is controlled by other objects|||An object that is controlled by other objects"
+              "text": "An object that is controlled by other objects|||Một đối tượng bị các đối tượng khác điều khiển"
             }
           ],
           "correctIndexes": [
@@ -313,22 +313,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q13.png",
           "options": [
             {
-              "text": "A graphical or textual description of the software.|||A graphical or textual description of the software."
+              "text": "A graphical or textual description of the software.|||Một mô tả bằng hình vẽ hoặc văn bản của phần mềm."
             },
             {
-              "text": "A fundamental idea that can be applied to designing a system.|||A fundamental idea that can be applied to designing a system."
+              "text": "A fundamental idea that can be applied to designing a system.|||Một ý tưởng nền tảng có thể áp dụng khi thiết kế một hệ thống."
             },
             {
-              "text": "A systematic approach for producing a design.|||A systematic approach for producing a design."
+              "text": "A systematic approach for producing a design.|||Một cách tiếp cận có hệ thống để tạo ra một thiết kế."
             },
             {
-              "text": "An overall plan and direction for developing a design.|||An overall plan and direction for developing a design."
+              "text": "An overall plan and direction for developing a design.|||Một kế hoạch và định hướng tổng thể để phát triển một thiết kế."
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A design strategy is a fundamental, generic approach or paradigm (e.g. object-oriented design vs. structured/function-oriented design) that can be applied when designing a system. A graphical/textual description (A) is a design notation; a systematic approach with well-defined steps (C) describes a design method (which combines a notation and a strategy); an overall plan (D) is too vague and overlaps with &#39;design&#39;.</p></div><div class=\"ml-vi\"><p>Design strategy là một ý tưởng/cách tiếp cận tổng quát, nền tảng (ví dụ thiết kế hướng đối tượng so với thiết kế có cấu trúc/hướng chức năng) có thể áp dụng khi thiết kế hệ thống. Mô tả đồ họa/văn bản (A) là design notation; cách tiếp cận có hệ thống với các bước rõ ràng (C) mô tả design method (kết hợp notation và strategy); kế hoạch tổng thể (D) quá mơ hồ và trùng với khái niệm &#39;thiết kế&#39; nói chung.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A strategy is the overall plan and direction for the design. A concept is a fundamental idea, a notation is a graphical or textual description, and a method is a systematic approach. (Gomaa, Software Modeling and Design, chapter 1 exercises.)</p></div><div class=\"ml-vi\"><p>Strategy là kế hoạch và hướng đi chung của việc thiết kế. Ý tưởng nền tảng là concept, cách mô tả bằng hình hoặc chữ là notation, cách làm có hệ thống là method. (Bài tập chương 1, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -361,16 +361,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q15.png",
           "options": [
             {
-              "text": "The relational table has multiple primary keys.|||The relational table has multiple primary keys."
+              "text": "The relational table has multiple primary keys.|||Bảng quan hệ có nhiều khóa chính (primary key)."
             },
             {
-              "text": "The relational table has multiple foreign keys.|||The relational table has multiple foreign keys."
+              "text": "The relational table has multiple foreign keys.|||Bảng quan hệ có nhiều khóa ngoại (foreign key)."
             },
             {
-              "text": "The relational table has a primary key.|||The relational table has a primary key."
+              "text": "The relational table has a primary key.|||Bảng quan hệ có một khóa chính."
             },
             {
-              "text": "The relational table has a concatenated primary key.|||The relational table has a concatenated primary key."
+              "text": "The relational table has a concatenated primary key.|||Bảng quan hệ có một khóa chính ghép (concatenated primary key)."
             }
           ],
           "correctIndexes": [
@@ -385,16 +385,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q16.png",
           "options": [
             {
-              "text": "The software inside a building|||The software inside a building"
+              "text": "The software inside a building|||Phần mềm bên trong một tòa nhà."
             },
             {
-              "text": "The structure of a client/server system|||The structure of a client/server system"
+              "text": "The structure of a client/server system|||Cấu trúc của một hệ thống client/server."
             },
             {
-              "text": "The overall structure of a software system|||The overall structure of a software system"
+              "text": "The overall structure of a software system|||Cấu trúc tổng thể của một hệ thống phần mềm."
             },
             {
-              "text": "The software classes and their relationships|||The software classes and their relationships"
+              "text": "The software classes and their relationships|||Các lớp phần mềm và mối quan hệ giữa chúng."
             }
           ],
           "correctIndexes": [
@@ -409,7 +409,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q17.png",
           "options": [
             {
-              "text": "If a component goes down, other components can continue to execute.|||If a component goes down, other components can continue to execute."
+              "text": "If a component goes down, other components can continue to execute.|||Nếu một component gặp sự cố, các component khác vẫn có thể tiếp tục thực thi"
             },
             {
               "text": "Components execute concurrently.|||Components execute concurrently."
@@ -418,7 +418,7 @@ export default {
               "text": "Components are distributed.|||Components are distributed."
             },
             {
-              "text": "Components communicate using messages.|||Components communicate using messages."
+              "text": "Components communicate using messages.|||Các component giao tiếp bằng thông điệp."
             }
           ],
           "correctIndexes": [
@@ -433,16 +433,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q18.png",
           "options": [
             {
-              "text": "A task that executes every few seconds|||A task that executes every few seconds"
+              "text": "A task that executes every few seconds|||Một task thực thi mỗi vài giây"
             },
             {
-              "text": "A task that controls other tasks|||A task that controls other tasks"
+              "text": "A task that controls other tasks|||Một task điều khiển các task khác"
             },
             {
-              "text": "A task that receives inputs from an external device when it generates interrupts|||A task that receives inputs from an external device when it generates interrupts"
+              "text": "A task that receives inputs from an external device when it generates interrupts|||Một task nhận đầu vào từ thiết bị ngoại vi khi thiết bị đó tạo ra ngắt (interrupt)"
             },
             {
-              "text": "A task that checks whether there is new input from an external device|||A task that checks whether there is new input from an external device"
+              "text": "A task that checks whether there is new input from an external device|||Một task kiểm tra xem có input mới từ một thiết bị bên ngoài hay không"
             }
           ],
           "correctIndexes": [
@@ -457,16 +457,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q19.png",
           "options": [
             {
-              "text": "It is used as a template for creating objects.|||It is used as a template for creating objects."
+              "text": "It is used as a template for creating objects.|||Nó được dùng làm khuôn mẫu để tạo object."
             },
             {
-              "text": "It is used as a template for creating subclasses.|||It is used as a template for creating subclasses."
+              "text": "It is used as a template for creating subclasses.|||Nó được dùng làm khuôn mẫu để tạo subclass."
             },
             {
-              "text": "It is used as a template for creating classes.|||It is used as a template for creating classes."
+              "text": "It is used as a template for creating classes.|||Nó được dùng làm khuôn mẫu để tạo class."
             },
             {
-              "text": "It is used as a template for creating super classes.|||It is used as a template for creating super classes."
+              "text": "It is used as a template for creating super classes.|||Nó được dùng làm khuôn mẫu để tạo super class."
             }
           ],
           "correctIndexes": [
@@ -481,16 +481,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q20.png",
           "options": [
             {
-              "text": "Detailed design and coding of the classes in a subset of the system|||Detailed design and coding of the classes in a subset of the system"
+              "text": "Detailed design and coding of the classes in a subset of the system|||Detailed design và coding các class trong một tập con của hệ thống"
             },
             {
-              "text": "Detailed design, coding, and unit testing of the classes in a subset of the system|||Detailed design, coding, and unit testing of the classes in a subset of the system"
+              "text": "Detailed design, coding, and unit testing of the classes in a subset of the system|||Detailed design, coding, và unit testing các class trong một tập con của hệ thống"
             },
             {
-              "text": "Coding and unit testing of the classes in a subset of the system|||Coding and unit testing of the classes in a subset of the system"
+              "text": "Coding and unit testing of the classes in a subset of the system|||Coding và unit testing các class trong một tập con của hệ thống"
             },
             {
-              "text": "Unit and integration testing of the classes in a subset of the system|||Unit and integration testing of the classes in a subset of the system"
+              "text": "Unit and integration testing of the classes in a subset of the system|||Unit testing và integration testing các class trong một tập con của hệ thống"
             }
           ],
           "correctIndexes": [
@@ -505,16 +505,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q21.png",
           "options": [
             {
-              "text": "So that service requesters can discover it|||So that service requesters can discover it"
+              "text": "So that service requesters can discover it|||Để service requester có thể khám phá (discover) nó"
             },
             {
-              "text": "So that a service can interrogate the broker|||So that a service can interrogate the broker"
+              "text": "So that a service can interrogate the broker|||Để service có thể truy vấn broker"
             },
             {
-              "text": "So that the registry is up to date|||So that the registry is up to date"
+              "text": "So that the registry is up to date|||Để registry luôn được cập nhật"
             },
             {
-              "text": "So that the service can relocate|||So that the service can relocate"
+              "text": "So that the service can relocate|||Để service có thể di chuyển vị trí"
             }
           ],
           "correctIndexes": [
@@ -529,13 +529,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q22.png",
           "options": [
             {
-              "text": "Developing use case models|||Developing use case models"
+              "text": "Developing use case models|||Xây dựng use case model"
             },
             {
-              "text": "Developing data flow and entity-relationship diagrams|||Developing data flow and entity-relationship diagrams"
+              "text": "Developing data flow and entity-relationship diagrams|||Xây dựng data flow diagram và entity-relationship diagram"
             },
             {
-              "text": "Developing static and dynamic models|||Developing static and dynamic models"
+              "text": "Developing static and dynamic models|||Xây dựng static model và dynamic model"
             },
             {
               "text": "Developing software architectures|||Developing software architectures"
@@ -556,19 +556,19 @@ export default {
               "text": "A manager object|||A manager object"
             },
             {
-              "text": "An object that makes decisions based on a state machine|||An object that makes decisions based on a state machine"
+              "text": "An object that makes decisions based on a state machine|||Một đối tượng ra quyết định dựa trên một state machine"
             },
             {
               "text": "A decision-making object|||A decision-making object"
             },
             {
-              "text": "An object that decides which entity object to interact with|||An object that decides which entity object to interact with"
+              "text": "An object that decides which entity object to interact with|||Một đối tượng quyết định sẽ tương tác với entity object nào"
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A coordinator object is a type of control object used to coordinate the interactions among several other objects (typically multiple entity objects) in response to a single external event, deciding which of those objects need to be involved — without necessarily executing a state machine itself. Option B specifically describes a state-dependent control object, a different kind of control object.</p></div><div class=\"ml-vi\"><p>Coordinator object là một loại control object dùng để điều phối sự tương tác giữa nhiều đối tượng khác (thường là nhiều entity object) để đáp ứng một sự kiện bên ngoài, quyết định đối tượng nào cần tham gia — mà không nhất thiết phải tự thực thi một state machine. Đáp án B mô tả cụ thể state-dependent control object, một loại control object khác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A coordinator object is an overall decision maker that decides the order of work for other objects, without a state machine. An object that decides by a state machine is a state-dependent control object. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>Coordinator object là đối tượng ra quyết định chung, sắp thứ tự việc cho các đối tượng khác mà không cần máy trạng thái. Đối tượng quyết định theo máy trạng thái là state-dependent control object. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -583,10 +583,10 @@ export default {
               "text": "A grouping of classes|||A grouping of classes"
             },
             {
-              "text": "A grouping of use cases|||A grouping of use cases"
+              "text": "A grouping of use cases|||Một nhóm các use case"
             },
             {
-              "text": "A grouping of model elements|||A grouping of model elements"
+              "text": "A grouping of model elements|||Một nhóm gồm các model element (phần tử mô hình)"
             }
           ],
           "correctIndexes": [
@@ -604,7 +604,7 @@ export default {
               "text": "Denial of service|||Denial of service"
             },
             {
-              "text": "Single point of failure|||Single point of failure"
+              "text": "Single point of failure|||Điểm lỗi duy nhất (single point of failure)"
             },
             {
               "text": "System throughput|||System throughput"
@@ -625,16 +625,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q26.png",
           "options": [
             {
-              "text": "The entity classes in the system|||The entity classes in the system"
+              "text": "The entity classes in the system|||Các entity class trong hệ thống"
             },
             {
-              "text": "How the system interfaces to other systems|||How the system interfaces to other systems"
+              "text": "How the system interfaces to other systems|||Cách hệ thống giao tiếp với các hệ thống khác"
             },
             {
-              "text": "The boundary between the system and the external environment|||The boundary between the system and the external environment"
+              "text": "The boundary between the system and the external environment|||Ranh giới giữa hệ thống và môi trường bên ngoài"
             },
             {
-              "text": "The context classes in the system|||The context classes in the system"
+              "text": "The context classes in the system|||Các context class trong hệ thống"
             }
           ],
           "correctIndexes": [
@@ -649,16 +649,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q27.png",
           "options": [
             {
-              "text": "The extent to which software is capable of being modified after deployment|||The extent to which software is capable of being modified after deployment"
+              "text": "The extent to which software is capable of being modified after deployment|||Mức độ mà phần mềm có khả năng được sửa đổi SAU KHI triển khai (deployment)"
             },
             {
-              "text": "The extent to which software is capable of being modified after initial development|||The extent to which software is capable of being modified after initial development"
+              "text": "The extent to which software is capable of being modified after initial development|||Mức độ mà phần mềm có khả năng được sửa đổi SAU giai đoạn phát triển ban đầu"
             },
             {
-              "text": "The extent to which software is capable of being modified during and after initial development|||The extent to which software is capable of being modified during and after initial development"
+              "text": "The extent to which software is capable of being modified during and after initial development|||Mức độ mà phần mềm có khả năng được sửa đổi TRONG và SAU giai đoạn phát triển ban đầu"
             },
             {
-              "text": "The extent to which software is capable of being changed before deployment|||The extent to which software is capable of being changed before deployment"
+              "text": "The extent to which software is capable of being changed before deployment|||Mức độ mà phần mềm có khả năng được thay đổi TRƯỚC khi triển khai (deployment)"
             }
           ],
           "correctIndexes": [
@@ -673,7 +673,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q28.png",
           "options": [
             {
-              "text": "A composite object composed of other objects|||A composite object composed of other objects"
+              "text": "A composite object composed of other objects|||Một đối tượng phức hợp gồm nhiều đối tượng khác"
             },
             {
               "text": "An operation|||An operation"
@@ -697,16 +697,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q29.png",
           "options": [
             {
-              "text": "An action that is performed when the state is entered|||An action that is performed when the state is entered"
+              "text": "An action that is performed when the state is entered|||Một action được thực hiện khi trạng thái được vào (entered)"
             },
             {
-              "text": "An action that is performed when the state is left|||An action that is performed when the state is left"
+              "text": "An action that is performed when the state is left|||Một action được thực hiện khi trạng thái bị rời khỏi (left)"
             },
             {
-              "text": "An action that starts executing when the state is entered and completes executing when the state is left|||An action that starts executing when the state is entered and completes executing when the state is left"
+              "text": "An action that starts executing when the state is entered and completes executing when the state is left|||Một action bắt đầu thực thi khi trạng thái được vào và hoàn tất thực thi khi trạng thái bị rời khỏi"
             },
             {
-              "text": "An action that executes as a result of a state transition|||An action that executes as a result of a state transition"
+              "text": "An action that executes as a result of a state transition|||Một action thực thi như hệ quả của một state transition"
             }
           ],
           "correctIndexes": [
@@ -745,16 +745,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q31.png",
           "options": [
             {
-              "text": "An outer provided port to an inner provided port|||An outer provided port to an inner provided port"
+              "text": "An outer provided port to an inner provided port|||Từ một port cung cấp bên ngoài tới một port cung cấp bên trong"
             },
             {
-              "text": "An outer provided port to an inner required port|||An outer provided port to an inner required port"
+              "text": "An outer provided port to an inner required port|||Từ một port cung cấp bên ngoài tới một port yêu cầu bên trong"
             },
             {
-              "text": "An outer required port to an inner provided port|||An outer required port to an inner provided port"
+              "text": "An outer required port to an inner provided port|||Từ một port yêu cầu bên ngoài tới một port cung cấp bên trong"
             },
             {
-              "text": "An outer provided port to an outer required port|||An outer provided port to an outer required port"
+              "text": "An outer provided port to an outer required port|||Từ một port cung cấp bên ngoài tới một port yêu cầu bên ngoài"
             }
           ],
           "correctIndexes": [
@@ -769,16 +769,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q32.png",
           "options": [
             {
-              "text": "A recognizable situation that exists over an interval of time|||A recognizable situation that exists over an interval of time"
+              "text": "A recognizable situation that exists over an interval of time|||Một tình huống có thể nhận biết được, tồn tại trong một khoảng thời gian"
             },
             {
-              "text": "A condition that is True or False|||A condition that is True or False"
+              "text": "A condition that is True or False|||Một condition mang giá trị True hoặc False"
             },
             {
-              "text": "An input from the external environment|||An input from the external environment"
+              "text": "An input from the external environment|||Một đầu vào từ môi trường bên ngoài"
             },
             {
-              "text": "An output from the system|||An output from the system"
+              "text": "An output from the system|||Một đầu ra từ hệ thống"
             }
           ],
           "correctIndexes": [
@@ -793,10 +793,10 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q33.png",
           "options": [
             {
-              "text": "A distributed software architecture consisting of multiple related services|||A distributed software architecture consisting of multiple related services"
+              "text": "A distributed software architecture consisting of multiple related services|||Một kiến trúc phần mềm phân tán gồm nhiều service có liên quan"
             },
             {
-              "text": "A distributed software architecture consisting of multiple autonomous services|||A distributed software architecture consisting of multiple autonomous services"
+              "text": "A distributed software architecture consisting of multiple autonomous services|||Một kiến trúc phần mềm phân tán gồm nhiều service tự trị (autonomous)"
             },
             {
               "text": "A distributed client/service architecture|||A distributed client/service architecture"
@@ -820,19 +820,19 @@ export default {
               "text": "A description of a class|||A description of a class"
             },
             {
-              "text": "An internal property of a class|||An internal property of a class"
+              "text": "An internal property of a class|||Một thuộc tính (property) nội tại của một class"
             },
             {
-              "text": "A data item held by a class|||A data item held by a class"
+              "text": "A data item held by a class|||Một mục dữ liệu (data item) được lưu giữ bởi một class"
             },
             {
               "text": "A parameter of a class|||A parameter of a class"
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>An attribute is a named internal property of a class describing a characteristic/data value that each instance of the class holds. &#39;A data item held by a class&#39; (C) is close but less precise, since instances (not the class itself) hold the actual data values; A and D are unrelated/incorrect distractors.</p></div><div class=\"ml-vi\"><p>Attribute là một thuộc tính nội tại có tên của một class, mô tả một đặc điểm/giá trị dữ liệu mà mỗi instance của class đó nắm giữ. &#39;Một mục dữ liệu do class nắm giữ&#39; (C) gần đúng nhưng kém chính xác hơn, vì chính instance (không phải class) mới thực sự giữ giá trị dữ liệu; A và D là các phương án gây nhiễu không chính xác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An attribute is a data item held by a class, and each object keeps its own value for it. For example, a class Account holds a balance. (Gomaa, Software Modeling and Design, chapter 4 exercises.)</p></div><div class=\"ml-vi\"><p>Attribute là một mục dữ liệu mà lớp nắm giữ, mỗi đối tượng có giá trị riêng. Ví dụ lớp Account giữ balance (số dư). (Bài tập chương 4, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -841,22 +841,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q35.png",
           "options": [
             {
-              "text": "The life of the software|||The life of the software"
+              "text": "The life of the software|||Vòng đời của phần mềm"
             },
             {
-              "text": "A cyclic approach to developing software|||A cyclic approach to developing software"
+              "text": "A cyclic approach to developing software|||Một cách tiếp cận theo chu kỳ để phát triển phần mềm"
             },
             {
-              "text": "A phased approach to developing software|||A phased approach to developing software"
+              "text": "A phased approach to developing software|||Một cách tiếp cận theo giai đoạn để phát triển phần mềm"
             },
             {
-              "text": "The life of software developed in cycles|||The life of software developed in cycles"
+              "text": "The life of software developed in cycles|||Vòng đời của phần mềm được phát triển theo chu kỳ"
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The software life cycle refers to the stages a software product goes through across its entire life, from initial conception through requirements, design, development, deployment, and maintenance, until it is retired — i.e., simply &#39;the life of the software&#39;. Options C and D describe specific development process models (phased or cyclic/iterative approaches), which are choices for how to organize the life cycle, not the definition of the life cycle itself. (Note: this term&#39;s exact textbook wording could not be cross-checked against source slides; reasoned from standard SE definitions.)</p></div><div class=\"ml-vi\"><p>Software life cycle chỉ các giai đoạn mà một sản phẩm phần mềm trải qua trong suốt vòng đời của nó, từ lúc hình thành ý tưởng, qua yêu cầu, thiết kế, phát triển, triển khai, bảo trì, cho đến khi ngừng sử dụng — nói ngắn gọn là &#39;cuộc đời của phần mềm&#39;. Đáp án C và D mô tả các mô hình quy trình phát triển cụ thể (theo giai đoạn hoặc theo chu kỳ/lặp), đây là các lựa chọn về cách tổ chức vòng đời chứ không phải định nghĩa của vòng đời. (Lưu ý: không thể đối chiếu chính xác cách dùng từ trong slide gốc; suy luận dựa trên định nghĩa SE chuẩn.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A software life cycle is a phased approach to developing software: requirements, analysis, design, coding, testing. It does not have to repeat in cycles, since the waterfall model is also a life cycle. (Gomaa, Software Modeling and Design, chapter 3 exercises.)</p></div><div class=\"ml-vi\"><p>Vòng đời phần mềm là cách phát triển phần mềm theo từng pha: yêu cầu, phân tích, thiết kế, viết mã, kiểm thử. Nó không nhất thiết phải lặp, mô hình thác nước cũng là một vòng đời. (Bài tập chương 3, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -865,16 +865,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q36.png",
           "options": [
             {
-              "text": "A task that responds to each message it receives|||A task that responds to each message it receives"
+              "text": "A task that responds to each message it receives|||Một task phản hồi mỗi message nó nhận được"
             },
             {
-              "text": "A task that is activated by an internal message or event from another task|||A task that is activated by an internal message or event from another task"
+              "text": "A task that is activated by an internal message or event from another task|||Một task được kích hoạt bởi một thông điệp hoặc sự kiện nội bộ từ một task khác"
             },
             {
-              "text": "A task that is activated by an external event|||A task that is activated by an external event"
+              "text": "A task that is activated by an external event|||Một task được kích hoạt bởi một sự kiện bên ngoài"
             },
             {
-              "text": "A task that is activated by an input event|||A task that is activated by an input event"
+              "text": "A task that is activated by an input event|||Một task được kích hoạt bởi một input event"
             }
           ],
           "correctIndexes": [
@@ -889,16 +889,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q37.png",
           "options": [
             {
-              "text": "An actor has an association with the interaction diagram.|||An actor has an association with the interaction diagram."
+              "text": "An actor has an association with the interaction diagram.|||Actor có một association với interaction diagram."
             },
             {
-              "text": "An actor can provide input to or receive output from a boundary object.|||An actor can provide input to or receive output from a boundary object."
+              "text": "An actor can provide input to or receive output from a boundary object.|||Actor có thể cung cấp đầu vào cho hoặc nhận đầu ra từ một boundary object."
             },
             {
-              "text": "An actor can provide input to or receive output from a boundary class.|||An actor can provide input to or receive output from a boundary class."
+              "text": "An actor can provide input to or receive output from a boundary class.|||Actor có thể cung cấp đầu vào cho hoặc nhận đầu ra từ một boundary class."
             },
             {
-              "text": "An instance of an actor can provide input to or receive output from a boundary object.|||An instance of an actor can provide input to or receive output from a boundary object."
+              "text": "An instance of an actor can provide input to or receive output from a boundary object.|||Một instance của actor có thể cung cấp đầu vào cho hoặc nhận đầu ra từ một boundary object."
             }
           ],
           "correctIndexes": [
@@ -913,22 +913,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q38.png",
           "options": [
             {
-              "text": "Only the main sequence of the use case|||Only the main sequence of the use case"
+              "text": "Only the main sequence of the use case|||Chỉ main sequence của use case"
             },
             {
-              "text": "The main sequence and every alternative sequence of the use case|||The main sequence and every alternative sequence of the use case"
+              "text": "The main sequence and every alternative sequence of the use case|||Main sequence và mọi alternative sequence của use case"
             },
             {
-              "text": "The main sequence and a representative alternative sequence of the use case|||The main sequence and a representative alternative sequence of the use case"
+              "text": "The main sequence and a representative alternative sequence of the use case|||Main sequence và một alternative sequence tiêu biểu của use case"
             },
             {
-              "text": "The alternative sequences of the use case|||The alternative sequences of the use case"
+              "text": "The alternative sequences of the use case|||Các alternative sequence của use case"
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard guideline is to develop one interaction diagram for the main (normal) sequence of a use case, plus additional diagrams for representative alternative sequences (not necessarily every single alternative, which would be excessive) to keep the documentation manageable while covering the important variations.</p></div><div class=\"ml-vi\"><p>Hướng dẫn chuẩn là xây dựng một interaction diagram cho trình tự chính (normal sequence) của use case, cộng thêm các sơ đồ cho các trình tự thay thế mang tính đại diện (không nhất thiết phải là mọi trình tự thay thế, vì như vậy sẽ quá nhiều) để tài liệu vẫn dễ quản lý mà vẫn bao quát được các biến thể quan trọng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each use case scenario needs its own object interaction, so you draw the main sequence and every alternative sequence. A sequence left out can hide objects or messages you still need. (Gomaa, Software Modeling and Design, chapter 11 exercises.)</p></div><div class=\"ml-vi\"><p>Mỗi kịch bản của use case có cách các đối tượng trao đổi riêng, nên phải vẽ chuỗi chính và mọi chuỗi thay thế. Bỏ sót một chuỗi là có thể bỏ sót đối tượng hoặc thông điệp. (Bài tập chương 11, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -937,16 +937,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q39.png",
           "options": [
             {
-              "text": "Invoke operation of different names on the same objects.|||Invoke operation of different names on the same objects."
+              "text": "Invoke operation of different names on the same objects.|||Gọi các operation khác tên trên cùng một object."
             },
             {
-              "text": "Invoke operations of different names on different objects.|||Invoke operations of different names on different objects."
+              "text": "Invoke operations of different names on different objects.|||Gọi các operation khác tên trên các object khác nhau."
             },
             {
-              "text": "Invoke an operation of the same name on the same object.|||Invoke an operation of the same name on the same object."
+              "text": "Invoke an operation of the same name on the same object.|||Gọi một operation cùng tên trên cùng một object."
             },
             {
-              "text": "Invoke an operation of the same name on different objects.|||Invoke an operation of the same name on different objects."
+              "text": "Invoke an operation of the same name on different objects.|||Gọi một operation cùng tên trên các object khác nhau."
             }
           ],
           "correctIndexes": [
@@ -961,16 +961,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q40.png",
           "options": [
             {
-              "text": "One object that responds to requests from clients|||One object that responds to requests from clients"
+              "text": "One object that responds to requests from clients|||Một object duy nhất phản hồi các yêu cầu từ client"
             },
             {
-              "text": "Multiple objects that respond to requests from clients|||Multiple objects that respond to requests from clients"
+              "text": "Multiple objects that respond to requests from clients|||Nhiều object phản hồi các yêu cầu từ client"
             },
             {
-              "text": "One subsystem that responds to requests from clients|||One subsystem that responds to requests from clients"
+              "text": "One subsystem that responds to requests from clients|||Một subsystem duy nhất phản hồi các yêu cầu từ client"
             },
             {
-              "text": "Multiple subsystems that respond to requests from clients|||Multiple subsystems that respond to requests from clients"
+              "text": "Multiple subsystems that respond to requests from clients|||Nhiều subsystem phản hồi các yêu cầu từ client"
             }
           ],
           "correctIndexes": [
@@ -985,22 +985,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q41.png",
           "options": [
             {
-              "text": "If the subsystem needs to control several internal objects|||If the subsystem needs to control several internal objects"
+              "text": "If the subsystem needs to control several internal objects|||Nếu subsystem cần điều khiển nhiều đối tượng nội bộ"
             },
             {
-              "text": "If the subsystem needs to control multiple I/O devices|||If the subsystem needs to control multiple I/O devices"
+              "text": "If the subsystem needs to control multiple I/O devices|||Nếu subsystem cần điều khiển nhiều thiết bị I/O"
             },
             {
-              "text": "If the subsystem needs to control multiple client subsystems|||If the subsystem needs to control multiple client subsystems"
+              "text": "If the subsystem needs to control multiple client subsystems|||Nếu subsystem cần điều khiển nhiều client subsystem"
             },
             {
-              "text": "If the subsystem needs to control the execution of other subsystems|||If the subsystem needs to control the execution of other subsystems"
+              "text": "If the subsystem needs to control the execution of other subsystems|||Nếu subsystem cần điều khiển việc thực thi của các subsystem khác"
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A control subsystem is required at the system architecture level when there is a need to coordinate/control the execution of other subsystems — mirroring, at the subsystem level, how a control object coordinates other objects within a single subsystem. Controlling internal objects (A) or I/O devices (B) describes control at the object level, not the subsystem level.</p></div><div class=\"ml-vi\"><p>Control subsystem được cần đến ở mức kiến trúc hệ thống khi cần điều phối/điều khiển việc thực thi của các subsystem khác — tương tự, ở mức subsystem, cách một control object điều phối các object khác trong một subsystem đơn lẻ. Điều khiển các object nội bộ (A) hay các thiết bị I/O (B) mô tả sự điều khiển ở mức object, không phải mức subsystem.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A control subsystem controls a given part of the system: it receives input and controls the objects inside it, often with a state machine. Directing other subsystems is the job of a coordinator subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Control subsystem điều khiển một phần của hệ thống: nhận dữ liệu vào và điều khiển các đối tượng bên trong nó, thường bằng máy trạng thái. Điều phối các subsystem khác là việc của coordinator subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1009,16 +1009,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q42.png",
           "options": [
             {
-              "text": "Specification and the implementation of a function performed by a class|||Specification and the implementation of a function performed by a class"
+              "text": "Specification and the implementation of a function performed by a class|||Đặc tả và cài đặt của một hàm được thực hiện bởi một lớp"
             },
             {
-              "text": "Specification and the implementation of a subroutine provided by a class|||Specification and the implementation of a subroutine provided by a class"
+              "text": "Specification and the implementation of a subroutine provided by a class|||Đặc tả và cài đặt của một thủ tục con (subroutine) do một lớp cung cấp"
             },
             {
-              "text": "Specification and the implementation of a function or procedure provided by a class|||Specification and the implementation of a function or procedure provided by a class"
+              "text": "Specification and the implementation of a function or procedure provided by a class|||Đặc tả và cài đặt của một hàm hoặc thủ tục do một lớp cung cấp"
             },
             {
-              "text": "Specification and the implementation of an interface provided by a class|||Specification and the implementation of an interface provided by a class"
+              "text": "Specification and the implementation of an interface provided by a class|||Đặc tả và cài đặt của một interface do một lớp cung cấp"
             }
           ],
           "correctIndexes": [
@@ -1033,16 +1033,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q43.png",
           "options": [
             {
-              "text": "The compound transaction is indivisible|||The compound transaction is indivisible"
+              "text": "The compound transaction is indivisible|||Compound transaction là bất khả phân"
             },
             {
-              "text": "The compound transaction is atomic.|||The compound transaction is atomic."
+              "text": "The compound transaction is atomic.|||Compound transaction là atomic (nguyên tử)"
             },
             {
-              "text": "The compound transaction is decomposed into atomic transactions.|||The compound transaction is decomposed into atomic transactions."
+              "text": "The compound transaction is decomposed into atomic transactions.|||Compound transaction được phân rã thành các atomic transaction"
             },
             {
-              "text": "The compound transaction is decomposed into subatomic transactions.|||The compound transaction is decomposed into subatomic transactions."
+              "text": "The compound transaction is decomposed into subatomic transactions.|||Compound transaction được phân rã thành các subatomic transaction"
             }
           ],
           "correctIndexes": [
@@ -1057,16 +1057,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q44.png",
           "options": [
             {
-              "text": "The extent to which an application can grow|||The extent to which an application can grow"
+              "text": "The extent to which an application can grow|||Mức độ mà một ứng dụng có thể phát triển"
             },
             {
-              "text": "The extent to which the system is capable of growing after its initial deployment|||The extent to which the system is capable of growing after its initial deployment"
+              "text": "The extent to which the system is capable of growing after its initial deployment|||Mức độ mà hệ thống có khả năng phát triển sau khi đã triển khai lần đầu"
             },
             {
-              "text": "The extent to which the system is capable of growing during development|||The extent to which the system is capable of growing during development"
+              "text": "The extent to which the system is capable of growing during development|||Mức độ mà hệ thống có khả năng phát triển trong quá trình phát triển (development)"
             },
             {
-              "text": "The extent to which the system is capable of being scaled|||The extent to which the system is capable of being scaled"
+              "text": "The extent to which the system is capable of being scaled|||Mức độ mà hệ thống có khả năng được mở rộng (scaled)"
             }
           ],
           "correctIndexes": [
@@ -1084,13 +1084,13 @@ export default {
               "text": "An external object|||An external object"
             },
             {
-              "text": "An object that stores data|||An object that stores data"
+              "text": "An object that stores data|||Một đối tượng lưu trữ dữ liệu"
             },
             {
-              "text": "An object that communicates with an external object|||An object that communicates with an external object"
+              "text": "An object that communicates with an external object|||Một đối tượng giao tiếp với một đối tượng bên ngoài"
             },
             {
-              "text": "An object that controls other objects|||An object that controls other objects"
+              "text": "An object that controls other objects|||Một đối tượng điều khiển các đối tượng khác"
             }
           ],
           "correctIndexes": [
@@ -1105,16 +1105,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q46.png",
           "options": [
             {
-              "text": "It should interface to one subsystem|||It should interface to one subsystem"
+              "text": "It should interface to one subsystem|||Nó nên giao tiếp với một subsystem duy nhất"
             },
             {
-              "text": "It should interface to several subsystems.|||It should interface to several subsystems."
+              "text": "It should interface to several subsystems.|||Nó nên giao tiếp với nhiều subsystem"
             },
             {
-              "text": "It should interface to every subsystem.|||It should interface to every subsystem."
+              "text": "It should interface to every subsystem.|||Nó nên giao tiếp với mọi subsystem"
             },
             {
-              "text": "It should interface to none of the subsystems.|||It should interface to none of the subsystems."
+              "text": "It should interface to none of the subsystems.|||Nó không nên giao tiếp với subsystem nào cả"
             }
           ],
           "correctIndexes": [
@@ -1153,16 +1153,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q48.png",
           "options": [
             {
-              "text": "A weak form of a generalization/specialization hierarchy|||A weak form of a generalization/specialization hierarchy"
+              "text": "A weak form of a generalization/specialization hierarchy|||Một dạng yếu của cây phân cấp tổng quát hóa/chuyên biệt hóa"
             },
             {
-              "text": "A strong form of a generalization/specialization hierarchy|||A strong form of a generalization/specialization hierarchy"
+              "text": "A strong form of a generalization/specialization hierarchy|||Một dạng mạnh của cây phân cấp tổng quát hóa/chuyên biệt hóa"
             },
             {
-              "text": "A weak form of a whole/part relationship|||A weak form of a whole/part relationship"
+              "text": "A weak form of a whole/part relationship|||Một dạng yếu của quan hệ toàn thể/bộ phận"
             },
             {
-              "text": "A strong form of a whole/part relationship|||A strong form of a whole/part relationship"
+              "text": "A strong form of a whole/part relationship|||Một dạng mạnh của quan hệ toàn thể/bộ phận"
             }
           ],
           "correctIndexes": [
@@ -1177,13 +1177,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q49.png",
           "options": [
             {
-              "text": "Develop one state-dependent control object for each use case.|||Develop one state-dependent control object for each use case."
+              "text": "Develop one state-dependent control object for each use case.|||Xây dựng một đối tượng điều khiển phụ thuộc trạng thái riêng cho mỗi use case."
             },
             {
-              "text": "Develop one state-dependent control object containing states from each use case.|||Develop one state-dependent control object containing states from each use case."
+              "text": "Develop one state-dependent control object containing states from each use case.|||Xây dựng một đối tượng điều khiển phụ thuộc trạng thái duy nhất chứa các trạng thái từ mỗi use case."
             },
             {
-              "text": "Develop a hierarchical state machine.|||Develop a hierarchical state machine."
+              "text": "Develop a hierarchical state machine.|||Xây dựng một máy trạng thái phân cấp (hierarchical state machine)"
             },
             {
               "text": "Develop a coordinator object.|||Develop a coordinator object."
@@ -1201,16 +1201,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q50.png",
           "options": [
             {
-              "text": "If the subsystem needs to coordinate several internal objects|||If the subsystem needs to coordinate several internal objects"
+              "text": "If the subsystem needs to coordinate several internal objects|||Nếu subsystem cần điều phối nhiều đối tượng nội bộ"
             },
             {
-              "text": "If the subsystem needs to coordinate multiple I/O devices|||If the subsystem needs to coordinate multiple I/O devices"
+              "text": "If the subsystem needs to coordinate multiple I/O devices|||Nếu subsystem cần điều phối nhiều thiết bị I/O"
             },
             {
-              "text": "If the subsystem receives messages from multiple client subsystems|||If the subsystem receives messages from multiple client subsystems"
+              "text": "If the subsystem receives messages from multiple client subsystems|||Nếu subsystem nhận thông điệp từ nhiều client subsystem"
             },
             {
-              "text": "If the subsystem needs to coordinate the execution of other subsystems|||If the subsystem needs to coordinate the execution of other subsystems"
+              "text": "If the subsystem needs to coordinate the execution of other subsystems|||Nếu subsystem cần điều phối việc thực thi của các subsystem khác"
             }
           ],
           "correctIndexes": [
@@ -1225,16 +1225,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q51.png",
           "options": [
             {
-              "text": "A programming language for describing object-oriented models|||A programming language for describing object-oriented models"
+              "text": "A programming language for describing object-oriented models|||Một ngôn ngữ lập trình để mô tả các mô hình hướng đối tượng."
             },
             {
-              "text": "A diagramming tool for drawing object-oriented models|||A diagramming tool for drawing object-oriented models"
+              "text": "A diagramming tool for drawing object-oriented models|||Một công cụ vẽ sơ đồ để vẽ các mô hình hướng đối tượng."
             },
             {
-              "text": "A graphical language for describing object-oriented models|||A graphical language for describing object-oriented models"
+              "text": "A graphical language for describing object-oriented models|||Một ngôn ngữ đồ hoạ để mô tả các mô hình hướng đối tượng."
             },
             {
-              "text": "A standardized graphical language and notation for describing object-oriented models.|||A standardized graphical language and notation for describing object-oriented models."
+              "text": "A standardized graphical language and notation for describing object-oriented models.|||Một ngôn ngữ và ký hiệu đồ họa đã được chuẩn hóa để mô tả các mô hình hướng đối tượng."
             }
           ],
           "correctIndexes": [
@@ -1249,16 +1249,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q52.png",
           "options": [
             {
-              "text": "Kernel and optional stereotypes|||Kernel and optional stereotypes"
+              "text": "Kernel and optional stereotypes|||Stereotype kernel và optional"
             },
             {
-              "text": "Optional and variant stereotypes|||Optional and variant stereotypes"
+              "text": "Optional and variant stereotypes|||Stereotype optional và variant"
             },
             {
-              "text": "Common and variant stereotypes|||Common and variant stereotypes"
+              "text": "Common and variant stereotypes|||Stereotype common và variant"
             },
             {
-              "text": "Reuse and application role stereotypes|||Reuse and application role stereotypes"
+              "text": "Reuse and application role stereotypes|||Stereotype reuse và application role"
             }
           ],
           "correctIndexes": [
@@ -1297,16 +1297,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q54.png",
           "options": [
             {
-              "text": "Functional requirements of the system are described in terms of functions, inputs, and outputs.|||Functional requirements of the system are described in terms of functions, inputs, and outputs."
+              "text": "Functional requirements of the system are described in terms of functions, inputs, and outputs.|||Yêu cầu chức năng của hệ thống được mô tả theo hàm, đầu vào và đầu ra."
             },
             {
-              "text": "Functional requirements of the system are described in terms of actors and use cases.|||Functional requirements of the system are described in terms of actors and use cases."
+              "text": "Functional requirements of the system are described in terms of actors and use cases.|||Yêu cầu chức năng của hệ thống được mô tả theo actor và use case."
             },
             {
-              "text": "Functional requirements of the system are described textually.|||Functional requirements of the system are described textually."
+              "text": "Functional requirements of the system are described textually.|||Yêu cầu chức năng của hệ thống được mô tả bằng văn bản."
             },
             {
-              "text": "Functional requirements of the system are determined by interviewing users.|||Functional requirements of the system are determined by interviewing users."
+              "text": "Functional requirements of the system are determined by interviewing users.|||Yêu cầu chức năng của hệ thống được xác định bằng cách phỏng vấn người dùng."
             }
           ],
           "correctIndexes": [
@@ -1321,22 +1321,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q55.png",
           "options": [
             {
-              "text": "A case study involving users|||A case study involving users"
+              "text": "A case study involving users|||Một nghiên cứu tình huống liên quan tới người dùng"
             },
             {
-              "text": "A sequence of interactions between the user and the system|||A sequence of interactions between the user and the system"
+              "text": "A sequence of interactions between the user and the system|||Một chuỗi tương tác giữa người dùng và hệ thống"
             },
             {
-              "text": "A sequence of interactions between the user and the objects in the system|||A sequence of interactions between the user and the objects in the system"
+              "text": "A sequence of interactions between the user and the objects in the system|||Một chuỗi tương tác giữa người dùng và các đối tượng trong hệ thống"
             },
             {
-              "text": "A sequence of user inputs to the system|||A sequence of user inputs to the system"
+              "text": "A sequence of user inputs to the system|||Một chuỗi đầu vào của người dùng cho hệ thống"
             }
           ],
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (generically referred to here as &#39;the user&#39;) and the system, treated as a black box — it captures both inputs from and outputs/responses to the actor. It does not reference the internal objects of the system (C, which would break the black-box view), and it is not limited to one-directional inputs only (D).</p></div><div class=\"ml-vi\"><p>Use case mô tả một trình tự tương tác giữa một actor (ở đây gọi chung là &#39;người dùng&#39;) và hệ thống, được xem như một hộp đen — nó bao gồm cả input từ actor lẫn output/phản hồi trả về cho actor. Nó không đề cập đến các đối tượng nội bộ của hệ thống (C, điều này sẽ phá vỡ góc nhìn hộp đen), và nó không chỉ giới hạn ở input một chiều (D).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (generically referred to here as &#39;the user&#39;) and the system, treated as a black box — it captures both inputs from and outputs/responses to the actor. It does not reference the internal objects of the system (C, which would break the black-box view), and it is not limited to one-directional inputs only (D).</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 6) gives &quot;between the user and the objects in the system&quot;, but the chapter itself says &quot;between the actor and the system&quot;. A use case treats the system as a black box, so the marked answer follows the chapter.</p></div><div class=\"ml-vi\"><p>Use case mô tả một trình tự tương tác giữa một actor (ở đây gọi chung là &#39;người dùng&#39;) và hệ thống, được xem như một hộp đen — nó bao gồm cả input từ actor lẫn output/phản hồi trả về cho actor. Nó không đề cập đến các đối tượng nội bộ của hệ thống (C, điều này sẽ phá vỡ góc nhìn hộp đen), và nó không chỉ giới hạn ở input một chiều (D).</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 6) chọn &quot;between the user and the objects in the system&quot;, nhưng nội dung chương lại ghi &quot;giữa actor và hệ thống&quot;. Use case xem hệ thống là hộp đen, nên đáp án chấm theo nội dung chương.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1348,10 +1348,10 @@ export default {
               "text": "Building the system|||Building the system"
             },
             {
-              "text": "Building the right system|||Building the right system"
+              "text": "Building the right system|||Xây dựng đúng hệ thống (right system)"
             },
             {
-              "text": "Building the system right|||Building the system right"
+              "text": "Building the system right|||Xây dựng hệ thống MỘT CÁCH ĐÚNG ĐẮN"
             },
             {
               "text": "Testing the system|||Testing the system"
@@ -1369,16 +1369,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q57.png",
           "options": [
             {
-              "text": "The software inside a family of buildings|||The software inside a family of buildings"
+              "text": "The software inside a family of buildings|||Phần mềm bên trong một họ tòa nhà"
             },
             {
-              "text": "The structure of a client/server product family|||The structure of a client/server product family"
+              "text": "The structure of a client/server product family|||Cấu trúc của một họ sản phẩm client/server"
             },
             {
-              "text": "The overall structure of the software product line|||The overall structure of the software product line"
+              "text": "The overall structure of the software product line|||Cấu trúc tổng thể của dòng sản phẩm phần mềm (software product line)"
             },
             {
-              "text": "The software product line classes and their relationships|||The software product line classes and their relationships"
+              "text": "The software product line classes and their relationships|||Các lớp của software product line và mối quan hệ giữa chúng"
             }
           ],
           "correctIndexes": [
@@ -1393,10 +1393,10 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/FE1/q58.png",
           "options": [
             {
-              "text": "Developing models of software.|||Developing models of software."
+              "text": "Developing models of software.|||Xây dựng các mô hình của phần mềm."
             },
             {
-              "text": "Designing software applications before coding.|||Designing software applications before coding."
+              "text": "Designing software applications before coding.|||Thiết kế ứng dụng phần mềm trước khi viết code"
             },
             {
               "text": "Developing software diagrams.|||Developing software diagrams."
@@ -1406,9 +1406,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Software modeling, most generally, is the activity of developing models (abstract representations capturing structure and/or behavior) of software. &#39;Designing before coding&#39; (B) is a narrower, sequencing-based description; &#39;developing diagrams&#39; (C) conflates models with just their graphical notation; &#39;developing prototypes&#39; (D) describes a different activity (prototyping) entirely.</p></div><div class=\"ml-vi\"><p>Software modeling, hiểu tổng quát nhất, là hoạt động xây dựng các model (biểu diễn trừu tượng nắm bắt cấu trúc và/hoặc hành vi) của phần mềm. &#39;Thiết kế trước khi code&#39; (B) là mô tả hẹp hơn, mang tính trình tự; &#39;xây dựng các sơ đồ&#39; (C) nhầm lẫn giữa model và ký hiệu đồ họa của nó; &#39;xây dựng prototype&#39; (D) mô tả một hoạt động hoàn toàn khác (làm bản mẫu).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book defines software modeling as designing software applications before coding. Diagrams and prototypes are things you may produce along the way. &quot;Developing models of software&quot; only repeats the word and is not the marked answer. (Gomaa, Software Modeling and Design, chapter 1 exercises.)</p></div><div class=\"ml-vi\"><p>Sách định nghĩa mô hình hoá phần mềm là thiết kế ứng dụng trước khi viết mã. Sơ đồ và bản mẫu là thứ có thể tạo ra trong lúc làm. &quot;Xây dựng mô hình phần mềm&quot; chỉ nhắc lại chữ trong câu hỏi, không phải đáp án chấm. (Bài tập chương 1, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1447,10 +1447,10 @@ export default {
               "text": "A module|||A module"
             },
             {
-              "text": "Groups data and procedures that operate on the data|||Groups data and procedures that operate on the data"
+              "text": "Groups data and procedures that operate on the data|||Nhóm dữ liệu và các thủ tục thao tác trên dữ liệu đó lại với nhau"
             },
             {
-              "text": "Groups a function and an algorithm|||Groups a function and an algorithm"
+              "text": "Groups a function and an algorithm|||Nhóm một hàm và một thuật toán lại với nhau"
             }
           ],
           "correctIndexes": [

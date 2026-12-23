@@ -664,7 +664,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The reply ワンです gives a name, so the question is おなまえは（なんですか）. なんさい asks age, おしごとは asks occupation, and the country question would be answered with a country name.</p></div><div class=\"ml-vi\"><p>Câu trả lời ワンです cho biết tên, nên câu hỏi là おなまえは（なんですか）. なんさい hỏi tuổi, おしごとは hỏi nghề nghiệp, còn câu hỏi về quê quán thì phải trả lời bằng tên nước. (Lưu ý: phương án B trong đề gốc in thiếu chữ に — đúng ra là おくには どちらですか.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The reply ワンです gives a name, so the question is おなまえは（なんですか）. なんさい asks age, おしごとは asks occupation, and the country question would be answered with a country name.</p></div><div class=\"ml-vi\"><p>Câu trả lời ワンです cho biết tên, nên câu hỏi là おなまえは（なんですか）. なんさい hỏi tuổi, おしごとは hỏi nghề nghiệp, còn câu hỏi về quê quán thì phải trả lời bằng tên nước. </p></div>"
         },
         {
           "kind": "MCQ",

@@ -12,6 +12,7 @@
  * - Functional settings menu, real followers in the Friends card
  */
 
+import { AnhNguoiDung, HuyHieuMuc, TenNguoiDung, docMuc, type MucHoSo } from '@/components/nguoi-dung';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -89,6 +90,7 @@ interface ExtendedProfile {
   lastActiveAt?: string | null;
   createdAt?: string;
   isPro?: boolean;
+  muc?: MucHoSo; tinh?: true;
   roles?: string[];
   postCount?: number;
 }
@@ -853,16 +855,16 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
               <div className="flex flex-col items-center lg:flex-row lg:items-end gap-3 lg:gap-5 pb-4">
                 {/* Ảnh đại diện: khung tròn cắt ảnh nằm TRONG, chấm xanh + nút máy ảnh nằm NGOÀI để không bị che */}
                 <div className="relative z-10 -mt-[76px] lg:-mt-[88px] shrink-0">
-                  <div className={cn('group relative h-[152px] w-[152px] lg:h-[176px] lg:w-[176px] rounded-full p-1 shadow-lg', p.isPro ? 'bg-gradient-to-br from-amber-300 via-amber-500 to-violet-500' : 'bg-[var(--bg-card)]')}>
-                    <div className="h-full w-full rounded-full overflow-hidden ring-4 ring-[var(--bg-card)] bg-[var(--bg-surface)]">
+                  <div className="group relative h-[152px] w-[152px] lg:h-[176px] lg:w-[176px]">
+                    <AnhNguoiDung ten={ten} co={152} coRong={176} className="rounded-full bg-[var(--bg-card)] shadow-[0_0_0_5px_var(--bg-card)]" muc={bot ? null : docMuc(p)} tinh={p.tinh} anDau>
                       <AnhDaiDien src={p.avatarUrl} alt={`Ảnh đại diện của ${ten}`} className="w-full h-full object-cover" thay={<div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-neon-violet via-neon-purple to-neon-pink">
                           <span className="text-6xl font-bold text-white drop-shadow-lg">{ten.slice(0, 1).toUpperCase()}</span>
                         </div>} />
-                    </div>
+                    </AnhNguoiDung>
                     {own && (
                       /* ⚠️ Lớp phủ PHẢI trong suốt: nó nằm đè lên ảnh. Commit 562f6379d từng đổi sang nền ĐẶC
                          ⇒ chủ trang thấy vòng tròn trống (09/11/2026). */
-                      <label className="absolute inset-1 rounded-full cursor-pointer bg-transparent hover:bg-black/25 transition-colors" aria-label="Đổi ảnh đại diện">
+                      <label className="absolute inset-0 z-[4] rounded-full cursor-pointer bg-transparent hover:bg-black/25 transition-colors" aria-label="Đổi ảnh đại diện">
                         <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageSelect(e, 'avatar')} />
                       </label>
                     )}
@@ -882,16 +884,11 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
                       <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageSelect(e, 'avatar')} />
                     </label>
                   )}
-                  {p.isPro && (
-                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-0.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white bg-gradient-to-r from-amber-400 to-violet-500 shadow ring-2 ring-[var(--bg-card)]">
-                      <Crown className="w-3 h-3" /> PRO
-                    </span>
-                  )}
                 </div>
 
                 {/* Tên + số người theo dõi + mặt người theo dõi */}
                 <div ref={nameRef} className="flex-1 min-w-0 w-full text-center lg:text-left lg:pb-3">
-                  <h1 className="text-[28px] lg:text-[32px] leading-tight font-bold text-text-primary break-words">{ten}{uiV2 && !bot && vaiTroTu(p.roles, p.isPro).includes('admin') && <span className="ml-2 inline-flex align-middle"><DauTichXacMinh cao={24} /></span>}</h1>
+                  <h1 className="text-[28px] lg:text-[32px] leading-tight font-bold text-text-primary break-words"><TenNguoiDung ten={ten} muc={bot ? null : docMuc(p)} tinh={p.tinh} huyHieu="khong" xuongDong />{uiV2 && !bot && vaiTroTu(p.roles, p.isPro).includes('admin') && <span className="ml-2 inline-flex align-middle"><DauTichXacMinh cao={24} /></span>}</h1>
                   <p className="text-[15px] text-text-secondary">
                     @{p.username}
                     {online && !isOwn && <span className="ml-2 inline-flex items-center gap-1 text-[#31a24c] font-medium"><span className="h-2 w-2 rounded-full bg-[#31a24c]" />Đang hoạt động</span>}
@@ -900,7 +897,7 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
                   </p>
                   {uiV2 && !bot && (
                     <div className="mt-1.5 flex flex-wrap items-center justify-center lg:justify-start gap-1">
-                      {vaiTroTu(p.roles, p.isPro).map((v) => <NhanVaiTro key={v} vaiTro={v} />)}
+                      {docMuc(p) ? <span className="text-[12px]"><HuyHieuMuc muc={docMuc(p)} /></span> : vaiTroTu(p.roles, p.isPro).map((v) => <NhanVaiTro key={v} vaiTro={v} />)}
                     </div>
                   )}
                   <div className="mt-1 flex items-center justify-center lg:justify-start gap-1.5 text-[15px] text-text-secondary flex-wrap">

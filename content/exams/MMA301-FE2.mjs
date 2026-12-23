@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q2.png",
           "options": [
             {
-              "text": "Android SDK and Android Virtual Device (AVD)|||Android SDK and Android Virtual Device (AVD)"
+              "text": "Android SDK and Android Virtual Device (AVD)|||Android SDK và máy ảo Android (AVD)"
             },
             {
-              "text": "Xcode and iOS Simulator|||Xcode and iOS Simulator"
+              "text": "Xcode and iOS Simulator|||Xcode và iOS Simulator (trình giả lập iOS)"
             },
             {
               "text": "CocoaPods|||CocoaPods"
             },
             {
-              "text": "None of the above|||None of the above"
+              "text": "None of the above|||Không loại nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -79,10 +79,10 @@ export default {
               "text": "Use ViewMap|||Use ViewMap"
             },
             {
-              "text": "Install react-native-maps and use MapView component|||Install react-native-maps and use MapView component"
+              "text": "Install react-native-maps and use MapView component|||Cài react-native-maps và dùng component MapView"
             },
             {
-              "text": "Install library react-native-maps and use Map component|||Install library react-native-maps and use Map component"
+              "text": "Install library react-native-maps and use Map component|||Cài thư viện react-native-maps và dùng component Map"
             }
           ],
           "correctIndexes": [
@@ -97,16 +97,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q4.png",
           "options": [
             {
-              "text": "To manage user authentication and authorization|||To manage user authentication and authorization"
+              "text": "To manage user authentication and authorization|||Quản lý xác thực và phân quyền người dùng"
             },
             {
-              "text": "To handle navigation and routing within the application|||To handle navigation and routing within the application"
+              "text": "To handle navigation and routing within the application|||Xử lý điều hướng và định tuyến trong ứng dụng"
             },
             {
               "text": "To access to geographical location data associated with a user&#39;s device|||To access to geographical location data associated with a user&#39;s device"
             },
             {
-              "text": "To interact with external services and retrieve data|||To interact with external services and retrieve data"
+              "text": "To interact with external services and retrieve data|||Tương tác với các dịch vụ bên ngoài và lấy dữ liệu"
             }
           ],
           "correctIndexes": [
@@ -169,16 +169,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q7.png",
           "options": [
             {
-              "text": "Creating a Java class that extends ReactContextBaseJavaModule|||Creating a Java class that extends ReactContextBaseJavaModule"
+              "text": "Creating a Java class that extends ReactContextBaseJavaModule|||Tạo một lớp Java kế thừa ReactContextBaseJavaModule"
             },
             {
-              "text": "Registering the module in a Package class that implements ReactPackage|||Registering the module in a Package class that implements ReactPackage"
+              "text": "Registering the module in a Package class that implements ReactPackage|||Đăng ký module trong một lớp Package triển khai ReactPackage"
             },
             {
-              "text": "Adding the native module to the MainApplication.java file|||Adding the native module to the MainApplication.java file"
+              "text": "Adding the native module to the MainApplication.java file|||Thêm native module vào file MainApplication.java"
             },
             {
-              "text": "Modifying the AndroidManifest.xml to declare the native module|||Modifying the AndroidManifest.xml to declare the native module"
+              "text": "Modifying the AndroidManifest.xml to declare the native module|||Chỉnh sửa AndroidManifest.xml để khai báo native module"
             }
           ],
           "correctIndexes": [
@@ -193,16 +193,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q8.png",
           "options": [
             {
-              "text": "It is faster because it makes improvements while compiling code in JavaScript|||It is faster because it makes improvements while compiling code in JavaScript"
+              "text": "It is faster because it makes improvements while compiling code in JavaScript|||Nó nhanh hơn vì có tối ưu trong lúc biên dịch mã sang JavaScript"
             },
             {
-              "text": "It is also safe and most errors can be caught during integration|||It is also safe and most errors can be caught during integration"
+              "text": "It is also safe and most errors can be caught during integration|||Nó cũng an toàn và phần lớn lỗi có thể được bắt trong lúc tích hợp"
             },
             {
-              "text": "It makes it easier to write templates if you are good with HTML|||It makes it easier to write templates if you are good with HTML"
+              "text": "It makes it easier to write templates if you are good with HTML|||Nó giúp viết template dễ hơn nếu bạn đã giỏi HTML"
             },
             {
-              "text": "It requires less memory consumption compared to traditional JavaScript syntax|||It requires less memory consumption compared to traditional JavaScript syntax"
+              "text": "It requires less memory consumption compared to traditional JavaScript syntax|||Nó tốn ít bộ nhớ hơn cú pháp JavaScript truyền thống"
             }
           ],
           "correctIndexes": [
@@ -244,7 +244,7 @@ export default {
               "text": "JavaScript library|||JavaScript library"
             },
             {
-              "text": "Open source framework is specifically designed to build iOS and Android mobile apps|||Open source framework is specifically designed to build iOS and Android mobile apps"
+              "text": "Open source framework is specifically designed to build iOS and Android mobile apps|||Framework mã nguồn mở được thiết kế riêng để xây dựng ứng dụng di động iOS và Android"
             },
             {
               "text": "Programming language|||Programming language"
@@ -265,16 +265,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q11.png",
           "options": [
             {
-              "text": "To display a single item at a time|||To display a single item at a time"
+              "text": "To display a single item at a time|||Để hiển thị một item duy nhất tại một thời điểm"
             },
             {
-              "text": "To scroll through a list of items that may not fit on the screen|||To scroll through a list of items that may not fit on the screen"
+              "text": "To scroll through a list of items that may not fit on the screen|||Để cuộn qua danh sách item có thể không vừa trên màn hình"
             },
             {
-              "text": "To create a carousel of images|||To create a carousel of images"
+              "text": "To create a carousel of images|||Để tạo carousel ảnh"
             },
             {
-              "text": "To manage state within the component|||To manage state within the component"
+              "text": "To manage state within the component|||Để quản lý state bên trong component"
             }
           ],
           "correctIndexes": [
@@ -352,7 +352,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>B is correct: SectionList takes a renderItem prop (a function) that is used to render each individual item within its sections. A is wrong because renderSectionHeader is the prop used to render the header of each section, not the individual items. C is wrong because renderRow is a prop from the older, deprecated ListView component, not SectionList. D is wrong because renderComponent is not a real prop of SectionList.</p></div><div class=\"ml-vi\"><p>B đúng: SectionList nhận một prop renderItem (một hàm) dùng để render từng item riêng lẻ trong các section của nó. A sai vì renderSectionHeader là prop dùng để render phần header của mỗi section, không phải từng item. C sai vì renderRow là prop của component ListView cũ đã bị loại bỏ, không phải của SectionList. D sai vì renderComponent không phải là prop có thật của SectionList.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>B is correct: SectionList takes a renderItem prop (a function) that is used to render each individual item within its sections. A is wrong because renderSectionHeader is the prop used to render the header of each section, not the individual items. C is wrong because renderRow is a prop from the older, deprecated ListView component, not SectionList. D is wrong because renderComponent is not a real prop of SectionList.</p><p><strong>Note:</strong> Items are drawn by <code>renderItem</code>, and section headers by <code>renderSectionHeader</code>. One paper with this question says &quot;Choose 2 answers&quot; and marks both. When only one answer is allowed, choose renderItem.</p></div><div class=\"ml-vi\"><p>B đúng: SectionList nhận một prop renderItem (một hàm) dùng để render từng item riêng lẻ trong các section của nó. A sai vì renderSectionHeader là prop dùng để render phần header của mỗi section, không phải từng item. C sai vì renderRow là prop của component ListView cũ đã bị loại bỏ, không phải của SectionList. D sai vì renderComponent không phải là prop có thật của SectionList.</p><p><strong>Lưu ý:</strong> Từng item được vẽ bằng <code>renderItem</code>, còn tiêu đề nhóm bằng <code>renderSectionHeader</code>. Có đề ghi &quot;Choose 2 answers&quot; và chấm cả hai. Khi chỉ được chọn một, hãy chọn renderItem.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -377,7 +377,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A and B are correct: React Native&#39;s API documentation lists DrawerLayoutAndroid and TouchableNativeFeedback under Android-specific components — DrawerLayoutAndroid renders a native Android drawer navigation layout, and TouchableNativeFeedback uses Android&#39;s native ripple touch feedback; neither exists on iOS. C is wrong because InputAccessoryView is an iOS-specific component (it wraps content shown above the iOS keyboard) and is not available on Android. D is wrong because SafeAreaView is a cross-platform, general component (not Android-specific) that renders content within the safe boundaries on either platform. Note: the source image did not explicitly say &#39;select multiple&#39;, so there is some uncertainty about whether the exam intended a single answer.</p></div><div class=\"ml-vi\"><p>A và B đúng: tài liệu API của React Native liệt kê DrawerLayoutAndroid và TouchableNativeFeedback trong nhóm component dành riêng cho Android — DrawerLayoutAndroid render một layout drawer điều hướng gốc của Android, còn TouchableNativeFeedback dùng hiệu ứng phản hồi chạm ripple gốc của Android; cả hai đều không tồn tại trên iOS. C sai vì InputAccessoryView là component dành riêng cho iOS (bọc nội dung hiển thị phía trên bàn phím iOS) và không có trên Android. D sai vì SafeAreaView là component chung, đa nền tảng (không dành riêng cho Android), render nội dung trong vùng an toàn trên cả hai nền tảng. Lưu ý: hình ảnh gốc không ghi rõ &#39;chọn nhiều đáp án&#39;, nên có một phần không chắc chắn liệu đề thi có ý định chỉ một đáp án đơn hay không.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A and B are correct: React Native&#39;s API documentation lists DrawerLayoutAndroid and TouchableNativeFeedback under Android-specific components — DrawerLayoutAndroid renders a native Android drawer navigation layout, and TouchableNativeFeedback uses Android&#39;s native ripple touch feedback; neither exists on iOS. C is wrong because InputAccessoryView is an iOS-specific component (it wraps content shown above the iOS keyboard) and is not available on Android. D is wrong because SafeAreaView is a cross-platform, general component (not Android-specific) that renders content within the safe boundaries on either platform. </p></div><div class=\"ml-vi\"><p>A và B đúng: tài liệu API của React Native liệt kê DrawerLayoutAndroid và TouchableNativeFeedback trong nhóm component dành riêng cho Android — DrawerLayoutAndroid render một layout drawer điều hướng gốc của Android, còn TouchableNativeFeedback dùng hiệu ứng phản hồi chạm ripple gốc của Android; cả hai đều không tồn tại trên iOS. C sai vì InputAccessoryView là component dành riêng cho iOS (bọc nội dung hiển thị phía trên bàn phím iOS) và không có trên Android. D sai vì SafeAreaView là component chung, đa nền tảng (không dành riêng cho Android), render nội dung trong vùng an toàn trên cả hai nền tảng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -434,16 +434,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q18.png",
           "options": [
             {
-              "text": "To display a list of items in a grid layout|||To display a list of items in a grid layout"
+              "text": "To display a list of items in a grid layout|||Để hiển thị danh sách item theo dạng lưới (grid)"
             },
             {
-              "text": "To display large quantities of scrollable content|||To display large quantities of scrollable content"
+              "text": "To display large quantities of scrollable content|||Để hiển thị lượng lớn nội dung có thể cuộn (scroll)"
             },
             {
-              "text": "To create a carousel of images|||To create a carousel of images"
+              "text": "To create a carousel of images|||Để tạo carousel ảnh"
             },
             {
-              "text": "To manage state within the component|||To manage state within the component"
+              "text": "To manage state within the component|||Để quản lý state bên trong component"
             }
           ],
           "correctIndexes": [
@@ -644,16 +644,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q27.png",
           "options": [
             {
-              "text": "The effect will run only once when the component mounts|||The effect will run only once when the component mounts"
+              "text": "The effect will run only once when the component mounts|||Effect chỉ chạy một lần khi component được mount"
             },
             {
-              "text": "The effect will run every time the component is focused and not unfocused|||The effect will run every time the component is focused and not unfocused"
+              "text": "The effect will run every time the component is focused and not unfocused|||Effect chạy mỗi khi component được focus, không chạy khi mất focus"
             },
             {
-              "text": "The effect will not run at all because it needs dependencies to function|||The effect will not run at all because it needs dependencies to function"
+              "text": "The effect will not run at all because it needs dependencies to function|||Effect sẽ không chạy vì nó cần có dependency mới hoạt động"
             },
             {
-              "text": "The effect will run every time the component is rendered, regardless of focus|||The effect will run every time the component is rendered, regardless of focus"
+              "text": "The effect will run every time the component is rendered, regardless of focus|||Effect chạy mỗi khi component được render, bất kể có focus hay không"
             }
           ],
           "correctIndexes": [
@@ -1028,16 +1028,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q43.png",
           "options": [
             {
-              "text": "Align children from right to left. If wrapping is enabled, then the next line will start under the first item on the right of the container|||Align children from right to left. If wrapping is enabled, then the next line will start under the first item on the right of the container"
+              "text": "Align children from right to left. If wrapping is enabled, then the next line will start under the first item on the right of the container|||Xếp các phần tử con từ phải sang trái. Nếu bật wrap, dòng kế tiếp bắt đầu dưới phần tử đầu tiên ở bên phải container"
             },
             {
-              "text": "Align children from top to bottom. If wrapping is enabled, then the next line will start to the right of the first item on the top of the container|||Align children from top to bottom. If wrapping is enabled, then the next line will start to the right of the first item on the top of the container"
+              "text": "Align children from top to bottom. If wrapping is enabled, then the next line will start to the right of the first item on the top of the container|||Xếp các phần tử con từ trên xuống dưới. Nếu bật wrap, dòng kế tiếp bắt đầu ở bên phải phần tử đầu tiên phía trên container"
             },
             {
-              "text": "Align children from left to right. If wrapping is enabled, then the next line will start under the first item on the left of the container|||Align children from left to right. If wrapping is enabled, then the next line will start under the first item on the left of the container"
+              "text": "Align children from left to right. If wrapping is enabled, then the next line will start under the first item on the left of the container|||Xếp các phần tử con từ trái sang phải. Nếu bật wrap, dòng kế tiếp bắt đầu dưới phần tử đầu tiên ở bên trái container"
             },
             {
-              "text": "Align children from bottom to top. If wrapping is enabled, then the next line will start to the right of the first item on the bottom of the container|||Align children from bottom to top. If wrapping is enabled, then the next line will start to the right of the first item on the bottom of the container"
+              "text": "Align children from bottom to top. If wrapping is enabled, then the next line will start to the right of the first item on the bottom of the container|||Xếp các phần tử con từ dưới lên trên. Nếu bật wrap, dòng kế tiếp bắt đầu ở bên phải phần tử đầu tiên phía dưới container"
             }
           ],
           "correctIndexes": [
@@ -1076,16 +1076,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q45.png",
           "options": [
             {
-              "text": "To set the dimensions of a component is by adding a fixed width and height to the style|||To set the dimensions of a component is by adding a fixed width and height to the style"
+              "text": "To set the dimensions of a component is by adding a fixed width and height to the style|||Để đặt kích thước cho một component bằng cách thêm width và height cố định vào style"
             },
             {
-              "text": "To make components responsive|||To make components responsive"
+              "text": "To make components responsive|||Để làm cho component responsive (co giãn theo màn hình)"
             },
             {
-              "text": "To dynamically adjust component size based on available space|||To dynamically adjust component size based on available space"
+              "text": "To dynamically adjust component size based on available space|||Để tự động điều chỉnh kích thước component dựa trên không gian sẵn có"
             },
             {
-              "text": "To align components within a layout|||To align components within a layout"
+              "text": "To align components within a layout|||Để căn chỉnh component trong một layout"
             }
           ],
           "correctIndexes": [
@@ -1196,16 +1196,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE2/q50.png",
           "options": [
             {
-              "text": "A file containing JavaScript code used for handling user interactions within components|||A file containing JavaScript code used for handling user interactions within components"
+              "text": "A file containing JavaScript code used for handling user interactions within components|||Một tệp chứa mã JavaScript dùng để xử lý tương tác của người dùng trong component"
             },
             {
-              "text": "A data structure used for managing state within React Native components|||A data structure used for managing state within React Native components"
+              "text": "A data structure used for managing state within React Native components|||Một cấu trúc dữ liệu dùng để quản lý state trong component React Native"
             },
             {
-              "text": "A set of rules defining the appearance and layout of components in a React Native application|||A set of rules defining the appearance and layout of components in a React Native application"
+              "text": "A set of rules defining the appearance and layout of components in a React Native application|||Một tập quy tắc xác định hình thức và bố cục của component trong ứng dụng React Native"
             },
             {
-              "text": "A utility for handling asynchronous tasks and data fetching in React Native|||A utility for handling asynchronous tasks and data fetching in React Native"
+              "text": "A utility for handling asynchronous tasks and data fetching in React Native|||Một tiện ích để xử lý tác vụ bất đồng bộ và lấy dữ liệu trong React Native"
             }
           ],
           "correctIndexes": [

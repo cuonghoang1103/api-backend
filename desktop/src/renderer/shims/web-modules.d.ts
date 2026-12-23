@@ -368,6 +368,11 @@ declare module '@/app/exam/mo-phong/MoPhongClient' {
   const MoPhongClient: ComponentType;
   export default MoPhongClient;
 }
+declare module '@/components/phongThi/TrangMotMon' {
+  import type { ComponentType } from 'react';
+  const TrangMotMon: ComponentType<{ ma: string }>;
+  export default TrangMotMon;
+}
 declare module '@/app/exam/mo-phong/fe/[attemptId]/ThiFeClient' {
   import type { ComponentType } from 'react';
   const ThiFeClient: ComponentType<{ attemptId: number }>;

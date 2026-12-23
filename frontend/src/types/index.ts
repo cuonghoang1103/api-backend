@@ -1,3 +1,4 @@
+import type { CoMuc } from '@/components/nguoi-dung/muc';
 // ─── App types ────────────────────────────────────────────────────────────────
 
 /** Một trang web AI đã dùng làm nguồn cho câu trả lời. */
@@ -744,7 +745,7 @@ export interface Certificate {
   createdAt?: string;
 }
 
-export interface CourseReview {
+export interface CourseReview extends CoMuc {
   id: number;
   courseId?: number;
   userId?: number;

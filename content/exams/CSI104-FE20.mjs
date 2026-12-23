@@ -305,9 +305,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The relational database model represents data as relations (tables) and supports a query language; OCR of stem is garbled, answer uncertain.</p></div><div class=\"ml-vi\"><p>Mô hình cơ sở dữ liệu quan hệ biểu diễn dữ liệu dưới dạng các quan hệ (bảng) và hỗ trợ ngôn ngữ truy vấn; đề bị nhiễu OCR nên đáp án chưa chắc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slides give this as a reason for normalization: it is needed so that any relation can be represented in the database and a query language can work on it. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide nêu đây là lý do phải chuẩn hoá: nhờ đó biểu diễn được mọi quan hệ trong cơ sở dữ liệu và ngôn ngữ truy vấn dùng được. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE5-v3/q2.png",
           "options": [
             {
-              "text": "Selective information extrapolation methods|||Selective information extrapolation methods"
+              "text": "Selective information extrapolation methods|||Phương pháp ngoại suy thông tin có chọn lọc"
             },
             {
-              "text": "Social, interpersonal, empathic, mental|||Social, interpersonal, empathic, mental"
+              "text": "Social, interpersonal, empathic, mental|||Xã hội, liên cá nhân, đồng cảm, tinh thần"
             },
             {
               "text": "Security information and event management|||Security information and event management (Quản lý thông tin và sự kiện bảo mật)"
             },
             {
-              "text": "Serial input to externalized modulation|||Serial input to externalized modulation"
+              "text": "Serial input to externalized modulation|||Đầu vào nối tiếp thành điều biến ra ngoài"
             }
           ],
           "correctIndexes": [
@@ -1369,7 +1369,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Holding ethical risk reviews at the very conception of a project catches issues before any resources are committed to design or development. (Verified against a reference-answer copy of this deck.)</p></div><div class=\"ml-vi\"><p>Tổ chức đánh giá rủi ro đạo đức ngay từ khi hình thành ý tưởng dự án giúp phát hiện vấn đề trước khi bất kỳ nguồn lực nào được đầu tư vào thiết kế hay phát triển. (Đã đối chiếu với bản đề có đáp án tham khảo.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Holding ethical risk reviews at the very conception of a project catches issues before any resources are committed to design or development. </p></div><div class=\"ml-vi\"><p>Tổ chức đánh giá rủi ro đạo đức ngay từ khi hình thành ý tưởng dự án giúp phát hiện vấn đề trước khi bất kỳ nguồn lực nào được đầu tư vào thiết kế hay phát triển. </p></div>"
         },
         {
           "kind": "MCQ",

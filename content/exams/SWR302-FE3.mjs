@@ -238,11 +238,11 @@ export default {
             }
           ],
           "correctIndexes": [
+            0,
             1,
-            2,
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The BA identifies stakeholders, documents requirements, and leads prioritization; business requirements are defined by the sponsor/management, not the BA.</p></div><div class=\"ml-vi\"><p>BA xác định bên liên quan, lập tài liệu yêu cầu và dẫn dắt sắp ưu tiên; yêu cầu nghiệp vụ do nhà tài trợ/quản lý định nghĩa, không phải BA.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The course slides list these tasks of a business analyst: define business requirements, identify stakeholders and user classes, document requirements. For prioritization the analyst facilitates; the verb &quot;lead&quot; goes with validation, so &quot;Lead requirements prioritization&quot; is the trap.</p></div><div class=\"ml-vi\"><p>Slide môn liệt kê việc của business analyst: xác định business requirements, xác định stakeholder và nhóm người dùng, viết tài liệu yêu cầu. Với việc xếp ưu tiên, họ chỉ hỗ trợ (facilitate); chữ &quot;lead&quot; đi với validation, nên &quot;Lead requirements prioritization&quot; là bẫy.</p></div>"
         },
         {
           "kind": "MCQ",

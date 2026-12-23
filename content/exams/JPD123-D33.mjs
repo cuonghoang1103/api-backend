@@ -811,7 +811,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Choose the correct answer among A, B, C, D to fill in the blank<br/>ヤマダ：5時に　えきで　会いましょう。<br/>キム：5時に　えきです＿＿＿＿＿＿＿＿＿＿＿。わかりました。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>ヤマダ：5時に　えきで　会いましょう。<br/>キム：5時に　えきです＿＿＿＿＿＿＿＿＿＿＿。わかりました。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q31.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q34.png",
           "options": [
             {
               "text": "ね|||ね"
@@ -835,7 +835,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Choose the correct answer among A, B, C, D to fill in the blank<br/>けさ、10時に　おきましたから、＿＿＿＿＿＿＿＿＿＿＿＿＿。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>けさ、10時に　おきましたから、＿＿＿＿＿＿＿＿＿＿＿＿＿。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q32.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q35.png",
           "options": [
             {
               "text": "あさごはんを　食べませんでした|||あさごはんを　食べませんでした"
@@ -859,7 +859,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Which kanji corresponds to the word in brackets【　】below? Choose the correct answer among A, B, C, D:<br/>来年、くにへ　【かえります】。</p></div><div class=\"ml-vi\"><p>Các từ trong ngoặc【　】dưới đây có chữ Hán tương ứng như thế nào? Hãy chọn đáp án đúng trong A, B, C, D:<br/>来年、くにへ　【かえります】。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q33.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q36.png",
           "options": [
             {
               "text": "帰ります|||帰ります"
@@ -883,7 +883,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Choose the correct answer among A, B, C, D to fill in the blank<br/>ランさん、この　りょうりの　（　　　　）かた　を　おしえてください。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>ランさん、この　りょうりの　（　　　　）かた　を　おしえてください。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q34.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q37.png",
           "options": [
             {
               "text": "つくります|||つくります"
@@ -907,7 +907,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>How is the kanji in the brackets【　】read? Choose the correct answer among A, B, C, D<br/>【毎日】ジュースを　のみます。</p></div><div class=\"ml-vi\"><p>Các chữ Hán trong ngoặc【　】có cách đọc tương ứng như thế nào? Hãy chọn đáp án đúng trong A, B, C, D<br/>【毎日】ジュースを　のみます。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q35.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q38.png",
           "options": [
             {
               "text": "まいしゅう|||まいしゅう"
@@ -931,7 +931,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Choose the correct answer among A, B, C, D to fill in the blank<br/>A：きのう、（　　　　）行(い)きましたか。<br/>B：いいえ、どこも　行きませんでした。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>A：きのう、（　　　　）行(い)きましたか。<br/>B：いいえ、どこも　行きませんでした。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q36.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q39.png",
           "options": [
             {
               "text": "どこか|||どこか"
@@ -955,7 +955,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Choose the correct answer among A, B, C, D to fill in the blank<br/>A：いっしょに　おまつりに　いきませんか。<br/>B：ぜひ＿＿＿＿＿＿＿＿＿＿</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>A：いっしょに　おまつりに　いきませんか。<br/>B：ぜひ＿＿＿＿＿＿＿＿＿＿</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q37.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q40.png",
           "options": [
             {
               "text": "いきたいです。|||いきたいです。"
@@ -979,7 +979,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Choose the correct answer among A, B, C, D to fill in the blank<br/>うちから　がっこうまで＿＿＿＿＿＿＿＿10ぷんです。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>うちから　がっこうまで＿＿＿＿＿＿＿＿10ぷんです。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q38.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q31.png",
           "options": [
             {
               "text": "バイク|||バイク"
@@ -1003,7 +1003,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Choose the correct answer among A, B, C, D to fill in the blank<br/>やきゅうを＿＿＿＿＿＿＿＿＿＿＿。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>やきゅうを＿＿＿＿＿＿＿＿＿＿＿。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q39.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q32.png",
           "options": [
             {
               "text": "します|||します"
@@ -1027,7 +1027,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Which word does NOT belong to the same group as the rest?<br/>①おいしい<br/>②ゆうめい<br/>③あまい<br/>④からい</p></div><div class=\"ml-vi\"><p>Từ nào có ý nghĩa KHÔNG CÙNG NHÓM với các từ còn lại.<br/>①おいしい<br/>②ゆうめい<br/>③あまい<br/>④からい</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q40.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D33/q33.png",
           "options": [
             {
               "text": "おいしい|||おいしい"

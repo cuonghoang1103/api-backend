@@ -482,9 +482,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The backward pass alone only computes late start/late finish dates. Determining float (LS-ES or LF-EF) and confirming the critical path requires combining these with the early start/early finish dates from the forward pass — the backward pass alone cannot determine both.</p></div><div class=\"ml-vi\"><p>Phép tính ngược một mình chỉ tính ra thời điểm bắt đầu trễ/kết thúc trễ. Để xác định độ trễ (LS-ES hoặc LF-EF) và xác nhận đường găng cần kết hợp với thời điểm bắt đầu sớm/kết thúc sớm từ phép tính xuôi — chỉ riêng phép tính ngược không thể xác định được cả hai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The forward pass gives the early dates and the backward pass gives the late dates. Late minus early is the float, and activities with zero float form the critical path.</p></div><div class=\"ml-vi\"><p>Lượt xuôi cho thời điểm sớm, lượt lùi cho thời điểm muộn. Muộn trừ sớm là float, các việc có float bằng 0 tạo thành đường găng.</p></div>"
         },
         {
           "kind": "MCQ",

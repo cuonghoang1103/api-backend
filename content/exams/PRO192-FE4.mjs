@@ -1001,7 +1001,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<p>What must be implemented when storing custom objects in a TreeSet to ensure proper ordering?</p>|||<p>Phải cài đặt (implement) cái gì khi lưu các đối tượng tự định nghĩa (custom object) vào một TreeSet để bảo đảm thứ tự sắp xếp đúng?</p>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE4/q41.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "The compareTo() method from the Comparable interface.|||Phương thức compareTo() của interface Comparable."

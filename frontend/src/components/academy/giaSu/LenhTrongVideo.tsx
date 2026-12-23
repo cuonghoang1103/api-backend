@@ -21,6 +21,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from '
 import { Check, ChevronDown, Copy, TerminalSquare } from 'lucide-react';
 import { videoHocApi, type MucLenhVideo } from '@/lib/api';
 import { moc } from '@/lib/mocThoiGian';
+import { useNoi } from '@/lib/noi';
 import './giaSu.css';
 import './lenhVideo.css';
 
@@ -54,9 +55,10 @@ function kyHieuNhac(nhac: string | undefined): string {
 }
 
 function NutChep({ chu }: { chu: string }) {
+  const noi = useNoi();
   const [xong, datXong] = useState(false);
   return (
-    <button type="button" className="lv-chep" title={xong ? 'Đã chép' : 'Chép'} aria-label="Chép"
+    <button type="button" className="lv-chep" title={xong ? noi('Đã chép', 'Copied') : noi('Chép', 'Copy')} aria-label={noi('Chép', 'Copy')}
       onClick={async () => {
         try { await navigator.clipboard.writeText(chu); datXong(true); window.setTimeout(() => datXong(false), 1600); } catch { /* trình duyệt chặn clipboard */ }
       }}>
@@ -66,6 +68,7 @@ function NutChep({ chu }: { chu: string }) {
 }
 
 function KhoiLenh({ m }: { m: MucLenhVideo }) {
+  const noi = useNoi();
   return (
     <>
       <div className="lv-khoi">
@@ -80,10 +83,10 @@ function KhoiLenh({ m }: { m: MucLenhVideo }) {
           ))}
         </dl>
       )}
-      {m.ketQua && <p className="lv-phu"><b>Kết quả: </b>{chuCoMa(m.ketQua)}</p>}
+      {m.ketQua && <p className="lv-phu"><b>{noi('Kết quả', 'Result')}: </b>{chuCoMa(m.ketQua)}</p>}
       {!!m.ra?.length && (
         <details className="lv-ra">
-          <summary>Output trên video ({m.ra.length} dòng)</summary>
+          <summary>{noi(`Output trên video (${m.ra.length} dòng)`, `Output in the video (${m.ra.length} lines)`)}</summary>
           <pre>{m.ra.join('\n')}</pre>
         </details>
       )}
@@ -92,6 +95,7 @@ function KhoiLenh({ m }: { m: MucLenhVideo }) {
 }
 
 function KhoiMa({ m }: { m: MucLenhVideo }) {
+  const noi = useNoi();
   const dong = useMemo(() => String(m.ma ?? '').split('\n'), [m.ma]);
   const chuThich = useMemo(() => new Map((m.dong ?? []).map((d) => [d.so, d.giai])), [m.dong]);
   return (
@@ -112,7 +116,7 @@ function KhoiMa({ m }: { m: MucLenhVideo }) {
       </div>
       <p className="lv-giai">{chuCoMa(m.giai)}</p>
       {!!m.sua?.length && (
-        <p className="lv-phu"><b>Đã sửa trong video: </b>
+        <p className="lv-phu"><b>{noi('Đã sửa trong video', 'Changed in the video')}: </b>
           {m.sua.map((z, i) => <Fragment key={i}>{i ? ' · ' : ''}<code>{z.truoc.trim()}</code> → <code>{z.sau.trim()}</code></Fragment>)}
         </p>
       )}
@@ -127,6 +131,7 @@ export default function LenhTrongVideo({ lessonId, track, layGiay, tua }: {
   /** Tua (trang học tự cuộn tới khung video). */
   tua: (giay: number) => void;
 }) {
+  const noi = useNoi();
   const khoa = `${lessonId}:${track}`;
   const [duLieu, datDuLieu] = useState<{ khoa: string; items: MucLenhVideo[] } | null>(null);
   useEffect(() => {
@@ -164,17 +169,17 @@ export default function LenhTrongVideo({ lessonId, track, layGiay, tua }: {
 
   if (!items.length) return null;
 
-  const tom = [dem.lenh ? `${dem.lenh} lệnh` : '', dem.ma ? `${dem.ma} khối code` : ''].filter(Boolean).join(' · ');
+  const tom = [dem.lenh ? `${dem.lenh} ${noi('lệnh', dem.lenh === 1 ? 'command' : 'commands')}` : '', dem.ma ? `${dem.ma} ${noi('khối code', dem.ma === 1 ? 'code block' : 'code blocks')}` : ''].filter(Boolean).join(' · ');
   return (
-    <section className="gsb mt-3 overflow-hidden rounded-2xl" aria-label="Lệnh và code trong video"
+    <section className="gsb mt-3 overflow-hidden rounded-2xl" aria-label={noi('Lệnh và code trong video', 'Commands and code in the video')}
       style={{ border: '1px solid var(--border-color)', background: 'var(--bg-card)' }}>
       <button type="button" onClick={() => datMo((v) => !v)} aria-expanded={mo}
         className="flex w-full flex-wrap items-center gap-2 px-3 py-2.5 text-left text-sm font-semibold" style={{ color: 'var(--gsb-chu)' }}>
         <TerminalSquare size={16} style={{ color: 'var(--gsb-nhan)' }} />
-        <span>Lệnh &amp; code trong video</span>
+        <span>{noi('Lệnh & code trong video', 'Commands & code in the video')}</span>
         <span className="gsb-huy-hieu">{tom}</span>
         <span className="ml-auto hidden text-xs font-normal sm:inline" style={{ color: 'var(--gsb-chu-3)' }}>
-          {mo ? 'Thu gọn' : 'Bấm để xem từng lệnh làm gì'}
+          {mo ? noi('Thu gọn', 'Collapse') : noi('Bấm để xem từng lệnh làm gì', 'Click to see what each command does')}
         </span>
         <ChevronDown size={15} className={mo ? 'rotate-180 transition-transform' : 'transition-transform'} />
       </button>
@@ -183,7 +188,7 @@ export default function LenhTrongVideo({ lessonId, track, layGiay, tua }: {
           {items.map((m, i) => (
             <li key={`${m.t}-${i}`} className="lv-muc" data-dang={i === dang ? '1' : undefined}>
               <div className="lv-dau">
-                <button type="button" className="lv-moc" onClick={() => tua(m.t)} title={`Tua tới ${moc(m.t)}`}>{moc(m.t)}</button>
+                <button type="button" className="lv-moc" onClick={() => tua(m.t)} title={`${noi('Tua tới', 'Jump to')} ${moc(m.t)}`}>{moc(m.t)}</button>
                 <span className="lv-nhan">{m.loai === 'lenh' ? 'Terminal' : (m.tep ?? (m.ngon ? m.ngon.toUpperCase() : 'Code'))}</span>
                 {m.canh && <span className="lv-canh" title={m.canh}>{m.canh}</span>}
               </div>

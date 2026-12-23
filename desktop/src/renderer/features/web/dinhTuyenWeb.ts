@@ -183,15 +183,19 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
      `/code-lab/:trackSlug/:exerciseSlug`. Đảo thứ tự là "phong-lab" bị đọc
      thành slug track — trang mở ra rồi báo "không tìm thấy track", hỏng CÂM. */
   /* 28/10/2026 — phòng lab mô phỏng: CPU "Máy tính từ số 0", 3D hành trình vào máy tính, OS. Tĩnh `/cpu-lab/3d` trước. */
-  /* 22/11/2026 — Phòng thi mô phỏng (phần web của Exam Room; `/exam` còn lại là màn native PhongThiPage).
+  /* 22/11/2026 — phần web của Phòng thi (`/exam`, `/exam/<số>`, `/exam/attempt/<số>` là màn native PhongThiPage).
+     23/12/2026 — web gộp còn một phòng thi: `/exam/phong/<lượt>` và trang môn `/exam/<mã môn>` (nativePageFor rẽ theo chữ cái đầu).
      page.tsx web là server component ⇒ nạp thẳng component client. */
   { mau: '/exam/mo-phong', nap: () => import('@/app/exam/mo-phong/MoPhongClient') },
   { mau: '/exam/mo-phong/fe/:attemptId', nap: () => import('../exam/moPhongTuyen').then((m) => ({ default: m.ThiFeTuyen })) },
   { mau: '/exam/mo-phong/pe/:attemptId', nap: () => import('../exam/moPhongTuyen').then((m) => ({ default: m.ThiPeTuyen })) },
+  { mau: '/exam/phong/:attemptId', nap: () => import('../exam/moPhongTuyen').then((m) => ({ default: m.ThiFeTuyen })) },
+  { mau: '/exam/:ma', nap: () => import('../exam/moPhongTuyen').then((m) => ({ default: m.MonTuyen })) },
   { mau: '/cpu-lab/3d', nap: () => import('@/app/cpu-lab/3d/page') },
   { mau: '/cpu-lab', nap: () => import('@/app/cpu-lab/page') },
   { mau: '/os-lab', nap: () => import('@/app/os-lab/page') },
   { mau: '/net-lab', nap: () => import('@/app/net-lab/page') },
+  { mau: '/dev-lab', nap: () => import('@/app/dev-lab/page') },
   { mau: '/code-lab', nap: () => import('@/app/code-lab/page') },
   { mau: '/code-lab/search', nap: () => import('@/app/code-lab/search/page') },
   { mau: '/code-lab/phong-lab', nap: () => import('@/app/code-lab/phong-lab/page') },
@@ -470,10 +474,10 @@ export const GOC_WEB: readonly string[] = [
   '/tu-dien-lenh', '/bo-cong-cu',
   /* Khám phá cùng CuongMini (30/11/2026). */
   '/kham-pha',
-  /* Phòng lab mô phỏng (01/11/2026): `/cpu-lab` (+ `/cpu-lab/3d`), `/os-lab`, `/net-lab`. */
-  '/cpu-lab', '/os-lab', '/net-lab',
+  /* Phòng lab mô phỏng (01/11/2026): `/cpu-lab` (+ `/cpu-lab/3d`), `/os-lab`, `/net-lab`, `/dev-lab`. */
+  '/cpu-lab', '/os-lab', '/net-lab', '/dev-lab',
   /* Phòng thi mô phỏng (22/11/2026) — cây con web bên trong màn native `/exam`. */
-  '/exam/mo-phong',
+  '/exam/mo-phong', '/exam/phong',
   /* Học viện + Courses — cả cây là trang web từ 08/11/2026 (trước đó `/academy`, `/courses` là màn native). */
   '/academy', '/courses',
   /* CT Work — cả cây, gồm hai đường công khai `invite/*` và `share/*`. */

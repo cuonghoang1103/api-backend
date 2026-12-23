@@ -281,12 +281,7 @@ html.theme-dark .exam-blob { opacity: .28; }
 .exam-root .rich-content .katex { font-size: 1.05em; }
 
 /* Mermaid diagram wrapper (post-rendered SVG) */
-.exam-mermaid {
-  display: flex; justify-content: center; overflow-x: auto;
-  border: 1px solid var(--border-color); border-radius: 12px;
-  background: #0d1117; padding: 14px; margin: 12px 0;
-}
-.exam-mermaid svg { max-width: 100%; height: auto; }
+.exam-mermaid { margin: 12px 0; }
 .exam-mermaid-fail {
   border: 1px dashed var(--border-color); border-radius: 10px;
   padding: 12px; text-align: center; font-size: 12px; color: var(--text-muted); margin: 12px 0;
@@ -296,3 +291,16 @@ html.theme-dark .exam-blob { opacity: .28; }
 .exam-note { width: 100%; border: 1px dashed var(--border-color); border-radius: 10px; background: var(--bg-surface);
   padding: 8px 10px; font-size: 13px; color: var(--text-primary); outline: none; resize: vertical; min-height: 38px; }
 .exam-note:focus { border-color: var(--exam-accent); border-style: solid; }
+
+/* ── Đề chỉ có ảnh trang đề gốc: hàng nút A, B, C… dưới ảnh (EX-02) ── */
+.exam-chu-cai { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 10px; }
+.exam-chu-cai button { min-height: 56px; border-radius: 12px; border: 1.5px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-size: 18px; font-weight: 700; }
+.exam-chu-cai button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.exam-chu-cai button[data-selected="true"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-card); }
+.exam-chu-cai button[data-state="dung"] { background: #047857; border-color: #047857; color: #fff; }
+.exam-chu-cai button[data-state="sai"] { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+
+/* Đang làm bài: ẩn thanh web; tính giờ thì ẩn cả nút CuongMini nổi (EX-10). Lớp do useAnKhungWeb gắn lên <html>. */
+html.phong-thi-kin .app-top-nav, html.phong-thi-kin .app-bottom-nav, html.phong-thi-kin .music-bar-fixed { display: none !important; }
+html.phong-thi-kin { --app-nav-h: 0px; }
+html.phong-thi-tinh-gio .ai-robot-fab { display: none !important; }

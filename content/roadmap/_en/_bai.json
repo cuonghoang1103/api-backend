@@ -1531,6 +1531,10 @@
   "ten": "Quiz 7 — Functional & type hints",
   "nguon": "Advanced Python with OOP · Chapter 7"
  },
+ "/courses/authentication/learn?lessonSlug=auth-0-2-ba-bai-toan|0.2 — Ba bài toán trốn trong chữ \"đăng nhập\"": {
+  "ten": "0.2 — Three problems hiding in the word \"login\"",
+  "nguon": "Authentication · Section 0"
+ },
  "/courses/authentication/learn?lessonSlug=auth-0-8-bat-dau-tai-day|Bắt đầu tại đây (1/2) — Xác thực là gì, ra đời thế nào, và vì sao nó quan trọng với bạn": {
   "ten": "Start here (1/2) — What authentication is, where it came from, and why it matters to you",
   "nguon": "Authentication · Section 0"
@@ -3573,6 +3577,10 @@
  },
  "/courses/deploy-vps/learn?lessonSlug=deploy-9-1-do-cai-gi|9.1 — Đo cái gì, và con số NÓI DỐI": {
   "ten": "9.1 — What to measure, and the number that lies",
+  "nguon": "Deploy to a VPS · Chapter 9"
+ },
+ "/courses/deploy-vps/learn?lessonSlug=deploy-9-3-log|9.3 — Log TRẢ LỜI ĐƯỢC câu hỏi": {
+  "ten": "9.3 — Logs that answer questions",
   "nguon": "Deploy to a VPS · Chapter 9"
  },
  "/courses/deploy-vps/learn?lessonSlug=deploy-9-4-bao-dong|9.4 — Báo động theo XU HƯỚNG, không theo ngưỡng": {
@@ -6201,6 +6209,10 @@
  },
  "/courses/github-actions/learn?lessonSlug=ga-9-1-push-de-deploy|9.1 — Push-để-deploy, và hai sự cố đã kết liễu nó ở đây": {
   "ten": "9.1 — Push-to-deploy, and the two outages that ended it here",
+  "nguon": "GitHub Actions · Chapter 9"
+ },
+ "/courses/github-actions/learn?lessonSlug=ga-9-2-o-dau|9.2 — Dựng ở đây, ship ở kia, và các bước nên chạy ở đâu": {
+  "ten": "9.2 — Build here, ship there, and where things should run",
   "nguon": "GitHub Actions · Chapter 9"
  },
  "/courses/github-actions/learn?lessonSlug=ga-9-3-rollback|9.3 — Rollback, cái nhánh bạn không bao giờ đi là cái nhánh đang hỏng": {
@@ -10911,6 +10923,10 @@
   "ten": "2.6 — Chapter 2 quiz",
   "nguon": "Observability & Monitoring (Node.js on a VPS) · Chapter 2"
  },
+ "/courses/observability-monitoring/learn?lessonSlug=obs-3-1-id-di-den-hu-vo|3.1 — Cái id chẳng đi tới đâu": {
+  "ten": "3.1 — The id that goes nowhere",
+  "nguon": "Observability & Monitoring (Node.js on a VPS) · Chapter 3"
+ },
  "/courses/observability-monitoring/learn?lessonSlug=obs-3-4-trace-context|3.4 — W3C Trace Context: cái id mà người khác cũng hiểu": {
   "ten": "3.4 — W3C Trace Context: the id that other people understand",
   "nguon": "Observability & Monitoring (Node.js on a VPS) · Chapter 3"
@@ -13563,6 +13579,14 @@
   "ten": "1.7 — Chapter 1 quiz",
   "nguon": "Software Architecture · Chapter 1"
  },
+ "/courses/software-architecture/learn?lessonSlug=swarch-2-1-c4|2.1 — Mô hình C4: ngữ cảnh, container, component, code": {
+  "ten": "2.1 — The C4 model: context, containers, components, code",
+  "nguon": "Software Architecture · Chapter 2"
+ },
+ "/courses/software-architecture/learn?lessonSlug=swarch-2-3-adr|2.3 — Architecture Decision Record chuyên sâu: mẫu, vòng đời và review": {
+  "ten": "2.3 — Architecture Decision Records in depth: templates, lifecycle and review",
+  "nguon": "Software Architecture · Chapter 2"
+ },
  "/courses/software-architecture/learn?lessonSlug=swarch-3-1-layered|3.1 — Nhìn lại kiến trúc phân tầng: khi nào ổn và mục ruỗng ra sao": {
   "ten": "3.1 — Layered architecture revisited: when it works and how it rots",
   "nguon": "Software Architecture · Chapter 3"
@@ -13687,6 +13711,10 @@
   "ten": "3.1 — Elicitation techniques: interview, workshop, observation, questionnaire, prototype",
   "nguon": "Software Requirements · Chapter 3"
  },
+ "/courses/software-requirements/learn?lessonSlug=swr302-4-1-use-case-user-story|4.1 — Use case & user story": {
+  "ten": "4.1 — Use cases & user stories",
+  "nguon": "Software Requirements · Chapter 4"
+ },
  "/courses/software-requirements/learn?lessonSlug=swr302-4b-1-ch4-role-tasks|4B.1 — Slide: vai trò BA và mười nhiệm vụ của BA (Ch.4 · 1–15)": {
   "ten": "4B.1 — Slides: the BA role and the ten BA tasks (Ch.4 · 1–15)",
   "nguon": "Software Requirements"
@@ -13706,6 +13734,14 @@
  "/courses/software-requirements/learn?lessonSlug=swr302-6-4-ch17-testing-acceptance|6.4 — Slide: test yêu cầu & acceptance criteria (Ch.17 · 25–28)": {
   "ten": "6.4 — Slides: testing requirements & acceptance criteria (Ch.17 · 25–28)",
   "nguon": "Software Requirements · Chapter 6"
+ },
+ "/courses/software-requirements/learn?lessonSlug=swr302-7-1-change-control|7.1 — Baseline, đánh phiên bản & kiểm soát thay đổi": {
+  "ten": "7.1 — Baseline, versioning & change control",
+  "nguon": "Software Requirements · Chapter 7"
+ },
+ "/courses/software-requirements/learn?lessonSlug=swr302-7-2-traceability|7.2 — Truy vết yêu cầu (traceability)": {
+  "ten": "7.2 — Requirements traceability",
+  "nguon": "Software Requirements · Chapter 7"
  },
  "/courses/software-requirements/learn?lessonSlug=swr302-lab-swimlane|L.3 — Swimlane: ai làm gì, theo thứ tự nào": {
   "ten": "L.3 — Swimlane: who does what, in what order",
@@ -14379,6 +14415,10 @@
   "ten": "1.3 — Cost modelling: VPS vs cloud vs managed services",
   "nguon": "System Design in Practice · Chapter 1"
  },
+ "/courses/system-design/learn?lessonSlug=sysd-1-4-slo-budget|1.4 — SLO, ngân sách lỗi và thiết kế cho hỏng hóc": {
+  "ten": "1.4 — SLOs, error budgets and designing for failure",
+  "nguon": "System Design in Practice · Chapter 1"
+ },
  "/courses/system-design/learn?lessonSlug=sysd-1-5-lab|1.5 — 🧪 Lab 1: Kiểm toán Năng lực, Chi phí & SLO (DormShuttle) & 🛠 Mốc dự án 1": {
   "ten": "1.5 — 🧪 Lab 1: Capacity, Cost & SLO Audit (DormShuttle) & 🛠 Milestone 1",
   "nguon": "System Design in Practice · Chapter 1"
@@ -14397,6 +14437,10 @@
  },
  "/courses/system-design/learn?lessonSlug=sysd-3-2-cache|3.2 — Mẫu cache: aside, read/write-through, write-behind; giẫm đạp và hot key": {
   "ten": "3.2 — Cache patterns: aside, read/write-through, write-behind; stampede and hot keys",
+  "nguon": "System Design in Practice · Chapter 3"
+ },
+ "/courses/system-design/learn?lessonSlug=sysd-3-3-hang-doi|3.3 — Hàng đợi, nhật ký và pub/sub": {
+  "ten": "3.3 — Queues vs logs vs pub/sub",
   "nguon": "System Design in Practice · Chapter 3"
  },
  "/courses/system-design/learn?lessonSlug=sysd-3-5-dinh-danh|3.5 — Sinh định danh: UUIDv7, Snowflake, ULID, sequence": {
@@ -15813,6 +15857,10 @@
  },
  "/courses/web-security/learn?lessonSlug=sec-0-1-phong-thi-nghiem|0.1 — Phòng thí nghiệm an toàn: app cố ý có lỗ trong Docker": {
   "ten": "0.1 — A safe lab: a deliberately vulnerable app in Docker",
+  "nguon": "Web Security · Section 0"
+ },
+ "/courses/web-security/learn?lessonSlug=sec-0-2-mo-hinh-de-doa|0.2 — Mô hình hoá mối đe doạ trong 20 phút": {
+  "ten": "0.2 — Threat modelling in 20 minutes",
   "nguon": "Web Security · Section 0"
  },
  "/courses/web-security/learn?lessonSlug=sec-0-4-quiz|0.4 — Kiểm tra Chương 0": {

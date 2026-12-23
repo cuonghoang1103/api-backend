@@ -66,9 +66,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Marked answer is D. (Note: standard ISTQB key for this classic question is B &#39;Auditing conformance to ISO9001&#39;, since D is status accounting — part of CM. The image shows D marked.)</p></div><div class=\"ml-vi\"><p>Đáp án được đánh dấu là D. (Lưu ý: đáp án chuẩn ISTQB cho câu kinh điển này thường là B &#39;Kiểm toán tuân thủ ISO9001&#39;, vì D là kế toán trạng thái — vốn thuộc quản lý cấu hình. Ảnh đánh dấu D.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Configuration management covers identification of items and versions, controlled library access, records of changes over time and status accounting. Auditing against ISO 9001 checks the quality system of a company, which is quality assurance work.</p></div><div class=\"ml-vi\"><p>Quản lý cấu hình gồm định danh mục và phiên bản, kiểm soát truy cập kho, ghi lại thay đổi theo thời gian và báo cáo trạng thái. Đánh giá theo ISO 9001 là kiểm hệ thống chất lượng của công ty, thuộc đảm bảo chất lượng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -167,16 +167,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE17/q7.png",
           "options": [
             {
-              "text": "Login Browse Basket Checkout Basket Logout.|||Login Browse Basket Checkout Basket Logout."
+              "text": "Login Browse Basket Checkout Basket Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Đăng xuất (Login Browse Basket Checkout Basket Logout)."
             },
             {
-              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Login Browse Basket Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Browse Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Pay Logout.|||Login Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Login Browse Basket Checkout Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Basket Checkout Pay Logout)."
             }
           ],
           "correctIndexes": [
@@ -1289,10 +1289,10 @@ export default {
               "text": "Plan, Do, Correct, Act|||Plan, Do, Correct, Act"
             },
             {
-              "text": "Plan, Debug, Check, Act|||Plan, Debug, Check, Act"
+              "text": "Plan, Debug, Check, Act|||Lập kế hoạch (Plan), Gỡ lỗi (Debug), Kiểm tra (Check), Hành động (Act)"
             },
             {
-              "text": "Plan, Do, Check, Accept|||Plan, Do, Check, Accept"
+              "text": "Plan, Do, Check, Accept|||Lập kế hoạch (Plan), Thực hiện (Do), Kiểm tra (Check), Chấp nhận (Accept)"
             }
           ],
           "correctIndexes": [

@@ -352,7 +352,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>This question repeats question 1 verbatim in the original paper. A state-dependent control object encapsulates a statechart and executes it: events come in, the statechart determines the next state, and the actions attached to the transition are fired.</p></div><div class=\"ml-vi\"><p>Câu này lặp lại nguyên văn câu 1 trong đề gốc. Đối tượng điều khiển phụ thuộc trạng thái đóng gói một statechart và THỰC THI nó: sự kiện đi vào, statechart xác định trạng thái kế tiếp, rồi các hành động gắn với chuyển tiếp được kích hoạt.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This question repeats question 1 verbatim in the original paper. A state-dependent control object encapsulates a statechart and executes it: events come in, the statechart determines the next state, and the actions attached to the transition are fired.</p></div><div class=\"ml-vi\"><p>Đối tượng điều khiển phụ thuộc trạng thái đóng gói một statechart và THỰC THI nó: sự kiện đi vào, statechart xác định trạng thái kế tiếp, rồi các hành động gắn với chuyển tiếp được kích hoạt.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -412,7 +412,7 @@ export default {
               "text": "A manager object|||Một đối tượng quản lý (manager object)"
             },
             {
-              "text": "A coordinator object makes its decision based on the input it receives and is not state-de… (the original scan is cut off at the right edge)|||Đối tượng điều phối ra quyết định dựa trên dữ liệu đầu vào nó nhận được và KHÔNG phụ thuộc trạng thái (ảnh đề gốc bị cắt ở mép phải, chữ cuối là &quot;state-dependent&quot;)"
+              "text": "A coordinator object makes its decision based on the input it receives and is not state-de…|||Đối tượng điều phối ra quyết định dựa trên dữ liệu đầu vào nó nhận được và KHÔNG phụ thuộc trạng thái…"
             },
             {
               "text": "A decision-making object|||Một đối tượng ra quyết định"
@@ -577,7 +577,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/PT1/q24.png",
           "options": [
             {
-              "text": "Functional requirements of the system are described in terms of functions, inputs, and ou… (the original scan is cut off at the right edge; the word is &quot;outputs&quot;)|||Yêu cầu chức năng của hệ thống được mô tả theo hàm, đầu vào và đầu ra (ảnh đề gốc bị cắt ở mép phải, chữ cuối là &quot;outputs&quot;)"
+              "text": "Functional requirements of the system are described in terms of functions, inputs, and outputs.|||Yêu cầu chức năng của hệ thống được mô tả theo các hàm, đầu vào và đầu ra."
             },
             {
               "text": "Functional requirements of the system are described in terms of actors and use cases.|||Yêu cầu chức năng của hệ thống được mô tả theo TÁC NHÂN và CA SỬ DỤNG."
@@ -625,13 +625,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/PT1/q26.png",
           "options": [
             {
-              "text": "It allows defining a new BUILDING BLOCK that is derived from an existing UML modeling element … the modeler&#39;s problem (the original scan is cut off at the right edge)|||Cho phép định nghĩa một KHỐI XÂY DỰNG (building block) mới, DẪN XUẤT từ một phần tử mô hình hoá UML đã có … bài toán của người mô hình hoá (ảnh đề gốc bị cắt ở mép phải)"
+              "text": "It allows defining a new BUILDING BLOCK that is derived from an existing UML modeling element… the modeler&#39;s problem…|||Cho phép định nghĩa một KHỐI XÂY DỰNG (building block) mới, DẪN XUẤT từ một phần tử mô hình hoá UML đã có… bài toán của người mô hình hoá…"
             },
             {
-              "text": "It allows defining a new BUILDING BLOCK that is not based on existing UML modeling elemen… (cut off)|||Cho phép định nghĩa một KHỐI XÂY DỰNG mới, KHÔNG dựa trên phần tử mô hình hoá UML nào đã có… (bị cắt)"
+              "text": "It allows defining a new BUILDING BLOCK that is not based on existing UML modeling elemen…|||Cho phép định nghĩa một KHỐI XÂY DỰNG mới, KHÔNG dựa trên phần tử mô hình hoá UML nào đã có…"
             },
             {
-              "text": "It allows defining a new ELEMENT that is derived from an existing UML modeling element b… modeler&#39;s problem (cut off)|||Cho phép định nghĩa một PHẦN TỬ mới, dẫn xuất từ một phần tử mô hình hoá UML đã có… bài toán của người mô hình hoá (bị cắt)"
+              "text": "It allows defining a new ELEMENT that is derived from an existing UML modeling element b… modeler&#39;s problem…|||Cho phép định nghĩa một PHẦN TỬ mới, dẫn xuất từ một phần tử mô hình hoá UML đã có… bài toán của người mô hình hoá…"
             },
             {
               "text": "It allows defining a new ELEMENT that is not based on existing UML modeling elements|||Cho phép định nghĩa một PHẦN TỬ mới, KHÔNG dựa trên các phần tử mô hình hoá UML đã có"
@@ -664,7 +664,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between one or more actors and the system, seen entirely from outside — it delivers a result of value to the actor. Option C looks inside the system at objects, which is what an interaction diagram does, not a use case. Option D says &quot;of … to the system&quot;, making it one-directional; a use case is a dialogue, with responses coming back. Option A misreads &quot;case&quot; as &quot;case study&quot;.</p></div><div class=\"ml-vi\"><p>Ca sử dụng mô tả một trình tự tương tác giữa một hay nhiều TÁC NHÂN và HỆ THỐNG, nhìn hoàn toàn từ bên ngoài, và mang lại một kết quả có giá trị cho tác nhân. Phương án C nhìn vào bên trong hệ thống, tới các đối tượng — đó là việc của biểu đồ tương tác, không phải ca sử dụng. Phương án D nói &quot;từ tác nhân TỚI hệ thống&quot;, thành một chiều; trong khi ca sử dụng là một cuộc đối thoại, có phản hồi trả lại. Phương án A hiểu nhầm chữ &quot;case&quot; thành &quot;case study&quot;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between one or more actors and the system, seen entirely from outside — it delivers a result of value to the actor. Option C looks inside the system at objects, which is what an interaction diagram does, not a use case. Option D says &quot;of … to the system&quot;, making it one-directional; a use case is a dialogue, with responses coming back. Option A misreads &quot;case&quot; as &quot;case study&quot;.</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 6) gives &quot;between the user and the objects in the system&quot;, but the chapter itself says &quot;between the actor and the system&quot;. A use case treats the system as a black box, so the marked answer follows the chapter.</p></div><div class=\"ml-vi\"><p>Ca sử dụng mô tả một trình tự tương tác giữa một hay nhiều TÁC NHÂN và HỆ THỐNG, nhìn hoàn toàn từ bên ngoài, và mang lại một kết quả có giá trị cho tác nhân. Phương án C nhìn vào bên trong hệ thống, tới các đối tượng — đó là việc của biểu đồ tương tác, không phải ca sử dụng. Phương án D nói &quot;từ tác nhân TỚI hệ thống&quot;, thành một chiều; trong khi ca sử dụng là một cuộc đối thoại, có phản hồi trả lại. Phương án A hiểu nhầm chữ &quot;case&quot; thành &quot;case study&quot;.</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 6) chọn &quot;between the user and the objects in the system&quot;, nhưng nội dung chương lại ghi &quot;giữa actor và hệ thống&quot;. Use case xem hệ thống là hộp đen, nên đáp án chấm theo nội dung chương.</p></div>"
         },
         {
           "kind": "MCQ",

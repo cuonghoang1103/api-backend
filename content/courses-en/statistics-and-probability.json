@@ -1,0 +1,20 @@
+{
+"0738c1561ef33f04": "A probability and statistics course for engineering: the principles of probability, distributions (discrete and continuous), descriptive statistics, and statistical inference: estimation, confidence intervals, hypothesis testing, regression and correlation. Every lesson gives the COMPLETE formulas, explains each symbol, shows how to apply them, and includes detailed worked examples. Hands-on work uses Excel/Python. Prerequisite: MAE101 or MAC101.",
+"1022852d644a4ffe": "The 15% grade component in the syllabus (CLO7–CLO9, 5 hours, open-ended task). The tools the syllabus names are Excel with the DDXL add-on and Maxima; Python here is an optional extension.",
+"13d5da39808fcbbe": "The final exam: 35% of the grade, 60 minutes, auto-graded, a score of at least 4 is REQUIRED. This section has the outline and sample questions; real papers will be added once the exam room page is ready.",
+"2a474b4755b12289": "Prerequisite: pass MAE101 or MAC101 (solid calculus: derivatives, integrals, Σ sums). You need Microsoft Excel (the DDXL add-on is recommended) or Python (numpy/scipy/pandas).",
+"3489e50081b3df95": "The full 5-step procedure, test statistic formulas (z and t), decision rules, p-value, and Type I/II errors.",
+"3af4f5e9abdf9843": "The complete normal distribution: z-standardization, reading the z table, and computing probabilities over an interval.",
+"4ac8c2342812112c": "Population vs sample, types of variables, the two branches of statistics, and summation notation Σ.",
+"817e67e468cddaab": "The complete set of formulas: mean, median, mode, range, variance, standard deviation, quartiles, IQR, CV.",
+"95d0565c6c4ffb11": "Comparing two populations: the difference of two means (3 cases), the difference of two proportions, and paired samples. This is the largest part of PT3.",
+"a48810eb21c63f2e": "The complete set of formulas: expected value and variance, the binomial and Poisson distributions, with usage and examples.",
+"b1728beb7b3973b4": "The complete set of formulas: the correlation coefficient r, the regression line (slope and intercept), R² and prediction.",
+"c24e38d2e864750b": "Standard error, the Central Limit Theorem, and the z formula for a sample mean, the foundation of inference.",
+"c40b580eba8f9d29": "The complete set of probability formulas: classical, addition/multiplication rules, conditional, independence, Bayes and combinations.",
+"e1f369a7b5f554bd": "The complete set of formulas: CI for a mean (z and t), CI for a proportion, margin of error, and sample size.",
+"ea69e972f6c1e31c": "The complete set of formulas, a decision tree for choosing a formula, counting and extra distributions, and a sample FE paper with solutions.",
+"eb0af4f4e5438d72": "All the probability formulas (classical, addition, conditional, multiplication, Bayes, combinatorics); expectation and variance; the binomial, Poisson and normal distributions (with z standardization); complete descriptive statistics (mean, median, mode, variance, standard deviation, quartiles, IQR, coefficient of variation); sampling distributions and the CLT; confidence intervals (z and t, proportions, sample size); hypothesis testing (z-test, t-test, p-value); linear regression (r, slope, R²), with each formula accompanied by how to use it and an example.",
+"f1a9f4b6857c1bd6": "Read this first: what the subject is, passing requirements, learning outcomes (CLOs) and tools.",
+"f9c874573bdfdc4f": "Three sets of papers matching the three Progress tests, with every question worked through to the numbers and no step skipped."
+}

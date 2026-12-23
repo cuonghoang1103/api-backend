@@ -48,7 +48,7 @@ export const o = (en, vi, loai = '') => k((n) => `<div class="callout${loai ? ` 
 export const dong = (...b) => k((n) => `<div class="lz-flow">\n${b.map(([a, t, d]) => `  <div class="lz-step"><div class="lz-k">${md(L(a, n))}</div><div class="lz-t">${md(L(t, n))}</div><div class="lz-d">${md(L(d, n))}</div></div>`).join('\n')}\n</div>`);
 export const tang = (...b) => k((n) => `<div class="lz-stack">\n${b.map(([t, d]) => `  <div class="lz-layer"><span class="lz-lname">${md(L(t, n))}</span><span class="lz-lnote">${md(L(d, n))}</span></div>`).join('\n')}\n</div>`);
 export const KHOI_MA = [];
-export const hinh = (en, vi) => k((n) => `<div class="diagram">${esc(gon(n ? (vi ?? en) : en).trimEnd())}</div>`);
+export const hinh = (en, vi) => (KHOI_MA.push(['hinh', en], ['hinh', vi ?? en]), k((n) => `<div class="diagram">${esc(gon(n ? (vi ?? en) : en).trimEnd())}</div>`));
 export const ma = (lang, src, ten) => (KHOI_MA.push([lang, src]), k((n) => `${ten ? `<p><code>${esc(ten)}</code></p>\n` : ''}<pre><code class="language-${lang}">${esc(gon(chon(src, n)).trimEnd())}</code></pre>`));
 
 // ─── khối chạy thật ─────────────────────────────────────────────────────────
@@ -66,13 +66,14 @@ const tepHtml = (ten, src, n) => `<p><code>${esc(ten)}</code></p>\n<pre><code cl
 /**
  * Chạy tệp thật. { id, tep: { 'a.py': '…' }, lenh: 'python3 a.py' | […], go: 'dòng gõ vào\n', an: ['tệp không hiện mã'], cat: số dòng output tối đa }
  * `go` ⇒ chạy trong pty, chữ gõ hiện trong output như ngoài đời. Lệnh kết thúc bằng ` ⟨2⟩` ⇒ chỉ hiện 2 dòng cuối, trước đó là "…".
+ * `motLan: true` ⇒ khối ĐO GIỜ: chỉ chạy một lần, bản EN và VI dùng chung một bộ số.
  * `win` = lệnh tương ứng trên Windows, bắt buộc khi lệnh không chỉ là `python3 …` (0.2 dặn: Windows gõ `python`).
  * Lời giải của phần thực hành: dòng `#---` tách định nghĩa với phần thử; phần thử + kết quả hiện ngay trong đề (xem bai()).
  */
 export const KHOI = [];
-export function chay({ id, tep = {}, lenh, go, an = [], chiMa = false, win }) {
+export function chay({ id, tep = {}, lenh, go, an = [], chiMa = false, win, motLan }) {
   const tach = (b) => gon(b).split('#---\n');
-  const spec = { tep: Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])), lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}) };
+  const spec = { tep: Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])), lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}), ...(motLan ? { motLan } : {}) };
   const ra = ketQua('chay', id, spec);
   KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });
   const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>` : ''}`;

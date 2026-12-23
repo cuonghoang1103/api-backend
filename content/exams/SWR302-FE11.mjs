@@ -130,9 +130,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Defining vision and scope is a scoping/business-requirements activity that precedes and frames elicitation; B, C, D are elicitation techniques.</p></div><div class=\"ml-vi\"><p>Xác định tầm nhìn và phạm vi là hoạt động xác định phạm vi/yêu cầu nghiệp vụ, diễn ra trước và định khung cho elicitation; B, C, D đều là kỹ thuật khai thác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Modeling the application environment is an analysis activity in the course slides. Defining vision and scope, holding interviews and observing users at work are all listed under elicitation.</p></div><div class=\"ml-vi\"><p>Theo slide môn, mô hình hoá môi trường ứng dụng thuộc phần phân tích (analysis). Xác định tầm nhìn và phạm vi, phỏng vấn, quan sát người dùng làm việc đều nằm trong phần khơi gợi yêu cầu (elicitation).</p></div>"
         },
         {
           "kind": "MCQ",

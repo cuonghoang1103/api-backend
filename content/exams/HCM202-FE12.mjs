@@ -400,7 +400,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;State by the people&quot; is shown in the fact that the state is elected, established, and decided by the people through elections — the people are the deciding subject in organizing the state apparatus. Note: sibling exams from the same question bank (same four options) graded this as &quot;decided by the people&quot;; some textbook framings instead stress the &quot;controlled by&quot; aspect, so confidence here is only low.</p></div><div class=\"ml-vi\"><p>&quot;Nhà nước do dân&quot; thể hiện ở việc nhà nước do dân bầu ra, dân lập nên và quyết định thông qua bầu cử - nhân dân là chủ thể quyết định việc tổ chức bộ máy nhà nước. Lưu ý: các đề khác trong cùng ngân hàng câu hỏi (với cùng 4 phương án) đã chấm đáp án này là &quot;do nhân dân quyết định&quot;; một số cách trình bày giáo trình khác lại nhấn mạnh yếu tố &quot;kiểm soát&quot;, nên độ tin cậy chỉ ở mức thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;State by the people&quot; is shown in the fact that the state is elected, established, and decided by the people through elections — the people are the deciding subject in organizing the state apparatus. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>&quot;Nhà nước do dân&quot; thể hiện ở việc nhà nước do dân bầu ra, dân lập nên và quyết định thông qua bầu cử - nhân dân là chủ thể quyết định việc tổ chức bộ máy nhà nước. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -496,7 +496,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Cross-checked against a sibling exam in the same question bank (different option order), the graded answer is &quot;all of the above&quot;, even though individual option wording doesn&#39;t perfectly match the textbook&#39;s standard terms (unity of partisanship-science, theory-practice, etc). Other sibling exams graded a different single option instead, so confidence is medium.</p></div><div class=\"ml-vi\"><p>Đối chiếu với đề thi khác cùng ngân hàng câu hỏi (thứ tự phương án khác), đáp án được chấm là &quot;tất cả các phương án trên&quot;, dù cách diễn đạt từng phương án không khớp hoàn toàn với tên gọi chuẩn trong giáo trình (thống nhất tính đảng - khoa học, lý luận - thực tiễn...). Các đề khác trong ngân hàng lại chấm một phương án đơn lẻ khác, nên độ tin cậy ở mức trung bình.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Other sibling exams graded a different single option instead, so confidence is medium.</p></div><div class=\"ml-vi\"><p>Các đề khác trong ngân hàng lại chấm một phương án đơn lẻ khác, nên độ tin cậy ở mức trung bình.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -520,7 +520,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>The first three are genuine specific theoretical-practical values of HCM&#39;s thought on the national question and the national liberation revolution. The phrase &quot;ideological foundation and guide for all actions of the Vietnamese revolution&quot; is instead the general description applied to the WHOLE of Ho Chi Minh&#39;s Thought (per the 7th Party Congress Resolution, 1991), not a value specific to this national-liberation section — making it the misattributed (incorrect) statement asked for. Cross-checked against a sibling exam in the same bank (different option order), confirming this answer.</p></div><div class=\"ml-vi\"><p>Ba nội dung đầu là giá trị lý luận - thực tiễn cụ thể của tư tưởng Hồ Chí Minh về vấn đề dân tộc và cách mạng giải phóng dân tộc. Riêng câu &quot;nền tảng tư tưởng, kim chỉ nam cho mọi hành động của cách mạng Việt Nam&quot; là cách khái quát chung cho TOÀN BỘ tư tưởng Hồ Chí Minh (theo Nghị quyết Đại hội VII, 1991), không phải là giá trị riêng của phần dân tộc - cách mạng giải phóng dân tộc, nên đây là ý bị đặt sai phạm vi (đáp án cho câu hỏi tìm ý &quot;không đúng&quot;). Cross-check với đề cùng ngân hàng câu hỏi (khác thứ tự phương án) xác nhận đáp án này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The first three are genuine specific theoretical-practical values of HCM&#39;s thought on the national question and the national liberation revolution. The phrase &quot;ideological foundation and guide for all actions of the Vietnamese revolution&quot; is instead the general description applied to the WHOLE of Ho Chi Minh&#39;s Thought (per the 7th Party Congress Resolution, 1991), not a value specific to this national-liberation section — making it the misattributed (incorrect) statement asked for. </p></div><div class=\"ml-vi\"><p>Ba nội dung đầu là giá trị lý luận - thực tiễn cụ thể của tư tưởng Hồ Chí Minh về vấn đề dân tộc và cách mạng giải phóng dân tộc. Riêng câu &quot;nền tảng tư tưởng, kim chỉ nam cho mọi hành động của cách mạng Việt Nam&quot; là cách khái quát chung cho TOÀN BỘ tư tưởng Hồ Chí Minh (theo Nghị quyết Đại hội VII, 1991), không phải là giá trị riêng của phần dân tộc - cách mạng giải phóng dân tộc, nên đây là ý bị đặt sai phạm vi (đáp án cho câu hỏi tìm ý &quot;không đúng&quot;). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -997,7 +997,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Cross-checked against sibling exams in the same question bank (high confidence), confirming the answer is &quot;a system of specific viewpoints on the Vietnamese revolution&quot;.</p></div><div class=\"ml-vi\"><p>Cross-check với các đề cùng ngân hàng câu hỏi (độ tin cậy cao) xác nhận đáp án là &quot;Hệ thống các quan điểm cụ thể về cách mạng Việt Nam&quot;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Ho Chi Minh&#39;s thought is regarded as a system of comprehensive, specific viewpoints on the Vietnamese revolution, formed and developed through revolutionary practice.</p></div><div class=\"ml-vi\"><p>Tư tưởng Hồ Chí Minh được xem là một hệ thống các quan điểm toàn diện, cụ thể về cách mạng Việt Nam, hình thành và phát triển qua thực tiễn cách mạng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1093,7 +1093,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Nguyen Ai Quoc was the first Vietnamese to join the French Communist Party (December 1920, at the Tours Congress). Cross-checked against a sibling exam in the same question bank, confirming this answer.</p></div><div class=\"ml-vi\"><p>Nguyễn Ái Quốc là người Việt Nam đầu tiên (thứ nhất) tham gia Đảng Cộng sản Pháp (tháng 12/1920, tại Đại hội Tours). Cross-check với đề cùng ngân hàng câu hỏi xác nhận đáp án này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Nguyen Ai Quoc was the first Vietnamese to join the French Communist Party (December 1920, at the Tours Congress). </p></div><div class=\"ml-vi\"><p>Nguyễn Ái Quốc là người Việt Nam đầu tiên (thứ nhất) tham gia Đảng Cộng sản Pháp (tháng 12/1920, tại Đại hội Tours). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1261,7 +1261,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>This item is hard to pin down with certainty: in a sibling exam from the same bank (different option wording/order), the &quot;incorrect&quot; statement was the one about revolutionary &quot;forces&quot;, which had an extra class wrongly added to the standard &quot;worker-peasant alliance&quot; formula, while the other three (proletarian path, Party leadership, possible victory before revolution in the metropole) are all genuine, well-known Ho Chi Minh theses. However, in this exam&#39;s own image, the &quot;forces&quot; option is worded CORRECTLY (worker-peasant alliance, no extra class added), so no clear error could be identified among the four options as shown. This option (C) was chosen by analogy with the sibling exam, but confidence is low since the question stem is truncated and the exact intended trick in this version cannot be confirmed.</p></div><div class=\"ml-vi\"><p>Câu hỏi khó xác định chắc chắn: trong một đề cùng ngân hàng câu hỏi (khác thứ tự/nội dung phương án), ý &quot;sai&quot; được xác định là phương án nói về &quot;lực lượng&quot; cách mạng bị thêm sai thành phần giai cấp so với công thức chuẩn &quot;liên minh công - nông&quot;, còn ba phương án kia (con đường cách mạng vô sản, do Đảng lãnh đạo, có thể thắng trước cách mạng vô sản ở chính quốc) đều là luận điểm đúng, nổi tiếng của Hồ Chí Minh. Tuy nhiên trong ảnh gốc của đề này, phương án về &quot;lực lượng&quot; lại được ghi ĐÚNG (liên minh công - nông, không thêm thành phần khác), nên không phát hiện được lỗi sai rõ ràng trong 4 phương án như hiển thị. Chọn phương án này (C) theo suy luận từ đề tương tự, nhưng độ tin cậy thấp vì câu hỏi gốc bị cắt và không xác nhận được chắc chắn ý đồ ra đề trong phiên bản này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>However, in this exam&#39;s own image, the &quot;forces&quot; option is worded CORRECTLY (worker-peasant alliance, no extra class added), so no clear error could be identified among the four options as shown. This option (C) was chosen by analogy with the sibling exam, but confidence is low since the question stem is truncated and the exact intended trick in this version cannot be confirmed.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu hỏi khó xác định chắc chắn: trong một đề cùng ngân hàng câu hỏi (khác thứ tự/nội dung phương án), ý &quot;sai&quot; được xác định là phương án nói về &quot;lực lượng&quot; cách mạng bị thêm sai thành phần giai cấp so với công thức chuẩn &quot;liên minh công - nông&quot;, còn ba phương án kia (con đường cách mạng vô sản, do Đảng lãnh đạo, có thể thắng trước cách mạng vô sản ở chính quốc) đều là luận điểm đúng, nổi tiếng của Hồ Chí Minh. Tuy nhiên trong ảnh gốc của đề này, phương án về &quot;lực lượng&quot; lại được ghi ĐÚNG (liên minh công - nông, không thêm thành phần khác), nên không phát hiện được lỗi sai rõ ràng trong 4 phương án như hiển thị. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

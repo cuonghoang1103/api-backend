@@ -473,9 +473,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>For users vs their managers, the users&#39; needs take preference but must still line up with the organisation&#39;s business objectives.</p></div><div class=\"ml-vi\"><p>Với người dùng và quản lý của họ, nhu cầu người dùng được ưu tiên nhưng vẫn phải phù hợp với mục tiêu kinh doanh của tổ chức.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>When users and their managers disagree, the product owner or product champion for that user class decides, because that person knows how the work is really done.</p></div><div class=\"ml-vi\"><p>Khi người dùng và quản lý của họ bất đồng, product owner hoặc product champion của nhóm người dùng đó quyết, vì họ hiểu công việc thật diễn ra thế nào.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1226,7 +1226,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>B and D describe functionality common ACROSS different applications and C common business processes; A describes the SAME product ported to several platforms, a product-line/cross-platform reuse rather than a common application feature.</p></div><div class=\"ml-vi\"><p>B và D mô tả chức năng chung GIỮA các ứng dụng khác nhau, C là quy trình nghiệp vụ chung; còn A mô tả CÙNG một sản phẩm chuyển sang nhiều nền tảng - đó là tái sử dụng dòng sản phẩm/đa nền tảng chứ không phải tính năng ứng dụng phổ biến.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>B and D describe functionality common ACROSS different applications and C common business processes; A describes the SAME product ported to several platforms, a product-line/cross-platform reuse rather than a common application feature.</p><p><strong>Note:</strong> The question itself is flawed: the word NOT seems to be extra. Only one option (search, printing, undo/redo, text formatting) describes common application features. The other three are different kinds of reuse, and papers mark different ones.</p></div><div class=\"ml-vi\"><p>B và D mô tả chức năng chung GIỮA các ứng dụng khác nhau, C là quy trình nghiệp vụ chung; còn A mô tả CÙNG một sản phẩm chuyển sang nhiều nền tảng - đó là tái sử dụng dòng sản phẩm/đa nền tảng chứ không phải tính năng ứng dụng phổ biến.</p><p><strong>Lưu ý:</strong> Bản thân đề có lỗi: chữ NOT có vẻ thừa. Chỉ một phương án (tìm kiếm, in, undo/redo, định dạng chữ) tả tính năng ứng dụng thông dụng. Ba phương án kia là các kiểu dùng lại khác, mỗi đề chấm một ý.</p></div>"
         },
         {
           "kind": "MCQ",

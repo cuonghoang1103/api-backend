@@ -253,7 +253,9 @@ export async function goiVanBanChinhHang(o: {
   }
   const nguCanh: NguCanhGoi = { userId: o.userId, viec: o.viec, hang: o.hang, model: o.model };
   const ctl = new AbortController();
-  if (o.signal) o.signal.addEventListener('abort', () => ctl.abort(), { once: true });
+  // Tín hiệu đã bắn từ trước thì không còn sự kiện nào nữa để nghe.
+  if (o.signal?.aborted) ctl.abort();
+  o.signal?.addEventListener('abort', () => ctl.abort(), { once: true });
   const g = await guiChinhHang({
     body, signal: ctl.signal, nguCanh, beta,
     banAnToan: () => (o.nhanh ? { ...body, thinking: { type: 'adaptive' } } : thanAnToan(body)),

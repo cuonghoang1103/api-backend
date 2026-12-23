@@ -6,12 +6,12 @@
 // truyền vào. Bấm một bài → nhảy tới bài đó (dùng lại selectLesson của trang).
 
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Circle, ChevronDown, ChevronRight, Map as MapIcon, Target, PenLine, Timer } from 'lucide-react';
+import { CheckCircle2, Circle, ChevronDown, ChevronRight, Map as MapIcon, Target, PenLine } from 'lucide-react';
 import type { CourseSection, LessonDto } from '@/types';
 import { ChapterQuiz } from './ChapterQuiz';
 import { pickLang } from '@/lib/utils';
-import { coMoPhong, duongMoPhong, TEN_PHONG } from '@/lib/examMoPhong';
 import { useTranslation } from '@/context/LocaleContext';
+import { useNoi } from '@/lib/noi';
 
 type Goal = 'pass' | 'good';
 
@@ -57,6 +57,7 @@ export function CourseRoadmap({ sections, isCompleted, currentLessonId, overallP
     return () => { alive = false; };
   }, [courseId]);
   // Chương xếp theo thứ tự; bài trong chương cũng vậy.
+  const noi = useNoi();
   const ordered = useMemo(
     () => [...sections].sort((a, b) => a.sortOrder - b.sortOrder)
       .map((s) => ({ ...s, lessons: [...(s.lessons ?? [])].sort((a, b) => a.sortOrder - b.sortOrder) })),
@@ -88,30 +89,30 @@ export function CourseRoadmap({ sections, isCompleted, currentLessonId, overallP
   const pickGoal = (g: Goal) => { setGoal(g); try { localStorage.setItem(`ct-goal-${courseId}`, g); } catch { /* ignore */ } };
 
   const goalNote = goal === 'good'
-    ? 'Mục tiêu 8–9: học kỹ từng bài + luyện đề mỗi chương sau khi học xong.'
-    : 'Mục tiêu qua môn (6–7): hoàn tất lộ trình là nền tảng vững để đi thi.';
+    ? noi('Mục tiêu 8–9: học kỹ từng bài + luyện đề mỗi chương sau khi học xong.', 'Aiming for 8–9: study every lesson closely and practise exam questions after each chapter.')
+    : noi('Mục tiêu qua môn (6–7): hoàn tất lộ trình là nền tảng vững để đi thi.', 'Aiming to pass (6–7): finishing the roadmap gives you a solid base for the exam.');
 
   return (
     <div className="space-y-4">
       {/* Tổng quan tiến độ + mục tiêu */}
       <div className="rounded-xl bg-[var(--bg-glass)] border border-[var(--border-color)] p-4">
         <div className="flex items-center justify-between gap-3 mb-2">
-          <span className="text-sm font-medium text-text-primary">Tiến độ khoá học</span>
+          <span className="text-sm font-medium text-text-primary">{noi('Tiến độ khoá học', 'Course progress')}</span>
           <span className="text-sm font-bold text-tone-violet">{overallProgress}%</span>
         </div>
         <div className="h-2 rounded-full bg-darkborder/60 overflow-hidden">
           <div className="h-full bg-gradient-to-r from-neon-indigo to-neon-violet transition-all" style={{ width: `${overallProgress}%` }} />
         </div>
         <p className="mt-2 text-xs text-text-muted">
-          Đã xong <span className="text-text-secondary font-medium">{done}/{total}</span> bài
-          {remaining > 0 ? <> — còn <span className="text-text-secondary font-medium">{remaining}</span> bài để hoàn tất lộ trình.</> : ' — hoàn tất lộ trình 🎉'}
+          {noi('Đã xong', 'Finished')} <span className="text-text-secondary font-medium">{done}/{total}</span> {noi('bài', 'lessons')}
+          {remaining > 0 ? <> — {noi('còn', '')} <span className="text-text-secondary font-medium">{remaining}</span> {noi('bài để hoàn tất lộ trình.', 'left to complete the roadmap.')}</> : noi(' — hoàn tất lộ trình 🎉', ' — roadmap complete 🎉')}
         </p>
 
         {/* Mục tiêu điểm */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-xs text-text-muted"><Target className="w-3.5 h-3.5" /> Mục tiêu điểm:</span>
+          <span className="inline-flex items-center gap-1 text-xs text-text-muted"><Target className="w-3.5 h-3.5" /> {noi('Mục tiêu điểm:', 'Target grade:')}</span>
           <div className="inline-flex rounded-lg border border-[var(--border-color)] overflow-hidden">
-            {([['pass', 'Qua môn (6–7)'], ['good', 'GPA khá (8–9)']] as [Goal, string][]).map(([g, label]) => (
+            {([['pass', noi('Qua môn (6–7)', 'Pass (6–7)')], ['good', noi('GPA khá (8–9)', 'Good GPA (8–9)')]] as [Goal, string][]).map(([g, label]) => (
               <button
                 key={g}
                 onClick={() => pickGoal(g)}
@@ -128,19 +129,10 @@ export function CourseRoadmap({ sections, isCompleted, currentLessonId, overallP
         {/* Luyện đề cả môn — mở Phòng Thi lọc đúng khoá này. */}
         {courseCode && (
           <a
-            href={`/exam?course=${encodeURIComponent(courseCode)}`}
+            href={`/exam/${encodeURIComponent(courseCode)}`}
             className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-neon-indigo/15 px-3 py-1.5 text-xs font-semibold text-tone-indigo transition-colors hover:bg-neon-indigo/25"
           >
-            <PenLine className="w-3.5 h-3.5" /> Luyện đề {courseCode} trên Phòng Thi
-          </a>
-        )}
-        {/* PEA + EOS (Exam Room › /exam/mo-phong) — mọi môn (23/11/2026). */}
-        {courseCode && coMoPhong(courseCode) && (
-          <a
-            href={duongMoPhong(courseCode)}
-            className="mt-3 ml-2 inline-flex items-center gap-1.5 rounded-lg border border-neon-indigo/40 px-3 py-1.5 text-xs font-semibold text-tone-indigo transition-colors hover:bg-neon-indigo/15"
-          >
-            <Timer className="w-3.5 h-3.5" /> {TEN_PHONG} · {courseCode}
+            <PenLine className="w-3.5 h-3.5" /> {noi(`Luyện đề ${courseCode} trên Phòng Thi`, `Practise ${courseCode} papers in the Exam Room`)}
           </a>
         )}
       </div>
@@ -186,9 +178,9 @@ export function CourseRoadmap({ sections, isCompleted, currentLessonId, overallP
                   {isOpen ? <ChevronDown className="w-4 h-4 text-text-muted shrink-0" /> : <ChevronRight className="w-4 h-4 text-text-muted shrink-0" />}
                   <span className="flex-1 min-w-0">
                     <span className="block text-sm font-semibold text-text-primary truncate">{pickLang(section.title, locale)}</span>
-                    <span className="block text-xs text-text-muted">{dCount}/{tCount} bài · {pct}%</span>
+                    <span className="block text-xs text-text-muted">{dCount}/{tCount} {noi('bài', 'lessons')} · {pct}%</span>
                   </span>
-                  {complete && <span className="shrink-0 rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-tone-green">Xong</span>}
+                  {complete && <span className="shrink-0 rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-tone-green">{noi('Xong', 'Done')}</span>}
                 </button>
 
                 {/* Bài trong chương */}
@@ -210,12 +202,12 @@ export function CourseRoadmap({ sections, isCompleted, currentLessonId, overallP
                               ? <CheckCircle2 className="w-4 h-4 shrink-0 text-tone-green" />
                               : <Circle className="w-4 h-4 shrink-0 text-text-muted" />}
                             <span className="flex-1 min-w-0 truncate">{pickLang(lesson.title, locale)}</span>
-                            {isCurrent && <span className="shrink-0 text-[10px] font-bold uppercase text-tone-violet">Đang học</span>}
+                            {isCurrent && <span className="shrink-0 text-[10px] font-bold uppercase text-tone-violet">{noi('Đang học', 'Current')}</span>}
                           </button>
                         </li>
                       );
                     })}
-                    {tCount === 0 && <li className="px-3 py-1.5 text-xs text-text-muted">Chưa có bài trong chương này.</li>}
+                    {tCount === 0 && <li className="px-3 py-1.5 text-xs text-text-muted">{noi('Chưa có bài trong chương này.', 'No lessons in this chapter yet.')}</li>}
                   </ul>
                   {/* Đề luyện cuối chương — làm ngay trong bài, tự chấm (câu đề thật đã gán chương). */}
                   {counts[section.id] > 0 && (
@@ -224,10 +216,10 @@ export function CourseRoadmap({ sections, isCompleted, currentLessonId, overallP
                   {/* Mở nguyên Phòng Thi lọc đúng chương này (đề thực hành PE đầy đủ). */}
                   {courseCode && counts[section.id] > 0 && (
                     <a
-                      href={`/exam?course=${encodeURIComponent(courseCode)}&section=${section.id}`}
+                      href={`/exam/${encodeURIComponent(courseCode)}?the=chuong&chuong=${section.id}`}
                       className="ml-2 mt-1 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-tone-indigo transition-colors hover:bg-neon-indigo/10"
                     >
-                      <PenLine className="w-3.5 h-3.5" /> Mở đề chương này trên Phòng Thi
+                      <PenLine className="w-3.5 h-3.5" /> {noi('Mở đề chương này trên Phòng Thi', 'Open this chapter in the Exam Room')}
                     </a>
                   )}
                   </>

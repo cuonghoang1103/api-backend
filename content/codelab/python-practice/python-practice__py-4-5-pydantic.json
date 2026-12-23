@@ -1,0 +1,326 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-4-5-pydantic",
+  "lesson": {
+    "course": "python",
+    "slug": "py-4-5-pydantic"
+  },
+  "exercises": [
+    {
+      "title": "A price list from a stranger",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "pydantic",
+        "Field",
+        "validator",
+        "ValidationError"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The supplier sends rows of a price list as dicts, everything as text. Describe a valid product as a Pydantic model, and tell the supplier exactly which row and which field to correct.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Model <code>Product</code>: <code>sku</code> such as <code>SP-12</code> (digits after <code>SP-</code>), <code>name</code> 1 to 40 characters, <code>price</code> a whole number from 0, <code>unit</code> either <code>piece</code> or <code>box</code>, <code>piece</code> if it is missing.</li>\n  <li>Spaces around texts are removed. Additional fields are refused.</li>\n  <li><code>price</code> also understands <code>45.000</code> and <code>1.250.000</code>; <code>4.5</code> and <code>45.0000</code> are refused.</li>\n  <li><code>load(rows)</code> returns <code>(good, bad)</code>: the valid products, and a dict row number (from 1) → sorted list of the wrong fields.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà cung cấp gửi các dòng bảng giá dưới dạng dict, cái gì cũng là chuỗi. Hãy mô tả một sản phẩm hợp lệ bằng model Pydantic, và nói cho họ biết chính xác dòng nào, trường nào phải sửa.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Model <code>Product</code>: <code>sku</code> dạng <code>SP-12</code> (chữ số sau <code>SP-</code>), <code>name</code> từ 1 tới 40 ký tự, <code>price</code> là số nguyên từ 0, <code>unit</code> là <code>piece</code> hoặc <code>box</code>, thiếu thì là <code>piece</code>.</li>\n  <li>Dấu cách quanh chuỗi được bỏ đi. Trường thừa bị từ chối.</li>\n  <li><code>price</code> hiểu cả <code>45.000</code> và <code>1.250.000</code>; còn <code>4.5</code> và <code>45.0000</code> thì từ chối.</li>\n  <li><code>load(rows)</code> trả về <code>(good, bad)</code>: các sản phẩm hợp lệ, và dict số dòng (từ 1) → list các trường sai, đã sắp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "good, bad = load([{\"sku\": \"SP-1\", \"name\": \"tea\", \"price\": \"45.000\"}, {\"sku\": \"SP-2\", \"name\": \"ink\", \"price\": 9000, \"unit\": \"box\"}])\n([p.price for p in good], [p.unit for p in good], bad)",
+          "output": "([45000, 9000], ['piece', 'box'], {})"
+        },
+        {
+          "input": "load([{\"sku\": \"12\", \"name\": \"\", \"price\": \"-1\"}])[1]",
+          "output": "{1: ['name', 'price', 'sku']}"
+        },
+        {
+          "input": "load([{\"sku\": \"SP-1\", \"name\": \"tea\", \"price\": 1}, {\"sku\": \"SP-1\", \"name\": \"tea\"}, {\"sku\": \"SP-1\", \"name\": \"tea\", \"price\": 1, \"unit\": \"kg\"}, {\"sku\": \"SP-1\", \"name\": \"tea\", \"price\": 1, \"admin\": True}])[1]",
+          "output": "{2: ['price'], 3: ['unit'], 4: ['admin']}"
+        }
+      ],
+      "hintsJson": [
+        "<code>Field(pattern=…)</code>, <code>Field(min_length=…, max_length=…)</code>, <code>Field(ge=0)</code>, <code>Literal[…]</code> cover most of the rules.|||<code>Field(pattern=…)</code>, <code>Field(min_length=…, max_length=…)</code>, <code>Field(ge=0)</code>, <code>Literal[…]</code> lo được phần lớn luật.",
+        "A validator with <code>mode=\"before\"</code> may turn <code>\"45.000\"</code> into <code>\"45000\"</code> and leave everything else as it is.|||Validator <code>mode=\"before\"</code> có thể đổi <code>\"45.000\"</code> thành <code>\"45000\"</code> và để nguyên mọi thứ khác.",
+        "<code>err[\"loc\"][0]</code> is the name of the field; a set removes repetitions.|||<code>err[\"loc\"][0]</code> là tên trường; dùng set để bỏ lặp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from pydantic import BaseModel\n\n\nclass Product(BaseModel):\n    sku: str\n    name: str\n    price: int\n\n\ndef load(rows):\n    return [Product.model_validate(row) for row in rows], {}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from typing import Literal\n\nfrom pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator\n\n\nclass Product(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\", str_strip_whitespace=True)\n\n    sku: str = Field(pattern=r\"^SP-[0-9]+$\")\n    name: str = Field(min_length=1, max_length=40)\n    price: int = Field(ge=0)\n    unit: Literal[\"piece\", \"box\"] = \"piece\"\n\n    @field_validator(\"price\", mode=\"before\")\n    @classmethod\n    def thousands(cls, value):\n        \"\"\"'45.000' -> 45000, but '4.5' is refused by the check of int\"\"\"\n        if isinstance(value, str):\n            first, *groups = value.strip().split(\".\")\n            if all(len(g) == 3 for g in groups):\n                return \"\".join([first, *groups])\n        return value\n\n\ndef load(rows):\n    good, bad = [], {}\n    for number, row in enumerate(rows, start=1):\n        try:\n            good.append(Product.model_validate(row))\n        except ValidationError as e:\n            bad[number] = sorted({err[\"loc\"][0] for err in e.errors()})\n    return good, bad\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The model is the contract, readable for people who do not program. Everything behind <code>load</code> may trust the products, and the supplier gets row and field instead of “file is broken”.</p>",
+      "solutionExplanationHtmlVi": "<p>Model chính là bản hợp đồng, người không lập trình cũng đọc được. Mọi thứ sau <code>load</code> được phép tin các sản phẩm, còn nhà cung cấp nhận được số dòng và tên trường thay vì câu “tệp hỏng”.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "pydantic"
+        ],
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "([p.price for p in good], [p.unit for p in good], bad)",
+            "goi": "([p.price for p in good], [p.unit for p in good], bad)",
+            "truoc": "good, bad = load([{\"sku\": \"SP-1\", \"name\": \"tea\", \"price\": \"45.000\"}, {\"sku\": \"SP-2\", \"name\": \"ink\", \"price\": 9000, \"unit\": \"box\"}])",
+            "mongDoi": "([45000, 9000], ['piece', 'box'], {})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "every wrong field is named",
+              "vi": "nêu đủ mọi trường sai"
+            },
+            "goi": "load([{\"sku\": \"12\", \"name\": \"\", \"price\": \"-1\"}])[1]",
+            "mongDoi": "{1: ['name', 'price', 'sku']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "missing, unknown value, additional field",
+              "vi": "thiếu, giá trị lạ, trường thừa"
+            },
+            "goi": "load([{\"sku\": \"SP-1\", \"name\": \"tea\", \"price\": 1}, {\"sku\": \"SP-1\", \"name\": \"tea\"}, {\"sku\": \"SP-1\", \"name\": \"tea\", \"price\": 1, \"unit\": \"kg\"}, {\"sku\": \"SP-1\", \"name\": \"tea\", \"price\": 1, \"admin\": True}])[1]",
+            "mongDoi": "{2: ['price'], 3: ['unit'], 4: ['admin']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "prices that must be refused",
+              "vi": "những giá phải từ chối"
+            },
+            "goi": "[load([{\"sku\": \"SP-1\", \"name\": \"x\", \"price\": p}])[1] for p in (\"4.5\", \"45.0000\", \"abc\", \"\")]",
+            "an": true,
+            "mongDoi": "[{1: ['price']}, {}, {1: ['price']}, {1: ['price']}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "prices that are fine",
+              "vi": "những giá hợp lệ"
+            },
+            "goi": "[load([{\"sku\": \"SP-1\", \"name\": \"x\", \"price\": p}])[0][0].price for p in (\"1.250.000\", \" 7 \", \"0\", 0)]",
+            "an": true,
+            "mongDoi": "[1250000, 7, 0, 0]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "spaces",
+              "vi": "dấu cách"
+            },
+            "goi": "(good[0].name, good[0].sku, load([{\"sku\": \"SP-1\", \"name\": \"   \", \"price\": 1}])[1])",
+            "truoc": "good, _ = load([{\"sku\": \" SP-7 \", \"name\": \"  green tea \", \"price\": 1}])",
+            "an": true,
+            "mongDoi": "('green tea', 'SP-7', {1: ['name']})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the borders of name and sku",
+              "vi": "ranh giới của name và sku"
+            },
+            "goi": "[len(load([{\"sku\": s, \"name\": n, \"price\": 1}])[0]) for s, n in ((\"SP-1\", \"a\" * 40), (\"SP-1\", \"a\" * 41), (\"SP-\", \"a\"), (\"SP-1x\", \"a\"), (\"xSP-1\", \"a\"))]",
+            "an": true,
+            "mongDoi": "[1, 0, 0, 0, 0]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Removing all points from the price: <code>4.5</code> becomes 45.|||Bỏ hết dấu chấm trong giá: <code>4.5</code> thành 45."
+        },
+        {
+          "loi": "A pattern without <code>$</code>: <code>SP-1x</code> is accepted.|||Mẫu thiếu <code>$</code>: <code>SP-1x</code> vẫn lọt."
+        },
+        {
+          "loi": "Forgetting <code>extra=\"forbid\"</code>: unknown fields then disappear without a word.|||Quên <code>extra=\"forbid\"</code>: trường lạ biến mất mà không ai hay."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Check what the AI answered, and ask again",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 28,
+      "points": 30,
+      "concepts": [
+        "pydantic",
+        "structured output",
+        "retry"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>A language model sorts customer messages into tickets. Mostly it answers with correct JSON, sometimes with friendly words around it, sometimes with a topic of its own invention. Never trust it, always check, ask again with the reason, and give up after some attempts. <code>ask(question)</code> stands for the call to the model.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Model <code>Ticket</code>: <code>topic</code> is <code>delivery</code>, <code>payment</code> or <code>other</code>; <code>urgent</code> is a bool; <code>order</code> is a code such as <code>SM-12</code> or missing or null; <code>summary</code> has 1 to 120 characters.</li>\n  <li><code>read_ticket(ask, text, attempts=3)</code> calls <code>ask(text)</code>, takes the part from the first <code>{</code> to the last <code>}</code>, checks it and returns a <code>Ticket</code>.</li>\n  <li>After a wrong answer it asks again. The new question contains the original text <strong>and</strong> the names of the fields that were wrong in the last answer.</li>\n  <li>After <code>attempts</code> wrong answers it raises a <code>ValueError</code> that names the number of attempts. <code>ask</code> is never called more often.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một mô hình ngôn ngữ phân loại tin nhắn của khách thành phiếu. Phần lớn nó trả lời đúng JSON, có khi kèm vài câu xã giao, có khi bịa ra một chủ đề mới. Đừng bao giờ tin ngay: luôn kiểm, sai thì hỏi lại kèm lý do, và bỏ cuộc sau vài lần. <code>ask(question)</code> thay cho lời gọi tới mô hình.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Model <code>Ticket</code>: <code>topic</code> là <code>delivery</code>, <code>payment</code> hoặc <code>other</code>; <code>urgent</code> là bool; <code>order</code> là mã kiểu <code>SM-12</code>, hoặc thiếu, hoặc null; <code>summary</code> dài 1 tới 120 ký tự.</li>\n  <li><code>read_ticket(ask, text, attempts=3)</code> gọi <code>ask(text)</code>, lấy phần từ <code>{</code> đầu tiên tới <code>}</code> cuối cùng, kiểm rồi trả về một <code>Ticket</code>.</li>\n  <li>Trả lời sai thì hỏi lại. Câu hỏi mới gồm nội dung gốc <strong>và</strong> tên các trường bị sai trong câu trả lời gần nhất.</li>\n  <li>Sau <code>attempts</code> lần trả lời sai thì ném <code>ValueError</code> có nêu số lần đã thử. Không bao giờ gọi <code>ask</code> nhiều hơn thế.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from fake_ai import *\nt = read_ticket(FakeAI(GOOD), \"where is SM-12?\")\n(t.topic, t.urgent, t.order, t.summary)",
+          "output": "('delivery', True, 'SM-12', 'Parcel is late')"
+        },
+        {
+          "input": "from fake_ai import *\nread_ticket(FakeAI(\"Sure! Here it is:\\n\" + GOOD + \"\\nAnything else?\"), \"x\").topic",
+          "output": "'delivery'"
+        },
+        {
+          "input": "from fake_ai import *\nai = FakeAI(GOOD.replace(\"delivery\", \"logistics\"), GOOD)\nt = read_ticket(ai, \"where?\")\n(t.topic, len(ai.questions), \"where?\" in ai.questions[1], \"topic\" in ai.questions[1])",
+          "output": "('delivery', 2, True, True)"
+        }
+      ],
+      "hintsJson": [
+        "<code>reply.find(\"{\")</code> and <code>reply.rfind(\"}\")</code> give the borders of the JSON.|||<code>reply.find(\"{\")</code> và <code>reply.rfind(\"}\")</code> cho hai đầu của phần JSON.",
+        "<code>model_validate_json</code> raises a <code>ValidationError</code> for broken JSON, too: one <code>except</code> is enough.|||JSON hỏng thì <code>model_validate_json</code> cũng ném <code>ValidationError</code>: chỉ cần một <code>except</code>.",
+        "Build the next question from the original text and <code>e.errors()</code>.|||Dựng câu hỏi kế tiếp từ nội dung gốc và <code>e.errors()</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from pydantic import BaseModel\n\n\nclass Ticket(BaseModel):\n    topic: str\n    urgent: bool\n    order: str | None = None\n    summary: str\n\n\ndef read_ticket(ask, text, attempts=3):\n    return Ticket.model_validate_json(ask(text))\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from typing import Literal\n\nfrom pydantic import BaseModel, Field, ValidationError\n\n\nclass Ticket(BaseModel):\n    topic: Literal[\"delivery\", \"payment\", \"other\"]\n    urgent: bool\n    order: str | None = Field(default=None, pattern=r\"^SM-[0-9]+$\")\n    summary: str = Field(min_length=1, max_length=120)\n\n\ndef json_part(reply):\n    \"\"\"models like to talk: 'Sure! ```json {...} ```' -> the part from { to }\"\"\"\n    start, end = reply.find(\"{\"), reply.rfind(\"}\")\n    return reply[start:end + 1] if 0 <= start < end else reply\n\n\ndef read_ticket(ask, text, attempts=3):\n    question, problem = text, None\n    for _ in range(attempts):\n        reply = ask(question)\n        try:\n            return Ticket.model_validate_json(json_part(reply))\n        except ValidationError as e:\n            wrong = []\n            for err in e.errors():\n                field = err[\"loc\"][0] if err[\"loc\"] else \"json\"\n                wrong.append(f\"{field}: {err['type']}\")\n            problem = \"; \".join(wrong)\n            question = f\"{text}\\nYour last answer was wrong ({problem}). JSON only.\"\n    raise ValueError(f\"no valid answer after {attempts} attempts: {problem}\")\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Describe, check, ask again with the reason, stop after a limit: this loop is in every serious AI program. <code>ask</code> is passed in, so the whole logic can be tested without a network and without costs. The LLM Apps course continues here with real calls.</p>",
+      "solutionExplanationHtmlVi": "<p>Mô tả, kiểm, hỏi lại kèm lý do, dừng ở giới hạn: chương trình AI nghiêm túc nào cũng có vòng lặp này. <code>ask</code> được truyền từ ngoài vào nên thử được toàn bộ phần xử lý mà không cần mạng, không tốn tiền. Khoá LLM Apps tiếp tục từ đây bằng lời gọi thật.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "pydantic"
+        ],
+        "tepDe": {
+          "fake_ai.py": "class FakeAI:\n    \"\"\"answers with the given texts, one after the other, and writes down the questions\"\"\"\n\n    def __init__(self, *answers):\n        self.answers, self.questions = list(answers), []\n\n    def __call__(self, question):\n        self.questions.append(question)\n        return self.answers[min(len(self.questions), len(self.answers)) - 1]\n\n\nGOOD = '{\"topic\": \"delivery\", \"urgent\": true, \"order\": \"SM-12\", \"summary\": \"Parcel is late\"}'\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(t.topic, t.urgent, t.order, t.summary)",
+            "goi": "(t.topic, t.urgent, t.order, t.summary)",
+            "truoc": "from fake_ai import *\nt = read_ticket(FakeAI(GOOD), \"where is SM-12?\")",
+            "mongDoi": "('delivery', True, 'SM-12', 'Parcel is late')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "friendly words around the JSON",
+              "vi": "JSON có kèm lời xã giao"
+            },
+            "goi": "read_ticket(FakeAI(\"Sure! Here it is:\\n\" + GOOD + \"\\nAnything else?\"), \"x\").topic",
+            "truoc": "from fake_ai import *",
+            "mongDoi": "'delivery'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the second attempt names the wrong field",
+              "vi": "lần hai nêu tên trường sai"
+            },
+            "goi": "(t.topic, len(ai.questions), \"where?\" in ai.questions[1], \"topic\" in ai.questions[1])",
+            "truoc": "from fake_ai import *\nai = FakeAI(GOOD.replace(\"delivery\", \"logistics\"), GOOD)\nt = read_ticket(ai, \"where?\")",
+            "mongDoi": "('delivery', 2, True, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "never a valid answer",
+              "vi": "không lần nào hợp lệ"
+            },
+            "goi": "read_ticket(FakeAI(\"I do not know\"), \"x\")",
+            "truoc": "from fake_ai import *",
+            "nem": "ValueError",
+            "chua": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not one call more than allowed",
+              "vi": "không gọi thừa lần nào"
+            },
+            "goi": "(len(ai.questions), failed)",
+            "truoc": "from fake_ai import *\nai = FakeAI(\"{}\")\ntry:\n    read_ticket(ai, \"x\", attempts=2)\n    failed = False\nexcept ValueError:\n    failed = True",
+            "an": true,
+            "mongDoi": "(2, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an order may be missing",
+              "vi": "được phép thiếu mã đơn"
+            },
+            "goi": "[read_ticket(FakeAI(a), \"x\").order for a in (GOOD.replace('\"SM-12\"', \"null\"), GOOD.replace('\"order\": \"SM-12\", ', \"\"))]",
+            "truoc": "from fake_ai import *",
+            "an": true,
+            "mongDoi": "[None, None]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "answers that must not pass",
+              "vi": "những câu trả lời không được lọt"
+            },
+            "goi": "bad",
+            "truoc": "from fake_ai import *\nbad = []\nfor a in (GOOD.replace(\"SM-12\", \"12\"), GOOD.replace(\"Parcel is late\", \"\"), GOOD.replace(\"Parcel is late\", \"x\" * 121), GOOD.replace(\"true\", '\"maybe\"'), \"}{\", \"[1, 2]\"):\n    try:\n        bad.append(read_ticket(FakeAI(a), \"x\", attempts=1).topic)\n    except ValueError:\n        bad.append(\"refused\")",
+            "an": true,
+            "mongDoi": "['refused', 'refused', 'refused', 'refused', 'refused', 'refused']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the reason belongs to the last answer",
+              "vi": "lý do thuộc về câu trả lời gần nhất"
+            },
+            "goi": "(\"urgent\" in ai.questions[2], \"topic\" in ai.questions[2])",
+            "truoc": "from fake_ai import *\nai = FakeAI(GOOD.replace(\"delivery\", \"logistics\"), GOOD.replace(\"true\", '\"maybe\"'), GOOD)\nread_ticket(ai, \"where?\")",
+            "an": true,
+            "mongDoi": "(True, False)"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Repairing the answer yourself (<code>logistics</code> → <code>delivery</code>): then you are guessing instead of the model.|||Tự sửa câu trả lời (<code>logistics</code> → <code>delivery</code>): khi đó là bạn đoán thay mô hình."
+        },
+        {
+          "loi": "Asking again without the reason: the model repeats its mistake.|||Hỏi lại mà không nêu lý do: mô hình lặp lại lỗi cũ."
+        },
+        {
+          "loi": "A loop without a limit: every attempt costs money.|||Vòng lặp không giới hạn: lần thử nào cũng tốn tiền."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

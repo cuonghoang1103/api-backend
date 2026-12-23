@@ -688,7 +688,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>どこへも + negative verb means &quot;didn&#39;t go anywhere at all.&quot; Since the surrounding narration is past tense (そうじしました, 勉強しました…), the blank takes the past negative of 行く → 行きませんでした. Note: this same reading passage is shared with questions 29-31 (blank ②, plus two comprehension sub-questions about Saturday and Sunday); each was given its own source image and is transcribed as its own line per the source material, rather than fabricated.</p></div><div class=\"ml-vi\"><p>どこへも + động từ phủ định nghĩa là &quot;không đi đâu cả.&quot; Vì mạch văn xung quanh ở thì quá khứ (そうじしました, 勉強しました…), chỗ trống cần dạng phủ định quá khứ của 行く → 行きませんでした. Lưu ý: cùng đoạn văn đọc hiểu này được dùng chung cho câu 29-31 (chỗ trống ②, cùng hai câu hỏi hiểu bài về thứ Bảy và Chủ Nhật); mỗi câu có ảnh nguồn riêng nên được chép thành dòng riêng theo đúng tài liệu gốc, không phải tự bịa thêm.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>どこへも + negative verb means &quot;didn&#39;t go anywhere at all.&quot; Since the surrounding narration is past tense (そうじしました, 勉強しました…), the blank takes the past negative of 行く → 行きませんでした. </p></div><div class=\"ml-vi\"><p>どこへも + động từ phủ định nghĩa là &quot;không đi đâu cả.&quot; Vì mạch văn xung quanh ở thì quá khứ (そうじしました, 勉強しました…), chỗ trống cần dạng phủ định quá khứ của 行く → 行きませんでした. </p></div>"
         },
         {
           "kind": "MCQ",

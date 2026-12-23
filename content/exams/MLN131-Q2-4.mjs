@@ -400,7 +400,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Vietnam&#39;s socialist rule-of-law State affirms that human beings are both the goal and the driving force, the subject and center of every socio-economic development strategy. This matches the option pre-marked in the source image (B).</p></div><div class=\"ml-vi\"><p>Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam khẳng định con người vừa là mục tiêu, vừa là động lực, là chủ thể và trung tâm của mọi chiến lược phát triển kinh tế - xã hội. Đáp án khớp với lựa chọn đã đánh dấu sẵn trong đề (B).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Vietnam&#39;s socialist rule-of-law State affirms that human beings are both the goal and the driving force, the subject and center of every socio-economic development strategy. </p></div><div class=\"ml-vi\"><p>Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam khẳng định con người vừa là mục tiêu, vừa là động lực, là chủ thể và trung tâm của mọi chiến lược phát triển kinh tế - xã hội. Đáp án khớp với lựa chọn đã đánh dấu sẵn trong đề (B).</p></div>"
         },
         {
           "kind": "MCQ",

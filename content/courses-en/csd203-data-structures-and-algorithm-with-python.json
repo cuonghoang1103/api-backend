@@ -1,0 +1,10 @@
+{
+"00caed1e201b850a": "You know basic Python (PRF/PRP). You need Python 3 (or Google Colab).",
+"035f122c60205dbc": "list/deque, LIFO/FIFO, recursion.",
+"14f17c332f48528d": "<strong>CSD203 — Data Structures &amp; Algorithms with Python</strong> (IT major, Term 3). Computer science foundations in <strong>Python</strong>: <strong>Big-O</strong> → <strong>lists/linked lists</strong> → <strong>stacks/queues</strong> (deque) → <strong>recursion</strong> → <strong>sorting &amp; searching</strong> (Timsort, binary search) → <strong>trees &amp; BST</strong> → <strong>graphs (BFS/DFS) &amp; hashing (dict/set)</strong>. It follows the FLM syllabus, is bilingual, and includes runnable Python code and exercises with solutions. A foundation for technical interviews.",
+"82237607fb641cf8": "Big-O; lists (operation costs), tuple/dict/set; stacks (list) and queues (deque); recursion (Python's limits); sorting (bubble/insertion/merge/quick, Timsort) and binary search; binary trees and BST (insert/search/traverse); graphs (adjacency lists, BFS/DFS); hashing (dict/set/Counter, two-sum in O(n)).",
+"8fe5b9a8a05de57d": "Big-O, list/dict/set and their costs.",
+"c97d6004799cdef7": "The textbook and slides on FLM, books, official documentation, YouTube, tools, a roadmap.",
+"deee33e7aded3ca6": "Why DSA, topics, the roadmap.",
+"e157cffcad401511": "Timsort, the algorithms, binary search."
+}

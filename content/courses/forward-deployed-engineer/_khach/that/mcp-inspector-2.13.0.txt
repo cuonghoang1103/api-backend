@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ma\": \"CT120750\", \"kho\": \"Đông\", \"hen\": \"2026-11-23\", \"quet_cuoi\": \"đã tới kho\", \"luc_quet\": \"2026-11-21 17:36:00\", \"con_moi\": false}"
+    }
+  ]
+}

@@ -931,16 +931,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D11/q39.png",
           "options": [
             {
-              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity, Consistency, Isolation, Durability"
+              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
-              "text": "Atomicity, Consistency, Interpolate, Database|||Atomicity, Consistency, Interpolate, Database"
+              "text": "Atomicity, Consistency, Interpolate, Database|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Nội suy (Interpolate), Cơ sở dữ liệu (Database)"
             },
             {
-              "text": "Atomicity, Consistency, Inconsistent, Durability|||Atomicity, Consistency, Inconsistent, Durability"
+              "text": "Atomicity, Consistency, Inconsistent, Durability|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Không nhất quán (Inconsistent), Tính bền vững (Durability)"
             },
             {
-              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Automatic, Concurrent, Inconsistent, Deadlock-freedom"
+              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Tự động (Automatic), Đồng thời (Concurrent), Không nhất quán (Inconsistent), Không deadlock (Deadlock-freedom)"
             }
           ],
           "correctIndexes": [

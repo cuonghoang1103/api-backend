@@ -1,0 +1,212 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-5-1-duoc-gui-di-dau",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-5-1-duoc-gui-di-dau"
+  },
+  "exercises": [
+    {
+      "title": "Replace names with numbered blanks",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "mapping"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A message is already split into <code>words</code>. Replace every word that is in <code>secret</code> with <code>[X_1]</code>, <code>[X_2]</code> …, numbered in the order in which they first appear. The same secret word always gets the same blank, so that the reader still sees that two places mean one thing.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Words that are not secret stay unchanged.</li>\n  <li>Numbers follow the message, not the order of <code>secret</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lời nhắn đã được tách thành <code>words</code>. Thay mọi từ có trong <code>secret</code> bằng <code>[X_1]</code>, <code>[X_2]</code>…, đánh số theo thứ tự xuất hiện lần đầu. Cùng một từ bí mật thì luôn ra cùng một chỗ trống, để người đọc vẫn thấy hai chỗ nói về một thứ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Từ không bí mật thì giữ nguyên.</li>\n  <li>Đánh số theo lời nhắn, không theo thứ tự trong <code>secret</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mask([\"order\",\"CT118007\",\"for\",\"0900000763\",\"CT118007\"], [\"0900000763\",\"CT118007\"])",
+          "output": "[\"order\",\"[X_1]\",\"for\",\"[X_2]\",\"[X_1]\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep a map from secret word to blank.|||Giữ một bảng từ bí mật sang chỗ trống.",
+        "The next number is the size of the map plus one.|||Số kế tiếp bằng cỡ của bảng cộng một."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** words: the message, split; secret: words that must not leave. Returns the masked words */\nfunction mask(words, secret) {\n  // Write your solution here\n  return words;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function mask(words, secret) {\n  const isSecret = new Set(secret);\n  const blanks = new Map();                    // stays inside the building\n  return words.map((w) => {\n    if (!isSecret.has(w)) return w;\n    if (!blanks.has(w)) blanks.set(w, `[X_${blanks.size + 1}]`);   // first time: next number\n    return blanks.get(w);                       // later: the same blank\n  });\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>The map stays inside the building. When the answer comes back, the same map puts the real words in again.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Cái bảng ở lại trong công ty. Câu trả lời quay về thì chính bảng đó điền lại từ thật.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: mask([\"order\",\"CT118007\",\"for\",\"0900000763\",\"CT118007\"], [\"0900000763\",\"CT118007\"])",
+              "vi": "Ca 1"
+            },
+            "goi": "mask([\"order\",\"CT118007\",\"for\",\"0900000763\",\"CT118007\"], [\"0900000763\",\"CT118007\"])",
+            "mongDoi": [
+              "order",
+              "[X_1]",
+              "for",
+              "[X_2]",
+              "[X_1]"
+            ],
+            "du": {
+              "args": [
+                [
+                  "order",
+                  "CT118007",
+                  "for",
+                  "0900000763",
+                  "CT118007"
+                ],
+                [
+                  "0900000763",
+                  "CT118007"
+                ]
+              ],
+              "mong": [
+                "order",
+                "[X_1]",
+                "for",
+                "[X_2]",
+                "[X_1]"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: mask([\"thank\",\"you\"], [\"CT118007\"])",
+              "vi": "Ca 2"
+            },
+            "goi": "mask([\"thank\",\"you\"], [\"CT118007\"])",
+            "mongDoi": [
+              "thank",
+              "you"
+            ],
+            "du": {
+              "args": [
+                [
+                  "thank",
+                  "you"
+                ],
+                [
+                  "CT118007"
+                ]
+              ],
+              "mong": [
+                "thank",
+                "you"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 3",
+              "vi": "Ca ẩn 3"
+            },
+            "goi": "mask([\"A\",\"B\",\"A\",\"B\"], [\"B\",\"A\"])",
+            "mongDoi": [
+              "[X_1]",
+              "[X_2]",
+              "[X_1]",
+              "[X_2]"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "A",
+                  "B",
+                  "A",
+                  "B"
+                ],
+                [
+                  "B",
+                  "A"
+                ]
+              ],
+              "mong": [
+                "[X_1]",
+                "[X_2]",
+                "[X_1]",
+                "[X_2]"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "mask([], [\"A\"])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  "A"
+                ]
+              ],
+              "mong": []
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "mask",
+          "kieu": "(string[] words, string[] secret) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] mask(String[] words, String[] secret) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def mask(self, words: List[str], secret: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Giving each occurrence a new number: the model thinks there are two parcels.|||Mỗi lần gặp lại cho một số mới: mô hình tưởng là hai đơn hàng."
+        },
+        {
+          "loi": "Numbering by the position in the secret list.|||Đánh số theo vị trí trong danh sách bí mật."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "mask",
+          "vi": "che"
+        }
+      ]
+    }
+  ]
+}

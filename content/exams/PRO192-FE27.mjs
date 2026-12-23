@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE27/q2.png",
           "options": [
             {
-              "text": "A random number between 1 and 10|||A random number between 1 and 10"
+              "text": "A random number between 1 and 10|||Một số ngẫu nhiên giữa 1 và 10"
             },
             {
-              "text": "A random number between 0 and 1|||A random number between 0 and 1"
+              "text": "A random number between 0 and 1|||Một số ngẫu nhiên giữa 0 và 1"
             },
             {
-              "text": "A compile time error about random being an unrecognised method|||A compile time error about random being an unrecognised method"
+              "text": "A compile time error about random being an unrecognised method|||Lỗi biên dịch báo random là phương thức không tồn tại"
             },
             {
-              "text": "Compile time error referring to a cast problem|||Compile time error referring to a cast problem"
+              "text": "Compile time error referring to a cast problem|||Lỗi biên dịch liên quan tới vấn đề ép kiểu"
             }
           ],
           "correctIndexes": [
@@ -100,16 +100,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE27/q4.png",
           "options": [
             {
-              "text": "A final class may not contain non-final data fields.|||A final class may not contain non-final data fields."
+              "text": "A final class may not contain non-final data fields.|||Lớp final không được chứa trường dữ liệu không final."
             },
             {
-              "text": "A final class may only contain final methods.|||A final class may only contain final methods."
+              "text": "A final class may only contain final methods.|||Lớp final chỉ được chứa phương thức final."
             },
             {
-              "text": "A final class must be instantiated.|||A final class must be instantiated."
+              "text": "A final class must be instantiated.|||Lớp final bắt buộc phải được khởi tạo đối tượng."
             },
             {
-              "text": "A final class cannot be extended.|||A final class cannot be extended."
+              "text": "A final class cannot be extended.|||Lớp final không thể bị kế thừa."
             }
           ],
           "correctIndexes": [
@@ -200,16 +200,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE27/q8.png",
           "options": [
             {
-              "text": "Compilation will fail because of an error in line 55.|||Compilation will fail because of an error in line 55."
+              "text": "Compilation will fail because of an error in line 55.|||Biên dịch lỗi vì dòng 55."
             },
             {
-              "text": "Compilation will fail because of an error in line 56.|||Compilation will fail because of an error in line 56."
+              "text": "Compilation will fail because of an error in line 56.|||Biên dịch lỗi vì dòng 56."
             },
             {
-              "text": "Line 57 will print the value 2.|||Line 57 will print the value 2."
+              "text": "Line 57 will print the value 2.|||Dòng 57 in ra giá trị 2."
             },
             {
-              "text": "Line 57 will print the value 3.|||Line 57 will print the value 3."
+              "text": "Line 57 will print the value 3.|||Dòng 57 in ra giá trị 3."
             }
           ],
           "correctIndexes": [
@@ -401,16 +401,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE27/q16.png",
           "options": [
             {
-              "text": "Compile time error indicating that a class with any final methods must be declared final itself|||Compile time error indicating that a class with any final methods must be declared final itself"
+              "text": "Compile time error indicating that a class with any final methods must be declared final itself|||Lỗi biên dịch báo rằng lớp có phương thức final thì bản thân lớp cũng phải final"
             },
             {
-              "text": "Run time error indicating that Base is not defined as final|||Run time error indicating that Base is not defined as final"
+              "text": "Run time error indicating that Base is not defined as final|||Lỗi runtime báo Base không được khai báo final"
             },
             {
               "text": "Success in compilation and output of &quot;amethod&quot; at run time.|||Success in compilation and output of &quot;amethod&quot; at run time."
             },
             {
-              "text": "Compile time error indicating that you cannot inherit from a class with final methods|||Compile time error indicating that you cannot inherit from a class with final methods"
+              "text": "Compile time error indicating that you cannot inherit from a class with final methods|||Lỗi biên dịch báo rằng không thể kế thừa từ lớp có phương thức final"
             }
           ],
           "correctIndexes": [
@@ -425,22 +425,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE27/q17.png",
           "options": [
             {
-              "text": "same package different classes|||same package different classes"
+              "text": "same package different classes|||các lớp khác trong cùng package"
             },
             {
-              "text": "different packages and sub classes|||different packages and sub classes"
+              "text": "different packages and sub classes|||các package khác và các lớp con"
             },
             {
-              "text": "the class containing that variable only|||the class containing that variable only"
+              "text": "the class containing that variable only|||chỉ lớp chứa biến đó"
             },
             {
-              "text": "different packages and different classes|||different packages and different classes"
+              "text": "different packages and different classes|||các package khác và các lớp khác"
             },
             {
               "text": "all classes|||all classes"
             },
             {
-              "text": "same package sub classes|||same package sub classes"
+              "text": "same package sub classes|||các lớp con trong cùng package"
             }
           ],
           "correctIndexes": [
@@ -592,7 +592,7 @@ export default {
               "text": "[Modifier] {Return type} Identifier (Parameters)\nthrows TypeOfException|||[Modifier] {Return type} Identifier (Parameters)\nthrows TypeOfException"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào ở trên"
             },
             {
               "text": "[Modifier] {Return type} Identifier (Parameters)\nthrow TypeOfException|||[Modifier] {Return type} Identifier (Parameters)\nthrow TypeOfException"
@@ -691,7 +691,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE27/q27.png",
           "options": [
             {
-              "text": "Exception is thrown at runtime|||Exception is thrown at runtime"
+              "text": "Exception is thrown at runtime|||Ném ngoại lệ lúc chạy"
             },
             {
               "text": "SV01\tLan\t6|||SV01\tLan\t6"
@@ -715,19 +715,19 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE27/q28.png",
           "options": [
             {
-              "text": "UTF characters are all 8 bits.|||UTF characters are all 8 bits."
+              "text": "UTF characters are all 8 bits.|||Ký tự UTF đều là 8 bit."
             },
             {
-              "text": "UTF characters are all 24 bits.|||UTF characters are all 24 bits."
+              "text": "UTF characters are all 24 bits.|||Ký tự UTF đều là 24 bit."
             },
             {
-              "text": "Unicode characters are all 16 bits.|||Unicode characters are all 16 bits."
+              "text": "Unicode characters are all 16 bits.|||Ký tự Unicode đều là 16 bit."
             },
             {
-              "text": "UTF characters are all 16 bits.|||UTF characters are all 16 bits."
+              "text": "UTF characters are all 16 bits.|||Ký tự UTF đều là 16 bit."
             },
             {
-              "text": "Bytecode characters are all 16 bits.|||Bytecode characters are all 16 bits."
+              "text": "Bytecode characters are all 16 bits.|||Ký tự bytecode đều là 16 bit."
             }
           ],
           "correctIndexes": [
@@ -742,16 +742,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE27/q29.png",
           "options": [
             {
-              "text": "When you construct an instance of File, if the corresponding file does not exist on the local file system, one will be created.|||When you construct an instance of File, if the corresponding file does not exist on the local file system, one will be created."
+              "text": "When you construct an instance of File, if the corresponding file does not exist on the local file system, one will be created.|||Khi tạo một thể hiện của File, nếu tệp tương ứng chưa tồn tại trên hệ thống tệp cục bộ thì tệp sẽ được tạo ra."
             },
             {
-              "text": "When you construct an instance of File, the file will not be created even if the corresponding file does not exist on the local file system.|||When you construct an instance of File, the file will not be created even if the corresponding file does not exist on the local file system."
+              "text": "When you construct an instance of File, the file will not be created even if the corresponding file does not exist on the local file system.|||Khi tạo một thể hiện của File, tệp sẽ KHÔNG được tạo ra ngay cả khi tệp tương ứng chưa tồn tại trên hệ thống tệp cục bộ."
             },
             {
-              "text": "When you construct an instance of File, if you do not use the file-naming semantics of the local machine, the constructor will throw an IOException.|||When you construct an instance of File, if you do not use the file-naming semantics of the local machine, the constructor will throw an IOException."
+              "text": "When you construct an instance of File, if you do not use the file-naming semantics of the local machine, the constructor will throw an IOException.|||Khi tạo một thể hiện của File, nếu không dùng quy ước đặt tên tệp của máy cục bộ thì constructor sẽ ném IOException."
             },
             {
-              "text": "When an instance of File is garbage collected, the corresponding file on the local file system is deleted.|||When an instance of File is garbage collected, the corresponding file on the local file system is deleted."
+              "text": "When an instance of File is garbage collected, the corresponding file on the local file system is deleted.|||Khi một thể hiện của File bị thu gom rác, tệp tương ứng trên hệ thống tệp cục bộ sẽ bị xoá."
             }
           ],
           "correctIndexes": [
@@ -814,7 +814,7 @@ export default {
               "text": "1 Nam 22|||1 Nam 22"
             },
             {
-              "text": "ClassCastException is thrown at runtime|||ClassCastException is thrown at runtime"
+              "text": "ClassCastException is thrown at runtime|||Ném ClassCastException lúc chạy"
             },
             {
               "text": "2 Nam 22|||2 Nam 22"
@@ -832,16 +832,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/PRO192/FE27/q33.png",
           "options": [
             {
-              "text": "All of the variables in an interface are implicitly static|||All of the variables in an interface are implicitly static"
+              "text": "All of the variables in an interface are implicitly static|||Mọi biến trong interface đều ngầm định là static"
             },
             {
-              "text": "A method in an interface can access class level variables|||A method in an interface can access class level variables"
+              "text": "A method in an interface can access class level variables|||Một phương thức trong interface có thể truy cập các biến ở mức lớp"
             },
             {
-              "text": "All of the variables in an interface are implicitly final|||All of the variables in an interface are implicitly final"
+              "text": "All of the variables in an interface are implicitly final|||Mọi biến trong interface đều ngầm định là final"
             },
             {
-              "text": "All of the methods in an interface are implicitly abstract|||All of the methods in an interface are implicitly abstract"
+              "text": "All of the methods in an interface are implicitly abstract|||Mọi phương thức trong interface đều ngầm định là abstract"
             }
           ],
           "correctIndexes": [
@@ -862,7 +862,7 @@ export default {
               "text": "Final classes|||Final classes"
             },
             {
-              "text": "All of the others|||All of the others"
+              "text": "All of the others|||Tất cả các đáp án còn lại"
             },
             {
               "text": "Primitives|||Primitives"
@@ -889,7 +889,7 @@ export default {
               "text": "Compilation and output the string &quot;Hello&quot;|||Compilation and output the string &quot;Hello&quot;"
             },
             {
-              "text": "Compilation and output the string elloH|||Compilation and output the string elloH"
+              "text": "Compilation and output the string elloH|||Biên dịch được và in ra chuỗi elloH"
             }
           ],
           "correctIndexes": [

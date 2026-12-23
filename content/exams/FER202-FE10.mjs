@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Setting up Tailwind CSS requires installing the package via npm and running &lt;code&gt;npx tailwindcss init&lt;/code&gt; to generate the config file, then configuring content paths and the build pipeline. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p></div><div class=\"ml-vi\"><p>Thiết lập Tailwind CSS cần cài gói qua npm rồi chạy &lt;code&gt;npx tailwindcss init&lt;/code&gt; để tạo file cấu hình, sau đó khai báo đường dẫn nội dung và pipeline build. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Setting up Tailwind CSS requires installing the package via npm and running &lt;code&gt;npx tailwindcss init&lt;/code&gt; to generate the config file, then configuring content paths and the build pipeline. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p><p><strong>Note:</strong> No option is fully right. The real command for Tailwind 3 is <code>npm install -D tailwindcss</code>; the package <code>tailwind-css</code> in some papers is a typo. <code>npx tailwindcss init</code> only creates the config file. Papers mark either the npm or the npx option.</p></div><div class=\"ml-vi\"><p>Thiết lập Tailwind CSS cần cài gói qua npm rồi chạy &lt;code&gt;npx tailwindcss init&lt;/code&gt; để tạo file cấu hình, sau đó khai báo đường dẫn nội dung và pipeline build. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p><p><strong>Lưu ý:</strong> Không phương án nào đúng trọn vẹn. Lệnh thật với Tailwind 3 là <code>npm install -D tailwindcss</code>; tên gói <code>tailwind-css</code> ở một số đề là gõ nhầm. <code>npx tailwindcss init</code> chỉ sinh tệp cấu hình. Có đề chấm câu npm, có đề chấm câu npx.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -64,7 +64,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Same as the previous question with shuffled options: &lt;code&gt;npx tailwindcss init&lt;/code&gt; generates the required Tailwind config file after installing the package locally. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p></div><div class=\"ml-vi\"><p>Giống câu trước nhưng đảo thứ tự đáp án: &lt;code&gt;npx tailwindcss init&lt;/code&gt; tạo ra file cấu hình Tailwind cần thiết sau khi cài gói cục bộ. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Same as the previous question with shuffled options: &lt;code&gt;npx tailwindcss init&lt;/code&gt; generates the required Tailwind config file after installing the package locally. This is Tailwind 3, the version in the course; Tailwind 4 removed the init command.</p><p><strong>Note:</strong> No option is fully right. The real command for Tailwind 3 is <code>npm install -D tailwindcss</code>; the package <code>tailwind-css</code> in some papers is a typo. <code>npx tailwindcss init</code> only creates the config file. Papers mark either the npm or the npx option.</p></div><div class=\"ml-vi\"><p>Giống câu trước nhưng đảo thứ tự đáp án: &lt;code&gt;npx tailwindcss init&lt;/code&gt; tạo ra file cấu hình Tailwind cần thiết sau khi cài gói cục bộ. Đây là cách của Tailwind 3, bản môn học dùng; Tailwind 4 đã bỏ lệnh init.</p><p><strong>Lưu ý:</strong> Không phương án nào đúng trọn vẹn. Lệnh thật với Tailwind 3 là <code>npm install -D tailwindcss</code>; tên gói <code>tailwind-css</code> ở một số đề là gõ nhầm. <code>npx tailwindcss init</code> chỉ sinh tệp cấu hình. Có đề chấm câu npm, có đề chấm câu npx.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -209,7 +209,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>By loading components only when needed, Code Splitting improves the perceived load-time experience for users, letting the app become interactive faster.</p></div><div class=\"ml-vi\"><p>Bằng cách chỉ tải component khi cần, Code Splitting cải thiện trải nghiệm cảm nhận về thời gian tải, giúp ứng dụng tương tác được nhanh hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>By loading components only when needed, Code Splitting improves the perceived load-time experience for users, letting the app become interactive faster.</p><p><strong>Note:</strong> Papers mark this question differently. The course slides (Slot 15) say code splitting &quot;handles load-time User Experience (UX)&quot;. In theory the direct effect is a smaller first bundle, and the better load time follows from it.</p></div><div class=\"ml-vi\"><p>Bằng cách chỉ tải component khi cần, Code Splitting cải thiện trải nghiệm cảm nhận về thời gian tải, giúp ứng dụng tương tác được nhanh hơn.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Slide môn (Slot 15) ghi code splitting &quot;handle load-time User Experience (UX)&quot;. Theo lý thuyết, tác dụng trực tiếp là gói tải đầu nhỏ hơn, nhờ đó tải nhanh hơn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -545,7 +545,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In modern React Router (v6), each route is declared as its own &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; element, and multiple &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; elements are placed together inside a wrapping &lt;code&gt;&amp;lt;Routes&amp;gt;&lt;/code&gt; component.</p></div><div class=\"ml-vi\"><p>Trong React Router hiện đại (v6), mỗi route được khai báo bằng một phần tử &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; riêng, và nhiều phần tử &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; được đặt cùng nhau bên trong component bao ngoài &lt;code&gt;&amp;lt;Routes&amp;gt;&lt;/code&gt;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In modern React Router (v6), each route is declared as its own &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; element, and multiple &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; elements are placed together inside a wrapping &lt;code&gt;&amp;lt;Routes&amp;gt;&lt;/code&gt; component.</p><p><strong>Note:</strong> Papers mark this question differently, and the wording is loose. In React Router 6 you put several <code>&lt;Route&gt;</code> elements as children of one <code>&lt;Routes&gt;</code>; they are not an array.</p></div><div class=\"ml-vi\"><p>Trong React Router hiện đại (v6), mỗi route được khai báo bằng một phần tử &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; riêng, và nhiều phần tử &lt;code&gt;&amp;lt;Route&amp;gt;&lt;/code&gt; được đặt cùng nhau bên trong component bao ngoài &lt;code&gt;&amp;lt;Routes&amp;gt;&lt;/code&gt;.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau, và cách ghi trong đề chưa chuẩn. Ở React Router 6, bạn đặt nhiều thẻ <code>&lt;Route&gt;</code> làm con của một <code>&lt;Routes&gt;</code>, chúng không phải một mảng.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -892,16 +892,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE10-v3/q37.png",
           "options": [
             {
-              "text": "Create a dynamic web application using JSON data.|||Create a dynamic web application using JSON data."
+              "text": "Create a dynamic web application using JSON data.|||Tạo một ứng dụng web động dùng dữ liệu JSON."
             },
             {
-              "text": "Create a dynamic server to serve JSON data.|||Create a dynamic server to serve JSON data."
+              "text": "Create a dynamic server to serve JSON data.|||Tạo một server động để phục vụ dữ liệu JSON."
             },
             {
-              "text": "Configure the development environment for the project using JSON.|||Configure the development environment for the project using JSON."
+              "text": "Configure the development environment for the project using JSON.|||Cấu hình môi trường phát triển của dự án bằng JSON."
             },
             {
-              "text": "Create a JSON file based on data from the server.|||Create a JSON file based on data from the server."
+              "text": "Create a JSON file based on data from the server.|||Tạo một file JSON dựa trên dữ liệu từ server."
             }
           ],
           "correctIndexes": [
@@ -953,9 +953,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The Bootstrap 5 accordion wraps each collapsible panel in an element carrying the &lt;code&gt;.accordion-collapse.collapse&lt;/code&gt; classes; &lt;code&gt;.collapse&lt;/code&gt; is the core class that makes a panel collapsible, while &lt;code&gt;.accordion&lt;/code&gt; is only the outer container class.</p></div><div class=\"ml-vi\"><p>Accordion của Bootstrap 5 bọc mỗi panel có thể thu gọn trong một phần tử mang class &lt;code&gt;.accordion-collapse.collapse&lt;/code&gt;; &lt;code&gt;.collapse&lt;/code&gt; là class cốt lõi khiến panel có thể thu gọn/mở rộng, còn &lt;code&gt;.accordion&lt;/code&gt; chỉ là class của container bên ngoài.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The Bootstrap 5 component is the accordion, and its container takes the class <code>.accordion</code>. <code>.collapse</code> is a smaller building block that hides and shows one panel; it does not make an accordion by itself. <code>.collapsible</code> and <code>.collapse-accordion</code> are not Bootstrap classes.</p></div><div class=\"ml-vi\"><p>Thành phần này của Bootstrap 5 tên là accordion, khung bao ngoài mang lớp <code>.accordion</code>. <code>.collapse</code> là mảnh nhỏ hơn, chỉ ẩn hiện một khối, dùng riêng thì chưa thành accordion. <code>.collapsible</code> và <code>.collapse-accordion</code> không phải lớp của Bootstrap.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1039,19 +1039,19 @@ export default {
               "text": "The three steps of React&#39;s rendering process: Trigger a render, Render the component, Commit to the DOM|||The three steps of React&#39;s rendering process: Trigger a render, Render the component, Commit to the DOM"
             },
             {
-              "text": "The Virtual DOM diffing algorithm used internally by React|||The Virtual DOM diffing algorithm used internally by React"
+              "text": "The Virtual DOM diffing algorithm used internally by React|||Thuật toán so sánh Virtual DOM mà React dùng bên trong"
             },
             {
               "text": "The Context API&#39;s mechanism for sharing state across components|||The Context API&#39;s mechanism for sharing state across components"
             },
             {
-              "text": "How React error boundaries catch rendering errors|||How React error boundaries catch rendering errors"
+              "text": "How React error boundaries catch rendering errors|||Cách error boundary của React bắt lỗi khi render"
             }
           ],
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>⚠️ In the source screenshot this question&#39;s answer options were cut off below the visible area (the image only rendered up to ~892px and scrolled before showing the full option list). The question text and options here are reconstructed from the visible code and its restaurant-themed comments, which map directly onto React&#39;s official &quot;trigger render → render → commit&quot; three-step rendering model (a well-known analogy from the React documentation). Flagged low-confidence because the exact original wording of the question and its answer choices could not be fully verified from the source image.</p></div><div class=\"ml-vi\"><p>⚠️ Trong ảnh chụp gốc, các lựa chọn đáp án của câu này bị cắt mất bên dưới vùng hiển thị (ảnh chỉ render tới khoảng 892px và bị cuộn trước khi hiện hết danh sách đáp án). Nội dung câu hỏi và đáp án ở đây được dựng lại dựa trên đoạn mã hiển thị và các chú thích theo phong cách nhà hàng, vốn ánh xạ trực tiếp tới mô hình ba bước render chính thức của React (&quot;kích hoạt render → render → commit&quot;, một phép ẩn dụ nổi tiếng trong tài liệu React). Đánh dấu độ tin cậy thấp vì không thể xác minh đầy đủ nội dung gốc chính xác của câu hỏi và các đáp án từ ảnh nguồn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>⚠️ In the source screenshot this question&#39;s answer options were cut off below the visible area (the image only rendered up to ~892px and scrolled before showing the full option list). The question text and options here are reconstructed from the visible code and its restaurant-themed comments, which map directly onto React&#39;s official &quot;trigger render → render → commit&quot; three-step rendering model (a well-known analogy from the React documentation). </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>⚠️ Trong ảnh chụp gốc, các lựa chọn đáp án của câu này bị cắt mất bên dưới vùng hiển thị (ảnh chỉ render tới khoảng 892px và bị cuộn trước khi hiện hết danh sách đáp án). Nội dung câu hỏi và đáp án ở đây được dựng lại dựa trên đoạn mã hiển thị và các chú thích theo phong cách nhà hàng, vốn ánh xạ trực tiếp tới mô hình ba bước render chính thức của React (&quot;kích hoạt render → render → commit&quot;, một phép ẩn dụ nổi tiếng trong tài liệu React). Đánh dấu độ tin cậy thấp vì không thể xác minh đầy đủ nội dung gốc chính xác của câu hỏi và các đáp án từ ảnh nguồn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

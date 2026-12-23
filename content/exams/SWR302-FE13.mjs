@@ -206,9 +206,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Standard BA terminology treats &#39;non-functional requirements&#39; as also known as quality attributes / quality of service requirements.</p></div><div class=\"ml-vi\"><p>Thuật ngữ chuẩn của BA coi &#39;yêu cầu phi chức năng&#39; cũng được gọi là thuộc tính chất lượng / yêu cầu chất lượng dịch vụ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Many people use the two terms as synonyms, but the book calls that overly restrictive. Nonfunctional requirements also include constraints and external interface requirements, so quality attributes are only one part of them. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 1.)</p></div><div class=\"ml-vi\"><p>Nhiều người dùng hai từ như một, nhưng sách nói hiểu vậy là quá hẹp. Yêu cầu phi chức năng còn gồm ràng buộc và yêu cầu giao tiếp bên ngoài; thuộc tính chất lượng chỉ là một phần. (Wiegers &amp; Beatty, Software Requirements 3e, chương 1.)</p></div>"
         },
         {
           "kind": "MCQ",

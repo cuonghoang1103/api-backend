@@ -345,7 +345,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>The &lt;em&gt;cumulative&lt;/em&gt; distribution function of some discrete random variable $X$ is given by the graph: $F(x)=0$ for $x<1$; $F(x)=0.2$ for $1\\le x<3$; $F(x)=1$ for $x\\ge 3$ (jumps of height 0.2 at $x=1$ and of height 0.8 at $x=3$). Use this graph to find $P(0.5<X<3)$.</p></div><div class=\"ml-vi\"><p>Hàm phân phối &lt;em&gt;tích luỹ&lt;/em&gt; của một biến ngẫu nhiên rời rạc $X$ được cho bởi đồ thị: $F(x)=0$ khi $x<1$; $F(x)=0{,}2$ khi $1\\le x<3$; $F(x)=1$ khi $x\\ge 3$ (bước nhảy cao 0,2 tại $x=1$ và cao 0,8 tại $x=3$). Dùng đồ thị này để tìm $P(0{,}5<X<3)$.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>The <em>cumulative</em> distribution function of some discrete random variable $X$ is given by the graph: $F(x)=0$ for $x<1$; $F(x)=0.2$ for $1\\le x<3$; $F(x)=1$ for $x\\ge 3$ (jumps of height 0.2 at $x=1$ and of height 0.8 at $x=3$). Use this graph to find $P(0.5<X<3)$.</p></div><div class=\"ml-vi\"><p>Hàm phân phối <em>tích luỹ</em> của một biến ngẫu nhiên rời rạc $X$ được cho bởi đồ thị: $F(x)=0$ khi $x<1$; $F(x)=0{,}2$ khi $1\\le x<3$; $F(x)=1$ khi $x\\ge 3$ (bước nhảy cao 0,2 tại $x=1$ và cao 0,8 tại $x=3$). Dùng đồ thị này để tìm $P(0{,}5<X<3)$.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAS291/D5/q14.png",
           "options": [
             {

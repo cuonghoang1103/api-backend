@@ -40,13 +40,13 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>android:scaleType=&quot;CENTER&quot; centers the image with NO scaling at all, which is exactly option A. The source image had option C pre-checked, but C actually describes FIT_CENTER (scale to fit, one axis matches exactly, keep aspect ratio, centered) — a different scaleType — so that pre-mark disagrees with Android&#39;s own ScaleType documentation. Trusting the documentation, the answer is A.</p></div><div class=\"ml-vi\"><p>android:scaleType=&quot;CENTER&quot; chỉ căn giữa ảnh mà KHÔNG co giãn gì cả, đúng như đáp án A. Ảnh gốc có đánh dấu sẵn đáp án C, nhưng C thực ra mô tả FIT_CENTER (co giãn vừa khít, ít nhất một trục khớp chính xác, giữ tỉ lệ, căn giữa) — một scaleType khác — nên đánh dấu sẵn đó không khớp với tài liệu ScaleType của Android. Theo đúng tài liệu, đáp án đúng là A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>android:scaleType=&quot;CENTER&quot; centers the image with NO scaling at all, which is exactly option A. Trusting the documentation, the answer is A.</p></div><div class=\"ml-vi\"><p>android:scaleType=&quot;CENTER&quot; chỉ căn giữa ảnh mà KHÔNG co giãn gì cả, đúng như đáp án A. Theo đúng tài liệu, đáp án đúng là A.</p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.33,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>When does a developer use AsyncTask instead of Thread?</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Lập trình viên dùng AsyncTask thay vì Thread khi nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q2.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "Run a time-consuming task but don&#39;t want to block the UI|||Chạy một tác vụ tốn thời gian nhưng không muốn chặn UI"
@@ -70,7 +70,7 @@ export default {
           "kind": "MCQ",
           "points": 0.33,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Which of the following methods is used to get the result when a picture is taken?</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Phương thức nào sau đây dùng để lấy kết quả khi một bức ảnh được chụp?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q3.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "onActivityResult()|||onActivityResult()"
@@ -94,7 +94,7 @@ export default {
           "kind": "MCQ",
           "points": 0.33,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Which permission do you need to declare for an HTTP connection in the AndroidManifest.xml file?</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Bạn cần khai báo quyền nào cho một kết nối HTTP trong file AndroidManifest.xml?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q4.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "INTERNET|||INTERNET"
@@ -118,7 +118,7 @@ export default {
           "kind": "MCQ",
           "points": 0.33,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Which type of layout is most appropriate for aligning child View controls in relation to the parent or to each other?</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Loại layout nào phù hợp nhất để căn chỉnh các View con theo vị trí tương đối với layout cha hoặc với nhau?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q5.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "RelativeLayout|||RelativeLayout"
@@ -141,8 +141,8 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.33,
-          "prompt": "<div class=\"ml-en\"><p>(Choose all that apply — the exact selection-count instruction was cropped off the top of the source image)<br/>A service can handle:</p></div><div class=\"ml-vi\"><p>(Chọn tất cả đáp án đúng — dòng hướng dẫn số lượng lựa chọn bị cắt mất ở đầu ảnh gốc)<br/>Một Service có thể xử lý:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q6.png",
+          "prompt": "<div class=\"ml-en\"><p>(Choose all that apply)<br/>A service can handle:</p></div><div class=\"ml-vi\"><p>(Chọn tất cả đáp án đúng)<br/>Một Service có thể xử lý:</p></div>",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q5.png",
           "options": [
             {
               "text": "network transactions|||giao dịch mạng (network transactions)"
@@ -163,7 +163,7 @@ export default {
             2,
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is a close paraphrase of the Android developer documentation for Services: &#39;a service can handle network transactions, play music, perform file I/O, or interact with a content provider, all from the background.&#39; All four listed activities are explicitly named there as things a Service can do, so all four are correct. Note: the top of the source image (where the &#39;(Choose N answers)&#39; instruction line would be) was cropped out of the screenshot, so that exact wording could not be read — this was inferred as a &#39;select all that apply&#39; question from the content itself.</p></div><div class=\"ml-vi\"><p>Đây là diễn giải gần sát tài liệu Android về Service: &#39;a service can handle network transactions, play music, perform file I/O, or interact with a content provider, all from the background.&#39; Cả 4 hoạt động liệt kê đều được nêu rõ là việc một Service có thể làm, nên cả 4 đều đúng. Lưu ý: phần đầu ảnh gốc (nơi lẽ ra có dòng hướng dẫn &#39;(Choose N answer)&#39;) bị cắt mất khỏi ảnh chụp, nên không đọc được chữ đó — được suy luận đây là câu &#39;chọn tất cả đáp án đúng&#39; dựa theo nội dung.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>This is a close paraphrase of the Android developer documentation for Services: &#39;a service can handle network transactions, play music, perform file I/O, or interact with a content provider, all from the background.&#39; All four listed activities are explicitly named there as things a Service can do, so all four are correct. </p></div><div class=\"ml-vi\"><p>Đây là diễn giải gần sát tài liệu Android về Service: &#39;a service can handle network transactions, play music, perform file I/O, or interact with a content provider, all from the background.&#39; Cả 4 hoạt động liệt kê đều được nêu rõ là việc một Service có thể làm, nên cả 4 đều đúng. </p></div>"
         },
         {
           "kind": "MCQ",

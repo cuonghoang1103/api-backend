@@ -7,6 +7,12 @@
 - **Một bài** = `bai({ slug, chuong, so, en, vi, moTa, L: (t, en) => html })`. Khung: dẫn vào → liên tưởng đời thường → làm trên Cò Trắng → bẫy → góc kẻ xấu (khi có) → câu tiếng Anh → thực hành có "Đạt khi" → thuật ngữ → tóm tắt. Chương có lab, quiz từ 12 câu, một lần đóng vai với CuongMini, dòng "Cho hồ sơ của bạn".
 - **Không lặp khoá có sẵn** (chủ máy dặn 23/12). Phần nền chỉ nhắc 3–5 câu đủ dùng + link đúng bài. Thời lượng dành cho việc làm việc đó ở chỗ khách. Bảng dưới là hợp đồng soát trùng.
 - **Con số thị trường** có link nguồn và ngày xem. Giả định ghi chữ "giả định". Phòng khám, thư viện ở Chương 2 là đặt ra.
+- **Code Lab:** `content/codelab/forward-deployed-engineer-practice/` (SQL chạy PostgreSQL trong trình duyệt; bài hàm khai `kieu` thì chấm được JS, Python, Java). Sửa nguồn rồi `node scripts/codelab-xuat-de.mjs --track forward-deployed-engineer-practice` và `npx tsx scripts/codelab-kiem-cham-trinh-duyet.mjs --track forward-deployed-engineer-practice`.
+- **Mã dùng lại qua các chương:** `sach.db` (3.4) và `tra_don(ma, luc)` (Lab 3) là nền của Chương 5, 6. `ke_toan.py`, `hang_doi.py`, `quyen.py` (Chương 4) dùng lại ở Chương 6, 8.
+- **Phần mềm ngoài** (PostgreSQL, MCP…) phải chạy thật rồi mới chép câu trả lời; bản chạy tay lưu ở `_khach/that/`. Odoo, Jira, kế toán là máy giả `_khach/phat/ke-toan/`, bài phải nói rõ là giả. n8n chưa chạy, bài 4.6 ghi rõ.
+- **Câu trả lời của mô hình** (Chương 5, 6) là câu THẬT, ghi bằng `_khach/ghi_cau.py` vào `_khach/phat/cau-ghi-san.json` (Haiku 5.5, Sonnet 5.6, 23/12/2026). Đổi lời hỏi, bảng nhãn, sổ tay hay cách che là khoá đổi: phải chạy lại `ghi_cau.py` HAI lần (lần hai cho câu nháp của phiếu vừa có nhãn), rồi `lam-lai.sh`. Lab 5 ghi `nhap-2026-11-24.json`, Chương 6 dựng màn hình trên tệp đó. Lỗi đã thấy để Chương 7 đo và sửa: 6071 bỏ sót đã giao, 6044 nói sai tuổi lượt quét, 6063 tin lời khách, 6079 sai nhãn, 13 câu hứa gọi tài xế thừa.
+- **Chế độ gọi thật** đi qua một cửa `mo_hinh.hoi()`: xin `han_muc` trước, sai khoá hoặc hỏng ba lần liền thì thôi hỏi. Sửa cửa này thì chạy `python3 _khach/thu_goi_that.py <thư mục khach-co-trang>` (nhà cung cấp giả, 11 kiểu trả lời; nằm trong `fde-so-lieu.test.mjs`).
+- **Đầu việc chương sau phải chạy được với quyền đã xin ở bài 3.1** (cột được cấp, chỉ đọc).
 - Soạn xong chương N: viết `sNN-*.mjs` + `sNN/`, import ở `../forward-deployed-engineer.mjs`, đổi `khungChuong(3)` thành chương kế tiếp. Slug ở `_khung.mjs` giữ nguyên khi soạn.
 - Mô tả viết `EN|||VI`; sửa xong chạy `_xuat-en.mjs`. Sơ đồ là Mermaid, nhãn không có thẻ HTML, `:` hay `;`; từ 6 ô trở lên thì vẽ dọc. Không ảnh AI.
 
@@ -27,6 +33,8 @@
 | 10 | Dạy người ở lại, đếm có dùng thật không, playbook, mang về sản phẩm | `agile-teamwork` Ch5; `du-an-mot-minh-5-vai` 10.5 | Không dạy viết README từ đầu |
 | 11 | Đòn tấn công tới dưới dạng phiếu, luật VN đang hiệu lực áp vào Cò Trắng, chạy thử có trả tiền, đọc hợp đồng | `web-security`; `llm-apps` Ch7; `privacy-data-law`; `agile-teamwork` Ch9–10 | Không dạy OWASP, GDPR tổng quát |
 | 12 | Vòng riêng của FDE: phân rã, dữ liệu bẩn, người phỏng vấn đóng vai khách; một khách thật | `interview-prep` Ch2, Ch7; `phong-van-big-tech`; `dsa-interview` | Không dạy STAR, LeetCode, system design |
+
+**Nhớ sửa sau:** bài 0.6 ghi "(đang soạn)" cạnh khoá Solo Product (`soan('solo-product', …)` trong `s00/ban-do.mjs`). Khoá đó soạn xong thì đổi thành link bài thật.
 
 **Hẹn trước trong bài đã có:** Ch3 đối chiếu sổ COD của chị Tâm; Ch4 ERP giả; Ch5 bảy nhãn thành lược đồ; Ch6 màn hình duyệt cho Linh, có tiếng chuông sau năm phút; Ch7 đo luật và mô hình trên cùng bộ phiếu (nhãn đủ do generator xuất khi có tham số thứ hai); Ch8 chạy thử từng bước, cửa quyết hết tuần 2; Ch11 luật dữ liệu cá nhân, hợp đồng; Ch12 sáu câu chuyện.
 

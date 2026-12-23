@@ -31,10 +31,10 @@ export default {
               "text": "Plan, Do, Correct, Act|||Plan, Do, Correct, Act"
             },
             {
-              "text": "Plan, Debug, Check, Act|||Plan, Debug, Check, Act"
+              "text": "Plan, Debug, Check, Act|||Lập kế hoạch (Plan), Gỡ lỗi (Debug), Kiểm tra (Check), Hành động (Act)"
             },
             {
-              "text": "Plan, Do, Check, Accept|||Plan, Do, Check, Accept"
+              "text": "Plan, Do, Check, Accept|||Lập kế hoạch (Plan), Thực hiện (Do), Kiểm tra (Check), Chấp nhận (Accept)"
             }
           ],
           "correctIndexes": [

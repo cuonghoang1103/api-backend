@@ -137,7 +137,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Exhaustive testing (testing all input combinations) is theoretically possible but impractical for all but trivial cases.</p></div><div class=\"ml-vi\"><p>Kiểm thử vét cạn (thử mọi tổ hợp đầu vào) về lý thuyết là có thể nhưng bất khả thi trên thực tế trừ những trường hợp cực kỳ đơn giản.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Exhaustive testing (testing all input combinations) is theoretically possible but impractical for all but trivial cases.</p><p><strong>Note:</strong> Sources differ here. The well-known version of this question marks &quot;impractical but possible&quot;, while the course slides (SWT1) say &quot;Exhaustive testing is impossible&quot;. Both mean the same thing in practice: do not plan on testing every input.</p></div><div class=\"ml-vi\"><p>Kiểm thử vét cạn (thử mọi tổ hợp đầu vào) về lý thuyết là có thể nhưng bất khả thi trên thực tế trừ những trường hợp cực kỳ đơn giản.</p><p><strong>Lưu ý:</strong> Các nguồn nói khác nhau. Bản quen thuộc của câu này chấm &quot;impractical but possible&quot;, còn slide môn (SWT1) ghi &quot;Exhaustive testing is impossible&quot;. Thực tế cả hai cùng ý: đừng định thử hết mọi đầu vào.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -483,9 +483,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>An effective test case must have its expected outcome defined in advance; otherwise a plausible-but-wrong result may be accepted as correct.</p></div><div class=\"ml-vi\"><p>Một ca kiểm thử hiệu quả phải xác định kết quả mong đợi từ trước; nếu không, một kết quả sai nhưng có vẻ hợp lý có thể bị chấp nhận là đúng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In this course a test case is effective when it finds faults. Easy to run, no delay and a stated expected result are good to have, but they do not decide whether faults get found.</p></div><div class=\"ml-vi\"><p>Trong môn này, ca kiểm thử &quot;effective&quot; là ca tìm ra lỗi. Dễ chạy, không gây trễ và có kết quả mong đợi viết trước đều tốt, nhưng không quyết định việc tìm ra lỗi.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1207,7 +1207,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>[Question about a performance testing tool] Which of the following is NOT a function/use of a performance testing tool? (Note: stem text on the scan is partially garbled/mis-rendered as &#39;The vendor contractor to write the initial scripts&#39;)</p></div><div class=\"ml-vi\"><p>[Câu hỏi về công cụ kiểm thử hiệu năng] Điều nào sau đây KHÔNG phải là chức năng/công dụng của công cụ kiểm thử hiệu năng? (Lưu ý: phần đề bài trên ảnh scan bị lỗi/hiển thị nhầm thành &#39;The vendor contractor to write the initial scripts&#39;)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following is NOT a task of a performance testing tool? (The question sentence is broken in the original picture.)</p></div><div class=\"ml-vi\"><p>Việc nào sau đây KHÔNG phải của công cụ kiểm thử hiệu năng? (Ảnh đề gốc bị lỗi ở câu hỏi.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE9/q51.png",
           "options": [
             {
@@ -1229,7 +1229,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Performance testing tools measure response time and transaction rates, simulate many users and generate many transactions. Recovery testing is not a function of a performance tool. (Stem partially unreadable on scan.)</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng và sinh nhiều giao dịch. Kiểm thử phục hồi không phải chức năng của công cụ hiệu năng. (Đề bài trên ảnh scan không đọc rõ.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Performance testing tools measure response time and transaction rates, simulate many users and generate many transactions. Recovery testing is not a function of a performance tool. (Stem partially unreadable on scan.)</p></div><div class=\"ml-vi\"><p>Công cụ kiểm thử hiệu năng đo thời gian phản hồi, tốc độ giao dịch, mô phỏng nhiều người dùng và sinh nhiều giao dịch. Kiểm thử phục hồi không phải chức năng của công cụ hiệu năng. </p></div>"
         },
         {
           "kind": "MCQ",

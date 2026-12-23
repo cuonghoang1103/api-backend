@@ -1020,7 +1020,7 @@ export default {
               "text": "React.memo() and useCallback()|||React.memo() and useCallback()"
             },
             {
-              "text": "lazy() API and Suspense components|||lazy() API and Suspense components"
+              "text": "lazy() API and Suspense components|||API lazy() và component Suspense"
             },
             {
               "text": "ReactDOM.createRoot() and BrowserRouter.|||ReactDOM.createRoot() and BrowserRouter."
@@ -1086,16 +1086,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE11-v2/q45.png",
           "options": [
             {
-              "text": "useState should be useReducer|||useState should be useReducer"
+              "text": "useState should be useReducer|||useState phải đổi thành useReducer"
             },
             {
               "text": "use setItems([...items, &#39;new&#39;])|||use setItems([...items, &#39;new&#39;])"
             },
             {
-              "text": "push is not a valid method|||push is not a valid method"
+              "text": "push is not a valid method|||push không phải phương thức hợp lệ"
             },
             {
-              "text": "setItems must take a string|||setItems must take a string"
+              "text": "setItems must take a string|||setItems phải nhận vào một chuỗi"
             }
           ],
           "correctIndexes": [

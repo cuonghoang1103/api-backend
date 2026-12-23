@@ -12,6 +12,7 @@ import { MessageSquare, Loader2, Pencil, Trash2, Send, X, Sparkles, ChevronDown,
 import { examApi, type ExamQuestionComment } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
+import { AnhNguoiDung, TenNguoiDung, docMuc } from '@/components/nguoi-dung';
 
 /** Ngôn ngữ của phòng thi (nút EN/VI của trang), không phải ngôn ngữ chung. App desktop không truyền ⇒ tiếng Việt như cũ. */
 const NgonNgu = createContext(true);
@@ -34,7 +35,8 @@ function errMsg(err: unknown, fallback: string): string {
   return r || fallback;
 }
 
-export default function ExamQuestionComments({ questionId, vi = true }: { questionId: number; vi?: boolean }) {
+/** `nhung`: nằm trong cột phải của phòng ôn, luôn mở, danh sách cuộn riêng, ô viết ở đáy. */
+export default function ExamQuestionComments({ questionId, vi = true, nhung = false, khiDem }: { questionId: number; vi?: boolean; nhung?: boolean; khiDem?: (n: number) => void }) {
   const user = useAuthStore((s) => s.user);
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const myId = user?.id ? Number(user.id) : null;
@@ -43,7 +45,7 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
   const [loading, setLoading] = useState(true);
   const [posting, setPosting] = useState(false);
   const [draft, setDraft] = useState('');
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(nhung);
   // Đang có lượt thi chưa nộp chứa câu này ⇒ máy chủ chỉ trả số bình luận.
   const [khoa, setKhoa] = useState<number | null>(null);
 
@@ -59,6 +61,7 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
   useEffect(() => { if (open) load(); }, [open, load]);
 
   const total = comments.reduce((n, c) => n + 1 + c.replies.length, 0);
+  useEffect(() => { if (!loading) khiDem?.(khoa ?? total); }, [loading, total, khoa, khiDem]);
 
   const post = async (content: string, parentId: number | null, after?: () => void) => {
     if (!content.trim()) return;
@@ -74,33 +77,34 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
 
   return (
     <NgonNgu.Provider value={vi}>
-    <div className="mt-4 rounded-xl border" style={{ borderColor: 'var(--border-color)' }}>
-      <button type="button" onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-2 px-4 py-3 text-sm font-semibold"
+    <div className={nhung ? 'flex min-h-0 flex-1 flex-col' : 'mt-4 rounded-xl border'} style={{ borderColor: 'var(--border-color)' }}>
+      {!nhung && <button type="button" onClick={() => setOpen((v) => !v)}
+        className="flex min-h-[44px] w-full items-center gap-2 px-4 py-3 text-sm font-semibold"
         style={{ color: 'var(--text-secondary)' }}>
         <MessageSquare className="h-4 w-4" /> {vi ? 'Bình luận' : 'Comments'}{total > 0 && !open ? ` (${total})` : ''}
-      </button>
+      </button>}
 
       {open && (
-        <div className="border-t px-4 py-4" style={{ borderColor: 'var(--border-color)' }}>
+        <div className={nhung ? 'flex min-h-0 flex-1 flex-col-reverse' : 'border-t px-4 py-4'} style={{ borderColor: 'var(--border-color)' }}>
           {khoa != null ? null : isAuthed ? (
-            <div className="mb-5 flex gap-2">
+            <div className={nhung ? 'flex gap-2 border-t px-4 py-3' : 'mb-5 flex gap-2'} style={{ borderColor: 'var(--border-color)' }}>
               <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={2}
                 placeholder={vi ? 'Bình luận, hỏi, hoặc chia sẻ cách bạn hiểu câu này…' : 'Comment, ask, or share how you read this question…'}
                 className="flex-1 resize-y rounded-lg border px-3 py-2 text-sm outline-none"
                 style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} />
               <button onClick={() => post(draft, null, () => setDraft(''))} disabled={posting || !draft.trim()}
-                className="inline-flex shrink-0 items-center gap-1.5 self-end rounded-lg px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
-                style={{ background: '#8b5cf6' }}>
+                className="inline-flex shrink-0 items-center gap-1.5 self-end rounded-lg px-3 py-2 min-h-[44px] text-sm font-semibold text-[var(--bg-card)] disabled:opacity-50"
+                style={{ background: 'var(--text-primary)' }}>
                 {posting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {vi ? 'Gửi' : 'Send'}
               </button>
             </div>
           ) : (
-            <div className="mb-5 rounded-lg border px-3 py-2 text-sm" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-              <Link href="/login" className="underline" style={{ color: '#8b5cf6' }}>{vi ? 'Đăng nhập' : 'Log in'}</Link> {vi ? 'để bình luận.' : 'to comment.'}
+            <div className={`rounded-lg border px-3 py-2 text-sm ${nhung ? 'm-4' : 'mb-5'}`} style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
+              <Link href="/login" className="underline" style={{ color: 'var(--text-primary)' }}>{vi ? 'Đăng nhập' : 'Log in'}</Link> {vi ? 'để bình luận.' : 'to comment.'}
             </div>
           )}
 
+          <div className={nhung ? 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4' : undefined}>
           {loading ? (
             <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-muted)' }}><Loader2 className="h-4 w-4 animate-spin" /> {vi ? 'Đang tải…' : 'Loading…'}</div>
           ) : khoa != null ? (
@@ -116,6 +120,7 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
               ))}
             </ul>
           )}
+          </div>
         </div>
       )}
     </div>
@@ -126,19 +131,12 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
 function Avatar({ author, isAi }: { author: ExamQuestionComment['author']; isAi: boolean }) {
   if (isAi) {
     return (
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white" style={{ background: 'linear-gradient(135deg,#8b5cf6,#6366f1)' }}>
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--bg-card)]" style={{ background: 'var(--text-primary)' }}>
         <Sparkles className="h-4 w-4" />
       </div>
     );
   }
-  return author.avatarUrl ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={author.avatarUrl} alt={name(author)} className="h-8 w-8 shrink-0 rounded-full object-cover" />
-  ) : (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: 'var(--bg-surface-active, #6366f1)' }}>
-      {name(author).slice(0, 1).toUpperCase()}
-    </div>
-  );
+  return <AnhNguoiDung src={author.avatarUrl} ten={name(author)} co={32} muc={docMuc(author)} tinh={author.tinh} anDau />;
 }
 
 // Ngưỡng "dài" tính theo SỐ KÝ TỰ, quyết định ngay lúc render — không đo
@@ -165,7 +163,7 @@ function CollapsibleContent({ content, fadeTo }: { content: string; fadeTo: stri
   const MAX_PX = 220;
 
   return (
-    <div className="chat-studio">
+    <div className="chat-studio" style={{ background: 'transparent' }}>
       <div
         className="relative overflow-hidden text-sm leading-relaxed"
         style={{ maxHeight: long && !expanded ? MAX_PX : undefined }}
@@ -183,7 +181,7 @@ function CollapsibleContent({ content, fadeTo }: { content: string; fadeTo: stri
           type="button"
           onClick={() => setExpanded((v) => !v)}
           className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
-          style={{ color: '#8b5cf6' }}
+          style={{ color: 'var(--text-primary)' }}
         >
           {expanded ? <>{vi ? 'Thu gọn' : 'Show less'} <ChevronUp className="h-3 w-3" /></> : <>{vi ? 'Xem thêm' : 'Show more'} <ChevronDown className="h-3 w-3" /></>}
         </button>
@@ -229,13 +227,13 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
     <li className="flex gap-2.5">
       <Avatar author={comment.author} isAi={comment.isAi} />
       <div className="min-w-0 flex-1">
-        <div className="rounded-xl border px-3 py-2" style={{ borderColor: 'var(--border-color)', background: comment.isAi ? 'rgba(139,92,246,.06)' : 'var(--bg-surface)' }}>
+        <div className="rounded-xl border px-3 py-2" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)' }}>
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{comment.isAi ? 'CuongMini' : name(comment.author)}</span>
+            <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{comment.isAi ? 'CuongMini' : <TenNguoiDung ten={name(comment.author)} muc={docMuc(comment.author)} tinh={comment.author.tinh} />}</span>
             {comment.isAi && (
-              <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase text-white" style={{ background: 'linear-gradient(90deg,#8b5cf6,#6366f1)' }}>AI</span>
+              <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase text-[var(--bg-card)]" style={{ background: 'var(--text-primary)' }}>AI</span>
             )}
-            <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{timeAgo(comment.createdAt, vi)}{comment.isEdited ? (vi ? ' · đã sửa' : ' · edited') : ''}</span>
+            <span className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>{timeAgo(comment.createdAt, vi)}{comment.isEdited ? (vi ? ' · đã sửa' : ' · edited') : ''}</span>
           </div>
           {editing ? (
             <div className="mt-2 flex gap-2">
@@ -243,7 +241,7 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
                 className="flex-1 resize-y rounded-lg border px-2.5 py-1.5 text-sm outline-none"
                 style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)', color: 'var(--text-primary)' }} />
               <div className="flex flex-col gap-1">
-                <button onClick={saveEdit} className="rounded-lg p-1.5" style={{ background: 'rgba(139,92,246,.15)', color: '#8b5cf6' }}><Send className="h-3.5 w-3.5" /></button>
+                <button onClick={saveEdit} className="rounded-lg p-1.5" style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}><Send className="h-3.5 w-3.5" /></button>
                 <button onClick={() => { setEditing(false); setEditText(comment.content); }} className="rounded-lg p-1.5" style={{ color: 'var(--text-muted)' }}><X className="h-3.5 w-3.5" /></button>
               </div>
             </div>
@@ -254,14 +252,14 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
           )}
         </div>
 
-        <div className="mt-1 flex items-center gap-3 pl-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+        <div className="mt-0.5 flex items-center gap-3 pl-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
           {isAuthed && (
-            <button onClick={() => setReplying((v) => !v)} className="hover:underline">{vi ? 'Trả lời' : 'Reply'}</button>
+            <button onClick={() => setReplying((v) => !v)} className="min-h-[32px] hover:underline max-md:min-h-[44px]">{vi ? 'Trả lời' : 'Reply'}</button>
           )}
           {mine && !editing && (
             <>
-              <button onClick={() => setEditing(true)} className="inline-flex items-center gap-1 hover:underline"><Pencil className="h-3 w-3" /> {vi ? 'Sửa' : 'Edit'}</button>
-              <button onClick={remove} className="inline-flex items-center gap-1 hover:underline"><Trash2 className="h-3 w-3" /> {vi ? 'Xoá' : 'Delete'}</button>
+              <button onClick={() => setEditing(true)} className="inline-flex min-h-[32px] items-center gap-1 hover:underline max-md:min-h-[44px]"><Pencil className="h-3 w-3" /> {vi ? 'Sửa' : 'Edit'}</button>
+              <button onClick={remove} className="inline-flex min-h-[32px] items-center gap-1 hover:underline max-md:min-h-[44px]"><Trash2 className="h-3 w-3" /> {vi ? 'Xoá' : 'Delete'}</button>
             </>
           )}
         </div>
@@ -276,7 +274,7 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
             <button onClick={() => onReply(replyText, comment.id, () => { setReplyText(''); setReplying(false); })}
               disabled={posting || !replyText.trim()}
               className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-50"
-              style={{ background: 'rgba(139,92,246,.15)', color: '#8b5cf6' }}>
+              style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
               {vi ? 'Gửi' : 'Send'}
             </button>
           </div>

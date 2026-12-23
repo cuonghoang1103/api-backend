@@ -1,0 +1,397 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-2-3-module",
+  "lesson": {
+    "course": "python",
+    "slug": "py-2-3-module"
+  },
+  "exercises": [
+    {
+      "title": "A file that is program and library",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "import",
+        "__name__"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p><code>fees.py</code> was written for a quick test. Now <code>main.py</code> imports it, and the test output appears in the middle of the report.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>python3 main.py</code> prints only <code>23000</code>.</li>\n  <li><code>python3 fees.py</code> still prints <code>test: 19000</code>.</li>\n  <li><code>main.py</code> asks for nothing but the import and the call; the price stays in <code>fees.py</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>fees.py</code> được viết để thử nhanh. Giờ <code>main.py</code> import nó, và output thử hiện ra giữa báo cáo.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>python3 main.py</code> chỉ in <code>23000</code>.</li>\n  <li><code>python3 fees.py</code> vẫn in <code>test: 19000</code>.</li>\n  <li><code>main.py</code> chỉ có import và lời gọi; công thức giá vẫn nằm trong <code>fees.py</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "python3 main.py",
+          "output": "23000"
+        },
+        {
+          "input": "python3 fees.py",
+          "output": "test: 19000"
+        }
+      ],
+      "hintsJson": [
+        "Python sets <code>__name__</code> to <code>\"__main__\"</code> only in the file that was started.|||Python chỉ đặt <code>__name__</code> thành <code>\"__main__\"</code> ở tệp được khởi động.",
+        "<code>import fees</code>, then <code>fees.fee(2)</code>.|||<code>import fees</code>, rồi <code>fees.fee(2)</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "fees.py",
+          "language": "python",
+          "code": "PER_KG = 4_000\n\n\ndef fee(kg):\n    return 15_000 + kg * PER_KG\n\n\nprint(\"test:\", fee(1))\n"
+        },
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "print(23000)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "fees.py",
+          "language": "python",
+          "code": "PER_KG = 4_000\n\n\ndef fee(kg):\n    return 15_000 + kg * PER_KG\n\n\nif __name__ == \"__main__\":        # only when started directly\n    print(\"test:\", fee(1))\n"
+        },
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import fees\n\nprint(fees.fee(2))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An import runs the whole file. Everything that should happen only at a direct start belongs behind <code>if __name__ == \"__main__\":</code>.</p>",
+      "solutionExplanationHtmlVi": "<p>Import là chạy cả tệp. Mọi thứ chỉ nên xảy ra khi chạy trực tiếp thì đặt sau <code>if __name__ == \"__main__\":</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "python3 main.py",
+              "vi": "python3 main.py"
+            },
+            "mongDoi": "23000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "python3 fees.py",
+              "vi": "python3 fees.py"
+            },
+            "tep": "fees.py",
+            "mongDoi": "test: 19000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "main really uses fees",
+              "vi": "main thật sự dùng fees"
+            },
+            "tep": "thu.py",
+            "tepThem": {
+              "thu.py": "import fees\nfees.PER_KG = 5_000\nprint(fees.fee(2))\nimport main\n"
+            },
+            "mongDoi": "25000\n25000",
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Source: uses fees, no fee",
+              "vi": "Mã nguồn: có dùng fees, không dùng fee"
+            },
+            "kiem": "ma",
+            "phai": [
+              "import:fees"
+            ],
+            "cam": [
+              "def:fee"
+            ]
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Deleting the test line instead of protecting it.|||Xoá luôn dòng thử thay vì bảo vệ nó."
+        },
+        {
+          "loi": "Copying the function into <code>main.py</code>: then two prices exist.|||Chép hàm sang <code>main.py</code>: khi đó có hai công thức giá."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Look in the standard library first",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "standard library",
+        "Counter",
+        "datetime",
+        "statistics"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The three functions below can be written with one import and one line each. Look through the list of modules in the lesson before you write a loop.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>middle(values)</code>: the median of a list of numbers.</li>\n  <li><code>days_between(a, b)</code>: days from date text <code>a</code> to <code>b</code>, both <code>2026-12-23</code>; negative if <code>b</code> is earlier.</li>\n  <li><code>top(words, n)</code>: the <code>n</code> most frequent words as a list of <code>(word, count)</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ba hàm dưới đây, mỗi hàm chỉ cần một import và một dòng. Xem lại bảng module trong bài học trước khi viết vòng lặp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>middle(values)</code>: trung vị của một list số.</li>\n  <li><code>days_between(a, b)</code>: số ngày từ ngày <code>a</code> tới ngày <code>b</code>, cả hai viết kiểu <code>2026-12-23</code>; âm nếu <code>b</code> sớm hơn.</li>\n  <li><code>top(words, n)</code>: <code>n</code> từ xuất hiện nhiều nhất, dạng list các <code>(từ, số lần)</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "middle([5, 1, 9])",
+          "output": "5"
+        },
+        {
+          "input": "middle([1, 2, 3, 10])",
+          "output": "2.5"
+        },
+        {
+          "input": "days_between(\"2026-12-23\", \"2027-01-02\")",
+          "output": "10"
+        }
+      ],
+      "hintsJson": [
+        "Modules: <code>statistics</code>, <code>datetime</code>, <code>collections</code>.|||Các module: <code>statistics</code>, <code>datetime</code>, <code>collections</code>.",
+        "The difference of two dates has the attribute <code>days</code>.|||Hiệu của hai ngày có thuộc tính <code>days</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def middle(values):\n    return sorted(values)[len(values) // 2]\n\n\ndef days_between(a, b):\n    return 0\n\n\ndef top(words, n):\n    return []\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from collections import Counter\nfrom datetime import date\nfrom statistics import median\n\n\ndef middle(values):\n    return median(values)\n\n\ndef days_between(a, b):\n    return (date.fromisoformat(b) - date.fromisoformat(a)).days\n\n\ndef top(words, n):\n    return Counter(words).most_common(n)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Leap years, even lists, ties: other people have already thought of the special cases. Ten minutes of searching often save a day.</p>",
+      "solutionExplanationHtmlVi": "<p>Năm nhuận, list có số phần tử chẵn, các từ bằng điểm nhau: người khác đã nghĩ tới các ca đặc biệt rồi. Mười phút tìm thường đỡ được cả ngày.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "middle([5, 1, 9])",
+            "goi": "middle([5, 1, 9])",
+            "mongDoi": "5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an even number of values",
+              "vi": "số phần tử chẵn"
+            },
+            "goi": "middle([1, 2, 3, 10])",
+            "mongDoi": "2.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "days_between(\"2026-12-23\", \"2027-01-02\")",
+            "goi": "days_between(\"2026-12-23\", \"2027-01-02\")",
+            "mongDoi": "10"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "leap year and backwards",
+              "vi": "năm nhuận và đi lùi"
+            },
+            "goi": "[days_between(\"2028-02-28\", \"2028-03-01\"), days_between(\"2026-01-02\", \"2026-01-01\")]",
+            "mongDoi": "[2, -1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "top(\"a b a c a b\".split(), 2)",
+            "goi": "top(\"a b a c a b\".split(), 2)",
+            "mongDoi": "[('a', 3), ('b', 2)]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "less than n words",
+              "vi": "ít hơn n từ"
+            },
+            "goi": "[top([], 3), top([\"x\"], 5)]",
+            "an": true,
+            "mongDoi": "[[], [('x', 1)]]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The median of an even number of values is the mean of the two middle ones.|||Số phần tử chẵn thì trung vị là trung bình của hai số giữa."
+        },
+        {
+          "loi": "Calculating days with 30 per month.|||Tính ngày theo kiểu mỗi tháng 30 ngày."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Break the circle",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "circular import",
+        "module"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p><code>orders.py</code> imports <code>customers.py</code>, and <code>customers.py</code> imports <code>orders.py</code>. The program does not even start. Find an arrangement in which imports go in one direction only.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>main.py</code> stays as it is and prints the two lines shown in the first check.</li>\n  <li><code>orders.label(order)</code> and <code>customers.report(name, orders)</code> keep their names and results.</li>\n  <li>Each of the modules <code>orders</code> and <code>customers</code> can be imported alone, in either order.</li>\n  <li>No import inside a function: that only hides the circle.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>orders.py</code> import <code>customers.py</code>, còn <code>customers.py</code> lại import <code>orders.py</code>. Chương trình còn chưa khởi động được. Hãy sắp lại để import chỉ đi một chiều.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>main.py</code> giữ nguyên và in ra hai dòng như ở kiểm đầu tiên.</li>\n  <li><code>orders.label(order)</code> và <code>customers.report(name, orders)</code> giữ nguyên tên và kết quả.</li>\n  <li>Module <code>orders</code> và <code>customers</code> đều import riêng được, theo thứ tự nào cũng được.</li>\n  <li>Không import bên trong hàm: cách đó chỉ giấu cái vòng đi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "python3 main.py",
+          "output": "SM-1 for Minh\nLan: SM-1 for Lan"
+        },
+        {
+          "input": "python3 a.py",
+          "output": "X for ?"
+        }
+      ],
+      "hintsJson": [
+        "Which function do both files need? It should not live in either of them.|||Hàm nào cả hai tệp cùng cần? Nó không nên nằm ở tệp nào trong hai tệp đó.",
+        "Create a third file with the button for new files, for example <code>names.py</code>.|||Tạo tệp thứ ba bằng nút thêm tệp, ví dụ <code>names.py</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import customers\nimport orders\n\nprint(orders.label({\"code\": \"SM-1\", \"customer\": 2}))\norders_today = [{\"code\": \"SM-1\", \"customer\": 1}, {\"code\": \"SM-2\", \"customer\": 2}]\nprint(customers.report(1, orders_today))\n"
+        },
+        {
+          "name": "orders.py",
+          "language": "python",
+          "code": "from customers import name_of\n\n\ndef label(order):\n    return f\"{order['code']} for {name_of(order['customer'])}\"\n"
+        },
+        {
+          "name": "customers.py",
+          "language": "python",
+          "code": "from orders import label\n\nNAMES = {1: \"Lan\", 2: \"Minh\"}\n\n\ndef name_of(number):\n    return NAMES.get(number, \"?\")\n\n\ndef report(number, orders):\n    mine = [label(o) for o in orders if o[\"customer\"] == number]\n    return f\"{name_of(number)}: {', '.join(mine) or 'nothing'}\"\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import customers\nimport orders\n\nprint(orders.label({\"code\": \"SM-1\", \"customer\": 2}))\norders_today = [{\"code\": \"SM-1\", \"customer\": 1}, {\"code\": \"SM-2\", \"customer\": 2}]\nprint(customers.report(1, orders_today))\n"
+        },
+        {
+          "name": "names.py",
+          "language": "python",
+          "code": "# what both sides need lives in a third file that imports nobody\nNAMES = {1: \"Lan\", 2: \"Minh\"}\n\n\ndef name_of(number):\n    return NAMES.get(number, \"?\")\n"
+        },
+        {
+          "name": "orders.py",
+          "language": "python",
+          "code": "from names import name_of\n\n\ndef label(order):\n    return f\"{order['code']} for {name_of(order['customer'])}\"\n"
+        },
+        {
+          "name": "customers.py",
+          "language": "python",
+          "code": "from names import name_of\nfrom orders import label\n\n\ndef report(number, orders):\n    mine = [label(o) for o in orders if o[\"customer\"] == number]\n    return f\"{name_of(number)}: {', '.join(mine) or 'nothing'}\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Draw arrows for “imports”. The picture must have no way back to its start. What two modules share moves one level down.</p>",
+      "solutionExplanationHtmlVi": "<p>Vẽ mũi tên cho quan hệ “import”. Bức hình không được có đường quay về chỗ xuất phát. Thứ hai module cùng dùng thì chuyển xuống một tầng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "python3 main.py",
+              "vi": "python3 main.py"
+            },
+            "mongDoi": "SM-1 for Minh\nLan: SM-1 for Lan"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "orders alone",
+              "vi": "chỉ orders"
+            },
+            "tep": "a.py",
+            "tepThem": {
+              "a.py": "import orders\nprint(orders.label({\"code\": \"X\", \"customer\": 9}))\n"
+            },
+            "mongDoi": "X for ?"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "customers first",
+              "vi": "customers trước"
+            },
+            "tep": "b.py",
+            "tepThem": {
+              "b.py": "import customers\nprint(customers.report(2, []))\nimport orders\nprint(customers.name_of(1) if hasattr(customers, \"name_of\") else \"Lan\")\n"
+            },
+            "mongDoi": "Minh: nothing\nLan",
+            "an": true
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "no hidden import",
+              "vi": "không giấu import"
+            },
+            "tep": "c.py",
+            "tepThem": {
+              "c.py": "import ast, pathlib\nbad = [f.name for f in pathlib.Path(\".\").glob(\"*.py\") if f.name != \"c.py\" for n in ast.walk(ast.parse(f.read_text())) if isinstance(n, (ast.FunctionDef, ast.Lambda)) for x in ast.walk(n) if isinstance(x, (ast.Import, ast.ImportFrom)) or isinstance(x, ast.Call) and getattr(x.func, \"id\", getattr(x.func, \"attr\", \"\")) in (\"__import__\", \"import_module\")]\nprint(\"imports inside functions:\", len(bad))\n"
+            },
+            "mongDoi": "imports inside functions: 0",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Moving <code>from orders import label</code> into <code>report</code>: it runs, but the circle is still there.|||Chuyển <code>from orders import label</code> vào trong <code>report</code>: chạy được, nhưng cái vòng vẫn còn."
+        },
+        {
+          "loi": "Copying <code>name_of</code> into both files.|||Chép <code>name_of</code> vào cả hai tệp."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

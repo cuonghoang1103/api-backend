@@ -91,6 +91,8 @@ export interface UserPreferences {
     reduceMotion: boolean;
     /** Hiện bong bóng trợ lý AI nổi ở góc. Mặc định BẬT. */
     hienTroLy: boolean;
+    /** Hiệu ứng khung ảnh + tên của CHÍNH người này (Pro, giảng viên, quản trị). Tắt ⇒ người khác thấy bản đứng yên. */
+    hieuUngTen: boolean;
   };
   /** Academy onboarding: which FPTU major (and, for SE, which combo) the
    *  student picked, so /academy can show their own curriculum first.
@@ -121,9 +123,29 @@ export interface UserPreferences {
      *  Vắng khoá = chưa tuỳ chỉnh (dùng bộ cốt lõi theo loại dự án). Rỗng thì KHÔNG ghi (giữ bản ghi cũ y nguyên). */
     navPins?: Record<string, NavPinEntry>;
   };
+  /** Phòng thi (23/12/2026): ngày thi người học tự đặt cho từng môn, khoá là mã môn. Vắng = chưa đặt gì. */
+  phongThi?: { ngayThi: Record<string, NgayThi> };
   /** ISO timestamp of the last successful write. Drives the
    *  newest-wins reconciliation on the client. */
   updatedAt: string | null;
+}
+
+export interface NgayThi { ngay: string; loai: 'FE' | 'PE' | 'PT' }
+const NGAY_THI_TRAN = 40;
+
+/** Gộp theo TỪNG môn: null = bỏ ngày thi của môn đó; ngày sai dạng thì bỏ qua. */
+export function gopNgayThi(cu: Record<string, NgayThi> | undefined, vao: unknown): Record<string, NgayThi> {
+  const m = new Map(Object.entries(cu ?? {}));
+  if (!vao || typeof vao !== 'object' || Array.isArray(vao)) return Object.fromEntries(m);
+  for (const [k, v] of Object.entries(vao as Record<string, unknown>)) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{1,79}$/.test(k)) continue;
+    if (v === null) { m.delete(k); continue; }
+    const e = v as { ngay?: unknown; loai?: unknown };
+    if (typeof e?.ngay !== 'string' || !/^20\d{2}-\d{2}-\d{2}$/.test(e.ngay) || Number.isNaN(Date.parse(e.ngay))) continue;
+    m.set(k, { ngay: e.ngay, loai: e.loai === 'PE' || e.loai === 'PT' ? e.loai : 'FE' });
+  }
+  // Quá trần thì bỏ môn có ngày thi xa nhất trong quá khứ.
+  return Object.fromEntries([...m].sort((a, b) => b[1].ngay.localeCompare(a[1].ngay)).slice(0, NGAY_THI_TRAN));
 }
 
 export interface NavPinEntry { pin: string[]; hide: string[] }
@@ -190,6 +212,7 @@ export function defaultPreferences(): UserPreferences {
       /* ⚠️ Mặc định BẬT. Người dùng cũ chưa có khoá này trong bản ghi; coi
          "thiếu" là tắt thì bản cập nhật làm trợ lý biến mất với tất cả họ. */
       hienTroLy: true,
+      hieuUngTen: true,
     },
     academy: {
       isStudent: null,
@@ -262,6 +285,7 @@ export function sanitize(input: unknown, base: UserPreferences): UserPreferences
     ui: { ...base.ui },
     academy: { ...base.academy },
     work: { locale: base.work.locale, ...(base.work.navPins ? { navPins: { ...base.work.navPins } } : {}) },
+    ...(base.phongThi ? { phongThi: { ngayThi: { ...base.phongThi.ngayThi } } } : {}),
     updatedAt: base.updatedAt,
   };
   if (!input || typeof input !== 'object') return out;
@@ -291,6 +315,7 @@ export function sanitize(input: unknown, base: UserPreferences): UserPreferences
     if (u.locale === 'vi' || u.locale === 'en') out.ui.locale = u.locale;
     if ('reduceMotion' in u) out.ui.reduceMotion = asBool(u.reduceMotion, out.ui.reduceMotion);
     if ('hienTroLy' in u) out.ui.hienTroLy = asBool(u.hienTroLy, out.ui.hienTroLy);
+    if ('hieuUngTen' in u) out.ui.hieuUngTen = asBool(u.hieuUngTen, out.ui.hieuUngTen);
   }
 
   if (src.academy && typeof src.academy === 'object') {
@@ -313,6 +338,11 @@ export function sanitize(input: unknown, base: UserPreferences): UserPreferences
       const np = mergeNavPins(out.work.navPins, w.navPins);
       if (np) out.work.navPins = np; else delete out.work.navPins;
     }
+  }
+
+  if (src.phongThi && typeof src.phongThi === 'object' && 'ngayThi' in src.phongThi) {
+    const ngayThi = gopNgayThi(out.phongThi?.ngayThi, (src.phongThi as Record<string, unknown>).ngayThi);
+    if (Object.keys(ngayThi).length) out.phongThi = { ngayThi }; else delete out.phongThi;
   }
 
   // Carry the stored stamp through. Without this, reading a row back

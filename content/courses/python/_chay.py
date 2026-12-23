@@ -6,12 +6,15 @@ NHA = "/home/an/hoc-python"
 BIN = os.path.dirname(os.path.abspath(sys.executable))
 ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR", "USER") or k.startswith("UV_")},
        "PATH": BIN + ":" + os.environ["PATH"], "PYTHONUNBUFFERED": "1", "PYTHONUTF8": "1", "NO_COLOR": "1", "LC_ALL": "en_US.UTF-8",
-       "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "100"}
+       "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "80", "GIT_CONFIG_GLOBAL": "/dev/null"}   # uv init chép tên và email từ git vào pyproject.toml
 
 
 def sach(s):
     s = s.replace("\r\n", "\n").replace("\r", "\n")
     s = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", s)
+    s = re.sub(r"((?:passed|failed|xfailed|deselected|error|errors|ran)\b[^\n]*?) in \d+(\.\d+)?s\b", r"\1 in …s", s)   # pytest
+    s = re.sub(r"\n(plugins: |hypothesis profile |cachedir: )[^\n]*", "", s)   # môi trường soạn khoá có thêm gói
+    s = s.replace(BIN + "/python", "/home/an/hoc-python/.venv/bin/python")
     s = re.sub(r"\bin \d+(\.\d+)?m?s\b", "in … ms", s)   # uv: thời gian mỗi lần một khác
     s = s.replace(GOC, NHA).replace("/tmp/hoc-python", NHA)
     s = re.sub(r"/[^\s\"']*?/lib/python3\.\d+/site-packages/", ".venv/lib/python3.15/site-packages/", s)
@@ -144,7 +147,7 @@ for viec in json.load(open(sys.argv[1], encoding="utf-8")):
     a, b = viec["viec"]
     try:
         x = f(a)
-        kq[viec["id"]] = [x, x if a == b else f(b)]
+        kq[viec["id"]] = [x, x if a == b or a.get("motLan") else f(b)]
     except Exception as e:
         sys.exit(f"{viec['id']}: {type(e).__name__}: {e}")
 shutil.rmtree(GOC, ignore_errors=True)

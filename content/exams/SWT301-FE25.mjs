@@ -122,16 +122,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q5.png",
           "options": [
             {
-              "text": "Open, Assigned, Fixed, Closed|||Open, Assigned, Fixed, Closed"
+              "text": "Open, Assigned, Fixed, Closed|||Mở (Open), Đã giao (Assigned), Đã sửa (Fixed), Đóng (Closed)"
             },
             {
-              "text": "Open, Fixed, Assigned, Closed|||Open, Fixed, Assigned, Closed"
+              "text": "Open, Fixed, Assigned, Closed|||Mở (Open), Đã sửa (Fixed), Đã giao (Assigned), Đóng (Closed)"
             },
             {
-              "text": "Assigned, Open, Closed, Fixed|||Assigned, Open, Closed, Fixed"
+              "text": "Assigned, Open, Closed, Fixed|||Đã giao (Assigned), Mở (Open), Đóng (Closed), Đã sửa (Fixed)"
             },
             {
-              "text": "Assigned, Open, Fixed, Closed|||Assigned, Open, Fixed, Closed"
+              "text": "Assigned, Open, Fixed, Closed|||Đã giao (Assigned), Mở (Open), Đã sửa (Fixed), Đóng (Closed)"
             }
           ],
           "correctIndexes": [
@@ -251,7 +251,7 @@ export default {
               "text": "Proxy|||Proxy"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không phương án nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -299,7 +299,7 @@ export default {
               "text": "Confirmation testing|||Confirmation testing"
             },
             {
-              "text": "None of the above|||None of the above"
+              "text": "None of the above|||Không đáp án nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -314,16 +314,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q13.png",
           "options": [
             {
-              "text": "Test Analysis and Design|||Test Analysis and Design"
+              "text": "Test Analysis and Design|||Phân tích và Thiết kế kiểm thử"
             },
             {
-              "text": "Test Implementation and execution|||Test Implementation and execution"
+              "text": "Test Implementation and execution|||Triển khai và thực thi kiểm thử"
             },
             {
               "text": "Test Closure Activities|||Test Closure Activities"
             },
             {
-              "text": "Evaluating exit criteria and reporting|||Evaluating exit criteria and reporting"
+              "text": "Evaluating exit criteria and reporting|||Đánh giá tiêu chí thoát và báo cáo"
             }
           ],
           "correctIndexes": [
@@ -338,16 +338,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q14.png",
           "options": [
             {
-              "text": "i, ii, iii is true and iv is false|||i, ii, iii is true and iv is false"
+              "text": "i, ii, iii is true and iv is false|||i, ii, iii đúng và iv sai"
             },
             {
-              "text": "ii,iii,iv is true and i is false|||ii,iii,iv is true and i is false"
+              "text": "ii,iii,iv is true and i is false|||ii, iii, iv đúng và i sai"
             },
             {
-              "text": "i is true and ii,iii,iv are false|||i is true and ii,iii,iv are false"
+              "text": "i is true and ii,iii,iv are false|||i đúng và ii, iii, iv sai"
             },
             {
-              "text": "iii and iv is correct and i and ii are incorrect|||iii and iv is correct and i and ii are incorrect"
+              "text": "iii and iv is correct and i and ii are incorrect|||iii và iv đúng, i và ii sai"
             }
           ],
           "correctIndexes": [
@@ -362,7 +362,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q15.png",
           "options": [
             {
-              "text": "Breadth Test and Depth Test|||Breadth Test and Depth Test"
+              "text": "Breadth Test and Depth Test|||Kiểm thử theo chiều rộng và chiều sâu (Breadth Test and Depth Test)"
             },
             {
               "text": "Re-testing|||Re-testing"
@@ -434,16 +434,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q18.png",
           "options": [
             {
-              "text": "i , ii are true and iii is false|||i , ii are true and iii is false"
+              "text": "i , ii are true and iii is false|||i, ii đúng và iii sai"
             },
             {
-              "text": "i , iii are true and ii is false|||i , iii are true and ii is false"
+              "text": "i , iii are true and ii is false|||i, iii đúng và ii sai"
             },
             {
-              "text": "ii , iii are true and i is false|||ii , iii are true and i is false"
+              "text": "ii , iii are true and i is false|||ii, iii đúng và i sai"
             },
             {
-              "text": "All of i, ii and iii are true|||All of i, ii and iii are true"
+              "text": "All of i, ii and iii are true|||Cả i, ii và iii đều đúng"
             }
           ],
           "correctIndexes": [
@@ -482,16 +482,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q20.png",
           "options": [
             {
-              "text": "Test Analysis and Design|||Test Analysis and Design"
+              "text": "Test Analysis and Design|||Phân tích và Thiết kế kiểm thử"
             },
             {
-              "text": "Test Implementation and execution|||Test Implementation and execution"
+              "text": "Test Implementation and execution|||Triển khai và thực thi kiểm thử"
             },
             {
               "text": "Test Closure Activities|||Test Closure Activities"
             },
             {
-              "text": "Evaluating exit criteria and reporting|||Evaluating exit criteria and reporting"
+              "text": "Evaluating exit criteria and reporting|||Đánh giá tiêu chí thoát và báo cáo"
             }
           ],
           "correctIndexes": [
@@ -555,13 +555,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q23.png",
           "options": [
             {
-              "text": "ii,iii,iv are correct and i is incorrect|||ii,iii,iv are correct and i is incorrect"
+              "text": "ii,iii,iv are correct and i is incorrect|||ii,iii,iv đúng và i sai"
             },
             {
-              "text": "iii , i , iv is correct and ii is incorrect|||iii , i , iv is correct and ii is incorrect"
+              "text": "iii , i , iv is correct and ii is incorrect|||iii, i, iv đúng và ii sai"
             },
             {
-              "text": "i , iii , iv , ii is in correct|||i , iii , iv , ii is in correct"
+              "text": "i , iii , iv , ii is in correct|||i, iii, iv, ii đều sai"
             },
             {
               "text": "ii is correct|||ii is correct"
@@ -579,13 +579,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q24.png",
           "options": [
             {
-              "text": "Scenario , Dry Run , Peer Group|||Scenario , Dry Run , Peer Group"
+              "text": "Scenario , Dry Run , Peer Group|||Kịch bản, chạy thử (Dry Run), nhóm đồng cấp"
             },
             {
               "text": "Pre Meeting Preparations|||Pre Meeting Preparations"
             },
             {
-              "text": "Formal Follow Up Process|||Formal Follow Up Process"
+              "text": "Formal Follow Up Process|||Quy trình theo dõi chính thức"
             },
             {
               "text": "Includes Metrics|||Includes Metrics"
@@ -603,16 +603,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q25.png",
           "options": [
             {
-              "text": "ii is true and i,iii,iv are false|||ii is true and i,iii,iv are false"
+              "text": "ii is true and i,iii,iv are false|||ii đúng và i,iii,iv sai"
             },
             {
-              "text": "i,iii,iv are true and ii is false|||i,iii,iv are true and ii is false"
+              "text": "i,iii,iv are true and ii is false|||i,iii,iv đúng và ii sai"
             },
             {
-              "text": "i,iii,iv are false and ii is true|||i,iii,iv are false and ii is true"
+              "text": "i,iii,iv are false and ii is true|||i,iii,iv sai và ii đúng"
             },
             {
-              "text": "iii is true and I,ii,iv are false|||iii is true and I,ii,iv are false"
+              "text": "iii is true and I,ii,iv are false|||iii đúng và i,ii,iv sai"
             }
           ],
           "correctIndexes": [
@@ -801,7 +801,7 @@ export default {
               "text": "Business process-based testing|||Business process-based testing"
             },
             {
-              "text": "Performance, load and stress testing|||Performance, load and stress testing"
+              "text": "Performance, load and stress testing|||Kiểm thử hiệu năng, tải và ứng suất (stress)"
             },
             {
               "text": "Requirements-based testing|||Requirements-based testing"
@@ -969,16 +969,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q40.png",
           "options": [
             {
-              "text": "i, iii. and iv. are more for developers.|||i, iii. and iv. are more for developers."
+              "text": "i, iii. and iv. are more for developers.|||i, iii và iv thiên về lập trình viên."
             },
             {
-              "text": "ii. and iv. are more for developers.|||ii. and iv. are more for developers."
+              "text": "ii. and iv. are more for developers.|||ii và iv thiên về lập trình viên."
             },
             {
-              "text": "ii, iii. and iv. are more for developers.|||ii, iii. and iv. are more for developers."
+              "text": "ii, iii. and iv. are more for developers.|||ii, iii và iv thiên về lập trình viên."
             },
             {
-              "text": "ii. and iii. are more for developers.|||ii. and iii. are more for developers."
+              "text": "ii. and iii. are more for developers.|||ii và iii thiên về lập trình viên."
             }
           ],
           "correctIndexes": [
@@ -1017,16 +1017,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE25/q42.png",
           "options": [
             {
-              "text": "iv is correct and i,ii,iii are incorrect|||iv is correct and i,ii,iii are incorrect"
+              "text": "iv is correct and i,ii,iii are incorrect|||iv đúng và i,ii,iii sai"
             },
             {
-              "text": "i,ii,iii are correct and iv is incorrect|||i,ii,iii are correct and iv is incorrect"
+              "text": "i,ii,iii are correct and iv is incorrect|||i,ii,iii đúng và iv sai"
             },
             {
-              "text": "i,ii are correct and iii,iv are incorrect|||i,ii are correct and iii,iv are incorrect"
+              "text": "i,ii are correct and iii,iv are incorrect|||i,ii đúng và iii,iv sai"
             },
             {
-              "text": "i,iv are correct and ii , iii are incorrect|||i,iv are correct and ii , iii are incorrect"
+              "text": "i,iv are correct and ii , iii are incorrect|||i,iv đúng và ii, iii sai"
             }
           ],
           "correctIndexes": [
@@ -1098,7 +1098,7 @@ export default {
               "text": "Proxy|||Proxy"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không phương án nào ở trên"
             }
           ],
           "correctIndexes": [
@@ -1308,13 +1308,13 @@ export default {
               "text": "i , ii,iii,iv is correct|||i , ii,iii,iv is correct"
             },
             {
-              "text": "iii ,is correct I,ii,iv are incorrect.|||iii ,is correct I,ii,iv are incorrect."
+              "text": "iii ,is correct I,ii,iv are incorrect.|||iii đúng, i, ii, iv sai."
             },
             {
-              "text": "i ,ii, iii and iv are incorrect|||i ,ii, iii and iv are incorrect"
+              "text": "i ,ii, iii and iv are incorrect|||i, ii, iii và iv đều sai"
             },
             {
-              "text": "iv, ii is correct|||iv, ii is correct"
+              "text": "iv, ii is correct|||iv, ii đúng"
             }
           ],
           "correctIndexes": [

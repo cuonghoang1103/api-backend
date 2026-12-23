@@ -1,4 +1,5 @@
 import { dangXemTiengAnh, ghepSongNguKhoa } from '@/lib/songNguKhoa';
+import type { CoMuc } from '@/components/nguoi-dung/muc';
 import axios, { type AxiosError, type AxiosInstance } from 'axios';
 import { lamMoiPhien, xuLyHetPhien } from '@/lib/hetPhien';
 import { baoNhacTuPhanHoi, vaiChoUrl } from './work-vai';
@@ -1879,6 +1880,16 @@ export interface ExamHeader {
   sortOrder: number;
   questionCount?: number;
   my?: ExamMy | null;
+  loai?: 'FE' | 'PE' | 'PT';
+  ky?: string | null;
+  /** Tên ngắn "EN|||VI" theo loại đề và đợt thi. */
+  nhan?: string;
+  coDapAn?: 'DU' | 'MOT_PHAN' | 'KHONG';
+  /** Đề chưa có đáp án nào: chỉ luyện, không đồng hồ, không điểm. */
+  chiLuyen?: boolean;
+  /** Số câu có đáp án để chấm; `thamKhao` = đáp án đọc tự động từ ảnh trang đề, chưa có người soát. */
+  soDapAn?: number; thamKhao?: boolean;
+  course?: { courseCode: string | null; title: string; slug: string } | null;
 }
 export interface ExamOption { text: string }
 export interface ExamTakingQuestion {
@@ -1891,6 +1902,10 @@ export interface ExamTakingQuestion {
   options: ExamOption[] | null;
   selectCount: number;
   multiSelect: boolean;
+  /** Câu chỉ có ảnh trang đề gốc: phương án là A, B, C… (EX-02). */
+  chiAnh?: boolean;
+  /** false ⇒ chưa có đáp án, câu này không tính điểm. */
+  coDapAn?: boolean;
   language: string | null;
   starterCode: string | null;
   expectedOutput: string | null;
@@ -1919,7 +1934,7 @@ export interface ExamQuestionComment {
   isEdited: boolean;
   likesCount: number;
   createdAt: string;
-  author: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null };
+  author: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null } & CoMuc;
   replies: ExamQuestionComment[];
 }
 
@@ -1930,7 +1945,7 @@ export const examApi = {
     api.get<{ data: ExamHeader[] }>(`/exams/course/${courseIdOrSlug}`),
   // Taking
   getForTaking: (examId: number) =>
-    api.get<{ data: ExamHeader & { questions: ExamTakingQuestion[]; peTaiPea?: string | null } }>(`/exams/${examId}/take`),
+    api.get<{ data: ExamHeader & { questions: ExamTakingQuestion[]; peTaiPea?: string | null; peZip?: boolean } }>(`/exams/${examId}/take`),
   // daoThuTu (12/12/2026): đảo thứ tự CÂU cho lượt mới; `thuTuCau` = id câu theo thứ tự hiển thị (null = giữ nguyên).
   start: (examId: number, opts?: { aiAssisted?: boolean; daoThuTu?: boolean }) =>
     api.post<{ data: { attemptId: number; startedAt: string; expiresAt: string | null; serverNow?: string; resumed: boolean; aiAssisted: boolean; thuTuCau?: number[] | null; saved?: { answers: Record<string, unknown>; flags: number[]; idx: number; thuTuCau?: number[] | null } } }>(`/exams/${examId}/attempts`, opts),
@@ -1952,7 +1967,7 @@ export const examApi = {
     api.put(`/exams/comments/${commentId}`, { content }),
   deleteQuestionComment: (commentId: number) =>
     api.delete(`/exams/comments/${commentId}`),
-  aiAsk: (attemptId: number, body: { questionId: number; mode: string; question?: string; history?: { role: string; content: string }[]; provider?: 'opus' | 'sol' }) =>
+  aiAsk: (attemptId: number, body: { questionId: number; mode: string; question?: string; history?: { role: string; content: string }[]; provider?: 'opus' | 'sol'; lang?: 'vi' | 'en' }) =>
     api.post<{ data: { answer: string; cached: boolean } }>(`/exams/attempts/${attemptId}/ai/ask`, body, { timeout: 180000 }),
   // CuongMini khi LUYỆN CHƯƠNG ở Academy — không cần lượt thi (xem
   // `ChapterQuiz` + `HoiAICauLuyen`). Đường lùi khi SSE hỏng.
@@ -2047,7 +2062,7 @@ export interface MockHistory {
 }
 export interface MockFeQuestion {
   id: number; prompt: string; imageUrl: string | null; options: { text: string }[];
-  selectCount: number; multiSelect: boolean; nhomTen: string; chuong: number | null;
+  selectCount: number; multiSelect: boolean; chiAnh?: boolean; coDapAn?: boolean; daKiem?: boolean; nhomTen: string; chuong: number | null;
   correctIndexes?: number[]; explanation?: string | null;
 }
 export interface MockFeAttempt {
@@ -2069,6 +2084,8 @@ export interface MockPeAttempt {
   };
   huongDanMoiTruong: string[];
   loaiPe?: 'node' | 'chung';
+  /** Ngôn ngữ mặc định khi gõ mã tại phòng; null = môn không viết mã. */
+  ngon?: string | null;
   nop: { tenTep: string; kichThuoc: number; soTep: number; tep: string[]; canhBao: string[]; luc: string } | null;
   tuCham: { score: number; passed: boolean; chon: Record<string, Record<string, number>>; theoCau: { questionId: number; diem: number; toiDa: number }[] } | null;
   chamTuDong: { score: number; maxScore: number; dat: number; tong: number; nhom: { ma: string; ten: string; diem: number; dat: number; tong: number; diemDat: number }[]; luc: string } | null;
@@ -2086,13 +2103,13 @@ export const examMockApi = {
   mon: () => api.get<{ data: MockMon[] }>('/exams/mock/mon'),
   overview: (courseCode: string) => api.get<{ data: MockOverview }>(`/exams/mock/${courseCode}/overview`),
   history: (courseCode: string) => api.get<{ data: MockHistory }>(`/exams/mock/${courseCode}/history`),
-  startFe: (courseCode: string, body: { soCau?: number; phut?: number; cheDo: 'thi' | 'luyen'; nguon?: 'mix' | 'real' | 'quiz'; nhom?: string[]; deId?: number }) =>
+  startFe: (courseCode: string, body: { soCau?: number; phut?: number; cheDo: 'thi' | 'luyen' | 'cuongmini'; nguon?: 'mix' | 'real' | 'quiz'; nhom?: string[]; deId?: number; cauIds?: number[] }) =>
     api.post<{ data: { attemptId: number; soCau: number } }>(`/exams/mock/${courseCode}/fe`, body),
   startPe: (courseCode: string, body: { examId?: number; exerciseId?: number; cheDo: 'thi' | 'luyen' }) =>
     api.post<{ data: { attemptId: number } }>(`/exams/mock/${courseCode}/pe`, body),
   getFe: (attemptId: number) => api.get<{ data: MockFeAttempt }>(`/exams/mock/attempts/${attemptId}/fe`),
   checkFe: (attemptId: number, questionId: number, selected: number[]) =>
-    api.post<{ data: { questionId: number; selected: number[]; correct: boolean; correctIndexes: number[]; explanation: string | null } }>(`/exams/mock/attempts/${attemptId}/fe/check`, { questionId, selected }),
+    api.post<{ data: { questionId: number; selected: number[]; correct: boolean | null; coDapAn?: boolean; correctIndexes: number[]; explanation: string | null } }>(`/exams/mock/attempts/${attemptId}/fe/check`, { questionId, selected }),
   submitFe: (attemptId: number, body: { answers: Record<string, number[]>; timeSpentSeconds: number; integritySignals?: unknown }) =>
     api.post<{ data: { attemptId: number } }>(`/exams/mock/attempts/${attemptId}/fe/submit`, body),
   /** Tự lưu — dùng chung với lượt Exam Room thường. */
@@ -3146,6 +3163,8 @@ export interface ServerPreferences {
     reduceMotion: boolean;
     /** Hiện bong bóng trợ lý AI nổi. Máy chủ CŨ không trả trường này ⇒ tuỳ chọn. */
     hienTroLy?: boolean;
+    /** Hiệu ứng khung ảnh + tên của chính mình. Máy chủ cũ không trả ⇒ coi là bật. */
+    hieuUngTen?: boolean;
   };
   /** Academy onboarding (robot): FPTU student? which major? which combo?
    *  Mirrors `academy` in the backend's userPreferences.service.ts. */
@@ -4369,7 +4388,7 @@ export interface TechTrendComment {
   isEdited: boolean;
   createdAt: string;
   updatedAt: string;
-  author: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null };
+  author: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null } & CoMuc;
   replies: TechTrendComment[];
 }
 
@@ -4832,7 +4851,7 @@ export interface GameLeaderEntry {
   playedAt: string;
   userId: number | null;
   /** null → render as "Anonymous". */
-  player: { id: number; name: string; avatarUrl: string | null } | null;
+  player: ({ id: number; name: string; avatarUrl: string | null } & CoMuc) | null;
   game?: { id: number; slug: string; title: string; titleVi: string | null };
 }
 
@@ -4842,7 +4861,7 @@ export interface GameBangVang {
   /** Tổng kỷ lục đã chuẩn hoá — mỗi game tối đa 1000. */
   diem: number;
   soGame: number;
-  player: { id: number; name: string; avatarUrl: string | null } | null;
+  player: ({ id: number; name: string; avatarUrl: string | null } & CoMuc) | null;
 }
 
 export interface GameStats {

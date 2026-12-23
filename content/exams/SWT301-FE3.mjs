@@ -466,7 +466,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Most defects originate in the requirements phase.</p></div><div class=\"ml-vi\"><p>Phần lớn lỗi bắt nguồn từ giai đoạn yêu cầu.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Most defects originate in the requirements phase.</p><p><strong>Note:</strong> Sources differ here. The slides of SWR302 say 56% of faults come from requirements. Some books on software testing point to analysis and design. Papers mark either one.</p></div><div class=\"ml-vi\"><p>Phần lớn lỗi bắt nguồn từ giai đoạn yêu cầu.</p><p><strong>Lưu ý:</strong> Các nguồn nói khác nhau. Slide môn SWR302 ghi 56% lỗi đến từ yêu cầu. Một số sách kiểm thử lại chỉ ra giai đoạn phân tích và thiết kế. Có đề chấm ý này, có đề chấm ý kia.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -913,16 +913,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE3/q38.png",
           "options": [
             {
-              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Login Browse Basket Checkout Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Pay Logout.|||Login Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Checkout Pay Logout)."
             },
             {
-              "text": "Login Browse Basket Checkout Basket Logout.|||Login Browse Basket Checkout Basket Logout."
+              "text": "Login Browse Basket Checkout Basket Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Thanh toán, Giỏ hàng, Đăng xuất (Login Browse Basket Checkout Basket Logout)."
             },
             {
-              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Login Browse Basket Browse Basket Checkout Pay Logout."
+              "text": "Login Browse Basket Browse Basket Checkout Pay Logout.|||Đăng nhập, Xem hàng, Giỏ hàng, Xem hàng, Giỏ hàng, Thanh toán, Trả tiền, Đăng xuất (Login Browse Basket Browse Basket Checkout Pay Logout)."
             }
           ],
           "correctIndexes": [
@@ -953,9 +953,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Regression testing is triggered by changes: after software changes (w), as often as possible (x), and when the environment changes (y). Fixed weekly (v) or on PM&#39;s request (z) are not valid triggers.</p></div><div class=\"ml-vi\"><p>Kiểm thử hồi quy được kích hoạt bởi thay đổi: sau khi phần mềm thay đổi (w), càng thường xuyên càng tốt (x), và khi môi trường thay đổi (y). Định kỳ mỗi tuần (v) hay theo yêu cầu của PM (z) không phải điều kiện hợp lệ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Regression testing is run when something changed: the software itself (w) or its environment (y). A fixed week, &quot;as often as possible&quot; and a request from the manager are not reasons by themselves.</p></div><div class=\"ml-vi\"><p>Kiểm thử hồi quy chạy khi có thứ thay đổi: phần mềm (w) hoặc môi trường (y). Lịch hằng tuần, &quot;càng nhiều càng tốt&quot; hay quản lý bảo làm đều không phải lý do.</p></div>"
         },
         {
           "kind": "MCQ",

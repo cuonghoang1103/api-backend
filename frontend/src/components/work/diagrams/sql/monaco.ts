@@ -171,7 +171,8 @@ export function loadMonaco(): Promise<MonacoNs> {
     loading = (async () => {
       // Worker riêng cho phần chạy nền của trình soạn (so khác, gợi ý theo từ). Đường dẫn TƯƠNG ĐỐI ⇒ webpack (Next) và
       // Vite (app desktop) đều đóng gói được.
-      (self as unknown as { MonacoEnvironment?: unknown }).MonacoEnvironment = {
+      // `??=`: phòng thi đặt bộ worker đủ ngôn ngữ (components/phongThi/soanMa/napMonaco.ts); đừng ghi đè nó.
+      (self as unknown as { MonacoEnvironment?: unknown }).MonacoEnvironment ??= {
         getWorker: () => new Worker(new URL('./monaco.worker.ts', import.meta.url), { type: 'module' }),
       };
       const m = (await import('monaco-editor/esm/vs/editor/edcore.main.js')) as unknown as MonacoNs;

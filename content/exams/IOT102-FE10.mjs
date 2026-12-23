@@ -179,9 +179,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>With INPUT (floating), the default/undefined reading tends toward the max (1023-like HIGH); with INPUT_PULLUP, the internal pull-up resistor holds the default reading LOW (0) until pulled low externally — matching option D&#39;s framing.</p></div><div class=\"ml-vi\"><p>Với INPUT (thả nổi), giá trị đọc mặc định có xu hướng ở mức cao; với INPUT_PULLUP, điện trở kéo lên nội bộ giữ mức đọc mặc định ở 0 cho tới khi bị kéo xuống — khớp với đáp án D.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>INPUT_PULLUP turns on a resistor inside the chip that pulls the pin up to 5 V, so an open pin reads HIGH, or 1023 with analogRead. With plain INPUT nothing pulls the pin up. Strictly, an open INPUT pin floats and can read any value. (Arduino reference, pinMode.)</p></div><div class=\"ml-vi\"><p>INPUT_PULLUP bật điện trở bên trong chip kéo chân lên 5 V, nên chân hở đọc được HIGH, tức 1023 khi dùng analogRead. INPUT thường thì không có gì kéo lên. Nói chặt chẽ, chân INPUT để hở sẽ trôi và đọc ra giá trị bất kỳ. (Tài liệu Arduino, pinMode.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -715,16 +715,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE10/q30.png",
           "options": [
             {
-              "text": "Volume, Velocity, Value, Variability.|||Volume, Velocity, Value, Variability."
+              "text": "Volume, Velocity, Value, Variability.|||Khối lượng (Volume), Tốc độ (Velocity), Giá trị (Value), Tính biến thiên (Variability)."
             },
             {
-              "text": "Velocity, Versatility, Verification, Viscosity.|||Velocity, Versatility, Verification, Viscosity."
+              "text": "Velocity, Versatility, Verification, Viscosity.|||Tốc độ (Velocity), Đa năng (Versatility), Kiểm chứng (Verification), Độ nhớt (Viscosity)."
             },
             {
-              "text": "Volume, Velocity, Variety, Veracity.|||Volume, Velocity, Variety, Veracity."
+              "text": "Volume, Velocity, Variety, Veracity.|||Khối lượng (Volume), Tốc độ (Velocity), Đa dạng (Variety), Độ xác thực (Veracity)."
             },
             {
-              "text": "Volatility, Vibration, Visualization, Viability.|||Volatility, Vibration, Visualization, Viability."
+              "text": "Volatility, Vibration, Visualization, Viability.|||Biến động (Volatility), Rung động (Vibration), Trực quan hoá (Visualization), Khả năng tồn tại (Viability)."
             }
           ],
           "correctIndexes": [

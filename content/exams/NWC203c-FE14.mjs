@@ -118,7 +118,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>There are similarities between message switching and packet switch. Which of following that [applies to packet] switching but not to message switching?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Có những điểm giống nhau giữa chuyển mạch bản tin (message switching) và chuyển mạch gói (packet switching). Điều nào sau đây [áp dụng cho] chuyển mạch gói nhưng không áp dụng cho chuyển mạch bản tin?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>There are similarities between message switching and packet switch. Which of following that [applies to packet] switching but not to message switching?</p></div><div class=\"ml-vi\"><p>Có những điểm giống nhau giữa chuyển mạch bản tin (message switching) và chuyển mạch gói (packet switching). Điều nào sau đây [áp dụng cho] chuyển mạch gói nhưng không áp dụng cho chuyển mạch bản tin?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q5.png",
           "options": [
             {
@@ -166,7 +166,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>________ are tools that allow the user to find specific document through key words or menu [choices]<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>________ là công cụ cho phép người dùng tìm tài liệu cụ thể thông qua từ khoá hoặc menu [lựa chọn]<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>________ are tools that allow the user to find specific document through key words or menu [choices]</p></div><div class=\"ml-vi\"><p>________ là công cụ cho phép người dùng tìm tài liệu cụ thể thông qua từ khoá hoặc menu [lựa chọn]</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q7.png",
           "options": [
             {
@@ -190,7 +190,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In a __________ topology, if there are n devices in a network, each device has n-1 ports for c[ables]<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong tô-pô __________, nếu mạng có n thiết bị thì mỗi thiết bị có n-1 cổng để nối cáp<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In a __________ topology, if there are n devices in a network, each device has n-1 ports for c[ables]</p></div><div class=\"ml-vi\"><p>Trong tô-pô __________, nếu mạng có n thiết bị thì mỗi thiết bị có n-1 cổng để nối cáp</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q8.png",
           "options": [
             {
@@ -214,7 +214,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>When files are transferred between hosts, the data is divided into smaller pieces for transmis[sion. When the] pieces arrive at the destination host, they must be reassembled to reconstruct the original file. What control information is provided for the reassembly of these pieces into the correct order?<br/>(Note: the stem is slightly truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Khi truyền tệp giữa các máy, dữ liệu được chia thành các mảnh nhỏ để truyền đi. Khi các mảnh đến máy đích, chúng phải được ráp lại để khôi phục tệp gốc. Thông tin điều khiển nào dùng để ráp các mảnh này theo đúng thứ tự?<br/>(Lưu ý: câu hỏi bị cắt nhẹ ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>When files are transferred between hosts, the data is divided into smaller pieces for transmis[sion. When the] pieces arrive at the destination host, they must be reassembled to reconstruct the original file. What control information is provided for the reassembly of these pieces into the correct order?</p></div><div class=\"ml-vi\"><p>Khi truyền tệp giữa các máy, dữ liệu được chia thành các mảnh nhỏ để truyền đi. Khi các mảnh đến máy đích, chúng phải được ráp lại để khôi phục tệp gốc. Thông tin điều khiển nào dùng để ráp các mảnh này theo đúng thứ tự?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q9.png",
           "options": [
             {
@@ -238,7 +238,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>When three duplicate acknowledgements arrive before timeout expires, what will TCP conge[stion control] algorithm reset congestion threshold to for fast re-transmission and fast recovery?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Khi ba báo nhận trùng lặp (duplicate ACK) đến trước khi hết thời gian chờ, thuật toán điều khiển tắc nghẽn của TCP sẽ đặt lại ngưỡng tắc nghẽn bằng bao nhiêu để thực hiện truyền lại nhanh và khôi phục nhanh?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>When three duplicate acknowledgements arrive before timeout expires, what will TCP conge[stion control] algorithm reset congestion threshold to for fast re-transmission and fast recovery?</p></div><div class=\"ml-vi\"><p>Khi ba báo nhận trùng lặp (duplicate ACK) đến trước khi hết thời gian chờ, thuật toán điều khiển tắc nghẽn của TCP sẽ đặt lại ngưỡng tắc nghẽn bằng bao nhiêu để thực hiện truyền lại nhanh và khôi phục nhanh?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q10.png",
           "options": [
             {
@@ -337,7 +337,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In a collision-free reservation system that has a large number of light-traffic stations, and the [delay-bandwidth] product is larger than 1. Which of following MAC protocol is a good fit for stations to reserve [the channel]?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong một hệ thống đặt chỗ không xung đột có rất nhiều trạm lưu lượng thấp, và tích [trễ - băng thông] lớn hơn 1. Giao thức MAC nào sau đây phù hợp để các trạm đặt chỗ [kênh truyền]?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In a collision-free reservation system that has a large number of light-traffic stations, and the [delay-bandwidth] product is larger than 1. Which of following MAC protocol is a good fit for stations to reserve [the channel]?</p></div><div class=\"ml-vi\"><p>Trong một hệ thống đặt chỗ không xung đột có rất nhiều trạm lưu lượng thấp, và tích [trễ - băng thông] lớn hơn 1. Giao thức MAC nào sau đây phù hợp để các trạm đặt chỗ [kênh truyền]?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q14.png",
           "options": [
             {
@@ -433,7 +433,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following would be valid source and destination ports for a host connecting to a [DNS server]?<br/>(Note: the stem is truncated at the right edge of the source image; the server type is not visible.)</p></div><div class=\"ml-vi\"><p>Cặp cổng nguồn và cổng đích nào sau đây là hợp lệ cho một máy trạm kết nối tới [máy chủ DNS]?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc; loại máy chủ không nhìn thấy được.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following would be valid source and destination ports for a host connecting to a [DNS server]?</p></div><div class=\"ml-vi\"><p>Cặp cổng nguồn và cổng đích nào sau đây là hợp lệ cho một máy trạm kết nối tới [máy chủ DNS]?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q18.png",
           "options": [
             {
@@ -457,7 +457,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In Head of Line (HOL) priority queueing, which of the following statement is a feature for this [scheme]?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong hàng đợi ưu tiên Head of Line (HOL), phát biểu nào sau đây là đặc điểm của cơ chế này?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In Head of Line (HOL) priority queueing, which of the following statement is a feature for this [scheme]?</p></div><div class=\"ml-vi\"><p>Trong hàng đợi ưu tiên Head of Line (HOL), phát biểu nào sau đây là đặc điểm của cơ chế này?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q19.png",
           "options": [
             {
@@ -773,7 +773,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>The operation of TCP congestion control can be divided into three phases, which phase requires that [the] congestion window size be increased by one segment upon receiving an ACK from receiver<br/>(Note: the stem is slightly truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Hoạt động điều khiển tắc nghẽn của TCP chia thành ba pha; pha nào yêu cầu tăng kích thước cửa sổ tắc nghẽn thêm một segment mỗi khi nhận được một ACK từ bên nhận?<br/>(Lưu ý: câu hỏi bị cắt nhẹ ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>The operation of TCP congestion control can be divided into three phases, which phase requires that [the] congestion window size be increased by one segment upon receiving an ACK from receiver</p></div><div class=\"ml-vi\"><p>Hoạt động điều khiển tắc nghẽn của TCP chia thành ba pha; pha nào yêu cầu tăng kích thước cửa sổ tắc nghẽn thêm một segment mỗi khi nhận được một ACK từ bên nhận?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q32.png",
           "options": [
             {
@@ -821,7 +821,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>DISCO Corporation has been assigned the Class B network address 165.87.0.0. DISCO needs to divi[de the] network into eight subnets. What subnet mask should be applied to the network to provide the most ho[sts per] subnet?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Công ty DISCO được cấp địa chỉ mạng lớp B 165.87.0.0. DISCO cần chia mạng thành tám mạng con. Mặt nạ mạng con nào nên dùng để mỗi mạng con có nhiều máy trạm nhất?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>DISCO Corporation has been assigned the Class B network address 165.87.0.0. DISCO needs to divi[de the] network into eight subnets. What subnet mask should be applied to the network to provide the most ho[sts per] subnet?</p></div><div class=\"ml-vi\"><p>Công ty DISCO được cấp địa chỉ mạng lớp B 165.87.0.0. DISCO cần chia mạng thành tám mạng con. Mặt nạ mạng con nào nên dùng để mỗi mạng con có nhiều máy trạm nhất?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q35.png",
           "options": [
             {
@@ -918,7 +918,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In Carrier Sense Multiple Access with collision detection (CSMA-CD), how long will it take a collision t[o be] detected and resolved?<br/>(Note: the stem is truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong CSMA/CD (đa truy nhập cảm nhận sóng mang có phát hiện xung đột), cần bao lâu để một xung đột được phát hiện và giải quyết?<br/>(Lưu ý: câu hỏi bị cắt ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In Carrier Sense Multiple Access with collision detection (CSMA-CD), how long will it take a collision t[o be] detected and resolved?</p></div><div class=\"ml-vi\"><p>Trong CSMA/CD (đa truy nhập cảm nhận sóng mang có phát hiện xung đột), cần bao lâu để một xung đột được phát hiện và giải quyết?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q39.png",
           "options": [
             {
@@ -966,7 +966,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>Consider a three hop network from the source to the destination. Let m be the packet transmission tim[e at] each hop. Let n be the propagation delay at each hop. Assume there is no queuing delay and process[ing delay] at each hop. Based on store-and-forward, what is the total time for the packet to be transmitted to the destination?<br/>(Note: the stem is slightly truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Xét một mạng ba chặng từ nguồn tới đích. Gọi m là thời gian truyền gói tại mỗi chặng, n là trễ lan truyền tại mỗi chặng. Giả sử không có trễ hàng đợi và trễ xử lý tại mỗi chặng. Theo cơ chế lưu-và-chuyển tiếp, tổng thời gian để gói tới đích là bao nhiêu?<br/>(Lưu ý: câu hỏi bị cắt nhẹ ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Consider a three hop network from the source to the destination. Let m be the packet transmission tim[e at] each hop. Let n be the propagation delay at each hop. Assume there is no queuing delay and process[ing delay] at each hop. Based on store-and-forward, what is the total time for the packet to be transmitted to the destination?</p></div><div class=\"ml-vi\"><p>Xét một mạng ba chặng từ nguồn tới đích. Gọi m là thời gian truyền gói tại mỗi chặng, n là trễ lan truyền tại mỗi chặng. Giả sử không có trễ hàng đợi và trễ xử lý tại mỗi chặng. Theo cơ chế lưu-và-chuyển tiếp, tổng thời gian để gói tới đích là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q41.png",
           "options": [
             {
@@ -1187,7 +1187,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>In IEEE 802.11 MAC for wireless LANs, which of following inter-frame space (IFS) is used to transmit [the] high-priority frames such as ACKs?<br/>(Note: the stem is slightly truncated at the right edge of the source image.)</p></div><div class=\"ml-vi\"><p>Trong lớp MAC của IEEE 802.11 cho mạng LAN không dây, khoảng cách giữa các khung (IFS) nào được dùng để truyền các khung ưu tiên cao như ACK?<br/>(Lưu ý: câu hỏi bị cắt nhẹ ở mép phải của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In IEEE 802.11 MAC for wireless LANs, which of following inter-frame space (IFS) is used to transmit [the] high-priority frames such as ACKs?</p></div><div class=\"ml-vi\"><p>Trong lớp MAC của IEEE 802.11 cho mạng LAN không dây, khoảng cách giữa các khung (IFS) nào được dùng để truyền các khung ưu tiên cao như ACK?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE14/q50.png",
           "options": [
             {

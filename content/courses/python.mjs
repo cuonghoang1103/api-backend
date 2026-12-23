@@ -1,5 +1,5 @@
 /**
- * Python — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (mục 0 tới Chương 4 xong). KHUNG dựng 25/09/2026 (công khai ngay theo cách làm của 11 khoá khung
+ * Python — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (mục 0 tới Chương 9 xong). KHUNG dựng 25/09/2026 (công khai ngay theo cách làm của 11 khoá khung
  * trước — status PUBLISHED, bài chưa soạn hiện "Đang soạn"), chi tiết soạn sau. Nằm trong lộ trình ở
  * ~/Documents/LO-TRINH-HOC.md. Nền cho các khoá FastAPI, RAG/Vector Search, AI Agents, Machine Learning, Deep Learning.
  * Xem _chung/khung.mjs.

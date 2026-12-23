@@ -57,6 +57,8 @@ export const PRACTICE_TRACK_BY_COURSE: Readonly<Record<string, string>> = Object
   // CSD201 (01/11/2026): CTDL & GT bằng Java — đề chạy & tự chấm TRÊN MÁY người học (manual + cham.mjs: javac --release 8, ca ẩn,
   // soi liên kết thật bằng reflection, kiểm độ phức tạp có hạn giờ, đề đúng khuôn PE data.txt → f1.txt), content/codelab/csd201-practice.
   'data-structures-and-algorithms': 'csd201-practice',
+  // Courses (23/12/2026): python — máy chấm 'py' (Pyodide trong trình duyệt), content/codelab/python-practice.
+  python: 'python-practice',
 });
 
 /**
@@ -96,7 +98,9 @@ export const PRACTICE_CATALOG: readonly MucDanhMuc[] = Object.freeze([
   { loai: 'course', ten: 'TypeScript', courseSlug: 'typescript', trackSlug: 'typescript-practice' },
   { loai: 'course', ten: 'Authentication', courseSlug: 'authentication', trackSlug: 'authentication-practice' },
   { loai: 'course', ten: 'PostgreSQL', courseSlug: 'postgresql', trackSlug: 'postgresql-practice' },
+  { loai: 'course', ten: 'Python', courseSlug: 'python', trackSlug: 'python-practice' },
   { loai: 'course', ten: 'Node.js', courseSlug: 'nodejs', trackSlug: 'nodejs-practice' },
+  { loai: 'course', ten: 'Forward Deployed Engineer', courseSlug: 'forward-deployed-engineer', trackSlug: 'forward-deployed-engineer-practice' },
   { loai: 'course', ten: 'Coding Interview Prep (DSA)', courseSlug: 'dsa-interview', trackSlug: 'dsa-interview-practice' },
 ] as MucDanhMuc[]);
 

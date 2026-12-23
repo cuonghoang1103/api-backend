@@ -1023,7 +1023,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>While the page holding the user buffer is being paged in from disk, that buffer is not accessible in memory, so there is effectively no place to store the newly arriving characters until the page fault is resolved. (Only 3 options were visible/legible in the source image.)</p></div><div class=\"ml-vi\"><p>Trong lúc trang chứa bộ đệm người dùng đang được nạp từ đĩa, bộ đệm đó chưa thể truy cập trong bộ nhớ, nên thực chất không có chỗ để lưu các ký tự vừa đến cho đến khi lỗi trang được xử lý xong. (Ảnh gốc chỉ hiển thị được 3 lựa chọn.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>While the page holding the user buffer is being paged in from disk, that buffer is not accessible in memory, so there is effectively no place to store the newly arriving characters until the page fault is resolved. </p></div><div class=\"ml-vi\"><p>Trong lúc trang chứa bộ đệm người dùng đang được nạp từ đĩa, bộ đệm đó chưa thể truy cập trong bộ nhớ, nên thực chất không có chỗ để lưu các ký tự vừa đến cho đến khi lỗi trang được xử lý xong. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1095,7 +1095,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In a thin client model, the client device does minimal local processing; nearly all software execution and data processing happens on a central server (or cloud infrastructure — &#39;ud&#39; appears to be a typo for &#39;cloud&#39; in the source).</p></div><div class=\"ml-vi\"><p>Trong mô hình thin client, thiết bị client xử lý cục bộ rất ít; hầu hết việc thực thi phần mềm và xử lý dữ liệu diễn ra trên máy chủ trung tâm (hoặc hạ tầng đám mây — &#39;ud&#39; trong ảnh gốc có vẻ là lỗi đánh máy của &#39;cloud&#39;).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In a thin client model, the client device does minimal local processing; nearly all software execution and data processing happens on a central server (or cloud infrastructure — &#39;ud&#39; appears to be a typo for &#39;cloud&#39; in the source).</p></div><div class=\"ml-vi\"><p>Trong mô hình thin client, thiết bị client xử lý cục bộ rất ít; hầu hết việc thực thi phần mềm và xử lý dữ liệu diễn ra trên máy chủ trung tâm.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1117,9 +1117,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A nonpreemptable resource is one that cannot be forcibly taken from its current holder without risking failure/corruption (e.g. a CD/Blu-ray burner mid-write) — it must be released voluntarily.</p></div><div class=\"ml-vi\"><p>Tài nguyên không thể chiếm quyền lại là loại không thể lấy đi khỏi tiến trình đang giữ nó mà không gây nguy cơ lỗi/hỏng (ví dụ đầu ghi đĩa CD/Blu-ray đang ghi dở) — nó phải được giải phóng một cách tự nguyện.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Nonpreemptable means you cannot take the resource away without risking a failure, for example a disc burner in the middle of a burn. Watch the word &quot;without&quot;: the option with &quot;with&quot; says the opposite.</p></div><div class=\"ml-vi\"><p>Nonpreemptable nghĩa là không thể lấy tài nguyên đi mà không có nguy cơ gây hỏng, ví dụ ổ ghi đĩa đang ghi dở. Để ý chữ &quot;without&quot;: phương án có chữ &quot;with&quot; nói ngược lại.</p></div>"
         },
         {
           "kind": "MCQ",

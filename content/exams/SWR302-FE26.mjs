@@ -250,7 +250,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>B is the textbook description of common application features; C is cross-platform products and D is business processes. A describes common system-level security/authentication requirements, a different reuse category.</p></div><div class=\"ml-vi\"><p>B đúng là mô tả &quot;tính năng ứng dụng dùng chung&quot;; C là sản phẩm đa nền tảng, D là quy trình nghiệp vụ. A nói về yêu cầu bảo mật/xác thực ở mức hệ thống - thuộc nhóm tái sử dụng khác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>B is the textbook description of common application features; C is cross-platform products and D is business processes. A describes common system-level security/authentication requirements, a different reuse category.</p><p><strong>Note:</strong> The question itself is flawed: the word NOT seems to be extra. Only one option (search, printing, undo/redo, text formatting) describes common application features. The other three are different kinds of reuse, and papers mark different ones.</p></div><div class=\"ml-vi\"><p>B đúng là mô tả &quot;tính năng ứng dụng dùng chung&quot;; C là sản phẩm đa nền tảng, D là quy trình nghiệp vụ. A nói về yêu cầu bảo mật/xác thực ở mức hệ thống - thuộc nhóm tái sử dụng khác.</p><p><strong>Lưu ý:</strong> Bản thân đề có lỗi: chữ NOT có vẻ thừa. Chỉ một phương án (tìm kiếm, in, undo/redo, định dạng chữ) tả tính năng ứng dụng thông dụng. Ba phương án kia là các kiểu dùng lại khác, mỗi đề chấm một ý.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -272,9 +272,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Per Wiegers&#39; conflict-resolution table, disagreements among corporate customers are resolved in favor of the market segment with the greatest impact on business success.</p></div><div class=\"ml-vi\"><p>Theo bảng giải quyết xung đột của Wiegers, bất đồng giữa các khách hàng doanh nghiệp được giải quyết theo hướng ưu tiên phân khúc tác động lớn nhất tới thành công kinh doanh.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>For a conflict between corporate customers the course table says: business objectives dictate direction. &quot;The segment with the greatest impact on business success&quot; is the rule for a conflict between market segments.</p></div><div class=\"ml-vi\"><p>Khi các khách hàng doanh nghiệp bất đồng, bảng trong slide môn ghi: mục tiêu kinh doanh quyết định hướng đi. &quot;Phân khúc ảnh hưởng lớn nhất tới thành công&quot; là quy tắc cho bất đồng giữa các phân khúc thị trường.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -442,9 +442,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Industry data cited in the course material puts small projects at roughly 5-7% of total effort on requirements, well below the ~15% typical of large projects.</p></div><div class=\"ml-vi\"><p>Số liệu ngành được dẫn trong tài liệu môn học cho thấy dự án nhỏ dành khoảng 5-7% tổng công sức cho yêu cầu, thấp hơn nhiều mức ~15% của dự án lớn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book gives this figure: small projects typically spend 15 to 18 percent of their total effort on requirements work. (Wiegers &amp; Beatty, Software Requirements 3e.)</p></div><div class=\"ml-vi\"><p>Sách đưa đúng con số này: dự án nhỏ thường dành 15 tới 18 phần trăm tổng công sức cho việc làm yêu cầu. (Wiegers &amp; Beatty, Software Requirements 3e.)</p></div>"
         },
         {
           "kind": "MCQ",

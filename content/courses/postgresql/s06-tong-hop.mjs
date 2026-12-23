@@ -10,6 +10,7 @@ import G061 from './giang/pg-06-1.mjs';
 import G062 from './giang/pg-06-2.mjs';
 import G063 from './giang/pg-06-3.mjs';
 import G064 from './giang/pg-06-4.mjs';
+import { labEmbed } from '../../_labs.mjs';
 
 const REF = '?ref=%2Fcourses%2Fpostgresql%2Flearn&reflabel=PostgreSQL';
 
@@ -154,6 +155,9 @@ FROM note GROUP BY tag ORDER BY notes DESC, tag;</code></pre>
  date |     1 |      45.0
 (3 rows)</div>
 
+<p>See the groups fill up. Four joined rows go in, three rows come out. Look closely at Chi: count(*) is 1, count(o.id) is 0 and the sum is NULL.</p>
+${labEmbed('dev-lab', 'join', 'group', 'en', 'GROUP BY, one row per step')}
+
 <h3>The rule everyone hits: every selected column must be grouped or aggregated</h3>
 <p>This error is a rite of passage. Once you <code>GROUP BY</code>, every column in <code>SELECT</code> must <em>either</em> appear in the <code>GROUP BY</code> <em>or</em> be inside an aggregate. Why? A group of many rows has one <code>tag</code> but many different <code>views</code> — so "which views?" has no single answer:</p>
 <pre><code class="language-sql">SELECT tag, views FROM note GROUP BY tag;</code></pre>
@@ -222,6 +226,9 @@ FROM note GROUP BY tag ORDER BY notes DESC, tag;</code></pre>
  ops  |     2 |      12.0
  date |     1 |      45.0
 (3 rows)</div>
+
+<p>Xem các nhóm được gom dần. Bốn dòng đã ghép đi vào, ba dòng đi ra. Nhìn kỹ dòng của Chi: count(*) là 1, count(o.id) là 0 còn sum là NULL.</p>
+${labEmbed('dev-lab', 'join', 'group', 'vi', 'GROUP BY, mỗi bước một dòng')}
 
 <h3>Luật ai cũng dính: mọi cột được chọn phải được gom hoặc tổng hợp</h3>
 <p>Lỗi này là một lễ trưởng thành. Khi đã <code>GROUP BY</code>, mọi cột trong <code>SELECT</code> phải <em>hoặc</em> xuất hiện trong <code>GROUP BY</code> <em>hoặc</em> nằm trong một hàm tổng hợp. Vì sao? Một nhóm nhiều dòng có một <code>tag</code> nhưng nhiều <code>views</code> khác nhau — nên "views nào?" không có câu trả lời duy nhất:</p>

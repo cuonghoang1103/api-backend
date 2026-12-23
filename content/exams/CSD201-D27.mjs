@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Trace it: q.next = p.next makes q point to whatever p currently points to (p&#39;s old successor). Then p.next = q makes p point to q. So the chain becomes p -&gt; q -&gt; (p&#39;s old successor) -- q is spliced in immediately after p. That is insertion AFTER p, i.e. option B. (Note: the checkbox marked in the source scan selected A, &quot;before p&quot; -- that is a previous student&#39;s wrong answer; the code clearly inserts after p, not before, since it never touches any predecessor of p.)</p></div><div class=\"ml-vi\"><p>Truy vết: q.next = p.next làm q trỏ tới đúng cái mà p đang trỏ tới (successor cũ của p). Sau đó p.next = q làm p trỏ tới q. Vậy chuỗi trở thành p -&gt; q -&gt; (successor cũ của p) -- q được chèn ngay SAU p. Đó là chèn SAU p, tức phương án B. (Lưu ý: ô được đánh dấu trong ảnh gốc là A, &quot;trước p&quot; -- đó là đáp án SAI của một học sinh trước; đoạn mã rõ ràng chèn sau p chứ không phải trước, vì nó không hề đụng tới node liền trước p.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Trace it: q.next = p.next makes q point to whatever p currently points to (p&#39;s old successor). Then p.next = q makes p point to q. So the chain becomes p -&gt; q -&gt; (p&#39;s old successor) -- q is spliced in immediately after p. That is insertion AFTER p, i.e. option B. </p></div><div class=\"ml-vi\"><p>Truy vết: q.next = p.next làm q trỏ tới đúng cái mà p đang trỏ tới (successor cũ của p). Sau đó p.next = q làm p trỏ tới q. Vậy chuỗi trở thành p -&gt; q -&gt; (successor cũ của p) -- q được chèn ngay SAU p. Đó là chèn SAU p, tức phương án B. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -112,7 +112,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>f = p.prev is the node holding 13 (the predecessor of 12). q is a new node with value 15. q.prev=f, q.next=p link q in place; then f.next=q and p.prev=q attach it: q is spliced in between f(13) and p(12), i.e. inserted BEFORE p. Result: ...13, 15, 12... -&gt; 7 11 6 4 13 15 12 8 2. (Note: the checkbox marked in the source scan selected A, appending 15 at the very end -- that is a previous student&#39;s wrong answer; the code never touches the tail.)</p></div><div class=\"ml-vi\"><p>f = p.prev là node giữ giá trị 13 (node liền trước 12). q là node mới giá trị 15. q.prev=f, q.next=p định vị q; rồi f.next=q và p.prev=q gắn nó vào: q được chèn giữa f(13) và p(12), tức chèn TRƯỚC p. Kết quả: ...13, 15, 12... -&gt; 7 11 6 4 13 15 12 8 2. (Lưu ý: ô đánh dấu trong ảnh gốc là A, gắn 15 vào cuối cùng -- đó là đáp án SAI của một học sinh trước; đoạn mã không hề đụng tới node cuối/tail.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>f = p.prev is the node holding 13 (the predecessor of 12). q is a new node with value 15. q.prev=f, q.next=p link q in place; then f.next=q and p.prev=q attach it: q is spliced in between f(13) and p(12), i.e. inserted BEFORE p. Result: ...13, 15, 12... -&gt; 7 11 6 4 13 15 12 8 2. </p></div><div class=\"ml-vi\"><p>f = p.prev là node giữ giá trị 13 (node liền trước 12). q là node mới giá trị 15. q.prev=f, q.next=p định vị q; rồi f.next=q và p.prev=q gắn nó vào: q được chèn giữa f(13) và p(12), tức chèn TRƯỚC p. Kết quả: ...13, 15, 12... -&gt; 7 11 6 4 13 15 12 8 2. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -121,16 +121,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q5.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is O(n^2).|||In all cases the insertion sort is O(n^2)."
+              "text": "In all cases the insertion sort is O(n^2).|||Trong mọi trường hợp, insertion sort là O(n^2)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||The complexity of insertion sort is O(n^2), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||The complexity of insertion sort is O(nlog n), in the best case it is O(n)."
+              "text": "The complexity of insertion sort is O(nlog n), in the best case it is O(n).|||Độ phức tạp của sắp xếp chèn là O(nlog n), trường hợp tốt nhất là O(n)."
             },
             {
-              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||The complexity of insertion sort is O(n^2), in the best case it is O(nlog n)."
+              "text": "The complexity of insertion sort is O(n^2), in the best case it is O(nlog n).|||Độ phức tạp của sắp xếp chèn là O(n^2), trường hợp tốt nhất là O(nlog n)."
             }
           ],
           "correctIndexes": [
@@ -169,16 +169,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q7.png",
           "options": [
             {
-              "text": "Each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "Each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc một chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "The collision is resolved by finding an available table entry other than the position to which the colliding key is originally hashed|||The collision is resolved by finding an available table entry other than the position to which the colliding key is originally hashed"
+              "text": "The collision is resolved by finding an available table entry other than the position to which the colliding key is originally hashed|||Đụng độ được giải quyết bằng cách tìm một ô trống khác trong bảng, khác với vị trí mà khoá đụng độ ban đầu được băm tới"
             },
             {
-              "text": "The collision is resolved by finding a free memory area to store any collision|||The collision is resolved by finding a free memory area to store any collision"
+              "text": "The collision is resolved by finding a free memory area to store any collision|||Đụng độ được giải quyết bằng cách tìm một vùng nhớ trống để lưu bất kỳ đụng độ nào"
             },
             {
-              "text": "A free memory area is opened for storing keys|||A free memory area is opened for storing keys"
+              "text": "A free memory area is opened for storing keys|||Một vùng nhớ trống được mở ra để lưu các khoá"
             }
           ],
           "correctIndexes": [
@@ -256,7 +256,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Caveat: strictly speaking, under the rigorous textbook definitions (complete = every level full except possibly the last, filled left-to-right; full/proper/2-tree = every node has 0 or 2 children), none of the four statements is unconditionally true. Counterexamples: a 2-node tree (root + one left child) is complete but NOT full (the root has 1 child) -- disproves A. A 5-node tree (root-leftLeaf, root-right with 2 children) is full but NOT complete (the deepest nodes aren&#39;t packed to the left) -- disproves C. A single node is trivially both -- disproves D. A left-leaning 3-node chain is neither -- disproves B.<br/>Since the question forces one choice and explicitly pins down &#39;full = proper = 2-tree&#39; (ruling out confusion with &#39;perfect&#39; trees), option A is the intended answer in courses that use &#39;complete&#39; loosely to mean every level is fully filled (what is rigorously called a &#39;perfect&#39; tree); under that reading a perfect tree trivially has every internal node with exactly 2 children, so it is always also full, making A true. Flagged low-confidence because under strict definitions this question has no universally correct option. (Cross-checked: this exact question and answer key A appear identically across multiple sibling decks of this course.)</p></div><div class=\"ml-vi\"><p>Lưu ý: nói chặt chẽ, theo định nghĩa sách giáo khoa nghiêm ngặt (complete = mọi tầng đầy trừ tầng cuối có thể chưa đầy, lấp từ trái sang; full/proper/2-tree = mọi node có 0 hoặc 2 con), không phát biểu nào trong 4 phát biểu đúng vô điều kiện. Phản ví dụ: cây 2 node (gốc + 1 con trái) là complete nhưng KHÔNG full (gốc chỉ có 1 con) -- bác bỏ A. Cây 5 node (gốc-lá trái, gốc-phải có 2 con) là full nhưng KHÔNG complete (các node sâu nhất không dồn về trái) -- bác bỏ C. Một node đơn hiển nhiên vừa là cả hai -- bác bỏ D. Chuỗi lệch trái 3 node thì không phải cả hai -- bác bỏ B.<br/>Vì câu hỏi buộc chọn một đáp án và nói rõ &#39;full = proper = 2-tree&#39; (loại trừ nhầm lẫn với cây &#39;perfect&#39;), phương án A là đáp án được kỳ vọng trong các môn dùng từ &#39;complete&#39; lỏng lẻo để chỉ cây mà MỌI tầng đều đầy (thứ sách vở nghiêm ngặt gọi là cây &#39;perfect&#39;); theo cách hiểu đó một cây perfect hiển nhiên có mọi node trong đúng 2 con, nên luôn luôn cũng là full, khiến A đúng. Đánh dấu độ tin cậy thấp vì theo định nghĩa nghiêm ngặt câu hỏi này không có đáp án đúng phổ quát. (Đối chiếu chéo: câu hỏi và đáp án A y hệt xuất hiện ở nhiều đề khác trong cùng bộ đề môn học.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Caveat: strictly speaking, under the rigorous textbook definitions (complete = every level full except possibly the last, filled left-to-right; full/proper/2-tree = every node has 0 or 2 children), none of the four statements is unconditionally true. Counterexamples: a 2-node tree (root + one left child) is complete but NOT full (the root has 1 child) -- disproves A. A 5-node tree (root-leftLeaf, root-right with 2 children) is full but NOT complete (the deepest nodes aren&#39;t packed to the left) -- disproves C. A single node is trivially both -- disproves D. A left-leaning 3-node chain is neither -- disproves B.<br/>Since the question forces one choice and explicitly pins down &#39;full = proper = 2-tree&#39; (ruling out confusion with &#39;perfect&#39; trees), option A is the intended answer in courses that use &#39;complete&#39; loosely to mean every level is fully filled (what is rigorously called a &#39;perfect&#39; tree); under that reading a perfect tree trivially has every internal node with exactly 2 children, so it is always also full, making A true. Flagged low-confidence because under strict definitions this question has no universally correct option. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Lưu ý: nói chặt chẽ, theo định nghĩa sách giáo khoa nghiêm ngặt (complete = mọi tầng đầy trừ tầng cuối có thể chưa đầy, lấp từ trái sang; full/proper/2-tree = mọi node có 0 hoặc 2 con), không phát biểu nào trong 4 phát biểu đúng vô điều kiện. Phản ví dụ: cây 2 node (gốc + 1 con trái) là complete nhưng KHÔNG full (gốc chỉ có 1 con) -- bác bỏ A. Cây 5 node (gốc-lá trái, gốc-phải có 2 con) là full nhưng KHÔNG complete (các node sâu nhất không dồn về trái) -- bác bỏ C. Một node đơn hiển nhiên vừa là cả hai -- bác bỏ D. Chuỗi lệch trái 3 node thì không phải cả hai -- bác bỏ B.<br/>Vì câu hỏi buộc chọn một đáp án và nói rõ &#39;full = proper = 2-tree&#39; (loại trừ nhầm lẫn với cây &#39;perfect&#39;), phương án A là đáp án được kỳ vọng trong các môn dùng từ &#39;complete&#39; lỏng lẻo để chỉ cây mà MỌI tầng đều đầy (thứ sách vở nghiêm ngặt gọi là cây &#39;perfect&#39;); theo cách hiểu đó một cây perfect hiển nhiên có mọi node trong đúng 2 con, nên luôn luôn cũng là full, khiến A đúng. Đánh dấu độ tin cậy thấp vì theo định nghĩa nghiêm ngặt câu hỏi này không có đáp án đúng phổ quát. (Đối chiếu chéo: câu hỏi và đáp án A y hệt xuất hiện ở nhiều đề khác trong cùng bộ đề môn học.)</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -395,7 +395,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A tail reference is not structurally required for a linked list to function -- a singly linked list works fine with only a head pointer, traversing to the end whenever needed. Keeping an extra tail pointer is purely an optimization so operations like append-at-end run in O(1) instead of O(n) (no full traversal needed). So the statement is True. (Note: a sibling deck&#39;s near-identical True/False question marked this False with a weaker &quot;structural convenience&quot; argument, but the higher-confidence multiple-choice version of this exact question in other sibling decks independently confirms the &quot;performance only&quot; reading is the intended correct one, matching the standard textbook teaching that tail is an optional optimization, not a requirement.)</p></div><div class=\"ml-vi\"><p>Con trỏ tail không phải là yêu cầu bắt buộc về mặt cấu trúc để danh sách liên kết hoạt động -- một danh sách liên kết đơn vẫn hoạt động tốt chỉ với con trỏ head, duyệt tới cuối khi cần. Giữ thêm con trỏ tail chỉ đơn thuần là một tối ưu để các thao tác như thêm vào cuối chạy O(1) thay vì O(n) (không cần duyệt toàn bộ). Vậy phát biểu là Đúng. (Lưu ý: một đề khác trong cùng bộ có câu Đúng/Sai gần giống hệt đánh dấu Sai với lý lẽ yếu hơn về &quot;tiện ích cấu trúc&quot;, nhưng phiên bản trắc nghiệm nhiều lựa chọn của chính câu hỏi này ở các đề khác, với độ tin cậy cao hơn, xác nhận độc lập rằng cách hiểu &quot;chỉ vì hiệu năng&quot; mới là đáp án đúng như dự định, khớp với giáo trình chuẩn coi tail là một tối ưu tuỳ chọn, không phải yêu cầu bắt buộc.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A tail reference is not structurally required for a linked list to function -- a singly linked list works fine with only a head pointer, traversing to the end whenever needed. Keeping an extra tail pointer is purely an optimization so operations like append-at-end run in O(1) instead of O(n) (no full traversal needed). So the statement is True. </p></div><div class=\"ml-vi\"><p>Con trỏ tail không phải là yêu cầu bắt buộc về mặt cấu trúc để danh sách liên kết hoạt động -- một danh sách liên kết đơn vẫn hoạt động tốt chỉ với con trỏ head, duyệt tới cuối khi cần. Giữ thêm con trỏ tail chỉ đơn thuần là một tối ưu để các thao tác như thêm vào cuối chạy O(1) thay vì O(n) (không cần duyệt toàn bộ). Vậy phát biểu là Đúng. (Lưu ý: một đề khác trong cùng bộ có câu Đúng/Sai gần giống hệt đánh dấu Sai với lý lẽ yếu hơn về &quot;tiện ích cấu trúc&quot;, nhưng phiên bản trắc nghiệm nhiều lựa chọn của chính câu hỏi này ở các đề khác, với độ tin cậy cao hơn, xác nhận độc lập rằng cách hiểu &quot;chỉ vì hiệu năng&quot; mới là đáp án đúng như dự định, khớp với giáo trình chuẩn coi tail là một tối ưu tuỳ chọn, không phải yêu cầu bắt buộc.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -404,16 +404,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q17.png",
           "options": [
             {
-              "text": "Both best and worst cases are O(n^2)|||Both best and worst cases are O(n^2)"
+              "text": "Both best and worst cases are O(n^2)|||Cả trường hợp tốt nhất và xấu nhất đều là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the worst case is O(n^2)|||The best case is O(n), and the worst case is O(n^2)"
+              "text": "The best case is O(n), and the worst case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp xấu nhất là O(n^2)"
             },
             {
-              "text": "The best case is O(n), and the average case is O(nlogn)|||The best case is O(n), and the average case is O(nlogn)"
+              "text": "The best case is O(n), and the average case is O(nlogn)|||Trường hợp tốt nhất là O(n), trường hợp trung bình là O(nlogn)"
             },
             {
-              "text": "The best case is O(n), and the average case is O(n^2)|||The best case is O(n), and the average case is O(n^2)"
+              "text": "The best case is O(n), and the average case is O(n^2)|||Trường hợp tốt nhất là O(n), trường hợp trung bình là O(n^2)"
             }
           ],
           "correctIndexes": [
@@ -494,16 +494,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q21.png",
           "options": [
             {
-              "text": "There is no difference between a recursive method and a non-recursive method.|||There is no difference between a recursive method and a non-recursive method."
+              "text": "There is no difference between a recursive method and a non-recursive method.|||Không có sự khác biệt nào giữa một phương thức đệ quy và một phương thức không đệ quy."
             },
             {
-              "text": "For a recursive method to terminate there must be one or more steps.|||For a recursive method to terminate there must be one or more steps."
+              "text": "For a recursive method to terminate there must be one or more steps.|||Để một phương thức đệ quy dừng lại thì phải có một hoặc nhiều bước."
             },
             {
-              "text": "For a recursive method to terminate there must be one or more limit conditions.|||For a recursive method to terminate there must be one or more limit conditions."
+              "text": "For a recursive method to terminate there must be one or more limit conditions.|||Để một phương thức đệ quy dừng lại thì phải có một hoặc nhiều điều kiện giới hạn."
             },
             {
-              "text": "A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases.|||A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases."
+              "text": "A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases.|||Phương thức đệ quy là phương thức tự gọi lại chính nó trực tiếp hoặc gián tiếp. Để nó dừng lại thì phải có một hoặc nhiều trường hợp cơ sở (base case)."
             }
           ],
           "correctIndexes": [
@@ -686,13 +686,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D27/q29.png",
           "options": [
             {
-              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, chỉ một số vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"

@@ -675,25 +675,27 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which matrices are reduced-row echelon?</p></div><div class=\"ml-vi\"><p>Ma trận nào ở dạng bậc thang rút gọn theo hàng (RREF)?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which matrices are reduced-row echelon?<br/>(i) $\\begin{pmatrix}1&0&0&3\\\\0&0&1&5\\\\0&1&0&1\\end{pmatrix}$<br/>(ii) $\\begin{pmatrix}1&2&0&3&0\\\\0&0&1&1&0\\\\0&0&0&0&1\\end{pmatrix}$<br/>(iii) $\\begin{pmatrix}1&0&3&4\\\\0&1&0&1\\end{pmatrix}$<br/>(iv) $\\begin{pmatrix}1&2&0&0\\\\0&1&0&1\\\\0&0&0&0\\end{pmatrix}$</p></div><div class=\"ml-vi\"><p>Ma trận nào ở dạng bậc thang rút gọn theo hàng (RREF)?<br/>(i) $\\begin{pmatrix}1&0&0&3\\\\0&0&1&5\\\\0&1&0&1\\end{pmatrix}$<br/>(ii) $\\begin{pmatrix}1&2&0&3&0\\\\0&0&1&1&0\\\\0&0&0&0&1\\end{pmatrix}$<br/>(iii) $\\begin{pmatrix}1&0&3&4\\\\0&1&0&1\\end{pmatrix}$<br/>(iv) $\\begin{pmatrix}1&2&0&0\\\\0&1&0&1\\\\0&0&0&0\\end{pmatrix}$</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D23/q25.png",
           "options": [
             {
-              "text": "(i) $\\begin{pmatrix}1&0&0&3\\\\0&0&1&5\\\\0&1&0&1\\end{pmatrix}$|||(i) $\\begin{pmatrix}1&0&0&3\\\\0&0&1&5\\\\0&1&0&1\\end{pmatrix}$"
+              "text": "(i) and (ii)|||(i) và (ii)"
             },
             {
-              "text": "(ii) $\\begin{pmatrix}1&2&0&3&0\\\\0&0&1&1&0\\\\0&0&0&0&1\\end{pmatrix}$|||(ii) $\\begin{pmatrix}1&2&0&3&0\\\\0&0&1&1&0\\\\0&0&0&0&1\\end{pmatrix}$"
+              "text": "(ii), (iii) and (iv)|||(ii), (iii) và (iv)"
             },
             {
-              "text": "(iii) $\\begin{pmatrix}1&0&3&4\\\\0&1&0&1\\end{pmatrix}$|||(iii) $\\begin{pmatrix}1&0&3&4\\\\0&1&0&1\\end{pmatrix}$"
+              "text": "(iii) and (iv)|||(iii) và (iv)"
             },
             {
-              "text": "(iv) $\\begin{pmatrix}1&2&0&0\\\\0&1&0&1\\\\0&0&0&0\\end{pmatrix}$|||(iv) $\\begin{pmatrix}1&2&0&0\\\\0&1&0&1\\\\0&0&0&0\\end{pmatrix}$"
+              "text": "(ii) and (iii)|||(ii) và (iii)"
+            },
+            {
+              "text": "None of the other choices is correct|||Không có đáp án nào đúng"
             }
           ],
           "correctIndexes": [
-            1,
-            2
+            3
           ],
           "explanation": "<div class=\"ml-en\"><p>(i) fails: pivot columns are $1,3,2$ — not increasing down the rows, so it isn&#39;t even in echelon form. (ii): pivots at columns $1,3,5$, each column has zeros elsewhere — valid RREF. (iii): pivots at columns $1,2$, zeros elsewhere in those columns — valid RREF. (iv) fails: pivot of row 2 is column 2, but row 1 has a nonzero entry (2) above it in that column, violating the &#39;reduced&#39; condition.</p></div><div class=\"ml-vi\"><p>(i) sai: cột trụ là $1,3,2$ — không tăng dần theo hàng, không phải dạng bậc thang. (ii): trụ ở cột $1,3,5$, các cột này có 0 ở mọi hàng khác — đúng RREF. (iii): trụ ở cột $1,2$, 0 ở mọi hàng khác — đúng RREF. (iv) sai: trụ hàng 2 ở cột 2 nhưng hàng 1 có phần tử khác 0 (là 2) phía trên, vi phạm điều kiện &#39;rút gọn&#39;.</p></div>"
         },

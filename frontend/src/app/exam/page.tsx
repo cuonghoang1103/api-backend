@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import ExamPortalClient from './ExamPortalClient';
+import { permanentRedirect } from 'next/navigation';
+import TrangMonThi from '@/components/phongThi/TrangMonThi';
+import { duongCu } from '@/lib/phongThi/duongCu';
 
 export const metadata: Metadata = {
-  title: 'Phòng thi — Exam Room',
-  description: 'Thi thử FE (trắc nghiệm) và PE (code / viết / nói) với đề thật, chấm điểm tự động và AI.',
+  title: 'Phòng thi',
+  description: 'Đề cuối kỳ, thực hành và kiểm tra theo môn FPTU: thi có đồng hồ, luyện từng câu, xem tiến bộ theo chương.',
   alternates: { canonical: 'https://cuongthai.com/exam' },
 };
 
 export const dynamic = 'force-dynamic';
 
-export default function ExamPortalPage() {
-  // ExamPortalClient reads ?course=&kind= via useSearchParams(), which requires a Suspense boundary.
-  return (
-    <Suspense fallback={null}>
-      <ExamPortalClient />
-    </Suspense>
-  );
+export default function ExamPortalPage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
+  // Liên kết cũ /exam?course=JPD113&kind=READING ⇒ trang môn.
+  const moi = duongCu(searchParams);
+  if (moi) permanentRedirect(moi);
+  return <Suspense fallback={null}><TrangMonThi /></Suspense>;
 }

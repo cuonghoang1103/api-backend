@@ -145,7 +145,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A class diagram shows the static structure of a system: classes, their attributes/operations, and the relationships between them. Note: options B and C are duplicate text in the original exam.</p></div><div class=\"ml-vi\"><p>Sơ đồ lớp thể hiện cấu trúc tĩnh của hệ thống: các lớp, thuộc tính/phương thức và mối quan hệ giữa chúng. Lưu ý: hai phương án B và C trùng nội dung trong đề gốc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A class diagram shows the static structure of a system: classes, their attributes/operations, and the relationships between them. Note: options B and C are duplicate text in the original exam.</p></div><div class=\"ml-vi\"><p>Sơ đồ lớp thể hiện cấu trúc tĩnh của hệ thống: các lớp, thuộc tính/phương thức và mối quan hệ giữa chúng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -719,9 +719,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Multiple actions listed on a transition execute sequentially in the order given — the next one starts once the previous completes.</p></div><div class=\"ml-vi\"><p>Nhiều action được liệt kê trên một chuyển trạng thái sẽ thực thi tuần tự theo thứ tự đã cho — action tiếp theo bắt đầu khi action trước đó hoàn tất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Actions on the same transition are carried out together, so they must be independent of each other. If one needs the result of the other, they belong in different states or transitions. (Gomaa, Software Modeling and Design, chapter 10 exercises.)</p></div><div class=\"ml-vi\"><p>Các hành động trên cùng một chuyển tiếp được thực hiện cùng lúc, nên phải độc lập với nhau. Nếu cái này cần kết quả của cái kia thì phải tách ra trạng thái hoặc chuyển tiếp khác. (Bài tập chương 10, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1141,7 +1141,7 @@ export default {
               "text": "Service Discovery Pattern|||Service Discovery Pattern"
             },
             {
-              "text": "Two-Phase Commit Protocol Pattern|||Two-Phase Commit Protocol Pattern"
+              "text": "Two-Phase Commit Protocol Pattern|||Mẫu giao thức xác nhận hai pha (Two-Phase Commit Protocol)"
             }
           ],
           "correctIndexes": [
@@ -1337,9 +1337,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Gomaa&#39;s SPL modeling, classes are stereotyped as kernel (present in every member) or optional (present in some members) classes.</p></div><div class=\"ml-vi\"><p>Trong mô hình hóa SPL của Gomaa, các lớp được gán stereotype là kernel (có mặt trong mọi thành viên) hoặc optional (có mặt trong một số thành viên).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A product line class carries two kinds of stereotype: a reuse stereotype (kernel, optional, variant) and an application role stereotype (entity, control, boundary). Kernel, optional and variant are all inside the first kind. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Lớp trong dòng sản phẩm mang hai loại stereotype: loại về dùng lại (kernel, optional, variant) và loại về vai trò trong ứng dụng (entity, control, boundary). Kernel, optional, variant đều thuộc loại thứ nhất. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1361,9 +1361,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The kernel system is the minimal SPL member consisting only of the kernel (mandatory) classes common to all members.</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên tối thiểu của SPL, chỉ gồm các lớp kernel (bắt buộc) chung cho mọi thành viên.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest member of a product line: all kernel classes plus any default classes it cannot run without. Optional classes are what other members add on top. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên nhỏ nhất của dòng sản phẩm: mọi lớp kernel cộng những lớp default mà thiếu thì không chạy được. Lớp optional là phần các thành viên khác thêm vào. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

@@ -29,6 +29,7 @@ import { PrismaClient, Prisma } from '@prisma/client';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ghepCau, hoanViCuaSeed, soSanhCau } from './_exam-lich-su.mjs';
+import { diemDat, laFeLuuNhamPe } from './_exam-loai.mjs';
 import { coNguoiDangThi, ghiDoiThuTu, timHoanVi } from './_exam-hoan-vi.mjs';
 
 const prisma = new PrismaClient();
@@ -58,17 +59,27 @@ async function main() {
 
   for (const e of spec.exams) {
     const code = e.code || null;
-    const existing = await prisma.exam.findFirst({ where: { courseId: course.id, kind: e.kind, code } });
+    let existing = await prisma.exam.findFirst({ where: { courseId: course.id, kind: e.kind, code } });
+    // Đề cuối kỳ từng nhập nhầm thành PE viết (EX-01): bản trong CSDL có thể đã được sửa sang FE
+    // (scripts/exam-sua-loai-diem-dat.mjs), hoặc ngược lại tệp đã ghi FE mà CSDL còn PE. Vẫn là MỘT đề: tìm cả hai kiểu và
+    // giữ kiểu đang có, không tạo đề trùng, không lật lại việc đã sửa. Đề mới thì tạo đúng loại ngay.
+    const nham = laFeLuuNhamPe({ kind: 'PE', peType: 'WRITE', code }) && (e.questions ?? []).length > 0 && e.questions.every((q) => q.kind === 'WRITE' && q.imageUrl);
+    if (!existing && nham) {
+      existing = await prisma.exam.findFirst({ where: { courseId: course.id, code, kind: e.kind === 'PE' ? 'FE' : 'PE', questions: { every: { kind: 'WRITE' } } } });
+    }
+    const loai = !nham ? { kind: e.kind, peType: e.peType ?? null }
+      : existing ? { kind: existing.kind, peType: existing.peType } : { kind: 'FE', peType: null };
+    const chuanDat = diemDat(e.totalPoints ?? 10);
     const data = {
       courseId: course.id,
-      kind: e.kind,
-      peType: e.peType ?? null,
+      ...loai,
       title: e.title,
       description: e.description ?? null,
       code,
       durationMinutes: e.durationMinutes ?? 60,
       totalPoints: e.totalPoints ?? 10,
-      passMark: e.passMark ?? 4,
+      // Mức đạt đã sửa theo EX-07 trong CSDL thì giữ; đề mới lấy đúng mức chuẩn.
+      passMark: !existing || Number(existing.passMark) === chuanDat ? chuanDat : (e.passMark ?? chuanDat),
       shuffleQuestions: e.shuffleQuestions ?? false,
       shuffleOptions: e.shuffleOptions ?? false,
       source: e.source ?? 'SAMPLE',

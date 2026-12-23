@@ -400,7 +400,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (user) and the system treated as a black box, yielding an observable result of value; it deliberately does not reference the system&#39;s internal objects, which would violate encapsulation at the requirements stage.</p></div><div class=\"ml-vi\"><p>Use case mô tả một chuỗi tương tác giữa actor (người dùng) và hệ thống được xem như một hộp đen, mang lại kết quả quan sát được có giá trị; nó cố tình không đề cập đến các đối tượng nội bộ của hệ thống, vì làm vậy sẽ vi phạm tính đóng gói ở giai đoạn requirements.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (user) and the system treated as a black box, yielding an observable result of value; it deliberately does not reference the system&#39;s internal objects, which would violate encapsulation at the requirements stage.</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 6) gives &quot;between the user and the objects in the system&quot;, but the chapter itself says &quot;between the actor and the system&quot;. A use case treats the system as a black box, so the marked answer follows the chapter.</p></div><div class=\"ml-vi\"><p>Use case mô tả một chuỗi tương tác giữa actor (người dùng) và hệ thống được xem như một hộp đen, mang lại kết quả quan sát được có giá trị; nó cố tình không đề cập đến các đối tượng nội bộ của hệ thống, vì làm vậy sẽ vi phạm tính đóng gói ở giai đoạn requirements.</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 6) chọn &quot;between the user and the objects in the system&quot;, nhưng nội dung chương lại ghi &quot;giữa actor và hệ thống&quot;. Use case xem hệ thống là hộp đen, nên đáp án chấm theo nội dung chương.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -470,9 +470,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Multiplicity specifies, for each end of an association, how many instances of one class may be linked to how many instances of the class at the other end (e.g. 1, 0..1, *); option D describes only the special one-sided case, not the general definition.</p></div><div class=\"ml-vi\"><p>Multiplicity chỉ định, cho mỗi đầu của một association, có bao nhiêu instance của một lớp có thể liên kết với bao nhiêu instance của lớp ở đầu kia (ví dụ 1, 0..1, *); đáp án D chỉ mô tả trường hợp đặc biệt một phía, không phải định nghĩa tổng quát.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Multiplicity fixes one object on one side and counts how many objects on the other side it can link to. For example, one Bank has many Accounts (1 to 1..*). (Gomaa, Software Modeling and Design, chapter 7 exercises.)</p></div><div class=\"ml-vi\"><p>Multiplicity giữ một đối tượng ở một đầu rồi đếm xem nó nối với bao nhiêu đối tượng ở đầu kia. Ví dụ một Bank có nhiều Account (1 với 1..*). (Bài tập chương 7, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -758,9 +758,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>State-dependent control objects should avoid sending events directly to each other, since that creates tight coupling and hidden dependencies between state machines; instead they communicate indirectly through a shared entity object that both observe/update.</p></div><div class=\"ml-vi\"><p>Các state-dependent control object nên tránh gửi event trực tiếp cho nhau, vì điều đó tạo ra sự kết hợp chặt (tight coupling) và các phụ thuộc ẩn giữa các state machine; thay vào đó chúng giao tiếp gián tiếp thông qua một entity object dùng chung mà cả hai cùng quan sát/cập nhật.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each controller runs its own state machine, so they talk by messages: an action in one state machine sends a message that arrives as an event in the other. (Gomaa, Software Modeling and Design, chapter 11 exercises.)</p></div><div class=\"ml-vi\"><p>Mỗi bộ điều khiển chạy máy trạng thái riêng, nên chúng nói chuyện bằng thông điệp: hành động ở máy này gửi thông điệp, tới máy kia thành một sự kiện. (Bài tập chương 11, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -830,9 +830,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The defining trait of the Call/Return pattern — as opposed to asynchronous/one-way messaging styles — is that it behaves like a traditional procedure call: the calling object blocks and waits for a response from the called object before continuing. Simply invoking an operation (A/B) is common to virtually any style of interaction and does not by itself distinguish Call/Return.</p></div><div class=\"ml-vi\"><p>Đặc trưng định nghĩa của Call/Return pattern — khác với các kiểu giao tiếp bất đồng bộ/một chiều — là nó hoạt động như một lời gọi thủ tục truyền thống: calling object bị chặn (block) và chờ phản hồi từ called object trước khi tiếp tục. Việc chỉ đơn thuần gọi một operation (A/B) là điểm chung của hầu hết mọi kiểu tương tác nên tự nó không phải là đặc trưng phân biệt của Call/Return.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In Call/Return the calling operation in one object invokes an operation (a method) in the called object. Control and the parameters go to the called operation, and control comes back with the result. (Gomaa, Software Modeling and Design, chapter 12 exercises.)</p></div><div class=\"ml-vi\"><p>Trong mẫu Call/Return, phương thức của đối tượng gọi gọi một phương thức của đối tượng được gọi. Quyền điều khiển và tham số chuyển sang đó, xong thì quay về kèm kết quả. (Bài tập chương 12, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -926,9 +926,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A dedicated control subsystem is introduced when there is a need to control/coordinate the execution of other subsystems (e.g. sequencing, starting/stopping them), which is a system-level concern beyond controlling internal objects, I/O devices, or client subsystems alone.</p></div><div class=\"ml-vi\"><p>Một control subsystem chuyên biệt được đưa vào khi cần điều khiển/điều phối việc thực thi của các subsystem khác (ví dụ tuần tự hóa, khởi động/dừng chúng), đây là mối quan tâm ở cấp hệ thống, vượt ra ngoài việc chỉ điều khiển object nội bộ, thiết bị I/O, hay client subsystem.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A control subsystem controls a given part of the system: it receives input and controls the objects inside it, often with a state machine. Directing other subsystems is the job of a coordinator subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Control subsystem điều khiển một phần của hệ thống: nhận dữ liệu vào và điều khiển các đối tượng bên trong nó, thường bằng máy trạng thái. Điều phối các subsystem khác là việc của coordinator subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1046,9 +1046,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The &quot;basic&quot; client/service pattern is the simplest configuration: a single client requests services and a single service fulfills those requests — a one-to-one interaction, which is the foundational pattern from which more elaborate variants (multiple clients, multiple services) are built.</p></div><div class=\"ml-vi\"><p>Client/service pattern &quot;cơ bản&quot; là cấu hình đơn giản nhất: một client duy nhất yêu cầu dịch vụ và một service duy nhất đáp ứng các yêu cầu đó — một tương tác một-một, đây là mẫu nền tảng mà từ đó các biến thể phức tạp hơn (nhiều client, nhiều service) được xây dựng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Single service&quot; counts the services, not the clients: multiple clients request services, and one service fulfills their requests. An example is many ATMs talking to one bank service. (Gomaa, Software Modeling and Design, chapter 15 exercises.)</p></div><div class=\"ml-vi\"><p>Chữ &quot;single service&quot; đếm số dịch vụ, không đếm số client: nhiều client gửi yêu cầu, một dịch vụ đáp ứng. Ví dụ nhiều máy ATM cùng nói chuyện với một dịch vụ ngân hàng. (Bài tập chương 15, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1214,9 +1214,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A connector links the port through which a component provides a service (provided port) to the port through which another component requires that service (required port), matching a producer of an interface to its consumer.</p></div><div class=\"ml-vi\"><p>Connector liên kết port mà qua đó một component cung cấp một dịch vụ (provided port) với port mà qua đó một component khác cần dịch vụ đó (required port), khớp bên cung cấp interface với bên tiêu thụ nó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A connector joins the required port of one component to the provided port of another. The book words it from the side that needs the service. The option with the same two ports in reverse order means nearly the same thing but is not the marked answer. (Gomaa, Software Modeling and Design, chapter 17 exercises.)</p></div><div class=\"ml-vi\"><p>Connector nối cổng required của component này với cổng provided của component kia. Sách nói theo chiều từ bên cần dịch vụ. Phương án có hai cổng đó nhưng đảo thứ tự gần như cùng nghĩa, song không phải đáp án chấm. (Bài tập chương 17, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

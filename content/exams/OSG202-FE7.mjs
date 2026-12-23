@@ -470,9 +470,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Automatic paging (splitting programs into fixed-size pages) was the 1960s virtual-memory solution that replaced the earlier manual overlay technique.</p></div><div class=\"ml-vi\"><p>Phân trang tự động (chia chương trình thành các trang kích thước cố định) là giải pháp bộ nhớ ảo của thập niên 1960, thay thế cho kỹ thuật overlay thủ công trước đó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Overlays came first: in the 1960s the programmer cut the program into pieces called overlays and swapped them by hand. Virtual memory with pages later did this automatically. (Course slides.)</p></div><div class=\"ml-vi\"><p>Overlay có trước: những năm 1960, lập trình viên tự cắt chương trình thành các mảnh gọi là overlay rồi tự nạp ra vào. Bộ nhớ ảo dùng trang ra đời sau, làm việc này tự động. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

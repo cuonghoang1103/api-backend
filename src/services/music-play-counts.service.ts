@@ -96,7 +96,7 @@ class MusicPlayCountsService {
    */
   async listMostPlayed(userId: number, limit = 50): Promise<PlayCountTrackDTO[]> {
     const rows = await prisma.musicPlayCount.findMany({
-      where: { userId },
+      where: { userId, track: { maNguon: null } },
       orderBy: [{ count: 'desc' }, { lastPlayedAt: 'desc' }],
       take: Math.max(1, Math.min(limit, 200)),
       include: {

@@ -19,8 +19,11 @@
  * unchanged, so the rendered math survives. It re-renders (and re-runs KaTeX)
  * only when html/L actually change (e.g. the EN/VI toggle).
  */
+import './exam.css'; // gồm cả luật ẩn thanh web khi đang trong phòng thi (html.phong-thi-kin)
 import { memo, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
+import { canGiuDong, chuanChuDe } from '@/lib/phongThi/chuDe';
+import { tachDoLa } from '@/lib/phongThi/dauDoLa';
 import { toMauTrong } from '@/lib/toMauCode';
 // Static top-level import (not a dynamic import() inside the effect below) —
 // Next's webpack CSS handling only reliably extracts/injects node_modules
@@ -64,8 +67,8 @@ const MATH_RE = /\$|\\\(|\\\[/;
 // so "(iv)"/"(vii)" aren't partial-matched by "(i)"/"(v)".
 const ROMAN_ITEM = /\s*(?:<br\s*\/?>)?\s*\((viii|vii|iii|ii|iv|ix|vi|xi|x|v|i)\)/gi;
 // Math segments must be skipped so "(x)" in $f(x)$ or "(i)" as an imaginary
-// unit is never split (which would inject a <br> INSIDE $…$ and break KaTeX).
-const MATH_SEG = /(\$\$[\s\S]*?\$\$|\$[^$]*?\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g;
+// unit is never split (dấu "$" là tiền đã được tachDoLa bọc trong <span>, không mở công thức) (which would inject a <br> INSIDE $…$ and break KaTeX).
+const MATH_SEG = /(<span>\$<\/span>|\$\$[\s\S]*?\$\$|\$[^$]*?\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g;
 function breakRomanList(html: string): string {
   // split() with a capturing group keeps the math chunks at odd indices; only
   // the even (non-math) text is eligible for reflow.
@@ -80,12 +83,15 @@ function breakRomanList(html: string): string {
   return parts.join('').replace(/^(?:\s*<br\s*\/?>)+/, '');
 }
 
-function ExamRichContent({ html, L, className = '', inline = false }: {
+function ExamRichContent({ html, L, className = '', inline = false, loiGiai = false }: {
   html: string; L: 'en' | 'vi'; className?: string; inline?: boolean;
+  /** Lời giải: đổi thêm thẻ <b>, <code>… bị thoát thành thẻ thật (EX-13). Không dùng cho đề bài: ở đó `<b>` có thể là nội dung hỏi. */
+  loiGiai?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const idBase = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const clean = sanitizeHtml(stripInlineColors(pickLang(html, L)));
+  // Dọn dấu vết công cụ (chuDe.ts) ⇒ lọc XSS ⇒ tách dấu "$" là tiền khỏi công thức. Bộ lọc luôn chạy SAU phần dọn.
+  const clean = tachDoLa(sanitizeHtml(stripInlineColors(chuanChuDe(pickLang(html, L), loiGiai))));
   const content = inline ? clean : breakRomanList(clean);
 
   // ── Math (KaTeX) — trước lần vẽ đầu của trình duyệt, để không nháy `$A\\oplus B$` thô (WEB-49). Thư viện chưa tải
@@ -112,47 +118,33 @@ function ExamRichContent({ html, L, className = '', inline = false }: {
     // Đề thi có bài đọc code; trước đây hiện ra trắng trơn như bài học.
     void toMauTrong(el);
 
-    // ── Diagrams (mermaid) — only when a diagram block exists ──
-    const blocks = Array.from(el.querySelectorAll('pre.mermaid, code.language-mermaid, .language-mermaid'));
-    if (blocks.length) {
-      (async () => {
-        try {
-          const mermaid = (await import('mermaid')).default;
-          mermaid.initialize({
-            startOnLoad: false, theme: 'dark', securityLevel: 'strict',
-            suppressErrorRendering: true, fontFamily: 'ui-sans-serif, system-ui, sans-serif',
-          });
-          let i = 0;
-          for (const b of blocks) {
-            if (cancelled) return;
-            const src = (b.textContent || '').trim();
-            if (!src) continue;
-            const target = (b.closest('pre') as Element) || b;
-            try {
-              const { svg } = await mermaid.render(`exam-mmd-${idBase}-${i++}`, src);
-              if (cancelled) return;
-              const wrap = document.createElement('div');
-              wrap.className = 'exam-mermaid';
-              wrap.innerHTML = svg;
-              target.replaceWith(wrap);
-            } catch {
-              document.getElementById(`dexam-mmd-${idBase}-${i - 1}`)?.remove();
-              const note = document.createElement('div');
-              note.className = 'exam-mermaid-fail';
-              note.textContent = L === 'vi' ? 'Sơ đồ tạm thời không hiển thị được.' : 'Diagram could not be rendered.';
-              target.replaceWith(note);
-            }
-          }
-        } catch { /* mermaid failed to load — leave source text */ }
-      })();
+    // ── Diagrams (mermaid) — chung bộ vẽ với bài học (lib/soDo/soDo.ts): theo sáng/tối, cuộn ngang, xem toàn màn hình ──
+    const go: Array<() => void> = [];
+    const blocks = new Set([...el.querySelectorAll('pre.mermaid, code.language-mermaid, .language-mermaid')].map((b) => b.closest('pre') ?? b));
+    if (blocks.size) {
+      void import('@/lib/soDo/soDo').then(({ chuSoDo, thayBangSoDo }) => {
+        if (cancelled) return;
+        for (const b of blocks) {
+          const src = (b.textContent || '').trim();
+          if (!src) continue;
+          const wrap = document.createElement('div');
+          wrap.className = 'exam-mermaid';
+          go.push(thayBangSoDo(b, wrap, src, { hong: () => {
+            const note = document.createElement('div');
+            note.className = 'exam-mermaid-fail';
+            note.textContent = chuSoDo(b).hong;
+            b.replaceWith(note);
+          } }));
+        }
+      }).catch(() => { /* chưa tải được bộ vẽ: để nguyên chữ nguồn */ });
     }
 
-    return () => { cancelled = true; };
+    return () => { cancelled = true; go.forEach((f) => f()); };
   }, [content, idBase, L]);
 
   const cls = `rich-content max-w-none ${className}`;
   if (inline) {
-    return <span ref={ref as React.RefObject<HTMLSpanElement>} className={cls} data-ml={L} dangerouslySetInnerHTML={{ __html: content }} />;
+    return <span ref={ref as React.RefObject<HTMLSpanElement>} className={cls} style={canGiuDong(content) ? { whiteSpace: 'pre-wrap' } : undefined} data-ml={L} dangerouslySetInnerHTML={{ __html: content }} />;
   }
   return <div ref={ref as React.RefObject<HTMLDivElement>} className={cls} data-ml={L} dangerouslySetInnerHTML={{ __html: content }} />;
 }

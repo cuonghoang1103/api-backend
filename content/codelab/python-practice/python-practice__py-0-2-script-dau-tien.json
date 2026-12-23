@@ -1,0 +1,409 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-0-2-script-dau-tien",
+  "lesson": {
+    "course": "python",
+    "slug": "py-0-2-script-dau-tien"
+  },
+  "exercises": [
+    {
+      "title": "Predict the prompt: names, texts and numbers",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "REPL",
+        "str",
+        "int"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The prompt shows the value of each expression. This is the fastest way to test an idea, so learn to read it.</p>\n<pre><code class=\"language-python\">city = \"HN\"\nkg = 2.5\ntyped = \"7\"</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 6 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dấu nhắc hiện giá trị của từng biểu thức. Đây là cách nhanh nhất để thử một ý, nên hãy học cách đọc nó.</p>\n<pre><code class=\"language-python\">city = \"HN\"\nkg = 2.5\ntyped = \"7\"</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 6 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "What type does the name have? Quotes in the assignment mean text.|||Cái tên đó kiểu gì? Lúc gán có dấu nháy thì là chuỗi.",
+        "The prompt shows texts with quotes and numbers without.|||Dấu nhắc hiện chuỗi có dấu nháy, số thì không."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Predict the prompt: names, texts and numbers\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Predict the prompt: names, texts and numbers: answers\n\n1. city * 2  ->  'HNHN'\n2. typed + typed  ->  '77'\n3. int(typed) + 1  ->  8\n4. typed + 1  ->  TypeError\n5. f\"{city}: {kg} kg\"  ->  'HN: 2.5 kg'\n6. Kg  ->  NameError\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>city * 2</code> → <code>'HNHN'</code>: A text times a number repeats the text.</li><li><code>typed + typed</code> → <code>'77'</code>: <code>typed</code> is a text, so <code>+</code> joins. <code>input()</code> always gives a text.</li><li><code>int(typed) + 1</code> → <code>8</code>: After <code>int()</code> it is a number.</li><li><code>typed + 1</code> → <code>TypeError</code>: Text and number do not mix; JavaScript would say \"71\".</li><li><code>f\"{city}: {kg} kg\"</code> → <code>'HN: 2.5 kg'</code>: An f-string puts the values into the braces.</li><li><code>Kg</code> → <code>NameError</code>: Upper and lower case matter: <code>Kg</code> is another name than <code>kg</code>.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>city * 2</code> → <code>'HNHN'</code>: Chuỗi nhân với số là lặp lại chuỗi.</li><li><code>typed + typed</code> → <code>'77'</code>: <code>typed</code> là chuỗi nên <code>+</code> là nối. <code>input()</code> luôn trả về chuỗi.</li><li><code>int(typed) + 1</code> → <code>8</code>: Qua <code>int()</code> rồi thì là số.</li><li><code>typed + 1</code> → <code>TypeError</code>: Chuỗi và số không trộn được; JavaScript thì ra \"71\".</li><li><code>f\"{city}: {kg} kg\"</code> → <code>'HN: 2.5 kg'</code>: f-string đặt giá trị vào chỗ ngoặc nhọn.</li><li><code>Kg</code> → <code>NameError</code>: Phân biệt hoa thường: <code>Kg</code> là tên khác với <code>kg</code>.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">city = \"HN\"\nkg = 2.5\ntyped = \"7\"</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "city * 2"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "typed + typed"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "int(typed) + 1"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "typed + 1"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "f\"{city}: {kg} kg\""
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "Kg"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "'HNHN'",
+                "\"HNHN\""
+              ],
+              "d2.r": [
+                "'77'",
+                "\"77\""
+              ],
+              "d3.r": [
+                "8"
+              ],
+              "d4.r": [
+                "TypeError"
+              ],
+              "d5.r": [
+                "'HN: 2.5 kg'",
+                "\"HN: 2.5 kg\""
+              ],
+              "d6.r": [
+                "NameError"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>city * 2</code> → <code>'HNHN'</code>: A text times a number repeats the text.</li><li><code>typed + typed</code> → <code>'77'</code>: <code>typed</code> is a text, so <code>+</code> joins. <code>input()</code> always gives a text.</li><li><code>int(typed) + 1</code> → <code>8</code>: After <code>int()</code> it is a number.</li><li><code>typed + 1</code> → <code>TypeError</code>: Text and number do not mix; JavaScript would say \"71\".</li><li><code>f\"{city}: {kg} kg\"</code> → <code>'HN: 2.5 kg'</code>: An f-string puts the values into the braces.</li><li><code>Kg</code> → <code>NameError</code>: Upper and lower case matter: <code>Kg</code> is another name than <code>kg</code>.</li></ol><p><i>VI</i></p><ol><li><code>city * 2</code> → <code>'HNHN'</code>: Chuỗi nhân với số là lặp lại chuỗi.</li><li><code>typed + typed</code> → <code>'77'</code>: <code>typed</code> là chuỗi nên <code>+</code> là nối. <code>input()</code> luôn trả về chuỗi.</li><li><code>int(typed) + 1</code> → <code>8</code>: Qua <code>int()</code> rồi thì là số.</li><li><code>typed + 1</code> → <code>TypeError</code>: Chuỗi và số không trộn được; JavaScript thì ra \"71\".</li><li><code>f\"{city}: {kg} kg\"</code> → <code>'HN: 2.5 kg'</code>: f-string đặt giá trị vào chỗ ngoặc nhọn.</li><li><code>Kg</code> → <code>NameError</code>: Phân biệt hoa thường: <code>Kg</code> là tên khác với <code>kg</code>.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Forgetting the quotes around a text in the answer.|||Quên dấu nháy quanh chuỗi trong câu trả lời."
+        },
+        {
+          "loi": "Expecting that Python converts <code>\"7\"</code> into a number by itself.|||Tưởng Python tự đổi <code>\"7\"</code> thành số."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Delivery label: read two lines, print one",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "input",
+        "float",
+        "f-string"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The driver types the name of the customer, then the weight. The printer needs one line.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Read the name with the first <code>input()</code>, the weight in kg with the second. The weight may contain a point, such as <code>2.5</code>.</li>\n  <li>Print <code>LAN | 2.5 kg | fee 25,000</code>: the name in capital letters without spaces at the ends, the weight with one decimal, the fee with commas.</li>\n  <li>Fee: 15,000 plus 4,000 per kg, rounded to a whole number (<code>:,.0f</code> does it while printing).</li>\n  <li>Write no text into <code>input()</code>, otherwise it appears in the output.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tài xế gõ tên khách, rồi gõ cân nặng. Máy in cần đúng một dòng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Đọc tên bằng <code>input()</code> thứ nhất, cân nặng (kg) bằng cái thứ hai. Cân nặng có thể có dấu chấm, như <code>2.5</code>.</li>\n  <li>In <code>LAN | 2.5 kg | fee 25,000</code>: tên viết hoa, bỏ dấu cách ở hai đầu, cân nặng một chữ số thập phân, phí có dấu phẩy.</li>\n  <li>Phí: 15.000 cộng 4.000 mỗi kg, làm tròn thành số nguyên (<code>:,.0f</code> làm luôn việc đó khi in).</li>\n  <li>Đừng viết chữ nhắc trong <code>input()</code>, vì nó sẽ lẫn vào output.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Lan\n2.5\n",
+          "output": "LAN | 2.5 kg | fee 25,000"
+        },
+        {
+          "input": "Minh\n10\n",
+          "output": "MINH | 10.0 kg | fee 55,000"
+        }
+      ],
+      "hintsJson": [
+        "Three steps: read, calculate, print. <code>float(input())</code> does two things in one line.|||Ba bước: đọc, tính, in. <code>float(input())</code> làm hai việc trong một dòng.",
+        "Inside an f-string <code>:.1f</code> gives one decimal, <code>:,</code> the commas.|||Trong f-string, <code>:.1f</code> cho một chữ số thập phân, <code>:,</code> cho dấu phẩy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "name = input()\nweight = input()\nprint(name, weight)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "name = input().strip().upper()\n# input() gives text; float() turns \"2.5\" into a number\nweight = float(input())\nfee = 15_000 + weight * 4_000\nprint(f\"{name} | {weight:.1f} kg | fee {fee:,.0f}\")\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>input()</code> always returns text, so the weight has to be converted before you calculate. The formatting happens only in the last line; until then the values stay numbers.</p>",
+      "solutionExplanationHtmlVi": "<p><code>input()</code> luôn trả về chuỗi, nên phải đổi cân nặng thành số trước khi tính. Việc định dạng chỉ nằm ở dòng cuối; trước đó giá trị vẫn là số.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "A normal parcel",
+              "vi": "Gói hàng bình thường"
+            },
+            "nhap": "Lan\n2.5\n",
+            "mongDoi": "LAN | 2.5 kg | fee 25,000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "A whole number of kg",
+              "vi": "Số kg là số nguyên"
+            },
+            "nhap": "Minh\n10\n",
+            "mongDoi": "MINH | 10.0 kg | fee 55,000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "Spaces at the ends, Vietnamese letters",
+              "vi": "Có dấu cách ở hai đầu, chữ có dấu"
+            },
+            "nhap": "  lê thị hoa  \n0.8\n",
+            "an": true,
+            "mongDoi": "LÊ THỊ HOA | 0.8 kg | fee 18,200"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "A fee that must be rounded",
+              "vi": "Phí phải làm tròn"
+            },
+            "nhap": "An\n1.33333\n",
+            "an": true,
+            "mongDoi": "AN | 1.3 kg | fee 20,333"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using <code>int()</code> for the weight: <code>int(\"2.5\")</code> is a ValueError.|||Dùng <code>int()</code> cho cân nặng: <code>int(\"2.5\")</code> báo ValueError."
+        },
+        {
+          "loi": "Printing 25000.0 because the format is missing.|||In ra 25000.0 vì quên định dạng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "No questions, please: read the command line",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "sys.argv",
+        "sys.exit",
+        "exit code"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The label program shall run at night without anybody sitting there. Give it the values on the command line, and let it complain in a way that other programs understand.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>python3 main.py Lan 3 45000</code> prints <code>Lan: 3 x 45,000 = 135,000</code>.</li>\n  <li>With more or fewer than three values the program writes <code>usage: python3 main.py NAME ITEMS PRICE</code> to standard error, prints nothing else and ends with exit code 1.</li>\n  <li>A name with spaces arrives as one value when it stands in quotes.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chương trình in nhãn phải chạy ban đêm, không có ai ngồi đó. Hãy đưa giá trị ngay trên dòng lệnh, và khi có chuyện thì báo theo cách chương trình khác hiểu được.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>python3 main.py Lan 3 45000</code> in <code>Lan: 3 x 45,000 = 135,000</code>.</li>\n  <li>Thừa hoặc thiếu so với ba giá trị thì chương trình ghi <code>usage: python3 main.py NAME ITEMS PRICE</code> ra đầu ra lỗi, không in gì khác và kết thúc với mã thoát 1.</li>\n  <li>Tên có dấu cách, khi đặt trong dấu nháy, vẫn tới nơi như một giá trị.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "python3 main.py Lan 3 45000",
+          "output": "Lan: 3 x 45,000 = 135,000"
+        },
+        {
+          "input": "python3 main.py Lan 3",
+          "output": ""
+        },
+        {
+          "input": "python3 main.py Chị Hoa 1 1250000",
+          "output": "Chị Hoa: 1 x 1,250,000 = 1,250,000"
+        }
+      ],
+      "hintsJson": [
+        "Click Run first: the starter shows what <code>sys.argv</code> contains.|||Bấm Chạy trước đã: mã khởi đầu cho thấy <code>sys.argv</code> chứa gì.",
+        "<code>sys.exit(\"text\")</code> writes to standard error and sets exit code 1.|||<code>sys.exit(\"chuỗi\")</code> ghi ra đầu ra lỗi và đặt mã thoát 1."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sys\n\nprint(sys.argv)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sys\n\nif len(sys.argv) != 4:                 # position 0 is the script itself\n    sys.exit(\"usage: python3 main.py NAME ITEMS PRICE\")\nname = sys.argv[1]\nitems = int(sys.argv[2])               # the command line delivers text only\nprice = int(sys.argv[3])\nprint(f\"{name}: {items} x {price:,} = {items * price:,}\")\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two outputs, two readers: standard output is for the result, standard error for people who search for the problem. The exit code is for programs.</p>",
+      "solutionExplanationHtmlVi": "<p>Hai đầu ra cho hai người đọc: đầu ra chuẩn dành cho kết quả, đầu ra lỗi dành cho người đi tìm nguyên nhân. Còn mã thoát là dành cho chương trình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "Three values",
+              "vi": "Ba giá trị"
+            },
+            "doiSo": [
+              "Lan",
+              "3",
+              "45000"
+            ],
+            "mongDoi": "Lan: 3 x 45,000 = 135,000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "One value is missing",
+              "vi": "Thiếu một giá trị"
+            },
+            "doiSo": [
+              "Lan",
+              "3"
+            ],
+            "maThoat": 1,
+            "loiChua": "^usage: python3 main.py NAME ITEMS PRICE",
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "A name with a space",
+              "vi": "Tên có dấu cách"
+            },
+            "doiSo": [
+              "Chị Hoa",
+              "1",
+              "1250000"
+            ],
+            "mongDoi": "Chị Hoa: 1 x 1,250,000 = 1,250,000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "One value too many",
+              "vi": "Thừa một giá trị"
+            },
+            "doiSo": [
+              "An",
+              "1",
+              "2",
+              "3"
+            ],
+            "maThoat": 1,
+            "loiChua": "usage",
+            "an": true,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "Zero items is allowed",
+              "vi": "Số món bằng 0 vẫn được"
+            },
+            "doiSo": [
+              "An",
+              "0",
+              "5000"
+            ],
+            "maThoat": 0,
+            "an": true,
+            "mongDoi": "An: 0 x 5,000 = 0"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing with 3: <code>sys.argv</code> also holds the name of the script, so the right number is 4.|||So với 3: <code>sys.argv</code> còn chứa cả tên script nên con số đúng là 4."
+        },
+        {
+          "loi": "Using <code>print</code> for the usage line: then the exit code is 0 and the scheduler believes that all went well.|||Dùng <code>print</code> cho dòng cách dùng: khi đó mã thoát là 0 và bộ lập lịch tưởng mọi thứ ổn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

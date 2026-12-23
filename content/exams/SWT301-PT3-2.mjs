@@ -712,7 +712,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Ambiguous item: none is a textbook analytical (risk/requirements-based) example. Option B is clearly reactive (exploratory). Option A (automated regression to verify existing functionality) is the intended answer key choice, treated as analysis of existing functionality&#39;s stability; low confidence.</p></div><div class=\"ml-vi\"><p>Câu mơ hồ: không có phương án nào là ví dụ analytical (dựa trên rủi ro/yêu cầu) theo sách giáo khoa. Phương án B rõ ràng là phản ứng (exploratory). Phương án A (hồi quy tự động để xác minh chức năng hiện có) là lựa chọn theo đáp án dự kiến, được xem như phân tích tính ổn định của chức năng hiện có; độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Ambiguous item: none is a textbook analytical (risk/requirements-based) example. Option B is clearly reactive (exploratory). Option A (automated regression to verify existing functionality) is the intended answer key choice, treated as analysis of existing functionality&#39;s stability; low confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu mơ hồ: không có phương án nào là ví dụ analytical (dựa trên rủi ro/yêu cầu) theo sách giáo khoa. Phương án B rõ ràng là phản ứng (exploratory). Phương án A (hồi quy tự động để xác minh chức năng hiện có) là lựa chọn theo đáp án dự kiến, được xem như phân tích tính ổn định của chức năng hiện có; độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

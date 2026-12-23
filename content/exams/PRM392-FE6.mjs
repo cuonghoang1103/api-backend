@@ -187,7 +187,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Android docs warn against showing dialogs, relying on toasts, or registering other receivers inside onReceive(); starting other components (activities/services/further broadcasts) is the standard supported action.</p></div><div class=\"ml-vi\"><p>Tài liệu Android khuyến cáo không nên hiển thị dialog, dùng toast, hay đăng ký receiver khác trong onReceive(); khởi động thành phần khác (activity/service/broadcast khác) mới là hành động được hỗ trợ chuẩn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Android docs warn against showing dialogs, relying on toasts, or registering other receivers inside onReceive(); starting other components (activities/services/further broadcasts) is the standard supported action.</p><p><strong>Note:</strong> Papers mark this question differently. The Android documentation says you cannot launch a popup dialog in <code>onReceive()</code>, so &quot;All of the others&quot; does not match the documentation. Starting another component is fine, and so is showing a toast.</p></div><div class=\"ml-vi\"><p>Tài liệu Android khuyến cáo không nên hiển thị dialog, dùng toast, hay đăng ký receiver khác trong onReceive(); khởi động thành phần khác (activity/service/broadcast khác) mới là hành động được hỗ trợ chuẩn.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Tài liệu Android ghi không thể mở hộp thoại trong <code>onReceive()</code>, nên &quot;All of the others&quot; không khớp tài liệu. Khởi động thành phần khác thì được, hiện toast cũng được.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -212,7 +212,7 @@ export default {
             1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>IntentService is the base class for a Service that handles asynchronous requests (expressed as Intents) on demand, processing them one at a time on a worker thread.</p></div><div class=\"ml-vi\"><p>IntentService là lớp cơ sở cho Service xử lý các yêu cầu bất đồng bộ (biểu diễn dưới dạng Intent) theo nhu cầu, xử lý lần lượt từng yêu cầu trên một worker thread.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>IntentService is the base class for a Service that handles asynchronous requests (expressed as Intents) on demand, processing them one at a time on a worker thread.</p><p><strong>Note:</strong> Papers mark this question differently. The Android documentation says IntentService handles asynchronous requests, expressed as Intents, on demand. Some papers therefore count both &quot;handles asynchronous requests&quot; and &quot;expresses requests as intents&quot;.</p></div><div class=\"ml-vi\"><p>IntentService là lớp cơ sở cho Service xử lý các yêu cầu bất đồng bộ (biểu diễn dưới dạng Intent) theo nhu cầu, xử lý lần lượt từng yêu cầu trên một worker thread.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Tài liệu Android ghi IntentService xử lý yêu cầu bất đồng bộ, được biểu diễn bằng Intent, theo nhu cầu. Vì vậy có đề tính cả hai ý &quot;xử lý yêu cầu bất đồng bộ&quot; và &quot;biểu diễn yêu cầu bằng intent&quot;.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1019,7 +1019,7 @@ export default {
             0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Retrofit you can hard-code a fixed query in the @GET path itself, or add a method parameter annotated @Query(&quot;key&quot;) for a dynamic query value; there is no Query class or addQuery() builder method.</p></div><div class=\"ml-vi\"><p>Trong Retrofit bạn có thể viết cứng query cố định ngay trong đường dẫn @GET, hoặc thêm tham số hàm gắn @Query(&quot;key&quot;) cho giá trị query động; không có lớp Query hay phương thức addQuery() trong builder.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In Retrofit you can hard-code a fixed query in the @GET path itself, or add a method parameter annotated @Query(&quot;key&quot;) for a dynamic query value; there is no Query class or addQuery() builder method.</p><p><strong>Note:</strong> Papers mark this question differently. Retrofit accepts both ways: a parameter with <code>@Query</code>, or a fixed query written in the URL of <code>@GET</code>. When only one answer is allowed, choose <code>@Query</code>.</p></div><div class=\"ml-vi\"><p>Trong Retrofit bạn có thể viết cứng query cố định ngay trong đường dẫn @GET, hoặc thêm tham số hàm gắn @Query(&quot;key&quot;) cho giá trị query động; không có lớp Query hay phương thức addQuery() trong builder.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Retrofit nhận cả hai cách: tham số có <code>@Query</code>, hoặc ghi query cố định ngay trong URL của <code>@GET</code>. Khi chỉ được chọn một, hãy chọn <code>@Query</code>.</p></div>"
         },
         {
           "kind": "MCQ",

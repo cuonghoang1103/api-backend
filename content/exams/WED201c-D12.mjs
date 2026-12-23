@@ -529,7 +529,7 @@ export default {
               "text": "Person[1].firstName=&quot;My&quot;|||Person[1].firstName=&quot;My&quot;"
             },
             {
-              "text": "none of the others|||none of the others"
+              "text": "none of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [

@@ -166,7 +166,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer. &#39;Mobile, Cloud, Engagement&#39; is the most commonly cited triad of forces accelerating IoT adoption in the literature. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu. &#39;Mobile, Cloud, Engagement&#39; là bộ ba lực lượng thường được nhắc đến nhất trong tài liệu về thúc đẩy IoT. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer. &#39;Mobile, Cloud, Engagement&#39; is the most commonly cited triad of forces accelerating IoT adoption in the literature.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>&#39;Mobile, Cloud, Engagement&#39; là bộ ba lực lượng thường được nhắc đến nhất trong tài liệu về thúc đẩy IoT.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -658,7 +658,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer. Same recurring ambiguous question as IOT102-FE24 q22; &#39;Role of green IoT system&#39; chosen as the most distinct named future-application concept among the options. Needs review.</p></div><div class=\"ml-vi\"><p>Không có đáp án đánh dấu trong ảnh nguồn để đối chiếu. Câu hỏi lặp lại từ IOT102-FE24 q22; chọn &#39;Vai trò của hệ thống IoT xanh&#39; vì là khái niệm ứng dụng tương lai riêng biệt nhất trong các lựa chọn. Cần xem lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Not verified against a marked source answer. Same recurring ambiguous question as IOT102-FE24 q22; &#39;Role of green IoT system&#39; chosen as the most distinct named future-application concept among the options.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu hỏi lặp lại từ IOT102-FE24 q22; chọn &#39;Vai trò của hệ thống IoT xanh&#39; vì là khái niệm ứng dụng tương lai riêng biệt nhất trong các lựa chọn.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

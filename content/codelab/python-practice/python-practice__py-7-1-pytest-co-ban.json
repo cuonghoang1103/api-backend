@@ -1,0 +1,191 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-7-1-pytest-co-ban",
+  "lesson": {
+    "course": "python",
+    "slug": "py-7-1-pytest-co-ban"
+  },
+  "exercises": [
+    {
+      "title": "Write the tests that catch the thief",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "pytest",
+        "boundary",
+        "mutation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p><code>fees.py</code> is finished and correct; read its description. Your work is <code>test_fees.py</code>. The machine runs your tests against the correct version, which must be green, and against six versions in each of which one thing has been broken on purpose. At least one of your tests must turn red each time. At the end comes a version that is right but written differently: it must be green.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Functions with names beginning with <code>test_</code>, plain <code>assert</code>.</li>\n  <li>Green with the correct <code>fees.py</code>.</li>\n  <li>Red for: a wrong price outside the city, a surcharge too early or cut off to whole kilograms, a discount for light parcels, 0 kg accepted, an error text without the weight.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>fees.py</code> đã xong và đúng; hãy đọc phần mô tả của nó. Việc của bạn là <code>test_fees.py</code>. Máy chạy test của bạn với bản đúng, phải xanh, rồi với sáu bản mà mỗi bản có đúng một chỗ bị cố ý làm hỏng. Lần nào cũng phải có ít nhất một test của bạn chuyển đỏ. Cuối cùng là một bản đúng nhưng viết kiểu khác: phải xanh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Các hàm tên bắt đầu bằng <code>test_</code>, dùng <code>assert</code> trần.</li>\n  <li>Xanh với <code>fees.py</code> đúng.</li>\n  <li>Đỏ khi: giá ngoài thành phố sai, tính phụ phí quá sớm hoặc cắt mất phần lẻ của kg, kiện nhẹ được giảm giá, chấp nhận 0 kg, lời báo lỗi không nêu cân nặng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+          "output": "0"
+        },
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+          "output": "1"
+        },
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+          "output": "1"
+        }
+      ],
+      "hintsJson": [
+        "Go through the description sentence by sentence and ask: which test would notice if this were wrong?|||Đọc phần mô tả từng câu và hỏi: nếu câu này sai thì test nào phát hiện?",
+        "Borders: just below, exactly at, just above 2 kg.|||Ranh giới: ngay dưới, đúng bằng, ngay trên 2 kg.",
+        "<code>pytest.raises(ValueError, match=\"-1\")</code> also checks the text of the error.|||<code>pytest.raises(ValueError, match=\"-1\")</code> kiểm cả lời báo lỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "test_fees.py",
+          "language": "python",
+          "code": "from fees import fee\n\n\ndef test_fee():\n    assert fee(4) > 0\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "test_fees.py",
+          "language": "python",
+          "code": "import pytest\nfrom fees import fee\n\n\ndef test_light_parcel_costs_the_base():\n    assert fee(1) == 15_000\n\n\ndef test_exactly_two_kg_is_still_light():\n    assert fee(2) == 15_000\n\n\ndef test_parts_of_a_kg_are_charged():\n    assert fee(3.5) == 22_500\n\n\ndef test_outer_zone():\n    assert fee(4, \"outer\") == 35_000\n\n\ndef test_zero_and_less_are_refused():\n    with pytest.raises(ValueError, match=\"-1\"):\n        fee(-1)\n    with pytest.raises(ValueError):\n        fee(0)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is mutation testing by hand: break the code, look whether somebody cries out. A test suite is as good as the mistakes it notices, not as good as the number of its lines.</p>",
+      "solutionExplanationHtmlVi": "<p>Đây là kiểm thử đột biến làm bằng tay: làm hỏng mã, xem có ai kêu không. Bộ test tốt bằng số lỗi nó phát hiện được, không phải bằng số dòng của nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "test_fees.py",
+        "goi": [
+          "pytest"
+        ],
+        "tepDe": {
+          "fees.py": "def fee(weight, zone=\"inner\"):\n    \"\"\"15,000 inside, 25,000 outside the city, 5,000 for each kg above 2.\n    A weight of 0 or less is a ValueError that names the weight.\"\"\"\n    if weight <= 0:\n        raise ValueError(f\"weight must be above 0, got {weight}\")\n    base = {\"inner\": 15_000, \"outer\": 25_000}[zone]\n    return base + round(max(0, weight - 2) * 5_000)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the correct version is green",
+              "vi": "bản đúng thì xanh"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: wrong price outside the city",
+              "vi": "bắt được: giá ngoài thành phố sai"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+            "tepThem": {
+              "fees.py": "def fee(weight, zone=\"inner\"):\n    \"\"\"15,000 inside, 25,000 outside the city, 5,000 for each kg above 2.\n    A weight of 0 or less is a ValueError that names the weight.\"\"\"\n    if weight <= 0:\n        raise ValueError(f\"weight must be above 0, got {weight}\")\n    base = {\"inner\": 15_000, \"outer\": 20_000}[zone]\n    return base + round(max(0, weight - 2) * 5_000)\n"
+            },
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: light parcels get a discount",
+              "vi": "bắt được: kiện nhẹ được giảm giá"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+            "tepThem": {
+              "fees.py": "def fee(weight, zone=\"inner\"):\n    \"\"\"15,000 inside, 25,000 outside the city, 5,000 for each kg above 2.\n    A weight of 0 or less is a ValueError that names the weight.\"\"\"\n    if weight <= 0:\n        raise ValueError(f\"weight must be above 0, got {weight}\")\n    base = {\"inner\": 15_000, \"outer\": 25_000}[zone]\n    return base + round((weight - 2) * 5_000)\n"
+            },
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: parts of a kg are cut off",
+              "vi": "bắt được: cắt mất phần lẻ của kg"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+            "tepThem": {
+              "fees.py": "def fee(weight, zone=\"inner\"):\n    \"\"\"15,000 inside, 25,000 outside the city, 5,000 for each kg above 2.\n    A weight of 0 or less is a ValueError that names the weight.\"\"\"\n    if weight <= 0:\n        raise ValueError(f\"weight must be above 0, got {weight}\")\n    base = {\"inner\": 15_000, \"outer\": 25_000}[zone]\n    return base + int(max(0, weight - 2)) * 5_000\n"
+            },
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: 0 kg is accepted",
+              "vi": "bắt được: chấp nhận 0 kg"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+            "tepThem": {
+              "fees.py": "def fee(weight, zone=\"inner\"):\n    \"\"\"15,000 inside, 25,000 outside the city, 5,000 for each kg above 2.\n    A weight of 0 or less is a ValueError that names the weight.\"\"\"\n    if weight < 0:\n        raise ValueError(f\"weight must be above 0, got {weight}\")\n    base = {\"inner\": 15_000, \"outer\": 25_000}[zone]\n    return base + round(max(0, weight - 2) * 5_000)\n"
+            },
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: the surcharge begins at exactly 2 kg",
+              "vi": "bắt được: phụ phí tính ngay từ đúng 2 kg"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+            "tepThem": {
+              "fees.py": "def fee(weight, zone=\"inner\"):\n    \"\"\"15,000 inside, 25,000 outside the city, 5,000 for each kg above 2.\n    A weight of 0 or less is a ValueError that names the weight.\"\"\"\n    if weight <= 0:\n        raise ValueError(f\"weight must be above 0, got {weight}\")\n    base = {\"inner\": 15_000, \"outer\": 25_000}[zone]\n    if weight == 2:\n        base += 5_000\n    return base + round(max(0, weight - 2) * 5_000)\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: the error does not name the weight",
+              "vi": "bắt được: lỗi không nêu cân nặng"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+            "tepThem": {
+              "fees.py": "def fee(weight, zone=\"inner\"):\n    \"\"\"15,000 inside, 25,000 outside the city, 5,000 for each kg above 2.\n    A weight of 0 or less is a ValueError that names the weight.\"\"\"\n    if weight <= 0:\n        raise ValueError(f\"weight must be above 0\")\n    base = {\"inner\": 15_000, \"outer\": 25_000}[zone]\n    return base + round(max(0, weight - 2) * 5_000)\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another correct version, written differently: green",
+              "vi": "một bản đúng khác, viết kiểu khác: xanh"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_fees.py\"]))",
+            "tepThem": {
+              "fees.py": "BASE = {\"inner\": 15_000, \"outer\": 25_000}\n\n\ndef fee(weight, zone=\"inner\"):\n    if not weight > 0:\n        raise ValueError(f\"{weight} is not a weight above 0\")\n    extra = weight - 2 if weight > 2 else 0\n    return BASE[zone] + round(extra * 5_000)\n"
+            },
+            "mongDoi": "0",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking how the code is written instead of what it does: a colleague tidies up <code>fees.py</code>, and your tests are red although all prices are right.|||Kiểm cách viết thay vì kiểm hành vi: đồng nghiệp dọn lại <code>fees.py</code>, giá vẫn đúng hết mà test của bạn đỏ."
+        },
+        {
+          "loi": "<code>assert fee(4) &gt; 0</code>: true for nearly every wrong price as well.|||<code>assert fee(4) &gt; 0</code>: giá sai thì hầu như cũng đúng."
+        },
+        {
+          "loi": "Only round numbers: cutting off is not noticed with 4 kg, but with 3.5.|||Chỉ dùng số tròn: 4 kg thì không lộ chuyện cắt phần lẻ, 3,5 kg mới lộ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import multer from 'multer';
 import type { Prisma } from '@prisma/client';
 import path from 'path';
 import { moTaBaiEn, themMoTaEn } from '../services/course/moTaEn.js';
+import { layMuc, type HienMuc } from '../services/nguoiDung/mucHoSo.js';
 import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -1687,7 +1688,7 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
       data: {
         ...lesson,
         section: undefined, // chỉ lấy để tra bản EN
-        ...moTaBaiEn(lesson.section.course.slug, lesson.description),
+        ...moTaBaiEn(lesson.section.course.slug, lesson.description, lesson.title),
         isFreePreview: quyen.laHocThu,
         videoPlatform: lesson.details?.videoPlatform ?? 'EMBED',
         sourceCodeUrl: lesson.details?.sourceCodeUrl,
@@ -1854,7 +1855,8 @@ router.get('/:id/reviews', optionalAuth, async (req, res: Response<ApiResponse>,
       orderBy: { createdAt: 'desc' },
       take: 100,
     });
-    res.json({ success: true, data: reviews.map(serializeReview) });
+    const muc = await layMuc(reviews.map((r) => r.userId)).catch(() => new Map<number, HienMuc>());
+    res.json({ success: true, data: reviews.map((r) => ({ ...serializeReview(r), ...muc.get(r.userId) })) });
   } catch (error) { next(error); }
 });
 

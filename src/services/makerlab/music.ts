@@ -214,13 +214,13 @@ async function khoDay(): Promise<Array<BaiTrongKho & { quyen: DongQuyen }>> {
   if (_kho && _kho.den > Date.now()) return _kho.ds;
   const rows = await prisma.musicTrack.findMany({
     where: { active: true, OR: [{ audioUrl: { not: null } }, { localPath: { not: null } }] },
-    select: { ...CHON_QUYEN, title: true, artist: true, durationSeconds: true, category: true, language: true },
+    select: { ...CHON_QUYEN, title: true, artist: true, durationSeconds: true, category: true, language: true, maNguon: true },
   });
   const ds: Array<BaiTrongKho & { quyen: DongQuyen }> = [];
   for (const r of rows) {
     const n = nguonPhat(r);
     const url = n?.loai === 'r2' ? `kho:${n.khoa}` : n?.loai === 'youtube' ? n.url : n?.loai === 'ngoai' ? `ngoai:${n.url}` : n ? absolute(n.duong) : null;
-    if (url) ds.push({ id: r.id, title: r.title, artist: r.artist, url, durationSeconds: r.durationSeconds, category: r.category, language: r.language, quyen: r });
+    if (url) ds.push({ id: r.id, title: r.title, artist: r.artist, url, durationSeconds: r.durationSeconds, category: r.maNguon && r.category === 'NORMAL' ? 'KHONG_GIAN' : r.category, language: r.language, quyen: r });
   }
   _kho = { den: Date.now() + 5 * 60_000, ds };
   return ds;

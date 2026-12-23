@@ -46,6 +46,7 @@ import { categoryLabel, categoryAccent } from '@/lib/botRegistry';
 import { formatRelative } from '@/lib/formatDate';
 import { toast } from 'sonner';
 import ProAvatarRing, { ProTag } from '@/components/common/ProAvatarRing';
+import { TenNguoiDung, docMuc, type CoMuc } from '@/components/nguoi-dung';
 import ThanhHanhDongFB from '@/components/social/ThanhHanhDongFB';
 import LuoiAnhFB from '@/components/social/LuoiAnhFB';
 import { NhungFacebook, NhungYouTube, timLinkFacebook, timLinkYouTube } from '@/components/social/NhungNgoai';
@@ -3324,10 +3325,7 @@ function CommentItem({
     : `https://api.dicebear.com/7.x/avataaars/svg?seed=${commentUsername}`;
   const display = commentUser.displayName || commentUser.fullName || commentUser.username || 'Người dùng';
   const { L } = useFeedL();
-  // Cờ Pro do backend tính (isPro && chưa hết hạn) — xem `tacGiaCongKhai`
-  // trong social.service.ts. Ở đây KHÔNG tự suy ra từ ngày hết hạn: client
-  // và máy chủ lệch giờ thì huy hiệu sẽ nhấp nháy sai quanh lúc hết hạn.
-  const commentPro = Boolean((commentUser as { isPro?: boolean }).isPro);
+  // Mức (`muc`, hoặc `isPro` ở backend cũ) do máy chủ tính sẵn — xem `docMuc`.
 
   // Reply input state. We track per-comment whether the input
   // is open, what the user has typed, and whether the
@@ -3424,7 +3422,7 @@ function CommentItem({
       data-comment-id={comment.id}
       className="flex gap-2.5 group"
     >
-      <ProAvatarRing isPro={commentPro} size="sm">
+      <ProAvatarRing nguoi={commentUser as CoMuc}>
         <TheHoSo userId={commentUserId} chamDeMo>
         <Link
           href={commentUserId === (useAuthStore.getState().user as any)?.id ? '/profile' : `/profile/${commentUserId ?? ''}`}
@@ -3445,10 +3443,10 @@ function CommentItem({
               href={commentUserId === (useAuthStore.getState().user as any)?.id ? '/profile' : `/profile/${commentUserId ?? ''}`}
               className="text-xs font-semibold text-text-primary hover:underline"
             >
-              {display}
+              <TenNguoiDung ten={display} muc={docMuc(commentUser as CoMuc)} tinh={(commentUser as CoMuc).tinh} huyHieu="khong" />
             </Link>
             </TheHoSo>
-            <ProTag isPro={commentPro} />
+            <ProTag nguoi={commentUser as CoMuc} />
           </span>
           {comment.content ? (
             <p className="mt-0.5 text-sm break-words" style={{ color: 'var(--text-primary)' }}>

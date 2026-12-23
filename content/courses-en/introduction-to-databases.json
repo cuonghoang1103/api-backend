@@ -1,0 +1,19 @@
+{
+"0bad43452f5852de": "Prerequisite: none. You need to install Microsoft SQL Server + SQL Server Management Studio (SSMS). No prior programming is required, but logical thinking will help.",
+"1b17d141e6f97c2e": "SELECT/WHERE/ORDER BY, multi-table JOINs, GROUP BY and aggregate functions, and subqueries.",
+"228b09da23f2a405": "Conceptual design: entities, attributes, relationships, cardinality, and converting an ER model into tables.",
+"6374b6105c8f282e": "Preparing for the 5 labs, the 85-minute practical exam and the multiple-choice exam: strategies, SQL templates, and a question bank.",
+"64d92d92740ba156": "Read this first: what the course is, the passing requirements, the learning outcomes (CLOs), and installing SQL Server.",
+"6e8e061b3e2158fa": "Database and DBMS concepts; the relational model and relational algebra; ER design and converting it to a relational schema; functional dependencies and normalization (1NF/2NF/3NF/BCNF); SQL DDL (CREATE/ALTER, keys, constraints); SQL queries (SELECT/JOIN/GROUP BY/subquery); PL/SQL (Views, Cursors, Stored Procedures, Functions, Triggers); indexes and query optimization; and transactions (ACID).",
+"78d5278cacb9e79f": "An added video section, kept apart from the FE section: each real PE paper (10 SQL questions, 85 minutes) is one long video that works through all 10 questions, run for real on SQL Server with the paper's DBscript.sql. Each lesson has an Exam Room link and a per-question table of contents by chapter.",
+"976a444d581d3edc": "An ADDED section beyond the school's syllabus (marked ⭐, custom-built slides): history and ecosystem, DBMS internals, indexes, transactions and concurrency, advanced SQL, real-world database design, security and operations, interviews, all run for real on SQL Server and PostgreSQL.",
+"9ea8402ac3ad6df4": "Why use a database instead of files, and what a database management system (DBMS) does.",
+"ac57769c71dba044": "How indexes make queries fast, what they cost, and ACID transactions.",
+"bc579aef3999bc55": "A foundation course on databases: the concept of a database management system (DBMS), the relational model and relational algebra, the entity-relationship (ER) model, design theory and normalization (functional dependencies, normal forms 1NF to BCNF), the SQL language (DDL + DML), PL/SQL programming (Views, Cursors, Stored Procedures, Functions, Triggers), and indexing + query optimization. Hands-on work is in Microsoft SQL Server. Prerequisite: none.",
+"c6e64d959109dacd": "Tables, rows, keys; and relational algebra, the mathematical foundation of SQL.",
+"cf903a1fc28ec4d9": "CREATE TABLE, data types, primary/foreign keys and constraints: building a schema in SQL.",
+"da70253a6f964fc8": "The two heaviest components, 30% each: the PE (SQL practical exam, 85 minutes, score above 0 required) and the FE (final exam, 60 minutes, a score of at least 4/10 required). The syllabus states the multiple-choice format only for the Progress Test, NOT for the FE; the two lessons below clearly separate the official figures from what is inferred.",
+"e03b8b38f9fca48c": "Functional dependencies and the normal forms 1NF → BCNF: removing redundancy and data anomalies.",
+"e067bf28bd30b587": "An added video section, kept apart from the PE section: each real FE paper (50 questions, 60 minutes) is one long video that works through all 50 questions in the exact order of the Exam Room, with the original paper image, translation, vocabulary, each answer and chapter labels. Each lesson has an Exam Room link and a per-question table of contents by chapter.",
+"ea095562ec661e23": "Views, Stored Procedures, Functions, Cursors and Triggers: logic that lives inside the database."
+}

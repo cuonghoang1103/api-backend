@@ -38,7 +38,8 @@ import { usePro } from '@/hooks/usePro';
 import type { CauTomTat } from '@/store/hoiCauLuyenStore';
 import RobotAI from './RobotAI';
 import DangSoanCau from './giaSu/DangSoanCau';
-import { chipChoCau, useHoiCauLuyen, useLuotCua, type CheDoHoi } from './useHoiCauLuyen';
+import { chipChoCau, NHAN_EN, nhanTiengAnh, useHoiCauLuyen, useLuotCua, type CheDoHoi } from './useHoiCauLuyen';
+import { useNoi } from '@/lib/noi';
 
 const BIEU_TUONG: Record<Exclude<CheDoHoi, 'free_qa'>, typeof Lightbulb> = {
   hint: Lightbulb,
@@ -74,6 +75,7 @@ function bangMau(toi: boolean) {
 function ChonCau({ dsCau, idx, onChon, khoa, toi }: {
   dsCau: CauTomTat[]; idx: number; onChon: (i: number) => void; khoa?: boolean; toi: boolean;
 }) {
+  const noi = useNoi();
   const [mo, datMo] = useState(false);
   const m = bangMau(toi);
   if (dsCau.length < 2) return null;
@@ -86,10 +88,10 @@ function ChonCau({ dsCau, idx, onChon, khoa, toi }: {
         aria-expanded={mo}
         className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium"
         style={{ borderColor: m.vien, color: m.chuPhu, background: m.nenO }}
-        title="Chọn câu khác để hỏi CuongMini — bộ đề đang làm"
+        title={noi('Chọn câu khác để hỏi CuongMini — bộ đề đang làm', 'Pick another question from this set to ask CuongMini')}
       >
         <ListOrdered size={13} />
-        Hỏi theo câu
+        {noi('Hỏi theo câu', 'Ask by question')}
         <span className="rounded-full px-1.5 text-[10px] font-bold" style={{ background: m.nenNhan, color: m.nhan }}>
           {soXong}/{dsCau.length}
         </span>
@@ -115,10 +117,10 @@ function ChonCau({ dsCau, idx, onChon, khoa, toi }: {
                   : c.trangThai === 'sai'
                     ? <XCircle size={13} className="shrink-0" style={{ color: m.sai }} />
                     : <Circle size={13} className="shrink-0" style={{ color: m.chuMo }} />}
-                <span className="shrink-0 font-mono text-[10.5px] font-bold" style={{ color: m.nhan }}>Câu {c.soThuTu}</span>
+                <span className="shrink-0 font-mono text-[10.5px] font-bold" style={{ color: m.nhan }}>{noi('Câu', 'Q')} {c.soThuTu}</span>
                 {/* `truncate` + `min-w-0`: đề dài không được kéo giãn khung. */}
                 <span className="min-w-0 flex-1 truncate text-xs" style={{ color: m.chu }} title={c.tomTat}>
-                  {c.tomTat || '(đề có hình/công thức)'}
+                  {c.tomTat || noi('(đề có hình/công thức)', '(image or formula)')}
                 </span>
               </button>
             );
@@ -143,6 +145,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
   /** Tên chương — chỉ hiện ở vỏ robot, vì vỏ web đã nằm ngay dưới chương. */
   tieuDe?: string;
 }) {
+  const noi = useNoi();
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const { isPro } = usePro();
   const { hoi, dangHoi, xoaCuoc, huyHoi } = useHoiCauLuyen();
@@ -194,10 +197,10 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
             style={chipStyle}
           >
             <Icon size={gon ? 12 : 14} className="shrink-0" style={{ color: m.nhan }} />
-            <span className="min-w-0 flex-1">{c.nhan}</span>
+            <span className="min-w-0 flex-1">{noi(c.nhan, NHAN_EN[c.ma])}</span>
             {/* Báo TRƯỚC khi bấm: chip này sẽ nói thẳng đáp án. */}
             {!daLam && c.loDapAn && !gon && (
-              <span className="shrink-0 rounded px-1 text-[9.5px] font-semibold uppercase" style={{ background: m.nenNhan, color: m.chuMo }}>lộ đáp án</span>
+              <span className="shrink-0 rounded px-1 text-[9.5px] font-semibold uppercase" style={{ background: m.nenNhan, color: m.chuMo }}>{noi('lộ đáp án', 'shows answer')}</span>
             )}
           </button>
         );
@@ -210,19 +213,19 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
   if (!isAuthed) {
     than = (
       <p className="text-sm" style={{ color: m.chuPhu }}>
-        <Link href="/login" className="font-semibold underline" style={{ color: m.nhan }}>Đăng nhập</Link> để hỏi CuongMini về từng câu.
+        <Link href="/login" className="font-semibold underline" style={{ color: m.nhan }}>{noi('Đăng nhập', 'Sign in')}</Link> {noi('để hỏi CuongMini về từng câu.', 'to ask CuongMini about each question.')}
       </p>
     );
   } else if (!isPro) {
     than = (
       <div className="space-y-2">
         <p className="text-[13px] leading-relaxed" style={{ color: m.chuPhu }}>
-          CuongMini giảng riêng từng câu: gợi ý không lộ đáp án, dịch đề sang tiếng Việt, cách làm từng bước,
-          vì sao các đáp án khác sai… Đây là tính năng Pro.
+          {noi('CuongMini giảng riêng từng câu: gợi ý không lộ đáp án, dịch đề sang tiếng Việt, cách làm từng bước, vì sao các đáp án khác sai… Đây là tính năng Pro.',
+            'CuongMini explains each question: hints without the answer, translation into Vietnamese, step-by-step solutions, why the other options are wrong. This is a Pro feature.')}
         </p>
         <Link href="/pro" className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold text-text-primary"
           style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)' }}>
-          <Crown size={14} /> Nâng cấp Pro để hỏi CuongMini
+          <Crown size={14} /> {noi('Nâng cấp Pro để hỏi CuongMini', 'Upgrade to Pro to ask CuongMini')}
         </Link>
       </div>
     );
@@ -232,7 +235,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
         {luot.length === 0 ? (
           <div>
             <p className="mb-2 text-xs font-medium" style={{ color: m.chuPhu }}>
-              {daLam ? 'Bạn muốn hiểu thêm điều gì về câu này?' : 'Bí câu này? Chọn một câu hỏi — CuongMini hướng dẫn ngay:'}
+              {daLam ? noi('Bạn muốn hiểu thêm điều gì về câu này?', 'What would you like to understand better?') : noi('Bí câu này? Chọn một câu hỏi — CuongMini hướng dẫn ngay:', 'Stuck? Pick a question and CuongMini will help:')}
             </p>
             {khoiChip(false)}
           </div>
@@ -256,7 +259,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
                       style={{ background: t.role === 'user' ? m.nenHoi : m.nenTra, color: m.chu, overflowWrap: 'anywhere' }}
                     >
                       {t.role === 'user'
-                        ? <span className="whitespace-pre-wrap">{t.content}</span>
+                        ? <span className="whitespace-pre-wrap">{noi(t.content, nhanTiengAnh(t.content))}</span>
                         : (t.streaming && !t.content)
                           ? <DangSoanCau cho={t.cho} onHuy={huyHoi} mauNhan={m.nhan} />
                           : (
@@ -270,7 +273,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
                     </div>
                     {t.role === 'assistant' && t.cached && !t.streaming && (
                       <span className="mt-1 inline-flex items-center rounded-full px-1.5 py-0.5 text-[10.5px]" style={{ background: m.nenNhan, color: m.nhan }}>
-                        ⚡ Trả lời có sẵn
+                        {noi('⚡ Trả lời có sẵn', '⚡ Saved answer')}
                       </span>
                     )}
                   </div>
@@ -279,11 +282,11 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
             </div>
             <div className="mt-3 border-t pt-2.5" style={{ borderColor: m.vien }}>
               <div className="mb-1.5 flex items-center justify-between gap-2">
-                <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: m.chuMo }}>Hỏi nhanh</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: m.chuMo }}>{noi('Hỏi nhanh', 'Quick questions')}</p>
                 <button type="button" onClick={() => xoaCuoc(cau.id)} disabled={khoa}
                   className="inline-flex items-center gap-1 text-[11px] disabled:opacity-40" style={{ color: m.chuMo }}
-                  title="Xoá hội thoại của câu này">
-                  <Trash2 size={11} /> Xoá hội thoại
+                  title={noi('Xoá hội thoại của câu này', 'Clear this conversation')}>
+                  <Trash2 size={11} /> {noi('Xoá hội thoại', 'Clear')}
                 </button>
               </div>
               {khoiChip(true)}
@@ -312,7 +315,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
         type="button"
         onClick={gui}
         disabled={khoa || !nhap.trim()}
-        aria-label="Gửi câu hỏi cho CuongMini"
+        aria-label={noi('Gửi câu hỏi cho CuongMini', 'Send to CuongMini')}
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-text-primary disabled:opacity-35"
         style={{ background: robot ? 'rgba(34,211,238,0.2)' : 'var(--accent-color, #8b5cf6)', color: robot ? '#22d3ee' : '#fff' }}
       >
@@ -325,13 +328,13 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
     <div className="flex items-center gap-2.5">
       <RobotAI size={robot ? 30 : 34} dangNghi={cauNayDangHoi} />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-bold" style={{ color: m.chu }}>CuongMini · Câu {cau.soThuTu}{dsCau.length > 1 ? `/${dsCau.length}` : ''}</p>
+        <p className="truncate text-sm font-bold" style={{ color: m.chu }}>CuongMini · {noi('Câu', 'Question')} {cau.soThuTu}{dsCau.length > 1 ? `/${dsCau.length}` : ''}</p>
         <p className="truncate text-[11px]" style={{ color: m.chuMo }}>
-          {robot && tieuDe ? tieuDe : 'AI hướng dẫn riêng câu này · trả lời bằng tiếng Việt'}
+          {robot && tieuDe ? tieuDe : noi('AI hướng dẫn riêng câu này · trả lời bằng tiếng Việt', 'AI help for this question · answers in Vietnamese')}
         </p>
       </div>
       {onDong && (
-        <button type="button" onClick={onDong} aria-label="Đóng khung hỏi AI"
+        <button type="button" onClick={onDong} aria-label={noi('Đóng khung hỏi AI', 'Close')}
           className="shrink-0 rounded-lg p-1.5 transition-opacity hover:opacity-70" style={{ color: m.chuMo }}>
           <X size={15} />
         </button>
@@ -356,7 +359,7 @@ export default function HoiAICauLuyen({ cau, dsCau, idx, onChonCau, onDong, robo
   // ── Vỏ web: thẻ ngay dưới câu hỏi ──
   return (
     <section
-      aria-label={`Hỏi CuongMini về câu ${cau.soThuTu}`}
+      aria-label={noi(`Hỏi CuongMini về câu ${cau.soThuTu}`, `Ask CuongMini about question ${cau.soThuTu}`)}
       className="rounded-xl border"
       style={{ borderColor: 'color-mix(in srgb, var(--accent-color, #8b5cf6) 45%, var(--border-color))', background: 'var(--bg-card)' }}
     >

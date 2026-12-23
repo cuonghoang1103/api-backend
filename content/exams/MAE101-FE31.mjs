@@ -43,7 +43,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>$f'(x) = 2/x^3 > 0$ on $[1/2,2]$, so $f$ is increasing. Min at left endpoint $f(1/2)=-4$, max at right endpoint $f(2)=-1/4$. Matches choice D (checked in the corrected source image).</p></div><div class=\"ml-vi\"><p>$f'(x) = 2/x^3 > 0$ trên $[1/2,2]$ nên $f$ tăng. Nhỏ nhất tại đầu trái $f(1/2)=-4$, lớn nhất tại đầu phải $f(2)=-1/4$. Khớp đáp án D (đã được đánh dấu trong ảnh gốc đã sửa).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>$f'(x) = 2/x^3 > 0$ on $[1/2,2]$, so $f$ is increasing. Min at left endpoint $f(1/2)=-4$, max at right endpoint $f(2)=-1/4$. Matches choice D.</p></div><div class=\"ml-vi\"><p>$f'(x) = 2/x^3 > 0$ trên $[1/2,2]$ nên $f$ tăng. Nhỏ nhất tại đầu trái $f(1/2)=-4$, lớn nhất tại đầu phải $f(2)=-1/4$. Khớp đáp án D.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1132,7 +1132,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In (i), the leading 1 in row 2 (column 2) has a nonzero entry (-1) above it in row 1, so (i) is echelon but not reduced. In (ii), every leading 1 (columns 1, 2, 4) has zeros above and below it, so (ii) is in RREF. Only (ii) qualifies, matching choice B. (Previously this line&#39;s question stem and options were entirely cropped from the source image; the corrected crop now shows the full stem and all 4 real choices.)</p></div><div class=\"ml-vi\"><p>Ở (i), số 1 đầu dòng của hàng 2 (cột 2) có phần tử khác 0 (-1) phía trên nên chỉ là bậc thang, chưa rút gọn. Ở (ii), mọi số 1 đầu dòng đều có 0 phía trên và dưới, nên (ii) là RREF. Chỉ (ii) đúng, khớp đáp án B. (Trước đây đề bài và các lựa chọn của dòng này bị cắt hoàn toàn khỏi ảnh gốc; ảnh đã sửa nay cho thấy đầy đủ đề bài và cả 4 lựa chọn thật.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In (i), the leading 1 in row 2 (column 2) has a nonzero entry (-1) above it in row 1, so (i) is echelon but not reduced. In (ii), every leading 1 (columns 1, 2, 4) has zeros above and below it, so (ii) is in RREF. Only (ii) qualifies, matching choice B. </p></div><div class=\"ml-vi\"><p>Ở (i), số 1 đầu dòng của hàng 2 (cột 2) có phần tử khác 0 (-1) phía trên nên chỉ là bậc thang, chưa rút gọn. Ở (ii), mọi số 1 đầu dòng đều có 0 phía trên và dưới, nên (ii) là RREF. Chỉ (ii) đúng, khớp đáp án B. </p></div>"
         },
         {
           "kind": "MCQ",

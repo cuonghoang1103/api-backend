@@ -677,7 +677,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Slower throughput, a higher bit-error rate and mutual interference are all genuine wireless-LAN drawbacks, so the only option left as the keyed answer is &#39;All of the others&#39;. The stem&#39;s negation makes the item self-contradictory, hence low confidence.</p></div><div class=\"ml-vi\"><p>Tốc độ thấp hơn, tỷ lệ lỗi bit cao hơn và nhiễu lẫn nhau đều là nhược điểm thật của WLAN, nên phương án còn lại được đề chọn là &#39;Tất cả các đáp án còn lại&#39;. Cách phủ định trong đề khiến câu tự mâu thuẫn, vì vậy độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Slower throughput, a higher bit-error rate and mutual interference are all genuine wireless-LAN drawbacks, so the only option left as the keyed answer is &#39;All of the others&#39;. The stem&#39;s negation makes the item self-contradictory, hence low confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Tốc độ thấp hơn, tỷ lệ lỗi bit cao hơn và nhiễu lẫn nhau đều là nhược điểm thật của WLAN, nên phương án còn lại được đề chọn là &#39;Tất cả các đáp án còn lại&#39;. Cách phủ định trong đề khiến câu tự mâu thuẫn, vì vậy độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

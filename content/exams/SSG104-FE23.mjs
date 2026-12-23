@@ -326,9 +326,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>All four options are actually the textbook-standard ADVANTAGES of written communication (legal value, editability, reread-ability, formality/permanence), so the stem&#39;s &#39;disadvantage&#39; framing is unusual/likely a source mismatch. Best guess: option C is the one whose &#39;written in anger&#39; phrasing can flip into a genuine disadvantage — an angry written message becomes a permanent, re-readable record that can&#39;t be softened or retracted the way spoken words can.</p></div><div class=\"ml-vi\"><p>Cả 4 phương án thực chất là danh sách ƯU ĐIỂM kinh điển trong giáo trình của giao tiếp bằng văn bản (giá trị pháp lý, có thể chỉnh sửa, đọc lại được, trang trọng/lâu bền), nên cách đặt câu hỏi &quot;nhược điểm&quot; ở đây khá bất thường, có thể do sai lệch nguồn. Đoán tốt nhất: phương án C với cụm &quot;viết trong lúc tức giận&quot; có thể trở thành nhược điểm thật sự — một thông điệp viết trong cơn giận sẽ thành bằng chứng lâu dài, bị đọc đi đọc lại, không thể rút lại hay làm dịu đi như lời nói.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Legal value, time to revise and the chance to reread are advantages of writing. Looking formal and staying on record can work against you, so that is the disadvantage.</p></div><div class=\"ml-vi\"><p>Có giá trị pháp lý, sửa được trước khi gửi và đọc lại được là ưu điểm của văn bản. Trông trang trọng và lưu lại mãi có thể gây bất lợi, nên đó là nhược điểm.</p></div>"
         },
         {
           "kind": "MCQ",

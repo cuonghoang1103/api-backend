@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Trứng&quot; is Vietnamese for &quot;egg&quot;, which is たまご in Japanese. とりにく=chicken meat, ぎゅうにく=beef, たばこ=cigarette. NOTE: the source image had checkbox A pre-marked, which is wrong — derived independently from vocabulary, the correct answer is B (たまご).</p></div><div class=\"ml-vi\"><p>&quot;Trứng&quot; nghĩa là quả trứng, tiếng Nhật là たまご. とりにく=thịt gà, ぎゅうにく=thịt bò, たばこ=thuốc lá. LƯU Ý: ảnh gốc đã tích sẵn đáp án A, nhưng điều đó sai — tự suy luận lại theo từ vựng, đáp án đúng là B (たまご).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Trứng&quot; is Vietnamese for &quot;egg&quot;, which is たまご in Japanese. とりにく=chicken meat, ぎゅうにく=beef, たばこ=cigarette. </p></div><div class=\"ml-vi\"><p>&quot;Trứng&quot; nghĩa là quả trứng, tiếng Nhật là たまご. とりにく=thịt gà, ぎゅうにく=thịt bò, たばこ=thuốc lá. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -86,9 +86,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>B corrects A by pointing to a different direction (あちら = &quot;that way over there&quot;, different from あそこ), so the reply must start with いいえ (no).</p></div><div class=\"ml-vi\"><p>B chỉnh lại A bằng cách chỉ sang hướng khác (あちら = &quot;phía đằng kia&quot;, khác với あそこ), nên câu trả lời phải bắt đầu bằng いいえ (không).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>あちら is the polite form of あそこ, so both point to the same place. B agrees and repeats it politely: はい、あちらです.</p></div><div class=\"ml-vi\"><p>あちら là cách nói lịch sự của あそこ, nên cả hai chỉ cùng một chỗ. B đồng ý và nhắc lại cho lịch sự: はい、あちらです.</p></div>"
         },
         {
           "kind": "MCQ",

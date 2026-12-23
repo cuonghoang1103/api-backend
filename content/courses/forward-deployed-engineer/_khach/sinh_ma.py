@@ -1,20 +1,61 @@
 #!/usr/bin/env python3
 """Chạy thật mọi câu SQL và script trong bai/ trên bộ dữ liệu, ghi mã + kết quả vào ../_ma.mjs để bài học in ra. Không sửa tay _ma.mjs.
     python3 sinh_ma.py <thư mục khach-co-trang đã đóng gói>"""
-import json, os, shutil, subprocess, sys
+import json, os, shutil, socket, sqlite3, subprocess, sys
 GOC = os.path.dirname(os.path.abspath(__file__)); K = os.path.abspath(sys.argv[1]); CODE, OUT = {}, {}
+os.environ['CHE_BI_MAT'] = 'chi-dung-de-hoc'   # khoá để học, bài 3.6 in ra
+def don_rac():                                  # tệp do các chương trình ghi ra; còn sót từ lần trước là kết quả sai
+    for f in ('nhan-cua-toi.csv', 'sach.db', 'cho-chi-tam.csv', 'viec.db', 'da-xu-ly.json', 'dong-bo.db', 'mau.json', 'han-muc.json', 'da-tieu.json', 'nhap-2026-11-24.json', 'tu_khoa.py'):
+        if os.path.exists(f'{K}/{f}'): os.remove(f'{K}/{f}')
+don_rac(); [os.environ.pop(x, None) for x in ('FDE_MO_HINH', 'LLM_MODEL')]
+shutil.copytree(f'{GOC}/phat/quy-dinh', f'{K}/quy-dinh', dirs_exist_ok=True); shutil.copy(f'{GOC}/phat/cau-ghi-san.json', K)
+shutil.copy(f'{GOC}/bai/o_tu_khoa_2.py', f'{K}/tu_khoa.py')              # bản 2 của tu_khoa.py, bài 2.2
 for f in sorted(os.listdir(f'{GOC}/bai')):
-    if not f.endswith(('.sql', '.py')): continue
+    if not f.endswith(('.sql', '.py', '.csv')): continue
     p = f'{GOC}/bai/{f}'; CODE[f] = open(p, encoding='utf-8').read().rstrip()
-    if f.endswith('.py'): shutil.copy(p, K)
+    if f.endswith(('.py', '.csv')): shutil.copy(p, K)
+CAN_MAY = {'do_api.py', 'gui_ngay_tho.py', 'gui_an_toan.py', 'hoi_su_kien.py', 'hang_doi.py', 'odoo_jira.py', 'dong_bo.py'}
+KHONG_CHAY = {'chi-doc.sql', 'ke_toan.py', 'mo_hinh.py'}
+MCP = [{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'thu', 'version': '1'}}}, {'jsonrpc': '2.0', 'method': 'notifications/initialized'},
+       {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'}, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': 'tra_don', 'arguments': {'ma': 'CT120750', 'luc': '2026-11-24 13:41:08'}}}]
+def cong_trong():
+    with socket.socket() as s: s.bind(('127.0.0.1', 0)); return s.getsockname()[1]
+def chay_may(lenh, vao=None, can_may=True):
+    """Chạy một chương trình; can_may: mỗi lần một phần mềm giả mới tinh, cổng riêng."""
+    may = None; env = {**os.environ, 'FDE_CONG': str(cong_trong())}
+    if can_may: may = subprocess.Popen(['python3', f'{GOC}/phat/ke-toan/he_thong_gia.py'], env=env, stdout=subprocess.PIPE); may.stdout.readline()
+    try: r = subprocess.run(lenh, cwd=K, capture_output=True, text=True, env=env, input=vao)
+    finally:
+        if may: may.kill(); may.wait(); may.stdout.close()
+    assert r.returncode == 0, (lenh, r.stderr)
+    return r.stdout.rstrip()
+THU_TU = ['lam_sach.py']                       # chạy trước: ghi sach.db cho các tệp sau
+NANG = 'SELECT COUNT(*) FROM orders a, orders b, orders c'
+for f in THU_TU + [x for x in CODE if x not in THU_TU and not x.endswith('.csv') and x not in KHONG_CHAY]:   # chi-doc.sql: cho PostgreSQL, đã thử trên PGlite
+    lenh = ['python3', 'hoi.py', f'{GOC}/bai/{f}'] if f.endswith('.sql') else ['python3', f] + ([NANG] if f == 'hoi_gioi_han.py' else [])
+    OUT[f] = chay_may(lenh, '\n'.join(json.dumps(x) for x in MCP) + '\n' if f == 'mcp_tra_don.py' else None, f in CAN_MAY)
+# Lab 4: phần mềm kế toán khởi động lại từ bản sao trống, còn hàng đợi của mình vẫn ghi "xong"
+OUT['dong_bo_lech'] = chay_may(['python3', 'dong_bo.py'])
+os.remove(f'{K}/viec.db'); OUT['hang_doi_tat'] = chay_may(['python3', 'hang_doi.py'], can_may=False)      # phần mềm kế toán đang tắt
+# Lab 5: nhà cung cấp không trả lời, phiếu vẫn phải đủ
+open(f'{K}/han-muc.json', 'w').write('{"dong_moi_ngay": 1000}'); os.environ.update(FDE_MO_HINH='that', LLM_URL='http://127.0.0.1:9', LLM_KHOA='x'); OUT['mot_ngay_tat'] = chay_may(['python3', 'mot_ngay.py'], can_may=False); os.environ.pop('FDE_MO_HINH')
+# phần mềm ngoài: chạy tay một lần, lưu câu trả lời thật ở that/, ở đây chỉ kiểm nó còn khớp với chương trình
+OUT['mcp_that'] = open(f'{GOC}/that/mcp-inspector-2.13.0.txt', encoding='utf-8').read().rstrip()
+assert json.loads(OUT['mcp_that'])['content'] == json.loads(OUT['mcp_tra_don.py'].split('\n')[-1])['result']['content'], 'chạy lại mcp inspector'
+CODE['tai-lieu-api-2016.md'] = open(f'{GOC}/phat/ke-toan/tai-lieu-api-2016.md', encoding='utf-8').read().rstrip()
 for f in CODE:
-    lenh = ['python3', 'hoi.py', f'{GOC}/bai/{f}'] if f.endswith('.sql') else ['python3', f]
-    r = subprocess.run(lenh, cwd=K, capture_output=True, text=True); assert r.returncode == 0, (f, r.stderr)
-    OUT[f] = r.stdout.rstrip()
-for f in CODE:
-    if f.endswith('.py'): os.remove(f'{K}/{f}')
+    if f.endswith(('.py', '.csv')): os.remove(f'{K}/{f}')
 shutil.rmtree(f'{K}/__pycache__', ignore_errors=True)
-if os.path.exists(f'{K}/nhan-cua-toi.csv'): os.remove(f'{K}/nhan-cua-toi.csv')
+la = f'{K}/la'; os.makedirs(la); shutil.copy(f'{K}/cotrang.db', la)      # sáng hôm sau app cũ ghi một trạng thái lạ: phép kiểm phải đỏ
+for f in CODE:
+    if f.endswith(('.py', '.csv')): shutil.copy(f'{GOC}/bai/{f}', la)
+c = sqlite3.connect(f'{la}/cotrang.db'); c.execute("UPDATE orders SET status = 'Giao rồi' WHERE code IN ('CT118007', 'CT118008')"); c.commit(); c.close()
+OUT['kiem_sang_la'] = subprocess.run(['python3', 'kiem_sang.py'], cwd=la, capture_output=True, text=True).stdout.rstrip()
+shutil.copy(f'{K}/cotrang.db', f'{la}/ngay-mai.db')                      # Lab 3, việc 4: một số tiền 99 triệu
+c = sqlite3.connect(f'{la}/ngay-mai.db'); c.execute("UPDATE orders SET cod_amount = '99000000' WHERE code = 'CT118007'"); c.commit(); c.close()
+OUT['kiem_sang_tien'] = subprocess.run(['python3', 'kiem_sang.py', 'ngay-mai.db', 'thu.db'], cwd=la, capture_output=True, text=True).stdout.rstrip()
+assert not os.path.exists(f'{la}/thu.db') and not os.path.exists(f'{la}/sach.db'); shutil.rmtree(la)
+don_rac()
 r = subprocess.run(['python3', 'hoi.py', 'DELETE FROM tickets'], cwd=K, capture_output=True, text=True); OUT['xoa'] = r.stderr.strip()
 r = subprocess.run(['python3', 'hoi.py', 'SELECT channel, COUNT(*) AS n FROM tickets GROUP BY channel ORDER BY n DESC'], cwd=K, capture_output=True, text=True); OUT['kenh'] = r.stdout.rstrip()
 with open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_ma.mjs', 'w', encoding='utf-8') as o:

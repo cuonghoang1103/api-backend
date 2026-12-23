@@ -1282,7 +1282,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>A random sample of 50 observations was made on the diameter of spot welds and the corresponding weld shear strength. Given that the sample correlation coefficient is 0.7. Test the hypothesis that $H_0: \\rho = 0$, $H_1: \\rho \\neq 0$ at the 0.05 level of significance. Let $t_{0.025,48} = 2.01$. Which statement is correct? (i) $t_0 = 6.79$, reject $H_0$. (ii) $t_0 = 6.79$, fail to reject $H_0$. (iii) $t_0 = 8.85$, reject $H_0$. (iv) $t_0 = 8.85$, fail to reject $H_0$.</p></div><div class=\"ml-vi\"><p>Một mẫu ngẫu nhiên 50 quan sát được thực hiện trên đường kính mối hàn điểm và độ bền cắt tương ứng của mối hàn. Cho biết hệ số tương quan mẫu là 0.7. Hãy kiểm định giả thuyết $H_0: \\rho = 0$, $H_1: \\rho \\neq 0$ ở mức ý nghĩa 0.05. Cho $t_{0.025,48} = 2.01$. Phát biểu nào đúng? (i) $t_0 = 6.79$, bác bỏ $H_0$. (ii) $t_0 = 6.79$, không bác bỏ $H_0$. (iii) $t_0 = 8.85$, bác bỏ $H_0$. (iv) $t_0 = 8.85$, không bác bỏ $H_0$.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAS291/D13/q49.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAS291/D13/q50.png",
           "options": [
             {
               "text": "(iii)|||(iii)"
@@ -1309,7 +1309,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>A mail-order firm is interested in estimating the number of orders that need to be processed on a given day from the weight of the mail received. A close monitoring of the mail on 4 randomly selected business days produced the results below. Compute the correlation coefficient. Mail x (pounds): 10, 12, 13, 17. Orders y: 8, 10, 6, 10.</p></div><div class=\"ml-vi\"><p>Một công ty bán hàng qua thư muốn ước lượng số đơn hàng cần xử lý trong một ngày từ trọng lượng thư nhận được. Theo dõi kỹ thư trong 4 ngày làm việc được chọn ngẫu nhiên cho kết quả dưới đây. Hãy tính hệ số tương quan. Thư x (pound): 10, 12, 13, 17. Đơn hàng y: 8, 10, 6, 10.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAS291/D13/q50.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAS291/D13/q51.png",
           "options": [
             {
               "text": "None of the other choices is correct|||Không đáp án nào khác đúng"

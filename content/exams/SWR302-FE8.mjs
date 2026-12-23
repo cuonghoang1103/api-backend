@@ -421,9 +421,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Writing a check is one optional way of paying a bill — behavior added to the base use case only under a certain condition — which is the definition of an extend relationship.</p></div><div class=\"ml-vi\"><p>Viết séc chỉ là MỘT cách tùy chọn để thanh toán hóa đơn — hành vi được thêm vào use case gốc trong một điều kiện nhất định — đúng định nghĩa quan hệ extend.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In the book’s Chemical Tracking System example, &quot;Pay a Bill&quot; always performs the steps of &quot;Write a Check&quot;, so those steps are pulled out and joined with an include relationship. Extend is for optional behavior, and generalization is for a special kind of the same use case. (&quot;Play a bill&quot; in the exam is a typo for &quot;Pay a bill&quot;.) (Wiegers &amp; Beatty, Software Requirements 3e, chapter 8.)</p></div><div class=\"ml-vi\"><p>Trong ví dụ Chemical Tracking System của sách, &quot;Pay a Bill&quot; luôn làm các bước của &quot;Write a Check&quot;, nên các bước đó được tách ra và nối bằng quan hệ include. Extend dành cho phần tuỳ chọn, generalization dành cho một dạng riêng của cùng use case. (&quot;Play a bill&quot; trong đề là gõ nhầm của &quot;Pay a bill&quot;.) (Wiegers &amp; Beatty, Software Requirements 3e, chương 8.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1178,9 +1178,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A, B and D are statements specifically about how agile projects handle change (manifesto principle, backlog, differing philosophies on mid-iteration changes). C is a general statement about accepting change on any project, not an agile-specific change-management practice.</p></div><div class=\"ml-vi\"><p>A, B, D đều nói cụ thể về cách dự án agile xử lý thay đổi (nguyên tắc của Tuyên ngôn Agile, backlog, triết lý khác nhau về thay đổi giữa vòng lặp). C là phát biểu chung về việc chấp nhận thay đổi ở mọi dự án, không phải thực hành quản lý thay đổi riêng của agile.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book says agile projects manage change by maintaining a dynamic backlog of work to be done. The option replaces &quot;dynamic&quot; with &quot;specific&quot;, which is why it is the false statement. The other three come from the same section of the book. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 28.)</p></div><div class=\"ml-vi\"><p>Sách ghi: dự án agile quản lý thay đổi bằng một backlog &quot;dynamic&quot; (luôn thay đổi). Phương án này thay chữ &quot;dynamic&quot; bằng &quot;specific&quot; nên là câu sai. Ba câu kia lấy từ cùng mục trong sách. (Wiegers &amp; Beatty, Software Requirements 3e, chương 28.)</p></div>"
         },
         {
           "kind": "MCQ",

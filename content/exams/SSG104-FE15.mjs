@@ -62,9 +62,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Defining a problem involves stating the problem, gathering the relevant facts about it, illustrating it with examples, and presenting that information in a logical structure — this matches the factual, structured approach rather than an argument-supporting approach.</p></div><div class=\"ml-vi\"><p>Xác định vấn đề bao gồm: nêu rõ vấn đề, xác định các sự kiện liên quan, minh họa bằng ví dụ, và trình bày thông tin theo trình tự logic — đây là cách tiếp cận dựa trên sự kiện, có tổ chức, khác với việc chỉ đưa chi tiết để bảo vệ một lập luận.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The slide &quot;Define the problem&quot; has four lines: identify the problem, provide as many supporting details as possible, provide examples, organize the information logically. Goals and facts belong to later steps. (Course slides.)</p></div><div class=\"ml-vi\"><p>Slide &quot;Define the problem&quot; có đúng bốn dòng: nêu vấn đề, đưa càng nhiều chi tiết càng tốt, cho ví dụ, sắp xếp thông tin hợp lý. Mục tiêu và dữ kiện thuộc các bước sau. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -86,10 +86,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0,
-            1
+            1,
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>An informal leader emerges from within the group itself (not appointed by the organization) and is recognized/acknowledged by the group members as their leader — without holding an officially recognized position outside the group (that describes a formal leader).</p></div><div class=\"ml-vi\"><p>Lãnh đạo không chính thức nổi lên từ chính nội bộ nhóm (không do tổ chức chỉ định) và được các thành viên trong nhóm công nhận là người lãnh đạo — chứ không giữ một vị trí được công nhận chính thức bên ngoài nhóm (đó là đặc điểm của lãnh đạo chính thức).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An informal leader is not assigned: the members of the group acknowledge that person as their leader. High-involvement organizations encourage such people to take on the full set of management roles. A role recognized both inside and outside the group belongs to the formal leader. (Course slides.)</p></div><div class=\"ml-vi\"><p>Lãnh đạo không chính thức không do ai chỉ định: các thành viên tự công nhận người đó. Tổ chức đề cao sự tham gia khuyến khích họ đảm nhận đủ các vai trò quản lý. Vai trò được cả trong lẫn ngoài nhóm công nhận là của lãnh đạo chính thức. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

@@ -189,7 +189,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>In cognitive activity, things must be viewed in a state of motion and development. This rests on the theoretical basis of which principle? (Note: the source image shows only three options, A-C, with no option D.)</p></div><div class=\"ml-vi\"><p>Trong hoạt động nhận thức, cần nhìn nhận sự vật trong trạng thái vận động và phát triển. Điều đó dựa trên cơ sở lý luận của nguyên lý nào? (Ghi chú: ảnh nguồn chỉ có ba phương án A-C, không có phương án D.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In cognitive activity, things must be viewed in a state of motion and development. This rests on the theoretical basis of which principle?</p></div><div class=\"ml-vi\"><p>Trong hoạt động nhận thức, cần nhìn nhận sự vật trong trạng thái vận động và phát triển. Điều đó dựa trên cơ sở lý luận của nguyên lý nào?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN111/FE24/q8.png",
           "options": [
             {
@@ -373,7 +373,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A dialectical contradiction is an inseparable whole combining unity and struggle: the two opposites only exist and struggle with each other within the same unity (the thing itself); without unity (co-existing within one entity), there is no basis for struggle either. Cross-checked against a sibling deck&#39;s identical question, same answer.</p></div><div class=\"ml-vi\"><p>Mâu thuẫn biện chứng là thể thống nhất giữa hai mặt thống nhất và đấu tranh, không thể tách rời: hai mặt đối lập chỉ tồn tại và đấu tranh với nhau trong cùng một thể thống nhất (sự vật); không có sự thống nhất (cùng tồn tại trong một chỉnh thể) thì cũng không có cơ sở để đấu tranh. Đã đối chiếu khớp với câu hỏi giống hệt ở đề song sinh, cùng đáp án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A dialectical contradiction is an inseparable whole combining unity and struggle: the two opposites only exist and struggle with each other within the same unity (the thing itself); without unity (co-existing within one entity), there is no basis for struggle either. </p></div><div class=\"ml-vi\"><p>Mâu thuẫn biện chứng là thể thống nhất giữa hai mặt thống nhất và đấu tranh, không thể tách rời: hai mặt đối lập chỉ tồn tại và đấu tranh với nhau trong cùng một thể thống nhất (sự vật); không có sự thống nhất (cùng tồn tại trong một chỉnh thể) thì cũng không có cơ sở để đấu tranh. Đã đối chiếu khớp với câu hỏi giống hệt ở đề song sinh, cùng đáp án.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -805,7 +805,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Historical materialism&#39;s core thesis (the economic base determines the superstructure) is that the mode of production governs the general process of social, political, and spiritual life, summarized broadly as &quot;the spiritual life of society.&quot; Confirmed matching sibling deck FE5 (n38), which flags this question&#39;s wording as genuinely ambiguous among options A/C/D — reported here as medium confidence for the same reason.</p></div><div class=\"ml-vi\"><p>Luận điểm cốt lõi của chủ nghĩa duy vật lịch sử (cơ sở hạ tầng quyết định kiến trúc thượng tầng) là phương thức sản xuất chi phối toàn bộ quá trình sinh hoạt xã hội, chính trị và tinh thần, được khái quát chung là &quot;đời sống tinh thần của xã hội&quot;. Đã đối chiếu khớp với đề song sinh FE5 (câu 38), vốn đánh dấu câu này là khá mơ hồ giữa các phương án A/C/D - báo cáo ở đây với độ tin cậy trung bình vì cùng lý do.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Historical materialism&#39;s core thesis (the economic base determines the superstructure) is that the mode of production governs the general process of social, political, and spiritual life, summarized broadly as &quot;the spiritual life of society.&quot; Confirmed matching sibling deck FE5 (n38), which flags this question&#39;s wording as genuinely ambiguous among options A/C/D — reported here as medium confidence for the same reason.</p></div><div class=\"ml-vi\"><p>Luận điểm cốt lõi của chủ nghĩa duy vật lịch sử (cơ sở hạ tầng quyết định kiến trúc thượng tầng) là phương thức sản xuất chi phối toàn bộ quá trình sinh hoạt xã hội, chính trị và tinh thần, được khái quát chung là &quot;đời sống tinh thần của xã hội&quot;. </p></div>"
         },
         {
           "kind": "MCQ",

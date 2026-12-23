@@ -309,7 +309,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (image is cut off here)</p><p>問：おきなわで、なにをしましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (ảnh gốc bị cắt cụt tại đây)</p><p>問：おきなわで、なにをしましたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわで、なにをしましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわで、なにをしましたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME37/q14.png",
           "options": [
             {
@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The visible text explicitly confirms two actions: うみのしゃしんをとりました (took photos at the sea) and やまにのぼりました (climbed the mountain) — matching option A exactly. LOW CONFIDENCE: the source screenshot is cut off right after &quot;それから、お...&quot;, so the sentence continuation (possibly mentioning a hot spring/temple, as in options C/D) cannot be verified.</p></div><div class=\"ml-vi\"><p>Phần văn bản nhìn thấy được xác nhận rõ hai việc: うみのしゃしんをとりました (chụp ảnh ở biển) và やまにのぼりました (leo núi) — khớp đúng với đáp án A. ĐỘ TIN CẬY THẤP: ảnh nguồn bị cắt cụt ngay sau &quot;それから、お...&quot;, nên phần câu tiếp theo (có thể nhắc đến suối nước nóng/chùa như ở đáp án C/D) không thể xác minh được.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The visible text explicitly confirms two actions: うみのしゃしんをとりました (took photos at the sea) and やまにのぼりました (climbed the mountain) — matching option A exactly. LOW CONFIDENCE: the source screenshot is cut off right after &quot;それから、お...&quot;, so the sentence continuation (possibly mentioning a hot spring/temple, as in options C/D) cannot be verified.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Phần văn bản nhìn thấy được xác nhận rõ hai việc: うみのしゃしんをとりました (chụp ảnh ở biển) và やまにのぼりました (leo núi) — khớp đúng với đáp án A. ĐỘ TIN CẬY THẤP: ảnh nguồn bị cắt cụt ngay sau &quot;それから、お...&quot;, nên phần câu tiếp theo (có thể nhắc đến suối nước nóng/chùa như ở đáp án C/D) không thể xác minh được.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -357,7 +357,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (image is cut off here)</p><p>問：おきなわのりょこうはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (ảnh gốc bị cắt cụt tại đây)</p><p>問：おきなわのりょこうはどうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわのりょこうはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわのりょこうはどうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME37/q16.png",
           "options": [
             {
@@ -1029,7 +1029,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (image is cut off here)</p><p>問：おきなわのてんきはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (ảnh gốc bị cắt cụt tại đây)</p><p>問：おきなわのてんきはどうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわのてんきはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわのてんきはどうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME37/q46.png",
           "options": [
             {

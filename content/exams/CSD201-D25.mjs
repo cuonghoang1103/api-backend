@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Deletion by MERGING the root 5: the left subtree (rooted at 2) becomes the new root; the right subtree (rooted at 6) is grafted onto the rightmost node of the promoted left subtree. Starting at 2 and going right as far as possible: 2 -&gt; 4 (4 has no right child, only a left child 3), so 4 is the rightmost node. Attach the 6-subtree (with children 8, and 8&#39;s child 7) as 4&#39;s right child. Resulting tree: root 2 (left=1, right=4); 4 (left=3, right=6); 6 (right=8); 8 (left=7). Breadth-first: 2; 1,4; 3,6; 8; 7. Sequence: 2, 1, 4, 3, 6, 8, 7. (Cross-checked against an identical tree/question in a sibling deck of this course, which confirms this exact order.) Answer: A.</p></div><div class=\"ml-vi\"><p>Xoá gốc 5 bằng cách GỘP (merging): cây con trái (gốc là 2) trở thành gốc mới; cây con phải (gốc là 6) được gắn làm con phải của nút bên phải nhất trong cây con trái vừa được đôn lên. Bắt đầu từ 2 và đi sang phải xa nhất có thể: 2 -&gt; 4 (4 không có con phải, chỉ có con trái là 3), nên 4 là nút bên phải nhất. Gắn cây con gốc 6 (có con phải 8, và con của 8 là 7) làm con phải của 4. Cây kết quả: gốc 2 (trái=1, phải=4); 4 (trái=3, phải=6); 6 (phải=8); 8 (trái=7). Duyệt theo chiều rộng: 2; 1,4; 3,6; 8; 7. Dãy: 2, 1, 4, 3, 6, 8, 7. (Đã đối chiếu với đúng cây/câu hỏi này ở một đề khác trong cùng bộ đề của môn học, xác nhận đúng thứ tự này.) Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Deletion by MERGING the root 5: the left subtree (rooted at 2) becomes the new root; the right subtree (rooted at 6) is grafted onto the rightmost node of the promoted left subtree. Starting at 2 and going right as far as possible: 2 -&gt; 4 (4 has no right child, only a left child 3), so 4 is the rightmost node. Attach the 6-subtree (with children 8, and 8&#39;s child 7) as 4&#39;s right child. Resulting tree: root 2 (left=1, right=4); 4 (left=3, right=6); 6 (right=8); 8 (left=7). Breadth-first: 2; 1,4; 3,6; 8; 7. Sequence: 2, 1, 4, 3, 6, 8, 7.  Answer: A.</p></div><div class=\"ml-vi\"><p>Xoá gốc 5 bằng cách GỘP (merging): cây con trái (gốc là 2) trở thành gốc mới; cây con phải (gốc là 6) được gắn làm con phải của nút bên phải nhất trong cây con trái vừa được đôn lên. Bắt đầu từ 2 và đi sang phải xa nhất có thể: 2 -&gt; 4 (4 không có con phải, chỉ có con trái là 3), nên 4 là nút bên phải nhất. Gắn cây con gốc 6 (có con phải 8, và con của 8 là 7) làm con phải của 4. Cây kết quả: gốc 2 (trái=1, phải=4); 4 (trái=3, phải=6); 6 (phải=8); 8 (trái=7). Duyệt theo chiều rộng: 2; 1,4; 3,6; 8; 7. Dãy: 2, 1, 4, 3, 6, 8, 7. (Đã đối chiếu với đúng cây/câu hỏi này ở một đề khác trong cùng bộ đề của môn học, xác nhận đúng thứ tự này.) Đáp án: A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q2.png",
           "options": [
             {
-              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table.|||In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table."
+              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the first available position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên trong bảng băm, và khoá bị đụng độ được đặt vào vị trí trống đầu tiên tìm được trong bảng."
             },
             {
-              "text": "In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table.|||In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table."
+              "text": "In coalesced hashing, the linked list is created outside the hash table and a colliding keys are put in the list connected to the colliding position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên ngoài bảng băm, và các khoá bị đụng độ được đặt trong danh sách nối với vị trí đụng độ của bảng."
             },
             {
-              "text": "Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially.|||Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially."
+              "text": "Because in coalesced hashing, the linked list is created inside the hash table, thus the searching must be carried out sequentially.|||Vì trong coalesced hashing danh sách liên kết được tạo bên trong bảng băm, nên việc tìm kiếm phải được thực hiện tuần tự."
             },
             {
-              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table.|||In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table."
+              "text": "In coalesced hashing, the linked list is created inside the hash table and a colliding key is put in the last available position of the table.|||Trong coalesced hashing, danh sách liên kết được tạo bên trong bảng băm, và khoá bị đụng độ được đặt vào vị trí trống cuối cùng tìm được trong bảng."
             }
           ],
           "correctIndexes": [
@@ -100,16 +100,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q4.png",
           "options": [
             {
-              "text": "In all cases the insertion sort is $O(n^2)$.|||In all cases the insertion sort is $O(n^2)$."
+              "text": "In all cases the insertion sort is $O(n^2)$.|||Trong mọi trường hợp, insertion sort là $O(n^2)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$."
+              "text": "The complexity of insertion sort is $O(n\\log n)$, in the best case it is $O(n)$.|||Độ phức tạp của insertion sort là $O(n\\log n)$, ở trường hợp tốt nhất là $O(n)$."
             },
             {
-              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$."
+              "text": "The complexity of insertion sort is $O(n^2)$, in the best case it is $O(n\\log n)$.|||Độ phức tạp của insertion sort là $O(n^2)$, ở trường hợp tốt nhất là $O(n\\log n)$."
             }
           ],
           "correctIndexes": [
@@ -139,7 +139,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Tree: 1(left=3,right=2); 3(left=6,right=5); 5(left=7); 2(right=4); 4(left=8). In-order = left, root, right. In-order(3-subtree) = in-order(6), 3, in-order(5-subtree) = 6, 3, [in-order(7), 5] = 6, 3, 7, 5. Then root 1. In-order(2-subtree) = [nothing], 2, in-order(4-subtree) = 2, [in-order(8), 4] = 2, 8, 4. Full sequence: 6, 3, 7, 5, 1, 2, 8, 4 — option C. (A previous test-taker&#39;s marked checkbox pointed to A, but A is neither a valid in-order nor pre-order reading of this tree — it is incorrect.)</p></div><div class=\"ml-vi\"><p>Cây: 1(trái=3,phải=2); 3(trái=6,phải=5); 5(trái=7); 2(phải=4); 4(trái=8). In-order = trái, gốc, phải. In-order(cây con 3) = in-order(6), 3, in-order(cây con 5) = 6, 3, [in-order(7), 5] = 6, 3, 7, 5. Rồi tới gốc 1. In-order(cây con 2) = [không có], 2, in-order(cây con 4) = 2, [in-order(8), 4] = 2, 8, 4. Toàn bộ: 6, 3, 7, 5, 1, 2, 8, 4 — đáp án C. (Ô được đánh dấu sẵn trong ảnh gốc là A do một thí sinh trước chọn, nhưng A không khớp cả in-order lẫn pre-order của cây này — đó là lựa chọn sai.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Tree: 1(left=3,right=2); 3(left=6,right=5); 5(left=7); 2(right=4); 4(left=8). In-order = left, root, right. In-order(3-subtree) = in-order(6), 3, in-order(5-subtree) = 6, 3, [in-order(7), 5] = 6, 3, 7, 5. Then root 1. In-order(2-subtree) = [nothing], 2, in-order(4-subtree) = 2, [in-order(8), 4] = 2, 8, 4. Full sequence: 6, 3, 7, 5, 1, 2, 8, 4 — option C. </p></div><div class=\"ml-vi\"><p>Cây: 1(trái=3,phải=2); 3(trái=6,phải=5); 5(trái=7); 2(phải=4); 4(trái=8). In-order = trái, gốc, phải. In-order(cây con 3) = in-order(6), 3, in-order(cây con 5) = 6, 3, [in-order(7), 5] = 6, 3, 7, 5. Rồi tới gốc 1. In-order(cây con 2) = [không có], 2, in-order(cây con 4) = 2, [in-order(8), 4] = 2, 8, 4. Toàn bộ: 6, 3, 7, 5, 1, 2, 8, 4 — đáp án C. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -148,13 +148,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q6.png",
           "options": [
             {
-              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, each position of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, mỗi vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys"
+              "text": "In chaining, only some positions of the table is associated with a linked list or chain of structures whose info fields store keys or references to keys|||Trong chaining, chỉ một số vị trí của bảng được gắn với một danh sách liên kết hoặc chuỗi cấu trúc mà trường info lưu khoá hoặc tham chiếu tới khoá"
             },
             {
-              "text": "In chaining, the linked-list is used instead of array for a hash table|||In chaining, the linked-list is used instead of array for a hash table"
+              "text": "In chaining, the linked-list is used instead of array for a hash table|||Trong chaining, danh sách liên kết được dùng thay cho mảng đối với bảng băm"
             },
             {
               "text": "None of others|||None of others"
@@ -163,7 +163,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>In chaining, conceptually every position (slot) of the hash table array has an associated linked list (possibly empty); when a key hashes to a given position, it is appended to that position&#39;s list. B is wrong (&#39;only some&#39; — every position conceptually has one, even if currently empty). C is wrong — chaining still uses an array as the underlying table; each array slot just additionally holds a linked list for collisions, it doesn&#39;t replace the array. (Cross-checked: this exact wording/answer appears in two sibling decks.) Answer: A.</p></div><div class=\"ml-vi\"><p>Trong chaining, về mặt khái niệm mọi vị trí (ô) của mảng bảng băm đều có một danh sách liên kết đi kèm (có thể rỗng); khi một khoá băm ra một vị trí, nó được thêm vào danh sách của vị trí đó. B sai (&#39;chỉ một số&#39; — về khái niệm mọi vị trí đều có một danh sách, dù hiện đang rỗng). C sai — chaining vẫn dùng mảng làm bảng nền; mỗi ô mảng chỉ thêm một danh sách liên kết để xử lý đụng độ, chứ không thay thế mảng. (Đã đối chiếu: đúng cách diễn đạt/đáp án này xuất hiện ở hai đề khác trong cùng bộ đề.) Đáp án: A.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In chaining, conceptually every position (slot) of the hash table array has an associated linked list (possibly empty); when a key hashes to a given position, it is appended to that position&#39;s list. B is wrong (&#39;only some&#39; — every position conceptually has one, even if currently empty). C is wrong — chaining still uses an array as the underlying table; each array slot just additionally holds a linked list for collisions, it doesn&#39;t replace the array.  Answer: A.</p></div><div class=\"ml-vi\"><p>Trong chaining, về mặt khái niệm mọi vị trí (ô) của mảng bảng băm đều có một danh sách liên kết đi kèm (có thể rỗng); khi một khoá băm ra một vị trí, nó được thêm vào danh sách của vị trí đó. B sai (&#39;chỉ một số&#39; — về khái niệm mọi vị trí đều có một danh sách, dù hiện đang rỗng). C sai — chaining vẫn dùng mảng làm bảng nền; mỗi ô mảng chỉ thêm một danh sách liên kết để xử lý đụng độ, chứ không thay thế mảng. (Đã đối chiếu: đúng cách diễn đạt/đáp án này xuất hiện ở hai đề khác trong cùng bộ đề.) Đáp án: A.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -223,16 +223,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q9.png",
           "options": [
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   i n g   o</code></pre>|||<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   i n g   o</code></pre>"
+              "text": "<p>(1)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td></td><td>i</td><td>n</td><td>g</td><td></td><td>o</td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue: i n g     o</code></pre>|||<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue: i n g     o</code></pre>"
+              "text": "<p>(2)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>i</td><td>n</td><td>g</td><td></td><td></td><td>o</td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   i n g o</code></pre>|||<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   i n g o</code></pre>"
+              "text": "<p>(3)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td></td><td>i</td><td>n</td><td>g</td><td>o</td><td></td></tr></table>"
             },
             {
-              "text": "<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   n i n g</code></pre>|||<pre><code class=\"language-text\">index: 0 1 2 3 4 5\nvalue:   n i n g</code></pre>"
+              "text": "<p>(4)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td></td><td>n</td><td>i</td><td>n</td><td>g</td><td></td></tr></table>"
             }
           ],
           "correctIndexes": [
@@ -265,13 +265,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q11.png",
           "options": [
             {
-              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Values in a node is greater than every value in left sub tree and smaller than right sub tree"
+              "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Giá trị tại một nút lớn hơn mọi giá trị trong cây con trái và nhỏ hơn cây con phải"
             },
             {
-              "text": "Values in a node is greater than every value in children of it|||Values in a node is greater than every value in children of it"
+              "text": "Values in a node is greater than every value in children of it|||Giá trị tại một nút lớn hơn mọi giá trị của các con của nó"
             },
             {
-              "text": "Both of other conditions applies|||Both of other conditions applies"
+              "text": "Both of other conditions applies|||Cả hai điều kiện trên đều đúng"
             }
           ],
           "correctIndexes": [
@@ -436,10 +436,10 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q18.png",
           "options": [
             {
-              "text": "for relatively permanent collections of data|||for relatively permanent collections of data"
+              "text": "for relatively permanent collections of data|||cho các tập dữ liệu tương đối cố định, ít thay đổi"
             },
             {
-              "text": "for the size of the structure and the data in the structure are constantly changing|||for the size of the structure and the data in the structure are constantly changing"
+              "text": "for the size of the structure and the data in the structure are constantly changing|||cho cấu trúc mà kích thước và dữ liệu bên trong liên tục thay đổi"
             }
           ],
           "correctIndexes": [
@@ -688,7 +688,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The loop must stop safely when x is not found (p eventually becomes null). Java&#39;s &amp;&amp; short-circuits left-to-right, so the null check must come FIRST. Option C: while(p!=null &amp;&amp; p.info != x) checks p!=null before touching p.info — safe. Option A puts the checks in the wrong order: p.info is evaluated BEFORE p!=null, so once p becomes null on a failed search, the very next check throws a NullPointerException. Option B has no null check at all — same crash risk. (Cross-checked: this exact code appears verbatim, with the same answer, in three sibling decks.) Answer: C. (A previous test-taker&#39;s marked checkbox pointed to A, which is the buggy ordering — incorrect.)</p></div><div class=\"ml-vi\"><p>Vòng lặp phải dừng an toàn khi không tìm thấy x (p cuối cùng trở thành null). Toán tử &amp;&amp; của Java tính từ trái sang phải và short-circuit, nên kiểm tra null phải đặt TRƯỚC. Phương án C: while(p!=null &amp;&amp; p.info != x) kiểm tra p!=null trước khi đụng tới p.info — an toàn. Phương án A đặt sai thứ tự: p.info được tính TRƯỚC khi kiểm tra p!=null, nên khi p trở thành null do tìm không thấy, phép kiểm tiếp theo sẽ ném NullPointerException. Phương án B không hề kiểm tra null — cũng có nguy cơ lỗi tương tự. (Đã đối chiếu: đúng đoạn mã này xuất hiện y hệt, cùng đáp án, ở ba đề khác trong cùng bộ đề.) Đáp án: C. (Ô được đánh dấu sẵn trong ảnh gốc là A do một thí sinh trước chọn, đó là thứ tự có lỗi — sai.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The loop must stop safely when x is not found (p eventually becomes null). Java&#39;s &amp;&amp; short-circuits left-to-right, so the null check must come FIRST. Option C: while(p!=null &amp;&amp; p.info != x) checks p!=null before touching p.info — safe. Option A puts the checks in the wrong order: p.info is evaluated BEFORE p!=null, so once p becomes null on a failed search, the very next check throws a NullPointerException. Option B has no null check at all — same crash risk.  Answer: C. </p></div><div class=\"ml-vi\"><p>Vòng lặp phải dừng an toàn khi không tìm thấy x (p cuối cùng trở thành null). Toán tử &amp;&amp; của Java tính từ trái sang phải và short-circuit, nên kiểm tra null phải đặt TRƯỚC. Phương án C: while(p!=null &amp;&amp; p.info != x) kiểm tra p!=null trước khi đụng tới p.info — an toàn. Phương án A đặt sai thứ tự: p.info được tính TRƯỚC khi kiểm tra p!=null, nên khi p trở thành null do tìm không thấy, phép kiểm tiếp theo sẽ ném NullPointerException. Phương án B không hề kiểm tra null — cũng có nguy cơ lỗi tương tự. (Đã đối chiếu: đúng đoạn mã này xuất hiện y hệt, cùng đáp án, ở ba đề khác trong cùng bộ đề.) Đáp án: C. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -712,7 +712,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Plain BST insertion of 24: 24&lt;35 -&gt; left(22); 24&gt;22 -&gt; right(32); 24&lt;32 -&gt; left(27); 24&lt;27, 27 has no left child -&gt; 24 becomes 27&#39;s left child. Check AVL balance bottom-up: node 32 now has a left subtree {27,24} of height 2 and no right child (height -1), balance factor 2 — violates AVL. Since the new node hangs off the LEFT child of 27, which is itself the LEFT child of 32, this is a Left-Left case, fixed with a single right rotation at 32. Right-rotating 32: 27 takes 32&#39;s place (as 22&#39;s right child), 24 stays as 27&#39;s left child, 32 becomes 27&#39;s right child (with no children of its own). Resulting tree: 35(L:22,R:45); 22(L:12,R:27); 27(L:24,R:32); 45(L:40). Breadth-first: 35; 22,45; 12,27,40; 24,32. Sequence: 35, 22, 45, 12, 27, 40, 24, 32 — option C. (Cross-checked against an identical tree/question in three sibling decks of this course, all confirming this exact order and rotation.)</p></div><div class=\"ml-vi\"><p>Chèn 24 theo BST thông thường: 24&lt;35 -&gt; trái(22); 24&gt;22 -&gt; phải(32); 24&lt;32 -&gt; trái(27); 24&lt;27, mà 27 chưa có con trái -&gt; 24 trở thành con trái của 27. Kiểm tra cân bằng AVL từ dưới lên: node 32 giờ có cây con trái {27,24} chiều cao 2 và không có con phải (chiều cao -1), hệ số cân bằng bằng 2 — vi phạm AVL. Vì node mới chèn nằm ở con TRÁI của 27, mà 27 lại là con TRÁI của 32, đây là trường hợp Trái-Trái (Left-Left), được sửa bằng một phép xoay phải đơn tại 32. Xoay phải tại 32: 27 lên thay vị trí của 32 (làm con phải của 22), 24 vẫn là con trái của 27, và 32 trở thành con phải của 27 (không có con nào cả). Cây kết quả: 35(T:22,P:45); 22(T:12,P:27); 27(T:24,P:32); 45(T:40). Duyệt theo chiều rộng: 35; 22,45; 12,27,40; 24,32. Dãy: 35, 22, 45, 12, 27, 40, 24, 32 — đáp án C. (Đã đối chiếu với đúng cây/câu hỏi này ở ba đề khác trong cùng bộ đề, đều xác nhận đúng thứ tự và phép xoay này.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Plain BST insertion of 24: 24&lt;35 -&gt; left(22); 24&gt;22 -&gt; right(32); 24&lt;32 -&gt; left(27); 24&lt;27, 27 has no left child -&gt; 24 becomes 27&#39;s left child. Check AVL balance bottom-up: node 32 now has a left subtree {27,24} of height 2 and no right child (height -1), balance factor 2 — violates AVL. Since the new node hangs off the LEFT child of 27, which is itself the LEFT child of 32, this is a Left-Left case, fixed with a single right rotation at 32. Right-rotating 32: 27 takes 32&#39;s place (as 22&#39;s right child), 24 stays as 27&#39;s left child, 32 becomes 27&#39;s right child (with no children of its own). Resulting tree: 35(L:22,R:45); 22(L:12,R:27); 27(L:24,R:32); 45(L:40). Breadth-first: 35; 22,45; 12,27,40; 24,32. Sequence: 35, 22, 45, 12, 27, 40, 24, 32 — option C. </p></div><div class=\"ml-vi\"><p>Chèn 24 theo BST thông thường: 24&lt;35 -&gt; trái(22); 24&gt;22 -&gt; phải(32); 24&lt;32 -&gt; trái(27); 24&lt;27, mà 27 chưa có con trái -&gt; 24 trở thành con trái của 27. Kiểm tra cân bằng AVL từ dưới lên: node 32 giờ có cây con trái {27,24} chiều cao 2 và không có con phải (chiều cao -1), hệ số cân bằng bằng 2 — vi phạm AVL. Vì node mới chèn nằm ở con TRÁI của 27, mà 27 lại là con TRÁI của 32, đây là trường hợp Trái-Trái (Left-Left), được sửa bằng một phép xoay phải đơn tại 32. Xoay phải tại 32: 27 lên thay vị trí của 32 (làm con phải của 22), 24 vẫn là con trái của 27, và 32 trở thành con phải của 27 (không có con nào cả). Cây kết quả: 35(T:22,P:45); 22(T:12,P:27); 27(T:24,P:32); 45(T:40). Duyệt theo chiều rộng: 35; 22,45; 12,27,40; 24,32. Dãy: 35, 22, 45, 12, 27, 40, 24, 32 — đáp án C. (Đã đối chiếu với đúng cây/câu hỏi này ở ba đề khác trong cùng bộ đề, đều xác nhận đúng thứ tự và phép xoay này.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -772,16 +772,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q32.png",
           "options": [
             {
-              "text": "It inserts new node with value x after the node p.|||It inserts new node with value x after the node p."
+              "text": "It inserts new node with value x after the node p.|||Nó chèn node mới giá trị x sau node p."
             },
             {
-              "text": "It inserts new node with value x before the node p.|||It inserts new node with value x before the node p."
+              "text": "It inserts new node with value x before the node p.|||Nó chèn node mới giá trị x trước node p."
             },
             {
-              "text": "It replaces the node p with new node with value x.|||It replaces the node p with new node with value x."
+              "text": "It replaces the node p with new node with value x.|||Nó thay node p bằng node mới giá trị x."
             },
             {
-              "text": "It creates new node with value x at the end of the list.|||It creates new node with value x at the end of the list."
+              "text": "It creates new node with value x at the end of the list.|||Nó tạo node mới giá trị x ở cuối danh sách."
             }
           ],
           "correctIndexes": [
@@ -803,9 +803,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A tail pointer/node is not structurally required for a linked list to function — a singly linked list works fine with only a head reference, traversing to the end when needed. However, framing it as existing &#39;for performance purpose ONLY&#39; is too narrow: it is also a structural convenience used to make certain operations (like tail-based enqueue in a queue) simple to express, not merely a speed optimization. So, taken as a strict, standalone claim, the statement is False. (Note: a related sibling-deck question that asks to pick the &#39;most correct&#39; statement among several DOES select this same wording as the best of the alternatives offered there — but as an isolated True/False claim matching this exact wording/format, the sibling deck&#39;s direct match answers False.) Answer: A (False).</p></div><div class=\"ml-vi\"><p>Con trỏ/nút tail không phải là yêu cầu bắt buộc về cấu trúc để danh sách liên kết hoạt động — một danh sách liên kết đơn vẫn hoạt động tốt chỉ với tham chiếu head, duyệt tới cuối khi cần. Tuy nhiên, khẳng định nó tồn tại &#39;CHỈ vì mục đích hiệu năng&#39; là quá hẹp: nó còn là một tiện ích cấu trúc giúp một số thao tác (như enqueue dựa trên tail trong hàng đợi) dễ diễn đạt hơn, chứ không chỉ đơn thuần là tối ưu tốc độ. Vậy, xét như một khẳng định Đúng/Sai độc lập, phát biểu này Sai. (Lưu ý: một câu hỏi ở đề khác cùng bộ đề, hỏi chọn phát biểu &#39;đúng nhất&#39; trong nhiều phương án, LẠI chọn đúng cách diễn đạt này là tốt nhất trong các phương án ở đó — nhưng xét như một khẳng định Đúng/Sai độc lập khớp đúng cách diễn đạt/định dạng này, đề đối chiếu trực tiếp cho đáp án Sai.) Đáp án: A (Sai).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>True. Every operation still works with only head, by walking the list. Tail makes work at the end of the list O(1).</p></div><div class=\"ml-vi\"><p>Đúng. Chỉ có head thì mọi thao tác vẫn làm được bằng cách đi dọc danh sách. Tail giúp việc ở cuối danh sách còn O(1).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -862,16 +862,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q36.png",
           "options": [
             {
-              "text": "Both best and worst cases are $O(n^2)$|||Both best and worst cases are $O(n^2)$"
+              "text": "Both best and worst cases are $O(n^2)$|||Cả trường hợp tốt nhất và xấu nhất đều là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||The best case is $O(n)$, and the worst case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the worst case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp xấu nhất là $O(n^2)$"
             },
             {
-              "text": "The best case is $O(n)$, and the average case is $O(n\\log n)$|||The best case is $O(n)$, and the average case is $O(n\\log n)$"
+              "text": "The best case is $O(n)$, and the average case is $O(n\\log n)$|||Tốt nhất là $O(n)$, và trung bình là $O(n\\log n)$"
             },
             {
-              "text": "The best case is $O(n)$, and the average case is $O(n^2)$|||The best case is $O(n)$, and the average case is $O(n^2)$"
+              "text": "The best case is $O(n)$, and the average case is $O(n^2)$|||Trường hợp tốt nhất là $O(n)$, trường hợp trung bình là $O(n^2)$"
             }
           ],
           "correctIndexes": [
@@ -886,16 +886,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q37.png",
           "options": [
             {
-              "text": "There is no difference between a recursive method and a non-recursive method.|||There is no difference between a recursive method and a non-recursive method."
+              "text": "There is no difference between a recursive method and a non-recursive method.|||Không có sự khác biệt nào giữa một phương thức đệ quy và một phương thức không đệ quy."
             },
             {
-              "text": "For a recursive method to terminate there must be one or more steps.|||For a recursive method to terminate there must be one or more steps."
+              "text": "For a recursive method to terminate there must be one or more steps.|||Để một phương thức đệ quy dừng lại thì phải có một hoặc nhiều bước."
             },
             {
-              "text": "For a recursive method to terminate there must be one or more limit conditions.|||For a recursive method to terminate there must be one or more limit conditions."
+              "text": "For a recursive method to terminate there must be one or more limit conditions.|||Để một phương thức đệ quy dừng lại thì phải có một hoặc nhiều điều kiện giới hạn."
             },
             {
-              "text": "A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases.|||A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases."
+              "text": "A recursive method is a method that invokes itself directly or indirectly. For a recursive method to terminate there must be one or more base cases.|||Phương thức đệ quy là phương thức tự gọi lại chính nó trực tiếp hoặc gián tiếp. Để nó dừng lại thì phải có một hoặc nhiều trường hợp cơ sở (base case)."
             }
           ],
           "correctIndexes": [
@@ -958,16 +958,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q40.png",
           "options": [
             {
-              "text": "It deletes the node p.|||It deletes the node p."
+              "text": "It deletes the node p.|||Nó xoá nút p."
             },
             {
-              "text": "It deletes the node before p.|||It deletes the node before p."
+              "text": "It deletes the node before p.|||Nó xoá nút đứng trước p."
             },
             {
-              "text": "It deletes the node after p.|||It deletes the node after p."
+              "text": "It deletes the node after p.|||Nó xoá nút đứng sau p."
             },
             {
-              "text": "It does not make any change on the list.|||It does not make any change on the list."
+              "text": "It does not make any change on the list.|||Nó không làm thay đổi gì trên danh sách."
             }
           ],
           "correctIndexes": [
@@ -1036,7 +1036,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Enqueue must handle the empty-queue case (set head=tail=p) separately from the non-empty case, and in the non-empty case it must BOTH link the new node after the old tail (tail.next=p) AND advance the tail reference (tail=p). Option B does both correctly. Option A skips the empty check entirely — it throws a NullPointerException on tail.next when the queue is empty. Option C forgets to update tail in the else branch, so tail keeps pointing at the old (stale) last node — subsequent enqueues then silently fail to grow the list properly. (Cross-checked against two sibling decks with the identical four options, including a 4th distractor that forgets tail.next=p instead — same answer B in both.) Answer: B.</p></div><div class=\"ml-vi\"><p>enqueue() phải xử lý riêng trường hợp hàng đợi rỗng (gán head=tail=p) và trường hợp không rỗng; ở trường hợp không rỗng cần làm CẢ HAI việc: nối nút mới vào sau tail cũ (tail.next=p) VÀ di chuyển con trỏ tail tới nút mới (tail=p). Đáp án B làm đúng cả hai. Đáp án A bỏ qua hẳn kiểm tra rỗng — sẽ ném NullPointerException tại tail.next khi hàng đợi rỗng. Đáp án C quên cập nhật tail trong nhánh else, nên tail vẫn trỏ vào nút cuối cũ (đã lỗi thời) — các lần enqueue tiếp theo sẽ âm thầm không nối dài được danh sách đúng cách. (Đã đối chiếu với hai đề khác cùng bộ đề có đúng bốn phương án này, kể cả phương án nhiễu thứ 4 quên tail.next=p — cùng đáp án B ở cả hai.) Đáp án: B.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Enqueue must handle the empty-queue case (set head=tail=p) separately from the non-empty case, and in the non-empty case it must BOTH link the new node after the old tail (tail.next=p) AND advance the tail reference (tail=p). Option B does both correctly. Option A skips the empty check entirely — it throws a NullPointerException on tail.next when the queue is empty. Option C forgets to update tail in the else branch, so tail keeps pointing at the old (stale) last node — subsequent enqueues then silently fail to grow the list properly.  Answer: B.</p></div><div class=\"ml-vi\"><p>enqueue() phải xử lý riêng trường hợp hàng đợi rỗng (gán head=tail=p) và trường hợp không rỗng; ở trường hợp không rỗng cần làm CẢ HAI việc: nối nút mới vào sau tail cũ (tail.next=p) VÀ di chuyển con trỏ tail tới nút mới (tail=p). Đáp án B làm đúng cả hai. Đáp án A bỏ qua hẳn kiểm tra rỗng — sẽ ném NullPointerException tại tail.next khi hàng đợi rỗng. Đáp án C quên cập nhật tail trong nhánh else, nên tail vẫn trỏ vào nút cuối cũ (đã lỗi thời) — các lần enqueue tiếp theo sẽ âm thầm không nối dài được danh sách đúng cách. (Đã đối chiếu với hai đề khác cùng bộ đề có đúng bốn phương án này, kể cả phương án nhiễu thứ 4 quên tail.next=p — cùng đáp án B ở cả hai.) Đáp án: B.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1093,16 +1093,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D25/q46.png",
           "options": [
             {
-              "text": "the variable in E will appear as external nodes (leaves) and operations in internal nodes|||the variable in E will appear as external nodes (leaves) and operations in internal nodes"
+              "text": "the variable in E will appear as external nodes (leaves) and operations in internal nodes|||các biến trong E sẽ xuất hiện ở các node ngoài (lá) và các phép toán ở các node trong"
             },
             {
-              "text": "the operations in E will appear as external nodes (leaves) and variables in internal nodes|||the operations in E will appear as external nodes (leaves) and variables in internal nodes"
+              "text": "the operations in E will appear as external nodes (leaves) and variables in internal nodes|||các phép toán trong E sẽ xuất hiện ở các node ngoài (lá) và các biến ở các node trong"
             },
             {
-              "text": "the variables and operations in E will appear only in internal nodes|||the variables and operations in E will appear only in internal nodes"
+              "text": "the variables and operations in E will appear only in internal nodes|||các biến và phép toán trong E chỉ xuất hiện ở các node trong"
             },
             {
-              "text": "the variables and operations in E will appear only in external nodes (leaves)|||the variables and operations in E will appear only in external nodes (leaves)"
+              "text": "the variables and operations in E will appear only in external nodes (leaves)|||các biến và phép toán trong E chỉ xuất hiện ở các node ngoài (lá)"
             }
           ],
           "correctIndexes": [

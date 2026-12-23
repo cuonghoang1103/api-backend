@@ -143,7 +143,8 @@ describe('Xem lại bài thi khi đề đổi', { skip: !RUN ? 'cần CSDL tạm
       assert.doesNotMatch(JSON.stringify(d), LO, ten);
       for (const q of d.questions) assert.ok(!q.correctIndexes?.length, `${ten}: lộ đáp án câu ${q.id}`);
     };
-    for (const aiAssisted of [false, true]) {
+    // Phòng CuongMini trước: đang thi tính giờ thì phòng đó khoá (khoaDeDangThi.ts, test ở exam.phongOn.db.test.ts).
+    for (const aiAssisted of [true, false]) {
       const bd = await call(`/${de.id}/attempts`, 'POST', { aiAssisted });
       assert.doesNotMatch(JSON.stringify(bd), LO);
       await call(`/attempts/${bd.attemptId}/progress`, 'PUT', { answers: { [mcq.id]: [1] }, flags: [], idx: 0 });
@@ -172,13 +173,13 @@ describe('Xem lại bài thi khi đề đổi', { skip: !RUN ? 'cần CSDL tạm
       assert.match(JSON.stringify(await call(`/attempts/${a.id}`)), LO, `mô phỏng ${paper.loai} nộp rồi thì có`);
     }
 
-    // Hết giờ không nộp: lượt đó được chụp đề, xem lại có đáp án.
+    // Hết giờ không nộp: máy chủ thu bài đã tự lưu rồi chấm (23/12/2026), có chụp đề, xem lại có đáp án.
     const cu = await prisma.examAttempt.findFirst({ where: { examId: de.id, status: 'IN_PROGRESS', aiAssisted: false, mode: 'STANDARD' } });
     await prisma.examAttempt.update({ where: { id: cu!.id }, data: { expiresAt: new Date(Date.now() - 1000) } });
     await call(`/${de.id}/attempts`, 'POST', {});
     await prisma.examQuestion.update({ where: { id: mcq.id }, data: { prompt: 'Nay là câu khác hẳn', options: [{ text: 'x' }, { text: 'y' }, { text: 'z' }] } });
     const het = await call(`/attempts/${cu!.id}`);
-    assert.equal(het.attempt.status, 'EXPIRED'); assert.equal(het.questions[0].prompt, 'Chọn hai'); assert.deepEqual(het.questions[0].myAnswer, [1]);
+    assert.equal(het.attempt.status, 'GRADED'); assert.equal(het.questions[0].prompt, 'Chọn hai'); assert.deepEqual(het.questions[0].myAnswer, [1]);
     assert.deepEqual(het.questions[0].correctIndexes, [0, 2]); assert.match(JSON.stringify(het), LO);
   });
 

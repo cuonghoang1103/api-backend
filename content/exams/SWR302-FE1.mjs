@@ -1013,16 +1013,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE1-v2/q41.png",
           "options": [
             {
-              "text": "Simple, Meaningful, Achievable, Realistic, Testable|||Simple, Meaningful, Achievable, Realistic, Testable"
+              "text": "Simple, Meaningful, Achievable, Realistic, Testable|||Đơn giản (Simple), Có ý nghĩa (Meaningful), Đạt được (Achievable), Thực tế (Realistic), Kiểm thử được (Testable)"
             },
             {
-              "text": "Specific, Measurable, Attainable, Relevant, Time-sensitive|||Specific, Measurable, Attainable, Relevant, Time-sensitive"
+              "text": "Specific, Measurable, Attainable, Relevant, Time-sensitive|||Cụ thể (Specific), Đo được (Measurable), Đạt được (Attainable), Liên quan (Relevant), Có thời hạn (Time-sensitive)"
             },
             {
-              "text": "Scalable, Maintainable, Accessible, Reliable, Timely|||Scalable, Maintainable, Accessible, Reliable, Timely"
+              "text": "Scalable, Maintainable, Accessible, Reliable, Timely|||Mở rộng được (Scalable), Bảo trì được (Maintainable), Tiếp cận được (Accessible), Đáng tin cậy (Reliable), Kịp thời (Timely)"
             },
             {
-              "text": "Strategic, Marketable, Agile, Responsible, Traceable|||Strategic, Marketable, Agile, Responsible, Traceable"
+              "text": "Strategic, Marketable, Agile, Responsible, Traceable|||Chiến lược (Strategic), Bán được (Marketable), Linh hoạt (Agile), Có trách nhiệm (Responsible), Truy vết được (Traceable)"
             }
           ],
           "correctIndexes": [
@@ -1118,10 +1118,10 @@ export default {
               "text": "Must have, Should have, Could have, Won&#39;t have|||Must have, Should have, Could have, Won&#39;t have"
             },
             {
-              "text": "Mandatory, Optional, Suggested, Withhold|||Mandatory, Optional, Suggested, Withhold"
+              "text": "Mandatory, Optional, Suggested, Withhold|||Bắt buộc, Tuỳ chọn, Đề xuất, Giữ lại"
             },
             {
-              "text": "Minimum, Optimal, Standard, What-if|||Minimum, Optimal, Standard, What-if"
+              "text": "Minimum, Optimal, Standard, What-if|||Tối thiểu, Tối ưu, Tiêu chuẩn, Giả định (What-if)"
             },
             {
               "text": "Must, Should, Could, Will|||Must, Should, Could, Will"

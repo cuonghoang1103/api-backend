@@ -118,7 +118,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2439,
           "prompt": "<div class=\"ml-en\"><p>Choose the appropriate answer among A, B, C, D to fill in the blank;<br/>A：この おちゃは（＿＿＿＿＿＿＿＿＿）ですか。<br/>B：あ、それは 私の です。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống;<br/>A：この おちゃは（＿＿＿＿＿＿＿＿＿）ですか。<br/>B：あ、それは 私の です。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D38/q5.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D38/q6.png",
           "options": [
             {
               "text": "だれ|||だれ"
@@ -142,7 +142,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2439,
           "prompt": "<div class=\"ml-en\"><p>What is the correct Kanji for the word in brackets [ ] below? Choose the correct answer among options A, B, C, D.<br/>A：ミラーさんは 何才ですか。<br/>B：【じゅっさい】です。</p></div><div class=\"ml-vi\"><p>Các từ trong ngoặc [ ] dưới đây có chữ Hán tương ứng như thế nào? Hãy chọn đáp án đúng trong các phương án A, B, C, D.<br/>A：ミラーさんは 何才ですか。<br/>B：【じゅっさい】です。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D38/q6.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D38/q5.png",
           "options": [
             {
               "text": "十才|||十才"
@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 7 in the source deck (same image/content recycled). じゅうにがつ (December) is written 十二月.</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 7 trong đề gốc (cùng ảnh/nội dung được lặp lại). じゅうにがつ (tháng 12) được viết là 十二月.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>じゅうにがつ (December) is written 十二月.</p></div><div class=\"ml-vi\"><p>じゅうにがつ (tháng 12) được viết là 十二月.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -280,7 +280,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 10 in the source deck (same image/content recycled). と = &#39;and&#39; connecting the two days off.</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 10 trong đề gốc (cùng ảnh/nội dung được lặp lại). と = &#39;và&#39; nối hai ngày nghỉ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>と = &#39;and&#39; connecting the two days off.</p></div><div class=\"ml-vi\"><p>と = &#39;và&#39; nối hai ngày nghỉ.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -352,7 +352,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 13 in the source deck (same image/content recycled). 八百 = はっぴゃく (800 yen).</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 13 trong đề gốc (cùng ảnh/nội dung được lặp lại). 八百 = はっぴゃく (800 yên).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>八百 (800) is read はっぴゃく — 八(はち)＋百(ひゃく) undergoes sound change to はっ (small っ, gemination) ＋ぴゃく (semi-voiced). はっびゃく wrongly voices び, はちひゃく keeps the plain (unchanged) reading, はっひゃく is missing the handakuten on ひ→ぴ.</p></div><div class=\"ml-vi\"><p>八百 (800) đọc là はっぴゃく — 八(はち)＋百(ひゃく) biến âm thành はっ (っ nhỏ, trùng âm) ＋ぴゃく (bán trọc âm). はっびゃく nhầm sang âm đục び, はちひゃく giữ nguyên âm chưa biến đổi, はっひゃく thiếu dấu bán trọc ở ひ→ぴ.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 16 in the source deck (same image/content recycled). これは タイの りょうりです。(&#39;This is Thai food.&#39;)</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 16 trong đề gốc (cùng ảnh/nội dung được lặp lại). これは タイの りょうりです。(&#39;Đây là món ăn Thái.&#39;)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>これは タイの りょうりです。(&#39;This is Thai food.&#39;)</p></div><div class=\"ml-vi\"><p>これは タイの りょうりです。(&#39;Đây là món ăn Thái.&#39;)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -496,7 +496,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 19 in the source deck (same image/content recycled). 七日 = なのか (the 7th day of the month).</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 19 trong đề gốc (cùng ảnh/nội dung được lặp lại). 七日 = なのか (ngày 7 trong tháng).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>七日 = なのか (the 7th day of the month).</p></div><div class=\"ml-vi\"><p>七日 = なのか (ngày 7 trong tháng).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -568,7 +568,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 22 in the source deck (same image/content recycled). B answers with a name, so A is asking おなまえは (what&#39;s your name).</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 22 trong đề gốc (cùng ảnh/nội dung được lặp lại). B trả lời bằng tên, nên A đang hỏi おなまえは (tên bạn là gì).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>B answers with a name, so A is asking おなまえは (what&#39;s your name).</p></div><div class=\"ml-vi\"><p>B trả lời bằng tên, nên A đang hỏi おなまえは (tên bạn là gì).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -610,7 +610,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 24 in the source deck (same image/content recycled). ドイツご = &#39;German (language)&#39;. Only 3 options given in the source (A-C).</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 24 trong đề gốc (cùng ảnh/nội dung được lặp lại). ドイツご = &#39;tiếng Đức&#39;. Đề gốc chỉ có 3 đáp án (A-C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>ドイツご = &#39;German (language)&#39;. Only 3 options given in the source (A-C).</p></div><div class=\"ml-vi\"><p>ドイツご = &#39;tiếng Đức&#39;. Đề gốc chỉ có 3 đáp án (A-C).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -826,7 +826,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 33 in the source deck (same image/content recycled). ようか = 八日 (the 8th day of the month).</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 33 trong đề gốc (cùng ảnh/nội dung được lặp lại). ようか = 八日 (ngày 8 trong tháng).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>ようか = 八日 (the 8th day of the month).</p></div><div class=\"ml-vi\"><p>ようか = 八日 (ngày 8 trong tháng).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -868,7 +868,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 35 in the source deck (same image/content recycled). それをください = &#39;please give me that one&#39;. Only 3 options given in the source (A-C).</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 35 trong đề gốc (cùng ảnh/nội dung được lặp lại). それをください = &#39;xin cho tôi cái đó&#39;. Đề gốc chỉ có 3 đáp án (A-C).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>それをください = &#39;please give me that one&#39;. Only 3 options given in the source (A-C).</p></div><div class=\"ml-vi\"><p>それをください = &#39;xin cho tôi cái đó&#39;. Đề gốc chỉ có 3 đáp án (A-C).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -916,7 +916,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Duplicate of question 37 in the source deck (same image/content recycled). こちらこそ is the standard reply to a first-meeting greeting.</p></div><div class=\"ml-vi\"><p>Câu này trùng với câu 37 trong đề gốc (cùng ảnh/nội dung được lặp lại). こちらこそ là câu đáp chuẩn cho lời chào khi mới gặp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>こちらこそ is the standard reply to a first-meeting greeting.</p></div><div class=\"ml-vi\"><p>こちらこそ là câu đáp chuẩn cho lời chào khi mới gặp.</p></div>"
         },
         {
           "kind": "MCQ",

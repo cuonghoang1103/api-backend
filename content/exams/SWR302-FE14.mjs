@@ -533,9 +533,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Prioritization and technically difficult features are analysis risks and time pressure is a validation/management risk; capturing nonfunctional requirements correctly is a writing/specification risk.</p></div><div class=\"ml-vi\"><p>Ưu tiên hoá và tính năng khó kỹ thuật là rủi ro của phân tích, áp lực thời gian là rủi ro thẩm định/quản lý; việc viết đúng các yêu cầu phi chức năng là rủi ro của khâu đặc tả.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book lists &quot;time pressure to proceed despite open issues&quot; as a risk of requirements specification. Prioritization and technically difficult features are analysis risks, and nonfunctional requirements are an elicitation risk. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 32.)</p></div><div class=\"ml-vi\"><p>Sách xếp &quot;áp lực thời gian phải làm tiếp dù còn vấn đề bỏ ngỏ&quot; vào rủi ro của việc đặc tả yêu cầu. Xếp ưu tiên và tính năng khó về kỹ thuật là rủi ro của phân tích, còn yêu cầu phi chức năng là rủi ro của khơi gợi. (Wiegers &amp; Beatty, Software Requirements 3e, chương 32.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1121,9 +1121,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Nonfunctional requirement&quot;, &quot;quality attribute&quot; and &quot;quality of service requirement&quot; are commonly used as synonyms for the -ilities that describe how well the system does what it does.</p></div><div class=\"ml-vi\"><p>&quot;Yêu cầu phi chức năng&quot;, &quot;thuộc tính chất lượng&quot; và &quot;yêu cầu chất lượng dịch vụ&quot; thường được dùng đồng nghĩa, chỉ các đặc tính mô tả hệ thống làm việc tốt đến mức nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Many people use the two terms as synonyms, but the book calls that overly restrictive. Nonfunctional requirements also include constraints and external interface requirements, so quality attributes are only one part of them. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 1.)</p></div><div class=\"ml-vi\"><p>Nhiều người dùng hai từ như một, nhưng sách nói hiểu vậy là quá hẹp. Yêu cầu phi chức năng còn gồm ràng buộc và yêu cầu giao tiếp bên ngoài; thuộc tính chất lượng chỉ là một phần. (Wiegers &amp; Beatty, Software Requirements 3e, chương 1.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1223,9 +1223,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>When individual users disagree, the tie is broken in favour of the favored user class — the class whose satisfaction matters most to the product&#39;s success.</p></div><div class=\"ml-vi\"><p>Khi các người dùng cá nhân bất đồng, ưu tiên được dành cho lớp người dùng được ưu ái — lớp mà sự hài lòng của họ quan trọng nhất với thành công của sản phẩm.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Individual users who disagree belong to one user class, so the product champion or product owner of that class decides. &quot;The favored user class gets preference&quot; is the rule for a conflict between different user classes.</p></div><div class=\"ml-vi\"><p>Các người dùng bất đồng ở đây cùng một nhóm người dùng, nên product champion hoặc product owner của nhóm đó quyết. &quot;Nhóm người dùng được ưu tiên&quot; là quy tắc cho bất đồng giữa các nhóm khác nhau.</p></div>"
         },
         {
           "kind": "MCQ",

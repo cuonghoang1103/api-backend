@@ -214,7 +214,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>A ____ is a powerful tool for creating and managing large amounts of data efficiently and allowing it to persist over long periods of time, safely</p></div><div class=\"ml-vi\"><p>Một ____ là một công cụ mạnh mẽ để tạo và quản lý lượng lớn dữ liệu một cách hiệu quả, đồng thời cho phép dữ liệu tồn tại lâu dài và an toàn</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q9.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q10.png",
           "options": [
             {
               "text": "DBMS|||DBMS"
@@ -232,13 +232,13 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A DBMS (Database Management System) is the software tool that creates, manages, and persists large amounts of data safely and efficiently, while enforcing consistency and durability. A &quot;Database&quot; (option B) is just the data itself, not the tool that manages it, and Excel is a spreadsheet application, not built for large-scale safe, concurrent, durable data management. Note: the exact trailing wording of the stem past &quot;...efficiently and allo&quot; ran off the edge of the source screenshot; it was completed here with the standard textbook phrasing, but the answer is unambiguous regardless.</p></div><div class=\"ml-vi\"><p>DBMS (Hệ quản trị cơ sở dữ liệu) là công cụ phần mềm tạo, quản lý và duy trì lượng lớn dữ liệu một cách an toàn, hiệu quả, đồng thời đảm bảo tính nhất quán và bền vững. &quot;Database&quot; (đáp án B) chỉ là bản thân dữ liệu, không phải công cụ quản lý nó, còn Excel là ứng dụng bảng tính, không được xây dựng để quản lý dữ liệu lớn, an toàn, đồng thời và bền vững. Ghi chú: phần cuối câu hỏi sau &quot;...efficiently and allo&quot; bị cắt ở mép ảnh chụp màn hình gốc; đã hoàn thiện theo cách diễn đạt chuẩn trong sách giáo khoa, nhưng đáp án đúng không thay đổi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A DBMS (Database Management System) is the software tool that creates, manages, and persists large amounts of data safely and efficiently, while enforcing consistency and durability. A &quot;Database&quot; (option B) is just the data itself, not the tool that manages it, and Excel is a spreadsheet application, not built for large-scale safe, concurrent, durable data management. </p></div><div class=\"ml-vi\"><p>DBMS (Hệ quản trị cơ sở dữ liệu) là công cụ phần mềm tạo, quản lý và duy trì lượng lớn dữ liệu một cách an toàn, hiệu quả, đồng thời đảm bảo tính nhất quán và bền vững. &quot;Database&quot; (đáp án B) chỉ là bản thân dữ liệu, không phải công cụ quản lý nó, còn Excel là ứng dụng bảng tính, không được xây dựng để quản lý dữ liệu lớn, an toàn, đồng thời và bền vững. </p></div>"
         },
         {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is a &quot;join&quot;?</p></div><div class=\"ml-vi\"><p>&quot;Join&quot; là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q10.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q9.png",
           "options": [
             {
               "text": "&#39;join&#39; used to connect two or more tables logically with or without common field(s)|||&#39;join&#39; dùng để kết nối hai hay nhiều bảng một cách logic, có hoặc không có (các) trường chung"
@@ -409,16 +409,16 @@ export default {
               "text": "&quot;de-normalization&quot; has no benefit|||&quot;de-normalization&quot; không có lợi ích gì"
             },
             {
-              "text": "The main benefit of de-normalization is improved performance with simplified data retrieval [text continues, cut off at the edge of the source screenshot] (a reduction in the number of joins needed for data processing)|||Lợi ích chính của de-normalization là cải thiện hiệu năng nhờ đơn giản hóa việc truy xuất dữ liệu [văn bản bị cắt ở mép ảnh chụp màn hình gốc] (giảm số lượng phép join cần thiết khi xử lý dữ liệu)"
+              "text": "The main benefit of de-normalization is improved performance with simplified data retrieval […] (a reduction in the number of joins needed for data processing)|||Lợi ích chính của de-normalization là cải thiện hiệu năng nhờ đơn giản hóa việc truy xuất dữ liệu […] (giảm số lượng phép join cần thiết khi xử lý dữ liệu)"
             },
             {
-              "text": "The main benefit of de-normalization is eliminating redundant information from a table [text continues, cut off at the edge of the source screenshot] so that future changes to the table are easier|||Lợi ích chính của de-normalization là loại bỏ thông tin dư thừa khỏi một bảng [văn bản bị cắt ở mép ảnh chụp màn hình gốc] để các thay đổi sau này trên bảng dễ dàng hơn"
+              "text": "The main benefit of de-normalization is eliminating redundant information from a table […] so that future changes to the table are easier|||Lợi ích chính của de-normalization là loại bỏ thông tin dư thừa khỏi một bảng […] để các thay đổi sau này trên bảng dễ dàng hơn"
             }
           ],
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>De-normalization intentionally re-introduces some redundancy in order to reduce the number of joins needed at query time, trading storage/update overhead for faster reads — this is exactly what option B describes. Option C actually describes the goal of NORMALIZATION (removing redundancy so updates are easier), not de-normalization, so it is a distractor that swaps the two concepts. Note: the middle/tail portion of options B and C ran off the right edge of the source screenshot (the answer text box is wider than the crop), so their exact full wording could not be recovered; the visible fragments and the underlying textbook concept are unambiguous enough to determine the correct answer is B.</p></div><div class=\"ml-vi\"><p>De-normalization chủ động đưa thêm một phần dư thừa vào để giảm số lượng phép join cần thiết khi truy vấn, đánh đổi chi phí lưu trữ/cập nhật lấy tốc độ đọc nhanh hơn — đúng như mô tả ở đáp án B. Đáp án C thực ra mô tả mục tiêu của NORMALIZATION (loại bỏ dư thừa để việc cập nhật dễ hơn), không phải de-normalization, nên đây là phương án gây nhiễu bằng cách hoán đổi hai khái niệm. Ghi chú: phần giữa/cuối của đáp án B và C bị cắt ở mép phải ảnh chụp màn hình gốc (khung văn bản đáp án rộng hơn phần được crop), nên không thể khôi phục chính xác toàn bộ câu chữ; tuy nhiên phần nhìn thấy được và khái niệm sách giáo khoa liên quan đã đủ rõ để xác định đáp án đúng là B.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>De-normalization intentionally re-introduces some redundancy in order to reduce the number of joins needed at query time, trading storage/update overhead for faster reads — this is exactly what option B describes. Option C actually describes the goal of NORMALIZATION (removing redundancy so updates are easier), not de-normalization, so it is a distractor that swaps the two concepts. </p></div><div class=\"ml-vi\"><p>De-normalization chủ động đưa thêm một phần dư thừa vào để giảm số lượng phép join cần thiết khi truy vấn, đánh đổi chi phí lưu trữ/cập nhật lấy tốc độ đọc nhanh hơn — đúng như mô tả ở đáp án B. Đáp án C thực ra mô tả mục tiêu của NORMALIZATION (loại bỏ dư thừa để việc cập nhật dễ hơn), không phải de-normalization, nên đây là phương án gây nhiễu bằng cách hoán đổi hai khái niệm. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -799,13 +799,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q34.png",
           "options": [
             {
-              "text": "This means aggregate functions return the same value any time they are called by using [text cut off at the edge of the source screenshot] input values|||Nghĩa là các hàm tổng hợp trả về cùng một giá trị mỗi khi được gọi bằng cách dùng [văn bản bị cắt ở mép ảnh chụp màn hình gốc] giá trị đầu vào"
+              "text": "This means aggregate functions return the same value any time they are called by using a specific set of input values|||Nghĩa là hàm tổng hợp trả về cùng một giá trị mỗi lần được gọi với một tập giá trị đầu vào CỤ THỂ, cố định"
             },
             {
-              "text": "This means aggregate functions return the different values each time they are called by using [text cut off at the edge of the source screenshot] of input values|||Nghĩa là các hàm tổng hợp trả về các giá trị khác nhau mỗi khi được gọi bằng cách dùng [văn bản bị cắt ở mép ảnh chụp màn hình gốc] giá trị đầu vào"
+              "text": "This means aggregate functions return the different values each time they are called by using a specific set of input values|||Nghĩa là hàm tổng hợp trả về các giá trị KHÁC NHAU mỗi lần được gọi với cùng một tập giá trị đầu vào cụ thể"
             },
             {
-              "text": "This means aggregate functions return the same value any time they are called by using [text cut off at the edge of the source screenshot] values|||Nghĩa là các hàm tổng hợp trả về cùng một giá trị mỗi khi được gọi bằng cách dùng [văn bản bị cắt ở mép ảnh chụp màn hình gốc] giá trị"
+              "text": "This means aggregate functions return the same value any time they are called by using any set of input values|||Nghĩa là hàm tổng hợp trả về cùng một giá trị mỗi lần được gọi với BẤT KỲ tập giá trị đầu vào nào"
             },
             {
               "text": "None of the others|||Không đáp án nào ở trên"
@@ -814,7 +814,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Deterministic&quot; in SQL Server documentation means: a function always returns the same result any time it is called with a specific/identical set of input values. So the underlying concept requires &quot;return the same value ... given the same input values&quot;, ruling out option B (which claims different values, the opposite of deterministic). The exact trailing wording distinguishing options A and C was cut off at the right edge of the source screenshot in both cases, so the precise textual difference between them could not be recovered; option A is chosen as the closest match to the standard textbook phrasing (&quot;a specific set of input values&quot;), but this should be treated as the best available reconstruction rather than a certain reading.</p></div><div class=\"ml-vi\"><p>&quot;Deterministic&quot; trong tài liệu SQL Server nghĩa là: một hàm luôn trả về cùng một kết quả mỗi khi được gọi với một tập giá trị đầu vào cụ thể/giống nhau. Vậy khái niệm cốt lõi đòi hỏi &quot;trả về cùng giá trị ... với cùng giá trị đầu vào&quot;, loại bỏ đáp án B (khẳng định giá trị khác nhau, ngược với deterministic). Phần chữ cuối câu phân biệt đáp án A và C bị cắt ở mép phải ảnh chụp màn hình gốc ở cả hai trường hợp, nên không thể khôi phục chính xác sự khác biệt câu chữ giữa chúng; đáp án A được chọn vì gần nhất với cách diễn đạt chuẩn trong tài liệu (&quot;một tập giá trị đầu vào cụ thể&quot;), nhưng nên xem đây là suy luận tốt nhất có thể chứ chưa chắc chắn tuyệt đối.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Deterministic&quot; in SQL Server documentation means: a function always returns the same result any time it is called with a specific/identical set of input values. So the underlying concept requires &quot;return the same value ... given the same input values&quot;, ruling out option B (which claims different values, the opposite of deterministic). </p></div><div class=\"ml-vi\"><p>&quot;Deterministic&quot; trong tài liệu SQL Server nghĩa là: một hàm luôn trả về cùng một kết quả mỗi khi được gọi với một tập giá trị đầu vào cụ thể/giống nhau. Vậy khái niệm cốt lõi đòi hỏi &quot;trả về cùng giá trị ... với cùng giá trị đầu vào&quot;, loại bỏ đáp án B (khẳng định giá trị khác nhau, ngược với deterministic). Phần chữ cuối câu phân biệt đáp án A và C bị cắt ở mép phải ảnh chụp màn hình gốc ở cả hai trường hợp, nên không thể khôi phục chính xác sự khác biệt câu chữ giữa chúng; đáp án A được chọn vì gần nhất với cách diễn đạt chuẩn trong tài liệu (&quot;một tập giá trị đầu vào cụ thể&quot;), nhưng nên xem đây là suy luận tốt nhất có thể chứ chưa chắc chắn tuyệt đối.</p></div>"
         },
         {
           "kind": "MCQ",

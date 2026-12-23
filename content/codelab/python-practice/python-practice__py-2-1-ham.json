@@ -1,0 +1,399 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-2-1-ham",
+  "lesson": {
+    "course": "python",
+    "slug": "py-2-1-ham"
+  },
+  "exercises": [
+    {
+      "title": "Which call works, and what comes back?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "parameters",
+        "keyword-only",
+        "*args"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Read the definitions, then decide for each call.</p>\n<pre><code class=\"language-python\">def fee(kg, per_kg=4, *, express=False):\n    price = 15 + kg * per_kg\n    return price * 2 if express else price\n\n\ndef note(text):\n    text = text + \"!\"\n\n\ndef both(*args, **kwargs):\n    return args, kwargs</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đọc các định nghĩa rồi xét từng lời gọi.</p>\n<pre><code class=\"language-python\">def fee(kg, per_kg=4, *, express=False):\n    price = 15 + kg * per_kg\n    return price * 2 if express else price\n\n\ndef note(text):\n    text = text + \"!\"\n\n\ndef both(*args, **kwargs):\n    return args, kwargs</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "A star alone in the parameter list: everything behind it needs its name.|||Dấu sao đứng một mình trong danh sách tham số: mọi thứ sau nó phải ghi tên.",
+        "An empty dict is shown as <code>{}</code>.|||Dict rỗng hiện là <code>{}</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which call works, and what comes back?\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which call works, and what comes back?: answers\n\n1. fee(2)  ->  23\n2. fee(per_kg=1, kg=5)  ->  20\n3. fee(2, 4, True)  ->  TypeError\n4. fee(2, express=True)  ->  46\n5. note(\"hi\") is None  ->  True\n6. both(1, 2, a=3)  ->  ((1, 2), {'a': 3})\n7. both(*[1, 2])  ->  ((1, 2), {})\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>fee(2)</code> → <code>23</code>: 15 + 2 * 4.</li><li><code>fee(per_kg=1, kg=5)</code> → <code>20</code>: Named arguments may stand in any order.</li><li><code>fee(2, 4, True)</code> → <code>TypeError</code>: <code>express</code> stands behind the star and must be named.</li><li><code>fee(2, express=True)</code> → <code>46</code>: Twice 23.</li><li><code>note(\"hi\") is None</code> → <code>True</code>: Without <code>return</code> the result is None.</li><li><code>both(1, 2, a=3)</code> → <code>((1, 2), {'a': 3})</code>: Positions go into a tuple, names into a dict.</li><li><code>both(*[1, 2])</code> → <code>((1, 2), {})</code>: In the call the star spreads the list.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>fee(2)</code> → <code>23</code>: 15 + 2 * 4.</li><li><code>fee(per_kg=1, kg=5)</code> → <code>20</code>: Ghi tên thì thứ tự nào cũng được.</li><li><code>fee(2, 4, True)</code> → <code>TypeError</code>: <code>express</code> nằm sau dấu sao nên phải ghi tên.</li><li><code>fee(2, express=True)</code> → <code>46</code>: Hai lần 23.</li><li><code>note(\"hi\") is None</code> → <code>True</code>: Không có <code>return</code> thì kết quả là None.</li><li><code>both(1, 2, a=3)</code> → <code>((1, 2), {'a': 3})</code>: Vị trí vào tuple, tên vào dict.</li><li><code>both(*[1, 2])</code> → <code>((1, 2), {})</code>: Trong lời gọi, dấu sao rải list ra.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">def fee(kg, per_kg=4, *, express=False):\n    price = 15 + kg * per_kg\n    return price * 2 if express else price\n\n\ndef note(text):\n    text = text + \"!\"\n\n\ndef both(*args, **kwargs):\n    return args, kwargs</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "fee(2)"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "fee(per_kg=1, kg=5)"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "fee(2, 4, True)"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "fee(2, express=True)"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "note(\"hi\") is None"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "both(1, 2, a=3)"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "both(*[1, 2])"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "23"
+              ],
+              "d2.r": [
+                "20"
+              ],
+              "d3.r": [
+                "TypeError"
+              ],
+              "d4.r": [
+                "46"
+              ],
+              "d5.r": [
+                "True"
+              ],
+              "d6.r": [
+                "((1, 2), {'a': 3})",
+                "((1, 2), {\"a\": 3})",
+                "((1,2),{'a': 3})",
+                "((1,2),{\"a\": 3})"
+              ],
+              "d7.r": [
+                "((1, 2), {})",
+                "((1,2),{})"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>fee(2)</code> → <code>23</code>: 15 + 2 * 4.</li><li><code>fee(per_kg=1, kg=5)</code> → <code>20</code>: Named arguments may stand in any order.</li><li><code>fee(2, 4, True)</code> → <code>TypeError</code>: <code>express</code> stands behind the star and must be named.</li><li><code>fee(2, express=True)</code> → <code>46</code>: Twice 23.</li><li><code>note(\"hi\") is None</code> → <code>True</code>: Without <code>return</code> the result is None.</li><li><code>both(1, 2, a=3)</code> → <code>((1, 2), {'a': 3})</code>: Positions go into a tuple, names into a dict.</li><li><code>both(*[1, 2])</code> → <code>((1, 2), {})</code>: In the call the star spreads the list.</li></ol><p><i>VI</i></p><ol><li><code>fee(2)</code> → <code>23</code>: 15 + 2 * 4.</li><li><code>fee(per_kg=1, kg=5)</code> → <code>20</code>: Ghi tên thì thứ tự nào cũng được.</li><li><code>fee(2, 4, True)</code> → <code>TypeError</code>: <code>express</code> nằm sau dấu sao nên phải ghi tên.</li><li><code>fee(2, express=True)</code> → <code>46</code>: Hai lần 23.</li><li><code>note(\"hi\") is None</code> → <code>True</code>: Không có <code>return</code> thì kết quả là None.</li><li><code>both(1, 2, a=3)</code> → <code>((1, 2), {'a': 3})</code>: Vị trí vào tuple, tên vào dict.</li><li><code>both(*[1, 2])</code> → <code>((1, 2), {})</code>: Trong lời gọi, dấu sao rải list ra.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Overlooking that <code>note</code> returns nothing.|||Không để ý <code>note</code> chẳng trả về gì."
+        },
+        {
+          "loi": "Answering <code>([1, 2], {})</code> for the last line.|||Trả lời <code>([1, 2], {})</code> cho dòng cuối."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A function with sensible defaults",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "default values",
+        "keyword-only",
+        "return"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Many places in the program show amounts. One function with good defaults keeps them all alike.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>money(amount, currency=\"VND\", *, sign=False)</code> returns <code>45,000 VND</code>.</li>\n  <li>Another currency can be given by position or by name: <code>money(12, \"USD\")</code> → <code>12 USD</code>.</li>\n  <li><code>sign=True</code> puts a <code>+</code> in front of positive amounts; 0 and negative amounts stay as they are.</li>\n  <li><code>sign</code> can only be given by name.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhiều chỗ trong chương trình hiện số tiền. Một hàm có mặc định tốt sẽ giữ cho tất cả giống nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>money(amount, currency=\"VND\", *, sign=False)</code> trả về <code>45,000 VND</code>.</li>\n  <li>Loại tiền khác truyền theo vị trí hay theo tên đều được: <code>money(12, \"USD\")</code> → <code>12 USD</code>.</li>\n  <li><code>sign=True</code> thêm dấu <code>+</code> trước số dương; số 0 và số âm giữ nguyên.</li>\n  <li><code>sign</code> chỉ được truyền bằng tên.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "money(45000)",
+          "output": "'45,000 VND'"
+        },
+        {
+          "input": "[money(12, \"USD\"), money(1200, currency=\"USD\")]",
+          "output": "['12 USD', '1,200 USD']"
+        },
+        {
+          "input": "[money(5000, sign=True), money(-5000, sign=True), money(-5000)]",
+          "output": "['+5,000 VND', '-5,000 VND', '-5,000 VND']"
+        }
+      ],
+      "hintsJson": [
+        "The star stands alone between <code>currency</code> and <code>sign</code>.|||Dấu sao đứng một mình giữa <code>currency</code> và <code>sign</code>.",
+        "Return the text; do not print it.|||Trả về chuỗi, đừng in ra."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def money(amount, currency, sign):\n    print(f\"{amount} {currency}\")\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def money(amount, currency=\"VND\", *, sign=False):\n    plus = \"+\" if sign and amount > 0 else \"\"\n    return f\"{plus}{amount:,} {currency}\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>money(1, \"VND\", True)</code> would run without the star, and nobody could see what <code>True</code> means. The star makes the call explain itself.</p>",
+      "solutionExplanationHtmlVi": "<p>Không có dấu sao thì <code>money(1, \"VND\", True)</code> vẫn chạy, và không ai đoán được <code>True</code> nghĩa là gì. Dấu sao buộc lời gọi phải tự giải thích.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "money(45000)",
+            "goi": "money(45000)",
+            "mongDoi": "'45,000 VND'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "[money(12, \"USD\"), money(1200, currency=\"USD\")]",
+            "goi": "[money(12, \"USD\"), money(1200, currency=\"USD\")]",
+            "mongDoi": "['12 USD', '1,200 USD']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "with sign",
+              "vi": "có dấu"
+            },
+            "goi": "[money(5000, sign=True), money(-5000, sign=True), money(-5000)]",
+            "mongDoi": "['+5,000 VND', '-5,000 VND', '-5,000 VND']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "zero has no sign",
+              "vi": "số 0 không có dấu"
+            },
+            "goi": "money(0, sign=True)",
+            "an": true,
+            "mongDoi": "'0 VND'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "sign without its name",
+              "vi": "truyền sign không kèm tên"
+            },
+            "goi": "money(1, \"VND\", True)",
+            "nem": "TypeError",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>print</code> instead of <code>return</code>: the caller gets None.|||Dùng <code>print</code> thay vì <code>return</code>: nơi gọi nhận None."
+        },
+        {
+          "loi": "The format <code>{amount:+,}</code> also puts a plus in front of 0.|||Định dạng <code>{amount:+,}</code> thêm cả dấu cộng trước số 0."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Pass functions around: a small rule engine",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "functions as values",
+        "closure"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>An order has to pass several checks. New checks come every month, so the checks are functions in a list.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A check is a function that receives the order and returns an error text, or <code>None</code> if everything is fine.</li>\n  <li><code>first_problem(order, checks)</code> returns the text of the first check that complains, or <code>None</code>. Later checks are not called any more.</li>\n  <li><code>max_weight(limit)</code> <strong>returns a check</strong>: <code>too heavy: 45 kg</code> if <code>order[\"kg\"]</code> is greater than <code>limit</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một đơn hàng phải qua vài phép kiểm. Tháng nào cũng có phép kiểm mới, nên các phép kiểm là những hàm nằm trong một list.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi phép kiểm là một hàm nhận đơn hàng và trả về chuỗi báo lỗi, hoặc <code>None</code> nếu ổn.</li>\n  <li><code>first_problem(order, checks)</code> trả về chuỗi của phép kiểm đầu tiên báo lỗi, hoặc <code>None</code>. Các phép kiểm sau không được gọi nữa.</li>\n  <li><code>max_weight(limit)</code> <strong>trả về một phép kiểm</strong>: <code>too heavy: 45 kg</code> nếu <code>order[\"kg\"]</code> lớn hơn <code>limit</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "first_problem({\"kg\": 45}, [max_weight(40)])",
+          "output": "'too heavy: 45 kg'"
+        },
+        {
+          "input": "[first_problem({\"kg\": 40}, [max_weight(40)]), first_problem({\"kg\": 5}, [])]",
+          "output": "[None, None]"
+        },
+        {
+          "input": "first_problem({}, [lambda o: None, lambda o: \"no city\", lambda o: \"second\"])",
+          "output": "'no city'"
+        }
+      ],
+      "hintsJson": [
+        "<code>max_weight(40)</code> must give back something that can be called with an order.|||<code>max_weight(40)</code> phải trả về một thứ gọi được với đơn hàng.",
+        "Define a function inside the function and return it without parentheses.|||Định nghĩa một hàm bên trong hàm rồi trả nó ra, không kèm ngoặc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def first_problem(order, checks):\n    return None\n\n\ndef max_weight(limit):\n    return None\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def first_problem(order, checks):\n    for check in checks:\n        # no parentheses in the list, here we call it\n        problem = check(order)\n        if problem is not None:\n            return problem\n    return None\n\n\ndef max_weight(limit):\n    def check(order):                     # remembers limit\n        if order[\"kg\"] > limit:\n            return f\"too heavy: {order['kg']} kg\"\n        return None\n    return check\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Whoever adds a rule writes one function and one entry in a list. The loop never changes. Chapter 2 ends with a lab that builds a price calculator in the same way.</p>",
+      "solutionExplanationHtmlVi": "<p>Ai thêm luật thì viết một hàm và thêm một mục vào list. Vòng lặp không bao giờ đổi. Cuối Chương 2 có bài lab dựng bộ tính giá theo đúng cách này.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "first_problem({\"kg\": 45}, [max_weight(40)])",
+            "goi": "first_problem({\"kg\": 45}, [max_weight(40)])",
+            "mongDoi": "'too heavy: 45 kg'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fine, and no checks",
+              "vi": "ổn, và không có phép kiểm nào"
+            },
+            "goi": "[first_problem({\"kg\": 40}, [max_weight(40)]), first_problem({\"kg\": 5}, [])]",
+            "mongDoi": "[None, None]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the first complaint counts",
+              "vi": "lấy lỗi đầu tiên"
+            },
+            "goi": "first_problem({}, [lambda o: None, lambda o: \"no city\", lambda o: \"second\"])",
+            "mongDoi": "'no city'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "later checks are not called",
+              "vi": "phép kiểm sau không được gọi"
+            },
+            "goi": "(first_problem({}, [a, b]), seen)",
+            "truoc": "seen = []\ndef a(o):\n    seen.append(\"a\")\n    return \"stop\"\ndef b(o):\n    seen.append(\"b\")\n",
+            "an": true,
+            "mongDoi": "('stop', ['a'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two limits at the same time",
+              "vi": "hai giới hạn cùng lúc"
+            },
+            "goi": "[first_problem({\"kg\": 15}, [small]), first_problem({\"kg\": 25}, [small]), first_problem({\"kg\": 5}, [big])]",
+            "truoc": "small = max_weight(20)\nbig = max_weight(10)",
+            "an": true,
+            "mongDoi": "[None, 'too heavy: 25 kg', None]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>[check(order) for check in checks]</code> calls all checks, also after a hit.|||<code>[check(order) for check in checks]</code> gọi mọi phép kiểm, kể cả khi đã có lỗi."
+        },
+        {
+          "loi": "<code>return check(order)</code> in <code>max_weight</code>: there is no order yet.|||<code>return check(order)</code> trong <code>max_weight</code>: lúc đó chưa có đơn hàng nào."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

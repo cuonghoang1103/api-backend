@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The verb/adjective ほしい (&quot;want&quot;) takes が to mark the desired object: 「パソコンがほしい」= &quot;I want a computer.&quot; を is used with action verbs (買う, etc.), not with ほしい. No checkbox was pre-marked on the source image for this item.</p></div><div class=\"ml-vi\"><p>Tính từ ほしい (&quot;muốn có&quot;) đi với trợ từ が để đánh dấu vật muốn có: 「パソコンがほしい」= &quot;Tôi muốn có máy tính.&quot; を dùng với động từ hành động (買う...), không dùng với ほしい. Ảnh gốc không tô sẵn đáp án nào cho câu này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The verb/adjective ほしい (&quot;want&quot;) takes が to mark the desired object: 「パソコンがほしい」= &quot;I want a computer.&quot; を is used with action verbs (買う, etc.), not with ほしい. </p></div><div class=\"ml-vi\"><p>Tính từ ほしい (&quot;muốn có&quot;) đi với trợ từ が để đánh dấu vật muốn có: 「パソコンがほしい」= &quot;Tôi muốn có máy tính.&quot; を dùng với động từ hành động (買う...), không dùng với ほしい. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -112,7 +112,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>と here marks a companion: 「すずきさんと きょうとへ行きます」= &quot;(I) go to Kyoto with Mr./Ms. Suzuki.&quot; か would need a second alternative noun to make sense (X か Y), which is absent here; に would duplicate the direction marker へ already in the sentence. Note: the source UI pre-marked option A (か), but that does not form a coherent sentence — verified by grammar.</p></div><div class=\"ml-vi\"><p>と ở đây đánh dấu người đi cùng: 「すずきさんと きょうとへ行きます」= &quot;(Tôi) đi Kyoto cùng anh/chị Suzuki.&quot; か cần có một danh từ thứ hai để tạo cấu trúc lựa chọn (X か Y), nhưng câu này không có; に sẽ trùng chức năng với へ đã có sẵn trong câu. Lưu ý: giao diện gốc tô sẵn đáp án A (か), nhưng phương án đó không tạo thành câu hợp lý — đã tự kiểm lại theo ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>と here marks a companion: 「すずきさんと きょうとへ行きます」= &quot;(I) go to Kyoto with Mr./Ms. Suzuki.&quot; か would need a second alternative noun to make sense (X か Y), which is absent here; に would duplicate the direction marker へ already in the sentence. </p></div><div class=\"ml-vi\"><p>と ở đây đánh dấu người đi cùng: 「すずきさんと きょうとへ行きます」= &quot;(Tôi) đi Kyoto cùng anh/chị Suzuki.&quot; か cần có một danh từ thứ hai để tạo cấu trúc lựa chọn (X か Y), nhưng câu này không có; に sẽ trùng chức năng với へ đã có sẵn trong câu. Lưu ý: giao diện gốc tô sẵn đáp án A (か), nhưng phương án đó không tạo thành câu hợp lý — đã tự kiểm lại theo ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -160,7 +160,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>きれい is a na-adjective; its negative form is きれいじゃありません (or きれいではありません). &quot;きれいなじゃありません&quot; incorrectly keeps the attributive な before じゃ, and &quot;きれくないです&quot; wrongly conjugates it as an i-adjective. Note: the source UI pre-marked option C, which has the extra な and is grammatically wrong — verified by grammar.</p></div><div class=\"ml-vi\"><p>きれい là tính từ đuôi な (na-adjective); thể phủ định là きれいじゃありません (hoặc きれいではありません). &quot;きれいなじゃありません&quot; sai vì giữ lại な trước じゃ, còn &quot;きれくないです&quot; sai vì chia theo kiểu tính từ đuôi い. Lưu ý: giao diện gốc tô sẵn đáp án C, vốn thừa な và sai ngữ pháp — đã tự kiểm lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>きれい is a na-adjective; its negative form is きれいじゃありません (or きれいではありません). &quot;きれいなじゃありません&quot; incorrectly keeps the attributive な before じゃ, and &quot;きれくないです&quot; wrongly conjugates it as an i-adjective. </p></div><div class=\"ml-vi\"><p>きれい là tính từ đuôi な (na-adjective); thể phủ định là きれいじゃありません (hoặc きれいではありません). &quot;きれいなじゃありません&quot; sai vì giữ lại な trước じゃ, còn &quot;きれくないです&quot; sai vì chia theo kiểu tính từ đuôi い. Lưu ý: giao diện gốc tô sẵn đáp án C, vốn thừa な và sai ngữ pháp — đã tự kiểm lại.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -208,7 +208,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>まいつき (&quot;every month&quot;) is written 毎月. 侮 (&quot;to insult&quot;, different radical from 毎) and 丹 (&quot;cinnabar/red&quot;, unrelated to 月) are both wrong substitutions — confirmed by zooming into the source image. Note: the source UI pre-marked option A (侮月), which uses the wrong first character — verified by kanji analysis.</p></div><div class=\"ml-vi\"><p>まいつき (&quot;hàng tháng&quot;) viết là 毎月. 侮 (&quot;sỉ nhục&quot;, khác bộ thủ với 毎) và 丹 (&quot;đan/đỏ&quot;, không liên quan đến 月) đều là các chữ thay thế sai — đã phóng to ảnh gốc để xác nhận. Lưu ý: giao diện gốc tô sẵn đáp án A (侮月), dùng sai chữ đầu tiên — đã tự kiểm lại theo phân tích chữ Hán.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>まいつき (&quot;every month&quot;) is written 毎月. 侮 (&quot;to insult&quot;, different radical from 毎) and 丹 (&quot;cinnabar/red&quot;, unrelated to 月) are both wrong substitutions — confirmed by zooming into the source image. </p></div><div class=\"ml-vi\"><p>まいつき (&quot;hàng tháng&quot;) viết là 毎月. 侮 (&quot;sỉ nhục&quot;, khác bộ thủ với 毎) và 丹 (&quot;đan/đỏ&quot;, không liên quan đến 月) đều là các chữ thay thế sai — đã phóng to ảnh gốc để xác nhận. Lưu ý: giao diện gốc tô sẵn đáp án A (侮月), dùng sai chữ đầu tiên — đã tự kiểm lại theo phân tích chữ Hán.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>の here expresses &quot;within&quot;: 「かんこくのどこ」= &quot;where within Korea&quot;, i.e. &quot;Whereabouts in Korea is Seoul?&quot; Note: the source UI pre-marked option A (も, &quot;also&quot;), which does not fit this sentence — verified by grammar.</p></div><div class=\"ml-vi\"><p>の ở đây diễn tả &quot;trong phạm vi&quot;: 「かんこくのどこ」= &quot;ở đâu trong (phạm vi) Hàn Quốc&quot;, tức &quot;Seoul nằm ở đâu trong Hàn Quốc?&quot; Lưu ý: giao diện gốc tô sẵn đáp án A (も, &quot;cũng&quot;), không phù hợp với câu này — đã tự kiểm lại theo ngữ pháp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>の here expresses &quot;within&quot;: 「かんこくのどこ」= &quot;where within Korea&quot;, i.e. &quot;Whereabouts in Korea is Seoul?&quot; </p></div><div class=\"ml-vi\"><p>の ở đây diễn tả &quot;trong phạm vi&quot;: 「かんこくのどこ」= &quot;ở đâu trong (phạm vi) Hàn Quốc&quot;, tức &quot;Seoul nằm ở đâu trong Hàn Quốc?&quot; Lưu ý: giao diện gốc tô sẵn đáp án A (も, &quot;cũng&quot;), không phù hợp với câu này — đã tự kiểm lại theo ngữ pháp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -256,7 +256,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>かんたん(な) means &quot;simple/easy&quot;. Note: the source UI pre-marked option C (&quot;Khó&quot; = difficult), which is the opposite meaning — verified by vocabulary.</p></div><div class=\"ml-vi\"><p>かんたん(な) nghĩa là &quot;đơn giản/dễ&quot;. Lưu ý: giao diện gốc tô sẵn đáp án C (&quot;Khó&quot;), là nghĩa trái ngược — đã tự kiểm lại theo từ vựng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>かんたん(な) means &quot;simple/easy&quot;. </p></div><div class=\"ml-vi\"><p>かんたん(な) nghĩa là &quot;đơn giản/dễ&quot;. Lưu ý: giao diện gốc tô sẵn đáp án C (&quot;Khó&quot;), là nghĩa trái ngược — đã tự kiểm lại theo từ vựng.</p></div>"
         },
         {
           "kind": "MCQ",

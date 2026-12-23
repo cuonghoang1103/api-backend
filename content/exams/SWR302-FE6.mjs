@@ -111,9 +111,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Stakeholders include customers who are not necessarily users, such as legal staff, auditors, suppliers, and investors.</p></div><div class=\"ml-vi\"><p>Bên liên quan bao gồm cả khách hàng không nhất thiết là người dùng, như nhân viên pháp lý, kiểm toán, nhà cung cấp và nhà đầu tư.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Customers are a subset of stakeholders. Legal staff, compliance auditors, suppliers, contractors and venture capitalists are the book’s examples of stakeholders who are not customers. The sentence dropped the word &quot;not&quot;, so it is false. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 2.)</p></div><div class=\"ml-vi\"><p>Khách hàng chỉ là một phần của stakeholder. Nhân viên pháp chế, kiểm toán tuân thủ, nhà cung cấp, nhà thầu và nhà đầu tư là ví dụ của sách về stakeholder KHÔNG phải khách hàng. Câu trong đề bỏ mất chữ &quot;not&quot; nên sai. (Wiegers &amp; Beatty, Software Requirements 3e, chương 2.)</p></div>"
         },
         {
           "kind": "MCQ",

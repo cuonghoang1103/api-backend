@@ -361,7 +361,7 @@ const MERMAID = `sequenceDiagram
   T->>S: request(app).post('/api/auth/login')
   S->>A: mở cổng tạm 127.0.0.1:ngẫu nhiên, gửi HTTP thật
   A->>D: SELECT user, INSERT refresh_token
-  A-->>S: 200 + Set-Cookie: rt=…; HttpOnly
+  A-->>S: 200 + Set-Cookie: rt=…, HttpOnly
   S-->>T: res.status, res.body, res.get('Set-Cookie')
   T->>T: expect(...) — và đóng cổng tạm`;
 
@@ -373,7 +373,7 @@ const MERMAID_EN = `sequenceDiagram
   T->>S: request(app).post('/api/auth/login')
   S->>A: opens 127.0.0.1:random, sends real HTTP
   A->>D: SELECT user, INSERT refresh_token
-  A-->>S: 200 + Set-Cookie: rt=…; HttpOnly
+  A-->>S: 200 + Set-Cookie: rt=…, HttpOnly
   S-->>T: res.status, res.body, res.get('Set-Cookie')
   T->>T: expect(...) — temporary port closed`;
 

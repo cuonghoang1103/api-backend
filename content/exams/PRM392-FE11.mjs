@@ -288,7 +288,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>AndroidManifest.xml declares required permissions, app components, and other essential app metadata — not strings, source code, or layouts (those live in res/values, source folders, and res/layout respectively).</p></div><div class=\"ml-vi\"><p>AndroidManifest.xml khai báo các quyền yêu cầu, các component ứng dụng và các metadata thiết yếu khác — không chứa chuỗi, mã nguồn hay layout (những thứ đó nằm ở res/values, thư mục mã nguồn và res/layout tương ứng).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>AndroidManifest.xml declares required permissions, app components, and other essential app metadata — not strings, source code, or layouts.</p></div><div class=\"ml-vi\"><p>AndroidManifest.xml khai báo các quyền yêu cầu, các component ứng dụng và các metadata thiết yếu khác — không chứa chuỗi, mã nguồn hay layout (những thứ đó nằm ở res/values, thư mục mã nguồn và res/layout tương ứng).</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1076,7 +1076,7 @@ export default {
           "correctIndexes": [
             4
           ],
-          "explanation": "<div class=\"ml-en\"><p>Depending on the Context available to the receiver, all of these are technically achievable from onReceive(): starting other components, registering other receivers, and popping up toast messages are always fine; showing a dialog requires an Activity context but is possible when the receiver has one. Given the option set, &quot;All of the others&quot; is the most defensible single answer.</p></div><div class=\"ml-vi\"><p>Tùy vào Context mà receiver có được, tất cả các việc này về mặt kỹ thuật đều có thể thực hiện từ onReceive(): khởi động component khác, đăng ký receiver khác, và hiện toast luôn thực hiện được; hiển thị dialog cần có Activity context nhưng vẫn khả thi nếu receiver có được context đó. Với bộ lựa chọn này, &quot;Tất cả những việc trên&quot; là đáp án hợp lý nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Depending on the Context available to the receiver, all of these are technically achievable from onReceive(): starting other components, registering other receivers, and popping up toast messages are always fine; showing a dialog requires an Activity context but is possible when the receiver has one. Given the option set, &quot;All of the others&quot; is the most defensible single answer.</p><p><strong>Note:</strong> Papers mark this question differently. The Android documentation says you cannot launch a popup dialog in <code>onReceive()</code>, so &quot;All of the others&quot; does not match the documentation. Starting another component is fine, and so is showing a toast.</p></div><div class=\"ml-vi\"><p>Tùy vào Context mà receiver có được, tất cả các việc này về mặt kỹ thuật đều có thể thực hiện từ onReceive(): khởi động component khác, đăng ký receiver khác, và hiện toast luôn thực hiện được; hiển thị dialog cần có Activity context nhưng vẫn khả thi nếu receiver có được context đó. Với bộ lựa chọn này, &quot;Tất cả những việc trên&quot; là đáp án hợp lý nhất.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Tài liệu Android ghi không thể mở hộp thoại trong <code>onReceive()</code>, nên &quot;All of the others&quot; không khớp tài liệu. Khởi động thành phần khác thì được, hiện toast cũng được.</p></div>"
         },
         {
           "kind": "MCQ",

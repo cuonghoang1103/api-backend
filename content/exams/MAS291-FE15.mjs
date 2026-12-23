@@ -1028,9 +1028,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>$\\hat{p}=800/1000=0.8$. Required $n=\\dfrac{z_{0.025}^2\\,\\hat{p}(1-\\hat{p})}{E^2}=\\dfrac{(1.96)^2(0.8)(0.2)}{(0.03)^2}=\\dfrac{3.8416\\times 0.16}{0.0009}=683.06$. Sample size must be rounded UP, so $n=684$.</p></div><div class=\"ml-vi\"><p>$\\hat{p}=800/1000=0{,}8$. Cỡ mẫu cần: $n=\\dfrac{z_{0,025}^2\\,\\hat{p}(1-\\hat{p})}{E^2}=\\dfrac{(1{,}96)^2(0{,}8)(0{,}2)}{(0{,}03)^2}=\\dfrac{3{,}8416\\times 0{,}16}{0{,}0009}=683{,}06$. Cỡ mẫu phải LÀM TRÒN LÊN, nên $n=684$.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>$\\hat p=0.8$. $n=\\left(\\frac{1.96}{0.03}\\right)^2(0.8)(0.2)=682.95$. Round up to 683.</p></div><div class=\"ml-vi\"><p>$\\hat p=0{,}8$. $n=\\left(\\frac{1{,}96}{0{,}03}\\right)^2(0{,}8)(0{,}2)=682{,}95$. Làm tròn lên được 683.</p></div>"
         },
         {
           "kind": "MCQ",

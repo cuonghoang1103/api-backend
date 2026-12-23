@@ -1389,7 +1389,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard formula for the democratic essence of Vietnam&#39;s regime is that the state is of the people, by the people, for the people, with the people as masters and power belonging to the people. The image showed option B pre-checked, but per established guidance such pre-existing ticks in this exam batch are unreliable and were disregarded in favor of the standard theory.</p></div><div class=\"ml-vi\"><p>Công thức chuẩn về bản chất dân chủ của chế độ ta là nhà nước của dân, do dân, vì dân, nhân dân làm chủ, quyền lực thuộc về nhân dân. Ảnh gốc có tick sẵn ở đáp án B, nhưng theo hướng dẫn, các tick có sẵn trong đợt đề này không đáng tin và đã được bỏ qua để dùng kiến thức chuẩn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard formula for the democratic essence of Vietnam&#39;s regime is that the state is of the people, by the people, for the people, with the people as masters and power belonging to the people. </p></div><div class=\"ml-vi\"><p>Công thức chuẩn về bản chất dân chủ của chế độ ta là nhà nước của dân, do dân, vì dân, nhân dân làm chủ, quyền lực thuộc về nhân dân. </p></div>"
         },
         {
           "kind": "MCQ",

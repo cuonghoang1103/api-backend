@@ -48,6 +48,12 @@ test('bất kỳ: remix chỉ lấy kho REMIX; thường không lẫn remix; l�
   assert.deepEqual(dungHangDoi(KHO, hieuYeuCau('nhạc tiếng Anh'), r).hang.map((x) => x.id), [5]);
 });
 
+test('nhạc nền của Không gian: gọi tên thì ra, bật bất kỳ thì không lẫn vào', () => {
+  const kho = [...KHO, b(9, 'Mưa và giông ở Uetersen', 'Huhu Uet', 'KHONG_GIAN', null)];
+  assert.ok(!dungHangDoi(kho, hieuYeuCau('bật nhạc đi'), r).hang.some((x) => x.id === 9));
+  assert.equal(dungHangDoi(kho, hieuYeuCau('bật bài mưa và giông ở Uetersen'), r).hang[0].id, 9);
+});
+
 test('bài không có trong thư viện ⇒ hàng rỗng (để đi tìm YouTube), KHÔNG bật đại bài khác', () => {
   assert.equal(dungHangDoi(KHO, hieuYeuCau('bật bài Blinding Lights'), r).hang.length, 0);
 });

@@ -566,9 +566,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The question asks about job (おしごとは？). Both きょうし (teacher) and しゃいん (company employee) are valid jobs, unlike おくに (country) or なまえ (name); しゃいん is the more common default answer for this kind of drill in the textbook, but without the original picture the choice between the two professions can&#39;t be verified with certainty.</p></div><div class=\"ml-vi\"><p>Câu hỏi về nghề nghiệp (おしごとは？). Cả きょうし (giáo viên) và しゃいん (nhân viên công ty) đều là nghề nghiệp hợp lệ, khác với おくに (đất nước) hay なまえ (tên); しゃいん là đáp án phổ biến hơn cho dạng bài này trong giáo trình, nhưng không có hình minh họa gốc nên không thể xác định chắc chắn giữa hai nghề.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>おしごとは？ asks for a job. きょうし (teacher) is a complete answer. しゃいん normally comes with the name of a company (〜の しゃいん); alone you say かいしゃいん.</p></div><div class=\"ml-vi\"><p>おしごとは？ hỏi nghề nghiệp. きょうし (giáo viên) là câu trả lời đủ. しゃいん thường đi sau tên công ty (〜の しゃいん); đứng một mình thì nói かいしゃいん.</p></div>"
         },
         {
           "kind": "MCQ",

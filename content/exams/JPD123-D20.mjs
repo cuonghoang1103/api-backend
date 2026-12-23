@@ -454,7 +454,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2564,
           "prompt": "<div class=\"ml-en\"><p>Choose the word that does NOT belong to the same group among the following words:<br/>① しんかんせん<br/>② まんなか<br/>③ でんしゃ<br/>④ ひこうき</p></div><div class=\"ml-vi\"><p>Chọn từ KHÔNG CÙNG NHÓM trong các từ sau:<br/>① しんかんせん<br/>② まんなか<br/>③ でんしゃ<br/>④ ひこうき</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D20/q19.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D20/q20.png",
           "options": [
             {
               "text": "しんかんせん|||しんかんせん"
@@ -478,7 +478,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2564,
           "prompt": "<div class=\"ml-en\"><p>What is the kanji equivalent of the word in brackets [ ] below? Choose the correct answer.<br/>パースは オーストラリアの【ひがし】です。</p></div><div class=\"ml-vi\"><p>Các từ trong ngoặc [ ] dưới đây có chữ Hán tương ứng như thế nào? Hãy chọn đáp án đúng.<br/>パースは オーストラリアの【ひがし】です。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D20/q20.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D20/q19.png",
           "options": [
             {
               "text": "理|||理"

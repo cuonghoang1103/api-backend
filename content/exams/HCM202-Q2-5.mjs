@@ -214,7 +214,7 @@ export default {
           "kind": "MCQ",
           "points": 0.5,
           "prompt": "<div class=\"ml-en\"><p>According to Ho Chi Minh, the negative traits of the cadre corps in the operation of the state apparatus are:</p></div><div class=\"ml-vi\"><p>Theo Hồ Chí Minh, những tiêu cực của đội ngũ cán bộ trong hoạt động của bộ máy nhà nước là:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/QUIZ-q25/q9.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/QUIZ-q25/q10.png",
           "options": [
             {
               "text": "All of the above|||Tất cả các phương án"
@@ -238,7 +238,7 @@ export default {
           "kind": "MCQ",
           "points": 0.5,
           "prompt": "<div class=\"ml-en\"><p>According to Ho Chi Minh, a state &quot;for the people&quot; (vì dân) is:</p></div><div class=\"ml-vi\"><p>Theo Hồ Chí Minh, nhà nước vì dân là:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/QUIZ-q25/q10.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/QUIZ-q25/q9.png",
           "options": [
             {
               "text": "The state must serve the ruling class|||Nhà nước phải phụng sự giai cấp cầm quyền"

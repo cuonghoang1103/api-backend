@@ -63,9 +63,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\">A <b>Trojan horse</b> hides inside a legitimate host program and activates when the user runs that host — unlike a worm (self-propagating, no host) or a virus (attaches to files and self-replicates).</div><div class=\"ml-vi\"><b>Trojan horse</b> ẩn bên trong một chương trình chủ hợp lệ và kích hoạt khi người dùng chạy chương trình chủ đó — khác với worm (tự lan truyền, không cần chương trình chủ) hay virus (gắn vào file và tự nhân bản).</div>"
+          "explanation": "<div class=\"ml-en\"><p>A virus hides inside a host program and runs when the host runs. A worm travels by itself without a host. A Trojan horse is a program that itself pretends to be useful.</p></div><div class=\"ml-vi\"><p>Virus nấp trong một chương trình chủ và chạy khi chương trình chủ chạy. Worm tự lan truyền, không cần chương trình chủ. Trojan là chính chương trình đó giả làm thứ hữu ích.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -3199,9 +3199,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\">A <b>Trojan horse</b> hides inside a legitimate host program and activates when the user runs that host.</div><div class=\"ml-vi\"><b>Trojan horse</b> ẩn bên trong một chương trình chủ hợp lệ và kích hoạt khi người dùng chạy chương trình chủ đó.</div>"
+          "explanation": "<div class=\"ml-en\"><p>A virus hides inside a host program and runs when the host runs. A worm travels by itself without a host. A Trojan horse is a program that itself pretends to be useful.</p></div><div class=\"ml-vi\"><p>Virus nấp trong một chương trình chủ và chạy khi chương trình chủ chạy. Worm tự lan truyền, không cần chương trình chủ. Trojan là chính chương trình đó giả làm thứ hữu ích.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -4925,9 +4925,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\">Choosing the implementation language/technology is a technical decision made during the <b>design phase</b>, before actual coding begins.</div><div class=\"ml-vi\">Việc chọn ngôn ngữ/công nghệ cài đặt là quyết định kỹ thuật được đưa ra trong <b>giai đoạn thiết kế</b>, trước khi bắt đầu viết mã.</div>"
+          "explanation": "<div class=\"ml-en\"><p>Choosing the programming language is the first step of the implementation phase, right before coding. The design phase is still independent of the language. (Course slides.)</p></div><div class=\"ml-vi\"><p>Chọn ngôn ngữ lập trình là bước đầu của pha cài đặt, ngay trước khi viết mã. Pha thiết kế vẫn chưa phụ thuộc ngôn ngữ. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -7060,7 +7060,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 1,
-          "prompt": "The ___is the highest level in the file system hierarchy.This does not have a parent directory|||___ là mức cao nhất trong phân cấp hệ thống tệp. Nó không có thư mục cha",
+          "prompt": "The ___is the highest level in the file system hierarchy. This does not have a parent directory|||___ là mức cao nhất trong phân cấp hệ thống tệp. Nó không có thư mục cha",
           "options": [
             {
               "text": "Root directory|||Thư mục gốc (root)"
@@ -12632,9 +12632,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\">DBMS users are broadly divided into <b>end users</b> (who query/use the data) and <b>database administrators</b> (who manage the system).</div><div class=\"ml-vi\">Người dùng DBMS được chia rộng thành <b>người dùng cuối</b> (truy vấn/dùng dữ liệu) và <b>quản trị viên cơ sở dữ liệu</b> (quản lý hệ thống).</div>"
+          "explanation": "<div class=\"ml-en\"><p>The course divides the users of a DBMS into end users and application programs, because a program can also use the database. (Course slides.)</p></div><div class=\"ml-vi\"><p>Môn học chia người dùng DBMS thành end user và chương trình ứng dụng, vì chương trình cũng dùng cơ sở dữ liệu. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

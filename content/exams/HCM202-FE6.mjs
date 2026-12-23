@@ -110,9 +110,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Ho Chi Minh&#39;s path of national salvation was national liberation associated with socialism — the core, defining thesis of his revolutionary path, distinct from earlier patriotic movements that lacked a clear post-independence social direction.</p></div><div class=\"ml-vi\"><p>Con đường cứu nước của Hồ Chí Minh là giải phóng dân tộc gắn liền với chủ nghĩa xã hội — luận điểm cốt lõi, đặc trưng cho con đường cách mạng của Người, khác với các phong trào yêu nước trước đó chưa có phương hướng xã hội rõ ràng sau khi giành độc lập.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard phrase is &quot;national independence associated with socialism&quot; (độc lập dân tộc gắn liền với chủ nghĩa xã hội): independence is the condition, socialism is what makes it last.</p></div><div class=\"ml-vi\"><p>Cụm từ chuẩn là &quot;độc lập dân tộc gắn liền với chủ nghĩa xã hội&quot;: độc lập là điều kiện, chủ nghĩa xã hội giữ cho độc lập bền vững.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -364,7 +364,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The answer options were partly cut off in the source image (truncated at the right edge). Based on the standard curriculum, because the colonial liberation revolution is a broad national-democratic revolution (not narrowly a workers&#39;-and-peasants&#39; revolution), Ho Chi Minh&#39;s flexible formulation calls for establishing a government belonging to the people at large, matching the shortest option (A) which parallels the verified answer in a sibling exam deck (FE5) using the same four options.</p></div><div class=\"ml-vi\"><p>Các phương án trong ảnh gốc bị cắt cụt ở lề phải. Theo giáo trình chuẩn, vì cách mạng giải phóng dân tộc thuộc địa là cuộc cách mạng dân tộc dân chủ rộng rãi (không bó hẹp riêng công nông), cách diễn đạt linh hoạt của Hồ Chí Minh là thiết lập chính quyền của nhân dân nói chung — khớp với phương án ngắn nhất (A), trùng với đáp án đã kiểm chứng ở một đề chị em (FE5) dùng cùng 4 phương án này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Based on the standard curriculum, because the colonial liberation revolution is a broad national-democratic revolution (not narrowly a workers&#39;-and-peasants&#39; revolution), Ho Chi Minh&#39;s flexible formulation calls for establishing a government belonging to the people at large, matching the shortest option (A) which parallels the verified answer in a sibling exam deck (FE5) using the same four options.</p></div><div class=\"ml-vi\"><p>Các phương án trong ảnh gốc bị cắt cụt ở lề phải. Theo giáo trình chuẩn, vì cách mạng giải phóng dân tộc thuộc địa là cuộc cách mạng dân tộc dân chủ rộng rãi (không bó hẹp riêng công nông), cách diễn đạt linh hoạt của Hồ Chí Minh là thiết lập chính quyền của nhân dân nói chung — khớp với phương án ngắn nhất (A), trùng với đáp án đã kiểm chứng ở một đề chị em (FE5) dùng cùng 4 phương án này.</p></div>"
         },
         {
           "kind": "MCQ",

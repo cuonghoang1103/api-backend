@@ -133,7 +133,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>position:static is valid CSS (so option C is false) and nothing here is a syntax error, but offset properties like left/top/right/bottom have no effect on statically positioned elements, so B correctly identifies the real issue. Note: a 4th answer option (D) was cut off at the bottom edge of the source image and could not be transcribed — it is not reproduced or invented here.</p></div><div class=\"ml-vi\"><p>position:static là một giá trị CSS hợp lệ (nên C sai) và đoạn mã không có lỗi cú pháp, nhưng các thuộc tính offset như left/top/right/bottom không có tác dụng với phần tử position:static, nên B mô tả đúng vấn đề. Lưu ý: đáp án thứ 4 (D) bị cắt mất ở mép dưới ảnh nguồn nên không thể chép lại — không tự bịa thêm nội dung.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>position:static is valid CSS (so option C is false) and nothing here is a syntax error, but offset properties like left/top/right/bottom have no effect on statically positioned elements, so B correctly identifies the real issue. </p></div><div class=\"ml-vi\"><p>position:static là một giá trị CSS hợp lệ (nên C sai) và đoạn mã không có lỗi cú pháp, nhưng các thuộc tính offset như left/top/right/bottom không có tác dụng với phần tử position:static, nên B mô tả đúng vấn đề. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -274,7 +274,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>display:inline-block behaves like an inline element (flows inline with surrounding content) but, unlike plain inline, it accepts width and height. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>display:inline-block hoạt động giống phần tử inline (nằm cùng dòng với nội dung xung quanh) nhưng, khác với inline thuần, nó chấp nhận width và height. Lưu ý: đáp án thứ 4 (D) bị cắt mất ở mép dưới ảnh nguồn nên không thể chép lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>display:inline-block behaves like an inline element (flows inline with surrounding content) but, unlike plain inline, it accepts width and height. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>display:inline-block hoạt động giống phần tử inline (nằm cùng dòng với nội dung xung quanh) nhưng, khác với inline thuần, nó chấp nhận width và height. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -487,7 +487,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The browser represents a valid HTML document as a hierarchical tree of nodes called the Document Object Model (DOM). Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Trình duyệt biểu diễn một tài liệu HTML hợp lệ dưới dạng cây phân cấp các node, gọi là Document Object Model (DOM). Lưu ý: đáp án thứ 4 (D) bị cắt mất ở mép dưới ảnh nguồn nên không thể chép lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The browser represents a valid HTML document as a hierarchical tree of nodes called the Document Object Model (DOM). Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Trình duyệt biểu diễn một tài liệu HTML hợp lệ dưới dạng cây phân cấp các node, gọi là Document Object Model (DOM). </p></div>"
         },
         {
           "kind": "MCQ",
@@ -526,7 +526,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>To get every image in the whole document you call document.getElementsByTagName with the actual HTML tag name, which is &quot;img&quot; — not &quot;image&quot; (option B uses the wrong tag name). getElementById (option A) only returns a single element by its id, not a list of images. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Để lấy tất cả ảnh trong toàn bộ document, phải gọi document.getElementsByTagName với đúng tên thẻ HTML là &quot;img&quot; — không phải &quot;image&quot; (đáp án B dùng sai tên thẻ). getElementById (đáp án A) chỉ trả về một phần tử duy nhất theo id, không phải danh sách ảnh. Lưu ý: đáp án thứ 4 (D) bị cắt mất ở mép dưới ảnh nguồn nên không thể chép lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>To get every image in the whole document you call document.getElementsByTagName with the actual HTML tag name, which is &quot;img&quot; — not &quot;image&quot; (option B uses the wrong tag name). getElementById (option A) only returns a single element by its id, not a list of images. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Để lấy tất cả ảnh trong toàn bộ document, phải gọi document.getElementsByTagName với đúng tên thẻ HTML là &quot;img&quot; — không phải &quot;image&quot; (đáp án B dùng sai tên thẻ). getElementById (đáp án A) chỉ trả về một phần tử duy nhất theo id, không phải danh sách ảnh. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -667,7 +667,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Adding maximum-scale=1 alongside initial-scale=1 in the viewport meta tag locks the zoom level so users cannot pinch-zoom in or out. Option B allows normal zooming (no maximum-scale limit), and C is simply false — zoom can be locked this way. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Thêm maximum-scale=1 cùng với initial-scale=1 trong thẻ meta viewport sẽ khóa mức zoom, khiến người dùng không thể phóng to/thu nhỏ bằng cử chỉ pinch. Đáp án B vẫn cho phép zoom bình thường (không giới hạn maximum-scale), còn C đơn giản là sai — hoàn toàn có thể khóa zoom theo cách này. Lưu ý: đáp án thứ 4 (D) bị cắt mất ở mép dưới ảnh nguồn nên không thể chép lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Adding maximum-scale=1 alongside initial-scale=1 in the viewport meta tag locks the zoom level so users cannot pinch-zoom in or out. Option B allows normal zooming (no maximum-scale limit), and C is simply false — zoom can be locked this way. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Thêm maximum-scale=1 cùng với initial-scale=1 trong thẻ meta viewport sẽ khóa mức zoom, khiến người dùng không thể phóng to/thu nhỏ bằng cử chỉ pinch. Đáp án B vẫn cho phép zoom bình thường (không giới hạn maximum-scale), còn C đơn giản là sai — hoàn toàn có thể khóa zoom theo cách này. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -697,7 +697,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1667,
           "prompt": "<div class=\"ml-en\"><p>The Bootstrap 3 grid system is based on how many columns?</p></div><div class=\"ml-vi\"><p>Hệ thống lưới (grid) của Bootstrap 3 dựa trên bao nhiêu cột?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D6/q30.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D6/q34.png",
           "options": [
             {
               "text": "10|||10"
@@ -811,7 +811,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Bootstrap 3&#39;s grid system divides the page width into 12 equal columns. (This question is a duplicate of another item in this deck.)</p></div><div class=\"ml-vi\"><p>Hệ thống lưới của Bootstrap 3 chia chiều rộng trang thành 12 cột bằng nhau. (Câu này trùng với một câu khác trong đề.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Bootstrap 3&#39;s grid system divides the page width into 12 equal columns. </p></div><div class=\"ml-vi\"><p>Hệ thống lưới của Bootstrap 3 chia chiều rộng trang thành 12 cột bằng nhau. (Câu này trùng với một câu khác trong đề.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -856,7 +856,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Both rules target the same &#39;div&#39; selector (equal specificity), and a 750px screen satisfies the media query&#39;s min-width:500px condition, so both rules are in play. When specificity ties, the rule that appears later in the source order wins — here the media-query rule (25%) comes after the plain div rule (80%), so 25% applies. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Cả hai luật đều nhắm vào cùng bộ chọn &#39;div&#39; (độ đặc hiệu bằng nhau), và màn hình 750px thỏa điều kiện min-width:500px của media query nên cả hai luật đều có hiệu lực. Khi độ đặc hiệu bằng nhau, luật nào xuất hiện sau trong mã nguồn sẽ thắng — ở đây luật trong media query (25%) nằm sau luật div thường (80%), nên 25% được áp dụng. Lưu ý: đáp án thứ 4 (D) bị cắt mất ở mép dưới ảnh nguồn nên không thể chép lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Both rules target the same &#39;div&#39; selector (equal specificity), and a 750px screen satisfies the media query&#39;s min-width:500px condition, so both rules are in play. When specificity ties, the rule that appears later in the source order wins — here the media-query rule (25%) comes after the plain div rule (80%), so 25% applies. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>Cả hai luật đều nhắm vào cùng bộ chọn &#39;div&#39; (độ đặc hiệu bằng nhau), và màn hình 750px thỏa điều kiện min-width:500px của media query nên cả hai luật đều có hiệu lực. Khi độ đặc hiệu bằng nhau, luật nào xuất hiện sau trong mã nguồn sẽ thắng — ở đây luật trong media query (25%) nằm sau luật div thường (80%), nên 25% được áp dụng. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -1327,7 +1327,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>target=&quot;_blank&quot; is a standard, valid link attribute value that tells the browser to open the linked document in a new browsing context (typically a new tab, sometimes a new window depending on browser settings) — &quot;_blank&quot; is a reserved keyword, not a literal tab name. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>target=&quot;_blank&quot; là một giá trị thuộc tính liên kết chuẩn, hợp lệ, báo trình duyệt mở tài liệu liên kết trong một ngữ cảnh duyệt web mới (thường là tab mới, đôi khi là cửa sổ mới tùy cấu hình trình duyệt) — &quot;_blank&quot; là từ khóa dành riêng, không phải tên tab theo nghĩa đen. Lưu ý: đáp án thứ 4 (D) bị cắt mất ở mép dưới ảnh nguồn nên không thể chép lại.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>target=&quot;_blank&quot; is a standard, valid link attribute value that tells the browser to open the linked document in a new browsing context (typically a new tab, sometimes a new window depending on browser settings) — &quot;_blank&quot; is a reserved keyword, not a literal tab name. Note: a 4th option (D) was cut off at the image&#39;s bottom edge and is not reproduced here.</p></div><div class=\"ml-vi\"><p>target=&quot;_blank&quot; là một giá trị thuộc tính liên kết chuẩn, hợp lệ, báo trình duyệt mở tài liệu liên kết trong một ngữ cảnh duyệt web mới (thường là tab mới, đôi khi là cửa sổ mới tùy cấu hình trình duyệt) — &quot;_blank&quot; là từ khóa dành riêng, không phải tên tab theo nghĩa đen. </p></div>"
         },
         {
           "kind": "MCQ",

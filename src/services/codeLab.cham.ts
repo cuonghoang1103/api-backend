@@ -53,12 +53,12 @@ export const GRADE_KINDS = [
   'sql',
   'python', 'java', 'tsql', 'bash', 'sql-pg',
   'text-ai', 'manual',
-  'mutation', 'ts',
+  'mutation', 'ts', 'py',
 ] as const;
 export type GradeKind = (typeof GRADE_KINDS)[number];
 
 /** Chấm được ngay trong trình duyệt hôm nay. */
-export const BROWSER_GRADE_KINDS: ReadonlySet<string> = new Set(['dom', 'js', 'console', 'module', 'react', 'choice', 'order', 'table', 'sql', 'sql-pg', 'mutation', 'ts']);
+export const BROWSER_GRADE_KINDS: ReadonlySet<string> = new Set(['dom', 'js', 'console', 'module', 'react', 'choice', 'order', 'table', 'sql', 'sql-pg', 'mutation', 'ts', 'py']);
 /** Chấm thuần dữ liệu — máy chủ chấm lại được từ đáp án người học gửi. */
 export const STATIC_GRADE_KINDS: ReadonlySet<string> = new Set(['choice', 'order', 'table']);
 /**

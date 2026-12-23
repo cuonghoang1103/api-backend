@@ -126,6 +126,7 @@ export async function anonymizeAccount(userId: number): Promise<{ anonymized: tr
     // Hội thoại AI riêng (AI Chat web): tin nhắn + thống kê xoá theo (onDelete: Cascade).
     prisma.chatSession.deleteMany({ where: { userId } }),
     prisma.chatFolder.deleteMany({ where: { userId } }),
+    prisma.examAiTurn.deleteMany({ where: { userId } }), // câu đã hỏi CuongMini ở phòng ôn
     // CT Language (app iOS): sổ tay đồng bộ (sổ, thẻ từ + lịch ôn, ngày học) + hồ sơ học — màn Xoá tài khoản của app
     // hứa xoá "hồ sơ học, tiến độ, sổ từ". User không bị xoá hẳn nên FK CASCADE không tự dọn.
     prisma.ctlSoTuMuc.deleteMany({ where: { userId } }),

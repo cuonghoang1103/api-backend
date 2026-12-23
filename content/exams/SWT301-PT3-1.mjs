@@ -45,7 +45,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>One of the more daunting challenges of managing a test project is that so many dependencies come to bear on test execution. One missing configuration file or hardware device can render all your test results invalid. You can end up with an entire platoon of testers sitting around for days. Who is responsible for this? (part of the stem is cut off on the right edge)</p></div><div class=\"ml-vi\"><p>Một trong những thách thức khó khăn khi quản lý một dự án kiểm thử là có quá nhiều phụ thuộc tác động lên việc thực thi kiểm thử. Chỉ một tệp cấu hình hoặc thiết bị phần cứng bị thiếu có thể khiến toàn bộ kết quả kiểm thử của bạn trở nên vô giá trị. Bạn có thể rơi vào cảnh cả một đội kiểm thử viên ngồi chờ suốt nhiều ngày. Ai chịu trách nhiệm cho việc này? (một phần đề bị cắt ở mép phải)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>One of the more daunting challenges of managing a test project is that so many dependencies come to bear on test execution. One missing configuration file or hardware device can render all your test results invalid. You can end up with an entire platoon of testers sitting around for days. Who is responsible for this?</p></div><div class=\"ml-vi\"><p>Một trong những thách thức khó khăn khi quản lý một dự án kiểm thử là có quá nhiều phụ thuộc tác động lên việc thực thi kiểm thử. Chỉ một tệp cấu hình hoặc thiết bị phần cứng bị thiếu có thể khiến toàn bộ kết quả kiểm thử của bạn trở nên vô giá trị. Bạn có thể rơi vào cảnh cả một đội kiểm thử viên ngồi chờ suốt nhiều ngày. Ai chịu trách nhiệm cho việc này?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/PT3-SP23-v2/q2.png",
           "options": [
             {
@@ -117,7 +117,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>You are the test manager and you are about to start the system testing. The developer team informs that due to a change in requirements they will be able to deliver the system to you for testing 5 working days after the date. You can not change the resources (work hours, test tools, etc.) What steps will you take to finish the testing in time? (part of the stem is cut off on the right edge)</p></div><div class=\"ml-vi\"><p>Bạn là quản lý kiểm thử và sắp bắt đầu kiểm thử hệ thống. Nhóm phát triển thông báo rằng do thay đổi yêu cầu, họ sẽ chỉ có thể bàn giao hệ thống cho bạn kiểm thử trễ 5 ngày làm việc. Bạn không thể thay đổi nguồn lực (giờ công, công cụ kiểm thử, v.v.). Bạn sẽ làm gì để hoàn thành kiểm thử đúng hạn? (một phần đề bị cắt ở mép phải)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>You are the test manager and you are about to start the system testing. The developer team informs that due to a change in requirements they will be able to deliver the system to you for testing 5 working days after the date. You can not change the resources (work hours, test tools, etc.) What steps will you take to finish the testing in time?</p></div><div class=\"ml-vi\"><p>Bạn là quản lý kiểm thử và sắp bắt đầu kiểm thử hệ thống. Nhóm phát triển thông báo rằng do thay đổi yêu cầu, họ sẽ chỉ có thể bàn giao hệ thống cho bạn kiểm thử trễ 5 ngày làm việc. Bạn không thể thay đổi nguồn lực (giờ công, công cụ kiểm thử, v.v.). Bạn sẽ làm gì để hoàn thành kiểm thử đúng hạn?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/PT3-SP23-v2/q5.png",
           "options": [
             {
@@ -189,7 +189,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>What is the difference between testing software developed by contractors outside your country, and software developed by your company? (part of the stem is cut off on the right edge)</p></div><div class=\"ml-vi\"><p>Khác biệt giữa việc kiểm thử phần mềm do các nhà thầu ở nước ngoài phát triển và phần mềm do công ty bạn phát triển là gì? (một phần đề bị cắt ở mép phải)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What is the difference between testing software developed by contractors outside your country, and software developed by your company?</p></div><div class=\"ml-vi\"><p>Khác biệt giữa việc kiểm thử phần mềm do các nhà thầu ở nước ngoài phát triển và phần mềm do công ty bạn phát triển là gì?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/PT3-SP23-v2/q8.png",
           "options": [
             {
@@ -309,7 +309,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>You are a tester for testing a large system. The system data model is very large with many attributes and there are a lot of inter dependencies within the fields. What steps would you use to test the system and what are the efforts of the test you have taken on the test plan? (part of the stem is cut off on the right edge)</p></div><div class=\"ml-vi\"><p>Bạn là kiểm thử viên cho một hệ thống lớn. Mô hình dữ liệu của hệ thống rất lớn với nhiều thuộc tính và có rất nhiều phụ thuộc lẫn nhau giữa các trường. Bạn sẽ dùng những bước nào để kiểm thử hệ thống và nỗ lực kiểm thử bạn đưa vào kế hoạch kiểm thử là gì? (một phần đề bị cắt ở mép phải)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>You are a tester for testing a large system. The system data model is very large with many attributes and there are a lot of inter dependencies within the fields. What steps would you use to test the system and what are the efforts of the test you have taken on the test plan?</p></div><div class=\"ml-vi\"><p>Bạn là kiểm thử viên cho một hệ thống lớn. Mô hình dữ liệu của hệ thống rất lớn với nhiều thuộc tính và có rất nhiều phụ thuộc lẫn nhau giữa các trường. Bạn sẽ dùng những bước nào để kiểm thử hệ thống và nỗ lực kiểm thử bạn đưa vào kế hoạch kiểm thử là gì?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/PT3-SP23-v2/q13.png",
           "options": [
             {
@@ -328,7 +328,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Divide-and-conquer: break the large system into smaller modules and test their functionality, then integrate. (Low confidence: stem is partly cut off and the answer is not marked.)</p></div><div class=\"ml-vi\"><p>Chia để trị: tách hệ thống lớn thành các mô-đun nhỏ và kiểm thử chức năng của chúng, rồi tích hợp. (Độ tin cậy thấp: đề bị cắt một phần và không có đáp án đánh dấu.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Divide-and-conquer: break the large system into smaller modules and test their functionality, then integrate. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Chia để trị: tách hệ thống lớn thành các mô-đun nhỏ và kiểm thử chức năng của chúng, rồi tích hợp. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -352,7 +352,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Option A follows the valid forward flow select item -&gt; shopping cart -&gt; shipping -&gt; payment and then loops back to selecting items for a new order. (Low confidence: the diagram&#39;s back-transitions are hard to read.)</p></div><div class=\"ml-vi\"><p>Phương án A đi theo luồng hợp lệ select item -&gt; shopping cart -&gt; shipping -&gt; payment rồi vòng lại chọn món cho đơn hàng mới. (Độ tin cậy thấp: các chuyển tiếp quay lui trong sơ đồ khó đọc.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Option A follows the valid forward flow select item -&gt; shopping cart -&gt; shipping -&gt; payment and then loops back to selecting items for a new order. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Phương án A đi theo luồng hợp lệ select item -&gt; shopping cart -&gt; shipping -&gt; payment rồi vòng lại chọn món cho đơn hàng mới. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -424,7 +424,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A test manager provides information and recommendations, but the release/sign-off decision belongs to the business/project stakeholders, not the test manager. (Low confidence: no marked answer.)</p></div><div class=\"ml-vi\"><p>Quản lý kiểm thử cung cấp thông tin và khuyến nghị, nhưng quyết định ký duyệt/phát hành thuộc về các bên liên quan nghiệp vụ/dự án, không phải test manager. (Độ tin cậy thấp: không có đáp án đánh dấu.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A test manager provides information and recommendations, but the release/sign-off decision belongs to the business/project stakeholders, not the test manager. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Quản lý kiểm thử cung cấp thông tin và khuyến nghị, nhưng quyết định ký duyệt/phát hành thuộc về các bên liên quan nghiệp vụ/dự án, không phải test manager. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -547,7 +547,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Automation tools are limited in their ability to recognize/verify all outputs (e.g. visual or complex outputs), which makes robust automation hard. (Low confidence: no marked answer; maintenance is also a common cause.)</p></div><div class=\"ml-vi\"><p>Công cụ tự động bị hạn chế trong khả năng nhận diện/kiểm chứng mọi đầu ra (ví dụ đầu ra hình ảnh hoặc phức tạp), khiến tự động hóa bền vững trở nên khó. (Độ tin cậy thấp: không có đáp án đánh dấu; bảo trì cũng là nguyên nhân phổ biến.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Automation tools are limited in their ability to recognize/verify all outputs (e.g. visual or complex outputs), which makes robust automation hard. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Công cụ tự động bị hạn chế trong khả năng nhận diện/kiểm chứng mọi đầu ra (ví dụ đầu ra hình ảnh hoặc phức tạp), khiến tự động hóa bền vững trở nên khó. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -648,7 +648,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.25,
-          "prompt": "<div class=\"ml-en\"><p>You are testing a scale system that determines shipping rates for a regional web-based auto parts distributor. You want to group your test conditions to minimize the testing. Identify how many equivalence classes are necessary for the following range. Weights are rounded to the nearest pound. (The specific weight range/table referenced by the question is not visible in the scanned image.)</p></div><div class=\"ml-vi\"><p>Bạn đang kiểm thử một hệ thống cân xác định phí vận chuyển cho một nhà phân phối phụ tùng ô tô khu vực dựa trên web. Bạn muốn nhóm các điều kiện kiểm thử để giảm thiểu số lần kiểm thử. Xác định cần bao nhiêu lớp tương đương cho khoảng sau. Trọng lượng được làm tròn đến pound gần nhất. (Bảng/khoảng trọng lượng cụ thể mà câu hỏi tham chiếu KHÔNG hiển thị trong ảnh scan.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>You are testing a scale system that determines shipping rates for a regional web-based auto parts distributor. You want to group your test conditions to minimize the testing. Identify how many equivalence classes are necessary for the following range. Weights are rounded to the nearest pound. (The range is missing in the original picture.)</p></div><div class=\"ml-vi\"><p>Bạn đang kiểm thử một hệ thống cân xác định phí vận chuyển cho một nhà phân phối phụ tùng ô tô khu vực dựa trên web. Bạn muốn nhóm các điều kiện kiểm thử để giảm thiểu số lần kiểm thử. Xác định cần bao nhiêu lớp tương đương cho khoảng sau. Trọng lượng được làm tròn đến pound gần nhất. (Ảnh đề gốc thiếu khoảng trọng lượng.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/PT3-SP23-v2/q27.png",
           "options": [
             {
@@ -691,7 +691,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The statement describes the specific anomaly that occurred, which belongs in the incident description section. (Low confidence: no marked answer; Evaluation is a plausible alternative given the &#39;must-work&#39; impact framing.)</p></div><div class=\"ml-vi\"><p>Câu này mô tả điều bất thường cụ thể đã xảy ra, thuộc mục mô tả sự cố. (Độ tin cậy thấp: không có đáp án đánh dấu; Evaluation là lựa chọn hợp lý khác do nhấn mạnh &#39;must-work&#39;.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The statement describes the specific anomaly that occurred, which belongs in the incident description section. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Câu này mô tả điều bất thường cụ thể đã xảy ra, thuộc mục mô tả sự cố. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -715,7 +715,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A test strategy is needed because there are many ways to test; one must decide the most effective approach for the project at hand. (Low confidence: no marked answer.)</p></div><div class=\"ml-vi\"><p>Cần chiến lược kiểm thử vì có nhiều cách kiểm thử; phải quyết định cách hiệu quả nhất cho dự án hiện tại. (Độ tin cậy thấp: không có đáp án đánh dấu.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A test strategy is needed because there are many ways to test; one must decide the most effective approach for the project at hand. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Cần chiến lược kiểm thử vì có nhiều cách kiểm thử; phải quyết định cách hiệu quả nhất cho dự án hiện tại. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

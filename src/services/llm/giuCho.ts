@@ -76,12 +76,15 @@ export async function batDauLuot(
   const conLan = () => { const n = gio(); for (const x of d.chay) if (x.hetHan <= n) d.chay.delete(x); return d.chay.size < tran; };
   const don = () => { if (!d.chay.size && !d.hang.length && dong.get(k) === d) dong.delete(k); };
   const nha = () => { thoi(); d.chay.delete(c); if (d.hang.length && conLan()) d.hang.shift()!(true); don(); };
+  /** Lỗi khi báo (kết nối vừa đứt) không được làm hỏng việc xếp hàng. */
+  const bao = (cho: boolean) => { try { o.khiCho?.(cho); } catch { /* người hỏi không còn nghe */ } };
   const vao = () => { c.hetHan = gio() + NHA_CHAY_MS; d.chay.add(c); return nha; };
 
   if (!d.hang.length && conLan()) return vao();
   if (o.mien) {
     const mien = await o.mien().catch(() => false);
     d = lay(); // trong lúc hỏi, hàng cũ có thể đã tan và người khác mở hàng mới
+    if (o.signal?.aborted) { thoi(); don(); throw new DaHuyLuot('Đã huỷ'); } // đóng trang đúng lúc đang hỏi
     if (mien) { don(); return thoi; }
   }
   while (d.hang.length && conLan()) d.hang.shift()!(true); // làn vừa rơi vì quá hạn: người chờ trước vào trước
@@ -93,9 +96,9 @@ export async function batDauLuot(
     const huy = () => roi(false);
     const t = setTimeout(() => roi(conLan()), o.choMs ?? CHO_TOI_DA_MS); // một lượt treo có thể vừa rơi khỏi làn trong lúc chờ
     o.signal?.addEventListener('abort', huy, { once: true });
-    d.hang.push(ra); o.khiCho?.(true);
+    d.hang.push(ra); bao(true);
   });
-  if (duoc) { o.khiCho?.(false); return nha; }
+  if (duoc) { bao(false); return nha; }
   thoi(); don();
   if (o.signal?.aborted) throw new DaHuyLuot('Đã huỷ');
   throw new QuaNhieuLuot(CAU_QUA_NHIEU);

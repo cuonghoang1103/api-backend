@@ -196,7 +196,7 @@ const FINAL: Record<string, (s: Record<string, Record<string, unknown> | undefin
 };
 
 describe('tours — run on the real simulations', () => {
-  for (const ns of ['cpu-lab', 'os-lab', 'net-lab'] as const) {
+  for (const ns of ['cpu-lab', 'os-lab', 'net-lab', 'dev-lab'] as const) {
     it(`${ns}: every tour reaches every target and every task`, async () => {
       const failures: string[] = [];
       for (const tour of index.TOURS.filter((t) => t.ns === ns)) {

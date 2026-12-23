@@ -323,9 +323,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>(i): $2X$ and $4Y$ are functions of the independent variables $X,Y$ separately, so they are independent. (ii): both $2X$ and $X-4Y$ involve $X$, so they are not independent. (iii): $8X-4Y = 4(2X-Y)$, an exact linear multiple of the other, so they are perfectly dependent, not independent. Only (i) is independent.</p></div><div class=\"ml-vi\"><p>(i): $2X$ và $4Y$ là hàm riêng của các biến độc lập $X,Y$ nên chúng độc lập. (ii): cả $2X$ và $X-4Y$ đều chứa $X$ nên không độc lập. (iii): $8X-4Y = 4(2X-Y)$ là bội tuyến tính chính xác của biến kia, nên phụ thuộc hoàn toàn, không độc lập. Chỉ (i) độc lập.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>(i) Scaling each vector keeps them independent. (ii) If $a(2X)+b(X-4Y)=0$ then $b=0$ and $a=0$, so they are independent. (iii) $8X-4Y=4(2X-Y)$, so one is a multiple of the other.</p></div><div class=\"ml-vi\"><p>(i) Nhân mỗi vectơ với một số khác 0 vẫn độc lập. (ii) Nếu $a(2X)+b(X-4Y)=0$ thì $b=0$ và $a=0$, nên độc lập. (iii) $8X-4Y=4(2X-Y)$, vectơ này là bội của vectơ kia.</p></div>"
         },
         {
           "kind": "MCQ",

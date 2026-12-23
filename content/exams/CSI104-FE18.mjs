@@ -960,7 +960,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Stem is garbled by OCR; bit is the basic unit of discrete binary information. Low confidence due to incomplete wording.</p></div><div class=\"ml-vi\"><p>Đề bị OCR làm rối chữ; bit là đơn vị cơ bản của thông tin nhị phân rời rạc. Độ tin cậy thấp do câu chữ không đầy đủ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Stem is garbled by OCR; bit is the basic unit of discrete binary information. </p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đề bị OCR làm rối chữ; bit là đơn vị cơ bản của thông tin nhị phân rời rạc. </p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1008,7 +1008,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Best guess: collision-resolution methods are independent of the hashing algorithm; stem is truncated so confidence is low.</p></div><div class=\"ml-vi\"><p>Suy đoán: các phương pháp xử lý va chạm độc lập với thuật toán băm; đề bị cắt nên độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Best guess: collision-resolution methods are independent of the hashing algorithm; stem is truncated so confidence is low.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Suy đoán: các phương pháp xử lý va chạm độc lập với thuật toán băm; đề bị cắt nên độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1032,7 +1032,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Best guess Grey Hat (breaks in without permission but to expose/fix loopholes). Non-standard item and truncated stem, so low confidence.</p></div><div class=\"ml-vi\"><p>Suy đoán mũ xám (xâm nhập không phép nhưng để lộ/vá lỗ hổng). Câu không chuẩn và bị cắt nên độ tin cậy thấp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Best guess Grey Hat (breaks in without permission but to expose/fix loopholes). Non-standard item and truncated stem, so low confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Suy đoán mũ xám (xâm nhập không phép nhưng để lộ/vá lỗ hổng). Câu không chuẩn và bị cắt nên độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",

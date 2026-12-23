@@ -811,7 +811,7 @@ export default {
             3,
             4
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Extensive report&quot; is the traditional, heavyweight format — the alternative approaches for engaging people are the lighter-weight/participatory ones: stakeholder participation, highlight videos, bullet-point emails, and brief executive summaries.</p></div><div class=\"ml-vi\"><p>&quot;Báo cáo chi tiết, đầy đủ&quot; là định dạng truyền thống, nặng nề — các cách tiếp cận thay thế để thu hút mọi người là các hình thức nhẹ nhàng/có tính tham gia hơn: cho bên liên quan tham gia, video điểm nhấn, email gạch đầu dòng, và tóm tắt ngắn gọn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Extensive report&quot; is the traditional, heavyweight format — the alternative approaches for engaging people are the lighter-weight/participatory ones: stakeholder participation, highlight videos, bullet-point emails, and brief executive summaries.</p><p><strong>Note:</strong> Papers mark this question differently. Two papers say &quot;Choose 2 answers&quot; and mark the videos and the stakeholders who join the sessions. The other two papers also count short emails and a brief summary.</p></div><div class=\"ml-vi\"><p>&quot;Báo cáo chi tiết, đầy đủ&quot; là định dạng truyền thống, nặng nề — các cách tiếp cận thay thế để thu hút mọi người là các hình thức nhẹ nhàng/có tính tham gia hơn: cho bên liên quan tham gia, video điểm nhấn, email gạch đầu dòng, và tóm tắt ngắn gọn.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Hai đề ghi &quot;Choose 2 answers&quot; và chấm video với việc mời bên liên quan cùng tham gia. Hai đề kia tính cả email ngắn và bản tóm tắt.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1034,9 +1034,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Verifiable&quot; is not a standard quality taught for well-designed usability test tasks; realistic, non-leading, and open to interpretation are.</p></div><div class=\"ml-vi\"><p>&quot;Có thể kiểm chứng được&quot; không phải là đặc điểm chuẩn được dạy cho nhiệm vụ kiểm thử tốt; thực tế, không dẫn dắt, và để ngỏ cách diễn giải mới là các đặc điểm chuẩn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A good test task is realistic, has a clear end that you can check, and does not hint at the answer. If each user can read the task in a different way, you cannot compare the results.</p></div><div class=\"ml-vi\"><p>Nhiệm vụ kiểm thử tốt phải thực tế, có điểm kết thúc rõ để kiểm được, và không gợi ý cách làm. Nếu mỗi người hiểu nhiệm vụ một kiểu thì không so sánh được kết quả.</p></div>"
         },
         {
           "kind": "MCQ",

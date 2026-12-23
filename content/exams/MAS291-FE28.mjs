@@ -177,7 +177,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>Determine the probability mass function for the random variable with the following cumulative distribution function $$F(x)=\\begin{cases}0 & x<0\\\\ 0.2 & 0\\le x<1\\\\ 0.6 & 1\\le x<3\\\\ 1 & x\\ge 3\\end{cases}$$ Table (i): $x=0,1,3$ with $f(x)=0.2,\\ 0.4,\\ 0.4$. Table (ii): $x=0,2,3$ with $f(x)=0.3,\\ 0.3,\\ 0.4$. (Tables (iii) and (iv) are below the visible area of the source screenshot.)</p></div><div class=\"ml-vi\"><p>Xác định hàm khối xác suất của biến ngẫu nhiên có hàm phân phối tích luỹ $$F(x)=\\begin{cases}0 & x<0\\\\ 0.2 & 0\\le x<1\\\\ 0.6 & 1\\le x<3\\\\ 1 & x\\ge 3\\end{cases}$$ Bảng (i): $x=0,1,3$ với $f(x)=0.2,\\ 0.4,\\ 0.4$. Bảng (ii): $x=0,2,3$ với $f(x)=0.3,\\ 0.3,\\ 0.4$. (Bảng (iii) và (iv) nằm ngoài vùng nhìn thấy của ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Determine the probability mass function for the random variable with the following cumulative distribution function $$F(x)=\\begin{cases}0 & x<0\\\\ 0.2 & 0\\le x<1\\\\ 0.6 & 1\\le x<3\\\\ 1 & x\\ge 3\\end{cases}$$ Table (i): $x=0,1,3$ with $f(x)=0.2,\\ 0.4,\\ 0.4$. Table (ii): $x=0,2,3$ with $f(x)=0.3,\\ 0.3,\\ 0.4$. Tables (iii) and (iv) are missing in the original picture.</p></div><div class=\"ml-vi\"><p>Xác định hàm khối xác suất của biến ngẫu nhiên có hàm phân phối tích luỹ $$F(x)=\\begin{cases}0 & x<0\\\\ 0.2 & 0\\le x<1\\\\ 0.6 & 1\\le x<3\\\\ 1 & x\\ge 3\\end{cases}$$ Bảng (i): $x=0,1,3$ với $f(x)=0.2,\\ 0.4,\\ 0.4$. Bảng (ii): $x=0,2,3$ với $f(x)=0.3,\\ 0.3,\\ 0.4$. Ảnh đề gốc thiếu bảng (iii) và (iv).</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAS291/D28/q7.png",
           "options": [
             {
@@ -217,7 +217,7 @@ export default {
               "text": "No tree will have a diameter of more than 22.3 in.|||Không có cây nào có đường kính lớn hơn 22.3 in."
             },
             {
-              "text": "Virtually all of the data should be ... (text clipped in the source screenshot)|||Hầu như toàn bộ dữ liệu nằm trong khoảng ... (chữ bị cắt trong ảnh gốc)"
+              "text": "Virtually all of the data should be…|||Hầu như toàn bộ dữ liệu nằm trong khoảng…"
             }
           ],
           "correctIndexes": [
@@ -438,7 +438,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>The following is Excel output of a simple regression model. SUMMARY OUTPUT - Regression Statistics: R Square $=0.273484848$; Observations $=7$. ANOVA: Regression $df=1$, $SS=5.157142857$; Residual $SS=13.7$, $MS=2.74$; Total $df=6$, $SS=18.85714286$. Coefficients: Intercept $=11.2$ (Standard Error $3.226763084$, t Stat $3.470970663$); X Variable 1 $=-0.475$ (Standard Error $0.346229693$, t Stat $-1.371921618$). (The sentence stating what is asked lies below the table and is NOT visible in the source screenshot.)</p></div><div class=\"ml-vi\"><p>Sau đây là kết quả Excel của một mô hình hồi quy đơn. SUMMARY OUTPUT - Regression Statistics: R Square $=0.273484848$; Observations $=7$. ANOVA: Regression $df=1$, $SS=5.157142857$; Residual $SS=13.7$, $MS=2.74$; Total $df=6$, $SS=18.85714286$. Coefficients: Intercept $=11.2$ (Standard Error $3.226763084$, t Stat $3.470970663$); X Variable 1 $=-0.475$ (Standard Error $0.346229693$, t Stat $-1.371921618$). (Câu hỏi cụ thể nằm phía dưới bảng và KHÔNG hiện trong ảnh gốc.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>The following is Excel output of a simple regression model. SUMMARY OUTPUT - Regression Statistics: R Square $=0.273484848$; Observations $=7$. ANOVA: Regression $df=1$, $SS=5.157142857$; Residual $SS=13.7$, $MS=2.74$; Total $df=6$, $SS=18.85714286$. Coefficients: Intercept $=11.2$ (Standard Error $3.226763084$, t Stat $3.470970663$); X Variable 1 $=-0.475$ (Standard Error $0.346229693$, t Stat $-1.371921618$). (The question sentence is missing in the original picture.)</p></div><div class=\"ml-vi\"><p>Sau đây là kết quả Excel của một mô hình hồi quy đơn. SUMMARY OUTPUT - Regression Statistics: R Square $=0.273484848$; Observations $=7$. ANOVA: Regression $df=1$, $SS=5.157142857$; Residual $SS=13.7$, $MS=2.74$; Total $df=6$, $SS=18.85714286$. Coefficients: Intercept $=11.2$ (Standard Error $3.226763084$, t Stat $3.470970663$); X Variable 1 $=-0.475$ (Standard Error $0.346229693$, t Stat $-1.371921618$). (Ảnh đề gốc thiếu câu hỏi.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAS291/D28/q17.png",
           "options": [
             {

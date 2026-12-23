@@ -792,7 +792,7 @@ export default {
               "text": "60|||60"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Compiler error|||Compiler error"
             }
           ],
           "correctIndexes": [
@@ -858,13 +858,13 @@ export default {
               "text": "Huong:40\nBinh:0|||Huong:40\nBinh:0"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Huong:0\nBinh:40|||Huong:0\nBinh:40"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Binh:40\nHuong:0|||Binh:40\nHuong:0"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Binh:0\nHuong:40|||Binh:0\nHuong:40"
             }
           ],
           "correctIndexes": [
@@ -1138,10 +1138,10 @@ export default {
               "text": "(D,7) (C,5) (C,4) (B,3) (A,6)|||(D,7) (C,5) (C,4) (B,3) (A,6)"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "(D,7) (C,4) (C,5) (B,3) (A,6)|||(D,7) (C,4) (C,5) (B,3) (A,6)"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "(A,6) (B,3) (C,5) (C,4) (D,7)|||(A,6) (B,3) (C,5) (C,4) (D,7)"
             }
           ],
           "correctIndexes": [
@@ -1183,13 +1183,13 @@ export default {
               "text": "SV01\tLan\t6.0|||SV01\tLan\t6.0"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Compilation fails|||Biên dịch thất bại"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Exception is thrown at runtime|||Ném ngoại lệ lúc chạy"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "SV01\tLan\t6|||SV01\tLan\t6"
             }
           ],
           "correctIndexes": [
@@ -1249,7 +1249,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A CONCRETE class must implement every abstract method it inherits, so as written Classy fails to compile (&quot;Classy is not abstract and does not override abstract method ...&quot;). The one legal escape is to declare the class `abstract`: an abstract class is allowed to leave inherited abstract methods unimplemented and simply passes the obligation to its own subclasses. `public` and `protected` are access modifiers and have no bearing on this rule (and `protected` is not even legal on a top-level class). Answer C. NOTE: the question stem is horizontally clipped in the source screenshot; the wording above is reconstructed from the visible text of this standard item.</p></div><div class=\"ml-vi\"><p>Một lớp CỤ THỂ bắt buộc phải hiện thực mọi phương thức trừu tượng nó kế thừa, nên viết như vậy thì Classy lỗi biên dịch (&quot;Classy is not abstract and does not override abstract method ...&quot;). Lối thoát hợp lệ duy nhất là khai lớp là `abstract`: lớp trừu tượng được phép để lại các phương thức trừu tượng kế thừa chưa hiện thực và đẩy nghĩa vụ đó cho lớp con của nó. `public` và `protected` là bổ từ truy cập, không liên quan gì tới luật này (và `protected` thậm chí không hợp lệ cho lớp cấp cao nhất). Đáp án C. LƯU Ý: phần đề bài bị cắt theo chiều ngang trong ảnh gốc; câu chữ ở trên được dựng lại từ phần nhìn thấy được của câu hỏi chuẩn này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A CONCRETE class must implement every abstract method it inherits, so as written Classy fails to compile (&quot;Classy is not abstract and does not override abstract method ...&quot;). The one legal escape is to declare the class `abstract`: an abstract class is allowed to leave inherited abstract methods unimplemented and simply passes the obligation to its own subclasses. `public` and `protected` are access modifiers and have no bearing on this rule (and `protected` is not even legal on a top-level class). Answer C. </p></div><div class=\"ml-vi\"><p>Một lớp CỤ THỂ bắt buộc phải hiện thực mọi phương thức trừu tượng nó kế thừa, nên viết như vậy thì Classy lỗi biên dịch (&quot;Classy is not abstract and does not override abstract method ...&quot;). Lối thoát hợp lệ duy nhất là khai lớp là `abstract`: lớp trừu tượng được phép để lại các phương thức trừu tượng kế thừa chưa hiện thực và đẩy nghĩa vụ đó cho lớp con của nó. `public` và `protected` là bổ từ truy cập, không liên quan gì tới luật này (và `protected` thậm chí không hợp lệ cho lớp cấp cao nhất). Đáp án C. </p></div>"
         }
       ]
     }

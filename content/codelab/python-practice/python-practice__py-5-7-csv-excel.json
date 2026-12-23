@@ -1,0 +1,304 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-5-7-csv-excel",
+  "lesson": {
+    "course": "python",
+    "slug": "py-5-7-csv-excel"
+  },
+  "exercises": [
+    {
+      "title": "One reader for every CSV of the branches",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "csv",
+        "BOM",
+        "delimiter"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Hanoi exports with commas, Da Nang with semicolons and an invisible mark at the beginning, Hue with tabs. Everything behind your function should not notice it. (The Excel half of the lesson you do on your own computer, in the lab of Lesson 5.7.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>read_table(path)</code> returns a list of dicts. Keys are the names of the header, without spaces around them, in small letters. Values are texts without spaces around them.</li>\n  <li>The delimiter is the one of <code>,</code> <code>;</code> tab that appears most often in the first line.</li>\n  <li>Quotation marks work: a cell may contain the delimiter and even a line end.</li>\n  <li>Empty rows are left out. A row with another number of cells is a <code>ValueError</code> such as <code>row 3: 2 cells, expected 3</code> (the header is row 1). An empty file gives <code>[]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hà Nội xuất bằng dấu phẩy, Đà Nẵng bằng chấm phẩy và có một dấu vô hình ở đầu tệp, Huế dùng tab. Phần mã phía sau hàm của bạn không cần biết chuyện đó. (Nửa Excel của bài thì làm trên máy của bạn, trong lab của Bài 5.7.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>read_table(path)</code> trả về list các dict. Khoá là tên cột ở dòng tiêu đề, bỏ dấu cách hai đầu, viết thường. Giá trị là chuỗi đã bỏ dấu cách hai đầu.</li>\n  <li>Dấu phân cách là dấu xuất hiện nhiều nhất ở dòng đầu trong ba dấu <code>,</code> <code>;</code> tab.</li>\n  <li>Nháy kép phải chạy đúng: trong ô được có dấu phân cách, có cả chỗ xuống dòng.</li>\n  <li>Bỏ qua dòng trống. Dòng có số ô khác thì là <code>ValueError</code> kiểu <code>row 3: 2 cells, expected 3</code> (dòng tiêu đề là dòng 1). Tệp rỗng cho <code>[]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "read_table(\"hn.csv\")",
+          "output": "[{'code': '007', 'customer': 'Hoa, Lan', 'amount': '135000'}, {'code': '008', 'customer': 'An', 'amount': '45000'}]"
+        },
+        {
+          "input": "read_table(\"dn.csv\")",
+          "output": "[{'code': '003', 'amount': '1,5'}, {'code': '004', 'amount': '2'}]"
+        },
+        {
+          "input": "read_table(\"x.csv\")",
+          "output": "ValueError"
+        }
+      ],
+      "hintsJson": [
+        "<code>max(\",;\\t\", key=first.count)</code> picks the most frequent of the three.|||<code>max(\",;\\t\", key=first.count)</code> chọn dấu hay gặp nhất trong ba dấu.",
+        "<code>f.seek(0)</code> goes back to the beginning after looking at the first line.|||<code>f.seek(0)</code> quay về đầu tệp sau khi đã xem dòng đầu.",
+        "<code>encoding=\"utf-8-sig\"</code> removes the invisible mark if there is one.|||<code>encoding=\"utf-8-sig\"</code> bỏ dấu vô hình nếu có."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def read_table(path):\n    with open(path) as f:\n        header, *lines = f.read().splitlines()\n    names = header.split(\",\")\n    return [dict(zip(names, line.split(\",\"))) for line in lines]\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import csv\n\n\ndef read_table(path):\n    with open(path, encoding=\"utf-8-sig\", newline=\"\") as f:\n        first = f.readline()\n        f.seek(0)\n        rows = list(csv.reader(f, delimiter=max(\",;\\t\", key=first.count)))\n    if not rows:\n        return []\n    names = [name.strip().lower() for name in rows[0]]\n    table = []\n    for number, row in enumerate(rows[1:], start=2):\n        if not any(cell.strip() for cell in row):\n            continue\n        if len(row) != len(names):\n            problem = f\"{len(row)} cells, expected {len(names)}\"\n            raise ValueError(f\"row {number}: {problem}\")\n        table.append({name: cell.strip() for name, cell in zip(names, row)})\n    return table\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The module <code>csv</code> knows the quotation marks, you know the branches. The number of cells is checked before <code>zip</code>, because <code>zip</code> would silently shorten the row.</p>",
+      "solutionExplanationHtmlVi": "<p>Module <code>csv</code> lo dấu nháy, còn bạn hiểu các chi nhánh. Số ô được kiểm trước <code>zip</code>, vì <code>zip</code> sẽ lặng lẽ cắt ngắn dòng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "hn.csv": "Code,Customer,Amount\n007,\"Hoa, Lan\",135000\n008, An ,45000\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "read_table(\"hn.csv\")",
+            "goi": "read_table(\"hn.csv\")",
+            "mongDoi": "[{'code': '007', 'customer': 'Hoa, Lan', 'amount': '135000'}, {'code': '008', 'customer': 'An', 'amount': '45000'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "semicolons, invisible mark, empty row",
+              "vi": "chấm phẩy, dấu vô hình, dòng trống"
+            },
+            "goi": "read_table(\"dn.csv\")",
+            "tepThem": {
+              "dn.csv": "﻿code; Amount \n003;1,5\n;\n\n004;2\n"
+            },
+            "mongDoi": "[{'code': '003', 'amount': '1,5'}, {'code': '004', 'amount': '2'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a cell is missing",
+              "vi": "thiếu một ô"
+            },
+            "goi": "read_table(\"x.csv\")",
+            "tepThem": {
+              "x.csv": "a,b,c\n1,2,3\n1,2\n"
+            },
+            "nem": "ValueError",
+            "chua": "^row 3: 2 cells, expected 3$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty file",
+              "vi": "tệp rỗng"
+            },
+            "goi": "read_table(\"empty.csv\")",
+            "tepThem": {
+              "empty.csv": ""
+            },
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tabs, and a line end inside a cell",
+              "vi": "tab, và xuống dòng nằm trong ô"
+            },
+            "goi": "read_table(\"hue.csv\")",
+            "tepThem": {
+              "hue.csv": "Mã\tGhi chú\n1\t\"dòng một\ndòng hai\"\n"
+            },
+            "an": true,
+            "mongDoi": "[{'mã': '1', 'ghi chú': 'dòng một\\ndòng hai'}]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a header alone",
+              "vi": "chỉ có tiêu đề"
+            },
+            "goi": "read_table(\"only.csv\")",
+            "tepThem": {
+              "only.csv": "a,b\n"
+            },
+            "an": true,
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one cell too many",
+              "vi": "thừa một ô"
+            },
+            "goi": "read_table(\"x.csv\")",
+            "tepThem": {
+              "x.csv": "a;b\n1;2\n\n1;2;3\n"
+            },
+            "nem": "ValueError",
+            "chua": "row 4: 3 cells, expected 2",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>line.split(\",\")</code>: “Hoa, Lan” becomes two cells.|||<code>line.split(\",\")</code>: “Hoa, Lan” thành hai ô."
+        },
+        {
+          "loi": "<code>csv.DictReader</code> alone: missing cells silently become <code>None</code>.|||Chỉ dùng <code>csv.DictReader</code>: ô thiếu lặng lẽ thành <code>None</code>."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An export that is harmless in Excel",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "csv.writer",
+        "formula injection"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The accountant opens your CSV with a double click. The names come from a form on the internet, where anybody may write anything.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>export(path, orders)</code> writes the columns <code>code,customer,amount</code>, sorted by code. <code>orders</code> is a list of dicts with these keys and is not changed.</li>\n  <li>Excel must recognise UTF-8: the file begins with the mark of <code>utf-8-sig</code>.</li>\n  <li><code>safe(text)</code> puts an apostrophe in front of texts that begin with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, a tab or <code>\\r</code>. It is used for the <strong>name</strong>; amounts stay numbers, also negative ones.</li>\n  <li>Commas, quotation marks and line ends inside a name survive the way to the file and back.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kế toán bấm đúp để mở tệp CSV của bạn. Còn tên khách thì tới từ một form trên mạng, nơi ai cũng gõ được bất cứ thứ gì.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>export(path, orders)</code> ghi các cột <code>code,customer,amount</code>, sắp theo mã. <code>orders</code> là list các dict có những khoá đó và không bị thay đổi.</li>\n  <li>Excel phải nhận ra UTF-8: tệp bắt đầu bằng dấu của <code>utf-8-sig</code>.</li>\n  <li><code>safe(text)</code> thêm dấu nháy đơn trước chuỗi bắt đầu bằng <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab hoặc <code>\\r</code>. Dùng cho <strong>tên khách</strong>; số tiền vẫn là số, kể cả số âm.</li>\n  <li>Dấu phẩy, dấu nháy và chỗ xuống dòng trong tên phải còn nguyên sau khi ghi ra rồi đọc lại.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "export(\"a.csv\", [{\"code\": \"SM-2\", \"customer\": \"An\", \"amount\": -5}, {\"code\": \"SM-1\", \"customer\": \"Hoa, Lan\", \"amount\": 135000}])\nopen(\"a.csv\", encoding=\"utf-8-sig\", newline=\"\").read()",
+          "output": "'code,customer,amount\\r\\nSM-1,\"Hoa, Lan\",135000\\r\\nSM-2,An,-5\\r\\n'"
+        },
+        {
+          "input": "[safe(t) for t in (\"=1+1\", \"+84\", \"-x\", \"@me\", \"Lan\", \"\", \"a=b\")]",
+          "output": "[\"'=1+1\", \"'+84\", \"'-x\", \"'@me\", 'Lan', '', 'a=b']"
+        },
+        {
+          "input": "export(\"a.csv\", [])\nopen(\"a.csv\", \"rb\").read()[:3]",
+          "output": "b'\\xef\\xbb\\xbf'"
+        }
+      ],
+      "hintsJson": [
+        "<code>text.startswith((…))</code> accepts a tuple of beginnings.|||<code>text.startswith((…))</code> nhận một tuple các kiểu mở đầu.",
+        "<code>newline=\"\"</code> belongs to every <code>open</code> for <code>csv</code>; the module writes its own line ends.|||Mọi <code>open</code> dùng cho <code>csv</code> đều cần <code>newline=\"\"</code>; module tự ghi chỗ xuống dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def safe(text):\n    return text\n\n\ndef export(path, orders):\n    with open(path, \"w\") as f:\n        f.write(\"code,customer,amount\\n\")\n        for order in orders:\n            f.write(f\"{order['code']},{order['customer']},{order['amount']}\\n\")\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import csv\n\n\ndef safe(text):\n    return \"'\" + text if text.startswith((\"=\", \"+\", \"-\", \"@\", \"\\t\", \"\\r\")) else text\n\n\ndef export(path, orders):\n    with open(path, \"w\", encoding=\"utf-8-sig\", newline=\"\") as f:\n        writer = csv.writer(f)\n        writer.writerow([\"code\", \"customer\", \"amount\"])\n        for order in sorted(orders, key=lambda order: order[\"code\"]):\n            name = safe(order[\"customer\"])\n            writer.writerow([order[\"code\"], name, order[\"amount\"]])\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The danger does not lie in your program but in the one that opens the file. Whoever writes the file is the last one who can still tell a name from a formula.</p>",
+      "solutionExplanationHtmlVi": "<p>Nguy hiểm không nằm trong chương trình của bạn mà ở chương trình mở tệp. Bên ghi tệp là nơi cuối cùng còn phân biệt được cái tên với công thức.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "open(\"a.csv\", encoding=\"utf-8-sig\", newline=\"\").read()",
+            "goi": "open(\"a.csv\", encoding=\"utf-8-sig\", newline=\"\").read()",
+            "truoc": "export(\"a.csv\", [{\"code\": \"SM-2\", \"customer\": \"An\", \"amount\": -5}, {\"code\": \"SM-1\", \"customer\": \"Hoa, Lan\", \"amount\": 135000}])",
+            "mongDoi": "'code,customer,amount\\r\\nSM-1,\"Hoa, Lan\",135000\\r\\nSM-2,An,-5\\r\\n'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "[safe(t) for t in (\"=1+1\", \"+84\", \"-x\", \"@me\", \"Lan\", \"\", \"a=b\")]",
+            "goi": "[safe(t) for t in (\"=1+1\", \"+84\", \"-x\", \"@me\", \"Lan\", \"\", \"a=b\")]",
+            "mongDoi": "[\"'=1+1\", \"'+84\", \"'-x\", \"'@me\", 'Lan', '', 'a=b']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the mark for Excel",
+              "vi": "dấu cho Excel"
+            },
+            "goi": "open(\"a.csv\", \"rb\").read()[:3]",
+            "truoc": "export(\"a.csv\", [])",
+            "mongDoi": "b'\\xef\\xbb\\xbf'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a formula and quotation marks",
+              "vi": "công thức và dấu nháy"
+            },
+            "goi": "list(csv.reader(open(\"a.csv\", encoding=\"utf-8-sig\", newline=\"\")))[1]",
+            "truoc": "import csv\nexport(\"a.csv\", [{\"code\": \"SM-1\", \"customer\": '=HYPERLINK(\"http://evil.example\",\"Click\")', \"amount\": 1}])",
+            "an": true,
+            "mongDoi": "['SM-1', '\\'=HYPERLINK(\"http://evil.example\",\"Click\")', '1']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a line end, and the orders are unchanged",
+              "vi": "có xuống dòng, và danh sách đơn không đổi"
+            },
+            "goi": "(list(csv.reader(open(\"a.csv\", encoding=\"utf-8-sig\", newline=\"\")))[1], orders)",
+            "truoc": "import csv\norders = [{\"code\": \"SM-9\", \"customer\": \"dòng 1\\ndòng 2\", \"amount\": 1}, {\"code\": \"SM-3\", \"customer\": \"@x\", \"amount\": 2}]\nexport(\"a.csv\", orders)",
+            "an": true,
+            "mongDoi": "(['SM-3', \"'@x\", '2'], [{'code': 'SM-9', 'customer': 'dòng 1\\ndòng 2', 'amount': 1}, {'code': 'SM-3', 'customer': '@x', 'amount': 2}])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tab and carriage return",
+              "vi": "tab và ký tự về đầu dòng"
+            },
+            "goi": "[safe(\"\\t=1\"), safe(\"\\r=1\"), safe(\" =1\")]",
+            "an": true,
+            "mongDoi": "[\"'\\t=1\", \"'\\r=1\", ' =1']"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Building the lines with an f-string: “Hoa, Lan” moves the amount into the wrong column.|||Tự ghép dòng bằng f-string: “Hoa, Lan” đẩy số tiền sang cột sai."
+        },
+        {
+          "loi": "Making the amounts safe as well: <code>-5</code> turns into text, and the sum is wrong.|||Làm “an toàn” luôn cả số tiền: <code>-5</code> thành chữ, và tổng bị sai."
+        },
+        {
+          "loi": "<code>orders.sort(…)</code> changes the list of the caller.|||<code>orders.sort(…)</code> làm đổi list của nơi gọi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

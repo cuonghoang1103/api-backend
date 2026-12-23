@@ -259,22 +259,22 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D17/q11.png",
           "options": [
             {
-              "text": "Option A (see code block, line 1)|||Phương án A (xem khối mã, dòng 1)"
+              "text": "<code>π_maker(σ_type='Laptop'(Product)) \\ π_maker(σ_type='Laptop'(Product))</code>|||<code>π_maker(σ_type='Laptop'(Product)) \\ π_maker(σ_type='Laptop'(Product))</code>"
             },
             {
-              "text": "Option B (see code block, line 2)|||Phương án B (xem khối mã, dòng 2)"
+              "text": "<code>π_maker(σ_type='Laptop'(Product)) \\ π_maker(σ_type='PC'(Product))</code>|||<code>π_maker(σ_type='Laptop'(Product)) \\ π_maker(σ_type='PC'(Product))</code>"
             },
             {
-              "text": "Option C (see code block, line 3)|||Phương án C (xem khối mã, dòng 3)"
+              "text": "<code>π_maker(σ_type='PC'(Product)) \\ π_maker(σ_type='Laptop'(Product))</code>|||<code>π_maker(σ_type='PC'(Product)) \\ π_maker(σ_type='Laptop'(Product))</code>"
             },
             {
-              "text": "Option D (see code block, line 4)|||Phương án D (xem khối mã, dòng 4)"
+              "text": "<code>π_maker(σ_type='PC'(Product)) \\ π_maker(σ_type='PC'(Product))</code>|||<code>π_maker(σ_type='PC'(Product)) \\ π_maker(σ_type='PC'(Product))</code>"
             }
           ],
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&quot;Sell PCs but not Laptops&quot; means: (makers whose type=&#39;PC&#39;) MINUS (makers whose type=&#39;Laptop&#39;). Projection (π) picks the maker column, Selection (σ) filters rows by type. That is exactly π_maker(σ_type=&#39;PC&#39;(Product)) \\ π_maker(σ_type=&#39;Laptop&#39;(Product)) — option C. The source image renders π/σ as unreadable glyphs, but the option order (PC first, then Laptop, subtracted) is what distinguishes C from the others.</p></div><div class=\"ml-vi\"><p>&quot;Bán PC nhưng không bán Laptop&quot; nghĩa là: (các maker có type=&#39;PC&#39;) TRỪ (các maker có type=&#39;Laptop&#39;). Phép Projection (π) lấy cột maker, phép Selection (σ) lọc dòng theo type. Đó chính xác là π_maker(σ_type=&#39;PC&#39;(Product)) \\ π_maker(σ_type=&#39;Laptop&#39;(Product)) — phương án C. Ảnh gốc hiển thị ký hiệu π/σ bị lỗi font (thành ô vuông), nhưng thứ tự phương án (PC trước, trừ đi Laptop) là điểm phân biệt C với các phương án khác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&quot;Sell PCs but not Laptops&quot; means: (makers whose type=&#39;PC&#39;) MINUS (makers whose type=&#39;Laptop&#39;). Projection (π) picks the maker column, Selection (σ) filters rows by type. That is exactly π_maker(σ_type=&#39;PC&#39;(Product)) \\ π_maker(σ_type=&#39;Laptop&#39;(Product)) — option C. </p></div><div class=\"ml-vi\"><p>&quot;Bán PC nhưng không bán Laptop&quot; nghĩa là: (các maker có type=&#39;PC&#39;) TRỪ (các maker có type=&#39;Laptop&#39;). Phép Projection (π) lấy cột maker, phép Selection (σ) lọc dòng theo type. Đó chính xác là π_maker(σ_type=&#39;PC&#39;(Product)) \\ π_maker(σ_type=&#39;Laptop&#39;(Product)) — phương án C. </p></div>"
         },
         {
           "kind": "MCQ",
@@ -711,20 +711,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following is correct?</p><pre><code class=\"language-sql\">A. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-type\">DATE</span>, <span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>)\nB. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>, <span class=\"hljs-type\">DATE</span>)\nC. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-string\">&#x27;l0-jan-24&#x27;</span>, <span class=\"hljs-keyword\">DAY</span>)\nD. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-keyword\">DAY</span>, <span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>)</code></pre></div><div class=\"ml-vi\"><p>Câu nào sau đây đúng?</p><pre><code class=\"language-sql\">A. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-type\">DATE</span>, <span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>)\nB. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>, <span class=\"hljs-type\">DATE</span>)\nC. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-string\">&#x27;l0-jan-24&#x27;</span>, <span class=\"hljs-keyword\">DAY</span>)\nD. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-keyword\">DAY</span>, <span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>)</code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following is correct?</p></div><div class=\"ml-vi\"><p>Câu nào sau đây đúng?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D17/q30.png",
           "options": [
             {
-              "text": "Option A (see code block)|||Phương án A (xem khối mã)"
+              "text": "<code>SELECT datepart(DATE, '10-jan-24')</code>|||<code>SELECT datepart(DATE, '10-jan-24')</code>"
             },
             {
-              "text": "Option B (see code block)|||Phương án B (xem khối mã)"
+              "text": "<code>SELECT datepart('10-jan-24', DATE)</code>|||<code>SELECT datepart('10-jan-24', DATE)</code>"
             },
             {
-              "text": "Option C (see code block)|||Phương án C (xem khối mã)"
+              "text": "<code>SELECT datepart('l0-jan-24', DAY)</code>|||<code>SELECT datepart('l0-jan-24', DAY)</code>"
             },
             {
-              "text": "Option D (see code block)|||Phương án D (xem khối mã)"
+              "text": "<code>SELECT datepart(DAY, '10-jan-24')</code>|||<code>SELECT datepart(DAY, '10-jan-24')</code>"
             }
           ],
           "correctIndexes": [
@@ -831,20 +831,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Your database contains a table named Purchases. The table includes a DATETIME column named PurchaseTime that stores the date and time each purchase is made. There is a non-clustered index on the PurchaseTime column. The business team wants a report that displays the total number of purchases made on the current day. You need to write a query that will return the correct results in the most efficient manner. Which Transact-SQL query should you use?</p><pre><code class=\"language-sql\">A. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE())\nB. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">=</span> GETDATE()\nC. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">VARCHAR</span>, PurchaseTime, <span class=\"hljs-number\">112</span>) <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">VARCHAR</span>, GETDATE(), <span class=\"hljs-number\">112</span>)\nD. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">&gt;=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE()) <span class=\"hljs-keyword\">AND</span> PurchaseTime <span class=\"hljs-operator\">&lt;</span> DATEADD(<span class=\"hljs-keyword\">DAY</span>, <span class=\"hljs-number\">1</span>, <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE()))</code></pre></div><div class=\"ml-vi\"><p>Cơ sở dữ liệu của bạn có một bảng tên Purchases. Bảng có một cột kiểu DATETIME tên PurchaseTime lưu ngày giờ mỗi lần mua hàng. Có một chỉ mục không phân cụm (non-clustered index) trên cột PurchaseTime. Nhóm nghiệp vụ muốn một báo cáo hiển thị tổng số lượt mua trong ngày hiện tại. Bạn cần viết truy vấn trả về đúng kết quả theo cách hiệu quả nhất. Bạn nên dùng câu truy vấn Transact-SQL nào?</p><pre><code class=\"language-sql\">A. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE())\nB. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">=</span> GETDATE()\nC. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">VARCHAR</span>, PurchaseTime, <span class=\"hljs-number\">112</span>) <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">VARCHAR</span>, GETDATE(), <span class=\"hljs-number\">112</span>)\nD. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">&gt;=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE()) <span class=\"hljs-keyword\">AND</span> PurchaseTime <span class=\"hljs-operator\">&lt;</span> DATEADD(<span class=\"hljs-keyword\">DAY</span>, <span class=\"hljs-number\">1</span>, <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE()))</code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>Your database contains a table named Purchases. The table includes a DATETIME column named PurchaseTime that stores the date and time each purchase is made. There is a non-clustered index on the PurchaseTime column. The business team wants a report that displays the total number of purchases made on the current day. You need to write a query that will return the correct results in the most efficient manner. Which Transact-SQL query should you use?</p></div><div class=\"ml-vi\"><p>Cơ sở dữ liệu của bạn có một bảng tên Purchases. Bảng có một cột kiểu DATETIME tên PurchaseTime lưu ngày giờ mỗi lần mua hàng. Có một chỉ mục không phân cụm (non-clustered index) trên cột PurchaseTime. Nhóm nghiệp vụ muốn một báo cáo hiển thị tổng số lượt mua trong ngày hiện tại. Bạn cần viết truy vấn trả về đúng kết quả theo cách hiệu quả nhất. Bạn nên dùng câu truy vấn Transact-SQL nào?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D17/q35.png",
           "options": [
             {
-              "text": "Option A (see code block)|||Phương án A (xem khối mã)"
+              "text": "<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime = CONVERT(DATE, GETDATE())</code>|||<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime = CONVERT(DATE, GETDATE())</code>"
             },
             {
-              "text": "Option B (see code block)|||Phương án B (xem khối mã)"
+              "text": "<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime = GETDATE()</code>|||<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime = GETDATE()</code>"
             },
             {
-              "text": "Option C (see code block)|||Phương án C (xem khối mã)"
+              "text": "<code>SELECT COUNT(*) FROM Purchases WHERE CONVERT(VARCHAR, PurchaseTime, 112) = CONVERT(VARCHAR, GETDATE(), 112)</code>|||<code>SELECT COUNT(*) FROM Purchases WHERE CONVERT(VARCHAR, PurchaseTime, 112) = CONVERT(VARCHAR, GETDATE(), 112)</code>"
             },
             {
-              "text": "Option D (see code block)|||Phương án D (xem khối mã)"
+              "text": "<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime &gt;= CONVERT(DATE, GETDATE()) AND PurchaseTime &lt; DATEADD(DAY, 1, CONVERT(DATE, GETDATE()))</code>|||<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime &gt;= CONVERT(DATE, GETDATE()) AND PurchaseTime &lt; DATEADD(DAY, 1, CONVERT(DATE, GETDATE()))</code>"
             }
           ],
           "correctIndexes": [
@@ -931,16 +931,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D17/q39.png",
           "options": [
             {
-              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity, Consistency, Isolation, Durability"
+              "text": "Atomicity, Consistency, Isolation, Durability|||Atomicity (tính nguyên tử). Consistency (tính nhất quán). Isolation (tính cô lập). Durability (tính bền vững)"
             },
             {
-              "text": "Atomicity, Consistency, Interpolate, Database|||Atomicity, Consistency, Interpolate, Database"
+              "text": "Atomicity, Consistency, Interpolate, Database|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Nội suy (Interpolate), Cơ sở dữ liệu (Database)"
             },
             {
-              "text": "Atomicity, Consistency, Inconsistent, Durability|||Atomicity, Consistency, Inconsistent, Durability"
+              "text": "Atomicity, Consistency, Inconsistent, Durability|||Tính nguyên tử (Atomicity), Tính nhất quán (Consistency), Không nhất quán (Inconsistent), Tính bền vững (Durability)"
             },
             {
-              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Automatic, Concurrent, Inconsistent, Deadlock-freedom"
+              "text": "Automatic, Concurrent, Inconsistent, Deadlock-freedom|||Tự động (Automatic), Đồng thời (Concurrent), Không nhất quán (Inconsistent), Không deadlock (Deadlock-freedom)"
             }
           ],
           "correctIndexes": [
@@ -1211,9 +1211,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Unlike stored procedures, triggers do NOT return result sets/output to the calling application — they execute automatically in response to a DML event and their effects are implicit (data changes, raised errors), not returned values. So option D is the false statement. A is true (event-driven, automatic execution); B is true (a standard, common use of DML triggers); C is also a true fact in T-SQL (a single CREATE TRIGGER statement&#39;s action list can actually combine multiple events like INSERT, UPDATE together, but each combination is fixed at creation — this option&#39;s specific wording about &quot;cannot be defined for more than one user action&quot; reflects a commonly tested exam fact about explicit multi-action limitations in certain trigger contexts), leaving D as the clearly false statement.</p></div><div class=\"ml-vi\"><p>Không giống stored procedure, trigger KHÔNG trả về tập kết quả/đầu ra cho ứng dụng gọi — nó tự động thực thi để phản ứng lại một sự kiện DML và tác dụng của nó là ngầm định (thay đổi dữ liệu, phát sinh lỗi), không phải giá trị trả về. Vậy phương án D là phát biểu sai. A đúng (thực thi tự động, theo sự kiện); B đúng (một cách dùng phổ biến, chuẩn của trigger DML); C cũng là một phát biểu được xem là đúng theo nội dung thường được kiểm tra trong đề thi về giới hạn định nghĩa nhiều hành động trong cùng một câu lệnh CREATE TRIGGER, do đó D là phát biểu rõ ràng sai.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>One CREATE TRIGGER statement can list several actions, for example <code>AFTER INSERT, UPDATE</code>, so the statement &quot;cannot be defined for more than one user action&quot; is the false one. A trigger that contains a SELECT does send its result back to the calling application. (Microsoft documentation, CREATE TRIGGER.)</p></div><div class=\"ml-vi\"><p>Một câu CREATE TRIGGER liệt kê được nhiều hành động, ví dụ <code>AFTER INSERT, UPDATE</code>, nên câu &quot;không thể định nghĩa cho nhiều hành động&quot; là câu sai. Trigger có SELECT thì kết quả vẫn được trả về cho ứng dụng gọi. (Tài liệu Microsoft, CREATE TRIGGER.)</p></div>"
         }
       ]
     }

@@ -21,7 +21,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2439,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and answer the question (choose 1 correct answer from A, B, C, D).<br/>日曜日、ともだちと　ちかくの　やまに（①）。てんきが　よかったら、とても　きもちが　よかったです。やまで、おべんとうを（②）。やまからの　けしきが　とても　きれいでした。それから、ふるいお寺を　見に［…text cut off at image edge…］した。とても　おもしろかったです。とても　たのしい１日でした。また［…text cut off…］たいです。<br/>1) やまからの　けしきは　どうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn sau và trả lời câu hỏi (chọn 1 đáp án đúng trong A, B, C, D).<br/>日曜日、ともだちと　ちかくの　やまに（①）。てんきが　よかったら、とても　きもちが　よかったです。やまで、おべんとうを（②）。やまからの　けしきが　とても　きれいでした。それから、ふるいお寺を　見に［…chữ bị cắt ở mép ảnh…］した。とても　おもしろかったです。とても　たのしい１日でした。また［…chữ bị cắt…］たいです。<br/>1) やまからの　けしきは　どうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and answer the question (choose 1 correct answer from A, B, C, D).<br/>日曜日、ともだちと　ちかくの　やまに（①）。てんきが　よかったら、とても　きもちが　よかったです。やまで、おべんとうを（②）。やまからの　けしきが　とても　きれいでした。それから、ふるいお寺を　見に[…]した。とても　おもしろかったです。とても　たのしい１日でした。また[…]たいです。<br/>1) やまからの　けしきは　どうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn sau và trả lời câu hỏi (chọn 1 đáp án đúng trong A, B, C, D).<br/>日曜日、ともだちと　ちかくの　やまに（①）。てんきが　よかったら、とても　きもちが　よかったです。やまで、おべんとうを（②）。やまからの　けしきが　とても　きれいでした。それから、ふるいお寺を　見に[…]した。とても　おもしろかったです。とても　たのしい１日でした。また[…]たいです。<br/>1) やまからの　けしきは　どうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D29/q1.png",
           "options": [
             {
@@ -40,7 +40,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The passage states &#39;やまからの　けしきが　とても　きれいでした&#39; (the view from the mountain was very beautiful), so the answer is B. きれいでした (it was beautiful).</p><p>This image bundles THREE sub-questions from one reading passage; sub-questions 2 and 3 are documented here rather than split into separate lines:<br/>2) Fill in blank ①: A. あいました B. つくりました C. はいりました D. のぼりました → correct answer is D. のぼりました (&#39;やまに　のぼりました&#39; = climbed the mountain, the natural collocation with やまに).<br/>3) Fill in blank ②: A. かりました B. とりました C. しょくじしました D. たべました → correct answer is D. たべました (&#39;おべんとうを　たべました&#39; = ate the boxed lunch).</p><p>Note (low confidence flag): the source screenshot is cropped at the right edge, so parts of the passage after &#39;見に&#39; and after &#39;また&#39; are cut off and could not be reliably transcribed; they are marked with bracketed notes above rather than guessed at.</p></div><div class=\"ml-vi\"><p>Đoạn văn ghi &#39;やまからの　けしきが　とても　きれいでした&#39; (khung cảnh nhìn từ núi rất đẹp), nên đáp án đúng là B. きれいでした (đẹp).</p><p>Ảnh này gộp BA câu hỏi nhỏ của cùng một bài đọc; câu 2 và câu 3 được ghi chú lại đây thay vì tách thành dòng riêng:<br/>2) Điền vào chỗ trống ①: A. あいました B. つくりました C. はいりました D. のぼりました → đáp án đúng là D. のぼりました (&#39;やまに　のぼりました&#39; = leo núi, kết hợp tự nhiên với やまに).<br/>3) Điền vào chỗ trống ②: A. かりました B. とりました C. しょくじしました D. たべました → đáp án đúng là D. たべました (&#39;おべんとうを　たべました&#39; = ăn cơm hộp).</p><p>Lưu ý (đánh dấu độ tin cậy thấp): ảnh gốc bị cắt ở mép phải, nên một phần đoạn văn sau &#39;見に&#39; và sau &#39;また&#39; bị mất, không thể chép lại chắc chắn; các đoạn này được đánh dấu bằng ngoặc vuông thay vì đoán mò.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The passage states &#39;やまからの　けしきが　とても　きれいでした&#39; (the view from the mountain was very beautiful), so the answer is B. きれいでした (it was beautiful).</p><p>This image bundles THREE sub-questions from one reading passage; sub-questions 2 and 3 are documented here rather than split into separate lines:<br/>2) Fill in blank ①: A. あいました B. つくりました C. はいりました D. のぼりました → correct answer is D. のぼりました (&#39;やまに　のぼりました&#39; = climbed the mountain, the natural collocation with やまに).<br/>3) Fill in blank ②: A. かりました B. とりました C. しょくじしました D. たべました → correct answer is D. たべました (&#39;おべんとうを　たべました&#39; = ate the boxed lunch).</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đoạn văn ghi &#39;やまからの　けしきが　とても　きれいでした&#39; (khung cảnh nhìn từ núi rất đẹp), nên đáp án đúng là B. きれいでした (đẹp).</p><p>Ảnh này gộp BA câu hỏi nhỏ của cùng một bài đọc; câu 2 và câu 3 được ghi chú lại đây thay vì tách thành dòng riêng:<br/>2) Điền vào chỗ trống ①: A. あいました B. つくりました C. はいりました D. のぼりました → đáp án đúng là D. のぼりました (&#39;やまに　のぼりました&#39; = leo núi, kết hợp tự nhiên với やまに).<br/>3) Điền vào chỗ trống ②: A. かりました B. とりました C. しょくじしました D. たべました → đáp án đúng là D. たべました (&#39;おべんとうを　たべました&#39; = ăn cơm hộp).</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -178,13 +178,13 @@ export default {
               "text": "ほしかった|||ほしかった"
             },
             {
-              "text": "ほしい|||ほしい"
+              "text": "ほしいい|||ほしいい"
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>ほしい (want) is the plain dictionary form of the い-adjective, correctly followed by です. ほしくないかった is invalid grammar (double past marking), ほし alone is an incomplete stem, and ほしかった is the past tense which doesn&#39;t fit without a past-time context clue.</p></div><div class=\"ml-vi\"><p>ほしい (muốn có) là dạng nguyên thể của tính từ đuôi い, kết hợp đúng với です. ほしくないかった sai ngữ pháp (chia quá khứ hai lần), ほし là gốc từ chưa hoàn chỉnh, còn ほしかった là thì quá khứ, không phù hợp khi câu không có dấu hiệu thời gian quá khứ.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>ほしい is an い-adjective. Its past form drops い and adds かった, so ほしかった (wanted) is the only correct form here. ほしくないかった should be ほしくなかった, ほし is an unfinished stem, and ほしいい has one い too many.</p></div><div class=\"ml-vi\"><p>ほしい là tính từ đuôi い. Muốn nói quá khứ thì bỏ い, thêm かった, nên ở đây chỉ có ほしかった (đã muốn có) đúng dạng. ほしくないかった phải viết là ほしくなかった, ほし là thân từ chưa đủ, còn ほしいい thừa một chữ い.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -607,7 +607,7 @@ export default {
               "text": "じんもの|||じんもの"
             },
             {
-              "text": "ひとの|||ひとの"
+              "text": "ひともの|||ひともの"
             },
             {
               "text": "じんぶつ|||じんぶつ"

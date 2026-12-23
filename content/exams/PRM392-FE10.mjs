@@ -542,9 +542,11 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0,
+            1,
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Action is a core, defining field of every Intent (the operation to perform). Data and Extras are also valid intent fields, but Android&#39;s official terminology names the URI field &#39;Data&#39;, not &#39;URL&#39; — &#39;URL&#39; is not a real Intent field.</p></div><div class=\"ml-vi\"><p>Action là trường cốt lõi, xác định của mọi Intent (thao tác cần thực hiện). Data và Extras cũng là các trường hợp lệ của intent, nhưng thuật ngữ chính thức của Android gọi trường URI là &#39;Data&#39;, không phải &#39;URL&#39; — &#39;URL&#39; không phải trường thật của Intent.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An Intent carries an action, data (a URI), extras, plus category, component and flags. URL is not one of its fields. The list in the question holds exactly three real fields: data, action and extras.</p></div><div class=\"ml-vi\"><p>Intent mang action, data (một URI), extras, ngoài ra có category, component và flags. URL không phải một trường của nó. Trong các phương án chỉ có ba trường thật: data, action, extras.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -614,9 +616,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Picasso is a well-known image loading library for fetching and displaying images from the internet. (Glide is also a valid image-loading library; Retrofit and Volley are general-purpose networking libraries, not dedicated image loaders.)</p></div><div class=\"ml-vi\"><p>Picasso là thư viện tải ảnh nổi tiếng dùng để tải và hiển thị hình ảnh từ Internet. (Glide cũng là thư viện tải ảnh hợp lệ; Retrofit và Volley là thư viện mạng đa dụng, không chuyên về tải ảnh.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Picasso and Glide are image loading libraries: they download, cache and show a picture in an ImageView. Retrofit turns a REST API into Java methods. Volley can also load an image through NetworkImageView, but the course names only Picasso and Glide.</p></div><div class=\"ml-vi\"><p>Picasso và Glide là thư viện tải ảnh: tải về, lưu đệm rồi hiện lên ImageView. Retrofit biến REST API thành hàm Java. Volley cũng tải được ảnh qua NetworkImageView, nhưng slide môn chỉ nêu Picasso và Glide.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -734,9 +737,11 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            2,
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Room&#39;s three core components are Entity, Database, and DAO. &#39;DatabaseHelper&#39; is not a Room concept — it belongs to the older SQLiteOpenHelper API. (Database and DAO are equally valid answers to this question; only DatabaseHelper is wrong.)</p></div><div class=\"ml-vi\"><p>Ba thành phần cốt lõi của Room là Entity, Database, và DAO. &#39;DatabaseHelper&#39; không phải khái niệm của Room — nó thuộc API SQLiteOpenHelper cũ hơn. (Database và DAO cũng là đáp án hợp lệ cho câu này; chỉ DatabaseHelper là sai.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Room has three main parts: Entity (a table), DAO (the queries) and Database (the holder that gives you the DAOs). DatabaseHelper belongs to the older SQLiteOpenHelper way.</p></div><div class=\"ml-vi\"><p>Room có ba phần chính: Entity (bảng), DAO (các câu truy vấn) và Database (lớp giữ kết nối và trả về DAO). DatabaseHelper thuộc cách cũ dùng SQLiteOpenHelper.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -775,7 +780,7 @@ export default {
               "text": "read, update, delete|||read, update, delete"
             },
             {
-              "text": "create, read, update, delete|||create, read, update, delete"
+              "text": "create, read, update, delete|||tạo, đọc, cập nhật, xoá"
             },
             {
               "text": "read, delete|||read, delete"
@@ -856,7 +861,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard way is to create a Bundle, attach it with fragment.setArguments(bundle) before adding the fragment.</p></div><div class=\"ml-vi\"><p>Cách chuẩn là tạo một Bundle, gắn nó bằng fragment.setArguments(bundle) trước khi thêm fragment.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard way is to create a Bundle, attach it with fragment.setArguments(bundle) before adding the fragment.</p><p><strong>Note:</strong> Papers mark this question differently. Sending is done with <code>setArguments(bundle)</code>. <code>getArguments()</code> runs inside the fragment to read the data, and some papers count it too.</p></div><div class=\"ml-vi\"><p>Cách chuẩn là tạo một Bundle, gắn nó bằng fragment.setArguments(bundle) trước khi thêm fragment.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Gửi dữ liệu là <code>setArguments(bundle)</code>. <code>getArguments()</code> chạy trong fragment để đọc ra, một số đề tính cả ý này.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -904,7 +909,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Retrofit uses the @Query annotation on a method parameter to add query parameters to the request URL.</p></div><div class=\"ml-vi\"><p>Retrofit dùng annotation @Query trên tham số của phương thức để thêm tham số query vào URL của request.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Retrofit uses the @Query annotation on a method parameter to add query parameters to the request URL.</p><p><strong>Note:</strong> Papers mark this question differently. Retrofit accepts both ways: a parameter with <code>@Query</code>, or a fixed query written in the URL of <code>@GET</code>. When only one answer is allowed, choose <code>@Query</code>.</p></div><div class=\"ml-vi\"><p>Retrofit dùng annotation @Query trên tham số của phương thức để thêm tham số query vào URL của request.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Retrofit nhận cả hai cách: tham số có <code>@Query</code>, hoặc ghi query cố định ngay trong URL của <code>@GET</code>. Khi chỉ được chọn một, hãy chọn <code>@Query</code>.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -974,9 +979,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            1,
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Android broadcasts come in two mechanism types: normal (sendBroadcast) and ordered (sendOrderedBroadcast, delivered to receivers one at a time in priority order). &#39;Ordered&#39; is one of those types. (&#39;Dynamic&#39; and &#39;Static&#39; describe how a receiver is *registered* — in code vs. in the manifest — not a type of broadcast mechanism; &#39;Normal&#39; is also a valid broadcast type.)</p></div><div class=\"ml-vi\"><p>Broadcast của Android có hai loại cơ chế: normal (sendBroadcast) và ordered (sendOrderedBroadcast, gửi lần lượt tới các receiver theo thứ tự ưu tiên). &#39;Ordered&#39; là một trong hai loại đó. (&#39;Dynamic&#39; và &#39;Static&#39; mô tả cách một receiver được *đăng ký* — trong code hay trong manifest — không phải loại cơ chế broadcast; &#39;Normal&#39; cũng là một loại broadcast hợp lệ.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Android sends a broadcast in two ways: normal (<code>sendBroadcast</code>, all receivers at once) and ordered (<code>sendOrderedBroadcast</code>, one receiver after another by priority). Static and dynamic describe how a receiver is registered.</p></div><div class=\"ml-vi\"><p>Android phát broadcast theo hai cách: normal (<code>sendBroadcast</code>, mọi receiver nhận cùng lúc) và ordered (<code>sendOrderedBroadcast</code>, từng receiver một theo độ ưu tiên). Static và dynamic là cách đăng ký receiver.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1046,9 +1052,11 @@ export default {
             }
           ],
           "correctIndexes": [
+            0,
+            1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>MVVM&#39;s three components are Model, View, and ViewModel — ViewModel is the component that specifically distinguishes MVVM from other patterns like MVP/MVC. (Presenter belongs to MVP, not MVVM.)</p></div><div class=\"ml-vi\"><p>Ba thành phần của MVVM là Model, View, và ViewModel — ViewModel là thành phần đặc trưng phân biệt MVVM với các pattern khác như MVP/MVC. (Presenter thuộc về MVP, không phải MVVM.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>MVVM is named after its three parts: Model, View and ViewModel. Presenter belongs to MVP.</p></div><div class=\"ml-vi\"><p>MVVM lấy tên từ đúng ba phần: Model, View và ViewModel. Presenter thuộc về MVP.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1070,9 +1078,10 @@ export default {
             }
           ],
           "correctIndexes": [
+            0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Separating logic from the UI in MVP/MVVM is most famously cited for making the codebase far easier to unit test, since business logic no longer depends directly on Android UI classes. (A and C are also commonly cited benefits; &#39;easier to run&#39; is not a standard claimed benefit.)</p></div><div class=\"ml-vi\"><p>Việc tách logic khỏi UI trong MVP/MVVM nổi tiếng nhất ở việc giúp mã dễ viết unit test hơn rất nhiều, vì logic nghiệp vụ không còn phụ thuộc trực tiếp vào các lớp UI của Android. (A và C cũng là các lợi ích thường được nhắc tới; &#39;dễ chạy hơn&#39; không phải lợi ích chuẩn thường được nêu.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Splitting the logic from the screen gives two benefits named in the course: the code is easier to maintain, and the logic can be unit tested without a device. It does not make the app easier to run. &quot;Easier to understand&quot; is close, since the slides also say the pattern clarifies the structure, but it is not in the marked answer.</p></div><div class=\"ml-vi\"><p>Tách logic khỏi màn hình cho hai lợi ích slide môn nêu: dễ bảo trì và viết được unit test mà không cần thiết bị. Nó không làm ứng dụng dễ chạy hơn. &quot;Dễ hiểu hơn&quot; cũng gần đúng vì slide nói mẫu này làm rõ cấu trúc, nhưng không nằm trong đáp án chấm.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1094,9 +1103,10 @@ export default {
             }
           ],
           "correctIndexes": [
+            0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Writing to internal storage (which SharedPreferences is built on top of) does not require any permission, unlike external storage/SD card which requires WRITE_EXTERNAL_STORAGE (pre-scoped-storage). (SharedPreferences is also correct for the same reason, since it is internal storage.)</p></div><div class=\"ml-vi\"><p>Ghi vào internal storage (mà SharedPreferences được xây dựng dựa trên) không cần bất kỳ quyền nào, khác với external storage/thẻ SD cần quyền WRITE_EXTERNAL_STORAGE (thời trước scoped storage). (Shared preferences cũng đúng vì lý do tương tự, do nó chính là internal storage.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Shared preferences and internal storage both sit in the private folder of the app, so no permission is needed. External storage and the SD card are shared, and the classic model asks for a storage permission there.</p></div><div class=\"ml-vi\"><p>Shared preferences và internal storage đều nằm trong thư mục riêng của ứng dụng nên không phải xin quyền. External storage và thẻ SD là vùng dùng chung, theo mô hình cũ phải xin quyền lưu trữ.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1144,7 +1154,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>IntentService is a base Service class that handles asynchronous requests (expressed as Intents) on demand, processing each on a worker thread and stopping itself when done.</p></div><div class=\"ml-vi\"><p>IntentService là một lớp Service cơ sở xử lý các yêu cầu bất đồng bộ (biểu diễn dưới dạng Intent) theo yêu cầu, xử lý từng yêu cầu trên một worker thread rồi tự dừng khi xong.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>IntentService is a base Service class that handles asynchronous requests (expressed as Intents) on demand, processing each on a worker thread and stopping itself when done.</p><p><strong>Note:</strong> Papers mark this question differently. The Android documentation says IntentService handles asynchronous requests, expressed as Intents, on demand. Some papers therefore count both &quot;handles asynchronous requests&quot; and &quot;expresses requests as intents&quot;.</p></div><div class=\"ml-vi\"><p>IntentService là một lớp Service cơ sở xử lý các yêu cầu bất đồng bộ (biểu diễn dưới dạng Intent) theo yêu cầu, xử lý từng yêu cầu trên một worker thread rồi tự dừng khi xong.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Tài liệu Android ghi IntentService xử lý yêu cầu bất đồng bộ, được biểu diễn bằng Intent, theo nhu cầu. Vì vậy có đề tính cả hai ý &quot;xử lý yêu cầu bất đồng bộ&quot; và &quot;biểu diễn yêu cầu bằng intent&quot;.</p></div>"
         },
         {
           "kind": "MCQ",

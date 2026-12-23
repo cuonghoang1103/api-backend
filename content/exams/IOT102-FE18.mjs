@@ -25,16 +25,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q1.png",
           "options": [
             {
-              "text": "The Arduino Code follows the Top-Down Procedural ideology|||The Arduino Code follows the Top-Down Procedural ideology"
+              "text": "The Arduino Code follows the Top-Down Procedural ideology|||Code Arduino theo tư tưởng Thủ tục Từ-trên-xuống"
             },
             {
-              "text": "The Arduino Code follows a custom Procedural Ideology|||The Arduino Code follows a custom Procedural Ideology"
+              "text": "The Arduino Code follows a custom Procedural Ideology|||Code Arduino theo tư tưởng Thủ tục tuỳ biến"
             },
             {
-              "text": "The Arduino Code follows the Object-Oriented ideology|||The Arduino Code follows the Object-Oriented ideology"
+              "text": "The Arduino Code follows the Object-Oriented ideology|||Code Arduino theo tư tưởng Hướng đối tượng"
             },
             {
-              "text": "The Arduino Code follows the Bottom-Up Procedural ideology|||The Arduino Code follows the Bottom-Up Procedural ideology"
+              "text": "The Arduino Code follows the Bottom-Up Procedural ideology|||Code Arduino theo tư tưởng Thủ tục Từ-dưới-lên"
             }
           ],
           "correctIndexes": [
@@ -97,16 +97,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q4.png",
           "options": [
             {
-              "text": "To act as an intermediary for data transmission between different network protocols|||To act as an intermediary for data transmission between different network protocols"
+              "text": "To act as an intermediary for data transmission between different network protocols|||Đóng vai trò trung gian truyền dữ liệu giữa các giao thức mạng khác nhau"
             },
             {
-              "text": "To store data collected from IoT devices|||To store data collected from IoT devices"
+              "text": "To store data collected from IoT devices|||Lưu trữ dữ liệu thu thập từ thiết bị IoT"
             },
             {
-              "text": "To increase the power supply to IoT devices|||To increase the power supply to IoT devices"
+              "text": "To increase the power supply to IoT devices|||Tăng nguồn cấp cho thiết bị IoT"
             },
             {
-              "text": "To directly connect sensors to the internet|||To directly connect sensors to the internet"
+              "text": "To directly connect sensors to the internet|||Kết nối trực tiếp cảm biến với internet"
             }
           ],
           "correctIndexes": [
@@ -172,7 +172,7 @@ export default {
               "text": "Computational Performance|||Computational Performance"
             },
             {
-              "text": "Interface with the user and the world|||Interface with the user and the world"
+              "text": "Interface with the user and the world|||Giao diện với người dùng và thế giới"
             },
             {
               "text": "Memory Capacity|||Memory Capacity"
@@ -193,16 +193,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q8.png",
           "options": [
             {
-              "text": "Implementing strict data type casting in all functions|||Implementing strict data type casting in all functions"
+              "text": "Implementing strict data type casting in all functions|||Áp dụng ép kiểu dữ liệu nghiêm ngặt trong mọi hàm"
             },
             {
-              "text": "Utilizing just-in-time compilation for all code|||Utilizing just-in-time compilation for all code"
+              "text": "Utilizing just-in-time compilation for all code|||Dùng biên dịch just-in-time cho toàn bộ code"
             },
             {
-              "text": "Employing data streaming and real-time processing frameworks|||Employing data streaming and real-time processing frameworks"
+              "text": "Employing data streaming and real-time processing frameworks|||Áp dụng luồng dữ liệu (streaming) và framework xử lý thời gian thực"
             },
             {
-              "text": "Using older data protocols to ensure compatibility|||Using older data protocols to ensure compatibility"
+              "text": "Using older data protocols to ensure compatibility|||Dùng giao thức dữ liệu cũ để đảm bảo tương thích"
             }
           ],
           "correctIndexes": [
@@ -265,16 +265,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q11.png",
           "options": [
             {
-              "text": "Data encryption, hardware configuration, and network optimization|||Data encryption, hardware configuration, and network optimization"
+              "text": "Data encryption, hardware configuration, and network optimization|||Mã hoá dữ liệu, cấu hình phần cứng, và tối ưu mạng"
             },
             {
-              "text": "Authentication, authorization, network enforced policy, and secure analytics|||Authentication, authorization, network enforced policy, and secure analytics"
+              "text": "Authentication, authorization, network enforced policy, and secure analytics|||Xác thực, phân quyền, chính sách thực thi trên mạng, và phân tích bảo mật"
             },
             {
-              "text": "Biometrics, X.509 digital certificates, and endpoint MAC addresses|||Biometrics, X.509 digital certificates, and endpoint MAC addresses"
+              "text": "Biometrics, X.509 digital certificates, and endpoint MAC addresses|||Sinh trắc học, chứng chỉ số X.509, và địa chỉ MAC thiết bị đầu cuối"
             },
             {
-              "text": "Data monitoring, cloud integration, and device management|||Data monitoring, cloud integration, and device management"
+              "text": "Data monitoring, cloud integration, and device management|||Giám sát dữ liệu, tích hợp đám mây, và quản lý thiết bị"
             }
           ],
           "correctIndexes": [
@@ -289,16 +289,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q12.png",
           "options": [
             {
-              "text": "It will simplify security measures and reduce the need for big data analysis.|||It will simplify security measures and reduce the need for big data analysis."
+              "text": "It will simplify security measures and reduce the need for big data analysis.|||Đơn giản hoá bảo mật, giảm nhu cầu big data."
             },
             {
-              "text": "It will have no significant impact on employment as most jobs remain unchanged.|||It will have no significant impact on employment as most jobs remain unchanged."
+              "text": "It will have no significant impact on employment as most jobs remain unchanged.|||Không ảnh hưởng đáng kể việc làm."
             },
             {
-              "text": "It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment.|||It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment."
+              "text": "It could introduce new security challenges, require advanced big data solutions, and potentially disrupt employment.|||Tạo thách thức bảo mật mới, cần big data tiên tiến, có thể gián đoạn việc làm."
             },
             {
-              "text": "It will lead to reduced complexity in our daily lives and fewer security concerns.|||It will lead to reduced complexity in our daily lives and fewer security concerns."
+              "text": "It will lead to reduced complexity in our daily lives and fewer security concerns.|||Giảm phức tạp cuộc sống, ít lo bảo mật hơn."
             }
           ],
           "correctIndexes": [
@@ -385,16 +385,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q16.png",
           "options": [
             {
-              "text": "Efficient storage, processing, and analysis of IoT data|||Efficient storage, processing, and analysis of IoT data"
+              "text": "Efficient storage, processing, and analysis of IoT data|||Lưu trữ, xử lý, phân tích dữ liệu IoT hiệu quả"
             },
             {
-              "text": "Seamless communication between different IoT devices|||Seamless communication between different IoT devices"
+              "text": "Seamless communication between different IoT devices|||Giao tiếp liền mạch giữa các thiết bị IoT khác nhau"
             },
             {
-              "text": "Responsible data collection and privacy protection|||Responsible data collection and privacy protection"
+              "text": "Responsible data collection and privacy protection|||Thu thập dữ liệu có trách nhiệm và bảo vệ quyền riêng tư"
             },
             {
-              "text": "Ensuring user data remains confidential and secure|||Ensuring user data remains confidential and secure"
+              "text": "Ensuring user data remains confidential and secure|||Đảm bảo dữ liệu người dùng bảo mật"
             }
           ],
           "correctIndexes": [
@@ -406,7 +406,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which communication range has a distance of about 10cm?</p></div><div class=\"ml-vi\"><p>Loại kết nối nào có khoảng cách khoảng 10cm?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q17.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q21.png",
           "options": [
             {
               "text": "NFC|||NFC"
@@ -430,7 +430,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is the default bootloader of the Arduino UNO?</p></div><div class=\"ml-vi\"><p>Bootloader mặc định của Arduino UNO là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q18.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q22.png",
           "options": [
             {
               "text": "AIR-boot|||AIR-boot"
@@ -454,7 +454,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What color represents the digit 6 in the resistor color band?</p></div><div class=\"ml-vi\"><p>Màu nào biểu thị chữ số 6 trên vạch màu điện trở?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q19.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q23.png",
           "options": [
             {
               "text": "blue|||blue"
@@ -478,7 +478,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is MQTT primarily used for?</p></div><div class=\"ml-vi\"><p>MQTT chủ yếu dùng để làm gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q20.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q24.png",
           "options": [
             {
               "text": "System transfer|||System transfer"
@@ -490,7 +490,7 @@ export default {
               "text": "User communication|||User communication"
             },
             {
-              "text": "Machine to Machine Communication|||Machine to Machine Communication"
+              "text": "Machine to Machine Communication|||Giao tiếp máy với máy (M2M)"
             }
           ],
           "correctIndexes": [
@@ -586,7 +586,7 @@ export default {
               "text": "User communication|||User communication"
             },
             {
-              "text": "Machine to Machine Communication|||Machine to Machine Communication"
+              "text": "Machine to Machine Communication|||Giao tiếp máy với máy (M2M)"
             }
           ],
           "correctIndexes": [
@@ -598,19 +598,19 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>IOT devices gather private information about users. Which statement is most true about the security of that data?</p></div><div class=\"ml-vi\"><p>Thiết bị IoT thu thập thông tin riêng tư của người dùng. Phát biểu nào đúng nhất về bảo mật của dữ liệu đó?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q25.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q20.png",
           "options": [
             {
-              "text": "User can ensure security of collected data by encrypting it manually|||User can ensure security of collected data by encrypting it manually"
+              "text": "User can ensure security of collected data by encrypting it manually|||Người dùng có thể tự đảm bảo bảo mật bằng cách tự mã hoá thủ công"
             },
             {
-              "text": "User can sue data collecting agencies if their data is not held securely|||User can sue data collecting agencies if their data is not held securely"
+              "text": "User can sue data collecting agencies if their data is not held securely|||Người dùng có thể kiện đơn vị thu thập dữ liệu nếu dữ liệu không được giữ an toàn"
             },
             {
-              "text": "Users must rely on data collecting agencies to securely store and transmit their data|||Users must rely on data collecting agencies to securely store and transmit their data"
+              "text": "Users must rely on data collecting agencies to securely store and transmit their data|||Người dùng phải tin tưởng đơn vị thu thập dữ liệu để lưu trữ và truyền dữ liệu an toàn"
             },
             {
-              "text": "Most data gathered by IOT devices is safe because IOT devices are not a target of hackers|||Most data gathered by IOT devices is safe because IOT devices are not a target of hackers"
+              "text": "Most data gathered by IOT devices is safe because IOT devices are not a target of hackers|||Hầu hết dữ liệu IoT thu thập là an toàn vì thiết bị IoT không phải mục tiêu hacker"
             }
           ],
           "correctIndexes": [
@@ -634,10 +634,10 @@ export default {
               "text": "Pressure sensor|||Pressure sensor"
             },
             {
-              "text": "Temperature and humidity sensor|||Temperature and humidity sensor"
+              "text": "Temperature and humidity sensor|||Cảm biến nhiệt độ và độ ẩm"
             },
             {
-              "text": "None of the others|||None of the others"
+              "text": "None of the others|||Không đáp án nào đúng"
             }
           ],
           "correctIndexes": [
@@ -676,16 +676,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q28.png",
           "options": [
             {
-              "text": "It accepts a digital input|||It accepts a digital input"
+              "text": "It accepts a digital input|||Nó nhận một ngõ vào digital"
             },
             {
-              "text": "It reads the raw voltage value|||It reads the raw voltage value"
+              "text": "It reads the raw voltage value|||Nó đọc giá trị điện áp thô"
             },
             {
-              "text": "It activates the ADC Circuit to read voltage values|||It activates the ADC Circuit to read voltage values"
+              "text": "It activates the ADC Circuit to read voltage values|||Nó kích hoạt mạch ADC để đọc giá trị điện áp"
             },
             {
-              "text": "It activates the DAC Circuit to read voltage values|||It activates the DAC Circuit to read voltage values"
+              "text": "It activates the DAC Circuit to read voltage values|||Nó kích hoạt mạch DAC để đọc giá trị điện áp"
             }
           ],
           "correctIndexes": [
@@ -844,16 +844,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q35.png",
           "options": [
             {
-              "text": "Minimizing the physical size of data packets|||Minimizing the physical size of data packets"
+              "text": "Minimizing the physical size of data packets|||Giảm thiểu kích thước vật lý của gói dữ liệu"
             },
             {
-              "text": "Ensuring real-time data synchronization across devices|||Ensuring real-time data synchronization across devices"
+              "text": "Ensuring real-time data synchronization across devices|||Đảm bảo đồng bộ dữ liệu thời gian thực giữa các thiết bị"
             },
             {
-              "text": "Prioritizing graphical data over textual data|||Prioritizing graphical data over textual data"
+              "text": "Prioritizing graphical data over textual data|||Ưu tiên dữ liệu đồ hoạ hơn văn bản"
             },
             {
-              "text": "Creating aesthetically pleasing data visualizations|||Creating aesthetically pleasing data visualizations"
+              "text": "Creating aesthetically pleasing data visualizations|||Tạo hình ảnh trực quan dữ liệu đẹp mắt"
             }
           ],
           "correctIndexes": [
@@ -868,16 +868,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q36.png",
           "options": [
             {
-              "text": "The compiler executes the code while the IDE gives a graphical environment for writing the code|||The compiler executes the code while the IDE gives a graphical environment for writing the code"
+              "text": "The compiler executes the code while the IDE gives a graphical environment for writing the code|||Compiler xử lý code trong khi IDE cung cấp môi trường đồ hoạ để viết code"
             },
             {
-              "text": "The compiler links the code to the respective files and the IDE takes it from there|||The compiler links the code to the respective files and the IDE takes it from there"
+              "text": "The compiler links the code to the respective files and the IDE takes it from there|||Compiler liên kết code với các file tương ứng rồi IDE tiếp nhận"
             },
             {
-              "text": "The compiler and the IDE are the same thing|||The compiler and the IDE are the same thing"
+              "text": "The compiler and the IDE are the same thing|||Compiler và IDE là một thứ giống nhau"
             },
             {
-              "text": "The IDE executes the code while the compiler gives a graphical environment for writing the code|||The IDE executes the code while the compiler gives a graphical environment for writing the code"
+              "text": "The IDE executes the code while the compiler gives a graphical environment for writing the code|||IDE thực thi code trong khi compiler cung cấp môi trường đồ hoạ để viết code"
             }
           ],
           "correctIndexes": [
@@ -943,13 +943,13 @@ export default {
               "text": "To encrypt data|||To encrypt data"
             },
             {
-              "text": "To select a path for traffic in a network|||To select a path for traffic in a network"
+              "text": "To select a path for traffic in a network|||Chọn đường đi cho lưu lượng mạng"
             },
             {
               "text": "To store data|||To store data"
             },
             {
-              "text": "To create new data paths|||To create new data paths"
+              "text": "To create new data paths|||Tạo đường dữ liệu mới"
             }
           ],
           "correctIndexes": [
@@ -964,16 +964,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q40.png",
           "options": [
             {
-              "text": "To ground the Arduino board|||To ground the Arduino board"
+              "text": "To ground the Arduino board|||Để nối đất board Arduino"
             },
             {
-              "text": "To power the Arduino board|||To power the Arduino board"
+              "text": "To power the Arduino board|||Để cấp nguồn cho board Arduino"
             },
             {
               "text": "To provide a 5V output|||To provide a 5V output"
             },
             {
-              "text": "Is used for plugging in 3V supply|||Is used for plugging in 3V supply"
+              "text": "Is used for plugging in 3V supply|||Dùng để cắm nguồn 3V"
             }
           ],
           "correctIndexes": [
@@ -988,16 +988,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q41.png",
           "options": [
             {
-              "text": "Send a signal to pin 40 on the Arduino board|||Send a signal to pin 40 on the Arduino board"
+              "text": "Send a signal to pin 40 on the Arduino board|||Gửi tín hiệu tới chân 40 trên Arduino"
             },
             {
-              "text": "Send a octal number of 40 through the Serial pins|||Send a octal number of 40 through the Serial pins"
+              "text": "Send a octal number of 40 through the Serial pins|||Gửi số bát phân 40 qua chân Serial"
             },
             {
-              "text": "Send a byte with value 40 through the Serial pins|||Send a byte with value 40 through the Serial pins"
+              "text": "Send a byte with value 40 through the Serial pins|||Gửi một byte có giá trị 40 qua chân Serial"
             },
             {
-              "text": "Send a hexadecimal number of 40 through the Serial pins|||Send a hexadecimal number of 40 through the Serial pins"
+              "text": "Send a hexadecimal number of 40 through the Serial pins|||Gửi số thập lục phân 40 qua chân Serial"
             }
           ],
           "correctIndexes": [
@@ -1159,13 +1159,13 @@ export default {
               "text": "To display information|||To display information"
             },
             {
-              "text": "To interact with the physical world|||To interact with the physical world"
+              "text": "To interact with the physical world|||Tương tác với thế giới vật lý"
             },
             {
-              "text": "To improve battery life|||To improve battery life"
+              "text": "To improve battery life|||Cải thiện tuổi thọ pin"
             },
             {
-              "text": "To enhance audio quality|||To enhance audio quality"
+              "text": "To enhance audio quality|||Nâng cao chất lượng âm thanh"
             }
           ],
           "correctIndexes": [
@@ -1204,16 +1204,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q50.png",
           "options": [
             {
-              "text": "Analog Inputs: 6, PWM Outputs: 6.|||Analog Inputs: 6, PWM Outputs: 6."
+              "text": "Analog Inputs: 6, PWM Outputs: 6.|||Ngõ vào analog: 6, ngõ ra PWM: 6."
             },
             {
-              "text": "Analog Inputs: 14, PWM Outputs: 14|||Analog Inputs: 14, PWM Outputs: 14"
+              "text": "Analog Inputs: 14, PWM Outputs: 14|||Ngõ vào analog: 14, ngõ ra PWM: 14"
             },
             {
-              "text": "Analog Inputs: 6, PWM Outputs: 14|||Analog Inputs: 6, PWM Outputs: 14"
+              "text": "Analog Inputs: 6, PWM Outputs: 14|||Ngõ vào analog: 6, ngõ ra PWM: 14"
             },
             {
-              "text": "Analog Inputs: 14, PWM Outputs: 6|||Analog Inputs: 14, PWM Outputs: 6"
+              "text": "Analog Inputs: 14, PWM Outputs: 6|||Ngõ vào analog: 14, ngõ ra PWM: 6"
             }
           ],
           "correctIndexes": [

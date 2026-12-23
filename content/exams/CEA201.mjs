@@ -1545,9 +1545,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            4
+            2
           ],
-          "explanation": "<div class=\"ml-en\">Removing the parity bits at positions 1, 2, 4, 8 from the stored word does not match options A–D, so the answer is <b>None of the mentioned</b>.</div><div class=\"ml-vi\">Bỏ các bit parity ở vị trí 1, 2, 4, 8 khỏi từ đã lưu không khớp phương án A–D, nên đáp án là <b>Không đáp án nào</b>.</div>"
+          "explanation": "<div class=\"ml-en\"><p>Number the bits 12 to 1 from left to right: 1 0 1 0 0 1 0 1 1 1 0 1. Remove the check bits at positions 8, 4, 2 and 1. The data bits left are 1010 1011.</p></div><div class=\"ml-vi\"><p>Đánh số bit từ 12 về 1, trái sang phải: 1 0 1 0 0 1 0 1 1 1 0 1. Bỏ các bit kiểm tra ở vị trí 8, 4, 2 và 1. Còn lại bit dữ liệu 1010 1011.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1776,9 +1776,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\">Dynamically subdividing work/time among processes is <b>scheduling</b>.</div><div class=\"ml-vi\">Phân chia công việc/thời gian động giữa các tiến trình là <b>định thời</b>.</div>"
+          "explanation": "<div class=\"ml-en\"><p>In multiprogramming the user part of memory is divided again to hold several processes. The operating system does this division dynamically, and the task is called memory management. Scheduling decides which process runs next.</p></div><div class=\"ml-vi\"><p>Khi đa chương trình, phần bộ nhớ dành cho người dùng được chia tiếp để chứa nhiều tiến trình. Hệ điều hành chia động như vậy, việc đó gọi là quản lý bộ nhớ. Lập lịch là chọn tiến trình nào chạy tiếp.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -3922,9 +3922,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            4
+            2
           ],
-          "explanation": "<div class=\"ml-en\">Removing the parity bits at positions 1, 2, 4, 8 does not match options A–D, so the answer is <b>None of the mentioned</b>.</div><div class=\"ml-vi\">Bỏ các bit parity ở vị trí 1, 2, 4, 8 không khớp phương án A–D, nên đáp án là <b>Không đáp án nào</b>.</div>"
+          "explanation": "<div class=\"ml-en\"><p>Number the bits 12 to 1 from left to right: 1 0 1 0 0 1 0 1 1 1 0 1. Remove the check bits at positions 8, 4, 2 and 1. The data bits left are 1010 1011.</p></div><div class=\"ml-vi\"><p>Đánh số bit từ 12 về 1, trái sang phải: 1 0 1 0 0 1 0 1 1 1 0 1. Bỏ các bit kiểm tra ở vị trí 8, 4, 2 và 1. Còn lại bit dữ liệu 1010 1011.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -5090,9 +5090,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            4
+            3
           ],
-          "explanation": "<div class=\"ml-en\">The parity bits sit at positions 1, 2, 4, 8. Extracting them from the stored word does not match options A–D, so the answer is <b>None of the mentioned</b>.</div><div class=\"ml-vi\">Các bit parity ở vị trí 1, 2, 4, 8. Trích chúng từ từ đã lưu không khớp phương án A–D, nên đáp án là <b>Không đáp án nào</b>.</div>"
+          "explanation": "<div class=\"ml-en\"><p>Number the bits 12 to 1 from left to right: 1 1 1 0 0 1 0 0 1 1 0 1. The check bits sit at positions 8, 4, 2 and 1. Read them in that order: 0, 1, 0, 1.</p></div><div class=\"ml-vi\"><p>Đánh số bit từ 12 về 1, trái sang phải: 1 1 1 0 0 1 0 0 1 1 0 1. Bit kiểm tra nằm ở vị trí 8, 4, 2 và 1. Đọc lần lượt được 0, 1, 0, 1.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -5274,9 +5274,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\">All the statements capture real distinctions between interrupt-driven I/O (CPU-involved, small transfers) and DMA (CPU-bypassing, large transfers) — <b>all of the mentioned</b>.</div><div class=\"ml-vi\">Cả các phát biểu đều nêu khác biệt thật giữa I/O ngắt (CPU tham gia, truyền nhỏ) và DMA (bỏ qua CPU, truyền lớn) — <b>tất cả các đáp án</b>.</div>"
+          "explanation": "<div class=\"ml-en\"><p>With interrupt-driven I/O the CPU still moves every word itself. With DMA the controller moves the data between the device and memory, and the CPU is told only at the end. DMA needs its own hardware, the DMA controller, so &quot;All of the mentioned&quot; cannot be right. (Course slides.)</p></div><div class=\"ml-vi\"><p>Với I/O điều khiển bằng ngắt, CPU vẫn tự chuyển từng từ dữ liệu. Với DMA, bộ điều khiển DMA chuyển thẳng giữa thiết bị và bộ nhớ, xong mới báo CPU. DMA cần phần cứng riêng là bộ điều khiển DMA, nên &quot;All of the mentioned&quot; không thể đúng. (Slide môn học.)</p></div>"
         },
         {
           "kind": "MCQ",

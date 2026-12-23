@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Solve $(A-I)v=0$: $\\begin{pmatrix}0&1&1\\\\0&0&1\\\\0&0&-1\\end{pmatrix}v=0$ gives $z=0$, $y=-z=0$, $x$ free. Basic eigenvector: $[1,0,0]^T$, which is exactly the set given in statement (iii) — answer B. (Statement (iv) was cut off in the source crop, but it isn&#39;t needed since (iii) already matches exactly.)</p></div><div class=\"ml-vi\"><p>Giải $(A-I)v=0$: $\\begin{pmatrix}0&1&1\\\\0&0&1\\\\0&0&-1\\end{pmatrix}v=0$ cho $z=0$, $y=-z=0$, $x$ tự do. Vectơ riêng cơ sở: $[1,0,0]^T$, đúng bằng tập nêu ở phát biểu (iii) — đáp án B. (Phát biểu (iv) bị cắt khỏi ảnh gốc, nhưng không cần vì (iii) đã khớp chính xác.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Solve $(A-I)v=0$: $\\begin{pmatrix}0&1&1\\\\0&0&1\\\\0&0&-1\\end{pmatrix}v=0$ gives $z=0$, $y=-z=0$, $x$ free. Basic eigenvector: $[1,0,0]^T$, which is exactly the set given in statement (iii) — answer B. (Statement (iv) was cut off in the source crop, but it isn&#39;t needed since (iii) already matches exactly.)</p></div><div class=\"ml-vi\"><p>Giải $(A-I)v=0$: $\\begin{pmatrix}0&1&1\\\\0&0&1\\\\0&0&-1\\end{pmatrix}v=0$ cho $z=0$, $y=-z=0$, $x$ tự do. Vectơ riêng cơ sở: $[1,0,0]^T$, đúng bằng tập nêu ở phát biểu (iii) — đáp án B. </p></div>"
         },
         {
           "kind": "MCQ",

@@ -1,0 +1,22 @@
+{
+"10fff3eb7e7c6354": "A resource hub: the main textbooks (Evan Weaver, K&R), MOOCs, cppreference, YouTube, the DevC++/VS Code + GCC tools and a self-study roadmap.",
+"2631af9fb1dd0643": "Memory addresses and pointers: the \"hard to digest\" part, but the key to C.",
+"2f1d733373ffd328": "The first programming course in the program. You learn how a computer executes a program and how to solve real problems in C using procedural programming. It is a prerequisite for PRO192 (OOP) and LAB211.",
+"3cd9c302b274547a": "Using the functions already provided: stdlib, math, ctype, time.",
+"6e107484715e0155": "Read, understand and write medium-sized C programs; break a problem into functions and modules; understand pointers, arrays, structs, strings and files; basic debugging.",
+"78232b0d3dffeb46": "Read this first: what the subject is, how to study it, passing requirements, the roadmap and the materials.",
+"7a06eabf4c9d5a1c": "The Practical Exam (PE: 85 minutes, 30%, an on-going component, CLO2–CLO8) and the Final Exam (FE: multiple choice, 60 minutes, 30%, CLO1–CLO9, minimum score of 4). Review outline plus sample questions.",
+"7b1f1032ead6b2af": "No prerequisite. You need a computer where you can install a C compiler (DevC++ / VS Code + GCC).",
+"9d12e3cf23b440b0": "Arithmetic/relational/logical/bitwise operators, type casting and precedence.",
+"a80c0a4a1b25c884": "Branching (if/switch) and loops (for/while/do-while), the heart of every program.",
+"ac0469f1aa68c37b": "From a single exercise file to a tidy multi-file project with a Makefile.",
+"bb18368b6fde4a52": "Breaking a big problem into small, clear functions, a core skill for programmers.",
+"d2f9fa159f27341a": "How a program stores and receives data: variables, constants, types, memory, scanf/printf.",
+"dba72d22ce64d399": "Handling text: character arrays, the terminator character, and the string.h library.",
+"e5594e49a18f76e3": "Reading errors and finding bugs, a skill schools rarely teach but programmers use every day.",
+"ede6260bae9a33b7": "Saving and reading data on disk so it is not lost when the program closes.",
+"eea2e634b83eca98": "What programming is, how a computer runs a program, and the structure of a C program.",
+"f290c6fe2a72d996": "Multi-level pointers, function pointers and the relationship between arrays and pointers.",
+"f70069322a783489": "Understanding how a program uses memory, the foundation for mastering pointers and avoiding crashes.",
+"fd04a3ede53480db": "Storing many values at once: arrays, matrices, searching, sorting and structs."
+}

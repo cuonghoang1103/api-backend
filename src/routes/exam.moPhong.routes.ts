@@ -40,8 +40,8 @@ const taoLimiter = rateLimit({
 
 const code = (req: Request) => {
   const c = String(req.params.courseCode || '');
-  if (!/^[A-Za-z0-9]{3,12}$/.test(c)) throw new AppError('Mã môn không hợp lệ', 400);
-  return c.toUpperCase();
+  if (!/^[A-Za-z0-9][A-Za-z0-9-]{1,79}$/.test(c)) throw new AppError('Mã môn không hợp lệ', 400);
+  return c;
 };
 const id = (req: Request) => {
   const n = Number(req.params.attemptId);

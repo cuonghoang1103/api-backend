@@ -40,7 +40,7 @@ export default async function LeaderboardPage() {
   const games = (await getGames()).filter((g) => g.status === 'PUBLISHED');
 
   return (
-    <div className="min-h-screen pt-24 pb-20" style={{ background: '#020110' }}>
+    <div className="min-h-screen pt-24 pb-20" data-nen-toi="" style={{ background: '#020110' }}>
       <div
         aria-hidden
         className="pointer-events-none fixed inset-0"

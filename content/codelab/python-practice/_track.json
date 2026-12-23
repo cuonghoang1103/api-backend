@@ -224,6 +224,36 @@
       "name": "6.7 Safe requirements",
       "level": "INTERMEDIATE",
       "description": "Luyện: Read a foreign requirements.txt"
+    },
+    {
+      "slug": "py-7-1-pytest-co-ban",
+      "name": "7.1 Tests that notice",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Write the tests that catch the thief"
+    },
+    {
+      "slug": "py-7-2-fixture",
+      "name": "7.2 Fixtures",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Tests that disturb each other"
+    },
+    {
+      "slug": "py-7-3-parametrize",
+      "name": "7.3 A table of cases",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The last complete week"
+    },
+    {
+      "slug": "py-7-4-mock-pytest",
+      "name": "7.4 Clock, environment, chat",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Test the night job in daylight"
+    },
+    {
+      "slug": "py-7-5-lab",
+      "name": "7.5 Lab: repair an old script",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lab: repair the pay script without breaking it"
     }
   ]
 }

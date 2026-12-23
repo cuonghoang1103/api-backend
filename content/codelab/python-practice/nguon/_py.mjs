@@ -60,3 +60,6 @@ export function doan(s) {
   };
 }
 export const modun = (slug, ten, de) => ({ slug, ten, khoa: 'python', baiHoc: slug, de });
+
+/** Bài VIẾT TEST: chạy pytest trên tệp test của người học, `tepThem` thay module bằng bản đúng / bản hỏng. 0 = xanh hết, 1 = có test đỏ. */
+export const chayPytest = (...tep) => `int(__import__("pytest").main(["-q", "-p", "no:cacheprovider", ${tep.map((t) => JSON.stringify(t)).join(', ')}]))`;

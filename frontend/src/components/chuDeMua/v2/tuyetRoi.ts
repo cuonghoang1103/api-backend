@@ -5,7 +5,7 @@
 import { ngau, TAU } from './tuyetDong';
 
 /** [số bông, cỡ nhỏ nhất, thêm, độ đậm, tốc độ px/giây, lệch ngang mỗi vòng, tỉ lệ canvas] — tổng dưới 50 bông mỗi màn. */
-export const LOP_ROI = [{ so: 40, co: 1.1, them: 1.7, dam: 0.54, toc: 30, lech: 46, ti: 1 }, { so: 16, co: 1.7, them: 1.5, dam: 0.62, toc: 44, lech: -64, ti: 1 }] as const;
+export const LOP_ROI = [{ so: 40, co: 1.1, them: 1.7, dam: 0.54, toc: 30, lech: 46, ti: 1 }, { so: 10, co: 1.7, them: 1.5, dam: 0.62, toc: 44, lech: -64, ti: 1 }] as const;
 /** Số bước mỗi giây. Hai lớp bước cùng lúc nên trình duyệt chỉ dựng khung 20 lần/giây; đo 24/12/2026: chạy mượt liên tục tốn gấp đôi luồng hợp thành. */
 const NHIP = 20;
 export const soBong = (w: number, lop: number) => Math.max(5, Math.round(LOP_ROI[lop].so * Math.min(1, Math.max(0.36, w / 1440))));

@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Dây chuyền video — làn dựng bị giết ở bước ghép tiếng cuối tập (GHEPTIENG2312)
+- **Triệu chứng:** 09:08, 09:56 và 10:36 hai làn dựng bị giết vì hết bộ nhớ khi hình đã dựng gần xong; `prna-8-1` làm lại ba lượt, `jgc-10-1` mất 51 phút.
+- **Nguyên nhân:** tập có từ 32 track tiếng thì Remotion (`renderer/dist/merge-audio-track.js`) ghép mỗi nhóm 10 track thành một wav dài bằng cả tập, gần như toàn im lặng. `prna-8-1` có 235 track nên ra 24 tệp × 261 MB = 6,3 GB. Từ 23/12 thư mục tạm nằm ở `/dev/shm`, tức là trong RAM và tính vào trần 7 GB của làn.
+- **Cách sửa:** `xuat/ghep-tieng-thua.cjs` (nạp khi gọi `remotion render`) trả lại vùng toàn byte 0 của từng tệp ngay khi ghép xong nhóm, và cho bước ghép cuối của hai làn xếp hàng. Phần tạm giảm từ 6,8 GB còn 1,1 GB, tệp tiếng ra trùng mã băm với cách cũ. Tập làm hết bộ nhớ hai lần được ghi vào `scratchpad/render-het-ram.txt` và hàng bỏ qua.
+- **Ảnh hưởng:** năm lượt dựng phải làm lại, không hỏng video nào đã xong.
+- **Bài học:** dời thư mục tạm vào RAM thì phải đo hết cả lượt, kể cả phút cuối; lượt đo trước chỉ xem lúc dựng hình.
+
 ### 23/12/2026 — Dây chuyền video — máy L4 bị Colab thu giữa lúc đang chạy (L4THU2312)
 - **Triệu chứng:** 04:22 và 04:44 mất phiên GPU, mỗi lần bỏ 11 việc giọng và 3 tập đang dựng.
 - **Nguyên nhân:** chưa chứng minh. Nghi do từ 02:41 mọi lệnh đi đường tệp, nhân Jupyter im lặng nên Colab coi máy là rỗi dù GPU chạy 100%.

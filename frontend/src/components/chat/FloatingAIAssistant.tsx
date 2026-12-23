@@ -221,6 +221,7 @@ export default function FloatingAIAssistant() {
   // bottom-6), so they don't overlap and the AI robot stays put.
 
   const handleClose = () => {
+    if (document.activeElement?.closest('[data-cm-chat]')) document.querySelector<HTMLElement>('.cmr-fab')?.focus({ preventScroll: true });
     setIsOpen(false);
     if (!isLanding && !laTrangHoc) scheduleTooltip();
   };
@@ -291,7 +292,7 @@ export default function FloatingAIAssistant() {
             onClick={handleOpen}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            onFocus={() => setHover(true)}
+            onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setHover(true); }}
             onBlur={() => setHover(false)}
             className="cmr-fab relative flex h-20 w-20 cursor-pointer items-center justify-center rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet"
             aria-label={laTrangHoc ? chu.moHoc : chu.mo}

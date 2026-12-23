@@ -22,6 +22,7 @@ import TinNhanCuongMini from '@/components/cuongmini/TinNhanCuongMini';
 import { useCamXucGiaSu } from '@/components/cuongmini/useCamXucGiaSu';
 import { docLoiModel, modelGui, tinhTrang, useKhoLuotModel, type LoiModel } from '@/lib/cuongmini/luotModel';
 import { docHoanMoi, goiYMoMan, hoanMoi, nenMoi } from '@/lib/cuongmini/goiYMoMan';
+import { giuCho } from '@/lib/cuongmini/giuCho';
 import GiaSuTrongRobot from './GiaSuTrongRobot';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
@@ -105,10 +106,18 @@ export default function ChatModal({ onClose }: ChatModalProps) {
   useEffect(() => {
     if (!benPhai) return;
     const root = document.documentElement;
-    root.style.setProperty('--cm-ben', rong ? '520px' : '380px');
-    root.classList.add('cm-ben-mo');
-    return () => { root.style.removeProperty('--cm-ben'); root.classList.remove('cm-ben-mo'); };
+    giuCho(() => { root.style.setProperty('--cm-ben', rong ? '520px' : '380px'); root.classList.add('cm-ben-mo'); });
+    return () => giuCho(() => { root.style.removeProperty('--cm-ben'); root.classList.remove('cm-ben-mo'); });
   }, [benPhai, rong]);
+  /* Esc đóng khung cả khi con trỏ đang ở ngoài trang (bấm trong khung đã có onKeyDown của vỏ). Nhường Esc cho hộp thoại khác và video toàn màn hình. */
+  useEffect(() => {
+    const phim = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || document.fullscreenElement) return;
+      if ((e.target as Element | null)?.closest?.('[data-cm-chat]') || document.querySelector('[role="dialog"]:not([data-cm-chat]), [aria-modal="true"]')) return;
+      onClose();
+    };
+    document.addEventListener('keydown', phim); return () => document.removeEventListener('keydown', phim);
+  }, [onClose]);
   /*
    * ── NGỮ CẢNH TRANG (21/12/2026, CUONGMINITRANG2112) ──
    * `ncXem` chỉ để vẽ chip "📍 Đang xem: …" + gợi ý nhanh; lúc Gửi luôn đọc lại bản MỚI NHẤT (`layNguCanhHienTai`).

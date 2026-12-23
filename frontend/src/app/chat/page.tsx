@@ -946,7 +946,7 @@ export default function ChatPage() {
               {L('Chế độ tiết kiệm · thử lại', 'Saver mode · retry')}
             </button>
           )}
-          <span className="ctc-hide-sm"><QuotaIndicator compact /></span>
+          <QuotaIndicator />
         </header>
 
         {view === 'recents' ? (

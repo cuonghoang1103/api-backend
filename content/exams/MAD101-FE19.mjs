@@ -193,7 +193,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>How many numbers in the set $\\{80, 90, -80, -90\\}$ are congruent to 5 modulo 17?</p></div><div class=\"ml-vi\"><p>Có bao nhiêu số trong tập $\\{80, 90, -80, -90\\}$ đồng dư với 5 theo modulo 17?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q8.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q18.png",
           "options": [
             {
               "text": "0|||0"
@@ -220,7 +220,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Consider an encryption scheme using the function $f(p) = 7p+3 \\bmod 26$. Encrypt the message &quot;NO&quot; (A=0,...,Z=25).</p></div><div class=\"ml-vi\"><p>Xét một hệ mã hoá dùng hàm $f(p) = 7p+3 \\bmod 26$. Mã hoá thông điệp &quot;NO&quot; (A=0,...,Z=25).</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q9.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q19.png",
           "options": [
             {
               "text": "QB|||QB"
@@ -247,7 +247,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>The prime factorization of 1025 has the form $p^2q$. Find $p+q$.</p></div><div class=\"ml-vi\"><p>Phân tích thừa số nguyên tố của 1025 có dạng $p^2q$. Tìm $p+q$.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q10.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q20.png",
           "options": [
             {
               "text": "46|||46"
@@ -271,7 +271,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>For two positive integers a and b, we say that a is relatively prime to b if $\\gcd(a,b) = 1$. How many positive integers that are less than 15 and relatively prime to 15?</p></div><div class=\"ml-vi\"><p>Với hai số nguyên dương a và b, ta nói a nguyên tố cùng nhau với b nếu $\\gcd(a,b) = 1$. Có bao nhiêu số nguyên dương nhỏ hơn 15 và nguyên tố cùng nhau với 15?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q11.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q21.png",
           "options": [
             {
               "text": "6|||6"
@@ -298,7 +298,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Find the binary expansion of 243.<br/>(i) $(11110010)_2$<br/>(ii) $(11100010)_2$<br/>(iii) $(11010011)_2$<br/>(iv) $(11110011)_2$</p></div><div class=\"ml-vi\"><p>Tìm biểu diễn nhị phân của 243.<br/>(i) $(11110010)_2$<br/>(ii) $(11100010)_2$<br/>(iii) $(11010011)_2$<br/>(iv) $(11110011)_2$</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q12.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q22.png",
           "options": [
             {
               "text": "(iii)|||(iii)"
@@ -325,7 +325,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>When using the modular exponentiation algorithm to compute $7^9 \\bmod 19$, the remainders computed by successively squaring are ______.</p></div><div class=\"ml-vi\"><p>Khi dùng thuật toán lũy thừa modulo để tính $7^9 \\bmod 19$, các số dư tính được bằng cách bình phương liên tiếp là ______.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q13.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D19/q23.png",
           "options": [
             {
               "text": "7, 7, 11, 11|||7, 7, 11, 11"

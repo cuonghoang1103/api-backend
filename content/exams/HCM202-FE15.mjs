@@ -187,7 +187,7 @@ export default {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>Ho Chi Minh held that socialist humanist ethics is the appeal of:</p></div><div class=\"ml-vi\"><p>Hồ Chí Minh cho rằng: Đạo đức nhân văn xã hội chủ nghĩa là sức cuốn hút của:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q9.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q10.png",
           "options": [
             {
               "text": "Communism|||Chủ nghĩa cộng sản"
@@ -385,7 +385,7 @@ export default {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>According to Ho Chi Minh, the Party&#39;s leadership of the Front is not self-proclaimed by the Party, but must be:</p></div><div class=\"ml-vi\"><p>Theo Hồ Chí Minh, quyền lãnh đạo Mặt trận của Đảng không phải do Đảng tự phong cho mình, mà phải được:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q21.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q25.png",
           "options": [
             {
               "text": "Voted for by the people|||Nhân dân bỏ phiếu"
@@ -409,7 +409,7 @@ export default {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>In international relations, Ho Chi Minh emphasized: one must have real strength -- real strength is the (....), diplomacy is the sound; (...) only a big [instrument] makes a loud sound.</p></div><div class=\"ml-vi\"><p>Trong quan hệ quốc tế, Hồ Chí Minh nhấn mạnh: phải có thực lực, thực lực là cái (....), ngoại giao là cái tiếng, (...) có to tiếng mới lớn.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q22.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q26.png",
           "options": [
             {
               "text": "Gong|||Chiêng"
@@ -433,7 +433,7 @@ export default {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>According to Ho Chi Minh, in a state for the people, everyone from the President to ordinary civil servants must serve as public servants for the people, not act as:</p></div><div class=\"ml-vi\"><p>Theo Hồ Chí Minh, trong Nhà nước vì dân, từ Chủ tịch nước đến công chức bình thường đều phải làm công bộc, làm đầy tớ cho nhân dân chứ không phải làm:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q24.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q22.png",
           "options": [
             {
               "text": "Generals|||Tướng"
@@ -457,7 +457,7 @@ export default {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>Which is the standard of revolutionary ethics in Ho Chi Minh&#39;s Thought?</p></div><div class=\"ml-vi\"><p>Đâu là chuẩn mực đạo đức cách mạng trong tư tưởng Hồ Chí Minh?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q25.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/HCM202/FE15/q24.png",
           "options": [
             {
               "text": "Industry, thrift, integrity, righteousness, complete selflessness|||Cần, kiệm, liêm, chính, chí công vô tư"

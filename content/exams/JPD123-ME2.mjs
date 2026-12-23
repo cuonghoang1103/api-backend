@@ -70,7 +70,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2326,
           "prompt": "<div class=\"ml-en\"><p>Read the following passage, think about the meaning, then choose the best word for each blank from 【1】 to 【3】, A/B/C/D.</p><p>とうきょうに（【1】）やまがあります。たかおさんです。たかおさんは　ひくいですが、きれいです。せんしゅう、ともだちと　いっしょに　たかおさんへ　のぼりにいきました。てんきがよかったですから、きもちがよかったです。やまからのけしきはとても（【2】）でした。それから、レストランへ　ラーメン(*)をたべに　いきました。メロンのジュースものみました。（【3】）です。</p><p>(*)ラーメン: Mì ramen　　いっしょに: Cùng nhau</p><p>Choose the option that gives the best word, in order, for 【1】/【2】/【3】.</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau đây và chọn đáp án điền vào các vị trí số 【1】 đến 【3】 sao cho phù hợp nhất với ý nghĩa của đoạn văn.</p><p>とうきょうに（【1】）やまがあります。たかおさんです。たかおさんは　ひくいですが、きれいです。せんしゅう、ともだちと　いっしょに　たかおさんへ　のぼりにいきました。てんきがよかったですから、きもちがよかったです。やまからのけしきはとても（【2】）でした。それから、レストランへ　ラーメン(*)をたべに　いきました。メロンのジュースものみました。（【3】）です。</p><p>(*)ラーメン: Mì ramen　　いっしょに: Cùng nhau</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME2/q6.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME2/q3.png",
           "options": [
             {
               "text": "きれいな／ゆうめいな／おいしい|||きれいな／ゆうめいな／おいしい"

@@ -955,7 +955,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Let T be projection on the line $y=x$ followed by reflection in the x-axis in the xy-plane. Find the sum of the entries in the first row of the matrix of T.</p></div><div class=\"ml-vi\"><p>Cho T là phép chiếu lên đường thẳng $y=x$ sau đó phản chiếu qua trục x trong mặt phẳng xy. Tìm tổng các phần tử ở hàng đầu của ma trận T.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D26/q36.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D26/q38.png",
           "options": [
             {
               "text": "1|||1"
@@ -982,7 +982,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Find all values of $a$ such that the system has infinitely many solutions<br/>$\\begin{cases}x+y-z=2\\\\3x-y+2z=3\\\\2x-2y+3z=a\\end{cases}$</p></div><div class=\"ml-vi\"><p>Tìm tất cả các giá trị $a$ sao cho hệ có vô số nghiệm<br/>$\\begin{cases}x+y-z=2\\\\3x-y+2z=3\\\\2x-2y+3z=a\\end{cases}$</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D26/q37.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D26/q39.png",
           "options": [
             {
               "text": "All numbers but 1|||Mọi số trừ 1"
@@ -1009,7 +1009,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Let $A=\\begin{pmatrix}-2&2&-7&8\\\\-8&2&1&8\\\\1&9&2&0\\\\1&7&3&9\\end{pmatrix}$ and $x=\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\\\x_4\\end{pmatrix}$. Find the second row of $Ax$.<br/>(i) $[2\\ 2\\ 9\\ 7]$<br/>(ii) $[-8\\ 2\\ 1\\ 8]$<br/>(iii) $-8x_1+2x_2+x_3+8x_4$<br/>(iv) $2x_1+2x_2+9x_3+7x_4$</p></div><div class=\"ml-vi\"><p>Cho $A=\\begin{pmatrix}-2&2&-7&8\\\\-8&2&1&8\\\\1&9&2&0\\\\1&7&3&9\\end{pmatrix}$ và $x=\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\\\x_4\\end{pmatrix}$. Tìm hàng thứ hai của $Ax$.<br/>(i) $[2\\ 2\\ 9\\ 7]$<br/>(ii) $[-8\\ 2\\ 1\\ 8]$<br/>(iii) $-8x_1+2x_2+x_3+8x_4$<br/>(iv) $2x_1+2x_2+9x_3+7x_4$</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D26/q38.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D26/q40.png",
           "options": [
             {
               "text": "(iii)|||(iii)"
@@ -1036,7 +1036,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>If $A$ is $3\\times3$ and $\\det(2A^{-1})=-4$, then $\\det A$ is...</p></div><div class=\"ml-vi\"><p>Nếu $A$ là ma trận $3\\times3$ và $\\det(2A^{-1})=-4$, thì $\\det A$ bằng...</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D26/q39.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D26/q42.png",
           "options": [
             {
               "text": "1/2|||1/2"

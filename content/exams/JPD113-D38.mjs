@@ -118,7 +118,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2439,
           "prompt": "<div class=\"ml-en\"><p>Choose the appropriate answer among A, B, C, D to fill in the blank;<br/>A：この おちゃは（＿＿＿＿＿＿＿＿＿）ですか。<br/>B：あ、それは 私の です。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống;<br/>A：この おちゃは（＿＿＿＿＿＿＿＿＿）ですか。<br/>B：あ、それは 私の です。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D38/q5.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D38/q6.png",
           "options": [
             {
               "text": "だれ|||だれ"
@@ -142,7 +142,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2439,
           "prompt": "<div class=\"ml-en\"><p>What is the correct Kanji for the word in brackets [ ] below? Choose the correct answer among options A, B, C, D.<br/>A：ミラーさんは 何才ですか。<br/>B：【じゅっさい】です。</p></div><div class=\"ml-vi\"><p>Các từ trong ngoặc [ ] dưới đây có chữ Hán tương ứng như thế nào? Hãy chọn đáp án đúng trong các phương án A, B, C, D.<br/>A：ミラーさんは 何才ですか。<br/>B：【じゅっさい】です。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D38/q6.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D38/q5.png",
           "options": [
             {
               "text": "十才|||十才"

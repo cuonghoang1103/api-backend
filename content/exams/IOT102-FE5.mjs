@@ -214,7 +214,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which of the following devices is considered an input device in an IoT system?</p></div><div class=\"ml-vi\"><p>Thiết bị nào sau đây được coi là thiết bị ngõ vào trong hệ thống IoT?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q9.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "Microcontroller|||Vi điều khiển"
@@ -238,7 +238,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Is it possible to have multiple software serial ports (UART) with speeds up to 115200 bps?</p></div><div class=\"ml-vi\"><p>Có thể có nhiều cổng serial phần mềm (UART) với tốc độ tới 115200 bps không?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q10.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q9.png",
           "options": [
             {
               "text": "Yes, only one software serial port is possible.|||Có, nhưng chỉ tạo được 1 cổng serial phần mềm."
@@ -262,7 +262,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>How many errors are present in the code given below?</p><pre><code><span class=\"hljs-type\">int</span> pin1=<span class=\"hljs-number\">12</span>;\n<span class=\"hljs-function\"><span class=\"hljs-type\">void</span> <span class=\"hljs-title\">setup</span><span class=\"hljs-params\">()</span> </span>{\n<span class=\"hljs-built_in\">pinmode</span>(pin1, IN);\n<span class=\"hljs-built_in\">Serial</span>.<span class=\"hljs-built_in\">begin</span>(<span class=\"hljs-number\">9600</span>);\n}\n<span class=\"hljs-function\"><span class=\"hljs-type\">void</span> <span class=\"hljs-title\">loop</span><span class=\"hljs-params\">()</span> </span>{\n<span class=\"hljs-type\">int</span> value=<span class=\"hljs-built_in\">analogRead</span>(pin1);\n<span class=\"hljs-built_in\">Serial</span>.<span class=\"hljs-built_in\">println</span>(value);\n}</code></pre></div><div class=\"ml-vi\"><p>Có bao nhiêu lỗi trong đoạn code dưới đây?</p><pre><code><span class=\"hljs-type\">int</span> pin1=<span class=\"hljs-number\">12</span>;\n<span class=\"hljs-function\"><span class=\"hljs-type\">void</span> <span class=\"hljs-title\">setup</span><span class=\"hljs-params\">()</span> </span>{\n<span class=\"hljs-built_in\">pinmode</span>(pin1, IN);\n<span class=\"hljs-built_in\">Serial</span>.<span class=\"hljs-built_in\">begin</span>(<span class=\"hljs-number\">9600</span>);\n}\n<span class=\"hljs-function\"><span class=\"hljs-type\">void</span> <span class=\"hljs-title\">loop</span><span class=\"hljs-params\">()</span> </span>{\n<span class=\"hljs-type\">int</span> value=<span class=\"hljs-built_in\">analogRead</span>(pin1);\n<span class=\"hljs-built_in\">Serial</span>.<span class=\"hljs-built_in\">println</span>(value);\n}</code></pre></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q11.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q10.png",
           "options": [
             {
               "text": "1|||1"
@@ -286,7 +286,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>How many pins on Arduino Uno R3 support the pulse width modulation (PWM)?</p></div><div class=\"ml-vi\"><p>Arduino Uno R3 có bao nhiêu chân hỗ trợ PWM?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q12.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q11.png",
           "options": [
             {
               "text": "7|||7"
@@ -310,7 +310,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which type of network is the connection between a Bluetooth headset and a smartphone?</p></div><div class=\"ml-vi\"><p>Kết nối giữa tai nghe Bluetooth và điện thoại là loại mạng gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q13.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q12.png",
           "options": [
             {
               "text": "PAN|||PAN"
@@ -334,7 +334,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>To declare a variable that stores the value read from analog pin A0, what data type is this variable?</p></div><div class=\"ml-vi\"><p>Để khai báo biến lưu giá trị đọc từ chân analog A0, kiểu dữ liệu của biến đó là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q14.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q13.png",
           "options": [
             {
               "text": "String|||String"
@@ -358,7 +358,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>How is the input voltage range of 0 to 5 volts converted to a digital value between 0 and 1023 in an Arduino microcontroller?</p></div><div class=\"ml-vi\"><p>Dải điện áp ngõ vào 0 đến 5 volt được chuyển sang giá trị số 0-1023 trong vi điều khiển Arduino bằng cách nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q15.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q14.png",
           "options": [
             {
               "text": "By using an external circuit.|||Bằng một mạch ngoài."
@@ -382,7 +382,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>In the given Arduino code, what is the purpose of the &quot;analogWrite&quot; function, and how is it used to control the LED&#39;s behavior?</p></div><div class=\"ml-vi\"><p>Trong code Arduino, mục đích của hàm &quot;analogWrite&quot; là gì, và nó dùng để điều khiển hành vi LED như thế nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q16.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q15.png",
           "options": [
             {
               "text": "The &quot;analogWrite&quot; function is used to read analog values from a sensor.|||Hàm &quot;analogWrite&quot; dùng để đọc giá trị analog từ cảm biến."
@@ -406,7 +406,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which button in the ESP8266 is used to load the code again?</p></div><div class=\"ml-vi\"><p>Nút/chân nào trên ESP8266 dùng để nạp lại code?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q17.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE5/q16.png",
           "options": [
             {
               "text": "GND|||GND"

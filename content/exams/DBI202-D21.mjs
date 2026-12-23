@@ -214,7 +214,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>A ____ is a powerful tool for creating and managing large amounts of data efficiently and allowing it to persist over long periods of time, safely</p></div><div class=\"ml-vi\"><p>Một ____ là một công cụ mạnh mẽ để tạo và quản lý lượng lớn dữ liệu một cách hiệu quả, đồng thời cho phép dữ liệu tồn tại lâu dài và an toàn</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q9.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q10.png",
           "options": [
             {
               "text": "DBMS|||DBMS"
@@ -238,7 +238,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is a &quot;join&quot;?</p></div><div class=\"ml-vi\"><p>&quot;Join&quot; là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q10.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q9.png",
           "options": [
             {
               "text": "&#39;join&#39; used to connect two or more tables logically with or without common field(s)|||&#39;join&#39; dùng để kết nối hai hay nhiều bảng một cách logic, có hoặc không có (các) trường chung"

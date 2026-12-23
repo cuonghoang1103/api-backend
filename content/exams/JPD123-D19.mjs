@@ -310,7 +310,7 @@ export default {
           "kind": "MCQ",
           "points": 0.3333,
           "prompt": "<div class=\"ml-en\"><p>Choose the appropriate answer among A, B, C, D to fill in the blank<br/>日本の 食べ物で すしが( )すきです。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>日本の 食べ物で すしが( )すきです。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q13.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q14.png",
           "options": [
             {
               "text": "いちばん|||いちばん"
@@ -334,7 +334,7 @@ export default {
           "kind": "MCQ",
           "points": 0.3333,
           "prompt": "<div class=\"ml-en\"><p>Choose the appropriate answer among A, B, C, D to fill in the blank<br/>やまへ しゃしんを( )に行きます。</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>やまへ しゃしんを( )に行きます。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q14.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q15.png",
           "options": [
             {
               "text": "とり|||とり"
@@ -358,7 +358,7 @@ export default {
           "kind": "MCQ",
           "points": 0.3333,
           "prompt": "<div class=\"ml-en\"><p>Choose the appropriate answer among A, B, C, D to fill in the blank<br/>A「もう、あさごはんを 食べましたか。」<br/>B「いいえ、( )。」</p></div><div class=\"ml-vi\"><p>Chọn trong A, B, C, D đáp án thích hợp để điền vào chỗ trống<br/>A「もう、あさごはんを 食べましたか。」<br/>B「いいえ、( )。」</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q15.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D19/q13.png",
           "options": [
             {
               "text": "たべません|||たべません"

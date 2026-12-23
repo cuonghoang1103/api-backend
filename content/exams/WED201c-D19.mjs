@@ -388,7 +388,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1667,
           "prompt": "<div class=\"ml-en\"><p>Which of the following measurements is relative to the size of its parent element?</p></div><div class=\"ml-vi\"><p>Đơn vị đo nào sau đây có kích thước tương đối theo phần tử cha của nó?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D19/q17.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D19/q19.png",
           "options": [
             {
               "text": "px|||px"
@@ -409,7 +409,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1667,
           "prompt": "<div class=\"ml-en\"><p>What statement do you use to get name &quot;Mai&quot;?</p><pre><code class=\"language-javascript\"><span class=\"hljs-keyword\">var</span> person = {<span class=\"hljs-attr\">firstName</span>:<span class=\"hljs-string\">&quot;Mai&quot;</span>, <span class=\"hljs-attr\">lastName</span>:<span class=\"hljs-string\">&quot;Nguyen&quot;</span>, <span class=\"hljs-attr\">age</span>:<span class=\"hljs-number\">46</span>};</code></pre></div><div class=\"ml-vi\"><p>Bạn dùng câu lệnh nào để lấy tên &quot;Mai&quot;?</p><pre><code class=\"language-javascript\"><span class=\"hljs-keyword\">var</span> person = {<span class=\"hljs-attr\">firstName</span>:<span class=\"hljs-string\">&quot;Mai&quot;</span>, <span class=\"hljs-attr\">lastName</span>:<span class=\"hljs-string\">&quot;Nguyen&quot;</span>, <span class=\"hljs-attr\">age</span>:<span class=\"hljs-number\">46</span>};</code></pre></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D19/q18.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D19/q17.png",
           "options": [
             {
               "text": "Syntax error|||Lỗi cú pháp"
@@ -433,7 +433,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1667,
           "prompt": "<div class=\"ml-en\"><p>Consider the following CSS rules:</p><p>What is the width of any div elements on a 350px screen?</p><pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">div</span>{\n  <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">80%</span>;\n}\n<span class=\"hljs-keyword\">@media</span> all <span class=\"hljs-keyword\">and</span> (<span class=\"hljs-attribute\">min-width</span>: <span class=\"hljs-number\">500px</span>){\n  <span class=\"hljs-selector-tag\">div</span>{\n    <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">25%</span>;\n  }\n}</code></pre></div><div class=\"ml-vi\"><p>Xét các quy tắc CSS sau:</p><p>Chiều rộng của các phần tử div trên màn hình 350px là bao nhiêu?</p><pre><code class=\"language-css\"><span class=\"hljs-selector-tag\">div</span>{\n  <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">80%</span>;\n}\n<span class=\"hljs-keyword\">@media</span> all <span class=\"hljs-keyword\">and</span> (<span class=\"hljs-attribute\">min-width</span>: <span class=\"hljs-number\">500px</span>){\n  <span class=\"hljs-selector-tag\">div</span>{\n    <span class=\"hljs-attribute\">width</span>: <span class=\"hljs-number\">25%</span>;\n  }\n}</code></pre></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D19/q19.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D19/q18.png",
           "options": [
             {
               "text": "100%|||100%"

@@ -499,7 +499,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1613,
           "prompt": "<div class=\"ml-en\"><p>What does HTTP stand for?</p></div><div class=\"ml-vi\"><p>HTTP là viết tắt của cụm từ nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D17/q21.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "Hyper Text Transfer Protocol|||Hyper Text Transfer Protocol"

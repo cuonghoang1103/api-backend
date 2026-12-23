@@ -454,7 +454,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What does ES6 stand for?</p></div><div class=\"ml-vi\"><p>ES6 là viết tắt của gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE3-v3/q19.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "Efficient Syntax Language 6|||Efficient Syntax Language 6"
@@ -934,7 +934,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is Node.js?</p></div><div class=\"ml-vi\"><p>Node.js là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE3-v3/q39.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "A CSS framework|||Một framework CSS"
@@ -958,7 +958,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is a Component in React?</p></div><div class=\"ml-vi\"><p>Component trong React là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE3-v3/q40.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "It is a JavaScript function.|||Nó là một hàm JavaScript."

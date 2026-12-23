@@ -214,7 +214,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>A：Bさんは（　）かいしゃへ　行きますか。<br/>B：あるいて　行きます。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>A：Bさんは（　）かいしゃへ　行きますか。<br/>B：あるいて　行きます。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q33.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q9.png",
           "options": [
             {
               "text": "なんで|||なんで"
@@ -238,7 +238,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>How is the kanji in the brackets read:<br/>きょうは　【休日】ですから、うちで　テレビを　みます。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chữ Hán trong ngoặc có cách đọc thế nào:<br/>きょうは　【休日】ですから、うちで　テレビを　みます。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q32.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q10.png",
           "options": [
             {
               "text": "きゅうじつ|||きゅうじつ"
@@ -262,7 +262,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the translation that best matches the following Vietnamese sentence:<br/>Cái bánh ngọt này không ngọt lắm.</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn câu dịch phù hợp nhất với câu tiếng Việt sau:<br/>Cái bánh ngọt này không ngọt lắm.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q31.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q11.png",
           "options": [
             {
               "text": "この　ケーキは　すこし　あまいです。|||この　ケーキは　すこし　あまいです。"
@@ -286,7 +286,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>やまで　はなの　しゃしんを（　）。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>やまで　はなの　しゃしんを（　）。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q30.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q12.png",
           "options": [
             {
               "text": "つくります|||つくります"
@@ -310,7 +310,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>私は（　）りょうりが　すきです。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>私は（　）りょうりが　すきです。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q29.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q13.png",
           "options": [
             {
               "text": "からい|||からい"
@@ -334,7 +334,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>日本は　6月　あめが（　）です。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>日本は　6月　あめが（　）です。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q28.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q14.png",
           "options": [
             {
               "text": "ちいさい|||ちいさい"
@@ -670,7 +670,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>きのう　せんたくしました。（　）へやを　そうじしました。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>きのう　せんたくしました。（　）へやを　そうじしました。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q14.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q28.png",
           "options": [
             {
               "text": "そして|||そして"
@@ -694,7 +694,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the translation that best matches the following Vietnamese sentence:<br/>Ở thành phố của tôi có ngôi chùa cổ.</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn câu dịch phù hợp nhất với câu tiếng Việt sau:<br/>Ở thành phố của tôi có ngôi chùa cổ.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q13.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q29.png",
           "options": [
             {
               "text": "私の　まちに　ふるい　おてらが　あります。|||私の　まちに　ふるい　おてらが　あります。"
@@ -718,7 +718,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the translation that best matches the following Vietnamese sentence:<br/>Ở thành phố của tôi có ngôi chùa cổ.</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn câu dịch phù hợp nhất với câu tiếng Việt sau:<br/>Ở thành phố của tôi có ngôi chùa cổ.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q12.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q30.png",
           "options": [
             {
               "text": "私の　まちに　ふるい　おてらが　あります。|||私の　まちに　ふるい　おてらが　あります。"
@@ -742,7 +742,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>タイは　いちねんじゅう（　）あついです。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>タイは　いちねんじゅう（　）あついです。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q11.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q31.png",
           "options": [
             {
               "text": "が|||が"
@@ -766,7 +766,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>きのう　おんせんに　はいりました。きもちが　とても（　）。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>きのう　おんせんに　はいりました。きもちが　とても（　）。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q10.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q32.png",
           "options": [
             {
               "text": "いいでした|||いいでした"
@@ -790,7 +790,7 @@ export default {
           "kind": "MCQ",
           "points": 0.25,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Choose the appropriate answer to fill in the blank:<br/>A：Bさん、なつ、どこかへ　行きますか。<br/>B：（　）。</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Chọn đáp án thích hợp điền vào chỗ trống:<br/>A：Bさん、なつ、どこかへ　行きますか。<br/>B：（　）。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q9.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME20/q33.png",
           "options": [
             {
               "text": "うみへ　行きます|||うみへ　行きます"

@@ -382,7 +382,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2273,
           "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q20.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q27.png",
           "options": [
             {
               "text": "ひくい|||ひくい"
@@ -526,7 +526,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2273,
           "prompt": "<div class=\"ml-en\"><p>NOTE: this file is a stray duplicate of question n=21 above (same content, same &#39;Q:18&#39; label seen in the exam UI, appears to be the exact same screenshot saved twice under two filenames — see q2.png and q25.png in the source folder). Transcribed here as its own line per the deck&#39;s duplication-handling rule, but flagged as a source anomaly (a misplaced/duplicated capture) rather than an intentionally repeated test item.</p><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>きのうの　よる、ともだち（　）あいました。</p></div><div class=\"ml-vi\"><p>GHI CHÚ: tệp này là bản trùng lặp lạc chỗ của câu n=21 phía trên (cùng nội dung, cùng nhãn &#39;Q:18&#39; trong giao diện đề thi, có vẻ là cùng một ảnh chụp được lưu hai lần dưới hai tên file khác nhau — xem q2.png và q25.png trong thư mục nguồn). Vẫn chép thành dòng riêng theo quy tắc xử lý trùng lặp của bộ đề này, nhưng đánh dấu đây là bất thường của nguồn (một bản chụp bị lạc chỗ/nhân đôi) chứ không phải câu hỏi lặp lại có chủ đích.</p><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）trong câu sau đây.</p><p>きのうの　よる、ともだち（　）あいました。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q2.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q25.png",
           "options": [
             {
               "text": "を|||を"
@@ -550,7 +550,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2273,
           "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate word to fill in the position（　★　）from A, B, C, D.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất điền vào vị trí（　★　）trong câu sau đây.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q26.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q33.png",
           "options": [
             {
               "text": "が|||が"

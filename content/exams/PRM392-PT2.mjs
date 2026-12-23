@@ -46,7 +46,7 @@ export default {
           "kind": "MCQ",
           "points": 0.33,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>When does a developer use AsyncTask instead of Thread?</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Lập trình viên dùng AsyncTask thay vì Thread khi nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q2.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "Run a time-consuming task but don&#39;t want to block the UI|||Chạy một tác vụ tốn thời gian nhưng không muốn chặn UI"
@@ -70,7 +70,7 @@ export default {
           "kind": "MCQ",
           "points": 0.33,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Which of the following methods is used to get the result when a picture is taken?</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Phương thức nào sau đây dùng để lấy kết quả khi một bức ảnh được chụp?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q3.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "onActivityResult()|||onActivityResult()"
@@ -94,7 +94,7 @@ export default {
           "kind": "MCQ",
           "points": 0.33,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Which permission do you need to declare for an HTTP connection in the AndroidManifest.xml file?</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Bạn cần khai báo quyền nào cho một kết nối HTTP trong file AndroidManifest.xml?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q4.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "INTERNET|||INTERNET"
@@ -118,7 +118,7 @@ export default {
           "kind": "MCQ",
           "points": 0.33,
           "prompt": "<div class=\"ml-en\"><p>(Choose 1 answer)<br/>Which type of layout is most appropriate for aligning child View controls in relation to the parent or to each other?</p></div><div class=\"ml-vi\"><p>(Chọn 1 đáp án)<br/>Loại layout nào phù hợp nhất để căn chỉnh các View con theo vị trí tương đối với layout cha hoặc với nhau?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q5.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "RelativeLayout|||RelativeLayout"
@@ -142,7 +142,7 @@ export default {
           "kind": "MCQ",
           "points": 0.33,
           "prompt": "<div class=\"ml-en\"><p>(Choose all that apply — the exact selection-count instruction was cropped off the top of the source image)<br/>A service can handle:</p></div><div class=\"ml-vi\"><p>(Chọn tất cả đáp án đúng — dòng hướng dẫn số lượng lựa chọn bị cắt mất ở đầu ảnh gốc)<br/>Một Service có thể xử lý:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q6.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q5.png",
           "options": [
             {
               "text": "network transactions|||giao dịch mạng (network transactions)"

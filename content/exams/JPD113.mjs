@@ -6348,7 +6348,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\"><b>なにも 食べません</b> = \"(I) don't eat anything\" — も combined with a negative verb expresses total negation.</div><div class=\"ml-vi\"><b>なにも 食べません</b> = \"(Tôi) không ăn gì cả\" — も kết hợp động từ phủ định thể hiện phủ định toàn phần.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q18.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q19.png"
         },
         {
           "kind": "MCQ",
@@ -6372,7 +6372,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\"><b>ごはんや さかななど</b> = \"rice, fish, and so on\" — や lists items non-exhaustively, matching など (\"etc.\") later in the sentence.</div><div class=\"ml-vi\"><b>ごはんや さかななど</b> = \"cơm, cá, v.v.\" — や liệt kê không đầy đủ, khớp với など (\"v.v.\") ở sau câu.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q19.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q20.png"
         },
         {
           "kind": "MCQ",
@@ -6396,7 +6396,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\"><b>三日</b> (the 3rd day of the month) is read <b>みっか</b>.</div><div class=\"ml-vi\"><b>三日</b> (ngày mùng 3) đọc là <b>みっか</b>.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q20.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q21.png"
         },
         {
           "kind": "MCQ",
@@ -6420,7 +6420,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\"><b>何分</b> (what minute) is read <b>なんぷん</b> — with a half-voiced ぷ, not ふ or ぶ.</div><div class=\"ml-vi\"><b>何分</b> (mấy phút) đọc là <b>なんぷん</b> — với âm bán đục ぷ, không phải ふ hay ぶ.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q21.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q22.png"
         },
         {
           "kind": "MCQ",
@@ -6444,7 +6444,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\"><b>みっか</b> (the 3rd day of the month) is written <b>三日</b>.</div><div class=\"ml-vi\"><b>みっか</b> (ngày mùng 3) được viết là <b>三日</b>.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q22.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q23.png"
         },
         {
           "kind": "MCQ",
@@ -6468,7 +6468,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\"><b>ろくじゅうはっさい</b> (68 years old) is written <b>六十八才</b> — 六十(60) + 八才(8 years, with the irregular はっさい reading).</div><div class=\"ml-vi\"><b>ろくじゅうはっさい</b> (68 tuổi) được viết là <b>六十八才</b> — 六十(60) + 八才(8 tuổi, đọc bất quy tắc はっさい).</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q23.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q24.png"
         },
         {
           "kind": "MCQ",
@@ -6492,7 +6492,7 @@ export default {
             1
           ],
           "explanation": "<div class=\"ml-en\"><b>ありがとうございます</b> (\"thank you\") is the natural closing after getting directions.</div><div class=\"ml-vi\"><b>ありがとうございます</b> (\"cảm ơn\") là lời kết tự nhiên sau khi được chỉ đường.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q24.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q25.png"
         },
         {
           "kind": "MCQ",
@@ -6516,7 +6516,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\"><b>こちら</b> (\"this way\") is the polite direction word a clerk uses when pointing a customer toward something.</div><div class=\"ml-vi\"><b>こちら</b> (\"lối này\") là từ chỉ hướng lịch sự nhân viên dùng khi chỉ khách tới một chỗ nào đó.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q25.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q26.png"
         },
         {
           "kind": "MCQ",
@@ -6540,7 +6540,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\"><b>えいごでなんですか</b> = \"What is it in English?\" — で marks the language/means used.</div><div class=\"ml-vi\"><b>えいごでなんですか</b> = \"Trong tiếng Anh gọi là gì?\" — で đánh dấu ngôn ngữ/phương tiện được dùng.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q26.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q27.png"
         },
         {
           "kind": "MCQ",
@@ -6564,7 +6564,7 @@ export default {
             2
           ],
           "explanation": "<div class=\"ml-en\"><b>どくしょとえいが</b> = \"reading and movies\" — と exhaustively lists the two hobbies.</div><div class=\"ml-vi\"><b>どくしょとえいが</b> = \"đọc sách và xem phim\" — と liệt kê đầy đủ hai sở thích.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q27.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q28.png"
         },
         {
           "kind": "MCQ",
@@ -6588,7 +6588,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\"><b>おさけをのみます</b> = \"(I) drink sake/alcohol.\" チーズ (cheese), おすし (sushi), カレー (curry) are eaten (たべます), not drunk.</div><div class=\"ml-vi\"><b>おさけをのみます</b> = \"(Tôi) uống rượu sake.\" チーズ (phô mai), おすし (sushi), カレー (cà ri) là đồ ăn (たべます), không phải đồ uống.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q28.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q29.png"
         },
         {
           "kind": "MCQ",
@@ -6612,7 +6612,7 @@ export default {
             3
           ],
           "explanation": "<div class=\"ml-en\">パン (bread), たまご (egg), and ケーキ (cake) are all food; <b>パソコン</b> (computer) is electronics, so it's the odd one out.</div><div class=\"ml-vi\">パン (bánh mì), たまご (trứng), ケーキ (bánh ngọt) đều là đồ ăn; <b>パソコン</b> (máy tính) là thiết bị điện tử, nên là từ khác loại.</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q29.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q30.png"
         },
         {
           "kind": "MCQ",
@@ -6636,7 +6636,7 @@ export default {
             0
           ],
           "explanation": "<div class=\"ml-en\"><b>きつえんじょ</b> (喫煙所, kitsuenjo) literally means \"smoking place/area.\"</div><div class=\"ml-vi\"><b>きつえんじょ</b> (喫煙所, kitsuenjo) nghĩa đen là \"nơi hút thuốc.\"</div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q30.png"
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD113/D9/q31.png"
         }
       ]
     },

@@ -406,7 +406,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which communication range has a distance of about 10cm?</p></div><div class=\"ml-vi\"><p>Loại kết nối nào có khoảng cách khoảng 10cm?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q17.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q21.png",
           "options": [
             {
               "text": "NFC|||NFC"
@@ -430,7 +430,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is the default bootloader of the Arduino UNO?</p></div><div class=\"ml-vi\"><p>Bootloader mặc định của Arduino UNO là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q18.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q22.png",
           "options": [
             {
               "text": "AIR-boot|||AIR-boot"
@@ -454,7 +454,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What color represents the digit 6 in the resistor color band?</p></div><div class=\"ml-vi\"><p>Màu nào biểu thị chữ số 6 trên vạch màu điện trở?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q19.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q23.png",
           "options": [
             {
               "text": "blue|||blue"
@@ -478,7 +478,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is MQTT primarily used for?</p></div><div class=\"ml-vi\"><p>MQTT chủ yếu dùng để làm gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q20.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q24.png",
           "options": [
             {
               "text": "System transfer|||System transfer"
@@ -598,7 +598,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>IOT devices gather private information about users. Which statement is most true about the security of that data?</p></div><div class=\"ml-vi\"><p>Thiết bị IoT thu thập thông tin riêng tư của người dùng. Phát biểu nào đúng nhất về bảo mật của dữ liệu đó?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q25.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE18/q20.png",
           "options": [
             {
               "text": "User can ensure security of collected data by encrypting it manually|||User can ensure security of collected data by encrypting it manually"

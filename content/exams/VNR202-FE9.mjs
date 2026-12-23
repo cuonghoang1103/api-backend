@@ -1414,7 +1414,7 @@ export default {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>&quot;At this moment, if the problem of national liberation is not solved and independence and freedom are not won for the whole nation, then not only will the entire nation continue to endure the yoke of slavery forever, but the interests of any particular class or group will not be won even in ten thousand years.&quot; At which Party conference was this thesis put forward?</p></div><div class=\"ml-vi\"><p>&quot;Trong lúc này nếu không giải quyết được vấn đề dân tộc giải phóng, không đòi được độc lập tự do cho toàn thể dân tộc, thì chẳng những toàn thể quốc gia dân tộc còn chịu mãi kiếp ngựa trâu mà quyền lợi của bộ phận, giai cấp đến vạn năm cũng không đòi lại được&quot;. Luận điểm trên được đưa ra tại Hội nghị nào của Đảng?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/FE-FA2024FE/q59.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/FE-FA2024FE/q60.png",
           "options": [
             {
               "text": "The Party Central Committee Conference, November 1939|||Hội nghị Ban Chấp hành Trung ương tháng 11/1939"
@@ -1438,7 +1438,7 @@ export default {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>In the democratic movement of 1936-1939, the Vietnamese people carried out one of their direct, immediate tasks, namely struggling to:</p></div><div class=\"ml-vi\"><p>Trong phong trào dân chủ 1936 - 1939, nhân dân Việt Nam thực hiện một trong những nhiệm vụ trực tiếp, trước mắt là đấu tranh:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/FE-FA2024FE/q60.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/FE-FA2024FE/q59.png",
           "options": [
             {
               "text": "Oppose the reactionary colonial regime|||Chống chế độ phản động thuộc địa"

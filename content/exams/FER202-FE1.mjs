@@ -22,7 +22,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which of the following is NOT a basic component of a computer?</p></div><div class=\"ml-vi\"><p>Thành phần nào sau đây KHÔNG phải là một thành phần cơ bản của máy tính?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/FER202/FE1-v2/q1.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "CPU|||CPU (bộ xử lý trung tâm)"

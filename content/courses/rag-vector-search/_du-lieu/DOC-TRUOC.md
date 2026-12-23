@@ -11,6 +11,7 @@ Mọi đáp án về luật trong `questions.csv` là đáp án đúng **vào ng
 |---|---|---|
 | `data/law/bo-luat-lao-dong-cong-bao-131.pdf` | Bộ luật Lao động 45/2019/QH14, văn bản hợp nhất 18/VBHN-VPQH, bản in Công báo số 131 ngày 28/02/2026, có chữ ký số của Công báo | từ 01/01/2021. Điều 59, 61, 154 bản này: từ 01/01/2026. Điều 139 bản này: từ 01/7/2026 |
 | `data/law/bo-luat-lao-dong-bon-dieu-ban-cu.txt` | Bốn điều trên, chữ trước khi sửa, chép từ [bản gốc có chữ ký số](https://datafiles.chinhphu.vn/cpp/files/vbpq/2019/12/45.signed.pdf) | từ 01/01/2021 tới 31/12/2025; Điều 139 tới 30/6/2026 |
+| `data/law/bo-luat-lao-dong-2019-trang-51-scan.pdf` | Trang 51 của chính bản gốc năm 2019 đó, là **ảnh**, để thấy một tệp PDF không có chữ (Bài 2.5) | như trên |
 | `data/law/nghi-quyet-28-2026.txt` | Nghị quyết 28/2026/QH16, trích Điều 2 và khoản 1 Điều 13 ([bản ký số](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/nq28phattrienvanhoa.pdf)) | từ 01/7/2026 |
 | `data/law/luat-52-2026.txt` | Luật 52/2026/QH16, trích Điều 1 và khoản 1 Điều 6 ([bản ký số, dạng scan](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luatso52suadoibosungmotsodieucuablld_luat.signed.pdf)) | từ 01/3/2027 |
 | `data/handbook/` | Nội quy công ty Sao Mai Express: **bịa** / **invented** | ghi trong từng tệp / see each file |

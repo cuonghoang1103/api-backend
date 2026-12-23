@@ -570,8 +570,8 @@ def judge(name: str, chunks: list[str], kind: str = "normal") -> list[int | None
     whole = sum(any(answers(text, q) for text in chunks) for q in asked)
     average = sum(map(size, chunks)) / len(chunks)
     print(
-        f"{name:<24}{len(chunks):>5} chunks of {average:>5.0f}   whole answers:"
-        f" {whole}/{len(asked)}   in the prompt: {result.count(1)}/{len(asked)}"
+        f"{name:<24}{len(chunks):>5} chunks of {average:>4.0f}"
+        f"   whole {whole}/{len(asked)}   in prompt {result.count(1)}/{len(asked)}"
     )
     return result
 `;
@@ -626,7 +626,7 @@ def items(text: str) -> list[str]:
 
 
 def pieces(title: str, text: str, most: int = 300) -> list[str]:
-    """⟦the article as a whole, or if it is long some items at a time, with the title|||cả điều; dài quá thì vài khoản một, kèm tên điều⟧"""
+    """⟦the whole article; a long one some items at a time, with the title|||cả điều; dài quá thì vài khoản một, kèm tên điều⟧"""
     if size(f"{title}\\n{text}") <= most:
         return [f"{title}\\n{text}"]
     result: list[str] = []
@@ -660,7 +660,7 @@ LAW = Path("data/law/bo-luat-lao-dong-cong-bao-131.pdf")
 HEADER = re.compile(r"^\\s*(\\d+\\s+)?CÔNG BÁO/Số \\d+/Ngày [\\d-]+(\\s+\\d+)?\\s*")
 # ⟦a line that starts with the number of a footnote and then with one of its phrases|||dòng mở đầu bằng số chú thích rồi tới một trong các câu quen⟧
 FOOTNOTE = re.compile(
-    r"\\s*\\d ?\\d? ?((Khoản|Điểm|Điều|Mục) này được|Luật .+ có căn cứ|Điều \\d+ của Luật)"
+    r"\\s*\\d ?\\d? ?((Khoản|Điểm|Điều) này được|Luật .+ có căn cứ|Điều \\d+ của Luật)"
 )
 ARTICLE = re.compile(r"(?m)^\\s*Điều (\\d+)\\.\\s")
 CHAPTER = re.compile(r"(?m)^\\s*(?:Chương [IVXL]+|Mục \\d+)\\s")
@@ -716,6 +716,105 @@ def articles(text: str) -> dict[int, str]:
             result[int(match[1])] = joined(body)
     return result
 `;
+const INGEST = `
+"""⟦From the original files to the collection: law, resolution, handbook.|||Từ các tệp gốc tới kho: bộ luật, nghị quyết, nội quy.⟧"""
+
+import re
+from datetime import date, timedelta
+from pathlib import Path
+
+from data import Passage
+from read_pdf import articles, pages, without_footnotes, without_header
+
+CODE = "Bộ luật Lao động"
+# ⟦from the footnotes of the gazette: since when the present words are in force|||theo chú thích của Công báo: chữ hiện nay có hiệu lực từ ngày nào⟧
+CHANGED = {59: "2026-01-01", 61: "2026-01-01", 139: "2026-07-01", 154: "2026-01-01"}
+
+
+def rule(id: str, source: str, text: str, **more) -> Passage:
+    title, _, body = text.strip().partition("\\n")
+    meta = {
+        "valid_from": "2021-01-01",
+        "valid_to": "",
+        "access": "moi-nguoi",
+        "binding": True,
+    } | more
+    # ⟦no date, no entry: an empty or wrong date stops the program|||không ngày thì không vào: ngày trống hay sai là dừng⟧
+    start = date.fromisoformat(meta["valid_from"])
+    if meta["valid_to"] and date.fromisoformat(meta["valid_to"]) < start:
+        raise ValueError(f"{id} ends before it begins")
+    return Passage(id, source, title.strip(" :"), body.strip(), **meta)
+
+
+def labour_code() -> list[Passage]:
+    text = "\\n".join(without_footnotes(without_header(page)) for page in pages())
+    text = text[: text.rindex("VĂN PHÒNG QUỐC HỘI")]
+    found = articles(text)
+    if list(found) != list(range(1, 221)):
+        raise ValueError(f"220 articles expected, {len(found)} found")
+    result = [
+        rule(
+            f"BLLD-{n}",
+            CODE,
+            f"Điều {n}. {body}",
+            valid_from=CHANGED.get(n, "2021-01-01"),
+        )
+        for n, body in found.items()
+    ]
+    old = Path("data/law/bo-luat-lao-dong-bon-dieu-ban-cu.txt").read_text("utf-8")
+    for body in re.split(r"(?m)^(?=Điều \\d+\\. )", old)[1:]:
+        n = int(body.partition(".")[0].removeprefix("Điều "))
+        last = date.fromisoformat(CHANGED[n]) - timedelta(days=1)
+        result.append(rule(f"BLLD-{n}-2021", CODE, body, valid_to=str(last)))
+    return result
+
+
+def later_laws() -> list[Passage]:
+    text = Path("data/law/nghi-quyet-28-2026.txt").read_text("utf-8")
+    body = text[text.index("Điều 2.") : text.index("Điều 13.")]
+    result = [
+        rule("NQ28-2", "Nghị quyết 28/2026/QH16", body, valid_from="2026-07-01")
+    ]
+    text = Path("data/law/luat-52-2026.txt").read_text("utf-8")
+    text = text[text.index("\\n1. ") : text.index("Điều 6. Điều khoản")]
+    for part in re.split(r"(?m)^(?=\\d+\\. (?:Sửa đổi|Bổ sung|Thay thế))", text)[1:]:
+        result.append(
+            rule(
+                f"L52-{part.split('.')[0]}",
+                "Luật 52/2026/QH16",
+                f"Điều 1, khoản {part}",
+                valid_from="2027-03-01",
+            )
+        )
+    return result
+
+
+def handbook(folder: Path = Path("data/handbook")) -> list[Passage]:
+    result = []
+    for file in sorted(folder.glob("*.md")):
+        _, head, text = file.read_text("utf-8").split("---\\n", 2)
+        h = {k: v.strip() for k, v in (x.split(":", 1) for x in head.splitlines())}
+        for part in re.split(r"(?m)^## ", text)[1:]:
+            result.append(
+                rule(
+                    f"{h['ma']}-{part.split('.')[0]}",
+                    h["ten"],
+                    part,
+                    valid_from=h["tu_ngay"],
+                    valid_to=h["den_ngay"],
+                    access=h["quyen"],
+                    binding=h.get("trang_thai") != "khong-phai-quy-dinh",
+                )
+            )
+    return result
+
+
+def collection() -> list[Passage]:
+    result = [*labour_code(), *later_laws(), *handbook()]
+    if len({p.id for p in result}) != len(result):
+        raise ValueError("two passages with the same id")
+    return result
+`;
 export const PROJECT = `
 [project]
 name = "hoi-sao-mai"
@@ -754,4 +853,5 @@ export default {
   'structure.py': { bai: '2.3', ma: STRUCTURE },
   'filters.py': { bai: '2.4', ma: FILTERS },
   'read_pdf.py': { bai: '2.5', ma: READ_PDF },
+  'ingest.py': { bai: '2.6', ma: INGEST },
 };

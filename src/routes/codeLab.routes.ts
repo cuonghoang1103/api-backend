@@ -30,6 +30,7 @@
  *  - POST /admin/ai/exercises/commit    — persist reviewed exercises
  *  - POST /bulk-import                  — import an array of exercises
  */
+import { luuLuotHoiCodeLab, mucLuuFaq } from '../services/courseTutor.luu.js';
 import { Router, type Request, type Response } from 'express';
 import multer from 'multer';
 import { authenticate, optionalAuth, requireRole } from '../middleware/auth.js';
@@ -334,25 +335,11 @@ router.post('/exercises/:id(\\d+)/ai/ask', authenticate, async (req, res: Respon
        app desktop dùng chung component nhưng đi hai đường mạng khác nhau. */
     await luuLuotHoiCodeLab(
       Number(req.params.id), req.user!.userId,
-      String(req.body?.question || ''), out.answer,
+      String(req.body?.question || ''),
+      { answer: out.answer, mucLuu: mucLuuFaq({ history: Array.isArray(req.body?.history) ? req.body.history : [] }) },
     );
   } catch (e) { next(e); }
 });
-
-/**
- * Lưu một lượt hỏi gia sư Code Lab. KHÔNG cắt chữ (cột `TEXT`).
- * Ghi hỏng thì nuốt lỗi — người dùng đã có câu trả lời trên màn hình rồi.
- */
-async function luuLuotHoiCodeLab(
-  exerciseId: number, userId: number, question: string, answer: string,
-): Promise<void> {
-  const q = question.trim();
-  const a = (answer ?? '').trim();
-  if (!q || !a) return;
-  try {
-    await prisma.codeExerciseTutorAsk.create({ data: { exerciseId, userId, question: q, answer: a } });
-  } catch { /* xem chú thích trên */ }
-}
 
 // ─── GET /api/v1/code-lab/exercises/:id/ai/asks ───────────────────
 // "Câu hỏi thường gặp" của một bài: mọi người hỏi gì, AI trả lời ra sao.

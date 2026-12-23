@@ -4666,3 +4666,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `scripts/_vo-ma.mjs › suaVoMa`, áp khi máy sinh đọc bộ slide và danh mục tệp; dữ liệu đã có sửa tại chỗ, alt dựng lại, địa chỉ ảnh giữ nguyên. Các chỗ vỡ mã cố ý trong bài dạy về bảng mã thì để nguyên.
 - **Ảnh hưởng:** 5 tệp nội dung, cần seed mới lên web.
 - **Bài học:** `scripts/vo-ma.test.mjs` quét cả kho FLM; chữ lấy từ tên tệp nén phải qua bước giải vỡ mã.
+
+## 23/12/2026 — Đang thi vẫn đọc được bình luận có đáp án; Code Lab lưu câu trả lời kèm lịch sử tự chế (BINHLUANTHI2312)
+- **Triệu chứng:** gọi `GET /exams/questions/:id/comments` lúc đang thi là thấy bình luận CuongMini và người học, thường có đáp án. "Câu hỏi thường gặp" của Code Lab có thể chứa câu trả lời bị lịch sử trò chuyện dẫn sai.
+- **Nguyên nhân:** route chỉ kiểm đăng nhập; giao diện ẩn khối bình luận nhưng API vẫn trả. `luuLuotHoiCodeLab` lưu mọi lượt.
+- **Cách sửa:** `src/services/exam/khoaBinhLuan.ts`: có lượt thi chưa nộp, còn trong hạn (cộng 90 giây máy chủ vẫn nhận bài), chứa câu đó thì trả mảng rỗng + `dangThi` + số bình luận; xét cả đề mô phỏng trộn câu. Lượt cùng CuongMini và mô phỏng kiểu luyện không khoá. Code Lab dùng chung luật ở `courseTutor.luu.ts`.
+- **Ảnh hưởng:** không migration. App bản cũ nhận mảng rỗng, hiện "chưa có bình luận".
+- **Bài học:** ẩn ở giao diện không phải là khoá; xét lượt thi theo hạn, vì lượt bỏ dở giữ trạng thái IN_PROGRESS mãi.

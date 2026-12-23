@@ -21,7 +21,7 @@ import {
 } from '../services/exam.grading.service.js';
 import { askExamTutor, askExamTutorStream, revealAnswer, getRelatedLesson, docTutorMode, type TutorProvider } from '../services/examTutor.service.js';
 import { isProEffective, laAdmin } from '../services/pro.service.js';
-import { listComments, createComment, updateComment, deleteComment } from '../services/examComment.service.js';
+import { docBinhLuan, createComment, updateComment, deleteComment } from '../services/examComment.service.js';
 import { luuTienDo } from '../services/exam/moPhong.service.js';
 import { chupDe } from '../services/exam/ghepLuotCu.js';
 import { thoiGianLamGiay } from '../services/exam/thoiGianLam.js';
@@ -393,8 +393,10 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask-stream', authenticate,
 // ── Bình luận theo câu hỏi — mở cho mọi tài khoản, không cần Pro ────────
 router.get('/questions/:questionId/comments', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
-    const data = await listComments(Number(req.params.questionId));
-    res.json({ success: true, data });
+    // `data` vẫn là mảng (app cũ đọc thẳng nó); đang thi câu này ⇒ mảng rỗng + `dangThi`.
+    const kq = await docBinhLuan(Number(req.params.questionId), req.userId!);
+    res.set('Cache-Control', 'private, no-store');
+    res.json({ success: true, ...kq } as ApiResponse);
   } catch (e) { next(e); }
 });
 

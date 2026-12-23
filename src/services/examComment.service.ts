@@ -21,6 +21,7 @@
 import { createHash } from 'node:crypto';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { khoaBinhLuan } from './exam/khoaBinhLuan.js';
 import { damBaoMfaAdmin, type MfaClaims } from './mfa/adminMfa.js';
 
 const MAX_CONTENT = 3000;
@@ -55,6 +56,15 @@ function authorShape(u: { id: number; username: string; displayName: string | nu
 
 const AUTHOR_SELECT = { id: true, username: true, displayName: true, fullName: true, avatarUrl: true } as const;
 
+/** Đọc bình luận cho MỘT người: đang thi câu này thì chỉ nhận số lượng — xem `exam/khoaBinhLuan.ts`. */
+export async function docBinhLuan(questionId: number, userId: number) {
+  if (await khoaBinhLuan(userId, questionId)) {
+    return { data: [], dangThi: true, soBinhLuan: await prisma.examQuestionComment.count({ where: { questionId } }) };
+  }
+  return { data: await listComments(questionId), dangThi: false };
+}
+
+/** ⚠️ Không xét người đọc. Route phải gọi `docBinhLuan`. */
 export async function listComments(questionId: number) {
   const rows = await prisma.examQuestionComment.findMany({
     where: { questionId, parentId: null },

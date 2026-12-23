@@ -1,6 +1,7 @@
 'use client';
 
 /** Nghe theo tâm trạng: bài trong thư viện có gắn thẻ + nhạc giấy phép mở cùng kiểu. Bấm một mục là phát được ngay. */
+import { SanPixel } from './pixel';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Loader2, Play } from 'lucide-react';
@@ -26,9 +27,12 @@ export default function TamTrang() {
 
   return (
     <section aria-labelledby="td-tam-trang" className="mb-6">
+      <div className="relative">
       <h2 id="td-tam-trang" className="mb-2.5 text-lg font-bold nhac-c1">Nghe theo tâm trạng</h2>
       <div className="flex flex-wrap gap-1.5">
         {TAM_TRANG.map(([k, ten]) => <button key={k} type="button" aria-pressed={khoa === k} onClick={() => { setKhoa(khoa === k ? null : k); setHet(false); }} className="nhac-lua">{ten}</button>)}
+      </div>
+      <SanPixel />
       </div>
       {khoa && (
         <div className="mt-3 rounded-2xl p-2 sm:p-3" style={{ background: 'var(--nhac-kinh)', border: '1px solid var(--nhac-vien)' }}>

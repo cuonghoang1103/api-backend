@@ -1,5 +1,7 @@
 'use client';
 
+import { BiaPixel } from './pixel';
+import type { BaiCanBia } from './pixel/loaiBia';
 import { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Share2, Youtube, CloudUpload, Loader2, Keyboard, Pencil, Volume2, VolumeX } from 'lucide-react';
@@ -47,13 +49,13 @@ function downgradeYouTubeThumb(url: string): string | null {
 }
 
 function VinylDisc({
-  coverImage, title, isPlaying,
+  bai, coverImage, title, isPlaying,
 }: {
-  coverImage: string; title: string; isPlaying: boolean;
+  bai: BaiCanBia; coverImage: string; title: string; isPlaying: boolean;
 }) {
   const SIZE = 160;
   // Progressive fallback for YouTube thumbnails:
-  //   maxresdefault → hqdefault → mqdefault → letter placeholder
+  //   maxresdefault → hqdefault → mqdefault → bìa pixel
   const [resolvedCover, setResolvedCover] = useState(coverImage);
   const [imgError, setImgError] = useState(false);
 
@@ -131,16 +133,11 @@ function VinylDisc({
           }}
         >
           {showFallback ? (
-            // Initial-letter fallback. Shown when the cover URL is
+            // Bìa pixel theo loại nhạc. Shown when the cover URL is
             // missing, unsafe, or the <Image> reported an onError
             // (e.g. YouTube returned a 404 placeholder, R2 had a
             // transient 5xx, or the request was blocked by CSP).
-            <div
-              className="w-full h-full flex items-center justify-center"
-              style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.accent})` }}
-            >
-              <span className="text-white/50 font-bold text-3xl">{title.charAt(0)}</span>
-            </div>
+            <BiaPixel bai={bai} co={67} />
           ) : (
             // `<img>` instead of next/image: avoids the next/image
             // `fill` + explicit `width`/`height` conflict, and
@@ -411,7 +408,7 @@ export default function CyberPlayer() {
           {laBaiYouTube(currentTrack)
             // Trình phát YouTube phải nhìn thấy được ⇒ đứng vào chỗ đĩa than (KhungYouTube.tsx dời khung tới ô này).
             ? <OYouTube className="w-full max-w-[356px] shrink-0" />
-            : <VinylDisc coverImage={currentTrack.coverImage} title={currentTrack.title} isPlaying={isPlaying} />}
+            : <VinylDisc bai={currentTrack} coverImage={currentTrack.coverImage} title={currentTrack.title} isPlaying={isPlaying} />}
 
           <div className="flex-1 min-w-0">
             <h3

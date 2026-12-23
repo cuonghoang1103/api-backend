@@ -917,6 +917,8 @@ export interface Track {
   linkNguon?: string;
   /** Các khoá tâm trạng, cách nhau dấu phẩy. */
   tamTrang?: string;
+  /** Ngôn ngữ bài hát chủ trang gán: vi, en, zh. */
+  language?: string;
   /** Chỉ quản trị nhận ba trường này. */
   coQuyenPhat?: boolean;
   nguonQuyen?: string;

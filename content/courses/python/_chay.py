@@ -12,6 +12,9 @@ ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR",
 def sach(s):
     s = s.replace("\r\n", "\n").replace("\r", "\n")
     s = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", s)
+    s = re.sub(r"((?:passed|failed|xfailed|deselected|error|errors|ran)\b[^\n]*?) in \d+(\.\d+)?s\b", r"\1 in …s", s)   # pytest
+    s = re.sub(r"\n(plugins: |hypothesis profile |cachedir: )[^\n]*", "", s)   # môi trường soạn khoá có thêm gói
+    s = s.replace(BIN + "/python", "/home/an/hoc-python/.venv/bin/python")
     s = re.sub(r"\bin \d+(\.\d+)?m?s\b", "in … ms", s)   # uv: thời gian mỗi lần một khác
     s = s.replace(GOC, NHA).replace("/tmp/hoc-python", NHA)
     s = re.sub(r"/[^\s\"']*?/lib/python3\.\d+/site-packages/", ".venv/lib/python3.15/site-packages/", s)

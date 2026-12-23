@@ -51,6 +51,20 @@
 - **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
 - **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
 
+### 23/12/2026 — Code Lab Python 6.5 — lời giải mẫu nhận `nan` là cân nặng hợp lệ (PYTHONNAN2312)
+- **Triệu chứng:** `main.py nan` in 15000 và thoát mã 0, `main.py inf` văng `OverflowError`; đề đòi mã 2 khi cân nặng không phải số.
+- **Nguyên nhân:** `nguon/py-6-5-cli.mjs`: `float("nan") <= 0` là sai và `max(0, nan)` ra 0; bộ chấm không có ca `nan`, nên lời giải và bài đúng mẫu cùng sai mà vẫn đạt.
+- **Cách sửa:** `math.isfinite(value) and value > 0`, hai ca ẩn `nan`, `inf`, hai bài sai mẫu tương ứng; bài 7.3 đưa `nan`, `inf` vào dãy giá trị khó chịu.
+- **Ảnh hưởng:** chưa lên production.
+- **Bài học:** viết điều kiện theo thứ được chấp nhận (`hữu hạn và > 0`), không theo thứ bị từ chối; hàm nào nhận `float(chữ)` cũng phải thử `nan` và `inf`.
+
+### 23/12/2026 — Khoá Python Chương 6 — lệnh vá gấp tự mất tác dụng, wheel tưởng là vô hại, nhật ký hỏng sau lần sập (PYTHONCH62312)
+- **Triệu chứng:** thêm `exclude-newer = "7 days"` sau `uv add` thì uv báo `No solution found`; `--exclude-newer-package` trên dòng lệnh làm `uv sync --locked` lỗi rồi lần `uv lock` sau hạ về bản còn lỗ hổng; bài 6.7 và quiz nói mã trong wheel chỉ chạy lúc import; lời giải Code Lab 5.3 dính sự kiện mới vào nửa dòng cũ.
+- **Nguyên nhân:** `s06c-dong-goi.mjs`, `s06d-lab-quiz.mjs`, `nguon/py-5-3-file-json.mjs`: mỗi khối chạy riêng nên không thấy thứ tự của cả chương; lệnh vá gấp viết theo tài liệu mà chưa chạy bước kế tiếp; bộ chấm nhật ký chỉ thử đọc sau lần sập, chưa thử ghi tiếp.
+- **Cách sửa:** dặn đặt dòng chờ trước lần `uv add` đầu, ngoại lệ ghi trong `pyproject.toml`; thêm ví dụ chạy thật một wheel mang tệp `.pth`; workflow phát hành tách hai job; lời giải nhật ký cắt mẩu hỏng trước khi ghi, thêm ba ca chấm; lab 6.8 nói ra số dòng bị bỏ.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** một lệnh "chạy được" chưa đủ, phải chạy tiếp bước người học sẽ làm ngay sau nó; bài về phục hồi thì phải thử cả "dùng tiếp sau khi hỏng".
+
 ### 23/12/2026 — Khoá Python Chương 5 — đơn thiếu mã bị coi là dòng tổng, số Excel đổi sẵn được nhận là đúng (PYTHONCH52312)
 - **Triệu chứng:** `read_sheet` ở 5.8 đếm dòng có ngày, có tiền mà quên mã đơn vào "bỏ qua"; ô 135 (người ta gõ `135.000` trên máy vùng kiểu Mỹ) qua mọi phép kiểm; lab 5.9 dừng cả lượt vì một CSV lưu kiểu cp1258 và lặng lẽ bỏ tệp `.XLSX`.
 - **Nguyên nhân:** `s05b-bang-tinh.mjs`, `s05d-lab-quiz.mjs`: điều kiện "dòng tổng" chỉ nhìn mã đơn; dữ liệu mẫu do chính chương trình tạo nên không có ô bị Excel đổi; so đuôi tệp phân biệt hoa thường; chỉ bắt `BadZipFile`.

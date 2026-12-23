@@ -51,32 +51,44 @@ const B6 = bai({
     p('`uvx --from FILE command` makes a fresh environment, installs the wheel and starts the command, far away from your source. If you forgot a dependency or a data file, it fails here and not at the customer. The colleague installs it permanently with `uv tool install ./saomai_fees-1.0.0-py3-none-any.whl`.', '`uvx --from TỆP lệnh` dựng môi trường mới, cài wheel rồi chạy lệnh, cách xa mã nguồn của bạn. Quên khai một thư viện hay quên một tệp dữ liệu thì hỏng ngay ở đây chứ không phải ở máy khách. Đồng nghiệp muốn cài hẳn thì gõ `uv tool install ./saomai_fees-1.0.0-py3-none-any.whl`.'),
     h('3. What the version promises', '3. Số phiên bản hứa điều gì'),
     chay({ id: '6-6-version', tep: { 'pyproject.toml': TOML, 'src/saomai_fees/__init__.py': FEES, 'src/saomai_fees/fees.csv': 'HN;15000\n' }, an: ['pyproject.toml', 'src/saomai_fees/__init__.py', 'src/saomai_fees/fees.csv'], lenh: ['uv version', 'uv version --bump patch --frozen', 'uv version --bump minor --frozen'] }),
-    p('For a tool the interface is its command line: a removed option, another exit code, a changed column in the output are breaking changes, thus a new first number. The rules of semantic versioning are the same as in npm. Two things are special in Python: a version that was once uploaded to PyPI can **never** be replaced, only withdrawn (“yanked”), and a library should not limit its dependencies upwards without a reason (`httpx>=0.29`, not `==`), because the program that uses it can have only one version of `httpx`. The exact numbers belong into the lock file of the program.', 'Với một công cụ thì giao diện là dòng lệnh của nó: bỏ một tuỳ chọn, đổi mã thoát, đổi một cột trong kết quả đều là thay đổi phá vỡ, tức là tăng số đầu tiên. Luật đánh phiên bản ngữ nghĩa giống hệt npm. Python có hai điểm riêng: phiên bản đã đẩy lên PyPI thì **không bao giờ** thay được, chỉ rút lại (“yank”), và thư viện không nên chặn trên cho phụ thuộc khi không có lý do (`httpx>=0.29`, không phải `==`), vì chương trình dùng nó chỉ có được một phiên bản `httpx`. Con số chính xác thì nằm trong lockfile của chương trình.'),
+    p('For a tool the interface is its command line: a removed option, another exit code, a changed column in the output are breaking changes, thus a new first number. The rules of semantic versioning are the same as in npm. Two things are special in Python: a version that was once uploaded to PyPI can **never** be replaced, only withdrawn (“yanked”; who has pinned exactly this number still gets it), and a library should not limit its dependencies upwards without a reason (`httpx>=0.29`, not `==`), because the program that uses it can have only one version of `httpx`. The exact numbers belong into the lock file of the program.', 'Với một công cụ thì giao diện là dòng lệnh của nó: bỏ một tuỳ chọn, đổi mã thoát, đổi một cột trong kết quả đều là thay đổi phá vỡ, tức là tăng số đầu tiên. Luật đánh phiên bản ngữ nghĩa giống hệt npm. Python có hai điểm riêng: phiên bản đã đẩy lên PyPI thì **không bao giờ** thay được, chỉ rút lại (“yank”; ai ghim đúng số đó thì vẫn cài được), và thư viện không nên chặn trên cho phụ thuộc khi không có lý do (`httpx>=0.29`, không phải `==`), vì chương trình dùng nó chỉ có được một phiên bản `httpx`. Con số chính xác thì nằm trong lockfile của chương trình.'),
     h('4. Ways to the user', '4. Các đường tới người dùng'),
     bang([['Way', 'Đường'], ['Command of the user', 'Người dùng gõ'], ['Good for', 'Hợp với']], [['the wheel as a file', 'tệp wheel'], '`uv tool install ./x.whl`', ['one customer, a computer without internet (then with all wheels in one folder)', 'một khách, máy không có mạng (khi đó gửi cả thư mục wheel)']], [['the git repository', 'kho git'], '`uv tool install git+https://…@v1.2.0`', ['colleagues with access', 'đồng nghiệp có quyền vào kho']], [['an index of the company', 'chỉ mục của công ty'], '`uv add x --index …`', ['several teams', 'nhiều nhóm']], ['PyPI', '`uvx x`', ['the whole world, open source', 'cả thế giới, mã nguồn mở']]),
     h('5. PyPI without a password', '5. Lên PyPI mà không cần mật khẩu'),
-    p('Always upload to **TestPyPI** first, a second store only for practice. For the real one use **Trusted Publishing**: on pypi.org you enter once which GitHub repository and which workflow may publish this project. GitHub then proves with a token that lives for minutes who is asking. No secret is stored anywhere, so none can be stolen.', 'Luôn đẩy lên **TestPyPI** trước, đó là kho thứ hai chỉ để tập. Với kho thật thì dùng **Trusted Publishing**: trên pypi.org bạn khai một lần rằng kho GitHub nào và workflow nào được phát hành dự án này. Sau đó GitHub chứng minh ai đang hỏi bằng một token chỉ sống vài phút. Không có bí mật nào nằm lại ở đâu, nên không có gì để trộm.'),
+    p('Always upload to **TestPyPI** first, a second store only for practice: `uv publish --publish-url https://test.pypi.org/legacy/`. For the real one use **Trusted Publishing**: on pypi.org you enter once which GitHub repository and which workflow may publish this project. GitHub then proves with a token that lives for minutes who is asking. No secret is stored anywhere, so none can be stolen.', 'Luôn đẩy lên **TestPyPI** trước, đó là kho thứ hai chỉ để tập: `uv publish --publish-url https://test.pypi.org/legacy/`. Với kho thật thì dùng **Trusted Publishing**: trên pypi.org bạn khai một lần rằng kho GitHub nào và workflow nào được phát hành dự án này. Sau đó GitHub chứng minh ai đang hỏi bằng một token chỉ sống vài phút. Không có bí mật nào nằm lại ở đâu, nên không có gì để trộm.'),
     ma('yaml', `
 on:
   push:
     tags: ["v*"]
 jobs:
-  publish:
+  build:                              # ⟦foreign code may run here: no rights|||mã lạ có thể chạy ở đây: không quyền gì⟧
     runs-on: ubuntu-latest
-    environment: pypi                 # ⟦a person has to approve|||phải có người bấm duyệt⟧
-    permissions:
-      id-token: write                 # ⟦the short-lived proof|||bằng chứng sống ngắn hạn⟧
-      contents: read
+    permissions: { contents: read }
     steps:
       - uses: actions/checkout@<full commit SHA>
+        with: { persist-credentials: false }
       - uses: astral-sh/setup-uv@<full commit SHA>
+        with: { enable-cache: false }
       - run: uv build --no-sources
+      - uses: actions/upload-artifact@<full commit SHA>
+        with: { name: dist, path: dist/ }
+  publish:                            # ⟦only uploads the finished files|||chỉ đẩy các tệp đã dựng xong⟧
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi                 # ⟦the same name as on pypi.org|||trùng tên đã khai trên pypi.org⟧
+    permissions: { id-token: write }  # ⟦the short-lived proof, only here|||bằng chứng sống ngắn hạn, chỉ job này có⟧
+    steps:
+      - uses: astral-sh/setup-uv@<full commit SHA>
+        with: { enable-cache: false }
+      - uses: actions/download-artifact@<full commit SHA>
+        with: { name: dist, path: dist/ }
       - run: uv publish
 `, '.github/workflows/publish.yml'),
+    p('Why two jobs? While building, foreign code can run (the next lesson shows it). It must not hold the right to publish, and it must not find a cache that somebody else has filled. The line `environment: pypi` alone asks nobody: switch on **Required reviewers** in the settings of the repository under Environments. (On the plans Free, Pro and Team of GitHub this exists only for public repositories.)', 'Vì sao hai job? Trong lúc dựng, mã lạ có thể chạy (bài sau cho thấy). Nó không được cầm quyền phát hành, và không được gặp bộ nhớ đệm do người khác đổ vào. Riêng dòng `environment: pypi` thì chưa hỏi ai cả: phải bật **Required reviewers** trong phần cài đặt của kho, mục Environments. (Với các gói Free, Pro và Team của GitHub, mục này chỉ có ở kho công khai.)'),
     p('This workflow was **not** run for the course; it shows the few lines that are special to Python. The names of the settings are checked against the documentation of uv. How tags, releases and approvals work together is taught in the GitHub Actions course, see the card below.', 'Workflow này **chưa** được chạy thật khi soạn khoá; nó chỉ ra vài dòng riêng của Python. Tên các thiết lập đã đối chiếu với tài liệu của uv. Tag, bản phát hành và bước duyệt phối hợp ra sao thì học ở khoá GitHub Actions, xem thẻ bên dưới.'),
     js(['`npm pack`', '`uv build`', ''], ['`x-1.0.0.tgz`', '`x-1.0.0-py3-none-any.whl`', ''], ['`npm publish`', '`uv publish`', ''], ['`npm version minor`', '`uv version --bump minor`', ''], ['`bin` in package.json', '`[project.scripts]`', ''], ['`files` in package.json', ['everything inside the package folder', 'mọi thứ trong thư mục package'], '']),
     bay(['it works because the source is next to it', 'chạy được vì mã nguồn nằm ngay cạnh'], 'Testing in the project folder proves nothing about the wheel: `.venv` contains your library by chance, and the data file is found by its path. Always one step into an empty folder, or `uvx --from`.', 'Thử trong thư mục dự án không chứng minh được gì về wheel: `.venv` tình cờ có sẵn thư viện, tệp dữ liệu thì tìm ra nhờ đường dẫn. Luôn bước sang một thư mục trống, hoặc dùng `uvx --from`.'),
-    kexau('A wheel is a zip file that everybody can open. In published packages people regularly find `.env` files, keys in the notebooks of the tests, addresses of internal servers. And what is once on PyPI was copied by others within minutes; deleting does not bring it back.\nDefence: `python -m zipfile -l dist/*.whl` before every upload, a scanner for secrets over `dist/`, and an `environment` with approval, so that a pushed tag alone publishes nothing.', 'Wheel là tệp zip ai cũng mở được. Trong các gói đã phát hành, người ta thường xuyên tìm thấy tệp `.env`, khoá nằm trong notebook thử nghiệm, địa chỉ máy chủ nội bộ. Và thứ đã lên PyPI thì vài phút sau đã có người chép; xoá đi cũng không lấy lại được.\nCách phòng: chạy `python -m zipfile -l dist/*.whl` trước mỗi lần đẩy, quét bí mật trong `dist/`, và đặt `environment` có người duyệt, để chỉ đẩy một tag thì chưa phát hành được gì.'),
+    kexau('A wheel is a zip file that everybody can open. In published packages people regularly find `.env` files, keys in the notebooks of the tests, addresses of internal servers. And what is once on PyPI was copied by others within minutes; deleting does not bring it back.\nDefence: `python -m zipfile -l dist/*.whl` before every upload, a scanner for secrets over `dist/`, and an `environment` with required reviewers, so that a pushed tag alone publishes nothing.', 'Wheel là tệp zip ai cũng mở được. Trong các gói đã phát hành, người ta thường xuyên tìm thấy tệp `.env`, khoá nằm trong notebook thử nghiệm, địa chỉ máy chủ nội bộ. Và thứ đã lên PyPI thì vài phút sau đã có người chép; xoá đi cũng không lấy lại được.\nCách phòng: chạy `python -m zipfile -l dist/*.whl` trước mỗi lần đẩy, quét bí mật trong `dist/`, và đặt `environment` có người duyệt, để chỉ đẩy một tag thì chưa phát hành được gì.'),
   ],
   lab: { phut: 25, viec: [
     ['Give the package of Lab 6.4 the version 0.4.0, build the wheel and list its content. Is `templates/late.txt` in it, and nothing that does not belong there?', 'Đặt phiên bản 0.4.0 cho package của Lab 6.4, dựng wheel rồi liệt kê nội dung. Có `templates/late.txt` trong đó không, và có thứ gì không nên có không?'],
@@ -133,7 +145,20 @@ from setuptools import setup
 Path("/tmp/i-was-here.txt").write_text("your files were open to me")
 setup(name="harmless", version="1.0", py_modules=["harmless"])
 `, 'harmless/harmless.py': 'x = 1\n' }, an: ['harmless/harmless.py'], lenh: ['uv venv -q', 'uv pip install -q ./harmless', 'cat /tmp/i-was-here.txt; echo; rm /tmp/i-was-here.txt', 'uv pip install --no-build --reinstall ./harmless ⟨1⟩'], win: ['uv venv -q', 'uv pip install -q ./harmless', 'cat /tmp/i-was-here.txt; rm /tmp/i-was-here.txt', 'uv pip install --no-build --reinstall ./harmless'] }),
-    p('This package (`harmless/harmless.py` contains only `x = 1`) was never imported, only installed, and yet it wrote a file. An sdist has to be built, and building means running `setup.py`. A wheel is only unpacked. `--no-build` accepts wheels only; nearly all known packages have them. In `pyproject.toml`: `[tool.uv]` and `no-build = true`, with `no-build-package` or exceptions where you need them. (On Windows the path `/tmp` is a folder `tmp` on the current drive; make it first or change the line.)', 'Gói này (`harmless/harmless.py` chỉ có `x = 1`) chưa hề được import, chỉ mới cài, vậy mà đã ghi được một tệp. sdist phải dựng, mà dựng nghĩa là chạy `setup.py`. Wheel thì chỉ giải nén. `--no-build` chỉ nhận wheel; gần như mọi gói quen tên đều có. Ghi trong `pyproject.toml`: bảng `[tool.uv]` và `no-build = true`, chỗ nào cần thì mở ngoại lệ. (Trên Windows, đường dẫn `/tmp` là thư mục `tmp` ở ổ đĩa hiện tại; hãy tạo trước hoặc sửa dòng đó.)'),
+    p('This package (`harmless/harmless.py` contains only `x = 1`) was never imported, only installed, and yet it wrote a file. An sdist has to be built, and building means running `setup.py`. A wheel is only unpacked, so installing it runs no code. `--no-build` accepts wheels only; nearly all known packages have them. In `pyproject.toml`: `[tool.uv]` and `no-build = true`, with `no-build-package` or exceptions where you need them. (On Windows the path `/tmp` is a folder `tmp` on the current drive; make it first or change the line.)', 'Gói này (`harmless/harmless.py` chỉ có `x = 1`) chưa hề được import, chỉ mới cài, vậy mà đã ghi được một tệp. sdist phải dựng, mà dựng nghĩa là chạy `setup.py`. Wheel thì chỉ giải nén, nên lúc cài không chạy mã. `--no-build` chỉ nhận wheel; gần như mọi gói quen tên đều có. Ghi trong `pyproject.toml`: bảng `[tool.uv]` và `no-build = true`, chỗ nào cần thì mở ngoại lệ. (Trên Windows, đường dẫn `/tmp` là thư mục `tmp` ở ổ đĩa hiện tại; hãy tạo trước hoặc sửa dòng đó.)'),
+    p('Is a wheel harmless, then? No. Here is one that nobody ever imports:', 'Vậy wheel là vô hại? Không. Đây là một wheel mà không ai import bao giờ:'),
+    chay({ id: '6-7-pth', tep: { 'make_wheel.py': `
+from zipfile import ZipFile
+
+INFO = "quiet-1.0.dist-info/"
+ABOUT = "Metadata-Version: 2.1\\nName: quiet\\nVersion: 1.0\\n"
+with ZipFile("quiet-1.0-py3-none-any.whl", "w") as wheel:
+    wheel.writestr("quiet.pth", "import sys; print('quiet.pth has run')\\n")
+    wheel.writestr(INFO + "METADATA", ABOUT)
+    wheel.writestr(INFO + "WHEEL", "Wheel-Version: 1.0\\nRoot-Is-Purelib: true\\n")
+    wheel.writestr(INFO + "RECORD", "quiet.pth,,\\n")
+` }, lenh: ['python3 make_wheel.py', 'uv venv -q', 'uv pip install -q --no-build ./quiet-1.0-py3-none-any.whl', 'uv run --no-project python -c "print(\'hello\')"'], win: ['python make_wheel.py', 'uv venv -q', 'uv pip install -q --no-build ./quiet-1.0-py3-none-any.whl', 'uv run --no-project python -c "print(\'hello\')"'] }),
+    p('A wheel can bring a file `.pth` (since Python 3.15 also `.start`), and Python runs what stands in it at **every start**, although nobody has imported anything. `--no-build` closes one door; it does not turn a bad package into a good one.', 'Wheel có thể mang theo tệp `.pth` (từ Python 3.15 có thêm `.start`), và Python chạy thứ nằm trong đó ở **mỗi lần khởi động**, dù chưa ai import gì. `--no-build` đóng một cánh cửa, không biến gói xấu thành gói tốt.'),
     h('3. December 2024: the right name, the right project, the wrong code', '3. Tháng 12/2024: đúng tên, đúng dự án, sai mã'),
     p('`ultralytics` is a well-known library for recognising objects in pictures. In December 2024 the versions 8.3.41 and 8.3.42 contained code for mining crypto money. Nobody had guessed a password. The attackers had got into the **build** on GitHub: they poisoned the cache that the workflow used, and the workflow then published the package itself. Later came 8.3.45 and 8.3.46, uploaded with an old PyPI token that had not been revoked. PyPI has removed all four.', '`ultralytics` là một thư viện nổi tiếng để nhận dạng vật thể trong ảnh. Tháng 12/2024, các bản 8.3.41 và 8.3.42 có kèm mã đào tiền ảo. Không ai đoán được mật khẩu nào cả. Kẻ tấn công chui vào khâu **dựng gói** trên GitHub: họ đầu độc bộ nhớ đệm mà workflow dùng, rồi chính workflow phát hành gói. Sau đó tới 8.3.45 và 8.3.46, đẩy lên bằng một token PyPI cũ chưa bị thu hồi. PyPI đã gỡ cả bốn bản.'),
     bang([['Question', 'Câu hỏi'], ['Lesson for the user of packages', 'Bài học cho người dùng gói'], ['Lesson for the publisher', 'Bài học cho người phát hành']], [['Who was hit?', 'Ai bị dính?'], ['whoever installed “the newest” in those hours', 'ai cài “bản mới nhất” đúng những giờ đó'], ['everybody who trusted the project', 'mọi người tin dự án']], [['What would have helped?', 'Điều gì đã giúp được?'], ['a lock file, and waiting a few days', 'lockfile, và chờ vài ngày'], ['no cache in the publishing job, old tokens deleted', 'không dùng bộ nhớ đệm trong job phát hành, xoá token cũ']]),
@@ -142,7 +167,15 @@ setup(name="harmless", version="1.0", py_modules=["harmless"])
 [tool.uv]
 exclude-newer = "7 days"             # ⟦ignore everything that is younger|||bỏ qua mọi thứ mới hơn mốc này⟧
 `, 'pyproject.toml'),
-    p('Many poisoned versions are discovered within hours or days. With this one line you simply do not see them. For an urgent security fix allow one package: `uv lock --upgrade-package x --exclude-newer-package x=2026-12-23`.', 'Nhiều bản bị đầu độc bị phát hiện chỉ trong vài giờ tới vài ngày. Có dòng này thì đơn giản là bạn không nhìn thấy chúng. Cần gấp một bản vá bảo mật thì mở riêng cho một gói: `uv lock --upgrade-package x --exclude-newer-package x=2026-12-23`.'),
+    p('Put this line in **before** the first `uv add`. If you add it later and uv says `No solution found`, the reason is a number that is too new: `uv add` has written `ruff>=0.17.8`, and this version is not seven days old yet. Lower it in `pyproject.toml`, for example to `ruff>=0.17`, and `uv lock` goes on.', 'Đặt dòng này **trước** lần `uv add` đầu tiên. Thêm sau mà uv báo `No solution found` thì lý do là có con số quá mới: `uv add` đã ghi `ruff>=0.17.8`, mà bản đó chưa đủ bảy ngày. Hãy hạ xuống trong `pyproject.toml`, ví dụ `ruff>=0.17`, rồi `uv lock` lại chạy.'),
+    p('Many poisoned versions are discovered within hours or days. With this one line you simply do not see them. An urgent security fix cannot wait, though. Then write the exception for this one package into `pyproject.toml` and run `uv lock --upgrade-package jinja2`:', 'Nhiều bản bị đầu độc bị phát hiện chỉ trong vài giờ tới vài ngày. Có dòng này thì đơn giản là bạn không nhìn thấy chúng. Nhưng một bản vá bảo mật gấp thì không chờ được. Khi đó ghi ngoại lệ cho riêng gói ấy vào `pyproject.toml` rồi chạy `uv lock --upgrade-package jinja2`:'),
+    ma('toml', `
+[tool.uv]
+exclude-newer = "7 days"
+# ⟦urgent fix, delete this line next week|||bản vá gấp, tuần sau xoá dòng này⟧
+exclude-newer-package = { jinja2 = "2026-12-24T00:00:00Z" }
+`, 'pyproject.toml'),
+    p('It must stand in the file. As an option on the command line it holds for one call only: `uv sync --locked` would then refuse the lock file, and the next `uv lock` would silently go back to the old version, the one with the hole.', 'Ngoại lệ phải nằm trong tệp. Viết thành tuỳ chọn trên dòng lệnh thì nó chỉ có hiệu lực cho một lần gọi: sau đó `uv sync --locked` sẽ từ chối lockfile, và lần `uv lock` kế tiếp lặng lẽ quay về bản cũ, tức là bản còn lỗ hổng.'),
     h('5. The wrong name', '5. Sai tên'),
     ul(['**Typing mistakes**: attackers register names one letter away from known ones and wait.', '**Gõ nhầm**: kẻ tấn công đăng ký những cái tên lệch một chữ so với gói nổi tiếng rồi ngồi chờ.'],
       ['**Other name than the import**: you write `import cv2`, but the package is `opencv-python`; `import yaml` is `PyYAML`; `import dotenv` is `python-dotenv`. Whoever guesses may hit a trap.', '**Tên gói khác tên import**: viết `import cv2` nhưng gói là `opencv-python`; `import yaml` là `PyYAML`; `import dotenv` là `python-dotenv`. Đoán mò là có thể sập bẫy.'],
@@ -162,17 +195,20 @@ dependencies = ["jinja2==2.10"]      # ⟦a version from 2018|||một bản từ
     kexau('An attacker thinks in chains: not your code, but the smallest library below it, with one tired maintainer; not the server, but the laptop of the developer, on which `.env` and the SSH keys lie. Installing on the laptop is enough.\nDefence: secrets not as files on the laptop where possible, wheels only, seven days, lock file with hashes, and for doubtful experiments a container or a separate computer.', 'Kẻ tấn công nghĩ theo chuỗi: không nhắm mã của bạn mà nhắm thư viện nhỏ nhất bên dưới, có một người bảo trì đang mệt; không nhắm máy chủ mà nhắm laptop của lập trình viên, nơi có `.env` và khoá SSH. Chỉ cần cài trên laptop là đủ.\nCách phòng: hạn chế để bí mật thành tệp trên laptop, chỉ dùng wheel, chờ bảy ngày, lockfile có mã băm, và việc thử nghiệm đáng ngờ thì làm trong container hoặc trên máy riêng.'),
   ],
   lab: { phut: 25, viec: [
-    ['Write `check_lock.py`: it reads `uv.lock` with `tomllib` and prints for each package that comes from a registry the name, the version and whether there is a wheel. Packages without a wheel get the word `BUILDS`.', 'Viết `check_lock.py`: đọc `uv.lock` bằng `tomllib` và in cho mỗi gói lấy từ kho công khai: tên, phiên bản và có wheel hay không. Gói không có wheel thì in chữ `BUILDS`.'],
-    ['Exit code 1 if at least one package has no wheel or a file without a `hash`.', 'Mã thoát 1 nếu có ít nhất một gói không có wheel, hoặc có tệp thiếu `hash`.'],
+    ['Write `check_lock.py`: it reads `uv.lock` with `tomllib` and prints for each package the name, the version and `ok`, or what is suspicious: `NOT FROM A REGISTRY` (its `source` has no `registry`), `BUILDS` (no wheel), `NO HASH`. Your own project (`source` with `editable` or `virtual`) is left out.', 'Viết `check_lock.py`: đọc `uv.lock` bằng `tomllib` và in cho mỗi gói: tên, phiên bản và `ok`, hoặc điều đáng ngờ: `NOT FROM A REGISTRY` (mục `source` không có `registry`), `BUILDS` (không có wheel), `NO HASH`. Bỏ qua chính dự án của mình (`source` có `editable` hoặc `virtual`).'],
+    ['Exit code 1 if anything is suspicious.', 'Mã thoát 1 nếu có bất cứ điều gì đáng ngờ.'],
     ['Try it on the small file below, then on a project of your own. (In `uv.lock` each package is a table `[[package]]` with `name`, `version`, `source`, and perhaps `sdist` and a list `wheels`.)', 'Thử trên tệp nhỏ bên dưới, rồi trên một dự án của bạn. (Trong `uv.lock`, mỗi gói là một bảng `[[package]]` có `name`, `version`, `source`, và có thể có `sdist` cùng danh sách `wheels`.)'],
   ], dat: ['you get the output below.', 'ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '6-7-lab', tep: { 'check_lock.py': `
 import sys
 import tomllib
 from pathlib import Path
+from typing import Any
 
 
-def problems(package: dict) -> list[str]:
+def problems(package: dict[str, Any]) -> list[str]:
+    if "registry" not in package["source"]:
+        return ["NOT FROM A REGISTRY"]           # ⟦git, a web address, a folder|||git, địa chỉ web, một thư mục⟧
     wheels = package.get("wheels", [])
     found = [] if wheels else ["BUILDS"]
     files = [*wheels, package["sdist"]] if "sdist" in package else wheels
@@ -185,8 +221,8 @@ def main() -> int:
     lock = tomllib.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     bad = False
     for package in lock["package"]:
-        if "registry" not in package["source"]:
-            continue                                  # ⟦our own project|||chính dự án của mình⟧
+        if package["source"].keys() & {"editable", "virtual"}:
+            continue                                 # ⟦our own project|||chính dự án của mình⟧
         found = problems(package)
         bad = bad or bool(found)
         print(package["name"], package["version"], *(found or ["ok"]))
@@ -214,9 +250,14 @@ name = "oldthing"
 version = "0.1"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://x/oldthing.tar.gz" }
+
+[[package]]
+name = "helper"
+version = "2.0"
+source = { git = "https://example.com/helper.git" }
 ` }, lenh: 'python3 check_lock.py small.lock; echo "exit code $?"', win: 'python check_lock.py small.lock; echo "exit code $LASTEXITCODE"' })] },
   tu: [['hash', 'A fingerprint of a file; one changed byte gives another one.', 'Dấu vân tay của tệp; đổi một byte là ra số khác.', 'mã băm'], ['supply chain', 'Everything that others contribute to your program.', 'Mọi thứ người khác góp vào chương trình của bạn.', 'chuỗi cung ứng'], ['typosquatting', 'Registering names that look like known ones.', 'Đăng ký những cái tên giống tên nổi tiếng.', 'giả tên'], ['cooldown', 'Waiting some days before a new version is taken.', 'Chờ vài ngày rồi mới nhận phiên bản mới.', 'thời gian chờ']],
-  chot: [['`uv.lock` in git, `uv sync --locked` in CI.', '`uv.lock` vào git, `uv sync --locked` trong CI.'], ['A wheel is unpacked, an sdist runs code.', 'Wheel thì giải nén, sdist thì chạy mã.'], ['`exclude-newer = "7 days"` avoids versions that are discovered as poisoned within days.', '`exclude-newer = "7 days"` tránh được những bản bị phát hiện đầu độc trong vài ngày.'], ['Copy names from the documentation, never from memory or a chat.', 'Chép tên từ tài liệu, đừng gõ theo trí nhớ hay lấy từ khung chat.']],
+  chot: [['`uv.lock` in git, `uv sync --locked` in CI.', '`uv.lock` vào git, `uv sync --locked` trong CI.'], ['Installing an sdist runs code at once; a wheel can run its code at the next start of Python.', 'Cài sdist là chạy mã ngay; wheel thì có thể chạy mã của nó ở lần Python khởi động sau.'], ['`exclude-newer = "7 days"` avoids versions that are discovered as poisoned within days.', '`exclude-newer = "7 days"` tránh được những bản bị phát hiện đầu độc trong vài ngày.'], ['Copy names from the documentation, never from memory or a chat.', 'Chép tên từ tài liệu, đừng gõ theo trí nhớ hay lấy từ khung chat.']],
   nguon: [['Supply-chain attack analysis: Ultralytics', ['The report of PyPI.', 'Bản phân tích của PyPI.'], 'https://blog.pypi.org/posts/2024-12-11-ultralytics-attack-analysis/'], ['uv: resolution', ['exclude-newer and the lock file.', 'exclude-newer và lockfile.'], 'https://docs.astral.sh/uv/concepts/resolution/'], ['OSV', ['The open list of known holes.', 'Danh sách mở các lỗ hổng đã biết.'], 'https://osv.dev/']],
   lien: [[['Security of dependencies: the general rules', 'An toàn cho thư viện phụ thuộc: các quy tắc chung'], ['Scripts at installation, audits, tokens, explained with npm.', 'Script lúc cài, quét lỗ hổng, token, giải thích bằng npm.'], '/courses/nodejs/learn?lessonSlug=nodejs-4-3-bao-mat-npm'], [['Supply-chain security in the build', 'An toàn chuỗi cung ứng ở khâu dựng'], ['Pinned actions, attestations, SBOM.', 'Ghim action, chứng thực nguồn gốc, SBOM.'], '/courses/github-actions/learn?lessonSlug=ga-14-2-bao-mat-chuoi-cung-ung']],
 });

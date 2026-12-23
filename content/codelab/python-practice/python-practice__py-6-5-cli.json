@@ -1,0 +1,404 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-6-5-cli",
+  "lesson": {
+    "course": "python",
+    "slug": "py-6-5-cli"
+  },
+  "exercises": [
+    {
+      "title": "The fee on the command line",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "argparse",
+        "exit code"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The colleague at the counter wants to type one line and see one number.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>python3 main.py WEIGHT [--zone inner|outer] [-n N | --count N] [--express]</code>. Defaults: <code>inner</code>, 1, not express.</li>\n  <li>Price of one parcel: 15000 (<code>inner</code>) or 25000 (<code>outer</code>), plus 5000 for each kg above 2 (also for parts of a kg, rounded to a whole number), plus 20000 with <code>--express</code>. Print the price times the count, only the number.</li>\n  <li>A weight that is no number or not above 0, and an unknown zone, end with exit code 2, as argparse does it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn ở quầy muốn gõ một dòng và thấy một con số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>python3 main.py CÂN_NẶNG [--zone inner|outer] [-n N | --count N] [--express]</code>. Mặc định: <code>inner</code>, 1, không hoả tốc.</li>\n  <li>Giá một kiện: 15000 (<code>inner</code>) hoặc 25000 (<code>outer</code>), cộng 5000 cho mỗi kg vượt quá 2 (kg lẻ cũng tính, làm tròn thành số nguyên), cộng 20000 nếu có <code>--express</code>. In giá nhân số kiện, chỉ in con số.</li>\n  <li>Cân nặng không phải số hoặc không lớn hơn 0, và vùng lạ, thì kết thúc với mã thoát 2, đúng cách argparse làm.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "python3 main.py 3.5 --zone outer -n 2 --express",
+          "output": "105000"
+        },
+        {
+          "input": "python3 main.py 1",
+          "output": "15000"
+        },
+        {
+          "input": "python3 main.py heavy",
+          "output": ""
+        }
+      ],
+      "hintsJson": [
+        "<code>type=</code> accepts your own function; <code>argparse.ArgumentTypeError(\"…\")</code> becomes a clean message with exit code 2.|||<code>type=</code> nhận hàm của bạn; <code>argparse.ArgumentTypeError(\"…\")</code> thành lời báo gọn gàng kèm mã thoát 2.",
+        "<code>action=\"store_true\"</code> for <code>--express</code>.|||Dùng <code>action=\"store_true\"</code> cho <code>--express</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sys\n\nweight = float(sys.argv[1])\nprint(15000 + (weight - 2) * 5000)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import argparse\nimport math\nimport sys\n\n\ndef positive(text):\n    value = float(text)\n    if not (math.isfinite(value) and value > 0):\n        raise argparse.ArgumentTypeError(f\"must be above 0, got {text}\")\n    return value\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"fees\")\n    parser.add_argument(\"weight\", type=positive)\n    parser.add_argument(\"--zone\", choices=[\"inner\", \"outer\"], default=\"inner\")\n    parser.add_argument(\"-n\", \"--count\", type=int, default=1)\n    parser.add_argument(\"--express\", action=\"store_true\")\n    args = parser.parse_args()\n    price = 15000 if args.zone == \"inner\" else 25000\n    price += round(max(0, args.weight - 2) * 5000)\n    if args.express:\n        price += 20000\n    print(price * args.count)\n    return 0\n\n\nsys.exit(main())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>argparse takes over the reading, the checking and the help text; your code only calculates. Wrong calls end with 2, before anything is calculated.</p>",
+      "solutionExplanationHtmlVi": "<p>argparse lo việc đọc, kiểm và viết phần trợ giúp; mã của bạn chỉ còn tính toán. Gọi sai thì thoát với mã 2 trước khi tính bất cứ gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "all options",
+              "vi": "đủ mọi tuỳ chọn"
+            },
+            "doiSo": [
+              "3.5",
+              "--zone",
+              "outer",
+              "-n",
+              "2",
+              "--express"
+            ],
+            "mongDoi": "105000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "below 2 kg nothing is added or taken away",
+              "vi": "dưới 2 kg thì không cộng cũng không trừ"
+            },
+            "doiSo": [
+              "1"
+            ],
+            "mongDoi": "15000"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "not a number",
+              "vi": "không phải số"
+            },
+            "doiSo": [
+              "heavy"
+            ],
+            "maThoat": 2,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "an unknown zone",
+              "vi": "vùng lạ"
+            },
+            "doiSo": [
+              "3",
+              "--zone",
+              "moon"
+            ],
+            "maThoat": 2,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "option first, and a part of a kg",
+              "vi": "tuỳ chọn đứng trước, và kg lẻ"
+            },
+            "doiSo": [
+              "--count",
+              "3",
+              "2.1"
+            ],
+            "an": true,
+            "mongDoi": "46500"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "zero kg",
+              "vi": "không kg"
+            },
+            "doiSo": [
+              "0"
+            ],
+            "maThoat": 2,
+            "an": true,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "no weight",
+              "vi": "không ghi cân nặng"
+            },
+            "doiSo": [],
+            "maThoat": 2,
+            "an": true,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "nan: float accepts the word “not a number”",
+              "vi": "nan: float chấp nhận cả chữ “không phải số”"
+            },
+            "doiSo": [
+              "nan"
+            ],
+            "maThoat": 2,
+            "an": true,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "inf: infinitely heavy",
+              "vi": "inf: nặng vô hạn"
+            },
+            "doiSo": [
+              "inf"
+            ],
+            "maThoat": 2,
+            "an": true,
+            "mongDoi": ""
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>if value &lt;= 0</code>: <code>float(\"nan\")</code> is accepted, because every comparison with nan is false. Ask <code>math.isfinite(value)</code>, too.|||<code>if value &lt;= 0</code>: <code>float(\"nan\")</code> lọt qua, vì so sánh nào với nan cũng ra sai. Hãy hỏi thêm <code>math.isfinite(value)</code>."
+        },
+        {
+          "loi": "<code>type=bool</code>: <code>--express False</code> would be true.|||<code>type=bool</code>: gõ <code>--express False</code> lại thành đúng."
+        },
+        {
+          "loi": "A discount for light parcels, because <code>weight - 2</code> is negative.|||Kiện nhẹ lại được giảm giá, vì <code>weight - 2</code> ra số âm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "check and total: two outputs, four exit codes",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "stderr",
+        "exit code",
+        "stdin"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The night job calls your tool as <code>main.py check day.txt &amp;&amp; main.py total day.txt &gt; sum.txt</code>. Both signs, <code>&amp;&amp;</code> and <code>&gt;</code>, rely on you.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A good line is <code>SM-…;digits</code>. Empty lines are always ignored.</li>\n  <li><code>check FILE</code> prints nothing to standard output. Each broken line goes to standard error as <code>day.txt:2: the line</code>. Exit code 1 if there is one, otherwise 0.</li>\n  <li><code>total FILE</code> prints only the sum of the good lines, exit code 0.</li>\n  <li>A file name <code>-</code> means standard input. A missing file: exit code 3 and <code>orders: x.txt: no such file</code> on standard error. An unknown command: exit code 2.</li>\n</ul>",
+      "problemHtmlVi": "<p>Việc chạy đêm gọi công cụ của bạn bằng <code>main.py check day.txt &amp;&amp; main.py total day.txt &gt; sum.txt</code>. Cả hai ký hiệu <code>&amp;&amp;</code> và <code>&gt;</code> đều trông vào bạn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dòng tốt có dạng <code>SM-…;chữ_số</code>. Dòng trống thì luôn bỏ qua.</li>\n  <li><code>check FILE</code> không in gì ra đầu ra chuẩn. Mỗi dòng hỏng ghi ra đầu ra lỗi dạng <code>day.txt:2: nội dung dòng</code>. Có dòng hỏng thì mã thoát 1, không thì 0.</li>\n  <li><code>total FILE</code> chỉ in tổng của các dòng tốt, mã thoát 0.</li>\n  <li>Tên tệp <code>-</code> nghĩa là đầu vào chuẩn. Thiếu tệp: mã thoát 3 và <code>orders: x.txt: no such file</code> ở đầu ra lỗi. Lệnh lạ: mã thoát 2.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "python3 main.py total day.txt",
+          "output": "1500"
+        },
+        {
+          "input": "python3 main.py check day.txt",
+          "output": ""
+        },
+        {
+          "input": "python3 main.py check day.txt",
+          "output": ""
+        }
+      ],
+      "hintsJson": [
+        "<code>print(…, file=sys.stderr)</code> for everything that is meant for people.|||<code>print(…, file=sys.stderr)</code> cho mọi thứ dành cho người đọc.",
+        "Let the functions return the exit code, and write <code>sys.exit(…)</code> in one place only.|||Để các hàm trả về mã thoát, và chỉ viết <code>sys.exit(…)</code> ở một chỗ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import sys\n\ncommand, name = sys.argv[1:]\nfor line in open(name):\n    print(command, line.strip())\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "main.py",
+          "language": "python",
+          "code": "import argparse\nimport sys\n\n\ndef read(name):\n    if name == \"-\":\n        return sys.stdin.read().splitlines()\n    with open(name, encoding=\"utf-8\") as f:\n        return f.read().splitlines()\n\n\ndef check(lines, name):\n    bad = 0\n    for number, line in enumerate(lines, start=1):\n        if line.strip() and not is_good(line):\n            print(f\"{name}:{number}: {line}\", file=sys.stderr)\n            bad += 1\n    return 1 if bad else 0\n\n\ndef total(lines):\n    print(sum(int(line.split(\";\")[1]) for line in lines if is_good(line)))\n    return 0\n\n\ndef is_good(line):\n    code, _, amount = line.partition(\";\")\n    return code.startswith(\"SM-\") and amount.strip().isdecimal()\n\n\ndef main():\n    parser = argparse.ArgumentParser(prog=\"orders\")\n    parser.add_argument(\"command\", choices=[\"check\", \"total\"])\n    parser.add_argument(\"file\")\n    args = parser.parse_args()\n    try:\n        lines = read(args.file)\n    except FileNotFoundError:\n        print(f\"orders: {args.file}: no such file\", file=sys.stderr)\n        return 3\n    if args.command == \"check\":\n        return check(lines, args.file)\n    return total(lines)\n\n\nsys.exit(main())\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Standard output is for the next program, standard error for the person, the exit code for the decision between the two. Whoever keeps to this can be built into every chain.</p>",
+      "solutionExplanationHtmlVi": "<p>Đầu ra chuẩn dành cho chương trình kế tiếp, đầu ra lỗi dành cho con người, mã thoát dành cho quyết định giữa hai bên. Giữ đúng như vậy thì ghép được vào chuỗi nào cũng chạy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "main.py",
+        "kiem": [
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "the sum of the good lines",
+              "vi": "tổng các dòng tốt"
+            },
+            "doiSo": [
+              "total",
+              "day.txt"
+            ],
+            "tepThem": {
+              "day.txt": "SM-1;1000\nSM-2;abc\n\nSM-3;500\n"
+            },
+            "mongDoi": "1500"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "a broken line",
+              "vi": "một dòng hỏng"
+            },
+            "doiSo": [
+              "check",
+              "day.txt"
+            ],
+            "tepThem": {
+              "day.txt": "SM-1;1000\nSM-2;abc\n"
+            },
+            "maThoat": 1,
+            "loiChua": "day.txt:2: SM-2;abc",
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "all good",
+              "vi": "tất cả đều tốt"
+            },
+            "doiSo": [
+              "check",
+              "day.txt"
+            ],
+            "tepThem": {
+              "day.txt": "SM-1;1000\n\nSM-2;5\n"
+            },
+            "maThoat": 0,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "a missing file",
+              "vi": "thiếu tệp"
+            },
+            "doiSo": [
+              "total",
+              "x.txt"
+            ],
+            "maThoat": 3,
+            "loiChua": "orders: x.txt: no such file",
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "standard input",
+              "vi": "đầu vào chuẩn"
+            },
+            "doiSo": [
+              "total",
+              "-"
+            ],
+            "nhap": "SM-1;7\nSM-2;8\n",
+            "an": true,
+            "mongDoi": "15"
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "an unknown command",
+              "vi": "lệnh lạ"
+            },
+            "doiSo": [
+              "delete",
+              "day.txt"
+            ],
+            "tepThem": {
+              "day.txt": ""
+            },
+            "maThoat": 2,
+            "an": true,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "other codes and negative numbers are broken",
+              "vi": "mã khác và số âm là hỏng"
+            },
+            "doiSo": [
+              "check",
+              "-"
+            ],
+            "nhap": "XX-1;7\nSM-2;-8\n",
+            "maThoat": 1,
+            "loiChua": "-:2: SM-2;-8",
+            "an": true,
+            "mongDoi": ""
+          },
+          {
+            "kiem": "chay",
+            "moTa": {
+              "en": "an empty file",
+              "vi": "tệp rỗng"
+            },
+            "doiSo": [
+              "total",
+              "day.txt"
+            ],
+            "tepThem": {
+              "day.txt": ""
+            },
+            "mongDoi": "0",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A friendly <code>Total: 1500</code>: the next program wants a number.|||Thân thiện in <code>Total: 1500</code>: chương trình kế tiếp chỉ cần con số."
+        },
+        {
+          "loi": "Reporting broken lines and still ending with 0: <code>&amp;&amp;</code> goes on.|||Báo dòng hỏng mà vẫn thoát mã 0: <code>&amp;&amp;</code> cho chạy tiếp."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

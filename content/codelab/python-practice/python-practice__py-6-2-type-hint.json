@@ -1,0 +1,289 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-6-2-type-hint",
+  "lesson": {
+    "course": "python",
+    "slug": "py-6-2-type-hint"
+  },
+  "exercises": [
+    {
+      "title": "What Python does with hints",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 7,
+      "points": 10,
+      "concepts": [
+        "type hint"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Hints are notes. Say what really happens when the program runs.</p>\n<pre><code class=\"language-python\">from typing import get_type_hints\n\n\ndef fee(weight: float, zone: str = \"inner\") -&gt; int:\n    return weight * 2\n\n\ncount: int = \"three\"</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 6 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hint chỉ là ghi chú. Hãy nói chuyện gì thật sự xảy ra khi chương trình chạy.</p>\n<pre><code class=\"language-python\">from typing import get_type_hints\n\n\ndef fee(weight: float, zone: str = \"inner\") -&gt; int:\n    return weight * 2\n\n\ncount: int = \"three\"</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 6 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "Cover the hints with your finger and read the code without them.|||Lấy tay che các hint đi rồi đọc mã như không có chúng.",
+        "<code>\"ab\" * 2</code> repeats a text.|||<code>\"ab\" * 2</code> lặp lại chuỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What Python does with hints\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What Python does with hints: answers\n\n1. fee(1.5)  ->  3.0\n2. fee(\"ab\")  ->  'abab'\n3. fee(None)  ->  TypeError\n4. count  ->  'three'\n5. get_type_hints(fee)[\"return\"]  ->  <class 'int'>\n6. isinstance(True, int)  ->  True\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>fee(1.5)</code> → <code>3.0</code>: The result is a float, although <code>int</code> was promised.</li><li><code>fee(\"ab\")</code> → <code>'abab'</code>: A text times 2: no check, only a strange result.</li><li><code>fee(None)</code> → <code>TypeError</code>: Not the hint complains but the multiplication.</li><li><code>count</code> → <code>'three'</code>: The hint <code>int</code> does not change the value.</li><li><code>get_type_hints(fee)[\"return\"]</code> → <code>&lt;class 'int'&gt;</code>: Python keeps the hints; Pydantic and Typer read them.</li><li><code>isinstance(True, int)</code> → <code>True</code>: A bool is an int: a hint <code>int</code> lets <code>True</code> through, also in pyright.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>fee(1.5)</code> → <code>3.0</code>: Kết quả là float, dù đã hứa <code>int</code>.</li><li><code>fee(\"ab\")</code> → <code>'abab'</code>: Chuỗi nhân 2: không ai kiểm, chỉ ra kết quả lạ.</li><li><code>fee(None)</code> → <code>TypeError</code>: Không phải hint kêu mà là phép nhân.</li><li><code>count</code> → <code>'three'</code>: Hint <code>int</code> không làm đổi giá trị.</li><li><code>get_type_hints(fee)[\"return\"]</code> → <code>&lt;class 'int'&gt;</code>: Python giữ lại hint; Pydantic và Typer đọc chúng.</li><li><code>isinstance(True, int)</code> → <code>True</code>: bool là int: hint <code>int</code> cho <code>True</code> đi qua, cả với pyright.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">from typing import get_type_hints\n\n\ndef fee(weight: float, zone: str = \"inner\") -&gt; int:\n    return weight * 2\n\n\ncount: int = \"three\"</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "fee(1.5)"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "fee(\"ab\")"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "fee(None)"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "count"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "get_type_hints(fee)[\"return\"]"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "isinstance(True, int)"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "3.0"
+              ],
+              "d2.r": [
+                "'abab'",
+                "\"abab\""
+              ],
+              "d3.r": [
+                "TypeError"
+              ],
+              "d4.r": [
+                "'three'",
+                "\"three\""
+              ],
+              "d5.r": [
+                "<class 'int'>",
+                "<class \"int\">"
+              ],
+              "d6.r": [
+                "True"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>fee(1.5)</code> → <code>3.0</code>: The result is a float, although <code>int</code> was promised.</li><li><code>fee(\"ab\")</code> → <code>'abab'</code>: A text times 2: no check, only a strange result.</li><li><code>fee(None)</code> → <code>TypeError</code>: Not the hint complains but the multiplication.</li><li><code>count</code> → <code>'three'</code>: The hint <code>int</code> does not change the value.</li><li><code>get_type_hints(fee)[\"return\"]</code> → <code>&lt;class 'int'&gt;</code>: Python keeps the hints; Pydantic and Typer read them.</li><li><code>isinstance(True, int)</code> → <code>True</code>: A bool is an int: a hint <code>int</code> lets <code>True</code> through, also in pyright.</li></ol><p><i>VI</i></p><ol><li><code>fee(1.5)</code> → <code>3.0</code>: Kết quả là float, dù đã hứa <code>int</code>.</li><li><code>fee(\"ab\")</code> → <code>'abab'</code>: Chuỗi nhân 2: không ai kiểm, chỉ ra kết quả lạ.</li><li><code>fee(None)</code> → <code>TypeError</code>: Không phải hint kêu mà là phép nhân.</li><li><code>count</code> → <code>'three'</code>: Hint <code>int</code> không làm đổi giá trị.</li><li><code>get_type_hints(fee)[\"return\"]</code> → <code>&lt;class 'int'&gt;</code>: Python giữ lại hint; Pydantic và Typer đọc chúng.</li><li><code>isinstance(True, int)</code> → <code>True</code>: bool là int: hint <code>int</code> cho <code>True</code> đi qua, cả với pyright.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Expecting a TypeError from a hint.|||Chờ hint ném ra TypeError."
+        },
+        {
+          "loi": "Expecting <code>\"three\"</code> to become 3.|||Tưởng <code>\"three\"</code> sẽ thành 3."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two small tools for every type",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "generics",
+        "Iterable",
+        "Callable"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Write two functions that you will need in nearly every program, with complete hints. The machine checks the behaviour and that every parameter and every result has a hint; on your own computer let <code>pyright</code> look at it, too.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>index_by(items, key)</code> returns a dict <code>key(item)</code> → item. Two items with the same key are a <code>ValueError</code> such as <code>duplicate key 'SM-1'</code>.</li>\n  <li><code>first(items, ok)</code> returns the first item for which <code>ok(item)</code> is true, otherwise <code>None</code>. It stops at the hit and does not touch the rest.</li>\n  <li>Both accept every iterable, also a generator. All parameters and results have type hints.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết hai hàm mà gần như chương trình nào cũng cần, ghi đủ hint. Máy chấm kiểm hành vi và kiểm rằng tham số nào, kết quả nào cũng có hint; ở máy của bạn thì cho <code>pyright</code> xem thêm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>index_by(items, key)</code> trả về dict <code>key(item)</code> → item. Hai phần tử trùng khoá là <code>ValueError</code> kiểu <code>duplicate key 'SM-1'</code>.</li>\n  <li><code>first(items, ok)</code> trả về phần tử đầu tiên mà <code>ok(item)</code> đúng, không có thì <code>None</code>. Gặp là dừng, không đụng tới phần còn lại.</li>\n  <li>Cả hai nhận mọi iterable, kể cả generator. Mọi tham số và kết quả đều có type hint.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "index_by([\"HN\", \"HCM\"], len)",
+          "output": "{2: 'HN', 3: 'HCM'}"
+        },
+        {
+          "input": "first([3, 12, 40], lambda n: n > 10)",
+          "output": "12"
+        },
+        {
+          "input": "index_by([\"SM-1\", \"SM-2\", \"SM-1\"], lambda code: code)",
+          "output": "ValueError"
+        }
+      ],
+      "hintsJson": [
+        "<code>def first[T](items: Iterable[T], ok: Callable[[T], bool]) -&gt; T | None:</code>",
+        "<code>return</code> inside the loop ends the function at the first hit.|||<code>return</code> trong vòng lặp kết thúc hàm ngay ở chỗ trúng đầu tiên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def index_by(items, key):\n    return {key(item): item for item in items}\n\n\ndef first(items, ok):\n    return [item for item in items if ok(item)][0]\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from collections.abc import Callable, Iterable\n\n\ndef index_by[T, K](items: Iterable[T], key: Callable[[T], K]) -> dict[K, T]:\n    found: dict[K, T] = {}\n    for item in items:\n        k = key(item)\n        if k in found:\n            raise ValueError(f\"duplicate key {k!r}\")\n        found[k] = item\n    return found\n\n\ndef first[T](items: Iterable[T], ok: Callable[[T], bool]) -> T | None:\n    for item in items:\n        if ok(item):\n            return item\n    return None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>T | None</code> tells the caller that he has to think about “not found”. The type variables carry the type through: whoever puts in orders gets an order back, not <code>Any</code>.</p>",
+      "solutionExplanationHtmlVi": "<p><code>T | None</code> nhắc nơi gọi phải nghĩ tới chuyện “không tìm thấy”. Biến kiểu mang kiểu đi xuyên qua hàm: đưa vào đơn hàng thì nhận lại đơn hàng, không phải <code>Any</code>.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "index_by([\"HN\", \"HCM\"], len)",
+            "goi": "index_by([\"HN\", \"HCM\"], len)",
+            "mongDoi": "{2: 'HN', 3: 'HCM'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "first([3, 12, 40], lambda n: n > 10)",
+            "goi": "first([3, 12, 40], lambda n: n > 10)",
+            "mongDoi": "12"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a duplicate",
+              "vi": "bị trùng"
+            },
+            "goi": "index_by([\"SM-1\", \"SM-2\", \"SM-1\"], lambda code: code)",
+            "nem": "ValueError",
+            "chua": "^duplicate key 'SM-1'$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing fits",
+              "vi": "không có cái nào hợp"
+            },
+            "goi": "first([1, 2], lambda n: n > 10)",
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "stops at the hit",
+              "vi": "gặp là dừng"
+            },
+            "goi": "(first(source(), lambda n: n == 2), log)",
+            "truoc": "log = []\ndef source():\n    for n in (1, 2, 3):\n        log.append(n)\n        yield n",
+            "mongDoi": "(2, [1, 2])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "every parameter and the result has a hint",
+              "vi": "tham số nào và kết quả đều có hint"
+            },
+            "goi": "[sorted(typing.get_type_hints(f)) for f in (index_by, first)]",
+            "truoc": "import typing",
+            "mongDoi": "[['items', 'key', 'return'], ['items', 'ok', 'return']]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a generator, a falsy hit, nothing",
+              "vi": "generator, kết quả bằng 0, rỗng"
+            },
+            "goi": "(index_by((n for n in (1, 2)), str), first([0, 5], lambda n: n == 0), index_by([], len))",
+            "an": true,
+            "mongDoi": "({'1': 1, '2': 2}, 0, {})"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A dict comprehension overwrites duplicates without a word.|||Dict comprehension ghi đè phần tử trùng mà không nói gì."
+        },
+        {
+          "loi": "<code>if item:</code> instead of <code>if ok(item):</code>: a found 0 is lost.|||Viết <code>if item:</code> thay cho <code>if ok(item):</code>: tìm thấy số 0 mà lại bỏ mất."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

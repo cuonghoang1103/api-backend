@@ -1366,27 +1366,27 @@ Vi du R = 150 ohm: moi chan 20.0 mA, 6 chan 120.0 mA =&gt; chua vuot 150 mA IOH 
 </ul>
 <a class="link-card" href="https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf" target="_blank" rel="noopener">
   <span class="lc-ico">📜</span>
-  <span class="lc-body"><span class="lc-title">ATmega328P datasheet (Microchip/Atmel 7810)</span><span class="lc-sub">Nguồn của bài: chương I/O-Ports (DDRx/PORTx/PINx, bảng Port Pin Configurations), USART0, bảng tóm tắt thanh ghi. Mở và tự tra PORTB.</span></span>
+  <span class="lc-body"><span class="lc-title">ATmega328P datasheet (Microchip/Atmel 7810)</span><span class="lc-sub">The source of this lesson: the I/O-Ports chapter (DDRx/PORTx/PINx, the Port Pin Configurations table), USART0, the register summary. Open it and look up PORTB yourself.</span></span>
 </a>
 <a class="link-card" href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">
   <span class="lc-ico">🔧</span>
-  <span class="lc-body"><span class="lc-title">Arduino UNO Rev3 — official documentation</span><span class="lc-sub">Sơ đồ chân và tài liệu sơ đồ nguyên lý để đối chiếu chân Arduino với cổng AVR.</span></span>
+  <span class="lc-body"><span class="lc-title">Arduino UNO Rev3 — official documentation</span><span class="lc-sub">Pinout and schematic, to match the Arduino pins with the AVR ports.</span></span>
 </a>
 <a class="link-card" href="https://docs.wokwi.com/" target="_blank" rel="noopener">
   <span class="lc-ico">🧩</span>
-  <span class="lc-body"><span class="lc-title">Wokwi docs</span><span class="lc-sub">Cách dựng sơ đồ, thêm nút bấm và LED, mở Serial Monitor cho bốn sketch trong bài.</span></span>
+  <span class="lc-body"><span class="lc-title">Wokwi docs</span><span class="lc-sub">How to build a diagram, add a button and an LED, and open the Serial Monitor for the four sketches of this lesson.</span></span>
 </a>
 <a class="link-card" href="https://learn.sparkfun.com/tutorials/pull-up-resistors" target="_blank" rel="noopener">
   <span class="lc-ico">📚</span>
-  <span class="lc-body"><span class="lc-title">SparkFun — Pull-up resistors</span><span class="lc-sub">Giải thích pull-up bằng hình, bổ sung cho bảng chân trị ở mục 4.</span></span>
+  <span class="lc-body"><span class="lc-title">SparkFun — Pull-up resistors</span><span class="lc-sub">Explains pull-ups with pictures, next to the truth table in section 4.</span></span>
 </a>
 <a class="link-card" href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">
   <span class="lc-ico">⚡</span>
-  <span class="lc-body"><span class="lc-title">Falstad Circuit Simulator</span><span class="lc-sub">Dựng mạch pull-up và công tắc ngay trên trình duyệt để thấy điện áp chân.</span></span>
+  <span class="lc-body"><span class="lc-title">Falstad Circuit Simulator</span><span class="lc-sub">Build a pull-up and a switch right in the browser and watch the pin voltage.</span></span>
 </a>
 <a class="link-card" href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
-  <span class="lc-body"><span class="lc-title">ESP-IDF — GPIO (Espressif)</span><span class="lc-sub">So sánh cách ESP32 điều khiển chân với DDR/PORT/PIN của AVR.</span></span>
+  <span class="lc-body"><span class="lc-title">ESP-IDF — GPIO (Espressif)</span><span class="lc-sub">Compare how the ESP32 controls its pins with DDR/PORT/PIN on the AVR.</span></span>
 </a>
 </div>
 <div class="ml-vi">

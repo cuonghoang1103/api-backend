@@ -1,5 +1,5 @@
 /**
- * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1 tới 5). KHUNG dựng 25/09/2026 (công khai ngay theo cách
+ * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1 tới 6). KHUNG dựng 25/09/2026 (công khai ngay theo cách
  * làm của 11 khoá khung trước — status PUBLISHED, bài chưa soạn hiện "Đang soạn"), chi tiết soạn sau. Nằm trong lộ trình
  * ở ~/Documents/LO-TRINH-HOC.md. Nối tiếp khoá LLM Apps; dùng PostgreSQL + pgvector, đúng hạ tầng site đang chạy
  * (xem reference_pgvector_tren_prod trong bộ nhớ). Xem _chung/khung.mjs.

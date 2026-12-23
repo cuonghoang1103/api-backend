@@ -1818,5 +1818,75 @@
    "$ python3 visits_wrong.py 2>/dev/null\n{'visits': 1}\n$ python3 visits.py\n{'visits': 20}\nseen: audit failed\nfast: True",
    "$ python3 visits_wrong.py 2>/dev/null\n{'visits': 1}\n$ python3 visits.py\n{'visits': 20}\nseen: audit failed\nfast: True"
   ]
+ },
+ "9-5-luong": {
+  "bam": "1c4df7aadeccb8",
+  "ra": [
+   "$ python3 calls.py\n20 calls of 0.2 s: 0.4 s",
+   "$ python3 calls.py\n20 calls of 0.2 s: 0.4 s"
+  ]
+ },
+ "9-5-excel": {
+  "bam": "21dab766e2d116",
+  "ra": [
+   "$ python3 make_files.py\n40 files\n$ python3 totals.py\na normal loop: 1.0\nThreadPoolExecutor: 0.9 times as fast, 637278000 {'b07.xlsx': 'File is not a zip file'}\nProcessPoolExecutor: 2.4 times as fast, 637278000 {'b07.xlsx': 'File is not a zip file'}",
+   "$ python3 make_files.py\n40 files\n$ python3 totals.py\na normal loop: 1.0\nThreadPoolExecutor: 1.0 times as fast, 637278000 {'b07.xlsx': 'File is not a zip file'}\nProcessPoolExecutor: 2.7 times as fast, 637278000 {'b07.xlsx': 'File is not a zip file'}"
+  ]
+ },
+ "9-5-bao-nhieu": {
+  "bam": "f5fc3f22c907cb",
+  "ra": [
+   "$ python3 how_many.py\n 1 workers  2.3 s #############################################\n 5 workers  0.5 s #########\n10 workers  0.3 s #####\n20 workers  0.2 s ####\n40 workers  0.4 s ########",
+   "$ python3 how_many.py\n 1 workers  2.2 s #############################################\n 5 workers  0.5 s #########\n10 workers  0.3 s #####\n20 workers  0.1 s ###\n40 workers  0.4 s ########"
+  ]
+ },
+ "9-5-lab": {
+  "bam": "893427937acb15",
+  "ra": [
+   "$ python3 run_all.py\n({30000: 3245, 100: 25, 10: 4}, {-5: 'ValueError: negative: -5'})",
+   "$ python3 run_all.py\n({30000: 3245, 100: 25, 10: 4}, {-5: 'ValueError: negative: -5'})"
+  ]
+ },
+ "9-6-cprofile": {
+  "bam": "46351e7e547c61",
+  "ra": [
+   "$ python3 profile_it.py\n   calls  own % with all %  function\n       1      2        100  report\n    3000     12         98  is_vip\n    3000      2         56  read_text\n    3000      1         44  open\n    3001     34         44  <built-in method _io.open>\n    3000      1         26  loads\n    3000      2         25  decode",
+   "$ python3 profile_it.py\n   calls  own % with all %  function\n       1      2        100  report\n    3000     12         98  is_vip\n    3000      2         56  read_text\n    3000      1         44  open\n    3001     34         44  <built-in method _io.open>\n    3000      1         26  loads\n    3000      2         25  decode"
+  ]
+ },
+ "9-6-sua": {
+  "bam": "e2f88b4ebcdc47",
+  "ra": [
+   "$ python3 faster.py\nsame result: True\nmore than 20 times as fast: True",
+   "$ python3 faster.py\nsame result: True\nmore than 20 times as fast: True"
+  ]
+ },
+ "9-6-timeit": {
+  "bam": "9e1a12bb749e1a",
+  "ra": [
+   "$ python3 lines.py\nset is more than 100 times as fast: True",
+   "$ python3 lines.py\nset is more than 100 times as fast: True"
+  ]
+ },
+ "9-6-bo-nho": {
+  "bam": "21d34be51703d4",
+  "ra": [
+   "$ python3 memory.py\nall_at_once needs more than 10 MB: True\none_by_one needs more than 10 MB: False\nlargest line: 22",
+   "$ python3 memory.py\nall_at_once needs more than 10 MB: True\none_by_one needs more than 10 MB: False\nlargest line: 22"
+  ]
+ },
+ "9-6-lab": {
+  "bam": "1b5836ba4cebe9",
+  "ra": [
+   "$ python3 pairs_fast.py\nTrue\nslow version, 10 times the data: more than 60 times the time: True\nfast version, 10 times the data: less than 30 times the time: True",
+   "$ python3 pairs_fast.py\nTrue\nslow version, 10 times the data: more than 60 times the time: True\nfast version, 10 times the data: less than 30 times the time: True"
+  ]
+ },
+ "9-7-lab": {
+  "bam": "3e13b5e2112f0a",
+  "ra": [
+   "$ python3 main.py\n195 prices, sum 195230\nfailed: {50: 'status 500', 77: 'too slow', 100: 'status 500', 150: 'status 500', 200: 'status 500'}\nmost at once: 10 | under 3 s instead of 10: True\nsecond run: 5 calls instead of 200\n$ pytest -q\n...                                                                      [100%]\n3 passed in …s",
+   "$ python3 main.py\n195 prices, sum 195230\nfailed: {50: 'status 500', 77: 'too slow', 100: 'status 500', 150: 'status 500', 200: 'status 500'}\nmost at once: 10 | under 3 s instead of 10: True\nsecond run: 5 calls instead of 200\n$ pytest -q\n...                                                                      [100%]\n3 passed in …s"
+  ]
  }
 }

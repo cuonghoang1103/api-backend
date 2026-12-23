@@ -1,0 +1,260 @@
+{
+ "ban": "8.2.2",
+ "bai": {
+  "expire": [
+   {
+    "lenh": "SET cart:1 \"book\" EX 5",
+    "ra": "OK",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SET cart:2 \"pen\" EX 5",
+    "ra": "OK",
+    "dbsize": 2
+   },
+   {
+    "lenh": "SET user:7 \"Lan\"",
+    "ra": "OK",
+    "dbsize": 3
+   },
+   {
+    "lenh": "5 seconds later|||5 giây sau",
+    "ra": "",
+    "dbsize": 3
+   },
+   {
+    "lenh": "DBSIZE",
+    "ra": "(integer) 3",
+    "dbsize": 3
+   },
+   {
+    "lenh": "GET cart:1",
+    "ra": "(nil)",
+    "dbsize": 2
+   },
+   {
+    "lenh": "DBSIZE",
+    "ra": "(integer) 2",
+    "dbsize": 2
+   },
+   {
+    "lenh": "the cleaner finds cart:2|||người dọn bốc trúng cart:2",
+    "ra": "",
+    "dbsize": 1
+   },
+   {
+    "lenh": "DBSIZE",
+    "ra": "(integer) 1",
+    "dbsize": 1
+   }
+  ],
+  "keep": [
+   {
+    "lenh": "SET session:lan \"cart=0\" EX 1800",
+    "ra": "OK",
+    "dbsize": 1
+   },
+   {
+    "lenh": "TTL session:lan",
+    "ra": "(integer) 1800",
+    "dbsize": 1
+   },
+   {
+    "lenh": "2 seconds later|||2 giây sau",
+    "ra": "",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SET session:lan \"cart=1\"",
+    "ra": "OK",
+    "dbsize": 1
+   },
+   {
+    "lenh": "TTL session:lan",
+    "ra": "(integer) -1",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SET session:lan \"cart=1\" EX 1800",
+    "ra": "OK",
+    "dbsize": 1
+   },
+   {
+    "lenh": "2 seconds later|||2 giây sau",
+    "ra": "",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SET session:lan \"cart=2\" KEEPTTL",
+    "ra": "OK",
+    "dbsize": 1
+   },
+   {
+    "lenh": "TTL session:lan",
+    "ra": "(integer) 1798",
+    "dbsize": 1
+   },
+   {
+    "lenh": "APPEND session:lan \";gift\"",
+    "ra": "(integer) 11",
+    "dbsize": 1
+   },
+   {
+    "lenh": "TTL session:lan",
+    "ra": "(integer) 1798",
+    "dbsize": 1
+   }
+  ],
+  "stampede": [
+   {
+    "lenh": "GET home",
+    "ra": "\"page v1\"",
+    "dbsize": 1
+   },
+   {
+    "lenh": "5 seconds later|||5 giây sau",
+    "ra": "",
+    "dbsize": 1
+   },
+   {
+    "lenh": "GET home",
+    "ra": "(nil)",
+    "dbsize": 0
+   },
+   {
+    "lenh": "GET home",
+    "ra": "(nil)",
+    "dbsize": 0
+   },
+   {
+    "lenh": "GET home",
+    "ra": "(nil)",
+    "dbsize": 0
+   },
+   {
+    "lenh": "SELECT … FROM posts",
+    "ra": "",
+    "dbsize": 0
+   },
+   {
+    "lenh": "SELECT … FROM posts",
+    "ra": "",
+    "dbsize": 0
+   },
+   {
+    "lenh": "SELECT … FROM posts",
+    "ra": "",
+    "dbsize": 0
+   },
+   {
+    "lenh": "SET home \"page v2\" EX 5",
+    "ra": "OK",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SET home \"page v2\" EX 5",
+    "ra": "OK",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SET home \"page v2\" EX 5",
+    "ra": "OK",
+    "dbsize": 1
+   }
+  ],
+  "lock": [
+   {
+    "lenh": "5 seconds later|||5 giây sau",
+    "ra": "",
+    "dbsize": 1
+   },
+   {
+    "lenh": "GET home",
+    "ra": "(nil)",
+    "dbsize": 0
+   },
+   {
+    "lenh": "GET home",
+    "ra": "(nil)",
+    "dbsize": 0
+   },
+   {
+    "lenh": "GET home",
+    "ra": "(nil)",
+    "dbsize": 0
+   },
+   {
+    "lenh": "SET lock:home \"R1\" NX EX 10",
+    "ra": "OK",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SET lock:home \"R2\" NX EX 10",
+    "ra": "(nil)",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SET lock:home \"R3\" NX EX 10",
+    "ra": "(nil)",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SELECT … FROM posts",
+    "ra": "",
+    "dbsize": 1
+   },
+   {
+    "lenh": "SET home \"page v2\" EX 5",
+    "ra": "OK",
+    "dbsize": 2
+   },
+   {
+    "lenh": "DEL lock:home",
+    "ra": "(integer) 1",
+    "dbsize": 1
+   },
+   {
+    "lenh": "GET home",
+    "ra": "\"page v2\"",
+    "dbsize": 1
+   },
+   {
+    "lenh": "GET home",
+    "ra": "\"page v2\"",
+    "dbsize": 1
+   }
+  ],
+  "race": [
+   {
+    "lenh": "GET price:42",
+    "ra": "(nil)",
+    "dbsize": 0
+   },
+   {
+    "lenh": "SELECT price … id = 42",
+    "ra": "",
+    "dbsize": 0
+   },
+   {
+    "lenh": "UPDATE … SET price = 99",
+    "ra": "",
+    "dbsize": 0
+   },
+   {
+    "lenh": "DEL price:42",
+    "ra": "(integer) 0",
+    "dbsize": 0
+   },
+   {
+    "lenh": "SET price:42 \"129\" EX 300",
+    "ra": "OK",
+    "dbsize": 1
+   },
+   {
+    "lenh": "GET price:42",
+    "ra": "\"129\"",
+    "dbsize": 1
+   }
+  ]
+ }
+}

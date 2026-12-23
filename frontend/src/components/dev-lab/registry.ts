@@ -55,6 +55,13 @@ export const DEV_LABS: Record<string, LabDef> = {
     presets: ['read', 'snapshot', 'lost', 'lock', 'deadlock'],
     load: () => import('./MvccSim'),
   },
+  ttl: {
+    en: 'Redis: when a key ends', vi: 'Redis: khi một khoá hết hạn', chapterEn: 'Redis', chapterVi: 'Redis',
+    descEn: 'A key can be expired and still take up memory. See what a plain SET does to the time limit, why everybody misses at once, and how an old price gets back into the cache.',
+    descVi: 'Khoá có thể đã hết hạn mà vẫn chiếm bộ nhớ. Thấy lệnh SET trơn làm gì với thời hạn, vì sao mọi người cùng trượt một lúc, và giá cũ quay lại cache bằng đường nào.',
+    presets: ['expire', 'keep', 'stampede', 'lock', 'race'],
+    load: () => import('./TtlSim'),
+  },
   agent: {
     en: 'The agent loop, with a person in it', vi: 'Vòng lặp agent, có người duyệt', chapterEn: 'AI', chapterVi: 'AI',
     descEn: 'A model asks for tools, your program decides what may run, and you approve the refund. Includes an order hidden in the data and a loop that never stops.',

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Khoá Redis — ngưỡng dọn khoá hết hạn ghi 25%, từ Redis 6 là 10% (TTL10P2312)
+- **Triệu chứng:** bài 2.2 và lời giải đề PT1 ghi "hơn 25% mẫu đã hết hạn thì làm lại ngay".
+- **Nguyên nhân:** 25% là mức của Redis 5 trở về trước. Trong `src/expire.c` bản 7.4: `ACTIVE_EXPIRE_CYCLE_ACCEPTABLE_STALE 10`.
+- **Cách sửa:** sửa bài 2.2 hai thứ tiếng và lời giải PT1. Video bài 2.2 vẫn nói "một phần tư", chưa thu lại.
+- **Ảnh hưởng:** chỉ con số; cơ chế trong bài đúng.
+- **Bài học:** con số nội bộ của phần mềm thì đọc mã nguồn đúng phiên bản đang dạy, đừng lấy từ tài liệu cũ.
+
 ### 23/12/2026 — Đề thi — câu "dựng lại" từ ảnh bị cắt: phương án tự đặt, con số tự đoán, có câu đáp án sai theo (DUNGLAI2312)
 - **Triệu chứng:** 335 câu bị nghi; lời giải tự ghi "reconstructed", "cut off in the screenshot". Ví dụ PRO192 D29#2: lớp Person trong ảnh không có hàm dựng, người soạn tự thêm vào nên đáp án thành `super(name)`.
 - **Nguyên nhân:** lúc chép đề từ ảnh, chỗ bị thanh cuộn che được điền cho đủ thay vì ghi là thiếu, và không tra đề khác cùng môn.

@@ -1,0 +1,8 @@
+/** Bài đã soạn thật, theo thứ tự mục. Gom ở đây vì bộ kiểm chung đọc thẳng tệp khoá import, mà cách viết khối của khoá này có bộ kiểm riêng: _kiem.mjs. */
+import S00 from './s00-mo-dau.mjs';
+import S01 from './s01-kieu-va-luong.mjs';
+import S02 from './s02-ham-va-module.mjs';
+import S03 from './s03-cau-truc-du-lieu.mjs';
+import S04 from './s04-huong-doi-tuong.mjs';
+
+export default [S00, S01, S02, S03, S04];

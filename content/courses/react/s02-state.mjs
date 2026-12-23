@@ -1,3 +1,4 @@
+import { labEmbed } from '../../_labs.mjs';
 import { gallery, slide } from './_slides.mjs';
 
 /**
@@ -526,6 +527,8 @@ ${SD.snapshotEn}
 <li>Next value <strong>comes from outside</strong> (what the user typed, the id of the clicked doctor) → pass the value.</li>
 </ul>
 <p>Naming: people usually name the updater&#39;s argument after the state (<code>n</code>, <code>cu</code> "old", or the first letter). In the project, toggling a favourite is <code>setYeuThich((cu) =&gt; doiYeuThich(cu, id))</code> — "take the old list, return the new one".</p>
+<p>Watch one click from start to end. Guess the number on the button first, then follow the queue: the second tab uses updater functions, the third mixes both forms.</p>
+${labEmbed('dev-lab', 'react', 'snapshot', 'en', 'three setter calls, one queue, one render')}
 <div class="pitfall co-tieu-de"><strong>Trap — reading state right after setting it.</strong> A classic form bug: <code>setTuKhoa(e.target.value); timKiem(tuKhoa);</code> — the search runs with the <em>previous</em> keyword, so results are always one keystroke behind. Nothing is broken in React; <code>tuKhoa</code> is the snapshot of the current render. If you need the new value in the same handler, put it in a local variable first: <code>const moi = e.target.value; setTuKhoa(moi); timKiem(moi);</code> — or, better, compute results from state during render so there is nothing to keep in sync (Lesson 2.4 shows this exact bug, measured).</div>
 
 <h3>Batching: many sets, one render</h3>
@@ -701,6 +704,8 @@ ${SD.snapshotVi}
 <li>Giá trị sau <strong>đến từ bên ngoài</strong> (thứ người dùng gõ, id bác sĩ vừa bấm) → đưa thẳng giá trị.</li>
 </ul>
 <p>Đặt tên: tham số của hàm cập nhật thường đặt theo tên state (<code>n</code>, <code>cu</code>, hoặc chữ cái đầu). Trong dự án, bật/tắt yêu thích là <code>setYeuThich((cu) =&gt; doiYeuThich(cu, id))</code> — "lấy danh sách cũ, trả danh sách mới".</p>
+<p>Xem một lần bấm đi từ đầu tới cuối. Hãy đoán số trên nút trước, rồi theo dõi hàng đợi: thẻ thứ hai dùng hàm updater, thẻ thứ ba trộn cả hai dạng.</p>
+${labEmbed('dev-lab', 'react', 'snapshot', 'vi', 'ba lời gọi setter, một hàng đợi, một lần render')}
 <div class="pitfall co-tieu-de"><strong>Bẫy — đọc state ngay sau khi set.</strong> Bug kinh điển ở ô tìm kiếm: <code>setTuKhoa(e.target.value); timKiem(tuKhoa);</code> — lệnh tìm chạy với từ khoá <em>trước đó</em>, nên kết quả luôn chậm một phím. React không hỏng gì cả; <code>tuKhoa</code> là ảnh chụp của lần render hiện tại. Cần giá trị mới ngay trong handler thì bỏ nó vào biến cục bộ trước: <code>const moi = e.target.value; setTuKhoa(moi); timKiem(moi);</code> — hoặc tốt hơn, tính kết quả từ state ngay trong render để không có gì phải giữ cho khớp (Bài 2.4 đo đúng bug này).</div>
 
 <h3>Batching: nhiều lần set, một lần render</h3>

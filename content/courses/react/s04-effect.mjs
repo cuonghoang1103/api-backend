@@ -1,3 +1,4 @@
+import { labEmbed } from '../../_labs.mjs';
 import { gallery, slide } from './_slides.mjs';
 
 /**
@@ -468,6 +469,8 @@ effect: đặt tiêu đề "BS. Nguyễn Minh An"</div>
 ${SD.strictEn}
 <div class="pitfall co-tieu-de"><strong>Trap — "fixing" the double run with a ref flag.</strong> A common answer on forums is <code>const daChay = useRef(false); useEffect(() =&gt; { if (daChay.current) return; daChay.current = true; ketNoi(); }, []);</code>. The console shows one "connect" and the developer moves on. But the effect now has no cleanup at all, so in production, the day the user leaves the page and comes back, the old connection is still open next to the new one — exactly the bug Strict Mode was pointing at. React&#39;s documentation says it plainly: do not try to prevent the effect from running twice; implement the cleanup. Turning off <code>&lt;StrictMode&gt;</code> hides the warning in the same way.</div>
 
+<p>Now see all of it on one component. A chat room opens, changes theme, switches room and closes. Guess how many times it connects, then compare the five versions of the same effect.</p>
+${labEmbed('dev-lab', 'effect', 'deps', 'en', 'one chat room, five ways to write the effect')}
 <h3>Missing cleanup: a clock that ticks twice and outlives its component</h3>
 ${slide('rx-04', 8, 'Missing cleanup: a clock that ticks twice and outlives its component')}
 <p>The clinic header will show a live clock. Here are two versions — one without cleanup, one with:</p>
@@ -741,6 +744,8 @@ effect: đặt tiêu đề "BS. Nguyễn Minh An"</div>
 ${SD.strictVi}
 <div class="pitfall co-tieu-de"><strong>Bẫy — "chữa" lần chạy thứ hai bằng một cờ useRef.</strong> Câu trả lời hay gặp trên diễn đàn là <code>const daChay = useRef(false); useEffect(() =&gt; { if (daChay.current) return; daChay.current = true; ketNoi(); }, []);</code>. Console chỉ còn một dòng "kết nối" và lập trình viên đi tiếp. Nhưng giờ effect không có cleanup nào cả, nên trên production, hôm người dùng rời trang rồi quay lại, kết nối cũ vẫn mở bên cạnh kết nối mới — đúng cái bug Strict Mode đã chỉ tay vào. Tài liệu React nói thẳng: đừng cố chặn effect chạy hai lần; hãy viết cleanup. Tắt <code>&lt;StrictMode&gt;</code> cũng chỉ là giấu cảnh báo theo cùng một cách.</div>
 
+<p>Giờ xem tất cả trên một component. Một phòng chat mở ra, đổi giao diện, đổi phòng rồi đóng. Hãy đoán nó kết nối mấy lần, rồi so năm cách viết của cùng một effect.</p>
+${labEmbed('dev-lab', 'effect', 'deps', 'vi', 'một phòng chat, năm cách viết effect')}
 <h3>Thiếu cleanup: đồng hồ chạy gấp đôi và sống cả sau khi bị gỡ</h3>
 ${slide('rx-04', 8, 'Thiếu cleanup: đồng hồ chạy gấp đôi và sống cả sau khi bị gỡ')}
 <p>Header phòng khám sẽ có một đồng hồ chạy. Đây là hai phiên bản — một không cleanup, một có:</p>

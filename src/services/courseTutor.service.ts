@@ -27,6 +27,7 @@ import {
   type CauBatKy, type DoanHoi, type PhanVideo, type TrackVideo,
 } from './video/phuDeRieng.js';
 import { doiChieuSlide, nhanCauMau } from './courseTutor.cauMau.js';
+import { ghiCache, mucLuuFaq, type MucLuu } from './courseTutor.luu.js';
 import { duocXemDapAn } from './course/nopQuiz.js';
 import { laKhoaNgoaiNgu, ngonNguCauHoi } from '../utils/ngonNguCauHoi.js';
 
@@ -88,16 +89,6 @@ async function getCachedAnswer(lessonId: number, cacheKey: string, lang: string)
     return row?.answer ?? null;
   } catch { return null; }
 }
-async function saveCachedAnswer(lessonId: number, cacheKey: string, lang: string, answer: string): Promise<void> {
-  try {
-    await prisma.lessonAiAnswer.upsert({
-      where: { lessonId_cacheKey_lang: { lessonId, cacheKey, lang } },
-      create: { lessonId, cacheKey, lang, answer },
-      update: { answer },
-    });
-  } catch { /* ghi cache hỏng thì thôi, câu trả lời vẫn về bình thường */ }
-}
-
 /** Khoá cache THẬT = chip + vân tay nội dung bài (tiêu đề, nội dung, ghi chú,
  *  đề quiz). Trước 11/09/2026 khoá chỉ là tên chip, nên dựng lại một bài mà
  *  giữ id (để giữ tiến độ học viên) thì chip vẫn trả câu trả lời viết cho bài
@@ -739,7 +730,7 @@ export async function buildTutorCall(
 }
 
 /** Trả lời một câu (không stream) — đường lùi khi SSE hỏng. Có cache cho chip. */
-export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promise<{ answer: string; cached: boolean; english: boolean }> {
+export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promise<{ answer: string; cached: boolean; english: boolean; mucLuu: MucLuu }> {
   await assertPro(goc.userId); // luôn: phải là Pro
   const nen = await napNen(lessonId, goc);
   const { english } = nen;
@@ -750,7 +741,7 @@ export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promi
   const { opts, ck, phuDe } = await chuanBiHoi(lessonId, nen, goc);
   if (ck && !opts.refresh) {
     const hit = await getCachedAnswer(lessonId, ck, lang);
-    if (hit) return { answer: hit, cached: true, english };
+    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de' };
   }
 
   await assertAiReady(opts.userId); // MISS mới cần cầu dao + quota
@@ -772,9 +763,9 @@ export async function askCourseTutor(lessonId: number, goc: TutorAskOpts): Promi
   if (!answer) throw new BadRequestError('AI chưa trả lời được. Thử lại nhé.');
   // Soạn khi thiếu phụ đề mà câu mẫu cần (hoặc ngược lại) ⇒ không lưu cho người sau.
   if (ck && (!phuDe || (phuDe === 'co') === coPhuDe) && nenLuuCache(answer, english, lessonId, ck)) {
-    void saveCachedAnswer(lessonId, ck, lang, answer);
+    void ghiCache(lessonId, ck, lang, answer);
   }
-  return { answer, cached: false, english };
+  return { answer, cached: false, english, mucLuu: ck ? 'de' : mucLuuFaq(opts) };
 }
 
 /**
@@ -787,7 +778,7 @@ export async function streamCourseTutor(
   lessonId: number,
   goc: TutorAskOpts,
   onToken: (delta: string) => void,
-): Promise<{ answer: string; cached: boolean; english: boolean }> {
+): Promise<{ answer: string; cached: boolean; english: boolean; mucLuu: MucLuu }> {
   await assertPro(goc.userId);
   const nen = await napNen(lessonId, goc);
   const { english } = nen;
@@ -799,7 +790,7 @@ export async function streamCourseTutor(
   const { opts, ck, phuDe } = await chuanBiHoi(lessonId, nen, goc);
   if (ck && !opts.refresh) {
     const hit = await getCachedAnswer(lessonId, ck, lang);
-    if (hit) return { answer: hit, cached: true, english };
+    if (hit) return { answer: hit, cached: true, english, mucLuu: 'de' };
   }
 
   await assertAiReady(opts.userId);
@@ -822,7 +813,7 @@ export async function streamCourseTutor(
   if (!answer) throw new BadRequestError('AI chưa trả lời được. Thử lại nhé.');
   // Soạn khi thiếu phụ đề mà câu mẫu cần (hoặc ngược lại) ⇒ không lưu cho người sau.
   if (ck && (!phuDe || (phuDe === 'co') === coPhuDe) && nenLuuCache(answer, english, lessonId, ck)) {
-    void saveCachedAnswer(lessonId, ck, lang, answer);
+    void ghiCache(lessonId, ck, lang, answer);
   }
-  return { answer, cached: false, english };
+  return { answer, cached: false, english, mucLuu: ck ? 'de' : mucLuuFaq(opts) };
 }

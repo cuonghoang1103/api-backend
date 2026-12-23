@@ -8,6 +8,7 @@ import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
+import { luuLuotHoi } from '../services/courseTutor.luu.js';
 import { capNeuDu } from '../services/chungNhan/dichVu.js';
 import { batDauQuiz, duocXemDapAnTheoBai, nopQuiz } from '../services/course/nopQuiz.js';
 import { chuanTrack, docDoanHoi } from '../services/video/phuDeRieng.js';
@@ -3281,13 +3282,13 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
       doan: docDoanHoi(req.body?.doan),
       slide: docSlideHoi(req.body?.slide),
     });
-    res.json({ success: true, data: out });
+    res.json({ success: true, data: { answer: out.answer, cached: out.cached, english: out.english } });
     // Cả đường LÙI (không stream) cũng phải lưu. Chỉ gắn ở đường stream thì
     // mọi lượt hỏi lúc SSE hỏng sẽ biến mất khỏi "Câu hỏi thường gặp" — và
     // đó đúng là lúc người dùng ít để ý nhất.
     await luuLuotHoi(
       Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out.answer, out.english,
+      String(req.body?.question || ''), out,
     );
   } catch (e) { next(e); }
 });
@@ -3347,7 +3348,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
        là lịch sử AI ĐÃ TRẢ LỜI AI, không phải nhật ký gọi model. */
     await luuLuotHoi(
       Number(req.params.id), req.userId!,
-      String(req.body?.question || ''), out.answer, out.english,
+      String(req.body?.question || ''), out,
     );
   } catch (e) {
     send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.' });
@@ -3356,46 +3357,6 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
     if (!res.writableEnded) res.end();
   }
 });
-
-/**
- * Lưu lại một lượt hỏi gia sư, để người sau đọc được ở mục "Câu hỏi thường gặp".
- *
- * Chạy ở MÁY CHỦ chứ không để client gọi thêm một route "lưu": web và app
- * desktop dùng chung component nhưng đi qua hai đường mạng khác nhau, và một
- * bên quên gọi thì lịch sử thủng mà không ai biết. Ở đây thì mọi lượt hỏi
- * thành công đều được ghi, bất kể ai hỏi từ đâu.
- *
- * KHÔNG CẮT chữ. Câu trả lời gia sư bị cắt giữa chừng còn tệ hơn không lưu —
- * người đọc không biết phần thiếu nằm ở đâu. Cột là `TEXT`.
- *
- * Nuốt lỗi có chủ đích: ghi hỏng KHÔNG được làm hỏng câu trả lời người dùng
- * vừa nhận. Họ đã có câu trả lời trên màn hình rồi.
- */
-async function luuLuotHoi(
-  lessonId: number, userId: number, question: string, answer: string, english: boolean,
-): Promise<void> {
-  const q = question.trim();
-  const a = (answer ?? '').trim();
-  if (!q || !a) return;
-  const lang = english ? 'en' : 'vi';
-  try {
-    /* MỘT dòng cho mỗi (bài, câu hỏi, ngôn ngữ) — bản mới đè bản cũ.
-     *
-     * Vì sao cần: cùng một câu được ghi từ HAI chỗ. Đường SSE ghi khi chảy
-     * xong, và khi SSE hỏng trước lúc nhả chữ thì client rơi về `/ai/ask` —
-     * đường đó cũng ghi. Đo thật trên production 08/09/2026: bài 777 có hai
-     * dòng giống hệt nhau, cùng câu hỏi, cùng độ dài câu trả lời, cách nhau
-     * vài giây. Trong một danh sách DÙNG CHUNG thì trùng lặp là nhiễu thuần
-     * tuý — người đọc phải tự đoán hai dòng giống nhau khác nhau chỗ nào.
-     *
-     * Đè chứ không bỏ qua: bấm "Hỏi lại mới" là người dùng nói câu cũ chưa
-     * đạt, nên thứ đọng lại phải là bản mới nhất. */
-    await prisma.$transaction([
-      prisma.lessonTutorAsk.deleteMany({ where: { lessonId, question: q, lang } }),
-      prisma.lessonTutorAsk.create({ data: { lessonId, userId, question: q, answer: a, lang } }),
-    ]);
-  } catch { /* xem chú thích trên */ }
-}
 
 // ── GET /api/v1/courses/lessons/:id/ai/asks ───────────────────────
 // "Câu hỏi thường gặp" của một bài: mọi người hỏi gì, AI trả lời ra sao.

@@ -28,7 +28,7 @@ import { AppError } from '../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs } from './interview/llm/index.js';
 import { isProEffective } from './pro.service.js';
 import { logger } from '../utils/logger.js';
-import { postAiAnswerComment, findCachedAiAnswer, buildAskedLabel } from './examComment.service.js';
+import { postAiAnswerComment, findCachedAiAnswer, khoaDungLai } from './examComment.service.js';
 
 const MAX_QUESTION = 1500;
 const MAX_HISTORY = 12;
@@ -326,14 +326,13 @@ async function napNguCanh(opts: ExamTutorAskOpts) {
     : loadPracticeContext(opts.questionId);
 }
 
-async function buildTutorCall(opts: ExamTutorAskOpts): Promise<{ system: string; messages: TutorMessage[] }> {
+function buildTutorCall(opts: ExamTutorAskOpts, { question, courseLabel }: Awaited<ReturnType<typeof napNguCanh>>): { system: string; messages: TutorMessage[] } {
   if (opts.mode === 'free_qa') {
     const q = (opts.question || '').trim();
     if (!q) throw new AppError('Hãy nhập câu hỏi.', 400);
     if (q.length > MAX_QUESTION) throw new AppError('Câu hỏi dài quá.', 400);
   }
   const luyen = opts.attemptId == null;
-  const { question, courseLabel } = await napNguCanh(opts);
   const questionBlock = buildQuestionBlock(question, luyen, opts.mode !== 'translate' && opts.mode !== 'hint');
   const userTurn = opts.mode === 'free_qa' ? (opts.question || '').trim() : MODE_INSTRUCTION[opts.mode];
 
@@ -501,48 +500,53 @@ async function callTutor(
 }
 
 /**
- * Luyện chương: kiểm câu hỏi TRƯỚC khi tra cache.
+ * Chuẩn bị một lượt hỏi, TRƯỚC khi tra câu trả lời có sẵn.
  *
- * Ở lối Phòng thi, cache được tra trước rồi mới nạp lượt thi. Lối luyện chương
- * không có lượt thi nào để chặn, nên phải tự chặn ở đây — không thì một
- * questionId bất kỳ (kể cả câu chưa gán chương) cũng trả được câu trả lời đã
- * cache của nó.
+ *  1. Kiểm quyền trên lượt thi / câu luyện trước tiên. Trước 23/12/2026 lối Phòng thi tra câu có sẵn rồi mới kiểm, nên gửi mã lượt thi
+ *     bất kỳ cũng lấy được lời giải kèm đáp án của một câu.
+ *  2. Nút bấm là câu hỏi đứng một mình ⇒ bỏ lịch sử và chữ client gửi kèm.
+ *  3. Câu gõ tay có lịch sử ⇒ không có `khoa`: không đọc, không ghi câu dùng chung — người sau chỉ thấy câu hỏi, không thấy lịch sử đã
+ *     dẫn tới câu trả lời đó.
  */
-async function chanCauLuyen(opts: ExamTutorAskOpts): Promise<void> {
-  if (opts.attemptId == null) await loadPracticeContext(opts.questionId);
+export function chuanBiDungLai(goc: ExamTutorAskOpts, question: Parameters<typeof khoaDungLai>[0]): { opts: ExamTutorAskOpts; khoa?: string } {
+  const opts = goc.mode === 'free_qa' ? goc : { ...goc, history: [], question: undefined };
+  if (opts.history?.length || (opts.mode === 'free_qa' && !opts.question?.trim())) return { opts };
+  return { opts, khoa: khoaDungLai(question, { mode: opts.mode, question: opts.question, noi: opts.attemptId != null ? 'chua-nop' : 'luyen' }) };
 }
 
-export async function askExamTutorStream(opts: ExamTutorAskOpts, onToken: (delta: string) => void): Promise<{ answer: string; cached: boolean }> {
-  await assertPro(opts.userId);
-  await chanCauLuyen(opts);
+export async function askExamTutorStream(goc: ExamTutorAskOpts, onToken: (delta: string) => void): Promise<{ answer: string; cached: boolean }> {
+  await assertPro(goc.userId);
+  const nguCanh = await napNguCanh(goc);
+  const { opts, khoa } = chuanBiDungLai(goc, nguCanh.question);
   // "Tiết kiệm" — câu hỏi này (chip cố định hoặc y hệt chữ tự do) đã có
   // CuongMini trả lời rồi thì trả lại NGAY, khỏi gọi AI + khỏi đăng trùng
   // bình luận. Cache HIT: không có delta nào, route gửi thẳng khung 'done'.
-  const cached = await findCachedAiAnswer(opts.questionId, buildAskedLabel(opts.mode, opts.question));
+  const cached = khoa ? await findCachedAiAnswer(opts.questionId, khoa) : null;
   if (cached) return { answer: cached, cached: true };
 
   await assertAiReady(opts.userId);
-  const { system, messages } = await buildTutorCall(opts);
+  const { system, messages } = buildTutorCall(opts, nguCanh);
   const res = await callTutor(system, messages, opts.userId, opts.provider, onToken, opts.congAnthropicVe);
   /* Cắt giữa chừng thì PHẢI NÓI RA — xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);
-  void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer);
+  if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat ? undefined : khoa);
   return { answer, cached: false };
 }
 
-export async function askExamTutor(opts: ExamTutorAskOpts): Promise<{ answer: string; cached: boolean }> {
-  await assertPro(opts.userId);
-  await chanCauLuyen(opts);
-  const cached = await findCachedAiAnswer(opts.questionId, buildAskedLabel(opts.mode, opts.question));
+export async function askExamTutor(goc: ExamTutorAskOpts): Promise<{ answer: string; cached: boolean }> {
+  await assertPro(goc.userId);
+  const nguCanh = await napNguCanh(goc);
+  const { opts, khoa } = chuanBiDungLai(goc, nguCanh.question);
+  const cached = khoa ? await findCachedAiAnswer(opts.questionId, khoa) : null;
   if (cached) return { answer: cached, cached: true };
 
   await assertAiReady(opts.userId);
-  const { system, messages } = await buildTutorCall(opts);
+  const { system, messages } = buildTutorCall(opts, nguCanh);
   const res = await callTutor(system, messages, opts.userId, opts.provider, undefined, opts.congAnthropicVe);
   /* Cắt giữa chừng thì PHẢI NÓI RA — xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);
-  void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer);
+  if (khoa) void postAiAnswerComment(opts.questionId, opts.mode, opts.question, answer, res.biCat ? undefined : khoa);
   return { answer, cached: false };
 }

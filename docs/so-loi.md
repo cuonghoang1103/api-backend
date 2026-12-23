@@ -4652,3 +4652,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `src/services/courseTutor.cauMau.ts` tự nhận câu mẫu và tự dựng khoá (băm mã bộ + số slide); slide phải có thật trong bài, đoạn video phải đúng một phần của mục lục; câu mẫu thì bỏ lịch sử, đề quiz, mốc xem do client gửi, tên slide và tên đoạn lấy từ dữ liệu. Không khớp thì vẫn trả lời, không đụng cache. Khoá dài được băm thay vì cắt.
 - **Ảnh hưởng:** không migration. Mọi câu trả lời đã lưu trước đó không được đọc lại vì không biết mục nào sạch; mỗi câu mẫu tốn lại một lượt gọi AI. App desktop cũ không gửi `slide` vẫn được nhận từ câu hỏi. Kiểm toàn kho: `scripts/kiem-khoa-slide.mts`.
 - **Bài học:** cache dùng chung thì khoá và mọi thứ đi vào prompt phải do máy chủ quyết định; vừa cột thì băm, đừng cắt.
+
+## 23/12/2026 — Câu trả lời dùng chung ghi từ lượt hỏi có lịch sử tự chế; Phòng thi phát lời giải trước khi kiểm lượt thi (DUNGLAI2312)
+- **Triệu chứng:** "Câu hỏi thường gặp" và bình luận CuongMini có thể chứa câu trả lời bị lịch sử trò chuyện dẫn sai, người đọc sau chỉ thấy câu hỏi. Gửi mã lượt thi bất kỳ tới `/exams/attempts/:id/ai/ask` cũng lấy được lời giải đã có của một câu.
+- **Nguyên nhân:** `luuLuotHoi` đè theo câu chữ, không xét lịch sử, ảnh, đề quiz. `examTutor.service.ts` tra câu có sẵn theo nhãn trước khi nạp lượt thi; nhãn không gồm nút bấm, nên gõ tay đúng chữ "Gợi ý (chưa lộ đáp án)" là lẫn với nút đó. "Hỏi lại mới" ghi đè cache không giới hạn.
+- **Cách sửa:** `courseTutor.luu.ts` chia ba mức lưu (không, thêm, đè) và ghi đè cache tối đa một lần mỗi 10 phút trong chính lệnh UPDATE. Phòng thi kiểm quyền trước, nút bấm bỏ lịch sử, câu gõ tay có lịch sử thì không đọc không ghi; khoá `khoaDungLai` gồm đề, đáp án, nút, nơi hỏi, ngôn ngữ, để ở dòng cuối bình luận và gỡ trước khi trả ra.
+- **Ảnh hưởng:** không migration. Bình luận CuongMini cũ vẫn hiện nhưng không được phát lại, mỗi nút tốn lại một lượt gọi AI. Câu hỏi tiếp trong một cuộc trò chuyện không còn vào mục chung.
+- **Bài học:** thứ phát cho nhiều người thì mọi thứ đã sinh ra nó phải nằm trong khoá; kiểm quyền trước khi tra kho.
+
+## 23/12/2026 — Tên bộ slide MLN122 vỡ dấu ("ChuÌoÌng"), alt mất số slide (VOMA2312)
+- **Triệu chứng:** 361 ảnh slide MLN122 có tên bộ không đọc được, alt dài quá nên bị cắt mất "slide N". Vài chỗ vỡ tương tự ở INT610 (tên bài 2.3, một câu quiz), IAM302, RMB301, PRJ301 chương 1.
+- **Nguyên nhân:** tên tệp trong gói slide của trường là UTF-8 bị đọc thành Latin-1; `scripts/academy-khoa-flm.mjs` chép y nguyên.
+- **Cách sửa:** `scripts/_vo-ma.mjs › suaVoMa`, áp khi máy sinh đọc bộ slide và danh mục tệp; dữ liệu đã có sửa tại chỗ, alt dựng lại, địa chỉ ảnh giữ nguyên. Các chỗ vỡ mã cố ý trong bài dạy về bảng mã thì để nguyên.
+- **Ảnh hưởng:** 5 tệp nội dung, cần seed mới lên web.
+- **Bài học:** `scripts/vo-ma.test.mjs` quét cả kho FLM; chữ lấy từ tên tệp nén phải qua bước giải vỡ mã.

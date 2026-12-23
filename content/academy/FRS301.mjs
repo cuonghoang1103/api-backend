@@ -148,7 +148,7 @@ One bit differs -> a totally different hash -> tampering is visible
 <li><strong>Lawfully obtained</strong> — proper warrant/authority, or it can be excluded.</li>
 </ul>
 <h3>Legal frameworks</h3>
-<p>Vietnam: the <em>Luật An ninh mạng</em> and the Criminal Procedure Code govern seizure and electronic evidence. Internationally: the <strong>Budapest Convention</strong> on Cybercrime and rules like the US Federal Rules of Evidence shape cross-border cooperation.</p>
+<p>Vietnam: the <em>Law on Cybersecurity</em> and the Criminal Procedure Code govern seizure and electronic evidence. Internationally: the <strong>Budapest Convention</strong> on Cybercrime and rules like the US Federal Rules of Evidence shape cross-border cooperation.</p>
 <div class="callout"><span class="badge">Case example</span> A confession chat was ruled inadmissible because it was extracted without a warrant — lawful process matters as much as the data itself.</div>`,
     `<span class="eyebrow">FRS301 · Chương 3 · Bài 3.1</span>
 <h2>Bằng chứng số &amp; pháp lý</h2>

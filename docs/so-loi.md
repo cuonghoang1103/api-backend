@@ -4589,3 +4589,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `src/services/course/cauNangCao.ts` nhận nhãn ở một chỗ và chấm lại riêng câu trong môn từ câu trả lời đã lưu; chương toàn câu nâng cao thì bỏ qua. Trang chứng nhận ghi "Câu nâng cao không tính".
 - **Ảnh hưởng:** không migration. Tờ đã cấp giữ nguyên. Lượt làm trước khi đề đổi vẫn theo tỉ lệ đã ghi, muốn tính lại thì làm lại quiz. Quiz không có nhãn cho kết quả y như cũ.
 - **Bài học:** thêm loại câu mới vào quiz thì xem ngay chỗ nào đang lấy điểm quiz để xét điều kiện.
+
+## 23/12/2026 — SWP391 bài 3.11 vẽ sai chuẩn UML ở chấm bắt đầu (SWPTRANGTHAI2312)
+- **Triệu chứng:** sơ đồ đặt phòng có hai mũi tên ra từ chấm bắt đầu và ghi sự kiện trên đó; bài lại dặn "mũi tên nào cũng phải có sự kiện"; từ chối hoặc huỷ lúc chờ duyệt không trả khung giờ.
+- **Nguyên nhân:** soạn theo cú pháp Mermaid cho phép, không đối chiếu ràng buộc của UML và bài SWE202c 4.2.
+- **Cách sửa:** `content/academy/swp391/soDoTrangThai.mjs` dùng hình thoi chọn, nói rõ ngoại lệ ở mũi tên đầu và cuối, thêm entry/exit. `scripts/cau-nang-cao.test.mts` vào `npm test`: nhãn câu nâng cao phải đúng mã môn ở cả hai vế, khoá có quiz phải còn chương được tính.
+- **Ảnh hưởng:** bài chưa lên web. Cần seed lại SWP391.
+- **Bài học:** công cụ vẽ được chưa có nghĩa là đúng ký pháp; bài dạy ra luật thì kiểm chính ví dụ của mình theo luật đó.

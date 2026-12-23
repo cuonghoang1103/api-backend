@@ -120,7 +120,7 @@ export const b3l13 = [
        <li>Weight gain</li>
        <li>Memory and concentration impairment</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Chú ý mục cuối:</strong> memory and concentration impairment means chronic stress attacks exactly the faculties you need to study your way out of the situation causing it.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Notice the last item:</strong> memory and concentration impairment means chronic stress attacks exactly the faculties you need to study your way out of the situation causing it.</p>`,
     `<p class="y-chinh">🎯 Căng thẳng mạn tính có thể <strong>làm suy yếu hệ miễn dịch và rối loạn gần như mọi quá trình của cơ thể</strong>, làm tăng nguy cơ hàng loạt vấn đề sức khoẻ.</p>
      <p><span class="nhan">Bảy thứ được liệt kê</span></p>
      <ul class="hai-cot">
@@ -240,7 +240,7 @@ export const b3l13 = [
 
   slide(D, 19, 'Example — free counselling service from your university',
     `<p class="y-chinh">🎯 The slide shows the university's own counselling room ("Phòng Tư vấn Tâm lý Cóc Kể") with its location, phone, email and Facebook page.</p>
-     <p><span class="nhan">Riêng tư</span> — the group photograph of students on this slide has been <strong>blurred</strong> in the Academy copy. The service's own contact details are left visible because they are published by the university and are the useful part of the slide.</p>
+     <p><span class="nhan">Privacy</span> — the group photograph of students on this slide has been <strong>blurred</strong> in the Academy copy. The service's own contact details are left visible because they are published by the university and are the useful part of the slide.</p>
      <p class="meo">💡 The practical point: this service is free and already paid for by your tuition. Using it is not an escalation.</p>`,
     `<p class="y-chinh">🎯 Slide giới thiệu chính phòng tham vấn của trường ("Phòng Tư vấn Tâm lý Cóc Kể") kèm địa điểm, số điện thoại, email và trang Facebook.</p>
      <p><span class="nhan">Riêng tư</span> — bức ảnh chụp nhóm sinh viên trên slide này đã được <strong>làm mờ</strong> trong bản đăng ở Academy. Phần thông tin liên hệ của dịch vụ thì giữ nguyên, vì đó là thông tin do trường công bố và là phần hữu ích của slide.</p>
@@ -278,7 +278,7 @@ export const b3l13 = [
 
   books([
     ['lumen', 'chương Health and Stress — sources, symptoms, coping', 'chương Health and Stress — nguồn gốc, triệu chứng, cách ứng phó'],
-    ['wig', 'phần về stress và cohesion trong nhóm', 'phần về căng thẳng và sự gắn kết trong nhóm'],
+    ['wig', 'the section on stress and cohesion in groups', 'phần về căng thẳng và sự gắn kết trong nhóm'],
   ]),
 
   bi(

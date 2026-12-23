@@ -96,7 +96,7 @@ export const b4l18 = [
   slide(D, 9, 'Rule 6 — use a good format',
     `<p class="y-chinh">🎯 Include line breaks between sentences, or divide your message into brief paragraphs for ease of reading.</p>
      <p><strong>A good email should get to the point and conclude in three small paragraphs or less.</strong></p>
-     <p class="pitfall co-tieu-de"><strong>Con số cụ thể:</strong> three short paragraphs. Anything longer should probably be an attachment with a two-line email pointing at it.</p>`,
+     <p class="pitfall co-tieu-de"><strong>A concrete number:</strong> three short paragraphs. Anything longer should probably be an attachment with a two-line email pointing at it.</p>`,
     `<p class="y-chinh">🎯 Hãy xuống dòng giữa các câu, hoặc chia thông điệp thành những đoạn ngắn cho dễ đọc.</p>
      <p><strong>Một email tốt phải vào thẳng vấn đề và kết thúc trong ba đoạn nhỏ hoặc ít hơn.</strong></p>
      <p class="pitfall co-tieu-de"><strong>Con số cụ thể:</strong> ba đoạn ngắn. Dài hơn thế thì gần như chắc chắn nên là một file đính kèm cộng với email hai dòng trỏ tới nó.</p>`),
@@ -148,7 +148,7 @@ export const b4l18 = [
        <li><span class="nhan">Letter</span> — a brief message sent to a recipient <strong>often outside the organisation</strong>.</li>
      </ul>
      <p>Beside the text: a card titled "The Memo" with two sliders, <em>Speed</em> and <em>Formality</em>, and "Current Purposes: to communicate within an organization, usually to a large group of people; to broadcast a message (rather than have a conversation)"; below it, a photo of an opened envelope with a letter.</p>
-     <p class="pitfall co-tieu-de"><strong>Cách nhớ:</strong> memo = inside, letter = outside. That single line decides format, salutation and tone, and it is the most likely one-mark question in this lesson.</p>`,
+     <p class="pitfall co-tieu-de"><strong>How to remember it:</strong> memo = inside, letter = outside. That single line decides format, salutation and tone, and it is the most likely one-mark question in this lesson.</p>`,
     `<p class="y-chinh">🎯 Định nghĩa trả lời CQ14.2.</p>
      <ul>
        <li><span class="nhan">Memo</span> (memorandum, nghĩa là "<strong>lời nhắc</strong>") — thường dùng để truyền đạt <strong>chính sách, quy trình hoặc công việc chính thức bên trong tổ chức</strong>.</li>
@@ -353,7 +353,7 @@ export const b4l18 = [
 
   books([
     ['bcs', 'chương Business Writing in Action — email, memo, letter', 'chương Business Writing in Action — email, memo, thư'],
-    ['bc7', 'chương về correspondence: memos và letters', 'chương về thư từ công việc: memo và thư'],
+    ['bc7', 'the chapter on correspondence: memos and letters', 'chương về thư từ công việc: memo và thư'],
   ]),
 
   bi(

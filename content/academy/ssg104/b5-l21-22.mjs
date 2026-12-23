@@ -495,8 +495,8 @@ export const b5l2122 = [
      </ol>`),
 
   books([
-    ['bcs', 'chương Employment Communication — résumé và cover letter', 'chương Employment Communication — CV và thư xin việc'],
-    ['lumen', 'chương Job Search — résumé writing resources', 'chương Job Search — nguồn tài liệu viết CV'],
+    ['bcs', 'the Employment Communication chapter — résumés and cover letters', 'chương Employment Communication — CV và thư xin việc'],
+    ['lumen', 'the Job Search chapter — résumé writing resources', 'chương Job Search — nguồn tài liệu viết CV'],
   ]),
 
   bi(

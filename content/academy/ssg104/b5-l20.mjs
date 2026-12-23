@@ -147,7 +147,7 @@ export const b5l20 = [
        <li><span class="nhan">Networking contacts</span></li>
        <li><span class="nhan">The Internet</span></li>
      </ul>
-     <p>Beside the list is a screenshot of the FPT University website, page <em>Quan hệ doanh nghiệp</em> (business relations), with news of companies visiting the campus (ViHAT, Cloud Ace, MCV Corporation, American Study) and a menu item for the on-the-job-training semester (OJT).</p>
+     <p>Beside the list is a screenshot of the FPT University website, page <em>Corporate relations office (Quan hệ doanh nghiệp)</em> (business relations), with news of companies visiting the campus (ViHAT, Cloud Ace, MCV Corporation, American Study) and a menu item for the on-the-job-training semester (OJT).</p>
      <p class="meo">💡 The order is not accidental: the campus centre already exists and is paid for, and networking reaches jobs before they are advertised online.</p>`,
     `<p class="y-chinh">🎯 Ba nguồn lực, theo đúng thứ tự slide nêu.</p>
      <ul>
@@ -258,7 +258,7 @@ export const b5l20 = [
 
   books([
     ['lumen', 'chương Career Development — stages, roadmap, resources', 'chương Career Development — các giai đoạn, bản đồ, nguồn lực'],
-    ['bc7', 'chương về career skills và employment communication', 'chương về kỹ năng nghề nghiệp và giao tiếp tuyển dụng'],
+    ['bc7', 'the chapter on career skills and employment communication', 'chương về kỹ năng nghề nghiệp và giao tiếp tuyển dụng'],
   ]),
 
   bi(

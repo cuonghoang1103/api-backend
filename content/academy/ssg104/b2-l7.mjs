@@ -78,7 +78,7 @@ export const b2l7 = [
        <li>How can you meet the company's needs better than other vendors?</li>
        <li>What makes you so special?</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Bẫy:</strong> the third question is not about enthusiasm. Answer it with evidence — experience, a working prototype, a named constraint you handle that others do not.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Trap:</strong> the third question is not about enthusiasm. Answer it with evidence — experience, a working prototype, a named constraint you handle that others do not.</p>`,
     `<p class="y-chinh">🎯 Đề xuất hiệu quả dựng quanh một ý tưởng hoặc giải pháp tốt — và slide đặt ba câu hỏi khó.</p>
      <ul>
        <li>Ý tưởng của bạn khác biệt hay độc đáo ở chỗ nào?</li>
@@ -146,7 +146,7 @@ export const b2l7 = [
        <li><span class="nhan">Finance</span> — initial costs, when revenue can be anticipated, when there is a return on investment. A one-off fixed cost may be enough; a repeated service needs costs across time.</li>
        <li><span class="nhan">Conclusion</span> — like a speech or essay, restate the main points, tie them with a common theme, make it memorable.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Chú ý chữ "dated":</strong> a timeline without dates is a wish list. Slide 3 of the continuation deck shows the milestone format expected.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Notice the word "dated":</strong> a timeline without dates is a wish list. Slide 3 of the continuation deck shows the milestone format expected.</p>`,
     `<p class="y-chinh">🎯 Năm mục còn lại.</p>
      <ul>
        <li><span class="nhan">Lợi ích</span> — bên mua được lợi gì. Rõ, gọn, cụ thể, kèm danh sách đầy đủ các lợi ích trước mắt, ngắn hạn và dài hạn.</li>
@@ -263,7 +263,7 @@ export const b2l7 = [
        <li>Clear, concise, specific, short.</li>
        <li>Provide a comprehensive list of immediate and long-term benefits.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Phân biệt:</strong> a feature is what your solution <em>has</em>; a benefit is what the reader <em>gets</em>. "Mobile app" is a feature; "staff report faults without returning to the office" is a benefit.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Tell them apart:</strong> a feature is what your solution <em>has</em>; a benefit is what the reader <em>gets</em>. "Mobile app" is a feature; "staff report faults without returning to the office" is a benefit.</p>`,
     `<p class="y-chinh">🎯 Bên mua tiềm năng được lợi gì?</p>
      <ul>
        <li>Rõ, gọn, cụ thể, ngắn.</li>
@@ -295,7 +295,7 @@ export const b2l7 = [
 
   books([
     ['bcs', 'chương Business Proposals — elements and structure', 'chương Business Proposals — thành phần và cấu trúc'],
-    ['bc7', 'chương về proposal và persuasive messages', 'chương về đề xuất và thông điệp thuyết phục'],
+    ['bc7', 'the chapter on proposals and persuasive messages', 'chương về đề xuất và thông điệp thuyết phục'],
   ]),
 
   bi(

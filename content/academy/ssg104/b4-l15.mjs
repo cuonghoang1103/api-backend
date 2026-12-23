@@ -181,7 +181,7 @@ export const b4l15 = [
        <li>Pretend certainty where tentativeness and degrees of probability would be more accurate.</li>
        <li><strong>Advocate something which you yourself do not believe in.</strong></li>
      </ol>
-     <p class="pitfall co-tieu-de"><strong>Điều 10 là điều dễ vi phạm nhất mà không ai để ý:</strong> saying "this will work" when the honest claim is "this is likely to work" is listed here as an ethical failure, not a stylistic one.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Item 10 is the one most easily broken without anyone noticing:</strong> saying "this will work" when the honest claim is "this is likely to work" is listed here as an ethical failure, not a stylistic one.</p>`,
     `<p class="y-chinh">🎯 Sáu điều cấm còn lại (slide đánh số cả sáu là "6." — hiểu là 6 tới 11). <strong>Không được:</strong></p>
      <ol start="6">
        <li>Lừa người nghe bằng cách giấu mục đích thật, giấu lợi ích riêng, giấu nhóm mà mình đại diện, hoặc giấu việc mình đang vận động cho một quan điểm.</li>
@@ -230,7 +230,7 @@ export const b4l15 = [
        <li><span class="nhan">Conclusion</span> → an example that sums it up.</li>
        <li><span class="nhan">Residual message</span> → <strong>call for action</strong>.</li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Phần hay bị bỏ nhất là phần cuối:</strong> without a call for action the listener has nothing to do, and a speech that asks for nothing gets nothing.</p>`,
+     <p class="pitfall co-tieu-de"><strong>The part most often skipped is the last one:</strong> without a call for action the listener has nothing to do, and a speech that asks for nothing gets nothing.</p>`,
     `<p class="y-chinh">🎯 Năm thành phần của một bài nói, ánh xạ vào ba mươi giây.</p>
      <ul>
        <li><span class="nhan">Câu gây chú ý</span> → móc câu + thông tin về bạn.</li>
@@ -309,7 +309,7 @@ export const b4l15 = [
 
   books([
     ['bcs', 'chương Presentations to Persuade — ethics, elevator speech', 'chương Presentations to Persuade — đạo đức, elevator speech'],
-    ['bc7', 'chương về persuasive messages', 'chương về thông điệp thuyết phục'],
+    ['bc7', 'the chapter on persuasive messages', 'chương về thông điệp thuyết phục'],
   ]),
 
   bi(

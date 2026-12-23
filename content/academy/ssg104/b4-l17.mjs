@@ -114,7 +114,7 @@ export const b4l17 = [
        <li><span class="nhan">Egocentrism</span> — using <strong>self-centred</strong> standards to decide what to believe and what to reject. <em>Example: he believes the earth is flat and never questions it.</em></li>
        <li><span class="nhan">Sociocentrism</span> — using <strong>society-centred</strong> standards. <em>Example: he believes it because everyone in his group does, though he has never checked.</em></li>
      </ul>
-     <p class="pitfall co-tieu-de"><strong>Phân biệt hai cái cuối:</strong> egocentrism is "I decide"; sociocentrism is "we decide". Both skip the step of checking, which is the actual failure.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Tell the last two apart:</strong> egocentrism is "I decide"; sociocentrism is "we decide". Both skip the step of checking, which is the actual failure.</p>`,
     `<p class="y-chinh">🎯 Ba thiên kiến được gọi tên, mỗi cái kèm ví dụ "trái đất phẳng" ngay trên slide.</p>
      <ul>
        <li><span class="nhan">Thiên kiến xác nhận</span> — chỉ để ý tới thông tin củng cố niềm tin sẵn có, phớt lờ hoặc bác bỏ thứ trái ngược. <em>Ví dụ: người tin trái đất phẳng đi tìm thông tin và chỉ tìm thấy thứ ủng hộ niềm tin đó.</em></li>
@@ -255,7 +255,7 @@ export const b4l17 = [
        <li><span class="nhan">Punctuation</span></li>
        <li><span class="nhan">Grammar</span></li>
      </ol>
-     <p class="pitfall co-tieu-de"><strong>Vì sao "Names" đứng riêng:</strong> a misspelled name is not a typo to the person who owns it. It is the error that costs the most credibility per character, which is why it gets its own line above spelling.</p>`,
+     <p class="pitfall co-tieu-de"><strong>Why "Names" stands on its own:</strong> a misspelled name is not a typo to the person who owns it. It is the error that costs the most credibility per character, which is why it gets its own line above spelling.</p>`,
     `<p class="y-chinh">🎯 Sáu thứ cụ thể cần kiểm, theo thứ tự.</p>
      <ol>
        <li><span class="nhan">Định dạng</span></li>
@@ -383,7 +383,7 @@ export const b4l17 = [
 
   books([
     ['bcs', 'chương Revising and Presenting Your Writing', 'chương Revising and Presenting Your Writing'],
-    ['bc7', 'chương về writing process và revision', 'chương về quá trình viết và rà soát'],
+    ['bc7', 'the chapter on the writing process and revision', 'chương về quá trình viết và rà soát'],
   ]),
 
   bi(

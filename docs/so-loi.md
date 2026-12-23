@@ -4631,3 +4631,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** luật dời vào `scripts/lib/ten-khoa.mjs`, cả hai cùng gọi; `scripts/ten-khoa.test.mjs` vào `npm test`.
 - **Ảnh hưởng:** chỉ là cảnh báo sai, dữ liệu không hỏng.
 - **Bài học:** bộ kiểm báo trước cho một bước khác thì phải dùng chung mã với bước đó.
+
+## 23/12/2026 — Dòng nguồn FLM ở vế tiếng Anh bị cụt, mất số buổi và tên chủ đề (ENCUT2312)
+- **Triệu chứng:** PFP191, EEI101, SDI101m, NWC204: vế EN chỉ còn "Source: FLM · Syllabus … of 21/08/2026", vế VI vẫn đủ. 157 dòng.
+- **Nguyên nhân:** `NGUON` đổi thành `'EN|||VI'` trong đợt dịch câu lặp, nhưng 122 chỗ nối thêm chữ phía sau; `ve()` coi phần nối là của vế VI.
+- **Cách sửa:** tách `NGUON_EN` / `NGUON_VI`. Đã so 469 dòng nguồn EN với VI: số và phần trích khớp hết. `scripts/hai-thu-tieng.test.mjs` (trong `npm test`) báo đỏ khi nối chữ vào hằng `EN|||VI`.
+- **Ảnh hưởng:** chưa lên web. Cần seed lại bốn môn.
+- **Bài học:** đổi một hằng sang dạng hai vế thì xem hết chỗ dùng nó; so vế VI không đổi chưa đủ, phải so EN với VI.
+
+## 23/12/2026 — Hỏi theo slide: sai ngôn ngữ và gia sư không nhận được phần giảng (SLIDENGU2312)
+- **Triệu chứng:** đọc VI mà danh sách slide hiện tên tiếng Anh (khoảng 2.100 slide), gia sư nhận đoạn giảng tiếng Anh; ngoài ra 22.952 trên 34.324 slide bị máy chủ từ chối mã bộ, gia sư trả lời mà không có phần giảng.
+- **Nguyên nhân:** `docSlide()` và `doanSlide()` lấy bản đứng trước, mà khối EN đứng trước; `docSlideHoi()` chỉ nhận chữ, số và `_.-` nên bỏ "⭐ CS1", "Chapter 2 · Processes"; biểu thức dò chú thích nhảy qua `</p>`.
+- **Cách sửa:** lọc khối của ngôn ngữ kia trước khi tìm (`frontend/src/lib/motNguBai.ts`, `boNgonNguKhac`), khối đang đọc không có slide thì đọc cả bài; mã bộ nhận một dòng tới 80 ký tự; nút "Hỏi slide này" theo ngôn ngữ giao diện.
+- **Ảnh hưởng:** cần deploy cả frontend lẫn backend. Không đổi dữ liệu.
+- **Bài học:** hai đầu cùng truyền một mã thì đo trên dữ liệu thật xem bao nhiêu mã qua được, đừng chỉ thử mã mẫu trong test.

@@ -19,5 +19,8 @@ export default {
     'fde-0-6-ban-do-nang-luc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-08-ban-do-nang-luc-c6f419d5.mp4' }, defaultVideoTrack: 'VI' },
     'fde-0-5-gap-khach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-07-gap-khach-ee391a34.mp4' }, defaultVideoTrack: 'VI' },
     'fde-1-3-ngoi-canh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/01-khao-sat/01-03-ngoi-canh-0f8b5233.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-1-1-truoc-khi-gap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/01-khao-sat/01-01-truoc-khi-gap-bec31c44.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-1-7-lab-bao-cao-khao-sat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/01-khao-sat/01-07-lab-bao-cao-debd61d7.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-3-4-lam-sach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-04-lam-sach-5072f59e.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

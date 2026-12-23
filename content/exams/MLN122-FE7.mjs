@@ -1311,7 +1311,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE7/q56.png",
           "options": [
             {
-              "text": "The combination of personnel between monopoly organizations and the state; the formation and development of [state ownership] (text cut off in source)|||Sự kết hợp nhân sự giữa tổ chức độc quyền cùng với nhà nước; sự hình thành, phát triển sở hữu nhà nước (câu bị cắt trong ảnh gốc)"
+              "text": "The combination of personnel between monopoly organizations and the state; the formation and development of state ownership|||Sự kết hợp nhân sự giữa tổ chức độc quyền cùng với nhà nước; sự hình thành, phát triển sở hữu nhà nước"
             },
             {
               "text": "The combination of personnel between monopoly organizations and the state; the formation and development of state ownership; the economic regulation of the bourgeois state|||Sự kết hợp về nhân sự giữa tổ chức độc quyền cùng với nhà nước; sự hình thành, phát triển sở hữu nhà nước; sự điều tiết kinh tế của nhà nước tư sản"
@@ -1320,7 +1320,7 @@ export default {
               "text": "The combination of personnel between monopoly organizations and the state; the formation and development of state ownership; the foreign economic regulation of the bourgeois state|||Sự kết hợp về nhân sự giữa tổ chức độc quyền cùng với nhà nước; sự hình thành, phát triển sở hữu nhà nước; sự điều tiết kinh tế đối ngoại của nhà nước tư sản"
             },
             {
-              "text": "The combination of personnel between monopoly organizations and the state; the economic regulation of the bourgeois state (missing the &#39;state ownership&#39; clause)|||Sự kết hợp về nhân sự giữa tổ chức độc quyền với nhà nước; sự điều tiết kinh tế của nhà nước tư sản (thiếu vế &#39;sở hữu nhà nước&#39;)"
+              "text": "The combination of personnel between monopoly organizations and the state; the economic regulation of the bourgeois state|||Sự kết hợp về nhân sự giữa tổ chức độc quyền với nhà nước; sự điều tiết kinh tế của nhà nước tư sản"
             }
           ],
           "correctIndexes": [

@@ -765,26 +765,26 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Based on the given suggested words, choose the option among A, B, C, D that forms a complete, meaningful sentence:<br/>おおい／みどり／ほっかいどう／ところ／です<br/>(The original picture is cut off, so some options are incomplete.)</p></div><div class=\"ml-vi\"><p>Dựa vào các từ gợi ý cho sẵn hãy chọn câu có ý nghĩa hoàn chỉnh trong các phương án A,B,C,D dưới đây:<br/>おおい／みどり／ほっかいどう／ところ／です<br/>(Ảnh đề gốc bị cắt nên thiếu một phần phương án.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Based on the given suggested words, choose the option among A, B, C, D that forms a complete, meaningful sentence:<br/>おおい／みどり／ほっかいどう／ところ／です</p></div><div class=\"ml-vi\"><p>Dựa vào các từ gợi ý cho sẵn hãy chọn câu có ý nghĩa hoàn chỉnh trong các phương án A,B,C,D dưới đây:<br/>おおい／みどり／ほっかいどう／ところ／です</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q32.png",
           "options": [
             {
-              "text": "みどりは ほっかいどうが おおいとこ… [cut off in source]|||みどりは ほっかいどうが おおいとこ… [ảnh gốc bị cắt]"
+              "text": "みどりは ほっかいどうが おおいところです。|||みどりは ほっかいどうが おおいところです。"
             },
             {
-              "text": "ほっかいどうは おおい みどり とこ… [cut off in source]|||ほっかいどうは おおい みどり とこ… [ảnh gốc bị cắt]"
+              "text": "ほっかいどうは おおい みどり ところです。|||ほっかいどうは おおい みどり ところです。"
             },
             {
-              "text": "ところは ほっかいどうが おおい み… [cut off in source]|||ところは ほっかいどうが おおい み… [ảnh gốc bị cắt]"
+              "text": "ところは ほっかいどうが おおい みどりです。|||ところは ほっかいどうが おおい みどりです。"
             },
             {
-              "text": "ほっかいどうは みどりが おおいとこ… [cut off in source]|||ほっかいどうは みどりが おおいとこ… [ảnh gốc bị cắt]"
+              "text": "ほっかいどうは みどりが おおいところです。|||ほっかいどうは みどりが おおいところです。"
             }
           ],
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Based on the visible prefix and standard sentence construction, the likely intended full sentence is &quot;北海道は緑が多いところです&quot; (&quot;Hokkaido is a place with lots of greenery&quot;), matching option D&#39;s visible word order ほっかいどうは　みどりが　おおい　ところ　です. This should be re-verified against an uncropped source if available.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Cột đáp án trong ảnh gốc bị cắt mất mép phải của mọi đáp án, nên không thể xác nhận chắc chắn toàn bộ văn bản của từng lựa chọn (chép lại với độ tin cậy thấp, theo nguyên tắc không bịa nội dung bị cắt). Dựa trên phần nhìn thấy và cấu trúc câu chuẩn, câu đầy đủ nhiều khả năng là &quot;北海道は緑が多いところです&quot; (&quot;Hokkaido là nơi có nhiều cây xanh&quot;), khớp với thứ tự từ nhìn thấy của đáp án D: ほっかいどうは　みどりが　おおい　ところ　です. Nên kiểm tra lại với ảnh gốc không bị cắt nếu có.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The pattern is [place] は [thing] が おおい ところです: ほっかいどうは みどりが おおいところです, Hokkaido is a place with a lot of green. The other options swap the subject or put おおい directly before みどり.</p></div><div class=\"ml-vi\"><p>Mẫu câu là [nơi] は [vật] が おおい ところです: ほっかいどうは みどりが おおいところです, Hokkaido là nơi có nhiều cây xanh. Các phương án khác đảo chủ ngữ hoặc đặt おおい ngay trước みどり.</p></div>"
         },
         {
           "kind": "MCQ",

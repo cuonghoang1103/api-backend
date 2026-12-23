@@ -7,7 +7,7 @@ const LOAI = [
   ['vỡ mã UTF-8', /Ã[\u0080-\u00bf]|â€|áº|á»|Æ°|ï»¿|ãƒ|\ufffd/],
   ['ký tự phông riêng', /[\ue000-\uf8ff]/],
   ['thẻ định dạng hiện thành chữ', /&lt;(b|em|strong)&gt;(?:(?!&lt;)[\s\S]){1,400}&lt;\/\1&gt;/],
-  ['lời ghi của người chép đề', /source (?:image|screenshot|scan)\b|TRUNCATED HERE|not (?:captured|visible) in|ảnh nguồn|\bq\d+\.png\b(?![^<]*>)/i],
+  ['lời ghi của người chép đề', /source (?:image|screenshot|scan)\b|TRUNCATED HERE|cut off in source|not (?:captured|visible) in|ảnh nguồn|\bq\d+\.png\b(?![^<]*>)/i],
   ['công thức vỡ vì \\ne thành xuống dòng', /\$[^$<\n]*(?:<br\s*\/?>|\n)e-?\d[^$<]*\$/],
 ];
 /** Môn dạy HTML hay web thì `<b>…</b>` hiện thành chữ là chủ ý. */

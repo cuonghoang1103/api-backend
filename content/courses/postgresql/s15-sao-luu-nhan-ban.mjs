@@ -148,7 +148,7 @@ pg_restore -d db --data-only custom.dump     <span class="tok-comment"># chỉ d
 <div class="ml-en">
 <span class="eyebrow">Chapter 15 · Lesson 15.2 · Phase 4 — In production</span>
 <h2>The log that everything else is built on</h2>
-<p class="lead">Before PostgreSQL changes a data page, it writes a record describing the change to the <strong>Write-Ahead Log</strong> and flushes that to disk. Only then may the page itself be modified, and the page can be written back lazily. That ordering — log first, data later — is what makes <code>COMMIT</code> mean something after a power cut, and it is also the raw material for replication and point-in-time recovery.</p>
+<p class="lead">PostgreSQL changes a data page in memory first, and with it writes a record describing the change to the <strong>Write-Ahead Log</strong>. That record must be flushed to disk before the changed page may be written to its data file, so the page itself can be written back lazily. That ordering — log first, data later — is what makes <code>COMMIT</code> mean something after a power cut, and it is also the raw material for replication and point-in-time recovery.</p>
 
 <h3>Look at it</h3>
 <pre><code class="language-sql"><span class="tok-keyword">SHOW</span> wal_level;
@@ -209,7 +209,7 @@ archive_command = <span class="tok-string">'test ! -f /mnt/wal/%f &amp;&amp; cp 
 <div class="ml-vi">
 <span class="eyebrow">Chương 15 · Bài 15.2 · Giai đoạn 4 — Trên production</span>
 <h2>Cuốn nhật ký mà mọi thứ khác dựng trên đó</h2>
-<p class="lead">Trước khi PostgreSQL đổi một trang dữ liệu, nó ghi một bản ghi mô tả thay đổi đó vào <strong>Write-Ahead Log</strong> rồi ĐẨY XUỐNG ĐĨA. Chỉ sau đó trang dữ liệu mới được phép sửa, và trang đó có thể được ghi lại một cách thong thả. Chính cái THỨ TỰ ấy — log trước, dữ liệu sau — làm cho <code>COMMIT</code> có ý nghĩa sau một cú mất điện, và nó cũng là nguyên liệu thô cho nhân bản và khôi phục theo thời điểm.</p>
+<p class="lead">PostgreSQL sửa trang dữ liệu trong bộ nhớ trước, và kèm theo đó ghi một bản ghi mô tả thay đổi vào <strong>Write-Ahead Log</strong>. Bản ghi này phải được ĐẨY XUỐNG ĐĨA rồi thì trang đã sửa mới được ghi xuống tệp dữ liệu, nên bản thân trang có thể ghi lại một cách thong thả. Chính cái THỨ TỰ ấy — log trước, dữ liệu sau — làm cho <code>COMMIT</code> có ý nghĩa sau một cú mất điện, và nó cũng là nguyên liệu thô cho nhân bản và khôi phục theo thời điểm.</p>
 
 <h3>Nhìn nó</h3>
 <pre><code class="language-sql"><span class="tok-keyword">SHOW</span> wal_level;
@@ -639,7 +639,7 @@ Time: 4.480 ms</div>
             question: 'What does "write-ahead" in Write-Ahead Log actually mean?|||"Write-ahead" trong Write-Ahead Log thực chất nghĩa là gì?',
             options: [
               'Data pages are flushed to disk before the change is recorded in `pg_wal`|||Trang dữ liệu được ghi xuống đĩa trước khi thay đổi được lưu vào `pg_wal`',
-              'Changes are written to `pg_wal` and flushed to disk before modifying data pages|||Thay đổi được ghi vào `pg_wal` và đẩy xuống đĩa trước khi trang dữ liệu bị sửa',
+              'Changes are flushed to `pg_wal` on disk before the modified data pages are written out|||Thay đổi được đẩy xuống `pg_wal` trên đĩa trước khi trang dữ liệu đã sửa được ghi xuống',
               'Changes are streamed to a replica before `COMMIT` writes them to local disk|||Thay đổi được gửi sang bản sao trước khi `COMMIT` ghi xuống đĩa máy chính',
               'Multiple `COMMIT` operations are batched in memory before flushing to disk|||Nhiều lệnh `COMMIT` được gom lô trong bộ nhớ rồi mới ghi đồng loạt xuống đĩa',
             ],

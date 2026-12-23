@@ -4540,3 +4540,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `soMu()` ghi 2⁵³, x₁ khi toàn số, còn lại ghi `^` và `_` (2^(32−p), e^x, x_i); dùng cả ở `cauHoi.ts`. `gon()` chừa các ký hiệu trên ra. Thêm một phép thử. Bản soát thêm: chữ dính ngay sau chỉ số thì chèn "·" hoặc dấu cách (`noiMu()`: z_α·σ, log_b a, ∫_a^b e^x dx), bỏ trần 24 ký tự, chỉ số "th" như V_th không còn bị coi là "1st".
 - **Ảnh hưởng:** 996 lượt rút của các môn toán, xác suất, vật lý, mạng hiện sai công thức; so 93.640 lượt trước và sau, không mất chữ nào, hai bài thêm được một mục. Cần chạy lại bước đổ bảng xem trước.
 - **Bài học:** đưa HTML về chữ thường thì thẻ nào mang nghĩa phải đổi sang ký hiệu tương đương, không bỏ đi.
+
+## 23/12/2026 — Quiz, bài và đề PostgreSQL, Redis, Java nói sai bốn ý (QUIZPG2312)
+- **Triệu chứng:** đáp án đúng ghi "log xuống đĩa rồi mới được sửa trang dữ liệu"; "chỉ `VACUUM FULL` mới trả chỗ cho hệ điều hành"; "phiên `idle in transaction` nào cũng ghim ảnh chụp"; "`numeric` làm tròn nửa lên". Đề FE còn bảo chữa phiên ngồi im bằng `pg_cancel_backend`. Redis nói `SET k 42` luôn dùng đối tượng chung; Java nói đối tượng bằng đúng nửa vùng G1 là humongous.
+- **Nguyên nhân:** câu rút gọn trong bài gốc bị chép sang lời giảng, quiz, Code Lab và đề thi, không ai chạy thử từng ý.
+- **Cách sửa:** kiểm bằng PostgreSQL 18.4 và 14.19, Redis 8.2.2, JDK 21 rồi sửa đúng câu trong `content/courses/{postgresql,redis,java-core-chuyen-sau,spring-boot,system-design,van-hanh-he-thong-lon}`, `content/exams/POSTGRESQL-{PT1,PT3,FE}.mjs`, Code Lab PostgreSQL 11.2 và 14.4.
+- **Ảnh hưởng:** không câu nào đổi chữ cái đáp án đúng. Cần seed lại các khoá, đề và Code Lab trên. Video nói theo ý cũ đã ghi vào danh sách video cần sửa.
+- **Bài học:** "luôn", "chỉ", "mọi" trong đáp án thì phải thử trường hợp ngược lại; ý phụ thuộc phiên bản thì ghi phiên bản.

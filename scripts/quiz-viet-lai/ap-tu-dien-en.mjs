@@ -1,8 +1,9 @@
 // Áp tu-dien-en.mjs vào mã nguồn, CHỈ ở vế tiếng Anh của thân bài.
-//   node scripts/quiz-viet-lai/ap-tu-dien-en.mjs [khoá …] [--ghi] [--tach]   (--tach: đoạn dùng chung ghi thành 'EN|||VI', khoá phải có ve() lúc ghép hai khối)
+//   node scripts/quiz-viet-lai/ap-tu-dien-en.mjs [khoá …] [--ghi] [--tach] [--tu tep.json]   (--tach: đoạn dùng chung ghi thành 'EN|||VI', khoá phải có ve() lúc ghép hai khối)
+// --tu: dùng bản dịch tay { khoá: { 'nguyên đoạn': 'English' } } thay cho tu-dien-en.mjs; bản dịch mở đầu bằng ⌫ thì nuốt khoảng trắng đứng trước đoạn.
 // Biết một đoạn thuộc vế nào: mốc ml-en/ml-vi ngay trong chuỗi, bên trái "|||", hoặc dựng khoá ra rồi tìm chính đoạn đó (kèm chữ quanh nó) trong
 // các khối ml-en và ml-vi. Đoạn có mặt ở CẢ HAI vế (hằng số, hàm dựng thẻ dùng chung) không đụng tới: in ra để tách tay. Xong phải so vế VI với bản gốc.
-import { readdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { cayTep } from './chung.mjs';
@@ -11,8 +12,9 @@ import * as acorn from 'acorn';
 
 const GOC = path.resolve(import.meta.dirname, '../..');
 const VI = /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]/i;
-const GHI = process.argv.includes('--ghi'); const TACH = process.argv.includes('--tach'); const chon = process.argv.slice(2).filter((x) => !x.startsWith('--'));
-const khoa = chon.length ? chon : ['courses', 'academy'].flatMap((a) => readdirSync(path.join(GOC, 'content', a)).filter((f) => f.endsWith('.mjs')).map((f) => `${a}/${f.slice(0, -4)}`));
+const GHI = process.argv.includes('--ghi'); const TACH = process.argv.includes('--tach'); const iTu = process.argv.indexOf('--tu'); const TU = iTu > 0 ? JSON.parse(readFileSync(process.argv[iTu + 1], 'utf8')) : null; const chon = process.argv.slice(2).filter((x, i) => !x.startsWith('--') && i + 2 !== iTu + 1);
+const dich = (k, t) => (TU ? TU[k] && Object.hasOwn(TU[k], t.trim()) && TU[k][t.trim()] : dichDoan(k, t));
+const khoa = chon.length ? chon : TU ? Object.keys(TU) : ['courses', 'academy'].flatMap((a) => readdirSync(path.join(GOC, 'content', a)).filter((f) => f.endsWith('.mjs')).map((f) => `${a}/${f.slice(0, -4)}`));
 /** Tách thân bài thành phần ngoài + ml-en và phần ml-vi. */
 function tachVe(h) {
   const re = /<(\/?)(div|span|section|p)\b([^>]*)>/g; let m; let ten = null, sau = 0, dau = 0, ngon = ''; const ra = { en: [], vi: [] };
@@ -38,11 +40,11 @@ for (const k of khoa) {
       return nho.get(A);
     };
     for (const [a, b, q, A = a, B = b] of lit) {
-      const s = chu.slice(a, b); if (!VI.test(s)) continue;
+      const s = chu.slice(a, b); if (!TU && !VI.test(s)) continue;
       const moc = [...chu.slice(A, B).matchAll(/ml-(en|vi)\\?"/g)].map((m) => [m.index + A - a, m[1]]); const song = moc.length > 0;
       for (const m of s.matchAll(/(?<=>|^|\\n|\n|\|\|\|)(?:(?!\\n|\|\|\|)[^<>\n])+/g)) {
-        const t = m[0]; if (!VI.test(t)) continue;
-        const that = t.replace(/\\(['"`$\\])/g, '$1'); const d = dichDoan(k, that); if (!d) continue;
+        const t = m[0]; if (!TU && !VI.test(t)) continue;
+        const that = t.replace(/\\(['"`$\\])/g, '$1'); let d = dich(k, that); if (!d) continue;
         let ngon;
         if (s.startsWith('|||', m.index + t.length)) ngon = 'en'; else if (s.slice(0, m.index).endsWith('|||')) ngon = 'vi';
         else if (song) ngon = moc.filter((x) => x[0] < m.index).at(-1)?.[1];
@@ -53,7 +55,7 @@ for (const k of khoa) {
         }
         if (ngon === 'vi') continue;
         if (ngon === 'chung' && !TACH) { (chung[k] ??= new Map()).set(that.trim(), path.relative(GOC, tep) + ':' + chu.slice(0, a + m.index).split('\n').length); continue; }
-        const dau = t.match(/^\s*/)[0].length; const cuoi = t.match(/\s*$/)[0].length;
+        const dau = d.startsWith('⌫') ? 0 : t.match(/^\s*/)[0].length; d = d.replace(/^⌫/, ''); const cuoi = t.match(/\s*$/)[0].length;
         const M = sua.get(tep) ?? sua.set(tep, { chu, X: new Map() }).get(tep);
         if (!M.X.has(a + m.index)) { M.X.set(a + m.index, [a + m.index + dau, a + m.index + t.length - cuoi, (ngon === 'chung' ? d + '|||' + that.trim() : d).replace(/\\/g, '\\\\').split(q).join('\\' + q)]); dem[k] = (dem[k] || 0) + 1; }
       }

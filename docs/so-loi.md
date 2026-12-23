@@ -9,6 +9,13 @@
 
 
 
+### 23/12/2026 — Chủ đề mùa — admin bật mà web không đổi gì suốt hai tuần (MUAUIV22312)
+- **Triệu chứng:** trang quản trị báo đã lưu "tự động, áp cho mọi người", `<html>` có `data-mua="dong"` nhưng không có tuyết ở trang nào.
+- **Nguyên nhân:** khi làm giao diện mới (06/12), `ChuDeMuaHost.tsx` thêm `|| uiV2` nên trả null ở mọi trang mới, và `ui-v2.css` giấu canvas cũ. Không có test nào nối "admin bật" với "có hiệu ứng trên trang".
+- **Cách sửa:** luật dựng lớp nằm ở một hàm có test (`lopMuaCanDung`); viết lớp riêng cho giao diện mới (`components/chuDeMua/v2`): tuyết, tuyết đọng, Noel, Năm mới, âm thanh.
+- **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
+- **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
+
 ### 23/12/2026 — Khoá FDE Chương 3 — câu trả lời của PostgreSQL chép theo trí nhớ, tài khoản xin ở bài đầu không chạy nổi bài sau (FDEC32312)
 - **Triệu chứng:** bài 3.1 ghi `DELETE` trả về `permission denied`, chạy thật ra `cannot execute DELETE in a read-only transaction`; `lam_sach.py` ở 3.4 đọc bảng `customers` mà email ở 3.1 không xin; `19000.50` và `-5000` bị đoán thành số khác mà bốn phép kiểm vẫn báo đạt; `NOLOGIN` không dừng câu đang chạy; `che.py` quên đặt khoá thì dùng khoá in sẵn trong code.
 - **Nguyên nhân:** chỉ mã Python được chạy tự động; phần PostgreSQL chỉ thử là chạy được chứ không so câu trả lời. Không ai lấy quyền đã xin rồi chạy lại chương trình của các bài sau.

@@ -12,3 +12,9 @@ it('yêu cầu đổi của admin: khoá hoặc giá trị lạ thì từ chối
   assert.deepEqual(docVoKhoa({ nhat: 'cu' }), { nhat: 'cu' });
   for (const x of [null, 'cu', [], {}, { nhat: 'v2' }, { phap: 'cu' }, { nhat: 'cu', la: 'moi' }]) assert.equal(docVoKhoa(x), null);
 });
+
+it('lễ: cài đặt cũ chưa có ⇒ tự bật theo ngày; giá trị lạ ⇒ tự bật; đổi mùa không mất lựa chọn lễ', () => {
+  assert.equal(chuanHoaGiaoDien({ chuDeMacDinh: 'tuDong', epTatCa: true }).leHoi, 'tuDong');
+  assert.equal(chuanHoaGiaoDien({ leHoi: 'tet' }).leHoi, 'tuDong');
+  assert.equal(chuanHoaGiaoDien({ ...chuanHoaGiaoDien({ leHoi: 'tat' }), chuDeMacDinh: 'dong' }).leHoi, 'tat');
+});

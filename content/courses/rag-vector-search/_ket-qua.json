@@ -315,17 +315,24 @@
   ]
  },
  "2-6-kiem": {
-  "bam": "3f8f42c0f4a6b8",
+  "bam": "938abf627766b7",
   "ra": [
    "$ uv run check.py\nmissing: set()\ntoo many: set()\n297 compared, different text: [], different labels: []",
    "$ uv run check.py\nmissing: set()\ntoo many: set()\n297 compared, different text: [], different labels: []"
   ]
  },
- "2-6-do": {
-  "bam": "bba22f85a64ae2",
+ "2-6-test": {
+  "bam": "65f7f901b06c81",
   "ra": [
-   "$ uv run evaluate.py data/questions.csv\nchunks: tutorial 281, ours 359\n            tutorial -> ours     (95%)         wins : losses\nnormal            19 -> 26 of 28   77% to 98%      7 : 0, by chance 2%\ntyped badly        2 ->  2 of 16    3% to 36%      1 : 1, by chance 100%\ndate               7 ->  9 of 9    70% to 100%     2 : 0, by chance 50%\naccess             2 ->  2 of 2    34% to 100%     0 : 0, by chance 100%\n$ uv run evaluate.py data/locked.csv\nchunks: tutorial 281, ours 359\n            tutorial -> ours     (95%)         wins : losses\nnormal            22 -> 24 of 28   69% to 94%      3 : 1, by chance 62%\ntyped badly        3 ->  4 of 16   10% to 49%      2 : 1, by chance 100%\ndate              10 -> 10 of 13   50% to 92%      1 : 1, by chance 100%\naccess             2 ->  2 of 2    34% to 100%     0 : 0, by chance 100%",
-   "$ uv run evaluate.py data/questions.csv\nchunks: tutorial 281, ours 359\n            tutorial -> ours     (95%)         wins : losses\nnormal            19 -> 26 of 28   77% to 98%      7 : 0, by chance 2%\ntyped badly        2 ->  2 of 16    3% to 36%      1 : 1, by chance 100%\ndate               7 ->  9 of 9    70% to 100%     2 : 0, by chance 50%\naccess             2 ->  2 of 2    34% to 100%     0 : 0, by chance 100%\n$ uv run evaluate.py data/locked.csv\nchunks: tutorial 281, ours 359\n            tutorial -> ours     (95%)         wins : losses\nnormal            22 -> 24 of 28   69% to 94%      3 : 1, by chance 62%\ntyped badly        3 ->  4 of 16   10% to 49%      2 : 1, by chance 100%\ndate              10 -> 10 of 13   50% to 92%      1 : 1, by chance 100%\naccess             2 ->  2 of 2    34% to 100%     0 : 0, by chance 100%"
+   "$ uv run pytest -q test_ingest.py\n.......                                                                  [100%]\n7 passed in …s",
+   "$ uv run pytest -q test_ingest.py\n.......                                                                  [100%]\n7 passed in …s"
+  ]
+ },
+ "2-6-do": {
+  "bam": "4567b938a0a6ae",
+  "ra": [
+   "$ uv run evaluate.py data/questions.csv\nnormal of 28      hits      (95%)     with expired\n  tutorial         19    49% to 82%        12\n  our cut          26    77% to 98%        20      7 : 0, by chance 2%\n  our cut + sieve  26    77% to 98%         0      7 : 0, by chance 2%\ntyped badly of 16 hits      (95%)     with expired\n  tutorial          2     3% to 36%         2\n  our cut           1     1% to 28%         1      0 : 1, by chance 100%\n  our cut + sieve   2     3% to 36%         0      1 : 1, by chance 100%\ndate of 9         hits      (95%)     with expired\n  tutorial          7    45% to 94%         4\n  our cut           9    70% to 100%        8      2 : 0, by chance 50%\n  our cut + sieve   9    70% to 100%        0      2 : 0, by chance 50%\n$ uv run evaluate.py data/locked.csv\nnormal of 28      hits      (95%)     with expired\n  tutorial         22    60% to 90%         8\n  our cut          23    64% to 92%        18      2 : 1, by chance 100%\n  our cut + sieve  24    69% to 94%         0      3 : 1, by chance 62%\ntyped badly of 16 hits      (95%)     with expired\n  tutorial          3     7% to 43%         2\n  our cut           4    10% to 49%         3      2 : 1, by chance 100%\n  our cut + sieve   4    10% to 49%         0      2 : 1, by chance 100%\ndate of 13        hits      (95%)     with expired\n  tutorial         10    50% to 92%         8\n  our cut          10    50% to 92%         7      1 : 1, by chance 100%\n  our cut + sieve  10    50% to 92%         0      1 : 1, by chance 100%",
+   "$ uv run evaluate.py data/questions.csv\nnormal of 28      hits      (95%)     with expired\n  tutorial         19    49% to 82%        12\n  our cut          26    77% to 98%        20      7 : 0, by chance 2%\n  our cut + sieve  26    77% to 98%         0      7 : 0, by chance 2%\ntyped badly of 16 hits      (95%)     with expired\n  tutorial          2     3% to 36%         2\n  our cut           1     1% to 28%         1      0 : 1, by chance 100%\n  our cut + sieve   2     3% to 36%         0      1 : 1, by chance 100%\ndate of 9         hits      (95%)     with expired\n  tutorial          7    45% to 94%         4\n  our cut           9    70% to 100%        8      2 : 0, by chance 50%\n  our cut + sieve   9    70% to 100%        0      2 : 0, by chance 50%\n$ uv run evaluate.py data/locked.csv\nnormal of 28      hits      (95%)     with expired\n  tutorial         22    60% to 90%         8\n  our cut          23    64% to 92%        18      2 : 1, by chance 100%\n  our cut + sieve  24    69% to 94%         0      3 : 1, by chance 62%\ntyped badly of 16 hits      (95%)     with expired\n  tutorial          3     7% to 43%         2\n  our cut           4    10% to 49%         3      2 : 1, by chance 100%\n  our cut + sieve   4    10% to 49%         0      2 : 1, by chance 100%\ndate of 13        hits      (95%)     with expired\n  tutorial         10    50% to 92%         8\n  our cut          10    50% to 92%         7      1 : 1, by chance 100%\n  our cut + sieve  10    50% to 92%         0      1 : 1, by chance 100%"
   ]
  }
 }

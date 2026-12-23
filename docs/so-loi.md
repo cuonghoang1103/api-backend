@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Khoá RAG Chương 2 — đo hai thay đổi cùng lúc, và tệp để trống ngày vẫn vào kho (RAGCH22312)
+- **Triệu chứng:** Lab 2.6 so "bài hướng dẫn" với "cắt mới kèm sàng" rồi khen cách cắt, trong khi hai thứ đổi cùng lúc. Dòng câu theo ngày 10 và 10 làm tưởng nhãn ngày vô ích. `ingest.py` nhận `tu_ngay:` để trống, đoạn đó có hiệu lực mãi mãi, đúng cái bẫy bài 2.4 cảnh báo. Bài viết "lọc trước khi xếp hạng" trong khi mã xếp hạng rồi mới lọc.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s02-cat-doan.mjs`, `_ma.mjs`: thước đo chỉ hỏi "có chữ đúng không"; ngày là chuỗi nên chuỗi rỗng nhỏ hơn mọi ngày.
+- **Cách sửa:** `evaluate.py` in ba dòng, mỗi dòng đổi một thứ, thêm cột đếm câu trúng mà có đoạn hết hiệu lực nằm cạnh; `rule()` gọi `date.fromisoformat`, kèm 7 test; sửa câu chữ thành "trước khi lấy năm đoạn đầu" và nhắc `WHERE` trước `LIMIT`.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** một thước đo đứng yên có thể vì nó không đo đúng chuyện mình vừa sửa; và ngày trống phải bị chặn ở cửa vào.
+
 ### 23/12/2026 — Khoá RAG Chương 1 — đáp án lab phạm đúng cái bẫy của bài trước, quiz sai chuyện bàn phím Mac (RAGCH12312)
 - **Triệu chứng:** `decide.py` (Lab 1.5) đặt khoá bộ nhớ đệm thiếu phiên bản mô hình, trong khi bài 1.4 dạy phải có. Quiz 1.6 câu 5 nói chữ gõ trên Mac ra dạng NFD, trong khi bàn phím Mac gõ ra NFC.
 - **Nguyên nhân:** `content/courses/rag-vector-search/s01-embedding.mjs`: viết lab sau mà không đối chiếu với luật của bài trước; chuyện NFD viết theo trí nhớ (đúng ra là tên tệp và chữ chép từ PDF).

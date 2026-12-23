@@ -739,6 +739,10 @@ def rule(id: str, source: str, text: str, **more) -> Passage:
         "access": "moi-nguoi",
         "binding": True,
     } | more
+    # ⟦no date, no entry: an empty or wrong date stops the program|||không ngày thì không vào: ngày trống hay sai là dừng⟧
+    start = date.fromisoformat(meta["valid_from"])
+    if meta["valid_to"] and date.fromisoformat(meta["valid_to"]) < start:
+        raise ValueError(f"{id} ends before it begins")
     return Passage(id, source, title.strip(" :"), body.strip(), **meta)
 
 
@@ -785,9 +789,9 @@ def later_laws() -> list[Passage]:
     return result
 
 
-def handbook() -> list[Passage]:
+def handbook(folder: Path = Path("data/handbook")) -> list[Passage]:
     result = []
-    for file in sorted(Path("data/handbook").glob("*.md")):
+    for file in sorted(folder.glob("*.md")):
         _, head, text = file.read_text("utf-8").split("---\\n", 2)
         h = {k: v.strip() for k, v in (x.split(":", 1) for x in head.splitlines())}
         for part in re.split(r"(?m)^## ", text)[1:]:

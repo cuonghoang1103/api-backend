@@ -67,7 +67,7 @@ big = judge("whole documents", documents())
 rules = judge("one rule each", [p.full for p in passages()])
 print("one rule against whole documents:", verdict(rules, big))
 ` }, lenh: 'uv run three_sizes.py' }),
-    p('The column “whole” says for how many questions the evidence is complete in **some** chunk: this is the ceiling, before any search. “In prompt” says how many of them arrive. We will look at these two columns throughout the chapter: the first shows what the knife has destroyed, the second what the search has not found.', 'Cột “whole” cho biết với bao nhiêu câu hỏi thì bằng chứng còn trọn vẹn trong **một đoạn nào đó**: đó là mức trần, chưa tính tìm kiếm. “In prompt” cho biết bao nhiêu câu tới được lời hỏi. Cả chương này ta nhìn hai cột đó: cột đầu cho thấy con dao đã phá mất gì, cột sau cho thấy tìm kiếm đã bỏ sót gì.'),
+    p('The column “whole” says for how many questions the evidence is complete in **some** chunk: this is the ceiling, before any search. “In prompt” says how many of them arrive. We will look at these two columns throughout the chapter: the first shows what the knife has destroyed, the second what the search has not found. (The rules of the game are hard for whole documents: a law of 47,000 pieces can never fit into 1,500. But that is the point.)', 'Cột “whole” cho biết với bao nhiêu câu hỏi thì bằng chứng còn trọn vẹn trong **một đoạn nào đó**: đó là mức trần, chưa tính tìm kiếm. “In prompt” cho biết bao nhiêu câu tới được lời hỏi. Cả chương này ta nhìn hai cột đó: cột đầu cho thấy con dao đã phá mất gì, cột sau cho thấy tìm kiếm đã bỏ sót gì. (Luật chơi này khắt khe với tài liệu nguyên: bộ luật 47.000 mảnh thì không bao giờ vừa 1.500. Nhưng ý của ta đúng là vậy.)'),
     bay(['a longer limit repairs only one half', 'giới hạn dài hơn chỉ chữa được một nửa'], 'There are embedding models that read 8,000 word pieces and more. Then nothing is cut off any more, but the other two problems remain: one dot for forty subjects, and a prompt full of text that has nothing to do with the question. Long limits are good for long articles, not for whole books.', 'Có những mô hình embedding đọc được 8.000 mảnh chữ hoặc hơn. Khi đó không còn bị cắt cụt, nhưng hai chuyện kia vẫn còn: một chấm cho bốn mươi chủ đề, và lời hỏi đầy những chữ chẳng liên quan. Giới hạn dài thì tốt cho điều luật dài, không phải cho cả quyển sách.'),
     kexau('If only the beginning of a document is read, then the beginning decides how it is found. Somebody can put a harmless first page in front (“Canteen menu”), and on page 30 stands what nobody should find: your check, which also looks only at the search results, never sees it.\nDefence: count what you have read. For every document the sum of its chunks must be as long as the document; a difference is an error that stops the program, not a line in the log.', 'Nếu chỉ phần đầu của tài liệu được đọc, thì phần đầu quyết định nó được tìm thấy thế nào. Ai đó đặt một trang đầu vô hại lên trước (“Thực đơn căng tin”), còn trang 30 ghi thứ không ai nên thấy: phép kiểm của bạn, vốn cũng chỉ nhìn kết quả tìm, không bao giờ gặp nó.\nCách phòng: đếm phần đã đọc. Với mỗi tài liệu, tổng các đoạn phải dài bằng tài liệu; lệch là lỗi làm dừng chương trình, không phải một dòng trong nhật ký.'),
   ],
@@ -357,7 +357,7 @@ for name, body in sections(text):
 const B4 = bai({
   so: '2.4', slug: 'rag-2-4-metadata-chunk', ten: ['Attaching metadata to chunks', 'Gắn metadata vào từng đoạn'],
   h2: ['A label on every jar', 'Lọ nào cũng phải dán nhãn'],
-  moTa: 'Mỗi đoạn mang theo nguồn, ngày bắt đầu và hết hiệu lực, ai được đọc, có phải quy định không; lọc bằng vài dòng mã trước khi xếp hạng; đo trên bộ câu hỏi: quy định hết hạn và sổ kỷ luật biến mất khỏi năm hạng đầu; vì sao đây là yêu cầu bắt buộc chứ không phải cải tiến cần thắng thống kê.',
+  moTa: 'Mỗi đoạn mang theo nguồn, ngày bắt đầu và hết hiệu lực, ai được đọc, có phải quy định không; lọc bằng vài dòng mã trước khi lấy năm đoạn đầu; đo trên bộ câu hỏi: quy định hết hạn và sổ kỷ luật biến mất khỏi năm hạng đầu; vì sao đây là yêu cầu bắt buộc chứ không phải cải tiến cần thắng thống kê.',
   lead: ['In the kitchen there are two jars with white powder. The powder does not tell you which one is sugar. With passages it is the same: “Employees who marry get 3 days” and “get 5 days” look alike, sound alike, and have nearly the same vector. What makes the difference is not in the text. It is on the label.', 'Trong bếp có hai lọ bột trắng. Nhìn bột thì không biết lọ nào là đường. Các đoạn cũng vậy: “Nhân viên kết hôn được nghỉ 3 ngày” và “được nghỉ 5 ngày” trông giống nhau, nghe giống nhau, vector gần như một. Chỗ khác nhau không nằm trong chữ. Nó nằm trên nhãn.'],
   khoi: [
     h('1. What belongs on the label', '1. Trên nhãn ghi gì'),
@@ -367,7 +367,7 @@ const B4 = bai({
       ['`access`', '`nhan-su`', ['who may read it', 'ai được đọc']],
       ['`binding`', '`False`', ['a chat message is no rule', 'tin nhắn trong nhóm chat không phải quy định']]),
     p('Each chunk inherits the label of its document. If an article is cut into four pieces, all four carry the same dates. And the label is **not** part of the text that becomes a vector: thanks to this a new date costs no new calculation (Lesson 1.4). In a vector, “2024-01-01” would only be a few more word pieces, not a border that nothing may cross.', 'Mỗi đoạn thừa hưởng nhãn của tài liệu. Một điều cắt làm bốn mẩu thì cả bốn mang cùng ngày. Và nhãn **không** nằm trong phần chữ đem tính vector: nhờ vậy đổi ngày không tốn lần tính nào (Bài 1.4). Trong vector, “2024-01-01” chỉ là thêm vài mảnh chữ, không phải một ranh giới cấm vượt.'),
-    h('2. Sieve first, then rank', '2. Lọc trước, xếp hạng sau'),
+    h('2. Sieve before you take the best five', '2. Lọc trước khi lấy năm đoạn đầu'),
     ma('python', MA['filters.py'].ma, 'filters.py'),
     p('Dates in the form `2026-12-23` can be compared as text, because the largest unit stands first. The day belongs to the **question**: usually it is today, but “How much was the allowance in March?” asks for another one.', 'Ngày viết dạng `2026-12-23` thì so như so chữ được, vì đơn vị lớn nhất đứng trước. Ngày là của **câu hỏi**: thường là hôm nay, nhưng “Hồi tháng Ba phụ cấp bao nhiêu?” thì hỏi ngày khác.'),
     chay({ id: '2-4-loc', co: ['data.py', 'embed.py', 'index.py', 'measure.py', 'compare.py', 'filters.py'], tep: { 'with_labels.py': `
@@ -404,7 +404,7 @@ print("first place, all kinds:", verdict(places["sieved"], places["all"], k=1))
     p('Look at the middle column first. For **half** of the normal questions something stood among the first five that was not in force: the old handbook, a repealed article, a joke from the chat. Four times it even took the first place away from the right rule. And for eight of the 48 questions a passage that only human resources may read stood among the first five. With the sieve both columns are empty, and in eight questions the right rule moves to the first place, in none it moves away: this time the sign test says “better”.', 'Nhìn cột giữa trước. Với **một nửa** số câu thường, trong năm hạng đầu có thứ không còn hiệu lực: sổ tay cũ, điều luật đã đổi, câu đùa trong nhóm chat. Bốn lần nó còn cướp luôn hạng nhất của quy định đúng. Và ở tám trên 48 câu hỏi, trong năm hạng đầu có đoạn mà chỉ phòng nhân sự được đọc. Có cái sàng thì hai cột đó trống trơn, còn ở tám câu hỏi, quy định đúng nhảy lên hạng nhất, không câu nào bị tụt: lần này phép thử dấu nói “tốt hơn”.'),
     h('3. This one does not have to win', '3. Cái này không cần phải thắng'),
     p('Until now every change had to win on the questions. The sieve is different: even if it had not improved a single place, it would stay. That a driver cannot read the disciplinary file, and that an expired rule is not quoted as valid, is a **requirement**, like the brake of a car. For requirements one number counts, and it must be zero: not one secret passage, on all questions. You test it like a program, not like a search.', 'Tới giờ, thay đổi nào cũng phải thắng trên bộ câu hỏi. Cái sàng thì khác: dù không giúp được hạng nào, nó vẫn ở lại. Tài xế không đọc được sổ kỷ luật, quy định hết hạn không bị trích như còn hiệu lực: đó là **yêu cầu bắt buộc**, giống cái phanh xe. Với yêu cầu bắt buộc thì chỉ một con số có nghĩa, và nó phải bằng không: không một đoạn kín nào, trên mọi câu hỏi. Bạn kiểm nó như kiểm một chương trình, không như chấm một cách tìm.'),
-    ul(['**Before ranking, never after.** Take the best five first and then throw out what is forbidden, and you may be left with two, or none.', '**Trước khi xếp hạng, đừng để sau.** Lấy năm đoạn tốt nhất rồi mới bỏ thứ bị cấm thì có khi còn hai, hoặc không còn gì.'],
+    ul(['**Before you take the best five, never after.** Take five first and then throw out what is forbidden, and you may be left with two, or none. Our program ranks everything, sieves, and only then takes five; with 297 passages this costs nothing. In a database the condition has to stand in `WHERE`, so that it works before `LIMIT` (Chapter 3).', '**Trước khi lấy năm đoạn đầu, đừng để sau.** Lấy năm đoạn rồi mới bỏ thứ bị cấm thì có khi còn hai, hoặc không còn gì. Chương trình của ta xếp hạng hết, lọc, rồi mới lấy năm; với 297 đoạn thì không tốn gì. Trong cơ sở dữ liệu, điều kiện phải nằm trong `WHERE`, để nó có tác dụng trước `LIMIT` (Chương 3).'],
       ['**In the program, never in the prompt.** “Please do not mention salaries” is a request to a machine that has already read them (Chapter 11).', '**Trong chương trình, đừng để trong lời hỏi.** “Xin đừng nhắc tới lương” là lời nhờ một cỗ máy đã đọc xong bảng lương (Chương 11).'],
       ['A date does not know everything. On 1 July 2027 the old Article 112 on holidays is still in force, and Law 52 adds two days to it: both passages are valid, and the answer needs both. How the model gets to know this is a matter for Chapter 7.', 'Ngày không biết hết mọi thứ. Vào ngày 01/7/2027, Điều 112 cũ về ngày lễ vẫn còn hiệu lực, và Luật 52 thêm vào hai ngày: cả hai đoạn đều đúng, và câu trả lời cần cả hai. Cho mô hình biết chuyện đó thế nào là việc của Chương 7.']),
     bay(['no date means valid for ever', 'không ghi ngày nghĩa là có hiệu lực mãi mãi'], 'A document without a date slips through every sieve that asks “is it expired?”. Turn it round: no date, no entry. The program that reads documents in must stop and ask, today, while somebody still remembers which version it was.', 'Tài liệu không ghi ngày lọt qua mọi cái sàng hỏi “hết hạn chưa?”. Hãy lật ngược lại: không có ngày thì không được vào. Chương trình nạp tài liệu phải dừng và hỏi ngay hôm nay, khi còn có người nhớ đó là bản nào.'),
@@ -466,8 +466,8 @@ try:
 except ValueError as e:
     print(e)
 ` }, lenh: 'python3 versions.py' })] },
-  tu: [['metadata', 'Facts about a text that are not in the text.', 'Thông tin về đoạn chữ mà không nằm trong đoạn chữ.', 'dữ liệu mô tả'], ['pre-filter', 'Sieving before ranking.', 'Lọc trước khi xếp hạng.', 'lọc trước'], ['requirement', 'Something that must always hold, however the numbers turn out.', 'Điều lúc nào cũng phải đúng, dù con số ra sao.', 'yêu cầu bắt buộc']],
-  chot: [['Two passages can sound alike and only one be valid: the label knows it.', 'Hai đoạn nghe như nhau mà chỉ một đoạn còn hiệu lực: nhãn biết điều đó.'], ['Sieve in the program, before ranking.', 'Lọc trong chương trình, trước khi xếp hạng.'], ['No date, no entry.', 'Không có ngày thì không được vào kho.']],
+  tu: [['metadata', 'Facts about a text that are not in the text.', 'Thông tin về đoạn chữ mà không nằm trong đoạn chữ.', 'dữ liệu mô tả'], ['pre-filter', 'Sieving before the best k are taken.', 'Lọc trước khi lấy k đoạn đầu.', 'lọc trước'], ['requirement', 'Something that must always hold, however the numbers turn out.', 'Điều lúc nào cũng phải đúng, dù con số ra sao.', 'yêu cầu bắt buộc']],
+  chot: [['Two passages can sound alike and only one be valid: the label knows it.', 'Hai đoạn nghe như nhau mà chỉ một đoạn còn hiệu lực: nhãn biết điều đó.'], ['Sieve in the program, before you take the best five.', 'Lọc trong chương trình, trước khi lấy năm đoạn đầu.'], ['No date, no entry.', 'Không có ngày thì không được vào kho.']],
   lien: [[['Python 4.3: dataclasses', 'Python 4.3: dataclass'], ['`Passage` is one.', '`Passage` là một dataclass.'], '/courses/python/learn?lessonSlug=py-4-3-dataclass']],
 });
 
@@ -601,7 +601,7 @@ print(repeated(pages()))
 const B6 = bai({
   so: '2.6', slug: 'rag-2-6-lab', ten: ['Lab: from the gazette to a collection that can be searched', 'Lab: từ bản Công báo tới một kho tìm được'],
   h2: ['Your own collection, and the first look into the drawer', 'Kho của chính bạn, và lần đầu mở ngăn kéo'],
-  moTa: 'Lab ráp cả chương: đọc Công báo, nghị quyết, luật mới và 15 tệp nội quy thành 297 đoạn có nhãn, giống hệt bản làm tay; cắt theo cấu trúc, lọc theo ngày và quyền; đấu với cách cắt trong các bài hướng dẫn trên phần tập, rồi mở phần khoá lần đầu và chỉ in con số.',
+  moTa: 'Lab ráp cả chương: đọc Công báo, nghị quyết, luật mới và 15 tệp nội quy thành 297 đoạn có nhãn, giống hệt bản làm tay; cắt theo cấu trúc, lọc theo ngày và quyền; đấu với cách cắt trong các bài hướng dẫn trên phần tập, đổi mỗi lần một thứ, rồi mở phần khoá lần đầu và chỉ in con số.',
   lead: ['Until now you have used passages that somebody else had made. At the end of this lab you do not need them any more: your program makes them out of the original files, and you can prove it.', 'Tới giờ bạn dùng những đoạn do người khác làm. Hết lab này bạn không cần chúng nữa: chương trình của bạn làm ra chúng từ các tệp gốc, và bạn chứng minh được điều đó.'],
   khoi: [
     h('1. What goes in, what comes out', '1. Đầu vào, đầu ra'),
@@ -615,14 +615,14 @@ const B6 = bai({
     h('2. How to mark your work', '2. Tự chấm điểm'),
     bang([['Points', 'Điểm'], ['For', 'Cho việc']],
       ['4', ['`check.py` says that all passages are equal, text and labels', '`check.py` báo mọi đoạn đều giống, cả chữ lẫn nhãn']],
-      ['2', ['the program stops if an article is missing or an id occurs twice', 'chương trình dừng khi thiếu một điều hoặc trùng mã']],
+      ['2', ['the program stops if an article is missing, an id occurs twice, or a file has no date (`test_ingest.py`)', 'chương trình dừng khi thiếu một điều, trùng mã, hoặc tệp không ghi ngày (`test_ingest.py`)']],
       ['2', ['the comparison on `questions.csv` runs, by kind, with interval', 'phép so trên `questions.csv` chạy được, theo từng loại câu, kèm khoảng tin cậy']],
       ['2', ['you wrote down what you expect **before** you opened `locked.csv`', 'bạn đã viết ra dự đoán **trước khi** mở `locked.csv`']]),
   ],
   lab: { phut: 150, viec: [
-    ['Write `ingest.py` with a function `collection() -> list[Passage]` that reads the original files as in the table. Use `read_pdf.py` for the gazette.', 'Viết `ingest.py` có hàm `collection() -> list[Passage]` đọc các tệp gốc theo bảng trên. Với tờ Công báo thì dùng `read_pdf.py`.'],
+    ['Write `ingest.py` with a function `collection() -> list[Passage]` that reads the original files as in the table. Use `read_pdf.py` for the gazette. No date, no entry: an empty `tu_ngay` must stop the program, and so must a date that does not exist.', 'Viết `ingest.py` có hàm `collection() -> list[Passage]` đọc các tệp gốc theo bảng trên. Với tờ Công báo thì dùng `read_pdf.py`. Không có ngày thì không được vào: `tu_ngay` để trống phải làm chương trình dừng, ngày không có thật cũng vậy.'],
     ['Write `check.py`: compare your collection with `passages()` by id: missing, too many, different text (line breaks do not count), different labels.', 'Viết `check.py`: so kho của bạn với `passages()` theo mã: thiếu, thừa, khác chữ (không tính chỗ xuống dòng), khác nhãn.'],
-    ['Write `evaluate.py <questions file>`. Two competitors with the same budget of 1,500 word pieces: the **tutorial** (documents cut with `fixed(…, 256, 64)`, no labels, no sieve) and **yours** (`pieces`, `allowed`). For each kind: hits of both, interval of yours, wins and losses with `chance`.', 'Viết `evaluate.py <tệp câu hỏi>`. Hai đối thủ, cùng ngân sách 1.500 mảnh chữ: **bài hướng dẫn** (tài liệu cắt bằng `fixed(…, 256, 64)`, không nhãn, không lọc) và **của bạn** (`pieces`, `allowed`). Với mỗi loại câu: số hit của hai bên, khoảng tin cậy của bên bạn, số câu thắng thua kèm `chance`.'],
+    ['Write `evaluate.py <questions file>`. Three ways with the same budget of 1,500 word pieces: the **tutorial** (documents cut with `fixed(…, 256, 64)`, no sieve), **our cut** (`pieces`, no sieve), and **our cut with the sieve** (`allowed`). For each kind: the hits with interval; how many of these hits have a chunk in the prompt that is not in force; wins and losses against the tutorial with `chance`.', 'Viết `evaluate.py <tệp câu hỏi>`. Ba cách, cùng ngân sách 1.500 mảnh chữ: **bài hướng dẫn** (tài liệu cắt bằng `fixed(…, 256, 64)`, không sàng), **cắt của ta** (`pieces`, không sàng), và **cắt của ta kèm sàng** (`allowed`). Với mỗi loại câu: số trúng kèm khoảng tin cậy; trong đó bao nhiêu câu có đoạn hết hiệu lực nằm trong lời hỏi; thắng thua so với bài hướng dẫn kèm `chance`.'],
     ['Run it on `questions.csv` until it works. Write down what you expect from the locked questions. Then run it **once** on `locked.csv`. It prints numbers only; do not look at single questions.', 'Chạy trên `questions.csv` tới khi ổn. Viết ra bạn chờ đợi gì ở phần khoá. Rồi chạy **một lần** trên `locked.csv`. Chương trình chỉ in con số; đừng xem từng câu.'],
   ], dat: ['you have at least 8 of the 10 points in the table above.', 'bạn được ít nhất 8 trên 10 điểm trong bảng phía trên.'],
   giai: [
@@ -641,13 +641,57 @@ words = [i for i in both if ready[i].full.split() != own[i].full.split()]
 labels = [i for i in both if replace(ready[i], text="") != replace(own[i], text="")]
 print(f"{len(both)} compared, different text: {words}, different labels: {labels}")
 ` }, lenh: 'uv run check.py' }),
+    chay({ id: '2-6-test', co: ['data.py', 'read_pdf.py', 'ingest.py'], tep: { 'test_ingest.py': `
+from pathlib import Path
+
+import pytest
+
+import ingest
+
+FILE = """---
+ma: XX
+ten: Quy định thử
+tu_ngay: {start}
+den_ngay: {end}
+quyen: moi-nguoi
+---
+## 1. Một
+Chữ.
+"""
+
+
+def read(folder: Path, start: str, end: str = "") -> list:
+    (folder / "x.md").write_text(FILE.format(start=start, end=end), "utf-8")
+    return ingest.handbook(folder)
+
+
+def test_a_good_file_is_read(tmp_path):
+    (p,) = read(tmp_path, "2026-01-01", "2026-12-31")
+    assert (p.id, p.title, p.text) == ("XX-1", "1. Một", "Chữ.")
+    assert p.valid_to == "2026-12-31"
+
+
+@pytest.mark.parametrize("start, end", [
+    ("", ""), ("01/01/2026", ""), ("2026-02-30", ""),
+    ("2026-01-01", "soon"), ("2026-05-01", "2026-04-30"),
+])
+def test_without_a_real_date_nothing_gets_in(tmp_path, start, end):
+    with pytest.raises(ValueError):
+        read(tmp_path, start, end)
+
+
+def test_a_missing_article_stops_everything(monkeypatch):
+    monkeypatch.setattr(ingest, "pages", lambda: ["Điều 1. A\\nVĂN PHÒNG QUỐC HỘI"])
+    with pytest.raises(ValueError, match="220 articles expected, 1 found"):
+        ingest.labour_code()
+` }, lenh: 'uv run pytest -q test_ingest.py' }),
     chay({ id: '2-6-do', co: ['data.py', 'embed.py', 'measure.py', 'compare.py', 'vector_cache.py', 'cutting.py', 'cut.py', 'structure.py', 'filters.py', 'read_pdf.py', 'ingest.py'], tep: { 'evaluate.py': `
 import sys
 
 from compare import chance, compare
 from cut import fixed
 from cutting import RECIPE, answers, documents, fits, model
-from data import questions
+from data import passages, questions
 from filters import allowed
 from ingest import collection
 from measure import interval, order
@@ -655,36 +699,60 @@ from structure import pieces
 from vector_cache import Cache
 
 store = Cache("index/cache.db", RECIPE, model().passages)
-tutorial = [(None, c) for doc in documents() for c in fixed(doc, 256, 64)]
 ours = [(p, c) for p in collection() for c in pieces(p.title, p.text)]
-print(f"chunks: tutorial {len(tutorial)}, ours {len(ours)}")
-print("            tutorial -> ours     (95%)         wins : losses")
+tutorial = []
+for doc in documents():
+    # ⟦the document gets a label again, only to count expired chunks|||tài liệu được dán lại nhãn, chỉ để đếm đoạn hết hiệu lực⟧
+    label = next(p for p in passages() if doc.startswith(p.full))
+    tutorial += [(label, c) for c in fixed(doc, 256, 64)]
 
 
-def found(chunks, asked) -> list[int | None]:
+def found(chunks, asked, sieve: bool) -> tuple[list[int | None], int]:
+    """⟦hits, and how many of them with an expired chunk in the prompt|||số trúng, và bao nhiêu trong đó kèm đoạn hết hiệu lực⟧"""
     vectors = store.get([text for _, text in chunks])
-    result = []
+    result, spoiled = [], 0
     for q in asked:
         near = order(vectors @ model().questions([q.text])[0])
-        ranked = [text for p, text in (chunks[i] for i in near)
-                  if p is None or allowed(p, q.as_of, q.role)]
-        hit = any(answers(text, q) for text in fits(ranked[:100]))
+        ranked = {chunks[i][1]: chunks[i][0] for i in near}
+        if sieve:
+            keep = [c for c, p in ranked.items() if allowed(p, q.as_of, q.role)]
+            ranked = {c: ranked[c] for c in keep}
+        prompt = fits(list(ranked)[:100])
+        hit = any(answers(text, q) for text in prompt)
+        old = any(not allowed(ranked[c], q.as_of, ranked[c].access) for c in prompt)
         result.append(1 if hit else None)
-    return result
+        spoiled += hit and old
+    return result, spoiled
 
 
-for kind in ("normal", "typed badly", "date", "access"):
+ways = {
+    "tutorial": (tutorial, False),
+    "our cut": (ours, False),
+    "our cut + sieve": (ours, True),
+}
+for kind in ("normal", "typed badly", "date"):
     asked = [q for q in questions(kind, path=sys.argv[1]) if q.sources]
-    old, new = found(tutorial, asked), found(ours, asked)
-    low, high = interval(new.count(1), len(asked))
-    wins, losses = compare(new, old)
-    print(f"{kind:<12}{old.count(1):>8} -> {new.count(1):>2} of {len(asked):<4}"
-          f"{low:>4.0%} to {high:<5.0%} {wins:>4} : {losses}, "
-          f"by chance {chance(wins, losses):.0%}")
+    print(f"{kind + ' of ' + str(len(asked)):<18}hits      (95%)     with expired")
+    first: list[int | None] = []
+    for name, (chunks, sieve) in ways.items():
+        hits, spoiled = found(chunks, asked, sieve)
+        low, high = interval(hits.count(1), len(asked))
+        line = f"  {name:<16}{hits.count(1):>3}   {low:>4.0%} to {high:<4.0%}"
+        line += f"{spoiled:>9}"
+        if first:
+            wins, losses = compare(hits, first)
+            line += f"      {wins} : {losses}, by chance {chance(wins, losses):.0%}"
+        else:
+            first = hits
+        print(line)
 ` }, lenh: ['uv run evaluate.py data/questions.csv', 'uv run evaluate.py data/locked.csv'] }),
-    p('Now read both halves. On the practice questions we win 7 to 0, by chance in 2%: “better”. On the locked ones it is 3 to 1, and that is **not proven** at all. The way of the tutorials does better there than on the practice file, ours a little worse. Nobody has cheated. We chose our way while looking at the 28 practice questions, so on exactly these it looks its best. That is what the drawer is for, and it has just saved us from the sentence “our cutting finds a third more”.', 'Giờ đọc cả hai nửa. Trên phần tập, ta thắng 7, thua 0, tình cờ chỉ 2%: “tốt hơn”. Trên phần khoá thì thắng 3, thua 1, và như thế **chưa chứng minh được gì**. Ở đó cách trong bài hướng dẫn khá hơn so với phần tập, còn cách của ta kém đi một chút. Không ai gian lận. Ta chọn cách làm trong lúc nhìn 28 câu tập, nên đúng trên những câu ấy nó đẹp nhất. Ngăn kéo sinh ra để làm việc này, và nó vừa cứu ta khỏi câu “cách cắt của bên mình tìm được nhiều hơn một phần ba”.'),
-    p('What may we say? On the normal questions ours is ahead in both files; the true size of the advantage is unknown, and more questions are needed. What does not depend on luck: no expired rule, no secret passage, every chunk with a source and a date. And two things that did not move at all: questions typed badly are still hardly ever found (Chapter 5), and in the locked file three of 13 questions with a date fail. Which ones? We do not look.', 'Vậy được nói gì? Với câu thường, cách của ta nhỉnh hơn ở cả hai tệp; lợi thật bao nhiêu thì chưa biết, cần thêm câu hỏi. Những thứ không phụ thuộc may rủi: không quy định hết hạn, không đoạn kín, đoạn nào cũng có nguồn và ngày. Và hai thứ không hề nhúc nhích: câu gõ ẩu vẫn hầu như không tìm được (Chương 5), và ở phần khoá, ba trên 13 câu theo ngày bị hỏng. Câu nào? Ta không nhìn.')] },
-  chot: [['A collection is good if a program can make it again from the originals.', 'Kho tốt là kho mà chương trình làm lại được từ bản gốc.'], ['Write down what you expect, then open the drawer once.', 'Viết ra điều mình chờ đợi, rồi mở ngăn kéo một lần.'], ['Cutting and labels cost nothing at question time.', 'Cắt đúng và dán nhãn không tốn gì lúc trả lời.']],
+p('**Change one thing at a time.** Two things are new here, the knife and the sieve, and if we printed only the first and the last line we could not say which one had earned the points. So look at the lines in the middle.', '**Mỗi lần chỉ đổi một thứ.** Ở đây có hai thứ mới, cách cắt và cái sàng; nếu chỉ in dòng đầu và dòng cuối thì không biết công của ai. Vậy hãy nhìn các dòng ở giữa.'),
+    p('**The knife.** On the practice questions our cut wins 7 to 0, and the sieve adds nothing to this: the points belong to the knife. On the locked ones the knife alone wins 2 to 1. That is **not proven** at all. Nobody has cheated: we chose our way while looking at the 28 practice questions, so on these it looks its best. And 28 questions wobble by some hits anyway; the tutorial, which nobody has tuned, went from 19 to 22.', '**Cách cắt.** Trên phần tập, cách cắt của ta thắng 7 trên 0, và cái sàng không thêm gì vào đó: công là của cách cắt. Trên phần khoá, riêng cách cắt thắng 2, thua 1. Như thế **chưa chứng minh được gì**. Không ai gian lận: ta chọn cách làm trong lúc nhìn 28 câu tập, nên trên chính những câu đó nó đẹp nhất. Mà 28 câu thì vốn cũng chao đi vài câu; bài hướng dẫn chẳng ai chỉnh gì, vẫn đi từ 19 lên 22.'),
+    p('**What the locked file cannot say.** Only four questions of 28 told the two apart. Even if we had won all four, chance would do the same in 12 of 100 cases; it takes at least 6 to 0. So “not proven” here also means: the list is too short. This is what the drawer is for, and it has just saved us from the sentence “our cutting finds a third more”.', '**Điều mà phần khoá không nói được.** Chỉ bốn trên 28 câu phân được hai bên. Dù ta thắng cả bốn, tình cờ cũng ra vậy 12 trên 100 lần; phải ít nhất 6 trên 0. Vậy “chưa chứng minh được” ở đây còn có nghĩa: bộ câu quá ngắn. Ngăn kéo sinh ra để làm việc này, và nó vừa cứu ta khỏi câu “cách cắt của bên mình tìm được nhiều hơn một phần ba”.'),
+    p('**The sieve.** Now read the last column. A hit only means that the right words are in the prompt. In 20 of our 26 practice hits, and in 18 of 23 locked ones, a chunk that is not in force stood **beside** them. The model then reads “3 days” and “5 days” and has to guess. With the sieve this number is 0, in both files, in every kind. That is why the line “date” does not move from 10 to 10 and the sieve is still worth its place.', '**Cái sàng.** Giờ đọc cột cuối. Trúng chỉ có nghĩa là chữ đúng có mặt trong lời hỏi. Ở 20 trên 26 câu trúng của phần tập, và 18 trên 23 của phần khoá, có một đoạn hết hiệu lực nằm **ngay cạnh**. Khi đó mô hình đọc cả “3 ngày” lẫn “5 ngày” và phải đoán. Có sàng thì con số này là 0, ở cả hai tệp, mọi loại câu. Vì thế dòng “date” đứng yên 10 và 10 mà cái sàng vẫn đáng chỗ của nó.'),
+    p('**Two choices that we made for you.** The knife with 256 and 64 is the one that you meet most often, not the strongest; 128 with 32 found 21 on the practice questions. And the budget: when we tried 750 word pieces on the practice questions, our cut led with 24 to 16, with 3,000 only with 26 to 22. The more a model may read, the less the cutting matters, and the more old rules stand in the prompt.', '**Hai lựa chọn chúng tôi đã làm thay bạn.** Con dao 256 chồng 64 là con dao hay gặp nhất, không phải mạnh nhất; 128 chồng 32 được 21 câu trên phần tập. Còn ngân sách: khi thử 750 mảnh chữ trên phần tập, cách cắt của ta dẫn 24 trên 16; với 3.000 thì chỉ còn 26 trên 22. Mô hình được đọc càng nhiều thì cắt thế nào càng ít quan trọng, và càng nhiều quy định cũ lọt vào lời hỏi.'),
+    p('Two things have not moved: questions typed badly are still hardly ever found (Chapter 5), and in the locked file three of 13 questions with a date fail. Which ones? We do not look.', 'Hai thứ không nhúc nhích: câu gõ ẩu vẫn hầu như không tìm được (Chương 5), và ở phần khoá, ba trên 13 câu theo ngày bị hỏng. Câu nào? Ta không nhìn.')] },
+  chot: [['A collection is good if a program can make it again from the originals.', 'Kho tốt là kho mà chương trình làm lại được từ bản gốc.'], ['Change one thing at a time, or you do not know what helped.', 'Mỗi lần đổi một thứ, không thì chẳng biết cái gì đã giúp.'], ['Write down what you expect, then open the drawer once.', 'Viết ra điều mình chờ đợi, rồi mở ngăn kéo một lần.'], ['Cutting and labels cost nothing at question time.', 'Cắt đúng và dán nhãn không tốn gì lúc trả lời.']],
 });
 
 const B7 = quiz({
@@ -700,7 +768,7 @@ const B7 = quiz({
     [['What does an overlap of 32 word pieces guarantee?', 'Chồng lấn 32 mảnh chữ bảo đảm điều gì?'], [['Phrases up to that length stay whole', 'Cụm dài cỡ đó trở xuống còn nguyên'], ['Every sentence in the whole text stays in one piece', 'Mọi câu trong cả đoạn chữ đều còn nguyên vẹn'], ['An exception always stays with its rule', 'Ngoại lệ luôn đi cùng quy định của nó'], ['No chunk is longer than the limit', 'Không đoạn nào dài quá giới hạn']], ['Longer sentences can still be cut through. Only the borders of the document protect a rule.', 'Câu dài hơn vẫn có thể bị cắt đứt. Chỉ ranh giới của tài liệu mới giữ được trọn quy định.']],
     [['A long article is cut into three pieces. Why does each one get the title again?', 'Một điều dài được cắt làm ba mẩu. Vì sao mẩu nào cũng được chép lại tên điều?'], [['Alone, a piece does not say its subject', 'Đứng riêng, mẩu đó không nói rõ chủ đề'], ['So that all of the three pieces are equally long', 'Để cả ba mẩu chữ có độ dài bằng đúng nhau'], ['The model demands a title in every text', 'Mô hình đòi đoạn nào cũng phải có tên'], ['So that the three pieces get one vector', 'Để ba mẩu dùng chung một vector']], ['“2. Wages, insurance and …” alone fits many articles.', 'Riêng “2. Tiền lương, bảo hiểm …” thì hợp với rất nhiều điều.']],
     [['A table with 400 rows does not fit into one chunk. What do you do?', 'Bảng 400 dòng không vừa một đoạn. Bạn làm gì?'], [['Cut by rows, repeat the column names', 'Cắt theo dòng, chép lại tên cột'], ['Cut it every 512 word pieces, wherever that is', 'Cứ đủ 512 mảnh chữ thì cắt, bất kể ở đâu'], ['Keep only its first 40 rows', 'Chỉ giữ 40 dòng đầu'], ['Leave out the names of the columns', 'Bỏ tên các cột đi cho gọn']], ['A row without the names of its columns is only numbers.', 'Dòng thiếu tên cột thì chỉ còn là những con số.']],
-    [['Where do you check whether an employee may read a passage?', 'Kiểm quyền đọc của nhân viên ở đâu?'], [['In the program, before ranking', 'Trong chương trình, trước khi xếp hạng'], ['After the model has written its answer', 'Sau khi mô hình đã viết xong câu trả lời'], ['In the prompt, as a request to the model', 'Trong lời hỏi, như một lời nhờ gửi tới mô hình'], ['After taking the best five passages', 'Sau khi đã lấy năm đoạn tốt nhất']], ['Afterwards fewer than five remain, and in the prompt the model has already read everything.', 'Để sau thì không còn đủ năm đoạn, còn để trong lời hỏi thì mô hình đã đọc hết rồi.']],
+    [['Where do you check whether an employee may read a passage?', 'Kiểm quyền đọc của nhân viên ở đâu?'], [['Before the best five are taken', 'Trước khi lấy năm đoạn tốt nhất'], ['After the model has written its answer', 'Sau khi mô hình đã viết xong câu trả lời'], ['In the prompt, as a request to the model', 'Trong lời hỏi, như một lời nhờ gửi tới mô hình'], ['After taking the best five passages', 'Sau khi đã lấy năm đoạn tốt nhất']], ['Afterwards fewer than five remain, and in the prompt the model has already read everything.', 'Để sau thì không còn đủ năm đoạn, còn để trong lời hỏi thì mô hình đã đọc hết rồi.']],
     [['“How many days off for a wedding?” The passage with 3 days has a higher score than the one with 5. What decides?', '“Cưới được nghỉ mấy ngày?” Đoạn ghi 3 ngày có điểm cao hơn đoạn ghi 5. Cái gì quyết định?'], [['The dates on the label', 'Ngày ghi trên nhãn'], ['The higher score', 'Điểm cao hơn'], ['The longer passage', 'Đoạn dài hơn'], ['The larger number of days', 'Số ngày lớn hơn']], ['The score says only that both speak about weddings.', 'Điểm số chỉ nói rằng cả hai đều nói về chuyện cưới.']],
     [['A PDF opens fine, but extract_text gives 0 letters on every page. What is it?', 'Tệp PDF mở xem bình thường, nhưng extract_text cho 0 chữ ở mọi trang. Đó là gì?'], [['A scan: pictures of pages', 'Bản scan: ảnh chụp các trang'], ['A file that has been damaged', 'Một tệp bị hỏng'], ['A text in the form NFD', 'Đoạn chữ ở dạng NFD'], ['A file with too many pages', 'Tệp có quá nhiều trang']], ['It needs OCR, and the result must be compared with the picture.', 'Phải chạy OCR, và đối chiếu kết quả với ảnh.']],
     [['You open the locked questions and see: 2 of 13 fail. What do you do next?', 'Bạn mở phần khoá và thấy: 2 trên 13 câu hỏng. Làm gì tiếp?'], [['Note the number, look no further', 'Ghi lại con số, không xem gì thêm'], ['Read both of them and repair the search for them', 'Đọc hai câu đó rồi chữa cách tìm cho chúng'], ['Move the two questions to the practice file', 'Chuyển hai câu đó sang phần tập'], ['Take both of them out of the file', 'Bỏ hai câu đó khỏi tệp']], ['Whoever repairs with the locked questions has no locked questions any more.', 'Ai chữa theo phần khoá thì không còn phần khoá nữa.']],

@@ -1,5 +1,5 @@
 /** Mục 0 — Vì sao Python: cài đặt, script đầu tiên, bản đồ JavaScript → Python, kiểm tra. Hai bài "Bắt đầu tại đây" nằm ở _chung/mo-dau/python.mjs. */
-import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, giai } from './_chung.mjs';
+import { bai, quiz, h, p, ul, ol, bang, js, bay, kexau, o, dong, tang, hinh, ma, chay, repl, vet, moPhong, giai } from './_chung.mjs';
 
 const B1 = bai({
   so: '0.1', slug: 'py-0-1-cai-dat', ten: ['Installing Python and choosing an editor', 'Cài đặt Python và chọn trình soạn thảo'],
@@ -234,6 +234,8 @@ today.append("HN-03")
 today = ["DN-01"]
 `),
     p('After line 4 `backup` has three entries as well: it was the same list #1 all the time. `spare` is a list of its own, #2. The last line does not change #1; it only makes the name `today` point at a new list.', 'Sau dòng 4, `backup` cũng có ba phần tử: từ đầu tới giờ nó vẫn là list #1. `spare` là một list riêng, #2. Dòng cuối không sửa #1; nó chỉ cho cái tên `today` trỏ sang một list mới.'),
+    p('The same rule as a picture. Guess what is printed first, then step through and watch the arrows. The second tab shows a difference that surprises many people: `b = b + [3]` against `b += [3]`.', 'Cùng quy tắc đó, vẽ thành hình. Hãy đoán chương trình in ra gì trước, rồi bấm từng bước và nhìn mũi tên. Thẻ thứ hai cho thấy một chỗ khác nhau làm nhiều người bất ngờ: `b = b + [3]` và `b += [3]`.'),
+    moPhong('pyref', 'alias', ['two names, one list', 'hai cái tên, một list']),
     h('5. Seven habits to leave at the door', '5. Bảy thói quen để lại ngoài cửa'),
     ol(['Writing `;` and `{ }`.', 'Viết `;` và `{ }`.'], ['camelCase for everything. Python writes functions and variables in `snake_case`, classes in `CamelCase` ([PEP 8](https://peps.python.org/pep-0008/)).', 'camelCase cho mọi thứ. Python viết hàm và biến bằng `snake_case`, lớp bằng `CamelCase` ([PEP 8](https://peps.python.org/pep-0008/)).'], ['`for (let i = 0; …)`. You nearly always want the things themselves: `for order in orders`.', '`for (let i = 0; …)`. Hầu như lúc nào bạn cũng cần chính các phần tử: `for order in orders`.'], ['`x == null`. Write `x is None`.', '`x == null`. Hãy viết `x is None`.'], ['Expecting a missing key to be undefined. Use `d.get("a")` or let it fail.', 'Chờ khoá thiếu trả về undefined. Dùng `d.get("a")` hoặc cứ để nó báo lỗi.'], ['Making everything `async`. Ordinary Python waits for a file or a request by itself; Chapter 9 says when async pays.', 'Cái gì cũng `async`. Python thường tự chờ tệp hay request; Chương 9 nói khi nào async mới đáng.'], ['`npm install` before thinking. The standard library already has CSV, JSON, SQLite, HTTP, dates and command-line arguments.', '`npm install` trước rồi mới nghĩ. Thư viện chuẩn đã có sẵn CSV, JSON, SQLite, HTTP, ngày giờ và đối số dòng lệnh.']),
   ],

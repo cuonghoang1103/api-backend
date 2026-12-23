@@ -89,6 +89,29 @@
 .w .efRa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px 12px; font-size: 12.5px; line-height: 1.6; }
 .w .efRa > span { white-space: nowrap; } .w .efMo { color: var(--ol-muted); }
 
+/* ── Redux ── */
+.w .vong6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.w .tepHang { display: flex; flex-wrap: wrap; gap: 4px; }
+.w .tep { appearance: none; border: 1px solid var(--ol-border); border-radius: 6px; background: var(--ol-bg); color: var(--ol-muted); padding: 5px 9px; cursor: pointer; font: 600 12.5px/1.4 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
+.w .tep:hover { border-color: var(--ol-accent); } .w .tepBat { border-color: var(--ol-accent); background: var(--ol-accent-bg); color: var(--ol-text); }
+.w .rxMa { min-height: 268px; display: grid; }
+.w .rxAct { background: none; border: 0; padding: 0; color: var(--ol-text); font: 700 13px/1.6 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.w .rxDong { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 30px; font-size: 12.5px; }
+.w .rxDong > b { color: var(--ol-muted); font-weight: 600; } .w .rxDong > code { background: none; border: 0; padding: 0; color: var(--ol-text); font: 12.5px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.w .rxRa { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 42px; align-content: start; }
+
+/* ── Python: tên và đối tượng ── */
+.w .pySvg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+.w .pySvg text { font: 600 13px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: var(--ol-text); }
+.w .pySvg text.pyPhu { font: 500 12px Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; fill: var(--ol-muted); }
+.w .pyTen, .w .pyList { fill: var(--ol-panel); stroke: var(--ol-muted); stroke-width: 1; }
+.w .pySvg .pyBat { fill: var(--ol-accent-bg); stroke: var(--ol-accent); stroke-width: 2; }
+.w .pySvg .pyBo { fill: none; stroke: var(--ol-muted); stroke-dasharray: 4 4; } .w .pyMo text, .w .pyMo line, .w .pyMo g { opacity: .7; }
+.w .pyVach { stroke: var(--ol-muted); stroke-width: 1; } .w .pyCham { fill: var(--ol-text); }
+.w .mui path, .w .muiBat path { fill: none; stroke: var(--ol-muted); stroke-width: 1.5; } .w .mui polygon { fill: var(--ol-muted); }
+.w .muiBat path { stroke: var(--ol-accent); stroke-width: 2.4; } .w .muiBat polygon { fill: var(--ol-accent); }
+.w .pyRa { flex: 1 1 auto; min-height: 84px; } .w .pyDong { display: grid; font-size: 13px; line-height: 1.6; }
+
 /* ── bảng dữ liệu ── */
 .w .bang { width: 100%; border-collapse: collapse; margin: 0; font: 12.5px/1.45 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
 .w .bang th, .w .bang td { border: 1px solid var(--ol-border); padding: 5px 8px; text-align: left; background: transparent; color: var(--ol-text); font-size: 12.5px; }
@@ -172,6 +195,7 @@
   .w .trang { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .w .nhom { grid-template-columns: minmax(0, 1fr); }
   .w .nhom > .khoi { display: grid; grid-template-columns: 48px minmax(0, 1fr) 128px; align-items: center; gap: 6px; padding: 6px 10px; } .w .nhom dl { margin: 0; }
+  .w .vong6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .w .vong6 > div:nth-child(3) { border-right: 0; } .w .vong6 > div:nth-child(-n+3) { border-bottom: 1px solid var(--ol-border); } .w .rxMa { min-height: 0; }
   .w .vong4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .vong4 > div:nth-child(2) { border-right: 0; } .w .vong4 > div:nth-child(-n+2) { border-bottom: 1px solid var(--ol-border); }
   .w .hangDoi, .w .efO, .w .efCon { min-height: 0; }
   .w .efRa { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .pha5 > li { font-size: 12px; }

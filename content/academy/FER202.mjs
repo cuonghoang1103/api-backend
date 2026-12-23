@@ -10,6 +10,7 @@
  * original concept lessons + quizzes are kept intact (slugs preserved), so no
  * user progress is lost. course.syncOrder makes the DB order follow this file.
  */
+import { labEmbed } from '../_labs.mjs';
 import ch1Extra from './fer202/ch1.mjs';
 import ch2Extra from './fer202/ch2.mjs';
 import ch3Extra from './fer202/ch3.mjs';
@@ -2673,6 +2674,9 @@ axios.interceptors.request.<span class="tok-function">use</span>(config =&gt; {
 <div class="pitfall">RTK's <code>createSlice</code> lets you write "mutating" code (<code>state.value += 1</code>) because it uses <strong>Immer</strong> under the hood to produce an immutable update. But this only works <em>inside</em> <code>createSlice</code> reducers. Anywhere else (a plain reducer, component state) you must still update immutably.</div>
 <h3>Worked example (payload)</h3>
 <p><code>dispatch(addBy(5))</code> sends an action <code>{ type: "counter/addBy", payload: 5 }</code>. In the reducer, <code>action.payload</code> is <code>5</code>. The <strong>payload</strong> carries the data an action needs — the amount to add, the item to remove, the user that logged in.</p>
+<h3>Watch one action go all the way round</h3>
+<p>Two components, two slices, one click. Guess which component renders again, then follow the action through the files.</p>
+${labEmbed('dev-lab', 'redux', 'loop', 'en', 'dispatch, middleware, reducer, store, useSelector, render')}
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Redux vs Context — when to use which.</b> Both share state, but they solve different scales. <b>Context</b> is a distribution mechanism — great for low-frequency global values (theme, current user). <b>Redux</b> is a full state <em>management</em> system — it adds a predictable update pipeline, dev-tools time-travel debugging, middleware, and efficient subscriptions so only components reading the changed slice re-render. Rule of thumb: reach for Context (or useReducer) first; adopt Redux when global state is large, updated often, and you need traceability. Don't add Redux "just because".</div>
 <a class="link-card codelab" href="/code-lab/react?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>
@@ -2717,6 +2721,9 @@ axios.interceptors.request.<span class="tok-function">use</span>(config =&gt; {
 <div class="pitfall">RTK <code>createSlice</code> cho bạn viết code "sửa" (<code>state.value += 1</code>) vì nó dùng <strong>Immer</strong> bên dưới để tạo cập nhật bất biến. Nhưng điều này chỉ đúng <em>bên trong</em> reducer của <code>createSlice</code>. Ở mọi nơi khác (reducer thường, state component) bạn vẫn phải cập nhật bất biến.</div>
 <h3>Ví dụ có lời giải · payload</h3>
 <p><code>dispatch(addBy(5))</code> gửi action <code>{ type: "counter/addBy", payload: 5 }</code>. Trong reducer, <code>action.payload</code> là <code>5</code>. <strong>payload</strong> mang dữ liệu action cần — số cần cộng, item cần xoá, người dùng vừa đăng nhập.</p>
+<h3>Xem một action đi trọn vòng</h3>
+<p>Hai component, hai slice, một lần bấm. Đoán component nào render lại, rồi theo action đi qua từng tệp.</p>
+${labEmbed('dev-lab', 'redux', 'loop', 'vi', 'dispatch, middleware, reducer, store, useSelector, render')}
 <div class="callout"><span class="badge">★ Ngoài giáo trình</span> <b>Redux vs Context — khi nào dùng cái nào.</b> Cả hai chia sẻ state, nhưng giải quyết quy mô khác nhau. <b>Context</b> là cơ chế phân phối — tuyệt cho giá trị toàn cục ít đổi (theme, người dùng hiện tại). <b>Redux</b> là hệ <em>quản lý</em> state đầy đủ — thêm pipeline cập nhật đoán được, dev-tools debug tua thời gian, middleware, và subscription hiệu quả để chỉ component đọc slice đã đổi mới render lại. Nguyên tắc: dùng Context (hoặc useReducer) trước; áp Redux khi state toàn cục lớn, đổi thường xuyên, và cần lần theo được. Đừng thêm Redux "chỉ vì".</div>
 <a class="link-card codelab" href="/code-lab/react?ref=%2Fcourses%2Ffront-end-web-development-with-react%2Flearn&reflabel=FER202" target="_blank" rel="noopener">
   <span class="lc-ico">⌨️</span>

@@ -1685,5 +1685,138 @@
    "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n.....                                                                    [100%]\n5 passed in …s",
    "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n.....                                                                    [100%]\n5 passed in …s"
   ]
+ },
+ "9-1-coroutine": {
+  "bam": "2825931236ed0c",
+  "ra": [
+   "$ python3 recipe.py\ncoroutine\nstart a\ndone a\nA",
+   "$ python3 recipe.py\ncoroutine\nstart a\ndone a\nA"
+  ]
+ },
+ "9-1-task": {
+  "bam": "bc7dbbe1f0292a",
+  "ra": [
+   "$ python3 two_ways.py\n  A starts\n  A is ready\n  B starts\n  B is ready\none_by_one ['A', 'B'] 0.3 s\n  A starts\n  B starts\n  B is ready\n  A is ready\noverlapping ['A', 'B'] 0.2 s",
+   "$ python3 two_ways.py\n  A starts\n  A is ready\n  B starts\n  B is ready\none_by_one ['A', 'B'] 0.3 s\n  A starts\n  B starts\n  B is ready\n  A is ready\noverlapping ['A', 'B'] 0.2 s"
+  ]
+ },
+ "9-1-quen": {
+  "bam": "8ad665e4649855",
+  "ra": [
+   "$ python3 forgotten.py\n/home/an/hoc-python/forgotten.py:10: RuntimeWarning: coroutine 'save' was never awaited\n  save(\"SM-1\")                          # await is missing\nRuntimeWarning: Enable tracemalloc to get the object allocation traceback\neverything is fine",
+   "$ python3 forgotten.py\n/home/an/hoc-python/forgotten.py:10: RuntimeWarning: coroutine 'save' was never awaited\n  save(\"SM-1\")                          # thiếu await\nRuntimeWarning: Enable tracemalloc to get the object allocation traceback\neverything is fine"
+  ]
+ },
+ "9-1-for": {
+  "bam": "9abadb433f33eb",
+  "ra": [
+   "$ python3 feed.py\n23 SM-23",
+   "$ python3 feed.py\n23 SM-23"
+  ]
+ },
+ "9-1-lab": {
+  "bam": "0d7850a8c53617",
+  "ra": [
+   "$ python3 breakfast.py\nwaiting\nbegin toast\nend toast\nbegin tea\nend tea\n$ python3 faster.py\nwaiting\nbegin toast\nbegin tea\nend toast\nend tea",
+   "$ python3 breakfast.py\nwaiting\nbegin toast\nend toast\nbegin tea\nend tea\n$ python3 faster.py\nwaiting\nbegin toast\nbegin tea\nend toast\nend tea"
+  ]
+ },
+ "9-2-group": {
+  "bam": "b69acb383e6626",
+  "ra": [
+   "$ python3 group.py\nstock loaded\nprices loaded\n['prices', 'stock']\norders cancelled\nfailed: ['customers is broken']",
+   "$ python3 group.py\nstock loaded\nprices loaded\n['prices', 'stock']\norders cancelled\nfailed: ['customers is broken']"
+  ]
+ },
+ "9-2-sem": {
+  "bam": "8304a38d58ad44",
+  "ra": [
+   "$ python3 limit.py\n40 calls, most at once: 10\n0.2 s instead of 2.0",
+   "$ python3 limit.py\n40 calls, most at once: 10\n0.2 s instead of 2.0"
+  ]
+ },
+ "9-2-het-gio": {
+  "bam": "97ab2a7aafac22",
+  "ra": [
+   "$ python3 patience.py\n['answer', None, 'answer']",
+   "$ python3 patience.py\n['answer', None, 'answer']"
+  ]
+ },
+ "9-2-as": {
+  "bam": "7b23ff8a7ae7df",
+  "ra": [
+   "$ python3 progress.py\nready: DN\nready: HCM\nready: HN",
+   "$ python3 progress.py\nready: DN\nready: HCM\nready: HN"
+  ]
+ },
+ "9-2-lab": {
+  "bam": "b89958d5078aa7",
+  "ra": [
+   "$ python3 limited.py\n[\"'a'\", 'TimeoutError()', \"ValueError('broken')\", \"'b'\"]",
+   "$ python3 limited.py\n[\"'a'\", 'TimeoutError()', \"ValueError('broken')\", \"'b'\"]"
+  ]
+ },
+ "9-3-do": {
+  "bam": "069a137f408ff2",
+  "ra": [
+   "$ python3 measure.py\n4 x waiting  one by one: 4 units of time\n4 x waiting  together  : 1 units of time\n4 x thinking one by one: 5 units of time\n4 x thinking together  : 4 units of time",
+   "$ python3 measure.py\n4 x waiting  one by one: 4 units of time\n4 x waiting  together  : 1 units of time\n4 x thinking one by one: 7 units of time\n4 x thinking together  : 4 units of time"
+  ]
+ },
+ "9-3-chan": {
+  "bam": "c9a32089147100",
+  "ra": [
+   "$ python3 blocked.py\ndirectly    : report, the others stood still\nin a thread : report, the others went on beating",
+   "$ python3 blocked.py\ndirectly    : report, the others stood still\nin a thread : report, the others went on beating"
+  ]
+ },
+ "9-3-lab": {
+  "bam": "aa89f603a43e78",
+  "ra": [
+   "$ python3 before.py\n['HN.xlsx', 'DN.xlsx', 'HCM.xlsx'] 0.9 s\n$ python3 after.py\n['HN.xlsx', 'DN.xlsx', 'HCM.xlsx'] 0.3 s",
+   "$ python3 before.py\n['HN.xlsx', 'DN.xlsx', 'HCM.xlsx'] 0.9 s\n$ python3 after.py\n['HN.xlsx', 'DN.xlsx', 'HCM.xlsx'] 0.3 s"
+  ]
+ },
+ "9-4-debug": {
+  "bam": "ffddba45aefcae",
+  "ra": [
+   "$ python3 who.py\nslow step: guilty, 0.2 s",
+   "$ python3 who.py\nslow step: guilty, 0.2 s"
+  ]
+ },
+ "9-4-mo-coi": {
+  "bam": "f7139cf0ab9dfe",
+  "ra": [
+   "$ python3 orphan.py 2>/dev/null\ncareless: report sent\ncareful: mail to boss failed",
+   "$ python3 orphan.py 2>/dev/null\ncareless: report sent\ncareful: mail to boss failed"
+  ]
+ },
+ "9-4-dong": {
+  "bam": "531c5210364fb1",
+  "ra": [
+   "$ python3 closed.py\nCannot send a request, as the client has been closed.\n[200, 200]",
+   "$ python3 closed.py\nCannot send a request, as the client has been closed.\n[200, 200]"
+  ]
+ },
+ "9-4-huy": {
+  "bam": "030786c8ae15d4",
+  "ra": [
+   "$ python3 stubborn.py\n  try again\nstubborn -> finished\nsensible -> stopped in time",
+   "$ python3 stubborn.py\n  try again\nstubborn -> finished\nsensible -> stopped in time"
+  ]
+ },
+ "9-4-tranh": {
+  "bam": "91fa2a11714c92",
+  "ra": [
+   "$ python3 race.py\n['Hoa gets tea', 'An gets tea'] {'tea': -1}\n['Hoa gets tea', 'An gets nothing'] {'tea': 0}",
+   "$ python3 race.py\n['Hoa gets tea', 'An gets tea'] {'tea': -1}\n['Hoa gets tea', 'An gets nothing'] {'tea': 0}"
+  ]
+ },
+ "9-4-lab": {
+  "bam": "9fc32c63c9e4d1",
+  "ra": [
+   "$ python3 visits_wrong.py 2>/dev/null\n{'visits': 1}\n$ python3 visits.py\n{'visits': 20}\nseen: audit failed\nfast: True",
+   "$ python3 visits_wrong.py 2>/dev/null\n{'visits': 1}\n$ python3 visits.py\n{'visits': 20}\nseen: audit failed\nfast: True"
+  ]
  }
 }

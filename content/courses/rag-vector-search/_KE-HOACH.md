@@ -30,6 +30,7 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 
 - Chương 10 có bộ câu hỏi riêng cho luật thứ hai (`_du-lieu/bao-hiem/`, 11 câu tập, 10 câu khoá, zip riêng `rag-chuong-10-v1.zip`). Phần khoá này mở đúng một lần ngày 24/12/2026: 5 trên 9 ở cả hai cách (đưa từng mẩu, đưa cả điều), dự đoán viết trước là 7 và 8. Sau đó mới đọc từng câu, và đã dùng hết: không dùng mười câu này để đo cải tiến nào nữa.
 - Lần mở cuối của phần khoá chính: dự đoán ghi TRƯỚC khi chạy (24/12/2026 05:07). Khâu tìm (đúng quy định trong mười ứng viên): không có từ thường ngày 51 trên 59, có từ 55 trên 59. Câu trả lời của trợ lý hiện tại (không có từ): đúng 47 trên 59. Câu không được hoặc không thể trả lời: im lặng 8 trên 9.
+- Hai phần lệch thành phần, chỉ phát hiện sau lần mở cuối: câu chỉ hỏi về luật có 17 trên 55 ở phần tập, 32 trên 59 ở phần khoá (chia xen kẽ theo loại, không theo nguồn). Đúng 71% và 56% ở câu về luật, 95% và 81% ở câu có nội quy. Bộ câu hỏi bản sau phải chia đều cả theo nguồn.
 - Kết quả lần mở cuối (cùng ngày, chỉ con số gộp, không ai đọc từng câu): khâu tìm 51 và 56 trên 59 (thắng 5, thua 0); câu trả lời đúng 40 trên 59 (55% tới 78%), im lặng 8 trên 9. Thấp hơn phần tập (48 trên 55); bốc thăm chung một túi thì chừng 1% lần mới lệch tới vậy. Từ thường ngày KHÔNG gắn vào trợ lý v1: đã chứng minh ở khâu tìm, chưa đo ở câu trả lời (cần thêm chừng 140 lượt). Bản sau muốn đo thì phải viết câu khoá mới.
 - Luật Bảo hiểm xã hội trong Chương 10 đúng tới hết 28/02/2027 (Luật 53/2026/QH16 sửa từ 01/3/2027). Tới lúc đó phải thêm phiên bản mới.
 
@@ -49,7 +50,7 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 | Chương 9 | xong 24/12/2026, đã soát (sửa hai lượt cùng ngày) |
 | Chương 10 | xong 24/12/2026, đã soát (sửa cùng ngày) |
 | Chương 11 | xong 24/12/2026, đã soát (sửa cùng ngày) |
-| Chương 12 (kèm đề cuối khoá 40 câu, thêm bài 12.6) | xong 24/12/2026, chờ soát |
+| Chương 12 (kèm đề cuối khoá 40 câu, thêm bài 12.6) | xong 24/12/2026, đã soát (sửa cùng ngày) |
 | Code Lab `rag-practice` | chưa |
 
 ## Chưa kiểm

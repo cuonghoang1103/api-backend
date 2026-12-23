@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá RAG Chương 12 — kết luận đi xa hơn con số (RAGCH122412)
+- **Triệu chứng:** mọi con số chạy lại đều đúng nhưng năm câu kết luận thì không: 4 lên 13 trên 16 được ghi công cho việc ghép vector với từ (thật ra là bước thêm dấu lại); giám khảo bằng mô hình được gọi là "đáng" dù phần khoá chưa chứng minh; biểu thức tách câu "thắng" vòng lặp vì có chữ lấy từ chính câu đem đo; "mười trên không, 0,2%" đếm theo câu hỏi trong khi chỉ có bảy quy định; 40 trên 59 quy hết cho học tủ dù phần khoá nhiều câu về luật hơn.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s12-nang-cao.mjs` (bản 8f1821de3): lời kết viết từ trí nhớ, không dò lại phép đo nào sinh ra con số; và không hỏi hai nhóm đem so có cùng thành phần không.
+- **Cách sửa:** đã tự chạy lại cả năm chỗ trước khi sửa. Bỏ các chữ vừa khớp đề khỏi biểu thức, thêm dòng "tìm một lần lấy 8" để so công bằng (6, 6, 6); đếm theo quy định còn sáu trên không, chừng 3%; thêm khối `by_subject.py` in tỉ lệ đúng theo chuyện được hỏi. `_kiem.mjs` nay soát mọi chỗ dẫn "Bài N.M" có thật và không trỏ vào bài kiểm tra. Kèm theo: tách tên giám khảo và trọng tài, giải thích "mẩu" ở 4.1, bước đệm pytest và fixture ở Lab 2.6 và 3.6, thay phương án nhiễu quá lộ trong đề cuối khoá.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** trước mỗi câu "vì thế", hỏi hai điều: con số này do bước nào làm ra, và hai bên đem so có khác nhau ở chỗ nào khác không.
+
 ### 24/12/2026 — Khoá RAG Chương 11 — bốn ổ khoá trông chắc hơn thật (RAGCH112412)
 - **Triệu chứng:** ứng dụng đăng nhập bằng quản trị viên nên đang ở vai nhân viên chỉ cần `RESET ROLE` là thấy đủ bốn đoạn kín; `asking_as` nằm trong giao dịch có sẵn thì ra khỏi khối vẫn giữ vai nhân sự; số tài khoản giả bị chặn ở câu trả lời nhưng trang nguồn mở cả đoạn nên vẫn hiện; cửa duyệt chỉ canh `handbook/`, còn `changes.txt` của luật bảo hiểm đi thẳng vào kho.
 - **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (RIGHTS_SQL, ASKING, CONTACTS, RELEASED, SAFE): test đầu tiên chỉ thử đúng đường mà người soạn nghĩ tới; `SET LOCAL` sống theo giao dịch ngoài cùng chứ không theo khối.

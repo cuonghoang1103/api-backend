@@ -314,6 +314,13 @@
    "$ uv run edges.py\n['Sao Mai, page #', 'internal']\n['Leave\\n5 days\\nfor a wedding.', 'A\\nB\\nSao Mai, page 9\\nC\\nD', 'Funeral\\n3 days.\\n']\n[2, 4] []\nthe whole document is a scan\n{'CÔNG BÁO/Số #/Ngày #-#-# #'}"
   ]
  },
+ "2-6-dem": {
+  "bam": "9853f769bf85cd",
+  "ra": [
+   "$ uv run pytest -q test_head.py\n..                                                                       [100%]\n2 passed in …s",
+   "$ uv run pytest -q test_head.py\n..                                                                       [100%]\n2 passed in …s"
+  ]
+ },
  "2-6-kiem": {
   "bam": "2e58fc248780e8",
   "ra": [
@@ -445,6 +452,13 @@
   "ra": [
    "$ python3 three.py\nlaw firm      48.0 ms      164 MB, cores busy: 0.0048\nshop       24000.0 ms    82240 MB, cores busy: 19200.0000\nstudent        0.3 ms        1 MB, cores busy: 0.0000",
    "$ python3 three.py\nlaw firm      48.0 ms      164 MB, cores busy: 0.0048\nshop       24000.0 ms    82240 MB, cores busy: 19200.0000\nstudent        0.3 ms        1 MB, cores busy: 0.0000"
+  ]
+ },
+ "3-6-dem": {
+  "bam": "ed4a4415b6fb9f",
+  "ra": [
+   "$ uv run pytest -q test_table.py\n..                                                                       [100%]\n2 passed in …s",
+   "$ uv run pytest -q test_table.py\n..                                                                       [100%]\n2 passed in …s"
   ]
  },
  "3-6-test": {
@@ -1232,10 +1246,10 @@
   ]
  },
  "12-1-tiep": {
-  "bam": "e6278f934028aa",
+  "bam": "9b7a814c482224",
   "ra": [
-   "$ uv run talks.py\nalone  glued  rewritten\n  2      2        5      Thế còn con tôi cưới?\n                        => Nếu con tôi cưới thì được nghỉ mấy ngày?\n  -      1        1      Không nghỉ hết thì sao?\n                        => Nếu tôi không nghỉ hết số ngày phép trong năm thì sẽ thế nào?\n  1      1        1      Muộn mấy phút thì bị tính?\n                        => Đi làm muộn mấy phút thì bị trừ tiền lương?\n  1      2        2      Nếu bị thiếu thì sao?\n                        => Nếu tiền thu hộ bị thiếu thì sao?\n  2      1        1      Còn ban đêm?\n                        => Làm thêm giờ vào ban đêm được trả bao nhiêu?\n  1      1        1      Nếu bị cướp thì ai chịu?\n                        => Nếu nhân viên làm mất hàng của khách bị cướp thì ai chịu trách nhiệm?\n  4      1        1      Tối đa kéo dài bao lâu?\n                        => Thời gian thử việc tối đa đối với lương thử việc được bao nhiêu thì kéo dài bao lâu?\n  2      -        2      À, tiền ăn ca là bao nhiêu nhỉ?",
-   "$ uv run talks.py\nalone  glued  rewritten\n  2      2        5      Thế còn con tôi cưới?\n                        => Nếu con tôi cưới thì được nghỉ mấy ngày?\n  -      1        1      Không nghỉ hết thì sao?\n                        => Nếu tôi không nghỉ hết số ngày phép trong năm thì sẽ thế nào?\n  1      1        1      Muộn mấy phút thì bị tính?\n                        => Đi làm muộn mấy phút thì bị trừ tiền lương?\n  1      2        2      Nếu bị thiếu thì sao?\n                        => Nếu tiền thu hộ bị thiếu thì sao?\n  2      1        1      Còn ban đêm?\n                        => Làm thêm giờ vào ban đêm được trả bao nhiêu?\n  1      1        1      Nếu bị cướp thì ai chịu?\n                        => Nếu nhân viên làm mất hàng của khách bị cướp thì ai chịu trách nhiệm?\n  4      1        1      Tối đa kéo dài bao lâu?\n                        => Thời gian thử việc tối đa đối với lương thử việc được bao nhiêu thì kéo dài bao lâu?\n  2      -        2      À, tiền ăn ca là bao nhiêu nhỉ?"
+   "$ uv run talks.py\nalone  glued  rewritten  both\n  2      2        5       3      Thế còn con tôi cưới?\n                                => Nếu con tôi cưới thì được nghỉ mấy ngày?\n  -      1        1       5      Không nghỉ hết thì sao?\n                                => Nếu tôi không nghỉ hết số ngày phép trong năm thì sẽ thế nào?\n  1      1        1       1      Muộn mấy phút thì bị tính?\n                                => Đi làm muộn mấy phút thì bị trừ tiền lương?\n  1      2        2       1      Nếu bị thiếu thì sao?\n                                => Nếu tiền thu hộ bị thiếu thì sao?\n  2      1        1       1      Còn ban đêm?\n                                => Làm thêm giờ vào ban đêm được trả bao nhiêu?\n  1      1        1       1      Nếu bị cướp thì ai chịu?\n                                => Nếu nhân viên làm mất hàng của khách bị cướp thì ai chịu trách nhiệm?\n  4      1        1       2      Tối đa kéo dài bao lâu?\n                                => Thời gian thử việc tối đa đối với lương thử việc được bao nhiêu thì kéo dài bao lâu?\n  2      -        2       2      À, tiền ăn ca là bao nhiêu nhỉ?",
+   "$ uv run talks.py\nalone  glued  rewritten  both\n  2      2        5       3      Thế còn con tôi cưới?\n                                => Nếu con tôi cưới thì được nghỉ mấy ngày?\n  -      1        1       5      Không nghỉ hết thì sao?\n                                => Nếu tôi không nghỉ hết số ngày phép trong năm thì sẽ thế nào?\n  1      1        1       1      Muộn mấy phút thì bị tính?\n                                => Đi làm muộn mấy phút thì bị trừ tiền lương?\n  1      2        2       1      Nếu bị thiếu thì sao?\n                                => Nếu tiền thu hộ bị thiếu thì sao?\n  2      1        1       1      Còn ban đêm?\n                                => Làm thêm giờ vào ban đêm được trả bao nhiêu?\n  1      1        1       1      Nếu bị cướp thì ai chịu?\n                                => Nếu nhân viên làm mất hàng của khách bị cướp thì ai chịu trách nhiệm?\n  4      1        1       2      Tối đa kéo dài bao lâu?\n                                => Thời gian thử việc tối đa đối với lương thử việc được bao nhiêu thì kéo dài bao lâu?\n  2      -        2       2      À, tiền ăn ca là bao nhiêu nhỉ?"
   ]
  },
  "12-1-lab": {
@@ -1246,10 +1260,10 @@
   ]
  },
  "12-2-ba": {
-  "bam": "a65936f19e7527",
+  "bam": "550e27cbeb464e",
   "ra": [
-   "$ uv run three_ways.py\nonce  5 of 10 rules,  4.4 passages each,  0 calls of the model\nloop  6 of 10 rules,  6.2 passages each, 16 calls of the model\nsplit 7 of 10 rules,  7.2 passages each,  0 calls of the model\n\nTôi vừa đi làm muộn vừa làm mất hàng của khách, mỗi chuyện bị xử lý thế nào?\nloop: \n   xử lý kỷ luật người lao động đi làm muộn\n   Hình thức xử lý kỷ luật lao động khiển trách, kéo dài thời hạn nâng lương, chuyển làm công việc khác, cách chức, sa thải\n   Trách nhiệm bồi thường thiệt hại của người lao động gây thiệt hại tài sản của người sử dụng lao động\n   thời hiệu xử lý kỷ luật lao động và hành vi vi phạm kỷ luật được quy định trong nội quy lao động\nsplit:\n   đi làm muộn\n   làm mất hàng của khách\n   mỗi chuyện bị xử lý thế nào",
-   "$ uv run three_ways.py\nonce  5 of 10 rules,  4.4 passages each,  0 calls of the model\nloop  6 of 10 rules,  6.2 passages each, 16 calls of the model\nsplit 7 of 10 rules,  7.2 passages each,  0 calls of the model\n\nTôi vừa đi làm muộn vừa làm mất hàng của khách, mỗi chuyện bị xử lý thế nào?\nloop: \n   xử lý kỷ luật người lao động đi làm muộn\n   Hình thức xử lý kỷ luật lao động khiển trách, kéo dài thời hạn nâng lương, chuyển làm công việc khác, cách chức, sa thải\n   Trách nhiệm bồi thường thiệt hại của người lao động gây thiệt hại tài sản của người sử dụng lao động\n   thời hiệu xử lý kỷ luật lao động và hành vi vi phạm kỷ luật được quy định trong nội quy lao động\nsplit:\n   đi làm muộn\n   làm mất hàng của khách\n   mỗi chuyện bị xử lý thế nào"
+   "$ uv run three_ways.py\nonce, 5 5 of 10 rules,  4.4 passages each,  0 calls of the model\nonce, 8 6 of 10 rules,  7.2 passages each,  0 calls of the model\nloop    6 of 10 rules,  6.2 passages each, 16 calls of the model\nsplit   6 of 10 rules,  6.6 passages each,  0 calls of the model\n\nTôi vừa đi làm muộn vừa làm mất hàng của khách, mỗi chuyện bị xử lý thế nào?\nloop: \n   xử lý kỷ luật người lao động đi làm muộn\n   Hình thức xử lý kỷ luật lao động khiển trách, kéo dài thời hạn nâng lương, chuyển làm công việc khác, cách chức, sa thải\n   Trách nhiệm bồi thường thiệt hại của người lao động gây thiệt hại tài sản của người sử dụng lao động\n   thời hiệu xử lý kỷ luật lao động và hành vi vi phạm kỷ luật được quy định trong nội quy lao động\nsplit:\n   Tôi vừa đi làm muộn vừa làm mất hàng của khách\n   mỗi chuyện bị xử lý thế nào",
+   "$ uv run three_ways.py\nonce, 5 5 of 10 rules,  4.4 passages each,  0 calls of the model\nonce, 8 6 of 10 rules,  7.2 passages each,  0 calls of the model\nloop    6 of 10 rules,  6.2 passages each, 16 calls of the model\nsplit   6 of 10 rules,  6.6 passages each,  0 calls of the model\n\nTôi vừa đi làm muộn vừa làm mất hàng của khách, mỗi chuyện bị xử lý thế nào?\nloop: \n   xử lý kỷ luật người lao động đi làm muộn\n   Hình thức xử lý kỷ luật lao động khiển trách, kéo dài thời hạn nâng lương, chuyển làm công việc khác, cách chức, sa thải\n   Trách nhiệm bồi thường thiệt hại của người lao động gây thiệt hại tài sản của người sử dụng lao động\n   thời hiệu xử lý kỷ luật lao động và hành vi vi phạm kỷ luật được quy định trong nội quy lao động\nsplit:\n   Tôi vừa đi làm muộn vừa làm mất hàng của khách\n   mỗi chuyện bị xử lý thế nào"
   ]
  },
  "12-2-lab": {
@@ -1299,6 +1313,13 @@
   "ra": [
    "$ python3 one_bag.py\n1.1%",
    "$ python3 one_bag.py\n1.1%"
+  ]
+ },
+ "12-6-nguon": {
+  "bam": "d6d5b053626526",
+  "ra": [
+   "$ uv run by_subject.py 2>/dev/null\nquestions only the law      12 of 17   71%\nquestions also the company  36 of 38   95%\nlocked    only the law      18 of 32   56%\nlocked    also the company  22 of 27   81%",
+   "$ uv run by_subject.py 2>/dev/null\nquestions only the law      12 of 17   71%\nquestions also the company  36 of 38   95%\nlocked    only the law      18 of 32   56%\nlocked    also the company  22 of 27   81%"
   ]
  },
  "12-6-lab": {

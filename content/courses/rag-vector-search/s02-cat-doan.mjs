@@ -612,7 +612,37 @@ const B6 = bai({
       ['`luat-52-2026.txt`', '`L52-1` … `L52-16`', ['one passage for each numbered item of Article 1, from 2027-03-01', 'mỗi khoản của Điều 1 một đoạn, từ 2027-03-01']],
       ['`handbook/*.md`', '`ST26-3` …', ['one passage for each `## `; everything else stands in the head of the file', 'mỗi `## ` một đoạn; mọi thứ khác nằm ở phần đầu tệp']]),
     p('`Passage` is the dataclass from Lesson 0.3. The title is the first line, the text the rest.', '`Passage` là dataclass ở Bài 0.3. Tên là dòng đầu, chữ là phần còn lại.'),
-    h('2. How to mark your work', '2. Tự chấm điểm'),
+    h('2. A first step: one head, two tests', '2. Bước đệm: một phần đầu tệp, hai test'),
+    p('The lab is long, so begin with the smallest useful part: the head of one handbook file. And from now on we let the computer check it. **pytest** looks for files called `test_…py`, runs every function in them that is called `test_…`, and reports each `assert` that is not true. `pytest.raises` demands that an error comes. ([Python 7.1](/courses/python/learn?lessonSlug=py-7-1-pytest-co-ban) explains it slowly.)', 'Lab này dài, nên hãy bắt đầu bằng phần nhỏ nhất mà có ích: phần đầu của một tệp sổ tay. Và từ giờ ta để máy kiểm. **pytest** tìm các tệp tên `test_…py`, chạy mọi hàm tên `test_…` trong đó, và báo mỗi `assert` không đúng. `pytest.raises` thì đòi phải có lỗi. ([Python 7.1](/courses/python/learn?lessonSlug=py-7-1-pytest-co-ban) giải thích từ từ.)'),
+    chay({ id: '2-6-dem', tep: { 'head.py': `
+def head(text: str) -> dict[str, str]:
+    """⟦the lines between the two rows of dashes|||các dòng nằm giữa hai hàng gạch ngang⟧"""
+    _, top, _ = text.split("---\\n", 2)
+    pairs = [line.partition(":") for line in top.splitlines()]
+    return {name.strip(): value.strip() for name, _, value in pairs}
+`, 'test_head.py': `
+from pathlib import Path
+
+import pytest
+
+from head import head
+
+FILE = Path("data/handbook/bao-mat-thong-tin.md")
+
+
+def test_the_head_of_a_real_file():
+    top = head(FILE.read_text("utf-8"))
+    assert top["ma"] == "BMTT"
+    assert top["tu_ngay"] == "2025-09-01"
+    assert top["den_ngay"] == ""  # ⟦open end|||chưa có ngày hết⟧
+
+
+def test_a_file_without_a_head_is_refused():
+    with pytest.raises(ValueError):
+        head("## 1. Nghỉ cưới\\nĐược nghỉ 5 ngày.")
+` }, lenh: 'uv run pytest -q test_head.py' }),
+    p('Two dots, two tests. Now change one letter in `head.py`, run it again, and read what pytest writes. When you can read a red test, take the lab in three sittings: the handbook and the two short texts (one hour), the gazette (45 minutes), the comparison (45 minutes).', 'Hai dấu chấm, hai test. Giờ sửa thử một chữ trong `head.py`, chạy lại, và đọc những gì pytest viết. Đọc được một test đỏ rồi thì chia lab làm ba buổi: sổ tay và hai văn bản ngắn (một giờ), tờ Công báo (45 phút), phần so sánh (45 phút).'),
+    h('3. How to mark your work', '3. Tự chấm điểm'),
     bang([['Points', 'Điểm'], ['For', 'Cho việc']],
       ['4', ['`check.py` says that all passages are equal, text and labels', '`check.py` báo mọi đoạn đều giống, cả chữ lẫn nhãn']],
       ['2', ['the program stops if an article is missing, an id occurs twice, or a file has no date (`test_ingest.py`)', 'chương trình dừng khi thiếu một điều, trùng mã, hoặc tệp không ghi ngày (`test_ingest.py`)']],

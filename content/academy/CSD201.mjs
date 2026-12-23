@@ -79,7 +79,7 @@ export default {
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
   <span class="lc-body"><span class="lc-title">Algorithm Visualizer</span><span class="lc-sub">Watch sorts, searches and structures animate step by step.</span></span>
-  <span class="lc-cta">MỞ →</span>
+  <span class="lc-cta">OPEN →</span>
 </a>
 </div>
 <div class="ml-vi">
@@ -201,12 +201,12 @@ export default {
   <a class="link-card codelab" href="https://visualgo.net/en" target="_blank" rel="noopener">
     <span class="lc-ico">🧭</span>
     <span class="lc-body"><span class="lc-title">VisuAlgo — visualgo.net</span><span class="lc-sub">Animated data structures &amp; algorithms.</span></span>
-    <span class="lc-cta">MỞ →</span>
+    <span class="lc-cta">OPEN →</span>
   </a>
   <a class="link-card codelab" href="https://neetcode.io/" target="_blank" rel="noopener">
     <span class="lc-ico">🎬</span>
     <span class="lc-body"><span class="lc-title">NeetCode — neetcode.io</span><span class="lc-sub">DS&amp;A explanations &amp; interview patterns.</span></span>
-    <span class="lc-cta">MỞ →</span>
+    <span class="lc-cta">OPEN →</span>
   </a>
 </div>
 <h3>The 8 learning outcomes (CLO) — the whole course, one line each</h3>
@@ -1927,7 +1927,7 @@ Không lưu con trỏ nào cả: <em>phép số học</em> chính là cấu trú
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
   <span class="lc-body"><span class="lc-title">Visualize a BST</span><span class="lc-sub">Watch insert/search animate on the Algorithm Visualizer.</span></span>
-  <span class="lc-cta">MỞ →</span>
+  <span class="lc-cta">OPEN →</span>
 </a>
 </div>
 <div class="ml-vi">
@@ -3106,7 +3106,7 @@ C —— D      cạnh: A-B, A-C, A-D, B-D, C-D</div>
 <a class="link-card codelab" href="/algorithms?ref=%2Fcourses%2Fdata-structures-and-algorithms%2Flearn&reflabel=CSD201%20%E2%80%94%20Data%20Structures%20and%20Algorithms" target="_blank" rel="noopener">
   <span class="lc-ico">📊</span>
   <span class="lc-body"><span class="lc-title">Watch sorts animate</span><span class="lc-sub">Compare bubble/selection/insertion on the visualizer.</span></span>
-  <span class="lc-cta">MỞ →</span>
+  <span class="lc-cta">OPEN →</span>
 </a>
 </div>
 <div class="ml-vi">

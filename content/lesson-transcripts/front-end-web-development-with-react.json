@@ -6824,7 +6824,7 @@
         {"t":1061.91,"vi":"Làm xong Exercise 13 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện useEffect từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-8-ex14-usecontext": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-10-ex14-usecontext-tron-1fd4cbae.mp4","durationSec":1112.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6ea1560dcad1f01f","etag":"8bc18ee4eec5a64e637f5052c4a948a4","kichThuoc":94545507,"giay":1112,"goc":1796137540500,"tron":true,"noiDung":"aa247fc7c05b6ec1"},
+    "fer202-8-ex14-usecontext": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-10-ex14-usecontext-tron-4af5f15c.mp4","durationSec":1112.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6ea1560dcad1f01f","etag":"a90e7cd2e09463823803494b89587955","kichThuoc":81973341,"giay":1112,"goc":1798063140754,"tron":true,"noiDung":"9a18e9575bbf03c8"},
       "parts": [
         {"t":5.1,"den":87.93,"ten":"Phần 1 · Chào bạn · ôn nhanh useContext · Đọc đề Exercise 14"},
         {"t":87.93,"den":166.41,"ten":"Phần 1 · Tổng quan: ba mảnh ghép · Bước 1 — Themes và Context"},
@@ -7003,7 +7003,7 @@
         {"t":1095.62,"vi":"Làm xong Exercise 14 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện useContext từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-8-ex15-usereducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-12-ex15-usereducer-tron-885b66aa.mp4","durationSec":1131.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"41f747b8d08dac24","etag":"c0f49e41724fce1702592ed861221c84","kichThuoc":94137850,"giay":1132,"goc":1796137956821,"tron":true,"noiDung":"a7d6798951ddcbd8"},
+    "fer202-8-ex15-usereducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-12-ex15-usereducer-tron-92b872b9.mp4","durationSec":1131.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"41f747b8d08dac24","etag":"951dcc36954a11a874e05d83805d792e","kichThuoc":82700936,"giay":1132,"goc":1798063154572,"tron":true,"noiDung":"598a148f265627d3"},
       "parts": [
         {"t":5.1,"den":85.87,"ten":"Phần 1 · Chào bạn · ôn nhanh useReducer · Đọc đề Exercise 15"},
         {"t":85.87,"den":188.14,"ten":"Phần 1 · Tổng quan: chiếc hộp có luật · Bước 1 — Hàm counterReducer"},

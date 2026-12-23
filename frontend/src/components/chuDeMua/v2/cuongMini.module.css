@@ -2,41 +2,20 @@
 .goc { position: absolute; left: 0; top: 0; width: 108px; height: 60px; pointer-events: none; }
 .canh { position: absolute; inset: 0; animation: hien 0.45s ease both; }
 @keyframes hien { from { opacity: 0; } }
-/* nhảy vào đống lá: robot thụt xuống, cắt ở mép khung */
-.canh[data-tro='nhayLa'] { clip-path: inset(-90px -60px -1px -60px); }
 .robot { position: absolute; left: 0; bottom: -2px; width: 52px; height: 51px; transform-origin: 26px 48px; transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0.1, 0.4, 1); }
 .lat { display: block; }
-.do { position: absolute; left: 0; bottom: 0; transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.3, 0, 0.3, 1); } .do[data-an] { opacity: 0; } .do[data-hien] { animation: hien 0.5s ease both; }
-.canh svg { display: block; }
+.nguoi { position: absolute; left: 2px; bottom: 0; transition: opacity 0.6s ease; } .nguoi[data-an] { opacity: 0; }
+.nguoi svg, .bang svg, .luoi svg, .vun svg, .bong svg { display: block; }
+.bang { position: absolute; left: 0; bottom: -4px; }
 .luoi { position: absolute; left: 0; bottom: -1px; }
-/* Đồ dính vào robot: khăn trùm, đầu lân, chổi, bút */
-.trum { position: absolute; left: 0; top: 0; } .trum[data-lan] { left: -4px; top: -4px; }
-.choi { position: absolute; left: -13px; bottom: -6px; }
-.but { position: absolute; left: -4px; top: 15px; transition: transform 0.25s ease; } .but[data-xuong] { transform: translate(6px, 9px); }
-/* Đồ cầm tay: tay phải ngang ngực, tay phải giơ cao */
-.tayPhai { position: absolute; left: 30px; top: 8px; } .van { position: absolute; left: -7px; bottom: -7px; } .can { position: absolute; left: 40px; top: 18px; transform: rotate(-28deg); transform-origin: 0 100%; } .denTreo { position: absolute; left: 54px; top: 1px; transform: scale(0.72); transform-origin: 50% 0; }
-.que { position: absolute; left: 43px; top: 8px; width: 2px; height: 19px; border-radius: 1px; background: #8a97bd; transform: rotate(14deg); } .sang { position: absolute; left: 34px; top: -8px; } .bongTay { position: absolute; left: 30px; top: -19px; } .binh { position: absolute; left: -11px; top: 20px; } .coTay { position: absolute; left: 42px; top: -4px; }
-.loe { display: block; animation: loe 0.42s steps(3) 40 alternate; } @keyframes loe { from { transform: scale(0.7) rotate(0deg); } to { transform: scale(1.15) rotate(26deg); } }
-.quat { position: relative; display: block; } .canhQuat { position: absolute; left: 5px; top: 3px; animation: quay 0.5s linear 60; } @keyframes quay { to { transform: rotate(360deg); } }
-/* Bay lên rồi tan: bong bóng, trái tim */
-.bay { position: absolute; bottom: 24px; } .bay i { position: absolute; left: 0; bottom: 0; animation: bay 1.9s ease-out both; } .bay i:nth-child(2) { left: 12px; animation-delay: 0.25s; } .bay i:nth-child(3) { left: 4px; animation-delay: 0.5s; }
-@keyframes bay { 0% { opacity: 0; transform: translate(0, 6px) scale(0.3); } 18% { opacity: 1; } 60% { transform: translate(10px, -18px) scale(1); } 100% { opacity: 0; transform: translate(18px, -40px) scale(1.1); } }
-.nho { display: block; transform: scale(0.72); transform-origin: 0 100%; }
-/* Bướm vỗ cánh, diều và ma lượn: chỉ transform trên thẻ HTML, có số lần nhất định vì mỗi trò chỉ kéo dài vài chục giây */
-.vay { display: block; animation: vay 0.34s steps(4) 60 alternate; } @keyframes vay { from { transform: scaleX(1); } to { transform: scaleX(0.42); } }
-.lieng { display: block; animation: lieng 2.6s ease-in-out 14 alternate; } @keyframes lieng { from { transform: translate(-3px, -2px) rotate(-5deg); } to { transform: translate(3px, 2px) rotate(5deg); } }
-.roiCham { position: absolute; left: 78px; top: -4px; animation: roiCham 5.6s cubic-bezier(0.4, 0, 0.6, 1) 5 both; } @keyframes roiCham { 0% { opacity: 0; transform: translate(10px, -8px) rotate(0deg); } 12% { opacity: 1; } 40% { transform: translate(-6px, 16px) rotate(70deg); } 70% { opacity: 1; transform: translate(8px, 34px) rotate(150deg); } 85%, 100% { opacity: 0; transform: translate(4px, 48px) rotate(200deg); } }
 .bong { position: absolute; left: 48px; top: -6px; animation: roiBong 2.2s cubic-bezier(0.4, 0, 0.7, 1) both; }
 @keyframes roiBong { 0% { opacity: 0; transform: translate(16px, -14px); } 15% { opacity: 1; } 35% { transform: translate(-6px, 0); } 65% { transform: translate(7px, 14px); } 92% { opacity: 1; transform: translate(0, 28px); } 100% { opacity: 0; transform: translate(0, 30px); } }
 .vun { position: absolute; left: 0; bottom: 2px; animation: bung 0.55s ease-out both; }
 @keyframes bung { from { opacity: 1; transform: scale(0.35, 0.5); } to { opacity: 0; transform: scale(1.15, 1); } }
 .hoi i { position: absolute; left: 80px; bottom: 24px; width: 4px; height: 9px; border-radius: 4px; background: rgba(214, 226, 250, 0.85); opacity: 0; animation: hoi 2.8s steps(9) infinite; } .hoi i:nth-child(2) { left: 85px; animation-delay: 1.3s; }
 @keyframes hoi { 0% { opacity: 0; transform: translate(0, 4px); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translate(4px, -20px); } }
-/* Câu chào khi bấm vào: hiện hơn ba giây trên đầu robot */
-.loi { position: absolute; left: 54px; bottom: 62px; width: max-content; max-width: 210px; padding: 5px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); translate: -50% 0; animation: loi 3.2s ease both; } .loi[data-mep='phai'] { left: auto; right: 6px; translate: none; } .loi[data-mep='trai'] { left: 6px; translate: none; }
-@keyframes loi { 0% { opacity: 0; transform: translateY(5px); } 7%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 /* Vùng bấm chỉ ôm robot */
 .nut { position: absolute; left: 26px; bottom: 0; width: 58px; height: 54px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 14px; }
 .nut:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .robot { transition: none; } .hoi i, .bong, .vun, .roiCham, .bay i { animation: none; opacity: 0; } .vay, .lieng, .loe, .canhQuat { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .robot { transition: none; } .hoi i, .bong, .vun { animation: none; opacity: 0; } }
 @media print { .goc { display: none; } }

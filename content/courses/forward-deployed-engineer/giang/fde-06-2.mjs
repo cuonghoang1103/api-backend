@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-06-2.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-06-2', 'Designing the approval screen with Linh', 'Thiết kế màn hình duyệt cùng Linh', [
+  [1, 'Designing the approval screen with Linh', 'Thiết kế màn hình duyệt cùng Linh',
+    '<p>You could build the screen this afternoon and show it on Monday. Linh would say “very nice”, because she is polite and it is finished.</p>',
+    '<p>Bạn có thể dựng màn hình ngay chiều nay rồi thứ Hai cho Linh xem. Linh sẽ khen “đẹp ạ”, vì bạn ấy lịch sự và nó đã làm xong rồi.</p>'],
+  [2, 'A rehearsal with chairs', 'Buổi tập kịch với mấy cái ghế',
+    '<p>A paper prototype is a drawing that is used as if it were real.</p>',
+    '<p>Bản thử bằng giấy là bản vẽ được dùng như thể nó là thật.</p>'],
+  [3, 'Facts first, the draft second', 'Sự thật trước, câu nháp sau',
+    '<p>⏸ Look at the case: the system says delivered, the customer has nothing. What would you read first?</p>',
+    '<p>⏸ Nhìn phiếu này: hệ thống ghi đã giao, khách chưa nhận được gì. Bạn sẽ đọc chỗ nào trước?</p>'],
+  [4, 'Five tasks, and you say nothing', 'Năm việc, và bạn ngồi im',
+    '<p>If somebody asks what a button does, answer: “What would you do now?”</p>',
+    '<p>Có người hỏi nút này để làm gì thì trả lời: “Giờ bạn sẽ làm gì?”</p>'],
+  [5, 'What Linh said', 'Linh nói gì',
+    '<p>If she cannot find something, say: that is my mistake, not yours.</p>',
+    '<p>Bạn ấy không tìm ra thì nói: đó là lỗi của mình, không phải của bạn.</p>'],
+  [6, 'Day 20: the finger is faster than the eye', 'Ngày hai mươi: ngón tay nhanh hơn mắt',
+    '<p>After 400 good drafts nobody reads carefully any more. That is not laziness, it happens to everybody.</p>',
+    '<p>Sau 400 câu tốt thì không ai còn đọc kỹ. Đó không phải là lười, ai cũng vậy.</p>'],
+  [7, 'Trap: designing for the boss', 'Bẫy: thiết kế cho sếp',
+    '<p>Mr Dung gets his chart on Friday, on his own page.</p>',
+    '<p>Anh Dũng có biểu đồ vào thứ Sáu, ở trang riêng của anh.</p>'],
+  [8, 'Practice: test a paper screen', 'Thực hành: thử một màn hình giấy',
+    '<p>What people find most often: the draft is read before the facts, and “Cancel” frightens. “Later” is better.</p>',
+    '<p>Hay gặp nhất: câu nháp bị đọc trước sự thật, và nút “Huỷ” làm người ta sợ. Chữ “Để sau” thì hơn.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, 6.3: building the approval page.</p>',
+    '<p>Bài 6.3: dựng trang duyệt trên web.</p>'],
+]);

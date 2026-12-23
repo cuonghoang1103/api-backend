@@ -28,5 +28,10 @@
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/07-01-docker-desktop-eafb49ea.mp4",
     "giay": 670,
     "day": ["docker-desktop"]
+  },
+  "tool-18-1": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/18-01-ung-dung-di-dong-724f2f50.mp4",
+    "giay": 712,
+    "day": ["expo-go", "android-studio", "xcode"]
   }
 }

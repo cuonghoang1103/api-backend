@@ -1,6 +1,6 @@
 /** Mức hiệu ứng mùa: người dùng chọn Đầy đủ / Nhẹ / Tắt; ngoài ra máy tự hạ bậc khi khung hình dài (24/12/2026). Thuần, có test. */
 export type MucHieuUng = 'day' | 'nhe' | 'tat';
-/** 0 đủ · 1 ít bông, không xe tuần lộc · 2 không rơi, đèn đứng yên · 3 chỉ đống tuyết tĩnh */
+/** 0 đủ · 1 ít bông, không xe tuần lộc · 2 không rơi · 3 chỉ đống tuyết tĩnh */
 export type Bac = 0 | 1 | 2 | 3;
 export const KHOA_BAC = 'chuDeMua.bac';
 /** Hạ thêm mấy bậc theo khung giữa (ms). 60 Hz là 16,7. */

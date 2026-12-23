@@ -11,6 +11,26 @@
 - **Cách sửa:** bỏ bảng, tính bằng thuật toán âm lịch múi giờ +7 (`lib/chuDeMua/amLich.ts`), test khoá 2024–2040 và ba năm lệch đã biết (1968, 1985, 2007).
 - **Ảnh hưởng:** chỉ lời chào ở trang; chưa người dùng nào gặp.
 - **Bài học:** âm lịch Việt Nam không phải lịch Trung Quốc. Đừng chép bảng, cũng đừng dùng `Intl` với lịch `chinese` (giờ Bắc Kinh, lại sai ở vài năm).
+### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
+- **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
+- **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.
+- **Cách sửa:** mắt nửa vầng mí mềm, màu dịu, lúc nghỉ không có miệng; đứng yên thì chớp, liếc, cúi nhìn, nhắm mắt thở (`dieuKhienRobot.ts › chonMat`). Hình mắt do chủ web chọn trong sáu phương án.
+- **Ảnh hưởng:** mọi trang có robot, trong lượt 19.
+- **Bài học:** mặt hiện 95% thời gian là mặt lúc nghỉ, phải cho chủ web xem đúng mặt đó ở đúng cỡ trước, không chỉ xem bảng biểu cảm.
+
+### 24/12/2026 — Mùa đông — dây đèn ở thanh menu che chữ, bỏ hẳn (BODEN2412)
+- **Triệu chứng:** đèn chồng lên đáy các mục menu và nút, rối mắt; gắn chặt vào thanh rồi vẫn che chữ.
+- **Nguyên nhân:** thanh menu cao 64 px đã kín chữ và nút, không có chỗ trống nào cho đồ trang trí.
+- **Cách sửa:** gỡ `DayDen`, `dayDen.ts`, CSS và phần vẽ đèn ở giao diện cũ (`veMua.ts`). Còn vạch màu 2 px ở mép dưới thanh.
+- **Ảnh hưởng:** mọi trang ở chủ đề Noel.
+- **Bài học:** không treo đồ trang trí lên thanh điều hướng.
+
+### 24/12/2026 — Ngoại ngữ — ba tiếng cùng ghi "31 thẻ cần ôn" (THETHEOTIENG2412)
+- **Triệu chứng:** ở /language, tiệm Anh, Nhật, Trung hiện cùng một số thẻ, kể cả tiếng chưa học bài nào.
+- **Nguyên nhân:** `myLanguage.service.ts › getLanguages` đếm mọi thẻ của người dùng rồi gán cho từng tiếng. `getReviewQueue` thì lấy 100 thẻ cũ nhất của mọi tiếng rồi mới lọc, nên tiếng nhiều thẻ chiếm chỗ của tiếng ít thẻ.
+- **Cách sửa:** đếm theo tiếng bằng một câu nối sang bảng nội dung; hàng ôn lọc theo tiếng ngay trong câu hỏi. Có `myLanguage.theTheoTieng.db.test.ts`, chạy cả khi giờ của CSDL lệch 7 tiếng.
+- **Ảnh hưởng:** ai có thẻ cần ôn. Nút "Học tiếp" cũng có thể mời nhầm tiếng.
+- **Bài học:** ba con số giống hệt nhau cạnh nhau là dấu hiệu quên điều kiện lọc; lọc phải đứng trước `LIMIT`.
 
 ### 24/12/2026 — CuongMini — con ở góc màn hình trông như đứng hình, chỉ mở khung chat mới sống (ROBOTNGOAI2412)
 - **Triệu chứng:** chủ web để trang yên vẫn thấy robot "mắt to mãi, rất xấu", không ngủ, không làm gì.
@@ -236,10 +256,17 @@
 - **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
 - **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
 
+### 24/12/2026 — Khoá RAG Chương 10 — bài bảo chạy lệnh đêm không để lại dấu, và nói sai là không có bản luật chính thức (RAGCH102412)
+- **Triệu chứng:** làm theo Bài 10.2 (đêm chạy `two_laws.py`) thì sáng ra bản tin báo đêm qua không chạy, và mất luôn chốt mô hình lẫn chốt tệp cụt của Chương 9. Bài 10.1 và README của gói tải về viết "chỉ tìm được bản hợp nhất trên trang tư nhân" trong khi có trên Công báo số 133. Bản tin in "could not use nothing deleted", không ai hiểu. Trợ lý không biết dữ liệu của mình hết chắc từ 01/3/2027.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s10-du-an.mjs` gọi thẳng `sync`; `_ma.mjs` (NIGHT) ghép tên khoá "nothing deleted" như tên tệp; người soạn tìm luật bằng máy tìm kiếm mà không vào trang Công báo.
+- **Cách sửa:** `night(db, readers(), …)` và khối chạy thật cho thấy danh sách cũ, danh sách mới; dẫn nguồn Công báo (người soát so máy cả 141 điều, khớp); bản tin in lý do; thêm `sure.py` ghi số luật, ngày cuối, luật nào đã sửa, và tự nhắc khi hỏi về ngày sau 28/02/2027; đề dự án có mức đạt và cách cho nửa điểm.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** thêm nguồn mới thì đi qua đúng cửa đang dùng, đừng mở lối riêng; tìm văn bản nhà nước thì vào Công báo trước.
+
 ### 24/12/2026 — Khoá RAG Chương 9 — xoá rồi mà chữ còn trên đĩa, tệp chép dở làm mất nửa quy định, đổi mô hình làm mất quy định vừa sửa (RAGCH92412)
 - **Triệu chứng:** Bài 9.2 kết luận `VACUUM` là đủ, trong khi chỉ mục và chỗ trống vẫn còn chữ, và phép dò không thấy chữ bị nén. Bài 9.1: tệp mới chép 60% làm mất năm trên mười quy định mà vẫn báo thành công; đổi mô hình theo bài thì quy định sửa trong lúc chuyển bị trống vector. Ca đêm gặp thợ đang làm là bỏ cả đêm. `morning.py` không chạy trông y như ngày yên ổn. Bài 8.1 lộ đáp án của bốn câu trong bài tự chấm ở 8.3.
 - **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (JOBS, MORNING), `s09-van-hanh.mjs`, `s08-do-luong.mjs`: chốt xoá đặt ở mức "hơn một nửa"; phép dò chỉ nhìn tệp của bảng; quy trình hai cột quên lượt lưu xen giữa.
-- **Cách sửa:** thợ không bao giờ xoá, chỉ ca đêm xoá; `VACUUM FULL` và dò cả chỉ mục, nói rõ "không tìm thấy chưa phải là chứng minh"; thêm `change_model.py` (điền sau mỗi lần lưu, `SET NOT NULL` trước khi tráo, đường lùi cũng điền) và `night.py` (đợi thợ, dọn việc đã đọc tốt, để lại dấu đã chạy); bản tin luôn có dòng ngày giờ; phần tự chấm chuyển lên 8.1. Lượt soát thứ hai thấy hai lỗi quay lại qua ca đêm, đã chặn trong mã: `check_model` từ chối chương trình còn ghi bằng mô hình cũ; tệp còn mà thiếu quy định thì `night.py` coi là tệp hỏng, chỉ xoá khi có người cho phép; `runs` ghi tệp không dùng được và số quy định đã xoá, bản tin in cả hai. 25 test, có hạn chờ khoá nên không treo.
+- **Cách sửa:** thợ không bao giờ xoá, chỉ ca đêm xoá; `VACUUM FULL` và dò cả chỉ mục, nói rõ "không tìm thấy chưa phải là chứng minh"; thêm `change_model.py` (điền sau mỗi lần lưu, `SET NOT NULL` trước khi tráo, đường lùi cũng điền) và `night.py` (đợi thợ, dọn việc đã đọc tốt, để lại dấu đã chạy); bản tin luôn có dòng ngày giờ; phần tự chấm chuyển lên 8.1. Lượt soát thứ hai thấy hai lỗi quay lại qua ca đêm, đã chặn trong mã: `check_model` từ chối chương trình còn ghi bằng mô hình cũ; tệp còn mà thiếu quy định thì `night.py` coi là tệp hỏng, chỉ xoá khi có người cho phép; `runs` ghi tệp không dùng được và số quy định đã xoá, bản tin in cả hai. `work()` cũng tự gọi `check_model`; quy định chuyển từ tệp này sang tệp khác làm ca đêm dừng thì bản tin nói rõ quy định nào, hai tệp nào. 26 test, có hạn chờ khoá nên không treo.
 - **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
 - **Bài học:** muốn nói "đã xoá" thì phép dò phải từng tìm thấy thứ cần xoá ở mọi chỗ trước khi xoá; quy trình chuyển đổi phải tính cả những gì được ghi trong lúc đang chuyển; chặn một lối xoá thì phải hỏi còn lối nào khác xoá được không.
 

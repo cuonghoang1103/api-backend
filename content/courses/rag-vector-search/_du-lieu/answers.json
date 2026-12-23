@@ -65,6 +65,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "075b1bc1af9b0912": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn văn không nêu tỷ lệ hay số tiền bảo hiểm xã hội bắt buộc người lao động phải đóng hằng tháng; chúng chỉ nói về việc đóng tiếp khi còn thiếu thời gian và giới hạn khấu trừ lương tối đa 30%.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "0849a90bd87d7126": {
   "text": "1 no\n2 no\n3 yes\n4 no\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
@@ -113,8 +118,18 @@
   "asked": "2026-12-24",
   "question": "Trưởng bộ phận lương cao nhất là bao nhiêu?"
  },
+ "112527be893d21df": {
+  "text": "{\"claims\": [{\"text\": \"Nếu bạn thuộc nhóm lao động áp dụng điểm a khoản 1 Điều 33, bạn đóng 8% tiền lương làm căn cứ đóng bảo hiểm xã hội mỗi tháng vào quỹ hưu trí và tử tuất.\", \"source\": 1, \"quote\": \"a) Mức đóng hằng tháng bằng 8% tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc vào quỹ hưu trí và tử tuất;\"}], \"missing\": \"Các đoạn văn không cho biết bạn thuộc nhóm nào, mức lương làm căn cứ đóng là bao nhiêu, hay có khoản khấu trừ nào khác như bảo hiểm thất nghiệp hoặc bảo hiểm y tế không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "11f84b766cc68c0d": {
   "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "13895ca40fcb1da1": {
+  "text": "{\"claims\": [{\"text\": \"Theo quy định này, lao động nữ mang thai hộ được nghỉ dưỡng sức, phục hồi sức khỏe nếu trong 30 ngày đầu sau khi hết thời hạn hưởng chế độ thai sản mà sức khỏe chưa phục hồi.\", \"source\": 1, \"quote\": \"được nghỉ dưỡng sức, phục hồi sức khỏe theo quy định tại Điều 60 của Luật này\"}, {\"text\": \"Quyền nghỉ này chỉ áp dụng trong 30 ngày đầu kể từ khi hết thời hạn hưởng chế độ thai sản, và không áp dụng nếu người lao động đã chấm dứt hợp đồng hoặc thôi việc trước khi sinh con.\", \"source\": 1, \"quote\": \"Trong khoảng thời gian 30 ngày đầu kể từ ngày hết thời hạn hưởng chế độ thai sản\"}], \"missing\": \"Các đoạn văn không nói người lao động nữ thông thường (không mang thai hộ) có được nghỉ thêm sau khi hết phép thai sản hay không, và Điều 60 quy định cụ thể bao nhiêu ngày.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -147,6 +162,11 @@
  },
  "19f36789d1f46db8": {
   "text": "1 no\n2 yes\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "1a34a5ccf049bc7f": {
+  "text": "1 3",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -190,6 +210,16 @@
   "asked": "2026-12-24",
   "question": "Mỗi năm tôi có bao nhiêu ngày phép?"
  },
+ "1cf0e4a75604ca7c": {
+  "text": "{\"claims\": [{\"text\": \"Nếu vợ sinh con thứ hai, bạn được nghỉ 10 ngày làm việc.\", \"source\": 1, \"quote\": \"Trường hợp vợ sinh đôi hoặc vợ sinh con thứ hai thì được nghỉ 10 ngày làm việc.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "1e864b329e760633": {
+  "text": "{\"claims\": [{\"text\": \"Khi vợ sinh con, bạn được nghỉ 5 ngày làm việc.\", \"source\": 2, \"quote\": \"a) 05 ngày làm việc;\"}, {\"text\": \"Nếu vợ phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi, bạn được nghỉ 7 ngày làm việc.\", \"source\": 2, \"quote\": \"07 ngày làm việc khi vợ sinh con phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi;\"}], \"missing\": \"Các đoạn trích không quy định số ngày riêng cho lần sinh thứ hai; chúng chỉ phân biệt sinh đơn, sinh đôi và sinh ba trở lên.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "1ebac39bde028c20": {
   "text": "7 1 3",
   "model": "claude-haiku-5-5",
@@ -223,6 +253,11 @@
  },
  "22a7d999259ccd80": {
   "text": "1 no\n2 no\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "238c05723fa1e349": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn được cung cấp chỉ nêu điều kiện hưởng chế độ ốm đau và thủ tục xin nghỉ, không nêu tỷ lệ phần trăm lương được trả khi nghỉ ốm.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -294,6 +329,21 @@
   "asked": "2026-12-24",
   "question": "Tôi muốn nghỉ việc thì phải báo trước bao nhiêu ngày?"
  },
+ "2c5c8d1d7892a575": {
+  "text": "2 7 1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "2cb38c7a6c368770": {
+  "text": "7 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "2dbd39f00f067293": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn văn chỉ nêu đối tượng, điều kiện hưởng chế độ ốm đau và thủ tục xin nghỉ, không nêu tỷ lệ phần trăm lương được trả khi nghỉ ốm.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "2ea8ca2e71b79f48": {
   "text": "1",
   "model": "claude-haiku-5-5",
@@ -321,6 +371,11 @@
   "asked": "2026-12-24",
   "question": "Lương lúc thử việc ở văn phòng được bao nhiêu phần trăm?"
  },
+ "363b5fb5aa47ad38": {
+  "text": "{\"claims\": [{\"text\": \"Nếu bạn là lao động nam đang tham gia bảo hiểm xã hội bắt buộc, khi vợ sinh con bạn được nghỉ 5 ngày làm việc.\", \"source\": 2, \"quote\": \"a) 05 ngày làm việc;\"}, {\"text\": \"Nếu vợ phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi thì bạn được nghỉ 7 ngày làm việc.\", \"source\": 2, \"quote\": \"b) 07 ngày làm việc khi vợ sinh con phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi;\"}, {\"text\": \"Ngày bắt đầu nghỉ phải nằm trong 60 ngày kể từ ngày vợ sinh con.\", \"source\": 2, \"quote\": \"Ngày bắt đầu nghỉ việc hưởng chế độ thai sản quy định tại khoản 2 Điều này phải trong khoảng thời gian 60 ngày kể từ ngày vợ sinh con\"}], \"missing\": \"Không biết vợ bạn có sinh đôi, sinh con thứ mấy, hay có phẫu thuật không nên chưa xác định được mức nghỉ chính xác.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "364343f9eaa58755": {
   "text": "{\"claims\": [{\"text\": \"Không. Khối văn phòng chỉ làm việc từ thứ Hai đến thứ Sáu, nên thứ Bảy không phải ngày làm việc theo quy định.\", \"source\": 1, \"quote\": \"Khối văn phòng làm từ thứ Hai tới thứ Sáu, 8 giờ tới 17 giờ 30, nghỉ trưa một tiếng rưỡi.\"}], \"missing\": \"Đoạn trích không nói về trường hợp làm thêm hoặc làm bù vào thứ Bảy.\"}",
   "model": "claude-haiku-5-5",
@@ -329,6 +384,11 @@
  },
  "366ed8ca4dece666": {
   "text": "1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "369505b5d91e4309": {
+  "text": "1 partly\n2 right\n3 right",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -345,6 +405,11 @@
  },
  "37cc9ab4d1202b79": {
   "text": "1 yes\n2 no\n3 no\n4 no\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "388fb3bd2b78e7f0": {
+  "text": "1 right\n2 partly",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -370,6 +435,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Công ty có chỗ gửi trẻ cho con nhân viên không?"
+ },
+ "39f673a8fa099aa1": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "3aee2cd64796d639": {
   "text": "1 8",
@@ -406,6 +476,16 @@
  },
  "3ea6d19d3bd71692": {
   "text": "[1]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "3f3d67388e9c5607": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 partly",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "3f8f9c3fe7ca97dd": {
+  "text": "9",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -452,6 +532,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Phụ cấp xăng của tài xế xe máy tháng này là bao nhiêu?"
+ },
+ "4500da4727a77b63": {
+  "text": "{\"claims\": [{\"text\": \"Có thể, nếu công ty đã được áp dụng thủ tục phục hồi theo pháp luật về phục hồi, phá sản. Trong trường hợp đó, công ty được tạm dừng đóng vào quỹ hưu trí và tử tuất tối đa 12 tháng. Chỉ đang sắp phá sản thì chưa đủ căn cứ theo điều luật này.\", \"source\": 1, \"quote\": \"người sử dụng lao động được áp dụng thủ tục phục hồi theo quy định của pháp luật về phục hồi, phá sản\"}, {\"text\": \"Hết thời gian tạm dừng, công ty và người lao động phải tiếp tục đóng và đóng bù số tiền của những tháng đã tạm dừng. Thời hạn đóng bù chậm nhất là ngày cuối cùng của tháng tiếp theo tháng kết thúc việc tạm dừng.\", \"source\": 1, \"quote\": \"Thời hạn đóng bù chậm nhất là ngày cuối cùng của tháng tiếp theo tháng kết thúc việc tạm dừng đóng.\"}], \"missing\": \"Các đoạn văn không nói việc tạm dừng có áp dụng cho bảo hiểm y tế và bảo hiểm thất nghiệp hay không, và không xác nhận công ty đã được chấp thuận thủ tục phục hồi.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "45dd52a023d090a0": {
   "text": "6",
@@ -544,6 +629,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "4feb66bab7de6b86": {
+  "text": "1 6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "5015e1cab86f8e53": {
   "text": "1 3 5",
   "model": "claude-haiku-5-5",
@@ -571,6 +661,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "5557bff473d994a0": {
+  "text": "1 8",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "558bcb1f9f06bb95": {
   "text": "Trong Quý III, những người lao động nào đã bị xử lý kỷ luật?",
   "model": "claude-haiku-5-5",
@@ -588,6 +683,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
+ },
+ "597eb2c259d53415": {
+  "text": "8 1 10",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "59a2e18ecc9623f9": {
   "text": "{\"claims\": [{\"text\": \"Các đoạn luật không cho biết công ty có nhà trẻ hay không. Theo Điều 136, người sử dụng lao động có trách nhiệm giúp đỡ xây dựng nhà trẻ, lớp mẫu giáo hoặc hỗ trợ một phần chi phí gửi trẻ cho người lao động.\", \"source\": 1, \"quote\": \"Giúp đỡ, hỗ trợ xây dựng nhà trẻ, lớp mẫu giáo hoặc một phần chi phí gửi trẻ, mẫu giáo cho người lao động.\"}], \"missing\": \"Không có thông tin về việc công ty Sao Mai Express hiện có nhà trẻ hay chế độ hỗ trợ gửi trẻ cụ thể nào.\"}",
@@ -618,6 +718,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "1 nam co bao nhieu ngay phep"
+ },
+ "5e4aa223d1b40bed": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn tài liệu không có thông tin về số tháng đóng bảo hiểm xã hội cá nhân của bạn; cần tra cứu trong sổ bảo hiểm hoặc hồ sơ cơ quan bảo hiểm xã hội.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "6200e482b856761a": {
+  "text": "{\"claims\": [{\"text\": \"Với đa số người lao động, công ty đóng 3% vào quỹ ốm đau và thai sản.\", \"source\": 1, \"quote\": \"a) 3% vào quỹ ốm đau và thai sản;\"}, {\"text\": \"Công ty đóng thêm 14% vào quỹ hưu trí và tử tuất, nên tổng cộng là 17% tiền lương đóng bảo hiểm xã hội.\", \"source\": 1, \"quote\": \"b) 14% vào quỹ hưu trí và tử tuất.\"}, {\"text\": \"Với một số đối tượng thuộc điểm đ và điểm e khoản 1 Điều 2, công ty đóng 22% vào quỹ hưu trí và tử tuất.\", \"source\": 1, \"quote\": \"Người sử dụng lao động hằng tháng đóng 22% tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc vào quỹ hưu trí và tử tuất\"}], \"missing\": \"Đoạn văn không nêu rõ nhân viên nào thuộc điểm đ và điểm e, nên không xác định được tỷ lệ áp dụng cho một nhân viên cụ thể.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "6229baa4599502a8": {
   "text": "0",
@@ -669,6 +779,11 @@
   "asked": "2026-12-24",
   "question": "cty bat dat coc tien moi cho di lam dung ko"
  },
+ "6745d859efb81d74": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "6889d60ef3f5be30": {
   "text": "1 2",
   "model": "claude-haiku-5-5",
@@ -677,6 +792,11 @@
  },
  "690dc1c656bc7f8d": {
   "text": "3 1 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "694782a2fe24f0d2": {
+  "text": "{\"claims\": [{\"text\": \"Người lao động nhận nuôi con nuôi dưới 06 tháng tuổi được nghỉ việc hưởng chế độ thai sản từ ngày giao nhận con nuôi đến khi con đủ 06 tháng tuổi.\", \"source\": 1, \"quote\": \"được nghỉ việc hưởng chế độ thai sản kể từ ngày giao nhận con nuôi cho đến khi con đủ 06 tháng tuổi\"}], \"missing\": \"Đoạn văn số 1 là bản luật có hiệu lực từ 2025-07-01, các đoạn có hiệu lực từ 2026-07-01 không nhắc lại quy định này.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -697,8 +817,23 @@
   "asked": "2026-12-24",
   "question": "het han hop dong ma van di lam thi sao"
  },
+ "6e448f834d23582a": {
+  "text": "{\"claims\": [{\"text\": \"Lao động nam được nghỉ 5 ngày làm việc khi vợ sinh con.\", \"source\": 1, \"quote\": \"a) 05 ngày làm việc;\"}, {\"text\": \"Nghỉ 7 ngày làm việc nếu vợ phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi.\", \"source\": 1, \"quote\": \"07 ngày làm việc khi vợ sinh con phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi\"}, {\"text\": \"Nếu vợ sinh đôi hoặc là con thứ hai thì được nghỉ 10 ngày làm việc.\", \"source\": 1, \"quote\": \"Trường hợp vợ sinh đôi hoặc vợ sinh con thứ hai thì được nghỉ 10 ngày làm việc.\"}], \"missing\": \"Câu hỏi không nói vợ bạn sinh con thứ mấy, sinh mổ hay sinh non không, nên không xác định được chính xác số ngày bạn được nghỉ.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "6f3585a7a29bb393": {
   "text": "1 yes\n2 no\n3 no\n4 no\n5 yes\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "6fa7f868627e297f": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn luật chỉ quy định về cách tính và đóng bảo hiểm xã hội, không có dữ liệu đóng bảo hiểm của bạn, nên không thể tính số tháng bạn đã đóng.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "708392050c51c752": {
+  "text": "{\"claims\": [], \"missing\": \"Câu hỏi về việc nghỉ thêm khi đã hết phép mà sức khỏe chưa hồi phục (nghỉ ốm hoặc nghỉ dưỡng sức chung) không có trong các đoạn; các đoạn chỉ nói về chế độ thai sản của lao động nữ mang thai hộ.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -713,11 +848,21 @@
   "asked": "2026-12-24",
   "question": "Đang mang bầu thì công ty có được cho nghỉ việc không?"
  },
+ "71d50c11efed7df7": {
+  "text": "1 right\n2 right\n3 partly\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "71d923b5bd02a1f7": {
   "text": "{\"claims\": [{\"text\": \"Nếu bạn làm đủ 12 tháng trong năm, bạn được 14 ngày phép hưởng nguyên lương.\", \"source\": 1, \"quote\": \"Mỗi năm làm đủ 12 tháng được 14 ngày phép hưởng nguyên lương\"}, {\"text\": \"Nếu bạn làm chưa đủ 12 tháng, số ngày phép được tính theo số tháng làm việc.\", \"source\": 1, \"quote\": \"Người làm chưa đủ năm thì tính theo số tháng.\"}], \"missing\": \"Hỏi sao mai không biết số tháng bạn đã làm việc trong năm, nên không tính được số ngày phép cụ thể của bạn.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Mỗi năm tôi có bao nhiêu ngày phép?"
+ },
+ "72d7baebe709d916": {
+  "text": "4 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "7326dab5175c1103": {
   "text": "0",
@@ -727,6 +872,11 @@
  },
  "735a153000471fca": {
   "text": "1 no\n2 yes\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "750e9023f2554310": {
+  "text": "2",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -797,6 +947,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "me vo mat dc nghi may hom"
+ },
+ "7e8396745bfba219": {
+  "text": "{\"claims\": [{\"text\": \"Với nhóm đối tượng thông thường, công ty đóng 3% tiền lương làm căn cứ vào quỹ ốm đau và thai sản.\", \"source\": 1, \"quote\": \"a) 3% vào quỹ ốm đau và thai sản;\"}, {\"text\": \"Ngoài ra, công ty đóng 14% vào quỹ hưu trí và tử tuất, nên tổng cộng là 17% (3% + 14%).\", \"source\": 1, \"quote\": \"b) 14% vào quỹ hưu trí và tử tuất.\"}, {\"text\": \"Với nhóm đối tượng tại điểm đ và điểm e khoản 1 Điều 2, công ty chỉ đóng 22% vào quỹ hưu trí và tử tuất.\", \"source\": 1, \"quote\": \"Người sử dụng lao động hằng tháng đóng 22% tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc vào quỹ hưu trí và tử tuất\"}], \"missing\": \"Các đoạn văn không nói rõ phần người lao động đóng, không ghi con số tổng 17%, và không xác định nhân viên của bạn thuộc nhóm đối tượng nào.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "7f9fc1982fbd8aca": {
   "text": "1 no\n2 yes\n3 yes\n4 no\n5 yes\n6 no",
@@ -893,6 +1048,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "8e8c999616702885": {
+  "text": "1 right\n2 right\n3 partly\n4 right\n5 partly",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "8eefca7113f7709a": {
   "text": "{\"claims\": [{\"text\": \"Bạn đăng ký làm thêm giờ bằng mẫu LT-01, và trưởng bộ phận phải duyệt trước 16 giờ cùng ngày.\", \"source\": 1, \"quote\": \"Làm thêm giờ phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày.\"}, {\"text\": \"Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.\", \"source\": 1, \"quote\": \"Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.\"}], \"missing\": \"Tài liệu không nói nơi nộp mẫu LT-01 hoặc cách lấy mẫu (ví dụ tại văn phòng hay trên hệ thống).\"}",
   "model": "claude-haiku-5-5",
@@ -907,6 +1067,21 @@
  },
  "90102d017482bad2": {
   "text": "5 3 6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "9016f15c02ca8d7f": {
+  "text": "{\"claims\": [{\"text\": \"Con dưới 3 tuổi thì mỗi năm bạn được nghỉ tối đa 20 ngày để chăm con ốm đau.\", \"source\": 1, \"quote\": \"tối đa là 20 ngày nếu con dưới 03 tuổi\"}, {\"text\": \"Các ngày này tính theo ngày làm việc, không kể ngày nghỉ lễ, tết và ngày nghỉ hằng tuần.\", \"source\": 1, \"quote\": \"tính theo ngày làm việc không kể ngày nghỉ lễ, tết, ngày nghỉ hằng tuần\"}, {\"text\": \"Nếu cả cha và mẹ cùng đóng bảo hiểm xã hội bắt buộc thì mỗi người được hưởng theo mức 20 ngày đó.\", \"source\": 1, \"quote\": \"cả cha và mẹ cùng tham gia bảo hiểm xã hội bắt buộc thì thời gian hưởng chế độ\"}], \"missing\": \"Các đoạn văn không nói về điều kiện nhận trợ cấp, mức tiền trợ cấp hay thủ tục xin nghỉ.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "925abea4cc64ac42": {
+  "text": "{\"claims\": [{\"text\": \"Khi vợ sinh con, lao động nam đang tham gia bảo hiểm xã hội bắt buộc được nghỉ 05 ngày làm việc. Điều luật không đưa ra số ngày khác theo thứ tự con.\", \"source\": 1, \"quote\": \"a) 05 ngày làm việc;\"}, {\"text\": \"Nếu vợ phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi thì được nghỉ 07 ngày làm việc.\", \"source\": 1, \"quote\": \"b) 07 ngày làm việc khi vợ sinh con phải phẫu thuật hoặc sinh con dưới 32 tuần tuổi;\"}, {\"text\": \"Nếu vợ sinh đôi thì được nghỉ 10 ngày làm việc, và 14 ngày nếu vợ phải phẫu thuật.\", \"source\": 1, \"quote\": \"c) Trường hợp vợ sinh đôi thì được nghỉ 10 ngày làm việc.\"}], \"missing\": \"Đoạn văn không nói việc sinh con thứ hai có được tính riêng hay khác gì so với con đầu, và không nêu điều kiện hưởng chế độ.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "92d2c181a2b85fcf": {
+  "text": "1 right\n2 right\n3 right",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -935,6 +1110,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "9682d84f16864d7b": {
+  "text": "{\"claims\": [{\"text\": \"Khi làm việc trong điều kiện bình thường, thời gian nghỉ ốm đau tối đa trong một năm là 30 ngày (đóng bảo hiểm xã hội dưới 15 năm), 40 ngày (từ 15 đến dưới 30 năm) hoặc 60 ngày (từ 30 năm trở lên).\", \"source\": 1, \"quote\": \"Làm việc trong điều kiện bình thường thì được hưởng 30 ngày nếu đã đóng bảo hiểm xã hội bắt buộc dưới 15 năm\"}, {\"text\": \"Với nghề nặng nhọc, độc hại, nguy hiểm hoặc làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn, mức tối đa là 40, 50 hoặc 70 ngày tùy số năm đã đóng.\", \"source\": 1, \"quote\": \"thì được hưởng 40 ngày nếu đã đóng bảo hiểm xã hội bắt buộc dưới 15 năm\"}, {\"text\": \"Nếu hết thời hạn trên mà vẫn phải điều trị vì bệnh thuộc danh mục bệnh cần chữa trị dài ngày, người lao động vẫn được hưởng tiếp chế độ ốm đau.\", \"source\": 2, \"quote\": \"nghỉ việc do mắc bệnh thuộc danh mục bệnh cần chữa trị dài ngày\"}], \"missing\": \"Passages không cho biết nghề hay vùng làm việc cụ thể của bạn, nên không xác định được bạn thuộc mức nào.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "969693320c52b2e5": {
   "text": "1 no\n2 yes\n3 yes\n4 no\n5 no\n6 yes",
   "model": "claude-haiku-5-5",
@@ -946,11 +1126,21 @@
   "asked": "2026-12-24",
   "question": "Mỗi năm tôi có bao nhiêu ngày phép?"
  },
+ "96f77c9aee42b957": {
+  "text": "1 partly\n2 right\n3 right\n4 right\n5 wrong",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "97594fe41a7593e5": {
   "text": "Khi nghỉ ốm có đóng bảo hiểm xã hội, bạn được hưởng 75% mức tiền lương bình quân đóng BHXH của 6 tháng liền kề trước khi nghỉ. Số ngày nghỉ và mức cụ thể còn phụ thuộc vào thời gian đóng BHXH, nên bạn nên hỏi bộ phận nhân sự để xác nhận.",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
+ },
+ "990bfd6f71bd053a": {
+  "text": "1 right\n2 right\n3 right\n4 wrong",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "9936fc23b76935a4": {
   "text": "1 no\n2 yes\n3 no\n4 no\n5 no\n6 yes",
@@ -969,6 +1159,16 @@
   "asked": "2026-12-24",
   "question": "chay dem sau 10h dc cong them bn phan tram"
  },
+ "9ba123cbe88ac30f": {
+  "text": "1 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "9be74256b34e9442": {
+  "text": "{\"claims\": [{\"text\": \"Nếu nghỉ ốm từ 2 ngày trở lên, bạn phải nộp giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội trong vòng 5 ngày làm việc kể từ khi đi làm lại.\", \"source\": 1, \"quote\": \"Nghỉ ốm từ 2 ngày trở lên phải nộp giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội trong 5 ngày làm việc kể từ khi đi làm lại.\"}, {\"text\": \"Luật Bảo hiểm xã hội cho phép nộp hồ sơ muộn nhất là 45 ngày kể từ ngày trở lại làm việc, nhưng quy trình của công ty yêu cầu nộp trong 5 ngày làm việc.\", \"source\": 2, \"quote\": \"Thời hạn nộp hồ sơ chậm nhất là 45 ngày kể từ ngày trở lại làm việc.\"}], \"missing\": \"Các đoạn tài liệu không nói rõ thời hạn nộp giấy tờ cho trường hợp nghỉ ốm dưới 2 ngày.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "9cbe07eb204b3e61": {
   "text": "1 2",
   "model": "claude-haiku-5-5",
@@ -986,6 +1186,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Hợp đồng hết hạn mà tôi vẫn đi làm thì sao?"
+ },
+ "9fdf133f16dafafb": {
+  "text": "{\"claims\": [{\"text\": \"Khi nghỉ việc, bạn có thể nhận bảo hiểm xã hội một lần nếu đã chấm dứt tham gia bảo hiểm xã hội và có đề nghị.\", \"source\": 1, \"quote\": \"đã chấm dứt tham gia bảo hiểm xã hội mà có đề nghị thì được hưởng bảo hiểm xã hội một lần\"}, {\"text\": \"Một trường hợp được nhận một lần là người lao động chấm dứt hợp đồng lao động, hoặc giấy phép hành nghề hết hiệu lực mà không được gia hạn.\", \"source\": 1, \"quote\": \"chấm dứt hợp đồng lao động hoặc giấy phép lao động, chứng chỉ hành nghề, giấy phép hành nghề hết hiệu lực mà không được gia hạn\"}, {\"text\": \"Các trường hợp khác gồm đủ tuổi hưởng lương hưu nhưng chưa đủ 15 năm đóng, mắc bệnh như ung thư hoặc AIDS, suy giảm khả năng lao động từ 81% trở lên, hoặc không tiếp tục cư trú tại Việt Nam.\", \"source\": 1, \"quote\": \"Đủ tuổi hưởng lương hưu mà chưa đủ 15 năm đóng bảo hiểm xã hội;\"}], \"missing\": \"Các đoạn văn không nói về việc rút hết tiền hay cách tính số tiền được nhận.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "a0a72061c473c3da": {
   "text": "{\"claims\": [{\"text\": \"Ca làm 8 tiếng (từ 6 giờ trở lên) được nghỉ giữa giờ ít nhất 30 phút liên tục.\", \"source\": 1, \"quote\": \"được nghỉ giữa giờ ít nhất 30 phút liên tục\"}, {\"text\": \"Nếu ca đó làm việc ban đêm thì được nghỉ giữa giờ ít nhất 45 phút liên tục.\", \"source\": 1, \"quote\": \"làm việc ban đêm thì được nghỉ giữa giờ ít nhất 45 phút liên tục\"}], \"missing\": \"Tài liệu không nói ca 8 tiếng của bạn có phải làm ban đêm hay không, nên không biết chắc áp dụng mức 30 hay 45 phút.\"}",
@@ -1107,11 +1312,21 @@
   "asked": "2026-12-24",
   "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
  },
+ "b2030ab72aa2a07c": {
+  "text": "{\"claims\": [{\"text\": \"Có. Nếu bạn thuộc đối tượng được nêu trong Điều 64 khoản 1 và có từ đủ 15 năm đóng bảo hiểm xã hội bắt buộc trở lên, thì 16 năm đóng đáp ứng điều kiện này.\", \"source\": 1, \"quote\": \"có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 15 năm trở lên thì được hưởng lương hưu\"}, {\"text\": \"Bạn còn phải đủ tuổi nghỉ hưu theo Bộ luật Lao động thì mới được nhận lương hưu theo trường hợp này.\", \"source\": 1, \"quote\": \"Đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 của Bộ luật Lao động;\"}], \"missing\": \"Các đoạn văn không ghi rõ tuổi nghỉ hưu cụ thể và không xác định bạn có thuộc nhóm đối tượng được áp dụng hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "b2955e00e6f7892e": {
   "text": "2 3",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
+ },
+ "b35130fddfc9ea62": {
+  "text": "{\"claims\": [{\"text\": \"Có, người lao động được hưởng chế độ ốm đau khi bị tai nạn trên đường đi từ nơi ở đến nơi làm việc hoặc ngược lại, nếu nghỉ việc để điều trị.\", \"source\": 1, \"quote\": \"Điều trị khi bị tai nạn khi đi từ nơi ở đến nơi làm việc hoặc từ nơi làm việc về nơi ở\"}, {\"text\": \"Tuyến đường và thời gian đi lại phải hợp lý theo quy định của pháp luật về an toàn, vệ sinh lao động.\", \"source\": 1, \"quote\": \"theo tuyến đường và thời gian hợp lý theo quy định của pháp luật về an toàn, vệ sinh lao động\"}, {\"text\": \"Không được hưởng nếu thời gian nghỉ trùng với thời gian nghỉ theo luật lao động, hoặc đang nghỉ hưởng nguyên lương hay chế độ thai sản, dưỡng sức.\", \"source\": 2, \"quote\": \"Trong thời gian nghỉ việc theo quy định tại khoản 1 Điều này trùng với thời gian nghỉ theo quy định của pháp luật về lao động\"}], \"missing\": \"Các đoạn không nói về mức tiền ốm đau được nhận hay thủ tục hồ sơ xin hưởng.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "b403be77fc131cc2": {
   "text": "2",
@@ -1153,6 +1368,11 @@
   "asked": "2026-12-24",
   "question": "Muốn làm thêm giờ thì đăng ký thế nào?"
  },
+ "b85beed95b1ac091": {
+  "text": "1 partly\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "b95430f1e5b5c08b": {
   "text": "1",
   "model": "claude-haiku-5-5",
@@ -1186,6 +1406,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "c186763150a7ac61": {
+  "text": "{\"claims\": [{\"text\": \"Lao động nữ mang thai được nghỉ việc hưởng chế độ thai sản để đi khám thai tối đa 05 lần.\", \"source\": 1, \"quote\": \"Lao động nữ mang thai được nghỉ việc hưởng chế độ thai sản để đi khám thai tối đa 05 lần, mỗi lần không quá 02 ngày.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "c27b0719c4ce86d9": {
   "text": "1 no\n2 no\n3 yes\n4 yes\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
@@ -1201,6 +1426,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Công ty có phòng tập gym không?"
+ },
+ "c49d0c64a237cfb3": {
+  "text": "{\"claims\": [{\"text\": \"Khi nghỉ việc, bạn chỉ được hưởng bảo hiểm xã hội một lần nếu đã chấm dứt đóng, có đề nghị, và thuộc một trong các trường hợp luật liệt kê.\", \"source\": 1, \"quote\": \"đã chấm dứt tham gia bảo hiểm xã hội mà có đề nghị thì được hưởng bảo hiểm xã hội một lần\"}, {\"text\": \"Một trường hợp là bạn đủ tuổi hưởng lương hưu nhưng chưa đóng đủ 15 năm bảo hiểm xã hội.\", \"source\": 1, \"quote\": \"Đủ tuổi hưởng lương hưu mà chưa đủ 15 năm đóng bảo hiểm xã hội\"}, {\"text\": \"Một trường hợp khác là bạn ra nước ngoài để định cư.\", \"source\": 1, \"quote\": \"Ra nước ngoài để định cư\"}], \"missing\": \"Các đoạn không cho biết đối tượng của bạn, số năm đã đóng hay việc bạn có thuộc trường hợp nào không, nên không xác định được bạn có đủ điều kiện rút hết hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "c4b6ae1ccf2c7be8": {
   "text": "{\"claims\": [{\"text\": \"Làm ca ngày 8 tiếng (từ 6 giờ trở lên), người lao động được nghỉ giữa giờ ít nhất 30 phút liên tục.\", \"source\": 1, \"quote\": \"thì được nghỉ giữa giờ ít nhất 30 phút liên tục\", \"missing\": \"Đoạn trích không có Điều 105 nên chưa xác nhận chắc ca của bạn thuộc thời giờ làm việc đó; nếu làm ca đêm thì mức nghỉ là 45 phút.\"}], \"missing\": \"Đoạn trích không có Điều 105 nên chưa xác nhận chắc ca của bạn thuộc thời giờ làm việc đó; nếu làm ca đêm thì mức nghỉ là 45 phút.\"}",
@@ -1242,17 +1472,37 @@
   "asked": "2026-12-24",
   "question": "Một năm được nghỉ phép bao nhiêu ngày?"
  },
+ "caefc6b5e618d7bc": {
+  "text": "1 2 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "cc20a9266b5374c9": {
+  "text": "{\"claims\": [{\"text\": \"Nếu nghỉ ốm từ 2 ngày trở lên, bạn phải nộp giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội trong 5 ngày làm việc kể từ khi đi làm lại.\", \"source\": 1, \"quote\": \"Nghỉ ốm từ 2 ngày trở lên phải nộp giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội trong 5 ngày làm việc kể từ khi đi làm lại.\"}, {\"text\": \"Theo luật, thời hạn nộp hồ sơ chậm nhất là 45 ngày kể từ ngày trở lại làm việc.\", \"source\": 2, \"quote\": \"Thời hạn nộp hồ sơ chậm nhất là 45 ngày kể từ ngày trở lại làm việc.\"}], \"missing\": \"Các đoạn không nói quy định nộp giấy tờ cho trường hợp nghỉ ốm dưới 2 ngày.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "cc5251cd25e31692": {
   "text": "4 7",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "toi sap cuoi vo thi dc nghi may ngay"
  },
+ "cdab4e01c4da9ba5": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "cdc78f876a880333": {
   "text": "Người sử dụng lao động có được yêu cầu người lao động đặt cọc tiền trước khi nhận việc hoặc đi làm hay không?",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "cty bat dat coc tien moi cho di lam dung ko"
+ },
+ "cf02d834cb03b129": {
+  "text": "{\"claims\": [{\"text\": \"Có, nếu đóng đủ 15 năm bảo hiểm xã hội bắt buộc trở lên thì 16 năm đã đáp ứng điều kiện thời gian đóng, và người lao động được hưởng lương hưu khi nghỉ việc.\", \"source\": 1, \"quote\": \"khi nghỉ việc có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 15 năm trở lên thì được hưởng lương hưu nếu thuộc một trong các trường hợp sau đây\"}, {\"text\": \"Ngoài thời gian đóng, người lao động còn phải thuộc một trong các trường hợp luật quy định, trong đó có trường hợp đủ tuổi nghỉ hưu theo Bộ luật Lao động.\", \"source\": 1, \"quote\": \"Đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 của Bộ luật Lao động\"}], \"missing\": \"Các đoạn văn không nêu tuổi nghỉ hưu cụ thể và không nói rõ nhóm đối tượng nào thuộc diện áp dụng, nên không xác định được người hỏi có đủ điều kiện hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "d0133da48222f826": {
   "text": "1 right\n2 right\n3 right\n4 right\n5 right",
@@ -1292,6 +1542,11 @@
  },
  "d5a5014497b41e1e": {
   "text": "1 5",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d5e12580ae700c40": {
+  "text": "1",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1340,8 +1595,18 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "db74895572010a1c": {
+  "text": "{\"claims\": [{\"text\": \"Người lao động nhận nuôi con nuôi dưới 06 tháng tuổi được nghỉ việc hưởng thai sản từ ngày giao nhận con nuôi đến khi con đủ 06 tháng tuổi.\", \"source\": 1, \"quote\": \"được nghỉ việc hưởng chế độ thai sản kể từ ngày giao nhận con nuôi cho đến khi con đủ 06 tháng tuổi\"}], \"missing\": \"Các đoạn văn không nhắc lại thời hạn này trong văn bản có hiệu lực từ 2026-07-01, nên không rõ quy định mới có thay đổi hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "dbfad8504d9fecc8": {
   "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "dd0d0c3c3a16d817": {
+  "text": "1 2 8",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1374,6 +1639,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Mẹ vợ tôi mất thì được nghỉ mấy hôm?"
+ },
+ "e3687d2a30bf6d5b": {
+  "text": "{\"claims\": [{\"text\": \"Có. Nếu bạn bị tai nạn trên tuyến đường hợp lý giữa nơi ở và nơi làm việc, trong thời gian hợp lý, và phải nghỉ việc để điều trị thì được hưởng chế độ ốm đau.\", \"source\": 1, \"quote\": \"Điều trị khi bị tai nạn khi đi từ nơi ở đến nơi làm việc hoặc từ nơi làm việc về nơi ở theo tuyến đường và thời gian hợp lý\"}, {\"text\": \"Số ngày tối đa mỗi năm phụ thuộc số năm đóng bảo hiểm xã hội bắt buộc, ví dụ 30 ngày nếu đóng dưới 15 năm (với điều kiện làm việc bình thường).\", \"source\": 3, \"quote\": \"Làm việc trong điều kiện bình thường thì được hưởng 30 ngày nếu đã đóng bảo hiểm xã hội bắt buộc dưới 15 năm\"}, {\"text\": \"Không được hưởng trong thời gian nghỉ trùng với thời gian nghỉ theo pháp luật lao động hoặc khi đang hưởng chế độ thai sản hay dưỡng sức.\", \"source\": 2, \"quote\": \"Trong thời gian nghỉ việc theo quy định tại khoản 1 Điều này trùng với thời gian nghỉ theo quy định của pháp luật về lao động\"}], \"missing\": \"Các đoạn luật này không nói về mức tiền hưởng cụ thể, thủ tục hồ sơ, cũng như không xác nhận tai nạn trên đường đi làm có được coi là tai nạn lao động hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "e3b8696065fa1ded": {
   "text": "{\"claims\": [{\"text\": \"Nhân viên văn phòng có bằng cao đẳng trở lên được hưởng 100% lương trong thời gian thử việc.\", \"source\": 1, \"quote\": \"Nhân viên văn phòng có bằng cao đẳng trở lên thử việc tối đa 45 ngày, hưởng 100% lương.\"}, {\"text\": \"Theo Bộ luật Lao động, lương thử việc phải ít nhất bằng 85% mức lương của công việc đó.\", \"source\": 2, \"quote\": \"Tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.\"}], \"missing\": \"Các đoạn không nêu mức lương thử việc cho nhân viên văn phòng không có bằng cao đẳng.\"}",
@@ -1460,8 +1730,23 @@
   "asked": "2026-12-24",
   "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
  },
+ "ebe75dd740e4a46e": {
+  "text": "{\"claims\": [{\"text\": \"Công ty chậm đóng phải đóng đủ số tiền chậm đóng và nộp thêm tiền lãi bằng 0,03% mỗi ngày, tính trên số tiền chậm đóng và số ngày chậm.\", \"source\": 1, \"quote\": \"nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội, bảo hiểm thất nghiệp chậm đóng và số ngày chậm đóng\"}, {\"text\": \"Công ty còn bị xử phạt vi phạm hành chính theo quy định của pháp luật.\", \"source\": 1, \"quote\": \"Xử phạt vi phạm hành chính theo quy định của pháp luật.\"}, {\"text\": \"Doanh nghiệp chậm đóng cũng không được xem xét trao tặng danh hiệu thi đua hay hình thức khen thưởng.\", \"source\": 1, \"quote\": \"Không xem xét trao tặng các danh hiệu thi đua, hình thức khen thưởng.\"}], \"missing\": \"Các đoạn văn không nêu mức tiền phạt hành chính cụ thể, vì Chính phủ sẽ quy định chi tiết.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "ec3a9257e69159c0": {
+  "text": "7 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "ecf1bc8293ccaf63": {
   "text": "[1] [2]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "ed460612e55280f2": {
+  "text": "3 1",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1493,6 +1778,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Tôi làm văn phòng, có được làm ở nhà không?"
+ },
+ "f03d8d782ceec81a": {
+  "text": "{\"claims\": [{\"text\": \"Có thể, nhưng chỉ khi công ty thực sự được áp dụng thủ tục phục hồi hoặc phá sản theo luật. Khi đó, công ty được tạm dừng đóng vào quỹ hưu trí và tử tuất tối đa 12 tháng.\", \"source\": 1, \"quote\": \"thì được tạm dừng đóng vào quỹ hưu trí và tử tuất trong thời gian tối đa 12 tháng\"}, {\"text\": \"Quy định này chỉ nói về quỹ hưu trí và tử tuất, không nói về các khoản bảo hiểm khác.\", \"source\": 1, \"quote\": \"Tạm dừng đóng vào quỹ hưu trí và tử tuất được quy định như sau\"}, {\"text\": \"Hết thời gian tạm dừng, công ty phải tiếp tục đóng và đóng bù phần đã tạm dừng. Hạn đóng bù là ngày cuối cùng của tháng tiếp theo tháng kết thúc việc tạm dừng.\", \"source\": 1, \"quote\": \"Thời hạn đóng bù chậm nhất là ngày cuối cùng của tháng tiếp theo tháng kết thúc việc tạm dừng đóng\"}], \"missing\": \"Các đoạn văn không nói về bảo hiểm y tế hoặc bảo hiểm thất nghiệp, và không xác nhận công ty đã được áp dụng thủ tục phục hồi (chỉ sắp phá sản thì chưa đủ).\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "f06e9fc723d99b17": {
   "text": "{\"claims\": [{\"text\": \"Phép năm không dùng hết thì không mất hết. Tối đa 5 ngày được chuyển sang năm sau và phải dùng trước 31 tháng 3.\", \"source\": 1, \"quote\": \"Phép còn lại được chuyển sang năm sau tối đa 5 ngày và phải dùng trước 31 tháng 3\"}, {\"text\": \"Phần còn lại vượt quá 5 ngày sẽ được trả bằng tiền vào kỳ lương tháng 1.\", \"source\": 1, \"quote\": \"phần vượt quá 5 ngày được trả bằng tiền vào kỳ lương tháng 1.\"}], \"missing\": \"\"}",
@@ -1527,6 +1817,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "f5eeb2a1c5113f70": {
+  "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "f692f58d9cf580b3": {
   "text": "1 3",
   "model": "claude-haiku-5-5",
@@ -1550,8 +1845,18 @@
   "asked": "2026-12-24",
   "question": "Đang giao hàng mà bị đụng xe thì phải làm gì?"
  },
+ "f9ed742fe9a68388": {
+  "text": "3 2 5 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "fa38ecbcd59d81bd": {
   "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "fb2891bfd79fff49": {
+  "text": "{\"claims\": [{\"text\": \"Tiền thai sản một tháng được tính bằng 100% mức bình quân tiền lương đóng bảo hiểm xã hội bắt buộc của 6 tháng gần nhất trước khi nghỉ việc hưởng chế độ thai sản.\", \"source\": 1, \"quote\": \"bằng 100% mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc của 06 tháng gần nhất trước khi nghỉ việc hưởng chế độ thai sản\"}, {\"text\": \"Nếu người lao động đóng bảo hiểm xã hội chưa đủ 6 tháng thì tính theo mức bình quân tiền lương của các tháng đã đóng, áp dụng cho một số trường hợp được nêu trong luật.\", \"source\": 1, \"quote\": \"là mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc của các tháng đã đóng\"}], \"missing\": \"\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1572,6 +1877,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Số điện thoại của giám đốc là gì?"
+ },
+ "fc9d311594d80d58": {
+  "text": "1 2 6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "fd933d8f9818b38b": {
+  "text": "{\"claims\": [{\"text\": \"Nếu vợ bạn sinh con thứ hai, bạn được nghỉ 10 ngày làm việc hưởng chế độ thai sản.\", \"source\": 2, \"quote\": \"Trường hợp vợ sinh đôi hoặc vợ sinh con thứ hai thì được nghỉ 10 ngày làm việc.\"}], \"missing\": \"\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "fe196a5ef70ba5e4": {
   "text": "{\"claims\": [{\"text\": \"Tài xế phải nộp tiền COD trong ngày, trước 18 giờ.\", \"source\": 1, \"quote\": \"Tài xế nộp tiền thu hộ trong ngày, trước 18 giờ\"}, {\"text\": \"Nếu nộp sau 18 giờ thì phải nộp trước 9 giờ sáng hôm sau.\", \"source\": 1, \"quote\": \"Về sau 18 giờ thì nộp trước 9 giờ sáng hôm sau.\"}], \"missing\": \"\"}",

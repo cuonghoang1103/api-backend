@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-06-1.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-06-1', 'How much may it do alone?', 'Nó được tự làm tới đâu?', [
+  [1, 'How much may it do alone?', 'Nó được tự làm tới đâu?',
+    '<p>Two weeks earlier Hanh said: “I would not dare to let it talk to customers alone.” Both ask the same question, and you should not answer it with a feeling.</p>',
+    '<p>Hai tuần trước, chị Hạnh nói: “Để nó tự nói với khách thì chị không dám.” Cả hai đang hỏi cùng một câu, và bạn không nên trả lời bằng cảm giác.</p>'],
+  [2, 'A new driver', 'Một tài xế mới',
+    '<p>⏸ What did you do alone in your first week at work, and what only after months?</p>',
+    '<p>⏸ Tuần đầu đi làm bạn được tự làm gì, và việc gì phải vài tháng sau?</p>'],
+  [3, 'Six levels, one for each step', 'Sáu mức, đặt cho từng bước',
+    '<p>One system, three different levels. That is normal. Never set one level for the whole system.</p>',
+    '<p>Một hệ thống mà ba mức khác nhau. Đó là chuyện bình thường. Đừng đặt một mức cho cả hệ thống.</p>'],
+  [4, 'The ceiling: what if it is wrong?', 'Cái trần: lỡ sai thì sao?',
+    '<p>In the output: finding the number, labelling and reading the scan may reach level 5. The answer to the customer stops at 3, a promise of money at 1, even if the draft is perfect. A surgeon counts the swabs, too.</p>',
+    '<p>Câu trả lời cho khách dừng ở mức 3, lời hứa đền tiền dừng ở mức 1, kể cả khi câu nháp hoàn hảo. Bác sĩ mổ vẫn đếm lại bông gạc đấy thôi.</p>'],
+  [5, 'Twenty good answers are a good day', 'Hai mươi câu đúng là một ngày tốt',
+    '<p>The lines say: 10, 22, 100, 300 answers without a mistake, and how high the real rate of mistakes may still be. With 22 good drafts on one day it may still be 12.7 per cent.</p>',
+    '<p>22 câu đúng trong một ngày, cảm giác như đã chứng minh xong. Vậy mà tỷ lệ sai thật vẫn có thể tới 12,7 phần trăm.</p>'],
+  [6, 'Going up, and going down', 'Lên mức, và xuống mức',
+    '<p>In English to the customer: anybody may switch it down, only Hanh may switch it up.</p>',
+    '<p>Câu nói gọn cho cả nhóm: ai cũng được hạ mức, chỉ chị Hạnh được nâng.</p>'],
+  [7, 'Trap: "there is always a person"', 'Bẫy: "lúc nào cũng có người duyệt mà"',
+    '<p>The next lesson builds exactly these three things.</p>',
+    '<p>Bài sau dựng đúng ba thứ đó.</p>'],
+  [8, 'Practice: a clinic', 'Thực hành: phòng khám',
+    '<p>Our answer: 5, then 3, then 1. A wrong answer to (c) may spoil a treatment, and nobody notices.</p>',
+    '<p>Đáp án của bọn mình: 5, rồi 3, rồi 1. Trả lời sai câu (c) có thể hỏng cả đợt điều trị mà không ai biết.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next, 6.2: designing the approval screen with Linh.</p>',
+    '<p>Bài 6.2: thiết kế màn hình duyệt cùng Linh.</p>'],
+]);

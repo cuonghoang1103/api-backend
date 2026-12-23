@@ -54,8 +54,12 @@ function theoMat(el: HTMLElement): () => void {
   return () => { mat.delete(el); if (!mat.size) { window.removeEventListener('pointermove', chuot); if (raf) { cancelAnimationFrame(raf); raf = 0; } } };
 }
 
+/** Mắt lúc đứng yên không nhìn chằm chằm: phần lớn là chớp, thỉnh thoảng liếc chỗ khác hoặc nhắm mắt thở một hơi. */
+export type Liec = 'trai' | 'phai' | 'xuong' | 'tho';
+export function chonMat(ngau: number): { liec: Liec | null; dai: number } { return ngau < 0.44 ? { liec: null, dai: 130 } : ngau < 0.54 ? { liec: 'trai', dai: 1500 } : ngau < 0.62 ? { liec: 'phai', dai: 1500 } : ngau < 0.78 ? { liec: 'xuong', dai: 1900 } : { liec: 'tho', dai: 2800 }; }
+
 export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boolean; chopMat: boolean; ranh: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null); const [viec, datViec] = useState<ViecRobot | null>(null); const [nhay, datNhay] = useState(false); const [hien, datHien] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null); const [viec, datViec] = useState<ViecRobot | null>(null); const [nhay, datNhay] = useState(false); const [liec, datLiec] = useState<Liec | null>(null); const [hien, datHien] = useState(false);
   const truoc = useRef<ViecRobot | null>(null); const dau = useRef(true); const hen = useRef<number | undefined>(undefined); const lan = useRef(0); const lucBam = useRef(0);
 
   const nhe = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const) === 'nhe'; const gq = useGiacQuan(choi); const thuc = gq.giac === 'thuc' && !gq.su && !gq.go && !gq.matKhau; const { nhac } = gq;
@@ -71,8 +75,11 @@ export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boo
 
   useEffect(() => {
     if (!hien || !chopMat || giam()) return undefined; let a = 0; let b = 0;
-    const lap = () => { a = window.setTimeout(() => { datNhay(true); b = window.setTimeout(() => { datNhay(false); lap(); }, 130); }, Math.random() < 0.22 ? 260 : 2600 + Math.random() * 3000); }; lap(); // thỉnh thoảng chớp đôi
-    return () => { window.clearTimeout(a); window.clearTimeout(b); datNhay(false); };
+    const lap = () => { a = window.setTimeout(() => {
+      const m = chonMat(Math.random()); if (m.liec && m.liec !== 'tho') datLiec(m.liec); else { datNhay(true); datLiec(m.liec); }
+      b = window.setTimeout(() => { datNhay(false); datLiec(null); lap(); }, m.dai);
+    }, 1900 + Math.random() * 2100); }; lap();
+    return () => { window.clearTimeout(a); window.clearTimeout(b); datNhay(false); datLiec(null); };
   }, [hien, chopMat]);
 
   useEffect(() => { if (!hien || !choi || !ranh || giam() || !ref.current || window.matchMedia?.('(pointer: coarse)').matches) return undefined; return theoMat(ref.current); }, [hien, choi, ranh]);
@@ -98,5 +105,5 @@ export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boo
   useEffect(() => () => window.clearTimeout(hen.current), []);
   /* Phản xạ với chuyện quanh trang, xếp theo thứ tự ưu tiên. `su` (được cảm ơn, làm đúng quiz) ngắt cả lúc đang nghĩ hoặc đang trả lời. */
   const phanXa: ViecRobot | null = gq.matKhau ? 'bitMat' : gq.giac !== 'thuc' ? gq.giac : gq.go ? 'toMo' : null;
-  return { ref, viec, nhay, bam, su: gq.su, phanXa };
+  return { ref, viec, nhay, liec, bam, su: gq.su, phanXa };
 }

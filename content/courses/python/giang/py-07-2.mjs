@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-07-2.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-07-2', 'Fixtures', 'Fixture', [
+  [1, 'Fixtures', 'Fixture',
+    '<p>In Jest you write beforeEach and fill variables outside the test. In pytest every test names what it needs in its parameters.</p>',
+    '<p>Trong Jest bạn viết beforeEach rồi đổ dữ liệu vào biến nằm ngoài test. Trong pytest, mỗi test khai thứ mình cần ngay ở tham số.</p>'],
+  [2, 'A preparation with a name', 'Phần chuẩn bị có tên',
+    '<p>The parameter <code>day_file</code> has the same name as the function above. That is the whole connection.</p>',
+    '<p>Tham số <code>day_file</code> trùng tên với hàm ở trên. Chỉ có vậy là nối được với nhau.</p>'],
+  [3, 'Prepare, test, tidy up', 'Chuẩn bị, chạy, dọn dẹp',
+    '<p><code>-s</code> shows what is printed. It is the <code>with</code> of lesson 5.2 in another shape.</p>',
+    '<p><code>-s</code> cho thấy những gì được in ra. Đây là <code>with</code> của Bài 5.2 dưới một hình dạng khác.</p>'],
+  [4, 'For the whole project: conftest.py', 'Dùng chung cho cả dự án: conftest.py',
+    '<p>No import. pytest finds the file by its name, and every test in this folder and below may ask for these fixtures.</p>',
+    '<p>Không cần import. pytest tìm tệp theo tên, và mọi test trong thư mục đó và bên dưới đều xin được.</p>'],
+  [5, 'Shared things, and the factory', 'Đồ dùng chung, và hàm tạo',
+    '<p>⏸ You have a test like that at work? Look for the fixture with a wide scope first.</p>',
+    '<p>⏸ Chỗ bạn làm có test như vậy không? Hãy tìm fixture có phạm vi rộng trước tiên.</p>'],
+  [6, 'Fixtures that are already there', 'Fixture có sẵn',
+    '<p>Skipping a row in silence is a mistake. So the warning is part of the behaviour, and it deserves a test.</p>',
+    '<p>Bỏ qua một dòng mà không nói gì là lỗi. Vậy lời cảnh báo là một phần của hành vi, và nó xứng đáng có một test.</p>'],
+  [7, 'Trap: fixtures as decoration', 'Bẫy: fixture để trang trí',
+    '<p><code>autouse=True</code> runs for everybody without being asked. Keep it for safety nets such as “no test may use the network”.</p>',
+    '<p><code>autouse=True</code> chạy cho mọi test dù không ai xin. Chỉ để dành cho lưới an toàn, kiểu “không test nào được chạm vào mạng”.</p>'],
+  [8, 'Practice: an inbox', 'Thực hành: hộp thư đến',
+    '<p>Short tests are the proof that the factory is good.</p>',
+    '<p>Test ngắn là bằng chứng rằng hàm tạo làm tốt.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: one rule, twenty cases, no copying.</p>',
+    '<p>Bài sau: một luật, hai mươi ca, không chép qua chép lại.</p>'],
+]);

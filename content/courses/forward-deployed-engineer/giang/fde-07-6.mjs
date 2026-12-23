@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-07-6.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-07-6', 'The weekly report, in Superset', 'Báo cáo tuần, dựng bằng Superset', [
+  [1, 'The weekly report, in Superset', 'Báo cáo tuần, dựng bằng Superset',
+    '<p>These two weeks are simulated: Co Trang does not exist, so nobody has used the assistant. A program made the log, and we hid something in it for you to find. With a real customer you read the log of lesson 6.6.</p>',
+    '<p>Hai tuần này là giả lập: Cò Trắng không có thật nên chưa ai dùng trợ lý. Nhật ký do một chương trình dựng ra, và bọn mình có giấu một thứ để bạn tìm. Với khách thật thì đọc nhật ký của bài 6.6.</p>'],
+  [2, 'The dashboard of a car', 'Bảng đồng hồ của xe hơi',
+    '<p>A number belongs on the first page only if somebody acts differently when it changes. “Tokens used” does not pass this test.</p>',
+    '<p>Một con số chỉ được lên trang đầu nếu khi nó đổi thì có người làm khác đi. “Số token đã dùng” không qua được câu hỏi này.</p>'],
+  [3, 'Everything is green', 'Cái gì cũng xanh',
+    '<p>The columns: week, tickets, minutes of waiting, with a draft, sent unchanged, changed, rejected, wrong facts. ⏸ Where would you look next?</p>',
+    '<p>⏸ Bạn sẽ nhìn vào đâu tiếp?</p>'],
+  [4, 'Break the average into pieces', 'Chia nhỏ con số trung bình',
+    '<p>Always start with a query that you understand. Then you notice when a chart lies.</p>',
+    '<p>Luôn bắt đầu bằng truy vấn mà bạn hiểu. Rồi bạn mới nhận ra lúc biểu đồ nói dối.</p>'],
+  [5, 'The number says where, ten tickets say why', 'Con số nói ở đâu, mười phiếu nói vì sao',
+    '<p>The emergency stop of 6.5 would have pulled the brake on that Wednesday. We left it out of the simulation. The stop says that something is wrong, the report says where.</p>',
+    '<p>Nút tự dừng ở bài 6.5 đáng lẽ đã kéo phanh ngay hôm thứ Tư đó. Bản giả lập bỏ nó ra. Nút dừng nói có gì đó sai, báo cáo nói sai ở đâu.</p>'],
+  [6, 'Only now the chart: Superset', 'Giờ mới tới biểu đồ: Superset',
+    '<p>For a real log, give Superset its own read-only account in PostgreSQL, as in lesson 3.1.</p>',
+    '<p>Với nhật ký thật, cho Superset một tài khoản chỉ đọc riêng trong PostgreSQL, như bài 3.1.</p>'],
+  [7, 'Six lines every Friday', 'Sáu dòng mỗi thứ Sáu',
+    '<p>To Mr Dung, who wants one column for each employee: we only found the phones because somebody dared to press “wrong”.</p>',
+    '<p>Nói với anh Dũng, người muốn mỗi nhân viên một cột: nhờ có người dám bấm “sai” mà mình mới tìm ra mấy cái điện thoại.</p>'],
+  [8, 'Practice: three numbers for the clinic', 'Thực hành: ba con số cho phòng khám',
+    '<p>Refuse: answered messages per person at the desk. Everybody would take the easy ones first.</p>',
+    '<p>Từ chối: số tin mỗi người ở quầy trả lời. Có nó thì ai cũng chọn tin dễ trước.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: Lab 7, rules against model on the same tickets.</p>',
+    '<p>Tiếp theo: Lab 7, luật và mô hình trên cùng bộ phiếu.</p>'],
+]);

@@ -25,10 +25,16 @@ export const Lop = ({ c, children }: { c: string; children: ReactNode }) => <Bao
 
 const M = 'var(--cmr-eye)'; const NET = { stroke: M, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const;
 const Doi = ({ ve }: { ve: (x: number, s: 1 | -1) => ReactNode }) => <>{ve(65, -1)}{ve(103, 1)}</>;
-/** Mắt nhỏ, tròn mềm. `cao` 0..1 = mở tới đâu; lim dim thì mí trên phẳng xuống. 24/12/2026: chủ web chê mắt to mở trừng, đừng vẽ to lại. */
-const nua = (x: number, cao = 1) => (cao > 0.9 ? `M${x - 7.4} 77 a7.4 8.8 0 1 1 14.8 0 a7.4 8.8 0 1 1 -14.8 0 z` : `M${x - 7.8} ${82 - 8 * cao} Q${x} ${79.4 - 8.6 * cao} ${x + 7.8} ${82 - 8 * cao} a7.8 ${3.4 + 6.6 * cao} 0 0 1 -15.6 0 z`);
-const Sang = ({ x }: { x: number }) => <><circle cx={x - 2.4} cy="73.6" r="2.5" fill="#fff" opacity=".95" /><circle cx={x + 2.6} cy="80.4" r="1.2" fill="#fff" opacity=".65" /></>;
+/**
+ * Mắt nửa vầng, mí cong mềm, cho các nét mặt đang diễn. `cao` 0..1 = mở tới đâu.
+ * 24/12/2026, chủ web chê hai lần: mắt to mở trừng thì xấu, mắt chấm tròn sáng kèm miệng cười thì đáng sợ. Đừng vẽ mắt tròn, đừng thêm đốm sáng trắng;
+ * lúc nghỉ không có miệng, chỉ cười khi chào, trả lời xong hoặc ăn mừng.
+ */
+const nua = (x: number, cao = 1) => { const y = 75 + (1 - cao) * 8; const h = 2.6 + 2.8 * cao; return `M${x - 11.4} ${y} C${x - 11.4} ${y - h * 0.74} ${x - 8.4} ${y - h * 0.94} ${x} ${y - h} C${x + 8.4} ${y - h * 0.94} ${x + 11.4} ${y - h * 0.74} ${x + 11.4} ${y} v${2.2 * cao} a11.4 ${4.6 + 6.4 * cao} 0 0 1 -22.8 0 z`; };
 const cong = (y1: number, y2: number, w: number) => <Doi ve={(x) => <path key={x} d={`M${x - 10.3} ${y1} Q${x} ${y2} ${x + 10.3} ${y1}`} {...NET} strokeWidth={w} />} />;
+
+/** Mắt lúc nghỉ, đang nghĩ, rủ học: nửa vầng phẳng trên, tròn dưới của bản đầu tiên. Chủ web chọn 24/12/2026 trong sáu phương án, đừng đổi hình. */
+const MatNghi = () => <Lop c="cmr-nhin"><Doi ve={(x) => <path key={x} d={`M${x - 11} 74 h22 a2.5 2.5 0 0 1 2.5 2.5 v4 a13.5 13.5 0 0 1 -27 0 v-4 a2.5 2.5 0 0 1 2.5 -2.5 z`} fill={M} />} /></Lop>;
 
 export function Mat({ mood, viec, dang, khung = 0, nhay }: HinhProps & { nhay: boolean }) {
   const cuoi = <Lop c="">{cong(82, 67.5, 6)}</Lop>; const nham = <Lop c="">{cong(77.5, 84.5, 5)}</Lop>;
@@ -40,40 +46,42 @@ export function Mat({ mood, viec, dang, khung = 0, nhay }: HinhProps & { nhay: b
     if (dang === 'hungTuyet' && khung === 2) return nhan;
     if (dang === 'hungTuyet' && khung === 3) return <Lop c=""><Doi ve={(x) => <path key={x} d={`M${x} 77 m-1.5 0 a2 2 0 1 1 3.6 1.6 a5 5 0 1 1 -7.4 -4 a8.6 8.6 0 1 1 3.6 12.8`} {...NET} strokeWidth="3" />} /></Lop>;
     const lech = dang === 'dapTuyet' ? `translate(${khung % 2 ? 3 : -3} 4)` : dang === 'hungTuyet' ? 'translate(2 -4)' : dang === 'nem' ? 'translate(-4 -2)' : 'translate(0 2)';
-    return <Lop c=""><g transform={lech}><Doi ve={(x) => <g key={x}><path d={nua(x, dang === 'hungTuyet' && khung === 1 ? 0.5 : 1)} fill={M} />{!(dang === 'hungTuyet' && khung === 1) && <Sang x={x} />}</g>} /></g></Lop>;
+    return <Lop c=""><g transform={lech}><Doi ve={(x) => <g key={x}><path d={nua(x, dang === 'hungTuyet' && khung === 1 ? 0.5 : 1)} fill={M} /></g>} /></g></Lop>;
   }
-  if (viec === 'nhot') return nhan;
+  if (viec === 'nhot') return nhan; if (viec === 'bitMat') return null;
   if (viec === 'ngu' || (mood === 'ngu' && !viec)) return nham;
-  if (viec === 'coVu' || viec === 'nhunNhay' || viec === 'viet') return cuoi;
+  if (viec === 'viet' || viec === 'nhunNhay') return nham;
+  if (viec === 'coVu') return cuoi;
   if (viec === 'ngai') return <Lop c=""><Doi ve={(x, s) => <path key={x} d={`M${x - 9} ${80 + s} Q${x} 73 ${x + 9} ${80 - s}`} {...NET} strokeWidth="5" />} /></Lop>;
   if (viec === 'chong') return <Doi ve={(x, s) => <Lop key={x} c={s === 1 ? 'cmr-xoay cmr-xoay1' : 'cmr-xoay'}><path d={`M${x} 77 m-1.5 0 a2 2 0 1 1 3.6 1.6 a5 5 0 1 1 -7.4 -4 a8.6 8.6 0 1 1 3.6 12.8`} {...NET} strokeWidth="3.4" /></Lop>} />;
   if (viec === 'doi') return <Lop c=""><g transform="translate(-3 1)"><Doi ve={(x, s) => <g key={x}><path d={nua(x, 0.62)} fill={M} /><path d={`M${x - 9 * s} 69 L${x + 9 * s} 62.5`} {...NET} strokeWidth="4.2" /></g>} /></g></Lop>;
   if (viec === 'dui') return <Lop c=""><path d="M55.7 78.5 Q65 83.5 74.3 78.5" {...NET} strokeWidth="5" /><path d={nua(103, 0.5)} fill={M} /></Lop>;
   if (viec === 'khuya') return <Lop c=""><Doi ve={(x, s) => <g key={x}><path d={nua(x, 0.36)} fill={M} /><path d={`M${x - 7 * s} 67 L${x + 7 * s} 69.4`} {...NET} strokeWidth="3" opacity=".7" /></g>} /></Lop>;
-  if (viec === 'nhayMat') return <Lop c=""><path d={nua(65)} fill={M} /><Sang x={65} /><path d="M93.7 80 Q103 70.5 112.3 80" {...NET} strokeWidth="5.4" /></Lop>;
+  if (viec === 'nhayMat') return <Lop c=""><path d={nua(65)} fill={M} /><path d="M93.7 80 Q103 70.5 112.3 80" {...NET} strokeWidth="5.4" /></Lop>;
   if (viec === 'chupAnh') return <Lop c=""><path d="M55.7 77 Q65 83 74.3 77" {...NET} strokeWidth="5" /><path d={nua(103)} fill={M} /></Lop>;
-  if (viec === 'ngacNhien' || viec === 'giat') return <Lop c=""><Doi ve={(x) => <g key={x}><path d={nua(x)} fill={M} /><Sang x={x} /><path d={`M${x - 7.5} 62.6 Q${x} 57 ${x + 7.5} 62.6`} {...NET} strokeWidth="3.4" opacity=".85" /></g>} /></Lop>;
-  if (viec === 'toMo') return <Lop c="cmr-liec"><Doi ve={(x, s) => <g key={x}><path d={nua(x)} fill={M} /><Sang x={x} />{s === 1 && <path d={`M${x - 7.5} 63.5 Q${x} 58 ${x + 7.5} 62`} {...NET} strokeWidth="3.4" opacity=".85" />}</g>} /></Lop>;
+  if (viec === 'ngacNhien' || viec === 'giat') return <Lop c=""><Doi ve={(x) => <g key={x}><path d={nua(x)} fill={M} /><path d={`M${x - 7.5} 62.6 Q${x} 57 ${x + 7.5} 62.6`} {...NET} strokeWidth="3.4" opacity=".85" /></g>} /></Lop>;
+  if (viec === 'toMo') return <Lop c="cmr-liec"><Doi ve={(x, s) => <g key={x}><path d={nua(x)} fill={M} />{s === 1 && <path d={`M${x - 7.5} 63.5 Q${x} 58 ${x + 7.5} 62`} {...NET} strokeWidth="3.4" opacity=".85" />}</g>} /></Lop>;
   if (viec === 'ngap') return <Lop c="">{cong(79.5, 73.5, 4.8)}</Lop>;
   if (viec === 'cacao' || viec === 'taiNghe') return nham;
-  if (viec === 'vay' || viec === 'nhay' || mood === 'vui' || mood === 'vay' || mood === 'mung' || mood === 'noi') return cuoi;
+  if (viec === 'vay' || viec === 'nhay' || mood === 'vui' || mood === 'vay' || mood === 'mung') return cuoi;
+  if (mood === 'noi') return nham; // cúi nhìn trang vở đang viết
   if (nhay) return nham;
   if (mood === 'buon' || mood === 'matMang' || mood === 'lo' || mood === 'boiRoi') return (<Lop c=""><Doi ve={(x, s) => (<g key={x}>
-    <path d={nua(x, mood === 'boiRoi' && s === 1 ? 0.6 : 0.88)} fill={M} />{!(mood === 'boiRoi' && s === 1) && <g transform="translate(0 1.6)"><Sang x={x} /></g>}
+    <path d={nua(x, mood === 'boiRoi' && s === 1 ? 0.6 : 0.88)} fill={M} />
     <path d={mood === 'boiRoi' ? (s === 1 ? `M${x - 8} 62.5 Q${x} 56.5 ${x + 9} 60.5` : `M${x - 8} 62.5 L${x + 8} 62.5`) : `M${x - 9 * s} 59.5 L${x + 8 * s} 64`} {...NET} strokeWidth="3.6" opacity=".85" />
   </g>)} /></Lop>);
+  if (viec === 'bongBong') return <Lop c=""><Doi ve={(x) => <path key={x} d={nua(x, 0.55)} fill={M} />} /></Lop>;
   if (viec === 'sach') return <Lop c="cmr-doc"><Doi ve={(x) => <path key={x} d={nua(x, 0.5)} fill={M} />} /></Lop>;
-  return <Lop c="cmr-nhin"><Doi ve={(x) => <g key={x}><path d={nua(x)} fill={M} /><Sang x={x} /></g>} /></Lop>;
+  return <MatNghi />;
 }
 
 export function Mieng({ mood, viec, dang, khung = 0 }: HinhProps) {
-  const to = 'M76.5 89 h15 a7.5 7.5 0 0 1 -15 0 z'; const cuoi = <Lop c=""><path d="M76.6 90.6 Q84 98.4 91.4 90.6" {...NET} strokeWidth="3.6" /></Lop>;
+  const to = 'M78 90.5 h12 a6 6 0 0 1 -12 0 z'; const cuoi = <Lop c=""><path d="M79.6 92.6 Q84 96.4 88.4 92.6" {...NET} strokeWidth="3" /></Lop>;
   if (dang) {
     if (dang === 'truot') return khung === 2 ? null : <Lop c=""><path d={to} fill={M} /></Lop>;
-    if (dang === 'dapTuyet') return khung === 3 ? <Lop c=""><path d={to} fill={M} /></Lop> : cuoi;
+    if (dang === 'dapTuyet') return khung === 3 ? <Lop c=""><path d={to} fill={M} /></Lop> : null;
     if (dang === 'hungTuyet') return <Lop c="">{khung === 0 ? <><path d={to} fill={M} /><ellipse cx="84" cy="96" rx="4.2" ry="3" fill="#ff9db5" /></> : khung === 1 ? <path d="M80 95 q2 -3 4 0 q2 3 4 0" {...NET} strokeWidth="3.2" /> : khung === 2 ? <ellipse cx="84" cy="93" rx="7" ry="6" fill={M} /> : <path d="M78 95 q3 -4 6 0 q3 4 6 0" {...NET} strokeWidth="3.2" />}</Lop>;
-    if (dang === 'nem' && khung === 1) return <Lop c=""><path d={to} fill={M} /></Lop>;
-    return cuoi;
+    return (dang === 'nem' && khung === 1) || dang === 'cam' ? cuoi : null;
   }
   if (viec === 'ngap') return <Lop c="cmr-ngap"><ellipse cx="84" cy="93" rx="6" ry="5.5" fill={M} /></Lop>;
   if (viec === 'ngu' || (mood === 'ngu' && !viec)) return <Lop c="cmr-tho"><ellipse cx="84" cy="93.5" rx="3.6" ry="3" fill={M} /></Lop>;
@@ -82,12 +90,13 @@ export function Mieng({ mood, viec, dang, khung = 0 }: HinhProps) {
   if (viec === 'ngai') return <Lop c=""><ellipse cx="51" cy="90" rx="10.5" ry="6.2" fill="#ff86a6" opacity=".85" /><ellipse cx="117" cy="90" rx="10.5" ry="6.2" fill="#ff86a6" opacity=".85" /><path d="M78.5 93.5 q2.75 3.6 5.5 0 q2.75 3.6 5.5 0" {...NET} strokeWidth="3.2" /></Lop>;
   if (viec === 'ngacNhien' || viec === 'giat' || viec === 'bongBong') return <Lop c=""><ellipse cx="84" cy="94" rx={viec === 'bongBong' ? 3.4 : 4.4} ry={viec === 'bongBong' ? 3.2 : 5} fill={M} /></Lop>;
   if (viec === 'khuya' || viec === 'dui') return <Lop c=""><path d="M79 94 q2.5 -2.6 5 0 q2.5 2.6 5 0" {...NET} strokeWidth="3" /></Lop>;
-  if (viec === 'coVu' || viec === 'nhunNhay' || viec === 'nhayMat') return <Lop c=""><path d={to} fill={M} /></Lop>;
+  if (viec === 'nhayMat' || viec === 'vay' || mood === 'vay' || viec === 'cacao' || viec === 'taiNghe' || viec === 'nhunNhay') return cuoi;
+  if (viec === 'coVu') return <Lop c=""><path d={to} fill={M} /></Lop>;
   if (viec === 'nhot' || viec === 'nhay' || mood === 'mung' || mood === 'vui') return <Lop c=""><path d={to} fill={M} /></Lop>;
   if (mood === 'noi') return <Lop c="cmr-mieng"><path d="M78 90 h12 a6 6 0 0 1 -12 0 z" fill={M} /></Lop>;
   if (mood === 'buon' || mood === 'matMang' || mood === 'lo') return <Lop c=""><path d="M79 96 Q84 91.5 89 96" {...NET} strokeWidth="3.4" /></Lop>;
-  if (mood === 'boiRoi' || mood === 'nghi') return <Lop c=""><path d="M81 94 h6.5" {...NET} strokeWidth="3.4" /></Lop>;
-  return cuoi;
+  if (mood === 'boiRoi') return <Lop c=""><path d="M81 94 h6.5" {...NET} strokeWidth="3.4" /></Lop>;
+  return null; // lúc nghỉ không có miệng: cười suốt trông đáng sợ
 }
 
 /** Màn hình nhỏ trên ngực: nơi báo trạng thái, thay cho mọi thứ từng treo trên đầu. */

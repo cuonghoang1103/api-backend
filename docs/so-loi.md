@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Lộ trình — bài đọc tiếng Anh không bao giờ hiện, nút "Bước tiếp" bị cắt, số liệu bị nối (BAIDOCEN2312)
+- **Triệu chứng:** xem bản EN, khung bước vẫn hiện bài đọc tiếng Việt dù máy chủ đã trả `bodyEn`; cửa sổ 1360 px và điện thoại 390 px mất một phần nút "Bước tiếp"; mô tả EN khoá hệ điều hành ghi "p99,322 ms" thay vì "p99 322 ms".
+- **Nguyên nhân:** `BangBuocV2.tsx`, `StepPanel.tsx` chỉ đọc `body` (trước đó chưa có bài đọc EN nào nên không ai thấy); chân khung không cho xuống dòng; `SO_CACH` trong `khoa-hoc-dich-en.py` coi "99 322" là một số viết cách.
+- **Cách sửa:** hàm chung `baiDocTheoNgu` có test; chân khung cho xuống dòng; phép dò số không bắt đầu giữa một từ.
+- **Ảnh hưởng:** chỉ bản tiếng Anh và hai cỡ màn hình đó.
+- **Bài học:** thêm trường ở API thì mở trang thật có dữ liệu thật ở trường đó; trường chưa có dữ liệu thì chưa được coi là đã nối.
+
 ### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
 - **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.
 - **Nguyên nhân:** script cài dựng thẳng từ thư mục đang sửa và không xem cây sạch; `xcodebuild` in `TEST EXECUTE SUCCEEDED` cả khi lọc ra 0 bài. Bài thử "xuất" chỉ tìm chữ "Đã xuất xong" nên bỏ qua lỗi lưu vào Tệp.

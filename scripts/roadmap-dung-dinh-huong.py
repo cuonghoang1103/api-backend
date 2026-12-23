@@ -110,10 +110,11 @@ def than(b, g, nn):
     return '\n\n'.join(md)
 def bang(rm, g, nn):
     en = nn == 'en'; ph = lambda ds: sum(b['phut'] for b in ds if not b['tuy']); ng = lambda ds: sum(int(b['ngan'].partition('|')[0]) for b in ds if b.get('ngan'))
-    dong = [('| Stage | Full route | Short route | What you hand in |' if en else '| Chặng | Đủ | Đường ngắn | Sản phẩm nộp |'), '|---|---|---|---|']
+    dong = [('| Stage | Full | Short |' if en else '| Chặng | Đủ | Ngắn |'), '|---|---|---|']; nop = []
     tat = [b for c in rm['stages'] for b in c['b']]
-    for c in rm['stages']: dong.append(f"| {c['label']} | {gio(ph(c['b']), en)} | {gio(ng(c['b']), en)} | {tach(c['b'][-1]['nop'])[0]} |")
-    dong.append(f"| {'Total' if en else 'Tổng'} | {gio(ph(tat), en)}, {tuan(ph(tat), g, en)} | {gio(ng(tat), en)}, {tuan(ng(tat), g, en)} | |")
+    for c in rm['stages']: dong.append(f"| {c['label']} | {gio(ph(c['b']), en)} | {gio(ng(c['b']), en)} |"); nop.append(f"- **{c['label']}**: {tach(c['b'][-1]['nop'])[0]}")
+    dong.append(f"| {'Total' if en else 'Tổng'} | {gio(ph(tat), en)}, {tuan(ph(tat), g, en)} | {gio(ng(tat), en)}, {tuan(ng(tat), g, en)} |")
+    dong += ['', 'What you hand in at each stage:' if en else 'Sản phẩm nộp của từng chặng:', ''] + nop
     ds = []
     for c in rm['stages']: ds += [f"- **{c['label']}**: {gio(ng(c['b']), en)}"] + [f"  - {b['t']}: {gio(int(b['ngan'].partition('|')[0]), en)}" for b in c['b'] if b.get('ngan')]
     return '\n'.join(dong), '\n'.join(ds)

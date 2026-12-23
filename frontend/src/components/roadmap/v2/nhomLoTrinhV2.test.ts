@@ -1,7 +1,7 @@
 /** npx tsx --test frontend/src/components/roadmap/v2/nhomLoTrinhV2.test.ts */
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
-import { chiaNhom, chuanHoaTim, goiYBatDau, khopTim, nhomCua, nhomTuUrl, theoNgonNgu } from './nhomLoTrinhV2';
+import { baiDocTheoNgu, chiaNhom, chuanHoaTim, goiYBatDau, khopTim, nhomCua, nhomTuUrl, theoNgonNgu } from './nhomLoTrinhV2';
 
 const r = (slug: string, title: string, type = 'skill', nhom?: 'nen-tang' | 'nghe' | 'ky-nang' | 'di-lam' | 'san-pham') =>
   ({ slug, title, type, description: null, nhom, nodeCount: 10, doneCount: 0 });
@@ -40,4 +40,14 @@ it('bản tiếng Anh: đổi tên và mô tả, vẫn tìm được bằng cả
   for (const cau of ['methodical', 'go loi', 'find cause']) assert.ok(khopTim(en, cau), cau);
   assert.equal(theoNgonNgu(r, 'vi'), r);
   assert.equal(theoNgonNgu({ ...r, titleEn: null }, 'en').title, 'Gỡ lỗi có phương pháp');
+});
+
+it('bài đọc theo ngôn ngữ: có bản tiếng Anh thì dùng, chưa có thì lùi về tiếng Việt, chưa tải thì rỗng', () => {
+  assert.equal(baiDocTheoNgu({ body: ' Xin chào ', bodyEn: 'Hello' }, 'en'), 'Hello');
+  assert.equal(baiDocTheoNgu({ body: ' Xin chào ', bodyEn: 'Hello' }, 'vi'), 'Xin chào');
+  for (const bodyEn of [null, undefined, '  ']) assert.equal(baiDocTheoNgu({ body: 'Xin chào', bodyEn }, 'en'), 'Xin chào');
+  assert.equal(baiDocTheoNgu(null, 'en'), '');
+});
+it('tìm FDE bằng tên tắt và tên việc lân cận', () => {
+  for (const c of ['fde', 'solution engineer', 'kỹ sư triển khai']) assert.ok(khopTim(r('fde', 'Forward Deployed Engineer (FDE)', 'role'), c), c);
 });

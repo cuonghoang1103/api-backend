@@ -35,6 +35,7 @@ import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 import { coChuViet } from '@/lib/soDoHoc';
 import { LESSON_KIND, RES_KIND, type Lang, type Strings } from '../roadmapUi';
+import { baiDocTheoNgu } from './nhomLoTrinhV2';
 import { linkCu, type BoChuMotLoTrinhV2 } from './chuMotLoTrinhV2';
 import s from './motLoTrinhV2.module.css';
 
@@ -515,7 +516,7 @@ export default function BangBuocV2({
           b: active,
           isDone: done.has(active.node.id),
           isCurrent: !done.has(active.node.id) && currentId === active.node.id,
-          body: ncChiTiet?.body?.trim() ?? '',
+          body: baiDocTheoNgu(ncChiTiet, lang),
           dangTai: Boolean(active.node.hasBody) && !ncChiTiet && (dangTaiBody || daTaiMap?.key !== ncKey),
           en: lang === 'en',
         })
@@ -553,7 +554,7 @@ export default function BangBuocV2({
     node.hasBody &&
     !boNhoBody.has(hienTaiKey) &&
     (dangTaiBody || daTaiMap?.key !== hienTaiKey);
-  const body = chiTiet?.body?.trim() ?? '';
+  const body = baiDocTheoNgu(chiTiet, lang);
 
   const coHuyHieu =
     isDone || isCurrent || node.kind === 'alternative' || node.kind === 'info';
@@ -788,7 +789,7 @@ export default function BangBuocV2({
 
         {/* Sticky drawer footer */}
         <footer className="shrink-0 border-t border-ct-border bg-ct-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <Button
               variant="secondary"
               size="md"
@@ -823,6 +824,7 @@ export default function BangBuocV2({
                 variant="primary"
                 size="md"
                 rightIcon={<ArrowRight size={16} />}
+                className={cot ? 'grow' : 'grow sm:grow-0'}
                 onClick={() => {
                   if (hienTai.nextId !== null) onSelectStepId(hienTai.nextId);
                 }}

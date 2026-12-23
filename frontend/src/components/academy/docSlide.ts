@@ -122,9 +122,9 @@ export function cauHoiSlide(s: Slide): string {
  * thêm một lượt gọi model nào. Một bài 21 slide có 500 người học thì khác biệt
  * là 21 lượt gọi thay vì 10.500.
  *
- * Trần 40 ký tự là giới hạn máy chủ cắt `cacheKey` — vượt là hai slide khác
- * nhau bị cắt thành cùng một khoá và người học nhận nhầm lời giảng.
+ * Đây chỉ là lời BÁO "câu này là câu mẫu theo slide". Khoá thật do máy chủ dựng từ mã băm của bộ + số slide, và chỉ khi câu hỏi đúng
+ * câu mẫu của một slide có thật trong bài (`src/services/courseTutor.cauMau.ts`). Số đứng trước bộ để dù bị cắt vẫn khác nhau.
  */
 export function khoaCacheSlide(s: Slide): string {
-  return `slide:${s.bo}:${s.so}`.slice(0, 40);
+  return `slide:${s.so}:${s.bo}`.slice(0, 40);
 }

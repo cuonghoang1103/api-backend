@@ -4645,3 +4645,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** lọc khối của ngôn ngữ kia trước khi tìm (`frontend/src/lib/motNguBai.ts`, `boNgonNguKhac`), khối đang đọc không có slide thì đọc cả bài; mã bộ nhận một dòng tới 80 ký tự; nút "Hỏi slide này" theo ngôn ngữ giao diện.
 - **Ảnh hưởng:** cần deploy cả frontend lẫn backend. Không đổi dữ liệu.
 - **Bài học:** hai đầu cùng truyền một mã thì đo trên dữ liệu thật xem bao nhiêu mã qua được, đừng chỉ thử mã mẫu trong test.
+
+## 23/12/2026 — Cache gia sư trùng khoá giữa các slide, và tin khoá client tự khai (KHOACACHE2312)
+- **Triệu chứng:** hỏi slide 12 có thể nhận câu trả lời của slide 1; gửi một câu bất kỳ kèm `cacheKey` của chip là câu trả lời đó được phát cho mọi người học của bài.
+- **Nguyên nhân:** `khoaCacheSlide()` cắt 40 ký tự rồi `khoaCacheCoVanTay()` cắt còn 30, mã bộ dài làm mất số slide (128.156 trên 190.287 slide trùng khoá trong bài). Máy chủ dùng thẳng `cacheKey` của client, kể cả khi lượt hỏi có lịch sử, đề quiz hoặc tên slide do client đặt.
+- **Cách sửa:** `src/services/courseTutor.cauMau.ts` tự nhận câu mẫu và tự dựng khoá (băm mã bộ + số slide); slide phải có thật trong bài, đoạn video phải đúng một phần của mục lục; câu mẫu thì bỏ lịch sử, đề quiz, mốc xem do client gửi, tên slide và tên đoạn lấy từ dữ liệu. Không khớp thì vẫn trả lời, không đụng cache. Khoá dài được băm thay vì cắt.
+- **Ảnh hưởng:** không migration. Mọi câu trả lời đã lưu trước đó không được đọc lại vì không biết mục nào sạch; mỗi câu mẫu tốn lại một lượt gọi AI. App desktop cũ không gửi `slide` vẫn được nhận từ câu hỏi. Kiểm toàn kho: `scripts/kiem-khoa-slide.mts`.
+- **Bài học:** cache dùng chung thì khoá và mọi thứ đi vào prompt phải do máy chủ quyết định; vừa cột thì băm, đừng cắt.

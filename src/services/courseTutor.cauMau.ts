@@ -1,0 +1,169 @@
+/**
+ * CÂU MẪU của gia sư bài học và khoá cache của chúng — phần THUẦN (không DB, không mạng).
+ *
+ * Cache câu trả lời DÙNG CHUNG cho mọi người học của một bài, nên thứ được lưu phải đúng là câu trả lời của câu mẫu. Trước 23/12/2026
+ * máy chủ tin `cacheKey` client gửi: kèm khoá của chip "Bài này học gì?" vào một câu hỏi bất kỳ là câu trả lời đó được phát cho tất cả
+ * (KHOACACHE2312). Nay client chỉ BÁO rằng đây là câu mẫu; máy chủ tự nhận câu, tự dựng khoá, và thay mọi thứ client có thể cài vào prompt
+ * (lịch sử, đề quiz, tên slide, tên đoạn, mốc đang xem) bằng bản lấy từ bài. Không khớp câu mẫu nào ⇒ vẫn trả lời, chỉ không đụng cache.
+ *
+ * Giao diện web và app desktop giữ bản chép của các câu này (chúng đóng gói riêng); `courseTutor.cauMau.test.ts` so từng chữ hai bên.
+ */
+import { createHash } from 'node:crypto';
+import { giaiMaThucThe } from '../utils/boTheHtml.js';
+import { boNgonNguKhac, type SlideHoi } from './courseTutor.context.js';
+import { khoaCacheDoan, laTrackRieng, moc, type DoanHoi, type PhanVideo, type TrackVideo } from './video/phuDeRieng.js';
+
+/** Chip của bài: khoá → các câu được nhận (VI, EN). Hỏi được ở mọi nơi. */
+export const CHIP_BAI: Record<string, readonly string[]> = {
+  start: ['Bài này học gì? Tôi nên bắt đầu từ đâu?', 'What does this lesson cover? Where should I start?'],
+  exercises: ['Cho tôi 3 bài tập luyện + đáp án để tự kiểm tra.', 'Give me 3 practice exercises with answers to check myself.'],
+  prereq: ['Kiến thức nền nào cần có trước khi học bài này?', 'What background knowledge do I need before this lesson?'],
+  hard: ['Giảng lại phần khó nhất của bài một cách dễ hiểu.', 'Re-explain the hardest part of this lesson in simple terms.'],
+};
+
+/** Chip phòng video, chỉ có nghĩa khi gia sư ĐANG được đọc phụ đề. */
+export const CHIP_VIDEO: Record<string, readonly string[]> = {
+  video_tomtat: ['Tóm tắt video này theo các phần có mốc thời gian.'],
+  video_thuatngu: ['Liệt kê các thuật ngữ chuyên môn xuất hiện trong video, kèm nghĩa tiếng Việt và giải thích ngắn.'],
+  video_sodo: ['Vẽ sơ đồ mermaid tóm tắt kiến thức chính của video này.'],
+  video_tuvung: [
+    'Chọn 15 từ/cụm từ tiếng Anh đáng học trong video này, kèm phiên âm, nghĩa và câu ví dụ lấy từ chính video (có mốc thời gian).',
+    'Liệt kê các thuật ngữ tiếng Anh thầy dùng trong video (giữ nguyên tiếng Anh), kèm phiên âm, nghĩa tiếng Việt và mốc thời gian chỗ thầy nói tới.',
+  ],
+  video_vidu: ['Cho ví dụ thực tế dễ hình dung cho kiến thức trong video này.'],
+  video_kiemtra: ['Đặt 5 câu hỏi kiểm tra xem tôi đã hiểu video chưa (kèm đáp án ở cuối).'],
+};
+
+/** Chip phòng video khi video CHƯA có phụ đề. */
+export const CHIP_KHONG_PHU_DE: Record<string, readonly string[]> = {
+  bai_tomtat_kpd: ['Tóm tắt nội dung bài học này.'],
+  video_thuatngu_kpd: ['Liệt kê các thuật ngữ chuyên môn của bài học này, kèm nghĩa tiếng Việt và giải thích ngắn.'],
+  video_sodo_kpd: ['Vẽ sơ đồ mermaid tóm tắt kiến thức chính của bài học này.'],
+  video_tuvung_kpd: ['Chọn 15 từ/cụm từ tiếng Anh đáng học trong chủ đề của bài này, kèm phiên âm, nghĩa và câu ví dụ.'],
+  video_vidu_kpd: ['Cho ví dụ thực tế dễ hình dung cho kiến thức trong bài học này.'],
+  video_kiemtra_kpd: ['Đặt 5 câu hỏi kiểm tra xem tôi đã hiểu bài này chưa (kèm đáp án ở cuối).'],
+};
+
+const tenDoan = (d: DoanHoi) => `[${moc(d.tu)} - ${moc(d.den)}]${d.ten ? ` “${d.ten}”` : ''}`;
+/** Bốn câu hỏi nhanh trên một phần của mục lục video. */
+export const CAU_DOAN: Record<string, (d: DoanHoi) => string> = {
+  pgt: (d) => `Giải thích chậm và dễ hiểu đoạn ${tenDoan(d)} của video: ý chính là gì, vì sao quan trọng.`,
+  pvd: (d) => `Cho mình một ví dụ đời thường để hiểu đoạn ${tenDoan(d)} của video.`,
+  ptt: (d) => `Tóm tắt đoạn ${tenDoan(d)} của video thành vài ý chính, kèm thuật ngữ cần nhớ.`,
+  pdo: (d) => `Đố mình 3 câu về đoạn ${tenDoan(d)} của video (đáp án để ở cuối, sau dòng "Đáp án").`,
+};
+
+export const cauSlide = (s: { bo: string; so: number; tong?: number; ten?: string }): string =>
+  `Giảng kỹ slide ${s.so}${s.tong ? `/${s.tong}` : ''} của bộ ${s.bo}${s.ten ? ` (“${s.ten}”)` : ''} trong bài này: `
+  + 'ý chính là gì, vì sao nó quan trọng, và một ví dụ dễ hiểu.';
+
+export const chuan = (s: string) => giaiMaThucThe(s).normalize('NFC').replace(/\s+/g, ' ').replace(/\p{C}/gu, '').trim();
+const donTen = (s: string) => chuan(s.replace(/<[^>]+>/g, ' '));
+
+/** Để SO câu: bỏ hết khoảng trắng và cặp ngoặc tên rỗng. Tên slide rút từ PowerPoint hay kẹp ký hiệu gạch đầu dòng của font riêng. */
+const deSo = (s: string) => chuan(s).replace(/ /g, '').replace('(“”)', '');
+
+/** Một slide CÓ THẬT trong bài. `ten` = mọi cách ghi tên của nó (hai thứ tiếng); `goc` = mã bộ y nguyên trong HTML, để `doanSlide` tìm lại. */
+export interface SlideThat { bo: string; so: number; tong: number; ten: string[]; goc: string[] }
+
+/**
+ * Mọi slide trong bài, không phân biệt ngôn ngữ. Cùng khuôn đọc với `docSlide` ở frontend; test chạy cả hai trên toàn kho bài và đòi
+ * mọi slide giao diện hiện ra đều tìm thấy ở đây.
+ */
+export function slideTrongBai(html: string | null | undefined): Map<string, SlideThat> {
+  const s = String(html ?? '');
+  const ra = new Map<string, SlideThat>();
+  const them = (boTho: string, so: number, tong: number, tenTho: string) => {
+    const bo = donTen(boTho);
+    if (!bo || !Number.isInteger(so) || so < 1) return;
+    const k = `${bo}#${so}`;
+    const x = ra.get(k) ?? ra.set(k, { bo, so, tong: 0, ten: [], goc: [] }).get(k)!;
+    if (tong) x.tong = tong;
+    if (!x.goc.includes(boTho.trim())) x.goc.push(boTho.trim());
+    const ten = donTen(tenTho);
+    if (ten && !x.ten.includes(ten)) x.ten.push(ten);
+  };
+  for (const m of s.matchAll(/<p class="chu-thich">(?:(?!<\/p>)[\s\S])*?<strong>([^<]+)<\/strong>(?:(?!<\/p>)[\s\S])*?slide\s+(\d+)\s*\/\s*(\d+)\s*(?:—|-|–)?\s*([^<]*)<\/p>/gi)) them(m[1], Number(m[2]), Number(m[3]), m[4]);
+  for (const m of s.matchAll(/<img[^>]*\balt="([^"]*?)\s+slide\s+(\d+)\s*:\s*([^"]*)"/gi)) them(m[1], Number(m[2]), 0, m[3]);
+  // Chú thích hai thứ tiếng viết bằng span: tên tiếng Anh chỉ nằm ở đây (alt trong CSDL là bản tiếng Việt).
+  for (const m of s.matchAll(/<img[^>]*\balt="([^"]*?)\s+slide\s+(\d+)\s*:[^"]*"[^>]*>\s*<p class="chu-thich"><span class="ml-en">((?:(?!<\/span>)[\s\S])*)<\/span>/gi)) {
+    const i = m[3].indexOf(' — ');
+    if (i >= 0) them(m[1], Number(m[2]), 0, m[3].slice(i + 3));
+  }
+  return ra;
+}
+
+/** Băm mã bộ: mã thật dài tới hơn 40 ký tự ("ACC101 · FAP 3e 2021 PPT Ch 1 …") và khác nhau ở đuôi, cắt là trùng. */
+export const khoaSlide = (bo: string, so: number): string => `sl:${createHash('sha1').update(bo).digest('hex').slice(0, 12)}:${so}`;
+
+/** Tên slide theo ngôn ngữ trả lời; không có bản của ngôn ngữ đó thì lấy tên đầu tiên. */
+function tenTheoNgu(html: string, bo: string, so: number, english: boolean, ten: string[]): string | undefined {
+  return slideTrongBai(boNgonNguKhac(html, english)).get(`${bo}#${so}`)?.ten[0] ?? ten[0];
+}
+
+/**
+ * Slide của một lượt hỏi, đối chiếu với bài. App bản cũ (robot desktop) không gửi `slide`, chỉ gửi câu mẫu ⇒ đọc bộ + số từ chính câu đó.
+ * Trả về slide với tên LẤY TỪ BÀI; không có thật trong bài ⇒ `null`.
+ */
+export function doiChieuSlide(html: string | null | undefined, slide: SlideHoi | undefined, cauHoi: string, english: boolean): (SlideHoi & { khop: SlideThat }) | null {
+  const src = String(html ?? '');
+  let s = slide;
+  if (!s) {
+    const m = /^Giảng kỹ slide (\d{1,3})(?:\/\d+)? của bộ (.{1,200}?)(?: \(“.*”\))? trong bài này: /.exec(chuan(cauHoi));
+    if (m) s = { bo: m[2], so: Number(m[1]) };
+  }
+  if (!s) return null;
+  const khop = slideTrongBai(src).get(`${chuan(s.bo)}#${s.so}`);
+  if (!khop) return null;
+  const ten = tenTheoNgu(src, khop.bo, khop.so, english, khop.ten);
+  return { bo: khop.bo, so: khop.so, ...(ten ? { ten } : {}), goc: khop.goc, khop };
+}
+
+export interface LuotHoi {
+  cacheKey?: string; question: string; coAnh?: boolean; phongVideo?: boolean; videoTrack?: TrackVideo; doan?: DoanHoi; slide?: SlideHoi;
+}
+/** Câu mẫu đã nhận ra. `khoa` do máy chủ dựng, luôn ≤ 30 ký tự. */
+export interface CauMau {
+  khoa: string;
+  /** Câu trả lời chỉ đáng lưu khi gia sư có (`co`) / không có (`khong`) phụ đề. */
+  phuDe?: 'co' | 'khong';
+  doan?: DoanHoi;
+}
+
+const bangKhoa = (b: Record<string, readonly string[]>, k: string): readonly string[] | undefined => (Object.hasOwn(b, k) ? b[k] : undefined);
+
+/**
+ * Lượt hỏi này có đúng là một câu mẫu không. `phan` = mục lục video riêng (chỉ cần khi có `doan`). `undefined` ⇒ hỏi thường, đứng ngoài cache.
+ * Khoá mang cả CHỖ HỎI (bài chữ / video YouTube / video riêng) vì prompt mỗi chỗ một khác.
+ */
+export function nhanCauMau(l: LuotHoi, slide: { bo: string; so: number; khop: SlideThat } | null, phan: PhanVideo[] = []): CauMau | undefined {
+  const k = l.cacheKey;
+  if (!k || l.coAnh) return undefined;
+  const cau = deSo(l.question);
+  const la = (ds: readonly string[] | undefined) => !!ds?.some((x) => deSo(x) === cau);
+  const cho = !l.phongVideo ? '' : laTrackRieng(l.videoTrack) ? `@${l.videoTrack.toLowerCase()}` : '@yt';
+
+  if (k.startsWith('slide:')) {
+    if (!slide || l.doan) return undefined;
+    const { bo, so, tong, ten } = slide.khop;
+    const dung = ['', ...ten].some((t) => la([cauSlide({ bo, so, ten: t }), ...(tong ? [cauSlide({ bo, so, tong, ten: t })] : [])]));
+    return dung ? { khoa: khoaSlide(bo, so) + cho } : undefined;
+  }
+  if (l.doan) {
+    const kieu = k.split('@')[0] ?? '';
+    const mau = Object.hasOwn(CAU_DOAN, kieu) ? CAU_DOAN[kieu] : undefined;
+    if (!mau || !cho || cho === '@yt' || k !== khoaCacheDoan(kieu, l.doan)) return undefined;
+    const d = l.doan;
+    const i = phan.findIndex((p) => Math.abs(p.t - d.tu) < 0.15);
+    if (i < 0) return undefined;
+    const den = phan[i].den ?? phan[i + 1]?.t; // phần cuối không ghi `den`: client lấy hết video, máy chủ không biết dài bao nhiêu
+    if (den != null && den > phan[i].t && Math.abs(den - d.den) >= 0.15) return undefined;
+    const that: DoanHoi = { tu: d.tu, den: d.den, ten: phan[i].ten };
+    return la([mau(that)]) ? { khoa: khoaCacheDoan(kieu, d) + cho, phuDe: 'co', doan: that } : undefined;
+  }
+  if (l.slide) return undefined; // chip của bài mà kèm slide: prompt sẽ lệch về slide đó
+  if (la(bangKhoa(CHIP_BAI, k))) return { khoa: k + cho };
+  if (cho && la(bangKhoa(CHIP_VIDEO, k))) return { khoa: k + cho, phuDe: 'co' };
+  if (cho && la(bangKhoa(CHIP_KHONG_PHU_DE, k))) return { khoa: k + cho, phuDe: 'khong' };
+  return undefined;
+}

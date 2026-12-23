@@ -125,25 +125,31 @@ export function vanTayBai(...phan: unknown[]): string {
   return createHash('sha1').update(JSON.stringify(phan)).digest('hex').slice(0, 8);
 }
 
-/** Khoá cache = chip + vân tay. Cột `cache_key` là VarChar(40): 30 + 1 + 8 = 39. */
+/** Khoá cache = khoá câu mẫu + vân tay. Cột `cache_key` là VarChar(40): 30 + 1 + 8 = 39. Khoá dài thì BĂM phần thừa, không cắt: cắt làm
+ *  hai câu khác nhau thành một khoá và người hỏi câu này nhận câu trả lời của câu kia. */
 export function khoaCacheCoVanTay(cacheKey: string, vanTay: string): string {
-  return `${cacheKey.slice(0, 30)}~${vanTay}`;
+  const k = cacheKey.length <= 30 ? cacheKey : `${cacheKey.slice(0, 17)}~${createHash('sha1').update(cacheKey).digest('hex').slice(0, 12)}`;
+  return `${k}~${vanTay}`;
 }
 
 /** Slide người học bấm "Hỏi slide này" — bộ + số, đã kiểm ở tầng route (`docSlideHoi`). */
-export interface SlideHoi { bo: string; so: number; ten?: string }
+export interface SlideHoi {
+  bo: string; so: number; ten?: string;
+  /** Mã bộ y nguyên trong HTML của bài (thực thể, dấu tổ hợp…), do máy chủ tìm ra — `docSlideHoi` không bao giờ đặt từ client. */
+  goc?: string[];
+}
 
 /**
- * Đọc `slide` từ body — không tin client: bộ là một dòng ≤ 80 ký tự, không có `<` `>`; số 1–999; tên ≤ 160. Hỏng ⇒ `undefined`.
+ * Đọc `slide` từ body — không tin client: bộ là một dòng ≤ 200 ký tự (mã dài nhất trong kho là 154), bỏ ký tự điều khiển, không có `<` `>`; số 1–999; tên ≤ 160. Hỏng ⇒ `undefined`.
  * Mã bộ thật có dấu cách, dấu chấm giữa, ký hiệu ("Chapter 2 · Processes", "⭐ CS1", "Slot 4–5"): luật cũ chỉ cho chữ, số và `_.-`
  * nên từ chối 2/3 số slide đang có, gia sư trả lời mà không được trích phần giảng của slide đó.
  */
 export function docSlideHoi(v: unknown): SlideHoi | undefined {
   if (!v || typeof v !== 'object') return undefined;
   const o = v as Record<string, unknown>;
-  const bo = String(o.bo ?? '').replace(/\s+/g, ' ').trim();
+  const bo = String(o.bo ?? '').replace(/\s+/g, ' ').replace(/\p{C}/gu, '').trim();
   const so = Number(o.so);
-  if (!/^[^<>\p{C}]{1,80}$/u.test(bo) || !/[\p{L}\p{N}]/u.test(bo) || !Number.isInteger(so) || so < 1 || so > 999) return undefined;
+  if (!/^[^<>]{1,200}$/u.test(bo) || !/[\p{L}\p{N}]/u.test(bo) || !Number.isInteger(so) || so < 1 || so > 999) return undefined;
   const ten = typeof o.ten === 'string' ? o.ten.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
   return { bo, so, ...(ten ? { ten } : {}) };
 }
@@ -167,8 +173,7 @@ export function doanSlide(html: string | null | undefined, s: SlideHoi, english:
 
 function timDoanSlide(src: string, s: SlideHoi, english: boolean, cap: number): string | null {
   const thoat = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const maHoa = s.bo.replace(/&/g, '&amp;');
-  const bo = maHoa === s.bo ? thoat(s.bo) : `(?:${thoat(s.bo)}|${thoat(maHoa)})`;
+  const bo = `(?:${(s.goc?.length ? s.goc : [s.bo, s.bo.replace(/&/g, '&amp;')]).map(thoat).join('|')})`;
   const mau = new RegExp(`<strong>\\s*${bo}\\s*</strong>[^<]*?slide\\s+${s.so}(?!\\d)[^<]*</p>\\s*</div>(?:\\s*<div class="ml-en"><p class="chu-thich">(?:(?!</p>)[^])*</p>\\s*</div>)?`, 'i');
   const m = mau.exec(src);
   let dau: number;

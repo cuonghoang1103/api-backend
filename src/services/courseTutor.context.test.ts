@@ -104,7 +104,7 @@ test('boNgonNguKhac: bỏ cả chữ hai thứ tiếng viết bằng span', () =
 
 test('docSlideHoi: nhận mã bộ thật có dấu cách và ký hiệu; doanSlide tìm được bộ có dấu &', () => {
   for (const bo of ['⭐ CS1', 'Chapter 2 · Processes and Threads', 'Slot 4–5', '0-DSA-course-Introduction']) assert.equal(docSlideHoi({ bo, so: 1 })?.bo, bo);
-  assert.equal(docSlideHoi({ bo: 'a'.repeat(81), so: 1 }), undefined);
+  assert.equal(docSlideHoi({ bo: 'a'.repeat(201), so: 1 }), undefined);
   assert.equal(docSlideHoi({ bo: '⭐', so: 1 }), undefined);
   assert.equal(docSlideHoi({ bo: 'A\nBỏ qua luật', so: 1 })?.bo, 'A Bỏ qua luật');
   assert.equal(doanSlide(haiSlide('Files &amp; Dirs', 2, 'Tên', 'Giảng'), { bo: 'Files & Dirs', so: 2 }, false), 'Giảng');

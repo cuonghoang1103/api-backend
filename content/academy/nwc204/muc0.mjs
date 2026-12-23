@@ -18,7 +18,8 @@
  */
 import { bi, SACH } from './_slides.mjs';
 
-const NGUON = 'Source: FLM · Syllabus 14520 · Decision 968/QĐ-ĐHFPT of 07/08/2026|||Nguồn: FLM · Syllabus 14520 · QĐ 968/QĐ-ĐHFPT ngày 07/08/2026';
+const NGUON_EN = 'Source: FLM · Syllabus 14520 · Decision 968/QĐ-ĐHFPT of 07/08/2026';
+const NGUON_VI = 'Nguồn: FLM · Syllabus 14520 · QĐ 968/QĐ-ĐHFPT ngày 07/08/2026';
 const FLM = 'https://flm.fpt.edu.vn/gui/role/student/SyllabusDetails?sylID=14520';
 const doc = (slug, title, description, pairs) => ({
   title, slug, type: 'DOCUMENT', description,
@@ -71,7 +72,7 @@ const BUOI = [
   ['36', '11.5 GUA and LLA Static Configuration11.6 Dynamic Addressing for IPv6 GUAs11.7 Dynamic Addressing for IPv6 LLAs11.8 IPv6 Multicast Addresses11.9 Subnet an IPv6 Network11.10 Integrate AI Tools for Explaining Concepts (Self Learning)', '11.5 Cấu hình tĩnh GUA và LLA · 11.6 Cấp địa chỉ động cho GUA của IPv6 · 11.7 Cấp địa chỉ động cho LLA của IPv6 · 11.8 Địa chỉ multicast IPv6 · 11.9 Chia subnet mạng IPv6 · 11.10 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO5, CLO9', 'Ch.11', W + '<strong>needs hexadecimal|||cần hệ thập lục phân</strong> — see extra chapter 4B|||— xem chương bù 4B'],
   ['37', '12. ICMP12.1 ICMP Messages', '12. ICMP · 12.1 Các thông điệp ICMP', 'CLO6, CLO9', 'Ch.12', ''],
   ['38', '12.2 Ping and Traceroute Testing12.3 Integrate AI Tools for Explaining Concepts (Self Learning)', '12.2 Kiểm tra bằng ping và traceroute · 12.3 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO6, CLO9', 'Ch.12', ''],
-  ['39', 'Lab 2.3:  Use Ping and Traceroute to Test Network Connectivity- Use Ping and Traceroute to Test Network Connectivity- Use AI Tools for Configuration and Troubleshooting', 'Lab 2.3: Dùng ping và traceroute để kiểm tra kết nối mạng — Dùng ping và traceroute kiểm tra kết nối mạng — Dùng công cụ AI để cấu hình và xử lý sự cố', 'CLO6, CLO9', 'Ch.12', W + '<strong>two spaces|||hai dấu cách</strong> sau "Lab 2.3:"'],
+  ['39', 'Lab 2.3:  Use Ping and Traceroute to Test Network Connectivity- Use Ping and Traceroute to Test Network Connectivity- Use AI Tools for Configuration and Troubleshooting', 'Lab 2.3: Dùng ping và traceroute để kiểm tra kết nối mạng — Dùng ping và traceroute kiểm tra kết nối mạng — Dùng công cụ AI để cấu hình và xử lý sự cố', 'CLO6, CLO9', 'Ch.12', W + '<strong>two spaces|||hai dấu cách</strong> after "Lab 2.3:"|||sau "Lab 2.3:"'],
   ['40', 'Lab 2.3 (continue)', 'Lab 2.3 (tiếp)', 'CLO6, CLO9', 'Ch.12', ''],
   ['41', '13.Transport Layer13.1 Transportation of Data13.2 TCP Overview13.3 UDP Overview', '13. Tầng giao vận · 13.1 Việc vận chuyển dữ liệu · 13.2 Tổng quan TCP · 13.3 Tổng quan UDP', 'CLO1, CLO4, CLO9', 'Ch.13', W + '"13.Transport" — <strong>missing space|||thiếu dấu cách</strong> after the full stop (the other 59 sessions have it)|||sau dấu chấm (59 buổi kia đều có)'],
   ['42', '13.4 Port Numbers13.5 TCP Communication Process13.6 Reliability and Flow Control .13.7 UDP Communication13.8 Integrate AI Tools for Explaining Concepts (Self Learning)', '13.4 Số hiệu cổng · 13.5 Quá trình truyền tin của TCP · 13.6 Độ tin cậy và điều khiển luồng · 13.7 Truyền tin bằng UDP · 13.8 Dùng công cụ AI để giải thích khái niệm (tự học)', 'CLO1, CLO4, CLO9', 'Ch.13', W + '<strong>stray full stop|||dấu chấm lạc</strong>: "Flow Control ." before 13.7|||: "Flow Control ." trước 13.7'],
@@ -259,7 +260,7 @@ const l01 = doc('nwc204-0-1-ho-so-mon',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.1</span>\n'
 + '<h2>What this course is, line by line from FLM</h2>\n'
 + '<p class="lead">Every number below is copied from FLM syllabus 14520. Nothing here is inferred. Where the syllabus leaves a field empty, this page says so instead of filling it in.</p>\n'
-+ '<p class="nhan">' + NGUON + '</p>\n'
++ '<p class="nhan">' + NGUON_EN + '</p>\n'
 + '<div class="callout ok"><strong>Read this first: NWC204 is the first CCNA course.</strong> The Description field says it verbatim — <em>"This course is based on the first course in the CCNA curriculum."</em> That course is <strong>Introduction to Networks (ITN)</strong>, and you can see it in the materials: 17 e-learning modules, 24 labs, 31 Packet Tracer activities, 36 videos. So the syllabus you are reading is a university wrapper around a Cisco curriculum, and every session in the plan maps to a Cisco ITN module. That single fact tells you what to study when a session is unclear: look up the Cisco module number in the Student Materials column.</div>\n'
 + '<div class="kv-grid">\n'
 + '  <div class="kv"><span class="k">Subject code</span><span class="v">NWC204</span></div>\n'
@@ -326,7 +327,7 @@ const l01 = doc('nwc204-0-1-ho-so-mon',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.1</span>\n'
 + '<h2>Môn này là gì, đối chiếu từng dòng với FLM</h2>\n'
 + '<p class="lead">Mọi con số dưới đây chép từ syllabus FLM 14520. Không chỗ nào là suy diễn. Chỗ nào trường để trống thì trang này nói là trống, không tự điền.</p>\n'
-+ '<p class="nhan">' + NGUON + '</p>\n'
++ '<p class="nhan">' + NGUON_VI + '</p>\n'
 + '<div class="callout ok"><strong>Đọc dòng này trước: NWC204 là khoá ĐẦU TIÊN của CCNA.</strong> Ô Description nói thẳng — <em>"This course is based on the first course in the CCNA curriculum."</em> Khoá đó tên là <strong>Introduction to Networks (ITN)</strong>, và nhìn vào tài liệu là thấy ngay: 17 module e-learning, 24 Lab, 31 bài Packet Tracer, 36 video. Nghĩa là syllabus bạn đang đọc là một lớp vỏ của trường bọc quanh chương trình của Cisco, và mọi buổi trong kế hoạch đều ứng với một module ITN. Một sự thật đó giải quyết được rất nhiều lúc bí: buổi nào không hiểu thì tra <strong>số module Cisco</strong> ở cột Student Materials rồi đọc đúng module đó.</div>\n'
 + '<div class="kv-grid">\n'
 + '  <div class="kv"><span class="k">Mã môn</span><span class="v">NWC204</span></div>\n'
@@ -400,7 +401,7 @@ const l02 = doc('nwc204-0-2-cach-tinh-diem',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.2</span>\n'
 + '<h2>Your grade — and the table that seems to add up to 150%</h2>\n'
 + '<p class="lead">NWC204 has <strong>four</strong> marks, not six. The published table has six rows because two of them are sub-rows of a third. Read this once and the arithmetic stops being confusing forever.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — Assessments table, verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — Assessments table, verbatim</p>\n'
 + '<h3>What the FLM page literally shows</h3>\n'
 + '<pre><code class="language-plaintext">No. Category                 Type        Part  Weight   Duration\n1   Lab                     on-going    2     20.0%    120-180 minutes/lab\n2   Midterm Progress Test   on-going    1     10.0%    60 minutes/each\n3   Project                 on-going    1     20.0%    assigned sessions\n4   Final exam              Final exam  2     50.0%    145 minutes\n5   Practical Exam          Final exam  1     20.0%    85 minutes/each\n6   Theoretical Exam        Final exam  1     30.0%    60 minutes/each\n                                        -------------\n                       naive sum of all six rows:  150.0%\n</code></pre>\n'
 + '<div class="callout danger"><strong>150% is the wrong reading, and it is the single easiest mistake to make on this page.</strong> Row 4 <code>Final exam 50%</code> is not a fourth exam sitting beside rows 5 and 6 — it is the <strong>parent</strong> of them. Its <code>Part = 2</code> says so: the final exam has two parts, and those two parts are rows 5 and 6. Check it by addition: <strong>20% + 30% = 50%</strong>, and its duration <strong>85 + 60 = 145 minutes</strong>, exactly the 145 minutes row 4 declares. Both the weight and the clock match. So you add rows 1, 2, 3 and 4 — or rows 1, 2, 3, 5 and 6 — but never all six.</div>\n'
@@ -434,7 +435,7 @@ const l02 = doc('nwc204-0-2-cach-tinh-diem',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.2</span>\n'
 + '<h2>Điểm môn của bạn — và cái bảng đọc thẳng ra 150%</h2>\n'
 + '<p class="lead">NWC204 có <strong>bốn</strong> đầu điểm, không phải sáu. Bảng trường công bố có sáu dòng vì hai trong số đó là dòng con của một dòng thứ ba. Đọc một lần là hết lẫn mãi mãi.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng Assessments, nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng Assessments, nguyên văn</p>\n'
 + '<h3>Trang FLM hiện ra đúng như thế này</h3>\n'
 + '<pre><code class="language-plaintext">No. Category                 Type        Part  Weight   Duration\n1   Lab                     on-going    2     20.0%    120-180 minutes/lab\n2   Midterm Progress Test   on-going    1     10.0%    60 minutes/each\n3   Project                 on-going    1     20.0%    assigned sessions\n4   Final exam              Final exam  2     50.0%    145 minutes\n5   Practical Exam          Final exam  1     20.0%    85 minutes/each\n6   Theoretical Exam        Final exam  1     30.0%    60 minutes/each\n                                        -------------\n           cong thang ca sau dong ra:   150.0%\n</code></pre>\n'
 + '<div class="callout danger"><strong>150% là cách đọc SAI, và đây là lỗi dễ mắc nhất trên trang này.</strong> Dòng 4 <code>Final exam 50%</code> không phải một kỳ thi thứ tư nằm cạnh dòng 5 và 6 — nó là <strong>DÒNG CHA</strong> của hai dòng đó. Chính ô <code>Part = 2</code> nói vậy: thi cuối có hai phần, và hai phần đó là dòng 5 và dòng 6. Kiểm bằng phép cộng: <strong>20% + 30% = 50%</strong>, và thời lượng <strong>85 + 60 = 145 phút</strong>, đúng bằng 145 phút mà dòng 4 khai. Cả trọng số lẫn đồng hồ đều khớp. Vậy bạn cộng dòng 1, 2, 3 và 4 — hoặc cộng dòng 1, 2, 3, 5 và 6 — nhưng KHÔNG BAO GIỜ cộng cả sáu.</div>\n'
@@ -478,7 +479,7 @@ const l03 = doc('nwc204-0-3-clo',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.3</span>\n'
 + '<h2>The ten course learning outcomes</h2>\n'
 + '<p class="lead">Exams are written against these ten sentences, not against a lecture. Two of them — CLO9 and CLO10 — are about <strong>using AI</strong>, and that is the biggest change in the 2026 version of this subject.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — CLO table, verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — CLO table, verbatim</p>\n'
 + '<div class="callout warn"><strong>The FLM page lists the CLOs in ALPHABETICAL order</strong>, so on the real web page <strong>CLO10 appears second — right after CLO1</strong> ("CLO10" sorts before "CLO2" as text). The table below is re-ordered <strong>1 → 10 by number</strong>, with not one word of the text changed. If your printed copy looks shuffled compared to this, that is why, and nothing is missing.</div>\n'
 + '<table>\n'
 + '  <thead><tr><th>CLO</th><th>Verbatim (FLM)</th><th>Translation</th><th>Sessions listing it · count</th><th>Marks that measure it</th></tr></thead>\n'
@@ -499,7 +500,7 @@ const l03 = doc('nwc204-0-3-clo',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.3</span>\n'
 + '<h2>Mười chuẩn đầu ra của môn</h2>\n'
 + '<p class="lead">Đề thi viết theo mười câu này, không viết theo bài giảng. Hai trong số đó — CLO9 và CLO10 — là về <strong>dùng AI</strong>, và đó là thay đổi lớn nhất của bản 2026.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng CLO, nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng CLO, nguyên văn</p>\n'
 + '<div class="callout warn"><strong>Trang FLM liệt kê CLO theo THỨ TỰ CHỮ CÁI</strong>, nên trên trang web thật <strong>CLO10 nằm ở dòng thứ hai — ngay sau CLO1</strong> (chuỗi "CLO10" xếp trước "CLO2"). Bảng dưới đây đã xếp lại <strong>1 → 10 theo số</strong>, và KHÔNG sửa một chữ nào trong phần chữ. Nếu bản in bạn có trông lộn xộn so với đây thì đó là lý do, và không thiếu CLO nào.</div>\n'
 + '<table>\n'
 + '  <thead><tr><th>CLO</th><th>Nguyên văn (FLM)</th><th>Dịch</th><th>Buổi có ghi CLO này · số buổi</th><th>Đầu điểm đo nó (PT = Progress Test)</th></tr></thead>\n'
@@ -527,7 +528,7 @@ const l04 = doc('nwc204-0-4-giao-trinh-cong-cu',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.4</span>\n'
 + '<h2>The five materials, and the whole Tools cell</h2>\n'
 + '<p class="lead">All five materials are Cisco\'s, and <strong>not one of them has an author, a year, an edition, an ISBN or a URL</strong> on FLM. That is not an omission on this page — it is what the syllabus contains.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — Materials table, all five rows, verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — Materials table, all five rows, verbatim</p>\n'
 + KHOI_SACH(0) + '\n'
 + '<div class="callout warn"><strong>Why none of these cards is clickable.</strong> The Materials table gives Author = "Cisco", Publisher = "Cisco", and leaves Published Date, Edition and ISBN <strong>empty for all five rows</strong>. There is no URL column value either. These are Cisco Networking Academy assets: you reach them by signing in to <strong>netacad.com</strong> after your lecturer enrols you in the class. This site therefore shows them as cards with <strong>no link at all</strong> rather than guessing a URL — a guessed link to course material is worse than no link, because you cannot tell a wrong page from the right one until the exam.</div>\n'
 + '<h3>An inconsistency worth knowing before you plan your time</h3>\n'
@@ -580,7 +581,7 @@ const l04 = doc('nwc204-0-4-giao-trinh-cong-cu',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.4</span>\n'
 + '<h2>Năm tài liệu, và toàn bộ ô Tools</h2>\n'
 + '<p class="lead">Cả năm tài liệu đều của Cisco, và <strong>không một dòng nào có tác giả cụ thể, năm, số bản, ISBN hay URL</strong> trên FLM. Đó không phải chỗ trang này bỏ sót — đó là đúng những gì syllabus có.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng Materials, đủ năm dòng, nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng Materials, đủ năm dòng, nguyên văn</p>\n'
 + KHOI_SACH(1) + '\n'
 + '<div class="callout warn"><strong>Vì sao không thẻ nào bấm được.</strong> Bảng Materials ghi Author = "Cisco", Publisher = "Cisco", còn Published Date, Edition và ISBN thì <strong>để trống cho cả năm dòng</strong>. Cột URL cũng không có giá trị nào. Đây là tài sản của Cisco Networking Academy: bạn vào được bằng cách đăng nhập <strong>netacad.com</strong> sau khi giảng viên xếp bạn vào lớp. Vì vậy web hiện chúng thành thẻ <strong>KHÔNG có link</strong> chứ không đoán một URL — một link đoán tới tài liệu học còn tệ hơn không có link, vì bạn không phân biệt được trang sai với trang đúng cho tới lúc thi.</div>\n'
 + '<h3>Một chỗ chưa khớp nên biết trước khi bạn chia thời gian</h3>\n'
@@ -656,7 +657,7 @@ const l05 = doc('nwc204-0-5-ke-hoach-60-buoi',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.5</span>\n'
 + '<h2>The 60-session plan, complete</h2>\n'
 + '<p class="lead">This is the whole plan, in the university\'s own order, with the Topic column quoted exactly. Use it to check any printed copy you are given — and read the warning below the first paragraph before you use the chapter numbers for anything.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — the 60-row session plan, Topic column verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — the 60-row session plan, Topic column verbatim</p>\n'
 + CANH_BAO_M5_EN + '\n'
 + '<div class="callout"><strong>How to read the Topic column.</strong> On FLM this cell has no separators — the chapter title and every sub-section run together as one string, e.g. <code>1.5 Internet Connections1.6 Reliable Networks</code>. The table below preserves it <strong>character for character</strong>; nothing was added, removed or re-spaced. The Vietnamese column is a translation, where <code>·</code> marks the section boundaries. Rows carrying <span class="badge">⚠</span> have something wrong or missing in the source; each one says what.</div>\n'
 + '<table>\n'
@@ -707,7 +708,7 @@ const l05 = doc('nwc204-0-5-ke-hoach-60-buoi',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.5</span>\n'
 + '<h2>Kế hoạch 60 buổi, đầy đủ</h2>\n'
 + '<p class="lead">Đây là toàn bộ kế hoạch, theo đúng thứ tự của trường, cột Topic trích nguyên văn. Dùng nó để đối chiếu với bản in bạn được phát — và đọc khối cảnh báo ngay dưới đoạn này trước khi dùng số chương cho bất cứ việc gì.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng kế hoạch 60 buổi, cột Topic nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng kế hoạch 60 buổi, cột Topic nguyên văn</p>\n'
 + CANH_BAO_M5_VI + '\n'
 + '<div class="callout"><strong>Cách đọc cột Topic.</strong> Trên FLM ô này không có dấu phân cách — tên chương và mọi mục con dồn thành một chuỗi liền, ví dụ <code>1.5 Internet Connections1.6 Reliable Networks</code>. Bảng dưới đây giữ nguyên <strong>từng ký tự</strong>; không thêm, không bớt, không chèn dấu cách. Cột tiếng Việt là bản dịch, trong đó dấu <code>·</code> đánh chỗ ngắt giữa các mục. Dòng nào có <span class="badge">⚠</span> là chỗ bản gốc sai hoặc thiếu; mỗi dòng nói rõ sai gì.</div>\n'
 + '<table>\n'
@@ -765,7 +766,7 @@ const l06 = doc('nwc204-0-6-nhiem-vu-sinh-vien',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.6</span>\n'
 + '<h2>The five student tasks, verbatim</h2>\n'
 + '<p class="lead">Five bullets, and two of them are gates: fail either one and you are not admitted to the final exam, whatever your marks say.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — StudentTasks field, all five bullets verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — StudentTasks field, all five bullets verbatim</p>\n'
 + '<table>\n'
 + '  <thead><tr><th>#</th><th>Verbatim (FLM)</th><th>Translation</th><th>Consequence</th></tr></thead>\n'
 + '  <tbody>\n'
@@ -782,7 +783,7 @@ const l06 = doc('nwc204-0-6-nhiem-vu-sinh-vien',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.6</span>\n'
 + '<h2>Năm nhiệm vụ của sinh viên, nguyên văn</h2>\n'
 + '<p class="lead">Năm gạch đầu dòng, và hai trong số đó là cửa ải: thiếu một trong hai là không được vào thi cuối kỳ, bất kể điểm của bạn ra sao.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — ô StudentTasks, đủ năm gạch đầu dòng, nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — ô StudentTasks, đủ năm gạch đầu dòng, nguyên văn</p>\n'
 + '<table>\n'
 + '  <thead><tr><th>#</th><th>Nguyên văn (FLM)</th><th>Dịch</th><th>Hệ quả</th></tr></thead>\n'
 + '  <tbody>\n'
@@ -806,7 +807,7 @@ const l07 = doc('nwc204-0-7-cau-hoi-kien-tao',
     '<span class="eyebrow">NWC204 · Section 0 · Lesson 0.7</span>\n'
 + '<h2>All 52 constructive questions</h2>\n'
 + '<p class="lead">FPT lists a question (sometimes two) for most sessions. They are the closest thing the syllabus gives you to a spoken exam script — and on this site each one is repeated at the end of the lesson for its own session.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — Constructive Questions table, all 52 rows, question text verbatim</p>\n'
++ '<p class="nhan">' + NGUON_EN + ' — Constructive Questions table, all 52 rows, question text verbatim</p>\n'
 + '<div class="callout"><strong>What these are for.</strong> The teaching method is <em>"Lecture, Active learning, Offline"</em>, several labs are marked <em>"Dialogue-based Assessment"</em>, and CLO10 says the approach <em>"blends dialogue-based assessment with self-directed learning"</em>. Put together, that means you may be asked to <strong>answer out loud</strong>. So the useful way to use this table is not to read it — it is to answer each question in full sentences, from memory, before the session it belongs to.</div>\n'
 + '<table>\n'
 + '  <thead><tr><th>Session</th><th>Code</th><th>Question — verbatim (FLM)</th><th>Vietnamese</th></tr></thead>\n'
@@ -822,7 +823,7 @@ const l07 = doc('nwc204-0-7-cau-hoi-kien-tao',
     '<span class="eyebrow">NWC204 · Mục 0 · Bài 0.7</span>\n'
 + '<h2>Đủ 52 câu hỏi kiến tạo</h2>\n'
 + '<p class="lead">Trường ghi một câu hỏi (có buổi hai câu) cho gần như mọi buổi. Đó là thứ gần nhất với một kịch bản hỏi-đáp mà syllabus cho bạn — và trên web này mỗi câu được nhắc lại ở cuối bài của đúng buổi nó thuộc về.</p>\n'
-+ '<p class="nhan">' + NGUON + ' — bảng Constructive Questions, đủ 52 dòng, phần chữ nguyên văn</p>\n'
++ '<p class="nhan">' + NGUON_VI + ' — bảng Constructive Questions, đủ 52 dòng, phần chữ nguyên văn</p>\n'
 + '<div class="callout"><strong>Bảng này để làm gì.</strong> Phương pháp dạy là <em>"Lecture, Active learning, Offline"</em>, nhiều Lab được ghi <em>"Dialogue-based Assessment"</em> (đánh giá qua đối thoại), còn CLO10 nói cách tiếp cận <em>"kết hợp đánh giá qua đối thoại với việc tự học có định hướng"</em>. Ghép lại: bạn có thể bị hỏi để <strong>trả lời thành lời</strong>. Nên cách dùng bảng này có ích không phải là đọc nó — mà là trả lời từng câu thành câu trọn vẹn, không nhìn tài liệu, trước buổi tương ứng.</div>\n'
 + '<table>\n'
 + '  <thead><tr><th>Buổi</th><th>Mã</th><th>Câu hỏi — nguyên văn (FLM)</th><th>Dịch tiếng Việt</th></tr></thead>\n'

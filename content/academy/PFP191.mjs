@@ -32,7 +32,8 @@ const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions, timeLimitSeconds = 480) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds, questions } });
 
-const NGUON = 'Source: FLM · Syllabus 12224 · Decision 1286/QĐ-ĐHFPT of 22/11/2024|||Nguồn: FLM · Syllabus 12224 · QĐ 1286/QĐ-ĐHFPT ngày 22/11/2024';
+const NGUON_EN = 'Source: FLM · Syllabus 12224 · Decision 1286/QĐ-ĐHFPT of 22/11/2024';
+const NGUON_VI = 'Nguồn: FLM · Syllabus 12224 · QĐ 1286/QĐ-ĐHFPT ngày 22/11/2024';
 
 /**
  * Bài KHUNG (chương 2 → hết). m = {
@@ -48,7 +49,7 @@ const khung = (slug, title, desc, m) => doc(slug, title, desc, [[
   '<span class="eyebrow">PFP191 · Session ' + m.s + ' · ' + m.clo + '</span>\n'
   + '<h2>' + m.hEn + '</h2>\n'
   + '<p class="lead">Framework page. The session number, the outcome and the textbook sections below are fixed from the FLM syllabus; the full teaching text, runnable Python and exercises are being written.</p>\n'
-  + '<p class="nhan">' + NGUON + ' · buổi ' + m.s + ' — "' + m.flm + '"</p>\n'
+  + '<p class="nhan">' + NGUON_EN + ' · session ' + m.s + ' — "' + m.flm + '"</p>\n'
   + '<ul>\n'
   + '<li><strong>Session</strong> ' + m.s + ' · <strong>' + m.clo + '</strong> · ITU <span class="badge">' + m.itu + '</span> — as published by FLM.</li>\n'
   + '<li><strong>Textbook</strong> — Python for Everybody, ' + m.py4e + '.</li>\n'
@@ -59,7 +60,7 @@ const khung = (slug, title, desc, m) => doc(slug, title, desc, [[
   '<span class="eyebrow">PFP191 · Buổi ' + m.s + ' · ' + m.clo + '</span>\n'
   + '<h2>' + m.hVi + '</h2>\n'
   + '<p class="lead">Bài khung. Số buổi, chuẩn đầu ra và mục giáo trình dưới đây đã chốt theo syllabus FLM; phần giảng chi tiết, code Python chạy được và bài tập sẽ bổ sung sau.</p>\n'
-  + '<p class="nhan">' + NGUON + ' · buổi ' + m.s + ' — "' + m.flm + '"</p>\n'
+  + '<p class="nhan">' + NGUON_VI + ' · buổi ' + m.s + ' — "' + m.flm + '"</p>\n'
   + '<ul>\n'
   + '<li><strong>Buổi</strong> ' + m.s + ' · <strong>' + m.clo + '</strong> · mức ITU <span class="badge">' + m.itu + '</span> — theo đúng bản trường công bố.</li>\n'
   + '<li><strong>Giáo trình</strong> — Python for Everybody, ' + m.py4e + '.</li>\n'
@@ -186,7 +187,7 @@ const taiLieu = doc('pfp191-tai-lieu-tham-khao', '📚 Resource hub: free Python
 <h2>Everything you need to learn Python, in one page</h2>
 <p class="lead">Start here. <strong>All four materials the university names for PFP191 are free</strong> — you never have to buy a book for this course. Tap a card to open it.</p>
 ${KHOI_SACH(true)}
-<p class="nhan">${NGUON} — the four rows of the Materials table, verbatim. The official list with every field is in lesson 0.4.</p>
+<p class="nhan">${NGUON_EN} — the four rows of the Materials table, verbatim. The official list with every field is in lesson 0.4.</p>
 <div class="note-ct">Everything below this line is added by CuongThai and is <strong>not</strong> part of the FLM syllabus. Use it to get better, not to replace what your lecturer asks for.</div>
 <h3>Reference docs you will use every week</h3>
 <ul>
@@ -211,7 +212,7 @@ ${KHOI_SACH(true)}
 <li><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a>.</li>
 <li><a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3</a> — the interpreter itself (on Windows tick "Add python.exe to PATH").</li>
 </ul>
-<p class="nhan">${NGUON} — Tools field, verbatim: "Visual Studio Code, Google Colab"</p>
+<p class="nhan">${NGUON_EN} — Tools field, verbatim: "Visual Studio Code, Google Colab"</p>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
 <li><strong>Sessions 1–9</strong> — why programming, then variables, types, operators, input. Type every example by hand; Lab 1 is graded.</li>
@@ -224,7 +225,7 @@ ${KHOI_SACH(true)}
 <h2>Mọi thứ để học Python, gom về một trang</h2>
 <p class="lead">Bắt đầu ở đây. <strong>Cả bốn tài liệu trường chỉ định cho PFP191 đều MIỄN PHÍ</strong> — môn này bạn không phải mua sách. Bấm vào thẻ để mở.</p>
 ${KHOI_SACH(false)}
-<p class="nhan">${NGUON} — bốn dòng của bảng Materials, nguyên văn. Danh sách chính thức đầy đủ từng trường ở bài 0.4.</p>
+<p class="nhan">${NGUON_VI} — bốn dòng của bảng Materials, nguyên văn. Danh sách chính thức đầy đủ từng trường ở bài 0.4.</p>
 <div class="note-ct">Mọi thứ dưới vạch này do CuongThai thêm vào và <strong>không</strong> thuộc syllabus FLM. Dùng để giỏi hơn, không dùng thay cho thứ giảng viên yêu cầu.</div>
 <h3>Tài liệu tra cứu, dùng gần như mỗi tuần</h3>
 <ul>
@@ -249,7 +250,7 @@ ${KHOI_SACH(false)}
 <li><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a>.</li>
 <li><a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3</a> — chính trình thông dịch (Windows nhớ tick "Add python.exe to PATH").</li>
 </ul>
-<p class="nhan">${NGUON} — ô Tools, nguyên văn: "Visual Studio Code, Google Colab"</p>
+<p class="nhan">${NGUON_VI} — ô Tools, nguyên văn: "Visual Studio Code, Google Colab"</p>
 <div class="callout"><span class="badge">Lộ trình tự học</span>
 <ol>
 <li><strong>Buổi 1–9</strong> — vì sao lập trình, rồi biến, kiểu, toán tử, input. Gõ lại từng ví dụ bằng tay; Lab 1 có điểm.</li>
@@ -272,7 +273,7 @@ const l01 = { ...doc('pfp191-gioi-thieu',
     `<span class="eyebrow">PFP191 · Section 0 · Lesson 0.1</span>
 <h2>Course profile — straight from the FLM syllabus</h2>
 <p class="lead">This page is the part of the course you can check line by line against the paper your university hands you. Every number below is copied from FLM syllabus 12224; nothing here is our interpretation.</p>
-<p class="nhan">${NGUON}</p>
+<p class="nhan">${NGUON_EN}</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Subject code</span><span class="v">PFP191</span></div>
   <div class="kv"><span class="k">Syllabus name</span><span class="v">Programming Fundamentals with Python (Cơ sở lập trình với Python)</span></div>
@@ -324,7 +325,7 @@ const l01 = { ...doc('pfp191-gioi-thieu',
     `<span class="eyebrow">PFP191 · Mục 0 · Bài 0.1</span>
 <h2>Hồ sơ môn học — lấy thẳng từ syllabus FLM</h2>
 <p class="lead">Đây là phần bạn đối chiếu được từng dòng với bản syllabus trường phát. Mọi con số dưới đây chép từ syllabus FLM 12224; không chỗ nào là suy diễn của web.</p>
-<p class="nhan">${NGUON}</p>
+<p class="nhan">${NGUON_VI}</p>
 <div class="kv-grid">
   <div class="kv"><span class="k">Mã môn</span><span class="v">PFP191</span></div>
   <div class="kv"><span class="k">Tên syllabus</span><span class="v">Programming Fundamentals with Python_Cơ sở lập trình (với Python)</span></div>
@@ -383,7 +384,7 @@ const l02 = doc('pfp191-0-2-danh-gia',
     `<span class="eyebrow">PFP191 · Section 0 · Lesson 0.2</span>
 <h2>Your grade, mark by mark</h2>
 <p class="lead">Five marks, five weights, and they add up to exactly 100%. Read this before session 2 — <strong>55% of your grade is decided before the final exam</strong>.</p>
-<p class="nhan">${NGUON} — Assessments table, verbatim</p>
+<p class="nhan">${NGUON_EN} — Assessments table, verbatim</p>
 <table>
   <thead><tr><th>Mark</th><th>Category</th><th>Parts</th><th>Weight</th><th>Completion criteria</th><th>Duration</th><th>CLOs</th><th>Question type</th><th>No. of questions</th></tr></thead>
   <tbody>
@@ -411,7 +412,7 @@ const l02 = doc('pfp191-0-2-danh-gia',
     `<span class="eyebrow">PFP191 · Mục 0 · Bài 0.2</span>
 <h2>Điểm môn của bạn, từng đầu điểm một</h2>
 <p class="lead">Năm đầu điểm, năm trọng số, cộng lại đúng 100%. Đọc bài này trước buổi 2 — <strong>55% điểm môn đã chốt trước kỳ thi cuối</strong>.</p>
-<p class="nhan">${NGUON} — bảng Assessments, nguyên văn</p>
+<p class="nhan">${NGUON_VI} — bảng Assessments, nguyên văn</p>
 <table>
   <thead><tr><th>Đầu điểm</th><th>Loại</th><th>Số phần</th><th>Trọng số</th><th>Tiêu chí đạt</th><th>Thời lượng</th><th>CLO</th><th>Dạng đề</th><th>Số câu</th></tr></thead>
   <tbody>
@@ -446,7 +447,7 @@ const l03 = doc('pfp191-0-3-clo',
     `<span class="eyebrow">PFP191 · Section 0 · Lesson 0.3</span>
 <h2>The seven course learning outcomes</h2>
 <p class="lead">Exams are written against these seven sentences, not against a lecture. All five marks are tagged <strong>CLO1 – CLO7</strong>, so there is no outcome you can skip.</p>
-<p class="nhan">${NGUON} — CLO table, verbatim</p>
+<p class="nhan">${NGUON_EN} — CLO table, verbatim</p>
 <table>
   <thead><tr><th>CLO</th><th>Verbatim (FLM)</th><th>Translation</th></tr></thead>
   <tbody>
@@ -488,7 +489,7 @@ const l03 = doc('pfp191-0-3-clo',
     `<span class="eyebrow">PFP191 · Mục 0 · Bài 0.3</span>
 <h2>Bảy chuẩn đầu ra của môn</h2>
 <p class="lead">Đề thi được viết theo bảy câu này, không theo bài giảng. Cả năm đầu điểm đều gắn <strong>CLO1 – CLO7</strong>, nên không có chuẩn đầu ra nào bỏ qua được.</p>
-<p class="nhan">${NGUON} — bảng CLO, nguyên văn</p>
+<p class="nhan">${NGUON_VI} — bảng CLO, nguyên văn</p>
 <table>
   <thead><tr><th>CLO</th><th>Nguyên văn (FLM)</th><th>Dịch</th></tr></thead>
   <tbody>
@@ -537,7 +538,7 @@ const l04 = doc('pfp191-0-4-giao-trinh-cong-cu',
     `<span class="eyebrow">PFP191 · Section 0 · Lesson 0.4</span>
 <h2>Materials &amp; tools — the university's own list</h2>
 <p class="lead">The Materials table has four rows. Row 1 is marked <em>Is Main Material = True</em>, and here is the unusual part: <strong>all four are free</strong>. This course costs you nothing in books.</p>
-<p class="nhan">${NGUON} — Materials table, verbatim (author, publisher, year, edition, ISBN, URL)</p>
+<p class="nhan">${NGUON_EN} — Materials table, verbatim (author, publisher, year, edition, ISBN, URL)</p>
 ${KHOI_SACH(true)}
 <h3>The same four rows, field by field</h3>
 <table>
@@ -572,12 +573,12 @@ ${KHOI_SACH(true)}
 <li><strong>Visual Studio Code</strong> — install it plus the Microsoft Python extension.</li>
 <li><strong>Google Colab</strong> — <a href="https://colab.research.google.com/" target="_blank" rel="noopener">colab.research.google.com</a>; nothing to install, runs in a browser.</li>
 </ul>
-<p class="nhan">${NGUON} — Tools field, verbatim: "Visual Studio Code, Google Colab"</p>
+<p class="nhan">${NGUON_EN} — Tools field, verbatim: "Visual Studio Code, Google Colab"</p>
 <div class="note-ct"><strong>Which one to use, and when</strong> (our advice, not a rule): use <strong>Colab</strong> in the first two weeks so that nothing stands between you and your first running program. Move to <strong>VS Code</strong> by session 7, because the Practical Exam is a real file you run, not a notebook cell, and because you need to be comfortable with a terminal and an error message that names a line number. The syllabus does <strong>not</strong> say which tool the Practical Exam is taken on — ask your lecturer.</div>`,
     `<span class="eyebrow">PFP191 · Mục 0 · Bài 0.4</span>
 <h2>Giáo trình &amp; công cụ — danh sách của chính trường</h2>
 <p class="lead">Bảng Materials có bốn dòng. Dòng 1 được đánh dấu <em>Is Main Material = True</em>, và đây là chỗ bất thường đáng mừng: <strong>cả bốn đều MIỄN PHÍ</strong>. Môn này bạn không tốn đồng nào tiền sách.</p>
-<p class="nhan">${NGUON} — bảng Materials, nguyên văn (tác giả, NXB, năm, bản, ISBN, URL)</p>
+<p class="nhan">${NGUON_VI} — bảng Materials, nguyên văn (tác giả, NXB, năm, bản, ISBN, URL)</p>
 ${KHOI_SACH(false)}
 <h3>Vẫn bốn dòng đó, đủ từng trường</h3>
 <table>
@@ -612,7 +613,7 @@ ${KHOI_SACH(false)}
 <li><strong>Visual Studio Code</strong> — cài thêm tiện ích Python của Microsoft.</li>
 <li><strong>Google Colab</strong> — <a href="https://colab.research.google.com/" target="_blank" rel="noopener">colab.research.google.com</a>; không cần cài gì, chạy trên trình duyệt.</li>
 </ul>
-<p class="nhan">${NGUON} — ô Tools, nguyên văn: "Visual Studio Code, Google Colab"</p>
+<p class="nhan">${NGUON_VI} — ô Tools, nguyên văn: "Visual Studio Code, Google Colab"</p>
 <div class="note-ct"><strong>Dùng cái nào, lúc nào</strong> (lời khuyên của web, không phải quy định): hai tuần đầu hãy dùng <strong>Colab</strong> để không có gì chắn giữa bạn và chương trình chạy được đầu tiên. Từ khoảng buổi 7 hãy chuyển sang <strong>VS Code</strong>, vì kỳ thi thực hành là một tệp thật bạn chạy, không phải một ô notebook, và vì bạn cần quen với terminal và với thông báo lỗi có chỉ số dòng. Syllabus <strong>không</strong> nói thi thực hành làm trên công cụ nào — hãy hỏi giảng viên.</div>`,
   ]]);
 
@@ -624,7 +625,7 @@ const l05 = doc('pfp191-0-5-ke-hoach-60-buoi',
     `<span class="eyebrow">PFP191 · Section 0 · Lesson 0.5</span>
 <h2>The 60-session plan</h2>
 <p class="lead">This is the university's schedule, row for row, so you can match any page on this site to the paper you were given. The last column is <strong>our</strong> mapping to the lessons here — it is not part of the syllabus.</p>
-<p class="nhan">${NGUON} — Session plan, all 60 rows, topics verbatim</p>
+<p class="nhan">${NGUON_EN} — Session plan, all 60 rows, topics verbatim</p>
 <p><strong>ITU</strong> = how deeply the session touches that outcome: <strong>I</strong>ntroduce · <strong>T</strong>each · <strong>U</strong>tilize. FLM writes it sometimes as "I,T" and sometimes as "IT" — both appear below exactly as published.</p>
 <table>
   <thead><tr><th>#</th><th>Topic (FLM, verbatim)</th><th>LO</th><th>ITU</th><th>Page here</th></tr></thead>
@@ -639,7 +640,7 @@ ${hangBuoi(false)}
     `<span class="eyebrow">PFP191 · Mục 0 · Bài 0.5</span>
 <h2>Kế hoạch 60 buổi</h2>
 <p class="lead">Đây là lịch của trường, từng dòng một, để bạn đối chiếu được mọi trang trên web này với bản trường phát. Cột cuối là ánh xạ <strong>của web</strong> sang các bài ở đây — không thuộc syllabus.</p>
-<p class="nhan">${NGUON} — bảng kế hoạch, đủ 60 dòng, chủ đề giữ nguyên văn tiếng Anh</p>
+<p class="nhan">${NGUON_VI} — bảng kế hoạch, đủ 60 dòng, chủ đề giữ nguyên văn tiếng Anh</p>
 <p><strong>ITU</strong> = mức độ buổi đó tác động lên chuẩn đầu ra: <strong>I</strong>ntroduce (giới thiệu) · <strong>T</strong>each (dạy) · <strong>U</strong>tilize (vận dụng). FLM chỗ ghi "I,T" chỗ ghi "IT" — dưới đây giữ đúng như bản công bố.</p>
 <table>
   <thead><tr><th>#</th><th>Chủ đề (FLM, nguyên văn)</th><th>Dịch tiếng Việt</th><th>LO</th><th>ITU</th><th>Bài trên web</th></tr></thead>
@@ -661,7 +662,7 @@ const l06 = doc('pfp191-0-6-nhiem-vu-sinh-vien',
     `<span class="eyebrow">PFP191 · Section 0 · Lesson 0.6</span>
 <h2>What the syllabus requires of you</h2>
 <p class="lead">Three lines in the StudentTasks field. The first one can end your semester, so read it first.</p>
-<p class="nhan">${NGUON} — StudentTasks, verbatim (three bullets, nothing omitted)</p>
+<p class="nhan">${NGUON_EN} — StudentTasks, verbatim (three bullets, nothing omitted)</p>
 <table>
   <thead><tr><th>#</th><th>Verbatim (FLM)</th><th>What it means day to day</th></tr></thead>
   <tbody>
@@ -675,7 +676,7 @@ const l06 = doc('pfp191-0-6-nhiem-vu-sinh-vien',
     `<span class="eyebrow">PFP191 · Mục 0 · Bài 0.6</span>
 <h2>Trường yêu cầu gì ở bạn</h2>
 <p class="lead">Ba dòng trong ô StudentTasks. Dòng đầu có thể kết thúc cả học kỳ của bạn, nên đọc nó trước.</p>
-<p class="nhan">${NGUON} — ô StudentTasks, nguyên văn (ba gạch đầu dòng, không lược bỏ)</p>
+<p class="nhan">${NGUON_VI} — ô StudentTasks, nguyên văn (ba gạch đầu dòng, không lược bỏ)</p>
 <table>
   <thead><tr><th>#</th><th>Nguyên văn (FLM)</th><th>Nghĩa thực tế hằng ngày</th></tr></thead>
   <tbody>
@@ -746,7 +747,7 @@ const l11 = { ...doc('pfp191-1-1-vi-sao-lap-trinh',
     `<span class="eyebrow">PFP191 · Session 1–2 · CLO1</span>
 <h2>Why should you learn to write programs?</h2>
 <p class="lead">After these two sessions you can say what a program is, name the four parts of a computer that your program touches, and hold a short conversation with the Python interpreter.</p>
-<p class="nhan">${NGUON} · buổi 1 — "Chapter 1. Why should you learn to write programs? (Part 1) — 1.1 Creativity and Motivation; 1.2 Computer hardware architecture; 1.3 Understanding programming" · buổi 2 — "1.4 Words and sentences; 1.5 Conversing with Python; 1.6 Terminology: Interpreter and compiler"</p>
+<p class="nhan">${NGUON_EN} · session 1 — "Chapter 1. Why should you learn to write programs? (Part 1) — 1.1 Creativity and Motivation; 1.2 Computer hardware architecture; 1.3 Understanding programming" · session 2 — "1.4 Words and sentences; 1.5 Conversing with Python; 1.6 Terminology: Interpreter and compiler"</p>
 <h3>1.1 Creativity and motivation</h3>
 <p>A computer is fast and obedient and has no ideas of its own. You have ideas and no patience for repetition. Programming is the trade where those two facts meet: you describe a procedure once, and the machine performs it a million times without complaining or getting bored.</p>
 <p>There are two motivations, and both are legitimate. The first is that it is <strong>useful</strong>: renaming 3,000 files, summing a spreadsheet nobody wants to touch, downloading a year of prices. The second is that it is <strong>creative</strong> — the same reason people build things out of wood. This course cares about the first; your career will care about the second.</p>
@@ -819,7 +820,7 @@ print("PFP191 - K19")
     `<span class="eyebrow">PFP191 · Buổi 1–2 · CLO1</span>
 <h2>Vì sao bạn nên học lập trình?</h2>
 <p class="lead">Học xong hai buổi này bạn nói được chương trình là gì, kể được bốn bộ phận của máy tính mà chương trình của bạn chạm tới, và nói chuyện được một lượt ngắn với trình thông dịch Python.</p>
-<p class="nhan">${NGUON} · buổi 1 — "Chapter 1. Why should you learn to write programs? (Part 1) — 1.1 Creativity and Motivation; 1.2 Computer hardware architecture; 1.3 Understanding programming" · buổi 2 — "1.4 Words and sentences; 1.5 Conversing with Python; 1.6 Terminology: Interpreter and compiler"</p>
+<p class="nhan">${NGUON_VI} · buổi 1 — "Chapter 1. Why should you learn to write programs? (Part 1) — 1.1 Creativity and Motivation; 1.2 Computer hardware architecture; 1.3 Understanding programming" · buổi 2 — "1.4 Words and sentences; 1.5 Conversing with Python; 1.6 Terminology: Interpreter and compiler"</p>
 <h3>1.1 Sáng tạo và động lực</h3>
 <p>Máy tính nhanh, biết vâng lời, và không có ý tưởng nào của riêng nó. Bạn thì có ý tưởng và không có kiên nhẫn làm việc lặp lại. Lập trình là cái nghề ở chỗ hai điều đó gặp nhau: bạn mô tả một quy trình đúng một lần, máy làm nó một triệu lần mà không cãi và không chán.</p>
 <p>Có hai động lực, cả hai đều chính đáng. Thứ nhất là nó <strong>hữu ích</strong>: đổi tên 3.000 tệp, cộng một bảng tính không ai muốn mở, tải giá cả một năm. Thứ hai là nó <strong>sáng tạo</strong> — cùng lý do khiến người ta đóng đồ gỗ. Môn này quan tâm điều thứ nhất; sự nghiệp của bạn sẽ quan tâm điều thứ hai.</p>
@@ -900,7 +901,7 @@ const l12 = doc('pfp191-1-2-viet-chuong-trinh-va-ide',
     `<span class="eyebrow">PFP191 · Session 3 · CLO1</span>
 <h2>Writing a program — and what to do when it breaks</h2>
 <p class="lead">After this session you can create a <code>.py</code> file, run it, read the error message it produces, and name which of the three kinds of error you are looking at.</p>
-<p class="nhan">${NGUON} · buổi 3 — "Chapter 1 (Part 2) — 1.7 Writing a program; 1.8 What is a program?; 1.9 The building blocks of programs; 1.10 What could possibly go wrong?; 1.11 Debugging; 1.12 The learning journey; 1.13 Introduce IDE"</p>
+<p class="nhan">${NGUON_EN} · session 3 — "Chapter 1 (Part 2) — 1.7 Writing a program; 1.8 What is a program?; 1.9 The building blocks of programs; 1.10 What could possibly go wrong?; 1.11 Debugging; 1.12 The learning journey; 1.13 Introduce IDE"</p>
 <h3>1.7 Writing a program</h3>
 <p>A conversation at <code>&gt;&gt;&gt;</code> is forgotten the moment you close the terminal. A <strong>program</strong> is the same instructions saved in a file so they can be run again, given to someone else, and corrected. Three steps, and they never change: <strong>save</strong> a file ending in <code>.py</code> · <strong>run</strong> it with <code>python3 filename.py</code> · <strong>read</strong> what it printed.</p>
 <h3>1.8 What is a program?</h3>
@@ -967,7 +968,7 @@ print("Trung binh (dung) =", (2 + 4) / 2)
     <tr><td><strong>Google Colab</strong></td><td>no — browser only</td><td>the first two weeks, and any machine you cannot install on</td></tr>
   </tbody>
 </table>
-<p class="nhan">${NGUON} — Tools field, verbatim: "Visual Studio Code, Google Colab"</p>
+<p class="nhan">${NGUON_EN} — Tools field, verbatim: "Visual Studio Code, Google Colab"</p>
 <div class="pitfall"><b>Indentation is syntax in Python.</b> A stray space at the start of a line gives <code>IndentationError</code>; mixing tabs and spaces gives the same error while looking perfectly aligned. Set your editor to insert 4 spaces for Tab and never think about it again. <b>Naming your file after a module.</b> A file called <code>random.py</code> makes <code>import random</code> import <em>your</em> file. <b>Saving before running.</b> An unsaved editor runs the old file and you debug a ghost. <b>Reading only the first line of a traceback.</b> The useful line is the last one.</div>
 <h3>Exercise</h3>
 <p><b>E1.</b> The program below has one syntax error and one logic error. Find both without running it, then fix them.</p>
@@ -987,7 +988,7 @@ print("Tong:", gia * so_luong)
     `<span class="eyebrow">PFP191 · Buổi 3 · CLO1</span>
 <h2>Viết chương trình — và làm gì khi nó vỡ</h2>
 <p class="lead">Học xong buổi này bạn tạo được một tệp <code>.py</code>, chạy được nó, đọc được thông báo lỗi nó in ra, và gọi đúng tên loại lỗi trong ba loại.</p>
-<p class="nhan">${NGUON} · buổi 3 — "Chapter 1 (Part 2) — 1.7 Writing a program; 1.8 What is a program?; 1.9 The building blocks of programs; 1.10 What could possibly go wrong?; 1.11 Debugging; 1.12 The learning journey; 1.13 Introduce IDE"</p>
+<p class="nhan">${NGUON_VI} · buổi 3 — "Chapter 1 (Part 2) — 1.7 Writing a program; 1.8 What is a program?; 1.9 The building blocks of programs; 1.10 What could possibly go wrong?; 1.11 Debugging; 1.12 The learning journey; 1.13 Introduce IDE"</p>
 <h3>1.7 Viết một chương trình</h3>
 <p>Cuộc đối thoại ở <code>&gt;&gt;&gt;</code> bị quên ngay khi bạn đóng terminal. Một <strong>chương trình</strong> là đúng những chỉ thị đó nhưng lưu vào tệp, để chạy lại được, đưa cho người khác được, và sửa được. Ba bước, không bao giờ đổi: <strong>lưu</strong> một tệp có đuôi <code>.py</code> · <strong>chạy</strong> bằng <code>python3 ten_tep.py</code> · <strong>đọc</strong> thứ nó in ra.</p>
 <h3>1.8 Chương trình là gì?</h3>
@@ -1054,7 +1055,7 @@ print("Trung binh (dung) =", (2 + 4) / 2)
     <tr><td><strong>Google Colab</strong></td><td>không — chỉ cần trình duyệt</td><td>hai tuần đầu, và mọi máy bạn không cài được gì</td></tr>
   </tbody>
 </table>
-<p class="nhan">${NGUON} — ô Tools, nguyên văn: "Visual Studio Code, Google Colab"</p>
+<p class="nhan">${NGUON_VI} — ô Tools, nguyên văn: "Visual Studio Code, Google Colab"</p>
 <div class="pitfall"><b>Thụt lề là CÚ PHÁP trong Python.</b> Một dấu cách lạc đầu dòng cho <code>IndentationError</code>; trộn tab với dấu cách cho đúng lỗi đó trong khi mắt nhìn thấy thẳng tắp. Đặt editor chèn 4 dấu cách khi bấm Tab rồi đừng nghĩ về nó nữa. <b>Đặt tên tệp trùng tên module.</b> Tệp tên <code>random.py</code> làm <code>import random</code> nạp chính tệp <em>của bạn</em>. <b>Chạy mà chưa lưu.</b> Editor chưa lưu thì bạn chạy tệp cũ và đi debug một con ma. <b>Chỉ đọc dòng đầu của traceback.</b> Dòng hữu ích là dòng cuối.</div>
 <h3>Bài tập</h3>
 <p><b>E1.</b> Chương trình dưới đây có một lỗi cú pháp và một lỗi logic. Tìm cả hai mà không chạy, rồi sửa.</p>
@@ -1081,7 +1082,7 @@ const l13 = doc('pfp191-2-1-bien-bieu-thuc',
     `<span class="eyebrow">PFP191 · Session 4 · CLO2</span>
 <h2>Values, types, variables and statements</h2>
 <p class="lead">After this session you can create a variable, say what type it holds, prove it with <code>type()</code>, and name it in a way that will not be rejected by Python or by the person reading your code.</p>
-<p class="nhan">${NGUON} · buổi 4 — "Chapter 2. Variables, expressions, and statements (Part 1) — 2.1 Values and types; 2.2 Variables; 2.3 Variable names and keywords; 2.4 Statements"</p>
+<p class="nhan">${NGUON_EN} · session 4 — "Chapter 2. Variables, expressions, and statements (Part 1) — 2.1 Values and types; 2.2 Variables; 2.3 Variable names and keywords; 2.4 Statements"</p>
 <h3>2.1 Values and types</h3>
 <p>A <strong>value</strong> is the most basic thing a program works with: the number 20, the text "An". Every value has a <strong>type</strong>, and the type decides what the value can do. <code>20 + 1</code> is 21; <code>"20" + 1</code> is an error, because text and numbers are not the same kind of thing even when they look alike.</p>
 <table>
@@ -1158,7 +1159,7 @@ print(dat, type(dat))
     `<span class="eyebrow">PFP191 · Buổi 4 · CLO2</span>
 <h2>Giá trị, kiểu, biến và câu lệnh</h2>
 <p class="lead">Học xong buổi này bạn tạo được biến, nói được nó giữ kiểu gì, chứng minh bằng <code>type()</code>, và đặt tên theo cách mà cả Python lẫn người đọc code của bạn đều chấp nhận.</p>
-<p class="nhan">${NGUON} · buổi 4 — "Chapter 2. Variables, expressions, and statements (Part 1) — 2.1 Values and types; 2.2 Variables; 2.3 Variable names and keywords; 2.4 Statements"</p>
+<p class="nhan">${NGUON_VI} · buổi 4 — "Chapter 2. Variables, expressions, and statements (Part 1) — 2.1 Values and types; 2.2 Variables; 2.3 Variable names and keywords; 2.4 Statements"</p>
 <h3>2.1 Giá trị và kiểu</h3>
 <p><strong>Giá trị</strong> là thứ cơ bản nhất mà chương trình làm việc với: số 20, đoạn chữ "An". Mọi giá trị đều có một <strong>kiểu</strong>, và kiểu quyết định giá trị đó làm được gì. <code>20 + 1</code> là 21; <code>"20" + 1</code> là lỗi, vì chữ và số không cùng một loại dù nhìn giống nhau.</p>
 <table>
@@ -1242,7 +1243,7 @@ const l14 = doc('pfp191-1-4-toan-tu-va-bieu-thuc',
     `<span class="eyebrow">PFP191 · Session 5 · CLO2</span>
 <h2>Operators, operands and expressions</h2>
 <p class="lead">After this session you can read any arithmetic line in Python and say both the value it produces and the <em>type</em> it produces — which is not the same question.</p>
-<p class="nhan">${NGUON} · buổi 5 — "2.5 Operators and operands; 2.6 Expressions"</p>
+<p class="nhan">${NGUON_EN} · session 5 — "2.5 Operators and operands; 2.6 Expressions"</p>
 <h3>2.5 Operators and operands</h3>
 <p>An <strong>operator</strong> is a symbol that performs a computation; the values it works on are the <strong>operands</strong>. In <code>7 + 2</code>, the operator is <code>+</code> and the operands are 7 and 2. Python has seven arithmetic operators, and two of them surprise people coming from a calculator.</p>
 <table>
@@ -1294,7 +1295,7 @@ print("Chia doi =", tong / 2)
     `<span class="eyebrow">PFP191 · Buổi 5 · CLO2</span>
 <h2>Toán tử, toán hạng và biểu thức</h2>
 <p class="lead">Học xong buổi này bạn đọc được mọi dòng tính toán trong Python và nói được cả giá trị nó tạo ra lẫn <em>kiểu</em> nó tạo ra — hai câu hỏi khác nhau.</p>
-<p class="nhan">${NGUON} · buổi 5 — "2.5 Operators and operands; 2.6 Expressions"</p>
+<p class="nhan">${NGUON_VI} · buổi 5 — "2.5 Operators and operands; 2.6 Expressions"</p>
 <h3>2.5 Toán tử và toán hạng</h3>
 <p><strong>Toán tử</strong> là ký hiệu thực hiện một phép tính; các giá trị nó tác động lên là <strong>toán hạng</strong>. Trong <code>7 + 2</code>, toán tử là <code>+</code> và toán hạng là 7 với 2. Python có bảy toán tử số học, và hai trong số đó làm người quen dùng máy tính bỏ túi bất ngờ.</p>
 <table>
@@ -1353,7 +1354,7 @@ const l15 = doc('pfp191-1-5-uu-tien-modulo-chuoi',
     `<span class="eyebrow">PFP191 · Session 6 · CLO2</span>
 <h2>Order of operations, modulus, and strings that add and multiply</h2>
 <p class="lead">After this session you can predict the value of a mixed arithmetic line without running it, use <code>%</code> to split a number into parts, and know exactly what <code>+</code> and <code>*</code> do when the operands are text.</p>
-<p class="nhan">${NGUON} · buổi 6 — "Chapter 2 (Part 2) — 2.7 Order of operations; 2.8 Modulus operator; 2.9 String operations"</p>
+<p class="nhan">${NGUON_EN} · session 6 — "Chapter 2 (Part 2) — 2.7 Order of operations; 2.8 Modulus operator; 2.9 String operations"</p>
 <h3>2.7 Order of operations</h3>
 <p>When several operators appear in one expression, Python applies them in a fixed order — <strong>PEMDAS</strong>.</p>
 <table>
@@ -1431,7 +1432,7 @@ print(gio, "gio", phut, "phut", giay, "giay")
     `<span class="eyebrow">PFP191 · Buổi 6 · CLO2</span>
 <h2>Thứ tự ưu tiên, chia lấy dư, và chuỗi cũng cộng cũng nhân</h2>
 <p class="lead">Học xong buổi này bạn đoán được giá trị của một dòng tính toán trộn nhiều toán tử mà không cần chạy, dùng được <code>%</code> để tách một con số thành nhiều phần, và biết chính xác <code>+</code> với <code>*</code> làm gì khi toán hạng là chữ.</p>
-<p class="nhan">${NGUON} · buổi 6 — "Chapter 2 (Part 2) — 2.7 Order of operations; 2.8 Modulus operator; 2.9 String operations"</p>
+<p class="nhan">${NGUON_VI} · buổi 6 — "Chapter 2 (Part 2) — 2.7 Order of operations; 2.8 Modulus operator; 2.9 String operations"</p>
 <h3>2.7 Thứ tự ưu tiên</h3>
 <p>Khi một biểu thức có nhiều toán tử, Python áp dụng chúng theo một thứ tự cố định — <strong>PEMDAS</strong>.</p>
 <table>
@@ -1516,7 +1517,7 @@ const l16 = doc('pfp191-1-6-input-chu-thich-debug',
     `<span class="eyebrow">PFP191 · Session 7 · CLO2</span>
 <h2>Getting data from the user — and the error everyone hits</h2>
 <p class="lead">After this session you can read a number typed by the user and do arithmetic with it, explain why <code>input()</code> alone is never enough, and write comments a marker will thank you for.</p>
-<p class="nhan">${NGUON} · buổi 7 — "2.10 Asking the user for input; 2.11 Comments; 2.12 Choosing mnemonic variable names; 2.13 Debugging"</p>
+<p class="nhan">${NGUON_EN} · session 7 — "2.10 Asking the user for input; 2.11 Comments; 2.12 Choosing mnemonic variable names; 2.13 Debugging"</p>
 <h3>2.10 Asking the user for input</h3>
 <p><code>input()</code> prints a prompt, waits for the user to type a line and press Enter, and hands you what was typed. One rule decides everything: <strong><code>input()</code> always returns a <code>str</code></strong> — even when the user typed digits.</p>
 <pre><code class="language-python">ten = input("Ten cua ban: ")
@@ -1581,7 +1582,7 @@ print(n * 2)
     `<span class="eyebrow">PFP191 · Buổi 7 · CLO2</span>
 <h2>Lấy dữ liệu từ người dùng — và cái lỗi ai cũng gặp</h2>
 <p class="lead">Học xong buổi này bạn đọc được một con số người dùng gõ vào và tính toán được với nó, giải thích được vì sao chỉ <code>input()</code> thì chưa bao giờ đủ, và viết được chú thích mà người chấm sẽ cảm ơn bạn.</p>
-<p class="nhan">${NGUON} · buổi 7 — "2.10 Asking the user for input; 2.11 Comments; 2.12 Choosing mnemonic variable names; 2.13 Debugging"</p>
+<p class="nhan">${NGUON_VI} · buổi 7 — "2.10 Asking the user for input; 2.11 Comments; 2.12 Choosing mnemonic variable names; 2.13 Debugging"</p>
 <h3>2.10 Hỏi dữ liệu từ người dùng</h3>
 <p><code>input()</code> in ra một lời nhắc, chờ người dùng gõ một dòng rồi Enter, và trao lại cho bạn thứ vừa được gõ. Một luật quyết định tất cả: <strong><code>input()</code> LUÔN trả về <code>str</code></strong> — kể cả khi người dùng gõ chữ số.</p>
 <pre><code class="language-python">ten = input("Ten cua ban: ")
@@ -1653,7 +1654,7 @@ const l17 = doc('pfp191-1-7-lab-1',
     `<span class="eyebrow">PFP191 · Session 8–9 · CLO1, CLO2</span>
 <h2>Lab 1 — put sessions 1–7 into one program</h2>
 <p class="lead">Two sessions with a lecturer in the room while you build one small, complete program. After this you can take a worded problem and turn it into working Python without being told which operator to use.</p>
-<p class="nhan">${NGUON} · buổi 8 — "Lab 1 assistance" · buổi 9 — "Lab 1 assistance (cont.)" · LO1, LO2 · ITU <span class="badge">U</span></p>
+<p class="nhan">${NGUON_EN} · session 8 — "Lab 1 assistance" · session 9 — "Lab 1 assistance (cont.)" · LO1, LO2 · ITU <span class="badge">U</span></p>
 <h3>What the syllabus says about the Labs</h3>
 <table>
   <thead><tr><th>Field</th><th>Value (FLM)</th></tr></thead>
@@ -1715,7 +1716,7 @@ print("-" * 32)
     `<span class="eyebrow">PFP191 · Buổi 8–9 · CLO1, CLO2</span>
 <h2>Lab 1 — dồn buổi 1–7 vào một chương trình</h2>
 <p class="lead">Hai buổi có giảng viên ngồi trong lớp trong lúc bạn dựng một chương trình nhỏ nhưng hoàn chỉnh. Xong bài này bạn lấy được một đề bài viết bằng lời và biến nó thành Python chạy được, mà không cần ai chỉ dùng toán tử nào.</p>
-<p class="nhan">${NGUON} · buổi 8 — "Lab 1 assistance" · buổi 9 — "Lab 1 assistance (cont.)" · LO1, LO2 · ITU <span class="badge">U</span></p>
+<p class="nhan">${NGUON_VI} · buổi 8 — "Lab 1 assistance" · buổi 9 — "Lab 1 assistance (cont.)" · LO1, LO2 · ITU <span class="badge">U</span></p>
 <h3>Syllabus nói gì về các bài Lab</h3>
 <table>
   <thead><tr><th>Mục</th><th>Giá trị (FLM)</th></tr></thead>

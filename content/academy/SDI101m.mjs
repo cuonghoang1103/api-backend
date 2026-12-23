@@ -43,7 +43,8 @@ const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions, timeLimitSeconds = 480) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds, questions } });
 
-const NGUON = 'Source: FLM · Syllabus 12239 · Decision 1286/QĐ-ĐHFPT of 22/11/2024|||Nguồn: FLM · Syllabus 12239 · QĐ 1286/QĐ-ĐHFPT ngày 22/11/2024';
+const NGUON_EN = 'Source: FLM · Syllabus 12239 · Decision 1286/QĐ-ĐHFPT of 22/11/2024';
+const NGUON_VI = 'Nguồn: FLM · Syllabus 12239 · QĐ 1286/QĐ-ĐHFPT ngày 22/11/2024';
 
 /**
  * Bài KHUNG (chương 2 → hết). m = {
@@ -59,7 +60,7 @@ const khung = (slug, title, desc, m) => doc(slug, title, desc, [[
   '<span class="eyebrow">SDI101m · Session ' + m.s + ' · ' + m.clo + '</span>\n'
   + '<h2>' + m.hEn + '</h2>\n'
   + '<p class="lead">Framework page. The session number, the CLO and the outcome below are fixed from the FLM syllabus; the full teaching text, the worked numbers and the exercises are being written.</p>\n'
-  + '<p class="nhan">' + NGUON + ' · session ' + m.s + ' — "' + m.flm + '"</p>\n'
+  + '<p class="nhan">' + NGUON_EN + ' · session ' + m.s + ' — "' + m.flm + '"</p>\n'
   + '<ul>\n'
   + '<li><strong>Session</strong> ' + m.s + ' · <strong>' + m.clo + '</strong> — exactly as published by FLM.</li>\n'
   + '<li><strong>Reading</strong> — ' + m.sach + ' <span class="ghi-chu">(this mapping is CuongThai\'s, not FLM\'s — the syllabus does not say which chapter belongs to which session)</span></li>\n'
@@ -70,7 +71,7 @@ const khung = (slug, title, desc, m) => doc(slug, title, desc, [[
   '<span class="eyebrow">SDI101m · Buổi ' + m.s + ' · ' + m.clo + '</span>\n'
   + '<h2>' + m.hVi + '</h2>\n'
   + '<p class="lead">Bài khung. Số buổi, CLO và chuẩn đầu ra dưới đây đã chốt theo syllabus FLM; phần giảng chi tiết, số liệu tính tay và bài tập sẽ bổ sung sau.</p>\n'
-  + '<p class="nhan">' + NGUON + ' · buổi ' + m.s + ' — "' + m.flm + '"</p>\n'
+  + '<p class="nhan">' + NGUON_VI + ' · buổi ' + m.s + ' — "' + m.flm + '"</p>\n'
   + '<ul>\n'
   + '<li><strong>Buổi</strong> ' + m.s + ' · <strong>' + m.clo + '</strong> — đúng như bản trường công bố.</li>\n'
   + '<li><strong>Đọc gì</strong> — ' + m.sach + ' <span class="ghi-chu">(ánh xạ này do CuongThai đề xuất, KHÔNG phải của FLM — syllabus không nói buổi nào đọc chương nào)</span></li>\n'
@@ -202,7 +203,7 @@ const taiLieu = doc('sdi101m-0-0-tai-lieu',
 <h2>Everything the university names, plus what helps</h2>
 <p class="lead">SDI101m is unusual: <strong>three of its four materials are marked "Is Main Material = True"</strong> — one printed book and two full Coursera courses from KAIST. Tap a card to open it.</p>
 ` + KHOI_SACH(true) + `
-<p class="nhan">` + NGUON + ` — the four rows of the Materials table. Full field-by-field list in lesson 0.4.</p>
+<p class="nhan">` + NGUON_EN + ` — the four rows of the Materials table. Full field-by-field list in lesson 0.4.</p>
 <div class="callout warn"><strong>Read the Coursera labels exactly.</strong> Both KAIST courses can be <em>audited</em> — watched and studied — for free. You pay only if you want the certificate. So "free" and "paid" are both wrong as one-word answers; the truth is <strong>free to learn, paid to certify</strong>.</div>
 <div class="note-ct">Everything below this line is added by CuongThai and is <strong>not</strong> part of the FLM syllabus. Use it to get better, not to replace what your lecturer asks for.</div>
 <h3>The syllabus names no tools at all</h3>
@@ -238,7 +239,7 @@ const taiLieu = doc('sdi101m-0-0-tai-lieu',
 <h2>Mọi thứ trường chỉ định, cộng thứ giúp bạn học được</h2>
 <p class="lead">SDI101m có một chỗ khác thường: <strong>ba trong bốn tài liệu đều được đánh dấu "Is Main Material = True"</strong> — một cuốn sách in và hai khoá Coursera đầy đủ của KAIST. Bấm vào thẻ để mở.</p>
 ` + KHOI_SACH(false) + `
-<p class="nhan">` + NGUON + ` — bốn dòng của bảng Materials. Danh sách chính thức đủ từng trường ở bài 0.4.</p>
+<p class="nhan">` + NGUON_VI + ` — bốn dòng của bảng Materials. Danh sách chính thức đủ từng trường ở bài 0.4.</p>
 <div class="callout warn"><strong>Đọc đúng nhãn của hai khoá Coursera.</strong> Cả hai khoá KAIST đều <em>học (audit) MIỄN PHÍ</em> — xem và học được hết. Chỉ trả tiền nếu muốn lấy chứng chỉ. Nên nói "miễn phí" cộc lốc là sai, mà nói "trả phí" cũng sai; sự thật là <strong>học miễn phí, lấy chứng chỉ mới trả tiền</strong>.</div>
 <div class="note-ct">Mọi thứ dưới vạch này do CuongThai thêm vào và <strong>không</strong> thuộc syllabus FLM. Dùng để giỏi hơn, không dùng thay cho thứ giảng viên yêu cầu.</div>
 <h3>Syllabus KHÔNG chỉ định công cụ nào</h3>
@@ -284,7 +285,7 @@ const l01 = { ...doc('sdi101m-0-1-overview',
     `<span class="eyebrow">SDI101m · Section 0 · Lesson 0.1</span>
 <h2>Course profile — straight from the FLM syllabus</h2>
 <p class="lead">Every number on this page is copied from FLM syllabus 12239. Nothing here is our interpretation, and where the university's form is blank we say so instead of filling it in.</p>
-<p class="nhan">` + NGUON + `</p>
+<p class="nhan">` + NGUON_EN + `</p>
 <div class="callout"><span class="badge">Read this first</span> <strong>SDI101m is two courses in one coat.</strong> Sessions <strong>1–21</strong> are classical <strong>electromagnetism</strong> — charge, field, potential, capacitance, current, circuits, magnetism, waves — tagged <strong>CLO1</strong> and <strong>CLO2</strong>. Sessions <strong>22–60</strong> are <strong>semiconductor physics and devices</strong> — crystals, bands, carriers, the p-n junction, MOSFET, BJT, CMOS, memory, AI chips — tagged <strong>CLO3</strong> and <strong>CLO4</strong>. This is the entry course of the <strong>semiconductor IC design</strong> major, and the first half exists because none of the second half can be understood without it.</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Subject code</span><span class="v">SDI101m</span></div>
@@ -339,7 +340,7 @@ const l01 = { ...doc('sdi101m-0-1-overview',
     `<span class="eyebrow">SDI101m · Mục 0 · Bài 0.1</span>
 <h2>Hồ sơ môn học — lấy thẳng từ syllabus FLM</h2>
 <p class="lead">Mọi con số trên trang này chép từ syllabus FLM 12239. Không chỗ nào là suy diễn của web, và chỗ nào ô của trường để trống thì web nói thẳng là trống chứ không điền vào.</p>
-<p class="nhan">` + NGUON + `</p>
+<p class="nhan">` + NGUON_VI + `</p>
 <div class="callout"><span class="badge">Đọc dòng này trước</span> <strong>SDI101m là HAI môn khoác một cái áo.</strong> Buổi <strong>1–21</strong> là <strong>vật lý điện từ</strong> cổ điển — điện tích, điện trường, điện thế, điện dung, dòng điện, mạch điện, từ trường, sóng — gắn <strong>CLO1</strong> và <strong>CLO2</strong>. Buổi <strong>22–60</strong> là <strong>vật lý bán dẫn &amp; linh kiện</strong> — tinh thể, dải năng lượng, hạt tải, chuyển tiếp p-n, MOSFET, BJT, CMOS, bộ nhớ, chip AI — gắn <strong>CLO3</strong> và <strong>CLO4</strong>. Đây là môn nhập môn của ngành <strong>Thiết kế vi mạch bán dẫn</strong>, và nửa đầu tồn tại vì không có nó thì không hiểu được một dòng nào của nửa sau.</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Mã môn</span><span class="v">SDI101m</span></div>
@@ -401,7 +402,7 @@ const l02 = doc('sdi101m-0-2-danh-gia',
     `<span class="eyebrow">SDI101m · Section 0 · Lesson 0.2</span>
 <h2>Your grade, mark by mark</h2>
 <p class="lead">Seven marks. They add up to exactly 100%, and <strong>60% of your grade is decided before the final exam</strong>. Read this in week one, not in week ten.</p>
-<p class="nhan">` + NGUON + ` — Assessments table, verbatim</p>
+<p class="nhan">` + NGUON_EN + ` — Assessments table, verbatim</p>
 <table>
   <thead><tr><th>#</th><th>Category</th><th>Type</th><th>Part</th><th>Weight</th><th>Completion criteria</th><th>Duration</th><th>CLO</th><th>No. of questions</th></tr></thead>
   <tbody>
@@ -439,7 +440,7 @@ We report both readings and change neither table. Before each test, ask your lec
     `<span class="eyebrow">SDI101m · Mục 0 · Bài 0.2</span>
 <h2>Điểm môn của bạn, từng đầu điểm một</h2>
 <p class="lead">Bảy đầu điểm. Cộng lại đúng 100%, và <strong>60% điểm môn đã chốt trước kỳ thi cuối</strong>. Đọc bài này ở tuần một, đừng để tới tuần mười.</p>
-<p class="nhan">` + NGUON + ` — bảng Assessments, nguyên văn</p>
+<p class="nhan">` + NGUON_VI + ` — bảng Assessments, nguyên văn</p>
 <table>
   <thead><tr><th>#</th><th>Đầu điểm</th><th>Loại</th><th>Số phần</th><th>Trọng số</th><th>Tiêu chí đạt</th><th>Thời lượng</th><th>CLO</th><th>Số câu</th></tr></thead>
   <tbody>
@@ -484,7 +485,7 @@ const l03 = doc('sdi101m-0-3-clo',
     `<span class="eyebrow">SDI101m · Section 0 · Lesson 0.3</span>
 <h2>The four course learning outcomes</h2>
 <p class="lead">Exams are written against these four sentences. Two of them (CLO1, CLO2) belong to the electromagnetism half and two (CLO3, CLO4) to the semiconductor half — which is why the course feels like it changes subject at session 22. It does.</p>
-<p class="nhan">` + NGUON + ` — CLO table, verbatim</p>
+<p class="nhan">` + NGUON_EN + ` — CLO table, verbatim</p>
 <table>
   <thead><tr><th>CLO</th><th>Verbatim (FLM)</th><th>Translation</th></tr></thead>
   <tbody>
@@ -523,7 +524,7 @@ const l03 = doc('sdi101m-0-3-clo',
     `<span class="eyebrow">SDI101m · Mục 0 · Bài 0.3</span>
 <h2>Bốn chuẩn đầu ra của môn</h2>
 <p class="lead">Đề thi được viết theo bốn câu này. Hai câu (CLO1, CLO2) thuộc nửa điện từ và hai câu (CLO3, CLO4) thuộc nửa bán dẫn — đó là lý do môn học có cảm giác đổi hẳn chủ đề ở buổi 22. Đúng là nó đổi thật.</p>
-<p class="nhan">` + NGUON + ` — bảng CLO, nguyên văn</p>
+<p class="nhan">` + NGUON_VI + ` — bảng CLO, nguyên văn</p>
 <table>
   <thead><tr><th>CLO</th><th>Nguyên văn (FLM)</th><th>Dịch</th></tr></thead>
   <tbody>
@@ -569,7 +570,7 @@ const l04 = doc('sdi101m-0-4-giao-trinh-cong-cu',
     `<span class="eyebrow">SDI101m · Section 0 · Lesson 0.4</span>
 <h2>Materials &amp; tools — the university's own list</h2>
 <p class="lead">The Materials table has four rows, and here is the rare part: <strong>rows 1, 2 and 3 are all marked "Is Main Material = True"</strong>. This course has <strong>three</strong> main textbooks — one printed book and two complete Coursera courses.</p>
-<p class="nhan">` + NGUON + ` — Materials table, verbatim (author, publisher, year, edition, ISBN, URL)</p>
+<p class="nhan">` + NGUON_EN + ` — Materials table, verbatim (author, publisher, year, edition, ISBN, URL)</p>
 ` + KHOI_SACH(true) + `
 <h3>The same four rows, field by field</h3>
 <table>
@@ -600,7 +601,7 @@ const l04 = doc('sdi101m-0-4-giao-trinh-cong-cu',
     `<span class="eyebrow">SDI101m · Mục 0 · Bài 0.4</span>
 <h2>Giáo trình &amp; công cụ — danh sách của chính trường</h2>
 <p class="lead">Bảng Materials có bốn dòng, và đây là chỗ hiếm gặp: <strong>dòng 1, 2 và 3 đều được đánh dấu "Is Main Material = True"</strong>. Môn này có <strong>BA</strong> giáo trình chính — một cuốn sách in và hai khoá Coursera đầy đủ.</p>
-<p class="nhan">` + NGUON + ` — bảng Materials, nguyên văn (tác giả, NXB, năm, bản, ISBN, URL)</p>
+<p class="nhan">` + NGUON_VI + ` — bảng Materials, nguyên văn (tác giả, NXB, năm, bản, ISBN, URL)</p>
 ` + KHOI_SACH(false) + `
 <h3>Vẫn bốn dòng đó, đủ từng trường</h3>
 <table>
@@ -638,7 +639,7 @@ const l05 = doc('sdi101m-0-5-ke-hoach-60-buoi',
     `<span class="eyebrow">SDI101m · Section 0 · Lesson 0.5</span>
 <h2>The 60-session plan</h2>
 <p class="lead">This is the university's schedule, row for row, so you can match any page on this site to the paper you were given. The last column is <strong>our</strong> mapping to the lessons here — it is not part of the syllabus.</p>
-<p class="nhan">` + NGUON + ` — Session plan, all 60 rows, topics and CLO column verbatim</p>
+<p class="nhan">` + NGUON_EN + ` — Session plan, all 60 rows, topics and CLO column verbatim</p>
 <div class="callout"><span class="badge">Shape of the course</span> Sessions <strong>1–11</strong> electromagnetism · <strong>12–14</strong> Assignment 1 · <strong>15</strong> Progress Test 1 · <strong>16–21</strong> LAB 1 (RLC) · <strong>22–50</strong> semiconductors and devices · <strong>51–53</strong> Assignment 2 · <strong>54</strong> Progress Test 2 · <strong>55–60</strong> LAB 2. Two lecture blocks, two assignments, two tests, two labs.</div>
 <table>
   <thead><tr><th>#</th><th>Topic (FLM, verbatim)</th><th>CLO (FLM, verbatim)</th><th>Page here</th></tr></thead>
@@ -655,7 +656,7 @@ const l05 = doc('sdi101m-0-5-ke-hoach-60-buoi',
     `<span class="eyebrow">SDI101m · Mục 0 · Bài 0.5</span>
 <h2>Kế hoạch 60 buổi</h2>
 <p class="lead">Đây là lịch của trường, từng dòng một, để bạn đối chiếu được mọi trang trên web này với bản trường phát. Cột cuối là ánh xạ <strong>của web</strong> sang các bài ở đây — không thuộc syllabus.</p>
-<p class="nhan">` + NGUON + ` — bảng kế hoạch, đủ 60 dòng, cột chủ đề và cột CLO giữ nguyên văn</p>
+<p class="nhan">` + NGUON_VI + ` — bảng kế hoạch, đủ 60 dòng, cột chủ đề và cột CLO giữ nguyên văn</p>
 <div class="callout"><span class="badge">Hình dáng cả môn</span> Buổi <strong>1–11</strong> vật lý điện từ · <strong>12–14</strong> Assignment 1 · <strong>15</strong> Progress Test 1 · <strong>16–21</strong> LAB 1 (mạch RLC) · <strong>22–50</strong> bán dẫn và linh kiện · <strong>51–53</strong> Assignment 2 · <strong>54</strong> Progress Test 2 · <strong>55–60</strong> LAB 2. Hai khối bài giảng, hai bài tập lớn, hai bài kiểm tra, hai bài lab.</div>
 <table>
   <thead><tr><th>#</th><th>Chủ đề (FLM, nguyên văn)</th><th>Dịch tiếng Việt</th><th>CLO (FLM, nguyên văn)</th><th>Bài trên web</th></tr></thead>
@@ -679,7 +680,7 @@ const l06 = doc('sdi101m-0-6-nhiem-vu-sinh-vien',
     `<span class="eyebrow">SDI101m · Section 0 · Lesson 0.6</span>
 <h2>What the syllabus requires of you</h2>
 <p class="lead">Four lines in the StudentTasks field. The first one can end your semester, so read it first.</p>
-<p class="nhan">` + NGUON + ` — StudentTasks, verbatim (four bullets, nothing omitted)</p>
+<p class="nhan">` + NGUON_EN + ` — StudentTasks, verbatim (four bullets, nothing omitted)</p>
 <table>
   <thead><tr><th>#</th><th>Verbatim (FLM)</th><th>What it means day to day</th></tr></thead>
   <tbody>
@@ -694,7 +695,7 @@ const l06 = doc('sdi101m-0-6-nhiem-vu-sinh-vien',
     `<span class="eyebrow">SDI101m · Mục 0 · Bài 0.6</span>
 <h2>Trường yêu cầu gì ở bạn</h2>
 <p class="lead">Bốn dòng trong ô StudentTasks. Dòng đầu có thể kết thúc cả học kỳ của bạn, nên đọc nó trước.</p>
-<p class="nhan">` + NGUON + ` — ô StudentTasks, nguyên văn (bốn gạch đầu dòng, không lược bỏ)</p>
+<p class="nhan">` + NGUON_VI + ` — ô StudentTasks, nguyên văn (bốn gạch đầu dòng, không lược bỏ)</p>
 <table>
   <thead><tr><th>#</th><th>Nguyên văn (FLM)</th><th>Nghĩa thực tế hằng ngày</th></tr></thead>
   <tbody>
@@ -769,7 +770,7 @@ const l11 = doc('sdi101m-1-1-do-luong',
     `<span class="eyebrow">SDI101m · Session 1 · CLO1</span>
 <h2>Measurement — the units this whole course runs on</h2>
 <p class="lead">After this session you can write any quantity in this course with the right unit, convert between the metre-world and the centimetre-world that semiconductor engineers actually use, and check a formula for correctness using nothing but its units.</p>
-<p class="nhan">` + NGUON + ` · session 1 — "Course Introduction; Measurement"</p>
+<p class="nhan">` + NGUON_EN + ` · session 1 — "Course Introduction; Measurement"</p>
 <h3>Why a semiconductor course opens with units</h3>
 <p>Because in this subject the numbers are absurd and the units are the only handrail. A doping concentration is 10<sup>16</sup> per cubic centimetre. A gate oxide is 2 nanometres thick. A field inside that oxide is 5 million volts per centimetre. Get an exponent wrong and the answer is not slightly wrong — it is wrong by a factor of a million, and it still <em>looks</em> like a number. The habit that protects you is: <strong>write the unit next to every number, on every line, including the intermediate ones</strong>.</p>
 <h3>The seven SI base units</h3>
@@ -848,7 +849,7 @@ femto   pico    nano    micro   milli           kilo    mega    giga    tera
     `<span class="eyebrow">SDI101m · Buổi 1 · CLO1</span>
 <h2>Đo lường — bộ đơn vị mà cả môn này chạy trên</h2>
 <p class="lead">Học xong buổi này bạn viết được mọi đại lượng của môn kèm đúng đơn vị, đổi qua lại được giữa thế giới mét và thế giới centimet mà dân bán dẫn thật sự dùng, và kiểm được một công thức đúng hay sai chỉ bằng đơn vị của nó.</p>
-<p class="nhan">` + NGUON + ` · buổi 1 — "Course Introduction; Measurement"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 1 — "Course Introduction; Measurement"</p>
 <h3>Vì sao môn bán dẫn lại mở đầu bằng đơn vị</h3>
 <p>Vì trong môn này các con số đều vô lý, và đơn vị là tay vịn duy nhất. Một nồng độ pha tạp là 10<sup>16</sup> trên một centimet khối. Một lớp oxit cổng dày 2 nanomet. Điện trường trong lớp oxit đó là 5 triệu volt trên centimet. Sai một số mũ thì đáp án không phải "hơi sai" — nó sai đi một triệu lần, mà nhìn vào vẫn <em>giống</em> một con số. Thói quen bảo vệ bạn là: <strong>viết đơn vị bên cạnh mọi con số, ở mọi dòng, kể cả dòng trung gian</strong>.</p>
 <h3>Bảy đơn vị cơ bản SI</h3>
@@ -934,7 +935,7 @@ const l12 = doc('sdi101m-1-2-dinh-luat-coulomb',
     `<span class="eyebrow">SDI101m · Session 2 · CLO1</span>
 <h2>Coulomb's Law</h2>
 <p class="lead">After this session you can compute the force between any two charges, get its direction right from the signs alone, add several forces by superposition, and say why the same two charges pull on each other 11.7 times more weakly inside silicon than in vacuum.</p>
-<p class="nhan">` + NGUON + ` · session 2 — "Coulomb's Law"</p>
+<p class="nhan">` + NGUON_EN + ` · session 2 — "Coulomb's Law"</p>
 <h3>The law</h3>
 <div class="formula">F = k · |q₁ · q₂| / r²&nbsp;&nbsp;&nbsp;with k = 1/(4πε₀) = 8.99 × 10⁹ N·m²/C²</div>
 <table>
@@ -987,7 +988,7 @@ const l12 = doc('sdi101m-1-2-dinh-luat-coulomb',
     `<span class="eyebrow">SDI101m · Buổi 2 · CLO1</span>
 <h2>Định luật Coulomb</h2>
 <p class="lead">Học xong buổi này bạn tính được lực giữa hai điện tích bất kỳ, xác định đúng chiều của nó chỉ từ dấu, cộng được nhiều lực bằng nguyên lý chồng chập, và nói được vì sao cũng hai điện tích ấy hút nhau yếu đi 11,7 lần khi nằm trong silic so với trong chân không.</p>
-<p class="nhan">` + NGUON + ` · buổi 2 — "Coulomb's Law"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 2 — "Coulomb's Law"</p>
 <h3>Định luật</h3>
 <div class="formula">F = k · |q₁ · q₂| / r²&nbsp;&nbsp;&nbsp;với k = 1/(4πε₀) = 8,99 × 10⁹ N·m²/C²</div>
 <table>
@@ -1047,7 +1048,7 @@ const l13 = doc('sdi101m-1-3-dien-truong',
     `<span class="eyebrow">SDI101m · Session 3 · CLO1</span>
 <h2>Electric fields</h2>
 <p class="lead">After this session you can compute the field of a point charge, read a field-line picture, work with the uniform field between two plates, and calculate the force and acceleration a field puts on an electron — the calculation that becomes "drift velocity" in session 28.</p>
-<p class="nhan">` + NGUON + ` · session 3 — "Electric Fields"</p>
+<p class="nhan">` + NGUON_EN + ` · session 3 — "Electric Fields"</p>
 <h3>Why invent the field at all</h3>
 <p>Coulomb's law needs two charges. But a transistor has 10¹⁶ dopant atoms per cm³, and nobody computes 10¹⁶ pairwise forces. So we split the problem in two: first ask <em>what condition does this arrangement of charge create in space?</em> — that is the <strong>field</strong> — and only then ask <em>what happens to a charge placed in it?</em></p>
 <div class="formula">E = F / q&nbsp;&nbsp;&nbsp;⟺&nbsp;&nbsp;&nbsp;F = q · E&nbsp;&nbsp;&nbsp;[E] = N/C = V/m</div>
@@ -1092,7 +1093,7 @@ const l13 = doc('sdi101m-1-3-dien-truong',
     `<span class="eyebrow">SDI101m · Buổi 3 · CLO1</span>
 <h2>Điện trường</h2>
 <p class="lead">Học xong buổi này bạn tính được điện trường của một điện tích điểm, đọc được hình vẽ đường sức, làm việc được với trường đều giữa hai bản, và tính được lực cùng gia tốc mà trường gây ra cho một electron — đúng phép tính sẽ thành "vận tốc trôi" ở buổi 28.</p>
-<p class="nhan">` + NGUON + ` · buổi 3 — "Electric Fields"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 3 — "Electric Fields"</p>
 <h3>Vì sao phải bày ra khái niệm trường</h3>
 <p>Vì định luật Coulomb cần hai điện tích. Mà một transistor có 10¹⁶ nguyên tử tạp trên mỗi cm³, và không ai đi tính 10¹⁶ lực từng đôi một. Nên ta chẻ bài toán làm hai: trước tiên hỏi <em>cách sắp xếp điện tích này tạo ra trạng thái gì trong không gian?</em> — đó là <strong>điện trường</strong> — rồi mới hỏi <em>một điện tích đặt vào đó thì bị gì?</em></p>
 <div class="formula">E = F / q&nbsp;&nbsp;&nbsp;⟺&nbsp;&nbsp;&nbsp;F = q · E&nbsp;&nbsp;&nbsp;[E] = N/C = V/m</div>
@@ -1144,7 +1145,7 @@ const l14 = doc('sdi101m-1-4-dinh-luat-gauss',
     `<span class="eyebrow">SDI101m · Session 4 · CLO1</span>
 <h2>Gauss' Law</h2>
 <p class="lead">After this session you can compute electric flux, state Gauss' law and use it on the three symmetric shapes that matter, and — the payoff — derive the field inside a doped silicon slab in three lines. That derivation <em>is</em> the p-n junction electrostatics of session 32.</p>
-<p class="nhan">` + NGUON + ` · session 4 — "Gauss' Law"</p>
+<p class="nhan">` + NGUON_EN + ` · session 4 — "Gauss' Law"</p>
 <h3>Electric flux — counting field lines through a surface</h3>
 <div class="formula">Φ = E · A · cos θ&nbsp;&nbsp;&nbsp;[Φ] = N·m²/C = V·m</div>
 <p>θ is the angle between the field and the <strong>normal</strong> (perpendicular) to the surface. Three cases worth memorising: field perpendicular to the surface (θ = 0) gives the maximum Φ = E·A; field parallel to the surface (θ = 90°) gives <strong>zero</strong> flux, because no line actually passes through; anything in between scales as cos θ.</p>
@@ -1190,7 +1191,7 @@ const l14 = doc('sdi101m-1-4-dinh-luat-gauss',
     `<span class="eyebrow">SDI101m · Buổi 4 · CLO1</span>
 <h2>Định luật Gauss</h2>
 <p class="lead">Học xong buổi này bạn tính được thông lượng điện, phát biểu được định luật Gauss và dùng nó trên ba hình đối xứng đáng dùng, và — phần đáng giá nhất — suy ra được điện trường trong một khối silic pha tạp trong ba dòng. Phép suy ra đó <em>chính là</em> tĩnh điện của chuyển tiếp p-n ở buổi 32.</p>
-<p class="nhan">` + NGUON + ` · buổi 4 — "Gauss' Law"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 4 — "Gauss' Law"</p>
 <h3>Thông lượng điện — đếm đường sức xuyên qua một mặt</h3>
 <div class="formula">Φ = E · A · cos θ&nbsp;&nbsp;&nbsp;[Φ] = N·m²/C = V·m</div>
 <p>θ là góc giữa điện trường và <strong>pháp tuyến</strong> (đường vuông góc) của mặt. Ba trường hợp nên nhớ: trường vuông góc với mặt (θ = 0) cho Φ lớn nhất là E·A; trường song song với mặt (θ = 90°) cho thông lượng <strong>bằng không</strong>, vì thật ra không có đường sức nào xuyên qua; ở giữa thì tỷ lệ theo cos θ.</p>
@@ -1243,7 +1244,7 @@ const l15 = doc('sdi101m-1-5-dien-the',
     `<span class="eyebrow">SDI101m · Session 5 · CLO1</span>
 <h2>Electric potential</h2>
 <p class="lead">After this session you can move between field and voltage in both directions, compute the energy a charge gains or loses crossing a potential difference, and compute the thermal voltage k<sub>B</sub>T/q — the 25.9 mV that appears in every diode equation from session 33 onwards.</p>
-<p class="nhan">` + NGUON + ` · session 5 — "Electric Potential"</p>
+<p class="nhan">` + NGUON_EN + ` · session 5 — "Electric Potential"</p>
 <h3>From force to energy</h3>
 <p>Fields tell you about force. Circuits are described with <em>voltage</em>, which is about energy. The bridge is one definition:</p>
 <div class="formula">V = W / q&nbsp;&nbsp;&nbsp;(work per unit charge)&nbsp;&nbsp;&nbsp;[V] = J/C = volt</div>
@@ -1292,7 +1293,7 @@ const l15 = doc('sdi101m-1-5-dien-the',
     `<span class="eyebrow">SDI101m · Buổi 5 · CLO1</span>
 <h2>Điện thế</h2>
 <p class="lead">Học xong buổi này bạn đi được cả hai chiều giữa điện trường và điện áp, tính được năng lượng một điện tích nhận hoặc mất khi đi qua một hiệu điện thế, và tính được điện áp nhiệt k<sub>B</sub>T/q — con số 25,9 mV xuất hiện trong mọi phương trình diode từ buổi 33 trở đi.</p>
-<p class="nhan">` + NGUON + ` · buổi 5 — "Electric Potential"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 5 — "Electric Potential"</p>
 <h3>Từ lực sang năng lượng</h3>
 <p>Điện trường cho ta biết về lực. Còn mạch điện lại được mô tả bằng <em>điện áp</em>, tức bằng năng lượng. Cây cầu nối hai bên là một định nghĩa:</p>
 <div class="formula">V = W / q&nbsp;&nbsp;&nbsp;(công trên một đơn vị điện tích)&nbsp;&nbsp;&nbsp;[V] = J/C = volt</div>
@@ -1348,7 +1349,7 @@ const l16 = doc('sdi101m-1-6-dien-dung',
     `<span class="eyebrow">SDI101m · Session 6 · CLO1</span>
 <h2>Capacitance</h2>
 <p class="lead">After this session you can compute the capacitance of a parallel-plate structure, combine capacitors in series and parallel, find the stored energy — and compute the gate capacitance of a real MOSFET, which is the same formula applied to a 2 nm layer of glass.</p>
-<p class="nhan">` + NGUON + ` · session 6 — "Capacitance"</p>
+<p class="nhan">` + NGUON_EN + ` · session 6 — "Capacitance"</p>
 <h3>The definition</h3>
 <div class="formula">C = Q / V&nbsp;&nbsp;&nbsp;[C] = C/V = farad (F)</div>
 <p>Capacitance is <strong>how much charge a structure holds per volt applied</strong>. It is a property of geometry and material — not of the voltage. Double the voltage and you store double the charge; C does not change.</p>
@@ -1396,7 +1397,7 @@ const l16 = doc('sdi101m-1-6-dien-dung',
     `<span class="eyebrow">SDI101m · Buổi 6 · CLO1</span>
 <h2>Điện dung</h2>
 <p class="lead">Học xong buổi này bạn tính được điện dung của một cấu trúc hai bản song song, ghép được tụ nối tiếp và song song, tìm được năng lượng tích trữ — và tính được điện dung cổng của một MOSFET thật, vốn chỉ là đúng công thức đó áp lên một lớp thuỷ tinh dày 2 nm.</p>
-<p class="nhan">` + NGUON + ` · buổi 6 — "Capacitance"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 6 — "Capacitance"</p>
 <h3>Định nghĩa</h3>
 <div class="formula">C = Q / V&nbsp;&nbsp;&nbsp;[C] = C/V = fara (F)</div>
 <p>Điện dung là <strong>lượng điện tích một cấu trúc giữ được trên mỗi volt đặt vào</strong>. Nó là tính chất của hình học và vật liệu — không phải của điện áp. Gấp đôi điện áp thì tích trữ gấp đôi điện tích; C không đổi.</p>
@@ -1451,7 +1452,7 @@ const l17 = doc('sdi101m-1-7-dong-dien-dien-tro',
     `<span class="eyebrow">SDI101m · Session 7 · CLO1</span>
 <h2>Current and resistance</h2>
 <p class="lead">After this session you can compute current, current density and resistance, use σ = q·n·μ to turn a doping level into a resistivity — the formula that connects this half of the course to the other — and explain why electrons drift through copper at less than a millimetre per second while a lamp lights instantly.</p>
-<p class="nhan">` + NGUON + ` · session 7 — "Current and Resistance"</p>
+<p class="nhan">` + NGUON_EN + ` · session 7 — "Current and Resistance"</p>
 <h3>Current: charge per second</h3>
 <div class="formula">I = ΔQ / Δt&nbsp;&nbsp;&nbsp;[I] = C/s = ampere (A)</div>
 <p>Two conventions cause most of the confusion, so fix them now. <strong>Conventional current</strong> flows from + to −, i.e. the direction a <em>positive</em> charge would move. <strong>Electrons</strong> move the opposite way. Both descriptions are correct and give the same physics; in a semiconductor both actually happen at once, because holes (positive) and electrons (negative) both carry current — which is why session 27 counts them separately.</p>
@@ -1497,7 +1498,7 @@ const l17 = doc('sdi101m-1-7-dong-dien-dien-tro',
     `<span class="eyebrow">SDI101m · Buổi 7 · CLO1</span>
 <h2>Dòng điện và điện trở</h2>
 <p class="lead">Học xong buổi này bạn tính được dòng điện, mật độ dòng và điện trở, dùng được σ = q·n·μ để biến một mức pha tạp thành một điện trở suất — công thức nối nửa này của môn với nửa kia — và giải thích được vì sao electron trôi trong dây đồng chưa tới một milimet mỗi giây mà bóng đèn lại sáng tức thì.</p>
-<p class="nhan">` + NGUON + ` · buổi 7 — "Current and Resistance"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 7 — "Current and Resistance"</p>
 <h3>Dòng điện: điện tích trên mỗi giây</h3>
 <div class="formula">I = ΔQ / Δt&nbsp;&nbsp;&nbsp;[I] = C/s = ampe (A)</div>
 <p>Hai quy ước gây ra phần lớn sự lẫn lộn, nên hãy chốt luôn. <strong>Dòng điện quy ước</strong> chảy từ + sang −, tức chiều mà một điện tích <em>dương</em> sẽ di chuyển. <strong>Electron</strong> chạy theo chiều ngược lại. Cả hai cách mô tả đều đúng và cho cùng một vật lý; trong chất bán dẫn thì cả hai xảy ra thật cùng lúc, vì lỗ trống (dương) và electron (âm) đều mang dòng — và đó là lý do buổi 27 đếm chúng riêng.</p>
@@ -1550,7 +1551,7 @@ const l18 = doc('sdi101m-1-8-mach-dien',
     `<span class="eyebrow">SDI101m · Session 8 · CLO1</span>
 <h2>Electrical circuits</h2>
 <p class="lead">After this session you can reduce a resistor network, apply Kirchhoff's two laws, design a voltage divider, compute an RC time constant, and size the series resistor for an LED. Everything here is used directly with real instruments in LAB 1 (sessions 16–21).</p>
-<p class="nhan">` + NGUON + ` · session 8 — "Electrical Circuits"</p>
+<p class="nhan">` + NGUON_EN + ` · session 8 — "Electrical Circuits"</p>
 <h3>Series and parallel resistors</h3>
 <div class="formula">series: R = R₁ + R₂ + …&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;parallel: 1/R = 1/R₁ + 1/R₂ + …</div>
 <div class="diagram"><pre>  SERIES                         PARALLEL
@@ -1596,7 +1597,7 @@ const l18 = doc('sdi101m-1-8-mach-dien',
     `<span class="eyebrow">SDI101m · Buổi 8 · CLO1</span>
 <h2>Mạch điện</h2>
 <p class="lead">Học xong buổi này bạn thu gọn được một mạng điện trở, áp dụng được hai định luật Kirchhoff, thiết kế được mạch chia áp, tính được hằng số thời gian RC, và chọn được điện trở nối tiếp cho một LED. Mọi thứ ở đây được dùng trực tiếp với thiết bị thật trong LAB 1 (buổi 16–21).</p>
-<p class="nhan">` + NGUON + ` · buổi 8 — "Electrical Circuits"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 8 — "Electrical Circuits"</p>
 <h3>Điện trở nối tiếp và song song</h3>
 <div class="formula">nối tiếp: R = R₁ + R₂ + …&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;song song: 1/R = 1/R₁ + 1/R₂ + …</div>
 <div class="diagram"><pre>  NOI TIEP                       SONG SONG
@@ -1649,7 +1650,7 @@ const l19 = doc('sdi101m-1-9-tu-truong',
     `<span class="eyebrow">SDI101m · Session 9 · CLO1</span>
 <h2>Magnetic fields</h2>
 <p class="lead">After this session you can compute the force a magnetic field puts on a moving charge and on a current-carrying wire, find the field of a straight wire and a solenoid, and use the <strong>Hall effect</strong> — the one measurement that tells you whether the carriers in a sample are electrons or holes, and how many there are.</p>
-<p class="nhan">` + NGUON + ` · session 9 — "Magnetic Fields". <span class="ghi-chu">The FLM plan prints this row's outcome as "CLO 1" with a space; every other row writes CLO1. Same outcome — see lesson 0.3.</span></p>
+<p class="nhan">` + NGUON_EN + ` · session 9 — "Magnetic Fields". <span class="ghi-chu">The FLM plan prints this row's outcome as "CLO 1" with a space; every other row writes CLO1. Same outcome — see lesson 0.3.</span></p>
 <h3>The force on a moving charge</h3>
 <div class="formula">F = q · v · B · sin θ&nbsp;&nbsp;&nbsp;[B] = tesla (T)</div>
 <p>Three properties of this force are unlike anything in the electric case, and all three matter:</p>
@@ -1692,7 +1693,7 @@ const l19 = doc('sdi101m-1-9-tu-truong',
     `<span class="eyebrow">SDI101m · Buổi 9 · CLO1</span>
 <h2>Từ trường</h2>
 <p class="lead">Học xong buổi này bạn tính được lực từ trường tác dụng lên một điện tích chuyển động và lên một dây có dòng, tìm được từ trường của dây thẳng và của ống dây, và dùng được <strong>hiệu ứng Hall</strong> — phép đo duy nhất cho biết hạt tải trong một mẫu là electron hay lỗ trống, và có bao nhiêu hạt.</p>
-<p class="nhan">` + NGUON + ` · buổi 9 — "Magnetic Fields". <span class="ghi-chu">Bảng kế hoạch FLM in chuẩn đầu ra của dòng này là "CLO 1" có dấu cách; mọi dòng khác viết CLO1. Vẫn là chuẩn đầu ra ấy — xem bài 0.3.</span></p>
+<p class="nhan">` + NGUON_VI + ` · buổi 9 — "Magnetic Fields". <span class="ghi-chu">Bảng kế hoạch FLM in chuẩn đầu ra của dòng này là "CLO 1" có dấu cách; mọi dòng khác viết CLO1. Vẫn là chuẩn đầu ra ấy — xem bài 0.3.</span></p>
 <h3>Lực lên một điện tích chuyển động</h3>
 <div class="formula">F = q · v · B · sin θ&nbsp;&nbsp;&nbsp;[B] = tesla (T)</div>
 <p>Ba tính chất của lực này khác hẳn mọi thứ ở phần điện, và cả ba đều quan trọng:</p>
@@ -1742,7 +1743,7 @@ const l110 = doc('sdi101m-1-10-dien-cam-dong-xoay-chieu',
     `<span class="eyebrow">SDI101m · Session 10 · CLO1</span>
 <h2>Inductance and alternating current</h2>
 <p class="lead">After this session you can compute inductive and capacitive reactance, find the impedance and phase of a series RLC circuit, and find its resonant frequency. This is the direct preparation for LAB 1 (sessions 16–21, "LAB 1: RLC CIRCUITS"), which is 5% of your grade and the home of CLO2.</p>
-<p class="nhan">` + NGUON + ` · session 10 — "Inductance and Alternating Current"</p>
+<p class="nhan">` + NGUON_EN + ` · session 10 — "Inductance and Alternating Current"</p>
 <h3>Inductance — a capacitor's mirror image</h3>
 <div class="formula">emf = − L · dI/dt&nbsp;&nbsp;·&nbsp;&nbsp;U = ½ · L · I²&nbsp;&nbsp;·&nbsp;&nbsp;[L] = henry (H) = V·s/A</div>
 <p>An inductor opposes a <em>change</em> of current, exactly as a capacitor opposes a change of voltage. That symmetry is worth memorising as a table, because it halves what you have to remember:</p>
@@ -1782,7 +1783,7 @@ const l110 = doc('sdi101m-1-10-dien-cam-dong-xoay-chieu',
     `<span class="eyebrow">SDI101m · Buổi 10 · CLO1</span>
 <h2>Điện cảm và dòng điện xoay chiều</h2>
 <p class="lead">Học xong buổi này bạn tính được cảm kháng và dung kháng, tìm được tổng trở và góc lệch pha của mạch RLC nối tiếp, và tìm được tần số cộng hưởng của nó. Đây là phần chuẩn bị trực tiếp cho LAB 1 (buổi 16–21, "LAB 1: RLC CIRCUITS"), vốn chiếm 5% điểm môn và là nơi trú của CLO2.</p>
-<p class="nhan">` + NGUON + ` · buổi 10 — "Inductance and Alternating Current"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 10 — "Inductance and Alternating Current"</p>
 <h3>Điện cảm — hình ảnh phản chiếu của tụ điện</h3>
 <div class="formula">sđđ = − L · dI/dt&nbsp;&nbsp;·&nbsp;&nbsp;U = ½ · L · I²&nbsp;&nbsp;·&nbsp;&nbsp;[L] = henry (H) = V·s/A</div>
 <p>Cuộn cảm chống lại sự <em>thay đổi</em> của dòng, đúng như tụ điện chống lại sự thay đổi của điện áp. Tính đối xứng đó nên học dưới dạng một bảng, vì nó giảm một nửa lượng phải nhớ:</p>
@@ -1829,7 +1830,7 @@ const l111 = doc('sdi101m-1-11-song-dien-tu',
     `<span class="eyebrow">SDI101m · Session 11 · CLO1</span>
 <h2>Electromagnetic waves</h2>
 <p class="lead">This is the session where the electromagnetism half hands over to the semiconductor half. After it you can convert between wavelength, frequency and photon energy, and you can answer three real device questions with one formula: what colour an LED emits, what light a silicon detector can see, and why lithography moved to 13.5 nm.</p>
-<p class="nhan">` + NGUON + ` · session 11 — "Electromagnetic Waves"</p>
+<p class="nhan">` + NGUON_EN + ` · session 11 — "Electromagnetic Waves"</p>
 <h3>What a wave is, from the previous ten sessions</h3>
 <p>A changing electric field creates a magnetic field, and a changing magnetic field creates an electric field. Once started, the pair sustains each other and travels without any medium. That is light — and it is the last thing Maxwell's equations say after everything in sessions 2 to 10.</p>
 <div class="formula">c = λ · f = 2.998 × 10⁸ m/s&nbsp;&nbsp;·&nbsp;&nbsp;E/B = c&nbsp;&nbsp;·&nbsp;&nbsp;E and B are perpendicular to each other and to the direction of travel</div>
@@ -1872,7 +1873,7 @@ const l111 = doc('sdi101m-1-11-song-dien-tu',
     `<span class="eyebrow">SDI101m · Buổi 11 · CLO1</span>
 <h2>Sóng điện từ</h2>
 <p class="lead">Đây là buổi mà nửa điện từ trao tay cho nửa bán dẫn. Học xong nó bạn đổi được qua lại giữa bước sóng, tần số và năng lượng photon, và trả lời được ba câu hỏi linh kiện thật chỉ bằng một công thức: một LED phát màu gì, một đầu thu silic nhìn được ánh sáng nào, và vì sao quang khắc phải chuyển sang 13,5 nm.</p>
-<p class="nhan">` + NGUON + ` · buổi 11 — "Electromagnetic Waves"</p>
+<p class="nhan">` + NGUON_VI + ` · buổi 11 — "Electromagnetic Waves"</p>
 <h3>Sóng là gì, nhìn từ mười buổi trước</h3>
 <p>Điện trường biến thiên sinh ra từ trường, và từ trường biến thiên sinh ra điện trường. Một khi đã khởi động, cặp đó tự nuôi nhau và truyền đi mà không cần môi trường nào. Đó chính là ánh sáng — và là điều cuối cùng mà hệ phương trình Maxwell nói ra sau tất cả những gì đã học từ buổi 2 tới buổi 10.</p>
 <div class="formula">c = λ · f = 2,998 × 10⁸ m/s&nbsp;&nbsp;·&nbsp;&nbsp;E/B = c&nbsp;&nbsp;·&nbsp;&nbsp;E và B vuông góc với nhau và vuông góc với phương truyền</div>

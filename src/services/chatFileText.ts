@@ -15,8 +15,8 @@ import { Zip } from './agent/docOffice.js';
 import { coHan, QuaHan } from '../utils/coHan.js';
 import { khoiXml, thuocTinh, trongThe } from '../utils/xmlTuyenTinh.js';
 
-/** Hạn đọc một tệp: bảng thật xong trong vài chục mili giây. */
-const HAN_DOC_MS = 5_000;
+/** Hạn đọc một tệp. Tệp mẫu lớn nhất của trường (7 MB, nhiều ô trống kẻ khung) mất khoảng một giây. */
+const HAN_DOC_MS = 8_000;
 
 /** Trần mỗi trang tính — bảng 50.000 dòng không có ích gì trong một prompt. */
 const TRAN_DONG = 400;

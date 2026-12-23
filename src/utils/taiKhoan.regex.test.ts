@@ -24,7 +24,7 @@ import { normalizeShort, parseGift, tachGift } from '../services/work/quizRules.
 import { looksLikeCsv, normalizeUrl, parseImport } from '../services/work/resourceRules.js';
 import { acceptanceCriteria, aiCoAuthorIn } from '../services/work/specFidelity.js';
 import { parseStateValues } from '../services/work/srsModels.js';
-import { readXlsx } from '../services/work/xlsxStyled.js';
+import { colName, loiDocXlsx, oCoNoiDung, readXlsx } from '../services/work/xlsxStyled.js';
 import { pickMeta } from '../services/hub.service.js';
 import { layYoutubeId } from '../services/khamPha/khamPha.js';
 import { maYouTube } from '../services/nhac/nguonPhat.js';
@@ -123,6 +123,15 @@ test('Excel: ô ghi địa chỉ rất xa, quá nhiều chữ sau giải nén �
   const [s] = readXlsx(b); assert.deepEqual([...s.cells], [['A1', 'Xin chào'], ['C1', 2.5], ['B3', 'x & y'], ['C3', '=A1*2']]); assert.deepEqual([s.maxRow, s.maxCol], [3, 3]);
 });
 
+test('Excel CT Work: hàng trăm nghìn ô trống kẻ khung đọc nhanh; đọc đúng như duyệt từng ô; lỗi nói đúng lý do', () => {
+  const trong = Array.from({ length: 400 }, (_, r) => `<row r="${r + 1}">${Array.from({ length: 1000 }, (_, c) => `<c r="${colName(c + 1)}${r + 1}" s="3"/>`).join('')}<c r="A${r + 1}"><v>${r}</v></c></row>`).join('');
+  const b = xlsx(trong); nhanh('400.000 ô trống', () => assert.equal(readXlsx(b)[0].cells.size, 400), 1000);
+  for (const x of ngauNhien(['<c r="A1">', '<c r="B2" s="1"/>', '<c r="C3" t="str">', '<c>', '<c/>', '</c>', '</c >', '</col>', '<cols>', '<col min="1"/>', '<v>1</v>', '<v>', '</v>', '<f>A1</f>', '<', '>', ' ', 'x'], 40_000)) {
+    assert.deepEqual([...oCoNoiDung(x)], [...khoiXml(x, 'c')].filter((k) => k.trong).map((k) => ({ thuoc: k.thuoc, trong: k.trong })), x);
+  }
+  assert.match(loiDocXlsx(new Error('XLSX_TOO_SLOW'), 'hỏng'), /took too long to read/); assert.match(loiDocXlsx(new Error('XLSX_TOO_BIG'), 'hỏng'), /too large/); assert.equal(loiDocXlsx(new Error('NOT_XLSX'), 'hỏng'), 'hỏng');
+});
+
 test('khoiXml: như regex cũ trên XML đúng chuẩn; thẻ tự đóng không nuốt khối sau', () => {
   const cu = (x: string) => [...x.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map((m) => [m[1], m[2] ?? null]);
   for (const x of ngauNhien(['<c>', '<c r="1">', '</c>', '<c/>', '<c r="2"/>', 'a', '<v>', '</v>', ' '], 20_000)) {
@@ -158,7 +167,7 @@ test('nhập draw.io: chuỗi thẻ mở lặp lại 3 MB; tệp thường đọ
 
 test('trang Docs từ Markdown: dấu nhấn và danh sách lồng dở dang bị cắt theo hạn với câu lỗi rõ, trang thường không đổi', () => {
   for (const m of ['**a', '1. ', '> ']) {
-    const t = performance.now(); assert.throws(() => markdownToTiptap(m.repeat(300_000 / m.length)), /too complex/); assert.ok(performance.now() - t < 6_000);
+    const t = performance.now(); assert.throws(() => markdownToTiptap(m.repeat(300_000 / m.length), { hanMs: 700 }), /took too long/); assert.ok(performance.now() - t < 5_000);
   }
   assert.equal(markdownToTiptap('# Tiêu đề\n\n- a\n- **b**').title, 'Tiêu đề');
 });

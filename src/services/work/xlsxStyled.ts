@@ -334,15 +334,39 @@ export interface RSheet {
   text(row: number, col: number): string;
 }
 
-const unXml = (s: string) => s
+const unXml = (s: string) => (!s.includes('&') ? s : s
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-  .replace(/&amp;/g, '&');
-const attr = (tag: string, name: string) => {
-  const m = new RegExp(`\\s${name}="([^"]*)"`).exec(tag);
-  return m ? unXml(m[1]) : undefined;
+  .replace(/&amp;/g, '&'));
+/** Giá trị thuộc tính `name="…"` đứng sau khoảng trắng. Gọi cho từng ô nên dò bằng `indexOf`, không dựng regex. */
+const attr = (tag: string, name: string): string | undefined => {
+  const k = `${name}="`;
+  for (let i = tag.indexOf(k); i >= 0; i = tag.indexOf(k, i + 1)) {
+    if (!i || !/\s/.test(tag[i - 1])) continue;
+    const a = i + k.length; const b = tag.indexOf('"', a);
+    return b < 0 ? undefined : unXml(tag.slice(a, b));
+  }
+  return undefined;
 };
+/**
+ * Các ô CÓ nội dung của một sheet. Tệp mẫu của trường kẻ khung hàng trăm nghìn ô trống (`<c r="…" s="…"/>`): chúng không mang giá trị
+ * nên bỏ qua ngay tại thẻ, đó là phần tốn thời gian nhất của việc đọc.
+ */
+export function* oCoNoiDung(xml: string): Generator<{ thuoc: string; trong: string }> {
+  for (let i = xml.indexOf('<c'); i >= 0; i = xml.indexOf('<c', i)) {
+    const sau = xml.charCodeAt(i + 2); // chỉ nhận <c …>, <c>, <c/>; bỏ <col>, <cols>, <cfRule>…
+    if (sau !== 32 && sau !== 62 && sau !== 47 && sau !== 10 && sau !== 13 && sau !== 9) { i += 2; continue; }
+    const dong = xml.indexOf('>', i + 2); if (dong < 0) return;
+    const mo = xml.indexOf('<', i + 2);
+    if (mo >= 0 && mo < dong) { i = mo; continue; }
+    if (xml.charCodeAt(dong - 1) === 47) { i = dong + 1; continue; }
+    let k = mo; // thẻ đóng của ô: </c>
+    for (;;) { k = k < 0 ? -1 : xml.indexOf('</c', k); if (k < 0) return; if (/[\s>]/.test(xml[k + 3] ?? '')) break; k += 3; }
+    if (k > dong + 1) yield { thuoc: xml.slice(i + 2, dong), trong: xml.slice(dong + 1, k) };
+    i = xml.indexOf('>', k); if (i < 0) return;
+  }
+}
 /** Ghép mọi <t> trong một khối (rich text có nhiều run). */
 const allText = (xml: string) => [...khoiXml(xml, 't', true)].map((k) => unXml(k.trong ?? '')).join('');
 
@@ -375,11 +399,22 @@ export function zipXmlReader(zip: AdmZip, maxTotal = WORK_LIMITS.zipXmlBytes): (
   };
 }
 
-/** Một ô ghi địa chỉ rất xa cũng làm nơi đọc lặp qua cả vùng trống ⇒ chặn số dòng, số cột, tổng số ô, và cả thời gian đọc. */
-const XLSX_MAX = { rows: 200_000, cols: 2_000, cells: 1_000_000, ms: 15_000 };
+/**
+ * Một ô ghi địa chỉ rất xa cũng làm nơi đọc lặp qua cả vùng trống ⇒ chặn số dòng, số cột, tổng số ô, và cả thời gian đọc.
+ * Hạn giờ: tệp mẫu lớn nhất của trường (7 MB) đọc trong 0,15 giây, bảng 950.000 ô có giá trị khoảng 1 giây.
+ */
+const XLSX_MAX = { rows: 200_000, cols: 2_000, cells: 1_000_000, ms: 8_000 };
 
 export function readXlsx(buf: Buffer): RSheet[] {
-  try { return coHan(XLSX_MAX.ms, () => readXlsxSync(buf)); } catch (e) { throw e instanceof QuaHan ? new Error('XLSX_TOO_BIG') : e; }
+  try { return coHan(XLSX_MAX.ms, () => readXlsxSync(buf)); } catch (e) { throw e instanceof QuaHan ? new Error('XLSX_TOO_SLOW') : e; }
+}
+
+/** Câu báo cho người dùng khi `readXlsx` ném lỗi; `macDinh` = câu của nơi gọi cho tệp hỏng hoặc sai loại. */
+export function loiDocXlsx(e: unknown, macDinh: string): string {
+  const m = (e as Error)?.message;
+  if (m === 'XLSX_TOO_SLOW') return 'This Excel file took too long to read, so it was not imported. Try again, or split it into smaller files.';
+  if (m === 'XLSX_TOO_BIG') return 'This Excel file is too large to read. Remove unused rows, columns or sheets and try again.';
+  return macDinh;
 }
 
 function readXlsxSync(buf: Buffer): RSheet[] {
@@ -423,8 +458,7 @@ function readXlsxSync(buf: Buffer): RSheet[] {
     const cells = new Map<string, RCell>();
     const dateCells = new Set<string>();
     let maxRow = 0, maxCol = 0;
-    for (const c of khoiXml(xml, 'c')) {
-      const head = c.thuoc, body = c.trong ?? '';
+    for (const { thuoc: head, trong: body } of oCoNoiDung(xml)) {
       const ref = attr(head, 'r');
       if (!ref) continue;
       const t = attr(head, 't');

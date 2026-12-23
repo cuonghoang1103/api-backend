@@ -31,7 +31,7 @@ import { registerGradebookSource, type GradebookCell, type GradebookCellState, t
 import { postStreamItem, removeStreamItem } from './classStream.service.js';
 import { assertHumanActor } from './permissions.js';
 import { parseCsv } from './teachingRules.js';
-import { readXlsx, writeXlsx, XSheet, type XStyle } from './xlsxStyled.js';
+import { loiDocXlsx, readXlsx, writeXlsx, XSheet, type XStyle } from './xlsxStyled.js';
 import {
   aggregateScore, answersVisible, attemptDeadline, buildPaper, cleanResponse, displayAnswer, gradePaper, LAYOUTS, LIMITS,
   parseAiken, parseAiQuestions, parseGift, parseQuestionTable, quizStats, SCORING, SHOW_ANSWERS, studentPaper, TEMPLATE_HEADERS,
@@ -189,7 +189,7 @@ function parseImport(input: ImportInput): ImportRow[] {
   let rows: string[][];
   if (input.xlsxBase64) {
     let sheets;
-    try { sheets = readXlsx(Buffer.from(input.xlsxBase64, 'base64')); } catch { throw new BadRequestError('This file is not a valid .xlsx workbook', 'WORK_QUIZ_IMPORT_BAD'); }
+    try { sheets = readXlsx(Buffer.from(input.xlsxBase64, 'base64')); } catch (e) { throw new BadRequestError(loiDocXlsx(e, 'This file is not a valid .xlsx workbook'), 'WORK_QUIZ_IMPORT_BAD'); }
     const sh = sheets.find((s) => /question|câu/i.test(s.name)) ?? sheets[0];
     if (!sh) throw new BadRequestError('The workbook is empty', 'WORK_QUIZ_IMPORT_BAD');
     rows = [];

@@ -32,7 +32,7 @@ import {
 import { gateDelete, isUnapprovedMachineCall, type QueuedRequest } from './deleteRequests.service.js';
 import { can, loadProjectAccess, requireProject } from './permissions.js';
 import { putInTrash, trashGraph } from './trashBin.service.js';
-import { imageSize, readXlsx, readXlsxImages, writeXlsx } from './xlsxStyled.js';
+import { imageSize, loiDocXlsx, readXlsx, readXlsxImages, writeXlsx } from './xlsxStyled.js';
 import { getObjectBytes, objectExists, putObject } from '../../config/r2.js';
 import crypto from 'node:crypto';
 import { mbText, WORK_LIMITS } from './limits.js';
@@ -952,7 +952,7 @@ export async function importReport(
   await requireProject(userId, projectId, 'issue.edit');
   if (buf.length > MAX_IMPORT_BYTES) throw new BadRequestError(`The file is larger than ${mbText(MAX_IMPORT_BYTES)}`, 'WORK_IMPORT_TOO_LARGE');
   let sheets;
-  try { sheets = readXlsx(buf); } catch { throw new BadRequestError('This is not an .xlsx file (Excel 2007+). Save it as .xlsx and try again.', 'WORK_IMPORT_BAD_FILE'); }
+  try { sheets = readXlsx(buf); } catch (e) { throw new BadRequestError(loiDocXlsx(e, 'This is not an .xlsx file (Excel 2007+). Save it as .xlsx and try again.'), 'WORK_IMPORT_BAD_FILE'); }
   const detected = detectReport(sheets);
   const report = !opts.report || opts.report === 'auto' ? detected : opts.report;
   if (!report) throw new BadRequestError('Could not find a unit test matrix (UTCID…) or an integration/system test sheet (Test Case ID) in this file.', 'WORK_IMPORT_UNRECOGNISED');

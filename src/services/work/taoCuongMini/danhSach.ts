@@ -7,7 +7,7 @@
  */
 
 import { foldVi } from '../fold.js';
-import { readXlsx } from '../xlsxStyled.js';
+import { loiDocXlsx, readXlsx } from '../xlsxStyled.js';
 import { CAP, type RosterRow } from './kieu.js';
 
 export type RosterField = 'name' | 'lastName' | 'firstName' | 'studentId' | 'email' | 'role' | 'skills' | 'level' | 'hours' | 'prefs' | 'group' | 'no';
@@ -216,7 +216,8 @@ export function parseRosterText(text: string): RosterParse {
 export function parseRosterFile(buf: Buffer, fileName: string): RosterParse {
   const lower = fileName.toLowerCase();
   if (lower.endsWith('.xlsx') || lower.endsWith('.xlsm')) {
-    const sheets = readXlsx(buf);
+    let sheets: ReturnType<typeof readXlsx>;
+    try { sheets = readXlsx(buf); } catch (e) { return { rows: [], headerFound: false, columns: [], warnings: [loiDocXlsx(e, 'This is not an .xlsx file')] }; }
     for (const sh of sheets) {
       const table: string[][] = [];
       for (let r = 1; r <= Math.min(sh.maxRow, CAP.members + 20); r++) {

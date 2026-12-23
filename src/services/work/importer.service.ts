@@ -30,7 +30,7 @@ import {
 } from './importParsers.js';
 import { requireProject } from './permissions.js';
 import { projectMembers } from './projects.service.js';
-import { readXlsx } from './xlsxStyled.js';
+import { loiDocXlsx, readXlsx } from './xlsxStyled.js';
 import { WORK_LIMITS } from './limits.js';
 
 export const importInput = z.object({
@@ -59,7 +59,7 @@ export function parseUpload(input: Pick<ImportInput, 'source' | 'content' | 'enc
       const buf = Buffer.from(input.content, 'base64');
       if (buf.subarray(0, 4).toString('hex') === '504b0304') {
         let sheets;
-        try { sheets = readXlsx(buf); } catch { throw new Error('Could not read this Excel file (.xlsx only — save .xls as .xlsx first)'); }
+        try { sheets = readXlsx(buf); } catch (e) { throw new Error(loiDocXlsx(e, 'Could not read this Excel file (.xlsx only — save .xls as .xlsx first)')); }
         const sheet = sheets.find((s) => s.maxRow >= 2) ?? sheets[0];
         if (!sheet) throw new Error('The workbook has no sheets');
         return parseTable(tableFromSheet(sheet), input.mapping as ColumnMapping | undefined);

@@ -20,6 +20,9 @@ export type AccessMode = 'enrolled' | 'preview' | 'admin-or-enrolled';
 export const RIENG_ADMIN = 'ADMIN_ONLY';
 /** Trạng thái ghi danh còn quyền học. Học xong vẫn được mở lại bài; EXPIRED, REFUNDED… thì không. */
 export const GHI_DANH_CON_HIEU_LUC: string[] = ['ACTIVE', 'COMPLETED'];
+/** Ghi danh còn dùng được: trạng thái còn quyền VÀ chưa quá ngày hết hạn. */
+export const ghiDanhConHieuLuc = (g: { status: string; expiresAt: Date | null }): boolean =>
+  GHI_DANH_CON_HIEU_LUC.includes(g.status) && !(g.expiresAt && g.expiresAt.getTime() < Date.now());
 export const laRiengAdmin = (c: { status?: string | null }) => c.status === RIENG_ADMIN;
 
 export async function laAdminNguoiDung(userId: number): Promise<boolean> {

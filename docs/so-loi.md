@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá học — lưu tiến độ có thể đổi trạng thái ghi danh ngoài ý muốn (TIENDOQUYEN2412)
+- **Triệu chứng:** thấy khi đọc lại mã, chưa có ai báo: trạng thái ghi danh do admin hoặc hệ thống đặt có thể bị việc lưu tiến độ ghi đè.
+- **Nguyên nhân:** `POST /:id/progress` (`course.routes.ts`) chỉ hỏi chốt quyền khi chưa có ghi danh, và ghi trạng thái mà không xét trạng thái đang có; cũng không kiểm bài có thuộc khoá.
+- **Cách sửa:** ghi danh hết hiệu lực thì hỏi chốt quyền trước khi lưu; trạng thái chỉ đổi giữa ACTIVE và COMPLETED, điều kiện nằm ngay trong câu UPDATE; bài phải thuộc khoá. 17 ca ở `course.tienDoQuyen.db.test.ts`.
+- **Ảnh hưởng:** người học bình thường không thấy khác. Khoá miễn phí và tài khoản Pro vẫn lưu tiến độ như cũ.
+- **Bài học:** đường ghi dữ liệu phụ (tiến độ, vị trí xem) không được quyết định quyền; chỗ nào ghi trạng thái thì nêu rõ được đổi từ trạng thái nào sang trạng thái nào.
+
 ### 24/12/2026 — Khoá học — tích xong bài cuối thì mất quyền xem lại khoá (XONGMATQUYEN2412)
 - **Triệu chứng:** khoá mở bằng mã, đã mua hoặc giữ quyền từ trước: học tới 100% thì các bài bị khoá lại, khoá cũng biến mất khỏi "Khoá của tôi".
 - **Nguyên nhân:** `POST /:id/progress` đổi ghi danh `ACTIVE` ⇒ `COMPLETED` khi đủ bài, còn `quyenNoiDung.ts`, danh sách khoá và `GET /courses/my` chỉ nhận `ACTIVE`.

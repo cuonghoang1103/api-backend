@@ -30,7 +30,7 @@ import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { kyHopLe, nhomSapRaMat, xepChuongTrinh } from '../config/chuongTrinhKhoaHoc.js';
 import { SAP_RA_MAT, chanSapRaMat, laSapRaMat } from '../services/khoaSapRaMat.js';
 import {
-  GHI_DANH_CON_HIEU_LUC, RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
+  GHI_DANH_CON_HIEU_LUC, ghiDanhConHieuLuc, RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
 } from '../services/course/quyenNoiDung.js';
 import { baiHocThuCuaKhoa } from '../services/course/hocThu.js';
 import { toMauBai } from '../services/course/toMau/index.js';
@@ -2297,6 +2297,9 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
   try {
     const courseId = parseInt(req.params.id);
     const { lessonId, isCompleted, watchTimeSeconds, lastPositionSeconds } = req.body;
+    if (!Number.isInteger(courseId) || !Number.isInteger(lessonId)) throw new AppError('courseId và lessonId phải là số nguyên', 400);
+    // Bài phải thuộc đúng khoá này. Kiểm TRƯỚC khi tạo dòng ghi danh hay dòng tiến độ.
+    if (!await prisma.lesson.findFirst({ where: { id: lessonId, section: { courseId } }, select: { id: true } })) throw new AppError('Bài này không thuộc khoá học', 404);
 
     /*
      * ============================================================
@@ -2329,8 +2332,9 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
     let enrollment = await prisma.enrollment.findUnique({
       where: { userId_courseId: { userId: req.userId!, courseId } },
     });
+    // Không có ghi danh, hoặc có mà bị ngưng / hết hạn ⇒ hỏi chốt đọc. Khoá miễn phí, Pro, admin thì vẫn qua và lưu được.
+    if (!enrollment || !ghiDanhConHieuLuc(enrollment)) await assertCanAccessCourseContent(req.userId, courseId);   // ném 402/403 nếu thật sự không được vào
     if (!enrollment) {
-      await assertCanAccessCourseContent(req.userId, courseId);   // ném 402/403 nếu thật sự không được vào
       enrollment = await prisma.enrollment.upsert({
         /* `upsert` chứ không `create`: hai bài học xong gần như cùng lúc (bấm
            tích rồi bấm ngay bài sau) là hai lời gọi song song, và `create` thứ
@@ -2379,8 +2383,12 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
         progressPercent: courseLessons > 0 ? (completedCount / courseLessons) * 100 : 0,
         lastLessonId: lessonId,
         lastAccessedAt: new Date(),
-        status: isCourseComplete ? 'COMPLETED' : 'ACTIVE',
       },
+    });
+    // Trạng thái chỉ đổi qua lại ACTIVE ⇄ COMPLETED. Điều kiện nằm trong câu UPDATE nên admin ngưng đúng lúc này cũng không bị ghi đè.
+    await prisma.enrollment.updateMany({
+      where: { id: enrollment.id, status: { in: GHI_DANH_CON_HIEU_LUC }, OR: [{ expiresAt: null }, { expiresAt: { gte: new Date() } }] },
+      data: { status: isCourseComplete ? 'COMPLETED' : 'ACTIVE' },
     });
 
     // Chứng nhận: máy chủ tự tính lại đủ điều kiện (đủ bài VÀ quiz từng chương từ 80%), không tin "đã xong" ở lời gọi này.

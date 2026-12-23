@@ -114,7 +114,7 @@ export function Nguc({ mood, viec, dang, khung }: HinhProps) {
 }
 
 /** Một cánh tay: từ vai tới bàn tay. */
-const Tay = ({ d, x, y }: { d: string; x: number; y: number }) => <><path d={d} stroke="var(--cmr-tay)" strokeWidth="16.5" strokeLinecap="round" strokeLinejoin="round" fill="none" /><circle cx={x} cy={y} r="9" fill="var(--cmr-body-light)" /></>;
+export const Tay = ({ d, x, y }: { d: string; x: number; y: number }) => <><path d={d} stroke="var(--cmr-tay)" strokeWidth="16.5" strokeLinecap="round" strokeLinejoin="round" fill="none" /><circle cx={x} cy={y} r="9" fill="var(--cmr-body-light)" /></>;
 const T0 = <Tay d="M46 114 L41.5 128" x={41} y={130} />; const P0 = <Tay d="M122 114 L126.5 128" x={127} y={130} />;
 const GIO = <><Tay d="M46 114 Q34 104 30 92" x={29.5} y={90} /><Tay d="M122 114 Q134 104 138 92" x={138.5} y={90} /></>;
 const coc = (y: number) => <g transform={`translate(0 ${y})`}><path d="M66 119 h36 v17 a10 10 0 0 1 -10 10 h-16 a10 10 0 0 1 -10 -10 z" fill="#ef6070" /><path d="M66 119 h9 v27 a10 10 0 0 1 -9 -10 z" fill="#ff8590" /><ellipse cx="84" cy="119" rx="18" ry="4.4" fill="#7a4632" /><circle cx="79" cy="118" r="3.2" fill="#fff4e6" /><circle cx="88" cy="119" r="2.7" fill="#fff4e6" /><Tay d={`M47 ${114 - y} Q43 134 60 134`} x={62} y={134} /><Tay d={`M121 ${114 - y} Q125 134 108 134`} x={106} y={134} /></g>;
@@ -183,14 +183,4 @@ export function Chan({ dang, khung }: Pick<HinhProps, 'dang' | 'khung'>) {
 /** Tai nghe ôm lấy đầu mây. */
 export const TaiNghe = () => (<Lop c=""><path d="M24 74 C20 20 58 5 84 5 C110 5 148 20 144 74" stroke="#ffb64a" strokeWidth="6.5" strokeLinecap="round" fill="none" /><rect x="13" y="60" width="17" height="33" rx="8.5" fill="#f2904a" /><rect x="138" y="60" width="17" height="33" rx="8.5" fill="#f2904a" /><rect x="17" y="65" width="5" height="17" rx="2.5" fill="#ffd9a8" /></Lop>);
 
-/** Mũ Noel và tuyết: luôn có trong DOM, chỉ hiện khi <html data-mua="dong"> hoặc `.cmr[data-mu]` (cuongMiniRobot.css). Chóp mũ là lớp riêng để đung đưa. */
-export const MuNoel = ({ u }: { u: string }) => (<Bao c="cmr-noel">
-  <Lop c="cmr-mu-chop"><path d="M96 4 L122 4 L136 22 L131 38 L106 38 z" fill="#8f2236" /><path d="M92 -10.6 C120 -10 137 3 143 21 L131 26 C127 16 120 13 108 15 z" fill="#c33246" /><circle cx="138.6" cy="27" r="9.4" fill="#fff" /><path d="M131.2 31 a9.4 9.4 0 0 0 14.4 1.8" stroke="#c9d3f2" strokeWidth="2.6" strokeLinecap="round" fill="none" /></Lop>
-  <Lop c="">
-    <path d="M42 33 C46 6 74 -14 104 -9 C113 -7.4 118 -3 120 3 C122 9 118 11 114 13 C122 19 127 27 127 33 z" fill={`url(#${u}mu)`} />
-    <path d="M39 38 Q36 27 47 27 Q52 20 61 24 Q69 17 78 22 Q86 16 94 22 Q103 17 109 24 Q119 21 122 28 Q133 28 129 38 Q127 45 117 42 Q108 47 99 42 Q91 47 83 42 Q74 47 66 42 Q57 47 50 43 Q41 45 39 38 z" fill="#fff" /><path d="M46 41.6 Q52 44.6 60 42.4 M70 43.4 Q76 45 83 42 M92 43.6 Q99 45 106 42.6 M113 42.6 Q122 44 127.6 38.6" stroke="#cdd6f3" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-    <path d="M57 4 Q66 -9 82 -12 Q96 -14 104 -9.4 Q98 -4 90 -5.6 Q83 -2 76 -3 Q68 4 57 4 z" fill="#fff" />
-  </Lop>
-</Bao>);
-export const TuyetVai = () => <Bao c="cmr-noel"><Lop c=""><path d="M37 111 Q38 103.6 46 104.6 Q54 104 54.6 110.4 Q50 113.6 46 111.6 Q41 114.6 37 111 z M113.4 110.4 Q114 104 122 104.6 Q130 103.6 131 111 Q127 114.6 122 111.6 Q118 113.6 113.4 110.4 z" fill="#fff" /></Lop></Bao>;
 export const LapLanh = () => <Lop c="cmr-lap-lanh"><g fill="#ffd675">{[[14, 40, 1], [158, 40, 1.2], [160, 72, 0.8]].map(([x, y, k]) => <path key={x + y} transform={`translate(${x} ${y}) scale(${k})`} d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 z" />)}</g></Lop>;

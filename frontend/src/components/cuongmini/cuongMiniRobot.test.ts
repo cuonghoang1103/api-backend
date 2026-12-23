@@ -41,3 +41,7 @@ it('mặt lúc nghỉ: mắt nửa vầng phẳng chủ web đã chọn, không 
   assert.match(hinh, /MatNghi = .*h22 a2\.5 2\.5 0 0 1 2\.5 2\.5 v4 a13\.5 13\.5/); assert.match(hinh, /return null; \/\/ lúc nghỉ không có miệng/);
   const n = Array.from({ length: 100 }, (_, i) => chonMat(i / 100)); assert.ok(n.filter((m) => m.liec === 'tho').length >= 20); assert.ok(n.every((m) => m.dai <= 3000)); for (const l of ['trai', 'phai', 'xuong']) assert.ok(n.some((m) => m.liec === l), l);
 });
+it('đồ đội: mỗi món trong danh sách đều có bản vẽ; không giấu sẵn đồ bằng CSS', () => {
+  const mau = fs.readFileSync(new URL('./doDoi.tsx', import.meta.url), 'utf8'); const ds = [...(/CAC_DO = \[([^\]]+)\]/.exec(mau)?.[1] ?? '').matchAll(/'(\w+)'/g)].map((m) => m[1]); assert.ok(ds.length >= 12);
+  for (const d of ds) assert.match(mau, new RegExp(`(?:case|===) '${d}'`), d); assert.ok(!/data-mua|display: none; \}\s*html\[data-do/.test(css));
+});

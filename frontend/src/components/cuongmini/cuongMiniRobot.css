@@ -10,7 +10,7 @@
   position: relative; display: inline-block; line-height: 0; flex-shrink: 0; user-select: none; -webkit-tap-highlight-color: transparent;
 }
 html.theme-dark .cmr { --cmr-tuyet: #fff; --cmr-z: #c3cdff; }
-.cmr-lop, .cmr-noel { position: absolute; inset: 0; display: block; }
+.cmr-lop { position: absolute; inset: 0; display: block; }
 /* Bấm trúng thẻ .cmr chứ không trúng một lớp bên trong: lớp có thể bị thay ngay lúc nhấn chuột, và trình duyệt sẽ bỏ luôn cú bấm. */
 .cmr > * { pointer-events: none; }
 .cmr svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
@@ -22,9 +22,7 @@ html.theme-dark .cmr { --cmr-tuyet: #fff; --cmr-z: #c3cdff; }
 /* Mắt đổi hướng trong 90 ms, không hoạt hình dài: đo 24/12/2026, mỗi giây có hoạt hình là một giây trình duyệt phải dựng khung, mà việc này lặp suốt lúc đứng yên. */
 .cmr[data-liec] .cmr-nhin { transition-duration: .09s; }
 
-/* Mùa đông: mũ Noel và tuyết trên vai. Hết mùa hoặc tắt chủ đề trong Cài đặt thì tự ẩn. */
-.cmr-noel, .cmr [data-lop='cmr-noel'] { display: none; }
-html[data-mua='dong'] :is(.cmr-noel, .cmr [data-lop='cmr-noel']), .cmr[data-mu] :is(.cmr-noel, [data-lop='cmr-noel']) { display: block; }
+/* Đồ đội theo mùa vẽ ở doDoi.tsx. Chỉ chóp mũ Noel và cái quạt mùa hè là có lớp cử động riêng. */
 .cmr-mu-chop { transform-origin: 63.10% -1.21%; }
 @keyframes cmr-chop { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } }
 .cmr[data-viec] .cmr-mu-chop, .cmr:is([data-mood='vui'], [data-mood='vay'], [data-mood='mung']) .cmr-mu-chop { animation: cmr-chop 1.1s ease-in-out 3; }
@@ -113,6 +111,9 @@ html[data-mua='dong'] :is(.cmr-noel, .cmr [data-lop='cmr-noel']), .cmr[data-mu] 
   0% { opacity: 0; transform: translate(calc(var(--cmr-u) * 12), calc(var(--cmr-u) * 16)) scale(.5) rotate(14deg); } 18% { opacity: 1; } 45% { transform: translate(calc(var(--cmr-u) * -3), calc(var(--cmr-u) * 2)) scale(.9) rotate(-8deg); }
   72% { opacity: .95; transform: translate(calc(var(--cmr-u) * 3), calc(var(--cmr-u) * -7)) scale(1.05) rotate(6deg); } 98% { opacity: 0; transform: translate(calc(var(--cmr-u) * -3), calc(var(--cmr-u) * -16)) scale(1.12) rotate(-4deg); } 100% { opacity: .85; transform: none; }
 }
+/* Mùa hè ngủ thì phe phẩy quạt. */
+.cmr-quat { transform-origin: 75% 73.4%; animation: cmr-quat 2.4s ease-in-out 44 alternate; }
+@keyframes cmr-quat { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
 /* Tỉnh dậy: giật mình bật lên, rồi dụi mắt. */
 .cmr:is([data-viec='giat'], [data-viec='ngacNhien']) .cmr-ca { animation: cmr-giat .7s var(--cmr-em); }
 @keyframes cmr-giat { 0% { transform: scale(1.03, .94); } 26% { transform: translateY(calc(var(--cmr-u) * -15)) scale(.96, 1.06); } 55% { transform: scale(1.05, .93); } 78% { transform: translateY(calc(var(--cmr-u) * -3)); } 100% { transform: none; } }

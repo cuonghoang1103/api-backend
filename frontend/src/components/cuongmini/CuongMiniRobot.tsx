@@ -13,7 +13,8 @@
 import { memo, useId } from 'react';
 import './cuongMiniRobot.css';
 import { useRobot } from './dieuKhienRobot';
-import { Bao, Chan, Hinh, Kem, LapLanh, Lop, Mat, Mieng, MuNoel, Nguc, Phang, TaiNghe, TayVaDo, TuyetVai, type DangRobot, type ViecRobot } from './hinhRobot';
+import { DoCo, DoDau, TuyetVai, doCam, doNgu, nguThayTay, useDo, type DoRobot } from './doDoi';
+import { Bao, Chan, Hinh, Kem, LapLanh, Lop, Mat, Mieng, Nguc, Phang, TaiNghe, TayVaDo, type DangRobot, type ViecRobot } from './hinhRobot';
 
 /**
  * thuong: bình thường · nghi: chờ chữ đầu, chống cằm · noi: chữ đang chảy về, viết vào vở · vui: vừa xong, gật đầu rồi vẫy · vay: chào · mung: ăn mừng ·
@@ -23,7 +24,7 @@ export type CamXucCuongMini = 'thuong' | 'nghi' | 'noi' | 'vui' | 'vay' | 'mung'
 
 const CHOC = new Set<ViecRobot>(['nhot', 'nhay', 'doi', 'chong']);
 
-export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, mu = false }: {
+export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, mu = false, do: doEp }: {
   mood?: CamXucCuongMini;
   /** Bề ngang (px). Cao ≈ 0,98 × ngang. */
   size?: number;
@@ -42,9 +43,12 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
   /** Dáng tĩnh theo số khung: nơi gọi tự lo chuyển động, robot không tự làm gì. */
   dang?: DangRobot;
   khung?: number;
-  /** Đội mũ Noel dù không ở chủ đề mùa đông. */
+  /** Đội mũ Noel khi trang không ở mùa nào có đồ riêng. */
   mu?: boolean;
+  /** Ép một món đồ, hoặc `null` để không đội gì. Bỏ trống = theo `<html data-do>`. */
+  do?: DoRobot | null;
 }) {
+  const theoTrang = useDo(doEp); const doDang = theoTrang ?? (mu && doEp === undefined ? 'noel' : null);
   const u = `cmr${useId().replace(/:/g, '')}`; const yen = tinh || !!dang;
   const { ref, viec, nhay, liec, bam, su, phanXa } = useRobot({ bat: !yen, choi: !yen && !viecEp && (choi ?? size >= 40), chopMat, ranh: mood0 === 'thuong' && !hover });
   const bamVao = viec && CHOC.has(viec) ? viec : null;
@@ -54,6 +58,8 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
   const h = { mood, viec: v, dang, khung }; const lung = dang === 'truot' && khung === 2; const M8 = 'var(--cmr-outline)';
   /** Không có lớp nào cử động ⇒ gộp mọi lớp vào một svg. Dáng theo khung cũng vậy: mỗi bước của một trò là vẽ lại cả con, một svg nhẹ hơn mười lớp nhiều lần. */
   const phang = !!dang || (tinh && !v && (mood === 'thuong' || mood === 'vui' || mood === 'vay'));
+  /** Đứng rảnh thì cầm đồ của mùa; ngủ thì có kiểu ngủ của mùa. */
+  const rongTay = !v && !dang && (mood === 'thuong' || mood === 'nghe'); const camGi = rongTay ? doCam(doDang) : null; const nguGi = !dang && (v === 'ngu' || (!v && mood === 'ngu')) ? doNgu(doDang) : null;
   const than = (
     <>
       {!dang && <Lop c="cmr-bong-chan"><ellipse cx="84" cy="158.5" rx="33" ry="4.6" fill={M8} opacity=".24" /></Lop>}
@@ -63,7 +69,6 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
             <linearGradient id={`${u}may`} x1="60" y1="8" x2="104" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#b6c2ff" /><stop offset=".5" stopColor="#8f9ff7" /><stop offset="1" stopColor="#7384ef" /></linearGradient>
             <linearGradient id={`${u}man`} x1="60" y1="47" x2="100" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#262f5e" /><stop offset="1" stopColor="#141937" /></linearGradient>
             <linearGradient id={`${u}than`} x1="70" y1="100" x2="98" y2="142" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#7c8cf6" /><stop offset="1" stopColor="#5a6ae4" /></linearGradient>
-            <linearGradient id={`${u}mu`} x1="60" y1="-10" x2="110" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#f2616d" /><stop offset="1" stopColor="#c02f45" /></linearGradient>
           </defs>
           <Chan dang={dang} khung={khung} /><rect x="50" y="101" width="68" height="42" rx="19" fill={`url(#${u}than)`} />{!lung && <rect x="61.5" y="110.5" width="45" height="21.5" rx="8.6" fill="#161b3a" />}
         </Hinh>
@@ -74,17 +79,19 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
             <path d="M34 50 Q38 37 51 35.4 Q55 24 66 18.6" stroke="#dfe5ff" strokeWidth="5.4" strokeLinecap="round" fill="none" opacity=".75" />
             {!lung && <><rect x="35.5" y="46.5" width="97" height="58" rx="25" fill={`url(#${u}man)`} stroke={M8} strokeWidth="3" /><ellipse cx="48.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".3" /><ellipse cx="119.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".3" /></>}
           </Hinh>
-          <Mat {...h} nhay={nhay} /><Mieng {...h} /><MuNoel u={u} />{(v === 'taiNghe' || v === 'nhunNhay') && <TaiNghe />}
+          <Mat {...h} nhay={nhay} /><Mieng {...h} /><DoDau d={doDang} u={u} lung={lung} />{(v === 'taiNghe' || v === 'nhunNhay') && <TaiNghe />}
         </Bao>
-        <TayVaDo {...h} />
+        <DoCo d={doDang} lung={lung} tayCo={!!camGi} />
+        {rongTay && camGi ? camGi : nguGi && nguThayTay(doDang) ? null : <TayVaDo {...h} />}
+        {nguGi}
         <Kem mood={mood} viec={v} />
-        {!v && !dang && (mood === 'thuong' || mood === 'ngu' || mood === 'buon') && <TuyetVai />}
+        {!v && !dang && doDang === 'noel' && (mood === 'thuong' || mood === 'ngu' || mood === 'buon') && <TuyetVai />}
       </Bao>
       {!dang && (mood === 'vui' || mood === 'mung' || v === 'nhay' || v === 'tuyet' || v === 'coVu' || v === 'nhayMat') && !tinh && <LapLanh />}
     </>
   );
   return (
-    <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-liec={liec ?? undefined} data-tinh={yen || undefined} data-mu={mu || undefined} style={{ width: size, height: Math.round(size * 0.98), ['--cmr-u' as string]: `${size / 168}px` }}
+    <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-liec={liec ?? undefined} data-tinh={yen || undefined} data-mac={doDang ?? undefined} style={{ width: size, height: Math.round(size * 0.98), ['--cmr-u' as string]: `${size / 168}px` }}
       onPointerDown={bam} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
       {phang ? <Phang.Provider value><svg viewBox="0 0 168 165" focusable="false" aria-hidden>{than}</svg></Phang.Provider> : than}
     </span>

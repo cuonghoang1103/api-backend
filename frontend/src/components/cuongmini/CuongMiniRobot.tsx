@@ -10,10 +10,10 @@
  * Hoạt hình chỉ dùng transform và opacity, đặt trên thẻ span xếp lớp (không bao giờ trên phần tử trong svg), dừng khi khuất màn hình hoặc đổi tab, tắt hẳn khi máy đặt giảm chuyển động.
  * SVG nội tuyến, không ảnh, không Lottie: không có khoảnh khắc nào trống (so-loi.md 17/11).
  */
-import { useId } from 'react';
+import { memo, useId } from 'react';
 import './cuongMiniRobot.css';
 import { useRobot } from './dieuKhienRobot';
-import { Bao, Chan, Hinh, LapLanh, Lop, Mat, Mieng, MuNoel, Nguc, Phang, TaiNghe, TayVaDo, TuyetVai, type DangRobot, type ViecRobot } from './hinhRobot';
+import { Bao, Chan, Hinh, Kem, LapLanh, Lop, Mat, Mieng, MuNoel, Nguc, Phang, TaiNghe, TayVaDo, TuyetVai, type DangRobot, type ViecRobot } from './hinhRobot';
 
 /**
  * thuong: bình thường · nghi: chờ chữ đầu, chống cằm · noi: chữ đang chảy về, viết vào vở · vui: vừa xong, gật đầu rồi vẫy · vay: chào · mung: ăn mừng ·
@@ -21,7 +21,9 @@ import { Bao, Chan, Hinh, LapLanh, Lop, Mat, Mieng, MuNoel, Nguc, Phang, TaiNghe
  */
 export type CamXucCuongMini = 'thuong' | 'nghi' | 'noi' | 'vui' | 'vay' | 'mung' | 'nghe' | 'ngu' | 'boiRoi' | 'lo' | 'matMang' | 'buon';
 
-export function CuongMiniRobot({ mood = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, mu = false }: {
+const CHOC = new Set<ViecRobot>(['nhot', 'nhay', 'doi', 'chong']);
+
+export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, mu = false }: {
   mood?: CamXucCuongMini;
   /** Bề ngang (px). Cao ≈ 0,98 × ngang. */
   size?: number;
@@ -44,10 +46,14 @@ export function CuongMiniRobot({ mood = 'thuong', size = 64, hover = false, chop
   mu?: boolean;
 }) {
   const u = `cmr${useId().replace(/:/g, '')}`; const yen = tinh || !!dang;
-  const { ref, viec, nhay, bam } = useRobot({ bat: !yen, choi: !yen && !viecEp && (choi ?? size >= 40), chopMat, ranh: mood === 'thuong' && !hover });
-  const v = dang ? null : viecEp ?? (mood === 'thuong' ? (viec === 'nhot' || viec === 'nhay' ? viec : hover ? 'vay' : viec) : null);
+  const { ref, viec, nhay, bam, su, phanXa } = useRobot({ bat: !yen, choi: !yen && !viecEp && (choi ?? size >= 40), chopMat, ranh: mood0 === 'thuong' && !hover });
+  const bamVao = viec && CHOC.has(viec) ? viec : null;
+  const v = dang ? null : viecEp ?? su ?? (mood0 === 'thuong' ? bamVao ?? phanXa ?? (hover ? 'vay' : viec) : null);
+  /** Đang diễn chuyện vừa xảy ra thì mặt mũi theo chuyện đó, không theo trạng thái trả lời. */
+  const mood: CamXucCuongMini = su && !dang ? 'thuong' : mood0;
   const h = { mood, viec: v, dang, khung }; const lung = dang === 'truot' && khung === 2; const M8 = 'var(--cmr-outline)';
-  const phang = tinh && !dang && !v && (mood === 'thuong' || mood === 'vui' || mood === 'vay'); // lúc nghỉ không có lớp nào xoay
+  /** Không có lớp nào cử động ⇒ gộp mọi lớp vào một svg. Dáng theo khung cũng vậy: mỗi bước của một trò là vẽ lại cả con, một svg nhẹ hơn mười lớp nhiều lần. */
+  const phang = !!dang || (tinh && !v && (mood === 'thuong' || mood === 'vui' || mood === 'vay'));
   const than = (
     <>
       {!dang && <Lop c="cmr-bong-chan"><ellipse cx="84" cy="158.5" rx="33" ry="4.6" fill={M8} opacity=".24" /></Lop>}
@@ -68,12 +74,13 @@ export function CuongMiniRobot({ mood = 'thuong', size = 64, hover = false, chop
             <path d="M34 50 Q38 37 51 35.4 Q55 24 66 18.6" stroke="#dfe5ff" strokeWidth="5.4" strokeLinecap="round" fill="none" opacity=".75" />
             {!lung && <><rect x="35.5" y="46.5" width="97" height="58" rx="25" fill={`url(#${u}man)`} stroke={M8} strokeWidth="3" /><ellipse cx="48.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".5" /><ellipse cx="119.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".5" /></>}
           </Hinh>
-          <Mat {...h} nhay={nhay} /><Mieng {...h} /><MuNoel u={u} />{v === 'taiNghe' && <TaiNghe />}
+          <Mat {...h} nhay={nhay} /><Mieng {...h} /><MuNoel u={u} />{(v === 'taiNghe' || v === 'nhunNhay') && <TaiNghe />}
         </Bao>
         <TayVaDo {...h} />
+        <Kem mood={mood} viec={v} />
         {!v && !dang && (mood === 'thuong' || mood === 'ngu' || mood === 'buon') && <TuyetVai />}
       </Bao>
-      {!dang && (mood === 'vui' || mood === 'mung' || v === 'nhay' || v === 'tuyet') && !tinh && <LapLanh />}
+      {!dang && (mood === 'vui' || mood === 'mung' || v === 'nhay' || v === 'tuyet' || v === 'coVu' || v === 'nhayMat') && !tinh && <LapLanh />}
     </>
   );
   return (
@@ -82,6 +89,6 @@ export function CuongMiniRobot({ mood = 'thuong', size = 64, hover = false, chop
       {phang ? <Phang.Provider value><svg viewBox="0 0 168 165" focusable="false" aria-hidden>{than}</svg></Phang.Provider> : than}
     </span>
   );
-}
+});
 
 export default CuongMiniRobot;

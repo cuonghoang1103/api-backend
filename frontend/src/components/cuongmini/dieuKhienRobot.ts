@@ -4,17 +4,33 @@
  * Nhịp sống của CuongMini: chớp mắt, việc nhỏ lúc rảnh, nhìn theo chuột, bị chọc thì nhột.
  * Cả trang chỉ có MỘT con diễn cùng lúc, MỘT trình nghe chuột, MỘT IntersectionObserver. Khuất màn hình hoặc đổi tab thì không hẹn giờ nào chạy.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { MAN_YEN, khopTienTo } from '../../lib/chuDeMua/logic';
+import { dangCuon, dungRobot, khiNgungCuon, laKhuya, themRobot, useGiacQuan } from './giacQuan';
+import { doMay, docMuc, ngheMuc } from './mucMay';
 import type { ViecRobot } from './hinhRobot';
 
-const DAI: Record<ViecRobot, number> = { vay: 2200, cacao: 4200, sach: 5200, taiNghe: 5200, tuyet: 3800, ngap: 2600, nhot: 1100, nhay: 1100 };
-/** Việc lúc rảnh, chọn ngẫu nhiên, không lặp lại việc vừa làm. Hứng tuyết chỉ có trong chủ đề mùa đông. */
-export function chonViec(truoc: ViecRobot | null, muaDong: boolean, ngau = Math.random()): ViecRobot {
-  const ds = (['vay', 'cacao', 'sach', 'taiNghe', 'ngap', ...(muaDong ? ['tuyet' as const] : [])] as ViecRobot[]).filter((x) => x !== truoc);
+const DAI: Record<ViecRobot, number> = { vay: 2200, cacao: 4200, sach: 5200, taiNghe: 5200, tuyet: 3800, ngap: 2600, nhot: 1100, nhay: 1100, nhayMat: 1900, nhunNhay: 5200, chupAnh: 3800, bongBong: 5200, khuya: 5600, ngacNhien: 1500, doi: 3200, chong: 3200, coVu: 3200, ngai: 3200, ruHoc: 4800, toMo: 2600, bitMat: 2600, viet: 6000, ngu: 8000, giat: 700, dui: 1900 };
+export interface CanhQuanh { dong?: boolean; khuya?: boolean; nhac?: boolean; em?: boolean }
+/** Việc lúc rảnh, chọn ngẫu nhiên, không lặp lại việc vừa làm. Hứng tuyết chỉ có mùa đông; khuya thì buồn ngủ; đang có nhạc thì chủ yếu nhún nhảy; trang học và phòng ôn chỉ có trò êm. */
+export function chonViec(truoc: ViecRobot | null, { dong, khuya, nhac, em }: CanhQuanh, ngau = Math.random()): ViecRobot {
+  const goc: ViecRobot[] = em ? ['sach', 'viet', 'ngap'] : nhac ? ['nhunNhay', 'taiNghe', 'nhunNhay', 'vay', 'nhunNhay'] : khuya ? ['khuya', 'ngap', 'cacao', 'khuya', 'sach'] : ['vay', 'cacao', 'sach', 'taiNghe', 'ngap', 'nhayMat', 'chupAnh', 'bongBong'];
+  const ds = (dong && !nhac && !em ? [...goc, 'tuyet' as const] : goc).filter((x) => x !== truoc);
   return ds[Math.min(ds.length - 1, Math.floor(ngau * ds.length))];
 }
-/** Nghỉ giữa hai việc (ms): thưa, để không làm rối mắt người đang đọc. */
-export const nghiGiua = (dau: boolean, ngau = Math.random()) => (dau ? 6_000 + ngau * 6_000 : 18_000 + ngau * 22_000);
+/** Bị chọc: hai lần đầu thì nhột, lần ba nhảy lên, chọc nữa thì dỗi phồng má, chọc mãi thì chóng mặt. */
+export const viecKhiBam = (lan: number): ViecRobot => (lan >= 7 ? 'chong' : lan >= 4 ? 'doi' : lan === 3 ? 'nhay' : 'nhot');
+/** Nghỉ trước việc kế tiếp (ms). Cộng với độ dài mỗi trò thì cứ 15 tới 25 giây đổi một trò; trang học thưa hơn cho đỡ rối mắt. */
+export const nghiGiua = (dau: boolean, ngau = Math.random(), em = false) => (em ? 24_000 + ngau * 16_000 : dau ? 9_000 + ngau * 4_000 : 10_000 + ngau * 8_000);
+/** Trang học, phòng thi, trình đọc sách. */
+export const trangEm = (duong: string) => duong.startsWith('/exam') || khopTienTo(duong, MAN_YEN);
+
+/** Trò diễn bằng cảnh riêng trên nút trợ lý (chuDeMua/v2/TroTrenNut): nạp muộn, có thì xen vào lịch chung nên không bao giờ hai trò cùng lúc. */
+export interface TroNgoai { ds: readonly string[]; /** bắt đầu diễn, trả về độ dài (ms) */ choi: (t: string) => number; thoi: () => void }
+let troNgoai: TroNgoai | null = null; let luot = 0;
+/** Xen kẽ: một trò có cảnh, một việc nhỏ; các trò có cảnh đi lần lượt để trong một phút đầu ai cũng thấy đủ loại. */
+export const troKeTiep = (lan: number, ds: readonly string[]): string | null => (ds.length && lan % 2 === 0 ? ds[(lan / 2) % ds.length] : null);
+export const datTroNgoai = (x: TroNgoai | null) => { troNgoai = x; };
 /** Mắt lệch theo con trỏ, phần trăm bề ngang/cao của robot. Xa quá 520px thì nhìn thẳng. */
 export function huongNhin(dx: number, dy: number): [number, number] {
   const d = Math.hypot(dx, dy); if (d < 1 || d > 520) return [0, 0]; const k = Math.min(1, d / 90);
@@ -29,7 +45,7 @@ const capNhat = () => {
   raf = 0;
   for (const el of mat) {
     const n = el.querySelector<HTMLElement>('.cmr-nhin'); if (!n) continue; const b = el.getBoundingClientRect();
-    const [x, y] = huongNhin(cx - (b.left + b.width / 2), cy - (b.top + b.height * 0.46)); const t = `translate(${x}%, ${y}%)`; if (n.style.transform !== t) n.style.transform = t;
+    const dx = cx - (b.left + b.width / 2); const dy = cy - (b.top + b.height * 0.46); if (Math.hypot(dx, dy) < 150) dungRobot(); const [x, y] = huongNhin(dx, dy); const t = `translate(${x}%, ${y}%)`; if (n.style.transform !== t) n.style.transform = t;
   }
 };
 const chuot = (e: PointerEvent) => { if (e.pointerType === 'touch') return; cx = e.clientX; cy = e.clientY; if (!raf) raf = requestAnimationFrame(capNhat); };
@@ -40,40 +56,47 @@ function theoMat(el: HTMLElement): () => void {
 
 export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boolean; chopMat: boolean; ranh: boolean }) {
   const ref = useRef<HTMLSpanElement>(null); const [viec, datViec] = useState<ViecRobot | null>(null); const [nhay, datNhay] = useState(false); const [hien, datHien] = useState(false);
-  const truoc = useRef<ViecRobot | null>(null); const dau = useRef(true); const hen = useRef<number | undefined>(undefined); const lan = useRef(0);
+  const truoc = useRef<ViecRobot | null>(null); const dau = useRef(true); const hen = useRef<number | undefined>(undefined); const lan = useRef(0); const lucBam = useRef(0);
+
+  const nhe = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const) === 'nhe'; const gq = useGiacQuan(choi); const thuc = gq.giac === 'thuc' && !gq.su && !gq.go && !gq.matKhau; const { nhac } = gq;
 
   // Có đang thấy không: ngoài màn hình hoặc tab ẩn thì mọi hoạt hình dừng (data-dung) và không hẹn giờ.
   useEffect(() => {
     const el = ref.current; if (!el || !bat) return undefined; let trong = false;
-    const xet = () => { const h = trong && !document.hidden; el.dataset.dung = h ? '0' : '1'; datHien(h); };
+    const xet = () => { const h = trong && !document.hidden; el.dataset.dung = h ? '0' : '1'; khiNgungCuon(el, () => datHien(h)); };
     if (typeof IntersectionObserver === 'undefined') { trong = true; xet(); } else { io ??= new IntersectionObserver((ds) => ds.forEach((x) => thay.get(x.target)?.(x.isIntersecting))); thay.set(el, (c) => { trong = c; xet(); }); io.observe(el); }
-    document.addEventListener('visibilitychange', xet);
-    return () => { document.removeEventListener('visibilitychange', xet); io?.unobserve(el); thay.delete(el); };
+    document.addEventListener('visibilitychange', xet); const bo = themRobot(el); doMay();
+    return () => { bo(); document.removeEventListener('visibilitychange', xet); io?.unobserve(el); thay.delete(el); };
   }, [bat]);
 
   useEffect(() => {
     if (!hien || !chopMat || giam()) return undefined; let a = 0; let b = 0;
-    const lap = () => { a = window.setTimeout(() => { datNhay(true); b = window.setTimeout(() => { datNhay(false); lap(); }, 130); }, 3200 + Math.random() * 2800); }; lap();
+    const lap = () => { a = window.setTimeout(() => { datNhay(true); b = window.setTimeout(() => { datNhay(false); lap(); }, 130); }, Math.random() < 0.22 ? 260 : 2600 + Math.random() * 3000); }; lap(); // thỉnh thoảng chớp đôi
     return () => { window.clearTimeout(a); window.clearTimeout(b); datNhay(false); };
   }, [hien, chopMat]);
 
   useEffect(() => { if (!hien || !choi || !ranh || giam() || !ref.current || window.matchMedia?.('(pointer: coarse)').matches) return undefined; return theoMat(ref.current); }, [hien, choi, ranh]);
 
   useEffect(() => {
-    if (!hien || !choi || !ranh || giam()) return undefined;
+    if (!hien || !choi || !ranh || !thuc || nhe || giam()) return undefined;
     const toi = {}; let a = 0; let b = 0;
     const lap = () => { a = window.setTimeout(() => {
-      if (dangDien) { lap(); return; }
-      const v = chonViec(truoc.current, document.documentElement.dataset.mua === 'dong'); truoc.current = v; dau.current = false; dangDien = toi; datViec(v);
+      if (dangDien || dangCuon()) { a = window.setTimeout(lap, 1500); return; }
+      const em = trangEm(window.location.pathname); const ngoai = !em && !nhac && ref.current?.closest('.cmr-fab') ? troNgoai : null;
+      const tro = ngoai ? troKeTiep(luot, ngoai.ds) : null; luot += 1;
+      if (ngoai && tro) { dau.current = false; dangDien = toi; b = window.setTimeout(() => { dangDien = null; lap(); }, ngoai.choi(tro)); return; }
+      const v = chonViec(truoc.current, { dong: document.documentElement.dataset.mua === 'dong', khuya: laKhuya(), nhac, em }); truoc.current = v; dau.current = false; dangDien = toi; datViec(v);
       b = window.setTimeout(() => { datViec(null); dangDien = null; lap(); }, DAI[v]);
-    }, nghiGiua(dau.current)); }; lap();
-    return () => { window.clearTimeout(a); window.clearTimeout(b); if (dangDien === toi) dangDien = null; datViec(null); };
-  }, [hien, choi, ranh]);
+    }, nghiGiua(dau.current, Math.random(), trangEm(window.location.pathname))); }; lap();
+    return () => { window.clearTimeout(a); window.clearTimeout(b); if (dangDien === toi) { dangDien = null; troNgoai?.thoi(); } datViec(null); };
+  }, [hien, choi, ranh, thuc, nhac, nhe]);
 
   const bam = useCallback(() => {
-    if (!choi || giam()) return; const v: ViecRobot = (lan.current += 1) % 3 === 0 ? 'nhay' : 'nhot';
+    if (!choi || giam()) return; const gio = Date.now(); lan.current = gio - lucBam.current < 5000 ? lan.current + 1 : 1; lucBam.current = gio; const v = viecKhiBam(lan.current);
     window.clearTimeout(hen.current); datViec(v); hen.current = window.setTimeout(() => datViec(null), DAI[v]);
   }, [choi]);
   useEffect(() => () => window.clearTimeout(hen.current), []);
-  return { ref, viec, nhay, bam };
+  /* Phản xạ với chuyện quanh trang, xếp theo thứ tự ưu tiên. `su` (được cảm ơn, làm đúng quiz) ngắt cả lúc đang nghĩ hoặc đang trả lời. */
+  const phanXa: ViecRobot | null = gq.matKhau ? 'bitMat' : gq.giac !== 'thuc' ? gq.giac : gq.go ? 'toMo' : null;
+  return { ref, viec, nhay, bam, su: gq.su, phanXa };
 }

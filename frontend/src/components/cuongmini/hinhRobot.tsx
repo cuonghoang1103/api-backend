@@ -10,22 +10,24 @@ import { createContext, useContext, type ReactNode } from 'react';
 import type { CamXucCuongMini } from './CuongMiniRobot';
 
 /** Việc nhỏ lúc rảnh (dieuKhienRobot.ts chọn) và lúc bị chọc. */
-export type ViecRobot = 'vay' | 'cacao' | 'sach' | 'taiNghe' | 'tuyet' | 'ngap' | 'nhot' | 'nhay';
-/** Dáng đứng yên theo số khung, cho nơi tự lo chuyển động (cảnh mùa đông). Số khung: dapTuyet 0..3 · truot 0..2 · ngoi 0..1 · hungTuyet 0..3. */
-export type DangRobot = 'dapTuyet' | 'truot' | 'ngoi' | 'hungTuyet';
+export type ViecRobot = 'vay' | 'cacao' | 'sach' | 'taiNghe' | 'tuyet' | 'ngap' | 'nhot' | 'nhay'
+  /* lúc rảnh */ | 'nhayMat' | 'nhunNhay' | 'chupAnh' | 'bongBong' | 'khuya' | 'viet'
+  /* phản xạ (giacQuan.ts) */ | 'ngu' | 'giat' | 'dui' | 'toMo' | 'bitMat' | 'doi' | 'chong' | 'coVu' | 'ngacNhien' | 'ngai' | 'ruHoc';
+/** Dáng đứng yên theo số khung, cho nơi tự lo chuyển động (cảnh mùa đông). Số khung: dapTuyet 0..3 · truot 0..2 · ngoi 0..1 · hungTuyet 0..3 · nem 0 lấy đà, 1 ném · cam 0 giơ cao, 1 ngang ngực (nơi gọi tự vẽ thứ được cầm). */
+export type DangRobot = 'dapTuyet' | 'truot' | 'ngoi' | 'hungTuyet' | 'nem' | 'cam';
 export interface HinhProps { mood: CamXucCuongMini; viec: ViecRobot | null; dang?: DangRobot; khung?: number }
 
 /** Con đứng yên (avatar trong danh sách, có khi hàng trăm con) gộp mọi lớp vào MỘT svg cho nhẹ trang. */
 export const Phang = createContext(false);
 export const Hinh = ({ children }: { children: ReactNode }) => (useContext(Phang) ? <>{children}</> : <svg viewBox="0 0 168 165" focusable="false" aria-hidden>{children}</svg>);
-export const Bao = ({ c, children, style }: { c: string; children: ReactNode; style?: { transform: string } }) => (useContext(Phang) ? <g data-lop={c || undefined}>{children}</g> : <span className={c} style={style}>{children}</span>);
+export const Bao = ({ c, children, style }: { c: string; children: ReactNode; style?: { transform: string } }) => (useContext(Phang) ? <g data-lop={c || undefined} transform={style ? style.transform.replace('deg)', ' 84 104)') : undefined}>{children}</g> : <span className={c} style={style}>{children}</span>);
 export const Lop = ({ c, children }: { c: string; children: ReactNode }) => <Bao c={`cmr-lop ${c}`.trim()}><Hinh>{children}</Hinh></Bao>;
 
 const M = 'var(--cmr-eye)'; const NET = { stroke: M, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const;
 const Doi = ({ ve }: { ve: (x: number, s: 1 | -1) => ReactNode }) => <>{ve(65, -1)}{ve(103, 1)}</>;
-/** Mắt nửa vầng, mí hơi cong, đáy tròn: nét riêng của CuongMini. `cao` 0..1 = mở tới đâu. */
-const nua = (x: number, cao = 1) => { const y = 74 + (1 - cao) * 8; const h = 3 + 3.4 * cao; return `M${x - 12.4} ${y} C${x - 12.4} ${y - h * 0.74} ${x - 9} ${y - h * 0.94} ${x} ${y - h} C${x + 9} ${y - h * 0.94} ${x + 12.4} ${y - h * 0.74} ${x + 12.4} ${y} v${2.6 * cao} a12.4 12.4 0 0 1 -24.8 0 z`; };
-const Sang = ({ x }: { x: number }) => <><circle cx={x - 4.6} cy="76" r="3.1" fill="#fff" opacity=".92" /><circle cx={x + 4.8} cy="82.6" r="1.5" fill="#fff" opacity=".6" /></>;
+/** Mắt nhỏ, tròn mềm. `cao` 0..1 = mở tới đâu; lim dim thì mí trên phẳng xuống. 24/12/2026: chủ web chê mắt to mở trừng, đừng vẽ to lại. */
+const nua = (x: number, cao = 1) => (cao > 0.9 ? `M${x - 7.4} 77 a7.4 8.8 0 1 1 14.8 0 a7.4 8.8 0 1 1 -14.8 0 z` : `M${x - 7.8} ${82 - 8 * cao} Q${x} ${79.4 - 8.6 * cao} ${x + 7.8} ${82 - 8 * cao} a7.8 ${3.4 + 6.6 * cao} 0 0 1 -15.6 0 z`);
+const Sang = ({ x }: { x: number }) => <><circle cx={x - 2.4} cy="73.6" r="2.5" fill="#fff" opacity=".95" /><circle cx={x + 2.6} cy="80.4" r="1.2" fill="#fff" opacity=".65" /></>;
 const cong = (y1: number, y2: number, w: number) => <Doi ve={(x) => <path key={x} d={`M${x - 10.3} ${y1} Q${x} ${y2} ${x + 10.3} ${y1}`} {...NET} strokeWidth={w} />} />;
 
 export function Mat({ mood, viec, dang, khung = 0, nhay }: HinhProps & { nhay: boolean }) {
@@ -33,39 +35,58 @@ export function Mat({ mood, viec, dang, khung = 0, nhay }: HinhProps & { nhay: b
   const nhan = <Lop c=""><Doi ve={(x, s) => <path key={x} d={`M${x + 8 * s} 70 L${x - 7 * s} 77 L${x + 8 * s} 84`} {...NET} strokeWidth="5.5" />} /></Lop>;
   if (dang) {
     if (dang === 'truot') return khung === 2 ? null : cuoi;
+    if ((dang === 'nem' && khung === 1) || dang === 'cam') return cuoi;
     if ((dang === 'dapTuyet' && khung === 3) || (dang === 'ngoi' && khung === 1)) return cuoi;
     if (dang === 'hungTuyet' && khung === 2) return nhan;
     if (dang === 'hungTuyet' && khung === 3) return <Lop c=""><Doi ve={(x) => <path key={x} d={`M${x} 77 m-1.5 0 a2 2 0 1 1 3.6 1.6 a5 5 0 1 1 -7.4 -4 a8.6 8.6 0 1 1 3.6 12.8`} {...NET} strokeWidth="3" />} /></Lop>;
-    const lech = dang === 'dapTuyet' ? `translate(${khung % 2 ? 3 : -3} 4)` : dang === 'hungTuyet' ? 'translate(2 -5)' : 'translate(0 2)';
+    const lech = dang === 'dapTuyet' ? `translate(${khung % 2 ? 3 : -3} 4)` : dang === 'hungTuyet' ? 'translate(2 -4)' : dang === 'nem' ? 'translate(-4 -2)' : 'translate(0 2)';
     return <Lop c=""><g transform={lech}><Doi ve={(x) => <g key={x}><path d={nua(x, dang === 'hungTuyet' && khung === 1 ? 0.5 : 1)} fill={M} />{!(dang === 'hungTuyet' && khung === 1) && <Sang x={x} />}</g>} /></g></Lop>;
   }
   if (viec === 'nhot') return nhan;
+  if (viec === 'ngu' || (mood === 'ngu' && !viec)) return nham;
+  if (viec === 'coVu' || viec === 'nhunNhay' || viec === 'viet') return cuoi;
+  if (viec === 'ngai') return <Lop c=""><Doi ve={(x, s) => <path key={x} d={`M${x - 9} ${80 + s} Q${x} 73 ${x + 9} ${80 - s}`} {...NET} strokeWidth="5" />} /></Lop>;
+  if (viec === 'chong') return <Doi ve={(x, s) => <Lop key={x} c={s === 1 ? 'cmr-xoay cmr-xoay1' : 'cmr-xoay'}><path d={`M${x} 77 m-1.5 0 a2 2 0 1 1 3.6 1.6 a5 5 0 1 1 -7.4 -4 a8.6 8.6 0 1 1 3.6 12.8`} {...NET} strokeWidth="3.4" /></Lop>} />;
+  if (viec === 'doi') return <Lop c=""><g transform="translate(-3 1)"><Doi ve={(x, s) => <g key={x}><path d={nua(x, 0.62)} fill={M} /><path d={`M${x - 9 * s} 69 L${x + 9 * s} 62.5`} {...NET} strokeWidth="4.2" /></g>} /></g></Lop>;
+  if (viec === 'dui') return <Lop c=""><path d="M55.7 78.5 Q65 83.5 74.3 78.5" {...NET} strokeWidth="5" /><path d={nua(103, 0.5)} fill={M} /></Lop>;
+  if (viec === 'khuya') return <Lop c=""><Doi ve={(x, s) => <g key={x}><path d={nua(x, 0.36)} fill={M} /><path d={`M${x - 7 * s} 67 L${x + 7 * s} 69.4`} {...NET} strokeWidth="3" opacity=".7" /></g>} /></Lop>;
+  if (viec === 'nhayMat') return <Lop c=""><path d={nua(65)} fill={M} /><Sang x={65} /><path d="M93.7 80 Q103 70.5 112.3 80" {...NET} strokeWidth="5.4" /></Lop>;
+  if (viec === 'chupAnh') return <Lop c=""><path d="M55.7 77 Q65 83 74.3 77" {...NET} strokeWidth="5" /><path d={nua(103)} fill={M} /></Lop>;
+  if (viec === 'ngacNhien' || viec === 'giat') return <Lop c=""><Doi ve={(x) => <g key={x}><path d={nua(x)} fill={M} /><Sang x={x} /><path d={`M${x - 7.5} 62.6 Q${x} 57 ${x + 7.5} 62.6`} {...NET} strokeWidth="3.4" opacity=".85" /></g>} /></Lop>;
+  if (viec === 'toMo') return <Lop c="cmr-liec"><Doi ve={(x, s) => <g key={x}><path d={nua(x)} fill={M} /><Sang x={x} />{s === 1 && <path d={`M${x - 7.5} 63.5 Q${x} 58 ${x + 7.5} 62`} {...NET} strokeWidth="3.4" opacity=".85" />}</g>} /></Lop>;
   if (viec === 'ngap') return <Lop c="">{cong(79.5, 73.5, 4.8)}</Lop>;
   if (viec === 'cacao' || viec === 'taiNghe') return nham;
   if (viec === 'vay' || viec === 'nhay' || mood === 'vui' || mood === 'vay' || mood === 'mung' || mood === 'noi') return cuoi;
-  if (mood === 'ngu' || nhay) return nham;
+  if (nhay) return nham;
   if (mood === 'buon' || mood === 'matMang' || mood === 'lo' || mood === 'boiRoi') return (<Lop c=""><Doi ve={(x, s) => (<g key={x}>
     <path d={nua(x, mood === 'boiRoi' && s === 1 ? 0.6 : 0.88)} fill={M} />{!(mood === 'boiRoi' && s === 1) && <g transform="translate(0 1.6)"><Sang x={x} /></g>}
     <path d={mood === 'boiRoi' ? (s === 1 ? `M${x - 8} 62.5 Q${x} 56.5 ${x + 9} 60.5` : `M${x - 8} 62.5 L${x + 8} 62.5`) : `M${x - 9 * s} 59.5 L${x + 8 * s} 64`} {...NET} strokeWidth="3.6" opacity=".85" />
   </g>)} /></Lop>);
   if (viec === 'sach') return <Lop c="cmr-doc"><Doi ve={(x) => <path key={x} d={nua(x, 0.5)} fill={M} />} /></Lop>;
-  return <Lop c="cmr-nhin"><Doi ve={(x) => <g key={x}><path d={nua(x, mood === 'nghi' ? 0.86 : 1)} fill={M} /><Sang x={x} /></g>} /></Lop>;
+  return <Lop c="cmr-nhin"><Doi ve={(x) => <g key={x}><path d={nua(x)} fill={M} /><Sang x={x} /></g>} /></Lop>;
 }
 
 export function Mieng({ mood, viec, dang, khung = 0 }: HinhProps) {
-  const to = 'M76.5 89 h15 a7.5 7.5 0 0 1 -15 0 z'; const cuoi = <Lop c=""><path d="M78 92 Q84 97.4 90 92" {...NET} strokeWidth="3.4" /></Lop>;
+  const to = 'M76.5 89 h15 a7.5 7.5 0 0 1 -15 0 z'; const cuoi = <Lop c=""><path d="M76.6 90.6 Q84 98.4 91.4 90.6" {...NET} strokeWidth="3.6" /></Lop>;
   if (dang) {
     if (dang === 'truot') return khung === 2 ? null : <Lop c=""><path d={to} fill={M} /></Lop>;
     if (dang === 'dapTuyet') return khung === 3 ? <Lop c=""><path d={to} fill={M} /></Lop> : cuoi;
     if (dang === 'hungTuyet') return <Lop c="">{khung === 0 ? <><path d={to} fill={M} /><ellipse cx="84" cy="96" rx="4.2" ry="3" fill="#ff9db5" /></> : khung === 1 ? <path d="M80 95 q2 -3 4 0 q2 3 4 0" {...NET} strokeWidth="3.2" /> : khung === 2 ? <ellipse cx="84" cy="93" rx="7" ry="6" fill={M} /> : <path d="M78 95 q3 -4 6 0 q3 4 6 0" {...NET} strokeWidth="3.2" />}</Lop>;
+    if (dang === 'nem' && khung === 1) return <Lop c=""><path d={to} fill={M} /></Lop>;
     return cuoi;
   }
   if (viec === 'ngap') return <Lop c="cmr-ngap"><ellipse cx="84" cy="93" rx="6" ry="5.5" fill={M} /></Lop>;
+  if (viec === 'ngu' || (mood === 'ngu' && !viec)) return <Lop c="cmr-tho"><ellipse cx="84" cy="93.5" rx="3.6" ry="3" fill={M} /></Lop>;
+  if (viec === 'doi') return <Lop c="cmr-phong"><circle cx="50" cy="91" r="10.5" fill="#ff9db5" opacity=".92" /><circle cx="117" cy="91" r="10.5" fill="#ff9db5" opacity=".92" /><path d="M78.5 95.5 Q83 90 87.5 95.5" {...NET} strokeWidth="3.8" /></Lop>;
+  if (viec === 'chong') return <Lop c=""><path d="M75 94 q3 -4.4 6 0 q3 4.4 6 0 q3 -4.4 6 0" {...NET} strokeWidth="3.4" /></Lop>;
+  if (viec === 'ngai') return <Lop c=""><ellipse cx="51" cy="90" rx="10.5" ry="6.2" fill="#ff86a6" opacity=".85" /><ellipse cx="117" cy="90" rx="10.5" ry="6.2" fill="#ff86a6" opacity=".85" /><path d="M78.5 93.5 q2.75 3.6 5.5 0 q2.75 3.6 5.5 0" {...NET} strokeWidth="3.2" /></Lop>;
+  if (viec === 'ngacNhien' || viec === 'giat' || viec === 'bongBong') return <Lop c=""><ellipse cx="84" cy="94" rx={viec === 'bongBong' ? 3.4 : 4.4} ry={viec === 'bongBong' ? 3.2 : 5} fill={M} /></Lop>;
+  if (viec === 'khuya' || viec === 'dui') return <Lop c=""><path d="M79 94 q2.5 -2.6 5 0 q2.5 2.6 5 0" {...NET} strokeWidth="3" /></Lop>;
+  if (viec === 'coVu' || viec === 'nhunNhay' || viec === 'nhayMat') return <Lop c=""><path d={to} fill={M} /></Lop>;
   if (viec === 'nhot' || viec === 'nhay' || mood === 'mung' || mood === 'vui') return <Lop c=""><path d={to} fill={M} /></Lop>;
   if (mood === 'noi') return <Lop c="cmr-mieng"><path d="M78 90 h12 a6 6 0 0 1 -12 0 z" fill={M} /></Lop>;
   if (mood === 'buon' || mood === 'matMang' || mood === 'lo') return <Lop c=""><path d="M79 96 Q84 91.5 89 96" {...NET} strokeWidth="3.4" /></Lop>;
   if (mood === 'boiRoi' || mood === 'nghi') return <Lop c=""><path d="M81 94 h6.5" {...NET} strokeWidth="3.4" /></Lop>;
-  if (mood === 'ngu') return <><Lop c=""><circle cx="84" cy="94" r="2.4" fill={M} /></Lop><Lop c="cmr-bot"><circle cx="95" cy="93" r="7" fill="#bfe9ff" opacity=".78" /></Lop></>;
   return cuoi;
 }
 
@@ -77,8 +98,9 @@ export function Nguc({ mood, viec, dang, khung }: HinhProps) {
   if (!dang && mood === 'boiRoi') return <Lop c=""><path d="M80 117.4 a4.2 4.2 0 1 1 6 3.9 q-2 .9 -2 2.4" {...t} /><circle cx="84" cy="127.6" r="1.8" fill={M} /></Lop>;
   if (!dang && mood === 'buon') return <><Lop c=""><rect x="70" y="115" width="24" height="13" rx="3.4" {...t} strokeWidth="2.6" /><path d="M97.6 119.4 v4.2" {...t} /></Lop><Lop c="cmr-can"><rect x="73.2" y="118.2" width="4.6" height="6.6" rx="1.2" fill="#ff8f86" /></Lop></>;
   if (!dang && mood === 'matMang') return <Lop c=""><path d="M74 119 Q84 111.5 94 119 M78.4 123.4 Q84 119.4 89.6 123.4" {...t} strokeWidth="2.8" opacity=".5" /><path d="M76 128 L92 113.6" {...t} stroke="#ff8f86" strokeWidth="2.8" /></Lop>;
-  if ((!dang && (mood === 'vui' || mood === 'mung')) || viec === 'nhay' || (dang === 'dapTuyet' && khung === 3)) return <Lop c={dang ? '' : 'cmr-tim'}><path d="M84 128.6 C74 121.4 76.6 113.8 81 114.4 q2.2 .3 3 2.6 q.8 -2.3 3 -2.6 C91.4 113.8 94 121.4 84 128.6 z" fill="#ff9db5" /></Lop>;
-  if (viec === 'taiNghe') return <>{[[72, 84, 96], [78, 90]].map((n, i) => <Lop key={i} c={`cmr-song cmr-song${i}`}>{n.map((x) => <rect key={x} x={x - 1.6} y={x === 84 ? 113.6 : 115.6} width="3.2" height={x === 84 ? 15.6 : 11.6} rx="1.6" fill={M} />)}</Lop>)}</>;
+  if ((!dang && (mood === 'vui' || mood === 'mung')) || viec === 'nhay' || viec === 'ngai' || viec === 'coVu' || (dang === 'dapTuyet' && khung === 3)) return <Lop c={dang ? '' : 'cmr-tim'}><path d="M84 128.6 C74 121.4 76.6 113.8 81 114.4 q2.2 .3 3 2.6 q.8 -2.3 3 -2.6 C91.4 113.8 94 121.4 84 128.6 z" fill="#ff9db5" /></Lop>;
+  if (viec === 'ngu' || (mood === 'ngu' && !viec && !dang)) return <Lop c=""><path d="M88.6 115.4 a7 7 0 1 0 3.4 9.4 a5.6 5.6 0 0 1 -3.4 -9.4 z" fill={M} opacity=".55" /></Lop>;
+  if (viec === 'taiNghe' || viec === 'nhunNhay') return <>{[[72, 84, 96], [78, 90]].map((n, i) => <Lop key={i} c={`cmr-song cmr-song${i}`}>{n.map((x) => <rect key={x} x={x - 1.6} y={x === 84 ? 113.6 : 115.6} width="3.2" height={x === 84 ? 15.6 : 11.6} rx="1.6" fill={M} />)}</Lop>)}</>;
   return <><Lop c=""><path d="M71 116.4 l5.2 4.6 l-5.2 4.6" {...t} strokeWidth="3.4" /></Lop><Lop c={mood === 'noi' && !dang ? 'cmr-nhap' : ''}><rect x="81.5" y="123.2" width="14.5" height="3.4" rx="1.7" fill={M} /></Lop></>;
 }
 
@@ -94,6 +116,8 @@ export function TayVaDo({ mood, viec, dang, khung = 0 }: HinhProps) {
   if (dang === 'truot') return <Lop c=""><Tay d="M46 114 Q32 114 22 106" x={20} y={105} /><Tay d="M122 114 Q136 112 146 102" x={148} y={101} /></Lop>;
   if (dang === 'dapTuyet') return <Lop c="">{khung === 3 ? GIO : khung % 2 ? <><Tay d="M46 114 Q34 118 26 126" x={24} y={128} /><Tay d="M122 114 Q104 124 60 134" x={57} y={135} /></> : <><Tay d="M46 114 Q32 112 20 112" x={18} y={112} /><Tay d="M122 114 Q104 118 64 122" x={60} y={122} /></>}</Lop>;
   if (dang === 'hungTuyet') return <Lop c="">{khung === 0 ? <><Tay d="M47 114 Q33 118 30 104" x={30} y={102} /><Tay d="M121 114 Q136 118 139 102" x={139} y={100} /></> : khung === 2 ? <><Tay d="M47 114 Q38 126 28 134" x={26} y={136} /><Tay d="M121 114 Q130 126 140 134" x={142} y={136} /></> : khung === 1 ? <>{T0}<Tay d="M121 114 Q128 108 108 102" x={104} y={101} /></> : <>{T0}{P0}</>}</Lop>;
+  if (dang === 'nem') return <Lop c="">{khung === 1 ? <><Tay d="M46 114 Q30 106 16 96" x={13} y={94} /><Tay d="M122 114 Q128 122 134 130" x={136} y={132} /></> : <><Tay d="M46 114 Q34 110 24 114" x={22} y={114} /><Tay d="M122 114 Q144 106 146 84" x={146} y={81} /><circle cx="148" cy="67" r="10" fill="#fff" stroke="#8dbdf0" strokeWidth="1.6" /></>}</Lop>;
+  if (dang === 'cam') return <Lop c="">{T0}{khung === 1 ? <Tay d="M121 114 Q134 120 124 108" x={123} y={106} /> : <Tay d="M122 114 Q138 106 140 86" x={140.5} y={83} />}</Lop>;
   if (viec === 'cacao') return <><Lop c="cmr-uong">{coc(0)}</Lop><Lop c="cmr-khoi"><path d="M77 111 q-4 -5 0 -9 q4 -4 0 -9 M91 111 q-4 -5 0 -9 q4 -4 0 -9" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" fill="none" /></Lop></>;
   if (viec === 'sach') return (<>
     <Lop c=""><path d="M84 128 Q68 119 50 123 V149 Q68 145 84 153 Q100 145 118 149 V123 Q100 119 84 128 z" fill="#ff9f5a" /><path d="M84 131 Q69 123 53.5 126 V145.5 Q69 142.5 84 149.5 z M84 131 Q99 123 114.5 126 V145.5 Q99 142.5 84 149.5 z" fill="#fff7ea" /><path d="M59 131.5 l17 3.4 M59 136.6 l17 3.4 M92 134.9 l17 -3.4 M92 140 l17 -3.4" stroke="#c7b7d8" strokeWidth="2" strokeLinecap="round" /></Lop>
@@ -101,14 +125,42 @@ export function TayVaDo({ mood, viec, dang, khung = 0 }: HinhProps) {
   if (viec === 'tuyet') return <><Lop c=""><Tay d="M47 114 Q33 118 32 104" x={32} y={102} /><Tay d="M121 114 Q136 118 137 102" x={137} y={100} /></Lop><Lop c="cmr-bong"><path d="M138 72 v16 M131 76 l14 8 M145 76 l-14 8" stroke="var(--cmr-tuyet)" strokeWidth="2.6" strokeLinecap="round" /></Lop></>;
   if (viec === 'ngap') return <><Lop c="">{T0}</Lop><Lop c="cmr-che"><Tay d="M121 114 Q128 108 108 100" x={104} y={99} /></Lop></>;
   if (viec === 'nhot') return <Lop c=""><Tay d="M47 114 Q43 122 60 124" x={62} y={124} /><Tay d="M121 114 Q125 122 108 124" x={106} y={124} /></Lop>;
+  if (viec === 'dui') return <><Lop c="">{P0}</Lop><Lop c="cmr-dui"><Tay d="M47 114 Q36 100 58 84" x={62} y={81} /></Lop></>;
+  if (viec === 'bitMat') return <Lop c="cmr-bit">{[[47, 41, 63], [121, 127, 105]].map(([a, b, x]) => <g key={x}><path d={`M${a} 114 Q${b} 98 ${x} 82`} stroke="var(--cmr-tay)" strokeWidth="16.5" strokeLinecap="round" fill="none" /><ellipse cx={x} cy="77" rx="16" ry="13" fill="var(--cmr-body-light)" /><path d={`M${x - 5} 66.5 v8 M${x + 4.5} 66.5 v8`} stroke="var(--cmr-tay)" strokeWidth="2.2" strokeLinecap="round" /></g>)}</Lop>;
+  if (viec === 'doi') return <Lop c=""><Tay d="M47 113 Q44 127 84 126" x={90} y={125} /><Tay d="M121 113 Q124 129 82 131" x={77} y={132} /></Lop>;
+  if (viec === 'chong') return <Lop c=""><Tay d="M46 114 Q36 118 28 112" x={26} y={111} /><Tay d="M122 114 Q132 120 141 116" x={143} y={115} /></Lop>;
+  if (viec === 'ngai') return <Lop c=""><Tay d="M47 114 Q44 128 72 130" x={76} y={129} /><Tay d="M121 114 Q124 128 96 130" x={92} y={129} /></Lop>;
+  if (viec === 'ngacNhien' || viec === 'giat') return <Lop c=""><Tay d="M46 114 Q36 108 40 98" x={41} y={96} /><Tay d="M122 114 Q132 108 128 98" x={127} y={96} /></Lop>;
+  if (viec === 'coVu') return <>{([[-1, 'cmr-tua'], [1, 'cmr-tua cmr-tua1']] as const).map(([s, c]) => <Lop key={s} c={c}><g transform={s === 1 ? 'translate(168 0) scale(-1 1)' : undefined}><path d="M46 114 Q32 104 26 88" stroke="var(--cmr-tay)" strokeWidth="16.5" strokeLinecap="round" fill="none" /><g transform="translate(23 80)"><path d="M0 -17 L4.4 -8.6 L13.4 -11.6 L10 -2.8 L18 2 L9.4 5.4 L11 14.4 L2.8 10 L-3.6 17 L-5.8 8 L-15 9 L-9.8 1.4 L-16 -5.4 L-7 -7 L-7 -16 z" fill={s === 1 ? '#ffc548' : '#ff7d93'} strokeLinejoin="round" stroke={s === 1 ? '#ffc548' : '#ff7d93'} strokeWidth="3" /><circle r="5.2" fill="#fff" opacity=".55" /></g></g></Lop>)}</>;
+  if (viec === 'nhayMat') return <><Lop c="">{T0}</Lop><Lop c="cmr-chu-v"><path d="M133 87 L129.5 72 M140 86.4 L143 71" stroke="var(--cmr-body-light)" strokeWidth="6.4" strokeLinecap="round" /><Tay d="M122 114 Q136 110 136 95" x={136.5} y={93} /></Lop></>;
+  if (viec === 'nhunNhay') return <><Lop c="cmr-tay-nhun"><Tay d="M46 114 Q32 108 27 94" x={26} y={92} /></Lop><Lop c="cmr-tay-nhun cmr-tay-nhun1"><Tay d="M122 114 Q136 108 141 94" x={142} y={92} /></Lop></>;
+  if (viec === 'chupAnh') return <Lop c="cmr-may"><path d="M88 66 h7 l3 -5 h12 l3 5 h8 a5 5 0 0 1 5 5 v18 a5 5 0 0 1 -5 5 h-33 a5 5 0 0 1 -5 -5 v-18 a5 5 0 0 1 5 -5 z" fill="#ffb64a" /><path d="M83 76 h43 v5 h-43 z" fill="#f2904a" /><circle cx="104" cy="79.5" r="10" fill="#fff" /><circle cx="104" cy="79.5" r="6.8" fill="#2b3566" /><circle cx="101.8" cy="77" r="2.2" fill="#fff" opacity=".85" /><Tay d="M47 114 Q52 104 78 92" x={82} y={90} /><Tay d="M121 114 Q134 106 128 92" x={127} y={88} /></Lop>;
+  if (viec === 'bongBong') return <><Lop c="">{T0}</Lop><Lop c="cmr-que"><path d="M116 101 L103 92.5" stroke="#ff7d93" strokeWidth="4" strokeLinecap="round" /><circle cx="97.5" cy="89" r="6.4" fill="#dff4ff" fillOpacity=".5" stroke="#ff7d93" strokeWidth="3.4" /><Tay d="M121 114 Q131 112 120 104" x={118} y={103} /></Lop></>;
+  if (viec === 'khuya') return <Lop c=""><g transform="rotate(-5 84 132)"><rect x="53" y="112" width="62" height="38" rx="14" fill="#fff4e2" stroke="#e6cfae" strokeWidth="2" /><path d="M88 122 a9 9 0 1 0 5 11.6 a7.2 7.2 0 0 1 -5 -11.6 z" fill="#ffc548" /><path d="M66 121 l1.4 3 l3 1.4 l-3 1.4 l-1.4 3 l-1.4 -3 l-3 -1.4 l3 -1.4 z" fill="#8494f4" /></g><Tay d="M47 114 Q40 128 58 134" x={61} y={134} /><Tay d="M121 114 Q128 128 110 132" x={107} y={132} /></Lop>;
+  if (viec === 'ruHoc') return <><Lop c=""><g transform="rotate(-8 40 118)"><rect x="20" y="102" width="38" height="30" rx="4" fill="#ef6070" /><rect x="23" y="104.5" width="33" height="25" rx="2.6" fill="#fff7ea" /><rect x="20" y="102" width="7" height="30" rx="3" fill="#c93f52" /><path d="M32 112 h18 M32 118 h13" stroke="#c7b7d8" strokeWidth="2.4" strokeLinecap="round" /></g><Tay d="M47 114 Q40 122 42 128" x={42} y={128} /></Lop><Lop c="cmr-vay-goi"><Tay d="M122 114 Q140 112 144 98" x={145} y={96} /></Lop></>;
+  if (viec === 'toMo') return <Lop c="">{T0}<Tay d="M121 115 Q128 118 116 108" x={113} y={105} /></Lop>;
+  if (viec === 'ngu' || (mood === 'ngu' && !viec)) return <Lop c=""><Tay d="M47 114 Q44 128 66 132" x={70} y={132} /><Tay d="M121 114 Q124 128 102 132" x={98} y={132} /></Lop>;
   if (mood === 'nghi') return <Lop c="">{T0}<Tay d="M121 115 Q127 121 111 111" x={107} y={108} /></Lop>;
-  if (mood === 'noi') return (<>
+  if (mood === 'noi' || viec === 'viet') return (<>
     <Lop c=""><path d="M46 137 L84 141.5 L122 137 L126 157 L84 162.5 L42 157 z" fill="#5a68d8" /><path d="M49 136 Q68 133.5 84 140 Q100 133.5 119 136 L122.5 153.5 Q101 151 84 158 Q67 151 45.5 153.5 z" fill="#fffaf0" /><path d="M84 140 V158" stroke="#d9cfe6" strokeWidth="2" /><path d="M56 142 l19 2.2 M55 147 l20 2.2 M93 144.6 l9 -1.2" stroke="#b9b2dd" strokeWidth="2.2" strokeLinecap="round" /><Tay d="M47 114 Q38 128 48 141" x={50} y={142} /></Lop>
     <Lop c="cmr-dong"><path d="M93 149.6 l19 -2.4" stroke="#7d6fe0" strokeWidth="2.4" strokeLinecap="round" /></Lop>
     <Lop c="cmr-viet"><path d="M95 149 L107 127" stroke="#ffc548" strokeWidth="5.4" strokeLinecap="round" /><path d="M95 149 L96.6 146" stroke="#3d3560" strokeWidth="4" strokeLinecap="round" /><Tay d="M121 114 Q125 128 106 136" x={104} y={136} /></Lop></>);
   if (mood === 'mung' || viec === 'nhay') return <Lop c="">{GIO}</Lop>;
   if (mood === 'vay' || mood === 'vui' || viec === 'vay') return <><Lop c="">{T0}</Lop><Lop c="cmr-vay"><Tay d="M122 114 Q139 111 142 96" x={142.5} y={94} /></Lop></>;
   return <Lop c="">{T0}{P0}</Lop>;
+}
+
+/** Chữ z vẽ bằng nét tròn đầu, cùng kiểu với nét mắt. */
+const Z = ({ x, y, k }: { x: number; y: number; k: number }) => <path d={`M${x} ${y} h${11 * k} l${-11 * k} ${12 * k} h${11 * k}`} stroke="var(--cmr-z)" strokeWidth={4.4 * k} strokeLinecap="round" strokeLinejoin="round" fill="none" />;
+const Not = ({ x, y, mau }: { x: number; y: number; mau: string }) => <g transform={`translate(${x} ${y})`}><ellipse cx="0" cy="12" rx="5.4" ry="4.2" fill={mau} transform="rotate(-18 0 12)" /><path d="M4.8 11 V-7 Q11 -4 12.4 2" stroke={mau} strokeWidth="3" strokeLinecap="round" fill="none" /></g>;
+/** Thứ bay quanh robot: chữ z lúc ngủ, nốt nhạc, bong bóng xà phòng, chớp máy ảnh, cục khói lúc dỗi. */
+export function Kem({ mood, viec }: Pick<HinhProps, 'mood' | 'viec'>) {
+  if (viec === 'ngu' || (mood === 'ngu' && !viec)) return <>{([[28, 20, 1.3], [8, -6, 1.75], [-18, -40, 2.3]] as const).map(([x, y, k], i) => <Lop key={x} c={`cmr-z cmr-z${i}`}><Z x={x} y={y} k={k} /></Lop>)}</>;
+  if (viec === 'nhunNhay') return <><Lop c="cmr-not"><Not x={13} y={36} mau="#ff7d93" /></Lop><Lop c="cmr-not cmr-not1"><Not x={152} y={36} mau="#ffb64a" /></Lop></>;
+  if (viec === 'bongBong') return <>{([[96, 84, 6], [92, 82, 8.5], [98, 86, 5]] as const).map(([x, y, k], i) => <Lop key={i} c={`cmr-bb cmr-bb${i}`}><circle cx={x} cy={y} r={k} fill="#cfeaff" fillOpacity=".35" stroke="#8cc6f5" strokeWidth="1.8" /><path d={`M${x - k * 0.5} ${y - k * 0.15} a${k * 0.55} ${k * 0.55} 0 0 1 ${k * 0.42} ${-k * 0.42}`} stroke="#fff" strokeWidth="1.8" strokeLinecap="round" fill="none" /></Lop>)}</>;
+  if (viec === 'chupAnh') return <Lop c="cmr-chop-may"><path d="M104 44 L108.6 68 L132 58 L117 78 L140 88 L116 91 L120 114 L104 97 L88 114 L92 91 L68 88 L91 78 L76 58 L99.4 68 z" fill="#fffbe0" /><circle cx="104" cy="79.5" r="13" fill="#fff" /></Lop>;
+  if (viec === 'doi') return <Lop c="cmr-hu"><path d="M150 84 a5.6 5.6 0 0 1 1 -11 a7 7 0 0 1 13 1.4 a5 5 0 0 1 -1 9.6 z" fill="#c9d3f2" opacity=".9" /></Lop>;
+  return null;
 }
 
 /** Chân: đứng, trượt một chân, hoặc ngồi bệt. */

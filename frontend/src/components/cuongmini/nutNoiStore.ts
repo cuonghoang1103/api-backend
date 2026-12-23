@@ -1,6 +1,13 @@
-/** Nút trợ lý nổi đang bận gì. Lớp mùa đọc để biết lúc nào cho robot trên nút diễn trò tuyết. Nút có mặt hay không: giaSuBaiStore.robotSan. */
+/** Nút trợ lý: đang bận gì, đứng ở đâu. Lớp mùa đọc để biết lúc nào cho robot trên nút diễn trò. Nút có mặt hay không: giaSuBaiStore.robotSan. */
 import { create } from 'zustand';
 
-export const useNutNoiStore = create<{ /** khung chat đang mở, đang trả lời, hoặc vừa bấm */ ban: boolean; datBan: (v: boolean) => void }>((set) => ({
-  ban: false, datBan: (v) => set((s) => (s.ban === v ? s : { ban: v })),
+interface Kho {
+  /** khung chat đang mở, đang trả lời, hoặc vừa bấm */ ban: boolean; datBan: (v: boolean) => void;
+  /** trang chủ: chỗ đứng riêng của CuongMini đang thấy ⇒ góc màn hình không vẽ con thứ hai */ choTrang: boolean; datChoTrang: (v: boolean) => void;
+  /** tăng một ⇒ mở khung chat (bấm robot ở trang chủ, vệt mở lại) */ moLan: number; mo: () => void;
+  /** tiếng tuyết, chỉ có khi lớp mùa đang chạy; null = không có để bật */ tieng: { bat: boolean; doi: () => void } | null; datTieng: (t: Kho['tieng']) => void;
+}
+export const useNutNoiStore = create<Kho>((set) => ({
+  ban: false, datBan: (v) => set((s) => (s.ban === v ? s : { ban: v })), choTrang: false, datChoTrang: (v) => set((s) => (s.choTrang === v ? s : { choTrang: v })),
+  moLan: 0, mo: () => set((s) => ({ moLan: s.moLan + 1 })), tieng: null, datTieng: (tieng) => set({ tieng }),
 }));

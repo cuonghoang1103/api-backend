@@ -305,6 +305,10 @@ html.theme-dark {
     transform-origin: 100% 100%;
   }
 }
+/* 24/12/2026: màn rộng có lề, cho robot lớn hơn một chút để thấy rõ nét mặt và trò đang diễn. */
+@media (min-width: 1280px) {
+  :root.ui-v2 .ai-robot-fab:not(.landing-ai-fab) { scale: 0.88; }
+}
 /* Vị trí chỉ đổi từ 1024px: dưới đó trang học / trang khoá có thanh đáy riêng và tự nâng robot lên trên thanh
    (hocV2.module.css, khoa/v2/v2.module.css) — không được đè các quy tắc đó. */
 @media (min-width: 1024px) {

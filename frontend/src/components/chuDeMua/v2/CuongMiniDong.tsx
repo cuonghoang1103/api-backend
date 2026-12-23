@@ -7,7 +7,6 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Volume2, VolumeX, X } from 'lucide-react';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import type { ChoDung } from './dieuKhien';
 import { BUOC, DS_TRO, doiTro, type Tro } from './lichTro';
@@ -15,11 +14,11 @@ import { BongTuyet, LuoiTruot, MatBang, NguoiTuyet, Vun } from './doVat';
 import s from './cuongMini.module.css';
 
 const CHU = {
-  vi: { ten: 'CuongMini đang chơi tuyết. Bấm để đổi trò', bat: 'Bật tiếng tuyết', tat: 'Tắt tiếng tuyết', an: 'Ẩn hiệu ứng mùa', daAn: 'Bật lại ở Cài đặt → Giao diện' },
-  en: { ten: 'CuongMini is playing in the snow. Click for another game', bat: 'Turn on the snow sound', tat: 'Turn off the snow sound', an: 'Hide seasonal effects', daAn: 'Turn it back on in Settings → Appearance' },
+  vi: { ten: 'CuongMini đang chơi tuyết. Bấm để đổi trò' },
+  en: { ten: 'CuongMini is playing in the snow. Click for another game' },
 };
 
-export default function CuongMiniDong({ cho, en, yen, am, doiAm, onAn }: { cho: ChoDung | null; en: boolean; yen: boolean; am: boolean; doiAm: () => void; onAn: () => void }) {
+export default function CuongMiniDong({ cho, en, yen }: { cho: ChoDung | null; en: boolean; yen: boolean }) {
   const t = CHU[en ? 'en' : 'vi'], goc = useRef<HTMLDivElement>(null), [tro, setTro] = useState<Tro>(() => DS_TRO[Math.floor(Math.random() * DS_TRO.length)]), [nghi, setNghi] = useState(false), [i, setI] = useState(0), [thay, setThay] = useState(true);
   const host = cho?.host;
   useEffect(() => { const e = goc.current; if (!e) return; const io = new IntersectionObserver(([x]) => setThay(x.isIntersecting && document.visibilityState !== 'hidden')), f = () => setThay(document.visibilityState !== 'hidden' && e.getBoundingClientRect().bottom > 0); io.observe(e); document.addEventListener('visibilitychange', f); return () => { io.disconnect(); document.removeEventListener('visibilitychange', f); }; }, [host]);
@@ -43,9 +42,5 @@ export default function CuongMiniDong({ cho, en, yen, am, doiAm, onAn }: { cho: 
         {choi && k === 'cacao' && !yen && <span className={s.hoi}><i /><i /></span>}
       </span>
       <button type="button" className={s.nut} onClick={() => { setNghi(false); setTro(doiTro); setI(0); }} aria-label={t.ten} title={t.ten} />
-      <span className={s.phu}>
-        <button type="button" onClick={doiAm} aria-pressed={am} aria-label={am ? t.tat : t.bat} title={am ? t.tat : t.bat}>{am ? <Volume2 size={14} aria-hidden /> : <VolumeX size={14} aria-hidden />}</button>
-        <button type="button" onClick={onAn} aria-label={t.an} title={`${t.an}. ${t.daAn}`}><X size={14} aria-hidden /></button>
-      </span>
     </div>, cho.host);
 }

@@ -25,6 +25,12 @@
 - **Cách sửa:** `cuongMiniRobot.css`: `.cmr > * { pointer-events: none; }`, cú bấm luôn rơi vào nút.
 - **Ảnh hưởng:** mọi nút có robot bên trong, từ bản 23b196c0c.
 - **Bài học:** hình động nằm trong nút thì không được nhận chuột.
+### 24/12/2026 — Dựng ảnh web — một dòng CSS làm hỏng cả lượt deploy (CSSTHUAN2412)
+- **Triệu chứng:** `next build` ở máy nhà dừng sau 3 phút: `Selector "li[data-thuoc='true'] :is(b, span)…" is not pure`. Web không bị ảnh hưởng vì chưa tráo ảnh.
+- **Nguyên nhân:** `components/phongThi/tuKhoa.module.css:20` có bộ chọn chỉ gồm thẻ và thuộc tính; CSS module bắt buộc có ít nhất một lớp của tệp. tsc, npm test và bản dựng thử bằng esbuild đều không kiểm điều này.
+- **Cách sửa:** thêm `.khoi` / `.bang` vào đầu bộ chọn; test `scripts/kiem-css-module.test.mjs` soát mọi `*.module.css` bằng đúng bộ luật Next mang theo, có trong npm test.
+- **Ảnh hưởng:** lượt 17 lên muộn khoảng 15 phút.
+- **Bài học:** phần nào chỉ `next build` mới kiểm thì phải có một phép kiểm nhanh tương đương trong npm test, vì máy Mac không chạy `next build`.
 
 ### 23/12/2026 — Các khoá có Prisma — lệnh cài không ghi số, người học nhận bản 8 và hỏng ngay bước đầu (PRISMA82312)
 - **Triệu chứng:** từ 22/12/2026, gõ đúng lệnh trong bài `npm install prisma --save-dev` thì `npm ls` hiện prisma 8.0.1 cạnh @prisma/client 7.10.1; `prisma init --datasource-provider` báo `CLI.V7_FLAG`, `prisma generate` và `migrate dev` báo `CLI.V7_COMMAND`.

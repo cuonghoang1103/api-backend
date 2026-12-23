@@ -1312,6 +1312,19 @@ def everything(folder: Path = Path("data/handbook")) -> Readers:
     return {"labour code": labour_code, "later laws": later_laws, **files}
 
 
+def share(text: str) -> float:
+    """⟦0.5 is half; 50 would switch the limit off|||0.5 là một nửa; 50 thì tắt luôn cái chốt⟧"""
+    try:
+        value = float(text)
+    except ValueError:
+        value = -1.0
+    # ⟦nan fails here too: no comparison with it is true|||nan cũng rớt ở đây: so sánh nào với nó cũng sai⟧
+    if 0 <= value <= 1:
+        return value
+    hint = f" Did you mean {value / 100:g}?" if 1 < value <= 100 else ""
+    raise SystemExit(f"{text}: a number from 0 to 1, please.{hint}")
+
+
 def prepare(db: psycopg.Connection) -> Cache:
     # ⟦words.sql comes in Lesson 5.2; only this program changes tables|||words.sql tới Bài 5.2 mới có; chỉ chương trình này được đổi bảng⟧
     for file in (Path("tables.sql"), Path("words.sql")):
@@ -1323,7 +1336,7 @@ def prepare(db: psycopg.Connection) -> Cache:
 
 if __name__ == "__main__":
     # ⟦uv run sync.py 0.5: a person has looked, and up to half of a source may go|||uv run sync.py 0.5: có người đã xem, và được xoá tới một nửa của một nguồn⟧
-    most_lost = float(sys.argv[1]) if len(sys.argv) > 1 else 0.1
+    most_lost = share(sys.argv[1]) if len(sys.argv) > 1 else 0.1
     with connect() as db:
         count, problems = sync(db, everything(), prepare(db), most_lost)
     print(dict(count))

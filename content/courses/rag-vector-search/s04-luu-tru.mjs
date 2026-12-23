@@ -76,7 +76,7 @@ import pytest
 
 from data import Passage
 from db import connect
-from sync import everything, prepare, sync
+from sync import everything, prepare, share, sync
 
 LEAVE = Passage(
     "A-1", "Handbook", "1. Leave", "14 days.", "2026-01-01", "", "moi-nguoi", True
@@ -187,6 +187,15 @@ def test_a_file_that_is_only_a_head_is_broken(db, store, tmp_path):
     assert "A-1" in texts(db)
 
 
+def test_fifty_is_not_a_half():
+    assert [share(x) for x in ("0", "0.5", "1")] == [0, 0.5, 1]
+    with pytest.raises(SystemExit, match=r"Did you mean 0\\.5"):
+        share("50")
+    for text in ("-0.1", "1000", "0,5", "nan", "inf", "half"):
+        with pytest.raises(SystemExit):
+            share(text)
+
+
 def test_no_drive_no_sync(tmp_path):
     with pytest.raises(FileNotFoundError):
         everything(tmp_path / "not there")
@@ -259,6 +268,7 @@ CHANGES = (
     ("never unlock", 'db.execute("SELECT pg_advisory_unlock(20261223)")', "pass"),
     ("broken = deleted", " and origin not in problems", ""),
     ("no upper limit", "if n > most_lost * before[name]", "if False"),
+    ("50 is fine", "if 0 <= value <= 1:", "if True:"),
     ("one limit for all", 'there[id][0].partition("/")[0]', '"everything"'),
     ("empty file is fine", "if not found:", "if False:"),
     ("empty folder is fine", "if not files:", "if False:"),
@@ -584,7 +594,7 @@ with enter() as db:
 ` }, lenh: 'uv run week.py' }),
     ul(['**“back to 5” is a change, too.** A program that remembers “I have seen this text before” would skip it, and 6 days would stay for ever. Compare with what is in the database **now**, never with everything that has ever been there.', '**“back to 5” cũng là một lần đổi.** Chương trình nào nhớ kiểu “đoạn này mình từng thấy rồi” sẽ bỏ qua nó, và 6 ngày ở lại mãi mãi. Hãy so với thứ đang nằm trong cơ sở dữ liệu **lúc này**, đừng so với mọi thứ từng có.'],
       ['**A broken file is not a deleted file.** Somebody forgets the date in one of 15 files. The other 14 are brought up to date, the broken one keeps its old state, and the program ends with an error so that somebody looks.', '**Tệp hỏng không phải tệp đã xoá.** Có người quên ghi ngày ở một trong 15 tệp. 14 tệp kia vẫn được cập nhật, tệp hỏng giữ trạng thái cũ, và chương trình kết thúc bằng mã lỗi để có người vào xem.'],
-      ['**An empty folder is not the wish to delete everything.** A folder without files, or a file without rules, is an error. And if more than a tenth of **one source** would vanish, nothing is deleted, and a person decides: `uv run sync.py 0.5` allows up to half.', '**Thư mục trống không phải là lời yêu cầu xoá sạch.** Thư mục không có tệp nào, hay tệp không có quy định nào, là lỗi. Và nếu hơn một phần mười của **một nguồn** sắp biến mất thì không xoá gì, để người quyết định: `uv run sync.py 0.5` cho phép xoá tới một nửa.']),
+      ['**An empty folder is not the wish to delete everything.** A folder without files, or a file without rules, is an error. And if more than a tenth of **one source** would vanish, nothing is deleted, and a person decides: `uv run sync.py 0.5` allows up to half. (Typed `50` by mistake? Without a check that would switch the limit off, on exactly the evening when somebody is in a hurry. So `share` refuses it and asks whether you mean 0.5.)', '**Thư mục trống không phải là lời yêu cầu xoá sạch.** Thư mục không có tệp nào, hay tệp không có quy định nào, là lỗi. Và nếu hơn một phần mười của **một nguồn** sắp biến mất thì không xoá gì, để người quyết định: `uv run sync.py 0.5` cho phép xoá tới một nửa. (Lỡ gõ `50`? Không kiểm thì chốt bị tắt luôn, đúng vào buổi tối có người đang vội. Vì vậy `share` từ chối và hỏi lại có phải ý bạn là 0.5.)']),
     bay(['a tenth, but of what', 'một phần mười, nhưng của cái gì'], 'Our first `sync.py` had the limit of a tenth, a test for it, and a green lab. It counted a tenth of the **whole** collection. Then a reviewer took 600 articles of law and 56 rules of the house, and deleted the folder of the house rules. 56 of 656 is less than a tenth. The program answered `deleted: 56`, no problem, exit code 0. All the rules of the company were gone, and the night report was green.', '`sync.py` bản đầu của chúng tôi có chốt một phần mười, có test cho nó, và lab xanh hết. Nó tính một phần mười của **cả** kho. Rồi người soát bài lấy 600 điều luật với 56 quy định nội bộ, và xoá thư mục nội quy. 56 trên 656 chưa tới một phần mười. Chương trình trả lời `deleted: 56`, không có vấn đề gì, mã thoát 0. Toàn bộ nội quy công ty biến mất, và báo cáo ban đêm vẫn xanh.'),
     p('The worst thing about it: with our small collection it worked. The more law somebody adds, the weaker the protection of the handbook becomes. A limit in percent needs an answer to the question “percent of what?”, and the answer must be the smallest thing that can break on its own: here **one source**.', 'Điều tệ nhất: với cái kho nhỏ của chúng tôi thì nó chạy đúng. Càng thêm nhiều luật, lớp bảo vệ sổ tay càng yếu đi. Chốt nào tính bằng phần trăm cũng phải trả lời được câu “phần trăm của cái gì?”, và câu trả lời phải là thứ nhỏ nhất có thể tự hỏng một mình: ở đây là **một nguồn**.'),
     p('One case remains that no limit sees: a file that is being copied at this moment and ends in the middle of a sentence. So do not read the folder in which people are writing. Read a finished state: a commit in git.', 'Còn một ca mà không chốt nào thấy: tệp đang chép dở, đứt ngay giữa câu. Vì vậy đừng đọc thư mục mà người ta đang ghi vào. Hãy đọc một trạng thái đã chốt: một commit trong git.'),
@@ -759,22 +769,22 @@ for rows, share in ((100, 1.0), (100_000, 0.005), (100_000, 0.5),
 const B5 = bai({
   so: '4.5', slug: 'rag-4-5-lab', ten: ['Lab: load, change, delete, and nothing is lost', 'Lab: nạp, sửa, xoá, và không mất gì'],
   h2: ['Break it on Friday, not on Monday', 'Phá nó vào thứ Sáu, đừng để tới thứ Hai'],
-  moTa: 'Lab: mười bốn test cho chương trình đồng bộ, dùng mô hình giả cho nhanh: đi rồi quay lại, tệp hỏng, thư mục trống, thư mục nhỏ biến mất sau lưng bộ luật lớn, một mã từ hai nguồn, mô hình chết giữa chừng, người đọc xen vào giữa giao dịch, hai lượt chạy cùng lúc; sau đó phá mười lăm chỗ trong mã xem test có bắt.',
+  moTa: 'Lab: mười lăm test cho chương trình đồng bộ, dùng mô hình giả cho nhanh: đi rồi quay lại, tệp hỏng, thư mục trống, thư mục nhỏ biến mất sau lưng bộ luật lớn, một mã từ hai nguồn, mô hình chết giữa chừng, người đọc xen vào giữa giao dịch, hai lượt chạy cùng lúc; sau đó phá mười sáu chỗ trong mã xem test có bắt.',
   lead: ['A synchronisation runs at night, alone. If it makes a mistake, nobody sits beside it. So everything that can happen at night has to happen in a test first, during the day, while you are watching.', 'Chương trình đồng bộ chạy ban đêm, một mình. Nó làm sai thì không ai ngồi cạnh. Vì vậy mọi thứ có thể xảy ra ban đêm phải xảy ra trong test trước, giữa ban ngày, khi bạn đang nhìn.'],
   khoi: [
     h('1. Tests without the model', '1. Test không cần mô hình'),
     p('For these tests the vectors do not matter. A small stand-in with the same method `get` makes them fast, notes down what was calculated, and breaks when we want it to. `sync` does not notice the difference, because it only knows `store.get(texts)`.', 'Với các test này, vector ra sao không quan trọng. Một vật thế chỗ nhỏ có cùng phương thức `get` làm chúng chạy nhanh, ghi lại đã tính những gì, và hỏng khi ta muốn nó hỏng. `sync` không nhận ra khác biệt, vì nó chỉ biết `store.get(texts)`.'),
     h('2. What has to be tested', '2. Phải thử những gì'),
-    ol(['A change, and the change **back**.', 'Một lần sửa, rồi sửa **trở lại**.'], ['A second run calculates nothing.', 'Lần chạy thứ hai không tính gì.'], ['Only a label changes, and arrives.', 'Chỉ đổi một cái nhãn, và thay đổi đó tới nơi.'], ['A broken file: the others are brought up to date, its own rules stay.', 'Một tệp hỏng: các tệp khác vẫn cập nhật, quy định của nó giữ nguyên.'], ['A deleted rule is gone, with all its pieces.', 'Quy định bị xoá thì biến mất, cùng mọi mẩu của nó.'], ['Nothing to read at all deletes nothing; and neither does a **small** source that vanishes beside a large one.', 'Không đọc được gì thì không xoá gì; và một nguồn **nhỏ** biến mất cạnh một nguồn lớn cũng vậy.'], ['A file of which only the head has arrived is broken. A folder without files stops the program.', 'Tệp mới tới được phần đầu là tệp hỏng. Thư mục không có tệp thì chương trình dừng.'], ['One id from two places stops everything, also if the real file is broken today. But a file may get a new name.', 'Một mã tới từ hai nơi thì dừng tất cả, kể cả khi hôm nay tệp thật bị hỏng. Nhưng tệp thì được đổi tên.'], ['The model dies in the middle: the old rule is still there, and the next run succeeds.', 'Mô hình chết giữa chừng: quy định cũ vẫn còn, và lần chạy sau thành công.'], ['Somebody reads at the very moment when the old pieces are deleted and the new ones are not yet written.', 'Có người đọc đúng lúc các mẩu cũ đã xoá mà mẩu mới chưa ghi.'], ['Two runs at once; and afterwards the door is open again.', 'Hai lượt chạy cùng lúc; và xong việc thì cửa phải mở lại.']),
+    ol(['A change, and the change **back**.', 'Một lần sửa, rồi sửa **trở lại**.'], ['A second run calculates nothing.', 'Lần chạy thứ hai không tính gì.'], ['Only a label changes, and arrives.', 'Chỉ đổi một cái nhãn, và thay đổi đó tới nơi.'], ['A broken file: the others are brought up to date, its own rules stay.', 'Một tệp hỏng: các tệp khác vẫn cập nhật, quy định của nó giữ nguyên.'], ['A deleted rule is gone, with all its pieces.', 'Quy định bị xoá thì biến mất, cùng mọi mẩu của nó.'], ['Nothing to read at all deletes nothing; and neither does a **small** source that vanishes beside a large one. And `50`, typed instead of `0.5`, is refused.', 'Không đọc được gì thì không xoá gì; và một nguồn **nhỏ** biến mất cạnh một nguồn lớn cũng vậy. Còn gõ `50` thay vì `0.5` thì bị từ chối.'], ['A file of which only the head has arrived is broken. A folder without files stops the program.', 'Tệp mới tới được phần đầu là tệp hỏng. Thư mục không có tệp thì chương trình dừng.'], ['One id from two places stops everything, also if the real file is broken today. But a file may get a new name.', 'Một mã tới từ hai nơi thì dừng tất cả, kể cả khi hôm nay tệp thật bị hỏng. Nhưng tệp thì được đổi tên.'], ['The model dies in the middle: the old rule is still there, and the next run succeeds.', 'Mô hình chết giữa chừng: quy định cũ vẫn còn, và lần chạy sau thành công.'], ['Somebody reads at the very moment when the old pieces are deleted and the new ones are not yet written.', 'Có người đọc đúng lúc các mẩu cũ đã xoá mà mẩu mới chưa ghi.'], ['Two runs at once; and afterwards the door is open again.', 'Hai lượt chạy cùng lúc; và xong việc thì cửa phải mở lại.']),
     h('3. How to mark your work', '3. Tự chấm điểm'),
     bang([['Points', 'Điểm'], ['For', 'Cho việc']],
       ['5', ['at least one test for each of the eleven points, all green, without the real model', 'mỗi điểm trong mười một điểm có ít nhất một test, xanh hết, không cần mô hình thật']],
-      ['5', ['`break_sync.py` finds at least one red test for each of the fifteen changes', '`break_sync.py` tìm được ít nhất một test đỏ cho mỗi thay đổi trong mười lăm thay đổi']]),
+      ['5', ['`break_sync.py` finds at least one red test for each of the sixteen changes', '`break_sync.py` tìm được ít nhất một test đỏ cho mỗi thay đổi trong mười sáu thay đổi']]),
   ],
   lab: { phut: 90, viec: [
     ['Write `conftest.py` with `room.enter()` from Lesson 3.6, but with empty tables for every single test. These tests delete rules by design; they must never meet the real ones.', 'Viết `conftest.py` dùng `room.enter()` của Bài 3.6, nhưng mỗi test bắt đầu với bảng trống. Các test này cố ý xoá quy định; chúng không bao giờ được gặp bảng thật.'],
     ['Write `test_sync.py` with the eleven points. For point 10 you need an idea: `save` reads the list of vectors exactly between the deleting and the writing.', 'Viết `test_sync.py` cho mười một điểm trên. Điểm 10 cần một ý hay: `save` đọc danh sách vector đúng vào khoảng giữa lúc xoá và lúc ghi.'],
-    ['Write `break_sync.py`: fifteen changes in `sync.py`, each alone, each time all tests. Which change does nobody notice at first?', 'Viết `break_sync.py`: mười lăm thay đổi trong `sync.py`, mỗi lần một cái, lần nào cũng chạy hết test. Thay đổi nào lúc đầu không ai nhận ra?'],
+    ['Write `break_sync.py`: sixteen changes in `sync.py`, each alone, each time all tests. Which change does nobody notice at first?', 'Viết `break_sync.py`: mười sáu thay đổi trong `sync.py`, mỗi lần một cái, lần nào cũng chạy hết test. Thay đổi nào lúc đầu không ai nhận ra?'],
   ], dat: ['you have at least 8 of the 10 points in the table above.', 'bạn được ít nhất 8 trên 10 điểm trong bảng phía trên.'],
   giai: [
     chay({ id: '4-5-test', pg: true, co: [...DONG_BO, 'room.py'], tep: { 'conftest.py': CONFTEST, 'test_sync.py': TEST_SYNC }, lenh: 'uv run pytest -q' }),

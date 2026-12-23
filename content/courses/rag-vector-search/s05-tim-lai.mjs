@@ -419,7 +419,7 @@ const B5 = bai({
  typed:      nghi          phep          nam
 
  readings:   nghỉ          phép          năm
-             nghi          phép          nam
+             nghi                        nam
              nghĩ                        nắm
 
  cheap:      nghỉ ───────▶ phép ───────▶ năm      often seen together
@@ -428,7 +428,7 @@ const B5 = bai({
  gõ vào:     nghi          phep          nam
 
  cách đọc:   nghỉ          phép          năm
-             nghi          phép          nam
+             nghi                        nam
              nghĩ                        nắm
 
  rẻ:         nghỉ ───────▶ phép ───────▶ năm      hay đi cùng nhau

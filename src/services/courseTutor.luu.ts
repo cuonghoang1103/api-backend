@@ -5,17 +5,17 @@
 import { prisma } from '../config/database.js';
 import type { TutorAskOpts } from './courseTutor.service.js';
 
-type Db = Pick<typeof prisma, 'lessonAiAnswer' | 'lessonTutorAsk' | 'codeExerciseTutorAsk' | '$transaction'>;
+type Db = Pick<typeof prisma, 'lessonAiAnswer' | 'lessonTutorAsk' | 'codeExerciseTutorAsk'>;
 
 /** Mỗi câu mẫu được ghi đè tối đa một lần trong khoảng này: bấm "Hỏi lại mới" liên tục thì người bấm vẫn có câu mới, kho không đổi theo. */
 export const NGHI_GHI_DE_MS = 10 * 60_000;
 
-/** Ghi cache câu mẫu. Lỗi ghi KHÔNG được làm hỏng câu trả lời người dùng vừa nhận. Trả `true` khi có ghi. */
-export async function ghiCache(lessonId: number, cacheKey: string, lang: string, answer: string, luc = Date.now(), db: Db = prisma): Promise<boolean> {
+/** Ghi cache câu mẫu. Lỗi ghi KHÔNG được làm hỏng câu trả lời người dùng vừa nhận. `ghiDe: false` ⇒ chỉ ghi khi chưa có. Trả `true` khi có ghi. */
+export async function ghiCache(lessonId: number, cacheKey: string, lang: string, answer: string, o: { ghiDe?: boolean; luc?: number } = {}, db: Db = prisma): Promise<boolean> {
   try {
     // Điều kiện thời gian nằm ngay trong lệnh UPDATE ⇒ hai người bấm cùng lúc thì chỉ một người ghi được.
-    const { count } = await db.lessonAiAnswer.updateMany({
-      where: { lessonId, cacheKey, lang, updatedAt: { lt: new Date(luc - NGHI_GHI_DE_MS) } }, data: { answer },
+    const { count } = o.ghiDe === false ? { count: 0 } : await db.lessonAiAnswer.updateMany({
+      where: { lessonId, cacheKey, lang, updatedAt: { lt: new Date((o.luc ?? Date.now()) - NGHI_GHI_DE_MS) } }, data: { answer },
     });
     if (count) return true;
     await db.lessonAiAnswer.create({ data: { lessonId, cacheKey, lang, answer } });
@@ -51,18 +51,16 @@ export function mucLuuFaq(o: Pick<TutorAskOpts, 'history' | 'images' | 'quizCont
  * vừa nhận. Họ đã có câu trả lời trên màn hình rồi.
  */
 export async function luuLuotHoi(
-  lessonId: number, userId: number, kq: { cauHoi: string; answer: string; english: boolean; mucLuu: MucLuu }, db: Db = prisma,
+  lessonId: number, userId: number, kq: { cauHoi: string; answer: string; english: boolean; mucLuu: MucLuu; cached?: boolean }, db: Db = prisma,
 ): Promise<void> {
   const q = kq.cauHoi.trim();
   const a = (kq.answer ?? '').trim();
   if (!q || !a || kq.mucLuu === 'khong') return;
   const lang = kq.english ? 'en' : 'vi';
   try {
-    if (kq.mucLuu === 'them') {
-      if (await db.lessonTutorAsk.findFirst({ where: { lessonId, question: q, lang }, select: { id: true } })) return;
-      await db.lessonTutorAsk.create({ data: { lessonId, userId, question: q, answer: a, lang } });
-      return;
-    }
+    const cu = await db.lessonTutorAsk.findFirst({ where: { lessonId, question: q, lang }, orderBy: { id: 'asc' }, select: { id: true } });
+    // Lấy từ cache thì dòng cũ đã là câu này rồi.
+    if (cu && (kq.mucLuu === 'them' || kq.cached)) return;
     /* MỘT dòng cho mỗi (bài, câu hỏi, ngôn ngữ) — bản mới đè bản cũ.
      *
      * Vì sao cần: cùng một câu được ghi từ HAI chỗ. Đường SSE ghi khi chảy
@@ -71,11 +69,11 @@ export async function luuLuotHoi(
      * dòng giống hệt nhau, cách nhau vài giây.
      *
      * Đè chứ không bỏ qua: bấm "Hỏi lại mới" là người dùng nói câu cũ chưa
-     * đạt, nên thứ đọng lại phải là bản mới nhất. */
-    await db.$transaction([
-      db.lessonTutorAsk.deleteMany({ where: { lessonId, question: q, lang } }),
-      db.lessonTutorAsk.create({ data: { lessonId, userId, question: q, answer: a, lang } }),
-    ]);
+     * đạt, nên thứ đọng lại phải là bản mới nhất.
+     *
+     * Chỉ thay CÂU TRẢ LỜI, dòng vẫn là của người hỏi đầu tiên: xoá rồi tạo lại thì họ mất tên và mất quyền xoá câu của mình. */
+    if (cu) await db.lessonTutorAsk.update({ where: { id: cu.id }, data: { answer: a } });
+    else await db.lessonTutorAsk.create({ data: { lessonId, userId, question: q, answer: a, lang } });
   } catch { /* xem chú thích trên */ }
 }
 
@@ -88,9 +86,8 @@ export async function luuLuotHoiCodeLab(
   const a = (kq.answer ?? '').trim();
   if (!q || !a || kq.mucLuu !== 'de') return;
   try {
-    await db.$transaction([
-      db.codeExerciseTutorAsk.deleteMany({ where: { exerciseId, question: q } }),
-      db.codeExerciseTutorAsk.create({ data: { exerciseId, userId, question: q, answer: a } }),
-    ]);
+    const cu = await db.codeExerciseTutorAsk.findFirst({ where: { exerciseId, question: q }, orderBy: { id: 'asc' }, select: { id: true } });
+    if (cu) await db.codeExerciseTutorAsk.update({ where: { id: cu.id }, data: { answer: a } });
+    else await db.codeExerciseTutorAsk.create({ data: { exerciseId, userId, question: q, answer: a } });
   } catch { /* ghi hỏng thì thôi, người dùng đã có câu trả lời */ }
 }

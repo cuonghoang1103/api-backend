@@ -25,10 +25,10 @@
 import { giaiMaThucThe, RE_THE_HTML } from '../utils/boTheHtml.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
-import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs } from './interview/llm/index.js';
+import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs, HUY_NOI_BO, tatTranToken } from './interview/llm/index.js';
 import { isProEffective } from './pro.service.js';
 import { logger } from '../utils/logger.js';
-import { batDauLuot, uocToken } from './llm/giuCho.js';
+import { batDauLuot, laAdminMien, uocToken } from './llm/giuCho.js';
 import { postAiAnswerComment, findCachedAiAnswer, khoaDungLai } from './examComment.service.js';
 
 const MAX_QUESTION = 1500;
@@ -77,6 +77,8 @@ export interface ExamTutorAskOpts {
    * thì chạy model cao chính hãng tương đương, không thì CuongMini Free.
    */
   congAnthropicVe?: unknown;
+  /** Người hỏi đóng trang ⇒ dừng gọi AI, trả làn cho câu hỏi sau. */
+  signal?: AbortSignal;
 }
 
 async function assertPro(userId: number) {
@@ -402,6 +404,7 @@ async function goiTutorChinhHang(
   userId: number,
   ve: unknown,
   onToken?: (delta: string) => void,
+  signal?: AbortSignal,
 ): Promise<{ text: string; biCat?: boolean; thieuKet?: boolean } | null> {
   const ch = await import('./agent/anthropicChinhHang/dinhTuyen.js');
   const { coKeyKhaDung } = await import('./agent/anthropicChinhHang/khoKey.js');
@@ -426,16 +429,16 @@ async function goiTutorChinhHang(
       const kq = await withFirstTokenDeadline(
         (tok) => ch.goiVanBanChinhHang({
           system, messages, model: m.model, hang: m.hang, maxTokens: 6000, userId, viec: 'exam_tutor',
-          ...(tok ? { onToken: tok } : {}), signal: ctl.signal,
+          ...(tok ? { onToken: tok } : {}), signal: signal ? AbortSignal.any([signal, ctl.signal]) : ctl.signal,
         }),
-        40_000,
+        choChuDau(),
         onToken ? (d) => { coChu = true; onToken(d); } : undefined,
       );
       logger.info('exam_tutor: rambo hỏng — đã trả lời bằng cổng Claude chính hãng', { model: m.model, hang: m.hang });
       return kq;
     } catch (err) {
       ctl.abort();
-      if (coChu) throw err;
+      if (coChu || signal?.aborted) throw err;
       logger.warn('exam_tutor: cổng chính hãng lỗi', { model: m.model, error: (err as Error).message });
       /* Hết key thì Free cũng hỏng y hệt — dừng; lỗi khác ⇒ thử ứng viên kế. */
       if ((err as { code?: string }).code === 'CONG_ANTHROPIC_HET_KEY') return null;
@@ -444,6 +447,9 @@ async function goiTutorChinhHang(
   return null;
 }
 
+/** Chờ chữ đầu tối đa bao lâu rồi chuyển cổng. */
+const choChuDau = (): number => Number(process.env.EXAM_TUTOR_CHO_CHU_MS) || 40_000;
+
 async function callTutor(
   system: string,
   messages: TutorMessage[],
@@ -451,8 +457,9 @@ async function callTutor(
   provider: TutorProvider | undefined,
   onToken?: (delta: string) => void,
   congAnthropicVe?: unknown,
+  signal?: AbortSignal,
 ): Promise<{ text: string; biCat?: boolean; thieuKet?: boolean }> {
-  const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void) => llmComplete({
+  const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void, huy = signal) => llmComplete({
     step: 'generation',
     feature: 'exam',
     purpose,
@@ -465,6 +472,7 @@ async function callTutor(
     timeoutMs,
     userId,
     onToken: onTok,
+    signal: huy,
   });
 
   // Người dùng tự chọn tay — gọi thẳng, đợi đủ lâu (180s/lượt), không lùi
@@ -479,24 +487,27 @@ async function callTutor(
   // phút. Nếu ĐÃ có chữ rồi mới hỏng giữa chừng thì KHÔNG lùi — trộn output
   // của 2 model khác nhau vào cùng một câu trả lời còn tệ hơn báo lỗi.
   let gotDelta = false;
+  // Bỏ cuộc thì phải huỷ hẳn lời gọi: để nó chạy tiếp là một câu hỏi giữ hai làn (và tốn hai lần tiền).
+  const boCuoc = new AbortController();
   const ghiNhan = onToken ? (d: string) => { gotDelta = true; onToken(d); } : undefined;
   try {
     // Trần 40s chỉ áp cho quãng CHỜ CHỮ ĐẦU. Có chữ rồi thì để nó chảy hết,
     // dù câu trả lời dài tới đâu.
     return await withFirstTokenDeadline(
-      (tok) => call('exam_tutor', 60_000, tok),
-      40_000,
+      (tok) => call('exam_tutor', 60_000, tok, signal ? AbortSignal.any([signal, boCuoc.signal]) : boCuoc.signal),
+      choChuDau(),
       ghiNhan,
     );
   } catch (e) {
-    if (gotDelta) throw e;
+    boCuoc.abort(HUY_NOI_BO);
+    if (gotDelta || signal?.aborted) throw e;
     logger.warn('exam_tutor: rambo/opus lỗi hoặc quá 40s, thử cổng Claude chính hãng rồi mới tới chat_max', {
       error: e instanceof Error ? e.message : String(e),
       isDeadline: e instanceof DeadlineError,
     });
     /* Chỉ ném khi cổng chính hãng ĐÃ nhả chữ rồi mới gãy; còn lại trả null. */
-    const nha = await batDauLuot(userId, uocToken(system, messages, 6000)).catch((e: unknown) => { throw new AppError((e as Error).message, 429, 'AI_QUA_NHIEU_LUOT'); });
-    const ch = await goiTutorChinhHang(system, messages, userId, congAnthropicVe, onToken).finally(nha);
+    const nha = await batDauLuot(userId, uocToken(system, messages, 6000), { gioiHan: !tatTranToken(), signal, mien: laAdminMien(userId) }).catch((e: unknown) => { throw new AppError((e as Error).message, 429, 'AI_QUA_NHIEU_LUOT'); });
+    const ch = await goiTutorChinhHang(system, messages, userId, congAnthropicVe, onToken, signal).finally(nha);
     if (ch) return ch;
     return call('chat_max', 180_000, onToken);
   }
@@ -529,7 +540,7 @@ export async function askExamTutorStream(goc: ExamTutorAskOpts, onToken: (delta:
 
   await assertAiReady(opts.userId);
   const { system, messages } = buildTutorCall(opts, nguCanh);
-  const res = await callTutor(system, messages, opts.userId, opts.provider, onToken, opts.congAnthropicVe);
+  const res = await callTutor(system, messages, opts.userId, opts.provider, onToken, opts.congAnthropicVe, opts.signal);
   /* Cắt giữa chừng thì PHẢI NÓI RA — xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);
@@ -546,7 +557,7 @@ export async function askExamTutor(goc: ExamTutorAskOpts): Promise<{ answer: str
 
   await assertAiReady(opts.userId);
   const { system, messages } = buildTutorCall(opts, nguCanh);
-  const res = await callTutor(system, messages, opts.userId, opts.provider, undefined, opts.congAnthropicVe);
+  const res = await callTutor(system, messages, opts.userId, opts.provider, undefined, opts.congAnthropicVe, opts.signal);
   /* Cắt giữa chừng thì PHẢI NÓI RA — xem `LLMResult.biCat`. */
   const answer = ((res.text || '').trim() + (res.biCat ? '\n\n> ⚠️ *Câu trả lời chạm trần độ dài nên bị cắt ở đây. Hỏi tiếp “nói tiếp phần còn lại” để nghe nốt.*' : '')).trim();
   if (!answer) throw new AppError('CuongMini chưa trả lời được. Thử lại nhé.', 400);

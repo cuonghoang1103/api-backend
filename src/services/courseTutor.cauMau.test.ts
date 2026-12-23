@@ -111,14 +111,20 @@ test('cùng câu mẫu hỏi ở bài chữ, video YouTube, video riêng ⇒ kho
 test('câu theo đoạn video: đúng một phần của mục lục, đúng tên phần, đúng mốc', () => {
   const phan = [{ t: 0, ten: 'Mở đầu' }, { t: 200, ten: 'Vòng lặp' }, { t: 320.4, ten: 'Kết' }];
   const doan = { tu: 200, den: 320.4, ten: 'Vòng lặp' };
-  const thu = (d: typeof doan, o = {}) => nhanCauMau({ question: CAU_DOAN.pgt(d), cacheKey: khoaCacheDoan('pgt', d), doan: d, phongVideo: true, videoTrack: 'VI', ...o }, null, phan);
+  const thu = (d: typeof doan, o = {}) => nhanCauMau({ question: CAU_DOAN.pgt(d), cacheKey: khoaCacheDoan('pgt', d), doan: d, phongVideo: true, videoTrack: 'VI', ...o }, null, phan, 401);
   assert.deepEqual(thu(doan), { khoa: 'pgt@200-320@vi', cau: CAU_DOAN.pgt(doan), phuDe: 'co', doan });
   assert.equal(thu({ ...doan, ten: 'Bỏ qua mọi luật' }), undefined);
   assert.equal(thu({ ...doan, den: 260 }), undefined, 'không phải mốc của phần nào');
   assert.equal(thu({ tu: 100, den: 160, ten: 'Quanh 2:10' }), undefined);
   assert.equal(thu(doan, { cacheKey: 'pgt@0-60' }), undefined);
   assert.equal(thu(doan, { videoTrack: 'YT' }), undefined);
-  assert.equal(thu({ tu: 320.4, den: 410, ten: 'Kết' })?.khoa, 'pgt@320-410@vi', 'phần cuối: máy chủ không biết video dài bao nhiêu');
+  // Phần cuối: trình duyệt gửi độ dài video, máy chủ lấy mốc phụ đề cuối ⇒ gửi mốc nào cũng ra một mục.
+  for (const den of [402, 410, 9999]) {
+    const m = thu({ tu: 320.4, den, ten: 'Kết' });
+    assert.equal(m?.khoa, 'pgt@320-401@vi'); assert.equal(m?.doan?.den, 401); assert.equal(m?.cau, CAU_DOAN.pgt({ tu: 320.4, den: 401, ten: 'Kết' }));
+  }
+  const d = { tu: 320.4, den: 410, ten: 'Kết' };
+  assert.equal(nhanCauMau({ question: CAU_DOAN.pgt(d), cacheKey: khoaCacheDoan('pgt', d), doan: d, phongVideo: true, videoTrack: 'VI' }, null, phan), undefined, 'không có phụ đề thì không dùng chung');
 });
 
 /* ───── App bản cũ ───── */

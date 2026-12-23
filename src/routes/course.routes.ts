@@ -38,6 +38,7 @@ import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
 import { BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
 import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
+import { tinHieuKhachDong } from '../utils/khachDong.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
 
@@ -3282,6 +3283,7 @@ router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response
       // "Hỏi phần này" / "Hỏi đoạn đang xem" / "Hỏi slide này" (17/11/2026) — chỉ mốc + số, máy chủ tự cắt chữ.
       doan: docDoanHoi(req.body?.doan),
       slide: docSlideHoi(req.body?.slide),
+      signal: tinHieuKhachDong(res),
     });
     res.json({ success: true, data: { answer: out.answer, cached: out.cached, english: out.english } });
     // Cả đường LÙI (không stream) cũng phải lưu. Chỉ gắn ở đường stream thì
@@ -3335,6 +3337,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
         // "Hỏi phần này" / "Hỏi đoạn đang xem" / "Hỏi slide này" (17/11/2026) — chỉ mốc + số, máy chủ tự cắt chữ.
         doan: docDoanHoi(req.body?.doan),
         slide: docSlideHoi(req.body?.slide),
+        signal: tinHieuKhachDong(res),
       },
       (delta) => send({ type: 'delta', text: delta }),
     );

@@ -135,10 +135,10 @@ export interface CauMau {
 const bangKhoa = (b: Record<string, readonly string[]>, k: string): readonly string[] | undefined => (Object.hasOwn(b, k) ? b[k] : undefined);
 
 /**
- * Lượt hỏi này có đúng là một câu mẫu không. `phan` = mục lục video riêng (chỉ cần khi có `doan`). `undefined` ⇒ hỏi thường, đứng ngoài cache.
+ * Lượt hỏi này có đúng là một câu mẫu không. `phan` = mục lục video riêng, `cuoi` = giây kết thúc của phụ đề (chỉ cần khi có `doan`). `undefined` ⇒ hỏi thường, đứng ngoài cache.
  * Khoá mang cả CHỖ HỎI (bài chữ / video YouTube / video riêng) vì prompt mỗi chỗ một khác.
  */
-export function nhanCauMau(l: LuotHoi, slide: { bo: string; so: number; khop: SlideThat } | null, phan: PhanVideo[] = []): CauMau | undefined {
+export function nhanCauMau(l: LuotHoi, slide: { bo: string; so: number; khop: SlideThat } | null, phan: PhanVideo[] = [], cuoi?: number): CauMau | undefined {
   const k = l.cacheKey;
   if (!k || l.coAnh) return undefined;
   const cau = deSo(l.question);
@@ -158,10 +158,13 @@ export function nhanCauMau(l: LuotHoi, slide: { bo: string; so: number; khop: Sl
     const d = l.doan;
     const i = phan.findIndex((p) => Math.abs(p.t - d.tu) < 0.15);
     if (i < 0) return undefined;
-    const den = phan[i].den ?? phan[i + 1]?.t; // phần cuối không ghi `den`: client lấy hết video, máy chủ không biết dài bao nhiêu
-    if (den != null && den > phan[i].t && Math.abs(den - d.den) >= 0.15) return undefined;
-    const that: DoanHoi = { tu: d.tu, den: d.den, ten: phan[i].ten };
-    return ra(la([mau(that)]), khoaCacheDoan(kieu, d) + cho, { phuDe: 'co', doan: that });
+    const ghi = phan[i].den ?? phan[i + 1]?.t;
+    if (ghi != null && ghi > phan[i].t && Math.abs(ghi - d.den) >= 0.15) return undefined;
+    // Phần cuối thường không ghi `den`, mà độ dài video chỉ trình duyệt biết. Lấy mốc phụ đề cuối, không thì mỗi mốc client gửi thành một mục riêng.
+    const den = ghi != null && ghi > phan[i].t ? d.den : cuoi;
+    if (den == null || den <= d.tu) return undefined;
+    const that: DoanHoi = { tu: d.tu, den, ten: phan[i].ten };
+    return la([mau({ ...that, den: d.den })]) ? { khoa: khoaCacheDoan(kieu, that) + cho, cau: mau(that), phuDe: 'co', doan: that } : undefined;
   }
   if (l.slide) return undefined; // chip của bài mà kèm slide: prompt sẽ lệch về slide đó
   return ra(la(bangKhoa(CHIP_BAI, k)), k + cho)

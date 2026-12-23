@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { batDauLuot, CHAY_CUNG_LUC, dangGiu, datCho, HANG_DOI, QuaNhieuLuot, TOKEN_TAM, uocToken } from './giuCho.js';
+import { batDauLuot, CHAY_CUNG_LUC, DaHuyLuot, dangGiu, datCho, HANG_DOI, QuaNhieuLuot, TOKEN_TAM, uocToken } from './giuCho.js';
 
 const nghi = () => new Promise((r) => setImmediate(r));
 
@@ -38,4 +38,29 @@ test('chờ quá hạn: báo lỗi, nhả chỗ, không chiếm lượt của ng
 
 test('uocToken: chữ, khối ảnh, trần trả lời', () => {
   assert.equal(uocToken('x'.repeat(400), [{ content: 'y'.repeat(400) }, { content: [{ type: 'image' }, { type: 'text', text: 'z'.repeat(40) }] }], 6000), 100 + 100 + 1510 + 2000);
+});
+
+test('lượt treo quá 20 phút mất cả chỗ hạn mức lẫn làn; trả muộn không làm lệch bộ đếm', async () => {
+  let t = 1_000_000; const luc = () => t;
+  const treo = await Promise.all(Array.from({ length: CHAY_CUNG_LUC }, () => batDauLuot(8, 5, { luc })));
+  const cho = batDauLuot(8, 5, { luc }); await nghi();
+  t += 20 * 60_000 + 1; assert.equal(dangGiu(8, t), 0);
+  const moi = await batDauLuot(8, 5, { luc }); const nhaCho = await cho; // người chờ trước cũng được vào
+  treo.forEach((n) => n());
+  const them = await batDauLuot(8, 5, { luc }); let vao = false; const c5 = batDauLuot(8, 5, { luc }).then((n) => { vao = true; return n; });
+  await nghi(); assert.equal(vao, false, 'vẫn đúng 3 làn'); moi(); (await c5)(); nhaCho(); them(); assert.equal(dangGiu(8, t), 0);
+});
+
+test('người được miễn không xếp hàng, chỉ hỏi khi hết làn; đóng trang thì rời hàng; tắt bằng env', async () => {
+  let hoi = 0; const mien = async () => { hoi++; return true; };
+  const chay = await Promise.all(Array.from({ length: CHAY_CUNG_LUC }, () => batDauLuot(9, 1, { mien }))); assert.equal(hoi, 0);
+  (await batDauLuot(9, 1, { mien }))(); assert.equal(hoi, 1);
+  const c = new AbortController(); const cho = batDauLuot(9, 1, { signal: c.signal, mien: async () => { throw new Error('mất CSDL'); } }); await nghi(); c.abort();
+  await assert.rejects(cho, DaHuyLuot); await assert.rejects(batDauLuot(9, 1, { signal: c.signal }), DaHuyLuot); assert.equal(dangGiu(9), 3);
+  process.env.LLM_CHAY_CUNG_LUC = '0'; try { (await batDauLuot(9, 1))(); } finally { delete process.env.LLM_CHAY_CUNG_LUC; }
+  chay.forEach((n) => n());
+});
+
+test('huỷ chỗ tạm không xoá chỗ mà một lượt khác đã nhận để chạy', async () => {
+  const b = datCho(10); const nha = await batDauLuot(10, 700); b.huy(); assert.equal(dangGiu(10), 700); nha(); assert.equal(dangGiu(10), 0);
 });

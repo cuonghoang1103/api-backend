@@ -4688,6 +4688,13 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** emoji ghép có thể tách thành các emoji rời trong câu hỏi.
 - **Bài học:** so sánh trên bản đã chuẩn hoá thì cũng phải dùng bản đã chuẩn hoá.
 
+## 23/12/2026 — Đóng trang mà câu hỏi AI cũ vẫn giữ làn; một câu ở Phòng thi giữ hai làn (LANAI2312)
+- **Triệu chứng:** hỏi rồi rời trang 3 lần thì câu thứ tư chờ tới 90 giây không lời báo; lượt treo thì mất làn tới khi khởi động lại máy chủ; mở đề, để hết giờ mà không nộp thì đọc được bình luận có đáp án.
+- **Nguyên nhân:** `llmComplete` không huỷ được từ bên ngoài; Phòng thi bỏ cuộc sau 40 giây nhưng không ngắt lời gọi cũ; `src/services/llm/giuCho.ts` đếm làn bằng con số nên không biết lượt nào đã quá hạn. CV và đọc ảnh đi đường riêng, không giữ chỗ hạn mức. Khoá bình luận xét theo giờ nộp.
+- **Cách sửa:** thêm `signal` cho `llmComplete`, route gia sư và Phòng thi truyền `tinHieuKhachDong(res)`; huỷ thì vẫn ghi sổ phần đã tiêu theo ước lượng. Làn là tập chỗ có hạn 20 phút. CV (sổ riêng) và đọc ảnh giữ chỗ suốt lượt. Admin, trần = 0 và `LLM_CHAY_CUNG_LUC=0` không xếp hàng. Khoá bình luận thêm 24 giờ sau hết giờ nếu chưa nộp. `section-counts` bỏ đề nháp.
+- **Ảnh hưởng:** đóng trang giữa câu thì câu đó không vào cache và "Câu hỏi thường gặp" nữa. Người học bấm "Hỏi lại mới" không đổi câu trả lời dùng chung, chỉ giảng viên của khoá và admin đổi được.
+- **Bài học:** hết giờ chờ mà không huỷ thì việc cũ vẫn chạy và vẫn giữ tài nguyên; bỏ cuộc phải đi kèm lệnh ngắt.
+
 ## 23/12/2026 — Gửi nhiều câu hỏi AI cùng lúc vượt hạn mức ngày; lịch sử client gửi không có trần (HANMUCSONGSONG2312)
 - **Triệu chứng:** còn ít token mà gửi song song thì mọi lượt đều chạy; lịch sử dài hoặc có khối ảnh đi nguyên vào prompt. Tư vấn Academy và gia sư Remix gọi hàm kiểm hạn mức nhưng bỏ qua kết quả.
 - **Nguyên nhân:** `checkTokenQuota` so với sổ chỉ ghi khi trả lời xong; các route nhận `history`, `quizContext` thô.

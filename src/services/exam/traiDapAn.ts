@@ -37,7 +37,7 @@ export function nhomTrai<Q extends CauSo>(cau: Array<{ de: string | number; q: Q
 
 // ── Lời chú ──
 const thoat = (s: string) => s.replace(/&(?!(?:[a-z]+|#\d+|#x[\da-f]+);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const gon = (s: string) => { const t = s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return t.length > 70 ? `${t.slice(0, 68).replace(/&[^;\s]{0,8}$/, '').trim()}…` : t; };
+const gon = (s: string) => { const t = s.replace(/<[^<>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return t.length > 70 ? `${t.slice(0, 68).replace(/&[^;\s]{0,8}$/, '').trim()}…` : t; };
 const haiVe = (s: string): [string, string] => { const [a, b] = s.split('|||'); return [a, b?.trim() ? b : a]; };
 const noi = (ds: string[], va: string) => (ds.length < 2 ? ds.join('') : `${ds.slice(0, -1).join(', ')} ${va} ${ds[ds.length - 1]}`);
 

@@ -20,7 +20,7 @@ function dauMini(t, cx, cy, mat, k = 1) {
   t.khoi(E(cx, cy + 4.6 * k, 2.6 * Math.max(k, 0.85), 1.7), ['#1d1822', '#3a2f3d', '#7c6f86'], { vien: null }).luoi(nho ? ['#.#.#', '.#.#.'] : ['#..#..#', '.##.##.'], { '#': '#6b6283' }, cx - (nho ? 2.5 : 3.5), cy + (nho ? 6 : 7));
 }
 /** Đầu nhỏ cho ô cạnh tên trang (48×44). */
-export function miniDau(f = 0) { const t = new Tranh(48, 44); t.khoi(E(24, 37.5, 11.5, 4.4, 2.6), VANG, { vien: '#6d350a' }); dauMini(t, 24, 21 + [0, 0, 1, 1, 1, 1, 0, 0][f], 'cuoi', 0.79); return t.vien(); }
+export function miniDau(f = 0) { const t = new Tranh(48, 44); t.khoi(E(24, 36.2, 11, 4.4, 2.4), VANG, { vien: '#6d350a' }); dauMini(t, 24, 21 + [0, 0, 1, 1, 1, 1, 0, 0][f], 'cuoi', 0.79); return t.vien(); }
 export function mini(f = 0) {
   const t = new Tranh(64, 72), g = GAT[f], ng = NGHIENG[f], go = f === 3 || f === 4 ? -1.6 : 0;
   t.khoi(E(32, 55, 15.5, 13.5, 2.2), TRANG, { vien: V_TR, nguong: SANG_TR });

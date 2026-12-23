@@ -1,8 +1,9 @@
 'use client';
 
+import { BiaPixel } from './pixel';
 import { useState, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Pause, ArrowLeft, ListMusic, Trash2, Clock, Loader2, Camera, Share2 } from 'lucide-react';
+import { Play, Pause, ArrowLeft, Trash2, Clock, Loader2, Camera, Share2 } from 'lucide-react';
 import ShareTrackModal from '@/components/music/ShareTrackModal';
 import { usePlaylistDetail, useRemoveTrackFromPlaylist, useDeletePlaylist, useUploadPlaylistCover } from '@/hooks/useMusicQueries';
 import { toast } from 'sonner';
@@ -11,7 +12,6 @@ import { formatDuration } from '@/hooks/useMusicQueries';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { getMediaUrl } from '@/lib/utils';
 
-const DEFAULT_COVER = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80';
 
 interface PlaylistViewProps {
   playlistId: number;
@@ -90,9 +90,7 @@ function PlaylistTrackRow({
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center">
-            <span className="text-white/50 text-xs font-bold">{track.title.charAt(0)}</span>
-          </div>
+          <BiaPixel bai={track} co={44} />
         )}
       </div>
 
@@ -228,15 +226,9 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
               onError={() => setCoverImgError(true)}
             />
           ) : tracks.length > 0 ? (
-            <img
-              src={tracks[0].coverImage || DEFAULT_COVER}
-              alt=""
-              className="w-full h-full object-cover"
-            />
+            tracks[0].coverImage ? <img src={tracks[0].coverImage} alt="" className="w-full h-full object-cover" /> : <BiaPixel bai={tracks[0]} co={176} />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center">
-              <ListMusic className="w-16 h-16 text-white/30" />
-            </div>
+            <BiaPixel bai={{ id: `p${playlist.id}`, title: playlist.name }} co={176} />
           )}
 
           {/* Phase 2b: upload custom cover (owner/admin enforced server-side) */}

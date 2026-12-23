@@ -49,6 +49,7 @@ interface RawTrack {
   linkGiayPhep?: string | null;
   linkNguon?: string | null;
   tamTrang?: string | null;
+  language?: string | null;
   coQuyenPhat?: boolean | null;
   nguonQuyen?: string | null;
   hocBai?: boolean | null;
@@ -86,6 +87,7 @@ export function normalizeTrack(raw: RawTrack): Track {
     linkGiayPhep: raw.linkGiayPhep ?? undefined,
     linkNguon: raw.linkNguon ?? undefined,
     tamTrang: raw.tamTrang ?? undefined,
+    language: raw.language ?? undefined,
     coQuyenPhat: raw.coQuyenPhat ?? undefined,
     nguonQuyen: raw.nguonQuyen ?? undefined,
     hocBai: raw.hocBai ?? undefined,

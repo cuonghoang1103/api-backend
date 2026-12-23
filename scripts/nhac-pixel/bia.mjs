@@ -8,11 +8,10 @@ const n0 = { vien: null };
 const VE = {
   den(t, v) {
     nen(t, [['#16224a', '#22356b', '#3a4f8c', '#7a6aa0'], ['#123c44', '#1b5a5c', '#2f8076', '#79b08a'], ['#3a1a44', '#5e2a5c', '#924468', '#d97a6c']][v]);
-    const r = ngau(v + 5); for (let i = 0; i < 7; i++) t.khoi(E(r() * S, 6 + r() * 34, 1.4 + r() * 1.6, 1.4 + r() * 1.6), ['#ffd98a55', '#ffe7b066'].map((c) => c.slice(0, 7)).map((c) => c), n0);
+    const r = ngau(v + 5); for (let i = 0; i < 5; i++) t.khoi(E(r() * S, 6 + r() * 34, 1.4 + r() * 1.6, 1.4 + r() * 1.6), ['#a08a9a', '#c0a59a'], n0);
     const M = [[['#8e1f2f', '#cf3a3f', '#f06a55', '#ffab7a'], '#4d1023'], [['#b06a10', '#e59a22', '#ffc548', '#ffe695'], '#5c3208'], [['#2a5f9a', '#4690cf', '#7ac0ee', '#c4e8ff'], '#14305a']];
-    const long = (x, y, rx, ry, [m, vi]) => { t.khoi(V(x, 0, x, y - ry, 0.55), ['#2a1c22'], { ...n0, nguong: [] }).khoi(E(x, y, rx + 3, ry + 3), ['#ffcf7a'].map(() => '#ffcf7a'), { vien: null, nguong: [2] }); };
     const ve = (x, y, rx, ry, [m, vi]) => { t.khoi(V(x, -2, x, y - ry, 0.6), ['#2a1c22'], { ...n0, nguong: [] }).khoi(V(x, y + ry, x, y + ry + 6, 0.9, 0.5), ['#e8b23c', '#ffd98a'], n0).khoi(E(x, y, rx, ry, 2.3), m, { vien: null, tach: vi }); t.moi((a, b, q) => { const u = (a - x) / rx, w = (b - y) / ry; if (u * u + w * w >= 0.94) return; const c = Math.sqrt(1 - w * w); for (const g of [-0.62, -0.22, 0.22, 0.62]) if (Math.abs(u - g * c) < 0.3 / rx) t.p[q] = m[0]; }); t.khoi(E(x, y - ry + 0.4, rx * 0.5, 1.7, 5), ['#6b3a1c', '#a8682f', '#e0a050'], { vien: null, tach: vi }).khoi(E(x, y + ry - 0.4, rx * 0.5, 1.7, 5), ['#6b3a1c', '#a8682f', '#e0a050'], { vien: null, tach: vi }); };
-    ve(36, 13, 5.4, 5, M[(v + 1) % 3]); ve(6.5, 17, 4.8, 4.4, M[(v + 2) % 3]); ve(21, 22, 11.5, 10.2, M[v]); void long;
+    ve(36, 13, 5.4, 5, M[(v + 1) % 3]); ve(6.5, 17, 4.8, 4.4, M[(v + 2) % 3]); ve(21, 22, 11.5, 10.2, M[v]);
   },
   sen(t, v) {
     nen(t, [['#bfe0d2', '#8cc3b4', '#4f988f', '#2c6f72'], ['#27365f', '#2b4a74', '#266378', '#1c5566'], ['#f8dcb0', '#f0b894', '#b98a8e', '#5f7f8c']][v], 0.2);

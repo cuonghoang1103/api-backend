@@ -1,12 +1,13 @@
 'use client';
 
+import { BiaPixel } from './pixel';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Play, Pause, SkipBack, SkipForward,
   Shuffle, Repeat, Repeat1, Volume2, VolumeX,
-  ChevronUp, Music, X,
+  ChevronUp,  X,
   ListMusic, Trash2, GripVertical,
 } from 'lucide-react';
 import {
@@ -282,9 +283,7 @@ function SortableQueueItem({ track, onRemove }: { track: Track; onRemove: () => 
           // eslint-disable-next-line @next/next/no-img-element
           <img src={track.coverImage} alt="" className="w-full h-full object-cover" />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center">
-            <Music className="w-3.5 h-3.5 text-white/50" />
-          </div>
+          <BiaPixel bai={track} co={32} />
         )}
       </div>
       <div className="flex-1 min-w-0">
@@ -441,9 +440,7 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
                   onError={() => setImgError(true)}
                 />
               ) : (
-                <div className="w-full h-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center">
-                  <Music className="w-6 h-6 text-white/40" />
-                </div>
+                currentTrack ? <BiaPixel bai={currentTrack} co={56} /> : null
               )}
             </div>
             <div className="min-w-0">
@@ -613,9 +610,7 @@ function MiniBar({ onExpand, onClose }: { onExpand: () => void; onClose: () => v
             {isSafeCoverUrl(currentTrack.coverImage) && !imgError ? (
               <Image src={currentTrack.coverImage} alt={currentTrack.title} fill className="object-cover" onError={() => setImgError(true)} />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center">
-                <Music className="w-4 h-4 text-white/50" />
-              </div>
+              <BiaPixel bai={currentTrack} co={36} />
             )}
           </button>
 

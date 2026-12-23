@@ -44,6 +44,8 @@ import { useDuLieuTrangChu, useHocTiep, type MucHocTiep } from './useDuLieuTrang
 import ManNoiBat from './ManNoiBat';
 import { VIDEO_HAU_TRUONG } from '@/components/video/hauTruong';
 import LangPixelV2 from './LangPixelV2';
+import SaoDem from './SaoDem';
+import hu from './hieuUngDong.module.css';
 import { DEEP_DIVES } from '../deepDivesData';
 import { getLandingCopy } from '../landingCopy';
 
@@ -58,7 +60,7 @@ const DUONG_HOC_THU = '/courses/java-core-chuyen-sau/learn';
 const KHUNG = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
 const THE =
   'rounded-ct-lg border border-ct-border bg-ct-surface transition-[border-color,box-shadow] duration-[120ms] ease-ct ct-anim';
-const THE_BAM = `${THE} group hover:border-ct-border-strong hover:shadow-ct-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus`;
+const THE_BAM = `${THE} ${hu.vetSang} relative group hover:border-ct-border-strong hover:shadow-ct-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus`;
 
 export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
   const { locale } = useTranslation();
@@ -298,7 +300,8 @@ function Hero({
   return (
     <section aria-labelledby="tc-hero" className="pb-12 pt-20 sm:pb-16 sm:pt-24 lg:pt-28">
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_540px] xl:gap-16">
-        <div className="min-w-0">
+        <div className="relative isolate min-w-0">
+          <SaoDem />
           <p className="text-ct-caption uppercase text-ct-accent-text">{c.hero.nhan}</p>
           <h1
             id="tc-hero"

@@ -1,12 +1,11 @@
 'use client';
 
+import { BiaPixel } from './pixel';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play, ListMusic, Clock } from 'lucide-react';
+import { Play, Clock } from 'lucide-react';
 import type { PlaylistSummary } from '@/types';
 import { formatDuration } from '@/hooks/useMusicQueries';
-
-const DEFAULT_COVER = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80';
 
 interface PlaylistCardProps {
   playlist: PlaylistSummary;
@@ -46,25 +45,15 @@ function PlaylistCard({ playlist, onClick, ngang = false }: PlaylistCardProps) {
             {previewTracks.map((t) => (
               <div key={t.id} className="overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={t.coverImage || DEFAULT_COVER}
-                  alt=""
-                  className="w-full h-full object-cover"
-                />
+                {t.coverImage ? <img src={t.coverImage} alt="" className="w-full h-full object-cover" /> : <BiaPixel bai={t} />}
               </div>
             ))}
           </div>
         ) : previewTracks.length > 0 ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={previewTracks[0].coverImage || DEFAULT_COVER}
-            alt=""
-            className="w-full h-full object-cover"
-          />
+          previewTracks[0].coverImage ? <img src={previewTracks[0].coverImage} alt="" className="w-full h-full object-cover" /> : <BiaPixel bai={previewTracks[0]} />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center">
-            <ListMusic className="w-12 h-12 text-white/30" />
-          </div>
+          <BiaPixel bai={{ id: `p${playlist.id}`, title: playlist.name }} />
         )}
 
         {/* Hover overlay */}

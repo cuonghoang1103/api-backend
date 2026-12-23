@@ -1,5 +1,6 @@
 'use client';
 
+import { BiaPixel } from '@/components/music/pixel';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Pause, Play, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
@@ -61,7 +62,7 @@ export default function NowPlayingPage() {
                 : bia ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={bia} alt="" className="nhac-bia aspect-square w-[min(300px,70vw,27vh)] md:w-[min(300px,70vw)] rounded-3xl object-cover shadow-2xl" onError={() => setBiaHong(bai.id)} />
-                ) : <div className="flex aspect-square w-[min(300px,70vw,27vh)] md:w-[min(300px,70vw)] items-center justify-center rounded-3xl bg-violet-700 text-7xl font-bold text-white/50" aria-hidden>{bai.title.charAt(0)}</div>}
+                ) : <div className="flex aspect-square w-[min(300px,70vw,27vh)] md:w-[min(300px,70vw)] overflow-hidden rounded-3xl shadow-2xl" aria-hidden><BiaPixel bai={bai} /></div>}
 
               <div className="max-w-xl text-center">
                 <h1 className="text-balance text-2xl font-bold sm:text-3xl">{bai.title}</h1>

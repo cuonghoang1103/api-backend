@@ -1,0 +1,16 @@
+/* Hiệu ứng thêm cho trang chủ mùa đông (23/12/2026). Không đổi bố cục, chữ hay ảnh. */
+.troi { position: absolute; inset: 0; z-index: -1; display: none; pointer-events: none; color: #cfdcff; }
+:global(html.theme-dark[data-mua='dong']) .troi { display: block; }
+.nhom { position: absolute; inset: 0; animation: nhay 4.2s ease-in-out infinite; }
+.nhom:nth-child(2) { animation-delay: -1.4s; animation-duration: 5.1s; } .nhom:nth-child(3) { animation-delay: -2.9s; animation-duration: 3.6s; }
+.nhom svg { position: absolute; }
+@keyframes nhay { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .nhom { animation: none; opacity: 0.5; } }
+:global(html.reduce-motion) .nhom { animation: none; opacity: 0.5; }
+
+/* Vệt sáng chạy một vòng ngắn trên viền thẻ khi rê chuột */
+.vetSang::after { content: ''; position: absolute; inset: -1px; padding: 1.5px; border-radius: inherit; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 38%, #8fb8ff 47%, #ffffff 50%, #b9a6ff 53%, transparent 62%) 130% 0 / 260% 100% no-repeat; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(html[data-mua='dong']:not(.reduce-motion)) .vetSang:hover::after { opacity: 1; background-position: -60% 0; transition: background-position 0.95s cubic-bezier(0.3, 0.1, 0.3, 1); }
+}
+:global(html:not(.theme-dark)) .vetSang::after { background-image: linear-gradient(105deg, transparent 38%, #5b8def 47%, #7c5cff 52%, transparent 62%); }

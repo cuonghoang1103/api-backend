@@ -19,7 +19,7 @@ export default bai({
 ${py(CODE['doi_chieu.py'])}
 ${bash('python3 doi_chieu.py')}
 ${ra(OUT['doi_chieu.py'])}
-${en ? '<p class="ghi-chu">Groups, from top to bottom: equal · one zero missing · lower, reason unknown · entered twice · in the sheet but not delivered in the system · delivered in the system but not in the sheet. Last line: system total, sheet total, difference.</p>' : ''}
+${en ? '<p class="ghi-chu">Groups, from top to bottom: equal · one zero missing · lower, reason unknown · higher, reason unknown · entered twice · in the sheet but not delivered in the system · delivered in the system but not in the sheet. Last line: system total, sheet total, difference.</p>' : ''}
 <p>${t(
     'The totals differ by {{dc_lech}} million VND. Somebody who compares only totals writes "about one percent, fine". Look at the groups: <strong>{{dc_goc}} million</strong> are in the wrong place. The errors point in opposite directions and hide each other. And {{dc_khop}} of {{so_dong}} lines are perfect, which you should say first when you talk to Tam.',
     'Hai tổng lệch nhau {{dc_lech}} triệu đồng. Ai chỉ so tổng sẽ ghi "chừng một phần trăm, ổn". Hãy nhìn các nhóm: <strong>{{dc_goc}} triệu</strong> đang nằm sai chỗ. Các lỗi đi ngược chiều nên che cho nhau. Còn {{dc_khop}} trên {{so_dong}} dòng thì khớp hoàn toàn, và đó là câu bạn nên nói đầu tiên khi gặp chị Tâm.')}</p>

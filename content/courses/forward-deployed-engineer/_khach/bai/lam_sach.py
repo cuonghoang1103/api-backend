@@ -14,8 +14,11 @@ def ngay_gio(s):
     raise ValueError(f'Ngày lạ: {s!r}')
 
 def tien(s):
-    """'350.000đ' và '190000' đều thành số nguyên."""
-    return int(re.sub(r'\D', '', s or '') or 0)
+    """'350.000đ' và '190000' đều thành số nguyên. Kiểu khác thì báo lỗi."""
+    s = s or '0'
+    if not re.fullmatch(r'\d+|\d{1,3}(\.\d{3})*đ', s):
+        raise ValueError(f'Tiền lạ: {s!r}')
+    return int(re.sub(r'\D', '', s))
 
 def lam_sach(goc='cotrang.db', ra='sach.db', bang='quy-doi-trang-thai.csv'):
     con = sqlite3.connect(f'file:{goc}?mode=ro', uri=True)            # bản gốc: chỉ đọc

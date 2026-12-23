@@ -4153,7 +4153,7 @@
         },
         {
          "ten": "Quyền",
-         "mau": "GRANT SELECT ON orders, scan_events, tickets, drivers TO fde_doc;",
+         "mau": "GRANT SELECT (id, phone) ON customers TO fde_doc;",
          "truong": [
           {
            "v": "",
@@ -4162,8 +4162,8 @@
           },
           {
            "v": "",
-           "t": "orders, scan_events, tickets, drivers",
-           "nghia": "Đúng bốn bảng đã thoả thuận, không có bảng khách hàng."
+           "t": "(id, phone)",
+           "nghia": "Chỉ hai cột cần dùng. Xin thêm tên shop là bị từ chối."
           }
          ]
         },
@@ -4251,7 +4251,7 @@
         },
         {
          "ten": "Rights",
-         "mau": "GRANT SELECT ON orders, scan_events, tickets, drivers TO fde_doc;",
+         "mau": "GRANT SELECT (id, phone) ON customers TO fde_doc;",
          "truong": [
           {
            "v": "",
@@ -4260,8 +4260,8 @@
           },
           {
            "v": "",
-           "t": "orders, scan_events, tickets, drivers",
-           "nghia": "Exactly the four agreed tables, without the customer table."
+           "t": "(id, phone)",
+           "nghia": "Only the two columns you need. Asking for the name is refused."
           }
          ]
         },
@@ -4989,7 +4989,7 @@
        "muc": [
         {
          "ten": "Luật xếp nhóm",
-         "mau": "nhom = 'khớp' if tien == goc else 'gõ thiếu một số 0' if tien == goc // 10 else 'thấp hơn, chưa rõ vì sao'",
+         "mau": "nhom = 'khớp' if tien == goc else 'gõ thiếu một số 0' if tien == goc // 10 else 'thấp hơn, chưa rõ vì sao' if tien < goc else 'cao hơn, chưa rõ vì sao'",
          "truong": [
           {
            "v": "",
@@ -5087,7 +5087,7 @@
        "muc": [
         {
          "ten": "The rule",
-         "mau": "nhom = 'equal' if tien == goc else 'one zero missing: 0' if tien == goc // 10 else 'lower, reason unknown'",
+         "mau": "nhom = 'equal' if tien == goc else 'one zero missing: 0' if tien == goc // 10 else 'lower, reason unknown' if tien < goc else 'higher, reason unknown'",
          "truong": [
           {
            "v": "",
@@ -5109,7 +5109,7 @@
      "equal": "khớp",
      "one zero missing": "gõ thiếu một số 0",
      "entered twice": "nhập hai lần",
-     "nhom = 'equal' if tien == goc else 'one zero missing: 0' if tien == goc // 10 else 'lower, reason unknown'": "nhom = 'khớp' if tien == goc else 'gõ thiếu một số 0' if tien == goc // 10 else 'thấp hơn, chưa rõ vì sao'"
+     "nhom = 'equal' if tien == goc else 'one zero missing: 0' if tien == goc // 10 else 'lower, reason unknown' if tien < goc else 'higher, reason unknown'": "nhom = 'khớp' if tien == goc else 'gõ thiếu một số 0' if tien == goc // 10 else 'thấp hơn, chưa rõ vì sao' if tien < goc else 'cao hơn, chưa rõ vì sao'"
     },
     "cauHoi3": [
      {
@@ -5167,16 +5167,16 @@
        "muc": [
         {
          "ten": "Lời nhắn 1",
-         "mau": "Đơn DON_8cd016 giao cho chị Hoa SDT_b49909 chưa em?",
+         "mau": "Đơn DON_8cd0160ece giao cho chị Hoa SDT_b49909d194 chưa em?",
          "truong": [
           {
            "v": "",
-           "t": "DON_8cd016",
+           "t": "DON_8cd0160ece",
            "nghia": "Mã đơn, viết hoa hay viết thường đều ra một bí danh."
           },
           {
            "v": "",
-           "t": "SDT_b49909",
+           "t": "SDT_b49909d194",
            "nghia": "Số điện thoại, có dấu cách hay +84 cũng vậy."
           },
           {
@@ -5254,16 +5254,16 @@
        "muc": [
         {
          "ten": "Message 1",
-         "mau": "Has DON_8cd016 been delivered to Ms Hoa SDT_b49909 yet?",
+         "mau": "Has DON_8cd0160ece been delivered to Ms Hoa SDT_b49909d194 yet?",
          "truong": [
           {
            "v": "",
-           "t": "DON_8cd016",
+           "t": "DON_8cd0160ece",
            "nghia": "The order code. Capitals or not, the alias is the same."
           },
           {
            "v": "",
-           "t": "SDT_b49909",
+           "t": "SDT_b49909d194",
            "nghia": "The phone number, with spaces or with +84."
           },
           {
@@ -5289,7 +5289,7 @@
      ]
     },
     "dichTu": {
-     "Has DON_8cd016 been delivered to Ms Hoa SDT_b49909 yet?": "Đơn DON_8cd016 giao cho chị Hoa SDT_b49909 chưa em?",
+     "Has DON_8cd0160ece been delivered to Ms Hoa SDT_b49909d194 yet?": "Đơn DON_8cd0160ece giao cho chị Hoa SDT_b49909d194 chưa em?",
      "Ms Hoa, 12 Le Loi street, wants another time": "chị Hoa số 12 đường Lê Lợi đổi giờ"
     },
     "cauHoi3": [

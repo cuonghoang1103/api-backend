@@ -3,6 +3,7 @@
     python3 sinh_ma.py <thư mục khach-co-trang đã đóng gói>"""
 import json, os, shutil, sqlite3, subprocess, sys
 GOC = os.path.dirname(os.path.abspath(__file__)); K = os.path.abspath(sys.argv[1]); CODE, OUT = {}, {}
+os.environ['CHE_BI_MAT'] = 'chi-dung-de-hoc'   # khoá để học, bài 3.6 in ra
 for f in sorted(os.listdir(f'{GOC}/bai')):
     if not f.endswith(('.sql', '.py', '.csv')): continue
     p = f'{GOC}/bai/{f}'; CODE[f] = open(p, encoding='utf-8').read().rstrip()
@@ -20,7 +21,11 @@ la = f'{K}/la'; os.makedirs(la); shutil.copy(f'{K}/cotrang.db', la)      # sáng
 for f in CODE:
     if f.endswith(('.py', '.csv')): shutil.copy(f'{GOC}/bai/{f}', la)
 c = sqlite3.connect(f'{la}/cotrang.db'); c.execute("UPDATE orders SET status = 'Giao rồi' WHERE code IN ('CT118007', 'CT118008')"); c.commit(); c.close()
-OUT['kiem_sang_la'] = subprocess.run(['python3', 'kiem_sang.py'], cwd=la, capture_output=True, text=True).stdout.rstrip(); shutil.rmtree(la)
+OUT['kiem_sang_la'] = subprocess.run(['python3', 'kiem_sang.py'], cwd=la, capture_output=True, text=True).stdout.rstrip()
+shutil.copy(f'{K}/cotrang.db', f'{la}/ngay-mai.db')                      # Lab 3, việc 4: một số tiền 99 triệu
+c = sqlite3.connect(f'{la}/ngay-mai.db'); c.execute("UPDATE orders SET cod_amount = '99000000' WHERE code = 'CT118007'"); c.commit(); c.close()
+OUT['kiem_sang_tien'] = subprocess.run(['python3', 'kiem_sang.py', 'ngay-mai.db', 'thu.db'], cwd=la, capture_output=True, text=True).stdout.rstrip()
+assert not os.path.exists(f'{la}/thu.db') and not os.path.exists(f'{la}/sach.db'); shutil.rmtree(la)
 for f in ('nhan-cua-toi.csv', 'sach.db', 'cho-chi-tam.csv'):
     if os.path.exists(f'{K}/{f}'): os.remove(f'{K}/{f}')
 r = subprocess.run(['python3', 'hoi.py', 'DELETE FROM tickets'], cwd=K, capture_output=True, text=True); OUT['xoa'] = r.stderr.strip()

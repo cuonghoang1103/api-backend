@@ -6,7 +6,7 @@ HE_THONG = """SELECT ma, thu_ho FROM don WHERE kho = 'Nam' AND trang_thai = 'DA_
 
 def doi_chieu(he_thong, so):
     """he_thong: {mã: tiền}. so: danh sách (mã, tiền) trong sổ. Mỗi dòng rơi vào đúng một nhóm."""
-    ket = {t: [] for t in ('khớp', 'gõ thiếu một số 0', 'thấp hơn, chưa rõ vì sao', 'nhập hai lần', 'sổ có, hệ thống chưa giao', 'hệ thống đã giao, sổ không có')}
+    ket = {t: [] for t in ('khớp', 'gõ thiếu một số 0', 'thấp hơn, chưa rõ vì sao', 'cao hơn, chưa rõ vì sao', 'nhập hai lần', 'sổ có, hệ thống chưa giao', 'hệ thống đã giao, sổ không có')}
     da_xem = set()
     for ma, tien in so:
         if ma in da_xem:
@@ -15,7 +15,7 @@ def doi_chieu(he_thong, so):
             nhom, goc = 'sổ có, hệ thống chưa giao', 0
         else:
             goc = he_thong[ma]
-            nhom = 'khớp' if tien == goc else 'gõ thiếu một số 0' if tien == goc // 10 else 'thấp hơn, chưa rõ vì sao'
+            nhom = 'khớp' if tien == goc else 'gõ thiếu một số 0' if tien == goc // 10 else 'thấp hơn, chưa rõ vì sao' if tien < goc else 'cao hơn, chưa rõ vì sao'
         da_xem.add(ma)
         ket[nhom].append((ma, tien, goc))
     ket['hệ thống đã giao, sổ không có'] = [(ma, 0, t) for ma, t in he_thong.items() if ma not in da_xem]

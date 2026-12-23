@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE Chương 3 — câu trả lời của PostgreSQL chép theo trí nhớ, tài khoản xin ở bài đầu không chạy nổi bài sau (FDEC32312)
+- **Triệu chứng:** bài 3.1 ghi `DELETE` trả về `permission denied`, chạy thật ra `cannot execute DELETE in a read-only transaction`; `lam_sach.py` ở 3.4 đọc bảng `customers` mà email ở 3.1 không xin; `19000.50` và `-5000` bị đoán thành số khác mà bốn phép kiểm vẫn báo đạt; `NOLOGIN` không dừng câu đang chạy; `che.py` quên đặt khoá thì dùng khoá in sẵn trong code.
+- **Nguyên nhân:** chỉ mã Python được chạy tự động; phần PostgreSQL chỉ thử là chạy được chứ không so câu trả lời. Không ai lấy quyền đã xin rồi chạy lại chương trình của các bài sau.
+- **Cách sửa:** chạy script cấp quyền trên PostgreSQL 18.3 (PGlite) rồi chép đúng câu trả lời; cấp quyền theo cột (không có người nhận); `tien()`, năm trong sổ và khoá che đều báo lỗi khi lạ; `kiem_sang.py` dựng bản mới bên cạnh, đạt hết mới thay, và nêu tên đơn sai.
+- **Ảnh hưởng:** chưa lên web, người soát bắt được trên nhánh.
+- **Bài học:** lời của phần mềm ngoài thì phải chạy rồi mới chép; quyền và dữ liệu xin ở chương trước phải đủ cho chương sau, không thừa cột nào.
+
 ### 23/12/2026 — Khoá FDE — câu chuyện và con số trong bài lệch với bộ dữ liệu phát cho người học (FDESO2312)
 - **Triệu chứng:** người soát chạy lại dữ liệu thì thấy shop "40 đơn một ngày" không tồn tại, 16 trong 40 phiếu được trả lời trước khi khách gửi, mã CT111306 thuộc shop khác, và phép tính tiền ra số khác số ghi trong bài.
 - **Nguyên nhân:** kết quả lệnh lấy từ chương trình nhưng câu văn quanh nó gõ tay; bộ sinh dữ liệu làm bảng bấm giờ và bảng phiếu bằng hai lượt ngẫu nhiên không biết tới nhau. Bài còn nhân 338 giây trung bình của cả phiếu phải gọi, tức nhóm công cụ không giúp được.

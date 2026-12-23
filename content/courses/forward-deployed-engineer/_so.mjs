@@ -159,8 +159,8 @@ export const SO = {
  "dc_quen_tien": 3.3,
  "dc_goc": 10.8,
  "dc_can_xem": 31,
- "che_don": "DON_8cd016",
- "che_sdt": "SDT_b49909",
+ "che_don": "DON_8cd0160ece",
+ "che_sdt": "SDT_b49909d194",
  "dc_vd_dong": 25,
  "dc_vd_so": 79000,
  "dc_vd_he": 790000

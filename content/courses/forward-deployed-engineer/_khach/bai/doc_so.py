@@ -12,9 +12,9 @@ def doc_so(ten='so-cod-tuan-47.xlsx', nam=2026):
         if nhan == 'TỔNG':
             tong = int(o['D'])
             continue
-        m = re.fullmatch(r'(\d{1,2})/(\d{1,2})(?:/\d{4})?', ngay)
+        m = re.fullmatch(r'(\d{1,2})/(\d{1,2})(?:/(\d{4}))?', ngay)
         so_ma = re.fullmatch(r'\s*ct\s*(\d{6})\s*', ma, flags=re.IGNORECASE)
-        if not m or not so_ma or 'D' not in o:
+        if not m or int(m[3] or nam) != nam or not so_ma or 'D' not in o:
             raise ValueError(f'Dòng {so} không đọc được: {o}')
         ra.append({'dong': so, 'ngay': date(nam, int(m[2]), int(m[1])).isoformat(), 'ma': 'CT' + so_ma[1], 'tien': int(o['D'])})
     cong = sum(r['tien'] for r in ra)

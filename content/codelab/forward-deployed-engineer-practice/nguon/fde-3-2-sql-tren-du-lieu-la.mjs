@@ -5,8 +5,8 @@ const T = { thuTu: true };
 export default mod('fde-3-2-sql-tren-du-lieu-la', '3.2 Counting on messy data', [
   pg({
     ...CO_TRANG, t: 'How many shops are there really?', k: 'EASY', p: 8, kn: ['normalising a key', 'HAVING'], tag: ['cleaning', 'group-by'],
-    en: '<p>The same shop was entered twice under different names. Phone numbers are written with dots, spaces or <code>+84</code>. Return <code>phone, records</code> for every phone that has more than one record, phone in the form <code>0900000010</code>, ordered by phone.</p>',
-    vi: '<p>Một shop bị nhập hai hồ sơ với hai tên khác nhau. Số điện thoại có chỗ viết dấu chấm, dấu cách, hoặc <code>+84</code>. Trả về <code>phone, records</code> cho mỗi số có từ hai hồ sơ, số viết dạng <code>0900000010</code>, sắp theo phone.</p>',
+    en: '<p>The same shop was entered twice under different names. Phone numbers are written with dots, spaces or <code>+84</code>. Return <code>phone, records</code> for every phone that has more than one record, phone in the form <code>0900000010</code>, ordered by phone.</p><p>New to <code>HAVING</code>? Read <a href="/courses/postgresql/learn/postgresql-6-3-having-filter">this PostgreSQL lesson</a> first.</p>',
+    vi: '<p>Một shop bị nhập hai hồ sơ với hai tên khác nhau. Số điện thoại có chỗ viết dấu chấm, dấu cách, hoặc <code>+84</code>. Trả về <code>phone, records</code> cho mỗi số có từ hai hồ sơ, số viết dạng <code>0900000010</code>, sắp theo phone.</p><p>Chưa gặp <code>HAVING</code> bao giờ? Đọc <a href="/courses/postgresql/learn/postgresql-6-3-having-filter">bài này của khoá PostgreSQL</a> trước.</p>',
     yc: [['Remove everything that is not a digit.', 'Bỏ mọi ký tự không phải chữ số.'], ['A leading <code>84</code> becomes <code>0</code>.', '<code>84</code> ở đầu đổi thành <code>0</code>.']],
     giai: `SELECT regexp_replace(regexp_replace(phone, '\\D', '', 'g'), '^84', '0') AS phone,   -- digits only, then +84 -> 0
        count(*) AS records
@@ -16,7 +16,7 @@ HAVING count(*) > 1
 ORDER BY 1;`,
     kiem: [kq(['Two shops with two records each', 'Hai shop, mỗi shop hai hồ sơ'], T), kqAn(['A third spelling arrives', 'Thêm một cách viết thứ ba'], "INSERT INTO customers VALUES (7, 'Tiệm bánh minh', '+84 900 000 033')", T), kqAn(['Only one duplicate left', 'Chỉ còn một shop trùng'], 'DELETE FROM customers WHERE id = 5', T)],
     sai: ['SELECT phone, count(*) AS records FROM customers GROUP BY phone HAVING count(*) > 1 ORDER BY phone', "SELECT regexp_replace(phone, '\\D', '', 'g') AS phone, count(*) AS records FROM customers GROUP BY 1 HAVING count(*) > 1 ORDER BY 1"],
-    gy: [["regexp_replace(x, '\\D', '', 'g') keeps only digits.", "regexp_replace(x, '\\D', '', 'g') chỉ giữ chữ số."], ["Wrap it in a second regexp_replace with '^84'.", "Bọc thêm một regexp_replace nữa với '^84'."]],
+    gy: [['HAVING keeps only some groups, after GROUP BY has counted them.', 'HAVING chỉ giữ lại một số nhóm, sau khi GROUP BY đã đếm xong.'], ["regexp_replace(x, '\\D', '', 'g') keeps only digits.", "regexp_replace(x, '\\D', '', 'g') chỉ giữ chữ số."], ["Wrap it in a second regexp_replace with '^84'.", "Bọc thêm một regexp_replace nữa với '^84'."]],
     lhg: [['Forgetting the flag g: only the first dot disappears.', 'Quên cờ g: chỉ dấu chấm đầu tiên biến mất.'], ['Grouping by name: "Tiem Sach Nam" and "Tiệm Sách Nam" stay apart.', 'Gom theo tên: "Tiem Sach Nam" và "Tiệm Sách Nam" vẫn là hai.']],
     gt: ['<p>Names are typed by people and cannot be compared. Once a phone number is reduced to its digits it can. Ask the customer before you merge: two shops may share one phone.</p>', '<p>Tên do người gõ nên không so được. Số điện thoại rút về chữ số thì so được. Hãy hỏi khách trước khi gộp: hai shop có thể dùng chung một số.</p>'],
     tn: [tn('normalise', 'đưa về một dạng chuẩn')],

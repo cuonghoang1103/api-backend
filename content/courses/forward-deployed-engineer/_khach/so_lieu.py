@@ -111,7 +111,7 @@ S['so_dong'], S['dc_lech'] = len(so_), round(abs(tong_ - sum(ht.values())) / 1e6
 for k, ten in (('khop', 'khớp'), ('thieu0', 'gõ thiếu một số 0'), ('thap', 'thấp hơn, chưa rõ vì sao'), ('hai', 'nhập hai lần'), ('thua', 'sổ có, hệ thống chưa giao'), ('quen', 'hệ thống đã giao, sổ không có')):
     S[f'dc_{k}'] = len(ket[ten]); S[f'dc_{k}_tien'] = round(abs(sum(a - b for _, a, b in ket[ten])) / 1e6, 1)
 S['dc_goc'] = round(sum(abs(a - b) for ds in ket.values() for _, a, b in ds) / 1e6, 1); S['dc_can_xem'] = sum(len(v) for t_, v in ket.items() if t_ not in ('khớp', 'hệ thống đã giao, sổ không có'))
-CH = importlib.import_module('che'); S['che_don'], S['che_sdt'] = CH.che('CT118007'), CH.che('0900 000 763')
+os.environ['CHE_BI_MAT'] = 'chi-dung-de-hoc'; CH = importlib.import_module('che'); S['che_don'], S['che_sdt'] = CH.che('CT118007'), CH.che('0900 000 763')
 vd_ = next(r for r in so_ if r['ma'] in ht and r['tien'] == ht[r['ma']] // 10); S['dc_vd_dong'], S['dc_vd_so'], S['dc_vd_he'] = vd_['dong'], vd_['tien'], ht[vd_['ma']]
 for f_ in ('quy-doi-trang-thai.csv', 'sach.db'): os.remove(f_)
 with open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_so.mjs', 'w', encoding='utf-8') as o:

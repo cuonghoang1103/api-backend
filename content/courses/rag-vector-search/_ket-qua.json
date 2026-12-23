@@ -119,7 +119,7 @@
   ]
  },
  "1-2-api": {
-  "bam": "e1e6b91744e43d",
+  "bam": "25856cb8cd4948",
   "ra": [
    "$ uv run try_api.py\n(3, 384) same as at home: [1. 1. 1.]",
    "$ uv run try_api.py\n(3, 384) same as at home: [1. 1. 1.]"
@@ -315,49 +315,49 @@
   ]
  },
  "2-6-kiem": {
-  "bam": "938abf627766b7",
+  "bam": "2e58fc248780e8",
   "ra": [
    "$ uv run check.py\nmissing: set()\ntoo many: set()\n297 compared, different text: [], different labels: []",
    "$ uv run check.py\nmissing: set()\ntoo many: set()\n297 compared, different text: [], different labels: []"
   ]
  },
  "2-6-test": {
-  "bam": "65f7f901b06c81",
+  "bam": "3a5d109e8f23a0",
   "ra": [
    "$ uv run pytest -q test_ingest.py\n.......                                                                  [100%]\n7 passed in …s",
    "$ uv run pytest -q test_ingest.py\n.......                                                                  [100%]\n7 passed in …s"
   ]
  },
  "2-6-do": {
-  "bam": "4567b938a0a6ae",
+  "bam": "c4c9f858524ee2",
   "ra": [
    "$ uv run evaluate.py data/questions.csv\nnormal of 28      hits      (95%)     with expired\n  tutorial         19    49% to 82%        12\n  our cut          26    77% to 98%        20      7 : 0, by chance 2%\n  our cut + sieve  26    77% to 98%         0      7 : 0, by chance 2%\ntyped badly of 16 hits      (95%)     with expired\n  tutorial          2     3% to 36%         2\n  our cut           1     1% to 28%         1      0 : 1, by chance 100%\n  our cut + sieve   2     3% to 36%         0      1 : 1, by chance 100%\ndate of 9         hits      (95%)     with expired\n  tutorial          7    45% to 94%         4\n  our cut           9    70% to 100%        8      2 : 0, by chance 50%\n  our cut + sieve   9    70% to 100%        0      2 : 0, by chance 50%\n$ uv run evaluate.py data/locked.csv\nnormal of 28      hits      (95%)     with expired\n  tutorial         22    60% to 90%         8\n  our cut          23    64% to 92%        18      2 : 1, by chance 100%\n  our cut + sieve  24    69% to 94%         0      3 : 1, by chance 62%\ntyped badly of 16 hits      (95%)     with expired\n  tutorial          3     7% to 43%         2\n  our cut           4    10% to 49%         3      2 : 1, by chance 100%\n  our cut + sieve   4    10% to 49%         0      2 : 1, by chance 100%\ndate of 13        hits      (95%)     with expired\n  tutorial         10    50% to 92%         8\n  our cut          10    50% to 92%         7      1 : 1, by chance 100%\n  our cut + sieve  10    50% to 92%         0      1 : 1, by chance 100%",
    "$ uv run evaluate.py data/questions.csv\nnormal of 28      hits      (95%)     with expired\n  tutorial         19    49% to 82%        12\n  our cut          26    77% to 98%        20      7 : 0, by chance 2%\n  our cut + sieve  26    77% to 98%         0      7 : 0, by chance 2%\ntyped badly of 16 hits      (95%)     with expired\n  tutorial          2     3% to 36%         2\n  our cut           1     1% to 28%         1      0 : 1, by chance 100%\n  our cut + sieve   2     3% to 36%         0      1 : 1, by chance 100%\ndate of 9         hits      (95%)     with expired\n  tutorial          7    45% to 94%         4\n  our cut           9    70% to 100%        8      2 : 0, by chance 50%\n  our cut + sieve   9    70% to 100%        0      2 : 0, by chance 50%\n$ uv run evaluate.py data/locked.csv\nnormal of 28      hits      (95%)     with expired\n  tutorial         22    60% to 90%         8\n  our cut          23    64% to 92%        18      2 : 1, by chance 100%\n  our cut + sieve  24    69% to 94%         0      3 : 1, by chance 62%\ntyped badly of 16 hits      (95%)     with expired\n  tutorial          3     7% to 43%         2\n  our cut           4    10% to 49%         3      2 : 1, by chance 100%\n  our cut + sieve   4    10% to 49%         0      2 : 1, by chance 100%\ndate of 13        hits      (95%)     with expired\n  tutorial         10    50% to 92%         8\n  our cut          10    50% to 92%         7      1 : 1, by chance 100%\n  our cut + sieve  10    50% to 92%         0      1 : 1, by chance 100%"
   ]
  },
  "3-1-nap": {
-  "bam": "dabea9c4945c5a",
+  "bam": "571b0fd9f7285a",
   "ra": [
    "$ uv run load.py\n359 chunks from 297 passages\n$ uv run sql.py first.sql\nSELECT extversion AS pgvector, split_part(version(), ' ', 2) AS postgresql\nFROM pg_extension WHERE extname = 'vector';\n  pgvector  postgresql\n  1.0.0     18.4\nSELECT count(*) AS chunks, count(DISTINCT passage) AS passages,\n       min(vector_dims(embedding)) AS numbers\nFROM chunks;\n  chunks  passages  numbers\n  359     297       384\nSELECT b.passage, b.title,\n       round((a.embedding <=> b.embedding)::numeric, 3) AS distance\nFROM chunks a JOIN chunks b ON b.id <> a.id\nWHERE a.passage = 'ST26-3'\nORDER BY a.embedding <=> b.embedding\nLIMIT 4;\n  passage   title                                              distance\n  ST24-3    3. Nghỉ cưới, nghỉ tang                            0.018\n  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương  0.073\n  BLLD-113  Điều 113. Nghỉ hằng năm                            0.093\n  BLLD-137  Điều 137. Bảo vệ thai sản                          0.099",
    "$ uv run load.py\n359 chunks from 297 passages\n$ uv run sql.py first.sql\nSELECT extversion AS pgvector, split_part(version(), ' ', 2) AS postgresql\nFROM pg_extension WHERE extname = 'vector';\n  pgvector  postgresql\n  1.0.0     18.4\nSELECT count(*) AS chunks, count(DISTINCT passage) AS passages,\n       min(vector_dims(embedding)) AS numbers\nFROM chunks;\n  chunks  passages  numbers\n  359     297       384\nSELECT b.passage, b.title,\n       round((a.embedding <=> b.embedding)::numeric, 3) AS distance\nFROM chunks a JOIN chunks b ON b.id <> a.id\nWHERE a.passage = 'ST26-3'\nORDER BY a.embedding <=> b.embedding\nLIMIT 4;\n  passage   title                                              distance\n  ST24-3    3. Nghỉ cưới, nghỉ tang                            0.018\n  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương  0.073\n  BLLD-113  Điều 113. Nghỉ hằng năm                            0.093\n  BLLD-137  Điều 137. Bảo vệ thai sản                          0.099"
   ]
  },
  "3-1-giong": {
-  "bam": "8fddd193df7a38",
+  "bam": "7f028f1ac3a1f6",
   "ra": [
    "$ uv run same.py\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không? | BLLD-61-2021 | 2 | e885ce759da7b460324049b3e0ac5c42\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không? | BLLD-61 | 2 | e885ce759da7b460324049b3e0ac5c42\n63 of 64 questions with the same five",
    "$ uv run same.py\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không? | BLLD-61-2021 | 2 | e885ce759da7b460324049b3e0ac5c42\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không? | BLLD-61 | 2 | e885ce759da7b460324049b3e0ac5c42\n63 of 64 questions with the same five"
   ]
  },
  "3-1-loi": {
-  "bam": "b7d98aa936a51a",
+  "bam": "3466728ba95bd9",
   "ra": [
    "$ uv run mistakes.py\nvector of another model: different vector dimensions 3 and 384\na list, not a vector: operator does not exist: vector <=> double precision[]\na word in the vector: invalid input syntax for type vector: \"[1,zwei,3]\"\nnot a number: NaN not allowed in vector",
    "$ uv run mistakes.py\nvector of another model: different vector dimensions 3 and 384\na list, not a vector: operator does not exist: vector <=> double precision[]\na word in the vector: invalid input syntax for type vector: \"[1,zwei,3]\"\nnot a number: NaN not allowed in vector"
   ]
  },
  "3-1-lab": {
-  "bam": "7b3dca7ee2259a",
+  "bam": "bdbbb62ec0a5d9",
   "ra": [
    "$ uv run sql.py twins.sql\nSELECT source, count(*) AS chunks, max(length(text)) AS longest\nFROM chunks GROUP BY source ORDER BY chunks DESC, source LIMIT 4;\n  source                                      chunks  longest\n  Bộ luật Lao động                            286     1888\n  Luật 52/2026/QH16                           16      1211\n  Sổ tay nhân viên Sao Mai Express, bản 2026  10      299\n  Sổ tay nhân viên Sao Mai Express, bản 2024  6       151\nSELECT passage, count(*) AS chunks\nFROM chunks GROUP BY passage ORDER BY chunks DESC, passage LIMIT 3;\n  passage   chunks\n  BLLD-219  10\n  BLLD-188  4\n  BLLD-185  3\nSELECT a.passage, b.passage AS twin,\n       round((a.embedding <=> b.embedding)::numeric, 3) AS distance\nFROM chunks a JOIN chunks b ON a.id < b.id AND a.source <> b.source\nORDER BY a.embedding <=> b.embedding\nLIMIT 6;\n  passage   twin    distance\n  ST24-4    ST26-4  0.003\n  BLLD-211  L52-14  0.018\n  ST24-3    ST26-3  0.018\n  ST24-2    ST26-2  0.025\n  BLLD-92   L52-7   0.036\n  BLLD-53   L52-2   0.036",
    "$ uv run sql.py twins.sql\nSELECT source, count(*) AS chunks, max(length(text)) AS longest\nFROM chunks GROUP BY source ORDER BY chunks DESC, source LIMIT 4;\n  source                                      chunks  longest\n  Bộ luật Lao động                            286     1888\n  Luật 52/2026/QH16                           16      1211\n  Sổ tay nhân viên Sao Mai Express, bản 2026  10      299\n  Sổ tay nhân viên Sao Mai Express, bản 2024  6       151\nSELECT passage, count(*) AS chunks\nFROM chunks GROUP BY passage ORDER BY chunks DESC, passage LIMIT 3;\n  passage   chunks\n  BLLD-219  10\n  BLLD-188  4\n  BLLD-185  3\nSELECT a.passage, b.passage AS twin,\n       round((a.embedding <=> b.embedding)::numeric, 3) AS distance\nFROM chunks a JOIN chunks b ON a.id < b.id AND a.source <> b.source\nORDER BY a.embedding <=> b.embedding\nLIMIT 6;\n  passage   twin    distance\n  ST24-4    ST26-4  0.003\n  BLLD-211  L52-14  0.018\n  ST24-3    ST26-3  0.018\n  ST24-2    ST26-2  0.025\n  BLLD-92   L52-7   0.036\n  BLLD-53   L52-2   0.036"
@@ -378,7 +378,7 @@
   ]
  },
  "3-3-hoi": {
-  "bam": "ba9630558d16af",
+  "bam": "10adb93e4d607f",
   "ra": [
    "$ uv run ask_db.py\n2026-12-23 nhan-vien: Tôi sắp cưới vợ thì được nghỉ mấy ngày?\n   0.883  ST26-3    3. Nghỉ cưới, nghỉ tang\n   0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2025-10-15 nhan-vien: Tôi sắp cưới vợ thì được nghỉ mấy ngày?\n   0.889  ST24-3    3. Nghỉ cưới, nghỉ tang\n   0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2026-12-23 nhan-vien: Quý III có ai bị kỷ luật?\n   0.825  BLLD-122  Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật l\n   0.820  BLLD-127  Điều 127. Các hành vi bị nghiêm cấm khi xử lý kỷ luật l\n2026-12-23 nhan-su: Quý III có ai bị kỷ luật?\n   0.839  KL26-1    1. Vụ việc quý III\n   0.825  BLLD-122  Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật l",
    "$ uv run ask_db.py\n2026-12-23 nhan-vien: Tôi sắp cưới vợ thì được nghỉ mấy ngày?\n   0.883  ST26-3    3. Nghỉ cưới, nghỉ tang\n   0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2025-10-15 nhan-vien: Tôi sắp cưới vợ thì được nghỉ mấy ngày?\n   0.889  ST24-3    3. Nghỉ cưới, nghỉ tang\n   0.873  BLLD-115  Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2026-12-23 nhan-vien: Quý III có ai bị kỷ luật?\n   0.825  BLLD-122  Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật l\n   0.820  BLLD-127  Điều 127. Các hành vi bị nghiêm cấm khi xử lý kỷ luật l\n2026-12-23 nhan-su: Quý III có ai bị kỷ luật?\n   0.839  KL26-1    1. Vụ việc quý III\n   0.825  BLLD-122  Điều 122. Nguyên tắc, trình tự, thủ tục xử lý kỷ luật l"
@@ -448,24 +448,108 @@
   ]
  },
  "3-6-test": {
-  "bam": "f80c2e1c0b6a70",
+  "bam": "e7e0e96cecc6fb",
   "ra": [
    "$ uv run pytest -q\n...............                                                          [100%]\n15 passed in …s",
    "$ uv run pytest -q\n...............                                                          [100%]\n15 passed in …s"
   ]
  },
  "3-6-that": {
-  "bam": "720769118a7ab7",
+  "bam": "b730ab7ed0a71e",
   "ra": [
    "$ uv run real_table.py\nbefore: 359 1\nplain: pytest says 0, real table: 359 1\n?options=: pytest says 0, real table: 359 1\nPGOPTIONS: pytest says 1, real table: 359 1\n    not a place for tests: saomai_test, schema None",
    "$ uv run real_table.py\nbefore: 359 1\nplain: pytest says 0, real table: 359 1\n?options=: pytest says 0, real table: 359 1\nPGOPTIONS: pytest says 1, real table: 359 1\n    not a place for tests: saomai_test, schema None"
   ]
  },
  "3-6-pha": {
-  "bam": "c3df52925e58b5",
+  "bam": "40f14e86c2eda6",
   "ra": [
    "$ uv run break_it.py\nno access\n   red: test_nothing_secret_and_nothing_expired\n   red: test_sql_and_python_find_the_same\nno binding\n   red: test_nothing_secret_and_nothing_expired\n   red: test_sql_and_python_find_the_same\nlast day lost\n   red: test_the_first_and_the_last_day_count\nwrong way round\n   red: test_sql_and_python_find_the_same",
    "$ uv run break_it.py\nno access\n   red: test_nothing_secret_and_nothing_expired\n   red: test_sql_and_python_find_the_same\nno binding\n   red: test_nothing_secret_and_nothing_expired\n   red: test_sql_and_python_find_the_same\nlast day lost\n   red: test_the_first_and_the_last_day_count\nwrong way round\n   red: test_sql_and_python_find_the_same"
+  ]
+ },
+ "4-1-pull": {
+  "bam": "67c6c40b1da284",
+  "ra": [
+   "$ cd web\n$ npx prisma db pull\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\nDatasource \"db\": PostgreSQL database \"saomai\", schema \"public\" at \"localhost\"\n\n- Introspecting based on datasource defined in prisma/schema.prisma\n✔ Introspected 2 models and wrote them into prisma/schema.prisma in … ms\n      \n*** WARNING ***\n\nThese fields are not supported by Prisma Client, because Prisma currently does not support their types:\n  - Model: \"pieces\", field: \"embedding\", original data type: \"vector\"\n\nThese constraints are not supported by Prisma Client, because Prisma currently does not fully support check constraints. Read more: https://pris.ly/d/check-constraints\n  - Model: \"passages\", constraint: \"passages_check\"\n\nRun prisma generate to generate Prisma Client.\n$ sed -n \"9,40p\" prisma/schema.prisma\n\n/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.\nmodel passages {\n  id          String    @id\n  origin      String\n  source      String\n  title       String\n  valid_from  DateTime  @db.Date\n  valid_to    DateTime? @db.Date\n  access      String\n  binding     Boolean\n  fingerprint String\n  pieces      pieces[]\n}\n\nmodel pieces {\n  passage_id String\n  part       Int\n  text       String\n  embedding  Unsupported(\"vector\")\n  passages   passages              @relation(fields: [passage_id], references: [id], onDelete: Cascade, onUpdate: NoAction)\n\n  @@id([passage_id, part])\n}",
+   "$ cd web\n$ npx prisma db pull\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\nDatasource \"db\": PostgreSQL database \"saomai\", schema \"public\" at \"localhost\"\n\n- Introspecting based on datasource defined in prisma/schema.prisma\n✔ Introspected 2 models and wrote them into prisma/schema.prisma in … ms\n      \n*** WARNING ***\n\nThese fields are not supported by Prisma Client, because Prisma currently does not support their types:\n  - Model: \"pieces\", field: \"embedding\", original data type: \"vector\"\n\nThese constraints are not supported by Prisma Client, because Prisma currently does not fully support check constraints. Read more: https://pris.ly/d/check-constraints\n  - Model: \"passages\", constraint: \"passages_check\"\n\nRun prisma generate to generate Prisma Client.\n$ sed -n \"9,40p\" prisma/schema.prisma\n\n/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.\nmodel passages {\n  id          String    @id\n  origin      String\n  source      String\n  title       String\n  valid_from  DateTime  @db.Date\n  valid_to    DateTime? @db.Date\n  access      String\n  binding     Boolean\n  fingerprint String\n  pieces      pieces[]\n}\n\nmodel pieces {\n  passage_id String\n  part       Int\n  text       String\n  embedding  Unsupported(\"vector\")\n  passages   passages              @relation(fields: [passage_id], references: [id], onDelete: Cascade, onUpdate: NoAction)\n\n  @@id([passage_id, part])\n}"
+  ]
+ },
+ "4-1-drop": {
+  "bam": "72bd9f885d41fe",
+  "ra": [
+   "$ cd web\n$ npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script\nLoaded Prisma config from prisma.config.ts.\n\n-- DropIndex\nDROP INDEX \"pieces_hnsw\";",
+   "$ cd web\n$ npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script\nLoaded Prisma config from prisma.config.ts.\n\n-- DropIndex\nDROP INDEX \"pieces_hnsw\";"
+  ]
+ },
+ "4-1-lab": {
+  "bam": "9cc686034f5f16",
+  "ra": [
+   "$ python3 dangers.py\n[('DROP INDEX', 'pieces_hnsw'), ('DROP COLUMN', 'passages.origin')]\n[('DROP TABLE', 'old_chunks')] []\nTrue\nlook at this first: pieces_hnsw",
+   "$ python3 dangers.py\n[('DROP INDEX', 'pieces_hnsw'), ('DROP COLUMN', 'passages.origin')]\n[('DROP TABLE', 'old_chunks')] []\nTrue\nlook at this first: pieces_hnsw"
+  ]
+ },
+ "4-2-hoi": {
+  "bam": "8d94327dbcd678",
+  "ra": [
+   "$ cd web\n$ npx prisma generate\n…\n✔ Generated Prisma Client (7.10.1) to ./generated in … ms\n$ npx tsx ask.ts\n2026-12-23 nhan-vien\n   0.883 ST26-3 3. Nghỉ cưới, nghỉ tang\n   0.873 BLLD-115 Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2025-10-15 nhan-vien\n   0.889 ST24-3 3. Nghỉ cưới, nghỉ tang\n   0.873 BLLD-115 Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\nonly for HR: BL26-1 BL26-2 KL26-1 KL26-2",
+   "$ cd web\n$ npx prisma generate\n…\n✔ Generated Prisma Client (7.10.1) to ./generated in … ms\n$ npx tsx ask.ts\n2026-12-23 nhan-vien\n   0.883 ST26-3 3. Nghỉ cưới, nghỉ tang\n   0.873 BLLD-115 Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2025-10-15 nhan-vien\n   0.889 ST24-3 3. Nghỉ cưới, nghỉ tang\n   0.873 BLLD-115 Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\nonly for HR: BL26-1 BL26-2 KL26-1 KL26-2"
+  ]
+ },
+ "4-2-tan-cong": {
+  "bam": "d8de814a470ba1",
+  "ra": [
+   "$ cd web\n$ npx tsx attack.ts\nrole: nhan-vien\n  glued:  0 secret rules \n  values: 0 secret rules \nrole: x') OR p.access IN ('nhan-su\n  glued:  4 secret rules BL26-1 BL26-2 KL26-1 KL26-2\n  values: 0 secret rules ",
+   "$ cd web\n$ npx tsx attack.ts\nrole: nhan-vien\n  glued:  0 secret rules \n  values: 0 secret rules \nrole: x') OR p.access IN ('nhan-su\n  glued:  4 secret rules BL26-1 BL26-2 KL26-1 KL26-2\n  values: 0 secret rules "
+  ]
+ },
+ "4-2-lab": {
+  "bam": "db463519e504f1",
+  "ra": [
+   "$ node tag.mjs\nSELECT 1 | []\nWHERE access = $1 AND day <= $2 | [\"x') OR p.access IN ('nhan-su\",\"2026-12-23\"]\nSELECT $1 WHERE valid_from <= $2 AND access = $3 LIMIT $4 | [\"x\",\"2026-12-23\",\"nhan-vien\",5]\nTypeError: use it as a tag",
+   "$ node tag.mjs\nSELECT 1 | []\nWHERE access = $1 AND day <= $2 | [\"x') OR p.access IN ('nhan-su\",\"2026-12-23\"]\nSELECT $1 WHERE valid_from <= $2 AND access = $3 LIMIT $4 | [\"x\",\"2026-12-23\",\"nhan-vien\",5]\nTypeError: use it as a tag"
+  ]
+ },
+ "4-3-tuan": {
+  "bam": "1be1ab7f260e7b",
+  "ra": [
+   "$ uv run week.py\nMonday           new 297                wedding: 5 ngày\nMonday again     same 297               wedding: 5 ngày\n6 days           same 296, changed 1    wedding: 6 ngày\nback to 5        same 296, changed 1    wedding: 5 ngày\ndate forgotten   same 287               wedding: 5 ngày\n   ! so-tay-nhan-vien-2026.md: ValueError: Invalid isoformat string: ''\nchat deleted     same 295, deleted 2    wedding: 5 ngày\ndrive not there  same 241               wedding: 5 ngày\n   ! delete: 54 of 295 would vanish, nothing deleted",
+   "$ uv run week.py\nMonday           new 297                wedding: 5 ngày\nMonday again     same 297               wedding: 5 ngày\n6 days           same 296, changed 1    wedding: 6 ngày\nback to 5        same 296, changed 1    wedding: 5 ngày\ndate forgotten   same 287               wedding: 5 ngày\n   ! so-tay-nhan-vien-2026.md: ValueError: Invalid isoformat string: ''\nchat deleted     same 295, deleted 2    wedding: 5 ngày\ndrive not there  same 241               wedding: 5 ngày\n   ! delete: 54 of 295 would vanish, nothing deleted"
+  ]
+ },
+ "4-3-lab": {
+  "bam": "e78ceeb51b16b1",
+  "ra": [
+   "$ python3 plan.py\n{'new': ['C-1'], 'changed': ['A-2'], 'gone': ['B-1'], 'same': 1}\n['A-1', 'A-2', 'C-1'] {'new': [], 'changed': [], 'gone': [], 'same': 0}\nstop: 1 of 3 would vanish\nstop: 3 of 3 would vanish\nstop: A-1 comes from a.md and evil.md\n['B-1']",
+   "$ python3 plan.py\n{'new': ['C-1'], 'changed': ['A-2'], 'gone': ['B-1'], 'same': 1}\n['A-1', 'A-2', 'C-1'] {'new': [], 'changed': [], 'gone': [], 'same': 0}\nstop: 1 of 3 would vanish\nstop: 3 of 3 would vanish\nstop: A-1 comes from a.md and evil.md\n['B-1']"
+  ]
+ },
+ "4-4-khach": {
+  "bam": "b3a58657b9b900",
+  "ra": [
+   "$ uv run customers.py\nno index on the labels: 8.0 ms\n    Seq Scan on docs d (actual rows=333.00 loops=1)\n    Index Scan using vecs_doc_id_idx on vecs v (actual rows=1.00 loops=333)\nindex on customer: 1.5 ms\n    Bitmap Heap Scan on docs d (actual rows=333.00 loops=1)\n    Bitmap Index Scan on docs_customer_idx (actual rows=500.00 loops=1)\n    Index Scan using vecs_doc_id_idx on vecs v (actual rows=1.00 loops=333)",
+   "$ uv run customers.py\nno index on the labels: 8.0 ms\n    Seq Scan on docs d (actual rows=333.00 loops=1)\n    Index Scan using vecs_doc_id_idx on vecs v (actual rows=1.00 loops=333)\nindex on customer: 1.5 ms\n    Bitmap Heap Scan on docs d (actual rows=333.00 loops=1)\n    Bitmap Index Scan on docs_customer_idx (actual rows=500.00 loops=1)\n    Index Scan using vecs_doc_id_idx on vecs v (actual rows=1.00 loops=333)"
+  ]
+ },
+ "4-4-lab": {
+  "bam": "bff522e27fec41",
+  "ra": [
+   "$ python3 planner.py\n     100 1.0      [600, 600, 960]  labels first\n  100000 0.005    [3000, 600000, 24000]  labels first\n  100000 0.5      [300000, 600000, 960]  vector index\n  100000 2e-05    [12, 600000, 2400000]  labels first\n 5000000 0.005    [150000, 30000000, 24000]  vector index\n 5000000 0.0001   [3000, 30000000, 1200000]  labels first",
+   "$ python3 planner.py\n     100 1.0      [600, 600, 960]  labels first\n  100000 0.005    [3000, 600000, 24000]  labels first\n  100000 0.5      [300000, 600000, 960]  vector index\n  100000 2e-05    [12, 600000, 2400000]  labels first\n 5000000 0.005    [150000, 30000000, 24000]  vector index\n 5000000 0.0001   [3000, 30000000, 1200000]  labels first"
+  ]
+ },
+ "4-5-test": {
+  "bam": "29f8fe5732326a",
+  "ra": [
+   "$ uv run pytest -q\n.........                                                                [100%]\n9 passed in …s",
+   "$ uv run pytest -q\n.........                                                                [100%]\n9 passed in …s"
+  ]
+ },
+ "4-5-pha": {
+  "bam": "1eb17459f2bef6",
+  "ra": [
+   "$ uv run break_sync.py\nignore the lock       1 red: test_two_at_once\nnever unlock          1 red: test_two_at_once\nbroken = deleted      1 red: test_a_broken_file_stops_nobody_and_deletes_nothing\nno upper limit        1 red: test_an_empty_folder_does_not_empty_the_collection\nno transaction        1 red: test_readers_never_see_half_a_rule\nnever delete a rule   1 red: test_deleted_means_deleted\nkeep old pieces       4 red: test_there_and_back_again\nlabels do not count   1 red: test_only_a_label_changes\nknown is good enough  5 red: test_there_and_back_again\none error stops all   1 red: test_a_broken_file_stops_nobody_and_deletes_nothing",
+   "$ uv run break_sync.py\nignore the lock       1 red: test_two_at_once\nnever unlock          1 red: test_two_at_once\nbroken = deleted      1 red: test_a_broken_file_stops_nobody_and_deletes_nothing\nno upper limit        1 red: test_an_empty_folder_does_not_empty_the_collection\nno transaction        1 red: test_readers_never_see_half_a_rule\nnever delete a rule   1 red: test_deleted_means_deleted\nkeep old pieces       4 red: test_there_and_back_again\nlabels do not count   1 red: test_only_a_label_changes\nknown is good enough  5 red: test_there_and_back_again\none error stops all   1 red: test_a_broken_file_stops_nobody_and_deletes_nothing"
   ]
  }
 }

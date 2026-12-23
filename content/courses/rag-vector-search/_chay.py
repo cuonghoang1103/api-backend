@@ -1,5 +1,5 @@
 """Chạy các khối của khoá RAG (gọi từ _chay.mjs; cần RAG_BO = thư mục có data/ và model/). In JSON { py, kq: { id: [en, vi] } }."""
-import code, contextlib, io, json, os, pty, re, select, shutil, subprocess, sys, tempfile, time
+import code, contextlib, io, json, os, pty, re, select, shutil, signal, socket, subprocess, sys, tempfile, time
 
 GOC = "/private/tmp/hoi-sao-mai" if sys.platform == "darwin" else "/tmp/hoi-sao-mai"
 NHA = "/home/an/hoi-sao-mai"
@@ -7,7 +7,7 @@ BIN = os.path.dirname(os.path.abspath(sys.executable))
 BO = os.environ["RAG_BO"]
 ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR", "USER") or k.startswith("UV_")},
        "PATH": BIN + ":" + os.environ["PATH"], "PYTHONUNBUFFERED": "1", "PYTHONUTF8": "1", "NO_COLOR": "1", "LC_ALL": "en_US.UTF-8",
-       "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "80", "UV_PROJECT_ENVIRONMENT": os.path.dirname(BIN), "UV_NO_SYNC": "1", "PYTHONHASHSEED": "0", "GIT_CONFIG_GLOBAL": "/dev/null"}   # uv init chép tên và email từ git vào pyproject.toml
+       "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "80", "UV_PROJECT_ENVIRONMENT": os.path.dirname(BIN), "UV_NO_SYNC": "1", "PYTHONHASHSEED": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "CHECKPOINT_DISABLE": "1", "PRISMA_HIDE_UPDATE_MESSAGE": "1", "DO_NOT_TRACK": "1"}   # uv init chép tên và email từ git vào pyproject.toml
 
 
 def sach(s):
@@ -35,7 +35,7 @@ def pg_tam():
     subprocess.run([b + "/pg_ctl", "-D", d + "/d", "-w", "-l", d + "/log", "-o", them, "start"], **im)
     try:
         subprocess.run([b + "/createdb", "-h", d, "-U", "an", "saomai"], **im)
-        yield {"DATABASE_URL": f"postgresql://an@/saomai?host={d}"}
+        yield {"DATABASE_URL": f"postgresql://an@localhost/saomai?host={d}"}
     finally:
         subprocess.run([b + "/pg_ctl", "-D", d + "/d", "-w", "-m", "immediate", "stop"], **im)
         shutil.rmtree(d, ignore_errors=True)
@@ -61,8 +61,29 @@ def chay_tep(v):
         os.makedirs(os.path.dirname(os.path.join(GOC, ten)) or GOC, exist_ok=True)
         with open(os.path.join(GOC, ten), "w", encoding="utf-8", newline="") as f:
             f.write(nd)
+    if v.get("node"):
+        web = os.path.join(GOC, "web"); os.makedirs(web, exist_ok=True)
+        os.symlink(os.path.join(os.environ["RAG_NODE"], "node_modules"), os.path.join(web, "node_modules"))
+        shutil.copy(os.path.join(os.environ["RAG_NODE"], "package.json"), web)
     for lenh in v.get("truoc", []):
         subprocess.run(["bash", "-c", lenh], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=600)
+    if v.get("nen"):
+        nen = subprocess.Popen(["bash", "-c", "exec " + v["nen"]["lenh"]], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        try:
+            for _ in range(120):
+                with contextlib.suppress(OSError), socket.create_connection(("127.0.0.1", v["nen"]["cong"]), 1):
+                    break
+                time.sleep(0.5)
+            else:
+                raise RuntimeError("chương trình nền không mở cổng")
+            return chay_lenh(v)
+        finally:
+            os.killpg(nen.pid, signal.SIGTERM)
+            nen.wait(10)
+    return chay_lenh(v)
+
+
+def chay_lenh(v):
     ra, cho_dung = [], GOC
     for lenh in v["lenh"]:
         m = re.fullmatch(r"(.*?) ⟨(\d+)⟩", lenh)

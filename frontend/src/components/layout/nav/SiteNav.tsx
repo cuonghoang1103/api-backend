@@ -25,6 +25,7 @@ import { Bell } from '@phosphor-icons/react/dist/csr/Bell';
 import { BookOpenText } from '@phosphor-icons/react/dist/csr/BookOpenText';
 import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
 import { Crown } from '@phosphor-icons/react/dist/csr/Crown';
+import { FlowerTulip } from '@phosphor-icons/react/dist/csr/FlowerTulip';
 import { House } from '@phosphor-icons/react/dist/csr/House';
 import { List } from '@phosphor-icons/react/dist/csr/List';
 import { ChatCircleDots } from '@phosphor-icons/react/dist/csr/ChatCircleDots';
@@ -37,6 +38,7 @@ import { Sparkle } from '@phosphor-icons/react/dist/csr/Sparkle';
 import { Sun } from '@phosphor-icons/react/dist/csr/Sun';
 import { UserCircle } from '@phosphor-icons/react/dist/csr/UserCircle';
 import type { Icon as PhIcon } from '@phosphor-icons/react/dist/lib/types';
+import { moBangChon } from '@/lib/chuDeMua/useChuDeMua';
 import { useChromeAutoHide } from '@/hooks/useChromeAutoHide';
 import { adminCheckUserKey, useAdminCheck } from '@/lib/useAdminCheck';
 import { useAuthStore } from '@/store/authStore';
@@ -422,6 +424,10 @@ export default function SiteNav() {
             >
               {theme === 'dark' ? <Sun /> : <Moon />}
             </button>
+            {/* Đã đăng nhập thì mục này nằm trong menu tài khoản: hàng nút ở 1440 px không còn chỗ. */}
+            {!isAuthenticated && mounted && (<button type="button" className={`${s.iconBtn} ${s.hideBelowLg}`} onPointerDown={(e) => e.stopPropagation()} onClick={moBangChon} aria-haspopup="dialog" aria-label={t.season} title={t.season}>
+                <FlowerTulip />
+              </button>)}
 
             {/* The drawer has no other way in, so the icon stays visible even when
                 empty — except on phones, where the row is tight and empty is rare. */}

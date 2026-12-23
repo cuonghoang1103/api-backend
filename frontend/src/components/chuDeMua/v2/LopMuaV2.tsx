@@ -12,12 +12,16 @@ import { useTranslation } from '@/context/LocaleContext';
 import { useMusicStore } from '@/store/musicStore';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
-import { datHieuUngDong, useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
+import { CAU_CHUC } from '@/lib/chuDeMua/leHoi';
+import { useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
 import { KHOA_BAC, bacBanDau, type Bac } from '@/lib/chuDeMua/mucHieuUng';
 import { batAmMua, type AmMua } from './amMua';
 import CuongMiniDong from './CuongMiniDong';
 import TroTrenNut from './TroTrenNut';
-import { XeTuanLoc } from './hinhNoel';
+import BayNgang from './BayNgang';
+import PhongCanh from './PhongCanh';
+import RoiBay from './RoiBay';
+import { layBo } from './boLe';
 import { chayTuyetDong, type ChoDung } from './dieuKhien';
 import { veDayDen } from './dayDen';
 import { chayCanvasMua } from './canvasMua';
@@ -66,28 +70,20 @@ function useMediaDangPhat(): boolean {
 export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le: Le | null; toi: boolean; /** hệ điều hành giảm chuyển động */ giam: boolean; /** công tắc của web */ dungYen: boolean }) {
   const en = useTranslation().locale !== 'vi';
   const [thanh, setThanh] = useState(0);
-  const [xe, setXe] = useState(0);
   const [cho, setCho] = useState<ChoDung | null>(null); // chỗ CuongMini đứng
   /** Trang đang có nút trợ lý nổi: con trên nút tự diễn trò, không thêm một CuongMini thứ hai. */
   const coNut = useGiaSuBaiStore((x) => x.robotSan);
-  const muaVe: Mua = le === 'namMoi' ? 'dong' : mua;
+  const muaVe: Mua = le === 'namMoi' ? 'dong' : mua, bo = useMemo(() => layBo(mua, le), [mua, le]);
 
   const duong = usePathname() || '/', duongRef = useRef(duong), may = useRef<AmMua | null>(null);
   useEffect(() => { duongRef.current = duong; }, [duong]);
   const { muc } = useMucHieuUng(), [bac, setBac] = useState<Bac>(() => bacBanDau(navigator.hardwareConcurrency, (navigator as { deviceMemory?: number }).deviceMemory, muc, docBac()));
   const haThem = useCallback((n: number) => setBac((b) => { const m = Math.min(3, b + n) as Bac; try { sessionStorage.setItem(KHOA_BAC, String(m)); } catch { /* chế độ riêng tư */ } return m; }), []);
-  const dong = muaVe === 'dong', tinh = giam || dungYen || bac >= 3;
+  const tuyet = bo.roi === 'tuyet', dong = bo.dong !== null, tinh = giam || dungYen || bac >= 3;
   useEffect(() => {
     if (!dong) return;
-    return chayTuyetDong({ le, toi, tinh, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho, baoBac: haThem });
-  }, [dong, le, toi, tinh, haThem]);
-
-  // Xe tuần lộc: lần đầu sau 6 giây, rồi mỗi 50–80 giây.
-  useEffect(() => {
-    if (le !== 'noel' || tinh || bac >= 1) return;
-    let h: ReturnType<typeof setTimeout>; const bay = () => { if (document.visibilityState !== 'hidden') setXe(Date.now()); h = setTimeout(bay, 50_000 + Math.random() * 30_000); };
-    h = setTimeout(bay, 6000); return () => clearTimeout(h);
-  }, [le, tinh, bac]);
+    return chayTuyetDong({ le, toi, tinh, vl: bo.dong === 'tuyet' ? null : bo.dong, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho, baoBac: haThem });
+  }, [dong, bo, le, toi, tinh, haThem]);
 
   // Âm thanh: mặc định tắt; nhớ lựa chọn; trình duyệt đòi một lần chạm trước khi phát.
   const [am, setAm] = useState(false);
@@ -95,23 +91,26 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   const [an, setAn] = useState(false);
   useEffect(() => { setAm(docAm()); const f = () => setAn(document.visibilityState === 'hidden'); f(); document.addEventListener('visibilitychange', f); return () => document.removeEventListener('visibilitychange', f); }, []);
   const im = nhacChay || media || an;
-  const mo = useCallback(() => { if (!may.current) may.current = batAmMua(le === 'noel' || le === 'namMoi'); }, [le]);
+  const mo = useCallback(() => { if (!may.current) may.current = batAmMua(le === 'noel' || le === 'namMoi', tuyet); }, [le, tuyet]);
   useEffect(() => {
-    if (!am || muaVe !== 'dong') { may.current?.dung(); may.current = null; return; }
+    if (!am || !dong) { may.current?.dung(); may.current = null; return; }
     if (may.current) { may.current.tam(im); return; }
     if (im) return;
     const f = () => mo(); window.addEventListener('pointerdown', f, { once: true }); window.addEventListener('keydown', f, { once: true });
     return () => { window.removeEventListener('pointerdown', f); window.removeEventListener('keydown', f); };
-  }, [am, im, mo, muaVe]);
+  }, [am, im, mo, dong]);
   useEffect(() => () => { may.current?.dung(); may.current = null; }, []);
   const doiAm = () => { const v = !am; try { localStorage.setItem(KHOA_AM, v ? '1' : '0'); } catch { /* chế độ riêng tư */ } if (v && !im) mo(); setAm(v); };
 
   const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2;
-  return <>{dong && coNut && !tinh && bac < 2 && <TroTrenNut duong={duong} />}{dong && !coNut && <CuongMiniDong cho={cho} en={en} yen={tinh || bac >= 2} am={am} doiAm={doiAm} onAn={() => datHieuUngDong(false)} />}{createPortal(
+  const robot = duong !== '/' && dong;
+  return <>{robot && tuyet && coNut && !tinh && bac < 2 && <TroTrenNut duong={duong} />}{robot && !coNut && <CuongMiniDong key={le ?? mua} cho={cho} en={en} yen={tinh || bac >= 2} am={am} doiAm={doiAm} dsTro={bo.tro} cau={CAU_CHUC[le ?? mua] ?? []} />}
+    {bo.phong && createPortal(<PhongCanh loai={bo.phong} toi={toi} duong={duong} />, document.body)}{createPortal(
     <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
-      {dong && roi && <TuyetRoi toi={toi} lop={bac >= 1 || giam ? 1 : 2} cham={giam ? 2 : 1} />}
-      {roi && (!dong || (le === 'namMoi' && !giam)) && <CanvasMua mua={muaVe} toi={toi} phaoHoa={le === 'namMoi'} it={giam || bac >= 1} />}
+      {tuyet && roi && <TuyetRoi toi={toi} lop={bac >= 1 || giam ? 1 : 2} cham={giam ? 2 : 1} />}
+      {roi && bo.roi && bo.roi !== 'tuyet' && <RoiBay hinh={bo.roi} co={bo.coRoi} it={bac >= 1 || giam} cham={giam ? 2 : 1} />}
+      {roi && (bo.canvas === 'nang' || (bo.canvas === 'phao' && !giam)) && <CanvasMua mua={muaVe} toi={toi} phaoHoa={bo.canvas === 'phao'} it={giam || bac >= 1} />}
       {le === 'noel' && <DayDen toi={toi} />}
-      {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setXe(0); }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
+      {bo.bay && !tinh && bac < 1 && <BayNgang loai={bo.bay} mat={thanh} />}
     </div>, document.body)}</>;
 }

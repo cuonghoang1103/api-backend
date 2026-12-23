@@ -1,0 +1,17 @@
+.bang { position: fixed; z-index: 90; top: calc(var(--cao-thanh, 64px) + 8px); right: 16px; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 96px); display: flex; flex-direction: column; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); box-shadow: 0 12px 32px rgba(10, 14, 28, 0.24); animation: moBang 0.16s ease-out both; }
+@keyframes moBang { from { opacity: 0; transform: translateY(-6px); } }
+.dau { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px 6px 16px; } .dau h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.dau button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 9px; background: none; color: var(--text-secondary); cursor: pointer; } .dau button:hover { background: var(--bg-surface-hover); }
+.than { overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 14px; }
+.nhom { margin: 16px 0 8px; font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
+.luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 12px 10px; }
+.the { display: block; min-width: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: inherit; } .the:disabled { cursor: not-allowed; opacity: 0.55; }
+.anh { display: block; overflow: hidden; border-radius: 9px; border: 1px solid var(--border-color); } .the:hover .anh { border-color: var(--text-muted); }
+.the[aria-checked='true'] .anh { border-color: var(--accent-color); box-shadow: 0 0 0 1.5px var(--accent-color); } .the[aria-checked='true'] .ten { color: var(--accent-color); }
+.the:focus-visible { outline: none; } .the:focus-visible .anh { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+.ten { display: block; margin-top: 6px; font-size: 13.5px; font-weight: 500; } .mo { display: block; margin-top: 1px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+.muc { display: flex; align-items: center; gap: 6px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 13px; } .muc span { margin-right: auto; color: var(--text-secondary); }
+.muc button { min-height: 34px; padding: 0 12px; border: 1px solid var(--border-color); border-radius: 8px; background: none; color: var(--text-secondary); font-size: 13px; cursor: pointer; } .muc button[aria-pressed='true'] { border-color: var(--accent-color); color: var(--accent-color); } .muc button:disabled { opacity: 0.5; cursor: default; } .muc button:focus-visible, .dau button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.ghi { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+@media (max-width: 699px) { .bang { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 72vh; border-radius: 16px 16px 0 0; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom); } .muc button { min-height: 44px; } .dau button { width: 44px; height: 44px; } @keyframes moBang { from { transform: translateY(24px); opacity: 0; } } }
+@media (prefers-reduced-motion: reduce) { .bang { animation: none; } }

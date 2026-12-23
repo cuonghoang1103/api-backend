@@ -1,7 +1,7 @@
 /* Lớp mùa của giao diện mới. z 38: trên nội dung, dưới thanh trên (40), menu, hộp thoại. */
 .goc { position: fixed; inset: 0; z-index: 38; overflow: hidden; pointer-events: none; contain: layout style paint; }
 .canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* Tuyết rơi: canvas trôi bằng transform, bước 20 lần/giây */
+/* Tuyết, lá, cánh hoa rơi: canvas trôi bằng transform, bước 20 lần/giây */
 .roi canvas { position: absolute; top: 0; will-change: transform; }
 
 /* Dây đèn dưới thanh trên: một dải nền đứng yên và ba dải sáng nháy lệch pha, đều là ảnh vẽ sẵn (dayDen.ts) */
@@ -12,19 +12,12 @@
 
 /* Hoạt ảnh đặt trên khối HTML bọc ngoài, KHÔNG đặt trên <svg>: Chrome không đưa hoạt ảnh của <svg> lên luồng hợp thành, và chỉ một
    hoạt ảnh như vậy là cả trang phải dựng khung liên tục, kéo mọi hoạt ảnh khác theo (đo 24/12/2026: 1,5% → 15,6% luồng chính). */
-.xeHinh svg { display: block; width: 100%; }
-/* Xe tuần lộc bay ngang phía trên */
-.xe { position: absolute; top: calc(var(--thanh) + 34px); left: 0; animation: bay 15s linear both; }
-.xeHinh { width: 208px; display: block; animation: nhap 1.5s ease-in-out infinite alternate; }
-@keyframes bay { from { transform: translate3d(-260px, 26px, 0); } to { transform: translate3d(calc(100vw + 40px), -8px, 0); } }
-@keyframes nhap { from { transform: translateY(-5px) rotate(-1.5deg); } to { transform: translateY(5px) rotate(1deg); } }
+.nhap svg { display: block; width: 100%; }
+/* Thứ bay ngang trong một dải trống đã đo (BayNgang.tsx): hiện dần ở đầu, tan ở cuối */
+.lan { position: absolute; animation: lan linear both; } .nhap { display: block; animation: nhap 1.5s ease-in-out infinite alternate; }
+@keyframes lan { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 9%, 91% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--dai), 0, 0); } }
+@keyframes nhap { from { transform: translateY(-4px) rotate(-1.5deg); } to { transform: translateY(4px) rotate(1deg); } }
 
-@media (max-width: 699px) {
-  .xeHinh { width: 118px; } .xe { top: calc(var(--thanh) + 12px); } .xe { animation-duration: 10s; }
-}
 .goc[data-che-do='yen'] * { animation: none !important; }
 .goc[data-che-do='cham'] .den { animation: none; }
-/* Trang chọn môn: màn rộng thì gấu đứng ở lề phải, ngay trên robot; hẹp hơn thì ở hàng tiêu đề, chỉ khi trang còn ở đầu. */
-@media (max-width: 1399px) {
-}
 @media print { .goc { display: none; } }

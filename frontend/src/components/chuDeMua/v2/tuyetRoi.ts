@@ -10,11 +10,13 @@ export const LOP_ROI = [{ so: 30, co: 1.1, them: 1.1, dam: 0.5, toc: 26, lech: 4
 const NHIP = 20;
 export const soBong = (w: number, lop: number) => Math.max(5, Math.round(LOP_ROI[lop].so * Math.min(1, Math.max(0.36, w / 1440))));
 
-export function veLopRoi(cv: HTMLCanvasElement, w: number, h: number, lop: number, toi: boolean) {
+export type VeHat = (c: CanvasRenderingContext2D, x: number, y: number, i: number) => void;
+export function veLopRoi(cv: HTMLCanvasElement, w: number, h: number, lop: number, toi: boolean, ve?: VeHat) {
   const L = LOP_ROI[lop], le = Math.abs(L.lech), W = w + le, H = h * 2; cv.width = Math.round(W * L.ti); cv.height = Math.round(H * L.ti); cv.style.width = `${W}px`; cv.style.height = `${H}px`; cv.style.left = L.lech > 0 ? `${-le}px` : '0';
-  const c = cv.getContext('2d'); if (!c) return; c.setTransform(L.ti, 0, 0, L.ti, 0, 0); const n = soBong(w, lop);
+  const c = cv.getContext('2d'); if (!c) return; c.setTransform(L.ti, 0, 0, L.ti, 0, 0); const n = ve ? Math.ceil(soBong(w, lop) * 0.6) : soBong(w, lop);
   for (let i = 0; i < n; i++) {
     const x0 = ngau(i, 41 + lop) * W, y0 = ((i + ngau(i, 43 + lop)) / n) * h, r = L.co + ngau(i, 45) * L.them, sao = lop === 1 && i % 4 === 0;
+    if (ve) { for (const m of [0, 1]) for (const k of [-1, 0, 1]) { const x = x0 + m * L.lech + k * W, y = y0 + m * h; if (x > -14 && x < W + 14) { c.globalAlpha = 0.5 + 0.25 * ngau(i, 47); ve(c, x, y, i); } } continue; }
     c.globalAlpha = L.dam * (0.55 + 0.45 * ngau(i, 47)); c.fillStyle = c.strokeStyle = toi ? '#e6eefc' : '#7f9fd8';
     for (const m of [0, 1]) for (const k of [-1, 0, 1]) { const x = x0 + m * L.lech + k * W, y = y0 + m * h; if (x < -9 || x > W + 9) continue; if (!sao) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); continue; } c.lineWidth = 1; c.beginPath(); for (let a = 0; a < 6; a++) { const q = (a * TAU) / 6 + i, cx = Math.cos(q), sy = Math.sin(q), R = 5 + r; c.moveTo(x, y); c.lineTo(x + cx * R, y + sy * R); for (const s of [-0.7, 0.7]) { c.moveTo(x + cx * R * 0.55, y + sy * R * 0.55); c.lineTo(x + cx * R * 0.55 + Math.cos(q + s) * R * 0.3, y + sy * R * 0.55 + Math.sin(q + s) * R * 0.3); } } c.stroke(); }
   }

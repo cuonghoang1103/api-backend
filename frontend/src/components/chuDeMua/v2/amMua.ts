@@ -4,7 +4,8 @@
  */
 export interface AmMua { dung: () => void; tam: (im: boolean) => void; /** tiếng tuyết lạo xạo khi quét, manh 0..1 */ laoXao: (manh: number) => void }
 
-export function batAmMua(chuong: boolean): AmMua | null {
+/** `gio` = tiếng gió tuyết; các mùa khác chỉ có tiếng xào xạc lúc quét. */
+export function batAmMua(chuong: boolean, coGio = true): AmMua | null {
   const A = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!A) return null;
   const ctx = new A(), tong = ctx.createGain(); tong.gain.value = 0; tong.connect(ctx.destination);
@@ -18,7 +19,7 @@ export function batAmMua(chuong: boolean): AmMua | null {
   const loc = ctx.createBiquadFilter(); loc.type = 'bandpass'; loc.frequency.value = 420; loc.Q.value = 0.7;
   const gG = ctx.createGain(); gG.gain.value = 0.5; const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07; const lG = ctx.createGain(); lG.gain.value = 0.28; lfo.connect(lG).connect(gG.gain);
   const lfo2 = ctx.createOscillator(); lfo2.frequency.value = 0.043; const l2 = ctx.createGain(); l2.gain.value = 170; lfo2.connect(l2).connect(loc.frequency);
-  gio.connect(loc).connect(gG).connect(tong); gio.start(); lfo.start(); lfo2.start();
+  gio.connect(loc).connect(gG).connect(tong); if (coGio) gio.start(); lfo.start(); lfo2.start();
   // chuông
   const CUNG = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093];
   const mot = (f: number, luc: number, to: number) => { for (const [b, a, s] of [[1, 1, 1.9], [2.76, 0.35, 1.1], [5.4, 0.14, 0.5]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * b; g.gain.setValueAtTime(0, luc); g.gain.linearRampToValueAtTime(to * a, luc + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, luc + s); o.connect(g).connect(tong); o.start(luc); o.stop(luc + s + 0.05); } };

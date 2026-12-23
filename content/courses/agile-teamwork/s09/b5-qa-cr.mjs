@@ -7,6 +7,7 @@
  */
 import { bang, cl, note, phongVan, thuatNgu, tomTat, giai, ac, ag, cs, ng, vo, taiMau } from '../_chung.mjs';
 import { QA, bangHtml, tsv } from '../_mau.mjs';
+import { ngu } from '../_mau-en.mjs';
 
 export const L95 = (en) => {
   const t = (a, b) => (en ? a : b);
@@ -41,9 +42,9 @@ tài liệu                  (sửa tài liệu, CR?)              │
 
 <h3>${t('The columns', 'Các cột')}</h3>
 ${taiMau('QA-list-mau.xlsx', en)}
-${bangHtml(QA, { chiCot: [1, 2, 3, 4, 5, 6, 9, 12, 13] })}
+${bangHtml(ngu(QA, en), { chiCot: [1, 2, 3, 4, 5, 6, 9, 12, 13] })}
 <p>${t('Full sheet (14 columns) to paste into Excel/Google Sheets:', 'Nguyên sheet (14 cột) để dán vào Excel/Google Sheets:')}</p>
-${tsv(QA)}
+${tsv(ngu(QA, en))}
 
 <h3>${t('Writing a question that gets answered in one day', 'Viết câu hỏi được trả lời trong một ngày')}</h3>
 ${bang([t('Rule', 'Quy tắc'), t('Bad', 'Tồi'), t('Good', 'Tốt')], [

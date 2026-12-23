@@ -113,7 +113,7 @@ export const L98 = (en) => {
 
 <h3>${t('Setup', 'Chuẩn bị')}</h3>
 <ol>
-<li>${t('In CT Work (', 'Trên CT Work (')}<a href="/work">/work</a>${t('), create project "Phòng khám An Tâm" (or reuse the one from chapter 2) and a ticket <strong>AT-140 "Đặt lịch khám — SCR-APT-ADD-01"</strong>. Every deliverable below is attached to or linked from this ticket. ', '), tạo dự án "Phòng khám An Tâm" (hoặc dùng lại dự án ở chương 2) và ticket <strong>AT-140 "Đặt lịch khám — SCR-APT-ADD-01"</strong>. Mọi sản phẩm dưới đây đính kèm hoặc dẫn link từ ticket này. ')}${ag('agl-2-4-ct-work', t('(How to use CT Work: lesson 2.4.)', '(Cách dùng CT Work: bài 2.4.)'))}</li>
+<li>${t('In CT Work (', 'Trên CT Work (')}<a href="/work">/work</a>${t('), create project "Phòng khám An Tâm" (An Tam Clinic; or reuse the one from chapter 2) and a ticket <strong>AT-140 "Book an appointment — SCR-APT-ADD-01"</strong>. Every deliverable below is attached to or linked from this ticket. ', '), tạo dự án "Phòng khám An Tâm" (hoặc dùng lại dự án ở chương 2) và ticket <strong>AT-140 "Đặt lịch khám — SCR-APT-ADD-01"</strong>. Mọi sản phẩm dưới đây đính kèm hoặc dẫn link từ ticket này. ')}${ag('agl-2-4-ct-work', t('(How to use CT Work: lesson 2.4.)', '(Cách dùng CT Work: bài 2.4.)'))}</li>
 <li>${t('Node.js 22+ and an empty folder <code>dat-lich/</code> with <code>package.json</code>:', 'Node.js 22+ và một thư mục trống <code>dat-lich/</code> có <code>package.json</code>:')}</li>
 </ol>
 ${bash(`
@@ -140,10 +140,10 @@ ${bang([t('Step', 'Bước'), t('BTN-01 processing', 'Xử lý BTN-01'), t('On e
     ['4', t('INSERT appointment (status BOOKED); go to SCR-APT-DTL-01 with MSG-I010', 'INSERT appointment (status BOOKED); chuyển SCR-APT-DTL-01 kèm MSG-I010'), '—'],
   ])}
 ${bang([t('ID', 'Mã'), t('Text', 'Nội dung')], [
-    ['MSG-E001', '{0} là bắt buộc.'], ['MSG-E002', '{0} tối đa {1} ký tự.'],
-    ['MSG-E020', 'Ngày khám phải từ ngày mai đến 30 ngày tới, trừ Chủ nhật.'],
-    ['MSG-E021', 'Giờ này bác sĩ đã có lịch. Vui lòng chọn giờ khác.'], ['MSG-E022', 'Khung giờ không hợp lệ.'],
-    ['MSG-E023', 'Bác sĩ không tồn tại hoặc đã ngừng nhận lịch.'], ['MSG-I010', 'Đặt lịch thành công.'],
+    ['MSG-E001', t('{0} is required. ({0} là bắt buộc.)', '{0} là bắt buộc.')], ['MSG-E002', t('{0} must be at most {1} characters. ({0} tối đa {1} ký tự.)', '{0} tối đa {1} ký tự.')],
+    ['MSG-E020', t('The appointment date must be from tomorrow to 30 days ahead, except Sundays. (Ngày khám phải từ ngày mai đến 30 ngày tới, trừ Chủ nhật.)', 'Ngày khám phải từ ngày mai đến 30 ngày tới, trừ Chủ nhật.')],
+    ['MSG-E021', t('The doctor is already booked at this time. Please choose another time. (Giờ này bác sĩ đã có lịch. Vui lòng chọn giờ khác.)', 'Giờ này bác sĩ đã có lịch. Vui lòng chọn giờ khác.')], ['MSG-E022', t('The time slot is not valid. (Khung giờ không hợp lệ.)', 'Khung giờ không hợp lệ.')],
+    ['MSG-E023', t('The doctor does not exist or no longer takes appointments. (Bác sĩ không tồn tại hoặc đã ngừng nhận lịch.)', 'Bác sĩ không tồn tại hoặc đã ngừng nhận lịch.')], ['MSG-I010', t('Appointment booked. (Đặt lịch thành công.)', 'Đặt lịch thành công.')],
   ])}
 ${note(t('The document is deliberately imperfect, like real ones. Part of the grade is finding where.', 'Tài liệu cố ý chưa hoàn hảo, giống tài liệu thật. Một phần điểm là tìm ra chỗ đó.'))}
 
@@ -176,7 +176,7 @@ ${bang([t('Deliverable', 'Sản phẩm'), t('Criteria', 'Tiêu chí'), t('Points
 <h3>${t('Model answer', 'Đáp án mẫu')}</h3>
 ${giai(t('Q&amp;A list (model)', 'Q&amp;A list (mẫu)'), bang([t('ID', 'Mã'), t('Location', 'Vị trí'), t('Question', 'Câu hỏi'), t('Proposal', 'Đề xuất')], [
     ['QA-101', 'BTN-01 ' + t('step 3', 'bước 3'), t('Do cancelled appointments block the slot?', 'Lịch đã huỷ có chiếm khung giờ không?'), t('No — only status ≠ CANCELLED counts', 'Không — chỉ tính lịch có status ≠ CANCELLED')],
-    ['QA-102', 'BTN-01', t('May one patient book two slots on the same day (same or different doctors)?', 'Một bệnh nhân được đặt hai khung trong cùng ngày (cùng hoặc khác bác sĩ) không?'), t('No — max one active appointment per day; new MSG-E024 "Bạn đã có lịch khám trong ngày này." (adds a message ⇒ check whether this is a CR)', 'Không — tối đa một lịch còn hiệu lực mỗi ngày; thêm MSG-E024 "Bạn đã có lịch khám trong ngày này." (thêm thông báo ⇒ kiểm xem có phải CR không)')],
+    ['QA-102', 'BTN-01', t('May one patient book two slots on the same day (same or different doctors)?', 'Một bệnh nhân được đặt hai khung trong cùng ngày (cùng hoặc khác bác sĩ) không?'), t('No — max one active appointment per day; new MSG-E024 "You already have an appointment on this day." (<em>Bạn đã có lịch khám trong ngày này.</em>; adds a message ⇒ check whether this is a CR)', 'Không — tối đa một lịch còn hiệu lực mỗi ngày; thêm MSG-E024 "Bạn đã có lịch khám trong ngày này." (thêm thông báo ⇒ kiểm xem có phải CR không)')],
     ['QA-103', 'ITM-02', t('Is "30 days" inclusive (today + 30 allowed)?', '"30 ngày" có tính ngày thứ 30 (hôm nay + 30 được đặt) không?'), t('Yes, inclusive', 'Có, tính cả ngày thứ 30')],
     ['QA-104', 'ITM-02', t('Public holidays and doctors\' days off: closed? Where is the calendar?', 'Ngày lễ và ngày nghỉ riêng của bác sĩ: có nghỉ không? Lịch lấy ở đâu?'), t('Out of scope for v1.0 (only Sunday); holiday calendar as a future CR', 'Ngoài phạm vi v1.0 (chỉ Chủ nhật); lịch nghỉ làm CR sau')],
     ['QA-105', 'ITM-02', t('"Today" in which time zone — server or clinic (Asia/Ho_Chi_Minh)?', '"Hôm nay" theo múi giờ nào — máy chủ hay phòng khám (Asia/Ho_Chi_Minh)?'), t('Clinic time zone', 'Múi giờ phòng khám')],

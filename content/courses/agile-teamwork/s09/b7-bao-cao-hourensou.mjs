@@ -6,6 +6,7 @@
  */
 import { bang, cl, note, phongVan, thuatNgu, tomTat, giai, bash, out, ag, cs, ng, vo, taiMau } from '../_chung.mjs';
 import { DR, bangHtml } from '../_mau.mjs';
+import { ngu } from '../_mau-en.mjs';
 
 const GIT_LOG = out(`$ git log --since="2026-11-25 00:00" --until="2026-11-25 23:59" --author="Dev A" --reverse --format="- %ad %s" --date=format:%H:%M
 - 09:15 fix(AT-123): so email không phân biệt hoa/thường (BUG-001, QA-001)
@@ -35,7 +36,7 @@ ${note(t('Everyday analogy: a delivery app. You do not mind that the driver is 1
 
 <h3>${t('The daily report (日報)', 'Báo cáo ngày (日報)')}</h3>
 ${taiMau('Daily-report-mau.xlsx', en)}
-${bangHtml(DR)}
+${bangHtml(ngu(DR, en))}
 <p>${t('What makes this report useful:', 'Điều làm báo cáo này có ích:')}</p>
 <ul>
 <li>${t('<strong>Numbers with a plan to compare</strong>: "85 % (planned 90 %) — 0.5 MD behind", "planned 12 h, actual 13.5 h, remaining 3 h". "Working on AT-123" tells the leader nothing.', '<strong>Số liệu có kế hoạch để so</strong>: "85 % (kế hoạch 90 %) — chậm 0,5 MD", "kế hoạch 12 h, thực tế 13,5 h, còn lại 3 h". "Đang làm AT-123" không cho leader biết gì.')}</li>

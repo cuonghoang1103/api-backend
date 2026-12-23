@@ -8,6 +8,7 @@
  */
 import { bang, cl, note, phongVan, thuatNgu, tomTat, giai, js, out, ac, ag, vo, taiMau } from '../_chung.mjs';
 import { UL, UL_COT, UL_TONG, bangHtml } from '../_mau.mjs';
+import { ngu } from '../_mau-en.mjs';
 
 // Giá trị LibreOffice đã tính (cột G, H) — chép từ CSV xuất ra, khớp công thức trên sheet.
 const E_TINH = ['4.5', '2.2', '6.3', '6.7', '6.7', '5.2', '6.3', '4.2', '6.2', '6.3', '4.7', '4.3', '2'];
@@ -80,7 +81,7 @@ ${t('Total: ΣE, and σ_total = √(Σσ²)  (assuming the lines are independent
 
 <h3>${t('Worked example: "Appointment management", 4 CRUD screens', 'Ví dụ: "Quản lý lịch khám", 4 màn hình CRUD')}</h3>
 ${taiMau('Uoc-luong-man-day-mau.xlsx', en)}
-${bangHtml({ cot: UL_COT, hang: UL.hang }, { tinh })}
+${bangHtml(ngu({ cot: UL_COT, hang: UL.hang }, en), { tinh })}
 <p>${t('Totals computed by the spreadsheet (LibreOffice):', 'Phần tổng do bảng tính (LibreOffice) tính:')}</p>
 ${bang([t('Line', 'Dòng'), t('Formula', 'Công thức'), t('Value', 'Giá trị')], [
     [t('Expected total ΣE', 'Tổng kỳ vọng ΣE'), '<code>=SUM(G2:G14)</code>', '65.6 h'],

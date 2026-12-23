@@ -2093,14 +2093,14 @@
   ]
  },
  "11-1-khung": {
-  "bam": "88d144b1117f91",
+  "bam": "cfcc3e140f4f83",
   "ra": [
    "$ uv sync -q\n$ python3 make_deliveries.py\n$ uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14; echo \"exit code $?\"\nDN late on rainy days: 10\nHCM late on rainy days: 17\nHN late on rainy days: 24\nHUE late on rainy days: 6\nexit code 0",
    "$ uv sync -q\n$ python3 make_deliveries.py\n$ uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14; echo \"exit code $?\"\nDN late on rainy days: 10\nHCM late on rainy days: 17\nHN late on rainy days: 24\nHUE late on rainy days: 6\nexit code 0"
   ]
  },
  "11-2-thu": {
-  "bam": "8bbe50be6a7bd9",
+  "bam": "3c2a63628a04b5",
   "ra": [
    "$ uv sync -q\n$ uv run python try_weather.py\nDN   rainy days in November: [3, 9, 10, 11, 12]\nHCM  rainy days in November: [3, 7, 13]\nHN   rainy days in November: [2, 6, 7, 8, 9, 13]\nHUE  rainy days in November: [3, 4, 8, 9, 10, 11, 12]\nfailed: {'MOON': 'status 400'} | calls: 5\n$ uv run python try_weather.py\nDN   rainy days in November: [3, 9, 10, 11, 12]\nHCM  rainy days in November: [3, 7, 13]\nHN   rainy days in November: [2, 6, 7, 8, 9, 13]\nHUE  rainy days in November: [3, 4, 8, 9, 10, 11, 12]\nfailed: {'MOON': 'status 400'} | calls: 1",
    "$ uv sync -q\n$ uv run python try_weather.py\nDN   rainy days in November: [3, 9, 10, 11, 12]\nHCM  rainy days in November: [3, 7, 13]\nHN   rainy days in November: [2, 6, 7, 8, 9, 13]\nHUE  rainy days in November: [3, 4, 8, 9, 10, 11, 12]\nfailed: {'MOON': 'status 400'} | calls: 5\n$ uv run python try_weather.py\nDN   rainy days in November: [3, 9, 10, 11, 12]\nHCM  rainy days in November: [3, 7, 13]\nHN   rainy days in November: [2, 6, 7, 8, 9, 13]\nHUE  rainy days in November: [3, 4, 8, 9, 10, 11, 12]\nfailed: {'MOON': 'status 400'} | calls: 1"
@@ -2114,24 +2114,31 @@
   ]
  },
  "11-3-chay": {
-  "bam": "1fa6aac7a2d51a",
+  "bam": "eb5133470c0d20",
   "ra": [
    "$ uv sync -q\n$ python3 make_deliveries.py\n$ uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 --out report.csv\ncity  days_dry  days_rain  days_unknown  late_dry  late_rain\n  DN         9          5             0       8.2       32.0\n HCM        11          3             0       9.7        9.4\n  HN         8          6             0       8.1       20.3\n HUE         7          7             0       9.0       31.1\n$ uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 --rain 25\ncity  days_dry  days_rain  days_unknown  late_dry  late_rain\n  DN        10          4             0       9.1       35.9\n HCM        14          0             0       9.6          -\n  HN        12          2             0      11.6       24.0\n HUE        11          3             0      13.2       45.2\n$ cat report.csv\ncity;days_dry;days_rain;days_unknown;late_dry;late_rain\nDN;9;5;0;8.2;32.0\nHCM;11;3;0;9.7;9.4\nHN;8;6;0;8.1;20.3\nHUE;7;7;0;9.0;31.1",
    "$ uv sync -q\n$ python3 make_deliveries.py\n$ uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 --out report.csv\ncity  days_dry  days_rain  days_unknown  late_dry  late_rain\n  DN         9          5             0       8.2       32.0\n HCM        11          3             0       9.7        9.4\n  HN         8          6             0       8.1       20.3\n HUE         7          7             0       9.0       31.1\n$ uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 --rain 25\ncity  days_dry  days_rain  days_unknown  late_dry  late_rain\n  DN        10          4             0       9.1       35.9\n HCM        14          0             0       9.6          -\n  HN        12          2             0      11.6       24.0\n HUE        11          3             0      13.2       45.2\n$ cat report.csv\ncity;days_dry;days_rain;days_unknown;late_dry;late_rain\nDN;9;5;0;8.2;32.0\nHCM;11;3;0;9.7;9.4\nHN;8;6;0;8.1;20.3\nHUE;7;7;0;9.0;31.1"
   ]
  },
- "11-3-lab": {
-  "bam": "c5eb295243f269",
+ "11-3-tinh-co": {
+  "bam": "cf272a44164308",
   "ra": [
-   "$ python3 sentence.py\nDN: later on rainy days (8.2% dry, 32.0% rainy)\nHCM: no clear difference (9.7% dry, 9.4% rainy)\nHN: too few days to compare (8 dry, 2 rainy)\nXX: too few days to compare (14 dry, 0 rainy)\nYY: earlier on rainy days (10.0% dry, 8.0% rainy)",
-   "$ python3 sentence.py\nDN: later on rainy days (8.2% dry, 32.0% rainy)\nHCM: no clear difference (9.7% dry, 9.4% rainy)\nHN: too few days to compare (8 dry, 2 rainy)\nXX: too few days to compare (14 dry, 0 rainy)\nYY: earlier on rainy days (10.0% dry, 8.0% rainy)"
+   "$ python3 luck.py\n  3 dry,  3 rainy days, 30 orders a day: “a difference” in 70% of the towns\n  3 dry,  3 rainy days, 90 orders a day: “a difference” in 42% of the towns\n  9 dry,  5 rainy days, 50 orders a day: “a difference” in 37% of the towns\n100 dry, 50 rainy days, 50 orders a day: “a difference” in 0% of the towns",
+   "$ python3 luck.py\n  3 dry,  3 rainy days, 30 orders a day: “a difference” in 70% of the towns\n  3 dry,  3 rainy days, 90 orders a day: “a difference” in 42% of the towns\n  9 dry,  5 rainy days, 50 orders a day: “a difference” in 37% of the towns\n100 dry, 50 rainy days, 50 orders a day: “a difference” in 0% of the towns"
+  ]
+ },
+ "11-3-lab": {
+  "bam": "7d2f04c22c43ff",
+  "ra": [
+   "$ python3 sentence.py\nDN: later on the 5 rainy days of this period (+23.8 points)\nHCM: not enough data to say (11 dry, 3 rainy days)\nXX: not enough data to say (3 dry, 3 rainy days)\nYY: earlier on the 4 rainy days of this period (-30.0 points)\nfalse alarms: 9 of 200",
+   "$ python3 sentence.py\nDN: later on the 5 rainy days of this period (+23.8 points)\nHCM: not enough data to say (11 dry, 3 rainy days)\nXX: not enough data to say (3 dry, 3 rainy days)\nYY: earlier on the 4 rainy days of this period (-30.0 points)\nfalse alarms: 9 of 200"
   ]
  },
  "11-4-cong": {
-  "bam": "da185b22d92ed3",
+  "bam": "d43eeae9450402",
   "ra": [
-   "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n9 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv run pytest -q\n.................................                                        [100%]\n33 passed in …s\n$ uv build --wheel -q\n$ mkdir colleague\n$ cd colleague\n$ cp ../dist/*.whl .\n$ python3 ../make_deliveries.py\n$ uvx -q --from ./rainlate-1.0.0-py3-none-any.whl rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14\n…\n  HN         8          6             0       8.1       20.3\n HUE         7          7             0       9.0       31.1",
-   "$ uv sync -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n9 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv run pytest -q\n.................................                                        [100%]\n33 passed in …s\n$ uv build --wheel -q\n$ mkdir colleague\n$ cd colleague\n$ cp ../dist/*.whl .\n$ python3 ../make_deliveries.py\n$ uvx -q --from ./rainlate-1.0.0-py3-none-any.whl rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14\n…\n  HN         8          6             0       8.1       20.3\n HUE         7          7             0       9.0       31.1"
+   "$ uv sync -q\n$ uv run ruff format -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n13 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv run pytest -q\n.........................................                                [100%]\n41 passed in …s\n$ uv build --wheel -q\n$ mkdir colleague\n$ cd colleague\n$ cp ../dist/*.whl .\n$ python3 ../make_deliveries.py\n$ uvx -q --from ./rainlate-1.0.0-py3-none-any.whl rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14\n…\n  HN         8          6             0       8.1       20.3\n HUE         7          7             0       9.0       31.1",
+   "$ uv sync -q\n$ uv run ruff format -q\n$ uv run ruff check\nAll checks passed!\n$ uv run ruff format --check\n13 files already formatted\n$ uv run pyright\n0 errors, 0 warnings, 0 informations\n$ uv run pytest -q\n.........................................                                [100%]\n41 passed in …s\n$ uv build --wheel -q\n$ mkdir colleague\n$ cd colleague\n$ cp ../dist/*.whl .\n$ python3 ../make_deliveries.py\n$ uvx -q --from ./rainlate-1.0.0-py3-none-any.whl rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14\n…\n  HN         8          6             0       8.1       20.3\n HUE         7          7             0       9.0       31.1"
   ]
  }
 }

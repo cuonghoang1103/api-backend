@@ -76,7 +76,7 @@ export function chay({ id, tep = {}, lenh, go, an = [], chiMa = false, win, pg, 
   const spec = { tep: Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])), lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}), ...(pg ? { pg } : {}), ...(motLan ? { motLan } : {}) };
   const ra = ketQua('chay', id, spec);
   KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });
-  const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>` : ''}`;
+  const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? ([win].flat().length > 3 ? `\n<p>Windows:</p>\n<pre><code class="language-powershell">${[win].flat().map(esc).join('\n')}</code></pre>` : `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>`) : ''}`;
   return {
     ve: (n) => {
       const t = Object.entries(tep).filter(([a]) => !an.includes(a)).map(([a, b]) => tepHtml(a, tach(b).join(''), n)).join('\n');

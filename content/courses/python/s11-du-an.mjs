@@ -59,7 +59,7 @@ const B1 = bai({
     h('2. Look at the source by hand', '2. Tự tay xem nguồn dữ liệu'),
     chay({ id: '11-1-nhin', tep: { 'look.py': NHIN }, lenh: 'python3 look.py' }),
     p('[Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) gives weather of the past without a key. Before the first line of the program you want to know five things about every source:', '[Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) cho số liệu thời tiết quá khứ mà không cần khoá. Trước dòng mã đầu tiên, với nguồn nào bạn cũng nên biết năm điều:'),
-    ul(['**What does a good answer look like, and a bad one?** Above: two lists of equal length, and a status 400 with a reason.', '**Câu trả lời tốt trông thế nào, câu xấu trông thế nào?** Ở trên: hai danh sách dài bằng nhau, và mã 400 kèm lý do.'], ['**May I?** Free for non-commercial use, the name of the source must be mentioned (CC BY 4.0). For a company you would need the paid service. Write this into the README; it is not a detail.', '**Mình có được phép không?** Miễn phí cho mục đích phi thương mại, phải ghi tên nguồn (CC BY 4.0). Làm cho công ty thì cần gói trả phí. Hãy ghi vào README; đây không phải chuyện vặt.'], ['**How often?** Fewer than 10,000 calls a day and 600 a minute. We need one call per city.', '**Được gọi bao nhiêu?** Dưới 10.000 lời gọi mỗi ngày và 600 mỗi phút. Ta cần mỗi thành phố một lời gọi.'], ['**What is missing sometimes?** The last days may come as `null`.', '**Đôi khi thiếu gì?** Vài ngày gần nhất có thể là `null`.'], ['**In which clock?** The day begins at midnight in Vietnam only because we ask for the `timezone`.', '**Theo đồng hồ nào?** Ngày bắt đầu lúc nửa đêm ở Việt Nam chỉ vì ta đã xin `timezone`.']),
+    ul(['**What does a good answer look like, and a bad one?** Above: two lists of equal length, and a status 400 with a reason.', '**Câu trả lời tốt trông thế nào, câu xấu trông thế nào?** Ở trên: hai danh sách dài bằng nhau, và mã 400 kèm lý do.'], ['**May I?** Free for non-commercial use, the name of the source must be mentioned (CC BY 4.0). For a company you would need the paid service. Write this into the README; it is not a detail.', '**Mình có được phép không?** Miễn phí cho mục đích phi thương mại, phải ghi tên nguồn (CC BY 4.0). Làm cho công ty thì cần gói trả phí. Hãy ghi vào README; đây không phải chuyện vặt.'], ['**How often?** Fewer than 10,000 calls a day, 5,000 an hour and 600 a minute; a period of more than two weeks counts as several. We need one call per city.', '**Được gọi bao nhiêu?** Dưới 10.000 lời gọi mỗi ngày, 5.000 mỗi giờ và 600 mỗi phút; khoảng dài hơn hai tuần tính thành nhiều lời gọi. Ta cần mỗi thành phố một lời gọi.'], ['**What is missing sometimes?** The last days may come as `null`.', '**Đôi khi thiếu gì?** Vài ngày gần nhất có thể là `null`.'], ['**In which clock?** The day begins at midnight in Vietnam only because we ask for the `timezone`.', '**Theo đồng hồ nào?** Ngày bắt đầu lúc nửa đêm ở Việt Nam chỉ vì ta đã xin `timezone`.']),
     h('3. The contract', '3. Hợp đồng'),
     ma('text', R.README, 'README.md'),
     p('The README is written **before** the program. Whoever reads it aloud to a colleague notices at once what is still unclear. Input, output, options and exit codes are now fixed; inside you are free.', 'README được viết **trước** chương trình. Đọc to nó lên cho đồng nghiệp nghe là nhận ra ngay chỗ nào còn mập mờ. Đầu vào, đầu ra, tuỳ chọn và mã thoát giờ đã chốt; bên trong thì bạn tự do.'),
@@ -89,7 +89,7 @@ rainlate/
     ma('toml', R.TOML, 'pyproject.toml'),
     ma('text', R.CITIES, 'src/rainlate/cities.csv'),
     ma('python', R.GIAO, 'make_deliveries.py'),
-    p('`src/rainlate/__init__.py` contains only one line, `"""Are deliveries later on rainy days?"""`. The deliveries are invented; the rain is real.', '`src/rainlate/__init__.py` chỉ có một dòng, `"""Are deliveries later on rainy days?"""`. Số liệu giao hàng là bịa; còn mưa là thật.'),
+    p('`src/rainlate/__init__.py` contains only one line, `"""Are deliveries later on rainy days?"""`. The deliveries are INVENTED, and invented so that three cities are later on rainy days. The weather comes from a real service, but it is calculated by a model for a square of 9 to 25 km, not measured in your street.', '`src/rainlate/__init__.py` chỉ có một dòng, `"""Are deliveries later on rainy days?"""`. Số liệu giao hàng là BỊA, và được bịa sao cho ba thành phố trễ hơn vào ngày mưa. Thời tiết lấy từ dịch vụ thật, nhưng là con số mô hình tính lại cho một ô rộng 9 tới 25 km, không phải trạm đo ngay trên phố.'),
     h('6. A skeleton that already walks', '6. Bộ khung đã biết đi'),
     chay({ id: '11-1-khung', tep: { ...DU_AN, 'make_deliveries.py': R.GIAO, 'src/rainlate/cli.py': KHUNG }, an: ['pyproject.toml', 'README.md', 'src/rainlate/__init__.py', 'src/rainlate/cities.csv', 'make_deliveries.py'], lenh: ['uv sync -q', 'python3 make_deliveries.py', 'uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14; echo "exit code $?"'], win: ['uv sync -q', 'python make_deliveries.py', 'uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14; echo "exit code $LASTEXITCODE"'] }),
     p('After the first evening the tool can be installed, started and shown, although the weather is a dummy. From now on you replace one dummy after the other, and after each step the whole still runs. Whoever builds the parts one by one and joins them on the last evening finds the real problems on the last evening.', 'Sau buổi tối đầu tiên, công cụ đã cài được, chạy được, cho người khác xem được, dù thời tiết còn là hình nộm. Từ giờ bạn thay từng hình nộm một, và sau mỗi bước cả công cụ vẫn chạy. Ai làm từng phần riêng rồi tối cuối mới ghép thì tối cuối mới gặp các vấn đề thật.'),
@@ -148,8 +148,8 @@ const B2 = bai({
   khoi: [
     ma('python', R.WEATHER, 'src/rainlate/weather.py'),
     h('Five decisions', 'Năm quyết định'),
-    ol(['**The model checks what the program relies on.** `daily` consists of two lists that belong together only by their position. If a value is missing in the middle, every following day would silently get the weather of its neighbour; therefore `same_length` and `strict=True`.', '**Model kiểm đúng thứ chương trình dựa vào.** `daily` gồm hai danh sách chỉ ghép với nhau theo vị trí. Thiếu một giá trị ở giữa thì mọi ngày sau đó lặng lẽ nhận thời tiết của ngày bên cạnh; vì vậy mới có `same_length` và `strict=True`.'],
-      ['**First check, then save.** `parse` comes before the file is written. A maintenance page in the cache would be “the weather” for ever.', '**Kiểm trước, lưu sau.** `parse` đứng trước bước ghi tệp. Một trang bảo trì mà lọt vào bộ nhớ đệm thì mãi mãi là “thời tiết”.'],
+    ol(['**The model checks what the program relies on.** `daily` consists of two lists that belong together only by their position. If a value is missing in the middle, every following day would silently get the weather of its neighbour; therefore `same_length` and `strict=True`. And `parse` compares with the days we asked for: a perfect answer for another month is a wrong answer.', '**Model kiểm đúng thứ chương trình dựa vào.** `daily` gồm hai danh sách chỉ ghép với nhau theo vị trí. Thiếu một giá trị ở giữa thì mọi ngày sau đó lặng lẽ nhận thời tiết của ngày bên cạnh; vì vậy mới có `same_length` và `strict=True`. Còn `parse` thì so với những ngày ta đã hỏi: câu trả lời hoàn hảo cho tháng khác vẫn là câu trả lời sai.'],
+      ['**First check, then save.** `parse` comes before the file is written. A maintenance page in the cache would be “the weather” for ever. And if a file in the cache has been damaged, it counts as not there.', '**Kiểm trước, lưu sau.** `parse` đứng trước bước ghi tệp. Một trang bảo trì mà lọt vào bộ nhớ đệm thì mãi mãi là “thời tiết”. Còn tệp đệm nào bị hỏng thì coi như không có.'],
       ['**Incomplete answers are used, but not kept.** `null` for yesterday, or a day that is not in the list yet, is normal today and wrong next week.', '**Câu trả lời thiếu thì vẫn dùng, nhưng không giữ.** Hôm qua là `null`, hoặc có ngày chưa có trong danh sách, thì hôm nay là bình thường, tuần sau thì sai.'],
       ['**Expected failures become data** (`failed`), a mistake of our own ends everything through the `TaskGroup` (Lesson 9.7).', '**Lỗi dự tính biến thành dữ liệu** (`failed`), còn lỗi của chính mình thì dừng tất cả qua `TaskGroup` (Bài 9.7).'],
       ['**No retry loop.** With a cache the second start **is** the retry: it asks only for what is missing. For a tool that somebody starts by hand this is enough and much easier to understand. The night job of Chapter 12 decides differently.', '**Không có vòng lặp thử lại.** Đã có bộ nhớ đệm thì lần chạy thứ hai **chính là** thử lại: nó chỉ hỏi phần còn thiếu. Với công cụ do người bấm chạy thì vậy là đủ, và dễ hiểu hơn nhiều. Việc chạy đêm ở Chương 12 thì quyết khác.']),
@@ -157,7 +157,7 @@ const B2 = bai({
     chay({ id: '11-2-thu', tep: { ...DU_AN, 'src/rainlate/cli.py': 'def run() -> None:\n    pass\n', 'src/rainlate/weather.py': R.WEATHER, 'try_weather.py': THU }, an: ['pyproject.toml', 'README.md', 'src/rainlate/__init__.py', 'src/rainlate/cities.csv', 'src/rainlate/cli.py', 'src/rainlate/weather.py'], lenh: ['uv sync -q', 'uv run python try_weather.py', 'uv run python try_weather.py'] }),
     p('(The other files, `pyproject.toml`, `README.md`, `src/rainlate/__init__.py`, `src/rainlate/cities.csv` and `src/rainlate/cli.py`, are those of Lesson 11.1.) First run: five calls, four cities, one refusal. Second run: one call, only for the moon. Look into the folder `weather`: four files that you can open and read, and that are worth their weight in gold when somebody asks in March where a number came from.', '(Các tệp khác, `pyproject.toml`, `README.md`, `src/rainlate/__init__.py`, `src/rainlate/cities.csv` và `src/rainlate/cli.py`, là của Bài 11.1.) Lần đầu: năm lời gọi, bốn thành phố, một lời từ chối. Lần hai: một lời gọi, chỉ cho mặt trăng. Hãy mở thư mục `weather`: bốn tệp mở ra đọc được, và chúng quý như vàng khi tháng Ba có người hỏi con số này lấy từ đâu.'),
     js(['`Promise.allSettled` + `zod`', '`TaskGroup` + `BaseModel`', ''], ['`p-limit`', '`Semaphore`', ''], [['cache in Redis', 'bộ nhớ đệm trong Redis'], ['a folder with JSON files', 'một thư mục chứa tệp JSON'], ['Enough for one user on one computer.', 'Đủ cho một người trên một máy.']]),
-    bay(['a cache without a key for everything', 'bộ nhớ đệm có khoá thiếu'], 'The file is called `HN_2026-11-01_2026-11-14.json`: city **and** period. If you save only `HN.json`, the next question for December gets the November answer, quickly and without an error. Everything that changes the answer belongs into the name.', 'Tệp tên là `HN_2026-11-01_2026-11-14.json`: thành phố **và** khoảng ngày. Chỉ lưu `HN.json` thì lần sau hỏi tháng 12 sẽ nhận câu trả lời của tháng 11, rất nhanh và không có lỗi nào. Mọi thứ làm câu trả lời khác đi đều phải nằm trong tên.'),
+    bay(['a cache without a key for everything', 'bộ nhớ đệm có khoá thiếu'], 'The file is called `HN_21.03_105.85_2026-11-01_2026-11-14.json`: city, place **and** period. If you save only `HN.json`, the next question for December gets the November answer, quickly and without an error. And if somebody corrects the coordinates in `cities.csv`, the old place must not answer. Everything that changes the answer belongs into the name.', 'Tệp tên là `HN_21.03_105.85_2026-11-01_2026-11-14.json`: thành phố, toạ độ **và** khoảng ngày. Chỉ lưu `HN.json` thì lần sau hỏi tháng 12 sẽ nhận câu trả lời của tháng 11, rất nhanh và không có lỗi nào. Và khi có người sửa toạ độ trong `cities.csv` thì chỗ cũ không được trả lời thay. Mọi thứ làm câu trả lời khác đi đều phải nằm trong tên.'),
     kexau('The cache is a second entrance. Whoever may write into the folder `weather` decides the result of your analysis, and nobody will look for the reason there. In our tool the file goes through the same check as the answer of the network, so rubbish is refused; **plausible** wrong numbers are not.\nDefence: a cache belongs to the user and not into a shared folder; build the names only from checked parts (`city.code` comes from our own file, dates are `date` objects, so no `../` can get in); for important numbers print where they came from.', 'Bộ nhớ đệm là cửa vào thứ hai. Ai ghi được vào thư mục `weather` thì quyết định được kết quả phân tích của bạn, mà không ai nghĩ tới việc tìm lý do ở đó. Trong công cụ này, tệp đi qua đúng phép kiểm như câu trả lời từ mạng, nên đồ bỏ thì bị từ chối; còn con số sai mà **trông hợp lý** thì không.\nCách phòng: bộ nhớ đệm thuộc về người dùng, không đặt trong thư mục dùng chung; tên tệp chỉ dựng từ phần đã kiểm (`city.code` lấy từ tệp của mình, ngày là đối tượng `date`, nên không lọt được `../`); con số quan trọng thì in ra nó lấy từ đâu.'),
   ],
   lab: { phut: 60, viec: [
@@ -185,6 +185,79 @@ print(gaps(rain, date(2026, 11, 29), date(2026, 11, 29)))
   nguon: [['httpx: event hooks', ['Counting and logging calls.', 'Đếm và ghi log lời gọi.'], 'https://www.python-httpx.org/advanced/event-hooks/'], ['Pydantic: validators', ['Checks over several fields.', 'Phép kiểm trên nhiều trường.'], 'https://docs.pydantic.dev/latest/concepts/validators/']],
 });
 
+const MAY_RUI = `
+import random
+
+
+def share(days: list[int], orders: int) -> float:
+    return 100 * sum(days) / (orders * len(days))
+
+
+# ⟦a fixed start: the same numbers for you|||điểm bắt đầu cố định: bạn ra cùng con số⟧
+dice = random.Random(1)
+for dry, rainy, orders in ((3, 3, 30), (3, 3, 90), (9, 5, 50), (100, 50, 50)):
+    alarms = 0
+    for _ in range(1000):
+        late = [dice.binomialvariate(orders, 0.09) for _ in range(dry + rainy)]
+        gap = share(late[:dry], orders) - share(late[dry:], orders)
+        alarms += abs(gap) >= 2
+    print(f"{dry:>3} dry, {rainy:>2} rainy days, {orders} orders a day: "
+          f"“a difference” in {alarms / 10:.0f}% of the towns")
+`;
+const CAU = `
+import random
+
+type Day = tuple[int, int, bool]
+
+
+def share(days: list[Day]) -> float:
+    return 100 * sum(late for _, late, _ in days) / sum(n for n, _, _ in days)
+
+
+def gap(days: list[Day]) -> float:
+    return share([d for d in days if d[2]]) - share([d for d in days if not d[2]])
+
+
+def chance(days: list[Day], tries: int = 1000, seed: int = 1) -> float:
+    dice, seen, hits = random.Random(seed), abs(gap(days)), 0
+    stickers = [rainy for _, _, rainy in days]
+    for _ in range(tries):
+        dice.shuffle(stickers)
+        mixed = [(n, late, rainy)
+                 for (n, late, _), rainy in zip(days, stickers, strict=True)]
+        # ⟦floats: do not insist on the last digit|||số thực: đừng bắt bẻ chữ số cuối⟧
+        hits += abs(gap(mixed)) >= seen - 1e-9
+    return hits / tries
+
+
+def sentence(city: str, days: list[Day]) -> str:
+    rainy = sum(d[2] for d in days)
+    dry = len(days) - rainy
+    if min(dry, rainy) < 3 or chance(days) >= 0.05:
+        return f"{city}: not enough data to say ({dry} dry, {rainy} rainy days)"
+    word = "later" if gap(days) > 0 else "earlier"
+    return (f"{city}: {word} on the {rainy} rainy days of this period "
+            f"({gap(days):+.1f} points)")
+
+
+#---
+LATE = {"DN": [4, 5, 9, 4, 3, 5, 4, 4, 19, 24, 14, 17, 6, 3],
+        "HCM": [9, 8, 9, 10, 7, 9, 8, 10, 9, 8, 9, 10, 9, 8]}
+RAIN = {"DN": {3, 9, 10, 11, 12}, "HCM": {3, 7, 13}}
+ORDERS = {"DN": 50, "HCM": 90}
+for city, late in LATE.items():
+    print(sentence(city, [(ORDERS[city] + n % 4, x, n in RAIN[city])
+                          for n, x in enumerate(late, start=1)]))
+# ⟦a large gap, but only three days on each side|||chênh lớn, nhưng chỉ ba ngày mỗi bên⟧
+print(sentence("XX", [(50, x, x > 9) for x in (5, 6, 7, 20, 21, 22)]))
+print(sentence("YY", [(50, x, x < 9) for x in (5, 6, 7, 8, 20, 21, 22, 23)]))
+
+dice, alarms = random.Random(7), 0
+for _ in range(200):                              # ⟦towns without any effect|||thành phố không có ảnh hưởng gì⟧
+    town = [(60, dice.binomialvariate(60, 0.09), n < 5) for n in range(14)]
+    alarms += "period" in sentence("?", town)
+print("false alarms:", alarms, "of 200")
+`;
 const TAT_CA = { ...DU_AN, 'src/rainlate/weather.py': R.WEATHER, 'src/rainlate/analyse.py': R.ANALYSE, 'src/rainlate/cli.py': R.CLI, 'make_deliveries.py': R.GIAO };
 const AN = ['pyproject.toml', 'README.md', 'src/rainlate/__init__.py', 'src/rainlate/cities.csv', 'src/rainlate/weather.py', 'make_deliveries.py'];
 const B3 = bai({
@@ -195,8 +268,8 @@ const B3 = bai({
   khoi: [
     h('1. The core', '1. Phần lõi'),
     ma('python', R.ANALYSE, 'src/rainlate/analyse.py'),
-    ul(['**`check`** receives only texts and gives back types, or one sentence with **all** unusable lines. One condition per line, written as what is allowed. `nan`, `inf`, 1.5 orders and the 31st of November fall through the same net.', '**`check`** nhận toàn chữ và trả về đúng kiểu, hoặc một câu nêu **mọi** dòng không dùng được. Mỗi dòng một điều kiện, viết theo thứ được phép. `nan`, `inf`, 1,5 đơn và ngày 31 tháng 11 đều mắc vào cùng một tấm lưới.'],
-      ['**`merge` with `how="left"` and `validate="one_to_one"`** (Lesson 10.3): no delivery day disappears, none is doubled.', '**`merge` có `how="left"` và `validate="one_to_one"`** (Bài 10.3): không ngày giao hàng nào biến mất, không ngày nào nhân đôi.'],
+    ul(['**`check`** receives only texts and gives back types, or one sentence with **all** unusable lines. One condition per line, written as what is allowed. `nan`, `inf`, 1.5 orders and the 31st of November are caught by the same net, and `1.000` as well: it could mean one or a thousand (Lesson 1.4).', '**`check`** nhận toàn chữ và trả về đúng kiểu, hoặc một câu nêu **mọi** dòng không dùng được. Mỗi dòng một điều kiện, viết theo thứ được phép. `nan`, `inf`, 1,5 đơn và ngày 31 tháng 11 đều mắc vào cùng một tấm lưới, cả `1.000` nữa: nó có thể là một hoặc một nghìn (Bài 1.4).'],
+      ['**`merge` with `how="left"` and `validate="one_to_one"`** (Lesson 10.3): no delivery day disappears, none is doubled. Days outside `--from` and `--to` are left out before that, and `cli.py` says how many.', '**`merge` có `how="left"` và `validate="one_to_one"`** (Bài 10.3): không ngày giao hàng nào biến mất, không ngày nào nhân đôi. Ngày nằm ngoài `--from` và `--to` thì được bỏ ra trước đó, và `cli.py` nói rõ bao nhiêu dòng.'],
       ['**Three kinds of days.** `mm >= limit` is False for a missing value; without the third line a day without weather would quietly be a dry one.', '**Ba loại ngày.** `mm >= limit` ra False với giá trị thiếu; không có dòng thứ ba thì ngày thiếu số liệu lặng lẽ thành ngày khô.'],
       ['**Shares from sums**: all late orders of the rainy days divided by all orders of these days. The average of daily shares would let a day with ten orders weigh as much as one with ninety.', '**Tỉ lệ tính từ tổng**: mọi đơn trễ của các ngày mưa chia cho mọi đơn của những ngày đó. Lấy trung bình tỉ lệ từng ngày thì một ngày mười đơn nặng bằng một ngày chín mươi đơn.']),
     h('2. The command line puts it together', '2. Dòng lệnh ráp tất cả lại'),
@@ -204,48 +277,62 @@ const B3 = bai({
     p('`main` takes a `transport`: normally `None`, in a test the false service. That is the only concession to testing, and it saves every patch. Results go to standard output, everything about problems to standard error, and the exit code says it once more for programs.', '`main` nhận một `transport`: bình thường là `None`, trong test là dịch vụ giả. Đó là nhượng bộ duy nhất cho việc test, và nhờ nó khỏi phải vá chỗ nào. Kết quả ra đầu ra chuẩn, mọi chuyện về vấn đề ra đầu ra lỗi, và mã thoát nói lại lần nữa cho chương trình khác.'),
     h('3. The answer', '3. Câu trả lời'),
     chay({ id: '11-3-chay', tep: TAT_CA, an: [...AN, 'src/rainlate/analyse.py', 'src/rainlate/cli.py'], lenh: ['uv sync -q', 'python3 make_deliveries.py', 'uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 --out report.csv', 'uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 --rain 25', 'cat report.csv'], win: ['uv sync -q', 'python make_deliveries.py', 'uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 --out report.csv', 'uv run rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 --rain 25', 'cat report.csv'] }),
-    p('(With `pyproject.toml`, `README.md`, `make_deliveries.py`, `src/rainlate/__init__.py` and `src/rainlate/cities.csv` of Lesson 11.1 and `src/rainlate/weather.py` of 11.2.) In three cities the share of late orders on rainy days is about two to four times as high. In Ho Chi Minh City it makes no difference. The manager was right, but not everywhere.', '(Dùng `pyproject.toml`, `README.md`, `make_deliveries.py`, `src/rainlate/__init__.py` và `src/rainlate/cities.csv` của Bài 11.1, cùng `src/rainlate/weather.py` của 11.2.) Ở ba thành phố, tỉ lệ đơn trễ vào ngày mưa cao gấp khoảng hai tới bốn lần. Ở TP. Hồ Chí Minh thì không khác gì. Quản lý nói đúng, nhưng không phải ở đâu cũng đúng.'),
+    p('(With `pyproject.toml`, `README.md`, `make_deliveries.py`, `src/rainlate/__init__.py` and `src/rainlate/cities.csv` of Lesson 11.1 and `src/rainlate/weather.py` of 11.2.) Remember that we invented the delays: this table shows that the tool calculates correctly, it says nothing about a real company. With real numbers you would read it like this: in these two weeks three cities were later on rainy days, in Ho Chi Minh City there was no visible difference.', '(Dùng `pyproject.toml`, `README.md`, `make_deliveries.py`, `src/rainlate/__init__.py` và `src/rainlate/cities.csv` của Bài 11.1, cùng `src/rainlate/weather.py` của 11.2.) Nhớ là số trễ do ta bịa ra: bảng này cho thấy công cụ tính đúng, chưa nói gì về một công ty thật. Với số liệu thật, bạn sẽ đọc như sau: hai tuần vừa rồi, ba thành phố trễ hơn vào ngày mưa, TP. Hồ Chí Minh thì không thấy khác.'),
     h('4. What you may say, and what not', '4. Được nói gì, và không được nói gì'),
     bang([['Sentence', 'Câu nói'], ['Allowed?', 'Được không?']], [['“In these 14 days Hue was late three times as often on rainy days.”', '“Trong 14 ngày này, Huế trễ nhiều gấp ba vào ngày mưa.”'], ['yes, that stands there', 'được, bảng ghi đúng như vậy']], [['“Rain makes us late.”', '“Mưa làm mình trễ.”'], ['likely, but not shown: perhaps fewer drivers work on such days', 'có khả năng, nhưng chưa chứng minh: có thể những ngày đó ít tài xế hơn']], [['“With 25 mm it is even worse in Hanoi.”', '“Mưa 25 mm thì Hà Nội còn tệ hơn.”'], ['only two days: too few for a sentence', 'chỉ có hai ngày: quá ít để nói thành câu']], [['“In Ho Chi Minh City rain does not matter.”', '“Ở TP. Hồ Chí Minh mưa không ảnh hưởng.”'], ['“we saw no difference on three rainy days” is the honest form', 'nói thật thì là “ba ngày mưa vừa rồi không thấy khác biệt”']]),
-    p('A tool that prints numbers is quickly believed. Therefore the report always shows the **number of days** next to the share. The course Statistics tells you how large a difference has to be before it is more than chance.', 'Công cụ in ra con số thì người ta tin rất nhanh. Vì vậy báo cáo luôn hiện **số ngày** bên cạnh tỉ lệ. Còn chênh lệch lớn tới mức nào mới hơn mức tình cờ thì khoá Thống kê sẽ nói.'),
+    p('A tool that prints numbers is quickly believed. Therefore the report always shows the **number of days** next to the share. How large must a difference be before it is more than chance? That is the next section.', 'Công cụ in ra con số thì người ta tin rất nhanh. Vì vậy báo cáo luôn hiện **số ngày** bên cạnh tỉ lệ. Còn chênh lệch lớn tới mức nào mới hơn mức tình cờ? Mục sau nói về chuyện đó.'),
+    h('5. How much of it is chance?', '5. Bao nhiêu phần là tình cờ?'),
+    p('Before you believe a difference, ask what a town would look like in which rain changes **nothing**. You cannot find such a town, but you can invent a thousand of them. Here each order is late with 9% probability, always, and we look how often the days still differ by two points or more:', 'Trước khi tin một mức chênh, hãy hỏi: một thành phố mà mưa **chẳng** ảnh hưởng gì thì trông ra sao? Bạn không tìm được thành phố như vậy, nhưng bịa ra được cả nghìn cái. Ở đây đơn nào cũng có 9% khả năng trễ, lúc nào cũng vậy, và ta xem bao nhiêu lần các ngày vẫn chênh nhau từ hai điểm trở lên:'),
+    chay({ id: '11-3-tinh-co', tep: { 'luck.py': MAY_RUI }, lenh: 'python3 luck.py' }),
+    p('`binomialvariate(60, 0.09)` throws 60 dice of which each says “late” in 9% of the cases. With three days on each side the rule “two points are a difference” cries wolf in 42 to 70% of the towns. Two points are not a border of the truth; whether they mean something depends on how many days and orders stand behind them.', '`binomialvariate(60, 0.09)` tung 60 con xúc xắc, mỗi con nói “trễ” trong 9% số lần. Có ba ngày mỗi bên thì luật “hai điểm là có khác biệt” báo động giả ở 42 tới 70% số thành phố. Hai điểm không phải ranh giới của sự thật; nó có nghĩa hay không còn tuỳ phía sau có bao nhiêu ngày, bao nhiêu đơn.'),
+    p('For **your** table you do not even need to invent towns. If rain does not matter, then the label “rainy” is only a sticker on the day, and you may shuffle the stickers:', 'Với bảng **của bạn** thì còn chẳng cần bịa thành phố. Nếu mưa không ảnh hưởng gì, thì nhãn “mưa” chỉ là miếng dán trên mỗi ngày, và bạn được phép xáo các miếng dán:'),
+    hinh(`
+real       day  1    2    3    4    5    6    7       rainy minus dry
+late %          8    22   18   9    10   31   7
+sticker         -    R    R    -    -    R    -        +15 points   <- what we saw
+
+shuffled        R    -    -    R    -    R    -         +2 points
+shuffled        -    -    R    -    R    -    R         -6 points
+... 1000 times: how often is the gap at least 15 points, up or down?
+
+  often   (more than 5%)   chance alone can do this: not enough data to say
+  rarely  (under 5%)       chance has a hard time explaining it
+`, `
+thật       ngày 1    2    3    4    5    6    7       ngày mưa trừ ngày khô
+trễ %           8    22   18   9    10   31   7
+nhãn            -    M    M    -    -    M    -        +15 điểm     <- điều ta thấy
+
+xáo             M    -    -    M    -    M    -         +2 điểm
+xáo             -    -    M    -    M    -    M         -6 điểm
+... 1000 lần: bao nhiêu lần chênh ít nhất 15 điểm, lên hoặc xuống?
+
+  hay gặp (hơn 5%)         tình cờ cũng làm được: chưa đủ dữ liệu để nói
+  hiếm    (dưới 5%)        tình cờ khó mà giải thích nổi
+`),
+    p('This is called a permutation test, and you write it in the exercise, in fifteen lines without a formula. Three limits: 5% is a habit and not a law of nature; whoever looks at twenty towns finds one “difference” by chance on average; and the test speaks about chance only, not about the reason. How to go on from here belongs to the course Statistics.', 'Cách này tên là phép thử hoán vị, và bạn sẽ tự viết nó trong phần thực hành, mười lăm dòng, không công thức nào. Ba giới hạn: 5% là thói quen chứ không phải luật trời; xem hai mươi thành phố thì trung bình cũng có một cái “khác biệt” do tình cờ; và phép thử chỉ nói về tình cờ, không nói về nguyên nhân. Đi tiếp từ đây là việc của khoá Thống kê.'),
+    p('One more trap of the same kind: put all four cities together, and you get 8.9% late on dry and 22.4% on rainy days. That Ho Chi Minh City behaves differently has disappeared. This is why the tool prints no line “total”.', 'Thêm một cái bẫy cùng loại: gộp cả bốn thành phố thì ra 8,9% trễ ngày khô và 22,4% ngày mưa. Chuyện TP. Hồ Chí Minh không giống các nơi khác biến mất. Đó là lý do công cụ không in dòng “tổng”.'),
     js([['`reduce` over two arrays', '`reduce` trên hai mảng'], '`merge` + `groupby`', ''], ['`null >= 5 → false`', '`NaN >= 5 → False`', ['The same trap in both languages.', 'Cùng một cái bẫy ở cả hai ngôn ngữ.']]),
     bay(['the limit chosen after looking', 'chọn ngưỡng sau khi đã nhìn kết quả'], 'With 3 mm the difference is small, with 8 mm impressive, so take 8? Whoever turns the knob until the result pleases has measured his wish. Fix the limit before (here 5 mm, in the README), and show other values as what they are: a second look.', 'Ngưỡng 3 mm thì chênh ít, 8 mm thì chênh ấn tượng, vậy lấy 8? Ai vặn núm tới khi kết quả vừa ý là đang đo ý muốn của mình. Hãy chốt ngưỡng từ trước (ở đây là 5 mm, ghi trong README), và nếu thử giá trị khác thì nói rõ đó là lần nhìn thứ hai.'),
     kexau('Numbers per city look harmless. But with a table of 14 days and one driver in Hue, “late on rainy days: 31%” is a grade for one person, and it will be used as one. The other way round, whoever is measured by this table can polish it: orders are “delivered” at the door of the warehouse.\nDefence: say in the report who and what is measured, do not show groups that consist of one person (Lesson 10.3), and compare the source from time to time with something that nobody can polish, for example the calls of customers.', 'Số liệu theo thành phố trông vô hại. Nhưng với bảng 14 ngày mà Huế chỉ có một tài xế thì “trễ ngày mưa: 31%” là điểm chấm cho một con người, và nó sẽ bị dùng như vậy. Chiều ngược lại, người bị đo bằng bảng này có thể đánh bóng nó: đơn được bấm “đã giao” ngay ở cửa kho.\nCách phòng: ghi trong báo cáo đang đo ai và đo gì, đừng hiện nhóm chỉ có một người (Bài 10.3), và thỉnh thoảng so nguồn số liệu với thứ không ai đánh bóng được, ví dụ các cuộc gọi của khách.'),
   ],
-  lab: { phut: 60, viec: [
+  lab: { phut: 90, viec: [
     ['Replace the skeleton by the real `cli.py`, let the tool run, commit.', 'Thay bộ khung bằng `cli.py` thật, chạy công cụ, commit.'],
-    ['Write `sentence(row)` for the core. It gets a dict with the columns of the report and returns one honest sentence: with fewer than 3 dry or 3 rainy days `HN: too few days to compare (8 dry, 2 rainy)`; with a difference below 2 percentage points `HCM: no clear difference (9.7% dry, 9.4% rainy)`; otherwise `DN: later on rainy days (8.2% dry, 32.0% rainy)` or `earlier`.', 'Viết `sentence(row)` cho phần lõi. Hàm nhận dict có các cột của báo cáo và trả về một câu trung thực: có ít hơn 3 ngày khô hoặc 3 ngày mưa thì `HN: too few days to compare (8 dry, 2 rainy)`; chênh dưới 2 điểm phần trăm thì `HCM: no clear difference (9.7% dry, 9.4% rainy)`; còn lại thì `DN: later on rainy days (8.2% dry, 32.0% rainy)` hoặc `earlier`.'],
-    ['Add an option `--explain` that prints these sentences below the table.', 'Thêm tuỳ chọn `--explain` in các câu này dưới bảng.'],
-  ], dat: ['`sentence` gives the output below.', '`sentence` ra đúng kết quả bên dưới.'],
-  giai: [chay({ id: '11-3-lab', tep: { 'sentence.py': `
-def sentence(row: dict) -> str:
-    dry, rain = row["days_dry"], row["days_rain"]
-    if min(dry, rain) < 3:
-        return f"{row['city']}: too few days to compare ({dry} dry, {rain} rainy)"
-    numbers = f"({row['late_dry']}% dry, {row['late_rain']}% rainy)"
-    difference = row["late_rain"] - row["late_dry"]
-    if abs(difference) < 2:
-        return f"{row['city']}: no clear difference {numbers}"
-    word = "later" if difference > 0 else "earlier"
-    return f"{row['city']}: {word} on rainy days {numbers}"
-
-
-#---
-names = ["city", "days_dry", "days_rain", "late_dry", "late_rain"]
-for values in (("DN", 9, 5, 8.2, 32.0), ("HCM", 11, 3, 9.7, 9.4),
-               ("HN", 8, 2, 8.1, 40.0), ("XX", 14, 0, 8.0, float("nan")),
-               ("YY", 3, 3, 10.0, 8.0)):
-    print(sentence(dict(zip(names, values, strict=True))))
-` }, lenh: 'python3 sentence.py' }), p('In `cli.py`: `parser.add_argument("--explain", action="store_true")`, and after the table `if args.explain:` a loop over `report.to_dict("records")`.', 'Trong `cli.py`: `parser.add_argument("--explain", action="store_true")`, và sau bảng thì `if args.explain:` lặp qua `report.to_dict("records")`.')] },
-  tu: [['weighted share', 'Calculated from sums, so that large days count more.', 'Tính từ tổng, nên ngày nhiều đơn có trọng lượng lớn hơn.', 'tỉ lệ có trọng số'], ['correlation', 'Two things happen together; the reason is still open.', 'Hai thứ cùng xảy ra; nguyên nhân thì chưa biết.', 'tương quan'], ['percentage point', 'The distance between 8% and 10% is 2 percentage points.', 'Từ 8% tới 10% là cách nhau 2 điểm phần trăm.', 'điểm phần trăm']],
-  chot: [['The core gets tables and returns tables.', 'Phần lõi nhận bảng và trả về bảng.'], ['“Unknown” is a group of its own.', '“Không rõ” là một nhóm riêng.'], ['Show the number of days next to each share.', 'Hiện số ngày bên cạnh mỗi tỉ lệ.'], ['Fix the limit before you look at the result.', 'Chốt ngưỡng trước khi nhìn kết quả.']],
+    ['A day is a tuple `(orders, late, rainy)`. Write `gap(days)`: the share of late orders (in percent) on the rainy days minus that on the dry days, weighted by orders.', 'Mỗi ngày là một tuple `(orders, late, rainy)`. Viết `gap(days)`: tỉ lệ đơn trễ (phần trăm) của các ngày mưa trừ của các ngày khô, tính theo số đơn.'],
+    ['Write `chance(days, tries=1000, seed=1)`: shuffle only the third values, `tries` times, and return the share (0 to 1) of the shuffles whose gap is at least as large as the real one, up or down.', 'Viết `chance(days, tries=1000, seed=1)`: chỉ xáo các giá trị thứ ba, `tries` lần, rồi trả về tỉ lệ (0 tới 1) các lần xáo có mức chênh ít nhất bằng mức chênh thật, lên hoặc xuống.'],
+    ['Write `sentence(city, days)`. With at least 3 dry and 3 rainy days **and** a chance below 0.05: `DN: later on the 5 rainy days of this period (+23.8 points)`, or `earlier`. In all other cases: `HCM: not enough data to say (11 dry, 3 rainy days)`.', 'Viết `sentence(city, days)`. Có ít nhất 3 ngày khô, 3 ngày mưa **và** `chance` dưới 0,05 thì: `DN: later on the 5 rainy days of this period (+23.8 points)`, hoặc `earlier`. Mọi trường hợp còn lại: `HCM: not enough data to say (11 dry, 3 rainy days)`.'],
+  ], dat: ['you get the output below, and in invented towns without any effect your sentence stays silent about 95 times out of 100.', 'ra đúng kết quả bên dưới, và với các thành phố bịa không hề có ảnh hưởng thì câu của bạn im lặng khoảng 95 trên 100 lần.'],
+  giai: [chay({ id: '11-3-lab', tep: { 'sentence.py': CAU }, lenh: 'python3 sentence.py' }),
+    p('**XX** is worth a second look: three and three days, no overlap at all, and still “not enough data”. Six days can be split into three and three in only 20 ways, and two of them are as extreme as the real one: 10%. With so few days **no** result could convince. **YY** has four and four, 70 ways, and that is enough for so clear a picture.', '**XX** đáng nhìn kỹ: ba ngày với ba ngày, không chồng lên nhau chút nào, mà vẫn “chưa đủ dữ liệu”. Sáu ngày chia thành ba và ba chỉ có 20 cách, và hai trong số đó cũng lệch hẳn như thật: 10%. Ít ngày như vậy thì **không** kết quả nào thuyết phục được. **YY** có bốn và bốn, 70 cách, nên một bức tranh rõ như thế là đủ.'),
+    p('If you want the sentences in the tool: an option `--explain` in `cli.py` (`action="store_true"`), the rows of each city from `table` together with `weather.rain`, and tests for a clear case, for chance and for three against three days.', 'Muốn đưa các câu này vào công cụ: thêm tuỳ chọn `--explain` trong `cli.py` (`action="store_true"`), lấy các dòng của từng thành phố trong `table` cùng với `weather.rain`, và viết test cho một ca rõ ràng, một ca tình cờ, một ca ba ngày với ba ngày.')] },
+  tu: [['weighted share', 'Calculated from sums, so that large days count more.', 'Tính từ tổng, nên ngày nhiều đơn có trọng lượng lớn hơn.', 'tỉ lệ có trọng số'], ['correlation', 'Two things happen together; the reason is still open.', 'Hai thứ cùng xảy ra; nguyên nhân thì chưa biết.', 'tương quan'], ['permutation test', 'Shuffle the labels many times and see how often chance does the same.', 'Xáo nhãn nhiều lần, xem tình cờ làm được điều tương tự bao nhiêu lần.', 'phép thử hoán vị'], ['percentage point', 'The distance between 8% and 10% is 2 percentage points.', 'Từ 8% tới 10% là cách nhau 2 điểm phần trăm.', 'điểm phần trăm']],
+  chot: [['The core gets tables and returns tables.', 'Phần lõi nhận bảng và trả về bảng.'], ['“Unknown” is a group of its own.', '“Không rõ” là một nhóm riêng.'], ['Show the number of days next to each share.', 'Hiện số ngày bên cạnh mỗi tỉ lệ.'], ['Shuffle the labels before you believe a difference.', 'Xáo nhãn trước khi tin một mức chênh.'], ['Fix the limit before you look at the result.', 'Chốt ngưỡng trước khi nhìn kết quả.']],
   nguon: [['pandas: reshaping', ['unstack and its relatives.', 'unstack và họ hàng của nó.'], 'https://pandas.pydata.org/docs/user_guide/reshaping.html'], ['Spurious correlations', ['A collection against overconfidence.', 'Bộ sưu tập chữa bệnh quá tự tin.'], 'https://www.tylervigen.com/spurious-correlations']],
 });
 
 const B4 = bai({
   so: '11.4', slug: 'py-11-4-test-va-tong-ket', ten: ['Testing the tool and course wrap-up', 'Test công cụ và tổng kết khoá'],
-  h2: ['Thirty-three tests, one wheel, and the list of what you can do now', 'Ba mươi ba test, một wheel, và danh sách những gì bạn đã làm được'],
-  moTa: 'Từ bảng ca nghiệm thu tới 33 test: dịch vụ giả bằng MockTransport, lõi thử bằng bảng nhỏ, cả công cụ thử qua main; cổng chất lượng ruff, format, pyright, pytest; dựng wheel và chạy ở thư mục trống; danh sách tự kiểm năng lực của cả khoá.',
+  h2: ['Forty-one tests, one wheel, and the list of what you can do now', 'Bốn mươi mốt test, một wheel, và danh sách những gì bạn đã làm được'],
+  moTa: 'Từ bảng ca nghiệm thu tới 41 test: dịch vụ giả bằng MockTransport, lõi thử bằng bảng nhỏ, cả công cụ thử qua main; cổng chất lượng ruff, format, pyright, pytest; dựng wheel và chạy ở thư mục trống; danh sách tự kiểm năng lực của cả khoá.',
   lead: ['The table with the six cases from Lesson 11.1 now becomes code. After that you close the project properly, and you look back at eleven chapters.', 'Bảng sáu ca của Bài 11.1 giờ biến thành mã. Sau đó bạn khép dự án lại cho đàng hoàng, và nhìn lại mười một chương.'],
   khoi: [
     h('1. The service, without the service', '1. Thử dịch vụ mà không cần dịch vụ'),
@@ -257,12 +344,12 @@ const B4 = bai({
     h('3. The whole tool, from the command line', '3. Cả công cụ, từ dòng lệnh'),
     ma('python', R.TEST_CLI, 'tests/test_cli.py'),
     h('4. The gate', '4. Cổng kiểm'),
-    chay({ id: '11-4-cong', tep: { ...TAT_CA, 'tests/test_weather.py': R.TEST_WEATHER, 'tests/test_analyse.py': R.TEST_ANALYSE, 'tests/test_cli.py': R.TEST_CLI }, an: [...AN, 'src/rainlate/analyse.py', 'src/rainlate/cli.py', 'tests/test_weather.py', 'tests/test_analyse.py', 'tests/test_cli.py'], lenh: ['uv sync -q', 'uv run ruff check', 'uv run ruff format --check', 'uv run pyright', 'uv run pytest -q', 'uv build --wheel -q', 'mkdir colleague', 'cd colleague', 'cp ../dist/*.whl .', 'python3 ../make_deliveries.py', 'uvx -q --from ./rainlate-1.0.0-py3-none-any.whl rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 ⟨2⟩'], win: ['uv sync -q', 'uv run ruff check', 'uv run ruff format --check', 'uv run pyright', 'uv run pytest -q', 'uv build --wheel -q', 'mkdir colleague', 'cd colleague', 'cp ../dist/*.whl .', 'python ../make_deliveries.py', 'uvx -q --from ./rainlate-1.0.0-py3-none-any.whl rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14'] }),
-    p('(All files of the project: `pyproject.toml`, `README.md`, `make_deliveries.py`, in `src/rainlate/` the files `src/rainlate/__init__.py`, `src/rainlate/cities.csv`, `src/rainlate/weather.py`, `src/rainlate/analyse.py`, `src/rainlate/cli.py`, and the three tests.) Four commands in this order, the fastest first. Put them into a file `check.sh` or into GitHub Actions, and nobody has to remember them.', '(Đủ các tệp của dự án: `pyproject.toml`, `README.md`, `make_deliveries.py`, trong `src/rainlate/` là `src/rainlate/__init__.py`, `src/rainlate/cities.csv`, `src/rainlate/weather.py`, `src/rainlate/analyse.py`, `src/rainlate/cli.py`, và ba tệp test.) Bốn lệnh theo thứ tự này, nhanh trước chậm sau. Hãy đưa chúng vào tệp `check.sh` hoặc GitHub Actions để không ai phải nhớ.'),
+    chay({ id: '11-4-cong', tep: { ...TAT_CA, 'look.py': NHIN, 'try_weather.py': THU, 'luck.py': MAY_RUI, 'sentence.py': CAU.replace('#---\n', ''), 'tests/test_weather.py': R.TEST_WEATHER, 'tests/test_analyse.py': R.TEST_ANALYSE, 'tests/test_cli.py': R.TEST_CLI }, an: [...AN, 'src/rainlate/analyse.py', 'src/rainlate/cli.py', 'look.py', 'try_weather.py', 'luck.py', 'sentence.py', 'tests/test_weather.py', 'tests/test_analyse.py', 'tests/test_cli.py'], lenh: ['uv sync -q', 'uv run ruff format -q', 'uv run ruff check', 'uv run ruff format --check', 'uv run pyright', 'uv run pytest -q', 'uv build --wheel -q', 'mkdir colleague', 'cd colleague', 'cp ../dist/*.whl .', 'python3 ../make_deliveries.py', 'uvx -q --from ./rainlate-1.0.0-py3-none-any.whl rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14 ⟨2⟩'], win: ['uv sync -q', 'uv run ruff format -q', 'uv run ruff check', 'uv run ruff format --check', 'uv run pyright', 'uv run pytest -q', 'uv build --wheel -q', 'mkdir colleague', 'cd colleague', 'cp ../dist/*.whl .', 'python ../make_deliveries.py', 'uvx -q --from ./rainlate-1.0.0-py3-none-any.whl rainlate deliveries.csv --from 2026-11-01 --to 2026-11-14'] }),
+    p('(All files of the project: `pyproject.toml`, `README.md`, `make_deliveries.py`, in `src/rainlate/` the files `src/rainlate/__init__.py`, `src/rainlate/cities.csv`, `src/rainlate/weather.py`, `src/rainlate/analyse.py`, `src/rainlate/cli.py`, and the three tests.) `uv run ruff format` comes first because your folder also contains the small files that you typed on the way (`look.py`, `try_weather.py`, `luck.py`, `sentence.py`). After that four checks, the fastest first. Put them into a file `check.sh` or into GitHub Actions, and nobody has to remember them.', '(Đủ các tệp của dự án: `pyproject.toml`, `README.md`, `make_deliveries.py`, trong `src/rainlate/` là `src/rainlate/__init__.py`, `src/rainlate/cities.csv`, `src/rainlate/weather.py`, `src/rainlate/analyse.py`, `src/rainlate/cli.py`, và ba tệp test.) `uv run ruff format` đứng đầu vì thư mục của bạn còn có các tệp nhỏ gõ dọc đường (`look.py`, `try_weather.py`, `luck.py`, `sentence.py`). Sau đó là bốn phép kiểm, nhanh trước chậm sau. Hãy đưa chúng vào tệp `check.sh` hoặc GitHub Actions để không ai phải nhớ.'),
     h('5. What you can do now', '5. Bạn làm được gì rồi'),
     p('Go through the list honestly. Behind each line stands the lesson to which you return if you hesitate.', 'Hãy đi qua danh sách này một cách thật thà. Sau mỗi dòng là bài để quay lại nếu bạn còn ngập ngừng.'),
     bang([['I can …', 'Tôi biết …'], ['Lesson', 'Bài']], [['read an amount, a phone number, a date typed by a person, and refuse what is unclear', 'đọc số tiền, số điện thoại, ngày do người gõ, và từ chối thứ không rõ'], '1.4, 5.8'], [['explain why a default list “remembers” and what a copy is', 'giải thích vì sao list mặc định “biết nhớ” và bản chép là gì'], '2.2, 3.1'], [['process a file larger than the memory', 'xử lý một tệp lớn hơn bộ nhớ'], '3.4'], [['check foreign data at the entrance, and work inside with types', 'kiểm dữ liệu lạ ở cửa vào, bên trong làm việc với kiểu rõ ràng'], '4.5, 6.2'], [['read and write Excel without losing a zero or running a formula', 'đọc ghi Excel mà không mất số 0, không chạy nhầm công thức'], '5.7'], [['write a file so that nobody ever sees half of it', 'ghi tệp sao cho không ai thấy bản dở dang'], '5.2'], [['set up a project that a stranger can start with one command', 'dựng một dự án mà người lạ chạy được bằng một lệnh'], '6.1, 6.6'], [['put a net under old code before I change it', 'giăng lưới cho mã cũ trước khi sửa'], '7.5'], [['call an API that is slow, limited and sometimes wrong', 'gọi một API chậm, có hạn mức, đôi khi trả sai'], '8.2, 8.5'], [['decide between a loop, asyncio, threads and processes', 'chọn giữa vòng lặp, asyncio, luồng và tiến trình'], '9.3, 9.5'], [['join two tables and prove that nothing was lost', 'ghép hai bảng và chứng minh không rơi gì'], '10.3, 10.6'], [['explain to a manager why my number is another one than his', 'giải thích cho quản lý vì sao số của tôi khác số của họ'], '10.6']),
-    p('With this project and the one of Chapter 12 you have two answers to the question “show me something you have built”. Put `rainlate` on GitHub: README with an example of the output, tests that run in Actions, no invented claims. Three sentences are enough for an interview: which question, which decision was difficult (for example “incomplete answers are used, but not kept”), and what you would do differently today.', 'Có dự án này và dự án của Chương 12, bạn đã có hai câu trả lời cho câu “cho xem thứ bạn từng làm”. Hãy đưa `rainlate` lên GitHub: README có ví dụ kết quả, test chạy trong Actions, không khoe điều không có. Phỏng vấn thì ba câu là đủ: câu hỏi ban đầu là gì, quyết định nào khó (ví dụ “câu trả lời thiếu thì dùng nhưng không giữ”), và nếu làm lại hôm nay thì bạn làm khác chỗ nào.'),
+    p('With this project and the one of Chapter 12 you have two answers to the question “show me something you have built”. Put `rainlate` on GitHub: README with an example of the output, tests that run in Actions, no invented claims. Keep the line “The example data are invented” in it: an honest reader will ask. Three sentences are enough for an interview: which question, which decision was difficult (for example “incomplete answers are used, but not kept”), and what you would do differently today.', 'Có dự án này và dự án của Chương 12, bạn đã có hai câu trả lời cho câu “cho xem thứ bạn từng làm”. Hãy đưa `rainlate` lên GitHub: README có ví dụ kết quả, test chạy trong Actions, không khoe điều không có. Giữ nguyên dòng “The example data … are invented” trong đó: người đọc kỹ sẽ hỏi. Phỏng vấn thì ba câu là đủ: câu hỏi ban đầu là gì, quyết định nào khó (ví dụ “câu trả lời thiếu thì dùng nhưng không giữ”), và nếu làm lại hôm nay thì bạn làm khác chỗ nào.'),
     bay(['the last ten percent', 'mười phần trăm cuối'], 'It runs on your computer, the README is “coming later”, the test for the bad file is missing. Nobody else will ever use this tool. The last evening, README, wheel, empty folder, is what separates a program from a product.', 'Nó chạy trên máy bạn, README “để sau”, còn thiếu test cho tệp hỏng. Sẽ không ai khác dùng công cụ này. Buổi tối cuối cùng, với README, wheel và thư mục trống, chính là thứ phân biệt một chương trình với một sản phẩm.'),
     kexau('Before the repository becomes public, look at it with foreign eyes: the folder `weather` and `deliveries.csv` in git (here invented, at work real), your e-mail address in `pyproject.toml` (Lesson 6.1), an early commit with a key.\nDefence: `.gitignore` for data and cache, a scanner such as gitleaks over the **whole history**, and if in doubt a fresh repository with one clean first commit instead of the old one.', 'Trước khi công khai kho mã, hãy nhìn nó bằng con mắt người lạ: thư mục `weather` và `deliveries.csv` nằm trong git (ở đây là bịa, đi làm là thật), địa chỉ email của bạn trong `pyproject.toml` (Bài 6.1), một commit hồi đầu có khoá.\nCách phòng: `.gitignore` cho dữ liệu và bộ nhớ đệm, quét bằng gitleaks trên **toàn bộ lịch sử**, và còn ngờ thì mở kho mới với một commit đầu sạch sẽ thay cho kho cũ.'),
   ],

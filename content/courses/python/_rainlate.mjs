@@ -34,6 +34,8 @@ line-length = 84
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "DTZ", "S"]
+# ⟦random is fine here: nothing secret is drawn|||random ở đây được phép: không rút thứ gì bí mật⟧
+ignore = ["S311"]
 per-file-ignores = { "tests/*" = ["S101"] }
 `;
 export const README = `
@@ -48,7 +50,9 @@ service, a second run asks only for what is missing. \`--out FILE\`: report as C
 
 Exit codes: 0 good, 1 weather missing for a city, 2 wrong call, 3 a file is unusable.
 
-Weather data by Open-Meteo.com (CC BY 4.0), free for non-commercial use only.
+The example data in \`make_deliveries.py\` are invented.
+Weather data by Open-Meteo.com (CC BY 4.0), free for non-commercial use only:
+calculated by a model for squares of 9 to 25 km, not measured in the street.
 `;
 export const INIT = '"""Are deliveries later on rainy days?"""';
 export const CITIES = 'code;latitude;longitude\nHN;21.03;105.85\nDN;16.05;108.20\nHUE;16.46;107.60\nHCM;10.82;106.63\n';
@@ -59,13 +63,13 @@ import asyncio
 import csv
 import os
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from importlib.resources import files
 from pathlib import Path
 from typing import Self
 
 import httpx
-from pydantic import BaseModel, ValidationError, model_validator
+from pydantic import BaseModel, model_validator
 
 SERVICE = "https://archive-api.open-meteo.com"
 type Rain = dict[date, float | None]
@@ -111,17 +115,26 @@ def known_cities() -> dict[str, City]:
     }
 
 
-def parse(body: bytes) -> Rain:
+def parse(body: bytes, asked: set[date]) -> Rain:
     daily = Answer.model_validate_json(body).daily
-    return dict(zip(daily.time, daily.precipitation_sum, strict=True))
+    rain = dict(zip(daily.time, daily.precipitation_sum, strict=True))
+    if not rain.keys() <= asked:
+        raise ValueError("other days than those we asked for")
+    return rain
 
 
 async def load_city(
     client: httpx.AsyncClient, city: City, start: date, end: date, cache: Path
 ) -> Rain:
-    saved = cache / f"{city.code}_{start}_{end}.json"
+    asked = {start + timedelta(days=n) for n in range((end - start).days + 1)}
+    place = f"{city.code}_{city.latitude}_{city.longitude}"
+    saved = cache / f"{place}_{start}_{end}.json"
     if saved.exists():
-        return parse(saved.read_bytes())
+        try:
+            return parse(saved.read_bytes(), asked)
+        except ValueError:
+            # ⟦a damaged file: ask the service again|||tệp hỏng: hỏi lại dịch vụ⟧
+            pass
     answer = await client.get(
         "/v1/archive",
         params={
@@ -133,10 +146,9 @@ async def load_city(
             "timezone": "Asia/Ho_Chi_Minh",
         },
     )
-    rain = parse(answer.raise_for_status().content)
+    rain = parse(answer.raise_for_status().content, asked)
     # ⟦incomplete answers are asked again|||câu trả lời thiếu thì lần sau hỏi lại⟧
-    whole = len(rain) == (end - start).days + 1
-    if whole and None not in rain.values():
+    if rain.keys() == asked and None not in rain.values():
         part = saved.with_name(saved.name + ".part")
         part.write_bytes(answer.content)
         os.replace(part, saved)
@@ -158,16 +170,17 @@ async def load_all(
     async def one(city: City) -> None:
         try:
             async with gate, asyncio.timeout(seconds):
-                weather.rain[city.code] = await load_city(
-                    client, city, start, end, cache
-                )
+                rain = await load_city(client, city, start, end, cache)
+            if all(mm is None for mm in rain.values()):
+                weather.failed[city.code] = "no values yet"
+            weather.rain[city.code] = rain
         except TimeoutError:
             weather.failed[city.code] = "too slow"
         except httpx.HTTPStatusError as e:
             weather.failed[city.code] = f"status {e.response.status_code}"
-        except httpx.TransportError as e:
+        except httpx.RequestError as e:
             weather.failed[city.code] = type(e).__name__
-        except ValidationError:
+        except ValueError:
             weather.failed[city.code] = "unexpected answer"
 
     async with asyncio.TaskGroup() as group:
@@ -193,22 +206,25 @@ def check(raw: pd.DataFrame) -> pd.DataFrame:
     """⟦texts in, types out, or an error that names the lines|||chữ vào, đúng kiểu ra, hoặc một lỗi chỉ rõ dòng⟧"""
     if list(raw.columns) != COLUMNS:
         raise InputError(f"columns must be {';'.join(COLUMNS)}")
+
+    def whole(name: str) -> pd.Series:
+        # ⟦only digits: “1.000” could mean 1 or 1000, so it is refused|||chỉ nhận chữ số: “1.000” có thể là 1 hay 1000, nên từ chối⟧
+        text = raw[name].str.strip()
+        return pd.to_numeric(text.where(text.str.fullmatch("[0-9]+")))
+
     table = pd.DataFrame(
         {
             "city": raw["city"].str.strip().str.upper(),
             "day": pd.to_datetime(raw["day"], format="%Y-%m-%d", errors="coerce"),
-            "orders": pd.to_numeric(raw["orders"], errors="coerce"),
-            "late": pd.to_numeric(raw["late"], errors="coerce"),
+            "orders": whole("orders"),
+            "late": whole("late"),
         }
     )
     good = (
         table.notna().all(axis=1)
         & table["city"].str.fullmatch("[A-Z]+")
         & (table["orders"] > 0)
-        & (table["late"] >= 0)
         & (table["late"] <= table["orders"])
-        & (table["orders"] % 1 == 0)
-        & (table["late"] % 1 == 0)
     )
     if not good.all():
         # ⟦line 1 is the header|||dòng 1 là tiêu đề⟧
@@ -306,8 +322,13 @@ def build_parser() -> argparse.ArgumentParser:
 def read_table(path: Path) -> pd.DataFrame:
     try:
         raw = pd.read_csv(
-            path, sep=";", dtype=str, keep_default_na=False, encoding="utf-8-sig"
-        )
+            path,
+            sep=";",
+            dtype=str,
+            keep_default_na=False,
+            skip_blank_lines=False,
+            encoding="utf-8-sig",
+        ).fillna("")
     except (
         OSError,
         UnicodeDecodeError,
@@ -315,7 +336,8 @@ def read_table(path: Path) -> pd.DataFrame:
         pd.errors.EmptyDataError,
     ) as e:
         raise InputError(f"cannot be read ({type(e).__name__})") from e
-    return check(raw)
+    # ⟦empty lines go now, so that the line numbers stay right|||giờ mới bỏ dòng trống, để số dòng vẫn đúng⟧
+    return check(raw[(raw != "").any(axis="columns")])
 
 
 async def fetch(
@@ -342,13 +364,20 @@ def main(
     if args.start > args.end:
         parser.error("--from must not be after --to")
     try:
-        table = read_table(args.deliveries)
-        table = table[table["day"].dt.date.between(args.start, args.end)]
+        args.cache.mkdir(parents=True, exist_ok=True)
+        everything = read_table(args.deliveries)
+        table = everything[everything["day"].dt.date.between(args.start, args.end)]
         if table.empty:
             raise InputError("no deliveries in this period")
     except InputError as e:
         print(f"rainlate: {args.deliveries}: {e}", file=sys.stderr)
         return 3
+    except OSError as e:
+        print(f"rainlate: {args.cache}: {e.strerror or e}", file=sys.stderr)
+        return 3
+    left_out = len(everything) - len(table)
+    if left_out:
+        print(f"rainlate: {left_out} lines outside the period", file=sys.stderr)
     known, wanted = known_cities(), sorted(set(table["city"]))
     cities = [known[code] for code in wanted if code in known]
     weather = asyncio.run(
@@ -442,6 +471,13 @@ def test_one_bad_city_does_not_harm_the_others(tmp_path):
         pytest.param(httpx.Response(200, content=b"\\xfc"), id="not utf-8"),
         pytest.param(httpx.Response(200, json=body(1.0)), id="a value is missing"),
         pytest.param(httpx.Response(200, json={"daily": {}}), id="other fields"),
+        pytest.param(
+            httpx.Response(
+                200,
+                json={"daily": {"time": ["2026-10-01"], "precipitation_sum": [1]}},
+            ),
+            id="another month",
+        ),
     ],
 )
 def test_unexpected_answers_are_no_crash(answer, tmp_path):
@@ -453,10 +489,13 @@ def test_unexpected_answers_are_no_crash(answer, tmp_path):
 
 def test_no_network_is_a_line_in_the_report(tmp_path):
     def server(request):
+        if request.url.params["latitude"] == "16.05":
+            damaged = {"content-encoding": "gzip"}
+            return httpx.Response(200, headers=damaged, content=b"no gzip")
         raise httpx.ConnectError("no network")
 
-    weather = run(server, tmp_path, cities=[HN])
-    assert weather.failed == {"HN": "ConnectError"}
+    weather = run(server, tmp_path)
+    assert weather.failed == {"HN": "ConnectError", "DN": "DecodingError"}
 
 
 def test_not_more_than_two_at_once(tmp_path):
@@ -515,11 +554,50 @@ def test_a_silent_service_ends_in_time(tmp_path):
     assert weather.failed == {"HN": "too slow", "DN": "too slow"}
 
 
+def test_waiting_at_the_gate_costs_no_time(tmp_path):
+    async def server(request):
+        await asyncio.sleep(0.06)
+        return httpx.Response(200, json=body(0.6, 7.6))
+
+    cities = [City(code, 21.0, 105.0) for code in ("A", "B", "C")]
+    assert run(server, tmp_path, cities, at_once=1, seconds=0.1).failed == {}
+
+
+def test_a_damaged_cache_is_asked_again(tmp_path):
+    good = httpx.Response(200, json=body(0.6, 7.6))
+    run(lambda request: good, tmp_path, cities=[HN])
+    [saved] = tmp_path.iterdir()
+    saved.write_text("{", encoding="utf-8")
+    weather = run(lambda request: good, tmp_path, cities=[HN])
+    assert (weather.failed, len(weather.rain["HN"])) == ({}, 2)
+
+
+def test_a_city_that_was_moved_is_asked_again(tmp_path):
+    asked = []
+
+    def server(request):
+        asked.append(request.url.params["latitude"])
+        return httpx.Response(200, json=body(0.6, 7.6))
+
+    run(server, tmp_path, cities=[HN])
+    run(server, tmp_path, cities=[City("HN", 20.0, 105.85)])
+    assert asked == ["21.03", "20.0"]
+
+
+def test_no_values_at_all_is_a_failure(tmp_path):
+    weather = run(
+        lambda request: httpx.Response(200, json=body(None, None)),
+        tmp_path,
+        cities=[HN],
+    )
+    assert weather.failed == {"HN": "no values yet"}
+
+
 def test_a_real_answer_can_be_read():
     real = b"""{"latitude":21.05448,"timezone":"Asia/Ho_Chi_Minh","daily_units":
         {"precipitation_sum":"mm"},"daily":{"time":["2026-11-01","2026-11-02"],
         "precipitation_sum":[0.60,7.60]}}"""
-    assert parse(real) == {DAY1: 0.6, DAY2: 7.6}
+    assert parse(real, {DAY1, DAY2}) == {DAY1: 0.6, DAY2: 7.6}
 `;
 export const TEST_ANALYSE = `
 from datetime import date
@@ -573,7 +651,8 @@ def test_a_city_without_weather_stays_in_the_report():
         pytest.param(("HN", "2026-11-01", "10", "11"), id="more late than orders"),
         pytest.param(("HN", "2026-11-01", "0", "0"), id="no orders"),
         pytest.param(("HN", "2026-11-01", "nan", "1"), id="nan"),
-        pytest.param(("HN", "2026-11-01", "1.5", "1"), id="half an order"),
+        pytest.param(("HN", "2026-11-01", "1.000", "1"), id="1 or 1000?"),
+        pytest.param(("HN", "2026-11-01", "10", "-1"), id="minus one"),
     ],
 )
 def test_unusable_lines_are_named(row):
@@ -627,7 +706,8 @@ def test_a_good_run(call, tmp_path):
         "--out",
         "r.csv",
     )
-    assert (code, err) == (0, "")
+    assert code == 0
+    assert "1 lines outside" in err
     assert out.split()[-6:] == ["HN", "1", "1", "0", "10.0", "40.0"]
     assert (tmp_path / "r.csv").read_text().splitlines()[1] == "HN;1;1;0;10.0;40.0"
 
@@ -648,6 +728,19 @@ def test_an_unknown_city_is_reported_and_kept(call):
 )
 def test_a_bad_file_gives_one_sentence(text, call):
     code, out, err = call(text)
+    assert (code, out, err.count("\\n")) == (3, "", 1)
+
+
+def test_empty_lines_do_not_shift_the_numbers(call):
+    text = "city;day;orders;late\\nHN;2026-11-01;10;1\\n\\nHN;x;1;1\\n\\n"
+    assert "unusable lines: 4\\n" in call(text)[2]
+    assert call(text.replace(";x;", ";2026-11-02;"))[0] == 0
+
+
+def test_a_cache_that_is_no_folder(call, tmp_path):
+    (tmp_path / "weather").write_text("")
+    table = "city;day;orders;late\\nHN;2026-11-01;10;1\\n"
+    code, out, err = call(table)
     assert (code, out, err.count("\\n")) == (3, "", 1)
 
 

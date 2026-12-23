@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { prisma } from '../../config/database.js';
 import { docBinhLuan } from '../examComment.service.js';
-import { dangThiCau, type LuotDangLam } from './khoaBinhLuan.js';
-import { AN_HAN_MS } from './moPhong.service.js';
+import { dangThiCau, KHOA_THEM_MS, type LuotDangLam } from './khoaBinhLuan.js';
 
 const LUC = Date.UTC(2026, 11, 23, 8);
 const CAU = { id: 9, examId: 3, prompt: 'Chọn A hay B?' };
@@ -17,11 +16,11 @@ test('khoá khi đang thi, còn giờ, đề có câu này', () => {
   assert.equal(khoa(luot({ aiAssisted: true, expiresAt: null }), luot()), true, 'mở thêm lượt CuongMini không gỡ được khoá của lượt thi thật');
 });
 
-test('không khoá: chưa từng thi, đã nộp, quá hạn, đề khác, chế độ vốn cho xem đáp án', () => {
+test('không khoá: chưa từng thi, đã nộp, bỏ dở hơn 24 giờ, đề khác, chế độ vốn cho xem đáp án', () => {
   assert.equal(khoa(), false);
   for (const status of ['SUBMITTED', 'GRADED', 'EXPIRED']) assert.equal(khoa(luot({ status })), false, status);
-  assert.equal(khoa(luot({ expiresAt: new Date(LUC - AN_HAN_MS) })), false, 'bỏ dở, quá hạn, trạng thái vẫn IN_PROGRESS');
-  assert.equal(khoa(luot({ expiresAt: new Date(LUC - AN_HAN_MS + 1) })), true, 'máy chủ còn nhận bài thì còn khoá');
+  assert.equal(khoa(luot({ expiresAt: new Date(LUC - KHOA_THEM_MS) })), false, 'bỏ dở hơn 24 giờ, trạng thái vẫn IN_PROGRESS');
+  assert.equal(khoa(luot({ expiresAt: new Date(LUC - KHOA_THEM_MS + 1) })), true, 'hết giờ nhưng chưa nộp thì còn khoá');
   assert.equal(khoa(luot({ examId: 50 })), false);
   assert.equal(khoa(luot({ examId: 50, paper: { cau: [{ id: 1, prompt: 'x' }] } })), false);
   assert.equal(khoa(luot({ aiAssisted: true, expiresAt: null })), false);

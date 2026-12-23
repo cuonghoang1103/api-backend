@@ -20,6 +20,7 @@ import {
   gradeCode, gradeWrite, gradeSpeaking, extractCodeFromZip,
   transcribeExamAudio, generateSpeakingQuestions, type PeGradeResult,
 } from '../services/exam.grading.service.js';
+import { tinHieuKhachDong } from '../utils/khachDong.js';
 import { askExamTutor, askExamTutorStream, revealAnswer, getRelatedLesson, docTutorMode, type TutorProvider } from '../services/examTutor.service.js';
 import { isProEffective, laAdmin } from '../services/pro.service.js';
 import { docBinhLuan, createComment, updateComment, deleteComment } from '../services/examComment.service.js';
@@ -96,7 +97,7 @@ router.get('/practice/section-counts/:courseId', async (req, res: Response<ApiRe
     if (!Number.isInteger(courseId)) return next(new AppError('courseId không hợp lệ', 400));
     const rows = await prisma.examQuestion.groupBy({
       by: ['sectionId'],
-      where: { sectionId: { not: null }, exam: { courseId } },
+      where: { sectionId: { not: null }, exam: { courseId, isPublished: true } },
       _count: { _all: true },
     });
     const data: Record<number, number> = {};
@@ -295,7 +296,7 @@ router.post('/attempts/:attemptId/ai/ask', authenticate, async (req, res: Respon
       mode: docTutorMode(req.body?.mode),
       question: docCauHoi(req.body?.question),
       history: docLichSu(req.body?.history),
-      provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
+      provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
     });
     res.json({ success: true, data: out });
   } catch (e) { next(e); }
@@ -324,7 +325,7 @@ router.post('/attempts/:attemptId/ai/ask-stream', authenticate, async (req, res)
         mode: docTutorMode(req.body?.mode),
         question: docCauHoi(req.body?.question),
         history: docLichSu(req.body?.history),
-        provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
+        provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
       },
       (delta) => send({ type: 'delta', text: delta }),
     );
@@ -352,7 +353,7 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask', authenticate, async 
       mode: docTutorMode(req.body?.mode),
       question: docCauHoi(req.body?.question),
       history: docLichSu(req.body?.history),
-      provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
+      provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
     });
     res.json({ success: true, data: out });
   } catch (e) { next(e); }
@@ -378,7 +379,7 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask-stream', authenticate,
         mode: docTutorMode(req.body?.mode),
         question: docCauHoi(req.body?.question),
         history: docLichSu(req.body?.history),
-        provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe,
+        provider: (req.body?.provider === 'opus' || req.body?.provider === 'sol') ? (req.body.provider as TutorProvider) : undefined, congAnthropicVe: req.body?.congAnthropicVe, signal: tinHieuKhachDong(res),
       },
       (delta) => send({ type: 'delta', text: delta }),
     );

@@ -3,6 +3,8 @@
  * Soạn: Gemini Neon (agy gemini-4-neon-high) theo scratchpad agy-a-llm-apps/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật, URL GET 200, link bài có thật, chống trùng DA-CO.md)
  * · soát kiến thức Gemini Carbon (agy gemini-4-carbon-high). Ghép bằng ghep.mjs 2026-12-06T11:36. GIỮ slug + title chương (seeder neo bằng chúng).
  */
+import { labEmbed } from '../../_labs.mjs';
+
 export default {
   title: "Chapter 5 — Tool calling|||Chương 5 — Gọi tool (function calling)",
   description: "Cho model gọi lại hàm của bạn để lấy dữ liệu thật hoặc thực hiện hành động.",
@@ -496,6 +498,9 @@ OA requests: 2 | AN requests: 2</div>
   <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Tool errors returned as data, not HTTP 500</div><div class="lz-nsub">If a student asks for non-existent room <code>Z999</code>, return <code>{ ok: false, error: "ROOM_NOT_FOUND", ... }</code> as the tool result so the model can tell the user honestly or ask to clarify.</div></div></div>
   <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Cumulative token &amp; latency budget across ALL rounds</div><div class="lz-nsub">Sum <code>usage</code> from Round 1 + Round 2 + ... + Round N, and enforce an overall deadline so a slow chain cannot hit Cloudflare's ~100–125s timeout (HTTP 524).</div></div></div>
 </div>
+
+<p>Before you read the demo, walk through such a loop once. The model’s replies are prepared, the loop is real code. Guess how many times the model is called.</p>
+${labEmbed('dev-lab', 'agent', 'answer', 'en', 'the tool loop, turn by turn')}
 
 <h4>Demo 3 — Bounded multi-step tool loop, recoverable tool errors, infinite-loop cutoff, and cumulative cost</h4>
 <p>Run <code>chay/llm-5-1-tool-la-gi/03-vong-lap-nhieu-buoc-va-tran-an-toan.mjs</code> to observe three real cases side by side. The dollar figures below use <strong>hypothetical assumed rates</strong> (<code>$1.00 / 1M input</code>, <code>$3.00 / 1M output</code>) strictly to demonstrate the cost formula — always plug in your provider's current pricing table (covered fully in <a href="/courses/llm-apps/learn?lessonSlug=llm-6-2-uoc-luong-chi-phi">Lesson 6.2</a>):</p>
@@ -1606,6 +1611,9 @@ OA requests: 2 | AN requests: 2</div>
   <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Trả lỗi tool dạng dữ liệu (Errors-as-data), không sập HTTP 500</div><div class="lz-nsub">Nếu sinh viên gõ nhầm phòng <code>Z999</code> không tồn tại, trả <code>{ ok: false, error: "ROOM_NOT_FOUND", ... }</code> làm kết quả tool để model báo thật với người dùng hoặc gợi ý phòng đúng.</div></div></div>
   <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Ngân sách token &amp; thời gian CỘNG DỒN mọi vòng</div><div class="lz-nsub">Cộng <code>usage</code> từ Vòng 1 + Vòng 2 + ... + Vòng N, đồng thời đặt hạn thời gian tổng để chuỗi tool không bị Cloudflare cắt giữa chừng ở mốc ~100–125 giây (lỗi HTTP 524).</div></div></div>
 </div>
+
+<p>Trước khi đọc demo, hãy đi qua một vòng lặp như thế. Câu trả lời của model là soạn sẵn, còn vòng lặp là mã thật. Đoán xem model được gọi mấy lần.</p>
+${labEmbed('dev-lab', 'agent', 'answer', 'vi', 'vòng lặp công cụ, từng lượt một')}
 
 <h4>Demo 3 — Vòng lặp nhiều bước có trần <code>maxIterations</code>, xử lý lỗi tool dạng dữ liệu và đo chi phí cộng dồn</h4>
 <p>Chạy <code>chay/llm-5-1-tool-la-gi/03-vong-lap-nhieu-buoc-va-tran-an-toan.mjs</code> trên 3 ca thực tế. Các con số USD trong demo dùng <strong>giá giả định để minh hoạ công thức tính</strong> (<code>$1.00 / 1M input</code>, <code>$3.00 / 1M output</code>) — khi dùng thật hãy thay đúng bảng giá hiện tại của nhà cung cấp (học kỹ cách ước lượng và đặt trần ở <a href="/courses/llm-apps/learn?lessonSlug=llm-6-2-uoc-luong-chi-phi">Bài 6.2</a>):</p>
@@ -4940,6 +4948,9 @@ try {
   <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Phase 2: Re-verify + commit once + idempotent replay guard</div><div class="lz-nsub">Verifies <code>userId</code>, TTL, <code>argsHash</code>, and re-runs ownership check; executes DB update once and caches result so a second click never adds +30 min again.</div></div></div>
 </div>
 
+<p>Now you are the person who confirms. In this tab the refund is justified. In the tab “An order hidden in the data” the same request appears, and the customer never asked for it. Compare the question with the request before you press a button.</p>
+${labEmbed('dev-lab', 'agent', 'approve', 'en', 'the loop waits for your yes or no')}
+
 <h4>Demo 3 — Permission matrix (READ / WRITE / DESTRUCTIVE), BOLA on both READ and WRITE, and two-phase confirmation with double-click guard</h4>
 <p>Watch six consecutive scenarios for student <code>SE181205</code>: a <code>READ</code> on their own locker succeeds immediately, a <code>READ</code> trying to peek at classmate <code>SE181990</code>'s locker <code>LOCKER-E405-09</code> is blocked by BOLA, a <code>DESTRUCTIVE</code> call is blocked by RBAC, a <code>WRITE</code> on <code>SE181990</code>'s reservation <code>RES-702</code> is blocked by BOLA, a <code>WRITE</code> on their own <code>RES-701</code> pauses at Phase 1 with a <code>confirmToken</code>, and clicking Confirm twice re-checks <code>argsHash</code> + ownership and commits the +30 minute extension strictly once:</p>
 <pre><code class="language-javascript">// chay/llm-5-3-thuc-thi-tool/03-phan-quyen-doc-ghi-va-xac-nhan.mjs
@@ -6367,6 +6378,9 @@ try {
   <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Người dùng bấm nút Xác nhận trên UI</div><div class="lz-nsub">Frontend gửi <code>POST /api/ai/confirm</code> kèm JWT + <code>confirmToken</code> — LLM không thể tự giả mạo hay đi vòng bước này.</div></div></div>
   <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Pha 2: Kiểm lại + ghi đúng 1 lần + chốt idempotency</div><div class="lz-nsub">Kiểm khớp <code>userId</code>, hạn dùng, <code>argsHash</code> và kiểm lại quyền sở hữu; cập nhật CSDL một lần, lưu kết quả để cú bấm đúp không bao giờ cộng thêm 30 phút lần hai.</div></div></div>
 </div>
+
+<p>Giờ bạn là người xác nhận. Ở thẻ này, lệnh hoàn tiền là có lý do. Ở thẻ “Mệnh lệnh giấu trong dữ liệu”, cũng lời xin đó hiện ra mà khách chưa hề nhờ. So câu khách hỏi với lời xin rồi hãy bấm.</p>
+${labEmbed('dev-lab', 'agent', 'approve', 'vi', 'vòng lặp chờ bạn cho phép hay từ chối')}
 
 <h4>Demo 3 — Ma trận mức quyền READ / WRITE / DESTRUCTIVE, chặn BOLA ở cả READ lẫn WRITE và xác nhận hai pha chống bấm đúp</h4>
 <p>Theo dõi 6 tình huống liên tiếp của sinh viên <code>SE181205</code>: đọc tủ của chính mình (<code>READ</code>) chạy ngay, đọc trộm tủ <code>LOCKER-E405-09</code> của bạn khác bị chặn ở cổng BOLA mức <code>READ</code>, đòi đặt lại cả phòng (<code>DESTRUCTIVE</code>) bị chặn ở cổng RBAC, đòi gia hạn lịch <code>RES-702</code> của bạn cùng lớp <code>SE181990</code> bị chặn ở cổng BOLA mức <code>WRITE</code>, gia hạn lịch <code>RES-701</code> của chính mình dừng lại ở Pha 1 chờ xác nhận, và bấm nút Xác nhận hai lần liên tiếp đều kiểm lại <code>argsHash</code> + sở hữu và chỉ cộng đúng một lần 30 phút:</p>

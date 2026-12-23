@@ -17,7 +17,7 @@ export default function AgentSim({ lang = 'en', preset = 'answer' }: { lang?: La
   // Quyết xong thì dãy bước mới dài ra ⇒ sang bước kế rồi chạy tiếp.
   const truoc = useRef<Quyet>(null); useEffect(() => { if (quyet && !truoc.current) { p.setI(p.i + 1); p.setPlaying(true); } truoc.current = quyet; }, [quyet]); // eslint-disable-line react-hooks/exhaustive-deps
   useLabBridge('agent', { ma, i: p.i, atEnd: xong, waiting: !!a.cho, calls: a.goi, messages: a.tin.length, decision: quyet ?? '', guess: doan ?? '' }, { preset: (v) => doi(String(v)), guess: (v) => thu(Number(v)), decide: (v) => chonQuyet(v === 'no' ? 'no' : 'yes') });
-  const ds = useRef<HTMLOListElement>(null); useEffect(() => { ds.current?.scrollTo({ top: ds.current.scrollHeight }); }, [a.tin.length]);
+  const ds = useRef<HTMLOListElement>(null); useEffect(() => { if (ds.current) ds.current.scrollTop = ds.current.scrollHeight; }, [a.tin.length]);
   const nutQuyet = <><button type="button" className={d.the} onClick={() => chonQuyet('yes')}>{t('Approve', 'Cho phép')}</button><button type="button" className={d.the} onClick={() => chonQuyet('no')}>{t('Refuse', 'Từ chối')}</button></>;
   const VAI = { user: t('customer', 'khách'), model: 'model', tool: t('tool result', 'kết quả công cụ') };
   return (

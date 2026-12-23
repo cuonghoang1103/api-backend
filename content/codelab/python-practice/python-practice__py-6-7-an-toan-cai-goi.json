@@ -1,0 +1,140 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-6-7-an-toan-cai-goi",
+  "lesson": {
+    "course": "python",
+    "slug": "py-6-7-an-toan-cai-goi"
+  },
+  "exercises": [
+    {
+      "title": "Read a foreign requirements.txt",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "requirements",
+        "normalisation",
+        "typosquatting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>A customer sends an old project with a <code>requirements.txt</code>. Before anybody types “install”, your check looks at it.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>check(requirements, known)</code> returns a list of <code>(line number, reason)</code>; <code>known</code> is the list of names that your company has approved.</li>\n  <li>Everything behind <code>#</code> is a comment; empty lines are ignored.</li>\n  <li>Reasons, the first that applies: <code>from an address</code> if the line contains <code>://</code>; <code>unknown name x</code>; <code>not pinned</code> if the line is not <code>name==version</code> (<code>name[extra]==version</code> is allowed, <code>1.*</code> is not).</li>\n  <li>PyPI treats <code>Python_Dotenv</code>, <code>python.dotenv</code> and <code>python-dotenv</code> as one name: runs of <code>-</code>, <code>_</code>, <code>.</code> become one <code>-</code>, and capital letters do not matter. So does your check, also in the message.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khách gửi một dự án cũ có <code>requirements.txt</code>. Trước khi có ai gõ lệnh “cài”, bộ kiểm của bạn xem qua nó đã.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>check(requirements, known)</code> trả về list các <code>(số dòng, lý do)</code>; <code>known</code> là danh sách tên gói công ty đã duyệt.</li>\n  <li>Mọi thứ sau <code>#</code> là chú thích; dòng trống bỏ qua.</li>\n  <li>Lý do, lấy cái đầu tiên đúng: <code>from an address</code> nếu dòng có <code>://</code>; <code>unknown name x</code>; <code>not pinned</code> nếu dòng không phải <code>tên==phiên_bản</code> (cho phép <code>tên[phần_thêm]==phiên_bản</code>, không cho <code>1.*</code>).</li>\n  <li>PyPI coi <code>Python_Dotenv</code>, <code>python.dotenv</code> và <code>python-dotenv</code> là một tên: một dãy <code>-</code>, <code>_</code>, <code>.</code> thành một dấu <code>-</code>, và không phân biệt hoa thường. Bộ kiểm của bạn cũng vậy, kể cả trong lời báo.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "check(\"httpx==0.29.0\\nreqeusts==2.32.0\\nopenpyxl>=3.1\", [\"httpx\", \"requests\", \"openpyxl\"])",
+          "output": "[(2, 'unknown name reqeusts'), (3, 'not pinned')]"
+        },
+        {
+          "input": "check(\"# tools\\n\\nhttpx==0.29.0  # for the partner\\n\", [\"httpx\"])",
+          "output": "[]"
+        },
+        {
+          "input": "check(\"Python_Dotenv==1.2.4\\npython.dotenv==1.2.4\", [\"python-dotenv\"])",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "<code>re.sub(r\"[-_.]+\", \"-\", name).lower()</code> is exactly the rule of PyPI.|||<code>re.sub(r\"[-_.]+\", \"-\", name).lower()</code> đúng là quy tắc của PyPI.",
+        "<code>line.partition(\"#\")[0]</code> cuts off the comment.|||<code>line.partition(\"#\")[0]</code> cắt bỏ chú thích.",
+        "Name first, then everything else: <code>re.match(r\"[A-Za-z0-9._-]*\", line)[0]</code>.|||Lấy tên trước, phần còn lại tính sau: <code>re.match(r\"[A-Za-z0-9._-]*\", line)[0]</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def check(requirements, known):\n    found = []\n    for number, line in enumerate(requirements.splitlines()):\n        name = line.split(\"==\")[0]\n        if name not in known:\n            found.append((number, f\"unknown name {name}\"))\n    return found\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import re\n\n\ndef normal(name):\n    return re.sub(r\"[-_.]+\", \"-\", name).lower()\n\n\ndef is_pinned(line):\n    return re.fullmatch(r\"[A-Za-z0-9._-]+(\\[[^\\]]*\\])?==[^*,\\s]+\", line) is not None\n\n\ndef check(requirements, known):\n    known = {normal(name) for name in known}\n    found = []\n    for number, line in enumerate(requirements.splitlines(), start=1):\n        line = line.partition(\"#\")[0].strip()\n        if not line:\n            continue\n        name = normal(re.match(r\"[A-Za-z0-9._-]*\", line)[0])\n        if \"://\" in line:\n            found.append((number, \"from an address\"))\n        elif name not in known:\n            found.append((number, f\"unknown name {name}\"))\n        elif not is_pinned(line):\n            found.append((number, \"not pinned\"))\n    return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The check finds the typing mistake (<code>reqeusts</code>) that a person reads over, and the versions that are different tomorrow. It does not replace a lock file with hashes; it helps you to get there from an old project.</p>",
+      "solutionExplanationHtmlVi": "<p>Phép kiểm tìm ra lỗi gõ (<code>reqeusts</code>) mà mắt người lướt qua, và những phiên bản mà ngày mai sẽ khác. Nó không thay được lockfile có mã băm; nó giúp bạn đi từ dự án cũ tới đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "check(\"httpx==0.29.0\\nreqeusts==2.32.0\\nopenpyxl>=3.1\", [\"httpx\", \"requests\", \"openpyxl\"])",
+            "goi": "check(\"httpx==0.29.0\\nreqeusts==2.32.0\\nopenpyxl>=3.1\", [\"httpx\", \"requests\", \"openpyxl\"])",
+            "mongDoi": "[(2, 'unknown name reqeusts'), (3, 'not pinned')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "comments and empty lines",
+              "vi": "chú thích và dòng trống"
+            },
+            "goi": "check(\"# tools\\n\\nhttpx==0.29.0  # for the partner\\n\", [\"httpx\"])",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one name, several ways of writing",
+              "vi": "một tên, nhiều cách viết"
+            },
+            "goi": "check(\"Python_Dotenv==1.2.4\\npython.dotenv==1.2.4\", [\"python-dotenv\"])",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "installed from an address",
+              "vi": "cài từ một địa chỉ"
+            },
+            "goi": "check(\"git+https://example.com/x.git\\nhttpx @ https://example.com/h.whl\", [\"httpx\"])",
+            "an": true,
+            "mongDoi": "[(1, 'from an address'), (2, 'from an address')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "four ways of writing the version",
+              "vi": "bốn cách ghi phiên bản"
+            },
+            "goi": "check(\"httpx\\nhttpx==0.*\\nhttpx[http2]==0.29.0\\nhttpx==0.29.0,>0\", [\"HTTPX\"])",
+            "an": true,
+            "mongDoi": "[(1, 'not pinned'), (2, 'not pinned'), (4, 'not pinned')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the first reason counts, and the name in its normal form",
+              "vi": "lấy lý do đầu tiên, và tên ở dạng chuẩn"
+            },
+            "goi": "check(\"Foo_Bar\", [])",
+            "an": true,
+            "mongDoi": "[(1, 'unknown name foo-bar')]"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Normalising only one of the two lists.|||Chỉ chuẩn hoá một trong hai danh sách."
+        },
+        {
+          "loi": "<code>\"==\" in line</code> as proof for a pinned version: <code>==0.*</code> is a range.|||Coi <code>\"==\" in line</code> là bằng chứng đã ghim: <code>==0.*</code> là cả một khoảng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -200,6 +200,30 @@
       "name": "5.9 Lab: many files, one table",
       "level": "INTERMEDIATE",
       "description": "Luyện: Lab: the folder of the branches"
+    },
+    {
+      "slug": "py-6-2-type-hint",
+      "name": "6.2 Type hints",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: What Python does with hints · Two small tools for every type"
+    },
+    {
+      "slug": "py-6-4-cau-truc-du-an",
+      "name": "6.4 Core, edge and settings",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Which setting wins, and why?"
+    },
+    {
+      "slug": "py-6-5-cli",
+      "name": "6.5 Command-line tools",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The fee on the command line · check and total: two outputs, four exit codes"
+    },
+    {
+      "slug": "py-6-7-an-toan-cai-goi",
+      "name": "6.7 Safe requirements",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Read a foreign requirements.txt"
     }
   ]
 }

@@ -78,7 +78,7 @@ for sentence in ("Công ty không trừ tiền vì đi muộn.",
     print(*best(sentence, passages), sentence)
 ` }, lenh: 'python3 overlap.py' }), p('The second sentence says the **opposite** of the rule and gets the full mark, because all its words stand there. Common words are no proof. That is why we will ask the model for something that a program can really check: the exact quote.', 'Câu thứ hai nói **ngược** với quy định mà được điểm tuyệt đối, vì từ nào của nó cũng có trong đoạn trích. Chung từ thì chưa phải bằng chứng. Vì vậy ta sẽ đòi mô hình thứ mà chương trình kiểm được thật: câu trích nguyên văn.')] },
   tu: [['grounded', 'Every sentence follows from a passage that can be shown.', 'Câu nào cũng suy ra từ một đoạn trích chỉ ra được.', 'có căn cứ'], ['hallucination', 'A fluent statement without any source.', 'Câu trôi chảy mà không có nguồn nào.', 'bịa'], ['abstain', 'Saying that one does not know.', 'Nói là mình không biết.', 'từ chối trả lời']],
-  nguon: [[['Law on Social Insurance 2024, Article 45 (in Vietnamese)', 'Luật Bảo hiểm xã hội 2024, Điều 45'], ['How the sickness benefit is calculated. Read on 24 December 2026.', 'Cách tính trợ cấp ốm đau. Đọc ngày 24/12/2026.'], 'https://hethongphapluat.com/luat-bao-hiem-xa-hoi-2024/dieu-45']],
+  nguon: [[['Law on Social Insurance 2024, Article 45 (official gazette, in Vietnamese)', 'Luật Bảo hiểm xã hội 2024, Điều 45 (Công báo)'], ['How the sickness benefit is calculated. Read on 24 December 2026.', 'Cách tính trợ cấp ốm đau. Đọc ngày 24/12/2026.'], 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/41-2024-qh15.pdf#page=33']],
   chot: [['No proof, no sentence.', 'Không bằng chứng thì không nói.'], ['Grounded is not yet right: the wrong book can be quoted, too.', 'Có căn cứ chưa chắc đã đúng: sách sai cũng trích được.'], ['“Not in the documents” is a right answer.', '“Không có trong tài liệu” là một câu trả lời đúng.']],
 });
 
@@ -526,6 +526,20 @@ def test_missing_brings_no_numbers_of_its_own(db):
     assert ask(db, RIGHT, missing=invented).answer == Answer((RIGHT,), REST)
 
 
+def test_missing_may_repeat_known_numbers(db):
+    # ⟦16 from the question, 2026 from the name of the handbook, 5 from the passage|||16 từ câu hỏi, 2026 từ tên sổ tay, 5 từ đoạn trích⟧
+    known = "Sổ tay 2026 ghi 5 ngày, không ghi gì cho người 16 tuổi."
+    reply = ask(db, RIGHT, missing=known, question=f"Em 16 tuổi. {WEDDING}")
+    assert reply.answer == Answer((RIGHT,), known)
+
+
+def test_a_number_may_come_from_the_label():
+    source = Source("X", 1, "1. Phép", "được nghỉ phép năm", "Sổ tay 2025", "x.md",
+                    date(2024, 7, 1), None)
+    claim = Claim("Theo sổ tay 2025, từ 2024.", 1, "được nghỉ phép năm")
+    assert problems(claim, "?", [source]) == []
+
+
 def test_other_ways_to_write_a_number_are_no_mistake():
     text = "Tối đa 08 giờ một ngày, thưởng 1.050.000 đồng."
     source = Source("X", 1, "1. Giờ", text, "Sổ tay", "x.md", DAY, None)
@@ -596,7 +610,7 @@ def test_the_date_of_the_question_counts(db):
 const B5 = bai({
   so: '7.5', slug: 'rag-7-5-lab', ten: ['Lab: Hỏi Sao Mai answers', 'Lab: Hỏi Sao Mai trả lời'],
   h2: ['The whole assistant, and what it does not say', 'Trọn trợ lý, và những gì nó không nói'],
-  moTa: 'Lab: ráp tìm, trả lời, kiểm thành một trợ lý; câu không chứng minh được thì bỏ; không có gì để đọc thì không hỏi mô hình; mô hình hỏng thì nói là trục trặc chứ không nói là không có; hai mươi test bằng mô hình giả; rồi chạy trên cả 64 câu tập, với một cột riêng cho “trục trặc”: trợ lý đã chết trông như từ chối hoàn hảo.',
+  moTa: 'Lab: ráp tìm, trả lời, kiểm thành một trợ lý; câu không chứng minh được thì bỏ; không có gì để đọc thì không hỏi mô hình; mô hình hỏng thì nói là trục trặc chứ không nói là không có; hai mươi hai test bằng mô hình giả; rồi chạy trên cả 64 câu tập, với một cột riêng cho “trục trặc”: trợ lý đã chết trông như từ chối hoàn hảo.',
   lead: ['All parts are there. This lab puts them together, and most of its work is about the cases in which something goes wrong. In them one sees what kind of assistant it is.', 'Mọi phần đã có. Lab này ráp chúng lại, và phần lớn công việc là các ca có gì đó hỏng. Ở những ca đó mới thấy đây là trợ lý kiểu gì.'],
   khoi: [
     h('1. The way of a question', '1. Đường đi của một câu hỏi'),
@@ -604,7 +618,7 @@ const B5 = bai({
     h('2. When something is wrong', '2. Khi có gì đó hỏng'),
     bang([['What happens', 'Chuyện xảy ra'], ['What the assistant does', 'Trợ lý làm gì']],
       [['no passage helps', 'không đoạn nào giúp được'], ['“Không có trong tài liệu …”. The model is not asked at all: nothing to read, nothing to pay, nothing to invent', '“Không có trong tài liệu …”. Khỏi hỏi mô hình: không có gì để đọc, không tốn tiền, không có gì để bịa']],
-      [['`missing` brings a number that stands nowhere', '`missing` mang theo con số không ghi ở đâu'], ['it is replaced by “Phần còn lại em chưa tìm thấy …”', 'thay bằng “Phần còn lại em chưa tìm thấy …”']],
+      [['`missing` brings a number that stands nowhere', '`missing` mang theo con số không ghi ở đâu'], ['it is replaced by “Phần còn lại em chưa tìm thấy …”; if no sentence is left, by “Không có trong tài liệu …”', 'thay bằng “Phần còn lại em chưa tìm thấy …”; nếu không còn câu nào thì “Không có trong tài liệu …”']],
       [['a sentence fails the check', 'một câu không qua kiểm'], ['this sentence is left out, the others stay; the number of dropped ones goes into the log', 'bỏ câu đó, giữ các câu khác; số câu bị bỏ ghi vào nhật ký']],
       [['all sentences fail', 'mọi câu đều không qua'], ['as if there were no answer', 'coi như không có câu trả lời']],
       [['the model does not answer, or not in our form', 'mô hình không trả lời, hoặc trả lời sai khuôn'], ['“Trợ lý đang trục trặc …”, and **not** “not in the documents”', '“Trợ lý đang trục trặc …”, chứ **không** nói “không có trong tài liệu”']]),

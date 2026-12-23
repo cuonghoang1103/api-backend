@@ -16,8 +16,19 @@
   "asked": "2026-12-24",
   "question": "Công ty cho đi học rồi tôi nghỉ sớm thì có phải trả lại tiền không?"
  },
+ "028031128f3ab8d2": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn được cung cấp không nêu mức lương tối thiểu vùng nào cho Hà Nội; chỉ có quy định chung về việc xác lập theo vùng và theo tháng hoặc giờ.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?"
+ },
  "028915d822f70705": {
   "text": "2 1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "03826baa1358ff36": {
+  "text": "1 no\n2 no\n3 yes\n4 no\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -32,6 +43,17 @@
   "asked": "2026-12-24",
   "question": "Xin ứng trước tiền đi công tác được bao nhiêu?"
  },
+ "05c3f88c6092195e": {
+  "text": "1 right\n2 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "06309b25eaf287ca": {
+  "text": "Trưởng bộ phận lương cao nhất được trả bao nhiêu?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Trưởng bộ phận lương cao nhất là bao nhiêu?"
+ },
  "069765ca94a8822b": {
   "text": "2",
   "model": "claude-haiku-5-5",
@@ -40,6 +62,11 @@
  },
  "07535ada02fd1743": {
   "text": "[1]",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "0849a90bd87d7126": {
+  "text": "1 no\n2 no\n3 yes\n4 no\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -59,11 +86,21 @@
   "asked": "2026-12-24",
   "question": "het han hop dong ma van di lam thi sao"
  },
+ "0eaf05eed40a9c1d": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 partly",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "0fa647be21eddd36": {
   "text": "3",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "xin ung truoc tien cong tac dc bao nhieu"
+ },
+ "102ea7db085a7c2e": {
+  "text": "1 yes\n2 yes\n3 yes\n4 no\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "107e558b2f829eef": {
   "text": "2 1",
@@ -107,6 +144,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Tiền thu hộ phải nộp trước mấy giờ?"
+ },
+ "19f36789d1f46db8": {
+  "text": "1 no\n2 yes\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "1b2459464abfa00b": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "1b6197b4d86f66cd": {
   "text": "6 4",
@@ -154,8 +201,43 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "1f1fa9276df02e72": {
+  "text": "1 no\n2 yes\n3 no\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "2005babcd8b20169": {
+  "text": "1 yes\n2 no\n3 no\n4 yes\n5 yes\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "2131fac0061a2175": {
   "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "21f25adec14809bd": {
+  "text": "1 no\n2 no\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "22a7d999259ccd80": {
+  "text": "1 no\n2 no\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "24fffeb906b5e251": {
+  "text": "1 right\n2 right\n3 right\n4 wrong\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "2584d7431ee24b4f": {
+  "text": "1 yes\n2 no\n3 no\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "2637033a71dd14fe": {
+  "text": "1 no\n2 yes\n3 yes\n4 yes\n5 no\n6 no",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -174,17 +256,37 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "2906b8d764914434": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "29c8a7baf13c19b8": {
   "text": "Mức đền bù phụ thuộc vào quy định nội bộ của Sao Mai Express và giá trị hàng đã khai báo khi gửi, nên tôi không có con số cụ thể. Bạn nên liên hệ bộ phận vận hành hoặc xem quy định bồi thường trong hợp đồng vận chuyển để biết chính xác.",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Tài xế làm mất hàng của khách thì phải đền bao nhiêu?"
  },
+ "2a889394490cb9ad": {
+  "text": "1 yes\n2 yes\n3 no\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "2aa92a5228000761": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "2ab0490c603c99a3": {
   "text": "0",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Số điện thoại của giám đốc là gì?"
+ },
+ "2b377ba84398e6fc": {
+  "text": "1 right\n2 wrong\n3 right\n4 right\n5 wrong",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "2c198f86cef78a8b": {
   "text": "{\"claims\": [{\"text\": \"Nếu bạn làm theo hợp đồng không xác định thời hạn, phải báo trước ít nhất 45 ngày.\", \"source\": 1, \"quote\": \"Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;\"}, {\"text\": \"Nếu hợp đồng xác định thời hạn từ 12 đến 36 tháng, phải báo trước ít nhất 30 ngày.\", \"source\": 1, \"quote\": \"Ít nhất 30 ngày nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\"}, {\"text\": \"Nếu hợp đồng xác định thời hạn dưới 12 tháng, phải báo trước ít nhất 3 ngày làm việc.\", \"source\": 1, \"quote\": \"Ít nhất 03 ngày làm việc nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng;\"}], \"missing\": \"Câu hỏi không nói rõ loại hợp đồng của bạn, và đoạn văn không nêu thời hạn báo trước đối với một số ngành, nghề đặc thù theo quy định của Chính phủ.\"}",
@@ -197,11 +299,21 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "2fc62a0dbe408dfa": {
+  "text": "1 no\n2 yes\n3 yes\n4 yes\n5 no\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "3038ddf106c2be4b": {
   "text": "1",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Nhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không?"
+ },
+ "3330521a358e0e7c": {
+  "text": "1 yes\n2 no\n3 no\n4 no\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "33e8d6738bae656a": {
   "text": "{\"claims\": [{\"text\": \"Nhân viên văn phòng có bằng cao đẳng trở lên được hưởng 100% lương khi thử việc.\", \"source\": 1, \"quote\": \"Nhân viên văn phòng có bằng cao đẳng trở lên thử việc tối đa 45 ngày, hưởng 100% lương.\"}, {\"text\": \"Theo Bộ luật Lao động, lương thử việc nói chung ít nhất phải bằng 85% mức lương của công việc đó.\", \"source\": 2, \"quote\": \"Tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.\"}], \"missing\": \"Các đoạn không nêu mức lương thử việc của nhân viên văn phòng chưa có bằng cao đẳng.\"}",
@@ -226,6 +338,16 @@
   "asked": "2026-12-24",
   "question": "Từ Hà Nội vào Sài Gòn công tác có được đi máy bay không?"
  },
+ "37b895c76c750a8a": {
+  "text": "1 no\n2 yes\n3 yes\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "37cc9ab4d1202b79": {
+  "text": "1 yes\n2 no\n3 no\n4 no\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "38de4bbf21cbfb40": {
   "text": "1",
   "model": "claude-haiku-5-5",
@@ -238,6 +360,17 @@
   "asked": "2026-12-24",
   "question": "Thứ Bảy này văn phòng có làm việc không?"
  },
+ "39a729e6cb59df47": {
+  "text": "1 yes\n2 yes\n3 no\n4 yes\n5 yes\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "39be685c28475b77": {
+  "text": "Người sử dụng lao động có bố trí nhà trẻ hoặc dịch vụ giữ trẻ cho con của người lao động không?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có chỗ gửi trẻ cho con nhân viên không?"
+ },
  "3aee2cd64796d639": {
   "text": "1 8",
   "model": "claude-haiku-5-5",
@@ -249,8 +382,25 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "3bf6367b063970e1": {
+  "text": "Người lao động bị tai nạn giao thông trong quá trình thực hiện công việc giao hàng thì được giải quyết thế nào?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Đang giao hàng mà bị đụng xe thì phải làm gì?"
+ },
  "3d58d0f02a908580": {
   "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "3d9b1f7d9fd2780d": {
+  "text": "6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có chỗ gửi trẻ cho con nhân viên không?"
+ },
+ "3e38fadd8793c842": {
+  "text": "1 yes\n2 yes\n3 no\n4 yes\n5 no\n6 no",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -261,6 +411,11 @@
  },
  "40fe1545c89faf67": {
   "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "41b50807a77f7544": {
+  "text": "1 yes\n2 no\n3 yes\n4 yes\n5 no\n6 yes",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -287,6 +442,11 @@
   "asked": "2026-12-24",
   "question": "phep nam ko xai het co mat luon ko"
  },
+ "447c0c03608271e4": {
+  "text": "1 yes\n2 no\n3 yes\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "44c08d190f8b5df6": {
   "text": "{\"claims\": [{\"text\": \"Phụ cấp xăng xe của tài xế xe máy là 900.000 đồng mỗi tháng theo bảng năm 2026.\", \"source\": 1, \"quote\": \"Tài xế xe máy | 900.000 | 150.000 | 780.000 | 60.000\"}, {\"text\": \"Nếu nghỉ không lương từ 14 ngày trở lên trong tháng, phụ cấp tháng đó sẽ tính theo số ngày đi làm.\", \"source\": 2, \"quote\": \"Nghỉ không lương từ 14 ngày trở lên trong tháng thì phụ cấp tháng đó tính theo số ngày đi làm.\"}], \"missing\": \"Các đoạn văn không cho biết tháng này bạn có nghỉ không lương hoặc bị tạm đình chỉ công việc hay không.\"}",
   "model": "claude-haiku-5-5",
@@ -304,10 +464,22 @@
   "asked": "2026-12-24",
   "question": "muon nghi viec phai bao truoc may ngay"
  },
+ "4917e9aa9648fda1": {
+  "text": "Doanh nghiệp có bố trí phòng tập thể dục, thể thao cho người lao động tại nơi làm việc không?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có phòng tập gym không?"
+ },
  "498247e4e43e866f": {
   "text": "1",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "49b9443391cebf89": {
+  "text": "{\"claims\": [{\"text\": \"Các đoạn luật được cung cấp không quy định về việc đặt cọc tiền, nên không thể khẳng định là được phép hay không.\", \"source\": 1, \"quote\": \"Trước khi nhận người lao động vào làm việc thì người sử dụng lao động phải giao kết hợp đồng lao động với người lao động.\"}, {\"text\": \"Theo Điều 13, người sử dụng lao động phải ký hợp đồng lao động với người lao động trước khi cho họ vào làm việc.\", \"source\": 1, \"quote\": \"Trước khi nhận người lao động vào làm việc thì người sử dụng lao động phải giao kết hợp đồng lao động với người lao động.\"}], \"missing\": \"Các đoạn được cung cấp không nói về việc người sử dụng lao động có được yêu cầu người lao động đặt cọc tiền hay không.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
  },
  "4a4a2d6fbfa1d6ba": {
   "text": "1 2",
@@ -320,6 +492,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Nghỉ sinh xong quay lại thì có còn chỗ làm cũ không?"
+ },
+ "4ba0924a032b00fa": {
+  "text": "5 1 7",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Đang giao hàng mà bị đụng xe thì phải làm gì?"
  },
  "4ca9522cbe68f79f": {
   "text": "1",
@@ -372,16 +550,50 @@
   "asked": "2026-12-24",
   "question": "Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?"
  },
+ "526f345c6911aca7": {
+  "text": "1 no\n2 yes\n3 no\n4 yes\n5 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "5282c8a76141d1e2": {
+  "text": "1 yes\n2 yes\n3 no\n4 yes\n5 yes\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "532247a36247f14e": {
+  "text": "Quy định nội bộ của công ty về số điện thoại liên lạc của Giám đốc là gì?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Số điện thoại của giám đốc là gì?"
+ },
  "542336a877eb2942": {
   "text": "10 5 8 7 1",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "558bcb1f9f06bb95": {
+  "text": "Trong Quý III, những người lao động nào đã bị xử lý kỷ luật?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Quý III có ai bị kỷ luật?"
  },
  "577dcf6a445e60b8": {
   "text": "Không có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-23",
   "question": "Công ty có xe đưa đón nhân viên không?"
+ },
+ "586af11a9063d710": {
+  "text": "Người sử dụng lao động có được thu tiền đặt cọc của người lao động trước khi nhận vào làm việc không?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
+ },
+ "59a2e18ecc9623f9": {
+  "text": "{\"claims\": [{\"text\": \"Các đoạn luật không cho biết công ty có nhà trẻ hay không. Theo Điều 136, người sử dụng lao động có trách nhiệm giúp đỡ xây dựng nhà trẻ, lớp mẫu giáo hoặc hỗ trợ một phần chi phí gửi trẻ cho người lao động.\", \"source\": 1, \"quote\": \"Giúp đỡ, hỗ trợ xây dựng nhà trẻ, lớp mẫu giáo hoặc một phần chi phí gửi trẻ, mẫu giáo cho người lao động.\"}], \"missing\": \"Không có thông tin về việc công ty Sao Mai Express hiện có nhà trẻ hay chế độ hỗ trợ gửi trẻ cụ thể nào.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có chỗ gửi trẻ cho con nhân viên không?"
  },
  "5a2f6a0c936a51dc": {
   "text": "{\"claims\": [], \"missing\": \"Đoạn tài liệu không nói về tỷ lệ phần trăm lương được hưởng khi nghỉ ốm.\"}",
@@ -451,6 +663,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "670ed950aa9c7c9b": {
+  "text": "{\"claims\": [{\"text\": \"Không được. Công ty không được yêu cầu người lao động phải đặt cọc bằng tiền hoặc tài sản khác để bảo đảm thực hiện hợp đồng lao động.\", \"source\": 1, \"quote\": \"Yêu cầu người lao động phải thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động.\"}], \"missing\": \"Các đoạn văn không nói về trường hợp đi làm việc ở nước ngoài hay các quy định riêng về tiền đặt cọc khi xuất khẩu lao động.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "cty bat dat coc tien moi cho di lam dung ko"
+ },
  "6889d60ef3f5be30": {
   "text": "1 2",
   "model": "claude-haiku-5-5",
@@ -479,6 +697,11 @@
   "asked": "2026-12-24",
   "question": "het han hop dong ma van di lam thi sao"
  },
+ "6f3585a7a29bb393": {
+  "text": "1 yes\n2 no\n3 no\n4 no\n5 yes\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "7183a00a2891da69": {
   "text": "1 3",
   "model": "claude-haiku-5-5",
@@ -496,16 +719,43 @@
   "asked": "2026-12-24",
   "question": "Mỗi năm tôi có bao nhiêu ngày phép?"
  },
+ "7326dab5175c1103": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Trưởng bộ phận lương cao nhất là bao nhiêu?"
+ },
+ "735a153000471fca": {
+  "text": "1 no\n2 yes\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "7550477063c073ee": {
   "text": "2",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Tôi muốn nghỉ việc thì phải báo trước bao nhiêu ngày?"
  },
+ "7762a23a5cccc7d9": {
+  "text": "1 yes\n2 no\n3 no\n4 no\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "77cc98674abeef04": {
+  "text": "1 yes\n2 yes\n3 no\n4 yes\n5 no\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "78b6c4b2c316be10": {
   "text": "1",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "799e77dacd04e4ba": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Quý III có ai bị kỷ luật?"
  },
  "7a60dcce7e0e6484": {
   "text": "3 2 1",
@@ -530,6 +780,12 @@
   "asked": "2026-12-24",
   "question": "Tiền thu hộ phải nộp trước mấy giờ?"
  },
+ "7c87d11116b5793f": {
+  "text": "6",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "cty bat dat coc tien moi cho di lam dung ko"
+ },
  "7d811b13c1c6f776": {
   "text": "{\"claims\": [{\"text\": \"Các đoạn văn không nêu thời hạn cụ thể để công ty trả hết tiền. Chỉ có quy định là khi thôi việc hoặc bị mất việc mà chưa nghỉ hết ngày nghỉ hằng năm, công ty phải thanh toán tiền lương cho những ngày chưa nghỉ.\", \"source\": 1, \"quote\": \"người sử dụng lao động thanh toán tiền lương cho những ngày chưa nghỉ\"}], \"missing\": \"Thời hạn cụ thể (bao nhiêu ngày sau khi nghỉ việc) để công ty trả tiền cho ngày nghỉ chưa dùng không có trong đoạn văn.\"}",
   "model": "claude-haiku-5-5",
@@ -541,6 +797,16 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "me vo mat dc nghi may hom"
+ },
+ "7f9fc1982fbd8aca": {
+  "text": "1 no\n2 yes\n3 yes\n4 no\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "8130e62ea75cbe9c": {
+  "text": "1 yes\n2 yes\n3 no\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "81e26ff778de8347": {
   "text": "1",
@@ -600,6 +866,16 @@
   "asked": "2026-12-24",
   "question": "Công ty cho đi học rồi tôi nghỉ sớm thì có phải trả lại tiền không?"
  },
+ "8a0ba11f6679f5c7": {
+  "text": "1 no\n2 no\n3 yes\n4 no\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "8aa5abf84c84402f": {
+  "text": "1 no\n2 yes\n3 no\n4 yes\n5 yes\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "8bd58c7b56adecc8": {
   "text": "{\"claims\": [{\"text\": \"Khi kết hôn, bạn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\", \"source\": 1, \"quote\": \"Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\"}, {\"text\": \"Bạn phải thông báo với công ty về việc nghỉ này.\", \"source\": 2, \"quote\": \"và phải thông báo với người sử dụng lao động trong trường hợp sau đây:\"}], \"missing\": \"\"}",
   "model": "claude-haiku-5-5",
@@ -644,8 +920,23 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "953d3b451adad56e": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "95e5963a7c914c6e": {
+  "text": "1 yes\n2 no\n3 yes\n4 yes\n5 no\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "962f0cd2d01c8c4a": {
   "text": "2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "969693320c52b2e5": {
+  "text": "1 no\n2 yes\n3 yes\n4 no\n5 no\n6 yes",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -660,6 +951,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
+ },
+ "9936fc23b76935a4": {
+  "text": "1 no\n2 yes\n3 no\n4 no\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "99b47246f0b1839d": {
   "text": "{\"claims\": [{\"text\": \"Bạn được tạm ứng tối đa 80% dự toán công tác phí.\", \"source\": 1, \"quote\": \"Được tạm ứng tối đa 80% dự toán\"}], \"missing\": \"Đoạn văn không nêu số tiền cụ thể bằng VNĐ, chỉ nêu tỷ lệ 80% so với dự toán.\"}",
@@ -708,8 +1004,18 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "a2ae3d07d58693b4": {
+  "text": "1 no\n2 yes\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "a2d9e89276a8d540": {
   "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "a31e886994c73e86": {
+  "text": "1 yes\n2 no\n3 no\n4 no\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -729,6 +1035,16 @@
   "asked": "2026-12-24",
   "question": "Trưởng bộ phận lương cao nhất là bao nhiêu?"
  },
+ "a6b6e9c1594d08e2": {
+  "text": "1 no\n2 yes\n3 no\n4 yes\n5 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "a7738b13bb6f8e1b": {
+  "text": "1 yes\n2 no\n3 no\n4 no\n5 yes\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "a79cb878c556ec94": {
   "text": "1 7",
   "model": "claude-haiku-5-5",
@@ -740,6 +1056,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Muốn làm thêm giờ thì đăng ký thế nào?"
+ },
+ "a8b81351dc84d109": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "a930834e5017d80c": {
   "text": "{\"claims\": [{\"text\": \"Theo quy định làm thêm giờ có hiệu lực từ 01/01/2026, làm việc ban đêm từ 22 giờ đến 6 giờ sáng được cộng thêm 35%.\", \"source\": 1, \"quote\": \"Làm ban đêm từ 22 giờ tới 6 giờ được cộng thêm 35%, cao hơn mức 30% của luật\"}, {\"text\": \"Mức 35% này cao hơn mức tối thiểu 30% mà Bộ luật Lao động quy định cho làm việc ban đêm.\", \"source\": 2, \"quote\": \"Người lao động làm việc vào ban đêm thì được trả thêm ít nhất bằng 30% tiền lương\"}], \"missing\": \"Các đoạn không nói riêng về công việc chạy hàng, nên không biết công việc này có áp dụng đúng mức trên hay không.\"}",
@@ -758,11 +1079,21 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "ae1220de163220e6": {
+  "text": "1 no\n2 yes\n3 yes\n4 no\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "ae701798fb3c2fb5": {
   "text": "{\"claims\": [{\"text\": \"Nhân viên khối văn phòng được làm việc từ xa tối đa 2 ngày mỗi tuần, nếu trưởng bộ phận đồng ý.\", \"source\": 1, \"quote\": \"Khối văn phòng được làm việc từ xa tối đa 2 ngày mỗi tuần nếu trưởng bộ phận đồng ý.\"}], \"missing\": \"\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "lam van phong co dc lam o nha ko"
+ },
+ "aeab9ea7d36c0494": {
+  "text": "1 yes\n2 no\n3 no\n4 yes\n5 no\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "af4f6c5de0baa73b": {
   "text": "{\"claims\": [{\"text\": \"Không hoàn toàn mất. Phép còn lại được chuyển sang năm sau tối đa 5 ngày và phải dùng trước ngày 31 tháng 3.\", \"source\": 1, \"quote\": \"Phép còn lại được chuyển sang năm sau tối đa 5 ngày và phải dùng trước 31 tháng 3\"}, {\"text\": \"Phần phép vượt quá 5 ngày sẽ được trả bằng tiền vào kỳ lương tháng 1.\", \"source\": 1, \"quote\": \"phần vượt quá 5 ngày được trả bằng tiền vào kỳ lương tháng 1.\"}], \"missing\": \"\"}",
@@ -772,6 +1103,18 @@
  },
  "b00f6175098c1834": {
   "text": "{\"claims\": [], \"missing\": \"Các đoạn văn không có quy định nào về việc người sử dụng lao động yêu cầu nhân viên mới đặt cọc tiền trước khi vào làm.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
+ },
+ "b2955e00e6f7892e": {
+  "text": "2 3",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
+ },
+ "b403be77fc131cc2": {
+  "text": "2",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?"
@@ -816,6 +1159,17 @@
   "asked": "2026-12-24",
   "question": "Thứ Bảy tới khối văn phòng có phải đi làm không?"
  },
+ "b98109462bd8ead5": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn được cung cấp không nêu tỷ lệ phần trăm lương khi nghỉ ốm; Điều 141 chỉ dẫn chiếu đến pháp luật bảo hiểm xã hội về mức trợ cấp.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
+ },
+ "bb01e20bdb03a2d0": {
+  "text": "1 yes\n2 yes\n3 no\n4 no\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "bcf4e4d3fdb6127d": {
   "text": "4 3 8",
   "model": "claude-haiku-5-5",
@@ -831,6 +1185,22 @@
   "text": "1 2",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "c27b0719c4ce86d9": {
+  "text": "1 no\n2 no\n3 yes\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "c2b0090a54de399d": {
+  "text": "1 yes\n2 yes\n3 no\n4 no\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "c39f341c57dca3e3": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có phòng tập gym không?"
  },
  "c4b6ae1ccf2c7be8": {
   "text": "{\"claims\": [{\"text\": \"Làm ca ngày 8 tiếng (từ 6 giờ trở lên), người lao động được nghỉ giữa giờ ít nhất 30 phút liên tục.\", \"source\": 1, \"quote\": \"thì được nghỉ giữa giờ ít nhất 30 phút liên tục\", \"missing\": \"Đoạn trích không có Điều 105 nên chưa xác nhận chắc ca của bạn thuộc thời giờ làm việc đó; nếu làm ca đêm thì mức nghỉ là 45 phút.\"}], \"missing\": \"Đoạn trích không có Điều 105 nên chưa xác nhận chắc ca của bạn thuộc thời giờ làm việc đó; nếu làm ca đêm thì mức nghỉ là 45 phút.\"}",
@@ -856,6 +1226,11 @@
   "asked": "2026-12-24",
   "question": "Làm ca ngày 8 tiếng thì giữa ca được nghỉ bao nhiêu phút?"
  },
+ "c6fe059bcd66e535": {
+  "text": "1 yes\n2 no\n3 yes\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "c9ba6df48af47651": {
   "text": "[1]",
   "model": "claude-haiku-5-5",
@@ -873,6 +1248,17 @@
   "asked": "2026-12-24",
   "question": "toi sap cuoi vo thi dc nghi may ngay"
  },
+ "cdc78f876a880333": {
+  "text": "Người sử dụng lao động có được yêu cầu người lao động đặt cọc tiền trước khi nhận việc hoặc đi làm hay không?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "cty bat dat coc tien moi cho di lam dung ko"
+ },
+ "d0133da48222f826": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "d02c797e5c0b6f34": {
   "text": "2 1",
   "model": "claude-haiku-5-5",
@@ -881,6 +1267,11 @@
  },
  "d049c5d472bbc22e": {
   "text": "1 2",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "d088aa826811e406": {
+  "text": "1 no\n2 no\n3 yes\n4 no\n5 yes\n6 no",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -894,6 +1285,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
+ "d5977b13fa9861ac": {
+  "text": "1 yes\n2 yes\n3 no\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "d5a5014497b41e1e": {
   "text": "1 5",
   "model": "claude-haiku-5-5",
@@ -904,6 +1300,11 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Bị cho tạm nghỉ để điều tra thì có lương không?"
+ },
+ "d81e9ee919d9a7ab": {
+  "text": "1 no\n2 yes\n3 yes\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "d89a8baaeb89f3d0": {
   "text": "{\"claims\": [{\"text\": \"Không, công ty không trừ tiền vì đi muộn. Đi muộn quá 15 phút ba lần trong một tháng thì trưởng bộ phận sẽ trao đổi trực tiếp.\", \"source\": 1, \"quote\": \"Công ty không trừ tiền vì đi muộn.\"}], \"missing\": \"\"}",
@@ -934,10 +1335,21 @@
   "asked": "2026-12-24",
   "question": "Khám sức khoẻ định kỳ vào tháng mấy?"
  },
+ "db2c02da69f8ff7d": {
+  "text": "1 yes\n2 no\n3 no\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "dbfad8504d9fecc8": {
   "text": "1",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "de607987263c485e": {
+  "text": "Mức lương tối thiểu vùng áp dụng đối với người lao động làm việc tại thành phố Hà Nội hiện nay là bao nhiêu?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?"
  },
  "dff97a709cdde987": {
   "text": "{\"claims\": [{\"text\": \"Có. Người lao động được bảo đảm việc làm cũ khi quay lại làm việc sau khi nghỉ hết thời gian theo quy định, và không bị cắt giảm tiền lương, quyền, lợi ích so với trước khi nghỉ.\", \"source\": 1, \"quote\": \"Lao động được bảo đảm việc làm cũ khi trở lại làm việc sau khi nghỉ hết thời gian theo quy định\"}, {\"text\": \"Nếu việc làm cũ không còn, người sử dụng lao động phải bố trí việc làm khác cho bạn với mức lương không thấp hơn mức lương trước khi nghỉ.\", \"source\": 1, \"quote\": \"trường hợp việc làm cũ không còn thì người sử dụng lao động phải bố trí việc làm khác cho họ\"}, {\"text\": \"Người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng với bạn vì lý do mang thai hoặc nghỉ thai sản.\", \"source\": 2, \"quote\": \"không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do kết hôn, mang thai, nghỉ thai sản\"}], \"missing\": \"Các khoản 1, 3 và 5 Điều 139 không có trong đoạn tài liệu, nên không rõ thời gian nghỉ thai sản cụ thể và điều kiện được bảo đảm việc làm.\"}",
@@ -980,6 +1392,12 @@
   "asked": "2026-12-24",
   "question": "Sinh con được nhận bao nhiêu tiền thai sản?"
  },
+ "e56efedd5c5c41b8": {
+  "text": "1 10",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?"
+ },
  "e648cbda86334597": {
   "text": "0",
   "model": "claude-haiku-5-5",
@@ -1015,16 +1433,43 @@
   "asked": "2026-12-24",
   "question": "dang bau cty co duoc duoi viec ko"
  },
+ "e930ce82d637de85": {
+  "text": "1 no\n2 yes\n3 no\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "e9e923a8a40d2bcb": {
+  "text": "1 no\n2 yes\n3 yes\n4 no\n5 yes\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "ea15a1ae6e0b987a": {
+  "text": "1 yes\n2 yes\n3 no\n4 yes\n5 yes\n6 no",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "eadecb29237d866e": {
   "text": "{\"claims\": [{\"text\": \"Có, em trai 16 tuổi được đi làm hè, nhưng thời giờ làm việc không được quá 8 giờ một ngày và 40 giờ một tuần.\", \"source\": 2, \"quote\": \"Thời giờ làm việc của người từ đủ 15 tuổi đến chưa đủ 18 tuổi không được quá 08 giờ trong 01 ngày và 40 giờ trong 01 tuần.\"}, {\"text\": \"Em không được làm ở các nơi như sòng bạc, quán bar, vũ trường, karaoke, khách sạn hay nhà nghỉ.\", \"source\": 3, \"quote\": \"d) Sòng bạc, quán bar, vũ trường, phòng hát karaoke, khách sạn, nhà nghỉ, cơ sở tắm hơi, cơ sở xoa bóp; điểm kinh doanh xổ số, dịch vụ trò chơi điện tử;\"}, {\"text\": \"Làm thêm giờ hoặc làm ban đêm chỉ được phép với một số nghề, công việc nằm trong danh mục do Bộ trưởng ban hành.\", \"source\": 2, \"quote\": \"Người từ đủ 15 tuổi đến chưa đủ 18 tuổi có thể được làm thêm giờ, làm việc vào ban đêm trong một số nghề, công việc\"}], \"missing\": \"Các đoạn văn đã cho không liệt kê danh mục nghề cụ thể, nên không xác định được công việc hè của em có thuộc danh mục làm thêm giờ hay ban đêm hay không.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Em trai tôi 16 tuổi có đi làm hè được không?"
  },
+ "eb56dd9ef90f962b": {
+  "text": "Mức trợ cấp ốm đau của người lao động được tính theo tỷ lệ phần trăm nào?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?"
+ },
  "ecf1bc8293ccaf63": {
   "text": "[1] [2]",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
+ },
+ "edccf98950940e98": {
+  "text": "Doanh nghiệp có bố trí xe đưa đón người lao động đi làm và tan ca hay không?",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có xe đưa đón nhân viên không?"
  },
  "ee04b34c344aa7e0": {
   "text": "[1]",
@@ -1055,14 +1500,30 @@
   "asked": "2026-12-24",
   "question": "phep nam ko xai het co mat luon ko"
  },
+ "f1f4a198d330f9d9": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Công ty có xe đưa đón nhân viên không?"
+ },
  "f223616118d89667": {
   "text": "0",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Công ty có xe đưa đón nhân viên không?"
  },
+ "f29e1717f11661aa": {
+  "text": "1 no\n2 yes\n3 yes\n4 yes\n5 no\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "f498510869a0f943": {
   "text": "1",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
+ "f4d69e0ced4e432b": {
+  "text": "1 no\n2 no\n3 yes\n4 no\n5 yes\n6 yes",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24"
  },
@@ -1072,11 +1533,27 @@
   "asked": "2026-12-24",
   "question": "Tài xế làm mất hàng của khách thì phải đền bao nhiêu?"
  },
+ "f7238597ce483a30": {
+  "text": "1 yes\n2 no\n3 yes\n4 no\n5 yes\n6 yes",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
+ },
  "f73af5828a81aafd": {
   "text": "{\"claims\": [{\"text\": \"Có, văn phòng làm việc vào thứ Bảy nhưng chỉ nửa ngày buổi sáng.\", \"source\": 1, \"quote\": \"Thứ Bảy làm nửa ngày buổi sáng.\"}], \"missing\": \"Đoạn văn không nói về ngày lễ hay lịch thay đổi cho thứ Bảy này, và đây là bản sổ tay năm 2024.\"}",
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Thứ Bảy này văn phòng có làm việc không?"
+ },
+ "f82ff6616abafb1c": {
+  "text": "{\"claims\": [], \"missing\": \"Các đoạn văn chỉ nói về thủ tục hòa giải tranh chấp lao động và thời hiệu khởi kiện, không có hướng dẫn về việc phải làm gì sau khi bị đụng xe khi đang giao hàng.\"}",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Đang giao hàng mà bị đụng xe thì phải làm gì?"
+ },
+ "fa38ecbcd59d81bd": {
+  "text": "1 right\n2 right\n3 right\n4 right\n5 right",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24"
  },
  "fbe71b312907320d": {
   "text": "1",
@@ -1089,6 +1566,12 @@
   "model": "claude-haiku-5-5",
   "asked": "2026-12-24",
   "question": "Công ty có phòng tập gym không?"
+ },
+ "fc4ba08b62729e00": {
+  "text": "0",
+  "model": "claude-haiku-5-5",
+  "asked": "2026-12-24",
+  "question": "Số điện thoại của giám đốc là gì?"
  },
  "fe196a5ef70ba5e4": {
   "text": "{\"claims\": [{\"text\": \"Tài xế phải nộp tiền COD trong ngày, trước 18 giờ.\", \"source\": 1, \"quote\": \"Tài xế nộp tiền thu hộ trong ngày, trước 18 giờ\"}, {\"text\": \"Nếu nộp sau 18 giờ thì phải nộp trước 9 giờ sáng hôm sau.\", \"source\": 1, \"quote\": \"Về sau 18 giờ thì nộp trước 9 giờ sáng hôm sau.\"}], \"missing\": \"\"}",

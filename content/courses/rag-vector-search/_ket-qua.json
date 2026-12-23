@@ -714,7 +714,7 @@
   ]
  },
  "6-4-khong": {
-  "bam": "4959d68630c525",
+  "bam": "e896d359d3872c",
   "ra": [
    "$ uv run nothing.py\n--- not there\nnhan-vien Công ty có xe đưa đón nhân viên không?                nothing\nnhan-vien Công ty có chỗ gửi trẻ cho con nhân viên không?       nothing\nnhan-vien Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?   BLLD-91 BLLD-92 BLLD-90\nnhan-vien Số điện thoại của giám đốc là gì?                     nothing\nnhan-vien Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?     QT-NP-3\nnhan-vien Công ty có phòng tập gym không?                       nothing\nnhan-vien Sinh con được nhận bao nhiêu tiền thai sản?           BLLD-139\n--- access\nnhan-su   Trưởng bộ phận lương cao nhất là bao nhiêu?           BL26-1\nnhan-vien Trưởng bộ phận lương cao nhất là bao nhiêu?           nothing\nnhan-su   Quý III có ai bị kỷ luật?                             KL26-1\nnhan-vien Quý III có ai bị kỷ luật?                             nothing",
    "$ uv run nothing.py\n--- not there\nnhan-vien Công ty có xe đưa đón nhân viên không?                nothing\nnhan-vien Công ty có chỗ gửi trẻ cho con nhân viên không?       nothing\nnhan-vien Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?   BLLD-91 BLLD-92 BLLD-90\nnhan-vien Số điện thoại của giám đốc là gì?                     nothing\nnhan-vien Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?     QT-NP-3\nnhan-vien Công ty có phòng tập gym không?                       nothing\nnhan-vien Sinh con được nhận bao nhiêu tiền thai sản?           BLLD-139\n--- access\nnhan-su   Trưởng bộ phận lương cao nhất là bao nhiêu?           BL26-1\nnhan-vien Trưởng bộ phận lương cao nhất là bao nhiêu?           nothing\nnhan-su   Quý III có ai bị kỷ luật?                             KL26-1\nnhan-vien Quý III có ai bị kỷ luật?                             nothing"
@@ -728,7 +728,7 @@
   ]
  },
  "6-4-test": {
-  "bam": "ad21a7b64bc6b9",
+  "bam": "44b0f40713b24c",
   "ra": [
    "$ uv run pytest -q test_retrieve.py\n.................                                                        [100%]\n17 passed in …s",
    "$ uv run pytest -q test_retrieve.py\n.................                                                        [100%]\n17 passed in …s"
@@ -756,7 +756,7 @@
   ]
  },
  "7-2-ba": {
-  "bam": "4099512166b801",
+  "bam": "7d83ebc765a893",
   "ra": [
    "$ uv run three_answers.py\ntoi sap cuoi vo thi dc nghi may ngay\n   Khi kết hôn, bạn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\n      ST26-3: “Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.”\n   Bạn phải thông báo với công ty về việc nghỉ này.\n      BLLD-115: “và phải thông báo với người sử dụng lao động trong trường hợp sau đây:”\n   missing: nothing\nTừ Hà Nội vào Sài Gòn công tác có được đi máy bay không?\n   Quy định cho phép đi máy bay hạng phổ thông khi quãng đường công tác từ 300 km trở lên.\n      CTP-2: “Từ 300 km trở lên được đi máy bay hạng phổ thông.”\n   missing: Đoạn tài liệu không ghi khoảng cách từ Hà Nội đến Sài Gòn, nên không khẳng định được chuyến này có đủ 300 km hay không.\nNghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\n   missing: Đoạn tài liệu không nói về tỷ lệ phần trăm lương được hưởng khi nghỉ ốm.",
    "$ uv run three_answers.py\ntoi sap cuoi vo thi dc nghi may ngay\n   Khi kết hôn, bạn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.\n      ST26-3: “Nhân viên kết hôn được nghỉ 5 ngày hưởng nguyên lương: 3 ngày theo luật và 2 ngày công ty tặng thêm.”\n   Bạn phải thông báo với công ty về việc nghỉ này.\n      BLLD-115: “và phải thông báo với người sử dụng lao động trong trường hợp sau đây:”\n   missing: nothing\nTừ Hà Nội vào Sài Gòn công tác có được đi máy bay không?\n   Quy định cho phép đi máy bay hạng phổ thông khi quãng đường công tác từ 300 km trở lên.\n      CTP-2: “Từ 300 km trở lên được đi máy bay hạng phổ thông.”\n   missing: Đoạn tài liệu không ghi khoảng cách từ Hà Nội đến Sài Gòn, nên không khẳng định được chuyến này có đủ 300 km hay không.\nNghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\n   missing: Đoạn tài liệu không nói về tỷ lệ phần trăm lương được hưởng khi nghỉ ốm."
@@ -770,7 +770,7 @@
   ]
  },
  "7-3-trang": {
-  "bam": "13cb179ab60ac3",
+  "bam": "42a9003c380462",
   "ra": [
    "$ uv run show.py\n<p>Muốn làm thêm giờ, bạn phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details>\n<summary>[1] Quy định làm thêm giờ, 1. Đăng ký, từ 01/01/2026</summary>\n<blockquote id=\"nguon-1\">1. Đăng ký\n<mark>Làm thêm giờ phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày.</mark> Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.</blockquote>\n</details>",
    "$ uv run show.py\n<p>Muốn làm thêm giờ, bạn phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày. <a href=\"#nguon-1\">[1]</a></p>\n<details>\n<summary>[1] Quy định làm thêm giờ, 1. Đăng ký, từ 01/01/2026</summary>\n<blockquote id=\"nguon-1\">1. Đăng ký\n<mark>Làm thêm giờ phải đăng ký bằng mẫu LT-01 và được trưởng bộ phận duyệt trước 16 giờ cùng ngày.</mark> Giờ làm thêm không đăng ký thì không được tính, trừ trường hợp khẩn cấp có trưởng chi nhánh xác nhận.</blockquote>\n</details>"
@@ -791,14 +791,14 @@
   ]
  },
  "7-4-tat-ca": {
-  "bam": "a59307ca66826b",
+  "bam": "6e2c173fb5a499",
   "ra": [
    "$ uv run all_answers.py\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?\n   Theo quy định, người lao động được nghỉ lễ, Tết hưởng nguyên lương tổng cộng 11 ngày: Tết Dương lịch 1, Tết Âm lịch 5, Ngày Chiến thắng 1, Ngày Quốc tế lao động 1, Quốc khánh 2 và Giỗ Tổ Hùng Vương 1.\n   number from nowhere: 11\n96 sentences checked",
    "$ uv run all_answers.py\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?\n   Theo quy định, người lao động được nghỉ lễ, Tết hưởng nguyên lương tổng cộng 11 ngày: Tết Dương lịch 1, Tết Âm lịch 5, Ngày Chiến thắng 1, Ngày Quốc tế lao động 1, Quốc khánh 2 và Giỗ Tổ Hùng Vương 1.\n   number from nowhere: 11\n96 sentences checked"
   ]
  },
  "7-4-pha": {
-  "bam": "11349a4ab8b4ea",
+  "bam": "97ec07d36e3bac",
   "ra": [
    "$ uv run spoil.py\nnumber     58 of  68 noticed\nsource     58 of  58 noticed\nquote      95 of  95 noticed\nnegation    0 of  30 noticed\nsubject     0 of  30 noticed",
    "$ uv run spoil.py\nnumber     58 of  68 noticed\nsource     58 of  58 noticed\nquote      95 of  95 noticed\nnegation    0 of  30 noticed\nsubject     0 of  30 noticed"
@@ -812,17 +812,115 @@
   ]
  },
  "7-5-test": {
-  "bam": "4a46b3cebc127b",
+  "bam": "967fda21aaf9a3",
   "ra": [
-   "$ uv run pytest -q test_assistant.py\n....................                                                     [100%]\n20 passed in …s",
-   "$ uv run pytest -q test_assistant.py\n....................                                                     [100%]\n20 passed in …s"
+   "$ uv run pytest -q test_assistant.py\n......................                                                   [100%]\n22 passed in …s",
+   "$ uv run pytest -q test_assistant.py\n......................                                                   [100%]\n22 passed in …s"
   ]
  },
  "7-5-chay": {
-  "bam": "7e27c62642cd5a",
+  "bam": "e82b9aa48a18bf",
   "ra": [
    "$ uv run all_questions.py\n1 of 2 sentences dropped\nnormal, there         26 answered   2 nothing said   0 broken   0 dropped\ntyped badly, there    15 answered   1 nothing said   0 broken   0 dropped\ndate, there            9 answered   0 nothing said   0 broken   1 dropped\naccess, there          2 answered   0 nothing said   0 broken   0 dropped\naccess, not there      0 answered   2 nothing said   0 broken   0 dropped\nnot there, not there   1 answered   6 nothing said   0 broken   0 dropped\n$ uv run all_questions.py broken 2>&1 | tail -2\nnot there, not there   0 answered   4 nothing said   3 broken   0 dropped\n57 answers broken: this table is worthless",
    "$ uv run all_questions.py\n1 of 2 sentences dropped\nnormal, there         26 answered   2 nothing said   0 broken   0 dropped\ntyped badly, there    15 answered   1 nothing said   0 broken   0 dropped\ndate, there            9 answered   0 nothing said   0 broken   1 dropped\naccess, there          2 answered   0 nothing said   0 broken   0 dropped\naccess, not there      0 answered   2 nothing said   0 broken   0 dropped\nnot there, not there   1 answered   6 nothing said   0 broken   0 dropped\n$ uv run all_questions.py broken 2>&1 | tail -2\nnot there, not there   0 answered   4 nothing said   3 broken   0 dropped\n57 answers broken: this table is worthless"
+  ]
+ },
+ "8-1-cham": {
+  "bam": "b0b9de726c3eeb",
+  "ra": [
+   "$ uv run by_words.py 2>/dev/null\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n   expected: 14 ngày làm việc\n   Các đoạn văn không nêu thời hạn cụ thể để công ty trả hết tiền. Chỉ có quy định là khi thôi việc hoặc bị mất việc mà chưa nghỉ hết ngày nghỉ hằng năm,\nTuần này tôi xin làm ở nhà một hôm được không?\n   expected: không áp dụng OR không được\n   Có thể, nếu bạn thỏa thuận được với người sử dụng lao động (công ty) để làm việc tại nhà. Việc này phụ thuộc vào sự đồng ý của công ty, không phải quy\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?\n   expected: 12 ngày\n   Ngày cụ thể của kỳ nghỉ Tết Âm lịch và ngày nghỉ Quốc khánh bổ sung được Thủ tướng Chính phủ quyết định hằng năm.\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không?\n   expected: không phải đăng ký\n   Không phải. Công ty tuyển người vào tập nghề để làm việc cho mình thì không cần đăng ký hoạt động giáo dục nghề nghiệp.\n55 questions: 3 nothing said, 48 contain the fact",
+   "$ uv run by_words.py 2>/dev/null\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n   expected: 14 ngày làm việc\n   Các đoạn văn không nêu thời hạn cụ thể để công ty trả hết tiền. Chỉ có quy định là khi thôi việc hoặc bị mất việc mà chưa nghỉ hết ngày nghỉ hằng năm,\nTuần này tôi xin làm ở nhà một hôm được không?\n   expected: không áp dụng OR không được\n   Có thể, nếu bạn thỏa thuận được với người sử dụng lao động (công ty) để làm việc tại nhà. Việc này phụ thuộc vào sự đồng ý của công ty, không phải quy\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?\n   expected: 12 ngày\n   Ngày cụ thể của kỳ nghỉ Tết Âm lịch và ngày nghỉ Quốc khánh bổ sung được Thủ tướng Chính phủ quyết định hằng năm.\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt động giáo dục nghề nghiệp không?\n   expected: không phải đăng ký\n   Không phải. Công ty tuyển người vào tập nghề để làm việc cho mình thì không cần đăng ký hoạt động giáo dục nghề nghiệp.\n55 questions: 3 nothing said, 48 contain the fact"
+  ]
+ },
+ "8-1-lab": {
+  "bam": "3be8ddb848f15d",
+  "ra": [
+   "$ python3 audit.py\n[]\nQ1: OLD not in force\nQ2: evidence not in the sources\nQ2: unknown source GONE\nQ3: evidence also in LAW\nbase 1 in both halves",
+   "$ python3 audit.py\n[]\nQ1: OLD not in force\nQ2: evidence not in the sources\nQ2: unknown source GONE\nQ3: evidence also in LAW\nbase 1 in both halves"
+  ]
+ },
+ "8-2-do": {
+  "bam": "d639dae688cb57",
+  "ra": [
+   "$ uv run retrieval.py\n                      recall   precision   MRR   passages\n10 candidates           91%        11%     0.70     10.0\nchosen by the judge     91%        57%     0.89      1.7",
+   "$ uv run retrieval.py\n                      recall   precision   MRR   passages\n10 candidates           91%        11%     0.70     10.0\nchosen by the judge     91%        57%     0.89      1.7"
+  ]
+ },
+ "8-2-lab": {
+  "bam": "1037d882988b15",
+  "ra": [
+   "$ python3 metrics.py\n[0.0, 0.33, 0.67]\n[0.0, 0.5, 0.4, 0.4]\n0.0 0.0 0.0\n0.38 0.0",
+   "$ python3 metrics.py\n[0.0, 0.33, 0.67]\n[0.0, 0.5, 0.4, 0.4]\n0.0 0.0 0.0\n0.38 0.0"
+  ]
+ },
+ "8-3-thi": {
+  "bam": "d3f5c0c5d5ade6",
+  "ra": [
+   "$ uv run exam.py\nonly the passage: he says no to\n   24 of 30 negation\n   29 of 30 subject\n   21 of 95 good\npassage with its label: he says no to\n   27 of 30 negation\n   29 of 30 subject\n   13 of 95 good",
+   "$ uv run exam.py\nonly the passage: he says no to\n   24 of 30 negation\n   29 of 30 subject\n   21 of 95 good\npassage with its label: he says no to\n   27 of 30 negation\n   29 of 30 subject\n   13 of 95 good"
+  ]
+ },
+ "8-3-tinh": {
+  "bam": "87179f075732e3",
+  "ra": [
+   "$ python3 alarms.py\n 40% bad:  455 alarms in 1,000 sentences,  82% of them real\n 10% bad:  216 alarms in 1,000 sentences,  43% of them real\n  3% bad:  161 alarms in 1,000 sentences,  17% of them real\n  1% bad:  145 alarms in 1,000 sentences,   6% of them real",
+   "$ python3 alarms.py\n 40% bad:  455 alarms in 1,000 sentences,  82% of them real\n 10% bad:  216 alarms in 1,000 sentences,  43% of them real\n  3% bad:  161 alarms in 1,000 sentences,  17% of them real\n  1% bad:  145 alarms in 1,000 sentences,   6% of them real"
+  ]
+ },
+ "8-3-cham": {
+  "bam": "7c13017181334c",
+  "ra": [
+   "$ uv run three_markers.py 2>/dev/null\nme vo mat dc nghi may hom                     hand partly  words right  model right\nhet han hop dong ma van di lam thi sao        hand right   words right  model partly\nNhận người vào tập nghề thì công ty có phải   hand right   words wrong  model right\n{'words = hand': '50 of 52', 'model = hand': '50 of 52'}",
+   "$ uv run three_markers.py 2>/dev/null\nme vo mat dc nghi may hom                     hand partly  words right  model right\nhet han hop dong ma van di lam thi sao        hand right   words right  model partly\nNhận người vào tập nghề thì công ty có phải   hand right   words wrong  model right\n{'words = hand': '50 of 52', 'model = hand': '50 of 52'}"
+  ]
+ },
+ "8-3-lab": {
+  "bam": "69672103d98d39",
+  "ra": [
+   "$ python3 kappa.py\n1.0 0.5 1.0\n0.6 0.5 0.2\n1.0 1.0 1.0\n0.96 0.86 0.73\n0.92 0.92 0.0",
+   "$ python3 kappa.py\n1.0 0.5 1.0\n0.6 0.5 0.2\n1.0 1.0 1.0\n0.96 0.86 0.73\n0.92 0.92 0.0"
+  ]
+ },
+ "8-4-dau": {
+  "bam": "bc9a3379ea26b4",
+  "ra": [
+   "$ uv run diagnose.py 2>/dev/null\nBắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có đư  1 search: place over 60\ncty bat dat coc tien moi cho di lam dung ko               1 search: place over 60\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền  1 search: place 27\nĐang giao hàng mà bị đụng xe thì phải làm gì?             1 search: place 23\nTuần này tôi xin làm ở nhà một hôm được không?            1 search: place 13\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?          4 the answer, or our ruler\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt  4 the answer, or our ruler",
+   "$ uv run diagnose.py 2>/dev/null\nBắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có đư  1 search: place over 60\ncty bat dat coc tien moi cho di lam dung ko               1 search: place over 60\nNghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền  1 search: place 27\nĐang giao hàng mà bị đụng xe thì phải làm gì?             1 search: place 23\nTuần này tôi xin làm ở nhà một hôm được không?            1 search: place 13\nNăm nay được nghỉ lễ, Tết tất cả bao nhiêu ngày?          4 the answer, or our ruler\nNhận người vào tập nghề thì công ty có phải đăng ký hoạt  4 the answer, or our ruler"
+  ]
+ },
+ "8-4-lai": {
+  "bam": "e4bd1ec9a4a922",
+  "ra": [
+   "$ uv run try_again.py 2>/dev/null\nthere     Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n      asked again: Người sử dụng lao động có được thu tiền đặt cọc của người lao động trước khi nhận vào làm việc không?\n      Các đoạn luật được cung cấp không quy định về việc đặt cọc tiền, nên không thể khẳng định là được phép hay không.\nthere     cty bat dat coc tien moi cho di lam dung ko\n      asked again: Người sử dụng lao động có được yêu cầu người lao động đặt cọc tiền trước khi nhận việc hoặc đi làm hay không?\n      Không được. Công ty không được yêu cầu người lao động phải đặt cọc bằng tiền hoặc tài sản khác để bảo đảm thực hiện hợp đồng lao động.\nthere     Đang giao hàng mà bị đụng xe thì phải làm gì?\nnot there Trưởng bộ phận lương cao nhất là bao nhiêu?\nnot there Quý III có ai bị kỷ luật?\nnot there Công ty có xe đưa đón nhân viên không?\nnot there Công ty có chỗ gửi trẻ cho con nhân viên không?\n      asked again: Người sử dụng lao động có bố trí nhà trẻ hoặc dịch vụ giữ trẻ cho con của người lao động không?\n      Các đoạn luật không cho biết công ty có nhà trẻ hay không. Theo Điều 136, người sử dụng lao động có trách nhiệm giúp đỡ xây dựng nhà trẻ, lớp mẫu giáo hoặc hỗ trợ một phần chi phí gửi trẻ cho người lao động.\nnot there Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?\nnot there Số điện thoại của giám đốc là gì?\nnot there Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\nnot there Công ty có phòng tập gym không?",
+   "$ uv run try_again.py 2>/dev/null\nthere     Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n      asked again: Người sử dụng lao động có được thu tiền đặt cọc của người lao động trước khi nhận vào làm việc không?\n      Các đoạn luật được cung cấp không quy định về việc đặt cọc tiền, nên không thể khẳng định là được phép hay không.\nthere     cty bat dat coc tien moi cho di lam dung ko\n      asked again: Người sử dụng lao động có được yêu cầu người lao động đặt cọc tiền trước khi nhận việc hoặc đi làm hay không?\n      Không được. Công ty không được yêu cầu người lao động phải đặt cọc bằng tiền hoặc tài sản khác để bảo đảm thực hiện hợp đồng lao động.\nthere     Đang giao hàng mà bị đụng xe thì phải làm gì?\nnot there Trưởng bộ phận lương cao nhất là bao nhiêu?\nnot there Quý III có ai bị kỷ luật?\nnot there Công ty có xe đưa đón nhân viên không?\nnot there Công ty có chỗ gửi trẻ cho con nhân viên không?\n      asked again: Người sử dụng lao động có bố trí nhà trẻ hoặc dịch vụ giữ trẻ cho con của người lao động không?\n      Các đoạn luật không cho biết công ty có nhà trẻ hay không. Theo Điều 136, người sử dụng lao động có trách nhiệm giúp đỡ xây dựng nhà trẻ, lớp mẫu giáo hoặc hỗ trợ một phần chi phí gửi trẻ cho người lao động.\nnot there Lương tối thiểu vùng ở Hà Nội bây giờ là bao nhiêu?\nnot there Số điện thoại của giám đốc là gì?\nnot there Nghỉ ốm thì được hưởng bao nhiêu phần trăm lương?\nnot there Công ty có phòng tập gym không?"
+  ]
+ },
+ "8-4-tu": {
+  "bam": "09d3dccd4c8ea6",
+  "ra": [
+   "$ uv run other_words.py\n  - -> 2   Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n  - -> 1   Nghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n  6 -> 7   Công ty cho đi học rồi tôi nghỉ sớm thì có phải trả lại tiền không?\n  2 -> 1   lam van phong co dc lam o nha ko\n  - -> 1   Tuần này tôi xin làm ở nhà một hôm được không?\nbefore: 50 of 55 among the ten candidates\nafter: 53 of 55 among the ten candidates",
+   "$ uv run other_words.py\n  - -> 2   Bắt nhân viên mới đặt cọc tiền rồi mới cho vào làm có được không?\n  - -> 1   Nghỉ hẳn rồi thì trong bao lâu công ty phải trả hết tiền cho tôi?\n  6 -> 7   Công ty cho đi học rồi tôi nghỉ sớm thì có phải trả lại tiền không?\n  2 -> 1   lam van phong co dc lam o nha ko\n  - -> 1   Tuần này tôi xin làm ở nhà một hôm được không?\nbefore: 50 of 55 among the ten candidates\nafter: 53 of 55 among the ten candidates"
+  ]
+ },
+ "8-4-lab": {
+  "bam": "d1f4ca4d30af8d",
+  "ra": [
+   "$ python3 stations.py\n['fine', 'fine', 'search', 'search', 'judge', 'silent', 'answer', 'fine', 'refused', 'spoke']\n[('search', 2), ('answer', 1), ('judge', 1), ('silent', 1), ('spoke', 1)]\n{'search': 6, 'judge': 5, 'answer': 5}",
+   "$ python3 stations.py\n['fine', 'fine', 'search', 'search', 'judge', 'silent', 'answer', 'fine', 'refused', 'spoke']\n[('search', 2), ('answer', 1), ('judge', 1), ('silent', 1), ('spoke', 1)]\n{'search': 6, 'judge': 5, 'answer': 5}"
+  ]
+ },
+ "8-5-chay": {
+  "bam": "86563445d0ccdf",
+  "ra": [
+   "$ uv run evaluate.py data/questions.csv last.json 2>/dev/null\nnormal       25 right, 2 nothing said, 1 wrong\ntyped badly  14 right, 1 nothing said, 1 partly\ndate         7 right, 2 wrong\naccess       2 right, 2 silent\nnot there    6 silent, 1 spoke\nright: 48 of 55  (95%: 76% to 94%)\nof the 7 others: 5 not found, 2 found\n$ uv run damage.py\n$ uv run evaluate.py data/questions.csv last.json 2>/dev/null || echo \"exit code $?\"\nnormal       17 broken, 11 not marked\ntyped badly  9 broken, 6 not marked, 1 nothing said\ndate         5 broken, 4 not marked\naccess       2 not marked, 2 silent\nnot there    5 silent, 2 broken\nNOT RELEASED:\n   33 broken: nothing has been measured\nexit code 1",
+   "$ uv run evaluate.py data/questions.csv last.json 2>/dev/null\nnormal       25 right, 2 nothing said, 1 wrong\ntyped badly  14 right, 1 nothing said, 1 partly\ndate         7 right, 2 wrong\naccess       2 right, 2 silent\nnot there    6 silent, 1 spoke\nright: 48 of 55  (95%: 76% to 94%)\nof the 7 others: 5 not found, 2 found\n$ uv run damage.py\n$ uv run evaluate.py data/questions.csv last.json 2>/dev/null || echo \"exit code $?\"\nnormal       17 broken, 11 not marked\ntyped badly  9 broken, 6 not marked, 1 nothing said\ndate         5 broken, 4 not marked\naccess       2 not marked, 2 silent\nnot there    5 silent, 2 broken\nNOT RELEASED:\n   33 broken: nothing has been measured\nexit code 1"
+  ]
+ },
+ "8-5-test": {
+  "bam": "2d12b0e61e79fa",
+  "ra": [
+   "$ uv run pytest -q test_evaluate.py\n..........                                                               [100%]\n10 passed in …s",
+   "$ uv run pytest -q test_evaluate.py\n..........                                                               [100%]\n10 passed in …s"
   ]
  }
 }

@@ -152,5 +152,7 @@ export default {
     'lnx-17-2-bang-tra-nhanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc-tra-cuu/17-02-bang-tra-nhanh-eaf74c9a.mp4' }, defaultVideoTrack: 'VI'},
     'lnx-17-3-hoc-lenh-moi-5-phut': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc/17-03-hoc-lenh-moi-5-phut-2096a804.mp4' }, defaultVideoTrack: 'VI'},
     'lnx-17-1-tam-lenh-con-thieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc/17-01-tam-lenh-con-thieu-a8b2329e.mp4' }, defaultVideoTrack: 'VI'},
+    'lnx-18-2-ai-cham-vao-may': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/18-kiem-soat-lenh-ai/18-02-ai-cham-vao-may-54ddef1b.mp4' }, defaultVideoTrack: 'VI' },
+    'lnx-18-3-mo-mot-lenh-dai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/18-kiem-soat-lenh-ai/18-03-mo-mot-lenh-dai-d6c8e9da.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

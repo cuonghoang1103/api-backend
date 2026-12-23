@@ -49,5 +49,6 @@ export default {
     'jgc-5-4-thong-bao-giao-dien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-04-thong-bao-giao-dien-73c9f54f.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-12-2-gitlab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-02-gitlab-43f66f43.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-12-1-jenkins': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-01-jenkins-61293d83.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-5-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-06-lab-jenkins-dam-xoa-dung-lai-292c0e8c.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

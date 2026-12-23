@@ -35,17 +35,17 @@ export default {
 <p>Slide 3–8 thuộc Bài 8.1, 9–15 thuộc 8.2, 16–20 thuộc 8.3, 21–25 thuộc 8.4 và 26–28 thuộc 8.5. Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 60 phút. Mọi log mới trên slide là THẬT: ghi ngày 24/09/2026 trên runner <code>ubuntu-24.04</code>, <code>macos-15</code> và <code>windows-2025</code> của GitHub, trong kho sân tập công khai <a href="https://github.com/cuonghoang1103/ga-san-tap" target="_blank" rel="noopener">cuonghoang1103/ga-san-tap</a>, nhánh <code>ch08-do</code>, cộng act 0.2.89 và Docker trên máy Mac M1 của khoá. Lịch sử của api-backend lấy từ các lệnh <code>gh</code> chỉ đọc.</p>
 </div>
 ${gallery('ga-08', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Bảng mã thoát kèm log thật'], [4, 'Một run, mười kiểu đỏ'], [5, '127 và 1: gõ sai lệnh, gõ sai script'],
-  [6, '126 và 2: thiếu chmod, thiếu fi'], [7, '134 kêu lên, 137 im lặng'], [8, 'Huỷ và hết giờ không có mã thoát'],
-  [9, 'Ba kiểu đỏ'], [10, '20 nhánh, 4 đỏ'], [11, 'Phân bố nhị thức'], [12, 'rerun --failed biến run thành xanh'],
-  [13, 'Test hẹn giờ phụ thuộc môi trường'], [14, 'Phụ thuộc thứ tự'], [15, 'api-backend: đỏ lặp cùng tên'],
-  [16, 'Runner đo thật'], [17, 'In trần heap trong job'], [18, 'act tái lập nhánh Node 20'],
-  [19, 'docker run cùng image'], [20, 'act làm được gì'],
-  [21, 'Cây quyết định đọc run đỏ'], [22, 'Đồ thị job: đỏ sớm nhất'], [23, 'gh run view --log-failed'],
-  [24, 'Dòng lỗi thật nằm phía trên'], [25, 'Chạy lại với debug'],
-  [26, 'Ba vòng của một bản vá'], [27, 'Kiểm bản vá theo thứ tự'], [28, 'Re-run chạy lại commit cũ'],
-  [29, 'Sai lầm hay gặp'], [30, 'Bảng tra nhanh'], [31, 'Thực hành chương 8'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The exit-code table, each row backed by a real log line from run 36011088172', 'Bảng mã thoát kèm log thật']], [4, ['One workflow, ten jobs, each failing a different way — the annotation already names the exit code', 'Một run, mười kiểu đỏ']], [5, ['A typo in a command name is 127 from the shell; a typo in an npm script name is 1 from npm', '127 và 1: gõ sai lệnh, gõ sai script']],
+  [6, ['Missing execute bit gives 126; a missing fi gives 2 — and the lines before the syntax error still ran', '126 và 2: thiếu chmod, thiếu fi']], [7, ['Exit 134 comes with a FATAL ERROR from V8; exit 137 comes with nothing — Docker has to tell you OOMKilled=true', '134 kêu lên, 137 im lặng']], [8, ['Cancel sends SIGINT first, SIGTERM after 7.5 s, then kills the tree 2.5 s later — and the log has no exit code', 'Huỷ và hết giờ không có mã thoát']],
+  [9, ['Real, probabilistic, order-dependent: three kinds of red, three different diagnoses', 'Ba kiểu đỏ']], [10, ['Twenty matrix legs running one 20% test: four red, scattered with no pattern', '20 nhánh, 4 đỏ']], [11, ['Binomial distribution for 20 runs at p = 0.2: four red is the single most likely outcome', 'Phân bố nhị thức']], [12, ['Re-running the failed legs turned the run green while the 20% bug stayed in the code', 'rerun --failed biến run thành xanh']],
+  [13, ['The same 50 ms timer test: 0/200 on the runner, 0/40 on the Mac, 26/40 in Docker on the Mac, 35/40 at --cpus 0.1', 'Test hẹn giờ phụ thuộc môi trường']], [14, ['The same test: green alone, red after its neighbour — five times out of five', 'Phụ thuộc thứ tự']], [15, ['api-backend, 18 August 2026: the same unit test red in eleven runs over about nine hours', 'api-backend: đỏ lặp cùng tên']],
+  [16, ['Measured on real runners: macOS has 7 GB and a default V8 heap ceiling of only 2,096 MB', 'Runner đo thật']], [17, ['One step prints the image, the architecture and the heap ceiling — ask the machine before guessing', 'In trần heap trong job']], [18, ['act reproduced the red Node 20 matrix leg on a laptop in about 45 seconds, with no push', 'act tái lập nhánh Node 20']],
+  [19, ['docker run with the failing leg’s image reproduces the error in seconds, and verifies each round of the fix', 'docker run cùng image']], [20, ['act for fast iteration on the workflow, docker run for reproducing a command, the runner for confirmation', 'act làm được gì']],
+  [21, ['The decision tree: annotation, first red job, red step, then the real error line above the bottom', 'Cây quyết định đọc run đỏ']], [22, ['Job graph of run 36011088185: one red matrix leg, two green, and two grey jobs that are only its consequence', 'Đồ thị job: đỏ sớm nhất']], [23, ['gh run view shows the red job and step with annotations; --log-failed prints only the failed steps', 'gh run view --log-failed']],
+  [24, ['A real 502-line log from api-backend: the failing test is at line 116, the bottom only says "# fail 1"', 'Dòng lỗi thật nằm phía trên']], [25, ['Re-running with --debug adds ##[debug] lines: how if: was evaluated, which defaults applied, which shell ran', 'Chạy lại với debug']],
+  [26, ['Three runs of one fix: fixing the first error exposed a second one, and only the third run was green', 'Ba vòng của một bản vá']], [27, ['Verify a fix: red locally, fix, green locally under the same condition, then push, then keep the condition in CI', 'Kiểm bản vá theo thứ tự']], [28, ['A re-run replays the old commit; only a new run on the fixed commit, after a local reproduction, is evidence', 'Re-run chạy lại commit cũ']],
+  [29, ['Common mistakes', 'Sai lầm hay gặp']], [30, ['Quick reference', 'Bảng tra nhanh']], [31, ['Chapter 8 practice', 'Thực hành chương 8']],
 ])}
 `,
     },

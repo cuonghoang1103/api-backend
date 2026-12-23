@@ -145,7 +145,7 @@ const L_da = {
 <tr><td>loan period</td><td>Book 14 · Magazine 7 · DVD 3 days</td><td>due date = working date + days of the item's type</td></tr>
 <tr><td>late fee per day</td><td>Book 2,000 · Magazine 1,000 · DVD 5,000đ</td><td>fine at return = policy(days late, fee per day)</td></tr>
 <tr><td>fee policy</td><td>Student: × 50% · Staff: first 2 late days free</td><td>14 days late (book, student) = 14,000đ · 11 days (book, staff) = 18,000đ</td></tr>
-<tr><td>card lock</td><td>debt <strong>&gt;</strong> 50,000đ</td><td>a locked member cannot borrow; exactly 50,000đ still can</td></tr>
+<tr><td>card lock</td><td>debt <strong>&gt;</strong> 50,000 VND</td><td>a locked member cannot borrow; exactly 50,000đ still can</td></tr>
 <tr><td>order of checks</td><td>locked → limit → no copy left</td><td>the message is the one of the first broken rule</td></tr>
 <tr><td>fine is stored</td><td>written once at return</td><td>changing a policy does not change past revenue</td></tr>
 <tr><td>working date</td><td>asked at start (Enter = today), menu 11 changes it</td><td>every date in the run comes from it — no hidden <code>now()</code> in the rules</td></tr>

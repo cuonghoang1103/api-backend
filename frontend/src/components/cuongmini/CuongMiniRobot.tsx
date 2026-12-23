@@ -52,7 +52,8 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
   /** Đang diễn chuyện vừa xảy ra thì mặt mũi theo chuyện đó, không theo trạng thái trả lời. */
   const mood: CamXucCuongMini = su && !dang ? 'thuong' : mood0;
   const h = { mood, viec: v, dang, khung }; const lung = dang === 'truot' && khung === 2; const M8 = 'var(--cmr-outline)';
-  const phang = tinh && !dang && !v && (mood === 'thuong' || mood === 'vui' || mood === 'vay'); // lúc nghỉ không có lớp nào xoay
+  /** Không có lớp nào cử động ⇒ gộp mọi lớp vào một svg. Dáng theo khung cũng vậy: mỗi bước của một trò là vẽ lại cả con, một svg nhẹ hơn mười lớp nhiều lần. */
+  const phang = !!dang || (tinh && !v && (mood === 'thuong' || mood === 'vui' || mood === 'vay'));
   const than = (
     <>
       {!dang && <Lop c="cmr-bong-chan"><ellipse cx="84" cy="158.5" rx="33" ry="4.6" fill={M8} opacity=".24" /></Lop>}

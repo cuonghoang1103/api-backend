@@ -20,7 +20,7 @@ export interface HinhProps { mood: CamXucCuongMini; viec: ViecRobot | null; dang
 /** Con đứng yên (avatar trong danh sách, có khi hàng trăm con) gộp mọi lớp vào MỘT svg cho nhẹ trang. */
 export const Phang = createContext(false);
 export const Hinh = ({ children }: { children: ReactNode }) => (useContext(Phang) ? <>{children}</> : <svg viewBox="0 0 168 165" focusable="false" aria-hidden>{children}</svg>);
-export const Bao = ({ c, children, style }: { c: string; children: ReactNode; style?: { transform: string } }) => (useContext(Phang) ? <g data-lop={c || undefined}>{children}</g> : <span className={c} style={style}>{children}</span>);
+export const Bao = ({ c, children, style }: { c: string; children: ReactNode; style?: { transform: string } }) => (useContext(Phang) ? <g data-lop={c || undefined} transform={style ? style.transform.replace('deg)', ' 84 104)') : undefined}>{children}</g> : <span className={c} style={style}>{children}</span>);
 export const Lop = ({ c, children }: { c: string; children: ReactNode }) => <Bao c={`cmr-lop ${c}`.trim()}><Hinh>{children}</Hinh></Bao>;
 
 const M = 'var(--cmr-eye)'; const NET = { stroke: M, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const;

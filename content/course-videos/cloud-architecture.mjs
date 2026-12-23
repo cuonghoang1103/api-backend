@@ -41,5 +41,8 @@ export default {
     'cloudarch-3-4-hybrid': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/03-mang-va-ket-noi/03-04-ket-noi-hybrid-471218cf.mp4' }, defaultVideoTrack: 'VI' },
     'cloudarch-1-5-trach-nhiem': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/01-nen-tang-kien-truc-dam-may/01-05-trach-nhiem-chia-se-d78a6de8.mp4' }, defaultVideoTrack: 'VI' },
     'cloudarch-4-1-cay-quyet-dinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/04-tinh-toan-va-nen-chay/04-01-cay-quyet-dinh-994a291f.mp4' }, defaultVideoTrack: 'VI' },
+    'cloudarch-2-1-vi-sao-nhieu-tk': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/02-da-tai-khoan-va-to-chuc/02-01-vi-sao-nhieu-tk-518602f6.mp4' }, defaultVideoTrack: 'VI' },
+    'cloudarch-4-5-nen-tang-noi-bo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/04-compute-va-nen-tang/04-05-nen-tang-noi-bo-45ba3644.mp4' }, defaultVideoTrack: 'VI' },
+    'cloudarch-4-3-serverless-kien-truc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/04-tinh-toan-va-nen-chay/04-03-serverless-kien-truc-baa43b4b.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

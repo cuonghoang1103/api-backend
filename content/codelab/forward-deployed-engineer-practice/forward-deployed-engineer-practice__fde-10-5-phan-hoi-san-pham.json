@@ -1,0 +1,189 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-10-5-phan-hoi-san-pham",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-10-5-phan-hoi-san-pham"
+  },
+  "exercises": [
+    {
+      "title": "What the product team should read first",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 14,
+      "points": 20,
+      "concepts": [
+        "COUNT DISTINCT",
+        "GROUP BY"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "postgresql",
+        "report",
+        "aggregate"
+      ],
+      "problemHtml": "<p>Use only notes with evidence (<code>times</code> is not NULL). For every <code>need</code> return <code>need, customers, happened, hours</code>: the number of <strong>different</strong> customers, how often it happened in total, and the hours lost in total. Order by customers (most first), then hours (most first), then need.</p>\n<p><b>Table</b> <code>notes(id, need, customer, times, hours_lost)</code>, from several FDEs. <code>times</code> says how often it really happened. It is NULL if somebody only had a wish.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Two notes from the same customer are still one customer.</li>\n  <li>A wish without evidence does not appear at all.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chỉ dùng ghi chú có bằng chứng (<code>times</code> khác NULL). Với mỗi <code>need</code>, trả về <code>need, customers, happened, hours</code>: số khách <strong>khác nhau</strong>, tổng số lần đã xảy ra, tổng số giờ đã mất. Sắp theo customers (nhiều trước), rồi hours (nhiều trước), rồi need.</p>\n<p><b>Bảng</b> <code>notes(id, need, customer, times, hours_lost)</code>, do nhiều FDE ghi. <code>times</code> là số lần chuyện đó thật sự xảy ra. Nó là NULL nếu chỉ có người mong muốn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Hai ghi chú của cùng một khách vẫn là một khách.</li>\n  <li>Mong muốn không có bằng chứng thì không xuất hiện.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "need                       | customers | happened | hours\n---------------------------+-----------+----------+------\nlog in with their accounts | 3         | 3        | 27   \nstop drafts for one group  | 2         | 27       | 7.5  ",
+          "explanation": "Expected result of check \"Notes of several FDEs\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Ghi chú của nhiều FDE\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "First throw out the wishes with <code>WHERE</code>.|||Bỏ các mong muốn ra trước bằng <code>WHERE</code>.",
+        "<code>COUNT(DISTINCT …)</code> counts each customer once.|||<code>COUNT(DISTINCT …)</code> đếm mỗi khách một lần.",
+        "Three sort keys: <code>ORDER BY … DESC, … DESC, need</code>.|||Ba khoá sắp xếp: <code>ORDER BY … DESC, … DESC, need</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "phan-hoi-mini.sql",
+          "language": "sql",
+          "code": "-- phan-hoi-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- phan-hoi-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE notes (id int PRIMARY KEY, need text, customer text, times int, hours_lost numeric);\nINSERT INTO notes VALUES\n (1, 'stop drafts for one group', 'co-trang', 18, 4), (2, 'stop drafts for one group', 'warehouse-hn', 6, 2.5), (3, 'log in with their accounts', 'co-trang', 1, 3), (4, 'log in with their accounts', 'bank-dn', 1, 16), (5, 'log in with their accounts', 'school-hue', 1, 8),\n (6, 'blue button', 'co-trang', NULL, NULL), (7, 'dark mode', 'co-trang', NULL, NULL), (8, 'dark mode', 'school-hue', NULL, NULL), (9, 'stop drafts for one group', 'co-trang', 3, 1);\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT need,\n       COUNT(DISTINCT customer)::int AS customers,\n       SUM(times)::int AS happened,\n       SUM(hours_lost) AS hours\nFROM notes\nWHERE times IS NOT NULL\nGROUP BY need\nORDER BY customers DESC, hours DESC, need;\n"
+        },
+        {
+          "name": "phan-hoi-mini.sql",
+          "language": "sql",
+          "code": "-- phan-hoi-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- phan-hoi-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE notes (id int PRIMARY KEY, need text, customer text, times int, hours_lost numeric);\nINSERT INTO notes VALUES\n (1, 'stop drafts for one group', 'co-trang', 18, 4), (2, 'stop drafts for one group', 'warehouse-hn', 6, 2.5), (3, 'log in with their accounts', 'co-trang', 1, 3), (4, 'log in with their accounts', 'bank-dn', 1, 16), (5, 'log in with their accounts', 'school-hue', 1, 8),\n (6, 'blue button', 'co-trang', NULL, NULL), (7, 'dark mode', 'co-trang', NULL, NULL), (8, 'dark mode', 'school-hue', NULL, NULL), (9, 'stop drafts for one group', 'co-trang', 3, 1);\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Your own need does not come first here. You see why the product team chose the other one, and what yours is missing: a third customer.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở đây yêu cầu của chính bạn không đứng đầu. Bạn thấy vì sao nhóm sản phẩm chọn cái kia, và yêu cầu của mình còn thiếu gì: khách thứ ba.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pg",
+        "csdl": "CREATE TABLE notes (id int PRIMARY KEY, need text, customer text, times int, hours_lost numeric);\nINSERT INTO notes VALUES\n (1, 'stop drafts for one group', 'co-trang', 18, 4), (2, 'stop drafts for one group', 'warehouse-hn', 6, 2.5), (3, 'log in with their accounts', 'co-trang', 1, 3), (4, 'log in with their accounts', 'bank-dn', 1, 16), (5, 'log in with their accounts', 'school-hue', 1, 8),\n (6, 'blue button', 'co-trang', NULL, NULL), (7, 'dark mode', 'co-trang', NULL, NULL), (8, 'dark mode', 'school-hue', NULL, NULL), (9, 'stop drafts for one group', 'co-trang', 3, 1);",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Notes of several FDEs|||Ghi chú của nhiều FDE",
+            "mongDoi": {
+              "cot": [
+                "need",
+                "customers",
+                "happened",
+                "hours"
+              ],
+              "hang": [
+                [
+                  "log in with their accounts",
+                  3,
+                  3,
+                  27
+                ],
+                [
+                  "stop drafts for one group",
+                  2,
+                  27,
+                  7.5
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "The loudest customer writes ten times|||Khách ồn nhất ghi mười lần",
+            "an": true,
+            "themCsdl": "INSERT INTO notes SELECT 100 + g, 'export to excel', 'bank-dn', 1, 0.5 FROM generate_series(1, 10) g",
+            "mongDoi": {
+              "cot": [
+                "need",
+                "customers",
+                "happened",
+                "hours"
+              ],
+              "hang": [
+                [
+                  "log in with their accounts",
+                  3,
+                  3,
+                  27
+                ],
+                [
+                  "stop drafts for one group",
+                  2,
+                  27,
+                  7.5
+                ],
+                [
+                  "export to excel",
+                  1,
+                  10,
+                  5
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A wish gets evidence|||Một mong muốn có thêm bằng chứng",
+            "an": true,
+            "themCsdl": "INSERT INTO notes VALUES (30, 'dark mode', 'night-shift', 2, 0.5)",
+            "mongDoi": {
+              "cot": [
+                "need",
+                "customers",
+                "happened",
+                "hours"
+              ],
+              "hang": [
+                [
+                  "log in with their accounts",
+                  3,
+                  3,
+                  27
+                ],
+                [
+                  "stop drafts for one group",
+                  2,
+                  27,
+                  7.5
+                ],
+                [
+                  "dark mode",
+                  1,
+                  2,
+                  0.5
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pg",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting notes instead of customers: whoever writes most, wins.|||Đếm ghi chú thay vì đếm khách: ai viết nhiều nhất thì thắng."
+        },
+        {
+          "loi": "Sorting by <code>happened</code> only. Eighteen small things at one customer beat a locked door at three.|||Chỉ sắp theo <code>happened</code>. Mười tám chuyện nhỏ ở một khách sẽ thắng một cánh cửa khoá ở ba khách."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "evidence",
+          "vi": "bằng chứng"
+        }
+      ]
+    }
+  ]
+}

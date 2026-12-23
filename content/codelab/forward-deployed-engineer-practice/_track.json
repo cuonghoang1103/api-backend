@@ -33,6 +33,10 @@
     { "slug": "fde-9-1-demo", "name": "9.1 Three minutes are three minutes", "level": "INTERMEDIATE", "description": "Luyện: tìm cảnh quá giờ từ số chữ, tốc độ nói và việc tay làm" },
     { "slug": "fde-9-2-cap-nhat-tuan", "name": "9.2 One set of numbers", "level": "INTERMEDIATE", "description": "Luyện: soát ba tin nhắn, tìm con số không có trong bảng" },
     { "slug": "fde-9-3-hop", "name": "9.3 Both sides on one table", "level": "INTERMEDIATE", "description": "Luyện: đếm có điều kiện cho hai phòng, không bỏ sót đơn chưa có lượt quét" },
-    { "slug": "fde-9-5-o-cho-khach", "name": "9.5 Ten small promises", "level": "INTERMEDIATE", "description": "Luyện: lọc và sắp những lời đã hứa sắp tới hạn" }
+    { "slug": "fde-9-5-o-cho-khach", "name": "9.5 Ten small promises", "level": "INTERMEDIATE", "description": "Luyện: lọc và sắp những lời đã hứa sắp tới hạn" },
+    { "slug": "fde-10-2-co-dung-that-khong", "name": "10.2 Sent without reading", "level": "INTERMEDIATE", "description": "Luyện: đếm câu nháp gửi đi quá nhanh để kịp đọc, theo tuần, không nêu tên" },
+    { "slug": "fde-10-3-ban-giao", "name": "10.3 Nobody has it", "level": "INTERMEDIATE", "description": "Luyện: tìm việc chưa có người giữ thật và người thay thật" },
+    { "slug": "fde-10-4-playbook", "name": "10.4 The third time", "level": "INTERMEDIATE", "description": "Luyện: đếm khách khác nhau để biết phần nào đáng làm bản chung" },
+    { "slug": "fde-10-5-phan-hoi-san-pham", "name": "10.5 Evidence, not wishes", "level": "INTERMEDIATE", "description": "Luyện: xếp yêu cầu theo bằng chứng, bỏ mong muốn không có số" }
   ]
 }

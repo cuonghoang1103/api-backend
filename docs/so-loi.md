@@ -32,6 +32,12 @@
 - **Cách sửa:** `phongThi/phong.module.css` cho p, li, div trong đề, phương án và lời giải kế thừa cỡ, dòng và độ đậm.
 - **Ảnh hưởng:** mọi câu chữ có thẻ <p> trong phòng thi; không đụng trang khác.
 - **Bài học:** đo `getComputedStyle` của chính thẻ chữ, đừng đo khung bọc ngoài.
+### 23/12/2026 — Khoá Redis — ngưỡng dọn khoá hết hạn ghi 25%, từ Redis 6 là 10% (TTL10P2312)
+- **Triệu chứng:** bài 2.2 và lời giải đề PT1 ghi "hơn 25% mẫu đã hết hạn thì làm lại ngay".
+- **Nguyên nhân:** 25% là mức của Redis 5 trở về trước. Trong `src/expire.c` bản 7.4: `ACTIVE_EXPIRE_CYCLE_ACCEPTABLE_STALE 10`.
+- **Cách sửa:** sửa bài 2.2 hai thứ tiếng và lời giải PT1. Video bài 2.2 vẫn nói "một phần tư", chưa thu lại.
+- **Ảnh hưởng:** chỉ con số; cơ chế trong bài đúng.
+- **Bài học:** con số nội bộ của phần mềm thì đọc mã nguồn đúng phiên bản đang dạy, đừng lấy từ tài liệu cũ.
 
 ### 23/12/2026 — Đề thi — câu "dựng lại" từ ảnh bị cắt: phương án tự đặt, con số tự đoán, có câu đáp án sai theo (DUNGLAI2312)
 - **Triệu chứng:** 335 câu bị nghi; lời giải tự ghi "reconstructed", "cut off in the screenshot". Ví dụ PRO192 D29#2: lớp Person trong ảnh không có hàm dựng, người soạn tự thêm vào nên đáp án thành `super(name)`.
@@ -196,6 +202,20 @@
 - **Cách sửa:** luật dựng lớp nằm ở một hàm có test (`lopMuaCanDung`); viết lớp riêng cho giao diện mới (`components/chuDeMua/v2`): tuyết, tuyết đọng, Noel, Năm mới, âm thanh.
 - **Ảnh hưởng:** công tắc trong admin vô tác dụng từ 06/12 tới 23/12.
 - **Bài học:** tắt một tính năng ở giao diện mới thì tắt luôn công tắc của nó, hoặc ghi rõ ở màn quản trị là đang không chạy.
+
+### 23/12/2026 — Khoá FDE Chương 10 — bài về đo lường kể một xu hướng không có trong bảng của chính nó (FDEXUHUONG2312)
+- **Triệu chứng:** bài 10.2 viết "con số chất lượng đẹp hơn bao giờ hết" trong khi bảng ghi 78, 84, 78, 81, 83; bài 10.4 đọc 48% thành "một nửa số dòng không biết gì về đơn hàng"; Lab 10 giao thiếu `cotrang.db`, `bac.json` nên người bạn không bật được trang.
+- **Nguyên nhân:** viết câu chuyện theo ý định của bộ sinh dữ liệu (`nam_tuan.py`), không đọc lại kết quả; danh sách tệp viết theo trí nhớ, chưa ai đi thử một lượt.
+- **Cách sửa:** viết lại theo điều đổi thật (nhìn từ 8 giây: 75 xuống 53), nguyên nhân ghi là phỏng đoán; `so_lieu.py` có assert cho ba điều bài dựa vào; `sinh_10.py` chạy đúng danh sách của lab với cả hai loại gói, và dựng lại máy chết chỉ từ ổ USB.
+- **Ảnh hưởng:** chưa lên web; nếu lên thì bài dạy đo cho thật lại làm mẫu một kết luận sai.
+- **Bài học:** viết xong thì đặt từng câu kết luận cạnh đúng dòng số của nó; điều câu chuyện dựa vào phải thành assert.
+
+### 23/12/2026 — Khoá FDE Chương 9 — chương trình chuẩn bị demo nói "KHÔNG CÓ câu nháp" khi câu nháp chỉ đang bị ẩn (FDEAN2312)
+- **Triệu chứng:** người học đã sửa mã theo Chương 8 rồi chạy `chuan_bi_demo.py`: phiếu nào cũng "KHÔNG CÓ câu nháp", dù tệp nháp đủ 20 câu.
+- **Nguyên nhân:** từ bản 1.1, `kho_duyet.giu_phieu` ẩn câu nháp khi thiếu `bac.json`; chương trình gộp "chưa soạn" với "bị ẩn" làm một. Bộ thử chỉ chạy trên mã bản 1.0 nên không lộ.
+- **Cách sửa:** `mo_phieu()` so với cột `nhap` trong bảng, bị ẩn thì dừng và chỉ cách tạo `bac.json`; `sinh_10.py` thử thêm trên bản đã sửa tới 1.2.
+- **Ảnh hưởng:** chưa lên web; Lab 9 và bài 10.1 sẽ kẹt mà không rõ vì sao.
+- **Bài học:** lab chương sau phải thử trên thư mục của người học đã làm hết chương trước, không chỉ trên thư mục mới tinh.
 
 ### 23/12/2026 — Khoá FDE Chương 9 — trang luyện nói vẫn ghi âm sau khi đổi nhóm câu, nút dừng biến mất (FDEMIC2312)
 - **Triệu chứng:** bấm "Ghi âm" rồi bấm nhóm khác, "Che tiếng Anh" hoặc "Bốc 10 câu": micro vẫn sáng, trang không còn nút nào để dừng.

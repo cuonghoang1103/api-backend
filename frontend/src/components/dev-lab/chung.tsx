@@ -22,9 +22,10 @@ export const PhimTat = ({ lang }: { lang: Lang }) => (
 );
 
 const TU_JS = /('(?:[^'\\]|\\.)*')|\b(function|return|const|let|async|await)\b/g;
-const TU_SQL = /('(?:[^'\\]|\\.)*')|\b(SELECT|FROM|LEFT JOIN|INNER JOIN|JOIN|ON|WHERE|GROUP BY|ORDER BY|LIMIT|CREATE INDEX)\b/g;
+const TU_SQL = /('(?:[^'\\]|\\.)*')|\b(SELECT|FROM|LEFT JOIN|INNER JOIN|JOIN|ON|WHERE|GROUP BY|ORDER BY|LIMIT|CREATE INDEX|BEGIN|COMMIT|ROLLBACK|ISOLATION LEVEL|REPEATABLE READ|UPDATE|SET|FOR UPDATE|VACUUM|VERBOSE)\b/g;
 const TU_PY = /('(?:[^'\\]|\\.)*')|\b(def|return|import|from|for|in|is|not|if|else|print|None|True|False)\b/g;
-const TU = { js: TU_JS, sql: TU_SQL, py: TU_PY };
+const TU_JAVA = /("(?:[^"\\]|\\.)*")|(@\w+|\b(?:class|final|static|void|return|new|int|this)\b)/g;
+const TU = { js: TU_JS, sql: TU_SQL, py: TU_PY, java: TU_JAVA };
 export function toMau(dong: string, loai: keyof typeof TU): ReactNode[] {
   const ra: ReactNode[] = []; let cuoi = 0;
   for (const m of Array.from(dong.matchAll(TU[loai]))) {
@@ -32,10 +33,11 @@ export function toMau(dong: string, loai: keyof typeof TU): ReactNode[] {
   }
   ra.push(dong.slice(cuoi)); return ra;
 }
-export function Ma({ src, loai, ln, tour }: { src: string; loai: keyof typeof TU; ln?: number | null; tour?: string }) {
+/** `ai`: nhiều luồng cùng chạy ⇒ dòng nào đang có ai (chữ rỗng: chỉ tô dòng). */
+export function Ma({ src, loai, ln, tour, ai }: { src: string; loai: keyof typeof TU; ln?: number | null; tour?: string; ai?: Record<number, string> }) {
   return (
     <pre className={d.ma} data-tour={tour} tabIndex={0}>
-      {src.split('\n').map((x, i) => <div key={i} className={cx(d.dong, ln === i + 1 && d.dongBat)} aria-current={ln === i + 1 ? 'step' : undefined}><span aria-hidden>{i + 1}</span><span>{toMau(x, loai)}</span></div>)}
+      {src.split('\n').map((x, i) => <div key={i} className={cx(d.dong, (ln === i + 1 || ai?.[i + 1] !== undefined) && d.dongBat)} aria-current={ln === i + 1 || ai?.[i + 1] !== undefined ? 'step' : undefined}><span aria-hidden>{i + 1}</span><span>{toMau(x, loai)}{ai?.[i + 1] && <em className={d.maAi}>{ai[i + 1]}</em>}</span></div>)}
     </pre>
   );
 }

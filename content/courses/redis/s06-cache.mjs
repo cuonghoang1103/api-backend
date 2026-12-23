@@ -5,6 +5,8 @@
  * < > trong code → &lt; &gt;; & → &amp;. Khối .out đóng bằng </div>. KHÔNG dùng <svg>.
  * Gạch chéo ngược PHẢI viết đôi (\\n), xem scripts/course-content-check.mjs.
  */
+import { labEmbed } from '../../_labs.mjs';
+
 const REF = '?ref=%2Fcourses%2Fredis%2Flearn&reflabel=Redis';
 
 export default {
@@ -532,6 +534,9 @@ t=15s  cache hits 37109  db queries 200   p99 1204ms     ← DB pool exhausted
 totals: 194236 hits, 582 db queries for 4 distinct recomputes</div>
 <div class="callout warn"><strong>582 database queries to compute four values.</strong> Every one of those 200 clients checked the cache in the same millisecond, every one of them missed, and every one of them dutifully went to the database — which is exactly what cache-aside says to do. Nothing here is a bug. The pattern has no notion that 199 of those queries are redundant, and at scale that redundancy is the outage: the connection pool fills, queries queue, latency climbs, and the requests that are queuing are <em>also</em> holding the cache-fill they were going to write.</div>
 
+<p>Now slowly, with three requests instead of two hundred.</p>
+${labEmbed('dev-lab', 'ttl', 'stampede', 'en', 'three requests in the moment the key expires')}
+
 <h3>Three causes, three fixes</h3>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">1 · Synchronised expiry — a thousand keys, one deadline</span><span class="lz-lnote">A deploy, a warm-up script or a bulk import writes ten thousand keys in the same second with <code>EX 3600</code>. An hour later they all expire in the same second. Nothing is hot, no single key is a problem, and yet the database gets ten thousand simultaneous queries. <strong>Fix: jitter.</strong> One line.</span></div>
@@ -586,6 +591,9 @@ await redis.set(key, value, { EX: ttl });</code></pre>
   <div class="lz-step"><span class="lz-k">Losers must not block forever</span><span class="lz-t">wait briefly, re-check, then just do the work</span><span class="lz-d">A waiter that loops until the lock frees turns a slow loader into a pile-up of parked requests. Waiting 50 ms and then falling through costs you a few duplicate queries in the worst case and bounds your latency in all cases.</span></div>
   <div class="lz-step"><span class="lz-k">This is not a distributed lock</span><span class="lz-t">and it does not need to be</span><span class="lz-d">Correctness here means "usually one query instead of two hundred", not "exactly one, guaranteed". A few duplicate recomputes are harmless. If you need real mutual exclusion for correctness — money, inventory — that is a different and much harder problem (Chapter 7).</span></div>
 </div>
+
+<p>The same three requests as before, now with the lock in front of the database.</p>
+${labEmbed('dev-lab', 'ttl', 'lock', 'en', 'SET … NX lets one request through')}
 
 <h3>Fix C — probabilistic early recompute</h3>
 <pre><code class="language-javascript"><span class="tok-comment">// Store the value WITH how long it took to compute and when it expires</span>
@@ -671,6 +679,9 @@ t=15s  cache hits 37109  db queries 200   p99 1204ms     ← cạn gáo kết n�
 totals: 194236 hits, 582 db queries for 4 distinct recomputes</div>
 <div class="callout warn"><strong>582 truy vấn cơ sở dữ liệu để tính ra bốn giá trị.</strong> Cả 200 khách đó đều kiểm bộ đệm trong cùng một mili giây, đều trượt, và đều ngoan ngoãn đi xuống cơ sở dữ liệu — vốn đúng là điều cache-aside bảo phải làm. Không có gì ở đây là lỗi cả. Cái khuôn này không có khái niệm rằng 199 trong số các truy vấn đó là thừa, và ở quy mô lớn thì phần thừa ấy chính là sự cố: gáo kết nối đầy lên, truy vấn xếp hàng, độ trễ leo dốc, và những yêu cầu đang xếp hàng ấy <em>đồng thời</em> đang ôm luôn cái phần nạp bộ đệm mà chúng định ghi.</div>
 
+<p>Giờ đi chậm lại, với ba request thay vì hai trăm.</p>
+${labEmbed('dev-lab', 'ttl', 'stampede', 'vi', 'ba request tới đúng lúc khoá hết hạn')}
+
 <h3>Ba nguyên nhân, ba cách chữa</h3>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">1 · Hết hạn đồng loạt — một nghìn khoá, một cái hạn</span><span class="lz-lnote">Một lần deploy, một script làm ấm hay một lần nhập hàng loạt ghi mười nghìn khoá trong cùng một giây với <code>EX 3600</code>. Một tiếng sau chúng cùng hết hạn trong cùng một giây. Chẳng có gì nóng cả, chẳng khoá đơn lẻ nào là vấn đề, vậy mà cơ sở dữ liệu nhận mười nghìn truy vấn đồng thời. <strong>Chữa: rắc nhiễu.</strong> Một dòng.</span></div>
@@ -725,6 +736,9 @@ await redis.set(key, value, { EX: ttl });</code></pre>
   <div class="lz-step"><span class="lz-k">Kẻ thua không được chờ mãi</span><span class="lz-t">chờ chút, kiểm lại, rồi cứ làm việc luôn</span><span class="lz-d">Một bên chờ mà lặp cho tới khi khoá được nhả sẽ biến một hàm nạp chậm thành một đống yêu cầu bị đỗ lại. Chờ 50 ms rồi đi thẳng thì tệ nhất là tốn vài truy vấn trùng lặp, và bù lại nó chặn trên độ trễ của bạn trong mọi trường hợp.</span></div>
   <div class="lz-step"><span class="lz-k">Đây không phải khoá phân tán</span><span class="lz-t">và nó không cần phải là thế</span><span class="lz-d">Đúng đắn ở đây nghĩa là "thường thì một truy vấn thay vì hai trăm", chứ không phải "đúng một, có bảo đảm". Vài lượt tính lại trùng nhau thì vô hại. Nếu bạn cần loại trừ lẫn nhau thật sự để giữ tính đúng đắn — tiền bạc, tồn kho — thì đó là một bài toán khác và khó hơn nhiều (Chương 7).</span></div>
 </div>
+
+<p>Vẫn ba request lúc nãy, giờ có thêm cái khoá đứng trước cơ sở dữ liệu.</p>
+${labEmbed('dev-lab', 'ttl', 'lock', 'vi', 'SET … NX chỉ cho một request đi qua')}
 
 <h3>Cách C — tính lại sớm theo xác suất</h3>
 <pre><code class="language-javascript"><span class="tok-comment">// Lưu giá trị KÈM thời gian tính ra nó và mốc nó hết hạn</span>
@@ -830,6 +844,9 @@ await redis.unlink(&#96;product:\${id}&#96;).catch(logAndContinue);</code></pre>
 </div>
 <div class="callout"><strong>How worried to be: it needs a reader to be slower than an entire write transaction, in a window that opens only on a miss.</strong> In practice that is rare — the reader has to stall between its SELECT and its SET for longer than W takes to commit and delete. It is not <em>never</em>: a GC pause, a slow serialisation step, or an oversubscribed container will do it. And the consequence is bounded by the TTL, which is precisely why Lesson 6.2 insists the TTL stays as a backstop even when you invalidate explicitly. For most applications, "rare and bounded by 300 seconds" is the right amount of wrong. When it is not, you have three real options, below.</div>
 
+<p>Here are the four moments one after the other. W does everything right, and still the old price wins.</p>
+${labEmbed('dev-lab', 'ttl', 'race', 'en', 'a slow reader brings the old price back')}
+
 <h3>Three ways to close it further</h3>
 <pre><code class="language-typescript"><span class="tok-comment">// 1 · Delayed double delete — cheap, covers the T3 write-back</span>
 await db.product.update({ where: { id }, data });
@@ -933,6 +950,9 @@ await redis.unlink(&#96;product:\${id}&#96;).catch(logAndContinue);</code></pre>
   <div class="lz-step"><span class="lz-k">T3 · R cuối cùng cũng ghi giá trị ôi của nó</span><span class="lz-t">SET product:42 129900 EX 300</span><span class="lz-d">Bộ đệm giờ giữ một cái giá mà cơ sở dữ liệu không còn dùng kể từ T2, và nó sẽ giữ suốt trọn TTL. Không lỗi, không dòng nhật ký, không cảnh báo. Đây là cái cửa sổ, và là cửa sổ duy nhất mà thứ tự tốt nhất còn để hở.</span></div>
 </div>
 <div class="callout"><strong>Lo tới mức nào: nó đòi một bên đọc phải chậm hơn cả một giao dịch ghi trọn vẹn, trong một cửa sổ chỉ mở ra khi có trượt.</strong> Trong thực tế chuyện đó hiếm — bên đọc phải khựng lại giữa lệnh SELECT và lệnh SET của nó lâu hơn thời gian W ghi nhận rồi xoá. Nhưng không phải <em>không bao giờ</em>: một nhịp dọn rác, một bước tuần tự hoá chậm, hay một container bị nhồi quá tải là đủ. Và hậu quả bị chặn trên bởi TTL, đó chính xác là lý do Bài 6.2 nhất quyết bắt giữ TTL làm lưới đỡ kể cả khi bạn đã vô hiệu hoá tường minh. Với phần lớn ứng dụng thì "hiếm và bị chặn trong 300 giây" là mức sai vừa phải. Khi nó không vừa phải, bạn có ba lựa chọn thật, ngay dưới.</div>
+
+<p>Bốn khoảnh khắc đó, đi lần lượt. W làm đúng hết, vậy mà giá cũ vẫn thắng.</p>
+${labEmbed('dev-lab', 'ttl', 'race', 'vi', 'một người đọc chậm mang giá cũ quay lại')}
 
 <h3>Ba cách thu hẹp nó thêm</h3>
 <pre><code class="language-typescript"><span class="tok-comment">// 1 · Xoá hai lần có trễ — rẻ, phủ được lượt ghi ngược ở T3</span>

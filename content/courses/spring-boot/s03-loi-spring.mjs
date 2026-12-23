@@ -5,6 +5,7 @@
  * lab/c3/lab3/{starter,giai}; Java/Node thuần: ~/.rtq-sb/c3/w ; output: ~/.rtq-sb/c3/o.
  * Các hằng MA.. / OUT.. / YML.. sinh bằng scratchpad/sb/tam/s03/build.sh + gen-ma.mjs (chuỗi JSON).
  */
+import { labEmbed } from '../../_labs.mjs';
 import { java, yml, xml, out, tl, giai } from './_chung.mjs';
 
 // ===== Bài 3.1 =====
@@ -782,6 +783,12 @@ ${OUT34_LIFE}
   <li><strong>Destroy callbacks need a graceful shutdown.</strong> <code>ctx.close()</code>, Ctrl+C and <code>docker stop</code> (SIGTERM) run them; <code>kill -9</code> or an out-of-memory kill (exit 137, lesson 2.6) does not. Never rely on <code>@PreDestroy</code> alone to save important data.</li>
 </ul>
 
+<p>The steps you meet every day, on one small class. Guess first what the constructor prints.</p>
+${labEmbed('dev-lab', 'bean', 'start', 'en', 'constructor, injection, @PostConstruct, proxy')}
+
+<p>And the other end of its life: what is saved when the process is asked to stop, and what when it is killed.</p>
+${labEmbed('dev-lab', 'bean', 'stop', 'en', '@PreDestroy with kill and with kill −9')}
+
 <h3>Scopes: how many instances?</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">singleton (default)</span><span class="v">One per container, shared by every thread. 95% of beans: services, repositories, controllers.</span></div>
@@ -793,6 +800,8 @@ ${OUT34_LIFE}
 
 <h3>The prototype-in-singleton trap</h3>
 <p>The output line <code>prototype injected into singleton: 1, 1</code> surprises everyone once. <code>CartHolder</code> is a singleton, built once, so its constructor received <em>one</em> <code>Cart</code> — forever. "Prototype" only means the container makes a new one <em>each time it is asked</em>, and it was asked only once. Ask the container on every use instead: <code>ObjectProvider&lt;Cart&gt;.getObject()</code> returned 2, then 3. (Alternatives: a <code>@Lookup</code> method, or a scoped proxy as below.)</p>
+
+${labEmbed('dev-lab', 'bean', 'proto', 'en', 'one Cart in the field, a new Cart from ObjectProvider')}
 
 <h3>Request scope through a proxy</h3>
 <p>How can a singleton controller hold a request-scoped bean when the request does not exist yet at startup? Spring injects a <strong>scoped proxy</strong>: a stand-in that, on every method call, finds the instance belonging to the current request.</p>
@@ -809,6 +818,9 @@ ${OUT34_LEAK}
 <p>182 of 200 students received someone else's profile (192 and 188 in two more runs); the fixed version, using a local variable, was wrong 0 times in all three. Tomcat serves requests on up to 200 threads, and they all share the one controller object — the field is a single whiteboard every receptionist writes on. Local variables live on each thread's own stack. The rule: <strong>singleton beans hold only dependencies and configuration (final fields), never per-request or per-user data.</strong> Per-request data goes in parameters, local variables, or a request-scoped bean.</p>
 <p>Node.js developers are not immune. One thread, but every <code>await</code> lets other requests run in between — a module-level variable behaves exactly like the singleton field:</p>
 ${OUT34_NODE}
+
+<p>Here are two of those requests, line by line.</p>
+${labEmbed('dev-lab', 'bean', 'shared', 'en', 'two requests write into the same field')}
 
 <h3>🕵️ Real incident — Steam, 25 December 2015</h3>
 <div class="callout warn"><p>On Christmas Day 2015, while Steam was under a DoS attack, a new <strong>caching configuration</strong> was deployed that wrongly cached pages generated for logged-in users. For about an hour and a half (11:50–13:20 PST), users who opened account pages could be served a page built for <em>another</em> user — Valve estimated about <strong>34,000</strong> users' pages were shown to others, with billing and email addresses and partial card digits; full card numbers and passwords were not exposed. It was not a Spring bean, but it is the same bug class as our measurement: per-user data stored in a place shared by everyone.</p>
@@ -913,6 +925,12 @@ ${OUT34_LIFE}
   <li><strong>Callback huỷ cần tắt êm.</strong> <code>ctx.close()</code>, Ctrl+C và <code>docker stop</code> (SIGTERM) chạy chúng; <code>kill -9</code> hay bị giết vì hết bộ nhớ (exit 137, bài 2.6) thì không. Đừng bao giờ chỉ dựa vào <code>@PreDestroy</code> để lưu dữ liệu quan trọng.</li>
 </ul>
 
+<p>Những bước bạn gặp hằng ngày, trên một lớp nhỏ. Đoán trước xem constructor in ra gì.</p>
+${labEmbed('dev-lab', 'bean', 'start', 'vi', 'constructor, tiêm phụ thuộc, @PostConstruct, proxy')}
+
+<p>Và đầu kia của vòng đời: tiến trình được bảo dừng thì lưu được gì, bị giết thì lưu được gì.</p>
+${labEmbed('dev-lab', 'bean', 'stop', 'vi', '@PreDestroy khi kill và khi kill −9')}
+
 <h3>Scope: bao nhiêu thể hiện?</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">singleton (mặc định)</span><span class="v">Một cái mỗi container, mọi luồng dùng chung. 95% bean: service, repository, controller.</span></div>
@@ -924,6 +942,8 @@ ${OUT34_LIFE}
 
 <h3>Bẫy prototype trong singleton</h3>
 <p>Dòng output <code>prototype injected into singleton: 1, 1</code> làm ai cũng bất ngờ một lần. <code>CartHolder</code> là singleton, dựng một lần, nên constructor của nó nhận <em>một</em> <code>Cart</code> — mãi mãi. "Prototype" chỉ có nghĩa container tạo cái mới <em>mỗi lần được hỏi</em>, và nó chỉ được hỏi một lần. Hãy hỏi container ở mỗi lần dùng: <code>ObjectProvider&lt;Cart&gt;.getObject()</code> trả 2, rồi 3. (Cách khác: hàm <code>@Lookup</code>, hoặc scoped proxy như dưới đây.)</p>
+
+${labEmbed('dev-lab', 'bean', 'proto', 'vi', 'một Cart nằm trong trường, một Cart mới từ ObjectProvider')}
 
 <h3>Scope request qua proxy</h3>
 <p>Làm sao một controller singleton giữ được bean scope request khi lúc khởi động chưa có request nào? Spring tiêm một <strong>scoped proxy</strong>: kẻ đứng thay, ở mỗi lần gọi hàm sẽ tìm thể hiện thuộc về request hiện tại.</p>
@@ -940,6 +960,9 @@ ${OUT34_LEAK}
 <p>182 trên 200 sinh viên nhận hồ sơ của người khác (hai lần chạy nữa: 192 và 188); bản đã sửa, dùng biến cục bộ, sai 0 lần trong cả ba. Tomcat phục vụ request trên tối đa 200 luồng, và tất cả dùng chung một đối tượng controller — field là một tấm bảng duy nhất mà mọi lễ tân cùng viết lên. Biến cục bộ nằm trên stack riêng của từng luồng. Luật: <strong>bean singleton chỉ giữ phụ thuộc và cấu hình (field final), không bao giờ giữ dữ liệu của từng request hay từng người dùng.</strong> Dữ liệu theo request đi qua tham số, biến cục bộ, hoặc bean scope request.</p>
 <p>Lập trình viên Node.js cũng không miễn nhiễm. Chỉ một luồng, nhưng mỗi <code>await</code> cho request khác chạy xen vào — biến cấp module cư xử y như field của singleton:</p>
 ${OUT34_NODE}
+
+<p>Đây là hai trong số các request đó, đi từng dòng một.</p>
+${labEmbed('dev-lab', 'bean', 'shared', 'vi', 'hai request ghi vào cùng một trường')}
 
 <h3>🕵️ Sự cố thật — Steam, 25/12/2015</h3>
 <div class="callout warn"><p>Ngày Giáng sinh 2015, khi Steam đang bị tấn công từ chối dịch vụ, một <strong>cấu hình cache</strong> mới được triển khai và cache nhầm các trang tạo cho người dùng đã đăng nhập. Trong khoảng một tiếng rưỡi (11:50–13:20 giờ Thái Bình Dương), người mở trang tài khoản có thể nhận trang dựng cho <em>người khác</em> — Valve ước tính trang của khoảng <strong>34 000</strong> người dùng bị hiện cho người khác, có địa chỉ thanh toán, email và vài số cuối thẻ; số thẻ đầy đủ và mật khẩu không bị lộ. Đó không phải bean Spring, nhưng cùng loại lỗi với phép đo của ta: dữ liệu riêng từng người cất ở chỗ mọi người dùng chung.</p>
@@ -1070,6 +1093,9 @@ ${OUT35_TXBEANS}
 </div>
 <p>Other rules that follow from "it is a proxy": <code>private</code> and <code>static</code> methods are never intercepted; the annotation is ignored when the object was created with <code>new</code> rather than by Spring; and the proxy only exists after step 8 of the lifecycle, so a call from the bean's own <code>@PostConstruct</code> has no transaction.</p>
 
+<p>Case B once more, slowly: where does the call go in, and where does it never pass?</p>
+${labEmbed('dev-lab', 'bean', 'proxy', 'en', 'a call from outside, and a call to this.place()')}
+
 <h3>Fixing self-invocation</h3>
 <ol>
   <li><strong>Put the transaction on the outer method</strong> — usually what you meant: the whole batch is one unit.</li>
@@ -1180,6 +1206,9 @@ ${OUT35_TXBEANS}
   <div class="kv"><span class="k">D · hàm final</span><span class="v">CGLIB không ghi đè được <code>countFinal()</code>, nên lời gọi chạy trên <strong>chính đối tượng proxy</strong>. Proxy được tạo mà không chạy constructor của bạn, nên field <code>db</code> của nó là <code>null</code> ⇒ NPE. Trong Kotlin, class mặc định là final, đó là lý do plugin <code>kotlin-spring</code> mở chúng ra.</span></div>
 </div>
 <p>Các luật khác suy ra từ "nó là proxy": hàm <code>private</code> và <code>static</code> không bao giờ bị chặn; annotation bị bỏ qua khi đối tượng tạo bằng <code>new</code> thay vì do Spring; và proxy chỉ có từ bước 8 của vòng đời, nên gọi từ <code>@PostConstruct</code> của chính bean thì không có giao dịch.</p>
+
+<p>Trường hợp B, đi chậm lại: lời gọi vào bằng cửa nào, và nó không bao giờ đi qua cửa nào?</p>
+${labEmbed('dev-lab', 'bean', 'proxy', 'vi', 'một lời gọi từ ngoài, và một lời gọi this.place()')}
 
 <h3>Sửa lỗi tự gọi</h3>
 <ol>

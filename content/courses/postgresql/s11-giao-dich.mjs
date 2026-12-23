@@ -8,6 +8,7 @@
  * LUẬT: < > trong code/out → &lt; &gt;; & → &amp;; backtick → &#96;; ${ → \${.
  * Khối .out LUÔN đóng </div> (KHÔNG </code></pre>).
  */
+import { labEmbed } from '../../_labs.mjs';
 import G111 from './giang/pg-11-1.mjs';
 import G112 from './giang/pg-11-2.mjs';
 import G113 from './giang/pg-11-3.mjs';
@@ -333,6 +334,9 @@ B│ (1 row)</div>
 <p>In a database that locks on read, B would have blocked until A finished. That is the difference you feel on a live site: a long report query cannot freeze your checkout, and a slow write cannot freeze your dashboard.</p>
 <div class="note-ct">This is also why <code>SELECT</code> on cuongthai.com's feed stays responsive while posts are being written. No reader in the app takes a lock to read; the snapshot mechanism does the work.</div>
 
+<p>The same thing step by step. Here the account belongs to Lan, and the table below the two sessions shows what is really on the disk. Guess first.</p>
+${labEmbed('dev-lab', 'mvcc', 'read', 'en', 'one session writes, the other one reads')}
+
 <h3>The price: dead tuples and bloat</h3>
 <p>Nothing is free. Every superseded row version stays on disk until something cleans it up. Measured on a real 100,000-row table:</p>
 <pre><code class="language-sql"><span class="tok-keyword">CREATE TABLE</span> bloat_demo <span class="tok-keyword">AS</span> <span class="tok-keyword">SELECT</span> g <span class="tok-keyword">AS</span> id, <span class="tok-string">'row '</span>||g <span class="tok-keyword">AS</span> val <span class="tok-keyword">FROM</span> generate_series(1,100000) g;
@@ -421,6 +425,9 @@ B│ (1 row)</div>
 <p>Câu <code>SELECT</code> đầu của B trả về <strong>NGAY LẬP TỨC</strong> với giá trị cũ (50.00), trong lúc A đang cập nhật dở. Nó không chờ, và nó không thấy phần việc chưa commit của A. Sau khi A commit, câu <code>SELECT</code> tiếp theo của B thấy 40.00.</p>
 <p>Ở một cơ sở dữ liệu khoá khi đọc, B đã phải treo cho tới khi A xong. Đó là khác biệt bạn CẢM THẤY trên một trang đang chạy: một truy vấn báo cáo chạy lâu không thể làm đơ trang thanh toán, và một lệnh ghi chậm không thể làm đơ bảng điều khiển.</p>
 <div class="note-ct">Đây cũng là lý do <code>SELECT</code> trên feed của cuongthai.com vẫn mượt trong lúc có người đang đăng bài. Không người đọc nào trong app phải lấy khoá để đọc; cơ chế ảnh chụp làm hết việc đó.</div>
+
+<p>Vẫn chuyện đó, đi từng bước một. Ở đây tài khoản là của Lan, và bảng nằm dưới hai phiên cho thấy trên đĩa thật sự có gì. Đoán trước rồi hãy chạy.</p>
+${labEmbed('dev-lab', 'mvcc', 'read', 'vi', 'một phiên ghi, phiên kia đọc')}
 
 <h3>Cái giá: dead tuple và bloat</h3>
 <p>Không có gì miễn phí. Mọi phiên bản dòng đã bị thay thế vẫn nằm trên đĩa cho tới khi có thứ gì đó dọn nó. Đo thật trên một bảng 100.000 dòng:</p>
@@ -515,6 +522,9 @@ A│ ---------
 A│   777.00
 A│ (1 row)</div>
 <p>A kept seeing 100.00 for its whole life, even though B had committed 777. Only after A's <code>COMMIT</code> — a new transaction, a new snapshot — did it see the new value. This is what you want for a multi-query report: every query in it describes the same instant in time, so the totals across sections actually agree with each other.</p>
+
+<p>Watch the snapshot at work. Look also at VACUUM: as long as session B is open, the old version has to stay on the disk.</p>
+${labEmbed('dev-lab', 'mvcc', 'snapshot', 'en', 'one snapshot for the whole transaction, and what VACUUM may remove')}
 
 <h3>Serializable — as if the transactions ran one at a time</h3>
 <p>Repeatable Read is still not enough for every invariant, and the classic proof is <strong>write skew</strong>. Two engineers are on call. Each checks "is anyone else on call?", sees yes, and takes themselves off. Both checks were correct when they ran:</p>
@@ -638,6 +648,9 @@ A│   777.00
 A│ (1 row)</div>
 <p>A vẫn thấy 100.00 suốt cả đời nó, dù B đã commit 777. Chỉ sau <code>COMMIT</code> của A — một giao dịch mới, một ảnh chụp mới — nó mới thấy giá trị mới. Đây là thứ bạn muốn cho một báo cáo nhiều truy vấn: mọi truy vấn trong đó mô tả CÙNG một khoảnh khắc, nên các con số tổng ở những mục khác nhau mới khớp được với nhau.</p>
 
+<p>Xem ảnh chụp làm việc. Để ý cả lệnh VACUUM: phiên B còn mở thì bản cũ còn phải nằm lại trên đĩa.</p>
+${labEmbed('dev-lab', 'mvcc', 'snapshot', 'vi', 'một ảnh chụp cho cả giao dịch, và VACUUM được bỏ thứ gì')}
+
 <h3>Serializable — như thể các giao dịch chạy lần lượt từng cái</h3>
 <p>Repeatable Read vẫn chưa đủ cho mọi bất biến, và bằng chứng kinh điển là <strong>write skew</strong>. Hai kỹ sư đang trực. Mỗi người kiểm "còn ai trực nữa không?", thấy còn, rồi tự cho mình nghỉ. Cả hai phép kiểm đều ĐÚNG vào lúc chúng chạy:</p>
 <pre><code class="language-sql"><span class="tok-keyword">CREATE TABLE</span> oncall (name text <span class="tok-keyword">PRIMARY KEY</span>, on_call boolean <span class="tok-keyword">NOT NULL</span>);
@@ -756,6 +769,9 @@ B│ COMMIT;</div>
 <p><strong>A's withdrawal of 10 vanished.</strong> No error, no warning, no deadlock, no constraint violation — both transactions reported success. B read 100 before A wrote, and then overwrote A's result with a number computed from stale data. This is a <strong>lost update</strong>, and it is the single most common serious concurrency bug in application code, because everything about it looks fine in testing with one user.</p>
 <div class="callout warn">Nothing about the default isolation level is at fault here, and raising it to Repeatable Read only converts the silent loss into a <code>40001</code> error you must then handle. The real problem is that the read and the write are separated by a round trip through your application.</div>
 
+<p>Go through it slowly once. The lock is there and it works, and still the money is gone. Where does the wrong number come from?</p>
+${labEmbed('dev-lab', 'mvcc', 'lost', 'en', 'two requests read 100, one withdrawal gets lost')}
+
 <h3>Fix 1 — never read a value just to write it back</h3>
 <p>Let the database do the arithmetic in one statement. <code>balance = balance - 10</code> reads and writes atomically, under the row lock:</p>
 <div class="out">A│ UPDATE accounts SET balance = balance - 10 WHERE id='A';
@@ -786,6 +802,9 @@ B│  balance
 B│ ---------
 B│    90.00        ← B re-reads and sees A's committed value</div>
 <p>The detail that makes this work: when B's lock is finally granted at Read Committed, it does <strong>not</strong> return the 100.00 it would have seen at statement start — it re-reads the row and returns 90.00. B now computes from current data, so its write is correct.</p>
+
+<p>Compare it with the lost update above: the two sessions do the same work, only the moment of waiting is different.</p>
+${labEmbed('dev-lab', 'mvcc', 'lock', 'en', 'FOR UPDATE: wait first, then read')}
 
 <h3>Not waiting: NOWAIT and lock_timeout</h3>
 <p>Waiting forever is rarely what a web request should do. Two ways to bound it:</p>
@@ -844,6 +863,9 @@ A│ ROLLBACK          ← A was already aborted
 B│ COMMIT;
 B│ COMMIT</div>
 <p>PostgreSQL detected the cycle after <code>deadlock_timeout</code> (1 s by default), killed one transaction, and let the other finish. Note the last detail again: A's <code>COMMIT</code> returned <code>ROLLBACK</code>, exactly as in lesson 11.1 — the victim's transaction was already dead.</p>
+<p>Watch how the circle closes, and which of the two gets the error.</p>
+${labEmbed('dev-lab', 'mvcc', 'deadlock', 'en', 'two transfers in opposite directions')}
+
 <div class="callout ok"><strong>The fix for deadlocks is ordering.</strong> If every transaction locks rows in the same order — say, always ascending by primary key — a cycle cannot form. When you must update several rows, sort the IDs first. <code>ORDER BY id</code> in the <code>SELECT … FOR UPDATE</code> that precedes the writes is often the entire fix.</div>
 <div class="pitfall"><p><strong>Trap — treating a deadlock as a database fault.</strong> A deadlock is not corruption and not a Postgres bug; it is the server correctly refusing to hang forever, and it is telling you two code paths acquire the same locks in opposite orders. The message names both processes and the exact tuple, which is enough to find them. Two responses are wrong: retrying blindly without fixing the order (the deadlock returns under load, just less predictably), and raising <code>deadlock_timeout</code> to "reduce" them — that only makes the server wait longer before noticing, so both transactions stall for longer first. Fix the order; keep a retry as a safety net, not as the plan.</p></div>
 <div class="callout warn"><p><strong>Prisma 5.22: the retry test must catch three shapes.</strong> A retry loop that only checks <code>P2034</code> misses real deadlocks. Measured in Lab 9: inside an interactive transaction using the model API, a deadlock (40P01) arrives as <code>PrismaClientUnknownRequestError</code> with <strong>no <code>code</code></strong> (<code>P2034</code> — “write conflict or a deadlock” — is what serialization conflicts get), and a <code>lock_timeout</code> error (55P03) carries no code either. With <code>$queryRaw</code> the error is <code>P2010</code> and the SQLSTATE sits in <code>meta.code</code> (<code>40001</code> or <code>40P01</code>). Retry on all of them:</p><pre><code class="language-ts">function nenThuLai(e: unknown): boolean {
@@ -904,6 +926,9 @@ B│ COMMIT;</div>
 <p><strong>Lệnh rút 10 của A đã BỐC HƠI.</strong> Không lỗi, không cảnh báo, không deadlock, không vi phạm ràng buộc — cả hai giao dịch đều báo thành công. B đọc 100 trước khi A ghi, rồi ghi đè kết quả của A bằng một con số tính từ dữ liệu đã cũ. Đây là <strong>lost update</strong>, và nó là con bug đồng thời nghiêm trọng PHỔ BIẾN NHẤT trong mã ứng dụng, bởi vì khi test với một người dùng thì mọi thứ trông hoàn toàn ổn.</p>
 <div class="callout warn">Mức cô lập mặc định không có lỗi gì ở đây, và nâng lên Repeatable Read chỉ biến việc mất mát âm thầm thành một lỗi <code>40001</code> mà bạn vẫn phải xử lý. Vấn đề thật sự là lần ĐỌC và lần GHI bị ngăn cách bởi một vòng đi-về qua ứng dụng của bạn.</div>
 
+<p>Đi chậm lại một lượt. Khoá vẫn có và vẫn chạy đúng, vậy mà tiền vẫn mất. Con số sai đến từ đâu?</p>
+${labEmbed('dev-lab', 'mvcc', 'lost', 'vi', 'hai request cùng đọc 100, một lần rút bị mất')}
+
 <h3>Cách sửa 1 — đừng bao giờ đọc một giá trị chỉ để ghi nó ngược lại</h3>
 <p>Hãy để cơ sở dữ liệu làm phép tính trong MỘT câu lệnh. <code>balance = balance - 10</code> đọc và ghi một cách nguyên tử, dưới khoá dòng:</p>
 <div class="out">A│ UPDATE accounts SET balance = balance - 10 WHERE id='A';
@@ -934,6 +959,9 @@ B│  balance
 B│ ---------
 B│    90.00        ← B đọc LẠI và thấy giá trị A đã commit</div>
 <p>Chi tiết làm cho cách này chạy được: khi khoá của B cuối cùng được cấp ở Read Committed, nó <strong>KHÔNG</strong> trả về 100.00 như nó sẽ thấy lúc câu lệnh bắt đầu — nó ĐỌC LẠI dòng và trả về 90.00. Giờ B tính trên dữ liệu hiện hành, nên lệnh ghi của nó đúng.</p>
+
+<p>So với lost update ở trên: hai phiên làm đúng những việc đó, chỉ khác lúc nào thì chờ.</p>
+${labEmbed('dev-lab', 'mvcc', 'lock', 'vi', 'FOR UPDATE: chờ trước, đọc sau')}
 
 <h3>Không chờ: NOWAIT và lock_timeout</h3>
 <p>Chờ vô hạn hiếm khi là điều một request web nên làm. Hai cách giới hạn nó:</p>
@@ -992,6 +1020,9 @@ A│ ROLLBACK          ← A vốn đã bị huỷ từ trước
 B│ COMMIT;
 B│ COMMIT</div>
 <p>PostgreSQL phát hiện vòng lặp sau <code>deadlock_timeout</code> (mặc định 1 giây), giết một giao dịch, và để cái kia chạy xong. Để ý lại chi tiết cuối: <code>COMMIT</code> của A trả về <code>ROLLBACK</code>, y hệt bài 11.1 — giao dịch nạn nhân vốn đã chết rồi.</p>
+<p>Xem vòng chờ khép lại thế nào, và bên nào nhận lỗi.</p>
+${labEmbed('dev-lab', 'mvcc', 'deadlock', 'vi', 'hai lần chuyển tiền ngược chiều nhau')}
+
 <div class="callout ok"><strong>Cách sửa deadlock là THỨ TỰ.</strong> Nếu mọi giao dịch đều khoá các dòng theo cùng một thứ tự — ví dụ luôn tăng dần theo khoá chính — thì không thể hình thành vòng lặp. Khi phải cập nhật nhiều dòng, hãy sắp các ID trước. Một chữ <code>ORDER BY id</code> trong câu <code>SELECT … FOR UPDATE</code> đứng trước các lệnh ghi thường là TOÀN BỘ cách sửa.</div>
 <div class="pitfall"><p><strong>Bẫy — coi deadlock là lỗi của cơ sở dữ liệu.</strong> Deadlock không phải hỏng dữ liệu và không phải bug của Postgres; nó là máy chủ ĐANG LÀM ĐÚNG khi từ chối treo vĩnh viễn, và nó đang nói cho bạn biết có hai nhánh mã lấy cùng bộ khoá theo thứ tự NGƯỢC nhau. Thông báo nêu đích danh cả hai tiến trình và đúng cái tuple, đủ để đi tìm chúng. Hai phản ứng SAI: thử lại mù mà không sửa thứ tự (deadlock sẽ quay lại khi tải cao, chỉ là khó đoán hơn), và tăng <code>deadlock_timeout</code> để "giảm" chúng — cái đó chỉ làm máy chủ chờ LÂU HƠN mới nhận ra, nên cả hai giao dịch nghẽn lâu hơn trước đã. Hãy sửa thứ tự; giữ vòng thử lại như một lưới an toàn, chứ không phải như kế hoạch chính.</p></div>
 <div class="callout warn"><p><strong>Prisma 5.22: hàm kiểm tra thử lại phải bắt ba dạng lỗi.</strong> Vòng thử lại chỉ kiểm <code>P2034</code> sẽ bỏ lọt deadlock thật. Lab 9 đo thật: trong interactive transaction dùng API model, deadlock (40P01) ra <code>PrismaClientUnknownRequestError</code> <strong>KHÔNG có <code>code</code></strong> (<code>P2034</code> — “write conflict or a deadlock” — là mã xung đột serialization nhận được), còn lỗi <code>lock_timeout</code> (55P03) cũng không mã. Với <code>$queryRaw</code> lỗi là <code>P2010</code> và SQLSTATE nằm ở <code>meta.code</code> (<code>40001</code> hoặc <code>40P01</code>). Hãy thử lại với cả ba:</p><pre><code class="language-ts">function nenThuLai(e: unknown): boolean {

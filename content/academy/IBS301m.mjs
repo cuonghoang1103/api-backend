@@ -38,8 +38,8 @@ const taiLieu = doc('ibs301m-0-0-tai-lieu', '📚 Course materials & references|
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://www.hofstede-insights.com/country-comparison-tool" target="_blank" rel="noopener">Hofstede Country Comparison</a> — so sánh văn hoá quốc gia</li>
-<li><a href="https://tradingeconomics.com/" target="_blank" rel="noopener">Trading Economics</a> — dữ liệu PESTEL theo quốc gia</li>
+<li><a href="https://www.hofstede-insights.com/country-comparison-tool" target="_blank" rel="noopener">Hofstede Country Comparison</a> — compare national cultures</li>
+<li><a href="https://tradingeconomics.com/" target="_blank" rel="noopener">Trading Economics</a> — PESTEL data by country</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>

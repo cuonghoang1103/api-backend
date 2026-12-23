@@ -169,7 +169,7 @@ const MfaStepUpDialog = dynamic(
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://cuongthai.com'),
   title: {
-    default: 'Cuong Hoang — Software Engineer · cuongthai.com',
+    default: 'CuongThai — Cuong Hoang, Software Engineer',
     template: '%s | CuongThai',
   },
   description:
@@ -230,7 +230,7 @@ export const metadata: Metadata = {
     // so each page shares correctly. Pages that want an explicit og:url/canonical
     // set it in their own metadata (e.g. code-lab/[trackSlug]/layout.tsx).
     siteName: 'CuongThai',
-    title: 'Cuong Hoang — Software Engineer · cuongthai.com',
+    title: 'CuongThai — Cuong Hoang, Software Engineer',
     description:
       'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
     images: [
@@ -238,7 +238,7 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Cuong Hoang — Software Engineer · cuongthai.com',
+        alt: 'CuongThai — Cuong Hoang, Software Engineer',
         type: 'image/jpeg',
       },
     ],
@@ -248,7 +248,7 @@ export const metadata: Metadata = {
   // previews look identical.
   twitter: {
     card: 'summary_large_image',
-    title: 'Cuong Hoang — Software Engineer · cuongthai.com',
+    title: 'CuongThai — Cuong Hoang, Software Engineer',
     description:
       'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
     creator: '@cuonghoang1103',

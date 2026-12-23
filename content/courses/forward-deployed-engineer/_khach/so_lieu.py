@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Tính MỌI con số mà bài học nhắc tới, ghi ra ../_so.mjs. Bài viết {{ten}} chứ không gõ tay con số.
+    python3 so_lieu.py <thư mục khach-co-trang>      (cạnh nó có vi-du.json do tao_du_lieu.py ghi)"""
+import csv, importlib, json, os, sqlite3, sys
+from collections import Counter
+from datetime import datetime, timedelta
+from statistics import mean, median
+K = os.path.abspath(sys.argv[1]); GOC = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, f'{GOC}/bai'); os.chdir(K); sys.dont_write_bytecode = True
+con = sqlite3.connect('file:cotrang.db?mode=ro', uri=True)
+q = lambda s, *a: con.execute(s, a).fetchall()
+mot = lambda s, *a: q(s, *a)[0][0]
+S = {}
+sql = lambda f: q(open(f'{GOC}/bai/{f}', encoding='utf-8').read())
+
+# phiếu, thời gian
+S['phieu'] = mot('SELECT COUNT(*) FROM tickets'); S['ngay_lam'] = mot('SELECT COUNT(DISTINCT date(opened_at)) FROM tickets')
+S['phieu_ngay'] = round(S['phieu'] / S['ngay_lam']); S['thu2'] = float([r[3] for r in sql('c15-theo-ngay.sql') if r[0] == '2-Mon'][0])
+S['dong'], S['cho'], S['gio_dong'] = sql('c15-thoi-gian.sql')[0]
+S['dong_17'] = dict(sql('c15-gio-dong.sql'))['17']; S['dong_16'] = dict(sql('c15-gio-dong.sql'))['16']; S['pct_dong_17'] = round(100 * S['dong_17'] / S['dong'])
+S['hoi_lai'] = sql('c15-hoi-lai.sql')[0][0]
+for k, n in q('SELECT channel, COUNT(*) FROM tickets GROUP BY 1'): S[f'kenh_{k}'] = n
+S['pct_facebook'] = round(100 * S['kenh_facebook'] / S['phieu']); S['goi_toi_ngay'] = round(S['kenh_phone'] / S['ngay_lam'])
+loai = dict(sql('c15-loai.sql')); S['loai_trong'], S['loai_khac'] = loai['(bo trong)'], loai['khác']
+
+# đơn
+tt = dict(sql('c05-trang-thai.sql')); S['so_trang_thai'] = len(tt); S['delivered'] = tt['DELIVERED']
+S['da_giao_khac'] = sum(tt[k] for k in ('Đã giao', 'da giao', 'DA GIAO', 'Giao xong', 'delivered')); S['tx'] = mot('SELECT COUNT(*) FROM drivers')
+S['da_giao_1'], S['da_giao_2'], S['da_giao_3'] = tt['da giao'], tt['DA GIAO'], tt['delivered']
+shop = sql('c23-shop.sql'); S['shop_lon'], S['shop_vy'], S['shop_ba'] = shop[0][2], shop[1][2], shop[2][2]; assert shop[1][0] == 'Shop Mỹ phẩm Vy'
+
+# nối phiếu với đơn, lượt quét
+S['ma_trong'], S['ma_trong_loi_nhan'] = sql('c16-ma-don.sql')[0][1:]; S['pct_ma_trong'] = round(100 * S['ma_trong'] / S['phieu'])
+G = importlib.import_module('ghep_ma'); T = q('SELECT order_code, body FROM tickets')
+S['noi_truoc'] = sum(a in G.don for a, _ in T); S['noi_sau'] = sum(G.tim_ma(a, b) is not None for a, b in T)
+S['pct_noi_truoc'], S['pct_noi_sau'] = round(100 * S['noi_truoc'] / S['phieu']), round(100 * S['noi_sau'] / S['phieu'])
+for kho, _, p in sql('c16-quet.sql'): S['quet_' + {'Bắc': 'bac', 'Nam': 'nam', 'Đông': 'dong'}[kho]] = float(p)
+for k in ('bac', 'nam', 'dong'): S[f'quet_{k}_tron'] = round(S[f'quet_{k}'])
+app = {(r[0], r[1]): r for r in sql('c16-app.sql')}
+S['app_cu'], S['app_cu_don'], S['app_moi'] = app[('Đông', '1.4')][4], app[('Đông', '1.4')][3], app[('Đông', '2.3')][4]
+S['app_noi_khac_min'], S['app_noi_khac_max'] = sorted(round(app[(k, '2.3')][4]) for k in ('Bắc', 'Nam'))
+S['app_cu_tron'] = round(S['app_cu']); S['app_cu_tho'], S['app_moi_tho'] = f"{S['app_cu']:.2f}", f"{S['app_moi']:.2f}"; S['app_cu_don_tho'], S['app_moi_don_tho'] = str(S['app_cu_don']), str(app[('Đông', '2.3')][3])
+S['don_them'] = round(S['app_cu_don'] * (S['app_moi'] - S['app_cu']) / 100); S['don_them_ngay'] = round(S['don_them'] / S['ngay_lam'])
+td = sql('c16-tra-loi-duoc.sql'); S['hoi_don'] = sum(r[1] for r in td); S['tl_truoc'] = sum(r[2] for r in td); S['pct_tl_truoc'] = round(100 * S['tl_truoc'] / S['hoi_don'])
+LOAI = ('hỏi đơn', 'giao trễ', 'Trễ', 'tre', 'late'); dem, cuoi = {}, Counter()
+for luc, o, b in q(f'SELECT opened_at, order_code, body FROM tickets WHERE type IN {LOAI}'):
+    ma = G.tim_ma(o, b); kho = mot('SELECT depot FROM orders WHERE code = ?', ma) if ma else '-'
+    ev = ma and q('SELECT event FROM scan_events WHERE order_code = ? AND at <= ? AND julianday(?) - julianday(at) <= 1 ORDER BY at DESC LIMIT 1', ma, luc, luc)
+    n, k = dem.get(kho, (0, 0)); dem[kho] = (n + 1, k + bool(ev)); cuoi['khong_ro' if not ma else ev[0][0] if ev else 'khong_quet'] += 1
+S['tl'] = sum(k for _, k in dem.values()); S['pct_tl'] = round(100 * S['tl'] / S['hoi_don']); S['pct_khong_tl'] = 100 - S['pct_tl']
+for a, b in (('bac', 'Bắc'), ('nam', 'Nam'), ('dong', 'Đông')): S[f'pct_tl_{a}'] = round(100 * dem[b][1] / dem[b][0])
+hai = (dem['Bắc'][1] + dem['Nam'][1]) / (dem['Bắc'][0] + dem['Nam'][0]); S['tl_them'] = round(dem['Đông'][0] * hai) - dem['Đông'][1]
+S['pct_tl_hai_kho'] = round(100 * hai); S['pct_tl_thay_may'] = round(100 * (S['tl'] + S['tl_them']) / S['hoi_don'])
+for k, ev in (('q_kho', 'ARRIVED_DEPOT'), ('q_giao', 'DELIVERED'), ('q_dang', 'OUT_FOR_DELIVERY'), ('q_hong', 'FAILED'), ('q_khong', 'khong_quet'), ('q_ro', 'khong_ro')): S[k] = cuoi[ev]
+S['cho_hoi_don'] = sql('c24-ket-qua.sql')[0][1]
+
+# bấm giờ
+Q = list(csv.DictReader(open('quan-sat-linh.csv', encoding='utf-8-sig'))); giay = lambda r, c='giay_tong': int(r[c]); tong = [giay(r) for r in Q]
+mmss = lambda x: f'{round(x) // 60}:{round(x) % 60:02d}'
+S['qs'] = len(Q); S['giay'] = round(mean(tong)); S['giay_tv'] = round(median(tong)); S['mmss'] = mmss(mean(tong)); S['giay_phut'], S['giay_le'] = round(mean(tong)) // 60, round(mean(tong)) % 60
+for a, c in (('tim', 'giay_tim'), ('goi', 'giay_goi'), ('go', 'giay_go_tra_loi')): S[f'pct_{a}'] = round(100 * sum(giay(r, c) for r in Q) / sum(tong))
+G1, G0 = [r for r in Q if giay(r, 'giay_goi')], [r for r in Q if not giay(r, 'giay_goi')]; D = [r for r in Q if r['viec'] == 'đơn ở đâu']
+S['so_goi'] = len(G1); S['phut_goi'] = round(mean(map(giay, G1)) / 60); S['phut_khong_goi'] = round(mean(map(giay, G0)) / 60, 1); S['qs_don'] = len(D); S['giay_don'] = round(mean(map(giay, D)))
+D1, D0 = [r for r in D if giay(r, 'giay_goi')], [r for r in D if not giay(r, 'giay_goi')]
+S['giay_don_goi'], S['giay_don_khong_goi'] = round(mean(map(giay, D1))), round(mean(map(giay, D0)))
+gia = [r for r in Q if r['viec'] == 'hỏi giá']; S['giay_gia'], S['so_gia'] = round(mean(map(giay, gia))), len(gia)
+xong, cach = None, []
+for r in Q:
+    bd = datetime.fromisoformat(f"{r['ngay']} {r['gio']}")
+    if xong and bd.date() == xong.date() and (bd - xong).total_seconds() > 600: cach.append((bd - xong).total_seconds() / 60)
+    xong = bd + timedelta(seconds=giay(r))
+S['cach_mo_hop'] = round(mean(cach)); S['phut_xu_ly'] = round(S['giay'] / 60, 1); S['phut_cho_mo'] = round(S['cho'] - S['giay'] / 60)
+S['gio_cong'] = round(S['phieu_ngay'] * S['giay'] / 3600, 1); S['pct_ngay'] = round(100 * S['gio_cong'] / 32); S['pct_ngay_con'] = 100 - S['pct_ngay']
+
+# nhãn, luật từ khoá
+dung = {int(r['id']): r['loai_dung'] for r in csv.DictReader(open('dap-an-nhan-50-phieu.csv', encoding='utf-8-sig'))}
+than = {i: mot('SELECT body FROM tickets WHERE id = ?', i) for i in dung}; n = sum(v == 'DON_O_DAU' for v in dung.values())
+S['nhan_don'] = n; p = n / 50; sai = 1.96 * (p * (1 - p) / 50) ** .5; S['pct_nhan_don'] = round(100 * p); S['pct_nhan_khac'] = 100 - round(100 * p); S['sai_so'] = round(100 * sai); S['nhan_lo'], S['nhan_hi'] = round(100 * (p - sai)), round(100 * (p + sai))
+for a, m in (('luat1', 'm_tu_khoa'), ('luat2', 'o_tu_khoa_2')):
+    M = importlib.import_module(m); S[a] = sum(M.doan(than[i]) == l for i, l in dung.items())
+S['luat2_sai'] = 50 - S['luat2']; M = importlib.import_module('m_tu_khoa')
+S['luat_chuyen'] = sum(M.doan(than[i]) != l and 'chuyen' in M.bo_dau(than[i]) for i, l in dung.items())
+
+# tiền
+V = {}
+for d in open(f'{GOC}/bai/gia_tri.py', encoding='utf-8'):
+    if '=' in d and d[:1].isupper(): exec(d.split('#')[0], V)
+assert (V['PHIEU_MOI_NGAY'], V['GIAY_MOI_PHIEU']) == (S['phieu_ngay'], S['giay_don_khong_goi']), 'gia_tri.py lệch số đo'
+assert abs(V['TRA_LOI_DUOC'] - S['pct_tl'] / 100) < .03 and abs(V['TI_LE_HOI_DON'] - S['nhan_don'] / 50) < .08
+S['giup_ngay'] = V['PHIEU_MOI_NGAY'] * V['TI_LE_HOI_DON'] * V['TRA_LOI_DUOC']; bot = S['giup_ngay'] * V['GIAY_MOI_PHIEU'] / 3600 * V['BOT_DUOC']
+S['bot_gio'], S['bot_gio_tet'] = round(bot, 1), round(bot * 3, 1); dong = bot * 26 * V['LUONG_THANG'] / V['GIO_THANG']; S['tien_thang'] = round(dong / 1e6, 1); S['tien_le'] = round(dong); S['bot_tho'], S['tien_tho'] = f'{bot:.1f}', f'{dong / 1e6:.1f}'
+S['doanh_thu_shop'] = round(40 * 26 * 20000 / 1e6); S['con_lai_shop'] = round(S['doanh_thu_shop'] * .2)
+S['shop_gap'] = round(S['doanh_thu_shop'] * .2 / (dong / 1e6)); S['hoi_don_ngay'] = round(V['PHIEU_MOI_NGAY'] * V['TI_LE_HOI_DON']); S['goi_ai_thang'] = S['hoi_don_ngay'] * 26; S['tien_ai'] = round(S['goi_ai_thang'] * (3000 * 3 + 300 * 15) / 1e6, 1)
+
+# ví dụ có thật
+vd = json.load(open('../vi-du.json', encoding='utf-8')); S.update(don_vy=vd['don_vy'], don_mau=vd['don_mau'], phieu_mau=str(vd['phieu_mau']), phieu_vy_1=str(vd['phieu_vy'][0]), phieu_vy_2=str(vd['phieu_vy'][1]))
+a, b = q('SELECT opened_at, first_reply_at FROM tickets WHERE id IN (?, ?) ORDER BY id', *vd['phieu_vy']); f = datetime.fromisoformat
+S['vy_cho'] = round((f(b[0]) - f(a[0])).total_seconds() / 60); S['vy_ngay_that'] = int(mot('SELECT delivered_at FROM orders WHERE code = ?', vd['don_vy'])[8:10])
+co = {int(c[2:]) for c in G.don}; dau = next(m for m in sorted(co) if m > 118000 and m + 1 in co and m + 2 not in co)     # ba mã liền nhau, hai mã có thật
+S['do_1'], S['do_2'], S['do_3'] = (f'CT{dau + k}' for k in range(3))
+with open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_so.mjs', 'w', encoding='utf-8') as o:
+    o.write('/** SINH TỰ ĐỘNG bởi _khach/so_lieu.py từ bộ dữ liệu Cò Trắng. Đừng sửa tay: bài gọi bằng {{tên}}. */\nexport const SO = ' + json.dumps(S, ensure_ascii=False, indent=1) + ';\n')
+print(len(S), 'con số')

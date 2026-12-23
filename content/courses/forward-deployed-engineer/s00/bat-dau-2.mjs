@@ -12,7 +12,7 @@ export default bai({
 
 <h3>${t('What you can do after the course', 'Học xong bạn làm được gì')}</h3>
 <ol>
-<li>${t('Walk into a company you do not know and find out, in two days, what is worth fixing.', 'Bước vào một công ty lạ và trong hai ngày tìm ra thứ gì đáng sửa.')}</li>
+<li>${t('Walk into a company you do not know and find out, within a week, what is worth fixing.', 'Bước vào một công ty lạ và trong một tuần tìm ra thứ gì đáng sửa.')}</li>
 <li>${t('Turn "we want AI" into a two-page scope with numbers that both sides can sign.', 'Biến câu "bên anh muốn có AI" thành bản phạm vi hai trang có con số, đủ để hai bên cùng ký.')}</li>
 <li>${t('Connect to old databases, Excel files and outdated APIs without breaking them.', 'Nối vào CSDL cũ, tệp Excel, API cũ mà không làm hỏng chúng.')}</li>
 <li>${t('Build an AI assistant that suggests, while a person approves, with limits and an emergency stop.', 'Dựng một trợ lý AI chỉ đề xuất, còn người duyệt, có giới hạn và nút dừng khẩn cấp.')}</li>
@@ -39,8 +39,8 @@ ${bang([t('You need', 'Cần'), t('Test yourself', 'Tự thử'), t('If not yet'
 
 <h3>${t('Your customer: Co Trang Delivery', 'Khách của bạn: Chuyển phát Cò Trắng')}</h3>
 <p>${t(
-    'An invented parcel company in Ho Chi Minh City with 28 drivers, 3 depots and 4 support agents. Its head of operations writes: "I want an AI chatbot that answers automatically." Every chapter adds one real piece of work to your project folder.',
-    'Một công ty giao hàng bịa ra ở TP.HCM, có 28 tài xế, 3 kho và 4 nhân viên chăm sóc khách. Giám đốc vận hành viết: "Anh muốn làm chatbot AI trả lời tự động." Mỗi chương thêm một phần việc thật vào thư mục dự án của bạn.')}</p>
+    'An invented parcel company in Ho Chi Minh City with {{tx}} drivers, 3 depots and 4 support agents. Its head of operations writes: "I want an AI chatbot that answers automatically." Every chapter adds one real piece of work to your project folder.',
+    'Một công ty giao hàng bịa ra ở TP.HCM, có {{tx}} tài xế, 3 kho và 4 nhân viên chăm sóc khách. Giám đốc vận hành viết: "Anh muốn làm chatbot AI trả lời tự động." Mỗi chương thêm một phần việc thật vào thư mục dự án của bạn.')}</p>
 ${bang([t('Chapters', 'Chương'), t('What goes into your folder', 'Thứ được thêm vào thư mục')], [
     ['1–2', t('Interview notes, process map, baseline numbers, a signed scope', 'Ghi chép phỏng vấn, sơ đồ quy trình, con số hiện tại, bản phạm vi')],
     ['3–4', t('Clean read-only data, a connection to the old accounting system', 'Dữ liệu sạch, chỉ đọc; kết nối tới phần mềm kế toán cũ')],

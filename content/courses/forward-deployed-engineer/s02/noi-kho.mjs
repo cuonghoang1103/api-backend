@@ -7,46 +7,49 @@ export default bai({
   moTa: 'Tell the person who pays that the wish does not fit the facts, deal with job cuts honestly, and know when to say no.|||Nói với người trả tiền rằng mong muốn không khớp với sự thật, xử lý chuyện cắt người cho ngay thẳng, và biết khi nào nên từ chối.',
   L: (t, en) => `
 <p class="lead">${t(
-    'You now know three things Dung does not want to hear: there are 54 tickets and not 150, half of the questions have no data, and saved hours do not pay for the project. This lesson is about saying them so that he is glad you did.',
-    'Giờ bạn biết ba điều anh Dũng không muốn nghe: có 54 phiếu chứ không phải 150, một nửa câu hỏi không có dữ liệu, và giờ công tiết kiệm không đủ trả cho dự án. Bài này nói về cách nói ra để anh thấy may là bạn đã nói.')}</p>
+    'You now know three things Dung does not want to hear: there are {{phieu_ngay}} tickets and not 150, an AI tool will not shorten the wait, and saved hours do not pay for the project. This lesson is about saying them so that he is glad you did.',
+    'Giờ bạn biết ba điều anh Dũng không muốn nghe: có {{phieu_ngay}} phiếu chứ không phải 150, công cụ AI không rút ngắn được thời gian chờ, và giờ công tiết kiệm không đủ trả cho dự án. Bài này nói về cách nói ra để anh thấy may là bạn đã nói.')}</p>
 
 <h3>${t('A good doctor', 'Bác sĩ giỏi')}</h3>
 <p>${t('A good doctor does not say "you were wrong to come". Nor does she hide the result. She says what she found, what it means for you, and what we do next. In that order, in one breath.', 'Bác sĩ giỏi không nói "chị lo hão". Cũng không giấu kết quả. Bác sĩ nói mình tìm thấy gì, điều đó có nghĩa gì với chị, và giờ mình làm gì. Đúng thứ tự đó, liền một hơi.')}</p>
 
 <h3>${t('Finding, meaning, next step', 'Tìm thấy gì, nghĩa là gì, làm gì tiếp')}</h3>
 ${chu(t(`You:   Dung, thank you for the time with your team. I found something you may
-       not expect. There are 54 tickets a day, not 150.
-Dung:  Only 54? Then why does the phone never stop?
-You:   Mondays are at 68, and most of the calls come in the morning. Your people
-       wait too: when an East depot order has no scan, they have to call the
-       driver. Six phones there freeze on the scan screen.
+       not expect. There are {{phieu_ngay}} tickets a day, not 150.
+Dung:  Only {{phieu_ngay}}? Then why is everybody always on the phone?
+You:   They are calling your customers for the drivers. That is also why people
+       wait. A ticket needs {{phut_xu_ly}} minutes of work, but it lies there for about {{phut_cho_mo}}
+       before anybody sees it. New tickets make no sound.
 Dung:  So the chatbot...
-You:   A chatbot would face the same gap. For about half of these questions there
-       is nothing in the system to read. It would guess, and Vy told us what a
-       wrong answer does to her.
-       What I suggest: replace the six phones now, and build a helper that puts
-       the facts in front of your agents. A bot that answers alone can be decided
-       in March, with real numbers.
+You:   A chatbot would answer in a second, and for about half of these questions it
+       would have to guess. Vy was told "this afternoon" last Tuesday. The parcel
+       never reached her customer.
+       What I suggest: next week a sound and one person on duty. That costs almost
+       nothing and shortens the wait. At the same time a screen that shows the
+       facts, so that the answer is correct. After two weeks we look at the
+       numbers, and you decide whether we go on. A bot that answers alone can be
+       decided in March.
 Dung:  And that is ready before Tet?
-You:   The first part in two weeks. I would like to show you the plan on one page.`, `Bạn:   Anh Dũng, cảm ơn anh đã cho em ngồi cùng nhóm. Em tìm thấy một điều có thể
-       anh không ngờ. Mỗi ngày có 54 phiếu, không phải 150.
-Dũng:  Có 54 thôi à? Vậy sao điện thoại reo hoài?
-Bạn:   Thứ Hai lên 68, và phần lớn cuộc gọi dồn vào buổi sáng. Mấy bạn cũng phải
-       chờ: đơn kho Đông mà không có lượt quét thì phải gọi tài xế. Sáu điện thoại
-       ở đó bị treo ngay màn hình quét.
+You:   The first part in two weeks. I would like to show you the plan on two pages.`, `Bạn:   Anh Dũng, cảm ơn anh đã cho em ngồi cùng nhóm. Em tìm thấy một điều có thể
+       anh không ngờ. Mỗi ngày có {{phieu_ngay}} phiếu, không phải 150.
+Dũng:  Có {{phieu_ngay}} thôi à? Vậy sao lúc nào mấy bạn cũng cầm điện thoại?
+Bạn:   Các bạn gọi khách giúp tài xế anh ạ. Cũng vì vậy mà khách phải chờ. Xử lý một
+       phiếu mất {{phut_xu_ly}} phút, nhưng phiếu nằm đó chừng {{phut_cho_mo}} phút mới có người thấy.
+       Phiếu mới tới không kêu.
 Dũng:  Vậy chatbot...
-Bạn:   Chatbot cũng gặp đúng khoảng trống đó. Khoảng một nửa câu hỏi loại này,
-       trong hệ thống không có gì để đọc. Nó sẽ đoán, mà chị Vy đã kể một câu trả
-       lời sai làm chị ra sao.
-       Em đề nghị: thay sáu điện thoại ngay, và dựng một công cụ đưa sẵn thông tin
-       ra trước mặt nhân viên. Còn bot tự trả lời thì tháng Ba mình quyết, lúc đó
-       đã có số thật.
+Bạn:   Chatbot trả lời sau một giây, mà với khoảng một nửa câu hỏi loại này nó phải
+       đoán. Thứ Ba rồi chị Vy được trả lời "chiều nay". Đơn đó không bao giờ tới
+       được khách của chị.
+       Em đề nghị: tuần tới có tiếng chuông và mỗi giờ một bạn trực. Gần như không
+       tốn gì mà giảm được thời gian chờ. Cùng lúc, một màn hình bày sẵn thông tin
+       đơn, để câu trả lời đúng. Sau hai tuần mình cùng xem số, rồi anh quyết có đi
+       tiếp không. Còn bot tự trả lời thì để tháng Ba hãy bàn.
 Dũng:  Vậy có kịp trước Tết không?
-Bạn:   Phần đầu hai tuần. Em xin đưa anh xem kế hoạch trên một trang.`))}
+Bạn:   Phần đầu hai tuần. Em xin đưa anh xem kế hoạch trên hai trang.`))}
 <p>${t('Four things happened there.', 'Trong đoạn đó có bốn điều.')}</p>
 <ol>
 <li>${t('<strong>Nobody was blamed.</strong> Not Khoa, not the drivers, and not Dung for his 150.', '<strong>Không ai bị trách.</strong> Không phải anh Khoa, không phải tài xế, cũng không phải anh Dũng vì con số 150.')}</li>
-<li>${t('<strong>His feeling was explained.</strong> The phone really does ring all the time.', '<strong>Cảm giác của anh được giải thích.</strong> Điện thoại đúng là reo hoài thật.')}</li>
+<li>${t('<strong>His feeling was explained.</strong> Somebody really is on the phone all the time: about {{goi_toi_ngay}} calls a day come in as tickets, and the team’s own calls for drivers come on top. Nobody has counted those yet; say so.', '<strong>Cảm giác của anh được giải thích.</strong> Đúng là lúc nào cũng có người cầm điện thoại: mỗi ngày chừng {{goi_toi_ngay}} cuộc gọi tới thành phiếu, cộng thêm các cuộc nhóm gọi đi giúp tài xế. Phần gọi đi chưa ai đếm; hãy nói rõ như vậy.')}</li>
 <li>${t('<strong>His goal stayed.</strong> Better answers before Tet. Only the way changed.', '<strong>Mục tiêu của anh vẫn còn.</strong> Trả lời tốt hơn trước Tết. Chỉ có đường đi là khác.')}</li>
 <li>${t('<strong>He still decides.</strong> The bot is not refused; it has a date.', '<strong>Anh vẫn là người quyết.</strong> Con bot không bị từ chối; nó có một cái hẹn.')}</li>
 </ol>
@@ -56,7 +59,7 @@ Bạn:   Phần đầu hai tuần. Em xin đưa anh xem kế hoạch trên một
 <p>${t('Dung is thinking about two dismissals and asked you not to tell Hanh. You will meet this in real life, probably in your first year. Some solid ground:', 'Anh Dũng đang nghĩ tới việc cho hai người nghỉ và dặn bạn đừng nói với chị Hạnh. Ngoài đời bạn sẽ gặp chuyện này, có khi ngay năm đầu. Có vài điểm tựa chắc chắn:')}</p>
 <ul>
 <li>${t('<strong>It is his decision, not yours.</strong> You are there for facts, not to choose who stays.', '<strong>Đó là quyết định của anh, không phải của bạn.</strong> Bạn ở đó vì sự thật, không phải để chọn ai ở lại.')}</li>
-<li>${t('<strong>Give him the fact that matters:</strong> tickets fill about 14% of the team’s day. Cutting two of four people because of tickets would hit the other 86%, the second deliveries and the typed orders, which nobody has measured.', '<strong>Đưa cho anh sự thật đáng kể nhất:</strong> phiếu chỉ chiếm chừng 14% ngày làm việc của nhóm. Bớt hai trong bốn người vì chuyện phiếu là đụng vào 86% còn lại, tức việc hẹn giao lại và nhập đơn, thứ chưa ai đo.')}</li>
+<li>${t('<strong>Give him the fact that matters:</strong> tickets fill about {{pct_ngay}}% of the team’s day. Cutting two of four people because of tickets would hit the other {{pct_ngay_con}}%, the second deliveries and the typed orders, which nobody has measured.', '<strong>Đưa cho anh sự thật đáng kể nhất:</strong> phiếu chỉ chiếm chừng {{pct_ngay}}% ngày làm việc của nhóm. Bớt hai trong bốn người vì chuyện phiếu là đụng vào {{pct_ngay_con}}% còn lại, tức việc hẹn giao lại và nhập đơn, thứ chưa ai đo.')}</li>
 <li>${t('<strong>Name the risk to the project:</strong> "If your team thinks the tool will replace them, they will not correct its mistakes, and it will not get better."', '<strong>Nói rõ rủi ro cho dự án:</strong> "Nếu mọi người nghĩ công cụ này để thay mình, họ sẽ không sửa lỗi giúp nó, và nó sẽ không khá lên được."')}</li>
 <li>${t('<strong>Do not lie.</strong> If Hanh asks whether jobs are at risk, do not say "no". Say: "That is a question for Dung. I have asked him to talk to you about it." Then do ask him.', '<strong>Đừng nói dối.</strong> Nếu chị Hạnh hỏi có ai mất việc không, đừng đáp "không". Hãy nói: "Chuyện đó phải hỏi anh Dũng ạ. Em đã đề nghị anh nói chuyện với chị." Rồi bạn hãy đề nghị anh thật.')}</li>
 </ul>

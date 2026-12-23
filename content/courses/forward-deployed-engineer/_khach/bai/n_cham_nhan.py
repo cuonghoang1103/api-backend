@@ -3,7 +3,9 @@ from collections import Counter
 
 def doc(ten):
     with open(ten, encoding='utf-8-sig') as f:
-        return list(csv.DictReader(f))
+        dau = f.readline()                                  # Excel ở vài máy lưu bằng dấu chấm phẩy
+        f.seek(0)
+        return list(csv.DictReader(f, delimiter=';' if dau.count(';') > dau.count(',') else ','))
 
 toi = {r['id']: r for r in doc('nhan-cua-toi.csv')}
 dung = {r['id']: r['loai_dung'] for r in doc('dap-an-nhan-50-phieu.csv')}

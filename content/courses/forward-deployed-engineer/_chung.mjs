@@ -6,7 +6,14 @@
 export { esc, bash, Q, bang, cs, ac, ng, cl, phongVan, thuatNgu, tomTat } from '../agile-teamwork/_chung.mjs';
 export { sql } from '../spring-boot/_chung.mjs';
 import { esc, cs } from '../agile-teamwork/_chung.mjs';
+import { SO } from './_so.mjs';
 import { GIANG } from './giang/index.mjs';
+
+/** Con số trong bài viết {{ten}}, giá trị lấy từ _so.mjs (tính từ dữ liệu). VI: 1.296 và 36,8; EN: 1,296 và 36.8. */
+const dinhDang = (v, en) => (typeof v !== 'number' ? v : v.toLocaleString(en ? 'en-US' : 'de-DE', { maximumFractionDigits: 1 }));
+export const thaySo = (s, en) => s.replace(/\{\{([a-z0-9_]+)\}\}/g, (_, k) => { if (!(k in SO)) throw new Error(`Không có con số ${k}`); return dinhDang(SO[k], en); });
+export const haiNgon = (s) => (s.includes('|||') ? s.split('|||').map((x, i) => thaySo(x, i === 0)).join('|||') : thaySo(s, true));
+const caCay = (o) => (typeof o === 'string' ? haiNgon(o) : Array.isArray(o) ? o.map(caCay) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, caCay(v)])) : o);
 
 /** Liên kết bài trong khoá này. */
 export const fd = (slug, chu) => cs('forward-deployed-engineer', slug, chu);
@@ -42,10 +49,10 @@ export const bai = ({ slug, chuong, so, en, vi, moTa, type = 'LESSON', L }) => {
 <div class="${e ? 'ml-en' : 'ml-vi'}">
 <span class="eyebrow">${chuong === 0 ? (e ? 'Section 0' : 'Mục 0') : `${e ? 'Chapter' : 'Chương'} ${chuong}`}${so ? ` · ${e ? 'Lesson' : 'Bài'} ${so}` : ''}</span>
 <h2>${e ? en : vi}</h2>
-${L((a, b) => (e ? a : b), e)}
+${thaySo(L((a, b) => (e ? a : b), e), e)}
 </div>
 `;
-  return { title: `${so ? `${so} — ` : ''}${en}|||${so ? `${so} — ` : ''}${vi}`, slug, type, isFreePreview: true, description: moTa, content: (GIANG[slug] ?? '') + mot(true) + mot(false) };
+  return { title: `${so ? `${so} — ` : ''}${en}|||${so ? `${so} — ` : ''}${vi}`, slug, type, isFreePreview: true, description: haiNgon(moTa), content: (GIANG[slug] ?? '') + mot(true) + mot(false) };
 };
 export const quiz = ({ slug, chuong, ten: [en, vi], moTa, giay = 900, cau }) => ({
   content: ['en', 'vi'].map((n) => `
@@ -56,5 +63,5 @@ export const quiz = ({ slug, chuong, ten: [en, vi], moTa, giay = 900, cau }) => 
 </div>
 `).join(''),
   title: `${chuong === 0 ? 'Section 0 quiz' : `Chapter ${chuong} quiz`} — ${en}|||${chuong === 0 ? 'Quiz Mục 0' : `Quiz Chương ${chuong}`} — ${vi}`,
-  slug, type: 'QUIZ', isFreePreview: true, description: moTa, quiz: { timeLimitSeconds: giay, questions: cau },
+  slug, type: 'QUIZ', isFreePreview: true, description: moTa, quiz: { timeLimitSeconds: giay, questions: caCay(cau) },
 });

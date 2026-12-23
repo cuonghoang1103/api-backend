@@ -5,8 +5,8 @@ Công ty và mọi người trong bộ này đều **không có thật**. / The 
 | Tệp / File | Là gì / What it is |
 |---|---|
 | `email-mo-dau.md` | Email đầu tiên của giám đốc vận hành / First email from the head of operations |
-| `phong-van/` | Ghi chép sáu cuộc nói chuyện (`.vi.md` và `.en.md`) / Notes from six conversations |
-| `quan-sat-linh.csv` | Bấm giờ 40 phiếu khi ngồi cạnh Linh, 24–25/11 / 40 tickets timed while sitting next to Linh |
+| `phong-van/` | Ghi chép sáu cuộc nói chuyện, và một câu hỏi thêm (tệp 7, mở ở bài 1.5) / Notes from six conversations, plus one follow-up question (file 7, open in lesson 1.5) |
+| `quan-sat-linh.csv` | Bấm giờ 40 phiếu khi ngồi cạnh Linh, 24–27/11 / 40 tickets timed while sitting next to Linh |
 | `cotrang.db` | Bản sao hệ thống đơn hàng, 2–28/11/2026 (SQLite) / Copy of the order system |
 | `cotrang-postgres.sql` | Cùng dữ liệu, cho PostgreSQL / Same data for PostgreSQL |
 | `so-cod-tuan-47.xlsx` | Sổ tiền thu hộ của kế toán / The accountant's cash-on-delivery sheet |

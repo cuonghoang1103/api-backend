@@ -32,8 +32,8 @@ const BA_NOI = {
   participant L as Linh
   participant V as Vy (shop)
   participant P as Phuc
-  V->>L: Zalo, order CT111306 is late?
-  Note over L: 30 minutes, no answer
+  V->>L: Zalo, order {{don_vy}} is late?
+  Note over L: {{vy_cho}} minutes, no answer
   V->>P: Phone call, same order
   L->>V: Zalo, it arrives this afternoon
   P->>V: Phone, I will check and call back
@@ -42,8 +42,8 @@ const BA_NOI = {
   participant L as Linh
   participant V as Vy (chủ shop)
   participant P as Phúc
-  V->>L: Zalo, đơn CT111306 trễ rồi?
-  Note over L: 30 phút, chưa ai trả lời
+  V->>L: Zalo, đơn {{don_vy}} trễ rồi?
+  Note over L: {{vy_cho}} phút, chưa ai trả lời
   V->>P: Gọi điện, cũng đơn đó
   L->>V: Zalo, chiều nay tới chị nhé
   P->>V: Điện thoại, để em kiểm rồi gọi lại
@@ -73,7 +73,7 @@ ${bang([t('Symbol', 'Ký hiệu'), t('Means', 'Nghĩa'), t('In Mermaid', 'Trong 
 <h3>${t('One ticket at Co Trang, today', 'Một phiếu ở Cò Trắng, hôm nay')}</h3>
 ${ve(t(HIEN.en, HIEN.vi))}
 <details><summary>${t('Mermaid source', 'Mã Mermaid')}</summary>${chu(t(HIEN.en, HIEN.vi))}</details>
-<p>${t('Follow the hard path: no code, no scan. That customer waits for three searches and two phone calls. Now follow the easy path: code given, scan present, no call. In our 40 timed tickets, those without a call took under 4 minutes on average and those with a call about 7. The average hides two very different tickets.', 'Đi theo nhánh khó: không có mã, không có lượt quét. Khách đó phải chờ ba lần tìm và hai cuộc gọi. Giờ đi theo nhánh dễ: có mã, có lượt quét, không phải gọi. Trong 40 phiếu bấm giờ, phiếu không gọi mất trung bình chưa tới 4 phút, phiếu có gọi chừng 7 phút. Con số trung bình đang che hai loại phiếu rất khác nhau.')}</p>
+<p>${t('Follow the hard path: no code, no scan. That customer waits for three searches and two phone calls. Now follow the easy path: code given, scan present, no call. In our {{qs}} timed tickets, those without a call took {{phut_khong_goi}} minutes on average and those with a call about {{phut_goi}}. The average hides two very different tickets.', 'Đi theo nhánh khó: không có mã, không có lượt quét. Khách đó phải chờ ba lần tìm và hai cuộc gọi. Giờ đi theo nhánh dễ: có mã, có lượt quét, không phải gọi. Trong {{qs}} phiếu bấm giờ, phiếu không gọi mất trung bình {{phut_khong_goi}} phút, phiếu có gọi chừng {{phut_goi}} phút. Con số trung bình đang che hai loại phiếu rất khác nhau.')}</p>
 
 <h3>${t('How to draw it', 'Vẽ thế nào')}</h3>
 <ol>
@@ -88,14 +88,14 @@ ${ve(t(HIEN.en, HIEN.vi))}
 <h3>${t('When several people are involved', 'Khi có nhiều người tham gia')}</h3>
 <p>${t('A sequence diagram shows who talks to whom, from top to bottom in time. Here is the case that annoys Linh most:', 'Sơ đồ tuần tự cho thấy ai nói với ai, theo thời gian từ trên xuống. Đây là ca làm Linh bực nhất:')}</p>
 ${ve(t(BA_NOI.en, BA_NOI.vi))}
-<p>${t('Nobody did anything wrong. There is simply no place where Linh and Phuc can see that they have the same customer. No language model is needed to fix that.', 'Không ai làm sai cả. Chỉ là không có chỗ nào để Linh và Phúc thấy mình đang có cùng một khách. Sửa chỗ này không cần tới mô hình ngôn ngữ nào.')}</p>
+<p>${t('Both tickets are in your copy of the data: {{phieu_vy_1}} and {{phieu_vy_2}}. Look at the order too. There was no scan that day, so Linh’s "this afternoon" was a guess. The driver tried on the {{vy_ngay_that}}th, the delivery failed, and the parcel went back. Two things are missing here: a scan, and a place where Linh and Phuc can see that they have the same customer. No language model supplies either of them.', 'Cả hai phiếu có thật trong bản sao dữ liệu: {{phieu_vy_1}} và {{phieu_vy_2}}. Xem luôn cái đơn. Hôm đó không có lượt quét nào, nên câu "chiều nay" của Linh là đoán. Ngày {{vy_ngay_that}} tài xế mới đi giao, giao hỏng, và hàng quay về. Ở đây thiếu hai thứ: một lượt quét, và một chỗ để Linh với Phúc thấy mình đang có cùng một khách. Không mô hình ngôn ngữ nào cho bạn hai thứ đó.')}</p>
 ${bay(t('Trap — drawing how it should be.', 'Bẫy — vẽ quy trình đáng lẽ phải có.'), t(
     'The official document says "check the status, reply, close the ticket". Your picture must show the notebook and the 17:30 habit. If you automate the official version, agents will keep using the notebook next to your software.',
     'Tài liệu chính thức ghi "kiểm trạng thái, trả lời, đóng phiếu". Hình của bạn phải có cuốn sổ và thói quen 17:30. Nếu tự động hoá theo bản chính thức, nhân viên sẽ tiếp tục dùng cuốn sổ ngay cạnh phần mềm của bạn.'))}
 <h3>${t('Look at it like a thief', 'Nhìn nó bằng mắt kẻ trộm')}</h3>
 <p>${t(
-    'The process map also shows where data leaks. A paper notebook with drivers’ phone numbers lies open on a desk. An agent gives order details to anyone who writes on Zalo with an order code, and codes simply count upwards: somebody can try CT111306, CT111307, CT111308 and learn who receives what. Write such findings down now; they return in Chapter 11.',
-    'Hình quy trình cũng cho thấy dữ liệu rò ở đâu. Cuốn sổ ghi số tài xế nằm mở trên bàn. Nhân viên đọc thông tin đơn cho bất kỳ ai nhắn Zalo kèm mã, mà mã lại là số tăng dần: có người có thể thử CT111306, CT111307, CT111308 rồi biết ai nhận hàng gì. Ghi những điều này lại ngay; Chương 11 sẽ quay lại.')}</p>
+    'The process map also shows where data leaks. A paper notebook with drivers’ phone numbers lies open on a desk. An agent gives order details to anyone who writes on Zalo with an order code, and codes simply count upwards: somebody can try {{do_1}}, {{do_2}}, {{do_3}} one after the other. In our data the first two exist, and each would reveal who receives what. Write such findings down now; they return in Chapter 11.',
+    'Hình quy trình cũng cho thấy dữ liệu rò ở đâu. Cuốn sổ ghi số tài xế nằm mở trên bàn. Nhân viên đọc thông tin đơn cho bất kỳ ai nhắn Zalo kèm mã, mà mã lại là số tăng dần: có người có thể thử lần lượt {{do_1}}, {{do_2}}, {{do_3}}. Trong dữ liệu này hai mã đầu có thật, và mỗi mã cho biết ai nhận hàng gì. Ghi những điều này lại ngay; Chương 11 sẽ quay lại.')}</p>
 ${cauAnh([
     ['This is how I understood it. Where is it wrong?', 'Tôi hiểu như thế này. Chỗ nào sai ạ?', 'You show the picture', 'Khi đưa hình ra'],
     ['What happens if there is no code?', 'Nếu không có mã thì sao?', 'Looking for missing branches', 'Khi tìm nhánh còn thiếu'],

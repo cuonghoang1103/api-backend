@@ -1,12 +1,33 @@
 # Khoá Forward Deployed Engineer: quy ước soạn (đợt 1: 23/12/2026)
 
-- **Khách xuyên suốt:** Chuyển phát Cò Trắng, hư cấu. Mọi dữ liệu do `_khach/tao_du_lieu.py` sinh (hạt giống cố định). Đổi generator ⇒ chạy lại `_khach/dong-goi.sh` và `_khach/sinh_ma.py`, rồi so `_ma.mjs`: con số trong bài phải theo.
-- **Mã và kết quả trong bài** lấy từ `_ma.mjs` (`CODE`, `OUT`), không gõ tay. Thêm mã mới: đặt tệp vào `_khach/bai/`, chạy `sinh_ma.py`. Chữ trong output là tiếng Việt; bản EN có một dòng giải thích.
-- **Một bài** = `bai({ slug, chuong, so, en, vi, moTa, L: (t, en) => html })`, helper ở `_chung.mjs`. Khung bài: dẫn vào → liên tưởng đời thường → làm trên Cò Trắng → bẫy → góc kẻ xấu (khi có) → câu tiếng Anh → thực hành có "Đạt khi" → thuật ngữ → tóm tắt. Chương có lab, quiz 12 câu, một lần đóng vai với CuongMini, và dòng "Cho hồ sơ của bạn".
-- **Con số thị trường** có link nguồn và ngày xem. Con số giả định ghi chữ "giả định". Số của phòng khám, thư viện trong Chương 2 là đặt ra.
-- **Slug và tên chương ở `_khung.mjs` đã chốt.** Soạn xong chương N: viết `sNN-*.mjs` + `sNN/`, import ở `../forward-deployed-engineer.mjs`, đổi `khungChuong(3)` thành số chương kế tiếp.
-- **Mô tả khoá, chương, bài** viết `EN|||VI`; sửa xong chạy `node content/courses/forward-deployed-engineer/_xuat-en.mjs`.
-- **Sơ đồ** là Mermaid, nhãn không có thẻ HTML, `:` hay `;`; từ 6 ô trở lên thì vẽ dọc (`TD`). Không ảnh AI.
-- **Hẹn trước trong bài đã có:** Ch3 đối chiếu sổ COD của chị Tâm; Ch4 ERP giả; Ch5 bảy nhãn thành lược đồ; Ch6 màn hình duyệt cho Linh; Ch7 đo luật và mô hình trên cùng bộ phiếu (luật bản 1: 35/50, bản 2: 39/50; nhãn đủ do generator xuất khi có tham số thứ hai); Ch11 luật dữ liệu cá nhân, hợp đồng; Ch12 đề phân rã có bấm giờ.
+- **Khách xuyên suốt:** Chuyển phát Cò Trắng, hư cấu. Mọi dữ liệu do `_khach/tao_du_lieu.py` sinh (hạt giống cố định).
+- **Con số trong bài KHÔNG gõ tay.** `_khach/so_lieu.py` tính từ dữ liệu, ghi `_so.mjs`; bài, quiz, phần xem trước viết `{{tên}}`, `_chung.mjs` thay theo ngôn ngữ (VI 1.296 và 36,8; EN 1,296 và 36.8). Slide import `SO` từ `_so.mjs`. Con số gõ tay (giả định, thời lượng, thị trường) phải có lý do trong `scripts/fde-so-lieu.test.mjs`.
+- **Mã và kết quả** lấy từ `_ma.mjs` (`CODE`, `OUT`). Thêm mã mới: đặt vào `_khach/bai/`.
+- **Đổi dữ liệu, mã hay phép tính** ⇒ `bash _khach/lam-lai.sh <thư mục tạm>` (zip + `_ma` + `_so`), rồi `node _xem-truoc/xuat.mjs`, `node scripts/xep-dap-an.mjs forward-deployed-engineer`.
+- **Một bài** = `bai({ slug, chuong, so, en, vi, moTa, L: (t, en) => html })`. Khung: dẫn vào → liên tưởng đời thường → làm trên Cò Trắng → bẫy → góc kẻ xấu (khi có) → câu tiếng Anh → thực hành có "Đạt khi" → thuật ngữ → tóm tắt. Chương có lab, quiz từ 12 câu, một lần đóng vai với CuongMini, dòng "Cho hồ sơ của bạn".
+- **Không lặp khoá có sẵn** (chủ máy dặn 23/12). Phần nền chỉ nhắc 3–5 câu đủ dùng + link đúng bài. Thời lượng dành cho việc làm việc đó ở chỗ khách. Bảng dưới là hợp đồng soát trùng.
+- **Con số thị trường** có link nguồn và ngày xem. Giả định ghi chữ "giả định". Phòng khám, thư viện ở Chương 2 là đặt ra.
+- Soạn xong chương N: viết `sNN-*.mjs` + `sNN/`, import ở `../forward-deployed-engineer.mjs`, đổi `khungChuong(3)` thành chương kế tiếp. Slug ở `_khung.mjs` giữ nguyên khi soạn.
+- Mô tả viết `EN|||VI`; sửa xong chạy `_xuat-en.mjs`. Sơ đồ là Mermaid, nhãn không có thẻ HTML, `:` hay `;`; từ 6 ô trở lên thì vẽ dọc. Không ảnh AI.
 
-Kiểm: `node scripts/course-content-check.mjs content/courses/forward-deployed-engineer.mjs` · `node --test scripts/quiz-song-ngu.test.mjs scripts/bo-cong-cu.test.mjs` · `node scripts/kiem-giao-trinh.mjs forward-deployed-engineer`
+## Khoá này dạy / khoá kia dạy
+
+| Ch. | Khoá này dạy | Khoá có sẵn dạy (chỉ link, không dạy lại) | Dễ trùng nhất, phải tránh |
+|---|---|---|---|
+| 0 | Nghề FDE, đọc tin tuyển FDE, bản đồ năng lực | `interview-prep` Ch0–1: tìm việc, CV | Không dạy viết CV |
+| 1 | Khảo sát tại chỗ: ngồi xem, bấm giờ, tìm chỗ chờ, kiểm dữ liệu có thật | `du-an-mot-minh-5-vai` Ch4: khơi gợi yêu cầu, use case, SRS; `postgresql` Ch5–7 | Không dạy use case, SRS, cú pháp JOIN |
+| 2 | Phân rã, chọn luật/truy vấn/AI/người, tính tiền, phạm vi hai trang, nói tin khó | `du-an-mot-minh-5-vai` Ch2: charter, WBS, RAID; `agile-teamwork` Ch9: mô hình hợp đồng | Không dạy WBS, ước lượng điểm |
+| 3 | Dữ liệu của người khác: xin quyền, CSDL không tài liệu, Excel kế toán, bảng quy đổi có người ký, đối chiếu | `postgresql` cả khoá; `python` Ch10 pandas | Không dạy hàm cửa sổ, chỉ mục từ đầu |
+| 4 | API tài liệu sai, tường lửa, không được cài thêm, Odoo/Jira của họ, nhịp kế toán và nhân sự | `api-design` Ch5, Ch10; `background-jobs` Ch2–3; `authentication` Ch8 | Không dạy lại idempotency, OAuth, BullMQ |
+| 5 | Dữ liệu được gửi đi đâu, nhãn viết cùng nhóm, quy định mâu thuẫn, hoá đơn cho người trả tiền | `llm-apps` Ch1–7; `rag-vector-search`; `ai-agents` Ch3 | Không dạy lời gọi đầu tiên, chunking, prompt cơ bản |
+| 6 | Mức tự chủ, màn hình duyệt làm cùng người dùng, rào chắn bằng quyền, nút dừng, nhật ký quyết định | `react` Ch6; `nodejs` Ch5; `ai-agents` Ch6 | Không dạy React, Express |
+| 7 | Gán nhãn cùng khách, lỗi nào đắt, ba ngày kiểm rồi khách ký, báo cáo tuần Superset | `testing` cả khoá; `ai-agents` Ch7–8; `rag-vector-search` Ch8 | Không dạy Vitest, mock, Playwright |
+| 8 | Cài không internet, CI/CD khi không được tự deploy, chạy thử từng bước, trực thay bằng người của khách | `docker`; `deploy-vps`; `github-actions`; `observability-monitoring`; `incident-response` | Không dạy Dockerfile, YAML workflow, Prometheus |
+| 9 | Demo để ra quyết định, ba người đọc, hai phòng cãi nhau, ba ngày ở chỗ khách | `tieng-anh-ky-thuat-di-lam` Ch4, Ch6; `agile-teamwork` Ch6, Ch11 | Không dạy standup, mẫu email chung |
+| 10 | Dạy người ở lại, đếm có dùng thật không, playbook, mang về sản phẩm | `agile-teamwork` Ch5; `du-an-mot-minh-5-vai` 10.5 | Không dạy viết README từ đầu |
+| 11 | Đòn tấn công tới dưới dạng phiếu, luật VN đang hiệu lực áp vào Cò Trắng, chạy thử có trả tiền, đọc hợp đồng | `web-security`; `llm-apps` Ch7; `privacy-data-law`; `agile-teamwork` Ch9–10 | Không dạy OWASP, GDPR tổng quát |
+| 12 | Vòng riêng của FDE: phân rã, dữ liệu bẩn, người phỏng vấn đóng vai khách; một khách thật | `interview-prep` Ch2, Ch7; `phong-van-big-tech`; `dsa-interview` | Không dạy STAR, LeetCode, system design |
+
+**Hẹn trước trong bài đã có:** Ch3 đối chiếu sổ COD của chị Tâm; Ch4 ERP giả; Ch5 bảy nhãn thành lược đồ; Ch6 màn hình duyệt cho Linh, có tiếng chuông sau năm phút; Ch7 đo luật và mô hình trên cùng bộ phiếu (nhãn đủ do generator xuất khi có tham số thứ hai); Ch8 chạy thử từng bước, cửa quyết hết tuần 2; Ch11 luật dữ liệu cá nhân, hợp đồng; Ch12 sáu câu chuyện.
+
+Kiểm: `node --test scripts/fde-so-lieu.test.mjs scripts/quiz-song-ngu.test.mjs scripts/bo-cong-cu.test.mjs` · `node scripts/course-content-check.mjs content/courses/forward-deployed-engineer.mjs` · `node scripts/kiem-giao-trinh.mjs forward-deployed-engineer`

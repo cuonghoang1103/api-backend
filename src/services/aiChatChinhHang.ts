@@ -10,12 +10,12 @@
  *   | CuongMini Pro 2    | `cuongmini-pro-2`  | `claude-sonnet-5-5`  | `WEB_CHAT_MODEL_PRO2`     |
  *   | CuongMini Max      | `cuongmini-max`    | `claude-opus-5-5`    | `WEB_CHAT_MODEL_MAX`      |
  *
- * KHÔNG qua modelapi / rambo. Cổng chính hãng hỏng, hết key, hoặc chạm trần ⇒ lượt đó lùi về CuongMini 3.11 (Groq) và
- * client nhận khung `model` có `fellBack: true` (giao diện tự đổi nút chọn model về mặc định + báo một dòng).
+ * 23/12/2026: chuỗi thật là gwai → modelapi (`cuongMini/chuoiBac.ts`) → cổng chính hãng ở tệp này, chỉ khi còn key có tiền → CuongMini 3.11.
+ * Ai dùng được bậc nào, mấy câu một ngày: `cuongMini/luotModel.ts`.
  *
  * Trần RIÊNG (sổ `anthropic_usage.viec = 'web_chat'`, không ăn trần AI Code / CT Work / chấm thi):
  *   `WEB_CHAT_CHINH_HANG_USD_NGAY`        (mặc định 30 $/ngày cả web; 0 = tắt hẳn ba bậc Claude)
- *   `WEB_CHAT_CHINH_HANG_USD_NGUOI_NGAY`  (mặc định 3 $/ngày mỗi người; 0 = không trần người)
+ *   `WEB_CHAT_CHINH_HANG_USD_NGUOI_NGAY`  (mặc định 10 $/ngày mỗi người, chỉ để chặn phá; 0 = không trần người)
  * Ngày tính theo giờ VN (`dauNgayVn`).
  */
 import { logger } from '../utils/logger.js';
@@ -60,7 +60,7 @@ function soEnv(ten: string, mac: number): number {
 }
 
 export function tranChatChinhHang(): { tong: number; nguoi: number } {
-  return { tong: soEnv('WEB_CHAT_CHINH_HANG_USD_NGAY', 30), nguoi: soEnv('WEB_CHAT_CHINH_HANG_USD_NGUOI_NGAY', 3) };
+  return { tong: soEnv('WEB_CHAT_CHINH_HANG_USD_NGAY', 30), nguoi: soEnv('WEB_CHAT_CHINH_HANG_USD_NGUOI_NGAY', 10) };
 }
 
 /** THUẦN — test đọc. */

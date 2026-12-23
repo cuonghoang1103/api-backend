@@ -110,7 +110,7 @@ export async function assertAiReady(userId: number) {
     );
   }
   if (!(await checkTokenQuota(userId))) {
-    throw new AppError('Bạn đã dùng hết hạn mức AI hôm nay.', 400);
+    throw new AppError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.', 400);
   }
 }
 

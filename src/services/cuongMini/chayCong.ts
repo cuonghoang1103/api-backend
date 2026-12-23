@@ -7,48 +7,69 @@
  */
 import { toOpenAiContent, type ClaudeContentBlock } from '../claudeChat.js';
 import { baoRamboHong, baoRamboOk, congAgent, gatewayKeyFor, gatewayRoot, ramboDangNghi, type MucSuyLuan } from '../llm/gateway.js';
+import { logger } from '../../utils/logger.js';
 import { tienCuaLuot } from './giaCong.js';
 
 export type Cong = 'gwai' | 'modelapi';
-export interface Diem { cong: Cong; model: string }
+/** `muc`, `choChuDauMs` riêng cho điểm này (bỏ trống ⇒ theo yêu cầu). */
+export interface Diem { cong: Cong; model: string; muc?: MucSuyLuan; choChuDauMs?: number }
 export interface TinChat { role: 'user' | 'assistant'; content: string | ClaudeContentBlock[] }
-export interface DungThat { cong: Cong; model: string; vao: number; ra: number; usd: number }
+export interface DungThat {
+  cong: Cong; model: string; vao: number; ra: number; usd: number;
+  /** Chạm trần độ dài. */
+  biCat: boolean;
+  /** Luồng đứt trước khi cổng báo xong ⇒ câu có thể cụt. */
+  thieuKet: boolean;
+}
 export interface YeuCauChay {
-  system: string; messages: TinChat[]; maxTokens: number; muc?: MucSuyLuan | null; nhietDo?: number;
+  system: string;
+  /** Hàm ⇒ dựng riêng cho từng điểm (vd PDF: gwai nhận tệp gốc, modelapi nhận chữ đã rút). */
+  messages: TinChat[] | ((d: Diem) => Promise<TinChat[]> | TinChat[]); maxTokens: number; muc?: MucSuyLuan | null; nhietDo?: number;
   signal?: AbortSignal; choChuDauMs: number;
   /** Gọi đúng một lần khi model ĐÃ nhả chữ (kể cả gãy giữa chừng): số token và tiền của lượt. */
   khiXong?: (d: DungThat) => void;
 }
-export class LoiCong extends Error { constructor(m: string, readonly http?: number) { super(m); } }
+export class LoiCong extends Error { constructor(m: string, readonly http?: number, readonly choMs?: number) { super(m); } }
 
 const IM_LANG_MS = 20_000;
 const NGHI_MS = 60_000;
 const nghi = new Map<string, { toi: number; lienTiep: number }>();
 const khoa = (d: Diem) => `${d.cong}:${d.model}`;
+/**
+ * Cổng báo quá nhanh (429) ⇒ cả NHÓM model của cổng đó nghỉ. Đo 24/12/2026 trên modelapi: Haiku bị 429 thì mọi Claude của khoá đó cũng 429
+ * (có lúc chỉ sau 4 câu trong 20 giây), còn nhóm GPT vẫn trả lời bình thường. Cổng không gửi `Retry-After`.
+ */
+const nhomNghi = new Map<string, number>(); let so429 = 0;
+const nhom = (d: Diem) => `${d.cong}:${d.model.split(/[-.]/)[0]}`;
+/** `Retry-After` là số giây hoặc một thời điểm. Kẹp 5–120 giây; không có ⇒ 20 giây. THUẦN. */
+export function choTheoRetryAfter(v: string | null, nay = Date.now()): number {
+  const n = v == null || !v.trim() ? NaN : /^\d+$/.test(v.trim()) ? Number(v) * 1000 : Date.parse(v) - nay;
+  return Number.isFinite(n) ? Math.min(120_000, Math.max(5_000, n)) : 20_000;
+}
 
 export function diemDungDuoc(d: Diem, nay = Date.now()): boolean {
-  if ((nghi.get(khoa(d))?.toi ?? 0) > nay) return false;
+  if ((nhomNghi.get(nhom(d)) ?? 0) > nay || (nghi.get(khoa(d))?.toi ?? 0) > nay) return false;
   return d.cong === 'gwai' ? !!congAgent() && !ramboDangNghi() : !!gatewayKeyFor(d.model);
 }
 /** Chỉ cho test. */
-export const xoaNghi = (): void => { nghi.clear(); };
+export const xoaNghi = (): void => { nghi.clear(); nhomNghi.clear(); };
 
 const chuCua = (c: TinChat['content']): number => (typeof c === 'string' ? c.length : c.reduce((n, b) => n + (b.type === 'text' ? b.text.length : 4500), 0));
 
-function yeuCau(d: Diem, o: YeuCauChay): { url: string; headers: Record<string, string>; body: string } {
+function yeuCau(d: Diem, o: YeuCauChay, tin: TinChat[]): { url: string; headers: Record<string, string>; body: string } {
   if (d.cong === 'gwai') {
     const g = congAgent()!; const k = String(g.key);
     return {
       url: `${g.root}/v1/messages`, headers: { 'x-api-key': k, authorization: `Bearer ${k}`, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', accept: 'text/event-stream' },
-      body: JSON.stringify({ model: d.model, max_tokens: o.maxTokens, system: o.system, messages: o.messages, stream: true }),
+      body: JSON.stringify({ model: d.model, max_tokens: o.maxTokens, system: o.system, messages: tin, stream: true }),
     };
   }
   return {
     url: `${gatewayRoot()}/v1/chat/completions`, headers: { authorization: `Bearer ${gatewayKeyFor(d.model)}`, 'content-type': 'application/json', accept: 'text/event-stream' },
     body: JSON.stringify({
       model: d.model, max_tokens: o.maxTokens, stream: true, stream_options: { include_usage: true },
-      messages: [{ role: 'system', content: o.system }, ...o.messages.map((m) => ({ role: m.role, content: toOpenAiContent(m.content) }))],
-      ...(o.nhietDo === undefined ? {} : { temperature: o.nhietDo }), ...(o.muc && /^gpt-/.test(d.model) ? { reasoning_effort: o.muc } : {}),
+      messages: [{ role: 'system', content: o.system }, ...tin.map((m) => ({ role: m.role, content: toOpenAiContent(m.content) }))],
+      ...(o.nhietDo === undefined ? {} : { temperature: o.nhietDo }), ...((d.muc ?? o.muc) && /^gpt-/.test(d.model) ? { reasoning_effort: d.muc ?? o.muc } : {}),
     }),
   };
 }
@@ -57,13 +78,14 @@ function yeuCau(d: Diem, o: YeuCauChay): { url: string; headers: Record<string, 
 export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, void, unknown> {
   const huy = new AbortController(); const theoKhach = () => huy.abort();
   o.signal?.addEventListener('abort', theoKhach, { once: true }); if (o.signal?.aborted) huy.abort();
-  let hen: NodeJS.Timeout | undefined; let quaHan = false; let kyTu = 0; let vao = 0; let ra = 0;
+  let hen: NodeJS.Timeout | undefined; let quaHan = false; let kyTu = 0; let vao = 0; let ra = 0; let tin: TinChat[] = []; let ket = '';
   const dat = (ms: number) => { clearTimeout(hen); hen = setTimeout(() => { quaHan = true; huy.abort(); }, ms); };
   try {
-    dat(o.choChuDauMs);
-    const y = yeuCau(d, o);
+    tin = typeof o.messages === 'function' ? await o.messages(d) : o.messages;
+    dat(d.choChuDauMs ?? o.choChuDauMs);
+    const y = yeuCau(d, o, tin);
     const res = await fetch(y.url, { method: 'POST', headers: y.headers, body: y.body, signal: huy.signal });
-    if (!res.ok || !res.body) { await res.body?.cancel().catch(() => {}); throw new LoiCong(`HTTP ${res.status}`, res.status); }
+    if (!res.ok || !res.body) { await res.body?.cancel().catch(() => {}); throw new LoiCong(`HTTP ${res.status}`, res.status, res.status === 429 ? choTheoRetryAfter(res.headers.get('retry-after')) : undefined); }
     const doc = new TextDecoder(); let dem = '';
     for await (const mau of res.body as unknown as AsyncIterable<Uint8Array>) {
       dem += doc.decode(mau, { stream: true });
@@ -78,6 +100,7 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
           vao = Math.max(vao, Number(dung.prompt_tokens ?? 0), Number(dung.input_tokens ?? 0) + Number(dung.cache_read_input_tokens ?? 0) + Number(dung.cache_creation_input_tokens ?? 0));
           ra = Math.max(ra, Number(dung.completion_tokens ?? dung.output_tokens ?? 0));
         }
+        ket = e.choices?.[0]?.finish_reason || e.delta?.stop_reason || ket;
         const t: string = e.choices?.[0]?.delta?.content || (e.type === 'content_block_delta' && e.delta?.type === 'text_delta' ? e.delta.text : '') || '';
         if (t) { kyTu += t.length; clearTimeout(hen); yield t; dat(IM_LANG_MS); }
         // Chưa có chữ thì giữ nguyên hạn chờ chữ đầu: khung rỗng tới đều không có nghĩa là model đang trả lời.
@@ -88,6 +111,11 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
     nghi.delete(khoa(d)); if (d.cong === 'gwai') baoRamboOk();
   } catch (err) {
     if (!o.signal?.aborted && !kyTu) {
+      if (err instanceof LoiCong && err.http === 429) {
+        nhomNghi.set(nhom(d), Date.now() + err.choMs!);
+        logger.warn('[cuongmini] cổng báo quá nhanh, cho nhóm model nghỉ', { nhom: nhom(d), model: d.model, nghiGiay: Math.round(err.choMs! / 1000), lanThu: ++so429 });
+        throw err; // không phạt model và không tính cổng hỏng: chỉ là đi quá nhanh
+      }
       const n = (nghi.get(khoa(d))?.lienTiep ?? 0) + 1;
       // Một lượt chậm chưa nói lên gì; lỗi thật từ cổng, hoặc hai lượt chậm liền nhau ⇒ nghỉ.
       nghi.set(khoa(d), { lienTiep: n, toi: !quaHan || n >= 2 ? Date.now() + NGHI_MS : 0 });
@@ -97,27 +125,25 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
   } finally {
     clearTimeout(hen); o.signal?.removeEventListener('abort', theoKhach); huy.abort();
     if (kyTu) {
-      const v = vao || Math.round((o.system.length + o.messages.reduce((n, m) => n + chuCua(m.content), 0)) / 3); const r = ra || Math.round(kyTu / 3);
-      o.khiXong?.({ ...d, vao: v, ra: r, usd: tienCuaLuot(d.cong, d.model, v, r) });
+      const v = vao || Math.round((o.system.length + tin.reduce((n, m) => n + chuCua(m.content), 0)) / 3); const r = ra || Math.round(kyTu / 3);
+      o.khiXong?.({ cong: d.cong, model: d.model, vao: v, ra: r, usd: tienCuaLuot(d.cong, d.model, v, r), biCat: ket === 'length' || ket === 'max_tokens', thieuKet: !ket });
     }
   }
 }
 
 /**
  * Thử lần lượt các điểm tới khi có chữ. Đã chảy chữ rồi mới gãy ⇒ KẾT THÚC êm với phần đã có (không lặp lại câu trả lời qua model khác).
- * Trả `true` khi có câu trả lời. `khiLui` cho nơi gọi ghi log. Cổng báo 429 thì bỏ mọi điểm còn lại của cổng đó: trần của nó tính theo máy gọi.
+ * Trả `true` khi có câu trả lời. `khiLui` cho nơi gọi ghi log. Cổng báo 429 thì cả nhóm model đó nghỉ, nên các điểm cùng nhóm phía sau cũng bị bỏ qua.
  */
 export async function* chayChuoi(ds: readonly Diem[], o: YeuCauChay, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): AsyncGenerator<string, boolean, unknown> {
-  const bo = new Set<Cong>();
   for (const d of ds) {
     if (o.signal?.aborted) return false;
-    if (bo.has(d.cong) || !diemDungDuoc(d)) continue;
+    if (!diemDungDuoc(d)) continue;
     let n = 0;
     try { for await (const t of chayDiem(d, o)) { n += t.length; yield t; } return true; } catch (e) {
       if (o.signal?.aborted) return n > 0;
       khiLui?.(d, e, n);
       if (n) return true;
-      if (e instanceof LoiCong && e.http === 429) bo.add(d.cong);
     }
   }
   return false;

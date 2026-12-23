@@ -11,7 +11,7 @@
  *  1. `searxng`   — SearXNG tự dựng trên VPS (`src/services/search/searxng.ts`),
  *                   MIỄN PHÍ, đã phục vụ AI Chat từ 08/2026. Trả rỗng ⇒ thử tiếp.
  *  2. `tavily`    — chỉ khi có `TAVILY_API_KEY`/`SEARCH_API_KEY`.
- *  3. `anthropic` — cổng Claude chính hãng: `claude-haiku-5-5` + server tool
+ *  3. `anthropic` — cổng Claude chính hãng, hết key thì gwai: `claude-haiku-5-5` + server tool
  *                   `web_search` (bản cơ bản `_20250305` — Haiku không nhận bản
  *                   lọc động, xem `caiDat.kieuWebSearch`). TỐN TIỀN THẬT
  *                   ($10/1.000 lần tìm + token Haiku) ⇒ ghi sổ `AnthropicUsage`
@@ -35,6 +35,7 @@
  */
 import { logger } from '../../utils/logger.js';
 import { timWeb as timSearxngGoc, timWebBat as searxngBat } from '../search/searxng.js';
+import { congAgent, ramboDangNghi } from '../llm/gateway.js';
 import { coKeyKhaDung } from './anthropicChinhHang/khoKey.js';
 import { ghiDung, guiChinhHang, CongAnthropicLoi } from './anthropicChinhHang/goi.js';
 import { kieuWebSearch } from './anthropicChinhHang/caiDat.js';
@@ -126,7 +127,7 @@ const THAT: PhuThuocTimWeb = {
     }));
   },
   anthropic: {
-    coKey: () => coKeyKhaDung().catch(() => false),
+    coKey: async () => (await coKeyKhaDung().catch(() => false)) || (!!congAgent() && !ramboDangNghi()),
     quyen: async (userId) => {
       const h = await xemHanMucChinhHang(userId, 'free');
       if (h.khongGioiHan) return { khongGioiHan: true, chan: null };
@@ -142,6 +143,17 @@ const THAT: PhuThuocTimWeb = {
       });
     },
     gui: async ({ body, userId, model, signal }) => {
+      /* 24/12/2026: key chính hãng hết tiền ⇒ gwai. Đã thử thật: gwai chạy được server tool `web_search` và trả đúng khuôn. */
+      const gwai = congAgent();
+      if (gwai?.key && !(await coKeyKhaDung().catch(() => false))) {
+        const batDau = Date.now();
+        const res = await fetch(`${gwai.root}/v1/messages`, {
+          method: 'POST', signal, body: JSON.stringify(body),
+          headers: { 'x-api-key': gwai.key, authorization: `Bearer ${gwai.key}`, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return { json: await res.json(), keyId: null, batDau, ttfbMs: Date.now() - batDau };
+      }
       const r = await guiChinhHang({ body, signal, nguCanh: { userId, viec: 'tim_web', hang: 'free', model } });
       return { json: await r.res.json(), keyId: r.key.id, batDau: r.batDau, ttfbMs: r.ttfbMs };
     },

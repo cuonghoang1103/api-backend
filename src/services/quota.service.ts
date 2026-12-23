@@ -29,8 +29,14 @@ import { createClient } from 'redis';
 // ─── Redis client (lazy init) ───────────────────────────
 let _redis: ReturnType<typeof createClient> | null = null;
 
+let redisHongToi = 0;
+/**
+ * Redis tắt thì node-redis báo "đang mở" và xếp mọi lệnh vào hàng đợi trong lúc nối lại mãi ⇒ chỉ nhìn `isOpen` là yêu cầu của người dùng treo theo.
+ * Chỉ trả client khi đã SẴN SÀNG; chờ tối đa 1,5 giây, rồi 5 giây sau đó báo hỏng ngay. Nơi gọi đều tự đi tiếp khi hàm này ném.
+ */
 async function getRedis(): Promise<ReturnType<typeof createClient>> {
-  if (_redis && _redis.isOpen) return _redis;
+  if (_redis?.isReady) return _redis;
+  if (Date.now() < redisHongToi) throw new Error('Redis đang không nối được');
   if (!_redis) {
     _redis = createClient({
       socket: { host: config.redisHost, port: config.redisPort },
@@ -41,10 +47,21 @@ async function getRedis(): Promise<ReturnType<typeof createClient>> {
       logger.error('Redis error', { error: err.message });
     });
   }
-  await _redis.connect();
-  if (process.env.NODE_TEST_CONTEXT) _redis.unref(); // test: kết nối không được giữ tiến trình sống
-  return _redis;
+  const r = _redis;
+  if (!r.isOpen) {
+    r.connect().catch(() => { /* đã báo ở sự kiện error */ });
+    if (process.env.NODE_TEST_CONTEXT) r.unref(); // test: kết nối không được giữ tiến trình sống
+  }
+  const han = Date.now() + 1500;
+  while (!r.isReady) {
+    if (Date.now() >= han) { redisHongToi = Date.now() + 5000; throw new Error('Redis không trả lời trong 1,5 giây'); }
+    await new Promise((z) => setTimeout(z, 20));
+  }
+  return r;
 }
+
+/** Kết nối Redis dùng chung (lượt model của CuongMini cũng đếm ở đây). */
+export const layRedis = getRedis;
 
 // ─── Quota limits (env-overridable) ──────────────────────
 export const QUOTA_LIMITS = {

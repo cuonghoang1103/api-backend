@@ -64,7 +64,7 @@ export async function intakeTurn(userId: number, body: unknown): Promise<IntakeT
     throw new BadRequestError('AI chưa sẵn sàng (chưa cấu hình khoá). Chế độ phỏng vấn cần AI — bạn vẫn có thể nhập tay ở trình chỉnh sửa hồ sơ.');
   }
   if (!(await checkTokenQuota(userId))) {
-    throw new BadRequestError('Bạn đã dùng hết hạn mức AI trong ngày.');
+    throw new BadRequestError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.');
   }
   const { messages } = turnSchema.parse(body);
 

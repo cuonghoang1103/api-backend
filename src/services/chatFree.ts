@@ -15,18 +15,18 @@ import { chayChuoi, type Diem, type DungThat, type TinChat } from './cuongMini/c
 
 export const choChuDauMs = (): number => Number(process.env.CHAT_FREE_CHO_CHU_MS) || 15_000;
 
-/** Hai model trên modelapi, rồi Haiku trên gwai: modelapi chặn theo máy gọi khi dồn quá nhanh (đo 23/12: 429 sau khoảng 25 câu trong 40 giây). */
+/** Haiku có ở cả hai cổng: modelapi hay báo quá nhanh (429) cho cả nhóm Claude khi dồn câu, lúc đó gwai trả lời bằng đúng model ấy. Rồi mới tới GPT. */
 export function diemChatFree(): Diem[] {
-  const ds: Diem[] = [{ cong: 'modelapi', model: modelTuGoi('chat_free') }, { cong: 'modelapi', model: modelTuGoi('chat_free_lui') }, { cong: 'gwai', model: 'claude-haiku-5-5' }];
+  const ds: Diem[] = [{ cong: 'modelapi', model: modelTuGoi('chat_free') }, { cong: 'gwai', model: 'claude-haiku-5-5' }, { cong: 'modelapi', model: modelTuGoi('chat_free_lui') }];
   return ds.filter((d, i) => ds.findIndex((x) => x.cong === d.cong && x.model === d.model) === i);
 }
 
 /** Trả `true` khi đã có câu trả lời; `false` ⇒ nơi gọi đi tiếp lớp cuối (Groq). */
-export function chayChatFree(system: string, messages: TinChat[], o: { signal?: AbortSignal; khiXong?: (d: DungThat) => void } = {}): AsyncGenerator<string, boolean, unknown> {
+export function chayChatFree(system: string, messages: TinChat[], o: { signal?: AbortSignal; maxTokens?: number; khiXong?: (d: DungThat) => void } = {}): AsyncGenerator<string, boolean, unknown> {
   const muc = suyLuanCho('chat_free', diemChatFree()[0]!.model) ?? suyLuanCho('chat_free_lui', modelTuGoi('chat_free_lui'));
   return chayChuoi(diemChatFree(), {
     // Model GPT tính token suy luận vào trần ra ⇒ chừa chỗ.
-    system, messages, maxTokens: Math.max(config.aiMaxTokens, 3000), muc, nhietDo: config.aiTemperature, signal: o.signal, choChuDauMs: choChuDauMs(), khiXong: o.khiXong,
+    system, messages, maxTokens: o.maxTokens ?? Math.max(config.aiMaxTokens, 3000), muc, nhietDo: config.aiTemperature, signal: o.signal, choChuDauMs: choChuDauMs(), khiXong: o.khiXong,
   }, (d, e, n) => logger.warn('[web-chat] CuongMini 3.11: model lỗi', { cong: d.cong, model: d.model, daChay: n, error: e instanceof Error ? e.message : String(e) }));
 }
 

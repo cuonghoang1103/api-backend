@@ -284,7 +284,7 @@ export async function hoiBaiGiang(
   if (!cauHoi) throw new BadRequestError('Bạn chưa nhập câu hỏi.');
   if (cauHoi.length > MAX_CAU_HOI) throw new BadRequestError('Câu hỏi dài quá, rút gọn giúp mình.');
   if (!isAiAvailable('codelab')) throw new BadRequestError('AI đang không sẵn sàng. Thử lại sau chút nhé.');
-  if (!(await checkTokenQuota(opts.userId))) throw new BadRequestError('Bạn đã dùng hết hạn mức AI của hôm nay.');
+  if (!(await checkTokenQuota(opts.userId))) throw new BadRequestError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.');
 
   const mod = await loadModule(moduleId);
   const than = chuCuaBaiGiang(mod.lessonBlocks, opts.muc);

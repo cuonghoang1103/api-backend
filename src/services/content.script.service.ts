@@ -23,6 +23,7 @@
  * older versions are pruned.
  */
 import { Prisma, ContentType } from '@prisma/client';
+import { NGUON_KHO } from './exam/deAn.js';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 
@@ -333,6 +334,7 @@ export async function listAcademyRefs() {
       },
     }),
     prisma.exam.findMany({
+      where: { source: { not: NGUON_KHO } },
       orderBy: [{ courseId: 'asc' }, { kind: 'asc' }, { code: 'asc' }],
       select: {
         id: true,

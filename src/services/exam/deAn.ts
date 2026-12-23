@@ -8,6 +8,8 @@ import { prisma } from '../../config/database.js';
 import { AppError } from '../../middleware/errorHandler.js';
 
 const KHOA = 'exam_an';
+/** Đề kho chứa câu đã ẩn (`an: true` trong tệp đề, scripts/_exam-cau-an.mjs): không bao giờ hiện, kể cả khi lỡ bị xuất bản. */
+export const NGUON_KHO = 'CAU_AN';
 export interface DeAn { ids: number[]; nguon: string[] }
 let nho: { luc: number; v: DeAn } | null = null;
 
@@ -24,11 +26,12 @@ export async function docDeAn(moi = false): Promise<DeAn> {
 }
 
 /** Điều kiện Prisma cho mọi danh sách đề công khai. */
-export async function deHien(): Promise<{ isPublished: true; id?: { notIn: number[] }; source?: { notIn: string[] } }> {
+export async function deHien(): Promise<{ isPublished: true; id?: { notIn: number[] }; source: { notIn: string[] } }> {
   const a = await docDeAn();
-  return { isPublished: true, ...(a.ids.length ? { id: { notIn: a.ids } } : {}), ...(a.nguon.length ? { source: { notIn: a.nguon } } : {}) };
+  return { isPublished: true, ...(a.ids.length ? { id: { notIn: a.ids } } : {}), source: { notIn: [NGUON_KHO, ...a.nguon] } };
 }
 export async function biAn(e: { id: number; source: string }): Promise<boolean> {
+  if (e.source === NGUON_KHO) return true;
   const a = await docDeAn();
   return a.ids.includes(e.id) || a.nguon.includes(e.source);
 }

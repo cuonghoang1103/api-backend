@@ -21,7 +21,7 @@ import { thoiGianLamGiay } from './exam/thoiGianLam.js';
 import { chupDe, dungAnhChup, ghepLuotCu, lichSuDe, type KetQuaCau } from './exam/ghepLuotCu.js';
 import './exam/anhDe.js';
 import { chuanCauAnh, chuanDeAnh, duDeCham, kieuDe, laCauAnh, soPhaiChon, tinhDapAn } from './exam/deAnh.js';
-import { biAn, deHien } from './exam/deAn.js';
+import { biAn, deHien, NGUON_KHO } from './exam/deAn.js';
 import { chanDeDangThi, deDangThi } from './exam/khoaDeDangThi.js';
 import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, ngonMon, nhanDe } from './exam/loaiDe.js';
 
@@ -644,7 +644,7 @@ export async function luuCauSai(attemptId: number, userId: number) {
   if (a.status === 'IN_PROGRESS') throw new AppError('Nộp bài trước đã', 409);
   const per = ((a.feedback as { perQuestion?: KetQuaCau[] } | null)?.perQuestion ?? []).filter((x) => x.correct === false).map((x) => Number(x.questionId));
   // Câu quiz Academy trong đề trộn có mã âm, không có dòng ExamQuestion.
-  const co = await prisma.examQuestion.findMany({ where: { id: { in: per.filter((x) => x > 0) } }, select: { id: true, examId: true } });
+  const co = await prisma.examQuestion.findMany({ where: { id: { in: per.filter((x) => x > 0) }, exam: { source: { not: NGUON_KHO } } }, select: { id: true, examId: true } });
   const r = await prisma.examQuestionBookmark.createMany({ data: co.map((q) => ({ userId, questionId: q.id, examId: q.examId })), skipDuplicates: true });
   return { them: r.count, tong: co.length, cauIds: co.map((q) => q.id) };
 }
@@ -660,7 +660,7 @@ export async function updateQuestionBookmarkNote(questionId: number, userId: num
 /** All the caller's saved questions, enriched for foldering by semester → subject. */
 export async function listMyQuestionBookmarks(userId: number) {
   const rows = await prisma.examQuestionBookmark.findMany({
-    where: { userId },
+    where: { userId, exam: { source: { not: NGUON_KHO } } }, // câu đã ẩn: dấu trang vẫn còn, chỉ không hiện
     orderBy: { id: 'desc' },
     include: {
       question: {

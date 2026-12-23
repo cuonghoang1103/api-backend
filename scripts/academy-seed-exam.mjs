@@ -11,7 +11,7 @@
  *         kind:'MCQ'|'CODE'|'WRITE'|'SPEAK', points?, prompt, imageUrl?,
  *         options?:[{text}], correctIndexes?:number[], explanation?,
  *         language?, starterCode?, sampleSolution?, expectedOutput?,
- *         rubric?, speakingPrompts?:[{text}]
+ *         rubric?, speakingPrompts?:[{text}], an?:true
  *       } ]
  *   } ] }
  *
@@ -20,6 +20,8 @@
  * content first and by position last (ghepCau in _exam-lich-su.mjs), so user bookmarks / comments / answers that point at question ids survive.
  * Câu chỉ ĐỔI THỨ TỰ phương án: lượt thi cũ lưu chỉ số ⇒ chỉ số được đổi theo trong cùng giao dịch
  * (scripts/_exam-hoan-vi.mjs). Đang có người làm dở đề đó ⇒ HOÃN các câu này, cùng các câu bị thay nội dung, tới lần seed sau.
+ *
+ * Muốn ẨN một câu: giữ câu trong tệp, thêm `an: true` (scripts/_exam-cau-an.mjs). BỎ câu khỏi tệp là XOÁ câu khỏi CSDL.
  *
  * Usage:
  *   node scripts/academy-seed-exam.mjs --file ./content/exams/CEA201.mjs --apply
@@ -30,6 +32,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ghepCau, hoanViCuaSeed, soSanhCau } from './_exam-lich-su.mjs';
 import { diemDat, laFeLuuNhamPe } from './_exam-loai.mjs';
+import { canhBaoXoa, chuyenCau, layKho, timKho } from './_exam-cau-an.mjs';
 import { coNguoiDangThi, ghiDoiThuTu, timHoanVi } from './_exam-hoan-vi.mjs';
 
 const prisma = new PrismaClient();
@@ -90,9 +93,13 @@ async function main() {
       sortOrder: e.sortOrder ?? 0,
     };
     const qs = Array.isArray(e.questions) ? e.questions : [];
-    console.log(`  ${existing ? 'UPDATE' : 'CREATE'} exam [${e.kind}${e.peType ? '/' + e.peType : ''}] ${code || ''} — ${qs.length} question(s)`);
+    const soAn = qs.filter((q) => q.an).length;
+    if (soAn && nham) throw new Error(`${code}: đề ảnh không ẩn từng câu được (đáp án và ảnh tra theo thứ tự trang)`);
+    console.log(`  ${existing ? 'UPDATE' : 'CREATE'} exam [${e.kind}${e.peType ? '/' + e.peType : ''}] ${code || ''} — ${qs.length} question(s)${soAn ? `, ẩn ${soAn}` : ''}`);
+    // Câu đã ẩn nằm ở đề kho nhưng vẫn mang sortOrder gốc ⇒ gộp hai nơi lại là đúng thứ tự của tệp.
+    const kho = existing ? await timKho(prisma, existing) : null;
     const cuGoc = existing
-      ? await prisma.examQuestion.findMany({ where: { examId: existing.id }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { id: true, kind: true, prompt: true, options: true, correctIndexes: true } })
+      ? await prisma.examQuestion.findMany({ where: { examId: { in: [existing.id, ...(kho ? [kho.id] : [])] } }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { id: true, examId: true, kind: true, prompt: true, options: true, correctIndexes: true } })
       : [];
     const ghep = ghepCau(cuGoc, qs);
     const cu = ghep.map((j) => (j < 0 ? undefined : cuGoc[j])); // cu[i] = câu cũ của câu mới thứ i
@@ -104,9 +111,14 @@ async function main() {
     // Câu bị thay hoặc viết lại phương án: ai đang làm dở mà ghi đè thì đáp án họ đã chọn thành của câu khác.
     const doiNghia = qs.map((q, i) => !!cu[i] && !hoanVi[i] && cu[i].kind === 'MCQ' && [0, 'p'].includes(soSanhCau(rut(cu[i]), rut(q))));
     const soDoi = hoanVi.filter(Boolean).length; const soThay = doiNghia.filter(Boolean).length;
-    const dangThi = soDoi || soThay ? await coNguoiDangThi(prisma, existing.id) : [];
+    const chuyen = qs.map((q, i) => !!cu[i] && (cu[i].examId !== existing.id) !== !!q.an); const soChuyen = chuyen.filter(Boolean).length;
+    const dangThi = soDoi || soThay || soChuyen ? await coNguoiDangThi(prisma, existing.id) : [];
     if (soThay && dangThi.length) console.log(`    ✎ ${soThay} câu thay nội dung — HOÃN: lượt ${dangThi.join(', ')} đang làm dở, chạy lại seed sau`);
     if (soDoi) console.log(`    ↻ ${soDoi} câu đổi thứ tự phương án${dangThi.length ? ` — HOÃN: lượt ${dangThi.join(', ')} đang làm dở, chạy lại seed sau` : ''}`);
+    if (soChuyen) console.log(`    ⇢ ${qs.filter((q, i) => chuyen[i] && q.an).length} câu ẩn đi, ${qs.filter((q, i) => chuyen[i] && !q.an).length} câu hiện lại${dangThi.length ? ` — HOÃN: lượt ${dangThi.join(', ')} đang làm dở, chạy lại seed sau` : ''}`);
+    const conDung = new Set(ghep);
+    const thua = cuGoc.filter((_, j) => !conDung.has(j)).map((x) => x.id);
+    if (thua.length) console.warn(await canhBaoXoa(prisma, `${course.courseCode || course.slug} ${code || e.title}`, thua));
     if (!APPLY) continue;
 
     let exam;
@@ -116,6 +128,7 @@ async function main() {
     if (existing) exam = await prisma.exam.update({ where: { id: existing.id }, data });
     else exam = await prisma.exam.create({ data });
     const J = (v) => (v === undefined || v === null ? Prisma.DbNull : v);
+    const khoId = soAn ? (await layKho(prisma, exam)).id : null;
     let order = 0;
     const doiThuTu = [];
     for (let i = 0; i < qs.length; i++) {
@@ -139,15 +152,17 @@ async function main() {
       if (hoanVi[i]) { if (!dangThi.length) doiThuTu.push({ id: cu[i].id, anhXa: hoanVi[i], data: qd }); continue; }
       if (doiNghia[i] && dangThi.length) continue;
       if (cu[i]) await prisma.examQuestion.update({ where: { id: cu[i].id }, data: qd });
-      else await prisma.examQuestion.create({ data: { examId: exam.id, ...qd } });
+      else await prisma.examQuestion.create({ data: { examId: q.an ? khoId : exam.id, ...qd } });
     }
     if (doiThuTu.length) {
       const kq = await ghiDoiThuTu(prisma, exam.id, doiThuTu);
       console.log(`    ↻ đã đổi thứ tự ${doiThuTu.length} câu · ánh xạ lại ${kq.soLuot} lượt thi cũ · ghi chú ${kq.soBinhLuan} câu trả lời AI`
         + (kq.canXem.length ? ` · người dùng có nhắc chữ cái, không tự sửa: ${kq.canXem.join(', ')}` : ''));
     }
-    const conDung = new Set(ghep);
-    const thua = cuGoc.filter((_, j) => !conDung.has(j)).map((x) => x.id);
+    if (soChuyen && !dangThi.length) for (const an of [true, false]) {
+      const ids = qs.flatMap((q, i) => (chuyen[i] && !!q.an === an ? [cu[i].id] : []));
+      if (ids.length) await chuyenCau(prisma, ids, an ? khoId : exam.id);
+    }
     if (thua.length) await prisma.examQuestion.deleteMany({ where: { id: { in: thua } } });
     console.log(`    ✓ exam #${exam.id} seeded with ${qs.length} question(s)`);
   }

@@ -42,7 +42,7 @@ export const lamPy = ({ so, chuong }, noiDung) => lamHai(MD, { so, chuong: CH[ch
   const n = en ? 0 : 1;
   const K = {
     nguon: (id, tep) => { const { v } = lay(id), o = v.viec[n]; const ten = tep ?? Object.keys(o.tep ?? {})[0]; return { ten, src: o.src ?? o.tep[ten] }; },
-    ma: (id, { tep, dong, hl, sm, nhan = true } = {}) => { const { ten, src } = K.nguon(id, tep); return `<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${nhan && ten ? tepNhan(ten) : ''}${G.sql(cat(src, dong).replace(/\n{3,}/g, '\n\n').split('\n').map((x) => (x.length > 58 ? x.replace(/(\S) {3,}#/, '$1  #') : x)).join('\n'), { lang: LANG[(ten ?? 'x.py').split('.').pop()] ?? 'plaintext', sm, hl })}</div>`; },
+    ma: (id, { tep, dong, hl, sm, nhan = true, boChuThich = false } = {}) => { const { ten, src } = K.nguon(id, tep); return `<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${nhan && ten ? tepNhan(ten) : ''}${G.sql(cat(src, dong).replace(/\n{3,}/g, '\n\n').split('\n').map((x) => (boChuThich ? x.replace(/(\S) {2,}#.*/, '$1') : x.length > 58 ? x.replace(/(\S) {3,}#/, '$1  #') : x)).join('\n'), { lang: LANG[(ten ?? 'x.py').split('.').pop()] ?? 'plaintext', sm, hl })}</div>`; },
     tho: (src, ten) => `<div style="display:flex;flex-direction:column;gap:16px">${tepNhan(ten)}${G.sql(src, { lang: 'plaintext' })}</div>`,
     out: (id, { dong, hl, sm = true, title = 'terminal — Python 3.15.3', wrap = 98 } = {}) => G.tc(cat(lay(id).ra[n], dong), { title, sm, hl, wrap }),
     chay: (id, o = {}) => { const a = K.ma(id, { tep: o.tep, dong: o.dong, hl: o.hl, sm: o.sm ?? !o.doc }), b = K.out(id, { dong: o.dongOut, hl: o.hlOut, wrap: o.wrap ?? (o.doc ? 98 : 52) }); return o.doc ? a + b : two(a, b); },

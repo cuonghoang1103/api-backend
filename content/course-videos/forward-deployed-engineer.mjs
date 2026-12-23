@@ -15,5 +15,6 @@ export default {
     'fde-2-3-dang-tien-khong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-03-dang-tien-khong-677a9ea6.mp4' }, defaultVideoTrack: 'VI' },
     'fde-2-4-tieu-chi-thanh-cong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-04-tieu-chi-thanh-cong-82e50f3b.mp4' }, defaultVideoTrack: 'VI' },
     'fde-2-5-ban-pham-vi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-05-ban-pham-vi-61819b3c.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-0-3-doc-tin-tuyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-05-doc-tin-tuyen-8065aa0a.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

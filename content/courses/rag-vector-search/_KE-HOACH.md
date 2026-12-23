@@ -35,7 +35,8 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 | Chương 2 | xong 23/12/2026, đã soát |
 | Chương 3 | xong 23/12/2026, đã soát (sửa 24/12) |
 | Chương 4 | xong 24/12/2026, đã soát (sửa cùng ngày) |
-| Chương 5 tới 12, Code Lab, đề cuối khoá | chưa |
+| Chương 5 | xong 24/12/2026, đã soát (sửa cùng ngày) |
+| Chương 6 tới 12, Code Lab, đề cuối khoá | chưa |
 
 ## Chưa kiểm
 

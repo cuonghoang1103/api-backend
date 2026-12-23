@@ -469,14 +469,14 @@
   ]
  },
  "4-1-pull": {
-  "bam": "0adc7a93f6559f",
+  "bam": "04011d5c41c235",
   "ra": [
    "$ cd web\n$ npx prisma db pull\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\nDatasource \"db\": PostgreSQL database \"saomai\", schema \"public\" at \"localhost\"\n\n- Introspecting based on datasource defined in prisma/schema.prisma\n✔ Introspected 2 models and wrote them into prisma/schema.prisma in … ms\n      \n*** WARNING ***\n\nThese fields are not supported by Prisma Client, because Prisma currently does not support their types:\n  - Model: \"pieces\", field: \"embedding\", original data type: \"vector\"\n\nThese constraints are not supported by Prisma Client, because Prisma currently does not fully support check constraints. Read more: https://pris.ly/d/check-constraints\n  - Model: \"passages\", constraint: \"passages_check\"\n\nRun prisma generate to generate Prisma Client.\n$ sed -n \"9,40p\" prisma/schema.prisma\n\n/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.\nmodel passages {\n  id          String    @id\n  origin      String\n  source      String\n  title       String\n  valid_from  DateTime  @db.Date\n  valid_to    DateTime? @db.Date\n  access      String\n  binding     Boolean\n  fingerprint String\n  pieces      pieces[]\n}\n\nmodel pieces {\n  passage_id String\n  part       Int\n  text       String\n  embedding  Unsupported(\"vector\")\n  passages   passages              @relation(fields: [passage_id], references: [id], onDelete: Cascade, onUpdate: NoAction)\n\n  @@id([passage_id, part])\n}",
    "$ cd web\n$ npx prisma db pull\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma/schema.prisma.\nDatasource \"db\": PostgreSQL database \"saomai\", schema \"public\" at \"localhost\"\n\n- Introspecting based on datasource defined in prisma/schema.prisma\n✔ Introspected 2 models and wrote them into prisma/schema.prisma in … ms\n      \n*** WARNING ***\n\nThese fields are not supported by Prisma Client, because Prisma currently does not support their types:\n  - Model: \"pieces\", field: \"embedding\", original data type: \"vector\"\n\nThese constraints are not supported by Prisma Client, because Prisma currently does not fully support check constraints. Read more: https://pris.ly/d/check-constraints\n  - Model: \"passages\", constraint: \"passages_check\"\n\nRun prisma generate to generate Prisma Client.\n$ sed -n \"9,40p\" prisma/schema.prisma\n\n/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.\nmodel passages {\n  id          String    @id\n  origin      String\n  source      String\n  title       String\n  valid_from  DateTime  @db.Date\n  valid_to    DateTime? @db.Date\n  access      String\n  binding     Boolean\n  fingerprint String\n  pieces      pieces[]\n}\n\nmodel pieces {\n  passage_id String\n  part       Int\n  text       String\n  embedding  Unsupported(\"vector\")\n  passages   passages              @relation(fields: [passage_id], references: [id], onDelete: Cascade, onUpdate: NoAction)\n\n  @@id([passage_id, part])\n}"
   ]
  },
  "4-1-drop": {
-  "bam": "8920492edd6f77",
+  "bam": "50ac4b52998733",
   "ra": [
    "$ cd web\n$ npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script\nLoaded Prisma config from prisma.config.ts.\n\n-- DropIndex\nDROP INDEX \"pieces_hnsw\";",
    "$ cd web\n$ npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script\nLoaded Prisma config from prisma.config.ts.\n\n-- DropIndex\nDROP INDEX \"pieces_hnsw\";"
@@ -490,21 +490,21 @@
   ]
  },
  "4-2-hoi": {
-  "bam": "11b2bf712aedb8",
+  "bam": "b375f0038541d9",
   "ra": [
    "$ cd web\n$ npx prisma generate\n…\n✔ Generated Prisma Client (7.10.1) to ./generated in … ms\n$ npx tsx ask.ts\n2026-12-23 nhan-vien\n   0.883 ST26-3 3. Nghỉ cưới, nghỉ tang\n   0.873 BLLD-115 Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2025-10-15 nhan-vien\n   0.889 ST24-3 3. Nghỉ cưới, nghỉ tang\n   0.873 BLLD-115 Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\nonly for HR: BL26-1 BL26-2 KL26-1 KL26-2",
    "$ cd web\n$ npx prisma generate\n…\n✔ Generated Prisma Client (7.10.1) to ./generated in … ms\n$ npx tsx ask.ts\n2026-12-23 nhan-vien\n   0.883 ST26-3 3. Nghỉ cưới, nghỉ tang\n   0.873 BLLD-115 Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\n2025-10-15 nhan-vien\n   0.889 ST24-3 3. Nghỉ cưới, nghỉ tang\n   0.873 BLLD-115 Điều 115. Nghỉ việc riêng, nghỉ không hưởng lương\nonly for HR: BL26-1 BL26-2 KL26-1 KL26-2"
   ]
  },
  "4-2-tan-cong": {
-  "bam": "ea9b82a4200429",
+  "bam": "064e2665d28f0e",
   "ra": [
    "$ cd web\n$ npx tsx attack.ts\nrole: nhan-vien\n  glued:  0 secret rules \n  values: 0 secret rules \nrole: x') OR p.access IN ('nhan-su\n  glued:  4 secret rules BL26-1 BL26-2 KL26-1 KL26-2\n  values: 0 secret rules ",
    "$ cd web\n$ npx tsx attack.ts\nrole: nhan-vien\n  glued:  0 secret rules \n  values: 0 secret rules \nrole: x') OR p.access IN ('nhan-su\n  glued:  4 secret rules BL26-1 BL26-2 KL26-1 KL26-2\n  values: 0 secret rules "
   ]
  },
  "4-2-gioi-han": {
-  "bam": "f10a640794e262",
+  "bam": "5d5a283edddcab",
   "ra": [
    "$ cd web\n$ npx tsx limits.ts\nonly Math.min: LIMIT NaN gives 359 pieces\nnearest, k=3: 3\nnearest, k=100000: 20\nnearest, k=abc: 5\nnearest, k=-1: 5\nnearest, k=2.5: 5\nnearest, k=Infinity: 5",
    "$ cd web\n$ npx tsx limits.ts\nonly Math.min: LIMIT NaN gives 359 pieces\nnearest, k=3: 3\nnearest, k=100000: 20\nnearest, k=abc: 5\nnearest, k=-1: 5\nnearest, k=2.5: 5\nnearest, k=Infinity: 5"
@@ -518,7 +518,7 @@
   ]
  },
  "4-3-tuan": {
-  "bam": "2951b8cbb9ea6e",
+  "bam": "56a67cbb26339c",
   "ra": [
    "$ uv run week.py\nMonday           new 297                wedding: 5 ngày\nMonday again     same 297               wedding: 5 ngày\n6 days           same 296, changed 1    wedding: 6 ngày\nback to 5        same 296, changed 1    wedding: 5 ngày\ndate forgotten   same 287               wedding: 5 ngày\n   ! handbook/so-tay-nhan-vien-2026.md: ValueError: Invalid isoformat string: ''\nchat deleted     same 295, deleted 2    wedding: 5 ngày\nhalf copied      same 285               wedding: 5 ngày\n   ! handbook/so-tay-nhan-vien-2026.md: ValueError: no rules inside\nfiles missing    same 263               wedding: 5 ngày\n   ! nothing deleted: 32 of 54 from handbook would vanish\ndrive not there  no files in week: is the drive there?",
    "$ uv run week.py\nMonday           new 297                wedding: 5 ngày\nMonday again     same 297               wedding: 5 ngày\n6 days           same 296, changed 1    wedding: 6 ngày\nback to 5        same 296, changed 1    wedding: 5 ngày\ndate forgotten   same 287               wedding: 5 ngày\n   ! handbook/so-tay-nhan-vien-2026.md: ValueError: Invalid isoformat string: ''\nchat deleted     same 295, deleted 2    wedding: 5 ngày\nhalf copied      same 285               wedding: 5 ngày\n   ! handbook/so-tay-nhan-vien-2026.md: ValueError: no rules inside\nfiles missing    same 263               wedding: 5 ngày\n   ! nothing deleted: 32 of 54 from handbook would vanish\ndrive not there  no files in week: is the drive there?"
@@ -546,17 +546,115 @@
   ]
  },
  "4-5-test": {
-  "bam": "9789f9a549a010",
+  "bam": "d27f0c6b606f43",
   "ra": [
    "$ uv run pytest -q\n..............                                                           [100%]\n14 passed in …s",
    "$ uv run pytest -q\n..............                                                           [100%]\n14 passed in …s"
   ]
  },
  "4-5-pha": {
-  "bam": "d0402d9d2e35aa",
+  "bam": "067ef1ba1aa05e",
   "ra": [
    "$ uv run break_sync.py\nignore the lock       1 red: test_two_at_once\nnever unlock          1 red: test_two_at_once\nbroken = deleted      2 red: test_a_broken_file_stops_nobody_and_deletes_nothing\nno upper limit        2 red: test_an_empty_folder_does_not_empty_the_collection\none limit for all     2 red: test_an_empty_folder_does_not_empty_the_collection\nempty file is fine    1 red: test_a_file_that_is_only_a_head_is_broken\nempty folder is fine  1 red: test_no_drive_no_sync\ntwo owners            1 red: test_one_id_from_two_places_stops_everything\nbroken owns nothing   1 red: test_one_id_from_two_places_stops_everything\nno transaction        1 red: test_readers_never_see_half_a_rule\nnever delete a rule   1 red: test_deleted_means_deleted\nkeep old pieces       5 red: test_there_and_back_again\nlabels do not count   1 red: test_only_a_label_changes\nknown is good enough  6 red: test_there_and_back_again\none error stops all   3 red: test_a_broken_file_stops_nobody_and_deletes_nothing",
    "$ uv run break_sync.py\nignore the lock       1 red: test_two_at_once\nnever unlock          1 red: test_two_at_once\nbroken = deleted      2 red: test_a_broken_file_stops_nobody_and_deletes_nothing\nno upper limit        2 red: test_an_empty_folder_does_not_empty_the_collection\none limit for all     2 red: test_an_empty_folder_does_not_empty_the_collection\nempty file is fine    1 red: test_a_file_that_is_only_a_head_is_broken\nempty folder is fine  1 red: test_no_drive_no_sync\ntwo owners            1 red: test_one_id_from_two_places_stops_everything\nbroken owns nothing   1 red: test_one_id_from_two_places_stops_everything\nno transaction        1 red: test_readers_never_see_half_a_rule\nnever delete a rule   1 red: test_deleted_means_deleted\nkeep old pieces       5 red: test_there_and_back_again\nlabels do not count   1 red: test_only_a_label_changes\nknown is good enough  6 red: test_there_and_back_again\none error stops all   3 red: test_a_broken_file_stops_nobody_and_deletes_nothing"
+  ]
+ },
+ "5-1-vector": {
+  "bam": "d87ec60e3cc2f7",
+  "ra": [
+   "$ uv run only_vectors.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\n   1  Mẫu LT-01 dùng để làm gì?\n   1  NP-02 là mẫu gì?\n   1  CT-03 nộp cho ai?\n   1  Khi nào thì gọi 1080?\n   -  Điều 113 nói về chuyện gì?\n   -  Điều 97 quy định gì?\n   -  Điều 46 nói gì?\n   -  Nội dung Điều 169 là gì?\n   -  Điều 62 là điều gì?\n   -  Cho xem Điều 20",
+   "$ uv run only_vectors.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\n   1  Mẫu LT-01 dùng để làm gì?\n   1  NP-02 là mẫu gì?\n   1  CT-03 nộp cho ai?\n   1  Khi nào thì gọi 1080?\n   -  Điều 113 nói về chuyện gì?\n   -  Điều 97 quy định gì?\n   -  Điều 46 nói gì?\n   -  Nội dung Điều 169 là gì?\n   -  Điều 62 là điều gì?\n   -  Cho xem Điều 20"
+  ]
+ },
+ "5-1-lab": {
+  "bam": "1323ceb6d3f154",
+  "ra": [
+   "$ python3 signs.py\n['article'] Điều 97 quy định gì?\n['article', 'bare'] dieu 97 noi gi the\n['code'] Mẫu LT-01 dùng để làm gì?\n['bare'] phep nam ko xai het\n['number'] Nghỉ 3 ngày thì ai duyệt?\n['code'] LT-01?\n[] Đi muộn\n['article', 'number'] Theo điều 98, làm thêm 2 giờ được bao nhiêu?\n{'article': 3, 'bare': 2, 'code': 2, 'number': 2}",
+   "$ python3 signs.py\n['article'] Điều 97 quy định gì?\n['article', 'bare'] dieu 97 noi gi the\n['code'] Mẫu LT-01 dùng để làm gì?\n['bare'] phep nam ko xai het\n['number'] Nghỉ 3 ngày thì ai duyệt?\n['code'] LT-01?\n[] Đi muộn\n['article', 'number'] Theo điều 98, làm thêm 2 giờ được bao nhiêu?\n{'article': 3, 'bare': 2, 'code': 2, 'number': 2}"
+  ]
+ },
+ "5-2-cach": {
+  "bam": "d8f327a95ab1ca",
+  "ra": [
+   "$ uv run three_ways.py\n                          normal    badly     date      numbers\nall words must occur       0/28      0/16      0/9       0/10\nany word                  17/28      0/16      6/9       4/10\nany word, by length       25/28      0/16      8/9       6/10",
+   "$ uv run three_ways.py\n                          normal    badly     date      numbers\nall words must occur       0/28      0/16      0/9       0/10\nany word                  17/28      0/16      6/9       4/10\nany word, by length       25/28      0/16      8/9       6/10"
+  ]
+ },
+ "5-2-khong-dau": {
+  "bam": "30bedca65fff16",
+  "ra": [
+   "$ uv run no_accents.py\n                          normal    badly     date      numbers\nwith accents              25/28      0/16      8/9       6/10\nwithout, on both sides    21/28     10/16      8/9       3/10",
+   "$ uv run no_accents.py\n                          normal    badly     date      numbers\nwith accents              25/28      0/16      8/9       6/10\nwithout, on both sides    21/28     10/16      8/9       3/10"
+  ]
+ },
+ "5-2-lab": {
+  "bam": "cf5cbe00611b15",
+  "ra": [
+   "$ python3 my_gin.py\n{'5': [2], 'có': [5], 'lương': [6], 'nghỉ': [1, 4], 'ngày': [3]}\n[0, 1] [2]\nnghỉ -> [0, 1]\nnghỉ & con -> [1]\nthẻ | con & hôn -> [1, 2]\ncưới | muộn -> [3]\ncưới & có -> []",
+   "$ python3 my_gin.py\n{'5': [2], 'có': [5], 'lương': [6], 'nghỉ': [1, 4], 'ngày': [3]}\n[0, 1] [2]\nnghỉ -> [0, 1]\nnghỉ & con -> [1]\nthẻ | con & hôn -> [1, 2]\ncưới | muộn -> [3]\ncưới & có -> []"
+  ]
+ },
+ "5-3-ghep": {
+  "bam": "206bbb03ad06a4",
+  "ra": [
+   "$ uv run joined.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\nwords                     25/28      0/16      8/9       6/10\nscores added              24/28      1/16      8/9       4/10\nplaces joined (RRF)       24/28      0/16      8/9       6/10\nnormal: found by at least one of the two: 25\nnormal: right one first 16 -> 19, wins 3, loses 0, by chance in 25.0%: not proven\nnumbers: found by at least one of the two: 6\nnumbers: right one first 4 -> 5, wins 1, loses 0, by chance in 100.0%: not proven",
+   "$ uv run joined.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\nwords                     25/28      0/16      8/9       6/10\nscores added              24/28      1/16      8/9       4/10\nplaces joined (RRF)       24/28      0/16      8/9       6/10\nnormal: found by at least one of the two: 25\nnormal: right one first 16 -> 19, wins 3, loses 0, by chance in 25.0%: not proven\nnumbers: found by at least one of the two: 6\nnumbers: right one first 4 -> 5, wins 1, loses 0, by chance in 100.0%: not proven"
+  ]
+ },
+ "5-3-lab": {
+  "bam": "30d646db258a1e",
+  "ra": [
+   "$ python3 fuse_named.py\n[('B', 0.032), ('A', 0.0315), ('E', 0.0164), ('C', 0.0161)]\n('A', 0.0179) ('A', 1.1667)\n[('A', 0.0164), ('B', 0.0164)] []\nmeaning 3, words 2 | words 5 | ",
+   "$ python3 fuse_named.py\n[('B', 0.032), ('A', 0.0315), ('E', 0.0164), ('C', 0.0161)]\n('A', 0.0179) ('A', 1.1667)\n[('A', 0.0164), ('B', 0.0164)] []\nmeaning 3, words 2 | words 5 | "
+  ]
+ },
+ "5-4-lai": {
+  "bam": "291da96e68562b",
+  "ra": [
+   "$ uv run all_in_one.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\none query for all         24/28      0/16      8/9      10/10\nĐiều 97 và Điều 98 khác nhau thế nào?   BLLD-97 1.029   BLLD-98 1.027   BLLD-179 0.030\nĐiều 999 nói gì?   BLLD-219 0.031   BLLD-117 0.029   BLLD-219 0.029",
+   "$ uv run all_in_one.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\none query for all         24/28      0/16      8/9      10/10\nĐiều 97 và Điều 98 khác nhau thế nào?   BLLD-97 1.029   BLLD-98 1.027   BLLD-179 0.030\nĐiều 999 nói gì?   BLLD-219 0.031   BLLD-117 0.029   BLLD-219 0.029"
+  ]
+ },
+ "5-4-gio": {
+  "bam": "ed9d35a67ec50d",
+  "ra": [
+   "$ uv run how_long.py\nvector of the question    4.5 ms\nthe query                 6.8 ms",
+   "$ uv run how_long.py\nvector of the question    4.5 ms\nthe query                 6.8 ms"
+  ]
+ },
+ "5-4-lab": {
+  "bam": "126e60d361d7b5",
+  "ra": [
+   "$ python3 article_numbers.py\n[97] Điều 97 quy định gì?\n[97, 98, 100] điều 97, 98 và 100\n[97, 98, 99] dieu 97 den 99\n[35, 36] Đ.35 với Đ. 36\n[97] khoản 2 Điều 97\n[1, 200] Điều 1 đến Điều 200\n[] Điều 999\n[] nghỉ 3 ngày, phạt 50.000\n[113] Theo điều 113, 14 ngày phép",
+   "$ python3 article_numbers.py\n[97] Điều 97 quy định gì?\n[97, 98, 100] điều 97, 98 và 100\n[97, 98, 99] dieu 97 den 99\n[35, 36] Đ.35 với Đ. 36\n[97] khoản 2 Điều 97\n[1, 200] Điều 1 đến Điều 200\n[] Điều 999\n[] nghỉ 3 ngày, phạt 50.000\n[113] Theo điều 113, 14 ngày phép"
+  ]
+ },
+ "5-5-dau": {
+  "bam": "93133ed12ed0fd",
+  "ra": [
+   "$ uv run try_restore.py\ndi duong nghi False True\nCho tôi nghi phep -> Cho tôi nghi phep\nLT-01 -> LT-01\nzzz nghi phep -> zzz nghỉ phép\nWhat about leave? -> What about leave?\ntoi sap cuoi vo thi dc nghi may ngay\n   tối sáp cưới vô thì được nghỉ máy ngày\nme vo mat dc nghi may hom\n   mẹ vô mất được nghỉ máy hôm\n1 nam co bao nhieu ngay phep\n   1 nam có bảo nhiều ngày phép\nphep nam ko xai het co mat luon ko\n   phép năm không xai hết có mặt luon không\nchay dem sau 10h dc cong them bn phan tram\n   chạy đêm sau 10h được cộng thêm bảo nhiêu phần tram\ndang ky tang ca o dau\n   đăng ký tăng cá ở đâu\nluong thu viec van phong dc bao nhieu %\n   lương thử việc văn phòng được bảo nhiều\nmuon nghi viec phai bao truoc may ngay\n   muộn nghỉ việc phải báo trước máy ngày",
+   "$ uv run try_restore.py\ndi duong nghi False True\nCho tôi nghi phep -> Cho tôi nghi phep\nLT-01 -> LT-01\nzzz nghi phep -> zzz nghỉ phép\nWhat about leave? -> What about leave?\ntoi sap cuoi vo thi dc nghi may ngay\n   tối sáp cưới vô thì được nghỉ máy ngày\nme vo mat dc nghi may hom\n   mẹ vô mất được nghỉ máy hôm\n1 nam co bao nhieu ngay phep\n   1 nam có bảo nhiều ngày phép\nphep nam ko xai het co mat luon ko\n   phép năm không xai hết có mặt luon không\nchay dem sau 10h dc cong them bn phan tram\n   chạy đêm sau 10h được cộng thêm bảo nhiêu phần tram\ndang ky tang ca o dau\n   đăng ký tăng cá ở đâu\nluong thu viec van phong dc bao nhieu %\n   lương thử việc văn phòng được bảo nhiều\nmuon nghi viec phai bao truoc may ngay\n   muộn nghỉ việc phải báo trước máy ngày"
+  ]
+ },
+ "5-5-do": {
+  "bam": "ab561d216186b9",
+  "ra": [
+   "$ uv run better.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\nthe search of Sao Mai     24/28     14/16      8/9      10/10\nnormal      wins 0, loses 1, by chance in 100.0%: not proven\ntyped badly wins 13, loses 0, by chance in 0.0%: better\ndate        wins 0, loses 0, by chance in 100.0%: not proven\nnumbers     wins 6, loses 0, by chance in 3.1%: better",
+   "$ uv run better.py\n                          normal    badly     date      numbers\nvectors                   25/28      1/16      8/9       4/10\nthe search of Sao Mai     24/28     14/16      8/9      10/10\nnormal      wins 0, loses 1, by chance in 100.0%: not proven\ntyped badly wins 13, loses 0, by chance in 0.0%: better\ndate        wins 0, loses 0, by chance in 100.0%: not proven\nnumbers     wins 6, loses 0, by chance in 3.1%: better"
+  ]
+ },
+ "5-5-test": {
+  "bam": "1b263e1811d537",
+  "ra": [
+   "$ uv run pytest -q test_find.py\n....................                                                     [100%]\n20 passed in …s",
+   "$ uv run pytest -q test_find.py\n....................                                                     [100%]\n20 passed in …s"
+  ]
+ },
+ "5-5-bo-dau": {
+  "bam": "0521998db87dfa",
+  "ra": [
+   "$ uv run fairer.py\n                          normal    badly     date      numbers\nas typed                  24/28     14/16      8/9      10/10\nno accents, vectors        1/28      1/16      2/9       5/10\nno accents, Sao Mai       24/28     14/16      8/9      10/10\nEnglish, vectors: 6 of 10\nEnglish, Sao Mai: 6 of 10",
+   "$ uv run fairer.py\n                          normal    badly     date      numbers\nas typed                  24/28     14/16      8/9      10/10\nno accents, vectors        1/28      1/16      2/9       5/10\nno accents, Sao Mai       24/28     14/16      8/9      10/10\nEnglish, vectors: 6 of 10\nEnglish, Sao Mai: 6 of 10"
   ]
  }
 }

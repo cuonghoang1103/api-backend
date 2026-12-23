@@ -3,5 +3,6 @@ import S01 from './s01-embedding.mjs';
 import S02 from './s02-cat-doan.mjs';
 import S03 from './s03-pgvector.mjs';
 import S04 from './s04-luu-tru.mjs';
+import S05 from './s05-tim-lai.mjs';
 /** Bài đã soạn của từng chương, theo thứ tự chương trong ../rag-vector-search.mjs. Chương chưa soạn: bỏ trống. */
-export default [S00, S01, S02, S03, S04];
+export default [S00, S01, S02, S03, S04, S05];

@@ -109,6 +109,13 @@
 - **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
 - **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
 
+### 24/12/2026 — Khoá RAG Chương 5 — bộ thêm dấu biến câu tiếng Anh thành "what is thể", và hàm tìm kiếm chạy ALTER TABLE (RAGCH52412)
+- **Triệu chứng:** mười câu tiếng Anh: chỉ dùng vector tìm được 6, cách tìm mới còn 3. `Search(db)` với người dùng chỉ có quyền SELECT báo `must be owner of table pieces`. Bài 5.3 viết "không thêm được câu nào" trong khi bảng cho thấy RRF mất một câu. Test không đỏ khi bỏ việc thêm dấu, hay khi học cả từ tài liệu kín.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (RESTORE, FIND, FULLTEXT): coi mọi câu không dấu là tiếng Việt gõ ẩu; `prepare_words` (ALTER TABLE, CREATE INDEX) gọi trong hàm khởi tạo của cách tìm.
+- **Cách sửa:** chưa tới 60% số tiếng có trong kho thì để yên và chỉ dùng vector; `words.sql` chuyển sang `prepare()` của `sync.py`; test chạy với `default_transaction_read_only = on`, thêm 4 ca (câu gõ ẩu, tiếng Anh, từ chỉ có trong sổ kỷ luật); viết lại kết luận, thêm phép đo bỏ sạch dấu của câu có dấu (vector 1/28, cách tìm mới 24/28).
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** làm cho một nhóm người thì hỏi còn ai trông y hệt trong mắt chương trình; việc đọc và việc đổi bảng phải ở hai chỗ khác nhau, và test chạy bằng quyền chỉ đọc mới chứng minh được điều đó.
+
 ### 24/12/2026 — Khoá RAG Chương 4 — chốt "không xoá quá 10%" tính trên cả kho nên mất sạch nội quy mà báo cáo vẫn xanh (RAGCH42412)
 - **Triệu chứng:** kho 600 điều luật + 56 quy định nội bộ, xoá thư mục nội quy rồi chạy `sync.py`: `deleted: 56`, không dòng PROBLEM, mã thoát 0. Ngoài ra: hai tệp cùng một mã thì bản tới sau thắng, mỗi lần chạy đổi qua đổi lại; `nearest(…, Number("abc"))` trả hết phần kho người đó được xem; `dangers()` bỏ sót cột thứ hai trong câu `ALTER TABLE` của Prisma.
 - **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (SYNC): `len(gone) > most_lost * len(there)` lấy mẫu số là cả kho; bỏ mất phép kiểm trùng mã mà `collection()` từng có. `s04-luu-tru.mjs`: `Math.min(NaN, 20)` là NaN, tới PostgreSQL thành `LIMIT NULL`; biểu thức chính quy chỉ khớp `DROP COLUMN` đứng ngay sau tên bảng.

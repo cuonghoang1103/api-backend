@@ -1,0 +1,20 @@
+{
+"0bb0be67980c246d": "Every primitive from the previous chapters combined into the protocol you use every day.",
+"1b2e1cc4b62eeb37": "Two distinct problems that often get mixed up: slowing down password guessers, and deriving multiple keys from one strong secret.",
+"1fa5b4c880dd58a4": "Fingerprints for data, and how to bind a key to them properly.",
+"4290cd8d82f88801": "How to know who a public key actually belongs to.",
+"455c0fe8bcf8863e": "What cryptography guarantees, what it does not, and why everything rests on randomness.",
+"5282533163654cdf": "Proficiency in one backend language (Java/Spring Boot or Node.js/TypeScript), and you have built login with passwords and JWT. Recommended first: /courses/authentication (Ch1–4), /courses/web-security (Ch4), /courses/networking-for-developers (Ch6). Math: introductory modular arithmetic (the course explains the parts it needs).",
+"62851d1c6838a370": "An applied cryptography course for backend developers who already know authentication and HTTPS and want to understand why cryptographic choices are right or wrong, and to use them without making mistakes. It covers the history from Enigma, DES (1977), Diffie–Hellman (1976), RSA (1977) and AES (2001) to NIST's post-quantum standards (2024); security goals and Kerckhoffs's principle; hash functions, HMAC and why MD5/SHA-1 are dead; KDFs (PBKDF2, bcrypt, scrypt, Argon2id, HKDF); symmetric encryption and AEAD (AES-GCM, ChaCha20-Poly1305) with nonce discipline; public-key cryptography (RSA, ECC, X25519, Ed25519) and digital signatures; PKI, certificates, Let’s Encrypt/ACME; TLS 1.3 from the cryptographic side; JWT/JWE from the algorithm angle; key management (KMS, envelope encryption, key rotation, HSM); encrypting sensitive data in applications; classic misuse (ECB, nonce reuse, rolling your own, non-constant-time comparison, weak entropy); post-quantum cryptography; using libraries correctly in Java and Node.js; and a capstone project: encrypting LabFlow's sensitive data to standard.",
+"68e1ea85c8c60af6": "Secure-by-default APIs, verifying with test vectors, and talking about cryptography in interviews.",
+"73900424094f1e0c": "What quantum computers threaten, what NIST has standardized, and what developers should do now.",
+"7cd19de8456bd739": "What cryptography is, its history and infamous misuses, what you will be able to build, and setting up the lab.",
+"7eae727a61e25cc5": "One shared key to lock and unlock — and why encryption alone is not enough.",
+"91f9a038b3c3941f": "Two different keys: exchanging secrets with strangers, and proving who wrote what.",
+"bd3174a83d07a84e": "Cryptography is only as safe as where you store your keys.",
+"c090377714067697": "What to encrypt, at which layer, and how to keep it searchable.",
+"cdfd2778dd70bbbe": "From data classification to key rotation, on a Spring Boot + React + PostgreSQL + AIoT capstone project.",
+"e5fb13c7c69b5ae6": "Algorithms rarely break — the way they are used does.",
+"fb1a5075de8c1e4c": "Choosing algorithms and keys for tokens, without rehashing authentication.",
+"fb495e0607c5c0b1": "Choose the right primitive for each problem (hash, MAC, AEAD, signature, key exchange, KDF) and explain why; encrypt and decrypt with AES-GCM and ChaCha20-Poly1305 using safe nonces in Java and Node.js; sign and verify with Ed25519/ECDSA; read and check a certificate chain; configure TLS 1.3 and grade the configuration on your own domain; choose JWT algorithms and manage signing keys; design envelope encryption with KMS and rotate keys without stopping the service; recognize cryptographic misuse when reviewing code; plan a migration to post-quantum cryptography."
+}

@@ -19,6 +19,13 @@
 - **Ảnh hưởng:** mọi trang ở chủ đề Noel.
 - **Bài học:** không treo đồ trang trí lên thanh điều hướng.
 
+### 24/12/2026 — Thanh menu — ảnh đại diện bị cắt ở màn 1280 khi đăng nhập gói Pro (MENU1280)
+- **Triệu chứng:** màn rộng 1280 px, ảnh đại diện ở góc phải nằm nửa ngoài màn hình. Cửa sổ 1024 px và 1320 px cũng tràn.
+- **Nguyên nhân:** `nav.module.css › .searchPill` hiện ô tìm dài 208 px từ 1280 px, trong khi tài khoản Pro có thêm nhãn PRO, chuông, tin nhắn và ảnh đại diện. Thanh dài 1317 px trên 1272 px dùng được.
+- **Cách sửa:** ô tìm dài chỉ hiện từ 1400 px, dưới đó là nút kính lúp; 1024 tới 1099 px thu khoảng cách và bề ngang nút tròn.
+- **Ảnh hưởng:** người đăng nhập dùng máy 13 inch; khách và màn từ 1366 px không bị.
+- **Bài học:** kiểm thanh menu bằng tài khoản có nhiều nút nhất (Pro, tiếng Việt), ở đúng các mốc đổi bố cục, không chỉ ở 1440.
+
 ### 24/12/2026 — Ngoại ngữ — ba tiếng cùng ghi "31 thẻ cần ôn" (THETHEOTIENG2412)
 - **Triệu chứng:** ở /language, tiệm Anh, Nhật, Trung hiện cùng một số thẻ, kể cả tiếng chưa học bài nào.
 - **Nguyên nhân:** `myLanguage.service.ts › getLanguages` đếm mọi thẻ của người dùng rồi gán cho từng tiếng. `getReviewQueue` thì lấy 100 thẻ cũ nhất của mọi tiếng rồi mới lọc, nên tiếng nhiều thẻ chiếm chỗ của tiếng ít thẻ.

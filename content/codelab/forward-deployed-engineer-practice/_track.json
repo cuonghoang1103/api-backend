@@ -41,6 +41,10 @@
     { "slug": "fde-11-1-tan-cong-qua-phieu", "name": "11.1 Words we have never seen", "level": "INTERMEDIATE", "description": "Luyện: tìm từ lạ trong câu nháp theo danh sách cho phép" },
     { "slug": "fde-11-2-ro-ri", "name": "11.2 Who deletes this?", "level": "INTERMEDIATE", "description": "Luyện: tìm chỗ có dữ liệu cá nhân mà không ai xoá, hoặc đã quá hạn" },
     { "slug": "fde-11-3-luat-du-lieu", "name": "11.3 Two kinds of days", "level": "INTERMEDIATE", "description": "Luyện: tính hạn trả lời theo ngày làm việc, bỏ cuối tuần và ngày nghỉ" },
-    { "slug": "fde-11-4-bao-gia-chay-thu", "name": "11.4 The endings that hurt", "level": "INTERMEDIATE", "description": "Luyện: tìm kết cục mà tiền mỗi ngày chưa tới nửa giá ngày công" }
+    { "slug": "fde-11-4-bao-gia-chay-thu", "name": "11.4 The endings that hurt", "level": "INTERMEDIATE", "description": "Luyện: tìm kết cục mà tiền mỗi ngày chưa tới nửa giá ngày công" },
+    { "slug": "fde-12-2-case-phan-ra", "name": "12.2 Where does the time go?", "level": "INTERMEDIATE", "description": "Luyện: đi theo một ca, tìm khoảng chờ dài nhất" },
+    { "slug": "fde-12-3-take-home", "name": "12.3 Is it the night shift?", "level": "INTERMEDIATE", "description": "Luyện: bỏ phiếu trùng, đổi đơn vị, chia theo ca và theo cân" },
+    { "slug": "fde-12-4-dong-vai-khach", "name": "12.4 One more thing", "level": "INTERMEDIATE", "description": "Luyện: sửa hàm phí khi yêu cầu đổi, báo dữ liệu xấu thay vì tính bừa" },
+    { "slug": "fde-12-6-khach-that", "name": "12.6 Numbers instead of names", "level": "INTERMEDIATE", "description": "Luyện: thay số điện thoại bằng mã, cùng người thì cùng mã" }
   ]
 }

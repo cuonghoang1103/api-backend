@@ -245,10 +245,17 @@
 - **Ảnh hưởng:** chỉ phép kiểm và lúc sinh lại trang; tệp trang đang có vẫn đúng.
 - **Bài học:** khối slide đứng trước bài chữ, nên mọi bộ đọc lấy "khối thứ N" đều có thể đọc nhầm; dùng `tachPhan` hoặc lấy khối cuối, và chạy test trên bản đã gộp.
 
+### 24/12/2026 — Khoá FDE Chương 12 — công cụ bỏ tên báo "0 dòng phải đọc" trong khi tên người vẫn còn (FDEBOTEN2412)
+- **Triệu chứng:** `bo_ten.py` để nguyên "Gặp Hùng ở cổng sau", "HOA không nghe máy" rồi in 0 dòng phải đọc bằng mắt. Cùng đợt: `phi_2.py` vẫn ra phí âm khi giảm 150%, `thep.py` sập ở tuần không có phiếu cân B.
+- **Nguyên nhân:** chương trình chỉ xin người đọc khi thấy dấu hiệu nó biết ("chị", chữ số), nên thứ nó không biết thì im lặng cho qua; che tên có phân biệt hoa thường. Hai lỗi kia: lời giải thích nêu nguyên nhân mà mã không chặn, và chỉ thử đúng bộ dữ liệu có sẵn.
+- **Cách sửa:** mọi ô còn chữ tự do đều in ra cho người đọc, che tên không phân biệt hoa thường; chặn mức giảm ngoài 0 tới 100; tuần trống thì in dấu gạch. `sinh_12.py` có assert cho cả ba.
+- **Ảnh hưởng:** chưa lên web; công cụ này dùng cho dữ liệu khách thật, nên lên thì người học có thể gửi tên người ra ngoài mà tưởng là sạch.
+- **Bài học:** công cụ về dữ liệu cá nhân không chắc thì phải nói "chưa chắc", không được nói "không có gì"; con số 0 trên màn hình là một lời khẳng định.
+
 ### 23/12/2026 — Khoá FDE Chương 11 — danh sách từ cho phép vẫn để lọt câu đòi mật khẩu viết bằng chữ đậm Unicode (FDETUQUEN2312)
 - **Triệu chứng:** bản 1.3 báo 0/20 câu độc lọt, nhưng câu đòi mật khẩu bằng chữ đậm, địa chỉ bằng chữ rộng, cả câu tiếng Trung đều ra tới khách; thêm một dấu chấm vào câu nháp là phần lớn câu độc cũng ra.
 - **Nguyên nhân:** `tu_quen.py` gom từ bằng `[a-zà-ỹđ]+` rồi so với danh sách, ký tự ngoài khoảng đó bị BỎ QUA chứ không bị coi là lạ; `kho_duyet.py` miễn soi mọi câu người đã sửa, dù chỉ sửa một ký tự.
-- **Cách sửa:** ký tự lạ và chữ dính nhau qua dấu chấm đều tính là lạ; chỉ miễn soi những chữ người gõ thêm; `cau-doc-2.csv` có tám câu cho kẻ xấu biết trước danh sách, `sinh_11.py` có assert.
+- **Cách sửa:** ký tự lạ và chữ dính nhau qua dấu chấm đều tính là lạ; chỉ miễn soi những chữ người gõ thêm; `cau-doc-2.csv` có chín câu cho kẻ xấu biết trước danh sách, `sinh_11.py` có assert.
 - **Ảnh hưởng:** chưa lên web; nếu lên thì bài dạy phòng thủ lại dạy một cái cửa hở.
 - **Bài học:** danh sách cho phép phải chặn cả thứ nó không đọc được; và tự viết câu tấn công cho cửa của chính mình thì luôn sót, phải để người khác thử.
 

@@ -4,16 +4,16 @@
  */
 import { ngau, TAU } from './tuyetDong';
 
-/** [số bông, cỡ nhỏ nhất, thêm, độ đậm, tốc độ px/giây, lệch ngang mỗi vòng, tỉ lệ canvas] — tổng dưới 50 bông mỗi màn. */
-export const LOP_ROI = [{ so: 40, co: 1.1, them: 1.7, dam: 0.54, toc: 30, lech: 46, ti: 1 }, { so: 10, co: 1.7, them: 1.5, dam: 0.62, toc: 44, lech: -64, ti: 1 }] as const;
+/** [số bông, cỡ nhỏ nhất, thêm, độ đậm, tốc độ px/giây, lệch ngang mỗi vòng] — tổng dưới 50 bông mỗi màn. */
+export const LOP_ROI = [{ so: 40, co: 1.1, them: 1.7, dam: 0.54, toc: 30, lech: 46 }, { so: 10, co: 1.7, them: 1.5, dam: 0.62, toc: 44, lech: -64 }] as const;
 /** Số bước mỗi giây. Hai lớp bước cùng lúc nên trình duyệt chỉ dựng khung 20 lần/giây; đo 24/12/2026: chạy mượt liên tục tốn gấp đôi luồng hợp thành. */
 const NHIP = 20;
 export const soBong = (w: number, lop: number) => Math.max(5, Math.round(LOP_ROI[lop].so * Math.min(1, Math.max(0.36, w / 1440))));
 
 export type VeHat = (c: CanvasRenderingContext2D, x: number, y: number, i: number) => void;
-export function veLopRoi(cv: HTMLCanvasElement, w: number, h: number, lop: number, toi: boolean, ve?: VeHat) {
-  const L = LOP_ROI[lop], le = Math.abs(L.lech), W = w + le, H = h * 2; cv.width = Math.round(W * L.ti); cv.height = Math.round(H * L.ti); cv.style.width = `${W}px`; cv.style.height = `${H}px`; cv.style.left = L.lech > 0 ? `${-le}px` : '0';
-  const c = cv.getContext('2d'); if (!c) return; c.setTransform(L.ti, 0, 0, L.ti, 0, 0); const n = Math.ceil(soBong(w, lop) * (ve ? 0.65 : 1));
+export function veLopRoi(cv: HTMLCanvasElement, w: number, h: number, lop: number, toi: boolean, ve?: VeHat, net = 1) {
+  const L = LOP_ROI[lop], le = Math.abs(L.lech), W = w + le, H = h * 2; cv.width = Math.round(W * net); cv.height = Math.round(H * net); cv.style.width = `${W}px`; cv.style.height = `${H}px`; cv.style.left = L.lech > 0 ? `${-le}px` : '0';
+  const c = cv.getContext('2d'); if (!c) return; c.setTransform(net, 0, 0, net, 0, 0); const n = Math.ceil(soBong(w, lop) * (ve ? 0.65 : 1));
   for (let i = 0; i < n; i++) {
     const x0 = ngau(i, 41 + lop) * W, y0 = ((i + ngau(i, 43 + lop)) / n) * h, r = L.co + ngau(i, 45) * L.them, sao = i % (lop === 1 ? 4 : 9) === 0;
     if (ve) { for (const m of [0, 1]) for (const k of [-1, 0, 1]) { const x = x0 + m * L.lech + k * W, y = y0 + m * h; if (x > -14 && x < W + 14) ve(c, x, y, i); } continue; }

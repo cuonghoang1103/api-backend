@@ -25,6 +25,10 @@ const hen = (f: () => void, ms: number) => window.setTimeout(f, ms);
 const dsRobot = new Set<HTMLElement>();
 export const themRobot = (el: HTMLElement) => { dsRobot.add(el); return () => { dsRobot.delete(el); }; };
 export const dangCuon = () => cuon;
+const doiCuon = new Map<object, () => void>();
+/** Việc phải vẽ lại (đổi chỗ robot, bật tắt trò) thì đợi trang ngừng cuộn; cùng một chủ thì chỉ giữ việc mới nhất. */
+export function khiNgungCuon(chu: object, f: () => void) { if (cuon) doiCuon.set(chu, f); else { doiCuon.delete(chu); f(); } }
+const xaCuon = () => { const ds = [...doiCuon.values()]; doiCuon.clear(); ds.forEach((f) => f()); };
 
 /** Một hẹn giờ duy nhất: tới hạn mà vừa có người dùng robot thì hẹn tiếp phần còn thiếu. */
 function canhNgu() {
@@ -54,14 +58,14 @@ const trongKhung = (e: EventTarget | null) => e instanceof Element && !!e.closes
 
 function gan() {
   lucTrang = lucDung = Date.now(); const P = { passive: true, capture: true } as const; let an = 0;
-  const cuonTrang = () => { trangDong(); if (!cuon) { cuon = true; dsRobot.forEach((e) => { e.dataset.cuon = ''; }); } window.clearTimeout(henCuon); henCuon = hen(() => { cuon = false; dsRobot.forEach((e) => { delete e.dataset.cuon; }); }, 220); };
+  const cuonTrang = () => { trangDong(); if (!cuon) { cuon = true; dsRobot.forEach((e) => { e.dataset.cuon = ''; }); } window.clearTimeout(henCuon); henCuon = hen(() => { cuon = false; dsRobot.forEach((e) => { delete e.dataset.cuon; }); xaCuon(); }, 220); };
   const bam = (e: Event) => { trangDong(); if (trongKhung(e.target)) dungRobot(); };
   const nhap = (e: Event) => { trangDong(); if (trongKhung(e.target)) dungRobot(); if (laMatKhau(e.target) || tt.giac !== 'thuc') return; doi({ go: true }); window.clearTimeout(henGo); henGo = hen(() => doi({ go: false }), THOI_GO); };
   const vao = (e: Event) => { const m = laMatKhau(e.target); if (m && tt.giac !== 'thuc') { window.clearTimeout(henNgu); doi({ giac: 'thuc' }); lucDung = Date.now(); canhNgu(); } doi({ matKhau: m }); }; const ra = () => doi({ matKhau: false });
   const hienLai = () => { const nay = Date.now(); if (document.hidden) { an = nay; return; } if (an && nay - an > 15_000 && tt.giac === 'thuc' && nay - ngacLuc > 10 * 60_000) { ngacLuc = nay; dien('ngacNhien'); } };
   const ds: Array<[EventTarget, string, (e: Event) => void]> = [[window, 'pointermove', trangDong], [window, 'pointerdown', bam], [window, 'keydown', trangDong], [window, 'scroll', cuonTrang], [document, 'input', nhap], [document, 'focusin', vao], [document, 'focusout', ra], [document, 'visibilitychange', hienLai]];
   ds.forEach(([d, t, f]) => d.addEventListener(t, f, P)); if (laMatKhau(document.activeElement)) doi({ matKhau: true }); canhNgu();
-  return () => { ds.forEach(([d, t, f]) => d.removeEventListener(t, f, P)); [henNgu, henGo, henSu, henCuon].forEach((h) => window.clearTimeout(h)); cuon = false; tt = { ...DAU, nhac: tt.nhac }; };
+  return () => { ds.forEach(([d, t, f]) => d.removeEventListener(t, f, P)); [henNgu, henGo, henSu, henCuon].forEach((h) => window.clearTimeout(h)); cuon = false; xaCuon(); tt = { ...DAU, nhac: tt.nhac }; };
 }
 const dangKy = (f: () => void) => { nghe.add(f); goBo ??= gan(); return () => { nghe.delete(f); if (!nghe.size) { goBo?.(); goBo = null; } }; };
 const khong = () => () => undefined; const lay = () => tt; const layDau = () => DAU;

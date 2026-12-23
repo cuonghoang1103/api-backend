@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { MAN_YEN, khopTienTo } from '../../lib/chuDeMua/logic';
-import { dangCuon, dungRobot, laKhuya, themRobot, useGiacQuan } from './giacQuan';
+import { dangCuon, dungRobot, khiNgungCuon, laKhuya, themRobot, useGiacQuan } from './giacQuan';
 import { doMay, docMuc, ngheMuc } from './mucMay';
 import type { ViecRobot } from './hinhRobot';
 
@@ -63,7 +63,7 @@ export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boo
   // Có đang thấy không: ngoài màn hình hoặc tab ẩn thì mọi hoạt hình dừng (data-dung) và không hẹn giờ.
   useEffect(() => {
     const el = ref.current; if (!el || !bat) return undefined; let trong = false;
-    const xet = () => { const h = trong && !document.hidden; el.dataset.dung = h ? '0' : '1'; datHien(h); };
+    const xet = () => { const h = trong && !document.hidden; el.dataset.dung = h ? '0' : '1'; khiNgungCuon(el, () => datHien(h)); };
     if (typeof IntersectionObserver === 'undefined') { trong = true; xet(); } else { io ??= new IntersectionObserver((ds) => ds.forEach((x) => thay.get(x.target)?.(x.isIntersecting))); thay.set(el, (c) => { trong = c; xet(); }); io.observe(el); }
     document.addEventListener('visibilitychange', xet); const bo = themRobot(el); doMay();
     return () => { bo(); document.removeEventListener('visibilitychange', xet); io?.unobserve(el); thay.delete(el); };

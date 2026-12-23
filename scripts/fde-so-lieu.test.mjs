@@ -59,8 +59,8 @@ const TUNG_SO = {
   's05/hoa-don.mjs': { 9000: 'ví dụ đời thường', 0.3: 'dự toán ở bài 2.5', 20: 'tỷ lệ bảng giá 2 / 0,1; trần nói miệng', 200000: 'ví dụ', 1000: 'hạn mức trong mã', 40: 'ví dụ', 5400: 'công ty giả định', 54: 'một phần trăm của 5.400', 12: 'đồng xin trước trong mã', 130: 'đồng xin trước, mô hình lớn', 100: 'bậc giá 100.000 token', 11: 'ngày', 24: 'ngày' },
   's05/lab.mjs': { 11: 'ngày', 24: 'ngày', 10: 'thang điểm', 6071: 'số phiếu có thật', 6044: 'số phiếu có thật', 6048: 'số phiếu có thật', 6063: 'số phiếu có thật', 6079: 'số phiếu có thật', 6069: 'số phiếu có thật' }, 's05/quiz.mjs': { 12: 'số câu', 50: 'cỡ bộ phiếu', 100: 'câu nên tránh' },
   's06/muc.mjs': { 12: 'từ kết quả muc_tu_chu.py', 100: 'mẫu số', 300: 'từ kết quả muc_tu_chu.py', 30: 'ba chia cho mười', 200: 'ví dụ chung' }, 's06/giay.mjs': { 23: 'số phiếu chờ lúc 10:36, bản vẽ', 400: 'ví dụ chung' }, 's06/dung.mjs': { 19: 'từ hai_nguoi.py', 6044: 'số phiếu có thật', 415: 'mã HTTP' },
-  's06/rao.mjs': { 409: 'mã HTTP', 763: 'số điện thoại giả', 900: 'số điện thoại giả', '0900': 'số điện thoại giả' }, 's06/dung-khan.mjs': { 12: 'từ tu_dung.py', 100: 'mục tiêu trong bản phạm vi' }, 's06/nhat-ky.mjs': { 6071: 'số phiếu có thật', 41: 'từ dien_tap.py', 60: 'ví dụ, bài ghi rõ', 90: 'hạn lưu trong mã' },
-  's06/lab.mjs': { 10: 'thang điểm', 30: 'ba chia cho mười' }, 's06/quiz.mjs': { 12: 'số câu', 10: 'mốc phần trăm', 14: 'ba chia cho 22', 100: 'mẫu số', 300: 'từ muc_tu_chu.py', 400: 'ví dụ chung', 409: 'mã HTTP' },
+  's06/rao.mjs': { 409: 'mã HTTP', 118: 'dạng viết mã đơn', 118007: 'dạng viết mã đơn', 763: 'số điện thoại giả', 900: 'số điện thoại giả', '0900': 'số điện thoại giả' }, 's06/dung-khan.mjs': { 12: 'từ tu_dung.py', 100: 'mục tiêu trong bản phạm vi' }, 's06/nhat-ky.mjs': { 6071: 'số phiếu có thật', 41: 'từ dien_tap.py', 60: 'ví dụ, bài ghi rõ', 90: 'hạn lưu trong mã', 25: 'số luật 91/2025', 91: 'số luật; phép thử', 356: 'số nghị định', 89: 'phép thử' },
+  's06/lab.mjs': { 10: 'thang điểm' }, 's06/quiz.mjs': { 12: 'số câu', 10: 'mốc phần trăm', 14: 'ba chia cho 22', 100: 'mẫu số', 300: 'từ muc_tu_chu.py', 400: 'ví dụ chung', 409: 'mã HTTP' },
   's02/quiz.mjs': { 14: 'số câu', 20000: 'phí giả định', 50: 'cỡ mẫu', 100: 'cỡ mẫu tuần', 300: 'phương án sai', 15: 'mục tiêu', 11: 'phòng khám', 20: 'phòng khám; giả định', 40: 'lời anh Dũng', 45: '' },
 };
 /** Chữ của bài sau khi bỏ mã, token, thuộc tính, chú thích. */
@@ -104,7 +104,7 @@ describe('khoá FDE: con số đi theo dữ liệu', () => {
 
   it('mã đơn trong bài có thật, link sang bài khác mở được', async () => {
     const sql = fs.existsSync('frontend/public/tai-lieu/fde-co-trang-v1.zip'); assert.ok(sql);
-    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_(?:vy|mau|ting|dian)|do_[123])$/.test(k)).map(([, v]) => v)); that.add('CT129999'); that.add('CT120014'); /* phiếu 0 đồng đặt ra trong hang_doi.py */ const cache = new Map(); const loi = [];
+    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_(?:vy|mau|ting|dian)|do_[123])$/.test(k)).map(([, v]) => v)); that.add('CT129999'); that.add('CT120014'); that.add('CT118007'); /* phiếu 0 đồng đặt ra trong hang_doi.py */ const cache = new Map(); const loi = [];
     const bai = async (k) => { if (!cache.has(k)) { const f = path.resolve(`content/courses/${k}.mjs`); cache.set(k, fs.existsSync(f) ? new Set((await import(pathToFileURL(f).href)).default.sections.flatMap((x) => x.lessons.map((l) => l.slug))) : null); } return cache.get(k); };
     for (const s of khoa.sections) for (const l of s.lessons) {
       const van = l.content.replace(/<pre[\s\S]*?<\/pre>/g, ' '); for (const [m] of van.matchAll(/CT1\d{5}/g)) if (!that.has(m)) loi.push(`${l.slug}: mã ${m} gõ tay`);

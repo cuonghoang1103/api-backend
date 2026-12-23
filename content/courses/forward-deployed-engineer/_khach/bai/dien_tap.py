@@ -6,7 +6,7 @@ from vi_sao import ke
 if __name__ == '__main__':
     con = kho.mo(':memory:')
     kho.nap(con, 'nhap-2026-11-24.json')
-    linh, hanh, gio = NGUOI['linh'], NGUOI['hanh'], DAU + 3 * 3600 + 30 * 60          # 14:06
+    linh, phuc, gio = NGUOI['linh'], NGUOI['phuc'], DAU + 3 * 3600 + 30 * 60          # 14:06
     p = kho.giu_phieu(con, 6071, linh, gio)
     try:
         kho.gui(con, 6071, linh, p['nhap'], gio + 9, da_goi=True)
@@ -17,6 +17,6 @@ if __name__ == '__main__':
     print('\n'.join(ke(con, 6071)))
     p = kho.giu_phieu(con, 6054, linh, gio + 60)
     print('\nPhiếu 6054, soạn nháp lúc 10:39, mở lúc 14:07:', p['luu_y'])
-    kho.bat_tat(con, hanh, False, gio + 90, 'diễn tập')
+    kho.bat_tat(con, phuc, False, gio + 90, 'diễn tập')
     p = kho.giu_phieu(con, 6069, linh, gio + 92)
-    print('Chị Hạnh bấm tắt. Hai giây sau Linh mở phiếu 6069, câu nháp:', p['nhap'], '· sự thật vẫn còn:', p['su_that']['quet_cuoi'], p['su_that']['luc_quet'])
+    print('Phúc bấm tắt. Hai giây sau Linh mở phiếu 6069, câu nháp:', p['nhap'], '· sự thật vẫn còn:', p['su_that']['quet_cuoi'], p['su_that']['luc_quet'])

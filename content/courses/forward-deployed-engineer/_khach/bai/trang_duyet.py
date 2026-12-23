@@ -8,6 +8,7 @@ from tu_dung import xet_tu_dung
 NGUOI = {'linh': {'ten': 'Linh', 'nhom': ['cskh'], 'dang_lam': True}, 'phuc': {'ten': 'Phúc', 'nhom': ['cskh'], 'dang_lam': True},
          'hanh': {'ten': 'Hạnh', 'nhom': ['cskh', 'cskh-truong-nhom'], 'dang_lam': True}, 'khoa': {'ten': 'Khoa', 'nhom': ['it'], 'dang_lam': True}}
 DAU, NHANH = datetime.fromisoformat(os.environ.get('GIO_DAU', '2026-11-24 10:36:00')).timestamp(), float(os.environ.get('NHANH', '1'))
+CONG = int(os.environ.get('CONG', '8098'))
 CHUONG = 300                                               # giây: phiếu chờ quá mức này thì kêu
 bat_dau = time.monotonic()
 
@@ -34,12 +35,24 @@ class Trang(BaseHTTPRequestHandler):
                 return self.tra(200, f.read(), 'text/html' if ten.endswith('html') else 'text/javascript')
         self.lam({})
 
+    def dung_nha(self):
+        """Trang web lạ có thể đổi tên miền của nó trỏ về 127.0.0.1. Khi đó header Host vẫn mang tên của nó."""
+        if self.headers.get('Host') in (f'127.0.0.1:{CONG}', f'localhost:{CONG}'):
+            return True
+        self.tra(403, {'loi': 'sai địa chỉ'})
+
     def do_POST(self):
         if self.headers.get('Content-Type') != 'application/json':      # trang web lạ không gửi được kiểu này nếu ta không cho phép
             return self.tra(415, {'loi': 'chỉ nhận JSON'})
-        self.lam(json.loads(self.rfile.read(int(self.headers.get('Content-Length') or 0)) or b'{}'))
+        try:
+            o = json.loads(self.rfile.read(int(self.headers.get('Content-Length') or 0)) or b'{}')
+        except ValueError:
+            return self.tra(400, {'loi': 'yêu cầu không phải JSON'})
+        self.lam(o)
 
     def lam(self, o):
+        if not self.dung_nha():
+            return
         nguoi, gio, con = NGUOI.get(self.headers.get('X-Nguoi', '')), bay_gio(), kho.mo()
         try:
             if not nguoi:
@@ -56,11 +69,13 @@ class Trang(BaseHTTPRequestHandler):
         if duong == '/api/hang':
             toi = datetime.fromtimestamp(gio).isoformat(' ')[:19]
             ds = con.execute("SELECT so, luc, khach, loi_nhan, nhan, nguoi_giu, giu_toi FROM phieu WHERE trang_thai = 'cho' AND luc <= ? ORDER BY luc", (toi,)).fetchall()
-            return {'gio': toi, 'tro_ly': kho.tro_ly_bat(con), 'phieu': [
+            return {'gio': toi, 'nhanh': NHANH, 'tro_ly': kho.tro_ly_bat(con), 'phieu': [
                 {'so': p['so'], 'luc': p['luc'][11:16], 'khach': p['khach'], 'loi_nhan': p['loi_nhan'], 'nhan': p['nhan'], 'ai_giu': p['nguoi_giu'] if p['giu_toi'] >= gio else None,
                  'keu': gio - datetime.fromisoformat(p['luc']).timestamp() > CHUONG} for p in ds]}
         if duong == '/api/mo':
             return kho.giu_phieu(con, int(o['so']), nguoi, gio)
+        if duong == '/api/giu-them':
+            return kho.giu_them(con, int(o['so']), nguoi, gio) or {}
         if duong == '/api/tha':
             return kho.tha(con, int(o['so']), nguoi, gio) or {}
         if duong == '/api/gui':
@@ -74,6 +89,5 @@ if __name__ == '__main__':
     con = kho.mo()
     kho.nap(con, sys.argv[1] if len(sys.argv) > 1 else 'nhap-2026-11-24.json')
     con.close()
-    cong = int(os.environ.get('CONG', '8098'))
-    print(f'Mở http://127.0.0.1:{cong}  (Ctrl+C để dừng)', flush=True)
-    ThreadingHTTPServer(('127.0.0.1', cong), Trang).serve_forever()
+    print(f'Mở http://127.0.0.1:{CONG}  (Ctrl+C để dừng). BẢN TẬP: chưa đăng nhập thật, chưa gửi tin cho khách.', flush=True)
+    ThreadingHTTPServer(('127.0.0.1', CONG), Trang).serve_forever()

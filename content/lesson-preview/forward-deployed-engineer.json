@@ -6054,12 +6054,12 @@
        "muc": [
         {
          "ten": "Trưởng nhóm",
-         "mau": "'cskh-truong-nhom': {'xem_don', 'duyet_nhap', 'tat_tro_ly', 'xem_bao_cao'}",
+         "mau": "'cskh-truong-nhom': {'xem_don', 'duyet_nhap', 'tat_tro_ly', 'bat_tro_ly', 'xem_bao_cao'}",
          "truong": [
           {
            "v": "",
-           "t": "'tat_tro_ly'",
-           "nghia": "Chị Hạnh dừng được trợ lý trong vài giây."
+           "t": "'bat_tro_ly'",
+           "nghia": "Ai trong nhóm cũng tắt được. Bật lại thì chỉ trưởng nhóm."
           }
          ]
         },
@@ -6131,12 +6131,12 @@
        "muc": [
         {
          "ten": "Team lead",
-         "mau": "'cskh-truong-nhom': {'xem_don', 'duyet_nhap', 'tat_tro_ly', 'xem_bao_cao'}",
+         "mau": "'cskh-truong-nhom': {'xem_don', 'duyet_nhap', 'tat_tro_ly', 'bat_tro_ly', 'xem_bao_cao'}",
          "truong": [
           {
            "v": "",
-           "t": "'tat_tro_ly'",
-           "nghia": "The team lead can stop the assistant within seconds."
+           "t": "'bat_tro_ly'",
+           "nghia": "Anybody in the team may stop it. Only the lead may switch it on again."
           }
          ]
         },
@@ -8139,7 +8139,7 @@
           {
            "v": "",
            "t": "giu_toi < ?",
-           "nghia": "Giữ quá ba phút mà không làm gì thì phiếu tự thả ra."
+           "nghia": "Ba phút không gõ gì thì phiếu tự thả ra, chữ đã gõ thì vẫn còn."
           }
          ]
         },
@@ -8227,7 +8227,7 @@
           {
            "v": "",
            "t": "giu_toi < ?",
-           "nghia": "After three idle minutes the ticket becomes free."
+           "nghia": "After three idle minutes the ticket becomes free. The typed text stays."
           }
          ]
         },
@@ -8297,7 +8297,7 @@
     },
     "moXe": {
      "nhan": "Tự phá hệ thống của mình",
-     "tieuDe": "Ba trong mười cú phá",
+     "tieuDe": "Ba trong các cú phá",
      "gioiThieu": "Phép thử gọi thẳng vào phần luật, không qua trang web.",
      "khoi": [
       {
@@ -8342,7 +8342,7 @@
     },
     "cauHoi3": [
      {
-      "hoi": "Cả mười cú phá đều bị chặn. Tin được chưa?",
+      "hoi": "Mọi cú phá đều bị chặn. Tin được chưa?",
       "dapAn": [
        "Rồi, và xoá phép thử cho gọn",
        "Rồi, đưa cho khách dùng luôn thôi",
@@ -8385,7 +8385,7 @@
     },
     "moXe": {
      "nhan": "Breaking your own system",
-     "tieuDe": "Three of ten attempts",
+     "tieuDe": "Three of the attempts",
      "gioiThieu": "The test calls the rules directly, without the page.",
      "khoi": [
       {
@@ -8435,7 +8435,7 @@
     },
     "cauHoi3": [
      {
-      "hoi": "All ten attempts were stopped. Convinced?",
+      "hoi": "Every attempt was stopped. Convinced?",
       "dapAn": [
        "Yes, and delete the test to tidy up",
        "Yes, hand it to the customer now",

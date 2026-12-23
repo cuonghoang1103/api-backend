@@ -38,20 +38,30 @@ ${en ? '<p class="ghi-chu">Linh tries to send the draft unchanged and is stopped
 ${chu(t(`Decision log, rules (signed by Hanh and Khoa, 16 December)
 
 Kept        90 days. Complaints reach us within 60, so there is a month to spare.
-Then        deleted automatically every night. Friday numbers are kept without names.
+Then        deleted every night by don_dem.py: the log, the tickets with the
+            messages, and the draft files. Friday numbers stay, without names.
 Reads       Hanh, for a complaint or for the weekly half hour.
             You, only together with Hanh. Dung gets numbers, not lines.
 Not for     comparing agents, wages, warnings. Written down and told to the team.
-Contains    message, facts, draft, answer, name, time. No phone numbers.`, `Nhật ký quyết định, quy định (chị Hạnh và anh Khoa ký, 16/12)
+Contains    facts, draft, answer, name, time. The message stands in the table of
+            tickets and is deleted at the same time. Phone numbers are masked
+            before anything is written into the log.`, `Nhật ký quyết định, quy định (chị Hạnh và anh Khoa ký, 16/12)
 
 Lưu         90 ngày. Khiếu nại tới trong vòng 60 ngày, nên còn dư một tháng.
-Sau đó      mỗi đêm tự xoá. Con số thứ Sáu thì giữ lại, không kèm tên người.
+Sau đó      mỗi đêm don_dem.py xoá: nhật ký, bảng phiếu có lời nhắn, và tệp câu
+            nháp. Con số thứ Sáu thì giữ lại, không kèm tên người.
 Ai đọc      chị Hạnh, khi có khiếu nại hoặc trong nửa tiếng hằng tuần.
             Bạn, chỉ khi ngồi cùng chị Hạnh. Anh Dũng nhận con số, không nhận từng dòng.
 Không dùng  để so sánh nhân viên, tính lương, kỷ luật. Đã viết ra và nói với cả nhóm.
-Có gì       lời nhắn, sự thật, câu nháp, câu trả lời, tên, giờ. Không có số điện thoại.`))}
+Có gì       sự thật, câu nháp, câu trả lời, tên, giờ. Lời nhắn nằm ở bảng phiếu và
+            bị xoá cùng lúc. Số điện thoại bị che trước khi ghi vào nhật ký.`))}
+<p>${t('A rule that nobody carries out is a lie with a signature. So write the program that keeps the promise, <code>don_dem.py</code>, and let the scheduler of the computer start it every night:', 'Quy định mà không ai thực hiện thì là lời nói dối có chữ ký. Vì vậy hãy viết chương trình giữ lời hứa đó, <code>don_dem.py</code>, và để bộ hẹn giờ của máy gọi nó mỗi đêm:')}</p>
+${py(CODE['don_dem.py'])}
+${ra(OUT['don_dem.py'])}
+${en ? '<p class="ghi-chu">First line: a phone number that Linh typed appears in the log only as [SDT]. After 89 days nothing is deleted. After 91 days: 2 lines of the log and all {{d_phieu}} tickets are gone, 2 younger lines are left.</p>' : ''}
+<p>${t('Check a backup, too: a copy from March that still contains the messages of November breaks the rule just as well.', 'Nhớ cả bản sao lưu: một bản sao từ tháng Ba mà còn lời nhắn của tháng Mười Một thì cũng là phạm quy định.')}</p>
 <p>${t('The third block is the one that decides whether your log is honest. If Linh fears that "rejected a draft" counts against her, she will stop rejecting, and the emergency stop of lesson 6.5 goes blind. It is the trap with the stopwatch from Chapter 1 again.', 'Đoạn thứ ba quyết định nhật ký của bạn có thật hay không. Nếu Linh sợ "bỏ câu nháp" bị tính là điểm trừ, bạn ấy sẽ thôi bỏ, và nút tự dừng ở bài 6.5 thành mù. Lại đúng cái bẫy đồng hồ bấm giờ ở Chương 1.')}</p>
-<p>${t('The 90 and 60 days are an example, agreed inside an invented company. For a real customer, ask how late complaints arrive and which laws apply. Chapter 11 returns to this.', 'Con số 90 và 60 ngày là ví dụ, thống nhất trong một công ty hư cấu. Với khách thật thì hỏi khiếu nại tới muộn nhất bao lâu, và luật nào áp dụng. Chương 11 quay lại chuyện này.')}</p>
+<p>${t('The 90 and 60 days are an example, agreed inside an invented company. For a real customer, ask how late complaints arrive and which laws apply. In Vietnam, begin with the Law on Personal Data Protection, 91/2025/QH15, and Decree 356/2025/NĐ-CP. We found no number of days there, but we have not read the full text. Chapter 11 returns to this.', 'Con số 90 và 60 ngày là ví dụ, thống nhất trong một công ty hư cấu. Với khách thật thì hỏi khiếu nại tới muộn nhất bao lâu, và luật nào áp dụng. Ở Việt Nam thì bắt đầu từ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Bọn mình chưa thấy ở đó quy định số ngày lưu cụ thể, nhưng cũng chưa đọc toàn văn. Chương 11 quay lại chuyện này.')}</p>
 ${bay(t('Trap — logging only the errors.', 'Bẫy — chỉ ghi khi có lỗi.'), t(
     'It saves space, and it makes the log useless. Without the good cases you cannot say how often something goes wrong, and "why did it say that?" is mostly asked about answers that looked perfectly normal on that day.',
     'Tiết kiệm chỗ, mà làm nhật ký thành vô dụng. Không có ca tốt thì bạn không nói được sai bao nhiêu phần trăm, và câu "sao nó nói vậy?" thường hỏi về những câu mà hôm đó trông hoàn toàn bình thường.'))}

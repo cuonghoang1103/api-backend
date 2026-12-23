@@ -26,10 +26,10 @@ export default quiz({
     Q('fde6q7', '"The prompt forbids it to delete anything." What do you answer?|||"Lời hỏi đã cấm nó xoá rồi mà." Bạn trả lời sao?', [
       'It must not have the right to delete at all|||Nó phải không có quyền xoá ngay từ đầu', 'Good, then we are safe|||Tốt, vậy là an toàn', 'Write it in capital letters as well|||Viết thêm bằng chữ in hoa cho chắc', 'Let us repeat it three times in the prompt|||Mình nhắc lại ba lần trong lời hỏi'], 0,
       'A sentence is a sign, a missing right is a fence. What does not exist cannot be misused.|||Một câu chữ là tấm biển, không có quyền mới là hàng rào. Thứ không tồn tại thì không ai lạm dụng được.'),
-    Q('fde6q8', 'All ten attacks in your test were stopped. What do you do next?|||Cả mười cú phá trong phép thử đều bị chặn. Bạn làm gì tiếp?', [
+    Q('fde6q8', 'All the attacks in your test were stopped. What do you do next?|||Mọi cú phá trong phép thử đều bị chặn. Bạn làm gì tiếp?', [
       'Delete the test, it is no longer needed|||Xoá phép thử, hết cần rồi', 'Tell the customer that the system cannot be broken|||Báo khách là hệ thống không thể bị phá', 'Run it once more to be sure|||Chạy lại lần nữa cho chắc', 'Take one fence down and see whether it notices|||Tháo thử một hàng rào xem nó có báo không'], 3,
-      'A test that cannot fail says nothing. After that, look for the eleventh attack.|||Phép thử không bao giờ hỏng thì không nói lên điều gì. Sau đó đi tìm cú phá thứ mười một.'),
-    Q('fde6q9', 'What may continue when Hanh presses the emergency stop?|||Chị Hạnh bấm nút dừng khẩn thì cái gì vẫn chạy tiếp?', [
+      'A test that cannot fail says nothing. After that, look for an attack nobody has thought of.|||Phép thử không bao giờ hỏng thì không nói lên điều gì. Sau đó đi tìm cú phá mà chưa ai nghĩ tới.'),
+    Q('fde6q9', 'What may continue when somebody presses the emergency stop?|||Có người bấm nút dừng khẩn thì cái gì vẫn chạy tiếp?', [
       'Nothing, everything has to be dark|||Không gì cả, phải tắt hết', 'Only the drafts|||Chỉ câu nháp', 'The list, the facts and the bell|||Danh sách phiếu, sự thật và chuông', 'The drafts for polite customers|||Câu nháp, nhưng chỉ cho khách lịch sự'], 2,
       'If the stop also takes the tools away, nobody dares to press it on a busy Monday.|||Nút dừng mà lấy mất cả đồ nghề thì thứ Hai bận rộn không ai dám bấm.'),
     Q('fde6q10', 'Which signal makes the assistant stop by itself?|||Tín hiệu nào làm trợ lý tự dừng?', [

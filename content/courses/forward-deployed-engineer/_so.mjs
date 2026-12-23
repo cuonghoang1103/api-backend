@@ -210,6 +210,8 @@ export const SO = {
  "tc_giu": 3,
  "tc_linh": 6,
  "tc_dung": 1,
+ "d_sai_that": 2,
+ "tu_dung_pct": 27,
  "chuot_phut": 10,
  "chuot_tuan": 61,
  "hd_thu_lai": 7,

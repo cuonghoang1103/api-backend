@@ -54,7 +54,7 @@ export default {
   cauHoi: s('17:00 anh Khoa khoá tài khoản của một nhân viên vừa nghỉ. 17:01 điện thoại của cô ấy vẫn mở được đơn hàng của mọi khách. Anh Khoa đã làm đúng hết. Lỗi nằm ở đâu?', 'At 17:00 Khoa closes the account of an agent who has left. At 17:01 her phone still opens the orders of every customer. Khoa did everything right. Where is the mistake?'),
   noiLienTuong: lt(['Thẻ nhân viên: huỷ một tấm thẻ, mọi cánh cửa cùng khoá', 'Khách nói đó là ai. Bạn quyết được làm gì, và mặc định là "không".', 'A staff badge: cancel one card and every door closes', 'They say who it is. You say what they may do, and "no" is the default.']),
   moXe: { nhan: s('Ai được làm gì', 'Who may do what'), tieuDe: s('Mặc định là không', 'The default is no'), gioiThieu: s('Vai trò lấy từ nhóm có thật, không phải "admin, editor, viewer".', 'Roles come from the real team, not from "admin, editor, viewer".'), khoi: [mx(
-    [s('Trưởng nhóm', 'Team lead'), "'cskh-truong-nhom': {'xem_don', 'duyet_nhap', 'tat_tro_ly', 'xem_bao_cao'}", [["'tat_tro_ly'", s('Chị Hạnh dừng được trợ lý trong vài giây.', 'The team lead can stop the assistant within seconds.')]]],
+    [s('Trưởng nhóm', 'Team lead'), "'cskh-truong-nhom': {'xem_don', 'duyet_nhap', 'tat_tro_ly', 'bat_tro_ly', 'xem_bao_cao'}", [["'bat_tro_ly'", s('Ai trong nhóm cũng tắt được. Bật lại thì chỉ trưởng nhóm.', 'Anybody in the team may stop it. Only the lead may switch it on again.')]]],
     [s('Người đã nghỉ', 'Somebody who left'), "if not nguoi.get('dang_lam'):", [["'dang_lam'", s('Còn làm việc không? Không thì mọi câu trả lời đều là không.', 'Still employed? If not, every answer is no.')]]])] },
   dichTu: {},
   cauHoi3: [

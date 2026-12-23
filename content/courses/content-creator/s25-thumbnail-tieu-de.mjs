@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Đóng gói không dừng lại lúc bấm quay'],
-  [4, 'Lời hứa phải được video trả'],
-  [5, '6 công thức viết tiêu đề'],
-  [6, 'Độ dài hiển thị, và từ khoá vs tò mò'],
-  [7, 'Nguyên tắc thiết kế thumbnail đọc được ở cỡ nhỏ'],
-  [8, 'Thumbnail rối vs gọn — tự dựng để so'],
-  [9, 'Thu nhỏ xuống lưới gợi ý trên điện thoại'],
-  [10, 'Thumbnail tuỳ chỉnh — thông số thật của YouTube (đã kiểm 09/2026)'],
-  [11, 'Chạy thật — dựng ảnh mẫu rồi thu nhỏ, đo bằng số'],
-  [12, 'Công cụ thiết kế & giá (đã kiểm 09/2026)'],
-  [13, 'Chụp thumbnail ngay trong buổi quay dồn'],
-  [14, 'Test & Compare — YouTube tự thử giúp bạn'],
-  [15, 'CTR đọc trong ngữ cảnh impression'],
-  [16, 'Thực hành chương 25'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Packaging does not stop when you press record', 'Đóng gói không dừng lại lúc bấm quay']],
+  [4, ['The video has to keep the promise', 'Lời hứa phải được video trả']],
+  [5, ['6 title formulas', '6 công thức viết tiêu đề']],
+  [6, ['Visible length, and keywords vs curiosity', 'Độ dài hiển thị, và từ khoá vs tò mò']],
+  [7, ['Designing thumbnails that read at small sizes', 'Nguyên tắc thiết kế thumbnail đọc được ở cỡ nhỏ']],
+  [8, ['Cluttered vs clean thumbnails, built for comparison', 'Thumbnail rối vs gọn — tự dựng để so']],
+  [9, ['Shrunk down to the phone\'s suggestion grid', 'Thu nhỏ xuống lưới gợi ý trên điện thoại']],
+  [10, ['Custom thumbnails: YouTube\'s real specs (checked 09/2026)', 'Thumbnail tuỳ chỉnh — thông số thật của YouTube (đã kiểm 09/2026)']],
+  [11, ['A real run: build a sample image, shrink it, measure it', 'Chạy thật — dựng ảnh mẫu rồi thu nhỏ, đo bằng số']],
+  [12, ['Design tools & prices (checked 09/2026)', 'Công cụ thiết kế & giá (đã kiểm 09/2026)']],
+  [13, ['Shooting thumbnails during the batch session', 'Chụp thumbnail ngay trong buổi quay dồn']],
+  [14, ['Test & Compare: YouTube runs the test for you', 'Test & Compare — YouTube tự thử giúp bạn']],
+  [15, ['Reading CTR in the context of impressions', 'CTR đọc trong ngữ cảnh impression']],
+  [16, ['Chapter 25 practice', 'Thực hành chương 25']],
 ];
 
 export default {

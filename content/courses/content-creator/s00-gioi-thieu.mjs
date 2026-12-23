@@ -8,20 +8,20 @@ import { gallery, slide } from './_slides.mjs';
 import BAT_DAU from './s00-bat-dau.mjs';   // 21/12/2026: bài "Bắt đầu tại đây" đứng đầu Mục 0
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ Mục 0'],
-  [3, '20 năm video trực tuyến'],
-  [4, 'Vì sao video xây được thương hiệu cá nhân'],
-  [5, 'Người Việt đang xem ở đâu'],
-  [6, 'Đồ nghề bạn đang có'],
-  [7, 'Mua gì trước — thứ tự của người làm nghề'],
-  [8, 'Quy trình sản xuất: 10 bước'],
-  [9, 'Bạn đang ở đâu trong quy trình'],
-  [10, 'Lộ trình 28 phần — 5 giai đoạn'],
-  [11, 'Mỗi chương học thế nào'],
-  [12, 'Công cụ đi cùng khoá: /creator'],
-  [13, 'Ba luồng video trong mỗi bài học'],
-  [14, 'Thực hành Mục 0 — video "trước khi học"'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Section 0 map', 'Bản đồ Mục 0']],
+  [3, ['20 years of online video', '20 năm video trực tuyến']],
+  [4, ['Why video can build a personal brand', 'Vì sao video xây được thương hiệu cá nhân']],
+  [5, ['Where Vietnamese people watch', 'Người Việt đang xem ở đâu']],
+  [6, ['The gear you already have', 'Đồ nghề bạn đang có']],
+  [7, ['What to buy first, in the order professionals do it', 'Mua gì trước — thứ tự của người làm nghề']],
+  [8, ['The production process: 10 steps', 'Quy trình sản xuất: 10 bước']],
+  [9, ['Where you are in the process', 'Bạn đang ở đâu trong quy trình']],
+  [10, ['A 28-part road map in 5 phases', 'Lộ trình 28 phần — 5 giai đoạn']],
+  [11, ['How each chapter works', 'Mỗi chương học thế nào']],
+  [12, ['The tool that comes with the course: /creator', 'Công cụ đi cùng khoá: /creator']],
+  [13, ['Three video streams in every lesson', 'Ba luồng video trong mỗi bài học']],
+  [14, ['Section 0 practice: a "before the course" video', 'Thực hành Mục 0 — video "trước khi học"']],
 ];
 
 export default {

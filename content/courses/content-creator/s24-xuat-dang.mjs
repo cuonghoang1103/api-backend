@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Khuyến nghị xuất của YouTube — container & video'],
-  [4, 'Bitrate khuyến nghị — SDR & HDR'],
-  [5, 'Chạy thật — xuất bằng ffmpeg đúng khuyến nghị, kiểm bằng ffprobe'],
-  [6, 'Màn hình tải video lên YouTube Studio (minh hoạ)'],
-  [7, 'Mô tả & khám phá — quy tắc đã kiểm'],
-  [8, 'Đối tượng, minh bạch & lịch đăng'],
-  [9, 'Quy trình đăng chéo sạch'],
-  [10, 'TikTok · Facebook · Instagram — so sánh nhanh'],
-  [11, 'UTM — đo đúng nền tảng nào kéo người về web'],
-  [12, 'Nhạc có phép — bốn nguồn, bốn kiểu giấy phép'],
-  [13, 'Content ID claim khác Copyright strike thế nào'],
-  [14, '"Fair use" vs Luật Sở hữu trí tuệ Việt Nam'],
-  [15, 'Bảng tra nhanh trước khi bấm Đăng'],
-  [16, 'Thực hành'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['YouTube\'s export recommendations: container & video', 'Khuyến nghị xuất của YouTube — container & video']],
+  [4, ['Recommended bitrates: SDR & HDR', 'Bitrate khuyến nghị — SDR & HDR']],
+  [5, ['A real run: exporting with ffmpeg as recommended, checked with ffprobe', 'Chạy thật — xuất bằng ffmpeg đúng khuyến nghị, kiểm bằng ffprobe']],
+  [6, ['The YouTube Studio upload screen (illustration)', 'Màn hình tải video lên YouTube Studio (minh hoạ)']],
+  [7, ['Descriptions & discovery: rules that were checked', 'Mô tả & khám phá — quy tắc đã kiểm']],
+  [8, ['Audience, disclosure & scheduling', 'Đối tượng, minh bạch & lịch đăng']],
+  [9, ['A clean cross-posting process', 'Quy trình đăng chéo sạch']],
+  [10, ['TikTok · Facebook · Instagram: a quick comparison', 'TikTok · Facebook · Instagram — so sánh nhanh']],
+  [11, ['UTM: measuring exactly which platform brings people to the site', 'UTM — đo đúng nền tảng nào kéo người về web']],
+  [12, ['Licensed music: four sources, four kinds of licence', 'Nhạc có phép — bốn nguồn, bốn kiểu giấy phép']],
+  [13, ['How a Content ID claim differs from a copyright strike', 'Content ID claim khác Copyright strike thế nào']],
+  [14, ['"Fair use" vs Vietnam\'s Intellectual Property Law', '"Fair use" vs Luật Sở hữu trí tuệ Việt Nam']],
+  [15, ['Quick reference before you press Publish', 'Bảng tra nhanh trước khi bấm Đăng']],
+  [16, ['Practice', 'Thực hành']],
 ];
 
 export default {

@@ -31,22 +31,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa chương'],
-  [2, 'Bản đồ chương'],
-  [3, 'Correction và Grading — hai việc khác nhau'],
-  [4, 'Màn hình tham chiếu: MacBook Pro XDR · Mac Studio · iPad Pro M5'],
-  [5, 'Đọc waveform: thiếu sáng · đủ · cháy · Log chưa chỉnh'],
-  [6, 'Vectorscope: cân bằng trắng đúng và lệch'],
-  [7, 'RGB Parade (minh hoạ): lệch cân bằng trắng theo kênh màu'],
-  [8, 'Từ Log tới Rec.709: LUT hoặc Color Space Transform'],
-  [9, 'LUT chính hãng: D-Log M và Apple Log'],
-  [10, 'Cây node chỉnh màu kiểu DaVinci Resolve'],
-  [11, 'Bánh xe màu: Lift · Gamma · Gain'],
-  [12, 'Đường cong tương phản (Curves)'],
-  [13, 'Trước/sau: D-Log M phẳng → đã chỉnh'],
-  [14, 'Khớp màu: Pocket 3 và iPhone trong cùng một cảnh'],
-  [15, 'Bảng tra nhanh cả chương'],
-  [16, 'Thực hành'],
+  [1, ['Chapter cover', 'Bìa chương']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Correction and Grading: two different jobs', 'Correction và Grading — hai việc khác nhau']],
+  [4, ['Reference displays: MacBook Pro XDR · Mac Studio · iPad Pro M5', 'Màn hình tham chiếu: MacBook Pro XDR · Mac Studio · iPad Pro M5']],
+  [5, ['Reading a waveform: under · correct · clipped · ungraded Log', 'Đọc waveform: thiếu sáng · đủ · cháy · Log chưa chỉnh']],
+  [6, ['Vectorscope: white balance right and off', 'Vectorscope: cân bằng trắng đúng và lệch']],
+  [7, ['RGB Parade (illustration): a white balance shift channel by channel', 'RGB Parade (minh hoạ): lệch cân bằng trắng theo kênh màu']],
+  [8, ['From Log to Rec.709: a LUT or a Color Space Transform', 'Từ Log tới Rec.709: LUT hoặc Color Space Transform']],
+  [9, ['Official LUTs: D-Log M and Apple Log', 'LUT chính hãng: D-Log M và Apple Log']],
+  [10, ['A DaVinci Resolve-style grading node tree', 'Cây node chỉnh màu kiểu DaVinci Resolve']],
+  [11, ['Colour wheels: Lift · Gamma · Gain', 'Bánh xe màu: Lift · Gamma · Gain']],
+  [12, ['The contrast curve (Curves)', 'Đường cong tương phản (Curves)']],
+  [13, ['Before/after: flat D-Log M → graded', 'Trước/sau: D-Log M phẳng → đã chỉnh']],
+  [14, ['Matching colour: Pocket 3 and iPhone in one scene', 'Khớp màu: Pocket 3 và iPhone trong cùng một cảnh']],
+  [15, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [16, ['Practice', 'Thực hành']],
 ];
 
 export default {

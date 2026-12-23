@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Hệ thống nhận diện chuyển động — các thành phần'],
-  [4, 'End screen: vùng phần tử & thời lượng (YouTube)'],
-  [5, 'Công cụ dựng motion graphics — chọn cái nào'],
-  [6, 'Xuất đồ hoạ có nền trong suốt — đo thật trên máy này'],
-  [7, 'Tư duy NODE của Fusion — khác layer của CapCut/After Effects'],
-  [8, 'Công cụ trang Fusion — free hay chỉ Studio'],
-  [9, 'Làm mẫu từng bước: lower third trong Fusion'],
-  [10, 'Không gian 3D của Fusion: 4 node hội tụ về MỘT cảnh'],
-  [11, 'Fusion 3D: đủ dùng cho creator, KHÔNG thay phần mềm 3D thật'],
-  [12, 'Blender cho creator — quy trình logo/chữ 3D → ghép Resolve'],
-  [13, 'Render chữ 3D THẬT trên máy này (Mac M1 Max)'],
-  [14, 'Render trên máy Linux (RTX 3060) — cú pháp CHƯA chạy ở đây'],
-  [15, 'Bảng tra nhanh cả chương'],
-  [16, 'Thực hành'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A motion identity system: its parts', 'Hệ thống nhận diện chuyển động — các thành phần']],
+  [4, ['End screens: element areas & length (YouTube)', 'End screen: vùng phần tử & thời lượng (YouTube)']],
+  [5, ['Motion graphics tools: which one to choose', 'Công cụ dựng motion graphics — chọn cái nào']],
+  [6, ['Exporting graphics with a transparent background, measured on this machine', 'Xuất đồ hoạ có nền trong suốt — đo thật trên máy này']],
+  [7, ['Thinking in NODES in Fusion, unlike the layers of CapCut/After Effects', 'Tư duy NODE của Fusion — khác layer của CapCut/After Effects']],
+  [8, ['Tools on the Fusion page: free or Studio only', 'Công cụ trang Fusion — free hay chỉ Studio']],
+  [9, ['Step by step: a lower third in Fusion', 'Làm mẫu từng bước: lower third trong Fusion']],
+  [10, ['Fusion\'s 3D space: 4 nodes meet in ONE scene', 'Không gian 3D của Fusion: 4 node hội tụ về MỘT cảnh']],
+  [11, ['Fusion 3D: enough for creators, NOT a replacement for real 3D software', 'Fusion 3D: đủ dùng cho creator, KHÔNG thay phần mềm 3D thật']],
+  [12, ['Blender for creators: 3D logo/text → composited in Resolve', 'Blender cho creator — quy trình logo/chữ 3D → ghép Resolve']],
+  [13, ['A REAL 3D text render on this machine (Mac M1 Max)', 'Render chữ 3D THẬT trên máy này (Mac M1 Max)']],
+  [14, ['Rendering on the Linux machine (RTX 3060): syntax NOT run here', 'Render trên máy Linux (RTX 3060) — cú pháp CHƯA chạy ở đây']],
+  [15, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [16, ['Practice', 'Thực hành']],
 ];
 
 export default {

@@ -6,22 +6,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Đã học ở đâu — Chương 26 thêm gì'],
-  [4, 'Năm chỉ số cốt lõi của YouTube Studio'],
-  [5, 'Đọc đồ thị giữ chân: bốn tín hiệu'],
-  [6, 'Audience retention theo phân khúc'],
-  [7, 'YouTube, TikTok, Meta — cùng việc khác tên'],
-  [8, 'Buổi xem số liệu hằng tuần'],
-  [9, 'Vòng lặp giả thuyết → thử nghiệm'],
-  [10, 'Nhân đôi video vượt trội trên chính kênh bạn'],
-  [11, 'Giữ người đã tới — tương tác trực tiếp'],
-  [12, 'Mở rộng ra ngoài kênh — và tự bảo vệ mình'],
-  [13, 'YouTube Partner Program — hai mức'],
-  [14, 'TikTok & Facebook kiếm tiền ở Việt Nam — kiểm 09/2026'],
-  [15, 'Phễu: từ video ngắn tới gói Pro'],
-  [16, 'Thực hành chương 26'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Where you learned it, and what Chapter 26 adds', 'Đã học ở đâu — Chương 26 thêm gì']],
+  [4, ['Five core metrics of YouTube Studio', 'Năm chỉ số cốt lõi của YouTube Studio']],
+  [5, ['Reading the retention graph: four signals', 'Đọc đồ thị giữ chân: bốn tín hiệu']],
+  [6, ['Audience retention by segment', 'Audience retention theo phân khúc']],
+  [7, ['YouTube, TikTok, Meta: the same thing under different names', 'YouTube, TikTok, Meta — cùng việc khác tên']],
+  [8, ['The weekly numbers session', 'Buổi xem số liệu hằng tuần']],
+  [9, ['The hypothesis → experiment loop', 'Vòng lặp giả thuyết → thử nghiệm']],
+  [10, ['Repeating the outliers on your own channel', 'Nhân đôi video vượt trội trên chính kênh bạn']],
+  [11, ['Keeping people who came: direct interaction', 'Giữ người đã tới — tương tác trực tiếp']],
+  [12, ['Growing beyond the channel, and protecting yourself', 'Mở rộng ra ngoài kênh — và tự bảo vệ mình']],
+  [13, ['YouTube Partner Program: two levels', 'YouTube Partner Program — hai mức']],
+  [14, ['Earning from TikTok & Facebook in Vietnam', 'TikTok & Facebook kiếm tiền ở Việt Nam — kiểm 09/2026']],
+  [15, ['The funnel: from short videos to the Pro plan', 'Phễu: từ video ngắn tới gói Pro']],
+  [16, ['Chapter 26 practice', 'Thực hành chương 26']],
 ];
 
 export default {

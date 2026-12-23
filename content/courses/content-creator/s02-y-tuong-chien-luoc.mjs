@@ -6,22 +6,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Ý tưởng không thiếu — thiếu là hệ thống'],
-  [4, '8 nguồn ý tưởng không bao giờ cạn'],
-  [5, 'Video "vượt trội" — tín hiệu mạnh nhất về nhu cầu'],
-  [6, 'Chấm điểm trước khi quay'],
-  [7, 'Đóng gói TRƯỚC khi quay'],
-  [8, 'Thử rẻ trước, làm lớn sau'],
-  [9, 'Trụ cột → series có tên'],
-  [10, 'Nhịp đăng thực tế cho sinh viên (ví dụ)'],
-  [11, 'Nhịp 4 tuần — kế hoạch của bạn'],
-  [12, '/creator/calendar thật: chỉ hai mốc mỗi dự án'],
-  [13, 'Quay dồn một buổi — nhiều video'],
-  [14, 'Kim tự tháp tái sử dụng'],
-  [15, 'Đăng chéo đúng cách'],
-  [16, 'Thực hành chương 2'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Ideas are not scarce; a system is', 'Ý tưởng không thiếu — thiếu là hệ thống']],
+  [4, ['8 sources of ideas that never run dry', '8 nguồn ý tưởng không bao giờ cạn']],
+  [5, ['"Outlier" videos: the strongest signal of demand', 'Video "vượt trội" — tín hiệu mạnh nhất về nhu cầu']],
+  [6, ['Score an idea before you film it', 'Chấm điểm trước khi quay']],
+  [7, ['Package it BEFORE you film', 'Đóng gói TRƯỚC khi quay']],
+  [8, ['Test cheaply first, go big later', 'Thử rẻ trước, làm lớn sau']],
+  [9, ['A pillar → a named series', 'Trụ cột → series có tên']],
+  [10, ['A realistic posting rhythm for students (example)', 'Nhịp đăng thực tế cho sinh viên (ví dụ)']],
+  [11, ['A 4-week rhythm: your plan', 'Nhịp 4 tuần — kế hoạch của bạn']],
+  [12, ['The real /creator/calendar: only two dates per project', '/creator/calendar thật: chỉ hai mốc mỗi dự án']],
+  [13, ['Batch filming: one session, many videos', 'Quay dồn một buổi — nhiều video']],
+  [14, ['The reuse pyramid', 'Kim tự tháp tái sử dụng']],
+  [15, ['Cross-posting done right', 'Đăng chéo đúng cách']],
+  [16, ['Chapter 2 practice', 'Thực hành chương 2']],
 ];
 
 export default {

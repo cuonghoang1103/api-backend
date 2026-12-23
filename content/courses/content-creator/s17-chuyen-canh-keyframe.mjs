@@ -5,22 +5,22 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Quay ĐỂ dựng chuyển cảnh — mini shot list whip pan / vật cản'],
-  [4, 'Đặt chuyển cảnh: độ dài & vị trí so với điểm cắt'],
-  [5, 'Sáu kiểu chuyển cảnh THẬT SỰ dùng được'],
-  [6, 'Chuyển cảnh có lý do, hay chỉ vì "nhìn cho vui"?'],
-  [7, 'Keyframe: nội suy tuyến tính vs easing'],
-  [8, 'Bảng tra: điều khiển keyframe ở đâu'],
-  [9, 'Keyframe dùng vào việc gì — 5 ứng dụng thật'],
-  [10, 'Speed ramp — đường cong tốc độ theo thời gian'],
-  [11, 'fps lúc quay → hệ số chậm trên timeline 25fps'],
-  [12, 'Slow motion ĐÚNG vs làm chậm clip quay thường'],
-  [13, 'Nén thời gian: timelapse, hyperlapse, motionlapse'],
-  [14, 'Hệ thống hiệu ứng — một lớp phủ, không sửa từng clip'],
-  [15, 'Bảng tra nhanh — muốn làm gì thì mở công cụ nào'],
-  [16, 'Thực hành chương 17'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Filming FOR a transition: a mini shot list for whip pans / passing objects', 'Quay ĐỂ dựng chuyển cảnh — mini shot list whip pan / vật cản']],
+  [4, ['Placing a transition: length & position relative to the cut', 'Đặt chuyển cảnh: độ dài & vị trí so với điểm cắt']],
+  [5, ['Six transitions you will REALLY use', 'Sáu kiểu chuyển cảnh THẬT SỰ dùng được']],
+  [6, ['A transition with a reason, or just because it "looks fun"?', 'Chuyển cảnh có lý do, hay chỉ vì "nhìn cho vui"?']],
+  [7, ['Keyframes: linear interpolation vs easing', 'Keyframe: nội suy tuyến tính vs easing']],
+  [8, ['Reference: where the keyframe controls are', 'Bảng tra: điều khiển keyframe ở đâu']],
+  [9, ['What keyframes are for: 5 real uses', 'Keyframe dùng vào việc gì — 5 ứng dụng thật']],
+  [10, ['Speed ramps: the speed curve over time', 'Speed ramp — đường cong tốc độ theo thời gian']],
+  [11, ['Recording fps → slow-motion factor on a 25fps timeline', 'fps lúc quay → hệ số chậm trên timeline 25fps']],
+  [12, ['PROPER slow motion vs slowing down a normal clip', 'Slow motion ĐÚNG vs làm chậm clip quay thường']],
+  [13, ['Compressing time: timelapse, hyperlapse, motionlapse', 'Nén thời gian: timelapse, hyperlapse, motionlapse']],
+  [14, ['An effects system: one overlay instead of editing every clip', 'Hệ thống hiệu ứng — một lớp phủ, không sửa từng clip']],
+  [15, ['Quick reference: which tool to open for which job', 'Bảng tra nhanh — muốn làm gì thì mở công cụ nào']],
+  [16, ['Chapter 17 practice', 'Thực hành chương 17']],
 ];
 
 export default {

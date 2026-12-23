@@ -42,21 +42,21 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa chương'],
-  [2, 'Bản đồ chương'],
-  [3, 'Cấu trúc thư mục dự án'],
-  [4, 'Sao chép có kiểm toàn vẹn'],
-  [5, 'Quy trình đổ thẻ — bốn bước'],
-  [6, 'Sao lưu 3-2-1'],
-  [7, 'Giữ gì, xoá gì sau khi đăng'],
-  [8, 'Bảng so sánh 5 phần mềm dựng'],
-  [9, 'Khuyến nghị theo đồ nghề của bạn'],
-  [10, 'Vì sao Long-GOP nặng khi dựng'],
-  [11, 'Proxy khác Optimized Media'],
-  [12, 'Dung lượng & tốc độ giải mã — đo thật'],
-  [13, 'DaVinci Resolve free trên Linux'],
-  [14, 'Bảng tra nhanh cả chương'],
-  [15, 'Thực hành'],
+  [1, ['Chapter cover', 'Bìa chương']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['The project folder structure', 'Cấu trúc thư mục dự án']],
+  [4, ['Copying with an integrity check', 'Sao chép có kiểm toàn vẹn']],
+  [5, ['Offloading the card in four steps', 'Quy trình đổ thẻ — bốn bước']],
+  [6, ['3-2-1 backup', 'Sao lưu 3-2-1']],
+  [7, ['What to keep and what to delete after posting', 'Giữ gì, xoá gì sau khi đăng']],
+  [8, ['Comparing 5 editing programs', 'Bảng so sánh 5 phần mềm dựng']],
+  [9, ['A recommendation for your gear', 'Khuyến nghị theo đồ nghề của bạn']],
+  [10, ['Why Long-GOP is heavy to edit', 'Vì sao Long-GOP nặng khi dựng']],
+  [11, ['Proxies are not Optimized Media', 'Proxy khác Optimized Media']],
+  [12, ['File size & decoding speed, measured', 'Dung lượng & tốc độ giải mã — đo thật']],
+  [13, ['Free DaVinci Resolve on Linux', 'DaVinci Resolve free trên Linux']],
+  [14, ['Quick reference for the whole chapter', 'Bảng tra nhanh cả chương']],
+  [15, ['Practice', 'Thực hành']],
 ];
 
 export default {

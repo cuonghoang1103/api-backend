@@ -5,21 +5,21 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa'],
-  [2, 'Bản đồ chương'],
-  [3, 'Giải phẫu một video ngắn — ba đoạn, không hơn'],
-  [4, 'Độ dài & tỉ lệ — số liệu đã kiểm ở Chương 1'],
-  [5, 'Vùng an toàn 9:16 — ba nền tảng, cùng một ước lượng'],
-  [6, 'Quay dọc: Pocket 3 xoay màn hình, iPhone chỉ xoay máy'],
-  [7, 'Sáu khung cho một video ngắn — "1 dòng CSS đổi cả giao diện"'],
-  [8, 'Ba kiểu video ngắn bạn sẽ quay nhiều nhất'],
-  [9, 'Quay dồn 10 video ngắn — một buổi, không phải mười buổi'],
-  [10, 'Dựng giữ chân — bảng tra: đã học ở đâu, thêm gì cho video ngắn'],
-  [11, 'Nhạc thịnh hành — có giới hạn cho tài khoản doanh nghiệp'],
-  [12, 'Đăng chéo — một bản gốc, nhiều bản riêng'],
-  [13, 'Đọc đúng số liệu của video ngắn'],
-  [14, 'Checklist trước khi đăng'],
-  [15, 'Thực hành chương 20'],
+  [1, ['Cover', 'Bìa']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Anatomy of a short video: three parts, no more', 'Giải phẫu một video ngắn — ba đoạn, không hơn']],
+  [4, ['Length & aspect ratio: the figures checked in Chapter 1', 'Độ dài & tỉ lệ — số liệu đã kiểm ở Chương 1']],
+  [5, ['The 9:16 safe area: three platforms, one shared estimate', 'Vùng an toàn 9:16 — ba nền tảng, cùng một ước lượng']],
+  [6, ['Filming vertically: turn the Pocket 3\'s screen, or simply turn the iPhone', 'Quay dọc: Pocket 3 xoay màn hình, iPhone chỉ xoay máy']],
+  [7, ['Six frames for one short: "1 line of CSS changes the whole interface"', 'Sáu khung cho một video ngắn — "1 dòng CSS đổi cả giao diện"']],
+  [8, ['The three kinds of short you will film most', 'Ba kiểu video ngắn bạn sẽ quay nhiều nhất']],
+  [9, ['Batch filming 10 shorts: one session, not ten', 'Quay dồn 10 video ngắn — một buổi, không phải mười buổi']],
+  [10, ['Editing for retention: where you learned it, what shorts add', 'Dựng giữ chân — bảng tra: đã học ở đâu, thêm gì cho video ngắn']],
+  [11, ['Trending music has limits for business accounts', 'Nhạc thịnh hành — có giới hạn cho tài khoản doanh nghiệp']],
+  [12, ['Cross-posting: one master, several versions', 'Đăng chéo — một bản gốc, nhiều bản riêng']],
+  [13, ['Reading short-video numbers correctly', 'Đọc đúng số liệu của video ngắn']],
+  [14, ['Checklist before posting', 'Checklist trước khi đăng']],
+  [15, ['Chapter 20 practice', 'Thực hành chương 20']],
 ];
 
 export default {

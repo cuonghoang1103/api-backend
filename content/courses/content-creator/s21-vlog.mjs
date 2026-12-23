@@ -22,21 +22,21 @@
 import { gallery, slide } from './_slides.mjs';
 
 const SLIDES = [
-  [1, 'Bìa chương'],
-  [2, 'Bản đồ chương'],
-  [3, 'Một ngày vlog — sáu khung hình'],
-  [4, 'Bốn kiểu vlog cho kênh của bạn'],
-  [5, 'Cài đặt Pocket 3 cho một buổi vlog'],
-  [6, 'Ba chế độ gimbal — chọn đúng cho vlog'],
-  [7, 'Quay đêm — Low-Light Video'],
-  [8, 'Kiểu shot & chuyển cảnh trong vlog'],
-  [9, 'Cấu trúc dựng: cold open → tiêu đề → nhịp → kết'],
-  [10, 'Montage theo nhạc'],
-  [11, 'Dựng vlog tự nhiên — dùng lại kỹ thuật đã học'],
-  [12, 'Build in public — quay tiến độ cuongthai.com'],
-  [13, 'Vòng lặp thương hiệu đều đặn'],
-  [14, 'Bảng tra nhanh — Chương 21'],
-  [15, 'Thực hành'],
+  [1, ['Chapter cover', 'Bìa chương']],
+  [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['A vlog day in six frames', 'Một ngày vlog — sáu khung hình']],
+  [4, ['Four kinds of vlog for your channel', 'Bốn kiểu vlog cho kênh của bạn']],
+  [5, ['Pocket 3 settings for a vlog session', 'Cài đặt Pocket 3 cho một buổi vlog']],
+  [6, ['Three gimbal modes: the right one for a vlog', 'Ba chế độ gimbal — chọn đúng cho vlog']],
+  [7, ['Filming at night: Low-Light Video', 'Quay đêm — Low-Light Video']],
+  [8, ['Shots & transitions in a vlog', 'Kiểu shot & chuyển cảnh trong vlog']],
+  [9, ['The edit: cold open → title → beats → ending', 'Cấu trúc dựng: cold open → tiêu đề → nhịp → kết']],
+  [10, ['A montage cut to music', 'Montage theo nhạc']],
+  [11, ['Editing a natural vlog with techniques you already know', 'Dựng vlog tự nhiên — dùng lại kỹ thuật đã học']],
+  [12, ['Build in public: filming the progress of cuongthai.com', 'Build in public — quay tiến độ cuongthai.com']],
+  [13, ['A steady branding loop', 'Vòng lặp thương hiệu đều đặn']],
+  [14, ['Quick reference: Chapter 21', 'Bảng tra nhanh — Chương 21']],
+  [15, ['Practice', 'Thực hành']],
 ];
 
 export default {

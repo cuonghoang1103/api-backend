@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-11-3.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-11-3', 'Vietnamese law on personal data', 'Luật Việt Nam về dữ liệu cá nhân', [
+  [1, 'Vietnamese law on personal data', 'Luật Việt Nam về dữ liệu cá nhân',
+    '<p>9:50. Hanh asks: “Do we have to report this to somebody?” You are not a lawyer, and you must not play one. But you have to know that the question exists, that a clock may be running, and in which text the answer stands. We read the official texts on 23 December 2026. Laws change: open the links in the lesson before you rely on a line.</p>',
+    '<p>9:50. Chị Hạnh hỏi: “Chuyện này có phải báo cho ai không?” Bạn không phải luật sư, và đừng đóng vai luật sư. Nhưng bạn phải biết là có câu hỏi đó, biết đồng hồ có thể đang chạy, và câu trả lời nằm ở văn bản nào. Bọn mình đọc bản gốc ngày 23/12/2026. Luật hay đổi: trước khi dựa vào dòng nào, hãy mở link trong bài.</p>'],
+  [2, 'Five texts, and the key of the flat', 'Năm văn bản, và chìa khoá căn hộ',
+    '<p>Decree 356 replaces the older Decree 13/2023.</p>',
+    '<p>Nghị định 356 thay cho Nghị định 13 năm 2023.</p>'],
+  [3, 'Who are we in this law?', 'Trong luật này, mình là ai?',
+    '<p>This comes early in a project: before the first file.</p>',
+    '<p>Chuyện này tới rất sớm trong dự án: trước cả tệp đầu tiên.</p>'],
+  [4, 'Seven points on one page', 'Bảy điểm trên một trang',
+    '<p>⏸ For each point: where in the folder does the proof lie?</p>',
+    '<p>⏸ Với mỗi điểm: bằng chứng nằm ở đâu trong thư mục?</p>'],
+  [5, 'Three questions at Co Trang', 'Ba câu hỏi ở Cò Trắng',
+    '<p>The lesson has six questions. “We are a small firm” does not answer the question about the model abroad: Article 20 is not in the list from which small firms may choose. And the exception for firms that process data as their business may be you.</p>',
+    '<p>Trong bài có đủ sáu câu. “Mình nhỏ mà” chưa trả lời được câu về mô hình ở nước ngoài: Điều 20 không nằm trong danh sách mà doanh nghiệp nhỏ được chọn. Và ngoại lệ dành cho bên kinh doanh dịch vụ xử lý dữ liệu có thể chính là bạn.</p>'],
+  [6, 'Back to 9:50', 'Quay lại 9:50',
+    '<p>Our program han_luat.py does only the sum: Wednesday 3 February 9:20 plus 72 hours is Saturday 6 February, 9:20.</p>',
+    '<p>Chương trình han_luat.py chỉ làm phép tính: thứ Tư 3/2 lúc 9:20 cộng 72 giờ là thứ Bảy 6/2, 9:20.</p>'],
+  [7, 'Fines, and the machine that answers', 'Tiền phạt, và cái máy trả lời',
+    '<p>There are more duties, depending on the level of risk, and exceptions. Whether a draft that Linh sends is one of them: we have a guess. It goes on the list of questions.</p>',
+    '<p>Còn nhiều nghĩa vụ khác, tuỳ mức rủi ro, và có ngoại lệ. Câu nháp do Linh gửi có thuộc loại đó không? Bọn mình có phỏng đoán. Nó vào danh sách câu hỏi.</p>'],
+  [8, 'One page for the lawyer', 'Một trang cho luật sư',
+    '<p>The full page with six questions is in the lesson. ⏸ Practice, 30 minutes: open the law and read Article 9 on consent. Then look at the last form that you filled in on the internet.</p>',
+    '<p>Bản đủ sáu câu nằm trong bài. ⏸ Thực hành, 30 phút: mở luật và đọc Điều 9 về sự đồng ý. Rồi nhìn lại biểu mẫu gần nhất bạn điền trên mạng.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Whether it is enough, somebody else signs. Next: 11.4, the price and the paid trial.</p>',
+    '<p>Như vậy đã đủ chưa thì người khác ký. Bài tiếp: 11.4, báo giá và chạy thử có trả tiền.</p>'],
+]);

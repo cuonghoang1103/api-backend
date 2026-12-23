@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-10-3.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-10-3', 'The handover', 'Buổi bàn giao', [
+  [1, 'The handover', 'Buổi bàn giao',
+    '<p>Back to Tuesday 26 January, the last day. You have just seen what February will be like. Keep it in mind.</p>',
+    '<p>Quay lại thứ Ba, 26/1, ngày cuối cùng. Bạn vừa thấy trước tháng Hai sẽ ra sao. Hãy nhớ lấy.</p>'],
+  [2, 'Two weeks with the neighbour’s cat', 'Hai tuần trông mèo giùm',
+    '<p>Three things: a paper, a second person, and one real try. The next slides are only these three.</p>',
+    '<p>Ba thứ: tờ giấy, người thứ hai, và một lần làm thật. Mấy trang sau chỉ xoay quanh ba thứ đó.</p>'],
+  [3, 'Who keeps it from Wednesday?', 'Từ thứ Tư, ai giữ?',
+    '<p>Nine places to repair before the meeting. The output says for example: your own name is still there; “IT” is not a person; who does it when Dung is ill; you have tried it, but IT has not; there is no file hop-dong.md; nobody has tried it. ⏸ Which of these would you have missed?</p>',
+    '<p>9 chỗ phải sửa trước buổi bàn giao. ⏸ Chỗ nào trong đây bạn vốn sẽ bỏ sót?</p>'],
+  [4, 'A second place for the backup', 'Nơi thứ hai cho bản sao lưu',
+    '<p>First run: the place is not there, not plugged in. Second run: copied and opened there, 51 tickets, but both places are on the same disk. Encrypted, because it holds messages of customers, and a drawer is no safe.</p>',
+    '<p>Mã hoá, vì trong đó có lời nhắn của khách, mà ngăn kéo thì không phải két sắt.</p>'],
+  [5, 'And now the server is dead', 'Giờ thì máy chủ chết hẳn',
+    '<p>The output: restored, 51 tickets, 2 lines in the log; loaded; version 1.0 is on; ticket 6034, which Linh had answered, is still answered; and the file that Hanh had changed is back.</p>',
+    '<p>Phiếu Linh đã trả lời thì vẫn là đã trả lời, và tệp chị Hạnh đã sửa cũng quay về.</p>'],
+  [6, 'What is not finished', 'Những gì chưa xong',
+    '<p>And two larger things exist only in this course: the page has no real sign-in and sends no real messages. With a real customer both must be finished and accepted first. If you ever hand over with such a gap, it is not a line in a list. It is the first sentence of the meeting.</p>',
+    '<p>Còn hai chuyện lớn hơn, chỉ có trong khoá này: trang chưa có đăng nhập thật và chưa gửi tin thật. Với khách thật, cả hai phải xong trước khi có người dùng. Nếu có lúc phải bàn giao khi còn hở như vậy, nó là câu đầu tiên của buổi họp.</p>'],
+  [7, 'Forty-five minutes', 'Bốn mươi lăm phút',
+    '<p>Then the register of rights once more, for tomorrow: four boxes, each confirmed by somebody else. In March you want Khoa to be able to say: no, that was locked, I did it myself.</p>',
+    '<p>Rồi chạy lại sổ ghi quyền, cho ngày mai: bốn ô, ô nào cũng có người xác nhận. Tháng Ba mà có chuyện, bạn muốn anh Khoa nói được: “Không, cái đó khoá rồi. Chính tôi khoá.”</p>'],
+  [8, 'Trap: "just call me any time"', 'Bẫy: "có gì anh chị cứ gọi em"',
+    '<p>A good open point: the wifi contract is in your name and ends in August.</p>',
+    '<p>Một việc còn mở hay gặp: hợp đồng wifi đứng tên bạn, tháng Tám hết hạn.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: 10.4, from one customer to a playbook.</p>',
+    '<p>Bài tiếp: 10.4, từ một khách thành playbook.</p>'],
+]);

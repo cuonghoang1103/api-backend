@@ -67,6 +67,25 @@ import fde_08_6 from './fde-08-6.mjs';
 import fde_08_7 from './fde-08-7.mjs';
 import fde_08_8 from './fde-08-8.mjs';
 import fde_08_9 from './fde-08-9.mjs';
+import fde_09_1 from './fde-09-1.mjs';
+import fde_09_2 from './fde-09-2.mjs';
+import fde_09_3 from './fde-09-3.mjs';
+import fde_09_4 from './fde-09-4.mjs';
+import fde_09_5 from './fde-09-5.mjs';
+import fde_09_6 from './fde-09-6.mjs';
+import fde_09_7 from './fde-09-7.mjs';
+import fde_10_1 from './fde-10-1.mjs';
+import fde_10_2 from './fde-10-2.mjs';
+import fde_10_3 from './fde-10-3.mjs';
+import fde_10_4 from './fde-10-4.mjs';
+import fde_10_5 from './fde-10-5.mjs';
+import fde_10_6 from './fde-10-6.mjs';
+import fde_11_1 from './fde-11-1.mjs';
+import fde_11_2 from './fde-11-2.mjs';
+import fde_11_3 from './fde-11-3.mjs';
+import fde_11_4 from './fde-11-4.mjs';
+import fde_11_5 from './fde-11-5.mjs';
+import fde_11_6 from './fde-11-6.mjs';
 
 export const GIANG = {
   'fde-0-1-vai-tro': fde_00_1,
@@ -137,4 +156,23 @@ export const GIANG = {
   'fde-8-7-runbook': fde_08_7,
   'fde-8-8-su-co': fde_08_8,
   'fde-8-9-lab-trien-khai': fde_08_9,
+  'fde-9-1-demo': fde_09_1,
+  'fde-9-2-cap-nhat-tuan': fde_09_2,
+  'fde-9-3-hop': fde_09_3,
+  'fde-9-4-tieng-anh-tai-cho': fde_09_4,
+  'fde-9-5-o-cho-khach': fde_09_5,
+  'fde-9-6-nguoi-khong-muon-doi': fde_09_6,
+  'fde-9-7-lab-buoi-demo': fde_09_7,
+  'fde-10-1-dao-tao': fde_10_1,
+  'fde-10-2-co-dung-that-khong': fde_10_2,
+  'fde-10-3-ban-giao': fde_10_3,
+  'fde-10-4-playbook': fde_10_4,
+  'fde-10-5-phan-hoi-san-pham': fde_10_5,
+  'fde-10-6-lab-ban-giao': fde_10_6,
+  'fde-11-1-tan-cong-qua-phieu': fde_11_1,
+  'fde-11-2-ro-ri': fde_11_2,
+  'fde-11-3-luat-du-lieu': fde_11_3,
+  'fde-11-4-bao-gia-chay-thu': fde_11_4,
+  'fde-11-5-hop-dong': fde_11_5,
+  'fde-11-6-lab-ra-soat': fde_11_6,
 };

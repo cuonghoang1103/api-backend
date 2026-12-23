@@ -130,7 +130,7 @@ ${kv([
 ])}
 ${nguon('📰', 'Threatpost (2020) — FritzFrog botnet', 'The same chain in the wild: SSH guessing + authorized_keys back door', 'https://threatpost.com/fritzfrog-botnet-millions-ssh-servers/158489/')}
 ${nguon('🛡', 'MITRE ATT&CK T1098.004', 'Account Manipulation: SSH Authorized Keys', 'https://attack.mitre.org/techniques/T1098/004/')}
-${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-14-5-dong-thoi-gian', title: 'Lesson 14.5 — Building a timeline', sub: 'Turn these findings into a multi-source incident timeline' })}
+${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-14-5-dong-thoi-gian', title: 'Lesson 14.5 — Building a timeline', sub: 'Turn these findings into a multi-source incident timeline', cta: 'Open lesson' })}
 </div>
 
 <div class="ml-vi">

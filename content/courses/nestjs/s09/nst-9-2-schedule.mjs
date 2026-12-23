@@ -4,20 +4,20 @@
  * scratchpad/nst/lab/c9/app/src/b92 + b92.sh (mot-ban, ba-ban, ba-ban CACH=khoa, ba-ban-bull, chong-cheo [WAIT=1], mot-ban NEM=1, bt) +
  * o/92-tz.mjs (múi giờ, chạy với TZ của máy và TZ=UTC) ⇒ lab/c9/o/92-*.txt. Ghép: web-tool/c9/gen.mjs rồi ghep.sh 92 nst-9-2-schedule.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-4-lich-trinh', title: 'Node.js 13.4 — Hẹn giờ, ưu tiên, job định kỳ', sub: 'Bốn nhu cầu lập lịch, bốn cơ chế — nền của bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-12-4-nguyen-tu-rate-limit-lock', title: 'Node.js 12.4 — Thao tác nguyên tử, khoá Redis', sub: 'SET NX PX và vì sao khoá phải có hạn — mục 3 dùng lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — Hàng đợi với @nestjs/bullmq', sub: 'Processor, worker tách tiến trình — job scheduler ở mục 4 chạy trên đó.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-4-lich-trinh', title: 'Node.js 13.4 — Scheduling: delays, priority, throttling and cron|||Node.js 13.4 — Hẹn giờ, ưu tiên, job định kỳ', sub: 'Four scheduling needs, four mechanisms: the base of this lesson.|||Bốn nhu cầu lập lịch, bốn cơ chế — nền của bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-12-4-nguyen-tu-rate-limit-lock', title: 'Node.js 12.4 — Atomicity: rate limiting and locks done right|||Node.js 12.4 — Thao tác nguyên tử, khoá Redis', sub: 'SET NX PX and why a lock must expire; reused in section 3.|||SET NX PX và vì sao khoá phải có hạn — mục 3 dùng lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — Queues with @nestjs/bullmq: producers, processors, retries and idempotency|||NestJS 9.1 — Hàng đợi với @nestjs/bullmq', sub: 'Processors, workers in a separate process: the job scheduler in section 4 runs on them.|||Processor, worker tách tiến trình — job scheduler ở mục 4 chạy trên đó.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS docs — Task scheduling', '@Cron, @Interval, @Timeout, CronOptions (timeZone, waitForCompletion, disabled), SchedulerRegistry.', 'https://docs.nestjs.com/techniques/task-scheduling'),
-  nguon('📘', 'BullMQ docs — Job Schedulers', 'upsertJobScheduler: pattern/every, tz, một lịch dùng chung cho mọi bản.', 'https://docs.bullmq.io/guide/job-schedulers'),
-  nguon('📰', 'Microsoft Azure Blog — Summary of Windows Azure Service Disruption on Feb 29th, 2012', 'Chứng chỉ "hạn một năm" tính ra ngày 29/02/2013 không tồn tại ⇒ máy ảo mới không khởi tạo được.', 'https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/'),
+  nguon('📘', 'BullMQ docs — Job Schedulers', 'upsertJobScheduler: pattern/every, tz, one schedule shared by every instance.|||upsertJobScheduler: pattern/every, tz, một lịch dùng chung cho mọi bản.', 'https://docs.bullmq.io/guide/job-schedulers'),
+  nguon('📰', 'Microsoft Azure Blog — Summary of Windows Azure Service Disruption on Feb 29th, 2012', 'A "one-year" certificate was calculated to 29/02/2013, a date that does not exist ⇒ new virtual machines could not start.|||Chứng chỉ "hạn một năm" tính ra ngày 29/02/2013 không tồn tại ⇒ máy ảo mới không khởi tạo được.', 'https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/'),
 ].join('\n');
 const MA_DONDEP = "// don-dep.service.ts — việc định kỳ: huỷ lịch PENDING quá hạn (ở đây chỉ đếm số lần chạy vào Redis để quan sát)\nimport { Injectable, Logger, OnApplicationShutdown } from '@nestjs/common';\nimport { Cron, Interval, Timeout } from '@nestjs/schedule';\nimport { Redis } from 'ioredis';\n\nconst CACH = process.env.CACH ?? 'tran';          // tran | khoa  (cách chống chạy trùng)\nconst VIEC_MS = Number(process.env.VIEC_MS ?? 200);\n\n@Injectable()\nexport class DonDepService implements OnApplicationShutdown {\n  private log = new Logger(`DonDep#${process.pid}`);\n  readonly r = new Redis(process.env.REDIS_URL!);\n\n  @Cron('*/2 * * * * *', { name: 'don-dep', waitForCompletion: !!process.env.WAIT })   // giây 0, 2, 4, …\n  async donDep() {\n    const tick = Math.floor(Date.now() / 2000) * 2;                // mốc giây chẵn của lượt này\n    if (CACH === 'khoa') {\n      const duoc = await this.r.set(`nst:khoa:don-dep:${tick}`, String(process.pid), 'PX', 60_000, 'NX');\n      if (!duoc) return;                                           // bản khác đã giành lượt này\n    }\n    const dang = await this.r.incr('nst:dang-chay');\n    this.log.log(`lượt ${tick % 100}: bắt đầu (đang chạy cùng lúc: ${dang})`);\n    if (process.env.NEM) throw new Error('DB mất kết nối');\n    await new Promise((ok) => setTimeout(ok, VIEC_MS));\n    await this.r.decr('nst:dang-chay');\n    await this.r.incr(`nst:lan:${tick}`);\n  }\n\n  @Interval('nhip', 5000) nhip() { this.log.log('interval 5 s'); }\n  @Timeout(1000) motLan() { this.log.log('timeout 1 s: chạy đúng một lần sau khởi động'); }\n\n  onApplicationShutdown() { return this.r.quit(); }\n}";
 const MA_LICH = "import { Controller, Delete, Get, Param } from '@nestjs/common';\nimport { SchedulerRegistry } from '@nestjs/schedule';\n\n@Controller('lich')\nexport class LichController {\n  constructor(private readonly reg: SchedulerRegistry) {}\n\n  @Get() ds() {\n    return {\n      cron: [...this.reg.getCronJobs()].map(([ten, job]) => ({ ten, chay: job.isActive, lanToi: job.nextDate().toISO() })),\n      interval: this.reg.getIntervals(),\n      timeout: this.reg.getTimeouts(),\n    };\n  }\n  @Delete(':ten') dung(@Param('ten') ten: string) { this.reg.getCronJob(ten).stop(); return { daDung: ten }; }\n}";
@@ -131,8 +131,8 @@ export default {
 <li>Errors are only logged: restore state in <code>finally</code>, alert yourself.</li>
 <li>Always set the time zone; test calendar edges with a fake clock.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -224,8 +224,8 @@ ${NGUON}
 <li>Lỗi chỉ được ghi log: trả trạng thái trong <code>finally</code>, tự báo động.</li>
 <li>Luôn đặt múi giờ; test mép lịch bằng đồng hồ giả.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

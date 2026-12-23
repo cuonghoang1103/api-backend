@@ -4,19 +4,19 @@
  * scratchpad/nst/lab/c9/app/src/b93 + b93.sh (co-ban [CHO, KHONG_ASYNC], truoc-commit, giet, som [SOM=2], DEM_LOI [NO_SUPPRESS]) ⇒ lab/c9/o/93-*.txt;
  * đã đọc event-subscribers.loader.js (wrapFunctionInTryCatchBlocks, suppressErrors mặc định true). Ghép: gen.mjs rồi ghep.sh 93 nst-9-3-events.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-6-2-transaction', title: 'NestJS 6.2 — Transaction xuyên service', sub: 'Mục 4 của bài này là mặt trái: việc bên ngoài DB không rollback được.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — Hàng đợi với @nestjs/bullmq', sub: 'Khi sự kiện phải sống qua lúc sập: chuyển sang job.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-1-vi-sao-hang-doi', title: 'Node.js 13.1 — Request không phải chỗ làm việc nặng', sub: 'Cái gì nên vào hàng đợi, cái gì không.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-6-2-transaction', title: 'NestJS 6.2 — Transactions across services: $transaction, interactive transactions and CLS|||NestJS 6.2 — Transaction xuyên service', sub: 'Section 4 of this lesson is the flip side: work outside the DB cannot be rolled back.|||Mục 4 của bài này là mặt trái: việc bên ngoài DB không rollback được.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-1-bullmq', title: 'NestJS 9.1 — Queues with @nestjs/bullmq: producers, processors, retries and idempotency|||NestJS 9.1 — Hàng đợi với @nestjs/bullmq', sub: 'When an event must survive a crash: turn it into a job.|||Khi sự kiện phải sống qua lúc sập: chuyển sang job.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-13-1-vi-sao-hang-doi', title: 'Node.js 13.1 — A request is not a place to do work|||Node.js 13.1 — Request không phải chỗ làm việc nặng', sub: 'What belongs in a queue, and what does not.|||Cái gì nên vào hàng đợi, cái gì không.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📘', 'NestJS docs — Events', 'EventEmitterModule.forRoot, @OnEvent (async, suppressErrors, prependListener), wildcard, EventEmitterReadinessWatcher.', 'https://docs.nestjs.com/techniques/events'),
-  nguon('📘', 'microservices.io — Pattern: Transactional outbox', 'Ghi thông điệp vào bảng outbox trong cùng transaction, tiến trình khác chuyển đi sau.', 'https://microservices.io/patterns/data/transactional-outbox.html'),
+  nguon('📘', 'microservices.io — Pattern: Transactional outbox', 'Write the message to an outbox table in the same transaction; another process forwards it later.|||Ghi thông điệp vào bảng outbox trong cùng transaction, tiến trình khác chuyển đi sau.', 'https://microservices.io/patterns/data/transactional-outbox.html'),
 ].join('\n');
 const MA_SUKIEN = "// su-kien.ts — sự kiện là một lớp: tên + dữ liệu có kiểu, cả hai phía cùng import\nexport class BookingApproved {\n  static readonly TEN = 'booking.approved';\n  constructor(readonly bookingId: number, readonly to: string) {}\n}";
 const MA_SVC = "import { Injectable, Logger, OnApplicationBootstrap, OnModuleInit } from '@nestjs/common';\nimport { EventEmitter2 } from '@nestjs/event-emitter';\nimport pg from 'pg';\nimport { BookingApproved } from './su-kien.js';\n\n@Injectable()\nexport class BookingsService implements OnModuleInit, OnApplicationBootstrap {\n  private log = new Logger('BookingsService');\n  readonly pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 3 });\n  constructor(private readonly events: EventEmitter2) {}\n\n  onModuleInit() {          // thí nghiệm: phát sự kiện quá sớm\n    if (process.env.SOM === '1') this.log.warn(`emit trong onModuleInit trả về ${this.events.emit(BookingApproved.TEN, new BookingApproved(1, 'som@fpt.edu.vn'))}`);\n  }\n  onApplicationBootstrap() {\n    if (process.env.SOM === '2') this.log.warn(`emit trong onApplicationBootstrap trả về ${this.events.emit(BookingApproved.TEN, new BookingApproved(2, 'som@fpt.edu.vn'))}`);\n  }\n\n  async approve(id: number) {\n    const t0 = performance.now();\n    const c = await this.pool.connect();\n    try {\n      await c.query('BEGIN');\n      await c.query(`UPDATE bookings SET status = 'APPROVED' WHERE id = $1`, [id]);\n      const ev = new BookingApproved(id, `sv${id}@fpt.edu.vn`);\n      if (process.env.CHO) await this.events.emitAsync(BookingApproved.TEN, ev);   // chờ mọi listener xong\n      else this.events.emit(BookingApproved.TEN, ev);                              // phát rồi đi tiếp\n      // việc tiếp theo trong cùng transaction — id 13 vi phạm ràng buộc để mô phỏng lỗi sau khi đã phát\n      await c.query(`INSERT INTO audit(booking_id, action) VALUES ($1, 'approve')`, [id]);\n      await c.query('COMMIT');\n    } catch (e) {\n      await c.query('ROLLBACK');\n      throw e;\n    } finally {\n      c.release();\n      this.log.log(`approve(${id}) trả về sau ${(performance.now() - t0).toFixed(0)} ms`);\n    }\n    return { id, status: 'APPROVED' };\n  }\n}";
@@ -144,8 +144,8 @@ export default {
 <li>Emit after commit and after bootstrap; in-memory events die with the process.</li>
 <li>Must not be lost ⇒ queue (and an outbox or sweep when "saved but not sent" is unacceptable).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -249,8 +249,8 @@ ${NGUON}
 <li>Phát sau commit và sau bootstrap; sự kiện trên bộ nhớ chết cùng tiến trình.</li>
 <li>Không được mất ⇒ hàng đợi (thêm outbox hoặc quét bù khi "đã lưu mà chưa gửi" là không chấp nhận được).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

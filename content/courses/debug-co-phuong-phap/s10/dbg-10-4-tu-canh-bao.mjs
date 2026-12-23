@@ -3,7 +3,7 @@
  * Output THẬT: Docker Compose (nginx 1.27 + 2 bản API Node 22 + pg 8.23 + PostgreSQL 16), một bản bị hạ DB_POOL 10 → 2 —
  * scratchpad/dbg/lab/ch10/node/c104 (c104.sh, o-104.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { API104, COMPOSE104, C104_SH } from './_ma-10.mjs';
 import { C104 } from './_ra-10.mjs';
 
@@ -43,11 +43,11 @@ const K8S_VI = `<table>
 
 const NGUON = [
   nguon('📘', 'Google SRE Book — Effective Troubleshooting', 'Triage, examine, diagnose, test; "what touched it last".', 'https://sre.google/sre-book/effective-troubleshooting/'),
-  lienKet({ khoa: 'observability-monitoring', bai: 'obs-11-1-nam-phut-dau', title: 'Observability 11.1 — Năm phút đầu tiên', sub: 'Đào sâu: chẩn đoán từ cảnh báo tới nguyên nhân với log, metric, trace thật.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'kubernetes', bai: 'k8s-9-1-go-loi', title: 'Kubernetes 9.1 — Gỡ lỗi Pending, CrashLoopBackOff, ImagePullBackOff', sub: 'Cùng 5 bước, trên cụm Kubernetes.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'incident-response', bai: 'ir-4-5-dong-thoi-gian', title: 'Incident Response 4.5 — Ghi dòng thời gian ngay trong lúc xảy ra', sub: 'Bước 5 của bài này, làm đầy đủ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'incident-response', bai: 'ir-1-4-tuyen-bo', title: 'Incident Response 1.4 — Tuyên bố sự cố sớm', sub: 'Khi nào tin nhắn đầu tiên của bạn trở thành một sự cố chính thức.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-3-khoanh-vung', title: 'Bài 1.3 — Khoanh vùng: chia đôi theo tầng', sub: 'Bước 3 là đúng phương pháp đó, chỉ khác công cụ.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'observability-monitoring', bai: 'obs-11-1-nam-phut-dau', title: 'Observability 11.1 — The first five minutes|||Observability 11.1 — Năm phút đầu tiên', sub: 'Going deeper: diagnosing from alert to cause with real logs, metrics and traces.|||Đào sâu: chẩn đoán từ cảnh báo tới nguyên nhân với log, metric, trace thật.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'kubernetes', bai: 'k8s-9-1-go-loi', title: 'Kubernetes 9.1 — Debugging Pending, CrashLoopBackOff, ImagePullBackOff|||Kubernetes 9.1 — Gỡ lỗi Pending, CrashLoopBackOff, ImagePullBackOff', sub: 'The same 5 steps, on a Kubernetes cluster.|||Cùng 5 bước, trên cụm Kubernetes.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'incident-response', bai: 'ir-4-5-dong-thoi-gian', title: 'Incident Response 4.5 — Writing the timeline while it happens|||Incident Response 4.5 — Ghi dòng thời gian ngay trong lúc xảy ra', sub: 'Step 5 of this lesson, done in full.|||Bước 5 của bài này, làm đầy đủ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'incident-response', bai: 'ir-1-4-tuyen-bo', title: 'Incident Response 1.4 — Declaring an incident early, and why teams wait too long|||Incident Response 1.4 — Tuyên bố sự cố sớm', sub: 'When your first message becomes an official incident.|||Khi nào tin nhắn đầu tiên của bạn trở thành một sự cố chính thức.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-3-khoanh-vung', title: 'Lesson 1.3 — Isolating: binary search across layers, code and data|||Bài 1.3 — Khoanh vùng: chia đôi theo tầng', sub: 'Step 3 is exactly that method, only with other tools.|||Bước 3 là đúng phương pháp đó, chỉ khác công cụ.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -136,7 +136,7 @@ ${K8S_EN}
 <li>Split time by layer in your logs (pool wait vs SQL) so step 3 takes one query.</li>
 <li>First message early: what, impact, scope, action, next update — facts, no blame.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -218,7 +218,7 @@ ${K8S_VI}
 <li>Tách thời gian theo tầng ngay trong log (chờ pool và SQL) để bước 3 chỉ mất một truy vấn.</li>
 <li>Gửi tin nhắn đầu tiên sớm: chuyện gì, ảnh hưởng, phạm vi, hành động, lần cập nhật kế — sự kiện, không đổ lỗi.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

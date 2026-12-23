@@ -5,20 +5,20 @@
  * Nguồn đã GET 24/11/2026: Twilio/Segment "Goodbye Microservices" (10/07/2018), Shopify Engineering "Deconstructing the Monolith" (21/02/2019).
  * Ghép: gen.mjs rồi ghep.sh 104 nst-10-4-khi-nao-tach.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-18-4-monolith-hay-tach', title: 'Node.js 18.4 — Monolith hay tách', sub: 'Lập luận chung, không gắn framework — bài này chỉ thêm phần Nest.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'system-design', bai: 'sysd-12-3-monolith-micro', title: 'System design 12.3 — Modular monolith và microservices, nói thật', sub: 'Góc nhìn kiến trúc ở quy mô lớn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'distributed-systems', bai: 'dist-8-3-saga', title: 'Hệ phân tán 8.3 — Saga: hỏng hóc và bù trừ', sub: 'Giá phải trả khi một giao dịch DB biến thành nhiều dịch vụ.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-2-3-module', title: 'NestJS 2.3 — Module: imports, exports, đóng gói', sub: 'Provider không export thì module khác không tiêm được — ranh giới có sẵn.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-18-4-monolith-hay-tach', title: 'Node.js 18.4 — Monolith or services: deciding with numbers|||Node.js 18.4 — Monolith hay tách', sub: 'The general argument, tied to no framework; this lesson only adds the Nest part.|||Lập luận chung, không gắn framework — bài này chỉ thêm phần Nest.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'system-design', bai: 'sysd-12-3-monolith-micro', title: 'System design 12.3 — Modular monolith vs microservices, honestly|||System design 12.3 — Modular monolith và microservices, nói thật', sub: 'The architecture view at large scale.|||Góc nhìn kiến trúc ở quy mô lớn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'distributed-systems', bai: 'dist-8-3-saga', title: 'Distributed Systems 8.3 — Sagas: failure and compensation|||Hệ phân tán 8.3 — Saga: hỏng hóc và bù trừ', sub: 'The price when one DB transaction turns into several services.|||Giá phải trả khi một giao dịch DB biến thành nhiều dịch vụ.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-2-3-module', title: 'NestJS 2.3 — Modules: imports, exports, encapsulation, global modules and circular dependencies|||NestJS 2.3 — Module: imports, exports, đóng gói', sub: 'A provider that is not exported cannot be injected by another module: a ready-made boundary.|||Provider không export thì module khác không tiêm được — ranh giới có sẵn.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📰', 'Twilio Segment Engineering (10/07/2018) — Goodbye Microservices: From 100s of problem children to 1 superstar', 'Hơn 140 dịch vụ gộp về một; trước đó 3 kỹ sư toàn thời gian chủ yếu chỉ để giữ hệ thống sống.', 'https://www.twilio.com/en-us/blog/developers/best-practices/goodbye-microservices'),
-  nguon('📰', 'Shopify Engineering (21/02/2019) — Deconstructing the Monolith', 'Một trong những codebase Rails lớn nhất chọn modular monolith: chia thành component có ranh giới, không tách dịch vụ.', 'https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity'),
+  nguon('📰', 'Twilio Segment Engineering (10/07/2018) — Goodbye Microservices: From 100s of problem children to 1 superstar', 'More than 140 services merged into one; before that, 3 full-time engineers mostly just kept the system alive.|||Hơn 140 dịch vụ gộp về một; trước đó 3 kỹ sư toàn thời gian chủ yếu chỉ để giữ hệ thống sống.', 'https://www.twilio.com/en-us/blog/developers/best-practices/goodbye-microservices'),
+  nguon('📰', 'Shopify Engineering (21/02/2019) — Deconstructing the Monolith', 'One of the largest Rails codebases chose a modular monolith: components with boundaries, no separate services.|||Một trong những codebase Rails lớn nhất chọn modular monolith: chia thành component có ranh giới, không tách dịch vụ.', 'https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity'),
 ].join('\n');
 const MA_API = "// Hợp đồng duy nhất module Lịch được biết về module Phòng\nexport type Phong = { id: string; ten: string; sucChua: number };\nexport abstract class PhongApi {\n  abstract lay(id: string): Promise<Phong>;\n}";
 const MA_ROOMS = "import { Injectable, Module } from '@nestjs/common';\nimport { ClientProxy, ClientsModule, Transport } from '@nestjs/microservices';\nimport { Inject } from '@nestjs/common';\nimport { firstValueFrom, timeout } from 'rxjs';\nimport { PhongApi, type Phong } from './phong.api.js';\n\n@Injectable()\nclass PhongTaiCho extends PhongApi {                 // cùng tiến trình: gọi hàm\n  async lay(id: string): Promise<Phong> { return { id, ten: `Phòng ${id}`, sucChua: 30 }; }\n}\n\n@Injectable()\nclass PhongQuaMang extends PhongApi {                // đã tách: gọi qua TCP\n  constructor(@Inject('PHONG') private readonly c: ClientProxy) { super(); }\n  lay(id: string) { return firstValueFrom(this.c.send<Phong>('phong.lay', id).pipe(timeout(1000))); }\n}\n\nconst TACH = process.env.TACH === '1';\n@Module({\n  imports: TACH ? [ClientsModule.register([{ name: 'PHONG', transport: Transport.TCP, options: { host: '127.0.0.1', port: 41982 } }])] : [],\n  providers: [{ provide: PhongApi, useClass: TACH ? PhongQuaMang : PhongTaiCho }],\n  exports: [PhongApi],                               // chỉ lộ hợp đồng, không lộ lớp cài đặt\n})\nexport class RoomsModule {}";
@@ -119,8 +119,8 @@ ${esc(OUT_BA)}</div>
 <li>Splitting later is a <code>useClass</code> change if data ownership stayed clean.</li>
 <li>Split for measured scale, team ownership, isolation or runtime — not for tidiness.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -210,8 +210,8 @@ ${esc(OUT_BA)}</div>
 <li>Tách về sau chỉ là đổi <code>useClass</code> nếu sở hữu dữ liệu vẫn sạch.</li>
 <li>Tách vì quy mô đã đo, vì đội sở hữu, vì cô lập hay runtime — không phải vì cho gọn.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

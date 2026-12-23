@@ -4,16 +4,16 @@
  * Wikipedia "Parler" (mục Content scraping: xoá mềm, ~99% bài công khai bị cào, video giữ siêu dữ liệu GPS).
  * Ảnh chụp giao diện thật: bổ sung khi Chương 6 soạn xong (hiện là bản phác dạng chữ).
  */
-import { nguon, lienKet, spring, esc } from '../_chung.mjs';
+import { nguon, lienKet, spring, esc, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-6-1-tai-nguyen-phuong-thuc', title: 'Node.js 6.1 — Tài nguyên, phương thức, và REST thật sự là gì', sub: 'Vì sao API của ChiaSe đặt tên theo tài nguyên (/posts, /comments) chứ không theo hành động.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-0-0-bat-dau-tai-day', title: 'Object storage — Bắt đầu tại đây', sub: 'Vì sao ảnh không nằm trong PostgreSQL mà nằm trong kho kiểu S3/R2.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-6-1-tai-nguyen-phuong-thuc', title: 'Node.js 6.1 — Resources, methods and what REST actually means|||Node.js 6.1 — Tài nguyên, phương thức, và REST thật sự là gì', sub: 'Why the ChiaSe API is named after resources (/posts, /comments) rather than actions.|||Vì sao API của ChiaSe đặt tên theo tài nguyên (/posts, /comments) chứ không theo hành động.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-0-0-bat-dau-tai-day', title: 'Object storage — Start here|||Object storage — Bắt đầu tại đây', sub: 'Why images live in S3/R2-style storage rather than in PostgreSQL.|||Vì sao ảnh không nằm trong PostgreSQL mà nằm trong kho kiểu S3/R2.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📰', 'Wired (12/01/2021) — An Absurdly Basic Bug Let Anyone Grab All of Parler\'s Data', 'ID bài tăng dần, không cần đăng nhập, không giới hạn tần suất, ảnh/video giữ vị trí GPS.', 'https://www.wired.com/story/parler-hack-data-public-posts-images-video/'),
-  nguon('📖', 'Wikipedia — Parler (Content scraping)', 'Bài "đã xoá" chỉ bị gắn cờ ẩn (xoá mềm); khoảng 99% bài công khai bị cào trước khi trang sập.', 'https://en.wikipedia.org/wiki/Parler'),
+  nguon('📰', 'Wired (12/01/2021) — An Absurdly Basic Bug Let Anyone Grab All of Parler\'s Data', 'Sequential post IDs, no login needed, no rate limit, images/videos keeping their GPS position.|||ID bài tăng dần, không cần đăng nhập, không giới hạn tần suất, ảnh/video giữ vị trí GPS.', 'https://www.wired.com/story/parler-hack-data-public-posts-images-video/'),
+  nguon('📖', 'Wikipedia — Parler (Content scraping)', '"Deleted" posts were only flagged as hidden (soft delete); about 99% of public posts were scraped before the site went down.|||Bài "đã xoá" chỉ bị gắn cờ ẩn (xoá mềm); khoảng 99% bài công khai bị cào trước khi trang sập.', 'https://en.wikipedia.org/wiki/Parler'),
 ].join('\n');
 
 const KIEN_TRUC_EN = `flowchart LR
@@ -175,8 +175,8 @@ ${spring(true, 'The same feature list and architecture is exactly what an SWP391
 <li>Parler 2021: sequential ids, no auth, no rate limit, GPS in photos, soft delete — each becomes a ChiaSe decision.</li>
 <li>Six topics share the same model; pick one and rename.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Đích đến</span>
@@ -297,8 +297,8 @@ ${spring(false, 'Đúng danh sách tính năng và kiến trúc này là thứ m
 <li>Parler 2021: ID tăng dần, không xác thực, không giới hạn tần suất, ảnh giữ GPS, xoá mềm — mỗi lỗi thành một quyết định của ChiaSe.</li>
 <li>Sáu đề tài cùng mô hình; chọn một và đổi tên.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

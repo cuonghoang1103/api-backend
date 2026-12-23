@@ -4,7 +4,7 @@
  * dịch vụ Spring Boot 4.1.1 + Hibernate ORM 7.4.5 (JDK 25) — scratchpad/dbg/lab/ch7 (tools/c71-*.sh, o-71-*.txt).
  * Mã: s07/_ma-7.mjs; output: s07/_ra-7.mjs (sinh tự động từ o-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { SCHEMA, SEED, DB_TS, APP_TS, TRE, J_DATCHO, J_REPO, J_PROPS, PGSS } from './_ma-7.mjs';
 import { N1_LOI, N1_LOI_CUOI, N1_DO, N1_SUA_SQL, PGSS as RA_PGSS, BIND, J_EAGER, J_GRAPH, J_LAZY, J_OSIV } from './_ra-7.mjs';
 
@@ -70,15 +70,15 @@ const BANG_N1_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'Prisma ORM — Logging', 'log query/info/warn/error, emit: "event", sự kiện query có query, params, duration.', 'https://www.prisma.io/docs/orm/prisma-client/observability-and-logging/logging'),
-  nguon('📘', 'Prisma ORM — Relations and joins (relationLoadStrategy)', '"query" (nhiều câu, IN) và "join" (LATERAL + JSON) — khi nào dùng cái nào.', 'https://www.prisma.io/docs/orm/prisma-client/queries/relation-queries'),
+  nguon('📘', 'Prisma ORM — Logging', 'log query/info/warn/error, emit: "event", and the query event with query, params, duration.|||log query/info/warn/error, emit: "event", sự kiện query có query, params, duration.', 'https://www.prisma.io/docs/orm/prisma-client/observability-and-logging/logging'),
+  nguon('📘', 'Prisma ORM — Relations and joins (relationLoadStrategy)', '"query" (several statements, IN) and "join" (LATERAL + JSON): when to use which.|||"query" (nhiều câu, IN) và "join" (LATERAL + JSON) — khi nào dùng cái nào.', 'https://www.prisma.io/docs/orm/prisma-client/queries/relation-queries'),
   nguon('📗', 'Hibernate ORM 7 User Guide', 'Fetching, batch fetching, entity graph, logging category org.hibernate.SQL / orm.jdbc.bind.', 'https://docs.jboss.org/hibernate/orm/7.0/userguide/html_single/Hibernate_User_Guide.html'),
-  nguon('🐘', 'PostgreSQL 16 — pg_stat_statements', 'Cài bằng shared_preload_libraries, các cột calls/rows/total_exec_time/mean_exec_time.', 'https://www.postgresql.org/docs/16/pgstatstatements.html'),
-  nguon('🔐', 'Facebook — Keeping Passwords Secure (21/03/2019)', 'Facebook xác nhận mật khẩu người dùng nằm dạng chữ thường trong hệ thống log nội bộ.', 'https://about.fb.com/news/2019/03/keeping-passwords-secure/'),
-  nguon('📰', 'Krebs on Security — Facebook Stored Hundreds of Millions of User Passwords in Plain Text for Years (2019)', 'Bài điều tra gốc: hàng trăm triệu mật khẩu trong log, hàng nghìn nhân viên tra được.', 'https://krebsonsecurity.com/2019/03/facebook-stored-hundreds-of-millions-of-user-passwords-in-plain-text-for-years/'),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-2-n-cong-1', title: 'Prisma ORM 9.2 — N+1 ở đủ mọi dạng', sub: 'Các biến thể N+1 trong Prisma (lồng include, resolver GraphQL) — chi tiết hơn bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-7-1-n-cong-1', title: 'Spring Boot 7.1 — Vấn đề N+1: phát hiện và sửa', sub: 'Phía JPA: fetch join, entity graph, batch size, DTO projection.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-1-4-dong-chay-truy-van', title: 'PostgreSQL 1.4 — Một truy vấn chảy qua Postgres ra sao', sub: 'Parse → plan → execute: nền để hiểu vì sao mỗi câu đều có giá.', cta: 'Mở bài →' }),
+  nguon('🐘', 'PostgreSQL 16 — pg_stat_statements', 'Installed through shared_preload_libraries; the calls/rows/total_exec_time/mean_exec_time columns.|||Cài bằng shared_preload_libraries, các cột calls/rows/total_exec_time/mean_exec_time.', 'https://www.postgresql.org/docs/16/pgstatstatements.html'),
+  nguon('🔐', 'Facebook — Keeping Passwords Secure (21/03/2019)', 'Facebook confirmed that user passwords sat in plain text in an internal logging system.|||Facebook xác nhận mật khẩu người dùng nằm dạng chữ thường trong hệ thống log nội bộ.', 'https://about.fb.com/news/2019/03/keeping-passwords-secure/'),
+  nguon('📰', 'Krebs on Security — Facebook Stored Hundreds of Millions of User Passwords in Plain Text for Years (2019)', 'The original investigation: hundreds of millions of passwords in logs, searchable by thousands of employees.|||Bài điều tra gốc: hàng trăm triệu mật khẩu trong log, hàng nghìn nhân viên tra được.', 'https://krebsonsecurity.com/2019/03/facebook-stored-hundreds-of-millions-of-user-passwords-in-plain-text-for-years/'),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-2-n-cong-1', title: 'Prisma ORM 9.2 — N+1 in all its forms|||Prisma ORM 9.2 — N+1 ở đủ mọi dạng', sub: 'N+1 variants in Prisma (nested include, GraphQL resolvers), in more detail than here.|||Các biến thể N+1 trong Prisma (lồng include, resolver GraphQL) — chi tiết hơn bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-7-1-n-cong-1', title: 'Spring Boot 7.1 — The N+1 problem: detect and fix|||Spring Boot 7.1 — Vấn đề N+1: phát hiện và sửa', sub: 'The JPA side: fetch join, entity graph, batch size, DTO projection.|||Phía JPA: fetch join, entity graph, batch size, DTO projection.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-1-4-dong-chay-truy-van', title: 'PostgreSQL 1.4 — How a query flows through Postgres|||PostgreSQL 1.4 — Một truy vấn chảy qua Postgres ra sao', sub: 'Parse → plan → execute: the base for understanding why every statement has a cost.|||Parse → plan → execute: nền để hiểu vì sao mỗi câu đều có giá.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -184,7 +184,7 @@ ${ra(BIND)}
 <li><code>pg_stat_statements</code> shows N+1 from the database side, for every client.</li>
 <li>Never log parameter values on production.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -283,7 +283,7 @@ ${ra(BIND)}
 <li><code>pg_stat_statements</code> cho thấy N+1 từ phía cơ sở dữ liệu, với mọi client.</li>
 <li>Không bao giờ log giá trị tham số trên production.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

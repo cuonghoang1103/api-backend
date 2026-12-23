@@ -433,7 +433,7 @@ Availability     -> systems are up when needed
 <h3>Ethics of information systems</h3>
 <p>Managers face ethical questions on <strong>privacy</strong> (what data may we collect?), <strong>property</strong> (who owns data and software?), and <strong>accountability</strong> (who answers when a system harms someone?).</p>
 <h3>IT governance &amp; compliance</h3>
-<p><strong>IT governance</strong> (frameworks like COBIT) ensures IT investment serves strategy and manages risk. Firms must also comply with laws — <strong>GDPR</strong> in the EU, <strong>Nghị định 13/2023/NĐ-CP</strong> for personal data in Vietnam.</p>
+<p><strong>IT governance</strong> (frameworks like COBIT) ensures IT investment serves strategy and manages risk. Firms must also comply with laws — <strong>GDPR</strong> in the EU, <strong>Decree 13/2023/NĐ-CP</strong> for personal data in Vietnam.</p>
 <div class="callout"><span class="badge">Real example</span> The 2017 Equifax breach exposed data of ~147 million people through one unpatched component — a governance and control failure, not just a technical bug, and a lasting lesson in accountability.</div>`,
     `<span class="eyebrow">ITA203c · Chương 8 · Bài 8.1</span>
 <h2>Bảo mật, đạo đức &amp; quản trị CNTT</h2>

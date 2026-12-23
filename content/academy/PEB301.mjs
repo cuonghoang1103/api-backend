@@ -190,7 +190,7 @@ void loop() {
 </code></pre>
 <h3>Expected result</h3>
 <p>The LED blinks steadily: on for half a second, off for half a second (1 Hz). If it stays dark, check the LED polarity, the resistor, and that you flashed the right pin.</p>
-<div class="callout"><span class="badge">Mở rộng</span> Make the blink rate 5 Hz, then use <code>HAL_GPIO_TogglePin</code> (or replace <code>delay</code>) so the loop is a single toggle. Bonus: why is <code>HAL_Delay</code> "blocking", and why is that bad in a bigger program?</div>`,
+<div class="callout"><span class="badge">Go further</span> Make the blink rate 5 Hz, then use <code>HAL_GPIO_TogglePin</code> (or replace <code>delay</code>) so the loop is a single toggle. Bonus: why is <code>HAL_Delay</code> "blocking", and why is that bad in a bigger program?</div>`,
     `<span class="eyebrow">PEB301 · Lab 1</span>
 <h2>Thiết lập toolchain &amp; GPIO — nhấp nháy LED</h2>
 <p><strong>Mục tiêu.</strong> Cài toolchain, tạo project đầu tiên, cấu hình một chân GPIO thành output push-pull, và cho LED nhấp nháy 1 Hz (sáng 500 ms, tắt 500 ms). Đây là "hello world" của nhúng — nó chứng minh board, cáp, mạch nạp và code của bạn đều chạy.</p>
@@ -299,7 +299,7 @@ void loop() { digitalWrite(LED_BUILTIN, toggled); }
 </code></pre>
 <h3>Expected result</h3>
 <p>Each clean press flips the LED. Without debounce, one press sometimes toggles twice (contacts bounce). With debounce, one press = one toggle.</p>
-<div class="callout"><span class="badge">Mở rộng</span> Why do we keep the interrupt callback (ISR) short and mark shared variables <code>volatile</code>? Move the LED update out of the ISR and only set a flag there.</div>`,
+<div class="callout"><span class="badge">Go further</span> Why do we keep the interrupt callback (ISR) short and mark shared variables <code>volatile</code>? Move the LED update out of the ISR and only set a flag there.</div>`,
     `<span class="eyebrow">PEB301 · Lab 2</span>
 <h2>Nút bấm &amp; ngắt ngoài (EXTI)</h2>
 <p><strong>Mục tiêu.</strong> Đọc nút bấm theo hai cách — trước bằng <em>polling</em>, sau bằng <strong>ngắt ngoài (EXTI)</strong> — và đảo LED mỗi lần nhấn. Học pull-up với pull-down và vì sao nút phải được <strong>chống dội (debounce)</strong>.</p>
@@ -408,7 +408,7 @@ void loop() {
 </code></pre>
 <h3>Expected result</h3>
 <p>Open the terminal at 115200: you see "PEB301 UART ready". Typing a character echoes it back; typing 'L' toggles the LED. Garbled text almost always means a baud-rate mismatch.</p>
-<div class="callout"><span class="badge">Mở rộng</span> Send the LED state as a line every second using <code>printf</code>. Then switch RX to interrupt/DMA so receiving does not block your loop.</div>`,
+<div class="callout"><span class="badge">Go further</span> Send the LED state as a line every second using <code>printf</code>. Then switch RX to interrupt/DMA so receiving does not block your loop.</div>`,
     `<span class="eyebrow">PEB301 · Lab 3</span>
 <h2>UART — giao tiếp với máy tính</h2>
 <p><strong>Mục tiêu.</strong> Thiết lập liên kết nối tiếp <strong>UART</strong> ở 115200 baud, in thông điệp ra terminal máy tính, và nhận ký tự/lệnh trả về. UART là công cụ gỡ lỗi số một trong nhúng — một <code>printf</code> chạy được tiết kiệm hàng giờ.</p>
@@ -508,7 +508,7 @@ void loop() {
 </code></pre>
 <h3>Expected result</h3>
 <p>The LED "breathes" smoothly from off to full and back; the motor ramps its speed. Low duty = dim/slow, high duty = bright/fast.</p>
-<div class="callout"><span class="badge">Mở rộng</span> Configure a separate timer to fire an <strong>update interrupt</strong> at exactly 1 kHz and toggle a pin inside it — a non-blocking alternative to <code>HAL_Delay</code>. Explain frequency vs duty cycle.</div>`,
+<div class="callout"><span class="badge">Go further</span> Configure a separate timer to fire an <strong>update interrupt</strong> at exactly 1 kHz and toggle a pin inside it — a non-blocking alternative to <code>HAL_Delay</code>. Explain frequency vs duty cycle.</div>`,
     `<span class="eyebrow">PEB301 · Lab 4</span>
 <h2>Timer &amp; PWM — chỉnh sáng LED, lái động cơ</h2>
 <p><strong>Mục tiêu.</strong> Dùng <strong>timer</strong> phần cứng để định thời chính xác, không blocking, rồi sinh <strong>PWM</strong> để đổi mượt độ sáng LED hoặc tốc độ động cơ bằng cách thay đổi <em>chu kỳ nhiệm vụ (duty cycle)</em>.</p>
@@ -602,7 +602,7 @@ void loop() {
 </code></pre>
 <h3>Expected result</h3>
 <p>Turning the pot fully sweeps raw from 0 to the max count and volts from 0 to Vref. A steady reading that never changes usually means the wiper pin is not actually connected to the ADC input.</p>
-<div class="callout"><span class="badge">Mở rộng</span> Average 16 samples to reduce noise. If you used an LM35 (10 mV per degree C), convert volts to degrees C and print the temperature.</div>`,
+<div class="callout"><span class="badge">Go further</span> Average 16 samples to reduce noise. If you used an LM35 (10 mV per degree C), convert volts to degrees C and print the temperature.</div>`,
     `<span class="eyebrow">PEB301 · Lab 5</span>
 <h2>ADC — đọc cảm biến analog</h2>
 <p><strong>Mục tiêu.</strong> Dùng <strong>ADC</strong> (bộ chuyển analog sang số) để đọc điện áp thay đổi từ biến trở hoặc cảm biến analog, quy đổi số thô ra volt, và in ra qua UART.</p>
@@ -704,7 +704,7 @@ void loop() {}
 </code></pre>
 <h3>Expected result</h3>
 <p>The scan prints the module's address; reading the chip-ID register returns the exact value from the datasheet. If the scan finds nothing, check power, the SDA/SCL pins, and the pull-ups.</p>
-<div class="callout"><span class="badge">Mở rộng</span> Print live sensor readings once a second, or draw text on the OLED. Compare I2C vs SPI: when would you pick each?</div>`,
+<div class="callout"><span class="badge">Go further</span> Print live sensor readings once a second, or draw text on the OLED. Compare I2C vs SPI: when would you pick each?</div>`,
     `<span class="eyebrow">PEB301 · Lab 6</span>
 <h2>I2C / SPI — giao tiếp với module</h2>
 <p><strong>Mục tiêu.</strong> Giao tiếp với một module ngoại vi thật qua <strong>bus</strong>: <strong>I2C</strong> (2 dây, thiết bị có địa chỉ) hoặc <strong>SPI</strong> (nhanh hơn, dùng đường chip-select). Đọc thanh ghi cảm biến, hoặc ghi ra màn OLED.</p>
@@ -810,7 +810,7 @@ int main(void) {
 </code></pre>
 <h3>Expected result</h3>
 <p>The LED keeps blinking on its own schedule while the UART independently prints the state each time it changes — neither stalls the other. If the whole thing freezes, a task likely overflowed its stack or called a blocking delay.</p>
-<div class="callout"><span class="badge">Mở rộng</span> Add a third task that reads the ADC (Lab 5) and sends the value through the queue. Explain why <code>vTaskDelay</code> is better than <code>HAL_Delay</code> under an RTOS.</div>`,
+<div class="callout"><span class="badge">Go further</span> Add a third task that reads the ADC (Lab 5) and sends the value through the queue. Explain why <code>vTaskDelay</code> is better than <code>HAL_Delay</code> under an RTOS.</div>`,
     `<span class="eyebrow">PEB301 · Lab 7</span>
 <h2>FreeRTOS — đa nhiệm với các task</h2>
 <p><strong>Mục tiêu.</strong> Chia chương trình thành các <strong>task</strong> độc lập do <strong>FreeRTOS</strong> lập lịch. Cho LED nhấp nháy và UART in "cùng lúc" mà không cái nào chặn cái nào, rồi truyền dữ liệu an toàn giữa các task bằng <strong>queue (hàng đợi)</strong>.</p>
@@ -926,7 +926,7 @@ if (HAL_CAN_GetRxMessage(&amp;hcan, CAN_RX_FIFO0, &amp;rx, data) == HAL_OK) {
 </code></pre>
 <h3>Expected result</h3>
 <p>Turning the pot on Node A changes the PWM output <em>and</em> the number printed by Node B in real time; the warning LED on Node B turns on above the threshold. No messages arriving usually means a bitrate mismatch, a missing 120 ohm terminator, or CANH/CANL swapped.</p>
-<div class="callout"><span class="badge">Mở rộng</span> Add a second CAN ID for a "brake" command from Node B back to Node A that forces PWM to zero. Log every frame over UART. Discuss how message IDs give priority on the bus.</div>`,
+<div class="callout"><span class="badge">Go further</span> Add a second CAN ID for a "brake" command from Node B back to Node A that forces PWM to zero. Log every frame over UART. Discuss how message IDs give priority on the bus.</div>`,
     `<span class="eyebrow">PEB301 · Lab 8 · Tổng hợp</span>
 <h2>Tổng hợp — hệ nhúng ô tô nhỏ với CAN</h2>
 <p><strong>Mục tiêu.</strong> Gộp mọi lab trước thành một hệ nhúng chạy được, mô phỏng cách một node trong xe thật hoạt động: <strong>đọc cảm biến -&gt; ra quyết định -&gt; điều khiển -&gt; báo cáo qua CAN</strong>. Hai board đóng vai hai ECU (bộ điều khiển điện tử) nói chuyện trên một bus <strong>CAN</strong> chung.</p>

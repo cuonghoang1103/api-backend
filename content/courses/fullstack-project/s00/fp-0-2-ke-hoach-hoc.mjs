@@ -2,11 +2,11 @@
  * 0.2 — Cấu trúc 11 chương (soạn 24/11/2026, agent fsp).
  * Output THẬT: luồng nhánh-mỗi-chương trong repo tạm /tmp/fsp-nhanh (Git 2.55.0). Bảng chương bám khung fullstack-project.mjs.
  */
-import { lienKet, spring } from '../_chung.mjs';
+import { lienKet, spring, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'git', bai: 'git-3-1-nhanh-la-gi', title: 'Git Chương 3 — Nhánh & hợp nhất', sub: 'Nhánh là gì bên trong, merge --no-ff khác fast-forward thế nào.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'agile-teamwork', bai: 'agl-2-3-uoc-luong', title: 'Agile 2.3 — Ước lượng: story point và planning poker', sub: 'Khi làm nhóm (SWP391), ước lượng theo cả nhóm thay vì theo giờ của một người.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'git', bai: 'git-3-1-nhanh-la-gi', title: 'Git Chapter 3 — Branching & merging|||Git Chương 3 — Nhánh & hợp nhất', sub: 'What a branch is inside, and how merge --no-ff differs from fast-forward.|||Nhánh là gì bên trong, merge --no-ff khác fast-forward thế nào.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'agile-teamwork', bai: 'agl-2-3-uoc-luong', title: 'Agile 2.3 — Estimation: story points and planning poker|||Agile 2.3 — Ước lượng: story point và planning poker', sub: 'When you work as a team (SWP391), estimate for the whole team instead of one person\'s hours.|||Khi làm nhóm (SWP391), ước lượng theo cả nhóm thay vì theo giờ của một người.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const OUT_NHANH = `$ git switch -c ch1/ke-hoach
@@ -118,7 +118,7 @@ ${spring(true, 'Same chapter order applies if your backend is Spring Boot: Initi
 <li>Backend → frontend → infrastructure, because the API is the contract; deploying a skeleton early is a valid alternative.</li>
 <li>Branch per chapter, merge with --no-ff when the checkpoint passes, then an annotated tag.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bản đồ</span>
@@ -188,7 +188,7 @@ ${spring(false, 'Thứ tự chương giữ nguyên nếu backend của bạn là
 <li>Backend → frontend → hạ tầng, vì API là bản hợp đồng; deploy sớm một bộ xương cũng là lựa chọn đúng.</li>
 <li>Mỗi chương một nhánh, merge --no-ff khi checkpoint đạt, rồi gắn tag có chú thích.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

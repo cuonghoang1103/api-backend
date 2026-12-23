@@ -50,7 +50,7 @@ const L1 = {
       `<span class="eyebrow">NWC204 · Chapter 10 · Lesson 10.1 · FLM session 30 of 60 · CLO5, CLO9 · Cisco Module 11</span>
 <h2>The address that decides who is a neighbour</h2>
 <p class="lead">After this lesson you can take any IPv4 address and mask, say which network it belongs to, name its first host, last host and broadcast address, and recognise on sight whether an address is private, public, loopback, link-local or multicast — without a calculator and without a lookup table.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 30 — "10. IPv4 Addressing · 10.1 IPv4 Address Structure · 10.2 IPv4 Unicast, Broadcast, and Multicast · 10.3 Types of IPv4 Addresses · 10.4 Network Segmentation"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 30 — "10. IPv4 Addressing · 10.1 IPv4 Address Structure · 10.2 IPv4 Unicast, Broadcast, and Multicast · 10.3 Types of IPv4 Addresses · 10.4 Network Segmentation"</p>
 <p><strong>Opening question.</strong> Two machines sit on the same switch, plugged into adjacent ports. One is 192.168.1.10 with mask 255.255.255.0. The other is 192.168.1.200 with mask 255.255.255.192. The cable is fine, both links are up, and neither machine can ping the other. Nothing is misconfigured in any way a log file would notice. What is wrong, and which of the two machines is at fault?</p>
 <p>You will be able to answer that in about four minutes. The answer is the whole content of this lesson, and the reason it is worth four minutes is that this failure happens constantly in real networks and produces no error message anywhere.</p>
 <div class="callout warn"><strong>Prerequisite.</strong> This chapter needs binary, hexadecimal and the bitwise AND operation. FPT schedules no session for Cisco Module 5, so this site added <strong>Chapter 4B — Number Systems</strong> to fill the gap. If reading 11000000 as 192 is not automatic yet, go back to 4B first. Everything here is bit arithmetic wearing decimal clothes.</div>
@@ -333,7 +333,7 @@ const L1 = {
 <p>To see the bits, which is where understanding actually lives:</p>
 <pre><code class="language-bash">python3 -c "import ipaddress as i; a=i.ip_address('192.168.1.200'); print('.'.join(format(o,'08b') for o in a.packed))"</code></pre>
 <pre><code class="language-plaintext">11000000.10101000.00000001.11001000</code></pre>
-<div class="callout ok"><strong>Cách tự kiểm.</strong> Compute the four values by hand first, then run the command. If they match, the method is in your hands. If they do not, the command tells you which of the four steps you got wrong, which is far more useful than being told you were wrong in general.</div>`,
+<div class="callout ok"><strong>Check it yourself.</strong> Compute the four values by hand first, then run the command. If they match, the method is in your hands. If they do not, the command tells you which of the four steps you got wrong, which is far more useful than being told you were wrong in general.</div>`,
       `<h3>🔍 Cách tự kiểm mọi thứ trong bài này</h3>
 <p>Đừng nhận một đáp án từ sách, từ một mô hình AI hay từ trang này. Mọi khẳng định trong bài đều kiểm được bằng một dòng lệnh.</p>
 <pre><code class="language-bash">python3 -c "import ipaddress as i; n=i.ip_network('192.168.1.200/26', strict=False); print(n.network_address, n.broadcast_address, n.netmask, n.num_addresses-2)"</code></pre>
@@ -455,7 +455,7 @@ const L2 = {
       `<span class="eyebrow">NWC204 · Chapter 10 · Lesson 10.2 · FLM session 31 of 60 · CLO5, CLO9 · Cisco Module 11</span>
 <h2>Cutting one network into many</h2>
 <p class="lead">After this lesson you can take a network and a list of requirements, produce a complete VLSM addressing table largest-first, prove that no two blocks overlap, and explain to someone else why the block after a subnet starts where it does.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 31 — "10.5 Subnet an IPv4 · 10.6 Subnet a /16 and /8 Prefix · 10.7 Subnet to Meet Requirements · 10.8 Variable Length Subnet Masking · 10.9 Structured Design · 10.10 Integrate AI Tools for Explaining Concepts (Self Learning)"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 31 — "10.5 Subnet an IPv4 · 10.6 Subnet a /16 and /8 Prefix · 10.7 Subnet to Meet Requirements · 10.8 Variable Length Subnet Masking · 10.9 Structured Design · 10.10 Integrate AI Tools for Explaining Concepts (Self Learning)"</p>
 <p><strong>Opening question.</strong> You are given 192.168.20.0/24 and five networks to address: 58 hosts, 28 hosts, 12 hosts, and two router-to-router links of 2 hosts each. A colleague suggests cutting the /24 into equal /26 blocks, "because 58 needs a /26 and that is the biggest". Do it their way and see what happens. Then explain, in one sentence, what went wrong and what it cost.</p>
 <div class="callout warn">⚠️ <strong>A note on the school's question table.</strong> The published plan lists <strong>CQ11.1</strong> against this session, and its content is the words "Progress Test 2". That is not a question, and the course has only one Midterm Progress Test — at session 34. We quote the table as published rather than silently correcting it. See the discussion at the end of this lesson.</div>
 <p class="note">★ marks material added by cuongthai.com beyond Cisco Module 11.</p>`,
@@ -712,7 +712,7 @@ const L2 = {
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — prove your own table</h3>
+      `<h3>🔍 Check it yourself — prove your own table</h3>
 <p>Write the table by hand first. Then let the machine try to break it. This script checks every pair of blocks for overlap and reports the total used.</p>
 <pre><code class="language-bash">python3 - &lt;&lt;'PY'
 import ipaddress as ip
@@ -902,7 +902,7 @@ const L3 = {
       `<span class="eyebrow">NWC204 · Chapter 10 · Lesson 10.3 · FLM sessions 32, 33, 34 of 60 · CLO5, CLO9 · Cisco Module 11</span>
 <h2>Putting the arithmetic on real devices</h2>
 <p class="lead">After this lesson you can take a VLSM table and turn it into a working network, verify it bottom-up so that you always know which layer failed, and read the address plan of a real Linux server the same way you read a lab diagram.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 32-33 — "Lab 2.2 (Dialogue-based Assessment &amp; Self Learning) - Calculate IPv4 Subnets - Design and Implement a VLSM Addressing Scheme - Use AI Tools for Calculating IPv4 Subnets"; tài liệu "11.6.6 Lab Manual" và "11.10.2 Lab Manual"; buổi 34 — "Midterm Progress Test", ghi CLO1 - CLO9</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · sessions 32-33 — "Lab 2.2 (Dialogue-based Assessment &amp; Self Learning) - Calculate IPv4 Subnets - Design and Implement a VLSM Addressing Scheme - Use AI Tools for Calculating IPv4 Subnets"; material "11.6.6 Lab Manual" và "11.10.2 Lab Manual"; session 34 — "Midterm Progress Test", ghi CLO1 - CLO9</p>
 <p><strong>Opening question.</strong> A PC is configured with 192.168.20.100, mask 255.255.255.0, gateway 192.168.20.65. The network was designed with the VLSM table from the previous lesson. The PC can ping some machines on its own wire and cannot ping the gateway at all. Which single field is wrong, and why does it produce that particular mixture of working and not working?</p>
 <div class="callout"><strong>ITU type U.</strong> Sessions 32 and 33 are marked <strong>U</strong> — Use. You are expected to do it, not watch it. The assessment is <strong>dialogue-based</strong>, which means you will be asked to explain your choices out loud, so a correct table you cannot justify is worth less than you think.</div>
 <p class="note">★ marks material added by cuongthai.com beyond Cisco Module 11.</p>`,
@@ -1188,7 +1188,7 @@ copy running-config startup-config</code></pre>
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — ★ on your own machine, right now</h3>
+      `<h3>🔍 Check it yourself — ★ on your own machine, right now</h3>
 <p>You do not need a lab to practise this. Run these on any Linux or macOS machine, including a laptop.</p>
 <pre><code class="language-bash">ip -br addr                    # Linux: every interface and its CIDR
 ifconfig | grep -E 'inet |netmask'   # macOS equivalent

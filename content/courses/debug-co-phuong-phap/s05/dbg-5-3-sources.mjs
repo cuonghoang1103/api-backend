@@ -4,7 +4,7 @@
  * Debugger.setBlackboxPatterns, Fetch.fulfillRequest = cơ chế tương đương Local overrides). Tập lệnh: lab/ch5/tools/c53-*.mjs.
  * Dòng dừng đầu tiên "listener" không có URL trong phiên event-listener là listener của chính Playwright (công cụ lái) — đã lược và ghi chú.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { WIDGET, WIDGET_SUA } from './_ma-5.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -73,12 +73,12 @@ const MA_QUYEN = ma(`if (req.method === 'DELETE' &amp;&amp; mXoa) {
 
 const NGUON = [
   nguon('🧷', 'Chrome DevTools — Pause your code with breakpoints', 'Line, conditional, logpoint, DOM change, XHR/fetch, event listener, exception, function breakpoints.', 'https://developer.chrome.com/docs/devtools/javascript/breakpoints'),
-  nguon('📝', 'Chrome DevTools — Local overrides', 'Ghi đè nội dung và header response bằng tệp cục bộ, giữ qua các lần tải lại.', 'https://developer.chrome.com/docs/devtools/overrides'),
-  nguon('🙈', 'Chrome DevTools — Ignore list', 'Bỏ qua mã thư viện khi step, khi dừng ở ngoại lệ và trong call stack.', 'https://developer.chrome.com/docs/devtools/settings/ignore-list'),
-  nguon('🔓', 'OWASP Top 10 2021 — A01 Broken Access Control', 'Hạng 1: kiểm quyền thiếu ở server, IDOR, dựa vào giao diện để giấu chức năng.', 'https://owasp.org/Top10/A01_2021-Broken_Access_Control/'),
-  nguon('📰', 'KrebsOnSecurity — First American Financial leaked 885 million records (05/2019)', 'Đổi số trong URL là xem được hồ sơ của người khác — không có kiểm quyền phía server.', 'https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-5-trinh-duyet', title: 'Bài 3.5 — breakpoint trong component React bằng VS Code', sub: 'Source map Vite, đặt breakpoint ở dòng .jsx gốc, Next.js server/client.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-2-breakpoint', title: 'Bài 3.2 — breakpoint điều kiện, đếm lượt, logpoint', sub: 'Cùng các loại breakpoint, phía Node.js — DevTools có đúng những loại đó.', cta: 'Mở bài →' }),
+  nguon('📝', 'Chrome DevTools — Local overrides', 'Overriding response content and headers with local files, kept across reloads.|||Ghi đè nội dung và header response bằng tệp cục bộ, giữ qua các lần tải lại.', 'https://developer.chrome.com/docs/devtools/overrides'),
+  nguon('🙈', 'Chrome DevTools — Ignore list', 'Skipping library code while stepping, on exceptions and in the call stack.|||Bỏ qua mã thư viện khi step, khi dừng ở ngoại lệ và trong call stack.', 'https://developer.chrome.com/docs/devtools/settings/ignore-list'),
+  nguon('🔓', 'OWASP Top 10 2021 — A01 Broken Access Control', 'Rank 1: missing server-side permission checks, IDOR, relying on the interface to hide features.|||Hạng 1: kiểm quyền thiếu ở server, IDOR, dựa vào giao diện để giấu chức năng.', 'https://owasp.org/Top10/A01_2021-Broken_Access_Control/'),
+  nguon('📰', 'KrebsOnSecurity — First American Financial leaked 885 million records (05/2019)', 'Change a number in the URL and you see someone else\'s record: no permission check on the server.|||Đổi số trong URL là xem được hồ sơ của người khác — không có kiểm quyền phía server.', 'https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-5-trinh-duyet', title: 'Lesson 3.5 — Debugging front-end code from VS Code: React and Next.js (server + client)|||Bài 3.5 — breakpoint trong component React bằng VS Code', sub: 'Vite source maps, breakpoints on the original .jsx line, Next.js server/client.|||Source map Vite, đặt breakpoint ở dòng .jsx gốc, Next.js server/client.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-3-2-breakpoint', title: 'Lesson 3.2 — Breakpoints in depth: conditional, hit count, logpoints, exception and function breakpoints|||Bài 3.2 — breakpoint điều kiện, đếm lượt, logpoint', sub: 'The same kinds of breakpoint on the Node.js side; DevTools has exactly those.|||Cùng các loại breakpoint, phía Node.js — DevTools có đúng những loại đó.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -167,7 +167,7 @@ ${MA_QUYEN}
 <li>In React, event-listener breakpoints need the Ignore list to reach your handler.</li>
 <li>Overrides let you test a fix on the real page; the server must still enforce every permission.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.3</span>
@@ -248,7 +248,7 @@ ${MA_QUYEN}
 <li>Với React, breakpoint event listener cần Ignore list mới tới được handler của bạn.</li>
 <li>Overrides cho thử bản sửa trên trang thật; server vẫn phải kiểm mọi quyền.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -9,7 +9,7 @@
  * Nguồn (GET 200, 24/11/2026): use-the-index-luke.com/no-offset; PostgreSQL docs (datetime, row comparison, LIMIT/OFFSET);
  * Prisma docs pagination; Express "Migrating to Express 5" (req.query là getter).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const OUT_OFFSET_TROI = `# OFFSET: đọc trang 1, có người đăng bài mới, rồi đọc trang 2
 $ docker exec fsp-pg psql -U chiase -tAc "SELECT title FROM posts WHERE status = 'published' ORDER BY created_at DESC, id DESC LIMIT 3 OFFSET 0"
@@ -272,18 +272,18 @@ $ curl -s "$A/posts?limit=1000000" | jq -c .error.details
 [{"field":"limit","code":"too_big","message":"Quá lớn: mong đợi number &lt;=50"}]`;
 
 const THE = [
-  lienKet({ khoa: 'api-design', bai: 'api-3-2-cursor', title: 'API Design 3.2 — Phân trang con trỏ làm cho đúng', sub: 'Con trỏ mờ, keyset, thứ tự ổn định — bài khái niệm chuyên sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-3-1-offset', title: 'API Design 3.1 — Phân trang offset và vấn đề của nó', sub: 'Khi nào offset vẫn là lựa chọn đúng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-5-3-sap-xep-phan-trang', title: 'Prisma ORM 5.3 — Sắp xếp, và phân trang sống sót được', sub: 'skip/take, cursor của Prisma, và giới hạn của nó.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-7-5-chi-muc-va-explain', title: 'Node.js 7.5 — Chỉ mục, và cách đọc EXPLAIN ANALYZE', sub: 'Đọc Index Cond, Filter, Buffers.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-4-1-thay-doi', title: 'API Design 4.1 — Thay đổi phá vỡ và không phá vỡ', sub: 'Vì sao đổi mảng thành { items } làm vỡ client cũ.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-3-2-cursor', title: 'API Design 3.2 — Cursor pagination done right: opaque cursors, keyset, constant-time deep pages|||API Design 3.2 — Phân trang con trỏ làm cho đúng', sub: 'Opaque cursors, keyset, stable order: the in-depth concept lesson.|||Con trỏ mờ, keyset, thứ tự ổn định — bài khái niệm chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-3-1-offset', title: 'API Design 3.1 — Offset pagination and its problems: limit, stable order, duplicates, deep pages|||API Design 3.1 — Phân trang offset và vấn đề của nó', sub: 'When offset is still the right choice.|||Khi nào offset vẫn là lựa chọn đúng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-5-3-sap-xep-phan-trang', title: 'Prisma ORM 5.3 — Ordering, and pagination that survives|||Prisma ORM 5.3 — Sắp xếp, và phân trang sống sót được', sub: 'Prisma\'s skip/take and cursor, and their limits.|||skip/take, cursor của Prisma, và giới hạn của nó.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-7-5-chi-muc-va-explain', title: 'Node.js 7.5 — Indexes, and reading EXPLAIN ANALYZE|||Node.js 7.5 — Chỉ mục, và cách đọc EXPLAIN ANALYZE', sub: 'Reading Index Cond, Filter, Buffers.|||Đọc Index Cond, Filter, Buffers.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-4-1-thay-doi', title: 'API Design 4.1 — Breaking vs non-breaking changes: one old client, five changes, measured|||API Design 4.1 — Thay đổi phá vỡ và không phá vỡ', sub: 'Why turning an array into { items } breaks old clients.|||Vì sao đổi mảng thành { items } làm vỡ client cũ.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'Use The Index, Luke — We need tool support for keyset pagination', 'Markus Winand: vì sao OFFSET chậm dần và keyset (cursor) thì không.', 'https://use-the-index-luke.com/no-offset'),
-  nguon('📘', 'PostgreSQL — Date/Time Types', 'timestamp lưu tới micro giây; timestamptz(p) giới hạn số chữ số phần giây.', 'https://www.postgresql.org/docs/current/datatype-datetime.html'),
-  nguon('📘', 'PostgreSQL — Row and Array Comparisons', 'So sánh bộ (a, b) &lt; (x, y) theo thứ tự từ điển.', 'https://www.postgresql.org/docs/current/functions-comparisons.html'),
-  nguon('📘', 'Prisma — Pagination', 'Offset (skip/take) và cursor-based của Prisma Client.', 'https://www.prisma.io/docs/orm/prisma-client/queries/pagination'),
+  nguon('📘', 'Use The Index, Luke — We need tool support for keyset pagination', 'Markus Winand: why OFFSET gets slower and keyset (cursor) does not.|||Markus Winand: vì sao OFFSET chậm dần và keyset (cursor) thì không.', 'https://use-the-index-luke.com/no-offset'),
+  nguon('📘', 'PostgreSQL — Date/Time Types', 'timestamp stores microseconds; timestamptz(p) limits the number of fractional-second digits.|||timestamp lưu tới micro giây; timestamptz(p) giới hạn số chữ số phần giây.', 'https://www.postgresql.org/docs/current/datatype-datetime.html'),
+  nguon('📘', 'PostgreSQL — Row and Array Comparisons', 'Comparing tuples (a, b) &lt; (x, y) in lexicographic order.|||So sánh bộ (a, b) &lt; (x, y) theo thứ tự từ điển.', 'https://www.postgresql.org/docs/current/functions-comparisons.html'),
+  nguon('📘', 'Prisma — Pagination', 'Prisma Client\'s offset (skip/take) and cursor-based pagination.|||Offset (skip/take) và cursor-based của Prisma Client.', 'https://www.prisma.io/docs/orm/prisma-client/queries/pagination'),
   nguon('📘', 'Express — Migrating to Express 5', '"req.query … is no longer a writable property and is instead a getter."', 'https://expressjs.com/en/guide/migrating-5.html'),
 ].join('\n');
 
@@ -399,7 +399,7 @@ export default {
 <h3>On a real job</h3>
 <p>Admin tables with "page 3 of 12" and a total count are fine with OFFSET — small, mostly static, and users want to jump to a page. Infinite feeds, activity logs, notifications and public APIs want cursors. In a Spring project the default <code>Pageable</code> is OFFSET (<code>Page</code> also runs a <code>COUNT</code>); Spring Data's <code>Slice</code> drops the count, and keyset scrolling (<code>ScrollPosition</code>, <code>Window</code>) is the cursor version. If a ticket says "users see duplicates when scrolling", you now know the first three questions: OFFSET? ties without a tie-breaker? timestamp precision?</p>
 
-${spring(false, 'Spring Data JPA: <code>Pageable</code>/<code>Page</code> = OFFSET + COUNT; <code>Slice</code> = OFFSET without COUNT; keyset scrolling with <code>ScrollPosition.keyset()</code> returns a <code>Window</code> — the cursor version. Hibernate maps <code>Instant</code> to <code>timestamp(6)</code> by default: the same precision question applies when a JavaScript client sends the timestamp back.', [
+${spring(true, 'Spring Data JPA: <code>Pageable</code>/<code>Page</code> = OFFSET + COUNT; <code>Slice</code> = OFFSET without COUNT; keyset scrolling with <code>ScrollPosition.keyset()</code> returns a <code>Window</code> — the cursor version. Hibernate maps <code>Instant</code> to <code>timestamp(6)</code> by default: the same precision question applies when a JavaScript client sends the timestamp back.', [
   ['sb-6-4-jpql-query', 'Spring Boot 6.4 — Queries: JPQL, @Query, projections and pagination'],
   ['sb-4-5-thiet-ke-rest', 'Spring Boot 4.5 — REST design: status codes, pagination, idempotency'],
 ])}
@@ -449,8 +449,8 @@ ${spring(false, 'Spring Data JPA: <code>Pageable</code>/<code>Page</code> = OFFS
 <li>Prisma's built-in cursor returns nothing when the cursor row is deleted; ours carries the position.</li>
 <li>Changing a response shape breaks old clients — update them or version the API.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -595,8 +595,8 @@ ${spring(false, 'Spring Data JPA: <code>Pageable</code>/<code>Page</code> = OFFS
 <li>Cursor có sẵn của Prisma trả rỗng khi bài làm cursor bị xoá; cursor của ta tự mang vị trí.</li>
 <li>Đổi hình dạng phản hồi làm vỡ client cũ — cập nhật client hoặc đánh phiên bản API.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

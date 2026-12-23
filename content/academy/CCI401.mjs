@@ -30,8 +30,8 @@ const taiLieu = doc('cci401-0-0-materials', 'Course materials|||Tài liệu tham
 <h3>🌐 Free, legitimate resources</h3>
 <ul>
 <li><a href="https://www.hofstede-insights.com/country-comparison-tool" target="_blank" rel="noopener">Hofstede Insights — Country Comparison Tool</a> (China vs Vietnam vs your home country)</li>
-<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — tra chữ Hán &amp; pinyin trực tuyến</li>
-<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — từ điển Hán-Anh có pinyin, tra thuật ngữ nhanh</li>
+<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — look up Chinese characters &amp; pinyin online</li>
+<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — Chinese–English dictionary with pinyin, quick term look-up</li>
 </ul>
 <h3>▶️ YouTube</h3>
 <ul>

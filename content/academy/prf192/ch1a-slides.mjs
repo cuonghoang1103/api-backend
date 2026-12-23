@@ -181,7 +181,7 @@ int main(void) {
 }</code></pre></li>
 <li><strong>Read the mapping</strong> — step 1 became scanf, steps 2–3 became one arithmetic line, step 4 became printf. The algorithm survives unchanged if you rewrite this in Java; only the C-specific parts change.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: algorithm = the idea (language-independent) · program = the ordered steps · computer program = those steps in C, ready for the compiler. The C code above prints, for input 8 7 9, exactly <strong>Average = 8.00</strong>.</p>
+<p class="dap-an">✅ Answer: algorithm = the idea (language-independent) · program = the ordered steps · computer program = those steps in C, ready for the compiler. The C code above prints, for input 8 7 9, exactly <strong>Average = 8.00</strong>.</p>
 <p class="pitfall">⚠️ In the C code, forgetting the <code>&amp;</code> in <code>scanf("%f", &amp;a)</code> compiles with only a warning and then crashes or reads garbage at run time. scanf needs the <em>address</em> of the variable — which is exactly why slides 20–21 teach addressing.</p>`,
         `<p class="y-chinh">🎯 <strong>Giải thuật (algorithm)</strong> là một thủ tục để giải bài toán hoặc thực hiện một phép tính; <strong>chương trình (program)</strong> là dãy các bước dẫn tới lời giải; <strong>chương trình máy tính</strong> là dãy bước đó viết bằng ngôn ngữ lập trình cho máy thực thi.</p>
 <ul>
@@ -220,7 +220,7 @@ for (n = 1; n &lt;= 100; n++)     /* instruction */
     total += n;                /* instruction acting on data */
 printf("%d\\n", total);         /* prints 5050 */</code></pre></li>
 </ul>
-<p class="dap-an">✅ Đáp án: the loop runs n = 1..100 and accumulates; the sum is 100 × 101 / 2 = <strong>5050</strong>, which is what the program prints.</p>
+<p class="dap-an">✅ Answer: the loop runs n = 1..100 and accumulates; the sum is 100 × 101 / 2 = <strong>5050</strong>, which is what the program prints.</p>
 <p class="meo">💡 Whenever you read any program for the first time, physically split it in two: which lines <em>hold</em> values (declarations) and which lines <em>change</em> them (statements). That split is the formula on this slide, applied.</p>`,
         `<p class="y-chinh">🎯 Công thức cốt lõi của cả môn học: <strong>chương trình máy tính = dữ liệu + lệnh</strong>. Nó mô phỏng một giải pháp, được phần cứng thực thi, và một tập các chương trình liên quan nhau thì gọi là <strong>phần mềm</strong>.</p>
 <ul>
@@ -274,7 +274,7 @@ int main(void) {
 Hard-coding "an int is 4 bytes" is exactly the kind of assumption that destroys portability.</li>
 <li><strong>The attributes trade off</strong> — the fastest code is rarely the most readable; the most portable code cannot use platform-specific tricks. Engineering is choosing which attribute wins for <em>this</em> program.</li>
 </ul>
-<p class="dap-an">✅ Đáp án — mapping each attribute to its practice: usability → friendly interface · correctness → comprehensive testing · understandability → structured programming + documentation · modifiability &amp; portability → standards compliance (platform = CPU + OS).</p>
+<p class="dap-an">✅ Answer — mapping each attribute to its practice: usability → friendly interface · correctness → comprehensive testing · understandability → structured programming + documentation · modifiability &amp; portability → standards compliance (platform = CPU + OS).</p>
 <p class="pitfall">⚠️ Exam trap: writing "maintainability" as one word without its two halves. The slide deliberately breaks it into <em>understandability</em> and <em>modifiability</em>, and a question asking for "the two aspects of maintainability" expects exactly those two.</p>`,
         `<p class="y-chinh">🎯 Bốn thuộc tính chất lượng, mỗi cái gắn với một biện pháp kỹ thuật cụ thể: dễ dùng ⟶ giao diện thân thiện và bền · đúng đắn ⟶ kiểm thử toàn diện · dễ bảo trì ⟶ cấu trúc và tài liệu · khả chuyển ⟶ tuân thủ chuẩn.</p>
 <ul>
@@ -321,7 +321,7 @@ int main(void) {
     return 0;
 }</code></pre></li>
 </ul>
-<p class="dap-an">✅ Đáp án: <code>scanf</code> returns <em>how many items it successfully read</em>. Comparing that count with 3 is the cheapest robustness check in C — with input "8 x 9" the program prints <strong>Invalid input</strong> and exits with code 1 instead of computing with garbage.</p>
+<p class="dap-an">✅ Answer: <code>scanf</code> returns <em>how many items it successfully read</em>. Comparing that count with 3 is the cheapest robustness check in C — with input "8 x 9" the program prints <strong>Invalid input</strong> and exits with code 1 instead of computing with garbage.</p>
 <p class="meo">💡 Remember the three by the question each answers: modularity — "can I find the bug?" · scalability — "does it still work at 100× the data?" · robustness — "what happens when the user is wrong?"</p>`,
         `<p class="y-chinh">🎯 Ba thuộc tính nữa: chia chương trình thành các module độc lập, bảo đảm nó sống sót khi quy mô tăng, và bảo đảm nó sống sót khi dữ liệu vào sai.</p>
 <ul>
@@ -384,7 +384,7 @@ int main(void) {
 <li><strong>Read the steps as a sentence</strong> — <em>where</em> (address), then <em>what to do</em> (control), then <em>the value</em> comes back (data). The order is not arbitrary: memory cannot know which cell to output until the address is on the wires and the read line is asserted.</li>
 <li><strong>ALU</strong> — "Arithmetic and Logic Unit", the part of the CPU that actually adds, subtracts, compares, and does AND/OR/NOT. Detailed on slide 14.</li>
 </ul>
-<p class="dap-an">✅ Đáp án — a write is the mirror image: (1) address on the address bus · (2) the value on the data bus · (3) write-signal on the control bus, and memory stores it. Only the direction of the data bus and one control line change.</p>
+<p class="dap-an">✅ Answer — a write is the mirror image: (1) address on the address bus · (2) the value on the data bus · (3) write-signal on the control bus, and memory stores it. Only the direction of the data bus and one control line change.</p>
 <p class="pitfall">⚠️ Exam trap: swapping the roles of address bus and data bus. Mnemonic — the address bus says <em>WHERE</em>, the data bus says <em>WHAT</em>, the control bus says <em>HOW</em>. Three W/H words, three buses.</p>`,
         `<p class="y-chinh">🎯 Bus là tập các đường dây nối CPU, bộ nhớ và thiết bị ngoại vi. Có ba loại, mỗi loại một nhiệm vụ, và một phép đọc bộ nhớ đi qua chúng đúng ba bước.</p>
 <ul>
@@ -408,7 +408,7 @@ int main(void) {
 <li><strong>Arithmetic and Logic Unit (ALU)</strong> — performs integer arithmetic (+ − × ÷), comparisons, and bitwise logic (AND, OR, NOT, XOR). In C this is where <code>a + b</code>, <code>a &amp;&amp; b</code> and <code>a &amp; b</code> end up.</li>
 <li><strong>Floating-point accelerator (FPA)</strong> — separate hardware for real numbers, because the IEEE-754 format needs its own circuitry. This is why <code>float</code>/<code>double</code> arithmetic behaves differently from <code>int</code> arithmetic, including rounding surprises like 0.1 + 0.2 not being exactly 0.3.</li>
 </ul>
-<p class="dap-an">✅ Đáp án — the cycle in five words: <strong>fetch, decode, execute, store, repeat</strong>. The CU drives it, the decode unit does the decoding, the ALU or FPA does the executing, and the registers hold the operands and the result.</p>
+<p class="dap-an">✅ Answer — the cycle in five words: <strong>fetch, decode, execute, store, repeat</strong>. The CU drives it, the decode unit does the decoding, the ALU or FPA does the executing, and the registers hold the operands and the result.</p>
 <p class="meo">💡 Map the parts to a kitchen: CU = the head chef giving orders · registers = the counter space in reach · ALU = the hands doing the chopping · FPA = the specialist pastry station · decode unit = the person reading the order ticket.</p>`,
         `<p class="y-chinh">🎯 "The CPU executes program instructions serially (one at a time)." Một CPU hiện đại gồm các thanh ghi, khối giải mã, khối điều khiển, ALU và bộ tăng tốc dấu phẩy động.</p>
 <ul>
@@ -435,7 +435,7 @@ int main(void) {
 s = a + b;             /* load a, load b, ALU adds, store s */
 printf("%d\\n", s);     /* prints 12 */</code></pre></li>
 </ul>
-<p class="dap-an">✅ Đáp án: ROM = start-up instructions, non-volatile, read-only in normal operation · RAM = the running program and its data, volatile, read-and-write. Both are primary memory because both sit directly on the CPU buses.</p>
+<p class="dap-an">✅ Answer: ROM = start-up instructions, non-volatile, read-only in normal operation · RAM = the running program and its data, volatile, read-and-write. Both are primary memory because both sit directly on the CPU buses.</p>
 <p class="pitfall">⚠️ Trap: calling a hard disk or an SSD "memory" in an exam answer. In this course they are <em>secondary storage</em> (slide 16). Primary memory is only ROM and RAM.</p>`,
         `<p class="y-chinh">🎯 Bộ nhớ chính là "memory directly accessible by the CPU" và có hai loại: <strong>ROM</strong>, chứa lệnh khởi động hệ thống và không khả biến, và <strong>RAM</strong>, chứa chương trình đang chạy cùng dữ liệu của nó và <em>có</em> khả biến.</p>
 <ul>
@@ -470,7 +470,7 @@ int main(void) {
 }</code></pre></li>
 <li><strong>The memory hierarchy in one line</strong> — registers (fastest, bytes) ⟶ RAM (fast, gigabytes) ⟶ secondary storage (slow, terabytes). Capacity and speed trade off at every step.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: without <code>fflush(stdout)</code> the word "Working" may not appear until the program ends, because output to a device is buffered in RAM first. Adding a newline usually flushes too, when the stream is line-buffered.</p>
+<p class="dap-an">✅ Answer: without <code>fflush(stdout)</code> the word "Working" may not appear until the program ends, because output to a device is buffered in RAM first. Adding a newline usually flushes too, when the stream is line-buffered.</p>
 <p class="meo">💡 Classify any component with one question: "can the CPU address it directly on the bus?" Yes ⟹ primary memory. No, it needs a controller ⟹ device.</p>`,
         `<p class="y-chinh">🎯 Thiết bị là mọi thứ không phải CPU và cũng không phải bộ nhớ chính: các thiết bị vào/ra cơ bản như bàn phím, màn hình, chuột, cộng với các thiết bị lưu trữ như ổ đĩa — và "all device interfaces connect to the system buses through a central controller".</p>
 <ul>
@@ -522,7 +522,7 @@ int main(void) {
 <li><strong>The table on the slide, worked</strong> — with 8 bits you can write 2^8 = <strong>256</strong> different patterns, numbered 0 to 255: 00000000 = 0 · 00000001 = 1 · 00000010 = 2 · 00000011 = 3 · 00000100 = 4 · … · 11111111 = 255.</li>
 <li><strong>How to convert by hand</strong> — write the place values 128 64 32 16 8 4 2 1 above the bits and add the ones that are on. For 0011 1100: 32 + 16 + 8 + 4 = <strong>60</strong>. For 1111 1111: 128+64+32+16+8+4+2+1 = <strong>255</strong>.</li>
 </ul>
-<p class="dap-an">✅ Đáp án — the slide's own examples, checked: 00000011 = 2 + 1 = 3 ✓ · 00000100 = 4 ✓ · 11111111 = 255 ✓. But <strong>00111000 = 32 + 16 + 8 = 56, not 104</strong> — the value 104 is 01101000 (64 + 32 + 8). The slide line has a typo; convert it yourself rather than trusting the printed number.</p>
+<p class="dap-an">✅ Answer — the slide's own examples, checked: 00000011 = 2 + 1 = 3 ✓ · 00000100 = 4 ✓ · 11111111 = 255 ✓. But <strong>00111000 = 32 + 16 + 8 = 56, not 104</strong> — the value 104 is 01101000 (64 + 32 + 8). The slide line has a typo; convert it yourself rather than trusting the printed number.</p>
 <p class="pitfall">⚠️ Two classic errors. (1) Saying a byte holds "255 values" — it holds <strong>256</strong>, from 0 to 255 inclusive; the off-by-one comes from forgetting that 0 is a value. (2) Confusing bit (b) with byte (B): a 100 Mb/s link moves about 12.5 MB per second, not 100.</p>`,
         `<p class="y-chinh">🎯 Transistor là đơn vị vật lý cơ bản để lưu dữ liệu, và nó chỉ có hai trạng thái — nên dữ liệu được lưu ở dạng nhị phân. Một chữ số nhị phân gọi là <strong>bit</strong>; 4 bit thành một <strong>nibble</strong>; 8 bit thành một <strong>byte</strong>, và byte là đơn vị của bộ nhớ.</p>
 <ul>
@@ -553,7 +553,7 @@ int main(void) {
 }</code></pre></li>
 <li><strong>The pointer is the giveaway</strong> — <code>sizeof(void *)</code> tells you the address width: 4 bytes on a 32-bit build, 8 bytes on a 64-bit build. That is the link to slide 21.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: word length = width of a general register. 8/16 bits historically, 32/64 today. Byte = unit of addressing (always 8 bits); word = unit of computation (machine-dependent).</p>
+<p class="dap-an">✅ Answer: word length = width of a general register. 8/16 bits historically, 32/64 today. Byte = unit of addressing (always 8 bits); word = unit of computation (machine-dependent).</p>
 <p class="pitfall">⚠️ Trap: assuming <code>int</code> is always 4 bytes and writing code that depends on it. On a 16-bit embedded target <code>int</code> is 2 bytes, so <code>int</code> overflows at 32,767 and a loop counting to 50,000 never terminates. Use <code>sizeof</code>, or the fixed-width types of <code>&lt;stdint.h&gt;</code>.</p>`,
         `<p class="y-chinh">🎯 "The natural unit of the CPU is a word." Độ dài từ máy là số bit của một thanh ghi đa dụng bên trong CPU, và nó là 8 hoặc 16 với CPU cũ, 32 hoặc 64 với CPU hiện nay.</p>
 <ul>
@@ -610,7 +610,7 @@ int main(void) {
     return 0;
 }</code></pre></li>
 </ul>
-<p class="dap-an">✅ Đáp án — the key exercise: how much memory can a CPU with 32-bit address registers address? 2^32 bytes = 4,294,967,296 bytes = 4,194,304 KB = 4,096 MB = <strong>4 GB</strong>. Divide by 1,024 three times, never by 1,000.</p>
+<p class="dap-an">✅ Answer — the key exercise: how much memory can a CPU with 32-bit address registers address? 2^32 bytes = 4,294,967,296 bytes = 4,194,304 KB = 4,096 MB = <strong>4 GB</strong>. Divide by 1,024 three times, never by 1,000.</p>
 <p class="pitfall">⚠️ Two traps. (1) Using 1,000 instead of 1,024 — that is the disk-manufacturer convention (SI), not the addressing convention. (2) Expecting the printed address to be the same on every run: modern systems randomise layout, so the number changes each time while the <em>relationship</em> between addresses does not.</p>`,
         `<p class="y-chinh">🎯 "Each byte of primary memory has a unique address (order number), starting from zero", và "the maximum size of addressable primary memory depends upon the size of the address registers".</p>
 <ul>
@@ -667,7 +667,7 @@ int main(void) {
 /*   STORE [addr_of_s], R1                              */</code></pre>
 Each line is one opcode plus its operands; the ALU of slide 14 performs only the ADD.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: an instruction = opcode (which operation) + operands (constants, registers, or memory addresses). The slide's example is 8 + 12 + 12 = 32 bits; its opcode 01001011 is decimal 75; and "values stored in the operand addresses" is the hardware ancestor of the C pointer.</p>
+<p class="dap-an">✅ Answer: an instruction = opcode (which operation) + operands (constants, registers, or memory addresses). The slide's example is 8 + 12 + 12 = 32 bits; its opcode 01001011 is decimal 75; and "values stored in the operand addresses" is the hardware ancestor of the C pointer.</p>
 <p class="pitfall">⚠️ Exam trap: answering "an instruction contains data". Be precise — it contains an <em>operation code</em> and <em>operands</em>, and an operand may be a value itself or the <em>address</em> of a value. Those two cases behave completely differently, and mixing them up at the C level is exactly how you write <code>scanf("%d", n)</code> instead of <code>scanf("%d", &amp;n)</code>.</p>`,
         `<p class="y-chinh">🎯 "Each program instruction consists of an operation and operands." CPU thực hiện thao tác trên các giá trị được lưu <em>làm</em> toán hạng, hoặc trên các giá trị được lưu <em>tại</em> địa chỉ toán hạng.</p>
 <ul>

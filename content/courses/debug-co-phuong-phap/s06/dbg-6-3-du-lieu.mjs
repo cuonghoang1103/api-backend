@@ -3,7 +3,7 @@
  * Output THẬT: API node:http (Node 22.22) sau nginx 1.27.5, dịch vụ hoá đơn Spring Boot 4.1.1 (Jackson 3, Tomcat 11.0.24, JDK 25),
  * Python 3 + requests 2.33.1 — scratchpad/dbg/lab/ch6 (tools/c63-du-lieu.sh, gui-cat-doi.mjs, requests-charset.py; o-63-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { JAVA, JAVA_PROPS, GUI_CAT_DOI, CHAY_JAVA } from './_ma-6.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -123,14 +123,14 @@ const BANG_VO_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📜', 'RFC 8259 — The JSON Data Interchange Format', '§6: số ngoài khoảng IEEE 754 double làm mất độ chính xác; §8.1: JSON trao đổi giữa các hệ thống PHẢI là UTF-8.', 'https://www.rfc-editor.org/rfc/rfc8259'),
-  nguon('🐦', 'X (Twitter) Docs — X IDs', 'Snowflake 64 bit, JavaScript chỉ giữ đúng 53 bit ⇒ dùng id_str (thêm từ năm 2010).', 'https://docs.x.com/fundamentals/x-ids'),
-  nguon('📘', 'MDN — JSON.parse: reviver và context.source', 'Đọc nguyên văn chữ số của từng giá trị để giữ số lớn chính xác.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse'),
-  nguon('🕒', 'RFC 3339 — Date and Time on the Internet', 'Dạng thời gian có độ lệch múi giờ (Z hoặc +07:00) nên dùng trong API.', 'https://www.rfc-editor.org/rfc/rfc3339'),
-  nguon('🐍', 'Requests docs — Response.encoding', 'Khi header không có charset, requests đoán theo quy tắc HTTP cũ (ISO-8859-1 cho text/*).', 'https://requests.readthedocs.io/en/latest/api/#requests.Response.encoding'),
-  nguon('🦊', 'Bishop Fox — An Exploration of JSON Interoperability Vulnerabilities (2021)', 'Khoá trùng, số lớn, UTF-8 hỏng: các trình phân tích JSON hiểu khác nhau và cách khai thác.', 'https://bishopfox.com/blog/json-interoperability-vulnerabilities'),
-  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-1-5-thoi-gian', title: 'Log từ A đến Z 1.5 — Thời gian là trường khó nhất', sub: 'UTC, ISO 8601/RFC 3339, epoch, lệch đồng hồ giữa các máy.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-2-thoi-gian', title: 'Debug 8.2 — Lỗi thời gian', sub: 'Đồng hồ, DST, cron và test phụ thuộc giờ — chương 8.', cta: 'Mở bài →' }),
+  nguon('📜', 'RFC 8259 — The JSON Data Interchange Format', '§6: numbers outside the IEEE 754 double range lose precision; §8.1: JSON exchanged between systems MUST be UTF-8.|||§6: số ngoài khoảng IEEE 754 double làm mất độ chính xác; §8.1: JSON trao đổi giữa các hệ thống PHẢI là UTF-8.', 'https://www.rfc-editor.org/rfc/rfc8259'),
+  nguon('🐦', 'X (Twitter) Docs — X IDs', 'Snowflakes are 64-bit, JavaScript is exact only to 53 bits ⇒ use id_str (added in 2010).|||Snowflake 64 bit, JavaScript chỉ giữ đúng 53 bit ⇒ dùng id_str (thêm từ năm 2010).', 'https://docs.x.com/fundamentals/x-ids'),
+  nguon('📘', 'MDN — JSON.parse: reviver and context.source|||MDN — JSON.parse: reviver và context.source', 'Reading the literal digits of each value to keep large numbers exact.|||Đọc nguyên văn chữ số của từng giá trị để giữ số lớn chính xác.', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse'),
+  nguon('🕒', 'RFC 3339 — Date and Time on the Internet', 'The time format with a zone offset (Z or +07:00) that an API should use.|||Dạng thời gian có độ lệch múi giờ (Z hoặc +07:00) nên dùng trong API.', 'https://www.rfc-editor.org/rfc/rfc3339'),
+  nguon('🐍', 'Requests docs — Response.encoding', 'When the header has no charset, requests guesses by the old HTTP rule (ISO-8859-1 for text/*).|||Khi header không có charset, requests đoán theo quy tắc HTTP cũ (ISO-8859-1 cho text/*).', 'https://requests.readthedocs.io/en/latest/api/#requests.Response.encoding'),
+  nguon('🦊', 'Bishop Fox — An Exploration of JSON Interoperability Vulnerabilities (2021)', 'Duplicate keys, large numbers, broken UTF-8: JSON parsers disagree, and how that is exploited.|||Khoá trùng, số lớn, UTF-8 hỏng: các trình phân tích JSON hiểu khác nhau và cách khai thác.', 'https://bishopfox.com/blog/json-interoperability-vulnerabilities'),
+  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-1-5-thoi-gian', title: 'Log from A to Z 1.5 — Time is the hardest field: UTC, time zones, ISO 8601/RFC 3339, epoch, clock drift and NTP|||Log từ A đến Z 1.5 — Thời gian là trường khó nhất', sub: 'UTC, ISO 8601/RFC 3339, epoch, clock skew between machines.|||UTC, ISO 8601/RFC 3339, epoch, lệch đồng hồ giữa các máy.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-2-thoi-gian', title: 'Debug 8.2 — Time bugs: time zones, DST, month index 0, clock skew|||Debug 8.2 — Lỗi thời gian', sub: 'Clocks, DST, cron and time-dependent tests: chapter 8.|||Đồng hồ, DST, cron và test phụ thuộc giờ — chương 8.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -231,7 +231,7 @@ ${OUT_SPRING}
 <li>Instants carry an offset; store UTC; convert only for display.</li>
 <li>A bare Spring 400 has its reason in the server log; unknown fields are ignored by default.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -325,7 +325,7 @@ ${OUT_SPRING}
 <li>Thời điểm phải có độ lệch; lưu UTC; chỉ đổi lúc hiển thị.</li>
 <li>Lỗi 400 trơn của Spring có lý do trong log server; trường lạ mặc định bị lờ đi.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

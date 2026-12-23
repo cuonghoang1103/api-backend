@@ -4,7 +4,7 @@
  * Sự thật về js-debug lấy từ chính mã extension: supportsFunctionBreakpoints = false, hitCondition khớp /^(>|>=|={1,3}|<|<=|%)?\s*([0-9]+)$/,
  * bộ lọc ngoại lệ "Caught Exceptions"/"Uncaught Exceptions" có điều kiện. Mã: scratchpad/dbg/lab/ch3/3-2 + app.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const MA_GIO = `<pre><code class="language-ts">// src/services/gioSuDung.ts — total booked hours of one user
 export async function tongGio(nguoiId: number) {
@@ -139,10 +139,10 @@ dừng ở ngoại lệ: all
   #1 (ẩn danh)  dat-phong.js:11</div>`;
 
 const NGUON = [
-  nguon('🟦', 'VS Code — Breakpoints (conditional, hit count, logpoints, triggered)', 'Cách đặt từng loại breakpoint trong giao diện.', 'https://code.visualstudio.com/docs/debugtest/debugging#_breakpoints'),
+  nguon('🟦', 'VS Code — Breakpoints (conditional, hit count, logpoints, triggered)', 'How to set each kind of breakpoint in the interface.|||Cách đặt từng loại breakpoint trong giao diện.', 'https://code.visualstudio.com/docs/debugtest/debugging#_breakpoints'),
   nguon('🟢', 'Node.js — Debugger (node inspect)', 'setBreakpoint(file, line, condition), breakOnException, watch, exec.', 'https://nodejs.org/api/debugger.html'),
-  nguon('📜', 'CDP — Debugger.setBreakpointByUrl / setPauseOnExceptions', 'Điều kiện breakpoint được V8 tự đánh giá; ngoại lệ "caught" = trạng thái all.', 'https://chromedevtools.github.io/devtools-protocol/v8/Debugger/#method-setBreakpointByUrl'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-2-tai-hien', title: 'Bài 1.2 — tái hiện tối giản', sub: 'Breakpoint điều kiện là cách "thu nhỏ" một lỗi chỉ xảy ra với một đầu vào trong hàng nghìn.', cta: 'Ôn lại →' }),
+  nguon('📜', 'CDP — Debugger.setBreakpointByUrl / setPauseOnExceptions', 'Breakpoint conditions are evaluated by V8 itself; "caught" exceptions = state all.|||Điều kiện breakpoint được V8 tự đánh giá; ngoại lệ "caught" = trạng thái all.', 'https://chromedevtools.github.io/devtools-protocol/v8/Debugger/#method-setBreakpointByUrl'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-2-tai-hien', title: 'Lesson 1.2 — Reproducing reliably and the minimal reproduction|||Bài 1.2 — tái hiện tối giản', sub: 'A conditional breakpoint is a way to "shrink" a bug that appears for one input in thousands.|||Breakpoint điều kiện là cách "thu nhỏ" một lỗi chỉ xảy ra với một đầu vào trong hàng nghìn.', cta: 'Review →|||Ôn lại →' }),
 ].join('\n');
 
 export default {
@@ -248,7 +248,7 @@ ${OUT_EX}
 <li>Caught-exception breakpoints reveal errors that try/catch swallows.</li>
 <li>Conditions run inside your program: no <code>=</code>, no side effects; a throwing condition never stops (VS Code only logs "Breakpoint condition error").</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.2</span>
@@ -346,7 +346,7 @@ ${OUT_EX}
 <li>Breakpoint ngoại lệ "caught" lộ ra lỗi mà try/catch nuốt mất.</li>
 <li>Điều kiện chạy bên trong chương trình: không dùng <code>=</code>, không tác dụng phụ; điều kiện ném lỗi thì không bao giờ dừng (VS Code chỉ ghi "Breakpoint condition error").</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

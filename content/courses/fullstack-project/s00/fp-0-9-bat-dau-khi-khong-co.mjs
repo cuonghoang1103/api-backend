@@ -4,17 +4,17 @@
  * sau commit; repo tạm /tmp/fsp-ch0 cho phần tag ch0. Git 2.55.0.
  * Sự cố có nguồn (GET 200, 24/11/2026): TechCrunch 02/05/2023 — Samsung hạn chế công cụ AI tạo sinh sau vụ dữ liệu nội bộ lọt vào ChatGPT.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-1-quy-trinh', title: 'Debug có phương pháp 1.1 — Tái hiện, khoanh vùng, giả thuyết, kiểm, sửa', sub: 'Phương pháp gỡ lỗi đầy đủ. Bài này chỉ dùng phiên bản rút gọn cho dự án.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-5-tra-cuu', title: 'Debug có phương pháp 2.5 — Tra cứu lỗi cho đúng: docs, issue, Stack Overflow, AI', sub: 'Cách làm sạch thông báo lỗi trước khi tìm và trước khi hỏi.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'git', bai: 'git-7-2-tag-semver', title: 'Git 7.2 — Tag & đánh phiên bản ngữ nghĩa', sub: 'Tag có chú thích (annotated) và vì sao dùng nó để đánh dấu checkpoint.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'ai-coding', bai: 'ai-5-1-nguyen-tac', title: 'AI Coding 5.1 — Nguyên tắc prompt cho việc viết code', sub: 'Viết câu hỏi cho AI có đủ ngữ cảnh mà không lộ bí mật.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-1-quy-trinh', title: 'Methodical Debugging 1.1 — The loop: reproduce, isolate, hypothesise, test, fix, prevent|||Debug có phương pháp 1.1 — Tái hiện, khoanh vùng, giả thuyết, kiểm, sửa', sub: 'The full debugging method. This lesson only uses a short version for the project.|||Phương pháp gỡ lỗi đầy đủ. Bài này chỉ dùng phiên bản rút gọn cho dự án.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-5-tra-cuu', title: 'Methodical Debugging 2.5 — Searching an error well: docs, issues, Stack Overflow, AI|||Debug có phương pháp 2.5 — Tra cứu lỗi cho đúng: docs, issue, Stack Overflow, AI', sub: 'How to clean an error message before searching for it and before asking.|||Cách làm sạch thông báo lỗi trước khi tìm và trước khi hỏi.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'git', bai: 'git-7-2-tag-semver', title: 'Git 7.2 — Tags & semantic versioning|||Git 7.2 — Tag & đánh phiên bản ngữ nghĩa', sub: 'Annotated tags, and why we use them to mark checkpoints.|||Tag có chú thích (annotated) và vì sao dùng nó để đánh dấu checkpoint.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'ai-coding', bai: 'ai-5-1-nguyen-tac', title: 'AI Coding 5.1 — Prompt principles for coding tasks (product prompts → LLM Apps)|||AI Coding 5.1 — Nguyên tắc prompt cho việc viết code', sub: 'Writing a question for an AI with enough context and no secrets leaked.|||Viết câu hỏi cho AI có đủ ngữ cảnh mà không lộ bí mật.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📰', 'TechCrunch (02/05/2023) — Samsung bans use of generative AI tools like ChatGPT after April internal data leak', 'Một tháng sau khi dữ liệu nội bộ nhạy cảm lọt vào ChatGPT, Samsung tạm hạn chế công cụ AI tạo sinh trên thiết bị công ty.', 'https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/'),
+  nguon('📰', 'TechCrunch (02/05/2023) — Samsung bans use of generative AI tools like ChatGPT after April internal data leak', 'A month after sensitive internal data ended up in ChatGPT, Samsung temporarily restricted generative AI tools on company devices.|||Một tháng sau khi dữ liệu nội bộ nhạy cảm lọt vào ChatGPT, Samsung tạm hạn chế công cụ AI tạo sinh trên thiết bị công ty.', 'https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/'),
 ].join('\n');
 
 const OUT_TRUOC = `$ node scripts/checkpoint-1.mjs
@@ -166,8 +166,8 @@ export default {
 <li>Stuck: climb the ladder — error → small repro → diff → docs → AI (no secrets) → human; ~30 minutes per rung.</li>
 <li>Samsung 2023: know what you paste into outside services.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bắt đầu tại đây</span>
@@ -245,8 +245,8 @@ ${NGUON}
 <li>Kẹt: leo thang — đọc lỗi → tái hiện nhỏ → so diff → tài liệu → AI (không bí mật) → hỏi người; mỗi bậc khoảng 30 phút.</li>
 <li>Samsung 2023: biết mình đang dán gì vào dịch vụ bên ngoài.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

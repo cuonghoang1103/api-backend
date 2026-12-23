@@ -73,22 +73,22 @@ const SPEC = {
 </div>
 <a class="link-card dl" href="https://quizlet.com/vn/952402606/tu-vung-jpd123-minthep-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — Từ vựng JPD123</span><span class="lc-sub">Bộ thẻ từ vựng cả học phần</span></span>
+  <span class="lc-body"><span class="lc-title">Quizlet — JPD123 vocabulary</span><span class="lc-sub">Vocabulary cards for the whole course</span></span>
   <span class="lc-cta">MỞ QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/956075868/kanji-jpd123-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🈶</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — Kanji JPD123</span><span class="lc-sub">Bộ thẻ Hán tự của học phần</span></span>
+  <span class="lc-body"><span class="lc-title">Quizlet — Kanji JPD123</span><span class="lc-sub">Kanji cards for the course</span></span>
   <span class="lc-cta">MỞ QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-2.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
-  <span class="lc-body"><span class="lc-title">Blog tham khảo — Min Thep, JPD123</span><span class="lc-sub">Tính từ い/な, thể て và so sánh, một trang</span></span>
+  <span class="lc-body"><span class="lc-title">Blog tham khảo — Min Thep, JPD123</span><span class="lc-sub">い/な adjectives, the て form and comparisons on one page</span></span>
   <span class="lc-cta">ĐỌC BLOG →</span>
 </a>
 <a class="link-card dl" href="https://drive.google.com/file/d/1MLvq1RWvAXTsVs8m36yyN4lOaRkJu9L4/view?usp=sharing" target="_blank" rel="noopener">
   <span class="lc-ico">📘</span>
-  <span class="lc-body"><span class="lc-title">Dekiru Nihongo — Sơ cấp (PDF)</span><span class="lc-sub">Giáo trình dùng chung với JPD113</span></span>
+  <span class="lc-body"><span class="lc-title">Dekiru Nihongo — Sơ cấp (PDF)</span><span class="lc-sub">The textbook shared with JPD113</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
 </div>
@@ -261,7 +261,7 @@ const SPEC = {
 </table>
 <div class="out"><b>Object particle を:</b> the thing the verb acts on is marked with を (written を, read "o"). わたしは ごはん<b>を</b> たべます = I eat rice.</div>
 
-<h3>Ví dụ có lời giải · Worked example</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Say "I did not drink coffee yesterday":</b><br>
 1) Time: きのう (yesterday) · 2) Topic: わたしは · 3) Object: コーヒーを · 4) Verb "drink" past-negative: のみませんでした<br>
 → <b>きのう わたしは コーヒーを のみませんでした。</b><br>
@@ -270,7 +270,7 @@ Notice the verb (holding tense &amp; negation) sits at the very end.</div>
 <h3>Formulas · The polite conjugation &amp; asking questions</h3>
 <div class="formula"><span class="lbl">One stem, four endings</span>[stem] + ます / ません / ました / ませんでした    たべ → たべます / たべません / たべました / たべませんでした</div>
 <div class="formula"><span class="lbl">Turn any statement into a question</span>add か to the end    たべますか。= "Do you eat?"    答え: はい、たべます。/ いいえ、たべません。</div>
-<h3>Ví dụ có lời giải · Q&amp;A worked example</h3>
+<h3>Q&amp;A worked example</h3>
 <div class="out"><b>Q:</b> まいにち にほんごを べんきょうしますか。 ("Do you study Japanese every day?")<br>
 <b>A (yes):</b> はい、べんきょうします。   <b>A (no):</b> いいえ、べんきょうしません。<br>
 Note: the answer simply reuses the verb in the matching form — there is no "do/does" helper like in English.</div>
@@ -420,7 +420,7 @@ Chú ý: câu trả lời chỉ dùng lại động từ ở thể tương ứng
   </tbody>
 </table>
 
-<h3>Ví dụ có lời giải · Describe your hometown</h3>
+<h3>Describe your hometown</h3>
 <div class="out"><b>"My hometown is small but very beautiful":</b><br>
 わたしの まちは ちいさいですが、とても きれいです。<br>
 1) ちいさい = small (い-adj) · 2) が = "but" · 3) とても = very · 4) きれいです = is beautiful (な-adj at sentence end drops な).</div>
@@ -621,7 +621,7 @@ Dùng しずか (yên tĩnh) cũng ba cách đó:<br>
   </tbody>
 </table>
 <div class="note-ct">Think of あまり and ぜんぜん as <em>half</em> of the meaning: あまり alone means nothing — it only produces "not very" when the negative arrives at the end of the sentence. The intensity scale runs: ぜんぜん…ない (0%) → あまり…ない (a little, ~20%) → すこし (a bit, ~30%) → とても (very, ~90%).</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> ベトナムの ふゆは さむいですか。(Is winter in Vietnam cold?)<br>
 <b>A (not very):</b> いいえ、あまり さむくないです。= No, it is not very cold.<br>
 <b>A (not at all):</b> いいえ、ぜんぜん さむくないです。= No, it is not cold at all.<br>
@@ -774,7 +774,7 @@ Dùng しずか (yên tĩnh) cũng ba cách đó:<br>
     <tr><td>Connectives starting a sentence</td><td>しかし (formal but), でも (casual but), そして (and), それから (and then)</td><td>come after 。at the head of the next sentence</td></tr>
   </tbody>
 </table>
-<h3>Ví dụ có lời giải · Everything at once</h3>
+<h3>Everything at once</h3>
 <div class="out">わたしの まちは ちいさいですが、とても きれいです。ふゆは あまり さむくなかったです。でも、なつは とても あついです。<br>
 = My town is small but very beautiful. The winter was not very cold. But the summer is very hot.<br>
 Spot each piece: ちいさいです<b>が</b> (connective inside the sentence) · <b>とても</b> きれいです (degree + な-adj at sentence end) · <b>あまり</b> さむ<b>くなかった</b>です (negative-only degree word + い-adj past negative) · <b>でも</b> (connective starting a new sentence).</div>
@@ -914,7 +914,7 @@ B: いいですね。見<b>ましょう</b>。(Hay đấy. Cùng xem nào!)</div
 <div class="formula"><span class="lbl">Irregular hours (時)</span>4時 <b>よじ</b>    7時 <b>しちじ</b>    9時 <b>くじ</b>    (all others regular: 1 いちじ, 2 にじ, 3 さんじ…)</div>
 <div class="formula"><span class="lbl">Minutes (分) — small-tsu &amp; rendaku</span>1 いっぷん  3 さんぷん  4 よんぷん  6 ろっぷん  8 はっぷん  10 じゅっぷん<br>(2 にふん, 5 ごふん, 7 ななふん stay plain · はん = "half past")</div>
 
-<h3>Ví dụ có lời giải · Worked examples (with Q&amp;A)</h3>
+<h3>Worked examples (with Q&amp;A)</h3>
 <div class="out"><b>Q&amp;A — how many?</b><br>
 Q: ペンが なん<b>ぼん</b> ありますか。 ("How many pens are there?")<br>
 A: さん<b>ぼん</b> あります。 ("There are three.")  — 3 + 本 = さんぼん (rendaku).</div>
@@ -1155,7 +1155,7 @@ Hỏi: なんじに はじまりますか。 ("Mấy giờ bắt đầu?")  Đá
   </tbody>
 </table>
 <div class="note-ct">All four are な-adjectives, so they conjugate with the な-adjective rules from Chapter 3: すきです → すきじゃありません → すきでした → すきじゃありませんでした. And すき has an intensified form: <b>だいすき</b> (love, like very much) — にほんの アニメが だいすきです.</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> どんな たべものが すきですか。(What kind of food do you like?)<br>
 <b>A:</b> すし<b>が</b> すきです。でも、なっとうは あまり すきじゃありません。<br>
 = I like sushi. But I don't much like nattō.<br>
@@ -1591,7 +1591,7 @@ Note the shape: both items get と, and どちら is used even for things (not j
   <div class="lz-layer"><b>2. The winner takes が, never は.</b> 八月<b>が</b> いちばん…, にほんご<b>のほうが</b>… — comparison picks one out of a set, and that is が's job.</div>
   <div class="lz-layer"><b>3. どちら for exactly two; なに/いつ/どこ/だれ for three or more.</b> Count the options first.</div>
 </div>
-<h3>Ví dụ có lời giải · A full comparison conversation</h3>
+<h3>A full comparison conversation</h3>
 <div class="out"><b>Q:</b> すしと ラーメンと どちらが すきですか。(Which do you like more, sushi or ramen?)<br>
 <b>A:</b> すしのほうが すきです。ラーメンは すしほど すきじゃありません。(I like sushi more. I don't like ramen as much as sushi.)<br>
 <b>Q:</b> 日本のりょうりで なにが いちばん すきですか。(Of Japanese dishes, what do you like most?)<br>

@@ -5,10 +5,12 @@ export const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}<
 export const ra = (s) => `<div class="out">${s}</div>`;
 export const mo = (tom, ...noi) => `<details><summary>${tom}</summary>\n${noi.join('\n')}\n</details>`;
 
+import { ve } from '../_chung.mjs';
+
 /** song(f): f nhận t(en, vi) và trả HTML; trả về nội dung hai khối ml-en / ml-vi. */
 export function song(f) {
-  const en = f((a) => a);
-  const vi = f((a, b) => b);
+  const en = ve(f((a) => a), 'en');
+  const vi = ve(f((a, b) => b), 'vi');
   return `\n<div class="ml-en">\n${en}\n</div>\n\n<div class="ml-vi">\n${vi}\n</div>\n`;
 }
 

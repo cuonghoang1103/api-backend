@@ -3,7 +3,7 @@
  * Output THẬT: PostgreSQL 16.16 (container dbg-pg), DB labflow_lon (2.000 phòng, 50.000 người, 2.000.000 lượt đặt — tools/c73-nap.sql),
  * auto_explain + log_min_duration_statement, API Prisma 6.19.3 của bài 7.1 — scratchpad/dbg/lab/ch7 (tools/c73-*.sql/.sh; o-73-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { NAP_LON } from './_ma-7.mjs';
 import { EX_A, EX_B, EX_C, THONG_KE, LOG_CHAM, LOG_SERVER, TIMEOUT, JOIN_INDEX } from './_ra-7.mjs';
 
@@ -44,14 +44,14 @@ const BANG_DOC_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('🐘', 'PostgreSQL 16 — Using EXPLAIN', 'Đọc cost, rows, actual time, loops; EXPLAIN ANALYZE thật sự chạy câu lệnh.', 'https://www.postgresql.org/docs/16/using-explain.html'),
-  nguon('🐘', 'PostgreSQL 16 — auto_explain', 'Ghi plan của câu chậm vào log server: log_min_duration, log_analyze.', 'https://www.postgresql.org/docs/16/auto-explain.html'),
+  nguon('🐘', 'PostgreSQL 16 — Using EXPLAIN', 'Reading cost, rows, actual time, loops; EXPLAIN ANALYZE really runs the statement.|||Đọc cost, rows, actual time, loops; EXPLAIN ANALYZE thật sự chạy câu lệnh.', 'https://www.postgresql.org/docs/16/using-explain.html'),
+  nguon('🐘', 'PostgreSQL 16 — auto_explain', 'Writing the plans of slow queries to the server log: log_min_duration, log_analyze.|||Ghi plan của câu chậm vào log server: log_min_duration, log_analyze.', 'https://www.postgresql.org/docs/16/auto-explain.html'),
   nguon('🐘', 'PostgreSQL 16 — Client Connection Defaults', 'statement_timeout, lock_timeout, idle_in_transaction_session_timeout.', 'https://www.postgresql.org/docs/16/runtime-config-client.html'),
-  nguon('🧯', 'GitLab — Postmortem of database outage of January 31 (2017)', 'Tải cao + trễ đồng bộ, gỡ lỗi vội trên nhầm máy chủ: xoá thư mục dữ liệu của DB chính, mất ~6 giờ dữ liệu.', 'https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/'),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-10-1-doc-explain', title: 'PostgreSQL 10.1 — Đọc một plan: EXPLAIN vs EXPLAIN ANALYZE', sub: 'Đào sâu cost model, mọi loại nút. Bài này chỉ dạy mức "tìm ra nguyên nhân".', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-9-3-khong-dung-selectivity-partial', title: 'PostgreSQL 9.3 — Khi chỉ mục KHÔNG được dùng', sub: 'Độ chọn lọc, hàm trên cột, partial index — đầy đủ hơn mục 3 và 4.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-10-2-chien-luoc-join', title: 'PostgreSQL 10.2 — Chiến lược JOIN: Nested Loop, Hash & Merge', sub: 'Vì sao ước lượng 1 dòng làm planner chọn Nested Loop (mục 5).', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-3-chi-muc', title: 'Prisma ORM 9.3 — Chỉ mục mà truy vấn Prisma dùng được', sub: '@@index, thứ tự cột, chỉ mục cho các mẫu where/orderBy hay gặp.', cta: 'Mở bài →' }),
+  nguon('🧯', 'GitLab — Postmortem of database outage of January 31 (2017)', 'High load + replication lag, hurried debugging on the wrong server: the primary DB\'s data directory was deleted, about 6 hours of data lost.|||Tải cao + trễ đồng bộ, gỡ lỗi vội trên nhầm máy chủ: xoá thư mục dữ liệu của DB chính, mất ~6 giờ dữ liệu.', 'https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/'),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-10-1-doc-explain', title: 'PostgreSQL 10.1 — Reading a plan: EXPLAIN vs EXPLAIN ANALYZE|||PostgreSQL 10.1 — Đọc một plan: EXPLAIN vs EXPLAIN ANALYZE', sub: 'Going deep into the cost model and every node type. This lesson only goes as far as "find the cause".|||Đào sâu cost model, mọi loại nút. Bài này chỉ dạy mức "tìm ra nguyên nhân".', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-9-3-khong-dung-selectivity-partial', title: 'PostgreSQL 9.3 — When indexes are NOT used, selectivity & partial indexes|||PostgreSQL 9.3 — Khi chỉ mục KHÔNG được dùng', sub: 'Selectivity, functions on columns, partial indexes: fuller than sections 3 and 4.|||Độ chọn lọc, hàm trên cột, partial index — đầy đủ hơn mục 3 và 4.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-10-2-chien-luoc-join', title: 'PostgreSQL 10.2 — Join strategies: Nested Loop, Hash & Merge|||PostgreSQL 10.2 — Chiến lược JOIN: Nested Loop, Hash & Merge', sub: 'Why an estimate of 1 row makes the planner choose a Nested Loop (section 5).|||Vì sao ước lượng 1 dòng làm planner chọn Nested Loop (mục 5).', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-3-chi-muc', title: 'Prisma ORM 9.3 — Indexes your Prisma queries can use|||Prisma ORM 9.3 — Chỉ mục mà truy vấn Prisma dùng được', sub: '@@index, column order, indexes for common where/orderBy patterns.|||@@index, thứ tự cột, chỉ mục cho các mẫu where/orderBy hay gặp.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -140,7 +140,7 @@ ${ra(TIMEOUT)}
 <li>On servers, let <code>log_min_duration_statement</code>, <code>auto_explain</code> and <code>pg_stat_statements</code> find the query.</li>
 <li>Measure on production-sized data; protect the database with <code>statement_timeout</code>.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -222,7 +222,7 @@ ${ra(TIMEOUT)}
 <li>Trên server, để <code>log_min_duration_statement</code>, <code>auto_explain</code> và <code>pg_stat_statements</code> tìm ra câu lệnh.</li>
 <li>Đo trên dữ liệu cỡ production; bảo vệ cơ sở dữ liệu bằng <code>statement_timeout</code>.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -661,7 +661,7 @@ const L21 = {
 </table>
 <p>Thiết kế test sớm không chỉ dời việc test lên trước — nó ngăn phần lớn lỗi bị "xây vào" (150 → 50 lỗi khi test) và không lỗi nào lọt ra production.</p>
 <div class="pitfall co-tieu-de"><strong>Bẫy V-model.</strong> "Trong V-model, kiểm thử bắt đầu khi code xong" là sai. <em>Thực thi</em> test của hầu hết các cấp đến sau khi code, nhưng <em>phân tích và thiết kế</em> test bắt đầu ngay ở nhánh trái, song song với từng pha phát triển — đó là toàn bộ ý nghĩa của chữ V.</div>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — choose and adapt a lifecycle</h3>
+    bi(`<h3>Worked example — choose and adapt a lifecycle</h3>
 <p><strong>Context.</strong> A team of 6 builds (a) a payroll module for a bank, with a signed contract listing every calculation rule and a fixed go-live date; (b) a campus event app for students whose features will change after each user test.</p>
 <ol>
 <li><strong>(a) Payroll → V-model.</strong> Stable, contract-defined requirements and a regulatory context favour a sequential model with formal test levels. Adapt it with early test design: acceptance tests written from the contract in week 1, a formal review of the calculation spec.</li>
@@ -1471,7 +1471,7 @@ const L22 = {
 </ul>
 <p class="dap-an">✅ <strong>Đáp án: D — Phạm vi tích hợp càng lớn thì càng khó cô lập lỗi.</strong></p>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — plan the integration of the slide tree</h3>
+    bi(`<h3>Worked example — plan the integration of the slide tree</h3>
 <p>Use the tree on slides 59–67: a calls b and c; b calls d and e; c calls f and g; d calls h, i, j; i calls n and o; f calls k; g calls l and m.</p>
 <table>
 <thead><tr><th>Strategy</th><th>First baselines</th><th>Stubs needed at baseline 3</th><th>Drivers needed</th></tr></thead>
@@ -2051,7 +2051,7 @@ const L23 = {
 <li><strong>Non-functional system tests</strong> — usability, security, documentation, storage, volume, configuration/installation, reliability, backup/recovery, performance/load/stress.</li>
 </ul>
 <p>The same material is taught in the visible slides 108–122 (lesson 2.4).</p>
-<h3>Ví dụ có lời giải · Worked example — which acceptance test is it?</h3>
+<h3>Worked example — which acceptance test is it?</h3>
 <table>
 <thead><tr><th>Situation</th><th>Type</th></tr></thead>
 <tbody>
@@ -2590,7 +2590,7 @@ const L24 = {
 </tbody>
 </table>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — name the type and the level</h3>
+    bi(`<h3>Worked example — name the type and the level</h3>
 <table>
 <thead><tr><th>Test</th><th>Type</th><th>Level</th></tr></thead>
 <tbody>
@@ -2886,7 +2886,7 @@ const L25 = {
 <li><strong>16. Phê duyệt</strong> — tên người duyệt và ngày duyệt.</li>
 </ul>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — impact analysis for a maintenance change</h3>
+    bi(`<h3>Worked example — impact analysis for a maintenance change</h3>
 <p><strong>Change.</strong> A university portal changes its grade rounding from "round half up to 0.5" to "round to 0.1" (a <em>modification</em> trigger).</p>
 <ol>
 <li><strong>What could it affect?</strong> Search the code for the rounding function: used by the transcript page, the GPA calculator, the scholarship-ranking report and the export to the Ministry file.</li>
@@ -2986,7 +2986,7 @@ const L26 = {
 <li><strong>White-box chỉ có ở CT và CIT</strong>, do developer làm — khớp với slide 123.</li>
 <li><strong>"Monkey test"</strong> ở dòng UAT = nhập ngẫu nhiên, không kịch bản (do người dùng hoặc công cụ) để xem có gì vỡ không — một cách tiếp cận dựa kinh nghiệm, không hình thức (Chương 6).</li>
 </ul>`),
-    bi(`<h3>Ví dụ có lời giải · Worked example — use the sheet on a real requirement</h3>
+    bi(`<h3>Worked example — use the sheet on a real requirement</h3>
 <p><strong>Requirement (from the FA23 practical exam):</strong> "Tên quyết định kiểm tra is a required string of 50–255 characters; the first character must not be a number; no special characters or blanks."</p>
 <table>
 <thead><tr><th>Level</th><th>What you would test</th><th>Technique</th></tr></thead>

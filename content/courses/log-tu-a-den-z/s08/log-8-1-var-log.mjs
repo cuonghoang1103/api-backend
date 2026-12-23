@@ -115,7 +115,7 @@ ${kv([
 ${nguon('📘', 'last(1)', 'wtmp/btmp, -x, -F, --since', 'https://man7.org/linux/man-pages/man1/last.1.html')}
 ${nguon('📘', 'lastlog(8)', 'Last login per user', 'https://man7.org/linux/man-pages/man8/lastlog.8.html')}
 ${nguon('🛡', 'MITRE ATT&CK T1070.002', 'Indicator Removal: Clear Linux or Mac System Logs', 'https://attack.mitre.org/techniques/T1070/002/')}
-${lienKet({ khoa: 'linux-bash', bai: 'lnx-10-3-log-journalctl', title: 'Linux & Bash 10.3 — Logs and journalctl', sub: 'Beginner introduction to Linux logs' })}
+${lienKet({ khoa: 'linux-bash', bai: 'lnx-10-3-log-journalctl', title: 'Linux & Bash 10.3 — Logs and journalctl', sub: 'Beginner introduction to Linux logs', cta: 'Open lesson' })}
 </div>
 
 <div class="ml-vi">

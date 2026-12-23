@@ -4,7 +4,7 @@
  * Máy soạn không có phiên GUI ⇒ không có ảnh IntelliJ; mọi output debugger lấy từ jdb (JDK 25) gắn qua JDWP — đúng giao thức IntelliJ dùng.
  * Thao tác IntelliJ mô tả theo tài liệu JetBrains (IntelliJ IDEA 2025.x). Phiên: s41.txt, s41b.txt.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { POM, PROPS, DATCHO, HOADON, CONTROLLER, DULIEU, CHAY } from './_ma-4.mjs';
 
 const ma = (s, lang = 'java') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -98,12 +98,12 @@ const BANG_PHIM = `<table>
 
 const NGUON = [
   nguon('🧠', 'IntelliJ IDEA — Debug code (tutorial + reference)', 'Debug run configuration, Frames, Variables, Watches, Evaluate Expression, Set Value.', 'https://www.jetbrains.com/help/idea/debugging-code.html'),
-  nguon('⌨️', 'IntelliJ IDEA — Evaluate expressions', 'Alt+F8: biểu thức, gọi phương thức, code fragment nhiều dòng; side effect có thật.', 'https://www.jetbrains.com/help/idea/examining-suspended-program.html#evaluating-expressions'),
-  nguon('☕', 'Oracle — The jdb command (JDK 25)', 'stop at / where / locals / print / set / up / down — CLI trên cùng JDWP.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/man/jdb.html'),
-  nguon('🔌', 'Oracle — JPDA architecture (JVM TI · JDWP · JDI)', 'Ba tầng mà mọi debugger Java đứng trên đó, kể cả IntelliJ.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/jpda/architecture.html'),
-  nguon('🐱', 'Apache Tomcat — catalina.sh jpda start', 'Debug Tomcat cài ngoài (WAR, JSP — kiểu PRJ301): JPDA_ADDRESS, JPDA_SUSPEND.', 'https://tomcat.apache.org/tomcat-10.1-doc/RUNNING.txt'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-2-java', title: 'Bài 2.2 — đọc stack trace Java và Spring', sub: 'Frame nào là của bạn trong 133 frame: kỹ năng đọc y hệt.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'spring-boot', bai: 'sb-3-1-ioc-container', title: 'Spring Boot 3.1 — IoC container và bean', sub: 'Vì sao datCho trong controller là một proxy do Spring tạo.', cta: 'Mở bài →' }),
+  nguon('⌨️', 'IntelliJ IDEA — Evaluate expressions', 'Alt+F8: expressions, method calls, multi-line code fragments; the side effects are real.|||Alt+F8: biểu thức, gọi phương thức, code fragment nhiều dòng; side effect có thật.', 'https://www.jetbrains.com/help/idea/examining-suspended-program.html#evaluating-expressions'),
+  nguon('☕', 'Oracle — The jdb command (JDK 25)', 'stop at / where / locals / print / set / up / down: a CLI on the same JDWP.|||stop at / where / locals / print / set / up / down — CLI trên cùng JDWP.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/man/jdb.html'),
+  nguon('🔌', 'Oracle — JPDA architecture (JVM TI · JDWP · JDI)', 'The three layers every Java debugger stands on, IntelliJ included.|||Ba tầng mà mọi debugger Java đứng trên đó, kể cả IntelliJ.', 'https://docs.oracle.com/en/java/javase/25/docs/specs/jpda/architecture.html'),
+  nguon('🐱', 'Apache Tomcat — catalina.sh jpda start', 'Debugging an external Tomcat (WAR, JSP, PRJ301 style): JPDA_ADDRESS, JPDA_SUSPEND.|||Debug Tomcat cài ngoài (WAR, JSP — kiểu PRJ301): JPDA_ADDRESS, JPDA_SUSPEND.', 'https://tomcat.apache.org/tomcat-10.1-doc/RUNNING.txt'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-2-2-java', title: 'Lesson 2.2 — Java: NullPointerException, "Caused by" chains and the Spring wall of text|||Bài 2.2 — đọc stack trace Java và Spring', sub: 'Which frames are yours out of 133: exactly the same reading skill.|||Frame nào là của bạn trong 133 frame: kỹ năng đọc y hệt.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'spring-boot', bai: 'sb-3-1-ioc-container', title: 'Spring Boot 3.1 — The IoC container and beans|||Spring Boot 3.1 — IoC container và bean', sub: 'Why datCho in the controller is a proxy created by Spring.|||Vì sao datCho trong controller là một proxy do Spring tạo.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -192,7 +192,7 @@ ${BANG_PHIM}
 <li>Set Value tests "what if" without restarting; inside a transaction it may be saved.</li>
 <li>Money: multiply before dividing, or use BigDecimal.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Bài 4.1</span>
@@ -273,7 +273,7 @@ ${BANG_PHIM}
 <li>Set Value thử "nếu… thì" không cần khởi động lại; trong transaction có thể bị lưu.</li>
 <li>Tiền: nhân trước rồi chia, hoặc dùng BigDecimal.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

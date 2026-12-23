@@ -5,7 +5,7 @@
  * (để dành cho chương 4 — whitelist).
  */
 import G16 from '../giang/nst-01-6.mjs';
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -14,8 +14,8 @@ const MA_CTL = "import { Controller, Get, Post, Body, Patch, Param, Delete, Http
 const OUT_16 = "$ curl localhost:3000/rooms\n[{\"id\":1,\"code\":\"AL-201\",\"building\":\"Alpha\",\"capacity\":30},{\"id\":2,\"code\":\"BE-105\",\"building\":\"Beta\",\"capacity\":24}]   [200]\n$ curl localhost:3000/rooms?building=Beta\n[{\"id\":2,\"code\":\"BE-105\",\"building\":\"Beta\",\"capacity\":24}]   [200]\n$ curl -X POST localhost:3000/rooms -H Content-Type: application/json -d {\"code\":\"AL-305\",\"building\":\"Alpha\",\"capacity\":40}\n{\"id\":3,\"code\":\"AL-305\",\"building\":\"Alpha\",\"capacity\":40}   [201]\n$ curl -X PATCH localhost:3000/rooms/3 -H Content-Type: application/json -d {\"capacity\":36}\n{\"id\":3,\"code\":\"AL-305\",\"building\":\"Alpha\",\"capacity\":36}   [200]\n$ curl -X DELETE localhost:3000/rooms/2\n   [204]\n$ curl localhost:3000/rooms/2\n{\"message\":\"Room 2 not found\",\"error\":\"Not Found\",\"statusCode\":404}   [404]\n# và lỗ hổng để dành cho chương 4:\n$ curl -X PATCH localhost:3000/rooms/1 -H Content-Type: application/json -d {\"id\":99,\"capacity\":\"rất nhiều\"}\n{\"id\":99,\"code\":\"AL-201\",\"building\":\"Alpha\",\"capacity\":\"rất nhiều\"}   [200]\n$ curl localhost:3000/rooms/1\n{\"message\":\"Room 1 not found\",\"error\":\"Not Found\",\"statusCode\":404}   [404]";
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: '0.2 — Dự án xuyên suốt', sub: 'Năm đề tài gợi ý, bảng mốc từng chương, rubric dự án cuối.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-4-du-an', title: 'Node.js 0.4 — Dự án xuyên suốt', sub: 'Đã có đề tài bằng Express? Viết lại nó bằng Nest ngay từ mốc này.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: '0.2 — The course project: pick a topic, and the lab-booking capstone|||0.2 — Dự án xuyên suốt', sub: 'Five suggested topics, the milestone table by chapter, the final project rubric.|||Năm đề tài gợi ý, bảng mốc từng chương, rubric dự án cuối.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-4-du-an', title: 'Node.js 0.4 — The project we build together|||Node.js 0.4 — Dự án xuyên suốt', sub: 'Already have a topic built with Express? Rewrite it with Nest from this milestone on.|||Đã có đề tài bằng Express? Viết lại nó bằng Nest ngay từ mốc này.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const README = `# Lab Booking API (NestJS)
@@ -77,7 +77,7 @@ export default {
 <li>☐ One commit with the milestone message.</li>
 </ul>
 </div>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -113,7 +113,7 @@ ${THE}
 <li>☐ Một commit với thông điệp của mốc.</li>
 </ul>
 </div>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

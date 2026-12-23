@@ -35,11 +35,13 @@
  * ⚠️ MỌI phép tính trong Chương 1 đã tự kiểm lại bằng python3.
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/EEI101.mjs --apply
  */
-const bi = (en, vi) => `<div class="ml-en">${en}</div>\n<div class="ml-vi">${vi}</div>`;
+/** Khối dùng chung cho hai thứ tiếng viết 'EN|||VI': mỗi vế lấy phần của mình. */
+const ve = (html, ngon) => html.replace(/(\s*)([^<>]*?)\|\|\|([^<>]*?)(\s*)(?=[<>]|$)/g, (_, truoc, en, vi, sau) => truoc + (ngon === 'en' ? en : vi) + sau);
+const bi = (en, vi) => `<div class="ml-en">${ve(en, 'en')}</div>\n<div class="ml-vi">${ve(vi, 'vi')}</div>`;
 const doc = (slug, title, desc, pairs) => ({ title, slug, type: 'DOCUMENT', description: desc, content: pairs.map(([e, v]) => bi(e, v)).join('\n') });
 const quiz = (slug, title, questions, timeLimitSeconds = 480) => ({ title, slug, type: 'QUIZ', description: 'Kiểm tra nhanh kiến thức chương.', quiz: { timeLimitSeconds, questions } });
 
-const NGUON = 'Nguồn: FLM · Syllabus 14452 · QĐ 1028/QĐ-ĐHFPT ngày 21/08/2026';
+const NGUON = 'Source: FLM · Syllabus 14452 · Decision 1028/QĐ-ĐHFPT of 21/08/2026|||Nguồn: FLM · Syllabus 14452 · QĐ 1028/QĐ-ĐHFPT ngày 21/08/2026';
 
 /**
  * Bài KHUNG (chương 2 → hết). m = {

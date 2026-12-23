@@ -136,7 +136,7 @@ ${tomTat([
   t('In SWP391, fewer screens at Quality L2 (75%) beat more screens stuck at Quality L1 (50%) in both LOC score and Leakage avoidance.', 'Trong SWP391, ít màn hình hơn nhưng đạt Quality L2 (75%) luôn thắng nhiều màn hình dừng ở Quality L1 (50%) cả về điểm LOC lẫn chống Leakage.'),
   t('Separating Limitations from Exclusions and forbidding unchartered endpoints protects both your defense score and your API security (OWASP API9).', 'Tách rạch ròi Limitations với Exclusions và cấm chế endpoint ngoài phạm vi bảo vệ cả điểm bảo vệ lẫn an toàn API (OWASP API9).')
 ], en)}
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-development-project', 'swp391-0-5-ngan-hang-de-tai', 'SWP391 0.7 — Quy tắc định cỡ đề tài')} · ${ac('software-requirements', 'swr302-10-1-prioritization', 'SWR302 10.1 — MoSCoW')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-2-wbs-ct-work', t('2.2 — WBS to Epics & Cards on CT Work', '2.2 — Từ WBS sang Epic & thẻ việc trên CT Work'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-development-project', 'swp391-0-5-ngan-hang-de-tai', t('SWP391 0.7 — Topic sizing rules', 'SWP391 0.7 — Quy tắc định cỡ đề tài'))} · ${ac('software-requirements', 'swr302-10-1-prioritization', 'SWR302 10.1 — MoSCoW')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-2-wbs-ct-work', t('2.2 — WBS to Epics & Cards on CT Work', '2.2 — Từ WBS sang Epic & thẻ việc trên CT Work'))}.</p>
 `);
 };
 

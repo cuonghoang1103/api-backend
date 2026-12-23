@@ -1268,7 +1268,7 @@ WIRE: "42[\\"hello\\",{\\"world\\":42}]"
 </code></pre>
 
 <div class="callout warn">
-<p><strong>This is where there are TWO sids.</strong> The engine.io sid in frame 1 (<code>sF7e3x9ZpVJa0IwhAAAA</code>) is different from the socket.io sid in frame 2 (<code>2f1OJR736nRPGKluAAAB</code>). One engine.io connection can carry several namespaces, and each namespace issues its OWN sid. In the debugger you will see <code>socket.id</code> và <code>socket.conn.id</code> — the first is the layer-3 sid, the second the layer-2 one. It is baffling the first time you meet it.</p>
+<p><strong>This is where there are TWO sids.</strong> The engine.io sid in frame 1 (<code>sF7e3x9ZpVJa0IwhAAAA</code>) is different from the socket.io sid in frame 2 (<code>2f1OJR736nRPGKluAAAB</code>). One engine.io connection can carry several namespaces, and each namespace issues its OWN sid. In the debugger you will see <code>socket.id</code> and <code>socket.conn.id</code> — the first is the layer-3 sid, the second the layer-2 one. It is baffling the first time you meet it.</p>
 </div>
 
 <h3>Frame 3 — socket.io EVENT packet</h3>
@@ -1328,7 +1328,7 @@ Client → Server:  430["vẫn ở đây"]
 <p>Only when you <code>emit</code> with a callback does an ack id get assigned. No callback → no ack id → no &quot;at-least-once&quot; guarantee — Chapter 6 measures exactly this.</p>
 
 <div class="pitfall">
-<p><strong>Trap — thinking <code>2</code> and <code>3</code> are &quot;ping&quot; and &quot;pong&quot; at LAYER 3.</strong> NO. <code>2</code> và <code>3</code> are packet types at LAYER 2 (engine.io). At LAYER 3 (socket.io, once engine.io has said 4), <code>2</code> is EVENT and <code>3</code> is ACK. Same digits, different layer, different meaning. Confusing the two is the number-one source of muddled logs when debugging the protocol.</p>
+<p><strong>Trap — thinking <code>2</code> and <code>3</code> are &quot;ping&quot; and &quot;pong&quot; at LAYER 3.</strong> NO. <code>2</code> and <code>3</code> are packet types at LAYER 2 (engine.io). At LAYER 3 (socket.io, once engine.io has said 4), <code>2</code> is EVENT and <code>3</code> is ACK. Same digits, different layer, different meaning. Confusing the two is the number-one source of muddled logs when debugging the protocol.</p>
 </div>
 
 <div class="callout">

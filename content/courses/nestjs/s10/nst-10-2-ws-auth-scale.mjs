@@ -5,20 +5,20 @@
  * idor [KIEM_CHU=1], het-han [HET_HAN=1], origin [ORIGIN=1], cum CUM=1 [REDIS_ADAPTER=1]) ⇒ lab/c10/o/102-*.txt; bài tập src/b102bt (B=b102bt ./b102.sh bt).
  * Sự cố: Gitpod CVE-2023-0957 — Snyk Security Labs 27/02/2023 (đã GET 24/11/2026). Ghép: gen.mjs rồi ghep.sh 102 nst-10-2-ws-auth-scale.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-3-xac-thuc-phan-quyen-socket', title: 'Node.js 11.3 — Xác thực và phân quyền socket', sub: 'Bốn loại token qua bắt tay, kết nối chết mà không biết, nối lại khôi phục gì.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-4-scale-adapter-backpressure', title: 'Node.js 11.4 — Mở rộng: adapter, sticky session, backpressure', sub: 'Vì sao cần sticky khi có polling, một client chậm ngốn 192 MB — bài này không lặp lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-7-4-so-huu', title: 'NestJS 7.4 — Quyền theo sở hữu', sub: 'Cùng câu hỏi "lịch này có phải của bạn" — mục 3 hỏi lại trên socket.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-3-xac-thuc-phan-quyen-socket', title: 'Node.js 11.3 — Authenticate once, authorize every time|||Node.js 11.3 — Xác thực và phân quyền socket', sub: 'Four kinds of token through the handshake, dead connections nobody notices, what a reconnect restores.|||Bốn loại token qua bắt tay, kết nối chết mà không biết, nối lại khôi phục gì.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-4-scale-adapter-backpressure', title: 'Node.js 11.4 — More than one process: adapters, sticky sessions, backpressure|||Node.js 11.4 — Mở rộng: adapter, sticky session, backpressure', sub: 'Why polling needs sticky sessions, and one slow client eating 192 MB: not repeated here.|||Vì sao cần sticky khi có polling, một client chậm ngốn 192 MB — bài này không lặp lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-7-4-so-huu', title: 'NestJS 7.4 — Ownership and policies: stopping IDOR, and CASL for fine-grained rules|||NestJS 7.4 — Quyền theo sở hữu', sub: 'The same question, "is this booking yours?", asked again on a socket in section 3.|||Cùng câu hỏi "lịch này có phải của bạn" — mục 3 hỏi lại trên socket.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🛡️', 'Snyk Security Labs (27/02/2023) — Gitpod remote code execution 0-day vulnerability via WebSockets', 'CSWSH: bắt tay WebSocket không kiểm Origin + xác thực bằng cookie ⇒ chiếm tài khoản qua một liên kết. CVE-2023-0957, vá SaaS 14/02/2023.', 'https://snyk.io/blog/gitpod-remote-code-execution-vulnerability-websockets/'),
-  nguon('📘', 'NestJS docs — Guards (WebSockets) và Adapters (Redis)', 'Guard trên @SubscribeMessage; ví dụ RedisIoAdapter với @socket.io/redis-adapter.', 'https://docs.nestjs.com/websockets/adapter'),
-  nguon('📘', 'Socket.IO docs — Server options: allowRequest, cors', 'allowRequest(req, cb) chạy ở bắt tay, cho mọi transport; cors chỉ là header của phản hồi HTTP.', 'https://socket.io/docs/v4/server-options/'),
+  nguon('🛡️', 'Snyk Security Labs (27/02/2023) — Gitpod remote code execution 0-day vulnerability via WebSockets', 'CSWSH: a WebSocket handshake with no Origin check + cookie authentication ⇒ account takeover through one link. CVE-2023-0957, SaaS patched 14/02/2023.|||CSWSH: bắt tay WebSocket không kiểm Origin + xác thực bằng cookie ⇒ chiếm tài khoản qua một liên kết. CVE-2023-0957, vá SaaS 14/02/2023.', 'https://snyk.io/blog/gitpod-remote-code-execution-vulnerability-websockets/'),
+  nguon('📘', 'NestJS docs — Guards (WebSockets) and Adapters (Redis)|||NestJS docs — Guards (WebSockets) và Adapters (Redis)', 'Guards on @SubscribeMessage; a RedisIoAdapter example with @socket.io/redis-adapter.|||Guard trên @SubscribeMessage; ví dụ RedisIoAdapter với @socket.io/redis-adapter.', 'https://docs.nestjs.com/websockets/adapter'),
+  nguon('📘', 'Socket.IO docs — Server options: allowRequest, cors', 'allowRequest(req, cb) runs at the handshake, for every transport; cors is only a header on the HTTP response.|||allowRequest(req, cb) chạy ở bắt tay, cho mọi transport; cors chỉ là header của phản hồi HTTP.', 'https://socket.io/docs/v4/server-options/'),
 ].join('\n');
 const MA_BT = "import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';\nimport { WsException } from '@nestjs/websockets';\nimport type { Socket } from 'socket.io';\n\n/** Bài tập 10.2: mỗi tin đến, token của socket còn hạn không? Hết hạn ⇒ báo lỗi rồi ngắt. */\n@Injectable()\nexport class WsConHan implements CanActivate {\n  canActivate(ctx: ExecutionContext) {\n    const client = ctx.switchToWs().getClient<Socket>();\n    const exp: number | undefined = client.data.user?.exp;\n    if (!exp) throw new WsException('Chưa đăng nhập');\n    if (exp * 1000 <= Date.now()) {\n      setImmediate(() => client.disconnect(true));     // để sự kiện exception kịp đi trước\n      throw new WsException('Token đã hết hạn — đăng nhập lại');\n    }\n    return true;\n  }\n}";
 const OUT_BT = "[SV 7 (token 2 giây)] connect\n[SV 7] theo-doi-lich 1 lúc còn hạn ⇒ {\"ok\":true,\"phong\":\"lich:1\"}\n… 2,5 giây sau\n[SV 7 (token 2 giây)] nhận 'exception': {\"status\":\"error\",\"message\":\"Token đã hết hạn — đăng nhập lại\",\"cause\":{\"pattern\":\"theo-doi-lich\",\"data\":\"1\"}}\n[SV 7 (token 2 giây)] disconnect: io server disconnect (đã nhận 0 thông báo)\n[SV 7] theo-doi-lich 1 lúc hết hạn ⇒ \"không có ack\"\n—— log server a\n[Nest] LOG [PhongGateway] + SV 7 (origin -)";
@@ -150,8 +150,8 @@ ${esc(OUT_CUMR)}</div>
 <li><code>cors</code> does not protect websocket transport — <code>allowRequest</code> checks Origin; tokens beat cookies.</li>
 <li>More than one instance ⇒ Redis adapter, or broadcasts silently miss users.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -258,8 +258,8 @@ ${esc(OUT_CUMR)}</div>
 <li><code>cors</code> không bảo vệ transport websocket — <code>allowRequest</code> kiểm Origin; token tốt hơn cookie.</li>
 <li>Hơn một bản ứng dụng ⇒ Redis adapter, nếu không tin phát lặng lẽ trượt người nhận.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

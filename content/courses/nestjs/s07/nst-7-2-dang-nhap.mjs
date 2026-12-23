@@ -5,21 +5,21 @@
  * băm giả 59,2/56,6 và 64,9/57,5 ms), KICH=dong-thoi (16 login 649 ms; UV_THREADPOOL_SIZE=8 ⇒ 504 ms), bt.ts (đổi mật khẩu thu hồi 2 token).
  * Sự cố: Okta 10/2023 (HAR chứa session token) — nguồn Okta RCA 11/2023 + Cloudflare blog.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'authentication', bai: 'auth-2-2-chon-va-chinh', title: 'Authentication 2.2 — Chọn và chỉnh hàm băm, bằng phép đo', sub: 'argon2id, bcrypt, scrypt: tham số nào, đo thế nào.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-2-3-luong-dang-nhap', title: 'Authentication 2.3 — Luồng đăng nhập, mọi nhánh bằng nhau', sub: 'Phần nền của "băm giả" và câu báo lỗi chung.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-5-2-xoay-vong', title: 'Authentication 5.2 — Xoay vòng refresh token', sub: 'Họ token, phát hiện tái dùng, và cái giá cho người dùng thật.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-6-4-do-tai-khoan', title: 'Authentication 6.4 — Dò tài khoản', sub: 'Vì sao trang đăng ký luôn lộ email đã có, và cách giảm.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-2-2-chon-va-chinh', title: 'Authentication 2.2 — Choosing and tuning the hash, by measurement|||Authentication 2.2 — Chọn và chỉnh hàm băm, bằng phép đo', sub: 'argon2id, bcrypt, scrypt: which parameters, and how to measure them.|||argon2id, bcrypt, scrypt: tham số nào, đo thế nào.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-2-3-luong-dang-nhap', title: 'Authentication 2.3 — The login flow, with every branch equal|||Authentication 2.3 — Luồng đăng nhập, mọi nhánh bằng nhau', sub: 'The base of the "dummy hash" and the generic error message.|||Phần nền của "băm giả" và câu báo lỗi chung.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-5-2-xoay-vong', title: 'Authentication 5.2 — Rotation, and the reuse that gives the thief away|||Authentication 5.2 — Xoay vòng refresh token', sub: 'Token families, reuse detection, and the price real users pay.|||Họ token, phát hiện tái dùng, và cái giá cho người dùng thật.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-6-4-do-tai-khoan', title: 'Authentication 6.4 — Account enumeration, and the leak no wording change can close|||Authentication 6.4 — Dò tài khoản', sub: 'Why a sign-up page always leaks existing emails, and how to reduce it.|||Vì sao trang đăng ký luôn lộ email đã có, và cách giảm.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🕵️', 'Okta — Unauthorized access to Okta\'s support case management system: root cause (11/2023)', 'Tệp HAR khách gửi hỗ trợ chứa session token; kẻ tấn công dùng lại để chiếm phiên.', 'https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/'),
-  nguon('🕵️', 'Cloudflare — How Cloudflare mitigated yet another Okta compromise (20/10/2023)', 'Token cắp từ một phiếu hỗ trợ; Cloudflare phát hiện trước 24 giờ.', 'https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/'),
-  nguon('📘', 'node-argon2', 'Thư viện argon2 cho Node (mặc định argon2id, m=64 MiB, t=3, p=4).', 'https://github.com/ranisalt/node-argon2'),
+  nguon('🕵️', 'Okta — Unauthorized access to Okta\'s support case management system: root cause (11/2023)', 'HAR files that customers sent to support contained session tokens; attackers reused them to hijack sessions.|||Tệp HAR khách gửi hỗ trợ chứa session token; kẻ tấn công dùng lại để chiếm phiên.', 'https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/'),
+  nguon('🕵️', 'Cloudflare — How Cloudflare mitigated yet another Okta compromise (20/10/2023)', 'A token stolen from a support ticket; Cloudflare noticed 24 hours earlier.|||Token cắp từ một phiếu hỗ trợ; Cloudflare phát hiện trước 24 giờ.', 'https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/'),
+  nguon('📘', 'node-argon2', 'The argon2 library for Node (argon2id by default, m=64 MiB, t=3, p=4).|||Thư viện argon2 cho Node (mặc định argon2id, m=64 MiB, t=3, p=4).', 'https://github.com/ranisalt/node-argon2'),
 ].join('\n');
 const MA_DTO = "class DangKyDto { @IsEmail() email: string; @IsString() @MinLength(12) password: string; }\nclass DangNhapDto { @IsString() email: string; @IsString() password: string; }\nclass RefreshDto { @IsString() refreshToken: string; }";
 const MA_REPO = "type Refresh = { hash: string; userId: number; family: string; expiresAt: number; revokedAt?: number; replacedBy?: string };\n\n@Injectable()\nexport class UsersRepo {                                 // bài này giữ trong bộ nhớ; mốc 7 lưu bằng Prisma\n  private readonly ds: User[] = [];\n  findByEmail(email: string) { return this.ds.find((u) => u.email === email.toLowerCase()); }\n  findById(id: number) { return this.ds.find((u) => u.id === id); }\n  create(email: string, passwordHash: string) { const u = { id: this.ds.length + 1, email: email.toLowerCase(), passwordHash, roles: ['student'] }; this.ds.push(u); return u; }\n}\n@Injectable()\nexport class RefreshRepo {\n  readonly ds = new Map<string, Refresh>();             // khoá = SHA-256 của token: lộ bảng này cũng không dùng được token\n}\nconst sha256 = (s: string) => createHash('sha256').update(s).digest('hex');";
@@ -121,8 +121,8 @@ export default {
 <li>Refresh tokens are opaque, hashed, rotating and grouped in families; reuse revokes the family.</li>
 <li>Logout cannot recall an issued access token — it lives until <code>exp</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -208,8 +208,8 @@ ${NGUON}
 <li>Refresh token mờ, lưu băm, xoay vòng, gom theo họ; tái dùng thì thu hồi cả họ.</li>
 <li>Logout không gọi lại được access token đã cấp — nó sống tới <code>exp</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

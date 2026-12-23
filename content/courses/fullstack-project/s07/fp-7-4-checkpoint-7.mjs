@@ -7,7 +7,7 @@
  * lần 1: 15/16 — "An 5 · Bình 4 · CSDL 5": GET bài sau khi nối lại (API vừa lên, chậm) về SAU một sự kiện sống ⇒ ghi đè số mới ⇒
  * hoiLaiBai() hỏi lại nếu có sự kiện chen giữa ⇒ clone lần 2, 3: 16/16. vite build: JS 375,32 kB (gzip 118,26) — Chương 6: 330,59 (104,44).
  */
-import { lienKet, spring } from '../_chung.mjs';
+import { lienKet, spring, ve } from '../_chung.mjs';
 
 const SCRIPT = `// Checkpoint 7 — tự chấm phần realtime bằng HAI trình duyệt thật (hai người: An và Bình) + socket.io-client từ Node:
 // bình luận ở tab A hiện ở tab B dưới 1 giây, đúng một lần, số đếm khớp CSDL; lượt thích cập nhật sống;
@@ -478,9 +478,9 @@ const MERMAID = `flowchart TD
   R --> S["6. SIGTERM với socket mở: thoát ngay"]`;
 
 const THE = [
-  lienKet({ khoa: 'socket-io', bai: 'io-10-1-cay', title: 'Socket.IO 10.1 — Cây quyết định chẩn đoán', sub: 'Khi một tiêu chí realtime trượt: client có nối không, sự kiện có trên dây không…', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-10-5-cluster-bugs', title: 'Socket.IO 10.5 — Bug đặc thù cluster', sub: 'Những lỗi chỉ hiện khi có từ hai instance trở lên.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Bắt đầu tại đây (1/2)', sub: 'Chương 8 biến các checkpoint thành bộ test có cấu trúc; khoá Testing dạy nền.', cta: 'Mở khoá →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-10-1-cay', title: 'Socket.IO 10.1 — The decision tree|||Socket.IO 10.1 — Cây quyết định chẩn đoán', sub: 'When a realtime criterion fails: is the client connected, is the event on the wire…|||Khi một tiêu chí realtime trượt: client có nối không, sự kiện có trên dây không…', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-10-5-cluster-bugs', title: 'Socket.IO 10.5 — Cluster-specific bugs|||Socket.IO 10.5 — Bug đặc thù cluster', sub: 'Bugs that only show up with two or more instances.|||Những lỗi chỉ hiện khi có từ hai instance trở lên.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Start here (1/2)|||Testing — Bắt đầu tại đây (1/2)', sub: 'Chapter 8 turns the checkpoints into a structured test suite; the Testing course teaches the basics.|||Chương 8 biến các checkpoint thành bộ test có cấu trúc; khoá Testing dạy nền.', cta: 'Open course →|||Mở khoá →' }),
 ].join('\n');
 
 export default {
@@ -563,7 +563,7 @@ export default {
 <h3>On the job</h3>
 <p>End-to-end tests with two browser contexts are how teams test chat, collaborative editing and notifications; Playwright makes them cheap. What makes them trustworthy is the habit shown here: break the feature and watch the test go red, run on a clean checkout, and when something is flaky, find the race instead of adding a retry. A flaky realtime test is usually a real bug that your users hit right after every deploy.</p>
 
-${spring(false, 'The checkpoint is backend-agnostic except for the Socket.IO protocol. With a Spring STOMP backend, replace the Node socket checks with a STOMP client (for example <code>@stomp/stompjs</code>) and keep the browser part unchanged; the same scenarios — expired token on reconnect, restart during a conversation, SIGTERM with open sessions — apply to Spring (<code>server.shutdown=graceful</code> plus closing WebSocket sessions).', [
+${spring(true, 'The checkpoint is backend-agnostic except for the Socket.IO protocol. With a Spring STOMP backend, replace the Node socket checks with a STOMP client (for example <code>@stomp/stompjs</code>) and keep the browser part unchanged; the same scenarios — expired token on reconnect, restart during a conversation, SIGTERM with open sessions — apply to Spring (<code>server.shutdown=graceful</code> plus closing WebSocket sessions).', [
   ['sb-11-6-lab-11', 'Spring Boot 11.6 — Chapter 11 lab (testing) + interview questions'],
   ['sb-21-5-lab-21', 'Spring Boot 21.5 — Chapter 21 lab: React + Spring end to end'],
 ])}
@@ -597,7 +597,7 @@ ${spring(false, 'The checkpoint is backend-agnostic except for the Socket.IO pro
 <li>A clean clone exposed a stale-snapshot race (counter 4 vs DB 5); fixed in the code, not with a retry in the test.</li>
 <li>Realtime costs ~14 kB gzip, one connection per tab, and operational care.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -707,7 +707,7 @@ ${spring(false, 'Checkpoint không phụ thuộc backend, trừ giao thức Sock
 <li>Clone sạch làm lộ cuộc đua ảnh chụp cũ (số đếm 4 so với CSDL 5); sửa trong mã, không phải thêm thử lại vào test.</li>
 <li>Realtime tốn ~14 kB gzip, mỗi tab một kết nối, và sự cẩn thận khi vận hành.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

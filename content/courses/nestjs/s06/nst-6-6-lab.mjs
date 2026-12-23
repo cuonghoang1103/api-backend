@@ -5,13 +5,13 @@
  * của Express kèm stack (ConflictException … at BookingsService.doiTrangThai (/home/sv/app/src/lab66/bookings.ts:27:28)) ⇒ sửa bằng
  * BaseExceptionFilter + super.catch ⇒ 5/5 xanh. Thử phá: DROP CONSTRAINT Booking_khong_trung ⇒ test 50 request đỏ "got 50".
  */
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-6-5-chong-dat-trung', title: 'NestJS 6.5 — Không đặt trùng', sub: 'Vì sao lab này dựa vào exclusion constraint thay vì kiểm trước.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-6-thu-tu', title: 'NestJS 3.6 — Thứ tự của dây chuyền', sub: 'Filter nào chạy, và vì sao chỉ một filter xử lý một lỗi.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-6-5-chong-dat-trung', title: 'NestJS 6.5 — No double booking: constraints, exclusion constraints and optimistic locking|||NestJS 6.5 — Không đặt trùng', sub: 'Why this lab relies on an exclusion constraint instead of checking first.|||Vì sao lab này dựa vào exclusion constraint thay vì kiểm trước.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-6-thu-tu', title: 'NestJS 3.6 — Binding scope and execution order: global, controller, route — a full experiment|||NestJS 3.6 — Thứ tự của dây chuyền', sub: 'Which filter runs, and why only one filter handles an error.|||Filter nào chạy, và vì sao chỉ một filter xử lý một lỗi.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const MA_FILTER = "// booking-conflict.filter.ts — mọi kiểu \"đụng nhau\" từ DB thành 409; thứ khác giao lại cho bộ lọc gốc của Nest\nimport { ArgumentsHost, Catch } from '@nestjs/common';\nimport { BaseExceptionFilter } from '@nestjs/core';\nimport type { Response } from 'express';\n\nconst goc = (e: any): string | undefined => e?.meta?.driverAdapterError?.cause?.originalCode ?? e?.cause?.originalCode;\nexport const laDungLich = (e: any) => goc(e) === '23P01';                                   // exclusion constraint\nexport const laXungDotGhi = (e: any) => e?.code === 'P2034' || e?.cause?.kind === 'TransactionWriteConflict' || e?.message === 'TransactionWriteConflict';\n\n@Catch()\nexport class BookingConflictFilter extends BaseExceptionFilter {\n  catch(e: any, host: ArgumentsHost) {\n    if (!laDungLich(e) && !laXungDotGhi(e)) return super.catch(e, host);   // ⚠ KHÔNG \"throw e\": ném lại trong filter là rơi khỏi Nest\n    host.switchToHttp().getResponse<Response>().status(409).type('application/problem+json')\n      .json({ status: 409, code: 'BOOKING_CONFLICT', title: 'Khung giờ đã có người đặt' });\n  }\n}";
 const MA_SAI = "@Catch()\nexport class BookingConflictFilter implements ExceptionFilter {\n  catch(e: any, host: ArgumentsHost) {\n    if (!laDungLich(e) && !laXungDotGhi(e)) throw e;                    // không phải việc của filter này ⇒ để filter sau xử lý\n    host.switchToHttp().getResponse<Response>().status(409).type('application/problem+json')\n      .json({ status: 409, code: 'BOOKING_CONFLICT', title: 'Khung giờ đã có người đặt' });\n  }\n}";
@@ -92,7 +92,7 @@ export default {
 <li><strong>Why an e2e test and not a unit test with a mocked repository?</strong> The guarantee lives in PostgreSQL; a mock can only confirm your assumptions about it.</li>
 <li><strong>What happens if a Nest exception filter throws?</strong> The error escapes Nest's filter chain to the platform's default handler; extend <code>BaseExceptionFilter</code> and call <code>super.catch</code> instead.</li>
 </ol>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -157,7 +157,7 @@ ${THE}
 <li><strong>Sao là test e2e mà không phải test đơn vị với repository giả?</strong> Bảo đảm nằm trong PostgreSQL; đồ giả chỉ xác nhận được giả định của bạn về nó.</li>
 <li><strong>Exception filter của Nest ném lỗi thì sao?</strong> Lỗi thoát khỏi chuỗi filter của Nest xuống bộ xử lý mặc định của nền tảng; hãy kế thừa <code>BaseExceptionFilter</code> và gọi <code>super.catch</code>.</li>
 </ol>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

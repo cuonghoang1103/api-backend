@@ -12,7 +12,7 @@
  * Nguồn (GET 200, 24/11/2026): Wikipedia "TweetDeck" (XSS 11/06/2014, tweet tự retweet, hơn 83.000 người dùng, dẫn ZDNet);
  * React docs (dangerouslySetInnerHTML).
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const TAI_ANH = `import { api } from './client';
 import { ApiError } from './loi';
@@ -304,15 +304,15 @@ const XSS_HTML = `[  745 ms] → POST http://localhost:41811/api/auth/refresh
 [ 3685 ms] số thẻ &lt;img&gt; trong khu bình luận: 1`;
 
 const THE = [
-  lienKet({ khoa: 'react', bai: 'rx-3-2-react-hook-form', title: 'React 3.2 — React Hook Form + Zod', sub: 'Khi form lớn hơn: register, một schema cho luật, lỗi từ server đổ vào setError.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'react', bai: 'rx-3-3-loi', title: 'React 3.3 — Lỗi, đang gửi và trạng thái submit', sub: 'Lỗi đúng chỗ, không gửi hai lần, giữ dữ liệu khi lỗi.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'react', bai: 'rx-13-4-bao-mat-i18n', title: 'React 13.4 — HTML an toàn (XSS, DOMPurify)', sub: 'Khi BẮT BUỘC phải hiện HTML người dùng: làm sạch thế nào.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-4-1-vi-sao', title: 'Object Storage 4.1 — Vì sao upload thẳng từ trình duyệt', sub: 'Nền của luồng vé → PUT trong bài này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'object-storage', bai: 'os-5-1-vi-sao-cors', title: 'Object Storage 5.1 — CORS cho upload từ trình duyệt', sub: 'Vì sao PUT sang kho (origin khác) cần CORS của bucket — thứ ta đã đặt cho MinIO.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-3-2-react-hook-form', title: 'React 3.2 — React Hook Form + Zod', sub: 'When forms grow: register, one schema for the rules, server errors fed into setError.|||Khi form lớn hơn: register, một schema cho luật, lỗi từ server đổ vào setError.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-3-3-loi', title: 'React 3.3 — Errors, loading and submit states: right place, never twice|||React 3.3 — Lỗi, đang gửi và trạng thái submit', sub: 'Errors in the right place, no double submit, data kept on failure.|||Lỗi đúng chỗ, không gửi hai lần, giữ dữ liệu khi lỗi.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'react', bai: 'rx-13-4-bao-mat-i18n', title: 'React 13.4 — Safe HTML (XSS, dangerouslySetInnerHTML, DOMPurify) and basic i18n with Intl|||React 13.4 — HTML an toàn (XSS, DOMPurify)', sub: 'When you MUST render user HTML: how to sanitise it.|||Khi BẮT BUỘC phải hiện HTML người dùng: làm sạch thế nào.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-4-1-vi-sao', title: 'Object Storage 4.1 — Why direct upload from browser: bypass server limits|||Object Storage 4.1 — Vì sao upload thẳng từ trình duyệt', sub: 'The base of the ticket → PUT flow in this lesson.|||Nền của luồng vé → PUT trong bài này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'object-storage', bai: 'os-5-1-vi-sao-cors', title: 'Object Storage 5.1 — Why CORS: browser blocks cross-origin PUT|||Object Storage 5.1 — CORS cho upload từ trình duyệt', sub: 'Why a PUT to storage (another origin) needs bucket CORS: what we set up for MinIO.|||Vì sao PUT sang kho (origin khác) cần CORS của bucket — thứ ta đã đặt cho MinIO.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🕵️', 'Wikipedia — TweetDeck (lỗ hổng XSS 11/06/2014)', 'en.wikipedia.org', 'https://en.wikipedia.org/wiki/TweetDeck'),
+  nguon('🕵️', 'Wikipedia — TweetDeck (the XSS flaw of 11/06/2014)|||Wikipedia — TweetDeck (lỗ hổng XSS 11/06/2014)', 'en.wikipedia.org', 'https://en.wikipedia.org/wiki/TweetDeck'),
   nguon('⚛️', 'React — Dangerously setting the inner HTML', 'react.dev', 'https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html'),
 ].join('\n');
 
@@ -397,7 +397,7 @@ export default {
 <h3>On a real job</h3>
 <p>Two frequent bugs in client projects: "a user posted twice and was charged twice" (fixed by a disabled button and a ref on the client, and by an idempotency key on the server), and "the app is slow on mobile when uploading" (fixed by uploading directly to storage with progress, not through the API). In code review, any <code>dangerouslySetInnerHTML</code>, <code>innerHTML</code> or <code>v-html</code> deserves a question: where does this string come from, and who sanitises it?</p>
 
-${spring(false, 'With Spring the form code stays the same; the server side differs: Bean Validation errors become <code>ProblemDetail</code> with an <code>errors</code> list that the React form maps to fields, and presigned URLs come from the AWS SDK for Java (<code>S3Presigner</code>), which works with R2 and MinIO alike. Output escaping is the frontend’s job either way.', [
+${spring(true, 'With Spring the form code stays the same; the server side differs: Bean Validation errors become <code>ProblemDetail</code> with an <code>errors</code> list that the React form maps to fields, and presigned URLs come from the AWS SDK for Java (<code>S3Presigner</code>), which works with R2 and MinIO alike. Output escaping is the frontend’s job either way.', [
   ['sb-21-3-cors-loi', 'Spring Boot 21.3 — Errors and CORS end to end: ProblemDetail in a React form'],
   ['sb-12-4-gan-vao-react', 'Spring Boot 12.4 — Connecting a real React page to the API'],
 ])}
@@ -443,8 +443,8 @@ ${spring(false, 'With Spring the form code stays the same; the server side diffe
 <li>Double click: React 19 already blocks it. Two submits in one task: only a ref blocks it — measured 2 posts vs 1.</li>
 <li>User content is rendered as text. With <code>dangerouslySetInnerHTML</code> an injected comment obtained a fresh access token via the refresh cookie.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -554,8 +554,8 @@ ${spring(false, 'Với Spring, mã form giữ nguyên; phía server khác: lỗi
 <li>Bấm đúp: React 19 đã tự chặn. Hai submit trong một tác vụ: chỉ ref chặn được — đo được 2 bài so với 1.</li>
 <li>Nội dung người dùng hiện dạng chữ. Với <code>dangerouslySetInnerHTML</code>, một bình luận chèn mã lấy được access token mới qua cookie refresh.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

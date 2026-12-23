@@ -55,11 +55,11 @@ const L1 = {
       `<span class="eyebrow">NWC204 · Chapter 13 · Lesson 13.1 · FLM session 41 of 60 · CLO1, CLO4, CLO9 · Cisco Module 14</span>
 <h2>Getting data to the right program, not just the right machine</h2>
 <p class="lead">After this lesson you can say what a port number is for, name a connection by its four identifying numbers, explain why one port serves thousands of clients at once, and choose between TCP and UDP as a trade rather than as a ranking.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 41 — "13. Transport Layer · 13.1 Transportation of Data · 13.2 TCP Overview · 13.3 UDP Overview"; và mục 13.4 Port Numbers của buổi 42</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 41 — "13. Transport Layer · 13.1 Transportation of Data · 13.2 TCP Overview · 13.3 UDP Overview"; and section 13.4 Port Numbers of session 42</p>
 <p><strong>Opening question.</strong> Your server has one public IP address. Right now it is serving a website on 443, accepting SSH on 22, and running a database that must never be reachable from outside. All three arrive at the same address, carried by the same IP protocol you learned in Chapter 7. What decides which program gets which packet — and what decides that the third one is unreachable while the first two are not?</p>
 <div class="callout"><strong>⭐ Chương bạn đặt hàng.</strong> Yêu cầu nguyên văn của chủ trang web này, ghi ở mục 0 của hợp đồng môn: <em>"để hiểu toàn bộ mạng để có thể ssh, deploy, cổng mạng trường học, và all liên quan đến cổng mạng"</em>. Chương này là chương về cổng. Phần ★ vì thế dày hơn mọi chương trước, và mọi số liệu đều đo trên máy chủ thật.</div>
 <div class="callout warn"><strong>Một thay đổi về thứ tự trình bày.</strong> Bảng của trường xếp <strong>13.4 Port Numbers</strong> vào buổi 42. Trang này đưa nó lên ngay bài đầu, vì mọi thứ còn lại của chương — bắt tay, tin cậy, kiểm soát luồng — đều dễ hiểu hơn khi đã biết cổng là gì. Nội dung vẫn phủ đủ cả hai buổi, chỉ đổi thứ tự.</div>
-<p class="note">★ đánh dấu phần cuongthai.com bổ sung ngoài Cisco Module 14, đo trên máy chủ sản xuất chứ không phải trích lại.</p>`,
+<p class="note">★ marks what cuongthai.com adds beyond Cisco Module 14, measured on a production server rather than quoted.</p>`,
       `<span class="eyebrow">NWC204 · Chương 13 · Bài 13.1 · Buổi 41/60 của FLM · CLO1, CLO4, CLO9 · Cisco Module 14</span>
 <h2>Đưa dữ liệu tới đúng chương trình, không chỉ tới đúng máy</h2>
 <p class="lead">Học xong bài này bạn nói được số hiệu cổng dùng để làm gì, gọi tên một kết nối bằng bốn con số nhận diện của nó, giải thích được vì sao một cổng phục vụ được hàng nghìn khách cùng lúc, và chọn giữa TCP với UDP như một cuộc đánh đổi chứ không phải một bảng xếp hạng.</p>
@@ -244,7 +244,7 @@ const L1 = {
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — measure it on a machine you own</h3>
+      `<h3>🔍 Check it yourself — measure it on a machine you own</h3>
 <pre><code class="language-bash">ss -tlnp                                  # what is listening, and on which address
 sysctl net.ipv4.ip_local_port_range       # your kernel's real ephemeral range
 ss -tan | awk 'NR>1{print $1}' | sort | uniq -c | sort -rn
@@ -370,9 +370,9 @@ const L2 = {
       `<span class="eyebrow">NWC204 · Chapter 13 · Lesson 13.2 · FLM session 42 of 60 · CLO1, CLO4, CLO9 · Cisco Module 14</span>
 <h2>How a connection is built, kept honest, and read off a running machine</h2>
 <p class="lead">After this lesson you can explain why the handshake needs exactly three messages, describe how TCP detects loss without anyone ever sending an error, tell flow control apart from congestion control, and read <code>ss -tlnp</code> on a server and say what every line exposes and to whom.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 42 — "13.4 Port Numbers · 13.5 TCP Communication Process · 13.6 Reliability and Flow Control . 13.7 UDP Communication · 13.8 Integrate AI Tools for Explaining Concepts (Self Learning)"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 42 — "13.4 Port Numbers · 13.5 TCP Communication Process · 13.6 Reliability and Flow Control . 13.7 UDP Communication · 13.8 Integrate AI Tools for Explaining Concepts (Self Learning)"</p>
 <p><strong>Opening question.</strong> A colleague reports that a service is down. You run one command from your laptop and get <code>Connection refused</code>, instantly. A second colleague runs the same command from a different network and waits nine seconds for <code>Operation timed out</code>. Both of you tried the same port on the same server at the same moment. Neither of you is wrong. What is the difference telling you, and which of you learned more?</p>
-<p class="note">★ đánh dấu phần cuongthai.com bổ sung ngoài Cisco Module 14, đo trên máy chủ sản xuất.</p>`,
+<p class="note">★ marks what cuongthai.com adds beyond Cisco Module 14, measured on a production server.</p>`,
       `<span class="eyebrow">NWC204 · Chương 13 · Bài 13.2 · Buổi 42/60 của FLM · CLO1, CLO4, CLO9 · Cisco Module 14</span>
 <h2>Một kết nối được dựng lên, giữ cho trung thực, và đọc ra từ một cái máy đang chạy</h2>
 <p class="lead">Học xong bài này bạn giải thích được vì sao bắt tay cần đúng ba thông điệp, mô tả được TCP phát hiện mất gói ra sao mà không ai từng gửi một thông báo lỗi nào, phân biệt được kiểm soát luồng với kiểm soát tắc nghẽn, và đọc <code>ss -tlnp</code> trên một máy chủ rồi nói được mỗi dòng phơi ra cái gì cho ai.</p>
@@ -626,7 +626,7 @@ const L2 = {
     ]),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — the refused-versus-timeout experiment</h3>
+      `<h3>🔍 Check it yourself — the refused-versus-timeout experiment</h3>
 <p>Do this once on your own machine and the distinction will stick permanently.</p>
 <pre><code class="language-bash">nc -vz localhost 22       # something IS listening
 nc -vz localhost 9999     # nothing is listening — note how FAST it fails
@@ -635,7 +635,7 @@ ss -ulnp                  # the UDP side — a different namespace entirely</cod
 <p>Then compare a filtered port, which needs a remote host:</p>
 <pre><code class="language-bash">nc -vz &lt;a host that drops packets&gt; 5432    # note how LONG it takes to fail</code></pre>
 <div class="callout ok"><strong>What each result proves.</strong> An instant "refused" proves the packet reached a live IP stack and got an RST — routing and filtering are fine, and only the service is missing. A slow "timed out" proves nothing about the service; something ate the packet in silence. <strong>The speed of the failure is the diagnosis</strong>, and it is free.</div>
-<div class="callout warn"><strong>Kiểm bộ kiểm.</strong> Before trusting any port check you write, run it against a port you <em>know</em> is closed and one you <em>know</em> is open. A checker that reports success for both is worse than no checker. This chapter's own byte-comparison of slide uploads failed exactly that way once: a short timeout truncated the download, so every file looked like a mismatch when nothing was wrong.</div>`,
+<div class="callout warn"><strong>Check the checker.</strong> Before trusting any port check you write, run it against a port you <em>know</em> is closed and one you <em>know</em> is open. A checker that reports success for both is worse than no checker. This chapter's own byte-comparison of slide uploads failed exactly that way once: a short timeout truncated the download, so every file looked like a mismatch when nothing was wrong.</div>`,
       `<h3>🔍 Cách tự kiểm — thí nghiệm "từ chối" so với "hết giờ"</h3>
 <p>Làm một lần trên máy của bạn là chỗ phân biệt này dính lại vĩnh viễn.</p>
 <pre><code class="language-bash">nc -vz localhost 22       # có thứ gì đó ĐANG nghe

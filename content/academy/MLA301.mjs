@@ -381,7 +381,7 @@ const c6 = doc('mla301-6-1-privacy', '6.1 — Privacy, data security & complianc
 <h3>Two legal frameworks to know</h3>
 <ul>
 <li><strong>GDPR</strong> (EU) — the reference standard: consent, right to access/delete, breach notification, and rules for automated decision-making.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> (Vietnam) — the domestic personal data protection decree; applies to any business processing Vietnamese users' personal data, ML systems included.</li>
+<li><strong>Decree 13/2023/NĐ-CP</strong> (Vietnam) — the domestic personal data protection decree; applies to any business processing Vietnamese users' personal data, ML systems included.</li>
 </ul>
 <div class="callout"><span class="badge">Practical link to Ch.3–5</span> Privacy and fairness pull in different directions: removing a sensitive field for privacy can also remove the ability to <em>measure</em> fairness for that group — a real trade-off teams must document.</div>`,
     `<span class="eyebrow">MLA301 · Chương 6 · Bài 6.1</span>

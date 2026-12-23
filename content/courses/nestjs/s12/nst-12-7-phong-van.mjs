@@ -2,12 +2,12 @@
  * 12.7 — Câu hỏi phỏng vấn NestJS kèm gợi ý trả lời (khoá nestjs, soạn 24/11/2026). Bài tổng hợp: mỗi gợi ý trỏ về bài và SỐ ĐO THẬT
  * đã chạy trong khoá (Chương 1–12); không có thí nghiệm mới. Ghép: ghep.sh 127 nst-12-7-phong-van (c127.txt rỗng).
  */
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve as veThe } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-2-6-so-spring', title: 'NestJS 2.6 — Nest đặt cạnh Spring', sub: 'Bảng dịch 14 dòng cho các câu "so với Spring".', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-6-thu-tu', title: 'NestJS 3.6 — Thứ tự chạy đo thật', sub: 'Câu hỏi vòng đời request hay gặp nhất.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-4-du-an', title: 'Node.js 0.4 — Dự án xuyên suốt', sub: 'Câu hỏi nền Node/Express không nhắc lại ở đây.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-2-6-so-spring', title: 'NestJS 2.6 — Nest vs Spring IoC: a translation table for Java developers|||NestJS 2.6 — Nest đặt cạnh Spring', sub: 'A 14-row translation table for "compared with Spring" questions.|||Bảng dịch 14 dòng cho các câu "so với Spring".', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-6-thu-tu', title: 'NestJS 3.6 — Binding scope and execution order: global, controller, route — a full experiment|||NestJS 3.6 — Thứ tự chạy đo thật', sub: 'The request-lifecycle question asked most often.|||Câu hỏi vòng đời request hay gặp nhất.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-0-4-du-an', title: 'Node.js 0.4 — The project we build together|||Node.js 0.4 — Dự án xuyên suốt', sub: 'Node/Express basics questions that are not repeated here.|||Câu hỏi nền Node/Express không nhắc lại ở đây.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 // [nhóm, câu EN, câu VI, gợi ý EN, gợi ý VI]
@@ -142,7 +142,7 @@ ${ve(false)}
 <li>Answer as claim → evidence → limit; say the number.</li>
 <li>Ask about versions, contracts and CI — it shows you have worked that way.</li>
 </ul>
-${THE}
+${veThe(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -186,7 +186,7 @@ ${ve(true)}
 <li>Trả lời theo khuôn khẳng định → bằng chứng → giới hạn; nói con số.</li>
 <li>Hỏi lại về phiên bản, hợp đồng API và CI — cho thấy bạn đã từng làm theo cách đó.</li>
 </ul>
-${THE}
+${veThe(THE, 'vi')}
 </div>
 `,
 };

@@ -913,8 +913,8 @@ Tất cả đã tính và kiểm; một chương trình mô phỏng dựng lại
 <tr><th>Instr</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
 <tr><td><code>CMP EAX,0</code></td><td>FI</td><td>DI</td><td>CO</td><td>FO</td><td>EI</td><td>WO</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td><code>JZ label</code> (branch)</td><td></td><td>FI</td><td>DI</td><td>CO</td><td>FO</td><td><strong>EI</strong></td><td>WO</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>wrong-path instr ✗</td><td></td><td></td><td>FI</td><td>DI</td><td>CO</td><td>FO</td><td><strong>bọt</strong></td><td><strong>bọt</strong></td><td><strong>bọt</strong></td><td></td><td></td><td></td></tr>
-<tr><td>wrong-path instr ✗</td><td></td><td></td><td></td><td>FI</td><td>DI</td><td>CO</td><td><strong>bọt</strong></td><td><strong>bọt</strong></td><td><strong>bọt</strong></td><td></td><td></td><td></td></tr>
+<tr><td>wrong-path instr ✗</td><td></td><td></td><td>FI</td><td>DI</td><td>CO</td><td>FO</td><td><strong>bubble</strong></td><td><strong>bubble</strong></td><td><strong>bubble</strong></td><td></td><td></td><td></td></tr>
+<tr><td>wrong-path instr ✗</td><td></td><td></td><td></td><td>FI</td><td>DI</td><td>CO</td><td><strong>bubble</strong></td><td><strong>bubble</strong></td><td><strong>bubble</strong></td><td></td><td></td><td></td></tr>
 <tr><td><code>label:</code> first instr</td><td></td><td></td><td></td><td></td><td></td><td></td><td>FI</td><td>DI</td><td>CO</td><td>FO</td><td>EI</td><td>WO</td></tr>
 </table>
 <ul>

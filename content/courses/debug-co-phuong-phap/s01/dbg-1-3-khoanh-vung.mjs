@@ -2,7 +2,7 @@
  * 1.3 — Khoanh vùng (soạn 22/11/2026). Output chạy THẬT /tmp/dbg-lab/ch1/1-3 (Node v26.8.1, curl 8.7.1, cổng 127.0.0.1:18130).
  * Phát hiện lúc chạy: JSON.stringify in Date và chuỗi GIỐNG HỆT nhau — chỉ typeof lộ khác biệt ⇒ đưa vào bài làm bẫy.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const MA = `<pre><code class="language-js">// server.js — lab-room booking API: route → service → repo. A bug is planted somewhere.
 const http = require('node:http');
@@ -85,8 +85,8 @@ API chạy ở http://127.0.0.1:18130
 …</div>`;
 
 const NGUON = [
-  nguon('📘', 'Google SRE Book — Effective Troubleshooting: "Diagnose"', 'Chia đôi hệ thống (bisection) và hỏi "nó đang làm gì, ở đâu, vì sao".', 'https://sre.google/sre-book/effective-troubleshooting/'),
-  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-1-id-di-den-hu-vo', title: 'Observability Ch3 — một id đi theo request qua mọi tầng', sub: 'Khi hệ thống có nhiều dịch vụ, "rào" ở mỗi ranh giới chính là log có correlation ID.', cta: 'Mở bài →' }),
+  nguon('📘', 'Google SRE Book — Effective Troubleshooting: "Diagnose"', 'Halving the system (bisection) and asking "what is it doing, where, and why".|||Chia đôi hệ thống (bisection) và hỏi "nó đang làm gì, ở đâu, vì sao".', 'https://sre.google/sre-book/effective-troubleshooting/'),
+  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-1-id-di-den-hu-vo', title: 'Observability Ch3 — One id following a request through every layer|||Observability Ch3 — một id đi theo request qua mọi tầng', sub: 'When a system has many services, the "fence" at each boundary is a log with a correlation ID.|||Khi hệ thống có nhiều dịch vụ, "rào" ở mỗi ranh giới chính là log có correlation ID.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -172,7 +172,7 @@ ${OUT_RAO}
 <li><code>JSON.stringify</code> prints a <code>Date</code> and a string the same way.</li>
 <li>Fix where the wrong value enters (here: the repo/data), then remove the fences — but keep a catch that logs.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.3</span>
@@ -250,7 +250,7 @@ ${OUT_RAO}
 <li><code>JSON.stringify</code> in một <code>Date</code> và một chuỗi giống hệt nhau.</li>
 <li>Sửa ở chỗ giá trị sai đi vào (ở đây: repo/dữ liệu), rồi xoá rào — nhưng giữ một catch có ghi log.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

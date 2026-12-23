@@ -234,7 +234,7 @@ const c4 = doc('lae101-4-1-privacy-image', '4.1 — Privacy & the right to one\'
 <h3>The right to your own image</h3>
 <p>Under <strong>Điều 32, Bộ luật Dân sự 2015</strong>, an individual holds the right to their own image — using someone's photo <em>requires their consent</em>. Exceptions exist for images taken at public events or in the national/community interest, but the default is: ask first.</p>
 <h3>Personal data protection — Decree 13/2023</h3>
-<p><strong>Nghị định 13/2023/NĐ-CP</strong> (Vietnam's first comprehensive personal-data-protection decree) requires a <strong>lawful basis and consent</strong> to process personal data, gives data subjects rights (access, correction, deletion), and obliges controllers to secure the data and report breaches.</p>
+<p><strong>Decree 13/2023/NĐ-CP</strong> (Vietnam's first comprehensive personal-data-protection decree) requires a <strong>lawful basis and consent</strong> to process personal data, gives data subjects rights (access, correction, deletion), and obliges controllers to secure the data and report breaches.</p>
 <pre><code>Before using a person's photo or data, ask:
   Did they CONSENT?          (explicit, informed)
   Is there a PUBLIC-interest / public-event exception?

@@ -129,7 +129,7 @@ int main(void) {
 <li><strong>Why this order</strong> — each block is more useful than the last for the exam. <code>ctype.h</code> comes last and gets the most slides because it is what you will actually reach for when validating input, and because the second half of this same deck (slides 31–65) is entirely about input validation.</li>
 </ul>
 <table>
-<tr><th>Thư viện</th><th>Header</th><th>Slide</th><th>Điển hình</th></tr>
+<tr><th>Library</th><th>Header</th><th>Slide</th><th>Typical members</th></tr>
 <tr><td>Standard</td><td><code>stdlib.h</code></td><td>5–11</td><td><code>abs</code>, <code>rand</code>, <code>srand</code></td></tr>
 <tr><td>Math</td><td><code>math.h</code></td><td>12–15</td><td><code>sqrt</code>, <code>pow</code>, <code>floor</code></td></tr>
 <tr><td>Time</td><td><code>time.h</code></td><td>16–18</td><td><code>time</code>, <code>clock</code>, <code>difftime</code></td></tr>
@@ -594,7 +594,7 @@ int main(void) {
 </ul>
 <p class="dap-an">✅ Typed in exactly as on the slide (minus <code>system("pause")</code>), compiled with <code>cc -Wall -std=c99 math_demo.c -o math_demo -lm</code> and run. Real output:</p>
 <table>
-<tr><th>Dòng lệnh</th><th>Kết quả thật</th></tr>
+<tr><th>Statement</th><th>Real result</th></tr>
 <tr><td><code>floor(x), floor(y)</code></td><td>15.000000, −3.000000</td></tr>
 <tr><td><code>ceil(x), ceil(y)</code></td><td>16.000000, −2.000000</td></tr>
 <tr><td><code>round(x), round(y)</code></td><td>15.000000, −3.000000</td></tr>
@@ -720,12 +720,12 @@ printf("%.6f giay CPU\\n", (double)(c2 - c1) / CLOCKS_PER_SEC);</code></pre>
 </ul>
 <p class="dap-an">✅ Typed in and run with <code>cc -Wall -std=c99 -O0</code> (Apple M-series). Real measurements:</p>
 <table>
-<tr><th>Phép đo</th><th>Công cụ</th><th>Kết quả thật</th></tr>
-<tr><td>1 tỉ phép cộng <code>double</code></td><td><code>difftime</code></td><td>4.000000 sec</td></tr>
-<tr><td>1 tỉ phép cộng <code>int</code></td><td><code>difftime</code></td><td>1.000000 sec</td></tr>
-<tr><td>1 tỉ phép cộng <code>int</code></td><td><code>clock</code></td><td>959622 ticks = 0.959622 sec</td></tr>
+<tr><th>Measurement</th><th>Tool</th><th>Real result</th></tr>
+<tr><td>1 billion additions of <code>double</code></td><td><code>difftime</code></td><td>4.000000 sec</td></tr>
+<tr><td>1 billion additions of <code>int</code></td><td><code>difftime</code></td><td>1.000000 sec</td></tr>
+<tr><td>1 billion additions of <code>int</code></td><td><code>clock</code></td><td>959622 ticks = 0.959622 sec</td></tr>
 <tr><td><code>CLOCKS_PER_SEC</code></td><td>—</td><td>1000000</td></tr>
-<tr><td>Tổng thời gian tiến trình</td><td><code>time</code> của shell</td><td>5.44 s CPU / 6.11 s thực</td></tr>
+<tr><td>Total process time</td><td><code>time</code> of the shell</td><td>5.44 s CPU / 6.11 s thực</td></tr>
 </table>
 <p class="dap-an">✅ The engineering conclusion from those numbers: floating-point addition cost about <strong>4×</strong> integer addition in this loop. And note the two <code>difftime</code> figures are suspiciously round — 4.000000 and 1.000000 — because <code>difftime</code> can only ever return whole seconds. The true integer figure was 0.959622 s, which <code>difftime</code> reported as 1.</p>
 <p class="meo">💡 This slide is the first time in PRF192 that you measure instead of guess. Keep the habit: when someone claims one loop is faster than another, the argument ends the moment somebody runs it. Ten lines of <code>clock()</code> beat an hour of debate.</p>`,
@@ -759,16 +759,16 @@ printf("%.6f giay CPU\\n", (double)(c2 - c1) / CLOCKS_PER_SEC);</code></pre>
 <li><strong>Every one of them returns non-zero, not necessarily 1</strong> — the slides say "a non-zero value (equivalent to boolean true)". Write <code>if (isdigit(c))</code>, never <code>if (isdigit(c) == 1)</code>. The first is always correct; the second is correct only by luck on your particular compiler.</li>
 </ul>
 <table>
-<tr><th>Hàm</th><th>Trả về khác 0 khi…</th><th>Slide</th></tr>
-<tr><td><code>isalnum()</code></td><td>chữ cái hoặc chữ số</td><td>20</td></tr>
-<tr><td><code>isalpha()</code></td><td>chữ cái</td><td>21</td></tr>
-<tr><td><code>isblank()</code></td><td>dấu cách hoặc tab</td><td>22</td></tr>
-<tr><td><code>isdigit()</code></td><td>chữ số thập phân</td><td>23</td></tr>
-<tr><td><code>islower()</code></td><td>chữ thường</td><td>24</td></tr>
-<tr><td><code>isupper()</code></td><td>chữ hoa</td><td>25</td></tr>
-<tr><td><code>isspace()</code></td><td>ký tự trắng bất kỳ</td><td>26</td></tr>
-<tr><td><code>tolower()</code></td><td>(đổi) trả bản chữ thường</td><td>27</td></tr>
-<tr><td><code>toupper()</code></td><td>(đổi) trả bản chữ hoa</td><td>28</td></tr>
+<tr><th>Hàm</th><th>Returns non-zero when…</th><th>Slide</th></tr>
+<tr><td><code>isalnum()</code></td><td>a letter or a digit</td><td>20</td></tr>
+<tr><td><code>isalpha()</code></td><td>a letter</td><td>21</td></tr>
+<tr><td><code>isblank()</code></td><td>a space or a tab</td><td>22</td></tr>
+<tr><td><code>isdigit()</code></td><td>a decimal digit</td><td>23</td></tr>
+<tr><td><code>islower()</code></td><td>a lowercase letter</td><td>24</td></tr>
+<tr><td><code>isupper()</code></td><td>an uppercase letter</td><td>25</td></tr>
+<tr><td><code>isspace()</code></td><td>any whitespace character</td><td>26</td></tr>
+<tr><td><code>tolower()</code></td><td>(converts) returns the lowercase form</td><td>27</td></tr>
+<tr><td><code>toupper()</code></td><td>(converts) returns the uppercase form</td><td>28</td></tr>
 </table>
 <p class="meo">💡 Do not memorise nine definitions — memorise the two <em>overlaps</em> that the exam loves. (1) <code>isalnum</code> = <code>isalpha</code> OR <code>isdigit</code>. (2) every <code>isblank</code> character is also an <code>isspace</code> character, but not the reverse: <code>'\\n'</code> is space and not blank. Everything else follows from the names.</p>`,
         `<p class="y-chinh">🎯 Một bảng mở màn cho chín slide kế tiếp: <code>&lt;ctype.h&gt;</code> "cung cấp nhiều hàm để phân loại và biến đổi ký tự" — bảy hàm phân loại và hai hàm chuyển đổi.</p>
@@ -803,13 +803,13 @@ printf("%.6f giay CPU\\n", (double)(c2 - c1) / CLOCKS_PER_SEC);</code></pre>
 <li><strong>Underscore is not alphanumeric</strong> — a detail that matters, because C identifiers allow <code>_</code>. If you are validating a variable name, the test is <code>isalnum(c) || c == '_'</code>, not <code>isalnum</code> alone.</li>
 </ul>
 <table>
-<tr><th>c</th><th><code>isalnum(c)</code></th><th>Vì sao</th></tr>
-<tr><td><code>'a'</code></td><td>1</td><td>chữ thường</td></tr>
-<tr><td><code>'Z'</code></td><td>1</td><td>chữ hoa</td></tr>
-<tr><td><code>'7'</code></td><td>1</td><td>chữ số</td></tr>
-<tr><td><code>' '</code> (dấu cách)</td><td>0</td><td>ký tự trắng</td></tr>
-<tr><td><code>'!'</code></td><td>0</td><td>dấu câu</td></tr>
-<tr><td><code>'_'</code></td><td>0</td><td>dấu gạch dưới KHÔNG tính</td></tr>
+<tr><th>c</th><th><code>isalnum(c)</code></th><th>Why</th></tr>
+<tr><td><code>'a'</code></td><td>1</td><td>a lowercase letter</td></tr>
+<tr><td><code>'Z'</code></td><td>1</td><td>an uppercase letter</td></tr>
+<tr><td><code>'7'</code></td><td>1</td><td>a digit</td></tr>
+<tr><td><code>' '</code> (space)</td><td>0</td><td>whitespace</td></tr>
+<tr><td><code>'!'</code></td><td>0</td><td>punctuation</td></tr>
+<tr><td><code>'_'</code></td><td>0</td><td>an underscore does NOT count</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;
@@ -861,10 +861,10 @@ int main() {
 <li><strong>Vietnamese letters are not <code>isalpha</code></strong> — <code>'ế'</code>, <code>'đ'</code>, <code>'ư'</code> are multi-byte in UTF-8, so a single <code>char</code> holds only a fragment of them, and <code>isalpha</code> answers 0. <code>ctype.h</code> is an ASCII tool. Do not use it to validate Vietnamese names.</li>
 </ul>
 <table>
-<tr><th>c</th><th><code>isalpha(c)</code></th><th><code>isalnum(c)</code></th><th>Khác nhau?</th></tr>
+<tr><th>c</th><th><code>isalpha(c)</code></th><th><code>isalnum(c)</code></th><th>Different?</th></tr>
 <tr><td><code>'a'</code></td><td>1</td><td>1</td><td>—</td></tr>
 <tr><td><code>'Z'</code></td><td>1</td><td>1</td><td>—</td></tr>
-<tr><td><code>'7'</code></td><td>0</td><td>1</td><td>✔ chỗ khác nhau</td></tr>
+<tr><td><code>'7'</code></td><td>0</td><td>1</td><td>✔ the difference</td></tr>
 <tr><td><code>' '</code></td><td>0</td><td>0</td><td>—</td></tr>
 <tr><td><code>'?'</code></td><td>0</td><td>0</td><td>—</td></tr>
 </table>
@@ -917,10 +917,10 @@ int main() {
 <li><strong>The slide's example</strong> — <code>char c = ' ';</code> and the usual if/else. Printing a space with <code>%c</code> produces an invisible character, which is why the console line looks like it starts with a gap.</li>
 </ul>
 <table>
-<tr><th>c</th><th><code>isblank(c)</code></th><th><code>isspace(c)</code></th><th>Ghi chú</th></tr>
-<tr><td><code>' '</code> (dấu cách)</td><td>1</td><td>1</td><td>cả hai đều nhận</td></tr>
-<tr><td><code>'\\t'</code> (tab)</td><td>1</td><td>1</td><td>cả hai đều nhận</td></tr>
-<tr><td><code>'\\n'</code> (xuống dòng)</td><td><strong>0</strong></td><td><strong>1</strong></td><td>✔ chỗ khác nhau</td></tr>
+<tr><th>c</th><th><code>isblank(c)</code></th><th><code>isspace(c)</code></th><th>Note</th></tr>
+<tr><td><code>' '</code> (space)</td><td>1</td><td>1</td><td>both accept it</td></tr>
+<tr><td><code>'\\t'</code> (tab)</td><td>1</td><td>1</td><td>both accept it</td></tr>
+<tr><td><code>'\\n'</code> (newline)</td><td><strong>0</strong></td><td><strong>1</strong></td><td>✔ the difference</td></tr>
 <tr><td><code>'a'</code></td><td>0</td><td>0</td><td>—</td></tr>
 <tr><td><code>'7'</code></td><td>0</td><td>0</td><td>—</td></tr>
 <tr><td><code>'!'</code></td><td>0</td><td>0</td><td>—</td></tr>
@@ -977,13 +977,13 @@ int main() {
 <li><strong>The slide's example</strong> — <code>char c = '8';</code> in quotes. If it were written <code>char c = 8;</code> without quotes it would be the backspace control character and the program would print "is not a digit". One pair of quotes changes the whole answer.</li>
 </ul>
 <table>
-<tr><th>c</th><th><code>isdigit(c)</code></th><th>Mã ASCII</th><th><code>c - '0'</code></th></tr>
+<tr><th>c</th><th><code>isdigit(c)</code></th><th>ASCII code</th><th><code>c - '0'</code></th></tr>
 <tr><td><code>'0'</code></td><td>1</td><td>48</td><td>0</td></tr>
 <tr><td><code>'7'</code></td><td>1</td><td>55</td><td>7</td></tr>
-<tr><td><code>'a'</code></td><td>0</td><td>97</td><td>(vô nghĩa)</td></tr>
-<tr><td><code>'Z'</code></td><td>0</td><td>90</td><td>(vô nghĩa)</td></tr>
-<tr><td><code>' '</code></td><td>0</td><td>32</td><td>(vô nghĩa)</td></tr>
-<tr><td><code>'!'</code></td><td>0</td><td>33</td><td>(vô nghĩa)</td></tr>
+<tr><td><code>'a'</code></td><td>0</td><td>97</td><td>(meaningless)</td></tr>
+<tr><td><code>'Z'</code></td><td>0</td><td>90</td><td>(meaningless)</td></tr>
+<tr><td><code>' '</code></td><td>0</td><td>32</td><td>(meaningless)</td></tr>
+<tr><td><code>'!'</code></td><td>0</td><td>33</td><td>(meaningless)</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;        /* slide ghi &lt;stdlib.h&gt; */
@@ -1093,13 +1093,13 @@ int main() {
 <li><strong>Same header defect as slides 21–24</strong> — the printed include is <code>&lt;stdlib.h&gt;</code>. This is the last slide of the run; slides 26, 27, 28 are back to <code>&lt;ctype.h&gt;</code>.</li>
 </ul>
 <table>
-<tr><th>c</th><th><code>isupper(c)</code></th><th>Mã ASCII</th><th>Ghi chú</th></tr>
-<tr><td><code>'Z'</code></td><td>1</td><td>90</td><td>chữ hoa</td></tr>
-<tr><td><code>'A'</code></td><td>1</td><td>65</td><td>chữ hoa</td></tr>
-<tr><td><code>'b'</code></td><td>0</td><td>98</td><td>ví dụ trên slide</td></tr>
-<tr><td><code>'7'</code></td><td>0</td><td>55</td><td>chữ số không có hoa/thường</td></tr>
-<tr><td><code>' '</code></td><td>0</td><td>32</td><td>ký tự trắng</td></tr>
-<tr><td><code>'?'</code></td><td>0</td><td>63</td><td>dấu câu</td></tr>
+<tr><th>c</th><th><code>isupper(c)</code></th><th>ASCII code</th><th>Note</th></tr>
+<tr><td><code>'Z'</code></td><td>1</td><td>90</td><td>an uppercase letter</td></tr>
+<tr><td><code>'A'</code></td><td>1</td><td>65</td><td>an uppercase letter</td></tr>
+<tr><td><code>'b'</code></td><td>0</td><td>98</td><td>the example on the slide</td></tr>
+<tr><td><code>'7'</code></td><td>0</td><td>55</td><td>digits have no case</td></tr>
+<tr><td><code>' '</code></td><td>0</td><td>32</td><td>whitespace</td></tr>
+<tr><td><code>'?'</code></td><td>0</td><td>63</td><td>punctuation</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;        /* slide ghi &lt;stdlib.h&gt; */
@@ -1151,14 +1151,14 @@ int main() {
 <li><strong>The slide's example</strong> — <code>char c = ' ';</code> prints <code>is whitespace</code> (the leading space is the invisible <code>%c</code>). This slide has the correct <code>#include &lt;ctype.h&gt;</code>.</li>
 </ul>
 <table>
-<tr><th>c</th><th><code>isspace(c)</code></th><th><code>isblank(c)</code></th><th>Tên</th></tr>
-<tr><td><code>' '</code></td><td>1</td><td>1</td><td>dấu cách</td></tr>
+<tr><th>c</th><th><code>isspace(c)</code></th><th><code>isblank(c)</code></th><th>Name</th></tr>
+<tr><td><code>' '</code></td><td>1</td><td>1</td><td>space</td></tr>
 <tr><td><code>'\\t'</code></td><td>1</td><td>1</td><td>tab ngang</td></tr>
-<tr><td><code>'\\n'</code></td><td>1</td><td>0</td><td>xuống dòng</td></tr>
-<tr><td><code>'\\r'</code></td><td>1</td><td>0</td><td>về đầu dòng</td></tr>
+<tr><td><code>'\\n'</code></td><td>1</td><td>0</td><td>newline</td></tr>
+<tr><td><code>'\\r'</code></td><td>1</td><td>0</td><td>carriage return</td></tr>
 <tr><td><code>'\\f'</code></td><td>1</td><td>0</td><td>sang trang</td></tr>
-<tr><td><code>'\\v'</code></td><td>1</td><td>0</td><td>tab dọc</td></tr>
-<tr><td><code>'a'</code> / <code>'7'</code> / <code>'!'</code></td><td>0</td><td>0</td><td>không phải khoảng trắng</td></tr>
+<tr><td><code>'\\v'</code></td><td>1</td><td>0</td><td>vertical tab</td></tr>
+<tr><td><code>'a'</code> / <code>'7'</code> / <code>'!'</code></td><td>0</td><td>0</td><td>not whitespace</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;
@@ -1211,13 +1211,13 @@ int main() {
 <li><strong>The classic use: case-insensitive comparison</strong> — <code>if (tolower(a) == tolower(b))</code> compares two characters ignoring case, in one line, correctly, without touching either variable.</li>
 </ul>
 <table>
-<tr><th>c</th><th><code>tolower(c)</code> (mã)</th><th>Ký tự ra</th><th>Có đổi không</th></tr>
-<tr><td><code>'A'</code> (65)</td><td>97</td><td><code>'a'</code></td><td>✔ đổi</td></tr>
-<tr><td><code>'Z'</code> (90)</td><td>122</td><td><code>'z'</code></td><td>✔ đổi</td></tr>
-<tr><td><code>'a'</code> (97)</td><td>97</td><td><code>'a'</code></td><td>giữ nguyên</td></tr>
-<tr><td><code>'5'</code> (53)</td><td>53</td><td><code>'5'</code></td><td>giữ nguyên</td></tr>
-<tr><td><code>' '</code> (32)</td><td>32</td><td><code>' '</code></td><td>giữ nguyên</td></tr>
-<tr><td><code>'!'</code> (33)</td><td>33</td><td><code>'!'</code></td><td>giữ nguyên</td></tr>
+<tr><th>c</th><th><code>tolower(c)</code> (mã)</th><th>Output character</th><th>Changed?</th></tr>
+<tr><td><code>'A'</code> (65)</td><td>97</td><td><code>'a'</code></td><td>✔ changed</td></tr>
+<tr><td><code>'Z'</code> (90)</td><td>122</td><td><code>'z'</code></td><td>✔ changed</td></tr>
+<tr><td><code>'a'</code> (97)</td><td>97</td><td><code>'a'</code></td><td>unchanged</td></tr>
+<tr><td><code>'5'</code> (53)</td><td>53</td><td><code>'5'</code></td><td>unchanged</td></tr>
+<tr><td><code>' '</code> (32)</td><td>32</td><td><code>' '</code></td><td>unchanged</td></tr>
+<tr><td><code>'!'</code> (33)</td><td>33</td><td><code>'!'</code></td><td>unchanged</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;
@@ -1269,13 +1269,13 @@ int main() {
 <li><strong>One subtle guarantee</strong> — <code>toupper(tolower(c))</code> equals <code>toupper(c)</code> for every ASCII character, and the pair is a clean round trip for letters. For non-letters both functions are the identity, which is what makes chaining them safe.</li>
 </ul>
 <table>
-<tr><th>c</th><th><code>toupper(c)</code> (mã)</th><th>Ký tự ra</th><th>Có đổi không</th></tr>
-<tr><td><code>'a'</code> (97)</td><td>65</td><td><code>'A'</code></td><td>✔ đổi</td></tr>
-<tr><td><code>'b'</code> (98)</td><td>66</td><td><code>'B'</code></td><td>✔ đổi</td></tr>
-<tr><td><code>'Z'</code> (90)</td><td>90</td><td><code>'Z'</code></td><td>giữ nguyên</td></tr>
-<tr><td><code>'7'</code> (55)</td><td>55</td><td><code>'7'</code></td><td>giữ nguyên</td></tr>
-<tr><td><code>' '</code> (32)</td><td>32</td><td><code>' '</code></td><td>giữ nguyên</td></tr>
-<tr><td><code>'!'</code> (33)</td><td>33</td><td><code>'!'</code></td><td>giữ nguyên</td></tr>
+<tr><th>c</th><th><code>toupper(c)</code> (mã)</th><th>Output character</th><th>Changed?</th></tr>
+<tr><td><code>'a'</code> (97)</td><td>65</td><td><code>'A'</code></td><td>✔ changed</td></tr>
+<tr><td><code>'b'</code> (98)</td><td>66</td><td><code>'B'</code></td><td>✔ changed</td></tr>
+<tr><td><code>'Z'</code> (90)</td><td>90</td><td><code>'Z'</code></td><td>unchanged</td></tr>
+<tr><td><code>'7'</code> (55)</td><td>55</td><td><code>'7'</code></td><td>unchanged</td></tr>
+<tr><td><code>' '</code> (32)</td><td>32</td><td><code>' '</code></td><td>unchanged</td></tr>
+<tr><td><code>'!'</code> (33)</td><td>33</td><td><code>'!'</code></td><td>unchanged</td></tr>
 </table>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 #include &lt;ctype.h&gt;
@@ -1359,12 +1359,12 @@ int main(void)
 }</code></pre>
 <p class="dap-an">✅ Compiled with <code>cc -Wall -std=c99 ex1.c -o ex1</code> and run against five inputs. Real output:</p>
 <table>
-<tr><th>Nhập</th><th>Dòng phân loại</th><th>Dòng đổi hoa/thường</th></tr>
+<tr><th>Nhập</th><th>Classification line</th><th>Case-conversion line</th></tr>
 <tr><td><code>K</code></td><td>'K' is an uppercase letter.</td><td>'K' -&gt; 'k'</td></tr>
 <tr><td><code>q</code></td><td>'q' is a lowercase letter.</td><td>'q' -&gt; 'Q'</td></tr>
-<tr><td><code>7</code></td><td>'7' is a digit.</td><td>(không in — đúng yêu cầu)</td></tr>
-<tr><td><code>@</code></td><td>'@' is none of these (code 64).</td><td>(không in)</td></tr>
-<tr><td><code>(dấu cách)</code></td><td>' ' is none of these (code 32).</td><td>(không in)</td></tr>
+<tr><td><code>7</code></td><td>'7' is a digit.</td><td>(not printed, as required)</td></tr>
+<tr><td><code>@</code></td><td>'@' is none of these (code 64).</td><td>(not printed)</td></tr>
+<tr><td><code>(space)</code></td><td>' ' is none of these (code 32).</td><td>(not printed)</td></tr>
 </table>
 <p class="meo">💡 Two upgrades worth doing yourself. (a) Wrap the whole body in <code>while ((c = getchar()) != EOF)</code> and it classifies an entire typed line, one character per line of output. (b) Replace the conditional operator with <code>c = isupper(c) ? tolower(c) : toupper(c);</code> and print <code>c</code> — same answer, and it forces you to remember that these functions return rather than modify.</p>`,
         `<p class="y-chinh">🎯 Đề bài, chép đúng từng chữ: đọc một ký tự rồi xác định (1) nó là chữ số, chữ hoa, chữ thường, hay không thuộc nhóm nào; và (2) nếu là chữ cái thì đổi nó sang <strong>trường hợp ngược lại</strong> (hoa thành thường và ngược lại).</p>
@@ -1428,11 +1428,11 @@ int main(void)
 <li><strong>What comes next in this same deck</strong> — slides 31–65: types of input, buffered vs unbuffered, <code>getchar()</code>, clearing the keyboard buffer, <code>scanf</code>, and input validation. That second half is where <code>ctype.h</code> stops being an exercise and becomes the tool you use every day.</li>
 </ul>
 <table>
-<tr><th>Header</th><th>Phải thuộc</th><th>Bẫy hay dính</th></tr>
-<tr><td><code>stdlib.h</code></td><td><code>abs</code>, <code>rand</code>, <code>srand</code>, <code>RAND_MAX</code></td><td>quên <code>srand</code>, hoặc gọi trong vòng lặp</td></tr>
-<tr><td><code>math.h</code></td><td><code>floor</code> <code>ceil</code> <code>round</code> <code>trunc</code> <code>sqrt</code> <code>pow</code></td><td>dùng <code>^</code>, quên <code>-lm</code>, nhầm <code>abs</code>/<code>fabs</code></td></tr>
-<tr><td><code>time.h</code></td><td><code>time</code>, <code>difftime</code>, <code>clock</code>, <code>CLOCKS_PER_SEC</code></td><td>chia nguyên khi đổi nhịp ra giây</td></tr>
-<tr><td><code>ctype.h</code></td><td>7 hàm <code>is…</code> + <code>tolower</code>/<code>toupper</code></td><td>so <code>== 1</code>; quên gán lại kết quả</td></tr>
+<tr><th>Header</th><th>Must know</th><th>Common trap</th></tr>
+<tr><td><code>stdlib.h</code></td><td><code>abs</code>, <code>rand</code>, <code>srand</code>, <code>RAND_MAX</code></td><td>quên <code>srand</code>, or calling it inside a loop</td></tr>
+<tr><td><code>math.h</code></td><td><code>floor</code> <code>ceil</code> <code>round</code> <code>trunc</code> <code>sqrt</code> <code>pow</code></td><td>dùng <code>^</code>, quên <code>-lm</code>, confusing <code>abs</code>/<code>fabs</code></td></tr>
+<tr><td><code>time.h</code></td><td><code>time</code>, <code>difftime</code>, <code>clock</code>, <code>CLOCKS_PER_SEC</code></td><td>integer division when turning ticks into seconds</td></tr>
+<tr><td><code>ctype.h</code></td><td>7 hàm <code>is…</code> + <code>tolower</code>/<code>toupper</code></td><td>so <code>== 1</code>; forgetting to assign the result back</td></tr>
 </table>
 <p class="dap-an">✅ Every claim in this summary was checked by compiling and running code, not by reading the slides: the random formula was hammered 200 000 times (min 6, max 100), the nine <code>math.h</code> results were printed at full precision, <code>CLOCKS_PER_SEC</code> was measured as 1000000 here against the slide's 1000 for Dev-C++, and the nine <code>ctype.h</code> functions were tabulated over sixteen different characters.</p>
 <p class="meo">💡 Before the Q&amp;A, do this self-test on one sheet of paper: write from memory the header each of these lives in — <code>sqrt</code>, <code>abs</code>, <code>fabs</code>, <code>rand</code>, <code>time</code>, <code>toupper</code>, <code>isdigit</code>, <code>pow</code>. Getting <code>abs</code> and <code>fabs</code> into different headers is the one that separates a pass from a distinction on this topic.</p>`,

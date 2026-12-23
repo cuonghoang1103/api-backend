@@ -8,19 +8,19 @@
  * phần Nest cần (legacy + metadata), liên kết chéo sang đó cho cú pháp.
  */
 import G11 from '../giang/nst-01-1.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'typescript', bai: 'typescript-14-4-decorators', title: 'TypeScript 14.4 — Decorator', sub: 'Cú pháp decorator chuẩn TC39, context có kiểu, khi nào cần bước build. Bài này không dạy lại phần đó.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-2-dinh-tuyen', title: 'Node.js 5.2 — Định tuyến trong Express', sub: 'Router mini ở cuối bài làm đúng việc app.get() làm, chỉ khác cách khai báo.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'typescript', bai: 'typescript-14-4-decorators', title: 'TypeScript 14.4 — Decorator', sub: 'The TC39 standard decorator syntax, typed contexts, when a build step is needed. This lesson does not repeat that part.|||Cú pháp decorator chuẩn TC39, context có kiểu, khi nào cần bước build. Bài này không dạy lại phần đó.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-2-dinh-tuyen', title: 'Node.js 5.2 — Routing: params, query and Router|||Node.js 5.2 — Định tuyến trong Express', sub: 'The mini router at the end of this lesson does the same job as app.get(); only the declaration differs.|||Router mini ở cuối bài làm đúng việc app.get() làm, chỉ khác cách khai báo.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'TypeScript Handbook — Decorators (experimental)', 'experimentalDecorators, thứ tự đánh giá, decorator tham số, emitDecoratorMetadata.', 'https://www.typescriptlang.org/docs/handbook/decorators.html'),
-  nguon('📦', 'rbuckton/reflect-metadata', 'Thư viện polyfill Reflect.defineMetadata / getMetadata mà Nest dùng.', 'https://github.com/rbuckton/reflect-metadata'),
-  nguon('📘', 'NestJS Docs — Custom decorators', 'Nest tự mô tả: decorator là khái niệm cốt lõi, dựng trên metadata.', 'https://docs.nestjs.com/custom-decorators'),
+  nguon('📘', 'TypeScript Handbook — Decorators (experimental)', 'experimentalDecorators, evaluation order, parameter decorators, emitDecoratorMetadata.|||experimentalDecorators, thứ tự đánh giá, decorator tham số, emitDecoratorMetadata.', 'https://www.typescriptlang.org/docs/handbook/decorators.html'),
+  nguon('📦', 'rbuckton/reflect-metadata', 'The Reflect.defineMetadata / getMetadata polyfill library that Nest uses.|||Thư viện polyfill Reflect.defineMetadata / getMetadata mà Nest dùng.', 'https://github.com/rbuckton/reflect-metadata'),
+  nguon('📘', 'NestJS Docs — Custom decorators', 'Nest in its own words: decorators are a core concept, built on metadata.|||Nest tự mô tả: decorator là khái niệm cốt lõi, dựng trên metadata.', 'https://docs.nestjs.com/custom-decorators'),
 ].join('\n');
 const MA_THUTU = "// Decorator chạy LÚC NÀO? In ra từng bước.\nconsole.log('1. trước khi định nghĩa class');\n\nfunction Ghi(nhan: string) {\n  console.log(`2. gọi hàm tạo decorator: ${nhan}`);\n  return (target: any, key?: string) => {\n    console.log(`3. decorator chạy: ${nhan} trên ${key ?? target.name}`);\n  };\n}\n\n@Ghi('class')\nclass MonAn {\n  @Ghi('phương thức nau') nau() { return 'phở'; }\n  @Ghi('phương thức don') don() { return 'dọn bàn'; }\n}\n\nconsole.log('4. class đã định nghĩa xong — chưa có đối tượng nào');\nconst m = new MonAn();\nconsole.log('5. new MonAn() →', m.nau());";
 const OUT_THUTU = "$ npx tsc && node dist/thu-tu.js\n1. trước khi định nghĩa class\n2. gọi hàm tạo decorator: phương thức nau\n3. decorator chạy: phương thức nau trên nau\n2. gọi hàm tạo decorator: phương thức don\n3. decorator chạy: phương thức don trên don\n2. gọi hàm tạo decorator: class\n3. decorator chạy: class trên MonAn\n4. class đã định nghĩa xong — chưa có đối tượng nào\n5. new MonAn() → phở";
@@ -118,8 +118,8 @@ export default {
 <li>Nest 12 still needs <code>experimentalDecorators</code>; standard TC39 decorators reject parameter decorators (TS1206).</li>
 <li>Routes, DI, pipes and filters in Nest are "read the labels, then act" — you built a 62-line version yourself.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -198,8 +198,8 @@ ${NGUON}
 <li>Nest 12 vẫn cần <code>experimentalDecorators</code>; decorator chuẩn TC39 từ chối decorator tham số (TS1206).</li>
 <li>Route, DI, pipe, filter trong Nest đều là "đọc nhãn rồi hành động" — bạn vừa tự dựng một bản 62 dòng.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -3,7 +3,7 @@
  * Output THẬT: Node 18.20 / 20.20 / 22.23 / 24.22 (ảnh node:*-alpine), Node 22.22 máy nhà, jsonwebtoken 9.0.3, dotenv 17.4.2, git 2.55 (core.autocrlf),
  * Docker (node:22-alpine, eclipse-temurin:25-jdk), JDK 25, MySQL 8.4 — scratchpad/dbg/lab/ch9/c92 (o-92-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { VAN_TAY as VT_MA, PHIEN_BAN, ENV_APP, CAU_HINH, JWT_AB, C92_ENV, C92_CRLF, VUNG, DU_LIEU_SQL } from './_ma-9.mjs';
 import { VAN_TAY, NODE, GROUPBY, ENV, CRLF, HOA, LOC_JAVA, LOC_SORT, DU_LIEU } from './_ra-9.mjs';
 
@@ -47,12 +47,12 @@ const BANG_SO_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'Node.js — Command-line API: --env-file', 'Thứ tự ưu tiên: biến đã có trong môi trường thắng giá trị trong tệp.', 'https://nodejs.org/api/cli.html'),
+  nguon('📘', 'Node.js — Command-line API: --env-file', 'Precedence: a variable already in the environment beats the value in the file.|||Thứ tự ưu tiên: biến đã có trong môi trường thắng giá trị trong tệp.', 'https://nodejs.org/api/cli.html'),
   nguon('📘', 'gitattributes — text, eol', '* text=auto, *.sh text eol=lf; git add --renormalize.', 'https://git-scm.com/docs/gitattributes'),
-  nguon('📘', 'Java SE 25 — String.toUpperCase()', 'Phụ thuộc locale; ví dụ tiếng Thổ Nhĩ Kỳ, khuyên dùng Locale.ROOT.', 'https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html'),
-  nguon('📘', 'MySQL 8.4 — utf8mb3', 'utf8 là bí danh của utf8mb3 (tối đa 3 byte) — dùng utf8mb4.', 'https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb3.html'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-2-thoi-gian', title: 'Bài 8.2 — Lỗi thời gian', sub: 'TZ, DST, toISOString lệch ngày — không nhắc lại ở đây.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-2-ket-qua-sai', title: 'Bài 7.2 — Truy vấn trả kết quả sai', sub: 'NULL, collation, JOIN — dạng "dữ liệu thật khác seed" trong SQL.', cta: 'Mở bài →' }),
+  nguon('📘', 'Java SE 25 — String.toUpperCase()', 'Locale-dependent; the Turkish example, and the advice to use Locale.ROOT.|||Phụ thuộc locale; ví dụ tiếng Thổ Nhĩ Kỳ, khuyên dùng Locale.ROOT.', 'https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html'),
+  nguon('📘', 'MySQL 8.4 — utf8mb3', 'utf8 is an alias of utf8mb3 (3 bytes at most); use utf8mb4.|||utf8 là bí danh của utf8mb3 (tối đa 3 byte) — dùng utf8mb4.', 'https://dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb3.html'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-2-thoi-gian', title: 'Lesson 8.2 — Time bugs: time zones, DST, month index 0, clock skew|||Bài 8.2 — Lỗi thời gian', sub: 'TZ, DST, toISOString shifting the date: not repeated here.|||TZ, DST, toISOString lệch ngày — không nhắc lại ở đây.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-7-2-ket-qua-sai', title: 'Lesson 7.2 — Wrong results: NULL logic, JOIN multiplying rows, GROUP BY, collation, timestamptz|||Bài 7.2 — Truy vấn trả kết quả sai', sub: 'NULL, collation, JOIN: the "real data differs from the seed" cases in SQL.|||NULL, collation, JOIN — dạng "dữ liệu thật khác seed" trong SQL.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -153,7 +153,7 @@ ${ra(DU_LIEU)}
 <li>Path case and locale differ between OSes: <code>git ls-files</code>, <code>Locale.ROOT</code>, explicit <code>Intl</code> locale, <code>LANG=C.UTF-8</code> in images.</li>
 <li>Test with real-shaped data: emoji, NULLs, longest values, volume.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -247,7 +247,7 @@ ${ra(DU_LIEU)}
 <li>Hoa/thường của đường dẫn và locale khác nhau giữa các hệ: <code>git ls-files</code>, <code>Locale.ROOT</code>, ghi rõ locale cho <code>Intl</code>, <code>LANG=C.UTF-8</code> trong ảnh.</li>
 <li>Thử với dữ liệu có hình dạng thật: emoji, NULL, giá trị dài nhất, khối lượng.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

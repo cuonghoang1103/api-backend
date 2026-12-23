@@ -5,19 +5,19 @@
  * câu "Invalid prisma.room.create() invocation"), dung (PrismaErrorFilter: 409 / 404 / 409; phân trang con trỏ 2+2+1, limit=1000000 ⇒ 400).
  * b64/bt-typeorm.ts: cùng bảng theo SQLSTATE 23505/23503 + EntityNotFoundError ⇒ 201, 409, 404.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'api-design', bai: 'api-3-1-offset', title: 'API Design 3.1 — Phân trang offset và vấn đề của nó', sub: 'Trùng dòng, trang sâu chậm — đo thật, bài này không đo lại.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-3-2-cursor', title: 'API Design 3.2 — Phân trang con trỏ làm cho đúng', sub: 'Con trỏ mờ, keyset — thiết kế hợp đồng của endpoint danh sách.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-12-2-bay-hinh-dang', title: 'Prisma ORM 12.2 — Bảy hình dáng hỏng hóc, phân biệt bằng mã lỗi', sub: 'Đủ các mã P1xxx/P2xxx và cách đọc chúng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-3-2-exception-filter', title: 'NestJS 3.2 — Exception filter', sub: 'Filter, @Catch và problem+json — phần nền của bài này.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-3-1-offset', title: 'API Design 3.1 — Offset pagination and its problems: limit, stable order, duplicates, deep pages|||API Design 3.1 — Phân trang offset và vấn đề của nó', sub: 'Duplicate rows, slow deep pages: measured for real, not measured again here.|||Trùng dòng, trang sâu chậm — đo thật, bài này không đo lại.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-3-2-cursor', title: 'API Design 3.2 — Cursor pagination done right: opaque cursors, keyset, constant-time deep pages|||API Design 3.2 — Phân trang con trỏ làm cho đúng', sub: 'Opaque cursors, keyset: designing the contract of a list endpoint.|||Con trỏ mờ, keyset — thiết kế hợp đồng của endpoint danh sách.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-12-2-bay-hinh-dang', title: 'Prisma ORM 12.2 — Seven failure shapes, told apart by their code|||Prisma ORM 12.2 — Bảy hình dáng hỏng hóc, phân biệt bằng mã lỗi', sub: 'All the P1xxx/P2xxx codes and how to read them.|||Đủ các mã P1xxx/P2xxx và cách đọc chúng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-3-2-exception-filter', title: 'NestJS 3.2 — Exception filter', sub: 'Filters, @Catch and problem+json: the base of this lesson.|||Filter, @Catch và problem+json — phần nền của bài này.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'OWASP API8:2023 — Security Misconfiguration', 'Thông báo lỗi chi tiết lộ ra ngoài là một mục của API8.', 'https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/'),
+  nguon('📘', 'OWASP API8:2023 — Security Misconfiguration', 'Detailed error messages leaking out are one item of API8.|||Thông báo lỗi chi tiết lộ ra ngoài là một mục của API8.', 'https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/'),
 ].join('\n');
 const MA_FILTER = "// prisma-error.filter.ts — lỗi Prisma đã biết ⇒ mã HTTP đúng, không lộ câu chữ nội bộ\nimport { ArgumentsHost, Catch, ExceptionFilter, HttpStatus, Logger } from '@nestjs/common';\nimport type { Response } from 'express';\nimport { Prisma } from '../generated/prisma/client.js';\n\nconst BANG: Record<string, [number, string, string]> = {\n  P2002: [HttpStatus.CONFLICT, 'UNIQUE_VIOLATION', 'Giá trị đã tồn tại'],\n  P2025: [HttpStatus.NOT_FOUND, 'NOT_FOUND', 'Không tìm thấy bản ghi'],\n  P2003: [HttpStatus.CONFLICT, 'STILL_REFERENCED', 'Bản ghi đang được tham chiếu'],\n  P2000: [HttpStatus.BAD_REQUEST, 'VALUE_TOO_LONG', 'Giá trị quá dài'],\n};\n\n@Catch(Prisma.PrismaClientKnownRequestError)\nexport class PrismaErrorFilter implements ExceptionFilter {\n  private readonly log = new Logger('PrismaErrorFilter');\n  catch(e: Prisma.PrismaClientKnownRequestError, host: ArgumentsHost) {\n    const res = host.switchToHttp().getResponse<Response>();\n    const map = BANG[e.code];\n    if (!map) {                                                  // mã lạ: 500, chi tiết chỉ vào log\n      this.log.error(`${e.code} ${e.message.split('\\n').filter(Boolean).at(-1)}`);\n      return res.status(500).type('application/problem+json').json({ status: 500, title: 'Internal Server Error' });\n    }\n    const [status, code, title] = map;\n    res.status(status).type('application/problem+json').json({ status, code, title });   // không gửi e.message ra ngoài\n  }\n}";
 const MA_APP = "class CreateRoomDto { @IsString() code: string; @IsInt() @Min(1) capacity: number; }\nclass PageQuery {\n  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limit = 20;     // trần 100: không ai kéo cả bảng\n  @IsOptional() @Type(() => Number) @IsInt() @Min(1) cursor?: number;          // id cuối của trang trước\n}\n\n@Controller()\nclass AppController {\n  constructor(private readonly db: PrismaService) {}\n  @Post('rooms') create(@Body() b: CreateRoomDto) { return this.db.room.create({ data: b }); }\n  @Get('rooms/:id') one(@Param('id', ParseIntPipe) id: number) { return this.db.room.findUniqueOrThrow({ where: { id } }); }\n  @Delete('rooms/:id') del(@Param('id', ParseIntPipe) id: number) { return this.db.room.delete({ where: { id } }); }\n  @Get('bookings') async page(@Query() q: PageQuery) {\n    const rows = await this.db.booking.findMany({\n      take: q.limit + 1, orderBy: { id: 'asc' },                              // lấy dư 1 để biết còn trang sau không\n      ...(q.cursor ? { cursor: { id: q.cursor }, skip: 1 } : {}),\n      select: { id: true, roomId: true, start: true },\n    });\n    const items = rows.slice(0, q.limit);\n    return { items, nextCursor: rows.length > q.limit ? items.at(-1)!.id : null };\n  }\n}";
@@ -106,8 +106,8 @@ export default {
 <li>Domain conflicts are best translated in the service into your own error codes.</li>
 <li>Lists: DTO with a hard limit ceiling, take limit + 1, cursor on a unique column.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -182,8 +182,8 @@ ${NGUON}
 <li>Xung đột nghiệp vụ nên dịch ngay trong service thành mã lỗi của riêng bạn.</li>
 <li>Danh sách: DTO có trần limit cứng, take limit + 1, con trỏ trên cột duy nhất.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

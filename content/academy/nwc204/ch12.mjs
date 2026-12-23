@@ -49,7 +49,7 @@ const L1 = {
       `<span class="eyebrow">NWC204 · Chapter 12 · Lesson 12.1 · FLM session 37 of 60 · CLO6, CLO9 · Cisco Module 13</span>
 <h2>The protocol whose only job is to complain</h2>
 <p class="lead">After this lesson you can name what ICMP is for and what it deliberately does not do, identify the three message types that every diagnostic tool is built on, and explain why a firewall rule saying "drop all ICMP" is harmless advice on IPv4 and a catastrophe on IPv6.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 37 — "12. ICMP · 12.1 ICMP Messages"; LO: CLO6, CLO9; ITU: T; tài liệu "Module 13: ICMP"</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 37 — "12. ICMP · 12.1 ICMP Messages"; LO: CLO6, CLO9; ITU: T; material "Module 13: ICMP"</p>
 <p><strong>Opening question.</strong> From a real server, <code>ping 172.17.99.99</code> — an address inside the machine's own docker0 subnet with nothing at it — produces this and nothing else:</p>
 <pre><code class="language-plaintext">2 packets transmitted, 0 received, 100% packet loss, time 1018ms</code></pre>
 <p>No "host unreachable", no error, just silence. But the textbook says ICMP has a Destination Unreachable message with a code specifically meaning "host unreachable". Why did nobody send it, and what does that tell you about how much you can trust a failed ping?</p>
@@ -238,7 +238,7 @@ const L1 = {
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — measure it rather than believe it</h3>
+      `<h3>🔍 Check it yourself — measure it rather than believe it</h3>
 <p>Every claim on the previous slides can be checked in one line on a machine you can log into.</p>
 <pre><code class="language-bash">ping -c 3 1.1.1.1                    # basic reachability, and read the TTL
 ping -c 2 -W 2 172.17.99.99          # an address in your own subnet with nothing at it
@@ -356,7 +356,7 @@ const L2 = {
       `<span class="eyebrow">NWC204 · Chapter 12 · Lesson 12.2 · FLM sessions 38, 39, 40 of 60 · CLO6, CLO9 · Cisco Module 13</span>
 <h2>Two tools, and knowing exactly what each one proves</h2>
 <p class="lead">After this lesson you can read a ping line and extract loss, latency, jitter and hop count from it; explain how traceroute works with no special protocol; recognise the two things in a trace that look like faults and are not; and find a path MTU black hole with two commands.</p>
-<p class="nhan">Nguồn: FLM · Syllabus 14520 · buổi 38 — "12.2 Ping and Traceroute Testing · 12.3 Integrate AI Tools for Explaining Concepts (Self Learning)"; buổi 39-40 — "Lab 2.3: Use Ping and Traceroute to Test Network Connectivity · Use AI Tools for Configuration and Troubleshooting"; tài liệu "13.3.2 Lab Manual (or 13.2.7 Packet Tracer, 13.3.1 Packet Tracer)"; ITU: U</p>
+<p class="nhan">Source: FLM · Syllabus 14520 · session 38 — "12.2 Ping and Traceroute Testing · 12.3 Integrate AI Tools for Explaining Concepts (Self Learning)"; sessions 39-40 — "Lab 2.3: Use Ping and Traceroute to Test Network Connectivity · Use AI Tools for Configuration and Troubleshooting"; material "13.3.2 Lab Manual (or 13.2.7 Packet Tracer, 13.3.1 Packet Tracer)"; ITU: U</p>
 <p><strong>Opening question.</strong> Here is a real trace, run from a production server:</p>
 <pre><code class="language-plaintext"> 1:  no reply
  2:  10.132.133.186      1.147ms
@@ -667,7 +667,7 @@ const L2 = {
     ),
 
     bi(
-      `<h3>🔍 Cách tự kiểm — the full sequence on a machine you own</h3>
+      `<h3>🔍 Check it yourself — the full sequence on a machine you own</h3>
 <pre><code class="language-bash">ping -c 3 1.1.1.1                   # reachability + TTL
 ping -c 3 8.8.8.8 && ping -c 3 google.com   # separates routing from DNS
 tracepath -n 1.1.1.1                # where the forward path goes
@@ -680,7 +680,7 @@ ping: local error: message too long, mtu=1500           # -s 1473 did not
 exit=0                                                   # reachable
 </code></pre>
 <div class="callout ok"><strong>What each result means.</strong> The pair of MTU tests brackets the path MTU exactly: the last size that worked plus 28 is the answer. The exit code makes ping scriptable — 0 reachable, 1 not. And if <code>8.8.8.8</code> succeeds while <code>google.com</code> fails, stop looking at the network: you have already found the layer.</div>
-<div class="callout warn"><strong>Kiểm bộ kiểm.</strong> Before trusting <code>tracepath</code> output, note which hops answered <em>after</em> a gap. A gap followed by answers proves the gap is silence, not a break. A gap followed by nothing at all is the only pattern that narrows anything — and even then, the destination may simply drop ICMP.</div>`,
+<div class="callout warn"><strong>Check the checker.</strong> Before trusting <code>tracepath</code> output, note which hops answered <em>after</em> a gap. A gap followed by answers proves the gap is silence, not a break. A gap followed by nothing at all is the only pattern that narrows anything — and even then, the destination may simply drop ICMP.</div>`,
       `<h3>🔍 Cách tự kiểm — chạy trọn bộ trên một máy của bạn</h3>
 <pre><code class="language-bash">ping -c 3 1.1.1.1                   # tới được không + TTL
 ping -c 3 8.8.8.8 && ping -c 3 google.com   # tách định tuyến khỏi DNS

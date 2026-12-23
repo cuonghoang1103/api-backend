@@ -430,7 +430,7 @@ const L51 = {
 <li><strong>Thêm quy tắc kinh nghiệm</strong> — test mỗi vòng lặp <strong>0 lần, 1 lần và nhiều lần</strong> (xem ô ★ bên dưới).</li>
 </ol>`],
     ]),
-    bi(`<h3>Ví dụ có lời giải · Worked example — measure it, do not guess it</h3>
+    bi(`<h3>Worked example — measure it, do not guess it</h3>
 <p>The discount rule "orders over 100 get 10 off" in Java — the same shape as slide 87 (an IF without ELSE):</p>
 <pre><code class="language-java">public static int discount(int total) {   // line 3
     int d = 0;                            // line 4
@@ -1032,7 +1032,7 @@ const L52 = {
 <tr><td>98 printSum</td><td>bậc thang IF / ELSE IF, không có ELSE cuối</td><td>2</td><td>3</td><td>2</td><td>3</td><td>3</td></tr>
 </tbody>
 </table></div>`),
-    bi(`<h3>Ví dụ có lời giải A · PE FA23 Question 2 — countCharacters(String)</h3>
+    bi(`<h3>Worked example A · PE FA23 Question 2 — countCharacters(String)</h3>
 <p><em>"Assuming you are assigned to conduct the component test for the method below, please design and create the minimum component test cases (Unit Test case) needed to achieve 100% statement coverage and 100% decision coverage."</em> The method, exactly as in the paper (line numbers as in the paper):</p>
 <pre><code class="language-java"> 3  public static HashMap&lt;String, Integer&gt; countCharacters(String input) {
  4      int upperCaseCount = 0;
@@ -1208,7 +1208,7 @@ PASS  UTCID01 (N) "Ab1@" -&gt; U1 L1 N1 S1  [the whole minimum set]
 <pre><code>cc-1     CharacterCounter.countCharacters  lines 18/18  branches 8/8 (100%)      &lt;- "Ab1@"
 cc-3     CharacterCounter.countCharacters  lines 17/18  branches 7/8 (88%)       &lt;- "A", "b", "1"
          missed: L14(1 branch missed) L17(not run)</code></pre>`),
-    bi(`<h3>Ví dụ có lời giải B · PE SP25 Question 3 — calculateRewardPoints (a discount-style method)</h3>
+    bi(`<h3>Worked example B · PE SP25 Question 3 — calculateRewardPoints (a discount-style method)</h3>
 <pre><code class="language-java">public int calculateRewardPoints(double bookingAmount, String customerType) {
     if (bookingAmount &lt; 0) {                         // D1
         return -1;
@@ -1320,7 +1320,7 @@ PASS  UTCID06 (B) -0.01, "Regular" -&gt; -1 (just below the boundary)
          missed: L7(1 branch missed) L10(not run)
 book-4   Booking.calculateRewardPoints  lines 7/7  branches 6/6 (100%)</code></pre>
 <p>Để ý "tất cả test đều pass" ở đây nghĩa là gì: UTCID08 và UTCID09 pass vì chúng ghi lại cái code <em>đang làm</em>. Khách "vip" viết thường có nên được 0 điểm không, loại khách null có nên làm sập chương trình không — đó là câu hỏi cho người nắm đặc tả; hãy nêu chúng thành issue trong bài làm.</p>`),
-    bi(`<h3>Ví dụ có lời giải C · PE SU24 (PE1) Question 2 — the personal-income-tax flowchart</h3>
+    bi(`<h3>Worked example C · PE SU24 (PE1) Question 2 — the personal-income-tax flowchart</h3>
 <p>The paper gives a flowchart, not code: <code>float fncPersonalIncomeTax(float sal, float te, int nod)</code> (salary, tax-exempt amount, number of dependents).</p>
 <p class="nhan">The flowchart, in order</p>
 <ol>

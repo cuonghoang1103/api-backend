@@ -5,19 +5,19 @@
  * Cache ở route; pipe lỗi vẫn bị interceptor thấy; timeout 408 nhưng handler vẫn chạy xong sau 500 ms; lần gọi 2 lấy cache, handler 1 lần),
  * bt.ts (Server-Timing header đặt trong tap).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'api-design', bai: 'api-9-1-server-cache', title: 'API Design 9.2 — Cache phía server với Redis', sub: 'Cache thật dùng chung nhiều tiến trình, và cơn dồn request khi khoá hết hạn.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-1-log-co-cau-truc', title: 'Node.js 15.1 — Ba trụ cột quan sát', sub: 'Log, số đo, vết — interceptor đo thời gian là một nguồn số đo.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-9-1-server-cache', title: 'API Design 9.2 — Server-side caching with Redis — and the stampede when a key expires|||API Design 9.2 — Cache phía server với Redis', sub: 'A real cache shared by many processes, and the request stampede when a key expires.|||Cache thật dùng chung nhiều tiến trình, và cơn dồn request khi khoá hết hạn.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-15-1-log-co-cau-truc', title: 'Node.js 15.1 — Three pillars, and why console.log runs out|||Node.js 15.1 — Ba trụ cột quan sát', sub: 'Logs, metrics, traces: a timing interceptor is one source of metrics.|||Log, số đo, vết — interceptor đo thời gian là một nguồn số đo.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Interceptors', 'NestInterceptor, CallHandler, map/tap/catchError/timeout, ghi đè luồng.', 'https://docs.nestjs.com/interceptors'),
-  nguon('📘', 'RxJS — Observable', 'Observable lười: không chạy cho tới khi có subscribe.', 'https://rxjs.dev/guide/observable'),
-  nguon('📘', 'MDN — Server-Timing', 'Header cho DevTools hiện thời gian xử lý phía server.', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server-Timing'),
+  nguon('📘', 'NestJS Docs — Interceptors', 'NestInterceptor, CallHandler, map/tap/catchError/timeout, overriding the stream.|||NestInterceptor, CallHandler, map/tap/catchError/timeout, ghi đè luồng.', 'https://docs.nestjs.com/interceptors'),
+  nguon('📘', 'RxJS — Observable', 'Observables are lazy: nothing runs until someone subscribes.|||Observable lười: không chạy cho tới khi có subscribe.', 'https://rxjs.dev/guide/observable'),
+  nguon('📘', 'MDN — Server-Timing', 'The header that lets DevTools show server-side processing time.|||Header cho DevTools hiện thời gian xử lý phía server.', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server-Timing'),
 ].join('\n');
 const MA_RX = "// RxJS vừa đủ cho interceptor — chạy bằng node, không cần Nest\nimport { Observable, catchError, map, of, tap, throwError, timeout, firstValueFrom, delay } from 'rxjs';\n\n// Observable = \"công thức\" phát giá trị; CHƯA chạy cho tới khi có người subscribe\nconst handler = new Observable<number>((sub) => { console.log('  [handler] bắt đầu chạy'); sub.next(42); sub.complete(); });\nconsole.log('1) đã tạo Observable — chưa có dòng [handler] nào');\nconst kq = handler.pipe(\n  tap((v) => console.log('  [tap] nhìn thấy', v, '— không đổi giá trị')),\n  map((v) => ({ data: v })),\n);\nconsole.log('2) đã pipe — vẫn chưa chạy');\nconsole.log('3) subscribe →', JSON.stringify(await firstValueFrom(kq)));\n\nconst loi = throwError(() => new Error('DB sập'));\nconsole.log('4) catchError →', JSON.stringify(await firstValueFrom(loi.pipe(catchError((e) => of({ loi: e.message }))))));\ntry { await firstValueFrom(of('chậm').pipe(delay(300), timeout(100))); }\ncatch (e: any) { console.log('5) timeout(100) với nguồn chậm 300 ms →', e.name); }";
 const OUT_RX = "1) đã tạo Observable — chưa có dòng [handler] nào\n2) đã pipe — vẫn chưa chạy\n  [handler] bắt đầu chạy\n  [tap] nhìn thấy 42 — không đổi giá trị\n3) subscribe → {\"data\":42}\n4) catchError → {\"loi\":\"DB sập\"}\n5) timeout(100) với nguồn chậm 300 ms → TimeoutError";
@@ -104,8 +104,8 @@ export default {
 <li>Returning <code>of(x)</code> without <code>next.handle()</code> skips the handler — that is how caching works.</li>
 <li>Middleware for every HTTP request; interceptors when you need the handler or its result.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -179,8 +179,8 @@ ${NGUON}
 <li>Trả <code>of(x)</code> mà không gọi <code>next.handle()</code> là bỏ qua handler — cache hoạt động như thế.</li>
 <li>Middleware cho mọi request HTTP; interceptor khi cần biết handler hoặc kết quả của nó.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

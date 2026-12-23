@@ -6,13 +6,13 @@
  * bookings.service.spec.ts 2 test xanh với đồng hồ cố định (Vitest 4.1.12 máy nhà).
  */
 import G28 from '../giang/nst-02-8.mjs';
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: '0.2 — Dự án xuyên suốt', sub: 'Bảng mốc từng chương và rubric dự án cuối.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-1-6-moc-du-an', title: '1.6 — Mốc dự án 1', sub: 'Điểm xuất phát của mốc này: một tài nguyên trong bộ nhớ.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: '0.2 — The course project: pick a topic, and the lab-booking capstone|||0.2 — Dự án xuyên suốt', sub: 'The milestone table by chapter and the final project rubric.|||Bảng mốc từng chương và rubric dự án cuối.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-1-6-moc-du-an', title: '1.6 — Project milestone 1: skeleton and first resource of your topic|||1.6 — Mốc dự án 1', sub: 'Where this milestone starts: one in-memory resource.|||Điểm xuất phát của mốc này: một tài nguyên trong bộ nhớ.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const CAY = `src/
@@ -94,7 +94,7 @@ export default {
 <div class="callout ok">
 <p><strong>Self-check before committing:</strong> the app starts; the graph has no cycle; no provider appears in two modules; removing an export breaks startup with "can't resolve" (try it once, then revert); the new test passes with a fixed clock.</p>
 </div>
-${THE}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Dự án</span>
@@ -134,7 +134,7 @@ ${THE}
 <div class="callout ok">
 <p><strong>Tự kiểm trước khi commit:</strong> ứng dụng khởi động được; đồ thị không có vòng; không provider nào nằm ở hai module; bỏ một export thì khởi động lỗi "can't resolve" (thử một lần rồi hoàn lại); test mới xanh với đồng hồ cố định.</p>
 </div>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

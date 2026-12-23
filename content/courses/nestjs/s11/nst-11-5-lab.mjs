@@ -4,21 +4,21 @@
  * tải bằng lab/c11/k115.mjs (autocannon 9.0.0, 20 kết nối) trong lúc restart theo 3 cách ⇒ lab/c11/o/115-*.txt.
  * Ghép: gen.mjs rồi ghep.sh 115 nst-11-5-lab.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'docker', bai: 'dk-10-5-nginx-lap-rap', title: 'Docker 10.5 — nginx đứng trước, và cả cái file', sub: 'nginx reverse proxy nói chung.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-11-4-cap-nhat-quay-lui', title: 'Docker 11.4 — Cập nhật, CI/CD, và quay lui', sub: 'Chiến lược cập nhật trên một máy.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-11-2-health', title: 'NestJS 11.2 — Health check và tắt êm', sub: 'Thứ tự hook và grace — lab này kiểm nó dưới tải thật.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-7-5-throttler-helmet', title: 'NestJS 7.5 — Throttler', sub: 'Nơi giới hạn 100/phút được thêm — lab này thấy nó nhân đôi khi có hai bản.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-10-5-nginx-lap-rap', title: 'Docker 10.5 — nginx in front, and the whole file|||Docker 10.5 — nginx đứng trước, và cả cái file', sub: 'nginx as a reverse proxy in general.|||nginx reverse proxy nói chung.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-11-4-cap-nhat-quay-lui', title: 'Docker 11.4 — Updates, CI/CD, and rollback|||Docker 11.4 — Cập nhật, CI/CD, và quay lui', sub: 'Update strategies on a single machine.|||Chiến lược cập nhật trên một máy.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-11-2-health', title: 'NestJS 11.2 — Health checks with @nestjs/terminus, graceful shutdown and readiness|||NestJS 11.2 — Health check và tắt êm', sub: 'Hook order and grace periods; this lab checks them under real load.|||Thứ tự hook và grace — lab này kiểm nó dưới tải thật.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-7-5-throttler-helmet', title: 'NestJS 7.5 — Throttler', sub: 'Where the 100/minute limit was added; this lab sees it double with two instances.|||Nơi giới hạn 100/phút được thêm — lab này thấy nó nhân đôi khi có hai bản.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'nginx docs — ngx_http_upstream_module (server … resolve)', 'Từ 1.27.3 bản OSS có tham số resolve + zone: hỏi lại DNS cho tên upstream.', 'https://nginx.org/en/docs/http/ngx_http_upstream_module.html#resolve'),
-  nguon('📘', 'nginx docs — proxy_next_upstream', 'Request không idempotent (POST…) không được chuyển sang server khác sau khi đã gửi đi.', 'https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'),
-  nguon('📘', 'HAProxy docs — option httpchk, retries, option redispatch', 'Kiểm sức khoẻ chủ động và thử lại sang server khác.', 'https://docs.haproxy.org/3.2/configuration.html'),
+  nguon('📘', 'nginx docs — ngx_http_upstream_module (server … resolve)', 'Since 1.27.3 the OSS build has the resolve parameter + zone: DNS is asked again for upstream names.|||Từ 1.27.3 bản OSS có tham số resolve + zone: hỏi lại DNS cho tên upstream.', 'https://nginx.org/en/docs/http/ngx_http_upstream_module.html#resolve'),
+  nguon('📘', 'nginx docs — proxy_next_upstream', 'Non-idempotent requests (POST…) are not passed to another server once they have been sent.|||Request không idempotent (POST…) không được chuyển sang server khác sau khi đã gửi đi.', 'https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_next_upstream'),
+  nguon('📘', 'HAProxy docs — option httpchk, retries, option redispatch', 'Active health checks and retrying on another server.|||Kiểm sức khoẻ chủ động và thử lại sang server khác.', 'https://docs.haproxy.org/3.2/configuration.html'),
 ].join('\n');
 const MA_COMPOSE = "# compose.yaml — lab-booking chạy như production trên một máy: db, redis, migrate (chạy một lần), 2 bản API, worker, nginx\n# Chạy: echo \"JWT_SECRET=$(openssl rand -base64 33)\" > .env && docker compose up -d --build --wait\nname: nst-lb\nx-app: &app\n  image: ${IMAGE:-lab-booking:local}\n  restart: unless-stopped\n  stop_grace_period: 20s            # > SHUTDOWN_GRACE_MS + thời gian request dài nhất; hết hạn Docker mới SIGKILL\n  environment: &env\n    NODE_ENV: production\n    DATABASE_URL: postgresql://lab:lab@db:5432/lab\n    REDIS_URL: redis://redis:6379\n    JWT_SECRET: ${JWT_SECRET:?đặt JWT_SECRET trong .env}\n    TRUST_PROXY: 1\n    LOG_LEVEL: info\n    RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-100}\n  depends_on:\n    migrate: { condition: service_completed_successfully }\n    redis: { condition: service_healthy }\n\nservices:\n  db:\n    image: postgres:16\n    environment: { POSTGRES_USER: lab, POSTGRES_PASSWORD: lab, POSTGRES_DB: lab }\n    volumes: [pgdata:/var/lib/postgresql/data]\n    healthcheck: { test: [CMD, pg_isready, -U, lab], interval: 2s, timeout: 3s, retries: 20 }\n  redis:\n    image: redis:7-alpine\n    healthcheck: { test: [CMD, redis-cli, ping], interval: 2s, timeout: 3s, retries: 20 }\n  migrate:\n    build: { context: ., target: migrate }\n    environment: { DATABASE_URL: postgresql://lab:lab@db:5432/lab }\n    depends_on: { db: { condition: service_healthy } }\n    restart: 'no'\n  api1: &api\n    <<: *app\n    build: { context: ., target: runtime }\n    environment:                    # ${…} trong mapping { … } làm vỡ YAML ⇒ dạng khối\n      <<: *env\n      APP_ROLE: api\n      SHUTDOWN_GRACE_MS: ${GRACE:-3000}\n    healthcheck:\n      test: [CMD, wget, -qO-, http://127.0.0.1:3000/health/ready]\n      interval: 2s\n      timeout: 2s\n      retries: 3\n      start_period: 20s\n  api2: *api\n  worker:\n    <<: *app\n    command: [node, dist/main-worker.js]\n    environment: { <<: *env, APP_ROLE: worker }\n  lb:\n    image: nginx:1.29-alpine\n    volumes: [./lb/nginx.conf:/etc/nginx/nginx.conf:ro]\n    ports: ['127.0.0.1:42150:80']\n    depends_on: { api1: { condition: service_healthy }, api2: { condition: service_healthy } }\n  lbh:                              # bài 11.5: cùng vai trò với lb nhưng kiểm /health/ready chủ động\n    image: haproxy:3.2-alpine\n    volumes: [./lb/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro]\n    ports: ['127.0.0.1:42151:80']\n    depends_on: { api1: { condition: service_healthy }, api2: { condition: service_healthy } }\nvolumes: { pgdata: {} }";
 const MA_NGINX = "# nginx.conf — một cổng vào, hai bản API. Bản đang tắt từ chối kết nối ⇒ nginx thử bản kia (proxy_next_upstream)\nworker_processes 1;\nevents { worker_connections 1024; }\nhttp {\n  access_log off;\n  # tên api1/api2 chỉ được phân giải MỘT lần lúc nginx khởi động — container tạo lại có IP mới ⇒ nginx gửi vào IP chết (502).\n  # resolver = DNS nội bộ của Docker; 'resolve' + zone (nginx OSS ≥ 1.27.3) ⇒ hỏi lại DNS theo valid=.\n  resolver 127.0.0.11 valid=2s ipv6=off;\n  upstream api {\n    zone api 64k;\n    server api1:3000 resolve max_fails=1 fail_timeout=5s;\n    server api2:3000 resolve max_fails=1 fail_timeout=5s;\n    keepalive 16;\n  }\n  map $http_upgrade $ket_noi { default upgrade; '' ''; }\n  server {\n    listen 80;\n    location /health/ { return 404; }                 # chi tiết sức khoẻ chỉ cho mạng nội bộ, không ra ngoài\n    location / {\n      proxy_pass http://api;\n      proxy_http_version 1.1;\n      proxy_set_header Connection $ket_noi;            # rỗng ⇒ giữ keep-alive tới upstream; \"upgrade\" ⇒ WebSocket\n      proxy_set_header Upgrade $http_upgrade;\n      proxy_set_header Host $host;\n      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n      proxy_set_header X-Request-Id $request_id;\n      proxy_next_upstream error timeout http_502 http_503;\n      proxy_connect_timeout 2s;\n    }\n  }\n}";
@@ -156,8 +156,8 @@ docker compose up -d --no-deps --force-recreate worker
 <li>One at a time + <code>resolve</code>: GET 0 errors. POST via nginx 7–21 × 502; HAProxy with readiness checks 0.</li>
 <li>Write retries need idempotency keys, not <code>non_idempotent</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -253,8 +253,8 @@ docker compose up -d --no-deps --force-recreate worker
 <li>Thay lần lượt + <code>resolve</code>: GET 0 lỗi. POST qua nginx 7–21 × 502; HAProxy có kiểm readiness: 0.</li>
 <li>Thử lại lệnh ghi cần khoá idempotency, không phải <code>non_idempotent</code>.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

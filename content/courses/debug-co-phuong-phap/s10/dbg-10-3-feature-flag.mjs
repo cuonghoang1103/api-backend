@@ -3,7 +3,7 @@
  * Output THẬT: Node 22.22 (co.mjs chia nhóm theo SHA-256, công tắc ngắt đọc lại tệp mỗi giây), nginx 1.27 trọng số 19:1 + reload,
  * mô phỏng 8 máy kiểu Knight Capital 2012 — scratchpad/dbg/lab/ch10/node/c103.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { CO, CHIA_NHOM, APP103, CONG_TAC, NGINX_CANARY, CANARY_COMPOSE, K_CU, K_MOI, K_TRIEN_KHAI } from './_ma-10.mjs';
 import { CHIA_NHOM as RA_CHIA_NHOM, CONG_TAC as RA_CONG_TAC, CANARY, KNIGHT } from './_ra-10.mjs';
 
@@ -29,13 +29,13 @@ const BANG_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'Martin Fowler / Pete Hodgson — Feature Toggles', 'Bốn loại cờ (release, experiment, ops, permission) và chi phí giữ cờ.', 'https://martinfowler.com/articles/feature-toggles.html'),
-  nguon('📘', 'Google SRE Workbook — Canarying Releases', 'Canary là một phép thử: so nhóm canary với nhóm đối chứng cùng lúc.', 'https://sre.google/workbook/canarying-releases/'),
-  nguon('📘', 'OpenFeature', 'Chuẩn mở (CNCF) cho API feature flag, cắm được Unleash, flagd, LaunchDarkly…', 'https://openfeature.dev/'),
-  nguon('🧯', 'SEC — Knight Capital, lệnh xử phạt 16/10/2013 (34-70694)', 'Một trong tám máy không được deploy; cờ cũ được tái dùng kích hoạt mã Power Peg chết; ~460 triệu USD trong 45 phút.', 'https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf'),
-  lienKet({ khoa: 'incident-response', bai: 'ir-6-2-cam-mau', title: 'Incident Response 6.2 — Cầm máu: feature flag, chế độ chỉ đọc, chuyển lưu lượng', sub: 'Khi nào dùng cần gạt nào trong lúc chỉ huy sự cố.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-0-9-bat-dau-khi-khong-co', title: 'Bắt đầu tại đây (2/2) — Gỡ lỗi không phương pháp', sub: 'Knight Capital đã kể ở mục 0; ở đây là tái hiện cơ chế.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-3-cache', title: 'Bài 8.3 — Cache và "bản cũ vẫn chạy"', sub: '/health có commit hash: cách biết máy nào đang chạy gì.', cta: 'Mở bài →' }),
+  nguon('📘', 'Martin Fowler / Pete Hodgson — Feature Toggles', 'Four kinds of flag (release, experiment, ops, permission) and the cost of keeping them.|||Bốn loại cờ (release, experiment, ops, permission) và chi phí giữ cờ.', 'https://martinfowler.com/articles/feature-toggles.html'),
+  nguon('📘', 'Google SRE Workbook — Canarying Releases', 'A canary is an experiment: compare the canary group with a control group at the same time.|||Canary là một phép thử: so nhóm canary với nhóm đối chứng cùng lúc.', 'https://sre.google/workbook/canarying-releases/'),
+  nguon('📘', 'OpenFeature', 'An open standard (CNCF) for the feature-flag API; it plugs into Unleash, flagd, LaunchDarkly…|||Chuẩn mở (CNCF) cho API feature flag, cắm được Unleash, flagd, LaunchDarkly…', 'https://openfeature.dev/'),
+  nguon('🧯', 'SEC — Knight Capital, the penalty order of 16/10/2013 (34-70694)|||SEC — Knight Capital, lệnh xử phạt 16/10/2013 (34-70694)', 'One of eight machines was not deployed; a reused old flag activated dead Power Peg code; about 460 million USD in 45 minutes.|||Một trong tám máy không được deploy; cờ cũ được tái dùng kích hoạt mã Power Peg chết; ~460 triệu USD trong 45 phút.', 'https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf'),
+  lienKet({ khoa: 'incident-response', bai: 'ir-6-2-cam-mau', title: 'Incident Response 6.2 — Stopping the bleeding: feature flags, read-only mode, traffic shifting|||Incident Response 6.2 — Cầm máu: feature flag, chế độ chỉ đọc, chuyển lưu lượng', sub: 'Which lever to pull when, while commanding an incident.|||Khi nào dùng cần gạt nào trong lúc chỉ huy sự cố.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-0-9-bat-dau-khi-khong-co', title: 'Start here (2/2) — Debugging without a method|||Bắt đầu tại đây (2/2) — Gỡ lỗi không phương pháp', sub: 'Knight Capital was told in section 0; here we reproduce the mechanism.|||Knight Capital đã kể ở mục 0; ở đây là tái hiện cơ chế.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-3-cache', title: 'Lesson 8.3 — Stale state: "I fixed it but it still fails" — browser, CDN, Redis, old builds|||Bài 8.3 — Cache và "bản cũ vẫn chạy"', sub: '/health has the commit hash: how to know which machine runs what.|||/health có commit hash: cách biết máy nào đang chạy gì.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -123,7 +123,7 @@ ${BANG_EN}
 <li>Never reuse a flag; remove flags and dead code; check every instance's version before switching on.</li>
 <li>Know what each lever undoes — rolling back code does not roll back flags or data.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -204,7 +204,7 @@ ${BANG_VI}
 <li>Không tái dùng cờ; gỡ cờ và mã chết; kiểm phiên bản của mọi instance trước khi bật.</li>
 <li>Biết mỗi cần gạt gỡ được gì — rollback mã không rollback cờ hay dữ liệu.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

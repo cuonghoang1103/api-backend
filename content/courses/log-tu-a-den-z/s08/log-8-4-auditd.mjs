@@ -144,7 +144,7 @@ ${nguon('📘', 'auditd.conf(5)', 'max_log_file, num_logs, disk_full_action', 'h
 ${nguon('🧰', 'Neo23x0/auditd', 'Community rule set — read before using', 'https://github.com/Neo23x0/auditd')}
 ${nguon('🛡', 'MITRE ATT&CK T1562.012', 'Disable or Modify Linux Audit System', 'https://attack.mitre.org/techniques/T1562/012/')}
 ${nguon('🛡', 'MITRE ATT&CK T1548.003', 'Sudo and Sudo Caching', 'https://attack.mitre.org/techniques/T1548/003/')}
-${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-14-3-leo-thang', title: 'Lesson 14.3 — Privilege escalation in logs', sub: 'auditd + auth.log + Windows 4672 together' })}
+${lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-14-3-leo-thang', title: 'Lesson 14.3 — Privilege escalation in logs', sub: 'auditd + auth.log + Windows 4672 together', cta: 'Open lesson' })}
 </div>
 
 <div class="ml-vi">

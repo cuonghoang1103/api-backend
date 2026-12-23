@@ -8,7 +8,7 @@
  * Nguồn (GET 200, 24/11/2026): Wikipedia Samy (computer worm); Prisma docs aggregation/relation queries; PostgreSQL docs ddl-constraints;
  * Unicode UAX #15.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const SCHEMA = `/// Bình luận: thuộc MỘT bài và MỘT người viết (hai quan hệ 1-n). Xoá bài ⇒ CSDL tự xoá bình luận (ON DELETE CASCADE),
 /// không cần vòng lặp xoá trong mã. Phẳng (không trả lời lồng nhau) — cố tình, xem bài 5.1.
@@ -334,17 +334,17 @@ $ docker exec fsp-pg psql -U chiase -tAc "SELECT count(*) FROM comments WHERE po
 0`;
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-7-4-quan-he-va-n-plus-1', title: 'Node.js 7.4 — Quan hệ, và bẫy N+1 đo bằng số thật', sub: 'Bài khái niệm gốc về N+1, đo trên PostgreSQL.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-2-n-cong-1', title: 'Prisma ORM 9.2 — N+1 ở đủ mọi dạng', sub: 'include, vòng lặp, Promise.all — từng dạng một, chuyên sâu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-3-2-khoa-ngoai', title: 'PostgreSQL 3.2 — Khoá ngoại & toàn vẹn tham chiếu', sub: 'CASCADE, RESTRICT, NO ACTION, SET NULL.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-7-4-recursive-cte', title: 'PostgreSQL 7.4 — CTE đệ quy: đi qua cây phân cấp', sub: 'Khi nào cần bình luận lồng nhiều tầng, đọc cây thế nào.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-7-4-quan-he-va-n-plus-1', title: 'Node.js 7.4 — Relations, and the N+1 problem measured|||Node.js 7.4 — Quan hệ, và bẫy N+1 đo bằng số thật', sub: 'The original concept lesson on N+1, measured on PostgreSQL.|||Bài khái niệm gốc về N+1, đo trên PostgreSQL.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-9-2-n-cong-1', title: 'Prisma ORM 9.2 — N+1 in all its forms|||Prisma ORM 9.2 — N+1 ở đủ mọi dạng', sub: 'include, loops, Promise.all, each one in depth.|||include, vòng lặp, Promise.all — từng dạng một, chuyên sâu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-3-2-khoa-ngoai', title: 'PostgreSQL 3.2 — Foreign keys & referential integrity|||PostgreSQL 3.2 — Khoá ngoại & toàn vẹn tham chiếu', sub: 'CASCADE, RESTRICT, NO ACTION, SET NULL.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-7-4-recursive-cte', title: 'PostgreSQL 7.4 — Recursive CTEs: walking a hierarchy|||PostgreSQL 7.4 — CTE đệ quy: đi qua cây phân cấp', sub: 'When deeply nested comments are needed, and how to read the tree.|||Khi nào cần bình luận lồng nhiều tầng, đọc cây thế nào.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'Wikipedia — Samy (computer worm)', 'MySpace 04/10/2005: mã độc giấu trong nội dung hồ sơ người dùng, hơn một triệu người chạy nó trong 20 giờ.', 'https://en.wikipedia.org/wiki/Samy_(computer_worm)'),
-  nguon('📘', 'Prisma — Aggregation, grouping, and summarizing', '_count, groupBy và cách đếm bản ghi quan hệ.', 'https://www.prisma.io/docs/orm/prisma-client/queries/aggregation-grouping-summarizing'),
+  nguon('📘', 'Wikipedia — Samy (computer worm)', 'MySpace, 04/10/2005: malicious code hidden in profile content; more than a million people ran it within 20 hours.|||MySpace 04/10/2005: mã độc giấu trong nội dung hồ sơ người dùng, hơn một triệu người chạy nó trong 20 giờ.', 'https://en.wikipedia.org/wiki/Samy_(computer_worm)'),
+  nguon('📘', 'Prisma — Aggregation, grouping, and summarizing', '_count, groupBy and how to count related records.|||_count, groupBy và cách đếm bản ghi quan hệ.', 'https://www.prisma.io/docs/orm/prisma-client/queries/aggregation-grouping-summarizing'),
   nguon('📘', 'PostgreSQL — Constraints (Foreign Keys)', 'ON DELETE CASCADE / RESTRICT / NO ACTION / SET NULL.', 'https://www.postgresql.org/docs/current/ddl-constraints.html'),
-  nguon('📘', 'Unicode — UAX #15 Unicode Normalization Forms', 'NFC và NFD: cùng một chữ, khác số code point.', 'https://unicode.org/reports/tr15/'),
+  nguon('📘', 'Unicode — UAX #15 Unicode Normalization Forms', 'NFC and NFD: the same text, a different number of code points.|||NFC và NFD: cùng một chữ, khác số code point.', 'https://unicode.org/reports/tr15/'),
 ].join('\n');
 
 const MERMAID = `erDiagram
@@ -463,7 +463,7 @@ export default {
 <h3>On a real job</h3>
 <p>N+1 is the performance finding you will meet most often in outsourcing code reviews, in every stack: Hibernate lazy collections, Entity Framework navigation properties, Prisma loops. It rarely shows on the developer's laptop and appears on the customer's staging server with real data. What makes you useful in that ticket: show the query count per request (like our <code>· 22 sql</code> log), show the generated SQL, propose the batched version, and attach before/after numbers measured on a realistic volume. Also expect the reverse: a senior asking "did you check what <code>_count</code> generates?" — now you have.</p>
 
-${spring(false, 'JPA maps the same relations with <code>@ManyToOne</code> on <code>Comment</code> and <code>@OneToMany(mappedBy…)</code> on <code>Post</code>; <code>cascade = CascadeType.REMOVE</code> in JPA is done by Hibernate in memory (one DELETE per child) — prefer <code>ON DELETE CASCADE</code> in the Flyway migration. N+1 in Spring usually comes from lazy collections; fix with a batch query or <code>@EntityGraph</code>, and turn on Hibernate statistics to count queries.', [
+${spring(true, 'JPA maps the same relations with <code>@ManyToOne</code> on <code>Comment</code> and <code>@OneToMany(mappedBy…)</code> on <code>Post</code>; <code>cascade = CascadeType.REMOVE</code> in JPA is done by Hibernate in memory (one DELETE per child) — prefer <code>ON DELETE CASCADE</code> in the Flyway migration. N+1 in Spring usually comes from lazy collections; fix with a batch query or <code>@EntityGraph</code>, and turn on Hibernate statistics to count queries.', [
   ['sb-6-3-quan-he-jpa', 'Spring Boot 6.3 — Relations: @ManyToOne, @OneToMany, @ManyToMany'],
   ['sb-7-1-n-cong-1', 'Spring Boot 7.1 — The N+1 problem: detect and fix'],
   ['sb-6-4-jpql-query', 'Spring Boot 6.4 — Queries: JPQL, @Query, projections and pagination'],
@@ -512,8 +512,8 @@ ${spring(false, 'JPA maps the same relations with <code>@ManyToOne</code> on <co
 <li>Count comments for a page in one batch query; Prisma 7's <code>_count</code> in a list scans the whole comments table.</li>
 <li>Count queries per request and read the SQL — then test with realistic volume.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -657,8 +657,8 @@ ${spring(false, 'JPA ánh xạ cùng các quan hệ này bằng <code>@ManyToOne
 <li>Đếm bình luận cho cả trang bằng một truy vấn theo lô; <code>_count</code> của Prisma 7 trong danh sách quét cả bảng comments.</li>
 <li>Đếm truy vấn mỗi request và đọc SQL — rồi thử với lượng dữ liệu thật.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

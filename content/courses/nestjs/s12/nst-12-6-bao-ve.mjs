@@ -4,17 +4,17 @@
  * Output THẬT (máy nhà, Node 22.22, Nest 12.6.0, @nestjs/throttler 6.8.0, ioredis 5.11.1, Redis 7.4, PostgreSQL 16): lab/c12 —
  * ../chay-demo.sh, ../redis-chet.sh ⇒ lab/c12/o/126-*.txt. Ghép: gen.mjs rồi ghep.sh 126 nst-12-6-bao-ve.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-7-5-throttler-helmet', title: 'NestJS 7.5 — Throttler theo email', sub: 'Bộ đếm đăng nhập mà mục 2 quyết định "đóng" khi Redis hỏng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-11-2-health', title: 'NestJS 11.2 — Liveness, readiness', sub: 'Câu hỏi mở cuối mục 2: readiness có nên hỏi Redis?', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-12-7-phong-van', title: 'NestJS 12.7 — Câu hỏi phỏng vấn', sub: 'Sau buổi bảo vệ là buổi phỏng vấn — cùng chất liệu.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-7-5-throttler-helmet', title: 'NestJS 7.5 — Throttler theo email', sub: 'The login counter that section 2 decides to "fail closed" when Redis is down.|||Bộ đếm đăng nhập mà mục 2 quyết định "đóng" khi Redis hỏng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-11-2-health', title: 'NestJS 11.2 — Liveness, readiness', sub: 'The open question at the end of section 2: should readiness ask Redis?|||Câu hỏi mở cuối mục 2: readiness có nên hỏi Redis?', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-12-7-phong-van', title: 'NestJS 12.7 — NestJS interview questions (with model answers)|||NestJS 12.7 — Câu hỏi phỏng vấn', sub: 'After the defense comes the interview: the same material.|||Sau buổi bảo vệ là buổi phỏng vấn — cùng chất liệu.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const NGUON = [
-  nguon('🕵️', 'Laxman Muthiyah (14/07/2019) — How I Could Have Hacked Any Instagram Account', 'Vượt giới hạn tốc độ bằng request đồng thời từ 1000 máy.', 'https://thezerohack.com/hack-any-instagram'),
+  nguon('🕵️', 'Laxman Muthiyah (14/07/2019) — How I Could Have Hacked Any Instagram Account', 'Beating a rate limit with simultaneous requests from 1,000 machines.|||Vượt giới hạn tốc độ bằng request đồng thời từ 1000 máy.', 'https://thezerohack.com/hack-any-instagram'),
 ].join('\n');
 const MA_DEMO = "#!/usr/bin/env bash\n# demo.sh — kịch bản demo 7 phút trước hội đồng, mỗi bước MỘT lệnh, in đúng thứ cần nói. Cần: stack đang chạy + seed.\n#   U=http://127.0.0.1:42150 MK=<SEED_PASSWORD> HOPTHU=\"docker compose exec -T redis redis-cli LRANGE hopthu 0 -1\" ./cham/demo.sh\nset -u\nU=${U:-http://127.0.0.1:42150}; MK=${MK:?đặt MK}; HOPTHU=${HOPTHU:-true}\nJ='content-type: application/json'\ntok() { curl -s $U/auth/login -H \"$J\" -d \"{\\\"email\\\":\\\"$1\\\",\\\"password\\\":\\\"$MK\\\"}\" | node -pe 'JSON.parse(require(\"fs\").readFileSync(0)).accessToken'; }\nbuoc() { printf '\\n── %s\\n' \"$*\"; }\nngan() { node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d).on(\"end\",()=>{const j=JSON.parse(s);const k=process.argv.slice(1);console.log(JSON.stringify(Array.isArray(j)?j.map(x=>Object.fromEntries(k.map(t=>[t,x[t]]))):Object.fromEntries(k.filter(t=>t in j).map(t=>[t,j[t]]))))})' \"$@\"; }\nNGAY=2027-09-$(printf '%02d' $(( $(date +%s) / 60 % 28 + 1 )))\nREG() { curl -s $U/auth/register -H \"$J\" -d \"{\\\"email\\\":\\\"$1@fpt.edu.vn\\\",\\\"password\\\":\\\"$MK\\\",\\\"studentCode\\\":\\\"$2\\\"}\" >/dev/null; }\nDUOI=$(date +%s | tail -c 5); REG binh$DUOI SE18$DUOI\nAN=$(tok an.se170001@fpt.edu.vn); BINH=$(tok binh$DUOI@fpt.edu.vn); GV=$(tok gv.lan@fpt.edu.vn); AD=$(tok admin@fpt.edu.vn)\nDAT() { curl -s -w '\\n' $U/bookings -H \"$J\" -H \"authorization: Bearer $1\" -d \"{\\\"roomId\\\":1,\\\"start\\\":\\\"${NGAY}T$2:00+07:00\\\",\\\"end\\\":\\\"${NGAY}T$3:00+07:00\\\",\\\"attendees\\\":12$4}\"; }\n\nbuoc \"1. Phòng và giờ mở cửa (công khai)\"\ncurl -s $U/rooms | ngan code capacity managerId open close\nbuoc \"2. An đặt AL-201 09:00–11:00 ⇒ CHỜ DUYỆT\"\nR=$(DAT \"$AN\" 09:00 11:00 \"\"); echo \"$R\" | ngan id status start end\nID=$(echo \"$R\" | node -pe 'JSON.parse(require(\"fs\").readFileSync(0)).id')\nbuoc \"3. Bình đặt chồng 10:00–12:00 ⇒ 409 (PostgreSQL EXCLUDE chặn, không phải if trong mã)\"\nDAT \"$BINH\" 10:00 12:00 \"\" | ngan status type detail\nbuoc \"4. Bình gửi kèm status/userId (mass assignment) ⇒ 400\"\nDAT \"$BINH\" 13:00 14:00 ',\"status\":\"APPROVED\",\"userId\":1' | ngan status errors\nbuoc \"5. Bình xem / huỷ lịch của An ⇒ 404 (không lộ lịch có tồn tại)\"\ncurl -s $U/bookings/$ID -H \"authorization: Bearer $BINH\" | ngan status detail\ncurl -s -X DELETE $U/bookings/$ID -H \"authorization: Bearer $BINH\" | ngan status detail\nbuoc \"6. Giảng viên phụ trách duyệt ⇒ 200; worker gửi email qua hàng đợi\"\ncurl -s -X PATCH $U/bookings/$ID/approve -H \"authorization: Bearer $GV\" | ngan id status\nsleep 1; $HOPTHU | grep \"#$ID \" || true\nbuoc \"7. Admin thu hẹp giờ 10:00–21:00 ⇒ lịch của An ra ngoài giờ: không bị huỷ, An được báo\"\ncurl -s -X PUT $U/rooms/1/hours -H \"$J\" -H \"authorization: Bearer $AD\" -d '{\"open\":\"10:00\",\"close\":\"21:00\"}' | ngan code open close ngoaiGioMoi\nsleep 1; $HOPTHU | grep \"#$ID \" || true\ncurl -s -X PUT $U/rooms/1/hours -H \"$J\" -H \"authorization: Bearer $AD\" -d '{\"open\":\"07:00\",\"close\":\"21:00\"}' >/dev/null";
 const OUT_DEMO = "── 1. Phòng và giờ mở cửa (công khai)\n[{\"code\":\"AL-201\",\"capacity\":30,\"managerId\":2,\"open\":\"07:00\",\"close\":\"21:00\"},{\"code\":\"BE-105\",\"capacity\":24,\"managerId\":null,\"open\":\"07:00\",\"close\":\"21:00\"},{\"code\":\"GA-310\",\"capacity\":40,\"managerId\":null,\"open\":\"07:00\",\"close\":\"21:00\"}]\n── 2. An đặt AL-201 09:00–11:00 ⇒ CHỜ DUYỆT\n{\"id\":1,\"status\":\"PENDING\",\"start\":\"2027-09-18T02:00:00.000Z\",\"end\":\"2027-09-18T04:00:00.000Z\"}\n── 3. Bình đặt chồng 10:00–12:00 ⇒ 409 (PostgreSQL EXCLUDE chặn, không phải if trong mã)\n{\"status\":409,\"type\":\"https://lab-booking.example/errors/BOOKING_CONFLICT\",\"detail\":\"khung giờ đã có người đặt\"}\n── 4. Bình gửi kèm status/userId (mass assignment) ⇒ 400\n{\"status\":400,\"errors\":[\"property status should not exist\",\"property userId should not exist\"]}\n── 5. Bình xem / huỷ lịch của An ⇒ 404 (không lộ lịch có tồn tại)\n{\"status\":404,\"detail\":\"không có lịch 1\"}\n{\"status\":404,\"detail\":\"không có lịch 1\"}\n── 6. Giảng viên phụ trách duyệt ⇒ 200; worker gửi email qua hàng đợi\n{\"id\":1,\"status\":\"APPROVED\"}\nan.se170001@fpt.edu.vn | Lịch #1 (phòng AL-201) đã được duyệt\n── 7. Admin thu hẹp giờ 10:00–21:00 ⇒ lịch của An ra ngoài giờ: không bị huỷ, An được báo\n{\"code\":\"AL-201\",\"open\":\"10:00\",\"close\":\"21:00\",\"ngoaiGioMoi\":[1]}\nan.se170001@fpt.edu.vn | Lịch #1 (phòng AL-201) đã được duyệt\nan.se170001@fpt.edu.vn | Phòng AL-201 đổi giờ mở cửa 10:00–21:00: lịch #1 nằm ngoài giờ mới, hãy đổi hoặc huỷ";
@@ -129,8 +129,8 @@ ${bangRub(false)}
 <li>Redis down made every request 500; now reads and bookings work, login is 503 by design.</li>
 <li>Fifteen panel questions with evidence-based answers; self-grade before they do.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -198,8 +198,8 @@ ${bangRub(true)}
 <li>Redis chết từng làm mọi request trả 500; giờ xem và đặt lịch vẫn chạy, đăng nhập 503 có chủ đích.</li>
 <li>Mười lăm câu hội đồng hay hỏi, trả lời bằng bằng chứng; tự chấm trước khi hội đồng chấm.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

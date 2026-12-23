@@ -184,7 +184,7 @@ const c3 = doc('jst301-3-1-kango-hanviet', '3.1 — Sino-Japanese vocabulary (�
   âm Hán-Việt: "đại trượng phu" -&gt; nghĩa hoàn toàn KHÁC nghĩa dùng thực tế
   nghĩa thực tế: "không sao", "ổn", "được đấy" (an toàn/ổn thỏa)
 </code></pre>
-<div class="callout"><span class="badge">Nguyên tắc</span> Âm Hán-Việt là điểm khởi đầu tốt để đoán nghĩa, KHÔNG phải quy tắc dịch chắc chắn — luôn kiểm tra nghĩa thực dùng và tự nhiên hoá bằng từ thuần Việt khi cần.</div>`,
+<div class="callout"><span class="badge">Principle</span> Âm Hán-Việt là điểm khởi đầu tốt để đoán nghĩa, KHÔNG phải quy tắc dịch chắc chắn — luôn kiểm tra nghĩa thực dùng và tự nhiên hoá bằng từ thuần Việt khi cần.</div>`,
     `<span class="eyebrow">JST301 · Chương 3 · Bài 3.1</span>
 <h2>Dịch từ Hán-Nhật (漢語) &amp; tương ứng Hán-Việt</h2>
 <p class="lead">Cả tiếng Nhật lẫn tiếng Việt đều vay mượn rất nhiều từ vựng từ chữ Hán (漢字). Nhiều từ Hán-Nhật (<strong>漢語, kango</strong>) ánh xạ gần như trực tiếp sang âm Hán-Việt tương ứng — một lối tắt hữu ích, nhưng cũng là cái bẫy.</p>
@@ -318,7 +318,7 @@ Translation:
   "Thứ Hai tuần sau, từ 9 giờ sẽ tiến hành kiểm tra cắt điện toàn bộ tòa nhà.
    Kính mong Quý khách/anh chị hợp tác."
 </code></pre>
-<div class="callout"><span class="badge">Nguyên tắc</span> Văn bản đời sống/công sở ưu tiên TÍN + ĐẠT (đúng thông tin, đọc tự nhiên theo văn phong hành chính Việt) hơn là dịch sát câu chữ từng công thức xã giao.</div>`,
+<div class="callout"><span class="badge">Principle</span> Văn bản đời sống/công sở ưu tiên TÍN + ĐẠT (đúng thông tin, đọc tự nhiên theo văn phong hành chính Việt) hơn là dịch sát câu chữ từng công thức xã giao.</div>`,
     `<span class="eyebrow">JST301 · Chương 5 · Bài 5.1</span>
 <h2>Dịch văn bản đời sống, thông tin &amp; công sở</h2>
 <h3>Câu mở đầu email công việc là công thức, không phải câu cần dịch sát nghĩa</h3>
@@ -378,7 +378,7 @@ Translation: "Chính phủ đã công bố dự thảo ngân sách năm tài kh�
 輸出入 (ゆしゅつにゅう, yushutsunyū)   -&gt; xuất nhập khẩu
 株式会社 (かぶしきがいしゃ)            -&gt; công ty cổ phần
 </code></pre>
-<div class="callout"><span class="badge">Nguyên tắc</span> Với báo chí/kinh tế: (1) dựng lại ngữ pháp bị nén trong tiêu đề, (2) cân nhắc chủ động hoá câu bị động cho tự nhiên, (3) dùng đúng thuật ngữ chuyên ngành đã chuẩn hoá, không tự sáng tạo.</div>`,
+<div class="callout"><span class="badge">Principle</span> Với báo chí/kinh tế: (1) dựng lại ngữ pháp bị nén trong tiêu đề, (2) cân nhắc chủ động hoá câu bị động cho tự nhiên, (3) dùng đúng thuật ngữ chuyên ngành đã chuẩn hoá, không tự sáng tạo.</div>`,
     `<span class="eyebrow">JST301 · Chương 6 · Bài 6.1</span>
 <h2>Dịch văn bản báo chí, kinh tế &amp; thương mại</h2>
 <h3>Tiêu đề báo nén ngữ pháp thành chuỗi danh từ</h3>

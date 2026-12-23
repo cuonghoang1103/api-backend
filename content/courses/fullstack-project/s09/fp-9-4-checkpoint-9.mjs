@@ -5,7 +5,7 @@
  * down/up vì fetch của Node dùng lại kết nối keep-alive đã chết (UND_ERR_SOCKET). Lần 2: 20/21 — checkpoint-8 so git diff với
  * HEAD nên báo trượt oan khi src/ có thay đổi chưa commit ⇒ so với ảnh chụp diff trước khi cài lỗi. Lần 3: 21/21.
  */
-import { lienKet, spring } from '../_chung.mjs';
+import { lienKet, spring, ve } from '../_chung.mjs';
 
 const SCRIPT = `// Checkpoint 9 — cả ChiaSe chạy bằng MỘT lệnh "docker compose up" trên một BẢN CHÉP SẠCH (không node_modules, không dist,
 // không .env của máy dev): dựng ảnh, migrate, chuẩn bị kho, rồi kiểm qua ĐÚNG MỘT cổng trình duyệt thấy (41830) như người
@@ -407,10 +407,10 @@ Checkpoint 9: 21/21 tiêu chí đạt`;
 
 
 const THE = [
-  lienKet({ khoa: 'docker', bai: 'dk-9-3-thu-tu-khoi-dong', title: 'Docker 9.3 — depends_on, healthcheck, thứ tự khởi động', sub: 'Vì sao --wait chỉ tin được khi mọi dịch vụ có healthcheck.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'docker', bai: 'dk-11-4-cap-nhat-quay-lui', title: 'Docker 11.4 — Cập nhật, CI/CD, và quay lui', sub: 'Chương 10–11 của dự án đi đúng đường này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-6-deploy-hong-quay-lui', title: 'Node.js 17.6 — Khi deploy nói dối', sub: 'Build cũ, smoke test — kiểm thứ người dùng thấy.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'github-actions', bai: 'ga-0-1-may-toi-chay-duoc', title: 'GitHub Actions 0.1 — "Máy tôi chạy được" không phải một bằng chứng', sub: 'Chương 10: chạy checkpoint này trên mỗi pull request.', cta: 'Mở khoá →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-9-3-thu-tu-khoi-dong', title: 'Docker 9.3 — depends_on, healthchecks, start order|||Docker 9.3 — depends_on, healthcheck, thứ tự khởi động', sub: 'Why --wait can only be trusted when every service has a healthcheck.|||Vì sao --wait chỉ tin được khi mọi dịch vụ có healthcheck.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-11-4-cap-nhat-quay-lui', title: 'Docker 11.4 — Updates, CI/CD, and rollback|||Docker 11.4 — Cập nhật, CI/CD, và quay lui', sub: 'Chapters 10–11 of the project follow exactly this path.|||Chương 10–11 của dự án đi đúng đường này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-17-6-deploy-hong-quay-lui', title: 'Node.js 17.6 — When the deploy lies: stale builds, smoke tests, rollback|||Node.js 17.6 — Khi deploy nói dối', sub: 'Stale builds, smoke tests: checking what users see.|||Build cũ, smoke test — kiểm thứ người dùng thấy.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'github-actions', bai: 'ga-0-1-may-toi-chay-duoc', title: 'GitHub Actions 0.1 — "It works on my machine" is not a claim you can check|||GitHub Actions 0.1 — "Máy tôi chạy được" không phải một bằng chứng', sub: 'Chapter 10: running this checkpoint on every pull request.|||Chương 10: chạy checkpoint này trên mỗi pull request.', cta: 'Open course →|||Mở khoá →' }),
 ].join('\n');
 
 export default {
@@ -491,7 +491,7 @@ node scripts/checkpoint-9.mjs            # + Checkpoint 8 (npm test, 8 planted b
 <li>Test the checker: a check that could never pass and a dead keep-alive connection were bugs in the script, not in ChiaSe.</li>
 <li>Checkers must not assume a clean working tree: compare with a snapshot, not with HEAD.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -565,7 +565,7 @@ node scripts/checkpoint-9.mjs            # + Checkpoint 8 (npm test, 8 lỗi cà
 <li>Kiểm bộ kiểm: một phép kiểm không bao giờ đạt và một kết nối keep-alive chết là lỗi của script, không phải của ChiaSe.</li>
 <li>Bộ kiểm không được giả định cây làm việc sạch: so với ảnh chụp, không so với HEAD.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

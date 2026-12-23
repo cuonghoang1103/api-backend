@@ -163,7 +163,7 @@ ${apDung([
 
 ${viecLabflow([
   [t('Compare your LabFlow AI <code>RAID</code> register and <code>requirements</code> page against the 1-to-1 ShopFlow mapping table above to confirm you understand the <em>underlying pattern</em> behind each LabFlow rule (not just memorized text).', 'Đối chiếu trang <code>RAID</code> và <code>requirements</code> của LabFlow AI với bảng ánh xạ 1-1 sang ShopFlow ở trên để chắc chắn bạn nắm <em>mẫu gốc</em> đằng sau từng luật của LabFlow chứ không học thuộc lòng.'), t('You can explain orally in 60 seconds how each of the 5 core LabFlow engineering patterns translates to an E-Commerce marketplace without opening notes.', 'Bạn nói trôi chảy trong 60 giây cách 5 mẫu kỹ thuật lõi của LabFlow chuyển sang sàn TMĐT mà không cần nhìn giấy.')],
-  [t('Keep the 7-Day Topic Pivot checklist ready for ', 'Giữ sẵn bảng Giao thức Đổi đề tài 7 ngày để thực hành trực tiếp trên CT Work ở ') + dm('dm5-12-lab', 'Lab 12.6') + t(' and the timed ', ' và bài thi thực hành có giờ ở ') + dm('dm5-12-de-cuoi', 'Đề cuối khoá 12.7') + '.', t('Ready to stand up a brand-new project skeleton in CT Work inside one lab session.', 'Sẵn sàng dựng bộ khung dự án mới tinh trên CT Work trong một buổi lab.')]
+  [t('Keep the 7-Day Topic Pivot checklist ready for ', 'Giữ sẵn bảng Giao thức Đổi đề tài 7 ngày để thực hành trực tiếp trên CT Work ở ') + dm('dm5-12-lab', 'Lab 12.6') + t(' and the timed ', ' và bài thi thực hành có giờ ở ') + dm('dm5-12-de-cuoi', t('Final exam 12.7', 'Đề cuối khoá 12.7')) + '.', t('Ready to stand up a brand-new project skeleton in CT Work inside one lab session.', 'Sẵn sàng dựng bộ khung dự án mới tinh trên CT Work trong một buổi lab.')]
 ], en)}
 
 ${phongVan([

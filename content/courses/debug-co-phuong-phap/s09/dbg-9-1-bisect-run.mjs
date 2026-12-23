@@ -3,7 +3,7 @@
  * Output THẬT: git 2.55, Node 22, Maven 3.9.11 + JDK 25 offline — kho sinh bằng script (labflow-bao-cao 498 commit, labflow-diem 64 commit),
  * scratchpad/dbg/lab/ch9/c91 (tao-repo*.mjs, kiem/, c91*.sh; o-91-*.txt). Lệnh bisect cơ bản đã dạy ở khoá git bài 2.4 — ở đây chỉ liên kết.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { TAO_REPO, KIEM_CSV, KIEM_SH, KIEM_124, KIEM_KILL, KIEM_TREO, C91_SH, TAO_JAVA, KIEM_MVN, KIEM_MVN_THO, J_TEST } from './_ma-9.mjs';
 import { DUNG, NGAY_THO, T124, T137, FP, LOG, REPLAY, TERMS, J_THO, J_DUNG } from './_ra-9.mjs';
 
@@ -28,10 +28,10 @@ const BANG_MA_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  lienKet({ khoa: 'git', bai: 'git-2-4-bisect', title: 'Khoá Git — Bài 2.4: git bisect', sub: 'good/bad/skip/reset, bisect thủ công — bài này không dạy lại phần đó.', cta: 'Mở bài →' }),
-  nguon('📘', 'git-bisect — tài liệu chính thức', 'Mã thoát 0 / 1–127 / 125 / còn lại huỷ; --first-parent; terms; replay.', 'https://git-scm.com/docs/git-bisect'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-3-khoanh-vung', title: 'Bài 1.3 — Khoanh vùng bằng chia đôi', sub: 'Cùng ý tưởng, áp dụng cho tầng, mã, dữ liệu.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-9-3-phu-thuoc', title: 'Bài 9.3 — Lỗi hồi quy do thư viện', sub: 'Khi lịch sử mã không đổi mà phiên bản thư viện đổi.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'git', bai: 'git-2-4-bisect', title: 'Git course — Lesson 2.4 — git bisect: binary search for the commit that broke it|||Khoá Git — Bài 2.4: git bisect', sub: 'good/bad/skip/reset, manual bisect: not repeated here.|||good/bad/skip/reset, bisect thủ công — bài này không dạy lại phần đó.', cta: 'Open lesson →|||Mở bài →' }),
+  nguon('📘', 'git-bisect — official documentation|||git-bisect — tài liệu chính thức', 'Exit code 0 / 1–127 / 125 / anything else aborts; --first-parent; terms; replay.|||Mã thoát 0 / 1–127 / 125 / còn lại huỷ; --first-parent; terms; replay.', 'https://git-scm.com/docs/git-bisect'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-3-khoanh-vung', title: 'Lesson 1.3 — Isolating: binary search across layers, code and data|||Bài 1.3 — Khoanh vùng bằng chia đôi', sub: 'The same idea applied to layers, code and data.|||Cùng ý tưởng, áp dụng cho tầng, mã, dữ liệu.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-9-3-phu-thuoc', title: 'Lesson 9.3 — Dependency regressions: lockfile diffs, npm ls, mvn dependency:tree|||Bài 9.3 — Lỗi hồi quy do thư viện', sub: 'When the code history has not changed but a library version has.|||Khi lịch sử mã không đổi mà phiên bản thư viện đổi.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -144,7 +144,7 @@ ${ra(TERMS)}
 <li>Maven returns 1 for compile errors too: <code>mvn compile || exit 125</code> before the test.</li>
 <li><code>--first-parent</code> answers "which PR"; <code>bisect log</code> is evidence for the ticket.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -250,7 +250,7 @@ ${ra(TERMS)}
 <li>Maven trả 1 cả khi lỗi biên dịch: <code>mvn compile || exit 125</code> trước khi chạy test.</li>
 <li><code>--first-parent</code> trả lời "PR nào"; <code>bisect log</code> là bằng chứng cho ticket.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -3,7 +3,7 @@
  * Output THẬT: psql 16.16 trên DB labflow (seed tất định của 7.1), Prisma 6.19.3 — scratchpad/dbg/lab/ch7
  * (tools/c72-null.sql, c72-join.sql, c72-chu-gio.sql, node/thu/null-prisma.ts, node/thu/tiem.mts; o-72-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { NULL as RA_NULL, NOT_IN, NULL_SUM, PRISMA_NULL, FANOUT, FANOUT_SUA, LEFT_WHERE, COUNT_SAO, COLLATE, TZ, TIEM } from './_ra-7.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -43,15 +43,15 @@ const BANG_NULL_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('🐘', 'PostgreSQL 16 — Comparison Functions and Operators', 'IS DISTINCT FROM, IS NULL và vì sao "= NULL" trả NULL.', 'https://www.postgresql.org/docs/16/functions-comparison.html'),
-  nguon('🐘', 'PostgreSQL 16 — Collation Support', 'Collation libc và ICU, khai báo theo cột, theo database, theo biểu thức.', 'https://www.postgresql.org/docs/16/collation.html'),
-  nguon('🐘', 'PostgreSQL 16 — Date/Time Types', 'timestamp vs timestamptz, AT TIME ZONE, ảnh hưởng của tham số TimeZone.', 'https://www.postgresql.org/docs/16/datatype-datetime.html'),
-  nguon('📘', 'Prisma ORM — Raw queries ($queryRaw, $queryRawUnsafe)', 'Tagged template tự tham số hoá; bản Unsafe ghép chuỗi — cảnh báo SQL injection.', 'https://www.prisma.io/docs/orm/prisma-client/using-raw-sql/raw-queries'),
-  nguon('🛡', 'CISA AA23-158A — CL0P exploits MOVEit Transfer SQL injection (CVE-2023-34362)', 'Một lỗi SQL injection trong phần mềm truyền tệp; hàng nghìn tổ chức bị lấy dữ liệu năm 2023.', 'https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a'),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-6-4-tong-hop-tren-join', title: 'PostgreSQL 6.4 — Tổng hợp trên JOIN: thuần hoá fan-out', sub: 'Đầy đủ các cách gộp trước khi JOIN, kèm bài tập.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-5-2-outer-join', title: 'PostgreSQL 5.2 — OUTER JOIN: giữ lại các dòng không khớp', sub: 'ON khác WHERE thế nào với LEFT JOIN — nền của mục 3.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-7-2-correlated-exists', title: 'PostgreSQL 7.2 — Subquery tương quan, EXISTS & bẫy NOT IN', sub: 'NOT IN gặp NULL, giải thích bằng logic ba trị.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-6-3-du-lieu', title: 'Bài 6.3 — Lỗi dữ liệu gửi nhận: ngày giờ và múi giờ', sub: 'Phía HTTP/JSON của cùng lỗi múi giờ: giờ không có độ lệch, lệch 7 tiếng.', cta: 'Mở bài →' }),
+  nguon('🐘', 'PostgreSQL 16 — Comparison Functions and Operators', 'IS DISTINCT FROM, IS NULL, and why "= NULL" returns NULL.|||IS DISTINCT FROM, IS NULL và vì sao "= NULL" trả NULL.', 'https://www.postgresql.org/docs/16/functions-comparison.html'),
+  nguon('🐘', 'PostgreSQL 16 — Collation Support', 'libc and ICU collations, declared per column, per database, per expression.|||Collation libc và ICU, khai báo theo cột, theo database, theo biểu thức.', 'https://www.postgresql.org/docs/16/collation.html'),
+  nguon('🐘', 'PostgreSQL 16 — Date/Time Types', 'timestamp vs timestamptz, AT TIME ZONE, and the effect of the TimeZone setting.|||timestamp vs timestamptz, AT TIME ZONE, ảnh hưởng của tham số TimeZone.', 'https://www.postgresql.org/docs/16/datatype-datetime.html'),
+  nguon('📘', 'Prisma ORM — Raw queries ($queryRaw, $queryRawUnsafe)', 'Tagged templates parameterise automatically; the Unsafe version concatenates strings, with a SQL injection warning.|||Tagged template tự tham số hoá; bản Unsafe ghép chuỗi — cảnh báo SQL injection.', 'https://www.prisma.io/docs/orm/prisma-client/using-raw-sql/raw-queries'),
+  nguon('🛡', 'CISA AA23-158A — CL0P exploits MOVEit Transfer SQL injection (CVE-2023-34362)', 'One SQL injection bug in file-transfer software; thousands of organisations had data stolen in 2023.|||Một lỗi SQL injection trong phần mềm truyền tệp; hàng nghìn tổ chức bị lấy dữ liệu năm 2023.', 'https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a'),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-6-4-tong-hop-tren-join', title: 'PostgreSQL 6.4 — Aggregating over joins: taming fan-out|||PostgreSQL 6.4 — Tổng hợp trên JOIN: thuần hoá fan-out', sub: 'Every way to aggregate before a JOIN, with exercises.|||Đầy đủ các cách gộp trước khi JOIN, kèm bài tập.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-5-2-outer-join', title: 'PostgreSQL 5.2 — OUTER JOINs: keeping the unmatched rows|||PostgreSQL 5.2 — OUTER JOIN: giữ lại các dòng không khớp', sub: 'How ON differs from WHERE with LEFT JOIN: the base of section 3.|||ON khác WHERE thế nào với LEFT JOIN — nền của mục 3.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-7-2-correlated-exists', title: 'PostgreSQL 7.2 — Correlated subqueries, EXISTS & the NOT IN trap|||PostgreSQL 7.2 — Subquery tương quan, EXISTS & bẫy NOT IN', sub: 'NOT IN meets NULL, explained with three-valued logic.|||NOT IN gặp NULL, giải thích bằng logic ba trị.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-6-3-du-lieu', title: 'Lesson 6.3 — Payload bugs: JSON, encoding, dates and time zones, big numbers|||Bài 6.3 — Lỗi dữ liệu gửi nhận: ngày giờ và múi giờ', sub: 'The HTTP/JSON side of the same time zone bug: a time with no offset, 7 hours off.|||Phía HTTP/JSON của cùng lỗi múi giờ: giờ không có độ lệch, lệch 7 tiếng.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -144,7 +144,7 @@ ${ra(TIEM)}
 <li>Choose collation deliberately for Vietnamese text; search without tones needs <code>unaccent</code>.</li>
 <li>Store <code>timestamptz</code>, filter by half-open ranges, compute "a day" in the user's zone.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -230,7 +230,7 @@ ${ra(TIEM)}
 <li>Chọn collation có chủ đích cho chữ tiếng Việt; tìm không dấu cần <code>unaccent</code>.</li>
 <li>Lưu <code>timestamptz</code>, lọc bằng khoảng nửa mở, tính "một ngày" theo múi giờ người dùng.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

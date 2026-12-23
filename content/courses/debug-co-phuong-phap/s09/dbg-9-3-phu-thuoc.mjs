@@ -3,7 +3,7 @@
  * Output THẬT: npm 10.9.7 + Verdaccio 6 (registry nội bộ 127.0.0.1:44873, gói @labflow/tien-te 1.0.0…1.7.0, @labflow/loi 1.0.0/2.0.0 tự phát hành),
  * Maven 3.9.11 + JDK 25 offline (commons-lang3 3.16.0 / 3.18.0) — scratchpad/dbg/lab/ch9/c93 (o-93-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { REGISTRY, VERDACCIO, TAO_GOI, C93_CHUAN_BI, CHIA_DOI, C93_NPM, APP_PKG, APP_HOA_DON, APP_XU_LY, APP_TEST, POM_TK, POM_APP, TIM_KIEM, MAIN_J, C93_MVN } from './_ma-9.mjs';
 import { TU_NANG, DIEU_TRA, CHIA_DOI as CD_RA, HAI_BAN, CI_LECH, MVN, MVN_SUA } from './_ra-9.mjs';
 
@@ -38,17 +38,17 @@ const BANG_CI_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'npm ci — tài liệu npm', 'Cài đúng theo lockfile; lệch package.json là lỗi.', 'https://docs.npmjs.com/cli/v10/commands/npm-ci'),
-  nguon('📘', 'package.json — dependencies, overrides, peerDependencies, engines', 'Cú pháp range ^ ~, ghi đè phiên bản trong cây.', 'https://docs.npmjs.com/cli/v10/configuring-npm/package-json'),
+  nguon('📘', 'npm ci — npm documentation|||npm ci — tài liệu npm', 'Installs exactly from the lockfile; a mismatch with package.json is an error.|||Cài đúng theo lockfile; lệch package.json là lỗi.', 'https://docs.npmjs.com/cli/v10/commands/npm-ci'),
+  nguon('📘', 'package.json — dependencies, overrides, peerDependencies, engines', 'The ^ and ~ range syntax, overriding versions in the tree.|||Cú pháp range ^ ~, ghi đè phiên bản trong cây.', 'https://docs.npmjs.com/cli/v10/configuring-npm/package-json'),
   nguon('📘', 'Maven — Introduction to the Dependency Mechanism', 'Dependency mediation: "nearest definition"; dependencyManagement.', 'https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html'),
-  nguon('📘', 'Verdaccio — registry npm riêng', 'Registry nội bộ nhẹ, proxy npmjs — dùng cho lab.', 'https://www.verdaccio.org/docs/what-is-verdaccio'),
-  nguon('🛡', 'aws-cdk #18322 (08/01/2022): cannot deploy due to colors dependency', 'colors 1.4.x tự phá: in "LIBERTY" vô tận; CDK kéo về qua range ^.', 'https://github.com/aws/aws-cdk/issues/18322'),
-  nguon('🛡', 'GitHub Advisory GHSA-pjwm-rvh2-c87w — ua-parser-js (CVE-2021-4229)', '0.7.29, 0.8.0, 1.0.0 bị chèn mã độc (10/2021).', 'https://github.com/advisories/GHSA-pjwm-rvh2-c87w'),
-  nguon('🛡', 'npm Blog — Details about the event-stream incident (11/2018)', 'Người bảo trì mới thêm flatmap-stream 0.1.1 nhắm ví Copay.', 'https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident'),
-  nguon('🛡', 'oss-security 29/03/2024 — backdoor in upstream xz/liblzma (CVE-2024-3094)', 'Phát hiện vì đăng nhập ssh chậm đi và lỗi valgrind.', 'https://www.openwall.com/lists/oss-security/2024/03/29/4'),
-  nguon('🛡', 'GitHub Blog 22/09/2025 — Our plan for a more secure npm supply chain', 'Sâu Shai-Hulud (14/09/2025) qua tài khoản người bảo trì bị chiếm.', 'https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/'),
-  nguon('📰', 'npm Blog — kik, left-pad, and npm (03/2016)', 'Gỡ một gói nhỏ làm hỏng build khắp nơi.', 'https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-9-1-bisect-run', title: 'Bài 9.1 — git bisect run', sub: 'Cùng ý tưởng chia đôi, áp lên lịch sử commit.', cta: 'Mở bài →' }),
+  nguon('📘', 'Verdaccio — a private npm registry|||Verdaccio — registry npm riêng', 'A light internal registry that proxies npmjs; used in the lab.|||Registry nội bộ nhẹ, proxy npmjs — dùng cho lab.', 'https://www.verdaccio.org/docs/what-is-verdaccio'),
+  nguon('🛡', 'aws-cdk #18322 (08/01/2022): cannot deploy due to colors dependency', 'colors 1.4.x sabotaged itself: endless "LIBERTY" output; CDK pulled it in through a ^ range.|||colors 1.4.x tự phá: in "LIBERTY" vô tận; CDK kéo về qua range ^.', 'https://github.com/aws/aws-cdk/issues/18322'),
+  nguon('🛡', 'GitHub Advisory GHSA-pjwm-rvh2-c87w — ua-parser-js (CVE-2021-4229)', '0.7.29, 0.8.0 and 1.0.0 had malware injected (10/2021).|||0.7.29, 0.8.0, 1.0.0 bị chèn mã độc (10/2021).', 'https://github.com/advisories/GHSA-pjwm-rvh2-c87w'),
+  nguon('🛡', 'npm Blog — Details about the event-stream incident (11/2018)', 'A new maintainer added flatmap-stream 0.1.1, aimed at the Copay wallet.|||Người bảo trì mới thêm flatmap-stream 0.1.1 nhắm ví Copay.', 'https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident'),
+  nguon('🛡', 'oss-security 29/03/2024 — backdoor in upstream xz/liblzma (CVE-2024-3094)', 'Discovered because ssh logins became slow and valgrind reported errors.|||Phát hiện vì đăng nhập ssh chậm đi và lỗi valgrind.', 'https://www.openwall.com/lists/oss-security/2024/03/29/4'),
+  nguon('🛡', 'GitHub Blog 22/09/2025 — Our plan for a more secure npm supply chain', 'The Shai-Hulud worm (14/09/2025), through hijacked maintainer accounts.|||Sâu Shai-Hulud (14/09/2025) qua tài khoản người bảo trì bị chiếm.', 'https://github.blog/security/supply-chain-security/our-plan-for-a-more-secure-npm-supply-chain/'),
+  nguon('📰', 'npm Blog — kik, left-pad, and npm (03/2016)', 'Removing one small package broke builds everywhere.|||Gỡ một gói nhỏ làm hỏng build khắp nơi.', 'https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-9-1-bisect-run', title: 'Lesson 9.1 — git bisect run with an automatic test script|||Bài 9.1 — git bisect run', sub: 'The same halving idea, applied to commit history.|||Cùng ý tưởng chia đôi, áp lên lịch sử commit.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -158,7 +158,7 @@ ${ra(MVN_SUA)}
 <li>Maven compiles per module but runs with one classpath: nearest wins ⇒ <code>NoClassDefFoundError</code>/<code>NoSuchMethodError</code>.</li>
 <li>Lockfile + <code>npm ci</code> + reviewed upgrades are both debugging tools and security controls.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -261,7 +261,7 @@ ${ra(MVN_SUA)}
 <li>Maven biên dịch theo từng module nhưng chạy với một classpath: nearest wins ⇒ <code>NoClassDefFoundError</code>/<code>NoSuchMethodError</code>.</li>
 <li>Lockfile + <code>npm ci</code> + nâng cấp có review vừa là công cụ gỡ lỗi vừa là lớp bảo mật.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

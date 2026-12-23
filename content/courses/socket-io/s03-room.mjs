@@ -407,7 +407,7 @@ const c = io('http://example.com/chat');    // path la path, "/chat" la namespac
 
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">COMPLETELY separated</span><span class="lz-d">A socket in <code>/chat</code> does NOT receive emits in <code>/</code>. Middleware runs separately. The rooms are separate too (thread:42 in /chat is not thread:42 in /admin).</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">CHUNG engine.io connection</span><span class="lz-d">A client opening <code>io(url)</code> và <code>io(url + &#39;/admin&#39;)</code> shares ONE WebSocket. A namespace is layer-3 routing, not a new connection.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">CHUNG engine.io connection</span><span class="lz-d">A client opening <code>io(url)</code> and <code>io(url + &#39;/admin&#39;)</code> shares ONE WebSocket. A namespace is layer-3 routing, not a new connection.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">EACH namespace has its own sid</span><span class="lz-d">The engine.io sid is shared, but the socket.io sid in <code>/chat</code> differs from the one in <code>/admin</code>. This is the two-sid story lesson 0.3 measured.</span></div>
 </div>
 

@@ -4596,3 +4596,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `content/academy/swp391/soDoTrangThai.mjs` dùng hình thoi chọn, nói rõ ngoại lệ ở mũi tên đầu và cuối, thêm entry/exit. `scripts/cau-nang-cao.test.mts` vào `npm test`: nhãn câu nâng cao phải đúng mã môn ở cả hai vế, khoá có quiz phải còn chương được tính.
 - **Ảnh hưởng:** bài chưa lên web. Cần seed lại SWP391.
 - **Bài học:** công cụ vẽ được chưa có nghĩa là đúng ký pháp; bài dạy ra luật thì kiểm chính ví dụ của mình theo luật đó.
+
+## 23/12/2026 — Vế tiếng Anh in tiêu đề, thẻ và bảng bằng tiếng Việt, FER202 lộ dấu "|||" (ENCAULAP2312)
+- **Triệu chứng:** đọc bài bằng tiếng Anh vẫn thấy "Mở bài →", "Đáp án", "Buổi 12", bảng đo của PRF192/CSI106 toàn chữ Việt; bảng fetch/axios ở FER202 11.2 hiện nguyên "yes|||có".
+- **Nguyên nhân:** thẻ, bảng và dòng nguồn viết một hằng số rồi chèn vào cả hai vế; hộp Spring của fullstack-project gọi `spring(false, …)` ở vế EN; `EN|||VI` chỉ được tách ở tựa và quiz, không tách trong thân bài.
+- **Cách sửa:** `scripts/quiz-viet-lai/tu-dien-en.mjs` + `ap-tu-dien-en.mjs` dịch 4.408 đoạn, chỉ ở vế EN; khối dùng chung viết `EN|||VI` và lấy từng vế bằng `ve()`. Bộ đếm có danh sách miễn `MIEN` kèm lý do.
+- **Ảnh hưởng:** chỉ đổi nội dung, vế tiếng Việt giữ nguyên từng ký tự. Cần seed lại các khoá có đổi.
+- **Bài học:** hằng số chèn vào cả hai vế thì phải mang cả hai thứ tiếng ngay từ lúc viết.

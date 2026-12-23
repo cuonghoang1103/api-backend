@@ -489,7 +489,7 @@ DRP : recover the IT / TECHNOLOGY (systems, data, backups)
 <h3>Vietnamese legal context</h3>
 <ul>
 <li><strong>Luật An ninh mạng 2018</strong> (Cybersecurity Law) — data localization, incident reporting, responsibilities of service providers.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> — Personal Data Protection (PDPD): consent, data-subject rights, impact assessment, breach handling.</li>
+<li><strong>Decree 13/2023/NĐ-CP</strong> — Personal Data Protection (PDPD): consent, data-subject rights, impact assessment, breach handling.</li>
 </ul>
 <div class="callout"><span class="badge">Tie it together</span> Risk management, policy, controls, continuity and legal compliance are one continuous cycle — identify, protect, detect, respond, recover — and then feed the lessons back into the next round of risk assessment.</div>`,
     `<span class="eyebrow">PRS201 · Chương 8 · Bài 8.1</span>

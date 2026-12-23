@@ -75,27 +75,27 @@ const SPEC = {
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/683127375/jpd113-bai-123-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — Từ vựng JPD113 (bài 1-2-3)</span><span class="lc-sub">Bộ thẻ học từ vựng đầy đủ</span></span>
+  <span class="lc-body"><span class="lc-title">Quizlet — JPD113 vocabulary (lessons 1-2-3)</span><span class="lc-sub">The full vocabulary card set</span></span>
   <span class="lc-cta">MỞ QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/815088820/dekiru1_jpd113_v-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — Động từ Dekiru 1</span><span class="lc-sub">Bộ thẻ chia động từ</span></span>
+  <span class="lc-body"><span class="lc-title">Quizlet — Dekiru 1 verbs</span><span class="lc-sub">Verb conjugation cards</span></span>
   <span class="lc-cta">MỞ QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/815088142/dekiru1_jpd113_tro-tu-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — Trợ từ Dekiru 1</span><span class="lc-sub">Bộ thẻ は・が・を・に・で・へ…</span></span>
+  <span class="lc-body"><span class="lc-title">Quizlet — Dekiru 1 particles</span><span class="lc-sub">Bộ thẻ は・が・を・に・で・へ…</span></span>
   <span class="lc-cta">MỞ QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-1.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
-  <span class="lc-body"><span class="lc-title">Blog tham khảo — Min Thep, JPD113</span><span class="lc-sub">Trang tra cứu số đếm & ngữ pháp một trang</span></span>
+  <span class="lc-body"><span class="lc-title">Blog tham khảo — Min Thep, JPD113</span><span class="lc-sub">A one-page reference for counters & grammar</span></span>
   <span class="lc-cta">ĐỌC BLOG →</span>
 </a>
 <a class="link-card dl" href="https://www.duolingo.com/learn" target="_blank" rel="noopener">
   <span class="lc-ico">🦉</span>
-  <span class="lc-body"><span class="lc-title">Duolingo — tiếng Nhật</span><span class="lc-sub">Luyện mỗi ngày 10 phút</span></span>
+  <span class="lc-body"><span class="lc-title">Duolingo — Japanese</span><span class="lc-sub">Practise 10 minutes a day</span></span>
   <span class="lc-cta">HỌC →</span>
 </a>
 </div>
@@ -187,8 +187,8 @@ const SPEC = {
   <thead><tr><th>Component</th><th>Type</th><th>Parts</th><th>Weight</th><th>Completion</th></tr></thead>
   <tbody>
     <tr><td>Kiểm tra nhỏ (small test)</td><td>on-going</td><td>2</td><td><strong>40%</strong></td><td>&gt; 0</td></tr>
-    <tr><td>Tham gia giờ học (participation)</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>
-    <tr><td><strong>Thi cuối kỳ (final exam, total)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>
+    <tr><td>Class participation</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>
+    <tr><td><strong>Final exam (total)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>
     <tr><td>&nbsp;&nbsp;&mdash; part 1: vocabulary, grammar, kanji</td><td>final-exam part</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>
     <tr><td>&nbsp;&nbsp;&mdash; part 2: speaking (Nói)</td><td>final-exam part</td><td>1</td><td><strong>30%</strong></td><td>&gt; 0</td></tr>
   </tbody>
@@ -313,17 +313,17 @@ const SPEC = {
 </div>
 <a class="link-card dl" href="https://www.realkana.com/hiragana" target="_blank" rel="noopener">
   <span class="lc-ico">✍️</span>
-  <span class="lc-body"><span class="lc-title">RealKana — luyện nhận mặt chữ Hiragana</span><span class="lc-sub">Chọn hàng muốn luyện, gõ romaji, phản hồi tức thì</span></span>
+  <span class="lc-body"><span class="lc-title">RealKana — Hiragana recognition practice</span><span class="lc-sub">Choose rows, type romaji, instant feedback</span></span>
   <span class="lc-cta">LUYỆN →</span>
 </a>
 <a class="link-card dl" href="https://tudienjp.com/alphabet" target="_blank" rel="noopener">
   <span class="lc-ico">🔤</span>
-  <span class="lc-body"><span class="lc-title">Tudienjp — bảng chữ cái có âm thanh</span><span class="lc-sub">Nghe phát âm từng chữ</span></span>
+  <span class="lc-body"><span class="lc-title">Tudienjp — kana chart with audio</span><span class="lc-sub">Hear each character</span></span>
   <span class="lc-cta">MỞ →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-0.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
-  <span class="lc-body"><span class="lc-title">Blog tham khảo — cách nhớ Hiragana/Katakana/Kanji</span><span class="lc-sub">Bài viết của Min Thep</span></span>
+  <span class="lc-body"><span class="lc-title">Reference blog — how to remember Hiragana/Katakana/Kanji</span><span class="lc-sub">An article by Min Thep</span></span>
   <span class="lc-cta">ĐỌC BLOG →</span>
 </a>
 </div>
@@ -547,17 +547,17 @@ const SPEC = {
 </div>
 <a class="link-card dl" href="https://www.realkana.com/katakana" target="_blank" rel="noopener">
   <span class="lc-ico">✍️</span>
-  <span class="lc-body"><span class="lc-title">RealKana — Katakana</span><span class="lc-sub">Luyện đúng 4 chữ hay nhầm シ ツ ソ ン</span></span>
+  <span class="lc-body"><span class="lc-title">RealKana — Katakana</span><span class="lc-sub">Practise the 4 easily confused characters シ ツ ソ ン</span></span>
   <span class="lc-cta">LUYỆN →</span>
 </a>
 <a class="link-card dl" href="https://www.realkana.com/katakana/extended" target="_blank" rel="noopener">
   <span class="lc-ico">➕</span>
-  <span class="lc-body"><span class="lc-title">RealKana — Katakana mở rộng</span><span class="lc-sub">ファ・ティ・ウィ… dùng cho từ ngoại lai</span></span>
+  <span class="lc-body"><span class="lc-title">RealKana — extended Katakana</span><span class="lc-sub">ファ・ティ・ウィ… used for loanwords</span></span>
   <span class="lc-cta">LUYỆN →</span>
 </a>
 <a class="link-card dl" href="https://www.realkana.com/katakana/double" target="_blank" rel="noopener">
   <span class="lc-ico">⏸️</span>
-  <span class="lc-body"><span class="lc-title">RealKana — âm ngắt & trường âm</span><span class="lc-sub">ッ và ー trong katakana</span></span>
+  <span class="lc-body"><span class="lc-title">RealKana — small tsu & long vowels</span><span class="lc-sub">ッ và ー trong katakana</span></span>
   <span class="lc-cta">LUYỆN →</span>
 </a>
 </div>
@@ -759,7 +759,7 @@ Teens: 11 = じゅういち (10+1), 15 = じゅうご, 18 = じゅうはち.</di
 <b>Thousands:</b> 3,000 = さん<b>ぜ</b>ん (not さんせん) · 8,000 = は<b>っせ</b>ん.<br>
 Others are regular: 400 = よんひゃく, 500 = ごひゃく, 2,000 = にせん, 5,000 = ごせん.</div>
 
-<h3>Ví dụ có lời giải · Read a big number step by step</h3>
+<h3>Read a big number step by step</h3>
 <div class="out"><b>Read 25,300.</b> Japanese groups by 万 (10,000): 25,300 = 2万 + 5,300.<br>
 2万 = にまん · 5,300 = ごせん さんびゃく (5,000 + 300, with 300 = さんびゃく).<br>
 → <b>にまん ごせん さんびゃく</b> (ni-man go-sen san-byaku).<br><br>
@@ -777,12 +777,12 @@ Others are regular: 400 = よんひゃく, 500 = ごひゃく, 2,000 = にせん
 </div>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-1.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
-  <span class="lc-body"><span class="lc-title">Blog tham khảo — bảng số 1 → 10 triệu</span><span class="lc-sub">Kèm rendaku 300 さんびゃく, 600 ろっぴゃく…</span></span>
+  <span class="lc-body"><span class="lc-title">Reference blog — numbers from 1 to 10 million</span><span class="lc-sub">Kèm rendaku 300 さんびゃく, 600 ろっぴゃく…</span></span>
   <span class="lc-cta">TRA BẢNG →</span>
 </a>
 <a class="link-card dl" href="https://quizlet.com/vn/683127375/jpd113-bai-123-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — từ vựng JPD113</span><span class="lc-sub">Học số cùng bộ thẻ</span></span>
+  <span class="lc-body"><span class="lc-title">Quizlet — JPD113 vocabulary</span><span class="lc-sub">Learn numbers with the card set</span></span>
   <span class="lc-cta">MỞ QUIZLET →</span>
 </a>
 </div>
@@ -869,7 +869,7 @@ Còn lại đều: 400 = よんひゃく, 500 = ごひゃく, 2.000 = にせん,
 <b>Q:</b> ぜんぶで いくらですか。 = How much altogether?<br>
 <b>A:</b> ぜんぶで 1,200円です。 = 1,200 yen in total.</div>
 
-<h3>Ví dụ có lời giải · A mini shopping dialogue</h3>
+<h3>A mini shopping dialogue</h3>
 <div class="out">Customer: すみません、この本は いくらですか。 (Excuse me, how much is this book?)<br>
 Clerk: 1,500円です。 (せんごひゃくえん です — 1,500 yen.)<br>
 Customer: じゃあ、これを ください。 (Then, this one please.)<br>
@@ -952,7 +952,7 @@ From 11 on it is mostly regular + にち: 11日 = じゅういち<b>にち</b>. 
 </table>
 <div class="note-ct">Same small-tsu/voicing family as the hundreds (3.2) and floors (3.6): minutes <b>1, 3, 4, 6, 8, 10</b> take <b>ぷん</b> (bold above); minutes <b>2, 5, 7, 9</b> take the plain <b>ふん</b>. The question word itself is <b>なんぷん</b> (ぷん group). 15分 and 30分 come up constantly: じゅうごふん (15, ふん — 5 is in the plain group) and さんじゅっぷん (30, ぷん — 0/10 is in the ぷん group).</div>
 
-<h3>Ví dụ có lời giải · Full self-introduction with dates</h3>
+<h3>Full self-introduction with dates</h3>
 <div class="out"><b>Q:</b> お誕生日は いつですか。(When is your birthday?)<br>
 <b>A:</b> 8月4日です。(はちがつ よっか です — August 4th.)<br><br>
 <b>Q:</b> 何歳ですか。(How old are you?)<br>
@@ -970,12 +970,12 @@ From 11 on it is mostly regular + にち: 11日 = じゅういち<b>にち</b>. 
 </div>
 <a class="link-card dl" href="https://www.tofugu.com/japanese-grammar/date-and-time/" target="_blank" rel="noopener">
   <span class="lc-ico">🕐</span>
-  <span class="lc-body"><span class="lc-title">Tofugu — Date and time in Japanese</span><span class="lc-sub">Giải thích tường tận よじ・しちじ・くじ và 分</span></span>
+  <span class="lc-body"><span class="lc-title">Tofugu — Date and time in Japanese</span><span class="lc-sub">よじ・しちじ・くじ and 分 explained in full</span></span>
   <span class="lc-cta">ĐỌC →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-1.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
-  <span class="lc-body"><span class="lc-title">Blog tham khảo — đếm tháng/ngày/thứ/giờ/phút/tuổi/tầng</span><span class="lc-sub">Bảng tra đầy đủ một trang</span></span>
+  <span class="lc-body"><span class="lc-title">Reference blog — counting months/days/weekdays/hours/minutes/ages/floors</span><span class="lc-sub">A complete one-page table</span></span>
   <span class="lc-cta">TRA BẢNG →</span>
 </a>
 </div>
@@ -1065,7 +1065,7 @@ Từ 11 trở đi phần lớn đều + にち: 11日 = じゅういち<b>にち
 <b>A:</b> 今日は水曜日です。(きょうは すいようびです) = Today is Wednesday.<br><br>
 <b>Q:</b> 何曜日に日本語のクラスがありますか。(なんようびに にほんごの クラスが ありますか) = On which day is the Japanese class?<br>
 <b>A:</b> 月曜日と木曜日です。(げつようびと もくようびです) = Monday and Thursday. (と = "and", connects two nouns.)</div>
-<h3>Ví dụ có lời giải · A weekly schedule</h3>
+<h3>A weekly schedule</h3>
 <div class="out">月曜日：日本語 (Japanese) · 火曜日：数学 (Math) · 水曜日：休み (day off) · 木曜日：日本語 · 金曜日：スピーキング (Speaking)<br>
 Q: 休みは何曜日ですか。(きゅうびは なんようびですか) → A: 水曜日です。</div>
 <div class="callout"><span class="badge">★ Exam frequency</span> The kanji <b>曜</b> is the <b>3rd most frequent kanji</b> across 420 real FE exam questions (60 occurrences) — right after 日 and 私. If you only memorise a handful of extra kanji before the exam, 曜 must be one of them.</div>
@@ -1124,7 +1124,7 @@ Hỏi: 休みは何曜日ですか。(きゅうびは なんようびですか) 
   </tbody>
 </table>
 <div class="note-ct">Irregular readings to memorise: 1F <b>いっかい</b> (small tsu), 3F <b>さんがい</b> (が, not か!), 6F <b>ろっかい</b> (small tsu), 8F <b>はっかい</b> (small tsu), 10F <b>じゅっかい</b> (small tsu) — and the question word itself is <b>なんがい</b> (が), not なんかい. Basement floors use <b>地下</b> (ちか) + number: 地下一階 (ちかいっかい) = B1.</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> トイレは何階ですか。(なんがいですか) = What floor is the restroom on?<br>
 <b>A:</b> 二階です。エスカレーターで行きます。(にかいです。エスカレーターで いきます。) = It's on 2F. I'll go by escalator.<br><br>
 <b>Q:</b> 本屋は何階にありますか。 = Which floor is the bookstore on?<br>
@@ -1340,7 +1340,7 @@ watashi wa An desu.
 <div class="out">あなたは がくせいです。 → You are a student. (statement)<br>
 あなたは がくせいです<b>か</b>。 → Are you a student? (statement + か, same word order)<br>
 <b>A (yes):</b> はい、そうです。 <b>A (no):</b> いいえ、ちがいます。 / いいえ、がくせいじゃないです。</div>
-<h3>Ví dụ có lời giải · Combining は/です/の/も/か</h3>
+<h3>Combining は/です/の/も/か</h3>
 <div class="out"><b>Q:</b> アンさんは ベトナムの がくせいですか。 (Is An a Vietnamese student?)<br>
 <b>A:</b> はい、そうです。マイさんも ベトナムの がくせいです。 (Yes. Mai is also a Vietnamese student.)</div>
 <div class="callout"><span class="badge">★ Exam tip</span> On multiple-choice papers, a blank right before ですか with no other particle in sight is almost always filled by <b>か</b> itself (the sentence needs it to be a grammatical question) or by <b>も</b> (if the sentence already established a similar fact about someone else). Read the sentence <em>before</em> the blank for a matching topic — that is the strongest clue between も and は.</div>
@@ -1409,7 +1409,7 @@ watashi wa An desu.
 <b>A:</b> ベトナムです。<br><br>
 <b>Q:</b> おしごとは なんですか。(What is your job?)<br>
 <b>A:</b> かいしゃいんです。</div>
-<h3>Ví dụ có lời giải · Full self-introduction</h3>
+<h3>Full self-introduction</h3>
 <div class="out">はじめまして。わたしは アンです。ベトナムじんです。がくせいです。どうぞよろしく。<br>
 = Nice to meet you. I am An. I am Vietnamese. I am a student. Pleased to meet you.</div>
 <div class="pitfall"><b>Trap:</b> どちら (which way/direction) is the polite way to ask "where", not どこ, when asking about someone's home country to their face — どこ feels blunter. なん vs なに also matters here: おしごとは <b>なん</b>ですか (before です, always なん), never なにですか.</div>
@@ -1492,7 +1492,7 @@ watashi wa An desu.
   </tbody>
 </table>
 <div class="note-ct">The quotation structure: 「word A」は [language]ごで「word B」です — "word A, in [language], is word B." The word being defined/quoted always sits inside 「」(kagi kakko, Japanese quotation marks).</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> 「さようなら」は英語で何ですか。(さようならは えいごで なんですか) = What is "sayounara" in English?<br>
 <b>A:</b> 「さようなら」は英語で「Goodbye」です。 = "Sayounara" is "Goodbye" in English.<br><br>
 <b>Q:</b> "Xin chào" はベトナム語で何ですか。<br>
@@ -1559,7 +1559,7 @@ watashi wa An desu.
 <h3>The full self-introduction skeleton</h3>
 <div class="out">はじめまして。わたしは[name]です。[country]じんです。[occupation]です。どうぞよろしく。<br>
 Filled in: はじめまして。わたしはアンです。ベトナムじんです。がくせいです。どうぞよろしく。</div>
-<h3>Ví dụ có lời giải · Asking &amp; confirming with か and も together</h3>
+<h3>Asking &amp; confirming with か and も together</h3>
 <div class="out"><b>Q:</b> アンさんは ベトナムの がくせいですか。 <b>A:</b> はい、そうです。マイさんも ベトナムの がくせいです。<br>
 (Is An a Vietnamese student? Yes. Mai is also a Vietnamese student.)</div>
 <div class="pitfall"><b>Common exam trap:</b> a blank right before ですか with no other particle nearby is filled by か itself or by も (if the sentence echoes a fact already stated about someone else) — always check the previous sentence's topic first.</div>
@@ -1712,7 +1712,7 @@ Filled in: はじめまして。わたしはアンです。ベトナムじんで
 それは だれのペンですか。 = Whose pen is that?<br>
 <b>その</b>ペンは アンさんのです。 = <b>That</b> pen is An's.</div>
 <div class="pitfall"><b>The rule that decides the answer on the exam:</b> look at what comes <em>right after</em> the blank. A bare noun right after → the answer must be この/その/あの/どの. A verb, particle, or nothing (end of clause) right after → the answer must be これ/それ/あれ/どれ. This single check resolves the vast majority of こ/そ/あ fill-in-the-blank questions.</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> ＿＿＿ かばんは わたしのです。(A bare noun かばん follows the blank → needs the adnominal form.)<br>
 <b>A:</b> この (This bag is mine.)<br><br>
 <b>Q:</b> ＿＿＿ は なんですか。(Nothing follows but は → needs the standalone pronoun.)<br>
@@ -1791,7 +1791,7 @@ Filled in: はじめまして。わたしはアンです。ベトナムじんで
 <b>Q:</b> ＿＿＿ですか。 <b>A:</b> 火曜日です。 → the answer is a day, so: 何曜日ですか。<br>
 <b>Q:</b> ＿＿＿ですか。 <b>A:</b> がっこうです。 → the answer is a place: どこですか。</div>
 <div class="pitfall"><b>Exam technique:</b> when a fill-in-the-blank gives you the <em>answer sentence</em> but blanks the question word, always read the answer FIRST — its category (person/place/time/thing) tells you exactly which question word fits. Guessing the question word before reading the answer wastes time.</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> おくには どちらですか。 <b>A:</b> タイです。 (Where are you from? — Thailand.)<br>
 <b>Q:</b> たんじょうびは いつですか。 <b>A:</b> 3月です。 (When is your birthday? — March.)</div>
 <a class="link-card codelab" href="/language/ja/grammar?level=JPD113&ref=%2Fcourses%2Felementary-japanese-1-a11%2Flearn&reflabel=JPD113%20%E2%80%94%20Elementary%20Japanese" target="_blank" rel="noopener">
@@ -1862,7 +1862,7 @@ Filled in: はじめまして。わたしはアンです。ベトナムじんで
 </table>
 <div class="note-ct">に and へ can both mark a destination with いきます/きます (がっこうに行きます = がっこうへ行きます), but only に marks a clock time (7時に) — へ never does. で never marks a destination, only the place an action happens or the tool used.</div>
 <div class="pitfall"><b>Trap:</b> を is written with the hiragana を but pronounced "o" (identical sound to お) — it exists ONLY as this object particle, never as a normal syllable in a word. If you see を in a sentence, it is always marking the object right before it.</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> まいにち としょかん＿べんきょうします。(Which particle — place of action)<br>
 <b>A:</b> で (としょかんで べんきょうします — study at the library every day.)<br><br>
 <b>Q:</b> あさ7時＿おきます。(Which particle — specific clock time)<br>
@@ -1883,12 +1883,12 @@ Filled in: はじめまして。わたしはアンです。ベトナムじんで
 </div>
 <a class="link-card dl" href="https://quizlet.com/vn/815088142/dekiru1_jpd113_tro-tu-flash-cards/" target="_blank" rel="noopener">
   <span class="lc-ico">🃏</span>
-  <span class="lc-body"><span class="lc-title">Quizlet — trợ từ Dekiru 1</span><span class="lc-sub">を・に・で・へ・と・から・まで</span></span>
+  <span class="lc-body"><span class="lc-title">Quizlet — Dekiru 1 particles</span><span class="lc-sub">を・に・で・へ・と・から・まで</span></span>
   <span class="lc-cta">MỞ QUIZLET →</span>
 </a>
 <a class="link-card dl" href="https://thepkz.github.io/minthep-portfolio/blog/textblog-1.html" target="_blank" rel="noopener">
   <span class="lc-ico">📝</span>
-  <span class="lc-body"><span class="lc-title">Blog tham khảo — ngữ pháp JPD113</span><span class="lc-sub">Mục "Đi đâu đó / bằng phương tiện / cùng ai"</span></span>
+  <span class="lc-body"><span class="lc-title">Reference blog — JPD113 grammar</span><span class="lc-sub">Mục "Đi đâu đó / bằng phương tiện / cùng ai"</span></span>
   <span class="lc-cta">ĐỌC BLOG →</span>
 </a>
 </div>
@@ -2035,7 +2035,7 @@ Trả lời chỉ bằng danh từ: ノートです。(Đó là vở.) — khôn
   </tbody>
 </table>
 <div class="note-ct">A single sentence's verb must fit every noun listed with と (e.g. you can't と-list "book and swim" — swim isn't a physical object). や…など has no such restriction on the trailing "など" — it exists precisely to avoid having to list everything.</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> つくえの上に 何が ありますか。(つくえの うえに なにが ありますか) = What's on the desk?<br>
 <b>A (exhaustive, only 2 things):</b> ペンと けしゴムが あります。= There's a pen and an eraser (that's all).<br>
 <b>A (examples, more exist):</b> ペンや けしゴムなどが あります。= There's a pen, an eraser, and other things too.</div>
@@ -2099,7 +2099,7 @@ Trả lời chỉ bằng danh từ: ノートです。(Đó là vở.) — khôn
 <h3>The single most important contrast: これ vs この</h3>
 <div class="out">これは ほんです。(standalone — nothing follows) ／ この ほんは わたしのです。(adnominal — ほん follows immediately)<br>
 <b>Rule:</b> bare noun right after the blank → この/その/あの/どの. Nothing (or a particle/verb) right after → これ/それ/あれ/どれ.</div>
-<h3>Ví dụ có lời giải · Combining everything from this chapter</h3>
+<h3>Combining everything from this chapter</h3>
 <div class="out">この かばんは だれのですか。 (Whose bag is this?)<br>
 それは アンさんの かばんです。あそこに あります。 (That is An's bag. It is over there.)<br>
 アンさんは としょかんで べんきょうしますか。 (Does An study at the library?) — はい、7時に がっこうへ いきます。それから としょかんで べんきょうします。</div>
@@ -2185,7 +2185,7 @@ Trả lời chỉ bằng danh từ: ノートです。(Đó là vở.) — khôn
 <div class="note-ct">します and きます are the two irregular "group 3" verbs — you will meet them constantly because they combine with nouns to build new verbs: べんきょう<b>します</b> (study), うんてん<b>します</b> (drive). Any noun + します = "to do [noun]".</div>
 <h3>Present tense = future too</h3>
 <div class="out">The ます-form covers BOTH habitual present and future — there is no separate future tense: まいにち べんきょうします。(I study every day.) / あした べんきょうします。(I will study tomorrow.)</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> あさごはんを たべますか。(Do you eat breakfast?)<br>
 <b>A (yes):</b> はい、たべます。 <b>A (no):</b> いいえ、たべません。<br><br>
 <b>Q:</b> にほんごを べんきょうしますか。(Do you study Japanese?)<br>
@@ -2255,7 +2255,7 @@ Trả lời chỉ bằng danh từ: ノートです。(Đó là vở.) — khôn
     <tr><td>みます / します / かります</td><td>watch / do / borrow</td><td>を みます・します・かります</td><td>less frequent, still worth knowing</td></tr>
   </tbody>
 </table>
-<h3>Ví dụ có lời giải · A daily-routine paragraph</h3>
+<h3>A daily-routine paragraph</h3>
 <div class="out">まいあさ 7時に おきます。がっこうへ いきます。としょかんで べんきょうします。ひるごはんを たべます。うちへ かえります。<br>
 = Every morning I get up at 7. I go to school. I study at the library. I eat lunch. I go home.</div>
 <div class="callout"><span class="badge">★ Exam tip</span> Fill-in-the-blank particle questions almost always pair one of these verbs with the wrong particle as a distractor (e.g. がっこう<b>を</b> いきます instead of がっこう<b>へ</b> いきます). Memorise the verb+particle PAIR from the table above, not the verb alone.</div>
@@ -2370,7 +2370,7 @@ Quy tắc: どこ + も luôn đi cùng động từ PHỦ ĐỊNH (ません/�
 <div class="out">8時から 6時まで はたらきます。(はちじから ろくじまで はたらきます) = I work from 8 to 6.<br>
 月曜日から 金曜日まで べんきょうします。(げつようびから きんようびまで べんきょうします) = I study from Monday to Friday.</div>
 <div class="note-ct">から and まで can each be used alone too: 9時から (starting from 9, end unspecified) or 3時まで (up until 3, start unspecified) — but on the exam they almost always appear together as a pair.</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> アルバイトは 何時から 何時までですか。(なんじから なんじまでですか) = What time to what time is your part-time job?<br>
 <b>A:</b> 5時から 9時までです。(ごじから くじまでです) = From 5 to 9.</div>
 <a class="link-card codelab" href="/language/ja/vocab?level=JPD113&categoryId=1003&ref=%2Fcourses%2Felementary-japanese-1-a11%2Flearn&reflabel=JPD113%20%E2%80%94%20Elementary%20Japanese" target="_blank" rel="noopener">
@@ -2461,7 +2461,7 @@ Quy tắc: どこ + も luôn đi cùng động từ PHỦ ĐỊNH (ません/�
     <tr><td>かえります (go home)</td><td>[place]へ/に</td><td>6</td></tr>
   </tbody>
 </table>
-<h3>Ví dụ có lời giải · A complete daily-routine paragraph</h3>
+<h3>A complete daily-routine paragraph</h3>
 <div class="out">まいあさ 7時に おきます。がっこうへ いきます。としょかんで べんきょうします。ひるごはんを たべます。うちへ かえります。にほんごを べんきょうしません — テレビを みます。<br>
 = Every morning I get up at 7. I go to school. I study at the library. I eat lunch. I go home. I don't study Japanese — I watch TV.</div>
 <a class="link-card codelab" href="/language/ja/grammar?level=JPD113&ref=%2Fcourses%2Felementary-japanese-1-a11%2Flearn&reflabel=JPD113%20%E2%80%94%20Elementary%20Japanese" target="_blank" rel="noopener">
@@ -2624,7 +2624,7 @@ Quy tắc: どこ + も luôn đi cùng động từ PHỦ ĐỊNH (ません/�
 <div class="callout"><span class="badge">★ Exam frequency</span> Among 420 real FE questions: <b>時 appears 66 times</b> (2nd most frequent kanji overall) and <b>何 appears 57 times</b> — both nearly always inside a compound like 何時/何曜日/何歳/何人. Recognising 何+[counter] as a single question-chunk is faster than reading kanji-by-kanji.</div>
 <h3>Already-met kanji from Lesson 3.5</h3>
 <div class="out">月・火・水・木・金・土・日 + 曜 (the seven day-of-week kanji plus 曜) were already introduced in Lesson 3.5 as whole words — you can now recognise each one individually: 月=moon/month, 火=fire, 水=water, 木=wood, 金=gold/money, 土=earth, 日=sun/day.</div>
-<h3>Ví dụ có lời giải</h3>
+<h3>Worked example</h3>
 <div class="out"><b>Q:</b> 一週間は何日ですか。(How many days in a week?)<br>
 <b>A:</b> 七日です。(Seven days.)<br><br>
 <b>Q:</b> 今、何時何分ですか。(What time is it right now?)<br>
@@ -2703,7 +2703,7 @@ Quy tắc: どこ + も luôn đi cùng động từ PHỦ ĐỊNH (ません/�
   </tbody>
 </table>
 <div class="note-ct">先生 (せんせい) is built from 先 (ahead/before) + 生 (life) — "one born before you", i.e. teacher. This is a good example of how two kanji you already know combine into a brand-new meaning.</div>
-<h3>Ví dụ có lời giải · A short self-introduction paragraph, in kanji</h3>
+<h3>A short self-introduction paragraph, in kanji</h3>
 <div class="out">私は アンです。18才です。ベトナムの学生です。日本語学校で勉強します。誕生日は8月です。<br>
 = I am An. I am 18 years old. I am a Vietnamese student. I study at a Japanese-language school. My birthday is in August.</div>
 <div class="callout"><span class="badge">★ Exam frequency</span> 私 is the single MOST frequent kanji across all 420 real FE questions (86 times) — nearly every dialogue starts with 私は. If you learn only one kanji perfectly before the exam, make it this one.</div>
@@ -3647,7 +3647,7 @@ B1 (地下一階): スーパー · Tầng 1: ケーキや, トイレ · Tầng 2
           "slug": "jpd113-final-exam-pe",
           "type": "article",
           "description": "Syllabus JPD113 không có kỳ thi thực hành. Phần nói là MỘT PHẦN của thi cuối kỳ, 30% điểm môn — bài này chỉnh lại sự thật và dẫn sang mục luyện S.1–S.6.",
-          "content": "\n<div class=\"ml-en\">\n<span class=\"eyebrow\">Final exam · Speaking part (30%)</span>\n<h2>There is no Practical Exam in JPD113 — speaking is part of the final</h2>\n<p class=\"lead\">If you are looking for a separate practical exam: <strong>JPD113 does not have one</strong>. The syllabus (ID 14232) lists five assessment rows, and none of them is a practical exam. Speaking appears as <em>&ldquo;Thi cuối kỳ: Nói&rdquo;</em> &mdash; the second <strong>part of the final exam</strong>.</p>\n<table>\n<thead><tr><th>Row in the syllabus</th><th>Type</th><th>Parts</th><th>Weight</th><th>Completion</th></tr></thead>\n<tbody>\n<tr><td>Kiểm tra nhỏ (small test)</td><td>on-going</td><td>2</td><td>40%</td><td>&gt; 0</td></tr>\n<tr><td>Tham gia giờ học (participation)</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td><strong>Thi cuối kỳ (total)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>\n<tr><td>&mdash; Từ vựng, ngữ pháp, chữ Hán</td><td>final-exam part</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td>&mdash; <strong>Nói (speaking)</strong></td><td>final-exam part</td><td>1</td><td><strong>30%</strong></td><td>&gt; 0</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Correction</span> This page used to describe a standalone &ldquo;Practical Exam&rdquo; with its own preparation advice (&ldquo;prepare 3&ndash;5 common topics, speak ~1 minute on each&rdquo;) that did not match the real format. Speaking is a <em>part of the final exam</em>, it is <strong>30% of the whole subject</strong> &mdash; double the written part &mdash; and the actual format is: <strong>read a given passage aloud, then answer 4 questions</strong> (1 without a picture + 3 about one picture), with manner and pronunciation also marked.</div>\n<h3>Where the real preparation is</h3>\n<p>This course has a whole section for it &mdash; <strong>&ldquo;Final exam · Speaking part (30%)&rdquo;</strong>, lessons S.1&ndash;S.6:</p>\n<ul>\n<li><b>S.1</b> &mdash; the format and score breakdown, step by step, and what to do with the 30 preparation seconds.</li>\n<li><b>S.2&ndash;S.3</b> &mdash; all <strong>13 real reading passages</strong>, with readings and traps.</li>\n<li><b>S.4</b> &mdash; the <strong>22 questions without a picture</strong>, with model answers.</li>\n<li><b>S.5</b> &mdash; the <strong>6 picture sets</strong> and their three questions each.</li>\n<li><b>S.6</b> &mdash; a four-week plan and the in-room tips (never go silent for five seconds; say ええと rather than freezing).</li>\n</ul>\n<p>Go there. Do not revise for a practical exam that does not exist &mdash; revise for the speaking part that is worth 30%.</p>\n</div>\n<div class=\"ml-vi\">\n<span class=\"eyebrow\">Thi cuối kỳ · Phần NÓI (30%)</span>\n<h2>JPD113 không có kỳ thi thực hành — phần nói nằm TRONG bài thi cuối kỳ</h2>\n<p class=\"lead\">Nếu bạn tìm một kỳ thi thực hành riêng: <strong>JPD113 không có</strong>. Syllabus (ID 14232) liệt kê năm dòng đánh giá, không dòng nào là thi thực hành. Phần nói xuất hiện dưới tên <em>&ldquo;Thi cuối kỳ: Nói&rdquo;</em> &mdash; <strong>phần thứ hai của bài thi cuối kỳ</strong>.</p>\n<table>\n<thead><tr><th>Dòng trong syllabus</th><th>Loại</th><th>Số phần</th><th>Trọng số</th><th>Điều kiện</th></tr></thead>\n<tbody>\n<tr><td>Kiểm tra nhỏ</td><td>on-going</td><td>2</td><td>40%</td><td>&gt; 0</td></tr>\n<tr><td>Tham gia giờ học</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td><strong>Thi cuối kỳ (tổng)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>\n<tr><td>&mdash; Từ vựng, ngữ pháp, chữ Hán</td><td>phần của thi cuối kỳ</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td>&mdash; <strong>Nói</strong></td><td>phần của thi cuối kỳ</td><td>1</td><td><strong>30%</strong></td><td>&gt; 0</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Đính chính</span> Trang này trước đây mô tả một &ldquo;kỳ thi thực hành&rdquo; riêng kèm lời khuyên ôn tập (&ldquo;chuẩn bị 3&ndash;5 chủ đề, nói khoảng 1 phút mỗi chủ đề&rdquo;) không khớp với format thật. Phần nói là <em>một phần của bài thi cuối kỳ</em>, chiếm <strong>30% toàn môn</strong> &mdash; gấp đôi phần viết &mdash; và format thật là: <strong>đọc to một bài đọc được giao, rồi trả lời 4 câu hỏi</strong> (1 câu không tranh + 3 câu về một bức tranh), kèm chấm cả thái độ và phát âm.</div>\n<h3>Chỗ luyện thật nằm ở đâu</h3>\n<p>Khóa học có hẳn một mục cho nó &mdash; <strong>&ldquo;Thi cuối kỳ · Phần NÓI (30%)&rdquo;</strong>, bài S.1&ndash;S.6:</p>\n<ul>\n<li><b>S.1</b> &mdash; cấu trúc đề và cơ cấu điểm, quy trình từng bước, và dùng 30 giây chuẩn bị vào việc gì.</li>\n<li><b>S.2&ndash;S.3</b> &mdash; toàn bộ <strong>13 bài đọc thật</strong>, kèm cách đọc và các bẫy.</li>\n<li><b>S.4</b> &mdash; <strong>22 câu hỏi không tranh</strong>, kèm câu trả lời mẫu.</li>\n<li><b>S.5</b> &mdash; <strong>6 bộ tranh</strong> và ba câu hỏi của mỗi bộ.</li>\n<li><b>S.6</b> &mdash; lộ trình bốn tuần và mẹo phòng thi (đừng im quá năm giây; hãy nói ええと thay vì đơ ra).</li>\n</ul>\n<p>Hãy sang đó. Đừng ôn cho một kỳ thi thực hành không tồn tại &mdash; hãy ôn cho phần NÓI đáng 30% điểm.</p>\n</div>"
+          "content": "\n<div class=\"ml-en\">\n<span class=\"eyebrow\">Final exam · Speaking part (30%)</span>\n<h2>There is no Practical Exam in JPD113 — speaking is part of the final</h2>\n<p class=\"lead\">If you are looking for a separate practical exam: <strong>JPD113 does not have one</strong>. The syllabus (ID 14232) lists five assessment rows, and none of them is a practical exam. Speaking appears as <em>&ldquo;Thi cuối kỳ: Nói&rdquo;</em> &mdash; the second <strong>part of the final exam</strong>.</p>\n<table>\n<thead><tr><th>Row in the syllabus</th><th>Type</th><th>Parts</th><th>Weight</th><th>Completion</th></tr></thead>\n<tbody>\n<tr><td>Kiểm tra nhỏ (small test)</td><td>on-going</td><td>2</td><td>40%</td><td>&gt; 0</td></tr>\n<tr><td>Class participation</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td><strong>Final exam (total)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>\n<tr><td>&mdash; Từ vựng, ngữ pháp, chữ Hán</td><td>final-exam part</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td>&mdash; <strong>Nói (speaking)</strong></td><td>final-exam part</td><td>1</td><td><strong>30%</strong></td><td>&gt; 0</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Correction</span> This page used to describe a standalone &ldquo;Practical Exam&rdquo; with its own preparation advice (&ldquo;prepare 3&ndash;5 common topics, speak ~1 minute on each&rdquo;) that did not match the real format. Speaking is a <em>part of the final exam</em>, it is <strong>30% of the whole subject</strong> &mdash; double the written part &mdash; and the actual format is: <strong>read a given passage aloud, then answer 4 questions</strong> (1 without a picture + 3 about one picture), with manner and pronunciation also marked.</div>\n<h3>Where the real preparation is</h3>\n<p>This course has a whole section for it &mdash; <strong>&ldquo;Final exam · Speaking part (30%)&rdquo;</strong>, lessons S.1&ndash;S.6:</p>\n<ul>\n<li><b>S.1</b> &mdash; the format and score breakdown, step by step, and what to do with the 30 preparation seconds.</li>\n<li><b>S.2&ndash;S.3</b> &mdash; all <strong>13 real reading passages</strong>, with readings and traps.</li>\n<li><b>S.4</b> &mdash; the <strong>22 questions without a picture</strong>, with model answers.</li>\n<li><b>S.5</b> &mdash; the <strong>6 picture sets</strong> and their three questions each.</li>\n<li><b>S.6</b> &mdash; a four-week plan and the in-room tips (never go silent for five seconds; say ええと rather than freezing).</li>\n</ul>\n<p>Go there. Do not revise for a practical exam that does not exist &mdash; revise for the speaking part that is worth 30%.</p>\n</div>\n<div class=\"ml-vi\">\n<span class=\"eyebrow\">Thi cuối kỳ · Phần NÓI (30%)</span>\n<h2>JPD113 không có kỳ thi thực hành — phần nói nằm TRONG bài thi cuối kỳ</h2>\n<p class=\"lead\">Nếu bạn tìm một kỳ thi thực hành riêng: <strong>JPD113 không có</strong>. Syllabus (ID 14232) liệt kê năm dòng đánh giá, không dòng nào là thi thực hành. Phần nói xuất hiện dưới tên <em>&ldquo;Thi cuối kỳ: Nói&rdquo;</em> &mdash; <strong>phần thứ hai của bài thi cuối kỳ</strong>.</p>\n<table>\n<thead><tr><th>Dòng trong syllabus</th><th>Loại</th><th>Số phần</th><th>Trọng số</th><th>Điều kiện</th></tr></thead>\n<tbody>\n<tr><td>Kiểm tra nhỏ</td><td>on-going</td><td>2</td><td>40%</td><td>&gt; 0</td></tr>\n<tr><td>Tham gia giờ học</td><td>on-going</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td><strong>Thi cuối kỳ (tổng)</strong></td><td>final exam</td><td>2</td><td><strong>45%</strong></td><td><strong>&ge; 4</strong></td></tr>\n<tr><td>&mdash; Từ vựng, ngữ pháp, chữ Hán</td><td>phần của thi cuối kỳ</td><td>1</td><td>15%</td><td>&gt; 0</td></tr>\n<tr><td>&mdash; <strong>Nói</strong></td><td>phần của thi cuối kỳ</td><td>1</td><td><strong>30%</strong></td><td>&gt; 0</td></tr>\n</tbody>\n</table>\n<div class=\"callout warn\"><span class=\"badge\">Đính chính</span> Trang này trước đây mô tả một &ldquo;kỳ thi thực hành&rdquo; riêng kèm lời khuyên ôn tập (&ldquo;chuẩn bị 3&ndash;5 chủ đề, nói khoảng 1 phút mỗi chủ đề&rdquo;) không khớp với format thật. Phần nói là <em>một phần của bài thi cuối kỳ</em>, chiếm <strong>30% toàn môn</strong> &mdash; gấp đôi phần viết &mdash; và format thật là: <strong>đọc to một bài đọc được giao, rồi trả lời 4 câu hỏi</strong> (1 câu không tranh + 3 câu về một bức tranh), kèm chấm cả thái độ và phát âm.</div>\n<h3>Chỗ luyện thật nằm ở đâu</h3>\n<p>Khóa học có hẳn một mục cho nó &mdash; <strong>&ldquo;Thi cuối kỳ · Phần NÓI (30%)&rdquo;</strong>, bài S.1&ndash;S.6:</p>\n<ul>\n<li><b>S.1</b> &mdash; cấu trúc đề và cơ cấu điểm, quy trình từng bước, và dùng 30 giây chuẩn bị vào việc gì.</li>\n<li><b>S.2&ndash;S.3</b> &mdash; toàn bộ <strong>13 bài đọc thật</strong>, kèm cách đọc và các bẫy.</li>\n<li><b>S.4</b> &mdash; <strong>22 câu hỏi không tranh</strong>, kèm câu trả lời mẫu.</li>\n<li><b>S.5</b> &mdash; <strong>6 bộ tranh</strong> và ba câu hỏi của mỗi bộ.</li>\n<li><b>S.6</b> &mdash; lộ trình bốn tuần và mẹo phòng thi (đừng im quá năm giây; hãy nói ええと thay vì đơ ra).</li>\n</ul>\n<p>Hãy sang đó. Đừng ôn cho một kỳ thi thực hành không tồn tại &mdash; hãy ôn cho phần NÓI đáng 30% điểm.</p>\n</div>"
         },
         {
           "title": "FE — written part: vocabulary, grammar & kanji (15%)|||FE — phần viết: từ vựng, ngữ pháp & chữ Hán (15%)",

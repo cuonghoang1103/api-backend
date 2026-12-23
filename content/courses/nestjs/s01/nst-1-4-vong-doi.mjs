@@ -6,18 +6,18 @@
  * postHandle → @ControllerAdvice (đối chiếu docs.spring.io, mức khái niệm — không chạy Spring trong bài này).
  */
 import G14 from '../giang/nst-01-4.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-3-middleware', title: 'Node.js 5.3 — Middleware', sub: 'Chuỗi next() của Express — tầng đầu tiên của vòng đời Nest chính là nó.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-4-xu-ly-loi', title: 'Node.js 5.4 — Xử lý lỗi', sub: 'Middleware lỗi 4 tham số của Express — bản tự làm của exception filter.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-3-middleware', title: 'Node.js 5.3 — Middleware', sub: 'The Express next() chain: the first layer of the Nest lifecycle is exactly that.|||Chuỗi next() của Express — tầng đầu tiên của vòng đời Nest chính là nó.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-4-xu-ly-loi', title: 'Node.js 5.4 — Centralised error handling|||Node.js 5.4 — Xử lý lỗi', sub: 'Express 4-argument error middleware: the hand-made version of an exception filter.|||Middleware lỗi 4 tham số của Express — bản tự làm của exception filter.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Request lifecycle', 'Thứ tự chính thức: middleware → guard → interceptor → pipe → handler → interceptor → filter.', 'https://docs.nestjs.com/faq/request-lifecycle'),
-  nguon('📘', 'Spring Framework — Handler interception', 'HandlerInterceptor preHandle/postHandle/afterCompletion — để đối chiếu.', 'https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-config/interceptors.html'),
+  nguon('📘', 'NestJS Docs — Request lifecycle', 'The official order: middleware → guard → interceptor → pipe → handler → interceptor → filter.|||Thứ tự chính thức: middleware → guard → interceptor → pipe → handler → interceptor → filter.', 'https://docs.nestjs.com/faq/request-lifecycle'),
+  nguon('📘', 'Spring Framework — Handler interception', 'HandlerInterceptor preHandle/postHandle/afterCompletion, for comparison.|||HandlerInterceptor preHandle/postHandle/afterCompletion — để đối chiếu.', 'https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-config/interceptors.html'),
 ].join('\n');
 const MA_VD = "import { /* … */ } from '@nestjs/common';\n\nlet buoc = 0;\nconst ghi = (lop: string, viec: string) => console.log(`${String(++buoc).padStart(2)}. ${lop.padEnd(12)} ${viec}`);\n\n@Injectable()\nclass GhiMiddleware implements NestMiddleware {\n  use(req: Request, _res: Response, next: NextFunction) {\n    buoc = 0; console.log(`── ${req.method} ${req.originalUrl}`);\n    ghi('middleware', 'chưa biết handler nào sẽ chạy');\n    next();\n  }\n}\n\n@Injectable()\nclass GhiGuard implements CanActivate {\n  canActivate(ctx: ExecutionContext) {\n    const cho = ctx.switchToHttp().getRequest<Request>().headers['x-chan'] !== '1';\n    ghi('guard', `biết handler: ${ctx.getClass().name}.${ctx.getHandler().name} → ${cho ? 'cho qua' : 'CHẶN'}`);\n    return cho;\n  }\n}\n\n@Injectable()\nclass GhiInterceptor implements NestInterceptor {\n  intercept(_ctx: ExecutionContext, next: CallHandler): Observable<unknown> {\n    ghi('interceptor', 'trước handler');\n    const t = performance.now();\n    return next.handle().pipe(tap({\n      next: () => ghi('interceptor', `sau handler (${(performance.now() - t).toFixed(1)}ms)`),\n      error: (e) => ghi('interceptor', `thấy lỗi đi ngang: ${e.constructor.name}`),\n    }));\n  }\n}\n\nclass SoPipe implements PipeTransform {\n  transform(v: string) {\n    const n = Number(v);\n    ghi('pipe', `\"${v}\" → ${Number.isInteger(n) ? n : 'KHÔNG PHẢI SỐ'}`);\n    if (!Number.isInteger(n)) throw new BadRequestException('id phải là số nguyên');\n    return n;\n  }\n}\n\n@Catch(HttpException)\nclass GhiFilter implements ExceptionFilter {\n  catch(e: HttpException, host: ArgumentsHost) {\n    ghi('filter', `bắt ${e.getStatus()} ${e.message}`);\n    host.switchToHttp().getResponse<Response>().status(e.getStatus()).json({ loi: e.message });\n  }\n}\n\n@Controller('vd')\n@UseGuards(GhiGuard)\n@UseInterceptors(GhiInterceptor)\n@UseFilters(GhiFilter)\nclass VongDoiController {\n  @Get(':id')\n  mot(@Param('id', SoPipe) id: number) {\n    ghi('handler', `nhận id=${id} (kiểu ${typeof id})`);\n    if (id === 0) throw new HttpException('không có phòng số 0', 404);\n    return { id };\n  }\n}\n\n@Module({ controllers: [VongDoiController] })\nexport class VongDoiModule implements NestModule {\n  configure(consumer: MiddlewareConsumer) { consumer.apply(GhiMiddleware).forRoutes('vd'); }\n}";
 const OUT_VD = "── GET /vd/7\n 1. middleware   chưa biết handler nào sẽ chạy\n 2. guard        biết handler: VongDoiController.mot → cho qua\n 3. interceptor  trước handler\n 4. pipe         \"7\" → 7\n 5. handler      nhận id=7 (kiểu number)\n 6. interceptor  sau handler (0.8ms)\n   client nhận: {\"id\":7}\n── GET /vd/abc\n 1. middleware   chưa biết handler nào sẽ chạy\n 2. guard        biết handler: VongDoiController.mot → cho qua\n 3. interceptor  trước handler\n 4. pipe         \"abc\" → KHÔNG PHẢI SỐ\n 5. interceptor  thấy lỗi đi ngang: BadRequestException\n 6. filter       bắt 400 id phải là số nguyên\n   client nhận: {\"loi\":\"id phải là số nguyên\"}\n── GET /vd/0\n 1. middleware   chưa biết handler nào sẽ chạy\n 2. guard        biết handler: VongDoiController.mot → cho qua\n 3. interceptor  trước handler\n 4. pipe         \"0\" → 0\n 5. handler      nhận id=0 (kiểu number)\n 6. interceptor  thấy lỗi đi ngang: HttpException\n 7. filter       bắt 404 không có phòng số 0\n   client nhận: {\"loi\":\"không có phòng số 0\"}\n(header x-chan: 1)\n── GET /vd/7\n 1. middleware   chưa biết handler nào sẽ chạy\n 2. guard        biết handler: VongDoiController.mot → CHẶN\n 3. filter       bắt 403 Forbidden resource\n   client nhận: {\"loi\":\"Forbidden resource\"}";
@@ -132,8 +132,8 @@ export default {
 <li>Any exception from guard to interceptor ends in an exception filter; a filter catches only what <code>@Catch</code> lists.</li>
 <li>Nest ≈ Spring: Filter, HandlerInterceptor, argument resolver/@Valid, @ControllerAdvice.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -218,8 +218,8 @@ ${NGUON}
 <li>Mọi ngoại lệ từ guard tới interceptor kết thúc ở exception filter; filter chỉ bắt thứ <code>@Catch</code> liệt kê.</li>
 <li>Nest ≈ Spring: Filter, HandlerInterceptor, argument resolver/@Valid, @ControllerAdvice.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

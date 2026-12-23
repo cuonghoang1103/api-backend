@@ -1317,7 +1317,7 @@ A <b>driver</b> stands in for a module that <em>calls</em> the tested module (it
 <b>Then</b> the saved address is pre-filled and editable.</div>
 <div class="note-ct">Acceptance criteria are what make the "T" in INVEST real. They also feed directly into Chapter 8: acceptance criteria become acceptance test cases, which is why the two topics are examined together.</div>
 
-<h3>Ví dụ có lời giải · Fixing a bad story</h3>
+<h3>Fixing a bad story</h3>
 <div class="out"><b>✗ Bad:</b> "As a user, I want the system to be fast, so that the database performs well."<br>
 Three faults at once: role is generic ("user"), the want is a vague non-functional wish with no number ("fast"), and the benefit is for the <em>system</em>, not a person.<br><br>
 <b>✓ Rewritten as a proper story:</b> "As a <em>shop customer</em>, I want to <em>see search results within 2 seconds</em>, so that <em>I can find a product without losing patience</em>."<br>
@@ -1405,7 +1405,7 @@ Ba lỗi cùng lúc: vai trò chung chung ("người dùng"), điều muốn là
 The key insight: a release must slice <b>across all activities</b>, not complete one activity perfectly. A shop where you can browse brilliantly but cannot pay is worth nothing.</div>
 <div class="pitfall"><b>The most common story-mapping mistake</b> is building vertically — finishing everything in "Browse" before starting "Pay". That produces a system that cannot be used at all until the very end, which defeats the point of incremental delivery (Chapter 2) and leaves no working software to show the customer.</div>
 
-<h3>Ví dụ có lời giải · A small map with releases</h3>
+<h3>A small map with releases</h3>
 <div class="out"><b>Scenario:</b> a library borrowing system.<br><br>
 <b>A. Activities and user tasks</b><br>
 1. Find a book<br>

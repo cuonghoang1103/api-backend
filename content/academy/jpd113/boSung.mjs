@@ -501,7 +501,7 @@ function khoiThe(ids) {
   for (const id of ids) if (!NHAN[id]) throw new Error(`JPD113 boSung: thiếu nhãn '${id}'`);
   const en = `<h3>🗾 Go deeper on the Dekiru course</h3>\n${ids.map((id) => theDk(id, 'en')).join('\n')}`;
   const vi = `<h3>🗾 Học sâu bài này trên khoá Dekiru</h3>\n${ids.map((id) => theDk(id, 'vi')).join('\n')}`;
-  return `\n<div class="ml-en">\n${en}\n</div>\n<div class="ml-vi">\n${vi}\n</div>\n`;
+  return `\n<div class="ml-en">\n${en.replaceAll('Academy TT ngữ pháp', 'Academy grammar practice').replaceAll('Quiz 2 (số)', 'Quiz 2 (numbers)')}\n</div>\n<div class="ml-vi">\n${vi}\n</div>\n`;
 }
 
 /* ═══════════════════════ 4. ĐÍNH CHÍNH (đặt ĐẦU bài, không sửa chữ cũ) ═══════════════════════ */

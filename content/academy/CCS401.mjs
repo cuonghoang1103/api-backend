@@ -39,8 +39,8 @@ const taiLieu = doc('ccs401-0-0-materials', 'Course materials|||Tài liệu tham
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — từ điển Hán-Anh có pinyin, tra thuật ngữ nhanh</li>
-<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — tra chữ Hán &amp; pinyin trực tuyến</li>
+<li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — Chinese–English dictionary with pinyin, quick term look-up</li>
+<li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — look up Chinese characters &amp; pinyin online</li>
 </ul>
 <div class="callout"><span class="badge">Lưu ý</span> Đây là các nguồn để tự nghiên cứu thêm, không thay thế slide chính thức của FLM. Số liệu thống kê thay đổi theo năm — luôn đối chiếu với 国家统计局 (NBS) cho số mới nhất.</div>`,
     `<span class="eyebrow">CCS401 · Tài liệu tham khảo</span>

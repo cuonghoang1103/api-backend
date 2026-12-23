@@ -191,7 +191,7 @@ Display x</code></pre></li>
 <li><strong>Hand-trace it, input x = 7</strong> — line 2: x = 7 · line 3: is 7 negative? no ⟶ line 3 does nothing, x stays 7 · line 4: display 7.</li>
 <li><strong>Hand-trace it, input x = 0</strong> — line 3: is 0 negative? no (0 is neither positive nor negative) ⟶ x stays 0 · line 4: display 0. Correct, and it is the boundary case a tester would try first.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: the three traces give |−17| = <strong>17</strong>, |7| = <strong>7</strong>, |0| = <strong>0</strong>. Verified by compiling the C version below with <code>cc -Wall</code>: input −17 prints 17, input 7 prints 7.</p>
+<p class="dap-an">✅ Answer: the three traces give |−17| = <strong>17</strong>, |7| = <strong>7</strong>, |0| = <strong>0</strong>. Verified by compiling the C version below with <code>cc -Wall</code>: input −17 prints 17, input 7 prints 7.</p>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
 
 int main(void) {
@@ -244,7 +244,7 @@ printf("%d\\n", x);</code></pre></li>
 <li><strong>Worked translation, C++ and Java (for comparison only)</strong> — C++: <code>int x; std::cin &gt;&gt; x; if (x &lt; 0) x = -x; std::cout &lt;&lt; x;</code> · Java: <code>int x = sc.nextInt(); if (x &lt; 0) x = -x; System.out.println(x);</code>. The exam only asks for the C column, but seeing the other two is the point of the slide.</li>
 <li><strong>The practical lesson</strong> — when you get stuck coding, go back one level and fix the pseudo-code. A bug in the design shows up as three bugs in the code.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: with input −17 all three programs print <strong>17</strong>; with input 7 all three print <strong>7</strong>. The C version was compiled with <code>cc -Wall</code> and run to confirm.</p>
+<p class="dap-an">✅ Answer: with input −17 all three programs print <strong>17</strong>; with input 7 all three print <strong>7</strong>. The C version was compiled with <code>cc -Wall</code> and run to confirm.</p>
 <p class="meo">💡 Interview-proof phrasing: "pseudo-code is language-independent; source code is language-specific". One sentence, full marks.</p>`,
         `<p class="y-chinh">🎯 Vẫn bốn dòng mã giả đó, dịch song song sang C, C++ và Java — bằng chứng rằng <em>thiết kế</em> mới là sản phẩm có giá trị, còn ngôn ngữ chỉ là chi tiết.</p>
 <ul>
@@ -300,7 +300,7 @@ x &lt; 0 ?        TRUE      FALSE    FALSE
 x = -x           17          -        -
 display          17          7        0</code></pre></li>
 </ul>
-<p class="dap-an">✅ Đáp án: outputs are <strong>17, 7, 0</strong> for inputs −17, 7, 0. Confirmed by compiling and running the C program from slide 8: input −17 printed <code>|x| = 17</code>, input 7 printed <code>|x| = 7</code>.</p>
+<p class="dap-an">✅ Answer: outputs are <strong>17, 7, 0</strong> for inputs −17, 7, 0. Confirmed by compiling and running the C program from slide 8: input −17 printed <code>|x| = 17</code>, input 7 printed <code>|x| = 7</code>.</p>
 <p class="pitfall">⚠️ <code>INT_MIN</code> (−2147483648 on a 32-bit <code>int</code>) is the one input this flowchart gets wrong: −(−2147483648) overflows and stays negative. The slide does not mention it, and the exam will not ask — but it is the classic example of "the design is right for the stated range, not for all inputs".</p>`,
         `<p class="y-chinh">🎯 Vẫn bài trị tuyệt đối, giờ ở dạng hình: Begin ⟶ nhập x ⟶ hình thoi "x &lt; 0?" ⟶ (TRUE) x = −x ⟶ nhập lại ⟶ xuất x ⟶ End.</p>
 <ul>
@@ -395,7 +395,7 @@ else        printf("ELSE, x=%d\\n", x);</code></pre></li>
 <li><strong>Trace it</strong> — <code>x = 0</code> stores 0 into x <em>and</em> evaluates to 0 · 0 means false · so the ELSE branch runs · and x has been silently destroyed: it is now 0, not 5. The test did not test anything; it overwrote the variable.</li>
 <li><strong>Worse still, <code>if (x = 7)</code> is always TRUE</strong> — it assigns 7, and 7 is non-zero. A condition that is <em>always</em> true or <em>always</em> false is the signature of this bug.</li>
 </ul>
-<p class="dap-an">✅ Đáp án (compiled with <code>cc -Wall</code> and run): <code>if (x = 0)</code> with x initially 5 prints <code>ELSE, x=0</code> — the else branch, and x is destroyed. <code>if (y = 7)</code> with y initially 5 prints <code>THEN, y=7</code>. The compiler emits <em>"using the result of an assignment as a condition without parentheses"</em> — so <strong>always compile with <code>-Wall</code></strong>; it catches this for free.</p>
+<p class="dap-an">✅ Answer (compiled with <code>cc -Wall</code> and run): <code>if (x = 0)</code> with x initially 5 prints <code>ELSE, x=0</code> — the else branch, and x is destroyed. <code>if (y = 7)</code> with y initially 5 prints <code>THEN, y=7</code>. The compiler emits <em>"using the result of an assignment as a condition without parentheses"</em> — so <strong>always compile with <code>-Wall</code></strong>; it catches this for free.</p>
 <p class="meo">💡 Defensive habit for constant comparisons: write the constant on the left — <code>if (0 == x)</code>. If you slip and type <code>if (0 = x)</code> the compiler <em>errors</em> instead of silently accepting it, because you cannot assign to a constant.</p>`,
         `<p class="y-chinh">🎯 Hai cú pháp đặt cạnh nhau: <code>if (condition) { statements }</code> đứng một mình, và <code>if (condition) { statements } else { statements }</code>.</p>
 <ul>
@@ -440,7 +440,7 @@ Same cause: the <code>if</code> owns exactly one statement, so it finished at th
 <li><strong>Why this error message confuses everyone</strong> — the compiler points at the <code>else</code> line, but the mistake is one or two lines <em>above</em> it. GCC words it <code>error: 'else' without a previous 'if'</code>; clang (the default <code>cc</code> on macOS) only says <code>error: expected expression</code> at the <code>else</code>, which is far less helpful. Either way, look <em>upward</em> for a stray <code>;</code> or a missing <code>{</code>.</li>
 <li><strong>Connection to the next two slides</strong> — this slide is about an <code>else</code> that has <em>no</em> <code>if</code>. Slides 18–19 are the opposite problem: an <code>else</code> that has <em>two</em> candidate <code>if</code>s. Both are solved by the same habit of always bracing.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: both broken snippets above <strong>fail to compile</strong> — verified by actually compiling the first one, which also emits <code>warning: if statement has empty body [-Wempty-body]</code> pointing straight at the stray <code>;</code> before erroring on the <code>else</code>. The braced version compiles cleanly under <code>cc -Wall</code>, and with x = 5 prints <code>pos</code> then sets x to 0; with x = −5 prints <code>neg</code>.</p>`,
+<p class="dap-an">✅ Answer: both broken snippets above <strong>fail to compile</strong> — verified by actually compiling the first one, which also emits <code>warning: if statement has empty body [-Wempty-body]</code> pointing straight at the stray <code>;</code> before erroring on the <code>else</code>. The braced version compiles cleanly under <code>cc -Wall</code>, and with x = 5 prints <code>pos</code> then sets x to 0; with x = −5 prints <code>neg</code>.</p>`,
         `<p class="y-chinh">🎯 Dòng cảnh báo trên slide: <em>"The compiler can not determine the if statement before the else statement."</em> Nói nôm na — một <code>else</code> phải gắn vào một <code>if</code> mà trình biên dịch còn "nhìn thấy", và không được có gì chen vào giữa.</p>
 <ul>
 <li><strong>Câu đó thực chất nói về cái gì</strong> — <code>else</code> không phải một câu lệnh độc lập. Nó là một <em>mệnh đề</em> của câu lệnh <code>if</code>. Nên bộ phân tích cú pháp phải nói được "cái <code>else</code> này nối tiếp cái <code>if</code> kia". Nếu <code>if</code> đã kết thúc rồi thì chẳng còn gì để nối, và bạn nhận <code>error: 'else' without a previous 'if'</code>.</li>
@@ -484,7 +484,7 @@ else              t = 3*120000 + 3*90000 + 4*85000 + (N-10) * 70000;</code></pre
 <li><strong>Trace, N = 8</strong> — no · no · <code>8 &lt;= 10</code>? YES ⟶ t = 360000 + 270000 + (8−6)×85000 = 630000 + 170000 = <strong>800000</strong>.</li>
 <li><strong>Trace, N = 12</strong> — no · no · no ⟶ final else: t = 360000 + 270000 + 340000 + (12−10)×70000 = 970000 + 140000 = <strong>1110000</strong>.</li>
 </ul>
-<p class="dap-an">✅ Đáp án, verified by compiling the slide's formula with <code>cc -Wall</code> and running it: N=1 ⟶ 120000 · N=3 ⟶ 360000 · N=4 ⟶ 450000 · N=5 ⟶ <strong>540000</strong> · N=8 ⟶ <strong>800000</strong> · N=10 ⟶ 970000 · N=12 ⟶ <strong>1110000</strong>. The slide's four expressions are correct.</p>
+<p class="dap-an">✅ Answer, verified by compiling the slide's formula with <code>cc -Wall</code> and running it: N=1 ⟶ 120000 · N=3 ⟶ 360000 · N=4 ⟶ 450000 · N=5 ⟶ <strong>540000</strong> · N=8 ⟶ <strong>800000</strong> · N=10 ⟶ 970000 · N=12 ⟶ <strong>1110000</strong>. The slide's four expressions are correct.</p>
 <p class="pitfall">⚠️ Two traps. (1) Reordering the branches breaks everything: if <code>N &lt;= 10</code> came first, N = 2 would take that branch and be charged the wrong tier. (2) Writing four separate <code>if</code>s instead of one chain makes <em>all four</em> run, so t is overwritten and only the last matching line survives — test with N = 2 and you will see 2×120000 replaced by a negative number.</p>`,
         `<p class="y-chinh">🎯 Chuỗi <code>else if</code>: các điều kiện được kiểm <strong>theo thứ tự</strong>, cái ĐÚNG đầu tiên thắng, mọi thứ phía dưới bị bỏ qua, và <code>else</code> cuối cùng hứng phần còn lại.</p>
 <ul>
@@ -531,7 +531,7 @@ int main(void) {
 <li><strong>Trace, n = 180</strong> — no · no · <code>180 &lt;= 200</code>? YES ⟶ t = 157500 + 30×1350 = 157500 + 40500 = <strong>198000</strong>.</li>
 <li><strong>Trace, n = 250</strong> — no · no · no ⟶ else: t = 225000 + 50×1550 = 225000 + 77500 = <strong>302500</strong>.</li>
 </ul>
-<p class="dap-an">✅ Đáp án, compiled with <code>cc -Wall</code> and run: 80 ⟶ 76000 · 100 ⟶ 95000 · 120 ⟶ <strong>120000</strong> · 150 ⟶ 157500 · 180 ⟶ <strong>198000</strong> · 200 ⟶ 225000 · 250 ⟶ <strong>302500</strong>. Note the boundaries 100, 150, 200 are each charged at the <em>lower</em> tier — check that against the chart before submitting, as it is the one modelling decision the picture leaves ambiguous.</p>
+<p class="dap-an">✅ Answer, compiled with <code>cc -Wall</code> and run: 80 ⟶ 76000 · 100 ⟶ 95000 · 120 ⟶ <strong>120000</strong> · 150 ⟶ 157500 · 180 ⟶ <strong>198000</strong> · 200 ⟶ 225000 · 250 ⟶ <strong>302500</strong>. Note the boundaries 100, 150, 200 are each charged at the <em>lower</em> tier — check that against the chart before submitting, as it is the one modelling decision the picture leaves ambiguous.</p>
 <p class="pitfall">⚠️ Use <code>long</code>, not <code>int</code>, for money here. A 16-bit <code>int</code> (still legal C) overflows above 32767, and even a 32-bit <code>int</code> dies around 2.1 billion — a year of bills would break it. Also: never compare money with <code>float</code> equality; keep it integral.</p>`,
         `<p class="y-chinh">🎯 Practice 1: vẫn mẫu bậc thang luỹ tiến, dữ liệu mới — giá điện 950 / 1250 / 1350 / 1550 mỗi kWh tại các mốc 100, 150, 200.</p>
 <ul>
@@ -614,7 +614,7 @@ else
 <li><strong>Your compiler will help if you let it</strong> — clang and gcc both warn <code>-Wdangling-else</code> ("add explicit braces to avoid dangling else") on the unbraced version. It is included in <code>-Wall</code>. Treat that warning as an error.</li>
 <li><strong>The habit that makes the whole problem disappear</strong> — always put <code>{ }</code> around the body of every <code>if</code> and every <code>else</code>, even one-liners. There is no dangling-else problem in braced code, because there is never a second candidate <code>if</code>.</li>
 </ul>
-<p class="dap-an">✅ Đáp án, compiled with <code>cc -Wall</code> and run. Unbraced (real C meaning): a=1,b=2 ⟶ <code>ca hai duong</code> · a=1,b=−2 ⟶ <code>else cua if NAO?</code> · a=−1,b=5 ⟶ <strong>no output</strong>. Braced as interpretation A: a=1,b=2 ⟶ <code>ca hai duong</code> · a=1,b=−2 ⟶ <strong>no output</strong> · a=−1,b=5 ⟶ <code>a khong duong</code>. The compiler also printed <em>warning: add explicit braces to avoid dangling else [-Wdangling-else]</em>.</p>`,
+<p class="dap-an">✅ Answer, compiled with <code>cc -Wall</code> and run. Unbraced (real C meaning): a=1,b=2 ⟶ <code>ca hai duong</code> · a=1,b=−2 ⟶ <code>else cua if NAO?</code> · a=−1,b=5 ⟶ <strong>no output</strong>. Braced as interpretation A: a=1,b=2 ⟶ <code>ca hai duong</code> · a=1,b=−2 ⟶ <strong>no output</strong> · a=−1,b=5 ⟶ <code>a khong duong</code>. The compiler also printed <em>warning: add explicit braces to avoid dangling else [-Wdangling-else]</em>.</p>`,
         `<p class="y-chinh">🎯 Luật, nguyên văn: <em>"The rule in C is that an else always belongs to the innermost if available. Use { } to explicitly determine statements."</em> — <code>else</code> luôn thuộc về <code>if</code> gần nhất còn trống.</p>
 <ul>
 <li><strong>Cách hiểu B luôn thắng</strong> — <code>else</code> gắn vào <code>if</code> gần nhất phía trước mà chưa có <code>else</code>. Thụt lề không có chút ảnh hưởng nào. Vậy đoạn nhập nhằng ở slide 18 thực sự có nghĩa là:
@@ -649,7 +649,7 @@ Written with <code>? :</code>:
 <li><strong>Classic compact uses</strong> — <code>max = (a &gt; b) ? a : b;</code> · <code>abs = (x &lt; 0) ? -x : x;</code> · printing a plural: <code>printf("%d file%s\\n", n, (n == 1) ? "" : "s");</code>. Each is one short expression whose meaning you can read in a single glance.</li>
 <li><strong>Where it stops being a good idea</strong> — nesting. <code>a ? b : c ? d : e</code> is legal (it groups right-to-left, as <code>a ? b : (c ? d : e)</code>) but three levels deep it becomes unreadable and is a common source of logic bugs. Past two branches, use <code>if…else if</code>.</li>
 </ul>
-<p class="dap-an">✅ Đáp án, compiled with <code>cc -Wall</code> and run: mark=8.5 ⟶ <strong>Gioi</strong> · mark=7.0 ⟶ <strong>Chua gioi</strong> · mark=6.0 ⟶ <strong>Chua gioi</strong>. Note that the slide's two cases ("mark &gt; 7" and "mark &lt; 7") leave <em>mark exactly 7</em> unstated — the <code>? :</code> form forces you to decide, and here it lands in the FALSE arm.</p>
+<p class="dap-an">✅ Answer, compiled with <code>cc -Wall</code> and run: mark=8.5 ⟶ <strong>Gioi</strong> · mark=7.0 ⟶ <strong>Chua gioi</strong> · mark=6.0 ⟶ <strong>Chua gioi</strong>. Note that the slide's two cases ("mark &gt; 7" and "mark &lt; 7") leave <em>mark exactly 7</em> unstated — the <code>? :</code> form forces you to decide, and here it lands in the FALSE arm.</p>
 <p class="pitfall">⚠️ Two traps. (1) The gap in the slide's own case split: <code>&gt; 7</code> and <code>&lt; 7</code> do not cover <code>== 7</code>. Always make your branches exhaustive. (2) <code>? :</code> has very low precedence, so <code>x = a &gt; b ? a : b</code> parses as intended but <code>printf("%d", a &gt; b ? a : b + 1)</code> does not — parenthesise when mixing it with arithmetic.</p>`,
         `<p class="y-chinh">🎯 Cú pháp trên slide: <code>(condition) ? True_Value : False_Value</code> — toán tử <strong>ba ngôi</strong> duy nhất của C, và cũng là khối rẽ nhánh duy nhất tạo ra một <em>giá trị</em> thay vì chạy một <em>câu lệnh</em>.</p>
 <ul>
@@ -697,7 +697,7 @@ Viết bằng <code>? :</code>:
 }</code></pre>
 <code>case 1:</code> with an empty body falling into <code>case 2:</code> is idiomatic and intentional. <code>case 3:</code> falling into <code>case 4:</code> after printing is almost always a bug.</li>
 </ul>
-<p class="dap-an">✅ Đáp án, compiled with <code>cc -Wall</code> and run: d=1 ⟶ <code>Bac 1-2</code> · d=2 ⟶ <code>Bac 1-2</code> · d=3 ⟶ <strong><code>Bac 3</code> AND <code>Bac 4</code> (two lines)</strong> · d=4 ⟶ <code>Bac 4</code> · d=9 ⟶ <code>Khong hop le</code>. The doubled output at d=3 is the fall-through the slide warns about.</p>
+<p class="dap-an">✅ Answer, compiled with <code>cc -Wall</code> and run: d=1 ⟶ <code>Bac 1-2</code> · d=2 ⟶ <code>Bac 1-2</code> · d=3 ⟶ <strong><code>Bac 3</code> AND <code>Bac 4</code> (two lines)</strong> · d=4 ⟶ <code>Bac 4</code> · d=9 ⟶ <code>Khong hop le</code>. The doubled output at d=3 is the fall-through the slide warns about.</p>
 <p class="meo">💡 If you ever write intentional fall-through, leave a comment <code>/* fall through */</code> on the line. Modern compilers have a <code>-Wimplicit-fallthrough</code> warning, and reviewers assume an uncommented one is a missing <code>break</code>.</p>`,
         `<p class="y-chinh">🎯 Khối Chọn-1/n: một biểu thức nguyên được so với một danh sách hằng, rồi luồng thực thi <strong>nhảy vào</strong> đúng <code>case</code> khớp và chạy thẳng xuống cho tới khi gặp <code>break</code>.</p>
 <ul>
@@ -751,7 +751,7 @@ printf("%d, %d\\n", money, n);</code></pre></li>
 <li><strong>Trace, x = 8</strong> — match <code>case 8</code> · money = 0+200000 = 200000, n = 1 · no break ⟶ fall into <code>case 7</code> · money = 200000+100000 = 300000, n = 2 · <code>break</code> ⟶ stop. Output: <code>300000, 2</code>.</li>
 <li><strong>Trace, x = 7</strong> — match <code>case 7</code> · money = 100000, n = 1 · <code>break</code> ⟶ stop. Output: <code>100000, 1</code>. Different entry door, different total — same code.</li>
 </ul>
-<p class="dap-an">✅ Đáp án: for the <em>slide's own</em> question, the answer cannot be stated from the extracted text because the code is an image — do not guess it; trace the picture in your own deck with the five-step method above, and remember the giveaway that a non-1 count means missing breaks. For the equivalent exercise printed above, compiled with <code>cc -Wall</code> and run: x = 8 ⟶ <strong>300000, 2</strong> · x = 7 ⟶ <strong>100000, 1</strong> · x = 9 ⟶ 800000, 3 · x = 5 ⟶ 0, 0 (the <code>default</code> arm).</p>
+<p class="dap-an">✅ Answer: for the <em>slide's own</em> question, the answer cannot be stated from the extracted text because the code is an image — do not guess it; trace the picture in your own deck with the five-step method above, and remember the giveaway that a non-1 count means missing breaks. For the equivalent exercise printed above, compiled with <code>cc -Wall</code> and run: x = 8 ⟶ <strong>300000, 2</strong> · x = 7 ⟶ <strong>100000, 1</strong> · x = 9 ⟶ 800000, 3 · x = 5 ⟶ 0, 0 (the <code>default</code> arm).</p>
 <p class="pitfall">⚠️ The two most common wrong answers in this drill type: (1) stopping at the matched case and reporting <code>200000, 1</code> for x = 8 — that ignores fall-through; (2) running <em>all</em> the cases from the top — that ignores the jump. Execution starts at the matching label and runs down, no earlier, no later.</p>`,
         `<p class="y-chinh">🎯 Một bài trắc nghiệm hai phần về fall-through: <em>"Nếu nhập 8 thì in ra gì?"</em> và <em>"Nếu nhập 7 thì in ra gì?"</em>, với các đáp án là cặp (một số tiền và một số đếm).</p>
 <ul>
@@ -808,7 +808,7 @@ int main(void) {
 <li><strong>Trace, input <code>4/0</code></strong> — op = <code>'/'</code> ⟶ inner <code>if (num2 == 0)</code> is TRUE ⟶ print <code>Divide by 0</code> ⟶ break. The guard exists because integer division by zero crashes the program, and floating division by zero silently produces <code>inf</code>; neither is an acceptable answer to show a user.</li>
 <li><strong>Trace, input <code>4%5</code></strong> — op = <code>'%'</code> matches no case ⟶ <code>default</code> ⟶ print <code>Op is not supported</code>.</li>
 </ul>
-<p class="dap-an">✅ Đáp án, compiled with <code>cc -Wall</code> and run: <code>4*5</code> ⟶ <strong>20.00</strong> · <code>4+5</code> ⟶ <strong>9.00</strong> · <code>4/0</code> ⟶ <strong>Divide by 0</strong> · <code>7/2</code> ⟶ <strong>3.50</strong> (note: <code>double</code>, so 3.50 and not 3 as integer division would give) · <code>4%5</code> ⟶ <strong>Op is not supported</strong>.</p>
+<p class="dap-an">✅ Answer, compiled with <code>cc -Wall</code> and run: <code>4*5</code> ⟶ <strong>20.00</strong> · <code>4+5</code> ⟶ <strong>9.00</strong> · <code>4/0</code> ⟶ <strong>Divide by 0</strong> · <code>7/2</code> ⟶ <strong>3.50</strong> (note: <code>double</code>, so 3.50 and not 3 as integer division would give) · <code>4%5</code> ⟶ <strong>Op is not supported</strong>.</p>
 <p class="pitfall">⚠️ <strong>The slide's format string <code>"%lf%c%lf"</code> is fragile, measured not guessed.</strong> Compiled and run: it reads <code>4*5</code> correctly, but on input <code>4 * 5</code> (with spaces) it <em>fails</em> — <code>%c</code> does not skip whitespace, so <code>op</code> becomes <code>' '</code> and the third <code>%lf</code> then chokes on <code>'*'</code>, leaving <code>num2</code> uninitialised. The fix is one space before <code>%c</code>: <code>"%lf %c %lf"</code>, which was tested and reads both <code>4*5</code> and <code>4 * 5</code> correctly. Also always check <code>scanf</code>'s return value — it tells you how many items it actually converted.</p>`,
         `<p class="y-chinh">🎯 Practice 2, nguyên văn: đọc một biểu thức đơn giản chứa một trong bốn phép <code>+ - * /</code> theo định dạng <code>num1 operator num2</code> (ví dụ: <code>4*5</code>) rồi in kết quả. Slide đi trọn phần phân tích danh từ/động từ rồi mới đưa lời giải bằng <code>switch</code>.</p>
 <ul>

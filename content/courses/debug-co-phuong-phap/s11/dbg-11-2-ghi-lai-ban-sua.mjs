@@ -3,7 +3,7 @@
  * Output THẬT: repo git dựng bằng script (3 commit, tác giả giả, ngày cố định), node --test (Node 22), app LabFlow mini + PostgreSQL 16
  * — scratchpad/dbg/lab/ch11/c112 (tao-repo.sh, c112.sh, out/o-112-*.txt). Bài tập viết lại PR dùng diff thật của Lab 8.5.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { TAO_REPO, C112_SH, TAI_PHAT112, THONG_DIEP } from './_ma-11.mjs';
 import { FIX_BUG, DO_TRUOC, BLAME } from './_ra-11.mjs';
 import { L_DIFF as DIFF8 } from '../s08/_ma-8.mjs';
@@ -96,12 +96,12 @@ PR #33  Khoá cache báo giá chỉ gồm tham số ảnh hưởng kết quả, 
   Rủi ro: nếu sau này giá phụ thuộc thêm tham số, phải thêm vào khoá — đã ghi chú ngay cạnh hàm.`, 'text'));
 
 const NGUON = [
-  nguon('📘', 'Google Engineering Practices — Writing good CL descriptions', 'Dòng đầu nói làm gì, thân nói vì sao; "Fix bug" là mô tả không đủ.', 'https://google.github.io/eng-practices/review/developer/cl-descriptions.html'),
-  nguon('📘', 'Chris Beams — How to Write a Git Commit Message', 'Bảy quy tắc; thân thông điệp giải thích cái gì và vì sao, không phải thế nào.', 'https://cbea.ms/git-commit/'),
-  nguon('📘', 'git-scm — git-interpret-trailers', 'Trailer như Fixes:, Reviewed-by: để máy đọc được.', 'https://git-scm.com/docs/git-interpret-trailers'),
-  lienKet({ khoa: 'tieng-anh-ky-thuat-di-lam', bai: 'tak-3-1-commit', title: 'Tiếng Anh kỹ thuật 3.1 — Commit message', sub: 'Câu chữ tiếng Anh cho thông điệp commit.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'tieng-anh-ky-thuat-di-lam', bai: 'tak-3-2-pr', title: 'Tiếng Anh kỹ thuật 3.2 — Mô tả pull request', sub: 'Mẫu PR bằng tiếng Anh cho dự án khách nước ngoài.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-5-lab', title: 'Bài 8.5 — Lab: ba ticket #801, #802, #803', sub: 'Nguồn của diff trong bài tập viết lại PR.', cta: 'Mở bài →' }),
+  nguon('📘', 'Google Engineering Practices — Writing good CL descriptions', 'The first line says what, the body says why; "Fix bug" is not enough of a description.|||Dòng đầu nói làm gì, thân nói vì sao; "Fix bug" là mô tả không đủ.', 'https://google.github.io/eng-practices/review/developer/cl-descriptions.html'),
+  nguon('📘', 'Chris Beams — How to Write a Git Commit Message', 'Seven rules; the body explains what and why, not how.|||Bảy quy tắc; thân thông điệp giải thích cái gì và vì sao, không phải thế nào.', 'https://cbea.ms/git-commit/'),
+  nguon('📘', 'git-scm — git-interpret-trailers', 'Trailers such as Fixes: and Reviewed-by:, readable by machines.|||Trailer như Fixes:, Reviewed-by: để máy đọc được.', 'https://git-scm.com/docs/git-interpret-trailers'),
+  lienKet({ khoa: 'tieng-anh-ky-thuat-di-lam', bai: 'tak-3-1-commit', title: 'Technical English 3.1 — Commit messages|||Tiếng Anh kỹ thuật 3.1 — Commit message', sub: 'English wording for commit messages.|||Câu chữ tiếng Anh cho thông điệp commit.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'tieng-anh-ky-thuat-di-lam', bai: 'tak-3-2-pr', title: 'Technical English 3.2 — Pull request descriptions|||Tiếng Anh kỹ thuật 3.2 — Mô tả pull request', sub: 'An English PR template for projects with foreign customers.|||Mẫu PR bằng tiếng Anh cho dự án khách nước ngoài.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-5-lab', title: 'Lesson 8.5 — Lab: A race, a time bug and a leak|||Bài 8.5 — Lab: ba ticket #801, #802, #803', sub: 'The source of the diff in the PR rewriting exercise.|||Nguồn của diff trong bài tập viết lại PR.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -191,7 +191,7 @@ ${DAP_AN_PR}
 <li>Commit: subject says what, body says why; add the ticket as a trailer.</li>
 <li>PR: problem, root cause, change, how verified (red first), risk. Keep a five-line bug log.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -274,7 +274,7 @@ ${DAP_AN_PR}
 <li>Commit: tiêu đề nói cái gì, thân nói vì sao; thêm mã ticket làm trailer.</li>
 <li>PR: vấn đề, nguyên nhân gốc, thay đổi, đã kiểm thế nào (đỏ trước), rủi ro. Giữ một sổ lỗi năm dòng.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

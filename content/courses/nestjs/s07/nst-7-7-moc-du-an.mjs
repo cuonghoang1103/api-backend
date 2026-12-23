@@ -6,14 +6,14 @@
  * limit 5 ở login siết cả bộ đếm IP ⇒ test đỏ [401,401,429,429,429,429] ⇒ sửa bằng throttler tên 'login-email'. Vitest 31/31 xanh; xem.sh cổng
  * 41712 (41702 lúc đó bận, EADDRINUSE).
  */
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-6-7-moc-du-an', title: 'NestJS 6.7 — Mốc dự án 6', sub: 'Điểm xuất phát của mốc này: PostgreSQL, ràng buộc chống đặt trùng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Dự án xuyên suốt', sub: 'Đề tài, 11 mốc và thang điểm 100.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'authentication', bai: 'auth-5-5-cuoc-dua-refresh', title: 'Authentication 5.5 — Cuộc đua refresh', sub: 'Hai tab cùng refresh một lúc: vì sao UPDATE có điều kiện.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-6-7-moc-du-an', title: 'NestJS 6.7 — Project milestone 6: a real database for your project|||NestJS 6.7 — Mốc dự án 6', sub: 'Where this milestone starts: PostgreSQL and a constraint against double booking.|||Điểm xuất phát của mốc này: PostgreSQL, ràng buộc chống đặt trùng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Dự án xuyên suốt', sub: 'The topic, the 11 milestones and the 100-point scale.|||Đề tài, 11 mốc và thang điểm 100.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'authentication', bai: 'auth-5-5-cuoc-dua-refresh', title: 'Authentication 5.5 — The refresh race, and the false positive that kills the feature|||Authentication 5.5 — Cuộc đua refresh', sub: 'Two tabs refreshing at once: why the UPDATE is conditional.|||Hai tab cùng refresh một lúc: vì sao UPDATE có điều kiện.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const MA_SCHEMA = "enum Role {\n  STUDENT\n  LECTURER\n  ADMIN\n}\n\nmodel User {\n  id           Int            @id @default(autoincrement())\n  email        String         @unique @db.VarChar(120)\n  passwordHash String         @map(\"password_hash\")\n  role         Role           @default(STUDENT)\n  studentCode  String?        @unique @map(\"student_code\") @db.VarChar(8)\n  tokenVersion Int            @default(0) @map(\"token_version\")   // tăng ⇒ mọi access token cũ hết hiệu lực\n  createdAt    DateTime       @default(now()) @map(\"created_at\") @db.Timestamptz(3)\n  bookings     Booking[]\n  rooms        Room[]         @relation(\"RoomManager\")\n  refresh      RefreshToken[]\n\n  @@map(\"users\")\n}\n\nmodel RefreshToken {\n  id        Int       @id @default(autoincrement())\n  hash      String    @unique @db.Char(64)          // SHA-256 của token — không lưu token gốc\n  userId    Int       @map(\"user_id\")\n  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)\n  family    String    @db.Uuid                      // mọi token sinh ra từ một lần đăng nhập\n  expiresAt DateTime  @map(\"expires_at\") @db.Timestamptz(3)\n  revokedAt DateTime? @map(\"revoked_at\") @db.Timestamptz(3)\n\n  @@index([userId])\n  @@map(\"refresh_tokens\")\n}";
 const MA_MIG = "-- Viết tay (mốc 7): lịch đã HUỶ cũng phải trả lại khung giờ — ràng buộc mốc 6 chỉ bỏ qua REJECTED\nALTER TABLE \"bookings\" DROP CONSTRAINT \"bookings_khong_trung\";\nALTER TABLE \"bookings\" ADD CONSTRAINT \"bookings_khong_trung\"\n  EXCLUDE USING gist (room_id WITH =, tstzrange(\"start\", \"end\", '[)') WITH &&)\n  WHERE (status NOT IN ('REJECTED', 'CANCELLED'));";
@@ -115,7 +115,7 @@ export default {
 - Every route declares @Public / @AnyUser / @CanPerm — undeclared routes return 403
 - Behind nginx set TRUST_PROXY=1. Login: 100/min per IP, 5 per 15 min per email
 - Dev data: SEED_PASSWORD=… node dist/seed.js</code></pre>
-${THE}
+${ve(THE, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -189,7 +189,7 @@ ${THE}
 - Mọi route khai @Public / @AnyUser / @CanPerm — route không khai trả 403
 - Sau nginx đặt TRUST_PROXY=1. Đăng nhập: 100/phút mỗi IP, 5 lần/15 phút mỗi email
 - Dữ liệu dev: SEED_PASSWORD=… node dist/seed.js</code></pre>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

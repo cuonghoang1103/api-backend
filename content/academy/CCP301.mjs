@@ -23,7 +23,7 @@ const taiLieu = doc('ccp301-0-0-tai-lieu', '📚 Course materials & references||
 <li><strong>Luật Cạnh tranh 2018</strong> (Law on Competition No. 23/2018/QH14, in force 01/07/2019).</li>
 <li><strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023</strong> (Law No. 19/2023/QH15, in force 01/07/2024).</li>
 <li><strong>Luật Quảng cáo 2012</strong> (Law on Advertising No. 16/2012/QH13) &amp; guiding decrees.</li>
-<li><strong>Nghị định 13/2023/NĐ-CP</strong> — bảo vệ dữ liệu cá nhân (personal data protection).</li>
+<li><strong>Decree 13/2023/NĐ-CP</strong> — bảo vệ dữ liệu cá nhân (personal data protection).</li>
 </ul>
 <h3>🏛️ Regulators &amp; guidance</h3>
 <ul>

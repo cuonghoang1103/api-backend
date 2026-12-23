@@ -3,7 +3,7 @@
  * Output THẬT: LabFlow mini (node:http + pg 8.23 + PostgreSQL 16), Chrome 150 headless lái qua CDP để tái hiện như người dùng
  * và xuất HAR, che bí mật, thu nhỏ bằng curl — scratchpad/dbg/lab/ch11/c111 (c111.sh, out/o-111-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { APP111, HAR_MJS, CHE_HAR, SOI, C111_SH } from './_ma-11.mjs';
 import { HAR, CHE, LOG, THU_NHO, MOI_TRUONG } from './_ra-11.mjs';
 
@@ -73,14 +73,14 @@ const SP_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'Chrome DevTools — Network features reference', 'Export HAR (sanitized) bỏ header Cookie, Set-Cookie, Authorization — không đụng body hay URL.', 'https://developer.chrome.com/docs/devtools/network/reference'),
-  nguon('🛡️', 'Okta — Tracking Unauthorized Access to Okta\'s Support System (20/10/2023)', 'HAR khách gửi cho bộ phận hỗ trợ chứa cookie và session token.', 'https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system'),
-  nguon('🛡️', 'Okta — Root cause (03/11/2023)', '134 khách bị truy cập tệp; token trong HAR dùng để chiếm phiên của 5 khách.', 'https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause'),
-  nguon('🛡️', 'Cloudflare — How Cloudflare mitigated yet another Okta compromise', 'Một nạn nhân mô tả lại từ phía mình.', 'https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/'),
-  lienKet({ khoa: 'tieng-anh-ky-thuat-di-lam', bai: 'tak-2-2-bug-report', title: 'Tiếng Anh kỹ thuật 2.2 — Bug report bằng tiếng Anh', sub: 'Cùng cấu trúc, phần câu chữ tiếng Anh cho khách nước ngoài.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-2-tai-hien', title: 'Bài 1.2 — Tái hiện chắc chắn và bản tái hiện tối giản', sub: 'Phép thu nhỏ dùng ở đây.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-5-2-network', title: 'Bài 5.2 — Tab Network của DevTools', sub: 'Đọc request trước khi xuất HAR.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-1-id-di-den-hu-vo', title: 'Observability 3.1 — Request id đi đến đâu', sub: 'Vì sao một id trong bug report rút việc tra log còn một lệnh.', cta: 'Mở bài →' }),
+  nguon('📘', 'Chrome DevTools — Network features reference', 'Export HAR (sanitized) drops the Cookie, Set-Cookie and Authorization headers; it does not touch bodies or URLs.|||Export HAR (sanitized) bỏ header Cookie, Set-Cookie, Authorization — không đụng body hay URL.', 'https://developer.chrome.com/docs/devtools/network/reference'),
+  nguon('🛡️', 'Okta — Tracking Unauthorized Access to Okta\'s Support System (20/10/2023)', 'HAR files customers sent to support contained cookies and session tokens.|||HAR khách gửi cho bộ phận hỗ trợ chứa cookie và session token.', 'https://sec.okta.com/articles/2023/10/tracking-unauthorized-access-oktas-support-system'),
+  nguon('🛡️', 'Okta — Root cause (03/11/2023)', '134 customers had files accessed; tokens in HAR files were used to hijack the sessions of 5 customers.|||134 khách bị truy cập tệp; token trong HAR dùng để chiếm phiên của 5 khách.', 'https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause'),
+  nguon('🛡️', 'Cloudflare — How Cloudflare mitigated yet another Okta compromise', 'One of the victims tells the story from their side.|||Một nạn nhân mô tả lại từ phía mình.', 'https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/'),
+  lienKet({ khoa: 'tieng-anh-ky-thuat-di-lam', bai: 'tak-2-2-bug-report', title: 'Technical English 2.2 — Bug reports in English|||Tiếng Anh kỹ thuật 2.2 — Bug report bằng tiếng Anh', sub: 'The same structure, with English wording for foreign customers.|||Cùng cấu trúc, phần câu chữ tiếng Anh cho khách nước ngoài.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-1-2-tai-hien', title: 'Lesson 1.2 — Reproducing reliably and the minimal reproduction|||Bài 1.2 — Tái hiện chắc chắn và bản tái hiện tối giản', sub: 'The shrinking technique used here.|||Phép thu nhỏ dùng ở đây.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-5-2-network', title: 'Lesson 5.2 — Network: status, headers, CORS errors, cache, throttling, HAR|||Bài 5.2 — Tab Network của DevTools', sub: 'Read the requests before exporting a HAR.|||Đọc request trước khi xuất HAR.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'observability-monitoring', bai: 'obs-3-1-id-di-den-hu-vo', title: 'Observability 3.1 — The id that goes nowhere|||Observability 3.1 — Request id đi đến đâu', sub: 'Why one id in a bug report turns a log search into a single command.|||Vì sao một id trong bug report rút việc tra log còn một lệnh.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -180,7 +180,7 @@ ${ra(CHE)}
 <li>Severity ≠ priority; the reporter proposes, the lead decides.</li>
 <li>HAR = session copy. Chrome's sanitized export removes three headers only; scan and mask bodies and URLs too.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -273,7 +273,7 @@ ${ra(CHE)}
 <li>Severity ≠ priority; người báo đề xuất, trưởng nhóm quyết định.</li>
 <li>HAR = bản sao phiên đăng nhập. Bản sanitized của Chrome chỉ bỏ ba header; phải soát và che cả body lẫn URL.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

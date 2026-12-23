@@ -3,7 +3,7 @@
  * Output THẬT: curl 8.18.0, Bruno CLI 4.3.0 (@usebruno/cli), Newman 6.2.3, nginx 1.27.5 + API node:http (scratchpad/dbg/lab/ch6:
  * tools/c62-curl.sh, o-62-*.txt, bruno/labflow/, postman/). Mã: s06/_ma-6.mjs.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { BRU_ENV, BRU_TOI } from './_ma-6.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -169,13 +169,13 @@ const BANG_CO_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📘', 'Everything curl (Daniel Stenberg)', 'Sách miễn phí của tác giả curl: -v, -w, --resolve, --json, chuyển hướng.', 'https://everything.curl.dev/'),
-  nguon('🧰', 'Bruno Docs — Environments, Secrets, CLI', 'Biến môi trường, process.env từ .env, chạy collection bằng bru run.', 'https://docs.usebruno.com/'),
-  nguon('📮', 'Postman Docs — Variables & Newman', 'Initial vs current value, biến secret, newman run --env-var.', 'https://learning.postman.com/docs/sending-requests/variables/variables/'),
-  nguon('🔐', 'CloudSEK — Postman Data Leaks (12/2024)', 'Hơn 30.000 workspace Postman công khai làm lộ token, khoá API thật.', 'https://www.cloudsek.com/blog/postman-data-leaks-the-hidden-risks-lurking-in-your-workspaces'),
-  lienKet({ khoa: 'api-design', bai: 'api-0-2-bo-cong-cu', title: 'API Design 0.2 — curl, HTTPie, Postman và Bruno', sub: 'Cài đặt và thao tác cơ bản từng công cụ (bài này không dạy lại).', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-5-2-network', title: 'Debug 5.2 — Network và Copy as cURL', sub: 'Lấy request thật từ trình duyệt ra terminal.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'networking-for-developers', bai: 'netdev-11-3-do-duong', title: 'Mạng cho developer 11.3 — mtr, ping, iperf3 và curl -w', sub: 'Đo đường đi và thời gian ở mức mạng.', cta: 'Mở bài →' }),
+  nguon('📘', 'Everything curl (Daniel Stenberg)', 'A free book by the author of curl: -v, -w, --resolve, --json, redirects.|||Sách miễn phí của tác giả curl: -v, -w, --resolve, --json, chuyển hướng.', 'https://everything.curl.dev/'),
+  nguon('🧰', 'Bruno Docs — Environments, Secrets, CLI', 'Environment variables, process.env from .env, running a collection with bru run.|||Biến môi trường, process.env từ .env, chạy collection bằng bru run.', 'https://docs.usebruno.com/'),
+  nguon('📮', 'Postman Docs — Variables & Newman', 'Initial vs current value, secret variables, newman run --env-var.|||Initial vs current value, biến secret, newman run --env-var.', 'https://learning.postman.com/docs/sending-requests/variables/variables/'),
+  nguon('🔐', 'CloudSEK — Postman Data Leaks (12/2024)', 'More than 30,000 public Postman workspaces leaked real tokens and API keys.|||Hơn 30.000 workspace Postman công khai làm lộ token, khoá API thật.', 'https://www.cloudsek.com/blog/postman-data-leaks-the-hidden-risks-lurking-in-your-workspaces'),
+  lienKet({ khoa: 'api-design', bai: 'api-0-2-bo-cong-cu', title: 'API Design 0.2 — Tools: curl, HTTPie, Postman and Bruno|||API Design 0.2 — curl, HTTPie, Postman và Bruno', sub: 'Installing and basic use of each tool (not repeated here).|||Cài đặt và thao tác cơ bản từng công cụ (bài này không dạy lại).', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-5-2-network', title: 'Debug 5.2 — Network: status, headers, CORS errors, cache, throttling, HAR|||Debug 5.2 — Network và Copy as cURL', sub: 'Bringing a real request from the browser to the terminal.|||Lấy request thật từ trình duyệt ra terminal.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'networking-for-developers', bai: 'netdev-11-3-do-duong', title: 'Networking for Developers 11.3 — mtr, ping, iperf3 and curl -w|||Mạng cho developer 11.3 — mtr, ping, iperf3 và curl -w', sub: 'Measuring the path and the timing at network level.|||Đo đường đi và thời gian ở mức mạng.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -256,7 +256,7 @@ ${OUT_NEWMAN}
 <li>Reduce "Copy as cURL" header by header; the header that changes the result is the bug.</li>
 <li>Collections + environments make requests replayable per stage; secrets stay out of the files.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -330,7 +330,7 @@ ${OUT_NEWMAN}
 <li>Rút gọn "Copy as cURL" từng header một; header nào làm đổi kết quả thì đó là lỗi.</li>
 <li>Collection + môi trường giúp phát lại request theo từng giai đoạn; bí mật đứng ngoài các tệp.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

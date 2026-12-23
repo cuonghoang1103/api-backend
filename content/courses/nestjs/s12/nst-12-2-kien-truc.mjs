@@ -3,19 +3,19 @@
  * Output THẬT (máy nhà, Node 22.22, Nest 12.6.0, @nestjs/swagger 12.1.2, Prisma 7.10.1): lab/c12/moc12 — scripts/so-do-module.mjs,
  * scripts/xuat-openapi.mjs, docs/adr/*.md; output lab/c12/o/122-*.txt. Ghép: gen.mjs rồi ghep.sh 122 nst-12-2-kien-truc.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-2-3-module', title: 'NestJS 2.3 — Module: tường và cửa', sub: '@Global, exports, vòng import — nền của sơ đồ ở mục 1.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-4-4-openapi', title: 'NestJS 4.4 — OpenAPI từ mã', sub: 'Plugin CLI và vì sao không có nó thì schema rỗng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-4-1-thay-doi', title: 'API Design 4.1 — Thay đổi phá vỡ và không phá vỡ', sub: 'Đọc một diff hợp đồng thì phân loại thế nào.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-7-2-sinh-code', title: 'API Design — Sinh client có kiểu từ một tệp OpenAPI', sub: 'Phía frontend dùng openapi.json của bạn ra sao.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-2-3-module', title: 'NestJS 2.3 — Modules: imports, exports, encapsulation, global modules and circular dependencies|||NestJS 2.3 — Module: tường và cửa', sub: '@Global, exports, import cycles: the base of the diagram in section 1.|||@Global, exports, vòng import — nền của sơ đồ ở mục 1.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-4-4-openapi', title: 'NestJS 4.4 — OpenAPI with @nestjs/swagger: CLI plugin, decorators, auth, versioning|||NestJS 4.4 — OpenAPI từ mã', sub: 'The CLI plugin, and why schemas are empty without it.|||Plugin CLI và vì sao không có nó thì schema rỗng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-4-1-thay-doi', title: 'API Design 4.1 — Breaking vs non-breaking changes: one old client, five changes, measured|||API Design 4.1 — Thay đổi phá vỡ và không phá vỡ', sub: 'How to classify a contract diff.|||Đọc một diff hợp đồng thì phân loại thế nào.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-7-2-sinh-code', title: 'API Design — Generating a typed client from one OpenAPI file|||API Design — Sinh client có kiểu từ một tệp OpenAPI', sub: 'How the frontend uses your openapi.json.|||Phía frontend dùng openapi.json của bạn ra sao.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 const NGUON = [
-  nguon('📘', 'NestJS Docs — OpenAPI CLI plugin', 'dtoFileNameSuffix mặc định chỉ có .dto.ts và .entity.ts.', 'https://docs.nestjs.com/openapi/cli-plugin'),
-  nguon('📘', 'adr.github.io — Architectural Decision Records', 'Mẫu và lý do ghi lại quyết định kiến trúc.', 'https://adr.github.io/'),
+  nguon('📘', 'NestJS Docs — OpenAPI CLI plugin', 'dtoFileNameSuffix only covers .dto.ts and .entity.ts by default.|||dtoFileNameSuffix mặc định chỉ có .dto.ts và .entity.ts.', 'https://docs.nestjs.com/openapi/cli-plugin'),
+  nguon('📘', 'adr.github.io — Architectural Decision Records', 'A template for recording architecture decisions, and why to do it.|||Mẫu và lý do ghi lại quyết định kiến trúc.', 'https://adr.github.io/'),
 ].join('\n');
 const MA_SO_DO = "// scripts/so-do-module.mjs — in sơ đồ module THẬT của ứng dụng (đọc từ DI container, không vẽ tay) ra Mermaid.\n// preview: true ⇒ Nest dựng đồ thị module/provider nhưng KHÔNG khởi tạo provider (không nối DB, Redis). Chạy sau `nest build`.\nimport { NestFactory, ModulesContainer } from '@nestjs/core';\nfor (const [k, v] of Object.entries({ NODE_ENV: 'development', JWT_SECRET: 'chi-de-ve-so-do-khong-phai-bi-mat', DATABASE_URL: 'postgresql://x:x@127.0.0.1:1/x', REDIS_URL: 'redis://127.0.0.1:1' })) process.env[k] ||= v;   // ||= chứ không ??=: biến đặt rỗng (NODE_ENV=) cũng phải được thay   // như xuat-openapi.mjs\nconst { AppModule } = await import('../dist/app.module.js');\n\nconst app = await NestFactory.create(AppModule, { preview: true, logger: ['error'], abortOnError: false });\nconst mods = [...app.get(ModulesContainer).values()];\n// module của thư viện (@nestjs/*, nestjs-pino…) bỏ qua; module của dự án giữ lại\nconst THU_VIEN = /^(InternalCoreModule|ConfigModule|ConfigHostModule|LoggerModule|LoggerCoreModule|EventEmitterModule|BullModule|BullRegistrar|BullSharedModule|JwtModule|ThrottlerModule|TerminusModule|DiscoveryModule|ConditionalModule)$/;\nconst cuaMinh = (m) => !THU_VIEN.test(m.name);\n// Nest tự \"nhét\" mọi module @Global vào imports của TỪNG module (kể cả của nhau) ⇒ bỏ cạnh tới module global, ghi riêng một dòng\nconst dong = ['graph LR'];\nfor (const m of mods.filter(cuaMinh)) {\n  const ten = m.name, nhap = [...m.imports].filter((x) => x && cuaMinh(x) && !x.isGlobal).map((x) => x.name);\n  const pv = [...m.providers.keys()].filter((k) => typeof k === 'function' && ![ten].includes(k.name) && !['ModuleRef', 'ApplicationConfig'].includes(k.name));\n  const xuat = [...m.exports].map((k) => (typeof k === 'function' ? k.name : String(k)));\n  console.error(`${ten.padEnd(22)} provider ${String(pv.length).padStart(2)} · xuất [${xuat.filter((x) => !x.startsWith('Symbol')).join(', ')}]${m.isGlobal ? ' · @Global' : ''}`);\n  for (const n of nhap) dong.push(`  ${ten} --> ${n}`);\n}\nconst toanCuc = mods.filter((m) => cuaMinh(m) && m.isGlobal).map((m) => m.name);\ndong.push(`  %% toàn cục (mọi module dùng được, không vẽ cạnh): ${toanCuc.join(', ')}`);\nconsole.log(dong.join('\\n'));\nawait app.close();";
 const OUT_SO_DO_THO = "  AppModule --> AppConfigModule\n  AppModule --> PrismaModule\n  AppModule --> ClockModule\n  AppModule --> AuthModule\n  AppModule --> RoomsModule\n  AppModule --> BookingsModule\n  AppModule --> RealtimeModule\n  AppModule --> HealthModule\n  AppModule --> NotificationsModule\n  AppModule --> ConfigLoadedModule\n  AppConfigModule --> ConfigLoadedModule\n  AppConfigModule --> PrismaModule\n  AppConfigModule --> ClockModule\n  AppConfigModule --> AuthModule\n  … (55 cạnh)";
@@ -144,8 +144,8 @@ ${bangMod(false)}
 <li>CI regenerates and diffs openapi.json; one exposed field ⇒ exit 1.</li>
 <li>Six ADRs, each with its measured reason.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -235,8 +235,8 @@ ${bangMod(true)}
 <li>CI sinh lại và so openapi.json; lộ thêm một trường ⇒ mã thoát 1.</li>
 <li>Sáu ADR, mỗi cái kèm lý do đo được.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

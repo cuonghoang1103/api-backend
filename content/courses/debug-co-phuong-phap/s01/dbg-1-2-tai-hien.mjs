@@ -2,7 +2,7 @@
  * 1.2 — Tái hiện chắc chắn và bản tái hiện tối giản (soạn 22/11/2026). Output chạy THẬT /tmp/dbg-lab/ch1/1-2 (Node v26.8.1).
  * Dữ liệu don-hang.csv sinh bằng script (200 dòng, dòng DH137 giá "1.200.000"); nhật ký đăng nhập là dữ liệu mẫu tự soạn.
  */
-import { nguon } from '../_chung.mjs';
+import { nguon, ve } from '../_chung.mjs';
 
 const MA_DN = `<pre><code class="language-js">// dang-nhap.js
 const NGUOI_DUNG = [{ email: 'an@example.com', matKhau: 'mk-an' }, { email: 'binh@example.com', matKhau: 'mk-binh' }];
@@ -78,8 +78,8 @@ $ node -e "console.log(Number('1.200.000'), Number('1200000'))"
 NaN 1200000</div>`;
 
 const NGUON = [
-  nguon('📗', 'Stack Overflow — How to create a Minimal, Reproducible Example', 'Chuẩn "tối giản, đầy đủ, tái hiện được" mà mọi diễn đàn kỹ thuật dùng.', 'https://stackoverflow.com/help/minimal-reproducible-example'),
-  nguon('📕', 'Andreas Zeller — Why Programs Fail (trang sách)', 'Sách gốc về gỡ lỗi có hệ thống, gồm thuật toán delta debugging để thu nhỏ đầu vào.', 'https://www.whyprogramsfail.com/'),
+  nguon('📗', 'Stack Overflow — How to create a Minimal, Reproducible Example', 'The "minimal, complete, reproducible" standard used by every technical forum.|||Chuẩn "tối giản, đầy đủ, tái hiện được" mà mọi diễn đàn kỹ thuật dùng.', 'https://stackoverflow.com/help/minimal-reproducible-example'),
+  nguon('📕', 'Andreas Zeller — Why Programs Fail (book page)|||Andreas Zeller — Why Programs Fail (trang sách)', 'The original book on systematic debugging, including the delta debugging algorithm for shrinking an input.|||Sách gốc về gỡ lỗi có hệ thống, gồm thuật toán delta debugging để thu nhỏ đầu vào.', 'https://www.whyprogramsfail.com/'),
 ].join('\n');
 
 export default {
@@ -157,7 +157,7 @@ ${MA_THU}
 <li>Shrink inputs by halving and keeping the half that still fails — log₂(n) steps.</li>
 <li>While shrinking, check it is still the same symptom.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Bài 1.2</span>
@@ -227,7 +227,7 @@ ${MA_THU}
 <li>Thu nhỏ đầu vào bằng chia đôi, giữ nửa còn lỗi — log₂(n) bước.</li>
 <li>Khi thu nhỏ, kiểm nó vẫn là cùng triệu chứng.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

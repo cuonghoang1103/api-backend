@@ -5,7 +5,7 @@
  * spring2.txt (thiếu bean PhongRepository). Trace Spring chép NGUYÊN từ tệp (giữ tab), chỉ cắt khối "at org.springframework…" ở spring2.
  * Không chạy được Hibernate/Spring Boot đầy đủ ở đây ⇒ LazyInitializationException/ConstraintViolationException chỉ mô tả, không in output.
  */
-import { nguon } from '../_chung.mjs';
+import { nguon, ve } from '../_chung.mjs';
 
 const OUT_NPE = `<div class="out">$ java DonHang.java
 Exception in thread "main" java.lang.NullPointerException: Cannot invoke "String.toUpperCase()" because "&lt;local1&gt;.khach.diaChi" is null
@@ -119,9 +119,9 @@ const BANG_SPRING = (en) => en ? `<table>
 </table>`;
 
 const NGUON = [
-  nguon('☕', 'OpenJDK — JEP 358: Helpful NullPointerExceptions', 'Đặc tả của thông báo NPE "because … is null" (JDK 14, bật mặc định từ JDK 15).', 'https://openjdk.org/jeps/358'),
-  nguon('☕', 'Java SE 21 API — Throwable.printStackTrace()', 'Giải thích chính thức "Caused by" và "... n more".', 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html#printStackTrace()'),
-  nguon('🌱', 'Spring Framework Reference — Dependency Injection', 'Bean, tiêm qua hàm khởi tạo, và vì sao thiếu bean thì context không lên.', 'https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html'),
+  nguon('☕', 'OpenJDK — JEP 358: Helpful NullPointerExceptions', 'The spec of the "because … is null" NPE message (JDK 14, on by default since JDK 15).|||Đặc tả của thông báo NPE "because … is null" (JDK 14, bật mặc định từ JDK 15).', 'https://openjdk.org/jeps/358'),
+  nguon('☕', 'Java SE 21 API — Throwable.printStackTrace()', 'The official explanation of "Caused by" and "... n more".|||Giải thích chính thức "Caused by" và "... n more".', 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html#printStackTrace()'),
+  nguon('🌱', 'Spring Framework Reference — Dependency Injection', 'Beans, constructor injection, and why the context does not start when a bean is missing.|||Bean, tiêm qua hàm khởi tạo, và vì sao thiếu bean thì context không lên.', 'https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html'),
 ].join('\n');
 
 export default {
@@ -199,7 +199,7 @@ ${BANG_SPRING(true)}
 <li><code>... n more</code> = frames already printed above.</li>
 <li>App will not start after a merge: read the last Caused by; NoSuchBean usually means not committed, not annotated, or not scanned.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.2</span>
@@ -269,7 +269,7 @@ ${BANG_SPRING(false)}
 <li><code>... n more</code> = các frame đã in ở trên.</li>
 <li>Ứng dụng không lên sau khi merge: đọc Caused by cuối; NoSuchBean thường là chưa commit, thiếu annotation, hoặc không được quét.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -4,7 +4,7 @@
  * setCacheDisabled, emulateNetworkConditions), log API node:http, curl 8 trên Fedora, HAR do Playwright 1.65.1 ghi.
  * Ứng dụng mẫu: s05/_ma-5.mjs (App.52.jsx = App.jsx đã sửa lỗi trang trắng của bài 5.1). Tập lệnh: scratchpad/dbg/lab/ch5/tools/c52-*.mjs.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { CHE_HAR } from './_ma-5.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
@@ -114,12 +114,12 @@ $ grep -c 'sid=' phien-da-che.har
 0</div>`;
 
 const NGUON = [
-  nguon('🌐', 'Chrome DevTools — Network features reference', 'Cột Initiator, Disable cache, throttling, Copy as cURL, Export HAR, Preserve log.', 'https://developer.chrome.com/docs/devtools/network/reference'),
-  nguon('📜', 'MDN — Cross-Origin Resource Sharing (CORS)', 'Request "đơn giản" và preflight, Access-Control-*, credentials.', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS'),
-  nguon('🔐', 'Okta — Unauthorized access to Okta\'s support case management system (10/2023)', 'Kẻ tấn công lấy HAR khách hàng tải lên, dùng lại token phiên.', 'https://sec.okta.com/harfiles'),
-  nguon('🛡', 'Cloudflare — How Cloudflare mitigated yet another Okta compromise (10/2023)', 'Phát hiện token lấy từ HAR được dùng lại trên hệ thống của họ.', 'https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/'),
-  lienKet({ khoa: 'api-design', bai: 'api-6-4-cors', title: 'API Design 6.4 — CORS', sub: 'Thiết kế chính sách CORS phía server: origin, credentials, preflight cache.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-9-3-har', title: 'Log từ A đến Z 9.3 — HAR', sub: 'HAR như một tệp log: đọc, lọc, chia sẻ an toàn.', cta: 'Mở bài →' }),
+  nguon('🌐', 'Chrome DevTools — Network features reference', 'The Initiator column, Disable cache, throttling, Copy as cURL, Export HAR, Preserve log.|||Cột Initiator, Disable cache, throttling, Copy as cURL, Export HAR, Preserve log.', 'https://developer.chrome.com/docs/devtools/network/reference'),
+  nguon('📜', 'MDN — Cross-Origin Resource Sharing (CORS)', '"Simple" requests and preflight, Access-Control-*, credentials.|||Request "đơn giản" và preflight, Access-Control-*, credentials.', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS'),
+  nguon('🔐', 'Okta — Unauthorized access to Okta\'s support case management system (10/2023)', 'Attackers took HAR files uploaded by customers and reused the session tokens.|||Kẻ tấn công lấy HAR khách hàng tải lên, dùng lại token phiên.', 'https://sec.okta.com/harfiles'),
+  nguon('🛡', 'Cloudflare — How Cloudflare mitigated yet another Okta compromise (10/2023)', 'They found a token taken from a HAR file being reused on their own systems.|||Phát hiện token lấy từ HAR được dùng lại trên hệ thống của họ.', 'https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/'),
+  lienKet({ khoa: 'api-design', bai: 'api-6-4-cors', title: 'API Design 6.4 — CORS', sub: 'Designing a CORS policy on the server: origin, credentials, preflight cache.|||Thiết kế chính sách CORS phía server: origin, credentials, preflight cache.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-9-3-har', title: 'Log from A to Z 9.3 — HAR files: export, read with jq, find the secrets inside, and sanitise before sharing|||Log từ A đến Z 9.3 — HAR', sub: 'A HAR as a log file: reading, filtering and sharing it safely.|||HAR như một tệp log: đọc, lọc, chia sẻ an toàn.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -212,7 +212,7 @@ ${ma(CHE_HAR)}
 <li>The Initiator column explains duplicate requests; throttling makes timing bugs visible.</li>
 <li>304 and Disable cache explain "still old"; a HAR contains credentials — sanitize it.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 5 · Bài 5.2</span>
@@ -297,7 +297,7 @@ ${ma(CHE_HAR)}
 <li>Cột Initiator giải thích request bị trùng; throttling làm lộ lỗi thời gian.</li>
 <li>304 và Disable cache giải thích "vẫn bản cũ"; HAR chứa giấy tờ đăng nhập — che trước khi gửi.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

@@ -6,19 +6,19 @@
  * (exit 0 với lỗi TS2322), --type-check thì exit 1. Thư mục scratchpad/nst/lab/c1 (o12/ chứa output đã cắt gọn).
  */
 import G12 from '../giang/nst-01-2.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-1-tu-http-toi-express', title: 'Node.js 5.1 — Từ http tới Express', sub: 'Express làm gì bên dưới — Nest mặc định chạy trên chính nó.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-18-2-to-chuc-ma-nguon', title: 'Node.js 18.2 — Tổ chức mã nguồn', sub: 'Chia theo tầng và theo tính năng — Nest biến quy ước đó thành module.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-5-1-tu-http-toi-express', title: 'Node.js 5.1 — From raw http to Express|||Node.js 5.1 — Từ http tới Express', sub: 'What Express does underneath: Nest runs on it by default.|||Express làm gì bên dưới — Nest mặc định chạy trên chính nó.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-18-2-to-chuc-ma-nguon', title: 'Node.js 18.2 — Organising by feature, and the 3,607-line file|||Node.js 18.2 — Tổ chức mã nguồn', sub: 'Splitting by layer and by feature: Nest turns that convention into modules.|||Chia theo tầng và theo tính năng — Nest biến quy ước đó thành module.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — First steps', 'main.ts, NestFactory, các tệp lõi của dự án.', 'https://docs.nestjs.com/first-steps'),
-  nguon('📘', 'NestJS Docs — Performance (Fastify)', 'Đổi sang FastifyAdapter và những gì thay đổi theo.', 'https://docs.nestjs.com/techniques/performance'),
-  nguon('📘', 'NestJS Docs — CLI: SWC builder', 'nest start -b swc, tuỳ chọn --type-check.', 'https://docs.nestjs.com/recipes/swc'),
+  nguon('📘', 'NestJS Docs — First steps', 'main.ts, NestFactory, the core files of a project.|||main.ts, NestFactory, các tệp lõi của dự án.', 'https://docs.nestjs.com/first-steps'),
+  nguon('📘', 'NestJS Docs — Performance (Fastify)', 'Switching to FastifyAdapter, and what changes with it.|||Đổi sang FastifyAdapter và những gì thay đổi theo.', 'https://docs.nestjs.com/techniques/performance'),
+  nguon('📘', 'NestJS Docs — CLI: SWC builder', 'nest start -b swc, and the --type-check option.|||nest start -b swc, tuỳ chọn --type-check.', 'https://docs.nestjs.com/recipes/swc'),
 ].join('\n');
 const MA_MAIN = "import { NestFactory } from '@nestjs/core';\nimport { AppModule } from './app.module.js';\n\nasync function bootstrap() {\n  const app = await NestFactory.create(AppModule);\n  await app.listen(process.env.PORT ?? 3000);\n}\nawait bootstrap();";
 const OUT_GEN = "$ npx nest g resource notes --no-spec\nNot prompting, so using the defaults: --type rest, --crud. Pass the flags to choose otherwise.\nCREATE src/notes/notes.controller.ts (903 bytes)\nCREATE src/notes/notes.module.ts (254 bytes)\nCREATE src/notes/notes.service.ts (615 bytes)\nCREATE src/notes/dto/create-note.dto.ts (30 bytes)\nCREATE src/notes/dto/update-note.dto.ts (172 bytes)\nCREATE src/notes/entities/note.entity.ts (21 bytes)\nUPDATE src/app.module.ts (321 bytes)";
@@ -132,8 +132,8 @@ export default {
 <li>SWC is ~2× faster overall but does not type-check; CI needs <code>--type-check</code> or <code>tsc --noEmit</code>.</li>
 <li>Code that stays in Nest decorators survives a switch to Fastify; code that touches Express <code>res</code> does not.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -226,8 +226,8 @@ ${NGUON}
 <li>SWC nhanh ~2 lần cả lệnh nhưng không kiểm kiểu; CI cần <code>--type-check</code> hoặc <code>tsc --noEmit</code>.</li>
 <li>Mã ở trong decorator của Nest sống sót khi đổi sang Fastify; mã đụng <code>res</code> của Express thì không.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

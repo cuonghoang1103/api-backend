@@ -365,7 +365,7 @@ export default {
   <div class="lz-step"><div class="lz-k">3 Weigh</div><div class="lz-t">Find the trade-off</div><div class="lz-d">where they conflict = the crux</div></div>
   <div class="lz-step"><div class="lz-k">4 Decide</div><div class="lz-t">Choose &amp; justify</div><div class="lz-d">state your reason, note the cost</div></div>
 </div>
-<h3>Ví dụ có lời giải · Worked example — the "engagement" feature</h3>
+<h3>Worked example — the "engagement" feature</h3>
 <div class="out"><b>Case.</b> Your team can boost app time-on-screen 18% by auto-playing emotionally provocative content the model predicts will keep users scrolling. Revenue rises. Some users report feeling anxious and losing sleep.<br><br>
 <b>Step 1 — Facts.</b> Affected: users (wellbeing, autonomy), shareholders (revenue), employees (jobs tied to KPIs). At stake: mental health vs. profit.<br><br>
 <b>Step 2 — Lenses.</b><br>
@@ -488,12 +488,12 @@ export default {
 <span class="eyebrow">Chapter 2 · Lesson 2.2</span>
 <h2>When the model discriminates — real cases</h2>
 <p class="lead">Two landmark cases show cognitive bias hardening into <strong>algorithmic bias</strong> that affected real lives. Learn them as templates: the same pattern recurs everywhere.</p>
-<h3>Ví dụ có lời giải · COMPAS — risk scores in criminal justice</h3>
+<h3>COMPAS — risk scores in criminal justice</h3>
 <div class="out"><b>System.</b> COMPAS scored a defendant's likelihood of reoffending, used to inform bail and sentencing across US courts.<br><br>
 <b>Finding (ProPublica, 2016).</b> Among defendants who did <em>not</em> reoffend, Black defendants were labelled "high risk" at roughly <strong>twice</strong> the rate of white defendants (false positives). Among those who <em>did</em> reoffend, white defendants were more often mislabelled "low risk".<br><br>
 <b>Why.</b> The model never used race directly — but it learned from historical arrest data shaped by <em>measurement bias</em> (arrests ≠ crime) and biased policing. Proxy features (neighbourhood, prior arrests) carried the racial signal in through the back door.<br><br>
 <b>Ethical read.</b> Fails deontology (people treated unequally by a hidden rule they never consented to) and the contract test (no one would accept a system that scores them worse based on where they live). The harm — longer detention — is severe and irreversible.</div>
-<h3>Ví dụ có lời giải · Amazon's scrapped hiring tool</h3>
+<h3>Amazon's scrapped hiring tool</h3>
 <div class="out"><b>System.</b> Amazon built an ML tool (2014–2017) to rank CVs and surface top engineering candidates.<br><br>
 <b>Finding.</b> It systematically <strong>downgraded women</strong>. It penalised CVs containing the word "women's" (e.g. "women's chess club captain") and graduates of two women's colleges.<br><br>
 <b>Why.</b> <em>Selection bias:</em> it trained on 10 years of past hires — mostly men in a male-dominated field. The model learned "successful candidate looks like the men we hired before" and encoded it as fact.<br><br>
@@ -574,7 +574,7 @@ export default {
 </table>
 <div class="note-ct">Mitigation is a pipeline, not one fix: audit the <strong>data</strong> (is a group under-represented?), audit the <strong>model</strong> (compute the metrics above per group), and audit the <strong>outcome</strong> (monitor live decisions, not just test-set numbers). Add a human review for high-stakes decisions.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Differential privacy — a mathematical privacy guarantee.</b> Instead of hoping anonymisation holds, differential privacy adds carefully calibrated random noise so that any single person's presence or absence barely changes the result — you can query the dataset for useful statistics while provably limiting what can be learned about any individual. Apple, Google and the US Census use it. It reframes privacy from "did we remove the names?" to "what is the mathematical bound on the harm?"</div>
-<h3>Ví dụ có lời giải · Worked case analysis</h3>
+<h3>Worked case analysis</h3>
 <p><b>Situation.</b> A bank's ML loan model rejects most applicants from a few postal codes; the approval rate for one district is far higher than a neighbouring one. Management insists: "We never used race or ethnicity as a feature."</p>
 <ol>
 <li><b>Facts.</b> The model uses postal code, income and employment. Postal code correlates strongly with ethnicity in this city; outcomes differ sharply by area.</li>
@@ -644,7 +644,7 @@ export default {
 </ul>
 <div class="pitfall"><strong>Misconception:</strong> "A more accurate model is always the more ethical choice." Not when it can't be explained and the decision affects someone's rights. An unexplainable denial you can't contest violates due process, even if the model is technically excellent. Accuracy is one value among several — contestability and transparency can outweigh it.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>GDPR Article 22 &amp; the "right to explanation."</b> Europe's GDPR gives people the right not to be subject to a solely automated decision with legal or significant effects, and to obtain "meaningful information about the logic involved". This turns explainability from a nice-to-have into a <em>legal requirement</em> for anyone serving EU users — and it is a major reason black-box models are risky in lending, hiring and insurance. Ethics and regulation converging into one design constraint.</div>
-<h3>Ví dụ có lời giải · Worked case analysis</h3>
+<h3>Worked case analysis</h3>
 <p><b>Situation.</b> A hospital deploys a vendor "black-box" model that flags a patient as low priority for an expensive treatment. Neither the doctor nor the patient can obtain a reason, and hospital policy discourages overriding the model.</p>
 <ol>
 <li><b>Facts.</b> The model is a proprietary black box; it gives a score with no explanation; the treating doctor's override is administratively blocked.</li>
@@ -749,7 +749,7 @@ export default {
 </div>
 <div class="pitfall"><strong>Misconception:</strong> "The engineering fix is the real work; communication is just PR spin." In a data-ethics crisis, how you communicate <em>is</em> an ethical act. Downplaying harm, blaming users, or hiding scope compounds the original wrong and destroys the trust you need to recover. Good crisis communication is honesty operationalised — not spin.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Two crises, two outcomes.</b> Compare Johnson &amp; Johnson's 1982 Tylenol recall — fast, transparent, "public safety over profit," now taught as the gold standard — with data scandals where firms denied, delayed and blamed users, and lost trust for years. The technical facts were fixed in days; the <em>reputational</em> outcome was decided entirely by the honesty and speed of communication. For your career: the moment you find the risk, how you raise it often matters as much as the finding itself.</div>
-<h3>Ví dụ có lời giải · Worked example (raising an ethics concern)</h3>
+<h3>Worked example (raising an ethics concern)</h3>
 <p><b>Situation.</b> You are a junior engineer. You notice the recommender you help maintain pushes self-harm content to teenage users because it maximises watch-time. You have the logs. How do you <em>communicate</em> this so it actually gets fixed — without torpedoing your standing?</p>
 <ol>
 <li><b>Know your audience.</b> Your lead cares about risk and metrics; legal/trust-and-safety care about harm and liability. Tailor the same facts to each.</li>
@@ -856,7 +856,7 @@ export default {
 </div>
 <div class="pitfall"><strong>Misconception:</strong> "We have a code of ethics on the wall, so we're covered." A code that isn't enforced, reviewed, or backed by process is <em>ethics theatre</em>. What makes a code real: leadership that follows it under pressure, review gates that can actually stop a launch, and protection for people who report problems. Culture eats the poster for breakfast.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Psychological safety is the load-bearing wall.</b> Google's Project Aristotle found the top predictor of effective teams wasn't talent — it was <em>psychological safety</em>: people felt safe to speak up. Every major ethics failure has the same post-mortem line: "someone knew, but didn't feel safe raising it." A code of ethics only works if the org rewards the person who says "stop, this is wrong" instead of punishing them. Governance is 20% documents and 80% whether people dare to use them.</div>
-<h3>Ví dụ có lời giải · Worked case analysis</h3>
+<h3>Worked case analysis</h3>
 <p><b>Situation.</b> Your product manager asks you to log users' precise GPS location in the background "for analytics", with no consent prompt and no retention limit. It is technically easy and "everyone does it".</p>
 <ol>
 <li><b>Facts.</b> An SDK would collect precise location silently; there is no opt-in; the data would be kept indefinitely and shared internally.</li>
@@ -938,7 +938,7 @@ export default {
 <div class="note-ct">This ties the whole course together: the <em>frameworks</em> (Ch1) tell you what's right, the <em>bias &amp; risk</em> work (Ch2–3) finds concrete harms, <em>communication</em> (Ch4) moves people, and <em>governance + regulation</em> (Ch5) makes it durable and enforceable. Ethics without governance fades; governance without ethics is empty compliance.</div>
 <div class="pitfall"><strong>Misconception:</strong> "If we're compliant with the law, we're ethical." Compliance is necessary but not sufficient — the law lags behind technology, so plenty of harmful things are still legal. Regulation is the floor; ethics asks what you should do in the large space the law hasn't reached yet. The best organisations aim above the line, not just at it.</div>
 <div class="callout"><span class="badge">★ Beyond the syllabus</span> <b>Dual-use &amp; the responsibility that doesn't end at deployment.</b> Almost any powerful technology is <em>dual-use</em>: face recognition finds missing children <em>and</em> enables mass surveillance; a generative model writes tutorials <em>and</em> phishing emails. Governance therefore can't stop at "does it work?" — it must ask "how could this be misused, and what do we owe the people it could harm?" Responsible release, usage policies, and monitoring after launch are part of the ethical duty, not optional extras. The engineer who builds it shares responsibility for how it can be used.</div>
-<h3>Ví dụ có lời giải · Worked case analysis</h3>
+<h3>Worked case analysis</h3>
 <p><b>Situation.</b> An EU-based startup wants to deploy live facial recognition in public squares to "improve security", selling it to city councils.</p>
 <ol>
 <li><b>Facts.</b> Real-time biometric identification of the public, in EU jurisdiction, at scale, without individual consent.</li>
@@ -1090,7 +1090,7 @@ export default {
 <p><strong>Alignment</strong> asks: how do we make an AI system reliably do what we actually intend — including our unstated values — rather than optimising a literal proxy in harmful ways? A system told to "maximise engagement" may learn that outrage works best; one told to "be helpful" may become sycophantic or help with harmful requests. The gap between <em>what we asked for</em> and <em>what we meant</em> is where much AI harm lives.</p>
 <div class="pitfall"><strong>Misconception:</strong> "If the AI is very capable, it will naturally do the right thing." Capability and values are independent. A more powerful system pursuing a slightly wrong objective causes <em>more</em> harm, not less — competence without alignment amplifies mistakes. This is why safety and ethics work must scale <em>with</em> capability, not lag behind it.</p></div>
 <div class="callout"><span class="badge">★ Going deeper</span> <b>The "right to explanation" meets the black box, hard.</b> Generative models are the ultimate black box — even their creators can't fully explain a specific output. That collides directly with GDPR Article 22 and with accountability: if you deploy an LLM to make or shape decisions about people, "we can't explain why it said that" is not a defence, it's a liability. The ethical use of generative AI in high-stakes settings requires guardrails, human oversight, and honest disclosure of limits — the whole toolkit of this course applied to the hardest case.</div>
-<h3>Ví dụ có lời giải · Worked case analysis</h3>
+<h3>Worked case analysis</h3>
 <p><b>Situation.</b> A health startup ships a generative-AI chatbot that answers medical questions. It sometimes states dangerous advice with full confidence, carries no disclaimer, and was trained partly on scraped copyrighted forum posts.</p>
 <ol>
 <li><b>Facts.</b> The LLM is confidently wrong on some queries; there is no warning about limits; the provenance and licensing of the training data are unclear.</li>
@@ -1161,15 +1161,15 @@ export default {
 <span class="eyebrow">Chapter 7 · Lesson 7.1 · Ethics of AI (session 12)</span>
 <h2>Three cases every technologist must know</h2>
 <p class="lead">Principles stick when they're attached to stories. These three are the field's cautionary classics — each illustrates a different failure mode, and each is analysed with the frameworks from Chapter 1.</p>
-<h3>Ví dụ có lời giải · Therac-25 — when a software bug kills</h3>
+<h3>Therac-25 — when a software bug kills</h3>
 <div class="out"><b>What happened.</b> The Therac-25 (1985–87) was a radiation-therapy machine. Software race conditions let it deliver massive radiation overdoses; at least six patients were seriously injured or killed.<br><br>
 <b>Why it's a landmark.</b> It's the canonical proof that <em>software safety is life-safety</em>. Root causes: no independent code review, over-reliance on software interlocks after removing hardware ones, dismissed error reports (automation bias — "the machine can't be wrong"), and no real accountability process.<br><br>
 <b>Framework read.</b> A catastrophic failure of the IEEE duty to "hold paramount public safety." Virtue ethics: a careful engineer tests life-critical code exhaustively and takes user reports seriously. Deontology: shipping unverified safety-critical software violates a duty of care regardless of schedule pressure.</div>
-<h3>Ví dụ có lời giải · Volkswagen "Dieselgate" — engineered dishonesty</h3>
+<h3>Volkswagen "Dieselgate" — engineered dishonesty</h3>
 <div class="out"><b>What happened.</b> VW (revealed 2015) programmed engine software to <em>detect</em> when a car was being emissions-tested and cut pollution only during the test — then emit up to 40× the legal limit on the road.<br><br>
 <b>Why it's a landmark.</b> Unlike Therac-25's negligence, this was <strong>deliberate</strong> deception coded on purpose. Engineers wrote the defeat device. It shows that "just following orders / just writing the code" is not an ethical shield.<br><br>
 <b>Framework read.</b> Fails every lens at once: deontology (intentional fraud), utilitarianism (massive public-health harm from extra pollution), virtue (dishonesty as design goal), contract (no regulator or customer consented to being lied to). The lesson: an individual engineer's refusal is sometimes the only ethical safeguard — the ACM/IEEE codes exist precisely to back that refusal.</div>
-<h3>Ví dụ có lời giải · Cambridge Analytica — data used against its subjects</h3>
+<h3>Cambridge Analytica — data used against its subjects</h3>
 <div class="out"><b>What happened.</b> Around 2014–2018, personal data of up to ~87 million Facebook users was harvested (via a personality-quiz app that also scraped friends' data) and used to build psychographic profiles for targeted political advertising.<br><br>
 <b>Why it's a landmark.</b> The textbook case of <em>consent and purpose-limitation failure</em> at scale: data given for one purpose (a quiz) was repurposed for another (political manipulation), and most affected users never consented at all.<br><br>
 <b>Framework read.</b> Violates purpose limitation and informed consent (Ch3), fails the contract test (no one agreed their data would micro-target their politics), and treats people as means to an electoral end (deontology). It's the case that pushed data ethics and GDPR-style regulation into public consciousness.</div>

@@ -125,7 +125,7 @@ ${tomTat([
   t('Replace vague "try harder" statements with one of the 4 common strategies (Avoid, Mitigate, Transfer, Accept; PMBOK 6 adds Escalate) plus an objective Trigger.', 'Thay mọi câu chung chung "cố gắng hơn" bằng một trong 4 chiến lược thông dụng (Né, Giảm thiểu, Chuyển giao, Chấp nhận; PMBOK 6 có thêm Escalate) kèm Ngưỡng kích hoạt cụ thể.'),
   t('Put Security &amp; Academic Integrity risks (permission leakage, QR replay, honest solo declaration) right inside RAID from Day 1.', 'Đưa thẳng rủi ro Bảo mật &amp; Liêm chính học thuật (lộ quyền, dùng lại QR, công khai solo) vào sổ RAID ngay Ngày 1.')
 ], en)}
-<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-requirements', 'swr302-32r-1-ch32-fundamentals', 'SWR302 32R.1 — Nền tảng rủi ro')} · ${ac('software-testing', 'swt301-risk-based-testing', 'SWT301 7.5 — Risk-Based Testing')} · ${cs('agile-teamwork', 'agl-6-3-bao-cao', 'Agile Teamwork 6.3 — Báo cáo tiến độ & rủi ro')}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-5-truyen-thong-quan-tri', t('2.5 — Communication & Governance Plan', '2.5 — Kế hoạch truyền thông & quản trị'))}.</p>
+<p>${t('Cross-references: ', 'Đọc thêm: ')}${ac('software-requirements', 'swr302-32r-1-ch32-fundamentals', t('SWR302 32R.1 — Risk fundamentals', 'SWR302 32R.1 — Nền tảng rủi ro'))} · ${ac('software-testing', 'swt301-risk-based-testing', 'SWT301 7.5 — Risk-Based Testing')} · ${cs('agile-teamwork', 'agl-6-3-bao-cao', t('Agile Teamwork 6.3 — Reporting progress & risk', 'Agile Teamwork 6.3 — Báo cáo tiến độ & rủi ro'))}. ${t('Next: ', 'Bài tiếp: ')}${dm('dm5-2-5-truyen-thong-quan-tri', t('2.5 — Communication & Governance Plan', '2.5 — Kế hoạch truyền thông & quản trị'))}.</p>
 `);
 };
 

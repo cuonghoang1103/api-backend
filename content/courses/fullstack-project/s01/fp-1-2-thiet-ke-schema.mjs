@@ -3,13 +3,13 @@
  * Output THẬT: docs/schema-nhap.sql + docs/thu-schema.sql của dự án mẫu ChiaSe chạy trong container postgres:18-alpine
  * (PostgreSQL 18.7, --memory 2g --cpus 2); stderr gộp trong container (2>&1) để đúng thứ tự; đã bỏ tiền tố "psql:/tmp/t.sql:N:".
  */
-import { lienKet, spring, esc } from '../_chung.mjs';
+import { lienKet, spring, esc, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-3-1-khoa-chinh', title: 'PostgreSQL 3.1 — Khoá chính: danh tính của một dòng', sub: 'Đào sâu: số tự tăng, identity, UUID — ưu nhược.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-3-3-rang-buoc-cot', title: 'PostgreSQL 3.3 — Ràng buộc cột: NOT NULL, DEFAULT, UNIQUE, CHECK', sub: 'Mọi ràng buộc dùng trong bài này, giải thích từng cái.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-2-4-uuid-enum-array-jsonb', title: 'PostgreSQL 2.4 — UUID, enum, array & jsonb', sub: 'Vì sao trạng thái bài dùng CHECK thay vì enum ở bản nháp.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'postgresql', bai: 'postgresql-lab-1-luoc-do-ct-shop', title: 'PostgreSQL Lab 1 — CT Shop: từ ERD tới lược đồ chạy được', sub: 'Thêm một bài luyện cùng dạng nếu muốn chắc tay.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-3-1-khoa-chinh', title: 'PostgreSQL 3.1 — Primary keys: the identity of a row|||PostgreSQL 3.1 — Khoá chính: danh tính của một dòng', sub: 'Going deeper: auto-increment, identity, UUID; pros and cons.|||Đào sâu: số tự tăng, identity, UUID — ưu nhược.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-3-3-rang-buoc-cot', title: 'PostgreSQL 3.3 — Column constraints: NOT NULL, DEFAULT, UNIQUE, CHECK & generated columns|||PostgreSQL 3.3 — Ràng buộc cột: NOT NULL, DEFAULT, UNIQUE, CHECK', sub: 'Every constraint used in this lesson, explained one by one.|||Mọi ràng buộc dùng trong bài này, giải thích từng cái.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-2-4-uuid-enum-array-jsonb', title: 'PostgreSQL 2.4 — UUID, enum, array & jsonb', sub: 'Why the draft uses CHECK rather than an enum for post status.|||Vì sao trạng thái bài dùng CHECK thay vì enum ở bản nháp.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'postgresql', bai: 'postgresql-lab-1-luoc-do-ct-shop', title: 'PostgreSQL Lab 1 — CT Shop: from ERD to a working schema|||PostgreSQL Lab 1 — CT Shop: từ ERD tới lược đồ chạy được', sub: 'One more exercise of the same kind if you want extra practice.|||Thêm một bài luyện cùng dạng nếu muốn chắc tay.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const SQL_NHAP = `-- Bản nháp lược đồ ChiaSe — viết TRƯỚC khi có Prisma, để kiểm thiết kế bằng dữ liệu thật.
@@ -248,7 +248,7 @@ ${spring(true, 'In Spring Data JPA the same model becomes @Entity classes: @Many
 <li>Prove the design with a throw-away PostgreSQL and five tests before writing an ORM model.</li>
 <li>UUIDv7 stops guessing, reveals creation time, and never replaces permission checks.</li>
 </ul>
-${THE}
+${ve(THE, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Mô hình dữ liệu</span>
@@ -364,7 +364,7 @@ ${spring(false, 'Trong Spring Data JPA, cùng mô hình này thành các lớp @
 <li>Chứng minh thiết kế bằng một PostgreSQL dùng-một-lần và năm phép thử trước khi viết model ORM.</li>
 <li>UUIDv7 chặn việc đoán ID, để lộ thời điểm tạo, và không bao giờ thay được việc kiểm quyền.</li>
 </ul>
-${THE}
+${ve(THE, 'vi')}
 </div>
 `,
 };

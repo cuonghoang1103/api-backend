@@ -8,20 +8,20 @@
  * @nestjs/platform-express 10.4.4→express 4.21.0 (ghim đúng), 10.4.14 (09/12/2024)→4.21.2 (npm registry, đã GET 24/11/2026).
  */
 import G13 from '../giang/nst-01-3.mjs';
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-6-2-ma-trang-thai', title: 'Node.js 6.2 — Mã trạng thái', sub: '201, 204, 404, 409, 422… dùng cái nào khi nào — bài này chỉ dạy cách Nest đặt chúng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-6-1-tai-nguyen-phuong-thuc', title: 'Node.js 6.1 — Tài nguyên và phương thức', sub: 'Thiết kế URL và chọn GET/POST/PATCH/DELETE.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-6-2-ma-trang-thai', title: 'Node.js 6.2 — Status codes and response shape|||Node.js 6.2 — Mã trạng thái', sub: '201, 204, 404, 409, 422…: which one when. This lesson only teaches how Nest sets them.|||201, 204, 404, 409, 422… dùng cái nào khi nào — bài này chỉ dạy cách Nest đặt chúng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-6-1-tai-nguyen-phuong-thuc', title: 'Node.js 6.1 — Resources, methods and what REST actually means|||Node.js 6.1 — Tài nguyên và phương thức', sub: 'Designing URLs and choosing GET/POST/PATCH/DELETE.|||Thiết kế URL và chọn GET/POST/PATCH/DELETE.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Controllers', 'Route, tham số, mã trạng thái, header, redirect, @Res và passthrough.', 'https://docs.nestjs.com/controllers'),
-  nguon('🛡️', 'GHSA-9wv6-86v2-598j — CVE-2024-45296', 'path-to-regexp sinh regex quay lui khi một đoạn có hai tham số (/:a-:b). 09/09/2024.', 'https://github.com/advisories/GHSA-9wv6-86v2-598j'),
-  nguon('🛡️', 'GHSA-rhx6-c78j-4q9w — CVE-2024-52798', 'Bản vá 0.1.10 chưa đủ; nhánh 0.1.x phải lên 0.1.12. 05/12/2024.', 'https://github.com/advisories/GHSA-rhx6-c78j-4q9w'),
-  nguon('📘', 'NestJS Docs — Migration guide (Express v5 routes)', 'Ký tự đại diện phải có tên: /users/{*path}.', 'https://docs.nestjs.com/migration-guide'),
+  nguon('📘', 'NestJS Docs — Controllers', 'Routes, params, status codes, headers, redirects, @Res and passthrough.|||Route, tham số, mã trạng thái, header, redirect, @Res và passthrough.', 'https://docs.nestjs.com/controllers'),
+  nguon('🛡️', 'GHSA-9wv6-86v2-598j — CVE-2024-45296', 'path-to-regexp generates a backtracking regex when one segment has two params (/:a-:b). 09/09/2024.|||path-to-regexp sinh regex quay lui khi một đoạn có hai tham số (/:a-:b). 09/09/2024.', 'https://github.com/advisories/GHSA-9wv6-86v2-598j'),
+  nguon('🛡️', 'GHSA-rhx6-c78j-4q9w — CVE-2024-52798', 'The 0.1.10 patch was not enough; the 0.1.x branch has to move to 0.1.12. 05/12/2024.|||Bản vá 0.1.10 chưa đủ; nhánh 0.1.x phải lên 0.1.12. 05/12/2024.', 'https://github.com/advisories/GHSA-rhx6-c78j-4q9w'),
+  nguon('📘', 'NestJS Docs — Migration guide (Express v5 routes)', 'Wildcards must be named: /users/{*path}.|||Ký tự đại diện phải có tên: /users/{*path}.', 'https://docs.nestjs.com/migration-guide'),
 ].join('\n');
 const MA_DEMO = "import {\n  Body, Controller, Delete, Get, Header, Headers, HttpCode, NotFoundException,\n  Param, Post, Query, Redirect, Res,\n} from '@nestjs/common';\nimport type { Response } from 'express';\nimport { of, delay } from 'rxjs';\n\n@Controller('demo')\nexport class DemoController {\n  // ── tham số đường dẫn: luôn là CHUỖI nếu không có pipe ──\n  @Get('users/:id')\n  motUser(@Param('id') id: string) {\n    return { id, kieu: typeof id };\n  }\n\n  @Get('users/me')                       // ⚠ khai SAU 'users/:id' ⇒ không bao giờ tới được\n  toi() {\n    return { toi: 'người đang đăng nhập' };\n  }\n\n  // ── query: chuỗi, hoặc mảng khi lặp khoá ──\n  @Get('tim')\n  tim(@Query() q: Record<string, unknown>, @Query('trang') trang?: string) {\n    return { q, trang, kieuTrang: typeof trang };\n  }\n\n  // ── body + mã trạng thái mặc định ──\n  @Post('echo')\n  echo(@Body() body: unknown, @Headers('content-type') ct?: string) {\n    return { nhan: body, ct };\n  }\n\n  @Post('dang-nhap')\n  @HttpCode(200)                         // POST mặc định 201; đăng nhập không \"tạo\" gì\n  dangNhap() {\n    return { ok: true };\n  }\n\n  @Get('bang-gia')\n  @Header('Cache-Control', 'no-store')\n  bangGia() {\n    return 'giá hôm nay';                // chuỗi ⇒ text/html\n  }\n\n  @Get('tai-lieu')\n  @Redirect('https://docs.nestjs.com', 302)\n  taiLieu(@Query('ban') ban?: string) {\n    if (ban === '10') return { url: 'https://docs.nestjs.com/v10/' };   // ghi đè url\n  }\n\n  @Delete('notes/:id')\n  xoa(@Param('id') id: string) {\n    if (id !== '1') throw new NotFoundException(`Note ${id} không tồn tại`);\n    // không return gì\n  }\n\n  // ── Promise và Observable đều được Nest chờ ──\n  @Get('cham')\n  async cham() {\n    await new Promise((r) => setTimeout(r, 200));\n    return { xong: 'sau 200ms' };\n  }\n\n  @Get('luong')\n  luong() {\n    return of({ tu: 'Observable' }).pipe(delay(100));\n  }\n\n  // ── @Res(): bạn tự lo hết, Nest đứng ngoài ──\n  @Get('res-quen')\n  resQuen(@Res() res: Response) {\n    if (Math.random() > 2) res.json({ khong: 'bao giờ' });\n    return { tuong: 'Nest sẽ gửi cái này' };   // ⚠ bị bỏ qua, request treo\n  }\n\n  @Get('res-passthrough')\n  resPass(@Res({ passthrough: true }) res: Response) {\n    res.cookie('xem', '1', { httpOnly: true });\n    return { van: 'Nest gửi giúp' };\n  }\n}";
 const OUT_TT = "$ curl localhost:3000/demo/users/42\n{\"id\":\"42\",\"kieu\":\"string\"}\n$ curl localhost:3000/demo/users/me\n{\"id\":\"me\",\"kieu\":\"string\"}\n$ curl 'localhost:3000/demo/tim?q=nest&trang=2&tag=a&tag=b'\n{\"q\":{\"q\":\"nest\",\"trang\":\"2\",\"tag\":[\"a\",\"b\"]},\"trang\":\"2\",\"kieuTrang\":\"string\"}";
@@ -127,8 +127,8 @@ export default {
 <li><code>@Res()</code> disables Nest's response handling — forget to send and the request hangs; prefer passthrough.</li>
 <li>Fixed routes before <code>:id</code>; named wildcards on Express 5; avoid two params in one segment (CVE-2024-45296/52798).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -217,8 +217,8 @@ ${NGUON}
 <li><code>@Res()</code> tắt việc gửi phản hồi của Nest — quên gửi là request treo; ưu tiên passthrough.</li>
 <li>Route cố định trước <code>:id</code>; ký tự đại diện có tên trên Express 5; tránh hai tham số trong một đoạn (CVE-2024-45296/52798).</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

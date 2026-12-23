@@ -6,7 +6,7 @@
  */
 import { L_CHAY, L_SCHEMA, L_KIEM, L_APP, L_BC, L_BS, L_TEST, L_PM, V_BC, V_BS, V_TEST, V_PM } from './_ma-11.mjs';
 import { L_CHAY as RA_CHAY, L_BANG, L_VOI, L_DAP } from './_ra-11.mjs';
-import { lienKet } from '../_chung.mjs';
+import { lienKet, ve } from '../_chung.mjs';
 
 const ma = (s, lang = 'js') => `<pre><code class="language-${lang}">${s}</code></pre>`;
 const ra = (s) => `<div class="out">${s}</div>`;
@@ -77,9 +77,9 @@ ${ma(L_BC, 'markdown')}${ma(L_BS, 'markdown')}${ma(L_TEST)}${ma(L_PM, 'markdown'
 ${ra(L_DAP)}</details>`;
 
 const LIEN_KET = [
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-5-lab', title: 'Bài 8.5 — Lab: ba ticket #801, #802, #803', sub: 'Nơi bạn đã sửa #802 — lab này viết phần giấy tờ cho nó.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-2-thoi-gian', title: 'Bài 8.2 — Lỗi thời gian: múi giờ, DST, tháng 0', sub: 'Nền kiến thức của #802.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'incident-response', bai: 'ir-14-4-postmortem-cuoi', title: 'Incident Response 14.4 — Postmortem, cải tiến và câu chuyện phỏng vấn', sub: 'Postmortem cho sự cố lớn hơn, sau buổi diễn tập.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-5-lab', title: 'Lesson 8.5 — Lab: A race, a time bug and a leak|||Bài 8.5 — Lab: ba ticket #801, #802, #803', sub: 'Where you fixed #802; this lab writes the paperwork for it.|||Nơi bạn đã sửa #802 — lab này viết phần giấy tờ cho nó.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-8-2-thoi-gian', title: 'Lesson 8.2 — Time bugs: time zones, DST, month index 0, clock skew|||Bài 8.2 — Lỗi thời gian: múi giờ, DST, tháng 0', sub: 'Background knowledge for #802.|||Nền kiến thức của #802.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'incident-response', bai: 'ir-14-4-postmortem-cuoi', title: 'Incident Response 14.4 — Postmortem, improvements and interview story|||Incident Response 14.4 — Postmortem, cải tiến và câu chuyện phỏng vấn', sub: 'A postmortem for a bigger incident, after the drill.|||Postmortem cho sự cố lớn hơn, sau buổi diễn tập.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -139,7 +139,7 @@ ${DAN_Y_EN}
 
 <h3>Answers (check only after writing yours)</h3>
 ${DAP_AN}
-${LIEN_KET}
+${ve(LIEN_KET, 'en')}
 <details><summary>chay.sh · schema.sql · kiem.mjs · the buggy app</summary>${ma(L_CHAY, 'bash')}${ma(L_SCHEMA, 'sql')}${ma(L_KIEM)}${ma(L_APP)}</details>
 </div>
 
@@ -193,7 +193,7 @@ ${DAN_Y_VI}
 
 <h3>Đáp án (chỉ xem sau khi đã viết bài của mình)</h3>
 ${DAP_AN}
-${LIEN_KET}
+${ve(LIEN_KET, 'vi')}
 <details><summary>chay.sh · schema.sql · kiem.mjs · ứng dụng bản lỗi</summary>${ma(L_CHAY, 'bash')}${ma(L_SCHEMA, 'sql')}${ma(L_KIEM)}${ma(L_APP)}</details>
 </div>
 `,

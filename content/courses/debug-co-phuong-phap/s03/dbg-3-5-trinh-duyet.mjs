@@ -5,7 +5,7 @@
  * launch.json Next.js chép từ tài liệu đi kèm gói next (node_modules/next/dist/docs/01-app/02-guides/debugging.md).
  * Mã: scratchpad/dbg/lab/web + lab/next.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const MA_REACT = `<pre><code class="language-jsx">// ~/dbg-lab/web/src/LichPhong.jsx — Vite + React 19
 import { useState } from 'react';
@@ -135,11 +135,11 @@ const LAUNCH_NEXT = `<pre><code class="language-json">// from the Next.js 16 deb
 }</code></pre>`;
 
 const NGUON = [
-  nguon('🟦', 'VS Code — Browser debugging', 'Cấu hình type chrome/msedge, launch và attach, webRoot, source map.', 'https://code.visualstudio.com/docs/nodejs/browser-debugging'),
-  nguon('▲', 'Next.js — Debugging', 'Ba cấu hình server-side / client-side / full stack; next dev --inspect.', 'https://nextjs.org/docs/app/guides/debugging'),
-  nguon('⚛️', 'React — Updating arrays in state', 'Không sửa mảng state tại chỗ; tạo mảng mới bằng spread, map, filter.', 'https://react.dev/learn/updating-arrays-in-state'),
-  nguon('⚛️', 'React — StrictMode', 'Vì sao component render hai lần khi phát triển.', 'https://react.dev/reference/react/StrictMode'),
-  lienKet({ khoa: 'react', bai: 'rx-2-1-use-state', title: 'React 2.1 — useState và render lại', sub: 'Ảnh chụp state, cập nhật theo hàm; bài này chỉ phần bắt lỗi bằng debugger.', cta: 'Mở bài →' }),
+  nguon('🟦', 'VS Code — Browser debugging', 'The chrome/msedge configuration types, launch and attach, webRoot, source maps.|||Cấu hình type chrome/msedge, launch và attach, webRoot, source map.', 'https://code.visualstudio.com/docs/nodejs/browser-debugging'),
+  nguon('▲', 'Next.js — Debugging', 'Three configurations: server-side / client-side / full stack; next dev --inspect.|||Ba cấu hình server-side / client-side / full stack; next dev --inspect.', 'https://nextjs.org/docs/app/guides/debugging'),
+  nguon('⚛️', 'React — Updating arrays in state', 'Do not mutate a state array in place; make a new one with spread, map or filter.|||Không sửa mảng state tại chỗ; tạo mảng mới bằng spread, map, filter.', 'https://react.dev/learn/updating-arrays-in-state'),
+  nguon('⚛️', 'React — StrictMode', 'Why a component renders twice in development.|||Vì sao component render hai lần khi phát triển.', 'https://react.dev/reference/react/StrictMode'),
+  lienKet({ khoa: 'react', bai: 'rx-2-1-use-state', title: 'React 2.1 — useState and re-rendering: snapshots, updater functions and batching|||React 2.1 — useState và render lại', sub: 'State snapshots and functional updates; this lesson only covers catching the bug with a debugger.|||Ảnh chụp state, cập nhật theo hàm; bài này chỉ phần bắt lỗi bằng debugger.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -217,7 +217,7 @@ ${LAUNCH_NEXT}
 <li>Next.js: Server Components need the Node debugger, Client Components both (server first render, then browser).</li>
 <li>Logs in the browser may be server logs replayed; double logs in dev are Strict Mode.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.5</span>
@@ -287,7 +287,7 @@ ${LAUNCH_NEXT}
 <li>Next.js: Server Component cần debugger Node, Client Component cần cả hai (render đầu trên server, sau đó trình duyệt).</li>
 <li>Log trong trình duyệt có thể là log server được phát lại; log đôi khi phát triển là do Strict Mode.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

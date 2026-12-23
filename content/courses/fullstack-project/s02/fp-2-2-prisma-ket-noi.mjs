@@ -7,7 +7,7 @@
  * đòi hạ prisma về 6.12.0 ⇒ dùng overrides effect 3.22.5 (+ npm update effect); ảnh postgres:18 đổi chỗ dữ liệu (mount /var/lib/postgresql/data bị từ chối).
  * Sự cố có nguồn (GET 200, 24/11/2026): GitLab postmortem 31/01/2017.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const OUT_PG18_VOLUME = `$ docker run --rm --name fsp-pgv -e POSTGRES_PASSWORD=x -v fsp-pgv:/var/lib/postgresql/data postgres:18-alpine     # cách của mọi hướng dẫn cũ (PG ≤ 17)
 Error: in 18+, these Docker images are configured to store database data in a
@@ -233,18 +233,18 @@ $ npm audit
 found 0 vulnerabilities`;
 
 const THE = [
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-1-2-generate-viet-gi', title: 'Prisma ORM 1.2 — prisma generate thật sự viết ra cái gì', sub: 'Mở từng tệp trong thư mục generated.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-1-migration-la-gi', title: 'Prisma ORM 6.1 — Migration thật sự là gì', sub: 'Bảng _prisma_migrations, checksum, thứ tự.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-2-shadow-database', title: 'Prisma ORM 6.2 — Shadow database', sub: 'Vì sao migrate dev cần quyền tạo CSDL tạm.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-4-troi-dat', title: 'Prisma ORM 6.4 — Trôi dạt, và tiếp quản CSDL có sẵn', sub: 'Đọc thông báo "Drift detected" cho đúng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-7-2-luoc-do-va-migration', title: 'Node.js 7.2 — Lược đồ, và migration sống sót được trên production', sub: 'Migration mở rộng–thu hẹp, đổi schema không downtime.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-1-2-generate-viet-gi', title: 'Prisma ORM 1.2 — What `prisma generate` actually writes|||Prisma ORM 1.2 — prisma generate thật sự viết ra cái gì', sub: 'Opening each file in the generated folder.|||Mở từng tệp trong thư mục generated.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-1-migration-la-gi', title: 'Prisma ORM 6.1 — What a migration actually is|||Prisma ORM 6.1 — Migration thật sự là gì', sub: 'The _prisma_migrations table, checksums, order.|||Bảng _prisma_migrations, checksum, thứ tự.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-2-shadow-database', title: 'Prisma ORM 6.2 — Shadow database', sub: 'Why migrate dev needs permission to create a temporary database.|||Vì sao migrate dev cần quyền tạo CSDL tạm.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'prisma-orm', bai: 'pr-6-4-troi-dat', title: 'Prisma ORM 6.4 — Drift, and adopting a database that exists|||Prisma ORM 6.4 — Trôi dạt, và tiếp quản CSDL có sẵn', sub: 'Reading "Drift detected" correctly.|||Đọc thông báo "Drift detected" cho đúng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-7-2-luoc-do-va-migration', title: 'Node.js 7.2 — The schema, and migrations that survive production|||Node.js 7.2 — Lược đồ, và migration sống sót được trên production', sub: 'Expand–contract migrations: changing the schema without downtime.|||Migration mở rộng–thu hẹp, đổi schema không downtime.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📰', 'GitLab — Postmortem of database outage of January 31 (2017)', 'Xoá nhầm thư mục dữ liệu của máy chính thay vì máy phụ; ~300 GB mất trong vài giây; bản pg_dump hằng ngày hoá ra rỗng.', 'https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/'),
-  nguon('📘', 'Prisma Docs — Prisma Config reference', 'prisma.config.ts: schema, migrations, datasource; CLI Prisma 7 không tự đọc .env.', 'https://www.prisma.io/docs/orm/reference/prisma-config-reference'),
-  nguon('📘', 'docker-library/postgres PR #1259', 'Từ PostgreSQL 18, ảnh Docker lưu dữ liệu ở /var/lib/postgresql/18/docker.', 'https://github.com/docker-library/postgres/pull/1259'),
-  nguon('📘', 'npm Docs — overrides', 'Ép phiên bản một gói nằm sâu trong cây phụ thuộc.', 'https://docs.npmjs.com/cli/v10/configuring-npm/package-json#overrides'),
+  nguon('📰', 'GitLab — Postmortem of database outage of January 31 (2017)', 'The data directory of the primary was deleted instead of the secondary\'s; about 300 GB gone in seconds; the daily pg_dump turned out to be empty.|||Xoá nhầm thư mục dữ liệu của máy chính thay vì máy phụ; ~300 GB mất trong vài giây; bản pg_dump hằng ngày hoá ra rỗng.', 'https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/'),
+  nguon('📘', 'Prisma Docs — Prisma Config reference', 'prisma.config.ts: schema, migrations, datasource; the Prisma 7 CLI does not read .env by itself.|||prisma.config.ts: schema, migrations, datasource; CLI Prisma 7 không tự đọc .env.', 'https://www.prisma.io/docs/orm/reference/prisma-config-reference'),
+  nguon('📘', 'docker-library/postgres PR #1259', 'Since PostgreSQL 18 the Docker image stores data in /var/lib/postgresql/18/docker.|||Từ PostgreSQL 18, ảnh Docker lưu dữ liệu ở /var/lib/postgresql/18/docker.', 'https://github.com/docker-library/postgres/pull/1259'),
+  nguon('📘', 'npm Docs — overrides', 'Forcing the version of a package deep in the dependency tree.|||Ép phiên bản một gói nằm sâu trong cây phụ thuộc.', 'https://docs.npmjs.com/cli/v10/configuring-npm/package-json#overrides'),
 ].join('\n');
 
 const DOCKER_RUN = `docker run -d --name chiase-pg \\
@@ -436,8 +436,8 @@ ${spring(true, 'In Spring Boot the same job is split differently: JPA entities d
 <li>Never edit an applied migration; never point dev tools at production (GitLab 2017).</li>
 <li><code>npm audit fix --force</code> wanted to downgrade Prisma; a targeted override fixed it.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Cơ sở dữ liệu</span>
@@ -585,8 +585,8 @@ ${spring(false, 'Ở Spring Boot cùng việc này được chia khác: entity J
 <li>Không sửa migration đã áp dụng; không trỏ công cụ dev vào production (GitLab 2017).</li>
 <li><code>npm audit fix --force</code> định hạ cấp Prisma; một override đúng chỗ đã giải quyết.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

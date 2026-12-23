@@ -5,19 +5,19 @@
  * Lần 1: 4/5 test mới đỏ (hết giờ) — APP_GUARD JwtAuthGuard chạy cho message WebSocket; sau đó ThrottlerGuard đếm mọi socket chung khoá "undefined".
  * Cuối: 47/47 xanh (o10db.sh moc10-xanh), xem10.sh = hai bản API thật 41993/41994. Ghép: gen.mjs rồi ghep.sh 106 nst-10-6-moc-du-an.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'nestjs', bai: 'nst-9-5-moc-du-an', title: 'NestJS 9.5 — Mốc dự án 9', sub: 'Điểm xuất phát: 42 test, sự kiện BookingStatusChanged, Redis, API/worker tách.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-7-5-throttler-helmet', title: 'NestJS 7.5 — Throttler và Helmet', sub: 'Nơi ThrottlerGuard toàn cục được thêm — mốc này phát hiện nó cũng đếm message socket.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — Đề dự án lab-booking', sub: 'Yêu cầu "một tính năng thời gian thực" và rubric.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-9-5-moc-du-an', title: 'NestJS 9.5 — Project milestone 9: move slow work of your project to a queue|||NestJS 9.5 — Mốc dự án 9', sub: 'Starting point: 42 tests, the BookingStatusChanged event, Redis, API and worker separated.|||Điểm xuất phát: 42 test, sự kiện BookingStatusChanged, Redis, API/worker tách.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-7-5-throttler-helmet', title: 'NestJS 7.5 — Hardening: @nestjs/throttler, helmet, CORS and brute-force protection|||NestJS 7.5 — Throttler và Helmet', sub: 'Where the global ThrottlerGuard was added; this milestone finds that it also counts socket messages.|||Nơi ThrottlerGuard toàn cục được thêm — mốc này phát hiện nó cũng đếm message socket.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nestjs', bai: 'nst-0-2-du-an', title: 'NestJS 0.2 — The course project: pick a topic, and the lab-booking capstone|||NestJS 0.2 — Đề dự án lab-booking', sub: 'The requirement "one real-time feature", and the rubric.|||Yêu cầu "một tính năng thời gian thực" và rubric.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS docs — Guards: binding guards (global)', 'useGlobalGuards/APP_GUARD áp cho mọi controller và mọi handler — gồm cả gateway.', 'https://docs.nestjs.com/guards'),
-  nguon('📘', 'NestJS docs — Execution context: getType()', "ctx.getType() trả 'http' | 'ws' | 'rpc' — cách một enhancer dùng chung biết mình đang ở đâu.", 'https://docs.nestjs.com/fundamentals/execution-context'),
+  nguon('📘', 'NestJS docs — Guards: binding guards (global)', 'useGlobalGuards/APP_GUARD apply to every controller and every handler, gateways included.|||useGlobalGuards/APP_GUARD áp cho mọi controller và mọi handler — gồm cả gateway.', 'https://docs.nestjs.com/guards'),
+  nguon('📘', 'NestJS docs — Execution context: getType()', "ctx.getType() returns 'http' | 'ws' | 'rpc': how a shared enhancer knows where it is running.|||ctx.getType() trả 'http' | 'ws' | 'rpc' — cách một enhancer dùng chung biết mình đang ở đâu.", 'https://docs.nestjs.com/fundamentals/execution-context'),
 ].join('\n');
 const MA_SVC = "      const moi = await this.db.booking.create({ data: {\n        roomId: b.roomId, userId: u.id, studentId: u.studentCode, start: s, end: e, attendees: b.attendees, note: b.note, createdBy: `user:${u.id}`,\n      } });\n      // mốc 10: phát SAU khi INSERT đã commit; emit() đồng bộ, listener realtime tự nuốt lỗi (suppressErrors mặc định)\n      this.events.emit(BookingSlotChanged.TEN, new BookingSlotChanged(moi.roomId, moi.id, moi.start, moi.end, moi.status));\n      return moi;\n  // …\n    } catch (err) {\n      this.log.warn(`lịch ${id} đã ${status} nhưng xếp hàng thông báo hỏng: ${(err as Error).message} — chờ quét bù`);\n    }\n    this.events.emit(BookingSlotChanged.TEN, new BookingSlotChanged(b.roomId, id, b.start, b.end, status));   // mốc 10\n    return { ...b, status, version: b.version + 1 };\n  }";
 const MA_JWTG = "import { CanActivate, ExecutionContext, Injectable, Logger, UnauthorizedException } from '@nestjs/common';\nimport { Reflector } from '@nestjs/core';\nimport { JwtService } from '@nestjs/jwt';\nimport { PrismaService } from '../prisma/prisma.service.js';\nimport { Public } from './decorators.js';\n\n/** Guard toàn cục #1: ai đang gọi. Đọc vai trò HIỆN TẠI từ DB (1 truy vấn theo khoá chính) và so tokenVersion (bài 7.3). */\n@Injectable()\nexport class JwtAuthGuard implements CanActivate {\n  private readonly log = new Logger(JwtAuthGuard.name);\n  constructor(private readonly jwt: JwtService, private readonly reflector: Reflector, private readonly db: PrismaService) {}\n  async canActivate(ctx: ExecutionContext) {\n    // mốc 10: APP_GUARD chạy cho MỌI ngữ cảnh, kể cả message WebSocket ⇒ chỉ lo HTTP; socket đã xác thực lúc bắt tay (WsAuth)\n    if (ctx.getType() !== 'http') return true;\n    if (this.reflector.getAllAndOverride(Public, [ctx.getHandler(), ctx.getClass()])) return true;\n    const req = ctx.switchToHttp().getRequest();\n    const token = /^Bearer (\\S+)$/.exec(req.headers.authorization ?? '')?.[1];\n    if (!token) throw new UnauthorizedException('Thiếu Bearer token');\n    let p: { sub: string; ver: number };\n    try { p = await this.jwt.verifyAsync(token); } catch (e) {\n      this.log.warn(`token bị từ chối: ${(e as Error).message}`);\n      throw new UnauthorizedException('Token không hợp lệ hoặc đã hết hạn');\n    }\n    const u = await this.db.user.findUnique({ where: { id: Number(p.sub) }, select: { id: true, role: true, studentCode: true, tokenVersion: true } });\n    if (!u || u.tokenVersion !== p.ver) throw new UnauthorizedException('Phiên đã bị thu hồi');\n    req.user = { id: u.id, role: u.role, studentCode: u.studentCode };\n    return true;\n  }\n}";
@@ -126,8 +126,8 @@ export default {
 <li>Every global enhancer (<code>APP_GUARD</code>, throttler) also runs for gateways — check <code>ctx.getType()</code>.</li>
 <li>Tests found both problems before any user did.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -209,8 +209,8 @@ ${NGUON}
 <li>Mọi enhancer toàn cục (<code>APP_GUARD</code>, throttler) cũng chạy cho gateway — kiểm <code>ctx.getType()</code>.</li>
 <li>Test tìm ra cả hai vấn đề trước khi người dùng nào gặp.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

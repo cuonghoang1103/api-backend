@@ -3,7 +3,7 @@
  * Output THẬT: Node 22 node:http (41831/41832), git, Docker Compose v5.3.1 (dbg-c8-web 41835), nginx 1.27 làm CDN (dbg-c8-cdn 41830, proxy_cache),
  * Redis 7 (dbg-c8-redis 46379), PostgreSQL 16 — scratchpad/dbg/lab/ch8 (c83/, tools/c83-*.sh; o-83-*.txt).
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 import { WEB_SRV, NGINX, DOCKERFILE, COMPOSE } from './_ma-8.mjs';
 import { TIEN_TRINH, DOCKER, HTML, TOI, GIA } from './_ra-8.mjs';
 
@@ -64,11 +64,11 @@ const BANG_LOP_VI = `<table>
 </tbody></table>`;
 
 const NGUON = [
-  nguon('📜', 'RFC 9111 — HTTP Caching', 'Định nghĩa chuẩn của public/private, no-cache/no-store, max-age, Age, và khi nào cache dùng chung được lưu phản hồi.', 'https://www.rfc-editor.org/rfc/rfc9111'),
-  nguon('🟩', 'nginx — ngx_http_proxy_module (proxy_cache)', 'proxy_cache_path, proxy_cache_key, $upstream_cache_status; nginx tôn trọng Cache-Control của upstream.', 'https://nginx.org/en/docs/http/ngx_http_proxy_module.html'),
-  nguon('🧯', 'Ars Technica — Valve explains caching problem that led to Steam info leak (12/2015)', 'Ngày 25/12/2015 cấu hình cache sai khiến khoảng 34.000 người dùng Steam thấy trang tài khoản của người khác (trang chặn bot tự động — mở bằng trình duyệt).', 'https://arstechnica.com/gaming/2015/12/valve-explains-ddos-induced-caching-problem-that-led-to-steam-info-leak/'),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-5-4-storage-react', title: 'Bài 5.4 — Service worker cũ giữ bản cũ', sub: 'Lớp cache trong trình duyệt: SW cache-first, cookie, storage.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-9-1-bisect-run', title: 'Bài 9.1 — git bisect run', sub: 'Khi bản đang chạy ĐÚNG là bản mới mà vẫn lỗi: tìm commit gây lỗi.', cta: 'Mở bài →' }),
+  nguon('📜', 'RFC 9111 — HTTP Caching', 'The standard definitions of public/private, no-cache/no-store, max-age, Age, and when a shared cache may store a response.|||Định nghĩa chuẩn của public/private, no-cache/no-store, max-age, Age, và khi nào cache dùng chung được lưu phản hồi.', 'https://www.rfc-editor.org/rfc/rfc9111'),
+  nguon('🟩', 'nginx — ngx_http_proxy_module (proxy_cache)', 'proxy_cache_path, proxy_cache_key, $upstream_cache_status; nginx honours the upstream\'s Cache-Control.|||proxy_cache_path, proxy_cache_key, $upstream_cache_status; nginx tôn trọng Cache-Control của upstream.', 'https://nginx.org/en/docs/http/ngx_http_proxy_module.html'),
+  nguon('🧯', 'Ars Technica — Valve explains caching problem that led to Steam info leak (12/2015)', 'On 25/12/2015 a wrong cache configuration let about 34,000 Steam users see other people\'s account pages (the site blocks bots; open it in a browser).|||Ngày 25/12/2015 cấu hình cache sai khiến khoảng 34.000 người dùng Steam thấy trang tài khoản của người khác (trang chặn bot tự động — mở bằng trình duyệt).', 'https://arstechnica.com/gaming/2015/12/valve-explains-ddos-induced-caching-problem-that-led-to-steam-info-leak/'),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-5-4-storage-react', title: 'Lesson 5.4 — Application tab and React DevTools: cookies, storage, service workers|||Bài 5.4 — Service worker cũ giữ bản cũ', sub: 'The cache layers inside the browser: cache-first SW, cookies, storage.|||Lớp cache trong trình duyệt: SW cache-first, cookie, storage.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'debug-co-phuong-phap', bai: 'dbg-9-1-bisect-run', title: 'Lesson 9.1 — git bisect run with an automatic test script|||Bài 9.1 — git bisect run', sub: 'When the running version IS the new one and it still fails: find the commit that broke it.|||Khi bản đang chạy ĐÚNG là bản mới mà vẫn lỗi: tìm commit gây lỗi.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 export default {
@@ -149,7 +149,7 @@ ${BANG_LOP_EN}
 <li>Compare through-CDN vs origin to locate a caching layer.</li>
 <li>In-process caches diverge across instances; shared cache + delete on every write + TTL.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -223,7 +223,7 @@ ${BANG_LOP_VI}
 <li>So qua CDN với gọi thẳng origin để định vị lớp cache.</li>
 <li>Cache trong tiến trình lệch nhau giữa các instance; cache dùng chung + xoá ở mọi đường ghi + TTL.</li>
 </ul>
-${NGUON}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

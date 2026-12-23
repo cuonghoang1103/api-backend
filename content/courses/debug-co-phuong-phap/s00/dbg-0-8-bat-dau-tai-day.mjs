@@ -4,19 +4,19 @@
  * Google SRE Book ch12 + ch15, AWS Post-Event Summaries, Cloudflare blog 12/07/2019 — đều GET 200 ngày 22/11/2026.
  * Không trùng: web-foundations 10.2 (đọc lỗi nhập môn) — ở đây chỉ dẫn link.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const THE = [
-  lienKet({ khoa: 'web-foundations', bai: 'wf-10-2-reading-errors-debugging', title: 'Web Foundations 10.2 — Reading errors and debugging', sub: 'Mới học lập trình? Bài nhập môn đọc lỗi + breakpoint đầu tiên. Khoá này là bản chuyên sâu của nó.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-1-2-giai-phau', title: 'Log từ A đến Z — Giải phẫu một dòng log', sub: 'Đọc log là kỹ năng riêng, dạy sâu ở khoá đó. Ở đây ta chỉ dùng log làm bằng chứng.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'observability-monitoring', bai: 'obs-11-1-nam-phut-dau', title: 'Observability — Năm phút đầu sau cảnh báo', sub: 'Khi lỗi xảy ra trên hệ thống đang chạy: từ cảnh báo tới nguyên nhân bằng số đo.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'web-foundations', bai: 'wf-10-2-reading-errors-debugging', title: 'Web Foundations 10.2 — Reading errors and debugging', sub: 'New to programming? An introduction to reading errors + your first breakpoint. This course is its in-depth version.|||Mới học lập trình? Bài nhập môn đọc lỗi + breakpoint đầu tiên. Khoá này là bản chuyên sâu của nó.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'log-tu-a-den-z', bai: 'log-1-2-giai-phau', title: 'Log from A to Z — Anatomy of a log line|||Log từ A đến Z — Giải phẫu một dòng log', sub: 'Reading logs is a separate skill, taught in depth in that course. Here logs are only evidence.|||Đọc log là kỹ năng riêng, dạy sâu ở khoá đó. Ở đây ta chỉ dùng log làm bằng chứng.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'observability-monitoring', bai: 'obs-11-1-nam-phut-dau', title: 'Observability — The first five minutes after an alert|||Observability — Năm phút đầu sau cảnh báo', sub: 'When the bug happens on a running system: from alert to cause with measurements.|||Khi lỗi xảy ra trên hệ thống đang chạy: từ cảnh báo tới nguyên nhân bằng số đo.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('🏛️', 'Computer History Museum — September 9, 1947: first actual computer bug', 'Con bướm đêm trong rơ-le máy Harvard Mark II và dòng chữ trong sổ nhật ký.', 'https://www.computerhistory.org/tdih/september/9/'),
-  nguon('📘', 'Google SRE Book — Chapter 12: Effective Troubleshooting', 'Quy trình 5 bước của Google: báo lỗi → phân loại → quan sát → chẩn đoán → kiểm và chữa.', 'https://sre.google/sre-book/effective-troubleshooting/'),
-  nguon('📘', 'Google SRE Book — Chapter 15: Postmortem Culture', 'Postmortem không đổ lỗi và khi nào phải viết.', 'https://sre.google/sre-book/postmortem-culture/'),
-  nguon('☁️', 'AWS — Post-Event Summaries', 'AWS công bố bản tổng kết công khai sau các sự cố lớn.', 'https://aws.amazon.com/premiumsupport/technology/pes/'),
+  nguon('🏛️', 'Computer History Museum — September 9, 1947: first actual computer bug', 'The moth in a relay of the Harvard Mark II, and the line in the logbook.|||Con bướm đêm trong rơ-le máy Harvard Mark II và dòng chữ trong sổ nhật ký.', 'https://www.computerhistory.org/tdih/september/9/'),
+  nguon('📘', 'Google SRE Book — Chapter 12: Effective Troubleshooting', 'Google\'s 5-step process: report → triage → examine → diagnose → test and treat.|||Quy trình 5 bước của Google: báo lỗi → phân loại → quan sát → chẩn đoán → kiểm và chữa.', 'https://sre.google/sre-book/effective-troubleshooting/'),
+  nguon('📘', 'Google SRE Book — Chapter 15: Postmortem Culture', 'Blameless postmortems, and when to write one.|||Postmortem không đổ lỗi và khi nào phải viết.', 'https://sre.google/sre-book/postmortem-culture/'),
+  nguon('☁️', 'AWS — Post-Event Summaries', 'AWS publishes public summaries after major incidents.|||AWS công bố bản tổng kết công khai sau các sự cố lớn.', 'https://aws.amazon.com/premiumsupport/technology/pes/'),
 ].join('\n');
 
 export default {
@@ -134,8 +134,8 @@ $ node -e "console.log(0 + '120000', typeof (0 + '120000'))"
 <li>Logs, tests and monitoring supply evidence and proof; debugging is the reasoning that connects them.</li>
 <li>Google, AWS and Cloudflare follow a written loop and publish postmortems — the same loop this course teaches.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Mục 0 · Bắt đầu tại đây</span>
@@ -245,8 +245,8 @@ $ node -e "console.log(0 + '120000', typeof (0 + '120000'))"
 <li>Log, test, monitoring cho bằng chứng và cách chứng minh; gỡ lỗi là phần suy luận nối chúng.</li>
 <li>Google, AWS, Cloudflare đi theo vòng lặp có ghi chép và công bố postmortem — đúng vòng lặp khoá này dạy.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

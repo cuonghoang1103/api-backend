@@ -10,7 +10,7 @@
  * Nguồn (GET 200, 24/11/2026): RFC 6455 (12/2011); MDN Server-sent events; socket.io "How it works"; Wikipedia Socket.IO;
  * Chrome for Developers — timer throttling in Chrome 88.
  */
-import { lienKet, spring, nguon } from '../_chung.mjs';
+import { lienKet, spring, nguon, ve } from '../_chung.mjs';
 
 const POLL = `// THỬ 1 (bài 7.1): POLLING — trong ChiTiet của pages/BaiViet.tsx, cứ 3 giây hỏi lại "có bình luận mới không?"
 const { setItems } = bl;
@@ -311,16 +311,16 @@ const MERMAID = `flowchart LR
   RT -->|"cùng sự kiện"| C["Tab của Chi"]`;
 
 const THE = [
-  lienKet({ khoa: 'socket-io', bai: 'io-0-2-long-poll', title: 'Socket.IO 0.2 — Vì sao long-polling KHÔNG chết trong năm 2026', sub: 'Proxy công ty, mạng di động — vì sao thư viện vẫn bắt đầu bằng HTTP rồi mới nâng cấp.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-0-3-tren-day', title: 'Socket.IO 0.3 — Thứ trên dây: ba packet thật', sub: 'Đọc 0, 40, 42 như đọc header HTTP.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'socket-io', bai: 'io-2-2-ping', title: 'Socket.IO 2.2 — pingInterval và pingTimeout', sub: 'Hai con số quyết định bao lâu thì biết một kết nối đã chết.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-1-websocket-co-ban', title: 'Node.js 11.1 — Từ hỏi đi hỏi lại tới được báo: WebSocket', sub: 'Cú bắt tay Upgrade, khung WebSocket — nền của mọi thứ trong chương này.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'api-design', bai: 'api-10-3-realtime', title: 'API Design 10.4 — Polling, SSE hay WebSocket: chọn thế nào', sub: 'Bảng quyết định đầy đủ hơn, góc nhìn thiết kế API.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-0-2-long-poll', title: 'Socket.IO 0.2 — Why long-polling is still not dead in 2026|||Socket.IO 0.2 — Vì sao long-polling KHÔNG chết trong năm 2026', sub: 'Company proxies, mobile networks: why the library still starts with HTTP and upgrades later.|||Proxy công ty, mạng di động — vì sao thư viện vẫn bắt đầu bằng HTTP rồi mới nâng cấp.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-0-3-tren-day', title: 'Socket.IO 0.3 — What is on the wire: three real packets|||Socket.IO 0.3 — Thứ trên dây: ba packet thật', sub: 'Reading 0, 40 and 42 the way you read HTTP headers.|||Đọc 0, 40, 42 như đọc header HTTP.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'socket-io', bai: 'io-2-2-ping', title: 'Socket.IO 2.2 — pingInterval and pingTimeout: two numbers, four modes|||Socket.IO 2.2 — pingInterval và pingTimeout', sub: 'The two numbers that decide how soon you know a connection is dead.|||Hai con số quyết định bao lâu thì biết một kết nối đã chết.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'nodejs', bai: 'nodejs-11-1-websocket-co-ban', title: 'Node.js 11.1 — From asking repeatedly to being told: WebSocket|||Node.js 11.1 — Từ hỏi đi hỏi lại tới được báo: WebSocket', sub: 'The Upgrade handshake and WebSocket frames: the base of everything in this chapter.|||Cú bắt tay Upgrade, khung WebSocket — nền của mọi thứ trong chương này.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-10-3-realtime', title: 'API Design 10.4 — Realtime APIs: polling, SSE or WebSocket — choosing the contract|||API Design 10.4 — Polling, SSE hay WebSocket: chọn thế nào', sub: 'A fuller decision table, from the API design angle.|||Bảng quyết định đầy đủ hơn, góc nhìn thiết kế API.', cta: 'Open lesson →|||Mở bài →' }),
 ].join('\n');
 
 const NGUON = [
   nguon('📜', 'RFC 6455 — The WebSocket Protocol (IETF, 12/2011)', 'rfc-editor.org', 'https://www.rfc-editor.org/rfc/rfc6455'),
-  nguon('🔌', 'Socket.IO — How it works (Engine.IO, nâng cấp transport, ping)', 'socket.io/docs/v4', 'https://socket.io/docs/v4/how-it-works/'),
+  nguon('🔌', 'Socket.IO — How it works (Engine.IO, transport upgrade, ping)|||Socket.IO — How it works (Engine.IO, nâng cấp transport, ping)', 'socket.io/docs/v4', 'https://socket.io/docs/v4/how-it-works/'),
   nguon('📘', 'MDN — Server-sent events', 'developer.mozilla.org', 'https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events'),
   nguon('⏱️', 'Chrome for Developers — Heavy throttling of chained JS timers (Chrome 88)', 'developer.chrome.com', 'https://developer.chrome.com/blog/timer-throttling-in-chrome-88'),
   nguon('📖', 'Wikipedia — Socket.IO', 'en.wikipedia.org', 'https://en.wikipedia.org/wiki/Socket.IO'),
@@ -436,7 +436,7 @@ npm i -w apps/web socket.io-client@4.8.4 --save-exact</code></pre>
 <h3>On the job</h3>
 <p>"Make the dashboard real-time" is a common outsourcing ticket that often hides a 30-second requirement. Ask the client for the acceptable delay and the number of simultaneous viewers, then put both numbers in the ticket. If you do add WebSocket, list the operations changes up front: proxy/Nginx upgrade headers, graceful shutdown, a heartbeat that survives the load balancer's idle timeout — the parts that break in production, not in the demo.</p>
 
-${spring(false, 'The Spring Boot course has no WebSocket lesson. Spring offers <code>spring-boot-starter-websocket</code> (raw WebSocket or STOMP over WebSocket with <code>@MessageMapping</code>) and <code>SseEmitter</code> for server-sent events — there is no official Socket.IO server for Spring. The architecture decisions of this lesson carry over unchanged: same origin through the dev proxy and Nginx, emit only after the transaction commits (<code>@TransactionalEventListener(phase = AFTER_COMMIT)</code>), and close sessions on shutdown.', [
+${spring(true, 'The Spring Boot course has no WebSocket lesson. Spring offers <code>spring-boot-starter-websocket</code> (raw WebSocket or STOMP over WebSocket with <code>@MessageMapping</code>) and <code>SseEmitter</code> for server-sent events — there is no official Socket.IO server for Spring. The architecture decisions of this lesson carry over unchanged: same origin through the dev proxy and Nginx, emit only after the transaction commits (<code>@TransactionalEventListener(phase = AFTER_COMMIT)</code>), and close sessions on shutdown.', [
   ['sb-21-1-kien-truc-spa', 'Spring Boot 21.1 — SPA + API architecture: dev proxy, CORS or same origin'],
   ['sb-21-4-deploy-spa-api', 'Spring Boot 21.4 — Deploying the React app and the Spring API together'],
 ])}
@@ -486,8 +486,8 @@ ${spring(false, 'The Spring Boot course has no WebSocket lesson. Spring offers <
 <li><code>server.close()</code> waits forever for open WebSockets; close the socket server in the shutdown handler.</li>
 <li>Not everything needs realtime: the feed, feed counters and must-not-lose notifications are better served otherwise.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -643,8 +643,8 @@ ${spring(false, 'Khoá Spring Boot chưa có bài WebSocket. Spring có <code>sp
 <li><code>server.close()</code> chờ mãi WebSocket đang mở; đóng máy chủ socket trong hàm tắt.</li>
 <li>Không phải chỗ nào cũng cần realtime: feed, số đếm trên feed và thông báo không được mất nên làm cách khác.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

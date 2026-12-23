@@ -4,17 +4,17 @@
  * chỉ trả 6 trường công khai, 1 lỗi không lặp lại dữ liệu gửi); in-loi.ts chạy trong container nst-run-* (lý do từng request);
  * thử phá (bỏ forbidNonWhitelisted + bỏ @Type): bản test chỉ kiểm mã chỉ đỏ 1 test (lý do sai vẫn xanh), bản kiểm lý do đỏ 3 test.
  */
-import { nguon, lienKet } from '../_chung.mjs';
+import { nguon, lienKet, ve } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const THE = [
-  lienKet({ khoa: 'api-design', bai: 'api-2-5-lab', title: 'API Design 2.5 — Lab 2: báo hỏng thiết bị phiên bản 2', sub: 'Schema, lỗi hai thứ tiếng, view ổn định — cùng bài toán ở mức thiết kế.', cta: 'Mở bài →' }),
-  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Bắt đầu tại đây', sub: 'Khoá Testing từ số 0: test xanh chưa chắc đã đúng.', cta: 'Mở khoá →' }),
+  lienKet({ khoa: 'api-design', bai: 'api-2-5-lab', title: 'API Design 2.5 — Lab 2: issue reports, version 2 (schemas, problems in two languages, stable views — with rubric)|||API Design 2.5 — Lab 2: báo hỏng thiết bị phiên bản 2', sub: 'Schemas, bilingual errors, stable views: the same problem at design level.|||Schema, lỗi hai thứ tiếng, view ổn định — cùng bài toán ở mức thiết kế.', cta: 'Open lesson →|||Mở bài →' }),
+  lienKet({ khoa: 'testing', bai: 'tst-0-8-bat-dau-tai-day', title: 'Testing — Start here|||Testing — Bắt đầu tại đây', sub: 'The Testing course from scratch: a green test is not always a correct one.|||Khoá Testing từ số 0: test xanh chưa chắc đã đúng.', cta: 'Open course →|||Mở khoá →' }),
 ].join('\n');
 
 const NGUON = [
-  nguon('📘', 'NestJS Docs — Validation', 'Cấu hình ValidationPipe toàn cục qua APP_PIPE.', 'https://docs.nestjs.com/techniques/validation'),
+  nguon('📘', 'NestJS Docs — Validation', 'Configuring a global ValidationPipe through APP_PIPE.|||Cấu hình ValidationPipe toàn cục qua APP_PIPE.', 'https://docs.nestjs.com/techniques/validation'),
   nguon('📘', 'class-validator — Custom validation decorators', 'registerDecorator, ValidationArguments.', 'https://github.com/typestack/class-validator#custom-validation-decorators'),
 ].join('\n');
 
@@ -104,8 +104,8 @@ ${esc(OUT_LOI)}</div>
 <li>Responses: allow-list DTO and an exact key-list assertion.</li>
 <li>Negative tests assert status <em>and</em> reason; break your protections once to see the tests catch it.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'en')}
+${ve(NGUON, 'en')}
 </div>
 
 <div class="ml-vi">
@@ -178,8 +178,8 @@ ${esc(OUT_LOI)}</div>
 <li>Phản hồi: DTO danh sách cho phép và khẳng định đúng danh sách khoá.</li>
 <li>Test phủ định khẳng định cả mã <em>và</em> lý do; thử gỡ lớp bảo vệ một lần để thấy test bắt được.</li>
 </ul>
-${THE}
-${NGUON}
+${ve(THE, 'vi')}
+${ve(NGUON, 'vi')}
 </div>
 `,
 };

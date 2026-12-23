@@ -1,4 +1,4 @@
-# Vế tiếng Anh còn chữ tiếng Việt trong thân bài (đếm 23/12/2026, dịch sau 27/12)
+# Vế tiếng Anh còn chữ tiếng Việt trong thân bài (đếm 23/12/2026, sau đợt dịch câu lặp)
 
 Đếm bằng `node scripts/quiz-viet-lai/dem-en-con-viet.mjs` (thêm `--ds tep.json` để lấy danh sách từng đoạn kèm khoá và bài). Một "đoạn" là phần chữ nằm giữa hai thẻ HTML trong khối `ml-en`, có ít nhất 30% số từ mang dấu tiếng Việt.
 
@@ -6,221 +6,210 @@
 
 ## Đọc bảng thế nào
 
+- **Cố ý để tiếng Việt:** danh sách `MIEN` trong `dem-en-con-viet.mjs`, mỗi nhóm có lý do ở bảng dưới, không tính vào cột Tổng. Thêm nhóm mới thì ghi lý do ngay tại đó.
 - **Đề cương bài chưa soạn:** dịch bằng cách thêm vào `content/courses/_chung/khung-en/<khoá>.json`, không sửa bài. Bài soạn xong thì đề cương mất, nên khoá sắp soạn có thể bỏ qua.
-- **Thẻ liên kết, nguồn:** nhiều đoạn lặp lại, riêng "Mở bài →" là 525 trên 2.065. Hai khoá `nestjs` và `fullstack-project` đã có hàm `ve()` trong `_chung.mjs`: viết chuỗi `EN|||VI` rồi gọi `ve(THE, 'en')` ở khối tiếng Anh. Chín bài đã làm mẫu.
 - **Chú thích slide:** mỗi ảnh gọi `slide()` hai lần, một lần cho mỗi vế. Chỉ sửa lần gọi nằm trong khối `ml-en`.
-- **Câu chữ của bài:** con số này là mức trần, không phải số câu phải dịch. Lẫn trong đó có cột "nghĩa tiếng Việt" của bảng thuật ngữ (DBI202, OSG202, CSD201, PRO192, PRJ301, SWD392…), là chỗ có thể cố ý giữ. Đọc trước khi dịch.
-- **Khoá dạy tiếng hoặc luyện nói tiếng Việt** (`nang-cap-ban-than`, `tieng-anh-ky-thuat-di-lam`, nhóm CHI, CHN, JPD, KOR): phần lớn chữ Việt là nội dung học, không phải sót.
-- `agile-teamwork`: phần lớn là biểu mẫu mẫu (Q&A list, test spec, daily report) của một đội Việt Nam.
+- **Câu lặp:** thêm vào `scripts/quiz-viet-lai/tu-dien-en.mjs` rồi chạy `ap-tu-dien-en.mjs --ghi`. Nó chỉ sửa vế tiếng Anh; đoạn dùng chung cho hai vế thì in ra để tách tay (`EN|||VI` với `ve()`, hoặc `t(en, vi)`).
+- `content-creator`: bảng "Terms in this lesson" giải nghĩa bằng tiếng Việt, tiêu đề không ghi là bảng Anh – Việt, nên vẫn tính là còn phải dịch.
+
+| Nhóm cố ý để tiếng Việt | Đoạn | Lý do |
+|---|---|---|
+| nghĩa | 3297 | cột nghĩa tiếng Việt của bảng thuật ngữ, bảng từ "Key terms (EN – VI)", cột dịch đề cương FLM: người đọc bản tiếng Anh cần đúng cột đó |
+| dạy tiếng | 1085 | tên thanh điệu, tiểu từ, cặp từ tập đọc của bài luyện giọng (nang-cap-ban-than chương 8); cột phiên âm kiểu Việt của bài phát âm tiếng Anh |
+| dữ liệu mẫu | 558 | giá trị trong CSDL/kết quả truy vấn (tên phòng ban, món, sản phẩm), mẫu tài liệu dự án có tiêu đề hai thứ tiếng, chuỗi giao diện chép đúng từ mã của bài |
+| từ được giảng | 42 | từ tiếng Việt đặt trong &lt;em> rồi giải nghĩa ngay sau: "&lt;em>tắt&lt;/em> = off", "&lt;em>đặt lịch&lt;/em> (booking)" |
+| trích nguyên văn | 3 | câu gốc tiếng Việt của thầy, ghi rõ "Original (Vietnamese)" và có bản dịch ngay cạnh |
+| tên riêng | 29 | tên môn chép nguyên văn FLM; tên mục của trang /projects/labflow-ai, trang chỉ có bản tiếng Việt |
 
 ## Bảng đếm
 
-| Khoá | Tổng | Câu chữ của bài | Chú thích slide | Thẻ liên kết, nguồn | Đề cương bài chưa soạn | Đoạn khác nhau | Số bài |
-|---|---|---|---|---|---|---|---|
-| courses/nang-cap-ban-than | 1071 | 1049 | 0 | 1 | 21 | 431 | 15 |
-| academy/DBI202 | 775 | 775 | 0 | 0 | 0 | 421 | 39 |
-| courses/web-foundations | 743 | 743 | 0 | 0 | 0 | 741 | 77 |
-| courses/nestjs | 726 | 2 | 0 | 724 | 0 | 484 | 78 |
-| courses/fullstack-project | 664 | 53 | 0 | 611 | 0 | 416 | 45 |
-| courses/debug-co-phuong-phap | 578 | 63 | 0 | 515 | 0 | 451 | 62 |
-| courses/docker | 418 | 3 | 415 | 0 | 0 | 417 | 82 |
-| academy/OSG202 | 411 | 411 | 0 | 0 | 0 | 385 | 25 |
-| courses/deploy-vps | 395 | 4 | 391 | 0 | 0 | 394 | 85 |
-| courses/linux-bash | 389 | 1 | 388 | 0 | 0 | 389 | 82 |
-| courses/content-creator | 384 | 115 | 269 | 0 | 0 | 382 | 111 |
-| academy/CSD201 | 351 | 351 | 0 | 0 | 0 | 326 | 19 |
-| academy/PRO192 | 316 | 316 | 0 | 0 | 0 | 291 | 38 |
-| academy/PRJ301 | 284 | 284 | 0 | 0 | 0 | 270 | 27 |
-| courses/applied-cryptography | 246 | 0 | 0 | 0 | 246 | 245 | 72 |
-| courses/agile-teamwork | 245 | 245 | 0 | 0 | 0 | 198 | 9 |
-| academy/SWD392 | 242 | 242 | 0 | 0 | 0 | 215 | 15 |
-| courses/incident-response | 241 | 0 | 0 | 0 | 241 | 241 | 68 |
-| academy/PRF192 | 238 | 236 | 0 | 2 | 0 | 146 | 11 |
-| courses/git | 237 | 1 | 236 | 0 | 0 | 236 | 84 |
-| courses/network-security | 230 | 0 | 0 | 0 | 230 | 230 | 70 |
-| courses/van-hanh-he-thong-lon | 215 | 4 | 0 | 0 | 211 | 215 | 52 |
-| academy/NWC204 | 213 | 213 | 0 | 0 | 0 | 190 | 20 |
-| courses/threat-modeling | 212 | 0 | 0 | 0 | 212 | 211 | 60 |
-| courses/ai-da-phuong-thuc | 210 | 0 | 0 | 0 | 210 | 209 | 56 |
-| courses/ddos-protection | 206 | 0 | 0 | 0 | 206 | 206 | 63 |
-| courses/self-hosting | 206 | 0 | 0 | 0 | 206 | 206 | 52 |
-| courses/math-for-ml | 198 | 5 | 0 | 0 | 193 | 198 | 62 |
-| courses/smart-contracts-solidity | 196 | 0 | 0 | 0 | 196 | 196 | 69 |
-| courses/aws-devops-pro | 190 | 0 | 0 | 0 | 190 | 190 | 58 |
-| courses/mlops-llmops | 187 | 0 | 0 | 0 | 187 | 187 | 63 |
-| courses/cloud-architecture | 177 | 0 | 0 | 0 | 177 | 176 | 68 |
-| courses/statistics-data-science | 177 | 0 | 0 | 0 | 177 | 177 | 62 |
-| courses/tieng-anh-ky-thuat-di-lam | 177 | 177 | 0 | 0 | 0 | 173 | 16 |
-| courses/privacy-data-law | 170 | 0 | 0 | 0 | 170 | 170 | 51 |
-| courses/machine-learning | 169 | 0 | 0 | 0 | 169 | 169 | 56 |
-| courses/phong-van-big-tech | 168 | 0 | 0 | 0 | 168 | 166 | 60 |
-| courses/blue-team-siem | 163 | 0 | 0 | 0 | 163 | 162 | 54 |
-| academy/SSA101 | 163 | 163 | 0 | 0 | 0 | 79 | 27 |
-| courses/spark-lakehouse | 162 | 0 | 0 | 0 | 162 | 162 | 60 |
-| courses/ai-coding | 159 | 0 | 0 | 0 | 159 | 158 | 42 |
-| courses/blockchain-fundamentals | 158 | 0 | 0 | 0 | 158 | 158 | 51 |
-| courses/solo-product | 157 | 0 | 0 | 0 | 157 | 157 | 52 |
-| courses/computer-vision-ocr | 155 | 0 | 0 | 0 | 155 | 155 | 53 |
-| courses/performance-load-testing | 155 | 0 | 0 | 0 | 155 | 155 | 49 |
-| courses/email-infrastructure | 150 | 0 | 0 | 0 | 150 | 150 | 48 |
-| courses/du-an-mot-minh-5-vai | 148 | 148 | 0 | 0 | 0 | 123 | 41 |
-| courses/cloud-container-security | 145 | 0 | 0 | 0 | 145 | 145 | 54 |
-| courses/online-payments | 140 | 0 | 0 | 0 | 140 | 140 | 48 |
-| courses/xay-llm-tu-so-0 | 137 | 0 | 0 | 0 | 137 | 137 | 45 |
-| courses/deep-learning | 135 | 0 | 0 | 0 | 135 | 135 | 47 |
-| courses/reverse-engineering | 134 | 0 | 0 | 0 | 134 | 134 | 50 |
-| courses/ai-agents | 131 | 0 | 0 | 0 | 131 | 131 | 44 |
-| academy/VCM202 | 129 | 129 | 0 | 0 | 0 | 82 | 27 |
-| courses/ux-ui-for-developers | 127 | 0 | 0 | 0 | 127 | 127 | 47 |
-| courses/rag-vector-search | 122 | 0 | 0 | 0 | 122 | 122 | 43 |
-| courses/seo-analytics | 120 | 0 | 0 | 0 | 120 | 120 | 46 |
-| academy/CSI106 | 120 | 120 | 0 | 0 | 0 | 94 | 7 |
-| courses/data-engineering | 118 | 0 | 0 | 0 | 118 | 117 | 49 |
-| academy/ASI101 | 114 | 114 | 0 | 0 | 0 | 89 | 37 |
-| academy/DRP101 | 113 | 113 | 0 | 0 | 0 | 44 | 15 |
-| courses/search-elasticsearch | 111 | 0 | 0 | 0 | 111 | 111 | 48 |
-| courses/distributed-systems | 108 | 0 | 0 | 0 | 108 | 108 | 45 |
-| courses/react-native | 108 | 0 | 0 | 0 | 108 | 107 | 43 |
-| courses/python | 99 | 0 | 0 | 0 | 99 | 99 | 47 |
-| courses/react | 97 | 1 | 96 | 0 | 0 | 97 | 19 |
-| academy/DRS102 | 93 | 93 | 0 | 0 | 0 | 42 | 7 |
-| courses/fastapi | 90 | 0 | 0 | 0 | 90 | 90 | 47 |
-| academy/SWT301 | 89 | 89 | 0 | 0 | 0 | 85 | 52 |
-| courses/software-architecture | 88 | 9 | 0 | 0 | 79 | 88 | 33 |
-| courses/github-actions | 76 | 5 | 71 | 0 | 0 | 76 | 14 |
-| academy/PRF193 | 73 | 73 | 0 | 0 | 0 | 56 | 50 |
-| academy/DTG102 | 67 | 67 | 0 | 0 | 0 | 54 | 5 |
-| academy/JPD113 | 60 | 34 | 0 | 26 | 0 | 47 | 29 |
-| academy/SSG104 | 60 | 60 | 0 | 0 | 0 | 57 | 19 |
-| courses/kafka | 58 | 0 | 0 | 0 | 58 | 58 | 32 |
-| courses/socket-io | 58 | 17 | 0 | 41 | 0 | 55 | 29 |
-| academy/PFP191 | 58 | 58 | 0 | 0 | 0 | 58 | 53 |
-| courses/cloud-aws | 56 | 0 | 0 | 0 | 56 | 50 | 23 |
-| academy/SSL101c | 54 | 54 | 0 | 0 | 0 | 54 | 5 |
-| courses/media-processing | 48 | 14 | 0 | 34 | 0 | 48 | 22 |
-| courses/api-gateway | 46 | 0 | 0 | 0 | 46 | 46 | 26 |
-| courses/inside-cuongthai | 46 | 0 | 0 | 0 | 46 | 46 | 26 |
-| courses/tailwind-css | 44 | 25 | 0 | 19 | 0 | 38 | 8 |
-| academy/CEA201 | 39 | 39 | 0 | 0 | 0 | 29 | 5 |
-| academy/MAD101 | 37 | 37 | 0 | 0 | 0 | 33 | 17 |
-| courses/nodejs | 36 | 2 | 0 | 34 | 0 | 36 | 20 |
-| courses/thuc-tap-cung-claude | 32 | 0 | 0 | 0 | 32 | 32 | 17 |
-| courses/system-design | 31 | 1 | 0 | 0 | 30 | 31 | 15 |
-| academy/SWE201c | 31 | 31 | 0 | 0 | 0 | 31 | 3 |
-| academy/JST301 | 30 | 30 | 0 | 0 | 0 | 28 | 8 |
-| academy/FER202 | 24 | 24 | 0 | 0 | 0 | 24 | 23 |
-| academy/SWR302 | 23 | 23 | 0 | 0 | 0 | 23 | 16 |
-| courses/kubernetes | 22 | 22 | 0 | 0 | 0 | 22 | 2 |
-| courses/nhung-iot-chuyen-sau | 22 | 0 | 0 | 22 | 0 | 22 | 4 |
-| courses/log-tu-a-den-z | 21 | 13 | 0 | 8 | 0 | 14 | 9 |
-| academy/JPD123 | 20 | 15 | 0 | 5 | 0 | 19 | 11 |
-| academy/MAE101 | 15 | 15 | 0 | 0 | 0 | 7 | 15 |
-| academy/MAS291 | 15 | 15 | 0 | 0 | 0 | 5 | 15 |
-| academy/CCV501 | 14 | 14 | 0 | 0 | 0 | 14 | 4 |
-| academy/PRN212 | 14 | 14 | 0 | 0 | 0 | 14 | 5 |
-| academy/WED201c | 13 | 9 | 0 | 4 | 0 | 13 | 4 |
-| academy/ITE302c | 12 | 12 | 0 | 0 | 0 | 8 | 9 |
-| academy/KEG301 | 11 | 11 | 0 | 0 | 0 | 11 | 1 |
-| academy/EEI101 | 10 | 10 | 0 | 0 | 0 | 10 | 3 |
-| academy/EPL201 | 10 | 10 | 0 | 0 | 0 | 10 | 4 |
-| courses/interview-prep | 9 | 9 | 0 | 0 | 0 | 9 | 1 |
-| academy/LAE101 | 9 | 9 | 0 | 0 | 0 | 9 | 5 |
-| academy/SWE202c | 9 | 9 | 0 | 0 | 0 | 9 | 3 |
-| courses/azure-devops | 8 | 1 | 0 | 7 | 0 | 8 | 1 |
-| courses/networking-for-developers | 8 | 8 | 0 | 0 | 0 | 8 | 4 |
-| academy/LTG201 | 8 | 8 | 0 | 0 | 0 | 8 | 3 |
-| academy/PEB301 | 8 | 8 | 0 | 0 | 0 | 1 | 8 |
-| academy/CCP301 | 7 | 7 | 0 | 0 | 0 | 6 | 4 |
-| academy/CME501 | 7 | 7 | 0 | 0 | 0 | 7 | 1 |
-| academy/PRN222 | 7 | 7 | 0 | 0 | 0 | 7 | 3 |
-| academy/VNC104 | 7 | 7 | 0 | 0 | 0 | 7 | 2 |
-| courses/jenkins-gitlab-ci | 6 | 6 | 0 | 0 | 0 | 6 | 2 |
-| academy/CCS401 | 6 | 6 | 0 | 0 | 0 | 6 | 1 |
-| academy/CEM501 | 6 | 6 | 0 | 0 | 0 | 6 | 1 |
-| academy/HCM202 | 6 | 4 | 0 | 2 | 0 | 6 | 4 |
-| academy/IMC301c | 6 | 6 | 0 | 0 | 0 | 6 | 1 |
-| academy/ITE303c | 6 | 6 | 0 | 0 | 0 | 6 | 2 |
-| academy/MKG101 | 6 | 6 | 0 | 0 | 0 | 6 | 1 |
-| academy/MLN122 | 6 | 6 | 0 | 0 | 0 | 6 | 4 |
-| courses/doc-code-cu-va-refactor | 5 | 5 | 0 | 0 | 0 | 5 | 1 |
-| courses/postgresql | 5 | 5 | 0 | 0 | 0 | 5 | 3 |
-| academy/CCT401 | 5 | 5 | 0 | 0 | 0 | 5 | 2 |
-| academy/DPL303m | 5 | 5 | 0 | 0 | 0 | 5 | 2 |
-| academy/EDB201 | 5 | 5 | 0 | 0 | 0 | 5 | 1 |
-| academy/IOM201 | 5 | 5 | 0 | 0 | 0 | 5 | 1 |
-| academy/IPM301 | 5 | 5 | 0 | 0 | 0 | 5 | 1 |
-| academy/LAW102 | 5 | 5 | 0 | 0 | 0 | 5 | 4 |
-| academy/SDI101m | 5 | 5 | 0 | 0 | 0 | 5 | 2 |
-| courses/background-jobs | 4 | 0 | 0 | 4 | 0 | 4 | 1 |
-| courses/kubernetes-admin-cka | 4 | 4 | 0 | 0 | 0 | 4 | 3 |
-| academy/AIL304m | 4 | 4 | 0 | 0 | 0 | 4 | 2 |
-| academy/CCB401 | 4 | 4 | 0 | 0 | 0 | 4 | 1 |
-| academy/CCI401 | 4 | 4 | 0 | 0 | 0 | 4 | 1 |
-| academy/GLA301 | 4 | 4 | 0 | 0 | 0 | 4 | 1 |
-| academy/LEI201 | 4 | 4 | 0 | 0 | 0 | 4 | 2 |
-| academy/PRP201c | 4 | 4 | 0 | 0 | 0 | 4 | 1 |
-| academy/SWP391 | 4 | 4 | 0 | 0 | 0 | 4 | 2 |
-| courses/typescript | 3 | 3 | 0 | 0 | 0 | 3 | 2 |
-| academy/CHS121 | 3 | 3 | 0 | 0 | 0 | 3 | 1 |
-| academy/CTM201c | 3 | 3 | 0 | 0 | 0 | 3 | 2 |
-| academy/DPY391 | 3 | 3 | 0 | 0 | 0 | 3 | 3 |
-| academy/EGA301 | 3 | 3 | 0 | 0 | 0 | 3 | 1 |
-| academy/FRE201 | 3 | 3 | 0 | 0 | 0 | 3 | 1 |
-| academy/GLC301 | 3 | 3 | 0 | 0 | 0 | 3 | 1 |
-| academy/GSF301 | 3 | 3 | 0 | 0 | 0 | 3 | 2 |
-| academy/IOT102 | 3 | 3 | 0 | 0 | 0 | 3 | 3 |
-| academy/KST401 | 3 | 3 | 0 | 0 | 0 | 3 | 2 |
-| academy/MKT208c | 3 | 3 | 0 | 0 | 0 | 3 | 1 |
-| academy/VNR202 | 3 | 2 | 0 | 1 | 0 | 3 | 3 |
-| courses/ide-va-do-nghe-dev | 2 | 1 | 0 | 1 | 0 | 2 | 2 |
-| courses/mongodb | 2 | 2 | 0 | 0 | 0 | 2 | 2 |
-| courses/object-storage | 2 | 0 | 0 | 2 | 0 | 2 | 1 |
-| academy/CLS301 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/CRM401 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/EPT301 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/GLH301 | 2 | 2 | 0 | 0 | 0 | 2 | 2 |
-| academy/HOA102 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/IBS301m | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/IPR102 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/JLR302 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/LAB211 | 2 | 2 | 0 | 0 | 0 | 2 | 2 |
-| academy/MMA301 | 2 | 2 | 0 | 0 | 0 | 1 | 1 |
-| academy/PBA301 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/PRS201 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/PRU213 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/SAP490 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/SLN301 | 2 | 2 | 0 | 0 | 0 | 2 | 2 |
-| academy/SMG301 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/STM301 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| academy/TTD202 | 2 | 2 | 0 | 0 | 0 | 2 | 1 |
-| courses/api-design | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| courses/devsecops | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| courses/dsa-interview | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| courses/llm-apps | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| courses/testing | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/ABA201c | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/ADP301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/BFD301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/BFL301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/CHC401 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/CPC001 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/DME201c | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/EXE401 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/FIN402 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/FLE201 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/FRS301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/FTP301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/HSF302 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/IAA202 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/IEI301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/INT601 | 1 | 0 | 0 | 1 | 0 | 1 | 1 |
-| academy/INT602 | 1 | 0 | 0 | 1 | 0 | 1 | 1 |
-| academy/ITA203c | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/ITE304 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/LSC201c | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/MLA301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/MLN111 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/MLN131 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/SCM302 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| academy/SDN302 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
-| **Cộng (206 khoá)** | **18103** | 7331 | 1866 | 2065 | 6841 | 15745 | 4070 |
+| Khoá | Tổng | Câu chữ của bài | Chú thích slide | Thẻ liên kết, nguồn | Đề cương bài chưa soạn | Đoạn khác nhau | Số bài | Cố ý để tiếng Việt |
+|---|---|---|---|---|---|---|---|---|
+| courses/docker | 415 | 0 | 415 | 0 | 0 | 414 | 82 | 3 |
+| courses/deploy-vps | 395 | 4 | 391 | 0 | 0 | 394 | 85 | 0 |
+| courses/linux-bash | 389 | 1 | 388 | 0 | 0 | 389 | 82 | 0 |
+| courses/content-creator | 350 | 81 | 269 | 0 | 0 | 348 | 111 | 34 |
+| courses/applied-cryptography | 246 | 0 | 0 | 0 | 246 | 245 | 72 | 0 |
+| courses/incident-response | 241 | 0 | 0 | 0 | 241 | 241 | 68 | 0 |
+| courses/git | 237 | 1 | 236 | 0 | 0 | 236 | 84 | 0 |
+| courses/network-security | 230 | 0 | 0 | 0 | 230 | 230 | 70 | 0 |
+| courses/van-hanh-he-thong-lon | 215 | 4 | 0 | 0 | 211 | 215 | 52 | 0 |
+| courses/threat-modeling | 212 | 0 | 0 | 0 | 212 | 211 | 60 | 0 |
+| courses/ai-da-phuong-thuc | 210 | 0 | 0 | 0 | 210 | 209 | 56 | 0 |
+| courses/ddos-protection | 206 | 0 | 0 | 0 | 206 | 206 | 63 | 0 |
+| courses/self-hosting | 206 | 0 | 0 | 0 | 206 | 206 | 52 | 0 |
+| courses/math-for-ml | 198 | 5 | 0 | 0 | 193 | 198 | 62 | 0 |
+| courses/smart-contracts-solidity | 196 | 0 | 0 | 0 | 196 | 196 | 69 | 0 |
+| courses/aws-devops-pro | 190 | 0 | 0 | 0 | 190 | 190 | 58 | 0 |
+| courses/mlops-llmops | 187 | 0 | 0 | 0 | 187 | 187 | 63 | 0 |
+| courses/cloud-architecture | 177 | 0 | 0 | 0 | 177 | 176 | 68 | 0 |
+| courses/statistics-data-science | 177 | 0 | 0 | 0 | 177 | 177 | 62 | 0 |
+| courses/privacy-data-law | 170 | 0 | 0 | 0 | 170 | 170 | 51 | 0 |
+| courses/machine-learning | 169 | 0 | 0 | 0 | 169 | 169 | 56 | 0 |
+| courses/phong-van-big-tech | 168 | 0 | 0 | 0 | 168 | 166 | 60 | 0 |
+| courses/blue-team-siem | 163 | 0 | 0 | 0 | 163 | 162 | 54 | 0 |
+| courses/spark-lakehouse | 162 | 0 | 0 | 0 | 162 | 162 | 60 | 0 |
+| courses/ai-coding | 159 | 0 | 0 | 0 | 159 | 158 | 42 | 0 |
+| courses/blockchain-fundamentals | 158 | 0 | 0 | 0 | 158 | 158 | 51 | 0 |
+| courses/solo-product | 157 | 0 | 0 | 0 | 157 | 157 | 52 | 0 |
+| courses/computer-vision-ocr | 155 | 0 | 0 | 0 | 155 | 155 | 53 | 0 |
+| courses/performance-load-testing | 155 | 0 | 0 | 0 | 155 | 155 | 49 | 0 |
+| courses/email-infrastructure | 150 | 0 | 0 | 0 | 150 | 150 | 48 | 0 |
+| courses/cloud-container-security | 145 | 0 | 0 | 0 | 145 | 145 | 54 | 0 |
+| courses/online-payments | 140 | 0 | 0 | 0 | 140 | 140 | 48 | 0 |
+| courses/xay-llm-tu-so-0 | 137 | 0 | 0 | 0 | 137 | 137 | 45 | 0 |
+| courses/deep-learning | 135 | 0 | 0 | 0 | 135 | 135 | 47 | 0 |
+| courses/reverse-engineering | 134 | 0 | 0 | 0 | 134 | 134 | 50 | 0 |
+| courses/ai-agents | 131 | 0 | 0 | 0 | 131 | 131 | 44 | 0 |
+| courses/ux-ui-for-developers | 127 | 0 | 0 | 0 | 127 | 127 | 47 | 0 |
+| courses/rag-vector-search | 122 | 0 | 0 | 0 | 122 | 122 | 43 | 0 |
+| courses/seo-analytics | 120 | 0 | 0 | 0 | 120 | 120 | 46 | 0 |
+| courses/data-engineering | 118 | 0 | 0 | 0 | 118 | 117 | 49 | 0 |
+| courses/search-elasticsearch | 111 | 0 | 0 | 0 | 111 | 111 | 48 | 0 |
+| courses/distributed-systems | 108 | 0 | 0 | 0 | 108 | 108 | 45 | 0 |
+| courses/react-native | 108 | 0 | 0 | 0 | 108 | 107 | 43 | 0 |
+| courses/python | 99 | 0 | 0 | 0 | 99 | 99 | 47 | 0 |
+| courses/react | 97 | 1 | 96 | 0 | 0 | 97 | 19 | 0 |
+| courses/fastapi | 90 | 0 | 0 | 0 | 90 | 90 | 47 | 0 |
+| courses/software-architecture | 88 | 9 | 0 | 0 | 79 | 88 | 33 | 0 |
+| courses/github-actions | 76 | 5 | 71 | 0 | 0 | 76 | 14 | 0 |
+| courses/debug-co-phuong-phap | 61 | 61 | 0 | 0 | 0 | 60 | 9 | 1 |
+| academy/SSG104 | 59 | 59 | 0 | 0 | 0 | 56 | 19 | 1 |
+| courses/kafka | 58 | 0 | 0 | 0 | 58 | 58 | 32 | 0 |
+| courses/cloud-aws | 56 | 0 | 0 | 0 | 56 | 50 | 23 | 0 |
+| courses/socket-io | 54 | 13 | 0 | 41 | 0 | 54 | 29 | 0 |
+| academy/SSL101c | 54 | 54 | 0 | 0 | 0 | 54 | 5 | 0 |
+| courses/media-processing | 48 | 14 | 0 | 34 | 0 | 48 | 22 | 0 |
+| courses/api-gateway | 46 | 0 | 0 | 0 | 46 | 46 | 26 | 0 |
+| courses/inside-cuongthai | 46 | 0 | 0 | 0 | 46 | 46 | 26 | 0 |
+| courses/tailwind-css | 38 | 19 | 0 | 19 | 0 | 36 | 8 | 0 |
+| academy/VCM202 | 38 | 38 | 0 | 0 | 0 | 38 | 17 | 45 |
+| courses/nodejs | 36 | 2 | 0 | 34 | 0 | 36 | 20 | 0 |
+| courses/fullstack-project | 35 | 0 | 0 | 35 | 0 | 35 | 4 | 0 |
+| courses/tieng-anh-ky-thuat-di-lam | 35 | 35 | 0 | 0 | 0 | 35 | 14 | 142 |
+| courses/thuc-tap-cung-claude | 32 | 0 | 0 | 0 | 32 | 32 | 17 | 0 |
+| courses/system-design | 31 | 1 | 0 | 0 | 30 | 31 | 15 | 0 |
+| courses/agile-teamwork | 28 | 28 | 0 | 0 | 0 | 28 | 6 | 217 |
+| academy/SWT301 | 28 | 28 | 0 | 0 | 0 | 24 | 4 | 4 |
+| academy/JST301 | 27 | 27 | 0 | 0 | 0 | 27 | 8 | 0 |
+| courses/nang-cap-ban-than | 25 | 3 | 0 | 1 | 21 | 24 | 7 | 1046 |
+| academy/SSA101 | 23 | 23 | 0 | 0 | 0 | 23 | 17 | 62 |
+| courses/nhung-iot-chuyen-sau | 22 | 0 | 0 | 22 | 0 | 22 | 4 | 0 |
+| academy/CCV501 | 14 | 14 | 0 | 0 | 0 | 14 | 4 | 0 |
+| academy/PRN212 | 14 | 14 | 0 | 0 | 0 | 14 | 5 | 0 |
+| courses/du-an-mot-minh-5-vai | 12 | 12 | 0 | 0 | 0 | 12 | 4 | 37 |
+| academy/CEA201 | 11 | 11 | 0 | 0 | 0 | 11 | 3 | 0 |
+| academy/KEG301 | 11 | 11 | 0 | 0 | 0 | 11 | 1 | 0 |
+| academy/JPD113 | 10 | 10 | 0 | 0 | 0 | 6 | 5 | 0 |
+| academy/SWD392 | 10 | 10 | 0 | 0 | 0 | 10 | 1 | 232 |
+| academy/WED201c | 10 | 6 | 0 | 4 | 0 | 10 | 2 | 3 |
+| courses/interview-prep | 9 | 9 | 0 | 0 | 0 | 9 | 1 | 0 |
+| academy/ASI101 | 9 | 9 | 0 | 0 | 0 | 9 | 1 | 61 |
+| academy/EPL201 | 9 | 9 | 0 | 0 | 0 | 9 | 4 | 0 |
+| courses/azure-devops | 8 | 1 | 0 | 7 | 0 | 8 | 1 | 0 |
+| courses/networking-for-developers | 8 | 8 | 0 | 0 | 0 | 8 | 4 | 0 |
+| academy/LAE101 | 8 | 8 | 0 | 0 | 0 | 8 | 5 | 0 |
+| academy/SWE202c | 8 | 8 | 0 | 0 | 0 | 8 | 2 | 1 |
+| academy/SWR302 | 8 | 8 | 0 | 0 | 0 | 8 | 1 | 0 |
+| academy/CME501 | 7 | 7 | 0 | 0 | 0 | 7 | 1 | 0 |
+| academy/JPD123 | 7 | 7 | 0 | 0 | 0 | 7 | 3 | 0 |
+| academy/MAD101 | 7 | 7 | 0 | 0 | 0 | 7 | 3 | 19 |
+| academy/NWC204 | 7 | 7 | 0 | 0 | 0 | 7 | 2 | 119 |
+| academy/PRN222 | 7 | 7 | 0 | 0 | 0 | 7 | 3 | 0 |
+| academy/PRO192 | 7 | 7 | 0 | 0 | 0 | 6 | 6 | 298 |
+| academy/CCP301 | 6 | 6 | 0 | 0 | 0 | 5 | 4 | 0 |
+| academy/IMC301c | 6 | 6 | 0 | 0 | 0 | 6 | 1 | 0 |
+| academy/ITE303c | 6 | 6 | 0 | 0 | 0 | 6 | 2 | 0 |
+| academy/MKG101 | 6 | 6 | 0 | 0 | 0 | 6 | 1 | 0 |
+| academy/MLN122 | 6 | 6 | 0 | 0 | 0 | 6 | 4 | 0 |
+| academy/VNC104 | 6 | 6 | 0 | 0 | 0 | 6 | 2 | 1 |
+| courses/doc-code-cu-va-refactor | 5 | 5 | 0 | 0 | 0 | 5 | 1 | 0 |
+| academy/CCT401 | 5 | 5 | 0 | 0 | 0 | 5 | 2 | 0 |
+| academy/DPL303m | 5 | 5 | 0 | 0 | 0 | 5 | 2 | 0 |
+| academy/DRS102 | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 61 |
+| academy/EDB201 | 5 | 5 | 0 | 0 | 0 | 5 | 1 | 0 |
+| academy/IOM201 | 5 | 5 | 0 | 0 | 0 | 5 | 1 | 0 |
+| academy/IPM301 | 5 | 5 | 0 | 0 | 0 | 5 | 1 | 0 |
+| academy/PRF193 | 5 | 5 | 0 | 0 | 0 | 5 | 4 | 0 |
+| academy/PRJ301 | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 276 |
+| courses/background-jobs | 4 | 0 | 0 | 4 | 0 | 4 | 1 | 0 |
+| academy/AIL304m | 4 | 4 | 0 | 0 | 0 | 4 | 2 | 0 |
+| academy/CCS401 | 4 | 4 | 0 | 0 | 0 | 4 | 1 | 0 |
+| academy/CSI106 | 4 | 4 | 0 | 0 | 0 | 4 | 3 | 0 |
+| academy/GLA301 | 4 | 4 | 0 | 0 | 0 | 4 | 1 | 0 |
+| academy/HCM202 | 4 | 2 | 0 | 2 | 0 | 4 | 3 | 2 |
+| academy/LEI201 | 4 | 4 | 0 | 0 | 0 | 4 | 2 | 0 |
+| academy/PRP201c | 4 | 4 | 0 | 0 | 0 | 4 | 1 | 0 |
+| courses/kubernetes | 3 | 3 | 0 | 0 | 0 | 3 | 1 | 19 |
+| courses/postgresql | 3 | 3 | 0 | 0 | 0 | 3 | 3 | 2 |
+| courses/typescript | 3 | 3 | 0 | 0 | 0 | 3 | 2 | 0 |
+| academy/CTM201c | 3 | 3 | 0 | 0 | 0 | 3 | 2 | 0 |
+| academy/DBI202 | 3 | 3 | 0 | 0 | 0 | 3 | 2 | 609 |
+| academy/DPY391 | 3 | 3 | 0 | 0 | 0 | 3 | 3 | 0 |
+| academy/EGA301 | 3 | 3 | 0 | 0 | 0 | 3 | 1 | 0 |
+| academy/FRE201 | 3 | 3 | 0 | 0 | 0 | 3 | 1 | 0 |
+| academy/GLC301 | 3 | 3 | 0 | 0 | 0 | 3 | 1 | 0 |
+| academy/GSF301 | 3 | 3 | 0 | 0 | 0 | 3 | 2 | 0 |
+| academy/KST401 | 3 | 3 | 0 | 0 | 0 | 3 | 2 | 0 |
+| academy/MKT208c | 3 | 3 | 0 | 0 | 0 | 3 | 1 | 0 |
+| academy/VNR202 | 3 | 2 | 0 | 1 | 0 | 3 | 3 | 0 |
+| courses/ide-va-do-nghe-dev | 2 | 1 | 0 | 1 | 0 | 2 | 2 | 0 |
+| courses/kubernetes-admin-cka | 2 | 2 | 0 | 0 | 0 | 2 | 2 | 0 |
+| courses/log-tu-a-den-z | 2 | 2 | 0 | 0 | 0 | 2 | 2 | 11 |
+| courses/mongodb | 2 | 2 | 0 | 0 | 0 | 2 | 2 | 0 |
+| courses/nestjs | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| courses/object-storage | 2 | 0 | 0 | 2 | 0 | 2 | 1 | 0 |
+| academy/CCB401 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/CCI401 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/CHS121 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 1 |
+| academy/CLS301 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/CRM401 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/EEI101 | 2 | 2 | 0 | 0 | 0 | 2 | 2 | 8 |
+| academy/GLH301 | 2 | 2 | 0 | 0 | 0 | 2 | 2 | 0 |
+| academy/HOA102 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/IBS301m | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/IPR102 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/JLR302 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/LAB211 | 2 | 2 | 0 | 0 | 0 | 2 | 2 | 0 |
+| academy/PBA301 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/PRU213 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/SAP490 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/SLN301 | 2 | 2 | 0 | 0 | 0 | 2 | 2 | 0 |
+| academy/SMG301 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| academy/TTD202 | 2 | 2 | 0 | 0 | 0 | 2 | 1 | 0 |
+| courses/api-design | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| courses/devsecops | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| courses/dsa-interview | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| courses/llm-apps | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| courses/testing | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| courses/web-foundations | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 742 |
+| academy/ADP301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/BFL301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/CHC401 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/CPC001 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/DME201c | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/DRP101 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 82 |
+| academy/EPT301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/EXE401 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/FIN402 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/FLE201 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/FRS301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/HSF302 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/IAA202 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/IEI301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/INT601 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
+| academy/INT602 | 1 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
+| academy/ITE304 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/LAW102 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 4 |
+| academy/LSC201c | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/LTG201 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 7 |
+| academy/MLN131 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/PFP191 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 6 |
+| academy/PRS201 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/SCM302 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/SDI101m | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 4 |
+| academy/SDN302 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| academy/STM301 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 1 |
+| **Cộng (194 khoá)** | **9843** | 927 | 1866 | 209 | 6841 | 9805 | 3197 | 5014 |
+
+Khoá chỉ còn đoạn cố ý (số đoạn): jenkins-gitlab-ci (6), CEM501 (6), CSD201 (351), DTG102 (43), MLN111 (1), MMA301 (2), OSG202 (411), SWE201c (29), SWP391 (4).

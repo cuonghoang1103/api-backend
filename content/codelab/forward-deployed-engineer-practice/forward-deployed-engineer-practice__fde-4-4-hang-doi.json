@@ -53,7 +53,7 @@
         {
           "name": "query.sql",
           "language": "sql",
-          "code": "UPDATE jobs\nSET state = 'doing', tries = tries + 1\nWHERE id = (SELECT id FROM jobs\n            WHERE state = 'waiting'\n            ORDER BY tries, id\n            LIMIT 1)                       -- choose one ...\nRETURNING id, order_code, tries;           -- ... and see what you got\n"
+          "code": "UPDATE jobs\nSET state = 'doing', tries = tries + 1\nWHERE id = (SELECT id FROM jobs\n            WHERE state = 'waiting'\n            ORDER BY tries, id\n            LIMIT 1\n            FOR UPDATE SKIP LOCKED)        -- choose one that nobody else holds ...\nRETURNING id, order_code, tries;           -- ... and see what you got\n"
         },
         {
           "name": "hang-doi-mini.sql",
@@ -61,8 +61,8 @@
           "code": "-- hang-doi-mini.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- hang-doi-mini.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE jobs (id int PRIMARY KEY, order_code text UNIQUE, state text, tries int, taken_at timestamp, error text);\nINSERT INTO jobs VALUES\n (1, 'CT118001', 'done', 1, '2026-11-20 09:00', NULL), (2, 'CT118002', 'waiting', 2, '2026-11-20 16:40', 'HTTP 503'),\n (3, 'CT118003', 'failed', 1, '2026-11-20 10:00', 'invalid amount'), (4, 'CT118004', 'waiting', 0, NULL, NULL),\n (5, 'CT118005', 'doing', 1, '2026-11-20 11:15', NULL), (6, 'CT118006', 'waiting', 0, NULL, NULL),\n (7, 'CT118007', 'doing', 1, '2026-11-20 16:58', NULL);\n"
         }
       ],
-      "solutionExplanationHtml": "<p>With one worker this is enough. With several workers on PostgreSQL, add <code>FOR UPDATE SKIP LOCKED</code> to the subquery, so that nobody waits for a job somebody else has already taken.</p>",
-      "solutionExplanationHtmlVi": "<p>Một người thợ thì vậy là đủ. Nhiều thợ trên PostgreSQL thì thêm <code>FOR UPDATE SKIP LOCKED</code> vào truy vấn con, để không ai phải đợi việc mà người khác đã cầm.</p>",
+      "solutionExplanationHtml": "<p>The checks here use one worker, so a solution without <code>FOR UPDATE SKIP LOCKED</code> passes too. With several workers on PostgreSQL you must add it to the subquery. We tried it with two connections on PostgreSQL 18.4: without it, the second worker waited and then got <strong>the same job</strong>. With <code>FOR UPDATE</code> it waited and got the next one. With <code>SKIP LOCKED</code> it got the next one at once. SQLite in lesson 4.4 does not need this, because only one connection can write at a time.</p>",
+      "solutionExplanationHtmlVi": "<p>Các phép kiểm ở đây chỉ dùng một thợ, nên lời giải không có <code>FOR UPDATE SKIP LOCKED</code> cũng đạt. Nhiều thợ trên PostgreSQL thì phải thêm nó vào truy vấn con. Bọn mình đã thử bằng hai kết nối trên PostgreSQL 18.4: thiếu nó, thợ thứ hai phải đợi rồi cầm <strong>đúng việc của thợ thứ nhất</strong>. Có <code>FOR UPDATE</code> thì đợi rồi lấy việc kế tiếp. Có <code>SKIP LOCKED</code> thì lấy ngay việc kế tiếp. SQLite ở bài 4.4 không cần điều này, vì mỗi lúc chỉ một kết nối được ghi.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -135,6 +135,9 @@
       "mistakesJson": [
         {
           "loi": "SELECT first, UPDATE later: two workers can take the same job.|||SELECT trước rồi UPDATE sau: hai người thợ có thể cầm cùng một việc."
+        },
+        {
+          "loi": "Several workers without a lock: two of them end up with the same job.|||Nhiều thợ mà không khoá: hai thợ cùng cầm một việc."
         },
         {
           "loi": "Forgetting the subquery: every waiting job is marked at once.|||Quên truy vấn con: mọi việc đang chờ bị đánh dấu cùng lúc."

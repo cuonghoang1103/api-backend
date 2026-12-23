@@ -176,6 +176,6 @@ export const SO = {
  "gui_thua_tien": 5.3,
  "db_cho1": 93,
  "db_xong1": 34,
- "hd_thu_lai": 6,
+ "hd_thu_lai": 7,
  "db_don": 127
 };

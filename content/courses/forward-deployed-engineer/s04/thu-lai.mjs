@@ -42,7 +42,8 @@ ${ve(t(`sequenceDiagram
 <h3>${t('Which errors may be repeated, here?', 'Ở đây lỗi nào được thử lại?')}</h3>
 ${bang([t('What you see', 'Bạn thấy gì'), t('Was it written?', 'Đã ghi chưa?'), t('What to do', 'Làm gì')], [
     [t('<code>"ok": false</code>, for example a wrong date', '<code>"ok": false</code>, ví dụ sai ngày'), t('No', 'Chưa'), t('Never repeat. Show it to a person', 'Đừng thử lại. Đưa cho người xem')],
-    ['503', t('Here no, you have tested it. Elsewhere, ask', 'Ở đây thì chưa, bạn đã thử. Chỗ khác thì phải hỏi'), t('Wait a little, then repeat', 'Chờ một chút rồi thử lại')],
+    [t('503 "busy", 429 "too fast"', '503 "đang bận", 429 "gọi nhanh quá"'), t('Here no, you have tested it. Elsewhere, ask', 'Ở đây thì chưa, bạn đã thử. Chỗ khác thì phải hỏi'), t('Wait a little, then repeat', 'Chờ một chút rồi thử lại')],
+    [t('500, 502, 504', '500, 502, 504'), t('<strong>Nobody knows</strong>: it may have failed after writing', '<strong>Không ai biết</strong>: có thể nó hỏng sau khi đã ghi'), t('Look first, then decide', 'Nhìn trước đã, rồi mới quyết')],
     [t('Time over, connection lost', 'Hết giờ chờ, đứt kết nối'), t('<strong>Nobody knows</strong>', '<strong>Không ai biết</strong>'), t('Look first, then decide', 'Nhìn trước đã, rồi mới quyết')],
   ])}
 

@@ -25,13 +25,14 @@ SET state = 'doing', tries = tries + 1
 WHERE id = (SELECT id FROM jobs
             WHERE state = 'waiting'
             ORDER BY tries, id
-            LIMIT 1)                       -- choose one ...
+            LIMIT 1
+            FOR UPDATE SKIP LOCKED)        -- choose one that nobody else holds ...
 RETURNING id, order_code, tries;           -- ... and see what you got`,
     kiem: [kq(['The job that never had a turn', 'Việc chưa tới lượt lần nào']), kqAn(['Only a job with two tries is left', 'Chỉ còn việc đã thử hai lần'], 'DELETE FROM jobs WHERE id IN (4, 6)'), kqAn(['A new job with a smaller number', 'Thêm việc mới có số nhỏ hơn'], "INSERT INTO jobs VALUES (0, 'CT118000', 'waiting', 0, NULL, NULL)")],
     sai: ["SELECT id, order_code, tries FROM jobs WHERE state = 'waiting' ORDER BY tries, id LIMIT 1", "UPDATE jobs SET state = 'doing', tries = tries + 1 WHERE state = 'waiting' RETURNING id, order_code, tries"],
     gy: [['The WHERE of the UPDATE may contain a subquery with LIMIT 1.', 'WHERE của UPDATE được chứa truy vấn con có LIMIT 1.'], ['RETURNING works like a SELECT on the changed row.', 'RETURNING giống như SELECT trên dòng vừa đổi.']],
-    lhg: [['SELECT first, UPDATE later: two workers can take the same job.', 'SELECT trước rồi UPDATE sau: hai người thợ có thể cầm cùng một việc.'], ['Forgetting the subquery: every waiting job is marked at once.', 'Quên truy vấn con: mọi việc đang chờ bị đánh dấu cùng lúc.']],
-    gt: ['<p>With one worker this is enough. With several workers on PostgreSQL, add <code>FOR UPDATE SKIP LOCKED</code> to the subquery, so that nobody waits for a job somebody else has already taken.</p>', '<p>Một người thợ thì vậy là đủ. Nhiều thợ trên PostgreSQL thì thêm <code>FOR UPDATE SKIP LOCKED</code> vào truy vấn con, để không ai phải đợi việc mà người khác đã cầm.</p>'],
+    lhg: [['SELECT first, UPDATE later: two workers can take the same job.', 'SELECT trước rồi UPDATE sau: hai người thợ có thể cầm cùng một việc.'], ['Several workers without a lock: two of them end up with the same job.', 'Nhiều thợ mà không khoá: hai thợ cùng cầm một việc.'], ['Forgetting the subquery: every waiting job is marked at once.', 'Quên truy vấn con: mọi việc đang chờ bị đánh dấu cùng lúc.']],
+    gt: ['<p>The checks here use one worker, so a solution without <code>FOR UPDATE SKIP LOCKED</code> passes too. With several workers on PostgreSQL you must add it to the subquery. We tried it with two connections on PostgreSQL 18.4: without it, the second worker waited and then got <strong>the same job</strong>. With <code>FOR UPDATE</code> it waited and got the next one. With <code>SKIP LOCKED</code> it got the next one at once. SQLite in lesson 4.4 does not need this, because only one connection can write at a time.</p>', '<p>Các phép kiểm ở đây chỉ dùng một thợ, nên lời giải không có <code>FOR UPDATE SKIP LOCKED</code> cũng đạt. Nhiều thợ trên PostgreSQL thì phải thêm nó vào truy vấn con. Bọn mình đã thử bằng hai kết nối trên PostgreSQL 18.4: thiếu nó, thợ thứ hai phải đợi rồi cầm <strong>đúng việc của thợ thứ nhất</strong>. Có <code>FOR UPDATE</code> thì đợi rồi lấy việc kế tiếp. Có <code>SKIP LOCKED</code> thì lấy ngay việc kế tiếp. SQLite ở bài 4.4 không cần điều này, vì mỗi lúc chỉ một kết nối được ghi.</p>'],
     tn: [tn('worker', 'người thợ')],
   }),
   pg({

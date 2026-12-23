@@ -20,8 +20,8 @@
         "dsa-interview",
         "coding-interview"
       ],
-      "problemHtml": "<p>You sent a receipt. <code>status</code> is the HTTP code, <strong>0 means the time ran out</strong>. <code>ok</code> is 1 or 0 from the body. <code>attempt</code> counts from 1. Return <code>DONE</code>, <code>LOOK</code> (nobody knows whether it was written), <code>WAIT</code> (429 or 500 and above, fewer than 5 attempts) or <code>PERSON</code> (refused, or 5 attempts used).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A timeout is always <code>LOOK</code>, also on attempt 5.</li>\n  <li>Status 200 with <code>ok = 0</code> is a refusal.</li>\n</ul>",
-      "problemHtmlVi": "<p>Bạn vừa gửi một phiếu thu. <code>status</code> là mã HTTP, <strong>0 nghĩa là hết giờ chờ</strong>. <code>ok</code> là 1 hoặc 0, lấy từ phần thân. <code>attempt</code> đếm từ 1. Trả về <code>DONE</code>, <code>LOOK</code> (không ai biết đã ghi chưa), <code>WAIT</code> (429 hoặc từ 500 trở lên, chưa đủ 5 lần) hoặc <code>PERSON</code> (bị từ chối, hoặc đã đủ 5 lần).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Hết giờ chờ luôn là <code>LOOK</code>, kể cả ở lần 5.</li>\n  <li>Mã 200 mà <code>ok = 0</code> là bị từ chối.</li>\n</ul>",
+      "problemHtml": "<p>You sent a receipt. <code>status</code> is the HTTP code, <strong>0 means the time ran out</strong>. <code>ok</code> is 1 or 0 from the body. <code>attempt</code> counts from 1. Return <code>DONE</code>, <code>LOOK</code> (nobody knows whether it was written: a timeout, or any code from 500 up except 503), <code>WAIT</code> (429 or 503, fewer than 5 attempts) or <code>PERSON</code> (refused, or 5 attempts used).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A timeout is always <code>LOOK</code>, also on attempt 5.</li>\n  <li>500, 502 and 504 are <code>LOOK</code> too: the software may have failed after writing.</li>\n  <li>Status 200 with <code>ok = 0</code> is a refusal.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn vừa gửi một phiếu thu. <code>status</code> là mã HTTP, <strong>0 nghĩa là hết giờ chờ</strong>. <code>ok</code> là 1 hoặc 0, lấy từ phần thân. <code>attempt</code> đếm từ 1. Trả về <code>DONE</code>, <code>LOOK</code> (không ai biết đã ghi chưa: hết giờ chờ, hoặc mọi mã từ 500 trở lên trừ 503), <code>WAIT</code> (429 hoặc 503, chưa đủ 5 lần) hoặc <code>PERSON</code> (bị từ chối, hoặc đã đủ 5 lần).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Hết giờ chờ luôn là <code>LOOK</code>, kể cả ở lần 5.</li>\n  <li>500, 502 và 504 cũng là <code>LOOK</code>: phần mềm có thể hỏng sau khi đã ghi.</li>\n  <li>Mã 200 mà <code>ok = 0</code> là bị từ chối.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -33,8 +33,8 @@
         }
       ],
       "hintsJson": [
-        "Ask about 0 first, it is the special case.|||Hỏi về số 0 trước, nó là ca đặc biệt.",
-        "429 is below 500, but it is only \"too fast\".|||429 nhỏ hơn 500, nhưng nó chỉ là \"nhanh quá\"."
+        "Collect everything that means \"unknown\" first.|||Gom mọi thứ có nghĩa \"chưa biết\" lên trước.",
+        "429 \"too fast\" and 503 \"busy\" say that the software did not even begin.|||429 \"nhanh quá\" và 503 \"đang bận\" nói rằng phần mềm còn chưa bắt tay vào làm."
       ],
       "starterCodeJson": [
         {
@@ -47,11 +47,11 @@
         {
           "name": "solution.js",
           "language": "javascript",
-          "code": "function nextStep(status, ok, attempt) {\n  if (status === 0) return 'LOOK';                       // unknown: look before you repeat\n  if (status === 429 || status >= 500) return attempt < 5 ? 'WAIT' : 'PERSON';\n  if (status >= 400 || ok === 0) return 'PERSON';        // refused, repeating is useless\n  return 'DONE';\n}\n"
+          "code": "function nextStep(status, ok, attempt) {\n  if (status === 0 || (status >= 500 && status !== 503)) return 'LOOK';   // unknown: look before you repeat\n  if (status === 429 || status === 503) return attempt < 5 ? 'WAIT' : 'PERSON';   // turned away at the door\n  if (status >= 400 || ok === 0) return 'PERSON';        // refused, repeating is useless\n  return 'DONE';\n}\n"
         }
       ],
-      "solutionExplanationHtml": "<p><p>Four outcomes, four different duties. Only one of them may be repeated without looking.</p></p>",
-      "solutionExplanationHtmlVi": "<p><p>Bốn kết cục, bốn việc phải làm khác nhau. Chỉ một trong số đó được làm lại mà không cần nhìn.</p></p>",
+      "solutionExplanationHtml": "<p><p>Four outcomes, four different duties. Only 429 and 503 may be repeated without looking, because the software turned you away at the door. Even that is a promise of the software: test it once, as in lesson 4.1.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Bốn kết cục, bốn việc phải làm khác nhau. Chỉ 429 và 503 được gửi lại mà không cần nhìn, vì phần mềm đã chặn bạn ngay từ cửa. Ngay cả điều đó cũng là lời hứa của phần mềm: hãy thử một lần, như bài 4.1.</p></p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {
@@ -128,8 +128,24 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 5",
-              "vi": "Ca ẩn 5"
+              "en": "Case 5: nextStep(504, 0, 1)",
+              "vi": "Ca 5"
+            },
+            "goi": "nextStep(504, 0, 1)",
+            "mongDoi": "LOOK",
+            "du": {
+              "args": [
+                504,
+                0,
+                1
+              ],
+              "mong": "LOOK"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
             },
             "goi": "nextStep(503, 0, 5)",
             "mongDoi": "PERSON",
@@ -145,8 +161,8 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 6",
-              "vi": "Ca ẩn 6"
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
             },
             "goi": "nextStep(429, 0, 1)",
             "mongDoi": "WAIT",
@@ -162,8 +178,8 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 7",
-              "vi": "Ca ẩn 7"
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
             },
             "goi": "nextStep(400, 0, 1)",
             "mongDoi": "PERSON",
@@ -179,8 +195,25 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 8",
-              "vi": "Ca ẩn 8"
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "nextStep(500, 0, 5)",
+            "mongDoi": "LOOK",
+            "an": true,
+            "du": {
+              "args": [
+                500,
+                0,
+                5
+              ],
+              "mong": "LOOK"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 10",
+              "vi": "Ca ẩn 10"
             },
             "goi": "nextStep(0, 0, 5)",
             "mongDoi": "LOOK",

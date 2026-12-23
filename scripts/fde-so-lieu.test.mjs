@@ -49,9 +49,9 @@ const TUNG_SO = {
   's03/doi-chieu.mjs': { 20000: 'sổ chi tiêu gia đình' }, 's03/excel.mjs': { 46: 'số dòng một trang sổ', 17: 'ngày sai kiểu', 11: 'ngày sai kiểu', 40: 'ví dụ', 1000: 'phép thử' },
   's03/lab.mjs': { 10: 'thang điểm', 99: 'phép thử', 99000000: 'phép thử' }, 's03/lam-sach.mjs': { 2650000: 'ví dụ', 265000: 'ví dụ', 1900050: 'số đoán sai, ví dụ', 5000: 'số đoán sai, ví dụ' }, 's03/hoi-csdl.mjs': {}, 's03/quiz.mjs': { 12: 'số câu; địa chỉ mẫu', 9: 'giờ', 11: 'ngày', 23: 'ngày' },
   's04/api-la.mjs': { 200: 'mã HTTP', 500: 'mã HTTP', 503: 'mã HTTP', 1000: 'phiếu thử', '45.5': 'phép thử', 2030: 'phép thử' }, 's04/dang-nhap.mjs': { 365: 'Microsoft 365' },
-  's04/hang-doi.mjs': { 4000: 'ví dụ chung', 20: 'số việc đưa vào, khớp mã' }, 's04/ke-toan-nhan-su.mjs': { 350000: 'ví dụ một đơn', 252: 'số nghị định', 113: 'số điều luật', 12: 'ngày phép theo luật', 14: 'ngày phép theo luật', 16: 'ngày phép theo luật', 90: 'ví dụ', 18: 'ngày trong tháng', 20: 'ngày trong tháng', 28: 'ngày trong tháng' },
-  's04/lab.mjs': { 20: 'cỡ trang danh sách, khớp mã', 19: 'ngày', 10: 'thang điểm', 50: 'dung_sau trong mã', 503: 'mã HTTP' }, 's04/n8n-mcp.mjs': { 11: 'ngày trong lệnh', 24: 'ngày trong lệnh' }, 's04/odoo-jira.mjs': { 22: 'phiên bản Odoo', 19: 'phiên bản Odoo', 9: 'số bản ghi trong máy giả', 403: 'mã HTTP', 3000: 'ví dụ chung' },
-  's04/quiz.mjs': { 12: 'số câu', 200: 'mã HTTP' }, 's04/thu-lai.mjs': { 503: 'mã HTTP', 0.05: 'quãng nghỉ trong mã', 0.1: 'quãng nghỉ trong mã' }, 's04/tuong-lua.mjs': { '203.0.113.24': 'địa chỉ ví dụ', '10.0.4.12': 'địa chỉ ví dụ', 443: 'cổng', 86400: 'giây một ngày', 720: 'phép tính' },
+  's04/hang-doi.mjs': { 11: 'ngày trong cái dấu', 19: 'ngày trong cái dấu', 4000: 'ví dụ chung', 20: 'số việc đưa vào, khớp mã' }, 's04/ke-toan-nhan-su.mjs': { 350000: 'ví dụ một đơn', 113: 'số điều luật', 12: 'ngày phép theo luật', 14: 'ngày phép theo luật', 16: 'ngày phép theo luật', 90: 'ví dụ', 18: 'ngày trong tháng', 20: 'ngày trong tháng', 28: 'ngày trong tháng' },
+  's04/lab.mjs': { 20: 'cỡ trang danh sách, khớp mã', 19: 'ngày', 10: 'thang điểm', 50: 'dung_sau trong mã', 503: 'mã HTTP' }, 's04/n8n-mcp.mjs': { 11: 'ngày trong lệnh', 24: 'ngày trong lệnh' }, 's04/odoo-jira.mjs': { 21.1: 'phiên bản Odoo Online', 22: 'phiên bản Odoo', 19: 'phiên bản Odoo', 9: 'số bản ghi trong máy giả', 403: 'mã HTTP', 3000: 'ví dụ chung' },
+  's04/quiz.mjs': { 12: 'số câu', 200: 'mã HTTP' }, 's04/thu-lai.mjs': { 429: 'mã HTTP', 500: 'mã HTTP', 502: 'mã HTTP', 503: 'mã HTTP', 504: 'mã HTTP', 0.05: 'quãng nghỉ trong mã', 0.1: 'quãng nghỉ trong mã' }, 's04/tuong-lua.mjs': { '203.0.113.24': 'địa chỉ ví dụ', '10.0.4.12': 'địa chỉ ví dụ', 443: 'cổng', 86400: 'giây một ngày', 720: 'phép tính' },
   's02/quiz.mjs': { 14: 'số câu', 20000: 'phí giả định', 50: 'cỡ mẫu', 100: 'cỡ mẫu tuần', 300: 'phương án sai', 15: 'mục tiêu', 11: 'phòng khám', 20: 'phòng khám; giả định', 40: 'lời anh Dũng', 45: '' },
 };
 /** Chữ của bài sau khi bỏ mã, token, thuộc tính, chú thích. */
@@ -90,7 +90,7 @@ describe('khoá FDE: con số đi theo dữ liệu', () => {
 
   it('mã đơn trong bài có thật, link sang bài khác mở được', async () => {
     const sql = fs.existsSync('frontend/public/tai-lieu/fde-co-trang-v1.zip'); assert.ok(sql);
-    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_vy|don_mau|do_[123])$/.test(k)).map(([, v]) => v)); that.add('CT129999'); /* phiếu 0 đồng đặt ra trong hang_doi.py */ const cache = new Map(); const loi = [];
+    const that = new Set(Object.entries(SO).filter(([k]) => /^(don_vy|don_mau|do_[123])$/.test(k)).map(([, v]) => v)); that.add('CT129999'); that.add('CT120014'); /* phiếu 0 đồng đặt ra trong hang_doi.py */ const cache = new Map(); const loi = [];
     const bai = async (k) => { if (!cache.has(k)) { const f = path.resolve(`content/courses/${k}.mjs`); cache.set(k, fs.existsSync(f) ? new Set((await import(pathToFileURL(f).href)).default.sections.flatMap((x) => x.lessons.map((l) => l.slug))) : null); } return cache.get(k); };
     for (const s of khoa.sections) for (const l of s.lessons) {
       const van = l.content.replace(/<pre[\s\S]*?<\/pre>/g, ' '); for (const [m] of van.matchAll(/CT1\d{5}/g)) if (!that.has(m)) loi.push(`${l.slug}: mã ${m} gõ tay`);

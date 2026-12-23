@@ -5857,13 +5857,13 @@
      "cau": [
       {
        "cau": "Phiếu gọi món ghim trên bảng bếp: mất điện thì phiếu vẫn còn",
-       "mau": "Việc hỏng nào cũng có lý do, có chủ và có giờ xem."
+       "mau": "Việc hỏng nào cũng có lý do, có chủ và có giờ xem. Phía bên kia đã chết thì dừng lại mà chờ."
       }
      ]
     },
     "moXe": {
      "nhan": "Kết quả chạy thật",
-     "tieuDe": "Cho vào hai mươi hai việc",
+     "tieuDe": "Cho vào hai mươi ba việc",
      "gioiThieu": "Một việc bị thêm nhầm hai lần, một việc không thể thành công.",
      "khoi": [
       {
@@ -5871,11 +5871,11 @@
        "muc": [
         {
          "ten": "Xong",
-         "mau": "xong   20",
+         "mau": "xong   21",
          "truong": [
           {
            "v": "",
-           "t": "20",
+           "t": "21",
            "nghia": "Đủ, và không phiếu nào bị gửi hai lần."
           }
          ]
@@ -5945,13 +5945,13 @@
      "cau": [
       {
        "cau": "Order slips on a kitchen board are still there after a power cut",
-       "mau": "Every failed job has a reason, an owner and a time."
+       "mau": "Every failed job has a reason, an owner and a time. If the other side is dead, stop and wait."
       }
      ]
     },
     "moXe": {
      "nhan": "Real output",
-     "tieuDe": "Twenty-two jobs went in",
+     "tieuDe": "Twenty-three jobs went in",
      "gioiThieu": "One was added twice by mistake, one cannot succeed.",
      "khoi": [
       {
@@ -5959,11 +5959,11 @@
        "muc": [
         {
          "ten": "Done",
-         "mau": "xong   20",
+         "mau": "xong   21",
          "truong": [
           {
            "v": "",
-           "t": "20",
+           "t": "21",
            "nghia": "All of them, none sent twice."
           }
          ]
@@ -5995,7 +5995,7 @@
      ]
     },
     "dichTu": {
-     "xong   20": "xong   20",
+     "xong   21": "xong   21",
      "needs a person: CT129999 after 1 try": "cần người xem: CT129999 sau 1 lần"
     },
     "cauHoi3": [
@@ -6544,7 +6544,7 @@
           {
            "v": "",
            "t": "khai thuế",
-           "nghia": "Hạn khai theo tháng là ngày 20 của tháng sau."
+           "nghia": "Chị Tâm đang gom số để nộp. Hạn thật thì tra văn bản gốc."
           }
          ]
         },
@@ -6632,7 +6632,7 @@
           {
            "v": "",
            "t": "tax return",
-           "nghia": "Monthly taxes are due by the 20th of the next month."
+           "nghia": "Tam is collecting numbers to file. Look up the real deadline in the original text."
           }
          ]
         },

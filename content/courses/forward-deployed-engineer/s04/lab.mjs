@@ -17,12 +17,14 @@ export default bai({
 <p>${t('Write <code>dong_bo.py</code>. It takes the delivered cash orders of the South depot from 19 and 20 November, puts them into the queue and works until nothing is waiting. Rules:', 'Viết <code>dong_bo.py</code>. Nó lấy các đơn đã giao có thu tiền của kho Nam trong ngày 19 và 20/11, cho vào hàng đợi, rồi làm tới khi không còn việc nào chờ. Luật:')}</p>
 <ul>
 <li>${t('It reads only <code>sach.db</code>. The customer’s database is not touched.', 'Chỉ đọc <code>sach.db</code>. Không đụng vào CSDL của khách.')}</li>
+<li>${t('If the accounting software does not answer, it stops after three tries and leaves everything waiting. A wrong key stops it at once.', 'Phần mềm kế toán không trả lời thì sau ba lần nó dừng, mọi việc vẫn nằm chờ. Sai khoá thì dừng ngay.')}</li>
 <li>${t('It may be started at any time, as often as you like, and never creates a second receipt.', 'Chạy lúc nào, bao nhiêu lần cũng được, và không bao giờ tạo phiếu thứ hai.')}</li>
 <li>${t('It ends with a comparison: what should be there, what is there. Read the receipts back from the accounting software. Do not ask your own queue.', 'Kết thúc bằng một phép so: đáng lẽ có gì, thực tế có gì. Đọc lại phiếu thu từ phần mềm kế toán. Đừng hỏi hàng đợi của chính bạn.')}</li>
 </ul>
 
 <h3>${t('Task 3: pull the plug (30 minutes)', 'Việc 3: rút phích cắm (30 phút)')}</h3>
 <p>${t('Restart the accounting software and delete your queue file, so that you begin with empty books. Start the sync, press Ctrl+C in the middle, look at the queue, start it again. Then a third time, although nothing is left to do. The comparison must be perfect after the second and the third run.', 'Khởi động lại phần mềm kế toán và xoá tệp hàng đợi, để bắt đầu với sổ trống. Chạy đồng bộ, bấm Ctrl+C giữa chừng, xem hàng đợi, rồi chạy lại. Rồi chạy lần thứ ba dù chẳng còn việc gì. Sau lần hai và lần ba, phép so phải khớp hoàn toàn.')}</p>
+<p>${t('Then the other direction. Stop <em>the accounting software</em> first, delete the queue file and run the sync twice within two minutes. Nothing may turn into "failed". Now switch the software on and run the sync once more: everything arrives.', 'Rồi tới chiều ngược lại. Tắt <em>phần mềm kế toán</em> trước, xoá tệp hàng đợi, và chạy đồng bộ hai lần trong vòng hai phút. Không việc nào được thành "hỏng". Giờ bật phần mềm lên và chạy đồng bộ thêm lần nữa: mọi phiếu đều tới nơi.')}</p>
 
 <h3>${t('Task 4: when "done" is a lie (25 minutes)', 'Việc 4: khi "xong" là nói dối (25 phút)')}</h3>
 <p>${t('Now restart <em>only</em> the accounting software. Its memory is empty, as if IT had restored a backup from last week. Leave your queue file where it is and run the sync. What does the queue say, and what does the comparison say? Write three lines: how would Tam find out without your comparison, and what should your program do?', 'Giờ <em>chỉ</em> khởi động lại phần mềm kế toán. Bộ nhớ của nó trống, như thể IT vừa phục hồi bản sao lưu tuần trước. Để nguyên tệp hàng đợi rồi chạy đồng bộ. Hàng đợi nói gì, phép so nói gì? Viết ba dòng: không có phép so thì chị Tâm biết bằng cách nào, và chương trình của bạn nên làm gì?')}</p>
@@ -34,7 +36,7 @@ export default bai({
 ${bang([t('Criterion', 'Tiêu chí'), t('Points', 'Điểm')], [
     [t('The honest manual: every statement comes from a call, with at least one new finding', 'Tài liệu nói thật: câu nào cũng từ một lần gọi, có ít nhất một phát hiện mới'), '2'],
     [t('Both days arrive completely, the comparison reads the other side', 'Đủ cả hai ngày, phép so đọc từ phía bên kia'), '2'],
-    [t('Killed and restarted: no receipt missing, none twice', 'Bị giết rồi chạy lại: không thiếu phiếu nào, không phiếu nào hai lần'), '2'],
+    [t('Your program killed, or the other side switched off: no receipt missing, none twice', 'Chương trình bị giết, hoặc bên kia bị tắt: không thiếu phiếu nào, không phiếu nào hai lần'), '2'],
     [t('Refused receipts keep their reason and reach a person', 'Phiếu bị từ chối còn nguyên lý do và tới tay người'), '1'],
     [t('Task 4 is explained correctly', 'Giải thích đúng việc 4'), '1'],
     [t('Tam’s half page is understandable in one minute', 'Nửa trang của chị Tâm hiểu được trong một phút'), '1'],

@@ -19,8 +19,10 @@ def jira_tao(du_an, tom_tat, chi_tiet):
     return gui('/rest/api/3/issue', {'fields': {'project': {'key': du_an}, 'issuetype': {'name': 'Task'}, 'summary': tom_tat, 'description': doan}}, 'Basic ' + the)
 
 if __name__ == '__main__':
-    print(odoo('res.partner', 'search_read', domain=[['name', 'ilike', 'vy']], fields=['name', 'phone']))
-    print(odoo('res.partner', 'write', ids=[9], vals={'comment': 'Trễ thì nhắn trước, đừng để shop hỏi'}))
+    ma, ds = odoo('res.partner', 'search_read', domain=[['name', 'ilike', 'vy']], fields=['name', 'phone', 'comment'])
+    print((ma, ds))
+    if not ds[0]['comment']:                              # ô còn trống mới ghi; đã có chữ thì hỏi người viết ra nó
+        print(odoo('res.partner', 'write', ids=[ds[0]['id']], vals={'comment': 'Trễ thì nhắn trước, đừng để shop hỏi'}))
     print(odoo('account.move', 'search_read', domain=[], fields=['name']))
     ma, o = jira_tao('CT', 'Đơn CT120750 trả lời sai hai lần', 'Không có lượt quét từ 21/11. Nhân viên trả lời "chiều nay".')
     print((ma, o['key']))

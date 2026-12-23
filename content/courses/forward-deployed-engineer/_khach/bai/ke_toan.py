@@ -1,4 +1,4 @@
-import json, os, urllib.error, urllib.parse, urllib.request
+import http.client, json, os, urllib.error, urllib.parse, urllib.request
 
 GOC = f"http://127.0.0.1:{os.environ.get('FDE_CONG', '8099')}/api"
 CHO = 0.4                                          # giây; phần mềm này bình thường trả lời ngay
@@ -7,12 +7,17 @@ class TamThoi(Exception):
     """Có thể thử lại: máy bận, mất mạng, chờ quá lâu."""
 
 class TuChoi(Exception):
-    """Thử lại cũng vô ích: dữ liệu sai, khoá sai."""
+    """Riêng việc này sai, thử lại cũng vô ích."""
+
+class SaiKhoa(Exception):
+    """Không việc nào gửi được cả: dừng hết, đừng đánh hỏng từng việc."""
 
 def hieu(ma_http, o):
     """Một chỗ duy nhất quyết định câu trả lời này nghĩa là gì."""
     if ma_http >= 500 or ma_http == 429:
         raise TamThoi(f'HTTP {ma_http}')
+    if ma_http in (401, 403) or o.get('loi') == 'sai khoa':
+        raise SaiKhoa(o.get('loi', f'HTTP {ma_http}'))
     if ma_http >= 400 or not o.get('ok'):          # phần mềm này báo lỗi mà vẫn trả mã 200
         raise TuChoi(o.get('loi', f'HTTP {ma_http}'))
     return o
@@ -25,7 +30,7 @@ def goi(cach, duong, than=None):
             return hieu(r.status, json.loads(r.read()))
     except urllib.error.HTTPError as loi:
         return hieu(loi.code, {})
-    except OSError as loi:                         # hết giờ chờ, đứt kết nối
+    except (OSError, http.client.HTTPException, ValueError) as loi:   # hết giờ chờ, đứt kết nối, trang "bảo trì" không phải JSON
         raise TamThoi(type(loi).__name__)
 
 def tao_phieu(ma_don, tien, ngay, ghi_chu=''):

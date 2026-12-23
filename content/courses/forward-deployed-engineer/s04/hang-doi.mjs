@@ -17,53 +17,77 @@ ${ve(t(`stateDiagram-v2
   cho: cho (waiting)
   dang: dang (being done)
   xong: xong (done)
-  hong: hong (needs a person)
+  tuchoi: hong, refused
+  chuabiet: hong, unknown
   [*] --> cho
   cho --> dang: worker takes one
   dang --> xong: receipt written
-  dang --> cho: busy, fewer than 3 tries
-  dang --> hong: refused, or 3 tries used
-  hong --> cho: a person repaired it`, `stateDiagram-v2
+  dang --> cho: no answer, fewer than 3 tries
+  dang --> tuchoi: this receipt is wrong
+  dang --> chuabiet: 3 tries without an answer
+  tuchoi --> cho: a person corrected it
+  chuabiet --> cho: a person looked, nothing there`, `stateDiagram-v2
   cho: chờ
   dang: đang làm
   xong: xong
-  hong: hỏng, cần người xem
+  tuchoi: hỏng, bị từ chối
+  chuabiet: hỏng, chưa biết đã ghi chưa
   [*] --> cho
   cho --> dang: thợ lấy một việc
   dang --> xong: đã ghi phiếu thu
-  dang --> cho: máy bận, chưa đủ 3 lần
-  dang --> hong: bị từ chối, hoặc đủ 3 lần
-  hong --> cho: có người sửa xong`))}
+  dang --> cho: không trả lời, chưa đủ 3 lần
+  dang --> tuchoi: riêng phiếu này sai
+  dang --> chuabiet: 3 lần không ai trả lời
+  tuchoi --> cho: có người sửa xong
+  chuabiet --> cho: có người tìm, không thấy phiếu`))}
 
 <h3>${t('Where may this list live?', 'Danh sách này được nằm ở đâu?')}</h3>
 ${bang([t('Place', 'Chỗ'), t('At Co Trang', 'Ở Cò Trắng')], [
     [t('Redis with BullMQ', 'Redis với BullMQ'), t(`A good answer in your own company, see ${cs('background-jobs', 'job-0-1-mo-hinh', 'Queues & Background Jobs')}. Here it is a new service that Khoa must learn, update and restart`, `Đáp án tốt ở công ty của bạn, xem khoá ${cs('background-jobs', 'job-0-1-mo-hinh', 'Hàng đợi và việc chạy nền')}. Ở đây nó là một dịch vụ mới mà anh Khoa phải học, cập nhật và khởi động lại`)],
     [t('A table in the customer’s database', 'Một bảng trong CSDL của khách'), t('Your account from lesson 3.1 can only read, and that promise is worth more than a table', 'Tài khoản xin ở bài 3.1 chỉ được đọc, và lời hứa đó quý hơn một cái bảng')],
-    [t('<strong>One SQLite file next to your program</strong>', '<strong>Một tệp SQLite cạnh chương trình</strong>'), t('Nothing to install, Python brings it along. Copying one file is the backup', 'Không phải cài gì, Python có sẵn. Chép một tệp là xong sao lưu')],
+    [t('<strong>One SQLite file next to your program</strong>', '<strong>Một tệp SQLite cạnh chương trình</strong>'), t('Nothing to install, Python brings it along. The backup is one command, also while it is running: <code>sqlite3 viec.db ".backup sao-luu.db"</code>', 'Không phải cài gì, Python có sẵn. Sao lưu bằng một lệnh, kể cả lúc đang chạy: <code>sqlite3 viec.db ".backup sao-luu.db"</code>')],
   ])}
+<p>${t('Save as <code>hang_doi.py</code>. Restart the accounting software before you run it, otherwise your numbers differ from the ones below.', 'Lưu thành <code>hang_doi.py</code>. Khởi động lại phần mềm kế toán trước khi chạy, không thì con số của bạn sẽ khác bên dưới.')}</p>
 ${py(CODE['hang_doi.py'])}
 ${bash('python3 hang_doi.py')}
 ${ra(OUT['hang_doi.py'])}
-${en ? '<p class="ghi-chu">hong = failed, xong = done. "Needs a person: CT129999 after 1 try, reason: invalid amount." "Tried more than once: 6 jobs."</p>' : ''}
-<p>${t('Twenty-two were put in, one of them twice by mistake. Twenty are done, one waits for a person, none is lost. Read the code again and find the four places where a real customer would have been hurt:', 'Đã cho vào hai mươi hai việc, trong đó một việc bị thêm nhầm hai lần. Hai mươi việc xong, một việc chờ người, không việc nào mất. Đọc lại code và tìm bốn chỗ mà nếu làm ẩu thì khách thật sẽ chịu thiệt:')}</p>
+${en ? '<p class="ghi-chu">hong = failed, xong = done. "Needs a person: CT129999 after 1 try, refused: invalid amount." "Tried more than once: {{hd_thu_lai}} jobs."</p>' : ''}
+<p>${t('Twenty-three were put in, one of them twice by mistake. Twenty-one are done, one waits for a person, none is lost. Read the code again and find the four places where a real customer would have been hurt:', 'Đã cho vào hai mươi ba việc, trong đó một việc bị thêm nhầm hai lần. Hai mươi mốt việc xong, một việc chờ người, không việc nào mất. Đọc lại code và tìm bốn chỗ mà nếu làm ẩu thì khách thật sẽ chịu thiệt:')}</p>
 <ol>
-<li>${t('<code>ma TEXT UNIQUE</code> with <code>INSERT OR IGNORE</code>: adding the same order twice changes nothing.', '<code>ma TEXT UNIQUE</code> với <code>INSERT OR IGNORE</code>: thêm cùng một đơn hai lần thì không có gì thay đổi.')}</li>
+<li>${t('<code>UNIQUE (ma, ngay)</code> with <code>INSERT OR IGNORE</code>: adding the same order for the same day twice changes nothing. A second delivery on another day is a new receipt, exactly as agreed with Tam in lesson 4.2. The rule of the queue and the rule of the mark must be the same.', '<code>UNIQUE (ma, ngay)</code> với <code>INSERT OR IGNORE</code>: thêm cùng một đơn, cùng một ngày hai lần thì không có gì thay đổi. Giao lại vào ngày khác là phiếu mới, đúng như đã thống nhất với chị Tâm ở bài 4.2. Luật của hàng đợi phải trùng với luật của cái dấu.')}</li>
 <li>${t('One single <code>UPDATE … RETURNING</code> takes a job and marks it. With a SELECT followed by an UPDATE, two workers could take the same slip. (It needs SQLite 3.35 or newer: <code>python3 -c "import sqlite3; print(sqlite3.sqlite_version)"</code>.)', 'Chỉ một câu <code>UPDATE … RETURNING</code> vừa lấy việc vừa đánh dấu. Tách thành SELECT rồi UPDATE thì hai người thợ có thể cầm cùng một phiếu. (Cần SQLite 3.35 trở lên: <code>python3 -c "import sqlite3; print(sqlite3.sqlite_version)"</code>.)')}</li>
 <li>${t('A refused job is not repeated. A receipt over 0 dong stays wrong, however often you send it.', 'Việc bị từ chối thì không gửi lại. Phiếu 0 đồng có gửi bao nhiêu lần cũng vẫn sai.')}</li>
-<li>${t('The reason is stored with the job. "Failed" is a shock, "invalid amount" is a task.', 'Lý do được lưu cùng việc. "Hỏng" làm người ta hoảng, "số tiền không hợp lệ" là một việc cần làm.')}</li>
+<li>${t('The reason is stored with the job, and there are two kinds. "Refused: invalid amount" means it was certainly not written. "Not known whether it was written" means somebody must search for the mark before typing it in, otherwise it is booked twice.', 'Lý do được lưu cùng việc, và có hai loại. "Bị từ chối: số tiền không hợp lệ" nghĩa là chắc chắn chưa ghi. "Chưa biết đã ghi chưa" nghĩa là phải có người tìm cái dấu trước khi nhập tay, không thì thành hai phiếu.')}</li>
 </ol>
+
+<h3>${t('When the other side is dead', 'Khi phía bên kia đã chết')}</h3>
+<p>${t('Now stop the accounting software, delete <code>viec.db</code> and run the program again:', 'Giờ tắt phần mềm kế toán, xoá <code>viec.db</code> rồi chạy lại:')}</p>
+${ra(OUT.hang_doi_tat)}
+${en ? '<p class="ghi-chu">"The accounting software does not answer. Stopping this round, the next round goes on."</p>' : ''}
+<p>${t('Three jobs in a row without an answer, and <code>lam_het</code> stops. Everything still waits (cho), nothing is lost. A first version of this lesson did not do that. It kept going, and half a minute of restart turned a whole day of receipts into "failed", which Tam would have had to check one by one. Ask at every error: is this about <em>one job</em> or about <em>the whole system</em>?', 'Ba việc liền không ai trả lời thì <code>lam_het</code> dừng. Mọi việc vẫn chờ (cho), không mất gì. Bản đầu của bài này không làm vậy. Nó cứ chạy tiếp, và chỉ nửa phút khởi động lại đã biến phiếu thu của cả ngày thành "hỏng", chị Tâm phải dò từng cái. Gặp lỗi nào cũng hãy hỏi: đây là chuyện của <em>một việc</em>, hay của <em>cả hệ thống</em>?')}</p>
+${bang([t('Error', 'Lỗi'), t('Concerns', 'Là chuyện của'), t('The queue', 'Hàng đợi')], [
+    [t('The amount is 0', 'Số tiền bằng 0'), t('One job', 'Một việc'), t('sets it aside and goes on', 'để riêng việc đó, làm tiếp')],
+    [t('No answer, three jobs in a row', 'Ba việc liền không ai trả lời'), t('The other machine', 'Máy bên kia'), t('stops this round, tries again in five minutes', 'dừng lượt này, năm phút sau thử lại')],
+    [t('Wrong key', 'Sai khoá'), t('Everything', 'Tất cả'), t('stops completely and tells Khoa. The job goes back to waiting and the try is not counted', 'dừng hẳn, báo anh Khoa. Việc quay về chờ, lượt đó không tính')],
+  ])}
+<p>${t('Let the computer’s own scheduler start the program every five minutes: cron on Linux, Task Scheduler on Windows. Each start is one round. That is all the machinery you need.', 'Để bộ hẹn giờ có sẵn của máy gọi chương trình năm phút một lần: cron trên Linux, Task Scheduler trên Windows. Mỗi lần gọi là một lượt. Máy móc chỉ cần chừng đó.')}</p>
 
 <h3>${t('Failed jobs need an owner', 'Việc hỏng phải có chủ')}</h3>
 <p>${t('The saddest table in software is the one with 4,000 failed jobs that nobody has ever opened. Decide before the first day who looks, when, and what they can do. For Co Trang it fits into one message at 17:00:', 'Bảng buồn nhất trong phần mềm là bảng có 4.000 việc hỏng mà chưa ai mở ra xem. Hãy quyết trước ngày đầu tiên: ai xem, lúc nào, và họ làm được gì. Với Cò Trắng, một tin nhắn lúc 17:00 là đủ:')}</p>
 ${chu(t(`To Tam, every day at 17:00, also when everything is fine
 
-Receipts sent today: 20. One needs you:
-CT129999: the amount is 0. Please check whether cash was collected.
-If yes, enter it yourself. If no, press "Not needed".`, `Gửi chị Tâm, 17:00 mỗi ngày, kể cả khi mọi thứ đều ổn
+Receipts sent today: 20. Two need you:
+CT129999: refused, the amount is 0. Please check whether cash was collected.
+          If yes, enter it yourself. If no, press "Not needed".
+CT120014: we do not know whether it was written. Search for
+          CT-Trang/CT120014/2026-11-19 in the comments first. Enter it only
+          if you find nothing.`, `Gửi chị Tâm, 17:00 mỗi ngày, kể cả khi mọi thứ đều ổn
 
-Hôm nay đã gửi 20 phiếu thu. Một phiếu cần chị:
-CT129999: số tiền bằng 0. Chị xem giúp đơn này có thu tiền không ạ.
-Có thu thì chị nhập tay. Không thì bấm "Bỏ qua".`))}
+Hôm nay đã gửi 20 phiếu thu. Hai phiếu cần chị:
+CT129999: bị từ chối vì số tiền bằng 0. Chị xem giúp đơn này có thu tiền không.
+          Có thu thì chị nhập tay. Không thì bấm "Bỏ qua".
+CT120014: chưa biết đã ghi hay chưa. Chị tìm CT-Trang/CT120014/2026-11-19
+          trong ô ghi chú trước. Không thấy thì mới nhập tay.`))}
 <p>${t('"Also when everything is fine" is not decoration. If the message comes only with bad news, a day without a message can mean two things: all is well, or the program is dead.', '"Kể cả khi mọi thứ đều ổn" không phải để cho đẹp. Nếu chỉ có chuyện mới nhắn, thì một ngày im lặng có hai nghĩa: mọi thứ ổn, hoặc chương trình đã chết.')}</p>
 
 <h3>${t('Three times the load at Tet', 'Tải gấp ba dịp Tết')}</h3>
@@ -87,7 +111,7 @@ ${thuatNgu([
   ], en)}
 ${tomTat([
     t('Use what is already there. One file can be a queue.', 'Dùng thứ đang có. Một tệp cũng làm hàng đợi được.'),
-    t('Every failed job has a reason, an owner and a time.', 'Việc hỏng nào cũng có lý do, có chủ và có giờ xem.'),
+    t('Every failed job has a reason, an owner and a time. If the other side is dead, stop and wait.', 'Việc hỏng nào cũng có lý do, có chủ và có giờ xem. Phía bên kia đã chết thì dừng lại mà chờ.'),
     t('Calculate the peak before you build for it.', 'Tính tải đỉnh trước khi dựng thêm gì cho nó.'),
   ], en)}
 <p>${t('Next', 'Bài tiếp')}: ${fd('fde-4-5-dang-nhap-sso', t('4.5 using the customer’s logins', '4.5 dùng tài khoản của khách'))}.</p>`,

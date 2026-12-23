@@ -34,6 +34,7 @@ for f in THU_TU + [x for x in CODE if x not in THU_TU and not x.endswith('.csv')
     OUT[f] = chay_may(lenh, '\n'.join(json.dumps(x) for x in MCP) + '\n' if f == 'mcp_tra_don.py' else None, f in CAN_MAY)
 # Lab 4: phần mềm kế toán khởi động lại từ bản sao trống, còn hàng đợi của mình vẫn ghi "xong"
 OUT['dong_bo_lech'] = chay_may(['python3', 'dong_bo.py'])
+os.remove(f'{K}/viec.db'); OUT['hang_doi_tat'] = chay_may(['python3', 'hang_doi.py'], can_may=False)      # phần mềm kế toán đang tắt
 # phần mềm ngoài: chạy tay một lần, lưu câu trả lời thật ở that/, ở đây chỉ kiểm nó còn khớp với chương trình
 OUT['mcp_that'] = open(f'{GOC}/that/mcp-inspector-2.13.0.txt', encoding='utf-8').read().rstrip()
 assert json.loads(OUT['mcp_that'])['content'] == json.loads(OUT['mcp_tra_don.py'].split('\n')[-1])['result']['content'], 'chạy lại mcp inspector'

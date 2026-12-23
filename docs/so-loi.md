@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE Chương 4 — phần mềm đích tắt nửa phút là cả hàng đợi thành "hỏng" (FDEHONGHET2312)
+- **Triệu chứng:** tắt phần mềm kế toán giả rồi chạy `hang_doi.py`: 151 việc đều sang `hong` sau 25 giây; khoá sai cũng vậy. Đơn giao lại ngày khác bị `INSERT OR IGNORE` bỏ mất. Đề Code Lab dạy gửi lại ngay khi gặp 500, 502, 504, và nói một câu `UPDATE` là đủ an toàn cho nhiều thợ PostgreSQL.
+- **Nguyên nhân:** không phân biệt lỗi của một việc với lỗi của cả hệ thống; `UNIQUE (ma)` không khớp với cái dấu `mã + ngày` đã thống nhất ở bài trước; phần nhiều thợ viết theo suy luận, chưa thử.
+- **Cách sửa:** thêm `SaiKhoa` và `lam_het` (ba việc liền không ai trả lời thì dừng lượt); `UNIQUE (ma, ngay)`; lý do ghi rõ "chưa biết đã ghi chưa"; chỉ 429 và 503 được gửi lại mà không cần nhìn; thử hai kết nối trên PostgreSQL 18.4, kết quả ở `_khach/that/hai-tho.txt`.
+- **Ảnh hưởng:** chưa lên web, người soát bắt được.
+- **Bài học:** gặp lỗi nào cũng hỏi "chuyện của một việc hay của cả hệ thống"; và mã chống trùng ở hàng đợi phải cùng khoá với mã chống trùng ở phía nhận.
+
 ### 23/12/2026 — Khoá FDE Lab 4 — hàng đợi báo "xong 127" trong khi sổ kế toán trống (FDEHANGDOI2312)
 - **Triệu chứng:** chạy lại bộ sinh kết quả thì `dong_bo.py` in `{'xong': 127}` ngay từ đầu, phần đối chiếu lại ra 127 đơn thiếu; `hoi_su_kien.py` in "làm 0".
 - **Nguyên nhân:** lượt trước hỏng giữa chừng nên không dọn `dong-bo.db`, `da-xu-ly.json`; phần mềm kế toán giả thì khởi động lại với sổ trống. Hàng đợi chỉ nhớ việc nó đã làm, không biết bên kia đã mất dữ liệu.

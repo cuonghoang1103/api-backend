@@ -1,0 +1,59 @@
+/**
+ * Khoá Forward Deployed Engineer (fde-*), 23/12/2026 — tiện ích chung. Kế hoạch: 13 chương, xem ./_HOP-DONG.md.
+ * Mỗi bài là một hàm L(t, en) trả HTML; t(EN, VI) chọn chữ theo ngôn ngữ nên hai bản luôn cùng khung.
+ * Mọi con số về Cò Trắng lấy từ ./_ma.mjs (kết quả chạy thật). Mọi con số thị trường có link nguồn và ngày xem.
+ */
+export { esc, bash, Q, bang, cs, ac, ng, cl, phongVan, thuatNgu, tomTat } from '../agile-teamwork/_chung.mjs';
+export { sql } from '../spring-boot/_chung.mjs';
+import { esc, cs } from '../agile-teamwork/_chung.mjs';
+
+/** Liên kết bài trong khoá này. */
+export const fd = (slug, chu) => cs('forward-deployed-engineer', slug, chu);
+/** Liên kết cả khoá khác. */
+export const kh = (slug, chu) => `<a href="/courses/${slug}">${chu}</a>`;
+export const TAI = '/tai-lieu/fde-co-trang-v1.zip';
+
+export const py = (ma) => `<pre><code class="language-python">${esc(ma)}</code></pre>`;
+export const chu = (ma) => `<pre><code class="language-text">${esc(ma)}</code></pre>`;
+/** Kết quả chạy thật. */
+export const ra = (s) => `<div class="out"><pre>${esc(s)}</pre></div>`;
+export const ve = (ma) => `<pre><code class="language-mermaid">${esc(ma.trim())}</code></pre>`;
+/** Đáp án mở ra xem. */
+export const da = (nhan, html) => `<details><summary>${nhan}</summary><div class="dap-an">${html}</div></details>`;
+export const bay = (ten, html) => `<div class="pitfall co-tieu-de"><p><strong>${ten}</strong> ${html}</p></div>`;
+/** Bảng câu tiếng Anh dùng khi làm việc: [[câu EN, nghĩa VI, lúc nào dùng (EN), lúc nào dùng (VI)]…]. */
+export const cauAnh = (ds, en) => `
+<h3>🗣 ${en ? 'Say it in English' : 'Nói bằng tiếng Anh'}</h3>
+<div class="table-wrap"><table><thead><tr><th>${en ? 'Sentence' : 'Câu'}</th><th>${en ? 'When you use it' : 'Nghĩa và lúc dùng'}</th></tr></thead><tbody>
+${ds.map(([c, vi, khiEn, khiVi]) => `<tr><td>${c}</td><td>${en ? khiEn : `${vi} <br><span class="ghi-chu">${khiVi}</span>`}</td></tr>`).join('\n')}
+</tbody></table></div>`;
+/** Khối bài tập: đề, cách biết đã xong, đáp án. */
+export const tap = (en, tieuDe, phut, de, xong, dapAn) => `
+<div class="callout ok"><h3>🧪 ${en ? 'Practice' : 'Thực hành'} (${phut} ${en ? 'minutes' : 'phút'}): ${tieuDe}</h3>
+${de}
+<p><strong>${en ? 'Done when' : 'Đạt khi'}:</strong> ${xong}</p>
+</div>
+${dapAn ? da(en ? 'One good answer' : 'Một đáp án tốt', dapAn) : ''}`;
+
+/** Dựng một bài: so = '1.2' hoặc null (bài mở đầu). */
+export const bai = ({ slug, chuong, so, en, vi, moTa, type = 'LESSON', L }) => {
+  const mot = (e) => `
+<div class="${e ? 'ml-en' : 'ml-vi'}">
+<span class="eyebrow">${chuong === 0 ? (e ? 'Section 0' : 'Mục 0') : `${e ? 'Chapter' : 'Chương'} ${chuong}`}${so ? ` · ${e ? 'Lesson' : 'Bài'} ${so}` : ''}</span>
+<h2>${e ? en : vi}</h2>
+${L((a, b) => (e ? a : b), e)}
+</div>
+`;
+  return { title: `${so ? `${so} — ` : ''}${en}|||${so ? `${so} — ` : ''}${vi}`, slug, type, isFreePreview: true, description: moTa, content: mot(true) + mot(false) };
+};
+export const quiz = ({ slug, chuong, ten: [en, vi], moTa, giay = 900, cau }) => ({
+  content: ['en', 'vi'].map((n) => `
+<div class="ml-${n}">
+<span class="eyebrow">${chuong === 0 ? (n === 'en' ? 'Section 0' : 'Mục 0') : `${n === 'en' ? 'Chapter' : 'Chương'} ${chuong}`} · ${n === 'en' ? 'Quiz' : 'Kiểm tra'}</span>
+<h2>${n === 'en' ? 'What would you do?' : 'Bạn sẽ làm gì?'}</h2>
+<p class="lead">${moTa.split('|||')[n === 'en' ? 0 : 1]} ${n === 'en' ? 'Read the explanation even when you were right.' : 'Đúng rồi cũng nên đọc lời giải.'}</p>
+</div>
+`).join(''),
+  title: `${chuong === 0 ? 'Section 0 quiz' : `Chapter ${chuong} quiz`} — ${en}|||${chuong === 0 ? 'Quiz Mục 0' : `Quiz Chương ${chuong}`} — ${vi}`,
+  slug, type: 'QUIZ', isFreePreview: true, description: moTa, quiz: { timeLimitSeconds: giay, questions: cau },
+});

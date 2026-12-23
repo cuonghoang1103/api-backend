@@ -1,0 +1,45 @@
+/** Quiz Chương 2 — 12 câu. Đáp án rải: 2 0 3 1 1 2 0 3 2 1 3 0. */
+import { Q, quiz } from '../_chung.mjs';
+
+export default quiz({
+  slug: 'fde-2-8-quiz', chuong: 2, ten: ['Scope', 'Phân rã và phạm vi'],
+  moTa: '12 situations: cutting a problem, choosing tools, money, criteria, scope and hard conversations.|||12 tình huống: cắt bài toán, chọn công cụ, tiền bạc, tiêu chí, phạm vi và nói chuyện khó.',
+  cau: [
+    Q('fde2q1', 'Which piece passes all three tests of a good cut?|||Miếng cắt nào qua cả ba phép thử?', [
+      'The back end of the assistant|||Phần back end của trợ lý', 'Understanding the customer|||Hiểu khách hàng', 'Find the order code in a message|||Tìm mã đơn trong lời nhắn', 'The database schema|||Lược đồ CSDL'], 2,
+      'You can check it alone, it helps even if the project stops, and it takes days, not months. The others are layers or wishes.|||Kiểm riêng được, vẫn có ích nếu dự án dừng, và chỉ mất vài ngày. Các lựa chọn kia là tầng kỹ thuật hoặc ước muốn.'),
+    Q('fde2q2', 'Customers ask when an order arrives. The promised date is in the orders table. Which tool fits?|||Khách hỏi khi nào đơn tới. Ngày hẹn có trong bảng orders. Công cụ nào hợp?', [
+      'A query|||Truy vấn', 'A language model that remembers past orders|||Mô hình ngôn ngữ nhớ các đơn cũ', 'A person who looks it up each time|||Người tra tay mỗi lần', 'A rule with 300 patterns|||Bộ luật 300 mẫu'], 0,
+      'The answer is stored, so read it. A model may word the reply later, but it must never supply the date.|||Câu trả lời có lưu sẵn thì đọc ra. Sau đó mô hình có thể diễn đạt câu trả lời, nhưng không được tự đưa ra ngày.'),
+    Q('fde2q3', 'A keyword rule files "Tài xế nói chuyện thô lỗ" under cancellation. Why?|||Luật từ khoá xếp "Tài xế nói chuyện thô lỗ" vào huỷ đơn. Vì sao?', [
+      'The customer wanted to cancel|||Khách muốn huỷ', 'Rules cannot read Vietnamese|||Luật không đọc được tiếng Việt', 'The ticket was labelled wrongly|||Phiếu bị gán nhãn sai', '"chuyen" contains "huy"|||"chuyen" có chứa "huy"'], 3,
+      'The pattern searched inside words. Matching whole words fixed all five such tickets. Reading the errors showed the cause within a minute.|||Mẫu tìm cả bên trong chữ. Khớp nguyên chữ thì cả năm phiếu kiểu này đều đúng. Đọc chỗ sai một phút là thấy nguyên nhân.'),
+    Q('fde2q4', 'After that repair, rules still miss "sao im re vậy, khách la quá trời". What is the sensible next step?|||Sửa xong, luật vẫn sót câu "sao im re vậy, khách la quá trời". Bước tiếp theo hợp lý là gì?', [
+      'Add "im re" to the pattern list|||Thêm "im re" vào danh sách mẫu', 'Send what the rules cannot sort to a model|||Chuyển phần luật không xếp được cho mô hình', 'Throw the rules away and use a model for all|||Bỏ hết luật, dùng mô hình cho tất cả các phiếu', 'Ask customers to write more clearly|||Đề nghị khách viết rõ hơn'], 1,
+      'Rules keep the clear cases, free and instant. The model gets what is worded in endless ways. A new pattern for each new message never ends.|||Luật giữ các ca rõ ràng, miễn phí và tức thì. Mô hình nhận phần nói theo vô số cách. Mỗi lời nhắn mới thêm một mẫu mới thì không bao giờ hết.'),
+    Q('fde2q5', 'Saved hours are worth about 1.1 million VND a month; the budget is 30 million. What do you tell Dung?|||Giờ công tiết kiệm đáng chừng 1,1 triệu một tháng; ngân sách 30 triệu. Bạn nói gì với anh Dũng?', [
+      'Nothing, because he has already decided|||Không nói gì, vì anh Dũng đã quyết từ trước rồi', 'On hours alone it does not pay; speed might|||Chỉ tính giờ công thì không đáng; tốc độ thì có thể', 'It saves 30 million a month|||Nó tiết kiệm 30 triệu một tháng', 'The project is impossible|||Dự án này không làm được'], 1,
+      'Say the unwelcome result, then look at the other half of the value with him: slow replies, a shop that may leave, Tet. If that does not hold either, advise against it.|||Nói ra kết quả không dễ nghe, rồi cùng anh xét nửa giá trị còn lại: trả lời chậm, một shop có thể bỏ đi, dịp Tết. Nếu phần đó cũng không đứng vững thì khuyên không nên làm.'),
+    Q('fde2q6', 'Two inputs of your calculation are guesses. How do you write the result of 1,098,500?|||Phép tính của bạn có hai số phỏng đoán. Kết quả 1.098.500 nên ghi thế nào?', [
+      '1,098,500 VND exactly|||Đúng 1.098.500 đồng', '1,098,500 VND, give or take a few VND|||1.098.500 đồng, sai số chừng vài đồng', 'About one million, two inputs assumed|||Chừng một triệu, có hai số giả định', 'Leave the number out|||Không ghi con số'], 2,
+      'A result is only as sure as its weakest input. Rounding shows that honestly, and naming the guesses invites the customer to improve them.|||Kết quả chỉ chắc bằng số yếu nhất đưa vào. Làm tròn cho thấy điều đó, còn nêu rõ chỗ phỏng đoán thì khách sẽ giúp bạn sửa.'),
+    Q('fde2q7', 'The only goal is "first reply under 10 minutes". How could a tool reach it without helping anyone?|||Mục tiêu duy nhất là "trả lời đầu tiên dưới 10 phút". Công cụ có thể đạt được bằng cách nào mà chẳng giúp ai?', [
+      'Send "we are checking" after one second|||Gửi "bên em đang kiểm tra" sau một giây', 'Hire two more agents for the mornings|||Thuê thêm hai nhân viên cho buổi sáng', 'Replace the six old phones|||Thay sáu điện thoại cũ', 'Answer only on Zalo|||Chỉ trả lời trên Zalo'], 0,
+      'That is why the goal needs a watch number, here the share of customers who ask again within six hours.|||Vì vậy mục tiêu cần có con số canh chừng, ở đây là số khách phải hỏi lại trong sáu giờ.'),
+    Q('fde2q8', 'Which criterion could two people measure and get the same answer?|||Tiêu chí nào hai người cùng đo sẽ ra cùng một đáp án?', [
+      'The AI is accurate|||AI chính xác', 'Agents enjoy using it|||Nhân viên thích dùng', 'Customers feel better informed than they did before|||Khách thấy mình được báo tin đầy đủ hơn so với trước', 'At most 1 of 100 random replies has a wrong fact|||Trong 100 câu ngẫu nhiên, nhiều nhất 1 câu sai sự thật'], 3,
+      'It names the sample, the limit and what is counted. The others depend on who is asked.|||Nó nêu rõ mẫu, ngưỡng và cái được đếm. Các câu kia tuỳ người được hỏi.'),
+    Q('fde2q9', 'Which part of the scope protects you most when somebody says "I thought Facebook was included"?|||Khi có người nói "anh tưởng có cả Facebook", phần nào của bản phạm vi bảo vệ bạn nhiều nhất?', [
+      'The price|||Giá', 'The signatures|||Chữ ký', 'What version 1 does not do|||Bản 1 không làm gì', 'The problem in numbers|||Phần mô tả vấn đề'], 2,
+      'A clear "not included" prevents the disappointment instead of winning the argument afterwards.|||Một dòng "không gồm" rõ ràng ngăn được sự thất vọng, thay vì để sau này thắng cuộc cãi.'),
+    Q('fde2q10', 'In week three Dung asks for Facebook "because it is the same thing". Best answer?|||Tuần thứ ba anh Dũng đòi thêm Facebook "vì cũng vậy thôi". Trả lời nào tốt nhất?', [
+      '"Sure, no problem, I will add it over the weekend."|||"Dạ được anh, để cuối tuần này em làm thêm vào luôn."', '"Good idea: 11% of tickets, four days. What should move?"|||"Ý hay ạ: 11% số phiếu, bốn ngày. Mình dời phần nào?"', '"That is not in the scope."|||"Cái đó không có trong phạm vi."', '"Please send an official request."|||"Anh gửi yêu cầu chính thức giúp em."'], 1,
+      'Thank, size, trade. He decides with facts. A quick yes costs four hidden days, a cold no costs goodwill.|||Cảm ơn, nói cỡ, đổi chỗ. Anh quyết khi có đủ sự thật. Gật đầu nhanh thì mất bốn ngày không ai thấy, từ chối lạnh thì mất thiện cảm.'),
+    Q('fde2q11', 'Hanh asks you directly: "Will my people lose their jobs?" You know that Dung is thinking about it. What do you say?|||Chị Hạnh hỏi thẳng: "Người của chị có mất việc không?" Bạn biết anh Dũng đang nghĩ tới chuyện đó. Bạn nói gì?', [
+      '"No, certainly not. Please do not worry."|||"Dạ không đâu chị, chị cứ yên tâm nhé."', '"Yes, two of them."|||"Dạ có, hai người."', '"I only do the technology."|||"Em chỉ lo phần kỹ thuật thôi."', '"Dung must answer that. I will ask him to."|||"Chuyện đó anh Dũng phải trả lời. Em sẽ nhờ anh."'], 3,
+      'You neither lie nor break the confidence, and the question reaches the person who can answer it. Then you really do ask him.|||Bạn không nói dối cũng không lộ lời dặn, và câu hỏi tới đúng người trả lời được. Sau đó bạn hãy nhờ anh thật.'),
+    Q('fde2q12', 'A clinic wants AI to predict who will not come. 11 of 20 missed patients had tried to cancel, but nobody picked up. What do you suggest first?|||Phòng khám muốn AI dự đoán ai không tới. 11 trên 20 người vắng đã gọi huỷ mà không ai nghe máy. Bạn đề nghị gì trước?', [
+      'A message with an easy way to cancel|||Tin nhắn có cách huỷ thật dễ', 'A model trained on past visits|||Mô hình học từ các lần khám trước', 'Booking two patients per slot|||Xếp hai bệnh nhân vào một chỗ', 'A fine for patients who do not come|||Phạt tiền người không tới'], 0,
+      'The cause is a busy line, not forgetful patients. The cheapest step removes the cause; prediction would only describe it.|||Nguyên nhân là đường dây bận, không phải bệnh nhân hay quên. Bước rẻ nhất gỡ luôn nguyên nhân; dự đoán thì chỉ mô tả nó.'),
+  ],
+});

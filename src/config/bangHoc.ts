@@ -153,6 +153,7 @@ export const NHANH: readonly Nhanh[] = [
       { slug: 'ai-agents', vaiTro: 'chinh' },
       { slug: 'fastapi', vaiTro: 'chinh', ghiChu: 'Dựng API cho model/agent bằng Python.' },
       { slug: 'mlops-llmops', vaiTro: 'chinh' },
+      { slug: 'forward-deployed-engineer', vaiTro: 'chinh', ghiChu: 'Làm AI ngay tại chỗ khách: khảo sát, phạm vi, đo, bàn giao. Học kèm ba khoá AI ở trên.' },
       { slug: 'statistics-data-science', vaiTro: 'mo-rong' },
     ],
   },

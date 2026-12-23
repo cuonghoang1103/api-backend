@@ -32,7 +32,7 @@ const taiLieu = doc('gli202-0-0-materials', 'Course materials & references|||Tà
 <ul>
 <li><a href="https://www.wto.org/english/thewto_e/whatis_e/tif_e/tif_e.htm" target="_blank" rel="noopener">WTO — Trade topics</a> — official explainers on tariffs, FTAs, dispute settlement.</li>
 <li><a href="https://trungtamwto.vn/" target="_blank" rel="noopener">Trung tâm WTO (VCCI)</a> — CPTPP, EVFTA and Vietnam's FTA texts &amp; guides in Vietnamese.</li>
-<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Tổng cục Hải quan Việt Nam</a> — customs procedures &amp; forms.</li>
+<li><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">General Department of Vietnam Customs</a> — customs procedures &amp; forms.</li>
 </ul>
 <h3>Tools</h3>
 <ul>

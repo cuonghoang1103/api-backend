@@ -56,6 +56,14 @@ test('mã câu còn mà nội dung đã thay (lịch sử biết, hoặc chưa k
   assert.deepEqual(chon(ghep({ cau: [de[3], de[0], de[1], de[2]], perQuestion: p })), [[3], [0], [3], null]);
 });
 
+test('đề có câu đã ẩn: lượt cũ ghép theo chỗ trong tệp, không lệch sang câu kế', () => {
+  const con = [de[0], de[2], de[3]]; const p = per([[0], [3], [2], [3]], [true, false, true, true]);
+  assert.deepEqual(chon(ghep({ cau: con, perQuestion: p, correctCount: 3 })), [[0], [2], [3]]);
+  assert.deepEqual(chon(ghep({ cau: con, perQuestion: per([[0], [3], [2], [3]], [true, false, true, true], 901), correctCount: 3 })), [[0], [2], [3]]);
+  const doi: CauHienTai[] = [de[0], de[0], de[2], de[3]]; // hai câu giống hệt, ẩn một: không biết câu nào
+  assert.deepEqual(chon(ghep({ cau: con, perQuestion: per([[0], [1], [2], [3]], [true, false, true, true]), correctCount: 3, lichSu: { h: h(doi) } })), ['?', [2], [3]]);
+});
+
 test('lượt hết giờ chưa chấm: bài tự lưu cũng phải qua phép soát', () => {
   const o = { perQuestion: [], correctCount: undefined, answers: { 901: [2], 902: [1] } };
   assert.deepEqual(chon(ghep(o)), [[2], [1], null, null]);

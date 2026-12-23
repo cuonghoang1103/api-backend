@@ -7,7 +7,7 @@ import { AppError } from '../../middleware/errorHandler.js';
 import { getPreferences, updatePreferences, type NgayThi } from '../userPreferences.service.js';
 import { coMayChamTrinhDuyet } from '../codeLab.cham.js';
 import { kieuDe, tinhDapAn, trangDeAnh, type DapAn } from './deAnh.js';
-import { deHien } from './deAn.js';
+import { deHien, NGUON_KHO } from './deAn.js';
 import { lichSuThi } from './lichSu.js';
 import { diemDat, hocKyDe, loaiDe, ngonMon, nhanDe, type LoaiDe } from './loaiDe.js';
 import { timMon } from './moPhong.service.js';
@@ -41,7 +41,7 @@ export async function dsMon(): Promise<MonThi[]> {
 
   const chu = new Map((await prisma.$queryRaw<Array<{ course_id: number; n: number }>>`
     SELECT e.course_id, count(*)::int AS n FROM exam_questions q JOIN exams e ON e.id = q.exam_id
-    WHERE e.is_published AND e.kind = 'FE' AND q.kind = 'MCQ' AND cardinality(q.correct_indexes) > 0 GROUP BY e.course_id`).map((r) => [r.course_id, r.n]));
+    WHERE e.is_published AND e.source <> ${NGUON_KHO} AND e.kind = 'FE' AND q.kind = 'MCQ' AND cardinality(q.correct_indexes) > 0 GROUP BY e.course_id`).map((r) => [r.course_id, r.n]));
 
   const m = new Map<number, MonThi & { ds: Set<string> }>();
   for (const e of de) {

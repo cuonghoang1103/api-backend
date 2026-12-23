@@ -9,6 +9,7 @@
  * Đừng thêm số nào vào đây mà không đếm được từ DB. Con số bịa trên trang chủ
  * là thứ người đọc bắt được nhanh nhất.
  */
+import { NGUON_KHO } from './exam/deAn.js';
 import { prisma } from '../config/database.js';
 
 /**
@@ -47,7 +48,7 @@ export async function getLandingStats(): Promise<LandingStats> {
     prisma.codeModule.count(),
     prisma.course.count(),
     prisma.roadmapNode.count(),
-    prisma.examQuestion.count(),
+    prisma.examQuestion.count({ where: { exam: { source: { not: NGUON_KHO } } } }),
     prisma.langVocabWord.count(),
     prisma.langHanziChar.count(),
   ]);

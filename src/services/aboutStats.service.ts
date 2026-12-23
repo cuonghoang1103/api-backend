@@ -11,6 +11,7 @@
  * đừng thêm số nào không đếm được từ DB.
  */
 import { BAI_TINH_TIEN_DO } from './course/baiKhongTinh.js';
+import { NGUON_KHO } from './exam/deAn.js';
 import { prisma } from '../config/database.js';
 
 /**
@@ -50,7 +51,7 @@ export async function getAboutStats(): Promise<AboutStats> {
   // mất trắng phần số liệu. Hỏng cái nào trả null cái đó.
   const results = await Promise.allSettled([
     prisma.codeExercise.count(),
-    prisma.examQuestion.count(),
+    prisma.examQuestion.count({ where: { exam: { source: { not: NGUON_KHO } } } }),
     prisma.lesson.count({ where: BAI_TINH_TIEN_DO }),
     prisma.course.count(),
     prisma.roadmapNode.count(),

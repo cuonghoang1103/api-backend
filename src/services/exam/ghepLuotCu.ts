@@ -55,9 +55,12 @@ export function ghepLuotCu(p: { cau: CauHienTai[]; perQuestion: KetQuaCau[]; cor
     return cau.map((q, i) => (coTraLoi.includes(q) ? { ...gia[i], per: null } : { per: null, traLoi: answers[String(q.id)] ?? null, tinhTrang: 'DUNG', suaDapAn: false }));
   }
 
+  // Lịch sử đề đánh số theo TỆP, gồm cả câu đã ẩn (`an: true`); `cau` chỉ có câu đang hiện ⇒ có câu ẩn thì tra chỗ theo vân tay.
+  const vt = lichSu ? Array.from({ length: Math.floor(lichSu.h.length / 6) }, (_, k) => lichSu.h.slice(k * 6, k * 6 + 6)) : [];
+  const coCauAn = vt.length > cau.length;
   if (!conMa) {
     // Số câu lúc nộp phải khớp số câu của bản đề khi đó, và số câu đúng đã lưu phải khớp từng câu.
-    const soLuc = new Set([doi.find((d) => d[0] > luc)?.[1] ?? cau.length]);
+    const soLuc = new Set([doi.find((d) => d[0] > luc)?.[1] ?? (coCauAn ? vt.length : cau.length)]);
     for (const d of doi) if (d[0] > luc - TRE && d[0] <= luc + SOM) soLuc.add(d[1]);
     const dung = per.filter((x) => x.kind !== 'CODE' && x.correct).length;
     if (!lichSu || !soLuc.has(per.length) || (p.correctCount != null && p.correctCount !== dung)) return cau.map(khongChac);
@@ -65,15 +68,16 @@ export function ghepLuotCu(p: { cau: CauHienTai[]; perQuestion: KetQuaCau[]; cor
 
   // Câu còn đúng mã nhưng nội dung không phải bản nào trong lịch sử đề ⇒ đề sửa sau lần dựng cuối, không biết sửa gì.
   // Seed giữ mã theo NỘI DUNG nên câu có thể đứng chỗ khác trong lịch sử: tra theo vân tay, không theo vị trí.
-  const vt = lichSu ? Array.from({ length: Math.floor(lichSu.h.length / 6) }, (_, k) => lichSu.h.slice(k * 6, k * 6 + 6)) : [];
   const choTrongLichSu = (q: CauHienTai, i: number) => { const v = vanTay(q); return vt[i] === v ? i : vt.indexOf(v); };
+  /** Lượt ghép theo chỗ mà đề có câu ẩn: hai câu giống hệt nhau thì không biết câu nào là câu nào. */
+  const choDuyNhat = (q: CauHienTai) => { const v = vanTay(q); const k = vt.indexOf(v); return vt.lastIndexOf(v) === k ? k : -1; };
 
   let lech = false;
   const ra = cau.map((q, i): CauGhep => {
-    const x = conMa ? theoMa.get(q.id) : per[i];
+    const viTri = conMa ? (lichSu ? choTrongLichSu(q, i) : i) : coCauAn ? choDuyNhat(q) : i;
+    const x = conMa ? theoMa.get(q.id) : per[viTri];
     if (!x) return q.kind === 'MCQ' ? khongChac() : { per: null, traLoi: answers[String(q.id)] ?? null, tinhTrang: 'DUNG', suaDapAn: false }; // câu thêm sau lượt thi này
     let ax: number[] | null = null; let suaDapAn = false; let mat = false; let khacCau = false;
-    const viTri = conMa && lichSu ? choTrongLichSu(q, i) : i;
     if (viTri < 0) { mat = true; khacCau = true; }
     for (const [t, soTruoc, cs] of doi) {
       if (t <= luc - TRE) continue;
@@ -89,7 +93,7 @@ export function ghepLuotCu(p: { cau: CauHienTai[]; perQuestion: KetQuaCau[]; cor
       ax = ax ? ax.map((y) => c[y]) : c;
     }
     // Đề sửa sau lần dựng lịch sử cuối: câu cũ mất mã thì không còn gì để tin.
-    if (!conMa && lichSu!.h.slice(i * 6, i * 6 + 6) !== vanTay(q)) { mat = true; khacCau = true; }
+    if (!conMa && lichSu!.h.slice(viTri * 6, viTri * 6 + 6) !== vanTay(q)) { mat = true; khacCau = true; }
     // Bỏ trống thì phương án viết lại thế nào cũng vẫn là bỏ trống; nhưng chỗ đó nay là CÂU KHÁC thì không được nói bạn bỏ trống nó.
     const trong = !khacCau && q.kind === 'MCQ' && Array.isArray(x.selected) && !x.selected.length;
     if (mat && !trong) return khongChac();

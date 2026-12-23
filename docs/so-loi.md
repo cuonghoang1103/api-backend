@@ -4885,3 +4885,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** luôn so và đẩy lên `main`; đếm lỗi thì ghi "?" chứ không ghi 0.
 - **Ảnh hưởng:** GitHub chậm hơn production; đã đẩy tay ngay sau deploy.
 - **Bài học:** đừng đổi lỗi lệnh thành con số có nghĩa.
+
+## 23/12/2026 — Bỏ một câu khỏi tệp đề là câu đó bị xoá khỏi CSDL mà không ai được báo (CAUAN2312)
+- **Triệu chứng:** muốn ẩn 5 câu hỏng trong JPD123 và WED201c nhưng chỉ có cách bỏ câu khỏi tệp; nạp lại là dấu trang của câu mất hẳn, bình luận rời khỏi câu, lượt thi cũ không xem lại được câu đó.
+- **Nguyên nhân:** `scripts/academy-seed-exam.mjs` xoá mọi câu cũ không còn trong tệp và không in cảnh báo; không có khái niệm "ẩn câu".
+- **Cách sửa:** `an: true` trong tệp đề chuyển đúng dòng sang đề kho `AN-<id đề>` (`scripts/_exam-cau-an.mjs`), bỏ `an` thì về chỗ cũ; `deHien()`/`biAn()` luôn loại đề kho; lượt nạp sắp xoá câu thì in tên đề, số câu có dấu trang và bình luận. `ghepLuotCu.ts` tra chỗ theo vân tay khi đề có câu ẩn để lượt cũ không lệch sang câu kế.
+- **Ảnh hưởng:** chưa có câu nào bị xoá nhầm trong đợt này; các lần bỏ câu trước đây không có số liệu.
+- **Bài học:** thao tác xoá dữ liệu người dùng trong bộ nạp phải nói ra thành tiếng, và phải có đường "ẩn" trước khi có người cần nó.

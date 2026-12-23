@@ -1,5 +1,17 @@
 {
 "287c1e4535fb9af3": "The FastAPI course goes from routes and Pydantic models to a real production API. Contents: routing and path/query/body parameters, Pydantic v2 (validate, serialize, response_model), dependency injection with Depends, SQLModel/SQLAlchemy 2.0 + PostgreSQL with Alembic migrations, JWT authentication with OAuth2PasswordBearer, background tasks, Server-Sent Events streaming for real-time AI responses, error handling and middleware, testing with pytest + httpx.AsyncClient, and Docker packaging for deployment. The running example is an API that integrates streaming LLM calls, exactly the kind of backend AI applications need today.",
+"3279513fb822dde2": "Validate, transform, and serialize data accurately.",
+"3ffbbbabc706342e": "pytest, TestClient, and real async tests.",
 "4c8aba2b2e337eb6": "Design clear routes with path/query/body parameters validated automatically; master Pydantic v2 for both input and output; use Depends to share logic (DB session, auth, pagination) without repeating code; connect PostgreSQL through SQLModel/SQLAlchemy 2.0 with Alembic managing migrations; build OAuth2-standard JWT authentication; run background tasks without blocking the response; reply with streaming (SSE) for AI applications; write complete async tests; and package with Docker + Uvicorn/Gunicorn for deployment.",
-"5add6eaba90094e2": "You know Python at the level of the \"Python for Backend & AI\" course on this site (functions, classes, type hints, basic async/await). Basic SQL is recommended. You have a working PostgreSQL; Docker is the fastest way (CuongThai's Docker course covers that)."
+"4dbd8015693114b7": "Return the response immediately and run heavy work in the background.",
+"5add6eaba90094e2": "You know Python at the level of the \"Python for Backend & AI\" course on this site (functions, classes, type hints, basic async/await). Basic SQL is recommended. You have a working PostgreSQL; Docker is the fastest way (CuongThai's Docker course covers that).",
+"69bd31a189838660": "PostgreSQL, migrations, and data relationships.",
+"6d42be2f87d8727c": "Path, query, and body parameters — with automatic validation.",
+"864896a87077fd4e": "A consistent API that is safe to call from the browser.",
+"99621d6c9b2de441": "Uvicorn/Gunicorn, Dockerfile, and deploying to a VPS.",
+"aa97b1bae32829cb": "Putting it all together: routing, DB, auth, streaming, tests, and Docker.",
+"ac0b96a62ec34f81": "Server-Sent Events and incremental responses like a real AI chat.",
+"b30858330469c2cb": "How FastAPI differs from Flask/Django, and why it is the default choice for AI backends.",
+"d888bb56ff6c0bdd": "Depends() and sharing logic without duplicating code.",
+"ec6dd55395851c7a": "OAuth2PasswordBearer and JWT the FastAPI way."
 }

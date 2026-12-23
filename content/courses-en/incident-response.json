@@ -1,5 +1,20 @@
 {
 "0ff378f4aae7ca1b": "Basic Linux and command line, and you have put a website on a VPS with Docker. Recommended first: /courses/deploy-vps, /courses/observability-monitoring, /courses/linux-bash; /courses/web-security (Ch9) and /courses/postgresql are also useful. No SRE experience needed.",
+"18072b2be23a51dd": "Designing on-call schedules, paging tools, and keeping the team healthy.",
 "1cdad4f361601879": "An incident response course for people who run their own systems (Cloudflare + nginx + Ubuntu VPS + Docker + PostgreSQL) and for students who want to work in SRE/DevOps/security. What an incident is and how it differs from an ordinary bug; the NIST SP 800-61 lifecycle (preparation → detection & analysis → containment, eradication, recovery → post-incident activity); SEV levels and when to declare an incident; designing an on-call rotation and protecting the people on it; writing runbooks/playbooks that work at 3 a.m.; the Incident Command System and communicating through a status page; containing both operational and security incidents; an introduction to preserving evidence; backups and recovery with regular drills; SLOs/SLAs and error budget policy; blameless postmortems; chaos engineering and game days; analyzing public incidents (GitLab 2017, AWS S3 2017, Cloudflare 2019, Facebook 2021, CrowdStrike 2024) and real incidents on cuongthai.com itself; capstone project: a set of runbooks and an incident drill on a lab.",
-"e71b998940ca5f96": "Classify an incident's severity within minutes and know when you must declare one; take the incident commander role (even when you are alone); write runbooks/playbooks for real failures (full disk, OOM, 502 after a deploy, 429 behind a proxy, a leaked secret); contain with rollback, feature flags and read-only mode; preserve evidence before cleaning up; prove a backup can be restored with a timed drill; write status page notices and a blameless postmortem; run a game day on your own lab."
+"4fd3af01357b35cb": "Walk through an incident you handled, with numbers and lessons learned.",
+"508bdfa39479fbb7": "Who decides, who fixes, who speaks — and what to tell users.",
+"59944377a44f7cd9": "From the first signal to a solid hypothesis, without guessing.",
+"5de140506bcb2552": "When reliability becomes a number other people depend on.",
+"639f72f0cd55d27b": "Preserve the facts before cleaning up, plus the most common security playbooks.",
+"695dc858a8c4d5c5": "What an incident is, historic outages, what you will be able to do by the end, and setting up a lab for drills.",
+"76b23702ed75d4b9": "Read public postmortems and this site's own incidents like case law.",
+"a13e5e636a2c91d4": "Docs you can actually use at 3 AM, when you're running on half a brain.",
+"b552a9e31e0afa06": "Stop the bleeding first, treat the root cause second, then return to normal.",
+"bee7a03a12e6811f": "Practice before an incident hits, and break things on purpose to find weak spots.",
+"d3fec16326cdbc75": "Name it accurately, gauge severity properly, and follow an established lifecycle instead of improvising in a panic.",
+"d651b85573d3b5cc": "A backup only counts once you've practiced and timed a restore.",
+"e71b998940ca5f96": "Classify an incident's severity within minutes and know when you must declare one; take the incident commander role (even when you are alone); write runbooks/playbooks for real failures (full disk, OOM, 502 after a deploy, 429 behind a proxy, a leaked secret); contain with rollback, feature flags and read-only mode; preserve evidence before cleaning up; prove a backup can be restored with a timed drill; write status page notices and a blameless postmortem; run a game day on your own lab.",
+"f3f6980f9adb05b3": "Prepare, run the drill, and review the lessons in a lab modeled on cuongthai.com.",
+"f509812be0af3010": "Turn a bad day into lessons the whole team keeps."
 }

@@ -1,5 +1,18 @@
 {
+"0c43723a74110dd1": "What the provider handles, what you own, and how attackers see your cloud.",
 "36f049b58aef696e": "An advanced course for people who already know Docker, Linux and (at minimum) basic Kubernetes. It starts from real cloud data leaks (Capital One 2019, Tesla's Kubernetes cluster hijacked for coin mining in 2018) to understand which route real attackers take; the shared responsibility model; least-privilege IAM at the level of policies and conditions; publicly exposed S3/R2 buckets and signed URLs; secrets management, KMS and envelope encryption; image supply chain safety (Trivy/Grype scanning, distroless, signing); container runtime hardening (non-root, rootless, capabilities, seccomp, AppArmor, read-only); Kubernetes: the API server, RBAC, NetworkPolicy, Pod Security Admission, admission control with Kyverno/OPA Gatekeeper, secrets in etcd; runtime detection with Falco; CIS Benchmarks with kube-bench/docker-bench; CSPM and multi-cloud security posture; and a capstone project: hardening an entire infrastructure like cuongthai.com (Ubuntu VPS + Docker Compose + R2 + Cloudflare) and a k3s cluster running LabFlow.",
+"41f7bb6b0d10aa01": "Public buckets remain one of the most common ways data leaks.",
 "4c72cdbe0389c48e": "Explain the shared responsibility model and point out which part is yours; write least-privilege IAM policies and check them with analysis tools; find and close publicly exposed buckets; move secrets out of images and environment variables into a secrets manager; scan and sign images in CI; run containers as non-root, read-only, with capabilities dropped and seccomp/AppArmor; write RBAC, NetworkPolicy, Pod Security and Kyverno policies for a real cluster; set up Falco to catch unusual behavior; run kube-bench/docker-bench and fix findings according to CIS; prepare for CKS and the AWS Security Specialty.",
-"e6d383962af38564": "Solid Linux command line, Docker and Docker Compose, basic Kubernetes (Pod, Deployment, Service), and familiarity with one cloud (AWS or Cloudflare). Recommended first: the Docker, Kubernetes, Cloud AWS and Web Security courses."
+"4e672e78bcada0eb": "Block dangerous configurations before they run.",
+"56a559910d88652c": "Apply the entire course to infrastructure modeled after cuongthai.com and LabFlow.",
+"58eb1a1202dcb60b": "Containers are not VMs: isolation comes from the kernel, and the kernel is shared.",
+"67083dad604cc8e3": "Measure security posture against shared standards instead of gut feeling.",
+"80d878d62183db45": "IAM is the new cloud firewall.",
+"834f5aadf09452bc": "Get secrets out of code, images, and environment variables.",
+"8d9fd894d6da4f8a": "Whatever goes into an image runs on your machines.",
+"b4070f30ce500eaa": "Prepare for cloud/container security roles and related exams.",
+"bfa6b71f2ec46d0e": "Security when you no longer own the servers and applications run in containers.",
+"cf023e118bca95f6": "When upfront defenses are bypassed, spot unusual behavior.",
+"e6d383962af38564": "Solid Linux command line, Docker and Docker Compose, basic Kubernetes (Pod, Deployment, Service), and familiarity with one cloud (AWS or Cloudflare). Recommended first: the Docker, Kubernetes, Cloud AWS and Web Security courses.",
+"ebb2e6faa0d18154": "Who can talk to the API server and what they are allowed to do."
 }

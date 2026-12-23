@@ -1,5 +1,17 @@
 {
 "015c5429b755532a": "You know Node.js/Express and basic HTML/JavaScript. Take the Authentication course, Docker (to run the test app) and Git first.",
+"01c503c287e39306": "Stored, reflected, DOM XSS, and CSP.",
+"0a9c651f8cb2588b": "Your server making requests on an attacker's behalf.",
+"26041a4a42c9b2fe": "Detecting and responding to an attack.",
+"2616ae82f7247d91": "The #1 vulnerability in the OWASP Top 10.",
+"36b90c7ba83837ba": "Passwords, sessions, tokens, and multi-factor authentication.",
 "3e7577e74c65a7bd": "A web security course for developers (not a hacking course). In each chapter you understand a vulnerability, watch it happen on a deliberately vulnerable test app running in Docker on your own machine, then fix it with real Node/Express/Next.js code and write a test that stops it from coming back. It covers the OWASP Top 10 (2021/2025), API security, secrets management, security headers, the npm supply chain, and a security review process for capstone and other projects.",
-"49022a94a51ac651": "Recognize and fix SQL/NoSQL injection, XSS, CSRF, SSRF and IDOR/BOLA; store passwords correctly; manage sessions and tokens safely; configure CSP and security headers; keep secrets out of source code; audit dependencies; and answer security questions confidently in interviews."
+"49022a94a51ac651": "Recognize and fix SQL/NoSQL injection, XSS, CSRF, SSRF and IDOR/BOLA; store passwords correctly; manage sessions and tokens safely; configure CSP and security headers; keep secrets out of source code; audit dependencies; and answer security questions confidently in interviews.",
+"97c80d5db6f5f051": "Reviewing your own capstone project (or any project) and answering interview questions.",
+"9b43f9b9b06fa541": "Security mindset and a safe lab for learning.",
+"a95a0234fb880968": "API keys, .env files, and leaking secrets through Git/Docker/CI.",
+"aa7affd93c5f640c": "A \"Clinic Booking\" app with 10 planted vulnerabilities.",
+"dc028a63594d0353": "SQL, NoSQL, OS commands, and templates.",
+"f1ca3c42d6a748cc": "What the browser helps with and what it doesn't.",
+"ffa6c2ab4bfab634": "npm, lockfiles, and malicious packages."
 }

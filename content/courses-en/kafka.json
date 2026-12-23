@@ -1,5 +1,17 @@
 {
+"031c559621732a7e": "At-most-once, at-least-once, and exactly-once — what they actually mean.",
+"0ab6bc08231e0dfc": "Continuous computation over event streams.",
+"137e20406b8edb1b": "Brokers, topics, partitions, and offsets — the foundation of everything.",
+"2772eda116d76209": "Naming, choosing partition counts, and data formats.",
+"2d1919662bda110e": "Picking the right tool and giving well-grounded answers.",
 "3b1385329da8ee83": "One backend language (Java/Spring Boot or Node.js), basic SQL, basic Docker. Taking the Docker, PostgreSQL and Queues & Background Jobs courses first is recommended.",
+"460cc83ad59edee9": "Wiring Kafka into real applications.",
 "4c3b340a30ede6d2": "A Kafka course for backend developers who already know a server language (Java/Spring or Node.js), SQL and Docker. Why large systems need an event log; Kafka's history from LinkedIn to Apache; the architecture of brokers, topics, partitions, offsets and replication; producers and consumers from basics to advanced (keys, acks, batching, idempotence, transactions, rebalancing); at-most/at-least/exactly-once; schemas and the Schema Registry; Kafka Connect and CDC from PostgreSQL; Kafka Streams; operations (KRaft, monitoring, retention, compaction, security); comparison with RabbitMQ/Redis Streams/Pulsar; and a capstone project: a multi-service, event-driven ordering system.",
-"668e16860f573f06": "Explain Kafka in everyday language; run a Kafka cluster with Docker Compose; write producers/consumers in Java (Spring Boot) and Node.js; choose partition keys and the number of partitions; handle rebalancing, duplicates and ordering; achieve exactly-once when needed; use Connect to sync databases; monitor consumer lag; answer Kafka interview questions with substance."
+"6272cd0b5146571e": "Syncing databases and other systems without writing custom code.",
+"62ecc01a5c6e1940": "Multiple services talking over Kafka, running live with Docker Compose.",
+"668e16860f573f06": "Explain Kafka in everyday language; run a Kafka cluster with Docker Compose; write producers/consumers in Java (Spring Boot) and Node.js; choose partition keys and the number of partitions; handle rebalancing, duplicates and ordering; achieve exactly-once when needed; use Connect to sync databases; monitor consumer lag; answer Kafka interview questions with substance.",
+"75a93fd97c75bb60": "Reading events, dividing work, and avoiding lost or duplicate messages.",
+"d744bf6b17bd068d": "What Kafka is, what problem it was built to solve, and who needs it.",
+"e3313053fe9b300a": "Monitoring, security, scaling, and incidents.",
+"f074b0f0e3202f5a": "Writing events to Kafka the right way."
 }

@@ -1,5 +1,17 @@
 {
+"009dd8c4a2b52e97": "From virtual machines to managed platforms.",
+"528f6e395925b6a5": "Rebuild environments with code.",
+"79c5803023fc15c8": "Don't relearn the cloud — just learn where Azure differs.",
+"7a4f2fe827f18d65": "Multi-stage YAML, agents, service connections, and approvals.",
+"8bd3f47b9f4cef97": "VNets, subnets, NSGs, and exposing applications to the internet.",
 "95912ab4eb55d457": "Carry your AWS knowledge over to Azure using a comparison table you can explain yourself; set up a tenant/subscription/resource group with a budget and cost alerts; grant access with Entra ID + Azure RBAC and managed identity instead of keys; run a Node/Spring application on App Service and containers on ACR + AKS; store files in Blob Storage and secrets in Key Vault; monitor with Azure Monitor/Log Analytics; use Azure Boards and Repos like a real outsourcing team; write multi-stage Azure Pipelines YAML with approvals, deploying through a service connection without keys; rebuild the environment with Bicep or Terraform; answer DevOps interview questions about Azure and choose a certification path.",
+"9c6b4209395e6fed": "Push images and run them on Azure's Kubernetes.",
 "a5f0131635d2ef81": "A course for people who have already taken Cloud AWS on this site and are about to join a project running on Microsoft Azure, which is very common among enterprise customers, banks, and outsourcing projects built on the Microsoft ecosystem. It does not re-teach \"what the cloud is\": each chapter opens with a comparison table against the AWS services you already know (IAM ↔ Entra ID + Azure RBAC, EC2 ↔ Virtual Machines, Elastic Beanstalk/App Runner ↔ App Service, ECR ↔ Azure Container Registry, EKS ↔ AKS, S3 ↔ Blob Storage, Secrets Manager/KMS ↔ Key Vault, CloudWatch ↔ Azure Monitor) and then goes straight to where things DIFFER: the tenant–management group–subscription–resource group model, managed identity, how permissions are evaluated, VNet/NSG networking, billing, and the free account. The second half covers Azure DevOps: Repos (branch policies), Boards (work items and sprints, where many outsourcing teams receive their work), and Azure Pipelines YAML (stages/jobs/steps, agent pools, service connections that use workload identity federation instead of long-lived keys, environments with approvals, templates) deploying LabFlow to App Service and AKS. It includes Bicep and Terraform azurerm to the level where you can rebuild an environment, sourced incidents (Storm-0558, Midnight Blizzard, lessons about identity), interview questions, and the certification path AZ-900 → AZ-104 → AZ-400.",
-"de1408c167b0b7b7": "You have taken the Cloud AWS course on this site (IAM, VPC, EC2, S3, cost); GitHub Actions or Jenkins & GitLab CI (CI/CD concepts); Docker; Linux command line. A free Azure account (a card is needed for verification, so set a budget and alert RIGHT when you build the lab) and a free Azure DevOps organization."
+"b39fd72f38f6b812": "Tenants, subscriptions, resource groups — and a reference mapping table for the whole course.",
+"b8fc8dc865aa0d3a": "AZ-900, AZ-104, AZ-400, and DevOps questions about Azure.",
+"c8bfa9d59fb6beca": "Where Azure differs most from AWS.",
+"d19572c070e206e3": "Where your application's data and secrets live.",
+"de1408c167b0b7b7": "You have taken the Cloud AWS course on this site (IAM, VPC, EC2, S3, cost); GitHub Actions or Jenkins & GitLab CI (CI/CD concepts); Docker; Linux command line. A free Azure account (a card is needed for verification, so set a budget and alert RIGHT when you build the lab) and a free Azure DevOps organization.",
+"fbed5db9452925e7": "From work item to production on Azure, reproducible with code.",
+"fd7a338335040c67": "Work like a real outsourcing team."
 }

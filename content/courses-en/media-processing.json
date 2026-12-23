@@ -1,3 +1,14 @@
 {
+"1c08e2e97cf69d95": "A summary of every number measured in the course, plus a 12-question final exam.",
+"3183f0a5a7834bcb": "Four lessons on production Sharp: SVG and stored-XSS, animated images and frame traps, encoder tuning, and a checkpoint.",
+"40da45992d5b174b": "Four lessons on Sharp: its lazy pipeline model, metadata first, resizing with fit modes, and the EXIF rotation trap.",
+"4c0ca82e81f7d801": "Three lessons on real costs: CPU as the forgotten bill, measuring before optimizing, and a checkpoint.",
+"51ed67b1b913e783": "Four lessons on audio: streaming through pipes instead of temp files, EBU R128 loudness normalization (with a real bug), choosing formats, and a checkpoint.",
+"6460d2e89abbd234": "Four lessons on calling FFmpeg safely: exec vs execFile (a real RCE in this repo), extracting thumbnails, transcoding, and a checkpoint.",
+"703233949a7da7c0": "Three opening lessons on image/video/audio formats, why optimization matters, and what you can measure about quality.",
+"732a375639c81af4": "Three lessons on real-time media: how latency drives architecture, live HLS, and a checkpoint.",
+"97697637e5d17533": "Three diagnostic lessons: symptoms to root causes, silent bugs, and a checkpoint.",
+"98bbf5c3894dca67": "Three lessons on video playback: when progressive is enough, what HLS actually is, and bitrate ladders.",
+"d438780179263ffe": "Four lessons on a real pipeline: a single entry point, key design, background jobs, and a checkpoint.",
 "d4b67518e36483a1": "A Media Processing course for Node.js backends. 11 sections on Sharp (metadata, resize, WebP re-encoding, animated GIF), FFmpeg (video thumbnails, transcoding, audio decode), the pipeline pattern (upload → optimize → variants → CDN), cost management, streaming (HLS/DASH), and diagnosis. It covers fixing a real decompression bomb (100MP guard) and the mpg123 vs ffmpeg tradeoff (1.5MB vs 80MB image) from imageOptimizer.ts + audio.ts."
 }

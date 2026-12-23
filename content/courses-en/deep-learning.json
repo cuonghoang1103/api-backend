@@ -1,5 +1,16 @@
 {
+"02a2a35c7b0f9e7c": "Convolutional networks: the architecture that once dominated computer vision.",
+"2eac644a6e9bc3f3": "Automatic differentiation — the foundation of everything in PyTorch.",
+"36762af998dc14a1": "Optimizers, schedulers, and training a real network on real data.",
 "4005963d64e02171": "Understand tensors and autograd deeply enough that PyTorch is no longer a \"black box\"; write neural networks with nn.Module and a training loop from scratch; train a CNN for an image problem; understand the attention mechanism and the transformer architecture, the foundation of modern LLMs; train efficiently on GPU with mixed precision; fine-tune an existing model with LoRA/PEFT instead of retraining from scratch; run models locally and understand quantization; and package a fine-tuned model as an API that a real application can call.",
+"405604e4fabc0de4": "Using the right hardware, the right way, to train fast without running out of memory.",
+"4c7724197b799dda": "You don't always need to call a cloud API.",
+"56540a5ee4f62d2b": "When you need deep neural networks, and how to set up a GPU for this course.",
 "93147c80b3877d9f": "A Deep Learning course that goes from PyTorch fundamentals to actually fine-tuning and serving a model. Contents: tensors and autograd (the automatic differentiation mechanism underlying everything), building neural networks with nn.Module, the training loop (loss functions, optimizers, schedulers), convolutional networks (CNNs) for images, sequence models and the attention mechanism, the transformer architecture (self-attention, positional encoding, the foundation of today's LLMs), training on GPU (CUDA/MPS, mixed precision), fine-tuning existing Hugging Face models with LoRA/PEFT (more efficient than fine-tuning all parameters), running models locally (quantization, inference without the cloud), and finally putting a fine-tuned model behind a real serving API. It requires classical ML first: this course does not re-teach the train/test split or overfitting from the beginning.",
-"b1120a77a2b144b5": "You have taken CuongThai's Machine Learning Fundamentals course (train/test split, overfitting, model evaluation; this course does not re-teach them). You know Python at the level of the Python for Backend & AI course (numpy, classes, decorators). You need a GPU for fast training (NVIDIA with CUDA, or Apple Silicon with MPS); without a GPU you can still learn all the concepts and train small models on CPU, just more slowly."
+"9d3d2105f508b6f9": "The foundational architecture behind today's LLMs.",
+"a3dd67878a60996b": "From RNNs to the attention mechanism that fixes their limitations.",
+"b1120a77a2b144b5": "You have taken CuongThai's Machine Learning Fundamentals course (train/test split, overfitting, model evaluation; this course does not re-teach them). You know Python at the level of the Python for Backend & AI course (numpy, classes, decorators). You need a GPU for fast training (NVIDIA with CUDA, or Apple Silicon with MPS); without a GPU you can still learn all the concepts and train small models on CPU, just more slowly.",
+"cda00f613d1016c4": "Putting it all together: fine-tune, evaluate, and serve a working API.",
+"d78e56d7538c03c5": "nn.Module, layers, and activation functions.",
+"f315377995c2df82": "Don't train from scratch — fine-tune an existing model."
 }

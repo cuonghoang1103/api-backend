@@ -1,5 +1,20 @@
 {
+"02e23aa58154cd58": "What architecture is, its history, architecture-driven failures, and how this builds on SWD392.",
+"0b31382582aec303": "Connecting the pieces and changing a running system.",
+"0ff6d7ff58ced770": "Teams, communication, decision-making, and architecture governance without becoming an ivory tower.",
+"19eca9d27a07281b": "Four different meanings of \"event-driven\" and how to design them right.",
+"346198a75e604eb7": "Designing multi-service workflows without distributed transactions.",
+"3bdd6b4acd26d190": "Multiple deployment units — what you gain and what you pay for it.",
 "60da981cf842107e": "A course for backend developers who have taken SWD392 (UML, COMET, GoF) or equivalent and have built at least one multi-module project, and who want to design systems with reasons and defend the design in front of a panel or an employer. Architecture is the decisions that are hard to change; architecture characteristics and trade-offs; documenting and communicating with C4, ADRs and arc42; monolithic and distributed styles; clean/hexagonal/onion in Spring Boot; strategic DDD (bounded contexts, context maps, EventStorming) and tactical DDD (aggregates, value objects, domain events); event-driven design; consistency across services with sagas, outbox, CQRS and event sourcing at the design level; integration, the strangler fig, contract tests; evaluating architecture with ATAM and fitness functions; the architect's role in an organization; capstone project: design and build two bounded contexts of LabFlow AI.",
+"65421ca0f0bb4b8b": "Keep core business logic independent of frameworks, databases, and the UI.",
+"735cab024c7bc8ed": "The building blocks of a domain model inside a bounded context.",
+"775ea63fd5dcce33": "One deployment unit, multiple ways to organize what is inside.",
+"79d599954ace8e8a": "ATAM, fitness functions, technical debt, and practicing with katas.",
+"824124e85bb9af4d": "Split the system by business domain, not by database tables.",
+"9ffa95a17e421487": "From EventStorming to two running bounded contexts, with ADRs, ATAM, and fitness functions — ready for your FPT University SEP490 submission.",
+"b1f01e26040c5d17": "What architects do, architecture characteristics, and why everything is a trade-off.",
+"c888e9b827e1dcae": "Diagrams people can actually read and decisions with their rationale recorded.",
+"ddc73ba09822b19e": "Legitimate certifications and the architecture interview round.",
 "e55e3f1960177793": "Derive architecture characteristics from requirements and choose a style with reasons; draw C4 diagrams as code and write proper ADRs; build a Spring Boot application in a hexagonal layout and enforce boundaries with ArchUnit; run an EventStorming session and draw a context map; design aggregates that protect invariants; design sagas with compensation, outbox/inbox and CQRS read models; break up a monolith step by step with the strangler fig; run a shortened ATAM session; write fitness functions in CI; present and defend an architecture.",
 "ec2b86ce905f7df4": "Java/Spring Boot or Node.js/TypeScript at the level of finishing a project; SQL; basic Docker. Take these first: the Academy subject SWD392 (UML, COMET, GoF), the API Design course, System Design. Take Distributed Systems and Apache Kafka alongside or before Chapters 8–9. After this course: Cloud Architecture."
 }

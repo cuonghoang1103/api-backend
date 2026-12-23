@@ -1,5 +1,18 @@
 {
 "1bedad616268f801": "No legal knowledge is needed. Basic web programming and SQL help with the technical parts. Recommended alongside: Web Security, PostgreSQL.",
+"1c99b11019fcadb9": "Do enough, do it right, without needing a legal department.",
+"267cfa36d9a5d121": "Every column in the users table is a legal obligation.",
+"3ce99330c8145af7": "The terms every legal document uses.",
+"47c157a746c6dbb7": "Privacy is a growing profession.",
+"4b4cd3b59e1c28d5": "Legal obligations when data leaks.",
+"82c22e11d8317414": "Written so users can actually understand it, not to hide things.",
+"9776e023c76741f1": "Turning principles into engineering decisions.",
+"a6769083dbb70b09": "The international standard that many other laws draw from.",
+"a94f28020bb41477": "The part most likely to get you fined, and the easiest to get right.",
+"b7baf28480217f2a": "Apply the entire course to two realistic products.",
 "bee6d7de57c23665": "An introductory course for developers, students working on capstone projects and people who run their own websites: what personal data law says, and how to turn it into concrete technical decisions. It starts with the events that changed how the world looks at data (Cambridge Analytica in 2018, GDPR applying from 25/05/2018, published fines such as Amazon's €746 million in 2021 and Meta's €1.2 billion in 2023). You learn: personal data and sensitive data, controllers and processors; GDPR (principles, legal bases, data subject rights, DPIA, cross-border transfers, fines); the legal framework in Vietnam (the Law on Personal Data Protection No. 91/2025/QH15 and Decree 356/2025/NĐ-CP, both in force from 01/01/2026, and the Law on Cybersecurity No. 116/2025/QH15, in force from 01/07/2026; Decree 13/2023/NĐ-CP, the first such document and now replaced, is studied as history; always check the latest text); other countries' laws in passing (CCPA/CPRA, PDPA); privacy by design and its techniques (minimization, pseudonymization, anonymization, encryption, access control); cookies, analytics and consent banners; writing a readable privacy policy; retention, deletion and backups; responding to data subject requests; handling and notifying data breaches; contracts with third parties (Cloudflare, R2, email providers, LLM gateways). Capstone project: a privacy review and documentation for LabFlow AI and a website like cuongthai.com.",
+"c72b79c0197a9c23": "When your product has users outside Vietnam and the EU.",
+"d4a9eebb1c7cfbdf": "The legal framework governing products in Vietnam — always verify against the latest official text.",
+"d707f7642b0dd47d": "The engineering side: making user rights actually work.",
 "e6da591b8403e840": "Identify personal and sensitive data in your own database; build a record of processing activities; choose a legal basis for each purpose; design features with privacy by design; build cookie banners and analytics correctly; write a clear privacy policy; implement data export and account deletion that really deletes; set retention periods and automatic deletion in PostgreSQL; write a short DPIA for a risky feature (AI, cameras, location tracking); prepare a breach notification procedure; know when to ask a lawyer."
 }

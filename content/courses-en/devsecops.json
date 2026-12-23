@@ -1,5 +1,18 @@
 {
+"033492d29f02b93f": "Security rules written as code, checked automatically and versioned.",
 "121b3597ac8c8991": "Git, one backend language (Java/Spring Boot or Node.js), basic Docker, basic GitHub Actions. Recommended first: Web Security, GitHub Actions, Docker, Testing.",
+"220f969e23be0dd3": "Most of the code running in your app wasn't written by you.",
+"59e3a5d2a8e48a34": "CI has permission to deploy to prod — it's the highest-value target.",
+"5b2dbf551a5d2033": "Find security bugs in source code without running it.",
+"5b622218e323cbb2": "Scan configuration before it becomes infrastructure.",
 "64ad7eabc1aa3547": "A course for developers and DevOps engineers who want security to be part of every commit instead of a final check. It starts from real supply chain attacks (SolarWinds 2020, Codecov 2021, Log4Shell 2021, xz-utils 2024, the hijacked tj-actions/changed-files action in 2025) to understand why the pipeline itself is the target. You learn the shift-left model and the secure development lifecycle; pre-commit and secret scanning (gitleaks, trufflehog, push protection); SAST (Semgrep, CodeQL, SpotBugs/Find Security Bugs for Java); SCA (Dependabot, Renovate, OSV-Scanner, Snyk) and assessing exploitability; image and IaC scanning (Trivy, Checkov, tfsec/Trivy config, kube-linter); DAST with OWASP ZAP on a temporary environment; SBOMs (CycloneDX, SPDX, Syft) and VEX; signing artifacts and images with Sigstore/cosign and SLSA provenance attestation; policy as code (OPA/Conftest); hardening GitHub Actions itself (least privilege, OIDC, pinning actions by SHA, runners, pull_request_target); vulnerability management, patch SLAs, measurement and culture. Capstone project: build a complete DevSecOps pipeline for LabFlow (Spring Boot + React) and a Node.js backend like cuongthai.com.",
-"b0e58e1feb6d1602": "Design a pipeline with a security gate at every stage; block secrets before they enter Git; run and tune Semgrep/CodeQL and write your own Semgrep rules; triage dependency alerts by exploitability (EPSS, KEV, reachability); scan images and Terraform/Kubernetes in CI; run ZAP baseline/API scans safely; generate SBOMs, sign images with keyless cosign and verify signatures at deploy time; reach an SLSA build level with provenance; write Conftest policies; harden GitHub Actions following OpenSSF Scorecard recommendations; set patch SLAs and measure progress."
+"71545266d38a485f": "The map: what to check, where to check it, and whether to block or just alert.",
+"7dc24d3c3fe21b9c": "Preparing for AppSec/DevSecOps roles.",
+"8ad0edd66573306e": "Turn alerts into work that actually gets done.",
+"96d0356dce871965": "Block secrets before they enter Git, and know what to do once one leaks.",
+"a2bc8b9e289bc94e": "Wire every security gate into two projects modeled on real infrastructure.",
+"b0e58e1feb6d1602": "Design a pipeline with a security gate at every stage; block secrets before they enter Git; run and tune Semgrep/CodeQL and write your own Semgrep rules; triage dependency alerts by exploitability (EPSS, KEV, reachability); scan images and Terraform/Kubernetes in CI; run ZAP baseline/API scans safely; generate SBOMs, sign images with keyless cosign and verify signatures at deploy time; reach an SLSA build level with provenance; write Conftest policies; harden GitHub Actions following OpenSSF Scorecard recommendations; set patch SLAs and measure progress.",
+"b783e3e9f06e7339": "Attack the running application — in your own environment.",
+"c18fbfdc421e5394": "When you ship every day, end-of-cycle security reviews can no longer keep up.",
+"e95caee029543fc5": "Prove that what's running is what you built."
 }

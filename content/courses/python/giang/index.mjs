@@ -7,6 +7,11 @@ import py_01_2 from './py-01-2.mjs';
 import py_01_3 from './py-01-3.mjs';
 import py_01_4 from './py-01-4.mjs';
 import py_01_5 from './py-01-5.mjs';
+import py_02_1 from './py-02-1.mjs';
+import py_02_2 from './py-02-2.mjs';
+import py_02_3 from './py-02-3.mjs';
+import py_02_4 from './py-02-4.mjs';
+import py_02_5 from './py-02-5.mjs';
 
 export const GIANG = {
   'py-0-1-cai-dat': py_00_1,
@@ -17,4 +22,9 @@ export const GIANG = {
   'py-1-3-dieu-kien': py_01_3,
   'py-1-4-vong-lap': py_01_4,
   'py-1-5-lab': py_01_5,
+  'py-2-1-ham': py_02_1,
+  'py-2-2-scope': py_02_2,
+  'py-2-3-module': py_02_3,
+  'py-2-4-package': py_02_4,
+  'py-2-5-lab': py_02_5,
 };

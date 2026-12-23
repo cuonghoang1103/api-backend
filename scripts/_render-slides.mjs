@@ -128,6 +128,9 @@ for (const [i, s] of slides.entries()) {
     const { de, ra } = await page.evaluate(doBia);
     if (de.length || ra.length) { console.error(`\n✗ bìa ${deck.key}: ${[...de, ...ra.map((t) => `«${t}» lọt ra ngoài khung`)].join(' ; ')}. Rút tiêu đề hoặc xem scripts/slides-src/_bia-voi.mjs`); process.exitCode = 1; }
   }
+  const tran = await page.evaluate(() => { const nd = document.querySelector('.pg .nd'), w = nd?.querySelector('.tst-fit'); if (!w) return ''; const a = nd.getBoundingClientRect(), b = w.getBoundingClientRect(); if (b.top < a.top - 1 || b.bottom > a.bottom + 1) return `tràn dọc ${Math.round(b.height)} > ${Math.round(a.height)}`;
+    for (const p of w.querySelectorAll('pre')) { const m = p.getBoundingClientRect().right + 1, r = document.createRange(); for (const l of p.querySelectorAll('.ln,.pl')) { r.selectNodeContents(l); if (r.getBoundingClientRect().right > m) return `mã bị cắt: ${l.textContent.slice(0, 60)}`; } } return ''; });
+  if (tran) console.warn(`⚠ ${deck.key} slide ${i + 1}: ${tran}`);
   const png = await page.screenshot({ type: 'png' });
   const file = path.join(outDir, String(i + 1).padStart(3, '0') + '.webp');
   await sharp(png).resize(W, H).webp({ quality: 92 }).toFile(file);

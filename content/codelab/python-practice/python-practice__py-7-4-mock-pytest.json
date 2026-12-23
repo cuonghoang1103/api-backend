@@ -1,0 +1,207 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-7-4-mock-pytest",
+  "lesson": {
+    "course": "python",
+    "slug": "py-7-4-mock-pytest"
+  },
+  "exercises": [
+    {
+      "title": "Test the night job in daylight",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "monkeypatch",
+        "fixture",
+        "where to patch"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p><code>night.py</code> asks the clock, the environment and the chat. You may not change it. Write <code>test_night.py</code> so that the tests give the same result on every day and on every computer, and never call the real chat (it raises an error).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Green with the correct version, also when <code>LIMIT=99</code> stands in the environment from outside.</li>\n  <li>Red if: the alarm already comes at exactly the limit; <code>LIMIT</code> is ignored; the text or the room is wrong; the job asks for another day than today; the result is not returned.</li>\n  <li>After the tests the environment is as before.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>night.py</code> hỏi đồng hồ, biến môi trường và phòng chat. Bạn không được sửa nó. Hãy viết <code>test_night.py</code> sao cho test ra cùng kết quả vào bất kỳ ngày nào, trên bất kỳ máy nào, và không bao giờ gọi phòng chat thật (nó ném lỗi).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Xanh với bản đúng, kể cả khi bên ngoài đã đặt sẵn <code>LIMIT=99</code>.</li>\n  <li>Đỏ khi: vừa đúng hạn mức đã báo động; <code>LIMIT</code> bị bỏ qua; sai câu chữ hoặc sai phòng; hỏi nhầm ngày khác hôm nay; không trả về kết quả.</li>\n  <li>Test xong thì biến môi trường trở về như cũ.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+          "output": "0"
+        },
+        {
+          "input": "import os\nos.environ[\"LIMIT\"] = \"99\"\n(int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"])), os.environ.get(\"LIMIT\"), \"CHAT_ROOM\" in os.environ)",
+          "output": "(0, '99', False)"
+        },
+        {
+          "input": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+          "output": "1"
+        }
+      ],
+      "hintsJson": [
+        "<code>night.py</code> has copied the name with <code>from chat import alert</code>. Which place do you have to patch?|||<code>night.py</code> đã chép cái tên bằng <code>from chat import alert</code>. Vậy phải vá ở đâu?",
+        "One fixture for the false clock, the room and a list of the alarms.|||Một fixture lo đồng hồ giả, phòng chat và list các lời báo.",
+        "<code>monkeypatch.delenv(\"LIMIT\", raising=False)</code> makes sure that the default is tested.|||<code>monkeypatch.delenv(\"LIMIT\", raising=False)</code> bảo đảm bạn đang thử đúng giá trị mặc định."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "test_night.py",
+          "language": "python",
+          "code": "import night\n\n\ndef test_nightly():\n    assert night.nightly(lambda day: 50) == 50\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "test_night.py",
+          "language": "python",
+          "code": "from datetime import date\n\nimport night\nimport pytest\n\n\n@pytest.fixture\ndef alerts(monkeypatch):\n    sent = []\n    monkeypatch.setenv(\"CHAT_ROOM\", \"ops\")\n    monkeypatch.delenv(\"LIMIT\", raising=False)\n    monkeypatch.setattr(\"night.today\", lambda: date(2026, 12, 5))\n    monkeypatch.setattr(\"night.alert\", lambda room, text: sent.append((room, text)))\n    return sent\n\n\ndef test_a_weak_day_raises_the_alarm(alerts):\n    assert night.nightly(lambda day: 9) == 9\n    assert alerts == [(\"ops\", \"only 9 orders on 05/12\")]\n\n\ndef test_exactly_the_limit_is_fine(alerts):\n    assert night.nightly(lambda day: 10) == 10\n    assert alerts == []\n\n\ndef test_the_limit_can_be_set(alerts, monkeypatch):\n    monkeypatch.setenv(\"LIMIT\", \"3\")\n    night.nightly(lambda day: 5)\n    assert alerts == []\n\n\ndef test_asks_for_today(alerts):\n    asked = []\n    night.nightly(lambda day: asked.append(day) or 50)\n    assert asked == [date(2026, 12, 5)]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three things from outside, three small replacements, all given back automatically. If you were allowed to change <code>night.py</code>, clock and sender would become parameters, and half of the fixture would disappear.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba thứ từ bên ngoài, ba món thay thế nhỏ, tất cả tự trả lại. Nếu được sửa <code>night.py</code> thì đồng hồ và người gửi nên thành tham số, và một nửa fixture sẽ biến mất.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "test_night.py",
+        "goi": [
+          "pytest"
+        ],
+        "tepDe": {
+          "night.py": "import os\nfrom datetime import date\n\nfrom chat import alert\n\n\ndef today():\n    return date.today()\n\n\ndef nightly(count_orders):\n    \"\"\"Asks for the number of orders of today and raises the alarm in the room\n    CHAT_ROOM if there are fewer than LIMIT (default 10). Returns the number.\"\"\"\n    count = count_orders(today())\n    limit = int(os.environ.get(\"LIMIT\", \"10\"))\n    if count < limit:\n        alert(os.environ[\"CHAT_ROOM\"], f\"only {count} orders on {today():%d/%m}\")\n    return count\n",
+          "chat.py": "def alert(room, text):\n    raise RuntimeError(\"the real chat was called\")\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the correct version is green",
+              "vi": "bản đúng thì xanh"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a foreign LIMIT outside, and nothing left behind",
+              "vi": "bên ngoài có sẵn LIMIT, và không để lại dấu vết"
+            },
+            "goi": "(int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"])), os.environ.get(\"LIMIT\"), \"CHAT_ROOM\" in os.environ)",
+            "truoc": "import os\nos.environ[\"LIMIT\"] = \"99\"",
+            "mongDoi": "(0, '99', False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: alarm at exactly the limit",
+              "vi": "bắt được: đúng hạn mức đã báo động"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+            "tepThem": {
+              "night.py": "import os\nfrom datetime import date\n\nfrom chat import alert\n\n\ndef today():\n    return date.today()\n\n\ndef nightly(count_orders):\n    \"\"\"Asks for the number of orders of today and raises the alarm in the room\n    CHAT_ROOM if there are fewer than LIMIT (default 10). Returns the number.\"\"\"\n    count = count_orders(today())\n    limit = int(os.environ.get(\"LIMIT\", \"10\"))\n    if count <= limit:\n        alert(os.environ[\"CHAT_ROOM\"], f\"only {count} orders on {today():%d/%m}\")\n    return count\n"
+            },
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: LIMIT is ignored",
+              "vi": "bắt được: bỏ qua LIMIT"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+            "tepThem": {
+              "night.py": "import os\nfrom datetime import date\n\nfrom chat import alert\n\n\ndef today():\n    return date.today()\n\n\ndef nightly(count_orders):\n    \"\"\"Asks for the number of orders of today and raises the alarm in the room\n    CHAT_ROOM if there are fewer than LIMIT (default 10). Returns the number.\"\"\"\n    count = count_orders(today())\n    limit = 10\n    if count < limit:\n        alert(os.environ[\"CHAT_ROOM\"], f\"only {count} orders on {today():%d/%m}\")\n    return count\n"
+            },
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: wrong day in the text",
+              "vi": "bắt được: sai ngày trong câu báo"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+            "tepThem": {
+              "night.py": "import os\nfrom datetime import date\n\nfrom chat import alert\n\n\ndef today():\n    return date.today()\n\n\ndef nightly(count_orders):\n    \"\"\"Asks for the number of orders of today and raises the alarm in the room\n    CHAT_ROOM if there are fewer than LIMIT (default 10). Returns the number.\"\"\"\n    count = count_orders(today())\n    limit = int(os.environ.get(\"LIMIT\", \"10\"))\n    if count < limit:\n        alert(os.environ[\"CHAT_ROOM\"], f\"only {count} orders on {today():%m/%d}\")\n    return count\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: wrong room",
+              "vi": "bắt được: sai phòng"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+            "tepThem": {
+              "night.py": "import os\nfrom datetime import date\n\nfrom chat import alert\n\n\ndef today():\n    return date.today()\n\n\ndef nightly(count_orders):\n    \"\"\"Asks for the number of orders of today and raises the alarm in the room\n    CHAT_ROOM if there are fewer than LIMIT (default 10). Returns the number.\"\"\"\n    count = count_orders(today())\n    limit = int(os.environ.get(\"LIMIT\", \"10\"))\n    if count < limit:\n        alert(\"general\", f\"only {count} orders on {today():%d/%m}\")\n    return count\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: asks for yesterday",
+              "vi": "bắt được: hỏi ngày hôm qua"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+            "tepThem": {
+              "night.py": "import os\nfrom datetime import date\n\nfrom chat import alert\n\n\ndef today():\n    return date.today()\n\n\ndef nightly(count_orders):\n    \"\"\"Asks for the number of orders of today and raises the alarm in the room\n    CHAT_ROOM if there are fewer than LIMIT (default 10). Returns the number.\"\"\"\n    count = count_orders(date.fromordinal(today().toordinal() - 1))\n    limit = int(os.environ.get(\"LIMIT\", \"10\"))\n    if count < limit:\n        alert(os.environ[\"CHAT_ROOM\"], f\"only {count} orders on {today():%d/%m}\")\n    return count\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "caught: returns nothing",
+              "vi": "bắt được: không trả về gì"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+            "tepThem": {
+              "night.py": "import os\nfrom datetime import date\n\nfrom chat import alert\n\n\ndef today():\n    return date.today()\n\n\ndef nightly(count_orders):\n    \"\"\"Asks for the number of orders of today and raises the alarm in the room\n    CHAT_ROOM if there are fewer than LIMIT (default 10). Returns the number.\"\"\"\n    count = count_orders(today())\n    limit = int(os.environ.get(\"LIMIT\", \"10\"))\n    if count < limit:\n        alert(os.environ[\"CHAT_ROOM\"], f\"only {count} orders on {today():%d/%m}\")\n"
+            },
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another correct version, written differently: green",
+              "vi": "một bản đúng khác, viết kiểu khác: xanh"
+            },
+            "goi": "int(__import__(\"pytest\").main([\"-q\", \"-p\", \"no:cacheprovider\", \"test_night.py\"]))",
+            "tepThem": {
+              "night.py": "import os\nfrom datetime import date\n\nfrom chat import alert\n\n\ndef today():\n    return date.today()\n\n\ndef nightly(count_orders):\n    day = today()\n    count = count_orders(day)\n    if count >= int(os.getenv(\"LIMIT\") or 10):\n        return count\n    text = \"only {} orders on {}\".format(count, day.strftime(\"%d/%m\"))\n    alert(os.environ[\"CHAT_ROOM\"], text)\n    return count\n"
+            },
+            "mongDoi": "0",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking the source text of <code>night.py</code>: green today, red after the first harmless clean-up.|||Kiểm nguyên văn mã của <code>night.py</code>: hôm nay xanh, dọn mã một cái là đỏ."
+        },
+        {
+          "loi": "<code>monkeypatch.setattr(\"chat.alert\", …)</code>: <code>night</code> still holds the real one.|||<code>monkeypatch.setattr(\"chat.alert\", …)</code>: <code>night</code> vẫn giữ hàm thật."
+        },
+        {
+          "loi": "<code>os.environ[\"LIMIT\"] = \"3\"</code> in the test: it stays there for all tests that follow.|||Ghi <code>os.environ[\"LIMIT\"] = \"3\"</code> trong test: nó nằm lại cho mọi test phía sau."
+        },
+        {
+          "loi": "5 May as the false day: <code>05/05</code> hides that day and month are swapped.|||Lấy ngày giả là 5/5: <code>05/05</code> che mất chuyện đảo ngày và tháng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

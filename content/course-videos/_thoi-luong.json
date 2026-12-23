@@ -4768,5 +4768,22 @@
 "videos/bai-giang/web-foundations/15-browser-internals/15-02-loi-la-mot-phan-cua-thiet-ke-ce91d43d.mp4": {"giay":865,"kichThuoc":74141068,"etag":"95aa8b98d4b74a9c47eaffc74a8c0238","do":"2026-12-22"},
 "videos/bai-giang/web-foundations/15-browser-internals/15-03-iterable-va-generator-f3ce5443.mp4": {"giay":855,"kichThuoc":67941056,"etag":"3a585c7e3fae81c4287b0136163cc9d8","do":"2026-12-22"},
 "videos/bai-giang/web-foundations/15-browser-internals/15-04-bo-nho-va-ro-ri-90a8fb8f.mp4": {"giay":757,"kichThuoc":66588861,"etag":"f5bf384bbce0dd354fd8e154a82dbade","do":"2026-12-22"},
-"videos/bai-giang/web-foundations/15-browser-internals/15-05-ngay-gio-va-mui-gio-383e245e.mp4": {"giay":771,"kichThuoc":65613082,"etag":"e52b249eaf9d2e33553b191727e0629f","do":"2026-12-22"}
+"videos/bai-giang/web-foundations/15-browser-internals/15-05-ngay-gio-va-mui-gio-383e245e.mp4": {"giay":771,"kichThuoc":65613082,"etag":"e52b249eaf9d2e33553b191727e0629f","do":"2026-12-22"},
+"videos/bai-giang/azure-devops/03-mang-azure/03-02-private-va-service-endpoint-ce1c91a2.mp4": {"giay":1560,"kichThuoc":159971820,"etag":"5fd536ce283eec1db9fb1790760c105b","do":"2026-12-23"},
+"videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-03-plugin-phu-thuoc-canh-bao-80182b58.mp4": {"giay":1990,"kichThuoc":401607249,"etag":"c2ce83955301931f66bbed6e6c89eb9e","do":"2026-12-23"},
+"videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-05-quyen-477ac3a1.mp4": {"giay":1630,"kichThuoc":345442605,"etag":"cc23e8acccbc396c1f608881483434e6","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-03-ephemeral-7b62d48b.mp4": {"giay":1430,"kichThuoc":101253442,"etag":"a9d2a9489c9416e071551d7e55f9b50d","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-05-lab-ca-truc-8f3b423c.mp4": {"giay":1771,"kichThuoc":116091574,"etag":"7c6176a6662e1a3e7d0987c25e536fb5","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-04-chung-chi-108ff8c4.mp4": {"giay":1756,"kichThuoc":116408807,"etag":"7026e2db1346124ccdf83a64068439d6","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-01-chuyen-doi-9c7e2e0f.mp4": {"giay":1455,"kichThuoc":109298282,"etag":"ad1f157c9ba96cc4bc0316b1fb819abb","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-04-tong-ket-9b3a88e4.mp4": {"giay":1822,"kichThuoc":119583487,"etag":"0ed5abbe5e93909f33d6db526d7c3f85","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-01-crd-bbfedca1.mp4": {"giay":1655,"kichThuoc":136423861,"etag":"5d82f052829baefb21ce44bfe3225231","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-02-operator-457d421f.mp4": {"giay":1735,"kichThuoc":117210648,"etag":"63d3bc1b61800db12b468992f94dc554","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-03-service-mesh-3b274fd2.mp4": {"giay":1514,"kichThuoc":110004950,"etag":"1af17a005c24ac3ebe72037bfcb35121","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-04-mesh-hay-khong-af434ec3.mp4": {"giay":1476,"kichThuoc":100672552,"etag":"905a720a8398546af62806ef323a0084","do":"2026-12-23"},
+"videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-05-lab-c1c7ea19.mp4": {"giay":1382,"kichThuoc":91983621,"etag":"b2da6169ad426918284889e0918cf21c","do":"2026-12-23"},
+"videos/bai-giang/oop-with-java-lab/21-phan-b-kien-truc-9-package/21-05-utils-constants-main-3c9bc76a.mp4": {"giay":897,"kichThuoc":74310931,"etag":"0d22a27e771eb6865d5dfb8d443b4412","do":"2026-12-23"},
+"videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/08-ef-core/08-01-ef-core-data-access-34279604.mp4": {"giay":1424,"kichThuoc":111813192,"etag":"27ed00510dc39ba83b9ebe24292dc917","do":"2026-12-23"},
+"videos/bai-giang/python/00-vi-sao-python/00-05-js-sang-python-0e6ad0f2.mp4": {"giay":645,"kichThuoc":40845763,"etag":"0d1c592575be68dfb4dfe233918f660b","do":"2026-12-23"},
+"videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-02-hai-ty-le-09077d61.mp4": {"giay":870,"kichThuoc":57638774,"etag":"734a94a13d9e1865b14fc6646abf90db","do":"2026-12-23"}
 }

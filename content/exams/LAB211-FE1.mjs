@@ -7,7 +7,7 @@ export default {
       kind: 'FE',
       code: 'FE1',
       source: 'SAMPLE',
-      title: 'Luyện tập 54 bài Code Lab|||Practice — 54 Code Lab exercises',
+      title: 'Practice — 54 Code Lab exercises|||Luyện tập 54 bài Code Lab',
       description:
         '<div class="ml-en"><p>All 54 exercises from the LAB211 Code Lab track, one per question. Untimed practice room with CuongMini AI hints and per-question discussion.</p></div>' +
         '<div class="ml-vi"><p>Toàn bộ 54 bài trong Code Lab LAB211, mỗi bài 1 câu. Phòng luyện không tính giờ, có CuongMini gợi ý và bình luận theo từng câu.</p></div>',

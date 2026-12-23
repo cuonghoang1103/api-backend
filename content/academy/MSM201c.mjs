@@ -133,9 +133,9 @@ const c1 = doc('msm201c-1-1-ecosystem', '1.1 — The Meta ecosystem|||1.1 — H�
   ]]);
 
 const c1q = quiz('msm201c-quiz-1', 'Quiz 1 — Meta ecosystem|||Quiz 1 — Hệ sinh thái Meta', [
-  { id: 'q1', question: 'Nền tảng nào của Meta ưu tiên hình ảnh, mạnh cho thương hiệu/lifestyle và nhà sáng tạo?|||Which Meta platform is visual-first, strong for brand/lifestyle and creators?', options: ['WhatsApp', 'Instagram', 'Messenger', 'Threads'], correctIndex: 1, explanation: 'Instagram ưu tiên hình ảnh (Reels/Stories/feed), mạnh cho thương hiệu và creator.' },
-  { id: 'q2', question: 'Công cụ nào quản mọi nền tảng Meta từ một chỗ?|||Which tool manages all Meta platforms in one place?', options: ['Meta Business Suite', 'Google Analytics', 'Canva', 'Notion'], correctIndex: 0, explanation: 'Business Suite là bảng điều khiển hợp nhất cho Trang, nội dung và quảng cáo.' },
-  { id: 'q3', question: 'Nền tảng nào hợp nhất cho quảng cáo click-to-message và chatbot chăm sóc khách?|||Which platform best fits click-to-message ads and support chatbots?', options: ['Marketplace|||Marketplace', 'Threads', 'Messenger', 'Reels'], correctIndex: 2, explanation: 'Messenger dành cho hội thoại 1:1, click-to-Messenger và chatbot.' },
+  { id: 'q1', question: 'Which Meta platform is visual-first, strong for brand/lifestyle and creators?|||Nền tảng nào của Meta ưu tiên hình ảnh, mạnh cho thương hiệu/lifestyle và nhà sáng tạo?', options: ['WhatsApp', 'Instagram', 'Messenger', 'Threads'], correctIndex: 1, explanation: 'Instagram ưu tiên hình ảnh (Reels/Stories/feed), mạnh cho thương hiệu và creator.' },
+  { id: 'q2', question: 'Which tool manages all Meta platforms in one place?|||Công cụ nào quản mọi nền tảng Meta từ một chỗ?', options: ['Meta Business Suite', 'Google Analytics', 'Canva', 'Notion'], correctIndex: 0, explanation: 'Business Suite là bảng điều khiển hợp nhất cho Trang, nội dung và quảng cáo.' },
+  { id: 'q3', question: 'Which platform best fits click-to-message ads and support chatbots?|||Nền tảng nào hợp nhất cho quảng cáo click-to-message và chatbot chăm sóc khách?', options: ['Marketplace|||Marketplace', 'Threads', 'Messenger', 'Reels'], correctIndex: 2, explanation: 'Messenger dành cho hội thoại 1:1, click-to-Messenger và chatbot.' },
 ]);
 
 const c2 = doc('msm201c-2-1-content-strategy', '2.1 — Content strategy on Meta|||2.1 — Chiến lược nội dung Meta',
@@ -172,9 +172,9 @@ const c2 = doc('msm201c-2-1-content-strategy', '2.1 — Content strategy on Meta
   ]]);
 
 const c2q = quiz('msm201c-quiz-2', 'Quiz 2 — Content strategy|||Quiz 2 — Chiến lược nội dung', [
-  { id: 'q1', question: 'Content pillar là gì?|||What is a content pillar?', options: ['Một quảng cáo trả phí|||A paid ad', '3–5 chủ đề lặp lại giữ nội dung nhất quán|||3–5 recurring themes keeping content consistent', 'Một chỉ số đo lường|||A measurement metric', 'Một loại đối tượng|||An audience type'], correctIndex: 1, explanation: 'Trụ nội dung là các chủ đề lặp lại giữ output nhất quán, đúng thương hiệu.' },
-  { id: 'q2', question: 'Format nào tốt nhất cho tiếp cận organic và tìm đối tượng mới?|||Which format is best for organic reach and new audiences?', options: ['Reels', 'Stories', 'Ảnh feed tĩnh|||Static feed photo', 'Ghim (pin)|||Pinned post'], correctIndex: 0, explanation: 'Reels là format tiếp cận organic mạnh nhất hiện nay của Meta.' },
-  { id: 'q3', question: 'Thuật toán feed/Reels của Meta chủ yếu thưởng cho điều gì?|||What does the Meta feed/Reels algorithm mainly reward?', options: ['Thứ tự thời gian đăng|||Chronological order', 'Số ký tự trong caption|||Caption length', 'Tương tác có ý nghĩa: xem/lưu/chia sẻ/bình luận|||Meaningful engagement: watch/save/share/comment', 'Số hashtag|||Number of hashtags'], correctIndex: 2, explanation: 'Xếp hạng dựa trên tương tác có ý nghĩa và mức độ dự đoán người xem thích.' },
+  { id: 'q1', question: 'What is a content pillar?|||Content pillar là gì?', options: ['A paid ad|||Một quảng cáo trả phí', '3–5 recurring themes keeping content consistent|||3–5 chủ đề lặp lại giữ nội dung nhất quán', 'A measurement metric|||Một chỉ số đo lường', 'An audience type|||Một loại đối tượng'], correctIndex: 1, explanation: 'Trụ nội dung là các chủ đề lặp lại giữ output nhất quán, đúng thương hiệu.' },
+  { id: 'q2', question: 'Which format is best for organic reach and new audiences?|||Format nào tốt nhất cho tiếp cận organic và tìm đối tượng mới?', options: ['Reels', 'Stories', 'Static feed photo|||Ảnh feed tĩnh', 'Pinned post|||Ghim (pin)'], correctIndex: 0, explanation: 'Reels là format tiếp cận organic mạnh nhất hiện nay của Meta.' },
+  { id: 'q3', question: 'What does the Meta feed/Reels algorithm mainly reward?|||Thuật toán feed/Reels của Meta chủ yếu thưởng cho điều gì?', options: ['Chronological order|||Thứ tự thời gian đăng', 'Caption length|||Số ký tự trong caption', 'Meaningful engagement: watch/save/share/comment|||Tương tác có ý nghĩa: xem/lưu/chia sẻ/bình luận', 'Number of hashtags|||Số hashtag'], correctIndex: 2, explanation: 'Xếp hạng dựa trên tương tác có ý nghĩa và mức độ dự đoán người xem thích.' },
 ]);
 
 const c3 = doc('msm201c-3-1-pages-community', '3.1 — Pages & community management|||3.1 — Trang & quản trị cộng đồng',
@@ -209,9 +209,9 @@ const c3 = doc('msm201c-3-1-pages-community', '3.1 — Pages & community managem
   ]]);
 
 const c3q = quiz('msm201c-quiz-3', 'Quiz 3 — Pages & community|||Quiz 3 — Trang & cộng đồng', [
-  { id: 'q1', question: 'Điều kiện bắt buộc để chạy quảng cáo Meta là gì?|||What is required to run Meta ads?', options: ['Một Facebook Page|||A Facebook Page', 'Một website riêng|||A separate website', '10.000 người theo dõi|||10,000 followers', 'Tài khoản Threads|||A Threads account'], correctIndex: 0, explanation: 'Phải có một Facebook Page mới chạy được quảng cáo Meta.' },
-  { id: 'q2', question: 'Loại tài khoản Instagram nào mở khoá Insights và quảng bá quảng cáo?|||Which Instagram account type unlocks Insights and ad promotion?', options: ['Tài khoản cá nhân|||Personal account', 'Tài khoản business/creator|||Business/creator account', 'Tài khoản riêng tư|||Private account', 'Tài khoản khách|||Guest account'], correctIndex: 1, explanation: 'Chuyển sang business/creator mới có Insights, nút liên hệ, shopping và quảng cáo.' },
-  { id: 'q3', question: 'Quản trị cộng đồng chủ yếu làm gì?|||What does community management mainly involve?', options: ['Mua quảng cáo|||Buying ads', 'Trả lời, kiểm duyệt & nuôi dưỡng đối tượng|||Replying, moderating & nurturing the audience', 'Thiết kế logo|||Designing logos', 'Viết mã website|||Coding a website'], correctIndex: 1, explanation: 'Đó là việc hằng ngày trả lời, kiểm duyệt, nuôi cộng đồng để biến follower thành fan.' },
+  { id: 'q1', question: 'What is required to run Meta ads?|||Điều kiện bắt buộc để chạy quảng cáo Meta là gì?', options: ['A Facebook Page|||Một Facebook Page', 'A separate website|||Một website riêng', '10,000 followers|||10.000 người theo dõi', 'A Threads account|||Tài khoản Threads'], correctIndex: 0, explanation: 'Phải có một Facebook Page mới chạy được quảng cáo Meta.' },
+  { id: 'q2', question: 'Which Instagram account type unlocks Insights and ad promotion?|||Loại tài khoản Instagram nào mở khoá Insights và quảng bá quảng cáo?', options: ['Personal account|||Tài khoản cá nhân', 'Business/creator account|||Tài khoản business/creator', 'Private account|||Tài khoản riêng tư', 'Guest account|||Tài khoản khách'], correctIndex: 1, explanation: 'Chuyển sang business/creator mới có Insights, nút liên hệ, shopping và quảng cáo.' },
+  { id: 'q3', question: 'What does community management mainly involve?|||Quản trị cộng đồng chủ yếu làm gì?', options: ['Buying ads|||Mua quảng cáo', 'Replying, moderating & nurturing the audience|||Trả lời, kiểm duyệt & nuôi dưỡng đối tượng', 'Designing logos|||Thiết kế logo', 'Coding a website|||Viết mã website'], correctIndex: 1, explanation: 'Đó là việc hằng ngày trả lời, kiểm duyệt, nuôi cộng đồng để biến follower thành fan.' },
 ]);
 
 const c4 = doc('msm201c-4-1-business-suite', '4.1 — Meta Business Suite & management|||4.1 — Meta Business Suite & quản lý',
@@ -246,9 +246,9 @@ const c4 = doc('msm201c-4-1-business-suite', '4.1 — Meta Business Suite & mana
   ]]);
 
 const c4q = quiz('msm201c-quiz-4', 'Quiz 4 — Business Suite|||Quiz 4 — Business Suite', [
-  { id: 'q1', question: 'Lớp nào giữ tài sản doanh nghiệp và kiểm soát quyền truy cập?|||Which layer holds business assets and controls access?', options: ['Business Manager', 'Ads Library', 'Reels', 'Marketplace'], correctIndex: 0, explanation: 'Business Manager là lớp sở hữu & phân quyền cho mọi tài sản.' },
-  { id: 'q2', question: 'Nguyên tắc phân quyền đúng khi giao việc là gì?|||What is the right principle when assigning access?', options: ['Cấp admin cho mọi người|||Give everyone admin', 'Chia sẻ mật khẩu cá nhân|||Share personal passwords', 'Quyền tối thiểu theo tác vụ/tài sản|||Least privilege by task/asset', 'Không cấp quyền cho ai|||Grant no one access'], correctIndex: 2, explanation: 'Cấp quyền tối thiểu theo tác vụ và tài sản; mời đối tác bằng Business ID.' },
-  { id: 'q3', question: 'Công cụ nào để hẹn giờ đăng Reels/bài trên cả Facebook & Instagram?|||Which tool schedules Reels/posts across Facebook & Instagram?', options: ['Planner trong Business Suite|||The Planner in Business Suite', 'Ads Manager billing', 'Pixel Helper', 'Threads'], correctIndex: 0, explanation: 'Planner của Business Suite lên lịch nội dung đa nền tảng cùng lúc.' },
+  { id: 'q1', question: 'Which layer holds business assets and controls access?|||Lớp nào giữ tài sản doanh nghiệp và kiểm soát quyền truy cập?', options: ['Business Manager', 'Ads Library', 'Reels', 'Marketplace'], correctIndex: 0, explanation: 'Business Manager là lớp sở hữu & phân quyền cho mọi tài sản.' },
+  { id: 'q2', question: 'What is the right principle when assigning access?|||Nguyên tắc phân quyền đúng khi giao việc là gì?', options: ['Give everyone admin|||Cấp admin cho mọi người', 'Share personal passwords|||Chia sẻ mật khẩu cá nhân', 'Least privilege by task/asset|||Quyền tối thiểu theo tác vụ/tài sản', 'Grant no one access|||Không cấp quyền cho ai'], correctIndex: 2, explanation: 'Cấp quyền tối thiểu theo tác vụ và tài sản; mời đối tác bằng Business ID.' },
+  { id: 'q3', question: 'Which tool schedules Reels/posts across Facebook & Instagram?|||Công cụ nào để hẹn giờ đăng Reels/bài trên cả Facebook & Instagram?', options: ['The Planner in Business Suite|||Planner trong Business Suite', 'Ads Manager billing', 'Pixel Helper', 'Threads'], correctIndex: 0, explanation: 'Planner của Business Suite lên lịch nội dung đa nền tảng cùng lúc.' },
 ]);
 
 const c5 = doc('msm201c-5-1-ads-structure', '5.1 — Meta ads: structure|||5.1 — Quảng cáo Meta: cấu trúc',
@@ -281,9 +281,9 @@ const c5 = doc('msm201c-5-1-ads-structure', '5.1 — Meta ads: structure|||5.1 �
   ]]);
 
 const c5q = quiz('msm201c-quiz-5', 'Quiz 5 — Ads structure|||Quiz 5 — Cấu trúc quảng cáo', [
-  { id: 'q1', question: 'Thứ tự đúng ba tầng trong Ads Manager?|||Correct order of the three Ads Manager levels?', options: ['Ad → Ad set → Campaign', 'Campaign → Ad set → Ad', 'Ad set → Campaign → Ad', 'Campaign → Ad → Ad set'], correctIndex: 1, explanation: 'Campaign (mục tiêu) → Ad set (đối tượng/vị trí/ngân sách) → Ad (sáng tạo).' },
-  { id: 'q2', question: 'Cấp nào đặt đối tượng, vị trí và ngân sách/lịch?|||Which level sets audience, placements and budget/schedule?', options: ['Campaign', 'Ad set', 'Ad', 'Pixel'], correctIndex: 1, explanation: 'Ad set quyết định AI, Ở ĐÂU, KHI NÀO và bao nhiêu.' },
-  { id: 'q3', question: 'Trong đấu giá Meta, ai thắng?|||In the Meta auction, who wins?', options: ['Giá thầu cao nhất|||The highest bid', 'Tổng giá trị cao nhất (thầu × tỷ lệ hành động + chất lượng)|||Highest total value (bid × action rate + quality)', 'Ngân sách lớn nhất|||The biggest budget', 'Quảng cáo nhiều chữ nhất|||The wordiest ad'], correctIndex: 1, explanation: 'Người thắng là tổng giá trị cao nhất; sáng tạo liên quan làm giảm chi phí.' },
+  { id: 'q1', question: 'Correct order of the three Ads Manager levels?|||Thứ tự đúng ba tầng trong Ads Manager?', options: ['Ad → Ad set → Campaign', 'Campaign → Ad set → Ad', 'Ad set → Campaign → Ad', 'Campaign → Ad → Ad set'], correctIndex: 1, explanation: 'Campaign (mục tiêu) → Ad set (đối tượng/vị trí/ngân sách) → Ad (sáng tạo).' },
+  { id: 'q2', question: 'Which level sets audience, placements and budget/schedule?|||Cấp nào đặt đối tượng, vị trí và ngân sách/lịch?', options: ['Campaign', 'Ad set', 'Ad', 'Pixel'], correctIndex: 1, explanation: 'Ad set quyết định AI, Ở ĐÂU, KHI NÀO và bao nhiêu.' },
+  { id: 'q3', question: 'In the Meta auction, who wins?|||Trong đấu giá Meta, ai thắng?', options: ['The highest bid|||Giá thầu cao nhất', 'Highest total value (bid × action rate + quality)|||Tổng giá trị cao nhất (thầu × tỷ lệ hành động + chất lượng)', 'The biggest budget|||Ngân sách lớn nhất', 'The wordiest ad|||Quảng cáo nhiều chữ nhất'], correctIndex: 1, explanation: 'Người thắng là tổng giá trị cao nhất; sáng tạo liên quan làm giảm chi phí.' },
 ]);
 
 const c6 = doc('msm201c-6-1-targeting-pixel', '6.1 — Targeting & the Meta Pixel|||6.1 — Nhắm mục tiêu & Meta Pixel',
@@ -318,9 +318,9 @@ const c6 = doc('msm201c-6-1-targeting-pixel', '6.1 — Targeting & the Meta Pixe
   ]]);
 
 const c6q = quiz('msm201c-quiz-6', 'Quiz 6 — Targeting & Pixel|||Quiz 6 — Nhắm mục tiêu & Pixel', [
-  { id: 'q1', question: 'Đối tượng nào gồm người đã biết bạn (khách web, danh sách khách)?|||Which audience is people who already know you (site visitors, customer list)?', options: ['Core audience', 'Custom audience', 'Lookalike audience', 'Broad audience'], correctIndex: 1, explanation: 'Custom audience là đối tượng "ấm" từ dữ liệu bạn đã có.' },
-  { id: 'q2', question: 'Vì sao ghép Meta Pixel với Conversions API (CAPI)?|||Why pair the Meta Pixel with the Conversions API (CAPI)?', options: ['Để đăng bài nhanh hơn|||To post faster', 'Đo sự kiện đáng tin khi trình duyệt chặn cookie|||Reliable events when browsers block cookies', 'Để tạo Reels|||To make Reels', 'Để giảm ngân sách|||To lower budget automatically'], correctIndex: 1, explanation: 'CAPI phía máy chủ bổ sung khi trình duyệt chặn cookie, giúp đo đáng tin.' },
-  { id: 'q3', question: 'Lookalike audience là gì?|||What is a lookalike audience?', options: ['Người bỏ giỏ hàng|||Cart abandoners', 'Người mới Meta tìm vì giống nguồn custom|||New people Meta finds resembling a source audience', 'Người theo dõi hiện tại|||Current followers', 'Nhân viên của bạn|||Your staff'], correctIndex: 1, explanation: 'Lookalike mở rộng tới người mới giống một đối tượng custom nguồn.' },
+  { id: 'q1', question: 'Which audience is people who already know you (site visitors, customer list)?|||Đối tượng nào gồm người đã biết bạn (khách web, danh sách khách)?', options: ['Core audience', 'Custom audience', 'Lookalike audience', 'Broad audience'], correctIndex: 1, explanation: 'Custom audience là đối tượng "ấm" từ dữ liệu bạn đã có.' },
+  { id: 'q2', question: 'Why pair the Meta Pixel with the Conversions API (CAPI)?|||Vì sao ghép Meta Pixel với Conversions API (CAPI)?', options: ['To post faster|||Để đăng bài nhanh hơn', 'Reliable events when browsers block cookies|||Đo sự kiện đáng tin khi trình duyệt chặn cookie', 'To make Reels|||Để tạo Reels', 'To lower budget automatically|||Để giảm ngân sách'], correctIndex: 1, explanation: 'CAPI phía máy chủ bổ sung khi trình duyệt chặn cookie, giúp đo đáng tin.' },
+  { id: 'q3', question: 'What is a lookalike audience?|||Lookalike audience là gì?', options: ['Cart abandoners|||Người bỏ giỏ hàng', 'New people Meta finds resembling a source audience|||Người mới Meta tìm vì giống nguồn custom', 'Current followers|||Người theo dõi hiện tại', 'Your staff|||Nhân viên của bạn'], correctIndex: 1, explanation: 'Lookalike mở rộng tới người mới giống một đối tượng custom nguồn.' },
 ]);
 
 const c7 = doc('msm201c-7-1-creative-optimization', '7.1 — Ad creative & optimization|||7.1 — Sáng tạo & tối ưu quảng cáo',
@@ -355,9 +355,9 @@ const c7 = doc('msm201c-7-1-creative-optimization', '7.1 — Ad creative & optim
   ]]);
 
 const c7q = quiz('msm201c-quiz-7', 'Quiz 7 — Creative & optimization|||Quiz 7 — Sáng tạo & tối ưu', [
-  { id: 'q1', question: 'Nguyên tắc cốt lõi khi A/B test quảng cáo là gì?|||What is the core rule of A/B testing ads?', options: ['Đổi mọi thứ cùng lúc|||Change everything at once', 'Đổi một biến mỗi lần|||Change one variable at a time', 'Không bao giờ đo|||Never measure', 'Chỉ đổi ngân sách|||Only change budget'], correctIndex: 1, explanation: 'Đổi một biến mỗi lần mới cô lập được nguyên nhân và tìm người thắng đáng tin.' },
-  { id: 'q2', question: 'CBO (Advantage campaign budget) khác ABO ở điểm nào?|||How does CBO differ from ABO?', options: ['Ngân sách ở cấp chiến dịch, Meta dồn cho ad set tốt nhất|||Budget at campaign level, Meta shifts it to the best ad set', 'Tắt hết quảng cáo|||Turns off all ads', 'Chỉ dùng cho Reels|||Only for Reels', 'Không cần Pixel|||Removes the Pixel'], correctIndex: 0, explanation: 'CBO đặt một ngân sách cấp chiến dịch và để Meta tự phân bổ; ABO đặt theo ad set.' },
-  { id: 'q3', question: 'Vì sao không nên sửa quảng cáo liên tục?|||Why avoid constantly editing an ad?', options: ['Vì tốn tiền quảng cáo|||It costs ad money', 'Vì reset giai đoạn học của phân phối|||It resets the delivery learning phase', 'Vì đổi mục tiêu|||It changes the objective', 'Vì xoá Pixel|||It deletes the Pixel'], correctIndex: 1, explanation: 'Chỉnh sửa lớn đưa ad set về lại giai đoạn học, làm phân phối kém ổn định.' },
+  { id: 'q1', question: 'What is the core rule of A/B testing ads?|||Nguyên tắc cốt lõi khi A/B test quảng cáo là gì?', options: ['Change everything at once|||Đổi mọi thứ cùng lúc', 'Change one variable at a time|||Đổi một biến mỗi lần', 'Never measure|||Không bao giờ đo', 'Only change budget|||Chỉ đổi ngân sách'], correctIndex: 1, explanation: 'Đổi một biến mỗi lần mới cô lập được nguyên nhân và tìm người thắng đáng tin.' },
+  { id: 'q2', question: 'How does CBO differ from ABO?|||CBO (Advantage campaign budget) khác ABO ở điểm nào?', options: ['Budget at campaign level, Meta shifts it to the best ad set|||Ngân sách ở cấp chiến dịch, Meta dồn cho ad set tốt nhất', 'Turns off all ads|||Tắt hết quảng cáo', 'Only for Reels|||Chỉ dùng cho Reels', 'Removes the Pixel|||Không cần Pixel'], correctIndex: 0, explanation: 'CBO đặt một ngân sách cấp chiến dịch và để Meta tự phân bổ; ABO đặt theo ad set.' },
+  { id: 'q3', question: 'Why avoid constantly editing an ad?|||Vì sao không nên sửa quảng cáo liên tục?', options: ['It costs ad money|||Vì tốn tiền quảng cáo', 'It resets the delivery learning phase|||Vì reset giai đoạn học của phân phối', 'It changes the objective|||Vì đổi mục tiêu', 'It deletes the Pixel|||Vì xoá Pixel'], correctIndex: 1, explanation: 'Chỉnh sửa lớn đưa ad set về lại giai đoạn học, làm phân phối kém ổn định.' },
 ]);
 
 const c8 = doc('msm201c-8-1-measurement', '8.1 — Measurement, reporting & ethics|||8.1 — Đo lường, báo cáo & đạo đức',
@@ -396,9 +396,9 @@ const c8 = doc('msm201c-8-1-measurement', '8.1 — Measurement, reporting & ethi
   ]]);
 
 const c8q = quiz('msm201c-quiz-8', 'Quiz 8 — Measurement|||Quiz 8 — Đo lường', [
-  { id: 'q1', question: 'Chỉ số nào cho biết mỗi 1đ chi quảng cáo thu về bao nhiêu doanh thu?|||Which metric shows revenue returned per 1 unit of ad spend?', options: ['CPM', 'CTR', 'ROAS', 'Reach'], correctIndex: 2, explanation: 'ROAS = doanh thu ÷ chi quảng cáo; ROAS 4.0 nghĩa là thu 4đ mỗi 1đ chi.' },
-  { id: 'q2', question: 'CTR đo điều gì?|||What does CTR measure?', options: ['Chi phí mỗi 1.000 hiển thị|||Cost per 1,000 impressions', 'Click ÷ hiển thị (độ hấp dẫn của sáng tạo)|||Clicks ÷ impressions (creative appeal)', 'Số người khác nhau thấy|||Unique people reached', 'Doanh thu ÷ chi|||Revenue ÷ spend'], correctIndex: 1, explanation: 'CTR = click chia hiển thị, phản ánh sáng tạo hấp dẫn cỡ nào.' },
-  { id: 'q3', question: 'Điều nào KHÔNG được phép trong marketing Meta?|||Which is NOT acceptable in Meta marketing?', options: ['Tuân thủ chính sách quảng cáo|||Following advertising policies', 'Gây hiểu lầm & phớt lờ đồng ý dữ liệu|||Misleading & ignoring data consent', 'Dùng công cụ consent cho Pixel/CAPI|||Using consent tools for Pixel/CAPI', 'Tôn trọng GDPR|||Respecting GDPR'], correctIndex: 1, explanation: 'Gây hiểu lầm và phớt lờ quyền riêng tư/đồng ý vi phạm cả chính sách lẫn luật.' },
+  { id: 'q1', question: 'Which metric shows revenue returned per 1 unit of ad spend?|||Chỉ số nào cho biết mỗi 1đ chi quảng cáo thu về bao nhiêu doanh thu?', options: ['CPM', 'CTR', 'ROAS', 'Reach'], correctIndex: 2, explanation: 'ROAS = doanh thu ÷ chi quảng cáo; ROAS 4.0 nghĩa là thu 4đ mỗi 1đ chi.' },
+  { id: 'q2', question: 'What does CTR measure?|||CTR đo điều gì?', options: ['Cost per 1,000 impressions|||Chi phí mỗi 1.000 hiển thị', 'Clicks ÷ impressions (creative appeal)|||Click ÷ hiển thị (độ hấp dẫn của sáng tạo)', 'Unique people reached|||Số người khác nhau thấy', 'Revenue ÷ spend|||Doanh thu ÷ chi'], correctIndex: 1, explanation: 'CTR = click chia hiển thị, phản ánh sáng tạo hấp dẫn cỡ nào.' },
+  { id: 'q3', question: 'Which is NOT acceptable in Meta marketing?|||Điều nào KHÔNG được phép trong marketing Meta?', options: ['Following advertising policies|||Tuân thủ chính sách quảng cáo', 'Misleading & ignoring data consent|||Gây hiểu lầm & phớt lờ đồng ý dữ liệu', 'Using consent tools for Pixel/CAPI|||Dùng công cụ consent cho Pixel/CAPI', 'Respecting GDPR|||Tôn trọng GDPR'], correctIndex: 1, explanation: 'Gây hiểu lầm và phớt lờ quyền riêng tư/đồng ý vi phạm cả chính sách lẫn luật.' },
 ]);
 
 export default {
@@ -419,15 +419,15 @@ export default {
     requirements: 'Không cần kinh nghiệm quảng cáo trước. Nên có một tài khoản Facebook/Instagram để thực hành trên Business Suite &amp; Ads Manager. Xem điều kiện tiên quyết trong khung chương trình khối Công nghệ Truyền thông trên FLM.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, Meta Blueprint, tài liệu Meta, sách, academy, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Marketing Meta, owned/earned/paid, lộ trình.', lessons: [intro] },
-    { title: 'Chương 1 — Hệ sinh thái Meta|||Chapter 1 — Meta ecosystem', description: 'Facebook, Instagram, Messenger, WhatsApp, Threads.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Chiến lược nội dung|||Chapter 2 — Content strategy', description: 'Content pillar, format, thuật toán organic.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Trang & cộng đồng|||Chapter 3 — Pages & community', description: 'FB Page/Group, IG business, community management.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Meta Business Suite|||Chapter 4 — Business Suite', description: 'Business Manager, tài sản, phân quyền, lịch, insights.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Quảng cáo Meta: cấu trúc|||Chapter 5 — Ads structure', description: 'Ads Manager, campaign/ad set/ad, mục tiêu, đấu giá.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Nhắm mục tiêu & Pixel|||Chapter 6 — Targeting & Pixel', description: 'Core/custom/lookalike, Pixel/CAPI, retargeting.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Sáng tạo & tối ưu|||Chapter 7 — Creative & optimization', description: 'Creative, copy, A/B testing, ngân sách, tối ưu.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Đo lường & báo cáo|||Chapter 8 — Measurement & reporting', description: 'Reach/CPM/CTR/CPA/ROAS, attribution, đạo đức.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, Meta Blueprint, tài liệu Meta, sách, academy, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Marketing Meta, owned/earned/paid, lộ trình.', lessons: [intro] },
+    { title: 'Chapter 1 — Meta ecosystem|||Chương 1 — Hệ sinh thái Meta', description: 'Facebook, Instagram, Messenger, WhatsApp, Threads.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Content strategy|||Chương 2 — Chiến lược nội dung', description: 'Content pillar, format, thuật toán organic.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Pages & community|||Chương 3 — Trang & cộng đồng', description: 'FB Page/Group, IG business, community management.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Business Suite|||Chương 4 — Meta Business Suite', description: 'Business Manager, tài sản, phân quyền, lịch, insights.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Ads structure|||Chương 5 — Quảng cáo Meta: cấu trúc', description: 'Ads Manager, campaign/ad set/ad, mục tiêu, đấu giá.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Targeting & Pixel|||Chương 6 — Nhắm mục tiêu & Pixel', description: 'Core/custom/lookalike, Pixel/CAPI, retargeting.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Creative & optimization|||Chương 7 — Sáng tạo & tối ưu', description: 'Creative, copy, A/B testing, ngân sách, tối ưu.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Measurement & reporting|||Chương 8 — Đo lường & báo cáo', description: 'Reach/CPM/CTR/CPA/ROAS, attribution, đạo đức.', lessons: [c8, c8q] },
   ],
 };

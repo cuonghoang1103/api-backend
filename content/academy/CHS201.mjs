@@ -166,7 +166,7 @@ B: 已经两年了。我学中文是因为对中国文化很有兴趣。 Yǐjīn
 
 const b1q = quiz('chs201-quiz-1', 'Quiz 1 — Yourself & your studies|||Quiz 1 — Bản thân & học tập', [
   { id: 'q1', question: 'Mời ai đó "tự giới thiệu một chút" đúng là? / How do you ask someone to introduce themselves?', options: ['请你自我介绍一下', '多少钱？', '你打错了', '再见'], correctIndex: 0, explanation: '自我介绍 (tự giới thiệu) + 一下 (một chút) → 请你自我介绍一下.' },
-  { id: 'q2', question: '"我的专业是国际贸易" nghĩa là gì? / What does 我的专业是国际贸易 mean?', options: ['Chuyên ngành của tôi là thương mại quốc tế|||My major is international trade', 'Tôi bị cảm|||I have a cold', 'Tôi muốn thuê nhà|||I want to rent', 'Tôi đến muộn|||I am late'], correctIndex: 0, explanation: '专业 (chuyên ngành) + 国际贸易 (thương mại quốc tế).' },
+  { id: 'q2', question: '"我的专业是国际贸易" nghĩa là gì? / What does 我的专业是国际贸易 mean?', options: ['My major is international trade|||Chuyên ngành của tôi là thương mại quốc tế', 'I have a cold|||Tôi bị cảm', 'I want to rent|||Tôi muốn thuê nhà', 'I am late|||Tôi đến muộn'], correctIndex: 0, explanation: '专业 (chuyên ngành) + 国际贸易 (thương mại quốc tế).' },
   { id: 'q3', question: 'Cặp từ nào nêu "bởi vì … cho nên …"? / Which pair means because … therefore …?', options: ['因为…所以…', '先…然后…', '还是…吗', '有没有'], correctIndex: 0, explanation: '因为 (bởi vì) … 所以 (cho nên) … — khung nêu lý do và kết quả.' },
 ]);
 
@@ -236,9 +236,9 @@ B: 我建议你先休息，别吃太凉的东西，最好多喝热水。 Wǒ ji�
   ]]);
 
 const b2q = quiz('chs201-quiz-2', 'Quiz 2 — Health & advice|||Quiz 2 — Sức khoẻ & lời khuyên', [
-  { id: 'q1', question: '"你应该去看医生" nghĩa là gì? / What does 你应该去看医生 mean?', options: ['Bạn nên đi khám bác sĩ|||You should see a doctor', 'Bạn gọi nhầm số|||Wrong number', 'Bạn đến muộn|||You are late', 'Bạn về nhà|||Go home'], correctIndex: 0, explanation: '应该 (nên) + 去看医生 (đi khám bác sĩ).' },
+  { id: 'q1', question: '"你应该去看医生" nghĩa là gì? / What does 你应该去看医生 mean?', options: ['You should see a doctor|||Bạn nên đi khám bác sĩ', 'Wrong number|||Bạn gọi nhầm số', 'You are late|||Bạn đến muộn', 'Go home|||Bạn về nhà'], correctIndex: 0, explanation: '应该 (nên) + 去看医生 (đi khám bác sĩ).' },
   { id: 'q2', question: 'Cách khuyên nhẹ nhàng nhất trong ba cách dưới đây? / Which is the gentlest way to advise?', options: ['我建议你…', '你必须…', '你应该…', '你最好…'], correctIndex: 0, explanation: '建议 (đề nghị) nhẹ nhàng nhất; 应该 và 最好 chắc/mạnh hơn.' },
-  { id: 'q3', question: '"最好" (zuìhǎo) đứng trước lời khuyên nghĩa là? / What does 最好 add to advice?', options: ['tốt nhất là…|||had better…', 'quá đắt|||too expensive', 'khi nào|||when', 'ở đâu|||where'], correctIndex: 0, explanation: '最好 = tốt nhất là: 最好多喝热水 (tốt nhất là uống nhiều nước ấm).' },
+  { id: 'q3', question: '"最好" (zuìhǎo) đứng trước lời khuyên nghĩa là? / What does 最好 add to advice?', options: ['had better…|||tốt nhất là…', 'too expensive|||quá đắt', 'when|||khi nào', 'where|||ở đâu'], correctIndex: 0, explanation: '最好 = tốt nhất là: 最好多喝热水 (tốt nhất là uống nhiều nước ấm).' },
 ]);
 
 const b3 = doc('chs201-3-1-opinions-feelings', 'Lesson 3 — Opinions & feelings|||Bài 3 — Bày tỏ ý kiến & cảm xúc',
@@ -308,8 +308,8 @@ B: 也许吧，不过我很喜欢。 Yěxǔ ba, búguò wǒ hěn xǐhuan. (Có l
 
 const b3q = quiz('chs201-quiz-3', 'Quiz 3 — Opinions & feelings|||Quiz 3 — Ý kiến & cảm xúc', [
   { id: 'q1', question: 'Hỏi "bạn thấy … thế nào?" dùng động từ nào? / Which verb asks for someone opinion?', options: ['觉得 juéde', '迟到 chídào', '投诉 tóusù', '出发 chūfā'], correctIndex: 0, explanation: '你觉得…怎么样? = bạn thấy … thế nào? 觉得 = cảm thấy, thấy.' },
-  { id: 'q2', question: '"我不太同意" nghĩa là gì? / What does 我不太同意 mean?', options: ['Tôi không đồng ý lắm|||I do not quite agree', 'Tôi rất vui|||I am very happy', 'Tôi lo lắng|||I am worried', 'Tôi đồng ý hoàn toàn|||I fully agree'], correctIndex: 0, explanation: '不太 (không lắm) + 同意 (đồng ý) = không đồng ý lắm — cách phản đối lịch sự.' },
-  { id: 'q3', question: '"你说得对" nghĩa là gì? / What does 你说得对 mean?', options: ['Bạn nói đúng|||You are right', 'Bạn nói sai|||You are wrong', 'Bạn tức giận|||You are angry', 'Bạn bận|||You are busy'], correctIndex: 0, explanation: '说得对 = nói đúng; 得 ở đây là trợ từ, đọc nhẹ (shuō·de duì).' },
+  { id: 'q2', question: '"我不太同意" nghĩa là gì? / What does 我不太同意 mean?', options: ['I do not quite agree|||Tôi không đồng ý lắm', 'I am very happy|||Tôi rất vui', 'I am worried|||Tôi lo lắng', 'I fully agree|||Tôi đồng ý hoàn toàn'], correctIndex: 0, explanation: '不太 (không lắm) + 同意 (đồng ý) = không đồng ý lắm — cách phản đối lịch sự.' },
+  { id: 'q3', question: '"你说得对" nghĩa là gì? / What does 你说得对 mean?', options: ['You are right|||Bạn nói đúng', 'You are wrong|||Bạn nói sai', 'You are angry|||Bạn tức giận', 'You are busy|||Bạn bận'], correctIndex: 0, explanation: '说得对 = nói đúng; 得 ở đây là trợ từ, đọc nhẹ (shuō·de duì).' },
 ]);
 
 const b4 = doc('chs201-4-1-narrating-events', 'Lesson 4 — Narrating events in order|||Bài 4 — Kể lại sự việc',
@@ -379,8 +379,8 @@ B: 后来我一下车就跑，结果还是迟到了十分钟。 Hòulái wǒ yí
 
 const b4q = quiz('chs201-quiz-4', 'Quiz 4 — Narrating events|||Quiz 4 — Kể lại sự việc', [
   { id: 'q1', question: 'Bộ từ nào kể "đầu tiên… tiếp đó… về sau… cuối cùng"? / Which set orders a story?', options: ['先…接着…后来…结果', '因为…所以…', '还是…吗', '有没有'], correctIndex: 0, explanation: '先 (đầu tiên) … 接着 (tiếp đó) … 后来 (về sau) … 结果 (cuối cùng) — khung kể chuyện.' },
-  { id: 'q2', question: 'Cấu trúc "一…就…" diễn tả điều gì? / What does 一…就… express?', options: ['Vừa … thì … (ngay lập tức)|||As soon as …, then …', 'Nếu … thì không|||If … not', 'Càng … càng ít|||The more … the less', 'Chưa … đã xong|||Not yet … done'], correctIndex: 0, explanation: '一 A 就 B = vừa A thì B ngay: 一下车就跑 (vừa xuống xe là chạy).' },
-  { id: 'q3', question: '"结果还是迟到了" nghĩa là gì? / What does 结果还是迟到了 mean?', options: ['Cuối cùng vẫn đến muộn|||In the end still late', 'Cuối cùng đến sớm|||Ended up early', 'Không đi nữa|||Did not go', 'Đi nhầm đường|||Wrong way'], correctIndex: 0, explanation: '结果 (kết quả là) + 还是 (vẫn) + 迟到了 (đến muộn rồi).' },
+  { id: 'q2', question: 'Cấu trúc "一…就…" diễn tả điều gì? / What does 一…就… express?', options: ['As soon as …, then …|||Vừa … thì … (ngay lập tức)', 'If … not|||Nếu … thì không', 'The more … the less|||Càng … càng ít', 'Not yet … done|||Chưa … đã xong'], correctIndex: 0, explanation: '一 A 就 B = vừa A thì B ngay: 一下车就跑 (vừa xuống xe là chạy).' },
+  { id: 'q3', question: '"结果还是迟到了" nghĩa là gì? / What does 结果还是迟到了 mean?', options: ['In the end still late|||Cuối cùng vẫn đến muộn', 'Ended up early|||Cuối cùng đến sớm', 'Did not go|||Không đi nữa', 'Wrong way|||Đi nhầm đường'], correctIndex: 0, explanation: '结果 (kết quả là) + 还是 (vẫn) + 迟到了 (đến muộn rồi).' },
 ]);
 
 const b5 = doc('chs201-5-1-restaurant-complaints', 'Lesson 5 — Restaurant & complaining|||Bài 5 — Nhà hàng & phàn nàn',
@@ -449,9 +449,9 @@ const b5 = doc('chs201-5-1-restaurant-complaints', 'Lesson 5 — Restaurant & co
   ]]);
 
 const b5q = quiz('chs201-quiz-5', 'Quiz 5 — Restaurant & complaining|||Quiz 5 — Nhà hàng & phàn nàn', [
-  { id: 'q1', question: '"你们上错菜了" nghĩa là gì? / What does 你们上错菜了 mean?', options: ['Các bạn bưng nhầm món rồi|||You brought the wrong dish', 'Món này rất ngon|||This is tasty', 'Cho tính tiền|||The bill please', 'Thêm một bát cơm|||One more rice'], correctIndex: 0, explanation: '上错菜 (bưng nhầm món) + 了 = các bạn bưng nhầm món rồi.' },
+  { id: 'q1', question: '"你们上错菜了" nghĩa là gì? / What does 你们上错菜了 mean?', options: ['You brought the wrong dish|||Các bạn bưng nhầm món rồi', 'This is tasty|||Món này rất ngon', 'The bill please|||Cho tính tiền', 'One more rice|||Thêm một bát cơm'], correctIndex: 0, explanation: '上错菜 (bưng nhầm món) + 了 = các bạn bưng nhầm món rồi.' },
   { id: 'q2', question: 'Nói "món này mặn quá, đổi được không?" dùng cụm nào? / How do you say it is too salty and ask to change it?', options: ['太咸了，能不能换一个？', '多少钱？', '你好吗？', '怎么走？'], correctIndex: 0, explanation: '太咸了 (mặn quá) + 能不能换一个 (đổi món khác được không).' },
-  { id: 'q3', question: '"我要投诉" nghĩa là gì? / What does 我要投诉 mean?', options: ['Tôi muốn khiếu nại|||I want to complain', 'Tôi muốn gọi món|||I want to order', 'Tôi rất no|||I am full', 'Tôi trả tiền|||I pay'], correctIndex: 0, explanation: '投诉 tóusù = khiếu nại, phàn nàn chính thức.' },
+  { id: 'q3', question: '"我要投诉" nghĩa là gì? / What does 我要投诉 mean?', options: ['I want to complain|||Tôi muốn khiếu nại', 'I want to order|||Tôi muốn gọi món', 'I am full|||Tôi rất no', 'I pay|||Tôi trả tiền'], correctIndex: 0, explanation: '投诉 tóusù = khiếu nại, phàn nàn chính thức.' },
 ]);
 
 const b6 = doc('chs201-6-1-travel-booking', 'Lesson 6 — Travel & booking|||Bài 6 — Du lịch & đặt chỗ',
@@ -521,7 +521,7 @@ B: 当然可以，我建议你去外滩，还可以订一个江边的房间。 D
 
 const b6q = quiz('chs201-quiz-6', 'Quiz 6 — Travel & booking|||Quiz 6 — Du lịch & đặt chỗ', [
   { id: 'q1', question: 'Động từ "đặt (vé, phòng)" là từ nào? / Which verb means to book (a ticket or room)?', options: ['订 dìng', '换 huàn', '疼 téng', '投诉 tóusù'], correctIndex: 0, explanation: '订 dìng = đặt trước: 订票 (đặt vé), 订房间 (đặt phòng).' },
-  { id: 'q2', question: '"单程还是来回?" hỏi điều gì? / What does 单程还是来回 ask?', options: ['Một chiều hay khứ hồi|||One-way or round-trip', 'Sáng hay chiều|||Morning or afternoon', 'To hay nhỏ|||Big or small', 'Đắt hay rẻ|||Cheap or expensive'], correctIndex: 0, explanation: '单程 (một chiều) 还是 来回 (khứ hồi) — hỏi lựa chọn loại vé.' },
+  { id: 'q2', question: '"单程还是来回?" hỏi điều gì? / What does 单程还是来回 ask?', options: ['One-way or round-trip|||Một chiều hay khứ hồi', 'Morning or afternoon|||Sáng hay chiều', 'Big or small|||To hay nhỏ', 'Cheap or expensive|||Đắt hay rẻ'], correctIndex: 0, explanation: '单程 (một chiều) 还是 来回 (khứ hồi) — hỏi lựa chọn loại vé.' },
   { id: 'q3', question: 'Nhờ ai đó "gợi ý vài điểm tham quan" dùng cụm nào? / How do you ask for scenic-spot recommendations?', options: ['你能推荐几个景点吗？', '你几岁？', '多少钱？', '你打错了'], correctIndex: 0, explanation: '推荐 (gợi ý) + 景点 (điểm tham quan) → 你能推荐几个景点吗?' },
 ]);
 
@@ -591,9 +591,9 @@ const b7 = doc('chs201-7-1-job-interview', 'Lesson 7 — Work & the job intervie
   ]]);
 
 const b7q = quiz('chs201-quiz-7', 'Quiz 7 — Work & interview|||Quiz 7 — Công việc & phỏng vấn', [
-  { id: 'q1', question: '"面试" (miànshì) nghĩa là gì? / What does 面试 mean?', options: ['phỏng vấn|||interview', 'lương|||salary', 'nghỉ ngơi|||to rest', 'khứ hồi|||round trip'], correctIndex: 0, explanation: '面试 miànshì = buổi phỏng vấn xin việc.' },
-  { id: 'q2', question: '"我的优点是认真" nghĩa là gì? / What does 我的优点是认真 mean?', options: ['Ưu điểm của tôi là cẩn thận|||My strength is being careful', 'Tôi bị cảm|||I have a cold', 'Tôi muốn thuê nhà|||I want to rent', 'Tôi đến muộn|||I am late'], correctIndex: 0, explanation: '优点 (ưu điểm) + 认真 (cẩn thận, nghiêm túc).' },
-  { id: 'q3', question: '"负责" (fùzé) đi với một công việc nghĩa là? / What does 负责 + a task mean?', options: ['phụ trách, chịu trách nhiệm|||to be in charge of', 'từ chối|||to refuse', 'đặt vé|||to book', 'phàn nàn|||to complain'], correctIndex: 0, explanation: '负责市场工作 = phụ trách mảng thị trường.' },
+  { id: 'q1', question: '"面试" (miànshì) nghĩa là gì? / What does 面试 mean?', options: ['interview|||phỏng vấn', 'salary|||lương', 'to rest|||nghỉ ngơi', 'round trip|||khứ hồi'], correctIndex: 0, explanation: '面试 miànshì = buổi phỏng vấn xin việc.' },
+  { id: 'q2', question: '"我的优点是认真" nghĩa là gì? / What does 我的优点是认真 mean?', options: ['My strength is being careful|||Ưu điểm của tôi là cẩn thận', 'I have a cold|||Tôi bị cảm', 'I want to rent|||Tôi muốn thuê nhà', 'I am late|||Tôi đến muộn'], correctIndex: 0, explanation: '优点 (ưu điểm) + 认真 (cẩn thận, nghiêm túc).' },
+  { id: 'q3', question: '"负责" (fùzé) đi với một công việc nghĩa là? / What does 负责 + a task mean?', options: ['to be in charge of|||phụ trách, chịu trách nhiệm', 'to refuse|||từ chối', 'to book|||đặt vé', 'to complain|||phàn nàn'], correctIndex: 0, explanation: '负责市场工作 = phụ trách mảng thị trường.' },
 ]);
 
 const b8 = doc('chs201-8-1-comparing-choosing', 'Lesson 8 — Comparing & choosing|||Bài 8 — So sánh & lựa chọn',
@@ -662,9 +662,9 @@ B: 那个比较便宜，也很方便。因为我的钱不多，所以我决定�
   ]]);
 
 const b8q = quiz('chs201-quiz-8', 'Quiz 8 — Comparing & choosing|||Quiz 8 — So sánh & lựa chọn', [
-  { id: 'q1', question: '"这个比那个贵" nghĩa là gì? / What does 这个比那个贵 mean?', options: ['Cái này đắt hơn cái kia|||This is more expensive than that', 'Cái này rẻ nhất|||This is the cheapest', 'Cái kia đẹp hơn|||That is prettier', 'Hai cái bằng nhau|||They are the same'], correctIndex: 0, explanation: 'A 比 B + tính từ: 这个 比 那个 贵 = cái này đắt hơn cái kia.' },
-  { id: 'q2', question: 'Từ "更" (gèng) thêm vào câu so sánh nghĩa là? / What does 更 add to a comparison?', options: ['hơn nữa, càng hơn|||more, even more', 'ít hơn|||less', 'bằng nhau|||equal', 'không hơn|||no more'], correctIndex: 0, explanation: '功能更多 = nhiều tính năng hơn nữa; 更 làm mức so sánh mạnh hơn.' },
-  { id: 'q3', question: '"因为…所以我决定…" dùng để làm gì? / What is 因为…所以我决定… used for?', options: ['Nêu lý do rồi đưa quyết định|||Give a reason then a decision', 'Hỏi giờ|||Ask the time', 'Chào tạm biệt|||Say goodbye', 'Gọi món|||Order food'], correctIndex: 0, explanation: '因为 (lý do) … 所以我决定 (nên tôi quyết định) … — biện minh cho lựa chọn.' },
+  { id: 'q1', question: '"这个比那个贵" nghĩa là gì? / What does 这个比那个贵 mean?', options: ['This is more expensive than that|||Cái này đắt hơn cái kia', 'This is the cheapest|||Cái này rẻ nhất', 'That is prettier|||Cái kia đẹp hơn', 'They are the same|||Hai cái bằng nhau'], correctIndex: 0, explanation: 'A 比 B + tính từ: 这个 比 那个 贵 = cái này đắt hơn cái kia.' },
+  { id: 'q2', question: 'Từ "更" (gèng) thêm vào câu so sánh nghĩa là? / What does 更 add to a comparison?', options: ['more, even more|||hơn nữa, càng hơn', 'less|||ít hơn', 'equal|||bằng nhau', 'no more|||không hơn'], correctIndex: 0, explanation: '功能更多 = nhiều tính năng hơn nữa; 更 làm mức so sánh mạnh hơn.' },
+  { id: 'q3', question: '"因为…所以我决定…" dùng để làm gì? / What is 因为…所以我决定… used for?', options: ['Give a reason then a decision|||Nêu lý do rồi đưa quyết định', 'Ask the time|||Hỏi giờ', 'Say goodbye|||Chào tạm biệt', 'Order food|||Gọi món'], correctIndex: 0, explanation: '因为 (lý do) … 所以我决定 (nên tôi quyết định) … — biện minh cho lựa chọn.' },
 ]);
 
 export default {
@@ -685,15 +685,15 @@ export default {
     requirements: 'Nên học xong CHS121 (giao tiếp HSK2: sở thích, sức khoẻ, gọi điện, nhà hàng, mua sắm, hỏi đường) trước khi vào môn này. Cài Pleco hoặc HelloChinese để nghe audio bản ngữ &amp; luyện nói theo; hãy nói to và tự thu âm để so với mẫu.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình luyện nói|||📚 Course materials', description: 'Giáo trình khẩu ngữ 汉语口语速成 提高篇, app luyện nói, lộ trình 4 bước: nghe → bắt chước → luyện cặp → ứng dụng.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp CHS121: nhắc nền phát âm/thanh điệu, mục tiêu giao tiếp HSK3, cách luyện hội thoại tình huống dài hơn.', lessons: [intro] },
-    { title: 'Bài 1 — Kể về bản thân & học tập|||Lesson 1 — Yourself & studies', description: '自我介绍一下, 我的专业是, 因为…所以…, 兴趣.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Sức khoẻ & lời khuyên|||Lesson 2 — Health & advice', description: '不舒服, 应该, 最好, 我建议你, 看医生.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Bày tỏ ý kiến & cảm xúc|||Lesson 3 — Opinions & feelings', description: '我觉得, 我认为, 同意/不同意, 你说得对.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Kể lại sự việc|||Lesson 4 — Narrating events', description: '先…接着…后来…结果, 一…就…, 突然, 终于.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Nhà hàng & phàn nàn|||Lesson 5 — Restaurant complaints', description: '上错菜, 太咸了, 换, 重新做, 我要投诉.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Du lịch & đặt chỗ|||Lesson 6 — Travel & booking', description: '订票, 订房间, 单程还是来回, 推荐景点, 行程.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Công việc & phỏng vấn|||Lesson 7 — Work & interview', description: '面试, 应聘, 负责, 优点缺点, 期望.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — So sánh & lựa chọn|||Lesson 8 — Comparing & choosing', description: 'A比B更, 哪个更好, 我比较喜欢, 因为…所以我决定.', lessons: [b8, b8q] },
+    { title: '📚 Course materials|||📚 Tài liệu & lộ trình luyện nói', description: 'Giáo trình khẩu ngữ 汉语口语速成 提高篇, app luyện nói, lộ trình 4 bước: nghe → bắt chước → luyện cặp → ứng dụng.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp CHS121: nhắc nền phát âm/thanh điệu, mục tiêu giao tiếp HSK3, cách luyện hội thoại tình huống dài hơn.', lessons: [intro] },
+    { title: 'Lesson 1 — Yourself & studies|||Bài 1 — Kể về bản thân & học tập', description: '自我介绍一下, 我的专业是, 因为…所以…, 兴趣.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Health & advice|||Bài 2 — Sức khoẻ & lời khuyên', description: '不舒服, 应该, 最好, 我建议你, 看医生.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Opinions & feelings|||Bài 3 — Bày tỏ ý kiến & cảm xúc', description: '我觉得, 我认为, 同意/不同意, 你说得对.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Narrating events|||Bài 4 — Kể lại sự việc', description: '先…接着…后来…结果, 一…就…, 突然, 终于.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Restaurant complaints|||Bài 5 — Nhà hàng & phàn nàn', description: '上错菜, 太咸了, 换, 重新做, 我要投诉.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Travel & booking|||Bài 6 — Du lịch & đặt chỗ', description: '订票, 订房间, 单程还是来回, 推荐景点, 行程.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Work & interview|||Bài 7 — Công việc & phỏng vấn', description: '面试, 应聘, 负责, 优点缺点, 期望.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Comparing & choosing|||Bài 8 — So sánh & lựa chọn', description: 'A比B更, 哪个更好, 我比较喜欢, 因为…所以我决定.', lessons: [b8, b8q] },
   ],
 };

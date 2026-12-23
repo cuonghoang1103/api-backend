@@ -49,7 +49,7 @@ export default {
   sections: [
     /* ══════════════════ 📚 TÀI LIỆU THAM KHẢO ══════════════════ */
     {
-      title: '📚 Tài liệu tham khảo|||📚 Course materials & references',
+      title: '📚 Course materials & references|||📚 Tài liệu tham khảo',
       description: 'Sách chính Core Java, Java 8 Spec, học liệu FU trên FLM; công cụ JDK/NetBeans; lộ trình tự học.',
       lessons: [
         {

@@ -175,9 +175,9 @@ B: 事故のために、電車が 止まったんです。
   ]]);
 
 const b1q = quiz('jpd226-quiz-1', 'Quiz 1 — Cause & emotion|||Quiz 1 — Nguyên nhân & cảm xúc', [
-  { id: 'q1', question: 'Vế sau 〜て chỉ nguyên nhân KHÔNG được là loại câu nào?|||The clause after cause-marking 〜て must NOT be which kind?', options: ['cảm xúc|||an emotion', 'trạng thái|||a state', 'mệnh lệnh / lời nhờ|||a command or request', 'khả năng|||an ability'], correctIndex: 2, explanation: '〜て chỉ nguyên nhân chỉ đi với cảm xúc/khả năng/trạng thái không tự chủ, không đi với mệnh lệnh hay lời nhờ.' },
-  { id: 'q2', question: 'Danh từ 日曜日 đứng trước ので thì thêm gì?|||What comes between the noun 日曜日 and ので?', options: ['だ', 'な', 'の', 'không thêm gì|||nothing'], correctIndex: 1, explanation: 'Danh từ / tính từ な + な + ので: 日曜日なので.' },
-  { id: 'q3', question: '"Tôi đến Nhật để học tiếng Nhật" dùng động từ ở thể nào trước ために?|||"I came to Japan in order to study Japanese" uses which form before ために?', options: ['thể từ điển|||the dictionary form', 'thể て|||the て-form', 'thể た|||the た-form', 'thể ます|||the ます-form'], correctIndex: 0, explanation: 'Mục đích: [thể từ điển] ために — 勉強するために.' },
+  { id: 'q1', question: 'The clause after cause-marking 〜て must NOT be which kind?|||Vế sau 〜て chỉ nguyên nhân KHÔNG được là loại câu nào?', options: ['an emotion|||cảm xúc', 'a state|||trạng thái', 'a command or request|||mệnh lệnh / lời nhờ', 'an ability|||khả năng'], correctIndex: 2, explanation: '〜て chỉ nguyên nhân chỉ đi với cảm xúc/khả năng/trạng thái không tự chủ, không đi với mệnh lệnh hay lời nhờ.' },
+  { id: 'q2', question: 'What comes between the noun 日曜日 and ので?|||Danh từ 日曜日 đứng trước ので thì thêm gì?', options: ['だ', 'な', 'の', 'nothing|||không thêm gì'], correctIndex: 1, explanation: 'Danh từ / tính từ な + な + ので: 日曜日なので.' },
+  { id: 'q3', question: '"I came to Japan in order to study Japanese" uses which form before ために?|||"Tôi đến Nhật để học tiếng Nhật" dùng động từ ở thể nào trước ために?', options: ['the dictionary form|||thể từ điển', 'the て-form|||thể て', 'the た-form|||thể た', 'the ます-form|||thể ます'], correctIndex: 0, explanation: 'Mục đích: [thể từ điển] ために — 勉強するために.' },
 ]);
 
 const b2 = doc('jpd226-2-1-ways-of-doing', 'Lesson 2 — Ways of doing & situations|||Bài 2 — Cách làm & tình huống',
@@ -258,9 +258,9 @@ B: この 辞書は 使いやすいですよ。使って みて ください。
   ]]);
 
 const b2q = quiz('jpd226-quiz-2', 'Quiz 2 — Ways of doing|||Quiz 2 — Cách làm', [
-  { id: 'q1', question: '書きます + 方 tạo ra từ nào?|||What does 書きます + 方 make?', options: ['書くかた', '書き方 (cách viết)|||書き方 (way of writing)', '書いて方', '書けかた'], correctIndex: 1, explanation: '[đuôi ます] + 方: 書きます → 書き方 (cách viết).' },
-  { id: 'q2', question: '"Cái cốc này dễ vỡ" dùng đuôi nào?|||"This glass breaks easily" uses which suffix?', options: ['割れにくい', '割れやすい', '割れかた', '割れよう'], correctIndex: 1, explanation: '[đuôi ます] + やすい = dễ / hay bị: 割れやすい.' },
-  { id: 'q3', question: '〜ようにします khác 〜ようになります ở chỗ nào?|||How does 〜ようにします differ from 〜ようになります?', options: ['nó nói về sự cố gắng đều đặn, còn 〜ようになります nói về một thay đổi đã xảy ra|||it is about ongoing effort, while 〜ようになります is about a change that happened', 'không khác gì|||no difference', '〜ようにします chỉ dùng cho danh từ|||〜ようにします is only for nouns', '〜ようになります là mệnh lệnh|||〜ようになります is a command'], correctIndex: 0, explanation: '〜ようにします = cố gắng/tạo thói quen; 〜ようになります = một thay đổi đã đạt tới.' },
+  { id: 'q1', question: 'What does 書きます + 方 make?|||書きます + 方 tạo ra từ nào?', options: ['書くかた', '書き方 (way of writing)|||書き方 (cách viết)', '書いて方', '書けかた'], correctIndex: 1, explanation: '[đuôi ます] + 方: 書きます → 書き方 (cách viết).' },
+  { id: 'q2', question: '"This glass breaks easily" uses which suffix?|||"Cái cốc này dễ vỡ" dùng đuôi nào?', options: ['割れにくい', '割れやすい', '割れかた', '割れよう'], correctIndex: 1, explanation: '[đuôi ます] + やすい = dễ / hay bị: 割れやすい.' },
+  { id: 'q3', question: 'How does 〜ようにします differ from 〜ようになります?|||〜ようにします khác 〜ようになります ở chỗ nào?', options: ['it is about ongoing effort, while 〜ようになります is about a change that happened|||nó nói về sự cố gắng đều đặn, còn 〜ようになります nói về một thay đổi đã xảy ra', 'no difference|||không khác gì', '〜ようにします is only for nouns|||〜ようにします chỉ dùng cho danh từ', '〜ようになります is a command|||〜ようになります là mệnh lệnh'], correctIndex: 0, explanation: '〜ようにします = cố gắng/tạo thói quen; 〜ようになります = một thay đổi đã đạt tới.' },
 ]);
 
 const b3 = doc('jpd226-3-1-change-decision', 'Lesson 3 — Change & decisions|||Bài 3 — Thay đổi & quyết định',
@@ -339,9 +339,9 @@ B: 国へ 帰る ことに しました。
   ]]);
 
 const b3q = quiz('jpd226-quiz-3', 'Quiz 3 — Change & decisions|||Quiz 3 — Thay đổi & quyết định', [
-  { id: 'q1', question: '"Tôi đã nói được tiếng Nhật (sau khi luyện)" dùng mẫu nào?|||"I became able to speak Japanese" uses which pattern?', options: ['話せるように なりました', '話す ことに しました', '話し方が わかりました', '話させられました'], correctIndex: 0, explanation: '[thể khả năng] + ようになりました = trở nên có thể: 話せるようになりました.' },
-  { id: 'q2', question: 'Mẫu nào nói QUYẾT ĐỊNH DO CHÍNH MÌNH?|||Which pattern expresses a decision YOU make yourself?', options: ['〜ことになります', '〜ことにします', '〜ようになります', '〜ようです'], correctIndex: 1, explanation: '〜ことにします = tự quyết định; 〜ことになります = do người khác/hoàn cảnh quyết.' },
-  { id: 'q3', question: '"Tôi được quyết định chuyển công tác tới Osaka" dùng mẫu nào?|||"It has been decided that I will be transferred to Osaka" uses which pattern?', options: ['転勤する ことに しました', '転勤する ことに なりました', '転勤するように します', '転勤する つもりです'], correctIndex: 1, explanation: '〜ことになりました = quyết định do bên ngoài đưa ra (công ty), không phải tự mình.' },
+  { id: 'q1', question: '"I became able to speak Japanese" uses which pattern?|||"Tôi đã nói được tiếng Nhật (sau khi luyện)" dùng mẫu nào?', options: ['話せるように なりました', '話す ことに しました', '話し方が わかりました', '話させられました'], correctIndex: 0, explanation: '[thể khả năng] + ようになりました = trở nên có thể: 話せるようになりました.' },
+  { id: 'q2', question: 'Which pattern expresses a decision YOU make yourself?|||Mẫu nào nói QUYẾT ĐỊNH DO CHÍNH MÌNH?', options: ['〜ことになります', '〜ことにします', '〜ようになります', '〜ようです'], correctIndex: 1, explanation: '〜ことにします = tự quyết định; 〜ことになります = do người khác/hoàn cảnh quyết.' },
+  { id: 'q3', question: '"It has been decided that I will be transferred to Osaka" uses which pattern?|||"Tôi được quyết định chuyển công tác tới Osaka" dùng mẫu nào?', options: ['転勤する ことに しました', '転勤する ことに なりました', '転勤するように します', '転勤する つもりです'], correctIndex: 1, explanation: '〜ことになりました = quyết định do bên ngoài đưa ra (công ty), không phải tự mình.' },
 ]);
 
 const b4 = doc('jpd226-4-1-passive', 'Lesson 4 — The passive|||Bài 4 — Thể bị động',
@@ -424,9 +424,9 @@ B: 電車で 足を 踏まれたんです。
   ]]);
 
 const b4q = quiz('jpd226-quiz-4', 'Quiz 4 — The passive|||Quiz 4 — Thể bị động', [
-  { id: 'q1', question: 'Thể bị động của のむ (nhóm I) là gì?|||What is the passive form of のむ (Group I)?', options: ['のまれる', 'のませる', 'のめる', 'のまされる'], correctIndex: 0, explanation: 'Nhóm I: hàng u → hàng a + れる, のむ → のまれる.' },
-  { id: 'q2', question: 'Trong câu bị động, chủ thể hành động (người làm) đi với trợ từ nào?|||In a passive sentence, the agent takes which particle?', options: ['を', 'が', 'に', 'で'], correctIndex: 2, explanation: 'Chủ thể hành động của thể bị động đi với に: 先生に ほめられました.' },
-  { id: 'q3', question: '"Tôi bị kẻ trộm lấy mất cặp" là loại bị động nào?|||"I had my bag stolen by a thief" is which kind of passive?', options: ['bị động trực tiếp|||direct passive', 'bị động gián tiếp (chịu thiệt)|||indirect passive (suffering)', 'thể sai khiến|||the causative', 'thể khả năng|||the potential'], correctIndex: 1, explanation: 'Bị động gián tiếp: chủ ngữ chịu thiệt do hành động lên vật của mình — 盗まれました.' },
+  { id: 'q1', question: 'What is the passive form of のむ (Group I)?|||Thể bị động của のむ (nhóm I) là gì?', options: ['のまれる', 'のませる', 'のめる', 'のまされる'], correctIndex: 0, explanation: 'Nhóm I: hàng u → hàng a + れる, のむ → のまれる.' },
+  { id: 'q2', question: 'In a passive sentence, the agent takes which particle?|||Trong câu bị động, chủ thể hành động (người làm) đi với trợ từ nào?', options: ['を', 'が', 'に', 'で'], correctIndex: 2, explanation: 'Chủ thể hành động của thể bị động đi với に: 先生に ほめられました.' },
+  { id: 'q3', question: '"I had my bag stolen by a thief" is which kind of passive?|||"Tôi bị kẻ trộm lấy mất cặp" là loại bị động nào?', options: ['direct passive|||bị động trực tiếp', 'indirect passive (suffering)|||bị động gián tiếp (chịu thiệt)', 'the causative|||thể sai khiến', 'the potential|||thể khả năng'], correctIndex: 1, explanation: 'Bị động gián tiếp: chủ ngữ chịu thiệt do hành động lên vật của mình — 盗まれました.' },
 ]);
 
 const b5 = doc('jpd226-5-1-causative', 'Lesson 5 — The causative|||Bài 5 — Thể sai khiến',
@@ -499,9 +499,9 @@ const b5 = doc('jpd226-5-1-causative', 'Lesson 5 — The causative|||Bài 5 — 
   ]]);
 
 const b5q = quiz('jpd226-quiz-5', 'Quiz 5 — The causative|||Quiz 5 — Thể sai khiến', [
-  { id: 'q1', question: 'Thể sai khiến của かく (nhóm I) là gì?|||What is the causative form of かく (Group I)?', options: ['かかれる', 'かかせる', 'かける', 'かかされる'], correctIndex: 1, explanation: 'Nhóm I: hàng u → hàng a + せる, かく → かかせる.' },
-  { id: 'q2', question: 'Với THA động từ, người bị bắt làm đi với trợ từ nào?|||With a transitive verb, the person made to act takes which particle?', options: ['に', 'を', 'が', 'へ'], correctIndex: 0, explanation: 'Tha động từ (có を cho tân ngữ) → người bị bắt làm dùng に: 私に 資料を 作らせました.' },
-  { id: 'q3', question: '"Cho tôi về sớm ạ" dùng mẫu nào?|||"Please let me leave early" uses which pattern?', options: ['帰られてください', '帰らせてください', '帰ってください', '帰りたいです'], correctIndex: 1, explanation: '[thể て của sai khiến] + ください: 帰らせてください = xin cho phép về sớm.' },
+  { id: 'q1', question: 'What is the causative form of かく (Group I)?|||Thể sai khiến của かく (nhóm I) là gì?', options: ['かかれる', 'かかせる', 'かける', 'かかされる'], correctIndex: 1, explanation: 'Nhóm I: hàng u → hàng a + せる, かく → かかせる.' },
+  { id: 'q2', question: 'With a transitive verb, the person made to act takes which particle?|||Với THA động từ, người bị bắt làm đi với trợ từ nào?', options: ['に', 'を', 'が', 'へ'], correctIndex: 0, explanation: 'Tha động từ (có を cho tân ngữ) → người bị bắt làm dùng に: 私に 資料を 作らせました.' },
+  { id: 'q3', question: '"Please let me leave early" uses which pattern?|||"Cho tôi về sớm ạ" dùng mẫu nào?', options: ['帰られてください', '帰らせてください', '帰ってください', '帰りたいです'], correctIndex: 1, explanation: '[thể て của sai khiến] + ください: 帰らせてください = xin cho phép về sớm.' },
 ]);
 
 const b6 = doc('jpd226-6-1-causative-passive', 'Lesson 6 — The causative-passive|||Bài 6 — Thể sai khiến-bị động',
@@ -576,9 +576,9 @@ B: 部長に カラオケで 歌わされました。
   ]]);
 
 const b6q = quiz('jpd226-quiz-6', 'Quiz 6 — The causative-passive|||Quiz 6 — Thể sai khiến-bị động', [
-  { id: 'q1', question: 'Thể sai khiến-bị động (dạng rút gọn) của のむ là gì?|||What is the short causative-passive of のむ?', options: ['のまれる', 'のませる', 'のまされる', 'のめる'], correctIndex: 2, explanation: 'のむ → のませられる → rút gọn のまされる (bị bắt uống).' },
-  { id: 'q2', question: 'Động từ nào KHÔNG có dạng rút gọn 〜される?|||Which verb has NO short 〜される form?', options: ['のむ', 'かく', 'はなす', 'まつ'], correctIndex: 2, explanation: 'Động từ đuôi す (はなす → はなさせられる) không rút gọn được.' },
-  { id: 'q3', question: 'Thể sai khiến-bị động mang sắc thái gì?|||What nuance does the causative-passive carry?', options: ['sự miễn cưỡng / bị ép|||reluctance / being forced', 'sự tôn kính|||respect', 'khả năng|||ability', 'lời rủ|||an invitation'], correctIndex: 0, explanation: 'Chủ ngữ miễn cưỡng làm vì bị người khác bắt — sắc thái không muốn, chịu khổ.' },
+  { id: 'q1', question: 'What is the short causative-passive of のむ?|||Thể sai khiến-bị động (dạng rút gọn) của のむ là gì?', options: ['のまれる', 'のませる', 'のまされる', 'のめる'], correctIndex: 2, explanation: 'のむ → のませられる → rút gọn のまされる (bị bắt uống).' },
+  { id: 'q2', question: 'Which verb has NO short 〜される form?|||Động từ nào KHÔNG có dạng rút gọn 〜される?', options: ['のむ', 'かく', 'はなす', 'まつ'], correctIndex: 2, explanation: 'Động từ đuôi す (はなす → はなさせられる) không rút gọn được.' },
+  { id: 'q3', question: 'What nuance does the causative-passive carry?|||Thể sai khiến-bị động mang sắc thái gì?', options: ['reluctance / being forced|||sự miễn cưỡng / bị ép', 'respect|||sự tôn kính', 'ability|||khả năng', 'an invitation|||lời rủ'], correctIndex: 0, explanation: 'Chủ ngữ miễn cưỡng làm vì bị người khác bắt — sắc thái không muốn, chịu khổ.' },
 ]);
 
 const b7 = doc('jpd226-7-1-advanced-keigo', 'Lesson 7 — Advanced keigo|||Bài 7 — Kính ngữ nâng cao',
@@ -677,9 +677,9 @@ B: 研究室に いらっしゃいます。私も これから 参ります。
   ]]);
 
 const b7q = quiz('jpd226-quiz-7', 'Quiz 7 — Advanced keigo|||Quiz 7 — Kính ngữ nâng cao', [
-  { id: 'q1', question: '召し上がります là dạng tôn kính của động từ nào?|||召し上がります is the respectful form of which verbs?', options: ['行きます / 来ます', '食べます / 飲みます', '見ます', 'します'], correctIndex: 1, explanation: '召し上がります = dạng tôn kính của 食べます / 飲みます.' },
-  { id: 'q2', question: 'Nói về hành động của CHÍNH MÌNH thì dùng loại kính ngữ nào?|||To speak of YOUR OWN action, which type of keigo do you use?', options: ['tôn kính (尊敬語)|||respectful (尊敬語)', 'khiêm nhường (謙譲語)|||humble (謙譲語)', 'thể bị động|||the passive', 'thể sai khiến|||the causative'], correctIndex: 1, explanation: 'Hành động của mình dùng khiêm nhường (謙譲語): 参ります, いただきます, 申します.' },
-  { id: 'q3', question: '"Mai tôi sẽ đến chỗ đó ạ" — chọn từ đúng cho 行きます (khiêm nhường).|||"I will come there tomorrow" — pick the humble word for 行きます.', options: ['いらっしゃいます', '参ります', 'おっしゃいます', 'なさいます'], correctIndex: 1, explanation: '参ります = dạng khiêm nhường của 行きます / 来ます; いらっしゃいます là tôn kính.' },
+  { id: 'q1', question: '召し上がります is the respectful form of which verbs?|||召し上がります là dạng tôn kính của động từ nào?', options: ['行きます / 来ます', '食べます / 飲みます', '見ます', 'します'], correctIndex: 1, explanation: '召し上がります = dạng tôn kính của 食べます / 飲みます.' },
+  { id: 'q2', question: 'To speak of YOUR OWN action, which type of keigo do you use?|||Nói về hành động của CHÍNH MÌNH thì dùng loại kính ngữ nào?', options: ['respectful (尊敬語)|||tôn kính (尊敬語)', 'humble (謙譲語)|||khiêm nhường (謙譲語)', 'the passive|||thể bị động', 'the causative|||thể sai khiến'], correctIndex: 1, explanation: 'Hành động của mình dùng khiêm nhường (謙譲語): 参ります, いただきます, 申します.' },
+  { id: 'q3', question: '"I will come there tomorrow" — pick the humble word for 行きます.|||"Mai tôi sẽ đến chỗ đó ạ" — chọn từ đúng cho 行きます (khiêm nhường).', options: ['いらっしゃいます', '参ります', 'おっしゃいます', 'なさいます'], correctIndex: 1, explanation: '参ります = dạng khiêm nhường của 行きます / 来ます; いらっしゃいます là tôn kính.' },
 ]);
 
 const b8 = doc('jpd226-8-1-reporting-conjecture', 'Lesson 8 — Reporting & conjecture|||Bài 8 — Truyền đạt & suy đoán',
@@ -760,9 +760,9 @@ B: 土曜日は 晴れるそうです。でも 日曜日は 雨が 降りそう�
   ]]);
 
 const b8q = quiz('jpd226-quiz-8', 'Quiz 8 — Reporting & conjecture|||Quiz 8 — Truyền đạt & suy đoán', [
-  { id: 'q1', question: '"Theo dự báo, mai trời mưa" (NGHE NÓI) dùng mẫu nào?|||"According to the forecast, it will rain tomorrow" (hearsay) uses which pattern?', options: ['明日は 雨だそうです', '明日は 雨が 降りそうです', '明日は 雨のようです', '明日は 雨らしくないです'], correctIndex: 0, explanation: 'Nghe nói: [thể thường] + そうです, danh từ thêm だ → 雨だそうです.' },
-  { id: 'q2', question: '雨が 降りそうです mang nghĩa gì?|||What does 雨が 降りそうです mean?', options: ['nghe nói trời mưa|||I heard it will rain', 'trông có vẻ sắp mưa|||it looks about to rain', 'trời chắc chắn mưa|||it will definitely rain', 'trời không mưa|||it will not rain'], correctIndex: 1, explanation: 'Gốc động từ + そうです = đoán qua quan sát: có vẻ sắp mưa.' },
-  { id: 'q3', question: 'Để thuật lại lời người khác nói dùng mẫu nào?|||To report what someone else said, which pattern do you use?', options: ['〜と 言っていました', '〜そうに します', '〜ように なります', '〜ことに します'], correctIndex: 0, explanation: '[thể thường] + と 言っていました = thuật lại lời ai đó đã nói.' },
+  { id: 'q1', question: '"According to the forecast, it will rain tomorrow" (hearsay) uses which pattern?|||"Theo dự báo, mai trời mưa" (NGHE NÓI) dùng mẫu nào?', options: ['明日は 雨だそうです', '明日は 雨が 降りそうです', '明日は 雨のようです', '明日は 雨らしくないです'], correctIndex: 0, explanation: 'Nghe nói: [thể thường] + そうです, danh từ thêm だ → 雨だそうです.' },
+  { id: 'q2', question: 'What does 雨が 降りそうです mean?|||雨が 降りそうです mang nghĩa gì?', options: ['I heard it will rain|||nghe nói trời mưa', 'it looks about to rain|||trông có vẻ sắp mưa', 'it will definitely rain|||trời chắc chắn mưa', 'it will not rain|||trời không mưa'], correctIndex: 1, explanation: 'Gốc động từ + そうです = đoán qua quan sát: có vẻ sắp mưa.' },
+  { id: 'q3', question: 'To report what someone else said, which pattern do you use?|||Để thuật lại lời người khác nói dùng mẫu nào?', options: ['〜と 言っていました', '〜そうに します', '〜ように なります', '〜ことに します'], correctIndex: 0, explanation: '[thể thường] + と 言っていました = thuật lại lời ai đó đã nói.' },
 ]);
 
 export default {
@@ -783,15 +783,15 @@ export default {
     requirements: 'Cần đã học <strong>JPD216 (Pre-Intermediate Japanese 1)</strong> hoặc tương đương: chia thành thạo thể khả năng, thể ý chí, các thể điều kiện (〜たら/〜と) và nhóm động từ cho/nhận. Nên dùng app thẻ ghi nhớ (Anki) để luyện các cách chia bị động, sai khiến &amp; từ vựng mỗi ngày.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Materials & path', description: 'Giáo trình, app, từ điển, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp JPD216, mục tiêu cuối N4 tiến tới N3, trọng tâm bị động, sai khiến, sai khiến-bị động & kính ngữ.', lessons: [intro] },
-    { title: 'Bài 1 — Nguyên nhân & cảm xúc|||Lesson 1 — Cause & emotion', description: '〜て, 〜ので, 〜ために.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Cách làm & tình huống|||Lesson 2 — Ways of doing', description: '〜方, 〜やすい/にくい, 〜ようにします.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Thay đổi & quyết định|||Lesson 3 — Change & decisions', description: '〜ようになります, 〜ことにします/になります.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Thể bị động|||Lesson 4 — The passive', description: '受身 〜られます, bị động trực tiếp/gián tiếp.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Thể sai khiến|||Lesson 5 — The causative', description: '使役 〜させます, 〜させてください.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Thể sai khiến-bị động|||Lesson 6 — The causative-passive', description: '使役受身 〜させられます.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Kính ngữ nâng cao|||Lesson 7 — Advanced keigo', description: '尊敬語 / 謙譲語, động từ đặc biệt.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Truyền đạt & suy đoán|||Lesson 8 — Reporting & conjecture', description: '〜と言っていました, 〜そうです, 〜ようです/らしい.', lessons: [b8, b8q] },
+    { title: '📚 Materials & path|||📚 Tài liệu & lộ trình', description: 'Giáo trình, app, từ điển, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp JPD216, mục tiêu cuối N4 tiến tới N3, trọng tâm bị động, sai khiến, sai khiến-bị động & kính ngữ.', lessons: [intro] },
+    { title: 'Lesson 1 — Cause & emotion|||Bài 1 — Nguyên nhân & cảm xúc', description: '〜て, 〜ので, 〜ために.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Ways of doing|||Bài 2 — Cách làm & tình huống', description: '〜方, 〜やすい/にくい, 〜ようにします.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Change & decisions|||Bài 3 — Thay đổi & quyết định', description: '〜ようになります, 〜ことにします/になります.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — The passive|||Bài 4 — Thể bị động', description: '受身 〜られます, bị động trực tiếp/gián tiếp.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — The causative|||Bài 5 — Thể sai khiến', description: '使役 〜させます, 〜させてください.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — The causative-passive|||Bài 6 — Thể sai khiến-bị động', description: '使役受身 〜させられます.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Advanced keigo|||Bài 7 — Kính ngữ nâng cao', description: '尊敬語 / 謙譲語, động từ đặc biệt.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Reporting & conjecture|||Bài 8 — Truyền đạt & suy đoán', description: '〜と言っていました, 〜そうです, 〜ようです/らしい.', lessons: [b8, b8q] },
   ],
 };

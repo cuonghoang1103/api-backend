@@ -1181,57 +1181,57 @@ export default {
   },
   sections: [
     {
-      title: 'Mục 0 — Khung chương trình theo FLM|||Section 0 — FLM program framework',
+      title: 'Section 0 — FLM program framework|||Mục 0 — Khung chương trình theo FLM',
       description: 'Hồ sơ môn, cách tính điểm (6 đầu điểm, KHÔNG thi cuối kỳ), 6 CLO, giáo trình & công cụ (4 sách giấy + vật tư thật), kế hoạch đủ 60 buổi, nhiệm vụ sinh viên — đối chiếu trực tiếp FLM Syllabus 13360.',
       lessons: [m01, m02, m03, m04, m05, m06],
     },
     {
-      title: 'Chương 1 — Nhập môn thị giác & yếu tố cơ bản (buổi 1-6)|||Chapter 1 — Introduction to visual perception & basic elements (sessions 1-6)',
+      title: 'Chapter 1 — Introduction to visual perception & basic elements (sessions 1-6)|||Chương 1 — Nhập môn thị giác & yếu tố cơ bản (buổi 1-6)',
       description: 'Buổi 1-6 · CLO1-2 · Cảm nhận-Chọn lọc-Tri giác, yếu tố cơ bản (Điểm/Đường/Hình/Nền), bố cục, mã & phong cách — ĐẦY ĐỦ, dạy được ngay, kết chương bằng quiz.',
       lessons: [c1_1, c1_2, c1_3, c1_4, c1_5, c1quiz],
     },
     {
-      title: 'Chương 2 — Assignment 1: Vẽ để truyền đạt (khung)|||Chapter 2 — Assignment 1: Drawing as communication (skeleton)',
+      title: 'Chapter 2 — Assignment 1: Drawing as communication (skeleton)|||Chương 2 — Assignment 1: Vẽ để truyền đạt (khung)',
       description: 'Buổi 7-12 · CLO1, CLO2 · Assignment 1 (10%) · Khung.',
       lessons: [k21, k22],
     },
     {
-      title: 'Chương 3 — Gây chú ý (khung)|||Chapter 3 — Getting attention (skeleton)',
+      title: 'Chapter 3 — Getting attention (skeleton)|||Chương 3 — Gây chú ý (khung)',
       description: 'Buổi 13-15 · CLO3 · Tương phản, hình-nền, tỉ lệ, hoa văn, nhịp điệu, chuyển động — Khung.',
       lessons: [k31, k32],
     },
     {
-      title: 'Chương 4 — Assignment 2: Bố cục (khung)|||Chapter 4 — Assignment 2: Composition (skeleton)',
+      title: 'Chapter 4 — Assignment 2: Composition (skeleton)|||Chương 4 — Assignment 2: Bố cục (khung)',
       description: 'Buổi 16-21 · CLO2, CLO3 · Assignment 2 (15%) · Khung.',
       lessons: [k41, k42],
     },
     {
-      title: 'Chương 5 — Định hướng & diễn giải (khung)|||Chapter 5 — Orienting for use & interpretation (skeleton)',
+      title: 'Chapter 5 — Orienting for use & interpretation (skeleton)|||Chương 5 — Định hướng & diễn giải (khung)',
       description: 'Buổi 22-23 · CLO3, CLO4 · Khung.',
       lessons: [k51],
     },
     {
-      title: 'Chương 6 — Assignment 3: Collage (khung)|||Chapter 6 — Assignment 3: Collage (skeleton)',
+      title: 'Chapter 6 — Assignment 3: Collage (skeleton)|||Chương 6 — Assignment 3: Collage (khung)',
       description: 'Buổi 24-30 · CLO2-4 · Assignment 3 (15%) · Khung — cần vật tư thật.',
       lessons: [k61, k62, k63],
     },
     {
-      title: 'Chương 7 — Tương tác, diễn giải, trải nghiệm (khung)|||Chapter 7 — Interacting, interpreting, experiencing (skeleton)',
+      title: 'Chapter 7 — Interacting, interpreting, experiencing (skeleton)|||Chương 7 — Tương tác, diễn giải, trải nghiệm (khung)',
       description: 'Buổi 31-32 · CLO3, CLO4 · Ký hiệu học (semiotics) — Khung.',
       lessons: [k71],
     },
     {
-      title: 'Chương 8 — Assignment 4: Truyện nhiều khung hình (khung)|||Chapter 8 — Assignment 4: Multiple frame story (skeleton)',
+      title: 'Chapter 8 — Assignment 4: Multiple frame story (skeleton)|||Chương 8 — Assignment 4: Truyện nhiều khung hình (khung)',
       description: 'Buổi 33-45 · CLO2-4 · Assignment 4 (20%) · Bài tập NHÓM · Khung.',
       lessons: [k81, k82, k83],
     },
     {
-      title: 'Chương 9 — Ghi nhớ & mở rộng nghĩa (khung)|||Chapter 9 — Retaining & extending meaning (skeleton)',
+      title: 'Chapter 9 — Retaining & extending meaning (skeleton)|||Chương 9 — Ghi nhớ & mở rộng nghĩa (khung)',
       description: 'Buổi 46-47 · CLO5 · Khung.',
       lessons: [k91],
     },
     {
-      title: 'Chương 10 — Assignment 5: Kể chuyện bằng hình (khung)|||Chapter 10 — Assignment 5: Visual storytelling (skeleton)',
+      title: 'Chapter 10 — Assignment 5: Visual storytelling (skeleton)|||Chương 10 — Assignment 5: Kể chuyện bằng hình (khung)',
       description: 'Buổi 48-60 · CLO2, CLO4, CLO5 · Assignment 5 (30% — đầu điểm lớn nhất môn) · Bài tập NHÓM · Khung.',
       lessons: [k101, k102, k103],
     },

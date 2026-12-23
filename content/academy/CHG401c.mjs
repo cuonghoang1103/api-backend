@@ -420,7 +420,7 @@ const c8 = doc('chg401c-8-1-review-errors', '8.1 — Review: correcting a Vietna
 <div class="callout"><span class="badge">Mẹo học</span> Khi viết tiếng Trung, hãy đọc lại từng câu và tự hỏi ba câu: (1) mọi trạng ngữ đã đứng trước động từ chưa? (2) 的/得/地 đã khớp đúng danh từ/bổ ngữ/trạng ngữ trước động từ chưa? (3) 了 có còn sót lại sau khi phủ định bằng 没 không (không được sót)? Ba câu hỏi này bắt được phần lớn lỗi trong môn học này.</div>`,
   ]]);
 
-const c8q = quiz('chg401c-quiz-8', 'Quiz 8 — Ôn tập tổng hợp|||Quiz 8 — Review', [
+const c8q = quiz('chg401c-quiz-8', 'Quiz 8 — Review|||Quiz 8 — Ôn tập tổng hợp', [
   { id: 'q1', question: 'Câu "我去昨天北京，我很高兴的" mắc mấy loại lỗi nào?', options: ['Chỉ lỗi lượng từ', 'Lỗi trật tự từ (thời gian sau động từ) và dùng thừa 的', 'Chỉ lỗi 了1/了2', 'Không có lỗi'], correctIndex: 1, explanation: '去昨天 sai trật tự (phải là 昨天去); 高兴的 dùng thừa 的 vì không có định ngữ/bổ ngữ nào cần nối ở đây — câu đúng: 我昨天去了北京，我很高兴。' },
   { id: 'q2', question: '"你可以进来吗，我说不能" sai ở đâu?', options: ['可以 dùng sai chỗ hỏi', '不能 dùng sai khi TRẢ LỜI cho phép — nên dùng 可以', 'Cả câu đều đúng', '吗 thừa'], correctIndex: 1, explanation: 'Khi CHO PHÉP, trả lời bằng 可以 (không phải 不能, vốn diễn tả "không có khả năng/hoàn cảnh không cho"): 我说可以。' },
   { id: 'q3', question: '"我还没吃了饭" cần sửa thế nào?', options: ['Bỏ 还', 'Bỏ 了 sau 吃: 我还没吃饭', 'Đổi 没 thành 不', 'Thêm 了 vào cuối câu'], correctIndex: 1, explanation: 'Phủ định hành động bằng 没 phải bỏ 了: 我还没吃饭 (Wǒ hái méi chīfàn).' },
@@ -444,13 +444,13 @@ export default {
     requirements: 'Đã học xong ngữ pháp cơ bản/hệ thống (từ loại, thành phần câu — như CHG401) hoặc tương đương HSK2-3. Biết đọc pinyin có dấu thanh.',
   },
   sections: [
-    { title: 'Chương 1 — Trật tự từ|||Chapter 1 — Word order', description: 'Trạng ngữ thời gian/mức độ/tần suất/nơi chốn trước động từ.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — 的/得/地|||Chapter 2 — 的/得/地', description: 'Định ngữ danh từ, trạng ngữ cách thức, bổ ngữ mức độ.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — 了1 và 了2|||Chapter 3 — 了1 vs 了2', description: 'Hoàn thành vs tình huống mới; phủ định bằng 没.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — 会/能/可以|||Chapter 4 — 会/能/可以', description: 'Kỹ năng, khả năng, sự cho phép.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — 又/再/还|||Chapter 5 — 又/再/还', description: 'Đã xảy ra vs chưa xảy ra vs vẫn/còn.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Lượng từ & định ngữ phức|||Chapter 6 — Measure words & attributives', description: 'Lượng từ theo nhóm danh từ, thứ tự định ngữ chồng lớp.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Câu 把 và câu thường|||Chapter 7 — 把-sentences', description: 'Khi nào bắt buộc dùng 把, lỗi hay gặp.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Ôn tập: chữa bài viết|||Chapter 8 — Review: correcting an essay', description: 'Chữa một đoạn văn mắc đủ các lỗi đã học.', lessons: [c8, c8q] },
+    { title: 'Chapter 1 — Word order|||Chương 1 — Trật tự từ', description: 'Trạng ngữ thời gian/mức độ/tần suất/nơi chốn trước động từ.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — 的/得/地|||Chương 2 — 的/得/地', description: 'Định ngữ danh từ, trạng ngữ cách thức, bổ ngữ mức độ.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — 了1 vs 了2|||Chương 3 — 了1 và 了2', description: 'Hoàn thành vs tình huống mới; phủ định bằng 没.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — 会/能/可以|||Chương 4 — 会/能/可以', description: 'Kỹ năng, khả năng, sự cho phép.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — 又/再/还|||Chương 5 — 又/再/还', description: 'Đã xảy ra vs chưa xảy ra vs vẫn/còn.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Measure words & attributives|||Chương 6 — Lượng từ & định ngữ phức', description: 'Lượng từ theo nhóm danh từ, thứ tự định ngữ chồng lớp.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — 把-sentences|||Chương 7 — Câu 把 và câu thường', description: 'Khi nào bắt buộc dùng 把, lỗi hay gặp.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Review: correcting an essay|||Chương 8 — Ôn tập: chữa bài viết', description: 'Chữa một đoạn văn mắc đủ các lỗi đã học.', lessons: [c8, c8q] },
   ],
 };

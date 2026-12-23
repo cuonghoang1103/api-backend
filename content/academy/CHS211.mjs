@@ -166,9 +166,9 @@ B: 你可以看这部，因为故事很有意思，一点儿也不无聊。 Nǐ 
   ]]);
 
 const b1q = quiz('chs211-quiz-1', 'Quiz 1 — Hobbies & entertainment|||Quiz 1 — Sở thích & giải trí', [
-  { id: 'q1', question: '"你有什么爱好?" hỏi điều gì? / What does 你有什么爱好 ask?', options: ['Bạn có sở thích gì?|||What hobbies do you have?', 'Bạn bao nhiêu tuổi?|||How old are you?', 'Bạn tên gì?|||What is your name?', 'Bạn ở đâu?|||Where do you live?'], correctIndex: 0, explanation: '爱好 àihào = sở thích; 你有什么爱好? = bạn có sở thích gì?' },
+  { id: 'q1', question: '"你有什么爱好?" hỏi điều gì? / What does 你有什么爱好 ask?', options: ['What hobbies do you have?|||Bạn có sở thích gì?', 'How old are you?|||Bạn bao nhiêu tuổi?', 'What is your name?|||Bạn tên gì?', 'Where do you live?|||Bạn ở đâu?'], correctIndex: 0, explanation: '爱好 àihào = sở thích; 你有什么爱好? = bạn có sở thích gì?' },
   { id: 'q2', question: 'Giới thiệu một bộ phim cho ai đó nói thế nào? / How do you recommend someone a movie?', options: ['我给你推荐一部电影', '我不知道', '多少钱？', '再见'], correctIndex: 0, explanation: '推荐 tuījiàn = giới thiệu, đề cử; 一部电影 = một bộ phim.' },
-  { id: 'q3', question: '"一点儿也不无聊" nghĩa là gì? / What does 一点儿也不无聊 mean?', options: ['Chẳng chán chút nào|||Not boring at all', 'Rất chán|||Very boring', 'Hơi chán|||A bit boring', 'Rất đắt|||Very expensive'], correctIndex: 0, explanation: '一点儿也不 + tính từ = chẳng … chút nào (phủ định mạnh); 无聊 = chán.' },
+  { id: 'q3', question: '"一点儿也不无聊" nghĩa là gì? / What does 一点儿也不无聊 mean?', options: ['Not boring at all|||Chẳng chán chút nào', 'Very boring|||Rất chán', 'A bit boring|||Hơi chán', 'Very expensive|||Rất đắt'], correctIndex: 0, explanation: '一点儿也不 + tính từ = chẳng … chút nào (phủ định mạnh); 无聊 = chán.' },
 ]);
 
 const b2 = doc('chs211-2-1-storytelling', 'Lesson 2 — Telling & retelling a story|||Bài 2 — Kể chuyện & thuật lại',
@@ -238,8 +238,8 @@ B: 后来他找到了钱包的主人，最后他们成了好朋友。 Hòulái t
 
 const b2q = quiz('chs211-quiz-2', 'Quiz 2 — Telling a story|||Quiz 2 — Kể chuyện & thuật lại', [
   { id: 'q1', question: 'Bộ khung nào dùng để thuật lại một câu chuyện? / Which set frames a story?', options: ['有一天…后来…最后', '因为…所以…', '越来越…', '一方面…另一方面…'], correctIndex: 0, explanation: '有一天 (một ngày nọ) … 后来 (sau đó) … 最后 (cuối cùng) — khung kể chuyện.' },
-  { id: 'q2', question: '"有一天" nghĩa là gì? / What does 有一天 mean?', options: ['Một ngày nọ|||One day', 'Hôm nay|||Today', 'Ngày mai|||Tomorrow', 'Mỗi ngày|||Every day'], correctIndex: 0, explanation: '有一天 yǒu yì tiān = một ngày nọ, dùng để mở đầu câu chuyện.' },
-  { id: 'q3', question: '"原来" (yuánlái) đứng đầu câu mang nghĩa gì? / What does 原来 add?', options: ['Hoá ra (bất ngờ)|||It turns out', 'Cẩn thận|||Be careful', 'Nhanh lên|||Hurry up', 'Tạm biệt|||Goodbye'], correctIndex: 0, explanation: '原来 = hoá ra, dùng khi phát hiện ra điều bất ngờ.' },
+  { id: 'q2', question: '"有一天" nghĩa là gì? / What does 有一天 mean?', options: ['One day|||Một ngày nọ', 'Today|||Hôm nay', 'Tomorrow|||Ngày mai', 'Every day|||Mỗi ngày'], correctIndex: 0, explanation: '有一天 yǒu yì tiān = một ngày nọ, dùng để mở đầu câu chuyện.' },
+  { id: 'q3', question: '"原来" (yuánlái) đứng đầu câu mang nghĩa gì? / What does 原来 add?', options: ['It turns out|||Hoá ra (bất ngờ)', 'Be careful|||Cẩn thận', 'Hurry up|||Nhanh lên', 'Goodbye|||Tạm biệt'], correctIndex: 0, explanation: '原来 = hoá ra, dùng khi phát hiện ra điều bất ngờ.' },
 ]);
 
 const b3 = doc('chs211-3-1-persuading', 'Lesson 3 — Debating & persuading|||Bài 3 — Tranh luận & thuyết phục',
@@ -309,8 +309,8 @@ B: 那我们去公园坐一会儿，你觉得怎么样？ Nà wǒmen qù gōngyu
 
 const b3q = quiz('chs211-quiz-3', 'Quiz 3 — Persuading|||Quiz 3 — Tranh luận & thuyết phục', [
   { id: 'q1', question: 'Khuyên ai đó kèm lý do dùng khung nào? / Which frame gives advice with a reason?', options: ['我建议你…，因为…', '还是…吗', '有没有', '多少钱'], correctIndex: 0, explanation: '我建议你 (tôi khuyên bạn) … 因为 (vì) … — đưa lời khuyên kèm lý do.' },
-  { id: 'q2', question: '"你说得有道理" nghĩa là gì? / What does 你说得有道理 mean?', options: ['Bạn nói có lý|||You have a point', 'Bạn nói sai|||You are wrong', 'Bạn nói to quá|||You are too loud', 'Bạn im lặng|||Be quiet'], correctIndex: 0, explanation: '有道理 yǒu dàolǐ = có lý; công nhận ý người kia trước khi phản biện.' },
-  { id: 'q3', question: 'Từ "不过" (búguò) nối câu mang nghĩa gì? / What does 不过 mean as a connector?', options: ['nhưng|||but', 'vì thế|||therefore', 'hoặc|||or', 'và|||and'], correctIndex: 0, explanation: '不过 = nhưng, dùng để nêu ý ngược lại một cách nhẹ nhàng.' },
+  { id: 'q2', question: '"你说得有道理" nghĩa là gì? / What does 你说得有道理 mean?', options: ['You have a point|||Bạn nói có lý', 'You are wrong|||Bạn nói sai', 'You are too loud|||Bạn nói to quá', 'Be quiet|||Bạn im lặng'], correctIndex: 0, explanation: '有道理 yǒu dàolǐ = có lý; công nhận ý người kia trước khi phản biện.' },
+  { id: 'q3', question: 'Từ "不过" (búguò) nối câu mang nghĩa gì? / What does 不过 mean as a connector?', options: ['but|||nhưng', 'therefore|||vì thế', 'or|||hoặc', 'and|||và'], correctIndex: 0, explanation: '不过 = nhưng, dùng để nêu ý ngược lại một cách nhẹ nhàng.' },
 ]);
 
 const b4 = doc('chs211-4-1-service-situations', 'Lesson 4 — Service situations|||Bài 4 — Xử lý tình huống dịch vụ',
@@ -379,9 +379,9 @@ const b4 = doc('chs211-4-1-service-situations', 'Lesson 4 — Service situations
   ]]);
 
 const b4q = quiz('chs211-quiz-4', 'Quiz 4 — Service situations|||Quiz 4 — Tình huống dịch vụ', [
-  { id: 'q1', question: '"我想办一张银行卡" nghĩa là gì? / What does 我想办一张银行卡 mean?', options: ['Tôi muốn làm một thẻ ngân hàng|||I want to open a bank card', 'Tôi muốn rút tiền|||I want to withdraw money', 'Tôi muốn gửi thư|||I want to mail a letter', 'Tôi bị mất ví|||I lost my wallet'], correctIndex: 0, explanation: '办 bàn (làm thủ tục) + 银行卡 (thẻ ngân hàng).' },
+  { id: 'q1', question: '"我想办一张银行卡" nghĩa là gì? / What does 我想办一张银行卡 mean?', options: ['I want to open a bank card|||Tôi muốn làm một thẻ ngân hàng', 'I want to withdraw money|||Tôi muốn rút tiền', 'I want to mail a letter|||Tôi muốn gửi thư', 'I lost my wallet|||Tôi bị mất ví'], correctIndex: 0, explanation: '办 bàn (làm thủ tục) + 银行卡 (thẻ ngân hàng).' },
   { id: 'q2', question: 'Nhân viên hỏi "còn cần gì nữa" nói thế nào? / How does staff ask what else is needed?', options: ['还需要什么？', '你好吗？', '几点了？', '怎么走？'], correctIndex: 0, explanation: '还 (còn) + 需要什么 (cần gì) = còn cần gì nữa.' },
-  { id: 'q3', question: '"请填一下这张表格" yêu cầu điều gì? / What does 请填一下这张表格 ask you to do?', options: ['Điền tờ khai này|||Fill in this form', 'Ký tên|||Sign your name', 'Trả tiền|||Pay', 'Ngồi xuống|||Sit down'], correctIndex: 0, explanation: '填 tián (điền) + 表格 (tờ khai, biểu mẫu).' },
+  { id: 'q3', question: '"请填一下这张表格" yêu cầu điều gì? / What does 请填一下这张表格 ask you to do?', options: ['Fill in this form|||Điền tờ khai này', 'Sign your name|||Ký tên', 'Pay|||Trả tiền', 'Sit down|||Ngồi xuống'], correctIndex: 0, explanation: '填 tián (điền) + 表格 (tờ khai, biểu mẫu).' },
 ]);
 
 const b5 = doc('chs211-5-1-phone-advanced', 'Lesson 5 — Phone calls (advanced)|||Bài 5 — Giao tiếp qua điện thoại nâng cao',
@@ -450,9 +450,9 @@ B: 好的，我一定转告他。 Hǎo de, wǒ yídìng zhuǎngào tā. (Vâng, 
   ]]);
 
 const b5q = quiz('chs211-quiz-5', 'Quiz 5 — Phone calls|||Quiz 5 — Điện thoại nâng cao', [
-  { id: 'q1', question: '"您要留言吗?" hỏi điều gì? / What does 您要留言吗 ask?', options: ['Anh/chị muốn nhắn lại không?|||Do you want to leave a message?', 'Anh/chị khoẻ không?|||How are you?', 'Anh/chị tên gì?|||What is your name?', 'Bao nhiêu tiền?|||How much?'], correctIndex: 0, explanation: '留言 liúyán = để lời nhắn; câu người nghe máy hay dùng khi người cần tìm vắng mặt.' },
-  { id: 'q2', question: '"请转告他…" nghĩa là gì? / What does 请转告他 mean?', options: ['Nhờ nhắn lại với anh ấy|||Please pass it on to him', 'Gọi lại cho tôi|||Call me back', 'Cúp máy đi|||Hang up', 'Đợi một lát|||Wait a moment'], correctIndex: 0, explanation: '转告 zhuǎngào = chuyển lời, nhắn giúp.' },
-  { id: 'q3', question: '"我们能不能改一下时间?" đề nghị điều gì? / What does 我们能不能改一下时间 propose?', options: ['Đổi lại giờ hẹn|||Change the time', 'Huỷ cuộc hẹn|||Cancel it', 'Đến sớm hơn|||Arrive early', 'Gặp ở đâu|||Where to meet'], correctIndex: 0, explanation: '改 gǎi (đổi) + 时间 (giờ) = đổi giờ; 能不能 làm lời đề nghị lịch sự.' },
+  { id: 'q1', question: '"您要留言吗?" hỏi điều gì? / What does 您要留言吗 ask?', options: ['Do you want to leave a message?|||Anh/chị muốn nhắn lại không?', 'How are you?|||Anh/chị khoẻ không?', 'What is your name?|||Anh/chị tên gì?', 'How much?|||Bao nhiêu tiền?'], correctIndex: 0, explanation: '留言 liúyán = để lời nhắn; câu người nghe máy hay dùng khi người cần tìm vắng mặt.' },
+  { id: 'q2', question: '"请转告他…" nghĩa là gì? / What does 请转告他 mean?', options: ['Please pass it on to him|||Nhờ nhắn lại với anh ấy', 'Call me back|||Gọi lại cho tôi', 'Hang up|||Cúp máy đi', 'Wait a moment|||Đợi một lát'], correctIndex: 0, explanation: '转告 zhuǎngào = chuyển lời, nhắn giúp.' },
+  { id: 'q3', question: '"我们能不能改一下时间?" đề nghị điều gì? / What does 我们能不能改一下时间 propose?', options: ['Change the time|||Đổi lại giờ hẹn', 'Cancel it|||Huỷ cuộc hẹn', 'Arrive early|||Đến sớm hơn', 'Where to meet|||Gặp ở đâu'], correctIndex: 0, explanation: '改 gǎi (đổi) + 时间 (giờ) = đổi giờ; 能不能 làm lời đề nghị lịch sự.' },
 ]);
 
 const b6 = doc('chs211-6-1-describing', 'Lesson 6 — Describing people & things|||Bài 6 — Miêu tả người & vật',
@@ -521,9 +521,9 @@ B: 很认真，他最大的特点就是做事很仔细。 Hěn rènzhēn, tā zu
   ]]);
 
 const b6q = quiz('chs211-quiz-6', 'Quiz 6 — Describing people|||Quiz 6 — Miêu tả người & vật', [
-  { id: 'q1', question: '"他长得高高的" nghĩa là gì? / What does 他长得高高的 mean?', options: ['Anh ấy trông cao cao|||He is quite tall', 'Anh ấy rất giàu|||He is rich', 'Anh ấy đến muộn|||He is late', 'Anh ấy đang bận|||He is busy'], correctIndex: 0, explanation: '长得 zhǎng de + tính từ tả ngoại hình; lặp 高高 nghe tự nhiên hơn.' },
-  { id: 'q2', question: 'Từ "性格" (xìnggé) nói về điều gì? / What does 性格 describe?', options: ['Tính cách|||Personality', 'Chiều cao|||Height', 'Tuổi tác|||Age', 'Nghề nghiệp|||Job'], correctIndex: 0, explanation: '性格 = tính cách: 性格很热情 (tính cách rất nhiệt tình).' },
-  { id: 'q3', question: '"最大的特点是…" dùng để nói gì? / What does 最大的特点是 introduce?', options: ['Đặc điểm nổi bật nhất|||The biggest trait', 'Giá tiền|||The price', 'Địa chỉ|||The address', 'Thời gian|||The time'], correctIndex: 0, explanation: '特点 tèdiǎn = đặc điểm; 最大的特点 = đặc điểm lớn/nổi bật nhất.' },
+  { id: 'q1', question: '"他长得高高的" nghĩa là gì? / What does 他长得高高的 mean?', options: ['He is quite tall|||Anh ấy trông cao cao', 'He is rich|||Anh ấy rất giàu', 'He is late|||Anh ấy đến muộn', 'He is busy|||Anh ấy đang bận'], correctIndex: 0, explanation: '长得 zhǎng de + tính từ tả ngoại hình; lặp 高高 nghe tự nhiên hơn.' },
+  { id: 'q2', question: 'Từ "性格" (xìnggé) nói về điều gì? / What does 性格 describe?', options: ['Personality|||Tính cách', 'Height|||Chiều cao', 'Age|||Tuổi tác', 'Job|||Nghề nghiệp'], correctIndex: 0, explanation: '性格 = tính cách: 性格很热情 (tính cách rất nhiệt tình).' },
+  { id: 'q3', question: '"最大的特点是…" dùng để nói gì? / What does 最大的特点是 introduce?', options: ['The biggest trait|||Đặc điểm nổi bật nhất', 'The price|||Giá tiền', 'The address|||Địa chỉ', 'The time|||Thời gian'], correctIndex: 0, explanation: '特点 tèdiǎn = đặc điểm; 最大的特点 = đặc điểm lớn/nổi bật nhất.' },
 ]);
 
 const b7 = doc('chs211-7-1-social-opinions', 'Lesson 7 — Opinions on social topics|||Bài 7 — Trình bày ý kiến về xã hội',
@@ -592,9 +592,9 @@ B: 有。一方面很方便，另一方面很多人花钱越来越多了。 Yǒu
   ]]);
 
 const b7q = quiz('chs211-quiz-7', 'Quiz 7 — Social opinions|||Quiz 7 — Ý kiến xã hội', [
-  { id: 'q1', question: '"你对网购有什么看法?" hỏi điều gì? / What does 你对网购有什么看法 ask?', options: ['Quan điểm của bạn về mua online|||Your view on online shopping', 'Bạn mua gì online|||What you buy online', 'Giá bao nhiêu|||The price', 'Mua ở đâu|||Where to buy'], correctIndex: 0, explanation: '对 … 有什么看法 = có quan điểm gì về …; 看法 kànfǎ = quan điểm.' },
-  { id: 'q2', question: 'Cụm "越来越方便" nghĩa là gì? / What does 越来越方便 mean?', options: ['Ngày càng tiện|||More and more convenient', 'Không tiện lắm|||Not convenient', 'Rất đắt|||Very expensive', 'Đã hỏng|||Broken'], correctIndex: 0, explanation: '越来越 + tính từ = ngày càng …; 方便 = tiện lợi.' },
-  { id: 'q3', question: '"一方面…，另一方面…" dùng để làm gì? / What is 一方面…另一方面 used for?', options: ['Nêu hai mặt của vấn đề|||Present two sides', 'Kể theo thứ tự|||Tell in order', 'Hỏi giá|||Ask the price', 'Xin lỗi|||Apologise'], correctIndex: 0, explanation: '一方面 (một mặt) … 另一方面 (mặt khác) … — trình bày cân bằng hai mặt.' },
+  { id: 'q1', question: '"你对网购有什么看法?" hỏi điều gì? / What does 你对网购有什么看法 ask?', options: ['Your view on online shopping|||Quan điểm của bạn về mua online', 'What you buy online|||Bạn mua gì online', 'The price|||Giá bao nhiêu', 'Where to buy|||Mua ở đâu'], correctIndex: 0, explanation: '对 … 有什么看法 = có quan điểm gì về …; 看法 kànfǎ = quan điểm.' },
+  { id: 'q2', question: 'Cụm "越来越方便" nghĩa là gì? / What does 越来越方便 mean?', options: ['More and more convenient|||Ngày càng tiện', 'Not convenient|||Không tiện lắm', 'Very expensive|||Rất đắt', 'Broken|||Đã hỏng'], correctIndex: 0, explanation: '越来越 + tính từ = ngày càng …; 方便 = tiện lợi.' },
+  { id: 'q3', question: '"一方面…，另一方面…" dùng để làm gì? / What is 一方面…另一方面 used for?', options: ['Present two sides|||Nêu hai mặt của vấn đề', 'Tell in order|||Kể theo thứ tự', 'Ask the price|||Hỏi giá', 'Apologise|||Xin lỗi'], correctIndex: 0, explanation: '一方面 (một mặt) … 另一方面 (mặt khác) … — trình bày cân bằng hai mặt.' },
 ]);
 
 const b8 = doc('chs211-8-1-interview-talk', 'Lesson 8 — Interview & short talk|||Bài 8 — Phỏng vấn & thuyết trình ngắn',
@@ -664,8 +664,8 @@ const b8 = doc('chs211-8-1-interview-talk', 'Lesson 8 — Interview & short talk
 
 const b8q = quiz('chs211-quiz-8', 'Quiz 8 — Interview & short talk|||Quiz 8 — Phỏng vấn & thuyết trình', [
   { id: 'q1', question: 'Khung nào giúp thuyết trình ngắn mạch lạc? / Which frame structures a short talk?', options: ['首先…然后…总之…', '因为…所以…', '越来越…', '太…了'], correctIndex: 0, explanation: '首先 (trước tiên) … 然后 (sau đó) … 总之 (tóm lại) — khung trình bày.' },
-  { id: 'q2', question: '"我有三年的工作经验" nghĩa là gì? / What does 我有三年的工作经验 mean?', options: ['Tôi có ba năm kinh nghiệm làm việc|||I have three years of work experience', 'Tôi làm việc ba giờ|||I work three hours', 'Tôi ba mươi tuổi|||I am thirty', 'Tôi nghỉ ba ngày|||Three days off'], correctIndex: 0, explanation: '经验 jīngyàn = kinh nghiệm; 三年的工作经验 = ba năm kinh nghiệm làm việc.' },
-  { id: 'q3', question: '"总之" (zǒngzhī) đứng cuối phần trình bày nghĩa là? / What does 总之 signal?', options: ['Tóm lại|||In short', 'Đầu tiên|||First', 'Có lẽ|||Maybe', 'Tại sao|||Why'], correctIndex: 0, explanation: '总之 = tóm lại, dùng để chốt lại ý ở cuối.' },
+  { id: 'q2', question: '"我有三年的工作经验" nghĩa là gì? / What does 我有三年的工作经验 mean?', options: ['I have three years of work experience|||Tôi có ba năm kinh nghiệm làm việc', 'I work three hours|||Tôi làm việc ba giờ', 'I am thirty|||Tôi ba mươi tuổi', 'Three days off|||Tôi nghỉ ba ngày'], correctIndex: 0, explanation: '经验 jīngyàn = kinh nghiệm; 三年的工作经验 = ba năm kinh nghiệm làm việc.' },
+  { id: 'q3', question: '"总之" (zǒngzhī) đứng cuối phần trình bày nghĩa là? / What does 总之 signal?', options: ['In short|||Tóm lại', 'First|||Đầu tiên', 'Maybe|||Có lẽ', 'Why|||Tại sao'], correctIndex: 0, explanation: '总之 = tóm lại, dùng để chốt lại ý ở cuối.' },
 ]);
 
 export default {
@@ -686,15 +686,15 @@ export default {
     requirements: 'Nên học xong CHS201 (giao tiếp HSK3: bản thân, sức khoẻ &amp; lời khuyên, ý kiến, kể sự việc, nhà hàng, du lịch, phỏng vấn, so sánh) hoặc học song song với môn đó. Cài Pleco hoặc HelloChinese để nghe audio bản ngữ &amp; luyện nói theo; hãy nói to và tự thu âm để so với mẫu.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình luyện nói|||📚 Course materials', description: 'Giáo trình khẩu ngữ 汉语口语速成 提高篇, app luyện nói, lộ trình 4 bước: nghe → bắt chước → luyện cặp → ứng dụng.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Song song CHS201: nhắc nền phát âm/thanh điệu, mục tiêu khẩu ngữ HSK3, cách luyện hội thoại đóng vai dài và trình bày chủ đề ngắn.', lessons: [intro] },
-    { title: 'Bài 1 — Thảo luận sở thích & giải trí|||Lesson 1 — Hobbies & entertainment', description: '你有什么爱好, 我给你推荐一部电影, 因为它很有意思, 一点儿也不无聊.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Kể chuyện & thuật lại|||Lesson 2 — Telling a story', description: '我给你讲个故事, 有一天…后来…最后, 原来, 复述.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Tranh luận & thuyết phục|||Lesson 3 — Persuading', description: '我建议你…因为, 你应该考虑一下, 你说得有道理, 不过.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Xử lý tình huống dịch vụ|||Lesson 4 — Service situations', description: '办手续, 请问需要什么, 请填一下表格, 我要寄一封信.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Giao tiếp qua điện thoại nâng cao|||Lesson 5 — Phone calls', description: '请问…在吗, 您要留言吗, 请转告他, 改时间.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Miêu tả người & vật|||Lesson 6 — Describing people', description: '长得高高的, 性格很热情, 最大的特点是, 样子.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Trình bày ý kiến về xã hội|||Lesson 7 — Social opinions', description: '你对…有什么看法, 越来越, 一方面…另一方面, 影响.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Phỏng vấn & thuyết trình ngắn|||Lesson 8 — Interview & short talk', description: '首先…然后…总之, 自我展示, 工作经验, 优点, 适合.', lessons: [b8, b8q] },
+    { title: '📚 Course materials|||📚 Tài liệu & lộ trình luyện nói', description: 'Giáo trình khẩu ngữ 汉语口语速成 提高篇, app luyện nói, lộ trình 4 bước: nghe → bắt chước → luyện cặp → ứng dụng.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Song song CHS201: nhắc nền phát âm/thanh điệu, mục tiêu khẩu ngữ HSK3, cách luyện hội thoại đóng vai dài và trình bày chủ đề ngắn.', lessons: [intro] },
+    { title: 'Lesson 1 — Hobbies & entertainment|||Bài 1 — Thảo luận sở thích & giải trí', description: '你有什么爱好, 我给你推荐一部电影, 因为它很有意思, 一点儿也不无聊.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Telling a story|||Bài 2 — Kể chuyện & thuật lại', description: '我给你讲个故事, 有一天…后来…最后, 原来, 复述.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Persuading|||Bài 3 — Tranh luận & thuyết phục', description: '我建议你…因为, 你应该考虑一下, 你说得有道理, 不过.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Service situations|||Bài 4 — Xử lý tình huống dịch vụ', description: '办手续, 请问需要什么, 请填一下表格, 我要寄一封信.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Phone calls|||Bài 5 — Giao tiếp qua điện thoại nâng cao', description: '请问…在吗, 您要留言吗, 请转告他, 改时间.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Describing people|||Bài 6 — Miêu tả người & vật', description: '长得高高的, 性格很热情, 最大的特点是, 样子.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Social opinions|||Bài 7 — Trình bày ý kiến về xã hội', description: '你对…有什么看法, 越来越, 一方面…另一方面, 影响.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Interview & short talk|||Bài 8 — Phỏng vấn & thuyết trình ngắn', description: '首先…然后…总之, 自我展示, 工作经验, 优点, 适合.', lessons: [b8, b8q] },
   ],
 };

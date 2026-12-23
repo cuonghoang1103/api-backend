@@ -508,8 +508,8 @@ export default {
     requirements: 'Tiên quyết <strong>MAD101</strong> (Toán rời rạc): số học modular, số nguyên tố, GCD & Euclid mở rộng. Biết Python cơ bản; nên cài thư viện <code>cryptography</code> hoặc PyCryptodome. Khuyến nghị hoàn thành MOOC Coursera "Applied Cryptography" (điều kiện dự thi + 1 điểm thưởng).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Coursera Applied Cryptography, sách Paar & Ferguson/Schneier, cryptopals, công cụ Python & OpenSSL, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Mật mã ứng dụng, 4 CLO, cơ cấu điểm, tiên quyết MAD101.', lessons: [intro] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Coursera Applied Cryptography, sách Paar & Ferguson/Schneier, cryptopals, công cụ Python & OpenSSL, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Mật mã ứng dụng, 4 CLO, cơ cấu điểm, tiên quyết MAD101.', lessons: [intro] },
     { title: 'Module 1 — Cryptography & Information Theory|||Module 1 — Mật mã & lý thuyết thông tin', description: 'Thuật ngữ, Kerckhoff, entropy, tấn công; ôn số học modular.', lessons: [m1, m1q] },
     { title: 'Module 2 — Symmetric Cryptography|||Module 2 — Mã đối xứng', description: 'Mã cổ điển, block/stream, DES/3DES, AES, GF(2^8).', lessons: [m2a, m2b, m2q] },
     { title: 'Module 3 — Asymmetric Cryptography & Key Management|||Module 3 — Mã bất đối xứng & quản lý khoá', description: 'RSA, Diffie-Hellman, MITM, chứng chỉ & PKI.', lessons: [m3a, m3b, m3q] },

@@ -1257,37 +1257,37 @@ export default {
   },
   sections: [
     {
-      title: 'Mục 0 — Khung chương trình theo FLM|||Section 0 — FLM program framework',
+      title: 'Section 0 — FLM program framework|||Mục 0 — Khung chương trình theo FLM',
       description: 'Hồ sơ môn, cách tính điểm (7 đầu điểm, KHÔNG thi cuối kỳ), 10 CLO, giáo trình &amp; công cụ xưởng vẽ, kế hoạch đủ 60 buổi, nhiệm vụ sinh viên, bảng câu hỏi kiến tạo — đối chiếu trực tiếp FLM Syllabus 13344.',
       lessons: [m01, m02, m03, m04, m05, m06, m07],
     },
     {
-      title: 'Chương 1 — Unit 1: Đầu tượng thạch cao nam 1 (buổi 1-12)|||Chapter 1 — Unit 1: Plaster cast male head 1 (sessions 1-12)',
+      title: 'Chapter 1 — Unit 1: Plaster cast male head 1 (sessions 1-12)|||Chương 1 — Unit 1: Đầu tượng thạch cao nam 1 (buổi 1-12)',
       description: 'Buổi 1-12 · CLO1, CLO2, CLO3, CLO4, CLO7, CLO8 · practice 1 (15%) · Chân dung là gì, tỉ lệ mặt chuẩn (Loomis), đường trục, hình khối ngũ quan, quy trình dựng hình→lên khối→tả chất, cộng 4 bài kỹ năng nền tảng bổ sung (dụng cụ/nét, khối hình học, phối cảnh, ánh sáng/sắc độ) — ĐẦY ĐỦ, dạy được ngay, kết chương bằng quiz.',
       lessons: [l11, l12, l13, l14, l15, l16, l17, l18, l19, c1quiz],
     },
     {
-      title: 'Chương 2 — Unit 2: Đầu tượng thạch cao nam 2 (khung)|||Chapter 2 — Unit 2: Plaster cast male head 2 (skeleton)',
+      title: 'Chapter 2 — Unit 2: Plaster cast male head 2 (skeleton)|||Chương 2 — Unit 2: Đầu tượng thạch cao nam 2 (khung)',
       description: 'Buổi 13-24 · CLO7, CLO8 · practice 2 (15%) · Lặp quy trình dựng hình→lên khối trên đầu tượng nam thứ hai — Khung, kết chương bằng quiz ngắn.',
       lessons: [k21, k22, q2],
     },
     {
-      title: 'Chương 3 — Unit 3: Đầu tượng thạch cao nữ (khung)|||Chapter 3 — Unit 3: Plaster cast female head (skeleton)',
+      title: 'Chapter 3 — Unit 3: Plaster cast female head (skeleton)|||Chương 3 — Unit 3: Đầu tượng thạch cao nữ (khung)',
       description: 'Buổi 25-36 · CLO5, CLO7, CLO8 · practice 3 (15%) · Phân biệt nam/nữ, dựng hình & lên khối đầu tượng nữ — Khung, kết chương bằng quiz ngắn.',
       lessons: [k31, k32, k33, q3],
     },
     {
-      title: 'Chương 4 — Unit 4: Chân dung người mẫu thật nam (khung)|||Chapter 4 — Unit 4: Live model male portrait (skeleton)',
+      title: 'Chapter 4 — Unit 4: Live model male portrait (skeleton)|||Chương 4 — Unit 4: Chân dung người mẫu thật nam (khung)',
       description: 'Buổi 37-48 · CLO6, CLO7, CLO8, CLO9, CLO10 · practice 4 (15%, ⚠️ CLO gõ "LO6-LO10") · So sánh tượng vs người thật, dựng hình→lên khối→tả chất người mẫu nam — Khung, kết chương bằng quiz ngắn.',
       lessons: [k41, k42, k43, q4],
     },
     {
-      title: 'Chương 5 — Unit 5: Chân dung người mẫu thật nữ (khung)|||Chapter 5 — Unit 5: Live model female portrait (skeleton)',
+      title: 'Chapter 5 — Unit 5: Live model female portrait (skeleton)|||Chương 5 — Unit 5: Chân dung người mẫu thật nữ (khung)',
       description: 'Buổi 49-59 · CLO7, CLO8, CLO9, CLO10 (⚠️ buổi 58-59 gõ "CCLO…") · practice 5 (15%) · Dựng hình→lên khối→tả chất người mẫu nữ — Khung, kết chương bằng quiz ngắn.',
       lessons: [k51, k52, q5],
     },
     {
-      title: 'Chương 6 — Progress Test & tổng kết Portfolio (khung)|||Chapter 6 — Progress Test & Portfolio wrap-up (skeleton)',
+      title: 'Chapter 6 — Progress Test & Portfolio wrap-up (skeleton)|||Chương 6 — Progress Test & tổng kết Portfolio (khung)',
       description: 'Buổi 60 · CLO1-CLO10 · Progress Test (15%) + nộp Portfolio 5 bài vẽ (StudentTasks) — Khung, kèm quiz ôn tập ngắn.',
       lessons: [k61, q6, k62],
     },

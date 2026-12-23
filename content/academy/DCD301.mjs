@@ -260,10 +260,10 @@ export default {
     requirements: 'Toán rời rạc/logic cơ bản là lợi thế. Không cần kinh nghiệm phần cứng trước. Có thể dùng phần mềm mô phỏng (Logisim/EDA Playground).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Mạch số là nền của máy tính.', lessons: [intro] },
-    { title: 'Chương 1 — Cổng logic & đại số Boole|||Chapter 1 — Gates & Boolean', description: 'Hệ đếm, cổng, K-map.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Mạch tổ hợp|||Chapter 2 — Combinational', description: 'MUX, decoder, adder.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Mạch tuần tự, HDL & FPGA|||Chapter 3 — Sequential, HDL & FPGA', description: 'Flip-flop, counter, Verilog/VHDL.', lessons: [c3, c3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Mạch số là nền của máy tính.', lessons: [intro] },
+    { title: 'Chapter 1 — Gates & Boolean|||Chương 1 — Cổng logic & đại số Boole', description: 'Hệ đếm, cổng, K-map.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Combinational|||Chương 2 — Mạch tổ hợp', description: 'MUX, decoder, adder.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Sequential, HDL & FPGA|||Chương 3 — Mạch tuần tự, HDL & FPGA', description: 'Flip-flop, counter, Verilog/VHDL.', lessons: [c3, c3q] },
   ],
 };

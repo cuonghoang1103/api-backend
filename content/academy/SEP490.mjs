@@ -267,10 +267,10 @@ export default {
     requirements: 'Đã hoàn thành phần lớn chương trình SE (lập trình, CSDL, KTPM, kiểm thử). Làm theo nhóm; cần tài khoản Git.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Capstone là gì, khác môn thường.', lessons: [intro] },
-    { title: 'Chương 1 — Khởi động & yêu cầu|||Chapter 1 — Kickoff & requirements', description: 'Phạm vi, nhóm, SRS, use case.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Thiết kế|||Chapter 2 — Design', description: 'Kiến trúc, ERD, wireframe.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Xây, test & phát hành|||Chapter 3 — Build, test & release', description: 'Scrum, Git/PR, kiểm thử, bảo vệ.', lessons: [c3, c3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Capstone là gì, khác môn thường.', lessons: [intro] },
+    { title: 'Chapter 1 — Kickoff & requirements|||Chương 1 — Khởi động & yêu cầu', description: 'Phạm vi, nhóm, SRS, use case.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Design|||Chương 2 — Thiết kế', description: 'Kiến trúc, ERD, wireframe.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Build, test & release|||Chương 3 — Xây, test & phát hành', description: 'Scrum, Git/PR, kiểm thử, bảo vệ.', lessons: [c3, c3q] },
   ],
 };

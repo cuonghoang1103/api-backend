@@ -161,9 +161,9 @@ B: 决定了，明天就去报名。 Juédìng le, míngtiān jiù qù bàomíng
   ]]);
 
 const b1q = quiz('chi321-quiz-1', 'Quiz 1 — New semester & courses|||Quiz 1 — Khai giảng & học kỳ', [
-  { id: 'q1', question: 'Câu 除了汉语以外，我还学日语 nghĩa là? / What does 除了汉语以外，我还学日语 mean?', options: ['Tôi chỉ học tiếng Trung|||I only study Chinese', 'Ngoài tiếng Trung ra, tôi còn học tiếng Nhật|||besides Chinese, I also study Japanese', 'Tôi không học tiếng Nhật|||I do not study Japanese', 'Tôi thích tiếng Nhật hơn|||I prefer Japanese'], correctIndex: 1, explanation: '除了…以外 đi với 还 nghĩa là ngoài … ra, thêm vào: ngoài tiếng Trung còn học tiếng Nhật.' },
-  { id: 'q2', question: '"打算" (dǎsuàn) nghĩa là? / What does 打算 mean?', options: ['quyết định xong|||already decided', 'dự định, tính|||to plan / intend', 'từ chối|||to refuse', 'quên mất|||to forget'], correctIndex: 1, explanation: '打算 = dự định làm gì: 我打算选四门课 = tôi định chọn bốn môn.' },
-  { id: 'q3', question: '"选课" (xuǎnkè) nghĩa là? / What does 选课 mean?', options: ['nghỉ học|||skip class', 'chọn / đăng ký môn học|||to choose or register courses', 'thi cử|||to take exams', 'dạy học|||to teach'], correctIndex: 1, explanation: '选 (chọn) + 课 (môn học) = chọn môn, đăng ký môn. Đầu học kỳ phải 报名选课.' },
+  { id: 'q1', question: 'Câu 除了汉语以外，我还学日语 nghĩa là? / What does 除了汉语以外，我还学日语 mean?', options: ['I only study Chinese|||Tôi chỉ học tiếng Trung', 'besides Chinese, I also study Japanese|||Ngoài tiếng Trung ra, tôi còn học tiếng Nhật', 'I do not study Japanese|||Tôi không học tiếng Nhật', 'I prefer Japanese|||Tôi thích tiếng Nhật hơn'], correctIndex: 1, explanation: '除了…以外 đi với 还 nghĩa là ngoài … ra, thêm vào: ngoài tiếng Trung còn học tiếng Nhật.' },
+  { id: 'q2', question: '"打算" (dǎsuàn) nghĩa là? / What does 打算 mean?', options: ['already decided|||quyết định xong', 'to plan / intend|||dự định, tính', 'to refuse|||từ chối', 'to forget|||quên mất'], correctIndex: 1, explanation: '打算 = dự định làm gì: 我打算选四门课 = tôi định chọn bốn môn.' },
+  { id: 'q3', question: '"选课" (xuǎnkè) nghĩa là? / What does 选课 mean?', options: ['skip class|||nghỉ học', 'to choose or register courses|||chọn / đăng ký môn học', 'to take exams|||thi cử', 'to teach|||dạy học'], correctIndex: 1, explanation: '选 (chọn) + 课 (môn học) = chọn môn, đăng ký môn. Đầu học kỳ phải 报名选课.' },
 ]);
 
 const b2 = doc('chi321-2-1-dorm-moving', 'Lesson 2 — Dorm life & moving|||Bài 2 — Ở ký túc & chuyển nhà',
@@ -230,9 +230,9 @@ B: 房间又整齐又干净，真舒服。 Fángjiān yòu zhěngqí yòu gānj�
   ]]);
 
 const b2q = quiz('chi321-quiz-2', 'Quiz 2 — Dorm life & moving|||Quiz 2 — Ở ký túc & chuyển nhà', [
-  { id: 'q1', question: 'Câu chữ 把 dùng để làm gì? / What is the 把 sentence for?', options: ['so sánh hai vật|||to compare two things', 'đưa tân ngữ lên trước động từ để nói điều xảy ra với nó|||to move the object before the verb to say what happens to it', 'hỏi giờ|||to ask the time', 'phủ định câu|||to negate a sentence'], correctIndex: 1, explanation: 'Câu 把: 把 + tân ngữ + động từ + kết quả, ví dụ 把家具搬进宿舍.' },
+  { id: 'q1', question: 'Câu chữ 把 dùng để làm gì? / What is the 把 sentence for?', options: ['to compare two things|||so sánh hai vật', 'to move the object before the verb to say what happens to it|||đưa tân ngữ lên trước động từ để nói điều xảy ra với nó', 'to ask the time|||hỏi giờ', 'to negate a sentence|||phủ định câu'], correctIndex: 1, explanation: 'Câu 把: 把 + tân ngữ + động từ + kết quả, ví dụ 把家具搬进宿舍.' },
   { id: 'q2', question: 'Câu nào ĐÚNG? / Which sentence is correct?', options: ['把书放|||把书放', '把书放在桌子上|||把书放在桌子上', '书把放桌子|||书把放桌子', '放把书桌子上|||放把书桌子上'], correctIndex: 1, explanation: 'Câu 把 phải có kết quả hoặc nơi chốn sau động từ: 把书放在桌子上 = đặt sách lên bàn.' },
-  { id: 'q3', question: '"整齐" (zhěngqí) nghĩa là? / What does 整齐 mean?', options: ['bẩn thỉu|||dirty', 'gọn gàng, ngăn nắp|||tidy / neat', 'ồn ào|||noisy', 'rộng rãi|||spacious'], correctIndex: 1, explanation: '整齐 = gọn gàng; khác 干净 (sạch, không bẩn). 把房间收拾整齐 = dọn phòng cho gọn.' },
+  { id: 'q3', question: '"整齐" (zhěngqí) nghĩa là? / What does 整齐 mean?', options: ['dirty|||bẩn thỉu', 'tidy / neat|||gọn gàng, ngăn nắp', 'noisy|||ồn ào', 'spacious|||rộng rãi'], correctIndex: 1, explanation: '整齐 = gọn gàng; khác 干净 (sạch, không bẩn). 把房间收拾整齐 = dọn phòng cho gọn.' },
 ]);
 
 const b3 = doc('chi321-3-1-shopping', 'Lesson 3 — Shopping & comparison|||Bài 3 — Mua sắm & so sánh',
@@ -299,9 +299,9 @@ B: 现在打折，还可以退换。 Xiànzài dǎzhé, hái kěyǐ tuìhuàn. (
   ]]);
 
 const b3q = quiz('chi321-quiz-3', 'Quiz 3 — Shopping & comparison|||Quiz 3 — Mua sắm & so sánh', [
-  { id: 'q1', question: '"买不起" (mǎi bù qǐ) nghĩa là? / What does 买不起 mean?', options: ['không muốn mua|||do not want to buy', 'mua không nổi (không đủ tiền)|||cannot afford', 'đã mua rồi|||already bought', 'mua rất nhiều|||buy a lot'], correctIndex: 1, explanation: '买得起 = mua nổi, 买不起 = không mua nổi. Đây là bổ ngữ khả năng với 得 / 不.' },
-  { id: 'q2', question: 'Phân biệt 退 và 换? / Tell 退 from 换?', options: ['退 là đổi cái khác, 换 là trả lấy tiền|||退 exchange, 换 refund', '退 là trả lại lấy tiền, 换 là đổi cái khác|||退 return for refund, 换 exchange for another', 'Hai từ giống nhau|||both the same', '退 là mua, 换 là bán|||退 buy, 换 sell'], correctIndex: 1, explanation: '退 = trả lại lấy tiền; 换 = đổi lấy cái khác. Ghép lại 退换 = đổi trả.' },
-  { id: 'q3', question: '"这个牌子比较贵" nghĩa là? / What does 这个牌子比较贵 mean?', options: ['Nhãn này rất rẻ|||this brand is very cheap', 'Nhãn này khá đắt|||this brand is rather expensive', 'Nhãn này không có hàng|||this brand is out of stock', 'Nhãn này chất lượng kém|||this brand is low quality'], correctIndex: 1, explanation: '比较 đứng trước tính từ nghĩa là tương đối / khá: 比较贵 = khá đắt.' },
+  { id: 'q1', question: '"买不起" (mǎi bù qǐ) nghĩa là? / What does 买不起 mean?', options: ['do not want to buy|||không muốn mua', 'cannot afford|||mua không nổi (không đủ tiền)', 'already bought|||đã mua rồi', 'buy a lot|||mua rất nhiều'], correctIndex: 1, explanation: '买得起 = mua nổi, 买不起 = không mua nổi. Đây là bổ ngữ khả năng với 得 / 不.' },
+  { id: 'q2', question: 'Phân biệt 退 và 换? / Tell 退 from 换?', options: ['退 exchange, 换 refund|||退 là đổi cái khác, 换 là trả lấy tiền', '退 return for refund, 换 exchange for another|||退 là trả lại lấy tiền, 换 là đổi cái khác', 'both the same|||Hai từ giống nhau', '退 buy, 换 sell|||退 là mua, 换 là bán'], correctIndex: 1, explanation: '退 = trả lại lấy tiền; 换 = đổi lấy cái khác. Ghép lại 退换 = đổi trả.' },
+  { id: 'q3', question: '"这个牌子比较贵" nghĩa là? / What does 这个牌子比较贵 mean?', options: ['this brand is very cheap|||Nhãn này rất rẻ', 'this brand is rather expensive|||Nhãn này khá đắt', 'this brand is out of stock|||Nhãn này không có hàng', 'this brand is low quality|||Nhãn này chất lượng kém'], correctIndex: 1, explanation: '比较 đứng trước tính từ nghĩa là tương đối / khá: 比较贵 = khá đắt.' },
 ]);
 
 const b4 = doc('chi321-4-1-traffic-directions', 'Lesson 4 — Traffic & directions|||Bài 4 — Giao thông & chỉ đường',
@@ -368,8 +368,8 @@ B: 坐地铁更快，一出站就到了。 Zuò dìtiě gèng kuài, yì chū zh
   ]]);
 
 const b4q = quiz('chi321-quiz-4', 'Quiz 4 — Traffic & directions|||Quiz 4 — Giao thông & chỉ đường', [
-  { id: 'q1', question: '"往左拐" (wǎng zuǒ guǎi) nghĩa là? / What does 往左拐 mean?', options: ['đi thẳng|||go straight', 'rẽ trái|||turn left', 'quay lại|||turn back', 'dừng lại|||stop'], correctIndex: 1, explanation: '往 (về phía) + 左 (trái) + 拐 (rẽ) = rẽ trái. 往右拐 = rẽ phải.' },
-  { id: 'q2', question: '"找不到" (zhǎo bú dào) nghĩa là? / What does 找不到 mean?', options: ['tìm được|||can find', 'không tìm được|||cannot find', 'không muốn tìm|||do not want to look', 'tìm thấy rồi|||already found'], correctIndex: 1, explanation: '找得到 = tìm được; 找不到 = không tìm được. Bổ ngữ khả năng với 得 / 不.' },
+  { id: 'q1', question: '"往左拐" (wǎng zuǒ guǎi) nghĩa là? / What does 往左拐 mean?', options: ['go straight|||đi thẳng', 'turn left|||rẽ trái', 'turn back|||quay lại', 'stop|||dừng lại'], correctIndex: 1, explanation: '往 (về phía) + 左 (trái) + 拐 (rẽ) = rẽ trái. 往右拐 = rẽ phải.' },
+  { id: 'q2', question: '"找不到" (zhǎo bú dào) nghĩa là? / What does 找不到 mean?', options: ['can find|||tìm được', 'cannot find|||không tìm được', 'do not want to look|||không muốn tìm', 'already found|||tìm thấy rồi'], correctIndex: 1, explanation: '找得到 = tìm được; 找不到 = không tìm được. Bổ ngữ khả năng với 得 / 不.' },
   { id: 'q3', question: 'Khi 堵车 (kẹt xe) nên đi bằng gì cho nhanh? / When there is a jam, what is faster?', options: ['打车 dǎchē (taxi)', '地铁 dìtiě (tàu điện ngầm)', '迷路 mílù', '路口 lùkǒu'], correctIndex: 1, explanation: 'Khi 堵车 thì 地铁 (tàu điện ngầm) nhanh hơn: 一出站就到了.' },
 ]);
 
@@ -437,9 +437,9 @@ B: 昨天我朋友被车撞伤了，要小心。 Zuótiān wǒ péngyou bèi ch�
   ]]);
 
 const b5q = quiz('chi321-quiz-5', 'Quiz 5 — Health & sports|||Quiz 5 — Sức khỏe & thể thao', [
-  { id: 'q1', question: 'Câu 他被车撞伤了 nghĩa là? / What does 他被车撞伤了 mean?', options: ['Anh ấy đâm vào xe|||he hit a car', 'Anh ấy bị xe đâm bị thương|||he was hit and hurt by a car', 'Anh ấy lái xe|||he drives a car', 'Anh ấy sửa xe|||he fixes a car'], correctIndex: 1, explanation: 'Câu bị động 被: chủ ngữ + 被 + tác nhân + động từ + kết quả. 被车撞伤了 = bị xe đâm bị thương.' },
-  { id: 'q2', question: 'Mẫu "越…越…" nghĩa là? / What does 越…越… mean?', options: ['càng … càng …|||the more … the more …', 'không những … mà còn …|||not only … but also …', 'tuy … nhưng …|||although … but …', 'ngoài … ra …|||besides …'], correctIndex: 0, explanation: '越…越… = càng … càng: 越锻炼越健康 = càng tập luyện càng khỏe.' },
-  { id: 'q3', question: '"坚持每天运动" nghĩa là? / What does 坚持每天运动 mean?', options: ['thỉnh thoảng vận động|||exercise sometimes', 'kiên trì vận động mỗi ngày|||keep exercising every day', 'không vận động|||do not exercise', 'muốn vận động|||want to exercise'], correctIndex: 1, explanation: '坚持 = kiên trì, giữ vững thói quen: 坚持每天运动 = kiên trì vận động mỗi ngày.' },
+  { id: 'q1', question: 'Câu 他被车撞伤了 nghĩa là? / What does 他被车撞伤了 mean?', options: ['he hit a car|||Anh ấy đâm vào xe', 'he was hit and hurt by a car|||Anh ấy bị xe đâm bị thương', 'he drives a car|||Anh ấy lái xe', 'he fixes a car|||Anh ấy sửa xe'], correctIndex: 1, explanation: 'Câu bị động 被: chủ ngữ + 被 + tác nhân + động từ + kết quả. 被车撞伤了 = bị xe đâm bị thương.' },
+  { id: 'q2', question: 'Mẫu "越…越…" nghĩa là? / What does 越…越… mean?', options: ['the more … the more …|||càng … càng …', 'not only … but also …|||không những … mà còn …', 'although … but …|||tuy … nhưng …', 'besides …|||ngoài … ra …'], correctIndex: 0, explanation: '越…越… = càng … càng: 越锻炼越健康 = càng tập luyện càng khỏe.' },
+  { id: 'q3', question: '"坚持每天运动" nghĩa là? / What does 坚持每天运动 mean?', options: ['exercise sometimes|||thỉnh thoảng vận động', 'keep exercising every day|||kiên trì vận động mỗi ngày', 'do not exercise|||không vận động', 'want to exercise|||muốn vận động'], correctIndex: 1, explanation: '坚持 = kiên trì, giữ vững thói quen: 坚持每天运动 = kiên trì vận động mỗi ngày.' },
 ]);
 
 const b6 = doc('chi321-6-1-part-time-job', 'Lesson 6 — Applying for a part-time job|||Bài 6 — Xin việc làm thêm',
@@ -506,9 +506,9 @@ B: 准备好了，下午就去面试。 Zhǔnbèi hǎo le, xiàwǔ jiù qù mià
   ]]);
 
 const b6q = quiz('chi321-quiz-6', 'Quiz 6 — Applying for a part-time job|||Quiz 6 — Xin việc làm thêm', [
-  { id: 'q1', question: 'Mẫu "虽然…但是…" nghĩa là? / What does 虽然…但是… mean?', options: ['ngoài … ra …|||besides …', 'tuy … nhưng …|||although … but …', 'càng … càng …|||the more … the more …', 'hễ … là …|||as soon as …'], correctIndex: 1, explanation: '虽然…但是… = tuy … nhưng: 虽然工资不高，但是能积累经验.' },
-  { id: 'q2', question: 'Phân biệt 应聘 và 招聘? / Tell 应聘 from 招聘?', options: ['应聘 là công ty tuyển, 招聘 là người xin|||应聘 company recruits, 招聘 person applies', '应聘 là người xin việc, 招聘 là công ty tuyển|||应聘 person applies, 招聘 company recruits', 'Hai từ giống nhau|||both the same', '应聘 là lương, 招聘 là CV|||应聘 salary, 招聘 resume'], correctIndex: 1, explanation: '应聘 = ứng tuyển (người xin); 招聘 = tuyển dụng (công ty).' },
-  { id: 'q3', question: '"面试" (miànshì) nghĩa là? / What does 面试 mean?', options: ['lương|||salary', 'phỏng vấn|||interview', 'kinh nghiệm|||experience', 'cơ hội|||opportunity'], correctIndex: 1, explanation: '面试 = phỏng vấn xin việc; thường cần chuẩn bị 简历 (CV) trước.' },
+  { id: 'q1', question: 'Mẫu "虽然…但是…" nghĩa là? / What does 虽然…但是… mean?', options: ['besides …|||ngoài … ra …', 'although … but …|||tuy … nhưng …', 'the more … the more …|||càng … càng …', 'as soon as …|||hễ … là …'], correctIndex: 1, explanation: '虽然…但是… = tuy … nhưng: 虽然工资不高，但是能积累经验.' },
+  { id: 'q2', question: 'Phân biệt 应聘 và 招聘? / Tell 应聘 from 招聘?', options: ['应聘 company recruits, 招聘 person applies|||应聘 là công ty tuyển, 招聘 là người xin', '应聘 person applies, 招聘 company recruits|||应聘 là người xin việc, 招聘 là công ty tuyển', 'both the same|||Hai từ giống nhau', '应聘 salary, 招聘 resume|||应聘 là lương, 招聘 là CV'], correctIndex: 1, explanation: '应聘 = ứng tuyển (người xin); 招聘 = tuyển dụng (công ty).' },
+  { id: 'q3', question: '"面试" (miànshì) nghĩa là? / What does 面试 mean?', options: ['salary|||lương', 'interview|||phỏng vấn', 'experience|||kinh nghiệm', 'opportunity|||cơ hội'], correctIndex: 1, explanation: '面试 = phỏng vấn xin việc; thường cần chuẩn bị 简历 (CV) trước.' },
 ]);
 
 const b7 = doc('chi321-7-1-festivals', 'Lesson 7 — Birthdays & festivals|||Bài 7 — Sinh nhật & lễ hội',
@@ -575,9 +575,9 @@ B: 中国过节不但热闹，而且有很多传统习俗。 Zhōngguó guòjié
   ]]);
 
 const b7q = quiz('chi321-quiz-7', 'Quiz 7 — Birthdays & festivals|||Quiz 7 — Sinh nhật & lễ hội', [
-  { id: 'q1', question: 'Mẫu "不但…而且…" nghĩa là? / What does 不但…而且… mean?', options: ['tuy … nhưng …|||although … but …', 'không những … mà còn …|||not only … but also …', 'nếu … thì …|||if … then …', 'càng … càng …|||the more … the more …'], correctIndex: 1, explanation: '不但…而且… = không những … mà còn: 不但热闹，而且有很多传统习俗.' },
-  { id: 'q2', question: '"给朋友送礼物" nghĩa là? / What does 给朋友送礼物 mean?', options: ['nhận quà từ bạn|||get a gift from a friend', 'tặng quà cho bạn|||give a gift to a friend', 'mua quà cho mình|||buy a gift for oneself', 'trả lại quà|||return a gift'], correctIndex: 1, explanation: '给 (cho) + 朋友 + 送礼物 = tặng quà cho bạn.' },
-  { id: 'q3', question: '"热闹" (rènao) nghĩa là? / What does 热闹 mean?', options: ['yên tĩnh|||quiet', 'náo nhiệt, nhộn nhịp|||lively / bustling', 'lạnh lẽo|||cold', 'buồn chán|||boring'], correctIndex: 1, explanation: '热闹 = náo nhiệt, đông vui: 节日很热闹 = ngày lễ rất nhộn nhịp.' },
+  { id: 'q1', question: 'Mẫu "不但…而且…" nghĩa là? / What does 不但…而且… mean?', options: ['although … but …|||tuy … nhưng …', 'not only … but also …|||không những … mà còn …', 'if … then …|||nếu … thì …', 'the more … the more …|||càng … càng …'], correctIndex: 1, explanation: '不但…而且… = không những … mà còn: 不但热闹，而且有很多传统习俗.' },
+  { id: 'q2', question: '"给朋友送礼物" nghĩa là? / What does 给朋友送礼物 mean?', options: ['get a gift from a friend|||nhận quà từ bạn', 'give a gift to a friend|||tặng quà cho bạn', 'buy a gift for oneself|||mua quà cho mình', 'return a gift|||trả lại quà'], correctIndex: 1, explanation: '给 (cho) + 朋友 + 送礼物 = tặng quà cho bạn.' },
+  { id: 'q3', question: '"热闹" (rènao) nghĩa là? / What does 热闹 mean?', options: ['quiet|||yên tĩnh', 'lively / bustling|||náo nhiệt, nhộn nhịp', 'cold|||lạnh lẽo', 'boring|||buồn chán'], correctIndex: 1, explanation: '热闹 = náo nhiệt, đông vui: 节日很热闹 = ngày lễ rất nhộn nhịp.' },
 ]);
 
 const b8 = doc('chi321-8-1-future-plans', 'Lesson 8 — Future plans|||Bài 8 — Kế hoạch tương lai',
@@ -644,9 +644,9 @@ B: 只要努力，梦想一定能实现。 Zhǐyào nǔlì, mèngxiǎng yídìng
   ]]);
 
 const b8q = quiz('chi321-quiz-8', 'Quiz 8 — Future plans|||Quiz 8 — Kế hoạch tương lai', [
-  { id: 'q1', question: '"我打算出国留学" nghĩa là? / What does 我打算出国留学 mean?', options: ['Tôi đã đi du học|||I already studied abroad', 'Tôi định ra nước ngoài du học|||I plan to study abroad', 'Tôi không muốn du học|||I do not want to study abroad', 'Tôi đang du học|||I am studying abroad now'], correctIndex: 1, explanation: '打算 + động từ = dự định: 打算出国留学 = định ra nước ngoài du học.' },
-  { id: 'q2', question: 'Câu 我一毕业就去工作 nghĩa là? / What does 我一毕业就去工作 mean?', options: ['Tôi không đi làm|||I will not work', 'Hễ tốt nghiệp là tôi đi làm|||as soon as I graduate I will work', 'Tôi vừa học vừa làm|||I study and work', 'Tôi tốt nghiệp lâu rồi|||I graduated long ago'], correctIndex: 1, explanation: '一…就… = hễ … là: 一毕业就去工作 = hễ tốt nghiệp là đi làm.' },
-  { id: 'q3', question: '"希望" (xīwàng) nghĩa là? / What does 希望 mean?', options: ['thất vọng|||to despair', 'hy vọng, mong|||to hope', 'quyết định|||to decide', 'nghi ngờ|||to doubt'], correctIndex: 1, explanation: '希望 = hy vọng, mong: 我希望将来能出国 = tôi mong tương lai ra nước ngoài được.' },
+  { id: 'q1', question: '"我打算出国留学" nghĩa là? / What does 我打算出国留学 mean?', options: ['I already studied abroad|||Tôi đã đi du học', 'I plan to study abroad|||Tôi định ra nước ngoài du học', 'I do not want to study abroad|||Tôi không muốn du học', 'I am studying abroad now|||Tôi đang du học'], correctIndex: 1, explanation: '打算 + động từ = dự định: 打算出国留学 = định ra nước ngoài du học.' },
+  { id: 'q2', question: 'Câu 我一毕业就去工作 nghĩa là? / What does 我一毕业就去工作 mean?', options: ['I will not work|||Tôi không đi làm', 'as soon as I graduate I will work|||Hễ tốt nghiệp là tôi đi làm', 'I study and work|||Tôi vừa học vừa làm', 'I graduated long ago|||Tôi tốt nghiệp lâu rồi'], correctIndex: 1, explanation: '一…就… = hễ … là: 一毕业就去工作 = hễ tốt nghiệp là đi làm.' },
+  { id: 'q3', question: '"希望" (xīwàng) nghĩa là? / What does 希望 mean?', options: ['to despair|||thất vọng', 'to hope|||hy vọng, mong', 'to decide|||quyết định', 'to doubt|||nghi ngờ'], correctIndex: 1, explanation: '希望 = hy vọng, mong: 我希望将来能出国 = tôi mong tương lai ra nước ngoài được.' },
 ]);
 
 export default {
@@ -667,15 +667,15 @@ export default {
     requirements: 'Cần hoàn thành CHI311 hoặc nắm vững pinyin, 4 thanh điệu, bổ ngữ kết quả (听懂/看懂), bổ ngữ trình độ với 得 (考得好), các mẫu 一…就 và 越来越, cùng từ vựng sinh hoạt, sức khỏe và du lịch. Nên cài Pleco hoặc dùng từ điển hanzii.net để tra chữ &amp; nghe phát âm; luyện viết chữ Hán theo thứ tự nét.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Course materials', description: 'Giáo trình Integrated Chinese (Level 2 Part 1), workbook, app, từ điển, YouTube, lộ trình 4 bước.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp CHI311, track Integrated Chinese, mục tiêu HSK3, cách học.', lessons: [intro] },
-    { title: 'Bài 1 — Khai giảng & học kỳ|||Lesson 1 — New semester & courses', description: '开学, 学期, 选课, 专业, 打算/决定, 除了…以外.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Ở ký túc & chuyển nhà|||Lesson 2 — Dorm life & moving', description: '宿舍, 搬家, 家具, 整齐/干净, câu chữ 把.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Mua sắm & so sánh|||Lesson 3 — Shopping & comparison', description: '质量, 牌子, 比较, 退换, 打折, 买不起, 越来越.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Giao thông & chỉ đường|||Lesson 4 — Traffic & directions', description: '堵车, 地铁, 打车, 迷路, 往…拐, 找得到/找不到.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Sức khỏe & thể thao|||Lesson 5 — Health & sports', description: '锻炼, 减肥, 受伤, 坚持, câu bị động 被, 越…越.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Xin việc làm thêm|||Lesson 6 — Part-time job', description: '打工, 应聘, 面试, 工资, 简历, 虽然…但是.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Sinh nhật & lễ hội|||Lesson 7 — Birthdays & festivals', description: '过节, 礼物, 热闹, 传统, 习俗, 不但…而且.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Kế hoạch tương lai|||Lesson 8 — Future plans', description: '打算, 将来, 毕业, 出国, 留学, 希望.', lessons: [b8, b8q] },
+    { title: '📚 Course materials|||📚 Tài liệu & lộ trình', description: 'Giáo trình Integrated Chinese (Level 2 Part 1), workbook, app, từ điển, YouTube, lộ trình 4 bước.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp CHI311, track Integrated Chinese, mục tiêu HSK3, cách học.', lessons: [intro] },
+    { title: 'Lesson 1 — New semester & courses|||Bài 1 — Khai giảng & học kỳ', description: '开学, 学期, 选课, 专业, 打算/决定, 除了…以外.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Dorm life & moving|||Bài 2 — Ở ký túc & chuyển nhà', description: '宿舍, 搬家, 家具, 整齐/干净, câu chữ 把.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Shopping & comparison|||Bài 3 — Mua sắm & so sánh', description: '质量, 牌子, 比较, 退换, 打折, 买不起, 越来越.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Traffic & directions|||Bài 4 — Giao thông & chỉ đường', description: '堵车, 地铁, 打车, 迷路, 往…拐, 找得到/找不到.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Health & sports|||Bài 5 — Sức khỏe & thể thao', description: '锻炼, 减肥, 受伤, 坚持, câu bị động 被, 越…越.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Part-time job|||Bài 6 — Xin việc làm thêm', description: '打工, 应聘, 面试, 工资, 简历, 虽然…但是.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Birthdays & festivals|||Bài 7 — Sinh nhật & lễ hội', description: '过节, 礼物, 热闹, 传统, 习俗, 不但…而且.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Future plans|||Bài 8 — Kế hoạch tương lai', description: '打算, 将来, 毕业, 出国, 留学, 希望.', lessons: [b8, b8q] },
   ],
 };

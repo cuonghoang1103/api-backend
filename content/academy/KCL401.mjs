@@ -696,14 +696,14 @@ export default {
     requirements: 'Đã học tiếng Hàn sơ-trung cấp (đọc được Hangeul, ngữ pháp câu cơ bản). Xem điều kiện tiên quyết chính thức trong khung chương trình ngành Ngôn ngữ Hàn trên FLM.',
   },
   sections: [
-    { title: 'Chương 1 — Từ vựng báo chí & truyền thông|||Chapter 1 — Press & media vocabulary', description: '언론, 미디어: nhà báo, biên tập viên, phát sóng, tin độc quyền.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Đọc-hiểu tin tức|||Chapter 2 — News reading', description: '뉴스: tin nóng, xã luận, dư luận, đưa tin.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Quảng cáo & mạng xã hội|||Chapter 3 — Advertising & SNS', description: '광고, SNS: influencer, hashtag, lượt xem, viral.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Phỏng vấn, thông cáo báo chí & PR|||Chapter 4 — Interviews & PR', description: '보도자료: họp báo, đội PR, quản lý khủng hoảng.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Từ vựng logistics & chuỗi cung ứng|||Chapter 5 — Logistics & supply chain', description: '물류, 공급망: tồn kho, kho bãi, nhập/xuất kho.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Vận tải, kho bãi & giao nhận|||Chapter 6 — Transport & delivery', description: '운송, 배송: container, đường biển/hàng không, chuyển phát.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Xuất nhập khẩu, hải quan & chứng từ|||Chapter 7 — Import/export & customs', description: '수출입, 통관: B/L, C/O, invoice, packing list.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Ôn tập tổng hợp|||Chapter 8 — Final review', description: 'Tình huống giao thoa truyền thông & logistics.', lessons: [c8, c8q] },
+    { title: 'Chapter 1 — Press & media vocabulary|||Chương 1 — Từ vựng báo chí & truyền thông', description: '언론, 미디어: nhà báo, biên tập viên, phát sóng, tin độc quyền.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — News reading|||Chương 2 — Đọc-hiểu tin tức', description: '뉴스: tin nóng, xã luận, dư luận, đưa tin.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Advertising & SNS|||Chương 3 — Quảng cáo & mạng xã hội', description: '광고, SNS: influencer, hashtag, lượt xem, viral.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Interviews & PR|||Chương 4 — Phỏng vấn, thông cáo báo chí & PR', description: '보도자료: họp báo, đội PR, quản lý khủng hoảng.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Logistics & supply chain|||Chương 5 — Từ vựng logistics & chuỗi cung ứng', description: '물류, 공급망: tồn kho, kho bãi, nhập/xuất kho.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Transport & delivery|||Chương 6 — Vận tải, kho bãi & giao nhận', description: '운송, 배송: container, đường biển/hàng không, chuyển phát.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Import/export & customs|||Chương 7 — Xuất nhập khẩu, hải quan & chứng từ', description: '수출입, 통관: B/L, C/O, invoice, packing list.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Final review|||Chương 8 — Ôn tập tổng hợp', description: 'Tình huống giao thoa truyền thông & logistics.', lessons: [c8, c8q] },
   ],
 };
 

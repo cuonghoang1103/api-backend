@@ -180,9 +180,9 @@ export default {
     requirements: 'Đã học tới khoảng JPD226 (sơ-trung cấp), nắm kana và ngữ pháp N4. Hướng tới N3.',
   },
   sections: [
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Trung cấp hướng N3, trọng tâm nêu ý kiến.', lessons: [intro] },
-    { title: 'Chương 1 — Từ nối & điều kiện|||Chapter 1 — Connectors & conditionals', description: 'から/ので, のに, と/たら/ば/なら.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Diễn đạt ý kiến|||Chapter 2 — Expressing opinions', description: 'と思います, lý do, đồng ý/không.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Bốn kỹ năng|||Chapter 3 — Four skills', description: 'Nghe-nói-đọc-viết theo chủ đề.', lessons: [c3, c3q] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Trung cấp hướng N3, trọng tâm nêu ý kiến.', lessons: [intro] },
+    { title: 'Chapter 1 — Connectors & conditionals|||Chương 1 — Từ nối & điều kiện', description: 'から/ので, のに, と/たら/ば/なら.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Expressing opinions|||Chương 2 — Diễn đạt ý kiến', description: 'と思います, lý do, đồng ý/không.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Four skills|||Chương 3 — Bốn kỹ năng', description: 'Nghe-nói-đọc-viết theo chủ đề.', lessons: [c3, c3q] },
   ],
 };

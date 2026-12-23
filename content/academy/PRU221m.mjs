@@ -384,11 +384,11 @@ export default {
     requirements: 'Đã học PRU211m (C# cho Unity cơ bản) hoặc tương đương. Cần Unity + Visual Studio/Rider.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao OOP nâng cao trong game.', lessons: [intro] },
-    { title: 'Chương 1 — Kế thừa & đa hình|||Chapter 1 — Inheritance & polymorphism', description: 'abstract/virtual/interface, họ thực thể.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — File I/O & sự kiện|||Chapter 2 — File I/O & events', description: 'JSON/PlayerPrefs, C# event.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Cấu trúc dữ liệu|||Chapter 3 — Data structures', description: 'List/Dictionary/HashSet/Queue/Stack.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Design pattern|||Chapter 4 — Design patterns', description: 'Singleton/Observer/State/Object Pool.', lessons: [c4, c4q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao OOP nâng cao trong game.', lessons: [intro] },
+    { title: 'Chapter 1 — Inheritance & polymorphism|||Chương 1 — Kế thừa & đa hình', description: 'abstract/virtual/interface, họ thực thể.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — File I/O & events|||Chương 2 — File I/O & sự kiện', description: 'JSON/PlayerPrefs, C# event.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Data structures|||Chương 3 — Cấu trúc dữ liệu', description: 'List/Dictionary/HashSet/Queue/Stack.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Design patterns|||Chương 4 — Design pattern', description: 'Singleton/Observer/State/Object Pool.', lessons: [c4, c4q] },
   ],
 };

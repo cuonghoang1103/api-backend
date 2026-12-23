@@ -385,10 +385,10 @@ export default {
     requirements: 'Đã học AIL304m (Machine Learning). Cần Python + TensorFlow/Keras + transformers (HuggingFace); nên dùng GPU (Google Colab).',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp AIL304m, 4 CLO, lộ trình.', lessons: [intro] },
-    { title: 'Module 1 — CNN (thị giác)|||Module 1 — CNN (vision)', description: 'Convolution/pooling, transfer learning, style transfer.', lessons: [m1, m1b, m1q] },
-    { title: 'Module 2 — Chuỗi & Transformer|||Module 2 — Sequences & Transformers', description: 'RNN/LSTM, embeddings, attention, HuggingFace.', lessons: [m2, m2b, m2e, m2q] },
-    { title: 'Module 3 — Strategy & đồ án|||Module 3 — Strategy & project', description: 'Error analysis, quy trình đồ án TensorFlow.', lessons: [m3, m3q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp AIL304m, 4 CLO, lộ trình.', lessons: [intro] },
+    { title: 'Module 1 — CNN (vision)|||Module 1 — CNN (thị giác)', description: 'Convolution/pooling, transfer learning, style transfer.', lessons: [m1, m1b, m1q] },
+    { title: 'Module 2 — Sequences & Transformers|||Module 2 — Chuỗi & Transformer', description: 'RNN/LSTM, embeddings, attention, HuggingFace.', lessons: [m2, m2b, m2e, m2q] },
+    { title: 'Module 3 — Strategy & project|||Module 3 — Strategy & đồ án', description: 'Error analysis, quy trình đồ án TensorFlow.', lessons: [m3, m3q] },
   ],
 };

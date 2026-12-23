@@ -736,12 +736,12 @@ export default {
     requirements: 'MAS291 (xác suất &amp; thống kê), MAI391 (đại số tuyến tính &amp; giải tích) và PFP191 (lập trình Python). Biết Python cơ bản; cài scikit-learn/pandas/numpy hoặc dùng Google Colab / JupyterLite.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Nguồn IBM ML (Coursera), scikit-learn, sách, Kaggle; công cụ JupyterLab/Colab; lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'ML là gì, 3 loại học, quy trình, 10 CLO, cơ cấu điểm, tiên quyết.', lessons: [intro] },
-    { title: 'Module 1 — EDA cho Machine Learning|||Module 1 — EDA for Machine Learning', description: 'Lấy & làm sạch dữ liệu, EDA, feature engineering, thống kê suy diễn.', lessons: [m1a, m1b, m1q] },
-    { title: 'Module 2 — Học có giám sát: Hồi quy|||Module 2 — Supervised learning: Regression', description: 'Train/test & CV, linear/polynomial regression, Ridge/Lasso/Elastic Net.', lessons: [m2a, m2b, m2q] },
-    { title: 'Module 3 — Học có giám sát: Phân loại|||Module 3 — Supervised learning: Classification', description: 'Logistic, KNN, SVM, cây, ensemble, độ đo, lớp mất cân bằng.', lessons: [m3a, m3b, m3q] },
-    { title: 'Module 4 — Học không giám sát|||Module 4 — Unsupervised learning', description: 'K-Means & clustering, curse of dimensionality, PCA.', lessons: [m4a, m4b, m4q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Nguồn IBM ML (Coursera), scikit-learn, sách, Kaggle; công cụ JupyterLab/Colab; lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'ML là gì, 3 loại học, quy trình, 10 CLO, cơ cấu điểm, tiên quyết.', lessons: [intro] },
+    { title: 'Module 1 — EDA for Machine Learning|||Module 1 — EDA cho Machine Learning', description: 'Lấy & làm sạch dữ liệu, EDA, feature engineering, thống kê suy diễn.', lessons: [m1a, m1b, m1q] },
+    { title: 'Module 2 — Supervised learning: Regression|||Module 2 — Học có giám sát: Hồi quy', description: 'Train/test & CV, linear/polynomial regression, Ridge/Lasso/Elastic Net.', lessons: [m2a, m2b, m2q] },
+    { title: 'Module 3 — Supervised learning: Classification|||Module 3 — Học có giám sát: Phân loại', description: 'Logistic, KNN, SVM, cây, ensemble, độ đo, lớp mất cân bằng.', lessons: [m3a, m3b, m3q] },
+    { title: 'Module 4 — Unsupervised learning|||Module 4 — Học không giám sát', description: 'K-Means & clustering, curse of dimensionality, PCA.', lessons: [m4a, m4b, m4q] },
     { title: 'Module 5 — Mini Capstone|||Module 5 — Mini Capstone', description: 'Dự án ML đầu-cuối trong Pipeline, tránh rò rỉ dữ liệu.', lessons: [m5a, m5q] },
   ],
 };

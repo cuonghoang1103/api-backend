@@ -154,7 +154,7 @@ const c1 = doc('bfl301-1-1-tong-quan-he-thong', '1.1 — Overview of Vietnam ban
 <div class="callout"><span class="badge">Vì sao luật khắt khe</span> Ngân hàng cho vay lại tiền của người gửi — nó không chỉ giữ tiền. Việc gốc của luật là giữ an toàn cho lời hứa đó: cấp phép, quy định về vốn và thanh tra giám sát đều quy về bảo vệ người gửi tiền và hệ thống thanh toán.</div>`,
   ]]);
 
-const c1q = quiz('bfl301-quiz-1', 'Quiz 1 — Tổng quan hệ thống pháp luật|||Quiz 1 — Legal system overview', [
+const c1q = quiz('bfl301-quiz-1', 'Quiz 1 — Legal system overview|||Quiz 1 — Tổng quan hệ thống pháp luật', [
   { id: 'q1', question: 'Trong hệ thống nguồn luật, văn bản nào do Chính phủ ban hành để hướng dẫn thi hành luật?', options: ['Thông tư', 'Nghị định', 'Hiến pháp', 'Bộ luật Dân sự'], correctIndex: 1, explanation: 'Nghị định do Chính phủ ban hành; Thông tư do bộ/NHNN ban hành, thấp hơn Nghị định.' },
   { id: 'q2', question: 'Cơ quan nào chịu trách nhiệm quản lý nhà nước về tiền tệ và hoạt động ngân hàng?', options: ['Ủy ban Chứng khoán Nhà nước', 'Bộ Tài chính', 'Ngân hàng Nhà nước Việt Nam', 'Tòa án nhân dân'], correctIndex: 2, explanation: 'NHNN quản lý tiền tệ, ngân hàng và là ngân hàng trung ương của Việt Nam.' },
   { id: 'q3', question: 'Vì sao ngành ngân hàng - tài chính bị pháp luật điều chỉnh chặt hơn nhiều ngành khác?', options: ['Vì ngân hàng lãi nhiều nhất', 'Vì rủi ro có thể lan ra toàn hệ thống và ảnh hưởng tiền của người gửi', 'Vì luật ngân hàng dễ soạn hơn', 'Vì không liên quan Bộ luật Dân sự'], correctIndex: 1, explanation: 'Ngân hàng cho vay lại tiền người gửi; đổ vỡ một ngân hàng có thể kéo theo rủi ro hệ thống, nên bị giám sát chặt.' },
@@ -205,7 +205,7 @@ const c2 = doc('bfl301-2-1-nhnn-chinh-sach-tien-te', '2.1 — SBV & monetary man
 <div class="callout"><span class="badge">Vì sao "người cho vay cuối cùng" quan trọng</span> Nếu người gửi tiền lo một ngân hàng không trả được, họ có thể đổ xô rút tiền ở cả những ngân hàng khác (bank run). Khả năng NHNN cho vay thanh khoản khẩn cấp chính là thứ ngăn khó khăn của một ngân hàng biến thành khó khăn của tất cả.</div>`,
   ]]);
 
-const c2q = quiz('bfl301-quiz-2', 'Quiz 2 — Ngân hàng Nhà nước & tiền tệ|||Quiz 2 — SBV & monetary policy', [
+const c2q = quiz('bfl301-quiz-2', 'Quiz 2 — SBV & monetary policy|||Quiz 2 — Ngân hàng Nhà nước & tiền tệ', [
   { id: 'q1', question: 'NHNN có vị trí pháp lý như thế nào theo Luật NHNN 2010?', options: ['Doanh nghiệp nhà nước độc lập', 'Cơ quan của Chính phủ đồng thời là ngân hàng trung ương', 'Chỉ là ngân hàng thương mại lớn nhất', 'Cơ quan trực thuộc Bộ Tài chính'], correctIndex: 1, explanation: 'NHNN là cơ quan ngang bộ của Chính phủ và đồng thời là ngân hàng trung ương của Việt Nam.' },
   { id: 'q2', question: 'Công cụ nào KHÔNG phải là công cụ chính sách tiền tệ của NHNN?', options: ['Tỷ lệ dự trữ bắt buộc', 'Nghiệp vụ thị trường mở (OMO)', 'Lãi suất điều hành', 'Thuế thu nhập doanh nghiệp'], correctIndex: 3, explanation: 'Thuế thu nhập doanh nghiệp thuộc chính sách tài khóa, không phải công cụ tiền tệ của NHNN.' },
   { id: 'q3', question: 'Vai trò "người cho vay cuối cùng" của NHNN nhằm mục đích chính gì?', options: ['Tăng lợi nhuận cho NHNN', 'Ngăn rủi ro thanh khoản của một tổ chức tín dụng lan ra toàn hệ thống', 'Thay thế vai trò của Bộ Tài chính', 'Phát hành cổ phần cho ngân hàng thương mại'], correctIndex: 1, explanation: 'Cho vay khẩn cấp giúp chặn hiệu ứng lan truyền (bank run) khi một tổ chức tín dụng gặp khó khăn thanh khoản.' },
@@ -250,7 +250,7 @@ const c3 = doc('bfl301-3-1-to-chuc-tin-dung', '3.1 — Credit institutions: lice
 <div class="callout"><span class="badge">Logic của cơ chế</span> Cấp phép ngăn người yếu kém vào ngành; giới hạn sở hữu/tín dụng ngăn rủi ro dồn cục bên trong; can thiệp sớm bắt được sự cố trước khi thành khủng hoảng.</div>`,
   ]]);
 
-const c3q = quiz('bfl301-quiz-3', 'Quiz 3 — Tổ chức tín dụng|||Quiz 3 — Credit institutions', [
+const c3q = quiz('bfl301-quiz-3', 'Quiz 3 — Credit institutions|||Quiz 3 — Tổ chức tín dụng', [
   { id: 'q1', question: 'Điều kiện nào KHÔNG phải điều kiện cấp Giấy phép cho tổ chức tín dụng?', options: ['Vốn pháp định đủ mức quy định', 'Người quản lý, điều hành đủ tiêu chuẩn', 'Cổ đông/thành viên góp vốn đáp ứng điều kiện', 'Doanh nghiệp phải niêm yết trên sàn chứng khoán'], correctIndex: 3, explanation: 'Niêm yết không phải điều kiện cấp phép TCTD; đó là điều kiện của công ty đại chúng theo Luật Chứng khoán.' },
   { id: 'q2', question: 'Luật Các TCTD 2024 có điểm mới nào về cấp tín dụng cho một khách hàng?', options: ['Bỏ hoàn toàn giới hạn cấp tín dụng', 'Siết chặt hơn (giảm) giới hạn theo lộ trình', 'Tăng giới hạn lên không hạn chế', 'Chỉ áp dụng cho quỹ tín dụng nhân dân'], correctIndex: 1, explanation: 'Luật 2024 giảm/siết lại giới hạn cấp tín dụng cho một khách hàng/nhóm khách hàng liên quan, áp dụng theo lộ trình.' },
   { id: 'q3', question: '"Kiểm soát đặc biệt" được áp dụng khi nào?', options: ['Khi TCTD muốn tăng vốn điều lệ', 'Khi can thiệp sớm không cải thiện được tình trạng yếu kém của TCTD', 'Khi TCTD mới thành lập', 'Khi TCTD đổi tên thương hiệu'], correctIndex: 1, explanation: 'Kiểm soát đặc biệt là bước sau can thiệp sớm, khi TCTD vẫn yếu kém, NHNN tiếp quản để bảo vệ hệ thống.' },
@@ -305,7 +305,7 @@ const c4 = doc('bfl301-4-1-cap-tin-dung-bao-dam', '4.1 — Credit extension & se
 <div class="callout"><span class="badge">Đăng ký không phải thủ tục hình thức — đó là thứ tự ưu tiên</span> Hai chủ nợ có thể cùng nhắm vào một tài sản. Ngày đăng ký quyết định ai được trả trước khi tài sản đó được bán.</div>`,
   ]]);
 
-const c4q = quiz('bfl301-quiz-4', 'Quiz 4 — Cấp tín dụng & bảo đảm|||Quiz 4 — Credit & security', [
+const c4q = quiz('bfl301-quiz-4', 'Quiz 4 — Credit & security|||Quiz 4 — Cấp tín dụng & bảo đảm', [
   { id: 'q1', question: 'Hình thức nào sau đây thuộc "cấp tín dụng" ngoài cho vay thông thường?', options: ['Bao thanh toán (factoring)', 'Ký hợp đồng lao động', 'Phát hành cổ phiếu', 'Đăng ký kinh doanh'], correctIndex: 0, explanation: 'Bao thanh toán, bảo lãnh, chiết khấu, cho thuê tài chính đều là hình thức cấp tín dụng.' },
   { id: 'q2', question: 'Sự khác biệt chính giữa thế chấp và cầm cố là gì?', options: ['Thế chấp không cần văn bản, cầm cố cần', 'Ở thế chấp tài sản vẫn do bên vay giữ; ở cầm cố tài sản giao cho bên nhận bảo đảm', 'Cầm cố chỉ áp dụng cho bất động sản', 'Không có khác biệt'], correctIndex: 1, explanation: 'Điểm khác cốt lõi là ai đang giữ tài sản bảo đảm trong thời gian bảo đảm còn hiệu lực.' },
   { id: 'q3', question: 'Vì sao đăng ký biện pháp bảo đảm lại quan trọng?', options: ['Để tính lãi suất vay', 'Để có hiệu lực đối kháng, quyết định thứ tự ưu tiên thanh toán giữa các chủ nợ', 'Để miễn thuế cho khoản vay', 'Để đổi loại tài sản bảo đảm'], correctIndex: 1, explanation: 'Đăng ký xác định ai được ưu tiên trả nợ trước khi tài sản bảo đảm bị xử lý, nhất là khi có nhiều chủ nợ.' },
@@ -350,7 +350,7 @@ Phan vuot han muc -&gt; xep hang nhu mot khoan no khong bao dam khi thanh ly
 <div class="callout"><span class="badge">Vì sao hạn mức quan trọng</span> Bảo hiểm tiền gửi bảo vệ niềm tin vào hệ thống, không phải toàn bộ số dư của từng người — đó là lý do hạn mức, và việc biết nó, quan trọng với ai có tiền gửi vượt mức.</div>`,
   ]]);
 
-const c5q = quiz('bfl301-quiz-5', 'Quiz 5 — Huy động vốn & tiền gửi|||Quiz 5 — Fund mobilization & deposits', [
+const c5q = quiz('bfl301-quiz-5', 'Quiz 5 — Fund mobilization & deposits|||Quiz 5 — Huy động vốn & tiền gửi', [
   { id: 'q1', question: 'Nguồn vốn nào KHÔNG phải hình thức huy động vốn của ngân hàng?', options: ['Nhận tiền gửi', 'Phát hành chứng chỉ tiền gửi', 'Vay liên ngân hàng', 'Bán tài sản cố định của ngân hàng'], correctIndex: 3, explanation: 'Bán tài sản cố định không phải hình thức huy động vốn thường xuyên; ba hình thức còn lại là nguồn vốn chính.' },
   { id: 'q2', question: 'Bảo hiểm tiền gửi theo Luật Bảo hiểm tiền gửi 2012 chi trả như thế nào nếu ngân hàng đổ vỡ?', options: ['Chi trả toàn bộ số dư không giới hạn', 'Chi trả tối đa theo một hạn mức do NHNN quy định, phần vượt xếp như nợ không bảo đảm', 'Không chi trả gì cho người gửi cá nhân', 'Chỉ áp dụng cho doanh nghiệp gửi tiền'], correctIndex: 1, explanation: 'DIV chi trả tối đa theo hạn mức; phần tiền gửi vượt hạn mức được xử lý như một khoản nợ không bảo đảm khi thanh lý.' },
   { id: 'q3', question: 'Trần lãi suất tiền gửi không kỳ hạn/ngắn hạn do cơ quan nào quy định theo từng thời kỳ?', options: ['Bộ Tài chính', 'Ủy ban Chứng khoán Nhà nước', 'Ngân hàng Nhà nước Việt Nam', 'Tòa án nhân dân tối cao'], correctIndex: 2, explanation: 'NHNN dùng trần lãi suất huy động ngắn hạn như một công cụ điều hành chính sách tiền tệ.' },
@@ -383,7 +383,7 @@ const c6 = doc('bfl301-6-1-thanh-toan-ngan-hang-so', '6.1 — Payments & digital
 <div class="callout"><span class="badge">Một khuôn lặp lại</span> Bất cứ khi nào công nghệ chạm trực tiếp vào tiền của khách hàng, câu trả lời của luật luôn giống nhau: cấp phép, đặt hạn mức, và giám sát — chi tiết đổi, khuôn không đổi.</div>`,
   ]]);
 
-const c6q = quiz('bfl301-quiz-6', 'Quiz 6 — Thanh toán & ngân hàng số|||Quiz 6 — Payments & digital banking', [
+const c6q = quiz('bfl301-quiz-6', 'Quiz 6 — Payments & digital banking|||Quiz 6 — Thanh toán & ngân hàng số', [
   { id: 'q1', question: 'Một ví điện tử muốn giữ và chuyển tiền của khách hàng thì cần gì theo pháp luật Việt Nam?', options: ['Không cần gì, chỉ cần đăng ký kinh doanh thông thường', 'Giấy phép trung gian thanh toán do NHNN cấp', 'Chứng nhận ISO quốc tế', 'Giấy phép của Bộ Thông tin và Truyền thông duy nhất'], correctIndex: 1, explanation: 'Ví điện tử là dịch vụ trung gian thanh toán, phải được NHNN cấp phép mới được hoạt động hợp pháp.' },
   { id: 'q2', question: 'Mobile Money khác gì so với ví điện tử ngân hàng thông thường?', options: ['Mobile Money cho phép thanh toán qua tài khoản viễn thông, không cần tài khoản ngân hàng', 'Mobile Money chỉ dùng cho doanh nghiệp lớn', 'Mobile Money không cần giấy phép', 'Mobile Money là tên gọi khác của thẻ tín dụng'], correctIndex: 0, explanation: 'Mobile Money gắn với tài khoản viễn thông, hướng tới phổ cập tài chính ở nơi ít tiếp cận ngân hàng.' },
   { id: 'q3', question: 'Cơ chế sandbox trong lĩnh vực fintech có mục đích chính là gì?', options: ['Cấm hoàn toàn các mô hình fintech mới', 'Cho fintech thử nghiệm có kiểm soát, giới hạn thời gian và phạm vi, dưới giám sát NHNN', 'Miễn toàn bộ nghĩa vụ pháp lý cho fintech vĩnh viễn', 'Thay thế hoàn toàn Luật Các TCTD'], correctIndex: 1, explanation: 'Sandbox cho phép thử nghiệm mô hình mới trong khung kiểm soát, trước khi có quy định chính thức lâu dài.' },
@@ -426,7 +426,7 @@ Cong ty quan ly quy     - quan ly quy dau tu
 <div class="callout"><span class="badge">Một thị trường, một mục đích</span> Công bố thông tin và lệnh cấm giao dịch nội gián/thao túng đứng cùng một lý do: nhà đầu tư chỉ nên mất tiền vì quyết định sai của mình, không phải vì thông tin không công bằng hay giao dịch giả của người khác.</div>`,
   ]]);
 
-const c7q = quiz('bfl301-quiz-7', 'Quiz 7 — Thị trường chứng khoán|||Quiz 7 — Securities market', [
+const c7q = quiz('bfl301-quiz-7', 'Quiz 7 — Securities market|||Quiz 7 — Thị trường chứng khoán', [
   { id: 'q1', question: 'Cơ quan nào quản lý nhà nước đối với thị trường chứng khoán Việt Nam?', options: ['Ngân hàng Nhà nước Việt Nam', 'Ủy ban Chứng khoán Nhà nước (UBCKNN)', 'Sở Giao dịch Chứng khoán', 'Trung tâm Lưu ký Chứng khoán'], correctIndex: 1, explanation: 'UBCKNN là cơ quan quản lý nhà nước chuyên trách thị trường chứng khoán, thuộc Bộ Tài chính.' },
   { id: 'q2', question: 'Điều kiện nào phải đáp ứng khi chào bán chứng khoán ra công chúng?', options: ['Không cần điều kiện gì, chỉ cần thông báo', 'Đáp ứng điều kiện về vốn, khả năng sinh lời, quản trị và đăng ký với UBCKNN', 'Chỉ cần được Sở Giao dịch Chứng khoán chấp thuận', 'Chỉ áp dụng cho doanh nghiệp nhà nước'], correctIndex: 1, explanation: 'Chào bán ra công chúng phải đáp ứng điều kiện luật định và đăng ký với UBCKNN trước khi thực hiện.' },
   { id: 'q3', question: 'Hành vi nào bị Luật Chứng khoán 2019 cấm vì phá vỡ niềm tin thị trường?', options: ['Mua cổ phiếu qua công ty chứng khoán', 'Công bố báo cáo tài chính định kỳ', 'Giao dịch nội gián dựa trên thông tin trọng yếu chưa công bố', 'Đầu tư vào chứng chỉ quỹ'], correctIndex: 2, explanation: 'Giao dịch nội gián và thao túng thị trường đều bị cấm vì tạo lợi thế bất công bằng cho một số nhà đầu tư.' },
@@ -473,7 +473,7 @@ const c8 = doc('bfl301-8-1-xu-ly-vi-pham-aml', '8.1 — Violations, dispute reso
 <div class="callout"><span class="badge">Vì sao AML đứng ở chương cuối</span> Mọi chương trước đó — cấp phép, tín dụng, tiền gửi, thanh toán, chứng khoán — là một đường tiền đi qua. Pháp luật AML là phép kiểm chạy xuyên qua tất cả, chỉ hỏi một câu: có ai thực sự biết đây là tiền của ai không?</div>`,
   ]]);
 
-const c8q = quiz('bfl301-quiz-8', 'Quiz 8 — Vi phạm, tranh chấp & rửa tiền|||Quiz 8 — Violations, disputes & AML', [
+const c8q = quiz('bfl301-quiz-8', 'Quiz 8 — Violations, disputes & AML|||Quiz 8 — Vi phạm, tranh chấp & rửa tiền', [
   { id: 'q1', question: 'Cho vay lãi nặng vượt mức lãi suất luật định có thể bị xử lý ở cấp độ nào?', options: ['Chỉ hành chính, không thể hình sự', 'Có thể bị xử lý hình sự theo Bộ luật Hình sự nếu đủ yếu tố cấu thành tội phạm', 'Không bị xử lý vì là thỏa thuận dân sự tự nguyện', 'Chỉ bị Tòa án nhắc nhở'], correctIndex: 1, explanation: 'Cho vay lãi nặng vượt mức luật định, nếu đủ yếu tố, là một tội danh trong Bộ luật Hình sự.' },
   { id: 'q2', question: 'Trọng tài thương mại được dùng để giải quyết tranh chấp ngân hàng khi nào?', options: ['Luôn được áp dụng mặc định cho mọi hợp đồng vay', 'Chỉ khi hợp đồng có điều khoản/thỏa thuận trọng tài', 'Chỉ Tòa án mới có quyền chuyển sang trọng tài', 'Không bao giờ áp dụng cho lĩnh vực ngân hàng'], correctIndex: 1, explanation: 'Trọng tài thương mại chỉ có thẩm quyền khi các bên đã thỏa thuận điều khoản trọng tài trong hợp đồng.' },
   { id: 'q3', question: 'Nghĩa vụ nào sau đây thuộc phạm vi Luật Phòng, chống rửa tiền 2022?', options: ['Niêm yết cổ phiếu trên sàn giao dịch', 'Xác minh danh tính khách hàng (KYC) và báo cáo giao dịch đáng ngờ', 'Trích lập dự phòng rủi ro tín dụng', 'Đăng ký biện pháp bảo đảm'], correctIndex: 1, explanation: 'KYC/CDD và báo cáo giao dịch đáng ngờ (STR) là nghĩa vụ cốt lõi của các đối tượng báo cáo theo luật AML.' },
@@ -497,15 +497,15 @@ export default {
     requirements: 'Không yêu cầu kiến thức luật trước đó; nên đã học qua một môn pháp luật đại cương hoặc luật kinh tế cơ bản của khối BBA. Nên có tài khoản FLM để tra giáo trình & slide chính thức.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Văn bản luật gốc, giáo trình FLM, cơ sở dữ liệu pháp luật chính thức, cơ quan quản lý, lộ trình tự học.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Hai nhánh luật ngân hàng & thị trường vốn, lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan hệ thống pháp luật|||Chapter 1 — Legal system overview', description: 'Nguồn luật, ba cơ quan quản lý.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Ngân hàng Nhà nước & tiền tệ|||Chapter 2 — SBV & monetary policy', description: 'Vị trí pháp lý, chức năng, công cụ chính sách tiền tệ.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Tổ chức tín dụng|||Chapter 3 — Credit institutions', description: 'Cấp phép, giới hạn sở hữu/tín dụng, can thiệp sớm & kiểm soát đặc biệt.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Cấp tín dụng & bảo đảm|||Chapter 4 — Credit & security law', description: 'Hình thức cấp tín dụng, phân loại nợ, biện pháp bảo đảm.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Huy động vốn & tiền gửi|||Chapter 5 — Deposits & fund mobilization', description: 'Huy động vốn, bảo hiểm tiền gửi, trần lãi suất.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Thanh toán & ngân hàng số|||Chapter 6 — Payments & digital banking', description: 'Trung gian thanh toán, eKYC, sandbox fintech.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Thị trường chứng khoán|||Chapter 7 — Securities market', description: 'Chào bán, hạ tầng thị trường, công bố thông tin.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Vi phạm, tranh chấp & rửa tiền|||Chapter 8 — Violations, disputes & AML', description: 'Ba loại trách nhiệm, giải quyết tranh chấp, phòng chống rửa tiền.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Văn bản luật gốc, giáo trình FLM, cơ sở dữ liệu pháp luật chính thức, cơ quan quản lý, lộ trình tự học.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Hai nhánh luật ngân hàng & thị trường vốn, lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Legal system overview|||Chương 1 — Tổng quan hệ thống pháp luật', description: 'Nguồn luật, ba cơ quan quản lý.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — SBV & monetary policy|||Chương 2 — Ngân hàng Nhà nước & tiền tệ', description: 'Vị trí pháp lý, chức năng, công cụ chính sách tiền tệ.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Credit institutions|||Chương 3 — Tổ chức tín dụng', description: 'Cấp phép, giới hạn sở hữu/tín dụng, can thiệp sớm & kiểm soát đặc biệt.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Credit & security law|||Chương 4 — Cấp tín dụng & bảo đảm', description: 'Hình thức cấp tín dụng, phân loại nợ, biện pháp bảo đảm.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Deposits & fund mobilization|||Chương 5 — Huy động vốn & tiền gửi', description: 'Huy động vốn, bảo hiểm tiền gửi, trần lãi suất.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Payments & digital banking|||Chương 6 — Thanh toán & ngân hàng số', description: 'Trung gian thanh toán, eKYC, sandbox fintech.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Securities market|||Chương 7 — Thị trường chứng khoán', description: 'Chào bán, hạ tầng thị trường, công bố thông tin.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Violations, disputes & AML|||Chương 8 — Vi phạm, tranh chấp & rửa tiền', description: 'Ba loại trách nhiệm, giải quyết tranh chấp, phòng chống rửa tiền.', lessons: [c8, c8q] },
   ],
 };

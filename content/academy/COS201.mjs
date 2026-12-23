@@ -88,9 +88,9 @@ const c1 = doc('cos201-1-1-system-overview', '1.1 — The communication system||
 
 const c1q = quiz('cos201-quiz-1', 'Quiz 1 — System overview|||Quiz 1 — Tổng quan hệ',
   [
-    { id: 'q1', question: 'Thứ tự đúng các khối của hệ truyền thông?|||Correct order of the blocks?', options: ['Nguồn → kênh → phát → thu', 'Nguồn → phát → kênh → thu → đích', 'Phát → nguồn → thu → kênh', 'Kênh → nguồn → phát → đích'], correctIndex: 1, explanation: 'Nguồn → bộ phát (điều chế) → kênh (+nhiễu) → bộ thu → đích.' },
-    { id: 'q2', question: 'Vì sao phải điều chế bản tin lên sóng mang cao?|||Why modulate onto a high carrier?', options: ['Để ăng-ten nhỏ đi & nhiều người chia sẻ băng tần|||To shrink the antenna & let users share the band', 'Để tăng công suất nguồn|||To raise source power', 'Để xoá nhiễu hoàn toàn|||To remove all noise', 'Để nén dữ liệu|||To compress data'], correctIndex: 0, explanation: 'Dịch lên tần số cao khiến ăng-ten thực tế và cho phép ghép nhiều người dùng.' },
-    { id: 'q3', question: 'Băng thông (bandwidth) của một tín hiệu là?|||A signal bandwidth is?', options: ['Công suất trung bình|||Its average power', 'Dải tần nó chiếm (f_cao − f_thấp)|||The frequency span it occupies', 'Tần số sóng mang|||The carrier frequency', 'Độ suy hao của kênh|||The channel attenuation'], correctIndex: 1, explanation: 'Băng thông = bề rộng dải tần tín hiệu chiếm, đo bằng Hz.' },
+    { id: 'q1', question: 'Correct order of the blocks?|||Thứ tự đúng các khối của hệ truyền thông?', options: ['Nguồn → kênh → phát → thu', 'Nguồn → phát → kênh → thu → đích', 'Phát → nguồn → thu → kênh', 'Kênh → nguồn → phát → đích'], correctIndex: 1, explanation: 'Nguồn → bộ phát (điều chế) → kênh (+nhiễu) → bộ thu → đích.' },
+    { id: 'q2', question: 'Why modulate onto a high carrier?|||Vì sao phải điều chế bản tin lên sóng mang cao?', options: ['To shrink the antenna & let users share the band|||Để ăng-ten nhỏ đi & nhiều người chia sẻ băng tần', 'To raise source power|||Để tăng công suất nguồn', 'To remove all noise|||Để xoá nhiễu hoàn toàn', 'To compress data|||Để nén dữ liệu'], correctIndex: 0, explanation: 'Dịch lên tần số cao khiến ăng-ten thực tế và cho phép ghép nhiều người dùng.' },
+    { id: 'q3', question: 'A signal bandwidth is?|||Băng thông (bandwidth) của một tín hiệu là?', options: ['Its average power|||Công suất trung bình', 'The frequency span it occupies|||Dải tần nó chiếm (f_cao − f_thấp)', 'The carrier frequency|||Tần số sóng mang', 'The channel attenuation|||Độ suy hao của kênh'], correctIndex: 1, explanation: 'Băng thông = bề rộng dải tần tín hiệu chiếm, đo bằng Hz.' },
   ]);
 
 const c2 = doc('cos201-2-1-signals-spectra', '2.1 — Signals & spectra|||2.1 — Tín hiệu & phổ tần',
@@ -132,9 +132,9 @@ const c2 = doc('cos201-2-1-signals-spectra', '2.1 — Signals & spectra|||2.1 �
 
 const c2q = quiz('cos201-quiz-2', 'Quiz 2 — Signals & spectra|||Quiz 2 — Tín hiệu & phổ',
   [
-    { id: 'q1', question: 'Công cụ nối miền thời gian với miền tần số là?|||What links the time and frequency domains?', options: ['Định luật Ohm|||Ohm law', 'Biến đổi Fourier|||The Fourier transform', 'Định lý Nyquist|||The Nyquist theorem', 'Định luật Kirchhoff|||Kirchhoff law'], correctIndex: 1, explanation: 'Biến đổi Fourier chuyển s(t) ↔ S(f).' },
-    { id: 'q2', question: 'Phổ của một âm sin thuần A·cos(2πf_c t) là?|||Spectrum of a pure tone?', options: ['Một vạch tại f = f_c|||A single spike at f = f_c', 'Một dải rộng vô hạn|||An infinitely wide band', 'Bằng 0 ở mọi tần số|||Zero everywhere', 'Nhiều hài lẻ|||Many odd harmonics'], correctIndex: 0, explanation: 'Âm thuần chỉ có một tần số → một vạch tại f_c.' },
-    { id: 'q3', question: 'Cạnh càng sắc trong miền thời gian thì trong phổ nghĩa là?|||Sharper time-domain edges mean?', options: ['Băng thông hẹp hơn|||Narrower bandwidth', 'Tần số cao hơn, băng thông rộng hơn|||Higher frequencies, wider bandwidth', 'Công suất bằng 0|||Zero power', 'Không đổi phổ|||No change in spectrum'], correctIndex: 1, explanation: 'Chuyển biến nhanh cần các thành phần tần số cao → phổ rộng.' },
+    { id: 'q1', question: 'What links the time and frequency domains?|||Công cụ nối miền thời gian với miền tần số là?', options: ['Ohm law|||Định luật Ohm', 'The Fourier transform|||Biến đổi Fourier', 'The Nyquist theorem|||Định lý Nyquist', 'Kirchhoff law|||Định luật Kirchhoff'], correctIndex: 1, explanation: 'Biến đổi Fourier chuyển s(t) ↔ S(f).' },
+    { id: 'q2', question: 'Spectrum of a pure tone?|||Phổ của một âm sin thuần A·cos(2πf_c t) là?', options: ['A single spike at f = f_c|||Một vạch tại f = f_c', 'An infinitely wide band|||Một dải rộng vô hạn', 'Zero everywhere|||Bằng 0 ở mọi tần số', 'Many odd harmonics|||Nhiều hài lẻ'], correctIndex: 0, explanation: 'Âm thuần chỉ có một tần số → một vạch tại f_c.' },
+    { id: 'q3', question: 'Sharper time-domain edges mean?|||Cạnh càng sắc trong miền thời gian thì trong phổ nghĩa là?', options: ['Narrower bandwidth|||Băng thông hẹp hơn', 'Higher frequencies, wider bandwidth|||Tần số cao hơn, băng thông rộng hơn', 'Zero power|||Công suất bằng 0', 'No change in spectrum|||Không đổi phổ'], correctIndex: 1, explanation: 'Chuyển biến nhanh cần các thành phần tần số cao → phổ rộng.' },
   ]);
 
 const c3 = doc('cos201-3-1-amplitude-modulation', '3.1 — Amplitude modulation (AM)|||3.1 — Điều chế biên độ (AM)',
@@ -182,9 +182,9 @@ Băng thông AM = 2 * B_bản_tin   (hai biên tần quanh f_c)
 
 const c3q = quiz('cos201-quiz-3', 'Quiz 3 — AM|||Quiz 3 — Điều chế biên độ',
   [
-    { id: 'q1', question: 'Trong AM, bản tin nằm trên đại lượng nào của sóng mang?|||In AM the message rides on the carrier?', options: ['Tần số|||Frequency', 'Biên độ (bao hình)|||Amplitude (envelope)', 'Pha|||Phase', 'Băng thông|||Bandwidth'], correctIndex: 1, explanation: 'AM = điều chế biên độ; bản tin nằm trên bao hình.' },
-    { id: 'q2', question: 'Chỉ số điều chế m > 1 gây ra?|||Modulation index m > 1 causes?', options: ['Tiết kiệm băng thông|||Saves bandwidth', 'Quá điều chế, méo bao hình|||Over-modulation, envelope distortion', 'Tăng SNR|||Higher SNR', 'Không có gì|||Nothing'], correctIndex: 1, explanation: 'm > 1 → quá điều chế, bao hình méo, thu không sạch.' },
-    { id: 'q3', question: 'Kỹ thuật chỉ gửi MỘT biên tần để tiết kiệm băng thông?|||Which sends only one sideband?', options: ['DSB-SC', 'SSB (đơn biên tần)|||SSB (single sideband)', 'FM', 'PCM'], correctIndex: 1, explanation: 'SSB gửi một biên tần, băng thông còn một nửa (B_bản_tin).' },
+    { id: 'q1', question: 'In AM the message rides on the carrier?|||Trong AM, bản tin nằm trên đại lượng nào của sóng mang?', options: ['Frequency|||Tần số', 'Amplitude (envelope)|||Biên độ (bao hình)', 'Phase|||Pha', 'Bandwidth|||Băng thông'], correctIndex: 1, explanation: 'AM = điều chế biên độ; bản tin nằm trên bao hình.' },
+    { id: 'q2', question: 'Modulation index m > 1 causes?|||Chỉ số điều chế m > 1 gây ra?', options: ['Saves bandwidth|||Tiết kiệm băng thông', 'Over-modulation, envelope distortion|||Quá điều chế, méo bao hình', 'Higher SNR|||Tăng SNR', 'Nothing|||Không có gì'], correctIndex: 1, explanation: 'm > 1 → quá điều chế, bao hình méo, thu không sạch.' },
+    { id: 'q3', question: 'Which sends only one sideband?|||Kỹ thuật chỉ gửi MỘT biên tần để tiết kiệm băng thông?', options: ['DSB-SC', 'SSB (single sideband)|||SSB (đơn biên tần)', 'FM', 'PCM'], correctIndex: 1, explanation: 'SSB gửi một biên tần, băng thông còn một nửa (B_bản_tin).' },
   ]);
 
 const c4 = doc('cos201-4-1-angle-modulation', '4.1 — Angle modulation (FM/PM)|||4.1 — Điều chế góc (FM/PM)',
@@ -230,9 +230,9 @@ Ví dụ: delta_f = 75 kHz, f_m = 15 kHz  ->  B ~= 2*(90) = 180 kHz
 
 const c4q = quiz('cos201-quiz-4', 'Quiz 4 — FM/PM|||Quiz 4 — Điều chế góc',
   [
-    { id: 'q1', question: 'FM điều chế đại lượng nào của sóng mang?|||FM varies which carrier quantity?', options: ['Biên độ|||Amplitude', 'Tần số tức thời|||Instantaneous frequency', 'Băng thông|||Bandwidth', 'Công suất|||Power'], correctIndex: 1, explanation: 'FM = biến tần số theo bản tin; biên độ không đổi.' },
-    { id: 'q2', question: 'Quy tắc Carson ước lượng băng thông FM là?|||Carson rule estimates FM bandwidth as?', options: ['B ≈ delta_f / f_m', 'B ≈ 2·(delta_f + f_m)', 'B ≈ f_m − delta_f', 'B ≈ f_c'], correctIndex: 1, explanation: 'B_FM ≈ 2·(độ lệch tần + tần số tin cao nhất).' },
-    { id: 'q3', question: 'Ưu điểm chính FM đổi lấy bằng băng thông rộng hơn?|||FM trades wider bandwidth for?', options: ['Chống nhiễu (biên độ) tốt hơn|||Better (amplitude) noise immunity', 'Ăng-ten nhỏ hơn|||Smaller antenna', 'Bộ thu rẻ hơn|||Cheaper receiver', 'Ít công suất hơn|||Less power'], correctIndex: 0, explanation: 'Biên độ không mang tin nên có thể limiter gạt nhiễu → kháng nhiễu tốt.' },
+    { id: 'q1', question: 'FM varies which carrier quantity?|||FM điều chế đại lượng nào của sóng mang?', options: ['Amplitude|||Biên độ', 'Instantaneous frequency|||Tần số tức thời', 'Bandwidth|||Băng thông', 'Power|||Công suất'], correctIndex: 1, explanation: 'FM = biến tần số theo bản tin; biên độ không đổi.' },
+    { id: 'q2', question: 'Carson rule estimates FM bandwidth as?|||Quy tắc Carson ước lượng băng thông FM là?', options: ['B ≈ delta_f / f_m', 'B ≈ 2·(delta_f + f_m)', 'B ≈ f_m − delta_f', 'B ≈ f_c'], correctIndex: 1, explanation: 'B_FM ≈ 2·(độ lệch tần + tần số tin cao nhất).' },
+    { id: 'q3', question: 'FM trades wider bandwidth for?|||Ưu điểm chính FM đổi lấy bằng băng thông rộng hơn?', options: ['Better (amplitude) noise immunity|||Chống nhiễu (biên độ) tốt hơn', 'Smaller antenna|||Ăng-ten nhỏ hơn', 'Cheaper receiver|||Bộ thu rẻ hơn', 'Less power|||Ít công suất hơn'], correctIndex: 0, explanation: 'Biên độ không mang tin nên có thể limiter gạt nhiễu → kháng nhiễu tốt.' },
   ]);
 
 const c5 = doc('cos201-5-1-sampling-pcm', '5.1 — Digitization: sampling & PCM|||5.1 — Số hoá: lấy mẫu & PCM',
@@ -278,9 +278,9 @@ PCM điện thoại: 8000 mẫu/s * 8 bit = 64 kbit/s mỗi kênh thoại
 
 const c5q = quiz('cos201-quiz-5', 'Quiz 5 — Sampling & PCM|||Quiz 5 — Lấy mẫu & PCM',
   [
-    { id: 'q1', question: 'Định lý Nyquist yêu cầu nhịp lấy mẫu tối thiểu?|||Nyquist minimum sampling rate?', options: ['f_s ≥ f_max', 'f_s ≥ 2·f_max', 'f_s ≤ f_max/2', 'f_s = f_c'], correctIndex: 1, explanation: 'Phải lấy mẫu ít nhất gấp đôi tần số cao nhất, nếu không aliasing.' },
-    { id: 'q2', question: 'Thêm 1 bit lượng tử làm SNR tăng khoảng?|||Each extra quantization bit adds about?', options: ['+1 dB', '+3 dB', '+6 dB', '+20 dB'], correctIndex: 2, explanation: 'SNR ≈ 6.02·n + 1.76 dB → mỗi bit ~ +6 dB.' },
-    { id: 'q3', question: 'PCM gồm ba bước theo thứ tự?|||PCM three steps in order?', options: ['Mã hoá → lấy mẫu → lượng tử', 'Lấy mẫu → lượng tử → mã hoá', 'Lượng tử → mã hoá → lấy mẫu', 'Lấy mẫu → mã hoá → lượng tử'], correctIndex: 1, explanation: 'PCM = lấy mẫu → lượng tử hoá → mã hoá thành bit.' },
+    { id: 'q1', question: 'Nyquist minimum sampling rate?|||Định lý Nyquist yêu cầu nhịp lấy mẫu tối thiểu?', options: ['f_s ≥ f_max', 'f_s ≥ 2·f_max', 'f_s ≤ f_max/2', 'f_s = f_c'], correctIndex: 1, explanation: 'Phải lấy mẫu ít nhất gấp đôi tần số cao nhất, nếu không aliasing.' },
+    { id: 'q2', question: 'Each extra quantization bit adds about?|||Thêm 1 bit lượng tử làm SNR tăng khoảng?', options: ['+1 dB', '+3 dB', '+6 dB', '+20 dB'], correctIndex: 2, explanation: 'SNR ≈ 6.02·n + 1.76 dB → mỗi bit ~ +6 dB.' },
+    { id: 'q3', question: 'PCM three steps in order?|||PCM gồm ba bước theo thứ tự?', options: ['Mã hoá → lấy mẫu → lượng tử', 'Lấy mẫu → lượng tử → mã hoá', 'Lượng tử → mã hoá → lấy mẫu', 'Lấy mẫu → mã hoá → lượng tử'], correctIndex: 1, explanation: 'PCM = lấy mẫu → lượng tử hoá → mã hoá thành bit.' },
   ]);
 
 const c6 = doc('cos201-6-1-digital-modulation', '6.1 — Digital modulation|||6.1 — Điều chế số',
@@ -324,9 +324,9 @@ Ví dụ: 64-QAM -> M=64 -> k=6 bit/ký hiệu; ở 1 Msymbol/s -> 6 Mbit/s
 
 const c6q = quiz('cos201-quiz-6', 'Quiz 6 — Digital modulation|||Quiz 6 — Điều chế số',
   [
-    { id: 'q1', question: 'Kỹ thuật kết hợp CẢ biên độ và pha để gói nhiều bit/ký hiệu?|||Which combines amplitude AND phase?', options: ['ASK', 'FSK', 'QAM', 'BPSK'], correctIndex: 2, explanation: 'QAM dùng cả biên độ lẫn pha → 16/64/256-QAM.' },
-    { id: 'q2', question: 'Với 64-QAM, số bit trên mỗi ký hiệu là?|||Bits per symbol for 64-QAM?', options: ['3', '6', '8', '64'], correctIndex: 1, explanation: 'k = log2(64) = 6 bit/ký hiệu.' },
-    { id: 'q3', question: 'Chòm sao càng dày (256-QAM) thì cần?|||A denser constellation needs?', options: ['SNR cao hơn|||A higher SNR', 'Băng thông rộng hơn nhiều|||Much wider bandwidth', 'Công suất bằng 0|||Zero power', 'Ít bit/Hz hơn|||Fewer bits/Hz'], correctIndex: 0, explanation: 'Điểm sát nhau hơn → dễ nhầm → cần SNR cao hơn để tách đúng.' },
+    { id: 'q1', question: 'Which combines amplitude AND phase?|||Kỹ thuật kết hợp CẢ biên độ và pha để gói nhiều bit/ký hiệu?', options: ['ASK', 'FSK', 'QAM', 'BPSK'], correctIndex: 2, explanation: 'QAM dùng cả biên độ lẫn pha → 16/64/256-QAM.' },
+    { id: 'q2', question: 'Bits per symbol for 64-QAM?|||Với 64-QAM, số bit trên mỗi ký hiệu là?', options: ['3', '6', '8', '64'], correctIndex: 1, explanation: 'k = log2(64) = 6 bit/ký hiệu.' },
+    { id: 'q3', question: 'A denser constellation needs?|||Chòm sao càng dày (256-QAM) thì cần?', options: ['A higher SNR|||SNR cao hơn', 'Much wider bandwidth|||Băng thông rộng hơn nhiều', 'Zero power|||Công suất bằng 0', 'Fewer bits/Hz|||Ít bit/Hz hơn'], correctIndex: 0, explanation: 'Điểm sát nhau hơn → dễ nhầm → cần SNR cao hơn để tách đúng.' },
   ]);
 
 const c7 = doc('cos201-7-1-noise-performance', '7.1 — Noise & performance|||7.1 — Nhiễu & hiệu năng',
@@ -372,9 +372,9 @@ Ví dụ: B = 20 MHz, SNR = 1000 (30 dB)
 
 const c7q = quiz('cos201-quiz-7', 'Quiz 7 — Noise & capacity|||Quiz 7 — Nhiễu & dung lượng',
   [
-    { id: 'q1', question: 'Dung lượng kênh Shannon được cho bởi?|||Shannon channel capacity is?', options: ['C = B + SNR', 'C = B · log2(1 + SNR)', 'C = 2·B·SNR', 'C = SNR / B'], correctIndex: 1, explanation: 'C = B·log2(1+SNR) bit/giây — trần không lỗi của kênh.' },
-    { id: 'q2', question: 'BER (tỉ lệ lỗi bit) thay đổi thế nào khi SNR tăng?|||How does BER change as SNR rises?', options: ['BER tăng|||BER rises', 'BER giảm|||BER falls', 'BER không đổi|||BER unchanged', 'BER = SNR'], correctIndex: 1, explanation: 'SNR cao hơn → ít bit sai hơn → BER thấp hơn.' },
-    { id: 'q3', question: 'AWGN là mô hình của?|||AWGN models?', options: ['Suy hao đường truyền|||Path loss', 'Nhiễu nhiệt Gauss trắng cộng|||Additive white Gaussian thermal noise', 'Sóng mang|||The carrier', 'Aliasing khi lấy mẫu|||Sampling aliasing'], correctIndex: 1, explanation: 'AWGN = nhiễu Gauss trắng cộng, tiếng rít nhiệt của mạch.' },
+    { id: 'q1', question: 'Shannon channel capacity is?|||Dung lượng kênh Shannon được cho bởi?', options: ['C = B + SNR', 'C = B · log2(1 + SNR)', 'C = 2·B·SNR', 'C = SNR / B'], correctIndex: 1, explanation: 'C = B·log2(1+SNR) bit/giây — trần không lỗi của kênh.' },
+    { id: 'q2', question: 'How does BER change as SNR rises?|||BER (tỉ lệ lỗi bit) thay đổi thế nào khi SNR tăng?', options: ['BER rises|||BER tăng', 'BER falls|||BER giảm', 'BER unchanged|||BER không đổi', 'BER = SNR'], correctIndex: 1, explanation: 'SNR cao hơn → ít bit sai hơn → BER thấp hơn.' },
+    { id: 'q3', question: 'AWGN models?|||AWGN là mô hình của?', options: ['Path loss|||Suy hao đường truyền', 'Additive white Gaussian thermal noise|||Nhiễu nhiệt Gauss trắng cộng', 'The carrier|||Sóng mang', 'Sampling aliasing|||Aliasing khi lấy mẫu'], correctIndex: 1, explanation: 'AWGN = nhiễu Gauss trắng cộng, tiếng rít nhiệt của mạch.' },
   ]);
 
 const c8 = doc('cos201-8-1-modern-systems', '8.1 — Modern communication systems|||8.1 — Hệ thống hiện đại',
@@ -418,9 +418,9 @@ const c8 = doc('cos201-8-1-modern-systems', '8.1 — Modern communication system
 
 const c8q = quiz('cos201-quiz-8', 'Quiz 8 — Modern systems|||Quiz 8 — Hệ hiện đại',
   [
-    { id: 'q1', question: 'Kỹ thuật ghép kênh cấp mỗi người dùng một KHE TẦN riêng?|||Which gives each user a frequency slot?', options: ['TDM', 'FDM', 'PCM', 'BER'], correctIndex: 1, explanation: 'FDM chia theo tần số; TDM chia theo thời gian.' },
-    { id: 'q2', question: 'Kỹ thuật lõi của 4G/Wi-Fi/5G chia kênh rộng thành nhiều sóng mang con hẹp?|||Core technique splitting one wide channel into many narrow subcarriers?', options: ['SSB', 'OFDM', 'ASK', 'FDM analog'], correctIndex: 1, explanation: 'OFDM chia kênh thành hàng nghìn sóng mang con, thuần hoá đa đường.' },
-    { id: 'q3', question: 'CDMA (trải phổ) tách người dùng bằng?|||CDMA separates users by?', options: ['Khe thời gian|||Time slots', 'Khe tần số|||Frequency slots', 'Mã riêng cho mỗi người|||A unique code per user', 'Mức điện áp|||Voltage levels'], correctIndex: 2, explanation: 'CDMA: mọi người dùng cả băng cùng lúc, tách nhau bằng mã trực giao.' },
+    { id: 'q1', question: 'Which gives each user a frequency slot?|||Kỹ thuật ghép kênh cấp mỗi người dùng một KHE TẦN riêng?', options: ['TDM', 'FDM', 'PCM', 'BER'], correctIndex: 1, explanation: 'FDM chia theo tần số; TDM chia theo thời gian.' },
+    { id: 'q2', question: 'Core technique splitting one wide channel into many narrow subcarriers?|||Kỹ thuật lõi của 4G/Wi-Fi/5G chia kênh rộng thành nhiều sóng mang con hẹp?', options: ['SSB', 'OFDM', 'ASK', 'FDM analog'], correctIndex: 1, explanation: 'OFDM chia kênh thành hàng nghìn sóng mang con, thuần hoá đa đường.' },
+    { id: 'q3', question: 'CDMA separates users by?|||CDMA (trải phổ) tách người dùng bằng?', options: ['Time slots|||Khe thời gian', 'Frequency slots|||Khe tần số', 'A unique code per user|||Mã riêng cho mỗi người', 'Voltage levels|||Mức điện áp'], correctIndex: 2, explanation: 'CDMA: mọi người dùng cả băng cùng lúc, tách nhau bằng mã trực giao.' },
   ]);
 
 const taiLieu = doc('cos201-0-0-tai-lieu', '📚 Course materials & references|||📚 Tài liệu tham khảo môn học',
@@ -514,15 +514,15 @@ export default {
     requirements: 'Toán (lượng giác, log, số phức cơ bản) và tín hiệu/vật lý phổ thông. Biết dùng một công cụ vẽ đồ thị (Desmos/Octave) là một lợi thế.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách chuẩn (Proakis, Haykin, Lathi), tài liệu miễn phí, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Truyền thông làm gì, sơ đồ nguồn→phát→kênh→thu, analog vs số.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan hệ truyền thông|||Chapter 1 — System overview', description: 'Sơ đồ khối, băng gốc vs passband, băng thông.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Tín hiệu & phổ tần|||Chapter 2 — Signals & spectra', description: 'Fourier, phổ, năng lượng/công suất, băng thông.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Điều chế biên độ AM|||Chapter 3 — Amplitude modulation', description: 'AM, DSB, SSB, điều chế & giải điều chế.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Điều chế góc FM/PM|||Chapter 4 — Angle modulation', description: 'FM, PM, độ lệch tần, băng thông Carson.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Số hoá & lấy mẫu|||Chapter 5 — Sampling & PCM', description: 'Nyquist, lượng tử hoá, PCM, mã hoá nguồn.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Điều chế số|||Chapter 6 — Digital modulation', description: 'ASK/FSK/PSK/QAM, chòm sao, bit rate.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Nhiễu & hiệu năng|||Chapter 7 — Noise & performance', description: 'Nhiễu, SNR, BER, dung lượng Shannon.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Hệ thống hiện đại|||Chapter 8 — Modern systems', description: 'FDM/TDM, trải phổ, viễn thông số, 4G/5G.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Giáo trình & slide trên FLM, sách chuẩn (Proakis, Haykin, Lathi), tài liệu miễn phí, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Truyền thông làm gì, sơ đồ nguồn→phát→kênh→thu, analog vs số.', lessons: [intro] },
+    { title: 'Chapter 1 — System overview|||Chương 1 — Tổng quan hệ truyền thông', description: 'Sơ đồ khối, băng gốc vs passband, băng thông.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Signals & spectra|||Chương 2 — Tín hiệu & phổ tần', description: 'Fourier, phổ, năng lượng/công suất, băng thông.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Amplitude modulation|||Chương 3 — Điều chế biên độ AM', description: 'AM, DSB, SSB, điều chế & giải điều chế.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Angle modulation|||Chương 4 — Điều chế góc FM/PM', description: 'FM, PM, độ lệch tần, băng thông Carson.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Sampling & PCM|||Chương 5 — Số hoá & lấy mẫu', description: 'Nyquist, lượng tử hoá, PCM, mã hoá nguồn.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Digital modulation|||Chương 6 — Điều chế số', description: 'ASK/FSK/PSK/QAM, chòm sao, bit rate.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Noise & performance|||Chương 7 — Nhiễu & hiệu năng', description: 'Nhiễu, SNR, BER, dung lượng Shannon.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Modern systems|||Chương 8 — Hệ thống hiện đại', description: 'FDM/TDM, trải phổ, viễn thông số, 4G/5G.', lessons: [c8, c8q] },
   ],
 };

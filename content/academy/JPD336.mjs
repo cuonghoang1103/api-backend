@@ -173,9 +173,9 @@ B: 地球温暖化に ついて 議論します。
   ]]);
 
 const b1q = quiz('jpd336-quiz-1', 'Quiz 1 — Raising a topic|||Quiz 1 — Nêu đề tài', [
-  { id: 'q1', question: 'Cách TRUNG TÍNH, thường ngày để nêu đề tài "về ~" là mẫu nào?|||Which is the neutral, everyday way to raise a topic ("about ~")?', options: ['〜について', '〜をめぐって', '〜に関する', '〜のせいで'], correctIndex: 0, explanation: '〜について là cách trung tính, thường ngày; に関して mới là bản trang trọng văn viết.' },
-  { id: 'q2', question: 'Mẫu nào hàm ý một vấn đề mà người ta TRANH CÃI, chia phe?|||Which pattern implies a disputed matter people take sides over?', options: ['〜について', '〜に関して', '〜をめぐって', '〜に対して'], correctIndex: 2, explanation: '〜をめぐって: ý kiến/tranh cãi xoay quanh một vấn đề, ví dụ 法律をめぐって 意見が 分かれる.' },
-  { id: 'q3', question: 'Dạng bổ nghĩa danh từ của 〜に関して là gì?|||What is the noun-modifying form of 〜に関して?', options: ['に関しての', 'に関する', 'に関しで', 'に関れば'], correctIndex: 1, explanation: 'に関して → bổ nghĩa danh từ dùng に関する: 法律に関する質問.' },
+  { id: 'q1', question: 'Which is the neutral, everyday way to raise a topic ("about ~")?|||Cách TRUNG TÍNH, thường ngày để nêu đề tài "về ~" là mẫu nào?', options: ['〜について', '〜をめぐって', '〜に関する', '〜のせいで'], correctIndex: 0, explanation: '〜について là cách trung tính, thường ngày; に関して mới là bản trang trọng văn viết.' },
+  { id: 'q2', question: 'Which pattern implies a disputed matter people take sides over?|||Mẫu nào hàm ý một vấn đề mà người ta TRANH CÃI, chia phe?', options: ['〜について', '〜に関して', '〜をめぐって', '〜に対して'], correctIndex: 2, explanation: '〜をめぐって: ý kiến/tranh cãi xoay quanh một vấn đề, ví dụ 法律をめぐって 意見が 分かれる.' },
+  { id: 'q3', question: 'What is the noun-modifying form of 〜に関して?|||Dạng bổ nghĩa danh từ của 〜に関して là gì?', options: ['に関しての', 'に関する', 'に関しで', 'に関れば'], correctIndex: 1, explanation: 'に関して → bổ nghĩa danh từ dùng に関する: 法律に関する質問.' },
 ]);
 
 const b2 = doc('jpd336-2-1-good-bad-cause', 'Lesson 2 — Good vs bad cause|||Bài 2 — Nhờ & tại: おかげで, せいで',
@@ -244,9 +244,9 @@ B: ありがとう。先生の おかげです。
   ]]);
 
 const b2q = quiz('jpd336-quiz-2', 'Quiz 2 — Good vs bad cause|||Quiz 2 — Nhờ & tại', [
-  { id: 'q1', question: '"NHỜ thầy mà tôi đã đỗ" (kết quả tốt) dùng mẫu nào?|||"Thanks to my teacher, I passed" (good result) uses which pattern?', options: ['先生の おかげで', '先生の せいで', '先生の せいか', '先生に よって'], correctIndex: 0, explanation: 'おかげで quy công cho kết quả TỐT: 先生の おかげで 合格しました.' },
-  { id: 'q2', question: '"TẠI cơn bão mà tàu dừng" (kết quả xấu) dùng mẫu nào?|||"Because of the typhoon, the trains stopped" (bad result) uses which pattern?', options: ['台風の おかげで', '台風の せいで', '台風の ように', '台風の ために'], correctIndex: 1, explanation: 'せいで đổ lỗi cho kết quả XẤU: 台風の せいで 電車が 止まった.' },
-  { id: 'q3', question: 'Khi CHƯA CHẮC về nguyên nhân xấu ("có lẽ tại ~") thì dùng dạng nào?|||When unsure of the bad cause ("perhaps because ~"), which form?', options: ['〜おかげで', '〜せいで', '〜せいか', '〜おかげか'], correctIndex: 2, explanation: '〜せいか = "có lẽ tại ~", làm nhẹ せいで khi chưa chắc nguyên nhân.' },
+  { id: 'q1', question: '"Thanks to my teacher, I passed" (good result) uses which pattern?|||"NHỜ thầy mà tôi đã đỗ" (kết quả tốt) dùng mẫu nào?', options: ['先生の おかげで', '先生の せいで', '先生の せいか', '先生に よって'], correctIndex: 0, explanation: 'おかげで quy công cho kết quả TỐT: 先生の おかげで 合格しました.' },
+  { id: 'q2', question: '"Because of the typhoon, the trains stopped" (bad result) uses which pattern?|||"TẠI cơn bão mà tàu dừng" (kết quả xấu) dùng mẫu nào?', options: ['台風の おかげで', '台風の せいで', '台風の ように', '台風の ために'], correctIndex: 1, explanation: 'せいで đổ lỗi cho kết quả XẤU: 台風の せいで 電車が 止まった.' },
+  { id: 'q3', question: 'When unsure of the bad cause ("perhaps because ~"), which form?|||Khi CHƯA CHẮC về nguyên nhân xấu ("có lẽ tại ~") thì dùng dạng nào?', options: ['〜おかげで', '〜せいで', '〜せいか', '〜おかげか'], correctIndex: 2, explanation: '〜せいか = "có lẽ tại ~", làm nhẹ せいで khi chưa chắc nguyên nhân.' },
 ]);
 
 const b3 = doc('jpd336-3-1-contrast-blame', 'Lesson 3 — Contrast & blame|||Bài 3 — Dù ~ lại: くせに, のに',
@@ -315,9 +315,9 @@ B: うん。自分で 約束した くせに。
   ]]);
 
 const b3q = quiz('jpd336-quiz-3', 'Quiz 3 — Contrast & blame|||Quiz 3 — Dù ~ lại', [
-  { id: 'q1', question: 'Mẫu nào là "mặc dù ~ nhưng" TRUNG TÍNH, dùng được với mọi chủ ngữ?|||Which is the neutral "although", usable with any subject?', options: ['〜くせに', '〜のに', '〜せいで', '〜おかげで'], correctIndex: 1, explanation: '〜のに trung tính; くせに luôn kèm chê trách và chủ ngữ là người.' },
-  { id: 'q2', question: 'Mẫu nào kèm SẮC THÁI CHÊ TRÁCH / coi thường, chủ ngữ thường là người?|||Which adds blame or contempt, with a person as subject?', options: ['〜のに', '〜くせに', '〜ながら', '〜ものの'], correctIndex: 1, explanation: '〜くせに = "mặc dù" + chê trách: 下手な くせに 文句を 言う.' },
-  { id: 'q3', question: 'Danh từ đứng trước くせに thì gắn thế nào? (ví dụ với 子供)|||How does a noun attach before くせに? (e.g. 子供)', options: ['子供だくせに', '子供のくせに', '子供なくせに', '子供くせに'], correctIndex: 1, explanation: 'Danh từ + の + くせに: 子供の くせに. (Tính từ な thì dùng な: 下手な くせに.)' },
+  { id: 'q1', question: 'Which is the neutral "although", usable with any subject?|||Mẫu nào là "mặc dù ~ nhưng" TRUNG TÍNH, dùng được với mọi chủ ngữ?', options: ['〜くせに', '〜のに', '〜せいで', '〜おかげで'], correctIndex: 1, explanation: '〜のに trung tính; くせに luôn kèm chê trách và chủ ngữ là người.' },
+  { id: 'q2', question: 'Which adds blame or contempt, with a person as subject?|||Mẫu nào kèm SẮC THÁI CHÊ TRÁCH / coi thường, chủ ngữ thường là người?', options: ['〜のに', '〜くせに', '〜ながら', '〜ものの'], correctIndex: 1, explanation: '〜くせに = "mặc dù" + chê trách: 下手な くせに 文句を 言う.' },
+  { id: 'q3', question: 'How does a noun attach before くせに? (e.g. 子供)|||Danh từ đứng trước くせに thì gắn thế nào? (ví dụ với 子供)', options: ['子供だくせに', '子供のくせに', '子供なくせに', '子供くせに'], correctIndex: 1, explanation: 'Danh từ + の + くせに: 子供の くせに. (Tính từ な thì dùng な: 下手な くせに.)' },
 ]);
 
 const b4 = doc('jpd336-4-1-leaving-as-is', 'Lesson 4 — Leaving as is|||Bài 4 — Để nguyên: っぱなし, まま',
@@ -386,9 +386,9 @@ B: ごめん、つけっぱなしだった。
   ]]);
 
 const b4q = quiz('jpd336-quiz-4', 'Quiz 4 — Leaving as is|||Quiz 4 — Để nguyên', [
-  { id: 'q1', question: 'Mẫu nào thường KÈM CHÊ sự cẩu thả (để bật, bỏ dở không xử lý)?|||Which pattern usually blames negligence (left on, left undone)?', options: ['〜まま', '〜っぱなし', '〜ながら', '〜きり'], correctIndex: 1, explanation: '〜っぱなし: để nguyên vì quên/bỏ mặc, hàm ý chê: つけっぱなし.' },
-  { id: 'q2', question: '〜っぱなし gắn vào phần nào của động từ?|||〜っぱなし attaches to which part of the verb?', options: ['đuôi ます (ます-stem)|||the ます-stem', 'thể từ điển|||the dictionary form', 'thể た|||the た-form', 'thể ない|||the ない-form'], correctIndex: 0, explanation: 'Gắn vào đuôi ます: 出す → 出しっぱなし, つける → つけっぱなし.' },
-  { id: 'q3', question: '"Đi cả giày (giữ nguyên) vào nhà" dùng mẫu trung tính nào?|||"Enter the house with shoes on (unchanged)" uses which neutral pattern?', options: ['履いたまま', '履きっぱなし', '履くまま', '履いたくせに'], correctIndex: 0, explanation: '〜まま trung tính, đi với thể た: 靴を 履いた まま 入る.' },
+  { id: 'q1', question: 'Which pattern usually blames negligence (left on, left undone)?|||Mẫu nào thường KÈM CHÊ sự cẩu thả (để bật, bỏ dở không xử lý)?', options: ['〜まま', '〜っぱなし', '〜ながら', '〜きり'], correctIndex: 1, explanation: '〜っぱなし: để nguyên vì quên/bỏ mặc, hàm ý chê: つけっぱなし.' },
+  { id: 'q2', question: '〜っぱなし attaches to which part of the verb?|||〜っぱなし gắn vào phần nào của động từ?', options: ['the ます-stem|||đuôi ます (ます-stem)', 'the dictionary form|||thể từ điển', 'the た-form|||thể た', 'the ない-form|||thể ない'], correctIndex: 0, explanation: 'Gắn vào đuôi ます: 出す → 出しっぱなし, つける → つけっぱなし.' },
+  { id: 'q3', question: '"Enter the house with shoes on (unchanged)" uses which neutral pattern?|||"Đi cả giày (giữ nguyên) vào nhà" dùng mẫu trung tính nào?', options: ['履いたまま', '履きっぱなし', '履くまま', '履いたくせに'], correctIndex: 0, explanation: '〜まま trung tính, đi với thể た: 靴を 履いた まま 入る.' },
 ]);
 
 const b5 = doc('jpd336-5-1-as-soon-as', 'Lesson 5 — As soon as|||Bài 5 — Ngay khi: 次第, たとたん',
@@ -457,9 +457,9 @@ B: 完成し次第、お送りします。
   ]]);
 
 const b5q = quiz('jpd336-quiz-5', 'Quiz 5 — As soon as|||Quiz 5 — Ngay khi', [
-  { id: 'q1', question: '"Ngay khi họp xong, tôi SẼ gọi điện" (kế hoạch, trang trọng) dùng mẫu nào?|||"I will call as soon as the meeting ends" (planned, formal) uses which pattern?', options: ['終わり次第、電話します', '終わったとたん、電話した', '終わるくせに、電話します', '終わったまま、電話します'], correctIndex: 0, explanation: '〜次第 (đuôi ます) cho hành động tương lai đã tính trước; vế sau là ý chí: 終わり次第 電話します.' },
-  { id: 'q2', question: '"Ngay khi mở cửa thì con mèo lao ra" (bất ngờ, đã xảy ra) dùng mẫu nào?|||"The moment I opened the door, the cat rushed out" (sudden, past) uses which?', options: ['開け次第', '開けたとたん', '開けるくせに', '開けたまま'], correctIndex: 1, explanation: '〜たとたん (thể た) cho việc quá khứ bất ngờ, không điều khiển được.' },
-  { id: 'q3', question: 'Điểm khác nhau chính giữa 次第 và たとたん là gì?|||What is the key difference between 次第 and たとたん?', options: ['次第: tương lai đã tính trước, trang trọng; たとたん: quá khứ bất ngờ|||次第: planned future, formal; たとたん: sudden past', 'không khác gì|||no difference', 'cả hai đều chỉ quá khứ|||both refer to the past', '次第 chỉ dùng với danh từ|||次第 is only for nouns'], correctIndex: 0, explanation: '次第 = tương lai đã tính, trang trọng; たとたん = quá khứ bất ngờ, không điều khiển. Hướng thời gian ngược nhau.' },
+  { id: 'q1', question: '"I will call as soon as the meeting ends" (planned, formal) uses which pattern?|||"Ngay khi họp xong, tôi SẼ gọi điện" (kế hoạch, trang trọng) dùng mẫu nào?', options: ['終わり次第、電話します', '終わったとたん、電話した', '終わるくせに、電話します', '終わったまま、電話します'], correctIndex: 0, explanation: '〜次第 (đuôi ます) cho hành động tương lai đã tính trước; vế sau là ý chí: 終わり次第 電話します.' },
+  { id: 'q2', question: '"The moment I opened the door, the cat rushed out" (sudden, past) uses which?|||"Ngay khi mở cửa thì con mèo lao ra" (bất ngờ, đã xảy ra) dùng mẫu nào?', options: ['開け次第', '開けたとたん', '開けるくせに', '開けたまま'], correctIndex: 1, explanation: '〜たとたん (thể た) cho việc quá khứ bất ngờ, không điều khiển được.' },
+  { id: 'q3', question: 'What is the key difference between 次第 and たとたん?|||Điểm khác nhau chính giữa 次第 và たとたん là gì?', options: ['次第: planned future, formal; たとたん: sudden past|||次第: tương lai đã tính trước, trang trọng; たとたん: quá khứ bất ngờ', 'no difference|||không khác gì', 'both refer to the past|||cả hai đều chỉ quá khứ', '次第 is only for nouns|||次第 chỉ dùng với danh từ'], correctIndex: 0, explanation: '次第 = tương lai đã tính, trang trọng; たとたん = quá khứ bất ngờ, không điều khiển. Hướng thời gian ngược nhau.' },
 ]);
 
 const b6 = doc('jpd336-6-1-partial-negation', 'Lesson 6 — Partial negation & cannot|||Bài 6 — Không hẳn & không thể: わけ',
@@ -528,9 +528,9 @@ B: 締め切りが 近いから、休む わけには いかないんだ。
   ]]);
 
 const b6q = quiz('jpd336-quiz-6', 'Quiz 6 — Partial negation & cannot|||Quiz 6 — Không hẳn & không thể', [
-  { id: 'q1', question: '"Có tiền KHÔNG CÓ NGHĨA LÀ hạnh phúc" (phủ định bộ phận) dùng mẫu nào?|||"Money does not necessarily mean happiness" (partial negation) uses which pattern?', options: ['幸せな わけではない', '幸せな わけにはいかない', '幸せに 違いない', '幸せな はずだ'], correctIndex: 0, explanation: '〜わけではない = "không hẳn là", phủ định một phần giả định tự nhiên.' },
-  { id: 'q2', question: '"Không thể nghỉ được (vì có kỳ thi quan trọng)" — lý do xã hội / tình thế — dùng mẫu nào?|||"I cannot take the day off (important exam)" uses which pattern?', options: ['休む わけではない', '休む わけにはいかない', '休むに 決まっている', '休むものだ'], correctIndex: 1, explanation: '〜わけにはいかない = không thể vì lý do xã hội / đạo lý, không phải vì khả năng.' },
-  { id: 'q3', question: '行かない わけにはいかない có nghĩa là gì?|||What does 行かない わけにはいかない mean?', options: ['không thể đi|||cannot go', 'không thể không đi = phải đi|||cannot not go = must go', 'không hẳn là đi|||not necessarily go', 'chắc chắn không đi|||definitely will not go'], correctIndex: 1, explanation: '[thể ない] + わけにはいかない = "không thể không ~" = buộc phải làm: 行かない わけにはいかない = phải đi.' },
+  { id: 'q1', question: '"Money does not necessarily mean happiness" (partial negation) uses which pattern?|||"Có tiền KHÔNG CÓ NGHĨA LÀ hạnh phúc" (phủ định bộ phận) dùng mẫu nào?', options: ['幸せな わけではない', '幸せな わけにはいかない', '幸せに 違いない', '幸せな はずだ'], correctIndex: 0, explanation: '〜わけではない = "không hẳn là", phủ định một phần giả định tự nhiên.' },
+  { id: 'q2', question: '"I cannot take the day off (important exam)" uses which pattern?|||"Không thể nghỉ được (vì có kỳ thi quan trọng)" — lý do xã hội / tình thế — dùng mẫu nào?', options: ['休む わけではない', '休む わけにはいかない', '休むに 決まっている', '休むものだ'], correctIndex: 1, explanation: '〜わけにはいかない = không thể vì lý do xã hội / đạo lý, không phải vì khả năng.' },
+  { id: 'q3', question: 'What does 行かない わけにはいかない mean?|||行かない わけにはいかない có nghĩa là gì?', options: ['cannot go|||không thể đi', 'cannot not go = must go|||không thể không đi = phải đi', 'not necessarily go|||không hẳn là đi', 'definitely will not go|||chắc chắn không đi'], correctIndex: 1, explanation: '[thể ない] + わけにはいかない = "không thể không ~" = buộc phải làm: 行かない わけにはいかない = phải đi.' },
 ]);
 
 const b7 = doc('jpd336-7-1-truth-and-advice', 'Lesson 7 — General truth & advice|||Bài 7 — Chân lý & lời khuyên: ものだ, ことだ',
@@ -601,9 +601,9 @@ B: 寝る前に スマホを 見ない ことですよ。
   ]]);
 
 const b7q = quiz('jpd336-quiz-7', 'Quiz 7 — General truth & advice|||Quiz 7 — Chân lý & lời khuyên', [
-  { id: 'q1', question: '"Với người lớn tuổi thì NÊN dùng kính ngữ" (lẽ thường chung) dùng mẫu nào?|||"One should use keigo with elders" (social norm) uses which pattern?', options: ['敬語を 使う ものだ', '敬語を 使う ことだ', '敬語を 使う わけだ', '敬語を 使う ところだ'], correctIndex: 0, explanation: '〜ものだ nêu lẽ thường / chân lý chung áp dụng cho mọi người.' },
-  { id: 'q2', question: '"Nếu muốn giỏi thì NÊN luyện mỗi ngày" (khuyên riêng cho người nghe) dùng mẫu nào?|||"If you want to improve, practise daily" (direct advice) uses which pattern?', options: ['練習する ものだ', '練習する ことだ', '練習する はずだ', '練習する せいだ'], correctIndex: 1, explanation: '〜ことだ đưa lời khuyên trực tiếp, riêng cho tình huống của người nghe.' },
-  { id: 'q3', question: '子供の ころ、よく 遊んだ ものだ diễn đạt sắc thái gì?|||What nuance does 子供の ころ、よく 遊んだ ものだ express?', options: ['lời khuyên|||advice', 'hồi tưởng "ngày xưa hay ~"|||reminiscence "used to ~"', 'phủ định bộ phận|||partial negation', 'sự chắc chắn|||certainty'], correctIndex: 1, explanation: 'ものだ + thì quá khứ = hồi tưởng trìu mến: ngày xưa hay làm việc gì đó.' },
+  { id: 'q1', question: '"One should use keigo with elders" (social norm) uses which pattern?|||"Với người lớn tuổi thì NÊN dùng kính ngữ" (lẽ thường chung) dùng mẫu nào?', options: ['敬語を 使う ものだ', '敬語を 使う ことだ', '敬語を 使う わけだ', '敬語を 使う ところだ'], correctIndex: 0, explanation: '〜ものだ nêu lẽ thường / chân lý chung áp dụng cho mọi người.' },
+  { id: 'q2', question: '"If you want to improve, practise daily" (direct advice) uses which pattern?|||"Nếu muốn giỏi thì NÊN luyện mỗi ngày" (khuyên riêng cho người nghe) dùng mẫu nào?', options: ['練習する ものだ', '練習する ことだ', '練習する はずだ', '練習する せいだ'], correctIndex: 1, explanation: '〜ことだ đưa lời khuyên trực tiếp, riêng cho tình huống của người nghe.' },
+  { id: 'q3', question: 'What nuance does 子供の ころ、よく 遊んだ ものだ express?|||子供の ころ、よく 遊んだ ものだ diễn đạt sắc thái gì?', options: ['advice|||lời khuyên', 'reminiscence "used to ~"|||hồi tưởng "ngày xưa hay ~"', 'partial negation|||phủ định bộ phận', 'certainty|||sự chắc chắn'], correctIndex: 1, explanation: 'ものだ + thì quá khứ = hồi tưởng trìu mến: ngày xưa hay làm việc gì đó.' },
 ]);
 
 const b8 = doc('jpd336-8-1-strong-certainty', 'Lesson 8 — Strong certainty|||Bài 8 — Chắc chắn: に違いない, に決まっている',
@@ -672,9 +672,9 @@ B: 約束したんだから、来るに決まっているよ。
   ]]);
 
 const b8q = quiz('jpd336-quiz-8', 'Quiz 8 — Strong certainty|||Quiz 8 — Chắc chắn', [
-  { id: 'q1', question: '"Người kia CHẮC CHẮN đang nói dối" (suy luận có căn cứ, trang trọng hơn) dùng mẫu nào?|||"That person must be lying" (reasoned, more formal) uses which pattern?', options: ['嘘を ついている に違いない', '嘘を ついている わけではない', '嘘を つく ものだ', '嘘を つく ことだ'], correctIndex: 0, explanation: '〜に違いない = "chắc chắn phải là", phán đoán có căn cứ, hơi trang trọng.' },
-  { id: 'q2', question: 'Mẫu nào là khẳng định KHẨU NGỮ, nhấn mạnh, coi kết quả là ĐƯƠNG NHIÊN?|||Which is the casual, emphatic "of course / bound to be"?', options: ['〜に違いない', '〜に決まっている', '〜わけではない', '〜ものだ'], correctIndex: 1, explanation: '〜に決まっている = niềm tin chủ quan nhấn mạnh, khẩu ngữ: 合格する に決まっている.' },
-  { id: 'q3', question: 'Danh từ (ví dụ 嘘) gắn với に決まっている / に違いない thế nào?|||How does a noun (e.g. 嘘) attach to に決まっている / に違いない?', options: ['嘘だに決まっている', '嘘に決まっている', '嘘なに決まっている', '嘘のに決まっている'], correctIndex: 1, explanation: 'Gắn THẲNG vào danh từ, không có だ: 嘘に決まっている, 嘘に違いない.' },
+  { id: 'q1', question: '"That person must be lying" (reasoned, more formal) uses which pattern?|||"Người kia CHẮC CHẮN đang nói dối" (suy luận có căn cứ, trang trọng hơn) dùng mẫu nào?', options: ['嘘を ついている に違いない', '嘘を ついている わけではない', '嘘を つく ものだ', '嘘を つく ことだ'], correctIndex: 0, explanation: '〜に違いない = "chắc chắn phải là", phán đoán có căn cứ, hơi trang trọng.' },
+  { id: 'q2', question: 'Which is the casual, emphatic "of course / bound to be"?|||Mẫu nào là khẳng định KHẨU NGỮ, nhấn mạnh, coi kết quả là ĐƯƠNG NHIÊN?', options: ['〜に違いない', '〜に決まっている', '〜わけではない', '〜ものだ'], correctIndex: 1, explanation: '〜に決まっている = niềm tin chủ quan nhấn mạnh, khẩu ngữ: 合格する に決まっている.' },
+  { id: 'q3', question: 'How does a noun (e.g. 嘘) attach to に決まっている / に違いない?|||Danh từ (ví dụ 嘘) gắn với に決まっている / に違いない thế nào?', options: ['嘘だに決まっている', '嘘に決まっている', '嘘なに決まっている', '嘘のに決まっている'], correctIndex: 1, explanation: 'Gắn THẲNG vào danh từ, không có だ: 嘘に決まっている, 嘘に違いない.' },
 ]);
 
 export default {
@@ -695,15 +695,15 @@ export default {
     requirements: 'Cần đã học <strong>JPD326 (Intermediate Japanese 2, B2.1)</strong> hoặc tương đương (JLPT N3): dùng thành thạo bốn thể điều kiện (と・ば・たら・なら), hệ thống kính ngữ và các thể 〜て mở rộng. Nên dùng app thẻ ghi nhớ (Anki) để luyện từ vựng N3-N2 &amp; các cặp mẫu dễ nhầm mỗi ngày.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình|||📚 Materials & path', description: 'Giáo trình, app, từ điển, lộ trình 4 bước cho N3 cuối - N2 đầu.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp JPD326, mục tiêu N3 cuối - N2 đầu, trọng tâm chọn giữa các mẫu gần nghĩa.', lessons: [intro] },
-    { title: 'Bài 1 — Nêu đề tài|||Lesson 1 — Raising a topic', description: '〜について, 〜に関して, 〜をめぐって.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Nhờ & tại|||Lesson 2 — Good vs bad cause', description: '〜おかげで, 〜せいで.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Dù ~ lại|||Lesson 3 — Contrast & blame', description: '〜くせに, 〜のに.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Để nguyên|||Lesson 4 — Leaving as is', description: '〜っぱなし, 〜まま.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Ngay khi|||Lesson 5 — As soon as', description: '〜次第, 〜たとたん.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Không hẳn & không thể|||Lesson 6 — Partial negation & cannot', description: '〜わけではない, 〜わけにはいかない.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Chân lý & lời khuyên|||Lesson 7 — General truth & advice', description: '〜ものだ, 〜ことだ.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Chắc chắn|||Lesson 8 — Strong certainty', description: '〜に違いない, 〜に決まっている.', lessons: [b8, b8q] },
+    { title: '📚 Materials & path|||📚 Tài liệu & lộ trình', description: 'Giáo trình, app, từ điển, lộ trình 4 bước cho N3 cuối - N2 đầu.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp JPD326, mục tiêu N3 cuối - N2 đầu, trọng tâm chọn giữa các mẫu gần nghĩa.', lessons: [intro] },
+    { title: 'Lesson 1 — Raising a topic|||Bài 1 — Nêu đề tài', description: '〜について, 〜に関して, 〜をめぐって.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Good vs bad cause|||Bài 2 — Nhờ & tại', description: '〜おかげで, 〜せいで.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Contrast & blame|||Bài 3 — Dù ~ lại', description: '〜くせに, 〜のに.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — Leaving as is|||Bài 4 — Để nguyên', description: '〜っぱなし, 〜まま.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — As soon as|||Bài 5 — Ngay khi', description: '〜次第, 〜たとたん.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Partial negation & cannot|||Bài 6 — Không hẳn & không thể', description: '〜わけではない, 〜わけにはいかない.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — General truth & advice|||Bài 7 — Chân lý & lời khuyên', description: '〜ものだ, 〜ことだ.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Strong certainty|||Bài 8 — Chắc chắn', description: '〜に違いない, 〜に決まっている.', lessons: [b8, b8q] },
   ],
 };

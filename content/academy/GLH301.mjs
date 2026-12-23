@@ -158,7 +158,7 @@ Rủi ro thương mại CÓ bảo hiểm:
 <div class="callout"><span class="badge">Vì sao quan trọng</span> Bảo hiểm hàng hoá không ngăn tai nạn trên biển — nó ngăn một tai nạn biến thành thất bại kinh doanh.</div>`,
   ]]);
 
-const c1q = quiz('glh301-quiz-1', 'Quiz 1 — Tổng quan bảo hiểm hàng hoá|||Quiz 1', [
+const c1q = quiz('glh301-quiz-1', 'Quiz 1|||Quiz 1 — Tổng quan bảo hiểm hàng hoá', [
   { id: 'q1', question: 'Để mua bảo hiểm hàng hoá hợp lệ, người được bảo hiểm phải có gì?', options: ['Hộ chiếu còn hạn', 'Quyền lợi bảo hiểm (insurable interest)', 'Giấy phép xuất khẩu', 'Hợp đồng vận chuyển đường bộ'], correctIndex: 1, explanation: 'Phải có lợi ích tài chính/pháp lý thật với hàng hoá — nếu hàng mất thì họ tổn thất thật.' },
   { id: 'q2', question: 'Nguyên tắc bồi thường (indemnity) nghĩa là gì?', options: ['Trả nhiều hơn giá trị hàng để bù rủi ro', 'Khôi phục vị trí tài chính trước tổn thất, không hơn', 'Chỉ trả khi có lỗi của người vận chuyển', 'Bồi thường theo giá thị trường tại thời điểm khiếu nại'], correctIndex: 1, explanation: 'Bảo hiểm đưa người được bảo hiểm về đúng vị trí tài chính ban đầu, không tạo lợi nhuận từ tổn thất.' },
   { id: 'q3', question: 'Sau khi trả bồi thường cho người được bảo hiểm, công ty bảo hiểm được quyền gì?', options: ['Từ chối bảo hiểm lô hàng sau', 'Thế quyền (subrogation) kiện bên thứ ba có lỗi', 'Giữ lại hàng hoá bị hỏng', 'Tăng phí bảo hiểm ngay lập tức'], correctIndex: 1, explanation: 'Thế quyền: công ty bảo hiểm thay người được bảo hiểm đòi bên gây lỗi (vd hãng tàu).' },
@@ -207,7 +207,7 @@ const c2 = doc('glh301-2-1-rui-ro-van-chuyen', '2.1 — Transport risks & classi
 <div class="callout"><span class="badge">Vì sao phân loại quan trọng</span> Loại hiểm hoạ quyết định cần điều khoản nào (ICC A/B/C); loại tổn thất quyết định cách tính và chia sẻ khiếu nại.</div>`,
   ]]);
 
-const c2q = quiz('glh301-quiz-2', 'Quiz 2 — Rủi ro & phân loại|||Quiz 2', [
+const c2q = quiz('glh301-quiz-2', 'Quiz 2|||Quiz 2 — Rủi ro & phân loại', [
   { id: 'q1', question: 'Sự khác biệt giữa "hiểm hoạ" (peril) và "rủi ro" (risk) là gì?', options: ['Không khác biệt, dùng thay nhau', 'Hiểm hoạ là sự kiện gây tổn thất, rủi ro là khả năng hiểm hoạ xảy ra', 'Rủi ro chỉ áp dụng cho hàng nguyên container', 'Hiểm hoạ chỉ tính cho vận chuyển đường biển'], correctIndex: 1, explanation: 'Peril = sự kiện (bão, cháy); risk = khả năng peril đó xảy ra và gây tổn thất.' },
   { id: 'q2', question: 'Tổn thất chung (general average) khác tổn thất riêng (particular average) ở điểm nào?', options: ['Tổn thất chung chỉ áp dụng cho hàng rời', 'Tổn thất chung là hy sinh cố ý vì an toàn chung, được mọi chủ hàng chia sẻ', 'Tổn thất riêng luôn lớn hơn tổn thất chung', 'Tổn thất chung không cần giám định'], correctIndex: 1, explanation: 'General average là hành động hy sinh có chủ đích, hợp lý, vì lợi ích chung của cả hành trình — chi phí được phân chia cho tất cả các bên liên quan.' },
   { id: 'q3', question: 'Trộm cắp và chiến tranh (war) thuộc loại hiểm hoạ nào?', options: ['Hiểm hoạ tự nhiên (hàng hải)', 'Hiểm hoạ ngoài hàng hải (con người)', 'Không được coi là hiểm hoạ', 'Chỉ tính khi vận chuyển hàng không'], correctIndex: 1, explanation: 'Trộm cắp, chiến tranh, đình công là hiểm hoạ do con người/xã hội gây ra, khác với hiểm hoạ tự nhiên như bão, đắm tàu.' },
@@ -264,7 +264,7 @@ const c3 = doc('glh301-3-1-incoterms', '3.1 — Incoterms 2020 & insurance respo
 <div class="callout"><span class="badge">Bẫy hay gặp khi thi</span> CIF và CIP cho biết AI mua bảo hiểm và mức TỐI THIỂU — chúng không tự làm thay đổi điểm chuyển rủi ro, vốn là quy tắc riêng của từng điều kiện.</div>`,
   ]]);
 
-const c3q = quiz('glh301-quiz-3', 'Quiz 3 — Incoterms 2020 & bảo hiểm|||Quiz 3', [
+const c3q = quiz('glh301-quiz-3', 'Quiz 3|||Quiz 3 — Incoterms 2020 & bảo hiểm', [
   { id: 'q1', question: 'Trong Incoterms 2020, những điều kiện nào buộc người bán phải mua bảo hiểm hàng hoá?', options: ['FOB và EXW', 'CIF và CIP', 'DAP và DDP', 'Tất cả 11 điều kiện'], correctIndex: 1, explanation: 'Chỉ CIF (Cost, Insurance and Freight) và CIP (Carriage and Insurance Paid to) buộc người bán mua bảo hiểm.' },
   { id: 'q2', question: 'Theo Incoterms 2020, mức bảo hiểm tối thiểu người bán phải mua theo điều kiện CIP là gì?', options: ['ICC (C) — mức thấp nhất', 'ICC (B) — mức trung bình', 'ICC (A) — mọi rủi ro (all risks)', 'Không quy định mức tối thiểu'], correctIndex: 2, explanation: 'CIP nâng chuẩn từ Incoterms 2020: người bán phải mua ICC (A), trừ khi hai bên thoả thuận khác — khác với CIF chỉ yêu cầu ICC (C).' },
   { id: 'q3', question: 'Điều kiện FOB và FAS chỉ áp dụng cho phương thức vận chuyển nào?', options: ['Mọi phương thức, kể cả đường hàng không', 'Chỉ đường bộ', 'Chỉ đường biển & thuỷ nội địa', 'Chỉ đường sắt'], correctIndex: 2, explanation: 'FAS, FOB, CFR, CIF thuộc nhóm điều kiện chỉ dùng cho vận tải đường biển và thuỷ nội địa.' },
@@ -323,7 +323,7 @@ const c4 = doc('glh301-4-1-hop-dong-icc', '4.1 — Cargo insurance contracts & I
 <div class="callout"><span class="badge">Chọn điều khoản nào</span> Hàng giá trị cao, dễ vỡ hoặc dễ bị trộm thường nên mua ICC (A); hàng rời, giá trị thấp thường mua ICC (C) để kiểm soát phí bảo hiểm.</div>`,
   ]]);
 
-const c4q = quiz('glh301-quiz-4', 'Quiz 4 — Hợp đồng & điều khoản ICC|||Quiz 4', [
+const c4q = quiz('glh301-quiz-4', 'Quiz 4|||Quiz 4 — Hợp đồng & điều khoản ICC', [
   { id: 'q1', question: 'Điều khoản ICC (A) khác ICC (C) như thế nào?', options: ['ICC (A) chỉ bảo hiểm cháy/nổ, ICC (C) bảo hiểm mọi rủi ro', 'ICC (A) bảo hiểm mọi rủi ro trừ loại trừ, ICC (C) chỉ bảo hiểm hiểm hoạ nghiêm trọng nhất', 'Hai điều khoản có phạm vi giống nhau, chỉ khác phí', 'ICC (C) chỉ dùng cho hàng hàng không'], correctIndex: 1, explanation: 'ICC (A) là mức rộng nhất (mọi rủi ro trừ loại trừ); ICC (C) là mức hẹp nhất (chỉ hiểm hoạ chính như cháy/nổ, đắm tàu, va chạm).' },
   { id: 'q2', question: 'Muốn được bảo hiểm cho rủi ro chiến tranh hoặc đình công, cần gì?', options: ['Không cần gì thêm, ICC (A) đã bao gồm', 'Mua thêm Điều khoản Chiến tranh và/hoặc Điều khoản Đình công riêng', 'Chỉ ICC (C) mới bảo hiểm được', 'Chuyển sang mua bảo hiểm P&I'], correctIndex: 1, explanation: 'Chiến tranh và SRCC (đình công/bạo loạn/nổi loạn dân sự) là loại trừ chung ở cả ba điều khoản ICC, cần mua thêm điều khoản riêng.' },
   { id: 'q3', question: 'Thời hạn bảo hiểm hàng hoá theo nguyên tắc "kho đến kho" nghĩa là gì?', options: ['Chỉ bảo hiểm khi hàng nằm trong kho', 'Bảo hiểm từ khi hàng rời kho khởi hành đến khi tới kho cuối, có giới hạn thời gian', 'Chỉ bảo hiểm trong quá trình xếp/dỡ hàng lên tàu', 'Bảo hiểm vô thời hạn, không giới hạn ngày'], correctIndex: 1, explanation: 'Cover chạy suốt quá trình vận chuyển thông thường từ kho khởi hành tới kho đến, thường giới hạn 60 ngày sau khi dỡ hàng.' },
@@ -384,7 +384,7 @@ Ví dụ: Số tiền bảo hiểm = 110.000 USD, tỉ lệ = 0,30%
 <div class="callout"><span class="badge">Không nên mua vượt giá trị</span> Vì nguyên tắc bồi thường, mua bảo hiểm cao hơn giá trị thực không làm tăng số tiền nhận khi tổn thất — chỉ lãng phí phí bảo hiểm.</div>`,
   ]]);
 
-const c5q = quiz('glh301-quiz-5', 'Quiz 5 — Giá trị, phí & bồi thường|||Quiz 5', [
+const c5q = quiz('glh301-quiz-5', 'Quiz 5|||Quiz 5 — Giá trị, phí & bồi thường', [
   { id: 'q1', question: 'Theo quy ước thông lệ, giá trị bảo hiểm hàng hoá thường được tính bằng?', options: ['Giá FOB × 1,05', 'Giá trị CIF × 1,10', 'Giá trị hoá đơn không cộng thêm', 'Giá trị CIF trừ chi phí bảo hiểm'], correctIndex: 1, explanation: 'Quy ước phổ biến: giá trị bảo hiểm = CIF + 10%, phần 10% bù lợi nhuận/chi phí dự kiến.' },
   { id: 'q2', question: 'Công thức tính phí bảo hiểm cơ bản là?', options: ['Phí = Số tiền bảo hiểm × Tỉ lệ phí', 'Phí = Tổn thất thực × Tỉ lệ phí', 'Phí = Giá CIF − Số tiền bảo hiểm', 'Phí luôn cố định, không phụ thuộc số tiền bảo hiểm'], correctIndex: 0, explanation: 'Phí bảo hiểm = Số tiền bảo hiểm (sum insured) nhân với tỉ lệ phí do công ty bảo hiểm áp.' },
   { id: 'q3', question: 'Nếu số tiền bảo hiểm chỉ bằng 80% giá trị bảo hiểm ("dưới bảo hiểm") và tổn thất thực là 50.000, số tiền bồi thường theo điều kiện tỉ lệ là bao nhiêu?', options: ['50.000 (trả đủ)', '40.000 (50.000 × 80%)', '0 (không được bồi thường)', '62.500 (50.000 / 80%)'], correctIndex: 1, explanation: 'Điều kiện bồi thường theo tỉ lệ: bồi thường = tổn thất thực × (số tiền bảo hiểm / giá trị bảo hiểm) = 50.000 × 80% = 40.000.' },
@@ -447,7 +447,7 @@ const c6 = doc('glh301-6-1-khieu-nai-giam-dinh', '6.1 — Claims process & loss 
 <div class="callout"><span class="badge">Lời khuyên thực tế</span> Đừng bao giờ chậm thông báo "để thu thập thêm bằng chứng" — thông báo muộn là một trong những lý do phổ biến nhất khiến khiếu nại bị giảm hoặc từ chối.</div>`,
   ]]);
 
-const c6q = quiz('glh301-quiz-6', 'Quiz 6 — Khiếu nại & giám định|||Quiz 6', [
+const c6q = quiz('glh301-quiz-6', 'Quiz 6|||Quiz 6 — Khiếu nại & giám định', [
   { id: 'q1', question: 'Bước đầu tiên khi phát hiện hàng hoá bị mất mát/hư hỏng là gì?', options: ['Chờ hàng đến đích rồi mới báo', 'Thông báo ngay cho công ty bảo hiểm/đại lý', 'Tự sửa chữa hàng trước khi báo', 'Gửi khiếu nại thẳng lên toà án'], correctIndex: 1, explanation: 'Thông báo ngay là bước bắt buộc đầu tiên — chậm thông báo là lý do phổ biến khiến khiếu nại bị giảm/từ chối.' },
   { id: 'q2', question: 'Vai trò của giám định viên (surveyor) trong khiếu nại là gì?', options: ['Thay công ty bảo hiểm ký hợp đồng mới', 'Kiểm tra hàng hư hỏng, đánh giá nguyên nhân & mức độ tổn thất, lập báo cáo', 'Chỉ có nhiệm vụ vận chuyển hàng đến kho khác', 'Đại diện người mua đàm phán giá hàng'], correctIndex: 1, explanation: 'Surveyor độc lập giám định hiện trường, xác định nguyên nhân và mức tổn thất, làm cơ sở cho công ty bảo hiểm giải quyết khiếu nại.' },
   { id: 'q3', question: '"Average adjuster" là chuyên gia xử lý loại tổn thất nào?', options: ['Tổn thất do lỗi đóng gói', 'Tổn thất chung (general average) — tính phần đóng góp mỗi chủ hàng', 'Tổn thất do chậm giao hàng', 'Tổn thất bảo hiểm nhân sự thuỷ thủ'], correctIndex: 1, explanation: 'Average adjuster chuyên tính toán và phân chia phần đóng góp của các chủ hàng trong trường hợp tổn thất chung.' },
@@ -498,7 +498,7 @@ const c7 = doc('glh301-7-1-trach-nhiem-pi', '7.1 — Liability insurance & other
 <div class="callout"><span class="badge">Đừng nhầm hai loại</span> Chủ hàng có đơn bảo hiểm hàng hoá hợp lệ vẫn được bảo vệ dù bảo hiểm trách nhiệm của hãng tàu — có hay không — là vấn đề hoàn toàn riêng.</div>`,
   ]]);
 
-const c7q = quiz('glh301-quiz-7', 'Quiz 7 — Bảo hiểm trách nhiệm & P&I|||Quiz 7', [
+const c7q = quiz('glh301-quiz-7', 'Quiz 7|||Quiz 7 — Bảo hiểm trách nhiệm & P&I', [
   { id: 'q1', question: 'Khác biệt cơ bản giữa bảo hiểm hàng hoá và bảo hiểm trách nhiệm là gì?', options: ['Không có gì khác, cùng bảo hiểm giá trị hàng', 'Bảo hiểm hàng hoá bảo vệ giá trị hàng; bảo hiểm trách nhiệm bảo vệ trước khiếu nại của bên thứ ba', 'Bảo hiểm trách nhiệm chỉ áp dụng cho hàng không', 'Bảo hiểm hàng hoá chỉ mua được ở Việt Nam'], correctIndex: 1, explanation: 'Cargo insurance bảo vệ giá trị hàng hoá; liability insurance bảo vệ một bên trước khiếu nại nhắm vào họ từ bên thứ ba.' },
   { id: 'q2', question: 'Chủ tàu thường bảo hiểm trách nhiệm của mình qua tổ chức nào?', options: ['Công ty bảo hiểm nhân thọ', 'P&I Club (hội tương hỗ Protection & Indemnity)', 'Ngân hàng phát hành L/C', 'Cơ quan hải quan'], correctIndex: 1, explanation: 'P&I Club là hội tương hỗ chuyên bảo hiểm trách nhiệm chủ tàu, hội viên đóng "calls" thay vì phí cố định.' },
   { id: 'q3', question: 'Bảo hiểm chiến tranh và bảo hiểm đình công cần mua riêng vì lý do gì?', options: ['Chúng đã nằm sẵn trong mọi điều khoản ICC', 'Chiến tranh và SRCC là loại trừ chung trong các điều khoản ICC chuẩn', 'Chỉ hàng hoá xuất khẩu mới cần', 'Chúng thay thế hoàn toàn cho bảo hiểm hàng hoá'], correctIndex: 1, explanation: 'Chiến tranh, đình công/bạo loạn/nổi loạn dân sự bị loại trừ chung ở cả ICC (A), (B), (C) nên cần mua điều khoản bổ sung riêng.' },
@@ -555,7 +555,7 @@ const c8 = doc('glh301-8-1-quan-tri-rui-ro-vn', '8.1 — Cargo risk management &
 <div class="callout"><span class="badge">Điều đọng lại của môn học</span> Bảo hiểm là tuyến phòng thủ cuối, không phải đầu tiên — quản trị rủi ro tốt (đóng gói, chọn hãng vận chuyển, chứng từ) giảm cả tổn thất và phí bảo hiểm.</div>`,
   ]]);
 
-const c8q = quiz('glh301-quiz-8', 'Quiz 8 — Quản trị rủi ro & thực tiễn VN|||Quiz 8', [
+const c8q = quiz('glh301-quiz-8', 'Quiz 8|||Quiz 8 — Quản trị rủi ro & thực tiễn VN', [
   { id: 'q1', question: 'Bốn bước của chu trình quản trị rủi ro hàng hoá theo đúng thứ tự là gì?', options: ['Chuyển giao → Kiểm soát → Đánh giá → Nhận diện', 'Nhận diện → Đánh giá → Kiểm soát → Chuyển giao', 'Kiểm soát → Nhận diện → Chuyển giao → Đánh giá', 'Đánh giá → Chuyển giao → Nhận diện → Kiểm soát'], correctIndex: 1, explanation: 'Chu trình chuẩn: nhận diện rủi ro → đánh giá khả năng/mức độ → kiểm soát (giảm) → chuyển giao (mua bảo hiểm) hoặc tự chịu.' },
   { id: 'q2', question: 'Văn bản pháp lý nào quản lý hoạt động kinh doanh bảo hiểm tại Việt Nam?', options: ['Luật Thương mại', 'Luật Kinh doanh bảo hiểm', 'Luật Hải quan', 'Luật Doanh nghiệp'], correctIndex: 1, explanation: 'Luật Kinh doanh bảo hiểm (sửa đổi gần nhất 2022) là khung pháp lý cho công ty bảo hiểm, hợp đồng bảo hiểm và bảo vệ người tiêu dùng tại Việt Nam.' },
   { id: 'q3', question: 'Vì sao bảo hiểm được coi là "tuyến phòng thủ cuối" trong quản trị rủi ro hàng hoá, không phải đầu tiên?', options: ['Vì bảo hiểm luôn rẻ hơn các biện pháp kiểm soát khác', 'Vì đóng gói/chọn hãng vận chuyển/chứng từ tốt giúp giảm rủi ro trước khi cần dùng đến bảo hiểm', 'Vì bảo hiểm chỉ áp dụng sau khi hàng đã tới đích', 'Vì luật pháp Việt Nam yêu cầu kiểm soát rủi ro trước khi mua bảo hiểm'], correctIndex: 1, explanation: 'Quản trị rủi ro tốt (nhận diện, kiểm soát) giảm khả năng và mức độ tổn thất trước; bảo hiểm chỉ xử lý phần rủi ro còn lại không loại bỏ được.' },
@@ -579,15 +579,15 @@ export default {
     requirements: 'Kiến thức nền về xuất nhập khẩu/logistics (nên học trước các môn nhập môn Kinh doanh quốc tế/Logistics). Không yêu cầu kiến thức bảo hiểm trước đó.',
   },
   sections: [
-    { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Marine Insurance (Bennett), Incoterms 2020 (ICC), Luật KDBH VN, ICC A/B/C, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao thương mại quốc tế cần bảo hiểm hàng hoá; các bên liên quan; lộ trình 8 chương.', lessons: [intro] },
-    { title: 'Chương 1 — Tổng quan bảo hiểm hàng hoá|||Chapter 1 — Overview of cargo insurance', description: 'Quyền lợi bảo hiểm, 5 nguyên tắc bảo hiểm hàng hải.', lessons: [c1, c1q] },
-    { title: 'Chương 2 — Rủi ro trong vận chuyển & phân loại|||Chapter 2 — Transport risks & classification', description: 'Hiểm hoạ tự nhiên/con người; tổn thất toàn bộ/riêng phần/chung.', lessons: [c2, c2q] },
-    { title: 'Chương 3 — Incoterms 2020 & trách nhiệm bảo hiểm|||Chapter 3 — Incoterms 2020 & insurance responsibility', description: '11 điều kiện Incoterms; CIF/CIP buộc mua bảo hiểm.', lessons: [c3, c3q] },
-    { title: 'Chương 4 — Hợp đồng bảo hiểm & điều khoản ICC A/B/C|||Chapter 4 — Insurance contracts & ICC A/B/C clauses', description: 'Chứng từ bảo hiểm; phạm vi ICC (A)/(B)/(C); loại trừ; thời hạn.', lessons: [c4, c4q] },
-    { title: 'Chương 5 — Giá trị bảo hiểm, phí & bồi thường|||Chapter 5 — Insured value, premium & claims', description: 'CIF+10%; công thức phí; bồi thường theo tỉ lệ khi dưới bảo hiểm.', lessons: [c5, c5q] },
-    { title: 'Chương 6 — Quy trình khiếu nại & giám định tổn thất|||Chapter 6 — Claims process & loss survey', description: 'Thông báo, giám định, chứng từ, average adjuster.', lessons: [c6, c6q] },
-    { title: 'Chương 7 — Bảo hiểm trách nhiệm & P&I|||Chapter 7 — Liability insurance & P&I', description: 'P&I Club, bảo hiểm trách nhiệm người giao nhận, bảo hiểm chuyên biệt.', lessons: [c7, c7q] },
-    { title: 'Chương 8 — Quản trị rủi ro hàng hoá & thực tiễn VN|||Chapter 8 — Cargo risk management & Vietnam practice', description: 'Chu trình quản trị rủi ro; Luật KDBH VN; danh mục thực tiễn.', lessons: [c8, c8q] },
+    { title: '📚 Course materials|||📚 Tài liệu tham khảo', description: 'Marine Insurance (Bennett), Incoterms 2020 (ICC), Luật KDBH VN, ICC A/B/C, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Vì sao thương mại quốc tế cần bảo hiểm hàng hoá; các bên liên quan; lộ trình 8 chương.', lessons: [intro] },
+    { title: 'Chapter 1 — Overview of cargo insurance|||Chương 1 — Tổng quan bảo hiểm hàng hoá', description: 'Quyền lợi bảo hiểm, 5 nguyên tắc bảo hiểm hàng hải.', lessons: [c1, c1q] },
+    { title: 'Chapter 2 — Transport risks & classification|||Chương 2 — Rủi ro trong vận chuyển & phân loại', description: 'Hiểm hoạ tự nhiên/con người; tổn thất toàn bộ/riêng phần/chung.', lessons: [c2, c2q] },
+    { title: 'Chapter 3 — Incoterms 2020 & insurance responsibility|||Chương 3 — Incoterms 2020 & trách nhiệm bảo hiểm', description: '11 điều kiện Incoterms; CIF/CIP buộc mua bảo hiểm.', lessons: [c3, c3q] },
+    { title: 'Chapter 4 — Insurance contracts & ICC A/B/C clauses|||Chương 4 — Hợp đồng bảo hiểm & điều khoản ICC A/B/C', description: 'Chứng từ bảo hiểm; phạm vi ICC (A)/(B)/(C); loại trừ; thời hạn.', lessons: [c4, c4q] },
+    { title: 'Chapter 5 — Insured value, premium & claims|||Chương 5 — Giá trị bảo hiểm, phí & bồi thường', description: 'CIF+10%; công thức phí; bồi thường theo tỉ lệ khi dưới bảo hiểm.', lessons: [c5, c5q] },
+    { title: 'Chapter 6 — Claims process & loss survey|||Chương 6 — Quy trình khiếu nại & giám định tổn thất', description: 'Thông báo, giám định, chứng từ, average adjuster.', lessons: [c6, c6q] },
+    { title: 'Chapter 7 — Liability insurance & P&I|||Chương 7 — Bảo hiểm trách nhiệm & P&I', description: 'P&I Club, bảo hiểm trách nhiệm người giao nhận, bảo hiểm chuyên biệt.', lessons: [c7, c7q] },
+    { title: 'Chapter 8 — Cargo risk management & Vietnam practice|||Chương 8 — Quản trị rủi ro hàng hoá & thực tiễn VN', description: 'Chu trình quản trị rủi ro; Luật KDBH VN; danh mục thực tiễn.', lessons: [c8, c8q] },
   ],
 };

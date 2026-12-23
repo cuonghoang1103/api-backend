@@ -163,7 +163,7 @@ B: 好啊！             Hǎo a!                          (Được thôi!)
 
 const b1q = quiz('chs121-quiz-1', 'Quiz 1 — Hobbies & the weekend|||Quiz 1 — Sở thích & cuối tuần', [
   { id: 'q1', question: 'Hỏi "cuối tuần bạn làm gì?" đúng là? / How do you ask what someone does on the weekend?', options: ['周末你做什么？', '你几岁？', '多少钱？', '你是谁？'], correctIndex: 0, explanation: '周末 (cuối tuần) + 你做什么 (bạn làm gì) → 周末你做什么?' },
-  { id: 'q2', question: '"我喜欢看电影" nghĩa là gì? / What does 我喜欢看电影 mean?', options: ['Tôi thích xem phim|||I like watching movies', 'Tôi muốn ăn cơm|||I want to eat', 'Tôi đi làm|||I go to work', 'Tôi không khoẻ|||I am unwell'], correctIndex: 0, explanation: '喜欢 (thích) + 看电影 (xem phim) = tôi thích xem phim.' },
+  { id: 'q2', question: '"我喜欢看电影" nghĩa là gì? / What does 我喜欢看电影 mean?', options: ['I like watching movies|||Tôi thích xem phim', 'I want to eat|||Tôi muốn ăn cơm', 'I go to work|||Tôi đi làm', 'I am unwell|||Tôi không khoẻ'], correctIndex: 0, explanation: '喜欢 (thích) + 看电影 (xem phim) = tôi thích xem phim.' },
   { id: 'q3', question: 'Rủ ai đó "cùng đi… nhé" dùng cụm nào? / Which phrase invites doing something together?', options: ['一起去…吧', '再见', '多喝水', '打错了'], correctIndex: 0, explanation: '一起去…吧 — 一起 (cùng nhau) + 吧 làm câu thành lời rủ thân thiện.' },
 ]);
 
@@ -234,7 +234,7 @@ B: 谢谢！               Xièxie!                    (Cảm ơn!)
 
 const b2q = quiz('chs121-quiz-2', 'Quiz 2 — Weather & health|||Quiz 2 — Thời tiết & sức khoẻ', [
   { id: 'q1', question: 'Hỏi "hôm nay thời tiết thế nào?" đúng là? / How do you ask what the weather is like today?', options: ['今天天气怎么样？', '你叫什么？', '多少钱？', '几点见？'], correctIndex: 0, explanation: '今天天气 (thời tiết hôm nay) + 怎么样 (thế nào) → 今天天气怎么样?' },
-  { id: 'q2', question: '"我感冒了" nghĩa là gì? / What does 我感冒了 mean?', options: ['Tôi bị cảm|||I have a cold', 'Tôi đói|||I am hungry', 'Tôi vui|||I am happy', 'Tôi bận|||I am busy'], correctIndex: 0, explanation: '感冒 (cảm cúm) + 了 (báo thay đổi) = tôi bị cảm.' },
+  { id: 'q2', question: '"我感冒了" nghĩa là gì? / What does 我感冒了 mean?', options: ['I have a cold|||Tôi bị cảm', 'I am hungry|||Tôi đói', 'I am happy|||Tôi vui', 'I am busy|||Tôi bận'], correctIndex: 0, explanation: '感冒 (cảm cúm) + 了 (báo thay đổi) = tôi bị cảm.' },
   { id: 'q3', question: 'Lời khuyên quen thuộc cho người bị ốm là? / A common piece of advice for someone who is sick?', options: ['多喝水，多休息', '太贵了', '打错了', '一起去'], correctIndex: 0, explanation: '多喝水 (uống nhiều nước) + 多休息 (nghỉ nhiều) — lời chúc cho người ốm.' },
 ]);
 
@@ -303,7 +303,7 @@ B: 晚上七点以后吧。       Wǎnshang qī diǎn yǐhòu ba.        (Sau 7 
 
 const b3q = quiz('chs121-quiz-3', 'Quiz 3 — Phone calls|||Quiz 3 — Gọi điện', [
   { id: 'q1', question: 'Từ để "a lô" khi nghe điện thoại là? / Which word answers the phone (hello)?', options: ['喂 wéi', '再见 zàijiàn', '谢谢 xièxie', '请问 qǐngwèn'], correctIndex: 0, explanation: '喂 (khi nghe điện thoại đọc là wéi, thanh 2) = a lô.' },
-  { id: 'q2', question: '"你打错了" nghĩa là gì? / What does 你打错了 mean?', options: ['Bạn gọi nhầm số rồi|||You dialed the wrong number', 'Bạn đến muộn|||You are late', 'Bạn nói đúng|||You are right', 'Bạn về nhà|||You go home'], correctIndex: 0, explanation: '打 (gọi) + 错了 (nhầm rồi) = bạn gọi nhầm số rồi.' },
+  { id: 'q2', question: '"你打错了" nghĩa là gì? / What does 你打错了 mean?', options: ['You dialed the wrong number|||Bạn gọi nhầm số rồi', 'You are late|||Bạn đến muộn', 'You are right|||Bạn nói đúng', 'You go home|||Bạn về nhà'], correctIndex: 0, explanation: '打 (gọi) + 错了 (nhầm rồi) = bạn gọi nhầm số rồi.' },
   { id: 'q3', question: 'Hỏi "khi nào bạn tiện?" đúng là? / How do you ask when someone is free?', options: ['你什么时候方便？', '你是哪国人？', '多少钱？', '几点了？'], correctIndex: 0, explanation: '什么时候 (khi nào) + 方便 (tiện) → 你什么时候方便?' },
 ]);
 
@@ -374,7 +374,7 @@ const b4 = doc('chs121-4-1-restaurant', 'Lesson 4 — At the restaurant|||Bài 4
 
 const b4q = quiz('chs121-quiz-4', 'Quiz 4 — At the restaurant|||Quiz 4 — Ở nhà hàng', [
   { id: 'q1', question: 'Hỏi "có món gì ngon?" đúng là? / How do you ask what good food they have?', options: ['有什么好吃的？', '怎么走？', '多大？', '在哪儿？'], correctIndex: 0, explanation: '有什么 (có gì) + 好吃的 (món ngon) → 有什么好吃的?' },
-  { id: 'q2', question: '"不要太辣" nghĩa là gì? / What does 不要太辣 mean?', options: ['Đừng cay quá|||Not too spicy', 'Thêm một cái|||One more', 'Tính tiền|||The bill', 'Rất ngon|||Very tasty'], correctIndex: 0, explanation: '不要 (đừng) + 太辣 (cay quá) = đừng cay quá.' },
+  { id: 'q2', question: '"不要太辣" nghĩa là gì? / What does 不要太辣 mean?', options: ['Not too spicy|||Đừng cay quá', 'One more|||Thêm một cái', 'The bill|||Tính tiền', 'Very tasty|||Rất ngon'], correctIndex: 0, explanation: '不要 (đừng) + 太辣 (cay quá) = đừng cay quá.' },
   { id: 'q3', question: 'Gọi "tính tiền" ở nhà hàng dùng từ nào? / Which word asks for the bill?', options: ['结账 jiézhàng', '点菜 diǎn cài', '试试 shìshi', '换乘 huànchéng'], correctIndex: 0, explanation: '结账 jiézhàng = thanh toán, tính tiền.' },
 ]);
 
@@ -446,7 +446,7 @@ const b5 = doc('chs121-5-1-shopping', 'Lesson 5 — Shopping|||Bài 5 — Đi mu
 const b5q = quiz('chs121-quiz-5', 'Quiz 5 — Shopping|||Quiz 5 — Đi mua sắm', [
   { id: 'q1', question: 'Hỏi "tôi mặc thử được không?" đúng là? / How do you ask to try something on?', options: ['我可以试试吗？', '多少钱？', '几点见？', '你好吗？'], correctIndex: 0, explanation: '可以 (được) + 试试 (mặc thử) + 吗 → 我可以试试吗?' },
   { id: 'q2', question: 'Hỏi "có màu khác không?" dùng cụm nào? / Which phrase asks for another colour?', options: ['有别的颜色吗？', '太贵了', '打错了', '多喝水'], correctIndex: 0, explanation: '别的 (khác) + 颜色 (màu) + 吗 → 有别的颜色吗?' },
-  { id: 'q3', question: '"大一点儿" nghĩa là gì? / What does 大一点儿 mean?', options: ['To hơn một chút|||A bit bigger', 'Rẻ hơn|||Cheaper', 'Nhỏ hơn nhiều|||Much smaller', 'Đắt quá|||Too expensive'], correctIndex: 0, explanation: '大 (to) + 一点儿 (một chút) = to hơn một chút.' },
+  { id: 'q3', question: '"大一点儿" nghĩa là gì? / What does 大一点儿 mean?', options: ['A bit bigger|||To hơn một chút', 'Cheaper|||Rẻ hơn', 'Much smaller|||Nhỏ hơn nhiều', 'Too expensive|||Đắt quá'], correctIndex: 0, explanation: '大 (to) + 一点儿 (một chút) = to hơn một chút.' },
 ]);
 
 const b6 = doc('chs121-6-1-directions-transport', 'Lesson 6 — Directions & transport|||Bài 6 — Hỏi đường & phương tiện',
@@ -514,7 +514,7 @@ B: 要，在中心站换乘，大概二十分钟。 Yào, zài zhōngxīn zhàn 
 
 const b6q = quiz('chs121-quiz-6', 'Quiz 6 — Directions & transport|||Quiz 6 — Hỏi đường & phương tiện', [
   { id: 'q1', question: 'Hỏi "đến ga tàu đi thế nào?" đúng là? / How do you ask the way to the train station?', options: ['到火车站怎么走？', '多少钱？', '你几岁？', '有家具吗？'], correctIndex: 0, explanation: '到火车站 (đến ga tàu) + 怎么走 (đi thế nào) → 到火车站怎么走?' },
-  { id: 'q2', question: 'Từ "还是" (háishi) dùng để làm gì? / What is 还是 used for?', options: ['Hỏi lựa chọn A hay B|||To ask a choice: A or B', 'Chào hỏi|||To greet', 'Tính tiền|||To pay', 'Cảm ơn|||To thank'], correctIndex: 0, explanation: '还是 nối hai lựa chọn trong câu hỏi: A 还是 B (A hay B).' },
+  { id: 'q2', question: 'Từ "还是" (háishi) dùng để làm gì? / What is 还是 used for?', options: ['To ask a choice: A or B|||Hỏi lựa chọn A hay B', 'To greet|||Chào hỏi', 'To pay|||Tính tiền', 'To thank|||Cảm ơn'], correctIndex: 0, explanation: '还是 nối hai lựa chọn trong câu hỏi: A 还是 B (A hay B).' },
   { id: 'q3', question: 'Hỏi "khoảng mất bao lâu?" đúng là? / How do you ask how long it takes?', options: ['大概要多长时间？', '多少钱？', '你是谁？', '几点见？'], correctIndex: 0, explanation: '大概 (khoảng) + 多长时间 (mất bao lâu) → 大概要多长时间?' },
 ]);
 
@@ -585,7 +585,7 @@ A: 好，押金是多少？     Hǎo, yājīn shì duōshao?      (Được, ti�
 
 const b7q = quiz('chs121-quiz-7', 'Quiz 7 — Renting a place|||Quiz 7 — Thuê nhà', [
   { id: 'q1', question: 'Hỏi "một tháng bao nhiêu tiền?" đúng là? / How do you ask the monthly rent?', options: ['一个月多少钱？', '怎么走？', '几点了？', '你好吗？'], correctIndex: 0, explanation: '一个月 (một tháng) + 多少钱 (bao nhiêu tiền) → 一个月多少钱?' },
-  { id: 'q2', question: '"有没有家具?" hỏi điều gì? / What does 有没有家具 ask?', options: ['Có nội thất không|||Is there furniture', 'Bao nhiêu tiền|||How much', 'Ở đâu|||Where', 'Khi nào|||When'], correctIndex: 0, explanation: '有没有 (có … không) + 家具 (nội thất) = có nội thất không?' },
+  { id: 'q2', question: '"有没有家具?" hỏi điều gì? / What does 有没有家具 ask?', options: ['Is there furniture|||Có nội thất không', 'How much|||Bao nhiêu tiền', 'Where|||Ở đâu', 'When|||Khi nào'], correctIndex: 0, explanation: '有没有 (có … không) + 家具 (nội thất) = có nội thất không?' },
   { id: 'q3', question: 'Muốn "xem nhà" thì nói thế nào? / How do you say you want to view the place?', options: ['我想看房', '我要结账', '我打错了', '我很累'], correctIndex: 0, explanation: '想 (muốn) + 看房 (xem nhà) → 我想看房.' },
 ]);
 
@@ -654,8 +654,8 @@ B: 很有意思，我觉得很高兴，就是有点儿累。 Hěn yǒu yìsi, w�
 
 const b8q = quiz('chs121-quiz-8', 'Quiz 8 — Telling a simple story|||Quiz 8 — Kể chuyện đơn giản', [
   { id: 'q1', question: 'Trình tự "đầu tiên… sau đó… cuối cùng" là cụm nào? / Which set means first… then… finally?', options: ['先…然后…最后', '多少钱', '怎么走', '有意思'], correctIndex: 0, explanation: '先 (đầu tiên) … 然后 (sau đó) … 最后 (cuối cùng) — khung kể theo trình tự.' },
-  { id: 'q2', question: '"很有意思" nghĩa là gì? / What does 很有意思 mean?', options: ['Rất thú vị|||Very interesting', 'Rất mệt|||Very tired', 'Rất đắt|||Very expensive', 'Rất xa|||Very far'], correctIndex: 0, explanation: '很 (rất) + 有意思 (thú vị) = rất thú vị.' },
-  { id: 'q3', question: 'Từ "觉得" (juéde) nghĩa là? / What does 觉得 mean?', options: ['cảm thấy, thấy|||to feel, to think', 'đi bộ|||to walk', 'mua|||to buy', 'ngủ|||to sleep'], correctIndex: 0, explanation: '觉得 juéde = cảm thấy, cho rằng: 我觉得… (tôi thấy…).' },
+  { id: 'q2', question: '"很有意思" nghĩa là gì? / What does 很有意思 mean?', options: ['Very interesting|||Rất thú vị', 'Very tired|||Rất mệt', 'Very expensive|||Rất đắt', 'Very far|||Rất xa'], correctIndex: 0, explanation: '很 (rất) + 有意思 (thú vị) = rất thú vị.' },
+  { id: 'q3', question: 'Từ "觉得" (juéde) nghĩa là? / What does 觉得 mean?', options: ['to feel, to think|||cảm thấy, thấy', 'to walk|||đi bộ', 'to buy|||mua', 'to sleep|||ngủ'], correctIndex: 0, explanation: '觉得 juéde = cảm thấy, cho rằng: 我觉得… (tôi thấy…).' },
 ]);
 
 export default {
@@ -676,15 +676,15 @@ export default {
     requirements: 'Nên học xong CHS111 (nền phát âm, 4 thanh, câu giao tiếp cơ bản) trước khi vào môn này. Cài Pleco hoặc HelloChinese để nghe audio bản ngữ &amp; luyện nói theo; hãy nói to và tự thu âm để so với mẫu.',
   },
   sections: [
-    { title: '📚 Tài liệu & lộ trình luyện nói|||📚 Course materials', description: 'Giáo trình khẩu ngữ 汉语口语速成 基础篇, app luyện nói, lộ trình 4 bước: nghe → bắt chước → luyện cặp → ứng dụng.', lessons: [taiLieu] },
-    { title: 'Giới thiệu môn học|||Course introduction', description: 'Nối tiếp CHS111: nhắc nền phát âm/thanh điệu, mục tiêu giao tiếp HSK2, cách luyện nói theo chủ đề mở rộng.', lessons: [intro] },
-    { title: 'Bài 1 — Sở thích & cuối tuần|||Lesson 1 — Hobbies & the weekend', description: '周末做什么, 喜欢, 爱好, 一起去…吧.', lessons: [b1, b1q] },
-    { title: 'Bài 2 — Thời tiết & sức khoẻ|||Lesson 2 — Weather & health', description: '今天天气怎么样, 不舒服, 感冒, 多喝水.', lessons: [b2, b2q] },
-    { title: 'Bài 3 — Gọi điện & hẹn|||Lesson 3 — Phone calls', description: '喂, 请问…在吗, 打错了, 什么时候方便.', lessons: [b3, b3q] },
-    { title: 'Bài 4 — Ở nhà hàng|||Lesson 4 — At the restaurant', description: '有什么好吃的, 不要太辣, 再来一个, 结账.', lessons: [b4, b4q] },
-    { title: 'Bài 5 — Đi mua sắm|||Lesson 5 — Shopping', description: '试试, 大一点儿, 别的颜色, 太贵了能不能便宜.', lessons: [b5, b5q] },
-    { title: 'Bài 6 — Hỏi đường & phương tiện|||Lesson 6 — Directions & transport', description: '到…怎么走, 坐地铁还是公交, 换乘, 大概多长时间.', lessons: [b6, b6q] },
-    { title: 'Bài 7 — Thuê nhà & hỏi giá|||Lesson 7 — Renting a place', description: '房子, 一个月多少钱, 有没有, 看房.', lessons: [b7, b7q] },
-    { title: 'Bài 8 — Kể chuyện đơn giản|||Lesson 8 — Telling a simple story', description: '先…然后…最后, 觉得, 有意思.', lessons: [b8, b8q] },
+    { title: '📚 Course materials|||📚 Tài liệu & lộ trình luyện nói', description: 'Giáo trình khẩu ngữ 汉语口语速成 基础篇, app luyện nói, lộ trình 4 bước: nghe → bắt chước → luyện cặp → ứng dụng.', lessons: [taiLieu] },
+    { title: 'Course introduction|||Giới thiệu môn học', description: 'Nối tiếp CHS111: nhắc nền phát âm/thanh điệu, mục tiêu giao tiếp HSK2, cách luyện nói theo chủ đề mở rộng.', lessons: [intro] },
+    { title: 'Lesson 1 — Hobbies & the weekend|||Bài 1 — Sở thích & cuối tuần', description: '周末做什么, 喜欢, 爱好, 一起去…吧.', lessons: [b1, b1q] },
+    { title: 'Lesson 2 — Weather & health|||Bài 2 — Thời tiết & sức khoẻ', description: '今天天气怎么样, 不舒服, 感冒, 多喝水.', lessons: [b2, b2q] },
+    { title: 'Lesson 3 — Phone calls|||Bài 3 — Gọi điện & hẹn', description: '喂, 请问…在吗, 打错了, 什么时候方便.', lessons: [b3, b3q] },
+    { title: 'Lesson 4 — At the restaurant|||Bài 4 — Ở nhà hàng', description: '有什么好吃的, 不要太辣, 再来一个, 结账.', lessons: [b4, b4q] },
+    { title: 'Lesson 5 — Shopping|||Bài 5 — Đi mua sắm', description: '试试, 大一点儿, 别的颜色, 太贵了能不能便宜.', lessons: [b5, b5q] },
+    { title: 'Lesson 6 — Directions & transport|||Bài 6 — Hỏi đường & phương tiện', description: '到…怎么走, 坐地铁还是公交, 换乘, 大概多长时间.', lessons: [b6, b6q] },
+    { title: 'Lesson 7 — Renting a place|||Bài 7 — Thuê nhà & hỏi giá', description: '房子, 一个月多少钱, 有没有, 看房.', lessons: [b7, b7q] },
+    { title: 'Lesson 8 — Telling a simple story|||Bài 8 — Kể chuyện đơn giản', description: '先…然后…最后, 觉得, 有意思.', lessons: [b8, b8q] },
   ],
 };

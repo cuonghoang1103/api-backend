@@ -712,7 +712,8 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Log-structured file systems (LFS) restructure the whole file system as a sequential log written to disk, primarily to optimize write performance. This matches the phrasing about writing to a log for management/optimization better than journaling, which is chiefly about crash-recovery, not performance optimization.</p></div><div class=\"ml-vi\"><p>Hệ thống file có cấu trúc log (LFS) tổ chức lại toàn bộ hệ thống file thành một log tuần tự ghi ra đĩa, chủ yếu để tối ưu hiệu năng ghi. Điều này khớp với cụm từ về ghi log cho mục đích quản lý/tối ưu hơn là journaling, vốn chủ yếu phục vụ khôi phục sau sự cố chứ không phải tối ưu hiệu năng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Log-structured file systems (LFS) restructure the whole file system as a sequential log written to disk, primarily to optimize write performance. This matches the phrasing about writing to a log for management/optimization better than journaling, which is chiefly about crash-recovery, not performance optimization.</p></div><div class=\"ml-vi\"><p>Hệ thống file có cấu trúc log (LFS) tổ chức lại toàn bộ hệ thống file thành một log tuần tự ghi ra đĩa, chủ yếu để tối ưu hiệu năng ghi. Điều này khớp với cụm từ về ghi log cho mục đích quản lý/tối ưu hơn là journaling, vốn chủ yếu phục vụ khôi phục sau sự cố chứ không phải tối ưu hiệu năng.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

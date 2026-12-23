@@ -442,7 +442,8 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Wireframes typically use placeholder content, so whether the final displayed content is &#39;ordered correctly&#39; (a content/copy question) is harder to assess than structural questions about components, layout, and navigation.</p></div><div class=\"ml-vi\"><p>Wireframe thường dùng nội dung giữ chỗ (placeholder), nên việc nội dung hiển thị cuối cùng có &#39;đúng thứ tự&#39; hay không (một câu hỏi về nội dung) khó đánh giá hơn so với các câu hỏi về cấu trúc như thành phần, bố cục và điều hướng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Wireframes typically use placeholder content, so whether the final displayed content is &#39;ordered correctly&#39; (a content/copy question) is harder to assess than structural questions about components, layout, and navigation.</p></div><div class=\"ml-vi\"><p>Wireframe thường dùng nội dung giữ chỗ (placeholder), nên việc nội dung hiển thị cuối cùng có &#39;đúng thứ tự&#39; hay không (một câu hỏi về nội dung) khó đánh giá hơn so với các câu hỏi về cấu trúc như thành phần, bố cục và điều hướng.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

@@ -232,7 +232,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Without an accompanying picture or additional context, &quot;これは（　）です&quot; (This is ___) can grammatically be completed by any of the four nouns shown. The intended answer most likely depended on an image (e.g. of an object) that is not present in the cropped source, so the correct choice cannot be reliably derived from the text alone; トイレットペーパー is listed as a placeholder best guess.</p></div><div class=\"ml-vi\"><p>Nếu không có hình ảnh hay ngữ cảnh kèm theo, câu &quot;これは（　）です&quot; (Đây là ___) về mặt ngữ pháp có thể hoàn thành bằng cả 4 danh từ trên. Đáp án dự kiến nhiều khả năng phụ thuộc vào một hình ảnh (ví dụ vật thể) không có trong nguồn đã cắt, nên không thể xác định chắc chắn chỉ từ văn bản; トイレットペーパー được chọn tạm làm phỏng đoán tốt nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>これ points at a thing, so the answer must be an object: トイレットペーパー (toilet paper). トイレ (toilet) and スーパー (supermarket) are places, アルバイト (part-time job) is an activity. For a place you say ここ.</p></div><div class=\"ml-vi\"><p>これ chỉ đồ vật, nên đáp án phải là đồ vật: トイレットペーパー (giấy vệ sinh). トイレ (nhà vệ sinh) và スーパー (siêu thị) là nơi chốn, アルバイト (việc làm thêm) là việc. Nói về nơi chốn thì dùng ここ.</p></div>"
         },
         {
           "kind": "MCQ",

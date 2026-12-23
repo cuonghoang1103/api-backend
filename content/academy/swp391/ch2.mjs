@@ -17,6 +17,7 @@
  */
 import { walk, walkHead, bi, books } from './_slides.mjs';
 import { bangMoc1, checklistMoi, dinhChinh } from './deCuongMoi.mjs';
+import { vietUserStory } from './userStory.mjs';
 
 const R = 'g-req';
 const T = 't-srs';
@@ -501,7 +502,7 @@ const L22 = {
   title: '2.2 — Identifying, naming & documenting use cases|||2.2 — Tìm, đặt tên & đặc tả use case',
   slug: 'swp391-2-2-use-case-backlog',
   type: 'VIDEO',
-  description: 'Slide2 Software Requirement trang 13–19: tìm use case, tránh phân rã chức năng, đặt tên động từ + danh từ, ví dụ ATM và Online Shopping, các trường của đặc tả use case (trigger, pre/postcondition, normal/alternative flow, exception, business rule) — kèm đặc tả đầy đủ UC "Apply Job" của G5 và cách đưa use case vào Project Tracking.',
+  description: 'Slide2 Software Requirement trang 13–19: tìm use case, tránh phân rã chức năng, đặt tên động từ + danh từ, ví dụ ATM và Online Shopping, các trường của đặc tả use case (trigger, pre/postcondition, normal/alternative flow, exception, business rule) — kèm đặc tả đầy đủ UC "Apply Job" của G5 và cách đưa use case vào Project Tracking. Có mục viết user story: mẫu câu, tiêu chí Given/When/Then, ba ví dụ LabFlow, INVEST.',
   content: [
     bi(`<span class="eyebrow">Chapter 2 · Lesson 2.2 · Slide2 Software Requirement, pages 13–19</span>
 <h2>From actors to use cases you can specify, build and test</h2>
@@ -511,7 +512,8 @@ const L22 = {
 <li>find use cases with the four questions of page 14 and name them <strong>verb + object</strong>;</li>
 <li>avoid <strong>functional decomposition</strong> (too-small use cases);</li>
 <li>fill every field of a <strong>use-case specification</strong>: trigger, preconditions, postconditions, normal flow, alternative flows, exceptions, business rules;</li>
-<li>turn the use-case list into tracking rows with an owner and an iteration.</li>
+<li>turn the use-case list into tracking rows with an owner and an iteration;</li>
+<li>write <strong>user stories</strong> with acceptance criteria and check them with INVEST.</li>
 </ul></div>`,
     `<span class="eyebrow">Chương 2 · Bài 2.2 · Slide2 Software Requirement, trang 13–19</span>
 <h2>Từ actor tới những use case đặc tả được, xây được, test được</h2>
@@ -521,7 +523,8 @@ const L22 = {
 <li>tìm use case bằng bốn câu hỏi ở trang 14 và đặt tên <strong>động từ + danh từ</strong>;</li>
 <li>tránh <strong>phân rã chức năng</strong> (use case quá nhỏ);</li>
 <li>điền mọi trường của <strong>đặc tả use case</strong>: trigger, precondition, postcondition, normal flow, alternative flow, exception, business rule;</li>
-<li>biến danh sách use case thành các dòng tracking có người phụ trách và iteration.</li>
+<li>biến danh sách use case thành các dòng tracking có người phụ trách và iteration;</li>
+<li>viết <strong>user story</strong> kèm tiêu chí chấp nhận và tự kiểm bằng INVEST.</li>
 </ul></div>`),
     walkHead(R, 13, 19, 'Business rules (pages 20–25) and prototyping (26–32) follow in lesson 2.3.', 'Business rule (trang 20–25) và prototyping (26–32) học tiếp ở bài 2.3.'),
     walk(R, [
@@ -829,7 +832,7 @@ const L22 = {
 <p class="ghi-chu">The Student Guides grade LOC as Complex 240 / Medium 120 / Simple 60 × quality; the 2026 template counts in Levels 1–5 as above. Follow the version your teacher publishes on EduNext/CMS.</p>
 <div class="pitfall co-tieu-de"><strong>Use-case list and tracking file disagree.</strong> A UC in the RDS with no tracking row (or the reverse) is the first inconsistency a grader spots. Keep the same IDs and names in both.</div>
 <div class="pitfall co-tieu-de"><strong>Copy-pasted specs.</strong> Seven G5 specs share the same generic "System Failure / Database Connectivity" exceptions. Exceptions must be specific to the UC — which step, which message.</div>
-<div class="callout"><span class="badge">★ Beyond the syllabus</span> <strong>Use cases and user stories are not rivals.</strong> Cockburn's "goal levels" help here: a use case is a <em>user-goal</em> (sea-level) task — one sitting, one result. User stories (As a… I want… so that…) are smaller, negotiable slices you can put on the GitLab board. Template1 lets you write the UC <em>Description</em> as a user story — use one story per UC, and split the UC's alternative flows into extra stories when they don't fit in one iteration.</div>`,
+<div class="callout"><strong>Use cases and user stories are not rivals.</strong> Cockburn's "goal levels" help here: a use case is a <em>user-goal</em> (sea-level) task — one sitting, one result. User stories (As a… I want… so that…) are smaller, negotiable slices you can put on the GitLab board. Template1 lets you write the UC <em>Description</em> as a user story — use one story per UC, and split the UC's alternative flows into extra stories when they don't fit in one iteration. The next section shows how to write them.</div>`,
     `<h3>Từ danh sách use case sang file Project Tracking</h3>
 <p>Mẫu tracking có hai sheet sinh ra trực tiếp từ bài này. Thầy/cô đọc chúng ở mỗi iteration để biết ai làm gì và việc to cỡ nào.</p>
 <p class="nhan">Sheet "Use Cases" — mỗi use case một dòng</p>
@@ -860,7 +863,8 @@ const L22 = {
 <p class="ghi-chu">Student Guides chấm LOC theo Complex 240 / Medium 120 / Simple 60 × chất lượng; mẫu 2026 tính theo Level 1–5 như trên. Làm theo phiên bản thầy/cô công bố trên EduNext/CMS.</p>
 <div class="pitfall co-tieu-de"><strong>Danh sách use case và file tracking lệch nhau.</strong> Một UC có trong RDS mà không có dòng tracking (hay ngược lại) là điểm thiếu nhất quán đầu tiên người chấm thấy. Giữ cùng mã và cùng tên ở cả hai nơi.</div>
 <div class="pitfall co-tieu-de"><strong>Đặc tả chép dán.</strong> Bảy đặc tả của G5 dùng chung các exception chung chung "System Failure / Database Connectivity". Exception phải riêng cho từng UC — bước nào, message nào.</div>
-<div class="callout"><span class="badge">★ Ngoài giáo trình</span> <strong>Use case và user story không đối đầu nhau.</strong> "Mức mục tiêu" của Cockburn giúp phân biệt: use case là việc ở mức <em>user-goal</em> (mực nước biển) — một lần ngồi, một kết quả. User story (Là… tôi muốn… để…) là lát cắt nhỏ hơn, thương lượng được, đặt được lên board GitLab. Template1 cho phép viết <em>Description</em> của UC dưới dạng user story — mỗi UC một story, và tách các alternative flow thành story riêng nếu không vừa một iteration.</div>`),
+<div class="callout"><strong>Use case và user story không đối đầu nhau.</strong> "Mức mục tiêu" của Cockburn giúp phân biệt: use case là việc ở mức <em>user-goal</em> (mực nước biển) — một lần ngồi, một kết quả. User story (Là… tôi muốn… để…) là lát cắt nhỏ hơn, thương lượng được, đặt được lên board GitLab. Template1 cho phép viết <em>Description</em> của UC dưới dạng user story — mỗi UC một story, và tách các alternative flow thành story riêng nếu không vừa một iteration. Phần ngay dưới dạy cách viết.</div>`),
+    vietUserStory,
     books([
       ['wiegers', 'Ch. 8 — Understanding user requirements (use-case template fields)', 'Chương 8 — Understanding user requirements (các trường của mẫu use case)'],
       ['gomaa', 'Ch. 6 — Use case modeling (Withdraw Funds, Make Order Request)', 'Chương 6 — Use case modeling (Withdraw Funds, Make Order Request)'],

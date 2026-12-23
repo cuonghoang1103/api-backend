@@ -67,7 +67,7 @@ export const checklistMoi = {
   en: `<h3>☐ SRS document (30%)</h3>
 <ul>
 <li>☐ At least <strong>15 pages</strong>: ${L('srs', '2.4 (the SRS template)')}.</li>
-<li>☐ At least <strong>12 user stories</strong>: ${L('uc', '2.2 (use cases and user stories)')}.</li>
+<li>☐ At least <strong>12 user stories</strong>: ${L('uc', '2.2 (section "Writing user stories")')}.</li>
 <li>☐ Complete, and validated with AI <em>and</em> an expert: ${L('ba', '2.5 (AI as your BA)')}, ${L('hoi', '2.1 (eliciting requirements)')}.</li>
 </ul>
 <h3>☐ Design artifacts (50%)</h3>
@@ -85,7 +85,7 @@ export const checklistMoi = {
   vi: `<h3>☐ Tài liệu SRS (30%)</h3>
 <ul>
 <li>☐ Từ <strong>15 trang</strong>: ${L('srs', '2.4 (mẫu SRS)')}.</li>
-<li>☐ Từ <strong>12 user story</strong>: ${L('uc', '2.2 (use case và user story)')}.</li>
+<li>☐ Từ <strong>12 user story</strong>: ${L('uc', '2.2 (mục "Viết user story")')}.</li>
 <li>☐ Đủ mục, đã kiểm lại bằng AI <em>và</em> người am hiểu nghiệp vụ: ${L('ba', '2.5 (AI làm BA)')}, ${L('hoi', '2.1 (thu thập yêu cầu)')}.</li>
 </ul>
 <h3>☐ Bản thiết kế (50%)</h3>

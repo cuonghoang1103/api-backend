@@ -166,23 +166,16 @@
       "tags": [
         "python"
       ],
-      "problemHtml": "<p>Thirty lines that you will take along from project to project. Nobody really sleeps here: the pauses go to a function that you are given.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>retry(times, sleep, base=1, longest=30)</code> is a decorator with settings. The function is called at most <code>times</code> times; the first result is returned.</li>\n  <li>Again only for <code>httpx.TransportError</code> and for status 429, 502, 503, 504. Every other error goes through at once. After the last attempt the last error is raised, without another pause.</li>\n  <li>Before each repetition <code>sleep(seconds)</code>: the number in <code>Retry-After</code> if there is one, otherwise <code>base</code>, <code>2 * base</code>, <code>4 * base</code> …; never more than <code>longest</code>. (No jitter here, so that the machine can compare.)</li>\n  <li>Arguments go through, and the function keeps its name and docstring.</li>\n</ul>",
-      "problemHtmlVi": "<p>Ba mươi dòng mà bạn sẽ mang theo từ dự án này sang dự án khác. Ở đây không ai ngủ thật: thời gian chờ được đưa vào một hàm cho sẵn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>retry(times, sleep, base=1, longest=30)</code> là decorator có tham số. Hàm được gọi nhiều nhất <code>times</code> lần; trả về kết quả đầu tiên.</li>\n  <li>Chỉ thử lại với <code>httpx.TransportError</code> và với mã 429, 502, 503, 504. Lỗi khác đi qua ngay. Hết lượt thì ném lỗi cuối cùng, không chờ thêm lần nào nữa.</li>\n  <li>Trước mỗi lần gọi lại thì <code>sleep(số_giây)</code>: con số trong <code>Retry-After</code> nếu có, không thì <code>base</code>, <code>2 * base</code>, <code>4 * base</code> …; không bao giờ quá <code>longest</code>. (Ở đây không thêm nhiễu, để máy so được.)</li>\n  <li>Đối số đi qua nguyên vẹn, và hàm giữ tên cùng docstring của nó.</li>\n</ul>",
+      "problemHtml": "<p>Thirty lines that you will take along from project to project. Nobody really sleeps here: the pauses go to a function that you are given.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>retry(times, sleep, base=1, at_most=60)</code> is a decorator with settings. The function is called at most <code>times</code> times; the first result is returned.</li>\n  <li>A reading call (<code>error.request.method</code> is <code>GET</code> or <code>HEAD</code>) is repeated for 429, 502, 503, 504 and when the connection fails or the time runs out.</li>\n  <li>Any other call, such as <code>POST</code>, is repeated only if certainly nothing was written: 429, 503, <code>httpx.ConnectError</code>, <code>httpx.ConnectTimeout</code>. After a <code>ReadTimeout</code> the order may be booked already.</li>\n  <li>Every other error goes through at once. After the last attempt the last error is raised, without another pause.</li>\n  <li>Before each repetition <code>sleep(seconds)</code>: exactly the number in <code>Retry-After</code> if there is one, otherwise <code>base</code>, <code>2 * base</code>, <code>4 * base</code> …. If all pauses together would exceed <code>at_most</code>, the error is raised at once: never come back earlier than the server allows. (No jitter here, so that the machine can compare.)</li>\n  <li>Arguments go through, and the function keeps its name and docstring.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ba mươi dòng mà bạn sẽ mang theo từ dự án này sang dự án khác. Ở đây không ai ngủ thật: thời gian chờ được đưa vào một hàm cho sẵn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>retry(times, sleep, base=1, at_most=60)</code> là decorator có tham số. Hàm được gọi nhiều nhất <code>times</code> lần; trả về kết quả đầu tiên.</li>\n  <li>Lời gọi chỉ đọc (<code>error.request.method</code> là <code>GET</code> hoặc <code>HEAD</code>) được thử lại với 429, 502, 503, 504 và khi mất kết nối hoặc hết giờ.</li>\n  <li>Lời gọi khác, như <code>POST</code>, chỉ được thử lại khi chắc chắn chưa có gì được ghi: 429, 503, <code>httpx.ConnectError</code>, <code>httpx.ConnectTimeout</code>. Sau một <code>ReadTimeout</code> thì đơn có thể đã ghi rồi.</li>\n  <li>Lỗi khác đi qua ngay. Hết lượt thì ném lỗi cuối cùng, không chờ thêm lần nào nữa.</li>\n  <li>Trước mỗi lần gọi lại thì <code>sleep(số_giây)</code>: đúng con số trong <code>Retry-After</code> nếu có, không thì <code>base</code>, <code>2 * base</code>, <code>4 * base</code> …. Nếu tổng mọi lần chờ sẽ vượt <code>at_most</code> thì ném lỗi ngay: không bao giờ quay lại sớm hơn máy chủ cho phép. (Ở đây không thêm nhiễu, để máy so được.)</li>\n  <li>Đối số đi qua nguyên vẹn, và hàm giữ tên cùng docstring của nó.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play(503, httpx.ReadTimeout(\"late\"), 200)\n(retry(4, waits.append)(fetch)(\"SM-1\"), calls, waits)",
-          "output": "('SM-1', ['SM-1', 'SM-1', 'SM-1'], [1, 2])"
-        },
-        {
-          "input": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play(503, 503, 502)\ntry:\n    retry(3, waits.append)(fetch)()\nexcept httpx.HTTPStatusError as e:\n    failure = e.response.status_code\n(failure, len(calls), waits)",
-          "output": "(502, 3, [1, 2])"
-        },
-        {
-          "input": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play(404, 200)\ntry:\n    retry(3, waits.append)(fetch)()\nexcept httpx.HTTPStatusError as e:\n    failure = e.response.status_code\n(failure, len(calls), waits)",
-          "output": "(404, 1, [])"
+          "input": "GET: 503, ReadTimeout, 200",
+          "output": "3 calls, pauses 1 and 2",
+          "explanation": "Both can pass by themselves. The same `ReadTimeout` for a POST would be raised at once.|||Cả hai đều có thể tự hết. Cũng `ReadTimeout` đó mà là POST thì ném ra ngay."
         }
       ],
       "hintsJson": [
@@ -194,14 +187,14 @@
         {
           "name": "solution.py",
           "language": "python",
-          "code": "import time\n\n\ndef retry(times, sleep, base=1, longest=30):\n    def decorate(call):\n        def wrapper():\n            for attempt in range(times):\n                try:\n                    return call()\n                except Exception:\n                    time.sleep(1)\n        return wrapper\n    return decorate\n"
+          "code": "import time\n\n\ndef retry(times, sleep, base=1, at_most=60):\n    def decorate(call):\n        def wrapper():\n            for attempt in range(times):\n                try:\n                    return call()\n                except Exception:\n                    time.sleep(1)\n        return wrapper\n    return decorate\n"
         }
       ],
       "solutionCodeJson": [
         {
           "name": "solution.py",
           "language": "python",
-          "code": "import functools\n\nimport httpx\n\nPASSING = {429, 502, 503, 504}\n\n\ndef retry(times, sleep, base=1, longest=30):\n    def decorate(call):\n        @functools.wraps(call)\n        def wrapper(*args, **kwargs):\n            for attempt in range(1, times + 1):\n                try:\n                    return call(*args, **kwargs)\n                except httpx.HTTPError as e:\n                    if attempt == times or not may_pass(e):\n                        raise\n                    sleep(min(longest, wish(e) or base * 2 ** (attempt - 1)))\n        return wrapper\n    return decorate\n\n\ndef may_pass(error):\n    if isinstance(error, httpx.HTTPStatusError):\n        return error.response.status_code in PASSING\n    return isinstance(error, httpx.TransportError)\n\n\ndef wish(error):\n    \"\"\"the seconds of Retry-After, or None\"\"\"\n    if isinstance(error, httpx.HTTPStatusError):\n        text = error.response.headers.get(\"Retry-After\", \"\")\n        return int(text) if text.isdecimal() else None\n    return None\n"
+          "code": "import functools\n\nimport httpx\n\nREADING = {\"GET\", \"HEAD\"}\n\n\ndef retry(times, sleep, base=1, at_most=60):\n    def decorate(call):\n        @functools.wraps(call)\n        def wrapper(*args, **kwargs):\n            waited = 0\n            for attempt in range(1, times + 1):\n                try:\n                    return call(*args, **kwargs)\n                except httpx.HTTPError as e:\n                    pause = wish(e) or base * 2 ** (attempt - 1)\n                    waited += pause\n                    if attempt == times or not may_pass(e) or waited > at_most:\n                        raise\n                    sleep(pause)\n        return wrapper\n    return decorate\n\n\ndef may_pass(error):\n    reading = error.request.method in READING\n    if isinstance(error, httpx.HTTPStatusError):\n        passing = {429, 502, 503, 504} if reading else {429, 503}\n        return error.response.status_code in passing\n    if isinstance(error, httpx.ConnectError | httpx.ConnectTimeout):\n        return True                                # nothing was sent yet\n    lost = httpx.TimeoutException | httpx.NetworkError\n    return reading and isinstance(error, lost)\n\n\ndef wish(error):\n    \"\"\"the seconds of Retry-After, or None\"\"\"\n    if isinstance(error, httpx.HTTPStatusError):\n        text = error.response.headers.get(\"Retry-After\", \"\")\n        return int(text) if text.isdecimal() else None\n    return None\n"
         }
       ],
       "solutionExplanationHtml": "<p>What may be repeated, how long to wait and how often are three separate decisions, each in one place. In real programs multiply the pause by <code>random.uniform(0.5, 1)</code>, so that many clients do not come back together.</p>",
@@ -216,14 +209,14 @@
           "httpx"
         ],
         "tepDe": {
-          "fake.py": "import httpx\n\n\ndef play(*answers):\n    \"\"\"a function that plays the answers one after the other:\n    a number is a status, (number, \"7\") a status with Retry-After, an exception is raised\"\"\"\n    left, calls = list(answers), []\n\n    def fetch(name=\"x\"):\n        \"\"\"loads something\"\"\"\n        calls.append(name)\n        answer = left.pop(0)\n        if isinstance(answer, Exception):\n            raise answer\n        status, after = answer if isinstance(answer, tuple) else (answer, None)\n        headers = {\"Retry-After\": after} if after else {}\n        request = httpx.Request(\"GET\", \"https://partner.example/\" + name)\n        response = httpx.Response(status, headers=headers, text=name, request=request)\n        return response.raise_for_status().text\n\n    return fetch, calls\n"
+          "fake.py": "import httpx\n\n\ndef play(*answers, method=\"GET\"):\n    \"\"\"a function that plays the answers one after the other: a number is a status,\n    (number, \"7\") a status with Retry-After, an exception is raised. Like the real\n    ones, all errors of httpx know their request: error.request.method\"\"\"\n    left, calls = list(answers), []\n\n    def fetch(name=\"x\"):\n        \"\"\"loads something\"\"\"\n        calls.append(name)\n        request = httpx.Request(method, \"https://partner.example/\" + name)\n        answer = left.pop(0)\n        if isinstance(answer, httpx.RequestError):\n            answer.request = request\n        if isinstance(answer, Exception):\n            raise answer\n        status, after = answer if isinstance(answer, tuple) else (answer, None)\n        headers = {\"Retry-After\": after} if after else {}\n        response = httpx.Response(status, headers=headers, text=name, request=request)\n        return response.raise_for_status().text\n\n    return fetch, calls\n\n\ndef attempts(decorate, *answers, method=\"GET\"):\n    \"\"\"how often it was called until the end, and how that ended\"\"\"\n    fetch, calls = play(*answers, method=method)\n    try:\n        end = decorate(fetch)()\n    except Exception as e:\n        end = type(e).__name__\n    return len(calls), end\n"
         },
         "kiem": [
           {
             "kiem": "goi",
             "moTa": "(retry(4, waits.append)(fetch)(\"SM-1\"), calls, waits)",
             "goi": "(retry(4, waits.append)(fetch)(\"SM-1\"), calls, waits)",
-            "truoc": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play(503, httpx.ReadTimeout(\"late\"), 200)",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\nfetch, calls = play(503, httpx.ReadTimeout(\"late\"), 200)",
             "mongDoi": "('SM-1', ['SM-1', 'SM-1', 'SM-1'], [1, 2])"
           },
           {
@@ -233,7 +226,7 @@
               "vi": "bỏ cuộc, không chờ thêm lần cuối"
             },
             "goi": "(failure, len(calls), waits)",
-            "truoc": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play(503, 503, 502)\ntry:\n    retry(3, waits.append)(fetch)()\nexcept httpx.HTTPStatusError as e:\n    failure = e.response.status_code",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\nfetch, calls = play(503, 503, 502)\ntry:\n    retry(3, waits.append)(fetch)()\nexcept httpx.HTTPStatusError as e:\n    failure = e.response.status_code",
             "mongDoi": "(502, 3, [1, 2])"
           },
           {
@@ -243,18 +236,49 @@
               "vi": "mã 404 đi qua ngay"
             },
             "goi": "(failure, len(calls), waits)",
-            "truoc": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play(404, 200)\ntry:\n    retry(3, waits.append)(fetch)()\nexcept httpx.HTTPStatusError as e:\n    failure = e.response.status_code",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\nfetch, calls = play(404, 200)\ntry:\n    retry(3, waits.append)(fetch)()\nexcept httpx.HTTPStatusError as e:\n    failure = e.response.status_code",
             "mongDoi": "(404, 1, [])"
           },
           {
             "kiem": "goi",
             "moTa": {
-              "en": "Retry-After, and the upper limit",
-              "vi": "Retry-After, và chặn trên"
+              "en": "Retry-After, then the own rhythm",
+              "vi": "Retry-After, rồi tới nhịp của mình"
             },
-            "goi": "(retry(5, waits.append, base=10)(fetch)(), waits)",
-            "truoc": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play((429, \"7\"), (503, \"86400\"), 503, httpx.ConnectError(\"no\"), 200)",
-            "mongDoi": "('x', [7, 30, 30, 30])",
+            "goi": "(attempts(retry(5, waits.append, base=5), (429, \"7\"), 503, httpx.ConnectError(\"no\"), 200), waits)",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\n",
+            "mongDoi": "((4, 'x'), [7, 10, 20])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one hour is too long: give up, do not come back early",
+              "vi": "một giờ là quá lâu: bỏ cuộc, không quay lại sớm"
+            },
+            "goi": "(attempts(retry(5, waits.append, at_most=70), (503, \"3600\"), 200), waits)",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\n",
+            "mongDoi": "((1, 'HTTPStatusError'), [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the limit counts all pauses together",
+              "vi": "chặn trên tính tổng mọi lần chờ"
+            },
+            "goi": "(attempts(retry(9, waits.append), (503, \"25\"), (503, \"25\"), (503, \"25\"), 200), waits)",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\n",
+            "mongDoi": "((3, 'HTTPStatusError'), [25, 25])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "POST: only when nothing was written",
+              "vi": "POST: chỉ khi chưa có gì được ghi"
+            },
+            "goi": "[attempts(retry(4, waits.append), trouble, 200, method=\"POST\")[0] for trouble in (httpx.ReadTimeout(\"late\"), 504, 502, 503, 429, httpx.ConnectError(\"no\"))]",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\n",
+            "mongDoi": "[1, 1, 1, 2, 2, 2]",
             "an": true
           },
           {
@@ -264,7 +288,7 @@
               "vi": "tên và docstring"
             },
             "goi": "(retry(2, waits.append)(fetch).__name__, retry(2, waits.append)(fetch).__doc__)",
-            "truoc": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play(200)",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\nfetch, calls = play(200)",
             "mongDoi": "('fetch', 'loads something')",
             "an": true
           },
@@ -275,7 +299,7 @@
               "vi": "lỗi của chính mình thì không lặp lại"
             },
             "goi": "len(calls)",
-            "truoc": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play(TypeError(\"bug\"), 200)\ntry:\n    retry(3, waits.append)(fetch)()\nexcept TypeError:\n    pass",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\nfetch, calls = play(TypeError(\"bug\"), 200)\ntry:\n    retry(3, waits.append)(fetch)()\nexcept TypeError:\n    pass",
             "mongDoi": "1",
             "an": true
           },
@@ -286,7 +310,7 @@
               "vi": "Retry-After là ngày giờ, đối số theo tên"
             },
             "goi": "(retry(3, waits.append)(fetch)(name=\"SM-7\"), waits)",
-            "truoc": "import httpx\nfrom fake import play\nwaits = []\nfetch, calls = play((503, \"Wed, 23 Dec 2026 10:00:00 GMT\"), 200)",
+            "truoc": "import httpx\nfrom fake import play, attempts\nwaits = []\nfetch, calls = play((503, \"Wed, 23 Dec 2026 10:00:00 GMT\"), 200)",
             "an": true,
             "mongDoi": "('SM-7', [1])"
           }
@@ -295,6 +319,12 @@
       "gradeKind": "py",
       "kind": "practice",
       "mistakesJson": [
+        {
+          "loi": "Repeating a <code>POST</code> after a <code>ReadTimeout</code>: the parcel is booked twice, and only the answer was lost.|||Gửi lại <code>POST</code> sau <code>ReadTimeout</code>: kiện hàng bị ghi hai lần, vì chỉ mất câu trả lời."
+        },
+        {
+          "loi": "<code>min(30, 3600)</code>: calling again after 30 seconds although the server said one hour. This is how accounts get blocked.|||<code>min(30, 3600)</code>: máy chủ bảo một giờ mà 30 giây đã gọi lại. Tài khoản bị khoá là vì vậy."
+        },
         {
           "loi": "Sleeping also after the last attempt: the caller waits 30 seconds for the bad news.|||Ngủ cả sau lần thử cuối: nơi gọi phải chờ thêm 30 giây mới nhận tin xấu."
         },

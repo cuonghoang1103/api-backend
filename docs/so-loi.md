@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá Python Chương 8 — hàm thử lại gửi POST hai lần, gọi sớm hơn Retry-After, khoá lộ vì ký tự xuống dòng, báo đủ khi thiếu dòng (PYTHONCH82312)
+- **Triệu chứng:** `retry` của 8.2 và Code Lab 8.2 gửi lại POST sau khi hết giờ (đơn ghi hai lần); máy chủ bảo chờ 3600 giây mà 60 giây đã gọi lại; khoá có `\n` ở cuối bị in cả trong lời báo của httpx; lab 8.6 báo `complete: True` khi có dòng bị xoá giữa chừng; bài viết test ở Code Lab 7.1, 7.4 qua được bằng cách so nguyên văn tệp nguồn.
+- **Nguyên nhân:** `s08-http.mjs`, `s08b-…`, `s08c-…`, `nguon/py-8-*.mjs`: `may_pass` không nhìn phương thức dù bảng trong bài có ghi; `min(…, 60)` rút ngắn thời gian chờ thay vì bỏ cuộc; chỉ so `total` của trang cuối; test mẫu chỉ có năm ca nên không ca nào lộ.
+- **Cách sửa:** POST chỉ lặp khi 429, 503 hoặc chưa kết nối được; `at_most` cho tổng thời gian chờ; `.strip()` và kiểm ký tự của khoá; so `total` ở mọi trang và nói rõ giới hạn "xoá một, thêm một"; test mẫu lab 8.6 bắt được 14 cách làm hỏng; thêm ca "bản đúng viết kiểu khác" cho 7.1, 7.4.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** mã mẫu "mang đi dùng" phải được đối chiếu với từng dòng của chính cái bảng quy tắc đứng cạnh nó; chặn trên nghĩa là bỏ cuộc, không phải làm sớm hơn.
+
 ### 23/12/2026 — Code Lab Python 6.5 — lời giải mẫu nhận `nan` là cân nặng hợp lệ (PYTHONNAN2312)
 - **Triệu chứng:** `main.py nan` in 15000 và thoát mã 0, `main.py inf` văng `OverflowError`; đề đòi mã 2 khi cân nặng không phải số.
 - **Nguyên nhân:** `nguon/py-6-5-cli.mjs`: `float("nan") <= 0` là sai và `max(0, nan)` ra 0; bộ chấm không có ca `nan`, nên lời giải và bài đúng mẫu cùng sai mà vẫn đạt.

@@ -1575,21 +1575,21 @@
   ]
  },
  "8-2-retry": {
-  "bam": "dfc5f87703d180",
+  "bam": "1f1b68da673da5",
   "ra": [
-   "$ python3 use.py\n  waiting less than 1s\n  waiting less than 1s\n{'attempt': 3}\n  waiting 1s\n{'attempt': 2}\nat once: 404",
-   "$ python3 use.py\n  waiting less than 1s\n  waiting less than 1s\n{'attempt': 3}\n  waiting 1s\n{'attempt': 2}\nat once: 404"
+   "$ python3 use.py\n  waiting less than 1 s\n  waiting less than 1 s\n{'attempt': 3}\n  waiting at least 1 s\n{'attempt': 2}\nat once: 404",
+   "$ python3 use.py\n  waiting less than 1 s\n  waiting less than 1 s\n{'attempt': 3}\n  waiting at least 1 s\n{'attempt': 2}\nat once: 404"
   ]
  },
  "8-2-mock": {
-  "bam": "86577e8c0a251b",
+  "bam": "20741d9b6670b5",
   "ra": [
-   "$ pytest -q\n.....                                                                    [100%]\n5 passed in …s",
-   "$ pytest -q\n.....                                                                    [100%]\n5 passed in …s"
+   "$ pytest -q\n........                                                                 [100%]\n8 passed in …s",
+   "$ pytest -q\n........                                                                 [100%]\n8 passed in …s"
   ]
  },
  "8-2-lab": {
-  "bam": "d195207679ab30",
+  "bam": "ca6eb55f533c4c",
   "ra": [
    "$ python3 use.py\n{'attempt': 3}\n404\n[('fetch', True), ('fetch', False)]",
    "$ python3 use.py\n{'attempt': 3}\n404\n[('fetch', True), ('fetch', False)]"
@@ -1617,10 +1617,10 @@
   ]
  },
  "8-3-lab": {
-  "bam": "93b748d6f98297",
+  "bam": "b91b6266dd60bc",
   "ra": [
-   "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\nconnected: {'hello': 'Sao Mai'}",
-   "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\nconnected: {'hello': 'Sao Mai'}"
+   "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\ncannot start: PARTNER_KEY contains strange characters\nconnected: {'hello': 'Sao Mai'}",
+   "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\ncannot start: PARTNER_KEY contains strange characters\nconnected: {'hello': 'Sao Mai'}"
   ]
  },
  "8-4-do": {
@@ -1631,21 +1631,21 @@
   ]
  },
  "8-4-hong": {
-  "bam": "5eb3d12a137ed7",
+  "bam": "29d5632b1207a1",
   "ra": [
-   "$ python3 partly.py\nSM-1 1000\nSM-404 failed: 404\nSM-3 3000",
-   "$ python3 partly.py\nSM-1 1000\nSM-404 failed: 404\nSM-3 3000"
+   "$ python3 partly.py\nSM-1 1000\nSM-404 failed: HTTPStatusError\n../html failed: JSONDecodeError\nSM-3 3000",
+   "$ python3 partly.py\nSM-1 1000\nSM-404 failed: HTTPStatusError\n../html failed: JSONDecodeError\nSM-3 3000"
   ]
  },
  "8-4-lab": {
-  "bam": "f144b6ff7bf250",
+  "bam": "296bafe025a6d6",
   "ra": [
-   "$ python3 load_all.py\n({'SM-9': 9000, 'SM-2': 2000}, ['SM-0', 'SM-404'])",
-   "$ python3 load_all.py\n({'SM-9': 9000, 'SM-2': 2000}, ['SM-0', 'SM-404'])"
+   "$ python3 load_all.py\n({'SM-9': 9000, 'SM-2': 2000}, ['../html', 'SM-404'])",
+   "$ python3 load_all.py\n({'SM-9': 9000, 'SM-2': 2000}, ['../html', 'SM-404'])"
   ]
  },
  "8-5-trang": {
-  "bam": "ec6559488d3dcc",
+  "bam": "f7c413885b905e",
   "ra": [
    "$ python3 pages.py\n276000\n23\nfirst big one: SM-3",
    "$ python3 pages.py\n276000\n23\nfirst big one: SM-3"
@@ -1666,7 +1666,7 @@
   ]
  },
  "8-5-dau-trang": {
-  "bam": "17de4b5712f307",
+  "bam": "c1d63d6895491c",
   "ra": [
    "$ python3 resume.py\ncrash: the line is dead | {\"after\": \"SM-20\", \"size\": 969}\n23 orders, 23 different ones",
    "$ python3 resume.py\ncrash: the line is dead | {\"after\": \"SM-20\", \"size\": 969}\n23 orders, 23 different ones"
@@ -1680,10 +1680,10 @@
   ]
  },
  "8-6-lab": {
-  "bam": "8c49d2b8b4fa5a",
+  "bam": "a73ec51f7b79cc",
   "ra": [
-   "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n.....                                                                    [100%]\n5 passed in …s",
-   "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n.....                                                                    [100%]\n5 passed in …s"
+   "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n..........                                                               [100%]\n10 passed in …s",
+   "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n..........                                                               [100%]\n10 passed in …s"
   ]
  },
  "9-1-coroutine": {

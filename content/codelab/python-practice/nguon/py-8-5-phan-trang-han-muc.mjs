@@ -2,9 +2,12 @@
 import { ham, modun } from './_py.mjs';
 
 const PG = `def read_all(get, limit=1000):
-    seen, cursors, cursor = set(), set(), None
+    seen, cursors, cursor, total = set(), set(), None, None
     for _ in range(limit):
         page = get(cursor)
+        if total not in (None, page["total"]):
+            raise ValueError(f"total changed from {total} to {page['total']}")
+        total = page["total"]
         for item in page["items"]:
             if item["code"] not in seen:
                 seen.add(item["code"])
@@ -19,8 +22,8 @@ const PG = `def read_all(get, limit=1000):
         cursors.add(cursor)
     raise RuntimeError(f"more than {limit} pages")
 `;
-const TR = `def book(*pages, total=None):
-    """pages: tuples of codes. Returns get(cursor) and the list of the cursors asked for."""
+const TR = `def book(*pages, total=None, totals=None):
+    """pages: tuples of codes; totals: what each page says. Returns get(cursor) and the list of the cursors asked for."""
     asked = []
     total = total or len({code for page in pages for code in page})
 
@@ -29,7 +32,8 @@ const TR = `def book(*pages, total=None):
         number = cursor or 0
         last = number + 1 == len(pages)
         items = [{"code": code} for code in pages[number]]
-        return {"items": items, "next": None if last else number + 1, "total": total}
+        says = totals[number] if totals else total
+        return {"items": items, "next": None if last else number + 1, "total": says}
 
     return get, asked
 `;
@@ -37,7 +41,7 @@ const T = 'from fake import book\n';
 const D1 = ham({
   ten: ['All pages, once each, or an error', 'Đủ mọi trang, mỗi thứ một lần, hoặc là lỗi'], kho: 'MEDIUM', phut: 20,
   mo: ['Write the generator that hides the pages. It must end in one of two ways: everything was delivered, or an error says why not.', 'Hãy viết generator giấu chuyện các trang đi. Nó chỉ được kết thúc theo một trong hai cách: đã đưa ra đủ mọi thứ, hoặc một lỗi nói vì sao không.'],
-  yeu: [['`read_all(get, limit=1000)`: `get(cursor)` returns `{"items": […], "next": …, "total": …}`. The first cursor is `None`; `next` is `None` on the last page.', '`read_all(get, limit=1000)`: `get(cursor)` trả về `{"items": […], "next": …, "total": …}`. Con trỏ đầu tiên là `None`; ở trang cuối `next` là `None`.'], ['Each item is yielded once, recognised by its `code`. A page is only fetched when somebody needs it.', 'Mỗi phần tử được yield một lần, nhận ra nhau bằng `code`. Trang nào có người cần thì mới lấy.'], ['After the last page: if the number of different items is not `total`, a `ValueError` such as `4 of 5 items`.', 'Sau trang cuối: nếu số phần tử khác nhau không bằng `total` thì `ValueError` kiểu `4 of 5 items`.'], ['A cursor that comes for the second time, or more than `limit` pages: `RuntimeError`.', 'Con trỏ xuất hiện lần thứ hai, hoặc quá `limit` trang: `RuntimeError`.']],
+  yeu: [['`read_all(get, limit=1000)`: `get(cursor)` returns `{"items": […], "next": …, "total": …}`. The first cursor is `None`; `next` is `None` on the last page.', '`read_all(get, limit=1000)`: `get(cursor)` trả về `{"items": […], "next": …, "total": …}`. Con trỏ đầu tiên là `None`; ở trang cuối `next` là `None`.'], ['Each item is yielded once, recognised by its `code`. A page is only fetched when somebody needs it.', 'Mỗi phần tử được yield một lần, nhận ra nhau bằng `code`. Trang nào có người cần thì mới lấy.'], ['After the last page: if the number of different items is not `total`, a `ValueError` such as `4 of 5 items`. Also a `ValueError` as soon as `total` is another one than on the page before: the rows have moved while you were reading.', 'Sau trang cuối: nếu số phần tử khác nhau không bằng `total` thì `ValueError` kiểu `4 of 5 items`. Cũng `ValueError` ngay khi `total` khác với trang trước: các dòng đã dịch chuyển trong lúc bạn đọc.'], ['A cursor that comes for the second time, or more than `limit` pages: `RuntimeError`.', 'Con trỏ xuất hiện lần thứ hai, hoặc quá `limit` trang: `RuntimeError`.']],
   dau: `def read_all(get, limit=1000):
     page = get(None)
     while page["next"]:
@@ -45,14 +49,14 @@ const D1 = ham({
         page = get(page["next"])
 `,
   giai: PG, tepDe: { 'fake.py': TR },
-  ca: [['([i["code"] for i in read_all(get)], asked)', null, { truoc: T + 'get, asked = book(("A", "B"), ("B", "C"), ("D",))', mong: "(['A', 'B', 'C', 'D'], [None, 1, 2])" }], ['list(read_all(get))', ['one is missing', 'thiếu một'], { truoc: T + 'get, asked = book(("A", "B"), ("C", "D"), total=5)', nem: 'ValueError', chua: '^4 of 5 items$' }], ['([next(it)["code"], next(it)["code"]], asked)', ['only as many pages as needed', 'cần bao nhiêu trang thì lấy bấy nhiêu'], { truoc: T + 'get, asked = book(("A", "B"), ("C",))\nit = read_all(get)', mong: "(['A', 'B'], [None])" }], ['list(read_all(lambda cursor: {"items": [], "next": 7, "total": 9}))', ['round in circles', 'đi vòng tròn'], { nem: 'RuntimeError' }], ['list(read_all(get, limit=2))', ['too many pages', 'quá nhiều trang'], { truoc: T + 'get, asked = book(("A",), ("B",), ("C",))', nem: 'RuntimeError' }], ['([i["code"] for i in read_all(get, limit=3)], asked)', ['exactly the limit', 'vừa đúng chặn trên'], { truoc: T + 'get, asked = book(("A",), ("B",), ("C",))' }], ['list(read_all(lambda cursor: {"items": [], "next": None, "total": 0}))', ['an empty list', 'danh sách rỗng'], { mong: '[]' }]],
+  ca: [['([i["code"] for i in read_all(get)], asked)', null, { truoc: T + 'get, asked = book(("A", "B"), ("B", "C"), ("D",))', mong: "(['A', 'B', 'C', 'D'], [None, 1, 2])" }], ['list(read_all(get))', ['one is missing', 'thiếu một'], { truoc: T + 'get, asked = book(("A", "B"), ("C", "D"), total=5)', nem: 'ValueError', chua: '^4 of 5 items$' }], ['list(read_all(get))', ['a row was deleted while reading: everything seems to fit, and SM-4 is missing', 'có dòng bị xoá giữa chừng: trông như khớp cả, mà thiếu SM-4'], { truoc: T + 'get, asked = book(("SM-1", "SM-2", "SM-3"), ("SM-5", "SM-6", "SM-7"), totals=[7, 6])', nem: 'ValueError' }], ['([next(it)["code"], next(it)["code"]], asked)', ['only as many pages as needed', 'cần bao nhiêu trang thì lấy bấy nhiêu'], { truoc: T + 'get, asked = book(("A", "B"), ("C",))\nit = read_all(get)', mong: "(['A', 'B'], [None])" }], ['list(read_all(lambda cursor: {"items": [], "next": 7, "total": 9}))', ['round in circles', 'đi vòng tròn'], { nem: 'RuntimeError' }], ['list(read_all(get, limit=2))', ['too many pages', 'quá nhiều trang'], { truoc: T + 'get, asked = book(("A",), ("B",), ("C",))', nem: 'RuntimeError' }], ['([i["code"] for i in read_all(get, limit=3)], asked)', ['exactly the limit', 'vừa đúng chặn trên'], { truoc: T + 'get, asked = book(("A",), ("B",), ("C",))' }], ['list(read_all(lambda cursor: {"items": [], "next": None, "total": 0}))', ['an empty list', 'danh sách rỗng'], { mong: '[]' }]],
   an: 3,
   goiY: [['A cursor may be 0 or an empty text: ask `is None`.', 'Con trỏ có thể là 0 hoặc chuỗi rỗng: hãy hỏi `is None`.'], ['`for _ in range(limit)` with `return` inside, and `raise` behind the loop.', '`for _ in range(limit)` có `return` bên trong, và `raise` sau vòng lặp.']],
   loi: [['Forgetting the items of the last page.', 'Quên các phần tử của trang cuối.'], ['Collecting everything in a list first: the first item comes only after 400 calls.', 'Gom hết vào list trước: sau 400 lời gọi mới có phần tử đầu tiên.'], ['Being silent when something is missing.', 'Im lặng khi thiếu.']],
-  gt: ['Three protections in twenty lines: against duplicates, against endless partners, against gaps. Because it is a generator, the user can stop early and saves the remaining calls.', 'Hai mươi dòng mà có ba lớp bảo vệ: chống trùng, chống đối tác chạy vô tận, chống thiếu. Vì là generator nên người dùng dừng sớm được và khỏi tốn các lời gọi còn lại.'],
+  gt: ['Three protections in twenty lines: against duplicates, against endless partners, against gaps. One gap stays invisible: if one row is deleted and another one added, `total` does not change. Because it is a generator, the user can stop early and saves the remaining calls.', 'Hai mươi dòng mà có ba lớp bảo vệ: chống trùng, chống đối tác chạy vô tận, chống thiếu. Vẫn còn một chỗ hở không thấy được: xoá một dòng và thêm một dòng thì `total` không đổi. Vì là generator nên người dùng dừng sớm được và khỏi tốn các lời gọi còn lại.'],
   kn: ['generator', 'pagination', 'completeness'],
-  sai: [['quên trang cuối', PG.replace('        page = get(cursor)\n        for item', '        page = get(cursor)\n        if page["next"] is None:\n            return\n        for item')], ['không bỏ trùng', PG.replace('            if item["code"] not in seen:\n                seen.add(item["code"])\n                yield item', '            seen.add(item["code"])\n            yield item')], ['không so tổng', PG.replace(/            if len\(seen\) != page\["total"\]:\n.*\n/, '')], ['gom hết trước', PG.replace('def read_all', 'def _all') + '\n\ndef read_all(get, limit=1000):\n    return iter(list(_all(get, limit)))\n'], ['không nhận ra vòng tròn', PG.replace(/        if cursor in cursors:\n.*\n/, '').replace('    raise RuntimeError(f"more', '    return\n    raise RuntimeError(f"more')], ['chặn trên lệch', PG.replace('range(limit)', 'range(limit - 1)')]],
-  dung: [['while', `def read_all(get, limit=1000):\n    codes = {}\n    cursor, history = None, [None]\n    while True:\n        if len(history) > limit:\n            raise RuntimeError("too many")\n        page = get(cursor)\n        new = [i for i in page["items"] if codes.setdefault(i["code"], id(i)) == id(i)]\n        yield from new\n        cursor = page["next"]\n        if cursor is None:\n            break\n        if cursor in history:\n            raise RuntimeError("circle")\n        history.append(cursor)\n    if len(codes) != page["total"]:\n        raise ValueError("%d of %d items" % (len(codes), page["total"]))\n`]],
+  sai: [['quên trang cuối', PG.replace('        total = page["total"]\n', '        total = page["total"]\n        if page["next"] is None:\n            return\n')], ['không bỏ trùng', PG.replace('            if item["code"] not in seen:\n                seen.add(item["code"])\n                yield item', '            seen.add(item["code"])\n            yield item')], ['không so tổng', PG.replace(/            if len\(seen\) != page\["total"\]:\n.*\n/, '')], ['gom hết trước', PG.replace('def read_all', 'def _all') + '\n\ndef read_all(get, limit=1000):\n    return iter(list(_all(get, limit)))\n'], ['chỉ tin tổng ở trang cuối', PG.replace(/        if total not in \(None, page\["total"\]\):\n.*\n/, '')], ['không nhận ra vòng tròn', PG.replace(/        if cursor in cursors:\n.*\n/, '').replace('    raise RuntimeError(f"more', '    return\n    raise RuntimeError(f"more')], ['chặn trên lệch', PG.replace('range(limit)', 'range(limit - 1)')]],
+  dung: [['while', `def read_all(get, limit=1000):\n    codes = {}\n    cursor, history, totals = None, [None], set()\n    while True:\n        if len(history) > limit:\n            raise RuntimeError("too many")\n        page = get(cursor)\n        totals.add(page["total"])\n        if len(totals) > 1:\n            raise ValueError("moved")\n        new = [i for i in page["items"] if codes.setdefault(i["code"], id(i)) == id(i)]\n        yield from new\n        cursor = page["next"]\n        if cursor is None:\n            break\n        if cursor in history:\n            raise RuntimeError("circle")\n        history.append(cursor)\n    if len(codes) != page["total"]:\n        raise ValueError("%d of %d items" % (len(codes), page["total"]))\n`]],
 });
 
 const PC = `class Pace:

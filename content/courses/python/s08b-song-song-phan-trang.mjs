@@ -55,15 +55,15 @@ async def load(client, code):
 
 
 async def main(url):
-    codes = ["SM-1", "SM-404", "SM-3"]
+    codes = ["SM-1", "SM-404", "../html", "SM-3"]
     async with httpx.AsyncClient(base_url=url) as client:
         results = await asyncio.gather(
             *(load(client, code) for code in codes), return_exceptions=True)
     for code, result in zip(codes, results, strict=True):
-        if isinstance(result, httpx.HTTPStatusError):
-            print(code, "failed:", result.response.status_code)
+        if isinstance(result, httpx.HTTPError | ValueError):       # ⟦the partner|||đối tác⟧
+            print(code, "failed:", type(result).__name__)
         elif isinstance(result, BaseException):
-            raise result                           # ⟦not foreseen: do not hide it|||ngoài dự tính: đừng giấu⟧
+            raise result                   # ⟦a mistake of our own: do not hide it|||lỗi của chính mình: đừng giấu⟧
         else:
             print(code, result["amount"])
 
@@ -71,7 +71,8 @@ async def main(url):
 with partner() as url:
     asyncio.run(main(url))
 ` }, an: ['partner.py'], lenh: 'python3 partly.py' }),
-    p('Without `return_exceptions=True` the first error leaves `gather`, and the results of the others are lost. With it, errors stand in the list like results, and you must look at each of them. Forget this, and a failed call is silently “a result”.', 'Không có `return_exceptions=True` thì lỗi đầu tiên bay ra khỏi `gather`, và kết quả của những cái kia mất theo. Có nó thì lỗi nằm trong list như một kết quả, và bạn phải xem từng cái. Quên xem là một lời gọi hỏng lặng lẽ trở thành “kết quả”.'),
+    p('Without `return_exceptions=True` the first error leaves `gather`, and the results of the others are lost. With it, errors stand in the list like results, and you must look at each of them. Forget this, and a failed call is silently “a result”. `../html` leads to the page “we are moving house”: status 200, but no JSON. That is a `ValueError` (`JSONDecodeError` is one), a failure of the partner like a 404, and it must not cost you the other orders. A `KeyError` or `TypeError`, on the other hand, is your own mistake.', 'Không có `return_exceptions=True` thì lỗi đầu tiên bay ra khỏi `gather`, và kết quả của những cái kia mất theo. Có nó thì lỗi nằm trong list như một kết quả, và bạn phải xem từng cái. Quên xem là một lời gọi hỏng lặng lẽ trở thành “kết quả”. `../html` dẫn tới trang “chúng tôi đang chuyển nhà”: mã 200 mà không phải JSON. Đó là `ValueError` (`JSONDecodeError` là một loại của nó), lỗi của đối tác giống như 404, và không được làm bạn mất các đơn khác. Còn `KeyError` hay `TypeError` thì là lỗi của chính bạn.'),
+    p('A limit for the whole group: `async with asyncio.timeout(30):` around `gather`. When it runs out, all unfinished calls are cancelled and the finished results are lost as well, unless each call writes its own result into a dict (Lesson 9.2).', 'Hết giờ cho cả nhóm: `async with asyncio.timeout(30):` bọc quanh `gather`. Quá giờ thì mọi lời gọi còn dở bị huỷ, và kết quả đã có cũng mất, trừ khi mỗi lời gọi tự ghi kết quả của nó vào một dict (Bài 9.2).'),
     h('4. Politeness', '4. Phép lịch sự'),
     p('`gather` over 5,000 orders opens as many calls at once as the client allows (100 connections by default) and is for the partner nothing but an attack. `httpx.AsyncClient(limits=httpx.Limits(max_connections=10))` is the simplest brake. But then the other 4,990 wait in line, and their time limit is already running: they end with `PoolTimeout`. The right tool is a semaphore, Lesson 9.2; and ask the partner how much he allows.', '`gather` cho 5.000 đơn sẽ mở cùng lúc nhiều nhất số lời gọi mà client cho phép (mặc định 100 kết nối), và với đối tác thì đó chẳng khác gì tấn công. `httpx.AsyncClient(limits=httpx.Limits(max_connections=10))` là cái phanh đơn giản nhất. Nhưng khi đó 4.990 lời gọi kia đứng xếp hàng mà đồng hồ hết giờ đã chạy: chúng kết thúc bằng `PoolTimeout`. Công cụ đúng là semaphore, Bài 9.2; và hãy hỏi đối tác xem họ cho phép bao nhiêu.'),
     bang([['Situation', 'Tình huống'], ['Take', 'Dùng']], [['5 calls once a day', '5 lời gọi mỗi ngày một lần'], ['`httpx.Client` and a loop', '`httpx.Client` và một vòng lặp']], [['hundreds of independent calls', 'hàng trăm lời gọi độc lập'], ['`AsyncClient`, or threads (9.5)', '`AsyncClient`, hoặc luồng (9.5)']], [['each call needs the result of the one before', 'lời gọi sau cần kết quả của lời gọi trước'], ['a loop; there is nothing to overlap', 'vòng lặp; không có gì để chồng lên nhau']], [['inside FastAPI', 'bên trong FastAPI'], '`AsyncClient`']),
@@ -81,7 +82,7 @@ with partner() as url:
   ],
   lab: { phut: 25, viec: [
     ['Write `load_all(url, codes)`: it fetches all orders at the same time with one client and returns `(orders, failed)`: a dict code → amount and a sorted list of the codes that failed.', 'Viết `load_all(url, codes)`: lấy mọi đơn cùng lúc bằng một client và trả về `(orders, failed)`: dict mã → số tiền, và list đã sắp các mã bị hỏng.'],
-    ['Only HTTP errors count as failed. Any other error goes on.', 'Chỉ lỗi HTTP mới tính là hỏng. Lỗi khác thì cho đi tiếp.'],
+    ['Errors of the partner count as failed: `httpx.HTTPError`, and an answer that is no JSON (`ValueError`). Any other error goes on. (`../html` in the test data is a page with status 200 that is no JSON.)', 'Lỗi của đối tác tính là hỏng: `httpx.HTTPError`, và câu trả lời không phải JSON (`ValueError`). Lỗi khác thì cho đi tiếp. (`../html` trong dữ liệu thử là một trang có mã 200 mà không phải JSON.)'],
   ], dat: ['you get the output below.', 'ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '8-4-lab', tep: { 'partner.py': DOI_TAC, 'load_all.py': `
 import asyncio
@@ -101,7 +102,7 @@ async def load_all(url: str, codes: list[str]) -> tuple[dict[str, int], list[str
     orders: dict[str, int] = {}
     failed: list[str] = []
     for code, result in zip(codes, results, strict=True):
-        if isinstance(result, httpx.HTTPError):
+        if isinstance(result, httpx.HTTPError | ValueError):
             failed.append(code)
         elif isinstance(result, BaseException):
             raise result
@@ -115,7 +116,7 @@ if __name__ == "__main__":
     from partner import partner
 
     with partner() as url:
-        print(asyncio.run(load_all(url, ["SM-9", "SM-404", "SM-2", "SM-0"])))
+        print(asyncio.run(load_all(url, ["SM-9", "SM-404", "../html", "SM-2"])))
 ` }, an: ['partner.py'], lenh: 'python3 load_all.py' })] },
   tu: [['concurrent', 'Several things in progress, not necessarily at the same instant.', 'Nhiều việc cùng đang dở, không nhất thiết cùng một khoảnh khắc.', 'đồng thời'], ['coroutine', 'What calling an `async def` gives; runs only when awaited.', 'Thứ nhận được khi gọi một `async def`; phải await mới chạy.'], ['`gather`', 'Runs several and returns the results in order.', 'Chạy nhiều cái và trả kết quả theo thứ tự.'], ['connection pool', 'Open connections that are used again.', 'Các kết nối mở sẵn để dùng lại.', 'bể kết nối']],
   chot: [['The waiting overlaps, the work does not become faster.', 'Thời gian chờ chồng lên nhau, còn công việc không nhanh hơn.'], ['One `AsyncClient` around the `gather`.', 'Một `AsyncClient` bọc quanh `gather`.'], ['`return_exceptions=True`, and then look at every result.', '`return_exceptions=True`, rồi xem từng kết quả.'], ['Ask how many calls at once are allowed.', 'Hỏi xem được phép bao nhiêu lời gọi cùng lúc.']],
@@ -141,9 +142,9 @@ def by_number(client: httpx.Client, path: str, size: int = 10) -> Iterator[dict]
     for page in count(1):
         answer = client.get(path, params={"page": page, "size": size})
         items = answer.raise_for_status().json()["items"]
-        yield from items
-        if len(items) < size:                     # ⟦short or empty: the last one|||thiếu hoặc rỗng: trang cuối⟧
+        if not items:                             # ⟦an empty page: finished|||trang rỗng: hết⟧
             return
+        yield from items
 
 
 def by_cursor(client: httpx.Client, path: str) -> Iterator[dict]:
@@ -164,7 +165,7 @@ with partner() as url, httpx.Client(base_url=url) as client:
             print("first big one:", order["code"])
             break
 ` }, an: ['partner.py'], lenh: 'python3 pages.py' }),
-    p('(`partner.py` is the file from Lesson 8.1.) Whoever uses the generator writes a normal `for` and does not know that there are pages. `itertools.count(1)` counts 1, 2, 3 … without end. The third kind stands in a header: GitHub sends `Link: <…page=2>; rel="next"`, and httpx has already read it: `answer.links.get("next", {}).get("url")`.', '(`partner.py` là tệp ở Bài 8.1.) Người dùng generator viết một vòng `for` bình thường và không hề biết có các trang. `itertools.count(1)` đếm 1, 2, 3 … không dừng. Kiểu thứ ba nằm trong header: GitHub gửi `Link: <…page=2>; rel="next"`, và httpx đã đọc giúp: `answer.links.get("next", {}).get("url")`.'),
+    p('(`partner.py` is the file from Lesson 8.1.) Whoever uses the generator writes a normal `for` and does not know that there are pages. `itertools.count(1)` counts 1, 2, 3 … without end. `by_number` stops at an **empty** page and not at a short one: some partners give at most 5 rows, whatever you ask for, and then page 1 is already “short”. That costs one call more. The third kind stands in a header: GitHub sends `Link: <…page=2>; rel="next"`, and httpx has already read it: `answer.links.get("next", {}).get("url")`.', '(`partner.py` là tệp ở Bài 8.1.) Người dùng generator viết một vòng `for` bình thường và không hề biết có các trang. `itertools.count(1)` đếm 1, 2, 3 … không dừng. `by_number` dừng ở trang **rỗng** chứ không phải trang thiếu: có đối tác chỉ cho nhiều nhất 5 dòng, xin bao nhiêu cũng vậy, và khi đó trang 1 đã là “thiếu” rồi. Đổi lại tốn thêm một lời gọi. Kiểu thứ ba nằm trong header: GitHub gửi `Link: <…page=2>; rel="next"`, và httpx đã đọc giúp: `answer.links.get("next", {}).get("url")`.'),
     h('2. The data moves while you read', '2. Dữ liệu dịch chuyển trong lúc bạn đọc'),
     hinh(`
 you read page 1        A  B  C        then somebody adds N at the top
@@ -179,7 +180,7 @@ trang 2 bây giờ là     C  D  E        C hai lần      (thêm dòng ở phí
 bạn đọc trang 1        A  B  C        rồi có người xoá A
 trang 2 bây giờ là     E  F  G        không thấy D   (bớt dòng ở phía trước)
 `),
-    p('Page numbers cannot do better. Ask for a fixed order by something that does not change (creation time, ascending), prefer the cursor if there is one, and in any case do two checks on your side: throw out duplicates by the key, and compare the number at the end with the `total` of the API. A missing row cannot be repaired, but it can be noticed.', 'Đánh số trang thì không thể khá hơn. Hãy xin thứ tự cố định theo thứ không đổi (thời điểm tạo, tăng dần), có con trỏ thì ưu tiên con trỏ, và dù thế nào thì phía bạn cũng làm hai phép kiểm: bỏ trùng theo khoá, và cuối cùng so số lượng với `total` của API. Dòng bị sót thì không tự vá được, nhưng phải nhận ra.'),
+    p('Page numbers cannot do better. Ask for a fixed order by something that does not change (creation time, ascending), prefer the cursor if there is one, and in any case do two checks on your side: throw out duplicates by the key, and compare with the `total` of the API.\nCompare `total` on **every** page: if it changes, the rows have moved and you have to read again. One row deleted and one added leave it unchanged, so this check catches most cases, not all. To be sure you need a cursor based on a key, or a second pass that compares.', 'Đánh số trang thì không thể khá hơn. Hãy xin thứ tự cố định theo thứ không đổi (thời điểm tạo, tăng dần), có con trỏ thì ưu tiên con trỏ, và dù thế nào thì phía bạn cũng làm hai phép kiểm: bỏ trùng theo khoá, và so với `total` của API.\nSo với `total` ở **mọi** trang: tổng đổi giữa chừng nghĩa là dữ liệu đã dịch, phải đọc lại. Xoá một dòng và thêm một dòng thì tổng vẫn thế, nên phép so này bắt được phần lớn, không phải tất cả. Muốn chắc thì cần con trỏ theo khoá, hoặc một lượt đối chiếu sau đó.'),
     chay({ id: '8-5-kiem', tep: { 'check.py': `
 from collections.abc import Iterable, Iterator
 
@@ -254,6 +255,8 @@ def download(client: httpx.Client, stop_after: int | None = None) -> None:
     state = {"after": None, "size": 0}
     if STATE.exists():
         state = json.loads(STATE.read_text())
+        if not RESULT.exists() or RESULT.stat().st_size < state["size"]:
+            raise RuntimeError(f"{RESULT} does not fit to {STATE}: delete both")
     with RESULT.open("a", encoding="utf-8") as f:
         f.truncate(state["size"])              # ⟦cut off what was half done|||cắt bỏ phần làm dở⟧
         calls = 0
@@ -265,6 +268,8 @@ def download(client: httpx.Client, stop_after: int | None = None) -> None:
             for item in data["items"]:
                 f.write(json.dumps(item) + "\\n")
             f.flush()
+            if data["next"] == state["after"]:
+                raise RuntimeError("the partner sends the same page again")
             state = {"after": data["next"] or "END", "size": RESULT.stat().st_size}
             part = STATE.with_name("state.part")
             part.write_text(json.dumps(state))
@@ -281,7 +286,7 @@ with partner() as url, httpx.Client(base_url=url) as client:
     lines = RESULT.read_text().splitlines()
     print(len(lines), "orders,", len(set(lines)), "different ones")
 ` }, an: ['partner.py'], lenh: 'python3 resume.py' }),
-    p('The order is what matters: first the data on the disk, then the bookmark. If the crash comes between the two, the page is fetched once more, and `truncate` removes the first copy. The other way round, a page would be missing, and nobody would ever know.', 'Quan trọng là thứ tự: dữ liệu xuống đĩa trước, dấu trang sau. Sập đúng giữa hai bước thì trang đó được lấy lại lần nữa, và `truncate` bỏ bản trước đi. Làm ngược lại thì thiếu một trang mà không bao giờ có ai biết.'),
+    p('The order is what matters: first the data on the disk, then the bookmark. If the crash comes between the two, the page is fetched once more, and `truncate` removes the first copy. The other way round, a page would be missing, and nobody would ever know.\nTomorrow the bookmark still says `END`, and nothing new would be fetched. Decide what you want: for a fresh copy delete both files when the run has finished; if the partner only adds new rows at the end, keep the last cursor instead of `END` and go on from there.', 'Quan trọng là thứ tự: dữ liệu xuống đĩa trước, dấu trang sau. Sập đúng giữa hai bước thì trang đó được lấy lại lần nữa, và `truncate` bỏ bản trước đi. Làm ngược lại thì thiếu một trang mà không bao giờ có ai biết.\nNgày mai dấu trang vẫn ghi `END`, và sẽ không lấy được gì mới. Hãy quyết mình muốn gì: cần bản mới từ đầu thì xong lượt là xoá cả hai tệp; đối tác chỉ thêm dòng mới ở cuối thì giữ con trỏ cuối cùng thay cho `END` rồi lần sau đi tiếp từ đó.'),
     js([['async generator', 'async generator'], ['generator with `yield from`', 'generator có `yield from`'], ['With AsyncClient: `async def` + `yield`, `async for`.', 'Với AsyncClient: `async def` + `yield`, `async for`.']], ['`bottleneck`, `p-throttle`', ['the class above, or `aiolimiter`', 'lớp ở trên, hoặc `aiolimiter`'], ''], ['`performance.now()`', '`time.monotonic()`', '']),
     bay(['`while True` that trusts the partner', '`while True` tin đối tác vô điều kiện'], 'A bug on the other side sends the same cursor for ever: your program fetches page 7 all night and fills the disk. Remember the cursors that you have already seen, or set an upper limit for the pages, and stop **with an error**.', 'Bên kia có lỗi, cứ gửi mãi một con trỏ: chương trình của bạn lấy trang 7 suốt đêm tới khi đầy đĩa. Hãy nhớ các con trỏ đã gặp, hoặc đặt chặn trên cho số trang, và dừng **kèm một lỗi**.'),
     kexau('Page numbers and running codes invite others to count along: `/orders/1001`, `/orders/1002`, … . Whoever builds such an API without checking each time “may this customer see this order?” loses his whole database to a loop of ten lines. As a user of the API you also learn something: if you can fetch foreign orders with your key, so can everybody else.\nDefence: report it to the partner, and do not go on fetching. On your side store only the fields that you need; the complete download of all customers on a laptop is a second leak waiting to happen.', 'Số trang và mã chạy liên tiếp mời gọi người khác đếm theo: `/orders/1001`, `/orders/1002`, … . Ai làm API như vậy mà không kiểm mỗi lần “khách này có được xem đơn này không?” thì mất cả cơ sở dữ liệu cho một vòng lặp mười dòng. Là bên dùng API, bạn cũng rút ra một điều: nếu khoá của bạn lấy được đơn của người khác thì ai cũng lấy được.\nCách phòng: báo cho đối tác, và đừng lấy tiếp. Phía mình chỉ lưu những trường cần dùng; bản tải đầy đủ mọi khách hàng nằm trên laptop là vụ rò rỉ thứ hai đang chờ xảy ra.'),
@@ -328,7 +333,7 @@ for source, limit in ((loop, 100), (good, 1)):
         print("stopped:", e)
 ` }, lenh: 'python3 read_all.py' })] },
   tu: [['cursor', 'A bookmark that the server gives you for the next page.', 'Dấu trang máy chủ đưa cho bạn để lấy trang sau.', 'con trỏ'], ['rate limit', 'How many calls are allowed in a period.', 'Được gọi bao nhiêu lần trong một khoảng thời gian.', 'hạn mức'], ['throttle', 'Slowing yourself down on purpose.', 'Tự làm chậm lại một cách có chủ ý.', 'giữ nhịp'], ['checkpoint', 'What is needed to go on after a crash.', 'Thứ cần có để chạy tiếp sau khi sập.', 'dấu trang']],
-  chot: [['A generator hides the pages.', 'Generator giấu chuyện trang đi.'], ['Remove duplicates by the key and compare with the total.', 'Bỏ trùng theo khoá và so với tổng.'], ['Wait before the call, stay below 80%.', 'Chờ trước khi gọi, giữ dưới 80%.'], ['First the data, then the bookmark; every loop has an upper limit.', 'Dữ liệu trước, dấu trang sau; vòng lặp nào cũng có chặn trên.']],
+  chot: [['A generator hides the pages.', 'Generator giấu chuyện trang đi.'], ['Remove duplicates by the key and compare the total on every page.', 'Bỏ trùng theo khoá và so tổng ở mọi trang.'], ['Wait before the call, stay below 80%.', 'Chờ trước khi gọi, giữ dưới 80%.'], ['First the data, then the bookmark; every loop has an upper limit.', 'Dữ liệu trước, dấu trang sau; vòng lặp nào cũng có chặn trên.']],
   nguon: [['httpx: Response.links', ['The header Link, already read.', 'Header Link đã được đọc sẵn.'], 'https://www.python-httpx.org/api/'], ['time.monotonic', ['The clock for measuring.', 'Đồng hồ để đo.'], 'https://docs.python.org/3/library/time.html#time.monotonic']],
   lien: [[['Cursor pagination, from the side of the server', 'Phân trang bằng con trỏ, nhìn từ máy chủ'], ['Why it neither repeats nor loses rows, in API Design.', 'Vì sao nó không lặp cũng không sót dòng, ở khoá API Design.'], '/courses/api-design/learn?lessonSlug=api-3-2-cursor'], [['Rate limits: token bucket and headers', 'Hạn mức: xô token và các header'], ['How the server counts.', 'Máy chủ đếm như thế nào.'], '/courses/api-design/learn?lessonSlug=api-5-3-rate-limit']],
 });

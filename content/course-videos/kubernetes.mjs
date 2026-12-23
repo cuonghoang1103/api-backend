@@ -62,5 +62,7 @@ export default {
     'k8s-12-1-crd': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-01-crd-bbfedca1.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-12-2-operator': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-02-operator-457d421f.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-12-3-service-mesh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-03-service-mesh-3b274fd2.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-12-4-mesh-hay-khong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-04-mesh-hay-khong-af434ec3.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-12-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-05-lab-c1c7ea19.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

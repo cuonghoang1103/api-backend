@@ -34,15 +34,15 @@ const taiLieu = doc('ccs401-0-0-materials', 'Course materials|||Tài liệu tham
 </ul>
 <h3>▶️ YouTube</h3>
 <ul>
-<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — phỏng vấn đường phố về xã hội Trung Quốc đương đại</li>
-<li><a href="https://www.youtube.com/@CGTN" target="_blank" rel="noopener">CGTN</a> — truyền thông nhà nước Trung Quốc (đối chiếu với nguồn phương Tây để có góc nhìn cân bằng)</li>
+<li><a href="https://www.youtube.com/@AsianBossVN" target="_blank" rel="noopener">Asian Boss</a> — street interviews about contemporary Chinese society</li>
+<li><a href="https://www.youtube.com/@CGTN" target="_blank" rel="noopener">CGTN</a> — Chinese state media (compare with Western sources for a balanced view)</li>
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
 <li><a href="https://www.pleco.com/" target="_blank" rel="noopener">Pleco</a> — Chinese–English dictionary with pinyin, quick term look-up</li>
 <li><a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Chinese Dictionary</a> — look up Chinese characters &amp; pinyin online</li>
 </ul>
-<div class="callout"><span class="badge">Lưu ý</span> Đây là các nguồn để tự nghiên cứu thêm, không thay thế slide chính thức của FLM. Số liệu thống kê thay đổi theo năm — luôn đối chiếu với 国家统计局 (NBS) cho số mới nhất.</div>`,
+<div class="callout"><span class="badge">Note</span> These are sources for your own research; they do not replace the official FLM slides. Statistics change every year — always check 国家统计局 (NBS) for the latest figures.</div>`,
     `<span class="eyebrow">CCS401 · Tài liệu tham khảo</span>
 <h2>Tài liệu tham khảo</h2>
 <p class="lead">Môn này dựa trên ba nguồn tham khảo chính. Các nguồn được <strong>trích dẫn</strong>, không phát PDF — dùng slide chính thức của FLM (flm.fpt.edu.vn) làm nguồn chính, và các đường dẫn dưới đây để đọc thêm, cập nhật số liệu mới.</p>

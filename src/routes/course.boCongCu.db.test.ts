@@ -57,6 +57,16 @@ describe('Bài Bộ công cụ không tính vào tiến độ', { skip: !RUN }, 
     const r = await xong(bai.b!); assert.equal(r.isCourseComplete, true); assert.ok(r.certificateNumber);
     const e = await prisma.enrollment.findFirst({ where: { userId: uid, courseId: khoa } }); assert.equal(Number(e!.progressPercent), 100); assert.equal(e!.status, 'COMPLETED');
   });
+  it('khoá chưa có video của mình ⇒ bộ seed GỠ video chung cũ, chạy lần hai không ghi gì', async () => {
+    // @ts-expect-error tệp .mjs của bộ seed, không có kiểu
+    const { ganVideoBoCongCu, slugBai } = await import('../../scripts/lib/bo-cong-cu.mjs');
+    const cu = 'https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/00-01-cong-cu-hay-terminal-2dc3ecac.mp4'; const slug = slugBai('ddos-protection');
+    const chuong = await prisma.courseSection.findFirstOrThrow({ where: { courseId: khoa } });
+    const l = await prisma.lesson.create({ data: { sectionId: chuong.id, title: 'bo2', slug, sortOrder: 9, lessonType: 'TOOLKIT', isPublished: true, videoUrl: cu, details: { create: { videoUrl: cu, videoUrlVi: cu, videoPlatform: 'DIRECT', defaultVideoTrack: 'VI' } } } as any });
+    assert.equal(await ganVideoBoCongCu(prisma, khoa, 'ddos-protection'), true); assert.equal(await ganVideoBoCongCu(prisma, khoa, 'ddos-protection'), false);
+    const s = await prisma.lesson.findUniqueOrThrow({ where: { id: l.id }, include: { details: true } }); assert.equal(s.videoUrl, null); assert.equal(s.details!.videoUrl, null); assert.equal(s.details!.videoUrlVi, null);
+    await prisma.lesson.delete({ where: { id: l.id } });
+  });
   it('GET /bo-cong-cu và /khoa/:slug; khoá không cần cài ⇒ 404', async () => {
     const t = await goi('/api/v1/bo-cong-cu'); assert.equal(t.status, 200); assert.ok(t.body.data.congCu.length > 50);
     const k = await goi('/api/v1/bo-cong-cu/khoa/mongodb'); assert.equal(k.status, 200); assert.ok(k.body.data.congCu.some((c: any) => c.id === 'compass'));

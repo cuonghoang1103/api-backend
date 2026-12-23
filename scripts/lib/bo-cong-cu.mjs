@@ -77,10 +77,27 @@ ${cd ? `<p>${c.caiDat} <a href="${link(cfg.khoa, cfg.caiDat)}">${e(chon(cd.l.tit
   return `<div class="ml-en">\n${mot('en')}\n</div>\n<div class="ml-vi">\n${mot('vi')}\n</div>`;
 }
 
+/**
+ * Video CHÍNH của bài Bộ công cụ ở MỘT khoá (24/12/2026, chủ trang: "mỗi khoá là cài công cụ riêng cho khoá ấy"). Trước đó mọi khoá đều
+ * chiếu video chung tool-0-1 (ví dụ PostgreSQL), kể cả khoá mạng và DDoS.
+ *   1. video ghép riêng của khoá: video.json["khoa/<slug>"];
+ *   2. không có thì một video nhóm, CHỈ khi nó dạy cài đúng và đủ các thứ khoá bắt buộc cài ngay;
+ *   3. còn lại ⇒ null: bài chỉ có phần chữ. Video chung không bao giờ là video chính.
+ * `day` trong video.json = những công cụ được cài thật trong video đó. Máy chủ web có bản sao cùng luật: src/services/boCongCu/videoKhoa.ts.
+ */
+export function videoChinh(cfg, video = khoBoCongCu().video, nhom = khoBoCongCu().nhomVideo) {
+  const rieng = video[`khoa/${cfg.khoa}`]; if (rieng) return { id: `khoa/${cfg.khoa}`, ...rieng };
+  const ngay = cfg.congCu.filter((c) => c.muc === 'ngay'); const co = new Set(ngay.map((c) => c.id)); const phai = ngay.filter((c) => !c.tuyChon).map((c) => c.id);
+  for (const id of cfg.nhomVideo ?? []) {
+    const v = video[id]; if (!v?.url || id === nhom.chung.id || !v.day?.length) continue;
+    if (v.day.every((x) => co.has(x)) && phai.length && phai.every((x) => v.day.includes(x))) return { id, ...v };
+  }
+  return null;
+}
+
 /** Dựng đối tượng bài cho bộ seed. */
 export function dungBai(spec, cfg) {
-  const { video, nhomVideo } = khoBoCongCu();
-  const v = video[nhomVideo.chung.id];
+  const v = videoChinh(cfg);
   return {
     title: TEN_BAI, slug: slugBai(cfg.khoa), type: LOAI_BO_CONG_CU, isFreePreview: false,
     description: 'What to install now, what to install later, where to download it and how to check it. The course itself runs on the command line; apps are optional.|||Cài gì ngay, cài gì sau, tải ở đâu, kiểm thế nào. Cả khoá dùng dòng lệnh, ứng dụng là phần thêm.',
@@ -101,6 +118,24 @@ export function chenBoCongCu(spec) {
     const j = s.lessons.findIndex((l) => l.slug === cfg.sau);
     return { ...s, lessons: [...s.lessons.slice(0, j + 1), bai, ...s.lessons.slice(j + 1)] };
   }) };
+}
+
+/**
+ * Đặt ĐÚNG video chính vào bài Bộ công cụ, hoặc gỡ hẳn khi khoá chưa có video của mình. Bộ seed cố ý không bao giờ xoá video
+ * của bài, nên phải có bước riêng này, không thì video chung cũ nằm lại mãi. Đã đúng thì không ghi gì.
+ */
+export async function ganVideoBoCongCu(prisma, courseId, khoa) {
+  const cfg = docKhoa(khoa); if (!cfg) return false;
+  const bo = await prisma.lesson.findFirst({ where: { slug: slugBai(khoa), section: { courseId } }, select: { id: true, videoUrl: true, details: { select: { videoUrl: true, videoUrlVi: true, videoUrlEn: true, videoUrlYt: true } } } });
+  if (!bo) return false;
+  const url = videoChinh(cfg)?.url ?? null; const d = bo.details;
+  if (bo.videoUrl === url && (!d || (d.videoUrl === url && d.videoUrlVi === url && !d.videoUrlEn && !d.videoUrlYt))) return false;
+  const chiTiet = { videoUrl: url, videoPlatform: url ? 'DIRECT' : 'EMBED', videoUrlVi: url, videoPlatformVi: url ? 'DIRECT' : null, videoUrlEn: null, videoPlatformEn: null, videoUrlYt: null, defaultVideoTrack: 'VI' };
+  await prisma.$transaction([
+    prisma.lesson.update({ where: { id: bo.id }, data: { videoUrl: url } }),
+    prisma.lessonDetail.upsert({ where: { lessonId: bo.id }, create: { lessonId: bo.id, ...chiTiet }, update: chiTiet }),
+  ]);
+  return true;
 }
 
 /**

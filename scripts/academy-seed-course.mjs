@@ -40,7 +40,7 @@ import { PrismaClient } from '@prisma/client';
 import { withSimulation } from './lib/simulation-block.mjs';
 import { inKetQuaKiem, kiemDuAn, layDuAn, moiBai, vanTayDuAn } from './lib/du-an.mjs';
 import { ganMuc0Flm } from './lib/academy-muc0-flm.mjs';
-import { chenBoCongCu, LOAI_BO_CONG_CU, xepBoCongCu } from './lib/bo-cong-cu.mjs';
+import { chenBoCongCu, ganVideoBoCongCu, LOAI_BO_CONG_CU, xepBoCongCu } from './lib/bo-cong-cu.mjs';
 import { readFileSync } from 'node:fs';
 
 const prisma = new PrismaClient();
@@ -289,6 +289,7 @@ if (SYNC && course && APPLY) {
 } else if (SYNC && !APPLY) console.log('  ↕ syncOrder: would renumber sections/lessons to file order');
 
 if (!SYNC && course && APPLY && await xepBoCongCu(prisma, course.id, course.slug)) console.log('  🧰 bài Bộ công cụ đưa về đúng chỗ');
+if (course && APPLY && await ganVideoBoCongCu(prisma, course.id, course.slug)) console.log('  🧰 video bài Bộ công cụ: đặt lại theo đúng khoá');
 
 /* 5. Đồng bộ số liệu khoá (totalLessons/totalDurationSeconds) --------------- */
 // Thẻ ở /academy và endpoint danh sách (course.routes.ts ?gon=1) hiển thị CỘT

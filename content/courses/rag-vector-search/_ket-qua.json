@@ -936,5 +936,110 @@
    "$ uv run pytest -q test_evaluate.py\n...................                                                      [100%]\n19 passed in …s",
    "$ uv run pytest -q test_evaluate.py\n...................                                                      [100%]\n19 passed in …s"
   ]
+ },
+ "9-1-ngay": {
+  "bam": "40f61133bc5c25",
+  "ra": [
+   "$ uv run a_day.py\n3 jobs\n   handbook/so-tay-nhan-vien-2026.md: 1 written, 0 deleted\n   handbook/cong-tac-phi.md: ValueError, try 1\n   handbook/tien-thu-ho.md: ValueError, try 1\nleft: handbook/cong-tac-phi.md handbook/tien-thu-ho.md\n297 rules",
+   "$ uv run a_day.py\n3 jobs\n   handbook/so-tay-nhan-vien-2026.md: 1 written, 0 deleted\n   handbook/cong-tac-phi.md: ValueError, try 1\n   handbook/tien-thu-ho.md: ValueError, try 1\nleft: handbook/cong-tac-phi.md handbook/tien-thu-ho.md\n297 rules"
+  ]
+ },
+ "9-1-tron": {
+  "bam": "8aac020380adf7",
+  "ra": [
+   "$ uv run mixed.py\nnew vectors   asked with the old model   with the new one\n         0%                  25 of 28              1 of 28\n        10%                  25 of 28              0 of 28\n        50%                  11 of 28             16 of 28\n        90%                   1 of 28             21 of 28\n       100%                   1 of 28             21 of 28",
+   "$ uv run mixed.py\nnew vectors   asked with the old model   with the new one\n         0%                  25 of 28              1 of 28\n        10%                  25 of 28              0 of 28\n        50%                  11 of 28             16 of 28\n        90%                   1 of 28             21 of 28\n       100%                   1 of 28             21 of 28"
+  ]
+ },
+ "9-1-lab": {
+  "bam": "3b6ffb645b9d44",
+  "ra": [
+   "$ python3 my_queue.py\na b None\na None\n[5, 6, 8, 12, 20]\na",
+   "$ python3 my_queue.py\na b None\na None\n[5, 6, 8, 12, 20]\na"
+  ]
+ },
+ "9-2-het": {
+  "bam": "ba16a41e00f02a",
+  "ra": [
+   "$ uv run look_ahead.py\non 2025-12-10: 9 rules end within 30 days\n   NOTHING follows ST24-6 after 2025-12-31: 6. Làm việc từ xa\non 2026-06-10: 1 rules end within 30 days\non 2026-12-23: 0 rules end within 30 days",
+   "$ uv run look_ahead.py\non 2025-12-10: 9 rules end within 30 days\n   NOTHING follows ST24-6 after 2025-12-31: 6. Làm việc từ xa\non 2026-06-10: 1 rules end within 30 days\non 2026-12-23: 0 rules end within 30 days"
+  ]
+ },
+ "9-2-ten": {
+  "bam": "e945bafc121d8b",
+  "ra": [
+   "$ uv run follow.py\nbefore:  pieces.text (1) | on the disk: True\ndeleted: nothing | on the disk: True\nVACUUM:  nothing | on the disk: False\nfiles:\n   data/answers.json\n   data/handbook/ho-so-ky-luat-2026.md\n   data/passages.jsonl\n   data/questions.csv",
+   "$ uv run follow.py\nbefore:  pieces.text (1) | on the disk: True\ndeleted: nothing | on the disk: True\nVACUUM:  nothing | on the disk: False\nfiles:\n   data/answers.json\n   data/handbook/ho-so-ky-luat-2026.md\n   data/passages.jsonl\n   data/questions.csv"
+  ]
+ },
+ "9-2-lab": {
+  "bam": "fba74e5980e817",
+  "ra": [
+   "$ python3 versions.py\n[]\n[]\n['gap 01/07-14/08']\n['double 01/07-10/07', 'gap 01/12-31/12']\n['double 01/02-31/12']\n['gap 01/01-31/12']",
+   "$ python3 versions.py\n[]\n[]\n['gap 01/07-14/08']\n['double 01/07-10/07', 'gap 01/12-31/12']\n['double 01/02-31/12']\n['gap 01/01-31/12']"
+  ]
+ },
+ "9-3-chay": {
+  "bam": "1fa3c5e3106278",
+  "ra": [
+   "$ uv run replay.py 2>/dev/null\n{'answered': 53, 'silent': 11}\nsentences dropped: 1\nsearch    15.4 ms, asked 64 times\njudge      0.6 ms, asked 64 times\nanswer     0.5 ms, asked 57 times\nmost quoted: {'BLLD-115': 4, 'ST26-2': 4, 'ST26-3': 4}",
+   "$ uv run replay.py 2>/dev/null\n{'answered': 53, 'silent': 11}\nsentences dropped: 1\nsearch    15.4 ms, asked 64 times\njudge      0.6 ms, asked 64 times\nanswer     0.5 ms, asked 57 times\nmost quoted: {'BLLD-115': 4, 'ST26-2': 4, 'ST26-3': 4}"
+  ]
+ },
+ "9-3-la": {
+  "bam": "d5eb2130bd11b4",
+  "ra": [
+   "$ uv run unusual.py\n 5 of 40: chance 53.56%, once in      2 days \n 7 of 40: chance 19.98%, once in      5 days \n 9 of 40: chance  4.50%, once in     22 days \n12 of 40: chance  0.20%, once in    505 days \n15 of 40: chance  0.00%, once in 30,248 days -> ring the bell",
+   "$ uv run unusual.py\n 5 of 40: chance 53.56%, once in      2 days \n 7 of 40: chance 19.98%, once in      5 days \n 9 of 40: chance  4.50%, once in     22 days \n12 of 40: chance  0.20%, once in    505 days \n15 of 40: chance  0.00%, once in 30,248 days -> ring the bell"
+  ]
+ },
+ "9-3-lab": {
+  "bam": "59b0de5fcf4999",
+  "ra": [
+   "$ python3 signals.py\n[90, 101, 120, 2000, 2000] 7\n('search', 1200)\n('a', 5)\n[5, 6]",
+   "$ python3 signals.py\n[90, 101, 120, 2000, 2000] 7\n('search', 1200)\n('a', 5)\n[5, 6]"
+  ]
+ },
+ "9-4-gia": {
+  "bam": "e9d79bf06fe676",
+  "ra": [
+   "$ uv run bill.py 2>/dev/null\njudge  reads   512, writes    4 tokens for each question\nanswer reads   377, writes  134 tokens for each question\nfor 1,000 questions:\n   judge Haiku 5.5, answer Haiku 5.5    0.16 dollars\n   judge Haiku 5.5, answer Sonnet 5.6   2.15 dollars",
+   "$ uv run bill.py 2>/dev/null\njudge  reads   512, writes    4 tokens for each question\nanswer reads   377, writes  134 tokens for each question\nfor 1,000 questions:\n   judge Haiku 5.5, answer Haiku 5.5    0.16 dollars\n   judge Haiku 5.5, answer Sonnet 5.6   2.15 dollars"
+  ]
+ },
+ "9-4-nho": {
+  "bam": "425d6e56139ce3",
+  "ra": [
+   "$ uv run twice.py 2>/dev/null\nCached\n  model | nhan-vien | Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày th\n  cache | nhan-vien | Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày th\n  model | nhan-su   | Trưởng bộ phận (bậc 4) có mức lương cao nhất là 28.000.000 đồn\n  model | nhan-vien | Không có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.\nCareless\n  model | nhan-vien | Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày th\n  cache | nhan-vien | Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày th\n  model | nhan-su   | Trưởng bộ phận (bậc 4) có mức lương cao nhất là 28.000.000 đồn\n  cache | nhan-vien | Trưởng bộ phận (bậc 4) có mức lương cao nhất là 28.000.000 đồn\nanother collection, another key: True",
+   "$ uv run twice.py 2>/dev/null\nCached\n  model | nhan-vien | Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày th\n  cache | nhan-vien | Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày th\n  model | nhan-su   | Trưởng bộ phận (bậc 4) có mức lương cao nhất là 28.000.000 đồn\n  model | nhan-vien | Không có trong tài liệu, anh chị hỏi phòng nhân sự giúp em.\nCareless\n  model | nhan-vien | Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày th\n  cache | nhan-vien | Bạn được nghỉ 5 ngày hưởng nguyên lương khi kết hôn: 3 ngày th\n  model | nhan-su   | Trưởng bộ phận (bậc 4) có mức lương cao nhất là 28.000.000 đồn\n  cache | nhan-vien | Trưởng bộ phận (bậc 4) có mức lương cao nhất là 28.000.000 đồn\nanother collection, another key: True"
+  ]
+ },
+ "9-4-giong": {
+  "bam": "886b52817b59ea",
+  "ra": [
+   "$ uv run similar.py\nthe same\n  0.943  Tôi được nghỉ phép mấy ngày một năm? | Mỗi năm tôi có bao nhiêu ngày phép?\n  0.935  Tôi cưới vợ được nghỉ mấy ngày? | Lấy vợ thì tôi được nghỉ bao lâu?\n  0.930  Lương trả ngày mấy? | Khi nào có lương?\n  0.888  Làm mất hàng thì đền bao nhiêu? | Hàng bị mất tôi phải bồi thường thế nào?\ndifferent\n  0.971  Có được làm thêm giờ không? | Có bắt buộc làm thêm giờ không?\n  0.970  Tôi cưới vợ được nghỉ mấy ngày? | Con tôi cưới được nghỉ mấy ngày?\n  0.962  Đi muộn 10 phút có bị phạt không? | Đi muộn 40 phút có bị phạt không?\n  0.962  Tài xế xe máy lương bao nhiêu? | Tài xế xe tải lương bao nhiêu?\n  0.958  Tôi được nghỉ khi vợ sinh không? | Tôi được nghỉ khi vợ mất không?",
+   "$ uv run similar.py\nthe same\n  0.943  Tôi được nghỉ phép mấy ngày một năm? | Mỗi năm tôi có bao nhiêu ngày phép?\n  0.935  Tôi cưới vợ được nghỉ mấy ngày? | Lấy vợ thì tôi được nghỉ bao lâu?\n  0.930  Lương trả ngày mấy? | Khi nào có lương?\n  0.888  Làm mất hàng thì đền bao nhiêu? | Hàng bị mất tôi phải bồi thường thế nào?\ndifferent\n  0.971  Có được làm thêm giờ không? | Có bắt buộc làm thêm giờ không?\n  0.970  Tôi cưới vợ được nghỉ mấy ngày? | Con tôi cưới được nghỉ mấy ngày?\n  0.962  Đi muộn 10 phút có bị phạt không? | Đi muộn 40 phút có bị phạt không?\n  0.962  Tài xế xe máy lương bao nhiêu? | Tài xế xe tải lương bao nhiêu?\n  0.958  Tôi được nghỉ khi vợ sinh không? | Tôi được nghỉ khi vợ mất không?"
+  ]
+ },
+ "9-4-lab": {
+  "bam": "dbf9a64b66130d",
+  "ra": [
+   "$ python3 worth_it.py\n1.5 0.75\n1 2 None\nSao Mai: 2.64 dollars a month, 0.66 saved, paid for itself in month 455\nbank: 6,600.00 dollars a month, 1,650.00 saved, paid for itself in month 1",
+   "$ python3 worth_it.py\n1.5 0.75\n1 2 None\nSao Mai: 2.64 dollars a month, 0.66 saved, paid for itself in month 455\nbank: 6,600.00 dollars a month, 1,650.00 saved, paid for itself in month 1"
+  ]
+ },
+ "9-5-sang": {
+  "bam": "3a4fad6f8ce694",
+  "ra": [
+   "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7",
+   "$ uv run bad_morning.py\nTuesday, half past six:\n   (nothing)\nWednesday, half past six:\n   silent: 17 of 40, before 140 of 1120\n   file is not read: handbook/lam-them-gio.md (ValueError)\n   ends on 2025-12-31 without a successor: ST24-6\n   quoted for the first time: NB-7"
+  ]
+ },
+ "9-5-test": {
+  "bam": "7676b08d5815a8",
+  "ra": [
+   "$ uv run pytest -q test_upkeep.py\n................                                                         [100%]\n16 passed in …s",
+   "$ uv run pytest -q test_upkeep.py\n................                                                         [100%]\n16 passed in …s"
+  ]
  }
 }

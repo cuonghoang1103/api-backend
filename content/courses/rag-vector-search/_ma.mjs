@@ -2362,6 +2362,317 @@ const AI_MARKS_PY = `
 FIRST = {"Q005": "partly", "Q026": "wrong", "Q045": "wrong", "Q048": "wrong"}
 SECOND = FIRST | {"Q030": "partly", "Q042": "partly"}
 `;
+const JOBS_SQL = `
+CREATE TABLE IF NOT EXISTS jobs (
+    origin     text PRIMARY KEY,
+    wanted     timestamptz NOT NULL DEFAULT clock_timestamp(),
+    not_before timestamptz NOT NULL DEFAULT clock_timestamp(),
+    tries      int  NOT NULL DEFAULT 0,
+    problem    text NOT NULL DEFAULT ''
+);
+`;
+const JOBS_PY = `
+"""⟦One file has changed? Then read one file.|||Một tệp đổi? Vậy chỉ đọc một tệp.⟧"""
+
+from collections.abc import Callable
+
+import psycopg
+
+from data import Passage
+from sync import fingerprint, one_place_each, save
+from vector_cache import Cache
+
+WANT = """
+INSERT INTO jobs (origin) VALUES (%s) ON CONFLICT (origin) DO UPDATE
+SET wanted = clock_timestamp(), not_before = clock_timestamp(),
+    tries = 0, problem = ''
+"""
+TAKE = """
+SELECT origin, tries FROM jobs
+WHERE not_before <= clock_timestamp() AND tries < 5
+ORDER BY wanted LIMIT 1 FOR UPDATE SKIP LOCKED
+"""
+LATER = """
+UPDATE jobs SET tries = tries + 1, problem = %s,
+    not_before = clock_timestamp() + interval '1 minute' * 2 ^ tries
+WHERE origin = %s
+"""
+GONE = "DELETE FROM passages WHERE origin = %s AND id <> ALL(%s)"
+type Read = Callable[[str], list[Passage]]
+
+
+def want(db: psycopg.Connection, origin: str) -> None:
+    """⟦somebody has saved this file; saved five times is still one job|||có người vừa lưu tệp này; lưu năm lần vẫn là một việc⟧"""
+    db.execute(WANT, [origin])
+
+
+def sync_file(
+    db: psycopg.Connection, origin: str, found: list[Passage], store: Cache
+) -> str:
+    rows = db.execute("SELECT id, origin, fingerprint FROM passages").fetchall()
+    there = {id: (place, mark) for id, place, mark in rows}
+    mine = {id for id, (place, _) in there.items() if place == origin}
+    # ⟦an empty or half copied file: only the night shift with its limit may delete|||tệp trống hay chép dở: chỉ ca đêm, có chốt chặn, mới được xoá⟧
+    if len(mine - {p.id for p in found}) > len(mine) / 2:
+        raise ValueError("more than half of this file would vanish")
+    others = {place: "" for place, _ in there.values() if place != origin}
+    one_place_each({origin: found}, others, there)
+    changed = [p for p in found if there.get(p.id) != (origin, fingerprint(p))]
+    for p in changed:
+        save(db, origin, p, store)
+    gone = db.execute(GONE, [origin, [p.id for p in found]]).rowcount
+    return f"{len(changed)} written, {gone} deleted"
+
+
+def work(db: psycopg.Connection, read: Read, store: Cache) -> str:
+    """⟦one job, or "" if there is none for us just now|||làm một việc, hoặc "" nếu lúc này không có việc⟧"""
+    with db.transaction():
+        # ⟦the same sign on the door as in sync.py: workers together, the night alone|||cùng tấm biển với sync.py: thợ làm chung được, ca đêm thì làm một mình⟧
+        door = "SELECT pg_try_advisory_xact_lock_shared(20261223)"
+        if db.execute(door).fetchone() != (True,):
+            return ""
+        job = db.execute(TAKE).fetchone()
+        if job is None:
+            return ""
+        origin, tries = job
+        try:
+            # ⟦an inner transaction: if it fails, the old rules stay and we go on|||giao dịch bên trong: hỏng thì quy định cũ còn nguyên, ta đi tiếp⟧
+            with db.transaction():
+                result = sync_file(db, origin, read(origin), store)
+        except Exception as e:
+            db.execute(LATER, [type(e).__name__, origin])
+            return f"{origin}: {type(e).__name__}, try {tries + 1}"
+        db.execute("DELETE FROM jobs WHERE origin = %s", [origin])
+        return f"{origin}: {result}"
+`;
+const ENDING_PY = `
+"""⟦Which rules are running out, and does anything follow them?|||Quy định nào sắp hết hạn, và có gì tiếp nối không?⟧"""
+
+from datetime import date
+
+import psycopg
+
+ENDING = """
+SELECT p.id, p.title, p.valid_to, n.id
+FROM passages p LEFT JOIN passages n
+  ON n.title = p.title AND n.id <> p.id AND n.valid_from = p.valid_to + 1
+WHERE p.valid_to BETWEEN %(today)s AND %(today)s + %(days)s AND p.binding
+ORDER BY p.valid_to, p.id
+"""
+
+
+def ending(
+    db: psycopg.Connection, today: date, days: int = 30
+) -> list[tuple[str, str, date, str | None]]:
+    """⟦(id, title, last day, id of the next version or None)|||(mã, tên, ngày cuối, mã bản tiếp theo hoặc None)⟧"""
+    return db.execute(ENDING, {"today": today, "days": days}).fetchall()
+`;
+const WATCH_SQL = `
+CREATE TABLE IF NOT EXISTS asked (
+    at      timestamptz NOT NULL DEFAULT now(),
+    outcome text NOT NULL,          -- answered, silent, broken
+    dropped int  NOT NULL,          -- ⟦sentences without proof|||số câu không chứng minh được⟧
+    quoted  text[] NOT NULL,        -- ⟦ids of the rules, never the question|||mã quy định, không bao giờ ghi câu hỏi⟧
+    ms      jsonb NOT NULL
+);
+CREATE INDEX IF NOT EXISTS asked_at ON asked (at);
+`;
+const WATCH_PY = `
+"""⟦What happened, how long did it take? Without writing down who asked what.|||Chuyện gì xảy ra, mất bao lâu? Không ghi lại ai hỏi gì.⟧"""
+
+import json
+import time
+from datetime import date
+from math import comb
+
+import psycopg
+
+from answer import answer
+from assistant import BROKEN, Assistant, Reply, Write
+from judge import judge
+from retrieve import Order
+
+NOTE = "INSERT INTO asked (outcome, dropped, quoted, ms) VALUES (%s, %s, %s, %s)"
+
+
+class Watched:
+    def __init__(
+        self, db: psycopg.Connection, order: Order = judge, write: Write = answer
+    ) -> None:
+        self.db = db
+        self.ms: dict[str, float] = {}
+        self.assistant = Assistant(
+            db, self.timed("judge", order), self.timed("answer", write)
+        )
+
+    def timed(self, name: str, step):
+        def with_clock(*args):
+            start = time.perf_counter()
+            try:
+                return step(*args)
+            finally:
+                self.ms[name] = (time.perf_counter() - start) * 1000
+
+        return with_clock
+
+    def reply(self, question: str, day: date, role: str) -> Reply:
+        self.ms.clear()
+        start = time.perf_counter()
+        reply = self.assistant.reply(question, day, role)
+        everything = (time.perf_counter() - start) * 1000
+        self.ms["search"] = everything - sum(self.ms.values())
+        claims = reply.answer.claims
+        quoted = sorted({reply.sources[c.source - 1].id for c in claims})
+        outcome = "answered" if claims else "silent"
+        if reply.answer == BROKEN:
+            outcome = "broken"
+        ms = json.dumps({name: round(x, 1) for name, x in self.ms.items()})
+        self.db.execute(NOTE, [outcome, reply.dropped, quoted, ms])
+        return reply
+
+
+def chance(k: int, n: int, before_k: int, before_n: int) -> float:
+    """⟦how probable are k or more of n if nothing has changed?|||nếu không có gì đổi, xác suất gặp từ k trên n trở lên?⟧"""
+    p = (before_k + 1) / (before_n + 2)
+    return sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k, n + 1))
+`;
+const ANSWER_CACHE_SQL = `
+CREATE TABLE IF NOT EXISTS answer_cache (
+    key   text PRIMARY KEY,
+    reply jsonb NOT NULL,
+    at    timestamptz NOT NULL DEFAULT now()
+);
+`;
+const ANSWER_CACHE_PY = `
+"""⟦The same question again? The same answer, if all else is the same.|||Lại câu đó? Trả lại câu cũ, nếu mọi thứ khác vẫn y nguyên.⟧"""
+
+import hashlib
+import json
+from dataclasses import asdict
+from datetime import date
+
+import psycopg
+
+from answer import SYSTEM, Answer, Claim
+from assistant import BROKEN, Assistant, Reply
+from check import plain
+from sources import Source
+
+VERSION = "SELECT md5(string_agg(fingerprint, '' ORDER BY id)) FROM passages"
+
+
+class Cached:
+    def __init__(self, db: psycopg.Connection, assistant: Assistant) -> None:
+        self.db = db
+        self.assistant = assistant
+        self.hits = 0
+
+    def key(self, question: str, day: date, role: str) -> str:
+        """⟦everything on which the answer depends|||mọi thứ mà câu trả lời phụ thuộc⟧"""
+        (version,) = self.db.execute(VERSION).fetchone()
+        parts = [plain(question).strip(" ?.!"), role, str(day), version, SYSTEM]
+        return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+
+    def reply(self, question: str, day: date, role: str) -> Reply:
+        key = self.key(question, day, role)
+        query = "SELECT reply FROM answer_cache WHERE key = %s"
+        if row := self.db.execute(query, [key]).fetchone():
+            self.hits += 1
+            return from_json(row[0])
+        reply = self.assistant.reply(question, day, role)
+        # ⟦an error is not worth remembering|||lỗi thì không đáng nhớ⟧
+        if reply.answer != BROKEN:
+            self.db.execute(
+                "INSERT INTO answer_cache (key, reply) VALUES (%s, %s) "
+                "ON CONFLICT (key) DO NOTHING",
+                [key, json.dumps(asdict(reply), default=str)],
+            )
+        return reply
+
+
+def from_json(data: dict) -> Reply:
+    claims = tuple(Claim(**c) for c in data["answer"]["claims"])
+    sources = []
+    for s in data["sources"]:
+        days = {
+            name: s[name] and date.fromisoformat(s[name])
+            for name in ("valid_from", "valid_to")
+        }
+        sources.append(Source(**s | days))
+    return Reply(
+        Answer(claims, data["answer"]["missing"]), sources, data["dropped"]
+    )
+`;
+const MORNING_PY = `
+"""⟦The report at half past six: what needs a person today?|||Bản tin sáu rưỡi sáng: hôm nay việc gì cần đến người?⟧"""
+
+import sys
+from datetime import date, datetime, time, timedelta, timezone
+
+import psycopg
+
+from db import connect
+from ending import ending
+from watch import chance
+
+# ⟦the server may live in another time zone, the employees do not|||máy chủ có thể chạy múi giờ khác, nhân viên thì không⟧
+VIET_NAM = timezone(timedelta(hours=7))
+
+COUNTS = """
+SELECT outcome, count(*) FROM asked WHERE at >= %s AND at < %s GROUP BY outcome
+"""
+FIRST_TIME = """
+SELECT DISTINCT id FROM asked, unnest(quoted) AS id
+WHERE at >= %(start)s AND at < %(end)s
+EXCEPT SELECT unnest(quoted) FROM asked WHERE at < %(start)s
+ORDER BY 1
+"""
+
+
+def counts(
+    db: psycopg.Connection, start: datetime, end: datetime
+) -> dict[str, int]:
+    return dict(db.execute(COUNTS, [start, end]).fetchall())
+
+
+def concerns(db: psycopg.Connection, today: date) -> list[str]:
+    """⟦each line is work for somebody; empty: have a coffee|||mỗi dòng là việc cho ai đó; rỗng: đi uống cà phê⟧"""
+    result = []
+    end = datetime.combine(today, time(), VIET_NAM)
+    start, past = end - timedelta(days=1), end - timedelta(days=29)
+    now, before = counts(db, start, end), counts(db, past, start)
+    n, n_before = sum(now.values()), sum(before.values())
+    if n == 0:
+        result.append("nobody asked anything yesterday: is the assistant running?")
+    for name in ("silent", "broken"):
+        k = now.get(name, 0)
+        if k and chance(k, n, before.get(name, 0), n_before) < 0.001:
+            result.append(
+                f"{name}: {k} of {n}, before {before.get(name, 0)} of {n_before}"
+            )
+    for origin, problem in db.execute(
+        "SELECT origin, problem FROM jobs WHERE tries >= 3 ORDER BY origin"
+    ):
+        result.append(f"file is not read: {origin} ({problem})")
+    for id, _, last, follower in ending(db, today):
+        if follower is None:
+            result.append(f"ends on {last} without a successor: {id}")
+    if n_before:
+        period = {"start": start, "end": end}
+        for (id,) in db.execute(FIRST_TIME, period):
+            result.append(f"quoted for the first time: {id}")
+    return result
+
+
+if __name__ == "__main__":
+    today = datetime.now(VIET_NAM).date()
+    if len(sys.argv) > 1:
+        today = date.fromisoformat(sys.argv[1])
+    with connect() as db:
+        lines = concerns(db, today)
+    print("\\n".join(lines) or "nothing needs you today")
+    sys.exit(1 if lines else 0)
+`;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
   'get_model.py': { bai: '0.3', ma: GET_MODEL },
@@ -2413,4 +2724,12 @@ export default {
   'ai_marks.py': { bai: '8.3', ma: AI_MARKS_PY },
   'spoiled.py': { bai: '8.3', ma: SPOILED_PY },
   'evaluate.py': { bai: '8.5', ma: EVALUATE_PY },
+  'jobs.sql': { bai: '9.1', ma: JOBS_SQL },
+  'jobs.py': { bai: '9.1', ma: JOBS_PY },
+  'ending.py': { bai: '9.2', ma: ENDING_PY },
+  'watch.sql': { bai: '9.3', ma: WATCH_SQL },
+  'watch.py': { bai: '9.3', ma: WATCH_PY },
+  'answer_cache.sql': { bai: '9.4', ma: ANSWER_CACHE_SQL },
+  'answer_cache.py': { bai: '9.4', ma: ANSWER_CACHE_PY },
+  'morning.py': { bai: '9.5', ma: MORNING_PY },
 };

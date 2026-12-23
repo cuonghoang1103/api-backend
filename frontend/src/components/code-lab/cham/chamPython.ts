@@ -200,7 +200,7 @@ export async function chamPython(tj: TestsJson, kiem: Kiem[], files: TepMap, onT
         // lỗi nạp (cú pháp, import…) ⇒ mọi kiểm trượt với cùng lý do — như lỗi biên dịch
         const conLai = kiem.slice(idx);
         conLai.forEach((k2, j) => ket(k2, idx + j, { dat: false, thay: loi }));
-        if (/nạp Python|quá 30 giây|máy chấm/.test(loi)) boPhien();
+        if (/nạp (được )?Python|quá 30 giây|máy chấm/.test(loi)) boPhien();
         return out;
       }
     }

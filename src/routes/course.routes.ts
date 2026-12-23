@@ -4,6 +4,7 @@ import multer from 'multer';
 import type { Prisma } from '@prisma/client';
 import path from 'path';
 import { moTaBaiEn, themMoTaEn } from '../services/course/moTaEn.js';
+import { layMuc, type HienMuc } from '../services/nguoiDung/mucHoSo.js';
 import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -1854,7 +1855,8 @@ router.get('/:id/reviews', optionalAuth, async (req, res: Response<ApiResponse>,
       orderBy: { createdAt: 'desc' },
       take: 100,
     });
-    res.json({ success: true, data: reviews.map(serializeReview) });
+    const muc = await layMuc(reviews.map((r) => r.userId)).catch(() => new Map<number, HienMuc>());
+    res.json({ success: true, data: reviews.map((r) => ({ ...serializeReview(r), ...muc.get(r.userId) })) });
   } catch (error) { next(error); }
 });
 

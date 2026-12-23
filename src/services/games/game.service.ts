@@ -11,6 +11,7 @@
  * the enforcement point.
  */
 import type { Prisma } from '@prisma/client';
+import { ganMuc } from '../nguoiDung/mucHoSo.js';
 import { prisma } from '../../config/database.js';
 import { AppError } from '../../middleware/errorHandler.js';
 
@@ -229,7 +230,9 @@ export async function leaderboardForGame(gameId: number, limit = 20) {
     take: Math.min(100, Math.max(1, limit)),
     select: { id: true, score: true, playedAt: true, userId: true, user: leaderUserSelect },
   });
-  return rows.map((r, i) => toLeaderEntry(r as LeaderRow, i + 1));
+  const ds = rows.map((r, i) => toLeaderEntry(r as LeaderRow, i + 1));
+  await ganMuc(ds.map((d) => d.player));
+  return ds;
 }
 
 /** Top scores across every game — the portal teaser. */
@@ -244,7 +247,9 @@ export async function leaderboardGlobal(limit = 5) {
       game: { select: { id: true, slug: true, title: true, titleVi: true } },
     },
   });
-  return rows.map((r, i) => ({ ...toLeaderEntry(r as unknown as LeaderRow, i + 1), game: r.game }));
+  const ds = rows.map((r, i) => ({ ...toLeaderEntry(r as unknown as LeaderRow, i + 1), game: r.game }));
+  await ganMuc(ds.map((d) => d.player));
+  return ds;
 }
 
 /**

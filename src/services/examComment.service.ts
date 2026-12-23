@@ -18,6 +18,7 @@
  * lời CuongMini vào đây, đánh dấu isAi=true — xem postAiAnswerComment(),
  * gọi từ examTutor.service.ts sau mỗi lượt AI trả lời thành công.
  */
+import { ganMuc, type HienMuc } from './nguoiDung/mucHoSo.js';
 import { createHash, createHmac } from 'node:crypto';
 import { config } from '../config/env.js';
 import { prisma } from '../config/database.js';
@@ -51,7 +52,7 @@ function promptHash(prompt: string): string {
   return createHash('sha256').update(normalizePrompt(prompt)).digest('hex');
 }
 
-function authorShape(u: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null }) {
+function authorShape(u: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null }): typeof u & HienMuc {
   return { id: u.id, username: u.username, displayName: u.displayName, fullName: u.fullName, avatarUrl: u.avatarUrl };
 }
 
@@ -78,7 +79,7 @@ export async function listComments(questionId: number) {
       },
     },
   });
-  return rows.map((c) => ({
+  const ds = rows.map((c) => ({
     id: c.id, content: boKhoa(c.content), isAi: c.isAi, isEdited: c.isEdited, likesCount: c.likesCount,
     createdAt: c.createdAt, author: authorShape(c.user),
     replies: c.replies.map((r) => ({
@@ -86,6 +87,8 @@ export async function listComments(questionId: number) {
       createdAt: r.createdAt, author: authorShape(r.user),
     })),
   }));
+  await ganMuc(ds.flatMap((c) => [c, ...c.replies]).filter((c) => !c.isAi).map((c) => c.author));
+  return ds;
 }
 
 async function createCommentInternal(questionId: number, userId: number, content: string, parentId: number | null | undefined, isAi: boolean) {
@@ -109,7 +112,9 @@ async function createCommentInternal(questionId: number, userId: number, content
     },
     include: { user: { select: AUTHOR_SELECT } },
   });
-  return { id: created.id, content: created.content, isAi: created.isAi, isEdited: created.isEdited, likesCount: created.likesCount, createdAt: created.createdAt, author: authorShape(created.user), replies: [] as unknown[] };
+  const author = authorShape(created.user);
+  if (!isAi) await ganMuc([author]);
+  return { id: created.id, content: created.content, isAi: created.isAi, isEdited: created.isEdited, likesCount: created.likesCount, createdAt: created.createdAt, author, replies: [] as unknown[] };
 }
 
 export async function createComment(questionId: number, userId: number, content: string, parentId?: number | null) {

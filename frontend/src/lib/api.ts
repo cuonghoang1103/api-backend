@@ -1,4 +1,5 @@
 import { dangXemTiengAnh, ghepSongNguKhoa } from '@/lib/songNguKhoa';
+import type { CoMuc } from '@/components/nguoi-dung/muc';
 import axios, { type AxiosError, type AxiosInstance } from 'axios';
 import { lamMoiPhien, xuLyHetPhien } from '@/lib/hetPhien';
 import { baoNhacTuPhanHoi, vaiChoUrl } from './work-vai';
@@ -1919,7 +1920,7 @@ export interface ExamQuestionComment {
   isEdited: boolean;
   likesCount: number;
   createdAt: string;
-  author: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null };
+  author: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null } & CoMuc;
   replies: ExamQuestionComment[];
 }
 
@@ -3146,6 +3147,8 @@ export interface ServerPreferences {
     reduceMotion: boolean;
     /** Hiện bong bóng trợ lý AI nổi. Máy chủ CŨ không trả trường này ⇒ tuỳ chọn. */
     hienTroLy?: boolean;
+    /** Hiệu ứng khung ảnh + tên của chính mình. Máy chủ cũ không trả ⇒ coi là bật. */
+    hieuUngTen?: boolean;
   };
   /** Academy onboarding (robot): FPTU student? which major? which combo?
    *  Mirrors `academy` in the backend's userPreferences.service.ts. */
@@ -4369,7 +4372,7 @@ export interface TechTrendComment {
   isEdited: boolean;
   createdAt: string;
   updatedAt: string;
-  author: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null };
+  author: { id: number; username: string; displayName: string | null; fullName: string | null; avatarUrl: string | null } & CoMuc;
   replies: TechTrendComment[];
 }
 

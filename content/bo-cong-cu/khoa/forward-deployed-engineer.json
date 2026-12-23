@@ -7,7 +7,7 @@
     {
       "id": "python",
       "muc": "ngay",
-      "soBai": 42,
+      "soBai": 51,
       "ghiChu": {
         "vi": "Mọi lab dùng Python 3.9 trở lên và thư viện có sẵn, không phải cài thêm gói nào.",
         "en": "Every lab uses Python 3.9 or newer and its standard library, with no extra packages."
@@ -16,7 +16,7 @@
     {
       "id": "vscode",
       "muc": "ngay",
-      "soBai": 33,
+      "soBai": 42,
       "tuyChon": true,
       "ghiChu": {
         "vi": "Để mở thư mục của khách và viết các tệp Python, SQL. Trình soạn thảo nào cũng được.",

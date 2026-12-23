@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE Chương 6 — nhật ký ghi câu nháp mà không ai thấy; trang chạy sai khi máy chủ để giờ UTC (FDEGIO2312)
+- **Triệu chứng:** trợ lý đang tắt mà nhật ký vẫn ghi `nhap`, báo cáo đếm thành "câu nháp bị sửa"; đặt `TZ=UTC` thì danh sách phiếu trống, buổi chiều 5 phiếu hiện "còn ở kho" dù đã giao, không dòng lỗi nào.
+- **Nguyên nhân:** `kho_duyet.py › gui()` lấy `nhap` từ bảng phiếu thay vì từ lần mở; CSDL ghi giờ Việt Nam không kèm múi giờ, còn mã dùng giờ của máy.
+- **Cách sửa:** bản 1.1 đọc `co_nhap` của lần mở gần nhất, bản 1.2 thêm `dong_ho.py` (đặt giờ Việt Nam, sai giờ thì không chạy). Cố ý giữ lỗi ở Chương 6 để bài 8.4 và 8.8 dạy cách tìm; bài nói rõ lỗi có từ Chương 6.
+- **Ảnh hưởng:** phần mềm mẫu của khoá, chưa lên web.
+- **Bài học:** hỏi "tuần sau nhật ký kể thế nào"; thử mọi chương trình với `TZ=UTC`; tín hiệu "0 phiếu chờ" cũng là màu xanh khi chẳng có gì chạy.
+
 ### 23/12/2026 — Khoá FDE Chương 7 — phần khoá rò vào bộ luật, và kết tội người chấm máy quá sớm (FDERO2312)
 - **Triệu chứng:** luật chấm không để lọt câu hỏng nào ở phần khoá; bài kết luận AI chấm "vô dụng" vì kappa 0,00.
 - **Nguyên nhân:** hai mẫu "chậm", "hẹn giao nhiều" trong `cham_luat.py` được viết sau khi đọc phiếu 6002 của phần khoá; bản hướng dẫn chấm không ghi tiêu chí mà người soạn dùng trong đầu.

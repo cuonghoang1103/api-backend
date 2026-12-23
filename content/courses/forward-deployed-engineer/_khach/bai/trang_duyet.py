@@ -7,13 +7,14 @@ from tu_dung import xet_tu_dung
 # Đăng nhập giả để tập. Ngoài đời, tên người dùng lấy từ phiên đăng nhập của khách (bài 4.5), KHÔNG lấy từ trình duyệt gửi lên.
 NGUOI = {'linh': {'ten': 'Linh', 'nhom': ['cskh'], 'dang_lam': True}, 'phuc': {'ten': 'Phúc', 'nhom': ['cskh'], 'dang_lam': True},
          'hanh': {'ten': 'Hạnh', 'nhom': ['cskh', 'cskh-truong-nhom'], 'dang_lam': True}, 'khoa': {'ten': 'Khoa', 'nhom': ['it'], 'dang_lam': True}}
-DAU, NHANH = datetime.fromisoformat(os.environ.get('GIO_DAU', '2026-11-24 10:36:00')).timestamp(), float(os.environ.get('NHANH', '1'))
+GIO_DAU, NHANH = os.environ.get('GIO_DAU', '2026-11-24 10:36:00'), float(os.environ.get('NHANH', '1'))
+DAU = time.time() if GIO_DAU == 'bay-gio' else datetime.fromisoformat(GIO_DAU).timestamp()
 CONG = int(os.environ.get('CONG', '8098'))
 CHUONG = 300                                               # giây: phiếu chờ quá mức này thì kêu
 bat_dau = time.monotonic()
 
 def bay_gio():
-    """Đồng hồ tập: ngày 24/11, chạy từ GIO_DAU. NHANH=60 thì một giây là một phút."""
+    """Đồng hồ tập: ngày 24/11, chạy từ GIO_DAU. NHANH=60 thì một giây là một phút. GIO_DAU=bay-gio là giờ thật."""
     return DAU + (time.monotonic() - bat_dau) * NHANH
 
 class Trang(BaseHTTPRequestHandler):
@@ -31,7 +32,7 @@ class Trang(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ('/', '/trang.js'):
             ten = 'trang.html' if self.path == '/' else 'trang.js'
-            with open(ten, 'rb') as f:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ten), 'rb') as f:          # nằm cạnh chương trình, không nằm cạnh dữ liệu
                 return self.tra(200, f.read(), 'text/html' if ten.endswith('html') else 'text/javascript')
         self.lam({})
 

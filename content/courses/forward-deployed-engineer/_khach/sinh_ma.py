@@ -15,7 +15,8 @@ for f in sorted(os.listdir(f'{GOC}/bai')):
     p = f'{GOC}/bai/{f}'; CODE[f] = open(p, encoding='utf-8').read().rstrip()
     if f.endswith(('.py', '.csv', '.html', '.js')): shutil.copy(p, K)
 CAN_MAY = {'do_api.py', 'gui_ngay_tho.py', 'gui_an_toan.py', 'hoi_su_kien.py', 'hang_doi.py', 'odoo_jira.py', 'dong_bo.py'}
-KHONG_CHAY = {'chi-doc.sql', 'ke_toan.py', 'mo_hinh.py', 'kho_duyet.py', 'trang_duyet.py', 'vi_sao.py', 'bo_mau.py', 'bo_nhap.py', 'soan_nhap_2.py', 'thong_ke.py'}
+KHONG_CHAY = {'chi-doc.sql', 'ke_toan.py', 'mo_hinh.py', 'kho_duyet.py', 'trang_duyet.py', 'vi_sao.py', 'bo_mau.py', 'bo_nhap.py', 'soan_nhap_2.py', 'thong_ke.py',
+              'hoi_may.py', 'dong_goi.py', 'cai_dat.py', 'van_hanh.py', 'cat_csdl.py', 'soan_ngay.py', 'phieu_doi.py', 'thu_so_tay.py', 'thu_nhat_ky.py', 'dong_ho.py', 'su_co.py'}      # Chương 8: sinh_8.py chạy
 MCP = [{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'thu', 'version': '1'}}}, {'jsonrpc': '2.0', 'method': 'notifications/initialized'},
        {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'}, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': 'tra_don', 'arguments': {'ma': 'CT120750', 'luc': '2026-11-24 13:41:08'}}}]
 def cong_trong():
@@ -45,6 +46,8 @@ os.environ['LLM_MODEL'] = 'claude-sonnet-5-6'; OUT['do_khoa_sonnet'] = chay_may(
 # phần mềm ngoài: chạy tay một lần, lưu câu trả lời thật ở that/, ở đây chỉ kiểm nó còn khớp với chương trình
 OUT['mcp_that'] = open(f'{GOC}/that/mcp-inspector-2.13.0.txt', encoding='utf-8').read().rstrip()
 assert json.loads(OUT['mcp_that'])['content'] == json.loads(OUT['mcp_tra_don.py'].split('\n')[-1])['result']['content'], 'chạy lại mcp inspector'
+import sinh_8; OUT.update(sinh_8.chay(K)); OUT['8_may_linux'] = open(f'{GOC}/that/may-linux.txt', encoding='utf-8').read().split('1. hoi_may.py\n')[1].split('\n   (')[0]
+CODE['SO-TAY-VAN-HANH.md'] = open(f'{GOC}/bai/SO-TAY-VAN-HANH.md', encoding='utf-8').read().rstrip()
 CODE['tai-lieu-api-2016.md'] = open(f'{GOC}/phat/ke-toan/tai-lieu-api-2016.md', encoding='utf-8').read().rstrip()
 for f in CODE:
     if f.endswith(('.py', '.csv', '.html', '.js')): os.remove(f'{K}/{f}')

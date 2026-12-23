@@ -159,6 +159,18 @@ for ten, k in (('Bắc', 'bac'), ('Nam', 'nam'), ('Đông', 'dong')): S[f'b1_{k}
 S['kl_do'], S['kl_lo'], S['kl_hi'] = (int(x) for x in re.search(r'(\d+)/100: tỷ lệ thật nằm trong khoảng (\d+)% tới (\d+)%', OUT['loi_dat.py']).groups()); S['r_luat'] = int(re.search(r'bản 1  chỉ luật +precision +100%  recall +(\d+)%', OUT['loi_dat.py'])[1]); S['cua_tran'] = int(re.search(r'trần (\d+)%', OUT['cua.py'])[1]); S['cua_tinh_co'] = int(re.search(r'tình cờ mà được vậy: (\d+)%', OUT['cua.py'])[1])
 S['b2_dong_sai'] = next(round(int(d[2]) * float(d[3]) / 100) for d in bc if d[:2] == ['Đông', 'tuần 2'])
 S['l3_nghi'] = int(re.search(r'(\d+) trong \d+ câu có ít nhất', OUT['cham_ban_3.py'])[1])
+# chương 8
+for k, i in (('v_ngam_cau', 1), ('v_ngam_sai', 2)): S[k] = int(re.search(r'Cộng: (\d+) câu nháp, (\d+) câu', OUT['chay_ngam.py'])[i])
+S['v_ngam_pct'], S['v_ngam_cao'] = (int(x) for x in re.search(r'sai (\d+)%, xấu nhất cũng (\d+)%', OUT['chay_ngam.py']).groups())
+S['v_den'], S['v_den_chieu'] = (int(x) for x in re.findall(r'đã có (\d+) phiếu', OUT['8_su_co'])); S['v_hien_chieu'] = int(re.findall(r'hiện (\d+) phiếu\.', OUT['8_su_co'])[1]); S['v_sai'] = int(re.search(r'từng phiếu: (\d+)', OUT['8_su_co'])[1]); assert re.findall(r'hiện (\d+) phiếu\.', OUT['8_su_co'])[0] == '0'
+S['v_dong_phut'] = int(re.search(r'Đông (\d+) phút', OUT['giam_sat.py'])[1]); S['v_tep'], S['v_kb'] = (int(x) for x in re.search(r'(\d+) tệp, (\d+) KB', OUT['8_goi_1_0']).groups()); S['v_khoa_hong'] = int(re.search(r'hỏng (\d+) trên', OUT['doi_khoa.py'])[1])
+S['v_sdt_sot'] = int(re.search(r'cotrang.db.* (\d+) số điện thoại', OUT['tim_con_sot.py'])[1]); import bisect; S['v_tuoi'] = 0
+for kho_ in ('Bắc', 'Nam', 'Đông'):                       # ba tuần cuối, giờ làm: quãng im lặng dài nhất của một kho
+    v_ = [f(x[0]) for x in q('SELECT at FROM scan_events WHERE depot = ? ORDER BY at', kho_)]
+    for n_ in range(9, 29):
+        for p_ in range(9 * 60, 17 * 60, 15):
+            t_ = datetime(2026, 11, n_) + timedelta(minutes=p_)
+            if t_.weekday() < 6: S['v_tuoi'] = max(S['v_tuoi'], round((t_ - v_[bisect.bisect_right(v_, t_) - 1]).total_seconds() / 60))
 S['chuot_phut'] = round(S['d_phieu'] * 4 * 3 / 60); S['chuot_tuan'] = round(S['d_phieu'] * 4 * 3 / 60 * 6)
 S['hd_thu_lai'] = int(re.search(r'một lần: (\d+)', OUT['hang_doi.py'])[1]); S['db_don'] = int(re.search(r'khớp +(\d+)', OUT['dong_bo.py'])[1])
 with open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_so.mjs', 'w', encoding='utf-8') as o:

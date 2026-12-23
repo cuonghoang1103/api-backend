@@ -22,6 +22,7 @@
  *   thu-tu    số deck = số chương dò được                                 ⇒ ghép theo thứ tự
  *   uoc-luong không dò được                                                ⇒ rải đều theo thứ tự, GHI RÕ là ước lượng
  */
+import { suaVoMa } from './_vo-ma.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -432,8 +433,10 @@ async function main() {
     const nguonKho = (f) => (fs.existsSync(path.join(KHO, ma, f)) ? path.join(KHO, ma, f) : (syl.thamKhao ? path.join(KHO, syl.thamKhao.ma, f) : path.join(KHO, ma, f)));
     const fMap = nguonKho('slide-map.json');
     const map = fs.existsSync(fMap) ? JSON.parse(fs.readFileSync(fMap, 'utf8')) : null;
+    for (const d of map?.decks || []) { d.ten = suaVoMa(d.ten); d.file = suaVoMa(d.file); } // tên tệp nén trên Mac hay bị vỡ dấu (MLN122)
     const fMuc = nguonKho('muc-luc.json');
     const mucLuc = fs.existsSync(fMuc) ? JSON.parse(fs.readFileSync(fMuc, 'utf8')) : null;
+    for (const f of mucLuc?.file || []) f.duongDan = suaVoMa(f.duongDan);
     const spec = (await import(path.resolve(fMon))).default;
     const { sections, bao: b } = dungKhoa(ma, syl, map, mucLuc);
     if (!sections.length) { console.log(`  – ${ma}: ${b.loi}`); continue; }

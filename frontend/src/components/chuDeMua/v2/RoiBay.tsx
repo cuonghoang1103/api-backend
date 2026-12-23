@@ -1,11 +1,13 @@
 'use client';
 /**
- * Cánh hoa, lá, kẹo rơi (24/12/2026). Lớp xa: một canvas vẽ sẵn trôi chậm (tuyetRoi.ts). Lớp gần: bốn hình, mỗi hình một thẻ nhỏ tự chao và lật
- * bằng hoạt ảnh `transform` của trình duyệt, bước 20 lần/giây. Không có vòng lặp JavaScript. Lớp gần rơi ở hai lề, giữa cột chữ thì thưa và nhạt.
+ * Cánh hoa, lá, kẹo rơi, bong bóng nước bay lên (24/12/2026). Gần như tất cả nằm trong MỘT canvas vẽ sẵn, trôi bằng một hoạt ảnh của trình duyệt
+ * (tuyetRoi.ts), cộng hai hình rời tự chao và lật cho sống động. Mỗi lớp cử động thêm là thêm việc cho luồng chính (đo 24/12: 14 hình rời tốn 0,8 điểm), nên
+ * đừng tăng số hình rời. Rê chuột trúng hình nào trong canvas thì xoá đúng hình đó khỏi canvas, thay bằng một thẻ bay đi rồi tan (bong bóng thì vỡ), ít giây sau
+ * hình trở lại: lúc không ai đụng tới thì không tốn gì.
  */
 import { useEffect, useRef } from 'react';
 import { ngau, TAU } from './tuyetDong';
-import { chayLopRoi, veLopRoi } from './tuyetRoi';
+import { LOP_ROI, chayLopRoi, veLopRoi } from './tuyetRoi';
 import { dat, layHinh, type Hinh } from './hinhVat';
 import s from './muaV2.module.css';
 
@@ -13,25 +15,34 @@ const NHIP = 20;
 export default function RoiBay({ hinh, co, it, cham, len = false }: { hinh: readonly Hinh[]; co: number; it: boolean; cham: number; /** bay ngược lên, chạm vào là vỡ: bong bóng nước */ len?: boolean }) {
   const goc = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const e = goc.current; if (!e) return; let huy: Array<() => void> = [], hen: ReturnType<typeof setTimeout> | undefined;
+    const e = goc.current; if (!e) return; let huy: Array<() => void> = [], hen: ReturnType<typeof setTimeout> | undefined; const henVe = new Set<ReturnType<typeof setTimeout>>(), lop = it ? 1 : 0, L = LOP_ROI[lop];
+    let xa: HTMLCanvasElement, w = 0, h = 0; const mat = new Map<number, Array<[number, number]>>(), vang = new Set<number>();
+    /** Hình trong canvas: to hơn ở hai lề, nhỏ và nhạt ở cột chữ. */
+    const kieu = (x: number, i: number) => { const u = x / w, le = u < 0.17 || u > 0.83; return { cs: co * (le ? 0.7 + 0.5 * ngau(i, 61) : 0.42 + 0.3 * ngau(i, 61)), mo: le ? 0.9 : 0.5 }; };
+    const ve1 = (c: CanvasRenderingContext2D, x: number, y: number, i: number) => { const k = kieu(x, i); c.globalAlpha = k.mo; dat(c, layHinh(hinh, i * 3, co), x, y, k.cs, len ? 0 : ngau(i, 62) * TAU, len ? 1 : 0.5 + 0.5 * ngau(i, 63)); };
+    const roiRa = (i: number, cs: number) => { const g = layHinh(hinh, i, co), v = document.createElement('canvas'); v.width = g.width; v.height = g.height; v.getContext('2d')!.drawImage(g, 0, 0); v.style.cssText = `width:${cs}px;height:${cs}px`; return v; };
     const dung = () => {
-      huy.forEach((f) => f()); e.replaceChildren(); const w = window.innerWidth, h = window.innerHeight, xa = document.createElement('canvas'); e.append(xa);
-      veLopRoi(xa, w, h, it ? 1 : 0, false, (c, x, y, i) => dat(c, layHinh(hinh, i * 3, co), x, y, co * (0.45 + 0.5 * ngau(i, 61) ** 2), ngau(i, 62) * TAU, 0.5 + 0.5 * ngau(i, 63))); huy = [chayLopRoi(xa, h, it ? 1 : 0, cham, len)];
-      const n = Math.round((it ? 2 : 4) * Math.min(1, Math.max(0.5, w / 1300))); // mỗi hình là một hoạt ảnh: khung chính nào của trang cũng phải duyệt qua, đo 24/12: 14 hình tốn 0,8 điểm luồng chính, tỉ lệ thuận
-      for (let i = 0; i < n; i++) {
-        const a = ngau(i, 71), le = i !== 3, x0 = le ? (a < 0.5 ? a * 2 * w * 0.17 : w * (0.83 + (a - 0.5) * 0.34)) : w * (0.2 + 0.6 * a), cs = co * (0.8 + 0.5 * ngau(i, 72)), giay = Math.round((15 + 11 * ngau(i, 73)) * cham), bien = 26 + 40 * ngau(i, 74), vong = 2 + Math.floor(ngau(i, 75) * 2), chieu = ngau(i, 76) > 0.5 ? 1 : -1;
-        const g = layHinh(hinh, i, co), v = document.createElement('canvas'); v.width = g.width; v.height = g.height; v.getContext('2d')!.drawImage(g, 0, 0); v.style.cssText = `width:${cs}px;height:${cs}px;left:${x0 - cs / 2}px;top:${-cs}px;opacity:${le ? 0.95 : w < 700 ? 0.4 : 0.5}`; e.append(v);
+      huy.forEach((f) => f()); henVe.forEach(clearTimeout); henVe.clear(); mat.clear(); vang.clear(); e.replaceChildren(); w = window.innerWidth; h = window.innerHeight; xa = document.createElement('canvas'); e.append(xa);
+      veLopRoi(xa, w, h, lop, false, (c, x, y, i) => { mat.set(i, [...(mat.get(i) ?? []), [x, y]]); ve1(c, x, y, i); }); huy = [chayLopRoi(xa, h, lop, cham, len)];
+      for (let i = 0; i < (it || w < 700 ? 1 : 2); i++) {
+        const cs = co * (0.95 + 0.35 * ngau(i, 72)), giay = Math.round((15 + 11 * ngau(i, 73)) * cham), bien = 26 + 40 * ngau(i, 74), vong = 3, chieu = i ? -1 : 1, v = roiRa(i, cs); v.style.left = `${(i ? w * 0.9 : w * 0.07) - cs / 2}px`; v.style.top = `${-cs}px`; e.append(v);
         const k = Array.from({ length: vong * 4 + 1 }, (_, j) => { const p = j / (vong * 4), q = (j * Math.PI) / 2; return { transform: `translate3d(${(Math.sin(q) * bien + chieu * p * 60).toFixed(1)}px, ${((h + cs * 2) * ((len ? 1 - p : p) + 0.018 * Math.cos(q * 2) * (j && p < 1 ? 1 : 0))).toFixed(1)}px, 0) rotate(${len ? 0 : (chieu * p * 300 + Math.sin(q) * 46).toFixed(0)}deg) scaleX(${len ? 1 : (0.45 + 0.55 * Math.abs(Math.cos(q * 0.5 + i))).toFixed(2)})` }; });
         const an = v.animate(k, { duration: giay * 1000, delay: -ngau(i, 77) * giay * 1000, iterations: Infinity, easing: `steps(${giay * NHIP})` }); huy.push(() => an.cancel());
       }
     };
-    // Vung chuột qua thì cánh hoa, lá gần đó bị thổi dạt đi rồi trôi về; dùng thuộc tính `translate` nên cộng với hoạt ảnh rơi, không phải dừng nó.
-    let luc = 0, x0 = 0, y0 = 0; const thoi = (ev: PointerEvent) => {
-      if (ev.pointerType === 'touch' || ev.timeStamp - luc < 70) return; const dt = ev.timeStamp - luc, vx = (ev.clientX - x0) / dt, vy = (ev.clientY - y0) / dt; luc = ev.timeStamp; x0 = ev.clientX; y0 = ev.clientY; const v = Math.hypot(vx, vy); if (!len && (dt > 400 || v < 0.45)) return;
-      for (const el of e.children) { if (el === e.firstElementChild || !(el instanceof HTMLElement)) continue; const b = el.getBoundingClientRect(), d = Math.hypot(b.left + b.width / 2 - x0, b.top + b.height / 2 - y0); if (len) { if (d > b.width / 2 + 9 || el.dataset.ve) continue; el.style.transition = 'scale 0.16s ease-out, opacity 0.16s'; el.style.scale = '1.7'; const mo = el.style.opacity; el.style.opacity = '0'; el.dataset.ve = String(setTimeout(() => { el.style.transition = 'opacity 0.8s'; el.style.scale = '1'; el.style.opacity = mo; delete el.dataset.ve; }, 2600)); continue; }
-        if (d > 84) continue; const k = Math.min(2.4, v) * (1 - d / 120) * 62; el.style.transition = 'translate 0.7s cubic-bezier(0.1, 0.7, 0.3, 1)'; el.style.translate = `${((vx / v) * k).toFixed(0)}px ${((vy / v) * k - 18).toFixed(0)}px`; clearTimeout(Number(el.dataset.ve)); el.dataset.ve = String(setTimeout(() => { el.style.transition = 'translate 3.4s ease-in-out'; el.style.translate = '0px 0px'; }, 760)); }
-    }; window.addEventListener('pointermove', thoi, { passive: true });
-    const khiCo = () => { clearTimeout(hen); hen = setTimeout(dung, 220); }; dung(); window.addEventListener('resize', khiCo); return () => { clearTimeout(hen); window.removeEventListener('pointermove', thoi); window.removeEventListener('resize', khiCo); huy.forEach((f) => f()); };
+    let luc = 0, x0 = 0, y0 = 0;
+    const re = (ev: PointerEvent) => {
+      const dt = ev.timeStamp - luc; if (dt < 60) return; const vx = (ev.clientX - x0) / dt, vy = (ev.clientY - y0) / dt, v = Math.hypot(vx, vy); luc = ev.timeStamp; x0 = ev.clientX; y0 = ev.clientY; if (!len && (dt > 400 || v < 0.3)) return;
+      const p = xa?.getAnimations()[0]?.effect?.getComputedTiming().progress; if (p == null) return; const gx = (L.lech > 0 ? -Math.abs(L.lech) : 0) + L.lech * p, gy = -h * (1 - p), R = len ? 5 : 26, c = xa.getContext('2d'); if (!c) return;
+      for (const [i, ds] of mat) {
+        if (vang.has(i)) continue; const q = ds.find(([x, y]) => Math.hypot(x + gx - x0, y + gy - y0) < R + co * 0.6); if (!q) continue; vang.add(i); const { cs, mo } = kieu(q[0], i), r = cs * 0.72 + 1; for (const [x, y] of ds) c.clearRect(x - r, y - r, r * 2, r * 2);
+        const t = roiRa(i * 3, cs), sx = q[0] + gx - cs / 2, sy = q[1] + gy - cs / 2; t.style.left = `${sx}px`; t.style.top = `${sy}px`; t.style.opacity = String(mo); e.append(t); const k = Math.min(2.2, v) * 70 + 16, dx = v ? (vx / v) * k : 0, dy = v ? (vy / v) * k : 0;
+        t.animate(len ? [{ transform: 'scale(1)', opacity: mo }, { transform: 'scale(1.7)', opacity: 0 }] : [{ transform: 'none', opacity: mo }, { transform: `translate(${dx.toFixed(0)}px, ${(dy - 24).toFixed(0)}px) rotate(${dx > 0 ? 260 : -260}deg)`, opacity: mo, offset: 0.45, easing: 'ease-in' }, { transform: `translate(${(dx * 1.35).toFixed(0)}px, ${(dy + 46).toFixed(0)}px) rotate(${dx > 0 ? 420 : -420}deg)`, opacity: 0 }], { duration: len ? 170 : 1500, easing: 'cubic-bezier(0.1, 0.7, 0.3, 1)', fill: 'both' }).onfinish = () => t.remove();
+        const ht = setTimeout(() => { henVe.delete(ht); vang.delete(i); for (const [x, y] of ds) ve1(c, x, y, i); }, 3200 + ngau(i, 78) * 2600); henVe.add(ht);
+      }
+    };
+    const khiCo = () => { clearTimeout(hen); hen = setTimeout(dung, 220); }; dung(); window.addEventListener('resize', khiCo); window.addEventListener('pointermove', re, { passive: true });
+    return () => { clearTimeout(hen); henVe.forEach(clearTimeout); window.removeEventListener('pointermove', re); window.removeEventListener('resize', khiCo); huy.forEach((f) => f()); };
   }, [hinh, co, it, cham, len]);
   return <div ref={goc} className={s.roi} aria-hidden="true" />;
 }

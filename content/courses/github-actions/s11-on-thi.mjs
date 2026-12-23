@@ -37,9 +37,9 @@ export default {
 <li><strong>Keep it safe</strong>: secrets, token permissions, OIDC (Chapter 6).</li>
 <li><strong>Fix it when it is red, ship it, and diagnose production</strong> (Chapters 8–10).</li>
 </ol>
-${slide('ga-11', 2, 'Nửa khoá đầu là năm năng lực, không phải mười chương rời')}
+${slide('ga-11', 2, 'The first half of the course is five skills, not ten separate chapters')}
 <p>The second picture is the one worth keeping in your head during an interview or an incident. A single run of a workflow passes through eight "boxes" in order, and each box is the subject of one chapter. When something goes wrong, the first useful question is not "how do I fix it?" but "<em>which box did it go wrong in?</em>" — because each box has its own evidence and its own tools.</p>
-${slide('ga-11', 3, 'Một lần chạy đi qua tám ô — mỗi ô là một chương')}
+${slide('ga-11', 3, 'One run passes through eight boxes, each one a chapter')}
 <table>
 <thead><tr><th>Box</th><th>What happens there</th><th>Where the evidence is</th><th>Chapter</th></tr></thead>
 <tbody>
@@ -56,7 +56,7 @@ ${slide('ga-11', 3, 'Một lần chạy đi qua tám ô — mỗi ô là một c
 
 <h3>Skill → chapter: what to revise for which job</h3>
 <p>Interviewers do not ask "what is in Chapter 5". They ask "our CI takes twelve minutes, what would you do?" This table turns the course around: start from the skill, find the chapter, and check that you have the <em>evidence</em> — a number you measured or a run you read — not just the definition.</p>
-${slide('ga-11', 4, 'Muốn làm được việc này thì ôn chương nào')}
+${slide('ga-11', 4, 'To be able to do this, review which chapter')}
 <table>
 <thead><tr><th>Skill a team expects</th><th>Chapter</th><th>The evidence you already have</th></tr></thead>
 <tbody>
@@ -151,7 +151,7 @@ ${slide('ga-11', 4, 'Muốn làm được việc này thì ôn chương nào')}
 <p>The columns above are the <em>habits</em>. This section is the <em>content</em>: for each chapter, the few facts that are worth remembering a year from now, the one trap that catches most people, and one real run you can open to see it happen. Every number here was measured in that chapter — on this repository or on the public sandbox <a href="https://github.com/cuonghoang1103/ga-san-tap" target="_blank" rel="noopener">cuonghoang1103/ga-san-tap</a> — so if a number surprises you, the chapter shows how it was measured.</p>
 
 <h3>Chapter 1 — the workflow file, and the traps that come from YAML</h3>
-${slide('ga-11', 5, 'Ch 1 — YAML đọc khác bạn nghĩ; trigger là một chính sách')}
+${slide('ga-11', 5, 'Ch 1: YAML does not read the way you think; a trigger is a policy')}
 <ul>
 <li>A workflow answers four questions: WHEN (<code>on:</code>), WHAT (<code>jobs:</code>), WHERE (<code>runs-on:</code>), HOW (<code>steps:</code> with <code>uses:</code> or <code>run:</code>).</li>
 <li>YAML (the file format) reads differently from your eyes: unquoted <code>18.20</code> becomes the number <code>18.2</code> and installs Node 18.2.0 without any error; <code>run: &gt;</code> folds two lines into ONE command, so the second command silently disappears (<a href="https://github.com/cuonghoang1103/ga-san-tap/actions/runs/35986150275" target="_blank" rel="noopener">run 35986150275</a>, job <code>gap-dong</code>). Quote every version, use <code>|</code> for multi-line scripts.</li>
@@ -162,7 +162,7 @@ ${slide('ga-11', 5, 'Ch 1 — YAML đọc khác bạn nghĩ; trigger là một c
 </ul>
 
 <h3>Chapter 2 — jobs, runners, and the machines that sit waiting</h3>
-${slide('ga-11', 6, 'Ch 2 — Mỗi job là một cỗ máy mới; needs: là thứ tự duy nhất')}
+${slide('ga-11', 6, 'Ch 2: each job is a new machine; needs: is the only order there is')}
 <ul>
 <li>Every job gets a fresh machine: 8 jobs used 6 runner IDs (the 2 skipped jobs never asked for one). Nothing crosses a job boundary by itself — not files, not <code>node_modules</code>, not environment variables.</li>
 <li><code>needs:</code> is the only ordering tool. A value travels in four hops: <code>$GITHUB_OUTPUT</code> → a step with an <code>id</code> → the job’s <code>outputs:</code> → <code>needs.&lt;job&gt;.outputs</code>. A wrong name gives an empty string, not an error.</li>
@@ -173,7 +173,7 @@ ${slide('ga-11', 6, 'Ch 2 — Mỗi job là một cỗ máy mới; needs: là th
 </ul>
 
 <h3>Chapter 3 — expressions, contexts, and when things exist</h3>
-${slide('ga-11', 7, 'Ch 3 — Biểu thức được thay thành chữ TRƯỚC khi shell tồn tại')}
+${slide('ga-11', 7, 'Ch 3: expressions are replaced by text BEFORE the shell exists')}
 <ul>
 <li><code>&#36;{{ }}</code> is replaced by text <em>before</em> the shell exists; the shell only ever sees the finished script. That is why untrusted values (PR titles, branch names) must go through <code>env:</code> and be read as <code>"$VAR"</code>.</li>
 <li>Only five values are false: <code>false</code>, <code>0</code>, <code>-0</code>, <code>''</code>, <code>null</code>. The string <code>'false'</code>, <code>'0'</code> and an empty array are all <em>true</em>.</li>
@@ -184,7 +184,7 @@ ${slide('ga-11', 7, 'Ch 3 — Biểu thức được thay thành chữ TRƯỚC 
 </ul>
 
 <h3>Chapter 4 — actions, and running somebody else’s code</h3>
-${slide('ga-11', 8, 'Ch 4 — @v4 là một con trỏ; chỉ SHA 40 ký tự là đứng yên')}
+${slide('ga-11', 8, 'Ch 4: @v4 is a pointer; only a 40-character SHA stands still')}
 <ul>
 <li>A <code>uses:</code> line is resolved to a commit SHA and downloaded during "Set up job", before step 1. An action can reach your workspace, the network and <code>$GITHUB_ENV</code>.</li>
 <li><code>@v4</code> is a pointer: fifteen checkout releases have sat under it. In March 2025 the tags of tj-actions/changed-files were moved to a malicious commit; workflows pinned to a tag printed their secrets into public logs, workflows pinned to a SHA did not.</li>
@@ -194,7 +194,7 @@ ${slide('ga-11', 8, 'Ch 4 — @v4 là một con trỏ; chỉ SHA 40 ký tự là
 </ul>
 
 <h3>Chapter 5 — cache and artifacts, measured</h3>
-${slide('ga-11', 9, 'Ch 5 — Cache là tối ưu có thể biến mất; artifact là bàn giao')}
+${slide('ga-11', 9, 'Ch 5: a cache is an optimisation that may vanish; an artifact is a hand-over')}
 <ul>
 <li>On a GitHub runner, <code>cache: npm</code> cut the install from 17.5 s to 13.7 s (−22%); caching <code>node_modules</code> and skipping <code>npm ci</code> on a hit cut it to 3.6 s (−79%). The first run with any cache is slower: it does all the work and then saves.</li>
 <li>A cache entry is written once per key; a constant key freezes on run one; a key containing <code>github.sha</code> misses and saves on every run.</li>
@@ -205,7 +205,7 @@ ${slide('ga-11', 9, 'Ch 5 — Cache là tối ưu có thể biến mất; artifa
 </ul>
 
 <h3>Chapter 6 — secrets, permissions, and the token</h3>
-${slide('ga-11', 10, 'Ch 6 — Che bí mật chỉ phủ ĐÚNG chuỗi đã lưu, trong LOG')}
+${slide('ga-11', 10, 'Ch 6: secret masking covers only the EXACT stored string, in the LOG')}
 <ul>
 <li>Masking replaces the exact registered strings <strong>in the log</strong>. Measured with fake values: the value, its plain base64 and each line of a multi-line secret are masked; an upper-cased copy, a substitution, a prefix, a JSON field, files, artifacts and network requests are not.</li>
 <li>If a secret leaks: <strong>rotate first</strong>, delete the log second.</li>
@@ -215,7 +215,7 @@ ${slide('ga-11', 10, 'Ch 6 — Che bí mật chỉ phủ ĐÚNG chuỗi đã lư
 </ul>
 
 <h3>Chapter 7 — speed, concurrency, and its price</h3>
-${slide('ga-11', 11, 'Ch 7 — Chỉ job trên đường tới hạn làm run nhanh hơn')}
+${slide('ga-11', 11, 'Ch 7: only jobs on the critical path make a run faster')}
 <ul>
 <li>A run has three numbers: machine-seconds (money), wall-clock (waiting) and the critical path (the floor of the wall-clock). Only jobs on the critical path change how long you wait: halving api-backend’s Linux build saves 0 s because it has 199 s of slack.</li>
 <li>Removing a <code>needs:</code> edge that is not a real data dependency was the best measured change: median 124 s → 95 s on the sandbox, same machine-seconds.</li>
@@ -225,7 +225,7 @@ ${slide('ga-11', 11, 'Ch 7 — Chỉ job trên đường tới hạn làm run nh
 </ul>
 
 <h3>Chapter 8 — when CI is red</h3>
-${slide('ga-11', 12, 'Ch 8 — Đọc mã thoát trước, đọc log sau')}
+${slide('ga-11', 12, 'Ch 8: read the exit code first, the log second')}
 <ul>
 <li>Read the annotation at the bottom of the run page first: it already shows each failed job’s exit code. 1 is a tool’s verdict; 2, 126 and 127 mean the shell could not run the program; 134 is V8 giving up loudly on its heap; 137 is the kernel killing silently (out of memory). The fixes for 134 and 137 are opposite.</li>
 <li>Reading order: annotation → first red job (grey jobs are consequences of <code>needs:</code>) → red step → the real error line above <code>##[error]</code>.</li>
@@ -235,7 +235,7 @@ ${slide('ga-11', 12, 'Ch 8 — Đọc mã thoát trước, đọc log sau')}
 </ul>
 
 <h3>Chapter 9 — deploying from CI, and why this repository stopped</h3>
-${slide('ga-11', 13, 'Ch 9 — Deploy an toàn cần một đường, một khoá, và rollback')}
+${slide('ga-11', 13, 'Ch 9: a safe deploy needs one path, one lock, and a rollback')}
 <ul>
 <li>Before 6 July 2026 one push to <code>main</code> here started four workflows, three of which touched the VPS, because two <code>paths:</code> filters overlapped. On 6 July three runs modified the same containers within 74 seconds.</li>
 <li>A shared concurrency group removes overlap but not correctness: a group keeps one pending run, so the run carrying the migration was replaced while waiting.</li>
@@ -246,7 +246,7 @@ ${slide('ga-11', 13, 'Ch 9 — Deploy an toàn cần một đường, một kho�
 </ul>
 
 <h3>Chapter 10 — diagnosis by real cases</h3>
-${slide('ga-11', 14, 'Ch 10 — Chẩn đoán bằng một phép đo rẻ trước khi sửa')}
+${slide('ga-11', 14, 'Ch 10: diagnose with one cheap measurement before you fix')}
 <ul>
 <li>Unauthenticated <code>curl</code>: 401 and 200 mean "this route is in the running build"; 404 means it is not — a stale build. A health check asks one route, so a stale image passes it.</li>
 <li>A green checklist is evidence only for the files it opened: <code>tsc --noEmit</code> opened 0 files in <code>prisma/</code>, so a broken seed passed it and failed in production.</li>
@@ -257,7 +257,7 @@ ${slide('ga-11', 14, 'Ch 10 — Chẩn đoán bằng một phép đo rẻ trư�
 
 <h3>One CI workflow that carries the whole first half</h3>
 <p>If an interviewer asks you to "write a CI workflow for a Node project on the whiteboard", this is the answer — and every line has a reason you can cite from a chapter. Read the comments as the reasons.</p>
-${slide('ga-11', 15, 'Một workflow CI mẫu gom cả nửa khoá, từng dòng một chương')}
+${slide('ga-11', 15, 'One sample CI workflow for half the course, a chapter on each line')}
 <pre><code class="language-yaml">name: ci
 on:
   pull_request:                       # Ch1: runs on the merge commit
@@ -289,8 +289,8 @@ jobs:
 
 <h3>The 10 most common mistakes of the first half</h3>
 <p>These are collected from the "Trap" boxes of Chapters 1–10 — the ones that appeared in more than one chapter, or that caused a real incident in this repository. For each: the symptom you will see, and the fix.</p>
-${slide('ga-11', 16, '10 lỗi hay gặp nhất của nửa khoá (1–5)')}
-${slide('ga-11', 17, '10 lỗi hay gặp nhất của nửa khoá (6–10)')}
+${slide('ga-11', 16, 'The 10 most common mistakes of this half (1–5)')}
+${slide('ga-11', 17, 'The 10 most common mistakes of this half (6–10)')}
 <table>
 <thead><tr><th>#</th><th>Mistake</th><th>What you see</th><th>Fix</th><th>Ch</th></tr></thead>
 <tbody>
@@ -308,7 +308,7 @@ ${slide('ga-11', 17, '10 lỗi hay gặp nhất của nửa khoá (6–10)')}
 
 <h3>What the ten have in common</h3>
 <p>Look at the "What you see" column again. In almost every row the failure is <strong>quiet</strong>: an empty string instead of an error, a green step instead of a red one, a run that simply never appears. GitHub Actions is generous — it prefers to continue rather than stop — and that generosity is exactly what lets a broken pipeline look healthy for weeks. So the method of the whole first half is one loop:</p>
-${slide('ga-11', 18, 'Mẫu chung của cả mười lỗi: một thứ HỎNG mà không ỒN')}
+${slide('ga-11', 18, 'What all ten have in common: something BROKEN that makes no NOISE')}
 <ol>
 <li><strong>Assume it can fail silently.</strong> Ask: if this were broken, what would I see? If the answer is "nothing", you have found the risk.</li>
 <li><strong>Measure it once.</strong> A real run, the real log, the API — not the YAML and not your memory of the docs.</li>
@@ -319,7 +319,7 @@ ${slide('ga-11', 18, 'Mẫu chung của cả mười lỗi: một thứ HỎNG m
 
 <h3>Checklist — "I can do this"</h3>
 <p>Tick a line only when you have done it on a repository of your own, with a run link you could show someone. Twelve ticks means you are ready for the second half.</p>
-${slide('ga-11', 19, 'Tự kiểm: tôi đã làm được những việc này chưa?')}
+${slide('ga-11', 19, 'Self-check: can I do these things yet?')}
 <ul>
 <li>☐ I can write a workflow for <code>pull_request</code> and <code>push</code>, with correct <code>paths</code> filters, without freezing a required check.</li>
 <li>☐ I can split work into three jobs and pass a version number from the first to the last through outputs.</li>
@@ -337,8 +337,8 @@ ${slide('ga-11', 19, 'Tự kiểm: tôi đã làm được những việc này c
 
 <h3>Interview question bank — 15 foundation questions</h3>
 <p>These are the questions a CI/CD interview for a junior or intern role usually starts with. The answers are outlines, not scripts: say the <em>mechanism</em>, then one <em>number or incident</em> from this course. That second half is what separates "I read about it" from "I have done it".</p>
-${slide('ga-11', 20, 'Câu hỏi phỏng vấn nền tảng (1/2): trả lời bằng cơ chế + số đo')}
-${slide('ga-11', 21, 'Câu hỏi phỏng vấn nền tảng (2/2): kể một sự cố thật')}
+${slide('ga-11', 20, 'Core interview questions (1/2): answer with a mechanism + a number')}
+${slide('ga-11', 21, 'Core interview questions (2/2): tell a real incident')}
 <div class="callout">
 <p><strong>Interview questions you will hear.</strong></p>
 <p><strong>Q1: What is the difference between CI, continuous delivery and continuous deployment?</strong><br>A: CI tests every change automatically when it is pushed or proposed. Continuous delivery keeps every green build releasable, with a human deciding when to ship. Continuous deployment ships every green build automatically. My own site does CI on GitHub and delivery by a script I run — deliberately, after two incidents with automatic deploys.</p>
@@ -360,7 +360,7 @@ ${slide('ga-11', 21, 'Câu hỏi phỏng vấn nền tảng (2/2): kể một s�
 
 <h3>The second half of the course: Chapters 12–15</h3>
 <p>The first half taught you to <em>read, fix, secure and speed up</em> a pipeline that already exists. That is most of what a junior does in the first months. The second half teaches you to <em>build</em> pipelines that other people depend on — the level an interviewer means by "from basic to expert".</p>
-${slide('ga-11', 23, 'Nửa sau khoá: từ "dùng được" tới "dựng cho cả đội"')}
+${slide('ga-11', 23, 'The second half: from "I can use it" to "I build it for the team"')}
 <ul>
 <li><strong>Chapter 12 — Reuse at team scale.</strong> Lesson 4.5 only touched "three ways to stop copying". Chapter 12 goes all the way: reusable workflows with <code>workflow_call</code> (inputs, secrets, outputs), composite actions, writing your own JavaScript and Docker actions, and templates for an organisation.</li>
 <li><strong>Chapter 13 — Your own runners.</strong> How a runner works, a self-hosted runner started as an <em>ephemeral</em> container for one job and removed immediately, why a self-hosted runner must never serve a public repository’s PRs, and scaling with Actions Runner Controller.</li>
@@ -377,7 +377,7 @@ ${slide('ga-11', 23, 'Nửa sau khoá: từ "dùng được" tới "dựng cho c
 <li>Open the last failed run: <code>gh run list --status failure -L 1</code>, then <code>gh run view &lt;id&gt; --log-failed | tail -40</code>. Write down the exit code and which of the four reading levels told you the cause.</li>
 <li>Pick ONE of the ten mistakes your repository has, and write the one-line fix you would make.</li></ol>
 <p><strong>Done when:</strong> you have a written note with one line per workflow, a SHA-pin ratio (a number, even if it is 0), the permission-block count, one exit code with its meaning, and one chosen fix — and you can say all of it out loud in under two minutes. The full 60-minute version, with a real PR, is slide 24.</p></div>
-${slide('ga-11', 24, 'Thực hành Chương 11 (60 phút): soát kho của chính bạn')}
+${slide('ga-11', 24, 'Chapter 11 practice (60 minutes): audit your own repository')}
 
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
@@ -865,7 +865,7 @@ ${gallery('ga-11', [
 <li>I can find the critical path of a run, read a red run in four steps, and explain why a single green re-run proves nothing.</li>
 <li>I can describe a safe deploy (one path, a shared lock, rollback from what production runs) and diagnose a 404 after a green deploy.</li>
 </ul>
-${slide('ga-11', 22, 'Bảng tra nhanh nửa khoá: lệnh và dòng YAML dùng nhiều nhất')}
+${slide('ga-11', 22, 'Quick reference for this half: the commands and YAML lines you use most')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 11 · Kiểm tra giữa khoá</span>

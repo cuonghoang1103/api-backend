@@ -14,7 +14,9 @@ import ChatMarkdown from '../ChatMarkdown';
 import ThinkingSteps from '../ThinkingSteps';
 import { NguonCards } from '../NguonCards';
 import { CuongMiniPanda } from './CuongMiniPanda';
-import { GauPixel } from './GauPixel';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
+import { TheTraLoi } from '@/components/cuongmini/NoiRieng';
+import { gonLienKet } from '@/lib/cuongmini/lienKetTraLoi';
 import { useL } from '@/components/chat/useL';
 
 /**
@@ -35,10 +37,10 @@ function useCopy() {
   };
 }
 
-export function CtcMark({ thinking, size = 28 }: { thinking?: boolean; size?: number }) {
+export function CtcMark({ thinking, writing, size = 28 }: { thinking?: boolean; writing?: boolean; size?: number }) {
   return (
     <span className="ctc-mark" data-spin={!!thinking}>
-      <CuongMiniPanda size={size} state={thinking ? 'thinking' : 'idle'} title="CuongMini" />
+      <CuongMiniPanda size={size} state={thinking ? 'thinking' : writing ? 'writing' : 'idle'} title="CuongMini" />
     </span>
   );
 }
@@ -191,21 +193,22 @@ export const CtcAssistantMessage = memo(function CtcAssistantMessage({ msg, stre
 
       {streaming && (empty || justDone) && (
         <div className={empty ? 'ctc-wait ctc-wait-big' : 'ctc-done'}>
-          <GauPixel mode="desk" size={116} state={empty ? 'thinking' : 'done'} title={L('CuongMini đang trả lời', 'CuongMini is answering')} />
+          <CuongMiniRobot size={84} mood={empty ? 'nghi' : 'noi'} choi={false} title={L('CuongMini đang trả lời', 'CuongMini is answering')} />
           {empty && <span>{L('CuongMini đang suy nghĩ, bạn đợi mình chút nhé…', 'CuongMini is thinking, one moment…')}</span>}
         </div>
       )}
       {!(empty && streaming) && (
         <div className="ctc-prose">
-          <ChatMarkdown content={nfc(msg.content)} renderMath={!streaming} />
+          <ChatMarkdown content={gonLienKet(nfc(msg.content))} renderMath={!streaming} />
           {streaming && <span className="ctc-caret" aria-hidden />}
         </div>
       )}
 
+      {!streaming && !empty && <TheTraLoi chu={msg.content} />}
       {msg.nguon?.length ? <NguonCards nguon={msg.nguon} /> : null}
 
       {/* Đang chảy chữ: linh vật nhún ở đáy câu trả lời (như dấu của Claude). */}
-      {streaming && !empty && <div className="ctc-actions" data-last="true"><CtcMark thinking size={30} /></div>}
+      {streaming && !empty && <div className="ctc-actions" data-last="true"><CtcMark writing size={30} /></div>}
 
       {!streaming && !empty && (
         <div className="ctc-actions" data-last={isLast}>

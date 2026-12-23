@@ -1,0 +1,73 @@
+/*
+ * Khung CuongMini dùng chung (24/12/2026): vỏ nổi, ô chọn model, màn hết lượt, thẻ khoá/bài dưới câu trả lời, lời mời đăng nhập, tuyết trong khung.
+ * Phần hội thoại, gợi ý, ô nhập dùng lớp `gsb-*` của gia sư bài học (academy/giaSu/giaSu.css). Màu lấy từ biến --gsb-* / biến chủ đề của web.
+ */
+.cmk {
+  position: fixed; z-index: 120; right: 24px; bottom: 96px; width: 420px; height: 620px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 120px);
+  display: flex; flex-direction: column; overflow: hidden; contain: layout style; border-radius: 18px;
+  background: var(--bg-card, #fff); color: var(--text-primary); border: 1px solid var(--border-color); box-shadow: 0 18px 48px rgba(0, 0, 0, .28), 0 2px 8px rgba(0, 0, 0, .12);
+}
+.cmk[data-rong] { width: 760px; height: 720px; }
+.cmk[data-ben] { top: 64px; right: 0; bottom: 0; height: auto; max-height: none; width: 380px; border-radius: 0; border-width: 0 0 0 1px; box-shadow: none; }
+.cmk[data-ben][data-rong] { width: 520px; }
+.cmk > .gsb { display: flex; flex-direction: column; flex: 1; min-height: 0; position: relative; }
+.cmk-man { display: none; }
+@media (max-width: 639px) {
+  .cmk, .cmk[data-rong] { left: 0; right: 0; bottom: 0; width: 100%; max-width: none; height: 88dvh; max-height: none; border-radius: 20px 20px 0 0; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .cmk-man { display: block; position: fixed; inset: 0; z-index: 110; background: rgba(5, 6, 12, .5); }
+  .cmk .gsb-goi-y button, .cmk .gsb-the-goi-y button { min-height: 44px; }
+  .cmk .gsb-nut-tron { min-width: 44px; height: 44px; } .cmk .gsb-dau { padding: 6px 4px 6px 12px; gap: 8px; } .cmk .gsb-nut-rong { display: none; }
+  .cmk .gsb-nut-anh, .cmk .gsb-nut-gui { width: 44px; height: 44px; } .cmk .gsb-o textarea { min-height: 44px; padding-top: 11px; font-size: 16px; }
+}
+.gsb-dau-ten { white-space: nowrap; }
+
+/* Danh sách cuộc cũ */
+.cmk-su { flex-shrink: 0; max-height: 240px; overflow-y: auto; border-bottom: 1px solid var(--gsb-vien); padding: 6px; }
+.cmk-su p { padding: 10px; font-size: 13px; color: var(--gsb-chu-3); }
+.cmk-su button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 10px; border: 0; border-radius: 9px; background: none; color: var(--gsb-chu); font-size: 13.5px; text-align: left; cursor: pointer; }
+.cmk-su button:hover, .cmk-su button[aria-current] { background: var(--gsb-nhan-nhat); } .cmk-su span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cmk-su small { color: var(--gsb-chu-3); }
+
+/* Hàng dưới ô nhập: chọn model bên trái, ngữ cảnh trang bên phải */
+.cmk-duoi { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-width: 0; }
+.cmk-xem { position: relative; display: inline-flex; align-items: center; gap: 5px; min-width: 0; margin-left: auto; padding: 0 4px; height: 32px; border: 0; background: none; color: var(--gsb-chu-3); font-size: 12px; cursor: pointer; }
+.cmk-xem::after { content: ''; position: absolute; inset: -6px 0; }
+.cmk-xem span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cmk-xem svg { flex-shrink: 0; } .cmk-xem:hover { color: var(--gsb-chu); } .cmk-xem[aria-pressed='false'] span { text-decoration: line-through; }
+
+/* Chọn model */
+.cmm { position: relative; flex-shrink: 0; --cmm-nhan: var(--gsb-nhan, var(--ctc-accent, #8b5cf6)); --cmm-chu: var(--gsb-chu, var(--ctc-text, var(--text-primary))); --cmm-mo: var(--gsb-chu-3, var(--ctc-muted, var(--text-muted))); --cmm-vien: var(--gsb-vien, var(--ctc-border-soft, var(--border-color))); --cmm-nen: var(--gsb-nen, var(--ctc-surface, var(--bg-card))); --cmm-it: #b45309; }
+html.theme-dark .cmm { --cmm-it: #fbbf24; }
+.cmm-nut { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 6px; border: 0; border-radius: 8px; background: none; color: var(--cmm-mo); font-size: 12.5px; font-weight: 500; white-space: nowrap; cursor: pointer; } .cmm-nut::after { content: ''; position: absolute; inset: -6px 0; }
+.cmm-nut:hover:not(:disabled), .cmm-nut[aria-expanded='true'] { color: var(--cmm-chu); background: color-mix(in srgb, var(--cmm-nhan) 10%, transparent); } .cmm-nut:disabled { opacity: .5; cursor: default; } .cmm-nut em { font-style: normal; color: var(--cmm-it); }
+.cmm-bang { position: absolute; z-index: 130; left: 0; bottom: calc(100% + 8px); width: min(332px, calc(100vw - 40px)); padding: 6px; overflow-y: auto; overscroll-behavior: contain; border-radius: 14px; border: 1px solid var(--cmm-vien); background: var(--cmm-nen); color: var(--cmm-chu); box-shadow: 0 16px 44px rgba(0, 0, 0, .3); text-align: left; }
+.cmm-bang[data-cho='down'] { bottom: auto; top: calc(100% + 8px); }
+.cmm-muc { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 1px 10px; width: 100%; min-height: 52px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; color: inherit; text-align: left; cursor: pointer; }
+.cmm-muc:hover, .cmm-muc:focus-visible { background: color-mix(in srgb, var(--cmm-nhan) 10%, transparent); }
+.cmm-muc > i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--cmm-mo); } .cmm-muc[aria-checked='true'] > i { border: 4.5px solid var(--cmm-nhan); }
+.cmm-muc b { font-size: 13.5px; font-weight: 600; } .cmm-muc small { grid-column: 2 / -1; font-size: 12px; line-height: 1.4; color: var(--cmm-mo); }
+.cmm-muc em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: 12px; color: var(--cmm-mo); white-space: nowrap; } .cmm-muc em[data-it] { color: var(--cmm-it); font-weight: 600; }
+.cmm-vach { grid-column: 2 / -1; display: flex; gap: 2px; max-width: 220px; margin-top: 4px; } .cmm-vach u { flex: 1; height: 4px; border-radius: 1px; background: var(--cmm-vien); } .cmm-vach u[data-c] { background: var(--cmm-it); }
+.cmm-xin { margin: 0 8px 6px 34px; font-size: 13px; line-height: 1.5; color: var(--cmm-chu); }
+.cmm-chan { margin: 4px 10px 6px; padding-top: 8px; border-top: 1px solid var(--cmm-vien); font-size: 12px; line-height: 1.5; color: var(--cmm-mo); }
+
+/* Khối CuongMini nói riêng: hết lượt, mời đăng nhập */
+.cmk-noi { display: flex; align-items: flex-start; gap: 12px; margin: 4px 0 14px; padding: 14px; border-radius: 14px; border: 1px solid var(--gsb-vien, var(--border-color)); background: var(--gsb-nen-2, var(--bg-surface)); color: var(--gsb-chu, var(--text-primary)); font-size: 14px; line-height: 1.55; }
+.cmk-noi > div { min-width: 0; flex: 1; } .cmk-noi p + p { margin-top: 4px; color: var(--gsb-chu-2, var(--text-secondary)); font-size: 13px; }
+.cmk-nut { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 10px; }
+.cmk-chinh { position: relative; display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--cmk-nut, #6d4fe0); color: #fff; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; } .cmk-chinh::after { content: ''; position: absolute; inset: -3px 0; }
+.cmk-phu { min-height: 44px; border: 0; background: none; color: var(--gsb-chu-2, var(--text-secondary)); font-size: 13.5px; font-weight: 500; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; } .cmk-phu:hover { color: var(--gsb-chu, var(--text-primary)); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Thẻ khoá, bài dưới câu trả lời */
+.cmk-the { display: grid; gap: 6px; margin: 8px 0 0; list-style: none; padding: 0; }
+.cmk-the a { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 7px 10px 7px 7px; border-radius: 12px; border: 1px solid var(--gsb-vien, var(--border-color)); background: var(--gsb-nen, var(--bg-card)); color: var(--gsb-chu, var(--text-primary)); text-decoration: none; transition: border-color .15s, background .15s; }
+.cmk-the a:hover { border-color: color-mix(in srgb, var(--gsb-nhan, #8b5cf6) 40%, transparent); background: color-mix(in srgb, var(--gsb-nhan, #8b5cf6) 7%, transparent); }
+.cmk-the img, .cmk-the i { flex: none; width: 74px; height: 42px; border-radius: 7px; object-fit: cover; } .cmk-the i { display: grid; place-items: center; background: color-mix(in srgb, var(--gsb-nhan, #8b5cf6) 13%, transparent); color: var(--gsb-nhan, #8b5cf6); }
+.cmk-the span { min-width: 0; flex: 1; } .cmk-the b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; } .cmk-the small { display: block; margin-top: 1px; font-size: 12px; color: var(--gsb-chu-3, var(--text-muted)); }
+.cmk-the svg { flex: none; }
+
+/* Mùa đông: vài bông rơi qua khung mỗi lần mở hoặc trả lời xong, rồi thôi. Không lặp mãi. */
+.cmk-tuyet { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+html[data-mua='dong']:not([data-mua-yen]) .cmk-tuyet { display: block; }
+.cmk-tuyet i { position: absolute; top: -10px; width: 5px; height: 5px; border-radius: 50%; background: #9dbcff; opacity: 0; animation: cmk-roi 9s linear 2; } html.theme-dark .cmk-tuyet i { background: #fff; }
+@keyframes cmk-roi { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: .75; } 50% { transform: translate(14px, 340px); } 85% { opacity: .5; } 100% { opacity: 0; transform: translate(-6px, 690px); } }
+@media (prefers-reduced-motion: reduce) { html[data-mua='dong'] .cmk-tuyet { display: none; } }
+.cmk-tha { margin-bottom: 8px; padding: 10px; border-radius: 10px; border: 1px dashed var(--gsb-nhan-vien); color: var(--gsb-nhan-chu); font-size: 13px; text-align: center; }

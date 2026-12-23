@@ -10,7 +10,7 @@ import {
   AlertTriangle, AudioLines, Check, Clock, Download, Ear, FileText, Film, Hourglass, Languages, Link2, Loader2, Mic, Minimize2,
   RotateCcw, Timer, Trash2, Upload, X,
 } from 'lucide-react';
-import { GauPixel, type EmoGau } from '@/components/chat/claude/GauPixel';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import type { KetQua, Viec } from '@/lib/longTieng';
 import { cauNoi, chuDaChay, chuThoiGian, tinhTienDo, type MaChang } from '@/lib/longTiengTienDo';
 import { NHAN_KET_QUA, NHAN_TRANG_THAI, kb, nhanNgonNgu, nhanNguon, nhanNhac, ngay, phut, tenViec } from './chung';
@@ -41,8 +41,8 @@ export function TheViec({ v, taiLen, eta, now, lan, hd }: {
   const pct = dangTaiLen ? taiLen : tien.tong;
 
   const linhVat = pha === 'chay' || pha === 'tai-len'
-    ? <GauPixel mode="desk" state="thinking" size={112} title="CuongMini đang làm" />
-    : <GauPixel emotion={(pha === 'xong' ? 'celebrate' : pha === 'loi' ? 'sad' : pha === 'huy' ? 'lonely' : 'think') as EmoGau} size={118}
+    ? <CuongMiniRobot mood="noi" size={112} title="CuongMini đang làm" />
+    : <CuongMiniRobot mood={pha === 'xong' ? 'mung' : pha === 'loi' ? 'lo' : pha === 'huy' ? 'buon' : 'nghi'} size={118}
         title={pha === 'xong' ? 'CuongMini ăn mừng' : pha === 'loi' ? 'CuongMini lo lắng' : 'CuongMini đang chờ'} />;
 
   return (

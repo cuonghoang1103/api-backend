@@ -40,7 +40,7 @@ export function hoiNhanhCho(nc: NguCanhHoi, chu: ChuGiaSu = CHU_GIA_SU.vi): { nh
 }
 
 export default function KhungSoanGiaSu({
-  question, setQuestion, asking, hoi, anhDan, themAnh, boAnh, danVao, ghim, boGhim, placeholder, meo, focusKhi,
+  question, setQuestion, asking, hoi, anhDan, themAnh, boAnh, danVao, ghim, boGhim, placeholder, meo, focusKhi, duoi,
 }: {
   question: string;
   setQuestion: (s: string) => void;
@@ -53,6 +53,8 @@ export default function KhungSoanGiaSu({
   ghim?: NguCanhHoi;
   boGhim: () => void;
   placeholder?: string;
+  /** Hàng dưới ô nhập: ô chọn model. */
+  duoi?: ReactNode;
   /** Dòng mẹo nhỏ dưới ô (phím tắt…). */
   meo?: ReactNode;
   /** Đổi giá trị ⇒ đặt con trỏ vào ô (vừa ghim chip, vừa mở khung). */
@@ -137,7 +139,7 @@ export default function KhungSoanGiaSu({
           {asking ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
         </button>
       </div>
-      {meo && <div className="gsb-meo">{meo}</div>}
+      {(duoi || meo) && <div className="cmk-duoi">{duoi}{meo && <div className="gsb-meo" style={{ marginTop: 0, marginLeft: 'auto' }}>{meo}</div>}</div>}
     </div>
   );
 }

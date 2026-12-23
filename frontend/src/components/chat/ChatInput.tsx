@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Loader2, Paperclip, FileText, X } from 'lucide-react';
 import { toast } from 'sonner';
-import ModelPicker from './ModelPicker';
+import ModelPicker from '@/components/cuongmini/ChonModel';
 import { useChatModelStore, getChatModel } from '@/lib/aiChatModels';
 import type { ChatSkin } from '@/store/chatSkinStore';
 import { useL } from '@/components/chat/useL';
@@ -257,7 +257,7 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin 
             ChatGPT/Claude) nên hàng riêng này chỉ có ở bản terminal. */}
         {!isStudio && (
           <div className="mb-2 flex items-center">
-            <ModelPicker disabled={isStreaming} />
+            <ModelPicker khoa={isStreaming} />
           </div>
         )}
 
@@ -377,7 +377,7 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled, skin 
 
             <div className="flex items-center justify-between gap-2 px-2.5 pb-1.5 pt-0">
               <div className="flex items-center gap-1">
-                <ModelPicker disabled={isStreaming} variant="studio" />
+                <ModelPicker khoa={isStreaming} />
                 {isVision && (
                   <button
                     type="button"

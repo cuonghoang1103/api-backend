@@ -26,7 +26,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { api } from '@/lib/api';
 import { khoaGiaSu, useGiaSuBaiStore, type LuotGiaSu, type NguCanhHoi } from '@/store/giaSuBaiStore';
-import { cauQuaNhieu, docSseGiaSu, laQuaNhieuCau } from '@/lib/docSseGiaSu';
+import { cauQuaNhieu, docSseGiaSu, laQuaNhieuCau, LoiChonModel, type LuotSauCau } from '@/lib/docSseGiaSu';
+import { docLoiModel, modelGui, useKhoLuotModel, type LoiModel } from '@/lib/cuongmini/luotModel';
+import { useChatModelStore } from '@/lib/aiChatModels';
+import { usePro } from '@/hooks/usePro';
 import { mocDoan } from '@/lib/mucLucVideo';
 import { useNgonNguGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 
@@ -74,7 +77,11 @@ export interface TuyChonHoi {
   nguCanh?: NguCanhHoi | null;
   /** Câu hỏi đã tự nêu mốc/slide (chip hỏi nhanh) ⇒ không nối thêm "(về đoạn …)" vào cuối. */
   cauDaCoNguCanh?: boolean;
+  /** Ép model cho lượt này (nút "Dùng tiếp CuongMini 3.11" khi hết lượt). */
+  model?: string;
 }
+/** Câu chưa gửi được vì model đã chọn không chạy: giữ nguyên để gửi lại bằng model khác. */
+export interface CauBiChan { loi: LoiModel; q: string; opts?: TuyChonHoi; coAnh: boolean }
 
 /**
  * Câu gõ tay + chip đang ghim ⇒ câu hỏi TỰ ĐỦ NGHĨA. Nối mốc/slide vào chữ chứ không chỉ gửi tham số: câu hỏi được lưu
@@ -147,6 +154,10 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
   videoBaiRef.current = videoBai;
   /** Số lần hỏi hỏng — con robot đổi mặt "bối rối" mỗi khi số này tăng. */
   const [soLoi, datSoLoi] = useState(0);
+  const [biChan, datBiChan] = useState<CauBiChan | null>(null);
+  const { isPro } = usePro(); const isProRef = useRef(isPro); isProRef.current = isPro;
+  /** Model của lượt này. Máy chủ chưa có tuyến lượt theo model thì không gửi gì, giữ mức cũ. */
+  const thanModel = useCallback((ep?: string): Record<string, unknown> => { const { luot, co } = useKhoLuotModel.getState(); return co ? { model: ep ?? modelGui(luot, true, useChatModelStore.getState().modelId, isProRef.current), hoiKhiHet: true } : {}; }, []);
 
   const [question, setQuestion] = useState('');
   const [asking, setAsking] = useState(false);
@@ -204,7 +215,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
 
   /* Đổi bài ⇒ dọn ô nhập. KHÔNG dọn hội thoại: người học quay lại bài cũ thì
      mạch chat cũ vẫn còn, đó là điều mong đợi chứ không phải rác. */
-  useEffect(() => { setQuestion(''); }, [lessonId]);
+  useEffect(() => { setQuestion(''); datBiChan(null); }, [lessonId]);
 
   /**
    * Nhận file ảnh (từ dán, kéo thả, hay nút chọn) → data URL.
@@ -246,7 +257,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
   /** SSE: đọc luồng, dồn delta vào lượt trợ lý ở vị trí `aIdx`. Ném lỗi để caller lùi. */
   const chayStream = useCallback(async (
     aIdx: number, q: string, history: LuotGiaSu[], english: boolean, images: string[], cacheKey?: string, refresh?: boolean,
-    nguCanh?: NguCanhHoi | null, signal?: AbortSignal,
+    nguCanh?: NguCanhHoi | null, signal?: AbortSignal, epModel?: string,
   ) => {
     /*
      * ⚠️ ĐƯỜNG DẪN TUYỆT ĐỐI, dựng từ `baseURL` của axios.
@@ -268,12 +279,14 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
         ...(inQuiz ? { quizContext } : {}),
         ...thanVideo(),
         ...thanNguCanh(nguCanh),
+        ...thanModel(epModel),
       }),
     });
     // Bản cuối thay hẳn phần đã gõ (né lặp nếu stream có retry). cached ⇒ nhãn.
     const kq = await docSseGiaSu(res, { onChu: (acc) => patch(aIdx, { content: acc, cho: false }), onCho: (cho) => patch(aIdx, { cho }) });
     patch(aIdx, { content: kq.answer, streaming: false, cho: false, cached: kq.cached, ...(kq.english ? { english: true } : {}) });
-  }, [lessonId, inQuiz, quizContext, patch, thanVideo, ngonNguWeb]);
+    useKhoLuotModel.getState().capNhat(kq.luot);
+  }, [lessonId, inQuiz, quizContext, patch, thanVideo, thanModel, ngonNguWeb]);
 
   /** Hỏi một câu. `showUser:false` + `english:true` là lúc bấm "Bản tiếng Anh". */
   const hoi = useCallback(async (text: string, opts?: TuyChonHoi) => {
@@ -284,6 +297,7 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
     const q = (text || '').trim()
       || (showUserSom && anhDan.length ? 'Giải thích giúp mình chỗ trong ảnh này (liên hệ với nội dung bài đang học).' : '');
     if (!q || asking) return;
+    datBiChan(null);
     const english = !!opts?.english;
     const showUser = opts?.showUser !== false;
     const cacheKey = opts?.cacheKey;
@@ -327,13 +341,15 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
     };
     const dung = new AbortController(); DANG_HOI.set(khoa, dung);
     try {
-      await chayStream(aIdx, cauGui, history, english, anhGui, cacheKey, refresh, nguCanh, dung.signal);
+      await chayStream(aIdx, cauGui, history, english, anhGui, cacheKey, refresh, nguCanh, dung.signal, opts?.model);
     } catch (loi) {
+      const chan = (l: LoiModel) => { goLuot(); datBiChan({ loi: l, q, ...(opts ? { opts } : {}), coAnh: anhGui.length > 0 }); void useKhoLuotModel.getState().nap(true); };
+      if (loi instanceof LoiChonModel) { chan(loi.loi); return; }
       if (dung.signal.aborted) { goLuot(); return; }
       if (laQuaNhieuCau(loi)) { goLuot(); datSoLoi((n) => n + 1); toast.error(cauQuaNhieu(loi, ngonNguWeb)); return; }
       // SSE hỏng/không hỗ trợ → POST thường, không để gia sư chết.
       try {
-        const r = await api.post<{ success: boolean; data: { answer: string; cached?: boolean; english?: boolean } }>(
+        const r = await api.post<{ success: boolean; data: { answer: string; cached?: boolean; english?: boolean; luot?: LuotSauCau } }>(
           `/courses/lessons/${lessonId}/ai/ask`,
           /* Đường lùi PHẢI mang theo y hệt cờ phòng video. Thiếu nó thì lúc SSE
              hỏng gia sư vẫn trả lời, nhưng trả lời MÙ phụ đề — không mốc thời
@@ -342,17 +358,23 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
             ...(anhGui.length ? { images: anhGui } : {}),
             ...(inQuiz ? { quizContext } : {}),
             ...thanVideo(),
-            ...thanNguCanh(nguCanh) },
+            ...thanNguCanh(nguCanh),
+            ...thanModel(opts?.model) },
           { timeout: 240_000 });
         patch(aIdx, { content: r.data.data.answer, streaming: false, cached: !!r.data.data.cached, ...(r.data.data.english ? { english: true } : {}) });
+        useKhoLuotModel.getState().capNhat(r.data.data.luot);
       } catch (e: unknown) {
+        const lm = docLoiModel((e as { response?: { data?: unknown } })?.response?.data); if (lm) { chan(lm); return; }
         const status = (e as { response?: { status?: number } })?.response?.status;
         goLuot();
         datSoLoi((n) => n + 1);
         toast.error(ngonNguWeb === 'en' ? (status === 403 ? 'Asking AI is a Pro feature.' : 'AI could not answer. Please try again.') : (status === 403 ? 'Hỏi AI là tính năng Pro.' : 'AI chưa trả lời được. Thử lại nhé.'));
       }
     } finally { if (DANG_HOI.get(khoa) === dung) DANG_HOI.delete(khoa); setAsking(false); }
-  }, [asking, lessonId, inQuiz, quizContext, chayStream, patch, datCuoc, khoa, anhDan, thanVideo, datGhimKho, ngonNguWeb]);
+  }, [asking, lessonId, inQuiz, quizContext, chayStream, patch, datCuoc, khoa, anhDan, thanVideo, thanModel, datGhimKho, ngonNguWeb]);
+
+  /** Gửi lại đúng câu bị chặn bằng model khác, và đổi luôn lựa chọn sang model đó. */
+  const dungTiep = useCallback((model: string) => { const c = biChan; if (!c) return; useChatModelStore.getState().setModelId(model); setQuestion(''); void hoi(c.q, { ...c.opts, model }); }, [biChan, hoi]);
 
   /*
    * ⚠️⚠️ GỬI LỊCH SỬ RỖNG. Đo thật 05/09/2026: gửi kèm lịch sử thì model trả
@@ -449,6 +471,8 @@ export function useGiaSuBai({ lessonId, quizContext, autoAsk, phongVideo, phuDeG
     /** Video của trang học (để tua khi bấm mốc trong câu trả lời) — null ở phòng video / bài không video. */
     videoBai,
     soLoi,
+    /** Câu vừa hỏi bị chặn vì hết lượt hoặc cần tài khoản. */
+    biChan, dungTiep,
   };
 }
 

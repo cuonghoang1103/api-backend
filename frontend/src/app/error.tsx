@@ -2,8 +2,9 @@
 
 import { useEffect } from 'react';
 import * as Sentry from '@sentry/nextjs';
-import { AlertTriangle, RotateCw } from 'lucide-react';
+import { RotateCw } from 'lucide-react';
 import { useThuLai } from '@/lib/thuLai';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 /**
  * App-wide error boundary. Any client-side exception that bubbles up
@@ -47,9 +48,7 @@ export default function GlobalError({
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
       <div className="max-w-md w-full bg-darkcard border border-darkborder rounded-2xl p-8 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-6">
-          <AlertTriangle className="w-8 h-8" />
-        </div>
+        <CuongMiniRobot size={112} mood="lo" className="mx-auto mb-5" />
         <h1 className="text-2xl font-heading font-bold text-text-primary mb-2">
           Đã xảy ra lỗi
         </h1>

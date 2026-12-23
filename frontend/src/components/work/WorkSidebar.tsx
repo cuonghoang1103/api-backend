@@ -62,6 +62,7 @@ import { wt } from './i18n';
 import { MoreHorizontal, Pin, PinOff, RotateCcw } from 'lucide-react';
 import { coreFor, isCustomized, matchesQuery, primaryOrder, togglePin } from './shell/sidebarNav';
 import { useNavPins } from './shell/navPins';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 const NOT_SLUG = new Set(['invite', 'share', 'developer', 'search', 'teaching', 'classes', 'security', 'connections', 'github-app', 'hoc-tap']); // CTW đợt 5: + teaching, classes · đợt 7c: + security (2FA) · đợt 8a: + connections · 27/10/2026: + github-app (chọn repo sau khi cài app)
 const WS_PAGES = new Set(['settings', 'teams', 'portfolio', 'workload', 'agents', 'okrs', 'ai-usage', 'setup', 'feed']); // 'feed': Bảng tin nhóm (21/10/2026) // 'ai-usage': CTW đợt 8B · 'setup': Create with CuongMini
@@ -644,7 +645,7 @@ export default function WorkSidebar({ onNavigate }: { onNavigate?: () => void })
               className={cn(ROW, 'w-full text-left', aiOpen ? ROW_ON : ROW_IDLE)}
               title={duAnMo ? wt('nav.askAiAbout', { n: duAnMo.name }) : wt('nav.askAiLast')}
             >
-              <Sparkles size={15} className="shrink-0 text-[var(--w-accent-text)]" />
+              <CuongMiniRobot size={20} tinh className="shrink-0" />
               <span className="min-w-0 flex-1 truncate">{wt('nav.askAi')}{duAnMo ? '' : wt('nav.lastProject')}</span>
               <kbd className="w-kbd max-md:!hidden">⌘J</kbd>
             </button>

@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Loader2, Copy, CheckCheck, User, Send, Search, SquarePen, History, ImageIcon, GraduationCap, Maximize2, Minimize2, MessageSquare, Paperclip, FileText, MapPin, EyeOff } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { X, Loader2, Send, SquarePen, History, GraduationCap, Maximize2, Minimize2, MessageSquare, Paperclip, FileText, MapPin, EyeOff } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { usePro } from '@/hooks/usePro';
 import {
@@ -15,188 +15,31 @@ import { useSession } from 'next-auth/react';
 import { api, aiApi } from '@/lib/api';
 import { findStaticResponse } from '@/lib/ai-static-responses';
 import { useChatModelStore, DEFAULT_CHAT_MODEL_ID, getChatModel } from '@/lib/aiChatModels';
-import ModelPicker from './ModelPicker';
-import ChatMarkdown from './ChatMarkdown';
+import ChonModel, { useModelCuongMini } from '@/components/cuongmini/ChonModel';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
+import { HetLuot, MoiDangNhap, TuyetKhung } from '@/components/cuongmini/NoiRieng';
+import TinNhanCuongMini from '@/components/cuongmini/TinNhanCuongMini';
+import { useCamXucGiaSu } from '@/components/cuongmini/useCamXucGiaSu';
+import { docLoiModel, modelGui, tinhTrang, useKhoLuotModel, type LoiModel } from '@/lib/cuongmini/luotModel';
+import { docHoanMoi, goiYMoMan, hoanMoi, nenMoi } from '@/lib/cuongmini/goiYMoMan';
 import GiaSuTrongRobot from './GiaSuTrongRobot';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 import { layNguCanhHienTai, useNguCanhTrangStore } from '@/store/nguCanhTrangStore';
-import { goiYNhanh, laTrangPanelBen, nhanChip, type NguCanhTrang } from '@/lib/nguCanhTrang';
+import { laTrangPanelBen, loaiTheoDuongDan, nhanChip, type NguCanhTrang } from '@/lib/nguCanhTrang';
+import '@/components/academy/giaSu/giaSu.css';
+import '@/components/cuongmini/khungCuongMini.css';
 import { xoaDoanChon } from '@/lib/nguCanhTrangDom';
 import { toast } from 'sonner';
 import type { ChatMessage, ChatSession } from '@/types';
 import { useTranslation } from '@/hooks/useTranslation';
 
-const INITIAL_PROMPTS = [
-  { id: '1', label: 'About', icon: '1', prompt: 'Tell me about CuongHoang' },
-  { id: '2', label: 'Skills', icon: '2', prompt: 'What skills does CuongHoang have?' },
-  { id: '3', label: 'Projects', icon: '3', prompt: 'What projects has CuongHoang built?' },
-  { id: '4', label: 'Blog', icon: '4', prompt: 'Show me recent blog posts' },
-];
-
-// ── Mech typing indicator ─────────────────────────────────────────
-const LOADING_MESSAGES = [
-  'Đang tìm kiếm thông tin...',
-  'Đang phân tích câu hỏi...',
-  'Đang truy xuất tài liệu...',
-  'Đang suy nghĩ...',
-  'Đang chuẩn bị câu trả lời...',
-];
-const LOADING_MESSAGES_EN = ['Looking things up...', 'Analysing the question...', 'Retrieving documents...', 'Thinking...', 'Preparing the answer...'];
-
-function MechTypingIndicator() {
-  const [msgIdx, setMsgIdx] = useState(0);
-  const loadingMessages = useTranslation().locale === 'en' ? LOADING_MESSAGES_EN : LOADING_MESSAGES;
-
-  useEffect(() => {
-    // Rotate friendly loading messages every 4s
-    // so user sees context even when AI providers are slow/failing
-    const t = setInterval(() => {
-      setMsgIdx((i) => (i + 1) % LOADING_MESSAGES.length);
-    }, 4000);
-    return () => clearInterval(t);
-  }, []);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      className="flex gap-2"
-    >
-      <div className="w-8 h-8 rounded-xl bg-[#0d1117] border border-[#22d3ee]/20 flex items-center justify-center overflow-hidden flex-shrink-0">
-        <div className="flex flex-col items-center gap-0.5">
-          <div className="flex gap-1.5">
-            <div className="w-1 h-1 rounded-full bg-[#22d3ee] mech-pulse-dot" />
-            <div className="w-1 h-1 rounded-full bg-[#22d3ee] mech-pulse-dot" style={{ animationDelay: '0.25s' }} />
-          </div>
-          <div className="w-2 h-px bg-[#22d3ee]/30" />
-        </div>
-      </div>
-      <div className="px-3 py-2 rounded-xl rounded-tl-sm bg-[#0d1117]/80 border border-[#22d3ee]/15 data-card-glow-cyan flex items-center gap-2">
-        <Search className="w-3 h-3 text-[#22d3ee] animate-pulse" />
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={msgIdx}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.25 }}
-            className="text-[11px] text-[#94a3b8] font-mono whitespace-nowrap"
-          >
-            {loadingMessages[msgIdx % loadingMessages.length]}
-          </motion.span>
-        </AnimatePresence>
-        <div className="flex gap-1">
-          {[0, 1, 2].map((i) => (
-            <motion.div
-              key={i}
-              className="w-1.5 h-1.5 rounded-full"
-              style={{ background: i === 1 ? '#22d3ee' : i === 0 ? '#8b5cf6' : '#22d3ee' }}
-              animate={{ opacity: [0.4, 1, 0.4] }}
-              transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.15 }}
-            />
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-// ── Data card bubble ─────────────────────────────────────────────
-function ChatBubble({ msg, isLastAssistant, isStreaming }: {
-  msg: ChatMessage;
-  isLastAssistant: boolean;
-  isStreaming: boolean;
-}) {
-  const [copied, setCopied] = useState(false);
-  const isUser = msg.role === 'user';
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(msg.content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.3 }}
-      data-tin-hoi={isUser ? '' : undefined}
-      className={`flex gap-2 ${isUser ? 'flex-row-reverse' : ''}`}
-    >
-      {/* Avatar */}
-      <div className={`flex-shrink-0 w-8 h-8 rounded-xl flex items-center justify-center ${
-        isUser
-          ? 'bg-gradient-to-br from-[#ef4444]/80 to-[#dc2626] shadow-[0_0_8px_rgba(239,68,68,0.25)]'
-          : 'bg-[#0d1117] border border-[#22d3ee]/20 shadow-[0_0_8px_rgba(34,211,238,0.1)]'
-      }`}>
-        {isUser ? (
-          <User className="w-3.5 h-3.5 text-white" />
-        ) : (
-          <div className="flex flex-col items-center gap-0.5">
-            <div className="flex gap-1.5">
-              <div className="w-1 h-1 rounded-full bg-[#22d3ee] led-eye" />
-              <div className="w-1 h-1 rounded-full bg-[#22d3ee] led-eye" style={{ animationDelay: '0.4s' }} />
-            </div>
-            <div className="w-2 h-px bg-[#22d3ee]/40 rounded-full" />
-          </div>
-        )}
-      </div>
-
-      {/* Content */}
-      <div className={`flex-1 max-w-[85%] ${isUser ? 'text-right' : ''}`}>
-        {/* Terminal path */}
-        {!isUser && (
-          <div className="flex items-center gap-1 mb-0.5 px-1">
-            <span className="text-[9px] font-mono text-[#22d3ee]/50">cuongmini@cuongmini-os:~/inference$</span>
-          </div>
-        )}
-
-        <div className={`inline-block px-3 py-2 rounded-xl text-xs leading-relaxed font-mono ${
-          isUser
-            ? 'bg-gradient-to-r from-[#ef4444]/20 to-[#dc2626]/15 text-[#fca5a5] rounded-tr-sm data-card-glow-red border border-[#ef4444]/20'
-            : 'bg-[#0d1117]/80 border border-[#22d3ee]/15 text-[#e2e8f0] rounded-tl-sm data-card-glow-cyan'
-        }`}>
-          {!isUser ? (
-            <div className="markdown-content text-xs overflow-hidden">
-              <ChatMarkdown content={msg.content} renderMath={!(isLastAssistant && isStreaming)} />
-            </div>
-          ) : (
-            <span className="whitespace-pre-wrap">{msg.content}</span>
-          )}
-          {/* Cursor */}
-          {isLastAssistant && isStreaming && (
-            <motion.span
-              key="cursor"
-              animate={{ opacity: [1, 0] }}
-              transition={{ duration: 0.5, repeat: Infinity }}
-              className="inline-block w-1.5 h-3 ml-1 bg-[#22d3ee] rounded align-middle"
-            />
-          )}
-        </div>
-
-        {/* Copy + time */}
-        {!isUser && (
-          <div className="flex items-center gap-1 mt-0.5 px-1">
-            <button onClick={handleCopy} aria-label="Copy" className="p-0.5 rounded text-[#64748b] hover:text-[#22d3ee] transition-colors">
-              {copied ? <CheckCheck className="w-2.5 h-2.5 text-green-400" /> : <Copy className="w-2.5 h-2.5" />}
-            </button>
-            <span className="text-[10px] text-[#64748b] font-mono">
-              {new Date(msg.createdAt).toLocaleTimeString('vi', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-            </span>
-          </div>
-        )}
-      </div>
-    </motion.div>
-  );
-}
-
 interface ChatModalProps {
   onClose: () => void;
 }
 
+/** Model đã chọn không chạy được: hết lượt, cần đăng nhập, cần xác thực email. */
+class LoiModelChat extends Error { constructor(readonly loi: LoiModel) { super(loi.message); } }
 /** Máy chủ trả lỗi có câu giải thích (không phải mất mạng) — hiện nguyên câu, không thay bằng câu trả lời tĩnh. */
 class LoiMayChuChat extends Error {}
 
@@ -266,7 +109,6 @@ export default function ChatModal({ onClose }: ChatModalProps) {
     root.classList.add('cm-ben-mo');
     return () => { root.style.removeProperty('--cm-ben'); root.classList.remove('cm-ben-mo'); };
   }, [benPhai, rong]);
-  const [showPrompts, setShowPrompts] = useState(true);
   /*
    * ── NGỮ CẢNH TRANG (21/12/2026, CUONGMINITRANG2112) ──
    * `ncXem` chỉ để vẽ chip "📍 Đang xem: …" + gợi ý nhanh; lúc Gửi luôn đọc lại bản MỚI NHẤT (`layNguCanhHienTai`).
@@ -302,7 +144,11 @@ export default function ChatModal({ onClose }: ChatModalProps) {
   const tepRef = useRef<HTMLInputElement>(null);
   const { isPro } = usePro();
   const router = useRouter();
-  const [focused, setFocused] = useState(false);
+  const { luot, co: coLuotModel } = useModelCuongMini();
+  /** Câu chưa gửi được vì model đã chọn hết lượt hoặc cần tài khoản: giữ nguyên câu và tệp để gửi lại bằng model khác. */
+  const [biChan, datBiChan] = useState<{ loi: LoiModel; text: string; anh: string[]; taiLieu: Array<{ ten: string; dataUrl: string }> } | null>(null);
+  /** Đếm lần hỏi hỏng, để CuongMini đổi mặt. */
+  const [soLoi, datSoLoi] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   // Stop-generation: abort the in-flight stream, keep the partial reply.
   const abortRef = useRef<AbortController | null>(null);
@@ -314,7 +160,6 @@ export default function ChatModal({ onClose }: ChatModalProps) {
     const cau = useHoiCuongMiniStore.getState().layCauCho();
     if (!cau) return;
     datMuonChung(true);
-    setShowPrompts(false);
     setInput(cau);
     requestAnimationFrame(() => {
       const el = inputRef.current;
@@ -361,8 +206,7 @@ finished: true,
       /* Gán phiên đang mở, nếu không thì người dùng thấy lịch sử nhưng câu trả
          lời lại rơi vào một cuộc khác, và lần sau mở lại vẫn không thấy gì. */
       setCurrentSessionId(id);
-      setShowPrompts(false);
-    } catch {
+      } catch {
       toast.error(L('Không mở được cuộc này.', 'Could not open this conversation.'));
     } finally {
       setDangNapSu(false);
@@ -373,7 +217,12 @@ finished: true,
      xong dán luôn, không qua bước lưu file. */
   // Tài liệu cần Pro + model đọc được file; đang ở bậc mặc định thì tự lên Pro 2 và nói ra.
   const baoDamDocFile = (): boolean => {
-    if (!isPro) {
+    const kho = useKhoLuotModel.getState(); const coLuot = kho.co === true; const t = coLuot ? tinhTrang(kho.luot, 'cuongmini-pro-2') : 'duoc';
+    if (coLuot && (t === 'dangNhap' || t === 'xacThuc')) {
+      toast.info(t === 'dangNhap' ? L('Đăng nhập để gửi ảnh và tài liệu', 'Sign in to send images and documents') : L('Xác thực email để gửi ảnh và tài liệu', 'Verify your email to send images and documents'), { action: { label: t === 'dangNhap' ? L('Đăng nhập', 'Sign in') : L('Cài đặt', 'Settings'), onClick: () => router.push(t === 'dangNhap' ? '/login' : '/settings') } });
+      return false;
+    }
+    if (!coLuot && !isPro) {
       toast.info(L('Gửi ảnh và tài liệu cần tài khoản Pro', 'Sending images and documents needs a Pro account'), { action: { label: L('Nâng cấp', 'Upgrade'), onClick: () => router.push('/pro') } });
       return false;
     }
@@ -531,19 +380,20 @@ finished: true,
     }
   }, [isStreaming, modalMessages.length]);
 
-  const handleSend = useCallback(async (text: string) => {
+  const handleSend = useCallback(async (text: string, lai?: { model: string; anh: string[]; taiLieu: Array<{ ten: string; dataUrl: string }> }) => {
     // Gửi được khi CHỈ có ảnh: dán ảnh xong bấm gửi là ý định rõ ràng, bắt gõ
     // thêm chữ chỉ để qua cửa này là bắt làm một việc vô nghĩa.
-    if ((!text.trim() && anh.length === 0 && taiLieu.length === 0) || isStreaming || dangGoi) return;
+    if ((!text.trim() && !(lai?.anh ?? anh).length && !(lai?.taiLieu ?? taiLieu).length) || isStreaming || dangGoi) return;
+    datBiChan(null);
 
     const sessionId = '__modal__';
     const tempId = Date.now();
     /* Chụp ảnh đang chờ rồi DỌN KHAY NGAY. Dọn sau khi máy chủ trả lời thì
        người dùng gửi câu thứ hai trong lúc câu đầu còn chạy sẽ gửi lại đúng
        mấy tấm ảnh đó lần nữa — và trả tiền hai lần cho chúng. */
-    const anhGui = anh;
+    const anhGui = lai?.anh ?? anh;
     setAnh([]);
-    const tlGui = taiLieu;
+    const tlGui = lai?.taiLieu ?? taiLieu;
     setTaiLieu([]);
     /* Ngữ cảnh trang MỚI NHẤT lúc bấm Gửi (bước/đoạn/code đang hiện) — trừ khi người dùng vừa tắt chip cho câu này. */
     let ncGui: NguCanhTrang | null = null;
@@ -567,7 +417,6 @@ finished: true,
 
     addMessage(sessionId, userMsg);
     setInput('');
-    setShowPrompts(false);
     setRobotEmotion('typing');
     setStreaming(true);
 
@@ -585,7 +434,8 @@ finished: true,
           message: text.trim(),
           sessionId: currentSessionId || undefined,
           topK: 5,
-          model: useChatModelStore.getState().modelId,
+          /* Có lượt theo model thì xin máy chủ HỎI LẠI khi hết lượt (hoiKhiHet) thay vì lặng lẽ hạ xuống 3.11. */
+          ...((): Record<string, unknown> => { const k = useKhoLuotModel.getState(); const chon = useChatModelStore.getState().modelId; return k.co ? { model: lai?.model ?? modelGui(k.luot, true, chon, isPro), hoiKhiHet: true } : { model: lai?.model ?? chon }; })(),
           history: historyPayload,
           /* Ảnh dán vào. Máy chủ chỉ nhận ở bậc Pro/Max (tier `claude`); chưa
              Pro thì nó bỏ qua và hạ bậc kèm `reason: 'pro_required'` — nhánh
@@ -602,8 +452,10 @@ finished: true,
         let loi = L(`Máy chủ trả lỗi ${res.status}`, `Server error ${res.status}`);
         try {
           const j = await res.json();
+          const lm = docLoiModel(j);
+          if (lm) throw new LoiModelChat(lm);
           loi = j?.error?.message || j?.message || (typeof j?.error === 'string' ? j.error : loi);
-        } catch { /* thân không phải JSON */ }
+        } catch (e) { if (e instanceof LoiModelChat) throw e; /* thân không phải JSON */ }
         throw new LoiMayChuChat(loi);
       }
 
@@ -699,6 +551,7 @@ finished: true,
               continue;
             }
             if (data.type === 'done') {
+              useKhoLuotModel.getState().capNhat(data.luot);
               if (resolvedSessionId && !currentSessionId) {
                 const newSession: ChatSession = {
                   id: Date.now(),
@@ -754,11 +607,17 @@ finished: true,
 
       const ctx = getContextualPrompts(assistantContent);
       if (ctx.length > 0) setSuggestedPrompts(ctx);
-      setShowPrompts(true);
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
         return; // user pressed Stop — partial reply already kept
       }
+      if (err instanceof LoiModelChat) {
+        // Câu hỏi vẫn nằm trong khung; màn "hết lượt" hiện ngay dưới nó.
+        datBiChan({ loi: err.loi, text, anh: anhGui, taiLieu: tlGui });
+        void useKhoLuotModel.getState().nap(true);
+        return;
+      }
+      datSoLoi((n) => n + 1);
       console.error('Chat error:', err);
       const staticResp = err instanceof LoiMayChuChat ? null : findStaticResponse(text);
       if (err instanceof LoiMayChuChat) {
@@ -784,7 +643,14 @@ finished: true,
     }
   }, [isStreaming, currentSessionId, addMessage, setStreaming, setRobotEmotion,
       setSuggestedPrompts, setMessages, setCurrentSessionId, addSession,
-      updateLastAssistantMessage, removePendingMessage, messages, anh, taiLieu, dangGoi, tatNguCanh, pathname, laEn]);
+      updateLastAssistantMessage, removePendingMessage, messages, anh, taiLieu, dangGoi, tatNguCanh, pathname, laEn, isPro]);
+
+  /** Gửi lại đúng câu bị chặn bằng model còn lượt. Câu hỏi cũ đã nằm trong khung nên gỡ ra trước, kẻo hiện hai lần. */
+  const dungTiep = (model: string) => {
+    if (!biChan) return; useChatModelStore.getState().setModelId(model);
+    const ds = useChatStore.getState().messages.__modal__ || []; if (ds[ds.length - 1]?.role === 'user') setMessages('__modal__', ds.slice(0, -1));
+    void handleSend(biChan.text, { model, anh: biChan.anh, taiLieu: biChan.taiLieu });
+  };
 
   // Stop generation: abort the fetch, keep the partial reply, unlock input.
   const stopStreaming = useCallback(() => {
@@ -807,8 +673,15 @@ finished: true,
   };
 
   const lastAssistantId = [...modalMessages].reverse().find(m => m.role === 'assistant')?.id ?? null;
-  /* Gợi ý câu hỏi theo LOẠI trang đang xem (trang chung "trang" thì giữ lưới portfolio cũ). */
-  const goiYTrang = ncXem && !ncXem.chan && ncXem.loai !== 'trang' ? goiYNhanh(ncXem.loai, laEn) : [];
+  /* Lời chào và câu gợi ý theo trang đang xem, theo khách hay người đã đăng nhập. */
+  const moMan = goiYMoMan({ duong: pathname ?? '/', loai: ncXem?.loai ?? loaiTheoDuongDan(pathname ?? '/'), khach: !isAuthenticated, en: laEn, ...(luot ? { duLieu: luot.duLieu } : {}) });
+  const cuoiCung = modalMessages[modalMessages.length - 1];
+  const choChuDau = isStreaming && !(cuoiCung?.role === 'assistant' && cuoiCung.content);
+  const mood = useCamXucGiaSu({ dangHoi: isStreaming, coChu: !choChuDau, soLoi, hetLuot: !!biChan });
+  /* Mời đăng nhập: sau câu trả lời có ích thứ ba, đóng được, 7 ngày sau mới hỏi lại. */
+  const [hoan, datHoan] = useState(0);
+  useEffect(() => { datHoan(docHoanMoi()); }, []);
+  const moi = mounted && !isStreaming && !biChan && coLuotModel === true && nenMoi(!isAuthenticated, modalMessages.filter((m) => m.role === 'assistant').map((m) => m.content), hoan);
 
   /*
    * ── CHẾ ĐỘ GIA SƯ: khung riêng, theo chủ đề, KHÔNG phủ tối trang (17/11/2026) ──
@@ -816,475 +689,136 @@ finished: true,
    * học không thấy video đang chạy tới đâu. Nên ở chế độ này khung là một bảng nổi bên phải, trang vẫn nhìn/bấm được;
    * đầu khung (CuongMini + bài đang học) do `GiaSuTrongRobot` vẽ, ở đây chỉ gửi vào ba nút của khung.
    */
-  if (cheDoGiaSu && baiDangHoc) {
-    const nut = (
-      <>
-        <button type="button" className="gsb-nut-tron" onClick={() => datMuonChung(true)}
-          title={L('Chuyển sang trợ lý chung', 'Switch to the general assistant')} aria-label={L('Chuyển sang trợ lý chung', 'Switch to the general assistant')}>
-          <MessageSquare className="h-4 w-4" />
-        </button>
-        <button type="button" className="gsb-nut-tron hidden lg:inline-flex" onClick={() => datRong((v) => !v)}
-          title={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')} aria-label={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')}>
-          {rong ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-        </button>
-        <button type="button" className="gsb-nut-tron" onClick={onClose} title={L('Đóng (Esc)', 'Close (Esc)')} aria-label={L('Đóng gia sư', 'Close the tutor')}>
-          <X className="h-4 w-4" />
-        </button>
-      </>
-    );
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 16 }}
-        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-        role="dialog"
-        data-cm-chat=""
-        aria-label={L('Gia sư bài học CuongMini', 'CuongMini lesson tutor')}
-        onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
-        className={`fixed bottom-24 right-6 z-[120] ${rong ? 'w-[760px] h-[720px]' : 'w-[420px] h-[620px]'} max-w-[calc(100vw-24px)] max-h-[calc(100dvh-120px)]
-          flex flex-col overflow-hidden rounded-2xl`}
-        style={{
-          contain: 'layout style',
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-color)',
-          boxShadow: '0 18px 48px rgba(0,0,0,0.28), 0 2px 8px rgba(0,0,0,0.12)',
-        }}
-      >
-        <GiaSuTrongRobot bai={baiDangHoc} rong={rong} nutPhai={nut} />
-      </motion.div>
-    );
-  }
-
-  return (
+  /* Vỏ khung dùng chung cho gia sư bài và trợ lý chung: cùng cỡ, cùng kiểu. Không phủ mờ trang ở màn rộng, để vẫn xem được thứ đang hỏi. */
+  const vo = (nhan: string, ben: boolean, ruot: React.ReactNode) => (
     <>
-      {/* Backdrop — không có ở chế độ panel bên: trang phía sau phải xem được, không mờ. */}
-      {!benPhai && (
+      <div className="cmk-man" onClick={onClose} aria-hidden />
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[110]"
-      />
-      )}
-
-      {/* Modal — Cyber OS Terminal panel */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 30 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 30 }}
-        transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-        /* Bề rộng theo chế độ. `max-w`/`max-h` giữ nguyên nên ở cửa sổ hẹp
-           hoặc màn điện thoại nó vẫn co lại như cũ, không tràn ra ngoài. */
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 18 }}
+        transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
         role="dialog"
         data-cm-chat=""
-        aria-modal={benPhai ? undefined : true}
-        aria-label={L('Trợ lý CuongMini', 'CuongMini assistant')}
+        data-ben={ben ? '' : undefined}
+        data-rong={rong ? '' : undefined}
+        aria-label={nhan}
         onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
-        className={`${benPhai
-            ? `fixed top-16 right-0 bottom-0 z-[120] ${rong ? 'w-[520px]' : 'w-[380px]'} rounded-none border-l`
-            : `fixed bottom-24 right-6 z-[120] ${rong ? 'w-[720px] h-[680px]' : 'w-[390px] h-[580px]'} max-w-[calc(100vw-48px)] max-h-[calc(100dvh-140px)] rounded-2xl border`}
-          bg-[#0d1117]/95 backdrop-blur-xl
-          border-[#22d3ee]/15
-          shadow-[0_0_40px_rgba(34,211,238,0.08),0_8px_32px_rgba(0,0,0,0.8)]
-          flex flex-col overflow-hidden`}
-          style={{ contain: 'layout style' }}
+        className="cmk"
       >
-        {/* Header */}
-        <div className="flex items-center gap-3 px-5 py-3.5 border-b border-[#22d3ee]/10 bg-[#0d1117]/60 flex-shrink-0">
-          {/* Robot LED avatar */}
-          <div className="relative w-10 h-10 rounded-xl bg-[#0a0a0f] border border-[#22d3ee]/20 flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.1)]">
-            <div className="flex flex-col items-center gap-0.5">
-              <div className="flex gap-2">
-                <div className={`w-2 h-2 rounded-full bg-[#22d3ee] ${isStreaming ? 'animate-pulse' : 'led-eye'}`} />
-                <div className={`w-2 h-2 rounded-full bg-[#22d3ee] ${isStreaming ? 'animate-pulse' : 'led-eye'}`} style={{ animationDelay: '0.5s' }} />
-              </div>
-              <div className="w-3 h-px bg-[#22d3ee]/40 rounded-full" />
-            </div>
-          </div>
-
-          <div className="min-w-0 flex-1">
-            {/* Tiêu đề đổi theo chế độ: ở chế độ gia sư mà vẫn để "root@CuongMini-OS"
-                thì người học không có dấu hiệu nào cho biết robot đã nối vào bài. */}
-            {cheDoGiaSu ? (
-              <>
-                <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#f8fafc]">
-                  <GraduationCap className="h-4 w-4 shrink-0 text-[#22d3ee]" /> {L('Gia sư bài học', 'Lesson tutor')}
-                </h2>
-                <p className="truncate text-[11px] text-[#64748b]">
-                  {isStreaming ? L('Đang soạn câu trả lời…', 'Writing an answer…') : L('Hỏi ngay tại đây, khỏi cuộn xuống cuối bài', 'Ask right here — no need to scroll to the end of the lesson')}
-                </p>
-              </>
-            ) : (
-              <>
-                <h2 className="text-sm font-mono font-semibold text-[#f8fafc]">
-                  <span className="text-[#22d3ee]">root</span>
-                  <span className="text-[#64748b]">@</span>
-                  <span className="text-[#22d3ee]">CuongMini-OS</span>
-                  <span className="text-[#64748b]">:~#</span>
-                </h2>
-                <p className="text-[11px] text-[#64748b] font-mono">
-                  {isStreaming ? (
-                    <><span className="text-[#22d3ee]">[SYS]</span> Processing... {isAuthenticated ? 'AUTH' : 'GUEST'}</>
-                  ) : (
-                    <><span className="text-green-400">ONLINE</span> {isAuthenticated ? 'AUTH' : 'GUEST'}</>
-                  )}
-                </p>
-              </>
-            )}
-          </div>
-
-          {/* Chuyển chế độ — chỉ hiện khi đang ở một bài học. Không có bài thì
-              nút này là một lời hứa suông, bấm vào chẳng đổi gì. */}
-          {baiDangHoc && (
-            <button
-              onClick={() => datMuonChung((v) => !v)}
-              disabled={isStreaming}
-              title={cheDoGiaSu ? L('Chuyển sang trợ lý chung', 'Switch to the general assistant') : L('Quay lại gia sư của bài đang học', 'Back to the tutor for this lesson')}
-              aria-label={cheDoGiaSu ? L('Chuyển sang trợ lý chung', 'Switch to the general assistant') : L('Quay lại gia sư của bài đang học', 'Back to the tutor for this lesson')}
-              className="rounded-xl border border-transparent p-2 text-[#64748b] transition-colors hover:border-[#22d3ee]/20 hover:bg-[#22d3ee]/10 hover:text-[#22d3ee] disabled:opacity-40"
-            >
-              {cheDoGiaSu ? <MessageSquare className="h-4 w-4" /> : <GraduationCap className="h-4 w-4" />}
-            </button>
-          )}
-
-          {/* Phóng to. Ẩn ở màn hẹp: khung đã chạm `max-w` nên bấm vào không
-              rộng thêm được, chỉ là một cái nút chết. */}
-          <button
-            onClick={() => datRong((v) => !v)}
-            title={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')}
-            aria-label={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')}
-            className="hidden rounded-xl border border-transparent p-2 text-[#64748b] transition-colors hover:border-[#22d3ee]/20 hover:bg-[#22d3ee]/10 hover:text-[#22d3ee] lg:block"
-          >
-            {rong ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-          </button>
-
-          {/* Lịch sử và "chat mới" thuộc về TRỢ LÝ CHUNG. Ở chế độ gia sư chúng
-              không có nghĩa: hội thoại gia sư xếp theo bài, không theo phiên chat,
-              nên bấm vào chỉ làm người dùng tưởng mình vừa mất bài đang hỏi. */}
-          {!cheDoGiaSu && (
-          <button
-            onClick={() => void moLichSu()}
-            disabled={isStreaming}
-            title={L('Lịch sử trò chuyện', 'Chat history')}
-            aria-label={L('Lịch sử trò chuyện', 'Chat history')}
-            className="p-2 rounded-xl hover:bg-[#22d3ee]/10 text-[#64748b] hover:text-[#22d3ee] transition-colors border border-transparent hover:border-[#22d3ee]/20 disabled:opacity-40"
-          >
-            <History className="w-4 h-4" />
-          </button>
-          )}
-
-          {!cheDoGiaSu && modalMessages.length > 0 && (
-            <button
-              onClick={() => {
-                if (isStreaming) return;
-                setMessages('__modal__', []);
-                setCurrentSessionId(null);
-                setShowPrompts(true);
-              }}
-              disabled={isStreaming}
-              title={L('Chat mới (xoá hội thoại để đỡ tốn token)', 'New chat (clears the conversation to save tokens)')}
-              aria-label={L('Chat mới', 'New chat')}
-              className="p-2 rounded-xl hover:bg-[#22d3ee]/10 text-[#64748b] hover:text-[#22d3ee] transition-colors border border-transparent hover:border-[#22d3ee]/20 disabled:opacity-40"
-            >
-              <SquarePen className="w-4 h-4" />
-            </button>
-          )}
-
-          <button
-            onClick={onClose}
-            title={L('Đóng (Esc)', 'Close (Esc)')}
-            aria-label={L('Đóng CuongMini', 'Close CuongMini')}
-            className="p-2 rounded-xl hover:bg-[#22d3ee]/10 text-[#64748b] hover:text-[#22d3ee] transition-colors border border-transparent hover:border-[#22d3ee]/20"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        {cheDoGiaSu && baiDangHoc ? (
-          /* Chế độ gia sư: cùng một ruột với mục cuối bài — xem GiaSuTrongRobot. */
-          <GiaSuTrongRobot bai={baiDangHoc} rong={rong} />
-        ) : (
-          <>
-          {/* Messages */}
-          <div ref={khungTinRef} className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-3 space-y-3">
-            {/* Welcome */}
-            {modalMessages.length === 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center py-6"
-              >
-                {/* Cyber robot avatar */}
-                <div className="w-16 h-16 rounded-2xl mx-auto mb-3 bg-[#0d1117] border border-[#22d3ee]/20 flex items-center justify-center shadow-[0_0_20px_rgba(34,211,238,0.15)]">
-                  <div className="flex flex-col items-center gap-1">
-                    <div className="flex gap-3">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#22d3ee] led-eye" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#22d3ee] led-eye" style={{ animationDelay: '0.5s' }} />
-                    </div>
-                    <div className="w-4 h-px bg-[#22d3ee]/40 rounded-full mt-1" />
-                  </div>
-                </div>
-                {goiYTrang.length > 0 ? (
-                  /* Trang học / bài đang đọc: mời hỏi đúng thứ đang xem thay vì hỏi về portfolio. */
-                  <p className="text-xs text-[#94a3b8] font-mono mb-4 px-2">
-                    <span className="text-[#22d3ee]">//</span> {L('Mình thấy bạn đang xem', 'I can see you are viewing')}{' '}
-                    <span className="text-[#e2e8f0]">{nhanChip(ncXem, laEn)}</span>. {L('Hỏi gì về phần này cũng được — "phần này", "bước này" là mình hiểu.', 'Ask anything about it — I know what "this part" or "this step" means.')}
-                  </p>
-                ) : (
-                <p className="text-xs text-[#64748b] font-mono mb-4">
-                  <span className="text-[#22d3ee]">//</span> Ask about CuongHoang's portfolio, skills &amp; projects.
-                </p>
-                )}
-
-                {showPrompts && goiYTrang.length > 0 && (
-                  <div className="grid grid-cols-2 gap-2" role="group" aria-label={L('Gợi ý câu hỏi về trang đang xem', 'Suggested questions about this page')}>
-                    {goiYTrang.map((cau) => (
-                      <button
-                        key={cau}
-                        type="button"
-                        onClick={() => handlePromptSelect(cau)}
-                        className="px-3 py-2 bg-[#0a0a0f] border border-[#22d3ee]/15 rounded-xl text-left text-xs text-[#cbd5e1] font-mono hover:border-[#22d3ee]/40 hover:bg-[#22d3ee]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#22d3ee] transition-all"
-                      >
-                        {cau}
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {/* Prompt grid */}
-                {showPrompts && goiYTrang.length === 0 && (
-                  <div className="grid grid-cols-2 gap-2">
-                    {INITIAL_PROMPTS.map((p, i) => (
-                      <motion.button
-                        key={p.id}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.08 }}
-                        whileHover={{ scale: 1.03, y: -1 }}
-                        whileTap={{ scale: 0.97 }}
-                        onClick={() => handlePromptSelect(p.prompt)}
-                        className="flex items-center gap-2 px-3 py-2 bg-[#0a0a0f] border border-[#22d3ee]/15 rounded-xl text-left hover:border-[#22d3ee]/40 hover:bg-[#22d3ee]/5 transition-all data-card-glow-cyan"
-                      >
-                        <span className="text-[10px] font-mono text-[#22d3ee]">{p.icon}.</span>
-                        <span className="text-xs text-[#94a3b8] font-mono">{p.label}</span>
-                      </motion.button>
-                    ))}
-                  </div>
-                )}
-              </motion.div>
-            )}
-
-            {moSu && (
-              <div className="mb-3 rounded-xl border border-[#22d3ee]/15 bg-[#0a0a0f]/80 p-1">
-                {dangNapSu && su.length === 0 ? (
-                  <p className="px-3 py-2 text-xs font-mono text-[#64748b]">{L('Đang tải…', 'Loading…')}</p>
-                ) : su.length === 0 ? (
-                  <p className="px-3 py-2 text-xs font-mono text-[#64748b]">{L('Chưa có cuộc nào.', 'No conversations yet.')}</p>
-                ) : (
-                  <div className="max-h-52 overflow-y-auto">
-                    {su.map((x) => (
-                      <button
-                        key={x.id}
-                        onClick={() => void chonPhien(x.id)}
-                        className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left transition-colors hover:bg-[#22d3ee]/10 ${
-                          x.id === currentSessionId ? 'bg-[#22d3ee]/15' : ''
-                        }`}
-                      >
-                        {/* `min-w-0` để tiêu đề dài CẮT chứ không đẩy con số ra
-                            khỏi khung — khung này chỉ rộng ~380px. */}
-                        <span className="min-w-0 flex-1 truncate font-mono text-xs text-[#cbd5e1]">{x.ten}</span>
-                        <span className="shrink-0 font-mono text-[10px] text-[#64748b]">{x.so}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            <AnimatePresence mode="popLayout">
-              {modalMessages.map((msg) => (
-                <ChatBubble
-                  key={msg.id}
-                  msg={msg}
-                  isLastAssistant={msg.id === lastAssistantId}
-                  isStreaming={isStreaming}
-                />
-              ))}
-            </AnimatePresence>
-
-            {isStreaming && modalMessages[modalMessages.length - 1]?.role !== 'assistant' && (
-              <MechTypingIndicator />
-            )}
-
-            <div ref={messagesEndRef} />
-          </div>
-
-          {/* Input */}
-          <div
-            className={`px-4 py-3 border-t bg-[#0a0a0f]/80 flex-shrink-0 transition-colors ${keoTha ? 'border-[#22d3ee]/60 bg-[#22d3ee]/5' : 'border-[#22d3ee]/10'}`}
-            onDragOver={(e) => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); setKeoTha(true); } }}
-            onDragLeave={() => setKeoTha(false)}
-            onDrop={nhanTha}
-          >
-            <div className="mb-2 flex items-center gap-2">
-              <ModelPicker disabled={isStreaming} />
-              <button
-                type="button"
-                onClick={() => tepRef.current?.click()}
-                disabled={isStreaming || dangGoi}
-                aria-label={L('Đính kèm ảnh, tệp hoặc .zip', 'Attach images, files or a .zip')}
-                title={L('Đính kèm ảnh, tệp hoặc .zip (hoặc kéo thả cả folder vào đây)', 'Attach images, files or a .zip (or drop a whole folder here)')}
-                className="ml-auto flex h-7 w-7 items-center justify-center rounded-lg border border-[#22d3ee]/15 text-[#94a3b8] hover:text-white hover:border-[#22d3ee]/40 disabled:opacity-40"
-              >
-                <Paperclip className="h-3.5 w-3.5" />
-              </button>
-              <input
-                ref={tepRef}
-                type="file"
-                multiple
-                accept={FILE_ACCEPT}
-                className="hidden"
-                onChange={(e) => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) void themTep(fs); }}
-              />
-            </div>
-            {/* 📍 Đang xem: … — CuongMini hiểu "phần này/bước này" theo đúng thứ này. Bấm để KHÔNG gửi cho câu kế tiếp. */}
-            {ncXem && (
-              <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => datTatNguCanh((v) => !v)}
-                  aria-pressed={!tatNguCanh}
-                  title={tatNguCanh
-                    ? L('Câu kế tiếp sẽ KHÔNG gửi ngữ cảnh trang. Bấm để gửi lại.', 'Your next message will NOT include page context. Click to include it again.')
-                    : (ncXem.chan
-                      ? L('Đang trong giờ thi: trang không gửi nội dung đề cho CuongMini.', 'Timed exam: the page does not share questions with CuongMini.')
-                      : L('CuongMini đang hiểu bạn xem gì ở đây. Bấm để không gửi ngữ cảnh cho câu kế tiếp.', 'CuongMini knows what you are viewing. Click to leave page context out of your next message.'))}
-                  className={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-1 text-left text-[11px] font-mono transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#22d3ee] ${tatNguCanh
-                    ? 'border-[#64748b]/30 text-[#64748b] line-through'
-                    : 'border-[#22d3ee]/30 bg-[#22d3ee]/5 text-[#a5f3fc] hover:border-[#22d3ee]/60'}`}
-                >
-                  {tatNguCanh ? <EyeOff className="h-3 w-3 shrink-0" aria-hidden /> : <MapPin className="h-3 w-3 shrink-0" aria-hidden />}
-                  <span className="truncate">
-                    {ncXem.chan ? L('Phòng thi — không gửi đề', 'Exam room — questions not shared') : `${L('Đang xem', 'Viewing')}: ${nhanChip(ncXem, laEn)}`}
-                  </span>
-                </button>
-                {/* Gợi ý nhanh theo trang khi đã có hội thoại (ô trống, không đang trả lời). */}
-                {modalMessages.length > 0 && !isStreaming && !input.trim() && !tatNguCanh && goiYTrang.slice(0, 2).map((cau) => (
-                  <button
-                    key={cau}
-                    type="button"
-                    onClick={() => handlePromptSelect(cau)}
-                    className="rounded-lg border border-[#8b5cf6]/25 px-2 py-1 text-[11px] font-mono text-[#c4b5fd] hover:border-[#8b5cf6]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b5cf6]"
-                  >
-                    {cau}
-                  </button>
-                ))}
-              </div>
-            )}
-            {keoTha && (
-              <div className="mb-2 rounded-lg border border-dashed border-[#22d3ee]/40 px-3 py-2 text-center font-mono text-[11px] text-[#22d3ee]">
-                {L('Thả folder, .zip, ảnh hoặc tài liệu vào đây', 'Drop a folder, .zip, images or documents here')}
-              </div>
-            )}
-            {(taiLieu.length > 0 || dangGoi) && (
-              <div className="mb-2 flex flex-wrap gap-2">
-                {taiLieu.map((t, i) => (
-                  <span key={i} className="relative inline-flex max-w-[14rem] items-center gap-1.5 rounded-lg border border-[#22d3ee]/20 bg-[#0a0a0f] py-1.5 pl-2 pr-6 text-[11px] text-[#cbd5e1]">
-                    <FileText className="h-3.5 w-3.5 shrink-0 text-[#22d3ee]" />
-                    <span className="truncate">{t.ten}</span>
-                    <button
-                      type="button"
-                      onClick={() => setTaiLieu((c) => c.filter((_, k) => k !== i))}
-                      aria-label={L('Bỏ tệp', 'Remove file')}
-                      className="absolute right-1 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center rounded-full text-[#94a3b8] hover:text-white"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </span>
-                ))}
-                {dangGoi && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#22d3ee]/20 px-2 py-1.5 text-[11px] text-[#94a3b8]">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" /> {L('Đang xử lý…', 'Processing…')}
-                  </span>
-                )}
-              </div>
-            )}
-
-            {anh.length > 0 && (
-              <div className="mb-2 flex flex-wrap gap-2">
-                {anh.map((u, i) => (
-                  <span key={i} className="relative inline-flex">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={u} alt="" className="h-12 w-12 rounded-lg border border-[#22d3ee]/20 object-cover" />
-                    <button
-                      onClick={() => setAnh((c) => c.filter((_, k) => k !== i))}
-                      aria-label={L('Bỏ ảnh', 'Remove image')}
-                      className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-[#22d3ee]/25 bg-[#0a0a0f] text-[#94a3b8] hover:text-white"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
-            <div className="relative">
-              {/* Terminal prompt */}
-              <div className="absolute left-3 top-2.5 h-5 flex items-center gap-1 pointer-events-none select-none">
-                <span className="text-[#22d3ee] font-mono text-xs font-bold">&gt;</span>
-              </div>
-
-              <textarea
-                ref={inputRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                onPaste={nhanDan}
-                onFocus={() => { setFocused(true); lamMoiNguCanh(); }}
-                onBlur={() => setFocused(false)}
-                placeholder={L('Hỏi CuongMini… (dán ảnh, kéo tệp)', 'Ask CuongMini… (paste images, drop files)')}
-                rows={1}
-                className={`
-                  block w-full pl-7 pr-12 py-2.5 bg-[#0a0a0f] rounded-xl text-[13px] leading-5 text-[#f8fafc]
-                  placeholder:text-[#94a3b8]/70 font-mono focus:outline-none resize-none
-                  transition-all disabled:opacity-50
-                  ${focused
-                    ? 'border border-[#22d3ee]/50 input-circuit-focus'
-                    : 'border border-[#22d3ee]/15'
-                  }
-                `}
-                style={{ minHeight: '40px', maxHeight: '100px' }}
-              />
-
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                onClick={isStreaming ? stopStreaming : () => handleSend(input)}
-                disabled={!isStreaming && ((!input.trim() && anh.length === 0 && taiLieu.length === 0) || dangGoi)}
-                aria-label={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
-                title={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
-                className={`
-                  absolute right-1 bottom-1 w-8 h-8 rounded-lg flex items-center justify-center
-                  transition-all overflow-hidden exec-btn-glitch
-                  ${isStreaming
-                    ? 'bg-gradient-to-r from-[#ef4444] to-[#dc2626] text-white shadow-[0_0_10px_rgba(239,68,68,0.35)]'
-                    : (input.trim() || anh.length > 0 || taiLieu.length > 0) && !dangGoi
-                      ? 'bg-gradient-to-r from-[#22d3ee] to-[#8b5cf6] text-white shadow-[0_0_10px_rgba(34,211,238,0.3)]'
-                      : 'bg-[#1a1a24] text-[#64748b] cursor-not-allowed'
-                  }
-                `}
-              >
-                {isStreaming ? (
-                  <span className="block h-2.5 w-2.5 rounded-[2px] bg-white" />
-                ) : (
-                  <Send className="w-3.5 h-3.5" />
-                )}
-              </motion.button>
-            </div>
-          </div>
-          </>
-        )}
+        {ruot}
       </motion.div>
     </>
   );
+  const nutKhung = (
+    <>
+      <button type="button" className="gsb-nut-tron gsb-nut-rong" onClick={() => datRong((v) => !v)} title={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')} aria-label={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')}>
+        {rong ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+      </button>
+      <button type="button" className="gsb-nut-tron" onClick={onClose} title={L('Đóng (Esc)', 'Close (Esc)')} aria-label={L('Đóng CuongMini', 'Close CuongMini')}><X className="h-4 w-4" /></button>
+    </>
+  );
+
+  if (cheDoGiaSu && baiDangHoc) {
+    return vo(L('Gia sư bài học CuongMini', 'CuongMini lesson tutor'), false, (
+      <GiaSuTrongRobot bai={baiDangHoc} rong={rong} nutPhai={(
+        <>
+          <button type="button" className="gsb-nut-tron" onClick={() => datMuonChung(true)} title={L('Chuyển sang trợ lý chung', 'Switch to the general assistant')} aria-label={L('Chuyển sang trợ lý chung', 'Switch to the general assistant')}><MessageSquare className="h-4 w-4" /></button>
+          {nutKhung}
+        </>
+      )} />
+    ));
+  }
+
+  const coGi = !!input.trim() || anh.length > 0 || taiLieu.length > 0;
+  return vo(L('Trợ lý CuongMini', 'CuongMini assistant'), benPhai, (
+    <div className="gsb">
+      <div className="gsb-dau">
+        <CuongMiniRobot mood={mood} size={42} title="CuongMini" />
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div className="gsb-dau-ten">CuongMini</div>
+          <div className="gsb-dau-phu" role="status">{isStreaming ? (choChuDau ? L('Đang nghĩ…', 'Thinking…') : L('Đang trả lời…', 'Answering…')) : L('Trợ lý của CuongThai', 'The CuongThai assistant')}</div>
+        </div>
+        {baiDangHoc && (
+          <button type="button" className="gsb-nut-tron" onClick={() => datMuonChung(false)} disabled={isStreaming} title={L('Quay lại gia sư của bài đang học', 'Back to the tutor for this lesson')} aria-label={L('Quay lại gia sư của bài đang học', 'Back to the tutor for this lesson')}><GraduationCap className="h-4 w-4" /></button>
+        )}
+        {isAuthenticated && (
+          <button type="button" className="gsb-nut-tron" onClick={() => void moLichSu()} disabled={isStreaming} aria-pressed={moSu} title={L('Lịch sử trò chuyện', 'Chat history')} aria-label={L('Lịch sử trò chuyện', 'Chat history')}><History className="h-4 w-4" /></button>
+        )}
+        {modalMessages.length > 0 && (
+          <button type="button" className="gsb-nut-tron" disabled={isStreaming} title={L('Cuộc trò chuyện mới', 'New chat')} aria-label={L('Cuộc trò chuyện mới', 'New chat')}
+            onClick={() => { setMessages('__modal__', []); setCurrentSessionId(null); datBiChan(null); }}><SquarePen className="h-4 w-4" /></button>
+        )}
+        {nutKhung}
+      </div>
+
+      {moSu && (
+        <div className="cmk-su">
+          {dangNapSu && su.length === 0 ? <p>{L('Đang tải…', 'Loading…')}</p> : su.length === 0 ? <p>{L('Chưa có cuộc nào.', 'No conversations yet.')}</p> : su.map((x) => (
+            <button key={x.id} type="button" onClick={() => void chonPhien(x.id)} aria-current={x.id === currentSessionId ? 'true' : undefined}><span>{x.ten}</span><small>{L(`${x.so} tin`, `${x.so} messages`)}</small></button>
+          ))}
+        </div>
+      )}
+
+      <div ref={khungTinRef} className="gsb-cuon">
+        {modalMessages.length === 0 && (
+          <>
+            <div className="gsb-chao">
+              <CuongMiniRobot size={30} tinh mood="vui" />
+              <div className="gsb-chao-the">{L('Chào bạn, mình là ', 'Hi, I am ')}<b>CuongMini</b>. {moMan.chao}</div>
+            </div>
+            <div className="gsb-the-goi-y">
+              {moMan.cau.map((cau) => <button key={cau} type="button" onClick={() => handlePromptSelect(cau)}>{cau}</button>)}
+            </div>
+          </>
+        )}
+        <TinNhanCuongMini ds={modalMessages} dangChay={isStreaming} />
+        {biChan && <HetLuot loi={biChan.loi} coTep={biChan.anh.length + biChan.taiLieu.length > 0} onDungTiep={dungTiep} />}
+        {moi && <MoiDangNhap gioiHan={luot?.model.find((m) => m.id === 'cuongmini-pro')?.gioiHan} onSau={() => { hoanMoi(); datHoan(Date.now()); }} />}
+        <div ref={messagesEndRef} />
+      </div>
+      <TuyetKhung lan={isStreaming ? 0 : modalMessages.length} />
+
+      <div className="gsb-soan"
+        onDragOver={(e) => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); setKeoTha(true); } }}
+        onDragLeave={() => setKeoTha(false)}
+        onDrop={nhanTha}
+      >
+        {keoTha && <p className="cmk-tha">{L('Thả folder, .zip, ảnh hoặc tài liệu vào đây', 'Drop a folder, .zip, images or documents here')}</p>}
+        {(anh.length > 0 || taiLieu.length > 0 || dangGoi) && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+            {anh.map((u, i) => (
+              <span key={i} className="gsb-anh-nho">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={u} alt="" />
+                <button type="button" onClick={() => setAnh((c) => c.filter((_, k) => k !== i))} aria-label={L('Bỏ ảnh', 'Remove image')}><X size={11} /></button>
+              </span>
+            ))}
+            {taiLieu.map((t, i) => (
+              <span key={t.ten + i} className="gsb-chip"><FileText size={13} /><span className="gsb-chip-chu" style={{ maxWidth: 180 }}>{t.ten}</span><button type="button" onClick={() => setTaiLieu((c) => c.filter((_, k) => k !== i))} aria-label={L('Bỏ tệp', 'Remove file')}><X size={12} /></button></span>
+            ))}
+            {dangGoi && <span className="gsb-cho"><Loader2 size={14} className="animate-spin" /> {L('Đang xử lý…', 'Processing…')}</span>}
+          </div>
+        )}
+        <div className="gsb-o">
+          <input ref={tepRef} type="file" multiple accept={FILE_ACCEPT} hidden onChange={(e) => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) void themTep(fs); }} />
+          <button type="button" className="gsb-nut-anh" onClick={() => tepRef.current?.click()} disabled={isStreaming || dangGoi} aria-label={L('Đính kèm ảnh, tệp hoặc .zip', 'Attach images, files or a .zip')} title={L('Đính kèm ảnh, tệp hoặc .zip (hoặc kéo thả cả folder, dán ảnh)', 'Attach images, files or a .zip (or drop a folder, paste an image)')}><Paperclip size={17} /></button>
+          <textarea ref={inputRef} value={input} rows={1} onChange={(e) => setInput(e.target.value)} onKeyDown={handleKeyDown} onPaste={nhanDan} onFocus={lamMoiNguCanh} placeholder={modalMessages.length ? L('Hỏi tiếp…', 'Ask a follow-up…') : L('Hỏi CuongMini…', 'Ask CuongMini…')} aria-label={L('Câu hỏi cho CuongMini', 'Question for CuongMini')} />
+          <button type="button" className="gsb-nut-gui" onClick={isStreaming ? stopStreaming : () => void handleSend(input)} disabled={!isStreaming && (!coGi || dangGoi)} aria-label={isStreaming ? L('Dừng trả lời', 'Stop generating') : L('Gửi', 'Send')} title={isStreaming ? L('Dừng trả lời', 'Stop generating') : L('Gửi', 'Send')}>
+            {isStreaming ? <span style={{ width: 11, height: 11, borderRadius: 2, background: 'currentColor' }} /> : <Send size={16} />}
+          </button>
+        </div>
+        <div className="cmk-duoi">
+          <ChonModel khoa={isStreaming} />
+          {/* CuongMini hiểu "phần này", "bước này" theo đúng thứ này. Bấm để KHÔNG gửi cho câu kế tiếp. */}
+          {ncXem && (
+            <button type="button" className="cmk-xem" onClick={() => datTatNguCanh((v) => !v)} aria-pressed={!tatNguCanh}
+              title={tatNguCanh ? L('Câu kế tiếp sẽ không gửi ngữ cảnh trang. Bấm để gửi lại.', 'Your next message will not include page context. Click to include it again.') : ncXem.chan ? L('Đang trong giờ thi: trang không gửi nội dung đề cho CuongMini.', 'Timed exam: the page does not share questions with CuongMini.') : L('CuongMini biết bạn đang xem gì ở đây. Bấm để không gửi cho câu kế tiếp.', 'CuongMini knows what you are viewing. Click to leave it out of your next message.')}>
+              {tatNguCanh ? <EyeOff size={13} aria-hidden /> : <MapPin size={13} aria-hidden />}<span>{ncXem.chan ? L('Không gửi đề thi', 'Exam not shared') : nhanChip(ncXem, laEn)}</span>
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  ));
 }

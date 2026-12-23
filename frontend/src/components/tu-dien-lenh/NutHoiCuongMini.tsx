@@ -8,11 +8,12 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { AnimatePresence } from 'framer-motion';
-import { ChevronDown, Sparkles } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { hoiCuongMini } from '@/store/hoiCuongMiniStore';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import { cauHoiCuongMini, type Lenh } from '@/lib/tuDienLenh';
 import s from './tuDienLenh.module.css';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 const ChatModal = dynamic(() => import('@/components/chat/ChatModal'), { ssr: false });
 
@@ -51,7 +52,7 @@ export default function NutHoiCuongMini({ lenh, mo }: { lenh: Lenh; mo: (cau: st
   return (
     <div className={s.hoiBoc} ref={boc}>
       <button type="button" className={s.nutChinh} aria-expanded={moMenu} aria-haspopup="menu" onClick={() => datMo((v) => !v)}>
-        <Sparkles size={16} aria-hidden /> Hỏi CuongMini <ChevronDown size={15} aria-hidden />
+        <CuongMiniRobot size={22} tinh /> Hỏi CuongMini <ChevronDown size={15} aria-hidden />
       </button>
       {moMenu ? (
         <div className={s.hoiMenu} role="menu">

@@ -11,14 +11,16 @@
 }
 html.theme-dark .cmr { --cmr-tuyet: #fff; }
 .cmr-lop, .cmr-noel { position: absolute; inset: 0; display: block; }
+/* Bấm trúng thẻ .cmr chứ không trúng một lớp bên trong: lớp có thể bị thay ngay lúc nhấn chuột, và trình duyệt sẽ bỏ luôn cú bấm. */
+.cmr > * { pointer-events: none; }
 .cmr svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
 .cmr-dau { transform-origin: 50.00% 63.03%; transition: transform .45s var(--cmr-em); }
 .cmr-ca { transform-origin: 50.00% 94.55%; }
 .cmr-nhin { transition: transform .16s ease-out; }
 
 /* Mùa đông: mũ Noel và tuyết trên vai. Hết mùa hoặc tắt chủ đề trong Cài đặt thì tự ẩn. */
-.cmr-noel { display: none; }
-html[data-mua='dong'] .cmr-noel, .cmr[data-mu] .cmr-noel { display: block; }
+.cmr-noel, .cmr [data-lop='cmr-noel'] { display: none; }
+html[data-mua='dong'] :is(.cmr-noel, .cmr [data-lop='cmr-noel']), .cmr[data-mu] :is(.cmr-noel, [data-lop='cmr-noel']) { display: block; }
 .cmr-mu-chop { transform-origin: 63.10% -1.21%; }
 @keyframes cmr-chop { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } }
 .cmr[data-viec] .cmr-mu-chop, .cmr:is([data-mood='vui'], [data-mood='vay'], [data-mood='mung']) .cmr-mu-chop { animation: cmr-chop 1.1s ease-in-out 3; }

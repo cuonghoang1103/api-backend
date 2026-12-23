@@ -70,7 +70,7 @@ const vi = {
   // Ô soạn
   goiYDoan: 'Hỏi về đoạn này…',
   goiYSlide: 'Hỏi về slide này…',
-  goiYBai: 'Hỏi về bài này… (dán ảnh chụp màn hình được)',
+  goiYBai: 'Hỏi về bài này…',
   boAnh: 'Bỏ ảnh',
   kemAnhTitle: 'Gửi kèm ảnh (hoặc dán thẳng bằng Ctrl+V)',
   kemAnh: 'Gửi kèm ảnh',
@@ -177,7 +177,7 @@ const en: ChuGiaSu = {
 
   goiYDoan: 'Ask about this part…',
   goiYSlide: 'Ask about this slide…',
-  goiYBai: 'Ask about this lesson… (you can paste a screenshot)',
+  goiYBai: 'Ask about this lesson…',
   boAnh: 'Remove image',
   kemAnhTitle: 'Attach an image (or paste it with Ctrl+V)',
   kemAnh: 'Attach an image',

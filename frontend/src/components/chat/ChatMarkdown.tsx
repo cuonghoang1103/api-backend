@@ -422,8 +422,9 @@ function ChatMarkdown({ content, renderMath = true }: { content: string; renderM
             return <>{children}</>;
           },
           a({ href, children }) {
+            const noiBo = !!href && /^[/#](?!\/)/.test(href); // trang của web: mở ngay trong tab đang xem
             return (
-              <a href={href} target="_blank" rel="noopener noreferrer" className="text-[#22d3ee] underline underline-offset-2 transition-colors hover:text-[#8b5cf6]">
+              <a href={href} {...(noiBo ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="text-[#22d3ee] underline underline-offset-2 transition-colors hover:text-[#8b5cf6]">
                 {children}
               </a>
             );

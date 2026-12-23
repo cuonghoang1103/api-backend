@@ -1,36 +1,22 @@
 'use client';
 
 /**
- * 🐻 CuongMini — linh vật Gấu pixel của /chat (11/11/2026, thay con gấu trúc SVG cũ).
- *
- * Giữ NGUYÊN API cũ (size/state/className/title) nên mọi chỗ đang gọi — lời chào, logo thanh bên, dấu ở
- * đầu/cuối câu trả lời, banner — tự đổi sang Gấu pixel. Bên trong uỷ quyền cho {@link GauPixel} mode="face"
- * (chỉ con gấu, vuông). Cảnh đầy đủ "lấy máy ra gõ → biển DONE" là GauPixel mode="desk", dùng ở khối
- * "Đang suy nghĩ" trong CtcMessage.
- *
- * state 'still' (cũ, cho sprite tĩnh ở landing) ⇒ map sang 'idle'.
+ * CuongMini trong trang /chat và vài nơi cũ. Từ 24/12/2026 cả web dùng MỘT CuongMini (components/cuongmini/CuongMiniRobot.tsx);
+ * tệp này chỉ giữ tên và tham số cũ để các nơi đang gọi không phải đổi.
  */
-import { GauPixel } from './GauPixel';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
-export function CuongMiniPanda({
-  size = 32,
-  state = 'idle',
-  className = '',
-  title,
-}: {
+export function CuongMiniPanda({ size = 32, state = 'idle', className = '', title }: {
   size?: number;
-  state?: 'idle' | 'thinking' | 'still';
+  state?: 'idle' | 'thinking' | 'writing' | 'still';
   className?: string;
   /** Có tiêu đề ⇒ là ảnh có nghĩa (role=img); không ⇒ trang trí (aria-hidden). */
   title?: string;
 }) {
-  return <GauPixel size={size} state={state} mode="face" className={`cmp ${className}`} title={title} />;
+  return <CuongMiniRobot size={size} mood={state === 'thinking' ? 'nghi' : state === 'writing' ? 'noi' : 'thuong'} tinh={state === 'still' || (state === 'idle' && size < 40)} className={className} title={title} />;
 }
 
-/**
- * Chữ "CuongMini" — wordmark: "Cuong" chữ serif đậm màu chữ, "Mini" chữ gradient tím thương hiệu,
- * kèm nhãn nhỏ tuỳ chọn (vd. "Pro").
- */
+/** Chữ "CuongMini": "Cuong" màu chữ, "Mini" màu thương hiệu, kèm nhãn nhỏ tuỳ chọn. */
 export function CuongMiniWordmark({ size = 19, badge }: { size?: number; badge?: string }) {
   return (
     <span className="cmw" style={{ fontSize: size }}>

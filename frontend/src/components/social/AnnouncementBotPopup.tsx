@@ -27,6 +27,7 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAnnouncementPopup } from '@/store/useAnnouncementPopup';
 import { usePrefersReducedMotion } from '@/hooks/useIsTouch';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 const AUTO_DISMISS_MS = 3000;
 
@@ -113,15 +114,7 @@ export default function AnnouncementBotPopup() {
                     'radial-gradient(circle, rgba(139,92,246,0.55), transparent 70%)',
                 }}
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/robot-avatar.png"
-                alt="Trợ lý AI"
-                width={112}
-                height={112}
-                className="relative h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-2xl"
-                draggable={false}
-              />
+              <CuongMiniRobot size={104} mood="vay" title="CuongMini" className="relative" />
             </motion.div>
           </div>
         </motion.div>

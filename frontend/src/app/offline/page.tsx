@@ -1,30 +1,23 @@
 'use client';
-import Link from 'next/link';
-import { WifiOff, RefreshCcw } from 'lucide-react';
+import { House, RefreshCcw } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { useTranslation } from '@/context/LocaleContext';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 export default function OfflinePage() {
+  const { locale } = useTranslation();
+  const L = (vi: string, en: string) => (locale === 'en' ? en : vi);
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="max-w-md rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center">
-        <WifiOff className="mx-auto mb-4 h-12 w-12 text-cyan-400" />
-        <h1 className="mb-2 text-2xl font-bold text-text-primary">Bạn đang ngoại tuyến</h1>
-        <p className="mb-6 text-sm text-text-secondary">
-          Không có kết nối mạng. Một số nội dung trên trang này vẫn có thể truy cập được từ bộ nhớ đệm.
+      <div className="max-w-md p-6 text-center">
+        <CuongMiniRobot size={120} mood="matMang" className="mx-auto mb-4" />
+        <h1 className="mb-2 text-2xl font-semibold text-text-primary">{L('Bạn đang ngoại tuyến', 'You are offline')}</h1>
+        <p className="mb-6 text-sm leading-relaxed text-text-secondary">
+          {L('Không có kết nối mạng. Vài trang bạn đã mở trước đó vẫn xem lại được.', 'There is no network connection. Some pages you opened before are still available.')}
         </p>
-        <div className="flex justify-center gap-3">
-          <button
-            onClick={() => typeof window !== 'undefined' && window.location.reload()}
-            className="flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-300 transition-colors hover:bg-cyan-400/20"
-          >
-            <RefreshCcw className="h-4 w-4" />
-            Thử lại
-          </button>
-          <Link
-            href="/"
-            className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-text-secondary transition-colors hover:bg-white/[0.08] hover:text-text-primary"
-          >
-            Về trang chủ
-          </Link>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button leftIcon={<RefreshCcw size={16} />} onClick={() => window.location.reload()}>{L('Thử lại', 'Try again')}</Button>
+          <Button variant="secondary" href="/" leftIcon={<House size={16} />}>{L('Về trang chủ', 'Home')}</Button>
         </div>
       </div>
     </div>

@@ -15,7 +15,7 @@ import { toast } from 'sonner';
 import type { ChatFolder, ChatMessage } from '@/types';
 import ChatMarkdown from '../ChatMarkdown';
 import { CuongMiniPanda } from './CuongMiniPanda';
-import { CtcModelPicker } from './CtcComposer';
+import ChonModel from '@/components/cuongmini/ChonModel';
 import { useCtcPrefs } from './ctcPrefs';
 import { KET_NOI, KY_NANG, PLUGIN, type KyNangThe, type MauThe } from './ctcCatalog';
 import type { SessionRow } from './CtcSidebar';
@@ -593,7 +593,7 @@ export function CustomizeView({ isPro, onTry, onOpenCode }: { isPro: boolean; on
             </div>
             <div className="ctc-set-row">
               <div><b>{L('Model mặc định', 'Default model')}</b><small>{isPro ? L('Đổi được bất cứ lúc nào ngay dưới ô soạn.', 'You can change it any time under the message box.') : L('Pro, Pro 2 và Max dành cho tài khoản Pro.', 'Pro, Pro 2 and Max are for Pro accounts.')}</small></div>
-              <div className="ctc-set-model"><CtcModelPicker isPro={isPro} placement="down" /></div>
+              <div className="ctc-set-model"><ChonModel cho="down" /></div>
             </div>
           </section>
         </>

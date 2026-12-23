@@ -2925,7 +2925,7 @@
    "dong": "5-FE3#17",
    "cu": [1],
    "moi": [3],
-   "nguon": "bảng soát mù 4 (thêm phương án (c) của sách, ghi rõ ảnh thiếu)"
+   "nguon": "Gomaa, Software Modeling and Design, trang 92, chương 6, bài tập 6, phương án (c); bảng đáp án trang 537: 6. (c). Ảnh đề thiếu phương án này"
   },
   {
    "ngay": "2026-12-23",
@@ -2935,7 +2935,37 @@
    "dong": "5-FE4#17",
    "cu": [2],
    "moi": [3],
-   "nguon": "bảng soát mù 4 (thêm phương án (c) của sách, ghi rõ ảnh thiếu)"
+   "nguon": "Gomaa, Software Modeling and Design, trang 92, chương 6, bài tập 6, phương án (c); bảng đáp án trang 537: 6. (c). Ảnh đề thiếu phương án này"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "MAD101-FE18.mjs",
+   "de": "D18",
+   "cau": 45,
+   "dong": "6-D18#45",
+   "cu": [1],
+   "moi": [2],
+   "nguon": "bảng soát mù 5 (bỏ chữ tự thêm, đáp án hf theo cách của Rosen)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRF192-FE23.mjs",
+   "de": "D23",
+   "cau": 47,
+   "dong": "6-D23#47",
+   "cu": [3],
+   "moi": [2],
+   "nguon": "bảng soát mù 5 (từ PRF192 D25#48)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "PRJ301-FE12.mjs",
+   "de": "FE12",
+   "cau": 17,
+   "dong": "6-FE12#17",
+   "cu": [2],
+   "moi": [0],
+   "nguon": "bảng soát mù 5 (ServletContext.getContext lấy được context của ứng dụng khác (Java EE 7 API))"
   }
  ]
 }

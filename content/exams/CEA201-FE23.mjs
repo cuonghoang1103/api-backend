@@ -268,7 +268,8 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A miss occurs when the accessed word is not in the faster (upper) level of memory.</p></div><div class=\"ml-vi\"><p>Trượt (miss) xảy ra khi từ cần truy cập không nằm ở mức bộ nhớ nhanh hơn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A miss occurs when the accessed word is not in the faster (upper) level of memory.</p></div><div class=\"ml-vi\"><p>Trượt (miss) xảy ra khi từ cần truy cập không nằm ở mức bộ nhớ nhanh hơn.</p></div>",
+          "an": true
         },
         {
           "kind": "MCQ",

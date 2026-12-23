@@ -137,17 +137,17 @@ with enter() as db:
       ['**Write both, always.** `sync.py` and the workers know only `embedding`. So `fill` runs after every save as well, as long as there are two columns. Forget this, and exactly the rules that were just changed silently vanish from the search.', '**Luôn ghi cả hai.** `sync.py` và những người thợ chỉ biết `embedding`. Vì vậy trong suốt thời gian có hai cột, lần lưu nào xong cũng phải chạy `fill`. Quên điều này thì đúng những quy định vừa sửa sẽ lặng lẽ biến mất khỏi khâu tìm.'],
       ['**Measure** with your question list against `next`. Worse? Drop the column, done.', '**Đo** bằng bộ câu hỏi trên `next`. Kém hơn? Bỏ cột đó, xong.'],
       ['**Exchange** in one transaction. `SET NOT NULL` is the check: one empty place, and nothing happens. The name of the model hangs on the column as a comment and moves with it, so the program can ask `asks_with` which model to use.', '**Tráo** trong một giao dịch. `SET NOT NULL` chính là phép kiểm: còn một ô trống thì không có gì xảy ra. Tên mô hình gắn vào cột như một lời ghi chú và đi theo cột, nên chương trình hỏi `asks_with` là biết phải dùng mô hình nào.'],
-      ['**Change the writers at the same moment.** `RECIPE` and `model()` in `cutting.py` have to follow, and the workers have to be started anew. Whoever writes calls `check_model` first: an old program is refused, instead of quietly mixing old vectors into the new column. The first night then calculates everything anew; after it run `fill` for `previous`.', '**Đổi bên ghi cùng lúc đó.** `RECIPE` và `model()` trong `cutting.py` phải đổi theo, và phải khởi động lại những người thợ. Ai sắp ghi thì gọi `check_model` trước: chương trình cũ bị từ chối, thay vì lặng lẽ trộn vector cũ vào cột mới. Đêm đầu sẽ tính lại tất cả; sau đó chạy `fill` cho `previous`.'],
+      ['**Change the writers at the same moment.** `RECIPE` and `model()` in `cutting.py` have to follow, and the workers have to be started anew. `work` begins with `check_model` for this reason, and so does the night run of Lesson 9.5: an old program is refused, instead of quietly mixing old vectors into the new column. The first night then calculates everything anew; after it run `fill` for `previous`.', '**Đổi bên ghi cùng lúc đó.** `RECIPE` và `model()` trong `cutting.py` phải đổi theo, và phải khởi động lại những người thợ. Vì vậy `work` mở đầu bằng `check_model`, ca đêm ở Bài 9.5 cũng vậy: chương trình cũ bị từ chối, thay vì lặng lẽ trộn vector cũ vào cột mới. Đêm đầu sẽ tính lại tất cả; sau đó chạy `fill` cho `previous`.'],
       ['**Keep** the old column for a week, and go on filling it. Otherwise the way back lacks every rule of that week.', '**Giữ** cột cũ một tuần, và vẫn điền tiếp cho nó. Không thì đường lùi thiếu mọi quy định của tuần đó.']),
     chay({ id: '9-1-trao', pg: true, co: [...KHO, 'nearest.py', 'jobs.sql', 'jobs.py', 'change_model.py'], tep: { 'new_model.py': `
 from datetime import date
 from pathlib import Path
 
-from change_model import asks_with, begin, check_model, exchange, fill
+from change_model import begin, exchange, fill
 from cutting import RECIPE, model
 from embed import Embedder
 from ingest import one_file
-from jobs import want, work
+from jobs import asks_with, want, work
 from nearest import nearest
 from room import enter
 from sync import everything, prepare, sync
@@ -190,7 +190,7 @@ with enter() as db:
     late = exchange(db, NEW)
     print("exchanged,", late, "filled late | asks with", asks_with(db), place(db))
     try:
-        check_model(db, store.recipe)
+        save_the_handbook(db, store, "nghỉ 7 ngày")
     except ValueError as e:
         print("old worker:", e)
     store = Cache("index/cache.db", asks_with(db), NEW.passages)
@@ -885,15 +885,37 @@ def test_fewer_rules_than_yesterday_need_a_person(db):
     last = "SELECT problems, deleted FROM runs ORDER BY at DESC LIMIT 1"
     assert night(db, full, Ones()) == {}
     assert night(db, cut, Ones()) == {"a.md": "ValueError: 1 rules are missing"}
-    assert len(there(db)) == 20 and db.execute(last).fetchone() == (["a.md"], 0)
+    assert len(there(db)) == 20
+    assert db.execute(last).fetchone() == (["could not use a.md"], 0)
     assert night(db, cut, Ones(), may_lose=["a.md"]) == {}
     assert len(there(db)) == 19 and db.execute(last).fetchone() == ([], 1)
+
+
+def test_a_source_that_is_gone_is_kept_and_the_report_says_why(db):
+    night(db, {"law": lambda: [rule("A-1")], "a.md": lambda: [rule("B-1")]}, Ones())
+    night(db, {"a.md": lambda: [rule("B-1")]}, Ones())
+    last = "SELECT problems, deleted FROM runs ORDER BY at DESC LIMIT 1"
+    line = "deleted nothing: 1 of 1 from law would vanish"
+    assert db.execute(last).fetchone() == ([line], 0) and len(there(db)) == 2
+
+
+def test_a_rule_that_moves_stops_the_night_and_says_why(db):
+    night(db, {"a.md": lambda: [rule("A-1"), rule("A-2")]}, Ones())
+    moved = {"a.md": lambda: [rule("A-1")], "b.md": lambda: [rule("A-2", "new")]}
+    assert night(db, moved, Ones()) == {"everything": "A-2 from a.md and b.md"}
+    assert "new" not in there(db)["A-2"]
+    last = "SELECT problems FROM runs ORDER BY at DESC LIMIT 1"
+    assert db.execute(last).fetchone() == (["stopped: A-2 from a.md and b.md"],)
+    assert night(db, moved, Ones(), may_lose=["a.md"]) == {}
+    assert "new" in there(db)["A-2"]
 
 
 def test_the_night_never_writes_with_another_model(db):
     db.execute("COMMENT ON COLUMN pieces.embedding IS 'new'")
     with pytest.raises(ValueError, match="holds 'new', you write 'ones'"):
         night(db, {"a.md": lambda: [rule("A-1")]}, Ones())
+    with pytest.raises(ValueError, match="holds 'new'"):
+        put(db, rule("A-1"))
     db.execute("COMMENT ON COLUMN pieces.embedding IS 'ones'")
     assert night(db, {"a.md": lambda: [rule("A-1")]}, Ones()) == {}
 
@@ -983,7 +1005,7 @@ def test_a_night_without_a_run_is_seen(month):
     ran(month, YESTERDAY)
     ran(month, TODAY, name="evaluate")
     assert concerns(month, TODAY) == [begin + "03/03 02:40"]
-    ran(month, TODAY, ["b.md"], 7)
+    ran(month, TODAY, ["could not use b.md"], 7)
     assert concerns(month, TODAY) == [
         "the night run could not use b.md",
         "the night run deleted 7 rules: was that wanted?"]
@@ -1134,7 +1156,7 @@ const B5 = bai({
       ['06:30 `morning.py`: this lab.', '06:30 `morning.py`: chính là lab này.']),
     ma('sql', MA['night.sql'].ma, 'night.sql'),
     ma('python', MA['night.py'].ma, 'night.py'),
-    p('**A file that has fewer rules than yesterday stops the deletion.** The limit of Lesson 4.3 counts by folder: five rules of 56 are less than a tenth, and half a handbook would be gone in the morning. But rules that run out **stay** (Lesson 9.2). So a rule that has vanished from a file is a mistake, or a decision, and a decision has a person: she looks, and starts `uv run night.py handbook/so-tay-nhan-vien-2026.md`. Without this the old rules stay and the file stands in the report.', '**Tệp ít quy định hơn hôm qua thì không được xoá gì.** Chốt chặn của Bài 4.3 tính theo thư mục: năm trên 56 quy định chưa tới một phần mười, và sáng ra sổ tay mất một nửa. Mà quy định hết hạn thì vẫn **ở lại** (Bài 9.2). Vậy một quy định biến khỏi tệp hoặc là lỗi, hoặc là một quyết định, và quyết định thì phải có người: người đó xem rồi chạy `uv run night.py handbook/so-tay-nhan-vien-2026.md`. Chưa ai làm vậy thì quy định cũ còn nguyên và tệp nằm trong bản tin.'),
+    p('**A file that has fewer rules than yesterday stops the deletion.** The limit of Lesson 4.3 counts by folder: five rules of 56 are less than a tenth, and half a handbook would be gone in the morning. But rules that run out **stay** (Lesson 9.2). So a rule that has vanished from a file is a mistake, or a decision, and a decision has a person: she looks, and starts `uv run night.py handbook/so-tay-nhan-vien-2026.md`. Without this the old rules stay and the file stands in the report. A rule that has **moved** to another file is found in two places then; the whole run stops, writes nothing, and the report says which rule and which two files. The same command releases it, with the name of the file that has lost the rule.', '**Tệp ít quy định hơn hôm qua thì không được xoá gì.** Chốt chặn của Bài 4.3 tính theo thư mục: năm trên 56 quy định chưa tới một phần mười, và sáng ra sổ tay mất một nửa. Mà quy định hết hạn thì vẫn **ở lại** (Bài 9.2). Vậy một quy định biến khỏi tệp hoặc là lỗi, hoặc là một quyết định, và quyết định thì phải có người: người đó xem rồi chạy `uv run night.py handbook/so-tay-nhan-vien-2026.md`. Chưa ai làm vậy thì quy định cũ còn nguyên và tệp nằm trong bản tin. Một quy định **chuyển** sang tệp khác thì lúc đó có mặt ở hai nơi; cả lượt chạy dừng, chưa ghi gì, và bản tin nói rõ quy định nào, hai tệp nào. Cũng lệnh đó cho phép, kèm tên tệp vừa mất quy định.'),
     p('How a computer starts something at half past two by itself stands in [Linux & Bash](/courses/linux-bash); on Windows it is the Task Scheduler.', 'Làm sao để máy tự chạy một việc lúc hai rưỡi sáng thì có trong khoá [Linux & Bash](/courses/linux-bash); trên Windows là Task Scheduler.'),
     h('2. What the page contains', '2. Trang đó gồm những gì'),
     bang([['Line', 'Dòng'], ['Only if', 'Chỉ khi']],

@@ -1952,7 +1952,7 @@ const PAGE = `
 """⟦The answer as a piece of a web page, with proof to open.|||Câu trả lời thành một mảnh trang web, có bằng chứng để mở ra xem.⟧"""
 
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from html import escape
 
 from answer import Answer
@@ -1969,7 +1969,15 @@ def mark(text: str, quote: str) -> str:
     return f"{escape(before)}<mark>{escape(match[0])}</mark>{escape(after)}"
 
 
-def page(answer: Answer, sources: Sequence[Source]) -> str:
+def describe(s: Source) -> str:
+    return f"{s.source}, {s.title}, từ {s.valid_from:%d/%m/%Y}"
+
+
+def page(
+    answer: Answer,
+    sources: Sequence[Source],
+    describe: Callable[[Source], str] = describe,
+) -> str:
     # ⟦only sources that are used, numbered anew in the order of the sentences|||chỉ những nguồn được dùng, đánh số lại theo thứ tự các câu⟧
     used = list(dict.fromkeys(c.source for c in answer.claims))
     lines = []
@@ -1984,8 +1992,7 @@ def page(answer: Answer, sources: Sequence[Source]) -> str:
         lines += [
             # ⟦the id sits inside: a tap on [1] then opens the block by itself|||id nằm ở bên trong: bấm [1] là khối tự mở ra⟧
             "<details>",
-            f"<summary>[{n}] {escape(s.source)}, {escape(s.title)}, "
-            f"từ {s.valid_from:%d/%m/%Y}</summary>",
+            f"<summary>[{n}] {escape(describe(s))}</summary>",
             f'<blockquote id="nguon-{n}">{mark(s.text, quotes[0])}</blockquote>',
             "</details>",
         ]
@@ -2253,9 +2260,9 @@ def too_many_broken(results: Results) -> int:
     return broken if broken > 0.03 * len(results) else 0
 
 
-def examine(assistant: Assistant, path: str) -> Results:
+def examine(assistant: Assistant, path: str, known=passages) -> Results:
     """⟦for each question: what happened, and at which step it went wrong|||với mỗi câu hỏi: chuyện gì đã xảy ra, và hỏng ở bước nào⟧"""
-    rules = {p.id: p.full for p in passages()}
+    rules = {p.id: p.full for p in known()}
     results: Results = {}
     to_mark = []
     for q in questions(path=path):
@@ -2399,7 +2406,23 @@ UPDATE jobs SET tries = tries + 1, problem = %s,
     not_before = clock_timestamp() + interval '1 minute' * 2 ^ tries
 WHERE origin = %s
 """
+WHICH = """
+SELECT col_description(attrelid, attnum) FROM pg_attribute
+WHERE attrelid = 'pieces'::regclass AND attname = 'embedding'
+"""
 type Read = Callable[[str], list[Passage]]
+
+
+def asks_with(db: psycopg.Connection) -> str | None:
+    """⟦with which model must a question be asked now?|||bây giờ phải hỏi bằng mô hình nào?⟧"""
+    return db.execute(WHICH).fetchone()[0]
+
+
+def check_model(db: psycopg.Connection, writes_with: str) -> None:
+    """⟦whoever writes calls this first; no comment yet: there was no exchange|||ai sắp ghi thì gọi hàm này trước; chưa có ghi chú: chưa từng tráo⟧"""
+    holds = asks_with(db)
+    if holds and holds != writes_with:
+        raise ValueError(f"the column holds {holds!r}, you write {writes_with!r}")
 
 
 def want(db: psycopg.Connection, origin: str) -> None:
@@ -2426,6 +2449,7 @@ def sync_file(
 
 def work(db: psycopg.Connection, read: Read, store: Cache) -> str:
     """⟦one job, or "" if there is none for us just now|||làm một việc, hoặc "" nếu lúc này không có việc⟧"""
+    check_model(db, store.recipe)
     with db.transaction():
         # ⟦the same sign on the door as in sync.py: workers together, the night alone|||cùng tấm biển với sync.py: thợ làm chung được, ca đêm thì làm một mình⟧
         door = "SELECT pg_try_advisory_xact_lock_shared(20261223)"
@@ -2652,7 +2676,7 @@ def concerns(db: psycopg.Connection, today: date) -> list[str]:
     if last is None or last < end:
         when = f"{last.astimezone(VIET_NAM):%d/%m %H:%M}" if last else "never"
         result.append(f"no night run since midnight, the last one: {when}")
-    result += [f"the night run could not use {origin}" for origin in problems]
+    result += [f"the night run {problem}" for problem in problems]
     if deleted:
         result.append(f"the night run deleted {deleted} rules: was that wanted?")
     now, before = counts(db, start, end), counts(db, past, start)
@@ -2702,10 +2726,6 @@ from embed import Embedder
 MISSING = "SELECT passage_id, part, text FROM pieces WHERE {} IS NULL ORDER BY 1, 2"
 # ⟦AND text: if somebody has just changed the words, this vector belongs to nobody|||AND text: nếu có người vừa đổi chữ thì vector này không còn là của ai⟧
 SET = "UPDATE pieces SET {} = %s WHERE passage_id = %s AND part = %s AND text = %s"
-WHICH = """
-SELECT col_description(attrelid, attnum) FROM pg_attribute
-WHERE attrelid = 'pieces'::regclass AND attname = 'embedding'
-"""
 
 
 def begin(db: psycopg.Connection, old: str, new: str) -> None:
@@ -2714,18 +2734,6 @@ def begin(db: psycopg.Connection, old: str, new: str) -> None:
     for column, model in (("embedding", old), ("next", new)):
         note = sql.SQL("COMMENT ON COLUMN pieces.{} IS {}")
         db.execute(note.format(sql.Identifier(column), sql.Literal(model)))
-
-
-def asks_with(db: psycopg.Connection) -> str | None:
-    """⟦with which model must a question be asked now?|||bây giờ phải hỏi bằng mô hình nào?⟧"""
-    return db.execute(WHICH).fetchone()[0]
-
-
-def check_model(db: psycopg.Connection, writes_with: str) -> None:
-    """⟦whoever writes calls this first; no comment yet: there was no exchange|||ai sắp ghi thì gọi hàm này trước; chưa có ghi chú: chưa từng tráo⟧"""
-    holds = asks_with(db)
-    if holds and holds != writes_with:
-        raise ValueError(f"the column holds {holds!r}, you write {writes_with!r}")
 
 
 def fill(db: psycopg.Connection, column: str, model: Embedder) -> int:
@@ -2756,7 +2764,7 @@ const NIGHT_SQL = `
 CREATE TABLE IF NOT EXISTS runs (
     name     text NOT NULL,
     at       timestamptz NOT NULL DEFAULT now(),
-    problems text[] NOT NULL,        -- ⟦which files it could not use|||những tệp không dùng được⟧
+    problems text[] NOT NULL,        -- ⟦what a person must look at|||những gì cần người xem⟧
     deleted  int NOT NULL            -- ⟦how many rules it has deleted|||đã xoá bao nhiêu quy định⟧
 );
 `;
@@ -2769,9 +2777,9 @@ from collections.abc import Callable, Collection
 
 import psycopg
 
-from change_model import check_model
 from data import Passage
 from db import connect
+from jobs import check_model
 from sync import Readers, everything, prepare, sync
 from vector_cache import Cache
 
@@ -2823,13 +2831,24 @@ def night(
     check_model(db, store.recipe)
     (start,) = db.execute("SELECT clock_timestamp()").fetchone()
     readers = careful(db, readers, may_lose)
-    count, problems = patiently(lambda: sync(db, readers, store), tries, pause)
+    try:
+        count, problems = patiently(lambda: sync(db, readers, store), tries, pause)
+    except ValueError as e:
+        # ⟦one rule in two files, perhaps moved: nothing written, and we say why|||một quy định ở hai tệp, có khi vừa chuyển: chưa ghi gì, và nói vì sao⟧
+        db.execute(RAN, [[f"stopped: {e}"], 0])
+        return {"everything": str(e)}
     # ⟦read well tonight: no job any more, unless somebody has saved it since|||đêm nay đọc tốt: hết việc, trừ khi từ đó có người lưu lại⟧
     good = [origin for origin in readers if origin not in problems]
     db.execute(
         "DELETE FROM jobs WHERE origin = ANY(%s) AND wanted < %s", [good, start]
     )
-    db.execute(RAN, [sorted(problems), count["deleted"]])
+    unused = [
+        f"deleted nothing: {reason}"
+        if origin == "nothing deleted"
+        else f"could not use {origin}"
+        for origin, reason in sorted(problems.items())
+    ]
+    db.execute(RAN, [unused, count["deleted"]])
     return problems
 
 
@@ -2840,6 +2859,226 @@ if __name__ == "__main__":
     for origin, reason in problems.items():
         print(f"PROBLEM {origin}: {reason}")
     sys.exit(1 if problems else 0)
+`;
+const INSURANCE_PY = `
+"""⟦The second law: from the gazette, and what later laws changed, to passages.|||Luật thứ hai: từ Công báo, cộng những gì luật sau đã sửa, thành các đoạn.⟧"""
+
+import re
+from dataclasses import dataclass
+from datetime import date, timedelta
+from pathlib import Path
+
+from data import Passage
+from ingest import rule
+from read_pdf import articles, pages
+
+FOLDER = Path("data/insurance")
+SOURCE = "Luật Bảo hiểm xã hội"
+NUMBER = "41/2024/QH15"
+START = "2025-07-01"
+# ⟦[ \\t], not \\s: the next line may begin with a number, too|||[ \\t], không phải \\s: dòng sau cũng có thể mở đầu bằng số⟧
+HEADER = re.compile(
+    r"^\\s*(?:\\d+\\s+)?CÔNG BÁO/Số [\\d +]+/Ngày [\\d-]+(?:[ \\t]+\\d+)?\\s*"
+)
+END = "Luật này được Quốc hội"
+
+
+@dataclass(frozen=True)
+class Change:
+    article: int
+    since: str
+    by: str
+    before: str
+    now: str
+
+
+def changes(text: str) -> list[Change]:
+    result = []
+    for block in text.split("\\n### ")[2:]:
+        head, *lines = block.strip().split("\\n")
+        article, since, by = (x.strip() for x in head.split("|"))
+        before, now = (
+            "\\n".join(x[2:] for x in lines if x.startswith(sign)) for sign in "-+"
+        )
+        result.append(Change(int(article), since, by, before, now))
+    return result
+
+
+def versions(body: str, later: list[Change]) -> dict[str, str]:
+    """⟦first day -> words of this article from then on|||ngày đầu -> chữ của điều này kể từ ngày đó⟧"""
+    result = {START: body}
+    for c in sorted(later, key=lambda c: c.since):
+        last = result[max(result)]
+        # ⟦not found, or found twice: our text is not the one that was changed|||không thấy, hoặc thấy hai lần: chữ của ta không phải bản đã bị sửa⟧
+        if last.count(c.before) != 1:
+            raise ValueError(f"article {c.article}: {c.before[:40]!r} is not there")
+        result[c.since] = last.replace(c.before, c.now)
+    return result
+
+
+def insurance_law(folder: Path = FOLDER) -> list[Passage]:
+    text = "\\n".join(HEADER.sub("", page) for page in pages(folder / "law.pdf"))
+    found = articles(text[: text.rindex(END)])
+    if list(found) != list(range(1, 142)):
+        raise ValueError(f"141 articles expected, {len(found)} found")
+    later = changes((folder / "changes.txt").read_text("utf-8"))
+    result = []
+    for n, body in found.items():
+        words = versions(body, [c for c in later if c.article == n])
+        days = sorted(words)
+        for start, following in zip(days, [*days[1:], ""], strict=True):
+            end = following and date.fromisoformat(following) - timedelta(days=1)
+            result.append(
+                rule(
+                    # ⟦the present version keeps the plain name|||bản đang dùng giữ tên gọn⟧
+                    f"BHXH-{n}-{start[:4]}" if following else f"BHXH-{n}",
+                    SOURCE,
+                    f"Điều {n}. {words[start]}",
+                    valid_from=start,
+                    valid_to=str(end),
+                )
+            )
+    return result
+
+
+def gaps(text: str) -> bool:
+    """⟦do the items of an article count 1, 2, 3 without a hole?|||các khoản có đếm 1, 2, 3 không thủng chỗ nào không?⟧"""
+    numbers = [int(n) for n in re.findall(r"(?m)^(\\d+)\\. ", text)]
+    return numbers != list(range(1, len(numbers) + 1))
+`;
+const TWO_LAWS_PY = `
+"""⟦All documents of the assistant: the code, the handbook, and the second law.|||Mọi tài liệu của trợ lý: bộ luật, sổ tay, và luật thứ hai.⟧"""
+
+from db import connect
+from insurance import insurance_law
+from sync import Readers, everything, prepare, sync
+
+
+def readers() -> Readers:
+    return everything() | {"insurance law": insurance_law}
+
+
+if __name__ == "__main__":
+    with connect() as db:
+        count, problems = sync(db, readers(), prepare(db))
+    print(dict(count))
+    for origin, reason in problems.items():
+        print(f"PROBLEM {origin}: {reason}")
+    raise SystemExit(1 if problems else 0)
+`;
+const WHOLE_PY = `
+"""⟦Search with small pieces, answer with whole articles.|||Tìm bằng mẩu nhỏ, trả lời bằng cả điều luật.⟧"""
+
+from collections import defaultdict
+from collections.abc import Sequence
+from datetime import date
+from typing import NamedTuple
+
+import psycopg
+
+from assistant import Assistant
+
+PARTS = """
+SELECT passage_id, part FROM pieces WHERE passage_id = ANY(%s) ORDER BY 1, 2
+"""
+
+
+class Place(NamedTuple):
+    id: str
+    part: int
+
+
+def whole(db: psycopg.Connection, rows: Sequence, most: int = 8) -> list[Place]:
+    """⟦all pieces of the chosen articles, at most this many together|||mọi mẩu của các điều được chọn, tất cả không quá chừng này⟧"""
+    chosen: defaultdict[str, list[Place]] = defaultdict(list)
+    for row in rows:
+        chosen[row.id].append(Place(row.id, row.part))
+    parts: defaultdict[str, list[Place]] = defaultdict(list)
+    for id, part in db.execute(PARTS, [list(chosen)]):
+        parts[id].append(Place(id, part))
+    room = most - len(rows)
+    result = []
+    for id, found in chosen.items():
+        more = len(parts[id]) - len(found)
+        # ⟦too long for what is left: then only the pieces that were chosen|||dài quá phần còn trống: chỉ lấy những mẩu đã được chọn⟧
+        if more <= room:
+            room -= more
+            found = parts[id]
+        result += found
+    return result
+
+
+class Whole:
+    """⟦takes the place of the retriever inside an assistant|||thế chỗ bộ tìm bên trong trợ lý⟧"""
+
+    def __init__(self, assistant: Assistant) -> None:
+        self.db, self.inner = assistant.db, assistant.retriever
+        self.search = self.inner.search
+
+    def passages(self, text: str, day: date, role: str, **more) -> list[Place]:
+        return whole(self.db, self.inner.passages(text, day, role, **more))
+
+
+def with_whole_articles(db: psycopg.Connection, **more) -> Assistant:
+    assistant = Assistant(db, **more)
+    assistant.retriever = Whole(assistant)
+    return assistant
+`;
+const SURE_PY = `
+"""⟦How a law is named under an answer, and until when we can answer for it.|||Gọi tên bộ luật dưới câu trả lời thế nào, và ta dám chắc tới ngày nào.⟧"""
+
+from dataclasses import replace
+from datetime import date, timedelta
+
+from assistant import Reply
+from insurance import FOLDER, NUMBER, SOURCE, changes
+from page import describe
+from sources import Source
+
+# ⟦Law 53/2026/QH16 changes the insurance law on 1 March 2027; we do not have it yet|||Luật 53/2026/QH16 sửa luật bảo hiểm từ 01/3/2027; ta chưa có luật này⟧
+SURE_UNTIL = {"insurance law": date(2027, 2, 28)}
+CHANGES = changes((FOLDER / "changes.txt").read_text("utf-8"))
+
+
+def with_number(s: Source) -> str:
+    """⟦number, last day, and which law has made this version|||số luật, ngày cuối, và luật nào đã sửa ra bản này⟧"""
+    line = describe(s).replace(SOURCE, f"{SOURCE} {NUMBER}", 1)
+    if s.valid_to:
+        line += f" tới {s.valid_to:%d/%m/%Y}"
+    number = s.id.split("-")[1] if s.id.startswith("BHXH") else ""
+    by = [
+        c.by
+        for c in CHANGES
+        if str(c.article) == number and c.since == str(s.valid_from)
+    ]
+    return f"{line}, sửa theo {by[0]}" if by else line
+
+
+def warned(reply: Reply, day: date) -> Reply:
+    """⟦an answer for a day for which we are not sure says so|||câu trả lời cho ngày ta không dám chắc thì phải nói ra⟧"""
+    quoted = {reply.sources[c.source - 1].origin for c in reply.answer.claims}
+    late = [
+        last
+        for origin, last in SURE_UNTIL.items()
+        if origin in quoted and day > last
+    ]
+    if not late:
+        return reply
+    note = (
+        f"Dữ liệu này chỉ chắc tới {min(late):%d/%m/%Y}, sau đó luật đã đổi: "
+        "anh chị hỏi phòng nhân sự."
+    )
+    missing = f"{reply.answer.missing} {note}".strip()
+    return replace(reply, answer=replace(reply.answer, missing=missing))
+
+
+def soon(today: date, days: int = 30) -> list[str]:
+    """⟦lines for the morning report|||các dòng cho bản tin sáng⟧"""
+    return [
+        f"{origin}: our text is sure only until {last}"
+        for origin, last in SURE_UNTIL.items()
+        if today + timedelta(days=days) > last
+    ]
 `;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
@@ -2903,4 +3142,8 @@ export default {
   'night.sql': { bai: '9.5', ma: NIGHT_SQL },
   'night.py': { bai: '9.5', ma: NIGHT_PY },
   'morning.py': { bai: '9.5', ma: MORNING_PY },
+  'insurance.py': { bai: '10.1', ma: INSURANCE_PY },
+  'two_laws.py': { bai: '10.2', ma: TWO_LAWS_PY },
+  'sure.py': { bai: '10.2', ma: SURE_PY },
+  'whole.py': { bai: '10.3', ma: WHOLE_PY },
 };

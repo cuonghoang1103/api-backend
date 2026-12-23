@@ -1,0 +1,5 @@
+{
+"900a85df8f768e8f": "Understand how object storage differs from a file system; read and generate presigned URLs correctly (including the SigV4 signableHeaders bug); configure CORS for browser uploads; manage cost (R2 zero egress vs S3 $0.09/GB); tune Cache-Control per content type; migrate from S3 to R2 without losing messages.",
+"a3f6351118e9c496": "You know TypeScript/JavaScript and have used a REST API. You know HTTP methods and headers. Prior experience with the AWS SDK or an S3-compatible client is preferred but not required; Section 0 builds it from scratch.",
+"e915fdc298d1a65a": "An Object Storage course for Node.js backends, using Cloudflare R2 and AWS SDK v3. Its 11 sections go from concepts (bucket, key, object) to the S3 API, R2 specifics, presigned URL security, CORS, lifecycle, cost math and migration. All measurements come from src/config/r2.ts (433 lines) and upload.service.ts (291 lines) in this repository, along with a real security bug (SigV4 signableHeaders XSS) that the repository caught and fixed."
+}

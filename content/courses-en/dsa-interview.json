@@ -1,0 +1,5 @@
+{
+"98ab5461c9cc6f63": "An algorithm interview prep course organized by problem PATTERN, not by memorizing questions. Each chapter has one pattern, how to recognize it, a code template in TypeScript/JavaScript (and Java for FPT learners), its complexity, 6–10 practice problems from easy to hard with step-by-step explained solutions, and how to present to the interviewer. It ends with a 6-week plan, mock interviews, and what to do when you get stuck.",
+"ae4b39bc352f2875": "Recognize the pattern of a problem within minutes; analyze Big-O confidently; write clean solutions under time pressure; think aloud following a clear framework; test your solution with edge cases; and have a plan for steady practice.",
+"c8a13ec9c6440299": "You know one programming language (JavaScript/TypeScript or Java) and basic data structures (arrays, lists, trees); the CSD201 course in the Academy is a good foundation."
+}

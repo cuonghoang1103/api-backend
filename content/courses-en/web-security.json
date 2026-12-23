@@ -1,0 +1,5 @@
+{
+"015c5429b755532a": "You know Node.js/Express and basic HTML/JavaScript. Take the Authentication course, Docker (to run the test app) and Git first.",
+"3e7577e74c65a7bd": "A web security course for developers (not a hacking course). In each chapter you understand a vulnerability, watch it happen on a deliberately vulnerable test app running in Docker on your own machine, then fix it with real Node/Express/Next.js code and write a test that stops it from coming back. It covers the OWASP Top 10 (2021/2025), API security, secrets management, security headers, the npm supply chain, and a security review process for capstone and other projects.",
+"49022a94a51ac651": "Recognize and fix SQL/NoSQL injection, XSS, CSRF, SSRF and IDOR/BOLA; store passwords correctly; manage sessions and tokens safely; configure CSP and security headers; keep secrets out of source code; audit dependencies; and answer security questions confidently in interviews."
+}

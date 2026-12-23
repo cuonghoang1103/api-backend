@@ -1,0 +1,15 @@
+{
+"4931b9fbd78b92cb": "One real feature in the datlich repo: spec → plan → delegation → quality gate → PR → telling the story in an interview.",
+"4c52957f70709685": "A course for getting a JOB: use AI to write code faster while still understanding, reading and controlling every line it writes, and run your work like a tech lead. It goes from scratch (what LLMs and agents are, why they \"make things up\") to advanced topics: delegating work to an agent, project memory, git as a safety net, reviewing and testing AI code, hallucinated package names (slopsquatting), hidden instructions in a README (prompt injection), keys leaked in git history, running agents in CI, MCP and guardrails, measuring real productivity, cost, and team workflow. Every demo runs for real on your machine (git, tests, the npm registry, a secret scanner); the incidents come from the cuongthai.com codebase itself. The lab project that runs through the course is a study-room booking API for groups; the capstone project is acting as tech lead on a real feature with an agent.",
+"7e8577977bee8ea4": "Feeding the right context to an agent and querying your own codebase. Build your own RAG ⇒ RAG course.",
+"814163118200d44b": "Using AI as a tutor, not to do the work for you.",
+"89a90b449b8c8056": "Understand LLMs and agents well enough to use them skillfully (tokens, context, why they make things up); delegate work clearly and keep project memory; use git as a safety net; review, test and explain the code AI writes; spot hallucinated packages, hidden instructions and leaked secrets; run agents in scripts/CI with guardrails; use MCP safely; measure real productivity and cost; run a team workflow that includes AI, and talk about your experience in interviews.",
+"8dc159bf9a0955e5": "How coding agents use tools, MCP, and guardrails. Build your own agent ⇒ AI Agents course.",
+"8fcbbabedbf65044": "Basic programming (JavaScript/TypeScript is best), and you can use the terminal and Git at the commit/push level. No AI background needed. Taking the Git and Node.js courses first is recommended.",
+"94471eaa14d88057": "A prompt is a work ticket: point to the right patterns and keep reusable prompts in the repo.",
+"bf91ea70ff477d41": "Start here: what LLMs and agents are, when AI gets it wrong, how LLMs work, choosing tools, and the course-long lab project.",
+"ced6911439240422": "Trust but verify: review, tests, hallucinations, security — and understanding it well enough to explain it yourself.",
+"d80be7deeebf471d": "Whether AI actually makes you faster, what it costs, security/legal risks, and running an AI-assisted team as a tech lead.",
+"ed32f566b58f85f1": "Task delegation, project memory, permissions, and git — like guiding an intern inside a real repo.",
+"ff3b508a2cd8b34a": "Using coding agents outside the chat window: CLI, non-interactive mode, CI, and structured output. Want to BUILD AI features ⇒ LLM Apps course."
+}

@@ -1,0 +1,15 @@
+{
+"027df6de26ee06bb": "The system's single gateway: what problems it solves and when it is overkill.",
+"03f54e1b22abccc4": "REST APIs with Node.js or Spring Boot, basic Docker, HTTP and JWT. Taking the API Design, Nginx, Authentication and Docker courses first is recommended.",
+"071b41c28a2ef0af": "Block abuse and keep the system alive under heavy traffic.",
+"40e88d07479318e7": "Change your API without breaking clients.",
+"72d26c7456d83c9e": "Transform requests and responses, and reply fast without hitting backend services.",
+"9031f8fc3d0e01de": "Services, routes, and upstreams — the foundation of every gateway.",
+"98a159d3a8228395": "Check tickets once at the door so backend services can trust the gateway.",
+"9c67682c8a72f1b1": "An API Gateway course for backend developers who already know how to build a REST API (Node.js or Spring Boot) and have basic Docker and Nginx. Once a system splits into many services, who stands at the door to route traffic, check tickets, limit calls and keep a log? The course goes from \"the front door of a building\" in everyday language to running real Kong in Docker: routes and services, authentication plugins (key-auth, JWT, OAuth2), rate limiting, cache, CORS, logging and measurement with Prometheus/Grafana, versioning, canary, and BFF; comparisons with Nginx, AWS API Gateway and Apigee; real incidents when a gateway goes down or is misconfigured; and System Design interview questions about gateways.",
+"9e1b671ae5e01b6a": "The gateway is a single point of failure and target number one.",
+"d63ad5f765303ab3": "Kong, Nginx, AWS API Gateway, Apigee, and Spring Cloud Gateway — compared on the same criteria.",
+"d952cd2f8a34821d": "Explain an API Gateway in everyday language and know when you do NOT need one; run Kong with Docker Compose and declare services and routes; enable authentication, rate limiting, cache and CORS at the gateway layer; log and build a dashboard; handle versioning and canary deployments; choose between Kong, Nginx, AWS API Gateway and Apigee; and answer interview questions about gateways.",
+"f12e0bf6440a8b1a": "Answer gateway questions in System Design and build a complete gateway.",
+"fcff4a69c6c61ac3": "The gateway sees EVERY request — make use of that vantage point."
+}

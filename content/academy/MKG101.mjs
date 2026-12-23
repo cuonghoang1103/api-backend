@@ -34,15 +34,15 @@ const taiLieu = doc('mkg101-0-0-tai-lieu', '📚 Course materials & references||
 </ul>
 <h3>🛠️ Tools</h3>
 <ul>
-<li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> — dựng bảng SWOT, sơ đồ tổ chức, moodboard thương hiệu</li>
-<li><a href="https://miro.com/" target="_blank" rel="noopener">Miro</a> — bảng trắng cộng tác cho hoạch định &amp; brainstorm</li>
+<li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> — build SWOT tables, organisation charts and brand moodboards</li>
+<li><a href="https://miro.com/" target="_blank" rel="noopener">Miro</a> — a collaborative whiteboard for planning &amp; brainstorming</li>
 </ul>
 <div class="callout"><span class="badge">Self-study path</span>
 <ol>
-<li><strong>Foundation / exam core</strong> — bốn chức năng quản trị (POLC), vai trò nhà quản trị, khái niệm marketing cốt lõi.</li>
-<li><strong>Practice</strong> — phân tích một doanh nghiệp thật qua lăng kính SWOT + 4P.</li>
-<li><strong>Go deeper</strong> — STP, hành vi người tiêu dùng, thương hiệu &amp; marketing số.</li>
-<li><strong>Job-ready</strong> — viết một bản kế hoạch marketing ngắn cho một sản phẩm cụ thể.</li>
+<li><strong>Foundation / exam core</strong> — the four management functions (POLC), the roles of a manager, core marketing concepts.</li>
+<li><strong>Practice</strong> — analyse a real company through SWOT + 4P.</li>
+<li><strong>Go deeper</strong> — STP, consumer behaviour, branding &amp; digital marketing.</li>
+<li><strong>Job-ready</strong> — write a short marketing plan for one specific product.</li>
 </ol></div>`,
     `<span class="eyebrow">MKG101 · Tài liệu</span>
 <h2>Trung tâm tài liệu tham khảo</h2>

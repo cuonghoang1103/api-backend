@@ -46,8 +46,8 @@ docker stop ticketing-db ticketing-redis && docker rm ticketing-db ticketing-red
         language: 'bash',
         code: `mkdir ticketing-api && cd ticketing-api
 npm init -y
-npm install express redis @prisma/client jsonwebtoken bcrypt zod
-npm install -D prisma nodemon supertest vitest
+npm install express redis @prisma/client@6 jsonwebtoken bcrypt zod
+npm install -D prisma@6 nodemon supertest vitest
 npx prisma init --datasource-provider postgresql
 
 # .env: DATABASE_URL="postgresql://postgres:ticketing@localhost:5432/ticketing"

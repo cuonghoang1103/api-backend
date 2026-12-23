@@ -42,7 +42,7 @@ docker exec -it study-db psql -U postgres -d study -c "\\dx"`,
         language: 'bash',
         code: `npx create-next-app@latest study-assistant --ts --app --eslint
 cd study-assistant
-npm install prisma @prisma/client next-auth zod
+npm install prisma@6 @prisma/client@6 next-auth zod
 npx prisma init --datasource-provider postgresql
 
 # .env (KHONG commit):

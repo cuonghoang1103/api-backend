@@ -123,7 +123,7 @@ postgresql://postgres:devpassword@localhost:5432/todoapp
 ```bash
 npx create-next-app@latest todo-app --typescript --tailwind --app --eslint
 cd todo-app
-npm install prisma @prisma/client next-auth@beta bcryptjs zod
+npm install prisma@6 @prisma/client@6 next-auth@beta bcryptjs zod
 npm install -D @types/bcryptjs
 npx prisma init
 ```

@@ -47,8 +47,8 @@ flutter run --dart-define=API_URL=http://10.0.2.2:3000`,
   -p 127.0.0.1:5432:5432 -d postgres:16
 
 # Trong thu muc backend:
-npm install express @prisma/client jsonwebtoken bcrypt zod
-npm install -D prisma
+npm install express @prisma/client@6 jsonwebtoken bcrypt zod
+npm install -D prisma@6
 npx prisma migrate dev --name init
 node src/server.js   # API :3000`,
       },

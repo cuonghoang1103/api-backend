@@ -6,7 +6,7 @@ NHA = "/home/an/hoc-python"
 BIN = os.path.dirname(os.path.abspath(sys.executable))
 ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR", "USER") or k.startswith("UV_")},
        "PATH": BIN + ":" + os.environ["PATH"], "PYTHONUNBUFFERED": "1", "PYTHONUTF8": "1", "NO_COLOR": "1", "LC_ALL": "en_US.UTF-8",
-       "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "100"}
+       "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "100", "GIT_CONFIG_GLOBAL": "/dev/null"}   # uv init chép tên và email từ git vào pyproject.toml
 
 
 def sach(s):

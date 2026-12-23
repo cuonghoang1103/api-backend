@@ -1526,42 +1526,42 @@
   ]
  },
  "8-1-dau": {
-  "bam": "b170c51ebb9411",
+  "bam": "2bfdaf9b0530e3",
   "ra": [
    "$ python3 first.py\n200 application/json\n7 {'code': 'SM-3', 'city': 'HN', 'amount': 3000}\n201 {'booked': 'SM-99'}\n404",
    "$ python3 first.py\n200 application/json\n7 {'code': 'SM-3', 'city': 'HN', 'amount': 3000}\n201 {'booked': 'SM-99'}\n404"
   ]
  },
  "8-1-het-gio": {
-  "bam": "45bbf9f585520a",
+  "bam": "e3d9445bb772f1",
   "ra": [
    "$ python3 patience.py\nTimeout(timeout=5.0)\n{'slept': True}\nReadTimeout timed out",
    "$ python3 patience.py\nTimeout(timeout=5.0)\n{'slept': True}\nReadTimeout timed out"
   ]
  },
  "8-1-pydantic": {
-  "bam": "1ee97967f4640d",
+  "bam": "615e3bc85e40aa",
   "ra": [
    "$ python3 checked.py\n23 code='SM-1' city='DN' amount=1000 276000\nnot what was agreed: Invalid JSON: expected value at line 1 column",
    "$ python3 checked.py\n23 code='SM-1' city='DN' amount=1000 276000\nnot what was agreed: Invalid JSON: expected value at line 1 column"
   ]
  },
  "8-1-stream": {
-  "bam": "d026b5c02d2df7",
+  "bam": "a2d33036acda67",
   "ra": [
    "$ python3 download.py\n1140 1140",
    "$ python3 download.py\n1140 1140"
   ]
  },
  "8-1-lab": {
-  "bam": "85966d40495283",
+  "bam": "fa1256342a022a",
   "ra": [
    "$ python3 city_report.py\nHN 7 orders 84,000\nDN 8 orders 92,000\nHCM 8 orders 100,000\nHue 0 orders 0",
    "$ python3 city_report.py\nHN 7 orders 84,000\nDN 8 orders 92,000\nHCM 8 orders 100,000\nHue 0 orders 0"
   ]
  },
  "8-2-cay": {
-  "bam": "1a0339b05ae0dd",
+  "bam": "a2251cff95739e",
   "ra": [
    "$ python3 trouble.py\n{'code': 'SM-1', 'city': 'DN', 'amount': 1000}\nanswered, but no: 404\nanswered, but no: 503\nno answer at all: ReadTimeout\nno answer at all: ConnectError",
    "$ python3 trouble.py\n{'code': 'SM-1', 'city': 'DN', 'amount': 1000}\nanswered, but no: 404\nanswered, but no: 503\nno answer at all: ReadTimeout\nno answer at all: ConnectError"
@@ -1575,7 +1575,7 @@
   ]
  },
  "8-2-retry": {
-  "bam": "1f1b68da673da5",
+  "bam": "a2b3ebd9801780",
   "ra": [
    "$ python3 use.py\n  waiting less than 1 s\n  waiting less than 1 s\n{'attempt': 3}\n  waiting at least 1 s\n{'attempt': 2}\nat once: 404",
    "$ python3 use.py\n  waiting less than 1 s\n  waiting less than 1 s\n{'attempt': 3}\n  waiting at least 1 s\n{'attempt': 2}\nat once: 404"
@@ -1589,14 +1589,14 @@
   ]
  },
  "8-2-lab": {
-  "bam": "ca6eb55f533c4c",
+  "bam": "abfabf0b714bc6",
   "ra": [
    "$ python3 use.py\n{'attempt': 3}\n404\n[('fetch', True), ('fetch', False)]",
    "$ python3 use.py\n{'attempt': 3}\n404\n[('fetch', True), ('fetch', False)]"
   ]
  },
  "8-3-dau": {
-  "bam": "832485c6b6e243",
+  "bam": "d0e6c969650076",
   "ra": [
    "$ python3 who.py\n401 {}\n$ PARTNER_KEY=demo-key python3 who.py\n200 {'hello': 'Sao Mai'}",
    "$ python3 who.py\n401 {}\n$ PARTNER_KEY=demo-key python3 who.py\n200 {'hello': 'Sao Mai'}"
@@ -1617,35 +1617,35 @@
   ]
  },
  "8-3-lab": {
-  "bam": "b91b6266dd60bc",
+  "bam": "5c63f59e7c5693",
   "ra": [
    "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\ncannot start: PARTNER_KEY contains strange characters\nconnected: {'hello': 'Sao Mai'}",
    "$ python3 connect.py\ncannot start: PARTNER_KEY is missing\ncannot start: PARTNER_KEY was refused (401)\ncannot start: PARTNER_KEY contains strange characters\nconnected: {'hello': 'Sao Mai'}"
   ]
  },
  "8-4-do": {
-  "bam": "1fcd1d76400264",
+  "bam": "631a8d4517e167",
   "ra": [
    "$ python3 compare.py\none by one: 2.1 s\ntogether  : 0.3 s, 10 answers",
    "$ python3 compare.py\none by one: 2.1 s\ntogether  : 0.3 s, 10 answers"
   ]
  },
  "8-4-hong": {
-  "bam": "29d5632b1207a1",
+  "bam": "a5cc900ee48d85",
   "ra": [
    "$ python3 partly.py\nSM-1 1000\nSM-404 failed: HTTPStatusError\n../html failed: JSONDecodeError\nSM-3 3000",
    "$ python3 partly.py\nSM-1 1000\nSM-404 failed: HTTPStatusError\n../html failed: JSONDecodeError\nSM-3 3000"
   ]
  },
  "8-4-lab": {
-  "bam": "296bafe025a6d6",
+  "bam": "08ff4b06cca627",
   "ra": [
    "$ python3 load_all.py\n({'SM-9': 9000, 'SM-2': 2000}, ['../html', 'SM-404'])",
    "$ python3 load_all.py\n({'SM-9': 9000, 'SM-2': 2000}, ['../html', 'SM-404'])"
   ]
  },
  "8-5-trang": {
-  "bam": "f7c413885b905e",
+  "bam": "a212779d8e0238",
   "ra": [
    "$ python3 pages.py\n276000\n23\nfirst big one: SM-3",
    "$ python3 pages.py\n276000\n23\nfirst big one: SM-3"
@@ -1659,14 +1659,14 @@
   ]
  },
  "8-5-nhip": {
-  "bam": "1507c2a019a117",
+  "bam": "26b5c253e8426f",
   "ra": [
    "$ python3 pace.py\n11 calls in 0.5 s",
    "$ python3 pace.py\n11 calls in 0.5 s"
   ]
  },
  "8-5-dau-trang": {
-  "bam": "c1d63d6895491c",
+  "bam": "caa36d6a57553f",
   "ra": [
    "$ python3 resume.py\ncrash: the line is dead | {\"after\": \"SM-20\", \"size\": 969}\n23 orders, 23 different ones",
    "$ python3 resume.py\ncrash: the line is dead | {\"after\": \"SM-20\", \"size\": 969}\n23 orders, 23 different ones"
@@ -1680,10 +1680,220 @@
   ]
  },
  "8-6-lab": {
-  "bam": "a73ec51f7b79cc",
+  "bam": "7447198bc80c57",
   "ra": [
    "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n..........                                                               [100%]\n10 passed in …s",
    "$ python3 main.py\n39 good, bad: ['SM-17'] complete: True\nkg: 401.5\ncalls: 7 too fast: 0\n$ pytest -q\n..........                                                               [100%]\n10 passed in …s"
+  ]
+ },
+ "9-1-coroutine": {
+  "bam": "2825931236ed0c",
+  "ra": [
+   "$ python3 recipe.py\ncoroutine\nstart a\ndone a\nA",
+   "$ python3 recipe.py\ncoroutine\nstart a\ndone a\nA"
+  ]
+ },
+ "9-1-task": {
+  "bam": "568c950aeb7ebc",
+  "ra": [
+   "$ python3 two_ways.py\n  A starts\n  A is ready\n  B starts\n  B is ready\none_by_one ['A', 'B'] 0.3 s\n  A starts\n  B starts\n  B is ready\n  A is ready\noverlapping ['A', 'B'] 0.2 s",
+   "$ python3 two_ways.py\n  A starts\n  A is ready\n  B starts\n  B is ready\none_by_one ['A', 'B'] 0.3 s\n  A starts\n  B starts\n  B is ready\n  A is ready\noverlapping ['A', 'B'] 0.2 s"
+  ]
+ },
+ "9-1-quen": {
+  "bam": "8ad665e4649855",
+  "ra": [
+   "$ python3 forgotten.py\n/home/an/hoc-python/forgotten.py:10: RuntimeWarning: coroutine 'save' was never awaited\n  save(\"SM-1\")                          # await is missing\nRuntimeWarning: Enable tracemalloc to get the object allocation traceback\neverything is fine",
+   "$ python3 forgotten.py\n/home/an/hoc-python/forgotten.py:10: RuntimeWarning: coroutine 'save' was never awaited\n  save(\"SM-1\")                          # thiếu await\nRuntimeWarning: Enable tracemalloc to get the object allocation traceback\neverything is fine"
+  ]
+ },
+ "9-1-for": {
+  "bam": "55120614121d98",
+  "ra": [
+   "$ python3 feed.py\n23 SM-23",
+   "$ python3 feed.py\n23 SM-23"
+  ]
+ },
+ "9-1-lab": {
+  "bam": "0d7850a8c53617",
+  "ra": [
+   "$ python3 breakfast.py\nwaiting\nbegin toast\nend toast\nbegin tea\nend tea\n$ python3 faster.py\nwaiting\nbegin toast\nbegin tea\nend toast\nend tea",
+   "$ python3 breakfast.py\nwaiting\nbegin toast\nend toast\nbegin tea\nend tea\n$ python3 faster.py\nwaiting\nbegin toast\nbegin tea\nend toast\nend tea"
+  ]
+ },
+ "9-2-group": {
+  "bam": "b69acb383e6626",
+  "ra": [
+   "$ python3 group.py\nstock loaded\nprices loaded\n['prices', 'stock']\norders cancelled\nfailed: ['customers is broken']",
+   "$ python3 group.py\nstock loaded\nprices loaded\n['prices', 'stock']\norders cancelled\nfailed: ['customers is broken']"
+  ]
+ },
+ "9-2-sem": {
+  "bam": "962108ba85d804",
+  "ra": [
+   "$ python3 limit.py\n40 calls, most at once: 10\n0.2 s instead of 2.0",
+   "$ python3 limit.py\n40 calls, most at once: 10\n0.2 s instead of 2.0"
+  ]
+ },
+ "9-2-nhip": {
+  "bam": "b7efa66bd7fe2d",
+  "ra": [
+   "$ python3 pace.py\nNaive: 20 jobs, allowed 20 per second, the last one started after 0.0 s\nPace : 20 jobs, allowed 20 per second, the last one started after 1.0 s",
+   "$ python3 pace.py\nNaive: 20 jobs, allowed 20 per second, the last one started after 0.0 s\nPace : 20 jobs, allowed 20 per second, the last one started after 1.0 s"
+  ]
+ },
+ "9-2-het-gio": {
+  "bam": "97ab2a7aafac22",
+  "ra": [
+   "$ python3 patience.py\n['answer', None, 'answer']",
+   "$ python3 patience.py\n['answer', None, 'answer']"
+  ]
+ },
+ "9-2-as": {
+  "bam": "7b23ff8a7ae7df",
+  "ra": [
+   "$ python3 progress.py\nready: DN\nready: HCM\nready: HN",
+   "$ python3 progress.py\nready: DN\nready: HCM\nready: HN"
+  ]
+ },
+ "9-2-lab": {
+  "bam": "b89958d5078aa7",
+  "ra": [
+   "$ python3 limited.py\n[\"'a'\", 'TimeoutError()', \"ValueError('broken')\", \"'b'\"]",
+   "$ python3 limited.py\n[\"'a'\", 'TimeoutError()', \"ValueError('broken')\", \"'b'\"]"
+  ]
+ },
+ "9-3-do": {
+  "bam": "a0620e78fbb57c",
+  "ra": [
+   "$ python3 measure.py\n4 x waiting: together is 4 times as fast\n4 x thinking: together is 1 times as fast",
+   "$ python3 measure.py\n4 x waiting: together is 4 times as fast\n4 x thinking: together is 1 times as fast"
+  ]
+ },
+ "9-3-chan": {
+  "bam": "c9a32089147100",
+  "ra": [
+   "$ python3 blocked.py\ndirectly    : report, the others stood still\nin a thread : report, the others went on beating",
+   "$ python3 blocked.py\ndirectly    : report, the others stood still\nin a thread : report, the others went on beating"
+  ]
+ },
+ "9-3-lab": {
+  "bam": "09bc977a8d9024",
+  "ra": [
+   "$ python3 before.py\n['HN.xlsx', 'DN.xlsx', 'HCM.xlsx'] 0.9 s\n$ python3 after.py\n['HN.xlsx', 'DN.xlsx', 'HCM.xlsx'] 0.3 s",
+   "$ python3 before.py\n['HN.xlsx', 'DN.xlsx', 'HCM.xlsx'] 0.9 s\n$ python3 after.py\n['HN.xlsx', 'DN.xlsx', 'HCM.xlsx'] 0.3 s"
+  ]
+ },
+ "9-4-debug": {
+  "bam": "ffddba45aefcae",
+  "ra": [
+   "$ python3 who.py\nslow step: guilty, 0.2 s",
+   "$ python3 who.py\nslow step: guilty, 0.2 s"
+  ]
+ },
+ "9-4-mo-coi": {
+  "bam": "f7139cf0ab9dfe",
+  "ra": [
+   "$ python3 orphan.py 2>/dev/null\ncareless: report sent\ncareful: mail to boss failed",
+   "$ python3 orphan.py 2>/dev/null\ncareless: report sent\ncareful: mail to boss failed"
+  ]
+ },
+ "9-4-dong": {
+  "bam": "ce016a911d3ce7",
+  "ra": [
+   "$ python3 closed.py\nCannot send a request, as the client has been closed.\n[200, 200]",
+   "$ python3 closed.py\nCannot send a request, as the client has been closed.\n[200, 200]"
+  ]
+ },
+ "9-4-huy": {
+  "bam": "030786c8ae15d4",
+  "ra": [
+   "$ python3 stubborn.py\n  try again\nstubborn -> finished\nsensible -> stopped in time",
+   "$ python3 stubborn.py\n  try again\nstubborn -> finished\nsensible -> stopped in time"
+  ]
+ },
+ "9-4-tranh": {
+  "bam": "91fa2a11714c92",
+  "ra": [
+   "$ python3 race.py\n['Hoa gets tea', 'An gets tea'] {'tea': -1}\n['Hoa gets tea', 'An gets nothing'] {'tea': 0}",
+   "$ python3 race.py\n['Hoa gets tea', 'An gets tea'] {'tea': -1}\n['Hoa gets tea', 'An gets nothing'] {'tea': 0}"
+  ]
+ },
+ "9-4-lab": {
+  "bam": "9fc32c63c9e4d1",
+  "ra": [
+   "$ python3 visits_wrong.py 2>/dev/null\n{'visits': 1}\n$ python3 visits.py\n{'visits': 20}\nseen: audit failed\nfast: True",
+   "$ python3 visits_wrong.py 2>/dev/null\n{'visits': 1}\n$ python3 visits.py\n{'visits': 20}\nseen: audit failed\nfast: True"
+  ]
+ },
+ "9-5-luong": {
+  "bam": "45b2124c5ffd28",
+  "ra": [
+   "$ python3 calls.py\n20 calls of 0.2 s: 0.4 s",
+   "$ python3 calls.py\n20 calls of 0.2 s: 0.4 s"
+  ]
+ },
+ "9-5-excel": {
+  "bam": "1cfd2fa9528b32",
+  "ra": [
+   "$ python3 make_files.py\n40 files\n$ python3 totals.py\n637278000 {'b07.xlsx': 'File is not a zip file'}\nThreadPoolExecutor: 1.0 times as fast\nProcessPoolExecutor: 2.7 times as fast",
+   "$ python3 make_files.py\n40 files\n$ python3 totals.py\n637278000 {'b07.xlsx': 'File is not a zip file'}\nThreadPoolExecutor: 1.0 times as fast\nProcessPoolExecutor: 2.7 times as fast"
+  ]
+ },
+ "9-5-bao-nhieu": {
+  "bam": "ff463a7b96287b",
+  "ra": [
+   "$ python3 how_many.py\n 1 workers  2.2 s ############################################\n 5 workers  0.5 s #########\n10 workers  0.2 s #####\n20 workers  0.1 s ###\n40 workers  0.3 s #######",
+   "$ python3 how_many.py\n 1 workers  2.2 s ############################################\n 5 workers  0.5 s #########\n10 workers  0.2 s #####\n20 workers  0.1 s ###\n40 workers  0.3 s #######"
+  ]
+ },
+ "9-5-lab": {
+  "bam": "893427937acb15",
+  "ra": [
+   "$ python3 run_all.py\n({30000: 3245, 100: 25, 10: 4}, {-5: 'ValueError: negative: -5'})",
+   "$ python3 run_all.py\n({30000: 3245, 100: 25, 10: 4}, {-5: 'ValueError: negative: -5'})"
+  ]
+ },
+ "9-6-cprofile": {
+  "bam": "46351e7e547c61",
+  "ra": [
+   "$ python3 profile_it.py\n   calls  own % with all %  function\n       1      2        100  report\n    3000     12         98  is_vip\n    3000      2         56  read_text\n    3000      1         44  open\n    3001     34         44  <built-in method _io.open>\n    3000      1         26  loads\n    3000      2         25  decode",
+   "$ python3 profile_it.py\n   calls  own % with all %  function\n       1      2        100  report\n    3000     12         98  is_vip\n    3000      2         56  read_text\n    3000      1         44  open\n    3001     34         44  <built-in method _io.open>\n    3000      1         26  loads\n    3000      2         25  decode"
+  ]
+ },
+ "9-6-sua": {
+  "bam": "e2f88b4ebcdc47",
+  "ra": [
+   "$ python3 faster.py\nsame result: True\nmore than 20 times as fast: True",
+   "$ python3 faster.py\nsame result: True\nmore than 20 times as fast: True"
+  ]
+ },
+ "9-6-timeit": {
+  "bam": "9e1a12bb749e1a",
+  "ra": [
+   "$ python3 lines.py\nset is more than 100 times as fast: True",
+   "$ python3 lines.py\nset is more than 100 times as fast: True"
+  ]
+ },
+ "9-6-bo-nho": {
+  "bam": "21d34be51703d4",
+  "ra": [
+   "$ python3 memory.py\nall_at_once needs more than 10 MB: True\none_by_one needs more than 10 MB: False\nlargest line: 22",
+   "$ python3 memory.py\nall_at_once needs more than 10 MB: True\none_by_one needs more than 10 MB: False\nlargest line: 22"
+  ]
+ },
+ "9-6-lab": {
+  "bam": "1b5836ba4cebe9",
+  "ra": [
+   "$ python3 pairs_fast.py\nTrue\nslow version, 10 times the data: more than 60 times the time: True\nfast version, 10 times the data: less than 30 times the time: True",
+   "$ python3 pairs_fast.py\nTrue\nslow version, 10 times the data: more than 60 times the time: True\nfast version, 10 times the data: less than 30 times the time: True"
+  ]
+ },
+ "9-7-lab": {
+  "bam": "1eb531bbb3e112",
+  "ra": [
+   "$ python3 main.py\n195 prices, sum 195230\nfailed: {50: 'status 500', 77: 'too slow', 100: 'status 500', 150: 'status 500', 200: 'status 500'}\nmost at once: 10 | under 3 s instead of 10: True\nsecond run: 5 calls instead of 200\n$ pytest -q\n.....                                                                    [100%]\n5 passed in …s",
+   "$ python3 main.py\n195 prices, sum 195230\nfailed: {50: 'status 500', 77: 'too slow', 100: 'status 500', 150: 'status 500', 200: 'status 500'}\nmost at once: 10 | under 3 s instead of 10: True\nsecond run: 5 calls instead of 200\n$ pytest -q\n.....                                                                    [100%]\n5 passed in …s"
   ]
  }
 }

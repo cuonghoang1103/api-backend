@@ -1,0 +1,138 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-9-6-profiling",
+  "lesson": {
+    "course": "python",
+    "slug": "py-9-6-profiling"
+  },
+  "exercises": [
+    {
+      "title": "The monthly report that takes forty minutes",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "profiling",
+        "dict lookup",
+        "complexity"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>cProfile has shown: <code>load_customers</code> is called once per order, and most of the rest is comparing. Repair both. The machine does not measure seconds, it counts how often the file is read and how often two ids are compared.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>monthly(orders, load_customers)</code> returns exactly the same as before: <code>(name, sum)</code>, largest sum first, equal sums by name. Orders of a customer who does not exist count for <code>unknown</code>; two customers with the same name share a row.</li>\n  <li><code>load_customers()</code> is called once.</li>\n  <li>The number of comparisons may only grow with the number of orders, not with orders times customers.</li>\n</ul>",
+      "problemHtmlVi": "<p>cProfile đã cho thấy: <code>load_customers</code> bị gọi mỗi đơn một lần, và phần lớn thời gian còn lại là so sánh. Hãy sửa cả hai. Máy không đo giây mà đếm số lần đọc tệp và số lần so hai mã.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>monthly(orders, load_customers)</code> trả về đúng y như cũ: <code>(tên, tổng)</code>, tổng lớn đứng trước, tổng bằng nhau thì theo tên. Đơn của khách không có trong danh sách tính cho <code>unknown</code>; hai khách trùng tên thì chung một dòng.</li>\n  <li><code>load_customers()</code> chỉ được gọi một lần.</li>\n  <li>Số lần so chỉ được tăng theo số đơn, không theo số đơn nhân số khách.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from fake import *\nmonthly(orders(12, 5), Source(4))",
+          "output": "[('Name 03', 8), ('Name 01', 6), ('unknown', 4), ('Name 02', 3), ('Name 00', 0)]"
+        },
+        {
+          "input": "from fake import *\ns = Source(90)\n(len(monthly(orders(300, 90), s)), s.reads)",
+          "output": "(40, 1)"
+        },
+        {
+          "input": "from fake import *\nsource, data = Source(500), orders(1000, 500)\nmonthly(data, source)\nId.compared < 3000",
+          "output": "True"
+        }
+      ],
+      "hintsJson": [
+        "Build a dict id → name once, before the loop.|||Dựng một lần dict mã → tên, trước vòng lặp.",
+        "A second dict name → sum replaces the search in the list of totals.|||Một dict thứ hai tên → tổng thay cho việc tìm trong list các tổng.",
+        "Run the old and the new version with the same data and compare.|||Chạy bản cũ và bản mới với cùng dữ liệu rồi so."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def monthly(orders, load_customers):\n    totals = []\n    for order in orders:\n        name = \"unknown\"\n        for customer in load_customers():\n            if customer[\"id\"] == order[\"customer\"]:\n                name = customer[\"name\"]\n        for row in totals:\n            if row[0] == name:\n                row[1] += order[\"amount\"]\n                break\n        else:\n            totals.append([name, order[\"amount\"]])\n    return sorted([tuple(row) for row in totals], key=lambda row: (-row[1], row[0]))\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def monthly(orders, load_customers):\n    names = {customer[\"id\"]: customer[\"name\"] for customer in load_customers()}\n    totals = {}\n    for order in orders:\n        name = names.get(order[\"customer\"], \"unknown\")\n        totals[name] = totals.get(name, 0) + order[\"amount\"]\n    return sorted(totals.items(), key=lambda row: (-row[1], row[0]))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>From “orders × customers” to “orders + customers”: with 40,000 orders and 9,000 customers these are 49,000 steps instead of 360 million. No processes, no numpy, two dicts.</p>",
+      "solutionExplanationHtmlVi": "<p>Từ “đơn × khách” xuống “đơn + khách”: với 40.000 đơn và 9.000 khách thì là 49.000 bước thay vì 360 triệu. Không cần nhiều tiến trình, không cần numpy, chỉ hai cái dict.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "fake.py": "class Id(str):\n    \"\"\"a text that counts how often it is compared\"\"\"\n\n    compared = 0\n\n    def __eq__(self, other):\n        Id.compared += 1\n        return str.__eq__(self, other)\n\n    __hash__ = str.__hash__\n\n\nclass Source:\n    \"\"\"the file of the customers; counts how often it is read\"\"\"\n\n    def __init__(self, count):\n        self.count, self.reads = count, 0\n\n    def __call__(self):\n        self.reads += 1\n        return [{\"id\": Id(f\"C{n}\"), \"name\": f\"Name {n % 40:02}\"} for n in range(self.count)]\n\n\ndef orders(count, customers):\n    return [{\"customer\": Id(f\"C{n * 7 % customers}\"), \"amount\": n % 5} for n in range(count)]\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "monthly(orders(12, 5), Source(4))",
+            "goi": "monthly(orders(12, 5), Source(4))",
+            "truoc": "from fake import *",
+            "mongDoi": "[('Name 03', 8), ('Name 01', 6), ('unknown', 4), ('Name 02', 3), ('Name 00', 0)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the file is read once",
+              "vi": "tệp chỉ được đọc một lần"
+            },
+            "goi": "(len(monthly(orders(300, 90), s)), s.reads)",
+            "truoc": "from fake import *\ns = Source(90)",
+            "mongDoi": "(40, 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "few comparisons",
+              "vi": "ít lần so"
+            },
+            "goi": "Id.compared < 3000",
+            "truoc": "from fake import *\nsource, data = Source(500), orders(1000, 500)\nmonthly(data, source)",
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "unknown customers and equal sums",
+              "vi": "khách không có và tổng bằng nhau"
+            },
+            "goi": "monthly([{\"customer\": \"C1\", \"amount\": 5}, {\"customer\": \"X\", \"amount\": 5}, {\"customer\": \"Y\", \"amount\": 0}], Source(2))",
+            "truoc": "from fake import *",
+            "mongDoi": "[('Name 01', 5), ('unknown', 5)]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no orders",
+              "vi": "không có đơn"
+            },
+            "goi": "monthly([], Source(2))",
+            "truoc": "from fake import *",
+            "mongDoi": "[]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only moving the file reading out: the search in the list remains, and with 100 times the data it is slow again.|||Chỉ đưa việc đọc tệp ra ngoài: việc tìm trong list vẫn còn, dữ liệu gấp trăm là chậm lại."
+        },
+        {
+          "loi": "Changing the order of equal sums on the way.|||Tiện tay làm đổi thứ tự của các tổng bằng nhau."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -290,6 +290,30 @@
       "name": "8.6 Lab: the shaky partner",
       "level": "INTERMEDIATE",
       "description": "Luyện: Lab: sixty shipments from a shaky partner"
+    },
+    {
+      "slug": "py-9-1-async-await",
+      "name": "9.1 Coroutines",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Recipe or meal? · An asynchronous generator"
+    },
+    {
+      "slug": "py-9-2-gather-task",
+      "name": "9.2 A gate and a clock",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Many calls, a gate and a clock"
+    },
+    {
+      "slug": "py-9-4-loi-async",
+      "name": "9.4 A race",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Two customers, one tea"
+    },
+    {
+      "slug": "py-9-6-profiling",
+      "name": "9.6 Move the work out of the loop",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The monthly report that takes forty minutes"
     }
   ]
 }

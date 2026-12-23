@@ -1,0 +1,307 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-9-1-async-await",
+  "lesson": {
+    "course": "python",
+    "slug": "py-9-1-async-await"
+  },
+  "exercises": [
+    {
+      "title": "Recipe or meal?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "coroutine",
+        "await",
+        "gather"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Say what is really running, and when.</p>\n<pre><code class=\"language-python\">import asyncio\n\nlog = []\n\n\nasync def job(name):\n    log.append(name)\n    await asyncio.sleep(0)\n    log.append(name.upper())\n    return name\n\n\nasync def in_a_row():\n    return [await job(\"a\"), await job(\"b\")]\n\n\nasync def together():\n    return await asyncio.gather(job(\"c\"), job(\"d\"))\n\n\nasync def is_paid(code):\n    return False\n\n\nrecipe = job(\"x\")</code></pre>\n<p>Type exactly what the Python prompt shows for each line. If the line fails, type only the name of the error, for example <code>ValueError</code>. The lines run one after the other in the same session.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Fill all 7 cells in the panel on the right, first in your head, then press Submit.</li>\n  <li>Texts carry their quotes, as in the real prompt: <code>'ab'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy nói cái gì thật sự đang chạy, và lúc nào.</p>\n<pre><code class=\"language-python\">import asyncio\n\nlog = []\n\n\nasync def job(name):\n    log.append(name)\n    await asyncio.sleep(0)\n    log.append(name.upper())\n    return name\n\n\nasync def in_a_row():\n    return [await job(\"a\"), await job(\"b\")]\n\n\nasync def together():\n    return await asyncio.gather(job(\"c\"), job(\"d\"))\n\n\nasync def is_paid(code):\n    return False\n\n\nrecipe = job(\"x\")</code></pre>\n<p>Gõ đúng thứ mà dấu nhắc Python hiện ra cho từng dòng. Dòng nào lỗi thì chỉ gõ tên lỗi, ví dụ <code>ValueError</code>. Các dòng chạy lần lượt trong cùng một phiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Điền đủ 7 ô ở khung bên phải, nghĩ trong đầu trước rồi mới bấm Nộp.</li>\n  <li>Chuỗi có kèm dấu nháy như dấu nhắc thật: <code>'ab'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "1 + 1",
+          "output": "2",
+          "explanation": "The prompt shows the value of the expression.|||Dấu nhắc hiện giá trị của biểu thức."
+        }
+      ],
+      "hintsJson": [
+        "<code>sleep(0)</code> means: let the others go first, once.|||<code>sleep(0)</code> nghĩa là: nhường người khác một lượt.",
+        "<code>A and B</code> shows B if A is not empty.|||<code>A and B</code> hiện B nếu A không rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Recipe or meal?\n\nAnswer in the panel on the right.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Recipe or meal?: answers\n\n1. log  ->  []\n2. asyncio.run(in_a_row())  ->  ['a', 'b']\n3. log  ->  ['a', 'A', 'b', 'B']\n4. asyncio.run(together()) and log[4:]  ->  ['c', 'd', 'C', 'D']\n5. bool(is_paid(\"SM-1\"))  ->  True\n6. asyncio.run(is_paid(\"SM-1\"))  ->  False\n7. recipe.close() is None and \"x\" in log  ->  False\n\n(Python ran every line; the explanations are below.)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<ol><li><code>log</code> → <code>[]</code>: The call has only made a coroutine; nothing has run.</li><li><code>asyncio.run(in_a_row())</code> → <code>['a', 'b']</code>: The results in order.</li><li><code>log</code> → <code>['a', 'A', 'b', 'B']</code>: <code>b</code> begins only when <code>a</code> is completely finished.</li><li><code>asyncio.run(together()) and log[4:]</code> → <code>['c', 'd', 'C', 'D']</code>: Both begin, then both finish.</li><li><code>bool(is_paid(\"SM-1\"))</code> → <code>True</code>: Without <code>await</code> this is a coroutine, and that is true. A dangerous <code>if</code>.</li><li><code>asyncio.run(is_paid(\"SM-1\"))</code> → <code>False</code>: Now it has really been asked.</li><li><code>recipe.close() is None and \"x\" in log</code> → <code>False</code>: The recipe was thrown away without ever being cooked.</li></ol>",
+      "solutionExplanationHtmlVi": "<ol><li><code>log</code> → <code>[]</code>: Lời gọi mới chỉ tạo coroutine; chưa có gì chạy.</li><li><code>asyncio.run(in_a_row())</code> → <code>['a', 'b']</code>: Các kết quả theo thứ tự.</li><li><code>log</code> → <code>['a', 'A', 'b', 'B']</code>: <code>b</code> chỉ bắt đầu khi <code>a</code> đã xong hẳn.</li><li><code>asyncio.run(together()) and log[4:]</code> → <code>['c', 'd', 'C', 'D']</code>: Cả hai cùng bắt đầu, rồi cả hai cùng xong.</li><li><code>bool(is_paid(\"SM-1\"))</code> → <code>True</code>: Không có <code>await</code> thì đây là một coroutine, mà coroutine thì đúng. Một chữ <code>if</code> nguy hiểm.</li><li><code>asyncio.run(is_paid(\"SM-1\"))</code> → <code>False</code>: Giờ mới thật sự hỏi.</li><li><code>recipe.close() is None and \"x\" in log</code> → <code>False</code>: Công thức bị vứt đi mà chưa bao giờ được nấu.</li></ol>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<pre><code class=\"language-python\">import asyncio\n\nlog = []\n\n\nasync def job(name):\n    log.append(name)\n    await asyncio.sleep(0)\n    log.append(name.upper())\n    return name\n\n\nasync def in_a_row():\n    return [await job(\"a\"), await job(\"b\")]\n\n\nasync def together():\n    return await asyncio.gather(job(\"c\"), job(\"d\"))\n\n\nasync def is_paid(code):\n    return False\n\n\nrecipe = job(\"x\")</code></pre>",
+            "cot": [
+              {
+                "ma": "g",
+                "ten": ">>>"
+              },
+              {
+                "ma": "r",
+                "ten": "Python",
+                "phanBietHoa": true
+              }
+            ],
+            "hang": [
+              {
+                "ma": "d1",
+                "o": {
+                  "g": "log"
+                }
+              },
+              {
+                "ma": "d2",
+                "o": {
+                  "g": "asyncio.run(in_a_row())"
+                }
+              },
+              {
+                "ma": "d3",
+                "o": {
+                  "g": "log"
+                }
+              },
+              {
+                "ma": "d4",
+                "o": {
+                  "g": "asyncio.run(together()) and log[4:]"
+                }
+              },
+              {
+                "ma": "d5",
+                "o": {
+                  "g": "bool(is_paid(\"SM-1\"))"
+                }
+              },
+              {
+                "ma": "d6",
+                "o": {
+                  "g": "asyncio.run(is_paid(\"SM-1\"))"
+                }
+              },
+              {
+                "ma": "d7",
+                "o": {
+                  "g": "recipe.close() is None and \"x\" in log"
+                }
+              }
+            ],
+            "dapAn": {
+              "d1.r": [
+                "[]"
+              ],
+              "d2.r": [
+                "['a', 'b']",
+                "[\"a\", \"b\"]",
+                "['a','b']",
+                "[\"a\",\"b\"]"
+              ],
+              "d3.r": [
+                "['a', 'A', 'b', 'B']",
+                "[\"a\", \"A\", \"b\", \"B\"]",
+                "['a','A','b','B']",
+                "[\"a\",\"A\",\"b\",\"B\"]"
+              ],
+              "d4.r": [
+                "['c', 'd', 'C', 'D']",
+                "[\"c\", \"d\", \"C\", \"D\"]",
+                "['c','d','C','D']",
+                "[\"c\",\"d\",\"C\",\"D\"]"
+              ],
+              "d5.r": [
+                "True"
+              ],
+              "d6.r": [
+                "False"
+              ],
+              "d7.r": [
+                "False"
+              ]
+            },
+            "giaiThich": "<div><ol><li><code>log</code> → <code>[]</code>: The call has only made a coroutine; nothing has run.</li><li><code>asyncio.run(in_a_row())</code> → <code>['a', 'b']</code>: The results in order.</li><li><code>log</code> → <code>['a', 'A', 'b', 'B']</code>: <code>b</code> begins only when <code>a</code> is completely finished.</li><li><code>asyncio.run(together()) and log[4:]</code> → <code>['c', 'd', 'C', 'D']</code>: Both begin, then both finish.</li><li><code>bool(is_paid(\"SM-1\"))</code> → <code>True</code>: Without <code>await</code> this is a coroutine, and that is true. A dangerous <code>if</code>.</li><li><code>asyncio.run(is_paid(\"SM-1\"))</code> → <code>False</code>: Now it has really been asked.</li><li><code>recipe.close() is None and \"x\" in log</code> → <code>False</code>: The recipe was thrown away without ever being cooked.</li></ol><p><i>VI</i></p><ol><li><code>log</code> → <code>[]</code>: Lời gọi mới chỉ tạo coroutine; chưa có gì chạy.</li><li><code>asyncio.run(in_a_row())</code> → <code>['a', 'b']</code>: Các kết quả theo thứ tự.</li><li><code>log</code> → <code>['a', 'A', 'b', 'B']</code>: <code>b</code> chỉ bắt đầu khi <code>a</code> đã xong hẳn.</li><li><code>asyncio.run(together()) and log[4:]</code> → <code>['c', 'd', 'C', 'D']</code>: Cả hai cùng bắt đầu, rồi cả hai cùng xong.</li><li><code>bool(is_paid(\"SM-1\"))</code> → <code>True</code>: Không có <code>await</code> thì đây là một coroutine, mà coroutine thì đúng. Một chữ <code>if</code> nguy hiểm.</li><li><code>asyncio.run(is_paid(\"SM-1\"))</code> → <code>False</code>: Giờ mới thật sự hỏi.</li><li><code>recipe.close() is None and \"x\" in log</code> → <code>False</code>: Công thức bị vứt đi mà chưa bao giờ được nấu.</li></ol></div>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Thinking that the call starts the function, as in JavaScript.|||Tưởng gọi là hàm bắt đầu chạy, như trong JavaScript."
+        },
+        {
+          "loi": "Expecting that two <code>await</code>s in a list overlap.|||Tưởng hai <code>await</code> trong một list sẽ chồng lên nhau."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An asynchronous generator",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "async generator",
+        "async for"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The page reader of Lesson 8.5 again, this time for a function that has to be awaited. <code>virtual.py</code> starts coroutines with a clock that runs at full speed.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>all_orders(get_page, limit=100)</code> is an asynchronous generator. <code>await get_page(cursor)</code> gives <code>{\"items\": […], \"next\": …}</code>; the first cursor is <code>None</code>, on the last page <code>next</code> is <code>None</code>. More than <code>limit</code> pages: <code>RuntimeError</code>.</li>\n  <li><code>async def first_big(get_page, amount)</code> returns the code of the first order with at least this amount, or <code>None</code>. It fetches no page more than necessary.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lại là bộ đọc trang của Bài 8.5, lần này cho một hàm phải await. <code>virtual.py</code> chạy coroutine bằng chiếc đồng hồ quay hết tốc lực.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>all_orders(get_page, limit=100)</code> là generator bất đồng bộ. <code>await get_page(cursor)</code> cho <code>{\"items\": […], \"next\": …}</code>; con trỏ đầu là <code>None</code>, ở trang cuối <code>next</code> là <code>None</code>. Quá <code>limit</code> trang: <code>RuntimeError</code>.</li>\n  <li><code>async def first_big(get_page, amount)</code> trả về mã của đơn đầu tiên có số tiền từ mức này trở lên, hoặc <code>None</code>. Không lấy thừa trang nào.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from fake import Book\nfrom virtual import run, seconds\nb = Book((1, 5), (), (9, 3))\nasync def collect(source):\n    return [order[\"code\"] async for order in source]\n\n(run(collect(all_orders(b.get_page))), seconds())",
+          "output": "(['SM-1', 'SM-5', 'SM-9', 'SM-3'], 3.0)"
+        },
+        {
+          "input": "from fake import Book\nfrom virtual import run, seconds\nb = Book((1, 5), (), (9, 3))\nasync def collect(source):\n    return [order[\"code\"] async for order in source]\n\n(run(first_big(b.get_page, 5)), b.calls)",
+          "output": "('SM-5', 1)"
+        },
+        {
+          "input": "from fake import Book\nfrom virtual import run, seconds\nb = Book((1, 5), (), (9, 3))\nasync def collect(source):\n    return [order[\"code\"] async for order in source]\n\n(run(first_big(b.get_page, 9)), b.calls)",
+          "output": "('SM-9', 3)"
+        }
+      ],
+      "hintsJson": [
+        "<code>async def</code> with <code>yield</code> inside; use it with <code>async for</code>.|||<code>async def</code> có <code>yield</code> bên trong; dùng bằng <code>async for</code>.",
+        "There is no <code>yield from</code> here: write the inner <code>for</code>.|||Ở đây không có <code>yield from</code>: hãy viết vòng <code>for</code> bên trong.",
+        "A cursor may be 0: ask <code>is None</code>.|||Con trỏ có thể là 0: hãy hỏi <code>is None</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "async def all_orders(get_page, limit=100):\n    page = get_page(None)\n    return page[\"items\"]\n\n\nasync def first_big(get_page, amount):\n    return None\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "async def all_orders(get_page, limit=100):\n    cursor = None\n    for _ in range(limit):\n        page = await get_page(cursor)\n        for order in page[\"items\"]:\n            yield order\n        cursor = page[\"next\"]\n        if cursor is None:\n            return\n    raise RuntimeError(f\"more than {limit} pages\")\n\n\nasync def first_big(get_page, amount):\n    async for order in all_orders(get_page):\n        if order[\"amount\"] >= amount:\n            return order[\"code\"]\n    return None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The reader of the orders decides when it is enough, the generator only goes on when somebody asks for the next one. The pages themselves cannot overlap, because each cursor stands in the page before.</p>",
+      "solutionExplanationHtmlVi": "<p>Người đọc đơn quyết định khi nào là đủ, generator chỉ đi tiếp khi có người hỏi cái kế tiếp. Bản thân các trang không chồng lên nhau được, vì con trỏ của trang sau nằm trong trang trước.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "fake.py": "import asyncio\n\n\nclass Book:\n    \"\"\"pages of orders; each page takes one (virtual) second\"\"\"\n\n    def __init__(self, *pages):\n        self.pages, self.calls = pages, 0\n\n    async def get_page(self, cursor):\n        self.calls += 1\n        await asyncio.sleep(1)\n        number = cursor or 0\n        last = number + 1 == len(self.pages)\n        items = [{\"code\": f\"SM-{n}\", \"amount\": n} for n in self.pages[number]]\n        return {\"items\": items, \"next\": None if last else number + 1}\n",
+          "virtual.py": "\"\"\"asyncio with a virtual clock: sleeping costs no real time, and every run gives\nthe same result. run(coro) starts a coroutine, seconds() tells how long the last one took.\"\"\"\nimport asyncio\n\n_last = 0.0\n\n\nclass _Selector:\n    \"\"\"instead of waiting, move the clock forward\"\"\"\n\n    def __init__(self, loop):\n        self.loop = loop\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"nothing left to do, and the coroutine is still waiting\")\n        self.loop.now += max(0, timeout)\n        return []\n\n\nclass _Loop(asyncio.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self.now = 0.0\n        self._selector = _Selector(self)\n        self._clock_resolution = 1e-9\n\n    def time(self):\n        return self.now\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n\ndef run(coro):\n    global _last\n    loop, outer = _Loop(), asyncio._get_running_loop()\n    asyncio._set_running_loop(None)            # the browser has a loop of its own\n    try:\n        return loop.run_until_complete(coro)\n    finally:\n        left = [task for task in asyncio.all_tasks(loop)]\n        for task in left:\n            task.cancel()\n        if left:\n            loop.run_until_complete(asyncio.gather(*left, return_exceptions=True))\n        _last = loop.now\n        loop.close()\n        asyncio._set_running_loop(outer)\n\n\ndef seconds():\n    return round(_last, 3)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(run(collect(all_orders(b.get_page))), seconds())",
+            "goi": "(run(collect(all_orders(b.get_page))), seconds())",
+            "truoc": "from fake import Book\nfrom virtual import run, seconds\nb = Book((1, 5), (), (9, 3))\nasync def collect(source):\n    return [order[\"code\"] async for order in source]\n",
+            "mongDoi": "(['SM-1', 'SM-5', 'SM-9', 'SM-3'], 3.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only one page",
+              "vi": "chỉ một trang"
+            },
+            "goi": "(run(first_big(b.get_page, 5)), b.calls)",
+            "truoc": "from fake import Book\nfrom virtual import run, seconds\nb = Book((1, 5), (), (9, 3))\nasync def collect(source):\n    return [order[\"code\"] async for order in source]\n",
+            "mongDoi": "('SM-5', 1)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "past an empty page",
+              "vi": "đi qua một trang rỗng"
+            },
+            "goi": "(run(first_big(b.get_page, 9)), b.calls)",
+            "truoc": "from fake import Book\nfrom virtual import run, seconds\nb = Book((1, 5), (), (9, 3))\nasync def collect(source):\n    return [order[\"code\"] async for order in source]\n",
+            "mongDoi": "('SM-9', 3)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody",
+              "vi": "không có ai"
+            },
+            "goi": "(run(first_big(b.get_page, 99)), b.calls)",
+            "truoc": "from fake import Book\nfrom virtual import run, seconds\nb = Book((1, 5), (), (9, 3))\nasync def collect(source):\n    return [order[\"code\"] async for order in source]\n",
+            "mongDoi": "(None, 3)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "too many pages",
+              "vi": "quá nhiều trang"
+            },
+            "goi": "run(collect(all_orders(b.get_page, limit=2)))",
+            "truoc": "from fake import Book\nfrom virtual import run, seconds\nb = Book((1, 5), (), (9, 3))\nasync def collect(source):\n    return [order[\"code\"] async for order in source]\n",
+            "nem": "RuntimeError",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly the limit",
+              "vi": "vừa đúng chặn trên"
+            },
+            "goi": "run(collect(all_orders(b.get_page, limit=3)))",
+            "truoc": "from fake import Book\nfrom virtual import run, seconds\nb = Book((1, 5), (), (9, 3))\nasync def collect(source):\n    return [order[\"code\"] async for order in source]\n",
+            "an": true,
+            "mongDoi": "['SM-1', 'SM-5', 'SM-9', 'SM-3']"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Stopping at an empty page although <code>next</code> is given.|||Dừng ở trang rỗng dù vẫn có <code>next</code>."
+        },
+        {
+          "loi": "Collecting everything first and then searching: every page is fetched.|||Gom hết rồi mới tìm: trang nào cũng bị lấy."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

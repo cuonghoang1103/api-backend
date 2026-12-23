@@ -23,13 +23,18 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 | Phần | Trạng thái |
 |---|---|
 | Mục 0, Chương 1 tới 4 | xong 23/12/2026 |
-| Code Lab `python-practice` Chương 0 tới 8: 47 module, 92 đề | xong 23/12/2026 |
+| Code Lab `python-practice` Chương 0 tới 9: 51 module, 97 đề | xong 23/12/2026 |
 | Chương 5 | xong 23/12/2026 |
 | Chương 6 | xong 23/12/2026 |
 | Chương 7 | xong 23/12/2026 |
 | Chương 8 | xong 23/12/2026 |
-| Chương 9, 10, 11 | chưa |
+| Chương 9 | xong 23/12/2026 |
+| Chương 10, 11 | chưa |
 | Chương 12 và đề cuối khoá | chưa |
+
+## Xem lại khi khoá xong
+
+- `httpx` hay `httpx2`: quyết 23/12/2026 là giữ `httpx`, bài 8.1 có một đoạn về `httpx2` (nhóm Pydantic tiếp quản từ 5/2026, SDK của OpenAI và Anthropic đã dùng). Khi khoá xong thì xem lại: `httpx` còn được vá lỗi bảo mật không, Pyodide có `httpx2` chưa. Đổi thì phải chạy lại Chương 8, 9, 11, 12 và máy chấm.
 
 ## Khoá này dạy, khoá kia dạy
 

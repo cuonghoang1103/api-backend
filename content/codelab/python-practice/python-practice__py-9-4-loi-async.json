@@ -1,0 +1,135 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-9-4-loi-async",
+  "lesson": {
+    "course": "python",
+    "slug": "py-9-4-loi-async"
+  },
+  "exercises": [
+    {
+      "title": "Two customers, one tea",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "race condition",
+        "asyncio.Lock"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The shop below sells more than it has as soon as two orders arrive together. Repair it without making it slower than necessary.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>await shop.buy(customer, item)</code> returns <code>sold</code> or <code>sold out</code>. Nobody pays for something that he does not get, and the stock never falls below 0.</li>\n  <li>If the payment fails, the error goes on, and the item stays for the next one.</li>\n  <li>Different items do not wait for each other.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cửa hàng dưới đây bán nhiều hơn số hàng đang có, chỉ cần hai đơn tới cùng lúc. Hãy sửa mà không làm nó chậm hơn mức cần thiết.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>await shop.buy(customer, item)</code> trả về <code>sold</code> hoặc <code>sold out</code>. Không ai phải trả tiền cho thứ mình không nhận được, và tồn kho không bao giờ xuống dưới 0.</li>\n  <li>Thanh toán hỏng thì lỗi đi tiếp, và món hàng còn nguyên cho người sau.</li>\n  <li>Các mặt hàng khác nhau không phải chờ nhau.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from fake import pay, rush, paid\nfrom virtual import run, seconds\ns = Shop(pay, {\"tea\": 1})\n(run(rush(s, (\"Hoa\", \"tea\"), (\"An\", \"tea\"))), s.stock, paid)",
+          "output": "(['sold', 'sold out'], {'tea': 0}, ['Hoa'])"
+        },
+        {
+          "input": "from fake import pay, rush, paid\nfrom virtual import run, seconds\ns = Shop(pay, {\"tea\": 1, \"rice\": 1})\n(run(rush(s, (\"Hoa\", \"tea\"), (\"An\", \"rice\"))), seconds())",
+          "output": "(['sold', 'sold'], 1.0)"
+        }
+      ],
+      "hintsJson": [
+        "“Look, await, change” must happen for one item without anybody in between.|||“Nhìn, await, đổi” trên một mặt hàng phải diễn ra mà không ai chen vào.",
+        "One <code>asyncio.Lock</code> per item: <code>self.locks.setdefault(item, asyncio.Lock())</code>.|||Mỗi mặt hàng một <code>asyncio.Lock</code>: <code>self.locks.setdefault(item, asyncio.Lock())</code>.",
+        "Another way: take the item first and put it back if the payment fails.|||Cách khác: lấy món hàng ra trước, thanh toán hỏng thì trả lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "class Shop:\n    def __init__(self, pay, stock):\n        self.pay, self.stock = pay, dict(stock)\n\n    async def buy(self, customer, item):\n        if self.stock.get(item, 0) < 1:\n            return \"sold out\"\n        await self.pay(customer)\n        self.stock[item] -= 1\n        return \"sold\"\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import asyncio\n\n\nclass Shop:\n    def __init__(self, pay, stock):\n        self.pay, self.stock = pay, dict(stock)\n        self.locks = {}\n\n    async def buy(self, customer, item):\n        lock = self.locks.setdefault(item, asyncio.Lock())\n        async with lock:\n            if self.stock.get(item, 0) < 1:\n                return \"sold out\"\n            await self.pay(customer)\n            self.stock[item] -= 1\n            return \"sold\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Both ways are used in practice: locking, or reserving with an undo. With several servers neither helps inside Python; then the same rule stands in the <code>UPDATE … WHERE stock &gt; 0</code> of the database.</p>",
+      "solutionExplanationHtmlVi": "<p>Cả hai cách đều được dùng ngoài thực tế: khoá lại, hoặc giữ chỗ rồi hoàn tác. Có nhiều máy chủ thì trong Python không cách nào đủ; khi đó đúng quy tắc này nằm trong câu <code>UPDATE … WHERE stock &gt; 0</code> của cơ sở dữ liệu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "fake.py": "import asyncio\n\npaid = []\n\n\nasync def pay(customer):\n    \"\"\"takes one (virtual) second; the customer \"poor\" cannot pay\"\"\"\n    await asyncio.sleep(1)\n    if customer == \"poor\":\n        raise ValueError(\"no money\")\n    paid.append(customer)\n\n\nasync def rush(shop, *orders):\n    \"\"\"all orders at the same moment\"\"\"\n    return await asyncio.gather(*(shop.buy(*order) for order in orders),\n                                return_exceptions=True)\n",
+          "virtual.py": "\"\"\"asyncio with a virtual clock: sleeping costs no real time, and every run gives\nthe same result. run(coro) starts a coroutine, seconds() tells how long the last one took.\"\"\"\nimport asyncio\n\n_last = 0.0\n\n\nclass _Selector:\n    \"\"\"instead of waiting, move the clock forward\"\"\"\n\n    def __init__(self, loop):\n        self.loop = loop\n\n    def select(self, timeout=None):\n        if timeout is None:\n            raise RuntimeError(\"nothing left to do, and the coroutine is still waiting\")\n        self.loop.now += max(0, timeout)\n        return []\n\n\nclass _Loop(asyncio.BaseEventLoop):\n    def __init__(self):\n        super().__init__()\n        self.now = 0.0\n        self._selector = _Selector(self)\n        self._clock_resolution = 1e-9\n\n    def time(self):\n        return self.now\n\n    def _process_events(self, events):\n        pass\n\n    def _write_to_self(self):\n        pass\n\n\ndef run(coro):\n    global _last\n    loop, outer = _Loop(), asyncio._get_running_loop()\n    asyncio._set_running_loop(None)            # the browser has a loop of its own\n    try:\n        return loop.run_until_complete(coro)\n    finally:\n        left = [task for task in asyncio.all_tasks(loop)]\n        for task in left:\n            task.cancel()\n        if left:\n            loop.run_until_complete(asyncio.gather(*left, return_exceptions=True))\n        _last = loop.now\n        loop.close()\n        asyncio._set_running_loop(outer)\n\n\ndef seconds():\n    return round(_last, 3)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(run(rush(s, (\"Hoa\", \"tea\"), (\"An\", \"tea\"))), s.stock, paid)",
+            "goi": "(run(rush(s, (\"Hoa\", \"tea\"), (\"An\", \"tea\"))), s.stock, paid)",
+            "truoc": "from fake import pay, rush, paid\nfrom virtual import run, seconds\ns = Shop(pay, {\"tea\": 1})",
+            "mongDoi": "(['sold', 'sold out'], {'tea': 0}, ['Hoa'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two items at the same time",
+              "vi": "hai mặt hàng cùng lúc"
+            },
+            "goi": "(run(rush(s, (\"Hoa\", \"tea\"), (\"An\", \"rice\"))), seconds())",
+            "truoc": "from fake import pay, rush, paid\nfrom virtual import run, seconds\ns = Shop(pay, {\"tea\": 1, \"rice\": 1})",
+            "mongDoi": "(['sold', 'sold'], 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the payment fails, the next one gets it",
+              "vi": "thanh toán hỏng, người sau được mua"
+            },
+            "goi": "([str(r) for r in run(rush(s, (\"poor\", \"tea\"), (\"An\", \"tea\")))], s.stock)",
+            "truoc": "from fake import pay, rush, paid\nfrom virtual import run, seconds\ns = Shop(pay, {\"tea\": 1})",
+            "mongDoi": "(['no money', 'sold'], {'tea': 0})",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "fifty customers, seven pieces",
+              "vi": "năm mươi khách, bảy món"
+            },
+            "goi": "(sum(r == \"sold\" for r in run(rush(s, *[(f\"c{n}\", \"tea\") for n in range(50)]))), s.stock, len(paid))",
+            "truoc": "from fake import pay, rush, paid\nfrom virtual import run, seconds\ns = Shop(pay, {\"tea\": 7})",
+            "mongDoi": "(7, {'tea': 0}, 7)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an unknown item",
+              "vi": "mặt hàng không có"
+            },
+            "goi": "run(rush(s, (\"Hoa\", \"unknown\")))",
+            "truoc": "from fake import pay, rush, paid\nfrom virtual import run, seconds\ns = Shop(pay, {\"tea\": 1})",
+            "mongDoi": "['sold out']",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One lock for the whole shop: rice waits for tea.|||Một khoá cho cả cửa hàng: gạo phải chờ trà."
+        },
+        {
+          "loi": "Taking the item first without putting it back after an error: it has disappeared.|||Lấy hàng ra trước mà lỗi thì quên trả lại: món hàng biến mất."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

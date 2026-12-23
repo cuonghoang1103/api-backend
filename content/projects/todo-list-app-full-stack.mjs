@@ -138,7 +138,7 @@ enum Priority { LOW MEDIUM HIGH }`,
         + '  -e POSTGRES_DB=todoapp -p 127.0.0.1:5432:5432 -d postgres:16\n\n'
         + 'npx create-next-app@latest todo-app --typescript --tailwind --app\n'
         + 'cd todo-app\n'
-        + 'npm install prisma @prisma/client next-auth@beta bcryptjs zod\n'
+        + 'npm install prisma@6 @prisma/client@6 next-auth@beta bcryptjs zod\n'
         + 'npx prisma init\n'
         + 'npx prisma migrate dev --name init',
       codeLang: 'bash',

@@ -54,7 +54,7 @@ docker stop homestay-db && docker rm homestay-db`,
         code: `mkdir homestay-api && cd homestay-api
 npm init -y
 npm install express zod jsonwebtoken bcrypt
-npm install -D prisma nodemon supertest vitest
+npm install -D prisma@6 nodemon supertest vitest
 npx prisma init --datasource-provider postgresql
 
 # Sua .env: DATABASE_URL="postgresql://postgres:homestay@localhost:5432/homestay"

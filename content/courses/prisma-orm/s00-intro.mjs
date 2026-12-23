@@ -5,6 +5,7 @@
  * < > trong code → &lt; &gt;; & → &amp;. Khối .out đóng bằng </div>. KHÔNG dùng <svg>.
  * Gạch chéo ngược PHẢI viết đôi (\\n), xem scripts/course-content-check.mjs.
  */
+import { HOP_EN, HOP_VI } from './_hop-phien-ban.mjs';
 import G00_1 from './giang/pr-00-1.mjs';
 import G00_2 from './giang/pr-00-2.mjs';
 import G00_3 from './giang/pr-00-3.mjs';
@@ -328,10 +329,11 @@ docker exec pg-hoc pg_isready -U student -d hocprisma</code></pre>
 
 <h3>Step 2 — a project and the two packages</h3>
 <p>There are exactly two, and the split matters:</p>
+${HOP_EN}
 <pre><code class="language-bash">mkdir hoc-prisma &amp;&amp; cd hoc-prisma
 npm init -y
-npm install prisma --save-dev
-npm install @prisma/client
+npm install prisma@6.19.3 --save-dev
+npm install @prisma/client@6.19.3
 npm install -D typescript tsx @types/node
 
 npx prisma -v</code></pre>
@@ -564,10 +566,11 @@ docker exec pg-hoc pg_isready -U student -d hocprisma</code></pre>
 
 <h3>Bước 2 — một dự án và hai gói</h3>
 <p>Đúng hai gói, và cách chia chúng có ý nghĩa:</p>
+${HOP_VI}
 <pre><code class="language-bash">mkdir hoc-prisma &amp;&amp; cd hoc-prisma
 npm init -y
-npm install prisma --save-dev
-npm install @prisma/client
+npm install prisma@6.19.3 --save-dev
+npm install @prisma/client@6.19.3
 npm install -D typescript tsx @types/node
 
 npx prisma -v</code></pre>

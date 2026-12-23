@@ -327,7 +327,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Find the length of the bit string obtained by using Huffman coding to encode the message &quot;A...&quot; […].</p></div><div class=\"ml-vi\"><p>Tìm độ dài chuỗi bit thu được khi dùng mã Huffman để mã hóa thông điệp &quot;A...&quot; […].</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Find the length of the bit string obtained by using Huffman coding to encode the message &quot;AILILI&quot;.</p></div><div class=\"ml-vi\"><p>Tìm độ dài xâu bit thu được khi dùng mã Huffman để mã hoá thông điệp &quot;AILILI&quot;.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D30/q13.png",
           "options": [
             {
@@ -347,9 +347,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>This is a best-effort guess (12) based on the plausible scale of the answer choices; treat with low confidence.</p><p><strong>Note:</strong> no sure source backs this answer yet.</p></div><div class=\"ml-vi\"><p>Đây là phỏng đoán tốt nhất (12) dựa trên thang các phương án; độ tin cậy thấp.</p><p><strong>Lưu ý:</strong> đáp án này chưa có nguồn chắc chắn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Count the letters of AILILI: I = 3, L = 2, A = 1. Huffman joins A and L first, then joins that pair with I, so I takes 1 bit and L and A take 2 bits each. Total: 3·1 + 2·2 + 1·2 = 9 bits. The picture of this question is cut after the letter A; the full message comes from paper D19, question 44, which has the same five options.</p></div><div class=\"ml-vi\"><p>Đếm chữ trong AILILI: I = 3, L = 2, A = 1. Huffman ghép A với L trước, rồi ghép cặp đó với I, nên I dài 1 bit, còn L và A dài 2 bit. Tổng: 3·1 + 2·2 + 1·2 = 9 bit. Ảnh của câu này bị cắt sau chữ A; thông điệp đầy đủ lấy từ đề D19, câu 44, có đúng năm phương án này.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -891,7 +891,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Let $T(n)$ be an increasing function such that $T(n) = 2T(n\\ldots$ […]. Choose the best answer.<br/>(i) $T(n) = O(n)$<br/>(ii) $T(n) = O(\\sqrt n)$<br/>(iii) $T(n) = O(1)$<br/>(iv) $T(n) = O(2\\sqrt n + 2)$</p></div><div class=\"ml-vi\"><p>Cho $T(n)$ là hàm tăng sao cho $T(n) = 2T(n\\ldots$ […]. Chọn đáp án tốt nhất.<br/>(i) $T(n) = O(n)$<br/>(ii) $T(n) = O(\\sqrt n)$<br/>(iii) $T(n) = O(1)$<br/>(iv) $T(n) = O(2\\sqrt n + 2)$</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Let $T(n)$ be an increasing function such that $T(n) = 2T(n/2) + \\sqrt{n}$. Choose the best answer.<br/>(i) $T(n) = O(n)$<br/>(ii) $T(n) = O(\\sqrt{n})$<br/>(iii) $T(n) = O(1)$<br/>(iv) $T(n) = O(2\\sqrt{n} + 2)$</p></div><div class=\"ml-vi\"><p>Cho $T(n)$ là hàm tăng thoả $T(n) = 2T(n/2) + \\sqrt{n}$. Chọn đáp án đúng nhất.<br/>(i) $T(n) = O(n)$<br/>(ii) $T(n) = O(\\sqrt{n})$<br/>(iii) $T(n) = O(1)$<br/>(iv) $T(n) = O(2\\sqrt{n} + 2)$</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D30/q35.png",
           "options": [
             {
@@ -908,9 +908,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>By the Master theorem with $a=2, b=4, f(n)=O(1)$: $n^{\\log_b a}=n^{0.5}=\\sqrt n$, and since $f(n)=O(n^{0})$ is polynomially smaller, case 1 applies: $T(n)=O(\\sqrt n)$. Option (iv) is an equivalent but unsimplified expression of the same bound, so (ii) is the &#39;best&#39; (simplest) Big-O answer.</p></div><div class=\"ml-vi\"><p>Theo định lý thợ (Master theorem) với $a=2, b=4, f(n)=O(1)$: $n^{\\log_b a}=n^{0.5}=\\sqrt n$, và vì $f(n)=O(n^{0})$ nhỏ hơn theo đa thức, rơi vào trường hợp 1: $T(n)=O(\\sqrt n)$. Đáp án (iv) là một biểu diễn tương đương nhưng chưa rút gọn của cùng chặn đó, nên (ii) là đáp án Big-O đơn giản nhất (&#39;tốt nhất&#39;).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Use the Master theorem with $a = 2$, $b = 2$, $f(n) = \\sqrt n$. Here $n^{\\log_2 2} = n$ grows faster than $\\sqrt n$, so the first case applies and $T(n) = O(n)$, option (i). The picture of this question is cut inside the formula; the full formula comes from paper D18, question 29, which has the same four statements.</p></div><div class=\"ml-vi\"><p>Dùng định lý Master với $a = 2$, $b = 2$, $f(n) = \\sqrt n$. Ở đây $n^{\\log_2 2} = n$ lớn nhanh hơn $\\sqrt n$ nên rơi vào trường hợp 1: $T(n) = O(n)$, ý (i). Ảnh của câu này bị cắt giữa công thức; công thức đầy đủ lấy từ đề D18, câu 29, có đúng bốn ý này.</p></div>"
         },
         {
           "kind": "MCQ",

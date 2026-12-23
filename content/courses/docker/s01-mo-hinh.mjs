@@ -67,7 +67,7 @@ ${gallery('dk-01', [
 <p>Two features do almost all of the work: <strong>namespaces</strong> decide what a process can SEE, and <strong>cgroups</strong> decide what it can USE.</p>
 
 <h3>Namespaces: what the process can see</h3>
-${slide('dk-01', 3, 'Container là một tiến trình đeo hai lớp kính: namespace và cgroup')}
+${slide('dk-01', 3, 'A container is a process wearing two pairs of glasses: namespaces and cgroups')}
 <pre><code class="language-bash">docker run -d --name web nginx:1.27-alpine
 PID=\$(docker inspect -f '{{.State.Pid}}' web)
 echo "host PID: \$PID"
@@ -104,7 +104,7 @@ uts 'uts:[4026531838]'</div>
 </div>
 
 <h3>Run it step by step: see the namespaces yourself, without sudo</h3>
-${slide('dk-01', 4, 'Bảy namespace riêng — trừ user')}
+${slide('dk-01', 4, 'Seven private namespaces: everything except user')}
 <p>The commands above use <code>sudo</code> because the <code>/proc/&lt;PID&gt;/ns</code> links of a root-owned process are readable only by root. On a machine where you have no sudo — a school lab, a shared server, or your Mac — use Docker itself: start a throwaway container that shares the host's process namespace (<code>--pid=host</code>) and read <code>/proc</code> from inside it. That helper runs as root, so it is allowed to read the links.</p>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Step 1 · start the container you want to examine</span><span class="lz-t">docker run -d --name web nginx:1.27-alpine</span><span class="lz-d">Any long-running container will do; nginx stays up on its own.</span></div>
@@ -149,7 +149,7 @@ uts uts:[4026531838]</div>
 <div class="callout"><strong>On a Mac the "host" is Docker Desktop's Linux VM.</strong> The first three commands work unchanged and show processes of that VM. The fourth fails, because macOS has no <code>/proc</code> at all — which is itself the proof that containers cannot run directly on macOS. To see the VM's own view, compare two containers instead: every namespace number differs between them, except <code>user</code>.</div>
 
 <h3>Prove there is no second kernel</h3>
-${slide('dk-01', 5, 'Chỉ có một nhân — trên Mac là nhân của máy ảo')}
+${slide('dk-01', 5, 'There is only one kernel; on a Mac it is the VM\'s kernel')}
 <pre><code class="language-bash"><span class="tok-comment"># Host kernel</span>
 uname -r
 <span class="tok-comment"># "Kernel" as seen from inside a container of a totally different distro</span>
@@ -178,7 +178,7 @@ docker info --format '{{.NCPU}} CPU {{.MemTotal}} {{.OperatingSystem}}'</code></
 <div class="callout"><strong>This is why Docker Desktop on macOS is a VM.</strong> Containers need Linux kernel features, and macOS does not have a Linux kernel. So Desktop runs a small Linux VM and puts the containers inside it — which is also why file sharing from macOS is slow and why <code>docker info</code> reports the VM's resources rather than your Mac's. On a Linux server there is no VM and no overhead: the container process is scheduled by the same kernel as everything else.</div>
 
 <h3>cgroups: what the process can use</h3>
-${slide('dk-01', 6, 'cgroup là vài file trong /sys/fs/cgroup')}
+${slide('dk-01', 6, 'A cgroup is a few files in /sys/fs/cgroup')}
 <pre><code class="language-bash">docker run -d --name limited --memory 256m --cpus 0.5 nginx:1.27-alpine
 docker inspect -f '{{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}' limited
 CID=\$(docker inspect -f '{{.Id}}' limited)
@@ -198,7 +198,7 @@ cat /sys/fs/cgroup/system.slice/docker-\$CID.scope/cpu.max</code></pre>
 </table>
 <div class="callout">On a Mac or Windows, all of this happens inside Docker Desktop's VM: a <code>--memory 16g</code> container on a VM with 7.7 GiB is limited by the VM long before it reaches its own ceiling. Raise the VM's memory in Docker Desktop → Settings → Resources when a build keeps dying.</div>
 <h3>Hitting the ceiling: exit 137, and the swap trap</h3>
-${slide('dk-01', 7, 'Vượt trần bộ nhớ ⇒ SIGKILL ⇒ exit 137')}
+${slide('dk-01', 7, 'Over the memory limit ⇒ SIGKILL ⇒ exit 137')}
 <p>Try the obvious experiment first — allocate 400 MB under a 256 MB cap:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Watch a limit being enforced: allocate 400MB with a 256MB cap</span>
 docker run --rm --memory 256m alpine sh -c \\
@@ -218,7 +218,7 @@ OOMKilled=true ExitCode=137</div>
 <p>Exit 137 is 128 + 9: killed by SIGKILL. The kernel's OOM killer enforced the cgroup limit. Remember this number — in Chapter 12 it is the single most common mystery exit code, and it always means the same thing.</p>
 
 <h3>What the boundary does NOT include</h3>
-${slide('dk-01', 8, 'Ranh giới mỏng ở bốn chỗ')}
+${slide('dk-01', 8, 'The boundary is thin in four places')}
 <div class="kv-grid">
   <div class="kv"><span class="k">The kernel itself</span><span class="v">A kernel vulnerability is a container-escape vulnerability. This is the fundamental reason a container is a weaker boundary than a VM, and why multi-tenant platforms add gVisor, Kata Containers or a real VM per tenant.</span></div>
   <div class="kv"><span class="k">The clock</span><span class="v">Even where Docker gives the container its own <code>time</code> namespace (Docker 29 does, see above), that namespace cannot shift the time of day. Container time is host time, which is why a skewed host clock breaks TLS inside every container at once.</span></div>
@@ -583,7 +583,7 @@ OOMKilled=true</div>
 <p class="lead">An image is not a disk file. It is an ordered stack of read-only <strong>layers</strong>, each one a tar archive of "what changed at this step", plus a small JSON config saying which command to run and with what environment. Understanding the stack explains build caching, image size, why deleting a file does not shrink an image, and why pulling your second image from the same base is nearly instant.</p>
 
 <h3>Read an image backwards</h3>
-${slide('dk-01', 9, 'docker history đọc ngược Dockerfile, từ dưới lên')}
+${slide('dk-01', 9, 'docker history reads the Dockerfile backwards, bottom to top')}
 <pre><code class="language-bash">docker pull node:22-alpine
 docker history node:22-alpine</code></pre>
 <div class="out">IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT
@@ -628,7 +628,7 @@ b8f2c1a4e9d3   3 weeks ago   CMD ["node"]                                    0B 
 <p>Same shape, different numbers: a newer Node (22.23.2), a newer Alpine (3.24.1) and the <code>aarch64</code> build for Apple Silicon. The same tag names a different image on every architecture and every month — which is why Chapter 3 pins images by digest.</p>
 
 <h3>Layers are content, and content has a hash</h3>
-${slide('dk-01', 10, 'Tầng giống hệt nhau lưu và tải đúng một lần')}
+${slide('dk-01', 10, 'Identical layers are stored and downloaded exactly once')}
 <pre><code class="language-bash">docker image inspect node:22-alpine --format '{{json .RootFS.Layers}}' | tr ',' '\\n' | head -4
 docker image inspect node:22-alpine --format '{{.Id}}'</code></pre>
 <div class="out">["sha256:b2848c02ac6ff53d265469b5b30f649f335e546a83330cd8916d54e65e640409"
@@ -700,7 +700,7 @@ workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/184
 <p>Read the <code>lowerdir</code> list right to left, bottom to top: <code>18444</code> is the Alpine base — its number is much lower because it was unpacked earlier, when <code>alpine:latest</code> was pulled, and <code>node:22-alpine</code> simply reused it. <code>18478</code>–<code>18480</code> are Node's own three layers, and <code>18481</code> is a thin layer Docker adds for every container (the placeholders for <code>/etc/hosts</code>, <code>/etc/resolv.conf</code>, <code>/etc/hostname</code>). <code>upperdir</code> is this container's private writable layer. That is the whole picture on slide 11.</p>
 
 <h3>Copy-on-write, demonstrated</h3>
-${slide('dk-01', 12, 'Ghi lần đầu chép trọn file lên tầng ghi')}
+${slide('dk-01', 12, 'The first write copies the whole file up to the writable layer')}
 <pre><code class="language-bash">docker exec n1 sh -c 'ls -l /usr/local/bin/node | cut -c1-60'
 docker exec n1 sh -c 'echo hi &gt;&gt; /usr/local/bin/docker-entrypoint.sh'
 docker diff n1 | head -6
@@ -715,7 +715,7 @@ n1 32.8kB (virtual 170MB)</div>
 <p class="note-ct">Output from the course's Mac (Docker Desktop 4.91); an earlier version of this lesson had two stray lines in it. The container's size is the real disk space of its writable layer, rounded to disk blocks and counting the directories that were copied up with the file — so it is larger than the 391 bytes of the file and differs between machines (32.8kB on the Mac, 4.1kB on the Linux machine).</p>
 
 <h3>Deleting does not shrink — and this matters for secrets</h3>
-${slide('dk-01', 13, 'Xoá chỉ là dán nhãn .wh — byte gốc vẫn trong ảnh')}
+${slide('dk-01', 13, 'Deleting only sticks on a .wh label; the original bytes stay in the image')}
 <pre><code class="language-bash">docker exec n1 rm /usr/local/bin/docker-entrypoint.sh
 docker diff n1 | grep entrypoint
 docker exec n1 ls /usr/local/bin/</code></pre>
@@ -757,7 +757,7 @@ RUN git clone git@github.com:me/private.git &amp;&amp; rm /root/.ssh/id_rsa</cod
 Extracting it takes one command: <code>docker save img | tar -x</code> and read the layer tars. The same applies to a <code>.env</code> you <code>COPY</code>ed then deleted, and to <code>ARG NPM_TOKEN</code>, which is also visible in <code>docker history</code>. Chapter 6 covers the correct tools — BuildKit secret mounts (<code>RUN --mount=type=secret</code>) and multi-stage builds, both of which keep the secret out of every published layer.</div>
 
 <h3>Two rules that fall out of this</h3>
-${slide('dk-01', 14, 'Hai luật: ít đổi để dưới, dọn trong cùng RUN')}
+${slide('dk-01', 14, 'Two rules: what rarely changes goes at the bottom, clean up in the same RUN')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Rule 1 · Put what changes rarely at the bottom</span><span class="lz-t">system packages → dependencies → your source</span><span class="lz-d">A layer is invalidated by any change below it. Source code changes hourly; the base OS changes monthly. Ordering by change frequency is the whole of build-cache strategy (Chapter 5).</span></div>
   <div class="lz-step"><span class="lz-k">Rule 2 · Clean up in the SAME layer that made the mess</span><span class="lz-t">RUN apt-get install … &amp;&amp; rm -rf /var/lib/apt/lists/*</span><span class="lz-d">One <code>RUN</code> is one layer, so the install and the cleanup net out to a smaller diff. Two separate <code>RUN</code>s keep the full weight of the first, plus a whiteout. This one habit routinely saves 100MB+.</span></div>
@@ -1125,7 +1125,7 @@ DB_PASS=bimat123</div>
 
 <h3>run is pull + create + start</h3>
 ${slide('dk-01', 15, 'docker run = pull + create + start')}
-${slide('dk-01', 16, 'Sáu trạng thái và lệnh chuyển giữa chúng')}
+${slide('dk-01', 16, 'Six states, and the commands that move between them')}
 <pre><code class="language-bash">docker pull nginx:1.27-alpine                       <span class="tok-comment"># 1. fetch the image</span>
 CID=\$(docker create --name web -p 8080:80 nginx:1.27-alpine)   <span class="tok-comment"># 2. make a container</span>
 docker ps -a --filter name=web --format '{{.Names}} {{.Status}}'
@@ -1175,7 +1175,7 @@ curl exit 28</div>
 <p><code>000</code> and curl's exit code 28 mean "timed out": the connection was accepted by the host, but the frozen nginx never replied. A paused container looks exactly like a hung one — worth knowing before you debug one for an hour.</p>
 
 <h3>stop is a negotiation; kill is not</h3>
-${slide('dk-01', 17, 'docker stop: SIGTERM → chờ → SIGKILL (đo thật)')}
+${slide('dk-01', 17, 'docker stop: SIGTERM → wait → SIGKILL (measured)')}
 <pre><code class="language-bash">docker run -d --name w nginx:1.27-alpine
 time docker stop w                <span class="tok-comment"># nginx handles SIGTERM: fast</span>
 docker rm w
@@ -1220,8 +1220,8 @@ docker run -d --name slow --init alpine sleep 600 &amp;&amp; docker stop slow &a
 </table>
 
 <h3>PID 1 is special, and shell form breaks it</h3>
-${slide('dk-01', 18, 'PID 1 phải tự bắt SIGTERM')}
-${slide('dk-01', 19, 'Shell làm PID 1 và ba cách sửa')}
+${slide('dk-01', 18, 'PID 1 must catch SIGTERM itself')}
+${slide('dk-01', 19, 'A shell as PID 1, and three ways to fix it')}
 <pre><code class="language-bash"><span class="tok-comment"># Shell form — the command is wrapped in /bin/sh -c</span>
 docker run -d --name shellform alpine sh -c 'sleep 600; echo done'
 docker exec shellform ps -o pid,args
@@ -1283,7 +1283,7 @@ process.on('SIGTERM', () =&gt; {
 <p>With Prisma, also <code>await prisma.$disconnect()</code> inside the callback. Exit 0 plus that log line in <code>docker logs</code> is how you know the deploy stopped the old container politely.</p>
 
 <h3>Exit codes tell you what happened</h3>
-${slide('dk-01', 20, 'Mã thoát kể lại chuyện gì đã xảy ra')}
+${slide('dk-01', 20, 'The exit code tells you what happened')}
 <pre><code class="language-bash">docker run --name a alpine true;                 echo "a: \$(docker inspect -f '{{.State.ExitCode}}' a)"
 docker run --name b alpine false;                echo "b: \$(docker inspect -f '{{.State.ExitCode}}' b)"
 docker run --name c alpine /bin/nope 2&gt;/dev/null; echo "c: \$(docker inspect -f '{{.State.ExitCode}}' c)"
@@ -1705,7 +1705,7 @@ die 0</div>
 <p class="lead">Every container gets one thin writable layer on top of the image's read-only stack. Everything the process writes goes there, and <code>docker rm</code> deletes it. That design is what makes containers disposable and cheap — and it is also the single most expensive lesson beginners learn, usually with a database.</p>
 
 <h3>Watch it happen</h3>
-${slide('dk-01', 21, 'restart giữ dữ liệu, rm xoá')}
+${slide('dk-01', 21, 'restart keeps the data, rm deletes it')}
 <pre><code class="language-sql">docker run -d --name db -e POSTGRES_PASSWORD=x postgres:16-alpine
 sleep 6
 docker exec db psql -U postgres -c 'create table important (id int, note text);'
@@ -1739,7 +1739,7 @@ LINE 1: select * from important;
 </div>
 
 <h3>Look closer: where was Postgres's data really?</h3>
-${slide('dk-01', 22, 'Postgres “mất dữ liệu” vì được gắn một volume vô danh mới')}
+${slide('dk-01', 22, 'Postgres “lost its data” because it was given a new anonymous volume')}
 <p>The outcome above is real — the table is gone after <code>rm</code> and recreate. But for <em>this</em> image the mechanism is different from the one just described, and the difference is good news. Ask Docker what the container actually wrote, and what it has mounted (course's Mac, Docker Desktop 4.91):</p>
 <pre><code class="language-bash">docker diff db
 docker inspect db --format '{{range .Mounts}}{{.Type}} {{.Name}} -&gt; {{.Destination}}{{end}}'</code></pre>
@@ -1776,7 +1776,7 @@ cat: can't open '/data/note.txt': No such file or directory</div>
 <p><code>A</code> = added to the writable layer; it survives <code>restart</code>; it is gone with <code>rm</code>, and a new container from the same image starts clean. That is slide 21.</p>
 
 <h3>Three ways data leaves the writable layer</h3>
-${slide('dk-01', 23, 'Ba đường đưa dữ liệu ra khỏi tầng ghi')}
+${slide('dk-01', 23, 'Three ways to move data out of the writable layer')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Named volume — <code>-v pgdata:/var/lib/postgresql/data</code></span><span class="v">Docker-managed storage under <code>/var/lib/docker/volumes/</code>, with its own lifecycle. Survives <code>docker rm</code>, survives <code>compose down</code> (unless you pass <code>-v</code>), and is the correct answer for databases. Chapter 7.</span></div>
   <div class="kv"><span class="k">Bind mount — <code>-v "\$PWD/src:/app/src"</code></span><span class="v">A path on the host appears inside the container. Perfect for source code in development, and for config files. Brings a file-ownership problem on Linux that Chapter 7 solves properly.</span></div>
@@ -1797,7 +1797,7 @@ ${slide('dk-01', 23, 'Ba đường đưa dữ liệu ra khỏi tầng ghi')}
 <div class="callout">Mac and Windows: a bind mount crosses from your laptop into Docker Desktop's VM (VirtioFS on Mac, the WSL2 filesystem on Windows), so it is slower than a volume. A teammate on Windows should keep the project <em>inside</em> WSL2 (<code>~/project</code>, not <code>/mnt/c/…</code>) — Chapter 13 measures the difference.</div>
 
 <h3>Getting data out — docker cp</h3>
-${slide('dk-01', 24, 'docker cp cứu file từ container đã dừng — commit thì đừng')}
+${slide('dk-01', 24, 'docker cp rescues files from a stopped container; do not use commit')}
 <pre><code class="language-bash"><span class="tok-comment"># Out of a container — works even on a STOPPED one</span>
 docker exec db pg_dump -U postgres postgres &gt; /tmp/dump.sql
 docker cp db:/var/lib/postgresql/data/postgresql.conf ./pg.conf
@@ -1832,7 +1832,7 @@ afa79e82afba   Less than a second ago   sleep 600                               
 </div>
 
 <h3>save versus export</h3>
-${slide('dk-01', 25, 'save giữ nguyên ảnh — export ép phẳng container')}
+${slide('dk-01', 25, 'save keeps the image as it is; export flattens the container')}
 <pre><code class="language-bash">docker save my-tools:v1 -o tools-image.tar        <span class="tok-comment"># an IMAGE: all layers + metadata</span>
 docker export tinker  -o tinker-fs.tar           <span class="tok-comment"># a CONTAINER: one flat filesystem</span>
 ls -lh tools-image.tar tinker-fs.tar
@@ -2188,7 +2188,7 @@ V=\$(docker inspect thu-db --format '{{range .Mounts}}{{.Name}}{{end}}'); echo \
 <p class="lead">"Docker" is not one program. It is a stack of four, each doing one job, connected by standard interfaces. Knowing the stack answers questions that are otherwise mysterious: why restarting the Docker daemon can or cannot kill your containers, why Kubernetes removed Docker and your images kept working, and how a single flag can swap the thing that executes your process for something with a stronger boundary.</p>
 
 <h3>The stack, top to bottom</h3>
-${slide('dk-01', 26, 'Docker là bốn chương trình xếp chồng')}
+${slide('dk-01', 26, 'Docker is four programs stacked together')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">docker (the CLI)</span><span class="lz-lnote">Turns your command line into an HTTP request against the Engine API and formats the reply. It contains no container logic at all — which is why <code>DOCKER_HOST=ssh://vps-1 docker ps</code> lists containers on another machine with no extra software.</span></div>
   <div class="lz-layer"><span class="lz-lname">dockerd (the daemon)</span><span class="lz-lnote">The high-level features: image building, the network drivers, volumes, the API, and translating "run this image with these flags" into instructions for the layer below. This is what <code>systemctl status docker</code> reports on.</span></div>
@@ -2209,7 +2209,7 @@ root      367975  367950  0 20:15 ?        00:00:00 nginx: master process nginx 
 <p>Real output from the course's Linux machine (Fedora, Docker 29.6), which was running two other containers of its own — hence four shims and two nginx masters. Read the parent column, the third one (PPID). Our nginx is <strong>367975</strong>, and its parent is the <strong>shim</strong> <strong>367950</strong>. The shim's own parent is <strong>1</strong> — systemd — not containerd: containerd launches the shim, and the shim immediately detaches itself so that it is adopted by PID 1, exactly so that containerd can be stopped or upgraded without dragging the container down with it. Every running container has one shim (<code>2498</code> is the parent of the other nginx, <code>2578</code>). Notice what is <em>not</em> there: <code>dockerd</code> is not an ancestor of nginx, and <code>runc</code> has already exited. Your container's process is a child of a small shim, and nothing else. (An earlier version of this lesson showed containerd as the shim's parent; a real machine does not — checked on Docker 29.6 and inside Docker Desktop's VM.)</p>
 
 <h3>Run it step by step: read the tree yourself, then talk to dockerd without the CLI</h3>
-${slide('dk-01', 27, 'Cha của nginx là shim — cha của shim là systemd')}
+${slide('dk-01', 27, 'nginx\'s parent is the shim, and the shim\'s parent is systemd')}
 <p><strong>On Linux</strong> start from the container and walk up: its PID, then its parent, then the parent's parent.</p>
 <pre><code class="language-bash">P=\$(docker inspect -f '{{.State.Pid}}' web)
 ps -o pid,ppid,args -p \$P                      <span class="tok-comment"># the app — PPID is the shim</span>
@@ -2240,7 +2240,7 @@ desktop-linux *   Docker Desktop                            unix:///Users/admin/
 <div class="callout danger"><strong>Look again at <code>srw-rw---- root docker</code>.</strong> Anyone who can write to that socket can ask dockerd — running as root — to start a container with <code>-v /:/host --privileged</code>. Being in the <code>docker</code> group is effectively being root on that machine. Add only people you would give <code>sudo</code> to, and never mount <code>docker.sock</code> into a container you do not fully trust.</div>
 
 <h3>Why the shim exists</h3>
-${slide('dk-01', 28, 'live-restore: container sống qua lần khởi động lại dockerd')}
+${slide('dk-01', 28, 'live-restore: containers survive a dockerd restart')}
 <pre><code class="language-bash">docker info --format '{{.LiveRestoreEnabled}}'
 sudo systemctl restart docker
 sleep 3
@@ -2261,7 +2261,7 @@ docker info --format '{{.LiveRestoreEnabled}}'</code></pre>
 <div class="callout ok"><strong><code>live-restore: true</code> belongs on every production host</strong>, alongside the log rotation settings in the same file (Chapter 11 explains those). It means a Docker upgrade, or a daemon crash, is not an outage for everything running on the machine. The trade-offs are small and specific: it does not work with Swarm mode, and containers cannot be reconfigured while the daemon is down.</div>
 
 <h3>What "OCI" means, and why it matters to you</h3>
-${slide('dk-01', 29, 'OCI: ảnh theo chuẩn mở, runtime thay được')}
+${slide('dk-01', 29, 'OCI: images follow an open standard, the runtime can be swapped')}
 <div class="kv-grid">
   <div class="kv"><span class="k">image-spec</span><span class="v">The format of an image: the manifest, the config JSON, the layer digests (Lesson 1.2). Because this is a standard, an image you build with <code>docker build</code> runs unchanged under Podman, containerd, CRI-O and every cloud's container service.</span></div>
   <div class="kv"><span class="k">runtime-spec</span><span class="v">What a runtime must do given a root filesystem and a config: which namespaces, which cgroup limits, which capabilities. <code>runc</code> is the reference implementation; anything implementing this spec can be dropped in.</span></div>
@@ -2564,7 +2564,7 @@ sudo ctr --namespace moby containers info \$(docker inspect -f '{{.Id}}' w) \\
 <li>I know what <code>rm</code> does to the writable layer and to an anonymous volume, and how to rescue an orphaned Postgres volume.</li>
 <li>I can draw CLI → dockerd → containerd → shim → runc and say which of them is the parent of my app.</li>
 </ul>
-${slide('dk-01', 31, 'Bảng tra nhanh Chương 1')}
+${slide('dk-01', 31, 'Quick reference: Chapter 1')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 1 · Kiểm tra</span>

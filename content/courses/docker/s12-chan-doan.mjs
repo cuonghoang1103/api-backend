@@ -63,7 +63,7 @@ ${gallery('dk-12', [
 <p class="lead">Container problems feel like they could be anywhere, and that feeling is the actual difficulty — not the individual fixes, which are usually small. This lesson gives you a way to cut the search space in half twice before you touch anything, so the cookbook that follows is a lookup rather than a hunt.</p>
 
 <h3>Four layers, and which one is broken</h3>
-${slide('dk-12', 3, 'Bốn tầng có thể hỏng — gọi tên tầng trước khi sửa')}
+${slide('dk-12', 3, 'Four layers that can fail: name the layer before you fix anything')}
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-lname">1 · The image</span><span class="lz-lnote">Does it exist, can it be pulled, is it the right architecture, does it contain what you think? Symptoms: <code>not found</code>, <code>exec format error</code>, a file that is missing inside the container.</span></div>
   <div class="lz-layer"><span class="lz-lname">2 · The container's configuration</span><span class="lz-lnote">Command, environment, mounts, user, ports. Symptoms: <code>executable file not found</code>, permission denied, an empty directory where your code should be, a variable that is unset.</span></div>
@@ -73,7 +73,7 @@ ${slide('dk-12', 3, 'Bốn tầng có thể hỏng — gọi tên tầng trướ
 <div class="callout ok"><strong>Each layer has a distinct signature, and the exit code usually names it.</strong> A container that never runs a single line of your code is layer 1 or 2. One that logs your application's own error is layer 3. One that was killed, or cannot reach something, is layer 4. Identify the layer first and you have eliminated three quarters of the possibilities without running a diagnostic.</div>
 
 <h3>The three commands to run first</h3>
-${slide('dk-12', 4, 'Ba lệnh đầu tiên trả lời “tầng nào” — output thật')}
+${slide('dk-12', 4, 'The first three commands tell you “which layer”: real output')}
 <pre><code class="language-bash">docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Image}}' | head -6
 docker inspect -f '{{ .State.ExitCode }} oom={{ .State.OOMKilled }} restarts={{ .RestartCount }}' blog-api-1
 docker logs --tail 30 blog-api-1</code></pre>
@@ -85,7 +85,7 @@ blog-api-1  | Error: P1001: Can't reach database server at &#96;db&#96;:&#96;543
 <p>Status, exit code, logs. Those three tell you the layer in about five seconds: the container is looping, the exit code is 1 (an application error, not a kill), and the log names a dependency it cannot reach. That is layer 3 reporting a layer 4 problem — the API is fine, the network or the database is not — and Lesson 8.5's four questions take it from there.</p>
 
 <h3>Read STATUS before you read logs: the first fork</h3>
-${slide('dk-12', 6, 'Cột STATUS là ngã ba đầu tiên của mọi ca hỏng')}
+${slide('dk-12', 6, 'The STATUS column is the first fork in every failure')}
 <p>The three commands above work because of the order they come in. The <code>STATUS</code> column of <code>docker ps -a</code> already tells you whether your code ever ran — before you have read a single log line. Here are six containers the course broke on purpose, one per kind of failure:</p>
 <pre><code class="language-bash">docker ps -a --filter label=dkhoc=12 --format 'table {{.Names}}\\t{{.Status}}'
 docker logs dk12-typo 2&gt;&amp;1 | wc -l</code></pre>
@@ -112,7 +112,7 @@ dk12-loop    Restarting (1) 59 seconds ago
 <div class="callout ok"><strong>Created versus Exited is the most useful single fact in this chapter.</strong> A container stuck in <code>Created</code> means runc refused to start your process at all — a missing binary (127), a non-executable file (126). Nothing of yours ran, so <code>docker logs</code> is empty by design and the message lives on the stderr of the command you typed. The error is also stored: <code>docker inspect -f '{{.State.Error}}' dk12-typo</code> prints it again later, which saves you when the failure happened in a script whose output you did not keep.</div>
 
 <h3>Exit codes worth memorising</h3>
-${slide('dk-12', 5, 'Bảng mã thoát: mỗi mã được gây ra thật trên máy khoá học')}
+${slide('dk-12', 5, 'The exit code table: each code produced for real on the course machine')}
 <div class="kv-grid">
   <div class="kv"><span class="k"><code>0</code></span><span class="v">Clean exit. On a service, that is still a bug — servers should not finish. Check whether the command was a one-shot when you meant a daemon.</span></div>
   <div class="kv"><span class="k"><code>1</code> (or any small number)</span><span class="v">Your application exited with an error. Layer 3 — read the log; the answer is almost always in it.</span></div>
@@ -196,7 +196,7 @@ exit=126
 <p>Clean up everything from this exercise in one line: <code>docker rm -f t-0 t-1 t-127 t-126 t-130 t-137 t-kill t-143 t-139</code>.</p>
 
 <h3>Look inside, even when there is no shell</h3>
-${slide('dk-12', 7, 'Không có shell vẫn soi được: cp, create, mượn namespace')}
+${slide('dk-12', 7, 'No shell? You can still look: cp, create, borrowing a namespace')}
 <pre><code class="language-bash"><span class="tok-comment"># Is the file even in the image? (no container needed)</span>
 docker run --rm --entrypoint sh ghcr.io/me/api:9f2ac1e -c 'ls -l dist/ | head -3'
 
@@ -544,7 +544,7 @@ Error: ENOTFOUND getaddrinfo ENOTFOUND cache
 <p class="lead">Everything in this lesson happens before your code runs, which is why <code>docker logs</code> is empty and the real message is on stderr from the CLI. Ten symptoms, each with the exact error text you will see and the fix.</p>
 
 <h3>The image cannot be pulled</h3>
-${slide('dk-12', 8, 'Container không lên: đọc từ khoá trong dòng lỗi rồi rẽ nhánh')}
+${slide('dk-12', 8, 'The container does not start: find the keyword in the error, then branch')}
 <pre><code class="language-bash">docker pull ghcr.io/me/api:9f2ac1e</code></pre>
 <div class="out">Error response from daemon: denied: denied
 Error response from daemon: manifest unknown: manifest unknown</div>
@@ -565,7 +565,7 @@ Error response from daemon: failed to resolve reference "registry.khong-co.inval
 <p>Three different last words, three different owners: <code>not found</code> is the tag (yours to fix), <code>denied</code> is credentials — GHCR says <code>denied</code> both for "you are not logged in" and for "this package does not exist or is private", on purpose, so it does not leak which private packages exist — and <code>no such host</code> is the DNS of the machine running the pull, not Docker. A <code>docker run</code> of a missing tag prints the same thing after <code>Unable to find image 'alpine:9.99' locally</code>, and no container is created.</p>
 
 <h3>exec format error</h3>
-${slide('dk-12', 11, 'exec format error: ảnh arm64 từ Mac chạy trên máy amd64 — output thật')}
+${slide('dk-12', 11, 'exec format error: an arm64 image from a Mac on an amd64 machine, real output')}
 <pre><code class="language-bash">docker run --rm ghcr.io/me/api:9f2ac1e</code></pre>
 <div class="out">exec /usr/local/bin/node: exec format error</div>
 <pre><code class="language-bash">docker image inspect ghcr.io/me/api:9f2ac1e -f '{{ .Os }}/{{ .Architecture }}'
@@ -599,8 +599,8 @@ x64</div>
 <div class="callout warn"><strong>Your Mac will never show you this bug.</strong> Docker Desktop emulates amd64, so the amd64 image ran on the Mac too (slower, with a warning). The reverse is not true on a plain Linux server: the course's machine has no emulator registered, so an arm64 image simply cannot run there. Build for the machine that will <em>run</em> the image, not the one that builds it — and in CI, let the runner build (it is amd64 already).</div>
 
 <h3>executable file not found, and permission denied</h3>
-${slide('dk-12', 9, '127 “không có lệnh” khác 126 “có mà không chạy được”')}
-${slide('dk-12', 10, 'Shebang CRLF: file nằm đó mà vẫn “no such file or directory”')}
+${slide('dk-12', 9, '127 “no such command” is not 126 “it exists but cannot run”')}
+${slide('dk-12', 10, 'A CRLF shebang: the file is there, and still “no such file or directory”')}
 <pre><code class="language-bash">docker run --rm alpine:3.20 python
 docker run --rm -v "$PWD/entrypoint.sh:/e.sh" alpine:3.20 /e.sh
 docker run --rm gcr.io/distroless/nodejs22-debian12 sh</code></pre>
@@ -645,7 +645,7 @@ api starting</div>
 <tr><td><code>exec …: exec format error</code></td><td>255 · Exited</td><td>built for another CPU architecture</td></tr>
 </table>
 <h3>Port and name conflicts</h3>
-${slide('dk-12', 12, 'Cổng bận: hai câu báo lỗi, hai thủ phạm khác nhau')}
+${slide('dk-12', 12, 'Port in use: two error messages, two different culprits')}
 <pre><code class="language-bash">docker run -d -p 8080:80 --name web nginx:alpine</code></pre>
 <div class="out">docker: Error response from daemon: driver failed programming external connectivity:
 failed to bind host port for 0.0.0.0:8080: address already in use
@@ -687,7 +687,7 @@ LISTEN 0      5          127.0.0.1:18122      0.0.0.0:*    users:(("python3",pid
 <tr><td><code>:80</code></td><td>container port — two containers may both use 80 inside; only host ports collide</td></tr>
 </table>
 <h3>Mounts that fail, or silently do nothing</h3>
-${slide('dk-12', 13, 'Hai kiểu hỏng im lặng: -v tạo thư mục rỗng, biến env thành chuỗi rỗng')}
+${slide('dk-12', 13, 'Two silent failures: -v creates an empty folder, an env variable becomes an empty string')}
 <pre><code class="language-bash">docker run --rm --mount type=bind,src=/no/such/path,dst=/app alpine:3.20 true
 docker run --rm -v /no/such/path:/app alpine:3.20 ls -la /app</code></pre>
 <div class="out">docker: Error response from daemon: invalid mount config for type "bind":
@@ -1051,8 +1051,8 @@ error while interpolating services.api.image: required variable NODE_TAG is miss
 <p class="lead">This is layer 3 and layer 4 territory: the image is fine, the configuration is fine, and something goes wrong once the process is actually running. The good news is that the container had a chance to speak — so unlike the last lesson, the logs usually contain the answer.</p>
 
 <h3>Reading a crash loop</h3>
-${slide('dk-12', 14, 'Lên rồi chết: hỏi mã thoát trước, đọc log sau')}
-${slide('dk-12', 15, 'Vòng lặp restart: Docker chờ gấp đôi mỗi lần (đo thật)')}
+${slide('dk-12', 14, 'It starts, then dies: ask for the exit code first, read the log second')}
+${slide('dk-12', 15, 'The restart loop: Docker doubles the wait each time (measured)')}
 <pre><code class="language-bash">docker compose ps --format 'table {{.Service}}\\t{{.Status}}'
 docker inspect -f 'exit={{ .State.ExitCode }} oom={{ .State.OOMKilled }} n={{ .RestartCount }} since={{ .State.StartedAt }}' blog-api-1
 docker logs --tail 20 --timestamps blog-api-1 | tail -6</code></pre>
@@ -1121,7 +1121,7 @@ api-1  | redis ok, listening on 3000</div>
 <div class="callout ok"><strong>The fix is not <code>restart</code> and not <code>sleep</code>.</strong> The API healed only because <code>cache</code> appeared. In the compose file the durable fix is <code>depends_on: { cache: { condition: service_healthy } }</code> plus a healthcheck on <code>cache</code> (Chapter 10), and in the app a retry with backoff — so that a Redis restart at 3 a.m. does not become a loop.</div>
 
 <h3>The container exits 0 immediately</h3>
-${slide('dk-12', 16, 'Exit 0 ngay lập tức: tiến trình đã tự chạy nền')}
+${slide('dk-12', 16, 'Exit 0 at once: the process put itself in the background')}
 <pre><code class="language-bash">docker run -d --name quiet nginx:alpine nginx
 docker ps -a --filter name=quiet --format '{{.Status}}'
 docker logs quiet</code></pre>
@@ -1147,7 +1147,7 @@ docker ps --filter name=loud --format '{{.Status}}'</code></pre>
 Up 4 seconds</div>
 
 <h3>Killed, not crashed</h3>
-${slide('dk-12', 17, '137 có hai nghĩa — OOMKilled phân xử; 143/130/139 là tín hiệu')}
+${slide('dk-12', 17, '137 has two meanings, and OOMKilled decides; 143/130/139 are signals')}
 <pre><code class="language-bash">docker inspect -f '{{ .State.ExitCode }} {{ .State.OOMKilled }}' blog-worker-1
 sudo dmesg -T | grep -i -m1 'killed process'
 docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' | grep worker</code></pre>
@@ -1163,7 +1163,7 @@ blog-worker-1 0B / 256MiB</div>
 </div>
 
 <h3>Marked unhealthy while working perfectly</h3>
-${slide('dk-12', 18, 'unhealthy mà app vẫn trả lời: bộ kiểm hỏng')}
+${slide('dk-12', 18, 'unhealthy while the app still answers: the check is broken')}
 <pre><code class="language-bash">docker inspect -f '{{ .State.Health.Status }}' blog-web-1
 docker inspect -f '{{ range .State.Health.Log }}{{ .ExitCode }}: {{ .Output }}{{ end }}' blog-web-1 | head -2
 docker compose exec web sh -c 'wget -qO- http://localhost:3000/ | head -c 20'</code></pre>
@@ -1214,7 +1214,7 @@ web       Up 3 seconds (healthy)</div>
 <tr><td><code>start_period</code></td><td>grace time at start-up: failures do not count</td><td>set it for slow starters (migrations, JVM)</td></tr>
 </table>
 <h3>Keeping a dying container open long enough to look</h3>
-${slide('dk-12', 19, 'compose run: đúng cấu hình service, thêm một cái shell')}
+${slide('dk-12', 19, 'compose run: the service\'s own configuration, plus a shell')}
 <pre><code class="language-bash"><span class="tok-comment"># Replace the entrypoint with a shell and poke around by hand</span>
 docker run --rm -it --entrypoint sh ghcr.io/me/api:9f2ac1e
 <span class="tok-comment"># Same image and env as the failing service, but a shell instead of the command</span>
@@ -1546,8 +1546,8 @@ real	0m10.312s</div>
 <p class="lead">A build that fails on your machine tells you plainly what is wrong. A build that succeeds on your machine and fails in CI is a different animal — the difference is never random, and there are only about seven places it can hide.</p>
 
 <h3>Reading what BuildKit tells you</h3>
-${slide('dk-12', 20, 'Build hỏng: hỏng ở đâu, và chỉ hỏng ở CI hay cả máy bạn?')}
-${slide('dk-12', 21, 'BuildKit: đọc từ dưới lên — dòng lỗi thật nằm phía trên')}
+${slide('dk-12', 20, 'A failed build: where, and only on CI or on your machine too?')}
+${slide('dk-12', 21, 'BuildKit: read from the bottom up; the real error is higher in the output')}
 <pre><code class="language-bash">docker build -f Dockerfile.backend -t api:test . 2&gt;&amp;1 | tail -12</code></pre>
 <div class="out"> =&gt; ERROR [build 5/6] RUN npm run build                                     18.2s
 ------
@@ -1610,7 +1610,7 @@ auth.routes.js</div>
 <p>Now you are standing exactly where the failing <code>RUN</code> would start, with every file it would see, and <code>node build.js</code> can be run and edited in seconds. Buildx also has an experimental <code>docker buildx debug</code> (enable with <code>BUILDX_EXPERIMENTAL=1</code>) that drops you into a shell at the failing step; it is marked experimental in buildx v0.37, so the stage split above is the method to rely on.</p>
 
 <h3>Seven reasons it only fails in CI</h3>
-${slide('dk-12', 23, 'Hoa-thường: Mac chạy được, Docker build (và CI) thì không')}
+${slide('dk-12', 23, 'Upper and lower case: it works on a Mac, not in docker build (or CI)')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · .dockerignore</span><span class="lz-t">a file exists locally and is excluded from the context</span><span class="lz-d">Your local build reads it from the filesystem; the CI build only sees the context. <code>docker build --no-cache</code> in a clean clone reproduces it.</span></div>
   <div class="lz-step"><span class="lz-k">2 · A stale local cache</span><span class="lz-t">your layers were built before the breaking change</span><span class="lz-d">The single most common cause. CI starts cold and hits the error; you never do. <code>--no-cache</code> is the test.</span></div>
@@ -1630,7 +1630,7 @@ ERROR: failed to solve: process "/bin/sh -c npm run build" did not exit with cod
 <div class="callout warn"><strong>There it is: <code>./Auth.routes</code> versus <code>auth.routes.ts</code>.</strong> Case sensitivity, invisible on macOS, fatal on Linux. Four flags — <code>--no-cache</code>, <code>--pull</code>, <code>--platform</code>, plus a stashed working tree — reproduce almost every CI-only build failure on your own machine, where you can iterate in seconds instead of waiting for a runner.</div>
 
 <h3>Run it step by step: <code>COPY … not found</code>, three ways</h3>
-${slide('dk-12', 22, 'COPY … not found: file không nằm trong ngữ cảnh')}
+${slide('dk-12', 22, 'COPY … not found: the file is not in the context')}
 <p>The most common build failure of all, and the message is identical for three different causes. All three on the course's Mac, with a two-line <code>Dockerfile.copy</code> (<code>FROM alpine:3.20</code> / <code>COPY config.json /etc/app/</code>):</p>
 <pre><code class="language-bash"><span class="tok-comment"># 1) the file does not exist</span>
 docker build -f Dockerfile.copy -t copy-demo:1 . 2&gt;&amp;1 | grep ^ERROR
@@ -1661,7 +1661,7 @@ build ok
 #10 0.205 Error: Cannot find module './Auth.routes'</div>
 <p>The surprise is the middle line. The container is Linux, yet the build passes — because a bind mount on Docker Desktop is still your Mac's filesystem underneath, and APFS does not distinguish <code>Auth</code> from <code>auth</code>. Only <code>docker build</code>, which copies files into a real Linux filesystem, fails the way a CI runner does. So "I tested it in a container" is not enough; "I tested it with <code>docker build</code>" is.</p>
 <h3>When the cache is the liar</h3>
-${slide('dk-12', 24, 'Cache khoá theo chuỗi lệnh, không theo thế giới bên ngoài')}
+${slide('dk-12', 24, 'The cache is keyed by the command string, not by the outside world')}
 <pre><code class="language-bash">docker build -t api:test . 2&gt;&amp;1 | grep -c CACHED
 docker build --no-cache -t api:test . 2&gt;&amp;1 | tail -3</code></pre>
 <div class="out">6
@@ -1695,7 +1695,7 @@ RUN wget -qO- https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/aarch
 <p>(The middle part of the real output is the full build log, printed to the terminal because it was never piped — shortened here.) Both <code>RUN</code> lines were <code>CACHED</code> on the rebuild: the time inside the image stayed <code>19:29:28</code>, and the "latest Alpine version" stays <code>3.24.2</code> forever, even the day 3.25 is released. Only <code>--no-cache</code> ran them again. The cache key of a <code>RUN</code> is its command string plus the layer below it; nothing the command reads from the outside world is part of it. To refresh deliberately, change the string — for example <code>ARG ALPINE_INDEX_DATE</code> used inside the <code>RUN</code> and passed with <code>--build-arg</code>.</p>
 
 <h3>The build is slow, or the context is enormous</h3>
-${slide('dk-12', 25, 'Ngữ cảnh 220 MB → 446 B: .dockerignore phải đặt đúng chỗ')}
+${slide('dk-12', 25, 'Context 220 MB → 446 B: .dockerignore must be in the right place')}
 <pre><code class="language-bash">docker build -t api:test . 2&gt;&amp;1 | head -3
 du -sh .git node_modules .next 2&gt;/dev/null
 cat .dockerignore</code></pre>
@@ -1722,7 +1722,7 @@ dist
 <p>Two facts worth keeping. The ignore file is read from the <strong>root of the context</strong> — unless a file named <code>&lt;Dockerfile name&gt;.dockerignore</code> sits next to the Dockerfile, which then wins; that is the clean way to give <code>Dockerfile.backend</code> and <code>Dockerfile.frontend</code> their own rules. And BuildKit only transfers what the instructions need: with <code>COPY package.json /app/</code> instead of <code>COPY . .</code>, the same 210 MB directory transferred <code>123B</code>. A huge context therefore means a broad <code>COPY</code> <em>and</em> a missing ignore file — and the broad <code>COPY</code> also drags your local <code>node_modules</code> (built for macOS) into a Linux image.</p>
 
 <h3>Green build, dead image</h3>
-${slide('dk-12', 26, 'Build xanh, ảnh chết: glibc trong ảnh musl')}
+${slide('dk-12', 26, 'Build green, image dead: glibc in a musl image')}
 <pre><code class="language-javascript">docker build -t ghcr.io/me/api:1.4.3 . &amp;&amp; echo "build ✓"
 docker push ghcr.io/me/api:1.4.3 &gt;/dev/null &amp;&amp; echo "push ✓"
 docker run --rm ghcr.io/me/api:1.4.3 node -e 'require("@prisma/client")' 2&gt;&amp;1 | tail -2</code></pre>
@@ -2121,7 +2121,7 @@ exit=255
 <p class="lead">Thirteen chapters ago, a container was a black box that either worked or did not. It is now a process in a set of namespaces, running a filesystem assembled from layers, attached to a bridge, with limits you chose. Everything else in this course follows from that sentence, and this lesson is the compression of it.</p>
 
 <h3>The whole model, in one picture</h3>
-${slide('dk-12', 27, 'Bản đồ toàn khoá: 13 phần, mỗi phần một câu')}
+${slide('dk-12', 27, 'The map of the whole course: 13 parts, one sentence each')}
 <div class="lz-map">
   <div class="lz-stage">
     <span class="lz-badge">what an image is</span>
@@ -2159,7 +2159,7 @@ ${slide('dk-12', 27, 'Bản đồ toàn khoá: 13 phần, mỗi phần một câ
 <div class="callout ok"><strong>The method in one line, for the rest of your career:</strong> <code>docker ps -a</code> → STATUS tells you whether your code ran → the exit code or the error's last words tell you the layer → the table above tells you which chapter to reopen → you change one thing and verify. You have done every step of that sequence by hand in this chapter.</div>
 
 <h3>Twelve rules worth keeping</h3>
-${slide('dk-12', 28, 'Mười hai luật — mỗi luật chặn một kiểu hỏng')}
+${slide('dk-12', 28, 'Twelve rules, each one blocking a kind of failure')}
 <div class="kv-grid">
   <div class="kv"><span class="k">1 · Pin what you depend on</span><span class="v">Minor versions for base images, digests where it matters, and a bot to move the pins. <code>latest</code> is not a version.</span></div>
   <div class="kv"><span class="k">2 · A green build is not a running image</span><span class="v">One <code>docker run</code> smoke check before the push turns an outage into a failed build.</span></div>
@@ -2176,7 +2176,7 @@ ${slide('dk-12', 28, 'Mười hai luật — mỗi luật chặn một kiểu h�
 </div>
 
 <h3>What this course cost, in real incidents</h3>
-${slide('dk-12', 29, 'Sự cố thật: xanh ở mọi cửa → một phép kiểm mới')}
+${slide('dk-12', 29, 'A real incident: green at every gate → one new check')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">The musl engine</span><span class="lz-t">seven minutes of 502s</span><span class="lz-d">A build that used the default <code>Dockerfile</code> instead of <code>Dockerfile.backend</code> put a glibc Prisma engine in an Alpine image. Green at every gate. The fix was a libc-versus-engine assertion before the push (Ch. 6, 12).</span></div>
   <div class="lz-step"><span class="lz-k">The stale dist/</span><span class="lz-t">a feature dead for days, container healthy</span><span class="lz-d">A <code>--no-build</code> deploy left an old image running that never mounted a router. 404 on a route that existed in the source. The fix was a smoke test that fails on 404 (Ch. 10, 11).</span></div>
@@ -2461,7 +2461,7 @@ ${slide('dk-12', 29, 'Sự cố thật: xanh ở mọi cửa → một phép ki�
 <li>I can reproduce a crash with <code>docker compose run --rm --no-deps --entrypoint sh</code> and test a healthcheck with <code>docker exec</code>.</li>
 <li>I can reproduce a CI-only build failure locally and I add a smoke run before every push.</li>
 </ul>
-${slide('dk-12', 31, 'Bảng tra nhanh Chương 12')}
+${slide('dk-12', 31, 'Quick reference: Chapter 12')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 12 · Kiểm tra</span>

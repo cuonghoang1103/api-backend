@@ -67,7 +67,7 @@ ${gallery('dk-15', [
 <p>Nothing here replaces what you already know — it is the same BuildKit, driven more deliberately. Where Chapter 3, 5 or 6 already explained something, this lesson points back instead of repeating it.</p>
 
 <h3>A builder of your own: the docker-container driver</h3>
-${slide('dk-15', 3, 'Builder riêng: BuildKit trong container, gắn thêm máy thật')}
+${slide('dk-15', 3, 'Your own builder: BuildKit in a container, with extra real machines attached')}
 <p>Every <code>docker build</code> goes through a <em>builder</em>. By default it is the one called <code>desktop-linux</code> (or <code>default</code> on Linux), using the <code>docker</code> driver: BuildKit embedded inside the Docker daemon. It is convenient and, with Docker 29's containerd image store, it can already build multi-platform images (Lesson 3.4). A <code>docker-container</code> builder runs BuildKit in a container of its own instead:</p>
 <pre><code class="language-bash">docker buildx create --name dk15-builder --driver docker-container
 docker buildx inspect dk15-builder --bootstrap | head -12</code></pre>
@@ -94,7 +94,7 @@ Platforms:             linux/arm64, linux/amd64, linux/amd64/v2, linux/riscv64, 
 <div class="out">WARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load</div>
 
 <h3>Emulation versus a real amd64 machine, measured</h3>
-${slide('dk-15', 4, 'Giả lập chậm gấp ~3 lần — một node amd64 thật thì không')}
+${slide('dk-15', 4, 'Emulation is ~3 times slower; a real amd64 node is not')}
 <p>Lesson 3.4 showed that a Mac can build an amd64 image by emulating the CPU. What it costs depends on what the build does. A small Dockerfile whose second step installs a C compiler (<code>RUN apk add --no-cache gcc musl-dev</code>), built with <code>--no-cache</code> for one platform at a time on the course Mac:</p>
 <table>
 <tr><th>Platform</th><th>How it ran</th><th><code>apk add gcc musl-dev</code></th></tr>
@@ -130,7 +130,7 @@ arch=x86_64 hash=7499008179331740677</div>
 <div class="callout warn"><strong>Leaving a node does not clean the remote machine.</strong> <code>docker buildx create --name dk15-builder --leave --node dk15-nha</code> removes the node from the builder's list, but the container <code>buildx_buildkit_dk15-nha</code> and its volume <code>…_state</code> keep running on the Linux machine — measured. Remove the whole builder with <code>docker buildx rm dk15-builder</code> while the node is still attached, or clean the remote side by name afterwards.</div>
 
 <h3>bake: one file instead of a long build command per image</h3>
-${slide('dk-15', 5, 'bake: một file HCL thay cho nhiều lệnh build dài')}
+${slide('dk-15', 5, 'bake: one HCL file replaces many long build commands')}
 <p>A real project has several images — API, web, a worker — each with its own context, tags, platforms and build arguments. Written as shell commands, those settings drift between a teammate's notes, the README and CI. <code>docker buildx bake</code> reads them from a file, <code>docker-bake.hcl</code>, and builds every target in parallel:</p>
 <pre><code class="language-hcl">variable "TAG" {
   default = "dev"
@@ -187,7 +187,7 @@ Check complete, no warnings found.</div>
 <p>The build took 25 seconds for four image variants. In CI the same file is used by the official <code>docker/bake-action</code>, so the settings live in one place.</p>
 
 <h3>Build secrets, one step further than Chapter 4</h3>
-${slide('dk-15', 6, '--secret: dùng được trong RUN, không nằm lại trong ảnh')}
+${slide('dk-15', 6, '--secret: usable in RUN, never left in the image')}
 <p>Chapter 4 introduced <code>--secret id=npmrc,src=…</code> with <code>RUN --mount=type=secret</code>. Two more forms are worth knowing: a secret taken from an <em>environment variable</em> of your shell, and a secret exposed to the <code>RUN</code> step <em>as</em> an environment variable rather than a file:</p>
 <pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
 FROM alpine:3.22
@@ -216,7 +216,7 @@ total 0
 <div class="pitfall co-tieu-de"><strong>Changing the secret does not invalidate the cache.</strong> Run the same build again with <code>NPM_TOKEN=npm_OTHERvalue999</code> and both steps print <code>CACHED</code> — measured. Secrets are deliberately left out of the cache key, so they never leak through it. The consequence: rotate an expired token and the step that used it does not run again; if it downloaded private packages, you keep the old result. When a secret change must re-run a step, add <code>--no-cache-filter &lt;stage&gt;</code> for that stage, or put an <code>ARG TOKEN_VERSION</code> right before the step and bump it.</div>
 
 <h3>--ssh: lend the build your SSH agent, not your key</h3>
-${slide('dk-15', 7, '--ssh cho mượn khoá qua agent; --check chặn Dockerfile ẩu')}
+${slide('dk-15', 7, '--ssh lends a key through the agent; --check stops careless Dockerfiles')}
 <p>Some builds must <code>git clone</code> a private repository or <code>npm install</code> a dependency from <code>git+ssh://</code>. Copying the private key into the image is the classic leak. <code>RUN --mount=type=ssh</code> forwards only the <em>socket</em> of an ssh-agent for the duration of one step. To show it without touching the real agent, the course used a throw-away key in a separate agent started in the scratch folder:</p>
 <pre><code class="language-bash">ssh-keygen -q -t ed25519 -N '' -C dk15-deploy-key -f ./dk15_key
 eval $(ssh-agent -a agent.sock) &amp;&amp; ssh-add ./dk15_key
@@ -246,7 +246,7 @@ exit=1</div>
 <p><code>error=true</code> makes a normal <code>docker build</code> fail too (without it the same warnings scroll past); <code>skip=</code> silences a rule the team decided to accept — here <code>JSONArgsRecommended</code>, which is why only two of the three problems are reported. After fixing <code>AS</code> and <code>ENV APP_ENV=production</code> the result is <code>Check complete, no warnings found.</code> and exit 0.</p>
 
 <h3>Attestations you can actually read: SBOM and provenance</h3>
-${slide('dk-15', 8, 'Attestation: SBOM và provenance đi KÈM ảnh')}
+${slide('dk-15', 8, 'Attestations: the SBOM and provenance travel WITH the image')}
 <p>Lesson 6.5 showed the flags and generated an SBOM with Trivy. Here BuildKit generates both attestations itself and we read them back from a registry (a local <code>registry:2</code> on port 18150):</p>
 <pre><code class="language-bash">docker buildx build --builder dk15-builder --platform linux/amd64,linux/arm64 \\
   --attest type=sbom --attest type=provenance,mode=max \\
@@ -683,7 +683,7 @@ linux/arm64</div>
 <p>Three answers exist — rootless Docker, user-namespace remapping, and Podman — and each trades a little convenience for a smaller blast radius. Everything below was run for real, without installing anything or changing any daemon's configuration: rootless Docker and Podman ran <em>inside</em> containers on the course Mac, and the root-equivalence test ran as an ordinary user on the Linux machine.</p>
 
 <h3>Being in the docker group is being root</h3>
-${slide('dk-15', 9, 'Ai vào được nhóm docker là có quyền root trên máy')}
+${slide('dk-15', 9, 'Anyone in the docker group has root rights on the machine')}
 <p>On the course Linux machine the user has no sudo, but is in the <code>docker</code> group. <code>/etc/shadow</code> — the file with every account's password hash — is readable only by root:</p>
 <pre><code class="language-bash">id -nG
 cat /etc/shadow
@@ -696,7 +696,7 @@ uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(
 <div class="pitfall co-tieu-de"><strong>"Just add everyone to the docker group" on a shared server.</strong> It is the fix every tutorial gives for <code>permission denied while trying to connect to the Docker daemon socket</code>, and on a machine shared by a project group it silently hands every member root — including the ability to read each other's SSH keys and database files. The same applies to mounting <code>/var/run/docker.sock</code> into a container (a CI job, a dashboard like Portainer): that container now controls the host. On shared machines use rootless Docker or Podman per user, and treat the socket like a root password.</div>
 
 <h3>Rootless Docker: the daemon itself runs as you</h3>
-${slide('dk-15', 10, 'Rootless: "root" trong container chỉ là uid 1000 ngoài máy')}
+${slide('dk-15', 10, 'Rootless: "root" in the container is only uid 1000 outside')}
 <p>In rootless mode the whole engine — <code>dockerd</code>, containerd, the containers — runs as an ordinary user. It uses a <em>user namespace</em>: a table that maps user IDs inside to different user IDs outside. The official <code>docker:29-dind-rootless</code> image lets you see this without installing anything (it needs <code>--privileged</code> only to create the nested namespaces):</p>
 <pre><code class="language-bash">docker run -d --name dk15-rootless --privileged docker:29-dind-rootless
 docker exec dk15-rootless ps -o user,pid,args</code></pre>
@@ -719,7 +719,7 @@ uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(
 <p>Read <code>uid_map</code> as three columns: <em>first uid inside</em>, <em>first uid outside</em>, <em>how many</em>. Line one: uid 0 inside is uid 1000 outside, one id only. Line two: uids 1–65536 inside are 100000–165535 outside — the range granted to the user in <code>/etc/subuid</code> (<code>rootless:100000:65536</code>). So the container's "root" created a file that, outside, belongs to uid 1000: an ordinary user who cannot read <code>/etc/shadow</code>. A container escape now lands you as that ordinary user, not as root.</p>
 
 <h3>Installing it for real, and what you give up</h3>
-${slide('dk-15', 11, 'Rootless và userns-remap đổi an toàn lấy vài giới hạn')}
+${slide('dk-15', 11, 'Rootless and userns-remap trade a few limits for safety')}
 <p>On a real Linux server each user installs their own rootless engine with the script Docker ships. The docs list two prerequisites: <code>newuidmap</code>/<code>newgidmap</code> installed, and at least 65,536 subordinate ids for the user in <code>/etc/subuid</code> and <code>/etc/subgid</code>. The course Linux machine has both — and the script's read-only <code>check</code> stops for a different reason:</p>
 <pre><code class="language-bash">which newuidmap dockerd-rootless-setuptool.sh; grep "$USER" /etc/subuid
 dockerd-rootless-setuptool.sh check</code></pre>
@@ -738,7 +738,7 @@ Cuong03dx:524288:65536
 <p><strong>userns-remap</strong> is the middle road: the daemon still runs as root, but containers run in a user namespace. One line in <code>/etc/docker/daemon.json</code>, <code>"userns-remap": "default"</code>, makes Docker create a user <code>dockremap</code> and map container uid 0 to the start of its subordinate range (the docs' example: <code>dockremap:231072:65536</code>, so root inside is 231072 outside). Two warnings from the documentation matter: enabling it "effectively masks existing image and container layers" — <code>docker image ls</code> comes back empty until you turn it off — and it is incompatible with <code>--pid=host</code>, <code>--network=host</code> and <code>--privileged</code> (unless the container opts out with <code>--userns=host</code>). It also needs a daemon restart, which stops every container on the machine; the course did not enable it.</p>
 
 <h3>The protections you already have: seccomp, capabilities, LSMs</h3>
-${slide('dk-15', 12, 'seccomp đã bật sẵn; --cap-drop ALL còn chặt hơn')}
+${slide('dk-15', 12, 'seccomp is already on; --cap-drop ALL is tighter still')}
 <p>Even a plain rootful container is not "root with a different filesystem". Three layers are on by default, and you can see them from inside:</p>
 <pre><code class="language-bash">docker run --rm alpine:3 grep -E "^(CapEff|NoNewPrivs|Seccomp):" /proc/self/status
 docker run --rm alpine:3 unshare -U id
@@ -761,7 +761,7 @@ chown: /tmp: Operation not permitted</div>
 <p>The third layer is a Linux Security Module: AppArmor's <code>docker-default</code> profile on Ubuntu (so on a typical VPS), SELinux on Fedora/RHEL. <code>docker info --format '{{json .SecurityOptions}}'</code> on both course machines printed <code>["name=seccomp,profile=builtin","name=cgroupns"]</code> — the Fedora machine has SELinux but Docker is not configured to use it there, and Docker Desktop's VM has no LSM. On your Ubuntu VPS you would also see <code>name=apparmor</code>. None of these layers stops the docker-group problem: they limit what a <em>container</em> can do, not what the person talking to the daemon can ask for.</p>
 
 <h3>Podman: the same commands, no daemon</h3>
-${slide('dk-15', 13, 'Podman: không có tiến trình nền, chạy rootless mặc định, có "pod"')}
+${slide('dk-15', 13, 'Podman: no daemon, rootless by default, and it has "pods"')}
 <p>Podman, from Red Hat, runs OCI containers with a CLI that copies Docker's (<code>podman run</code>, <code>podman build</code>, <code>podman ps</code>…), but with no long-running daemon: each container is started directly and watched by a tiny <code>conmon</code> process. Run as an ordinary user it is rootless by default. Inside the official <code>quay.io/podman/stable</code> image, as its user <code>podman</code> (uid 1000):</p>
 <pre><code class="language-bash">docker run -d --name dk15-podman --privileged quay.io/podman/stable sleep 900
 docker exec -u podman dk15-podman sh -c '
@@ -805,7 +805,7 @@ kind: Pod
 <div class="callout warn"><strong>Images with <code>VOLUME</code> leave anonymous volumes behind.</strong> Both <code>docker:29-dind-rootless</code> and <code>quay.io/podman/stable</code> declare volumes for their storage. Removing their containers with plain <code>docker rm -f</code> left four anonymous volumes (about 155 MB) on the course Mac — found afterwards with <code>docker volume ls</code>. Use <code>docker rm -f -v</code>, or run them with <code>--rm</code>, or note the volume names with <code>docker inspect -f '{{range .Mounts}}{{.Name}} {{end}}'</code> before removing the container.</div>
 
 <h3>Which one when</h3>
-${slide('dk-15', 14, 'Chọn gì khi nào')}
+${slide('dk-15', 14, 'What to choose, and when')}
 <table>
 <tr><th>Situation</th><th>Choose</th><th>Why</th></tr>
 <tr><td>Your own Mac/Windows laptop</td><td>Docker Desktop as it is</td><td>the daemon already lives in a VM; the docker socket does not give root of macOS</td></tr>
@@ -1111,7 +1111,7 @@ ${slide('dk-15', 14, 'Chọn gì khi nào')}
 <p>The documentation is explicit that this is "Docker Swarm mode", built into the engine, and not the old "Docker Classic Swarm", which "is no longer actively developed". Everything below ran on the course Mac as a one-node swarm, which is enough to see every mechanism; a real cluster simply adds machines with <code>docker swarm join</code>.</p>
 
 <h3>Check first, then one command</h3>
-${slide('dk-15', 15, 'Swarm có sẵn trong Docker Engine: một lệnh biến máy thành cụm')}
+${slide('dk-15', 15, 'Swarm is built into Docker Engine: one command turns machines into a cluster')}
 <p>Turning a machine into a swarm manager changes the engine's state, and <code>docker swarm leave --force</code> at the end is only safe on a machine that was not in a swarm before. So the first command is a check:</p>
 <pre><code class="language-bash">docker info --format '{{.Swarm.LocalNodeState}}'
 docker swarm init
@@ -1139,7 +1139,7 @@ ingress overlay swarm</div>
 <p>Between real machines, Swarm needs TCP 2377 (cluster management), TCP/UDP 7946 (node-to-node) and UDP 4789 (overlay traffic) open between the nodes — and closed to the Internet. <code>192.168.65.3</code> is the address of the Docker Desktop VM, so a second physical machine could not join this particular swarm; on Linux servers you would pass <code>--advertise-addr</code> with the private IP.</p>
 
 <h3>A service is a desired state, not a container</h3>
-${slide('dk-15', 16, 'service = "tôi muốn 3 bản chạy"; routing mesh chia đều request')}
+${slide('dk-15', 16, 'A service = "I want 3 copies running"; the routing mesh spreads requests evenly')}
 <pre><code class="language-bash">docker network create -d overlay dk15-net
 docker service create --name dk15-web --replicas 3 --network dk15-net \\
   -p 18151:80 traefik/whoami:v1.10
@@ -1164,7 +1164,7 @@ Hostname: 14b4d12eae49</div>
 <p>The six requests went round-robin over the three containers. This is the <strong>routing mesh</strong>: port 18151 is opened on every node of the swarm, and whichever node receives a request forwards it to some healthy task, even one on another machine. Notice <code>*:18151</code> in the PORTS column — published on all interfaces. Like any published port, on a Linux server it is opened in iptables ahead of ufw (Lesson 14.3), so put databases on overlay networks without <code>-p</code>, never on the mesh.</p>
 
 <h3>Kill a task and watch it come back</h3>
-${slide('dk-15', 17, 'Giết một task: swarm tự dựng lại, không ai phải gõ gì')}
+${slide('dk-15', 17, 'Kill a task: swarm rebuilds it, nobody types anything')}
 <pre><code class="language-bash">docker ps --filter name=dk15-web --format '{{.Names}}'
 docker rm -f $(docker ps -q --filter name=dk15-web.2.)
 sleep 6; docker service ps dk15-web --format '{{.Name}}\\t{{.CurrentState}}\\t{{.Error}}'</code></pre>
@@ -1178,7 +1178,7 @@ dk15-web.3	Running 19 seconds ago</div>
 <p>Each task is a container named <code>&lt;service&gt;.&lt;slot&gt;.&lt;task id&gt;</code>. Killing slot 2 produced exit 137 (SIGKILL, Chapter 2); the manager noticed that "3 wanted, 2 running" and scheduled a <em>new</em> task — new id, same slot — within seconds. That is different from Compose's <code>restart: always</code>, which restarts the same container on the same machine; if a whole node dies, Swarm reschedules its tasks elsewhere. The failed task stays in the history (by default five per slot), and its <code>ERROR</code> column is the first place to look when a service keeps flapping.</p>
 
 <h3>Rolling update and rollback, measured</h3>
-${slide('dk-15', 18, 'Cập nhật cuốn chiếu: 150 request, không rớt cái nào')}
+${slide('dk-15', 18, 'A rolling update: 150 requests, none dropped')}
 <pre><code class="language-bash">docker service update --image traefik/whoami:v1.11 \\
   --update-parallelism 1 --update-delay 5s \\
   --update-failure-action rollback dk15-web
@@ -1209,7 +1209,7 @@ docker service rollback dk15-web; wait</code></pre>
 <p>All three tasks went back to <code>v1.10</code> and not a single request failed. Compare with <code>docker compose up -d</code> after changing an image tag on a single machine: the old container stops, the new one starts, and for those seconds the site answers 502.</p>
 
 <h3>Swarm secrets: a read-only file in memory</h3>
-${slide('dk-15', 19, 'Secret của Swarm: file tmpfs chỉ-đọc, không bao giờ là biến môi trường')}
+${slide('dk-15', 19, 'Swarm secrets: a read-only tmpfs file, never an environment variable')}
 <pre><code class="language-bash">printf 'MatKhau#2026' | docker secret create dk15-db-pass -
 docker secret inspect dk15-db-pass --format '{{json .Spec}}'
 docker service create -d --name dk15-sdemo --secret dk15-db-pass alpine:3 sh -c \\
@@ -1225,7 +1225,7 @@ doc duoc: 12 byte
 <p>The secret is stored encrypted in the managers' Raft log, <code>inspect</code> never shows its value, and only tasks that were granted it see it — as a file on a read-only <code>tmpfs</code> (memory, never disk) at <code>/run/secrets/&lt;name&gt;</code>. It is not an environment variable (<code>env | grep</code> found 0 matches), so it does not show up in <code>docker inspect</code> or crash dumps. Official images read such files through <code>_FILE</code> variables: <code>POSTGRES_PASSWORD_FILE=/run/secrets/db_pass</code>. Secrets exist only in swarm mode; after leaving the swarm, <code>docker secret ls</code> answers <code>This node is not a swarm manager.</code></p>
 
 <h3>docker stack deploy: your compose file, almost</h3>
-${slide('dk-15', 20, 'stack deploy: file compose gần như giữ nguyên — nhưng vài khoá bị BỎ QUA')}
+${slide('dk-15', 20, 'stack deploy: the compose file stays almost the same, but some keys are IGNORED')}
 <pre><code class="language-yaml">services:
   web:
     image: traefik/whoami:v1.10
@@ -1672,7 +1672,7 @@ docker_gwbridge</div>
 <p>The cluster below is <code>kind</code> ("Kubernetes in Docker"), version 0.33, which runs a whole Kubernetes 1.37 node as one Docker container. Its binary was downloaded into a scratch folder — nothing was installed — and it wrote its credentials to a separate <code>kubeconfig</code> file, so the laptop's <code>~/.kube/config</code> was never touched.</p>
 
 <h3>Every Compose idea has a bigger sibling</h3>
-${slide('dk-15', 21, 'Mỗi khái niệm Compose có một "người anh" trong Kubernetes')}
+${slide('dk-15', 21, 'Each Compose concept has an "older brother" in Kubernetes')}
 <table>
 <tr><th>Compose / Swarm</th><th>Kubernetes</th><th>What changes</th></tr>
 <tr><td>one container of a service</td><td><strong>Pod</strong></td><td>a Pod may hold several containers sharing network and volumes — like Podman's pod in Lesson 15.2</td></tr>
@@ -1688,7 +1688,7 @@ ${slide('dk-15', 21, 'Mỗi khái niệm Compose có một "người anh" trong 
 <p>The deepest difference is not in the table: Kubernetes is entirely declarative and reconciling. You never "start a container"; you write the desired objects, <code>kubectl apply</code> stores them in the API server, and controllers keep working until reality matches — the same idea as Swarm's desired state, applied to everything.</p>
 
 <h3>kind: a whole cluster in one container</h3>
-${slide('dk-15', 22, 'kind: cả một cụm Kubernetes gói trong MỘT container')}
+${slide('dk-15', 22, 'kind: a whole Kubernetes cluster inside ONE container')}
 <pre><code class="language-yaml">kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 networking:
@@ -1734,7 +1734,7 @@ Server Version: v1.37.0
 Warning: version difference between client (1.34) and server (1.37) exceeds the supported minor version skew of +/-1</div></div>
 
 <h3>Deployment and Service, read block by block</h3>
-${slide('dk-15', 23, 'Deployment + Service: đọc YAML từng khối')}
+${slide('dk-15', 23, 'Deployment + Service: reading the YAML block by block')}
 <pre><code class="language-yaml">apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -1823,7 +1823,7 @@ Hostname: web-8f7db8765-smdlw</div>
 <p>Pod names read as <code>&lt;deployment&gt;-&lt;hash of the template&gt;-&lt;random&gt;</code>: <code>8f7db8765</code> identifies this version of the template, which is how a rollout tells old Pods from new. Unlike Swarm's strict round-robin, the NodePort path here sent requests in pairs — the balancing is per connection and not guaranteed to alternate.</p>
 
 <h3>Self-healing, rollout, undo</h3>
-${slide('dk-15', 24, 'Tự lành, rollout, undo — và Secret chỉ là base64')}
+${slide('dk-15', 24, 'Self-healing, rollout, undo, and a Secret is only base64')}
 <pre><code class="language-bash">kubectl delete pod web-8f7db8765-smdlw
 kubectl get pods
 kubectl set image deploy/web whoami=traefik/whoami:v1.11
@@ -1854,7 +1854,7 @@ MatKhau#2026</div>
 <p>The Kubernetes documentation's own caution: Secrets "are, by default, stored unencrypted in the API server's underlying data store (etcd)", and "anyone who is authorized to create a Pod in a namespace can use that access to read any Secret in that namespace". It recommends enabling encryption at rest, least-privilege RBAC, and external secret stores. Never commit a Secret manifest with real values to Git — <code>stringData</code> in a YAML file is plain text.</p></div>
 
 <h3>Kompose: it translates syntax, not intent</h3>
-${slide('dk-15', 25, 'Kompose dịch được cú pháp — không dịch được ý đồ')}
+${slide('dk-15', 25, 'Kompose translates the syntax, not the intent')}
 <p><a href="https://kompose.io/" target="_blank" rel="noopener">Kompose</a> converts a compose file into Kubernetes manifests. A typical student compose file — an API image from the local registry and a Postgres with a named volume — went through it:</p>
 <pre><code class="language-yaml">services:
   api:
@@ -1897,7 +1897,7 @@ db-5b4bd69966-8b7f9   1/1     Running        0          40s</div>
 <p>A real cluster puts an <strong>Ingress controller</strong> (or, as the Kubernetes docs now recommend, a <strong>Gateway API</strong> implementation) in front, doing what nginx or Caddy did in Chapters 10 and 14: one public port, routing by host name and path, TLS certificates. Applications are usually installed as <strong>Helm charts</strong> — templated bundles of manifests. Both are big topics of their own; the course's <code>/courses/nginx</code> covers the proxy ideas they are built on. What matters here is to recognise the words when a job description uses them.</p>
 
 <h3>When you do NOT need Kubernetes</h3>
-${slide('dk-15', 26, 'Khi nào KHÔNG cần Kubernetes')}
+${slide('dk-15', 26, 'When you do NOT need Kubernetes')}
 <table>
 <tr><th>You have…</th><th>Use</th></tr>
 <tr><td>one VPS: web + API + database (every SWP391-style project)</td><td>Docker Compose — Chapters 9–11. That is what the course's own site runs on</td></tr>
@@ -2308,7 +2308,7 @@ ${slide('dk-15', 26, 'Khi nào KHÔNG cần Kubernetes')}
 <li>I can run a one-node swarm, update a service without dropping requests, deploy a stack and leave cleanly.</li>
 <li>I can map Compose to Pod/Deployment/Service, run a kind cluster with its own kubeconfig, and say when Kubernetes is not needed.</li>
 </ul>
-${slide('dk-15', 28, 'Bảng tra nhanh Chương 15')}
+${slide('dk-15', 28, 'Quick reference: Chapter 15')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 15 · Kiểm tra</span>

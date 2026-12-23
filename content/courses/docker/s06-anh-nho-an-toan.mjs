@@ -68,7 +68,7 @@ ${gallery('dk-06', [
 <p class="lead">A multi-stage build is one Dockerfile with several <code>FROM</code> lines. Each starts a fresh filesystem; only the last one becomes your image; and <code>COPY --from</code> reaches back to pull out exactly what you want. Everything else — the compiler, the dev dependencies, the source code, the secret you needed for one step — is simply not in the result.</p>
 
 <h3>The shape</h3>
-${slide('dk-06', 3, 'Stage sau bắt đầu trống — chỉ thứ COPY --from mới sang')}
+${slide('dk-06', 3, 'The next stage starts empty; only what COPY --from brings gets in')}
 <pre><code># syntax=docker/dockerfile:1
 
 FROM node:22-alpine AS build          <span class="tok-comment"># stage 1: has everything</span>
@@ -147,7 +147,7 @@ dk06-api:single       dd89daa3d63b       1.88GB          489MB</div>
 </table>
 
 <h3>COPY --from can reach anywhere</h3>
-${slide('dk-06', 6, 'COPY --from lấy từ stage, từ ảnh khác, từ ngữ cảnh có tên')}
+${slide('dk-06', 6, 'COPY --from takes files from a stage, another image, or a named context')}
 <pre><code class="language-bash"><span class="tok-comment"># From a named stage</span>
 COPY --from=build /app/dist ./dist
 
@@ -173,7 +173,7 @@ docker run --rm --entrypoint sh dk06-api:prod -c 'jq --version; ls -l /usr/local
 <p>One 2.2MB file, no <code>apk</code> or <code>apt</code> index, no extra layer of package metadata. Pin the source image's tag (<code>jq:1.8.1</code>, not <code>latest</code>) for the same reason you pin a base image: the next build must copy the same bytes.</p>
 
 <h3>--target: stop partway</h3>
-${slide('dk-06', 5, '--target: stage không cần thì bỏ qua')}
+${slide('dk-06', 5, '--target: stages that are not needed are skipped')}
 <pre><code># syntax=docker/dockerfile:1
 FROM node:22-alpine AS base
 WORKDIR /app
@@ -251,7 +251,7 @@ docker build --target prod-debug -t app:1.4.2-debug .</code></pre>
 <div class="callout"><strong>This is the answer to "distroless is great until something breaks".</strong> Ship <code>prod</code>, which has no shell and no package manager for an attacker to use. Keep <code>prod-debug</code> built from the same artifacts, and when you need to look inside, run that instead — or use the sidecar technique from Lesson 2.3. What you must not do is add a shell to the production image "just in case"; that is trading a permanent weakness for an occasional convenience you have a better answer for.</div>
 
 <h3>Secrets really do disappear</h3>
-${slide('dk-06', 7, 'Bí mật ở stage dựng không lên ảnh — và lệnh kiểm đúng cho Docker 29')}
+${slide('dk-06', 7, 'A secret in the build stage does not reach the image, and the right check for Docker 29')}
 <pre><code># syntax=docker/dockerfile:1
 FROM node:22-alpine AS build
 WORKDIR /app
@@ -667,7 +667,7 @@ EOF</code></pre>
 <p class="lead">The base image decides most of your image size, most of your vulnerability count, and — through one detail almost nobody mentions until it bites — whether your native dependencies work at all. This lesson measures the options and then spends most of its length on the detail: Alpine uses a different C library from everything else.</p>
 
 <h3>The sizes, measured</h3>
-${slide('dk-06', 8, 'Ảnh nền quyết định phần lớn kích thước — và khi nào dùng cái nào')}
+${slide('dk-06', 8, 'The base image decides most of the size, and when to use which')}
 <pre><code class="language-bash">for t in 22 22-slim 22-alpine; do docker pull -q node:\$t &gt;/dev/null; done
 docker pull -q gcr.io/distroless/nodejs22-debian12 &gt;/dev/null
 docker images --format '{{.Repository}}:{{.Tag}}\\t{{.Size}}' \\
@@ -702,7 +702,7 @@ v22.23.2
 12.15</div>
 
 <h3>musl versus glibc: the actual difference</h3>
-${slide('dk-06', 9, 'musl ≠ glibc: cùng chuẩn C, không cùng nhị phân')}
+${slide('dk-06', 9, 'musl ≠ glibc: the same C standard, different binaries')}
 <pre><code class="language-bash">docker run --rm node:22-slim   sh -c 'ldd --version 2&gt;&amp;1 | head -1'
 docker run --rm node:22-alpine sh -c 'ldd 2&gt;&amp;1 | head -1'
 docker run --rm node:22-slim   sh -c 'ls /lib/x86_64-linux-gnu/libc.so.6'
@@ -714,7 +714,7 @@ musl libc (x86_64)
 <p>Alpine uses <strong>musl</strong>, a small clean-room C library. Debian, Ubuntu, RHEL and every distroless variant use <strong>glibc</strong>. Both implement the same standard; they are not binary-compatible. A compiled shared object built against glibc will not load on musl, and the error message is usually unhelpful.</p>
 
 <h3>What "not binary-compatible" means: the loader is missing</h3>
-${slide('dk-06', 10, 'File có thật mà báo no such file — dấu vân tay của lệch libc')}
+${slide('dk-06', 10, 'The file exists but you get no such file: the fingerprint of a libc mismatch')}
 <p>Every dynamically linked Linux program carries, inside its own file, the path of the <strong>dynamic loader</strong> (the small program the kernel runs first to load the C library and start yours). On glibc that is <code>/lib64/ld-linux-x86-64.so.2</code>; on musl it is <code>/lib/ld-musl-x86_64.so.1</code>. Copy a glibc program onto Alpine and watch what the kernel says:</p>
 <pre><code class="language-dockerfile">FROM alpine:3.22
 COPY --from=node:22-slim /usr/local/bin/node /usr/local/bin/node
@@ -755,7 +755,7 @@ prisma engines: libquery_engine-linux-musl-openssl-3.0.x.so.node</div>
 
 
 <h3>Reproduce the 502 outage, for real</h3>
-${slide('dk-06', 11, 'Sự cố thật: build xanh, đẩy xanh, tráo xanh — rồi API 502 bảy phút')}
+${slide('dk-06', 11, 'A real incident: build green, push green, swap green, then the API gave 502 for seven minutes')}
 <p>Reading about an outage teaches less than causing one on purpose. This rebuilds the exact mistake with the Prisma app from Lesson 6.1: the build stage is Debian (<code>node:22-slim</code>), so <code>prisma generate</code> downloads the <code>debian-openssl-3.0.x</code> engine; the runtime stage is <code>node:22-alpine</code>. Nothing warns you at build time.</p>
 <pre><code class="language-dockerfile"># Dockerfile.trap — the mistake, on purpose
 FROM node:22-slim AS build
@@ -805,7 +805,7 @@ The following locations have been searched:
   clientVersion: '5.22.0',
   errorCode: undefined
 }</div>
-${slide('dk-06', 12, 'Dựng lại y hệt: engine debian-openssl-3.0.x trên nền musl')}
+${slide('dk-06', 12, 'Reproducing it exactly: a debian-openssl-3.0.x engine on a musl base')}
 <table>
 <tr><th>Line</th><th>What it tells you</th></tr>
 <tr><td><code>Restarting (1)</code></td><td>The main process exited with code 1 and the restart policy is starting it again. Seven restarts in twelve seconds, and the delay grows each time.</td></tr>
@@ -816,7 +816,7 @@ ${slide('dk-06', 12, 'Dựng lại y hệt: engine debian-openssl-3.0.x trên n�
 <div class="callout"><strong>Why every check was green.</strong> <code>docker build</code> only proves the Dockerfile's commands exited 0. <code>docker push</code> only proves bytes were uploaded. <code>compose up -d</code> only proves a container was <em>created</em>. None of them runs your first database query. The only check that would have caught this is one that <em>starts the image</em> or <em>inspects what is inside it</em> — before the push.</div>
 
 <h3>A libc ↔ engine guard that runs before every push</h3>
-${slide('dk-06', 13, 'Chốt kiểm libc ↔ engine: 1 giây, chạy trước docker push')}
+${slide('dk-06', 13, 'A libc ↔ engine check: 1 second, run before docker push')}
 <p>The detection snippet above prints the facts; a guard has to <em>decide</em> and return a non-zero exit code so a deploy script stops. This one runs in about a second and needs nothing inside the image except <code>sh</code> and <code>ls</code>:</p>
 <pre><code class="language-bash">#!/bin/sh
 # check-libc.sh &lt;image&gt; — run BEFORE docker push: does the image's libc match the Prisma engine?
@@ -1354,7 +1354,7 @@ Digest:    sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f
 <p class="lead">Image size is worth caring about for concrete reasons: pull time on every deploy, storage on every host and in the registry, and attack surface. But it is easy to spend an afternoon shaving 8MB while a 400MB directory sits in plain sight. Measure first, then work down the list in order of effect.</p>
 
 <h3>Where the bytes are</h3>
-${slide('dk-06', 14, 'Đo trước khi cắt: docker history chỉ ra byte nằm ở đâu')}
+${slide('dk-06', 14, 'Measure before cutting: docker history shows where the bytes are')}
 <pre><code class="language-bash">docker history app:1.0 --format 'table {{.Size}}\\t{{.CreatedBy}}' --no-trunc \\
   | head -8 | cut -c1-110</code></pre>
 <div class="out">SIZE      CREATED BY
@@ -1423,7 +1423,7 @@ Count  Wasted Space  File Path
 </div>
 
 <h3>Node specifics</h3>
-${slide('dk-06', 16, 'npm prune vẫn giữ 60 MB Prisma CLI — vì nó là devOptional')}
+${slide('dk-06', 16, 'npm prune still keeps the 60 MB Prisma CLI, because it is devOptional')}
 <pre><code class="language-bash"><span class="tok-comment"># What is actually in node_modules?</span>
 docker run --rm app:1.0 sh -c 'du -sh node_modules; du -sh node_modules/* | sort -hr | head -5'</code></pre>
 <div class="out">412M	node_modules
@@ -1513,7 +1513,7 @@ echo "size ok"</code></pre>
 size ok</div>
 
 <h3>Docker 29 changed what .Size measures — re-check your gate</h3>
-${slide('dk-06', 18, 'Docker 29: .Size là bản nén — cổng kích thước phải biết mình đo gì')}
+${slide('dk-06', 18, 'Docker 29: .Size is the compressed size; a size gate must know what it measures')}
 <p>The gate above was written when <code>{{.Size}}</code> meant the unpacked size. On Docker 29 with the containerd image store it is the <strong>compressed</strong> size — the same number as CONTENT SIZE. Measured on the Linux machine:</p>
 <pre><code class="language-bash">docker image inspect -f '{{.Size}}' dk06-api:single
 docker images dk06-api:single
@@ -1553,7 +1553,7 @@ ${slide('dk-06', 17, 'The same app slimming down: 1.88 GB → 337 MB')}
 <p>Two steps did almost all the work: separating stages and changing the base. Everything after that is tens of megabytes. When you reach that point, stop optimising the image and look at something else.</p>
 
 <h3>Run it step by step: install in one RUN, delete in the next</h3>
-${slide('dk-06', 15, 'Cài ở RUN này, xoá ở RUN sau: ảnh 667 MB thay vì 243 MB')}
+${slide('dk-06', 15, 'Install in one RUN, delete in the next: a 667 MB image instead of 243 MB')}
 <p>The pitfall below says deleting in a later layer never shrinks anything. Here is the proof, with two three-line Dockerfiles on the Linux machine:</p>
 <pre><code class="language-dockerfile"># Dockerfile.hai — two RUNs
 FROM node:22-alpine
@@ -1993,7 +1993,7 @@ Count  Wasted Space  File Path
 <p class="lead">By default a container runs as root, can write anywhere in its filesystem, and holds a set of Linux capabilities most applications never use. None of that stops the app working — and each is a step an attacker who gets code execution would otherwise have to earn. Six flags remove them, and none of them cost anything.</p>
 
 <h3>Start with the user</h3>
-${slide('dk-06', 19, 'Năm lớp khoá quanh tiến trình — mỗi lớp chặn một bước của kẻ tấn công')}
+${slide('dk-06', 19, 'Five layers of locks around the process, each blocking one step of an attacker')}
 <pre><code class="language-bash">docker run --rm alpine id
 docker run --rm -u 1000:1000 alpine id
 docker run --rm node:22-alpine id node</code></pre>
@@ -2036,7 +2036,7 @@ docker inspect web --format 'readonly={{.HostConfig.ReadonlyRootfs}}'</code></pr
 readonly=true</div>
 
 <h3>Run it step by step: find the paths nginx must write</h3>
-${slide('dk-06', 20, '--read-only: nginx chết vì không ghi được — tmpfs khai đúng chỗ là sống')}
+${slide('dk-06', 20, '--read-only: nginx dies because it cannot write; tmpfs in the right places keeps it alive')}
 <p>Where did the three <code>--tmpfs</code> paths above come from? Not from a blog post — from letting the container fail and reading the error. On the course Mac (Docker Desktop 4.91), ports in this chapter's range:</p>
 <pre><code class="language-bash">docker run -d --name dk06-web2 --read-only -p 18062:80 nginx:1.27-alpine
 sleep 2
@@ -2066,7 +2066,7 @@ docker logs dk06-web 2&gt;&amp;1 | grep -i "read-only"</code></pre>
 <div class="callout ok"><strong><code>--read-only</code> is the highest-value hardening flag after non-root.</strong> Most attacks need to write something: a web shell, a downloaded binary, a modified config. A read-only root filesystem blocks all of that, and the cost is enumerating the handful of paths your application legitimately writes — which is a useful exercise in itself, because the answer is often "nothing, once logs go to stdout". Find them with <code>docker diff</code> after a normal run (Lesson 2.2).</div>
 
 <h3>Capabilities</h3>
-${slide('dk-06', 21, 'Capability: mặc định 14 cái, --cap-drop=ALL còn 0')}
+${slide('dk-06', 21, 'Capabilities: 14 by default, 0 with --cap-drop=ALL')}
 <pre><code class="language-bash">docker run --rm alpine sh -c 'apk add -q libcap; capsh --print | head -2' 2&gt;/dev/null
 docker run --rm --cap-drop=ALL alpine sh -c 'apk add -q libcap; capsh --print | head -2' 2&gt;/dev/null</code></pre>
 <div class="out">Current: cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap=ep
@@ -2107,7 +2107,7 @@ docker run --rm --cap-drop=NET_RAW alpine sh -c 'apk add -q tcpdump &gt;/dev/nul
 (Attempt to create packet socket failed - CAP_NET_RAW may be required)</div>
 
 <h3>The whole set, together</h3>
-${slide('dk-06', 22, 'Trọn bộ cờ an toàn — và vòng lặp kiểm mọi container')}
+${slide('dk-06', 22, 'The full set of security flags, and a loop that checks every container')}
 <pre><code class="language-bash">docker run -d --name hardened \\
   --user 10001:10001 \\
   --read-only \\
@@ -2170,7 +2170,7 @@ tmp-ok</div>
 <p>The app works; the attacker's first two moves (write somewhere, become root) do not.</p>
 
 <h3>The two things that give everything away</h3>
-${slide('dk-06', 23, '--privileged hay gắn docker.sock = trao chìa khoá root của máy chủ')}
+${slide('dk-06', 23, '--privileged or mounting docker.sock = handing over the host\'s root key')}
 <pre><code class="language-bash"><span class="tok-comment"># 1 · --privileged: all capabilities, all devices, no seccomp, no AppArmor</span>
 docker run --rm --privileged alpine sh -c 'ls /dev | wc -l; head -c 40 /dev/sda1' 2&gt;&amp;1 | head -2
 
@@ -2698,7 +2698,7 @@ done</code></pre>
 <p class="lead">Every image you ship contains software you did not write: a base OS, a language runtime, and a few hundred dependencies. Scanning tells you which of those have known vulnerabilities. The hard part is not running the scanner — it is reading the output without either panicking at 400 findings or ignoring the three that matter.</p>
 
 <h3>Scan an image</h3>
-${slide('dk-06', 24, 'Chuỗi cung ứng: phần lớn thứ trong ảnh bạn không tự viết')}
+${slide('dk-06', 24, 'The supply chain: most of what is in an image was not written by you')}
 <pre><code class="language-bash">docker scout cves app:1.4.2 2&gt;/dev/null | head -14</code></pre>
 <div class="out">    ✓ Image stored for indexing
     ✓ Indexed 214 packages
@@ -2731,7 +2731,7 @@ Total: 2 (HIGH: 2, CRITICAL: 0)
 └──────────────┴────────────────┴──────────┴────────┴───────────────┴───────────────┘</div>
 <div class="callout warn"><strong>About the two outputs above (checked 23/09/2026).</strong> They are illustrative: <code>docker scout</code> now requires a Docker ID login before it runs at all, and the Trivy table shows made-up package versions and CVE numbers. Everything below is a real run — Trivy 0.74.0 as a container on the Linux machine, vulnerability database updated 2026-09-23 12:53 UTC. <strong>The counts are those of that day</strong>; run the same command next week and they will be different, because new CVEs are published every day against packages that have not changed.</div>
 <h3>A real scan, on the course app</h3>
-${slide('dk-06', 25, 'Quét thật: cùng một app, 12 lỗi HIGH/CRITICAL có bản vá → còn 1')}
+${slide('dk-06', 25, 'A real scan: the same app, 12 fixable HIGH/CRITICAL findings → 1 left')}
 <pre><code class="language-bash">docker volume create dk06-trivy-cache          <span class="tok-comment"># keep the 60MB+ database between runs</span>
 T() { docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \\
         -v dk06-trivy-cache:/root/.cache aquasec/trivy:latest "\$@"; }
@@ -2766,7 +2766,7 @@ Total: 25 (UNKNOWN: 0, LOW: 3, MEDIUM: 10, HIGH: 11, CRITICAL: 1)</div>
 </div>
 
 <h3>Reading the output without panicking</h3>
-${slide('dk-06', 27, 'Cổng CI hợp lý: chỉ chặn HIGH/CRITICAL đã có bản vá')}
+${slide('dk-06', 27, 'A sensible CI gate: block only HIGH/CRITICAL findings that have a fix')}
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1 · Filter to fixable</span><span class="lz-t">--ignore-unfixed</span><span class="lz-d">A finding with no fixed version is not actionable today. It belongs on a watch list, not in a build gate — otherwise your gate fails for reasons nobody can resolve, and people start skipping it.</span></div>
   <div class="lz-step"><span class="lz-k">2 · Separate base from application</span><span class="lz-t">alpine 3.20.3 versus node-pkg</span><span class="lz-d">Base OS findings are fixed by bumping the base image; dependency findings by bumping a package in your lockfile. Different owners, different fixes, different urgency.</span></div>
@@ -2789,7 +2789,7 @@ docker scout recommendations app:1.4.2 2&gt;/dev/null | head -10</code></pre>
 
 
 <h3>Run it step by step: 12 findings, and 11 of them are in npm</h3>
-${slide('dk-06', 26, '11/12 lỗi nằm trong npm — thứ app không bao giờ chạy')}
+${slide('dk-06', 26, '11 of the 12 findings are in npm, which the app never runs')}
 <p>Step 2 above says "separate base from application". Trivy's table groups by <em>type</em>, not by <em>who owns it</em>, so ask for JSON and print the path of each package:</p>
 <pre><code class="language-bash">T image -q --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \\
   --pkg-types library --format json dk06-api:multi &gt; tv-lib.json
@@ -2819,7 +2819,7 @@ Total: 1 (HIGH: 1, CRITICAL: 0)</div>
 <p>From 12 to 1 without touching a line of application code. The distroless image has no npm either (1 finding in the app), but it shows 6 more in its OS section: that day, the distroless base was still on Debian 12.13 while <code>node:22-slim</code> was on 12.15. "Distroless" does not mean "patched" — it means fewer packages, rebuilt on its own schedule. One honest caveat about the <code>rm</code>: in a <code>-slim</code> image npm lives in a base layer, so deleting it adds a whiteout and <strong>does not make the image smaller</strong> (Lesson 1.2) — but the running filesystem, the scanner and any attacker no longer see it.</p>
 
 <h3>An SBOM: what is actually in there</h3>
-${slide('dk-06', 28, 'SBOM: danh sách thành phần — hỏi ta có đóng gói X không trong 1 giây')}
+${slide('dk-06', 28, 'SBOM: the ingredient list; “do we ship X?” answered in 1 second')}
 <pre><code class="language-bash"><span class="tok-comment"># Generate one at build time and attach it to the image</span>
 docker buildx build --sbom=true --provenance=mode=max \\
   -t ghcr.io/me/app:1.4.2 --push .
@@ -3287,7 +3287,7 @@ có .trivyignore trong thư mục: exit=0</div>
 <li>I can run a container as non-root, read-only, with no capabilities, and prove it from <code>/proc/self/status</code>.</li>
 <li>I can turn a raw scanner count into a triage: fixable, base versus app, reachable, accepted with an expiry.</li>
 </ul>
-${slide('dk-06', 30, 'Bảng tra nhanh Chương 6')}
+${slide('dk-06', 30, 'Quick reference: Chapter 6')}
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 6 · Trắc nghiệm</span>

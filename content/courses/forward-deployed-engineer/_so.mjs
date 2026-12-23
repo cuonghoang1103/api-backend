@@ -163,5 +163,19 @@ export const SO = {
  "che_sdt": "SDT_b49909d194",
  "dc_vd_dong": 25,
  "dc_vd_so": 79000,
- "dc_vd_he": 790000
+ "dc_vd_he": 790000,
+ "db_tien": 68305000,
+ "thu_ngay": 151,
+ "tet_thu": 453,
+ "tet_phut": 15,
+ "gui_can": 40,
+ "gui_tho": 50,
+ "gui_thua": 10,
+ "gui_can_tien": 19.8,
+ "gui_tho_tien": 25.1,
+ "gui_thua_tien": 5.3,
+ "db_cho1": 93,
+ "db_xong1": 34,
+ "hd_thu_lai": 7,
+ "db_don": 127
 };

@@ -114,6 +114,18 @@ S['dc_goc'] = round(sum(abs(a - b) for ds in ket.values() for _, a, b in ds) / 1
 os.environ['CHE_BI_MAT'] = 'chi-dung-de-hoc'; CH = importlib.import_module('che'); S['che_don'], S['che_sdt'] = CH.che('CT118007'), CH.che('0900 000 763')
 vd_ = next(r for r in so_ if r['ma'] in ht and r['tien'] == ht[r['ma']] // 10); S['dc_vd_dong'], S['dc_vd_so'], S['dc_vd_he'] = vd_['dong'], vd_['tien'], ht[vd_['ma']]
 for f_ in ('quy-doi-trang-thai.csv', 'sach.db'): os.remove(f_)
+# chương 4: tải dịp Tết (gấp ba, giả định; mỗi phiếu thu chừng 2 giây, giả định)
+import tempfile; tam_ = tempfile.mkdtemp(); shutil.copy(f'{GOC}/bai/quy-doi-trang-thai.csv', K); LS.lam_sach(ra=f'{tam_}/s.db'); os.remove('quy-doi-trang-thai.csv')
+ng = [r[0] for r in sqlite3.connect(f'{tam_}/s.db').execute("SELECT COUNT(*) FROM don WHERE trang_thai = 'DA_GIAO' AND thu_ho > 0 AND giao_luc BETWEEN '2026-11-16' AND '2026-11-22' GROUP BY substr(giao_luc, 1, 10)")]
+S['db_tien'] = sqlite3.connect(f'{tam_}/s.db').execute("SELECT SUM(thu_ho) FROM don WHERE kho = 'Nam' AND trang_thai = 'DA_GIAO' AND thu_ho > 0 AND giao_luc >= '2026-11-19' AND giao_luc < '2026-11-21'").fetchone()[0]
+S['thu_ngay'] = round(sum(ng) / len(ng)); S['tet_thu'] = S['thu_ngay'] * 3; S['tet_phut'] = round(S['tet_thu'] * 2 / 60)
+# chương 4: đọc từ kết quả chạy thật trong _ma.mjs (sinh_ma.py chạy trước)
+OUT = json.loads(open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_ma.mjs', encoding='utf-8').read().split('export const OUT = ')[1].rstrip().rstrip(';'))
+import re
+so_o = lambda f_: [int(x.replace('.', '')) for x in re.findall(r'\d[\d.]*', OUT[f_])]
+S['gui_can'], can, S['gui_tho'], tho = so_o('gui_ngay_tho.py'); S['gui_thua'] = S['gui_tho'] - S['gui_can']; S['gui_can_tien'], S['gui_tho_tien'], S['gui_thua_tien'] = (round(x / 1e6, 1) for x in (can, tho, tho - can))
+assert so_o('gui_an_toan.py') == [S['gui_can'], can, S['gui_can'], can]
+S['db_cho1'], S['db_xong1'] = (int(x) for x in re.search(r"'cho': (\d+), 'xong': (\d+)", OUT['dong_bo.py']).groups()); S['hd_thu_lai'] = int(re.search(r'một lần: (\d+)', OUT['hang_doi.py'])[1]); S['db_don'] = int(re.search(r'khớp +(\d+)', OUT['dong_bo.py'])[1])
 with open(os.environ.get('FDE_RA', f'{GOC}/..') + '/_so.mjs', 'w', encoding='utf-8') as o:
     o.write('/** SINH TỰ ĐỘNG bởi _khach/so_lieu.py từ bộ dữ liệu Cò Trắng. Đừng sửa tay: bài gọi bằng {{tên}}. */\nexport const SO = ' + json.dumps(S, ensure_ascii=False, indent=1) + ';\n')
 print(len(S), 'con số')

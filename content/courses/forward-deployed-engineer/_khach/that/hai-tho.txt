@@ -1,0 +1,3 @@
+không khoá: thợ 1 cầm việc 1, thợ 2 cầm việc 1, thợ 2 phải đợi
+FOR UPDATE: thợ 1 cầm việc 1, thợ 2 cầm việc 2, thợ 2 phải đợi
+FOR UPDATE SKIP LOCKED: thợ 1 cầm việc 1, thợ 2 cầm việc 2, thợ 2 không phải đợi

@@ -7,7 +7,7 @@
     {
       "id": "python",
       "muc": "ngay",
-      "soBai": 13,
+      "soBai": 21,
       "ghiChu": {
         "vi": "Mọi lab dùng Python 3.9 trở lên và thư viện có sẵn, không phải cài thêm gói nào.",
         "en": "Every lab uses Python 3.9 or newer and its standard library, with no extra packages."
@@ -16,7 +16,7 @@
     {
       "id": "vscode",
       "muc": "ngay",
-      "soBai": 6,
+      "soBai": 13,
       "tuyChon": true,
       "ghiChu": {
         "vi": "Để mở thư mục của khách và viết các tệp Python, SQL. Trình soạn thảo nào cũng được.",
@@ -31,6 +31,17 @@
       "ghiChu": {
         "vi": "Mở tệp thu hộ của chị Tâm. LibreOffice hoặc Google Sheets cũng mở được.",
         "en": "Opens Ms Tam's cash file. LibreOffice or Google Sheets can open it too."
+      }
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "fde-4-6-n8n-mcp",
+      "soBai": 1,
+      "tuyChon": true,
+      "ghiChu": {
+        "vi": "Chỉ để xem thử n8n và công cụ kiểm MCP ở bài 4.6. Không có vẫn học được bài đó.",
+        "en": "Only for a look at n8n and the MCP test tool in lesson 4.6. The lesson works without it."
       }
     }
   ],

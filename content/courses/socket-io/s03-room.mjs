@@ -197,8 +197,8 @@ process.exit(0);</code></pre>
 <ul><li>A room is just a string tag used to route events to a subset of sockets.</li><li><code>io.to(A).to(B)</code> is a union — the same as passing <code>[A, B]</code>; there is no intersection operator.</li><li>Every socket is automatically in a room named after its own sid, so <code>socket.rooms.size ≥ 1</code>.</li><li>This repo uses four key patterns: user, resource, feature-instance, device.</li><li>Choose keys so you can target exactly the sockets you mean without listing them.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Rooms</span><span class="lc-sub">socket.io/docs/v4/rooms — API chuẩn; chuỗi to() nhiều room là phép hợp (union).</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 5 — the Redis adapter and clustering</span><span class="lc-sub">/courses/socket-io/learn${REF} — room state chia sẻ qua workers ra sao.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Rooms</span><span class="lc-sub">socket.io/docs/v4/rooms — the standard API; chaining to() over several rooms is a union.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 5 — the Redis adapter and clustering</span><span class="lc-sub">/courses/socket-io/learn${REF} — how room state is shared across workers.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.1</span>
@@ -583,8 +583,8 @@ process.exit(0);</code></pre>
 <ul><li>Namespaces isolate at the connection level — each has its own middleware, sid and rooms.</li><li>This repo does not use them: every feature shares JWT auth and room prefixes already separate features.</li><li>Create a namespace only for a genuine hard wall: different auth, multi-tenancy, or a team split.</li><li>Dynamic namespaces are not cleaned up by default and leak — turn on cleanupEmptyChildNamespaces (4.6+).</li><li>A room prefix is the lighter tool for feature separation.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Namespaces</span><span class="lc-sub">socket.io/docs/v4/namespaces — API chuẩn, đặc biệt phần &quot;dynamic namespaces&quot; nói rõ hạn chế.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn${REF} — cái mà 90% người dùng namespace thật ra CẦN.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Namespaces</span><span class="lc-sub">socket.io/docs/v4/namespaces — the standard API; the &quot;dynamic namespaces&quot; part states the limits clearly.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Lesson 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn${REF} — what 90% of namespace users actually NEED.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.2</span>
@@ -804,7 +804,7 @@ ${G03_3}
 <h3>Lifecycle diagram</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">socket.join(&#39;X&#39;)</span><span class="lz-d">Room &#39;X&#39; appears in <code>io.sockets.adapter.rooms</code>. No prior declaration is needed; the adapter creates a Set to hold this sid on its own.</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">several sockets join &#39;X&#39;</span><span class="lz-d">Set trong adapter grow. <code>io.to(&#39;X&#39;).emit(...)</code> reaches all of them. Emit order is FIFO — but NOT strictly guaranteed across sockets (the adapter picks sockets by Set iteration order).</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">several sockets join &#39;X&#39;</span><span class="lz-d">Sets in the adapter grow. <code>io.to(&#39;X&#39;).emit(...)</code> reaches all of them. Emit order is FIFO — but NOT strictly guaranteed across sockets (the adapter picks sockets by Set iteration order).</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">socket.leave(&#39;X&#39;) or a disconnect</span><span class="lz-d">The sid is removed from the Set. If the Set becomes empty, the adapter drops the room from the Map. <em>Measured on 4.8.3: the adapter DOES announce it</em> — <code>io.of(&#39;/&#39;).adapter.on(&#39;delete-room&#39;, room =&gt; …)</code> fires right after the last leave (also <code>create-room</code>, <code>join-room</code>, <code>leave-room</code>). The web text used to say no event fires — that was wrong.</span></div>
 </div>
 
@@ -995,8 +995,8 @@ process.exit(0);</code></pre>
 <ul><li>A room is created on the first join and destroyed on the last leave.</li><li>The adapter announces it (<code>delete-room</code>) — but it never cleans YOUR state.</li><li>Any side state you keep per room must be cleaned up by hand.</li><li>Do it in the <code>disconnect</code>/<code>leave</code> handler, or on <code>delete-room</code>.</li><li>Skip it and each abandoned ephemeral room leaks a little more memory.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Adapter</span><span class="lc-sub">socket.io/docs/v4/adapter — cách rooms Map được quản lý.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — presence and O(N²)</span><span class="lc-sub">/courses/socket-io/learn${REF} — cleanup room + presence tương tự nhưng ở quy mô lớn.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Adapter</span><span class="lc-sub">socket.io/docs/v4/adapter — how the rooms Map is managed.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 4 — presence and O(N²)</span><span class="lc-sub">/courses/socket-io/learn${REF} — the same room + presence clean-up, but at large scale.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.3</span>
@@ -1275,7 +1275,7 @@ try {
 <h3>Six classic bugs from picking the wrong variant</h3>
 <div class="lz-map">
 <div class="lz-stage lz-badge">
-<span class="lz-node"><span class="lz-ntitle">tab loop</span><span class="lz-nsub">io.to thay socket.to</span></span>
+<span class="lz-node"><span class="lz-ntitle">tab loop</span><span class="lz-nsub">io.to instead of socket.to</span></span>
 <span class="lz-nbody">A user sends a message and sees it appear TWICE in their own tab — once from the optimistic UI, once echoed back by the server. Fix: <code>socket.to(room).emit</code>.</span>
 </div>
 <div class="lz-stage lz-badge">
@@ -1283,7 +1283,7 @@ try {
 <span class="lz-nbody">The user left the room before the emit arrived. The adapter did not fail — it simply did not reach them. The client sees &quot;the thread isn't updating&quot;. The only fix is a client-side re-fetch.</span>
 </div>
 <div class="lz-stage lz-badge">
-<span class="lz-node"><span class="lz-ntitle">cross-tenant leak</span><span class="lz-nsub">io.emit thay io.to</span></span>
+<span class="lz-node"><span class="lz-ntitle">cross-tenant leak</span><span class="lz-nsub">io.emit instead of io.to</span></span>
 <span class="lz-nbody">Using <code>io.emit</code> instead of <code>io.to(tenant)</code>. A serious bug — tenant A's data leaks into tenant B. In a multi-tenant app, NEVER <code>io.emit</code>.</span>
 </div>
 </div>
@@ -1408,8 +1408,8 @@ process.exit(0);</code></pre>
 <ul><li><code>io.emit</code> reaches everyone; <code>io.to(room)</code> reaches a room.</li><li><code>io.to(A).to(B)</code> and <code>[A, B]</code> are a union — there is no intersection operator.</li><li><code>socket.to</code> excludes the sender; <code>except(ids)</code> excludes a chosen set.</li><li><code>volatile</code> drops the message on slowness instead of buffering it.</li><li>The wrong choice is a bug that hides in dev and surfaces in production.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Emit cheatsheet</span><span class="lc-sub">socket.io/docs/v4/emit-cheatsheet — bảng đầy đủ mọi variant với ví dụ.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — acks and delivery</span><span class="lc-sub">/courses/socket-io/learn${REF} — timeout() + emitWithAck() cho tin nhắn quan trọng.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Emit cheatsheet</span><span class="lc-sub">socket.io/docs/v4/emit-cheatsheet — the full table of every variant, with examples.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — acks and delivery</span><span class="lc-sub">/courses/socket-io/learn${REF} — timeout() + emitWithAck() for important messages.</span></span></div>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-11-2-ws-vs-socketio-rooms" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
   <span class="lc-body"><span class="lc-title">Applied in Node.js — lesson 11.2: rooms, measured</span><span class="lc-sub">The Node.js course measures the same semantics with real clients: io.to('thread:42') reached binh's own screen, socket.to did not; one "like" sent with io.emit woke 2,000 sockets and held the loop 12.40 ms, while io.to('post:7') woke 12 in 0.26 ms. It also found that a "max 500 rooms" cap counted per call, not per socket: one socket reached 100,000 rooms (+58.6 MB).</span></span>
@@ -1795,8 +1795,8 @@ process.exit(0);</code></pre>
 <ul><li>The <code>&lt;feature&gt;:&lt;verb&gt;</code> convention avoids name collisions across the repo's 8 gateway files.</li><li>Measured: 29 emitted + 57 listened names, 0 socket.io clashes.</li><li>A consistent prefix makes every event for a feature greppable.</li><li>Six reserved names throw when emitted; <code>ping</code>/<code>error</code>/<code>reconnect</code> do not.</li><li>Reconnect events live on the Manager: <code>socket.io.on(&#39;reconnect&#39;)</code>.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Reserved events</span><span class="lc-sub">socket.io/docs/v4/emitting-events/#reserved-events — danh sách đầy đủ tên bị cấm.</span></span></div>
-<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — acks</span><span class="lc-sub">/courses/socket-io/learn${REF} — tên event thường thêm <code>:done</code> or <code>:error</code> cho response.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Socket.IO — Reserved events</span><span class="lc-sub">socket.io/docs/v4/emitting-events/#reserved-events — the full list of forbidden names.</span></span></div>
+<div class="link-card codelab"><span class="lc-ico">🧪</span><span class="lc-body"><span class="lc-title">Chapter 6 — acks</span><span class="lc-sub">/courses/socket-io/learn${REF} — event names usually add <code>:done</code> or <code>:error</code> for the response.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 3 · Bài 3.5</span>

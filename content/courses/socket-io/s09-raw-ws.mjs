@@ -208,8 +208,8 @@ node do91.mjs                               <span class="tok-comment">  # cùng 
 <ul><li><code>device.gateway.ts</code> is 1,035 lines against 518 for <code>messaging.socket.ts</code>.</li><li>It must hand-write everything socket.io gives for free: reconnect, heartbeat, room fanout, auth.</li><li>That is because ESP32 firmware has no socket.io-client.</li><li>The bridge pattern relays telemetry into socket.io on the dashboard tier.</li><li>So each side uses the right tool for its tier.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Arduino WebSocketsClient</span><span class="lc-sub">github.com/Links2004/arduinoWebSockets — thư viện WS phổ biến cho ESP32/Arduino.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MQTT — the IoT standard</span><span class="lc-sub">mqtt.org — protocol chuẩn cho IoT, alternative cho raw ws.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Arduino WebSocketsClient</span><span class="lc-sub">github.com/Links2004/arduinoWebSockets — a widely used WS library for ESP32/Arduino.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MQTT — the IoT standard</span><span class="lc-sub">mqtt.org — the standard IoT protocol, an alternative to raw ws.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.1</span>
@@ -657,7 +657,7 @@ node tim92.mjs                      <span class="tok-comment">  # nhịp tim 30 
 <ul><li>Raw-ws reconnection on the device tier must be hand-written.</li><li>Use exponential backoff: 1s → 2s → 5s, capped at 30s.</li><li>Add ±20% jitter so 1,000 devices do not power-cycle in unison.</li><li>Add a heartbeat, native or application-level, to detect a dead link.</li><li>Log the gap between reconnects server-side to spot unhealthy devices.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6455 — WebSocket ping/pong</span><span class="lc-sub">tools.ietf.org/html/rfc6455#section-5.5.2 — spec chính thức cho ping frames.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">RFC 6455 — WebSocket ping/pong</span><span class="lc-sub">tools.ietf.org/html/rfc6455#section-5.5.2 — the official spec for ping frames.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.2</span>
@@ -951,7 +951,7 @@ socket.on('message', (data) =&gt; {
 });
 </code></pre>
 
-<h3>Custom binary — cho telemetry high-freq</h3>
+<h3>Custom binary — for high-frequency telemetry</h3>
 <pre><code class="language-cpp">// 8 byte: 2 float + 4 byte timestamp
 uint8_t buf[8];
 memcpy(buf,     &amp;temp, 4);
@@ -1104,8 +1104,8 @@ node gay93.mjs              <span class="tok-comment">  # khung không phải JS
 <ul><li>JSON framing is good enough at low frequency (~1/s per device) and easy to debug.</li><li>Custom binary or Protobuf at high frequency (&gt;10/s) cuts bandwidth ~6× and parse time ~50×.</li><li>The binary cost is debuggability and schema management.</li><li>The choice is a frequency threshold, not a universal rule.</li><li>This repo uses JSON because of its current scale (~10 devices).</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">ArduinoJson</span><span class="lc-sub">arduinojson.org — chuẩn cho JSON trên ESP32/Arduino.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MessagePack</span><span class="lc-sub">msgpack.org — binary JSON-compatible, có lib cho C++ và JS.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">ArduinoJson</span><span class="lc-sub">arduinojson.org — the standard library for JSON on ESP32/Arduino.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">MessagePack</span><span class="lc-sub">msgpack.org — binary and JSON-compatible, with libraries for C++ and JS.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.3</span>
@@ -1513,7 +1513,7 @@ node lenh94.mjs 3 0 ; node lenh94.mjs 3 2                         <span class="t
 <ul><li>The bridge relays from raw ws (device tier) into a socket.io room (dashboard tier).</li><li>It uses <code>io.to(&#96;device:XX&#96;).emit(...)</code> to reach the dashboard.</li><li>The loose coupling lets you swap either tier independently.</li><li>Permission checks are required in BOTH directions.</li><li>End-to-end latency is 20-100ms depending on the network.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn${REF} — pattern <code>device:XX</code> là instance của per-resource room.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 3.1 — Rooms</span><span class="lc-sub">/courses/socket-io/learn${REF} — pattern <code>device:XX</code> is an instance of a per-resource room.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 9 · Bài 9.4</span>
@@ -1798,7 +1798,7 @@ Bridge benefit:
 <p><strong>Do not choose raw ws because it is &quot;lightweight&quot;.</strong> You save ~150 KB of library <em>(measured: socket.io-client 4.8.3 is 46,822 B minified, 14,717 B gzip)</em> and write 800 lines of code plus reconnect bugs plus heartbeat bugs. Choose it only when the client platform LEAVES YOU NO CHOICE (embedded).</p>
 </div>
 
-<h3>Alternative — HTTP polling cho device</h3>
+<h3>Alternative — HTTP polling for the device</h3>
 <pre><code class="language-cpp">// Neu WebSocket khong on dinh, device co the poll HTTP
 void loop() {
   if (millis() - lastPoll &gt; 5000) {

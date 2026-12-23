@@ -692,7 +692,7 @@ Cac frame thuong thay:
   3                                   engine.io PONG (client -&gt; server)
 </code></pre>
 
-<h3>Ba scenario cho Q2</h3>
+<h3>Three scenarios for Q2</h3>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">a</span><span class="lz-t">The frame IS there, the handler does NOT run</span><span class="lz-d">The emit reached the client and the client did not handle it. The bug is on the receive side: a mismatched event name, an unregistered handler, or a handler registered on the wrong socket.</span></div>
 <div class="lz-step"><span class="lz-k">b</span><span class="lz-t">There is NO frame on the client side</span><span class="lz-d">The server believes it emitted, but the packet never arrived. Causes: the wrong room name, the client not being in the room, a Redis adapter blip (in a cluster), or a full transport buffer.</span></div>
@@ -839,7 +839,7 @@ docker exec sio-redis redis-cli PSUBSCRIBE 'socket.io#*' &amp;   node cum.mjs kh
 <ul><li>Q2 (is the event on the wire?) is answered by reading frames in the Messages tab.</li><li>A frame present but no handler running means a receive-side bug.</li><li>No frame at all means an emit-side bug (empty room, Redis blip, full buffer).</li><li>A frame with the wrong payload means a serialisation bug.</li><li>The tab tells you which side to debug before you touch any code.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 0.3 — packet format</span><span class="lc-sub">/courses/socket-io/learn — bảng packet types cho đọc DevTools.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 0.3 — packet format</span><span class="lc-sub">/courses/socket-io/learn — the packet-type table for reading DevTools.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.3</span>
@@ -1645,8 +1645,8 @@ node stk.mjs                                     <span class="tok-comment">  # 2
 <ul><li>Three cluster-specific bugs recur.</li><li>A random 1/N of users receiving nothing means the Redis adapter never attached.</li><li>HTTP 400 &quot;sid unknown&quot; on polls means sticky sessions are missing.</li><li>Presence flapping means in-process state is not shared (fix: Redis <code>SADD</code>/<code>SCARD</code>).</li><li>The three tools are a per-worker health endpoint, Redis <code>PSUBSCRIBE</code>, and local cluster testing.</li></ul>
 
 <h3>Sources</h3>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 5.1 — the Redis adapter</span><span class="lc-sub">/courses/socket-io/learn — cách attach adapter đúng.</span></span></div>
-<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 2.3 — sticky sessions</span><span class="lc-sub">/courses/socket-io/learn — cấu hình nginx cho polling.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 5.1 — the Redis adapter</span><span class="lc-sub">/courses/socket-io/learn — how to attach the adapter correctly.</span></span></div>
+<div class="link-card"><span class="lc-ico">📄</span><span class="lc-body"><span class="lc-title">Lesson 2.3 — sticky sessions</span><span class="lc-sub">/courses/socket-io/learn — the nginx configuration for polling.</span></span></div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.5</span>

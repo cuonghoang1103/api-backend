@@ -5,7 +5,8 @@
  * Đang dùng món nào: `<html data-do="…">` do lớp mùa đặt (lib/chuDeMua/useChuDeMua.ts), hoặc prop `do`.
  */
 import { useSyncExternalStore, type ReactNode } from 'react';
-import { Lop, Tay } from './hinhRobot';
+import type { The } from './dang';
+import { Lop } from './hinhRobot';
 
 export const CAC_DO = ['noel', 'tet', 'xuan', 'ha', 'thu', 'trungThu', 'halloween', 'namMoi', 'valentine', 'phuNu', 'sinhNhat', 'quocLe'] as const;
 export type DoRobot = (typeof CAC_DO)[number];
@@ -95,22 +96,17 @@ export function DoCo({ d, lung, tayCo }: { d: DoRobot | null; lung: boolean; /**
 }
 export const TuyetVai = () => <Lop c=""><path d="M37 111 Q38 103.6 46 104.6 Q54 104 54.6 110.4 Q50 113.6 46 111.6 Q41 114.6 37 111 z M113.4 110.4 Q114 104 122 104.6 Q130 103.6 131 111 Q127 114.6 122 111.6 Q118 113.6 113.4 110.4 z" fill="#fff" /></Lop>;
 
-/** Thứ cầm tay lúc đứng rảnh, thay cho hai tay buông. null = tay không. Tay phải hoặc hai tay; robot vẫn chớp mắt, nhìn theo chuột như thường. */
-export function doCam(d: DoRobot | null): ReactNode {
-  const trai = <Tay d="M46 114 L41.5 128" x={41} y={130} />;
-  if (d === 'phuNu') return <Lop c=""><path d="M71 139 L84 116 L97 139 Q84 148 71 139z" fill="#fff4e2" stroke="#e6cfae" strokeWidth="1.6" /><path d="M76 118 L84 134 M84 114 V134 M92 118 L84 134" stroke="#4faf6d" strokeWidth="2.6" strokeLinecap="round" /><LaXanh x={70} y={116} g={-150} k={0.7} /><LaXanh x={98} y={116} g={-30} k={0.7} /><Hong x={73} y={112} r={7.6} mau="#ff8fa6" /><Hong x={95} y={112} r={7.6} mau="#ffb3c1" /><Hong x={84} y={107} r={8.8} /><path d="M76 135 q8 5 16 0" stroke="#e5405e" strokeWidth="3.4" strokeLinecap="round" fill="none" /><Tay d="M47 114 Q43 130 67 136" x={70} y={136} /><Tay d="M121 114 Q125 130 101 136" x={98} y={136} /></Lop>;
-  if (d === 'trungThu') return <Lop c="">{trai}<path d="M137 126 L148 78" stroke="#b07a3c" strokeWidth="3.4" strokeLinecap="round" /><path d="M148 79 V88" stroke="#c98a12" strokeWidth="1.6" /><circle cx="148" cy="103" r="15.4" fill="#ffd166" opacity=".28" /><path d={sao(148, 103, 15.6)} fill="#e5405e" stroke="#ffe08a" strokeWidth="2.2" strokeLinejoin="round" /><path d={sao(148, 103, 8)} fill="#ffb43d" /><path d="M148 118 v7 M145 118 v5.4 M151 118 v5.4" stroke="#ffb43d" strokeWidth="1.8" strokeLinecap="round" /><Tay d="M122 114 Q130 120 135 126" x={136.5} y={127} /></Lop>;
-  if (d === 'quocLe') return <Lop c="">{trai}<path d="M137 132 L146 78" stroke="#a9793f" strokeWidth="3" strokeLinecap="round" /><path d="M146.2 78.4 L171.4 82.6 L168.6 99.4 L143.4 95.2z" fill="#da251d" /><path d={sao(157.4, 89, 5.6, 0.4)} fill="#ffff00" transform="rotate(9 157.4 89)" /><Tay d="M122 114 Q130 120 135 126" x={136.5} y={127} /></Lop>;
-  if (d === 'valentine') return <Lop c="">{trai}<path d={tim(137, 111, 1.55)} fill="#ff5f7e" stroke="#d94a70" strokeWidth="1.8" /><path d="M129 106 q1.6 -4.4 5 -4" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" fill="none" opacity=".85" /><Tay d="M122 114 Q128 122 133 122" x={135.5} y={122} /></Lop>;
-  return null;
-}
+/** Thứ cầm tay lúc đứng rảnh: chỗ hai bàn tay và hình vẽ (toạ độ của khung 168×165, tự dời theo tay). Việc khác tay đang bận nên không cầm. */
+export interface CamDo { the: Partial<The>; neo: 'giua' | 'P'; ve: ReactNode }
+export const CAM_DO: Partial<Record<DoRobot, CamDo>> = {
+  phuNu: { the: { tT: [70, 136], tP: [98, 136] }, neo: 'giua', ve: <g transform="translate(-84 -136)"><path d="M71 139 L84 116 L97 139 Q84 148 71 139z" fill="#fff4e2" stroke="#e6cfae" strokeWidth="1.6" /><path d="M76 118 L84 134 M84 114 V134 M92 118 L84 134" stroke="#4faf6d" strokeWidth="2.6" strokeLinecap="round" /><LaXanh x={70} y={116} g={-150} k={0.7} /><LaXanh x={98} y={116} g={-30} k={0.7} /><Hong x={73} y={112} r={7.6} mau="#ff8fa6" /><Hong x={95} y={112} r={7.6} mau="#ffb3c1" /><Hong x={84} y={107} r={8.8} /><path d="M76 135 q8 5 16 0" stroke="#e5405e" strokeWidth="3.4" strokeLinecap="round" fill="none" /></g> },
+  trungThu: { the: { tP: [136, 127] }, neo: 'P', ve: <g transform="translate(-136 -127)"><path d="M137 126 L148 78" stroke="#b07a3c" strokeWidth="3.4" strokeLinecap="round" /><path d="M148 79 V88" stroke="#c98a12" strokeWidth="1.6" /><circle cx="148" cy="103" r="15.4" fill="#ffd166" opacity=".28" /><path d={sao(148, 103, 15.6)} fill="#e5405e" stroke="#ffe08a" strokeWidth="2.2" strokeLinejoin="round" /><path d={sao(148, 103, 8)} fill="#ffb43d" /><path d="M148 118 v7 M145 118 v5.4 M151 118 v5.4" stroke="#ffb43d" strokeWidth="1.8" strokeLinecap="round" /></g> },
+  quocLe: { the: { tP: [136, 127] }, neo: 'P', ve: <g transform="translate(-136 -127)"><path d="M137 132 L146 78" stroke="#a9793f" strokeWidth="3" strokeLinecap="round" /><path d="M146.2 78.4 L171.4 82.6 L168.6 99.4 L143.4 95.2z" fill="#da251d" /><path d={sao(157.4, 89, 5.6, 0.4)} fill="#ffff00" transform="rotate(9 157.4 89)" /></g> },
+  valentine: { the: { tP: [135, 122] }, neo: 'P', ve: <g transform="translate(-135 -122)"><path d={tim(137, 111, 1.55)} fill="#ff5f7e" stroke="#d94a70" strokeWidth="1.8" /><path d="M129 106 q1.6 -4.4 5 -4" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" fill="none" opacity=".85" /></g> },
+};
 
-/** Ngủ theo mùa: thu đắp lá, Halloween trùm khăn ma, hè phe phẩy quạt. Vẽ sau tay, đè lên thân. null = ngủ như thường. */
-export function doNgu(d: DoRobot | null): ReactNode {
-  if (d === 'thu') return <Lop c="">{([[44, 150, 1.2, -30, '#e8763a'], [60, 143, 1.3, 14, '#f2b03d'], [78, 139, 1.35, -12, '#d9562f'], [97, 141, 1.3, 24, '#e8763a'], [113, 147, 1.25, -20, '#f2b03d'], [126, 153, 1.05, 34, '#d9562f'], [70, 152, 1.2, 40, '#e8763a'], [89, 153, 1.25, -8, '#f2b03d'], [106, 155, 1.05, 12, '#d9562f'], [54, 157, 1, 18, '#f2b03d']] as const).map(([x, y, k, g, m]) => <LaPhong key={`${x}${y}`} x={x} y={y} k={k} g={g} mau={m} />)}</Lop>;
-  if (d === 'halloween') return <Lop c=""><path d="M38 116 Q42 100 60 103 Q84 111 108 103 Q126 100 130 116 L134 152 q-6 8 -12.4 1 q-6.4 7 -12.8 0 q-6.4 7 -12.4 0 q-6.4 7 -12.4 0 q-6.4 7 -12.8 0 q-6.4 7 -12.4 0 q-6.4 7 -12.8 0 q-6 6 -11.6 -1z" fill="#fff" stroke="#cdd6f3" strokeWidth="1.8" /><ellipse cx="73" cy="124" rx="4.4" ry="6" fill="#26305c" /><ellipse cx="95" cy="124" rx="4.4" ry="6" fill="#26305c" /><path d="M79 136 q5 4.6 10 0" stroke="#26305c" strokeWidth="2.8" strokeLinecap="round" fill="none" /></Lop>;
-  if (d === 'ha') return <><Lop c=""><Tay d="M47 114 Q44 128 66 132" x={70} y={132} /></Lop><Lop c="cmr-quat"><path d="M126 121 L139 92" stroke="#c98a12" strokeWidth="4" strokeLinecap="round" /><path d="M131 104 C112 92 114 66 136 60 C158 58 164 84 146 99 Q139 105 131 104z" fill="#7fd0b0" stroke="#3f9a7a" strokeWidth="1.8" /><path d="M136 100 L124 72 M137.6 99 L137 64 M139.6 98 L152 72" stroke="#3f9a7a" strokeWidth="1.6" strokeLinecap="round" /><Tay d="M121 114 Q126 120 125 122" x={126} y={121} /></Lop></>;
-  return null;
-}
-/** Con đang ngủ theo mùa có vẽ lại tay không: hè thì tay phải cầm quạt. */
-export const nguThayTay = (d: DoRobot | null) => d === 'ha';
+/** Ngủ theo mùa: thu đắp lá, Halloween trùm khăn ma (phủ lên thân), hè cầm quạt nan. */
+export const NGU_DO: Partial<Record<DoRobot, { phu?: ReactNode; cam?: CamDo }>> = {
+  thu: { phu: <>{([[44, 150, 1.2, -30, '#e8763a'], [60, 143, 1.3, 14, '#f2b03d'], [78, 139, 1.35, -12, '#d9562f'], [97, 141, 1.3, 24, '#e8763a'], [113, 147, 1.25, -20, '#f2b03d'], [126, 153, 1.05, 34, '#d9562f'], [70, 152, 1.2, 40, '#e8763a'], [89, 153, 1.25, -8, '#f2b03d'], [106, 155, 1.05, 12, '#d9562f'], [54, 157, 1, 18, '#f2b03d']] as const).map(([x, y, k, g, m]) => <LaPhong key={`${x}${y}`} x={x} y={y} k={k} g={g} mau={m} />)}</> }, halloween: { phu: <><path d="M38 116 Q42 100 60 103 Q84 111 108 103 Q126 100 130 116 L134 152 q-6 8 -12.4 1 q-6.4 7 -12.8 0 q-6.4 7 -12.4 0 q-6.4 7 -12.4 0 q-6.4 7 -12.8 0 q-6.4 7 -12.4 0 q-6.4 7 -12.8 0 q-6 6 -11.6 -1z" fill="#fff" stroke="#cdd6f3" strokeWidth="1.8" /><ellipse cx="73" cy="124" rx="4.4" ry="6" fill="#26305c" /><ellipse cx="95" cy="124" rx="4.4" ry="6" fill="#26305c" /><path d="M79 136 q5 4.6 10 0" stroke="#26305c" strokeWidth="2.8" strokeLinecap="round" fill="none" /></> },
+  ha: { cam: { the: { tP: [126, 121] }, neo: 'P', ve: <g transform="translate(-126 -121)"><path d="M126 121 L139 92" stroke="#c98a12" strokeWidth="4" strokeLinecap="round" /><path d="M131 104 C112 92 114 66 136 60 C158 58 164 84 146 99 Q139 105 131 104z" fill="#7fd0b0" stroke="#3f9a7a" strokeWidth="1.8" /><path d="M136 100 L124 72 M137.6 99 L137 64 M139.6 98 L152 72" stroke="#3f9a7a" strokeWidth="1.6" strokeLinecap="round" /></g> } },
+};

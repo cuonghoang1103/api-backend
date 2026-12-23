@@ -1,0 +1,10 @@
+Bài 7.6, chạy thật ngày 23/12/2026 trên macOS, Python 3.11 (uv), apache-superset 6.1.0, trình duyệt Chromium.
+
+1. uv pip install apache-superset==6.1.0 (không chốt bản thư viện phụ): cài xong, rồi superset db upgrade dừng
+   ModuleNotFoundError: No module named 'rich'
+   (cài thêm rich) TypeError: SupersetMetastoreCache.__init__() got an unexpected keyword argument 'ignore_delete_many_errors'
+2. Cài kèm danh sách chốt lấy từ requirements/base.txt của nhánh 6.1.0 (156 gói): db upgrade, create-admin, init đều xong; /login/ trả 200.
+3. Chưa có PREVENT_UNSAFE_DB_CONNECTIONS = False: SQLiteDialect_pysqlite cannot be used as a data source for security reasons.
+4. Bấm qua giao diện: + Database > SQLite > SQLAlchemy URI > Connect; dataset SQLite / main / duyet > Create and explore dataset;
+   Bar Chart, X-axis ngay, Time Grain "Week starting Monday", Dimensions kho, Metrics > Custom SQL; Create chart; Save > Add to dashboard > Save & go to dashboard.
+   Biểu đồ hiện đúng: kho Đông tuần hai cao hẳn. Chưa thử: PostgreSQL làm nguồn, gửi báo cáo tự động.

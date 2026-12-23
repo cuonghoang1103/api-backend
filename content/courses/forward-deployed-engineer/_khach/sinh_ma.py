@@ -5,17 +5,17 @@ import json, os, shutil, socket, sqlite3, subprocess, sys
 GOC = os.path.dirname(os.path.abspath(__file__)); K = os.path.abspath(sys.argv[1]); CODE, OUT = {}, {}
 os.environ['CHE_BI_MAT'] = 'chi-dung-de-hoc'   # khoá để học, bài 3.6 in ra
 def don_rac():                                  # tệp do các chương trình ghi ra; còn sót từ lần trước là kết quả sai
-    for f in ('nhan-cua-toi.csv', 'sach.db', 'cho-chi-tam.csv', 'viec.db', 'da-xu-ly.json', 'dong-bo.db', 'mau.json', 'han-muc.json', 'da-tieu.json', 'nhap-2026-11-24.json', 'tu_khoa.py', 'duyet.db', 'hai-nguoi.db'):
+    for f in ('nhan-cua-toi.csv', 'sach.db', 'cho-chi-tam.csv', 'viec.db', 'da-xu-ly.json', 'dong-bo.db', 'mau.json', 'han-muc.json', 'da-tieu.json', 'nhap-2026-11-24.json', 'tu_khoa.py', 'duyet.db', 'hai-nguoi.db', 'so-mo-khoa.csv', 'duyet-2-tuan.csv', 'bao-cao.db'):
         if os.path.exists(f'{K}/{f}'): os.remove(f'{K}/{f}')
 don_rac(); [os.environ.pop(x, None) for x in ('FDE_MO_HINH', 'LLM_MODEL')]
-shutil.copytree(f'{GOC}/phat/quy-dinh', f'{K}/quy-dinh', dirs_exist_ok=True); shutil.copy(f'{GOC}/phat/cau-ghi-san.json', K)
+shutil.copytree(f'{GOC}/phat/quy-dinh', f'{K}/quy-dinh', dirs_exist_ok=True); shutil.copy(f'{GOC}/phat/cau-ghi-san.json', K); shutil.copy(f'{GOC}/phat/cham-chuan.csv', K)
 shutil.copy(f'{GOC}/bai/o_tu_khoa_2.py', f'{K}/tu_khoa.py')              # bản 2 của tu_khoa.py, bài 2.2
 for f in sorted(os.listdir(f'{GOC}/bai')):
     if not f.endswith(('.sql', '.py', '.csv', '.html', '.js')): continue
     p = f'{GOC}/bai/{f}'; CODE[f] = open(p, encoding='utf-8').read().rstrip()
     if f.endswith(('.py', '.csv', '.html', '.js')): shutil.copy(p, K)
 CAN_MAY = {'do_api.py', 'gui_ngay_tho.py', 'gui_an_toan.py', 'hoi_su_kien.py', 'hang_doi.py', 'odoo_jira.py', 'dong_bo.py'}
-KHONG_CHAY = {'chi-doc.sql', 'ke_toan.py', 'mo_hinh.py', 'kho_duyet.py', 'trang_duyet.py', 'vi_sao.py'}
+KHONG_CHAY = {'chi-doc.sql', 'ke_toan.py', 'mo_hinh.py', 'kho_duyet.py', 'trang_duyet.py', 'vi_sao.py', 'bo_mau.py', 'bo_nhap.py', 'soan_nhap_2.py', 'thong_ke.py'}
 MCP = [{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'thu', 'version': '1'}}}, {'jsonrpc': '2.0', 'method': 'notifications/initialized'},
        {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'}, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': 'tra_don', 'arguments': {'ma': 'CT120750', 'luc': '2026-11-24 13:41:08'}}}]
 def cong_trong():
@@ -27,9 +27,9 @@ def chay_may(lenh, vao=None, can_may=True):
     try: r = subprocess.run(lenh, cwd=K, capture_output=True, text=True, env=env, input=vao)
     finally:
         if may: may.kill(); may.wait(); may.stdout.close()
-    assert r.returncode == 0, (lenh, r.stderr)
+    assert r.returncode == 0 or lenh[1] == 'cua.py' and r.stdout.count('KHÔNG cho lên'), (lenh, r.stderr)      # cửa chặn lại thì thoát với mã 1
     return r.stdout.rstrip()
-THU_TU = ['lam_sach.py', 'mot_ngay.py']                       # chạy trước: ghi sach.db cho các tệp sau
+THU_TU = ['lam_sach.py', 'mot_ngay.py', 'hai_tuan.py']                       # chạy trước: ghi sach.db cho các tệp sau
 NANG = 'SELECT COUNT(*) FROM orders a, orders b, orders c'
 for f in THU_TU + [x for x in CODE if x not in THU_TU and not x.endswith(('.csv', '.html', '.js')) and x not in KHONG_CHAY]:   # chi-doc.sql: cho PostgreSQL, đã thử trên PGlite
     lenh = ['python3', 'hoi.py', f'{GOC}/bai/{f}'] if f.endswith('.sql') else ['python3', f] + ([NANG] if f == 'hoi_gioi_han.py' else [])
@@ -39,6 +39,9 @@ OUT['dong_bo_lech'] = chay_may(['python3', 'dong_bo.py'])
 os.remove(f'{K}/viec.db'); OUT['hang_doi_tat'] = chay_may(['python3', 'hang_doi.py'], can_may=False)      # phần mềm kế toán đang tắt
 # Lab 5: nhà cung cấp không trả lời, phiếu vẫn phải đủ
 open(f'{K}/han-muc.json', 'w').write('{"dong_moi_ngay": 1000}'); os.environ.update(FDE_MO_HINH='that', LLM_URL='http://127.0.0.1:9', LLM_KHOA='x'); OUT['mot_ngay_tat'] = chay_may(['python3', 'mot_ngay.py'], can_may=False); os.environ.pop('FDE_MO_HINH')
+# Chương 7: cùng chương trình, khác bộ và khác bản
+for ten, lenh in {'do_nhan_2': 'do_nhan.py sua 2', 'do_khoa_1': 'do_nhan.py khoa 1', 'do_khoa': 'do_nhan.py khoa 2', 'cham_1': 'cham_luat.py sua 1', 'cham_khoa': 'cham_luat.py khoa 1 3', 'cua_4': 'cua.py 3 4', 'cua_4_ai': 'cua.py 3 4 hoi-ai', 'cua_4_luat': 'cua.py 3 4 hua-som', 'cua_3_ai': 'cua.py 2 3 hua-som hoi-ai'}.items(): OUT[ten] = chay_may(['python3', *lenh.split()])
+os.environ['LLM_MODEL'] = 'claude-sonnet-5-6'; OUT['do_khoa_sonnet'] = chay_may(['python3', 'do_nhan.py', 'khoa', '1']); os.environ.pop('LLM_MODEL')
 # phần mềm ngoài: chạy tay một lần, lưu câu trả lời thật ở that/, ở đây chỉ kiểm nó còn khớp với chương trình
 OUT['mcp_that'] = open(f'{GOC}/that/mcp-inspector-2.13.0.txt', encoding='utf-8').read().rstrip()
 assert json.loads(OUT['mcp_that'])['content'] == json.loads(OUT['mcp_tra_don.py'].split('\n')[-1])['result']['content'], 'chạy lại mcp inspector'

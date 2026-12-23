@@ -9,8 +9,8 @@ import { esc, cs } from '../agile-teamwork/_chung.mjs';
 import { SO } from './_so.mjs';
 
 /** Con số trong bài viết {{ten}}, giá trị lấy từ _so.mjs (tính từ dữ liệu). VI: 1.296 và 36,8; EN: 1,296 và 36.8. */
-const dinhDang = (v, en) => (typeof v !== 'number' ? v : v.toLocaleString(en ? 'en-US' : 'de-DE', { maximumFractionDigits: 1 }));
-export const thaySo = (s, en) => s.replace(/\{\{([a-z0-9_]+)\}\}/g, (_, k) => { if (!(k in SO)) throw new Error(`Không có con số ${k}`); return dinhDang(SO[k], en); });
+const dinhDang = (v, en, k) => (typeof v !== 'number' ? v : v.toLocaleString(en ? 'en-US' : 'de-DE', k.startsWith('kp_') ? { minimumFractionDigits: 2 } : { maximumFractionDigits: 1 }));
+export const thaySo = (s, en) => s.replace(/\{\{([a-z0-9_]+)\}\}/g, (_, k) => { if (!(k in SO)) throw new Error(`Không có con số ${k}`); return dinhDang(SO[k], en, k); });
 export const haiNgon = (s) => (s.includes('|||') ? s.split('|||').map((x, i) => thaySo(x, i === 0)).join('|||') : thaySo(s, true));
 const caCay = (o) => (typeof o === 'string' ? haiNgon(o) : Array.isArray(o) ? o.map(caCay) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, caCay(v)])) : o);
 

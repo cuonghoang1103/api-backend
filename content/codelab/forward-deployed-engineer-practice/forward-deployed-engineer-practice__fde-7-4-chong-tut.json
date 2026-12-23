@@ -1,0 +1,276 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-7-4-chong-tut",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-7-4-chong-tut"
+  },
+  "exercises": [
+    {
+      "title": "May the new version go live?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "paired comparison"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The same tickets were answered by the version that is live and by the new one. <code>oldOk[i]</code> and <code>newOk[i]</code> are 1 for a good draft and 0 for a bad one. <code>known</code> holds the positions of tickets that failed at some time in the past. The new version may go live only if <strong>all three</strong> hold:</p><ol><li>every ticket in <code>known</code> is good now,</li><li>it repaired at least as many drafts as it broke,</li><li>at most <code>maxBadPercent</code> percent of its drafts are bad.</li></ol>\n<h4>Requirements</h4>\n<ul>\n  <li>No tickets at all: <code>false</code>. Nothing was tested.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cùng những phiếu đó, bản đang chạy và bản mới đều đã trả lời. <code>oldOk[i]</code> và <code>newOk[i]</code> là 1 nếu câu nháp tốt, 0 nếu hỏng. <code>known</code> chứa vị trí của các phiếu từng sai trong quá khứ. Bản mới chỉ được lên khi đủ <strong>cả ba</strong> điều:</p><ol><li>mọi phiếu trong <code>known</code> giờ đều tốt,</li><li>nó sửa được ít nhất bằng số câu nó làm hỏng,</li><li>nhiều nhất <code>maxBadPercent</code> phần trăm câu của nó bị hỏng.</li></ol>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Không có phiếu nào: <code>false</code>. Chưa kiểm được gì.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "mayGoLive([0,0,1,1,1], [1,1,1,1,0], [0], 20)",
+          "output": "true",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Repaired: old 0, new 1. Broken: old 1, new 0.|||Sửa được: cũ 0, mới 1. Làm hỏng: cũ 1, mới 0.",
+        "bad / n ≤ p / 100 is the same as 100 × bad ≤ p × n.|||bad / n ≤ p / 100 cũng là 100 × bad ≤ p × n."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** oldOk[i], newOk[i]: 1 = good draft, 0 = bad; known: positions that failed in the past */\nfunction mayGoLive(oldOk, newOk, known, maxBadPercent) {\n  // Write your solution here\n  return newOk.length > 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function mayGoLive(oldOk, newOk, known, maxBadPercent) {\n  const n = newOk.length;\n  if (n === 0) return false;                            // nothing was tested\n  for (const i of known) if (newOk[i] !== 1) return false;\n  let repaired = 0, broken = 0, bad = 0;\n  for (let i = 0; i < n; i++) {\n    if (oldOk[i] === 0 && newOk[i] === 1) repaired++;\n    if (oldOk[i] === 1 && newOk[i] === 0) broken++;\n    if (newOk[i] === 0) bad++;\n  }\n  return repaired >= broken && 100 * bad <= maxBadPercent * n;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>Three simple questions, and each of them has stopped a release that looked good in the total.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Ba câu hỏi đơn giản, và câu nào cũng từng chặn một bản mà nhìn tổng thì đẹp.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: mayGoLive([0,0,1,1,1], [1,1,1,1,0], [0], 20)",
+              "vi": "Ca 1"
+            },
+            "goi": "mayGoLive([0,0,1,1,1], [1,1,1,1,0], [0], 20)",
+            "mongDoi": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  0
+                ],
+                20
+              ],
+              "mong": true
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: mayGoLive([0,1,1,1], [1,1,1,0], [3], 50)",
+              "vi": "Ca 2"
+            },
+            "goi": "mayGoLive([0,1,1,1], [1,1,1,0], [3], 50)",
+            "mongDoi": false,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  3
+                ],
+                50
+              ],
+              "mong": false
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: mayGoLive([1,1,1,0,1,1,1,1,1,1], [0,0,1,1,1,1,1,1,1,1], [], 20)",
+              "vi": "Ca 3"
+            },
+            "goi": "mayGoLive([1,1,1,0,1,1,1,1,1,1], [0,0,1,1,1,1,1,1,1,1], [], 20)",
+            "mongDoi": false,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                [],
+                20
+              ],
+              "mong": false
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "mayGoLive([0,0,0,1], [1,0,0,1], [0], 40)",
+            "mongDoi": false,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0
+                ],
+                40
+              ],
+              "mong": false
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "mayGoLive([], [], [], 100)",
+            "mongDoi": false,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                [],
+                100
+              ],
+              "mong": false
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "mayGoLive([1,1], [1,1], [0,1], 0)",
+            "mongDoi": true,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ],
+                0
+              ],
+              "mong": true
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "mayGoLive",
+          "kieu": "(int[] oldOk, int[] newOk, int[] known, int maxBadPercent) -> bool",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public boolean mayGoLive(int[] oldOk, int[] newOk, int[] known, int maxBadPercent) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def mayGoLive(self, oldOk: List[int], newOk: List[int], known: List[int], maxBadPercent: int) -> bool:\n        # Write your solution here\n        return False\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing only the totals, so that nobody sees how many good drafts were broken.|||Chỉ so tổng, nên không ai thấy đã làm hỏng bao nhiêu câu tốt."
+        },
+        {
+          "loi": "Letting an empty test pass. A gate without tickets says yes to everything.|||Để phép kiểm rỗng đi qua. Cửa mà không có phiếu nào thì cái gì cũng cho qua."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "regression",
+          "vi": "thứ đang chạy đúng thì bị làm hỏng"
+        },
+        {
+          "en": "quality gate",
+          "vi": "cửa chất lượng"
+        }
+      ]
+    }
+  ]
+}

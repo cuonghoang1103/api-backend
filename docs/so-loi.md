@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá FDE Chương 5 và 7 — phép kiểm câu nháp chê oan "đã được giao" (FDECHAM2312)
+- **Triệu chứng:** câu nháp ghi đúng "đơn CT111069 đã được giao lúc 10:05" vẫn bị chấm là không nói đơn đã giao.
+- **Nguyên nhân:** `_khach/bai/kiem_them.py` tìm nguyên chuỗi "đã giao", thiếu cách viết "đã được giao"; mười mấy câu ở Chương 5 không có câu nào viết kiểu đó nên không lộ.
+- **Cách sửa:** đổi thành mẫu `đã (được )?giao`, chạy lại toàn bộ kết quả và Lab 7 từ tệp zip.
+- **Ảnh hưởng:** chưa lên web; nếu lên thì trang duyệt chặn oan câu đúng.
+- **Bài học:** đọc bằng mắt những câu bị luật chê, không chỉ những câu luật cho qua.
+
 ### 23/12/2026 — Khoá FDE Chương 6 — trang duyệt mất chữ đang gõ, nhật ký "không sửa được" vẫn viết đè được, lời hứa xoá không có mã (FDEDUYET2312)
 - **Triệu chứng:** gõ dở quá ba phút thì người khác lấy được phiếu và ô trả lời trống trơn; `INSERT OR REPLACE` đổi tên người trong nhật ký mà trigger không kêu; quy định ghi "mỗi đêm tự xoá" nhưng không có gì xoá; ba chỗ nói ba kiểu về ai được tắt trợ lý; trang không nói bấm Gửi là giả.
 - **Nguyên nhân:** hạn giữ tính từ lúc mở; SQLite không gọi trigger xoá khi REPLACE nếu chưa bật `recursive_triggers`; bài viết quy định trước mã.

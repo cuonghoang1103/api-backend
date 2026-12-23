@@ -46,7 +46,7 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
   mu?: boolean;
 }) {
   const u = `cmr${useId().replace(/:/g, '')}`; const yen = tinh || !!dang;
-  const { ref, viec, nhay, bam, su, phanXa } = useRobot({ bat: !yen, choi: !yen && !viecEp && (choi ?? size >= 40), chopMat, ranh: mood0 === 'thuong' && !hover });
+  const { ref, viec, nhay, liec, bam, su, phanXa } = useRobot({ bat: !yen, choi: !yen && !viecEp && (choi ?? size >= 40), chopMat, ranh: mood0 === 'thuong' && !hover });
   const bamVao = viec && CHOC.has(viec) ? viec : null;
   const v = dang ? null : viecEp ?? su ?? (mood0 === 'thuong' ? bamVao ?? phanXa ?? (hover ? 'vay' : viec) : null);
   /** Đang diễn chuyện vừa xảy ra thì mặt mũi theo chuyện đó, không theo trạng thái trả lời. */
@@ -72,7 +72,7 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
           <Hinh>
             <g fill={`url(#${u}may)`}><circle cx="50" cy="55" r="25" /><circle cx="84" cy="39" r="31" /><circle cx="118" cy="55" r="25" /><rect x="25" y="46" width="118" height="65" rx="31" /></g>
             <path d="M34 50 Q38 37 51 35.4 Q55 24 66 18.6" stroke="#dfe5ff" strokeWidth="5.4" strokeLinecap="round" fill="none" opacity=".75" />
-            {!lung && <><rect x="35.5" y="46.5" width="97" height="58" rx="25" fill={`url(#${u}man)`} stroke={M8} strokeWidth="3" /><ellipse cx="48.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".5" /><ellipse cx="119.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".5" /></>}
+            {!lung && <><rect x="35.5" y="46.5" width="97" height="58" rx="25" fill={`url(#${u}man)`} stroke={M8} strokeWidth="3" /><ellipse cx="48.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".3" /><ellipse cx="119.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".3" /></>}
           </Hinh>
           <Mat {...h} nhay={nhay} /><Mieng {...h} /><MuNoel u={u} />{(v === 'taiNghe' || v === 'nhunNhay') && <TaiNghe />}
         </Bao>
@@ -84,7 +84,7 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
     </>
   );
   return (
-    <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-tinh={yen || undefined} data-mu={mu || undefined} style={{ width: size, height: Math.round(size * 0.98), ['--cmr-u' as string]: `${size / 168}px` }}
+    <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-liec={liec ?? undefined} data-tinh={yen || undefined} data-mu={mu || undefined} style={{ width: size, height: Math.round(size * 0.98), ['--cmr-u' as string]: `${size / 168}px` }}
       onPointerDown={bam} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
       {phang ? <Phang.Provider value><svg viewBox="0 0 168 165" focusable="false" aria-hidden>{than}</svg></Phang.Provider> : than}
     </span>

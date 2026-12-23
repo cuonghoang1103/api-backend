@@ -439,50 +439,7 @@ function veThuSau(s: S) {
 }
 
 function veDongSau(s: S) {
-  const { w, k, kieu, dinh } = s;
-  // Đèn dây chăng ngang mép trên, nhấp nháy.
-  const y0 = dinh + (kieu === 'xemThu' ? 6 : 4);
-  const vong = (kieu === 'xemThu' ? 10 : 22) * k;
-  if (kieu === 'xemThu') denDay(s, 0, w, y0, vong);
-  else if (s.le >= 90) { denDay(s, 0, s.le, y0, vong * 0.8); denDay(s, w - s.le, w, y0, vong * 0.8); }
   veTuyetDong(s);
-}
-
-/** Một dây đèn võng từ x=a tới x=b. */
-function denDay(s: S, xa: number, xb: number, y0: number, vong: number) {
-  const { c, t, k, chay, toi } = s;
-  const w = xb - xa;
-  const doan = Math.max(1, Math.floor(w / (170 * k)));
-  c.save();
-  c.translate(xa, 0);
-  c.save();
-  c.globalAlpha *= 0.6;
-  c.strokeStyle = toi ? '#5C7A66' : '#2F4F3A';
-  c.lineWidth = 1.4;
-  c.beginPath();
-  c.moveTo(-10, y0);
-  for (let j = 0; j < doan; j++) {
-    const a = (j / doan) * (w + 20) - 10;
-    const b = ((j + 1) / doan) * (w + 20) - 10;
-    c.quadraticCurveTo((a + b) / 2, y0 + vong * 2, b, y0);
-  }
-  c.stroke();
-  c.restore();
-  const mauDen = ['#E53935', '#F9C74F', '#43A047', '#42A5F5'];
-  const buoc = 34 * k;
-  for (let x = 10, i = 0; x < w; x += buoc, i++) {
-    const tl = ((x + 10) / (w + 20)) * doan;
-    const u = tl - Math.floor(tl);
-    const y = y0 + vong * 2 * 2 * u * (1 - u) * 0.98 + 4 * k;
-    const nhay = chay ? 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.4 + i * 1.9)) : 0.9;
-    const m = mauDen[i % mauDen.length];
-    tron(c, x, y + 3 * k, 7 * k, m, nhay * 0.25);
-    c.save();
-    c.globalAlpha *= nhay;
-    hcn(c, x - 2.6 * k, y, 5.2 * k, 7.5 * k, m, 2.6 * k);
-    c.restore();
-  }
-  c.restore();
 }
 
 function veTuyetDong(s: S) {

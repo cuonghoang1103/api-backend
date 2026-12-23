@@ -74,7 +74,7 @@ export const KHOA_LE_WEB = 'chuDeMua.le';
 export const TEN_LE: Record<DatLe, { ten: string; moTa: string }> = {
   tuDong: { ten: 'Tự bật theo ngày', moTa: 'Noel 20–26/12, Năm mới 31/12–2/1' },
   tat: { ten: 'Tắt', moTa: 'Chỉ có hiệu ứng của mùa' },
-  noel: { ten: 'Bật Noel ngay', moTa: 'Dây đèn, gấu đội mũ Noel, xe tuần lộc' },
+  noel: { ten: 'Bật Noel ngay', moTa: 'Tuyết, CuongMini đội mũ Noel, xe tuần lộc' },
   namMoi: { ten: 'Bật Năm mới ngay', moTa: 'Pháo hoa nhỏ ở góc trên' },
 };
 export function parseDatLe(raw: unknown): DatLe {

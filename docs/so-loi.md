@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
+- **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
+- **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.
+- **Cách sửa:** mắt nửa vầng mí mềm, màu dịu, lúc nghỉ không có miệng; đứng yên thì chớp, liếc, cúi nhìn, nhắm mắt thở (`dieuKhienRobot.ts › chonMat`). Hình mắt do chủ web chọn trong sáu phương án.
+- **Ảnh hưởng:** mọi trang có robot, trong lượt 19.
+- **Bài học:** mặt hiện 95% thời gian là mặt lúc nghỉ, phải cho chủ web xem đúng mặt đó ở đúng cỡ trước, không chỉ xem bảng biểu cảm.
+
+### 24/12/2026 — Mùa đông — dây đèn ở thanh menu che chữ, bỏ hẳn (BODEN2412)
+- **Triệu chứng:** đèn chồng lên đáy các mục menu và nút, rối mắt; gắn chặt vào thanh rồi vẫn che chữ.
+- **Nguyên nhân:** thanh menu cao 64 px đã kín chữ và nút, không có chỗ trống nào cho đồ trang trí.
+- **Cách sửa:** gỡ `DayDen`, `dayDen.ts`, CSS và phần vẽ đèn ở giao diện cũ (`veMua.ts`). Còn vạch màu 2 px ở mép dưới thanh.
+- **Ảnh hưởng:** mọi trang ở chủ đề Noel.
+- **Bài học:** không treo đồ trang trí lên thanh điều hướng.
+
 ### 24/12/2026 — Ngoại ngữ — ba tiếng cùng ghi "31 thẻ cần ôn" (THETHEOTIENG2412)
 - **Triệu chứng:** ở /language, tiệm Anh, Nhật, Trung hiện cùng một số thẻ, kể cả tiếng chưa học bài nào.
 - **Nguyên nhân:** `myLanguage.service.ts › getLanguages` đếm mọi thẻ của người dùng rồi gán cho từng tiếng. `getReviewQueue` thì lấy 100 thẻ cũ nhất của mọi tiếng rồi mới lọc, nên tiếng nhiều thẻ chiếm chỗ của tiếng ít thẻ.

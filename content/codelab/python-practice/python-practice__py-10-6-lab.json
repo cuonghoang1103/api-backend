@@ -1,0 +1,148 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-10-6-lab",
+  "lesson": {
+    "course": "python",
+    "slug": "py-10-6-lab"
+  },
+  "exercises": [
+    {
+      "title": "Lab: three numbers and a bridge",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 30,
+      "concepts": [
+        "CASE",
+        "window function",
+        "time zone",
+        "reconciliation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The boss adds up all rows, your program counts only what was agreed. The bridge shows him for each reason how much lies between the two numbers. Every row belongs to exactly one line of the bridge.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>open_db(rows)</code> puts the rows <code>(code, at, customer, amount, state)</code> into a SQLite database in memory and returns the connection. Codes are compared without regard to spaces and capital letters.</li>\n  <li>Each row gets the first reason that applies: <code>no amount</code> (<code>None</code>), <code>duplicate</code> (a <strong>readable</strong> row with this code was there before), <code>other month</code> (on a Vietnamese clock, +7 hours), <code>cancelled</code>, otherwise <code>counts</code>.</li>\n  <li><code>bridge(db, month)</code> returns a dict reason → <code>(number of rows, sum of the amounts)</code>, only for reasons that occur. <code>month</code> looks like <code>2026-12</code>.</li>\n  <li><code>numbers(db, month)</code> returns <code>{\"revenue\": …, \"customers\": …, \"late\": …}</code> for the rows that count: sum, number of different known customers, share of <code>late</code> in percent (one decimal; <code>None</code> if no row counts).</li>\n</ul>",
+      "problemHtmlVi": "<p>Sếp cộng mọi dòng, còn chương trình của bạn chỉ tính những gì đã thoả thuận. Cầu nối cho sếp thấy mỗi lý do chiếm bao nhiêu giữa hai con số. Dòng nào cũng thuộc về đúng một dòng của cầu nối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>open_db(rows)</code> đưa các dòng <code>(code, at, customer, amount, state)</code> vào một cơ sở dữ liệu SQLite trong bộ nhớ và trả về kết nối. So mã thì không phân biệt dấu cách và hoa thường.</li>\n  <li>Mỗi dòng nhận lý do đầu tiên đúng: <code>no amount</code> (<code>None</code>), <code>duplicate</code> (trước đó đã có một dòng <strong>đọc được</strong> với mã này), <code>other month</code> (theo đồng hồ Việt Nam, +7 giờ), <code>cancelled</code>, còn lại là <code>counts</code>.</li>\n  <li><code>bridge(db, month)</code> trả về dict lý do → <code>(số dòng, tổng tiền)</code>, chỉ gồm các lý do có xảy ra. <code>month</code> có dạng <code>2026-12</code>.</li>\n  <li><code>numbers(db, month)</code> trả về <code>{\"revenue\": …, \"customers\": …, \"late\": …}</code> cho các dòng được tính: tổng, số khách khác nhau đã biết, tỉ lệ <code>late</code> theo phần trăm (một chữ số lẻ; <code>None</code> nếu không có dòng nào được tính).</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "numbers(open_db(ROWS), \"2026-12\")",
+          "output": "{'revenue': 540, 'customers': 4, 'late': 40.0}",
+          "explanation": "Five rows count: SM-1, SM-2, SM-4, SM-6 and the second SM-7.|||Có năm dòng được tính: SM-1, SM-2, SM-4, SM-6 và dòng SM-7 thứ hai."
+        }
+      ],
+      "hintsJson": [
+        "One <code>CASE</code> that gives each row its verdict, used by both functions.|||Một <code>CASE</code> đưa ra phán quyết cho từng dòng, cả hai hàm cùng dùng.",
+        "<code>strftime('%Y-%m', at, '+7 hours')</code>",
+        "<code>row_number() OVER (PARTITION BY code, amount IS NULL ORDER BY line)</code> numbers readable rows separately.|||<code>row_number() OVER (PARTITION BY code, amount IS NULL ORDER BY line)</code> đánh số riêng các dòng đọc được.",
+        "Doing it in Python with a loop and a set is allowed as well.|||Làm bằng Python với vòng lặp và một set cũng được."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import sqlite3\n\n\ndef open_db(rows):\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE raw (code, at, customer, amount, state)\")\n    db.executemany(\"INSERT INTO raw VALUES (?, ?, ?, ?, ?)\", rows)\n    return db\n\n\ndef bridge(db, month):\n    return {}\n\n\ndef numbers(db, month):\n    total = db.execute(\"SELECT sum(amount) FROM raw\").fetchone()[0]\n    return {\"revenue\": total, \"customers\": 0, \"late\": 0}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import sqlite3\n\nJUDGED = \"\"\"\n    WITH judged AS (\n        SELECT *, CASE\n            WHEN amount IS NULL THEN 'no amount'\n            WHEN row_number() OVER (PARTITION BY code, amount IS NULL\n                                    ORDER BY line) > 1 THEN 'duplicate'\n            WHEN strftime('%Y-%m', at, '+7 hours') <> :month THEN 'other month'\n            WHEN state = 'cancelled' THEN 'cancelled'\n            ELSE 'counts' END AS verdict\n        FROM raw)\"\"\"\n\n\ndef open_db(rows):\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"\"\"CREATE TABLE raw (line INTEGER PRIMARY KEY, code TEXT, at TEXT,\n                  customer TEXT, amount INTEGER, state TEXT) STRICT\"\"\")\n    clean = [(line, code.strip().upper(), at, customer or None, amount, state)\n             for line, (code, at, customer, amount, state) in enumerate(rows, 1)]\n    db.executemany(\"INSERT INTO raw VALUES (?, ?, ?, ?, ?, ?)\", clean)\n    return db\n\n\ndef bridge(db, month):\n    rows = db.execute(JUDGED + \"\"\"\n        SELECT verdict, count(*), coalesce(sum(amount), 0)\n        FROM judged GROUP BY verdict\"\"\", {\"month\": month})\n    return {verdict: (count, amount) for verdict, count, amount in rows}\n\n\ndef numbers(db, month):\n    revenue, customers, late, count = db.execute(JUDGED + \"\"\"\n        SELECT coalesce(sum(amount), 0), count(DISTINCT customer),\n               coalesce(sum(state = 'late'), 0), count(*)\n        FROM judged WHERE verdict = 'counts'\"\"\", {\"month\": month}).fetchone()\n    return {\"revenue\": revenue, \"customers\": customers,\n            \"late\": round(100 * late / count, 1) if count else None}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rule stands in one place, and both answers come from it, so they cannot contradict each other. The sum of the bridge is always the number of the boss; that is the proof he can check with a calculator.</p>",
+      "solutionExplanationHtmlVi": "<p>Luật nằm ở một chỗ, và cả hai câu trả lời đều từ đó mà ra, nên không thể mâu thuẫn. Tổng của cầu nối luôn là con số của sếp; đó là bằng chứng sếp tự kiểm được bằng máy tính bỏ túi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "data.py": "ROWS = [\n    (\"SM-1\", \"2026-11-30T17:30:00Z\", \"K01\", 100, \"delivered\"),\n    (\"SM-2\", \"2026-12-05T03:00:00Z\", \"K02\", 250, \"delivered\"),\n    (\"sm-2 \", \"2026-12-05T03:00:00Z\", \"K02\", 250, \"delivered\"),\n    (\"SM-3\", \"2026-12-10T08:00:00Z\", \"K01\", 80, \"cancelled\"),\n    (\"SM-4\", \"2026-12-31T16:59:59Z\", \"K03\", 120, \"late\"),\n    (\"SM-5\", \"2026-12-31T17:00:00Z\", \"K03\", 500, \"delivered\"),\n    (\"SM-6\", \"2026-12-12T01:00:00Z\", \"\", 40, \"late\"),\n    (\"SM-7\", \"2026-12-15T09:00:00Z\", \"K04\", None, \"delivered\"),\n    (\"SM-7\", \"2026-12-15T09:00:00Z\", \"K04\", 30, \"delivered\"),\n]\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the three numbers",
+              "vi": "ba con số"
+            },
+            "goi": "numbers(open_db(ROWS), \"2026-12\")",
+            "truoc": "from data import ROWS\n",
+            "mongDoi": "{'revenue': 540, 'customers': 4, 'late': 40.0}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the bridge",
+              "vi": "cầu nối"
+            },
+            "goi": "dict(sorted(bridge(open_db(ROWS), \"2026-12\").items()))",
+            "truoc": "from data import ROWS\n",
+            "mongDoi": "{'cancelled': (1, 80), 'counts': (5, 540), 'duplicate': (1, 250), 'no amount': (1, 0), 'other month': (1, 500)}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "every row once, and the number of the boss",
+              "vi": "mỗi dòng một lần, và đúng con số của sếp"
+            },
+            "goi": "(sum(n for n, _ in b.values()), sum(a for _, a in b.values()))",
+            "truoc": "from data import ROWS\nb = bridge(open_db(ROWS), \"2026-12\")",
+            "mongDoi": "(9, 1370)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the first order of January",
+              "vi": "đơn đầu tiên của tháng Một"
+            },
+            "goi": "numbers(open_db(ROWS), \"2027-01\")",
+            "truoc": "from data import ROWS\n",
+            "mongDoi": "{'revenue': 500, 'customers': 1, 'late': 0.0}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no rows at all",
+              "vi": "không có dòng nào"
+            },
+            "goi": "(numbers(open_db([]), \"2026-12\"), bridge(open_db([]), \"2026-12\"))",
+            "mongDoi": "({'revenue': 0, 'customers': 0, 'late': None}, {})",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the first reason counts, also between the rules",
+              "vi": "lấy lý do đầu tiên, cả khi nhiều luật cùng đúng"
+            },
+            "goi": "bridge(open_db([(\"A\", \"2026-12-01T00:00:00Z\", \"K\", 5, \"cancelled\"), (\"a\", \"2026-12-01T00:00:00Z\", \"K\", 5, \"delivered\"), (\"B\", \"2025-12-01T00:00:00Z\", \"K\", 1, \"cancelled\")]), \"2026-12\")",
+            "mongDoi": "{'cancelled': (1, 5), 'duplicate': (1, 5), 'other month': (1, 1)}",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "lab",
+      "mistakesJson": [
+        {
+          "loi": "<code>substr(at, 1, 7)</code>: 30 November 17:30 UTC is already December in Hanoi.|||<code>substr(at, 1, 7)</code>: 17:30 UTC ngày 30/11 ở Hà Nội đã là tháng 12."
+        },
+        {
+          "loi": "The unreadable first SM-7 makes the good one a duplicate.|||Dòng SM-7 đầu không đọc được làm dòng tốt thành trùng."
+        },
+        {
+          "loi": "Two separate <code>WHERE</code> conditions for the two functions: next month one of them is changed and the other is not.|||Hai điều kiện <code>WHERE</code> riêng cho hai hàm: tháng sau sửa cái này mà quên cái kia."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

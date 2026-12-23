@@ -1,0 +1,150 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-10-2-pandas-doc-du-lieu",
+  "lesson": {
+    "course": "python",
+    "slug": "py-10-2-pandas-doc-du-lieu"
+  },
+  "exercises": [
+    {
+      "title": "Load a foreign table and question it",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "read_csv",
+        "dtype",
+        "Int64"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>pandas guesses while reading: <code>007</code> becomes 7, the customer <code>NA</code> disappears, <code>20.000</code> becomes 20. Load the table so that nothing of this happens, and then answer the first questions.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>load(path)</code> returns a DataFrame with exactly the columns <code>code</code>, <code>customer</code>, <code>amount</code>. The file uses <code>,</code> or <code>;</code>, may begin with an invisible mark, and its column names may have other capital letters and spaces.</li>\n  <li><code>code</code> and <code>customer</code> are texts exactly as written, without spaces around them: <code>007</code>, <code>NA</code>, an empty text if nothing stands there.</li>\n  <li><code>amount</code> has the type <code>Int64</code>. <code>135000</code>, <code>135.000</code> and <code>1,250,000</code> are read; everything unclear (<code>12.5</code>, <code>see mail</code>, empty) is missing.</li>\n  <li><code>questions(orders)</code> returns a dict with normal Python values: <code>rows</code>, <code>missing</code> (amounts), <code>twice</code> (codes that were there before), <code>small</code> (codes with an amount below 1000), <code>total</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>pandas vừa đọc vừa đoán: <code>007</code> thành 7, khách <code>NA</code> biến mất, <code>20.000</code> thành 20. Hãy nạp bảng sao cho không chuyện nào xảy ra, rồi trả lời các câu hỏi đầu tiên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>load(path)</code> trả về DataFrame có đúng các cột <code>code</code>, <code>customer</code>, <code>amount</code>. Tệp dùng <code>,</code> hoặc <code>;</code>, có thể mở đầu bằng dấu vô hình, và tên cột có thể viết hoa hay dính dấu cách.</li>\n  <li><code>code</code> và <code>customer</code> là chữ đúng như trong tệp, bỏ dấu cách hai đầu: <code>007</code>, <code>NA</code>, chuỗi rỗng nếu không có gì.</li>\n  <li><code>amount</code> có kiểu <code>Int64</code>. Đọc được <code>135000</code>, <code>135.000</code> và <code>1,250,000</code>; mọi thứ không rõ (<code>12.5</code>, <code>see mail</code>, ô trống) thì là thiếu.</li>\n  <li><code>questions(orders)</code> trả về dict với giá trị Python thường: <code>rows</code>, <code>missing</code> (số tiền thiếu), <code>twice</code> (mã đã có trước đó), <code>small</code> (mã có số tiền dưới 1000), <code>total</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "load(\"hn.csv\").fillna(-1).values.tolist()",
+          "output": "[['007', 'K01', 135000], ['008', 'NA', 45000], ['009', 'K02', -1]]"
+        },
+        {
+          "input": "load(\"dn.csv\").fillna(-1).values.tolist()",
+          "output": "[['SM-1', 'K01', 135000], ['SM-1', 'K01', 1250000], ['SM-3', 'K03', -1], ['SM-4', 'None', -1], ['SM-5', 'K05', 135]]"
+        },
+        {
+          "input": "questions(load(\"dn.csv\"))",
+          "output": "{'rows': 5, 'missing': 2, 'twice': 1, 'small': ['SM-5'], 'total': 1385135}"
+        }
+      ],
+      "hintsJson": [
+        "<code>dtype=str, keep_default_na=False</code>: now nothing is guessed any more.|||<code>dtype=str, keep_default_na=False</code>: giờ thì không còn đoán gì nữa.",
+        "<code>sep=None, engine=\"python\"</code> finds the delimiter by itself.|||<code>sep=None, engine=\"python\"</code> tự tìm ra dấu phân cách.",
+        "<code>column.map(function).astype(\"Int64\")</code>; <code>None</code> becomes “missing”.|||<code>cột.map(hàm).astype(\"Int64\")</code>; <code>None</code> thành “thiếu”."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import pandas as pd\n\n\ndef load(path):\n    return pd.read_csv(path)\n\n\ndef questions(orders):\n    return {\"rows\": len(orders), \"missing\": 0, \"twice\": 0, \"small\": [],\n            \"total\": orders[\"amount\"].sum()}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import pandas as pd\n\nCOLUMNS = [\"code\", \"customer\", \"amount\"]\n\n\ndef amount_of(text):\n    parts = text.replace(\".\", \",\").split(\",\")\n    good = all(p.isdecimal() for p in parts) and all(len(p) == 3 for p in parts[1:])\n    return int(\"\".join(parts)) if good else None\n\n\ndef load(path):\n    raw = pd.read_csv(path, sep=None, engine=\"python\", dtype=str,\n                      keep_default_na=False, encoding=\"utf-8-sig\")\n    raw = raw.rename(columns=lambda name: name.strip().lower())[COLUMNS]\n    raw = raw.apply(lambda column: column.str.strip())\n    raw[\"amount\"] = raw[\"amount\"].map(amount_of).astype(\"Int64\")\n    return raw\n\n\ndef questions(orders):\n    return {\n        \"rows\": len(orders),\n        \"missing\": int(orders[\"amount\"].isna().sum()),\n        \"twice\": int(orders.duplicated(\"code\").sum()),\n        \"small\": orders.loc[orders[\"amount\"] < 1000, \"code\"].tolist(),\n        \"total\": int(orders[\"amount\"].sum()),\n    }\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>First everything as text, then each column by your own rule, then count. The same three steps as with <code>csv</code> in Chapter 5, only with whole columns.</p>",
+      "solutionExplanationHtmlVi": "<p>Trước hết tất cả là chữ, rồi từng cột theo luật của mình, rồi đếm. Vẫn ba bước như với <code>csv</code> ở Chương 5, chỉ khác là làm cả cột.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "pandas"
+        ],
+        "tepDe": {
+          "hn.csv": "code,customer,amount\n007,K01,135000\n008,NA,45000\n009,K02,\n",
+          "dn.csv": "﻿Code; Customer ;Amount\nSM-1;K01;135.000\nSM-1;K01;1,250,000\nSM-3; K03 ;see mail\nSM-4;None;12.5\nSM-5;K05;135\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "load(\"hn.csv\").fillna(-1).values.tolist()",
+            "goi": "load(\"hn.csv\").fillna(-1).values.tolist()",
+            "mongDoi": "[['007', 'K01', 135000], ['008', 'NA', 45000], ['009', 'K02', -1]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "semicolons, invisible mark, names with spaces",
+              "vi": "chấm phẩy, dấu vô hình, tên cột có dấu cách"
+            },
+            "goi": "load(\"dn.csv\").fillna(-1).values.tolist()",
+            "mongDoi": "[['SM-1', 'K01', 135000], ['SM-1', 'K01', 1250000], ['SM-3', 'K03', -1], ['SM-4', 'None', -1], ['SM-5', 'K05', 135]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": "questions(load(\"dn.csv\"))",
+            "goi": "questions(load(\"dn.csv\"))",
+            "mongDoi": "{'rows': 5, 'missing': 2, 'twice': 1, 'small': ['SM-5'], 'total': 1385135}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "type and columns",
+              "vi": "kiểu và các cột"
+            },
+            "goi": "(str(load(\"hn.csv\")[\"amount\"].dtype), list(load(\"extra.csv\").columns))",
+            "tepThem": {
+              "extra.csv": "note,amount,customer,code\nx,5,K,A\n"
+            },
+            "mongDoi": "('Int64', ['code', 'customer', 'amount'])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing at all, and strange groups",
+              "vi": "không có gì, và nhóm số lạ"
+            },
+            "goi": "load(\"odd.csv\").fillna(-1).values.tolist()",
+            "tepThem": {
+              "odd.csv": "code,customer,amount\n,,\"1,25\"\nnull,nan,1.2345\n"
+            },
+            "mongDoi": "[['', '', -1], ['null', 'nan', -1]]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "normal Python values",
+              "vi": "giá trị Python thường"
+            },
+            "goi": "[type(v).__name__ for v in questions(load(\"hn.csv\")).values()]",
+            "mongDoi": "['int', 'int', 'int', 'list', 'int']",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>pd.to_numeric(…, errors=\"coerce\")</code>: <code>135.000</code> becomes 135 without a word.|||<code>pd.to_numeric(…, errors=\"coerce\")</code>: <code>135.000</code> thành 135 mà không nói gì."
+        },
+        {
+          "loi": "Returning numpy numbers: <code>json.dumps</code> refuses them later.|||Trả về số của numpy: sau này <code>json.dumps</code> từ chối."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

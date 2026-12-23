@@ -1,0 +1,165 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-10-3-pandas-bien-doi",
+  "lesson": {
+    "course": "python",
+    "slug": "py-10-3-pandas-bien-doi"
+  },
+  "exercises": [
+    {
+      "title": "The report by region, without losing a dong",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "merge",
+        "groupby",
+        "validate"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>Orders know the city, a second table knows the region of each city. Join, group, and in the end the sum must be the sum of the orders.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>by_region(orders, cities)</code> returns a DataFrame with the columns <code>region</code>, <code>orders</code> (number), <code>total</code>, <code>late_percent</code> (more than 60 minutes, one decimal), largest total first, equal totals by region.</li>\n  <li>Cities are compared without regard to spaces and capital letters. Orders without a city or with an unknown one count for <code>unknown</code>.</li>\n  <li>If a city stands twice in the list (also as <code>hn </code>), the join is refused with a <code>pd.errors.MergeError</code>.</li>\n  <li>The two tables that were handed in are not changed.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đơn hàng biết thành phố, bảng thứ hai biết thành phố thuộc vùng nào. Ghép, gom nhóm, và cuối cùng tổng phải bằng tổng các đơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>by_region(orders, cities)</code> trả về DataFrame có các cột <code>region</code>, <code>orders</code> (số đơn), <code>total</code>, <code>late_percent</code> (quá 60 phút, một chữ số lẻ), tổng lớn đứng trước, bằng nhau thì theo vùng.</li>\n  <li>So thành phố thì không phân biệt dấu cách và hoa thường. Đơn không có thành phố hoặc thành phố lạ thì tính cho <code>unknown</code>.</li>\n  <li>Nếu một thành phố đứng hai lần trong danh sách (kể cả dạng <code>hn </code>) thì từ chối ghép bằng <code>pd.errors.MergeError</code>.</li>\n  <li>Hai bảng đưa vào không bị thay đổi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from data import ORDERS, CITIES, rows\nimport pandas as pd\nrows(by_region(ORDERS, CITIES))",
+          "output": "[['region', 'orders', 'total', 'late_percent'], ['centre', 2, 450, 50.0], ['north', 2, 300, 50.0], ['unknown', 2, 37, 50.0]]"
+        },
+        {
+          "input": "from data import ORDERS, CITIES, rows\nimport pandas as pd\nint(by_region(ORDERS, CITIES)[\"total\"].sum()) == int(ORDERS[\"amount\"].sum())",
+          "output": "True"
+        },
+        {
+          "input": "from data import ORDERS, CITIES, rows\nimport pandas as pd\nby_region(ORDERS, pd.concat([CITIES, pd.DataFrame({\"city\": [\"hn \"], \"region\": [\"south\"]})]))",
+          "output": "MergeError"
+        }
+      ],
+      "hintsJson": [
+        "Make a clean key in both tables first: <code>.str.strip().str.upper()</code>.|||Trước hết tạo khoá sạch ở cả hai bảng: <code>.str.strip().str.upper()</code>.",
+        "<code>how=\"left\", validate=\"many_to_one\"</code>, then <code>fillna(\"unknown\")</code> for the region.|||<code>how=\"left\", validate=\"many_to_one\"</code>, rồi <code>fillna(\"unknown\")</code> cho cột vùng.",
+        "<code>agg(orders=(\"code\", \"size\"), …)</code> gives the columns their names.|||<code>agg(orders=(\"code\", \"size\"), …)</code> đặt tên luôn cho các cột."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def by_region(orders, cities):\n    joined = orders.merge(cities, on=\"city\")\n    return joined.groupby(\"region\", as_index=False)[\"amount\"].sum()\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import pandas as pd\n\n\ndef by_region(orders, cities):\n    left = orders.assign(key=orders[\"city\"].str.strip().str.upper())\n    right = cities.assign(key=cities[\"city\"].str.strip().str.upper())\n    joined = left.merge(right[[\"key\", \"region\"]], on=\"key\", how=\"left\",\n                        validate=\"many_to_one\")\n    joined[\"region\"] = joined[\"region\"].fillna(\"unknown\")\n    joined[\"late\"] = joined[\"minutes\"] > 60\n    report = joined.groupby(\"region\", as_index=False).agg(\n        orders=(\"code\", \"size\"), total=(\"amount\", \"sum\"), late=(\"late\", \"sum\"))\n    report[\"late_percent\"] = (report[\"late\"] / report[\"orders\"] * 100).round(1)\n    report = report.sort_values([\"total\", \"region\"], ascending=[False, True])\n    return report.drop(columns=\"late\").reset_index(drop=True)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>left</code> keeps every order, <code>many_to_one</code> prevents doubling, <code>unknown</code> makes the gap visible in the report instead of hiding it. The three together guarantee that the sums agree.</p>",
+      "solutionExplanationHtmlVi": "<p><code>left</code> giữ lại mọi đơn, <code>many_to_one</code> chặn nhân đôi, <code>unknown</code> làm chỗ trống hiện ra trong báo cáo thay vì giấu đi. Ba thứ cộng lại bảo đảm các tổng khớp nhau.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "goi": [
+          "pandas"
+        ],
+        "tepDe": {
+          "data.py": "import pandas as pd\n\nORDERS = pd.DataFrame({\n    \"code\": [\"SM-1\", \"SM-2\", \"SM-3\", \"SM-4\", \"SM-5\", \"SM-6\"],\n    \"city\": [\"HN\", \"hn \", \"DN\", \"HUE\", None, \"XX\"],\n    \"amount\": [100, 200, 400, 50, 30, 7],\n    \"minutes\": [42, 75, 61, 60, 130, 10]})\nCITIES = pd.DataFrame({\"city\": [\"HN\", \"DN\", \"HUE\"],\n                       \"region\": [\"north\", \"centre\", \"centre\"]})\n\n\ndef rows(table):\n    return [list(table.columns), *table.astype(object).values.tolist()]\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "rows(by_region(ORDERS, CITIES))",
+            "goi": "rows(by_region(ORDERS, CITIES))",
+            "truoc": "from data import ORDERS, CITIES, rows\nimport pandas as pd",
+            "mongDoi": "[['region', 'orders', 'total', 'late_percent'], ['centre', 2, 450, 50.0], ['north', 2, 300, 50.0], ['unknown', 2, 37, 50.0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no money lost",
+              "vi": "không rơi mất tiền"
+            },
+            "goi": "int(by_region(ORDERS, CITIES)[\"total\"].sum()) == int(ORDERS[\"amount\"].sum())",
+            "truoc": "from data import ORDERS, CITIES, rows\nimport pandas as pd",
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a city that stands there twice",
+              "vi": "thành phố đứng hai lần"
+            },
+            "goi": "by_region(ORDERS, pd.concat([CITIES, pd.DataFrame({\"city\": [\"hn \"], \"region\": [\"south\"]})]))",
+            "truoc": "from data import ORDERS, CITIES, rows\nimport pandas as pd",
+            "nem": "MergeError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the tables stay as they were",
+              "vi": "hai bảng giữ nguyên"
+            },
+            "goi": "(list(ORDERS.columns), list(CITIES.columns), ORDERS[\"city\"].fillna(\"-\").tolist())",
+            "truoc": "from data import ORDERS, CITIES, rows\nimport pandas as pd\nby_region(ORDERS, CITIES)",
+            "mongDoi": "(['code', 'city', 'amount', 'minutes'], ['city', 'region'], ['HN', 'hn ', 'DN', 'HUE', '-', 'XX'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "largest total first",
+              "vi": "tổng lớn đứng trước"
+            },
+            "goi": "by_region(ORDERS.assign(amount=[1, 1, 5, 5, 50, 50]), CITIES)[\"region\"].tolist()",
+            "truoc": "from data import ORDERS, CITIES, rows\nimport pandas as pd",
+            "mongDoi": "['unknown', 'centre', 'north']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "equal totals: by region",
+              "vi": "tổng bằng nhau: theo vùng"
+            },
+            "goi": "rows(by_region(ORDERS.assign(amount=1), CITIES))",
+            "truoc": "from data import ORDERS, CITIES, rows\nimport pandas as pd",
+            "an": true,
+            "mongDoi": "[['region', 'orders', 'total', 'late_percent'], ['centre', 2, 2, 50.0], ['north', 2, 2, 50.0], ['unknown', 2, 2, 50.0]]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a region without orders does not appear",
+              "vi": "vùng không có đơn thì không hiện"
+            },
+            "goi": "rows(by_region(ORDERS.head(1), CITIES))",
+            "truoc": "from data import ORDERS, CITIES, rows\nimport pandas as pd",
+            "mongDoi": "[['region', 'orders', 'total', 'late_percent'], ['north', 1, 100, 0.0]]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A plain <code>merge</code>: unknown cities fall out, and nobody notices.|||<code>merge</code> trơn: thành phố lạ rơi ra, mà không ai hay."
+        },
+        {
+          "loi": "Cleaning only one of the two keys.|||Chỉ làm sạch một trong hai khoá."
+        },
+        {
+          "loi": "<code>orders[\"city\"] = …</code>: the table of the caller is changed.|||<code>orders[\"city\"] = …</code>: làm đổi bảng của nơi gọi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

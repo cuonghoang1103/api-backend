@@ -1,0 +1,151 @@
+{
+  "trackSlug": "python-practice",
+  "moduleSlug": "py-10-5-sql",
+  "lesson": {
+    "course": "python",
+    "slug": "py-10-5-sql"
+  },
+  "exercises": [
+    {
+      "title": "A small store of orders",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "sqlite3",
+        "parameters",
+        "transaction",
+        "upsert"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "python"
+      ],
+      "problemHtml": "<p>The night job writes orders into a database, sometimes twice, sometimes with a broken one in the middle. Write the class that stands between Python and SQL.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>Store(path)</code> opens or creates the SQLite file; it can be used with <code>with</code> and closes itself. After a restart everything is still there.</li>\n  <li><code>save(orders)</code> takes a list of dicts <code>code</code>, <code>city</code>, <code>amount</code>. New codes are inserted, known ones updated. It returns how many rows were really new or changed.</li>\n  <li>An amount that is 0, negative, missing or a text is refused by the database (<code>sqlite3.IntegrityError</code>), and then <strong>nothing</strong> of this list is stored.</li>\n  <li><code>totals(cities=None)</code> returns a dict city → sum, sorted by city, for all or only for the given cities. An empty list gives an empty dict. City names may contain anything, also <code>'</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Việc chạy đêm ghi đơn vào cơ sở dữ liệu, có khi chạy hai lần, có khi có một đơn hỏng nằm giữa. Hãy viết class đứng giữa Python và SQL.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>Store(path)</code> mở hoặc tạo tệp SQLite; dùng được với <code>with</code> và tự đóng. Khởi động lại thì mọi thứ vẫn còn.</li>\n  <li><code>save(orders)</code> nhận list các dict <code>code</code>, <code>city</code>, <code>amount</code>. Mã mới thì thêm, mã đã có thì cập nhật. Trả về số dòng thật sự mới hoặc thật sự đổi.</li>\n  <li>Số tiền bằng 0, âm, thiếu hoặc là chữ thì bị cơ sở dữ liệu từ chối (<code>sqlite3.IntegrityError</code>), và khi đó <strong>không</strong> dòng nào trong danh sách được lưu.</li>\n  <li><code>totals(cities=None)</code> trả về dict thành phố → tổng, sắp theo thành phố, cho tất cả hoặc chỉ các thành phố được nêu. List rỗng cho dict rỗng. Tên thành phố có thể chứa bất cứ gì, kể cả <code>'</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "A = {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 100}\nB = {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 200}\ns = Store(\"o.db\")\nfirst, second = s.save([A, B]), s.save([A, B])\nthird = s.save([{**A, \"amount\": 150}, B])\n(first, second, third, s.totals())",
+          "output": "(2, 0, 1, {'DN': 200, 'HN': 150})"
+        },
+        {
+          "input": "A = {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 100}\nB = {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 200}\nwith Store(\"o.db\") as s:\n    s.save([A])\nagain = Store(\"o.db\")\nagain.totals()",
+          "output": "{'HN': 100}"
+        },
+        {
+          "input": "A = {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 100}\nB = {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 200}\nimport sqlite3\ns = Store(\"o.db\")\ns.save([B])\nrefused = 0\nfor bad in (0, -5, None, \"abc\"):\n    try:\n        s.save([A, {**B, \"code\": \"X\", \"amount\": bad}])\n    except sqlite3.IntegrityError:\n        refused += 1\n(refused, s.totals())",
+          "output": "(4, {'DN': 200})"
+        }
+      ],
+      "hintsJson": [
+        "<code>with self.db:</code> around the <code>executemany</code>: an error in the middle takes everything back.|||<code>with self.db:</code> bọc quanh <code>executemany</code>: lỗi ở giữa thì mọi thứ được rút lại.",
+        "<code>CREATE TABLE IF NOT EXISTS … CHECK (amount &gt; 0)) STRICT</code>: let the database keep the rules.|||<code>CREATE TABLE IF NOT EXISTS … CHECK (amount &gt; 0)) STRICT</code>: để cơ sở dữ liệu giữ luật.",
+        "<code>ON CONFLICT (code) DO UPDATE … WHERE …</code> leaves unchanged rows alone; <code>rowcount</code> then counts only real changes.|||<code>ON CONFLICT (code) DO UPDATE … WHERE …</code> để yên dòng không đổi; khi đó <code>rowcount</code> chỉ đếm thay đổi thật.",
+        "<code>\", \".join(\"?\" * len(values))</code> makes the question marks for <code>IN</code>.|||<code>\", \".join(\"?\" * len(values))</code> tạo các dấu hỏi cho <code>IN</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import sqlite3\n\n\nclass Store:\n    def __init__(self, path):\n        self.db = sqlite3.connect(path)\n        self.db.execute(\"CREATE TABLE orders (code, city, amount)\")\n\n    def save(self, orders):\n        for o in orders:\n            code, city, amount = o[\"code\"], o[\"city\"], o[\"amount\"]\n            self.db.execute(\n                f\"INSERT INTO orders VALUES ('{code}', '{city}', {amount})\")\n\n    def totals(self, cities=None):\n        sql = \"SELECT city, sum(amount) FROM orders GROUP BY city\"\n        return dict(self.db.execute(sql))\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import sqlite3\n\n\nclass Store:\n    def __init__(self, path):\n        self.db = sqlite3.connect(path, autocommit=False)\n        with self.db:\n            self.db.execute(\"\"\"CREATE TABLE IF NOT EXISTS orders (\n                code TEXT PRIMARY KEY, city TEXT NOT NULL,\n                amount INTEGER NOT NULL CHECK (amount > 0)) STRICT\"\"\")\n\n    def save(self, orders):\n        with self.db:\n            return self.db.executemany(\"\"\"\n                INSERT INTO orders VALUES (:code, :city, :amount)\n                ON CONFLICT (code) DO UPDATE\n                SET city = excluded.city, amount = excluded.amount\n                WHERE (city, amount) IS NOT (excluded.city, excluded.amount)\"\"\",\n                                       orders).rowcount\n\n    def totals(self, cities=None):\n        sql, values = \"SELECT city, sum(amount) FROM orders\", list(cities or [])\n        if cities is not None:\n            sql += f\" WHERE city IN ({', '.join('?' * len(values))})\"\n        return dict(self.db.execute(sql + \" GROUP BY city ORDER BY city\", values))\n\n    def close(self):\n        self.db.close()\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *error):\n        self.close()\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The database checks, sorts, adds and takes back; Python only passes values along. That is why the class is so short, and why it also holds when two programs write at the same time.</p>",
+      "solutionExplanationHtmlVi": "<p>Cơ sở dữ liệu lo việc kiểm, sắp, cộng và hoàn tác; Python chỉ chuyển giá trị. Vì vậy class này ngắn, và vì vậy nó vẫn đúng khi hai chương trình cùng ghi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": "(first, second, third, s.totals())",
+            "goi": "(first, second, third, s.totals())",
+            "truoc": "A = {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 100}\nB = {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 200}\ns = Store(\"o.db\")\nfirst, second = s.save([A, B]), s.save([A, B])\nthird = s.save([{**A, \"amount\": 150}, B])",
+            "mongDoi": "(2, 0, 1, {'DN': 200, 'HN': 150})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after a restart",
+              "vi": "sau khi khởi động lại"
+            },
+            "goi": "again.totals()",
+            "truoc": "A = {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 100}\nB = {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 200}\nwith Store(\"o.db\") as s:\n    s.save([A])\nagain = Store(\"o.db\")",
+            "mongDoi": "{'HN': 100}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one broken order: nothing of the list",
+              "vi": "một đơn hỏng: không lưu gì của danh sách"
+            },
+            "goi": "(refused, s.totals())",
+            "truoc": "A = {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 100}\nB = {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 200}\nimport sqlite3\ns = Store(\"o.db\")\ns.save([B])\nrefused = 0\nfor bad in (0, -5, None, \"abc\"):\n    try:\n        s.save([A, {**B, \"code\": \"X\", \"amount\": bad}])\n    except sqlite3.IntegrityError:\n        refused += 1",
+            "mongDoi": "(4, {'DN': 200})"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "chosen cities, an attack, an empty list",
+              "vi": "chọn thành phố, một đòn tấn công, list rỗng"
+            },
+            "goi": "(s.totals([\"HN\", \"Hue'); DROP TABLE orders; --\"]), s.totals([]), s.totals([\"nowhere\"]))",
+            "truoc": "A = {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 100}\nB = {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 200}\ns = Store(\"o.db\")\ns.save([A, B])",
+            "mongDoi": "({'HN': 100}, {}, {})",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a name with both kinds of quotation marks",
+              "vi": "tên có cả hai loại dấu nháy"
+            },
+            "goi": "(s.totals(), s.totals([name]))",
+            "truoc": "A = {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 100}\nB = {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 200}\ns = Store(\"o.db\")\nname = \"Cư M'gar \\\"new\\\"\"\ns.save([{**A, \"city\": name}, B])",
+            "mongDoi": "({'Cư M\\'gar \"new\"': 100, 'DN': 200}, {'Cư M\\'gar \"new\"': 100})",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "closed at the end of with, also after an error",
+              "vi": "hết with thì đóng, kể cả khi có lỗi"
+            },
+            "goi": "closed",
+            "truoc": "A = {\"code\": \"SM-1\", \"city\": \"HN\", \"amount\": 100}\nB = {\"code\": \"SM-2\", \"city\": \"DN\", \"amount\": 200}\nimport sqlite3\ntry:\n    with Store(\"o.db\") as s:\n        raise KeyError(\"x\")\nexcept KeyError:\n    pass\ntry:\n    s.db.execute(\"SELECT 1\")\n    closed = False\nexcept sqlite3.ProgrammingError:\n    closed = True",
+            "mongDoi": "True",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "An f-string with the values: the first O'Brien stops the job, the first attacker empties the table.|||f-string có giá trị: ông O'Brien đầu tiên làm dừng chương trình, kẻ tấn công đầu tiên dọn sạch bảng."
+        },
+        {
+          "loi": "<code>INSERT OR REPLACE</code>: works, but reports every row as changed.|||<code>INSERT OR REPLACE</code>: chạy được, nhưng báo dòng nào cũng thay đổi."
+        },
+        {
+          "loi": "<code>if cities:</code> treats the empty list like None and returns everything.|||<code>if cities:</code> coi list rỗng như None và trả về tất cả."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

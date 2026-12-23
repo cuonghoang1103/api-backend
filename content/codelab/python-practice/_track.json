@@ -314,6 +314,36 @@
       "name": "9.6 Move the work out of the loop",
       "level": "INTERMEDIATE",
       "description": "Luyện: The monthly report that takes forty minutes"
+    },
+    {
+      "slug": "py-10-1-numpy-co-ban",
+      "name": "10.1 numpy",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Shapes, axes and windows · A week with gaps, without a loop"
+    },
+    {
+      "slug": "py-10-2-pandas-doc-du-lieu",
+      "name": "10.2 Load without guessing",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Load a foreign table and question it"
+    },
+    {
+      "slug": "py-10-3-pandas-bien-doi",
+      "name": "10.3 Join and group",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: The report by region, without losing a dong"
+    },
+    {
+      "slug": "py-10-5-sql",
+      "name": "10.5 Python and SQL",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: A small store of orders"
+    },
+    {
+      "slug": "py-10-6-lab",
+      "name": "10.6 Lab: numbers with a bridge",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lab: three numbers and a bridge"
     }
   ]
 }

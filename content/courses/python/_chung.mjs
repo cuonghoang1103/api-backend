@@ -128,6 +128,7 @@ export function bai(b) {
     ...(b.tu ? [`<h3>🗂 ${n ? 'Thuật ngữ trong bài' : 'Key terms'}</h3>`, kv(b.tu, n)] : []),
     ...(b.chot ? [`<h3>📌 ${n ? 'Tóm tắt' : 'Summary'}</h3>`, `<ul>\n${b.chot.map((x) => `<li>${md(x[n])}</li>`).join('\n')}\n</ul>`] : []),
     ...(b.nguon ?? []).map(([t, s, u]) => the('🐍', t, s, u, n)),
+    ...(b.lien ?? []).map(([t, s, u]) => the('🔗', t, s, u, n)),   // kiến thức nền đã có ở khoá khác: nhắc ngắn + link, không dạy lại
   ].join('\n');
   return { title: `${b.so} — ${b.ten[0]}|||${b.so} — ${b.ten[1]}`, slug: b.slug, type: 'LESSON', isFreePreview: true, description: b.moTa, content: `\n<div class="ml-en">\n${mot(0)}\n</div>\n<div class="ml-vi">\n${mot(1)}\n</div>\n` };
 }

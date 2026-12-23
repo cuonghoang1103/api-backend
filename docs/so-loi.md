@@ -4666,3 +4666,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `scripts/_vo-ma.mjs › suaVoMa`, áp khi máy sinh đọc bộ slide và danh mục tệp; dữ liệu đã có sửa tại chỗ, alt dựng lại, địa chỉ ảnh giữ nguyên. Các chỗ vỡ mã cố ý trong bài dạy về bảng mã thì để nguyên.
 - **Ảnh hưởng:** 5 tệp nội dung, cần seed mới lên web.
 - **Bài học:** `scripts/vo-ma.test.mjs` quét cả kho FLM; chữ lấy từ tên tệp nén phải qua bước giải vỡ mã.
+
+## 23/12/2026 — Câu hỏi rất dài làm đứng tiến trình máy chủ (REDOSNGONNGU2312)
+- **Triệu chứng:** gửi gia sư một câu dài toàn dấu chấm thì Node bận nhiều giây, mọi yêu cầu khác phải chờ.
+- **Nguyên nhân:** `src/utils/ngonNguCauHoi.ts` dùng `/[.']+$/` trên từng chữ, thời gian tăng theo bình phương độ dài; chốt độ dài câu hỏi lại nằm SAU bước đoán tiếng.
+- **Cách sửa:** chỉ xét 2.000 ký tự đầu, bỏ dấu ở cuối bằng vòng lặp; test đo thời gian với chuỗi 300.000 ký tự.
+- **Ảnh hưởng:** mọi lượt hỏi gia sư bài học; chưa thấy sự cố thật.
+- **Bài học:** chữ do client gửi phải bị cắt trần TRƯỚC regex đầu tiên. Regex dạng `[x]+$` trên chữ dài là bẫy.

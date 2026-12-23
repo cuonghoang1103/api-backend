@@ -40,16 +40,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 16.1 (đóng gói API và web), 9–13 thuộc 16.2 (Compose cho dev và prod), 14–18 thuộc 16.3 (CI, registry và script deploy), 19–25 thuộc 16.4 (tuần đầu trên production: sao lưu và tám sự cố kinh điển). Slide 26 là bản đồ cả khoá cho bài thi cuối; ba slide cuối là những sai lầm hay gặp, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT ghi ngày 24/09/2026 trên một bản thu nhỏ nhưng chạy được của app (Docker Desktop 4.91 trên Mac M1, và Docker Engine 29.6 trên máy Linux cho thí nghiệm bind mount). "GHCR" trong phần diễn tập là một <code>registry:2</code> cục bộ có mật khẩu; workflow GitHub Actions viết đầy đủ và qua bộ soát lỗi nhưng không đẩy lên GitHub — slide nào liên quan đều ghi rõ.</p>
 </div>
 ${gallery('dk-16', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Sáu dịch vụ, hai mạng, một cổng'], [4, 'Ngày 0: Dockerfile nặng 2,2 GB'], [5, 'Quên .dockerignore: engine Prisma của Mac lọt vào'],
-  [6, 'Ba stage: cài → dựng → mang phần chạy đi'], [7, 'Engine Prisma đi theo nơi chạy prisma generate'], [8, 'Trước và sau, không root, dừng 0,14 s'],
-  [9, 'Ba file compose: nền, dev, prod'], [10, 'Hai mạng front/back'], [11, 'Thứ tự khởi động do healthcheck quyết định'],
-  [12, 'Dev: watch 1,8 s và Mailpit'], [13, 'Prod: viết trong YAML, kiểm bằng inspect'],
-  [14, 'Một commit qua sáu trạm'], [15, 'Workflow GitHub Actions'], [16, 'Tag theo commit, một tag hai kiến trúc'],
-  [17, 'deploy.sh: kéo → lên → kiểm → quay lui'], [18, 'Bản hỏng lên, 20 giây sau đã quay lui'],
-  [19, 'Sao lưu có khôi phục thử'], [20, 'Tám sự cố kinh điển'], [21, 'Hai kiểu chết: 137 và 1'],
-  [22, 'Sửa cấu hình bằng mv'], [23, 'ports: và mạng internal'], [24, '.env và múi giờ UTC'], [25, 'Đĩa đầy: đo trước khi dọn'],
-  [26, 'Cả khoá trong sáu cụm'], [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh'], [29, 'Thực hành chương 16'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Six services, two networks, exactly ONE port open to the outside', 'Sáu dịch vụ, hai mạng, một cổng']], [4, ['Day 0: a “just make it run” Dockerfile weighs 2.2 GB', 'Ngày 0: Dockerfile nặng 2,2 GB']], [5, ['No .dockerignore: the Mac\'s Prisma engine gets into the container', 'Quên .dockerignore: engine Prisma của Mac lọt vào']],
+  [6, ['Three stages: install → build → take only what runs', 'Ba stage: cài → dựng → mang phần chạy đi']], [7, ['The Prisma engine depends on where prisma generate ran', 'Engine Prisma đi theo nơi chạy prisma generate']], [8, ['Before and after: 3–8 times smaller, no root, stops in 0.14 s', 'Trước và sau, không root, dừng 0,14 s']],
+  [9, ['Three compose files: a shared base, dev loads itself, prod is called by name', 'Ba file compose: nền, dev, prod']], [10, ['Two networks: nginx cannot see db, db cannot reach the Internet', 'Hai mạng front/back']], [11, ['Healthchecks decide the startup order, not the order in the file', 'Thứ tự khởi động do healthcheck quyết định']],
+  [12, ['Dev: save a file → the API runs the new code after 1.8 seconds; mail goes to Mailpit', 'Dev: watch 1,8 s và Mailpit']], [13, ['Prod: write it once in compose.prod.yaml, verify with docker inspect', 'Prod: viết trong YAML, kiểm bằng inspect']],
+  [14, ['A commit reaches production through six stations', 'Một commit qua sáu trạm']], [15, ['The workflow: build two architectures with cache, then call exactly one script on the VPS', 'Workflow GitHub Actions']], [16, ['Tag by commit: one tag, two architectures, and always a way back', 'Tag theo commit, một tag hai kiến trúc']],
+  [17, ['deploy.sh: pull → up → check → on failure return to the old tag', 'deploy.sh: kéo → lên → kiểm → quay lui']], [18, ['A broken version goes up; less than 20 seconds later the old one is running again', 'Bản hỏng lên, 20 giây sau đã quay lui']],
+  [19, ['A backup is worth something only after a successful test restore', 'Sao lưu có khôi phục thử']], [20, ['Eight classic incidents: which symptom, and which command to type first', 'Tám sự cố kinh điển']], [21, ['Two ways to die: 137 was KILLED, 1 exited by itself', 'Hai kiểu chết: 137 và 1']],
+  [22, ['Editing a config file with mv: reload “succeeds” and nothing changes', 'Sửa cấu hình bằng mv']], [23, ['ports: with no IP opens to EVERY network, unless the service is only on an internal one', 'ports: và mạng internal']], [24, ['.env is only for Compose to interpolate; containers live on UTC by default', '.env và múi giờ UTC']], [25, ['Disk full: measure first, clean selectively, and never -a on a server in a panic', 'Đĩa đầy: đo trước khi dọn']],
+  [26, ['The whole course in six groups; the final exam covers all six evenly', 'Cả khoá trong sáu cụm']], [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Chapter 16 practice', 'Thực hành chương 16']],
 ])}
 `,
     },

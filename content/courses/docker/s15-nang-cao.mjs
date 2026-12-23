@@ -39,16 +39,16 @@ export default {
 <p>Slide 3–8 thuộc Bài 15.1 (BuildKit vượt mức cơ bản), 9–14 thuộc 15.2 (bảo mật sâu hơn: root, rootless, Podman), 15–20 thuộc 15.3 (Docker Swarm) và 21–26 thuộc 15.4 (từ Compose tới Kubernetes). Ba slide cuối là những sai lầm hay gặp của chương, bảng tra nhanh và một buổi thực hành 45 phút. Mọi terminal trên slide là output THẬT, ghi ngày 24/09/2026: một máy Mac M1 chạy Docker Desktop 4.91 và một máy Linux (Fedora, Docker Engine 29.6, amd64) được gắn vào builder của máy Mac làm node amd64 thật. Cụm Swarm và cụm Kubernetes đều được dựng riêng cho chương rồi xoá đi.</p>
 </div>
 ${gallery('dk-15', [
-  [1, 'Bìa'], [2, 'Bản đồ chương'],
-  [3, 'Builder riêng, gắn thêm máy thật'], [4, 'Giả lập chậm gấp ~3 lần'], [5, 'bake: một file HCL'],
-  [6, '--secret: dùng được, không nằm lại'], [7, '--ssh và # check=error=true'], [8, 'Attestation: SBOM + provenance'],
-  [9, 'Nhóm docker = root'], [10, 'Rootless: root trong = uid 1000 ngoài'], [11, 'Rootless và userns-remap đổi lấy gì'],
-  [12, 'seccomp và --cap-drop ALL'], [13, 'Podman: không daemon, có pod'], [14, 'Chọn gì khi nào'],
-  [15, 'swarm init: một máy thành cụm'], [16, 'service và routing mesh'], [17, 'Swarm tự dựng lại task'],
-  [18, 'Cập nhật cuốn chiếu và rollback'], [19, 'Secret của Swarm'], [20, 'stack deploy bỏ qua những gì'],
-  [21, 'Compose ↔ Kubernetes'], [22, 'kind: cụm K8s trong một container'], [23, 'Deployment + Service'],
-  [24, 'Tự lành, rollout, Secret base64'], [25, 'Kompose và ba cái hố'], [26, 'Khi nào KHÔNG cần Kubernetes'],
-  [27, 'Sai lầm hay gặp'], [28, 'Bảng tra nhanh'], [29, 'Thực hành chương 15'],
+  [1, ['Cover', 'Bìa']], [2, ['Chapter map', 'Bản đồ chương']],
+  [3, ['Your own builder: BuildKit in a container, with extra real machines attached', 'Builder riêng, gắn thêm máy thật']], [4, ['Emulation is ~3 times slower; a real amd64 node is not', 'Giả lập chậm gấp ~3 lần']], [5, ['bake: one HCL file replaces many long build commands', 'bake: một file HCL']],
+  [6, ['--secret: usable in RUN, never left in the image', '--secret: dùng được, không nằm lại']], [7, ['--ssh lends a key through the agent; --check stops careless Dockerfiles', '--ssh và # check=error=true']], [8, ['Attestations: the SBOM and provenance travel WITH the image', 'Attestation: SBOM + provenance']],
+  [9, ['Anyone in the docker group has root rights on the machine', 'Nhóm docker = root']], [10, ['Rootless: "root" in the container is only uid 1000 outside', 'Rootless: root trong = uid 1000 ngoài']], [11, ['Rootless and userns-remap trade a few limits for safety', 'Rootless và userns-remap đổi lấy gì']],
+  [12, ['seccomp is already on; --cap-drop ALL is tighter still', 'seccomp và --cap-drop ALL']], [13, ['Podman: no daemon, rootless by default, and it has "pods"', 'Podman: không daemon, có pod']], [14, ['What to choose, and when', 'Chọn gì khi nào']],
+  [15, ['Swarm is built into Docker Engine: one command turns machines into a cluster', 'swarm init: một máy thành cụm']], [16, ['A service = "I want 3 copies running"; the routing mesh spreads requests evenly', 'service và routing mesh']], [17, ['Kill a task: swarm rebuilds it, nobody types anything', 'Swarm tự dựng lại task']],
+  [18, ['A rolling update: 150 requests, none dropped', 'Cập nhật cuốn chiếu và rollback']], [19, ['Swarm secrets: a read-only tmpfs file, never an environment variable', 'Secret của Swarm']], [20, ['stack deploy: the compose file stays almost the same, but some keys are IGNORED', 'stack deploy bỏ qua những gì']],
+  [21, ['Each Compose concept has an "older brother" in Kubernetes', 'Compose ↔ Kubernetes']], [22, ['kind: a whole Kubernetes cluster inside ONE container', 'kind: cụm K8s trong một container']], [23, ['Deployment + Service: reading the YAML block by block', 'Deployment + Service']],
+  [24, ['Self-healing, rollout, undo, and a Secret is only base64', 'Tự lành, rollout, Secret base64']], [25, ['Kompose translates the syntax, not the intent', 'Kompose và ba cái hố']], [26, ['When you do NOT need Kubernetes', 'Khi nào KHÔNG cần Kubernetes']],
+  [27, ['Common mistakes', 'Sai lầm hay gặp']], [28, ['Quick reference', 'Bảng tra nhanh']], [29, ['Chapter 15 practice', 'Thực hành chương 15']],
 ])}
 `,
     },

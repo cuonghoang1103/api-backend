@@ -2253,9 +2253,9 @@ def too_many_broken(results: Results) -> int:
     return broken if broken > 0.03 * len(results) else 0
 
 
-def examine(assistant: Assistant, path: str) -> Results:
+def examine(assistant: Assistant, path: str, known=passages) -> Results:
     """⟦for each question: what happened, and at which step it went wrong|||với mỗi câu hỏi: chuyện gì đã xảy ra, và hỏng ở bước nào⟧"""
-    rules = {p.id: p.full for p in passages()}
+    rules = {p.id: p.full for p in known()}
     results: Results = {}
     to_mark = []
     for q in questions(path=path):
@@ -2841,6 +2841,169 @@ if __name__ == "__main__":
         print(f"PROBLEM {origin}: {reason}")
     sys.exit(1 if problems else 0)
 `;
+const INSURANCE_PY = `
+"""⟦The second law: from the gazette, and what later laws changed, to passages.|||Luật thứ hai: từ Công báo, cộng những gì luật sau đã sửa, thành các đoạn.⟧"""
+
+import re
+from dataclasses import dataclass
+from datetime import date, timedelta
+from pathlib import Path
+
+from data import Passage
+from ingest import rule
+from read_pdf import articles, pages
+
+FOLDER = Path("data/insurance")
+SOURCE = "Luật Bảo hiểm xã hội"
+START = "2025-07-01"
+# ⟦[ \\t], not \\s: the next line may begin with a number, too|||[ \\t], không phải \\s: dòng sau cũng có thể mở đầu bằng số⟧
+HEADER = re.compile(
+    r"^\\s*(?:\\d+\\s+)?CÔNG BÁO/Số [\\d +]+/Ngày [\\d-]+(?:[ \\t]+\\d+)?\\s*"
+)
+END = "Luật này được Quốc hội"
+
+
+@dataclass(frozen=True)
+class Change:
+    article: int
+    since: str
+    by: str
+    before: str
+    now: str
+
+
+def changes(text: str) -> list[Change]:
+    result = []
+    for block in text.split("\\n### ")[2:]:
+        head, *lines = block.strip().split("\\n")
+        article, since, by = (x.strip() for x in head.split("|"))
+        before, now = (
+            "\\n".join(x[2:] for x in lines if x.startswith(sign)) for sign in "-+"
+        )
+        result.append(Change(int(article), since, by, before, now))
+    return result
+
+
+def versions(body: str, later: list[Change]) -> dict[str, str]:
+    """⟦first day -> words of this article from then on|||ngày đầu -> chữ của điều này kể từ ngày đó⟧"""
+    result = {START: body}
+    for c in sorted(later, key=lambda c: c.since):
+        last = result[max(result)]
+        # ⟦not found, or found twice: our text is not the one that was changed|||không thấy, hoặc thấy hai lần: chữ của ta không phải bản đã bị sửa⟧
+        if last.count(c.before) != 1:
+            raise ValueError(f"article {c.article}: {c.before[:40]!r} is not there")
+        result[c.since] = last.replace(c.before, c.now)
+    return result
+
+
+def insurance_law(folder: Path = FOLDER) -> list[Passage]:
+    text = "\\n".join(HEADER.sub("", page) for page in pages(folder / "law.pdf"))
+    found = articles(text[: text.rindex(END)])
+    if list(found) != list(range(1, 142)):
+        raise ValueError(f"141 articles expected, {len(found)} found")
+    later = changes((folder / "changes.txt").read_text("utf-8"))
+    result = []
+    for n, body in found.items():
+        words = versions(body, [c for c in later if c.article == n])
+        days = sorted(words)
+        for start, following in zip(days, [*days[1:], ""], strict=True):
+            end = following and date.fromisoformat(following) - timedelta(days=1)
+            result.append(
+                rule(
+                    # ⟦the present version keeps the plain name|||bản đang dùng giữ tên gọn⟧
+                    f"BHXH-{n}-{start[:4]}" if following else f"BHXH-{n}",
+                    SOURCE,
+                    f"Điều {n}. {words[start]}",
+                    valid_from=start,
+                    valid_to=str(end),
+                )
+            )
+    return result
+
+
+def gaps(text: str) -> bool:
+    """⟦do the items of an article count 1, 2, 3 without a hole?|||các khoản có đếm 1, 2, 3 không thủng chỗ nào không?⟧"""
+    numbers = [int(n) for n in re.findall(r"(?m)^(\\d+)\\. ", text)]
+    return numbers != list(range(1, len(numbers) + 1))
+`;
+const TWO_LAWS_PY = `
+"""⟦All documents of the assistant: the code, the handbook, and the second law.|||Mọi tài liệu của trợ lý: bộ luật, sổ tay, và luật thứ hai.⟧"""
+
+from db import connect
+from insurance import insurance_law
+from sync import Readers, everything, prepare, sync
+
+
+def readers() -> Readers:
+    return everything() | {"insurance law": insurance_law}
+
+
+if __name__ == "__main__":
+    with connect() as db:
+        count, problems = sync(db, readers(), prepare(db))
+    print(dict(count))
+    for origin, reason in problems.items():
+        print(f"PROBLEM {origin}: {reason}")
+    raise SystemExit(1 if problems else 0)
+`;
+const WHOLE_PY = `
+"""⟦Search with small pieces, answer with whole articles.|||Tìm bằng mẩu nhỏ, trả lời bằng cả điều luật.⟧"""
+
+from collections import defaultdict
+from collections.abc import Sequence
+from datetime import date
+from typing import NamedTuple
+
+import psycopg
+
+from assistant import Assistant
+
+PARTS = """
+SELECT passage_id, part FROM pieces WHERE passage_id = ANY(%s) ORDER BY 1, 2
+"""
+
+
+class Place(NamedTuple):
+    id: str
+    part: int
+
+
+def whole(db: psycopg.Connection, rows: Sequence, most: int = 8) -> list[Place]:
+    """⟦all pieces of the chosen articles, at most this many together|||mọi mẩu của các điều được chọn, tất cả không quá chừng này⟧"""
+    chosen: defaultdict[str, list[Place]] = defaultdict(list)
+    for row in rows:
+        chosen[row.id].append(Place(row.id, row.part))
+    parts: defaultdict[str, list[Place]] = defaultdict(list)
+    for id, part in db.execute(PARTS, [list(chosen)]):
+        parts[id].append(Place(id, part))
+    room = most - len(rows)
+    result = []
+    for id, found in chosen.items():
+        more = len(parts[id]) - len(found)
+        # ⟦too long for what is left: then only the pieces that were chosen|||dài quá phần còn trống: chỉ lấy những mẩu đã được chọn⟧
+        if more <= room:
+            room -= more
+            found = parts[id]
+        result += found
+    return result
+
+
+class Whole:
+    """⟦takes the place of the retriever inside an assistant|||thế chỗ bộ tìm bên trong trợ lý⟧"""
+
+    def __init__(self, assistant: Assistant) -> None:
+        self.db, self.inner = assistant.db, assistant.retriever
+        self.search = self.inner.search
+
+    def passages(self, text: str, day: date, role: str, **more) -> list[Place]:
+        return whole(self.db, self.inner.passages(text, day, role, **more))
+
+
+def with_whole_articles(db: psycopg.Connection, **more) -> Assistant:
+    assistant = Assistant(db, **more)
+    assistant.retriever = Whole(assistant)
+    return assistant
+`;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
   'get_model.py': { bai: '0.3', ma: GET_MODEL },
@@ -2903,4 +3066,7 @@ export default {
   'night.sql': { bai: '9.5', ma: NIGHT_SQL },
   'night.py': { bai: '9.5', ma: NIGHT_PY },
   'morning.py': { bai: '9.5', ma: MORNING_PY },
+  'insurance.py': { bai: '10.1', ma: INSURANCE_PY },
+  'two_laws.py': { bai: '10.2', ma: TWO_LAWS_PY },
+  'whole.py': { bai: '10.3', ma: WHOLE_PY },
 };

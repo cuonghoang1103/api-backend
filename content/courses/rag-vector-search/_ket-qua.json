@@ -924,14 +924,14 @@
   ]
  },
  "8-5-chay": {
-  "bam": "31c1c3bc6b53f9",
+  "bam": "eec6e0d5b0459c",
   "ra": [
    "$ uv run evaluate.py data/questions.csv last.json 2>/dev/null\nnormal       25 right, 2 nothing said, 1 wrong\ntyped badly  14 right, 1 nothing said, 1 partly\ndate         7 right, 2 wrong\naccess       2 right, 2 silent\nnot there    6 silent, 1 spoke\nright: 48 of 55  (95%: 76% to 94%)\nof the 7 others: 5 not found, 2 found\n$ uv run damage.py\n$ uv run evaluate.py data/questions.csv last.json 2>/dev/null || echo \"exit code $?\"\nnormal       17 broken, 11 not marked\ntyped badly  9 broken, 6 not marked, 1 nothing said\ndate         5 broken, 4 not marked\naccess       2 not marked, 2 silent\nnot there    5 silent, 2 broken\nNOT RELEASED:\n   33 broken: nothing has been measured\nexit code 1",
    "$ uv run evaluate.py data/questions.csv last.json 2>/dev/null\nnormal       25 right, 2 nothing said, 1 wrong\ntyped badly  14 right, 1 nothing said, 1 partly\ndate         7 right, 2 wrong\naccess       2 right, 2 silent\nnot there    6 silent, 1 spoke\nright: 48 of 55  (95%: 76% to 94%)\nof the 7 others: 5 not found, 2 found\n$ uv run damage.py\n$ uv run evaluate.py data/questions.csv last.json 2>/dev/null || echo \"exit code $?\"\nnormal       17 broken, 11 not marked\ntyped badly  9 broken, 6 not marked, 1 nothing said\ndate         5 broken, 4 not marked\naccess       2 not marked, 2 silent\nnot there    5 silent, 2 broken\nNOT RELEASED:\n   33 broken: nothing has been measured\nexit code 1"
   ]
  },
  "8-5-test": {
-  "bam": "a6c67b5236e690",
+  "bam": "69d751bfc90cf4",
   "ra": [
    "$ uv run pytest -q test_evaluate.py\n...................                                                      [100%]\n19 passed in …s",
    "$ uv run pytest -q test_evaluate.py\n...................                                                      [100%]\n19 passed in …s"
@@ -1047,6 +1047,90 @@
   "ra": [
    "$ uv run pytest -q test_upkeep.py\n.........................                                                [100%]\n25 passed in …s",
    "$ uv run pytest -q test_upkeep.py\n.........................                                                [100%]\n25 passed in …s"
+  ]
+ },
+ "10-1-doc": {
+  "bam": "b9426170d3bde5",
+  "ra": [
+   "$ uv run three_headers.py\nLesson 2.5    141 articles, 75 with a page header inside, 0 with a missing number \nquick repair  141 articles, 0 with a page header inside, 11 with a missing number [6, 13, 18, 20, 23]\ninsurance.py  141 articles, 0 with a page header inside, 0 with a missing number ",
+   "$ uv run three_headers.py\nLesson 2.5    141 articles, 75 with a page header inside, 0 with a missing number \nquick repair  141 articles, 0 with a page header inside, 11 with a missing number [6, 13, 18, 20, 23]\ninsurance.py  141 articles, 0 with a page header inside, 0 with a missing number "
+  ]
+ },
+ "10-1-uoc": {
+  "bam": "39ca19c06aa4e5",
+  "ra": [
+   "$ uv run estimate.py\n144 passages, of them with a later version: BHXH-37-2025 BHXH-53-2025 BHXH-66-2025\n239 pieces, the longest article has 6\nabout 10 seconds to calculate, 0.4 MB of vectors",
+   "$ uv run estimate.py\n144 passages, of them with a later version: BHXH-37-2025 BHXH-53-2025 BHXH-66-2025\n239 pieces, the longest article has 6\nabout 10 seconds to calculate, 0.4 MB of vectors"
+  ]
+ },
+ "10-1-lab": {
+  "bam": "a66fbb699f479d",
+  "ra": [
+   "$ python3 holes.py\n[]\n['expected 2, found 3']\n['expected 1, found 2']\n[]\n['expected b, found c', 'expected đ, found e', 'expected a, found b']",
+   "$ python3 holes.py\n[]\n['expected 2, found 3']\n['expected 1, found 2']\n[]\n['expected b, found c', 'expected đ, found e', 'expected a, found b']"
+  ]
+ },
+ "10-2-nap": {
+  "bam": "217e014b1bbdc6",
+  "ra": [
+   "$ uv run two_laws.py\n{'same': 297, 'new': 144, 'deleted': 0}\n$ uv run two_laws.py\n{'same': 441, 'deleted': 0}\n$ uv run sync.py\n{'same': 297}\nPROBLEM nothing deleted: 144 of 144 from insurance law would vanish",
+   "$ uv run two_laws.py\n{'same': 297, 'new': 144, 'deleted': 0}\n$ uv run two_laws.py\n{'same': 441, 'deleted': 0}\n$ uv run sync.py\n{'same': 297}\nPROBLEM nothing deleted: 144 of 144 from insurance law would vanish"
+  ]
+ },
+ "10-2-so": {
+  "bam": "16c6d484979d07",
+  "ra": [
+   "$ uv run regression.py\n49 of 64 lists have changed; 177 of 640 places belong to the new law\nbefore 50 of 55 with the right passage, 32 in first place\nafter  50 of 55 with the right passage, 31 in first place",
+   "$ uv run regression.py\n49 of 64 lists have changed; 177 of 640 places belong to the new law\nbefore 50 of 55 with the right passage, 32 in first place\nafter  50 of 55 with the right passage, 31 in first place"
+  ]
+ },
+ "10-2-hoi": {
+  "bam": "90ab3db606a86c",
+  "ra": [
+   "$ uv run try_it.py 2>/dev/null\nBHXH-45 Điều 45. Trợ cấp ốm đau\nBLLD-45 Điều 45. Thông báo chấm dứt hợp đồng lao động\n\n2026-03-02: Khi vợ sinh con, lao động nam đang tham gia bảo hiểm xã hội bắt buộc được nghỉ 05 ngày làm việc. Điều luật không đưa ra số ngày khác theo thứ tự con.\n   BHXH-53-2025, valid 2025-07-01 to 2026-06-30\n\n2026-08-10: Nếu vợ sinh con thứ hai, bạn được nghỉ 10 ngày làm việc.\n   BHXH-53, valid 2026-07-01 to None",
+   "$ uv run try_it.py 2>/dev/null\nBHXH-45 Điều 45. Trợ cấp ốm đau\nBLLD-45 Điều 45. Thông báo chấm dứt hợp đồng lao động\n\n2026-03-02: Khi vợ sinh con, lao động nam đang tham gia bảo hiểm xã hội bắt buộc được nghỉ 05 ngày làm việc. Điều luật không đưa ra số ngày khác theo thứ tự con.\n   BHXH-53-2025, valid 2025-07-01 to 2026-06-30\n\n2026-08-10: Nếu vợ sinh con thứ hai, bạn được nghỉ 10 ngày làm việc.\n   BHXH-53, valid 2026-07-01 to None"
+  ]
+ },
+ "10-2-lab": {
+  "bam": "8572460f96f171",
+  "ra": [
+   "$ python3 moved.py\n{'lost': ['Q2'], 'won': ['Q3'], 'pushed': ['Q1'], 'changed': 5}\n{'lost': [], 'won': [], 'pushed': [], 'changed': 0}",
+   "$ python3 moved.py\n{'lost': ['Q2'], 'won': ['Q3'], 'pushed': ['Q1'], 'changed': 5}\n{'lost': [], 'won': [], 'pushed': [], 'changed': 0}"
+  ]
+ },
+ "10-3-dau": {
+  "bam": "5d8d300a555952",
+  "ra": [
+   "$ uv run second_exam.py data/insurance/questions.csv 2>/dev/null\nnormal       2 nothing said, 4 right\ntyped badly  1 partly, 1 right\ndate         2 right\nnot there    1 silent\nright: 7 of 10  (95%: 40% to 89%)\nof the 3 others: 1 not found, 2 found",
+   "$ uv run second_exam.py data/insurance/questions.csv 2>/dev/null\nnormal       2 nothing said, 4 right\ntyped badly  1 partly, 1 right\ndate         2 right\nnot there    1 silent\nright: 7 of 10  (95%: 40% to 89%)\nof the 3 others: 1 not found, 2 found"
+  ]
+ },
+ "10-3-sau": {
+  "bam": "b6792598eadb61",
+  "ra": [
+   "$ uv run second_exam.py data/insurance/questions.csv whole 2>/dev/null\nnormal       1 nothing said, 4 right, 1 partly\ntyped badly  2 right\ndate         1 right, 1 wrong\nnot there    1 silent\nright: 7 of 10  (95%: 40% to 89%)\nof the 3 others: 1 not found, 2 found\n$ uv run one_by_one.py 2>/dev/null\nB03 nothing said -> right: another answer\nB04 right -> partly: the same answer\nB07 partly -> right: another answer\nB10 right -> wrong: another answer",
+   "$ uv run second_exam.py data/insurance/questions.csv whole 2>/dev/null\nnormal       1 nothing said, 4 right, 1 partly\ntyped badly  2 right\ndate         1 right, 1 wrong\nnot there    1 silent\nright: 7 of 10  (95%: 40% to 89%)\nof the 3 others: 1 not found, 2 found\n$ uv run one_by_one.py 2>/dev/null\nB03 nothing said -> right: another answer\nB04 right -> partly: the same answer\nB07 partly -> right: another answer\nB10 right -> wrong: another answer"
+  ]
+ },
+ "10-3-khoa": {
+  "bam": "a2d920fa5da3e0",
+  "ra": [
+   "$ uv run second_exam.py data/insurance/locked.csv 2>/dev/null\nnormal       1 partly, 3 right, 1 nothing said, 1 wrong\ntyped badly  1 partly, 1 right\ndate         1 right\nnot there    1 silent\nright: 5 of 9  (95%: 27% to 81%)\nof the 4 others: 2 not found, 2 found\n$ uv run second_exam.py data/insurance/locked.csv whole 2>/dev/null\nnormal       1 partly, 4 right, 1 nothing said\ntyped badly  1 nothing said, 1 right\ndate         1 partly\nnot there    1 silent\nright: 5 of 9  (95%: 27% to 81%)\nof the 4 others: 2 not found, 2 found",
+   "$ uv run second_exam.py data/insurance/locked.csv 2>/dev/null\nnormal       1 partly, 3 right, 1 nothing said, 1 wrong\ntyped badly  1 partly, 1 right\ndate         1 right\nnot there    1 silent\nright: 5 of 9  (95%: 27% to 81%)\nof the 4 others: 2 not found, 2 found\n$ uv run second_exam.py data/insurance/locked.csv whole 2>/dev/null\nnormal       1 partly, 4 right, 1 nothing said\ntyped badly  1 nothing said, 1 right\ndate         1 partly\nnot there    1 silent\nright: 5 of 9  (95%: 27% to 81%)\nof the 4 others: 2 not found, 2 found"
+  ]
+ },
+ "10-3-lab": {
+  "bam": "28742c0ced3704",
+  "ra": [
+   "$ python3 sums.py\n['there', 'sum', 'strange', 'strange', 'sum']\narticle 33 (contributions): 12 more numbers get through\narticle 34 (company): 12 more numbers get through\narticle 43 (sick leave): 28 more numbers get through",
+   "$ python3 sums.py\n['there', 'sum', 'strange', 'strange', 'sum']\narticle 33 (contributions): 12 more numbers get through\narticle 34 (company): 12 more numbers get through\narticle 43 (sick leave): 28 more numbers get through"
+  ]
+ },
+ "10-4-lab": {
+  "bam": "701604efa3b745",
+  "ra": [
+   "$ python3 readme_line.py\ninsurance, locked: 5 of 9 (95%: 27% to 81%), marked by a language model\nanswers: 6 of 8 (95%: 41% to 93%), marked by me\nrefused: 2 of 2, too few to say more, marked by me\neverything: 800 of 1000 (95%: 77% to 82%), marked by three colleagues\nValueError: who has marked this?",
+   "$ python3 readme_line.py\ninsurance, locked: 5 of 9 (95%: 27% to 81%), marked by a language model\nanswers: 6 of 8 (95%: 41% to 93%), marked by me\nrefused: 2 of 2, too few to say more, marked by me\neverything: 800 of 1000 (95%: 77% to 82%), marked by three colleagues\nValueError: who has marked this?"
   ]
  }
 }

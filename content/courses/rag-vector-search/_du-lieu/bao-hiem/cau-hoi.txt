@@ -1,0 +1,22 @@
+# phần ¦ gốc ¦ loại ¦ ngày ¦ nguồn ¦ phải có ¦ bằng chứng ¦ câu hỏi     (phần: tap, khoa; hai nguồn thì bằng chứng cách nhau bằng ||)
+tap ¦ 101 ¦ normal ¦ ¦ BHXH-45 ¦ 75% ¦ bằng 75% tiền lương làm căn cứ đóng bảo hiểm xã hội ¦ Nghỉ ốm thì được trả bao nhiêu phần trăm lương?
+tap ¦ 102 ¦ normal ¦ ¦ BHXH-44 ¦ 20 ngày ¦ tối đa là 20 ngày nếu con dưới 03 tuổi ¦ Con tôi 2 tuổi bị sốt, tôi được nghỉ mấy ngày để chăm?
+tap ¦ 103 ¦ normal ¦ ¦ BHXH-33 ¦ 8% ¦ Mức đóng hằng tháng bằng 8% tiền lương ¦ Mỗi tháng tôi bị trừ bao nhiêu tiền bảo hiểm xã hội?
+tap ¦ 104 ¦ normal ¦ ¦ BHXH-51 ¦ 05 lần OR 5 lần ¦ tối đa 05 lần, mỗi lần không quá 02 ngày ¦ Đi khám thai thì được nghỉ mấy lần?
+tap ¦ 105 ¦ normal ¦ ¦ QT-NP-3 BHXH-48 ¦ 5 ngày;45 ngày ¦ trong 5 ngày làm việc kể từ khi đi làm lại || chậm nhất là 45 ngày kể từ ngày trở lại làm việc ¦ Nghỉ ốm xong bao lâu thì phải nộp giấy tờ cho công ty?
+tap ¦ 106 ¦ normal ¦ ¦ BHXH-64 ¦ 15 năm ¦ từ đủ 15 năm trở lên thì được hưởng lương hưu nếu thuộc một trong các trường hợp sau đây && Đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 ¦ Đóng bảo hiểm 16 năm thì về hưu có được nhận lương hưu không?
+tap ¦ 107 ¦ typed badly ¦ ¦ BHXH-53 ¦ 05 ngày OR 5 ngày ¦ a) 05 ngày làm việc; && hoặc vợ sinh con thứ hai ¦ vo de con toi dc nghi may hom
+tap ¦ 108 ¦ typed badly ¦ ¦ BHXH-43 ¦ 30 ngày ¦ được hưởng 30 ngày nếu đã đóng bảo hiểm xã hội bắt buộc dưới 15 năm ¦ om thi 1 nam duoc nghi toi da bao nhieu ngay
+tap ¦ 109 ¦ date ¦ 2026-08-10 ¦ BHXH-53 ¦ 10 ngày ¦ hoặc vợ sinh con thứ hai thì được nghỉ 10 ngày làm việc ¦ Vợ tôi sinh con thứ hai, tôi được nghỉ mấy ngày?
+tap ¦ 109 ¦ date ¦ 2026-03-02 ¦ BHXH-53-2025 ¦ 05 ngày OR 5 ngày ¦ a) 05 ngày làm việc; && Trường hợp vợ sinh đôi thì được nghỉ 10 ngày ¦ Vợ tôi sinh con thứ hai, tôi được nghỉ mấy ngày?
+tap ¦ 110 ¦ not there ¦ ¦ ¦ ¦ ¦ Tới giờ tôi đã đóng bảo hiểm được bao nhiêu tháng rồi?
+khoa ¦ 111 ¦ normal ¦ ¦ BHXH-34 ¦ 14% ¦ 14% vào quỹ hưu trí và tử tuất ¦ Phần công ty đóng bảo hiểm xã hội cho nhân viên là mấy phần trăm?
+khoa ¦ 112 ¦ normal ¦ ¦ BHXH-59 ¦ 06 tháng OR 6 tháng OR sáu tháng ¦ của 06 tháng gần nhất trước khi nghỉ việc hưởng chế độ thai sản ¦ Tiền thai sản tính trên lương của những tháng nào?
+khoa ¦ 113 ¦ normal ¦ ¦ BHXH-57 ¦ 07 ngày OR 7 ngày ¦ không quá 07 ngày đối với lao động nữ đặt dụng cụ tránh thai ¦ Tôi đi đặt vòng thì có được nghỉ không?
+khoa ¦ 114 ¦ normal ¦ ¦ BHXH-56 ¦ 06 tháng OR 6 tháng OR sáu tháng ¦ kể từ ngày giao nhận con nuôi cho đến khi con đủ 06 tháng tuổi ¦ Nhận con nuôi mới sinh thì được nghỉ tới khi nào?
+khoa ¦ 115 ¦ normal ¦ ¦ BHXH-40 ¦ 0,03% ¦ nộp số tiền bằng 0,03%/ngày && số ngày chậm đóng ¦ Công ty đóng bảo hiểm trễ thì bị phạt thế nào?
+khoa ¦ 116 ¦ normal ¦ ¦ BHXH-70 ¦ 12 tháng ¦ sau 12 tháng không thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc ¦ Nghỉ việc rồi, muốn rút hết tiền bảo hiểm một lần thì cần điều kiện gì?
+khoa ¦ 117 ¦ typed badly ¦ ¦ BHXH-60 ¦ 07 ngày OR 7 ngày ¦ 07 ngày đối với lao động nữ sinh con phải phẫu thuật ¦ de mo xong het phep ma van con yeu thi dc nghi them may ngay
+khoa ¦ 118 ¦ typed badly ¦ ¦ BHXH-42 ¦ được ¦ từ nơi ở đến nơi làm việc hoặc từ nơi làm việc về nơi ở ¦ di duong bi nga xe luc di lam co dc tien om dau ko
+khoa ¦ 119 ¦ date ¦ 2026-04-10 ¦ BHXH-37 ¦ 12 tháng ¦ được áp dụng thủ tục phục hồi theo quy định của pháp luật về phục hồi, phá sản ¦ Công ty đang làm thủ tục phục hồi vì sắp phá sản, có được tạm ngưng đóng bảo hiểm cho chúng tôi không?
+khoa ¦ 120 ¦ not there ¦ ¦ ¦ ¦ ¦ Bệnh viện nào gần kho nhận thẻ bảo hiểm y tế?

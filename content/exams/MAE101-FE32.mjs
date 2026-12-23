@@ -898,7 +898,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>At $x=-3$: left limit $=9-9=0$, and the middle piece gives $f(-3)=0$ — continuous. At $x=1$: middle piece gives $f(1)=1-9=-8$, but the right limit is $3(1)-2=1<br/>e-8$ — discontinuous.</p></div><div class=\"ml-vi\"><p>Tại $x=-3$: giới hạn trái $=9-9=0$, khúc giữa cho $f(-3)=0$ — liên tục. Tại $x=1$: khúc giữa cho $f(1)=1-9=-8$, nhưng giới hạn phải là $3(1)-2=1<br/>e-8$ — gián đoạn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>At $x=-3$: left limit $=9-9=0$, and the middle piece gives $f(-3)=0$ — continuous. At $x=1$: middle piece gives $f(1)=1-9=-8$, but the right limit is $3(1)-2=1\\ne-8$ — discontinuous.</p></div><div class=\"ml-vi\"><p>Tại $x=-3$: giới hạn trái $=9-9=0$, khúc giữa cho $f(-3)=0$ — liên tục. Tại $x=1$: khúc giữa cho $f(1)=1-9=-8$, nhưng giới hạn phải là $3(1)-2=1\\ne-8$ — gián đoạn.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -406,7 +406,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Which software is used to upload the Arduino Sketches to the board?</p></div><div class=\"ml-vi\"><p>Phần mềm nào dùng để nạp Sketch lên board?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE8/q17.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE8/q20.png",
           "options": [
             {
               "text": "Avrgcc|||Avrgcc"

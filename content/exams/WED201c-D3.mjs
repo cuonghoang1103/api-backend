@@ -403,10 +403,10 @@ export default {
               "text": "or|||or"
             },
             {
-              "text": "|||||"
+              "text": "&#124;|||&#124;"
             },
             {
-              "text": "|||||||"
+              "text": "&#124;&#124;|||&#124;&#124;"
             },
             {
               "text": "^|||^"
@@ -1270,16 +1270,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D3/q54.png",
           "options": [
             {
-              "text": "<table>\n  <th> <tr></tr></th>\n  <th><tr></tr></th>\n</table>|||<table>\n  <th> <tr></tr></th>\n  <th><tr></tr></th>\n</table>"
+              "text": "<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;th&gt; &lt;tr&gt;&lt;/tr&gt;&lt;/th&gt;\n  &lt;th&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/th&gt;\n&lt;/table&gt;</code></pre>|||<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;th&gt; &lt;tr&gt;&lt;/tr&gt;&lt;/th&gt;\n  &lt;th&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/th&gt;\n&lt;/table&gt;</code></pre>"
             },
             {
-              "text": "<table>\n  <tr><th></th></tr>\n  <tr><td></td></tr>\n</table>|||<table>\n  <tr><th></th></tr>\n  <tr><td></td></tr>\n</table>"
+              "text": "<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;</code></pre>|||<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;</code></pre>"
             },
             {
-              "text": "<table>\n  <td><tr></tr><tr></tr></td>\n  <td><tr></tr><tr></tr></td>\n</table>|||<table>\n  <td><tr></tr><tr></tr></td>\n  <td><tr></tr><tr></tr></td>\n</table>"
+              "text": "<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;td&gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/td&gt;\n  &lt;td&gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/td&gt;\n&lt;/table&gt;</code></pre>|||<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;td&gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/td&gt;\n  &lt;td&gt;&lt;tr&gt;&lt;/tr&gt;&lt;tr&gt;&lt;/tr&gt;&lt;/td&gt;\n&lt;/table&gt;</code></pre>"
             },
             {
-              "text": "<table>\n  <tr><td></td><td></td></tr>\n  <tr><td></td><td></td></tr>\n</table>|||<table>\n  <tr><td></td><td></td></tr>\n  <tr><td></td><td></td></tr>\n</table>"
+              "text": "<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;</code></pre>|||<pre><code class=\"language-html\">&lt;table&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;</code></pre>"
             }
           ],
           "correctIndexes": [

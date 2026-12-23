@@ -370,7 +370,7 @@ export default {
               "text": "=|||="
             },
             {
-              "text": "|||||||"
+              "text": "&#124;&#124;|||&#124;&#124;"
             },
             {
               "text": "==|||=="
@@ -643,7 +643,13 @@ export default {
               "text": "A\nBB\nCCC\nDDDD\nEEEEE|||A\nBB\nCCC\nDDDD\nEEEEE"
             },
             {
-              "text": "AAAAA\nBBBB\nCCC\n[source image cropped — rest of option B, and options C/D, not captured]|||AAAAA\nBBBB\nCCC\n[ảnh nguồn bị cắt — phần còn lại của đáp án B, và đáp án C/D, không thấy được]"
+              "text": "AAAAA<br>BBBB<br>CCC<br>DD<br>E|||AAAAA<br>BBBB<br>CCC<br>DD<br>E"
+            },
+            {
+              "text": "A<br>AB<br>ABC<br>ABCD<br>ABCDE|||A<br>AB<br>ABC<br>ABCD<br>ABCDE"
+            },
+            {
+              "text": "A<br>AA<br>AAA<br>AAAA<br>AAAAA|||A<br>AA<br>AAA<br>AAAA<br>AAAAA"
             }
           ],
           "correctIndexes": [

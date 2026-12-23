@@ -262,7 +262,7 @@ export default {
           "kind": "MCQ",
           "points": 0.53,
           "prompt": "<div class=\"ml-en\"><p>The slogan &#39;If we do not succeed, we shall die as martyrs&#39; (Không thành công thì cũng thành nhân) was used in which uprising below?</p></div><div class=\"ml-vi\"><p>Khẩu hiệu &quot;Không thành công thì cũng thành nhân&quot; được sử dụng trong cuộc khởi nghĩa nào dưới đây?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q11.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q12.png",
           "options": [
             {
               "text": "Ba Dinh|||Ba Đình"
@@ -286,7 +286,7 @@ export default {
           "kind": "MCQ",
           "points": 0.53,
           "prompt": "<div class=\"ml-en\"><p>Which communist organization was the first to be established in Vietnam?</p></div><div class=\"ml-vi\"><p>Tổ chức cộng sản nào ra đời đầu tiên ở Việt Nam?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q12.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q11.png",
           "options": [
             {
               "text": "Indochinese Communist League|||Đông Dương Cộng sản Liên đoàn"
@@ -358,7 +358,7 @@ export default {
           "kind": "MCQ",
           "points": 0.53,
           "prompt": "<div class=\"ml-en\"><p>What condition created the possibility of open, legal struggle for the Indochinese revolutionary movement in the 1936-1939 period?</p></div><div class=\"ml-vi\"><p>Điều kiện nào tạo ra khả năng đấu tranh công khai, hợp pháp cho phong trào cách mạng Đông Dương giai đoạn 1936 - 1939?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q15.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q16.png",
           "options": [
             {
               "text": "The emergence of capitalism and the risk of the First World War|||Sự xuất hiện chủ nghĩa tư bản và nguy cơ Chiến tranh Thế giới thứ nhất"
@@ -382,7 +382,7 @@ export default {
           "kind": "MCQ",
           "points": 0.53,
           "prompt": "<div class=\"ml-en\"><p>In the research and study methods of the History of the Communist Party of Vietnam course, one must rely on Marxist scientific methodology, while also firmly grasping which doctrine(s) below in order to examine and perceive history objectively, truthfully, and in accordance with its laws?</p></div><div class=\"ml-vi\"><p>Trong phương pháp nghiên cứu, học tập môn học Lịch sử Đảng Cộng sản Việt Nam cần phải dựa trên phương pháp luận khoa học mác-xít, đồng thời phải nắm vững chủ nghĩa nào dưới đây để xem xét và nhận thức lịch sử một cách khách quan, trung thực và đúng quy luật?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q16.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q17.png",
           "options": [
             {
               "text": "Materialism and idealism|||Chủ nghĩa duy vật và chủ nghĩa duy tâm"
@@ -406,7 +406,7 @@ export default {
           "kind": "MCQ",
           "points": 0.53,
           "prompt": "<div class=\"ml-en\"><p>To lay the groundwork for the General Uprising of August 1945, the directive &#39;Japan-France are shooting each other and our actions&#39; set out which policy below?</p></div><div class=\"ml-vi\"><p>Để làm tiền đề cho cuộc Tổng khởi nghĩa Tháng 8/1945, chỉ thị &quot;Nhật - Pháp bắn nhau và hành động của chúng ta&quot; đã đề ra chủ trương nào dưới đây?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q17.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q18.png",
           "options": [
             {
               "text": "Launching the resistance-and-nation-building movement|||Phát động phong trào kháng chiến kiến quốc"
@@ -430,7 +430,7 @@ export default {
           "kind": "MCQ",
           "points": 0.53,
           "prompt": "<div class=\"ml-en\"><p>Conducting discussions and exchanges on issues raised by the lecturer in order to better understand the content of the History of the Communist Party of Vietnam course is called:</p></div><div class=\"ml-vi\"><p>Việc tiến hành thảo luận, trao đổi các vấn đề do giảng viên đưa ra để có thể hiểu rõ hơn nội dung của môn học Lịch sử Đảng Cộng sản Việt Nam thì được gọi là:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q18.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q19.png",
           "options": [
             {
               "text": "Group work method|||Phương pháp làm việc nhóm"
@@ -454,7 +454,7 @@ export default {
           "kind": "MCQ",
           "points": 0.53,
           "prompt": "<div class=\"ml-en\"><p>The task of the Vietnamese revolution defined by our Party during the 1936-1939 period was:</p></div><div class=\"ml-vi\"><p>Nhiệm vụ của cách mạng Việt Nam được Đảng ta xác định trong thời kỳ 1936 - 1939 là:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q19.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/VNR202/PT1v2/q20.png",
           "options": [
             {
               "text": "Confiscating feudal landlords&#39; land to distribute to peasants|||Tịch thu ruộng đất của địa chủ phong kiến chia cho dân cày"

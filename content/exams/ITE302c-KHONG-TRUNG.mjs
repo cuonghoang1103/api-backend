@@ -1588,7 +1588,7 @@ export default {
           "kind": "MCQ",
           "points": 0.081,
           "prompt": "<div class=\"ml-vi\"><p>📄 <b>Chỉ có ở đề FE7</b></p></div><div class=\"ml-en\"><p>📄 <b>Only in paper FE7</b></p></div><div class=\"ml-en\"><p>Which team typically oversees penetration test operations and adherence to the rules of engagement (RoE)?</p></div><div class=\"ml-vi\"><p>Đội nào thường giám sát các hoạt động kiểm tra xâm nhập và việc tuân thủ bộ quy tắc giao ước (RoE)?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q27.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q28.png",
           "options": [
             {
               "text": "Purple team|||Đội tím (Purple team)"
@@ -1612,7 +1612,7 @@ export default {
           "kind": "MCQ",
           "points": 0.081,
           "prompt": "<div class=\"ml-vi\"><p>📄 <b>Chỉ có ở đề FE7</b></p></div><div class=\"ml-en\"><p>📄 <b>Only in paper FE7</b></p></div><div class=\"ml-en\"><p>What is the Turing test used for?</p></div><div class=\"ml-vi\"><p>Phép thử Turing (Turing test) được dùng để làm gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q41.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/ITE302c/FE7-v3/q42.png",
           "options": [
             {
               "text": "To test whether an AI system is availability.|||Để kiểm tra một hệ thống AI có sẵn sàng hay không."

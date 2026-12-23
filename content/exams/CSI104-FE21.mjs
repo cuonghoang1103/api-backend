@@ -1105,7 +1105,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1667,
           "prompt": "<div class=\"ml-en\"><p>An instruction that transfers program control to one or more possible paths is known as</p></div><div class=\"ml-vi\"><p>Một chỉ thị chuyển điều khiển chương trình sang một hoặc nhiều đường đi có thể được gọi là</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSI104/FE21/q47.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSI104/FE21/q48.png",
           "options": [
             {
               "text": "Utility program|||Chương trình tiện ích"
@@ -1132,7 +1132,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1667,
           "prompt": "<div class=\"ml-en\"><p>The enqueue operation ______ an item at the ______ of the queue.</p></div><div class=\"ml-vi\"><p>Phép enqueue ______ một phần tử tại ______ của hàng đợi.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSI104/FE21/q48.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSI104/FE21/q47.png",
           "options": [
             {
               "text": "Delete front|||Xóa ở đầu (front)"

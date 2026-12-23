@@ -145,7 +145,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME31/q6.png",
           "options": [
             {
-              "text": "会いました|||会いました"
+              "text": "会ました|||会ました"
             },
             {
               "text": "貝ました|||貝ました"

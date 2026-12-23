@@ -792,7 +792,7 @@ export default {
               "text": "60|||60"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Compiler error|||Compiler error"
             }
           ],
           "correctIndexes": [
@@ -858,13 +858,13 @@ export default {
               "text": "Huong:40\nBinh:0|||Huong:40\nBinh:0"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Huong:0\nBinh:40|||Huong:0\nBinh:40"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Binh:40\nHuong:0|||Binh:40\nHuong:0"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Binh:0\nHuong:40|||Binh:0\nHuong:40"
             }
           ],
           "correctIndexes": [
@@ -1138,10 +1138,10 @@ export default {
               "text": "(D,7) (C,5) (C,4) (B,3) (A,6)|||(D,7) (C,5) (C,4) (B,3) (A,6)"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "(D,7) (C,4) (C,5) (B,3) (A,6)|||(D,7) (C,4) (C,5) (B,3) (A,6)"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "(A,6) (B,3) (C,5) (C,4) (D,7)|||(A,6) (B,3) (C,5) (C,4) (D,7)"
             }
           ],
           "correctIndexes": [
@@ -1183,13 +1183,13 @@ export default {
               "text": "SV01\tLan\t6.0|||SV01\tLan\t6.0"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Compilation fails|||Biên dịch thất bại"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "Exception is thrown at runtime|||Ném ngoại lệ lúc chạy"
             },
             {
-              "text": "(option not visible in the source screenshot — cut off below the question pane)|||(phương án không hiển thị trong ảnh gốc — bị cắt khỏi khung câu hỏi)"
+              "text": "SV01\tLan\t6|||SV01\tLan\t6"
             }
           ],
           "correctIndexes": [

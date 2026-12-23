@@ -241,7 +241,7 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME18/q10.png",
           "options": [
             {
-              "text": "食いました|||食いました"
+              "text": "会ました|||会ました"
             },
             {
               "text": "兄ました|||兄ました"

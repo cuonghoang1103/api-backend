@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 23/12/2026 — Dữ liệu đề thi — ảnh gắn nhầm câu cả dãy, đáp án sai khoá, phương án trống (DEDULIEU2312)
+- **Triệu chứng:** ảnh dưới câu hỏi là của câu khác (PRO192 FE30 lệch 47 câu, JPD113 D9, SWR302 FE18…); cùng một câu mà hai đề chấm hai đáp án; phương án `||` hoặc "Option A" không có chữ.
+- **Nguyên nhân:** tệp đề đánh số lại câu sau khi bỏ câu trùng nhưng ảnh vẫn gắn theo số cũ; đáp án do nhiều lượt soạn khác nhau; dấu `|||` tách hai thứ tiếng nuốt mất phương án `||`.
+- **Cách sửa:** nhận chữ trong 38.000 ảnh ngay trên máy rồi so với chữ của câu: gắn lại 167, gỡ 14. Đáp án đổi theo bảng hai người giải độc lập, có nguồn, nhật ký ở `_nhat-ky-doi-dap-an.json`. `scripts/_exam-loi-chu.mjs` chặn tái diễn trong exam-check và npm test.
+- **Ảnh hưởng:** khoảng 180 câu sai ảnh, 121 câu sai đáp án, 330 câu lỗi chữ; phải seed lại đề mới có tác dụng.
+- **Bài học:** ảnh phải đi theo mã của câu, không theo số thứ tự; hai đề chấm khác nhau cho cùng một câu là dấu hiệu sai dễ quét nhất.
+
 ### 23/12/2026 — Web (phòng thi) — chữ đậm trong câu trả lời của CuongMini mất hút ở nền sáng
 - **Triệu chứng:** ở khung CuongMini của phòng ôn, nền sáng, mọi chữ in đậm trắng trên nền trắng (tương phản 1,02), tiêu đề từng bước như bị thiếu chữ.
 - **Nguyên nhân:** `ChatMarkdown` tô màu cho nền tối; phải bọc trong `.chat-studio` mới theo sáng tối. `CuongMiniPanel.tsx` gọi thẳng, không bọc.

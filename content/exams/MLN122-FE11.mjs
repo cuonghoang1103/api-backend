@@ -741,7 +741,7 @@ export default {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>Which type of money is understood to be a means of payment whose value or purchasing power as money far exceeds the cost of producing it, or its value if used for another purpose (not as money)?</p></div><div class=\"ml-vi\"><p>Loại tiền nào được hiểu là phương tiện thanh toán mà giá trị hay sức mua của nó với tư cách là tiền vượt xa chi phí sản xuất ra nó hay giá trị của nó khi dùng vào việc khác, chứ không dùng làm tiền?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE11/q33.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE11/q32.png",
           "options": [
             {
               "text": "Conventional (fiat) money|||Tiền quy ước"
@@ -765,7 +765,7 @@ export default {
           "kind": "MCQ",
           "points": 0.17,
           "prompt": "<div class=\"ml-en\"><p>During which period did the second industrial revolution take place?</p></div><div class=\"ml-vi\"><p>Cách mạng công nghiệp lần thứ hai diễn ra trong giai đoạn nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE11/q32.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/FE11/q33.png",
           "options": [
             {
               "text": "From the second half of the 19th century to the early 20th century|||Từ nửa cuối thế kỷ XIX đến đầu thế kỷ XX"

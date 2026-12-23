@@ -793,7 +793,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Evaluating whether a deliverable satisfies customer needs is validation (&#39;the right product&#39;); verification checks conformance to the specification (&#39;the product right&#39;), so it does not fit.</p></div><div class=\"ml-vi\"><p>Đánh giá xem sản phẩm có thoả mãn nhu cầu khách hàng hay không là thẩm định (&quot;đúng sản phẩm&quot;); kiểm chứng lại đối chiếu với đặc tả (&quot;làm sản phẩm cho đúng&quot;), nên không khớp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Evaluating whether a deliverable satisfies customer needs is validation (&#39;the right product&#39;); verification checks conformance to the specification (&#39;the product right&#39;), so it does not fit.</p><p><strong>Note:</strong> The question itself is flawed: the words &quot;is incorrect&quot; do not fit. The sentence is the definition of validation. Verification checks a deliverable against its specification. Papers mark either validation or verification.</p></div><div class=\"ml-vi\"><p>Đánh giá xem sản phẩm có thoả mãn nhu cầu khách hàng hay không là thẩm định (&quot;đúng sản phẩm&quot;); kiểm chứng lại đối chiếu với đặc tả (&quot;làm sản phẩm cho đúng&quot;), nên không khớp.</p><p><strong>Lưu ý:</strong> Bản thân đề có lỗi: chữ &quot;is incorrect&quot; không khớp câu. Nội dung là định nghĩa của validation. Verification là kiểm sản phẩm so với đặc tả. Có đề chấm validation, có đề chấm verification.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -815,9 +815,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Validation only confirms that the documented requirements are the right ones; the act of building the correct solution is a downstream outcome, not part of validation itself.</p></div><div class=\"ml-vi\"><p>Thẩm định chỉ xác nhận rằng các yêu cầu đã ghi là đúng thứ cần có; việc xây dựng giải pháp đúng là kết quả về sau, không phải bản thân hoạt động thẩm định.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Checking that requirements have the desired properties of high-quality requirements is verification: &quot;did we write them right?&quot;. Validation asks &quot;are they the right requirements?&quot;, tracing back to business objectives so that teams build the correct solution. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 17.)</p></div><div class=\"ml-vi\"><p>Kiểm xem yêu cầu có đủ các tính chất của một yêu cầu tốt là verification: &quot;viết có đúng cách không?&quot;. Validation hỏi &quot;có đúng là yêu cầu cần không?&quot;, lần về mục tiêu kinh doanh để nhóm làm ra đúng giải pháp. (Wiegers &amp; Beatty, Software Requirements 3e, chương 17.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1102,7 +1102,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Tracing exposes &#39;orphan&#39; requirements with no parent user/business requirement, revealing gaps or gold-plating.</p></div><div class=\"ml-vi\"><p>Truy vết làm lộ ra các yêu cầu &quot;mồ côi&quot; không có yêu cầu cha ở mức người dùng/nghiệp vụ, qua đó chỉ ra chỗ thiếu hoặc chỗ làm dư.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Tracing exposes &#39;orphan&#39; requirements with no parent user/business requirement, revealing gaps or gold-plating.</p><p><strong>Note:</strong> Papers mark this question differently, and no option matches the book word for word. In the book, a requirement that traces to no business requirement is an extra one (gold plating), not a missing one. Tracing helps certification, but it does not prove that the implementation is correct.</p></div><div class=\"ml-vi\"><p>Truy vết làm lộ ra các yêu cầu &quot;mồ côi&quot; không có yêu cầu cha ở mức người dùng/nghiệp vụ, qua đó chỉ ra chỗ thiếu hoặc chỗ làm dư.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau, và không phương án nào khớp nguyên văn sách. Theo sách, yêu cầu không lần được về business requirement là yêu cầu thừa (gold plating), không phải yêu cầu thiếu. Truy vết giúp việc chứng nhận nhưng không chứng minh phần cài đặt là đúng.</p></div>"
         },
         {
           "kind": "MCQ",

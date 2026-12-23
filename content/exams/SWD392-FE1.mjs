@@ -110,9 +110,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>In the standard classification of architectural views (module views / component-and-connector views / allocation views), the component-and-connector (C&amp;C) view shows the runtime structure of the system — components as runtime entities interacting through connectors — which is the dynamic view. Module hierarchy (A) is the static/decomposition view; physical nodes and interconnections (C) is the allocation/deployment view; objects and messages (D) describes an object-interaction (sequence) diagram, not an architectural view category.</p></div><div class=\"ml-vi\"><p>Trong cách phân loại chuẩn các khung nhìn kiến trúc (module views / component-and-connector views / allocation views), khung nhìn component-and-connector (C&amp;C) thể hiện cấu trúc thời gian chạy của hệ thống — các component là thực thể runtime tương tác qua connector — đây chính là dynamic view. Module hierarchy (A) là khung nhìn tĩnh/phân rã; nodes và interconnections vật lý (C) là khung nhìn allocation/deployment; objects và messages (D) mô tả sequence diagram tương tác đối tượng, không phải một loại khung nhìn kiến trúc.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The dynamic view shows the system while it runs: objects and the messages they exchange. Module hierarchy is the static view, components and connectors form the structural view, and nodes with links form the deployment view. (Gomaa, Software Modeling and Design, chapter 12 exercises.)</p></div><div class=\"ml-vi\"><p>Góc nhìn động cho thấy hệ thống lúc đang chạy: các đối tượng và thông điệp chúng gửi nhau. Cây mô-đun là góc nhìn tĩnh, component và connector là góc nhìn cấu trúc, các nút và liên kết là góc nhìn triển khai. (Bài tập chương 12, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -158,9 +158,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest possible member of a software product line, consisting only of the mandatory kernel classes/features common to every product in the line — no optional, variant, or default classes are included.</p></div><div class=\"ml-vi\"><p>Kernel system là sản phẩm nhỏ nhất có thể có trong một software product line, chỉ gồm các kernel class/feature bắt buộc chung cho mọi sản phẩm trong dòng sản phẩm — không bao gồm bất kỳ class optional, variant hay default nào.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The kernel system is the smallest member of a product line: all kernel classes plus any default classes it cannot run without. Optional classes are what other members add on top. (Gomaa, Software Modeling and Design, chapter 19 exercises.)</p></div><div class=\"ml-vi\"><p>Kernel system là thành viên nhỏ nhất của dòng sản phẩm: mọi lớp kernel cộng những lớp default mà thiếu thì không chạy được. Lớp optional là phần các thành viên khác thêm vào. (Bài tập chương 19, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -326,9 +326,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>A design strategy is a fundamental, generic approach or paradigm (e.g. object-oriented design vs. structured/function-oriented design) that can be applied when designing a system. A graphical/textual description (A) is a design notation; a systematic approach with well-defined steps (C) describes a design method (which combines a notation and a strategy); an overall plan (D) is too vague and overlaps with &#39;design&#39;.</p></div><div class=\"ml-vi\"><p>Design strategy là một ý tưởng/cách tiếp cận tổng quát, nền tảng (ví dụ thiết kế hướng đối tượng so với thiết kế có cấu trúc/hướng chức năng) có thể áp dụng khi thiết kế hệ thống. Mô tả đồ họa/văn bản (A) là design notation; cách tiếp cận có hệ thống với các bước rõ ràng (C) mô tả design method (kết hợp notation và strategy); kế hoạch tổng thể (D) quá mơ hồ và trùng với khái niệm &#39;thiết kế&#39; nói chung.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A strategy is the overall plan and direction for the design. A concept is a fundamental idea, a notation is a graphical or textual description, and a method is a systematic approach. (Gomaa, Software Modeling and Design, chapter 1 exercises.)</p></div><div class=\"ml-vi\"><p>Strategy là kế hoạch và hướng đi chung của việc thiết kế. Ý tưởng nền tảng là concept, cách mô tả bằng hình hoặc chữ là notation, cách làm có hệ thống là method. (Bài tập chương 1, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -566,9 +566,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A coordinator object is a type of control object used to coordinate the interactions among several other objects (typically multiple entity objects) in response to a single external event, deciding which of those objects need to be involved — without necessarily executing a state machine itself. Option B specifically describes a state-dependent control object, a different kind of control object.</p></div><div class=\"ml-vi\"><p>Coordinator object là một loại control object dùng để điều phối sự tương tác giữa nhiều đối tượng khác (thường là nhiều entity object) để đáp ứng một sự kiện bên ngoài, quyết định đối tượng nào cần tham gia — mà không nhất thiết phải tự thực thi một state machine. Đáp án B mô tả cụ thể state-dependent control object, một loại control object khác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A coordinator object is an overall decision maker that decides the order of work for other objects, without a state machine. An object that decides by a state machine is a state-dependent control object. (Gomaa, Software Modeling and Design, chapter 8 exercises.)</p></div><div class=\"ml-vi\"><p>Coordinator object là đối tượng ra quyết định chung, sắp thứ tự việc cho các đối tượng khác mà không cần máy trạng thái. Đối tượng quyết định theo máy trạng thái là state-dependent control object. (Bài tập chương 8, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -830,9 +830,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>An attribute is a named internal property of a class describing a characteristic/data value that each instance of the class holds. &#39;A data item held by a class&#39; (C) is close but less precise, since instances (not the class itself) hold the actual data values; A and D are unrelated/incorrect distractors.</p></div><div class=\"ml-vi\"><p>Attribute là một thuộc tính nội tại có tên của một class, mô tả một đặc điểm/giá trị dữ liệu mà mỗi instance của class đó nắm giữ. &#39;Một mục dữ liệu do class nắm giữ&#39; (C) gần đúng nhưng kém chính xác hơn, vì chính instance (không phải class) mới thực sự giữ giá trị dữ liệu; A và D là các phương án gây nhiễu không chính xác.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An attribute is a data item held by a class, and each object keeps its own value for it. For example, a class Account holds a balance. (Gomaa, Software Modeling and Design, chapter 4 exercises.)</p></div><div class=\"ml-vi\"><p>Attribute là một mục dữ liệu mà lớp nắm giữ, mỗi đối tượng có giá trị riêng. Ví dụ lớp Account giữ balance (số dư). (Bài tập chương 4, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -854,9 +854,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The software life cycle refers to the stages a software product goes through across its entire life, from initial conception through requirements, design, development, deployment, and maintenance, until it is retired — i.e., simply &#39;the life of the software&#39;. Options C and D describe specific development process models (phased or cyclic/iterative approaches), which are choices for how to organize the life cycle, not the definition of the life cycle itself. (Note: this term&#39;s exact textbook wording could not be cross-checked against source slides; reasoned from standard SE definitions.)</p></div><div class=\"ml-vi\"><p>Software life cycle chỉ các giai đoạn mà một sản phẩm phần mềm trải qua trong suốt vòng đời của nó, từ lúc hình thành ý tưởng, qua yêu cầu, thiết kế, phát triển, triển khai, bảo trì, cho đến khi ngừng sử dụng — nói ngắn gọn là &#39;cuộc đời của phần mềm&#39;. Đáp án C và D mô tả các mô hình quy trình phát triển cụ thể (theo giai đoạn hoặc theo chu kỳ/lặp), đây là các lựa chọn về cách tổ chức vòng đời chứ không phải định nghĩa của vòng đời. (Lưu ý: không thể đối chiếu chính xác cách dùng từ trong slide gốc; suy luận dựa trên định nghĩa SE chuẩn.)</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A software life cycle is a phased approach to developing software: requirements, analysis, design, coding, testing. It does not have to repeat in cycles, since the waterfall model is also a life cycle. (Gomaa, Software Modeling and Design, chapter 3 exercises.)</p></div><div class=\"ml-vi\"><p>Vòng đời phần mềm là cách phát triển phần mềm theo từng pha: yêu cầu, phân tích, thiết kế, viết mã, kiểm thử. Nó không nhất thiết phải lặp, mô hình thác nước cũng là một vòng đời. (Bài tập chương 3, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -926,9 +926,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard guideline is to develop one interaction diagram for the main (normal) sequence of a use case, plus additional diagrams for representative alternative sequences (not necessarily every single alternative, which would be excessive) to keep the documentation manageable while covering the important variations.</p></div><div class=\"ml-vi\"><p>Hướng dẫn chuẩn là xây dựng một interaction diagram cho trình tự chính (normal sequence) của use case, cộng thêm các sơ đồ cho các trình tự thay thế mang tính đại diện (không nhất thiết phải là mọi trình tự thay thế, vì như vậy sẽ quá nhiều) để tài liệu vẫn dễ quản lý mà vẫn bao quát được các biến thể quan trọng.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Each use case scenario needs its own object interaction, so you draw the main sequence and every alternative sequence. A sequence left out can hide objects or messages you still need. (Gomaa, Software Modeling and Design, chapter 11 exercises.)</p></div><div class=\"ml-vi\"><p>Mỗi kịch bản của use case có cách các đối tượng trao đổi riêng, nên phải vẽ chuỗi chính và mọi chuỗi thay thế. Bỏ sót một chuỗi là có thể bỏ sót đối tượng hoặc thông điệp. (Bài tập chương 11, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -998,9 +998,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            3
+            0
           ],
-          "explanation": "<div class=\"ml-en\"><p>A control subsystem is required at the system architecture level when there is a need to coordinate/control the execution of other subsystems — mirroring, at the subsystem level, how a control object coordinates other objects within a single subsystem. Controlling internal objects (A) or I/O devices (B) describes control at the object level, not the subsystem level.</p></div><div class=\"ml-vi\"><p>Control subsystem được cần đến ở mức kiến trúc hệ thống khi cần điều phối/điều khiển việc thực thi của các subsystem khác — tương tự, ở mức subsystem, cách một control object điều phối các object khác trong một subsystem đơn lẻ. Điều khiển các object nội bộ (A) hay các thiết bị I/O (B) mô tả sự điều khiển ở mức object, không phải mức subsystem.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A control subsystem controls a given part of the system: it receives input and controls the objects inside it, often with a state machine. Directing other subsystems is the job of a coordinator subsystem. (Gomaa, Software Modeling and Design, chapter 13 exercises.)</p></div><div class=\"ml-vi\"><p>Control subsystem điều khiển một phần của hệ thống: nhận dữ liệu vào và điều khiển các đối tượng bên trong nó, thường bằng máy trạng thái. Điều phối các subsystem khác là việc của coordinator subsystem. (Bài tập chương 13, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1336,7 +1336,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (generically referred to here as &#39;the user&#39;) and the system, treated as a black box — it captures both inputs from and outputs/responses to the actor. It does not reference the internal objects of the system (C, which would break the black-box view), and it is not limited to one-directional inputs only (D).</p></div><div class=\"ml-vi\"><p>Use case mô tả một trình tự tương tác giữa một actor (ở đây gọi chung là &#39;người dùng&#39;) và hệ thống, được xem như một hộp đen — nó bao gồm cả input từ actor lẫn output/phản hồi trả về cho actor. Nó không đề cập đến các đối tượng nội bộ của hệ thống (C, điều này sẽ phá vỡ góc nhìn hộp đen), và nó không chỉ giới hạn ở input một chiều (D).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A use case describes a sequence of interactions between an actor (generically referred to here as &#39;the user&#39;) and the system, treated as a black box — it captures both inputs from and outputs/responses to the actor. It does not reference the internal objects of the system (C, which would break the black-box view), and it is not limited to one-directional inputs only (D).</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 6) gives &quot;between the user and the objects in the system&quot;, but the chapter itself says &quot;between the actor and the system&quot;. A use case treats the system as a black box, so the marked answer follows the chapter.</p></div><div class=\"ml-vi\"><p>Use case mô tả một trình tự tương tác giữa một actor (ở đây gọi chung là &#39;người dùng&#39;) và hệ thống, được xem như một hộp đen — nó bao gồm cả input từ actor lẫn output/phản hồi trả về cho actor. Nó không đề cập đến các đối tượng nội bộ của hệ thống (C, điều này sẽ phá vỡ góc nhìn hộp đen), và nó không chỉ giới hạn ở input một chiều (D).</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 6) chọn &quot;between the user and the objects in the system&quot;, nhưng nội dung chương lại ghi &quot;giữa actor và hệ thống&quot;. Use case xem hệ thống là hộp đen, nên đáp án chấm theo nội dung chương.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1406,9 +1406,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Software modeling, most generally, is the activity of developing models (abstract representations capturing structure and/or behavior) of software. &#39;Designing before coding&#39; (B) is a narrower, sequencing-based description; &#39;developing diagrams&#39; (C) conflates models with just their graphical notation; &#39;developing prototypes&#39; (D) describes a different activity (prototyping) entirely.</p></div><div class=\"ml-vi\"><p>Software modeling, hiểu tổng quát nhất, là hoạt động xây dựng các model (biểu diễn trừu tượng nắm bắt cấu trúc và/hoặc hành vi) của phần mềm. &#39;Thiết kế trước khi code&#39; (B) là mô tả hẹp hơn, mang tính trình tự; &#39;xây dựng các sơ đồ&#39; (C) nhầm lẫn giữa model và ký hiệu đồ họa của nó; &#39;xây dựng prototype&#39; (D) mô tả một hoạt động hoàn toàn khác (làm bản mẫu).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The book defines software modeling as designing software applications before coding. Diagrams and prototypes are things you may produce along the way. &quot;Developing models of software&quot; only repeats the word and is not the marked answer. (Gomaa, Software Modeling and Design, chapter 1 exercises.)</p></div><div class=\"ml-vi\"><p>Sách định nghĩa mô hình hoá phần mềm là thiết kế ứng dụng trước khi viết mã. Sơ đồ và bản mẫu là thứ có thể tạo ra trong lúc làm. &quot;Xây dựng mô hình phần mềm&quot; chỉ nhắc lại chữ trong câu hỏi, không phải đáp án chấm. (Bài tập chương 1, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

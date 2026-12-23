@@ -697,7 +697,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1667,
           "prompt": "<div class=\"ml-en\"><p>The Bootstrap 3 grid system is based on how many columns?</p></div><div class=\"ml-vi\"><p>Hệ thống lưới (grid) của Bootstrap 3 dựa trên bao nhiêu cột?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D6/q30.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/WED201c/D6/q34.png",
           "options": [
             {
               "text": "10|||10"

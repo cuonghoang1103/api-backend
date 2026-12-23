@@ -70,7 +70,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2703,
           "prompt": "<div class=\"ml-en\"><p>The Kanji in brackets [ ] below - how is it read? Choose the correct answer among A, B, C, D<br/>ぎんこうの【前】に ポストが あります。</p></div><div class=\"ml-vi\"><p>Các chữ Hán trong ngoặc [ ] có cách đọc tương ứng như thế nào? Hãy chọn đáp án đúng trong A, B, C, D<br/>ぎんこうの【前】に ポストが あります。</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q3.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q9.png",
           "options": [
             {
               "text": "みぎ|||みぎ"

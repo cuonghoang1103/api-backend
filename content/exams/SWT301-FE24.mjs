@@ -1144,7 +1144,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Most defects originate in the requirements phase, where errors are introduced early and propagate.</p></div><div class=\"ml-vi\"><p>Phần lớn lỗi bắt nguồn từ giai đoạn yêu cầu, nơi sai sót được đưa vào sớm và lan truyền.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Most defects originate in the requirements phase, where errors are introduced early and propagate.</p><p><strong>Note:</strong> Sources differ here. The slides of SWR302 say 56% of faults come from requirements. Some books on software testing point to analysis and design. Papers mark either one.</p></div><div class=\"ml-vi\"><p>Phần lớn lỗi bắt nguồn từ giai đoạn yêu cầu, nơi sai sót được đưa vào sớm và lan truyền.</p><p><strong>Lưu ý:</strong> Các nguồn nói khác nhau. Slide môn SWR302 ghi 56% lỗi đến từ yêu cầu. Một số sách kiểm thử lại chỉ ra giai đoạn phân tích và thiết kế. Có đề chấm ý này, có đề chấm ý kia.</p></div>"
         },
         {
           "kind": "MCQ",

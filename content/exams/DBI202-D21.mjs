@@ -214,7 +214,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>A ____ is a powerful tool for creating and managing large amounts of data efficiently and allowing it to persist over long periods of time, safely</p></div><div class=\"ml-vi\"><p>Một ____ là một công cụ mạnh mẽ để tạo và quản lý lượng lớn dữ liệu một cách hiệu quả, đồng thời cho phép dữ liệu tồn tại lâu dài và an toàn</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q9.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q10.png",
           "options": [
             {
               "text": "DBMS|||DBMS"
@@ -238,7 +238,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is a &quot;join&quot;?</p></div><div class=\"ml-vi\"><p>&quot;Join&quot; là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q10.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q9.png",
           "options": [
             {
               "text": "&#39;join&#39; used to connect two or more tables logically with or without common field(s)|||&#39;join&#39; dùng để kết nối hai hay nhiều bảng một cách logic, có hoặc không có (các) trường chung"
@@ -799,13 +799,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D21/q34.png",
           "options": [
             {
-              "text": "This means aggregate functions return the same value any time they are called by using [text cut off at the edge of the source screenshot] input values|||Nghĩa là các hàm tổng hợp trả về cùng một giá trị mỗi khi được gọi bằng cách dùng [văn bản bị cắt ở mép ảnh chụp màn hình gốc] giá trị đầu vào"
+              "text": "This means aggregate functions return the same value any time they are called by using a specific set of input values|||Nghĩa là hàm tổng hợp trả về cùng một giá trị mỗi lần được gọi với một tập giá trị đầu vào CỤ THỂ, cố định"
             },
             {
-              "text": "This means aggregate functions return the different values each time they are called by using [text cut off at the edge of the source screenshot] of input values|||Nghĩa là các hàm tổng hợp trả về các giá trị khác nhau mỗi khi được gọi bằng cách dùng [văn bản bị cắt ở mép ảnh chụp màn hình gốc] giá trị đầu vào"
+              "text": "This means aggregate functions return the different values each time they are called by using a specific set of input values|||Nghĩa là hàm tổng hợp trả về các giá trị KHÁC NHAU mỗi lần được gọi với cùng một tập giá trị đầu vào cụ thể"
             },
             {
-              "text": "This means aggregate functions return the same value any time they are called by using [text cut off at the edge of the source screenshot] values|||Nghĩa là các hàm tổng hợp trả về cùng một giá trị mỗi khi được gọi bằng cách dùng [văn bản bị cắt ở mép ảnh chụp màn hình gốc] giá trị"
+              "text": "This means aggregate functions return the same value any time they are called by using any set of input values|||Nghĩa là hàm tổng hợp trả về cùng một giá trị mỗi lần được gọi với BẤT KỲ tập giá trị đầu vào nào"
             },
             {
               "text": "None of the others|||Không đáp án nào ở trên"

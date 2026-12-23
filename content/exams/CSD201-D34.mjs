@@ -25,16 +25,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D34/q1.png",
           "options": [
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td>191</td><td>14</td><td>25</td><td>41</td><td></td><td></td><td></td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td>191</td><td>14</td><td>25</td><td>41</td><td></td><td></td><td></td></tr></table>"
+              "text": "<p>(2)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td>41</td><td>14</td><td>25</td><td>191</td><td></td><td></td><td></td></tr></table>"
             },
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td>41</td><td>14</td><td>25</td><td>191</td><td></td><td></td><td></td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td>41</td><td>14</td><td>25</td><td>191</td><td></td><td></td><td></td></tr></table>"
+              "text": "<p>(1)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td>191</td><td>14</td><td>25</td><td>41</td><td></td><td></td><td></td></tr></table>"
             },
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td></td><td>14</td><td>25</td><td></td><td></td><td></td><td></td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td></td><td>14</td><td>25</td><td></td><td></td><td></td><td></td></tr></table>"
+              "text": "<p>(4)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td></td><td>14</td><td>25</td><td></td><td></td><td>191</td><td>41</td></tr></table>"
             },
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td></td><td>14</td><td>25</td><td></td><td></td><td>191</td><td>41</td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td></td><td>14</td><td>25</td><td></td><td></td><td>191</td><td>41</td></tr></table>"
+              "text": "<p>(3)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td>21</td><td>32</td><td></td><td>14</td><td>25</td><td></td><td></td><td></td><td></td></tr></table>"
             }
           ],
           "correctIndexes": [
@@ -49,16 +49,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D34/q2.png",
           "options": [
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>d</td><td></td><td></td><td></td><td>r</td><td>l</td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>d</td><td></td><td></td><td></td><td>r</td><td>l</td></tr></table>"
+              "text": "<p>(2)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>l</td><td>d</td><td></td><td></td><td></td><td>r</td></tr></table>"
             },
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>l</td><td>d</td><td></td><td></td><td></td><td>r</td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>l</td><td>d</td><td></td><td></td><td></td><td>r</td></tr></table>"
+              "text": "<p>(1)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>d</td><td></td><td></td><td></td><td>r</td><td>l</td></tr></table>"
             },
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>r</td><td>l</td><td>d</td><td></td><td></td><td></td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>r</td><td>l</td><td>d</td><td></td><td></td><td></td></tr></table>"
+              "text": "<p>(4)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td></td><td>r</td><td>l</td><td>d</td><td></td><td></td></tr></table>"
             },
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td></td><td>r</td><td>l</td><td>d</td><td></td><td></td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td></td><td>r</td><td>l</td><td>d</td><td></td><td></td></tr></table>"
+              "text": "<p>(3)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>r</td><td>l</td><td>d</td><td></td><td></td><td></td></tr></table>"
             }
           ],
           "correctIndexes": [
@@ -268,16 +268,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D34/q11.png",
           "options": [
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td>63</td><td>74</td><td>94</td><td></td><td>203</td><td></td><td></td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td>63</td><td>74</td><td>94</td><td></td><td>203</td><td></td><td></td></tr></table>"
+              "text": "<p>(2)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td>63</td><td>74</td><td></td><td>94</td><td>203</td><td></td><td></td></tr></table>"
             },
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td>63</td><td>74</td><td></td><td>94</td><td>203</td><td></td><td></td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td>63</td><td>74</td><td></td><td>94</td><td>203</td><td></td><td></td></tr></table>"
+              "text": "<p>(3)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td>63</td><td>74</td><td>94</td><td>203</td><td></td><td></td><td></td></tr></table>"
             },
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td>63</td><td>74</td><td>94</td><td>203</td><td></td><td></td><td></td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td>63</td><td>74</td><td>94</td><td>203</td><td></td><td></td><td></td></tr></table>"
+              "text": "<p>(4)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td>203</td><td></td><td></td><td>63</td><td>74</td><td></td><td></td><td>94</td><td></td><td></td></tr></table>"
             },
             {
-              "text": "<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td>203</td><td></td><td></td><td>63</td><td>74</td><td></td><td></td><td>94</td><td></td><td></td></tr></table>|||<table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td>203</td><td></td><td></td><td>63</td><td>74</td><td></td><td></td><td>94</td><td></td><td></td></tr></table>"
+              "text": "<p>(1)</p><table class=\"exam-table\"><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr><tr><td></td><td></td><td></td><td>63</td><td>74</td><td>94</td><td></td><td>203</td><td></td><td></td></tr></table>"
             }
           ],
           "correctIndexes": [

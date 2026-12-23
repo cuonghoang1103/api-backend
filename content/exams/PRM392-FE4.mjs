@@ -350,9 +350,11 @@ export default {
             }
           ],
           "correctIndexes": [
-            2
+            0,
+            1,
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>An Intent carries action, data (URI), category, type, component, extras, and flags. Data, Action, and Extras are all correct, so &#39;All of the others&#39; is right.</p></div><div class=\"ml-vi\"><p>Một Intent mang theo action, data (URI), category, type, component, extras và flags. Data, Action và Extras đều đúng, nên đáp án là &#39;Tất cả các đáp án còn lại&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An Intent carries an action, data (a URI), extras, plus category, component and flags. URL is not one of its fields. The list in the question holds exactly three real fields: data, action and extras.</p></div><div class=\"ml-vi\"><p>Intent mang action, data (một URI), extras, ngoài ra có category, component và flags. URL không phải một trường của nó. Trong các phương án chỉ có ba trường thật: data, action, extras.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -446,9 +448,10 @@ export default {
             }
           ],
           "correctIndexes": [
+            0,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>GridLayoutManager and LinearLayoutManager are both real RecyclerView layout managers (along with StaggeredGridLayoutManager); &#39;RecyclingManager&#39; and &#39;CircularLayoutManager&#39; don&#39;t exist in the framework. If only one answer is expected, LinearLayoutManager is the most fundamental/default one.</p></div><div class=\"ml-vi\"><p>GridLayoutManager và LinearLayoutManager đều là các layout manager có thật của RecyclerView (cùng với StaggeredGridLayoutManager); &quot;RecyclingManager&quot; và &quot;CircularLayoutManager&quot; không tồn tại trong framework. Nếu chỉ chọn một đáp án, LinearLayoutManager là loại cơ bản/mặc định nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>RecyclerView ships with LinearLayoutManager, GridLayoutManager and StaggeredGridLayoutManager. RecyclingManager and CircularLayoutManager are made-up names.</p></div><div class=\"ml-vi\"><p>RecyclerView có sẵn LinearLayoutManager, GridLayoutManager và StaggeredGridLayoutManager. RecyclingManager và CircularLayoutManager là tên bịa.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -494,9 +497,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            3
           ],
-          "explanation": "<div class=\"ml-en\"><p>Picasso, Volley (via ImageLoader/NetworkImageView), and Glide can all load and display images from the internet with caching; Retrofit is an HTTP client for structured API calls and isn&#39;t itself an image-loading/display library. Picasso is the most commonly cited answer for this.</p></div><div class=\"ml-vi\"><p>Picasso, Volley (qua ImageLoader/NetworkImageView) và Glide đều có thể tải và hiển thị ảnh từ internet kèm cơ chế cache; Retrofit là một HTTP client cho các lời gọi API có cấu trúc, bản thân nó không phải thư viện tải/hiển thị ảnh. Picasso là đáp án được nhắc tới phổ biến nhất cho câu này.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Picasso and Glide are image loading libraries: they download, cache and show a picture in an ImageView. Retrofit turns a REST API into Java methods. Volley can also load an image through NetworkImageView, but the course names only Picasso and Glide.</p></div><div class=\"ml-vi\"><p>Picasso và Glide là thư viện tải ảnh: tải về, lưu đệm rồi hiện lên ImageView. Retrofit biến REST API thành hàm Java. Volley cũng tải được ảnh qua NetworkImageView, nhưng slide môn chỉ nêu Picasso và Glide.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -590,9 +594,10 @@ export default {
             }
           ],
           "correctIndexes": [
+            0,
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>Writing to internal storage (which is where SharedPreferences data is actually stored) doesn&#39;t require any permission, unlike external storage/SD card which historically required WRITE_EXTERNAL_STORAGE.</p></div><div class=\"ml-vi\"><p>Ghi vào bộ nhớ trong (internal storage) — nơi dữ liệu SharedPreferences thực sự được lưu — không cần quyền nào, khác với bộ nhớ ngoài/thẻ SD vốn trước đây cần quyền WRITE_EXTERNAL_STORAGE.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Shared preferences and internal storage both sit in the private folder of the app, so no permission is needed. External storage and the SD card are shared, and the classic model asks for a storage permission there.</p></div><div class=\"ml-vi\"><p>Shared preferences và internal storage đều nằm trong thư mục riêng của ứng dụng nên không phải xin quyền. External storage và thẻ SD là vùng dùng chung, theo mô hình cũ phải xin quyền lưu trữ.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -880,7 +885,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard way is to package data in a Bundle and call Fragment.setArguments(Bundle) before the fragment is attached, then retrieve it later with getArguments().</p></div><div class=\"ml-vi\"><p>Cách chuẩn là đóng gói dữ liệu vào một Bundle và gọi Fragment.setArguments(Bundle) trước khi fragment được attach, sau đó lấy lại bằng getArguments().</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard way is to package data in a Bundle and call Fragment.setArguments(Bundle) before the fragment is attached, then retrieve it later with getArguments().</p><p><strong>Note:</strong> Papers mark this question differently. Sending is done with <code>setArguments(bundle)</code>. <code>getArguments()</code> runs inside the fragment to read the data, and some papers count it too.</p></div><div class=\"ml-vi\"><p>Cách chuẩn là đóng gói dữ liệu vào một Bundle và gọi Fragment.setArguments(Bundle) trước khi fragment được attach, sau đó lấy lại bằng getArguments().</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Gửi dữ liệu là <code>setArguments(bundle)</code>. <code>getArguments()</code> chạy trong fragment để đọc ra, một số đề tính cả ý này.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -976,7 +981,7 @@ export default {
           "correctIndexes": [
             1
           ],
-          "explanation": "<div class=\"ml-en\"><p>In Retrofit, you add a method parameter annotated with @Query(&quot;name&quot;) and Retrofit builds the query string for you.</p></div><div class=\"ml-vi\"><p>Trong Retrofit, bạn thêm một tham số cho phương thức và đánh dấu bằng @Query(&quot;tên&quot;), Retrofit sẽ tự xây dựng chuỗi query cho bạn.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>In Retrofit, you add a method parameter annotated with @Query(&quot;name&quot;) and Retrofit builds the query string for you.</p><p><strong>Note:</strong> Papers mark this question differently. Retrofit accepts both ways: a parameter with <code>@Query</code>, or a fixed query written in the URL of <code>@GET</code>. When only one answer is allowed, choose <code>@Query</code>.</p></div><div class=\"ml-vi\"><p>Trong Retrofit, bạn thêm một tham số cho phương thức và đánh dấu bằng @Query(&quot;tên&quot;), Retrofit sẽ tự xây dựng chuỗi query cho bạn.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Retrofit nhận cả hai cách: tham số có <code>@Query</code>, hoặc ghi query cố định ngay trong URL của <code>@GET</code>. Khi chỉ được chọn một, hãy chọn <code>@Query</code>.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1070,9 +1075,10 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            0,
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>LocalBroadcastManager keeps broadcasts entirely within the sending app&#39;s process (not crossing process boundaries), which is both an efficiency optimization and a security benefit — option A best captures this official description.</p></div><div class=\"ml-vi\"><p>LocalBroadcastManager giữ các broadcast hoàn toàn trong tiến trình của ứng dụng gửi (không vượt qua ranh giới tiến trình), đây vừa là một tối ưu về hiệu năng vừa là lợi ích bảo mật — đáp án A mô tả đúng nhất theo tài liệu chính thức.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>LocalBroadcastManager keeps an intent inside the process of your own app. That brings two effects: it is cheaper, since nothing crosses a process boundary, and it is safer, since other apps can neither read nor send these broadcasts.</p></div><div class=\"ml-vi\"><p>LocalBroadcastManager giữ intent trong đúng tiến trình của ứng dụng. Từ đó có hai tác dụng: nhẹ hơn vì không đi qua ranh giới tiến trình, và an toàn hơn vì ứng dụng khác không đọc cũng không gửi được các broadcast này.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1166,9 +1172,10 @@ export default {
             }
           ],
           "correctIndexes": [
+            1,
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>While most Android app logic is written in Java/Kotlin, portions can be written in C/C++ using the Android NDK (e.g., for performance-critical code).</p></div><div class=\"ml-vi\"><p>Dù phần lớn logic ứng dụng Android được viết bằng Java/Kotlin, vẫn có thể viết một phần ứng dụng bằng C/C++ thông qua Android NDK (ví dụ cho phần cần hiệu năng cao).</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Most Android app code taught in this course is Java, and parts of an app can be written in C/C++ with the Android NDK. The other two statements say the opposite of these facts.</p></div><div class=\"ml-vi\"><p>Phần lớn mã ứng dụng Android trong môn này viết bằng Java, và có thể viết một phần bằng C/C++ nhờ Android NDK. Hai câu còn lại nói ngược với hai điều này.</p></div>"
         },
         {
           "kind": "MCQ",

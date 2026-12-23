@@ -118,7 +118,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What type of communication does the RX and TX pins on the Arduino Uno facilitate?</p></div><div class=\"ml-vi\"><p>Chân RX và TX trên Arduino Uno hỗ trợ loại giao tiếp nào?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE6/q5.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "Power transfer|||Truyền nguồn"
@@ -142,7 +142,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>What is the maximum input voltage limit for an Arduino Uno?</p></div><div class=\"ml-vi\"><p>Giới hạn điện áp ngõ vào tối đa cho Arduino Uno là bao nhiêu?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/IOT102/FE6/q6.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "6-20 V|||6-20 V"

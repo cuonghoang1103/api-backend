@@ -619,7 +619,13 @@ export default {
               "text": "A\nBB\nCCC\nDDDD\nEEEEE|||A\nBB\nCCC\nDDDD\nEEEEE"
             },
             {
-              "text": "AAAAA\nBBBB\nCCC\n[image cut off — options C and D are missing from the source scan]|||AAAAA\nBBBB\nCCC\n[ảnh bị cắt — không thấy được phương án C và D trong bản chụp gốc]"
+              "text": "AAAAA<br>BBBB<br>CCC<br>DD<br>E|||AAAAA<br>BBBB<br>CCC<br>DD<br>E"
+            },
+            {
+              "text": "A<br>AB<br>ABC<br>ABCD<br>ABCDE|||A<br>AB<br>ABC<br>ABCD<br>ABCDE"
+            },
+            {
+              "text": "A<br>AA<br>AAA<br>AAAA<br>AAAAA|||A<br>AA<br>AAA<br>AAAA<br>AAAAA"
             }
           ],
           "correctIndexes": [

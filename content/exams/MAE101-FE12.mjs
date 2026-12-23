@@ -1144,7 +1144,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>The set is independent iff $\\det\\begin{pmatrix}2&m&1\\\\1&0&1\\\\0&1&1\\end{pmatrix}\\ne0$. Expanding: $\\det=-1-m$. Independent when $-1-m\\ne0$, i.e. $m<br/>e-1$.</p></div><div class=\"ml-vi\"><p>Tập độc lập tuyến tính khi và chỉ khi $\\det\\begin{pmatrix}2&m&1\\\\1&0&1\\\\0&1&1\\end{pmatrix}\\ne0$. Khai triển: $\\det=-1-m$. Độc lập khi $-1-m\\ne0$, tức $m<br/>e-1$.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The set is independent iff $\\det\\begin{pmatrix}2&m&1\\\\1&0&1\\\\0&1&1\\end{pmatrix}\\ne0$. Expanding: $\\det=-1-m$. Independent when $-1-m\\ne0$, i.e. $m\\ne-1$.</p></div><div class=\"ml-vi\"><p>Tập độc lập tuyến tính khi và chỉ khi $\\det\\begin{pmatrix}2&m&1\\\\1&0&1\\\\0&1&1\\end{pmatrix}\\ne0$. Khai triển: $\\det=-1-m$. Độc lập khi $-1-m\\ne0$, tức $m\\ne-1$.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1297,7 +1297,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>$au+bv=(b,a+b,a-b)$. For $x=(1,3,-1)$: $b=1,a=2$, but $a-b=1<br/>e-1$ — not in span. For $y=(0,2,3)$: $b=0,a=2$, but $a-b=2\\ne3$ — not in span. Neither vector is in the span, so the correct choice is &#39;All of the other choices are incorrect&#39;.</p></div><div class=\"ml-vi\"><p>$au+bv=(b,a+b,a-b)$. Với $x=(1,3,-1)$: $b=1,a=2$, nhưng $a-b=1<br/>e-1$ — không thuộc span. Với $y=(0,2,3)$: $b=0,a=2$, nhưng $a-b=2\\ne3$ — không thuộc span. Không vectơ nào thuộc span, nên đáp án đúng là &#39;Tất cả các đáp án khác đều sai&#39;.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>$au+bv=(b,a+b,a-b)$. For $x=(1,3,-1)$: $b=1,a=2$, but $a-b=1\\ne-1$ — not in span. For $y=(0,2,3)$: $b=0,a=2$, but $a-b=2\\ne3$ — not in span. Neither vector is in the span, so the correct choice is &#39;All of the other choices are incorrect&#39;.</p></div><div class=\"ml-vi\"><p>$au+bv=(b,a+b,a-b)$. Với $x=(1,3,-1)$: $b=1,a=2$, nhưng $a-b=1\\ne-1$ — không thuộc span. Với $y=(0,2,3)$: $b=0,a=2$, nhưng $a-b=2\\ne3$ — không thuộc span. Không vectơ nào thuộc span, nên đáp án đúng là &#39;Tất cả các đáp án khác đều sai&#39;.</p></div>"
         }
       ]
     }

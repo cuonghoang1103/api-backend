@@ -334,7 +334,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>The standard pattern is: the activity creates a Bundle and calls fragment.setArguments(bundle); the fragment then retrieves it via getArguments() — both halves together make this the complete, correct answer.</p></div><div class=\"ml-vi\"><p>Mẫu chuẩn là: activity tạo một Bundle và gọi fragment.setArguments(bundle); fragment sau đó lấy lại bằng getArguments() — cả hai bước cùng nhau là đáp án đầy đủ và đúng nhất.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The standard pattern is: the activity creates a Bundle and calls fragment.setArguments(bundle); the fragment then retrieves it via getArguments() — both halves together make this the complete, correct answer.</p><p><strong>Note:</strong> Papers mark this question differently. Sending is done with <code>setArguments(bundle)</code>. <code>getArguments()</code> runs inside the fragment to read the data, and some papers count it too.</p></div><div class=\"ml-vi\"><p>Mẫu chuẩn là: activity tạo một Bundle và gọi fragment.setArguments(bundle); fragment sau đó lấy lại bằng getArguments() — cả hai bước cùng nhau là đáp án đầy đủ và đúng nhất.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Gửi dữ liệu là <code>setArguments(bundle)</code>. <code>getArguments()</code> chạy trong fragment để đọc ra, một số đề tính cả ý này.</p></div>"
         },
         {
           "kind": "MCQ",

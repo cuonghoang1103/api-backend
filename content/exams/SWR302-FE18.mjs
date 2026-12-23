@@ -341,9 +341,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            0
+            1
           ],
-          "explanation": "<div class=\"ml-en\"><p>The Business Requirements section opens with Background, which summarizes the rationale, context and history that led to building the product; C and D describe its Business Opportunity and Business Objectives sub-sections.</p></div><div class=\"ml-vi\"><p>Phần Business Requirements mở đầu bằng mục Background — tóm tắt lý do, bối cảnh và lịch sử dẫn tới việc xây dựng sản phẩm; C và D mô tả các mục con Business Opportunity và Business Objectives.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>The section opens with this sentence: business requirements describe the primary benefits the new system will provide to its sponsors, buyers and users. The other statements describe subsections: background, business opportunity and business objectives. (Wiegers &amp; Beatty, Software Requirements 3e, chapter 5.)</p></div><div class=\"ml-vi\"><p>Mục này mở đầu bằng đúng câu đó: business requirements mô tả lợi ích chính mà hệ thống mới mang lại cho nhà tài trợ, người mua và người dùng. Các câu còn lại tả từng mục con: bối cảnh, cơ hội kinh doanh, mục tiêu kinh doanh. (Wiegers &amp; Beatty, Software Requirements 3e, chương 5.)</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1114,7 +1114,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>Which is the final basic activity in the inspection requirement document process?</p></div><div class=\"ml-vi\"><p>Hoạt động cơ bản CUỐI CÙNG trong quy trình thanh tra (inspection) tài liệu yêu cầu là gì?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q49.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q47.png",
           "options": [
             {
               "text": "Initial work product|||Sản phẩm ban đầu"
@@ -1144,7 +1144,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>Which is NOT a good reason to set a use case at high priority to implement?</p></div><div class=\"ml-vi\"><p>Lý do nào KHÔNG phải là lý do hợp lý để đặt một use case ở mức ưu tiên cao?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q50.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q48.png",
           "options": [
             {
               "text": "It describes part of a core business process that the system enables.|||Nó mô tả một phần của quy trình nghiệp vụ cốt lõi mà hệ thống hỗ trợ."
@@ -1174,7 +1174,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>Model the application environment and create prototypes activities should be done in ________ stage</p></div><div class=\"ml-vi\"><p>Các hoạt động mô hình hoá môi trường ứng dụng và tạo bản mẫu nên được làm ở giai đoạn ________</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q51.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q49.png",
           "options": [
             {
               "text": "Elicitation|||Khai thác yêu cầu"
@@ -1198,7 +1198,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>True/False: Diagrammatic Notation allows you to show items under consideration and their inter-relationships</p></div><div class=\"ml-vi\"><p>Đúng/Sai: Ký pháp sơ đồ (Diagrammatic Notation) cho phép biểu diễn các đối tượng đang xét và mối quan hệ giữa chúng</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q52.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q50.png",
           "options": [
             {
               "text": "True|||Đúng"
@@ -1216,7 +1216,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>Which of the following are issues with free documentation in requirements engineering? Select two.</p></div><div class=\"ml-vi\"><p>Vấn đề nào sau đây là nhược điểm của tài liệu dạng tự do (free documentation) trong kỹ nghệ yêu cầu? Chọn hai.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q53.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q51.png",
           "options": [
             {
               "text": "Limited Use of Forward References|||Hạn chế dùng tham chiếu tiến (forward reference)"
@@ -1241,7 +1241,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>The following statement is true or false? Different projects will demand the same sets of quality attributes for success.</p></div><div class=\"ml-vi\"><p>Phát biểu sau đúng hay sai? Các dự án khác nhau sẽ đòi hỏi CÙNG một tập thuộc tính chất lượng để thành công.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q54.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q52.png",
           "options": [
             {
               "text": "True|||Đúng"
@@ -1259,7 +1259,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>True/False: It is important to begin conflict resolution as soon as ANY conflict is observed in requirements engineering. Elicitation of information can occur afterwards.</p></div><div class=\"ml-vi\"><p>Đúng/Sai: Cần bắt đầu giải quyết xung đột ngay khi phát hiện BẤT KỲ xung đột nào trong kỹ nghệ yêu cầu. Việc khai thác thông tin có thể làm sau đó.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q55.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q53.png",
           "options": [
             {
               "text": "True|||Đúng"
@@ -1277,7 +1277,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>What sentence is not true about requirements changes?</p></div><div class=\"ml-vi\"><p>Câu nào KHÔNG đúng về thay đổi yêu cầu?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q56.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q54.png",
           "options": [
             {
               "text": "Appropriate individuals make informed business decisions about requested changes.|||Những người phù hợp ra quyết định kinh doanh có căn cứ về các thay đổi được đề nghị."
@@ -1304,7 +1304,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>The following skills are important for business analysts, EXCEPT:</p></div><div class=\"ml-vi\"><p>Các kỹ năng sau đều quan trọng với business analyst, NGOẠI TRỪ:</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q57.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q55.png",
           "options": [
             {
               "text": "Facilitation skills|||Kỹ năng điều phối (facilitation)"
@@ -1331,7 +1331,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>The following are the areas of the potential risks. Which is belong to requirements engineering sub disciplines of validation processes?</p></div><div class=\"ml-vi\"><p>Sau đây là các lĩnh vực rủi ro tiềm tàng. Rủi ro nào thuộc phân ngành THẨM ĐỊNH (validation) của kỹ nghệ yêu cầu?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q58.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q56.png",
           "options": [
             {
               "text": "Requirements prioritization|||Ưu tiên hoá yêu cầu"
@@ -1355,7 +1355,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>Which activity is NOT belong to designs and code processes?</p></div><div class=\"ml-vi\"><p>Hoạt động nào KHÔNG thuộc quy trình thiết kế và lập trình?</p></div>",
-          "imageUrl": null,
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q57.png",
           "options": [
             {
               "text": "Have developers review requirements|||Để lập trình viên rà soát yêu cầu"
@@ -1382,7 +1382,7 @@ export default {
           "kind": "MCQ",
           "points": 0.1724,
           "prompt": "<div class=\"ml-en\"><p>Customers have the responsibility to:<br/>1. Dedicate the time that it takes to provide and clarify requirements.<br/>2. Be specific and precise when providing input about requirements.<br/>3. Make requirements and make prototypes.<br/>4. Establish acceptance criteria.</p></div><div class=\"ml-vi\"><p>Khách hàng có trách nhiệm:<br/>1. Dành thời gian cần thiết để cung cấp và làm rõ yêu cầu.<br/>2. Cụ thể và chính xác khi đưa thông tin đầu vào về yêu cầu.<br/>3. Viết yêu cầu và làm bản mẫu.<br/>4. Thiết lập tiêu chí chấp nhận.</p></div>",
-          "imageUrl": null,
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWR302/FE18-v2/q58.png",
           "options": [
             {
               "text": "1, 2, 3|||1, 2, 3"

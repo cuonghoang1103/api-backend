@@ -388,7 +388,7 @@ export default {
           "kind": "MCQ",
           "points": 0.5,
           "prompt": "<div class=\"ml-en\"><p>The development of Vietnam&#39;s socialist-oriented market economy has broken down what feature of the previous economy?</p></div><div class=\"ml-vi\"><p>Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam đã phá vỡ vấn đề nào trong nền kinh tế trước đây?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/QUIZ-blq2/q15.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/QUIZ-blq2/q13.png",
           "options": [
             {
               "text": "The equal-value exchange principle in the market|||Nguyên tắc ngang giá trong thị trường"
@@ -412,7 +412,7 @@ export default {
           "kind": "MCQ",
           "points": 0.5,
           "prompt": "<div class=\"ml-en\"><p>Whose theory is the theory of monopoly and state monopoly?</p></div><div class=\"ml-vi\"><p>Lý luận về độc quyền, độc quyền nhà nước là của ai?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/QUIZ-blq2/q13.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/QUIZ-blq2/q2.png",
           "options": [
             {
               "text": "Engels|||Engels"
@@ -436,7 +436,7 @@ export default {
           "kind": "MCQ",
           "points": 0.5,
           "prompt": "<div class=\"ml-en\"><p>The prediction &#39;free competition gives rise to concentration of production, and this concentration, upon reaching a certain level, leads to monopoly&#39; belongs to whom?</p></div><div class=\"ml-vi\"><p>Dự báo: &quot;tự do cạnh tranh đẻ ra tập trung sản xuất và sự tập trung sản xuất này, khi phát triển tới một mức độ nhất định, lại dẫn tới độc quyền&quot; là của ai?</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/QUIZ-blq2/q2.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN122/QUIZ-blq2/q15.png",
           "options": [
             {
               "text": "C. Marx|||C. Mác"

@@ -456,9 +456,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Regression testing is performed after software has changed (w), when the environment has changed (y), and as often as possible (x); it is not tied to a fixed weekly schedule or the project manager&#39;s whim.</p></div><div class=\"ml-vi\"><p>Kiểm thử hồi quy được thực hiện sau khi phần mềm thay đổi (w), khi môi trường thay đổi (y) và càng thường xuyên càng tốt (x); không gắn với lịch cố định hàng tuần hay ý muốn của quản lý dự án.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Regression testing is run when something changed: the software itself (w) or its environment (y). A fixed week, &quot;as often as possible&quot; and a request from the manager are not reasons by themselves.</p></div><div class=\"ml-vi\"><p>Kiểm thử hồi quy chạy khi có thứ thay đổi: phần mềm (w) hoặc môi trường (y). Lịch hằng tuần, &quot;càng nhiều càng tốt&quot; hay quản lý bảo làm đều không phải lý do.</p></div>"
         },
         {
           "kind": "MCQ",

@@ -181,7 +181,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>Per ISTQB, testing everything (all input/precondition combinations) is not feasible except for trivial cases — impractical and impossible.</p></div><div class=\"ml-vi\"><p>Theo ISTQB, kiểm thử mọi thứ (mọi tổ hợp đầu vào/điều kiện) là bất khả thi trừ trường hợp tầm thường — không thực tế và bất khả thi.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Per ISTQB, testing everything (all input/precondition combinations) is not feasible except for trivial cases — impractical and impossible.</p><p><strong>Note:</strong> Sources differ here. The well-known version of this question marks &quot;impractical but possible&quot;, while the course slides (SWT1) say &quot;Exhaustive testing is impossible&quot;. Both mean the same thing in practice: do not plan on testing every input.</p></div><div class=\"ml-vi\"><p>Theo ISTQB, kiểm thử mọi thứ (mọi tổ hợp đầu vào/điều kiện) là bất khả thi trừ trường hợp tầm thường — không thực tế và bất khả thi.</p><p><strong>Lưu ý:</strong> Các nguồn nói khác nhau. Bản quen thuộc của câu này chấm &quot;impractical but possible&quot;, còn slide môn (SWT1) ghi &quot;Exhaustive testing is impossible&quot;. Thực tế cả hai cùng ý: đừng định thử hết mọi đầu vào.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -754,7 +754,7 @@ export default {
           "correctIndexes": [
             0
           ],
-          "explanation": "<div class=\"ml-en\"><p>Cyclomatic complexity gives the number of independent paths, which is the number of tests needed to cover all control statements/branches.</p></div><div class=\"ml-vi\"><p>Độ phức tạp chu trình cho số đường đi độc lập, tức số test cần để phủ hết các câu lệnh/nhánh điều khiển.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>Cyclomatic complexity gives the number of independent paths, which is the number of tests needed to cover all control statements/branches.</p><p><strong>Note:</strong> Papers mark this question differently. Cyclomatic complexity is an upper bound: that many tests are enough to cover every branch. The course slides (SWT4) show a program with complexity 3 where 2 tests are enough. The well-known version of this question marks True.</p></div><div class=\"ml-vi\"><p>Độ phức tạp chu trình cho số đường đi độc lập, tức số test cần để phủ hết các câu lệnh/nhánh điều khiển.</p><p><strong>Lưu ý:</strong> Các đề chấm câu này khác nhau. Độ phức tạp chu trình là cận trên: chừng đó test là đủ để phủ mọi nhánh. Slide môn (SWT4) có ví dụ độ phức tạp 3 mà chỉ cần 2 test. Bản quen thuộc của câu này chấm True.</p></div>"
         },
         {
           "kind": "MCQ",

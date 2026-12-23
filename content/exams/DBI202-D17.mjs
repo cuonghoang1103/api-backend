@@ -259,16 +259,16 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D17/q11.png",
           "options": [
             {
-              "text": "Option A (see code block, line 1)|||Phương án A (xem khối mã, dòng 1)"
+              "text": "<code>π_maker(σ_type='Laptop'(Product)) \\ π_maker(σ_type='Laptop'(Product))</code>|||<code>π_maker(σ_type='Laptop'(Product)) \\ π_maker(σ_type='Laptop'(Product))</code>"
             },
             {
-              "text": "Option B (see code block, line 2)|||Phương án B (xem khối mã, dòng 2)"
+              "text": "<code>π_maker(σ_type='Laptop'(Product)) \\ π_maker(σ_type='PC'(Product))</code>|||<code>π_maker(σ_type='Laptop'(Product)) \\ π_maker(σ_type='PC'(Product))</code>"
             },
             {
-              "text": "Option C (see code block, line 3)|||Phương án C (xem khối mã, dòng 3)"
+              "text": "<code>π_maker(σ_type='PC'(Product)) \\ π_maker(σ_type='Laptop'(Product))</code>|||<code>π_maker(σ_type='PC'(Product)) \\ π_maker(σ_type='Laptop'(Product))</code>"
             },
             {
-              "text": "Option D (see code block, line 4)|||Phương án D (xem khối mã, dòng 4)"
+              "text": "<code>π_maker(σ_type='PC'(Product)) \\ π_maker(σ_type='PC'(Product))</code>|||<code>π_maker(σ_type='PC'(Product)) \\ π_maker(σ_type='PC'(Product))</code>"
             }
           ],
           "correctIndexes": [
@@ -711,20 +711,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which of the following is correct?</p><pre><code class=\"language-sql\">A. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-type\">DATE</span>, <span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>)\nB. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>, <span class=\"hljs-type\">DATE</span>)\nC. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-string\">&#x27;l0-jan-24&#x27;</span>, <span class=\"hljs-keyword\">DAY</span>)\nD. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-keyword\">DAY</span>, <span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>)</code></pre></div><div class=\"ml-vi\"><p>Câu nào sau đây đúng?</p><pre><code class=\"language-sql\">A. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-type\">DATE</span>, <span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>)\nB. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>, <span class=\"hljs-type\">DATE</span>)\nC. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-string\">&#x27;l0-jan-24&#x27;</span>, <span class=\"hljs-keyword\">DAY</span>)\nD. <span class=\"hljs-keyword\">SELECT</span> datepart(<span class=\"hljs-keyword\">DAY</span>, <span class=\"hljs-string\">&#x27;10-jan-24&#x27;</span>)</code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following is correct?</p></div><div class=\"ml-vi\"><p>Câu nào sau đây đúng?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D17/q30.png",
           "options": [
             {
-              "text": "Option A (see code block)|||Phương án A (xem khối mã)"
+              "text": "<code>SELECT datepart(DATE, '10-jan-24')</code>|||<code>SELECT datepart(DATE, '10-jan-24')</code>"
             },
             {
-              "text": "Option B (see code block)|||Phương án B (xem khối mã)"
+              "text": "<code>SELECT datepart('10-jan-24', DATE)</code>|||<code>SELECT datepart('10-jan-24', DATE)</code>"
             },
             {
-              "text": "Option C (see code block)|||Phương án C (xem khối mã)"
+              "text": "<code>SELECT datepart('l0-jan-24', DAY)</code>|||<code>SELECT datepart('l0-jan-24', DAY)</code>"
             },
             {
-              "text": "Option D (see code block)|||Phương án D (xem khối mã)"
+              "text": "<code>SELECT datepart(DAY, '10-jan-24')</code>|||<code>SELECT datepart(DAY, '10-jan-24')</code>"
             }
           ],
           "correctIndexes": [
@@ -831,20 +831,20 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Your database contains a table named Purchases. The table includes a DATETIME column named PurchaseTime that stores the date and time each purchase is made. There is a non-clustered index on the PurchaseTime column. The business team wants a report that displays the total number of purchases made on the current day. You need to write a query that will return the correct results in the most efficient manner. Which Transact-SQL query should you use?</p><pre><code class=\"language-sql\">A. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE())\nB. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">=</span> GETDATE()\nC. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">VARCHAR</span>, PurchaseTime, <span class=\"hljs-number\">112</span>) <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">VARCHAR</span>, GETDATE(), <span class=\"hljs-number\">112</span>)\nD. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">&gt;=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE()) <span class=\"hljs-keyword\">AND</span> PurchaseTime <span class=\"hljs-operator\">&lt;</span> DATEADD(<span class=\"hljs-keyword\">DAY</span>, <span class=\"hljs-number\">1</span>, <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE()))</code></pre></div><div class=\"ml-vi\"><p>Cơ sở dữ liệu của bạn có một bảng tên Purchases. Bảng có một cột kiểu DATETIME tên PurchaseTime lưu ngày giờ mỗi lần mua hàng. Có một chỉ mục không phân cụm (non-clustered index) trên cột PurchaseTime. Nhóm nghiệp vụ muốn một báo cáo hiển thị tổng số lượt mua trong ngày hiện tại. Bạn cần viết truy vấn trả về đúng kết quả theo cách hiệu quả nhất. Bạn nên dùng câu truy vấn Transact-SQL nào?</p><pre><code class=\"language-sql\">A. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE())\nB. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">=</span> GETDATE()\nC. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">VARCHAR</span>, PurchaseTime, <span class=\"hljs-number\">112</span>) <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">VARCHAR</span>, GETDATE(), <span class=\"hljs-number\">112</span>)\nD. <span class=\"hljs-keyword\">SELECT</span> <span class=\"hljs-built_in\">COUNT</span>(<span class=\"hljs-operator\">*</span>) <span class=\"hljs-keyword\">FROM</span> Purchases <span class=\"hljs-keyword\">WHERE</span> PurchaseTime <span class=\"hljs-operator\">&gt;=</span> <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE()) <span class=\"hljs-keyword\">AND</span> PurchaseTime <span class=\"hljs-operator\">&lt;</span> DATEADD(<span class=\"hljs-keyword\">DAY</span>, <span class=\"hljs-number\">1</span>, <span class=\"hljs-keyword\">CONVERT</span>(<span class=\"hljs-type\">DATE</span>, GETDATE()))</code></pre></div>",
+          "prompt": "<div class=\"ml-en\"><p>Your database contains a table named Purchases. The table includes a DATETIME column named PurchaseTime that stores the date and time each purchase is made. There is a non-clustered index on the PurchaseTime column. The business team wants a report that displays the total number of purchases made on the current day. You need to write a query that will return the correct results in the most efficient manner. Which Transact-SQL query should you use?</p></div><div class=\"ml-vi\"><p>Cơ sở dữ liệu của bạn có một bảng tên Purchases. Bảng có một cột kiểu DATETIME tên PurchaseTime lưu ngày giờ mỗi lần mua hàng. Có một chỉ mục không phân cụm (non-clustered index) trên cột PurchaseTime. Nhóm nghiệp vụ muốn một báo cáo hiển thị tổng số lượt mua trong ngày hiện tại. Bạn cần viết truy vấn trả về đúng kết quả theo cách hiệu quả nhất. Bạn nên dùng câu truy vấn Transact-SQL nào?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D17/q35.png",
           "options": [
             {
-              "text": "Option A (see code block)|||Phương án A (xem khối mã)"
+              "text": "<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime = CONVERT(DATE, GETDATE())</code>|||<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime = CONVERT(DATE, GETDATE())</code>"
             },
             {
-              "text": "Option B (see code block)|||Phương án B (xem khối mã)"
+              "text": "<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime = GETDATE()</code>|||<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime = GETDATE()</code>"
             },
             {
-              "text": "Option C (see code block)|||Phương án C (xem khối mã)"
+              "text": "<code>SELECT COUNT(*) FROM Purchases WHERE CONVERT(VARCHAR, PurchaseTime, 112) = CONVERT(VARCHAR, GETDATE(), 112)</code>|||<code>SELECT COUNT(*) FROM Purchases WHERE CONVERT(VARCHAR, PurchaseTime, 112) = CONVERT(VARCHAR, GETDATE(), 112)</code>"
             },
             {
-              "text": "Option D (see code block)|||Phương án D (xem khối mã)"
+              "text": "<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime &gt;= CONVERT(DATE, GETDATE()) AND PurchaseTime &lt; DATEADD(DAY, 1, CONVERT(DATE, GETDATE()))</code>|||<code>SELECT COUNT(*) FROM Purchases WHERE PurchaseTime &gt;= CONVERT(DATE, GETDATE()) AND PurchaseTime &lt; DATEADD(DAY, 1, CONVERT(DATE, GETDATE()))</code>"
             }
           ],
           "correctIndexes": [

@@ -667,7 +667,13 @@ export default {
               "text": "A\nBB\nCCC\nDDDD\nEEEEE|||A\nBB\nCCC\nDDDD\nEEEEE"
             },
             {
-              "text": "AAAAA\nBBBB\nCCC\n(rest of this option and the remaining options C/D are cut off in the source image)|||AAAAA\nBBBB\nCCC\n(phần còn lại của đáp án này và các đáp án C/D bị cắt mất trong ảnh gốc)"
+              "text": "AAAAA<br>BBBB<br>CCC<br>DD<br>E|||AAAAA<br>BBBB<br>CCC<br>DD<br>E"
+            },
+            {
+              "text": "A<br>AB<br>ABC<br>ABCD<br>ABCDE|||A<br>AB<br>ABC<br>ABCD<br>ABCDE"
+            },
+            {
+              "text": "A<br>AA<br>AAA<br>AAAA<br>AAAAA|||A<br>AA<br>AAA<br>AAAA<br>AAAAA"
             }
           ],
           "correctIndexes": [
@@ -1195,7 +1201,7 @@ export default {
               "text": "This is a sample text file.|||This is a sample text file."
             },
             {
-              "text": "(option D cut off in the source image)|||(đáp án D bị cắt mất trong ảnh gốc)"
+              "text": "This is a sample text file.\nHello|||This is a sample text file.\nHello"
             }
           ],
           "correctIndexes": [

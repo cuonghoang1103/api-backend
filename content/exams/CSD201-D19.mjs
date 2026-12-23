@@ -40,7 +40,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>State True or False:<br/>In circular linked-list, it is always required to define both head and tail nodes.</p></div><div class=\"ml-vi\"><p>Đúng hay Sai:<br/>Trong danh sách liên kết vòng (circular linked-list), luôn luôn bắt buộc phải định nghĩa cả node head và node tail.</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D19/q2.png",
+          "imageUrl": null,
           "options": [
             {
               "text": "True|||Đúng"

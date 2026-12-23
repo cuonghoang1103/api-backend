@@ -544,7 +544,7 @@ export default {
           "correctIndexes": [
             3
           ],
-          "explanation": "<div class=\"ml-en\"><p>An architectural pattern is a reusable, recurring solution/structure that has proven effective across many different systems, similar to how a design pattern is a recurring solution at the class level.</p></div><div class=\"ml-vi\"><p>Architectural pattern là một cấu trúc/giải pháp có thể tái sử dụng, lặp lại và đã được chứng minh hiệu quả trong nhiều hệ thống khác nhau, tương tự như design pattern là một giải pháp lặp lại ở mức lớp.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>An architectural pattern is a reusable, recurring solution/structure that has proven effective across many different systems, similar to how a design pattern is a recurring solution at the class level.</p><p><strong>Note:</strong> The answer list printed in the textbook (Gomaa, chapter 12) gives &quot;the structure of the major subsystems of a system&quot;, while the glossary of the same book defines the term as a recurring architecture used in a variety of software applications. The marked answer follows the glossary.</p></div><div class=\"ml-vi\"><p>Architectural pattern là một cấu trúc/giải pháp có thể tái sử dụng, lặp lại và đã được chứng minh hiệu quả trong nhiều hệ thống khác nhau, tương tự như design pattern là một giải pháp lặp lại ở mức lớp.</p><p><strong>Lưu ý:</strong> Bảng đáp án in trong sách (Gomaa, chương 12) chọn &quot;the structure of the major subsystems of a system&quot;, còn phần Glossary của chính sách định nghĩa là kiến trúc lặp lại, dùng trong nhiều ứng dụng. Đáp án chấm theo Glossary.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -686,9 +686,9 @@ export default {
             }
           ],
           "correctIndexes": [
-            1
+            2
           ],
-          "explanation": "<div class=\"ml-en\"><p>A user interaction task handles the interface between the system and a human user, managing input/output exchanges with that user.</p></div><div class=\"ml-vi\"><p>User interaction task xử lý giao diện giữa hệ thống và người dùng, quản lý việc trao đổi đầu vào/đầu ra với người dùng đó.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>A user interaction task handles one user in sequence: prompt, read input, reply, then the next step. If the user works in several windows at once, each window gets its own task. (Gomaa, Software Modeling and Design, chapter 18 exercises.)</p></div><div class=\"ml-vi\"><p>User interaction task phục vụ người dùng theo trình tự: hiện lời nhắc, đọc dữ liệu, trả lời, rồi sang bước sau. Nếu người dùng làm ở nhiều cửa sổ cùng lúc thì mỗi cửa sổ có một task riêng. (Bài tập chương 18, sách Gomaa, Software Modeling and Design.)</p></div>"
         },
         {
           "kind": "MCQ",

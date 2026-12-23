@@ -485,7 +485,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>In a max heap tree, ________</p></div><div class=\"ml-vi\"><p>Trong một cây max heap, ________</p></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q21.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q22.png",
           "options": [
             {
               "text": "Values in a node is greater than every value in left sub tree and smaller than right sub tree|||Values in a node is greater than every value in left sub tree and smaller than right sub tree"
@@ -506,7 +506,7 @@ export default {
           "kind": "MCQ",
           "points": 0.2,
           "prompt": "<div class=\"ml-en\"><p>Consider the following function:<br/>What is the value of fun(3)?</p><pre><code class=\"language-java\"><span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">fun</span><span class=\"hljs-params\">(<span class=\"hljs-type\">int</span> n)</span>\n  {<span class=\"hljs-keyword\">if</span>(n==<span class=\"hljs-number\">1</span> || n==<span class=\"hljs-number\">2</span>)\n     <span class=\"hljs-keyword\">return</span>(<span class=\"hljs-number\">1</span>);\n     <span class=\"hljs-keyword\">else</span>\n     <span class=\"hljs-keyword\">return</span>(fun(n-<span class=\"hljs-number\">1</span>) + <span class=\"hljs-number\">2</span>*fun(n-<span class=\"hljs-number\">2</span>));\n  }\nWhat is the value of  <span class=\"hljs-title function_\">fun</span><span class=\"hljs-params\">(<span class=\"hljs-number\">3</span>)</span>?</code></pre></div><div class=\"ml-vi\"><p>Xét hàm sau:<br/>Giá trị của fun(3) là gì?</p><pre><code class=\"language-java\"><span class=\"hljs-type\">int</span> <span class=\"hljs-title function_\">fun</span><span class=\"hljs-params\">(<span class=\"hljs-type\">int</span> n)</span>\n  {<span class=\"hljs-keyword\">if</span>(n==<span class=\"hljs-number\">1</span> || n==<span class=\"hljs-number\">2</span>)\n     <span class=\"hljs-keyword\">return</span>(<span class=\"hljs-number\">1</span>);\n     <span class=\"hljs-keyword\">else</span>\n     <span class=\"hljs-keyword\">return</span>(fun(n-<span class=\"hljs-number\">1</span>) + <span class=\"hljs-number\">2</span>*fun(n-<span class=\"hljs-number\">2</span>));\n  }\nWhat is the value of  <span class=\"hljs-title function_\">fun</span><span class=\"hljs-params\">(<span class=\"hljs-number\">3</span>)</span>?</code></pre></div>",
-          "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q22.png",
+          "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSD201/D26/q21.png",
           "options": [
             {
               "text": "5|||5"

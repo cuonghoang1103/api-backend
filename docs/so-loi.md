@@ -81,6 +81,13 @@
 - **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
 - **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
 
+### 24/12/2026 — Khoá RAG Chương 3 — test của lab dọn sạch bảng thật khi địa chỉ có ?options=, và tính số nhân bằng số đo của nhiều nhân (RAGCH32312)
+- **Triệu chứng:** đặt `DATABASE_URL` có sẵn `?options=…` rồi chạy pytest của Lab 3.6: xanh 8/8, nhưng bảng `public.chunks` thật bị TRUNCATE và nạp lại, dòng tự thêm bị mất. Ngoài ra Lab 3.4, 3.5 ra 3 nhân thay vì 6; bài 3.3 bảo gần như sàng nào cũng nên lọc trước; bài 3.2 đổ recall thấp cho dữ liệu bịa; quiz câu 3 có hai đáp án đúng.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s03-pgvector.mjs`: fixture tin vào `PGOPTIONS`, mà biến này bị bỏ qua khi địa chỉ có `options`; con số 25 ms lấy từ lúc PostgreSQL chạy song song nhiều nhân; ba câu giải thích viết theo suy đoán, không đo.
+- **Cách sửa:** `room.py`: test có cơ sở dữ liệu riêng `<tên>_test`, bỏ `options`, hỏi `current_database()` và `current_schema()` trước lệnh DROP đầu tiên, không đúng thì dừng; kèm 7 ca thử, phá 6 kiểu đều đỏ, và khối `real_table.py` chứng minh bảng thật còn nguyên. Thêm phép đo sàng 1% tới 95%, trừ vector trung bình trước khi lấy 1 bit.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** test có lệnh xoá thì phải hỏi máy chủ mình đang ở đâu, không tin vào biến môi trường mình vừa đặt; và con số đem đi tính phải ghi rõ đo bằng mấy nhân.
+
 ### 23/12/2026 — Khoá RAG Chương 2 — đo hai thay đổi cùng lúc, và tệp để trống ngày vẫn vào kho (RAGCH22312)
 - **Triệu chứng:** Lab 2.6 so "bài hướng dẫn" với "cắt mới kèm sàng" rồi khen cách cắt, trong khi hai thứ đổi cùng lúc. Dòng câu theo ngày 10 và 10 làm tưởng nhãn ngày vô ích. `ingest.py` nhận `tu_ngay:` để trống, đoạn đó có hiệu lực mãi mãi, đúng cái bẫy bài 2.4 cảnh báo. Bài viết "lọc trước khi xếp hạng" trong khi mã xếp hạng rồi mới lọc.
 - **Nguyên nhân:** `content/courses/rag-vector-search/s02-cat-doan.mjs`, `_ma.mjs`: thước đo chỉ hỏi "có chữ đúng không"; ngày là chuỗi nên chuỗi rỗng nhỏ hơn mọi ngày.

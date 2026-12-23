@@ -28,14 +28,16 @@ def sach(s):
 def pg_tam():
     """một cụm PostgreSQL mới trong thư mục tạm, tắt và xoá khi xong"""
     d = tempfile.mkdtemp(prefix="pg", dir="/tmp")
+    b, v = os.environ["RAG_PG_BIN"], os.environ["RAG_PGVECTOR"]   # pgvector 1.0.0 tự dựng, không đụng PostgreSQL của máy
     im = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, "check": True}
-    subprocess.run(["initdb", "-D", d + "/d", "-U", "an", "-A", "trust", "-E", "UTF8", "--locale=C"], **im)
-    subprocess.run(["pg_ctl", "-D", d + "/d", "-w", "-l", d + "/log", "-o", f"-k {d} -c listen_addresses=''", "start"], **im)
+    subprocess.run([b + "/initdb", "-D", d + "/d", "-U", "an", "-A", "trust", "-E", "UTF8", "--locale=en_US.UTF-8"], **im)
+    them = f"-k {d} -c listen_addresses='' -c fsync=off -c extension_control_path='{v}:$system' -c dynamic_library_path='{v}:$libdir'"
+    subprocess.run([b + "/pg_ctl", "-D", d + "/d", "-w", "-l", d + "/log", "-o", them, "start"], **im)
     try:
-        subprocess.run(["createdb", "-h", d, "-U", "an", "saomai"], **im)
-        yield {"PY_KHOA_PG_URL": f"postgresql://an@/saomai?host={d}"}
+        subprocess.run([b + "/createdb", "-h", d, "-U", "an", "saomai"], **im)
+        yield {"DATABASE_URL": f"postgresql://an@/saomai?host={d}"}
     finally:
-        subprocess.run(["pg_ctl", "-D", d + "/d", "-w", "-m", "immediate", "stop"], **im)
+        subprocess.run([b + "/pg_ctl", "-D", d + "/d", "-w", "-m", "immediate", "stop"], **im)
         shutil.rmtree(d, ignore_errors=True)
 
 
@@ -59,6 +61,8 @@ def chay_tep(v):
         os.makedirs(os.path.dirname(os.path.join(GOC, ten)) or GOC, exist_ok=True)
         with open(os.path.join(GOC, ten), "w", encoding="utf-8", newline="") as f:
             f.write(nd)
+    for lenh in v.get("truoc", []):
+        subprocess.run(["bash", "-c", lenh], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=600)
     ra, cho_dung = [], GOC
     for lenh in v["lenh"]:
         m = re.fullmatch(r"(.*?) ⟨(\d+)⟩", lenh)

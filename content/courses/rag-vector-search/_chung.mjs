@@ -64,23 +64,24 @@ function ketQua(loai, id, spec) {
 }
 /** Một mẩu (nhóm 1) của kết quả khối `id`; không khớp là lỗi. */
 export const lay = (id, mau, n = 0) => { const m = KQ[id]?.ra?.[n]?.match(mau); if (!m) { if (GHI) return '…'; throw new Error(`rag ${id}: không thấy ${mau}`); } return m[1]; };
-const LANG = { py: 'python', js: 'javascript', mjs: 'javascript', json: 'json', toml: 'toml', csv: 'plaintext', txt: 'plaintext', sh: 'bash', ini: 'ini', md: 'markdown' };
+const LANG = { py: 'python', js: 'javascript', mjs: 'javascript', json: 'json', toml: 'toml', csv: 'plaintext', txt: 'plaintext', sh: 'bash', ini: 'ini', md: 'markdown', sql: 'sql' };
 const tepHtml = (ten, src, n) => `<p><code>${esc(ten)}</code></p>\n<pre><code class="language-${LANG[ten.split('.').pop()] ?? 'plaintext'}">${esc(gon(chon(src, n)).trimEnd())}</code></pre>`;
 /**
  * Chạy tệp thật. { id, tep: { 'a.py': '…' }, lenh: 'python3 a.py' | […], go: 'dòng gõ vào\n', an: ['tệp không hiện mã'], cat: số dòng output tối đa }
  * `go` ⇒ chạy trong pty, chữ gõ hiện trong output như ngoài đời. Lệnh kết thúc bằng ` ⟨2⟩` ⇒ chỉ hiện 2 dòng cuối, trước đó là "…".
- * `pg: true` ⇒ chạy khi có một PostgreSQL tạm (cụm mới trong thư mục tạm, chỉ nghe qua socket), biến PY_KHOA_PG_URL đặt sẵn. Mã trong bài chỉ nối khi có biến này, không bao giờ tự thử cổng 5432.
+ * `pg: true` ⇒ chạy khi có một PostgreSQL 18 tạm kèm pgvector 1.0.0 (cụm mới trong thư mục tạm, chỉ nghe qua socket), biến DATABASE_URL đặt sẵn. Cần RAG_PG_BIN (thư mục bin của PostgreSQL 18) và RAG_PGVECTOR (thư mục có extension/ và vector.dylib).
+ * `truoc: ['uv run load.py']` ⇒ lệnh chạy trước mà không hiện (mỗi khối `pg` có cơ sở dữ liệu trống); hỏng thì khối hỏng.
  * `motLan: true` ⇒ khối ĐO GIỜ: chỉ chạy một lần, bản EN và VI dùng chung một bộ số.
  * `win` = lệnh tương ứng trên Windows, bắt buộc khi lệnh không chỉ là `python3 …` (0.2 dặn: Windows gõ `python`).
  * Lời giải của phần thực hành: dòng `#---` tách định nghĩa với phần thử; phần thử + kết quả hiện ngay trong đề (xem bai()).
  */
 export const KHOI = [];
-export function chay({ id, tep = {}, co = [], lenh, go, an = [], chiMa = false, win, pg, motLan }) {
+export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = false, win, pg, motLan }) {
   const tach = (b) => gon(b).split('#---\n');
   const cu = Object.fromEntries(co.map((t) => { if (!MA[t]) throw new Error(`${id}: _ma.mjs chưa có ${t}`); return [t, gon(MA[t].ma)]; }));
   const xua = co.filter((t) => MA[t].bai !== id.split('-').slice(0, 2).join('.'));
   const nhac = (n) => (xua.length ? `\n<p class="muted">${n ? 'Dùng lại từ bài trước' : 'Files from earlier lessons'}: ${xua.map((t) => `<code>${esc(t)}</code> (${MA[t].bai})`).join(', ')}.</p>` : '');
-  const spec = { tep: { ...cu, ...Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])) }, lenh: [lenh].flat(), ...(go !== undefined ? { go } : {}), ...(pg ? { pg } : {}), ...(motLan ? { motLan } : {}) };
+  const spec = { tep: { ...cu, ...Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])) }, lenh: [lenh].flat(), ...(truoc ? { truoc } : {}), ...(go !== undefined ? { go } : {}), ...(pg ? { pg } : {}), ...(motLan ? { motLan } : {}) };
   const ra = ketQua('chay', id, spec);
   KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });
   const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? ([win].flat().length > 3 ? `\n<p>Windows:</p>\n<pre><code class="language-powershell">${[win].flat().map(esc).join('\n')}</code></pre>` : `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>`) : ''}`;

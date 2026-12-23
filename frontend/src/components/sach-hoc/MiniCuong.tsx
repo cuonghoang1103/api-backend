@@ -1,11 +1,6 @@
-/**
- * CuongMini thu nhỏ cho khung gia sư — nay là GẤU PIXEL (11/11/2026; thay robot CSS tím/trắng trước đó),
- * ngang với web /chat + app desktop (cùng {@link GauPixel}). Giữ API `size`/`nghi`.
- *
- * `nghi`: đang soạn câu trả lời ⇒ Gấu ở tư thế đang nghĩ (gõ gấp). Tôn trọng prefers-reduced-motion.
- */
-import { GauPixel } from '../chat/claude/GauPixel';
+/** CuongMini trong khung gia sư sách. Cả web dùng một con: components/cuongmini. `nghi`: đang soạn câu trả lời. */
+import { CuongMiniRobot } from '../cuongmini/CuongMiniRobot';
 
 export function MiniCuong({ size = 44, nghi = false }: { size?: number; nghi?: boolean }) {
-  return <GauPixel size={size} state={nghi ? 'thinking' : 'idle'} mode="face" className="mc-gaupx" />;
+  return <CuongMiniRobot size={size} mood={nghi ? 'nghi' : 'thuong'} className="mc-gaupx" />;
 }

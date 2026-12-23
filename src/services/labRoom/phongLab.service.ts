@@ -66,7 +66,7 @@ async function assertAi(userId: number) {
     );
   }
   if (!(await checkTokenQuota(userId))) {
-    throw new BadRequestError('Bạn đã dùng hết hạn mức AI của hôm nay.');
+    throw new BadRequestError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.');
   }
 }
 

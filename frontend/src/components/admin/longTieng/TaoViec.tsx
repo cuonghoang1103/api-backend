@@ -11,7 +11,7 @@ import {
   AudioLines, Check, ChevronDown, ClipboardPaste, FileAudio, Film, Gauge, Languages, Link2, Loader2, Music2, Pause, Play,
   SlidersHorizontal, Sparkles, Type, Upload, Video, X,
 } from 'lucide-react';
-import { GauPixel } from '@/components/chat/claude/GauPixel';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import { longTiengApi, moTaTep, putLenKho, type BaiNhac, type BanRa, type LoaiNhac } from '@/lib/longTieng';
 import { moTaBanRa } from '@/lib/longTiengTienDo';
 import { docNho, ghiNho, kb, laVideo, loi, nhanNgonNgu, nhanNguon, nhanNhac, phut } from './chung';
@@ -219,7 +219,7 @@ export function TaoViec({ onDaTao, setTaiLen }: {
 
           <div className="lt-hero-mascot" aria-hidden>
             <p className="lt-bubble lt-bubble-top">Dán link vào là xong phần của bạn — phần còn lại để mình lo!</p>
-            <GauPixel emotion={keo ? 'surprised' : coLink || tep.length ? 'cheer' : 'happy'} follow size={120} />
+            <CuongMiniRobot mood={keo ? 'nghe' : coLink || tep.length ? 'mung' : 'thuong'} size={120} />
           </div>
         </div>
       </section>

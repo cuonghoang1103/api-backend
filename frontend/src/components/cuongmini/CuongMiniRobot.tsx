@@ -13,7 +13,7 @@
 import { useId } from 'react';
 import './cuongMiniRobot.css';
 import { useRobot } from './dieuKhienRobot';
-import { Chan, Hinh, LapLanh, Lop, Mat, Mieng, MuNoel, Nguc, TaiNghe, TayVaDo, TuyetVai, type DangRobot, type ViecRobot } from './hinhRobot';
+import { Bao, Chan, Hinh, LapLanh, Lop, Mat, Mieng, MuNoel, Nguc, Phang, TaiNghe, TayVaDo, TuyetVai, type DangRobot, type ViecRobot } from './hinhRobot';
 
 /**
  * thuong: bình thường · nghi: chờ chữ đầu, chống cằm · noi: chữ đang chảy về, viết vào vở · vui: vừa xong, gật đầu rồi vẫy · vay: chào · mung: ăn mừng ·
@@ -47,11 +47,11 @@ export function CuongMiniRobot({ mood = 'thuong', size = 64, hover = false, chop
   const { ref, viec, nhay, bam } = useRobot({ bat: !yen, choi: !yen && !viecEp && (choi ?? size >= 40), chopMat, ranh: mood === 'thuong' && !hover });
   const v = dang ? null : viecEp ?? (mood === 'thuong' ? (viec === 'nhot' || viec === 'nhay' ? viec : hover ? 'vay' : viec) : null);
   const h = { mood, viec: v, dang, khung }; const lung = dang === 'truot' && khung === 2; const M8 = 'var(--cmr-outline)';
-  return (
-    <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-tinh={yen || undefined} data-mu={mu || undefined} style={{ width: size, height: Math.round(size * 0.98), ['--cmr-u' as string]: `${size / 168}px` }}
-      onPointerDown={bam} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+  const phang = tinh && !dang && !v && (mood === 'thuong' || mood === 'vui' || mood === 'vay'); // lúc nghỉ không có lớp nào xoay
+  const than = (
+    <>
       {!dang && <Lop c="cmr-bong-chan"><ellipse cx="84" cy="158.5" rx="33" ry="4.6" fill={M8} opacity=".24" /></Lop>}
-      <span className="cmr-lop cmr-ca">
+      <Bao c="cmr-lop cmr-ca">
         <Hinh>
           <defs>
             <linearGradient id={`${u}may`} x1="60" y1="8" x2="104" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#b6c2ff" /><stop offset=".5" stopColor="#8f9ff7" /><stop offset="1" stopColor="#7384ef" /></linearGradient>
@@ -62,18 +62,24 @@ export function CuongMiniRobot({ mood = 'thuong', size = 64, hover = false, chop
           <Chan dang={dang} khung={khung} /><rect x="50" y="101" width="68" height="42" rx="19" fill={`url(#${u}than)`} />{!lung && <rect x="61.5" y="110.5" width="45" height="21.5" rx="8.6" fill="#161b3a" />}
         </Hinh>
         <Nguc {...h} />
-        <span className="cmr-lop cmr-dau" style={dang === 'hungTuyet' && khung < 2 ? { transform: `rotate(${khung ? -10 : -7}deg)` } : undefined}>
+        <Bao c="cmr-lop cmr-dau" style={dang === 'hungTuyet' && khung < 2 ? { transform: `rotate(${khung ? -10 : -7}deg)` } : undefined}>
           <Hinh>
             <g fill={`url(#${u}may)`}><circle cx="50" cy="55" r="25" /><circle cx="84" cy="39" r="31" /><circle cx="118" cy="55" r="25" /><rect x="25" y="46" width="118" height="65" rx="31" /></g>
             <path d="M34 50 Q38 37 51 35.4 Q55 24 66 18.6" stroke="#dfe5ff" strokeWidth="5.4" strokeLinecap="round" fill="none" opacity=".75" />
             {!lung && <><rect x="35.5" y="46.5" width="97" height="58" rx="25" fill={`url(#${u}man)`} stroke={M8} strokeWidth="3" /><ellipse cx="48.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".5" /><ellipse cx="119.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".5" /></>}
           </Hinh>
           <Mat {...h} nhay={nhay} /><Mieng {...h} /><MuNoel u={u} />{v === 'taiNghe' && <TaiNghe />}
-        </span>
+        </Bao>
         <TayVaDo {...h} />
         {!v && !dang && (mood === 'thuong' || mood === 'ngu' || mood === 'buon') && <TuyetVai />}
-      </span>
-      {!dang && (mood === 'vui' || mood === 'mung' || v === 'nhay' || v === 'tuyet') && <LapLanh />}
+      </Bao>
+      {!dang && (mood === 'vui' || mood === 'mung' || v === 'nhay' || v === 'tuyet') && !tinh && <LapLanh />}
+    </>
+  );
+  return (
+    <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-tinh={yen || undefined} data-mu={mu || undefined} style={{ width: size, height: Math.round(size * 0.98), ['--cmr-u' as string]: `${size / 168}px` }}
+      onPointerDown={bam} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+      {phang ? <Phang.Provider value><svg viewBox="0 0 168 165" focusable="false" aria-hidden>{than}</svg></Phang.Provider> : than}
     </span>
   );
 }

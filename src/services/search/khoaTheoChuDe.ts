@@ -78,14 +78,16 @@ const HOI_LOAI: Array<[LoaiMuc, RegExp]> = [
   ['bai-viet', /\b(bai viet|blog|articles?|doc them)\b/],
 ];
 export interface CauTim { y: YTim[]; hoiKhoa: boolean; hoiNghia: boolean; loai: LoaiMuc[] }
+/** "DI" (dependency injection) cũng vậy: bỏ dấu thì "đi" thành "di". */
+const DI_HOA = /(?<![\p{L}\p{N}])DI(?![\p{L}\p{N}])/u;
 /** "AI" viết hoa mới là trí tuệ nhân tạo; "ai" thường là "người nào". */
 const AI_HOA = /(?<![\p{L}\p{N}])AI(?![\p{L}\p{N}])/u;
 
 const thoat = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const RE_DONG_NGHIA = Object.entries(DONG_NGHIA).map(([k, v]) => ({ k, re: new RegExp(`(?<![a-z0-9])${thoat(k)}(?![a-z0-9])`), v }));
 
-/** THUẦN: câu hỏi ⇒ các ý cần tìm. */
-export function phanTichCauHoi(cau: string): CauTim {
+/** THUẦN: câu hỏi ⇒ các ý cần tìm. `boThem` = chữ coi như vô nghĩa ở nơi gọi (tìm trong nội dung bài cần bỏ nhiều hơn tìm trong tên khoá). */
+export function phanTichCauHoi(cau: string, boThem?: ReadonlySet<string>): CauTim {
   let s = ` ${tachTu(cau.slice(0, 600), false).join(' ')} `;
   const hoiKhoa = HOI_KHOA.test(s); const hoiNghia = HOI_NGHIA.test(s);
   const loai = HOI_LOAI.filter(([, re]) => re.test(s)).map(([l]) => l);
@@ -93,12 +95,12 @@ export function phanTichCauHoi(cau: string): CauTim {
   for (const re of CUM_BO) s = s.replace(re, ' ');
   const y: YTim[] = [];
   for (const { k, re, v } of RE_DONG_NGHIA) {
-    if (!re.test(s)) continue;
+    if (!re.test(s) || (k === 'di' && !DI_HOA.test(cau))) continue;
     s = s.replace(re, ' ');
     y.push({ cach: [k, ...v].map((x) => tachTu(x, false)), nang: 1.5 });
   }
   if (AI_HOA.test(cau)) { s = s.replace(/\bai\b/g, ' '); y.push({ cach: DONG_NGHIA['tri tue nhan tao']!.map((x) => tachTu(x)) }); }
-  for (const t of new Set(s.split(/\s+/))) if (t && !TU_BO.has(t) && (t.length > 1 || /[^a-z0-9]/.test(t)) && !/^\d+$/.test(t)) y.push({ cach: [[t]] });
+  for (const t of new Set(s.split(/\s+/))) if (t && !TU_BO.has(t) && !boThem?.has(t) && (t.length > 1 || /[^a-z0-9]/.test(t)) && !/^\d+$/.test(t)) y.push({ cach: [[t]] });
   return { y: y.slice(0, 12), hoiKhoa, hoiNghia, loai };
 }
 

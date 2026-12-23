@@ -9,6 +9,8 @@
  */
 .gsb {
   --gsb-nhan: var(--neon-violet, #8b5cf6);
+  /* Màu nhấn cho CHỮ: đủ 4,5 lần trên cả nền thẻ lẫn bong bóng. */
+  --gsb-nhan-chu: color-mix(in srgb, var(--gsb-nhan) 72%, #1b0d4a);
   --gsb-nhan-nhat: color-mix(in srgb, var(--gsb-nhan) 12%, transparent);
   --gsb-nhan-vien: color-mix(in srgb, var(--gsb-nhan) 32%, transparent);
   --gsb-nen: var(--bg-card, #fff);
@@ -19,6 +21,7 @@
   --gsb-vien: var(--border-color, #dddfe2);
   color: var(--gsb-chu);
 }
+html.theme-dark .gsb { --gsb-nhan-chu: color-mix(in srgb, var(--gsb-nhan) 66%, #fff); }
 
 /* ── Đầu khung ── */
 .gsb-dau {
@@ -34,7 +37,7 @@
   display: inline-flex; align-items: center; gap: 4px;
   padding: 1px 7px; border-radius: 999px;
   font-size: 10.5px; font-weight: 600; white-space: nowrap;
-  background: var(--gsb-nhan-nhat); color: var(--gsb-nhan);
+  background: var(--gsb-nhan-nhat); color: var(--gsb-nhan-chu);
 }
 .gsb-nut-tron {
   display: inline-flex; align-items: center; justify-content: center;
@@ -43,8 +46,8 @@
   font-size: 12px; font-weight: 500; color: var(--gsb-chu-2);
   background: transparent; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-.gsb-nut-tron:hover { background: var(--gsb-nhan-nhat); color: var(--gsb-nhan); }
-.gsb-nut-tron[aria-pressed='true'] { background: var(--gsb-nhan-nhat); color: var(--gsb-nhan); border-color: var(--gsb-nhan-vien); }
+.gsb-nut-tron:hover { background: var(--gsb-nhan-nhat); color: var(--gsb-nhan-chu); }
+.gsb-nut-tron[aria-pressed='true'] { background: var(--gsb-nhan-nhat); color: var(--gsb-nhan-chu); border-color: var(--gsb-nhan-vien); }
 .gsb-nut-tron:disabled { opacity: 0.4; cursor: default; }
 
 /* ── Vùng hội thoại ── */
@@ -54,7 +57,7 @@
 .gsb-bong-hoi {
   max-width: 86%;
   padding: 8px 12px; border-radius: 16px 16px 4px 16px;
-  background: var(--gsb-nhan); color: #fff;
+  background: color-mix(in srgb, var(--gsb-nhan) 84%, #1b0d4a); color: #fff;
   font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .gsb-bong-hoi .gsb-chip { background: rgba(255, 255, 255, 0.18); color: #fff; border-color: rgba(255, 255, 255, 0.28); margin-bottom: 6px; }
@@ -70,10 +73,11 @@
 
 /* Hàng hành động dưới câu trả lời */
 .gsb-hanh-dong { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 5px; padding-left: 2px; font-size: 11.5px; color: var(--gsb-chu-3); }
-.gsb-hanh-dong button { display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; background: none; border: 0; color: inherit; cursor: pointer; }
-.gsb-hanh-dong button:hover { color: var(--gsb-nhan); }
+.gsb-hanh-dong button { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; background: none; border: 0; color: inherit; cursor: pointer; }
+.gsb-hanh-dong button::after { content: ''; position: absolute; inset: -12px -4px; }
+.gsb-hanh-dong button:hover { color: var(--gsb-nhan-chu); }
 .gsb-hanh-dong button:disabled { opacity: 0.4; cursor: default; }
-.gsb-co-san { padding: 1px 7px; border-radius: 999px; background: var(--gsb-nhan-nhat); color: var(--gsb-nhan); font-weight: 600; }
+.gsb-co-san { padding: 1px 7px; border-radius: 999px; background: var(--gsb-nhan-nhat); color: var(--gsb-nhan-chu); font-weight: 600; }
 
 /* ── Chữ trả lời: cỡ dễ đọc, dòng thoáng, đầu mục rõ — đè màu cứng (#f1f5f9…) của ChatMarkdown theo chủ đề ── */
 .gsb-md { font-size: 14.5px; line-height: 1.7; color: var(--gsb-chu); }
@@ -83,38 +87,38 @@
 }
 .gsb-md .chat-markdown h1 { font-size: 1.12em; }
 .gsb-md .chat-markdown h2 { font-size: 1.05em; padding-bottom: 3px; border-bottom: 1px solid var(--gsb-vien); }
-.gsb-md .chat-markdown h3 { font-size: 1em; color: var(--gsb-nhan); }
+.gsb-md .chat-markdown h3 { font-size: 1em; color: var(--gsb-nhan-chu); }
 .gsb-md .chat-markdown h1:first-child, .gsb-md .chat-markdown h2:first-child, .gsb-md .chat-markdown h3:first-child { margin-top: 0; }
 .gsb-md .chat-markdown strong { color: var(--gsb-chu); font-weight: 650; }
 .gsb-md .chat-markdown ul, .gsb-md .chat-markdown ol { margin: 0.2em 0 0.7em; }
 .gsb-md .chat-markdown li { margin: 0.2em 0; line-height: 1.65; }
-.gsb-md .chat-markdown li::marker { color: var(--gsb-nhan); }
+.gsb-md .chat-markdown li::marker { color: var(--gsb-nhan-chu); }
 .gsb-md .chat-markdown blockquote { color: var(--gsb-chu-2); border-left-color: var(--gsb-nhan-vien); background: var(--gsb-nhan-nhat); padding: 6px 10px; border-radius: 0 8px 8px 0; }
 .gsb-md .chat-markdown hr { border-color: var(--gsb-vien); }
 .gsb-md .chat-markdown p code, .gsb-md .chat-markdown li code, .gsb-md .chat-markdown td code, .gsb-md .chat-markdown h3 code {
-  background: var(--gsb-nhan-nhat); color: var(--gsb-nhan); border-color: var(--gsb-nhan-vien); font-size: 0.86em;
+  background: var(--gsb-nhan-nhat); color: var(--gsb-nhan-chu); border-color: var(--gsb-nhan-vien); font-size: 0.86em;
 }
 .gsb-md .chat-markdown table { font-size: 13px; }
 .gsb-md .chat-markdown th { color: var(--gsb-chu); }
 .gsb-md .chat-markdown th, .gsb-md .chat-markdown td { border-color: var(--gsb-vien); }
 .gsb-md .chat-markdown div:has(> table) { border-color: var(--gsb-vien); max-width: 100%; }
-.gsb-md .chat-markdown a { color: var(--gsb-nhan); }
+.gsb-md .chat-markdown a { color: var(--gsb-nhan-chu); }
 /* Mốc thời gian ⇒ nút "▶ 3:20" tua video (themLienKet chèn `#tua-<giây>`). */
 .gsb-md .chat-markdown a[href^='#tua-'] {
   display: inline-flex; align-items: center; gap: 3px;
   padding: 0 7px; border-radius: 999px; text-decoration: none;
   background: var(--gsb-nhan-nhat); border: 1px solid var(--gsb-nhan-vien);
   font-size: 0.86em; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
-  color: var(--gsb-nhan); cursor: pointer;
+  color: var(--gsb-nhan-chu); cursor: pointer;
 }
 .gsb-md .chat-markdown a[href^='#tua-']::before { content: '▶'; font-size: 0.7em; }
-.gsb-md .chat-markdown a[href^='#tua-']:hover { background: var(--gsb-nhan); color: #fff; }
+.gsb-md .chat-markdown a[href^='#tua-']:hover { background: color-mix(in srgb, var(--gsb-nhan) 84%, #1b0d4a); color: #fff; }
 
 /* ── Chip ngữ cảnh (đoạn video / slide) ── */
 .gsb-chip {
   display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
   padding: 3px 6px 3px 9px; border-radius: 999px;
-  border: 1px solid var(--gsb-nhan-vien); background: var(--gsb-nhan-nhat); color: var(--gsb-nhan);
+  border: 1px solid var(--gsb-nhan-vien); background: var(--gsb-nhan-nhat); color: var(--gsb-nhan-chu);
   font-size: 12px; font-weight: 600;
 }
 .gsb-chip-chu { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -131,7 +135,7 @@
   font-size: 12.5px; line-height: 1.3; text-align: left; cursor: pointer;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
-.gsb-goi-y button:hover { border-color: var(--gsb-nhan-vien); color: var(--gsb-nhan); background: var(--gsb-nhan-nhat); }
+.gsb-goi-y button:hover { border-color: var(--gsb-nhan-vien); color: var(--gsb-nhan-chu); background: var(--gsb-nhan-nhat); }
 .gsb-goi-y button:disabled { opacity: 0.45; cursor: default; }
 .gsb-the-goi-y { display: grid; gap: 6px; }
 .gsb-the-goi-y button {
@@ -148,7 +152,7 @@
 /* ── Lời chào khi chưa hỏi gì ── */
 .gsb-chao { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
 .gsb-chao-the { flex: 1; padding: 10px 12px; border-radius: 4px 14px 14px 14px; background: var(--gsb-nen-2); border: 1px solid var(--gsb-vien); font-size: 14px; line-height: 1.6; color: var(--gsb-chu); }
-.gsb-chao-the b { color: var(--gsb-nhan); }
+.gsb-chao-the b { color: var(--gsb-nhan-chu); }
 .gsb-nhom-ten { margin: 12px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gsb-chu-3); }
 
 /* ── Ô soạn ── */
@@ -168,12 +172,12 @@
 .gsb-nut-gui {
   display: inline-flex; align-items: center; justify-content: center;
   width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; border: 0;
-  background: var(--gsb-nhan); color: #fff; cursor: pointer; transition: opacity 0.15s, transform 0.1s;
+  background: color-mix(in srgb, var(--gsb-nhan) 84%, #1b0d4a); color: #fff; cursor: pointer; transition: opacity 0.15s, transform 0.1s;
 }
 .gsb-nut-gui:active { transform: scale(0.94); }
 .gsb-nut-gui:disabled { opacity: 0.35; cursor: default; }
 .gsb-nut-anh { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 34px; flex-shrink: 0; border: 0; border-radius: 9px; background: transparent; color: var(--gsb-chu-3); cursor: pointer; }
-.gsb-nut-anh:hover { color: var(--gsb-nhan); background: var(--gsb-nhan-nhat); }
+.gsb-nut-anh:hover { color: var(--gsb-nhan-chu); background: var(--gsb-nhan-nhat); }
 .gsb-nut-anh:disabled { opacity: 0.35; cursor: default; }
 .gsb-goi-y-soan { margin-bottom: 7px; }
 .gsb-meo { margin-top: 5px; font-size: 11px; color: var(--gsb-chu-3); text-align: center; }

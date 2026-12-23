@@ -2,7 +2,7 @@
 """Chạy thật mọi câu SQL và script trong bai/ trên bộ dữ liệu, ghi mã + kết quả vào ../_ma.mjs để bài học in ra. Không sửa tay _ma.mjs.
     python3 sinh_ma.py <thư mục khach-co-trang đã đóng gói>"""
 import json, os, shutil, socket, sqlite3, subprocess, sys
-GOC = os.path.dirname(os.path.abspath(__file__)); K = os.path.abspath(sys.argv[1]); CODE, OUT = {}, {}
+GOC = os.path.dirname(os.path.abspath(__file__)); K = os.path.abspath(sys.argv[1]); assert os.path.exists(f'{K}/cotrang.db'), f'{K} không phải thư mục khach-co-trang đã đóng gói'; CODE, OUT = {}, {}
 os.environ['CHE_BI_MAT'] = 'chi-dung-de-hoc'   # khoá để học, bài 3.6 in ra
 def don_rac():                                  # tệp do các chương trình ghi ra; còn sót từ lần trước là kết quả sai
     for f in ('nhan-cua-toi.csv', 'sach.db', 'cho-chi-tam.csv', 'viec.db', 'da-xu-ly.json', 'dong-bo.db', 'mau.json', 'han-muc.json', 'da-tieu.json', 'nhap-2026-11-24.json', 'tu_khoa.py', 'duyet.db', 'hai-nguoi.db', 'so-mo-khoa.csv', 'duyet-2-tuan.csv', 'bao-cao.db'):
@@ -19,7 +19,8 @@ KHONG_CHAY = {'chi-doc.sql', 'thu_lui.py', 'ke_toan.py', 'mo_hinh.py', 'kho_duye
               'hoi_may.py', 'dong_goi.py', 'cai_dat.py', 'van_hanh.py', 'cat_csdl.py', 'soan_ngay.py', 'phieu_doi.py', 'thu_so_tay.py', 'thu_nhat_ky.py', 'dong_ho.py', 'su_co.py',      # Chương 8: sinh_8.py chạy
               'do_loi_noi.py', 'chuan_bi_demo.py', 'ba_nguoi_doc.py', 'hai_phong.py', 'sua_gi.py',      # Chương 9: sinh_9.py chạy
               'thu_huong_dan.py', 'phieu_tap.py', 'nam_tuan.py', 'co_dung.py', 'truoc_sau.py', 'ban_giao.py', 'chep_noi_hai.py', 'chung_rieng.py',      # Chương 10: sinh_10.py chạy
-              'tu_quen.py', 'bi_chiem.py', 'ban_do_du_lieu.py', 'bao_gia.py', 'han_luat.py'}      # Chương 11: sinh_11.py chạy
+              'tu_quen.py', 'bi_chiem.py', 'ban_do_du_lieu.py', 'bao_gia.py', 'han_luat.py',      # Chương 11: sinh_11.py chạy
+              'thep.py', 'bo_ten.py', 'phi_1.py', 'phi_2.py'}      # Chương 12: sinh_12.py chạy
 MCP = [{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'thu', 'version': '1'}}}, {'jsonrpc': '2.0', 'method': 'notifications/initialized'},
        {'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'}, {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': 'tra_don', 'arguments': {'ma': 'CT120750', 'luc': '2026-11-24 13:41:08'}}}]
 def cong_trong():
@@ -49,7 +50,7 @@ os.environ['LLM_MODEL'] = 'claude-sonnet-5-6'; OUT['do_khoa_sonnet'] = chay_may(
 # phần mềm ngoài: chạy tay một lần, lưu câu trả lời thật ở that/, ở đây chỉ kiểm nó còn khớp với chương trình
 OUT['mcp_that'] = open(f'{GOC}/that/mcp-inspector-2.13.0.txt', encoding='utf-8').read().rstrip()
 assert json.loads(OUT['mcp_that'])['content'] == json.loads(OUT['mcp_tra_don.py'].split('\n')[-1])['result']['content'], 'chạy lại mcp inspector'
-import sinh_8, sinh_9, sinh_10, sinh_11; OUT.update(sinh_8.chay(K)); OUT.update(sinh_9.chay(K)); OUT.update(sinh_10.chay(K)); OUT.update(sinh_11.chay(K)); OUT['8_may_linux'] = open(f'{GOC}/that/may-linux.txt', encoding='utf-8').read().split('1. hoi_may.py\n')[1].split('\n   (')[0]
+import sinh_8, sinh_9, sinh_10, sinh_11, sinh_12; OUT.update(sinh_8.chay(K)); OUT.update(sinh_9.chay(K)); OUT.update(sinh_10.chay(K)); OUT.update(sinh_11.chay(K)); OUT.update(sinh_12.chay(K)); OUT['8_may_linux'] = open(f'{GOC}/that/may-linux.txt', encoding='utf-8').read().split('1. hoi_may.py\n')[1].split('\n   (')[0]
 for f in sorted(os.listdir(f'{GOC}/bai')):
     if f.endswith('.md'): CODE[f] = open(f'{GOC}/bai/{f}', encoding='utf-8').read().rstrip()
 CODE['tai-lieu-api-2016.md'] = open(f'{GOC}/phat/ke-toan/tai-lieu-api-2016.md', encoding='utf-8').read().rstrip()

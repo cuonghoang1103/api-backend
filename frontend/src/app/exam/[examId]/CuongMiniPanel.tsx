@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Sparkles, Loader2, Send, X, Eye, Bot, BookOpen } from 'lucide-react';
+import { Loader2, Send, X, Eye, BookOpen } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { examApi } from '@/lib/api';
 import type { LuotHoi } from '@/lib/phongThi/api';
@@ -18,6 +18,7 @@ import DangSoanCau from '@/components/academy/giaSu/DangSoanCau';
 import { lietKeMarkdown } from '@/lib/phongThi/lietKe';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import ExamRichContent from '../ExamRichContent';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 type Mode =
   | 'how_to_solve' | 'how_to_remember' | 'knowledge'
@@ -190,7 +191,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
         className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full px-4 py-3 font-semibold shadow-lg transition-transform active:scale-95"
         style={{ background: 'var(--text-primary)', color: 'var(--bg-card)' }}
         aria-label={isVi ? 'Hỏi CuongMini' : 'Ask CuongMini'}>
-        <Bot className="h-5 w-5" /> {isVi ? 'Hỏi CuongMini' : 'Ask CuongMini'}
+        <CuongMiniRobot size={26} tinh /> {isVi ? 'Hỏi CuongMini' : 'Ask CuongMini'}
       </button>}
 
       {(open || nhung) && (
@@ -200,7 +201,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
             style={{ background: nhung ? 'transparent' : 'var(--bg-card)', color: 'var(--text-primary)' }}>
             {!nhung && <div className="flex items-center justify-between border-b px-4 py-3" style={{ borderColor: 'var(--border-color)' }}>
               <div className="flex items-center gap-2 font-bold">
-                <Sparkles className="h-4 w-4" style={{ color: 'var(--text-primary)' }} /> CuongMini · {questionLabel}
+                <CuongMiniRobot size={34} mood={asking ? 'nghi' : 'thuong'} /> CuongMini · {questionLabel}
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label={isVi ? 'Đóng' : 'Close'} className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-[var(--bg-surface)]"><X className="h-4 w-4" /></button>
             </div>}
@@ -247,9 +248,9 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
 
             <div className="flex-1 space-y-2 overflow-y-auto px-4 py-3">
               {turns.length === 0 && (
-                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                <div className="flex items-start gap-3 text-sm" style={{ color: 'var(--text-secondary)' }}><CuongMiniRobot size={56} /><p className="min-w-0 flex-1 pt-1">
                   {isVi ? 'Hỏi CuongMini về câu đang thi — cách làm, cách nhớ, kiến thức nền, hoặc gõ câu hỏi riêng của bạn.' : 'Ask CuongMini about this question — how to solve, how to remember, the underlying knowledge, or your own question.'}
-                </p>
+                </p></div>
               )}
               {turns.map((t, i) => (
                 <div key={i} className="rounded-lg px-3 py-2 text-sm"

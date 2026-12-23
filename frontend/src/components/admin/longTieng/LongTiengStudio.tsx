@@ -13,7 +13,7 @@ import './longTieng.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { AudioLines, Loader2, Plug } from 'lucide-react';
-import { GauPixel } from '@/components/chat/claude/GauPixel';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import { longTiengApi, type Viec } from '@/lib/longTieng';
 import { lamMuotEta, themMau, uocLuongConLai, type EtaMuot, type Mau } from '@/lib/longTiengTienDo';
 import { DANG_CHAY, docNho, ghiNho, giamChuyenDong, loi, tenViec } from './chung';
@@ -173,7 +173,7 @@ export default function LongTiengStudio() {
             <div className="lt-card flex items-center justify-center gap-3 py-10 lt-muted"><Loader2 className="lt-spin h-5 w-5" /> Đang tải việc của bạn…</div>
           ) : !viec.length ? (
             <section className="lt-card lt-empty">
-              <GauPixel emotion="sleepy" size={110} title="CuongMini đang chờ việc" />
+              <CuongMiniRobot mood="ngu" size={110} title="CuongMini đang chờ việc" />
               <b>Chưa có video nào</b>
               <p>Dán link ở ô phía trên là mình bắt tay vào làm liền — tải video, tách giọng, dịch, đọc bằng giọng bạn rồi ghép lại.</p>
             </section>

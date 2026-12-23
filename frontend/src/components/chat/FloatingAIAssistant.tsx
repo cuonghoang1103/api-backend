@@ -6,18 +6,16 @@ import toast from 'react-hot-toast';
 import { X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle } from 'lucide-react';
+import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { CuongMiniRobot, type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import { useChatStore } from '@/store/chatStore';
 import { useMusicStore } from '@/store/musicStore';
 import { useReduceAnimations } from '@/hooks/useIsTouch';
 import { useTranslation } from '@/hooks/useTranslation';
-import { getLandingCopy } from '@/components/home/landing/landingCopy';
 import ChatModal from './ChatModal';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 
-type RobotState = 'idle' | 'thinking' | 'typing';
 
 const IDLE_MESSAGES = [
   'Bạn cần hỗ trợ gì không?',
@@ -53,7 +51,6 @@ export default function FloatingAIAssistant() {
  const pathname = usePathname();
  const isLanding = pathname === '/';
  const { locale } = useTranslation();
- const landingCopy = getLandingCopy(locale);
  const chu = CHU_FAB[locale === 'en' ? 'en' : 'vi'];
  const idleMessages = locale === 'en' ? IDLE_MESSAGES_EN : IDLE_MESSAGES;
  // On MOBILE, show the AI bubble only on the home feed ('/') — on every other
@@ -113,7 +110,6 @@ export default function FloatingAIAssistant() {
  // Selector RIÊNG từng trường: `useChatStore()` trần đăng ký cả kho chat, nên MỖI mẩu chữ AI chảy về ở bất kỳ đâu
  // cũng vẽ lại nút này (và trước 17/11 còn khởi động lại vòng nhún framer của nó — robot giật).
  const isStreaming = useChatStore((s) => s.isStreaming);
- const robotEmotion = useChatStore((s) => s.robotEmotion);
  // When a track is loaded the mobile music bar sits above the bottom nav;
  // lift the robot above the bar too so it never overlaps it (mobile only —
  // see `.ai-robot-fab` in globals.css). 84px ≈ the mini-bar's height.
@@ -132,12 +128,9 @@ export default function FloatingAIAssistant() {
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tooltipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const robotState: RobotState = isStreaming
-    ? 'thinking'
-    : robotEmotion === 'typing'
-    ? 'typing'
-    : 'idle';
-  const mood: CamXucCuongMini = robotState === 'thinking' ? 'nghi' : robotState === 'typing' ? 'noi' : vuaBam ? 'vui' : 'thuong';
+  /** Câu trả lời đã có chữ chưa: chưa thì nghĩ, có rồi thì viết. Chỉ là một cờ nên chữ chảy về không vẽ lại nút. */
+  const coChu = useChatStore((s) => { const ds = s.messages.__modal__; const c = ds?.[ds.length - 1]; return c?.role === 'assistant' && !!c.content; });
+  const mood: CamXucCuongMini = isStreaming ? (coChu ? 'noi' : 'nghi') : vuaBam ? 'vui' : 'thuong';
 
   /*
    * ── Nút nổi CÓ MẶT hay không: báo cho kho gia sư ──
@@ -145,11 +138,15 @@ export default function FloatingAIAssistant() {
    * thì mục gia sư cuối bài tự cuộn tới thay. Thiếu cờ này thì bấm "Hỏi phần này" lúc trợ lý bị ẩn là không có gì xảy ra.
    */
   const datRobotSan = useGiaSuBaiStore((s) => s.datRobotSan);
-  const sanSang = !hidden && !isLanding;
+  const sanSang = !hidden;
   useEffect(() => {
     datRobotSan(sanSang);
     return () => datRobotSan(false);
   }, [sanSang, datRobotSan]);
+
+  /** Lớp mùa chỉ cho robot trên nút diễn trò khi nút đang rảnh. */
+  const datBan = useNutNoiStore((s) => s.datBan);
+  useEffect(() => { datBan(isOpen || isStreaming || vuaBam); return () => datBan(false); }, [isOpen, isStreaming, vuaBam, datBan]);
 
   const scheduleTooltip = useCallback(() => {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
@@ -229,6 +226,7 @@ export default function FloatingAIAssistant() {
   // bottom-6), so they don't overlap and the AI robot stays put.
 
   const handleClose = () => {
+    if (document.activeElement?.closest('[data-cm-chat]')) document.querySelector<HTMLElement>('.cmr-fab')?.focus({ preventScroll: true });
     setIsOpen(false);
     if (!isLanding && !laTrangHoc) scheduleTooltip();
   };
@@ -236,34 +234,6 @@ export default function FloatingAIAssistant() {
   // Route-based hide happens HERE — after every hook has run — so the hook
   // order stays identical whether or not the bubble is shown (see `hidden`).
   if (hidden) return null;
-
-  if (isLanding) {
-    return (
-      <>
-        <div
-          className="ai-robot-fab landing-ai-fab fixed bottom-6 right-6 z-[100]"
-          style={{ ['--music-offset' as string]: musicActive ? '84px' : '0px' } as React.CSSProperties}
-        >
-          <button
-            type="button"
-            className="landing-ai-fab-button"
-            onClick={() => {
-              setIsOpen(true);
-              setShowTooltip(false);
-            }}
-            aria-label={landingCopy.assistant.label}
-            title={landingCopy.assistant.label}
-          >
-            <MessageCircle aria-hidden size={18} />
-            <span>{landingCopy.assistant.label}</span>
-          </button>
-        </div>
-        <AnimatePresence>
-          {isOpen && <ChatModal onClose={handleClose} />}
-        </AnimatePresence>
-      </>
-    );
-  }
 
   /*
    * ⚠️⚠️ NÚT NỔI PHẢI ĐỨNG YÊN MỘT CHỖ, MỘT HÌNH (17/11/2026 — "icon hiện rồi biến").
@@ -327,22 +297,17 @@ export default function FloatingAIAssistant() {
             onClick={handleOpen}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            onFocus={() => setHover(true)}
+            onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setHover(true); }}
             onBlur={() => setHover(false)}
             className="cmr-fab relative flex h-20 w-20 cursor-pointer items-center justify-center rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet"
             aria-label={laTrangHoc ? chu.moHoc : chu.mo}
             title={laTrangHoc ? chu.hoiHoc : chu.troLy}
           >
             <span className="cmr-fab-nen" aria-hidden />
-            <CuongMiniRobot mood={mood} size={66} hover={hover && !reduceAnim} chopMat={!reduceAnim} />
+            {/* Khung chat đang mở: đầu khung đã có CuongMini, con trên nút đứng yên. */}
+            <CuongMiniRobot mood={isOpen ? 'thuong' : mood} tinh={isOpen && !vuaBam} size={isLanding ? 58 : 66} hover={hover && !reduceAnim && !isOpen} chopMat={!reduceAnim} />
           </button>
 
-          {/* Chấm "đang trả lời" — CSS thuần, không vòng lặp framer. */}
-          {isStreaming && (
-            <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-darkbg bg-red-500" aria-hidden>
-              <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
-            </span>
-          )}
         </div>
       </div>
 

@@ -82,7 +82,7 @@ export async function luuSoTay(userId: number, lessonId: number, b: { hieuGi?: s
 
 async function sanSangAi(userId: number) {
   if (!isAiAvailable('codelab')) throw new BadRequestError('AI đang tạm nghỉ — thử lại sau ít phút.');
-  if (!(await checkTokenQuota(userId))) throw new BadRequestError('Bạn đã dùng hết hạn mức AI hôm nay.');
+  if (!(await checkTokenQuota(userId))) throw new BadRequestError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.');
 }
 
 const dangTao = new Map<number, Promise<CauTuKiem[]>>();

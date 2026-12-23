@@ -41,6 +41,7 @@ import { inAppPath, isModifiedClick } from './links';
 import { tachGoiYHienThi } from '@/lib/cuongmini/goiYBuocTiep';
 import { useLayoutPrefs } from '../shell/panes';
 import { wt, wfmt } from '@/components/work/i18n';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import DefenseCoach from './DefenseCoach'; // dm5 G4 (D16): đồng hồ 40 s + khung PREP
 
 // ─── Kiểu + lưu trữ ──────────────────────────────────────────────
@@ -552,9 +553,7 @@ function AiPanel({ pid, config, issueNumber, quick, onClose, onClearIssue, onQui
         )}
         {/* Đầu ngăn */}
         <div className="flex shrink-0 items-start gap-2 border-b border-[var(--w-border)] bg-[var(--w-panel)] px-4 py-3">
-          <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[var(--w-accent-soft)] text-[var(--w-accent-text)]">
-            <Sparkles size={15} />
-          </span>
+          <CuongMiniRobot size={36} mood={waiting ? 'nghi' : 'thuong'} className="shrink-0" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <h2 className="truncate text-[14px] font-semibold" title={view === 'chat' && thread ? thread.title : undefined}>
@@ -640,7 +639,7 @@ function AiPanel({ pid, config, issueNumber, quick, onClose, onClearIssue, onQui
                       <div className="rounded-[12px] rounded-bl-[4px] border border-[var(--w-border)] bg-[var(--w-panel)] px-3 py-2.5">
                         {m.title && (
                           <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.03em] text-[var(--w-accent-text)]">
-                            <Sparkles size={11} /> {m.title}
+                            {m.title}
                           </div>
                         )}
                         {m.content ? <AiMarkdown text={tachGoiYHienThi(m.content).chu} /> : <span className="text-[13px] text-[var(--w-text-3)]">{wt('ai.noAnswer')}</span>}
@@ -1047,9 +1046,7 @@ function EmptyState({ suggestions, onPick, disabled, onBrowse, onTool, onDefense
   const [picking, setPicking] = useState(false);
   return (
     <div className="flex flex-col items-center px-2 pt-6 text-center">
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[var(--w-accent-soft)] text-[var(--w-accent-text)]">
-        <Sparkles size={19} />
-      </span>
+      <CuongMiniRobot size={76} />
       <div className="mt-3 text-[14px] font-semibold">{wt('ai.howHelp')}</div>
       <p className="mt-1 max-w-[320px] text-[12.5px] leading-relaxed text-[var(--w-text-2)]">
         {wt('ai.iCan')}

@@ -147,7 +147,7 @@ export default function MucLucVideo({ lessonId, track, layGiay, tua }: {
                 <div className="flex items-center gap-2 px-3 py-1.5">
                   <button type="button" onClick={() => tua(p.t)} title={`${noi('Tua tới', 'Jump to')} ${moc(p.t)}`}
                     className="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums"
-                    style={{ color: 'var(--gsb-nhan)', background: 'var(--gsb-nhan-nhat)' }}>
+                    style={{ color: 'var(--gsb-nhan-chu)', background: 'var(--gsb-nhan-nhat)' }}>
                     {moc(p.t)}
                   </button>
                   <button type="button" onClick={() => tua(p.t)} className="min-w-0 flex-1 truncate text-left text-[13.5px]"
@@ -162,7 +162,7 @@ export default function MucLucVideo({ lessonId, track, layGiay, tua }: {
                     <ChevronDown size={14} className={moLoiGiang ? 'rotate-180 transition-transform' : 'transition-transform'} />
                   </button>
                   <button type="button" onClick={() => moGiaSuBai(lessonId, { loai: 'doan', doan, theoMucLuc: true })}
-                    className="gsb-nut-tron" style={{ height: 26, color: 'var(--gsb-nhan)', borderColor: 'var(--gsb-nhan-vien)' }}
+                    className="gsb-nut-tron" style={{ height: 26, color: 'var(--gsb-nhan-chu)', borderColor: 'var(--gsb-nhan-vien)' }}
                     title={noi(`Hỏi CuongMini về phần “${p.ten}”`, `Ask CuongMini about “${p.ten}”`)}>
                     <MessageCircleQuestion size={13} /> <span className="hidden sm:inline">{noi('Hỏi phần này', 'Ask about this')}</span>
                   </button>
@@ -173,7 +173,7 @@ export default function MucLucVideo({ lessonId, track, layGiay, tua }: {
                     {cauTrongDoan(cues, doan).map((c, k) => (
                       <button key={k} type="button" onClick={() => tua(Number(c.t))}
                         className="flex w-full gap-2 rounded px-1 py-0.5 text-left hover:opacity-80">
-                        <span className="shrink-0 tabular-nums text-[11px]" style={{ color: 'var(--gsb-nhan)', paddingTop: 2 }}>{moc(Number(c.t))}</span>
+                        <span className="shrink-0 tabular-nums text-[11px]" style={{ color: 'var(--gsb-nhan-chu)', paddingTop: 2 }}>{moc(Number(c.t))}</span>
                         <span>{chuCau(c)}</span>
                       </button>
                     ))}

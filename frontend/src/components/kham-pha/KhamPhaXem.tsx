@@ -31,7 +31,6 @@ import { Flask } from '@phosphor-icons/react/dist/csr/Flask';
 import { Heart } from '@phosphor-icons/react/dist/csr/Heart';
 import { ListNumbers } from '@phosphor-icons/react/dist/csr/ListNumbers';
 import { ShareFat } from '@phosphor-icons/react/dist/csr/ShareFat';
-import { Sparkle } from '@phosphor-icons/react/dist/csr/Sparkle';
 import { Binoculars } from '@phosphor-icons/react/dist/csr/Binoculars';
 import { Wrench } from '@phosphor-icons/react/dist/csr/Wrench';
 import { X } from '@phosphor-icons/react/dist/csr/X';
@@ -46,6 +45,7 @@ import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import TheVideo from './TheVideo';
 import s from './khamPha.module.css';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 const ICON_LIEN_KET: Record<LienKetKP['loai'], typeof BookOpen> = { 'khoa-hoc': BookOpen, 'phong-lab': Flask, 'cong-cu': Wrench };
 const NHAN_LIEN_KET: Record<LienKetKP['loai'], string> = { 'khoa-hoc': 'Khoá học', 'phong-lab': 'Phòng lab', 'cong-cu': 'Công cụ' };
@@ -257,7 +257,7 @@ export default function KhamPhaXem({ duLieuDau = null, slug: slugProp }: { duLie
                       {daGan && xemSau ? <Check size={16} weight="bold" /> : <BookmarkSimple size={16} />} {daGan && xemSau ? 'Đã giữ chỗ' : 'Giữ chỗ xem sau'}
                     </button>
                     <button type="button" className={`${s.heroNut} ${s.heroNutPhu}`} onClick={() => hoi('Tóm tắt trước giúp mình những ý chính video này sẽ nói, kèm ví dụ dễ hiểu.')}>
-                      <Sparkle size={16} weight="fill" /> Hỏi CuongMini trước
+                      <CuongMiniRobot size={22} tinh /> Hỏi CuongMini trước
                     </button>
                   </div>
                 </div>
@@ -331,7 +331,7 @@ export default function KhamPhaXem({ duLieuDau = null, slug: slugProp }: { duLie
                   </div>
                 )}
               </div>
-              <button type="button" className={`${s.nut} ${s.nutChinh}`} onClick={() => hoi('')}><Sparkle size={16} weight="fill" /> Hỏi CuongMini</button>
+              <button type="button" className={`${s.nut} ${s.nutChinh}`} onClick={() => hoi('')}><CuongMiniRobot size={22} tinh /> Hỏi CuongMini</button>
             </div>
           </div>
 
@@ -387,7 +387,7 @@ export default function KhamPhaXem({ duLieuDau = null, slug: slugProp }: { duLie
           {/* ── Hỏi CuongMini ── */}
           {v.cauHoi.length > 0 && (
             <section className={s.hopHoi} aria-label="Hỏi CuongMini về video này">
-              <GauCT skin="phiHanhGia" bieuCam="vui" kieu="dau" kichThuoc={64} nhan="" dongDay={false} />
+              <CuongMiniRobot size={64} />
               <div>
                 <h3>Hỏi CuongMini về video này</h3>
                 <p>Chưa rõ chỗ nào? Bấm một câu gợi ý — CuongMini nhận sẵn ngữ cảnh video{coVideo ? ' và đoạn bạn đang xem' : ''}, bạn chỉ cần bấm Gửi.</p>

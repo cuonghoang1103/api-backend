@@ -789,24 +789,25 @@ def later_laws() -> list[Passage]:
     return result
 
 
+def one_file(file: Path) -> list[Passage]:
+    _, head, text = file.read_text("utf-8").split("---\\n", 2)
+    h = {k: v.strip() for k, v in (x.split(":", 1) for x in head.splitlines())}
+    return [
+        rule(
+            f"{h['ma']}-{part.split('.')[0]}",
+            h["ten"],
+            part,
+            valid_from=h["tu_ngay"],
+            valid_to=h["den_ngay"],
+            access=h["quyen"],
+            binding=h.get("trang_thai") != "khong-phai-quy-dinh",
+        )
+        for part in re.split(r"(?m)^## ", text)[1:]
+    ]
+
+
 def handbook(folder: Path = Path("data/handbook")) -> list[Passage]:
-    result = []
-    for file in sorted(folder.glob("*.md")):
-        _, head, text = file.read_text("utf-8").split("---\\n", 2)
-        h = {k: v.strip() for k, v in (x.split(":", 1) for x in head.splitlines())}
-        for part in re.split(r"(?m)^## ", text)[1:]:
-            result.append(
-                rule(
-                    f"{h['ma']}-{part.split('.')[0]}",
-                    h["ten"],
-                    part,
-                    valid_from=h["tu_ngay"],
-                    valid_to=h["den_ngay"],
-                    access=h["quyen"],
-                    binding=h.get("trang_thai") != "khong-phai-quy-dinh",
-                )
-            )
-    return result
+    return [p for file in sorted(folder.glob("*.md")) for p in one_file(file)]
 
 
 def collection() -> list[Passage]:
@@ -814,6 +815,833 @@ def collection() -> list[Passage]:
     if len({p.id for p in result}) != len(result):
         raise ValueError("two passages with the same id")
     return result
+`;
+const DB = `
+"""⟦One door to the database.|||Một cửa vào cơ sở dữ liệu.⟧"""
+
+import os
+
+import psycopg
+from pgvector.psycopg import register_vector
+
+# ⟦no password: this server listens only on your own computer|||không mật khẩu: máy chủ này chỉ nghe trên máy của bạn⟧
+LOCAL = "postgresql://postgres@127.0.0.1:5433/saomai"
+
+
+def connect() -> psycopg.Connection:
+    db = psycopg.connect(os.environ.get("DATABASE_URL", LOCAL), autocommit=True)
+    db.execute("CREATE EXTENSION IF NOT EXISTS vector")
+    register_vector(db)
+    return db
+`;
+const SQL_PY = `
+"""⟦Runs the statements of a file and shows what comes back: uv run sql.py x.sql|||Chạy các câu lệnh trong tệp và in kết quả: uv run sql.py x.sql⟧"""
+
+import re
+import sys
+from pathlib import Path
+
+from db import connect
+
+
+def show(names: list[str], rows: list[tuple]) -> None:
+    table = [names, *([str(x) for x in row] for row in rows)]
+    widths = [max(map(len, column)) for column in zip(*table, strict=True)]
+    for line in table:
+        cells = (x.ljust(w) for x, w in zip(line, widths, strict=True))
+        print("  " + "  ".join(cells).rstrip())
+
+
+if __name__ == "__main__":
+    text = Path(sys.argv[1]).read_text(encoding="utf-8")
+    with connect() as db:
+        for statement in re.split(r";\\s*\\n", text.strip().rstrip(";") + "\\n"):
+            print(statement.strip() + ";")
+            result = db.execute(statement.encode())
+            if result.description:
+                show([c.name for c in result.description], result.fetchall())
+`;
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS chunks (
+    id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    passage    text NOT NULL,
+    part       int  NOT NULL,
+    source     text NOT NULL,
+    title      text NOT NULL,
+    text       text NOT NULL,
+    valid_from date NOT NULL,
+    valid_to   date,
+    access     text NOT NULL,
+    binding    boolean NOT NULL,
+    embedding  vector(384) NOT NULL,
+    UNIQUE (passage, part)
+);
+`;
+const LOAD = `
+"""⟦The collection of Chapter 2 goes into the database.|||Kho của Chương 2 dọn vào cơ sở dữ liệu.⟧"""
+
+from pathlib import Path
+
+from cutting import RECIPE, model
+from db import connect
+from ingest import collection
+from structure import pieces
+from vector_cache import Cache
+
+INSERT = """
+INSERT INTO chunks (passage, part, source, title, text, valid_from, valid_to,
+                    access, binding, embedding)
+VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+"""
+
+
+def main() -> None:
+    Path("index").mkdir(exist_ok=True)
+    store = Cache("index/cache.db", RECIPE, model().passages)
+    chunks = [
+        (p, part, text)
+        for p in collection()
+        for part, text in enumerate(pieces(p.title, p.text), start=1)
+    ]
+    vectors = store.get([text for _, _, text in chunks])
+    rows = [
+        (
+            p.id,
+            part,
+            p.source,
+            p.title,
+            text,
+            p.valid_from,
+            p.valid_to or None,
+            p.access,
+            p.binding,
+            vector,
+        )
+        for (p, part, text), vector in zip(chunks, vectors, strict=True)
+    ]
+    with connect() as db, db.transaction():
+        db.execute(Path("schema.sql").read_text("utf-8").encode())
+        db.execute("TRUNCATE chunks")
+        db.cursor().executemany(INSERT, rows)
+    print(f"{len(rows)} chunks from {len({row[0] for row in rows})} passages")
+
+
+if __name__ == "__main__":
+    main()
+`;
+const ROOM = `
+"""⟦A database of its own for tests; nothing is emptied in a strange place.|||Cơ sở dữ liệu riêng cho test; ở chỗ lạ thì không dọn gì cả.⟧"""
+
+import os
+
+import psycopg
+from psycopg import sql
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
+
+from db import LOCAL, connect
+
+ENDING = "_test"
+
+
+def practice_address(address: str) -> str:
+    """⟦the same server, another database, and no settings taken along|||cùng máy chủ, cơ sở dữ liệu khác, và không mang theo thiết lập nào⟧"""
+    parts = conninfo_to_dict(address)
+    parts.pop("options", None)
+    name = str(parts.get("dbname", "postgres")).removesuffix(ENDING) + ENDING
+    return make_conninfo("", **{**parts, "dbname": name})
+
+
+def certain(db: psycopg.Connection) -> None:
+    """⟦an error unless this connection looks into the practice database|||báo lỗi nếu kết nối này không nhìn vào cơ sở dữ liệu thử⟧"""
+    query = "SELECT current_database(), current_schema()"
+    database, schema = db.execute(query).fetchone()
+    if not database.endswith(ENDING) or schema != "public":
+        raise RuntimeError(f"not a place for tests: {database}, schema {schema}")
+
+
+def enter() -> psycopg.Connection:
+    """⟦from here on everybody who calls connect() lands in the practice database|||từ đây ai gọi connect() cũng vào cơ sở dữ liệu thử⟧"""
+    address = os.environ.get("DATABASE_URL", LOCAL)
+    practice = practice_address(address)
+    name = conninfo_to_dict(practice)["dbname"]
+    with psycopg.connect(address, autocommit=True) as real:
+        known = real.execute("SELECT 1 FROM pg_database WHERE datname = %s", [name])
+        if known.fetchone() is None:
+            # ⟦a name cannot be a parameter: sql.Identifier puts it into quotes|||tên thì không làm tham số được: sql.Identifier đặt nó trong dấu nháy⟧
+            real.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
+    with psycopg.connect(practice) as db:
+        certain(db)
+    os.environ["DATABASE_URL"] = practice
+    return connect()
+`;
+const MANY = `
+"""⟦Two larger tables for experiments: real chunks, and a big invented one.|||Hai bảng lớn hơn để thử: đoạn thật, và một bảng to bịa ra.⟧"""
+
+import re
+import sys
+import time
+
+import numpy as np
+
+from cut import fixed
+from cutting import RECIPE, documents, model
+from data import passages
+from db import connect
+from structure import pieces
+from vector_cache import Cache
+
+
+def real() -> np.ndarray:
+    """⟦about 3,400 real texts: our collection, cut in five ways|||chừng 3.400 đoạn thật: kho của ta, cắt theo năm kiểu⟧"""
+    texts = [c for p in passages() for c in pieces(p.title, p.text)]
+    for p in passages():
+        texts += [s for s in re.split(r"(?<=[.;:])\\s+|\\n", p.text) if len(s) > 20]
+    for most, overlap in ((64, 0), (128, 32), (256, 64)):
+        texts += [c for doc in documents() for c in fixed(doc, most, overlap)]
+    store = Cache("index/cache.db", RECIPE, model().passages)
+    return store.get(list(dict.fromkeys(texts)))
+
+
+def invented(vectors: np.ndarray, n: int) -> np.ndarray:
+    """⟦points between two real ones, so that they are spread like real ones|||điểm nằm giữa hai điểm thật, để chúng trải ra gần như thật⟧"""
+    dice = np.random.default_rng(1)
+    a, b = (vectors[dice.integers(0, len(vectors), n)] for _ in range(2))
+    share = dice.random((n, 1))
+    mixed = share * a + (1 - share) * b + dice.normal(0, 0.005, a.shape)
+    return (mixed / np.linalg.norm(mixed, axis=1, keepdims=True)).astype(np.float32)
+
+
+def save(table: str, vectors: np.ndarray) -> None:
+    start = time.perf_counter()
+    with connect() as db:
+        db.execute(f"DROP TABLE IF EXISTS {table}")
+        db.execute(f"CREATE TABLE {table} (id int, team int, v vector(384))")
+        copy = f"COPY {table} FROM STDIN WITH (FORMAT BINARY)"
+        with db.cursor().copy(copy) as rows:
+            rows.set_types(["int4", "int4", "vector"])
+            for i, v in enumerate(vectors):
+                rows.write_row((i, i % 100, v))
+        db.execute(f"VACUUM ANALYZE {table}")
+    print(f"{table}: {len(vectors)} rows, {time.perf_counter() - start:.0f} s")
+
+
+if __name__ == "__main__":
+    few = real()
+    save("few", few)
+    save("many", invented(few, int(sys.argv[1]) if len(sys.argv) > 1 else 100_000))
+`;
+const RECALL = `
+"""⟦How much does an index find of what an exact search finds?|||Index tìm được bao nhiêu phần so với tìm chính xác?⟧"""
+
+import time
+from collections.abc import Sequence
+from statistics import median
+
+import numpy as np
+import psycopg
+
+from cutting import model
+from data import questions
+
+
+def ask(db: psycopg.Connection, query: str, vectors: np.ndarray):
+    """⟦for each vector the ids that the query finds; and the median time in ms|||với mỗi vector: các id tìm được; và thời gian trung vị, ms⟧"""
+    result, times = [], []
+    for v in vectors:
+        start = time.perf_counter()
+        rows = db.execute(query, [v]).fetchall()
+        times.append((time.perf_counter() - start) * 1000)
+        result.append([row[0] for row in rows])
+    return result, median(times)
+
+
+def recall(found: Sequence[Sequence[int]], exact: Sequence[Sequence[int]]) -> float:
+    """⟦share of the exact neighbours that were found as well|||phần hàng xóm chính xác cũng được tìm thấy⟧"""
+    hits = sum(len(set(a) & set(b)) for a, b in zip(found, exact, strict=True))
+    return hits / sum(map(len, exact))
+
+
+def our_questions() -> np.ndarray:
+    return model().questions([q.text for q in questions()])
+`;
+const SEARCH = `
+"""⟦The best passages for one question, on one day, for one person.|||Các đoạn tốt nhất cho một câu hỏi, vào một ngày, cho một người.⟧"""
+
+from datetime import date
+from typing import NamedTuple
+
+import numpy as np
+import psycopg
+from psycopg.rows import namedtuple_row
+
+from cutting import model
+
+NEAREST = """
+SELECT passage, part, source, title, text, 1 - (embedding <=> %(q)s) AS cosine
+FROM chunks
+WHERE valid_from <= %(day)s AND (valid_to IS NULL OR valid_to >= %(day)s)
+  AND access IN ('moi-nguoi', %(role)s)
+  AND binding
+ORDER BY embedding <=> %(q)s
+LIMIT %(k)s
+"""
+
+
+def nearest(
+    db: psycopg.Connection, q: np.ndarray, day: date, role: str, k: int = 5
+) -> list[NamedTuple]:
+    values = {"q": q, "day": day, "role": role, "k": k}
+    return db.cursor(row_factory=namedtuple_row).execute(NEAREST, values).fetchall()
+
+
+def search(
+    db: psycopg.Connection, question: str, day: date, role: str, k: int = 5
+) -> list[NamedTuple]:
+    return nearest(db, model().questions([question])[0], day, role, k)
+`;
+const EMBED_SERVER = `
+"""⟦Our own model behind an address, for practising.|||Mô hình của ta đứng sau một địa chỉ, để tập.⟧"""
+
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+from embed import Embedder
+
+MODEL = Embedder()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_POST(self):
+        size = int(self.headers["Content-Length"])
+        texts = json.loads(self.rfile.read(size))["input"]
+        vectors = MODEL.encode(texts)
+        rows = enumerate(vectors)
+        data = [{"index": i, "embedding": v.tolist()} for i, v in rows]
+        # ⟦a provider may send them in any order: here backwards|||nhà cung cấp có thể gửi theo thứ tự bất kỳ: ở đây là ngược⟧
+        body = json.dumps({"data": data[::-1], "model": "e5-small"}).encode()
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+def server(port: int = 8101) -> HTTPServer:
+    return HTTPServer(("127.0.0.1", port), Handler)
+
+
+if __name__ == "__main__":
+    server().serve_forever()
+`;
+const TABLES = `
+CREATE TABLE IF NOT EXISTS passages (
+    id          text PRIMARY KEY,
+    origin      text NOT NULL,
+    source      text NOT NULL,
+    title       text NOT NULL,
+    valid_from  date NOT NULL,
+    valid_to    date CHECK (valid_to >= valid_from),
+    access      text NOT NULL,
+    binding     boolean NOT NULL,
+    fingerprint text NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pieces (
+    passage_id text NOT NULL REFERENCES passages ON DELETE CASCADE,
+    part       int  NOT NULL,
+    text       text NOT NULL,
+    embedding  vector(384) NOT NULL,
+    PRIMARY KEY (passage_id, part)
+);
+`;
+const SYNC = `
+"""⟦Makes the database equal to the documents, and touches only what is different.|||Làm cho cơ sở dữ liệu khớp với tài liệu, chỉ đụng tới chỗ khác nhau.⟧"""
+
+import hashlib
+import json
+import sys
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable
+from dataclasses import asdict
+from functools import partial
+from pathlib import Path
+
+import psycopg
+
+from cutting import RECIPE, model
+from data import Passage
+from db import connect
+from ingest import labour_code, later_laws, one_file
+from structure import pieces
+from vector_cache import Cache
+
+type Readers = dict[str, Callable[[], list[Passage]]]
+# ⟦id -> (origin, fingerprint), as it stands in the database now|||mã -> (nguồn, dấu vân tay), đúng như đang nằm trong cơ sở dữ liệu⟧
+type There = dict[str, tuple[str, str]]
+
+SAVE = """
+INSERT INTO passages (id, origin, source, title, valid_from, valid_to,
+                      access, binding, fingerprint)
+VALUES (%(id)s, %(origin)s, %(source)s, %(title)s, %(valid_from)s, %(valid_to)s,
+        %(access)s, %(binding)s, %(fingerprint)s)
+ON CONFLICT (id) DO UPDATE SET
+    origin = EXCLUDED.origin, source = EXCLUDED.source, title = EXCLUDED.title,
+    valid_from = EXCLUDED.valid_from, valid_to = EXCLUDED.valid_to,
+    access = EXCLUDED.access, binding = EXCLUDED.binding,
+    fingerprint = EXCLUDED.fingerprint
+"""
+
+
+def fingerprint(p: Passage) -> str:
+    """⟦everything on which the rows of this passage depend|||mọi thứ mà các dòng của quy định này phụ thuộc⟧"""
+    parts = [RECIPE, "pieces 300", asdict(p)]
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
+
+
+def save(db: psycopg.Connection, origin: str, p: Passage, store: Cache) -> None:
+    texts = pieces(p.title, p.text)
+    # ⟦the slow part first, before the transaction|||phần chậm làm trước, ngoài giao dịch⟧
+    vectors = store.get(texts)
+    with db.transaction():
+        values = asdict(p) | {"origin": origin, "fingerprint": fingerprint(p)}
+        db.execute(SAVE, values | {"valid_to": p.valid_to or None})
+        db.execute("DELETE FROM pieces WHERE passage_id = %s", [p.id])
+        db.cursor().executemany(
+            "INSERT INTO pieces VALUES (%s, %s, %s, %s)",
+            [
+                (p.id, n, t, v)
+                for n, (t, v) in enumerate(zip(texts, vectors), start=1)
+            ],
+        )
+
+
+def read_all(readers: Readers) -> tuple[dict[str, list[Passage]], dict[str, str]]:
+    """⟦what could be read, and for the rest the reason|||những gì đọc được, và lý do của phần còn lại⟧"""
+    good: dict[str, list[Passage]] = {}
+    problems: dict[str, str] = {}
+    for origin, read in readers.items():
+        try:
+            found = read()
+            if not found:
+                raise ValueError("no rules inside")
+            good[origin] = found
+        except Exception as e:
+            problems[origin] = f"{type(e).__name__}: {e}"
+    return good, problems
+
+
+def one_place_each(
+    good: dict[str, list[Passage]], problems: dict[str, str], there: There
+) -> None:
+    """⟦an id from two places: which one is right? Only a person knows that|||một mã tới từ hai nơi: bên nào đúng? Chỉ con người mới biết⟧"""
+    places: defaultdict[str, list[str]] = defaultdict(list)
+    # ⟦a file that cannot be read today still owns its rules|||tệp hôm nay không đọc được thì vẫn là chủ các quy định của nó⟧
+    for id, (origin, _) in there.items():
+        if origin in problems:
+            places[id].append(origin)
+    for origin, passages in good.items():
+        for p in passages:
+            places[p.id].append(origin)
+    twice = [
+        f"{id} from {' and '.join(x)}" for id, x in places.items() if len(x) > 1
+    ]
+    if twice:
+        raise ValueError("; ".join(sorted(twice)))
+
+
+def too_many(there: There, gone: Iterable[str], most_lost: float) -> list[str]:
+    """⟦counted for each source: a small folder must not vanish behind a large law|||đếm theo từng nguồn: thư mục nhỏ không được biến mất sau lưng bộ luật lớn⟧"""
+
+    def source(id: str) -> str:
+        return there[id][0].partition("/")[0]
+
+    before, lost = Counter(map(source, there)), Counter(map(source, gone))
+    return [
+        f"{n} of {before[name]} from {name} would vanish"
+        for name, n in lost.items()
+        if n > most_lost * before[name]
+    ]
+
+
+def sync(
+    db: psycopg.Connection, readers: Readers, store: Cache, most_lost: float = 0.1
+) -> tuple[Counter[str], dict[str, str]]:
+    """⟦gives back how many were touched, and what went wrong|||trả về đã đụng tới bao nhiêu, và chỗ nào hỏng⟧"""
+    lock = db.execute("SELECT pg_try_advisory_lock(20261223)").fetchone()
+    if lock != (True,):
+        raise RuntimeError("another sync is running")
+    try:
+        rows = db.execute("SELECT id, origin, fingerprint FROM passages").fetchall()
+        there = {id: (origin, mark) for id, origin, mark in rows}
+        good, problems = read_all(readers)
+        one_place_each(good, problems, there)
+        count: Counter[str] = Counter()
+        wanted = set()
+        for origin, passages in good.items():
+            for p in passages:
+                wanted.add(p.id)
+                if there.get(p.id) == (origin, fingerprint(p)):
+                    count["same"] += 1
+                else:
+                    save(db, origin, p, store)
+                    count["changed" if p.id in there else "new"] += 1
+        # ⟦a broken file is not a deleted file: its passages stay as they were|||tệp hỏng không phải tệp đã xoá: quy định của nó giữ nguyên⟧
+        gone = [
+            id
+            for id, (origin, _) in there.items()
+            if id not in wanted and origin not in problems
+        ]
+        if reasons := too_many(there, gone, most_lost):
+            problems["nothing deleted"] = ", ".join(reasons)
+        else:
+            db.execute("DELETE FROM passages WHERE id = ANY(%s)", [gone])
+            count["deleted"] = len(gone)
+        return count, problems
+    finally:
+        db.execute("SELECT pg_advisory_unlock(20261223)")
+
+
+def everything(folder: Path = Path("data/handbook")) -> Readers:
+    files = {
+        f"handbook/{f.name}": partial(one_file, f)
+        for f in sorted(folder.glob("*.md"))
+    }
+    if not files:
+        raise FileNotFoundError(f"no files in {folder}: is the drive there?")
+    return {"labour code": labour_code, "later laws": later_laws, **files}
+
+
+def prepare(db: psycopg.Connection) -> Cache:
+    # ⟦words.sql comes in Lesson 5.2; only this program changes tables|||words.sql tới Bài 5.2 mới có; chỉ chương trình này được đổi bảng⟧
+    for file in (Path("tables.sql"), Path("words.sql")):
+        if file.exists():
+            db.execute(file.read_text("utf-8").encode())
+    Path("index").mkdir(exist_ok=True)
+    return Cache("index/cache.db", RECIPE, model().passages)
+
+
+if __name__ == "__main__":
+    # ⟦uv run sync.py 0.5: a person has looked, and up to half of a source may go|||uv run sync.py 0.5: có người đã xem, và được xoá tới một nửa của một nguồn⟧
+    most_lost = float(sys.argv[1]) if len(sys.argv) > 1 else 0.1
+    with connect() as db:
+        count, problems = sync(db, everything(), prepare(db), most_lost)
+    print(dict(count))
+    for origin, reason in problems.items():
+        print(f"PROBLEM {origin}: {reason}")
+    raise SystemExit(1 if problems else 0)
+`;
+const SCORE = `
+"""⟦One line of numbers for one way of searching, kind by kind.|||Một dòng số cho mỗi cách tìm, theo từng loại câu.⟧"""
+
+from collections.abc import Callable
+from dataclasses import replace
+from datetime import date
+
+from data import Question, questions
+from measure import first_hit
+
+# ⟦questions with numbers and codes, written for this chapter|||câu hỏi có số và mã, viết riêng cho chương này⟧
+NUMBERS = {
+    "Mẫu LT-01 dùng để làm gì?": "LTG-1",
+    "NP-02 là mẫu gì?": "QT-NP-1",
+    "CT-03 nộp cho ai?": "CTP-3",
+    "Khi nào thì gọi 1080?": "ATX-3 COD-4",
+    "Điều 113 nói về chuyện gì?": "BLLD-113",
+    "Điều 97 quy định gì?": "BLLD-97",
+    "Điều 46 nói gì?": "BLLD-46",
+    "Nội dung Điều 169 là gì?": "BLLD-169",
+    "Điều 62 là điều gì?": "BLLD-62",
+    "Cho xem Điều 20": "BLLD-20",
+}
+KINDS = ("normal", "typed badly", "date", "numbers")
+HEAD = f"{'':<26}{'normal':<10}{'badly':<10}{'date':<10}numbers"
+type Find = Callable[[str, date, str], list]
+
+
+def asked(kind: str) -> list[Question]:
+    if kind != "numbers":
+        return questions(kind)
+    form = questions("normal")[0]
+    return [
+        replace(form, text=text, sources=tuple(ids.split()))
+        for text, ids in NUMBERS.items()
+    ]
+
+
+def rate(name: str, find: Find) -> dict[str, list[int | None]]:
+    """⟦find gives the best five; the result: the place of the right one, or None|||find trả về năm đoạn tốt nhất; kết quả: hạng của đoạn đúng, hoặc None⟧"""
+    result = {
+        kind: [
+            first_hit(find(q.text, date.fromisoformat(q.as_of), q.role), q)
+            for q in asked(kind)
+        ]
+        for kind in KINDS
+    }
+    cells = [f"{len(r) - r.count(None):>2}/{len(r):<7}" for r in result.values()]
+    print(f"{name:<26}{''.join(cells)}".rstrip())
+    return result
+`;
+const WORDS_SQL = `
+ALTER TABLE pieces ADD COLUMN IF NOT EXISTS words tsvector
+    GENERATED ALWAYS AS (to_tsvector('simple', text)) STORED;
+CREATE INDEX IF NOT EXISTS pieces_words ON pieces USING gin (words);
+`;
+const FULLTEXT = `
+"""⟦Search by words, inside PostgreSQL.|||Tìm theo từ, ngay trong PostgreSQL.⟧"""
+
+import re
+from datetime import date
+
+import psycopg
+from psycopg.rows import namedtuple_row
+
+from nearest import SIEVE
+
+BY_WORDS = f"""
+SELECT p.id, c.part, p.title, c.text,
+       ts_rank(c.words, to_tsquery('simple', %(w)s), 1) AS score
+FROM pieces c JOIN passages p ON p.id = c.passage_id
+WHERE {SIEVE} AND c.words @@ to_tsquery('simple', %(w)s)
+ORDER BY score DESC, p.id, c.part
+LIMIT %(k)s
+"""
+
+
+def any_word(text: str) -> str:
+    """⟦'nghỉ cưới' -> 'nghỉ | cưới': one of the words is enough|||'nghỉ cưới' -> 'nghỉ | cưới': có một từ là được⟧"""
+    return " | ".join(dict.fromkeys(re.findall(r"\\w+", text.lower())))
+
+
+def by_words(
+    db: psycopg.Connection, text: str, day: date, role: str, k: int = 5
+) -> list:
+    values = {"w": any_word(text), "day": day, "role": role, "k": k}
+    return (
+        db.cursor(row_factory=namedtuple_row).execute(BY_WORDS, values).fetchall()
+    )
+`;
+const FUSE = `
+"""⟦Several lists of results become one: only the places count, not the scores.|||Nhiều danh sách kết quả thành một: chỉ tính hạng, không tính điểm.⟧"""
+
+from collections import defaultdict
+from collections.abc import Hashable, Iterable
+
+
+def fuse[T: Hashable](*lists: Iterable[T], k: int = 60) -> list[T]:
+    points: defaultdict[T, float] = defaultdict(float)
+    for found in lists:
+        for place, item in enumerate(found, start=1):
+            points[item] += 1 / (k + place)
+    # ⟦sorted is stable: on a tie the one that was met first stays in front|||sorted giữ thứ tự: hoà nhau thì ai gặp trước đứng trước⟧
+    return sorted(points, key=lambda item: -points[item])
+`;
+const HYBRID = `
+"""⟦Meaning, words and article numbers in one query.|||Nghĩa, từ và số điều luật trong một truy vấn.⟧"""
+
+import re
+from datetime import date
+
+import numpy as np
+import psycopg
+from psycopg.rows import namedtuple_row
+
+from fulltext import any_word
+from nearest import SIEVE
+
+HYBRID = f"""
+WITH allowed AS MATERIALIZED (
+    SELECT p.id, c.part, p.title, c.text, c.words, c.embedding
+    FROM pieces c JOIN passages p ON p.id = c.passage_id
+    WHERE {SIEVE}
+), meaning AS (
+    SELECT id, part,
+           row_number() OVER (ORDER BY embedding <=> %(q)s, id, part) AS place
+    FROM allowed ORDER BY place LIMIT %(deep)s
+), words AS (
+    SELECT id, part, row_number() OVER (
+        ORDER BY ts_rank(words, to_tsquery('simple', %(w)s), 1) DESC, id, part
+    ) AS place
+    FROM allowed WHERE words @@ to_tsquery('simple', %(w)s)
+    ORDER BY place LIMIT %(deep)s
+), address AS (
+    SELECT id, part, 0 AS place FROM allowed
+    WHERE title ~* ('^điều (' || %(articles)s || ')\\\\.')
+), points AS (
+    SELECT id, part, sum(1.0 / (%(flat)s + place)) + sum((place = 0)::int) AS score
+    FROM (TABLE meaning UNION ALL TABLE words UNION ALL TABLE address)
+    GROUP BY id, part
+)
+SELECT id, part, title, text, score
+FROM points JOIN allowed USING (id, part)
+ORDER BY score DESC, id, part
+LIMIT %(k)s
+"""
+
+
+def articles(text: str) -> str:
+    """⟦'Điều 97 và điều 98' -> '97|98'; none named: a pattern that fits nothing|||'Điều 97 và điều 98' -> '97|98'; không nêu điều nào: một mẫu không khớp gì⟧"""
+    return "|".join(re.findall(r"điều\\s+(\\d{1,3})\\b", text.lower())) or "none"
+
+
+def hybrid(
+    db: psycopg.Connection,
+    text: str,
+    q: np.ndarray,
+    day: date,
+    role: str,
+    k: int = 5,
+    deep: int = 50,
+    flat: int = 60,
+    use_words: bool = True,
+) -> list:
+    values = {
+        "q": q,
+        "w": any_word(text) if use_words else "",
+        "articles": articles(text),
+        "day": day,
+        "role": role,
+        "k": k,
+        "deep": deep,
+        "flat": flat,
+    }
+    return db.cursor(row_factory=namedtuple_row).execute(HYBRID, values).fetchall()
+`;
+const RESTORE = `
+"""⟦Puts the accents back: 'toi sap cuoi vo' -> 'tôi sắp cưới vợ'.|||Trả dấu lại: 'toi sap cuoi vo' -> 'tôi sắp cưới vợ'.⟧"""
+
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from collections.abc import Iterable
+from itertools import pairwise
+from math import log
+
+SHORT = {
+    "bn": "bao nhiêu",
+    "cty": "công ty",
+    "dc": "được",
+    "hk": "không",
+    "k": "không",
+    "ko": "không",
+    "ntn": "như thế nào",
+    "nv": "nhân viên",
+    "trc": "trước",
+    "vs": "với",
+}
+
+
+def bare(text: str) -> str:
+    """⟦small letters, no accents|||chữ thường, không dấu⟧"""
+    letters = unicodedata.normalize("NFD", text.lower())
+    return "".join(c for c in letters if not unicodedata.combining(c)).replace(
+        "đ", "d"
+    )
+
+
+def has_accent(text: str) -> bool:
+    return bare(text) != text.lower()
+
+
+class Restorer:
+    def __init__(self, texts: Iterable[str]) -> None:
+        self.one: Counter[str] = Counter()
+        self.two: Counter[tuple[str, str]] = Counter()
+        for text in texts:
+            for sentence in re.split(r"[^\\w\\s]|\\n", text.lower()):
+                words = ["<start>", *re.findall(r"\\w+", sentence)]
+                self.one.update(words)
+                self.two.update(pairwise(words))
+        self.total = self.one.total()
+        self.readings: defaultdict[str, list[str]] = defaultdict(list)
+        for word in self.one:
+            self.readings[bare(word)].append(word)
+
+    def cost(self, before: str, word: str) -> float:
+        together = self.two[before, word] / (self.one[before] + 1)
+        alone = (self.one[word] + 0.1) / self.total
+        return -log(0.8 * together + 0.2 * alone)
+
+    def __call__(self, text: str) -> str:
+        if has_accent(text):
+            return text
+        words = [
+            SHORT.get(word, word) for word in re.findall(r"[\\w-]+", text.lower())
+        ]
+        words = " ".join(words).split()
+        # ⟦too many strange syllables: another language, not a lazy thumb|||quá nhiều tiếng lạ: đây là ngôn ngữ khác, không phải gõ lười⟧
+        if sum(bare(word) in self.readings for word in words) < 0.6 * len(words):
+            return text
+        # ⟦for each reading of the last word: the cheapest way to it|||với mỗi cách đọc của từ cuối: đường rẻ nhất tới nó⟧
+        ways: dict[str, tuple[float, list[str]]] = {"<start>": (0.0, [])}
+        for word in words:
+            ways = {
+                reading: min(
+                    (cost + self.cost(last, reading), [*way, reading])
+                    for last, (cost, way) in ways.items()
+                )
+                for reading in self.readings.get(word, [word])
+            }
+        return " ".join(min(ways.values())[1])
+`;
+const FIND = `
+"""⟦The search of Sao Mai: accents, meaning, words, article numbers.|||Cách tìm của Sao Mai: dấu, nghĩa, từ, số điều luật.⟧"""
+
+from datetime import date
+
+import psycopg
+
+from cutting import model
+from hybrid import hybrid
+from restore import Restorer, has_accent
+
+# ⟦a word that stands only in a secret file must not come back in a question|||từ chỉ có trong tài liệu kín thì không được hiện ra trong câu hỏi⟧
+OPEN = """
+SELECT c.text FROM pieces c JOIN passages p ON p.id = c.passage_id
+WHERE p.access = 'moi-nguoi'
+"""
+
+
+class Search:
+    def __init__(self, db: psycopg.Connection) -> None:
+        self.db = db
+        self.restore = Restorer(text for (text,) in db.execute(OPEN))
+
+    def find(self, text: str, day: date, role: str, k: int = 5) -> list:
+        text = self.restore(text)
+        q = model().questions([text])[0]
+        # ⟦still no accent: a code or another language, and there words mislead|||vẫn không có dấu: một mã hoặc tiếng nước khác, và khi đó từ chỉ làm lạc⟧
+        return hybrid(self.db, text, q, day, role, k, use_words=has_accent(text))
+`;
+const NEAREST_PY = `
+"""⟦The best pieces for one question, on one day, for one person.|||Các mẩu tốt nhất cho một câu hỏi, vào một ngày, cho một người.⟧"""
+
+from datetime import date
+from typing import NamedTuple
+
+import numpy as np
+import psycopg
+from psycopg.rows import namedtuple_row
+
+SIEVE = """
+    p.valid_from <= %(day)s AND (p.valid_to IS NULL OR p.valid_to >= %(day)s)
+    AND p.access IN ('moi-nguoi', %(role)s) AND p.binding
+"""
+NEAREST = f"""
+SELECT p.id, c.part, p.source, p.title, c.text,
+       1 - (c.embedding <=> %(q)s) AS score
+FROM pieces c JOIN passages p ON p.id = c.passage_id
+WHERE {SIEVE}
+ORDER BY c.embedding <=> %(q)s
+LIMIT %(k)s
+"""
+
+
+def nearest(
+    db: psycopg.Connection, q: np.ndarray, day: date, role: str, k: int = 5
+) -> list[NamedTuple]:
+    values = {"q": q, "day": day, "role": role, "k": k}
+    return db.cursor(row_factory=namedtuple_row).execute(NEAREST, values).fetchall()
 `;
 export const PROJECT = `
 [project]
@@ -825,6 +1653,8 @@ dependencies = [
     "httpx>=0.28,<0.30",
     "numpy>=2.3",
     "onnxruntime>=1.24,<1.33",
+    "pgvector>=0.5,<0.6",
+    "psycopg[binary]>=3.3,<4",
     "pypdf>=7.4,<8",
     "tokenizers>=1.0,<2",
 ]
@@ -854,4 +1684,23 @@ export default {
   'filters.py': { bai: '2.4', ma: FILTERS },
   'read_pdf.py': { bai: '2.5', ma: READ_PDF },
   'ingest.py': { bai: '2.6', ma: INGEST },
+  'db.py': { bai: '3.1', ma: DB },
+  'sql.py': { bai: '3.1', ma: SQL_PY },
+  'schema.sql': { bai: '3.1', ma: SCHEMA },
+  'load.py': { bai: '3.1', ma: LOAD },
+  'many.py': { bai: '3.2', ma: MANY },
+  'room.py': { bai: '3.6', ma: ROOM },
+  'recall.py': { bai: '3.2', ma: RECALL },
+  'search.py': { bai: '3.3', ma: SEARCH },
+  'embed_server.py': { bai: '1.2', ma: EMBED_SERVER },
+  'tables.sql': { bai: '4.1', ma: TABLES },
+  'sync.py': { bai: '4.3', ma: SYNC },
+  'nearest.py': { bai: '4.4', ma: NEAREST_PY },
+  'score.py': { bai: '5.1', ma: SCORE },
+  'words.sql': { bai: '5.2', ma: WORDS_SQL },
+  'fulltext.py': { bai: '5.2', ma: FULLTEXT },
+  'fuse.py': { bai: '5.3', ma: FUSE },
+  'hybrid.py': { bai: '5.4', ma: HYBRID },
+  'restore.py': { bai: '5.5', ma: RESTORE },
+  'find.py': { bai: '5.5', ma: FIND },
 };

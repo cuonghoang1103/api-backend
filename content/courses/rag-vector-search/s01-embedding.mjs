@@ -107,37 +107,7 @@ const B2 = bai({
   khoi: [
     h('1. The call', '1. Lời gọi'),
     p('Most providers have taken over the same form: `POST …/embeddings` with a list of texts, and a list of vectors comes back. So that you can practise without a key, we put our own model behind such an address, in thirty lines. The program below starts it, asks it and ends it again.', 'Phần lớn nhà cung cấp dùng chung một dạng: `POST …/embeddings` kèm danh sách đoạn chữ, và nhận về danh sách vector. Để bạn tập được mà không cần khoá, ta đặt chính mô hình của mình sau một địa chỉ như vậy, ba mươi dòng. Chương trình dưới đây khởi động nó, hỏi nó, rồi tắt nó.'),
-    chay({ id: '1-2-api', co: ['embed.py'], tep: { 'embed_server.py': `
-"""⟦Our own model behind an address, for practising.|||Mô hình của ta đứng sau một địa chỉ, để tập.⟧"""
-import json
-from http.server import BaseHTTPRequestHandler, HTTPServer
-
-from embed import Embedder
-
-MODEL = Embedder()
-
-
-class Handler(BaseHTTPRequestHandler):
-    def do_POST(self):
-        size = int(self.headers["Content-Length"])
-        texts = json.loads(self.rfile.read(size))["input"]
-        vectors = MODEL.encode(texts)
-        rows = enumerate(vectors)
-        data = [{"index": i, "embedding": v.tolist()} for i, v in rows]
-        # ⟦a provider may send them in any order: here backwards|||nhà cung cấp có thể gửi theo thứ tự bất kỳ: ở đây là ngược⟧
-        body = json.dumps({"data": data[::-1], "model": "e5-small"}).encode()
-        self.send_response(200)
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-
-    def log_message(self, *args):
-        pass
-
-
-def server(port: int = 8101) -> HTTPServer:
-    return HTTPServer(("127.0.0.1", port), Handler)
-`, 'embed_api.py': `
+    chay({ id: '1-2-api', co: ['embed.py'], tep: { 'embed_server.py': MA['embed_server.py'].ma, 'embed_api.py': `
 """⟦Vectors over the network, a hundred texts per call.|||Lấy vector qua mạng, mỗi lần gọi một trăm đoạn.⟧"""
 import httpx
 import numpy as np

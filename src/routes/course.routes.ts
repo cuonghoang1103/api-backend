@@ -8,7 +8,8 @@ import { layMuc, type HienMuc } from '../services/nguoiDung/mucHoSo.js';
 import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
-import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
+import { chayLuotGiaSu, huyLuotGiaSu, moLuotGiaSu, type KetQuaHoi, type LuotGiaSu, type TutorAskOpts } from '../services/courseTutor.service.js';
+import { laMaModel, loiTuChoi } from '../services/cuongMini/luotModel.js';
 import { luuLuotHoi } from '../services/courseTutor.luu.js';
 import { docCauHoi, docLichSu, docQuizGui } from '../utils/cauHoiAi.js';
 import { capNeuDu } from '../services/chungNhan/dichVu.js';
@@ -40,6 +41,7 @@ import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js'
 import { BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
 import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
 import { tinHieuKhachDong } from '../utils/khachDong.js';
+import { laAppIos } from '../utils/appIos.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
 
@@ -3257,101 +3259,96 @@ router.post('/lessons/:id(\\d+)/quiz/submit', authenticate, gioiHanQuiz, async (
   } catch (e) { next(e); }
 });
 
-// POST /api/v1/courses/lessons/:id/ai/ask — hỏi bất cứ điều gì về bài đang học.
-router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response<ApiResponse>, next) => {
+/** Thân request của MỘT câu hỏi gia sư, dùng chung cho hai tuyến dưới: thiếu một trường ở một tuyến là gia sư "quên" bối cảnh đúng lúc phải đi đường lùi. */
+function docLuotHoi(req: Request, res: Response): TutorAskOpts {
+  const b = (req.body ?? {}) as Record<string, unknown>;
+  const giay = Number(b.phuDeGiay);
+  return {
+    userId: req.userId!,
+    model: laMaModel(b.model) ? b.model : undefined,
+    question: docCauHoi(b.question),
+    history: docLichSu(b.history),
+    english: b.english === true,
+    ngonNguWeb: b.ngonNguWeb === 'en' ? 'en' : 'vi',
+    // Chỉ để BÁO đây là câu mẫu; máy chủ tự đối chiếu câu hỏi và tự dựng khoá (`courseTutor.cauMau.ts`).
+    cacheKey: typeof b.cacheKey === 'string' ? b.cacheKey.slice(0, 80) : undefined,
+    // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
+    refresh: b.refresh === true,
+    quizContext: docQuizGui(b.quizContext),
+    images: docAnhDan(b.images),
+    // PHÒNG HỌC VIDEO: gia sư đọc phụ đề của chính video đang xem; `phuDeGiay` để câu "giải thích đoạn này" trả lời đúng chỗ.
+    phongVideo: b.phongVideo === true,
+    phuDeGiay: Number.isFinite(giay) ? Math.max(0, Math.floor(giay)) : undefined,
+    // Track đang xem (VI = video riêng R2 ⇒ phụ đề riêng). Thiếu ⇒ YouTube như cũ.
+    videoTrack: chuanTrack(b.videoTrack),
+    // "Hỏi phần này" / "Hỏi đoạn đang xem" / "Hỏi slide này" — chỉ mốc + số, máy chủ tự cắt chữ.
+    doan: docDoanHoi(b.doan),
+    slide: docSlideHoi(b.slide),
+    signal: tinHieuKhachDong(res),
+  };
+}
+/** Mở lượt: quyền xem bài, câu có sẵn, lượt trong ngày. Client có màn hết lượt (`hoiKhiHet`) nhận mã lỗi; app cũ thì lượt đó tự chạy 3.11. */
+async function moLuotHoi(req: Request, res: Response, onCho?: (dang: boolean) => void): Promise<LuotGiaSu> {
+  await chanBaiKhongQuyen(req.userId, Number(req.params.id)); // gia sư đọc nội dung bài ⇒ cùng cửa quyền
+  const l = await moLuotGiaSu(Number(req.params.id), { ...docLuotHoi(req, res), ...(onCho ? { onCho } : {}) });
+  if (l.tuChoi && req.body?.hoiKhiHet === true) { huyLuotGiaSu(l); throw loiTuChoi(l.tuChoi, { en: req.body?.ngonNguWeb === 'en', ios: laAppIos(req) }); }
+  return l;
+}
+const traVeHoi = (out: KetQuaHoi) => ({ answer: out.answer, cached: out.cached, english: out.english, ...(out.model ? { model: out.model } : {}), ...(out.fellBack ? { fellBack: true } : {}), ...(out.luot ? { luot: out.luot } : {}) });
+/** Chống dội: 40 câu/phút mỗi tài khoản, không ai gõ tay tới mức này. */
+const gioiHanHoi = rateLimit({
+  windowMs: 60_000, max: 40, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => `gia-su:${(req as Request).userId}`,
+  message: { success: false, message: 'Bạn hỏi hơi nhanh, đợi một chút rồi hỏi tiếp nhé.', code: 'RATE_LIMIT_EXCEEDED' },
+});
+
+// POST /api/v1/courses/lessons/:id/ai/ask — hỏi bất cứ điều gì về bài đang học. Hợp đồng chọn model + lượt: docs/cuongmini-luot-model.md.
+router.post('/lessons/:id(\\d+)/ai/ask', authenticate, gioiHanHoi, async (req, res: Response<ApiResponse>, next) => {
   try {
-    await chanBaiKhongQuyen(req.userId, Number(req.params.id)); // gia sư đọc nội dung bài ⇒ cùng cửa quyền
-    const out = await askCourseTutor(Number(req.params.id), {
-      userId: req.userId!,
-      question: docCauHoi(req.body?.question),
-      history: docLichSu(req.body?.history),
-      english: req.body?.english === true,
-      ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
-      // Chỉ để BÁO đây là câu mẫu; máy chủ tự đối chiếu câu hỏi và tự dựng khoá (`courseTutor.cauMau.ts`).
-      cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 80) : undefined,
-      // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
-      // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
-      refresh: req.body?.refresh === true,
-      quizContext: docQuizGui(req.body?.quizContext),
-      images: docAnhDan(req.body?.images),
-      // Đường LÙI cũng phải nhận bối cảnh phòng video. Chỉ gắn ở đường
-      // stream thì lúc SSE hỏng, gia sư đột nhiên "quên" mất video — người
-      // dùng thấy câu trả lời chung chung mà không hiểu vì sao.
-      phongVideo: req.body?.phongVideo === true,
-      phuDeGiay: Number.isFinite(Number(req.body?.phuDeGiay))
-        ? Math.max(0, Math.floor(Number(req.body.phuDeGiay))) : undefined,
-      // Track đang xem (VI = video riêng R2 ⇒ phụ đề riêng). Thiếu ⇒ YouTube như cũ.
-      videoTrack: chuanTrack(req.body?.videoTrack),
-      // "Hỏi phần này" / "Hỏi đoạn đang xem" / "Hỏi slide này" (17/11/2026) — chỉ mốc + số, máy chủ tự cắt chữ.
-      doan: docDoanHoi(req.body?.doan),
-      slide: docSlideHoi(req.body?.slide),
-      signal: tinHieuKhachDong(res),
-    });
-    res.json({ success: true, data: { answer: out.answer, cached: out.cached, english: out.english } });
-    // Cả đường LÙI (không stream) cũng phải lưu. Chỉ gắn ở đường stream thì
-    // mọi lượt hỏi lúc SSE hỏng sẽ biến mất khỏi "Câu hỏi thường gặp" — và
-    // đó đúng là lúc người dùng ít để ý nhất.
+    const out = await chayLuotGiaSu(await moLuotHoi(req, res));
+    res.json({ success: true, data: traVeHoi(out) });
+    // Cả đường LÙI (không stream) cũng phải lưu. Chỉ gắn ở đường stream thì mọi lượt hỏi lúc SSE hỏng sẽ biến mất khỏi "Câu hỏi thường gặp".
     await luuLuotHoi(Number(req.params.id), req.userId!, out);
-  } catch (e) { next(e); }
+  } catch (e) {
+    const data = (e as { data?: unknown }).data;
+    if (e instanceof AppError && data && !res.headersSent) { res.status(e.statusCode).json({ success: false, message: e.message, code: e.code, data } as ApiResponse); return; }
+    next(e);
+  }
 });
 
 // POST /api/v1/courses/lessons/:id/ai/ask-stream — bản STREAM (SSE), "gõ từng chữ".
 // Khung: {type:'delta',text}… rồi {type:'done',answer} (bản chuẩn cuối) hoặc
 // {type:'error',error,code?}. {type:'cho',dang} khi lượt này phải xếp hàng sau câu trước rồi tới lượt. Frontend hiện dần theo delta, chốt bằng answer; hỏng thì
-// tự lùi về route /ai/ask thường.
-router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) => {
-  res.setHeader('Content-Type', 'text/event-stream');
-  res.setHeader('Cache-Control', 'no-cache, no-transform');
-  res.setHeader('Connection', 'keep-alive');
-  res.setHeader('X-Accel-Buffering', 'no'); // tắt buffer của Nginx cho SSE
-  res.flushHeaders?.();
-
+// tự lùi về route /ai/ask thường. Không được dùng bậc đã chọn ⇒ trả JSON kèm mã lỗi, KHÔNG mở SSE.
+router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, gioiHanHoi, async (req, res) => {
   const send = (obj: unknown): void => { if (!res.writableEnded) res.write(`data: ${JSON.stringify(obj)}\n\n`); };
-  // Giữ kết nối sống qua Nginx (60s) + reset đồng hồ nhàn của client.
-  const keepalive = setInterval(() => { if (!res.writableEnded) res.write(': ka\n\n'); }, 15_000);
-  req.on('close', () => clearInterval(keepalive));
+  let keepalive: NodeJS.Timeout | undefined;
+  const moSse = (): void => {
+    if (res.headersSent) return;
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no'); // tắt buffer của Nginx cho SSE
+    res.flushHeaders?.();
+    // Giữ kết nối sống qua Nginx (60s) + reset đồng hồ nhàn của client.
+    keepalive = setInterval(() => { if (!res.writableEnded) res.write(': ka\n\n'); }, 15_000);
+  };
+  res.on('close', () => clearInterval(keepalive));
 
   try {
-    await chanBaiKhongQuyen(req.userId, Number(req.params.id));
-    const out = await streamCourseTutor(
-      Number(req.params.id),
-      {
-        userId: req.userId!,
-        question: docCauHoi(req.body?.question),
-        history: docLichSu(req.body?.history),
-        english: req.body?.english === true,
-        ngonNguWeb: req.body?.ngonNguWeb === 'en' ? 'en' : 'vi',
-        // Chỉ để BÁO đây là câu mẫu; máy chủ tự đối chiếu câu hỏi và tự dựng khoá (`courseTutor.cauMau.ts`).
-      cacheKey: typeof req.body?.cacheKey === 'string' ? req.body.cacheKey.slice(0, 80) : undefined,
-        // "Hỏi lại mới": bỏ qua ĐỌC cache nhưng vẫn GHI ĐÈ — đường duy nhất
-        // sửa được một mục cache hỏng (xem TutorAskOpts.refresh).
-        refresh: req.body?.refresh === true,
-        quizContext: docQuizGui(req.body?.quizContext),
-        images: docAnhDan(req.body?.images),
-        // PHÒNG HỌC VIDEO: gia sư được nạp phụ đề của chính video đang xem,
-        // và `phuDeGiay` cho biết người học đang ở giây nào để câu "giải
-        // thích đoạn này" trả lời đúng chỗ thay vì đoán.
-        phongVideo: req.body?.phongVideo === true,
-        phuDeGiay: Number.isFinite(Number(req.body?.phuDeGiay))
-          ? Math.max(0, Math.floor(Number(req.body.phuDeGiay))) : undefined,
-        // Track đang xem (VI = video riêng R2 ⇒ phụ đề riêng). Thiếu ⇒ YouTube như cũ.
-        videoTrack: chuanTrack(req.body?.videoTrack),
-        // "Hỏi phần này" / "Hỏi đoạn đang xem" / "Hỏi slide này" (17/11/2026) — chỉ mốc + số, máy chủ tự cắt chữ.
-        doan: docDoanHoi(req.body?.doan),
-        slide: docSlideHoi(req.body?.slide),
-        signal: tinHieuKhachDong(res),
-        onCho: (dang) => send({ type: 'cho', dang }),
-      },
-      (delta) => send({ type: 'delta', text: delta }),
-    );
+    const luot = await moLuotHoi(req, res, (dang) => send({ type: 'cho', dang }));
+    moSse();
+    const out = await chayLuotGiaSu(luot, (delta) => send({ type: 'delta', text: delta }));
     // cached:true ⇒ out.answer là bản có sẵn, không có delta nào trước đó → frontend
     // hiện thẳng answer + gắn nhãn "⚡ Trả lời có sẵn".
-    send({ type: 'done', answer: out.answer, cached: out.cached, english: out.english });
+    send({ type: 'done', ...traVeHoi(out) });
     /* Lưu SAU khi đã gửi xong cho người dùng: ghi vào DB không được nằm giữa
        họ và câu trả lời. Lưu cả lượt lấy từ cache — mục "Câu hỏi thường gặp"
        là lịch sử AI ĐÃ TRẢ LỜI AI, không phải nhật ký gọi model. */
     await luuLuotHoi(Number(req.params.id), req.userId!, out);
   } catch (e) {
+    const data = (e as { data?: unknown }).data;
+    if (e instanceof AppError && data && !res.headersSent) { res.status(e.statusCode).json({ success: false, message: e.message, code: e.code, data }); return; }
+    moSse(); // lỗi khác giữ dạng cũ: khung `error` trong SSE, client cũ đọc được
     send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.', code: (e as { code?: string })?.code });
   } finally {
     clearInterval(keepalive);

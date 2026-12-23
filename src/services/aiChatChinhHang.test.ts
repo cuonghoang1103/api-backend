@@ -16,7 +16,7 @@ test('bậc → model chính hãng mặc định, env đè chỉ nhận claude-*
 test('trần $/ngày: tổng 0 = tắt, vượt người = chặn', () => {
   assert.equal(trongTranChat({ ca: 0, nguoi: 0 }), true);
   assert.equal(trongTranChat({ ca: 30, nguoi: 0 }), false);
-  assert.equal(trongTranChat({ ca: 1, nguoi: 3 }), false);
+  assert.equal(trongTranChat({ ca: 1, nguoi: 10 }), false);
   process.env.WEB_CHAT_CHINH_HANG_USD_NGAY = '0';
   assert.equal(trongTranChat({ ca: 0, nguoi: 0 }), false);
   delete process.env.WEB_CHAT_CHINH_HANG_USD_NGAY;

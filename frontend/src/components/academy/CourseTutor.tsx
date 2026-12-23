@@ -27,6 +27,8 @@ import { cauHoiSlide, docSlide, khoaCacheSlide, type Slide } from '@/components/
 import TinNhanGiaSu from '@/components/academy/giaSu/TinNhanGiaSu';
 import KhungSoanGiaSu from '@/components/academy/giaSu/KhungSoanGiaSu';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
+import ChonModel, { useModelCuongMini } from '@/components/cuongmini/ChonModel';
+import { HetLuot } from '@/components/cuongmini/NoiRieng';
 import { useCamXucGiaSu } from '@/components/cuongmini/useCamXucGiaSu';
 import { doanQuanhGiay } from '@/lib/mucLucVideo';
 import { moc } from '@/lib/mocThoiGian';
@@ -78,6 +80,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
 }) {
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const { isPro } = usePro();
+  const { co } = useModelCuongMini(); const hoiDuoc = isPro || co === true;
   const chu = useChuGiaSu();
 
   const g = useGiaSuBai({
@@ -86,7 +89,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
   const { turns, setQuestion, asking, inQuiz, hoi: ask, hoiTiengAnh: askEnglish, hoiLaiMoi: askFresh, nhoLaiCauCu } = g;
 
   const cuoi = turns[turns.length - 1];
-  const mood = useCamXucGiaSu({ dangHoi: asking, coChu: !!(cuoi?.streaming && cuoi.content), soLoi: g.soLoi, chao: false });
+  const mood = useCamXucGiaSu({ dangHoi: asking, coChu: !!(cuoi?.streaming && cuoi.content), soLoi: g.soLoi, chao: false, hetLuot: !!g.biChan });
 
   const khungRef = useRef<HTMLElement>(null);
   const cuonRef = useRef<HTMLDivElement>(null);
@@ -155,9 +158,9 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
           <div style={{ minWidth: 0, flex: 1 }}>
             <div className="gsb-dau-ten">
               {inQuiz ? chu.tieuDeQuiz : chu.tieuDe}
-              <span className="gsb-huy-hieu" style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)', color: '#fff' }}>
+              {!co && <span className="gsb-huy-hieu" style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)', color: '#fff' }}>
                 <Crown size={10} /> Pro
-              </span>
+              </span>}
             </div>
             <div className="gsb-dau-phu" title={lessonTitle || label}>
               {inQuiz ? chu.phuQuiz : chu.phu(lessonTitle || label)}
@@ -195,7 +198,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
           <div style={{ padding: 14 }}>
             <Link href="/login" className="text-sm underline" style={{ color: 'var(--gsb-nhan)' }}>{chu.dangNhapDeDung}</Link>
           </div>
-        ) : !isPro ? (
+        ) : !hoiDuoc ? (
           <div style={{ padding: 14 }}>
             <Link href="/pro" className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold"
               style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)', color: '#fff' }}>
@@ -232,7 +235,9 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
                 )}
               </div>
             )}
+            {g.biChan && <div style={{ padding: '10px 14px 0' }}><HetLuot loi={g.biChan.loi} coTep={g.biChan.coAnh} onDungTiep={g.dungTiep} /></div>}
             <KhungSoanGiaSu
+              duoi={co ? <ChonModel khoa={asking} /> : undefined}
               question={g.question}
               setQuestion={setQuestion}
               asking={asking}

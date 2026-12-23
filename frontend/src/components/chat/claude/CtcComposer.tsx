@@ -6,9 +6,11 @@
  */
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowUp, AudioLines, Check, Sparkle, ChevronDown, FileText, Loader2, Lock, Mic, Paperclip, Plus, Square, X } from 'lucide-react';
+import { ArrowUp, AudioLines, Check, Sparkle, FileText, Loader2, Lock, Mic, Paperclip, Plus, Square, X } from 'lucide-react';
 import { toast } from 'sonner';
-import { CHAT_MODELS, DEFAULT_CHAT_MODEL_ID, getChatModel, useChatModelStore } from '@/lib/aiChatModels';
+import { getChatModel, useChatModelStore } from '@/lib/aiChatModels';
+import ChonModel from '@/components/cuongmini/ChonModel';
+import { tinhTrang, useKhoLuotModel } from '@/lib/cuongmini/luotModel';
 import {
   FILE_ACCEPT, MAX_DOCS, MAX_DOC_BYTES, MAX_IMAGES, compressImage, docMediaType, readAsDataURL,
   buildProjectDoc, filesFromDrop, filesFromZip,
@@ -60,68 +62,6 @@ function docDuocTep(id: string): boolean {
   return t === 'pro' || t === 'max';
 }
 
-export function CtcModelPicker({ isPro, disabled, placement = 'up' }: { isPro: boolean; disabled?: boolean; placement?: 'up' | 'down' }) {
-  const L = useL();
-  const router = useRouter();
-  const { modelId, setModelId } = useChatModelStore();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useClickOutside(open, ref, useCallback(() => setOpen(false), []));
-  const effective = !isPro && getChatModel(modelId).tier !== 'default' ? DEFAULT_CHAT_MODEL_ID : modelId;
-  const active = getChatModel(effective);
-
-  return (
-    <div ref={ref} style={{ position: 'relative' }}>
-      <button
-        type="button"
-        className="ctc-model-btn"
-        disabled={disabled}
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        data-testid="ctc-model-btn"
-      >
-        {active.label}
-        <ChevronDown size={14} />
-      </button>
-      {open && (
-        <div className="ctc-menu ctc-model-menu" data-place={placement} role="menu">
-          <div className="ctc-menu-label">{L('Chọn model', 'Choose model')}</div>
-          {CHAT_MODELS.filter((m) => !m.hidden).map((m) => {
-            const locked = m.tier !== 'default' && !isPro;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                role="menuitemradio"
-                aria-checked={m.id === effective}
-                className="ctc-menu-item ctc-model-item"
-                onClick={() => {
-                  setOpen(false);
-                  if (locked) {
-                    toast.info(L(`${m.label} dành cho tài khoản Pro`, `${m.label} is for Pro accounts`), { action: { label: L('Nâng cấp', 'Upgrade'), onClick: () => router.push('/pro') } });
-                    return;
-                  }
-                  setModelId(m.id);
-                }}
-              >
-                <span style={{ minWidth: 0 }}>
-                  <b>
-                    {m.label}
-                    {locked && <span className="ctc-lock"><Lock size={10} /> Pro</span>}
-                  </b>
-                  <small>{m.desc}</small>
-                </span>
-                {m.id === effective && <Check size={16} className="ctc-model-check" />}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComposer(
   { onSend, onStop, onVoice, isStreaming, isPro, placeholder, autoFocus, belowLeft, menuPlacement = 'up', skill, skills, onPickSkill },
   ref,
@@ -141,7 +81,10 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
 
   const modelId = useChatModelStore((s) => s.modelId);
   const setModelId = useChatModelStore((s) => s.setModelId);
-  const isVision = isPro && docDuocTep(modelId);
+  const { co: coLuot, luot } = useKhoLuotModel();
+  /** Tài khoản này gửi tệp được không: có lượt theo model thì mọi tài khoản đã xác thực, chưa có thì chỉ Pro. */
+  const guiTepDuoc = coLuot ? !['dangNhap', 'xacThuc'].includes(tinhTrang(luot, 'cuongmini-pro-2')) : isPro;
+  const isVision = guiTepDuoc && docDuocTep(modelId);
 
   useImperativeHandle(ref, () => ({
     focus: () => taRef.current?.focus(),
@@ -164,7 +107,12 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
 
   // Bảo đảm tài khoản Pro + model đọc file được (chung cho ảnh/doc/dự án).
   const baoDamProDocFile = useCallback((): boolean => {
-    if (!isPro) {
+    if (coLuot && !guiTepDuoc) {
+      const kh = tinhTrang(luot, 'cuongmini-pro-2') === 'dangNhap';
+      toast.info(kh ? L('Đăng nhập để gửi ảnh và tài liệu', 'Sign in to send images and documents') : L('Xác thực email để gửi ảnh và tài liệu', 'Verify your email to send images and documents'), { action: { label: kh ? L('Đăng nhập', 'Sign in') : L('Cài đặt', 'Settings'), onClick: () => router.push(kh ? '/login' : '/settings') } });
+      return false;
+    }
+    if (!guiTepDuoc) {
       toast.info(L('Gửi ảnh và tài liệu cần tài khoản Pro', 'Sending images and documents needs a Pro account'), { action: { label: L('Nâng cấp', 'Upgrade'), onClick: () => router.push('/pro') } });
       return false;
     }
@@ -174,7 +122,7 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
       toast.info(L('Đã chuyển sang CuongMini Pro 2 để đọc ảnh/tài liệu', 'Switched to CuongMini Pro 2 to read images/documents'));
     }
     return true;
-  }, [isPro, modelId, setModelId, router]);
+  }, [coLuot, luot, guiTepDuoc, modelId, setModelId, router]);
 
   // Kéo folder / tải .zip ⇒ gói mọi file code/text thành MỘT tài liệu dự án (đã lọc + trần dung lượng).
   const addProject = useCallback(async (name: string, items: { path: string; file?: File; bytes?: Uint8Array; size: number }[]) => {
@@ -322,7 +270,7 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
             <div className="ctc-menu ctc-plus-menu" role="menu">
               <button type="button" className="ctc-menu-item" onClick={() => { setPlusOpen(false); fileRef.current?.click(); }}>
                 <Paperclip size={16} />{L(' Tải ảnh hoặc tệp lên', ' Upload an image or file')}
-                {!isPro && <span className="ctc-lock"><Lock size={10} /> Pro</span>}
+                {!guiTepDuoc && <span className="ctc-lock"><Lock size={10} /> {coLuot ? L('Tài khoản', 'Account') : 'Pro'}</span>}
               </button>
               {onVoice && (
                 <button type="button" className="ctc-menu-item" onClick={() => { setPlusOpen(false); onVoice(); }}>
@@ -376,7 +324,7 @@ export const CtcComposer = forwardRef<CtcComposerHandle, Props>(function CtcComp
     </div>
       <div className="ctc-below">
         <div className="ctc-below-left">{belowLeft}</div>
-        <CtcModelPicker isPro={isPro} disabled={isStreaming} placement={menuPlacement} />
+        <ChonModel khoa={isStreaming} cho={menuPlacement} />
       </div>
     </div>
   );

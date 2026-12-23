@@ -20,6 +20,8 @@ import { nhanDoan } from '@/lib/mucLucVideo';
 import { cauHienThi } from './cauHienThi';
 import { useChuGiaSu, useNgonNguGiaSu } from './chuGiaSu';
 import DangSoanCau from './DangSoanCau';
+import { TheTraLoi } from '@/components/cuongmini/NoiRieng';
+import { gonLienKet } from '@/lib/cuongmini/lienKetTraLoi';
 import './giaSu.css';
 
 /** Chip ngữ cảnh gọn: "🎬 Tên chương · 3:20 – 5:10" / "📑 SWT0 · slide 2 — ISTQB". */
@@ -127,11 +129,12 @@ export default function TinNhanGiaSu({
                 ) : (
                   <div className="gsb-md">
                     {/* `renderMath` chỉ bật khi đã gõ xong — KaTeX/mermaid dựng lại ở mỗi mẩu delta thì nhấp nháy. */}
-                    <ChatMarkdown content={coVideo ? themLienKet(t.content) : t.content} renderMath={!t.streaming} />
+                    <ChatMarkdown content={gonLienKet(coVideo ? themLienKet(t.content) : t.content)} renderMath={!t.streaming} />
                     {t.streaming && <span className="gsb-con-tro" />}
                   </div>
                 )}
               </div>
+              {!t.streaming && t.content && <TheTraLoi chu={t.content} />}
               {!t.streaming && t.content && (
                 <div className="gsb-hanh-dong">
                   {t.cached && <span className="gsb-co-san">{c.coSan}</span>}

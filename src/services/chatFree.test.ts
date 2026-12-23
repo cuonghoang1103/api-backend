@@ -62,7 +62,7 @@ test('chuỗi: model chính hỏng thì sang model lùi trong cùng lượt; gã
   C.xoaNghi(); goi.length = 0; kieu['gpt-a'] = 'gay'; let d: any; assert.deepEqual(await ca({ khiXong: (x: any) => { d = x; } }), { s: 'xin chào', duoc: true }); assert.equal(goi.length, 1); assert.ok(d.ra > 0);
 });
 
-test('cổng báo quá nhanh (429): bỏ cả cổng đó, không thử thêm model của nó; hết đường thì báo để nơi gọi lùi tiếp', async () => {
+test('cổng báo quá nhanh (429): bỏ cả nhóm model đó, không thử thêm model cùng nhóm; hết đường thì báo để nơi gọi lùi tiếp', async () => {
   kieu['gpt-a'] = 'cham429'; assert.deepEqual(await ca(), { s: '', duoc: false }); assert.deepEqual(goi.map((g) => g.model), ['gpt-a']);
 });
 

@@ -1,0 +1,305 @@
+{
+  "trackSlug": "forward-deployed-engineer-practice",
+  "moduleSlug": "fde-12-4-dong-vai-khach",
+  "lesson": {
+    "course": "forward-deployed-engineer",
+    "slug": "fde-12-4-dong-vai-khach"
+  },
+  "exercises": [
+    {
+      "title": "Delivery fees, version two",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "validation",
+        "integer arithmetic"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Compute the fee of each parcel. Zone <code>\"in\"</code> costs 20000, zone <code>\"out\"</code> 30000. The first 2000 grams are included, every <strong>started</strong> kilogram above costs 5000 more. After that the shop gets <code>discount[i]</code> percent off. Then the customer says: \"Yesterday there was a negative fee.\" So: if the weight is not above 0, the zone is unknown, or the discount is not between 0 and 100, return <code>-1</code> for this parcel, which means \"somebody has to look\".</p>\n<h4>Requirements</h4>\n<ul>\n  <li>All fees are whole numbers: the prices are multiples of 5000.</li>\n  <li>A discount of 100 gives a fee of 0. That is allowed.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tính phí từng đơn. Vùng <code>\"in\"</code> giá 20000, vùng <code>\"out\"</code> giá 30000. Đã gồm 2000 gam đầu, sau đó mỗi ký, <strong>lẻ cũng tính tròn một ký</strong>, thêm 5000. Rồi shop được giảm <code>discount[i]</code> phần trăm. Khách lại nói: \"Hôm qua có đơn phí bị âm.\" Vì vậy: nếu cân nặng không lớn hơn 0, vùng lạ, hoặc mức giảm không nằm trong khoảng 0 tới 100, thì trả về <code>-1</code> cho đơn đó, nghĩa là \"cần người xem\".</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Phí nào cũng là số nguyên: các mức giá đều là bội của 5000.</li>\n  <li>Giảm 100 thì phí bằng 0. Vậy là hợp lệ.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "fees([1500,4000,2001], [\"in\",\"out\",\"in\"], [0,0,10])",
+          "output": "[20000,40000,22500]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Check first, calculate afterwards.|||Kiểm trước, tính sau.",
+        "Started kilograms: <code>(grams - 2000 + 999) / 1000</code> as a whole-number division, and not below 0.|||Số ký tính tròn lên: <code>(grams - 2000 + 999) / 1000</code>, chia lấy phần nguyên, và không nhỏ hơn 0."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns the fee of each parcel, or -1 if a person has to look at it */\nfunction fees(grams, zone, discount) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function fees(grams, zone, discount) {\n  const result = [];\n  for (let i = 0; i < grams.length; i++) {\n    const base = zone[i] === 'in' ? 20000 : zone[i] === 'out' ? 30000 : -1;\n    if (grams[i] <= 0 || base < 0 || discount[i] < 0 || discount[i] > 100) {\n      result.push(-1);\n      continue;\n    }\n    const extra = Math.max(0, Math.ceil((grams[i] - 2000) / 1000));\n    result.push(((base + extra * 5000) * (100 - discount[i])) / 100);\n  }\n  return result;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><p>In the interview say aloud what you add and why: \"You spoke of a negative fee, so I check the input first.\" This sentence is worth as much as the function.</p></p>",
+      "solutionExplanationHtmlVi": "<p><p>Khi phỏng vấn, hãy nói to mình thêm gì và vì sao: \"Anh vừa nhắc tới phí âm, nên em kiểm đầu vào trước.\" Câu đó đáng giá ngang với cả hàm.</p></p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: fees([1500,4000,2001], [\"in\",\"out\",\"in\"], [0,0,10])",
+              "vi": "Ca 1"
+            },
+            "goi": "fees([1500,4000,2001], [\"in\",\"out\",\"in\"], [0,0,10])",
+            "mongDoi": [
+              20000,
+              40000,
+              22500
+            ],
+            "du": {
+              "args": [
+                [
+                  1500,
+                  4000,
+                  2001
+                ],
+                [
+                  "in",
+                  "out",
+                  "in"
+                ],
+                [
+                  0,
+                  0,
+                  10
+                ]
+              ],
+              "mong": [
+                20000,
+                40000,
+                22500
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: fees([-200,1000,1000], [\"in\",\"island\",\"out\"], [0,0,120])",
+              "vi": "Ca 2"
+            },
+            "goi": "fees([-200,1000,1000], [\"in\",\"island\",\"out\"], [0,0,120])",
+            "mongDoi": [
+              -1,
+              -1,
+              -1
+            ],
+            "du": {
+              "args": [
+                [
+                  -200,
+                  1000,
+                  1000
+                ],
+                [
+                  "in",
+                  "island",
+                  "out"
+                ],
+                [
+                  0,
+                  0,
+                  120
+                ]
+              ],
+              "mong": [
+                -1,
+                -1,
+                -1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: fees([2000,5000], [\"in\",\"out\"], [100,10])",
+              "vi": "Ca 3"
+            },
+            "goi": "fees([2000,5000], [\"in\",\"out\"], [100,10])",
+            "mongDoi": [
+              0,
+              40500
+            ],
+            "du": {
+              "args": [
+                [
+                  2000,
+                  5000
+                ],
+                [
+                  "in",
+                  "out"
+                ],
+                [
+                  100,
+                  10
+                ]
+              ],
+              "mong": [
+                0,
+                40500
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "fees([0], [\"in\"], [0])",
+            "mongDoi": [
+              -1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0
+                ],
+                [
+                  "in"
+                ],
+                [
+                  0
+                ]
+              ],
+              "mong": [
+                -1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "fees([3000,3001], [\"out\",\"out\"], [0,0])",
+            "mongDoi": [
+              35000,
+              40000
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3000,
+                  3001
+                ],
+                [
+                  "out",
+                  "out"
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "mong": [
+                35000,
+                40000
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "fees([], [], [])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "fees([900], [\"out\"], [-5])",
+            "mongDoi": [
+              -1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  900
+                ],
+                [
+                  "out"
+                ],
+                [
+                  -5
+                ]
+              ],
+              "mong": [
+                -1
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "fees",
+          "kieu": "(int[] grams, string[] zone, int[] discount) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] fees(int[] grams, String[] zone, int[] discount) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def fees(self, grams: List[int], zone: List[str], discount: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Returning 0 for bad data. Then a wrong parcel travels for free, and nobody hears of it.|||Dữ liệu xấu thì trả về 0. Khi đó đơn sai được đi miễn phí, mà không ai hay."
+        },
+        {
+          "loi": "Forgetting that a light parcel gives a negative extra weight: 1500 grams would be cheaper than 2000.|||Quên rằng đơn nhẹ cho ra số ký thêm bị âm: 1500 gam lại rẻ hơn 2000."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "input validation",
+          "vi": "kiểm dữ liệu đầu vào"
+        }
+      ]
+    }
+  ]
+}

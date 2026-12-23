@@ -57,7 +57,7 @@ export async function generateCoverLetter(userId: number, jobId: number, toneIn?
     throw new BadRequestError('AI chưa sẵn sàng (chưa cấu hình khoá). Cover letter cần AI — hãy thêm khoá hoặc quay lại sau.');
   }
   if (!(await checkTokenQuota(userId))) {
-    throw new BadRequestError('Bạn đã dùng hết hạn mức AI trong ngày.');
+    throw new BadRequestError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.');
   }
 
   const job = await prisma.cvJobTarget.findFirst({ where: { id: jobId, userId } });

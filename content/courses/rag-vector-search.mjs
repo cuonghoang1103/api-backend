@@ -1,5 +1,5 @@
 /**
- * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1, 2). KHUNG dựng 25/09/2026 (công khai ngay theo cách
+ * RAG, Embeddings & Vector Search — khoá học CuongThai (Courses, GENERAL). Đang soạn thật từ 23/12/2026 (xong Mục 0, Chương 1 tới 5). KHUNG dựng 25/09/2026 (công khai ngay theo cách
  * làm của 11 khoá khung trước — status PUBLISHED, bài chưa soạn hiện "Đang soạn"), chi tiết soạn sau. Nằm trong lộ trình
  * ở ~/Documents/LO-TRINH-HOC.md. Nối tiếp khoá LLM Apps; dùng PostgreSQL + pgvector, đúng hạ tầng site đang chạy
  * (xem reference_pgvector_tren_prod trong bộ nhớ). Xem _chung/khung.mjs.
@@ -58,24 +58,32 @@ export default {
       ['truy-van-vector', 'Querying nearest neighbours', 'Truy vấn hàng xóm gần nhất', 'Toán tử <=> cho cosine distance · ORDER BY … LIMIT k · Đọc EXPLAIN ANALYZE để biết index có được dùng không'],
       ['quy-mo', 'Sizing and maintaining a vector index', 'Định cỡ và bảo trì index vector', 'Index vector tốn RAM đáng kể ở quy mô lớn · VACUUM/REINDEX khi dữ liệu thay đổi nhiều · Khi nào pgvector đủ, khi nào cần vector DB chuyên dụng (chỉ ghi chú, không bắt buộc học)'],
       ['vector-db-khac', 'Dedicated vector databases: Qdrant, Milvus, Weaviate, Chroma, FAISS and Pinecone — when to leave pgvector', 'Vector database chuyên dụng: Qdrant, Milvus, Weaviate, Chroma, FAISS và Pinecone — khi nào rời pgvector', 'Thư viện chỉ mục (FAISS) vs cơ sở dữ liệu (Qdrant, Milvus) · Lọc theo metadata và tìm lai · Tự host vs dịch vụ · Tiêu chí đo trước khi chuyển'],
+      ['lab', 'Lab: the collection in PostgreSQL, with tests', 'Lab: kho nằm trong PostgreSQL, có test', 'Khớp với cách tính bằng Python · Không đoạn kín, không đoạn hết hạn · Phá bốn chỗ xem test có bắt'],
+      ['quiz', 'Chapter 3 quiz', 'Kiểm tra Chương 3', '10 câu có giải thích'],
     ]],
     ['Chapter 4 — Storing and querying with Prisma', 'Chương 4 — Lưu trữ và truy vấn qua Prisma', 'Kết hợp ORM quen thuộc với SQL thô cho phần vector.', [
       ['schema-vector', 'Modeling chunks in Prisma', 'Mô hình hoá chunk trong Prisma', 'Bảng Document và Chunk với quan hệ 1-n · Cột vector không có kiểu Prisma sẵn — dùng Unsupported("vector(n)") · Migration tay cho phần pgvector (giống cách repo này xử lý các migration đặc biệt)'],
       ['raw-query', 'Raw SQL for vector search inside Prisma', 'SQL thô cho tìm kiếm vector trong Prisma', 'prisma.$queryRaw cho truy vấn <=> · Truyền tham số an toàn, tránh SQL injection · Map kết quả thô về kiểu TypeScript'],
       ['upsert-chunk', 'Ingestion pipeline: upsert chunks idempotently', 'Pipeline nạp dữ liệu: upsert chunk không trùng lặp', 'Idempotent theo nguồn + vị trí đoạn · Xoá chunk cũ khi tài liệu gốc bị xoá/đổi · Chạy pipeline nạp dữ liệu như một script riêng, không chạy trong request'],
       ['loc-metadata', 'Filtering by metadata before vector search', 'Lọc theo metadata trước khi tìm kiếm vector', 'WHERE theo nguồn/người dùng trước khi ORDER BY <=> · Index kết hợp cho cột lọc thường dùng · Tránh quét toàn bộ bảng vector khi có thể lọc trước'],
+      ['lab', 'Lab: load, change, delete, and nothing is lost', 'Lab: nạp, sửa, xoá, và không mất gì', 'Đồng bộ kho với tài liệu gốc · Một tệp hỏng không chặn cả lô · Người đang hỏi không thấy kho nửa vời'],
+      ['quiz', 'Chapter 4 quiz', 'Kiểm tra Chương 4', '10 câu có giải thích'],
     ]],
     ['Chapter 5 — Hybrid search', 'Chương 5 — Tìm kiếm lai', 'Kết hợp vector search với full-text search của chính PostgreSQL.', [
       ['han-che-vector-thuan', 'Where pure vector search falls short', 'Vector search thuần yếu ở đâu', 'Tên riêng, mã số, từ khoá chính xác thường thua full-text · Vector giỏi "ý nghĩa gần giống", kém "khớp chính xác" · Ví dụ thật: tìm mã sản phẩm bằng vector search ra kết quả sai'],
       ['tsvector', 'PostgreSQL full-text search with tsvector', 'Full-text search của PostgreSQL với tsvector', 'to_tsvector/to_tsquery · GIN index cho tìm kiếm nhanh · Hạn chế với tiếng Việt có dấu, và cách xử lý'],
       ['ket-hop-diem', 'Combining scores: reciprocal rank fusion', 'Kết hợp điểm số: reciprocal rank fusion', 'Chạy hai truy vấn song song rồi gộp thứ hạng · RRF đơn giản hơn cộng điểm trực tiếp (thang đo khác nhau) · Trọng số ưu tiên vector hay full-text tuỳ loại truy vấn'],
       ['thuc-hanh-hybrid', 'A worked hybrid search query', 'Thực hành một truy vấn tìm kiếm lai hoàn chỉnh', 'Viết một truy vấn PostgreSQL kết hợp cả hai · So sánh kết quả với vector-only trên cùng một câu hỏi thật'],
+      ['lab', 'Lab: a search that understands “toi sap cuoi vo”', 'Lab: cách tìm hiểu được “toi sap cuoi vo”', 'Từ, nghĩa và chữ không dấu trong một truy vấn · Đo theo từng loại câu'],
+      ['quiz', 'Chapter 5 quiz', 'Kiểm tra Chương 5', '10 câu có giải thích'],
     ]],
     ['Chapter 6 — Reranking', 'Chương 6 — Rerank', 'Lấy đúng đoạn liên quan nhất trước khi đưa vào prompt.', [
       ['vi-sao-rerank', 'Why retrieval alone is not enough', 'Vì sao chỉ tìm kiếm thôi chưa đủ', 'Top-k ban đầu thường lẫn kết quả không thật sự liên quan · Rerank là bước lọc thứ hai, chính xác hơn nhưng chậm hơn · Chạy rerank trên tập nhỏ (vài chục), không trên toàn bộ kho'],
       ['cross-encoder', 'Cross-encoders vs bi-encoders', 'Cross-encoder so với bi-encoder', 'Bi-encoder (embedding thường) mã hoá câu hỏi và tài liệu riêng — nhanh · Cross-encoder mã hoá cùng nhau — chậm hơn nhưng chính xác hơn · Dùng bi-encoder để lọc thô, cross-encoder để rerank tinh'],
       ['api-rerank', 'Calling a reranking API/model', 'Gọi API/model rerank', 'Input: câu hỏi + danh sách đoạn ứng viên · Output: điểm liên quan cho từng đoạn · Chọn top-n sau rerank để đưa vào prompt'],
       ['ket-hop-luong', 'Putting it in the pipeline: retrieve then rerank', 'Ráp vào pipeline: tìm kiếm rồi rerank', 'Lấy top-k rộng (ví dụ 30) từ hybrid search · Rerank xuống top-n hẹp (ví dụ 5) · Đo độ trễ tổng để không làm chậm trải nghiệm streaming'],
+      ['lab', 'Lab: the second look into the drawer', 'Lab: lần thứ hai mở ngăn kéo', 'Cả đường tìm kiếm · Độ trễ từng bước · Phần khoá, chỉ in con số'],
+      ['quiz', 'Chapter 6 quiz', 'Kiểm tra Chương 6', '10 câu có giải thích'],
     ]],
     ['Chapter 7 — Citations and grounding', 'Chương 7 — Trích nguồn và bám sát dữ liệu thật', 'Câu trả lời có thể kiểm chứng, không phải "nghe có vẻ đúng".', [
       ['grounding-la-gi', 'What "grounding" means for an answer', 'Grounding nghĩa là gì cho một câu trả lời', 'Câu trả lời phải bám vào đoạn tài liệu đã truy xuất, không thêm thông tin ngoài đó · Yêu cầu model chỉ trả lời dựa trên ngữ cảnh được cung cấp · Model nói "không có trong tài liệu" khi không tìm thấy — đó là hành vi ĐÚNG, không phải lỗi'],

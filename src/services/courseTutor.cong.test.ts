@@ -10,13 +10,13 @@ const DAI = 'Đây là câu trả lời mẫu đủ dài để vượt qua ngư�
 const cong = http.createServer((q, r) => {
   let b = ''; q.on('data', (d) => { b += d; });
   q.on('end', async () => {
-    const j = JSON.parse(b); goi.push(j); dinh = Math.max(dinh, ++dangChay);
-    await new Promise((z) => setTimeout(z, kieu === 'cham' ? 40 : 1)); dangChay--;
+    const j = JSON.parse(b); goi.push(j); const luc = kieu; /* chốt ngay: máy bận thì test đã đổi `kieu` trước khi hẹn giờ dưới đây chạy (CONGGIA2412) */ dinh = Math.max(dinh, ++dangChay);
+    await new Promise((z) => setTimeout(z, luc === 'cham' ? 40 : 1)); dangChay--;
     r.on('close', () => { if (!r.writableFinished) ngat++; });
-    if (kieu === 'im') return;
-    if (kieu === 'loi') { r.writeHead(400, { 'content-type': 'application/json' }); r.end('{"error":{"message":"hỏng"}}'); return; }
-    const claude = q.url!.includes('/messages'); const text = kieu === 'tiengAnh' ? 'This answer is entirely in English although the reader asked for Vietnamese. '.repeat(4) : DAI + goi.length;
-    const ly = kieu === 'tran' ? (claude ? 'max_tokens' : 'length') : claude ? 'end_turn' : 'stop';
+    if (luc === 'im') return;
+    if (luc === 'loi') { r.writeHead(400, { 'content-type': 'application/json' }); r.end('{"error":{"message":"hỏng"}}'); return; }
+    const claude = q.url!.includes('/messages'); const text = luc === 'tiengAnh' ? 'This answer is entirely in English although the reader asked for Vietnamese. '.repeat(4) : DAI + goi.length;
+    const ly = luc === 'tran' ? (claude ? 'max_tokens' : 'length') : claude ? 'end_turn' : 'stop';
     if (!j.stream) {
       r.writeHead(200, { 'content-type': 'application/json' });
       r.end(JSON.stringify(claude ? { content: [{ type: 'text', text }], stop_reason: ly, usage: { input_tokens: 1000, output_tokens: 50 } }
@@ -25,12 +25,12 @@ const cong = http.createServer((q, r) => {
     r.writeHead(200, { 'content-type': 'text/event-stream' });
     const gui = (o: unknown) => r.write(`data: ${JSON.stringify(o)}\n\n`);
     if (claude) {
-      if (kieu === 'treo') { gui({ type: 'content_block_delta', delta: { type: 'text_delta', text } }); return; }
+      if (luc === 'treo') { gui({ type: 'content_block_delta', delta: { type: 'text_delta', text } }); return; }
       gui({ type: 'message_start', message: { usage: { input_tokens: 1000 } } }); gui({ type: 'content_block_delta', delta: { type: 'text_delta', text } });
-      if (kieu !== 'cut') gui({ type: 'message_delta', delta: { stop_reason: ly }, usage: { output_tokens: 50 } });
+      if (luc !== 'cut') gui({ type: 'message_delta', delta: { stop_reason: ly }, usage: { output_tokens: 50 } });
     } else {
-      gui({ choices: [{ delta: { content: text } }] }); if (kieu === 'treo') return;
-      if (kieu !== 'cut') gui({ choices: [{ delta: {}, finish_reason: ly }], usage: { prompt_tokens: 1000, completion_tokens: 50 } });
+      gui({ choices: [{ delta: { content: text } }] }); if (luc === 'treo') return;
+      if (luc !== 'cut') gui({ choices: [{ delta: {}, finish_reason: ly }], usage: { prompt_tokens: 1000, completion_tokens: 50 } });
     }
     r.end();
   });
@@ -43,7 +43,9 @@ Object.assign(process.env, {
 const thatFetch = globalThis.fetch;
 globalThis.fetch = ((u: string, o: RequestInit) => { if (!String(u).startsWith('http://127.0.0.1:')) throw new Error(`Test không được ra mạng: ${u}`); return thatFetch(u, o); }) as typeof fetch;
 
-const { prisma } = await import('../config/database.js');
+const { prisma } = await import('../config/database.js'); await import('../config/env.js');
+for (const k of Object.keys(process.env)) if (/GWAI|AGENT_GATEWAY|GROQ|OPENROUTER|CUONGMINI|_KEY_GPT/.test(k)) delete process.env[k]; // .env thật không được lọt vào
+process.env.LLM_GATEWAY_API_KEY_GPT = 'sk-gia';
 const cache = new Map<string, string>(); let daDung = 0; let bai: any; let chiTiet: any; let phuDe: any; let nop: any;
 const khoaKho = (d: any) => JSON.stringify([d.lessonId, d.cacheKey, d.lang]);
 const gia: Record<string, unknown> = {
@@ -107,7 +109,7 @@ test('quiz chưa nộp: slide và phụ đề không đưa đáp án vào prompt
 });
 
 test('hạn mức: còn ít token mà gửi nhiều lượt cùng lúc thì chỉ một lượt chạy, các lượt khác báo hết hạn mức', async () => {
-  daDung = 999_000; kieu = 'cham';
+  daDung = 4_999_000; kieu = 'cham';
   const kq = await Promise.allSettled(Array.from({ length: 40 }, (_, i) => hoi({ question: `câu ${i}` })));
   assert.equal(kq.filter((x) => x.status === 'fulfilled').length, 1); assert.equal(goi.length, 1);
   assert.match(String((kq.find((x) => x.status === 'rejected') as PromiseRejectedResult).reason.message), /hạn mức/);
@@ -179,6 +181,25 @@ test('phải xếp hàng: báo đang chờ rồi báo tới lượt; giờ chờ
     kieu = 'du'; c.abort(); await Promise.allSettled(cu); assert.ok((await a).answer); assert.ok((await b).answer); assert.deepEqual([bai, thi], [[true, false], [true, false]]); assert.equal(goi.length, 5, 'không đổi cổng');
     const k: boolean[] = []; await hoi({ userId: 8, question: 'một mình', onCho: (d: boolean) => k.push(d) }); assert.deepEqual(k, []);
   } finally { delete process.env.EXAM_TUTOR_CHO_CHU_MS; }
+});
+
+test('chọn bậc: câu có sẵn không trừ lượt và mỗi bậc một kho; hết lượt thì 3.11 trả lời; app cũ của tài khoản thường chạy 3.11', async () => {
+  const L = await import('./cuongMini/luotModel.js'); L.datKho(L.khoRam()); let pro = false; L.datDocNguoi(async () => ({ pro, emailOk: true })); const cu = prisma.user;
+  Object.defineProperty(prisma, 'user', { value: { findUnique: async ({ where }: any) => ({ id: where.id, isPro: pro, proExpiresAt: null, roles: [] }) }, configurable: true });
+  const con = async (m: string) => (await L.xemLuot(1)).model.find((x) => x.id === m)!.con; const max = { ...CHIP, model: 'cuongmini-max' };
+  try {
+    const a = await hoi(max); await nghi(); assert.equal(a.model, 'cuongmini-max'); assert.deepEqual(a.luot, { model: 'cuongmini-max', con: 9, gioiHan: 10 }); assert.equal(await con('cuongmini-max'), 9);
+    const b = await hoi(max); assert.equal(b.cached, true); assert.equal(b.model, 'cuongmini-max'); assert.equal(await con('cuongmini-max'), 9, 'câu có sẵn không trừ');
+    const n = goi.length; assert.equal((await hoi({ ...CHIP, model: 'cuongmini-3.11' })).cached, false); await nghi(); assert.equal(goi.length, n + 1, 'bậc khác không dùng chung kho'); assert.equal(goi.at(-1).model, 'claude-haiku-5-5');
+    const c = await hoi({}); assert.equal(c.model, 'cuongmini-3.11'); assert.equal(c.fellBack, undefined);
+    for (let i = 0; i < 9; i++) (await L.xinLuot(1, 'cuongmini-max')).cho!.chot();
+    const m = await S.moLuotGiaSu(7, { userId: 1, question: 'câu mới', model: 'cuongmini-max' }); assert.equal(m.tuChoi!.ma, 'HET_LUOT_MODEL'); assert.equal(m.bac, 'cuongmini-3.11'); S.huyLuotGiaSu(m);
+    assert.equal((await S.moLuotGiaSu(7, { userId: 1, ...max } as any)).tuChoi, undefined, 'câu có sẵn thì hết lượt vẫn đọc được');
+    assert.equal((await S.moLuotGiaSu(7, { userId: 1, question: 'ảnh này là gì', model: 'cuongmini-3.11', images: [{ media_type: 'image/png', data: 'AA' }] })).bac, 'cuongmini-pro-2');
+    kieu = 'tran'; const t = await hoi({ question: 'dài', model: 'cuongmini-3.11' }); assert.match(t.answer, /chạm trần độ dài/); assert.equal(t.mucLuu, 'khong');
+    pro = true; kieu = 'du'; assert.equal((await hoi({})).model, undefined, 'app cũ của Pro giữ chuỗi cũ'); assert.equal((await hoi({ model: 'cuongmini-max' })).luot!.con, null);
+    await assert.rejects(S.askCourseTutor(7, { question: 'x' } as any), /Đăng nhập/);
+  } finally { Object.defineProperty(prisma, 'user', { value: cu, configurable: true }); L.datKho(null); L.datDocNguoi(); }
 });
 
 test('admin và trần = 0: không xếp hàng', async () => {

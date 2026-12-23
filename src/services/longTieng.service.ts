@@ -642,7 +642,7 @@ export async function dich(body: Record<string, unknown>): Promise<{ ds: Array<{
   const cau = docCauDich(body.cau);
   const truoc = docTruoc(body.truoc);
   const tuDien = docTuDien(body.tuDien);
-  if (!(await checkTokenQuota(v.userId))) throw new AppError('Hết hạn mức token AI hôm nay.', 429, 'LT_HET_HAN_MUC');
+  if (!(await checkTokenQuota(v.userId))) throw new AppError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.', 429, 'LT_HET_HAN_MUC');
 
   const ra = await goiDichImpl(v.userId, ngonNgu, cau, truoc, tuDien, v.id).catch((e) => {
     if (body.choPhepThieu) return new Map<number, string>();
@@ -672,7 +672,7 @@ export async function soanTuDien(body: Record<string, unknown>): Promise<{ tuDie
   const ngonNgu = chuoi(body.ngonNgu, 8) || 'auto';
   const mau = (Array.isArray(body.mau) ? body.mau : []).map((x) => chuoi(x, 400)).filter(Boolean).slice(0, 400);
   if (!mau.length) throw new BadRequestError('Cần "mau" là mảng câu không rỗng.');
-  if (!(await checkTokenQuota(v.userId))) throw new AppError('Hết hạn mức token AI hôm nay.', 429, 'LT_HET_HAN_MUC');
+  if (!(await checkTokenQuota(v.userId))) throw new AppError('Hôm nay bạn đã dùng hết hạn mức AI, sáng mai có lại.', 429, 'LT_HET_HAN_MUC');
   const { goiChuoiDich } = await import('./longTiengDich.js');
   const { ketQua } = await goiChuoiDich({
     system: 'Bạn soạn từ điển thuật ngữ cho người lồng tiếng. Chỉ trả về JSON đúng khuôn được yêu cầu.',

@@ -10,12 +10,13 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowRight, ImagePlus, Sparkles } from 'lucide-react';
+import { ArrowRight, ImagePlus } from 'lucide-react';
 import { workError } from '@/lib/work-api';
 import { workCommentsApi } from '@/lib/work-comments-api';
 import { nudgeKeys, nudgesApi, type StatusSuggestion } from '@/lib/work-nudges-api';
 import { Spinner } from './ui';
 import { wt } from '@/components/work/i18n';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 function Row({ s, pid, href, onDone }: { s: StatusSuggestion; pid: number; href: string; onDone: (msg: string) => void }) {
   const [busy, setBusy] = useState<'yes' | 'no' | null>(null);
@@ -109,7 +110,7 @@ export default function CuongMiniHoiNhanh({ pid, slug, projectKey, className }: 
   return (
     <section className={className ?? 'w-card overflow-hidden'} aria-label={wt('home.nudgeTitle')}>
       <div className="flex items-center gap-1.5 border-b border-[var(--w-border)] px-3 py-2 text-[12.5px] font-semibold">
-        <Sparkles size={13} className="text-[var(--w-accent-text)]" aria-hidden="true" /> {wt('home.nudgeTitle')}
+        <CuongMiniRobot size={22} tinh /> {wt('home.nudgeTitle')}
         {msg && <span className="ml-auto truncate text-[12px] font-normal text-[var(--w-green)]">{msg}</span>}
       </div>
       <ul className="divide-y divide-[var(--w-border)]">

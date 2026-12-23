@@ -9,7 +9,7 @@
  * (ref.textContent) nên không re-render 60fps. prefers-reduced-motion ⇒ hiện sẵn câu đầu.
  */
 import { useEffect, useRef } from 'react';
-import { GauPixel } from '@/components/chat/claude/GauPixel';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 const LINES = [
   'Welcome to CuongThai — I\'m CuongMini, CuongHoangDev\'s assistant.',
@@ -53,7 +53,7 @@ export default function LandingBipRail() {
     <div className="landing-robot-rail landing-bip-rail" aria-label="CuongMini đang chào">
       <span className="landing-rail-line" />
       <div className="landing-bip-row">
-        <GauPixel mode="desk" state="thinking" size={46} title="CuongMini" />
+        <CuongMiniRobot size={46} title="CuongMini" />
         <span ref={sayRef} className="landing-bip-say" />
       </div>
     </div>

@@ -4,7 +4,7 @@
  * ============================================================
  *
  * Sự cố 22/10: thành viên hỏi trợ lý CT Work ⇒ "Chưa được trả lời" vì `checkTokenQuota` (trần token/người/ngày DÙNG CHUNG
- * cả web: 300k, Pro 1M) chạm sau vài chục câu — mỗi câu CT Work nạp sẵn nhiều ngữ cảnh. Chủ web chốt:
+ * cả web: 300k, Pro 1M; từ 23/12/2026 là 1,5M / 5M) chạm sau vài chục câu — mỗi câu CT Work nạp sẵn nhiều ngữ cảnh. Chủ web chốt:
  *
  *   • Người hỏi tự có Pro (`isProEffective` — gồm admin web) ⇒ ĐƯỢC TÀI TRỢ.
  *   • "Người + trưởng nhóm dùng tài khoản Pro là CẢ NHÓM được tài trợ": dự án có TRƯỞNG NHÓM là Pro ⇒ MỌI thành viên dự

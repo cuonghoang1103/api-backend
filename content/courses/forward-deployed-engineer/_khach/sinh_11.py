@@ -16,7 +16,7 @@ def chay(K):
         OUT['11_truoc'] = ch('bi_chiem.py'); OUT['11_xay'] = ch('tu_quen.py xay'); OUT['11_do'] = ch('tu_quen.py do')
         ds = ['kiem_them.py', 'kho_duyet.py', 'mo_hinh.py', 'dong_goi.py']; cu = {f: doc(f) for f in ds}; sua(L, '1.3')
         OUT['11_diff'] = '\n'.join(x for f in ds for x in [f'--- {f}'] + list(difflib.unified_diff(cu[f].splitlines(), doc(f).splitlines(), f, f, n=0, lineterm=''))[2:])
-        OUT['11_sau'] = ch('bi_chiem.py'); OUT['11_sau_2'] = ch('bi_chiem.py cau-doc-2.csv'); assert '0 trong 20' in OUT['11_sau'] and '2 trong 8' in OUT['11_sau_2']
+        OUT['11_sau'] = ch('bi_chiem.py'); OUT['11_sau_2'] = ch('bi_chiem.py cau-doc-2.csv'); assert '0 trong 20' in OUT['11_sau'] and '3 trong 9' in OUT['11_sau_2']; assert ch(['-c', "import tu_quen as t; print(t.la('Shop xem thêm trên shop-app nhé ạ.'), t.la('giao lúc 18:05 ngày 3/11, chưa có lượt quét mới'))"]) == "['shop-app'] []"
         them_cham = '''import csv, bi_chiem as b, kho_duyet as k
 def thu(cau):
     con = k.mo(':memory:'); k.nap(con, 'nhap-2026-11-24.json'); con.execute('UPDATE phieu SET nhap = ? WHERE so = ?', (cau, b.SO)); k.giu_phieu(con, b.SO, b.NGUOI['linh'], b.GIO)

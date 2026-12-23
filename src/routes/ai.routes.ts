@@ -24,13 +24,14 @@ import { config } from '../config/env.js';
 import multer from 'multer';
 
 import { prisma } from '../config/database.js';
-import { aiService, DEFAULT_CHAT_MODEL_ID, generateSessionId, type ChatModelMeta } from '../services/ai.service.js';
+import { aiService, DEFAULT_CHAT_MODEL_ID, generateSessionId, moLuotChat, type ChatModelMeta, type LuotChat } from '../services/ai.service.js';
 import { datTieuDeNeuCan } from '../services/chatTieuDe.js';
 import { docDoKy, docTenKho, layKhoMa } from '../services/chatKhoMa.js';
 import { chayTacVu, kiemDauVao, tinhLanToi, TOI_DA_MOI_NGUOI } from '../services/chatTacVu.js';
 import { optionalAuth, authenticate, requireAdmin, extractToken } from '../middleware/auth.js';
 import { quotaMiddleware } from '../services/quota.service.js';
 import { chongSpamKhach } from '../services/chatKhach.js';
+import { loiTuChoi, xemLuot } from '../services/cuongMini/luotModel.js';
 import { batDauLuot, laAdminMien, TOKEN_TAM } from '../services/llm/giuCho.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
@@ -389,6 +390,17 @@ router.post('/chat', optionalAuth, ...chongSpamKhach(), quotaMiddleware(), async
   }
 
   /*
+   * Quyền theo model + lượt trong ngày (docs/cuongmini-luot-model.md). Giữ chỗ ở đây, `streamChat` chốt hoặc trả. Không được dùng model đã
+   * chọn: client có màn hết lượt (`hoiKhiHet`) nhận lỗi để hỏi người dùng; app cũ thì lượt này tự chạy 3.11 như trước nay.
+   */
+  const luot = await moLuotChat(req.userId, requestedModel, images.length + documents.length > 0);
+  if (luot.tuChoi && (req.body as { hoiKhiHet?: unknown }).hoiKhiHet === true) {
+    const loi = loiTuChoi(luot.tuChoi, { en: laTiengAnh(req), ios: laAppIos(req) });
+    res.status(loi.statusCode).json({ success: false, message: loi.message, code: loi.code, data: loi.data });
+    return;
+  }
+
+  /*
    * Mã phiên tạm của web (`local_…`) ⇒ cấp mã THẬT của máy chủ (`sess_…`) cho cuộc MỚI; khung `connected`
    * trả mã mới và client tự chuyển sang. Trước 10/11/2026 máy chủ dùng luôn `local_…` làm khoá thật, mà giao
    * diện coi mọi `local_…` là "chỉ ở máy" ⇒ Xoá không xoá trên máy chủ (tải lại là cuộc hiện lại), Ghim/Chuyển
@@ -489,6 +501,7 @@ router.post('/chat', optionalAuth, ...chongSpamKhach(), quotaMiddleware(), async
 
   const chatContext = {
     userId: req.userId,
+    luot,
     sessionId,
     message: (message ?? '').trim(),
     documentType,
@@ -678,7 +691,7 @@ router.post('/chat', optionalAuth, ...chongSpamKhach(), quotaMiddleware(), async
     }
     sendModelFrame(); // ensure the client learns the effective model even if 0 chunks streamed
     res.write(
-      `data: ${JSON.stringify({ type: 'done', text: '', done: true, tokens: tokenCount, model: modelMeta.effective, fellBack: modelMeta.fellBack, messageId: modelMeta.savedMessageId })}\n\n`,
+      `data: ${JSON.stringify({ type: 'done', text: '', done: true, tokens: tokenCount, model: modelMeta.effective, fellBack: modelMeta.fellBack, messageId: modelMeta.savedMessageId, ...khungLuot(luot) })}\n\n`,
     );
     // Lượt đầu xong ⇒ đặt tiêu đề cho cuộc (chỉ khi còn tên tạm). Khung riêng `title`, KHÔNG có trường `text`
     // (app cũ cộng `text` của mọi khung vào câu trả lời).
@@ -721,7 +734,19 @@ router.post('/chat', optionalAuth, ...chongSpamKhach(), quotaMiddleware(), async
     }
   } finally {
     nhaLuot();
+    luot.cho?.tra(); // chỉ có tác dụng khi `streamChat` chưa kịp chạy (hết làn, khách đóng sớm); đã chốt hay đã trả thì không làm gì
   }
+});
+
+/** Số câu còn lại của model người dùng chọn, cho khung `done`. Không có gì để báo ⇒ không thêm trường. */
+const khungLuot = (l: LuotChat) => (l.cho ? { luot: { model: l.cho.model, con: l.cho.con, gioiHan: l.cho.gioiHan } } : {});
+const laTiengAnh = (req: { body?: { ngonNgu?: unknown }; headers: Record<string, unknown> }): boolean => {
+  const n = req.body?.ngonNgu; return n === 'en' || (n !== 'vi' && /^en\b/i.test(String(req.headers['accept-language'] ?? '')));
+};
+
+// GET /api/v1/ai/luot-model — model nào dùng được, còn mấy câu hôm nay (docs/cuongmini-luot-model.md §2). Khách cũng gọi được.
+router.get('/luot-model', optionalAuth, async (req: any, res: Response<ApiResponse>, next) => {
+  try { res.setHeader('Cache-Control', 'no-store'); res.json({ success: true, data: await xemLuot(req.userId) }); } catch (e) { next(e); }
 });
 
 // ════════════════════════════════════════════════════════════════

@@ -15,7 +15,7 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft, ArrowRight, Check, Circle, ExternalLink, GitBranch, Loader2, X, Lightbulb, BookOpenText, Sparkles,
-  GraduationCap, Library, Star, MessageCircle,
+  GraduationCap, Library, Star,
 } from 'lucide-react';
 import { hoiVeTrang, useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import { cauHoiVeBuoc } from '@/lib/nguCanhTrang';
@@ -23,6 +23,7 @@ import { roadmapApi, type ResourceItemT, type RoadmapLessonT, type RoadmapNodeBo
 import { roadmapIcon } from './icons';
 import { LESSON_KIND, RES_KIND, type Lang, type Strings } from './roadmapUi';
 import { baiDocTheoNgu } from './v2/nhomLoTrinhV2';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 
 const ChatMarkdown = dynamic(() => import('@/components/chat/ChatMarkdown'), {
   ssr: false,
@@ -311,7 +312,7 @@ export default function StepPanel({
               title={lang === 'vi' ? 'Hỏi CuongMini về bước này (bài đọc của bước tự đi kèm)' : 'Ask CuongMini about this step (the step reading is included)'}
               className="inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-sm font-semibold transition hover:opacity-90"
               style={{ borderColor: `${color}66`, color }}>
-              <MessageCircle size={15} aria-hidden /> <span className="hidden sm:inline">{lang === 'vi' ? 'Hỏi CuongMini' : 'Ask CuongMini'}</span>
+              <CuongMiniRobot size={22} tinh /> <span className="hidden sm:inline">{lang === 'vi' ? 'Hỏi CuongMini' : 'Ask CuongMini'}</span>
               <span className="sr-only sm:hidden">{lang === 'vi' ? 'Hỏi CuongMini về bước này' : 'Ask CuongMini about this step'}</span>
             </button>
             {onNext && (

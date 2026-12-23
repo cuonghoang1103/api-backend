@@ -1,11 +1,8 @@
 /**
  * AI Chat Bot — selectable model tiers ("CuongMini").
  *
- * The default is the fast Groq Llama model. "Pro"/"Max" route to Claude via the
- * backend (same key as the Interview Simulator). If a Claude tier can't answer,
- * the backend falls back to the default and streams a `model` SSE frame with
- * `fellBack: true` — the UI then reverts the selection to default (see the
- * chat surfaces' SSE handlers).
+ * Ai dùng được bậc nào, mấy câu một ngày: máy chủ quyết (`docs/cuongmini-luot-model.md`), đừng ghi cứng số ở đây. Bậc trả phí hỏng hết đường
+ * ⇒ máy chủ trả lời bằng 3.11 và gửi khung `model` có `fellBack: true`.
  *
  * The selection is shared across BOTH chat surfaces (the /chat page and the
  * floating ChatModal) via this tiny zustand store, persisted to localStorage.
@@ -27,8 +24,7 @@ export interface ChatModelOption {
 
 export const DEFAULT_CHAT_MODEL_ID = 'cuongmini-3.11';
 
-// 09/11/2026: thêm Pro 2. Ba bậc trả phí đi cổng Anthropic chính hãng ở backend
-// (`src/services/aiChatChinhHang.ts`) — giao diện CHỈ hiện tên CuongMini.
+// Giao diện CHỈ hiện tên CuongMini.
 export const CHAT_MODELS: ChatModelOption[] = [
   { id: 'cuongmini-3.11', label: 'CuongMini 3.11', desc: 'Nhanh · mặc định', tier: 'default' },
   { id: 'cuongmini-pro', label: 'CuongMini Pro', desc: 'Nhanh, thông minh · việc hằng ngày', tier: 'pro' },

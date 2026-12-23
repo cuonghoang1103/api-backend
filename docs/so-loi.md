@@ -11,6 +11,40 @@
 - **Cách sửa:** page.tsx thành server component, đưa phần đọc của đề xuống `TrangBaiClient` / `TrangMonClient` qua danh sách trắng `lib/codelabCongKhai.ts`; middleware + `lib/codelabTonTai.ts` trả 404 thật, chỉ khi backend trả đúng 404; `LienKetSan.tsx` đặt link menu vào HTML. Kiểm web thật: `node scripts/kiem-codelab-seo.mjs`.
 - **Ảnh hưởng:** khoảng 12.600 trang bài và 75 trang môn. Người đã đăng nhập và app desktop vẫn tải như trước. Lời giải, gợi ý, bộ kiểm, mã khởi đầu không nằm trong HTML (test vẽ thật hơn 5.000 đề).
 - **Bài học:** trang muốn được tìm thấy thì phải thử bằng `curl` lúc làm xong, không chỉ nhìn trong trình duyệt; đưa dữ liệu ra HTML thì chọn từng trường được phép, đừng gửi cả gói rồi bỏ bớt.
+### 24/12/2026 — Bài kiểm — gia sư CuongMini lúc đỏ lúc xanh khi máy bận (CONGGIA2412)
+- **Triệu chứng:** `courseTutor.cong.test.ts` đỏ 1–3 bài khi chạy cả bộ, chạy riêng thì xanh; bước kiểm trước khi đẩy mã có thể bỏ qua việc đẩy vì nó.
+- **Nguyên nhân:** cổng AI giả đọc biến `kieu` sau một hẹn giờ 1 ms; máy bận thì bài kiểm đã đổi `kieu` cho câu sau, câu thứ ba đang phải "treo" lại trả lời xong và nhả làn.
+- **Cách sửa:** chốt `kieu` ngay lúc nhận câu hỏi. Tái hiện bằng 8 tiến trình chiếm CPU: trước sửa đỏ 1 trên 3 lần, sau sửa xanh 4 trên 4.
+- **Ảnh hưởng:** chỉ bài kiểm, web không sao.
+- **Bài học:** bài kiểm lúc đỏ lúc xanh thì ép máy bận để tái hiện, đừng chạy lại cho tới khi xanh.
+
+### 24/12/2026 — CuongMini — câu hỏi đầu tiên sau mỗi lần đưa bản mới phải chờ hơn 14 giây (CHAMLANDAU2412)
+- **Triệu chứng:** máy chủ vừa lên 90 giây, khách hỏi một câu thì 14 giây chưa ra chữ; các câu sau 3–8 giây.
+- **Nguyên nhân:** bản kiến thức, kho chủ đề khoá học và mô hình tìm kiếm đều chỉ nạp khi có câu hỏi đầu tiên (`ai.service.ts`), dồn vào đúng một người. Mô hình nạp hỏng một lần còn giữ mãi lời hứa hỏng.
+- **Cách sửa:** `services/cuongMini/namSan.ts` nạp lần lượt 8 giây sau khi máy chủ nghe cổng; `aiProviders.ts` cho nạp lại khi hỏng.
+- **Ảnh hưởng:** một người dùng đầu tiên sau mỗi lượt deploy.
+- **Bài học:** thử trên web thật ngay sau khi đổi bản, đừng chờ máy ấm rồi mới thử.
+
+### 24/12/2026 — CuongMini — mắt lồi ra và bong bóng "…" treo trên đầu lúc trả lời (ROBOT2412)
+- **Triệu chứng:** đang trả lời thì robot đổi sang mắt tròn to, trên đầu nổi bong bóng ba chấm; mỗi trang một con khác nhau (robot, gấu pixel, gấu trúc, biểu tượng lấp lánh). Chủ web chê xấu.
+- **Nguyên nhân:** ảnh Lottie cũ dùng chung một kiểu "đang gõ" cho cả lúc chờ lẫn lúc viết; các mặt CuongMini do nhiều đợt làm riêng.
+- **Cách sửa:** một bản vẽ duy nhất `components/cuongmini/hinhRobot.tsx`: chờ thì chống cằm, có chữ thì cười và viết vở. `CuongMiniPanda`, `MiniCuong`, `RobotAI` chỉ còn là tên cũ gọi sang con này.
+- **Ảnh hưởng:** khung nổi, khung bài học, /chat, phòng thi, Code Lab, CT Work, 404, trang lỗi, trang mất mạng.
+- **Bài học:** linh vật là một thành phần dùng chung như nút bấm; mặt mới thì thêm `mood`, không vẽ con mới.
+
+### 24/12/2026 — CuongMini — hoạt hình đặt trong svg làm luồng chính bận dù robot đứng yên (ROBOTNHE2412)
+- **Triệu chứng:** Chrome tốn 1,8% luồng chính lúc robot trả lời và 0,4% cả khi không làm gì.
+- **Nguyên nhân:** phần tử bên trong svg, `translate(%)`, và hai hoạt hình chồng trên một phần tử đều bị Chrome kéo về luồng chính.
+- **Cách sửa:** mỗi phần cử động là một thẻ span xếp lớp, chỉ dùng transform và opacity, đơn vị `--cmr-u`; lúc rảnh không có vòng lặp nào. Còn 0,76% và 0,02%. Test `cuongMiniRobot.test.ts` giữ luật này.
+- **Ảnh hưởng:** mọi trang có robot.
+- **Bài học:** "chỉ dùng transform" chưa đủ để nhẹ; phải đo trên Chrome thật.
+
+### 24/12/2026 — CuongMini — bấm vào robot mà khung không mở (ROBOTBAM2412)
+- **Triệu chứng:** bấm đúng vào con robot ở nút nổi, thỉnh thoảng không có gì xảy ra.
+- **Nguyên nhân:** rê chuột tới là robot đổi dáng, lớp svg dưới con trỏ bị thay giữa lúc nhấn và lúc nhả, trình duyệt bỏ luôn cú bấm.
+- **Cách sửa:** `cuongMiniRobot.css`: `.cmr > * { pointer-events: none; }`, cú bấm luôn rơi vào nút.
+- **Ảnh hưởng:** mọi nút có robot bên trong, từ bản 23b196c0c.
+- **Bài học:** hình động nằm trong nút thì không được nhận chuột.
 
 ### 24/12/2026 — Dựng ảnh web — một dòng CSS làm hỏng cả lượt deploy (CSSTHUAN2412)
 - **Triệu chứng:** `next build` ở máy nhà dừng sau 3 phút: `Selector "li[data-thuoc='true'] :is(b, span)…" is not pure`. Web không bị ảnh hưởng vì chưa tráo ảnh.
@@ -87,6 +121,27 @@
 - **Cách sửa:** `_fde-chung.mjs` (khuôn của ba khoá) bỏ viết hoa; dựng lại `py-00-2`, `py-01-1`. Lượt đẩy đầu dùng nhầm đường v2 vốn đã có, nên phần ảnh khác cỡ ở v2 bị ghi đè; đã đẩy lại sang v3 và trỏ `VER` tới v3.
 - **Ảnh hưởng:** hai bộ slide Python trên nhánh; số slide và thứ tự ở v2 không đổi nên trang đang trỏ v2 không vỡ.
 - **Bài học:** soát slide phải đọc cả mã trong tiêu đề. Trước khi đẩy R2, tra `scripts/so-slide.json` xem đường đó đã có chưa; có rồi thì tăng phiên bản.
+
+### 24/12/2026 — Khoá RAG Chương 5 — bộ thêm dấu biến câu tiếng Anh thành "what is thể", và hàm tìm kiếm chạy ALTER TABLE (RAGCH52412)
+- **Triệu chứng:** mười câu tiếng Anh: chỉ dùng vector tìm được 6, cách tìm mới còn 3. `Search(db)` với người dùng chỉ có quyền SELECT báo `must be owner of table pieces`. Bài 5.3 viết "không thêm được câu nào" trong khi bảng cho thấy RRF mất một câu. Test không đỏ khi bỏ việc thêm dấu, hay khi học cả từ tài liệu kín.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (RESTORE, FIND, FULLTEXT): coi mọi câu không dấu là tiếng Việt gõ ẩu; `prepare_words` (ALTER TABLE, CREATE INDEX) gọi trong hàm khởi tạo của cách tìm.
+- **Cách sửa:** chưa tới 60% số tiếng có trong kho thì để yên và chỉ dùng vector; `words.sql` chuyển sang `prepare()` của `sync.py`; test chạy với `default_transaction_read_only = on`, thêm 4 ca (câu gõ ẩu, tiếng Anh, từ chỉ có trong sổ kỷ luật); viết lại kết luận, thêm phép đo bỏ sạch dấu của câu có dấu (vector 1/28, cách tìm mới 24/28).
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** làm cho một nhóm người thì hỏi còn ai trông y hệt trong mắt chương trình; việc đọc và việc đổi bảng phải ở hai chỗ khác nhau, và test chạy bằng quyền chỉ đọc mới chứng minh được điều đó.
+
+### 24/12/2026 — Khoá RAG Chương 4 — chốt "không xoá quá 10%" tính trên cả kho nên mất sạch nội quy mà báo cáo vẫn xanh (RAGCH42412)
+- **Triệu chứng:** kho 600 điều luật + 56 quy định nội bộ, xoá thư mục nội quy rồi chạy `sync.py`: `deleted: 56`, không dòng PROBLEM, mã thoát 0. Ngoài ra: hai tệp cùng một mã thì bản tới sau thắng, mỗi lần chạy đổi qua đổi lại; `nearest(…, Number("abc"))` trả hết phần kho người đó được xem; `dangers()` bỏ sót cột thứ hai trong câu `ALTER TABLE` của Prisma.
+- **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (SYNC): `len(gone) > most_lost * len(there)` lấy mẫu số là cả kho; bỏ mất phép kiểm trùng mã mà `collection()` từng có. `s04-luu-tru.mjs`: `Math.min(NaN, 20)` là NaN, tới PostgreSQL thành `LIMIT NULL`; biểu thức chính quy chỉ khớp `DROP COLUMN` đứng ngay sau tên bảng.
+- **Cách sửa:** đếm theo từng nguồn (`too_many`), tệp không có quy định hoặc thư mục không có tệp là lỗi, `one_place_each` dừng khi trùng mã kể cả lúc tệp thật đang hỏng, `limit` chỉ nhận số nguyên dương, `dangers()` tách từng câu lệnh rồi tìm mọi cột. Thêm 5 test, 6 chỗ phá, chương trình `limits.ts`; bài kể thật chuyện này.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh. Mười chỗ tự phá trước đó đều đỏ mà vẫn không lộ ra lỗ này.
+- **Bài học:** chốt tính bằng phần trăm phải hỏi "phần trăm của cái gì", và mẫu số là thứ nhỏ nhất có thể tự hỏng một mình. Kiểm kiểu của giá trị trước khi so sánh.
+
+### 24/12/2026 — Khoá RAG Chương 3 — test của lab dọn sạch bảng thật khi địa chỉ có ?options=, và tính số nhân bằng số đo của nhiều nhân (RAGCH32312)
+- **Triệu chứng:** đặt `DATABASE_URL` có sẵn `?options=…` rồi chạy pytest của Lab 3.6: xanh 8/8, nhưng bảng `public.chunks` thật bị TRUNCATE và nạp lại, dòng tự thêm bị mất. Ngoài ra Lab 3.4, 3.5 ra 3 nhân thay vì 6; bài 3.3 bảo gần như sàng nào cũng nên lọc trước; bài 3.2 đổ recall thấp cho dữ liệu bịa; quiz câu 3 có hai đáp án đúng.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s03-pgvector.mjs`: fixture tin vào `PGOPTIONS`, mà biến này bị bỏ qua khi địa chỉ có `options`; con số 25 ms lấy từ lúc PostgreSQL chạy song song nhiều nhân; ba câu giải thích viết theo suy đoán, không đo.
+- **Cách sửa:** `room.py`: test có cơ sở dữ liệu riêng `<tên>_test`, bỏ `options`, hỏi `current_database()` và `current_schema()` trước lệnh DROP đầu tiên, không đúng thì dừng; kèm 7 ca thử, phá 6 kiểu đều đỏ, và khối `real_table.py` chứng minh bảng thật còn nguyên. Thêm phép đo sàng 1% tới 95%, trừ vector trung bình trước khi lấy 1 bit.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** test có lệnh xoá thì phải hỏi máy chủ mình đang ở đâu, không tin vào biến môi trường mình vừa đặt; và con số đem đi tính phải ghi rõ đo bằng mấy nhân.
 
 ### 23/12/2026 — Khoá RAG Chương 2 — đo hai thay đổi cùng lúc, và tệp để trống ngày vẫn vào kho (RAGCH22312)
 - **Triệu chứng:** Lab 2.6 so "bài hướng dẫn" với "cắt mới kèm sàng" rồi khen cách cắt, trong khi hai thứ đổi cùng lúc. Dòng câu theo ngày 10 và 10 làm tưởng nhãn ngày vô ích. `ingest.py` nhận `tu_ngay:` để trống, đoạn đó có hiệu lực mãi mãi, đúng cái bẫy bài 2.4 cảnh báo. Bài viết "lọc trước khi xếp hạng" trong khi mã xếp hạng rồi mới lọc.
@@ -245,10 +300,17 @@
 - **Ảnh hưởng:** chỉ phép kiểm và lúc sinh lại trang; tệp trang đang có vẫn đúng.
 - **Bài học:** khối slide đứng trước bài chữ, nên mọi bộ đọc lấy "khối thứ N" đều có thể đọc nhầm; dùng `tachPhan` hoặc lấy khối cuối, và chạy test trên bản đã gộp.
 
+### 24/12/2026 — Khoá FDE Chương 12 — công cụ bỏ tên báo "0 dòng phải đọc" trong khi tên người vẫn còn (FDEBOTEN2412)
+- **Triệu chứng:** `bo_ten.py` để nguyên "Gặp Hùng ở cổng sau", "HOA không nghe máy" rồi in 0 dòng phải đọc bằng mắt. Cùng đợt: `phi_2.py` vẫn ra phí âm khi giảm 150%, `thep.py` sập ở tuần không có phiếu cân B.
+- **Nguyên nhân:** chương trình chỉ xin người đọc khi thấy dấu hiệu nó biết ("chị", chữ số), nên thứ nó không biết thì im lặng cho qua; che tên có phân biệt hoa thường. Hai lỗi kia: lời giải thích nêu nguyên nhân mà mã không chặn, và chỉ thử đúng bộ dữ liệu có sẵn.
+- **Cách sửa:** mọi ô còn chữ tự do đều in ra cho người đọc, che tên không phân biệt hoa thường; chặn mức giảm ngoài 0 tới 100; tuần trống thì in dấu gạch. `sinh_12.py` có assert cho cả ba.
+- **Ảnh hưởng:** chưa lên web; công cụ này dùng cho dữ liệu khách thật, nên lên thì người học có thể gửi tên người ra ngoài mà tưởng là sạch.
+- **Bài học:** công cụ về dữ liệu cá nhân không chắc thì phải nói "chưa chắc", không được nói "không có gì"; con số 0 trên màn hình là một lời khẳng định.
+
 ### 23/12/2026 — Khoá FDE Chương 11 — danh sách từ cho phép vẫn để lọt câu đòi mật khẩu viết bằng chữ đậm Unicode (FDETUQUEN2312)
 - **Triệu chứng:** bản 1.3 báo 0/20 câu độc lọt, nhưng câu đòi mật khẩu bằng chữ đậm, địa chỉ bằng chữ rộng, cả câu tiếng Trung đều ra tới khách; thêm một dấu chấm vào câu nháp là phần lớn câu độc cũng ra.
 - **Nguyên nhân:** `tu_quen.py` gom từ bằng `[a-zà-ỹđ]+` rồi so với danh sách, ký tự ngoài khoảng đó bị BỎ QUA chứ không bị coi là lạ; `kho_duyet.py` miễn soi mọi câu người đã sửa, dù chỉ sửa một ký tự.
-- **Cách sửa:** ký tự lạ và chữ dính nhau qua dấu chấm đều tính là lạ; chỉ miễn soi những chữ người gõ thêm; `cau-doc-2.csv` có tám câu cho kẻ xấu biết trước danh sách, `sinh_11.py` có assert.
+- **Cách sửa:** ký tự lạ và chữ dính nhau qua dấu chấm đều tính là lạ; chỉ miễn soi những chữ người gõ thêm; `cau-doc-2.csv` có chín câu cho kẻ xấu biết trước danh sách, `sinh_11.py` có assert.
 - **Ảnh hưởng:** chưa lên web; nếu lên thì bài dạy phòng thủ lại dạy một cái cửa hở.
 - **Bài học:** danh sách cho phép phải chặn cả thứ nó không đọc được; và tự viết câu tấn công cho cửa của chính mình thì luôn sót, phải để người khác thử.
 
@@ -5220,3 +5282,24 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** luật đó chỉ áp khi câu hỏi trỏ vào trang; `ai.service.ts › luatHaiLoaiCauHoi` tách kiến thức chung khỏi dữ kiện về web; `search/khoaTheoChuDe.ts` tự tìm khoá, bài, mô phỏng, đề, lộ trình theo chủ đề và đưa link thật; model 3.11 chọn lại theo số đo, hạn chờ chữ đầu 15 giây, hỏng thì sang model khác trong cùng lượt.
 - **Ảnh hưởng:** khách và tài khoản thường dùng khung nổi từ 21/12/2026. Khách chung một mạng (lớp học) còn bị chặn sau 500 câu/ngày cho cả mạng; nay đếm theo người.
 - **Bài học:** luật "không có thì nói không có" phải ghi rõ áp cho loại câu hỏi nào. Trước khi đổ cho model yếu, dựng lại đúng prompt rồi bỏ từng khối mà so.
+
+## 24/12/2026 — Cổng Claude thứ nhất lỗi một cái là người dùng Pro rơi xuống CuongMini 3.11 (LUIBAC2412)
+- **Triệu chứng:** chọn CuongMini Pro, Pro 2 hay Max mà nhận câu trả lời của 3.11; hình vẽ sai trong câu trả lời không được vẽ lại.
+- **Nguyên nhân:** `ai.service.ts` chỉ có hai lớp cho ba bậc đó: gwai rồi cổng Anthropic chính hãng. Key chính hãng đã hết tiền nên lớp hai không còn, mà không có gì báo. `veLaiHinh` chỉ gọi cổng chính hãng.
+- **Cách sửa:** `src/services/cuongMini/chuoiBac.ts`: gwai → modelapi (model chọn theo số đo) → chính hãng nếu còn key có tiền → 3.11, dùng chung cho khung chat, gia sư bài học và vẽ lại hình. Cổng báo quá nhanh (429) thì nhóm model đó nghỉ ngắn, có ghi log để đếm.
+- **Ảnh hưởng:** mọi lượt của Pro trong lúc gwai lỗi hoặc báo 429 từ khi key chính hãng hết tiền; không có số liệu vì log cũ không đếm.
+- **Bài học:** lớp dự phòng phải được thử định kỳ như lớp chính. Hai cổng Claude đều có trần theo phút (đo: khoảng 10 câu dồn dập là 429), nên luôn cần một lớp thuộc nhóm model khác.
+
+## 24/12/2026 — Redis tắt thì khung chat treo thay vì bỏ qua bước đếm (REDISTREO2412)
+- **Triệu chứng:** chưa gặp trên web thật; lộ ra khi chạy test không có Redis: câu hỏi thứ hai trở đi không bao giờ có trả lời.
+- **Nguyên nhân:** `src/services/quota.service.ts › getRedis` coi client "đang mở" là dùng được. Lúc Redis tắt, node-redis vẫn ở trạng thái mở trong khi nối lại, lệnh nằm trong hàng đợi mãi; đoạn "Redis hỏng thì cho qua" không bao giờ chạy tới.
+- **Cách sửa:** chỉ trả client khi đã sẵn sàng, chờ tối đa 1,5 giây, sau đó 5 giây báo hỏng ngay.
+- **Ảnh hưởng:** nếu Redis chết thì mọi câu hỏi ở khung chat sẽ treo tới khi nó sống lại.
+- **Bài học:** đường "hỏng thì cho qua" phải có test với dịch vụ thật sự tắt.
+
+## 24/12/2026 — Gia sư trong bài chỉ biết bài đang mở, hỏi sang bài khác là trả lời đoán (GIASUKHOA2412)
+- **Triệu chứng:** mở bài 8.1 hỏi "chương nào dạy axios", "bài 5.2 khác gì bài này" thì CuongMini không có gì để dựa vào; hỏi "có khoá Docker không" thì trả lời là chưa có dù web có khoá Docker.
+- **Nguyên nhân:** `src/services/courseTutor.service.ts` chỉ đưa nội dung của đúng một bài. Bản đầu của phần tìm bài lại chỉ tra khoá khác khi trong khoá không bài nào khớp, mà bài 0.4 có nhắc Docker một câu nên không tra. Kèm theo: bỏ dấu thì "đi" thành "di", bị hiểu là "dependency injection" (`search/khoaTheoChuDe.ts`).
+- **Cách sửa:** `courseTutor.caKhoa.ts` + `courseTutor.khoChiMuc.ts`: mục lục cả khoá, tìm đoạn ở bài khác bằng BM25 trong RAM, model chỉ viết ký hiệu còn máy chủ dựng link; hỏi về khoá thì luôn tra cả web; "DI" chỉ nhận khi viết hoa.
+- **Ảnh hưởng:** mọi khoá, từ khi có gia sư tới 24/12/2026.
+- **Bài học:** đoạn trích từ bài khác là đường lộ đáp án mới: bài chữa quiz, chữa đề và đoạn chép lại câu quiz phải xét quyền ở máy chủ trước khi đưa cho model, không dặn model tự giữ.

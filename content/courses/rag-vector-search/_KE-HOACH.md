@@ -6,6 +6,9 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 
 - Không có output viết tay. Khối `chay` chạy thật trong thư mục dự án `hoi-sao-mai`, kết quả ở `_ket-qua.json`. Con số trong câu chữ lấy bằng `lay(id, /mẫu/)` khi có thể.
 - Chạy lại: `RAG_BO=<thư mục có data/ model/ index/ pyproject.toml> node content/courses/rag-vector-search/_chay.mjs --py <python 3.14> [--xem]`, có `uv` trong PATH. Môi trường đã dùng: Python 3.14.11, onnxruntime 1.32.0, tokenizers 1.0.0.
+- Từ Chương 3, khối `pg: true` cần thêm `RAG_PG_BIN` (thư mục bin của PostgreSQL 18) và `RAG_PGVECTOR` (thư mục có `extension/vector.control`, `extension/vector--1.0.0.sql` và `vector.dylib`, tự dựng từ mã nguồn thẻ v1.0.0 bằng `make PG_CONFIG=…`, không cài vào máy). Mỗi khối dựng một cụm tạm (locale `en_US.UTF-8`, như ảnh Docker; locale `C` không hạ được chữ Đ) rồi xoá; không bao giờ nối vào cơ sở dữ liệu có sẵn.
+- Khối `node: true` (Chương 4) cần `RAG_NODE`: thư mục có `package.json` và `node_modules` cài `prisma@7 @prisma/client@7 @prisma/adapter-pg@7 pg tsx typescript` (đã dùng 7.10.1). `nen` chạy một chương trình nền rồi tắt khi khối xong.
+- Vector dùng để đo quy mô: `few` là 3.422 đoạn thật, `many` là 100.000 điểm bịa, bài ghi rõ.
 - Kiểm: `node content/courses/rag-vector-search/_kiem.mjs --py <python> --link`, `node scripts/course-content-check.mjs content/courses/rag-vector-search.mjs`.
 - Mã dùng lại qua nhiều bài nằm ở `_ma.mjs`; khối ghi `co: ['embed.py']` thì bài tự nhắc tệp đó ở bài nào.
 - Dữ liệu: nguồn ở `_du-lieu/` (`luat/`, `noi-quy/`, `cau-hoi.txt`). `tao_kho.py` và `tao_cau_hoi.py` dựng ra; `dong-goi.sh` đóng thành `frontend/public/tai-lieu/rag-hoi-sao-mai-v1.zip`. Đổi dữ liệu là phải: dựng lại, `python index.py`, chạy lại mọi khối, đóng gói lại, và nếu đã lên web thì tăng số bản của tệp zip.
@@ -29,8 +32,11 @@ Kế hoạch đầy đủ, bảng ranh giới với khoá khác và lý do chọ
 |---|---|
 | Dữ liệu, bộ câu hỏi, Mục 0 | xong 23/12/2026, đã sửa theo lượt soát thứ nhất |
 | Chương 1 | xong 23/12/2026, đã soát |
-| Chương 2 | xong 23/12/2026, chờ soát |
-| Chương 3 tới 12, Code Lab, đề cuối khoá | chưa |
+| Chương 2 | xong 23/12/2026, đã soát |
+| Chương 3 | xong 23/12/2026, đã soát (sửa 24/12) |
+| Chương 4 | xong 24/12/2026, đã soát (sửa cùng ngày) |
+| Chương 5 | xong 24/12/2026, đã soát (sửa cùng ngày) |
+| Chương 6 tới 12, Code Lab, đề cuối khoá | chưa |
 
 ## Chưa kiểm
 

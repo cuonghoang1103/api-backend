@@ -687,7 +687,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>What is the total number of coins when using the Greedy Change-Making algorithm to make [amount not legible in source] cents using quarters (25 cents), dimes (10 cents), nickles (5 cents) and pennies (1 cent)?</p></div><div class=\"ml-vi\"><p>Tổng số đồng xu khi dùng thuật toán tham lam (Greedy Change-Making) để trả [số tiền không đọc được trong ảnh nguồn] xu bằng các đồng quarter (25 xu), dime (10 xu), nickel (5 xu) và penny (1 xu) là bao nhiêu?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>What is the total number of coins when using the Greedy Change-Making algorithm to make […] cents using quarters (25 cents), dimes (10 cents), nickles (5 cents) and pennies (1 cent)?</p></div><div class=\"ml-vi\"><p>Tổng số đồng xu khi dùng thuật toán tham lam (Greedy Change-Making) để trả […] xu bằng các đồng quarter (25 xu), dime (10 xu), nickel (5 xu) và penny (1 xu) là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D28/q27.png",
           "options": [
             {
@@ -900,7 +900,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Let $U = \\{a, b, c, d, e, f, g, h, i, j\\}$. Let $P$ be the subset of $U$ whose bit string representation is 1[remainder of bit string not legible in source], and let [Q, second set name not legible] be the subset of $U$ whose bit string representation is 0100110111. Find the intersection of P and [Q].</p></div><div class=\"ml-vi\"><p>Cho $U = \\{a, b, c, d, e, f, g, h, i, j\\}$. Cho $P$ là tập con của $U$ có chuỗi bit là 1[phần còn lại của chuỗi bit không đọc được trong ảnh nguồn], và [tên tập thứ hai không đọc được] là tập con của $U$ có chuỗi bit là 0100110111. Tìm giao của P và [tập thứ hai].</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Let $U=\\{a,b,c,d,e,f,g,h,i,j\\}$. Let P be the subset of U whose bit string representation is 1100101110, and Q the subset of U whose bit string representation is 0100110111. Find the intersection of P and Q.</p></div><div class=\"ml-vi\"><p>Cho $U=\\{a,b,c,d,e,f,g,h,i,j\\}$. Gọi P là tập con của U có biểu diễn chuỗi bit là 1100101110, và Q là tập con của U có biểu diễn chuỗi bit là 0100110111. Tìm giao của P và Q.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D28/q35.png",
           "options": [
             {
@@ -1182,7 +1182,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Recall some rules of inference:<br/>Modus ponens: $p \\land (p \\to q) \\to q$<br/>Modus tollens: $\\neg q \\land (p \\to q) \\to \\neg p$<br/>Hypothetical syllogism: $(p \\to q) \\land (q \\to r) \\to (p \\to r)$<br/>Disjunctive syllogism: $[(p \\lor q) \\land \\neg p] \\to q$</p><p>Determine the rule used in the argument: [the argument text is cut off / missing from the source image below this point].</p></div><div class=\"ml-vi\"><p>Nhắc lại một số quy tắc suy luận:<br/>Modus ponens: $p \\land (p \\to q) \\to q$<br/>Modus tollens: $\\neg q \\land (p \\to q) \\to \\neg p$<br/>Tam đoạn luận giả định (Hypothetical syllogism): $(p \\to q) \\land (q \\to r) \\to (p \\to r)$<br/>Tam đoạn luận tuyển (Disjunctive syllogism): $[(p \\lor q) \\land \\neg p] \\to q$</p><p>Xác định quy tắc được dùng trong lập luận: [phần nội dung lập luận bị cắt mất / thiếu trong ảnh nguồn bên dưới điểm này].</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Recall some rules of inference:<br/>Modus ponens: $p \\land (p \\to q) \\to q$<br/>Modus tollens: $\\neg q \\land (p \\to q) \\to \\neg p$<br/>Hypothetical syllogism: $(p \\to q) \\land (q \\to r) \\to (p \\to r)$<br/>Disjunctive syllogism: $[(p \\lor q) \\land \\neg p] \\to q$</p><p>Determine the rule used in the argument: […].</p></div><div class=\"ml-vi\"><p>Nhắc lại một số quy tắc suy luận:<br/>Modus ponens: $p \\land (p \\to q) \\to q$<br/>Modus tollens: $\\neg q \\land (p \\to q) \\to \\neg p$<br/>Tam đoạn luận giả định (Hypothetical syllogism): $(p \\to q) \\land (q \\to r) \\to (p \\to r)$<br/>Tam đoạn luận tuyển (Disjunctive syllogism): $[(p \\lor q) \\land \\neg p] \\to q$</p><p>Xác định quy tắc được dùng trong lập luận: […].</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAD101/D28/q46.png",
           "options": [
             {

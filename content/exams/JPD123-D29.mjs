@@ -21,7 +21,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2439,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and answer the question (choose 1 correct answer from A, B, C, D).<br/>日曜日、ともだちと　ちかくの　やまに（①）。てんきが　よかったら、とても　きもちが　よかったです。やまで、おべんとうを（②）。やまからの　けしきが　とても　きれいでした。それから、ふるいお寺を　見に［…text cut off at image edge…］した。とても　おもしろかったです。とても　たのしい１日でした。また［…text cut off…］たいです。<br/>1) やまからの　けしきは　どうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn sau và trả lời câu hỏi (chọn 1 đáp án đúng trong A, B, C, D).<br/>日曜日、ともだちと　ちかくの　やまに（①）。てんきが　よかったら、とても　きもちが　よかったです。やまで、おべんとうを（②）。やまからの　けしきが　とても　きれいでした。それから、ふるいお寺を　見に［…chữ bị cắt ở mép ảnh…］した。とても　おもしろかったです。とても　たのしい１日でした。また［…chữ bị cắt…］たいです。<br/>1) やまからの　けしきは　どうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and answer the question (choose 1 correct answer from A, B, C, D).<br/>日曜日、ともだちと　ちかくの　やまに（①）。てんきが　よかったら、とても　きもちが　よかったです。やまで、おべんとうを（②）。やまからの　けしきが　とても　きれいでした。それから、ふるいお寺を　見に[…]した。とても　おもしろかったです。とても　たのしい１日でした。また[…]たいです。<br/>1) やまからの　けしきは　どうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn sau và trả lời câu hỏi (chọn 1 đáp án đúng trong A, B, C, D).<br/>日曜日、ともだちと　ちかくの　やまに（①）。てんきが　よかったら、とても　きもちが　よかったです。やまで、おべんとうを（②）。やまからの　けしきが　とても　きれいでした。それから、ふるいお寺を　見に[…]した。とても　おもしろかったです。とても　たのしい１日でした。また[…]たいです。<br/>1) やまからの　けしきは　どうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D29/q1.png",
           "options": [
             {

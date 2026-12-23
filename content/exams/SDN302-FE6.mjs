@@ -908,7 +908,7 @@ export default {
               "text": "User [{name:&#39;Abbert&#39;, email: &#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;, createAt:&#39;20/4/2020&#39;},{ name:&#39;Mary&#39;, email: &#39;abbert@gmail.com.vn&#39;, age: 24, createAt:&#39;20/4/2020&#39;}]|||User [{name:&#39;Abbert&#39;, email: &#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;, createAt:&#39;20/4/2020&#39;},{ name:&#39;Mary&#39;, email: &#39;abbert@gmail.com.vn&#39;, age: 24, createAt:&#39;20/4/2020&#39;}]"
             },
             {
-              "text": "User [{name:&#39;Abbert&#39;, email:&#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;, ... (option cut off in source screenshot)|||User [{name:&#39;Abbert&#39;, email:&#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;, ... (option cut off in source screenshot)"
+              "text": "User [{name:&#39;Abbert&#39;, email:&#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;,…|||User [{name:&#39;Abbert&#39;, email:&#39;abbert@gmail.com.vn&#39;, age: &#39;24&#39;,…"
             }
           ],
           "correctIndexes": [

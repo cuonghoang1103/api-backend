@@ -466,7 +466,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>[Stem partly cut off on scan] A performance/load testing tool is USUALLY used for all of the following EXCEPT:</p></div><div class=\"ml-vi\"><p>[Đề bị cắt một phần trên bản scan] Một công cụ kiểm thử hiệu năng/tải THƯỜNG dùng cho tất cả những việc sau NGOẠI TRỪ:</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>A performance/load testing tool is USUALLY used for all of the following EXCEPT:</p></div><div class=\"ml-vi\"><p>Một công cụ kiểm thử hiệu năng/tải THƯỜNG dùng cho tất cả những việc sau NGOẠI TRỪ:</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE20/q19.png",
           "options": [
             {

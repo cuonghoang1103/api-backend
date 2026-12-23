@@ -285,7 +285,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Consider the table:<br/>Which functional dependency exists in the above table?<br/>(Note: the data table referenced by this question is NOT shown in the source exam image — only the stem and options were captured.)</p></div><div class=\"ml-vi\"><p>Xét bảng sau:<br/>Phụ thuộc hàm nào tồn tại trong bảng trên?<br/>(Ghi chú: bảng dữ liệu mà câu hỏi tham chiếu KHÔNG có trong ảnh đề gốc — chỉ có câu hỏi và các phương án.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Consider the table:<br/>Which functional dependency exists in the above table?<br/>(The table is missing in the original paper.)</p></div><div class=\"ml-vi\"><p>Xét bảng sau:<br/>Phụ thuộc hàm nào tồn tại trong bảng trên?<br/>(Đề gốc thiếu bảng dữ liệu.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/DBI202/D32/q12.png",
           "options": [
             {

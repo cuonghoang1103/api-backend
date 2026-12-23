@@ -166,7 +166,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2083,
-          "prompt": "<div class=\"ml-en\"><p>The vendor contractor to write the initial scripts [ảnh mờ / đề gốc bị cắt — thân câu hỏi không đầy đủ; theo các phương án, đây là câu về công cụ kiểm thử hiệu năng]</p></div><div class=\"ml-vi\"><p>Nhà thầu/nhà cung cấp viết các kịch bản (script) ban đầu [đề gốc bị cắt — thân câu hỏi không đầy đủ; theo các phương án, đây là câu hỏi về công cụ kiểm thử hiệu năng]</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following is NOT a task of a performance testing tool? (The question sentence is broken in the original picture.)</p></div><div class=\"ml-vi\"><p>Việc nào sau đây KHÔNG phải của công cụ kiểm thử hiệu năng? (Ảnh đề gốc bị lỗi ở câu hỏi.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE23/q7.png",
           "options": [
             {

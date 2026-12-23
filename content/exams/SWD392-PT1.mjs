@@ -412,7 +412,7 @@ export default {
               "text": "A manager object|||Một đối tượng quản lý (manager object)"
             },
             {
-              "text": "A coordinator object makes its decision based on the input it receives and is not state-de… (the original scan is cut off at the right edge)|||Đối tượng điều phối ra quyết định dựa trên dữ liệu đầu vào nó nhận được và KHÔNG phụ thuộc trạng thái (ảnh đề gốc bị cắt ở mép phải, chữ cuối là &quot;state-dependent&quot;)"
+              "text": "A coordinator object makes its decision based on the input it receives and is not state-de…|||Đối tượng điều phối ra quyết định dựa trên dữ liệu đầu vào nó nhận được và KHÔNG phụ thuộc trạng thái…"
             },
             {
               "text": "A decision-making object|||Một đối tượng ra quyết định"
@@ -625,13 +625,13 @@ export default {
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWD392/PT1/q26.png",
           "options": [
             {
-              "text": "It allows defining a new BUILDING BLOCK that is derived from an existing UML modeling element … the modeler&#39;s problem (the original scan is cut off at the right edge)|||Cho phép định nghĩa một KHỐI XÂY DỰNG (building block) mới, DẪN XUẤT từ một phần tử mô hình hoá UML đã có … bài toán của người mô hình hoá (ảnh đề gốc bị cắt ở mép phải)"
+              "text": "It allows defining a new BUILDING BLOCK that is derived from an existing UML modeling element… the modeler&#39;s problem…|||Cho phép định nghĩa một KHỐI XÂY DỰNG (building block) mới, DẪN XUẤT từ một phần tử mô hình hoá UML đã có… bài toán của người mô hình hoá…"
             },
             {
-              "text": "It allows defining a new BUILDING BLOCK that is not based on existing UML modeling elemen… (cut off)|||Cho phép định nghĩa một KHỐI XÂY DỰNG mới, KHÔNG dựa trên phần tử mô hình hoá UML nào đã có… (bị cắt)"
+              "text": "It allows defining a new BUILDING BLOCK that is not based on existing UML modeling elemen…|||Cho phép định nghĩa một KHỐI XÂY DỰNG mới, KHÔNG dựa trên phần tử mô hình hoá UML nào đã có…"
             },
             {
-              "text": "It allows defining a new ELEMENT that is derived from an existing UML modeling element b… modeler&#39;s problem (cut off)|||Cho phép định nghĩa một PHẦN TỬ mới, dẫn xuất từ một phần tử mô hình hoá UML đã có… bài toán của người mô hình hoá (bị cắt)"
+              "text": "It allows defining a new ELEMENT that is derived from an existing UML modeling element b… modeler&#39;s problem…|||Cho phép định nghĩa một PHẦN TỬ mới, dẫn xuất từ một phần tử mô hình hoá UML đã có… bài toán của người mô hình hoá…"
             },
             {
               "text": "It allows defining a new ELEMENT that is not based on existing UML modeling elements|||Cho phép định nghĩa một PHẦN TỬ mới, KHÔNG dựa trên các phần tử mô hình hoá UML đã có"

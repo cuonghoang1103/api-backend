@@ -69,7 +69,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>For a 10Mbps Ethernet link, if the length of the packet is 32 bits, the transmission delay is (in [unit truncated in source, microseconds])</p></div><div class=\"ml-vi\"><p>Với một liên kết Ethernet 10 Mbps, nếu độ dài gói tin là 32 bit thì độ trễ truyền (transmission delay) là bao nhiêu (đơn vị bị cắt trong đề, hiểu là micro giây)?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>For a 10Mbps Ethernet link, if the length of the packet is 32 bits, the transmission delay is (in microseconds)</p></div><div class=\"ml-vi\"><p>Với một liên kết Ethernet 10 Mbps, nếu độ dài gói tin là 32 bit thì độ trễ truyền (transmission delay) là bao nhiêu (micro giây)?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/NWC203c/FE10/q3.png",
           "options": [
             {

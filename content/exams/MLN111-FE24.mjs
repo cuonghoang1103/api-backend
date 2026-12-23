@@ -189,7 +189,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.17,
-          "prompt": "<div class=\"ml-en\"><p>In cognitive activity, things must be viewed in a state of motion and development. This rests on the theoretical basis of which principle? (Note: the source image shows only three options, A-C, with no option D.)</p></div><div class=\"ml-vi\"><p>Trong hoạt động nhận thức, cần nhìn nhận sự vật trong trạng thái vận động và phát triển. Điều đó dựa trên cơ sở lý luận của nguyên lý nào? (Ghi chú: ảnh nguồn chỉ có ba phương án A-C, không có phương án D.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In cognitive activity, things must be viewed in a state of motion and development. This rests on the theoretical basis of which principle?</p></div><div class=\"ml-vi\"><p>Trong hoạt động nhận thức, cần nhìn nhận sự vật trong trạng thái vận động và phát triển. Điều đó dựa trên cơ sở lý luận của nguyên lý nào?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN111/FE24/q8.png",
           "options": [
             {

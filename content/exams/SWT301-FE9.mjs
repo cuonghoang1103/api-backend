@@ -1207,7 +1207,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1667,
-          "prompt": "<div class=\"ml-en\"><p>[Question about a performance testing tool] Which of the following is NOT a function/use of a performance testing tool? (Note: stem text on the scan is partially garbled/mis-rendered as &#39;The vendor contractor to write the initial scripts&#39;)</p></div><div class=\"ml-vi\"><p>[Câu hỏi về công cụ kiểm thử hiệu năng] Điều nào sau đây KHÔNG phải là chức năng/công dụng của công cụ kiểm thử hiệu năng? (Lưu ý: phần đề bài trên ảnh scan bị lỗi/hiển thị nhầm thành &#39;The vendor contractor to write the initial scripts&#39;)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of the following is NOT a task of a performance testing tool? (The question sentence is broken in the original picture.)</p></div><div class=\"ml-vi\"><p>Việc nào sau đây KHÔNG phải của công cụ kiểm thử hiệu năng? (Ảnh đề gốc bị lỗi ở câu hỏi.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/SWT301/FE9/q51.png",
           "options": [
             {

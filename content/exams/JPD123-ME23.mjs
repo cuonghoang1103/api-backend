@@ -813,7 +813,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2778,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below, then choose the best answer to the question that follows, from A, B, C, D.</p><p>Reading passage (as captured in the source screenshot, title 「わたしのまち」):<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしのまちはいいところです。みなさん、ぜひきてください。</p><p>1) うみでたべものをたべました。それから、なにをしましたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới, A・B・C・D chọn một.</p><p>Đoạn văn đọc hiểu (như chụp được trong ảnh gốc, tiêu đề 「わたしのまち」):<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしのまちはいいところです。みなさん、ぜひきてください。</p><p>1) うみでたべものをたべました。それから、なにをしましたか。 (Đã ăn đồ ăn ở biển. Sau đó, đã làm gì?)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below, then choose the best answer to the question that follows, from A, B, C, D.</p><p>Reading passage 「わたしのまち」:<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしのまちはいいところです。みなさん、ぜひきてください。</p><p>1) うみでたべものをたべました。それから、なにをしましたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới, A・B・C・D chọn một.</p><p>Đoạn văn đọc hiểu 「わたしのまち」:<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしのまちはいいところです。みなさん、ぜひきてください。</p><p>1) うみでたべものをたべました。それから、なにをしましたか。 (Đã ăn đồ ăn ở biển. Sau đó, đã làm gì?)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME23/q34.png",
           "options": [
             {
@@ -837,7 +837,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2778,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below, then choose the best answer to the question that follows, from A, B, C, D.</p><p>Reading passage (as captured in the source screenshot):<br/>しゅうまつ、てんきがよかったです。わたしはこうえんへいきました。ともだちにあいました。さくらをみました。きれいでした。それから、インドのレストランでしょくじしました。とてもおいしかったです。よる、デパートへいきました。なにもかいませんでした。たかかったですから。たのしい一日でした。</p><p>1) メアリーさんのうちのちかくになにがありますか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới, A・B・C・D chọn một.</p><p>Đoạn văn đọc hiểu (như chụp được trong ảnh gốc):<br/>しゅうまつ、てんきがよかったです。わたしはこうえんへいきました。ともだちにあいました。さくらをみました。きれいでした。それから、インドのレストランでしょくじしました。とてもおいしかったです。よる、デパートへいきました。なにもかいませんでした。たかかったですから。たのしい一日でした。</p><p>1) メアリーさんのうちのちかくになにがありますか。 (Gần nhà bạn Mary có gì?)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below, then choose the best answer to the question that follows, from A, B, C, D.</p><p>Reading passage:<br/>しゅうまつ、てんきがよかったです。わたしはこうえんへいきました。ともだちにあいました。さくらをみました。きれいでした。それから、インドのレストランでしょくじしました。とてもおいしかったです。よる、デパートへいきました。なにもかいませんでした。たかかったですから。たのしい一日でした。</p><p>1) メアリーさんのうちのちかくになにがありますか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới, A・B・C・D chọn một.</p><p>Đoạn văn đọc hiểu:<br/>しゅうまつ、てんきがよかったです。わたしはこうえんへいきました。ともだちにあいました。さくらをみました。きれいでした。それから、インドのレストランでしょくじしました。とてもおいしかったです。よる、デパートへいきました。なにもかいませんでした。たかかったですから。たのしい一日でした。</p><p>1) メアリーさんのうちのちかくになにがありますか。 (Gần nhà bạn Mary có gì?)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME23/q35.png",
           "options": [
             {
@@ -861,7 +861,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2778,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below, then choose the best answer to the question that follows, from A, B, C, D.</p><p>Reading passage (as captured in the source screenshot):<br/>しゅうまつ、てんきがよかったです。わたしはこうえんへいきました。ともだちにあいました。さくらをみました。きれいでした。それから、インドのレストランでしょくじしました。とてもおいしかったです。よる、デパートへいきました。なにもかいませんでした。たかかったですから。たのしい一日でした。</p><p>2) キムさんは　パーティーで　なにをしましたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới, A・B・C・D chọn một.</p><p>Đoạn văn đọc hiểu (như chụp được trong ảnh gốc):<br/>しゅうまつ、てんきがよかったです。わたしはこうえんへいきました。ともだちにあいました。さくらをみました。きれいでした。それから、インドのレストランでしょくじしました。とてもおいしかったです。よる、デパートへいきました。なにもかいませんでした。たかかったですから。たのしい一日でした。</p><p>2) キムさんは　パーティーで　なにをしましたか。 (Bạn Kim đã làm gì ở bữa tiệc?)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below, then choose the best answer to the question that follows, from A, B, C, D.</p><p>Reading passage:<br/>しゅうまつ、てんきがよかったです。わたしはこうえんへいきました。ともだちにあいました。さくらをみました。きれいでした。それから、インドのレストランでしょくじしました。とてもおいしかったです。よる、デパートへいきました。なにもかいませんでした。たかかったですから。たのしい一日でした。</p><p>2) キムさんは　パーティーで　なにをしましたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới, A・B・C・D chọn một.</p><p>Đoạn văn đọc hiểu:<br/>しゅうまつ、てんきがよかったです。わたしはこうえんへいきました。ともだちにあいました。さくらをみました。きれいでした。それから、インドのレストランでしょくじしました。とてもおいしかったです。よる、デパートへいきました。なにもかいませんでした。たかかったですから。たのしい一日でした。</p><p>2) キムさんは　パーティーで　なにをしましたか。 (Bạn Kim đã làm gì ở bữa tiệc?)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME23/q35.png",
           "options": [
             {

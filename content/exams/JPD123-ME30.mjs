@@ -453,7 +453,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2381,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>1) にちようびに　どこかへ　いきましたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>1) にちようびに　どこかへ　いきましたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…</p><p>1) にちようびに　どこかへ　いきましたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…</p><p>1) にちようびに　どこかへ　いきましたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME30/q19.png",
           "options": [
             {
@@ -477,7 +477,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2381,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>2) にちようびは　どうでしたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>2) にちようびは　どうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…</p><p>2) にちようびは　どうでしたか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「たのしいいちにち」<br/>にちようび、ともだちとちかくのやまにのぼりました。てんきが　よかったですから、とても　きもちがよかったです。やまでおべんとうをたべました。やまからの　けしきはとてもきれいでした。それから、ふるいおてらを　みにいきました。とても　おも…</p><p>2) にちようびは　どうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME30/q19.png",
           "options": [
             {
@@ -1005,7 +1005,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2381,
-          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「わたしのまち」<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしの…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>1) いいてんきのひ、なにをしますか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「わたしのまち」<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしの…（đoạn văn nguồn bị cắt cụt ở mép phải ảnh chụp, phần cuối câu bị mất）</p><p>1) いいてんきのひ、なにをしますか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the following passage and choose the best answer to the question below.</p><p>「わたしのまち」<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしの…</p><p>1) いいてんきのひ、なにをしますか。</p></div><div class=\"ml-vi\"><p>Hãy đọc đoạn văn sau, lựa chọn câu trả lời phù hợp nhất cho câu hỏi bên dưới.</p><p>「わたしのまち」<br/>わたしのまちはいちねんじゅう、とてもすずしいです。あめがあまりおおくないです。いいてんきのひ、ともだちとこうえんでバーベキューをします。はなのしゃしんをたくさんとります。8がつにすこしあついです。メロンジュースをのみます。わたしの…</p><p>1) いいてんきのひ、なにをしますか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME30/q41.png",
           "options": [
             {

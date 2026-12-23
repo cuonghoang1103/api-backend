@@ -151,7 +151,7 @@ export default {
               "text": "SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b2.bidderID = @memberID\nGROUP BY itemID, itemName|||SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b2.bidderID = @memberID\nGROUP BY itemID, itemName"
             },
             {
-              "text": "SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b1.bidderID = @memberID\n[... rest of option C is cut off at the bottom edge of the source image — cannot verify the remaining line(s), e.g. the GROUP BY clause ...]|||SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b1.bidderID = @memberID\n[... rest of option C is cut off at the bottom edge of the source image — cannot verify the remaining line(s), e.g. the GROUP BY clause ...]"
+              "text": "SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b1.bidderID = @memberID\n…|||SELECT itemID, itemName, MAX(b1.price) CurrentPrice, MAX(b2.bidPrice) MaxPriceOfBidder\nFROM auction_item i, bid b1, bid b2\nWHERE i.itemID = b1.itemID\nAND i.itemID = b2.itemID\nAND b1.bidderID = @memberID\n…"
             }
           ],
           "correctIndexes": [

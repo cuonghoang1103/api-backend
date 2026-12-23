@@ -519,7 +519,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.1449,
-          "prompt": "<div class=\"ml-en\"><p>In the sign-and-magnitude representation, the memory location can hold four bits, assume [we store] integer -6 in a memory location and we then try to subtract 7 to the integer. The computer&#39;s r[esult]...</p></div><div class=\"ml-vi\"><p>Trong biểu diễn dấu-và-độ lớn (sign-and-magnitude), ô nhớ chứa được bốn bit; giả sử [lưu] số nguyên -6 trong ô nhớ rồi thử trừ đi 7. Kết quả của máy tính là... (đề bị cắt)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>In the sign-and-magnitude representation, the memory location can hold four bits, assume [we store] integer -6 in a memory location and we then try to subtract 7 to the integer. The computer&#39;s r[esult]...</p></div><div class=\"ml-vi\"><p>Trong biểu diễn dấu-và-độ lớn (sign-and-magnitude), ô nhớ chứa được bốn bit; giả sử [lưu] số nguyên -6 trong ô nhớ rồi thử trừ đi 7. Kết quả của máy tính là...</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CSI104/FE15/q21.png",
           "options": [
             {

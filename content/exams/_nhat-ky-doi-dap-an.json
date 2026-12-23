@@ -1285,6 +1285,17 @@
    "moi": [3],
    "suaChu": "viết lại phương án theo ảnh đề (các mục (i), (ii)… chuyển lên đề bài); nội dung đáp án không đổi",
    "nguon": "ảnh đề, tự tính"
+  },
+  {
+   "ngay": "2026-12-23",
+   "tep": "WED201c-D17.mjs",
+   "de": "D17",
+   "cau": 16,
+   "dong": null,
+   "cu": [0],
+   "moi": [1],
+   "suaChu": "câu cũ không có nội dung phương án; chép đề, phương án, đáp án từ WED201c D4#14",
+   "nguon": "WED201c D4#14 (có ảnh đủ)"
   }
  ]
 }

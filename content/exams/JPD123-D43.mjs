@@ -765,7 +765,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Based on the given suggested words, choose the option among A, B, C, D that forms a complete, meaningful sentence:<br/>おおい／みどり／ほっかいどう／ところ／です<br/>(Source note: the right edge of each answer option is cut off in the original exam screenshot&#39;s narrow answer column — the visible prefix of each option is transcribed exactly as shown, with the cut-off portion left untranscribed rather than invented.)</p></div><div class=\"ml-vi\"><p>Dựa vào các từ gợi ý cho sẵn hãy chọn câu có ý nghĩa hoàn chỉnh trong các phương án A,B,C,D dưới đây:<br/>おおい／みどり／ほっかいどう／ところ／です<br/>(Ghi chú nguồn: mép phải của mỗi đáp án bị cắt do cột hiển thị đáp án trong ảnh đề gốc quá hẹp — phần văn bản nhìn thấy được của mỗi đáp án được chép nguyên văn, phần bị cắt không được suy đoán thêm.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Based on the given suggested words, choose the option among A, B, C, D that forms a complete, meaningful sentence:<br/>おおい／みどり／ほっかいどう／ところ／です<br/>(The original picture is cut off, so some options are incomplete.)</p></div><div class=\"ml-vi\"><p>Dựa vào các từ gợi ý cho sẵn hãy chọn câu có ý nghĩa hoàn chỉnh trong các phương án A,B,C,D dưới đây:<br/>おおい／みどり／ほっかいどう／ところ／です<br/>(Ảnh đề gốc bị cắt nên thiếu một phần phương án.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q32.png",
           "options": [
             {
@@ -813,7 +813,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6). This source image bundles 4 sub-questions (blanks ①②③④) into one passage; each is split into its own line (n=34-37) per blank, all referencing the same source image.</p><p>きのう、私は11時に 起きました。コンビニで ひるごはんを 買いました。てんきが ___①___から、どこへも 行きませんでした。午後、ルームメートと DVDを ___②___。あまり ___③___。9時から10時まで 日本語を ___④___。それから、2時間くらい ゲームを しました。</p><p>Choose the appropriate word to fill in blank ___①___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6). Ảnh nguồn này gộp 4 câu hỏi phụ (chỗ trống ①②③④) vào một đoạn văn; mỗi câu được tách thành một dòng riêng (n=34-37) theo từng chỗ trống, cùng tham chiếu tới ảnh nguồn này.</p><p>きのう、私は11時に 起きました。コンビニで ひるごはんを 買いました。てんきが ___①___から、どこへも 行きませんでした。午後、ルームメートと DVDを ___②___。あまり ___③___。9時から10時まで 日本語を ___④___。それから、2時間くらい ゲームを しました。</p><p>Hãy chọn từ thích hợp điền vào ___①___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6).</p><p>きのう、私は11時に 起きました。コンビニで ひるごはんを 買いました。てんきが ___①___から、どこへも 行きませんでした。午後、ルームメートと DVDを ___②___。あまり ___③___。9時から10時まで 日本語を ___④___。それから、2時間くらい ゲームを しました。</p><p>Choose the appropriate word to fill in blank ___①___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6).</p><p>きのう、私は11時に 起きました。コンビニで ひるごはんを 買いました。てんきが ___①___から、どこへも 行きませんでした。午後、ルームメートと DVDを ___②___。あまり ___③___。9時から10時まで 日本語を ___④___。それから、2時間くらい ゲームを しました。</p><p>Hãy chọn từ thích hợp điền vào ___①___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q34.png",
           "options": [
             {
@@ -837,7 +837,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6, same source image as question 34 — see full passage there).</p><p>午後、ルームメートと DVDを ___②___。</p><p>Choose the appropriate word to fill in blank ___②___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6, cùng ảnh nguồn với câu 34 — xem toàn văn đoạn văn ở đó).</p><p>午後、ルームメートと DVDを ___②___。</p><p>Hãy chọn từ thích hợp điền vào ___②___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Reading passage (same passage as question 34).</p><p>午後、ルームメートと DVDを ___②___。</p><p>Choose the appropriate word to fill in blank ___②___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (cùng đoạn văn với câu 34).</p><p>午後、ルームメートと DVDを ___②___。</p><p>Hãy chọn từ thích hợp điền vào ___②___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q34.png",
           "options": [
             {
@@ -861,7 +861,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6, same source image as question 34 — see full passage there).</p><p>あまり ___③___。</p><p>Choose the appropriate word to fill in blank ___③___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6, cùng ảnh nguồn với câu 34 — xem toàn văn đoạn văn ở đó).</p><p>あまり ___③___。</p><p>Hãy chọn từ thích hợp điền vào ___③___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Reading passage (same passage as question 34).</p><p>あまり ___③___。</p><p>Choose the appropriate word to fill in blank ___③___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (cùng đoạn văn với câu 34).</p><p>あまり ___③___。</p><p>Hãy chọn từ thích hợp điền vào ___③___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q34.png",
           "options": [
             {
@@ -885,7 +885,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2703,
-          "prompt": "<div class=\"ml-en\"><p>Reading passage (PN=6, same source image as question 34 — see full passage there).</p><p>9時から10時まで 日本語を ___④___。</p><p>Choose the appropriate word to fill in blank ___④___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (PN=6, cùng ảnh nguồn với câu 34 — xem toàn văn đoạn văn ở đó).</p><p>9時から10時まで 日本語を ___④___。</p><p>Hãy chọn từ thích hợp điền vào ___④___</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Reading passage (same passage as question 34).</p><p>9時から10時まで 日本語を ___④___。</p><p>Choose the appropriate word to fill in blank ___④___</p></div><div class=\"ml-vi\"><p>Đoạn văn đọc hiểu (cùng đoạn văn với câu 34).</p><p>9時から10時まで 日本語を ___④___。</p><p>Hãy chọn từ thích hợp điền vào ___④___</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/D43/q34.png",
           "options": [
             {

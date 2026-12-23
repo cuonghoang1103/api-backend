@@ -39,7 +39,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>Assume an instruction set that uses a fixed 14-bit instruction length. Operand specifiers are [n bits] (text truncated). What is the maximum number of one-operand instructions that can be supported?</p></div><div class=\"ml-vi\"><p>Giả sử một tập lệnh dùng độ dài lệnh cố định 14 bit. Bộ chỉ định toán hạng dài [n bit] (đề bị cắt). Số lệnh một-toán-hạng tối đa có thể hỗ trợ là bao nhiêu?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Assume an instruction set that uses a fixed 14-bit instruction length. Operand specifiers are [n bits]. What is the maximum number of one-operand instructions that can be supported?</p></div><div class=\"ml-vi\"><p>Giả sử một tập lệnh dùng độ dài lệnh cố định 14 bit. Bộ chỉ định toán hạng dài [n bit]. Số lệnh một-toán-hạng tối đa có thể hỗ trợ là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE21/q2.png",
           "options": [
             {
@@ -189,7 +189,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>When using graph coloring, nodes that share the same color cannot be assigned to the same [register] (text truncated).</p></div><div class=\"ml-vi\"><p>Khi dùng tô màu đồ thị, các nút chia sẻ cùng màu thì không thể được gán cho cùng một [thanh ghi] (đề bị cắt).</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>When using graph coloring, nodes that share the same color cannot be assigned to the same [register].</p></div><div class=\"ml-vi\"><p>Khi dùng tô màu đồ thị, các nút chia sẻ cùng màu thì không thể được gán cho cùng một [thanh ghi].</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE21/q9.png",
           "options": [
             {
@@ -249,7 +249,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>Because data are striped in very small strips, RAID 3 cannot achieve very high data transfer [rates] (text truncated).</p></div><div class=\"ml-vi\"><p>Vì dữ liệu được phân dải thành các dải rất nhỏ, RAID 3 không thể đạt tốc độ truyền dữ liệu rất cao (đề bị cắt).</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Because data are striped in very small strips, RAID 3 cannot achieve very high data transfer [rates].</p></div><div class=\"ml-vi\"><p>Vì dữ liệu được phân dải thành các dải rất nhỏ, RAID 3 không thể đạt tốc độ truyền dữ liệu rất cao.</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE21/q12.png",
           "options": [
             {
@@ -882,7 +882,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>I/O channels are commonly seen on microcomputers, whereas I/O controllers are used on m[ainframes] (text truncated).</p></div><div class=\"ml-vi\"><p>Kênh I/O (I/O channel) thường thấy trên máy vi tính, còn bộ điều khiển I/O (I/O controller) được dùng trên m[áy lớn] (đề bị cắt).</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>I/O channels are commonly seen on microcomputers, whereas I/O controllers are used on m[ainframes].</p></div><div class=\"ml-vi\"><p>Kênh I/O (I/O channel) thường thấy trên máy vi tính, còn bộ điều khiển I/O (I/O controller) được dùng trên m[áy lớn].</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/CEA201/FE21/q40.png",
           "options": [
             {

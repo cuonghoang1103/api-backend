@@ -210,7 +210,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.21,
-          "prompt": "<div class=\"ml-en\"><p>[As printed in the source image] &quot;&#39;Đúng im&#39; is understood as:&quot; (this is very likely a source typo/OCR-style corruption of &quot;Chân lý được hiểu là:&quot; - &quot;Truth is understood as:&quot;)</p></div><div class=\"ml-vi\"><p>Đúng im được hiểu là: (giữ nguyên văn gốc trong ảnh - nhiều khả năng là lỗi chính tả/lỗi nguồn của &quot;Chân lý được hiểu là:&quot;)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Truth is understood as:</p></div><div class=\"ml-vi\"><p>Chân lý được hiểu là:</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MLN131/FE-FA2022FE/q2.png",
           "options": [
             {

@@ -642,7 +642,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2041,
-          "prompt": "<div class=\"ml-en\"><p>How many solutions would a HOMOGENEOUS system of linear equations of 4 equations and more unknowns than equations (exact number of unknowns illegible — cut off in source) have?</p></div><div class=\"ml-vi\"><p>Một hệ phương trình tuyến tính THUẦN NHẤT với 4 phương trình và nhiều ẩn hơn số phương trình (số ẩn chính xác không đọc được — văn bản gốc bị cắt) sẽ có bao nhiêu nghiệm?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>How many solutions would a HOMOGENEOUS system of linear equations of 4 equations and more than 4 unknowns have?</p></div><div class=\"ml-vi\"><p>Một hệ phương trình tuyến tính THUẦN NHẤT với 4 phương trình và nhiều hơn 4 ẩn sẽ có bao nhiêu nghiệm?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D32/q24.png",
           "options": [
             {

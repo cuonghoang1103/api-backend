@@ -409,10 +409,10 @@ export default {
               "text": "&quot;de-normalization&quot; has no benefit|||&quot;de-normalization&quot; không có lợi ích gì"
             },
             {
-              "text": "The main benefit of de-normalization is improved performance with simplified data retrieval [text continues, cut off at the edge of the source screenshot] (a reduction in the number of joins needed for data processing)|||Lợi ích chính của de-normalization là cải thiện hiệu năng nhờ đơn giản hóa việc truy xuất dữ liệu [văn bản bị cắt ở mép ảnh chụp màn hình gốc] (giảm số lượng phép join cần thiết khi xử lý dữ liệu)"
+              "text": "The main benefit of de-normalization is improved performance with simplified data retrieval […] (a reduction in the number of joins needed for data processing)|||Lợi ích chính của de-normalization là cải thiện hiệu năng nhờ đơn giản hóa việc truy xuất dữ liệu […] (giảm số lượng phép join cần thiết khi xử lý dữ liệu)"
             },
             {
-              "text": "The main benefit of de-normalization is eliminating redundant information from a table [text continues, cut off at the edge of the source screenshot] so that future changes to the table are easier|||Lợi ích chính của de-normalization là loại bỏ thông tin dư thừa khỏi một bảng [văn bản bị cắt ở mép ảnh chụp màn hình gốc] để các thay đổi sau này trên bảng dễ dàng hơn"
+              "text": "The main benefit of de-normalization is eliminating redundant information from a table […] so that future changes to the table are easier|||Lợi ích chính của de-normalization là loại bỏ thông tin dư thừa khỏi một bảng […] để các thay đổi sau này trên bảng dễ dàng hơn"
             }
           ],
           "correctIndexes": [

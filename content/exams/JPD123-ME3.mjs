@@ -405,7 +405,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate answer from A, B, C, D.</p><p>(1)人が／(2)パーティーは／(3)おおくなかった／(4)あまり／(5)です／(6)先週の...(text is cut off at the right edge of the source image after 先週(; the fragment appears to continue but is not fully legible)</p><p>問: What is the correct order of the parts above?</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất cho câu hỏi sau đây, A・B・C・D chọn một.</p><p>(1)人が／(2)パーティーは／(3)おおくなかった／(4)あまり／(5)です／(6)先週の...(chữ bị cắt ở mép phải ảnh nguồn ngay sau 先週(; phần này có vẻ còn tiếp tục nhưng không đọc trọn được)</p><p>問: Thứ tự sắp xếp các phần trên là?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate answer from A, B, C, D.</p><p>(1)人が／(2)パーティーは／(3)おおくなかった／(4)あまり／(5)です／(6)先週の...</p><p>問: What is the correct order of the parts above?</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất cho câu hỏi sau đây, A・B・C・D chọn một.</p><p>(1)人が／(2)パーティーは／(3)おおくなかった／(4)あまり／(5)です／(6)先週の...</p><p>問: Thứ tự sắp xếp các phần trên là?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q21.png",
           "options": [
             {
@@ -525,7 +525,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>NOTE: this file is a stray duplicate of question n=21 above (same content, same &#39;Q:18&#39; label seen in the exam UI, appears to be the exact same screenshot saved twice under two filenames — see q2.png and q25.png in the source folder). Transcribed here as its own line per the deck&#39;s duplication-handling rule, but flagged as a source anomaly (a misplaced/duplicated capture) rather than an intentionally repeated test item.</p><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>きのうの　よる、ともだち（　）あいました。</p></div><div class=\"ml-vi\"><p>GHI CHÚ: tệp này là bản trùng lặp lạc chỗ của câu n=21 phía trên (cùng nội dung, cùng nhãn &#39;Q:18&#39; trong giao diện đề thi, có vẻ là cùng một ảnh chụp được lưu hai lần dưới hai tên file khác nhau — xem q2.png và q25.png trong thư mục nguồn). Vẫn chép thành dòng riêng theo quy tắc xử lý trùng lặp của bộ đề này, nhưng đánh dấu đây là bất thường của nguồn (một bản chụp bị lạc chỗ/nhân đôi) chứ không phải câu hỏi lặp lại có chủ đích.</p><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）trong câu sau đây.</p><p>きのうの　よる、ともだち（　）あいました。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>きのうの　よる、ともだち（　）あいました。</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）trong câu sau đây.</p><p>きのうの　よる、ともだち（　）あいました。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q25.png",
           "options": [
             {
@@ -573,7 +573,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>NOTE: this question is a genuine in-deck duplicate of n=16 above — both q20.png (this deck&#39;s slot 13) and q27.png (this deck&#39;s slot 20) independently show the exact same sentence and answer options, confirmed by re-reading both source images directly. Transcribed as its own line since it is a distinct slot/image in the 40-question sequence, not a stray misplaced file like n=22.</p><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div><div class=\"ml-vi\"><p>GHI CHÚ: câu hỏi này là bản trùng lặp THẬT trong chính bộ đề với câu n=16 phía trên — cả q20.png (vị trí 13 trong bộ đề) và q27.png (vị trí 20) đều độc lập hiển thị cùng một câu và cùng đáp án, đã kiểm chứng bằng cách đọc lại trực tiếp cả hai ảnh nguồn. Vẫn chép thành dòng riêng vì đây là vị trí/ảnh riêng biệt trong chuỗi 40 câu, không phải file lạc chỗ như câu n=22.</p><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate word to fill in the blank（　）from A, B, C, D.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất điền vào trong ngoặc（　）.</p><p>富士山(ふじさん)は　（　　　　）やまです。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q27.png",
           "options": [
             {
@@ -717,7 +717,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>NOTE: this question is a genuine in-deck duplicate of n=23 above — both q26.png (this deck&#39;s slot 19) and q33.png (this deck&#39;s slot 26) independently show the exact same sentence and answer options, confirmed by re-reading both source images directly. Transcribed as its own line since it is a distinct slot/image in the 40-question sequence.</p><p>Choose the most appropriate word to fill in the position（　★　）from A, B, C, D.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div><div class=\"ml-vi\"><p>GHI CHÚ: câu hỏi này là bản trùng lặp THẬT trong chính bộ đề với câu n=23 phía trên — cả q26.png (vị trí 19) và q33.png (vị trí 26) đều độc lập hiển thị cùng một câu và cùng đáp án, đã kiểm chứng bằng cách đọc lại trực tiếp cả hai ảnh nguồn. Vẫn chép thành dòng riêng vì đây là vị trí/ảnh riêng biệt trong chuỗi 40 câu.</p><p>Hãy lựa chọn đáp án phù hợp nhất điền vào vị trí（　★　）trong câu sau đây.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Choose the most appropriate word to fill in the position（　★　）from A, B, C, D.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div><div class=\"ml-vi\"><p>Hãy lựa chọn đáp án phù hợp nhất điền vào vị trí（　★　）trong câu sau đây.</p><p>私の　まち（　　）（　　）（　★　）（　　）　あります。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME3/q33.png",
           "options": [
             {

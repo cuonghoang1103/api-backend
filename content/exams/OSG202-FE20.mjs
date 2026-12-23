@@ -117,7 +117,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>A system with 32 bit virtual address. If the page size is 16 KB and each table entry occupies ... [entry size text cut off in source image] ... what is the size of the page table?</p></div><div class=\"ml-vi\"><p>Một hệ thống có địa chỉ ảo 32 bit. Nếu kích thước trang là 16 KB và mỗi mục trong bảng trang chiếm ... [phần chữ ghi kích thước mục bị cắt trong ảnh gốc] ... thì kích thước bảng trang là bao nhiêu?</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>A system with 32 bit virtual address. If the page size is 16 KB and each table entry occupies […] what is the size of the page table?</p></div><div class=\"ml-vi\"><p>Một hệ thống có địa chỉ ảo 32 bit. Nếu kích thước trang là 16 KB và mỗi mục trong bảng trang chiếm […] thì kích thước bảng trang là bao nhiêu?</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/OSG202/D20/q5.png",
           "options": [
             {
@@ -151,7 +151,7 @@ export default {
               "text": "The last page of the job is less than the maximum page size|||Trang cuối cùng của job nhỏ hơn kích thước trang tối đa"
             },
             {
-              "text": "The virtual memory assigned to the program is less than the physical memory assigned ... [text cut off at edge of source image]|||Bộ nhớ ảo cấp cho chương trình nhỏ hơn bộ nhớ vật lý được cấp ... [phần chữ bị cắt ở mép ảnh gốc]"
+              "text": "The virtual memory assigned to the program is less than the physical memory assigned to it|||Bộ nhớ ảo cấp cho chương trình nhỏ hơn bộ nhớ vật lý cấp cho nó"
             },
             {
               "text": "Such thing cannot happen|||Điều này không thể xảy ra"

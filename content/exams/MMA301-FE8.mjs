@@ -903,7 +903,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Which of these code snippets represents the final code that configures the login Pressable component?</p><p>(Note: in the original screenshot the panel is scrolled, so option D is cut off after its first two lines - only &#39;const [loggedIn, onLogin] = useState(false);&#39; is visible. Options A, B and C are complete.)</p></div><div class=\"ml-vi\"><p>Đoạn mã nào biểu diễn đúng đoạn mã cuối cùng cấu hình component Pressable đăng nhập?</p><p>(Lưu ý: trong ảnh đề gốc khung bị cuộn nên phương án D bị cắt sau hai dòng đầu - chỉ thấy &#39;const [loggedIn, onLogin] = useState(false);&#39;. Các phương án A, B, C thì đầy đủ.)</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Which of these code snippets represents the final code that configures the login Pressable component?</p><p>(The original picture is cut off, so some options are incomplete.)</p></div><div class=\"ml-vi\"><p>Đoạn mã nào biểu diễn đúng đoạn mã cuối cùng cấu hình component Pressable đăng nhập?</p><p>(Ảnh đề gốc bị cắt nên thiếu một phần phương án.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MMA301/FE8/q40.png",
           "options": [
             {

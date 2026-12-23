@@ -309,7 +309,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (image is cut off here)</p><p>問：おきなわで、なにをしましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (ảnh gốc bị cắt cụt tại đây)</p><p>問：おきなわで、なにをしましたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわで、なにをしましたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわで、なにをしましたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME37/q14.png",
           "options": [
             {
@@ -357,7 +357,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (image is cut off here)</p><p>問：おきなわのりょこうはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (ảnh gốc bị cắt cụt tại đây)</p><p>問：おきなわのりょこうはどうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわのりょこうはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわのりょこうはどうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME37/q16.png",
           "options": [
             {
@@ -1029,7 +1029,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2273,
-          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (image is cut off here)</p><p>問：おきなわのてんきはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お... (ảnh gốc bị cắt cụt tại đây)</p><p>問：おきなわのてんきはどうでしたか。</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Read the passage below and choose the best answer from a/b/c/d for the question (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわのてんきはどうでしたか。</p></div><div class=\"ml-vi\"><p>Đọc đoạn văn và chọn đáp án đúng nhất cho câu hỏi (問).</p><p>きょねんの6がつに、おきなわへいきました。てんきはよかったです。あまりあつくなかったです。うみもとてもきれいでした。うみのしゃしんをとりました。おきなわにゆうめいなやまもあります。そこにふるいおてらがあります。やまにのぼりました。それから、お...</p><p>問：おきなわのてんきはどうでしたか。</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/JPD123/ME37/q46.png",
           "options": [
             {

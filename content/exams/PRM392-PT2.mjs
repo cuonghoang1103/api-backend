@@ -141,7 +141,7 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.33,
-          "prompt": "<div class=\"ml-en\"><p>(Choose all that apply — the exact selection-count instruction was cropped off the top of the source image)<br/>A service can handle:</p></div><div class=\"ml-vi\"><p>(Chọn tất cả đáp án đúng — dòng hướng dẫn số lượng lựa chọn bị cắt mất ở đầu ảnh gốc)<br/>Một Service có thể xử lý:</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>(Choose all that apply)<br/>A service can handle:</p></div><div class=\"ml-vi\"><p>(Chọn tất cả đáp án đúng)<br/>Một Service có thể xử lý:</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/images/exam-questions/PRM392/PT2/q5.png",
           "options": [
             {

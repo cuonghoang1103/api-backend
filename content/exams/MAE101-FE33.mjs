@@ -840,14 +840,14 @@ export default {
         {
           "kind": "MCQ",
           "points": 0.2,
-          "prompt": "<div class=\"ml-en\"><p>Let $A$ be a $2\\times2$ matrix with two eigenvectors $v_1=[1,-1]^T$ and $v_2=[-1,2]^T$ corresponding to the eigenvalues $\\lambda_1=2$ and $\\lambda_2=3$, respectively. Find $A$.</p></div><div class=\"ml-vi\"><p>Cho $A$ là ma trận $2\\times2$ với hai vectơ riêng $v_1=[1,-1]^T$ và $v_2=[-1,2]^T$ tương ứng với các trị riêng $\\lambda_1=2$ và $\\lambda_2=3$. Tìm $A$.</p></div>",
+          "prompt": "<div class=\"ml-en\"><p>Let $A$ be a $2\\times2$ matrix with two eigenvectors $v_1=[1,-1]^T$ and $v_2=[-1,2]^T$ corresponding to the eigenvalues $\\lambda_1=2$ and $\\lambda_2=3$, respectively. Find $A$.</p><p>(The original picture is cut off, so some options are incomplete.)</p></div><div class=\"ml-vi\"><p>Cho $A$ là ma trận $2\\times2$ với hai vectơ riêng $v_1=[1,-1]^T$ và $v_2=[-1,2]^T$ tương ứng với các trị riêng $\\lambda_1=2$ và $\\lambda_2=3$. Tìm $A$.</p><p>(Ảnh đề gốc bị cắt nên thiếu một phần phương án.)</p></div>",
           "imageUrl": "https://media.cuongthai.com/images/exam-questions/MAE101/D33/q32.png",
           "options": [
             {
               "text": "(iii) $\\begin{pmatrix}1&2\\\\-1&4\\end{pmatrix}$|||(iii) $\\begin{pmatrix}1&2\\\\-1&4\\end{pmatrix}$"
             },
             {
-              "text": "(iv) [option not visible in source scan]|||(iv) [phương án không hiện đủ trong ảnh gốc]"
+              "text": "(iv)|||(iv)"
             },
             {
               "text": "(i) $\\begin{pmatrix}1&-1\\\\2&4\\end{pmatrix}$|||(i) $\\begin{pmatrix}1&-1\\\\2&4\\end{pmatrix}$"

@@ -1384,7 +1384,7 @@ khởi động toàn bộ: 3,63 giây</div>
             points: 1,
           },
           {
-            question: 'A team is considering splitting their I/O-bound Node monolith into services. Chapter 16 measured that forking that workload into 10 processes gained 5.7%, and chapter 16 measured OpenTelemetry costing 39.6% of throughput. Which of the three real signals for splitting is decisive?|||Một đội đang cân nhắc tách khối nguyên Node nghẽn I/O của họ thành các dịch vụ. Chương 16 đo được rằng rẽ khối lượng công việc đó thành 10 tiến trình chỉ được thêm 5,7%, và cũng chương 16 đo được OpenTelemetry tốn 39,6% throughput. Trong ba dấu hiệu thật để tách, dấu hiệu nào mang tính quyết định?',
+            question: 'A team is considering splitting their I/O-bound Node monolith into services. Chapter 16 measured that forking that workload into 10 processes gained 5.7%, and chapter 15 measured OpenTelemetry costing 39.6% of throughput. Which of the three real signals for splitting is decisive?|||Một đội đang cân nhắc tách khối nguyên Node nghẽn I/O của họ thành các dịch vụ. Chương 16 đo được rằng rẽ khối lượng công việc đó thành 10 tiến trình chỉ được thêm 5,7%, còn chương 15 đo được OpenTelemetry tốn 39,6% throughput. Trong ba dấu hiệu thật để tách, dấu hiệu nào mang tính quyết định?',
             options: [
               'Codebase size passing 80,000 lines because teams outgrow a single monolith|||Codebase vượt 80.000 dòng vì các đội khó giữ chung một khối nguyên lớn',
               'Teams stepping on each other because any other split mostly adds cost|||Các đội giẫm chân nhau vì tách với lý do khác phần lớn là thêm chi phí',

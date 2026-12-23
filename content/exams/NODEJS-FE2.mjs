@@ -1086,13 +1086,13 @@ export default {
           options: [
             B('npm is not installed in slim production images, so the container fails to start', 'npm không được cài trong ảnh production gọn, nên container không khởi động được'),
             B('There is no practical difference; both forward signals to the app identically', 'Không có khác biệt thực tế; cả hai chuyển tín hiệu tới app y như nhau'),
-            B('With node as PID 1 the process receives <code>SIGTERM</code> directly and shuts down gracefully; npm in front often swallows the signal', 'Với node là PID 1, tiến trình nhận <code>SIGTERM</code> trực tiếp và tắt êm; npm ở phía trước thường nuốt mất tín hiệu'),
+            B('With node as PID 1 the process receives <code>SIGTERM</code> directly and shuts down gracefully; with npm in front the signal usually never reaches it', 'Với node là PID 1, tiến trình nhận <code>SIGTERM</code> trực tiếp và tắt êm; có npm đứng trước thì tín hiệu thường không tới được nó'),
             B('node starts several seconds faster than npm, cutting container boot time', 'node khởi động nhanh hơn npm vài giây, giảm thời gian khởi động container'),
           ],
           correct: 2,
           explanation: EX(
-            'On <code>docker stop</code> the runtime sends <code>SIGTERM</code> to PID 1. If npm is PID 1 it does not forward the signal to your node child, so your graceful-shutdown handler never runs and the container is <code>SIGKILL</code>ed after the grace period — dropping in-flight requests. Running node directly (or with a tiny init) makes your app PID 1 and lets it drain cleanly.',
-            'Khi <code>docker stop</code>, runtime gửi <code>SIGTERM</code> tới PID 1. Nếu npm là PID 1, nó không chuyển tiếp tín hiệu tới node con, nên bộ xử lý tắt êm của bạn không bao giờ chạy và container bị <code>SIGKILL</code> sau thời gian ân hạn — làm rớt các request đang dở. Chạy node trực tiếp (hoặc với một init nhỏ) khiến app của bạn là PID 1 và tắt sạch được.',
+            'On <code>docker stop</code> the runtime sends <code>SIGTERM</code> to PID 1. If npm is PID 1 it passes the signal only to the shell it started, and in a container that shell usually dies without telling node, so your graceful-shutdown handler never runs and in-flight requests are dropped. Running node directly (or with a tiny init) makes your app PID 1 and lets it drain cleanly.',
+            'Khi <code>docker stop</code>, runtime gửi <code>SIGTERM</code> tới PID 1. Nếu npm là PID 1, nó chỉ chuyển tín hiệu cho shell nó mở, và trong container shell đó thường chết mà không báo cho node, nên bộ xử lý tắt êm của bạn không bao giờ chạy và các request đang dở bị rớt. Chạy node trực tiếp (hoặc với một init nhỏ) khiến app của bạn là PID 1 và tắt sạch được.',
           ),
         }),
 

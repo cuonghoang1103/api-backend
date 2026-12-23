@@ -462,6 +462,7 @@ ls ~/.i-was-here.txt</code></pre>
 <p>Read that again: <strong>no import, no require, no code of ours ran</strong> — and the package already wrote a file outside the project. A real attacker would read your environment variables, your SSH keys or your cloud credentials instead.</p>
 <pre><code class="language-bash">npm install --ignore-scripts ./harmless-package</code></pre>
 <div class="out">✅ no file — the script was blocked</div>
+<p><strong>Your npm version matters.</strong> npm 10 (bundled with Node 22) and npm 11 run these scripts by default, which is what you just saw. From npm 12 (July 2026) scripts of dependencies are blocked until you approve the package with <code>npm install-scripts approve</code>. Run <code>npm -v</code> to see which one you have.</p>
 <div class="callout warn"><code>--ignore-scripts</code> is a strong default for CI. Be aware some legitimate packages need install scripts to compile native code (sharp, bcrypt, better-sqlite3) — so test before enforcing it globally. You can set it permanently with <code>npm config set ignore-scripts true</code> and opt in per package.</div>
 
 <h3>Pinned versions are not automatically safe either</h3>
@@ -552,6 +553,7 @@ ls ~/.no-la-toi-day.txt</code></pre>
 <p>Hãy đọc lại: <strong>không import, không require, không một dòng code nào của ta chạy</strong> — vậy mà gói đó đã ghi được một file ra ngoài phạm vi dự án. Kẻ tấn công thật sẽ đọc biến môi trường, khoá SSH hoặc thông tin đăng nhập đám mây của bạn thay vì ghi một file vô hại.</p>
 <pre><code class="language-bash">npm install --ignore-scripts ./goi-vo-hai</code></pre>
 <div class="out">✅ KHÔNG có file — script đã bị chặn</div>
+<p><strong>Phiên bản npm quyết định điều này.</strong> npm 10 (đi kèm Node 22) và npm 11 mặc định chạy các script này, đúng như bạn vừa thấy. Từ npm 12 (07/2026), script của gói phụ thuộc bị chặn cho tới khi bạn duyệt gói đó bằng <code>npm install-scripts approve</code>. Gõ <code>npm -v</code> để biết máy bạn đang dùng bản nào.</p>
 <div class="callout warn"><code>--ignore-scripts</code> là một mặc định tốt cho CI. Nhưng lưu ý vài gói chính đáng cần script cài đặt để biên dịch mã native (sharp, bcrypt, better-sqlite3) — nên hãy thử kỹ trước khi áp dụng toàn cục. Bạn có thể bật vĩnh viễn bằng <code>npm config set ignore-scripts true</code> rồi mở ngoại lệ cho từng gói.</div>
 
 <h3>Ghim phiên bản cũng KHÔNG tự động an toàn</h3>
@@ -676,7 +678,7 @@ node_modules/send
             points: 1,
           },
           {
-            question: 'Can an npm package run code on your machine WITHOUT you importing it?|||Một gói npm có thể chạy code trên máy bạn mà KHÔNG cần bạn import nó không?',
+            question: 'With the npm bundled in Node 22 (npm 10), can a package run code on your machine WITHOUT you importing it?|||Với npm đi kèm Node 22 (npm 10), một gói có thể chạy code trên máy bạn mà KHÔNG cần bạn import nó không?',
             options: [
               'No, package code waits until you `import` or `require` it|||Không, code trong gói đứng yên tới khi bạn `import` nó',
               'Yes, hooks like `postinstall` execute during `npm install`|||Có, script như `postinstall` chạy ngay lúc `npm install`',
@@ -684,7 +686,7 @@ node_modules/send
               'No, `npm install` blocks package scripts by default for safety|||Không, `npm install` mặc định chặn script gói để bảo vệ máy',
             ],
             correctIndex: 1,
-            explanation: 'Packages can declare lifecycle scripts such as `postinstall` that npm runs automatically during `npm install`, before your code imports anything. Use `npm install --ignore-scripts` (especially in CI) to block them, while noting native packages like `sharp` or `bcrypt` may need them. Code does not wait for `import`, npm does not block scripts by default, and local installs run lifecycle scripts just like global ones.|||Một gói có thể khai báo script vòng đời như `postinstall` để npm tự chạy ngay lúc `npm install`, trước khi code của bạn import bất cứ thứ gì. Bạn có thể chặn bằng `npm install --ignore-scripts` (đặc biệt trong CI), lưu ý vài gói native như `sharp` hay `bcrypt` cần script để biên dịch. Code gói không chờ tới lúc `import`, npm không mặc định chặn script, và cài cục bộ vẫn chạy script vòng đời như cài toàn cục.',
+            explanation: 'Packages can declare lifecycle scripts such as `postinstall` that npm runs automatically during `npm install`, before your code imports anything. Use `npm install --ignore-scripts` (especially in CI) to block them, while noting native packages like `sharp` or `bcrypt` may need them. Code does not wait for `import`, and local installs run lifecycle scripts just like global ones. npm 10 and 11 run these scripts by default; npm 12 blocks them until you approve the package.|||Một gói có thể khai báo script vòng đời như `postinstall` để npm tự chạy ngay lúc `npm install`, trước khi code của bạn import bất cứ thứ gì. Bạn có thể chặn bằng `npm install --ignore-scripts` (đặc biệt trong CI), lưu ý vài gói native như `sharp` hay `bcrypt` cần script để biên dịch. Code gói không chờ tới lúc `import`, và cài cục bộ vẫn chạy script vòng đời như cài toàn cục. npm 10 và 11 mặc định chạy các script này; từ npm 12 chúng bị chặn cho tới khi bạn duyệt gói đó.',
             points: 1,
           },
           {

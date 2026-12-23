@@ -908,7 +908,7 @@ curl exit=28   ← Operation timed out</div>
 <pre><code class="language-typescript">app.<span class="tok-fn">use</span>((err, req, res, next) =&gt; {   <span class="tok-comment">// FOUR parameters — that is the signal</span>
   res.<span class="tok-fn">status</span>(<span class="tok-number">500</span>).<span class="tok-fn">json</span>({ error: <span class="tok-string">'Internal server error'</span> });
 });</code></pre>
-<div class="callout danger">Express decides a function is an error handler by counting its declared parameters, at registration time, using <code>fn.length</code>. Write <code>(err, req, res)</code> with three, and it silently becomes a normal middleware that never runs for errors. Omit the unused <code>next</code> and your error handling quietly disappears — with no warning at startup. If errors are "not reaching the handler", count the parameters first.</div>
+<div class="callout danger">Express decides a function is an error handler by counting its declared parameters with <code>fn.length</code>, at the moment an error reaches it. Write <code>(err, req, res)</code> with three, and it silently becomes a normal middleware that never runs for errors. Omit the unused <code>next</code> and your error handling quietly disappears — with no warning at startup. If errors are "not reaching the handler", count the parameters first.</div>
 
 <h3>How an error gets there</h3>
 <div class="lz-flow">
@@ -1059,7 +1059,7 @@ process.<span class="tok-fn">on</span>(<span class="tok-string">'uncaughtExcepti
 <pre><code class="language-typescript">app.<span class="tok-fn">use</span>((err, req, res, next) =&gt; {   <span class="tok-comment">// BỐN tham số — đó chính là tín hiệu</span>
   res.<span class="tok-fn">status</span>(<span class="tok-number">500</span>).<span class="tok-fn">json</span>({ error: <span class="tok-string">'Lỗi hệ thống'</span> });
 });</code></pre>
-<div class="callout danger">Express xác định một hàm có phải error handler hay không bằng cách <strong>đếm số tham số khai báo</strong>, ngay lúc đăng ký, qua <code>fn.length</code>. Viết <code>(err, req, res)</code> ba tham số thì nó lặng lẽ trở thành middleware thường và không bao giờ chạy cho lỗi. Bỏ cái <code>next</code> không dùng đi là toàn bộ phần xử lý lỗi của bạn biến mất — mà không có cảnh báo nào lúc khởi động. Nếu lỗi "không tới được handler", việc đầu tiên là đếm tham số.</div>
+<div class="callout danger">Express xác định một hàm có phải error handler hay không bằng cách <strong>đếm số tham số khai báo</strong> qua <code>fn.length</code>, vào lúc có lỗi đi tới hàm đó. Viết <code>(err, req, res)</code> ba tham số thì nó lặng lẽ trở thành middleware thường và không bao giờ chạy cho lỗi. Bỏ cái <code>next</code> không dùng đi là toàn bộ phần xử lý lỗi của bạn biến mất — mà không có cảnh báo nào lúc khởi động. Nếu lỗi "không tới được handler", việc đầu tiên là đếm tham số.</div>
 
 <h3>Lỗi đi tới đó bằng đường nào</h3>
 <div class="lz-flow">
@@ -1613,7 +1613,7 @@ tiến trình: đã thoát</div>
               'It is the last middleware registered in the file|||Hàm được đặt làm middleware cuối cùng trong file',
             ],
             correctIndex: 1,
-            explanation: 'Express checks a function\'s declared parameter count via `fn.length` when registering it: only a function with four parameters (`err, req, res, next`) is treated as an error handler, so you must keep `next` even if unused. Express has no `app.error()` method, does not inspect parameter names like `err`, and placing a three-parameter middleware last still makes it a regular middleware that will not receive errors.|||Express kiểm tra số tham số khai báo qua thuộc tính `fn.length` ngay lúc đăng ký: chỉ hàm có đủ bốn tham số (`err, req, res, next`) mới được coi là error handler, nên phải giữ `next` kể cả khi không dùng. Express không có phương thức `app.error()`, không dựa vào tên tham số `err`, và đặt một middleware ba tham số ở cuối file thì nó vẫn chỉ là middleware thường, không nhận lỗi.',
+            explanation: 'Express checks a function\'s declared parameter count via `fn.length` when an error reaches it: only a function with four parameters (`err, req, res, next`) is treated as an error handler, so you must keep `next` even if unused. Express has no `app.error()` method, does not inspect parameter names like `err`, and placing a three-parameter middleware last still makes it a regular middleware that will not receive errors.|||Khi có lỗi đi tới, Express kiểm số tham số khai báo của hàm qua `fn.length`: chỉ hàm có đủ bốn tham số (`err, req, res, next`) mới được coi là error handler, nên phải giữ `next` kể cả khi không dùng. Express không có phương thức `app.error()`, không dựa vào tên tham số `err`, và đặt một middleware ba tham số ở cuối file thì nó vẫn chỉ là middleware thường, không nhận lỗi.',
             points: 1,
           },
           {

@@ -594,7 +594,7 @@ shell  PID1=sh          dừng mất 1,2s   log: SAN-SANG 8
 slim   PID1=node        dừng mất 0,2s   log: SAN-SANG 1 | NHAN-SIGTERM | DA-DONG</div>
 
 <div class="danger">
-<p><strong>Two of the three never printed <code>NHAN-SIGTERM</code>.</strong> With <code>npm start</code>, npm received the signal, died, and reported <code>npm error signal SIGTERM</code> — its Node child was killed without ever being asked to shut down. With the shell form, <code>sh</code> received the signal and does not forward signals to its children, so the application heard nothing at all: its log ends at <code>SAN-SANG 8</code>. The graceful shutdown handler exists in the source, is correct, and has never once executed in production.</p>
+<p><strong>Two of the three never printed <code>NHAN-SIGTERM</code>.</strong> With <code>npm start</code>, npm received the signal and passed it to the shell it had started, not to Node. That shell died without telling Node, npm reported <code>npm error signal SIGTERM</code> and exited, and Node was killed along with the container without ever being asked to shut down. With the shell form, <code>sh</code> received the signal and does not forward signals to its children, so the application heard nothing at all: its log ends at <code>SAN-SANG 8</code>. The graceful shutdown handler exists in the source, is correct, and has never once executed in production.</p>
 </div>
 
 <h3>What that costs, measured</h3>
@@ -719,7 +719,7 @@ shell  PID1=sh          dừng mất 1,2s   log: SAN-SANG 8
 slim   PID1=node        dừng mất 0,2s   log: SAN-SANG 1 | NHAN-SIGTERM | DA-DONG</div>
 
 <div class="danger">
-<p><strong>Hai trong ba cách chưa từng in ra <code>NHAN-SIGTERM</code>.</strong> Với <code>npm start</code>, npm nhận tín hiệu, chết, và báo <code>npm error signal SIGTERM</code> — tiến trình Node con của nó bị giết mà chưa từng được hỏi ý kiến. Với dạng shell, <code>sh</code> nhận tín hiệu và <em>không</em> chuyển tiếp tín hiệu cho con, nên ứng dụng chẳng nghe thấy gì: log của nó dừng ở <code>SAN-SANG 8</code>. Cái handler tắt êm ấy tồn tại trong mã nguồn, hoàn toàn đúng, và chưa một lần nào được thực thi ở production.</p>
+<p><strong>Hai trong ba cách chưa từng in ra <code>NHAN-SIGTERM</code>.</strong> Với <code>npm start</code>, npm nhận tín hiệu rồi chuyển cho shell mà nó mở, không phải cho Node. Shell đó chết mà không báo cho Node, npm in <code>npm error signal SIGTERM</code> rồi thoát, và Node bị giết cùng container mà chưa từng được yêu cầu tắt êm. Với dạng shell, <code>sh</code> nhận tín hiệu và <em>không</em> chuyển tiếp tín hiệu cho con, nên ứng dụng chẳng nghe thấy gì: log của nó dừng ở <code>SAN-SANG 8</code>. Cái handler tắt êm ấy tồn tại trong mã nguồn, hoàn toàn đúng, và chưa một lần nào được thực thi ở production.</p>
 </div>
 
 <h3>Cái đó tốn gì, đo thật</h3>
@@ -1680,11 +1680,11 @@ git revert &lt;sha_xau&gt;
             options: [
               'Docker sends `SIGTERM` to the exec form and sends `SIGKILL` directly to shell processes|||Docker gửi `SIGTERM` cho dạng exec và gửi thẳng `SIGKILL` cho tiến trình dạng shell',
               'Both `npm` and `sh` intercept `SIGTERM` and convert it into `SIGKILL` for child processes|||Cả `npm` và `sh` đều chặn `SIGTERM` rồi chuyển thành `SIGKILL` trước khi báo cho con',
-              'Docker sends `SIGTERM` to PID 1, and neither `npm` nor `sh` forwards it to Node|||Docker gửi `SIGTERM` tới PID 1, còn `npm` và `sh` không chuyển tiếp cho Node',
+              'Docker sends `SIGTERM` to PID 1, and with `npm` or `sh` in front it never reaches Node|||Docker gửi `SIGTERM` tới PID 1, mà có `npm` hay `sh` đứng trước thì Node không nhận được',
               'The shell form launches Node in a detached subshell that exits before signals arrive|||Dạng shell chạy Node trong một subshell tách rời và thoát trước khi tín hiệu tới',
             ],
             correctIndex: 2,
-            explanation: 'Docker sends `SIGTERM` to PID 1, which is the process started by `CMD`. With `CMD ["npm","start"]`, `npm` is PID 1 and exits on `SIGTERM` without letting Node run its shutdown handler; with shell form, `/bin/sh` is PID 1 and does not forward signals, so Docker eventually sends `SIGKILL`. Only exec form `CMD ["node","src/index.js"]` makes Node PID 1. Docker does not switch to `SIGKILL` based on `CMD` syntax, `npm` and `sh` do not translate `SIGTERM` into `SIGKILL`, and the shell stays alive rather than exiting early.|||Docker gửi `SIGTERM` tới đúng PID 1, tức tiến trình do `CMD` khởi chạy. Với `CMD ["npm","start"]`, `npm` là PID 1 nên tự thoát khi nhận `SIGTERM` mà không chờ Node tắt êm; với dạng shell, `/bin/sh` là PID 1 và không chuyển tiếp tín hiệu nên Docker giết container bằng `SIGKILL` khi hết ân hạn. Chỉ dạng exec `CMD ["node","src/index.js"]` mới đặt Node ở PID 1. Docker không đổi sang `SIGKILL` theo cú pháp `CMD`, `npm` và `sh` không chuyển `SIGTERM` thành `SIGKILL`, và shell vẫn sống chứ không thoát trước khi tín hiệu tới.',
+            explanation: 'Docker sends `SIGTERM` to PID 1, which is the process started by `CMD`. With `CMD ["npm","start"]`, `npm` is PID 1 and passes the signal only to the shell it started; that shell dies without telling Node. With shell form, `/bin/sh` is PID 1 and does not forward signals, so Docker eventually sends `SIGKILL`. Only exec form `CMD ["node","src/index.js"]` makes Node PID 1. Docker does not switch to `SIGKILL` based on `CMD` syntax, `npm` and `sh` do not translate `SIGTERM` into `SIGKILL`, and the shell stays alive rather than exiting early.|||Docker gửi `SIGTERM` tới đúng PID 1, tức tiến trình do `CMD` khởi chạy. Với `CMD ["npm","start"]`, `npm` là PID 1 và chỉ chuyển tín hiệu cho shell nó mở; shell đó chết mà không báo cho Node. Với dạng shell, `/bin/sh` là PID 1 và không chuyển tiếp tín hiệu nên Docker giết container bằng `SIGKILL` khi hết ân hạn. Chỉ dạng exec `CMD ["node","src/index.js"]` mới đặt Node ở PID 1. Docker không đổi sang `SIGKILL` theo cú pháp `CMD`, `npm` và `sh` không chuyển `SIGTERM` thành `SIGKILL`, và shell vẫn sống chứ không thoát trước khi tín hiệu tới.',
             points: 1,
           },
           {

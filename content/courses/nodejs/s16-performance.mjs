@@ -352,7 +352,7 @@ PHÂN RÃ trung bình mỗi request (11.743 request):
   TỔNG đo được       5,288ms</div>
 
 <div class="danger">
-<p><strong>97,8% against 2,1%.</strong> Every JavaScript optimisation available — a faster serialiser, a leaner map, avoiding a spread — is competing for a share of 0,114ms out of 5,288ms. Make the JavaScript <em>infinitely</em> fast, meaning zero, and this route goes from 1.954 to about 1.996 requests per second. That is the entire ceiling of code-level tuning here: <strong>2%</strong>. Anyone optimising this route by rewriting the mapping function is working on the wrong 2%.</p>
+<p><strong>97,8% against 2,2%.</strong> Every JavaScript optimisation available — a faster serialiser, a leaner map, avoiding a spread — is competing for a share of 0,114ms out of 5,288ms. Make the JavaScript <em>infinitely</em> fast, meaning zero, and this route goes from 1.954 to about 1.996 requests per second. That is the entire ceiling of code-level tuning here: <strong>2%</strong>. Anyone optimising this route by rewriting the mapping function is working on the wrong 2%.</p>
 </div>
 
 <h3>The obvious fix, and its measured result</h3>
@@ -482,7 +482,7 @@ PHÂN RÃ trung bình mỗi request (11.743 request):
   TỔNG đo được       5,288ms</div>
 
 <div class="danger">
-<p><strong>97,8% chọi 2,1%.</strong> Mọi phép tối ưu JavaScript có thể nghĩ ra — một bộ tuần tự hoá nhanh hơn, một phép map gọn hơn, tránh dùng spread — đều đang tranh nhau một phần của 0,114ms trên tổng 5,288ms. Giả sử làm cho JavaScript nhanh <em>vô hạn</em>, tức bằng 0, thì route này đi từ 1.954 lên khoảng 1.996 request mỗi giây. Đó là toàn bộ trần của việc tinh chỉnh ở tầng code tại đây: <strong>2%</strong>. Ai tối ưu route này bằng cách viết lại hàm biến đổi thì đang làm việc trên nhầm 2%.</p>
+<p><strong>97,8% chọi 2,2%.</strong> Mọi phép tối ưu JavaScript có thể nghĩ ra — một bộ tuần tự hoá nhanh hơn, một phép map gọn hơn, tránh dùng spread — đều đang tranh nhau một phần của 0,114ms trên tổng 5,288ms. Giả sử làm cho JavaScript nhanh <em>vô hạn</em>, tức bằng 0, thì route này đi từ 1.954 lên khoảng 1.996 request mỗi giây. Đó là toàn bộ trần của việc tinh chỉnh ở tầng code tại đây: <strong>2%</strong>. Ai tối ưu route này bằng cách viết lại hàm biến đổi thì đang làm việc trên nhầm 2%.</p>
 </div>
 
 <h3>Phép sửa hiển nhiên, và kết quả đo được của nó</h3>
@@ -1682,7 +1682,7 @@ viết lại regex                                   1,005× LÀM NHANH HƠN</di
               'It cannot be predicted from a breakdown, because a fresh benchmark is required.|||Không thể ước lượng từ bảng phân rã, vì cần chạy một phép đo tải mới để kết luận.',
             ],
             correctIndex: 1,
-            explanation: 'By Amdahl\'s Law, speeding up a part saves at most that part\'s share of total time. With JavaScript taking 0.114ms out of 5.288ms (about 2.1%), reducing it to zero lifts throughput by roughly 2%, from 1,954 to about 1,996 req/s—the hard ceiling for code-level tuning here. Throughput will not double because the remaining 97.8% database wait still dominates. It does not stay flat either, since removing 0.114ms per request slightly shortens total time, and Amdahl\'s Law lets us predict this ceiling directly from the breakdown.|||Theo định luật Amdahl, tối ưu một phần tiết kiệm tối đa đúng tỉ trọng của phần đó. Toàn bộ JavaScript chiếm 0,114ms trên 5,288ms (khoảng 2,1%), nên đưa về 0 nâng throughput thêm chừng 2%, từ 1.954 lên khoảng 1.996 req/giây — đây là trần của việc tối ưu code ở route này. Throughput không thể gấp đôi vì 97,8% thời gian chờ DB vẫn giữ nguyên. Nó cũng không đứng yên vì giảm 0,114ms mỗi request vẫn bớt tổng thời gian, và bảng phân rã đủ để tính ra trần này mà không cần đo lại.',
+            explanation: 'By Amdahl\'s Law, speeding up a part saves at most that part\'s share of total time. With JavaScript taking 0.114ms out of 5.288ms (about 2.2%), reducing it to zero lifts throughput by roughly 2%, from 1,954 to about 1,996 req/s—the hard ceiling for code-level tuning here. Throughput will not double because the remaining 97.8% database wait still dominates. It does not stay flat either, since removing 0.114ms per request slightly shortens total time, and Amdahl\'s Law lets us predict this ceiling directly from the breakdown.|||Theo định luật Amdahl, tối ưu một phần tiết kiệm tối đa đúng tỉ trọng của phần đó. Toàn bộ JavaScript chiếm 0,114ms trên 5,288ms (khoảng 2,2%), nên đưa về 0 nâng throughput thêm chừng 2%, từ 1.954 lên khoảng 1.996 req/giây — đây là trần của việc tối ưu code ở route này. Throughput không thể gấp đôi vì 97,8% thời gian chờ DB vẫn giữ nguyên. Nó cũng không đứng yên vì giảm 0,114ms mỗi request vẫn bớt tổng thời gian, và bảng phân rã đủ để tính ra trần này mà không cần đo lại.',
             points: 1,
           },
           {

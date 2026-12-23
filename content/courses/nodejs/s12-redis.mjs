@@ -1785,7 +1785,7 @@ stream-node-max-entries = 100</div>
             points: 1,
           },
           {
-            question: 'For a 48ms query, a 90% cache hit rate produced 5.19ms per request while 99% produced 0.43ms. What follows operationally?|||Với truy vấn tốn 48ms, tỉ lệ trúng cache 90% cho ra 5,19ms/request còn 99% cho ra 0,43ms/request. Hệ quả về mặt vận hành là gì?',
+            question: 'For a 48ms query measured over 300 requests, a 90% cache hit rate produced 5.19ms per request while 99% produced 0.43ms. What follows operationally?|||Với truy vấn tốn 48ms, đo trên 300 request, tỉ lệ trúng cache 90% cho ra 5,19ms/request còn 99% cho ra 0,43ms/request. Hệ quả về mặt vận hành là gì?',
             options: [
               'A 90% hit rate is already healthy, so chasing 99% yields minor gains|||Tỉ lệ trúng 90% đã đủ tốt nên đẩy lên 99% đem lại lợi ích rất nhỏ',
               'Alert on misses per second, because 10% slow misses dominate average latency|||Cảnh báo theo số lần trượt mỗi giây, vì lần trượt chậm kéo cả trung bình',

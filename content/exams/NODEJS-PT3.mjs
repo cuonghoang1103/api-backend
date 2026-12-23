@@ -493,7 +493,7 @@ export default {
           options: [
             B('They need a longer <code>stop_grace_period</code>', 'Chúng cần <code>stop_grace_period</code> dài hơn'),
             B('Only the exec form of CMD supports HEALTHCHECK', 'Chỉ dạng exec của CMD mới hỗ trợ HEALTHCHECK'),
-            B('SIGTERM goes to PID 1: npm killed its child and <code>sh</code> forwards nothing', 'SIGTERM đi tới PID 1: npm giết tiến trình con, còn <code>sh</code> không chuyển tiếp gì'),
+            B('SIGTERM goes to PID 1, and with npm or <code>sh</code> in front it never reaches node', 'SIGTERM đi tới PID 1, mà có npm hay <code>sh</code> đứng trước thì node không nhận được'),
             B('They did run the handler, but their log output was lost', 'Chúng có chạy hàm xử lý, chỉ là phần log bị mất'),
           ],
           correct: 2,

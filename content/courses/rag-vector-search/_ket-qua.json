@@ -861,10 +861,10 @@
   ]
  },
  "8-3-tinh": {
-  "bam": "87179f075732e3",
+  "bam": "7322ac059a0475",
   "ra": [
-   "$ python3 alarms.py\n 40% bad:  455 alarms in 1,000 sentences,  82% of them real\n 10% bad:  216 alarms in 1,000 sentences,  43% of them real\n  3% bad:  161 alarms in 1,000 sentences,  17% of them real\n  1% bad:  145 alarms in 1,000 sentences,   6% of them real",
-   "$ python3 alarms.py\n 40% bad:  455 alarms in 1,000 sentences,  82% of them real\n 10% bad:  216 alarms in 1,000 sentences,  43% of them real\n  3% bad:  161 alarms in 1,000 sentences,  17% of them real\n  1% bad:  145 alarms in 1,000 sentences,   6% of them real"
+   "$ python3 alarms.py\n 40% bad:  462 alarms in 1,000 sentences,  82% of them real\n 10% bad:  218 alarms in 1,000 sentences,  44% of them real\n  3% bad:  161 alarms in 1,000 sentences,  18% of them real\n  1% bad:  145 alarms in 1,000 sentences,   7% of them real",
+   "$ python3 alarms.py\n 40% bad:  462 alarms in 1,000 sentences,  82% of them real\n 10% bad:  218 alarms in 1,000 sentences,  44% of them real\n  3% bad:  161 alarms in 1,000 sentences,  18% of them real\n  1% bad:  145 alarms in 1,000 sentences,   7% of them real"
   ]
  },
  "8-3-cham": {
@@ -875,10 +875,10 @@
   ]
  },
  "8-3-lab": {
-  "bam": "69672103d98d39",
+  "bam": "7998800f77e8a6",
   "ra": [
-   "$ python3 kappa.py\n1.0 0.5 1.0\n0.6 0.5 0.2\n1.0 1.0 1.0\n0.96 0.86 0.73\n0.92 0.92 0.0",
-   "$ python3 kappa.py\n1.0 0.5 1.0\n0.6 0.5 0.2\n1.0 1.0 1.0\n0.96 0.86 0.73\n0.92 0.92 0.0"
+   "$ python3 kappa.py\n1.0 0.5 1.0\n0.6 0.5 0.2\n1.0 1.0 1.0\n0.96 0.86 0.73\n0.96 0.82 0.79\n0.92 0.92 0.0",
+   "$ python3 kappa.py\n1.0 0.5 1.0\n0.6 0.5 0.2\n1.0 1.0 1.0\n0.96 0.86 0.73\n0.96 0.82 0.79\n0.92 0.92 0.0"
   ]
  },
  "8-4-dau": {
@@ -910,17 +910,17 @@
   ]
  },
  "8-5-chay": {
-  "bam": "86563445d0ccdf",
+  "bam": "06902d17e12ee2",
   "ra": [
    "$ uv run evaluate.py data/questions.csv last.json 2>/dev/null\nnormal       25 right, 2 nothing said, 1 wrong\ntyped badly  14 right, 1 nothing said, 1 partly\ndate         7 right, 2 wrong\naccess       2 right, 2 silent\nnot there    6 silent, 1 spoke\nright: 48 of 55  (95%: 76% to 94%)\nof the 7 others: 5 not found, 2 found\n$ uv run damage.py\n$ uv run evaluate.py data/questions.csv last.json 2>/dev/null || echo \"exit code $?\"\nnormal       17 broken, 11 not marked\ntyped badly  9 broken, 6 not marked, 1 nothing said\ndate         5 broken, 4 not marked\naccess       2 not marked, 2 silent\nnot there    5 silent, 2 broken\nNOT RELEASED:\n   33 broken: nothing has been measured\nexit code 1",
    "$ uv run evaluate.py data/questions.csv last.json 2>/dev/null\nnormal       25 right, 2 nothing said, 1 wrong\ntyped badly  14 right, 1 nothing said, 1 partly\ndate         7 right, 2 wrong\naccess       2 right, 2 silent\nnot there    6 silent, 1 spoke\nright: 48 of 55  (95%: 76% to 94%)\nof the 7 others: 5 not found, 2 found\n$ uv run damage.py\n$ uv run evaluate.py data/questions.csv last.json 2>/dev/null || echo \"exit code $?\"\nnormal       17 broken, 11 not marked\ntyped badly  9 broken, 6 not marked, 1 nothing said\ndate         5 broken, 4 not marked\naccess       2 not marked, 2 silent\nnot there    5 silent, 2 broken\nNOT RELEASED:\n   33 broken: nothing has been measured\nexit code 1"
   ]
  },
  "8-5-test": {
-  "bam": "2d12b0e61e79fa",
+  "bam": "23c0e865b9697b",
   "ra": [
-   "$ uv run pytest -q test_evaluate.py\n..........                                                               [100%]\n10 passed in …s",
-   "$ uv run pytest -q test_evaluate.py\n..........                                                               [100%]\n10 passed in …s"
+   "$ uv run pytest -q test_evaluate.py\n..................                                                       [100%]\n18 passed in …s",
+   "$ uv run pytest -q test_evaluate.py\n..................                                                       [100%]\n18 passed in …s"
   ]
  }
 }

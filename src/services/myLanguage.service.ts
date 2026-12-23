@@ -145,6 +145,31 @@ async function computeLanguagesGlobal() {
   });
 }
 
+/**
+ * Tiến độ của một người, tách theo từng tiếng (THETHEOTIENG2412). `lang_user_progress` chỉ giữ loại mục + mã mục nên phải nối sang bảng nội dung
+ * mới biết mục đó thuộc tiếng nào. `due` chỉ đếm TỪ VỰNG, vì trang ôn (`/vocab?mode=review`) chỉ mở được từ vựng: con số phải khớp thứ người học thấy.
+ */
+async function tienDoTheoTieng(userId: number) {
+  const rows = await prisma.$queryRaw<{ languageId: number; learned: number; mastered: number; due: number }[]>`
+    SELECT t.language_id AS "languageId",
+           COUNT(*) FILTER (WHERE p.status IN ('LEARNING', 'REVIEWING', 'MASTERED'))::int AS learned,
+           COUNT(*) FILTER (WHERE p.status = 'MASTERED')::int AS mastered,
+           COUNT(*) FILTER (WHERE p.item_type = 'VOCAB' AND p.next_review_at <= (${new Date()}::timestamptz AT TIME ZONE 'UTC'))::int AS due
+    FROM lang_user_progress p
+    CROSS JOIN LATERAL (
+      SELECT c.language_id FROM lang_vocab_words w JOIN lang_vocab_categories c ON c.id = w.category_id WHERE p.item_type = 'VOCAB' AND w.id = p.item_id
+      UNION ALL SELECT g.language_id FROM lang_alphabet_items a JOIN lang_alphabet_groups g ON g.id = a.group_id WHERE p.item_type = 'ALPHABET' AND a.id = p.item_id
+      UNION ALL SELECT x.language_id FROM lang_grammar_points x WHERE p.item_type = 'GRAMMAR' AND x.id = p.item_id
+      UNION ALL SELECT x.language_id FROM lang_listening_items x WHERE p.item_type = 'LISTENING' AND x.id = p.item_id
+      UNION ALL SELECT x.language_id FROM lang_conversation_items x WHERE p.item_type = 'CONVERSATION' AND x.id = p.item_id
+      UNION ALL SELECT x.language_id FROM lang_reading_articles x WHERE p.item_type = 'READING' AND x.id = p.item_id
+      UNION ALL SELECT x.language_id FROM lang_qna_items x WHERE p.item_type = 'QNA' AND x.id = p.item_id
+    ) t
+    WHERE p.user_id = ${userId}
+    GROUP BY t.language_id`;
+  return new Map(rows.map((r) => [r.languageId, r]));
+}
+
 /** Landing: active languages with content counts + (optional) per-user progress summary. */
 export async function getLanguages(userId?: number) {
   // GLOBAL content counts are cached (120s) — same for everyone. Falls
@@ -155,20 +180,14 @@ export async function getLanguages(userId?: number) {
     return globalLangs.map((lang) => ({ ...lang, progress: null }));
   }
 
-  // PER-USER progress — computed LIVE (never cached under a shared key).
-  // These counts were never filtered by language in the original code, so
-  // every language shows the same totals. `due` is time-sensitive
-  // (nextReviewAt <= now) so it must stay live regardless.
-  const [learned, mastered, due] = await Promise.all([
-    prisma.langUserProgress.count({ where: { userId, status: { in: ['LEARNING', 'REVIEWING', 'MASTERED'] } } }),
-    prisma.langUserProgress.count({ where: { userId, status: 'MASTERED' } }),
-    prisma.langUserProgress.count({ where: { userId, nextReviewAt: { lte: new Date() } } }),
-  ]);
+  // PER-USER progress — computed LIVE (never cached under a shared key), counted per language.
+  const theoTieng = await tienDoTheoTieng(userId);
 
   return globalLangs.map((lang) => {
     const c = lang.counts;
     // `total` intentionally excludes `reading` (preserves original formula).
     const total = c.words + c.grammar + c.alphabet + c.listening + c.conversation + c.qna;
+    const { learned, mastered, due } = theoTieng.get(lang.id) ?? { learned: 0, mastered: 0, due: 0 };
     return { ...lang, progress: { learned, mastered, due, total } };
   });
 }
@@ -475,6 +494,26 @@ export async function recordProgress(
 
 /** Items due for review (nextReviewAt <= now), optionally filtered to one language's vocab. */
 export async function getReviewQueue(userId: number, languageCode?: string) {
+  // Có mã tiếng ⇒ lọc theo tiếng NGAY trong câu hỏi, trước khi cắt 100 thẻ; lọc sau thì tiếng này có nhiều thẻ là tiếng kia mất thẻ (THETHEOTIENG2412).
+  const lang = languageCode ? await prisma.language.findUnique({ where: { code: languageCode }, select: { id: true } }) : null;
+  if (lang) {
+    const now = new Date();
+    const rows = await prisma.$queryRaw<{ id: number; tong: number }[]>`
+      SELECT p.id, COUNT(*) OVER ()::int AS tong
+      FROM lang_user_progress p
+      JOIN lang_vocab_words w ON w.id = p.item_id
+      JOIN lang_vocab_categories c ON c.id = w.category_id
+      WHERE p.user_id = ${userId} AND p.item_type = 'VOCAB' AND p.next_review_at <= (${now}::timestamptz AT TIME ZONE 'UTC') AND c.language_id = ${lang.id}
+      ORDER BY p.next_review_at ASC, p.id ASC
+      LIMIT 100`;
+    const progress = await prisma.langUserProgress.findMany({ where: { id: { in: rows.map((r) => r.id) } }, orderBy: [{ nextReviewAt: 'asc' }, { id: 'asc' }] });
+    const words = await prisma.langVocabWord.findMany({
+      where: { id: { in: progress.map((d) => d.itemId) } }, include: { pronunciations: { orderBy: { order: 'asc' } } },
+    });
+    const theoMa = new Map(words.map((w) => [w.id, w]));
+    return { count: rows[0]?.tong ?? 0, items: progress.map((d) => ({ progress: d, word: theoMa.get(d.itemId) ?? null })).filter((x) => x.word) };
+  }
+
   const due = await prisma.langUserProgress.findMany({
     where: { userId, nextReviewAt: { lte: new Date() } },
     orderBy: { nextReviewAt: 'asc' },
@@ -486,10 +525,6 @@ export async function getReviewQueue(userId: number, languageCode?: string) {
   let words: Awaited<ReturnType<typeof prisma.langVocabWord.findMany>> = [];
   if (vocabIds.length) {
     const where: Prisma.LangVocabWordWhereInput = { id: { in: vocabIds } };
-    if (languageCode) {
-      const lang = await prisma.language.findUnique({ where: { code: languageCode } });
-      if (lang) where.category = { languageId: lang.id };
-    }
     words = await prisma.langVocabWord.findMany({
       where,
       include: { pronunciations: { orderBy: { order: 'asc' } } },

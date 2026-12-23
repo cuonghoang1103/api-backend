@@ -2072,7 +2072,7 @@
   ]
  },
  "10-6-lab": {
-  "bam": "e3e6aff0a8b890",
+  "bam": "ebc1cc84941c2f",
   "ra": [
    "$ python3 make_raw.py\n['app.csv', 'phone.csv', 'web.csv']\n$ python3 report.py\nrows after one and two loads: 10 10\nrevenue 600,000 | customers 4 | late 33.3%\n\nfrom the sum of all rows to the revenue:\n  cancelled     1 rows     80,000\n  counts        6 rows    600,000\n  duplicate     1 rows    250,000\n  no amount     1 rows          0\n  other month   1 rows    500,000\n  all                   1,430,000",
    "$ python3 make_raw.py\n['app.csv', 'phone.csv', 'web.csv']\n$ python3 report.py\nrows after one and two loads: 10 10\nrevenue 600,000 | customers 4 | late 33.3%\n\nfrom the sum of all rows to the revenue:\n  cancelled     1 rows     80,000\n  counts        6 rows    600,000\n  duplicate     1 rows    250,000\n  no amount     1 rows          0\n  other month   1 rows    500,000\n  all                   1,430,000"

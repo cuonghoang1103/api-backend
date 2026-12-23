@@ -50,7 +50,7 @@ def load(db: sqlite3.Connection, folder: Path) -> int:
         db.execute("""CREATE TABLE IF NOT EXISTS raw (
             file TEXT, line INTEGER, code TEXT, at TEXT, customer TEXT,
             amount INTEGER, state TEXT, PRIMARY KEY (file, line)) STRICT""")
-        db.execute("DELETE FROM raw")            # ⟦same transaction: never half empty|||cùng giao dịch: không bao giờ trống dở⟧
+        db.execute("DELETE FROM raw")      # ⟦same transaction: never half empty|||cùng một giao dịch⟧
         db.executemany("INSERT INTO raw VALUES (?, ?, ?, ?, ?, ?, ?)",
                        rows(folder))
     return db.execute("SELECT count(*) FROM raw").fetchone()[0]

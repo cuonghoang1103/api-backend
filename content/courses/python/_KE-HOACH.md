@@ -29,7 +29,8 @@ Bối cảnh ví dụ xuyên suốt: công ty giao hàng giả tưởng "Sao Mai
 | Chương 7 | xong 23/12/2026 |
 | Chương 8 | xong 23/12/2026 |
 | Chương 9 | xong 23/12/2026 |
-| Chương 10, 11 | chưa |
+| Chương 10 | xong 23/12/2026, chưa có Code Lab |
+| Chương 11 | chưa |
 | Chương 12 và đề cuối khoá | chưa |
 
 ## Xem lại khi khoá xong

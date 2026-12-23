@@ -1952,7 +1952,7 @@ const PAGE = `
 """⟦The answer as a piece of a web page, with proof to open.|||Câu trả lời thành một mảnh trang web, có bằng chứng để mở ra xem.⟧"""
 
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from html import escape
 
 from answer import Answer
@@ -1969,7 +1969,15 @@ def mark(text: str, quote: str) -> str:
     return f"{escape(before)}<mark>{escape(match[0])}</mark>{escape(after)}"
 
 
-def page(answer: Answer, sources: Sequence[Source]) -> str:
+def describe(s: Source) -> str:
+    return f"{s.source}, {s.title}, từ {s.valid_from:%d/%m/%Y}"
+
+
+def page(
+    answer: Answer,
+    sources: Sequence[Source],
+    describe: Callable[[Source], str] = describe,
+) -> str:
     # ⟦only sources that are used, numbered anew in the order of the sentences|||chỉ những nguồn được dùng, đánh số lại theo thứ tự các câu⟧
     used = list(dict.fromkeys(c.source for c in answer.claims))
     lines = []
@@ -1984,8 +1992,7 @@ def page(answer: Answer, sources: Sequence[Source]) -> str:
         lines += [
             # ⟦the id sits inside: a tap on [1] then opens the block by itself|||id nằm ở bên trong: bấm [1] là khối tự mở ra⟧
             "<details>",
-            f"<summary>[{n}] {escape(s.source)}, {escape(s.title)}, "
-            f"từ {s.valid_from:%d/%m/%Y}</summary>",
+            f"<summary>[{n}] {escape(describe(s))}</summary>",
             f'<blockquote id="nguon-{n}">{mark(s.text, quotes[0])}</blockquote>',
             "</details>",
         ]
@@ -2835,7 +2842,12 @@ def night(
     db.execute(
         "DELETE FROM jobs WHERE origin = ANY(%s) AND wanted < %s", [good, start]
     )
-    unused = [f"could not use {origin}" for origin in sorted(problems)]
+    unused = [
+        f"deleted nothing: {reason}"
+        if origin == "nothing deleted"
+        else f"could not use {origin}"
+        for origin, reason in sorted(problems.items())
+    ]
     db.execute(RAN, [unused, count["deleted"]])
     return problems
 
@@ -2862,6 +2874,7 @@ from read_pdf import articles, pages
 
 FOLDER = Path("data/insurance")
 SOURCE = "Luật Bảo hiểm xã hội"
+NUMBER = "41/2024/QH15"
 START = "2025-07-01"
 # ⟦[ \\t], not \\s: the next line may begin with a number, too|||[ \\t], không phải \\s: dòng sau cũng có thể mở đầu bằng số⟧
 HEADER = re.compile(
@@ -3011,6 +3024,62 @@ def with_whole_articles(db: psycopg.Connection, **more) -> Assistant:
     assistant.retriever = Whole(assistant)
     return assistant
 `;
+const SURE_PY = `
+"""⟦How a law is named under an answer, and until when we can answer for it.|||Gọi tên bộ luật dưới câu trả lời thế nào, và ta dám chắc tới ngày nào.⟧"""
+
+from dataclasses import replace
+from datetime import date, timedelta
+
+from assistant import Reply
+from insurance import FOLDER, NUMBER, SOURCE, changes
+from page import describe
+from sources import Source
+
+# ⟦Law 53/2026/QH16 changes the insurance law on 1 March 2027; we do not have it yet|||Luật 53/2026/QH16 sửa luật bảo hiểm từ 01/3/2027; ta chưa có luật này⟧
+SURE_UNTIL = {"insurance law": date(2027, 2, 28)}
+CHANGES = changes((FOLDER / "changes.txt").read_text("utf-8"))
+
+
+def with_number(s: Source) -> str:
+    """⟦number, last day, and which law has made this version|||số luật, ngày cuối, và luật nào đã sửa ra bản này⟧"""
+    line = describe(s).replace(SOURCE, f"{SOURCE} {NUMBER}", 1)
+    if s.valid_to:
+        line += f" tới {s.valid_to:%d/%m/%Y}"
+    number = s.id.split("-")[1] if s.id.startswith("BHXH") else ""
+    by = [
+        c.by
+        for c in CHANGES
+        if str(c.article) == number and c.since == str(s.valid_from)
+    ]
+    return f"{line}, sửa theo {by[0]}" if by else line
+
+
+def warned(reply: Reply, day: date) -> Reply:
+    """⟦an answer for a day for which we are not sure says so|||câu trả lời cho ngày ta không dám chắc thì phải nói ra⟧"""
+    quoted = {reply.sources[c.source - 1].origin for c in reply.answer.claims}
+    late = [
+        last
+        for origin, last in SURE_UNTIL.items()
+        if origin in quoted and day > last
+    ]
+    if not late:
+        return reply
+    note = (
+        f"Dữ liệu này chỉ chắc tới {min(late):%d/%m/%Y}, sau đó luật đã đổi: "
+        "anh chị hỏi phòng nhân sự."
+    )
+    missing = f"{reply.answer.missing} {note}".strip()
+    return replace(reply, answer=replace(reply.answer, missing=missing))
+
+
+def soon(today: date, days: int = 30) -> list[str]:
+    """⟦lines for the morning report|||các dòng cho bản tin sáng⟧"""
+    return [
+        f"{origin}: our text is sure only until {last}"
+        for origin, last in SURE_UNTIL.items()
+        if today + timedelta(days=days) > last
+    ]
+`;
 export default {
   'data.py': { bai: '0.3', ma: DATA },
   'get_model.py': { bai: '0.3', ma: GET_MODEL },
@@ -3075,5 +3144,6 @@ export default {
   'morning.py': { bai: '9.5', ma: MORNING_PY },
   'insurance.py': { bai: '10.1', ma: INSURANCE_PY },
   'two_laws.py': { bai: '10.2', ma: TWO_LAWS_PY },
+  'sure.py': { bai: '10.2', ma: SURE_PY },
   'whole.py': { bai: '10.3', ma: WHOLE_PY },
 };

@@ -7,7 +7,7 @@ Giải nén vào thư mục `hoi-sao-mai` của bạn; mọi thứ nằm trong `
 | Tệp / File | Nguồn / Source |
 |---|---|
 | `law.pdf` | Luật Bảo hiểm xã hội 41/2024/QH15, bản in Công báo số 987 + 988 ngày 25/8/2024 ([tệp gốc](https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/41-2024-qh15.pdf)), hiệu lực từ 01/7/2025 |
-| `changes.txt` | Những chỗ bốn luật sau đã sửa, chép từ văn bản hợp nhất 19/VBHN-VPQH ngày 12/02/2026 (đọc qua một bản chép trên trang tư nhân, vì không tìm được bản trên trang của Chính phủ) |
+| `changes.txt` | Những chỗ bốn luật sau đã sửa, chép từ [văn bản hợp nhất 19/VBHN-VPQH](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972.htm) ngày 12/02/2026, Công báo số 133 ngày 28/02/2026 |
 | `questions.csv` | 11 câu để tập |
 | `locked.csv` | 10 câu để khoá, đừng mở khi đang chỉnh |
 

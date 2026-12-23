@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá RAG Chương 10 — bài bảo chạy lệnh đêm không để lại dấu, và nói sai là không có bản luật chính thức (RAGCH102412)
+- **Triệu chứng:** làm theo Bài 10.2 (đêm chạy `two_laws.py`) thì sáng ra bản tin báo đêm qua không chạy, và mất luôn chốt mô hình lẫn chốt tệp cụt của Chương 9. Bài 10.1 và README của gói tải về viết "chỉ tìm được bản hợp nhất trên trang tư nhân" trong khi có trên Công báo số 133. Bản tin in "could not use nothing deleted", không ai hiểu. Trợ lý không biết dữ liệu của mình hết chắc từ 01/3/2027.
+- **Nguyên nhân:** `content/courses/rag-vector-search/s10-du-an.mjs` gọi thẳng `sync`; `_ma.mjs` (NIGHT) ghép tên khoá "nothing deleted" như tên tệp; người soạn tìm luật bằng máy tìm kiếm mà không vào trang Công báo.
+- **Cách sửa:** `night(db, readers(), …)` và khối chạy thật cho thấy danh sách cũ, danh sách mới; dẫn nguồn Công báo (người soát so máy cả 141 điều, khớp); bản tin in lý do; thêm `sure.py` ghi số luật, ngày cuối, luật nào đã sửa, và tự nhắc khi hỏi về ngày sau 28/02/2027; đề dự án có mức đạt và cách cho nửa điểm.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** thêm nguồn mới thì đi qua đúng cửa đang dùng, đừng mở lối riêng; tìm văn bản nhà nước thì vào Công báo trước.
+
 ### 24/12/2026 — Khoá RAG Chương 9 — xoá rồi mà chữ còn trên đĩa, tệp chép dở làm mất nửa quy định, đổi mô hình làm mất quy định vừa sửa (RAGCH92412)
 - **Triệu chứng:** Bài 9.2 kết luận `VACUUM` là đủ, trong khi chỉ mục và chỗ trống vẫn còn chữ, và phép dò không thấy chữ bị nén. Bài 9.1: tệp mới chép 60% làm mất năm trên mười quy định mà vẫn báo thành công; đổi mô hình theo bài thì quy định sửa trong lúc chuyển bị trống vector. Ca đêm gặp thợ đang làm là bỏ cả đêm. `morning.py` không chạy trông y như ngày yên ổn. Bài 8.1 lộ đáp án của bốn câu trong bài tự chấm ở 8.3.
 - **Nguyên nhân:** `content/courses/rag-vector-search/_ma.mjs` (JOBS, MORNING), `s09-van-hanh.mjs`, `s08-do-luong.mjs`: chốt xoá đặt ở mức "hơn một nửa"; phép dò chỉ nhìn tệp của bảng; quy trình hai cột quên lượt lưu xen giữa.

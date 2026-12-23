@@ -38,7 +38,7 @@ const B1 = bai({
     p('Ideas for your own set: the study rules of your university, the manual of a free program, the house rules of your dormitory, the documentation of a project at work (ask first).', 'Gợi ý cho tập của bạn: quy chế đào tạo của trường, tài liệu của một phần mềm tự do, nội quy ký túc xá, tài liệu dự án ở chỗ làm (nhớ xin phép).'),
     h('2. Ours: the law that was missing', '2. Của ta: bộ luật còn thiếu'),
     p('In Lesson 7.1 the model answered a question about sick pay from its memory, half of it wrong, because our collection has no law on social insurance. Now it gets one: Law 41/2024/QH15, 141 articles, from the official gazette. Download [rag-chuong-10-v1.zip](/tai-lieu/rag-chuong-10-v1.zip) and unpack it **into your folder** `hoi-sao-mai`; it brings `data/insurance/` with the law, a list of changes, and 21 questions.', 'Ở Bài 7.1, mô hình trả lời câu về tiền ốm bằng trí nhớ và sai một nửa, vì kho của ta không có luật bảo hiểm xã hội. Giờ thì có: Luật 41/2024/QH15, 141 điều, lấy từ Công báo. Tải [rag-chuong-10-v1.zip](/tai-lieu/rag-chuong-10-v1.zip) rồi giải nén **vào thư mục** `hoi-sao-mai` của bạn; nó thêm `data/insurance/` gồm luật, danh sách các chỗ đã sửa, và 21 câu hỏi.'),
-    p('The law was printed in August 2024. Since then **four** other laws have changed it, and a fifth will on 1 March 2027. A consolidated text exists (19/VBHN-VPQH of February 2026); we found only a copy of it on a private website. So we compared the two by program, article by article: 134 of 141 are identical letter by letter, and seven differ exactly where the footnotes say so. Two sources that agree are worth more than one that looks official.', 'Luật in tháng 8/2024. Từ đó **bốn** luật khác đã sửa nó, và luật thứ năm sẽ sửa từ ngày 01/3/2027. Có văn bản hợp nhất (19/VBHN-VPQH, tháng 2/2026), nhưng chúng tôi chỉ tìm được một bản chép trên trang tư nhân. Vì vậy hai bản được so bằng máy, từng điều một: 134 trên 141 điều giống hệt từng chữ, bảy điều khác nhau đúng ở chỗ chú thích đã ghi. Hai nguồn khớp nhau đáng tin hơn một nguồn trông có vẻ chính thức.'),
+    p('The law was printed in August 2024. Since then **four** other laws have changed it, and a fifth will on 1 March 2027. There is an official [consolidated text](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972.htm) (19/VBHN-VPQH, gazette no. 133 of 28 February 2026). We compared the two by program, article by article: 134 of 141 are identical letter by letter, and seven differ exactly where the footnotes say so. (Our first search had led only to a copy on a private website; the original stood in the gazette, where one should have looked at once.)', 'Luật in tháng 8/2024. Từ đó **bốn** luật khác đã sửa nó, và luật thứ năm sẽ sửa từ ngày 01/3/2027. Có [văn bản hợp nhất](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-19-vbhn-vpqh-468972.htm) chính thức (19/VBHN-VPQH, Công báo số 133 ngày 28/02/2026). Hai bản được so bằng máy, từng điều một: 134 trên 141 điều giống hệt từng chữ, bảy điều khác nhau đúng ở chỗ chú thích đã ghi. (Lần tìm đầu chỉ dẫn tới một bản chép trên trang tư nhân; bản chính nằm trong Công báo, đáng ra phải tìm ở đó trước.)'),
     o('Learning material, not legal advice. The answers in this chapter are right for the day that stands beside each question, at most until 28 February 2027.', 'Đây là dữ liệu để học, không phải tư vấn pháp luật. Đáp án trong chương này đúng cho ngày ghi cạnh mỗi câu hỏi, muộn nhất tới hết ngày 28/02/2027.', 'warn'),
     h('3. The reader that passed all tests', '3. Chương trình đọc đã qua mọi test'),
     p('We have a reader for the gazette (Lesson 2.5). It passed with 220 of 220 articles. Same gazette, same layout: let us use it. And because its pattern for the page header expects one number (“Số 131”) and this issue has two (“Số 987 + 988”), we repair the pattern quickly:', 'Ta có sẵn chương trình đọc Công báo (Bài 2.5). Nó từng đọc đúng 220 trên 220 điều. Cùng tờ Công báo, cùng cách trình bày: dùng luôn. Mẫu nhận đầu trang chờ một con số (“Số 131”) mà số này có hai (“Số 987 + 988”), nên ta sửa nhanh cái mẫu:'),
@@ -135,14 +135,31 @@ print(holes(["1. A", "a) x", "c) x", "d) x", "e) x", "2. B", "b) x"]))
 const B2 = bai({
   so: '10.2', slug: 'rag-10-2-dung-pipeline', ten: ['Building the ingestion and query pipeline', 'Dựng pipeline nạp dữ liệu và truy vấn'],
   h2: ['One new reader, one line, and a look at everybody else', 'Một chương trình đọc mới, một dòng, và ngó lại những câu cũ'],
-  moTa: 'Đưa luật thứ hai vào trợ lý đang chạy: chỉ thêm một chương trình đọc và một dòng; quên dòng đó ở lượt chạy đêm thì sao; đo hồi quy không tốn tiền: 49 trên 64 câu cũ đổi danh sách ứng viên mà đoạn đúng vẫn 50 trên 55; hai luật cùng có Điều 45; cùng một câu hỏi ở hai ngày ra hai đáp án.',
+  moTa: 'Đưa luật thứ hai vào trợ lý đang chạy: chỉ thêm một chương trình đọc và một dòng; ca đêm còn đọc danh sách cũ thì sao; đo hồi quy không tốn tiền: 49 trên 64 câu cũ đổi danh sách ứng viên mà đoạn đúng vẫn 50 trên 55; hai luật cùng có Điều 45; cùng một câu hỏi ở hai ngày ra hai đáp án; ghi đủ số luật, luật nào đã sửa, và trợ lý tự nhắc khi hỏi về ngày mà dữ liệu không còn chắc.',
   lead: ['If nine chapters were built well, the second document set needs almost no code. The real work of this lesson is another question: does the assistant still answer yesterday’s questions?', 'Nếu chín chương trước được xây tử tế thì tập tài liệu thứ hai gần như không cần thêm mã. Việc thật sự của bài này là câu hỏi khác: những câu hôm qua trả lời được, hôm nay còn trả lời được không?'],
   khoi: [
     h('1. What is new, what stays', '1. Cái gì mới, cái gì giữ nguyên'),
     dong([['new', 'mới'], ['Read', 'Đọc'], ['`insurance.py`', '`insurance.py`']], [['new', 'mới'], ['Tell sync', 'Báo cho sync'], ['one line in `two_laws.py`', 'một dòng trong `two_laws.py`']], [['stays', 'giữ nguyên'], ['Cut, embed, store', 'Cắt, nhúng, lưu'], ['Chapters 2 to 4', 'Chương 2 tới 4']], [['stays', 'giữ nguyên'], ['Search, answer, measure', 'Tìm, trả lời, đo'], ['Chapters 5 to 9', 'Chương 5 tới 9']]),
     ma('python', MA['two_laws.py'].ma, 'two_laws.py'),
-    chay({ id: '10-2-nap', pg: true, truoc: ['uv run sync.py'], co: [...KHO, 'insurance.py', 'two_laws.py'], lenh: ['uv run two_laws.py', 'uv run two_laws.py', 'uv run sync.py'], tep: {} }),
-    p('The first run brings in 144 passages, the second finds nothing to do. The third is a mistake that will happen to you: at night the **old** command still runs, and for it the insurance law is a source that has disappeared. The limit from Lesson 4.3 saves it, and the message says what is wrong. So the night run must call `two_laws.py` from today on.', 'Lần đầu nạp 144 đoạn, lần hai không còn gì để làm. Lần ba là lỗi rồi bạn cũng sẽ mắc: ban đêm lệnh **cũ** vẫn chạy, và với nó thì luật bảo hiểm là một nguồn đã biến mất. Chốt chặn ở Bài 4.3 cứu được, và lời báo nói rõ chuyện gì. Vậy từ hôm nay lượt chạy đêm phải gọi `two_laws.py`.'),
+    chay({ id: '10-2-nap', pg: true, truoc: ['uv run sync.py'], co: [...KHO, 'insurance.py', 'two_laws.py'], lenh: ['uv run two_laws.py', 'uv run two_laws.py'], tep: {} }),
+    p('The first run brings in 144 passages, the second finds nothing to do. And tonight? The night run of Lesson 9.5 still reads the old list of sources:', 'Lần đầu nạp 144 đoạn, lần hai không còn gì để làm. Còn đêm nay? Lượt chạy đêm ở Bài 9.5 vẫn đọc danh sách nguồn cũ:'),
+    chay({ id: '10-2-dem', pg: true, truoc: ['uv run two_laws.py'], co: [...KHO, 'jobs.sql', 'jobs.py', 'night.sql', 'night.py', 'insurance.py', 'two_laws.py'], tep: { 'tonight.py': `
+from pathlib import Path
+
+from db import connect
+from night import night
+from sync import everything, prepare
+from two_laws import readers
+
+with connect() as db:
+    for file in ("jobs.sql", "night.sql"):
+        db.execute(Path(file).read_text("utf-8").encode())
+    store = prepare(db)
+    print("old list:", night(db, everything(), store))
+    print("new list:", night(db, readers(), store))
+    print(*db.execute("SELECT problems, deleted FROM runs ORDER BY at"), sep="\\n")
+` }, lenh: 'uv run tonight.py' }),
+    p('For the old list the insurance law is a source that has disappeared. The limit of Lesson 4.3 saves it, and the morning report says why nothing was deleted. So from today on `night.py` must be given `readers()` from `two_laws.py` instead of `everything()`: still `night`, not a bare `sync`, because only `night` checks the model, stops at a file that was cut off, and leaves a trace that it has run.', 'Với danh sách cũ thì luật bảo hiểm là một nguồn đã biến mất. Chốt chặn ở Bài 4.3 cứu được, và bản tin sáng nói rõ vì sao không xoá gì. Vậy từ hôm nay `night.py` phải nhận `readers()` của `two_laws.py` thay cho `everything()`. Vẫn là `night` chứ không gọi thẳng `sync`, vì chỉ `night` mới kiểm mô hình, dừng khi gặp tệp cụt, và để lại dấu là đã chạy.'),
     h('2. Do the old questions still work?', '2. Những câu cũ còn chạy không?'),
     p('144 new passages compete for the same ten places. The complete check with `evaluate.py` would ask the model again for every changed prompt. First the free part: the candidates.', '144 đoạn mới giành nhau cùng mười chỗ ứng viên. Kiểm trọn bằng `evaluate.py` thì phải hỏi lại mô hình cho mọi lời hỏi đã đổi. Trước hết làm phần miễn phí: các ứng viên.'),
     chay({ id: '10-2-so', pg: true, co: [...TRO, 'insurance.py', 'two_laws.py'], tep: { 'regression.py': `
@@ -209,6 +226,30 @@ with connect() as db:
 ` }, lenh: 'uv run try_it.py 2>/dev/null', win: 'uv run try_it.py' }),
     ul(['**“Điều 45” is no longer an address.** Both laws have one, and both now stand in front. The judge can only choose if the question says more. A page that asks back (“of which law?”) would be better; Lesson 12.1 comes to that.', '**“Điều 45” không còn là một địa chỉ.** Luật nào cũng có, và giờ cả hai cùng đứng đầu. Câu hỏi có nói thêm thì giám khảo mới chọn được. Hỏi lại người dùng (“của luật nào?”) thì tốt hơn; Bài 12.1 sẽ bàn.'],
       ['**The same question, five days or ten.** Nothing was written for this case: `valid_from`, `valid_to` and the sieve from Chapter 4 do it.', '**Cùng câu hỏi, năm ngày hay mười ngày.** Không có dòng mã nào viết riêng cho ca này: `valid_from`, `valid_to` và cái sàng của Chương 4 lo hết.']),
+    h('4. Name it exactly, and know its last day', '4. Gọi đúng tên, và biết ngày cuối'),
+    p('Under an answer stands “Luật Bảo hiểm xã hội, Điều 53, từ 01/07/2026”. A clerk would ask: which law, until when, and who has changed it? All of this is in our files. And one more thing: from 1 March 2027 our text is out of date. We know that today, so the assistant has to know it, too.', 'Dưới câu trả lời ghi “Luật Bảo hiểm xã hội, Điều 53, từ 01/07/2026”. Người làm nhân sự sẽ hỏi: luật số mấy, tới khi nào, ai đã sửa? Tất cả đều có trong tệp của ta. Và còn một điều: từ 01/3/2027, chữ luật của ta đã cũ. Hôm nay ta biết điều đó, vậy trợ lý cũng phải biết.'),
+    ma('python', MA['sure.py'].ma, 'sure.py'),
+    chay({ id: '10-2-chac', pg: true, truoc: ['uv run two_laws.py'], co: [...TRO, 'insurance.py', 'two_laws.py', 'page.py', 'sure.py'], tep: { 'last_day.py': `
+from datetime import date
+
+from assistant import Assistant
+from db import connect
+from sure import soon, warned, with_number
+
+SECOND_CHILD = "Vợ tôi sinh con thứ hai, tôi được nghỉ mấy ngày?"
+
+with connect() as db:
+    assistant = Assistant(db)
+    for day in (date(2026, 3, 2), date(2026, 8, 10), date(2027, 3, 1)):
+        reply = warned(assistant.reply(SECOND_CHILD, day, "nhan-vien"), day)
+        source = reply.sources[reply.answer.claims[0].source - 1]
+        print(f"\\n{day}: {with_number(source)}")
+        print("   missing:", reply.answer.missing[-105:] or "-")
+print()
+for day in (date(2026, 12, 23), date(2027, 2, 15)):
+    print(f"morning of {day}:", soon(day) or "nothing")
+` }, lenh: 'uv run last_day.py 2>/dev/null', win: 'uv run last_day.py' }),
+    p('`with_number` is handed to the page of Lesson 7.3: `page(answer, sources, with_number)`. The lines of `soon` belong into the morning report. Whoever brings in the next law moves `SURE_UNTIL`, and must look into the gazette for it; that is the point of it.', 'Đưa `with_number` cho trang ở Bài 7.3: `page(answer, sources, with_number)`. Các dòng của `soon` thì thêm vào bản tin sáng. Ai nạp luật kế tiếp thì dời `SURE_UNTIL`, và muốn dời phải mở Công báo ra xem; mục đích chính là vậy.'),
     bay(['a second assistant for the second law', 'thêm một trợ lý cho luật thứ hai'], 'It is tempting to leave the old one alone and to build “Hỏi Bảo Hiểm” beside it. Then the employee has to know where to ask, and a question about sick leave needs both: the handbook says to whom you hand the certificate, the law says how much money comes. Separate collections belong to separate people (Lesson 4.4), not to separate subjects.', 'Dễ nảy ý để yên cái cũ và dựng thêm “Hỏi Bảo Hiểm” bên cạnh. Khi đó nhân viên phải biết hỏi ở đâu, mà một câu về nghỉ ốm lại cần cả hai: sổ tay nói nộp giấy cho ai, luật nói được bao nhiêu tiền. Tách kho là để tách người (Bài 4.4), không phải để tách chủ đề.'),
     kexau('Every new source is a new door. The insurance law comes from the gazette, but the reader reads whatever lies in `data/insurance/`. Whoever may write there can add a line to `changes.txt`: “before: 05 ngày, now: 50 ngày, by: Luật …”.\nDefence: files from outside get an owner and a review like code (Lesson 11.2), and `changes.txt` names its authority for each change, so that a second person can look it up.', 'Mỗi nguồn mới là một cánh cửa mới. Luật bảo hiểm lấy từ Công báo, nhưng chương trình đọc bất cứ thứ gì nằm trong `data/insurance/`. Ai ghi được vào đó thì thêm được một dòng vào `changes.txt`: “trước: 05 ngày, sau: 50 ngày, theo: Luật …”.\nCách phòng: tệp từ ngoài vào phải có người chịu trách nhiệm và được duyệt như mã nguồn (Bài 11.2), và mỗi chỗ sửa trong `changes.txt` đều ghi căn cứ để người thứ hai tra lại được.'),
   ],
@@ -344,7 +385,7 @@ for name, known in ARTICLES.items():
 const B4 = bai({
   so: '10.4', slug: 'rag-10-4-tong-ket', ten: ['Wrap-up and the checklist', 'Tổng kết và checklist'],
   h2: ['Your own assistant, in five days', 'Trợ lý của riêng bạn, trong năm ngày'],
-  moTa: 'Đề dự án cuối khoá: tự dựng trợ lý trên tập tài liệu của mình trong năm ngày, bảng chấm 100 điểm có phần trừ điểm; mẫu README ghi số kèm bốn điều phải ghi; danh sách kiểm cả khoá theo từng chương; dấu hiệu cho thấy cần một agent; ba câu mô tả dự án không thổi phồng.',
+  moTa: 'Đề dự án cuối khoá: tự dựng trợ lý trên tập tài liệu của mình trong năm ngày, bảng chấm 100 điểm có mức đạt, cách cho nửa điểm và phần trừ điểm; mẫu README ghi số kèm bốn điều phải ghi; danh sách kiểm cả khoá theo từng chương; dấu hiệu cho thấy cần một agent; ba câu mô tả dự án không thổi phồng.',
   lead: ['You have watched us add a law. Now it is your turn, with your documents. The programs of this course are yours to take; what counts is what they never contain: your sources, your questions, your honest number.', 'Bạn vừa xem chúng tôi thêm một bộ luật. Giờ tới lượt bạn, với tài liệu của bạn. Chương trình của khoá này bạn cứ lấy mà dùng; thứ được chấm là những gì chúng không có sẵn: nguồn của bạn, câu hỏi của bạn, con số thật của bạn.'],
   khoi: [
     h('1. The task', '1. Đề bài'),
@@ -352,9 +393,9 @@ const B4 = bai({
       ['1', ['a set with at least 60 passages, source and licence in the README; 30 questions, 10 of them locked, at least 4 without an answer', 'có tập ít nhất 60 đoạn, README ghi nguồn và giấy phép; 30 câu hỏi, khoá 10 câu, ít nhất 4 câu không có đáp án']],
       ['2', ['your own reader with a check for what must always be true; `sync.py` runs twice, the second time without work', 'chương trình đọc của riêng bạn, có phép kiểm điều luôn phải đúng; `sync.py` chạy hai lần, lần hai không có việc']],
       ['3', ['the search is measured; one thing changed, measured again, kept or thrown away with a reason', 'khâu tìm đã đo; đổi một thứ, đo lại, giữ hoặc bỏ và nói được lý do']],
-      ['4', ['answers with quotes and sources on a page; what cannot be proven is not said; two roles see different things', 'câu trả lời có trích dẫn và nguồn trên một trang; không chứng minh được thì không nói; hai vai thấy khác nhau']],
+      ['4', ['answers with quotes and sources on a page. Take `answer.py`, `check.py`, `assistant.py` and `page.py` as they are; you write only the second role and its test', 'câu trả lời có trích dẫn và nguồn trên một trang. `answer.py`, `check.py`, `assistant.py`, `page.py` lấy nguyên; bạn chỉ viết vai thứ hai và test của nó']],
       ['5', ['all practice answers read by yourself, the drawer opened once, the README finished', 'tự đọc hết câu trả lời của phần tập, mở ngăn kéo một lần, xong README']]),
-    p('No model of your own? Days 1 to 3 need none. For day 4 a small local model is enough, or a rented one: 30 questions cost less than one cent with the prices of Lesson 9.4.', 'Không có mô hình riêng? Ngày 1 tới 3 không cần. Ngày 4 thì một mô hình nhỏ chạy trên máy là đủ, hoặc đi thuê: với giá ở Bài 9.4, 30 câu hỏi chưa tới một xu.'),
+    p('No model of your own? Days 1 to 3 need none. For day 4 a small local model may be enough, but we have not measured it: the strict form and the exact quotes are where small models fail, so try five questions first. Rented, 30 questions cost less than one cent with the prices of Lesson 9.4.', 'Không có mô hình riêng? Ngày 1 tới 3 không cần. Ngày 4 thì một mô hình nhỏ chạy trên máy có thể đủ, nhưng chúng tôi chưa đo: khuôn trả lời chặt và trích nguyên văn là chỗ mô hình nhỏ hay hỏng, nên hãy thử năm câu trước. Đi thuê thì với giá ở Bài 9.4, 30 câu hỏi chưa tới một xu.'),
     h('2. A hundred points', '2. Một trăm điểm'),
     bang([['Points', 'Điểm'], ['For', 'Cho việc']],
       ['15', ['sources: origin, licence, day, hash; a stranger can load the same set', 'nguồn: gốc gác, giấy phép, ngày tải, mã băm; người lạ nạp lại được đúng tập đó']],
@@ -364,7 +405,8 @@ const B4 = bai({
       ['15', ['the answers: every sentence can be opened; no answer without proof; broken is not “none”', 'câu trả lời: câu nào cũng mở ra xem nguồn được; không bằng chứng thì không trả lời; trục trặc khác với “không có”']],
       ['10', ['rights: a test in which a second role asks for the secret', 'quyền: có test trong đó vai thứ hai hỏi điều kín']],
       ['10', ['the README of section 3, with the ugly number', 'README theo mục 3, có cả con số xấu']]),
-    p('**Minus 20** for each of these: a key or a personal document in git; a number without its count; the drawer opened twice.', '**Trừ 20** cho mỗi lỗi sau: có khoá hoặc tài liệu cá nhân trong git; con số không kèm số câu; mở ngăn kéo hai lần.'),
+    p('**How to mark a line:** everything in it is there and runs: all points. One part is missing: half. It does not run, or nobody can repeat it: 0. **Passed from 70**, and only if the lines “questions” and “answers” have at least half their points: without them it is a search box, not a measured assistant.', '**Cách chấm từng dòng:** đủ hết và chạy được: trọn điểm. Thiếu một ý: nửa điểm. Không chạy được, hoặc người khác không làm lại được: 0. **Đạt từ 70 điểm**, và hai dòng “bộ câu hỏi” với “câu trả lời” phải được ít nhất nửa số điểm: thiếu chúng thì đó là một ô tìm kiếm, chưa phải trợ lý đã được đo.'),
+    p('**Minus 20** for each of these: a key or a personal document in git; a number without its count; the drawer opened twice (write the day of the opening into the README, git shows the rest).', '**Trừ 20** cho mỗi lỗi sau: có khoá hoặc tài liệu cá nhân trong git; con số không kèm số câu; mở ngăn kéo hai lần (ghi ngày mở vào README, phần còn lại git cho biết).'),
     h('3. The README that people believe', '3. README khiến người ta tin'),
     ma('text', `
 ⟦# Ask the study rules
@@ -374,7 +416,8 @@ Answers questions about the study rules of … from 74 sections, with quotes.
 Sources      … (address, 12 January 2027, sha256 …), licence …
 Questions    30, written by me before the first search; 20 practice, 10 locked
 Search       right section among ten candidates: 15 of 17 practice questions
-Answers      right: 6 of 8 locked questions (95%: 41% to 93%), marked by me
+Answers      right: 6 of 8 locked questions (95%: 41% to 93%), marked by me,
+             opened once, on 16 January 2027
              nothing said although it is there: 1, wrong: 1 (see below)
 Not there    2 of 2 locked questions refused
 Known gaps   “học lại” is not found when the rules say “đăng ký lần hai”
@@ -385,7 +428,8 @@ Trả lời câu hỏi về quy chế đào tạo của … từ 74 mục, có t
 Nguồn        … (địa chỉ, 12/01/2027, sha256 …), giấy phép …
 Câu hỏi      30 câu, tôi viết trước lần tìm đầu tiên; 20 câu tập, 10 câu khoá
 Khâu tìm     đoạn đúng có trong mười ứng viên: 15 trên 17 câu tập
-Trả lời      đúng 6 trên 8 câu khoá (95%: 41% tới 93%), do tôi tự chấm
+Trả lời      đúng 6 trên 8 câu khoá (95%: 41% tới 93%), do tôi tự chấm,
+             mở một lần, ngày 16/01/2027
              có mà không nói: 1, sai: 1 (xem bên dưới)
 Không có     2 trên 2 câu khoá được từ chối đúng
 Lỗ hổng      “học lại” không tìm ra khi quy chế viết “đăng ký lần hai”

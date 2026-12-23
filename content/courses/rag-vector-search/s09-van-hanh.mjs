@@ -891,6 +891,14 @@ def test_fewer_rules_than_yesterday_need_a_person(db):
     assert len(there(db)) == 19 and db.execute(last).fetchone() == ([], 1)
 
 
+def test_a_source_that_is_gone_is_kept_and_the_report_says_why(db):
+    night(db, {"law": lambda: [rule("A-1")], "a.md": lambda: [rule("B-1")]}, Ones())
+    night(db, {"a.md": lambda: [rule("B-1")]}, Ones())
+    last = "SELECT problems, deleted FROM runs ORDER BY at DESC LIMIT 1"
+    line = "deleted nothing: 1 of 1 from law would vanish"
+    assert db.execute(last).fetchone() == ([line], 0) and len(there(db)) == 2
+
+
 def test_a_rule_that_moves_stops_the_night_and_says_why(db):
     night(db, {"a.md": lambda: [rule("A-1"), rule("A-2")]}, Ones())
     moved = {"a.md": lambda: [rule("A-1")], "b.md": lambda: [rule("A-2", "new")]}

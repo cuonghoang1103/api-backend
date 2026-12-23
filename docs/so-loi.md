@@ -8,7 +8,7 @@
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
 - **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.
-- **Cách sửa:** mắt nửa vầng mí mềm, màu dịu, lúc nghỉ không có miệng; đứng yên thì chớp, liếc, cúi nhìn, nhắm mắt thở (`dieuKhienRobot.ts › chonMat`). Đổi kiểu mắt bằng một chữ ở `MAT_DANG_DUNG`.
+- **Cách sửa:** mắt nửa vầng mí mềm, màu dịu, lúc nghỉ không có miệng; đứng yên thì chớp, liếc, cúi nhìn, nhắm mắt thở (`dieuKhienRobot.ts › chonMat`). Hình mắt do chủ web chọn trong sáu phương án.
 - **Ảnh hưởng:** mọi trang có robot, trong lượt 19.
 - **Bài học:** mặt hiện 95% thời gian là mặt lúc nghỉ, phải cho chủ web xem đúng mặt đó ở đúng cỡ trước, không chỉ xem bảng biểu cảm.
 

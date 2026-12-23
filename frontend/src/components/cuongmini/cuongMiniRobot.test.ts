@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { it } from 'node:test';
-import { chonViec, huongNhin, nghiGiua, trangEm, viecKhiBam } from './dieuKhienRobot';
+import { chonMat, chonViec, huongNhin, nghiGiua, trangEm, viecKhiBam } from './dieuKhienRobot';
 import { NGU_SAU, laCamOn, laKhuya } from './giacQuan';
 import { mucTheoKhung, mucTheoMay } from './mucMay';
 
@@ -36,4 +36,8 @@ it('mọi hoạt hình vô hạn chỉ thuộc lúc nghĩ hoặc lúc trả lờ
   const vo = [...css.matchAll(/([^{}]+)\{[^{}]*infinite[^{}]*\}/g)].map((m) => m[1].trim());
   assert.deepEqual(vo.filter((x) => !/nghi|noi|cmr-den|cmr-mieng|cmr-viet|cmr-dong|cmr-nhap/.test(x)), []);
   for (const m of css.matchAll(/animation:[^;}]*?\s(\d+)(?:\s+(?:alternate|both))*\s*[;}]/g)) assert.ok(Number(m[1]) <= 44, m[0]); // ngủ lâu nhất chừng ba phút là đứng yên
+});
+it('mặt lúc nghỉ: mắt nửa vầng phẳng chủ web đã chọn, không miệng; phần lớn thời gian có chớp, liếc, cúi hoặc nhắm mắt', () => {
+  assert.match(hinh, /MatNghi = .*h22 a2\.5 2\.5 0 0 1 2\.5 2\.5 v4 a13\.5 13\.5/); assert.match(hinh, /return null; \/\/ lúc nghỉ không có miệng/);
+  const n = Array.from({ length: 100 }, (_, i) => chonMat(i / 100)); assert.ok(n.filter((m) => m.liec === 'tho').length >= 20); assert.ok(n.every((m) => m.dai <= 3000)); for (const l of ['trai', 'phai', 'xuong']) assert.ok(n.some((m) => m.liec === l), l);
 });

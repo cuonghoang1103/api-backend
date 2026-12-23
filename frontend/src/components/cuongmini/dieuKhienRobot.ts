@@ -56,7 +56,7 @@ function theoMat(el: HTMLElement): () => void {
 
 /** Mắt lúc đứng yên không nhìn chằm chằm: phần lớn là chớp, thỉnh thoảng liếc chỗ khác hoặc nhắm mắt thở một hơi. */
 export type Liec = 'trai' | 'phai' | 'xuong' | 'tho';
-export function chonMat(ngau: number): { liec: Liec | null; dai: number } { return ngau < 0.5 ? { liec: null, dai: 130 } : ngau < 0.62 ? { liec: 'trai', dai: 1500 } : ngau < 0.72 ? { liec: 'phai', dai: 1500 } : ngau < 0.86 ? { liec: 'xuong', dai: 1800 } : { liec: 'tho', dai: 2800 }; }
+export function chonMat(ngau: number): { liec: Liec | null; dai: number } { return ngau < 0.44 ? { liec: null, dai: 130 } : ngau < 0.54 ? { liec: 'trai', dai: 1500 } : ngau < 0.62 ? { liec: 'phai', dai: 1500 } : ngau < 0.78 ? { liec: 'xuong', dai: 1900 } : { liec: 'tho', dai: 2800 }; }
 
 export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boolean; chopMat: boolean; ranh: boolean }) {
   const ref = useRef<HTMLSpanElement>(null); const [viec, datViec] = useState<ViecRobot | null>(null); const [nhay, datNhay] = useState(false); const [liec, datLiec] = useState<Liec | null>(null); const [hien, datHien] = useState(false);
@@ -78,7 +78,7 @@ export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boo
     const lap = () => { a = window.setTimeout(() => {
       const m = chonMat(Math.random()); if (m.liec && m.liec !== 'tho') datLiec(m.liec); else { datNhay(true); datLiec(m.liec); }
       b = window.setTimeout(() => { datNhay(false); datLiec(null); lap(); }, m.dai);
-    }, 2200 + Math.random() * 2600); }; lap();
+    }, 1900 + Math.random() * 2100); }; lap();
     return () => { window.clearTimeout(a); window.clearTimeout(b); datNhay(false); datLiec(null); };
   }, [hien, chopMat]);
 

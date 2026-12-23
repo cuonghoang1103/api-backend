@@ -137,7 +137,9 @@ RUN rm -rf .next
 RUN node scripts/stamp-sw.mjs
 
 # Build Next.js (standalone output)
-RUN npm run build
+# Kiểm kiểu tách ra chạy SAU (lúc đó đã có .next/types), trong tiến trình riêng: đỉnh RAM là số lớn hơn của hai bước, không phải tổng.
+# Lỗi kiểu vẫn làm hỏng cả lượt dựng ảnh.
+RUN NEXT_KIEU_RIENG=1 npm run build && NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit --incremental false
 
 # ─── Stage 3: Runner (production container) ───────────────────
 # NOTE: Use node:22-slim (Debian-based) instead of node:22-alpine because

@@ -25,8 +25,10 @@ const nextConfig = {
   experimental: {
     cpus: 1,
   },
+  // Kiểm kiểu ngay trong `next build` chạy lúc webpack còn giữ ~8,5 GB, cộng lại từng lên 23 GB và làm treo máy dựng ảnh
+  // (23/12/2026). Dockerfile đặt NEXT_KIEU_RIENG=1 rồi tự chạy `tsc` SAU khi build xong: vẫn chặn lỗi kiểu, chỉ không chạy chồng.
   typescript: {
-    ignoreBuildErrors: false,
+    ignoreBuildErrors: process.env.NEXT_KIEU_RIENG === '1',
   },
   eslint: {
     ignoreDuringBuilds: false,

@@ -112,6 +112,23 @@
 .w .muiBat path { stroke: var(--ol-accent); stroke-width: 2.4; } .w .muiBat polygon { fill: var(--ol-accent); }
 .w .pyRa { flex: 1 1 auto; min-height: 84px; } .w .pyDong { display: grid; font-size: 13px; line-height: 1.6; }
 
+/* ── bấm Enter ── */
+.w .ktTang { padding: 8px 11px; }
+.w .ktMan { min-height: 78px; padding: 6px 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.w .ktNhac { color: var(--ol-muted); } .w .ktCon { display: inline-block; width: 8px; height: 15px; background: var(--ol-text); vertical-align: -2px; }
+.w .ktShell { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 14px; align-items: start; min-height: 58px; }
+.w .ktTu, .w .ktLenh { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .w .ktLenh > b { font: 700 16px/1 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; color: var(--ol-muted); padding: 0 4px; }
+.w .ktTu code { border: 1px solid var(--ol-border); border-radius: 6px; padding: 3px 9px; background: var(--ol-panel); color: var(--ol-text); font: 13px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
+.w .ktTu .ktDau { font-weight: 700; } .w .ktTu .ktMoi { border-color: var(--ol-warn); background: var(--ol-warn-bg); }
+.w .ktPath { display: grid; gap: 1px; font: 12.5px/1.55 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; color: var(--ol-muted); overflow-wrap: anywhere; } .w .ktPath small, .w .ktMa small { font: 600 12px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; color: var(--ol-muted); }
+.w .ktPath .ktCo { color: var(--ol-ok); font-weight: 700; }
+.w .ktMa { display: grid; justify-items: center; min-width: 48px; } .w .ktMa b { font: 700 18px/1.4 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; color: var(--ol-muted); } .w .ktMa .ktTot { color: var(--ol-ok); } .w .ktMa .ktHong { color: var(--ol-bad); }
+.w .ktXin { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-height: 122px; align-content: start; } .w .ktXin > li { margin: 0; padding: 0; display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 13px; line-height: 1.5; color: var(--ol-text); list-style: none; } .w .ktXin > li::before { content: none; }
+.w .ktXin > .rong { color: var(--ol-muted); } .w .ktXin em { font-style: normal; } .w .ktXin .ktTuChoi { border-color: var(--ol-bad); color: var(--ol-bad); background: var(--ol-bad-bg); }
+.w .ktCts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .w .ktCt { display: grid; gap: 1px; border: 1px solid var(--ol-accent); border-radius: 6px; padding: 6px 10px; background: var(--ol-accent-bg); font-size: 12.5px; line-height: 1.55; color: var(--ol-text); }
+.w .ktCt b { font: 700 13.5px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; } .w .ktCt code { background: none; border: 0; padding: 0; color: inherit; font: 12.5px/1.5 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.w .ktXong { border-color: var(--ol-border); background: none; color: var(--ol-muted); }
+
 /* ── bảng dữ liệu ── */
 .w .bang { width: 100%; border-collapse: collapse; margin: 0; font: 12.5px/1.45 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
 .w .bang th, .w .bang td { border: 1px solid var(--ol-border); padding: 5px 8px; text-align: left; background: transparent; color: var(--ol-text); font-size: 12.5px; }
@@ -197,6 +214,7 @@
   .w .nhom > .khoi { display: grid; grid-template-columns: 48px minmax(0, 1fr) 128px; align-items: center; gap: 6px; padding: 6px 10px; } .w .nhom dl { margin: 0; }
   .w .vong6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .w .vong6 > div:nth-child(3) { border-right: 0; } .w .vong6 > div:nth-child(-n+3) { border-bottom: 1px solid var(--ol-border); } .w .rxMa { min-height: 0; }
   .w .vong4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .vong4 > div:nth-child(2) { border-right: 0; } .w .vong4 > div:nth-child(-n+2) { border-bottom: 1px solid var(--ol-border); }
+  .w .ktShell { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; } .w .ktShell > .ktTu { grid-column: 1 / -1; } .w .ktXin { min-height: 0; } .w .ktMan { min-height: 0; }
   .w .hangDoi, .w .efO, .w .efCon { min-height: 0; }
   .w .efRa { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w .pha5 > li { font-size: 12px; }
   .w .dkPhai > .hai { grid-template-columns: repeat(2, minmax(0, 1fr)); }

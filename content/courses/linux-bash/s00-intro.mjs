@@ -10,6 +10,7 @@
  * 28/09/2026 trên ubuntu:24.04 (container lx00-*, Docker Desktop, Mac M1), Fedora 44 (linux-nha) và macOS 27 (zsh 5.9,
  * /bin/bash 3.2.57). Mốc lịch sử / số liệu / sự cố: kiểm nguồn cùng ngày, link-card trong bài.
  */
+import { labEmbed } from '../../_labs.mjs';
 import { gallery, slide } from './_slides.mjs';
 const REF = '?ref=%2Fcourses%2Flinux-bash%2Flearn&reflabel=Linux%20%26%20Bash';
 
@@ -1272,6 +1273,8 @@ ${slide('lx-00', 21, 'You press Enter: the shell TRANSFORMS the command before r
   <div class="lz-step"><div class="lz-k">4</div><div class="lz-t">It asks the kernel to run it</div><div class="lz-d">A new process is created with three streams already open: stdin, stdout, stderr.</div></div>
   <div class="lz-step"><div class="lz-k">5</div><div class="lz-t">It waits, then reports</div><div class="lz-d">The program exits with a status code; the shell stores it in <code>\$?</code> — Chapter 6.</div></div>
 </div>
+<p>Watch those five steps happen, one at a time. Start with <code>ls *.txt</code>, then try the typo: the line stops at a different worker each time.</p>
+${labEmbed('dev-lab', 'enter', 'glob', 'en', 'from Enter to the exit code')}
 <div class="callout warn">Step 2 is where beginners lose control. <code>rm *.txt</code> never reaches <code>rm</code> as <code>*.txt</code> — the shell expands the glob first, and <code>rm</code> receives a list of filenames it has no idea was ever a pattern. When a command behaves unexpectedly, the question is usually "what did the shell turn this into?", not "what does this program do?".</div>
 <h3>Run it step by step: watch step 2 with set -x</h3>
 <p><code>set -x</code> makes bash print every command <em>after</em> expansion, prefixed with <code>+</code>, just before running it. It is the single most useful debugging switch in this course (Chapter 7 uses it for scripts). Real output in the course container, in a folder that already held <code>ghi-chu.txt</code>:</p>
@@ -1453,6 +1456,8 @@ ${slide('lx-00', 21, 'Bấm Enter: shell BIẾN ĐỔI lệnh trước khi chạ
   <div class="lz-step"><div class="lz-k">4</div><div class="lz-t">Nó nhờ kernel chạy chương trình</div><div class="lz-d">Một tiến trình mới ra đời với ba dòng đã mở sẵn: stdin, stdout, stderr.</div></div>
   <div class="lz-step"><div class="lz-k">5</div><div class="lz-t">Nó chờ, rồi báo cáo</div><div class="lz-d">Chương trình thoát kèm một mã trạng thái; shell lưu nó vào <code>\$?</code> — Chương 6.</div></div>
 </div>
+<p>Xem năm bước đó diễn ra, từng bước một. Bắt đầu với <code>ls *.txt</code>, rồi thử lệnh gõ sai: mỗi lệnh dừng lại ở một người làm việc khác nhau.</p>
+${labEmbed('dev-lab', 'enter', 'glob', 'vi', 'từ lúc bấm Enter tới mã thoát')}
 <div class="callout warn">Bước 2 là chỗ người mới mất quyền kiểm soát. <code>rm *.txt</code> không bao giờ tới tay <code>rm</code> dưới dạng <code>*.txt</code> — shell khai triển cái glob trước, và <code>rm</code> nhận một danh sách tên file mà nó chẳng hề biết từng là một mẫu. Khi một lệnh hành xử ngoài dự đoán, câu hỏi thường là "shell đã biến cái này thành gì?", chứ không phải "chương trình này làm gì?".</div>
 <h3>Chạy thử từng bước: nhìn tận mắt bước 2 bằng set -x</h3>
 <p><code>set -x</code> bắt bash in ra từng lệnh <em>sau khi</em> khai triển, có dấu <code>+</code> đứng trước, ngay trước khi chạy nó. Đây là công tắc gỡ lỗi hữu ích nhất của khoá này (Chương 7 dùng nó cho script). Output thật trong container của khoá, trong một thư mục đã có sẵn <code>ghi-chu.txt</code>:</p>

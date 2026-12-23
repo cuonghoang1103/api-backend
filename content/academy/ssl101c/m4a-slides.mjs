@@ -496,12 +496,12 @@ export default {
 <tr><th>#</th><th>What the outline contains (verbatim)</th><th>What you actually do with it</th><th>Where it lives at FPTU</th></tr>
 <tr><td>1</td><td>Key learning objectives</td><td>Read them as the exam blueprint — they say what you must be able to DO</td><td>Syllabus on FAP, section "Learning outcomes" (LO1, LO2…)</td></tr>
 <tr><td>2</td><td>Dates &amp; times of lectures &amp; tutorials</td><td>Into your calendar in week 1, not week 5</td><td>FAP timetable</td></tr>
-<tr><td>3</td><td>Where to go for help</td><td>Names and channels BEFORE you need them</td><td>Lecturer email, academic advisor, học vụ</td></tr>
+<tr><td>3</td><td>Where to go for help</td><td>Names and channels BEFORE you need them</td><td>Lecturer email, academic advisor, academic affairs office (học vụ)</td></tr>
 <tr><td>4</td><td>Websites</td><td>The platforms the course actually runs on</td><td>FAP · EduNext · Coursera for this very course</td></tr>
 <tr><td>5</td><td>Assessments</td><td>Weights and formats — the "Variable" fields from slide 11 get their values here</td><td>Syllabus "Assessment structure" (% per component)</td></tr>
 <tr><td>6</td><td>Expectations</td><td>Attendance, participation, academic honesty rules</td><td>Attendance rule, plagiarism policy</td></tr>
 <tr><td>7</td><td>Marking criteria</td><td>The rubric you will be graded against — read it before writing, not after</td><td>Assignment brief / rubric</td></tr>
-<tr><td>8</td><td>Special considerations</td><td>What to do when illness or emergency hits a deadline</td><td>Thủ tục xin hoãn / phúc khảo ở phòng học vụ</td></tr>
+<tr><td>8</td><td>Special considerations</td><td>What to do when illness or emergency hits a deadline</td><td>How to request a deferral or a re-mark at the academic affairs office</td></tr>
 </table>
 <ul>
 <li><strong>The AKA line is examinable on its own.</strong> "AKA: unit of study outline, syllabus document" — the same object has three names across universities. Sydney says "unit of study outline"; FPTU says "syllabus"; the deck says "course outline". A question that switches the name is testing whether you noticed.</li>

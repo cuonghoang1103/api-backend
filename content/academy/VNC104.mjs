@@ -20,9 +20,9 @@ const taiLieu = doc('vnc104-0-0-tai-lieu', '📚 Course materials & references||
 <h3>📗 Foundational books</h3>
 <ul>
 <li>Trần Ngọc Thêm — <em>Cơ sở văn hoá Việt Nam</em> (the standard course text).</li>
-<li>Trần Ngọc Thêm — <em>Tìm về bản sắc văn hoá Việt Nam</em>.</li>
-<li>Phan Ngọc — <em>Bản sắc văn hoá Việt Nam</em>.</li>
-<li>Đào Duy Anh — <em>Việt Nam văn hoá sử cương</em>.</li>
+<li>Trần Ngọc Thêm — <em>In Search of the Identity of Vietnamese Culture (Tìm về bản sắc văn hoá Việt Nam)</em>.</li>
+<li>Phan Ngọc — <em>The Identity of Vietnamese Culture (Bản sắc văn hoá Việt Nam)</em>.</li>
+<li>Đào Duy Anh — <em>An Outline History of Vietnamese Culture (Việt Nam văn hoá sử cương)</em>.</li>
 </ul>
 <h3>🌐 Official / free references</h3>
 <ul>
@@ -380,9 +380,9 @@ const c7 = doc('vnc104-7-1-nghe-thuat', '7.1 — Traditional arts: architecture,
                  water puppetry (roi nuoc)
 </code></pre>
 <h3>Architecture &amp; folk painting</h3>
-<p>The <strong>đình</strong> and pagoda favour wood, tiled curved roofs and a low, horizontal harmony with the landscape. <strong>Đông Hồ and Hàng Trống prints</strong> use flat colour, bold outline and lucky symbols (pigs, roosters, children) — a folk graphic language.</p>
+<p>The <strong>communal house (đình)</strong> and pagoda favour wood, tiled curved roofs and a low, horizontal harmony with the landscape. <strong>Đông Hồ and Hàng Trống prints</strong> use flat colour, bold outline and lucky symbols (pigs, roosters, children) — a folk graphic language.</p>
 <h3>Music &amp; stage</h3>
-<p><strong>Quan họ, ca trù, nhã nhạc</strong> and folk theatre — <strong>chèo, tuồng, cải lương, water puppetry</strong> — carry story and moral through highly stylised gesture, mask, colour and song.</p>
+<p><strong>Quan họ and ca trù singing, court music (nhã nhạc)</strong> and folk theatre — <strong>chèo, tuồng and cải lương theatre, water puppetry</strong> — carry story and moral through highly stylised gesture, mask, colour and song.</p>
 <div class="callout"><span class="badge">Design lens</span> Đông Hồ's flat colour and confident line, and tuồng's symbolic face-paint, are a rich, ready reference for illustration, branding and motion design.</div>`,
     `<span class="eyebrow">VNC104 · Chương 7 · Bài 7.1</span>
 <h2>Nghệ thuật truyền thống</h2>

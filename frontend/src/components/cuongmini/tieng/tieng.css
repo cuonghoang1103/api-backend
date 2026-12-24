@@ -1,0 +1,15 @@
+.cm-loa { position: absolute; z-index: 2; left: -4px; bottom: 2px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid var(--border-color); border-radius: 50%; background: var(--bg-card, #fff); color: var(--text-secondary, #555); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.cm-loa[aria-pressed='true'] { color: var(--text-muted); }
+@media (hover: hover) and (pointer: fine) { :is(.cm-cho, .ai-robot-fab):hover .cm-loa { opacity: 1; pointer-events: auto; } }
+.cm-loa:focus-visible { opacity: 1; pointer-events: auto; outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+/* ══ Cài đặt giọng: hàng chữ và kẻ mảnh, không đóng hộp từng giọng ══ */
+.cm-am { display: inline-flex; align-items: center; gap: 10px; } .cm-am input { width: 150px; accent-color: #8b5cf6; } .cm-am output { min-width: 42px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.cm-giong { margin: 14px 0 0; padding: 0; border: 0; min-width: 0; } .cm-giong legend { padding: 0; margin-bottom: 4px; font-size: 14px; font-weight: 500; color: var(--text-primary); }
+.cm-giong-dong { display: flex; align-items: center; gap: 12px; min-height: 58px; border-top: 1px solid var(--border-color); }
+.cm-giong-dong label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 9px 0; cursor: pointer; } .cm-giong-dong input[type='radio'] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cm-giong-dau { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border: 1.5px solid var(--border-color); border-radius: 50%; color: #fff; } [data-chon] > label > .cm-giong-dau { background: #7c4df0; border-color: #7c4df0; } input:focus-visible + .cm-giong-dau { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+.cm-giong-dong b { display: block; font-size: 14px; font-weight: 500; color: var(--text-primary); } .cm-giong-dong small { display: block; font-size: 13px; color: var(--text-muted); }
+.cm-giong-dong button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--border-color); border-radius: 20px; background: none; font: inherit; font-size: 13px; color: var(--text-primary); cursor: pointer; } .cm-giong-dong button:hover { background: var(--bg-surface-hover); } .cm-giong-dong button[data-dang] { border-color: #7c4df0; color: #7c4df0; } .cm-giong-dong button:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+.cm-giong-im { flex: none; margin-right: 14px; color: var(--text-muted); } .cm-nguon { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+html.theme-dark .cm-giong-dong button[data-dang] { color: #b69cff; border-color: #b69cff; }

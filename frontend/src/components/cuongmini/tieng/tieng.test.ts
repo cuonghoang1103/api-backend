@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { it } from 'node:test';
+
+import { KICH_BAN } from '../dang';
+import { AM_MAC_DINH, CAC_GIONG, CAC_TIENG, GIAN_CACH, GIAN_CHAT, LAP_LAI, NGUON_NANA, TEN_GIONG, TIENG_KHI_CHOC, docGiong, doTo, giongCho, heSoDem, imVi, type CanhTieng } from './boTieng';
+
+const C = 'frontend/public/sounds/cuongmini/cam-than/'; const doc = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+it('mỗi giọng đủ 14 tiếng, hai cách đọc, một giọng không quá 155 KB', () => { assert.equal(CAC_TIENG.length, 14); for (const g of CAC_GIONG) { let t = 0; for (const x of CAC_TIENG) for (const c of [1, 2]) { const n = fs.statSync(`${C}${g}/${x}-${c}.mp3`).size; assert.ok(n > 900 && n < 12_000, `${g}/${x}-${c} ${n}`); t += n; } assert.ok(t < 155_000, `${g} ${t}`); assert.equal(fs.readdirSync(C + g).length, 28); } });
+it('mặc định bật, giọng Nhật; dữ liệu lạ về mặc định; máy chủ nhận đúng danh sách giọng', async () => {
+  /* nạp lúc chạy, không import tĩnh: tsc của giao diện chạy ở nơi chưa có Prisma, kéo mã máy chủ vào là bản dựng hỏng */
+  const { GIONG_ROBOT, defaultPreferences, sanitize } = await import(new URL('../../../../../src/services/userPreferences.service.ts', import.meta.url).href);
+  assert.deepEqual([docGiong(undefined), docGiong('x'), docGiong('mochi')], ['nana', 'nana', 'mochi']); assert.deepEqual([...GIONG_ROBOT], [...CAC_GIONG]); const d = defaultPreferences(); assert.deepEqual([d.ui.tiengRobot, d.ui.giongRobot, d.ui.amRobot], [true, 'nana', AM_MAC_DINH]);
+  const s = sanitize({ ui: { tiengRobot: false, giongRobot: 'trung-robot', amRobot: 3 } }, d); assert.deepEqual([s.ui.tiengRobot, s.ui.giongRobot, s.ui.amRobot], [false, 'trung-robot', 1]); const x = sanitize({ ui: { giongRobot: '../x', amRobot: 'a', tiengRobot: 'no' } }, s); assert.deepEqual([x.ui.tiengRobot, x.ui.giongRobot, x.ui.amRobot], [false, 'trung-robot', 1]); assert.equal(sanitize({ ui: { reduceMotion: true } }, s).ui.giongRobot, 'trung-robot');
+});
+it('khoá tiếng nào kêu tiếng đó, nơi khác theo giọng đã chọn', () => { assert.deepEqual(['/language/en', '/language/ja/vocab', '/language/zh', '/courses', '/', '/language'].map((d) => giongCho(d, 'nana')), ['mochi', 'nana', 'trung', 'nana', 'nana', 'nana']); assert.equal(giongCho('/language/zh/x', 'trung-robot'), 'trung-robot'); assert.equal(giongCho('/language/ja', 'mochi'), 'nana'); assert.equal(giongCho('/exam', 'mochi'), 'mochi'); });
+const nen: CanhTieng = { bat: true, duong: '/courses', daCham: true, an: false, video: false, nhac: false, ghiAm: false, dangNoi: false, tuTruoc: null, tuCung: null, tuChat: null };
+it('luật im: tắt, chưa chạm, đang thi, tab ẩn, thu âm, video, nhạc, giọng khác, kêu quá dày', () => {
+  const v = (x: Partial<CanhTieng>, t = 'dung' as (typeof CAC_TIENG)[number]) => imVi(t, { ...nen, ...x }); assert.equal(v({}), null);
+  assert.deepEqual([v({ bat: false }), v({ daCham: false }), v({ duong: '/exam/phong/3' }), v({ duong: '/interview' }), v({ an: true }), v({ ghiAm: true }), v({ video: true }), v({ nhac: true }), v({ dangNoi: true })], ['tat', 'chuaCham', 'cam', 'cam', 'an', 'ghiAm', 'video', 'nhac', 'dangNoi']);
+  assert.deepEqual([v({ tuTruoc: GIAN_CACH - 1 }), v({ tuTruoc: GIAN_CACH }), v({ tuCung: LAP_LAI - 1 }), v({ tuCung: LAP_LAI })], ['day', null, 'lap', null]); assert.equal(v({ tuChat: GIAN_CHAT - 1 }, 'dangNghi'), 'chat'); assert.equal(v({ tuChat: 10 }), null);
+});
+it('khuya nhỏ còn nửa; âm lượng 0 là không tiếng', () => { assert.deepEqual([21, 22, 23, 0, 5, 6].map(heSoDem), [1, 0.5, 0.5, 0.5, 0.5, 1]); assert.equal(doTo(0, 12), 0); assert.ok(Math.abs(doTo(0.7, 23) * 2 - doTo(0.7, 12)) < 1e-9); assert.equal(doTo(9, 12), 1); });
+it('robot tự diễn lúc rảnh thì im: chỉ bị chọc mới kêu, dien() không kéo theo tiếng', () => { for (const k of Object.keys(TIENG_KHI_CHOC)) assert.ok(k in KICH_BAN); for (const k of ['cacao', 'sach', 'ngap', 'vay', 'nhunNhay', 'khuya']) assert.ok(!(k in TIENG_KHI_CHOC)); assert.doesNotMatch(doc('../giacQuan.ts'), /phatTieng/); assert.equal((doc('../dieuKhienRobot.ts').match(/keuTieng\(/g) ?? []).length, 1); for (const f of ['../loiNhan/BongLoiNhan.tsx', '../loiNhan/CanhLoiNhan.tsx']) assert.doesNotMatch(doc(f), /phatTieng/); });
+it('mở trang không tải, không tạo gì; không giữ vòng lặp', () => { const p = doc('./phatTieng.ts'); assert.doesNotMatch(p, /setInterval|requestAnimationFrame|new Audio\(/); assert.equal((p.match(/fetch\(/g) ?? []).length, 1); assert.match(p, /const layTep = [^\n]*fetch\(/); assert.equal((p.match(/new AC\(/g) ?? []).length, 1); });
+it('ghi nguồn VOICEVOX ở Cài đặt và trang giới thiệu; tên giọng đủ hai thứ tiếng', () => { assert.match(NGUON_NANA, /^VOICEVOX:春歌ナナ/); assert.match(doc('./CaiDatTieng.tsx'), /\{NGUON_NANA\}/); assert.match(doc('../../../app/about/page.tsx'), /\{NGUON_NANA\}/); assert.match(doc('../../../app/settings/appearance/page.tsx'), /<CaiDatTieng/); for (const g of CAC_GIONG) for (const k of ['vi', 'en'] as const) assert.ok(TEN_GIONG[g][k].every((x) => x.length > 2)); });
+it('một trạng thái loa: sảnh ngoại ngữ, nút cạnh robot, menu, trang luyện đều dùng chung', () => { for (const f of ['../../../app/language/linh-vat-sanh/tiengCuongMini.ts', '../../language/mascot/mascot.tsx']) { assert.match(doc(f), /tiengDangTat/); assert.doesNotMatch(doc(f), /langMascotMute/); } assert.match(doc('../MenuKhung.tsx'), /useTiengRobot/); assert.match(doc('./NutLoa.tsx'), /useTiengRobot/); });

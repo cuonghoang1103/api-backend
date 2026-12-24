@@ -14,7 +14,7 @@ export function anhXa({ mood, viec, tuGiuNhip }: { mood: Mood; viec: ViecRobot |
   if (tuGiuNhip) return 'cu'; if (viec) return doi(VIEC_CU[viec]); if (mood === 'thuong') return { dongTac: null }; if (mood === 'vay' || mood === 'ngu') return doi(VIEC_CU[mood]); return doi(TRANG_THAI_CU[mood]);
 }
 /** Động tác tự hết (không lặp) và dài bao nhiêu ms. dien.test.ts đối chiếu với JSON. */
-export const TU_HET: Partial<Record<TenDongTac, number>> = { chao: 3000, phanKhich: 3400, dung: 1900, nghiRa: 2100, xongBai: 3800, chupAnh: 5400, ngap: 4000, testXanh: 4000, loiDo: 6600, saoChayDuoc: 5400, batBo: 5800, deploy: 5400, gitCommit: 4600 };
+export const TU_HET: Partial<Record<TenDongTac, number>> = { chao: 3000, phanKhich: 3400, dung: 1900, nghiRa: 2100, xongBai: 3800, chupAnh: 5400, ngap: 4000, testXanh: 4000, loiDo: 6600, saoChayDuoc: 5400, batBo: 5800, deploy: 5400, gitCommit: 4800, saiXemLai: 5000 };
 /** Việc lúc rảnh diễn bao lâu (ms): động tác tự hết thì trọn vẹn; động tác lặp thì trọn một vòng rồi nghỉ. */
 export const DAI_MOI: Partial<Record<ViecRobot, number>> = { vay: 3000, cacao: 6300, sach: 6700, viet: 7000, taiNghe: 6500, nhay: 3400, chupAnh: 5400, bongBong: 6500, ngap: 4000, khuya: 7400 };
 

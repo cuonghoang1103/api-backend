@@ -2,6 +2,9 @@
  * Nhịp của bong bóng lời nhắn (24/12/2026): lúc nào được hiện. Thuần, không đụng DOM, có test. Tách khỏi kho câu để trang chỉ tải kho khi thật sự sắp nói.
  */
 import { trangEm } from '../dieuKhienRobot';
+import { trangCam } from './trangCam';
+
+export { boNgon, trangCam } from './trangCam';
 
 /** rảnh tay bao lâu thì hiện */ export const RANH = 25_000;
 /** rảnh lâu quá coi như đã rời máy: thôi, đợi người dùng quay lại */ export const VANG_MAT = 180_000;
@@ -11,13 +14,6 @@ export const HIEN = 6_000;
 /** trang đọc (bài học, sách, phòng ôn): ngừng cuộn chừng này mới tính là không còn đọc */ export const YEN_KHI_DOC = 120_000;
 /** bấm dấu x bao nhiêu lần trong ngày thì nghỉ hết ngày */ export const BO_LA_NGHI = 2;
 /** số câu gần nhất không được lặp */ export const NHO_CAU = 30;
-
-/** Đang thi, gọi thoại, phỏng vấn, xem video, chơi, trả tiền, đăng nhập: không bao giờ hiện. Sảnh ngoại ngữ có lời nói riêng của nó. */
-const TRANG_CAM = /^\/(?:exam\/(?:phong|phong-chu|mo-phong|attempt|\d+)|voice|interview|vo|phong-video|nhung-video|feed\/video|playground|games\/[^/]+|checkout|cart|payment|messages|login|register|verify-otp|verify-email|forgot-password|reset-password|oauth-callback|dang-nhap-app|offline|xem-thu|creator|admin|(?:maker|net|cpu|os|dev)-lab)(?:\/|$)|^\/language$|^\/language\/[^/]+\/(?:roleplay|conversation|listening|tro-choi|viet-chu|ielts\/thi-may)(?:\/|$)|^\/code-lab\/phong-van\/[^/]+/;
-export const trangCam = (duong: string): boolean => TRANG_CAM.test(duong);
-
-/** Trang có hai địa chỉ (/courses và /vi/courses) là một trang: đổi ngôn ngữ không được coi là sang trang khác. */
-export const boNgon = (duong: string): string => duong.replace(/^\/vi(?=\/|$)/, '') || '/';
 
 export interface Canh {
   duong: string; bat: boolean; an: boolean; /** khung chat đang mở hay đang trả lời */ banChat: boolean; /** màn chào, cuộc gọi gia sư */ manDay: boolean; /** con trỏ đang ở ô nhập */ go: boolean; video: boolean; hopThoai: boolean; cuon: boolean; /** khách ghé chơi hay cảnh khác đang diễn trên nút */ dangTro: boolean;

@@ -6,7 +6,7 @@
 import type { CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import { CAU_NHAT_TRUNG } from './cauNhatTrung';
 
-export type NhomCau = 'moi' | 'quayLai' | 'nho' | 'nhoLam' | 'on' | 'chuoi' | 'tiep' | 'en' | 'ja' | 'zh' | 'vao' | 'vaoJa' | 'vaoZh' | 'chaoEn' | 'chaoJa' | 'chaoZh' | 'bam';
+export type NhomCau = 'moi' | 'quayLai' | 'nho' | 'nhoLam' | 'on' | 'chuoi' | 'tiep' | 'en' | 'ja' | 'zh' | 'vao' | 'vaoJa' | 'vaoZh' | 'chaoEn' | 'chaoJa' | 'chaoZh' | 'bam' | 'ranh' | 'ranhJa' | 'ranhZh';
 export type TiengNoi = 'en' | 'ja' | 'zh';
 /** `chu`: câu nói, ghi cách đọc dạng {日本語|にほんご}. `latin`: romaji hoặc pinyin cả câu. `vi`, `en`: nghĩa (câu tiếng Anh thì `en` chính là câu nói). */
 export interface CauNoi { id: string; nhom: NhomCau; tieng: TiengNoi; chu: string; latin?: string; en: string; vi: string; mat: CamXucCuongMini }
@@ -53,6 +53,32 @@ const CAU_ANH: readonly CauNoi[] = [
   c('bam-10', 'bam', 'You are doing very well.', 'Bạn đang làm rất tốt.', 'mung'),
   c('bam-11', 'bam', 'Good morning! Good evening! Hello!', 'Chào buổi sáng! Chào buổi tối! Xin chào!', 'vay'),
   c('bam-12', 'bam', "Don't give up. I'm here with you.", 'Đừng bỏ cuộc. Có mình ở đây.', 'vay'),
+  // Câu nói lúc rảnh, cứ nửa phút một câu.
+  c('ranh-1', 'ranh', "It's nice to sit here with you.", 'Ngồi đây với bạn thích thật.', 'nghe'),
+  c('ranh-2', 'ranh', 'What did you do today? Tell me in English!', 'Hôm nay bạn làm gì? Kể mình nghe bằng tiếng Anh nhé!', 'nghe'),
+  c('ranh-3', 'ranh', "Look around. It's so pretty here!", 'Nhìn quanh xem. Ở đây đẹp quá!', 'vui'),
+  c('ranh-4', 'ranh', 'I like small steps. They go far.', 'Mình thích những bước nhỏ. Đi mãi cũng xa.', 'vui'),
+  c('ranh-5', 'ranh', 'Say hello to a friend in English today.', 'Hôm nay thử chào một người bạn bằng tiếng Anh nhé.', 'vay'),
+  c('ranh-6', 'ranh', "Can you hear me? I'm practicing too!", 'Bạn nghe mình rõ không? Mình cũng đang luyện đó!', 'nghe'),
+  c('ranh-7', 'ranh', 'My favorite word is friend.', 'Từ mình thích nhất là friend, bạn bè.', 'vui'),
+  c('ranh-8', 'ranh', "Take a deep breath. Ready? Let's go!", 'Hít thật sâu nào. Sẵn sàng chưa? Đi thôi!', 'vui'),
+  c('ranh-9', 'ranh', 'Do you like music? Songs teach us new words.', 'Bạn thích nhạc không? Bài hát dạy mình từ mới đó.', 'nghe'),
+  c('ranh-10', 'ranh', "I'm not sleepy. Well, maybe a little.", 'Mình không buồn ngủ đâu. À thì, chắc một chút.', 'vui'),
+  c('ranh-11', 'ranh', 'Read one line out loud. Your voice is great!', 'Đọc to một dòng đi. Giọng bạn hay lắm!', 'mung'),
+  c('ranh-12', 'ranh', 'Every big tree was once a small seed.', 'Cây lớn nào cũng từng là hạt nhỏ.', 'vui'),
+  c('ranh-13', 'ranh', 'Any door is a good door. Just knock!', 'Cửa nào cũng hay. Cứ gõ đi!', 'vay'),
+  c('ranh-14', 'ranh', 'I can wait. Take your time.', 'Mình đợi được mà. Bạn cứ thong thả.', 'vay'),
+  c('ranh-15', 'ranh', 'Let me think. Hmm, I like today!', 'Để mình nghĩ xem. Ừm, mình thích hôm nay!', 'vui'),
+  c('ranh-16', 'ranh', 'Questions are good. Ask me anything!', 'Hỏi là tốt. Hỏi mình gì cũng được!', 'vay'),
+  c('ranh-17', 'ranh', 'Did you smile today? I did!', 'Hôm nay bạn cười chưa? Mình cười rồi!', 'mung'),
+  c('ranh-18', 'ranh', 'New words are like new friends.', 'Từ mới cũng như bạn mới vậy.', 'vui'),
+  c('ranh-19', 'ranh', 'My battery is full of happy words!', 'Pin của mình đầy ắp những từ vui!', 'mung'),
+  c('ranh-20', 'ranh', 'Close your eyes and say one new word.', 'Nhắm mắt lại và đọc một từ mới nào.', 'nghe'),
+  c('ranh-21', 'ranh', 'Short lessons are good lessons.', 'Bài ngắn là bài hay.', 'vui'),
+  c('ranh-22', 'ranh', 'Wow, you came here! That makes my day.', 'Oa, bạn tới rồi! Mình vui cả ngày luôn.', 'mung'),
+  c('ranh-23', 'ranh', "Let's play! Find something blue and say its name.", 'Chơi nào! Tìm một thứ màu xanh dương rồi gọi tên nó.', 'vui'),
+  c('ranh-24', 'ranh', "I'm a little robot, and I love to listen.", 'Mình là robot nhỏ, và mình rất thích lắng nghe.', 'nghe'),
+  c('ranh-25', 'ranh', "Choose a door. I'll go with you!", 'Chọn một cánh cửa đi. Mình đi cùng bạn!', 'vay'),
 ];
 /** Câu chào lúc vừa vào khoá tiếng Anh dùng lại các câu đã thu ở trên. */
 const CHAO_ANH = ['quaylai-1', 'tiep-1', 'moi-3', 'bam-2', 'bam-8'];
@@ -66,6 +92,10 @@ export const NHOM_CHAO: Record<TiengNoi, NhomCau> = { en: 'chaoEn', ja: 'chaoJa'
 export const tachDoc = (chu: string): [chu: string, doc?: string][] => chu.split(/(\{[^{}|]+\|[^{}|]+\})/).filter(Boolean).map((x) => { const m = /^\{([^|]+)\|([^}]+)\}$/.exec(x); return m ? [m[1], m[2]] : [x]; });
 export const chuTron = (chu: string) => tachDoc(chu).map(([x]) => x).join('');
 
+/** Câu nói lúc rảnh của từng tiếng, và lượt tiếng khi chưa đứng ở tiệm nào: Anh, Nhật xen kẽ, thỉnh thoảng Trung. */
+export const NHOM_RANH: Record<TiengNoi, readonly NhomCau[]> = { en: ['ranh', 'bam'], ja: ['ranhJa', 'ja'], zh: ['ranhZh', 'zh'] };
+const LUOT_TIENG: readonly TiengNoi[] = ['en', 'ja', 'en', 'zh', 'ja'];
+export const tiengLuot = (lan: number, dangO: TiengNoi | null, co: Record<TiengNoi, boolean> = CO_TIENG): TiengNoi => dangO ?? LUOT_TIENG.filter((t) => co[t])[lan % LUOT_TIENG.filter((t) => co[t]).length];
 export interface TinhHinhSanh { vangNgay: number | null; due: number; streak?: number; dangHoc: boolean }
 /** Vắng lâu trước hết, rồi thẻ cần ôn, chuỗi ngày, vừa quay lại, đang học dở, người mới. */
 export function nhomTheoTinhHinh({ vangNgay: v, due, streak, dangHoc }: TinhHinhSanh): NhomCau {
@@ -74,4 +104,10 @@ export function nhomTheoTinhHinh({ vangNgay: v, due, streak, dangHoc }: TinhHinh
 /** Một câu trong nhóm, tránh câu vừa nói. */
 export function chonCau(nhom: NhomCau, truoc?: string, ngau = Math.random()): CauNoi {
   const ds = CAU_NOI.filter((x) => (nhom === 'chaoEn' ? CHAO_ANH.includes(x.id) : x.nhom === nhom) && x.id !== truoc); return ds[Math.min(ds.length - 1, Math.floor(ngau * ds.length))];
+}
+/** nhớ bao nhiêu câu gần nhất để không lặp */ export const NHO_SANH = 24;
+/** Một câu lúc rảnh, không trùng các câu gần đây; nói hết rồi thì lấy câu đã lâu nhất. */
+export function chonCauRanh(tieng: TiengNoi, gan: readonly string[], ngau = Math.random()): CauNoi {
+  const ds = CAU_NOI.filter((x) => NHOM_RANH[tieng].includes(x.nhom)); const con = ds.filter((x) => !gan.includes(x.id)); if (con.length) return con[Math.min(con.length - 1, Math.floor(ngau * con.length))];
+  return ds.reduce((a, b) => (gan.lastIndexOf(b.id) < gan.lastIndexOf(a.id) ? b : a));
 }

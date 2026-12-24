@@ -96,6 +96,7 @@ export const VAT: Record<string, ReactNode> = {
   tuaT: tua('#ff7d93'), tuaP: tua('#ffc548'),
   taiNghe: null, // vẽ trong lớp đầu
   cauTay: <circle r="10" {...tuyet} />, cauDau: <><circle r="19" {...tuyet} /><path d="M14 -4 A15 15 0 0 1 -6 14" {...L} stroke="#c9d8f4" strokeWidth="4" /></>,
+  /** lòng bàn tay ngửa lên, đón đồ từ trên rơi xuống */ longTay: <ellipse cy="-3" rx="6.2" ry="3.7" fill="#e3e8ff" />,
   bongTuyet: <path d="M0 -8 v16 M-7 -4 l14 8 M7 -4 l-14 8" {...L} stroke="var(--cmr-tuyet)" strokeWidth="2.6" />,
   z0: ngu(0), z1: ngu(1), z2: ngu(2), z3: ngu(3),
 };

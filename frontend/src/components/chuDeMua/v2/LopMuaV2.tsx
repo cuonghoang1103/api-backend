@@ -6,6 +6,7 @@
  * Chỉ nạp khi ChuDeMuaHost thấy cần (lib/chuDeMua/logic.ts › lopMuaCanDung). Không hiện ở màn tập trung (MAN_YEN).
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { createPortal } from 'react-dom';
 import { useTranslation } from '@/context/LocaleContext';
@@ -26,6 +27,8 @@ import { taoBongCuon, type BongCuon } from './bongCuon';
 import { chayLopRoi, chayRoiTho, veLopRoi } from './tuyetRoi';
 import s from './muaV2.module.css';
 
+/** Ông Noel thả quà cho CuongMini, chỉ ở trang chủ lúc Noel. */
+const QuaNoel = dynamic(() => import('./qua/QuaNoel').catch(() => ({ default: () => null })), { ssr: false });
 const KHOA_AM = 'chuDeMua.am';
 const docAm = () => { try { return localStorage.getItem(KHOA_AM) === '1'; } catch { return false; } };
 
@@ -94,11 +97,13 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
 
   /* Xe tuần lộc: lần đầu sau chừng hai mươi giây, rồi mỗi phút rưỡi. Xe mượn sân khấu của robot nên không bao giờ bay lúc robot đang diễn: hai thứ cùng cử động
      thì mỗi lần robot đổi hình kéo theo cả chùm khung thừa (đo 24/12/2026). Đang bay thì robot chỉ chớp mắt. */
-  const sanXe = useRef({});
+  const sanXe = useRef({}), dangBay = useRef(false), dangGiu = useRef(false);
+  /** Cảnh tặng quà kéo dài hơn chuyến bay: ai xong sau thì người đó trả sân khấu cho robot. */
+  const giuSan = useCallback((v: boolean) => { dangGiu.current = v; if (v) muonSan(sanXe.current); else if (!dangBay.current) traSan(sanXe.current); }, []);
   useEffect(() => {
     if (le !== 'noel' || tinh || bac >= 1) return;
-    const chu = sanXe.current; let h: ReturnType<typeof setTimeout>; const bay = () => { if (document.visibilityState !== 'hidden' && muonSan(chu)) { setXe(Date.now()); h = setTimeout(bay, 80_000 + Math.random() * 40_000); } else h = setTimeout(bay, 2500); };
-    h = setTimeout(bay, 20_000); return () => { clearTimeout(h); traSan(chu); };
+    const chu = sanXe.current; let h: ReturnType<typeof setTimeout>; const bay = () => { if (document.visibilityState !== 'hidden' && muonSan(chu)) { dangBay.current = true; setXe(Date.now()); h = setTimeout(bay, 80_000 + Math.random() * 40_000); } else h = setTimeout(bay, 2500); };
+    h = setTimeout(bay, 20_000); return () => { clearTimeout(h); dangBay.current = false; traSan(chu); };
   }, [le, tinh, bac]);
 
   // Âm thanh: mặc định tắt; nhớ lựa chọn; trình duyệt đòi một lần chạm trước khi phát.
@@ -122,9 +127,9 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   useEffect(() => { if (!dong) return undefined; datTieng({ bat: am, doi: () => doiAmRef.current() }); return () => datTieng(null); }, [dong, am, datTieng]);
 
   const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2 && !nghi;
-  return <>{dong && coNut && !coSan && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} />}{dong && !coNut && !coSan && !anRobot && <CuongMiniDong cho={cho} en={en} yen={tinh || bac >= 2} />}{createPortal(
+  return <>{le === 'noel' && duong === '/' && coNut && !nhe && !nghi && <QuaNoel xe={xe} en={en} toi={toi} tinh={giam || dungYen} giu={giuSan} />}{dong && coNut && !coSan && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} />}{dong && !coNut && !coSan && !anRobot && <CuongMiniDong cho={cho} en={en} yen={tinh || bac >= 2} />}{createPortal(
     <div className={s.goc} hidden={nghi} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
       {dong && roi && <TuyetRoi toi={toi} cham={giam ? 2 : 1} />}
-            {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) { setXe(0); traSan(sanXe.current); } }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
+            {xe > 0 && <div key={xe} className={s.xe} data-xe-noel="" aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) { setXe(0); dangBay.current = false; if (!dangGiu.current) traSan(sanXe.current); } }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
     </div>, document.body)}</>;
 }

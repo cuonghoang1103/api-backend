@@ -7,6 +7,7 @@
  */
 import CuongMiniRobot, { type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import type { ViecRobot } from '@/components/cuongmini/dang';
+import { datTiengTat, tiengDangTat } from '@/components/cuongmini/tieng/useTiengRobot';
 import type { Emotion } from '@/lib/mascotData';
 
 export type { Emotion };
@@ -23,10 +24,10 @@ function audio(): AudioContext | null {
 }
 
 export function mascotMuted(): boolean {
-  return typeof window !== 'undefined' && window.localStorage.getItem('langMascotMute') === '1';
+  return typeof window !== 'undefined' && tiengDangTat();
 }
 export function setMascotMuted(m: boolean): void {
-  window.localStorage.setItem('langMascotMute', m ? '1' : '0');
+  datTiengTat(m);
 }
 
 /** One soft chirp: quick attack, exponential decay — reads as "cute", not "alarm". */

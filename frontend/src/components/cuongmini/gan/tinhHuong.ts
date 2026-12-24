@@ -27,7 +27,7 @@ export const TINH_HUONG = {
   'bai.xong': { so: 22, dongTac: 'xongBai', toiDa: 3800, hang: 3, tieng: true },
   // Bài DevOps, Git
   'devops.deploy': { so: 97, dongTac: 'deploy', toiDa: 5400, hang: 3, tieng: true },
-  'git.commit': { so: 98, dongTac: 'gitCommit', toiDa: 4600, hang: 3, tieng: true },
+  'git.commit': { so: 98, dongTac: 'gitCommit', toiDa: 4800, hang: 3, tieng: true },
   // Chờ và lỗi
   'mang.mat': { so: 53, dongTac: 'matMang', hang: 3 },
   'may.loi': { so: 52, dongTac: 'loiMayChu', toiDa: 8000, hang: 3 },

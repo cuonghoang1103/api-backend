@@ -6081,3 +6081,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** phép thử đọc chữ trong tệp và lấy mã bằng biểu thức tìm, không import.
 - **Ảnh hưởng:** chưa lên web. Nếu lọt thì bản dựng Docker của giao diện hỏng, lượt deploy dừng.
 - **Bài học:** tsc xanh ở cây làm việc chưa chắc xanh ở nơi dựng. Phải kiểm trên cây sạch đúng SHA trước khi gọi là xong, như `kiem-ci-truoc-push.sh`.
+
+## 24/12/2026 — Lặp lại: phép thử của giao diện import mã máy chủ, bộ kiểm trước khi đẩy đỏ sau 17 phút
+- **Triệu chứng:** `frontend tsc` trên cây sạch đỏ ở `src/config/env.ts`, `src/services/sentry.service.ts`; tsc ở cây làm việc của người viết thì sạch.
+- **Nguyên nhân:** `cuongmini/tieng/tieng.test.ts` import tĩnh `userPreferences.service`, kéo Prisma và Sentry theo. Cùng loại lỗi vừa sửa vài giờ trước ở `loiNhan.test.ts`.
+- **Cách sửa:** nạp lúc chạy trong thân phép thử (`await import(url)`). Thêm `frontend/src/lib/khongKeoMaMayChu.test.ts`: đi theo chuỗi import, tệp giao diện nào kéo thư viện ngoài qua mã máy chủ thì đỏ ngay trong `npm test`.
+- **Ảnh hưởng:** chưa lên web, chậm lượt 25 khoảng 10 phút.
+- **Bài học:** ghi vào sổ là chưa đủ, người viết sau không đọc. Lỗi gặp lần hai thì phải có máy canh.

@@ -12,6 +12,8 @@ import dynamic from 'next/dynamic';
 import { CuongMiniRobot, type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import { KHACH_GHE_BAT } from '@/components/cuongmini/ban/lichKhach';
 import CanhLoiNhan from '@/components/cuongmini/loiNhan/CanhLoiNhan';
+import NutLoa from '@/components/cuongmini/tieng/NutLoa';
+import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
 import { useChatStore } from '@/store/chatStore';
 import { useMusicStore } from '@/store/musicStore';
 import { useReduceAnimations } from '@/hooks/useIsTouch';
@@ -146,7 +148,12 @@ export default function FloatingAIAssistant() {
   useEffect(() => { datBan(isOpen || isStreaming || vuaBam); return () => datBan(false); }, [isOpen, isStreaming, vuaBam, datBan]);
 
   const nhacChay = useMusicStore((s) => s.isPlaying); useEffect(() => { datNhac(nhacChay); }, [nhacChay]);
+  /* Hỏi xong thì ừm nghĩ, có chữ đầu tiên thì à ra. Cách nhau thưa, luật ở tieng/boTieng.ts. */
+  const dangHoi = isStreaming && !coChu; const daHoi = useRef(false);
+  useEffect(() => { if (dangHoi) { daHoi.current = true; phatTieng('dangNghi'); } else if (daHoi.current) { daHoi.current = false; if (isStreaming) phatTieng('nghiRa'); } }, [dangHoi, isStreaming]);
+
   const handleOpen = () => {
+    phatTieng('chao');
     setIsOpen(true);
     setVuaBam(true);
     window.setTimeout(() => setVuaBam(false), 950);
@@ -225,7 +232,7 @@ export default function FloatingAIAssistant() {
             {/* Khung chat đang mở: đầu khung đã có CuongMini, con trên nút đứng yên. */}
             <CuongMiniRobot mood={isOpen ? 'thuong' : mood} tinh={isOpen && !vuaBam} size={66} hover={hover && !reduceAnim && !isOpen} chopMat={!reduceAnim} />
           </button>
-
+          {!isOpen && <NutLoa en={locale === 'en'} />}
         </div>
       </div>
 

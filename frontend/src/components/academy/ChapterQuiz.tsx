@@ -35,6 +35,7 @@
 import { thoatDauNhoHon } from '@/lib/dauNhoHon';
 import { dien } from '@/components/cuongmini/giacQuan';
 import { baoTinhHuong } from '@/components/cuongmini/gan/tinhHuong';
+import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import {
   FileQuestion, Loader2, Shuffle, ListChecks, X, CheckCircle2, XCircle, RotateCcw, Languages,
@@ -530,11 +531,13 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
   const soDung = dsCau.filter((c) => c.trangThai === 'dung').length;
   /* Làm đúng thì CuongMini cổ vũ. Chỉ khi số câu đúng vừa tăng, không phải lúc mở lại bộ câu. */
   const dungTruoc = useRef(0);
-  useEffect(() => { if (soDung > dungTruoc.current) { dien('coVu'); baoTinhHuong('bai.dung'); } dungTruoc.current = soDung; }, [soDung]);
   const soSai = dsCau.filter((c) => c.trangThai === 'sai').length; const saiTruoc = useRef(0);
-  useEffect(() => { if (soSai > saiTruoc.current) baoTinhHuong('bai.sai'); saiTruoc.current = soSai; }, [soSai]);
   const soDaLam = soDung + soSai;
   const tong = qs?.length ?? 0;
+  useEffect(() => {
+    const dung = soDung > dungTruoc.current; const sai = soSai > saiTruoc.current; dungTruoc.current = soDung; saiTruoc.current = soSai; if (dung) dien('coVu');
+    if (!dung && !sai) return; const xong = soDaLam === tong && soDung / tong >= 0.8; phatTieng(xong ? 'xongBai' : dung ? 'dung' : 'tiec'); baoTinhHuong(xong ? 'bai.xong' : dung ? 'bai.dung' : 'bai.sai');
+  }, [soDung, soSai, soDaLam, tong]);
 
   /* Cuộn về đầu câu khi đổi câu — nhưng chỉ khi đầu câu đã trôi khỏi tầm mắt
      (người học vừa cuộn xuống đọc giải thích). Đang thấy rồi mà vẫn cuộn là

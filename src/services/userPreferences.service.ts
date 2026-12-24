@@ -72,6 +72,10 @@ export const NOTIFY_TYPES = [
 ] as const;
 export type NotifyType = (typeof NOTIFY_TYPES)[number];
 
+/** Giọng CuongMini người dùng được chọn. Trùng CAC_GIONG ở frontend/src/components/cuongmini/tieng/boTieng.ts (có test). */
+export const GIONG_ROBOT = ['nana', 'mochi', 'trung', 'trung-robot'] as const;
+export type GiongRobot = (typeof GIONG_ROBOT)[number];
+
 export interface UserPreferences {
   sound: {
     masterEnabled: boolean;
@@ -95,6 +99,10 @@ export interface UserPreferences {
     hieuUngTen: boolean;
     /** Bong bóng lời nhắn trên đầu CuongMini. Mặc định BẬT. */
     loiNhan: boolean;
+    /** Tiếng cảm thán của CuongMini: bật tắt, giọng, to nhỏ 0..1. */
+    tiengRobot: boolean;
+    giongRobot: GiongRobot;
+    amRobot: number;
   };
   /** Academy onboarding: which FPTU major (and, for SE, which combo) the
    *  student picked, so /academy can show their own curriculum first.
@@ -227,6 +235,9 @@ export function defaultPreferences(): UserPreferences {
       hienTroLy: true,
       hieuUngTen: true,
       loiNhan: true,
+      tiengRobot: true,
+      giongRobot: 'nana',
+      amRobot: 0.7,
     },
     academy: {
       isStudent: null,
@@ -331,6 +342,9 @@ export function sanitize(input: unknown, base: UserPreferences): UserPreferences
     if ('hienTroLy' in u) out.ui.hienTroLy = asBool(u.hienTroLy, out.ui.hienTroLy);
     if ('hieuUngTen' in u) out.ui.hieuUngTen = asBool(u.hieuUngTen, out.ui.hieuUngTen);
     if ('loiNhan' in u) out.ui.loiNhan = asBool(u.loiNhan, out.ui.loiNhan);
+    if ('tiengRobot' in u) out.ui.tiengRobot = asBool(u.tiengRobot, out.ui.tiengRobot);
+    if ((GIONG_ROBOT as readonly unknown[]).includes(u.giongRobot)) out.ui.giongRobot = u.giongRobot as GiongRobot;
+    if ('amRobot' in u) out.ui.amRobot = asVolume(u.amRobot, out.ui.amRobot);
   }
 
   if (src.academy && typeof src.academy === 'object') {

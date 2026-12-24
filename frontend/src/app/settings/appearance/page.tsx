@@ -24,6 +24,7 @@ import { AnhNguoiDung, TenNguoiDung, mucCuaToi } from '@/components/nguoi-dung';
 import { usePro } from '@/hooks/usePro';
 import { useAuthStore } from '@/store/authStore';
 import CaiDatChuDeMua from '@/components/chuDeMua/CaiDatChuDeMua';
+import CaiDatTieng from '@/components/cuongmini/tieng/CaiDatTieng';
 import { useDich } from '@/lib/useDich';
 
 function OptionCard({
@@ -170,6 +171,8 @@ export default function AppearanceSettingsPage() {
         {hienTroLy && <SettingsRow label={tr('Lời nhắn của CuongMini', 'Messages from CuongMini')} description={tr('Lúc bạn nghỉ tay, thỉnh thoảng CuongMini nói một câu ngắn trên đầu: hỏi thăm, mẹo dùng web, lời chúc ngày lễ. Chỉ có chữ, tự tắt sau vài giây. Không hiện khi bạn đang gõ, xem video, đọc bài hay thi.', 'When you pause, CuongMini sometimes shows a short line above its head: a hello, a tip, a holiday wish. Text only, gone in a few seconds. Never while you type, watch a video, read a lesson or take an exam.')} control={<Toggle checked={loiNhan} onChange={setLoiNhan} label={tr('Lời nhắn của CuongMini', 'Messages from CuongMini')} />} />}
         {tieng && <SettingsRow label={tr('Tiếng tuyết rơi', 'Snowfall sounds')} description={tr('Tiếng gió và chuông rất khẽ khi đang ở chủ đề mùa đông. Tự tắt khi có video hoặc nhạc.', 'Very soft wind and bells while the winter theme is on. Stops by itself when a video or music plays.')} control={<Toggle checked={tieng.bat} onChange={tieng.doi} label={tr('Tiếng tuyết rơi', 'Snowfall sounds')} />} />}
       </SettingsCard>
+
+      <CaiDatTieng />
 
       {mucToi && (
         <SettingsCard title={tr('Khung ảnh và tên', 'Avatar frame and name')} icon={<Crown className="h-4 w-4" />}>

@@ -72,7 +72,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
   /* CuongMini */
   const chay = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const) !== 'nhe' && kc.hieuUng; // máy yếu thì bỏ mưa và các chi tiết chạy hoài ở ba tiệm
   const nhom = useMemo(() => (sanSang ? { vangNgay, due: tiep?.due ?? 0, streak, dangHoc: !!tiep } : null), [sanSang, vangNgay, tiep, streak]);
-  const cm = useCuongMiniSanh(nhom); const { noi } = cm; const hoi = useNutNoiStore((x) => x.mo);
+  const cm = useCuongMiniSanh(nhom, () => dangO.current, () => dangMo.current || dangDi); const { noi } = cm; const hoi = useNutNoiStore((x) => x.mo);
   const tay = useRef<TayNam>(null); const san = useRef<HTMLDivElement>(null);
   const [co, setCo] = useState(150); const [ben, setBen] = useState<{ ben: 'trai' | 'phai'; x: number }>({ ben: 'phai', x: 0 }); const [dangDi, setDangDi] = useState(false); const [mo, setMo] = useState<MaTieng | null>(null); const [re, setRe] = useState<MaTieng | null>(null); const [rongTiem, setRongTiem] = useState(360);
   useEffect(() => { const f = () => setCo(window.innerWidth < 760 ? 108 : 150); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
@@ -139,7 +139,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
             <LoiCuongMini cau={cm.cau} nn={nn} tat={cm.tat} onLoa={cm.doiLoa} onHoi={hoi} ben={ben.ben} />
           </div>
         </div>
-        <SanKhau ref={tay} co={co} mat={cm.cau?.mat ?? 'thuong'} dangNoi={cm.dangNoi} ten={c.bamRobot} onBam={() => noi(dangO.current && dangO.current !== 'en' ? dangO.current : 'bam')} onBen={datBen} onDi={setDangDi} onMo={setMo} />
+        <SanKhau ref={tay} co={co} mat={cm.cau?.mat ?? 'thuong'} dangNoi={cm.dangNoi} ten={c.bamRobot} onBam={() => cm.noiRanh(dangO.current ?? 'en')} onBen={datBen} onDi={setDangDi} onMo={setMo} />
         </div>
       </div><i className={s.anhVao} data-anh-vao aria-hidden /></div>
 

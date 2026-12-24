@@ -12,6 +12,13 @@
 - **Ảnh hưởng:** ba khoá ngoại ngữ, lần mở đầu tiên trong ngày.
 - **Bài học:** thứ vẽ phủ cả trang phải biết khi nào có hộp thoại che kín; chữ Nhật, Trung cỡ lớn phải tự chọn chỗ xuống dòng.
 
+### 24/12/2026 — Cài đặt — tắt "Hiện trợ lý ở góc màn hình" xong tải lại thì bật lại (WEB-58)
+- **Triệu chứng:** máy chủ trả 200, nhưng tải lại trang là công tắc về Bật và CuongMini hiện ra.
+- **Nguyên nhân:** `preferencesStore.ts › partialize` ghi mọi mục xuống trình duyệt trừ `hienTroLy`. Nạp lại thì nó về mặc định Bật, còn mốc giờ trên máy bằng mốc máy chủ nên web không kéo giá trị đã lưu về.
+- **Cách sửa:** thêm khoá vào `partialize`; bản lưu cũ thiếu khoá thì bỏ mốc giờ để nhận lại giá trị của tài khoản. Test chạy store thật và so hai danh sách: mục nào đẩy lên máy chủ đều phải có trong bản lưu.
+- **Ảnh hưởng:** ai từng tắt trợ lý, từ ngày có công tắc này.
+- **Bài học:** hai danh sách khoá viết tay ở hai chỗ thì phải có test so chúng với nhau; thử công tắc là phải tải lại trang.
+
 ### 24/12/2026 — Code Lab — gợi ý hiện nguyên chữ `<code>` (GOIYMA2412)
 - **Triệu chứng:** khoảng 1.100 gợi ý ở tám bộ đề (Node.js, DSA, Python, PostgreSQL, RAG, FDE…) và 67 dòng ràng buộc in cả thẻ `<code>` ra màn hình.
 - **Nguyên nhân:** `ProblemCard.tsx` và `TrangBaiClient.tsx` in gợi ý như chữ thường, trong khi người soạn viết theo kiểu HTML như phần đề.

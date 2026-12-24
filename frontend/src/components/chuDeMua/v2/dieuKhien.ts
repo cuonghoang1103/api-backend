@@ -5,7 +5,6 @@
  */
 import type { Le } from '@/lib/chuDeMua/logic';
 import { PHU_KIN, PHU_TU, PHU_TU_HOI_THOAI, duocPhu, mucPhu } from '@/lib/chuDeMua/phuTuyet';
-import { giuaDay, haBac, type Bac } from '@/lib/chuDeMua/mucHieuUng';
 import type { AmMua } from './amMua';
 import { BoTuyet, DX, datMuc, dungGo, nenThanh, taoThanh, type Thanh } from './tuyetDong';
 import { veSong, veThanh } from './veTuyet';
@@ -14,7 +13,7 @@ export interface TuyChon {
   le: Le | null; toi: boolean;
   /** không quét, không mọc: giảm chuyển động, công tắc của web, hoặc máy yếu */ tinh: boolean;
   duongDan: () => string; /** trang có nút trợ lý nổi ⇒ không tìm chỗ cho con thứ hai */ coNut: () => boolean; nhacPhat: () => boolean; am: () => AmMua | null;
-  baoBien: (thanhTren: number) => void; /** chỗ CuongMini đứng, null = không có chỗ nào trống */ baoCho: (c: ChoDung | null) => void; baoBac: (them: number) => void;
+  baoBien: (thanhTren: number) => void; /** chỗ CuongMini đứng, null = không có chỗ nào trống */ baoCho: (c: ChoDung | null) => void;
 }
 /** Chỗ đứng của CuongMini: góc trái dưới khung 108×60, đặt trong lớp cuộn cùng trang hoặc lớp đứng theo màn. */
 export interface ChoDung { host: HTMLElement; x: number; y: number }
@@ -79,7 +78,7 @@ interface KhongGian { trang: boolean; host: HTMLDivElement; bo: BoTuyet }
 
 export function chayTuyetDong(o: TuyChon): () => void {
   let w = window.innerWidth, h = window.innerHeight, mat = matThanh(), day = 0, raf = 0, truoc = 0, hoat = performance.now(), ban = true, dau = true, trang = o.duongDan(), muc = 0, goDo = false, mua = performance.now(), hen: ReturnType<typeof setTimeout> | undefined;
-  const dpr = () => Math.min(2, window.devicePixelRatio || 1), nho = () => w < 700, nhoEl = new WeakMap<HTMLElement, Dong>(), ds = new Set<Dong>(), khung: number[] = [];
+  const dpr = () => Math.min(2, window.devicePixelRatio || 1), nho = () => w < 700, nhoEl = new WeakMap<HTMLElement, Dong>(), ds = new Set<Dong>();
   const taoHost = (tr: boolean): KhongGian => { const d = document.createElement('div'); d.setAttribute('data-lop-mua', 'dong-tuyet'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = `position:${tr ? 'absolute' : 'fixed'};top:0;left:0;width:0;height:0;z-index:${tr ? 30 : 37};pointer-events:none`; document.body.appendChild(d); return { trang: tr, host: d, bo: new BoTuyet() }; };
   const TR = taoHost(true), MAN = taoHost(false); TR.bo.day = 1e9; MAN.bo.day = h + 20;
   const io = new IntersectionObserver((es) => { for (const e of es) { const d = theoCv.get(e.target); if (!d) continue; d.thay = e.isIntersecting; if (d.thay) veDong(d, true); d.cv.style.visibility = d.thay ? '' : 'hidden'; } }, { rootMargin: `${-Math.round(mat)}px 0px 0px 0px` }), theoCv = new WeakMap<Element, Dong>();
@@ -166,7 +165,7 @@ export function chayTuyetDong(o: TuyChon): () => void {
 
   const tro = { x: 0, y: 0, x0: 0, y0: 0, luc: -1e9, moi: false, cham: false }; let tay: HTMLElement | null = null;
   const vong = (luc: number) => {
-    raf = 0; const dt = Math.min(0.05, truoc ? (luc - truoc) / 1000 : 0.016); if (truoc) { khung.push(luc - truoc); if (khung.length > 90) { const b = haBac(giuaDay(khung)); khung.length = 0; if (b) o.baoBac(b); } } truoc = luc; let con = false;
+    raf = 0; const dt = Math.min(0.05, truoc ? (luc - truoc) / 1000 : 0.016); truoc = luc; let con = false;
     if (tro.moi) { tro.moi = false; let v = 0; for (const d of ds) if (d.lon && !d.t.trong) d.t.trong = chua(d, doTrong(d.t.x - (d.ks.trang ? window.scrollX : 0), d.t.w, d.t.y - (d.ks.trang ? window.scrollY : 0), 96)); for (const k of [TR, MAN]) { const sx = k.trang ? window.scrollX : 0, sy = k.trang ? window.scrollY : 0; v += k.bo.quet(tro.x0 + sx, tro.y0 + sy, tro.x + sx, tro.y + sy, Math.max(dt, 0.008), tro.cham ? 15 : 11); } if (v > 6) o.am()?.laoXao(Math.min(1, v / 160)); tro.x0 = tro.x; tro.y0 = tro.y; con = true; }
     if (lun && dayTuyet) { const t = dayTuyet.t; let cao = 0; for (let i = 0; i < t.h.length; i++) { const d = t.h[i] - t.goc[i]; if (d > 0.4) { t.h[i] -= d * Math.min(1, dt * 9); cao = Math.max(cao, d); } } lun = cao > 0.6; con = con || lun; }
     for (const k of [TR, MAN]) if (k.bo.dangDong()) { k.bo.buoc(dt); con = true; }
@@ -190,14 +189,12 @@ export function chayTuyetDong(o: TuyChon): () => void {
   const khiCo = () => { w = window.innerWidth; h = window.innerHeight; MAN.bo.day = h + 20; khiCuon(new Event('scroll')); lucCuon = -1e9; };
   const khiAn = () => { if (document.visibilityState === 'hidden') { cancelAnimationFrame(raf); raf = 0; truoc = 0; } else nhip(); };
   const ro_ = new ResizeObserver(() => { clearTimeout(hen); hen = setTimeout(() => { if (!raf) quetMan(); else ban = true; }, 160); }), mo = new MutationObserver(() => { ban = true; });
-  // Đo máy vài giây đầu, lúc trang đã tải xong, rồi thôi.
-  const doMay = setTimeout(() => { if (document.visibilityState === 'hidden' || o.tinh) return; const k: number[] = []; let a = 0; const f = (l: number) => { if (a) k.push(l - a); a = l; if (k.length < 70) requestAnimationFrame(f); else { const b = haBac(giuaDay(k)); if (b) o.baoBac(b); } }; requestAnimationFrame(f); }, 4500);
 
   quetMan(); const lai = setTimeout(() => { if (!raf) quetMan(); }, 1200), dinhKy = setInterval(nhip, 1500), P = { passive: true } as const; ro_.observe(document.body); mo.observe(document.querySelector('main') ?? document.body, { childList: true, subtree: true });
   window.addEventListener('scroll', khiCuon, { passive: true, capture: true }); window.addEventListener('resize', khiCo); document.addEventListener('visibilitychange', khiAn);
   if (!o.tinh) { window.addEventListener('pointermove', khiChuot, P); window.addEventListener('touchmove', khiCham, P); window.addEventListener('click', khiBam, P); for (const l of ['keydown', 'wheel']) window.addEventListener(l, khiLam, P); }
   return () => {
-    cancelAnimationFrame(raf); cancelAnimationFrame(cho); ric.cancelIdleCallback?.(ranh); clearTimeout(hoan); clearTimeout(hen); clearTimeout(lai); clearTimeout(doMay); clearInterval(dinhKy); ro_.disconnect(); mo.disconnect(); io.disconnect(); datTay(null);
+    cancelAnimationFrame(raf); cancelAnimationFrame(cho); ric.cancelIdleCallback?.(ranh); clearTimeout(hoan); clearTimeout(hen); clearTimeout(lai); clearInterval(dinhKy); ro_.disconnect(); mo.disconnect(); io.disconnect(); datTay(null);
     window.removeEventListener('scroll', khiCuon, { capture: true }); window.removeEventListener('resize', khiCo); document.removeEventListener('visibilitychange', khiAn); window.removeEventListener('pointermove', khiChuot); window.removeEventListener('touchmove', khiCham); window.removeEventListener('click', khiBam); for (const l of ['keydown', 'wheel']) window.removeEventListener(l, khiLam); TR.host.remove(); MAN.host.remove();
   };
 }

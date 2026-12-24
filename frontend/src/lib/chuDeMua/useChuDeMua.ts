@@ -12,8 +12,8 @@ import {
   KHOA_LE_RIENG, KHOA_LE_WEB, chonChuDe, giaiLe, maHoaChuDeWeb, parseChuDe, parseDatLe, trangThaiDom, type ChuDe, type DatLe,
 } from './logic';
 import { doCuaRobot, parseDatLe as docLe, raLuaChon, tuLuaChon, type LuaChon } from './leHoi';
-import { datLaiMuc } from '@/components/cuongmini/mucMay';
-import { KHOA_BAC, type MucHieuUng } from './mucHieuUng';
+import { daChonMuc, datLaiMuc, docMuc, ngheMuc } from '@/components/cuongmini/mucMay';
+import { chamNut, trangThaiNut, type MucHieuUng, type TrangThaiNut } from './mucHieuUng';
 
 // Giá trị dự phòng khi localStorage bị chặn — vẫn đổi được trong phiên.
 let chuDeTam: ChuDe | null = null;
@@ -106,7 +106,7 @@ function dangKy(f: () => void) {
   if (!daNgheStorage && typeof window !== 'undefined') {
     daNgheStorage = true;
     window.addEventListener('storage', (e) => {
-      if (e.key === KHOA_CHU_DE || e.key === KHOA_HIEU_UNG || e.key === KHOA_CHU_DE_WEB || e.key === KHOA_LE_RIENG) { webTam = chuDeTam = leRiengTam = null; apChuDeLenDom(); bao(); }
+      if (e.key === KHOA_CHU_DE || e.key === KHOA_HIEU_UNG || e.key === KHOA_CHU_DE_WEB || e.key === KHOA_LE_RIENG || e.key === KHOA_MUC) { webTam = chuDeTam = leRiengTam = mucTam = null; dongTam = null; datLaiMuc(); apChuDeLenDom(); bao(); }
     });
   }
   return () => { nghe.delete(f); };
@@ -138,10 +138,20 @@ const KHOA_MUC = 'chuDeMua.muc';
 let mucTam: string | null = null;
 export function docMucHieuUng(): MucHieuUng { return !docHieuUngDong() ? 'tat' : (mucTam ?? (typeof window === 'undefined' ? null : doc(KHOA_MUC))) === 'nhe' ? 'nhe' : 'day'; }
 export function datMucHieuUng(m: MucHieuUng) {
-  if (m !== 'tat') { mucTam = m; ghi(KHOA_MUC, m); try { sessionStorage.removeItem(KHOA_BAC); } catch { /* chế độ riêng tư */ } datLaiMuc(); }
+  if (m !== 'tat') { mucTam = m; ghi(KHOA_MUC, m); datLaiMuc(m === 'nhe' ? 'nhe' : 'du'); }
   datHieuUngDong(m !== 'tat');
 }
 export function useMucHieuUng() { const muc = useSyncExternalStore(dangKy, docMucHieuUng, () => 'day' as MucHieuUng); return { muc, datMuc: datMucHieuUng }; }
+
+// ── Nút nhanh ở góc (components/chuDeMua/NutHieuUng.tsx) ──
+/** Người dùng tự chọn "Tắt" trong bảng chủ đề. Admin đang ép thì lựa chọn đó không có hiệu lực. */
+const docTatChuDe = (): boolean => typeof window !== 'undefined' && docChuDe() === 'macDinh' && (chuDeTam ?? doc(KHOA_CHU_DE)) === 'macDinh';
+export const docTrangThaiNut = (): TrangThaiNut => (typeof window === 'undefined' ? 'bat' : trangThaiNut({ muc: docMucHieuUng(), mucMay: docMuc(), daChon: daChonMuc() !== null, tatChuDe: docTatChuDe() }));
+const dangKyNut = (f: () => void) => { const a = dangKy(f), b = ngheMuc(f); return () => { a(); b(); }; };
+export const useTrangThaiNut = (): TrangThaiNut => useSyncExternalStore(dangKyNut, docTrangThaiNut, () => 'bat' as TrangThaiNut);
+export const useTatChuDe = (): boolean => useSyncExternalStore(dangKy, docTatChuDe, () => false);
+/** Một chạm: tắt, bật lại, hoặc bật đủ khi web vừa tự hạ. Ghi đúng chỗ Cài đặt đọc nên hai nơi luôn khớp. */
+export function chamNutHieuUng() { const t = docTrangThaiNut(), nho = (mucTam ?? doc(KHOA_MUC)) === 'nhe' ? 'nhe' : 'day', m = chamNut(t, nho); if (t === 'tat' && docTatChuDe()) datLuaChon('tuDong'); datMucHieuUng(m); }
 
 export function useChuDeMua() {
   const chuDe = useSyncExternalStore(dangKy, docChuDe, () => 'macDinh' as ChuDe);

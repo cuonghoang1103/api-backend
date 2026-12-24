@@ -13,11 +13,9 @@ import { useMusicStore } from '@/store/musicStore';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
-import { useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
-import { KHOA_BAC, bacBanDau, type Bac } from '@/lib/chuDeMua/mucHieuUng';
 import { batAmMua, type AmMua } from './amMua';
 import { khiNgungCuon } from '@/components/cuongmini/giacQuan';
-import { daChonMuc, doMay, docMuc, ngheMuc } from '@/components/cuongmini/mucMay';
+import { doMay, docMuc, ngheMuc } from '@/components/cuongmini/mucMay';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import CuongMiniDong from './CuongMiniDong';
 import TroTrenNut from './TroTrenNut';
@@ -29,7 +27,6 @@ import s from './muaV2.module.css';
 const KHOA_AM = 'chuDeMua.am';
 const docAm = () => { try { return localStorage.getItem(KHOA_AM) === '1'; } catch { return false; } };
 
-const docBac = () => { try { return sessionStorage.getItem(KHOA_BAC); } catch { return null; } };
 
 /** Tuyết rơi, vẽ ở luồng phụ. Đang cuộn hoặc ẩn tab thì nghỉ hẳn: trình duyệt chỉ còn trượt lớp có sẵn. */
 function TuyetRoi({ toi, cham }: { toi: boolean; cham: number }) {
@@ -76,17 +73,15 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
 
   const duong = usePathname() || '/', duongRef = useRef(duong), may = useRef<AmMua | null>(null);
   useEffect(() => { duongRef.current = duong; }, [duong]);
-  const { muc } = useMucHieuUng(), [bac0, setBac] = useState<Bac>(() => daChonMuc() === 'du' ? 0 : bacBanDau(navigator.hardwareConcurrency, (navigator as { deviceMemory?: number }).deviceMemory, muc, docBac()));
-  const haThem = useCallback((n: number) => daChonMuc() === 'du' ? undefined : setBac((b) => { const m = Math.min(3, b + n) as Bac; try { sessionStorage.setItem(KHOA_BAC, String(m)); } catch { /* chế độ riêng tư */ } return m; }), []);
   /* Máy tự hạ xuống mức nhẹ giữa lúc cuộn: tuyết rơi tắt ngay bằng CSS (data-muc-may), còn việc dựng lại thì đợi trang ngừng. */
   const mucMay = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const), [nhe, setNhe] = useState(() => docMuc() === 'nhe'), chuNhe = useRef({});
   useEffect(() => { doMay(); }, []);
   useEffect(() => { khiNgungCuon(chuNhe.current, () => setNhe(mucMay === 'nhe')); }, [mucMay]);
-  const dong = muaVe === 'dong', bac = nhe ? 3 : bac0, tinh = giam || dungYen || bac >= 3;
+  const dong = muaVe === 'dong', /* 3 = chỉ đống tuyết tĩnh */ bac = nhe ? 3 : 0, tinh = giam || dungYen || bac >= 3;
   useEffect(() => {
     if (!dong) return;
-    return chayTuyetDong({ le, toi, tinh, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan || usePreferencesStore.getState().hienTroLy === false, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho, baoBac: haThem });
-  }, [dong, le, toi, tinh, haThem]);
+    return chayTuyetDong({ le, toi, tinh, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan || usePreferencesStore.getState().hienTroLy === false, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho });
+  }, [dong, le, toi, tinh]);
 
   // Xe tuần lộc: lần đầu sau 6 giây, rồi mỗi 50–80 giây.
   useEffect(() => {

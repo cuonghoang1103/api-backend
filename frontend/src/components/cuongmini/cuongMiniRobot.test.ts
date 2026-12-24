@@ -5,7 +5,7 @@ import { it } from 'node:test';
 import { DANG, KICH_BAN, TAM_VOI, TAY, TRANG_THAI, canhTay, daiKichBan, moiDang, vai } from './dang';
 import { chonMat, chonViec, huongNhin, nghiGiua, trangEm, viecKhiBam } from './dieuKhienRobot';
 import { NGU_SAU, laCamOn, laKhuya } from './giacQuan';
-import { cuonGiat, docLuu, mucTheoKhung, mucTheoMay } from './mucMay';
+import { GIAT_LIEN, cuonGiat, demGiat, quyetMuc } from './mucMay';
 
 const css = fs.readFileSync(new URL('./cuongMiniRobot.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const hinh = fs.readFileSync(new URL('./hinhRobot.tsx', import.meta.url), 'utf8');
@@ -24,13 +24,13 @@ it('nhận ra lời cảm ơn và giờ khuya', () => {
   for (const s of ['cảm ơn bạn', 'Cám ơn nhé', 'cam on nha', 'ok thanks!', 'Thank you', 'tks']) assert.ok(laCamOn(s), s); for (const s of ['camera on hay off', 'Giải thích giúp mình', 'thankful là gì']) assert.ok(!laCamOn(s), s);
   const g = (h: number) => laKhuya(new Date(2026, 11, 24, h, 30)); assert.deepEqual([22, 23, 0, 4, 5, 12].map(g), [false, true, true, true, false, false]);
 });
-it('máy yếu thì xuống mức nhẹ: theo cấu hình và theo khung hình đo được', () => {
-  assert.equal(mucTheoMay({ hardwareConcurrency: 4 }), 'nhe'); assert.equal(mucTheoMay({ hardwareConcurrency: 8, deviceMemory: 4 }), 'nhe'); assert.equal(mucTheoMay({ connection: { saveData: true } }), 'nhe'); assert.equal(mucTheoMay({ hardwareConcurrency: 10, deviceMemory: 8 }), 'du');
-  assert.equal(mucTheoKhung(Array(90).fill(16.7)), 'du'); assert.equal(mucTheoKhung(Array(45).fill(33)), 'nhe'); assert.equal(mucTheoKhung([...Array(40).fill(16.7), ...Array(8).fill(80)]), 'nhe'); assert.equal(mucTheoKhung([]), 'du');
+it('mặc định đủ hiệu ứng cho mọi máy; người dùng chọn thì theo họ, kể cả khi phiên này đã bị hạ', () => {
+  assert.equal(quyetMuc(null, null), 'du'); assert.equal(quyetMuc(null, 'nhe'), 'nhe'); assert.equal(quyetMuc('du', 'nhe'), 'du'); assert.equal(quyetMuc('nhe', null), 'nhe');
+  const ma = fs.readFileSync(new URL('./mucMay.ts', import.meta.url), 'utf8'); assert.doesNotMatch(ma, /hardwareConcurrency|deviceMemory|saveData/);
 });
-it('đo lúc cuộn: giật liên tục mới hạ mức; lần đo chỉ nhớ một ngày', () => {
-  assert.ok(!cuonGiat(Array(40).fill(8.3))); assert.ok(!cuonGiat([...Array(39).fill(16.7), 40])); assert.ok(cuonGiat([...Array(30).fill(16.7), 33, 33, 33])); assert.ok(!cuonGiat([40, 40]));
-  const t = 1_800_000_000_000; assert.equal(docLuu(`nhe|${t}`, t + 3600_000), 'nhe'); assert.equal(docLuu(`nhe|${t}`, t + 25 * 3600_000), null); assert.equal(docLuu('rác', t), null); assert.equal(docLuu(null, t), null);
+it('phao cứu: giật thật, nhiều đoạn cuộn liền nhau mới hạ; một đoạn êm là đếm lại', () => {
+  const em = Array(40).fill(16.7), giat = [...Array(30).fill(16.7), ...Array(8).fill(40)]; assert.ok(!cuonGiat(em)); assert.ok(!cuonGiat([...Array(37).fill(16.7), 33, 33, 33])); assert.ok(cuonGiat(giat)); assert.ok(!cuonGiat([40, 40]));
+  assert.equal([giat, giat, em, giat, giat].reduce(demGiat, 0), 2); assert.equal([giat, giat, [40], giat].reduce(demGiat, 0), GIAT_LIEN);
 });
 it('mắt nhìn theo chuột trong khoảng nhỏ, xa quá thì nhìn thẳng', () => { assert.deepEqual(huongNhin(2000, 0), [0, 0]); const [x, y] = huongNhin(300, -300); assert.ok(x > 0 && x <= 3 && y < 0 && y >= -2.1); });
 it('tay luôn với tới: từ vai tới bàn tay không quá tầm, mọi dáng; hình chỉ vẽ trong khung', () => {

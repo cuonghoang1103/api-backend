@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { useTranslation } from '@/context/LocaleContext';
 import { CAC_LUA_CHON, TEN_LUA_CHON, laLe, type LuaChon } from '@/lib/chuDeMua/leHoi';
-import { datLuaChon, useChuDeMua, useDomChuDe, useLuaChon, useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
+import { datLuaChon, useChuDeMua, useDomChuDe, useLuaChon, useMucHieuUng, useTrangThaiNut } from '@/lib/chuDeMua/useChuDeMua';
 import type { MucHieuUng } from '@/lib/chuDeMua/mucHieuUng';
 import AnhChuDe from './AnhChuDe';
 import s from './bangChon.module.css';
@@ -22,7 +22,7 @@ function The({ l, chon, toi, en, khoa }: { l: LuaChon; chon: boolean; toi: boole
   return <button type="button" role="radio" aria-checked={chon} disabled={khoa} className={s.the} title={t.moTa[en]} onClick={() => datLuaChon(l)}><span className={s.anh}><AnhChuDe chon={l} toi={toi} /></span><span className={s.ten}>{t.ten[en]}</span><span className={s.mo}>{t.moTa[en]}</span></button>;
 }
 export function LuoiChuDe() {
-  const en = useTranslation().locale === 'vi' ? 'vi' : 'en', t = CHU[en], dang = useLuaChon(), { toi, yen } = useDomChuDe(), { epBoiAdmin } = useChuDeMua(), { muc, datMuc } = useMucHieuUng();
+  const en = useTranslation().locale === 'vi' ? 'vi' : 'en', t = CHU[en], dang = useLuaChon(), { toi, yen } = useDomChuDe(), { epBoiAdmin } = useChuDeMua(), { muc: mucChon, datMuc } = useMucHieuUng(), /* web vừa tự hạ thì bảng cũng hiện Nhẹ, đúng như đang chạy */ muc = useTrangThaiNut() === 'nheTuDong' ? 'nhe' : mucChon;
   const chung = CAC_LUA_CHON.slice(0, 2), mua = CAC_LUA_CHON.slice(2).filter((l) => !laLe(l)), le = CAC_LUA_CHON.filter(laLe);
   const nhom = (ten: string | null, ds: readonly LuaChon[]) => <>{ten && <h3 className={s.nhom}>{ten}</h3>}<div className={s.luoi}>{ds.map((l) => <The key={l} l={l} chon={dang === l} toi={toi} en={en} khoa={epBoiAdmin} />)}</div></>;
   return (

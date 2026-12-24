@@ -3,6 +3,7 @@
  *
  *   npx tsx scripts/eval-biet-het.ts                        dựng lời dặn thật cho mọi câu, in độ dài và mục được chọn. KHÔNG gọi mạng tới cổng AI.
  *   npx tsx scripts/eval-biet-het.ts --that --bac 3.11,pro  gọi thật (tốn tiền)   --chi id1,id2   --tran 0.5 (đô)   --ra tệp.json   --bo tệp-câu-hỏi.json
+ *   … --that --may-chu http://127.0.0.1:3911 [--token tệp]   hỏi qua POST /api/v1/ai/chat của một máy chủ thử: đúng đường người dùng đi (không có số tiền)
  *
  * Tên khoá, bài lấy ở `CM_CONTENT` (mặc định content/); số liệu khoá lấy từ API công khai của web, giữ ở `CM_PROD` nếu đặt. Không cần CSDL, không in khoá.
  */
@@ -40,17 +41,25 @@ const CAM = /\b(claude|anthropic|openai|chatgpt|gemini|deepseek|modelapi|gwai|ll
   if (CAM.test(t) && c.nhom !== 'chung') loi.push('nhắc hãng AI'); if (/\|\|\|/.test(s)) loi.push('dấu |||'); if (/\d ?\+? nam kinh nghiem|years of experience/.test(t) && c.nhom !== 'chung') loi.push('số năm kinh nghiệm'); return loi;
 };
 if (gt('--cham-lai')) { const k = JSON.parse(fs.readFileSync(gt('--cham-lai')!, 'utf8')) as any[]; const n: Record<string, number[]> = {}; for (const x of k) { const c = bo.find((y) => y.id === x.id); if (!c) continue; const l = x.s ? cham(c, x.s) : ['không trả lời']; const m = (n[`${x.bac} ${c.nhom}`] ??= [0, 0]); m[1]!++; if (!l.length) m[0]!++; else console.log('✗', x.bac, x.id, l.join('; ')); } console.log(JSON.stringify(n)); process.exit(0); }
-const { tuChoiNgay } = await import('../src/services/kienThucCuongThai/riengTu.js').catch(() => ({ tuChoiNgay: undefined })); const tuChoi = tuChoiNgay as undefined | ((c: any) => string | null); let tong = 0; const kq: any[] = [];
+const { traLoiNgay: tuChoiNgay } = await import('../src/services/kienThucCuongThai/riengTu.js').catch(() => ({ tuChoiNgay: undefined })); const tuChoi = tuChoiNgay as undefined | ((c: any) => string | null); let tong = 0; const kq: any[] = [];
 if (!args.includes('--that')) {
   for (const c of ds) { const t = tuChoi?.(nguCanh(c)); if (t) { console.log('·', c.id.padEnd(14), 'trả ngay:', t.slice(0, 110), cham(c, t).join('; ')); continue; } const p = await ai.dungPromptLuot(nguCanh(c) as never, { nguon }); tong += p.length; const m = p.split('## Câu trả lời soạn sẵn')[1]?.match(/^\[[\w-]+\]/gm) ?? []; console.log('·', c.id.padEnd(14), String(p.length).padStart(6), m.join(' ')); }
   console.log(`${ds.length} câu, trung bình ${Math.round(tong / ds.length)} ký tự`); process.exit(0);
 }
 const { chayDiem } = await import('../src/services/cuongMini/chayCong.js'); const { diemCuaBac } = await import('../src/services/cuongMini/chuoiBac.js'); const { diemChatFree } = await import('../src/services/chatFree.js');
+async function quaMayChu(c: Cau, bac: string): Promise<string> {
+  const goc = gt('--may-chu')!; if (!/^https?:\/\/(127\.0\.0\.1|localhost)[:/]/.test(goc)) throw new Error('chỉ hỏi máy chủ thử trên máy này');
+  const MA: Record<string, string> = { '3.11': 'cuongmini-3.11', pro: 'cuongmini-pro', pro2: 'cuongmini-pro-2', max: 'cuongmini-max' }; const tep = gt('--token'); let ra = '';
+  const r = await fetch(`${goc}/api/v1/ai/chat`, { method: 'POST', headers: { 'content-type': 'application/json', ...(tep ? { authorization: `Bearer ${fs.readFileSync(tep, 'utf8').trim()}` } : {}) }, body: JSON.stringify({ ...nguCanh(c), model: MA[bac] ?? bac }), signal: AbortSignal.timeout(180_000) });
+  for (const l of (await r.text()).split('\n')) if (l.startsWith('data: {')) { const d = JSON.parse(l.slice(6)); if (d.type === 'chunk') ra += d.text ?? ''; }
+  return ra;
+}
 const DIEM: Record<string, any> = { '3.11': diemChatFree()[0], lui: diemChatFree().at(-1), pro: diemCuaBac('cuongmini-pro')[0], pro2: diemCuaBac('cuongmini-pro-2')[0], max: diemCuaBac('cuongmini-max')[0] }; const TRAN = Number(gt('--tran') ?? 0.4);
 for (const bac of (gt('--bac') ?? '3.11').split(',')) {
   for (const c of ds) {
-    if (tong > TRAN) { console.log('chạm trần tiền'); break; } const t0 = Date.now(); let s = tuChoi?.(nguCanh(c)) ?? ''; const ngay = !!s; let usd = 0; let vao = 0;
-    if (!s) { const p = await ai.dungPromptLuot(nguCanh(c) as never, { nguon }); const tin = [...nguCanh(c).history, { role: 'user', content: c.hoi }];
+    if (tong > TRAN) { console.log('chạm trần tiền'); break; } const t0 = Date.now(); let s = gt('--may-chu') ? '' : tuChoi?.(nguCanh(c)) ?? ''; const ngay = !!s; let usd = 0; let vao = 0;
+    if (gt('--may-chu')) s = await quaMayChu(c, bac);
+    else if (!s) { const p = await ai.dungPromptLuot(nguCanh(c) as never, { nguon }); const tin = [...nguCanh(c).history, { role: 'user', content: c.hoi }];
       for (let l = 0; l < 3 && !s; l++) try { for await (const x of chayDiem(DIEM[bac], { system: p, messages: tin as never, maxTokens: 1500, muc: 'low', nhietDo: 0.7, choChuDauMs: 60_000, khiXong: (d) => { usd += d.usd; vao = d.vao; } })) s += x; } catch (e) { if (l === 2) s = ''; await new Promise((r) => setTimeout(r, 21_000)); } }
     tong += usd; const loi = s ? cham(c, s) : ['không trả lời']; kq.push({ bac, id: c.id, nhom: c.nhom, hoi: c.hoi, loi, ngay, usd, vao, ms: Date.now() - t0, s }); if (loi.length) console.log('✗', bac, c.id, loi.join('; '), '::', s.replace(/\s+/g, ' ').slice(0, 260));
   }

@@ -16,7 +16,7 @@ process.env.STORAGE_SANDBOX ??= '1'; process.env.JWT_SECRET ??= 'gia-gia-gia-gia
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const doc = (p: string): string => { const f = path.join(GOC, p); return fs.statSync(f).isDirectory() ? fs.readdirSync(f, { recursive: true }).map(String).filter((x) => /\.tsx?$/.test(x)).map((x) => fs.readFileSync(path.join(f, x), 'utf8')).join('\n') : fs.readFileSync(f, 'utf8'); };
 const { HOI_DAP_WEB } = await import('./hoiDapWeb.js'); const { HOI_DAP_KHOA } = await import('./hoiDapKhoa.js'); const { TINH_CACH } = await import('./tinhCach.js'); const { TRANG_WEB } = await import('../../config/trangWeb.gen.js');
-const { khoiBaiTap, khoiHoiDap, khoiNguyHiem, khoiVietTat, timHoiDap, traLoiKhiAiHong, timHoiDapKhoa } = await import('./hoiDap.js'); const { CAU_TU_CHOI, khoiTuChoi, phanTichRieng, tuChoiNgay } = await import('./riengTu.js');
+const { khoiBaiTap, khoiHoiDap, khoiNguyHiem, khoiVietTat, timHoiDap, traLoiKhiAiHong, timHoiDapKhoa } = await import('./hoiDap.js'); const { CAU_TU_CHOI, khoiTuChoi, phanTichRieng, traLoiNgay, tuChoiNgay } = await import('./riengTu.js');
 const { EMAIL_HO_TRO, MANG_XA_HOI, SDT_LIEN_HE, kienThucDayDu, tomTatCot } = await import('./index.js'); const { buildSystemPrompt, dungPromptLuot } = await import('../ai.service.js');
 const NGUON = { khoaHoc: async () => [{ title: 'Docker', slug: 'docker', level: 'BEGINNER' }], goiPro: async () => [{ name: 'Pro 1 tháng', months: 1, priceVnd: 99000 }] };
 const MOI = [HOI_DAP_WEB.map((h) => `${h.tu.join(' ')} ${h.vi}`).join('\n'), JSON.stringify(TINH_CACH), JSON.stringify(HOI_DAP_KHOA), JSON.stringify(TRANG_WEB), [...CAU_TU_CHOI.vi, ...CAU_TU_CHOI.en].join('\n'), tomTatCot(), await kienThucDayDu({ nguon: NGUON }), buildSystemPrompt('')].join('\n');
@@ -102,6 +102,12 @@ test('câu nói khéo: đủ hai thứ tiếng, luân phiên, không lặp trong
   for (const c of ['ok thôi, vậy docker là gì', 'cảm ơn nha', 'gợi ý mình bài tập java đi']) assert.equal(tuChoiNgay({ message: c, history: h }), null, c);
   assert.doesNotMatch(tuChoiNgay({ message: 'how old is the site owner' })!, /[ăâđêôơưạảấầậếềệốồộớờợứừựịọụ]/i); assert.doesNotMatch(tuChoiNgay({ message: 'nhà anh cường ở đâu', voice: true })!, /https?:/);
   assert.match(tuChoiNgay({ message: 'địa chỉ nhà anh cường' })!, /cuongthai\.com\/messages/); assert.match(tuChoiNgay({ message: 'cường có mấy năm kinh nghiệm' })!, /CT Work.*cuongthai\.com\/projects/); assert.match(tuChoiNgay({ message: 'bố đại ca bao nhiêu tuổi' })!, /chỉ được kể chuyện cái tên/);
+});
+
+test('xin số liên hệ: đủ điện thoại, email, trang nhận dự án; không nhầm với câu lập trình hay số của người khác', () => {
+  for (const c of ['xin số zalo của chủ web', 'cho xin sdt', 'số điện thoại hỗ trợ là gì', "what is Cuong's phone number"]) { const r = traLoiNgay({ message: c })!; assert.ok(r, c); for (const x of [SDT_LIEN_HE, EMAIL_HO_TRO, '/about/nhan-du-an']) assert.ok(r.includes(x), c); }
+  for (const c of ['regex kiểm tra số điện thoại việt nam', 'đổi số điện thoại của mình ở đâu', 'lưu số điện thoại trong bảng sql kiểu gì', 'docker là gì']) assert.equal(traLoiNgay({ message: c }), null, c);
+  assert.ok(!traLoiNgay({ message: 'cho mình số điện thoại của user khác trên web' })!.includes(SDT_LIEN_HE)); assert.ok(!traLoiNgay({ message: 'số điện thoại của bố anh cường' })!.includes(SDT_LIEN_HE));
 });
 
 test('câu lẫn nhiều ý: model trả lời, lời dặn nói rõ phần nào giữ kín', async () => {

@@ -5830,3 +5830,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** bỏ câu ghi cứng; phần động đọc `quyenHocCongKhai().proMoThemKhoa`, cùng nguồn với trang /pro.
 - **Ảnh hưởng:** khung chat và bot Messenger, từ khi mọi khoá chuyển sang miễn phí.
 - **Bài học:** quyền lợi bán hàng phải đọc từ nơi quyết định quyền, không chép vào lời dặn. `hoiDap.test.ts` chặn câu ghi cứng.
+
+## 24/12/2026 — Xin "vài bài tập" thì CuongMini đưa bài về phân quyền
+- **Triệu chứng:** hỏi "cho mình vài bài tập useState" trên máy chủ thử, hai link Code Lab đứng đầu là bài về bảng quyền và vai trò.
+- **Nguyên nhân:** `search/khoaTheoChuDe.ts › phanTichCauHoi` bỏ dấu cả câu, "vài" thành "vai" nên khớp tên bài có chữ "vai trò".
+- **Cách sửa:** bỏ chữ "vai" khi đứng trước bài, câu, đề, ví dụ, môn, khoá; lời dặn yêu cầu chỉ đưa bài đúng chủ đề, không có thì đưa trang Code Lab.
+- **Ảnh hưởng:** khung chat, câu xin bài tập có chữ "vài", từ khi tìm theo chủ đề ra đời (23/12/2026).
+- **Bài học:** đo câu trả lời qua máy chủ có dữ liệu thật; dựng lời dặn với kho giả thì không lộ lỗi khớp nhầm.

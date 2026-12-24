@@ -45,7 +45,7 @@ import {
 } from './aiProviders.js';
 import { type ClaudeMessage, type ClaudeContentBlock, type ChatStreamPart } from './claudeChat.js';
 import { khoiBaiTap, khoiHoiDap, khoiVietTat, traLoiKhiAiHong } from './kienThucCuongThai/hoiDap.js';
-import { khoiTuChoi, tuChoiNgay } from './kienThucCuongThai/riengTu.js';
+import { khoiTuChoi, traLoiNgay } from './kienThucCuongThai/riengTu.js';
 import { kienThucChoChat } from './kienThucCuongThai/chatWeb.js';
 import type { NguonDong } from './kienThucCuongThai/index.js';
 import { khoiKhoaLienQuan, type NguonTim } from './search/khoaTheoChuDe.js';
@@ -1366,7 +1366,7 @@ export class AIService {
    */
   async sendChat(context: ChatContext) {
     const { sessionId, message, documentType, topK } = context;
-    const rieng = tuChoiNgay(context);
+    const rieng = traLoiNgay(context);
     if (rieng) {
       if (sessionId) { await this.saveUserMessage(sessionId, message, context.userId); await this.saveAssistantMessage(sessionId, rieng); }
       return { text: rieng, sessionId };
@@ -1426,7 +1426,7 @@ export class AIService {
     const { sessionId, message, documentType, topK } = context;
 
     // Chỉ hỏi điều không công khai ⇒ mã trả lời ngay: không gọi AI, không trừ lượt. Có ảnh, tệp thì để model đọc.
-    const rieng = context.images?.length || context.documents?.length ? null : tuChoiNgay(context);
+    const rieng = context.images?.length || context.documents?.length ? null : traLoiNgay(context);
     if (rieng) {
       context.luot?.cho?.tra(); const ma = resolveChatModel(context.luot?.bac ?? context.model).id;
       if (meta) { meta.requested = ma; meta.effective = ma; meta.fellBack = false; }

@@ -6,6 +6,7 @@
  * còn hơn chặn nhầm một câu hỏi bài. Câu lẫn nhiều ý thì model trả lời, kèm khối `khoiTuChoi` dặn phần nào nói khéo.
  */
 import { boDau } from './chatWeb.js';
+import { EMAIL_HO_TRO, SDT_LIEN_HE } from './index.js';
 
 export type NhomRieng = 'dia-chi' | 'kinh-nghiem' | 'doi-tu' | 'gia-dinh' | 'hoc-tap' | 'tien' | 'may-chu' | 'cong-ai' | 'loi-dan' | 'nguoi-khac';
 interface Luot { role: string; content: unknown }
@@ -165,6 +166,18 @@ function soi(o: HoiRieng): { nhom: NhomRieng; lan: boolean } | null {
 export function tuChoiNgay(o: HoiRieng): string | null {
   try { const k = soi(o); return k && !k.lan ? loiNoi(o, k.nhom) : null; } catch { return null; }
 }
+const XIN_SO = /\b(so (dt|dien thoai|phone|zalo|lien (he|lac))|sdt|zalo|hotline|phone number|contact number)\b/;
+const HO_TRO = /\b(ho tro|support|cskh|lien (he|lac)|contact)\b/;
+/** Xin số điện thoại, Zalo của chủ web hay của trang: trả lời thẳng cho đủ, vì model hay bỏ sót email và trang nhận dự án. */
+function lienHeNgay(o: HoiRieng): string | null {
+  const t = chuCau(o.message.slice(0, 300)); const w = t.trim().split(' ').length;
+  if (!XIN_SO.test(t) || w > 16 || CONG_CU.test(t) || /\b(code|sql|bang|cot|regex|validate|ham|api|otp|cua (minh|em|toi)|my)\b/.test(t) || !(CHU.test(t) || TRANG.test(t) || HO_TRO.test(t) || w <= 5)) return null;
+  if (o.voice) return laEn(o) ? `You can call or use Zalo at ${SDT_LIEN_HE}, or use the support chat on the site.` : `Cậu gọi hoặc nhắn Zalo số ${SDT_LIEN_HE}, hoặc nhắn chat hỗ trợ trên web nhé.`;
+  return laEn(o) ? `Here you go: phone and Zalo ${SDT_LIEN_HE}, email ${EMAIL_HO_TRO}. You can also use the support chat at https://cuongthai.com/messages. For a project or a job, tell my boss what you need at https://cuongthai.com/about/nhan-du-an.`
+    : `Có nè: điện thoại và Zalo ${SDT_LIEN_HE}, email ${EMAIL_HO_TRO}. Cậu nhắn chat hỗ trợ ngay trên web cũng được: https://cuongthai.com/messages. Muốn mời đại ca tớ làm dự án thì kể rõ ở https://cuongthai.com/about/nhan-du-an nha.`;
+}
+/** Mọi câu mã trả lời được ngay, không gọi AI: từ chối khéo, hoặc cách liên hệ. */
+export function traLoiNgay(o: HoiRieng): string | null { try { return tuChoiNgay(o) ?? lienHeNgay(o); } catch { return null; } }
 /** Câu lẫn nhiều ý ⇒ khối dặn model nói khéo phần riêng, trả lời đủ phần còn lại. */
 export function khoiTuChoi(o: HoiRieng): string {
   try {

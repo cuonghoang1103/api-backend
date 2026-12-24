@@ -26,6 +26,7 @@ import {
   FileText, ExternalLink, Download, Youtube, ChevronRight,
 } from 'lucide-react';
 import type { CodeExercise } from '@/types/code-lab';
+import { ChuCoMa } from './ChuCoMa';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { pickLang } from '@/lib/utils';
 import { DIFF_UI } from '@/lib/codelabUi';
@@ -201,7 +202,7 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
           <section className="cl-pcard-sec">
             <h3 className="cl-pcard-h"><ListChecks size={14} /> Ràng buộc</h3>
             <ul className="cl-constraints">
-              {constraints.map((c, i) => <li key={i}>{c}</li>)}
+              {constraints.map((c, i) => <li key={i}><ChuCoMa chu={c} /></li>)}
             </ul>
           </section>
         )}
@@ -229,7 +230,7 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
               {hints.map((h, i) => (
                 <details key={i} className="cl-hint">
                   <summary><Lightbulb size={13} /> Gợi ý {i + 1}<ChevronRight size={14} className="cl-caret ml-auto" /></summary>
-                  <p>{h}</p>
+                  <p><ChuCoMa chu={h} /></p>
                 </details>
               ))}
             </div>

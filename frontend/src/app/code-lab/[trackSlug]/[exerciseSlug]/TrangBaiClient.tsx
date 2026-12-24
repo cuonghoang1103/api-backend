@@ -51,6 +51,7 @@ import { Workspace, flavorFor } from '@/components/code-lab/Workspace';
 import { AiExplain } from '@/components/code-lab/AiExplain';
 import { CoachPanel } from '@/components/code-lab/CoachPanel';
 import { ProblemCard } from '@/components/code-lab/ProblemCard';
+import { ChuCoMa } from '@/components/code-lab/ChuCoMa';
 import { SolutionPanel } from '@/components/code-lab/SolutionPanel';
 import { BanIn, laDeLon } from '@/components/code-lab/BanIn';
 import { TomTatLuotNop, dinhDangMs } from '@/components/code-lab/LuotNopTomTat';
@@ -683,7 +684,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
                   {hints.map((h, i) => (
                     <li key={i} data-open={i < goiYMo ? 'true' : undefined}>
                       <div className="cl-hint-step-h"><span>Gợi ý {i + 1}</span>{i >= goiYMo && <Lock size={12} />}</div>
-                      {i < goiYMo ? <p>{h}</p> : i === goiYMo ? (
+                      {i < goiYMo ? <p><ChuCoMa chu={h} /></p> : i === goiYMo ? (
                         <button type="button" className="cl-btn cl-btn-ghost" onClick={() => setGoiYMo(i + 1)}><Lightbulb size={14} /> Mở gợi ý {i + 1}</button>
                       ) : null}
                     </li>

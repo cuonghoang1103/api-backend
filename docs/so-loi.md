@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Code Lab — gợi ý hiện nguyên chữ `<code>` (GOIYMA2412)
+- **Triệu chứng:** khoảng 1.100 gợi ý ở tám bộ đề (Node.js, DSA, Python, PostgreSQL, RAG, FDE…) và 67 dòng ràng buộc in cả thẻ `<code>` ra màn hình.
+- **Nguyên nhân:** `ProblemCard.tsx` và `TrangBaiClient.tsx` in gợi ý như chữ thường, trong khi người soạn viết theo kiểu HTML như phần đề.
+- **Cách sửa:** `tachChuCoMa.ts` tách đúng cặp `<code>` thành phần tử, không chèn HTML; thẻ thật trong gợi ý của đề React và HTML vẫn là chữ. Test quét mọi gợi ý trong kho.
+- **Ảnh hưởng:** ai mở gợi ý ở tám bộ đó.
+- **Bài học:** ô nào là chữ, ô nào là HTML phải được kiểm từ dữ liệu; mở thử một đề bằng mắt là thấy ngay.
+
 ### 24/12/2026 — Trang chủ — cuộn khựng ở máy yếu, có khung 324 ms (LANGCUON2412)
 - **Triệu chứng:** CPU chậm 4 lần, 7% số khung dài hơn 25 ms dù tắt tuyết và robot, một khung 324 ms ngay lúc bắt đầu cuộn.
 - **Nguyên nhân:** làng pixel (`agentWorld/AgentScene.tsx`) dựng cảnh chừng 600 phần tử đúng lúc người xem cuộn tới gần (150 tới 200 ms dàn trang), rồi lúc đi ngang thì nhân vật đi, gõ mã và hoạt hình bắt tính lại kiểu 300 tới 1.500 phần tử mỗi khung: 34 trong 45 khung chậm. Luật `body:has(...)`, `html:has(...)` làm mỗi lần tính lại lan ra cả trang. Lớp tuyết chuẩn bị thẻ lúc rảnh đọc và ghi xen nhau, 77 tới 123 ms một mạch (`dieuKhien.ts › chuanBi`).

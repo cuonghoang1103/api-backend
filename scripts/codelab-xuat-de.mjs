@@ -17,6 +17,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { loiChuCuaDe } from './lib/codelab-so-vi-du.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dungBanIn, dungDemoReact, thangDiemTu } from '../content/codelab/_chung/deLon.mjs';
 
@@ -168,6 +169,7 @@ function kiemTruong(ex) {
     for (const k of tj.kiem || []) if (k.nhom && !ma.has(k.nhom)) loi.push(`kiểm "${k.moTa}" gắn nhóm lạ ${k.nhom}`);
   }
   if (ex.kind !== 'practice' && !ex.problemHtmlVi) loi.push('đề lớn nên có bản Tiếng Việt (banIn {en, vi})');
+  loi.push(...loiChuCuaDe(ex));
   return loi;
 }
 

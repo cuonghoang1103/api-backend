@@ -3,13 +3,14 @@
  * đếm không (WEB-66). Dùng đúng hàm trang web dùng: frontend/src/lib/danhSoChuong.ts.
  *
  *   npx tsx scripts/courses-ra-so-chuong.mjs            # nội dung trong repo
- *   npx tsx scripts/courses-ra-so-chuong.mjs --web      # khoá đang chạy trên web (API công khai, chỉ đọc)
+ *   npx tsx scripts/courses-ra-so-chuong.mjs --web      # khoá đang chạy trên web (chỉ đọc, khoảng 110 lượt, 2,5 giây một lượt, gặp 429 là dừng)
  * Thoát 1 khi có khoá trùng số chương hoặc lệch số bài.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ganMuc0Flm } from './lib/academy-muc0-flm.mjs';
+import { DungRa, taoGoiWeb } from './lib/goi-web.mjs';
 import { danhSoChuong, demBai, viTriBai } from '../frontend/src/lib/danhSoChuong.ts';
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,15 +50,12 @@ export async function docRepo() {
 }
 
 async function docWeb(goc) {
-  const lay = async (u) => { const r = await fetch(`${goc}/api/v1${u}`, { headers: { 'user-agent': 'courses-ra-so-chuong' } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return (await r.json()).data; };
-  const hong = []; const ra = new Map(); const nghi = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const lay = taoGoiWeb(`${goc}/api/v1`); const hong = []; const ra = new Map(); const thu = async (ten, viec) => { try { await viec(); } catch (e) { if (e instanceof DungRa) throw e; hong.push(`${ten}: ${e.message}`); } };
   const them = (c) => ra.set(c.slug, { ten: c.courseCode ? `${c.courseCode} (${c.slug})` : c.slug, tong: c.soBaiDuKien != null ? null : c.totalLessons, chuong: c.sections ?? [] });
-  for (const ky of await lay('/academy/semesters')) { try { (await lay(`/courses/semester/${ky.id}`)).forEach(them); } catch (e) { hong.push(`kỳ ${ky.name}: ${e.message}`); } await nghi(1000); }      // Academy: mỗi kỳ một lời gọi, có sẵn chương và bài
-  for (const { slug } of await lay('/courses?limit=100')) {
-    if (ra.has(slug)) continue;
-    try { them(await lay(`/courses/${encodeURIComponent(slug)}`)); } catch (e) { hong.push(`${slug}: ${e.message}`); }
-    await nghi(300);
-  }
+  try {
+    for (const ky of await lay('/academy/semesters')) await thu(`kỳ ${ky.name}`, async () => (await lay(`/courses/semester/${ky.id}`)).forEach(them));      // Academy: mỗi kỳ một lượt, có sẵn chương và bài
+    for (const { slug } of await lay('/courses?limit=100')) if (!ra.has(slug)) await thu(slug, async () => them(await lay(`/courses/${encodeURIComponent(slug)}`)));
+  } catch (e) { if (!(e instanceof DungRa)) throw e; hong.push(e.message); }
   return { ra: [...ra.values()], hong };
 }
 

@@ -47,6 +47,20 @@
 - **Ảnh hưởng:** một cảnh của CKA 7.1; lời đọc vẫn đúng. Bốn tập mở đầu Python, RAG chưa lên web thì viết lại hẳn.
 - **Bài học:** phép kiểm phải nhìn như mắt người (hỏi "điểm này đang thấy phần tử nào"), không chỉ so toạ độ các hộp.
 
+### 24/12/2026 — Hạ tầng — kịch bản rà làm nghẽn mạng nhà, web báo 429 (RAWEB2412)
+- **Triệu chứng:** từ 12:29 trang nhạc không phát được, app CT Lồng Tiếng và Code Lab báo "thử lại sau".
+- **Nguyên nhân:** agent tải chi tiết từng đề Code Lab bằng hai luồng, nghỉ 0,25 giây, chạm trần 2.000 lượt trong 15 phút của `gioiHanChung.ts`; gặp 429 còn chờ rồi thử tiếp nên kéo dài thêm.
+- **Cách sửa:** `scripts/lib/goi-web.mjs`: 2,5 giây một lượt, tối đa 300 lượt, gặp 429 là dừng hẳn. Hai kịch bản rà `--web` đi qua đó, có `--luu` và `--tu` để dùng lại bản đã tải.
+- **Ảnh hưởng:** người dùng cùng mạng với máy chạy kịch bản, khoảng 15 phút.
+- **Bài học:** đọc giới hạn của máy chủ trước khi viết vòng lặp gọi nó; API danh sách trả 100 đề một lượt, không cần gọi từng đề.
+
+### 24/12/2026 — Code Lab — lời máy sinh đề tự nói lọt vào đề (LOIMAY2412)
+- **Triệu chứng:** 93 đề trên web còn nguyên câu như "Wait, let me recalculate", "I give up on trying to match the expected output", phần lớn kèm đáp án sai.
+- **Nguyên nhân:** `codelab-bulk-gen.mjs` ghi thẳng đề máy sinh vào CSDL; không bước nào đọc lại chữ.
+- **Cách sửa:** viết lại chữ của 96 đề, mỗi đáp án do mã trong `scripts/codelab-giai/` tính ra, áp qua `_sua-vi-du.json` lúc deploy. Đề mà lời đề tự mâu thuẫn ghi ở `content/codelab/_de-mau-thuan.json`, chờ quyết định. Chốt `loiChuCuaDe` đặt ở mọi kịch bản sinh và nạp đề.
+- **Ảnh hưởng:** 7.471 đề chỉ có trong CSDL đã quét đề bài, ví dụ, gợi ý, chú thích mã mẫu. Lời giải bị khoá nên chưa quét.
+- **Bài học:** chữ máy sinh phải qua một phép kiểm trước khi vào CSDL; sửa sau tốn gấp nhiều lần.
+
 ### 24/12/2026 — Ngoại ngữ — màn chào mỗi ngày khó đọc: tuyết rơi đè lên chữ, câu Nhật tách "今日" và "も" (CHAOKHODOC2412)
 - **Triệu chứng:** ảnh chủ web chụp: hạt tuyết bay trên chữ, trang phía sau lộ mờ qua nền, dòng thứ hai bắt đầu bằng trợ từ も.
 - **Nguyên nhân:** lớp mùa vẽ trên `document.body` nên nằm trên hộp thoại đặt trong khung của khoá; nền chào chỉ đục 72 tới 86% cộng `backdrop-filter`; trình duyệt ngắt chữ Nhật ở bất kỳ ký tự nào.

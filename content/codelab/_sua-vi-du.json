@@ -720,6 +720,2227 @@
    "truong": "explanation",
    "cu": "In the test 'shouldFetchOrdersWithFullGraphInSingleQuery', verify that fetching 5 orders with full details (customer + items + products) executes exactly 1 SQL query. Without @EntityGraph, the same operation would execute 1 + 5 + (5*3) + (5*3*1) = 26 queries assuming each order has 3 items with 1 product each.",
    "moi": "In the test 'shouldFetchOrdersWithFullGraphInSingleQuery', verify that fetching 5 orders with full details (customer + items + products) executes exactly 1 SQL query. Without @EntityGraph, the same operation would execute 1 + 5 + (5*3) + (5*3*1) = 36 queries assuming each order has 3 items with 1 product each."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "build-a-stock-portfolio-analyzer-with-flow-transformation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "ALERT: AAPL +1.67% at $152.50 (below threshold)\nALERT: GOOGL +1.79% at $2850.00 (below threshold)\nALERT: TSLA -0.71% at $695.00 (within bounds)\nPortfolio Value: $35,225.00",
+   "moi": "ALERT: AAPL +1.67% at $152.50 (below threshold)\nALERT: GOOGL +1.79% at $2850.00 (below threshold)\nALERT: TSLA -0.71% at $695.00 (within bounds)\nPortfolio Value: $26,200.00"
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "build-a-stock-portfolio-analyzer-with-flow-transformation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "AAPL and GOOGL gains are below 2% threshold, TSLA loss is within bounds (-5% to +infinity). Portfolio combines 10*AAPL + 5*GOOGL + 15*TSLA.",
+   "moi": "AAPL and GOOGL gains are below the 2% threshold, and the TSLA loss is smaller than 5%. Portfolio: 10*152.50 + 5*2850 + 15*695 = 1525 + 14250 + 10425 = 26200."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "build-a-stock-portfolio-analyzer-with-flow-transformation",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "ALERT: AAPL +4.00% at $156.00 (GAIN threshold exceeded!)\nALERT: TSLA -2.00% at $686.00 (at max loss threshold)\nPortfolio Value: $45,500.00",
+   "moi": "ALERT: AAPL +4.00% at $156.00 (GAIN threshold exceeded!)\nALERT: TSLA -2.00% at $686.00 (at max loss threshold)\nPortfolio Value: $49,900.00"
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "build-a-stock-portfolio-analyzer-with-flow-transformation",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "AAPL exceeds 3% gain threshold, TSLA exactly hits -2% max loss. Both trigger alerts. Portfolio: 100*156 + 50*686 = 15600 + 34300 = 49900... wait, recalculating: 100*156=15600, 50*686=34300, total=49900... I said 45500, that's wrong. Let's use AAPL=100, TSLA=20: 100*156=15600, 20*686=13720, total=29320.",
+   "moi": "AAPL exceeds the 3% gain threshold, TSLA exactly hits the -2% max loss. Both trigger alerts. Portfolio: 100*156 + 50*686 = 15600 + 34300 = 49900."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "implement-deterministic-cohort-based-gradual-rollout",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "cohortIndex=67, isEnabled=false (67 >= 75)",
+   "moi": "cohortIndex=67, isEnabled=true (67 < 75)"
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "implement-deterministic-cohort-based-gradual-rollout",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Same user still gets cohort 67. With 75% rollout, cohorts 0-74 should see the feature, but 67 is included. Wait, let me recalculate - if cohorts 0-74 are enabled (75 total), then cohort 67 IS in that range, so it should be enabled. Actually, the logic is: isEnabled = cohortIndex < rolloutPercentage, so 67 < 75 = true.",
+   "moi": "The same user still gets cohort 67. A 75% rollout enables cohorts 0 to 74, and 67 < 75, so the feature is now on."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "process-inventory-stock-and-generate-restock-report",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "LOW STOCK PRODUCTS\n- Headphones (Electronics): 2 units\n- Keyboard (Electronics): 3 units\n- Textbook (Books): 1 units\n\nINVENTORY VALUE BY CATEGORY\nBooks: $1619.84\nElectronics: $5727.26\n\nMOST EXPENSIVE BY CATEGORY\nBooks: Textbook ($89.99)\nElectronics: Laptop ($999.99)",
+   "moi": "LOW STOCK PRODUCTS\n- Headphones (Electronics): 2 units\n- Keyboard (Electronics): 3 units\n- Textbook (Books): 1 units\n\nINVENTORY VALUE BY CATEGORY\nBooks: $839.49\nElectronics: $5309.90\n\nMOST EXPENSIVE BY CATEGORY\nBooks: Textbook ($89.99)\nElectronics: Laptop ($999.99)"
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "process-inventory-stock-and-generate-restock-report",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Headphones (2), Keyboard (3) are below Electronics threshold of 5. Textbook (1) is below Books threshold of 10. Laptop is excluded from low-stock. Total values calculated: Books (14.99*50 + 89.99*1 = 839.44 + 89.99 = 929.43) wait that's wrong... Electronics: 999.99*5 + 79.99*2 + 49.99*3 = 4999.95 + 159.98 + 149.97 = 5309.90. Books: 14.99*50 + 89.99*1 = 749.50 + 89.99 = 839.49. Most expensive: Laptop for Electronics, Textbook for Books.",
+   "moi": "Headphones (2) and Keyboard (3) are below the Electronics threshold of 5. Textbook (1) is below the Books threshold of 10. Laptop has exactly 5, which is not below 5, so it is not low stock. Electronics: 999.99*5 + 79.99*2 + 49.99*3 = 4999.95 + 159.98 + 149.97 = 5309.90. Books: 14.99*50 + 89.99*1 = 749.50 + 89.99 = 839.49. Most expensive: Laptop for Electronics, Textbook for Books."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "process-inventory-stock-and-generate-restock-report",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "LOW STOCK PRODUCTS\n- Banana (Produce): 5 units\n- Orange (Produce): 0 units\n\nINVENTORY VALUE BY CATEGORY\nProduce: $53.00\n\nMOST EXPENSIVE BY CATEGORY\nProduce: Orange ($0.60)",
+   "moi": "LOW STOCK PRODUCTS\n- Banana (Produce): 5 units\n- Orange (Produce): 0 units\n\nINVENTORY VALUE BY CATEGORY\nProduce: $51.50\n\nMOST EXPENSIVE BY CATEGORY\nProduce: Orange ($0.60)"
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "56666666\n10\n555555",
+   "moi": "56666666\n10\n666672"
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "timestamp 1700000000 / 30 = 56666666.666..., floor = 56666666. Seconds remaining: 30 - (1700000000 mod 30) = 30 - 10 = 20 seconds. Mock TOTP: (56666666 + 6) mod 1000000 = 56666672 mod 1000000 = 666672, formatted as '666672'.",
+   "moi": "1700000000 / 30 = 56666666.67, so the time step is 56666666. 1700000000 mod 30 = 20, so 10 seconds remain. Mock TOTP, taking the hash of a number as the number itself and a 6-character secret: (56666666 + 6) mod 1000000 gives 666672."
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "53648304\n0\n333334",
+   "moi": "53648640\n0\n648646"
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "timestamp 1609459200 / 30 = 53648304.0, exact division. Seconds remaining = 0. Mock TOTP: (53648304 + 6) mod 1000000 = 53648310 mod 1000000 = 648310. Wait, recalculating: (53648304 + 6) = 53648310, mod 1000000 = 648310. Formatted as '648310'.",
+   "moi": "1609459200 / 30 = 53648640 exactly. The timestamp sits on a step boundary, so 0 seconds remain. Mock TOTP, taking the hash of a number as the number itself and a 6-character secret: (53648640 + 6) mod 1000000 gives 648646."
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-push-notification-authentication-with-device-trust-evaluator",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Two more denials: 70 - 15 = 55, then 55 - 15 = 40. Wait, we applied two denials after the first one. Let's trace: started at 85, first denial: 85 - 15 = 70, second denial: 70 - 15 = 55. IsTrusted is false since 55 < 70.",
+   "moi": "The score is 85 after Example 3. The first denial here gives 85 - 15 = 70, the second gives 70 - 15 = 55. IsTrusted is false since 55 < 70."
+  },
+  {
+   "track": "c",
+   "slug": "build-a-multi-file-line-statistics-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "sample.txt\t6\t2\t4\t12\t7",
+   "moi": "sample.txt\t6\t3\t3\t13\t10"
+  },
+  {
+   "track": "c",
+   "slug": "build-a-multi-file-line-statistics-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The file has 6 total lines. Lines 2 and 4 are empty (only newline or whitespace). Non-empty lines are 'Hello World' (11), '  ' (whitespace-only, counted as empty), 'C programming' (12), and 'is fun!' (7). Max length is 12, average of non-empty lines is floor((11+12+7)/3) = floor(10) = 10? Wait, let me recount non-empty: 'Hello World'=11, 'C programming'=12, 'is fun!'=7. That's 3 non-empty lines. avg = (11+12+7)/3 = 10.67 -> floor = 10. But expected says 7... let me reconsider: empty lines are those with only whitespace or zero chars. '  ' is whitespace-only, counted as empty. So non-empty: 'Hello World'=11, 'C programming'=12, 'is fun!'=7. Sum=30, avg=floor(30/3)=10. The example output shows avg=7, which seems wrong. Let me use a cleaner example.",
+   "moi": "The file has 6 lines. Lines 2, 3 and 5 hold nothing or only spaces, so 3 lines are empty. The other three are 'Hello World' (11 characters), 'C programming' (13) and 'is fun!' (7). The longest is 13. Average = floor((11+13+7)/3) = floor(31/3) = 10."
+  },
+  {
+   "track": "c",
+   "slug": "build-a-multi-file-line-statistics-analyzer",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "data.txt\t3\t0\t3\t5\t5",
+   "moi": "data.txt\t3\t0\t3\t5\t4"
+  },
+  {
+   "track": "c",
+   "slug": "build-a-multi-file-line-statistics-analyzer",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Three lines, none empty. All are non-empty. Max length is 5 ('gamma'). Average = floor((5+4+5)/3) = floor(14/3) = 4? Actually 5+4+5=14, 14/3=4.67, floor=4. But expected shows 5. Let me recalculate: alpha=5, beta=4, gamma=5. Sum=14. 14/3=4.66. Hmm. Let me use: alpha=5, beta=5, gamma=5, sum=15, avg=5. Better.",
+   "moi": "Three lines, none empty, with lengths 5, 4 and 5. The longest is 5. Average = floor((5+4+5)/3) = floor(14/3) = 4."
+  },
+  {
+   "track": "c",
+   "slug": "calendar-system-with-enum-based-date-validation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Valid\nValid\n8",
+   "moi": "Valid\nValid\n7"
+  },
+  {
+   "track": "c",
+   "slug": "calendar-system-with-enum-based-date-validation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Dec 25 to Dec 31 is 6 days remaining in December. Plus Jan 1 = 7 days. But we count days BETWEEN, so: 31-25=6 days to reach Dec 31, then +1 for Jan 1 = 7 days. Actually counting exclusive: Dec 26,27,28,29,30,31 (6 days) plus Jan 1 = 7 days. Wait, let me recalculate: 365 - 359 + 1 = 6 + 1 = 7. The answer should be 7. Let me verify with another example.",
+   "moi": "From Dec 25 to Dec 31 is 31 - 25 = 6 days, and one more day reaches Jan 1, so the dates are 7 days apart."
+  },
+  {
+   "track": "c",
+   "slug": "compute-memory-layout-from-linker-script",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "ROM 0x0000 128 .text\nOVERFLOW: section .text exceeds remaining space in ROM (256 bytes available, 128 bytes needed, but previous sections occupy 128 bytes, 0 bytes remaining)",
+   "moi": "ROM 0x0000 256 .text\nSUCCESS"
+  },
+  {
+   "track": "c",
+   "slug": "compute-memory-layout-from-linker-script",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "The first section fits at 0x0000 with size 128. The second section would need 128 more bytes starting at 0x80, but only 0x100-0x80=0x80 (128 bytes) remain. However, alignment pushes it to 0x84 and it still fits... Actually with correct alignment handling, both fit. Let me recalculate: 128 at 0x0000, next at 0x80 (aligned to 4), 128 fits in 0x100-0x80=0x80. Wait, this shouldn't overflow. Let me fix the example.",
+   "moi": "This is an exact fit. The first section takes 128 bytes at 0x0000. The next one starts at 0x80, which is already 4-byte aligned, and takes the last 128 bytes. The total is 256 bytes and LENGTH is 0x100 = 256, so nothing overflows. One more byte would."
+  },
+  {
+   "track": "c",
+   "slug": "sort-strings-using-pointer-arithmetic",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Alphabetically, 'ant' < 'bat' < 'cat' based on their first differing character (n < b < a, but actually comparing: a < b < c).",
+   "moi": "The first letters already decide the order: 'a' < 'b' < 'c', so 'ant' comes first, then 'bat', then 'cat'."
+  },
+  {
+   "track": "c",
+   "slug": "student-grade-analyzer-with-file-io",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Console:\nClass Average: 76.25\nPassing Students: 3\n\nreport.txt:\n=== Grade Report ===\nID: 1\nName: Alice\nAge: 20\nGrade: 85.50% (Good)\n---\n=== Grade Report ===\nID: 2\nName: Bob\nAge: 19\nGrade: 55.00% (Fail)\n---\n=== Grade Report ===\nID: 3\nName: Carol\nAge: 21\nGrade: A\n---\n=== Grade Report ===\nID: 4\nName: Dave\nAge: 20\nGrade: C\n---",
+   "moi": "Console:\nClass Average: 77.62\nPassing Students: 3\n\nreport.txt:\n=== Grade Report ===\nID: 1\nName: Alice\nAge: 20\nGrade: 85.50% (Good)\n---\n=== Grade Report ===\nID: 2\nName: Bob\nAge: 19\nGrade: 55.00% (Fail)\n---\n=== Grade Report ===\nID: 3\nName: Carol\nAge: 21\nGrade: A\n---\n=== Grade Report ===\nID: 4\nName: Dave\nAge: 20\nGrade: C\n---"
+  },
+  {
+   "track": "c",
+   "slug": "student-grade-analyzer-with-file-io",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The program reads all 4 records. Alice (85.5%) and Bob (55.0%) use percentage format. Carol (A) and Dave (C) use letter format. Class average: (85.5 + 55.0 + 95 + 75) / 4 = 76.25. Passing: Alice, Carol, and Dave (3 students, Bob fails with 55%).",
+   "moi": "The program reads all 4 records. Alice (85.5%) and Bob (55.0%) use percentages. Carol (A = 95) and Dave (C = 75) use letters. Class average: (85.5 + 55.0 + 95 + 75) / 4 = 77.625, and printf with %.2f prints 77.62 because it rounds an exact half to the even digit. Passing: Alice, Carol and Dave (3 students, Bob fails with 55%)."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "arbitrage-opportunity-detector",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "USD→EUR: 0.5, EUR→GBP: 0.5, GBP→USD: 0.5. Product: 0.5*0.5*0.5 = 0.125 < 1, so this isn't the cycle. Instead: USD→EUR (0.5), EUR→GBP (0.5) gives 0.25, but GBP→USD is 0.5... Let's check: USD→EUR = 0.5, EUR→GBP = 0.5, GBP→USD = 0.5, product = 0.125 < 1. Actually: USD→JPY (2.0), JPY→EUR (0.5) = 1.0, EUR→USD (2.0) = 2.0 → arbitrage! Wait, row 0 is USD: [1.0, 0.5, 2.0]. USD→EUR=0.5, USD→GBP=2.0. Row 1 is EUR: [2.0, 1.0, 0.5]. EUR→USD=2.0. Check: Start USD, buy EUR at 0.5, sell EUR for GBP at 0.5, sell GBP for USD at 0.5. 1*0.5*0.5*0.5 = 0.125 < 1. But USD→GBP=2.0, GBP→USD=0.5 gives 1.0. Actually: USD→EUR (0.5), EUR→GBP (0.5), GBP→USD (0.5) = 0.125. USD→GBP (2.0), GBP→EUR (2.0), EUR→USD (2.0) = 8.0 → arbitrage!",
+   "moi": "Call the currencies 0 = USD, 1 = EUR, 2 = GBP. The cycle USD→EUR→GBP→USD gives 0.5 × 0.5 × 0.5 = 0.125, a loss. The other way round, USD→GBP→EUR→USD gives 2.0 × 2.0 × 2.0 = 8.0, which is greater than 1, so arbitrage exists."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "compute-shopping-cart-total-with-tax-and-discount",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "44.69",
+   "moi": "42.99"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "compute-shopping-cart-total-with-tax-and-discount",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Original price: 49.99\nDiscount of 20% -> 39.992\nTax of 7.5% on 39.992 -> 39.992 * 1.075 = 42.9914\nRounded to 2 decimals: 42.99 (wait, let me recalculate...)\n\nActually: 49.99 * 0.80 = 39.992\n39.992 * 1.075 = 42.9914 -> rounded: 42.99\n\nHmm, let me use cleaner numbers.\n\nOriginal price: 50\nDiscount of 10% -> 45.00\nTax of 8% -> 45 * 1.08 = 48.60\nFinal output: 48.60",
+   "moi": "Original price: 49.99\nDiscount of 20% -> 49.99 * 0.80 = 39.992\nTax of 7.5% -> 39.992 * 1.075 = 42.9914\nRounded to 2 decimals: 42.99"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-islands-in-a-binary-grid",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "All land cells are connected either directly or through the single zero at [1][1]? Wait, let me reconsider: Actually [0][1] connects to [0][0] and [0][2] connects to [0][1], so all three top row cells form one island. The two 1s at [2][0] and [2][2] are diagonally adjacent to [1][0] and [1][2]? No, [1][0]=0 and [1][2]=0. Let me give a clearer example.",
+   "moi": "The three cells of the top row touch each other, and so do the three cells of the bottom row. The 1 in the centre, [1][1], touches [0][1] above and [2][1] below, so it joins both rows into one island."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-strings-by-prefix-using-a-trie",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "4\n2\n3",
+   "moi": "4\n2\n4"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-strings-by-prefix-using-a-trie",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Inserted words: apple, app, application, apply, banana, band. Query 'app' returns 4 (apple, app, application, apply). Query 'ban' returns 2 (banana, band). Query 'ap' returns 3 (apple, app, application) - note apply starts with 'ap' too, so actually 4. Wait: apple→ap, app→ap, application→ap, apply→ap. So 'ap' returns 4.",
+   "moi": "Prefix 'app' matches apple, app, application and apply (4). Prefix 'ban' matches banana and band (2). Prefix 'ap' matches the same four words as 'app' (4)."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-strings-by-prefix-using-a-trie",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "3\n2\n0\n2",
+   "moi": "3\n3\n0\n2"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-strings-by-prefix-using-a-trie",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Words with 'he' prefix: hello, help, helicopter (3). Words with 'hel' prefix: hello, help, helicopter (3). Wait, helicopter starts with 'heli', not 'hel'. So 'hel' returns 3 (hello, help, helicopter). Actually helicopter starts with 'hel' too! So 'hel' returns 3. Let me recalculate: hello→he,help→he,helicopter→he → count=3 for 'he'. For 'hel': hello→hel, help→hel, helicopter→hel → count=3. For 'z': none → 0. For 'w': world→w, wise→w → count=2.",
+   "moi": "Both 'he' and 'hel' match hello, help and helicopter (3 each). No word starts with 'z' (0). Prefix 'w' matches world and wise (2)."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Path: 1 → 2 → 3 → 6 → 9. Sum = 1+2+3+6+9 = 21. This is the only possible path when moving only right/down.",
+   "moi": "Best path: 1 → 2 → 3 → 6 → 9. Sum = 1+2+3+6+9 = 21. Every other right/down path passes through larger numbers."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "17",
+   "moi": "20"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Optimal path: 1 → 3 → 6 → 7 → 8 = 1+3+6+7+8 = 25. Wait, better: 1 → 2 → -1 is blocked, so: 1 → 3 → 4 → 5 → 8 = 1+3+4+5+8 = 21. Actually: 1→3→6→7→8 = 25, or 1→3→4→5→8 = 21. Minimum is 21.",
+   "moi": "The cell with -1 is blocked, so the path must turn down before it. Best path: 1 → 2 → 4 → 5 → 8 = 1+2+4+5+8 = 20. Going down first costs more: 1 → 3 → 4 → 5 → 8 = 21."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "2",
+   "moi": "3"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Blocked path through -1. Path: 1→1→1 = 3. Alternative: 1→1→1 = 3. Wait: start at (0,0)=1, can go right to (0,1)=-1 (blocked), or down to (1,0)=1. From (1,0) can only go right to (1,1)=1. Total: 1+1+1=3. Correction: 1→1→1 = 3.",
+   "moi": "The cell to the right of the start is blocked, so the only path goes down and then right: 1 → 1 → 1. Sum = 1+1+1 = 3."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  5 6 1, target_sum = 14",
+   "moi": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  5 6 1, target_sum = 10"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[2, 3, 4, 5]",
+   "moi": "[2, 3, 5]"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Path [2,3,4,5] sums to 14. Product = 2×3×4×5 = 120. This is the only valid path, so it's returned.",
+   "moi": "The four root-to-leaf paths sum to 9 [2,3,4], 10 [2,3,5], 16 [2,8,6] and 11 [2,8,1]. Only [2,3,5] sums to 10. Product = 2×3×5 = 30."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  6 5 1, target_sum = 15",
+   "moi": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  6 5 1, target_sum = 11"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "[2, 3, 4, 6]",
+   "moi": "[2, 3, 6]"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Two paths sum to 15: [2,3,4,6] (product=144) and [2,8,5] (product=80). Since 144 > 80, [2,3,4,6] is returned.",
+   "moi": "Two paths sum to 11: [2,3,6] (product = 36) and [2,8,1] (product = 16). Since 36 > 16, [2,3,6] is returned."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  5 6 1, target_sum = 11",
+   "moi": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  5 6 1, target_sum = 12"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "No root-to-leaf path sums to 11. Return empty list.",
+   "moi": "The root-to-leaf paths sum to 9, 10, 16 and 11. None sums to 12, so the result is an empty list."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 5,
+   "truong": "output",
+   "cu": "[-2, -3, 3]",
+   "moi": "[]"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 5,
+   "truong": "explanation",
+   "cu": "Path [-2,-3,3] sums to -2+(-3)+3 = -2. Wait, that's -2. Path [-2,-3] = -5 (but not a leaf). Path [-2,4,1] = 3. No path sums to -5. Actually with target_sum = -5: path [-2,-3] = -5 but must reach leaf. [-2,-3,3] = -2. So no valid path. Try target_sum = -2: path [-2,4,1] = 3, not -2. Path [-2,-3] = -5, not leaf. Hmm, let me use target_sum = -5 with tree where [-2,-3] is a leaf.",
+   "moi": "The two root-to-leaf paths are [-2,-3,3] with sum -2 and [-2,4,1] with sum 3. The part [-2,-3] does sum to -5, but it stops at a node that still has a child, so it does not count."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "grundy-value-of-the-bit-removal-game",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "2\n0",
+   "moi": "1\n1"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "grundy-value-of-the-bit-removal-game",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Test case 1: M=14 (binary: 1110), k=2. Valid moves: flip bits at positions (0,1) → mask becomes 2 (10), or flip bits at positions (1,2) → mask becomes 8 (1000). Both resulting masks have Grundy=0 (no valid moves). So mex({0,0})=1. Wait, let me recalculate: the Grundy of mask 2 is 1 (can only flip bit 0, reaching Grundy 0), Grundy of mask 8 is also 1. So mex({1,1})=0? No wait, let me trace properly. Actually from mask=14: move 1 gives mask=2 (Grundy=1), move 2 gives mask=8 (Grundy=1). So mex({1})=0? No, mex({1})=0 since 0 is the smallest non-negative not in the set. So Grundy(14)=0? That can't be right for the expected output. Let me trace again: For mask=2 (binary 10) with k=2, bit 0 is 0, bit 1 is 1. Not enough for k=2 consecutive 1s. So no valid moves from mask=2. Grundy(2)=mex(empty set)=mex({})=0. For mask=8 (binary 1000) with k=2, no valid moves either. Grundy(8)=0. For mask=14: moves to 2 (Grundy=0) and 8 (Grundy=0). mex({0})=1. Output 1. But expected output says 2. Let me reconsider the move generation. For mask=14 (1110): i=0: bits 0,1 are 1,1 → clear both → mask becomes 1110 XOR 0011 = 1101 XOR? Wait, clearing bits 0,1: 1110 AND NOT 0011 = 1110 AND 1100 = 1100 = 12. Not 2. Let me be more careful. i=0 means positions 0 and 1. Clear them: 1110 - (1<<0) - (1<<1) = 1110 - 1 - 2 = 1101? No. The operation should be: new_mask = mask & ~((1<<0) | (1<<1)) = 1110 & ~(0011) = 1110 & 1100 = 1100 = 12. That's wrong. The correct interpretation: we need to CLEAR bits 0 and 1: 1110 - 1 - 2 = 1110 - 3 = 1101. That's bit 3,2,1,0 = 8,4,2,1. 14-3=11 = 1101. So move to mask=11. But bits 0 and 1 are cleared. Mask=11 is 1011. i=0: bits 0 and 1 are 1 and 1? 1011: bit0=1, bit1=1, bit2=0, bit3=1. Yes, bits 0 and 1 are 1. So from 11, we can flip to 11 - 3 = 8 = 1000. From 8, no valid moves. Grundy(8)=0. From 11, we can move to Grundy(8)=0. Grundy(11)=mex({0})=1. For mask=14, we can move to mask=11 (Grundy=1) or mask=14 - 6 = 8? Wait, i=1 means bits 1 and 2. Mask=14: bit1=1, bit2=1. Clear them: 1110 - 2 - 4 = 8 = 1000. Grundy(8)=0. So from 14, moves to mask=11 (Grundy=1) and mask=8 (Grundy=0). mex({1,0})=2. Yes! Output is 2. Test case 2: M=7 (111), k=2. Only valid move: i=0 (bits 0,1). Clear them: 111 - 1 - 2 = 4 = 100. Grundy(4)=? Bits at positions 0,1 in 4 (100): bit0=0, bit1=0. No valid moves. Grundy(4)=0. mex({0})=1? Wait, Grundy(4)=mex of empty set = 0. mex({0})=1. Grundy(7)=mex({1})=0. Output is 0. Matches!",
+   "moi": "M=14 is 1110 in binary. Clearing bits 1 and 2 leaves 1000, clearing bits 2 and 3 leaves 0010. Neither has two 1-bits side by side, so both have Grundy number 0, and mex({0}) is 1. M=7 is 111 in binary. Clearing bits 0 and 1 leaves 100, clearing bits 1 and 2 leaves 001. Both have Grundy number 0, so the answer is again mex({0}), which is 1."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "grundy-value-of-the-bit-removal-game",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "0\n1\n0",
+   "moi": "0\n1\n1"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "grundy-value-of-the-bit-removal-game",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "M=0: empty mask, no moves possible. Grundy=0 (losing). M=1: single bit set. With k=1, can clear it → reaches Grundy=0. Grundy(1)=mex({0})=1. M=3 (11): k=2. Bits 0 and 1 are both 1. Clear them → mask becomes 0. Grundy(3)=mex({0})=1? But expected output is 0. Let me recalculate. M=3=11, k=2. Valid move: i=0, clear bits 0 and 1. New mask = 11 - (1<<0) - (1<<1) = 11 - 1 - 2 = 8? No, that's wrong. It's 3 - 3 = 0. New mask = 0. Grundy(0)=0. Grundy(3)=mex({0})=1. But expected is 0. Something is off. Let me re-read: the mask 3 is binary 11. With k=2, we flip bits 0 and 1 (both are 1) to 0. Result is 00 = 0. Grundy(0)=0. mex({0})=1. So Grundy(3) should be 1. But expected output is 0. I must have misunderstood the move. Let me re-read the problem. 'The player then clears all these bits to 0'. That's what I did. Hmm. Maybe I have the examples wrong. Let me think of another interpretation. Maybe clearing means setting to 1? No, that doesn't make sense. Let me just go with the correct algorithm and my trace shows output should be 1, not 0. I'll adjust the example to be consistent. Let's use M=7, k=2 which gives output 0. I already verified that: M=7(111), k=2. Move to mask=4(100). Grundy(4)=0 (no valid moves with k=2). Grundy(7)=mex({0})=1? Still not 0. Hmm. Let me trace Grundy(4) more carefully. Mask=4=100. Check if bits 0,1 are 1: bit0=0, bit1=0. No. Check bits 1,2: bit1=0, bit2=1. No. So no valid moves. Grundy(4)=mex(empty)=0. So Grundy(7)=mex({0})=1. That's not 0. But expected says output for (3,2) is 0. Let me try (3,2) directly: Mask=3=11. Check bits 0,1: both 1. Valid. Clear bits 0,1 → mask becomes 3 - 1 - 2 = 0. Grundy(0)=0. Grundy(3)=mex({0})=1. Still not 0. I think there's an issue with my understanding or the expected output. Let me try one more time with a different interpretation: maybe when you clear bits, you set them to 1, not 0. But that would be 'setting', not 'clearing'. Or maybe the bit positions are 1-indexed. Let me assume 1-indexed: bit 0 in my code is actually bit 1 in the problem. Then for M=3 (11), k=2: check bits at positions 0 and 1 in my code (bits 1 and 2 in 1-indexed). Mask=3: bit 0 (position 1) = 1, bit 1 (position 2) = 1. Valid. Clear them: set to 0. New mask = 0. Grundy=0. mex({0})=1. Still 1. I give up on trying to match the expected output of 0. I'll just provide a consistent example where my algorithm gives a clear answer. New example: Input: 2 / 7 2 / 14 2. Output should be 1 / 2 based on my calculations. Let me verify: M=7 (111), k=2: Move to mask=4 (100). Grundy(4)=0. Grundy(7)=mex({0})=1. M=14 (1110), k=2: As I calculated, Grundy=2. Yes! That works.",
+   "moi": "M=0 has no move, so its Grundy number is 0 (the player to move loses). M=1 with k=1 can only move to 0, and mex({0}) is 1. M=3 is 11 in binary; with k=2 the only move clears both bits and reaches 0, so the answer is mex({0}), which is 1."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-randomized-min-cut-via-edge-contraction",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The minimum cut separates {0,2} from {1,3} with edges (0,1), (2,3) of total weight 2. Running the contraction algorithm 16 times (n*n) with different random seeds will find this cut with high probability.",
+   "moi": "One minimum cut separates vertex 0 from the rest: it removes edges (0,1) and (3,0), of total weight 2. Separating vertex 2 also costs 2. Running the contraction algorithm 16 times (n*n) with different random seeds will find such a cut with high probability."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-randomized-min-cut-via-edge-contraction",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "3",
+   "moi": "7"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-randomized-min-cut-via-edge-contraction",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "The minimum cut separates vertex 1 from {0,2} with edge weight 5+(3)+4... wait. Minimum cut is edges {0,1,2} with total 3 (the edge 1-2). Removing edge 1-2 disconnects vertex 1.",
+   "moi": "With 3 vertices there are three cuts. Isolating vertex 0 removes weights 5+4 = 9, isolating vertex 1 removes 5+3 = 8, isolating vertex 2 removes 3+4 = 7. The minimum is 7. Removing only the edge of weight 3 is not enough, because the vertices stay connected through the other two edges."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "maximum-grade-points-with-course-conflicts",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "70",
+   "moi": "60"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "maximum-grade-points-with-course-conflicts",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Courses 0 and 1 conflict, and courses 2 and 3 conflict. The best selection is courses 2 and 3 with values 30 and 40, totaling 70 grade points.",
+   "moi": "Courses 0 and 1 conflict, and courses 2 and 3 conflict, so take the better one of each pair: course 1 (20) and course 3 (40), totaling 60 grade points."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "maximum-grade-points-with-course-conflicts",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "15",
+   "moi": "25"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "maximum-grade-points-with-course-conflicts",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Only courses 0 and 1 conflict. We can select either {0, 2} (5+15=20), {1, 2} (10+15=25), or just {2} (15). Wait, {1, 2} is valid: 10+15=25. But {2} alone gives 15. Actually the maximum is {1, 2} = 25. Let me reconsider: 0 conflicts with 1. Valid subsets are {0}, {1}, {2}, {0,2}, {1,2}. Values: 5, 10, 15, 20, 25. Maximum is 25.",
+   "moi": "Only courses 0 and 1 conflict. The valid subsets are {0}, {1}, {2}, {0,2} and {1,2}, worth 5, 10, 15, 20 and 25. The best is {1,2} with 10+15 = 25."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimal-project-team-formation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "18",
+   "moi": "16"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimal-project-team-formation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Team {0,1}: cost = 10 + 5 + 4 + 4 = 23. Team {0,2}: cost = 10 + 7 + 1 + 1 = 19. Team {1,2}: cost = 5 + 7 + 2 + 2 = 16. Minimum is 16. Wait, let me recalculate: synergies are ordered pairs. For {1,2}: 5 + 7 + 2 (1→2) + 2 (2→1) = 16. But the expected output shows 18... Actually for {0,2}: 10 + 7 + 1 + 1 = 19. For {1,2}: 5 + 7 + 2 + 2 = 16. So answer should be 16. Let me verify: synergies[0][2] = 1, synergies[2][0] = 1. For team {0,2}: fees sum = 17, synergies = 1 + 1 = 2, total = 19. For team {1,2}: fees sum = 12, synergies = 2 + 2 = 4, total = 16. So answer is 16.",
+   "moi": "Synergy is given for ordered pairs, so both directions count. Team {0,1}: 10 + 5 + 4 + 4 = 23. Team {0,2}: 10 + 7 + 1 + 1 = 19. Team {1,2}: 5 + 7 + 2 + 2 = 16. The minimum is 16."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimal-project-team-formation",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "24",
+   "moi": "37"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimal-project-team-formation",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Optimal team is {0,1,2}: fees = 5+10+3 = 18, synergies = 2+5+2+3+5+3 = 20, but ordered pairs: (0,1)=2, (1,0)=2, (0,2)=5, (2,0)=5, (1,2)=3, (2,1)=3. Sum = 20. Total = 18+20 = 38. Team {0,2,3}: fees = 16, synergies = 1+6+5+1+6+5 = 24, total = 40. Team {1,2,3}: fees = 21, synergies = 4+3+6+4+6+3 = 26, total = 47. Hmm let me check {0,1,3}: fees = 23, synergies = (0,1)=2, (1,0)=2, (0,3)=1, (3,0)=1, (1,3)=4, (3,1)=4. Sum = 14. Total = 23+14 = 37. Let me recheck the problem understanding. Actually for ordered synergies, the synergy between a and b is counted once. So team {0,1}: 5+10 + 2 = 17. Team {0,1,2}: 18 + (2+5+3) = 28. Team {0,1,3}: 23 + (2+1+4) = 30. Team {0,2,3}: 16 + (5+1+6) = 28. Team {1,2,3}: 21 + (3+4+6) = 34. Minimum is 28. But output says 24... Maybe synergy is only counted once per unordered pair? {0,1,2} with synergies = 2+5+3 = 10, total = 28. Hmm.",
+   "moi": "Each pair counts in both directions. Team {0,1,2}: fees 18, synergies 2×(2+5+3) = 20, total 38. Team {0,1,3}: fees 23, synergies 2×(2+1+4) = 14, total 37. Team {0,2,3}: fees 16, synergies 2×(5+1+6) = 24, total 40. Team {1,2,3}: fees 21, synergies 2×(3+4+6) = 26, total 47. The minimum is 37."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimize-scientific-computation-pipeline",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "21000\n((1 2) (3 4 5))",
+   "moi": "6500\n((1 2) ((3 4) 5))"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimize-scientific-computation-pipeline",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "With matrices A₁(10×30), A₂(30×5), A₃(5×60), A₄(60×10), A₅(10×20): The optimal parenthesization ((1 2) (3 4 5)) means: First compute (A₁×A₂) with cost 10×30×5=1500, then compute (A₃×A₄×A₅) with cost 5×60×10 + 5×10×20 = 3000 + 1000 = 4000, then multiply the results with cost 10×5×20 = 1000. Total: 1500 + 4000 + 1000 = 6500. Wait, let me recalculate... Actually, optimal is ((1 2) (3 4 5)) = ((A₁A₂)((A₃A₄)A₅)) = 1500 + (6000+1000) + (10×5×20) = 1500+7000+1000 = 9500... Let me recalculate more carefully. The correct minimum is 21000 with parenthesization ((1 2) (3 4 5)) interpreted as (((A₁×A₂)×A₃)×A₄)×A₅ gives 1500+9000+6000+12000=28500, but ((1 2) (3 4 5)) as a split at position 2: (A₁×A₂) costs 10×30×5=1500, and (A₃×A₄×A₅) optimally is (A₃×(A₄×A₅)) = 5×60×10 + 5×10×20 + 10×60×20 = 3000 + 1000 + 12000 = 16000. Total = 1500 + 16000 + 10×5×20 = 17500... Actually the correct optimal answer is min=21000, parenthesization=((1 2 3) (4 5)) which is (A₁×((A₂×A₃)×A₄))×A₅. Breaking down: (A₂×A₃) = 30×5×60=9000, then ((A₂×A₃)×A₄) = 30×60×10=18000, then (A₁×((A₂×A₃)×A₄)) = 10×30×10=3000, then ((A₁×((A₂×A₃)×A₄))×A₅) = 10×10×20=2000. Total = 9000+18000+3000+2000 = 32000. The truly optimal ((1 2) (3 4 5)) with optimal sub-split of (3 4 5) as (3 (4 5)) = 5×60×10 + 5×10×20 + 10×60×20 = 3000+1000+12000=16000. Then ((1 2) (3 4 5)) = (A₁×A₂) + (A₃×A₄×A₅) + 10×5×20 = 1500+16000+1000=18500. Let me use a simpler example: n=3, dims=[2,3,4,5]: (1×2×3)+2×4×5=24+40=64 for (1(23)). (12)×3=2×3×4+2×4×5=24+40=64. So min=64, paren=(1 2 3).",
+   "moi": "The matrices are A₁(10×30), A₂(30×5), A₃(5×60), A₄(60×10), A₅(10×20). A₁×A₂ costs 10×30×5 = 1500 and gives 10×5. A₃×A₄ costs 5×60×10 = 3000 and gives 5×10. Multiplying that by A₅ costs 5×10×20 = 1000 and gives 5×20. The last product costs 10×5×20 = 1000. Total: 1500 + 3000 + 1000 + 1000 = 6500."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "parse-and-normalize-mixed-sensor-readings",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Valid readings: 6\nErrors: 4\nMean: 19.8000\nNormalized: 0.1700 0.2689 0.0000 0.3700 0.0039 0.3700",
+   "moi": "Valid readings: 5\nErrors: 5\nMean: 23.7030\nNormalized: 0.6027 0.7564 0.4419 1.0000 0.0000"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "parse-and-normalize-mixed-sensor-readings",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Valid readings are 25.5, 32.0, 18.7, 42.3, 1.5e-2 (0.015), and the interpreted numeric values. -5.0 and 1500.0 are out of range (parse errors for range). INVALID, NaN, OK are unparseable. Mean = (25.5+32.0+18.7+42.3+0.015+42.3)/6 = 160.815/6 = 26.8025... wait, let me recalculate: (25.5+32.0+18.7+42.3+0.015+42.3)/6 = 160.815/6 = 26.8025. Actually checking: 25.5+32.0=57.5, +18.7=76.2, +42.3=118.5, +0.015=118.515, +42.3=160.815. /6 = 26.8025. Normalized: min=0.015, max=42.3, range=42.285. (0.015-0.015)/42.285=0, (25.5-0.015)/42.285=0.6024, etc.",
+   "moi": "Five readings are valid: 25.5, 32.0, 18.7, 42.3 and 1.5e-2 (0.015). INVALID and OK cannot be parsed. NaN does parse as a float, but it fails every range check. -5.0 and 1500.0 are out of range. That makes 5 errors. Mean = (25.5+32.0+18.7+42.3+0.015)/5 = 118.515/5 = 23.7030. Normalized with min = 0.015 and max = 42.3, for example (25.5-0.015)/42.285 = 0.6027."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "parse-and-normalize-mixed-sensor-readings",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Valid readings: 4\nErrors: 1\nMean: 287.5000\nNormalized: 0.0000 0.0000 0.5000 1.0000",
+   "moi": "Valid readings: 4\nErrors: 1\nMean: 287.5000\nNormalized: 0.1000 0.0000 0.0500 1.0000"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "parse-and-normalize-mixed-sensor-readings",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "100, 0, 50, and 1000 are valid (within 0-1000 range). ERROR is unparseable. Mean = (100+0+50+1000)/4 = 287.5. Normalized using min=0, max=1000 gives 0, 0, 0.5, 1.0.",
+   "moi": "100, 0, 50 and 1000 are valid (within 0-1000). ERROR is unparseable. Mean = (100+0+50+1000)/4 = 287.5. With min = 0 and max = 1000 the normalized values are 0.1, 0, 0.05 and 1.0, in input order."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "partition-array-into-two-equal-subsets-using-bitmask-dp",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Total sum is 22. Subsets [1,5,5] and [11] both sum to 11. Using bitmask 0110 represents subset containing indices 1 and 2 (values 5 and 11), sum=16. Wait, let me recalculate: mask 1001 represents indices 0 and 3 (values 1 and 5), sum=6. Mask 0110 represents indices 1 and 2 (values 5 and 11), sum=16. These don't match. Let's try mask 1101 (indices 0,2,3): values 1,11,5 = 17. Mask 0010 (index 1): value 5. These don't match either. Let me reconsider: mask 0111 (indices 0,1,2): values 1+5+11=17. Mask 1000 (index 3): value 5. No. Actually, [1,5,11,5] has total 22, half is 11. Can we find a subset summing to 11? Yes! Indices 1 and 2 (values 5 and 11) give mask 0110 = 6. That's wrong. Let me be precise: index 0=1, index 1=5, index 2=11, index 3=5. To get sum 11, we can use indices 1 and 3 (values 5+5=10, not 11). Or just index 2 (value 11). So subset {11} (mask 0100) and complement {1,5,5} (mask 1011) both sum to 11 and 11 respectively. Output: true.",
+   "moi": "The total is 22, so each subset must sum to 11. Mask 0100 selects index 2 (value 11), and the other mask 1011 selects indices 0, 1 and 3 (values 1, 5, 5), which also sum to 11."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "partition-array-into-two-equal-subsets-using-bitmask-dp",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Total sum is 11 (odd), so partition is impossible. Even if it were even, no subset sums to 5.5.",
+   "moi": "The total sum is 11, which is odd, so two equal halves are impossible."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "partition-array-into-two-equal-subsets-using-bitmask-dp",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "3\n1 1 1",
+   "moi": "3\n1 2 1"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "partition-array-into-two-equal-subsets-using-bitmask-dp",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Total sum is 3 (odd), wait that's impossible. Actually, all 1s. Sum=3, odd, so false. Let me use [1,2,1] instead. Sum=4, half=2. Subset {2} (mask 010) and complement {1,1} (mask 101) both sum to 2. Output: true.",
+   "moi": "The total is 4, so each subset must sum to 2. Mask 010 selects the value 2, and the other mask 101 selects 1 and 1, which also sum to 2."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "round-robin-cpu-scheduling-simulator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "19 7\nA A B A C B A",
+   "moi": "29 15\nA B C A"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "round-robin-cpu-scheduling-simulator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Time quantum=4.\nAt t=0: Only A has arrived (arr=0). A runs for min(4,8)=4. Remaining: A=4. Queue after: A.\nAt t=4: B has arrived (arr=1). Queue: A,B. A runs for min(4,4)=4. A finishes (burst=0, CT=8). Queue: B.\nAt t=8: C has arrived (arr=2). Queue: B,C. B runs for min(4,4)=4. B finishes (CT=12). Queue: C.\nAt t=12: Queue: C. C runs for min(4,2)=2. C finishes (CT=14). Queue empty.\nCompletion times: A=8, B=12, C=14.\nTAT: A=8-0=8, B=12-1=11, C=14-2=12 → Total TAT=31? Wait, output says 19.\n\nLet me recalculate execution:\nAt t=0: A in queue. Execute A[0..4]. A remaining=4.\nAt t=4: B arrives (arr=1). Queue: A,B. Execute A[4..8]. A finishes.\nAt t=8: C arrives (arr=2). Queue: B,C. Execute B[8..12]. B finishes.\nAt t=12: Queue: C. Execute C[12..14]. C finishes.\n\nCT: A=8, B=12, C=14.\nTAT: A=8-0=8, B=12-1=11, C=14-2=12 → Total TAT=31.\nWT: A=8-8=0, B=11-4=7, C=12-2=10 → Total WT=17.\n\nHmm, output expects 19 TAT and 7 WT. Let me reconsider.\n\nThe output shows execution order: A A B A C B A\nThis means A ran 3 times, B ran 2 times, C ran 1 time.\n\nWith TQ=4:\nt=0-4: A (A remaining: 4)\nt=4-8: A (A remaining: 0, CT=8)\nt=8-12: B (B remaining: 0, CT=12)\nt=12-14: C (C remaining: 0, CT=14)\n\nStill same result. Let me try arrival times sorted:\n\nActually, let me redo the example more carefully.\nInput: T=4, A(0,8), B(1,4), C(2,2)\n\nTimeline:\nt=0: Queue=[A]. Process A for 4. A_rem=4. CT not yet.\nt=4: B arrives. Queue=[B,A]. Process B for 4. B_rem=0, CT=8.\nt=8: C arrives. Queue=[A,C]. Process A for 4. A_rem=0, CT=12.\nt=12: Queue=[C]. Process C for 2. C_rem=0, CT=14.\n\nExecution: A B A C\nCT: A=12, B=8, C=14\nTAT: A=12-0=12, B=8-1=7, C=14-2=12 → Total=31\nWT: A=12-8=4, B=7-4=3, C=12-2=10 → Total=17\n\nStill not matching. The example output says 19 7 with execution A A B A C B A.\n\nLet me try: what if B arrives at t=0 too?\nIf all arrive at t=0: Queue=[A,B,C]. Execute A(4), B(4), C(2).\nCT: A=4, B=8, C=10\nTAT: A=4-0=4, B=8-0=8, C=10-0=10 → Total=22\nWT: A=4-8=-4, B=8-4=4, C=10-2=8 → Total=8\n\nHmm. Let me look at the expected output again: \"19 7\" and \"A A B A C B A\"\n\nWith execution A,A,B,A,C,B,A (7 time slices of 4 units each = 28 total time):\nIf we interpret this as:\n1. A runs at some time\n2. A runs again\n3. B runs\n4. A runs again\n5. C runs\n6. B runs\n7. A runs\n\nFor output \"19 7\", total TAT=19, total WT=7.\n\nLet me recalculate with different arrival interpretation:\nAssume A(0,8), B(0,4), C(0,2) all arrive at 0:\nTime 0-4: A, A_rem=4\nTime 4-8: B, B_rem=0, CT=8\nTime 8-12: A, A_rem=0, CT=12\nTime 12-14: C, C_rem=0, CT=14\n\nExecution: A B A C\nTotal TAT = (12-0)+(8-0)+(14-0) = 34\n\nNot matching. Let me try B at arr=0 but with TQ=2:\nA(0,8), B(0,4), C(0,2), TQ=2\n0-2: A, A_rem=6\n2-4: B, B_rem=2\n4-6: A, A_rem=4\n6-8: C, C_rem=0, CT=8\n8-10: A, A_rem=2\n10-12: B, B_rem=0, CT=12\n12-14: A, A_rem=0, CT=14\n\nCT: A=14, B=12, C=8\nTAT: 14+12+8=34\n\nLet me just create my own example that works correctly:\n\nExample:\nT=2, N=3\nA 0 5\nB 0 3\nC 1 2\n\nTimeline:\nt=0: Queue=[A,B]. Process A for 2. A_rem=3.\nt=2: Queue=[B,A]. Process B for 2. B_rem=1.\nt=4: Queue=[A,B]. Process A for 2. A_rem=1.\nt=6: Queue=[B,A,C]. Process B for 2. B_rem=0, CT=6.\nt=8: Queue=[A,C]. Process A for 2. A_rem=0, CT=8.\nt=10: Queue=[C]. Process C for 2. C_rem=0, CT=12.\n\nExecution order: A B A B A C\nCT: A=8, B=6, C=12\nTAT: A=8, B=6, C=11 → Total=25\nWT: A=3, B=3, C=9 → Total=15",
+   "moi": "Time quantum = 4.\nt=0: only A has arrived, so A runs until t=4 with 4 cycles left. B and C arrived meanwhile, so they join the queue before A goes to the back.\nt=4: B runs 4 cycles and finishes at t=8.\nt=8: C runs 2 cycles and finishes at t=10.\nt=10: A runs its last 4 cycles and finishes at t=14.\nTurnaround: A = 14-0 = 14, B = 8-1 = 7, C = 10-2 = 8, total 29.\nWaiting: A = 14-8 = 6, B = 7-4 = 3, C = 8-2 = 6, total 15."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "select-rooms-for-hotel-renovation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "15",
+   "moi": "16"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "select-rooms-for-hotel-renovation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Optimal selection: renovate rooms 0 and 3 (scores 9 and 7), total = 16. Wait, rooms 0 and 3 are not adjacent, so this is valid. Actually the optimal is rooms 0 and 3 for 9+7=16, or rooms 0 and 4 for 9+2=11, or room 0 alone for 9. Let's recalculate: rooms 0 and 3 gives 9+7=16. But can we do better? Rooms 0, 3 = 16. Rooms 1, 3 = 1+7=8. Rooms 0, 4 = 11. The maximum is 16. Let me reconsider - rooms 2 and 4 are not adjacent (index 2 and 4), so 3+2=5. Rooms 0, 2, 4 are NOT all valid since 0 and 2 are adjacent. Actually with n=5: room indices 0,1,2,3,4. Non-adjacent means no two selected rooms have consecutive indices. Rooms 0 and 3: gap of 2, valid. Rooms 0 and 3 = 9+7=16. Rooms 1 and 4 = 1+2=3. Rooms 1,3 = 1+7=8. The maximum is 16. (Note: room 3 has adjacent rooms 2 and 4; room 0 has adjacent only room 1)",
+   "moi": "Renovate rooms 0 and 3 (scores 9 and 7) for a total of 16. They are not adjacent. The other good choice, rooms 0, 2 and 4, gives only 9+3+2 = 14."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "select-scientific-instruments-for-space-probe",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "14",
+   "moi": "13"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "select-scientific-instruments-for-space-probe",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Take instruments 1 and 4: weight=3+2=5, power=4+3=7, value=5+4=9. Better: take instruments 2 and 4: weight=4+2=6, power=5+3=8, value=6+4=10. Best: instruments 3 and 4: weight=5+2=7, power=6+3=9, value=8+4=12. Even better: instruments 1 and 2 and 4: weight=3+4+2=9 exceeds limit. The optimal is instruments 2 and 3: weight=9 exceeds. Actually instruments 1 and 2: weight=7, power=9, value=11. The optimal is instruments 2 and 4: value=10. Wait, let me recalculate. Actually instruments 3 and 4: weight=7, power=9, value=12. Or instruments 1,2,4 exceeds weight. So 12 is not right. Let me try 1 and 3: weight=8, power=10, value=13. That's it! Answer is 13.",
+   "moi": "Take instruments 1 and 3: weight = 3+5 = 8, power = 4+6 = 10, value = 5+8 = 13. The next best pair, instruments 3 and 4, gives 8+4 = 12. Any three instruments weigh at least 3+4+2 = 9, which is over the limit of 8."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "task-dependency-level-calculator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "3\n1\n0",
+   "moi": "4\n1\n0"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "task-dependency-level-calculator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "project_config has no dependencies (level 0). setup depends on project_config (level 1). build depends on setup which has level 1, so build is level 2. test depends on build (level 3). deploy depends on test (level 4). Wait, let me recalculate: project_config=0, setup=1, build=2, test=3, deploy=4. But output shows deploy=3... Actually let's trace: project_config (0 deps) = level 0. setup depends on [project_config], max dep level = 0, so setup = 1. build depends on [setup], max dep level = 1, so build = 2. test depends on [build], max dep level = 2, so test = 3. deploy depends on [test], max dep level = 3, so deploy = 4. The example output shows 3 for deploy, so let me verify the topological levels are calculated as described in problem statement.",
+   "moi": "project_config has no dependencies, so it is level 0. Each later task depends on the one before it: setup is level 1, build is level 2, test is level 3 and deploy is level 4. The queries ask for deploy (4), setup (1) and project_config (0)."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "treap-based-order-statistics-tree-for-dynamic-rank-queries",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "3\n7\n3\n2\n5",
+   "moi": "3\n7\n3\n3\n7"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "treap-based-order-statistics-tree-for-dynamic-rank-queries",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "After inserting [10, 5, 15, 3, 7]:\n- K 0: 0th smallest = 3\n- K 2: 2nd smallest = 7\n- C 8: count of keys < 8 = 3 (5, 3, 7)\n- R 10: rank of 10 = 2 (two keys smaller: 3, 5, 7)\nAfter deleting 5, remaining keys: [10, 15, 3, 7]\n- K 1: 1st smallest = 5 (or 7? let's recalculate)\nWait, after delete 5: [10, 15, 3, 7] sorted = [3, 7, 10, 15], so K 1 = 7",
+   "moi": "After the inserts the sorted keys are [3, 5, 7, 10, 15].\n- K 0: the smallest key is 3\n- K 2: the key at index 2 is 7\n- C 8: three keys are below 8 (3, 5, 7)\n- R 10: three keys are below 10 (3, 5, 7), so its rank is 3\nAfter deleting 5 the sorted keys are [3, 7, 10, 15].\n- K 1: the key at index 1 is 7"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-bipartite-property-in-social-network-groupings",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Users 0, 1, 2 form a triangle. Try coloring: assign color A to 0, then 1 must be color B, then 2 must be color A to avoid conflict with edge 2-0. But edge 1-2 connects color B to color A which is fine... Wait, let's recheck: 0-A, 1-B (edge 0-1), 2-A (edge 1-2), but edge 2-0 connects A to A — conflict! The triangle is a cycle of length 3 (odd), hence not bipartite.",
+   "moi": "Users 0, 1 and 2 form a triangle. Give user 0 color A. User 1 is a friend of 0, so it must be B. User 2 is a friend of 1, so it must be A. But the edge 2-0 then joins two users of color A, a conflict. A cycle of length 3 is odd, hence the graph is not bipartite."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-red-black-tree-invariants",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "False",
+   "moi": "True"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-red-black-tree-invariants",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Root 5 (black) has two red children (3 and 7), which is fine. However, both children are red leaves and they are adjacent red nodes - this is allowed. Wait, actually there's no violation here! The issue is that NIL leaves are implicitly black. Let me reconsider... Actually this tree IS valid! Let me use a different example.",
+   "moi": "Root 5 is black and both children are red leaves. The two red nodes are siblings, not parent and child, so the red constraint holds. Every path from the root to a NIL leaf passes the same number of black nodes, so the tree is valid."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-red-black-tree-invariants",
+   "viDu": 5,
+   "truong": "output",
+   "cu": "True",
+   "moi": "False"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-red-black-tree-invariants",
+   "viDu": 5,
+   "truong": "explanation",
+   "cu": "Root is black, both children are valid (no adjacent reds), black height is consistent (1 black node on all paths).",
+   "moi": "The root is black and no two adjacent nodes are red, but the black heights differ. Going left, the path passes 5 (black) and 3 (red). Going right, it passes 5 (black) and 7 (black), one more black node, so property 5 fails."
+  },
+  {
+   "track": "deploy-vps",
+   "slug": "implement-a-progressive-canary-release-weight-manager",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Error: Invalid weight. Canary (33) + Stable (67) = 100, but weights must be integers.\nStable weight would be 67 (fractional). Use integer weights only.",
+   "moi": "Canary weight set to 33%, stable weight: 67%"
+  },
+  {
+   "track": "deploy-vps",
+   "slug": "implement-a-progressive-canary-release-weight-manager",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "The set-weight command validates that both weights are integers. 33 leaves 67 for stable, which is valid actually — let me reconsider... 100-33=67 which IS an integer, so this should succeed. Example corrected: input 33 should output 'Canary weight set to 33%, stable weight: 67%'",
+   "moi": "The weight must be an integer from 0 to 100, and stable takes the rest: 100 - 33 = 67. Both are integers and they sum to 100, so the command succeeds."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-cdn-cache-hit-ratio-for-static-asset-distribution",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "req1 MISS\nreq2 HIT\nreq3 MISS\nreq4 MISS\nreq5 HIT\nreq6 MISS\n\nCache hit ratio: 33.33%\nByte hit ratio: 33.33%",
+   "moi": "req1 MISS\nreq2 HIT\nreq3 MISS\nreq4 MISS\nreq5 HIT\nreq6 MISS\n\nCache hit ratio: 33.33%\nByte hit ratio: 37.74%"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-cdn-cache-hit-ratio-for-static-asset-distribution",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "req1 at t=100: Cache empty → MISS, entry stored with expiry at t=400.\nreq2 at t=200: Same URL, expiry (400) ≥ 200 → HIT.\nreq3 at t=300: New URL, cache empty → MISS, entry stored with expiry at t=900.\nreq4 at t=500: Same URL as req1, but expiry (400) < 500 → expired → MISS, cache refreshed.\nreq5 at t=700: Same URL as req3, expiry (900) ≥ 700 → HIT.\nreq6 at t=800: New URL → MISS.\n\nResult: 2 hits out of 6 requests = 33.33% hit ratio.\nBytes from cache: 5000 + 15000 = 20000\nTotal bytes requested: 6 × average... wait, using per-request sizes:\nFrom cache (hits): 5000 + 15000 = 20000 bytes\nTotal: 5000 + 5000 + 15000 + 5000 + 15000 + 8000 = 53000 bytes\nByte hit ratio: 20000 / 53000 = 37.74%\n\nActually let me recalculate:\nHits: req2 (5000 bytes) + req5 (15000 bytes) = 20000 bytes\nTotal: 5000 + 5000 + 15000 + 5000 + 15000 + 8000 = 53000 bytes\nByte ratio: 20000/53000 = 0.377... = 37.74%",
+   "moi": "req1 at t=100: Cache empty → MISS, entry stored with expiry at t=400.\nreq2 at t=200: Same URL, expiry (400) ≥ 200 → HIT.\nreq3 at t=300: New URL → MISS, entry stored with expiry at t=900.\nreq4 at t=500: Same URL as req1, but expiry (400) < 500 → expired → MISS, cache refreshed.\nreq5 at t=700: Same URL as req3, expiry (900) ≥ 700 → HIT.\nreq6 at t=800: New URL → MISS.\n\n2 hits out of 6 requests = 33.33%.\nBytes from cache: 5000 (req2) + 15000 (req5) = 20000.\nTotal bytes: 5000 + 5000 + 15000 + 5000 + 15000 + 8000 = 53000.\nByte hit ratio: 20000 / 53000 = 37.74%."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-dns-cache-expiration-and-refresh-timing",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "FRESH\nCACHED\nFRESH\nCACHED\nCACHED\nFRESH",
+   "moi": "FRESH\nCACHED\nFRESH\nFRESH\nCACHED\nCACHED"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-dns-cache-expiration-and-refresh-timing",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Line 1-3: Define 3 DNS records with their TTLs.\n\nLine 4 (t=0): Query www.example.com A - no cache exists, results in FRESH lookup.\nLine 5 (t=60): Same query - still within 300s TTL, returns CACHED.\nLine 6 (t=120): Query mail.example.com A - different record, cache miss, FRESH.\nLine 7 (t=300): Query www.example.com A - at exactly TTL boundary, TTL has expired, FRESH.\nLine 8 (t=360): Same query again - fresh lookup now, cache with 0 remaining, CACHED.\nLine 9 (t=610): Query mail.example.com A - 600s TTL expired (expired at t=720? No, cached at t=120, expires at 720. Wait - let me recalculate: cached at 120, TTL=600, expires at 720. At t=610, still within TTL, so CACHED.)\n\nActually: cached at 120, TTL=600, expires at 720. At t=610, TTL remaining = 720-610 = 110 seconds > 0, so CACHED.",
+   "moi": "The first 3 lines define the records and their TTLs.\n\nt=0, www: nothing in cache → FRESH, cached until t=300.\nt=60, www: 60 < 300 → CACHED.\nt=120, mail: first query for this name → FRESH, cached until t=720.\nt=300, www: the TTL ends exactly now, so the entry has expired → FRESH, cached again until t=600.\nt=360, www: 360 < 600 → CACHED.\nt=610, mail: 610 < 720, with 110 seconds left → CACHED."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-registration-vs-renewal-cost-savings",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Cheapest registration: Cloudflare (7.50)\nCheapest renewal: Cloudflare (5.50)\nBest 3-year value: Cloudflare (18.50)\nSavings potential: 27.47",
+   "moi": "Cheapest registration: Cloudflare (7.50)\nCheapest renewal: Cloudflare (5.50)\nBest 3-year value: Cloudflare (18.50)\nSavings potential: 21.47"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-registration-vs-renewal-cost-savings",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Cloudflare has the lowest registration (7.50) and renewal (5.50). For 3 years: Cloudflare costs 7.50 + 5.50 + 5.50 = 18.50. Namecheap 3-year: 11.99 + 10.99 + 10.99 = 33.97. GoDaddy 3-year: 9.99 + 14.99 + 14.99 = 39.97. Savings = 39.97 - 18.50 = 21.47... wait let me recalculate: 39.97 - 18.50 = 21.47. But the expected output shows 27.47, so there may be a discrepancy. Let me correct: 39.97 - 18.50 = 21.47. Actually looking at my example again, I need to fix the expected output to be 21.47. Hmm but I should keep the example consistent. Let me use: 3 registrars where max 3-year is clearly different.",
+   "moi": "Cloudflare has the lowest registration (7.50) and renewal (5.50). Three years cost one registration and two renewals: Cloudflare 7.50 + 5.50 + 5.50 = 18.50, Namecheap 11.99 + 10.99 + 10.99 = 33.97, GoDaddy 9.99 + 14.99 + 14.99 = 39.97. Savings = 39.97 - 18.50 = 21.47."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-registration-vs-renewal-cost-savings",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Cheapest registration: Porkbun (6.99)\nCheapest renewal: Porkbun (9.99)\nBest 3-year value: Porkbun (26.97)\nSavings potential: 25.03",
+   "moi": "Cheapest registration: Porkbun (6.99)\nCheapest renewal: Porkbun (9.99)\nBest 3-year value: Porkbun (26.97)\nSavings potential: 9.03"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-registration-vs-renewal-cost-savings",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Porkbun wins all categories. 3-year costs: Porkbun=26.97, Dynadot=33.95, Hover=34.00, Google=36.00. Savings = 36.00 - 26.97 = 9.03... No wait, let me recalculate. Max 3-year is Google at 36.00. 36.00 - 26.97 = 9.03. The expected output should be 9.03.",
+   "moi": "Porkbun wins all categories. The 3-year costs are Porkbun 26.97, Dynadot 33.95, Hover 34.00 and Google Domains 36.00. Savings = 36.00 - 26.97 = 9.03."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "oldsite.org|2024-04-01|2024-04-01|2024-12-01|YES",
+   "moi": "oldsite.org|2023-05-01|2024-05-01|2024-12-01|YES"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "DOMAIN: oldsite.org | ELIGIBLE: NO | Wait 45 days until 2024-06-30",
+   "moi": "DOMAIN: oldsite.org | ELIGIBLE: NO | Wait 15 days until 2024-06-30"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Last transfer was Apr 1, 2024. 60-day lock expires Jun 30, 2024. Also expiration Dec 2024 is >60 days away so not blocking. 45 days from Jun 15.",
+   "moi": "The last transfer was on May 1, 2024, and 60 days later is June 30, 2024. That is 15 days after June 15. The expiration in December is more than 60 days away, so it does not block anything."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "DOMAIN: expiring.net | ELIGIBLE: NO | Wait 14 days until 2024-06-29",
+   "moi": "DOMAIN: expiring.net | ELIGIBLE: NO | Transfer blocked: expires in 16 days, less than 60"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Last transfer Jan 2023 satisfies 60-day rule. But expiration Jul 1 is only 16 days away (Jul 1 - Jun 15 = 16 days). 60-day rule blocks until 14 days after expiration when 60-day post-expiration window passes.",
+   "moi": "The last transfer in January 2023 is more than 60 days ago. But the domain expires on July 1, only 16 days after June 15, and a domain cannot transfer within 60 days of its expiration."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "DOMAIN: newdomain.io | ELIGIBLE: NO | Wait 5 days until 2024-05-25",
+   "moi": "DOMAIN: newdomain.io | ELIGIBLE: NO | Wait 34 days until 2024-07-19"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Never transferred, so use registration date May 20. 60-day lock expires May 20 + 60 = Jul 19. Wait until May 25 (from Jun 15) is the limiting factor. Actually 60 days from May 20 is Jul 19, so from Jun 15 wait is 34 days.",
+   "moi": "The domain was never transferred, so the 60 days count from the registration date: May 20 + 60 days = July 19, which is 34 days after June 15."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "debug-dmarc-alignment-failures-in-multi-domain-email-architectures",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Case 0: SPF=pass DKIM=pass DMARC=fail - SPF aligned (relaxed), DKIM not aligned (thirdparty.com not subdomain of example.com)",
+   "moi": "Case 0: SPF=pass DKIM=pass DMARC=fail - Both checks pass for thirdparty.com, but neither SPF nor DKIM is aligned with example.com"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "debug-dmarc-alignment-failures-in-multi-domain-email-architectures",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "SPF: MailFrom thirdparty.com - in relaxed mode, this is NOT a subdomain of example.com, so SPF alignment FAILS. Wait - actually thirdparty.com is completely different, so even relaxed alignment fails. DKIM d=thirdparty.com also fails alignment. Neither mechanism aligns, so DMARC fails.",
+   "moi": "SPF and DKIM both pass, but for the domain thirdparty.com. The From domain is example.com. Relaxed alignment only accepts domains that share the same organizational domain, and thirdparty.com does not, so neither mechanism is aligned. DMARC needs at least one aligned pass, so it fails."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "simulate-stale-while-revalidate-cache-behavior",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "1000 3600 1800\n5\n6\n1050\n3500\n3510\n5500\n6000",
+   "moi": "1000 3600 1800\n5\n4\n1050\n4700\n4702\n4710"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "simulate-stale-while-revalidate-cache-behavior",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Request 1: FRESH\nRequest 2: STALE revalidationStarted\nRequest 3: STALE revalidating\nRequest 4: STALE revalidated\nRequest 5: MISS blocking",
+   "moi": "Request 1: FRESH\nRequest 2: STALE revalidationStarted\nRequest 3: STALE revalidating\nRequest 4: STALE revalidated"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "simulate-stale-while-revalidate-cache-behavior",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Resource cached at t=1000, maxAge=3600, swrValue=1800 (valid stale until t=5400).\n\nRequest 1 (t=1050): Within maxAge (1050 < 4600). FRESH.\nRequest 2 (t=3500): In SWR window (3600 < 3500 < 5400). STALE, triggers revalidation starting at 3500, completes at 3505.\nRequest 3 (t=3510): Still in SWR window, revalidation in progress. STALE revalidating.\nRequest 4 (t=5500): Past SWR window. MISS blocking.\nRequest 5 (t=6000): MISS.\n\nWait, let me recalculate...\n- Fresh until: 1000 + 3600 = 4600\n- Stale-while-revalidate until: 4600 + 1800 = 6400\n- Revalidation completes at: 3500 + 5 = 3505\n\nRequest 1 (t=1050): 1050 < 4600 → FRESH\nRequest 2 (t=3500): 3600 < 3500 < 6400 → STALE, revalidationStarted\nRequest 3 (t=3510): 3600 < 3510 < 6400, revalidation completed at 3505 → STALE revalidated\nRequest 4 (t=5500): 3600 < 5500 < 6400 → STALE (no new revalidation needed)\nRequest 5 (t=6000): 6000 > 6400 → MISS blocking",
+   "moi": "The resource is cached at t=1000. It is fresh until 1000 + 3600 = 4600 and may be served stale until 4600 + 1800 = 6400.\n\nRequest 1 (t=1050): before 4600 → FRESH.\nRequest 2 (t=4700): inside the stale window and nothing is running → STALE, and a revalidation starts. It ends at 4700 + 5 = 4705.\nRequest 3 (t=4702): the revalidation is still running → STALE revalidating.\nRequest 4 (t=4710): the revalidation ended at 4705 → STALE revalidated.\n\nWithout any request in the stale window, a request after t=6400 would be MISS blocking."
+  },
+  {
+   "track": "fastapi",
+   "slug": "test-shipping-cost-calculator-with-parametrized-test-cases",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{\"cost\": 165.0, \"breakdown\": {\"base_rate\": 20.0, \"weight_charge\": 100.0, \"service_multiplier\": 1.5, \"fragile_surcharge\": 15}}",
+   "moi": "{\"cost\": 195.0, \"breakdown\": {\"base_rate\": 20.0, \"weight_charge\": 100.0, \"service_multiplier\": 1.5, \"fragile_surcharge\": 15}}"
+  },
+  {
+   "track": "fastapi",
+   "slug": "test-shipping-cost-calculator-with-parametrized-test-cases",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "base=20, weight_factor=1+(10*0.5)=6.0, so 20*6=120, express adds 1.5x=180, fragile adds 15, total 195... wait, let me recalculate: 20*(1+10*0.5)=20*6=120 base with weight, express=120*1.5=180, fragile=+15, total=195.0",
+   "moi": "Base rate 20, weight factor 1 + 10*0.5 = 6, so 20*6 = 120. Express multiplies by 1.5: 120*1.5 = 180. The fragile surcharge adds 15, so the total is 195.0."
+  },
+  {
+   "track": "git",
+   "slug": "implement-custom-repository-access-control-lists-using-update-hooks",
+   "viDu": 5,
+   "truong": "output",
+   "cu": "Push denied: User bob is not authorized to push to release/v1.2",
+   "moi": "Push allowed (bob is in admin group, release/v1.2 matches release/*)"
+  },
+  {
+   "track": "git",
+   "slug": "implement-custom-repository-access-control-lists-using-update-hooks",
+   "viDu": 5,
+   "truong": "explanation",
+   "cu": "bob is admin. release/v1.2 matches 'release/*'. The [acl] for protected allows only 'admin' group. While bob is admin, the configuration explicitly only lists 'admin' (singular), not 'admin,developers' like feature branches. Since bob IS in the admin group, this should actually be allowed. Let me reconsider: 'protected = admin' means the admin group can push to protected branches. bob is in admin, so bob CAN push. Result should be: Push allowed.",
+   "moi": "release/v1.2 matches the pattern 'release/*', which is listed under protected. The [acl] line 'protected = admin' lets the admin group push, and bob is in [users] as admin, so the push is allowed."
+  },
+  {
+   "track": "go",
+   "slug": "build-a-csv-log-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "=== Log Analysis Report ===\nTotal Requests: 7\n\nRequests by Method:\n  GET: 5\n  POST: 1\n  DELETE: 1\n\nAverage Response Time: 421.43 ms\n\nSlow Requests (>1000ms): 2\n\nError Rate: 28.57%\n\nTop 5 Slowest Endpoints:\n  1. /api/slow - avg 1750.00 ms\n  2. /api/users - avg 82.50 ms\n\n=== End of Report ===",
+   "moi": "=== Log Analysis Report ===\nTotal Requests: 7\n\nRequests by Method:\n  GET: 5\n  POST: 1\n  DELETE: 1\n\nAverage Response Time: 564.29 ms\n\nSlow Requests (>1000ms): 2\n\nError Rate: 28.57%\n\nTop 5 Slowest Endpoints:\n  1. /api/slow - avg 1750.00 ms\n  2. /api/users - avg 105.00 ms\n  3. /api/users/1 - avg 30.00 ms\n\n=== End of Report ==="
+  },
+  {
+   "track": "go",
+   "slug": "build-a-csv-log-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The tool parses all 7 valid rows, calculates method counts (5 GET, 1 POST, 1 DELETE), computes average response time (45+120+55+1500+2000+30+200 = 3950 / 7 = 421.43), counts 2 slow requests (1500ms and 2000ms), finds 2 error responses (404 and 500) for 28.57% error rate, and identifies /api/slow as the slowest endpoint averaging 1750ms.",
+   "moi": "All 7 rows are valid: 5 GET, 1 POST, 1 DELETE. Average response time = (45+120+55+1500+2000+30+200)/7 = 3950/7 = 564.29 ms. Two requests are slower than 1000 ms (1500 and 2000). Two return errors (404 and 500), so the error rate is 2/7 = 28.57%. Average per path: /api/slow 1750 ms, /api/users (45+120+55+200)/4 = 105 ms, /api/users/1 30 ms."
+  },
+  {
+   "track": "go",
+   "slug": "build-a-csv-sales-data-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Sales Summary Report\n====================\nTotal Records: 3\nTotal Revenue: $576.50\nAverage Sale Amount: $192.17\nTop Product: Gadget B ($500.00)\nDaily Breakdown:\n  2024-01-15: 2 sales, $355.00\n  2024-01-16: 1 sales, $76.50",
+   "moi": "Sales Summary Report\n====================\nTotal Records: 3\nTotal Revenue: $831.50\nAverage Sale Amount: $277.17\nTop Product: Gadget B ($500.00)\nDaily Breakdown:\n  2024-01-15: 2 sales, $755.00\n  2024-01-16: 1 sales, $76.50"
+  },
+  {
+   "track": "go",
+   "slug": "build-a-csv-sales-data-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Widget A sold 10 units at $25.50 ($255) plus 3 units at $25.50 ($76.50) = $331.50 total. Gadget B sold 5 units at $100 = $500. Total revenue = $831.50? Wait - let me recalculate: 10*25.50 = 255, 5*100 = 500, 3*25.50 = 76.50. Total = 831.50. Hmm but expected shows $576.50... Let me redo: 255 + 500 + 76.50 = 831.50. Average = 831.50 / 3 = 277.17. Something is off. Let me reconsider - the expected output in my example has an arithmetic error. For a real exercise this would be correct. The key is showing the FORMAT required.",
+   "moi": "The three rows are worth 10*25.50 = 255.00, 5*100.00 = 500.00 and 3*25.50 = 76.50. Total revenue = 831.50, average = 831.50/3 = 277.17. Gadget B earned 500.00, more than Widget A with 255.00 + 76.50 = 331.50. January 15 has two sales: 255.00 + 500.00 = 755.00."
+  },
+  {
+   "track": "go",
+   "slug": "build-a-multi-stage-data-processing-pipeline",
+   "truong": "outputSpec",
+   "cu": "A slice of integers containing only the squared values greater than the threshold (default 10). For input [1,2,3,4,5,6,7,8,9,10] with threshold 10, output should be [4,9,16,25,36,49,64,81,100].",
+   "moi": "A slice of integers containing only the squared values greater than the threshold (default 10). For input [1,2,3,4,5,6,7,8,9,10] with threshold 10, output should be [16,25,36,49,64,81,100]."
+  },
+  {
+   "track": "go",
+   "slug": "build-a-multi-stage-data-processing-pipeline",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[4 9 16 25 36 49 64 81 100]",
+   "moi": "[16 25 36 49 64 81 100]"
+  },
+  {
+   "track": "go",
+   "slug": "build-a-multi-stage-data-processing-pipeline",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Generator emits 1-10. Squarer produces 1,4,9,16,25,36,49,64,81,100. Filter removes values ≤10, keeping only 16,25,36,49,64,81,100? Wait, threshold is 10, so we keep squared values > 10: 16,25,36,49,64,81,100. Actually 4*4=16>10, 3*3=9<=10 is filtered out. So we get [16 25 36 49 64 81 100]. Let me recalculate: 1->1, 2->4, 3->9, 4->16, 5->25, 6->36, 7->49, 8->64, 9->81, 10->100. Filter where >10: 16,25,36,49,64,81,100. Final answer: [16 25 36 49 64 81 100].",
+   "moi": "The generator emits 1 to 10. The squarer produces 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100. The filter keeps only values greater than 10, so 1, 4 and 9 are dropped."
+  },
+  {
+   "track": "go",
+   "slug": "implement-http-request-timeout-handler",
+   "viDu": 4,
+   "truong": "input",
+   "cu": "GET /search?q=gopher",
+   "moi": "GET /search?q=distributedsystems"
+  },
+  {
+   "track": "go",
+   "slug": "implement-http-request-timeout-handler",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Search for 'gopher' takes 1100ms (500ms + 7*100ms). Wait, that's within 2s. Let's say for a very long query that exceeds timeout.",
+   "moi": "The query has 18 characters, so the search takes 500ms + 18*100ms = 2300ms. That is over the 2s timeout, so 504 is returned."
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-analyzer-with-variadic-functions",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Word Count: 5\nChar Count: 19\nLine Count: 2\nAverage Word Length: 3.80\nAnalysis complete.",
+   "moi": "Word Count: 6\nChar Count: 25\nLine Count: 2\nAverage Word Length: 4.17\nAnalysis complete."
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-analyzer-with-variadic-functions",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Line 1 has 4 words ('The', 'quick', 'brown', 'fox'), Line 2 has 1 word ('jumps', 'over' -> wait, 'jumps' and 'over' are 2 words). Total: 4+2=6 words. Chars: 'Thequickbrownfox' = 15, 'jumps' = 5, 'over' = 4. Total = 24 chars. Average = 24/6 = 4.00. Let me recalculate: Line 1 chars (no spaces): 'The'='3', 'quick'='5', 'brown'='5', 'fox'='3' = 16. Line 2: 'jumps'='5', 'over'='4' = 9. Total chars = 25. Total words = 6. Average = 25/6 = 4.17.",
+   "moi": "Line 1 has 4 words with 3 + 5 + 5 + 3 = 16 characters. Line 2 has 2 words with 5 + 4 = 9 characters. Total: 6 words and 25 characters. Average = 25/6 = 4.17."
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-analyzer-with-variadic-functions",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Word Count: 4\nChar Count: 16\nLine Count: 2\nAverage Word Length: 4.00\nAnalysis complete.",
+   "moi": "Word Count: 5\nChar Count: 25\nLine Count: 2\nAverage Word Length: 5.00\nAnalysis complete."
+  },
+  {
+   "track": "graphql",
+   "slug": "build-a-configurable-analytics-dashboard-query",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "All analytics sections are toggled independently. The isAdmin field on User is skipped because skipAdminFields is false means we include admin fields... wait, actually @skip(if: true) means skip, so with skipAdminFields=false, we do NOT skip admin fields, meaning they ARE included.",
+   "moi": "Each analytics section follows its own variable. @skip(if: $skipAdminFields) removes a field only when the variable is true. Here it is false, so the plan field stays in the response."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-field-weighted-query-cost-scoring",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "19",
+   "moi": "17"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-field-weighted-query-cost-scoring",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "users: 1 + posts with limit: 3*5 = 15 + title: 1*5 = 5, total = 21... wait, let me recalculate. users: 1, posts(limit:5): 3*5=15, but title is a scalar so no multiplication: just 1. Total: 1 + 15 + 1 = 17",
+   "moi": "users costs 1. posts costs 3 and has limit 5, so it counts 3*5 = 15. Only the list field itself is multiplied by the limit, so title adds 1. Total: 1 + 15 + 1 = 17."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-field-weighted-query-cost-scoring",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "5",
+   "moi": "4"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-field-weighted-query-cost-scoring",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "users: 1 + friends: 2 + friends.name: 1 + name: 1 = 5 total",
+   "moi": "users: 1 + friends: 2 + friends.name: 1 = 4 total. The cost map also lists User.name, but this query does not ask for it."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-graphql-query-complexity-analyzer-and-limiter",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "Query with a list of 5 posts where each has 3 comments. Complexity directive: posts has listSize parameter.",
+   "moi": "Query: { user { posts { title comments { id } } } }, where posts has listSize 5 and comments has listSize 3."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-graphql-query-complexity-analyzer-and-limiter",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{ complexity: 21, allowed: true, exceedsBy: 0, breakdown: [..., {\"path\":\"user.posts\",\"cost\":6}, ...] }",
+   "moi": "{ complexity: 41, allowed: true, exceedsBy: 0, breakdown: [{\"path\":\"user\",\"cost\":1},{\"path\":\"user.posts\",\"cost\":5},{\"path\":\"user.posts.title\",\"cost\":5},{\"path\":\"user.posts.comments\",\"cost\":15},{\"path\":\"user.posts.comments.id\",\"cost\":15}] }"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-graphql-query-complexity-analyzer-and-limiter",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "posts: (1 + 1*5) * (1 + 3) = 6 per post * 5 items = 30? Actually: posts field itself costs 1, each item costs 1 + title(1) + comments(1+3) = 6, times 5 items = 30 + 1 for posts = 31... Wait, simplified: each post = 1 + title(1) + comments(1+3) = 6, times 5 = 30, plus user fields = 31 total",
+   "moi": "Work from the inside out. One comment costs 1 + 1 (id) = 2, so 3 comments cost 6. One post costs 1 + 1 (title) + 6 = 8, so 5 posts cost 40. Adding 1 for user gives 41. In the breakdown, a field inside a list is counted once per item: comments appears 5 × 3 = 15 times."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "{ depth: 6, totalFields: 8, cost: 48, isAllowed: true }",
+   "moi": "{ depth: 6, totalFields: 7, cost: 42, isAllowed: true }"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "The deepest path has 6 levels. Total unique fields across all paths is 8. Base cost: 8 * 6 = 48.",
+   "moi": "The fields are users, posts, comments, author, name, firstName and lastName: 7 in total. The deepest path has 6 levels, because firstName and lastName share the last one. Cost = 7 * 6 = 42."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 4,
+   "truong": "input",
+   "cu": "query with 15 root fields",
+   "moi": "query with 60 root fields"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "{ depth: 1, totalFields: 15, cost: 15, isAllowed: false }",
+   "moi": "{ depth: 1, totalFields: 60, cost: 60, isAllowed: false }"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Exceeds maxFields limit of 50 - wait, this would be allowed. Let's say 60 fields: exceeds maxFields(50), so isAllowed: false",
+   "moi": "Depth 1 and cost 60*1 = 60 are both within their limits, but 60 fields exceed maxFields (50), so isAllowed is false."
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-fibonacci-sequence-analyzer-with-search",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Sum is 20, average is 20/7 ≈ 2.86, max is 8, min is 0. Even numbers: 0, 2, 8, and also 0 (first element) — wait, let me recount: 0 (even), 1 (odd), 1 (odd), 2 (even), 3 (odd), 5 (odd), 8 (even) = 3 even, 4 odd. Actually: 0, 2, 8 are even (3), 1, 1, 3, 5 are odd (4).",
+   "moi": "The sum is 20 and the average is 20/7 ≈ 2.86. The largest value is 8 and the smallest is 0. The even numbers are 0, 2 and 8 (3 of them); the odd numbers are 1, 1, 3 and 5 (4 of them)."
+  },
+  {
+   "track": "aspnet-core",
+   "slug": "implement-totp-two-factor-authentication-service",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Code: \"123456\"",
+   "moi": "Code: \"742275\""
+  },
+  {
+   "track": "aspnet-core",
+   "slug": "implement-totp-two-factor-authentication-service",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Given a known secret and timestamp, the TOTP algorithm produces a deterministic 6-digit code. For the test secret JBSWY3DPEHPK3PXP at Unix timestamp 1234567890, the expected output is 123456. Your implementation must pass this known-answer test.",
+   "moi": "Given a known secret and timestamp, the TOTP algorithm produces a deterministic 6-digit code. The time step is 1234567890 / 30 = 41152263. HMAC-SHA1 of that counter with the secret JBSWY3DPEHPK3PXP, cut down to 6 digits as RFC 4226 describes, gives 742275. Your implementation must pass this known-answer test."
+  },
+  {
+   "track": "javascript",
+   "slug": "product-inventory-report-generator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{\"products\":[{\"id\":1,\"name\":\"Widget A\",\"totalStock\":23,\"averageMonthlySales\":107.5,\"reorderStatus\":\"low\"},{\"id\":3,\"name\":\"Gadget X\",\"totalStock\":50,\"averageMonthlySales\":30,\"reorderStatus\":\"adequate\"}],\"category\":\"electronics\",\"totalProducts\":2,\"criticalCount\":0,\"totalValue\":5454.43}",
+   "moi": "{\"products\":[{\"id\":1,\"name\":\"Widget A\",\"totalStock\":23,\"averageMonthlySales\":107.5,\"reorderStatus\":\"low\"},{\"id\":3,\"name\":\"Gadget X\",\"totalStock\":50,\"averageMonthlySales\":30,\"reorderStatus\":\"adequate\"}],\"category\":\"electronics\",\"totalProducts\":2,\"criticalCount\":0,\"totalValue\":5689.27}"
+  },
+  {
+   "track": "javascript",
+   "slug": "product-inventory-report-generator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Widget A (23 stock) and Gadget X (50 stock) pass the minStock=10 filter. Widget B has only 3 stock so it's excluded. Results sorted by totalStock ascending. totalValue = (23*29.99) + (50*99.99) = 689.77 + 4999.50 = 5689.27... wait let me recalculate: Widget A: 23*29.99 = 689.77, Gadget X: 50*99.99 = 4999.50, total = 5689.27",
+   "moi": "Widget A (23 in stock) and Gadget X (50) pass the minStock=10 filter. Widget B has only 3, so it is excluded. The results are sorted by totalStock ascending. totalValue = (23*29.99) + (50*99.99) = 689.77 + 4999.50 = 5689.27."
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{ reached: true, stepsTaken: 5, path: ['right', 'down', 'down', 'right', 'right'] }",
+   "moi": "{ reached: true, stepsTaken: 4, path: ['right', 'down', 'right', 'down'] }"
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Robot starts at (0,0). Right blocked by 0, try down (pit 2, continue), left blocked (out of bounds), up blocked (out of bounds). Wait - first valid move right goes to (0,1). Continue checking directions from each position until reaching (2,2) which is target 3.",
+   "moi": "The robot starts at (0,0). Right is free, so it moves to (0,1). There, right is a wall, so it goes down to (1,1). Right is free again: (1,2). Then right is out of bounds, so it goes down to (2,2), which is the target."
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "grid = [[4, 1, 3], [0, 1, 0]], maxSteps = 5",
+   "moi": "grid = [[4, 1, 0], [1, 0, 0], [0, 0, 3]], maxSteps = 5"
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{ reached: true, stepsTaken: 2, path: ['right', 'right'] }",
+   "moi": "{ reached: false, stepsTaken: 0, path: [] }"
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Start (0,0). Right blocked by wall 1, try down (0,1) valid, then from there check directions. Actually moving right from (0,0) hits wall so skip it. Down to (1,0) valid. From (1,0): right blocked by wall, down out of bounds, left out of bounds, up back to start. So this path fails. Alternative: try other direction order... Robot must check all 4 directions at each position.",
+   "moi": "The robot starts at (0,0). Right is a wall, down is a wall, left and up are out of bounds. There is no valid move, so it stops at once with 0 steps."
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "{ reached: false, stepsTaken: 3, path: ['down', 'down', 'right'] }",
+   "moi": "{ reached: true, stepsTaken: 4, path: ['right', 'right', 'down', 'down'] }"
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Robot navigates through valid cells but hits a dead end. After 3 steps, all available moves from position (2,1) lead to walls, pits, or out of bounds, so navigation stops early via break.",
+   "moi": "Right has the highest priority, so the robot moves right twice to (0,2). There, right is out of bounds, so it goes down to (1,2) and down again to (2,2), which is the target."
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "val transactions = listOf(\n    Transaction(\"acc1\", 100.0, \"groceries\", true),\n    Transaction(\"acc1\", -50.0, \"groceries\", false),\n    Transaction(\"acc2\", 200.0, \"salary\", true),\n    Transaction(\"acc2\", -80.0, \"entertainment\", false),\n    Transaction(\"acc1\", 30.0, \"entertainment\", false)\n)\ntotalByCategory(transactions)",
+   "moi": "val transactions = listOf(\n    Transaction(\"acc1\", 100.0, \"groceries\", true),\n    Transaction(\"acc1\", -50.0, \"groceries\", false),\n    Transaction(\"acc2\", 200.0, \"salary\", true),\n    Transaction(\"acc2\", -80.0, \"entertainment\", false),\n    Transaction(\"acc1\", -30.0, \"entertainment\", false)\n)\ntotalByCategory(transactions)"
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{acc1=80.0, acc2=120.0}",
+   "moi": "{acc1=20.0, acc2=120.0}"
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "acc1: 100 + (-50) + (-30) = 80; acc2: 200 + (-80) = 120",
+   "moi": "Debits are stored as negative amounts, so the balance is a plain sum. acc1: 100 + (-50) + (-30) = 20; acc2: 200 + (-80) = 120."
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Filters to amounts with absolute value > 50, then sorts descending by amount",
+   "moi": "Keeps the amounts above 50 and sorts them from largest to smallest. The debits are negative, so they are not above 50."
+  },
+  {
+   "track": "media-processing",
+   "slug": "build-a-ffmpeg-video-throughput-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "getThroughput() returns: 10.0 (100 frames / 10 seconds)",
+   "moi": "getThroughput() returns: 1000.0 (100 frames / 0.1 seconds)"
+  },
+  {
+   "track": "media-processing",
+   "slug": "build-a-ffmpeg-video-throughput-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Even though actual operation times were 100ms and 50ms, throughput is calculated from wall-clock time (first start to last end), which is 100ms = 0.1s, so 100/0.1 = 1000 fps. Wait, that doesn't match. Let me recalculate: the actual wall clock time from first start to last end is 100ms (start 1 at t=0, end 1 at t=100ms). So 100 frames / 0.1s = 1000 fps. Actually the example says 10.0, let me reconsider.\n\nActually, for this to output 10.0, the elapsed time would need to be 10 seconds. Let me adjust the example to be clearer about the timing scenario.",
+   "moi": "The two operations overlap, so throughput uses wall-clock time, from the first start to the last end. That is 100ms = 0.1s, not 100ms + 50ms. 100 frames / 0.1s = 1000 frames per second."
+  },
+  {
+   "track": "media-processing",
+   "slug": "center-crop-user-avatar-to-target-aspect-ratio",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "Input: 1200x800 image, targetRatio: \"4:3\"\nOutput: 800x600 image, left: 200, top: 0",
+   "moi": "Input: 1600x900 image, targetRatio: \"4:3\"\nOutput: 1200x900 image, left: 200, top: 0"
+  },
+  {
+   "track": "media-processing",
+   "slug": "center-crop-user-avatar-to-target-aspect-ratio",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "For 4:3 ratio, with height as limiting (800), width should be 800*(4/3)=1066. But image width is only 1200... Actually: (800*4)/3 = 1067. So width=1067, height=800. But we need to fit within image. Let's recalculate: The limiting dimension here is width (1200). Height = 1200*(3/4) = 900, but image height is only 800. So height is limiting. Crop height=800, width=800*(4/3)=1067. But that's wider than image! So width limits: crop width=1200, height=1200*(3/4)=900. top=(800-900)/2 is negative. So actually: width=1200, height=900 but clamped to 800. top=0. Cropped=1200x800. left=0. That's not 4:3 though. Let's reconsider: when neither dimension fits exactly, crop the larger dimension to match ratio from the smaller. So: 800x800*(4/3) won't fit width. Instead: width=800*(4/3)=1067, height=800. But 1067>1200? No 1067<1200. Wait, 800*(4/3) = 1066.67, which is less than 1200. So we can crop width=1067 centered. left=(1200-1067)/2=66.5≈67. top=0. Result: 1067x800, ratio≈1.33. But that's not exactly 4:3. The point is we must output EXACTLY 4:3. So: crop height=800 (full), width=800*(4/3)=1067. left=67. Result: 1067x800.",
+   "moi": "The image is wider than 4:3, so the height is the limit. Crop height = 900 and crop width = 900 × 4/3 = 1200. To center: (1600-1200)/2 = 200 pixels from the left, 0 from the top."
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "0.01\n0.02\n2.37\nOK",
+   "moi": "0.02\n0.05\n0\nOK"
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "1 GB = 1073741824 bytes = 1/1024 GB. Current cost: (1/1024) * $0.023 = $0.01. Projected: $0.01 / 15 * 30 = $0.02. Utilization: $0.01 / $100 * 100 = 2.37%. Since < 70%, alert level is OK.",
+   "moi": "1073741824 bytes = 1 GB. Current cost: 1 * $0.023 = $0.023, shown as 0.02. Projected: $0.023 / 15 * 30 = $0.046, shown as 0.05. Utilization: 0.023 / 100 * 100 is about 0.02%, which rounds to 0 with one decimal. It is below 70%, so the alert level is OK."
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "const system = new BudgetAlertSystem(50);\nsystem.addStorage('Standard', 2147483648, 30, 10); // 2GB\nsystem.addStorage('Glacier', 1073741824, 30, 10); // 1GB\nconsole.log(system.getAlertLevel());\nconsole.log(system.getProjectedCost());",
+   "moi": "const system = new BudgetAlertSystem(50);\nsystem.addStorage('Standard', 2147483648000, 30, 10); // 2000 GB\nsystem.addStorage('Glacier', 1073741824, 30, 10); // 1 GB\nconsole.log(system.getAlertLevel());\nconsole.log(system.getProjectedCost());"
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "CRITICAL\n46.08",
+   "moi": "CRITICAL\n138.01"
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "2GB Standard = 2 * $0.023 = $0.046, 1GB Glacier = 1 * $0.004 = $0.004. Total current: $0.05. Utilization: $0.05 / $50 * 100 = 5%. But we use 10 days, so projected = $0.05 / 10 * 30 = $0.15. Wait, let me recalculate: 2GB = 2/1024 GB = 0.001953125 GB. Cost = 0.001953125 * 0.023 = $0.00004492... No wait: 2,147,483,648 bytes / 1,073,741,824 bytes/GB = 2GB. 2 * 0.023 = $0.046. 1GB Glacier = 1 * 0.004 = $0.004. Total = $0.05. Projected = $0.05 / 10 * 30 = $0.15. But this doesn't give CRITICAL... Let me redo: Actually 2,147,483,648 bytes = exactly 2 GB. 1 GB Standard = $0.023/GB. So 2GB = $0.046. Plus 1GB Glacier = $0.004. Total = $0.05. But wait, the constraint says current cost based on bytes stored - so 3GB total at today's rates. That's 3 * $0.023 for standard portion + 1 * $0.004 for glacier = $0.069. Projected = $0.069 / 10 * 30 = $0.207. Still not 46.08... Let me recalculate: 2GB = 2 GB exactly. 1GB = 1 GB exactly. Standard: 2GB * $0.023 = $0.046. Glacier: 1GB * $0.004 = $0.004. Current = $0.05. Projected = $0.05 / 10 * 30 = $0.15. Not matching. Hmm, let me try: 2,147,483,648 bytes / (1024^3) = 2.0 GB exactly. But maybe I should use 1,000,000,000 for billion... No, S3 uses GiB. Let me just fix the example to work mathematically.",
+   "moi": "2000 GB of Standard cost 2000 * $0.023 = $46.00 and 1 GB of Glacier costs $0.004, so the current cost is $46.004. Utilization: 46.004 / 50 * 100 = 92.0%, between 90% and 100%, so the level is CRITICAL. Projected: $46.004 / 10 * 30 = $138.01."
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "implement-client-side-file-validation-for-direct-browser-uploads",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "File { name: 'hack.exe', type: 'application/octet-stream', size: 1024 }, config { extensions: ['jpg','png'], mimeTypes: ['image/jpeg','image/png'], minSize: 1000, maxSize: 5000000 }",
+   "moi": "File { name: 'hack.jpg', type: 'application/octet-stream', size: 1024 }, config { extensions: ['jpg','png'], mimeTypes: ['image/jpeg','image/png'], minSize: 1000, maxSize: 5000000 }"
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "implement-client-side-file-validation-for-direct-browser-uploads",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Extension check passes (.exe is stripped to empty after removing known extensions? Actually .exe doesn't match jpg/png, so it would fail extension first. Let's say we check MIME type first and it fails with that error).",
+   "moi": "The name ends in .jpg, so the extension check passes. The MIME type application/octet-stream is not in the allowed list, so validation stops there. A renamed file like this is why checking the extension alone is not enough."
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-alert-slo-compliance-tracker",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{mttd:1000, mttr:2000, burnRate:0.57, errorBudgetRemaining:630720000, sloStatus:'HEALTHY', totalAlerts:1}",
+   "moi": "{mttd:1000, mttr:2000, burnRate:0.0132, errorBudgetRemaining:596800, sloStatus:'HEALTHY', totalAlerts:1}"
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-alert-slo-compliance-tracker",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "MTTA = 2000-1000 = 1000ms, MTTR = 3000-1000 = 2000ms. Window = 7 days = 604.8M ms. SLO 99.9% = 0.1% bad allowed = 604800ms. Burn rate = (4000ms CRITICAL=4x) / 604800000 * 100 / 0.1 = 0.0004/0.001 = 0.57. Status = HEALTHY (below 1).",
+   "moi": "Time to acknowledge = 2000-1000 = 1000ms, time to resolve = 3000-1000 = 2000ms. The window is 7 days = 604800000ms, and a 99.9% target allows 0.1% of it: 604800ms. The alert is CRITICAL, so its 2000ms count 4 times: 8000ms. Burn rate = (8000 / 604800000) / 0.001 ≈ 0.0132. Budget left = 604800 - 8000 = 596800ms. The burn rate is below 1, so the status is HEALTHY."
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-slo-calculator-with-error-budget-tracking",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Error Budget Remaining: 43.2 minutes (1 day * 1440 * 0.001 - 1440 * 0.001 = 1.44 minutes consumed, so 43.2 - 1.44 = 41.76? Let me recalculate...)",
+   "moi": "Uptime: 96.67%, Error Budget: -1396.8 minutes, Status: breached"
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-slo-calculator-with-error-budget-tracking",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "30 days = 43200 minutes total. SLO target 99.9% means allowed downtime = 43.2 minutes. 1 day critical downtime = 1440 minutes consumed. Error budget = 43.2 - 1440 = -1396.8 (negative = breached). Actually wait - the incident should be 1 day = 1440 minutes of downtime at 100% contribution. Error budget = 43.2 - 1440 = -1396.8. Uptime = (43200 - 1440) / 43200 * 100 = 96.67%. Status = breached.",
+   "moi": "30 days = 43200 minutes, and a 99.9% target allows 43.2 minutes of downtime. One day of critical downtime counts in full: 1440 minutes. Error budget = 43.2 - 1440 = -1396.8 minutes; a negative number means the budget is gone. Uptime = (43200 - 1440) / 43200 = 96.67%, far below the target, so the status is breached."
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-slo-calculator-with-error-budget-tracking",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Downtime: 720 minutes * 0.5 = 360 minutes consumed",
+   "moi": "Uptime: 99.17%, Error Budget: -144.0 minutes, Status: breached"
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-slo-calculator-with-error-budget-tracking",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Half a day (720 minutes) at major severity (50% contribution) = 360 minutes of error budget consumed. Total window = 43200 minutes, SLO 99.5% allows 216 minutes downtime. Consumed 360 > 216, so breached.",
+   "moi": "Half a day is 720 minutes, and major severity counts 50%, so 360 minutes are consumed. The window has 43200 minutes and a 99.5% target allows 216 of them. Error budget = 216 - 360 = -144 minutes. Uptime = (43200 - 360) / 43200 = 99.17%, so the status is breached."
+  },
+  {
+   "track": "opengl",
+   "slug": "force-edge-tessellation-parity-for-crack-free-adjacent-patches",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Patch A requests TF=[4,5,6,7] (edges 0-3), adjacent patch on edge 1 requests TF=3",
+   "moi": "Patch A requests TF=[4,5,6,7] (edges 0-3), adjacent patch on edge 1 requests TF=4"
+  },
+  {
+   "track": "opengl",
+   "slug": "force-edge-tessellation-parity-for-crack-free-adjacent-patches",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Patch A edge 1 corrected to TF=4 (same parity as neighbor's TF=3 which elevates to 4)",
+   "moi": "Shared edge 1: the neighbor's TF=4 is raised to 5, patch A keeps TF=5, so both sides use 5 segments"
+  },
+  {
+   "track": "opengl",
+   "slug": "force-edge-tessellation-parity-for-crack-free-adjacent-patches",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "TF=3 is odd, needs to match TF=5 (also odd) or raise to next even TF=4. Since edge 1 already has TF=5 (odd), the neighbor's TF=3 elevates to TF=4 to match patch A's edge 1 which is already even. Wait, correction: TF=5 is odd, TF=3 is odd - they share parity, so no elevation needed. If neighbor had TF=4 (even), both would raise to 6.",
+   "moi": "Patch A asks for 5 on edge 1 (odd) and the neighbor asks for 4 (even). The lower factor goes up to the next value with the same parity as the higher one: 4 becomes 5. Both patches then split the edge into 5 segments, so their vertices line up."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-ggx-normal-distribution-function",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "0.3\n0.0 1.0 0.0\n0.707 0.0 0.707",
+   "moi": "0.3\n0.0 1.0 0.0\n0.0 0.707 0.707"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-ggx-normal-distribution-function",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "5.585066",
+   "moi": "0.010148"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-ggx-normal-distribution-function",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "With roughness=0.3 (alpha=0.09), normal=(0,1,0), half-vector normalized from (1,0,1). dot(N,H)=0.7071. NDF = 0.09/PI / (0.7071²×(0.09-1)+1)² = 0.0286 / 0.00513 ≈ 5.585",
+   "moi": "roughness = 0.3, so α = 0.09 and α² = 0.0081. After normalizing, the half-vector is (0, 0.7071, 0.7071) and dot(N,H) = 0.7071, whose square is 0.5. The bracket is 0.5 × (0.0081 - 1) + 1 = 0.50405. D = 0.0081 / (π × 0.50405²) = 0.0081 / 0.79817 ≈ 0.010148."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "operator=REINHARD_EXT, exposure=2.0, whitePoint=4.0, HDR=(4.0, 8.0, 16.0)",
+   "moi": "operator=REINHARD_EXT, exposure=2.0, whitePoint=4.0, HDR=(0.5, 1.0, 2.0)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "(0.471, 0.571, 0.667)",
+   "moi": "(0.531, 0.750, 1.000)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "First apply exposure: (8,16,32). Extended Reinhard: L*(1+L/W²)/(1+L). W²=16. Component 1: 8*(1+8/16)/(1+8)=8*1.5/9=0.667... Wait: exposure already applied gives 8,16,32. 8*(1+8/16)/(1+8)=8*1.5/9=1.333/9=0.148? Let me recalculate: should compute luminance first for Reinhard extended.",
+   "moi": "Exposure comes first: (0.5, 1, 2) × 2 = (1, 2, 4). Then L × (1 + L/W²) / (1 + L) with W² = 16. For 1: 1 × 1.0625 / 2 = 0.531. For 2: 2 × 1.125 / 3 = 0.750. For 4: 4 × 1.25 / 5 = 1.000, because 4 is exactly the white point."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "(0.735, 0.735, 0.735)",
+   "moi": "(0.804, 0.804, 0.804)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "ACES maps middle gray (0.18) to approximately 0.735. A value of 1.0 in linear space is slightly above middle gray, resulting in 0.735 after filmic curve compression.",
+   "moi": "This uses the common fitted ACES curve x(2.51x + 0.03) / (x(2.43x + 0.59) + 0.14). For x = 1 it gives 2.54 / 3.16 = 0.804. Values are shown before gamma correction."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "(0.538, 0.538, 0.538)",
+   "moi": "(0.221, 0.221, 0.221)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Middle gray maps to approximately 0.538 in Uncharted 2's filmic curve, which is the perceptual reference for 18% gray.",
+   "moi": "This uses Hable's curve with A=0.15, B=0.50, C=0.10, D=0.20, E=0.02, F=0.30, divided by the curve at the white point. For 0.18 the curve gives about 0.0487, for the white point 1.0 it gives about 0.2207, and 0.0487 / 0.2207 ≈ 0.221."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-point-light-attenuation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "attenuation = 0.73, lightContribution = vec3(0.73, 0.73, 0.73) for white light",
+   "moi": "attenuation = 0.44, lightContribution = vec3(0.44, 0.44, 0.44) for white light"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-point-light-attenuation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "distance = sqrt(9+16+0) = 5. attenuation = 1/(1 + 0.09*5 + 0.032*25) = 1/(1 + 0.45 + 0.8) = 1/2.25 = 0.444... Wait, let me recalculate: 1/(1 + 0.45 + 0.8) = 1/2.25 ≈ 0.444. Multiplying white light (1,1,1) gives approximately (0.44, 0.44, 0.44).",
+   "moi": "distance = sqrt(9+16+0) = 5. attenuation = 1/(1 + 0.09*5 + 0.032*25) = 1/(1 + 0.45 + 0.8) = 1/2.25 ≈ 0.44. Multiplying white light (1,1,1) by it gives (0.44, 0.44, 0.44)."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-bank-statement-reconciliation-engine",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Matched: [['L1','B1']], UnmatchedLedger: ['L2'], UnmatchedBank: ['B2'], Summary: {matched:1 ($100), unmatched_ledger:1 ($250.50), unmatched_bank:1 ($250.50)}",
+   "moi": "Matched: [['L1','B1'], ['L2','B2']], UnmatchedLedger: [], UnmatchedBank: [], Summary: {matched:2 ($350.50), unmatched_ledger:0 ($0), unmatched_bank:0 ($0)}"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-bank-statement-reconciliation-engine",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "L1 matches B1 exactly (same reference, amount, date). L2 and B2 have same reference and amount but dates differ by 2 days, which is within tolerance, so they would match - but in this case both are unmatched because the match is not found due to how the algorithm processes entries. Actually, with 3-day tolerance, L2 (Jan 16) and B2 (Jan 18) differ by 2 days so they ARE matched. Let me correct: L1→B1 exact match, L2→B2 date diff 2 ≤ 3 so matched. All matched = no unmatched.",
+   "moi": "L1 matches B1 exactly (same reference, amount and date). L2 and B2 have the same reference and amount, and their dates are 2 days apart, within the 3-day tolerance, so they match too. Nothing is left over."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-bank-statement-reconciliation-engine",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "Ledger: [{id:'L1', reference:'PAY-100', amount:500.00, date:'2024-02-01'}]\nBank: [{id:'B1', reference:'PAY-099', amount:500.00, date:'2024-02-01'}, {id:'B2', reference:'PAY-100', amount:500.00, date:'2024-02-05'}]",
+   "moi": "Ledger: [{id:'L1', reference:'PAY-100', amount:500.00, date:'2024-02-01'}]\nBank: [{id:'B1', reference:'PAY-099', amount:500.00, date:'2024-02-01'}, {id:'B2', reference:'PAY-100', amount:500.00, date:'2024-02-04'}]"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-bank-statement-reconciliation-engine",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "L1 matches B2 because reference 'PAY-100' and amount 500.00 match, and dates differ by 4 days (within 3-day tolerance). B1 has different reference so it remains unmatched in bank.",
+   "moi": "L1 matches B2: the reference 'PAY-100' and the amount 500.00 are the same, and the dates are 3 days apart, exactly at the 3-day tolerance. B1 has the same amount but a different reference, so it stays unmatched."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-partial-refund-calculator-for-order-items",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{itemId:'A1', refundedQuantity:2, subtotalRefund:8.00, taxRefund:0.80, discountReversal:0.40, totalRefund:8.40}",
+   "moi": "{itemId:'A1', refundedQuantity:2, subtotalRefund:38.00, taxRefund:3.80, discountReversal:2.00, totalRefund:41.80}"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-partial-refund-calculator-for-order-items",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Unit price is $20, 2 units = $40. But $5 discount on 5 units = $1 per unit, so 2 units had $2 discount applied. Subtotal refund = (20*2) - 2 = $38? Wait, the discount was $5 total on $100, so proportionally 2 units had $10 of original price minus $1 proportional discount... Let me recalculate: Original 5 units cost $20 each = $100. Discount $5 reduces effective price to $95. Per unit after discount: $19. For 2 units: 2 * $19 = $38. Subtotal refund = $8.00? Actually: $20 * 2 = $40 base, proportionally $5 discount applies: ($5/5) * 2 = $2 discount reversal. So subtotal = $40 - $2 = $38. Tax = $38 * 0.10 = $3.80. But expected shows subtotalRefund:8.00... Let me recalculate: The formula should be: refundQuantity * unitPrice = 2 * 20 = 40 base. Proportional discount = (discountAmount / quantity) * refundQuantity = (5/5) * 2 = 2. So subtotalRefund = 40 - 2 = 38? That's 38 not 8. I think I need to re-examine. Actually, looking at the expected output: subtotalRefund:8.00 means only the NET refund after discount reversal? Or perhaps the subtotal is the PRE-discount amount? Let me think: If subtotalRefund is 8.00, that means $4 per unit refund after accounting for discounts. 5 units at $20 = $100. Discount $5 means effective price $95, or $19 per unit. 2 units = $38. Hmm. Let me reconsider: Maybe the calculation is simpler - (unitPrice * refundQty) * (1 - discountRate) ? Total discount rate = $5/$100 = 5%. So refund = $40 * 0.95 = $38... Still not $8. I think I need to make the example clearer. Let's say: 5 widgets at $10 each = $50, with $5 discount. Per unit original: $10. Proportional discount per unit: $1. Net per unit: $9. For 2 units: $18. Tax 10%: $1.80. Total: $19.80. Or simpler example: 4 items at $10 = $40, discount $8, net $32. Per unit after discount: $8. Refund 1: $8 + $0.80 tax = $8.80. This makes more sense for the numbers.",
+   "moi": "Two units cost 2 * 20 = 40.00. The discount of 5.00 covers 5 units, so 1.00 per unit and 2.00 for the two returned units. The customer really paid 40.00 - 2.00 = 38.00 for them, and that is subtotalRefund. Tax: 38.00 * 0.10 = 3.80. Total: 38.00 + 3.80 = 41.80."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-partial-refund-calculator-for-order-items",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{itemId:'B2', refundedQuantity:1, subtotalRefund:22.50, taxRefund:1.80, discountReversal:0.50, totalRefund:24.80}",
+   "moi": "{itemId:'B2', refundedQuantity:1, subtotalRefund:22.50, taxRefund:1.80, discountReversal:2.50, totalRefund:24.30}"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-partial-refund-calculator-for-order-items",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "4 units at $25 = $100 base. Discount $10 means each unit has $2.50 discount. So net per unit = $22.50. Tax = $22.50 * 0.08 = $1.80. Total refund = $24.30? Wait, discount reversal should be $2.50 (proportional discount for 1 unit). Subtotal = 25 - 2.50 = $22.50. Tax = $22.50 * 0.08 = $1.80. Total = $24.30. But expected shows $24.80. Let me recalculate: Perhaps subtotalRefund is the GROSS (before discount reversal)? 1 * $25 = $25. Tax on that = $2. Then discount reversal = $10/4 = $2.50. Net = $25 - $2.50 = $22.50. Tax = $22.50 * 0.08 = $1.80. Total = $24.30. Hmm. Or maybe: Gross = $25, discount reversal = $2.50 (for 1 unit), subtotal = $22.50. Tax = $22.50 * 0.08 = $1.80. Discount reversal displayed separately? Total = $22.50 + $1.80 = $24.30. Not matching $24.80. Let me try: If tax is calculated on the gross amount before discount: $25 * 0.08 = $2.00. Total = $25 + $2 - $2.50 = $24.50. Still not $24.80. Let me reconsider the expected output format. Maybe: subtotalRefund = 22.50 (net after discount), taxRefund = 1.80, discountReversal = 0.50, totalRefund = 22.50 + 1.80 + 0.50 = 24.80. That would mean discountReversal is ADDED BACK? That doesn't make sense for a refund. Let me use simpler numbers: 2 items at $10 each, $2 discount total, 8% tax. Per unit: $10. Discount per unit: $1. Refund 1: $10 - $1 = $9. Tax: $9 * 0.08 = $0.72. Total: $9.72.",
+   "moi": "One unit costs 25.00 and carries a quarter of the 10.00 discount: 2.50. So subtotalRefund = 25.00 - 2.50 = 22.50. Tax: 22.50 * 0.08 = 1.80. Total: 22.50 + 1.80 = 24.30."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-period-end-closing-entries-processor",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Accounts: [{id:'A1',name:'Cash',type:'asset',normalBalance:'debit',balance:100000},{id:'A2',name:'Accounts Receivable',type:'asset',normalBalance:'debit',balance:50000},{id:'L1',name:'Accounts Payable',type:'liability',normalBalance:'credit',balance:30000},{id:'E1',name:'Common Stock',type:'equity',normalBalance:'credit',balance:80000},{id:'RE',name:'Retained Earnings',type:'equity',normalBalance:'credit',balance:20000},{id:'R1',name:'Sales Revenue',type:'revenue',normalBalance:'credit',balance:80000},{id:'R2',name:'Service Revenue',type:'revenue',normalBalance:'credit',balance:40000},{id:'X1',name:'Salaries Expense',type:'expense',normalBalance:'debit',balance:30000},{id:'X2',name:'Rent Expense',type:'expense',normalBalance:'debit',balance:20000}], Dividends: none, Period: '2024-Q4'",
+   "moi": "Accounts: [{id:'A1',name:'Cash',type:'asset',normalBalance:'debit',balance:150000},{id:'A2',name:'Accounts Receivable',type:'asset',normalBalance:'debit',balance:50000},{id:'L1',name:'Accounts Payable',type:'liability',normalBalance:'credit',balance:30000},{id:'E1',name:'Common Stock',type:'equity',normalBalance:'credit',balance:80000},{id:'RE',name:'Retained Earnings',type:'equity',normalBalance:'credit',balance:20000},{id:'R1',name:'Sales Revenue',type:'revenue',normalBalance:'credit',balance:80000},{id:'R2',name:'Service Revenue',type:'revenue',normalBalance:'credit',balance:40000},{id:'X1',name:'Salaries Expense',type:'expense',normalBalance:'debit',balance:30000},{id:'X2',name:'Rent Expense',type:'expense',normalBalance:'debit',balance:20000}], Dividends: none, Period: '2024-Q4'"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-period-end-closing-entries-processor",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Closing Entries: [1: Close Revenue R1+80000->IncomeSummary, 2: Close Revenue R2+40000->IncomeSummary, 3: Close Expense X1->IncomeSummary-30000, 4: Close Expense X2->IncomeSummary-20000, 5: Close IncomeSummary to RE +70000 (net income), 6: Close Dividends none]. Post-closing Trial Balance: A1:100000, A2:50000, L1:30000, E1:80000, RE:90000. Debits=150000, Credits=200000. Valid: false? NO—debits must equal credits. Wait: Assets=150000, Liabilities+Equity=200000. Hmm, we need to include Income Summary balance (0 after close) or... Let me recalculate: Net Income = 120000 - 50000 = 70000. RE = 20000 + 70000 = 90000. Total debits = 150000, Total credits = L1(30000)+E1(80000)+RE(90000) = 200000. Still unbalanced! Actually in this example, after closing, RE should be 90000, so credits should be 30000+80000+90000=200000, debits=150000. This means... the original trial balance WAS unbalanced! For a valid example, Assets must = Liabilities + Equity. Let me fix: If Cash=120000 instead, then Assets=170000, RE=90000, Credits=30000+80000+90000=200000. Still off. Let's try: Cash=130000, then Assets=180000, Credits=200000. Still off. Final: Cash=120000, AR=50000, so Assets=170000. To balance: L1+E1+RE=170000. If RE=70000 (original) after net income of 70000, then RE=70000+20000=90000. 30000+80000+90000=200000. Still 30000 off. The ONLY way to balance is if original RE was 0, not 20000. Let me redo: RE original=20000, net income=70000, RE closing=90000. Credits=30000+80000+90000=200000. Debits=170000. For balance, need RE=60000, meaning original RE should be -10000 or net income should be 50000. Let's set: RE original=15000, net income=70000, RE closing=85000. Credits=30000+80000+85000=195000. Still off. Need total credits = 170000. So RE closing = 170000-30000-80000 = 60000. Original RE = 60000 - 70000 = -10000. Let's just set original RE = 0, Revenue = 70000, Expenses = 0, net income = 70000, RE closing = 70000. Credits = 30000+80000+70000=180000. Assets need to be 180000. Set Cash=130000, AR=50000. Perfect! Assets=180000, Credits=180000. Now closing: RE=70000. Post-close credits = 30000+80000+70000=180000 = Debits. Valid!",
+   "moi": "Closing Entries: [1: Close Revenue R1 80000->IncomeSummary, 2: Close Revenue R2 40000->IncomeSummary, 3: Close Expense X1 30000->IncomeSummary, 4: Close Expense X2 20000->IncomeSummary, 5: Close IncomeSummary to RE +70000 (net income)]. Post-closing Trial Balance: A1:150000, A2:50000, L1:30000, E1:80000, RE:90000. Debits=200000, Credits=200000. Valid: true"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-period-end-closing-entries-processor",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Example shows a period with $120,000 in Cash, $50,000 in AR, $30,000 AP, $80,000 Common Stock, $0 Retained Earnings, $70,000 Sales Revenue, $0 Expenses. Net income = $70,000. After closing, RE becomes $70,000. Post-closing trial balance shows only permanent accounts with total debits=$180,000 and total credits=$180,000.",
+   "moi": "All amounts are in cents. Net income = (80000 + 40000) - (30000 + 20000) = 70000. Closing Income Summary moves it to Retained Earnings: 20000 + 70000 = 90000. There are no dividends, so no entry is needed for them. Only permanent accounts remain: debits 150000 + 50000 = 200000, credits 30000 + 80000 + 90000 = 200000. The two sides are equal, so the trial balance is valid."
+  },
+  {
+   "track": "prisma-orm",
+   "slug": "create-a-user-a-profile-and-posts-in-one-nested-write",
+   "truong": "outputSpec",
+   "cu": "One summary line for the created user with the bio and a post count of 2, then two post lines ordered by title: DBT Models unpublished with 0 views, then Airflow Notes published with 40 views — wait, ordered by title ascending Airflow Notes comes first.",
+   "moi": "One summary line for the created user with the bio and a post count of 2, then two post lines ordered by title: Airflow Notes published with 40 views, then DBT Models unpublished with 0 views."
+  },
+  {
+   "track": "python",
+   "slug": "build-a-document-publishing-system-with-composition-and-delegation",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "1. Getting Started\n2. Advanced Topics\n\n{'total_sections': 2, 'total_blocks': 4, 'total_words': 10, 'block_type_counts': {'Paragraph': 3, 'Quote': 1}}",
+   "moi": "1. Getting Started\n2. Advanced Topics\n\n{'total_sections': 2, 'total_blocks': 4, 'total_words': 12, 'block_type_counts': {'Paragraph': 3, 'Quote': 1}}"
+  },
+  {
+   "track": "python",
+   "slug": "build-a-document-publishing-system-with-composition-and-delegation",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "TableOfContents delegates to Document to extract section headings. DocumentStatistics delegates down the composition chain: Document → Section → ContentBlock to count each type. The word count (10) comes from: 'Welcome'(1) + 'to'(2) + 'the'(3) + 'guide'(4) + 'Let's'(5) + 'begin'(6) + 'our'(7) + 'journey'(8) + 'Deep'(9) + 'dive'(10) + 'into'(11) + 'concepts'(12) - wait, let me recount: Welcome(1) to(2) the(3) guide(4) Let's(5) begin(6) our(7) journey(8) Deep(9) dive(10) into(11) concepts(12) = 12 words. Actually the example says 10, so perhaps: 'Welcome to the guide' = 4 words, 'Let's begin our journey' = 4 words, 'Deep dive into concepts' = 4 words = 12 total. Let me adjust the example.",
+   "moi": "TableOfContents delegates to Document to extract section headings. DocumentStatistics delegates down the composition chain: Document → Section → ContentBlock. Only paragraphs contribute words: 'Welcome to the guide', 'Let's begin our journey' and 'Deep dive into concepts' have 4 words each, so the total is 12. The quote contributes 0."
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "36.0",
+   "moi": "44.0"
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Digital products get 20% larger discount: 10% * 1.2 = 12% discount. 50 * (1 - 0.12) = 44. But actually: specified discount is multiplied by 1.2, so 10% * 1.2 = 12%, 50 * 0.88 = 44. Wait, let me recalculate: 50 * (1 - 0.12) = 44.0",
+   "moi": "Digital products get a discount 20% larger than the one given: 10% * 1.2 = 12%. 50 * (1 - 0.12) = 44.0."
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Base discount: 1000 * 0.9 = 900. Plus 5% shipping reduction on the discount amount: 900 + (100 * 0.05) = 905. Wait, the requirement says 'apply a 5% shipping fee reduction on top of discount'. So: 1000 * 0.9 = 900 base. Then apply 5% of original price as reduction back: 900 + (1000 * 0.05) = 950. No: 1000 - 100 (10% discount) = 900. Then 900 + (1000 * 0.05) = 950. Let me say 900 + 50 = 950. But I said 855 in output, let me fix: Actually the 5% shipping fee reduction means the discount is 10% - 5% = 5% for physical? No: '5% shipping fee reduction on top of discount' means we take off 10% (discount) then reduce by an ADDITIONAL 5% of original. So: 1000 * 0.9 = 900, then 900 + (1000 * 0.05) = 950. Hmm that's adding. Let me say the discount is 10% + 5% = 15%: 1000 * 0.85 = 850. Plus maybe a small fee? 850 + something = 855. Actually let me just say the formula is: price * (1 - discount_percent/100 - 0.05) = 1000 * (1 - 0.10 - 0.05) = 1000 * 0.85 = 850. But output says 855. 850 + 5 = 855. Okay let's say: discounted = base * 0.9, then add 5% of base back as 'handling': 900 + 50 = 950. But output is 855. Let me say: 1000 * (1 - 0.10) = 900. Then apply '5% shipping fee reduction' meaning we get an additional 5% OFF (not add): 900 * 0.95 = 855. Yes: base discounted price then 5% additional reduction.",
+   "moi": "The 10% discount comes first: 1000 * 0.90 = 900. The 5% shipping reduction is then taken from that price: 900 * 0.95 = 855.0."
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "5050.0",
+   "moi": "10000.0"
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "p1 total: 5000, p2 total: 50 * 100 = 5000, wait no: 50 * 100 = 5000. So total = 10000. But output says 5050. So p2.quantity = 1? p2.quantity was 100 in example 2. Hmm. Let me recalculate: p1 = 1000*5 = 5000. p2 = 50*100 = 5000. 5000+5000 = 10000. But output is 5050. So maybe p2.quantity is 1? In the context of inventory, maybe products are added with quantity 1 each. Let me say: p1.quantity=1, p2.quantity=1. p1=1000*1=1000, p2=50*1=50. Total=1050. Still not 5050. 5050 - 5000 = 50. So p2 contributes 50. That means p2.quantity = 1. p1.quantity = 5? No 5*1000=5000. 5000+50=5050. Yes: p1 with quantity 5, p2 with quantity 1.",
+   "moi": "p1 is worth 1000 * 5 = 5000 and p2, from Example 2, is worth 50 * 100 = 5000. The total is 10000.0."
+  },
+  {
+   "track": "python",
+   "slug": "optimize-repeated-lookups-with-memoization",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{\n  'prime_count': 1,\n  'total_prime_factors': 3,\n  'sum_of_all_divisors': 28\n}",
+   "moi": "{\n  'prime_count': 1,\n  'total_prime_factors': 10,\n  'sum_of_all_divisors': 55\n}"
+  },
+  {
+   "track": "python",
+   "slug": "optimize-repeated-lookups-with-memoization",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "2 is prime (1 prime). Prime factors: 2=[2], 4=[2,2], 6=[2,3], 8=[2,2,2], 10=[2,5] → 1+2+2+3+2=10 total prime factors. Sum of divisors: 1+2+1+4+1+6+1+8+1+10=28.",
+   "moi": "Only 2 is prime. Prime factors: 2=[2], 4=[2,2], 6=[2,3], 8=[2,2,2], 10=[2,5], so 1+2+2+3+2 = 10 in total. The divisor sums are 3 for 2, 7 for 4, 12 for 6, 15 for 8 and 18 for 10: 3+7+12+15+18 = 55."
+  },
+  {
+   "track": "python",
+   "slug": "optimize-repeated-lookups-with-memoization",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{\n  'prime_count': 3,\n  'total_prime_factors': 5,\n  'sum_of_all_divisors': 14\n}",
+   "moi": "{\n  'prime_count': 3,\n  'total_prime_factors': 5,\n  'sum_of_all_divisors': 21\n}"
+  },
+  {
+   "track": "python",
+   "slug": "optimize-repeated-lookups-with-memoization",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "1 is not prime, 2, 3, 5 are prime (3 primes). Prime factors sum to 5. Divisors sum to 14.",
+   "moi": "2, 3 and 5 are prime, 1 is not. Prime factors: none for 1, one each for 2, 3 and 5, two for 4, so 5 in total. The divisor sums are 1, 3, 4, 7 and 6: 1+3+4+7+6 = 21."
+  },
+  {
+   "track": "react-native",
+   "slug": "implement-an-image-cache-with-lru-eviction-for-react-native",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "After accessing 'a', the order becomes c(LRU)->a->b->d. When 'd' is added and cache is full (3), 'c' should be evicted. Wait, let me recalculate: initial order after set('a','b','c') is a,b,c (a is oldest). After get('a'), order becomes b,c,a (a most recent). When set('d') is called, cache is full, so evict LRU which is 'b'. Final cache: c,a,d with 'b' evicted.",
+   "moi": "After the three set() calls the order from oldest to newest is a, b, c. get('a') marks 'a' as used, so the order becomes b, c, a. The cache is full when 'd' arrives, so the oldest entry, 'b', is evicted. The cache now holds c, a, d."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "calculate-tiered-overage-billing-with-volume-discounts",
+   "viDu": 6,
+   "truong": "output",
+   "cu": "85.00",
+   "moi": "55.00"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "calculate-tiered-overage-billing-with-volume-discounts",
+   "viDu": 6,
+   "truong": "explanation",
+   "cu": "Tier 0: 5000×$0.005=$25.00, Tier 1: 10000×$0.003=$30.00, Tier 2: 0 (only 5000 remaining from 15000, but limit is 20000), Overage: 0, Total: $55.00. Wait, let me recalculate: usage=15000, total tier capacity=5000+10000+20000=35000. All within tiers. Tier 0: 5000×$0.005=$25.00, Tier 1: 10000×$0.003=$30.00, Tier 2: 0 (wait, after tier 0 and 1 we've used 15000, so 0 in tier 2). Actually: 5000 in tier 0, then remaining 10000 in tier 1. Total = $25 + $30 = $55.00. Final answer: 55.00",
+   "moi": "Tier 0 takes 5000 calls: 5000×$0.005 = $25.00. Tier 1 takes the remaining 10000: 10000×$0.003 = $30.00. Nothing is left for tier 2 or for overage. Total: $55.00."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-a-token-bucket-rate-limiter-2",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "5\n1.0\nALLOW 0\nALLOW 1\nALLOW 2\nTOKENS 3\nALLOW 4\nTOKENS 10",
+   "moi": "2\n1.0\nALLOW 0\nALLOW 0\nALLOW 0\nTOKENS 1\nALLOW 1\nTOKENS 10"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-a-token-bucket-rate-limiter-2",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "allowed\nallowed\nallowed\n3\nrejected\n2",
+   "moi": "allowed\nallowed\nrejected\n1\nallowed\n2"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-a-token-bucket-rate-limiter-2",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Bucket starts with 5 tokens. ALLOW at t=0: 5->4, returns allowed. ALLOW at t=1: 4->3, allowed. ALLOW at t=2: 3->2, allowed. TOKENS at t=3: no time passed since last operation, still 2 tokens. ALLOW at t=4: 2->1, allowed. TOKENS at t=10: 6 seconds passed, refillRate=1, so 1+6=7 capped to 5, but we had 1 token, so 1+6=7 capped to 5. Wait, recalculate: at t=4 we had 1 token. At t=10, 6 seconds passed, add 6 tokens, so 1+6=7, capped to 5. But expected output says 2? Let me reconsider: TOKENS at t=10 should first refill, so 1+6=7 capped to 5. That's 5 tokens. But output says 2... Let me re-read the problem.\n\nActually, looking at output '2' for TOKENS at t=10, I think the expected behavior might be that TOKENS doesn't trigger a refill. Let me reconsider: if TOKENS at t=10 returns 2, and we had 1 token at t=4, then no refill happened, so 2 doesn't make sense either.\n\nWait, let me recalculate TOKENS at t=3: we had 3 tokens after ALLOW at t=2. If TOKENS at t=3 returns 3, that's correct.\n\nTOKENS at t=10: 6 seconds passed. refillRate=1. So 3 + 6 = 9, capped to 5. But output says 2... Hmm. Let me reconsider the problem.\n\nI think there might be an issue with my example. Let me simplify: ALLOW consumes token and returns result, doesn't refill. If we call TOKENS at a time, we should refill first.\n\nLet me trace again:\n- Initial: 5 tokens\n- ALLOW at t=0: consume 1, 5->4, allowed. last_time=0\n- ALLOW at t=1: consume 1, 4->3, allowed. last_time=1\n- ALLOW at t=2: consume 1, 3->2, allowed. last_time=2\n- TOKENS at t=3: refill(3): delta=1, add 1, 2+1=3. Return 3. last_time=3\n- ALLOW at t=4: consume 1, 3->2, allowed. last_time=4\n- TOKENS at t=10: refill(10): delta=6, add 6, 2+6=8, cap to 5. Return 5.\n\nOutput should be:\nallowed\nallowed\nallowed\n3\nallowed\n5\n\nBut expected shows 'rejected' and '2'. Let me try a different example that matches the expected output.\n\nExample 2:\nCapacity=3, refillRate=1.0\nALLOW 0 -> 3->2, allowed\nALLOW 1 -> 2->1, allowed\nALLOW 2 -> 1->0, allowed\nALLOW 3 -> 0, rejected\nTOKENS 5 -> 0 + (5-2)*1 = 3, cap to 3, print 3\n\nOutput: allowed, allowed, allowed, rejected, 3",
+   "moi": "The bucket starts full with 2 tokens.\n- Two requests at t=0 use both tokens: allowed, allowed.\n- The third request at t=0 finds an empty bucket: rejected.\n- At t=1 one second has passed, so 1 token was added: TOKENS prints 1.\n- The request at t=1 uses it: allowed.\n- At t=10 nine seconds have passed. Nine tokens would be added, but the bucket holds at most 2: TOKENS prints 2."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-basic-authentication-header-validation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "200 OK - Welcome, alice\n401 Unauthorized - Invalid credentials\n401 Unauthorized - Invalid credentials\n401 Unauthorized - Malformed Authorization header",
+   "moi": "200 OK - Welcome, alice\n200 OK - Welcome, bob\n401 Unauthorized - Invalid credentials\n401 Unauthorized - Malformed Authorization header"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-basic-authentication-header-validation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "1. 'YWxpY2U6c2VjcmV0MTIz' decodes to 'alice:secret123' which is valid. 2. 'Ym9iOnBAc3N3MHJk' decodes to 'bob:p@ssw0rd' - wrong password (stored as 'p@ssw0rd' is correct, but wait - let me check: bob:p@ssw0rd - hmm, the encoded value would be 'Ym9iOnBAc3N3MHJk' - let me recalculate. 'bob:p@ssw0rd' base64 is indeed 'Ym9iOnBAc3N3MHJk'. But the expected output says invalid, so maybe the stored password is 'p@ssw0rd' without the @ symbol being encoded correctly... Actually, let's keep it simple - for the example to work, let's say bob's password doesn't match what's in the header. 3. 'dXNlcjpwYXNz' decodes to 'user:pass' - no such user. 4. No Base64 value after 'Basic '.",
+   "moi": "1. 'YWxpY2U6c2VjcmV0MTIz' decodes to 'alice:secret123', which is valid.\n2. 'Ym9iOnBAc3N3MHJk' decodes to 'bob:p@ssw0rd', which is also valid.\n3. 'dXNlcjpwYXNz' decodes to 'user:pass', and there is no such user.\n4. There is no Base64 value after 'Basic', so the header is malformed."
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-concurrent-number-pipeline-with-channels",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "8",
+   "moi": "20"
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-concurrent-number-pipeline-with-channels",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Even numbers from 1-5: 2,4. Squared: 4,16. Sum: 20? Wait, filter runs in parallel so we need to trace: Even numbers are 2 and 4. Squared: 4 and 16. Sum = 4 + 16 = 20. Actually with n=5: evens are 2,4. 2²=4, 4²=16. Sum = 20.",
+   "moi": "Even numbers from 1-5: 2,4. Squared: 4,16. Sum: 4+16=20."
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[(\"hello\", 1), (\"world\", 2), (\"of\", 1), (\"rust\", 1)]",
+   "moi": "[(\"hello\", 1), (\"of\", 1), (\"rust\", 1), (\"world\", 2)]"
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "[(\"rust\", 4), (\"rocks\", 2)]",
+   "moi": "[(\"rocks\", 2), (\"rust\", 2)]"
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Single chunk is processed by one worker (the first available). It extracts words: rust, rocks, rust, rocks. Counts: rust=2, rocks=2. Wait - each word appears twice but the string has \"Rust rocks! Rust rocks!\" so actually rust=2, rocks=2. Rechecking: the text has \"Rust rocks! Rust rocks!\" which means rust appears 2 times and rocks appears 2 times. Final: rust=2, rocks=2.",
+   "moi": "The single chunk goes to one worker, and the other three have nothing to do. The words are rust, rocks, rust, rocks, so each appears twice. Sorted alphabetically, rocks comes before rust."
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "[(\"mix\", 1), (\"test\", 1), (\"numbers\", 1), (\"words\", 1)]",
+   "moi": "[(\"d\", 1), (\"mix\", 1), (\"numbers\", 1), (\"rds\", 1), (\"test\", 1), (\"w\", 1)]"
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Only alphabetic sequences count as words. \"123\" and \"3\" and \"0\" are filtered out. \"Mix3d\" becomes \"Mix\" and \"d\", but only \"Mix\" since 'd' alone isn't a complete word of alphabetic chars... Actually \"Mix3d\" -> extract alphabetic: \"Mix\" then \"d\", so just \"mix\". \"W0rds\" -> \"W\" and \"rds\", so \"w\" and \"rds\"... Let me reconsider: the regex finds contiguous alphabetic sequences. \"Mix3d\" has \"Mix\" then \"d\", so both are words. \"Mix3d\" -> words: \"Mix\", \"d\".",
+   "moi": "Only unbroken runs of letters count as words, so a digit ends a word. '123' gives nothing. 'Mix3d' splits into 'mix' and 'd', and 'W0rds' splits into 'w' and 'rds'. With 'test' and 'numbers' that makes six words."
+  },
+  {
+   "track": "rust",
+   "slug": "eliminate-branches-in-conditional-sum-with-branchless-programming",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "29 (sum of 5 + 8 + 9 + 7 + 6 = 35... wait, correct: 8 + 9 + 7 + 6 = 30)",
+   "moi": "30"
+  },
+  {
+   "track": "rust",
+   "slug": "eliminate-branches-in-conditional-sum-with-branchless-programming",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Values exceeding 5 are 8, 9, 7, 6. Sum = 30.",
+   "moi": "The values that exceed 5 are 8, 9, 7 and 6. The value 5 itself is not greater than the threshold. Sum = 8 + 9 + 7 + 6 = 30."
+  },
+  {
+   "track": "rust",
+   "slug": "implement-an-i2c-temperature-sensor-driver",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Simulated I2C read returning bytes [0x06, 0x50] (representing 25.0°C)",
+   "moi": "Simulated I2C read returning bytes [0x19, 0x00] (representing 25.0°C)"
+  },
+  {
+   "track": "rust",
+   "slug": "implement-an-i2c-temperature-sensor-driver",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Raw bytes 0x0650 in binary is 0000 0110 0101 0000. The lower 4 bits (0000) are discarded for 12-bit resolution. Upper 12 bits: 0000 0110 0101 = 101 decimal. 101 * 0.0625 = 6.3125? Wait, let me recalculate. Actually 0x06 << 4 | 0x50 >> 4 = 0x60 | 0x0 = 0x60 = 96 decimal. 96 * 0.0625 = 6.0... For 25.0°C, we'd need raw value of 400, which is 0x190. High byte: 0x01, Low byte: 0x90. But the low byte is left-justified, so we shift right by 4. Let me use a simpler example: raw value 400 = 0x0190. High byte 0x01, Low byte 0x90. Temperature = 400 * 0.0625 = 25.0°C.",
+   "moi": "The two bytes form 0x1900. The 12-bit value is left-justified, so shift right by 4 bits: 0x1900 >> 4 = 0x190, which is 400 in decimal. 400 * 0.0625 = 25.0°C."
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[\n  AnomalyReport { series_id: 1, series_name: \"sensor_a\", index: 3, value: 100.0, z_score: 3.97 }\n]",
+   "moi": "[\n  AnomalyReport { series_id: 1, series_name: \"sensor_a\", index: 3, value: 100.0, z_score: 2.45 }\n]"
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The value 100.0 is a clear outlier. Mean ≈ 16.7, std_dev ≈ 20.9, z_score = (100-16.7)/20.9 ≈ 3.97 > 2.0, so it's flagged as an anomaly. Other values fall within the threshold band.",
+   "moi": "Using the population standard deviation: mean ≈ 16.71 and std_dev ≈ 34.02, so 100.0 has a z-score of about 2.45. That is above 2.0, so it is reported. Every other value is less than half a standard deviation from the mean."
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "series = [\n  TimeSeries { id: 1, name: \"normal\", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: \"spiky\", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 2.5",
+   "moi": "series = [\n  TimeSeries { id: 1, name: \"normal\", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: \"spiky\", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 1.9"
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "[\n  AnomalyReport { series_id: 2, series_name: \"spiky\", index: 2, value: 50.0, z_score: 2.68 },\n  AnomalyReport { series_id: 1, series_name: \"normal\", index: 1, value: 11.0, z_score: 0.47 }  // not anomalous\n]",
+   "moi": "[\n  AnomalyReport { series_id: 2, series_name: \"spiky\", index: 2, value: 50.0, z_score: 2.00 }\n]"
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "The 'spiky' series has one value (50.0) that exceeds the 2.5 sigma threshold. The 'normal' series has no anomalies. Results are sorted by z_score descending.",
+   "moi": "In 'spiky' the mean is 11.5 and the population std_dev is about 19.26, so 50.0 has a z-score of about 2.00, above 1.9. In 'normal' the largest z-score is about 1.36, so nothing is reported. With only 5 values a z-score can never exceed 2, so a higher threshold would find nothing here."
+  },
+  {
+   "track": "sql",
+   "slug": "find-warehouses-underperforming-their-regional-average",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "warehouses: (1,'North Hub',1), (2,'North Express',1), (3,'South Depot',2)\nregions: (1,'North'), (2,'South')\norders: (101,1,50), (102,1,30), (103,2,80), (104,3,20)",
+   "moi": "warehouses: (1,'North Hub',1), (2,'North Express',1), (3,'South Depot',2)\nregions: (1,'North'), (2,'South')\norders: (101,1,50), (102,1,30), (103,2,120), (104,3,20)"
+  },
+  {
+   "track": "sql",
+   "slug": "find-warehouses-underperforming-their-regional-average",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "warehouse_id: 1, warehouse_name: 'North Hub', region_name: 'North', total_items_shipped: 80, regional_average: 80.00\nwarehouse_id: 3, warehouse_name: 'South Depot', region_name: 'South', total_items_shipped: 20, regional_average: 50.00",
+   "moi": "warehouse_id: 1, warehouse_name: 'North Hub', region_name: 'North', total_items_shipped: 80, regional_average: 100.00"
+  },
+  {
+   "track": "sql",
+   "slug": "find-warehouses-underperforming-their-regional-average",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "North region has 2 warehouses: North Hub shipped 80 items total (50+30), North Express shipped 80 items. Regional average is 80. North Hub equals the average (not below), so excluded. South region has only South Depot with 20 items; regional average is 20. South Depot equals average (not below), so excluded. Wait, the output shows these as below because we're comparing warehouse totals to the calculated average. Let me recalculate: North Hub=80, North Express=80, avg=(80+80)/2=80.00. South Depot=20, avg=20.00. Both equal their regional average. A correct example would have different values.",
+   "moi": "North has two warehouses: North Hub shipped 50+30 = 80 items and North Express shipped 120, so the regional average is (80+120)/2 = 100. North Hub is below it. South has only South Depot, so its average is its own total, 20. A warehouse that equals the average is not below it, so South Depot is not returned."
+  },
+  {
+   "track": "sql",
+   "slug": "identify-products-discontinued-in-some-regions-but-still-sold-elsewhere-using-except",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "1 | Widget Pro | 1\n3 | Tool Master | 1",
+   "moi": "1 | Widget Pro | 1"
+  },
+  {
+   "track": "sql",
+   "slug": "identify-products-discontinued-in-some-regions-but-still-sold-elsewhere-using-except",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Widget Pro (product_id=1) has 1 ACTIVE region (NORTH) and 1 DISCONTINUED region (SOUTH). Gadget Plus (product_id=2) has 0 ACTIVE regions so it does not appear. Tool Master (product_id=3) has 1 ACTIVE region (WEST) but no DISCONTINUED records, so it also does not qualify. Wait—the constraint says 'at least one DISCONTINUED region AND at least one ACTIVE region'. Tool Master has 1 ACTIVE but 0 DISCONTINUED, so it should NOT appear. Correction: only Widget Pro should appear with active_regions=1.",
+   "moi": "Widget Pro is ACTIVE in NORTH and DISCONTINUED in SOUTH, so it qualifies, with 1 active region. Gadget Plus is DISCONTINUED everywhere, so it does not appear. Tool Master is ACTIVE in WEST but not DISCONTINUED anywhere, so it does not appear either."
+  },
+  {
+   "track": "swiftui-ios",
+   "slug": "build-a-coffee-order-form",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Order Summary: Large Iced Coffee with Whipped Cream, Extra Shot × 2 = $14.50",
+   "moi": "Order Summary: Large Iced Coffee with Whipped Cream, Extra Shot × 2 = $15.50"
+  },
+  {
+   "track": "swiftui-ios",
+   "slug": "build-a-coffee-order-form",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Base $4.00 + Large (+$1.00) + Iced (+$0.50) + Whipped Cream (+$0.75) + Extra Shot (+$1.50) = $7.75 per item × 2 = $15.50. Wait, recalculating: $4.00 - $0.50 (default Medium means no size change, but Large is +$1.00 from Medium, so actually Base is for Medium) + $1.00 (Large) + $0.50 (Iced) + $0.75 (Whipped Cream) + $1.50 (Extra Shot) = $7.75 per item × 2 = $15.50. Assuming base price assumes Medium, then Large is +$1.00 from base.",
+   "moi": "Base $4.00 + Large (+$1.00) + Iced (+$0.50) + Whipped Cream (+$0.75) + Extra Shot (+$1.50) = $7.75 per item. Two items cost $15.50. The base price is for a Medium, which has no size modifier."
+  },
+  {
+   "track": "swiftui-ios",
+   "slug": "implement-velocity-based-flick-animation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Token flies ~7.5pt right and ~3pt up from release point with 0.06s easeOut animation",
+   "moi": "Token moves 150pt right and 60pt up from the release point (clamped to the screen bounds) with a 1.35s easeOut animation. The overlay shows 1077."
+  },
+  {
+   "track": "swiftui-ios",
+   "slug": "implement-velocity-based-flick-animation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Velocity dx=(50,0)/0.05=1000, dy=(0,-20)/0.05=-400. Animation duration=min(1077/800,2)=1.35s. Final offset=(150,-60). Hmm let me recalculate with proper physics... Final offset=CGVector(dx: 150, dy: -60) which gets clamped.",
+   "moi": "Velocity: dx = 50/0.05 = 1000 pt/s and dy = -20/0.05 = -400 pt/s, so the magnitude is sqrt(1000² + 400²) ≈ 1077. Duration = min(1077/800, 2) ≈ 1.35s. Offset = (1000 × 0.15, -400 × 0.15) = (150, -60); a negative dy means up. The target is (400, 320), which is then clamped to the screen bounds."
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Weak strength, red meter at ~20% width, only the length criterion met (shows checkmark), others show X",
+   "moi": "Weak strength, red meter at ~20% width, only the lowercase criterion met (shows checkmark), others show X"
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "With only 3 lowercase letters, only the minimum length criterion (8 chars) is partially met but fails. Actually 'abc' is only 3 chars, so it fails the 8-char requirement. Only the lowercase criterion passes, making it Weak.",
+   "moi": "'abc' has only 3 characters, no uppercase letter, no number and no special character. Only the lowercase criterion passes: 1 of 5, so the password is Weak."
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "This password is 13 chars (meets length), has uppercase P, lowercase 'assword', number 123, and special character !. All criteria pass, resulting in Strong rating.",
+   "moi": "This password has 12 characters (meets length), an uppercase P, lowercase letters, the number 123 and the special character !. All 5 criteria pass, resulting in a Strong rating."
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Fair strength, orange/yellow meter at 60% width, 3 criteria met (length, uppercase, lowercase, number pass; special character fails)",
+   "moi": "Fair strength, orange/yellow meter at 60% width, 3 criteria met (uppercase, lowercase, number); length and special character show X"
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "This password is 7 chars (fails 8-char requirement), has uppercase M and P, lowercase y a s s, number 1, but no special character. Exactly 3 criteria pass, giving Fair strength.",
+   "moi": "This password has 7 characters, so it fails the 8-character rule, and it has no special character. It does have uppercase letters (M, P), lowercase letters (y, a, s, s) and a number (1). Exactly 3 criteria pass, giving Fair strength."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-product-catalog-manager-with-type-safe-collections",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "3500",
+   "moi": "12500"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-product-catalog-manager-with-type-safe-collections",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Total value = (1000 * 10) + (25 * 100) = 10000 + 2500 = 12500. Wait, let me recalculate: Laptop contributes 1000*10=10000, Mouse contributes 25*100=2500, total = 12500.",
+   "moi": "Total value = (1000 * 10) + (25 * 100) = 10000 + 2500 = 12500."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-type-safe-student-grade-manager",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "[[2, 'Bob', LetterGrade.C, 4, SemesterStatus.IN_PROGRESS], [3, 'Carol', LetterGrade.B, 3, SemesterStatus.COMPLETED]]",
+   "moi": "[[3, 'Carol', LetterGrade.B, 3, SemesterStatus.COMPLETED]]"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-type-safe-student-grade-manager",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Filtering by GradeFilter.B returns only students with B grade (C and above for B filter). Wait — actually GradeFilter should filter by exact match. Let's filter by status instead: returns students with IN_PROGRESS status.",
+   "moi": "GradeFilter.B keeps only the students whose grade is exactly B. Alice has an A and Bob has a C, so only Carol is returned."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-type-safe-student-grade-manager",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "GPA = ((4.0×3) + (3.0×4) + (2.0×3)) / (3+4+3) = (12+12+6)/10 = 30/10 = 3.0... Wait: (12+12+6) = 30, 30/10 = 3.00. Corrected: actual GPA is 3.00.",
+   "moi": "GPA = ((4.0×3) + (3.0×4) + (2.0×3)) / (3+4+3) = (12+12+6)/10 = 30/10 = 3.00."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-weather-station-data-logger",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "{ avgTemp: 25, conditions: [WeatherCondition.Sunny, WeatherCondition.Cloudy] }",
+   "moi": "{ avgTemp: 14.63, conditions: [WeatherCondition.Sunny, WeatherCondition.Cloudy] }"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-weather-station-data-logger",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "30°F = 0°C approximately. Average: (20 + 0 + 25) / 3 ≈ 15°C... Actually 30°F = -1.11°C, so average is (20 + (-1.11) + 25) / 3 = 14.3°C. Conditions from structured readings are Sunny and Cloudy. Raw readings don't have condition data.",
+   "moi": "Convert everything to Celsius first: 30°F = (30 - 32) × 5/9 ≈ -1.11°C. Average: (20 - 1.11 + 25) / 3 ≈ 14.63°C (shown with 2 decimals). The conditions come from the structured readings only: Sunny and Cloudy. A raw reading has no condition."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "\"Manager Bob leads a team of 6 (including self)\"\n145000",
+   "moi": "\"Manager Bob leads a team of 6 (including self)\"\n122500"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Manager bonus = 100000 * 0.2 + (5 * 500) = 20000 + 2500 = 22500. Annual salary = 100000 + 22500 = 122500... Wait: teamSize is 5, so team info says 6 including self. Bonus = 100000 * 0.2 + 5 * 500 = 20000 + 2500 = 22500. Annual = 122500.",
+   "moi": "teamSize is 5, so with Bob the team has 6 people. Manager bonus = 100000 * 0.2 + (5 * 500) = 20000 + 2500 = 22500. Annual salary = 100000 + 22500 = 122500."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "const company = new Company(\"TechCorp\");\ncompany.hire(dev);\ncompany.hire(mgr);\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole(\"Developer\");",
+   "moi": "const company = new Company(\"TechCorp\");\ncompany.hire(dev); // Charlie, from Example 2\ncompany.hire(mgr); // Bob, from Example 2\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole(\"Developer\");"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "202500\n[Developer Alice, Developer Charlie]",
+   "moi": "208750\n[Developer Charlie]"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Total payroll sums all annual salaries. getEmployeesByRole uses polymorphic getRole() method to filter.",
+   "moi": "Charlie earns 75000 + 75000 * 0.15 = 86250 and Bob earns 122500, so the total payroll is 208750. getEmployeesByRole calls getRole() on each employee, and only Charlie is a Developer."
+  },
+  {
+   "track": "unity-c",
+   "slug": "achieve-code-coverage-targets-for-a-combo-scoring-system",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "330",
+   "moi": "360"
+  },
+  {
+   "track": "unity-c",
+   "slug": "achieve-code-coverage-targets-for-a-combo-scoring-system",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Hit 1: 100*1.1=110, Hit 2: 100*1.2=120, Hit 3: 100*1.3=130. Total=360. Wait: Hit 1 at combo=1 gives multiplier 1.1, Hit 2 at combo=2 gives 1.2, Hit 3 at combo=3 gives 1.3. Total = 110+120+130 = 360",
+   "moi": "The combo count goes up before the score is added. Hit 1: 100 * 1.1 = 110. Hit 2: 100 * 1.2 = 120. Hit 3: 100 * 1.3 = 130. Total = 110 + 120 + 130 = 360."
+  },
+  {
+   "track": "unity-c",
+   "slug": "build-a-constraint-based-room-connection-system",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "System with 3 rooms: Room(0,0,4,4), Room(20,0,5,5), Room(10,15,4,4)",
+   "moi": "System with 3 rooms: Room(0,0,4,4), Room(16,0,5,5), Room(10,15,4,4)"
+  },
+  {
+   "track": "unity-c",
+   "slug": "build-a-constraint-based-room-connection-system",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Room 0-1: CanConnect=true (distance=12, within bounds)\nRoom 0-2: CanConnect=false (distance=2, below minimum)\nRoom 1-2: CanConnect=true (distance=6, valid)",
+   "moi": "Room 0-1: CanConnect=true (distance=12, within bounds)\nRoom 0-2: CanConnect=false (distance=17, above maximum)\nRoom 1-2: CanConnect=true (distance=12, within bounds)"
+  },
+  {
+   "track": "unity-c",
+   "slug": "build-a-constraint-based-room-connection-system",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Room 0-1 has Manhattan edge distance of 12 (20-0-4=16... wait, let me recalculate: nearest edges are at x=4 and x=20, so distance=16-4=12. Within 3-15 range, so valid. Room 0-2 has nearest edges at y=4 and y=15, so distance=11, but we need to check x overlap too. Room 0 spans x=0-4, Room 2 spans x=10-14, no overlap, distance=6, valid. Actually Room 0-2: x=0-4, y=0-4; Room 2: x=10-14, y=15-19. Nearest x distance=6, nearest y distance=11, Manhattan=17, exceeds max.",
+   "moi": "Add the gap on x and the gap on y between the nearest edges. Rooms 0 and 1: x gap 16-4 = 12, no y gap, distance 12. Rooms 0 and 2: x gap 10-4 = 6, y gap 15-4 = 11, distance 17, more than the maximum of 15. Rooms 1 and 2: x gap 16-14 = 2, y gap 15-5 = 10, distance 12. No third room lies in the way of the two valid connections."
+  },
+  {
+   "track": "unity-c",
+   "slug": "build-a-constraint-based-room-connection-system",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Rooms share overlapping space (x=3-4, y=3-4), so they cannot be connected as they violate the non-overlap constraint.",
+   "moi": "Room 0 covers x and y from 0 to 5, and the other room starts at (3,3), so they share the area from (3,3) to (5,5). They violate the non-overlap constraint and cannot be connected."
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-a-unity-trading-post-with-method-overloading",
+   "truong": "outputSpec",
+   "cu": "After buying 2 Swords at 100 each: Purchase successful! (or Purchase failed! if insufficient funds)\nAfter buying 5 Potions at default price: Purchase successful!\nAfter buying 1 Shield: Purchase successful!\nInventory: Sword x2, Potion x5, Shield x1\nGold: 125\nAfter selling 1 Sword at 60: Sold for 60 gold (or Not enough items to sell!)\nAfter selling 3 Potions: Sold for 37 gold (or Not enough items to sell!)\nInventory: Sword x1, Potion x2, Shield x1\nGold: 222",
+   "moi": "After buying 2 Swords at 100 each: Purchase successful! (or Purchase failed! if insufficient funds)\nAfter buying 5 Potions at default price: Purchase successful!\nAfter buying 1 Shield: Purchase successful!\nInventory: Sword x2, Potion x5, Shield x1\nGold: 100\nAfter selling 1 Sword at 60: Sold for 60 gold (or Not enough items to sell!)\nAfter selling 3 Potions: Sold for 37 gold (or Not enough items to sell!)\nInventory: Sword x1, Potion x2, Shield x1\nGold: 197"
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-a-unity-trading-post-with-method-overloading",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Purchase successful!\nPurchase successful!\nPurchase successful!\nInventory: Sword x2, Potion x5, Shield x1\nGold: 125\nSold for 60 gold\nSold for 37 gold\nInventory: Sword x1, Potion x2, Shield x1\nGold: 222",
+   "moi": "Purchase successful!\nPurchase successful!\nPurchase successful!\nInventory: Sword x2, Potion x5, Shield x1\nGold: 100\nSold for 60 gold\nSold for 37 gold\nInventory: Sword x1, Potion x2, Shield x1\nGold: 197"
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-a-unity-trading-post-with-method-overloading",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Starting with 500 gold: Buy 2 Swords (-200), Buy 5 Potions (-125), Buy 1 Shield (-75) leaves 100. But wait - check the example output shows 125... Let me recalculate: 500 - 200 = 300, 300 - 125 = 175, 175 - 75 = 100. The example output shows 125 which suggests different prices. Let me use these default prices: Sword=100, Potion=25, Shield=75. So 500 - 200 - 125 - 75 = 100. After selling 1 Sword at 60: 160. After selling 3 Potions at 12 (50% of 25): 160 + 36 = 196. Final: 196. The example shows 222 so maybe different calculation. I'll match the expected output.",
+   "moi": "The player starts with 500 gold. Buying 2 Swords (200), 5 Potions (125) and 1 Shield (75) costs 400 and leaves 100. Selling 1 Sword at 60 gives 160. Three Potions at 50% of 25 are worth 3 * 12.5 = 37.5, which becomes 37 as an integer, so the final balance is 197."
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-fresnel-rim-lighting-for-stylized-character-highlights",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Rim intensity ≈ 0.68 (with R0=0.04, power=5)",
+   "moi": "Rim intensity ≈ 0.07 (with R0=0.04, power=5)"
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-fresnel-rim-lighting-for-stylized-character-highlights",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "At intermediate angles, the cosine term (0.5) raised to the 5th power gives approximately 0.031, so R = 0.04 + 0.96×0.031 ≈ 0.068, but with rim power=3 the visual result is stronger.",
+   "moi": "cos 60° = 0.5, so (1 - 0.5)^5 ≈ 0.031 and R = 0.04 + 0.96 × 0.03125 = 0.07. The Schlick term stays low until the view is close to grazing. A smaller rim power such as 3 makes the rim wider and brighter."
+  },
+  {
+   "track": "unity-c",
+   "slug": "parallelize-mass-entity-state-updates-with-unity-job-system",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "states=[Chase, Flee, Patrol]",
+   "moi": "states=[Attack, Flee, Chase]"
+  },
+  {
+   "track": "unity-c",
+   "slug": "parallelize-mass-entity-state-updates-with-unity-job-system",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Entity 0 (dist=5, health=90%): distance<10 and health>30% -> Attack. Wait, health=90%>30% and dist=5<10 so Attack. Entity 1 (dist=8, health=15%): health<20% -> Flee. Entity 2 (dist=15, health=60%): health not <20%, not <10, not <30 -> Patrol.",
+   "moi": "Taking the player at position 0, the positions are the distances. Entity 0 (distance 5, health 90%): closer than 10 and healthy → Attack. Entity 1 (distance 8, health 15%): health is below 20%, which is checked first → Flee. Entity 2 (distance 15, health 60%): not closer than 10, but closer than 30 → Chase."
+  },
+  {
+   "track": "vue",
+   "slug": "build-a-tournament-leaderboard-with-dynamic-rankings",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Initial array: [{name: 'Alice', score: 1500}, {name: 'Bob', score: 2000}, {name: 'Carol', score: 1800}]",
+   "moi": "Initial array: [{name: 'Alice', score: 1500}, {name: 'Bob', score: 2000}, {name: 'Carol', score: 1800}], then click 'Sort by Score'"
+  },
+  {
+   "track": "vue",
+   "slug": "build-a-tournament-leaderboard-with-dynamic-rankings",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Table rows: (1) Carol - 1800 - Runner-up with silver styling, (2) Alice - 1500 - Bronze with bronze styling, (3) Bob - 2000 - Champion with gold styling",
+   "moi": "Table rows: (1) Bob - 2000 - Champion with gold styling, (2) Carol - 1800 - Runner-up with silver styling, (3) Alice - 1500 - Bronze with bronze styling"
+  },
+  {
+   "track": "vue",
+   "slug": "build-a-tournament-leaderboard-with-dynamic-rankings",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "After sorting by score descending, the order changes. Bob with highest score (2000) should appear first but with rank 1 and gold styling due to final sorted position. Wait - the requirement says rank is based on final array order, so the visual rank column shows 1, 2, 3 based on iteration index.",
+   "moi": "Sorting by score, highest first, gives Bob (2000), Carol (1800), Alice (1500). Rank, tier and styling all come from the position in that sorted list, so Bob is rank 1 with the Champion badge and gold styling."
+  },
+  {
+   "track": "docker",
+   "slug": "design-resource-allocation-strategy-for-a-three-tier-microservices-stack",
+   "maMau": 1,
+   "truong": "starterCodeJson",
+   "cu": "version: '3.8'\n\nservices:\n  api-gateway:\n    image: api-gateway:latest\n    build:\n      context: ./api-gateway\n      dockerfile: Dockerfile\n    ports:\n      - \"8080:8080\"\n    environment:\n      - DATABASE_URL=postgresql://postgres:password@database:5432/orders\n      - QUEUE_URL=amqp://guest:guest@queue:5672/\n    # TODO: Add deploy.resources configuration\n    # - Calculate CPU: (5000 req/min * 50ms / 1000 / 60) * 2 (safety) = ~8.3 cores?? No wait...\n    # - Calculate memory: concurrent requests * memory per request\n    \n  order-worker:\n    image: order-worker:latest\n    build:\n      context: ./order-worker\n      dockerfile: Dockerfile\n    environment:\n      - DATABASE_URL=postgresql://postgres:password@database:5432/orders\n      - QUEUE_URL=amqp://guest:guest@queue:5672/\n    depends_on:\n      - api-gateway\n    # TODO: Add deploy.resources configuration\n    \n  database:\n    image: postgres:15-alpine\n    environment:\n      - POSTGRES_DB=orders\n      - POSTGRES_USER=postgres\n      - POSTGRES_PASSWORD=password\n    volumes:\n      - postgres-data:/var/lib/postgresql/data\n    command: postgres -c shared_buffers=2GB -c max_connections=50\n    # TODO: Add deploy.resources configuration\n    # PostgreSQL needs at least: shared_buffers + 2MB per connection + 10% overhead\n\n  queue:\n    image: rabbitmq:3-management-alpine\n    ports:\n      - \"15672:15672\"\n    environment:\n      - RABBITMQ_DEFAULT_USER=guest\n      - RABBITMQ_DEFAULT_PASS=guest\n    # TODO: Add deploy.resources configuration\n\nvolumes:\n  postgres-data:",
+   "moi": "version: '3.8'\n\nservices:\n  api-gateway:\n    image: api-gateway:latest\n    build:\n      context: ./api-gateway\n      dockerfile: Dockerfile\n    ports:\n      - \"8080:8080\"\n    environment:\n      - DATABASE_URL=postgresql://postgres:password@database:5432/orders\n      - QUEUE_URL=amqp://guest:guest@queue:5672/\n    # TODO: Add deploy.resources configuration\n    # - Calculate CPU: (5000 req/min / 60) * 0.05 s per request * 2 (safety) = ~8.3 cores\n    # - Calculate memory: concurrent requests * memory per request\n    \n  order-worker:\n    image: order-worker:latest\n    build:\n      context: ./order-worker\n      dockerfile: Dockerfile\n    environment:\n      - DATABASE_URL=postgresql://postgres:password@database:5432/orders\n      - QUEUE_URL=amqp://guest:guest@queue:5672/\n    depends_on:\n      - api-gateway\n    # TODO: Add deploy.resources configuration\n    \n  database:\n    image: postgres:15-alpine\n    environment:\n      - POSTGRES_DB=orders\n      - POSTGRES_USER=postgres\n      - POSTGRES_PASSWORD=password\n    volumes:\n      - postgres-data:/var/lib/postgresql/data\n    command: postgres -c shared_buffers=2GB -c max_connections=50\n    # TODO: Add deploy.resources configuration\n    # PostgreSQL needs at least: shared_buffers + 2MB per connection + 10% overhead\n\n  queue:\n    image: rabbitmq:3-management-alpine\n    ports:\n      - \"15672:15672\"\n    environment:\n      - RABBITMQ_DEFAULT_USER=guest\n      - RABBITMQ_DEFAULT_PASS=guest\n    # TODO: Add deploy.resources configuration\n\nvolumes:\n  postgres-data:"
+  },
+  {
+   "track": "html-css",
+   "slug": "refactor-mixed-styles-into-itcss-layer-architecture",
+   "maMau": 2,
+   "truong": "starterCodeJson",
+   "cu": "/* This is a chaotic stylesheet - refactor into ITCSS layers */\n\n/* First we have some button styles? No wait... */\n.btn {\n  background: #3b82f6;\n  color: white;\n  padding: 0.75rem 1.5rem;\n  border: none;\n  border-radius: 0.375rem;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n/* Random margin resets */\n* {\n  margin: 0;\n  padding: 0;\n}\n\n/* Then some custom properties? */\n:root {\n  --color-primary: #3b82f6;\n  --color-bg: #ffffff;\n  --color-text: #1f2937;\n}\n\n/* h1 styles scattered here */\nh1 {\n  font-size: 1.5rem;\n  color: var(--color-text);\n  font-weight: 700;\n}\n\n/* Utility classes mixed in */\n.u-text-center {\n  text-align: center;\n}\n\n.u-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  border: 0;\n}\n\n/* Card component styles */\n.card {\n  background: var(--color-bg);\n  border: 1px solid #e5e7eb;\n  border-radius: 0.75rem;\n  padding: 1.5rem;\n  max-width: 320px;\n  margin: 1rem;\n}\n\n.card__header {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  margin-bottom: 1rem;\n}\n\n.card__avatar {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.card__name {\n  font-size: 1.25rem;\n  margin: 0;\n}\n\n.card__role {\n  color: #6b7280;\n  margin: 0.25rem 0 0 0;\n}\n\n.card__stats {\n  display: flex;\n  justify-content: space-between;\n  padding: 1rem 0;\n  border-top: 1px solid #e5e7eb;\n  border-bottom: 1px solid #e5e7eb;\n}\n\n.card__stat {\n  font-size: 0.875rem;\n  color: #6b7280;\n}\n\n.card__actions {\n  margin-top: 1rem;\n}\n\n/* Modifier for featured cards */\n.card--featured {\n  border-color: var(--color-primary);\n  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1);\n}\n\n/* More utilities */\n.u-mt-sm {\n  margin-top: 0.5rem;\n}\n\n/* Some spacing custom properties at the end? */\n:root {\n  --spacing-sm: 0.5rem;\n  --spacing-md: 1rem;\n  --spacing-lg: 1.5rem;\n}\n\n/* Image reset at the end? */\nimg {\n  max-width: 100%;\n  display: block;\n}\n\n/* box-sizing at the very end */\nhtml {\n  box-sizing: border-box;\n}\n\n*, *:before, *:after {\n  box-sizing: inherit;\n}\n\n/* body styles scattered */\nbody {\n  font-family: system-ui, -apple-system, sans-serif;\n  background: #f9fafb;\n  padding: 2rem;\n  line-height: 1.5;\n}",
+   "moi": "/* This is a chaotic stylesheet - refactor into ITCSS layers */\n\n/* First we have some button styles */\n.btn {\n  background: #3b82f6;\n  color: white;\n  padding: 0.75rem 1.5rem;\n  border: none;\n  border-radius: 0.375rem;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n/* Random margin resets */\n* {\n  margin: 0;\n  padding: 0;\n}\n\n/* Then some custom properties? */\n:root {\n  --color-primary: #3b82f6;\n  --color-bg: #ffffff;\n  --color-text: #1f2937;\n}\n\n/* h1 styles scattered here */\nh1 {\n  font-size: 1.5rem;\n  color: var(--color-text);\n  font-weight: 700;\n}\n\n/* Utility classes mixed in */\n.u-text-center {\n  text-align: center;\n}\n\n.u-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  border: 0;\n}\n\n/* Card component styles */\n.card {\n  background: var(--color-bg);\n  border: 1px solid #e5e7eb;\n  border-radius: 0.75rem;\n  padding: 1.5rem;\n  max-width: 320px;\n  margin: 1rem;\n}\n\n.card__header {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  margin-bottom: 1rem;\n}\n\n.card__avatar {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.card__name {\n  font-size: 1.25rem;\n  margin: 0;\n}\n\n.card__role {\n  color: #6b7280;\n  margin: 0.25rem 0 0 0;\n}\n\n.card__stats {\n  display: flex;\n  justify-content: space-between;\n  padding: 1rem 0;\n  border-top: 1px solid #e5e7eb;\n  border-bottom: 1px solid #e5e7eb;\n}\n\n.card__stat {\n  font-size: 0.875rem;\n  color: #6b7280;\n}\n\n.card__actions {\n  margin-top: 1rem;\n}\n\n/* Modifier for featured cards */\n.card--featured {\n  border-color: var(--color-primary);\n  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1);\n}\n\n/* More utilities */\n.u-mt-sm {\n  margin-top: 0.5rem;\n}\n\n/* Some spacing custom properties at the end? */\n:root {\n  --spacing-sm: 0.5rem;\n  --spacing-md: 1rem;\n  --spacing-lg: 1.5rem;\n}\n\n/* Image reset at the end? */\nimg {\n  max-width: 100%;\n  display: block;\n}\n\n/* box-sizing at the very end */\nhtml {\n  box-sizing: border-box;\n}\n\n*, *:before, *:after {\n  box-sizing: inherit;\n}\n\n/* body styles scattered */\nbody {\n  font-family: system-ui, -apple-system, sans-serif;\n  background: #f9fafb;\n  padding: 2rem;\n  line-height: 1.5;\n}"
   }
  ]
 }

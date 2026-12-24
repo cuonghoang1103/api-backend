@@ -88,5 +88,6 @@ export default {
     'fde-11-6-lab-ra-soat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-06-lab-ra-soat-af355290.mp4' }, defaultVideoTrack: 'VI' },
     'fde-11-4-bao-gia-chay-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-04-bao-gia-b8e92056.mp4' }, defaultVideoTrack: 'VI' },
     'fde-9-4-tieng-anh-tai-cho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-04-tieng-anh-544ce849.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-8-7-runbook': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/08-devops-o-cho-khach/08-07-runbook-18c0a690.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

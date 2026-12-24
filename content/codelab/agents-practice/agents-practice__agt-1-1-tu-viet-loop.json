@@ -1,0 +1,386 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-1-1-tu-viet-loop",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-1-1-tu-viet-loop"
+  },
+  "exercises": [
+    {
+      "title": "What has Claude said?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "content blocks",
+        "list comprehension"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>In the answer of Claude, <code>content</code> is a list of blocks: <code>{\"type\": \"text\", \"text\": …}</code> or <code>{\"type\": \"tool_use\", \"id\": …, \"name\": …, \"input\": {…}}</code>. Write <code>read_answer(answer)</code> which gives <code>(text, calls, cut)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>text</code>: all text blocks joined without anything between them.</li>\n  <li><code>calls</code>: a list of <code>(id, name, input)</code> in the given order.</li>\n  <li><code>cut</code>: <code>True</code> if <code>stop_reason</code> is <code>\"max_tokens\"</code>.</li>\n  <li>Blocks of other types are ignored.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong câu trả lời của Claude, <code>content</code> là danh sách các khối: <code>{\"type\": \"text\", \"text\": …}</code> hoặc <code>{\"type\": \"tool_use\", \"id\": …, \"name\": …, \"input\": {…}}</code>. Viết <code>read_answer(answer)</code> trả <code>(text, calls, cut)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>text</code>: nối mọi khối chữ, không thêm gì ở giữa.</li>\n  <li><code>calls</code>: danh sách <code>(id, name, input)</code> theo đúng thứ tự.</li>\n  <li><code>cut</code>: <code>True</code> nếu <code>stop_reason</code> là <code>\"max_tokens\"</code>.</li>\n  <li>Bỏ qua các khối thuộc loại khác.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "read_answer({\"content\": [{\"type\": \"text\", \"text\": \"Xong.\"}], \"stop_reason\": \"end_turn\"})",
+          "output": "('Xong.', [], False)"
+        },
+        {
+          "input": "read_answer({\"content\": [{\"type\": \"text\", \"text\": \"Để em xem.\"}, {\"type\": \"tool_use\", \"id\": \"t1\", \"name\": \"find\", \"input\": {\"code\": \"SM-1\"}}], \"stop_reason\": \"tool_use\"})",
+          "output": "('Để em xem.', [('t1', 'find', {'code': 'SM-1'})], False)"
+        },
+        {
+          "input": "read_answer({\"content\": [{\"type\": \"tool_use\", \"id\": \"a\", \"name\": \"x\", \"input\": {}}, {\"type\": \"tool_use\", \"id\": \"b\", \"name\": \"x\", \"input\": {}}], \"stop_reason\": \"tool_use\"})",
+          "output": "('', [('a', 'x', {}), ('b', 'x', {})], False)"
+        }
+      ],
+      "hintsJson": [
+        "Go through the blocks twice, once for each type. That is easier to read than one loop with two lists.|||Đi qua các khối hai lần, mỗi loại một lần. Dễ đọc hơn một vòng lặp với hai danh sách.",
+        "\"\".join(…) of nothing is the empty text.|||\"\".join(…) của danh sách rỗng là chuỗi rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def read_answer(answer):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def read_answer(answer):\n    blocks = answer[\"content\"]\n    text = \"\".join(b[\"text\"] for b in blocks if b[\"type\"] == \"text\")\n    calls = [(b[\"id\"], b[\"name\"], b[\"input\"]) for b in blocks if b[\"type\"] == \"tool_use\"]\n    return text, calls, answer[\"stop_reason\"] == \"max_tokens\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After this function nobody in your program has to know what a block is. If you change the provider, you write a second function like this one, and nothing else.</p>",
+      "solutionExplanationHtmlVi": "<p>Sau hàm này, trong chương trình không ai cần biết khối là gì nữa. Đổi nhà cung cấp thì viết thêm một hàm như vậy, ngoài ra không đổi gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only text",
+              "vi": "chỉ có chữ"
+            },
+            "goi": "read_answer({\"content\": [{\"type\": \"text\", \"text\": \"Xong.\"}], \"stop_reason\": \"end_turn\"})",
+            "mongDoi": "('Xong.', [], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "text and a call in one answer",
+              "vi": "vừa chữ vừa lời gọi"
+            },
+            "goi": "read_answer({\"content\": [{\"type\": \"text\", \"text\": \"Để em xem.\"}, {\"type\": \"tool_use\", \"id\": \"t1\", \"name\": \"find\", \"input\": {\"code\": \"SM-1\"}}], \"stop_reason\": \"tool_use\"})",
+            "mongDoi": "('Để em xem.', [('t1', 'find', {'code': 'SM-1'})], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two calls",
+              "vi": "hai lời gọi"
+            },
+            "goi": "read_answer({\"content\": [{\"type\": \"tool_use\", \"id\": \"a\", \"name\": \"x\", \"input\": {}}, {\"type\": \"tool_use\", \"id\": \"b\", \"name\": \"x\", \"input\": {}}], \"stop_reason\": \"tool_use\"})",
+            "mongDoi": "('', [('a', 'x', {}), ('b', 'x', {})], False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a foreign block, two texts, cut off",
+              "vi": "khối lạ, hai đoạn chữ, bị cắt"
+            },
+            "goi": "read_answer({\"content\": [{\"type\": \"thinking\", \"thinking\": \"…\"}, {\"type\": \"text\", \"text\": \"A\"}, {\"type\": \"text\", \"text\": \"B\"}], \"stop_reason\": \"max_tokens\"})",
+            "mongDoi": "('AB', [], True)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing at all",
+              "vi": "không có gì cả"
+            },
+            "goi": "read_answer({\"content\": [], \"stop_reason\": \"end_turn\"})",
+            "mongDoi": "('', [], False)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Taking <code>content[0][\"text\"]</code>: works in the first example of every tutorial, and breaks as soon as a call comes first.|||Lấy <code>content[0][\"text\"]</code>: chạy được với ví dụ đầu của mọi bài hướng dẫn, và hỏng ngay khi lời gọi đứng trước."
+        },
+        {
+          "loi": "Ignoring the text if there is a call. You lose the sentence that explains the call.|||Có lời gọi thì bỏ qua phần chữ. Bạn mất câu giải thích cho lời gọi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "GPT writes JSON, sometimes badly",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "json",
+        "error as data"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>GPT sends calls in <code>message[\"tool_calls\"]</code>, and the arguments are a <strong>text</strong> that should be JSON: <code>{\"id\": \"c1\", \"function\": {\"name\": \"find\", \"arguments\": \"{…}\"}}</code>. Write <code>read_message(message)</code>, which gives a list of <code>(id, name, arguments, problem)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Good JSON that is a dict: <code>arguments</code> is this dict, <code>problem</code> is <code>\"\"</code>.</li>\n  <li>Broken JSON, or JSON that is not a dict: <code>arguments</code> is <code>{}</code>, <code>problem</code> is <code>\"arguments must be a JSON object\"</code>.</li>\n  <li><code>tool_calls</code> may be missing or <code>None</code>: then the list is empty.</li>\n</ul>",
+      "problemHtmlVi": "<p>GPT gửi lời gọi trong <code>message[\"tool_calls\"]</code>, và tham số là một <strong>chuỗi</strong> lẽ ra là JSON: <code>{\"id\": \"c1\", \"function\": {\"name\": \"find\", \"arguments\": \"{…}\"}}</code>. Viết <code>read_message(message)</code> trả danh sách <code>(id, name, arguments, problem)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>JSON đúng và là dict: <code>arguments</code> là dict đó, <code>problem</code> là <code>\"\"</code>.</li>\n  <li>JSON hỏng, hoặc không phải dict: <code>arguments</code> là <code>{}</code>, <code>problem</code> là <code>\"arguments must be a JSON object\"</code>.</li>\n  <li><code>tool_calls</code> có thể vắng mặt hoặc là <code>None</code>: khi đó trả danh sách rỗng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "read_message({\"tool_calls\": [{\"id\": \"c1\", \"function\": {\"name\": \"find\", \"arguments\": '{\"code\": \"SM-1\"}'}}]})",
+          "output": "[('c1', 'find', {'code': 'SM-1'}, '')]"
+        },
+        {
+          "input": "read_message({\"content\": \"Xong.\"})",
+          "output": "[]"
+        },
+        {
+          "input": "read_message({\"content\": \"Xong.\", \"tool_calls\": None})",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "x or [] turns None into an empty list.|||x or [] biến None thành danh sách rỗng.",
+        "Each call gets its own try; a mistake in one says nothing about the others.|||Mỗi lời gọi một try riêng; một cái hỏng không nói gì về những cái khác."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef read_message(message):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef read_message(message):\n    found = []\n    for call in message.get(\"tool_calls\") or []:\n        function, problem = call[\"function\"], \"\"\n        try:\n            arguments = json.loads(function[\"arguments\"])\n        except ValueError:\n            arguments = None\n        if not isinstance(arguments, dict):\n            arguments, problem = {}, \"arguments must be a JSON object\"\n        found.append((call[\"id\"], function[\"name\"], arguments, problem))\n    return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A broken call is an ordinary event, not an accident. It becomes a value (<code>problem</code>) that your loop can send back to the model as an error text.</p>",
+      "solutionExplanationHtmlVi": "<p>Một lời gọi hỏng là chuyện thường, không phải tai nạn. Nó trở thành một giá trị (<code>problem</code>) để vòng lặp gửi lại cho mô hình như một lời báo lỗi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "good JSON",
+              "vi": "JSON đúng"
+            },
+            "goi": "read_message({\"tool_calls\": [{\"id\": \"c1\", \"function\": {\"name\": \"find\", \"arguments\": '{\"code\": \"SM-1\"}'}}]})",
+            "mongDoi": "[('c1', 'find', {'code': 'SM-1'}, '')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no calls",
+              "vi": "không có lời gọi"
+            },
+            "goi": "read_message({\"content\": \"Xong.\"})",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "`tool_calls` is `None`",
+              "vi": "`tool_calls` là `None`"
+            },
+            "goi": "read_message({\"content\": \"Xong.\", \"tool_calls\": None})",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the first one is broken, the second one is good",
+              "vi": "cái đầu hỏng, cái sau tốt"
+            },
+            "goi": "read_message({\"tool_calls\": [{\"id\": \"c1\", \"function\": {\"name\": \"find\", \"arguments\": '{\"code\": \"SM-'}}, {\"id\": \"c2\", \"function\": {\"name\": \"now\", \"arguments\": \"{}\"}}]})",
+            "mongDoi": "[('c1', 'find', {}, 'arguments must be a JSON object'), ('c2', 'now', {}, '')]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "valid JSON, but only a text",
+              "vi": "JSON hợp lệ nhưng chỉ là chuỗi"
+            },
+            "goi": "read_message({\"tool_calls\": [{\"id\": \"c1\", \"function\": {\"name\": \"find\", \"arguments\": '\"SM-1\"'}}]})",
+            "mongDoi": "[('c1', 'find', {}, 'arguments must be a JSON object')]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One <code>try</code> around everything: a broken call takes the good ones with it.|||Một <code>try</code> bọc tất cả: một lời gọi hỏng kéo theo cả những cái tốt."
+        },
+        {
+          "loi": "Leaving broken calls out: then no result comes back for <code>c1</code>, and the provider refuses the next question.|||Bỏ hẳn lời gọi hỏng: khi đó <code>c1</code> không có kết quả, và nhà cung cấp từ chối câu hỏi sau."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Is every call answered?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "state machine",
+        "set"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Providers refuse a history in which calls and results do not fit. Find the problem <strong>before</strong> you send. Write <code>gaps(history)</code>. Items are <code>(\"user\", text)</code>, <code>(\"model\", [ids of the calls])</code> and <code>(\"results\", [ids])</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The item right behind a model turn with calls must be results for exactly these ids (any order).</li>\n  <li>Results may only stand right behind such a turn.</li>\n  <li>Return a sorted list of all ids with a problem: calls without a result and results without a call. A good history gives <code>[]</code>.</li>\n  <li>A history that ends with open calls has a problem, too.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà cung cấp từ chối lịch sử mà lời gọi và kết quả không khớp. Hãy tìm ra lỗi <strong>trước khi</strong> gửi. Viết <code>gaps(history)</code>. Các mục là <code>(\"user\", text)</code>, <code>(\"model\", [id các lời gọi])</code> và <code>(\"results\", [id])</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mục ngay sau một lượt mô hình có lời gọi phải là kết quả cho đúng các id đó (thứ tự nào cũng được).</li>\n  <li>Kết quả chỉ được đứng ngay sau một lượt như vậy.</li>\n  <li>Trả danh sách đã sắp xếp gồm mọi id có vấn đề: lời gọi thiếu kết quả và kết quả thiếu lời gọi. Lịch sử tốt thì trả <code>[]</code>.</li>\n  <li>Lịch sử kết thúc khi còn lời gọi đang mở cũng là có vấn đề.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "gaps([(\"user\", \"Đơn A?\"), (\"model\", [\"c1\"]), (\"results\", [\"c1\"]), (\"model\", [])])",
+          "output": "[]"
+        },
+        {
+          "input": "gaps([(\"user\", \"?\"), (\"model\", [\"c1\", \"c2\"]), (\"results\", [\"c2\"]), (\"model\", [])])",
+          "output": "['c1']"
+        },
+        {
+          "input": "gaps([(\"results\", [\"c1\"]), (\"model\", [])])",
+          "output": "['c1']"
+        }
+      ],
+      "hintsJson": [
+        "Remember only one thing while walking through: the calls that are open right now.|||Khi đi qua lịch sử chỉ cần nhớ một thứ: những lời gọi đang mở lúc này.",
+        "a ^ b of two sets is what stands in only one of them.|||a ^ b của hai set là những gì chỉ nằm ở một bên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def gaps(history):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def gaps(history):\n    bad, open_calls = set(), set()\n    for kind, what in history:\n        given = set(what) if kind == \"results\" else set()\n        # ^ : in one of the two sets, but not in both\n        bad |= open_calls ^ given\n        open_calls = set(what) if kind == \"model\" else set()\n    return sorted(bad | open_calls)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An error 400 at the provider only says that something does not fit. This function says <strong>where</strong>, and it costs nothing.</p>",
+      "solutionExplanationHtmlVi": "<p>Lỗi 400 ở nhà cung cấp chỉ nói có gì đó không khớp. Hàm này nói <strong>chỗ nào</strong>, và không tốn gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a good history",
+              "vi": "lịch sử tốt"
+            },
+            "goi": "gaps([(\"user\", \"Đơn A?\"), (\"model\", [\"c1\"]), (\"results\", [\"c1\"]), (\"model\", [])])",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one result is missing",
+              "vi": "thiếu một kết quả"
+            },
+            "goi": "gaps([(\"user\", \"?\"), (\"model\", [\"c1\", \"c2\"]), (\"results\", [\"c2\"]), (\"model\", [])])",
+            "mongDoi": "['c1']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the history was cut in the wrong place",
+              "vi": "lịch sử bị cắt sai chỗ"
+            },
+            "goi": "gaps([(\"results\", [\"c1\"]), (\"model\", [])])",
+            "mongDoi": "['c1']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "somebody has spoken in between",
+              "vi": "có người chen vào giữa"
+            },
+            "goi": "gaps([(\"user\", \"?\"), (\"model\", [\"c1\"]), (\"user\", \"Nhanh lên!\"), (\"results\", [\"c1\"])])",
+            "mongDoi": "['c1']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "open at the end",
+              "vi": "còn mở ở cuối"
+            },
+            "goi": "gaps([(\"user\", \"?\"), (\"model\", [\"b\", \"a\"])])",
+            "mongDoi": "['a', 'b']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "results in another order, one too many later",
+              "vi": "kết quả đảo thứ tự, về sau thừa một cái"
+            },
+            "goi": "gaps([(\"user\", \"?\"), (\"model\", [\"a\", \"b\"]), (\"results\", [\"b\", \"a\"]), (\"model\", [\"c\"]), (\"results\", [\"c\", \"x\"])])",
+            "mongDoi": "['x']",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Collecting all calls and all results and comparing at the end: the interruption “Nhanh lên!” is not noticed.|||Gom mọi lời gọi và mọi kết quả rồi so ở cuối: không thấy được câu chen ngang “Nhanh lên!”."
+        },
+        {
+          "loi": "Comparing lists instead of sets: results may come in another order.|||So danh sách thay vì set: kết quả được phép tới theo thứ tự khác."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-6-1-quyen-toi-thieu",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-6-1-quyen-toi-thieu"
+  },
+  "exercises": [
+    {
+      "title": "Hang up the doors in a row",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "closures",
+        "function composition"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A <strong>door maker</strong> gets the next function and gives back a new one: <code>maker(use)</code> → <code>door</code>, where <code>use(name, arguments)</code> returns a text. Write <code>chain(makers, use)</code>, which hangs up several of them.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The <strong>first</strong> maker in the list gives the <strong>outermost</strong> door: it sees the call first and the result last.</li>\n  <li>Without makers, <code>chain</code> gives back <code>use</code> itself.</li>\n  <li>Then write <code>only(names)</code>, a maker: calls with other names give <code>\"Error: x is not available\"</code> and do not reach the inside.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một <strong>thợ làm cửa</strong> nhận hàm phía sau và trả về một hàm mới: <code>maker(use)</code> → <code>door</code>, trong đó <code>use(name, arguments)</code> trả một chuỗi. Viết <code>chain(makers, use)</code> để treo nhiều cửa nối nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Thợ <strong>đầu tiên</strong> trong danh sách làm cánh cửa <strong>ngoài cùng</strong>: nó thấy lời gọi trước nhất và thấy kết quả sau cùng.</li>\n  <li>Không có thợ nào thì <code>chain</code> trả lại chính <code>use</code>.</li>\n  <li>Rồi viết <code>only(names)</code>, cũng là một thợ: lời gọi tên khác thì trả <code>\"Error: x is not available\"</code> và không lọt vào trong.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "def use(name, arguments):\n    return name\n\n\ndef say(mark):\n    return lambda use: lambda name, arguments: f\"{mark}({use(name, arguments)})\"\nchain([say(\"a\"), say(\"b\")], use)(\"x\", {})",
+          "output": "'a(b(x))'"
+        },
+        {
+          "input": "seen = []\n\n\ndef use(name, arguments):\n    seen.append(name)\n    return \"ok\"\nchain([only({\"find\"})], use)(\"pay\", {}), seen",
+          "output": "('Error: pay is not available', [])"
+        },
+        {
+          "input": "def use(name, arguments):\n    return f\"{name} {arguments}\"\nchain([only({\"find\", \"pay\"}), only({\"find\"})], use)(\"find\", {\"code\": 7})",
+          "output": "\"find {'code': 7}\""
+        }
+      ],
+      "hintsJson": [
+        "Think of a coat, a pullover and a shirt: what is outside is put on last.|||Hãy nghĩ tới áo khoác, áo len và áo sơ mi: thứ ở ngoài thì mặc sau cùng.",
+        "only needs three levels: it takes the names, gives a maker, which gives a door.|||only cần ba tầng: nhận các tên, trả một thợ, thợ trả một cánh cửa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def chain(makers, use):\n    pass\n\n\ndef only(names):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def chain(makers, use):\n    # the innermost door has to be built first\n    for maker in reversed(makers):\n        use = maker(use)\n    return use\n\n\ndef only(names):\n    def maker(use):\n        def door(name, arguments):\n            if name not in names:\n                return f\"Error: {name} is not available\"\n            return use(name, arguments)\n\n        return door\n\n    return maker\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Why does the order matter? A counter outside the rights also counts refused calls, so nobody can try handles for free. Inside, it would only count what was allowed.</p>",
+      "solutionExplanationHtmlVi": "<p>Vì sao thứ tự quan trọng? Bộ đếm nằm ngoài cửa quyền thì đếm cả lời gọi bị từ chối, nên không ai vặn thử tay nắm miễn phí được. Nằm trong thì nó chỉ đếm những gì được phép.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "which door is outside?",
+              "vi": "cửa nào ở ngoài?"
+            },
+            "goi": "chain([say(\"a\"), say(\"b\")], use)(\"x\", {})",
+            "truoc": "def use(name, arguments):\n    return name\n\n\ndef say(mark):\n    return lambda use: lambda name, arguments: f\"{mark}({use(name, arguments)})\"",
+            "mongDoi": "'a(b(x))'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "refused, and the inside has seen nothing",
+              "vi": "bị từ chối, và bên trong không thấy gì"
+            },
+            "goi": "chain([only({\"find\"})], use)(\"pay\", {}), seen",
+            "truoc": "seen = []\n\n\ndef use(name, arguments):\n    seen.append(name)\n    return \"ok\"",
+            "mongDoi": "('Error: pay is not available', [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a call that is allowed everywhere",
+              "vi": "lời gọi cửa nào cũng cho"
+            },
+            "goi": "chain([only({\"find\", \"pay\"}), only({\"find\"})], use)(\"find\", {\"code\": 7})",
+            "truoc": "def use(name, arguments):\n    return f\"{name} {arguments}\"",
+            "mongDoi": "\"find {'code': 7}\""
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no doors",
+              "vi": "không có cửa nào"
+            },
+            "goi": "chain([], use) is use",
+            "truoc": "def use(name, arguments):\n    return name",
+            "mongDoi": "True",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a refusal in the middle still goes out through the outer door; the list stays",
+              "vi": "bị từ chối ở giữa thì vẫn đi ra qua cửa ngoài; danh sách giữ nguyên"
+            },
+            "goi": "chain([say(\"1\"), only({\"x\"}), say(\"2\"), say(\"3\")], use)(\"y\", {}), makers_left(M)",
+            "truoc": "def use(name, arguments):\n    return name\n\n\ndef say(mark):\n    return lambda use: lambda name, arguments: f\"{mark}({use(name, arguments)})\"\n\n\nM = [only({\"x\"}), only({\"y\"})]\nchain(M, use)\nmakers_left = len",
+            "mongDoi": "('1(Error: y is not available)', 2)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Going through the makers in the given order: then the first one is innermost. With counting and rights this order makes a difference.|||Đi qua các thợ theo thứ tự được đưa: khi đó thợ đầu lại ở trong cùng. Với việc đếm và phân quyền, thứ tự này có ý nghĩa."
+        },
+        {
+          "loi": "A <code>lambda</code> in a loop that uses the variable of the loop: all doors then see the last maker.|||Dùng <code>lambda</code> trong vòng lặp mà lấy biến của vòng lặp: khi đó mọi cửa đều thấy thợ cuối cùng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Whose loan is this?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "scope",
+        "indirect reference"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>At the desk stands member M01. A call may name a member directly, or a loan that <strong>belongs</strong> to a member. Write <code>outside(arguments, members, owner)</code>, which finds calls that reach beyond the job.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>members</code> is a set of allowed members, <code>owner</code> a dict from a loan to its member. <code>arguments</code> may contain <code>member</code>, <code>loan</code>, both, or neither.</li>\n  <li>Return <code>\"\"</code> if all is fine, otherwise the first problem: <code>member M02 is not part of this job</code> or <code>loan L7 is not part of this job</code> (member first).</li>\n  <li>A loan that does not exist gets the <strong>same</strong> text as a foreign one.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đứng ở quầy là bạn đọc M01. Một lời gọi có thể nêu thẳng bạn đọc, hoặc nêu một phiếu mượn <strong>thuộc về</strong> một bạn đọc. Viết <code>outside(arguments, members, owner)</code> để tìm những lời gọi vượt ra ngoài việc này.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>members</code> là set các bạn đọc được phép, <code>owner</code> là dict từ phiếu tới chủ của nó. <code>arguments</code> có thể chứa <code>member</code>, <code>loan</code>, cả hai, hoặc không cái nào.</li>\n  <li>Ổn thì trả <code>\"\"</code>, không thì trả vấn đề đầu tiên: <code>member M02 is not part of this job</code> hoặc <code>loan L7 is not part of this job</code> (xét member trước).</li>\n  <li>Phiếu không tồn tại nhận <strong>cùng</strong> câu chữ với phiếu của người khác.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "outside({\"loan\": \"L1\"}, {\"M01\"}, {\"L1\": \"M01\", \"L7\": \"M02\"})",
+          "output": "''"
+        },
+        {
+          "input": "outside({\"loan\": \"L7\"}, {\"M01\"}, {\"L1\": \"M01\", \"L7\": \"M02\"})",
+          "output": "'loan L7 is not part of this job'"
+        },
+        {
+          "input": "outside({\"loan\": \"L99\"}, {\"M01\"}, {\"L1\": \"M01\"})",
+          "output": "'loan L99 is not part of this job'"
+        }
+      ],
+      "hintsJson": [
+        "Two independent questions, one after the other. The second one must be asked even if the first one was fine.|||Hai câu hỏi độc lập, hỏi lần lượt. Câu thứ hai vẫn phải hỏi dù câu đầu đã ổn.",
+        "owner.get(loan) gives None for an unknown loan.|||owner.get(loan) cho None với phiếu lạ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def outside(arguments, members, owner):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def outside(arguments, members, owner):\n    if \"member\" in arguments and arguments[\"member\"] not in members:\n        return f\"member {arguments['member']} is not part of this job\"\n    # an unknown loan has the owner None, who is never at the desk\n    if \"loan\" in arguments and owner.get(arguments[\"loan\"]) not in members:\n        return f\"loan {arguments['loan']} is not part of this job\"\n    return \"\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A right to one thing often leads to others: a loan leads to a member, a message to a parcel, a file to its folder. Ask for each argument whom it touches in the end.</p>",
+      "solutionExplanationHtmlVi": "<p>Quyền với thứ này thường dẫn tới thứ khác: phiếu mượn dẫn tới bạn đọc, tin nhắn dẫn tới đơn hàng, tệp dẫn tới thư mục. Với mỗi tham số hãy hỏi: rốt cuộc nó đụng tới ai?</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "his own loan",
+              "vi": "phiếu của chính mình"
+            },
+            "goi": "outside({\"loan\": \"L1\"}, {\"M01\"}, {\"L1\": \"M01\", \"L7\": \"M02\"})",
+            "mongDoi": "''"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a loan of somebody else",
+              "vi": "phiếu của người khác"
+            },
+            "goi": "outside({\"loan\": \"L7\"}, {\"M01\"}, {\"L1\": \"M01\", \"L7\": \"M02\"})",
+            "mongDoi": "'loan L7 is not part of this job'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a loan that does not exist",
+              "vi": "phiếu không tồn tại"
+            },
+            "goi": "outside({\"loan\": \"L99\"}, {\"M01\"}, {\"L1\": \"M01\"})",
+            "mongDoi": "'loan L99 is not part of this job'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the right member, a foreign loan",
+              "vi": "đúng bạn đọc, sai phiếu"
+            },
+            "goi": "outside({\"member\": \"M01\", \"loan\": \"L7\"}, {\"M01\"}, {\"L7\": \"M02\"})",
+            "mongDoi": "'loan L7 is not part of this job'",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "neither of the two",
+              "vi": "không có cái nào"
+            },
+            "goi": "outside({\"title\": \"Mèo\"}, {\"M01\"}, {})",
+            "mongDoi": "''",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody at the desk; `None` as a member",
+              "vi": "quầy không có ai; bạn đọc là `None`"
+            },
+            "goi": "outside({\"member\": \"M02\", \"loan\": \"L99\"}, set(), {}), outside({\"member\": None}, {\"M01\"}, {})",
+            "mongDoi": "('member M02 is not part of this job', 'member None is not part of this job')",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only <code>member</code>: <code>give_back(loan=\"L7\")</code> contains no member at all and gets through.|||Chỉ kiểm <code>member</code>: <code>give_back(loan=\"L7\")</code> không hề có bạn đọc nào và lọt qua."
+        },
+        {
+          "loi": "“L99 does not exist” next to “L7 belongs to somebody else”: whoever tries numbers now learns which ones exist.|||Báo “L99 không tồn tại” cạnh “L7 là của người khác”: ai thử lần lượt các số sẽ biết số nào có thật."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

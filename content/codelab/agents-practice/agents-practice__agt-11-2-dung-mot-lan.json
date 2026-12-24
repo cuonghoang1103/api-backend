@@ -1,0 +1,271 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-11-2-dung-mot-lan",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-11-2-dung-mot-lan"
+  },
+  "exercises": [
+    {
+      "title": "Find the dangerous moment",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "simulation",
+        "transaction"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A program does its steps one after the other: <code>\"pay\"</code> (changes something), <code>\"note\"</code> (writes into the diary that it is paid), <code>\"commit\"</code> (makes everything since the last commit final). After a crash everything that is not final is gone, and the program starts again: if the diary says “paid”, it stops at once. Write <code>twice(steps)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Try a crash after 0, 1, 2, … steps (also after the last one), each time followed by one complete second run.</li>\n  <li>Return two lists <code>(double, never)</code>: after how many steps the crash leads to more than one final payment, and after how many to none.</li>\n  <li>The second run ends without a crash. What is not committed at its end is lost as well.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một chương trình làm lần lượt các bước: <code>\"pay\"</code> (thay đổi gì đó), <code>\"note\"</code> (ghi vào nhật ký là đã trả), <code>\"commit\"</code> (chốt mọi thứ kể từ lần chốt trước). Sập là mất hết những gì chưa chốt, rồi chương trình chạy lại từ đầu: nhật ký ghi “đã trả” thì nó dừng ngay. Viết <code>twice(steps)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Thử cho sập sau 0, 1, 2, … bước (cả sau bước cuối), mỗi lần đều chạy lại trọn vẹn một lần nữa.</li>\n  <li>Trả hai danh sách <code>(double, never)</code>: sập sau bao nhiêu bước thì có hơn một lần trả được chốt, và sau bao nhiêu bước thì không có lần nào.</li>\n  <li>Lần chạy thứ hai không sập. Thứ gì tới cuối vẫn chưa chốt thì cũng mất.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "twice([\"pay\", \"note\", \"commit\"])",
+          "output": "([], [])"
+        },
+        {
+          "input": "twice([\"pay\", \"commit\", \"note\", \"commit\"])",
+          "output": "([2, 3], [])"
+        },
+        {
+          "input": "twice([\"note\", \"commit\", \"pay\", \"commit\"])",
+          "output": "([], [2, 3])"
+        }
+      ],
+      "hintsJson": [
+        "You need two versions of the world: the final one, and the one the program sees at the moment.|||Bạn cần hai phiên bản của thế giới: bản đã chốt, và bản chương trình đang thấy lúc này.",
+        "One function run is enough for both runs: the first gets steps[:cut], the second all steps and the final state of the first.|||Một hàm run là đủ cho cả hai lần chạy: lần đầu nhận steps[:cut], lần sau nhận đủ các bước cùng trạng thái đã chốt của lần đầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def twice(steps):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def run(steps, paid, noted):\n    \"\"\"returns what is final after these steps\"\"\"\n    if noted:\n        return paid, noted\n    now_paid, now_noted = paid, noted\n    for step in steps:\n        if step == \"pay\":\n            now_paid += 1\n        elif step == \"note\":\n            now_noted = True\n        else:  # commit: from here on nothing can take it back\n            paid, noted = now_paid, now_noted\n    return paid, noted\n\n\ndef twice(steps):\n    ends = [run(steps, *run(steps[:cut], 0, False))[0] for cut in range(len(steps) + 1)]\n    double = [cut for cut, paid in enumerate(ends) if paid > 1]\n    return double, [cut for cut, paid in enumerate(ends) if paid == 0]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Look at the second and third line of the examples: “pay first” risks paying twice, “note first” risks never paying. Only the single commit has no dangerous moment. Outside your own database there is no such commit; there you need a key.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhìn dòng thứ hai và thứ ba của các ví dụ: “trả trước” có nguy cơ trả hai lần, “ghi trước” có nguy cơ không bao giờ trả. Chỉ cách chốt một lần là không có lúc nào nguy hiểm. Ra ngoài cơ sở dữ liệu của mình thì không có kiểu chốt đó; ở đó cần một cái khoá.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one commit for both",
+              "vi": "một lần chốt cho cả hai"
+            },
+            "goi": "twice([\"pay\", \"note\", \"commit\"])",
+            "mongDoi": "([], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "“to be on the safe side” a commit in between",
+              "vi": "“cho chắc ăn”, chốt thêm một lần ở giữa"
+            },
+            "goi": "twice([\"pay\", \"commit\", \"note\", \"commit\"])",
+            "mongDoi": "([2, 3], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "note first, pay afterwards",
+              "vi": "ghi trước, trả sau"
+            },
+            "goi": "twice([\"note\", \"commit\", \"pay\", \"commit\"])",
+            "mongDoi": "([], [2, 3])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no diary at all",
+              "vi": "không có nhật ký"
+            },
+            "goi": "twice([\"pay\", \"commit\"])",
+            "mongDoi": "([2], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the commit was forgotten",
+              "vi": "quên chốt"
+            },
+            "goi": "twice([\"pay\", \"note\"])",
+            "mongDoi": "([], [0, 1, 2])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing to do",
+              "vi": "không có gì để làm"
+            },
+            "goi": "twice([])",
+            "mongDoi": "([], [0])",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting a payment as soon as it is made, not when it is final: then even the good program looks as if it pays twice.|||Tính là đã trả ngay khi làm, không đợi chốt: khi đó chương trình tốt cũng trông như trả hai lần."
+        },
+        {
+          "loi": "Forgetting that the second run reads the diary first.|||Quên rằng lần chạy thứ hai đọc nhật ký trước."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "The postman",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "outbox",
+        "idempotency key"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Messages wait in an outbox. Write <code>deliver(outbox, provider, most=3)</code>, one walk of the postman. (<code>provider.py</code> is given; <code>provider.send(key, text)</code> may raise.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>outbox</code> is a list of dicts with <code>key</code>, <code>text</code>, <code>state</code> (<code>\"waiting\"</code>, <code>\"sent\"</code>, <code>\"person\"</code>) and <code>tries</code>. Change them in place; return how many were sent on this walk.</li>\n  <li>Every waiting message gets <strong>one</strong> attempt, with its own key, always the same one. Without an error: <code>\"sent\"</code>.</li>\n  <li>Any exception: <code>tries</code> grows by 1, and with <code>most</code> tries the state becomes <code>\"person\"</code>. The others are still delivered.</li>\n</ul>",
+      "problemHtmlVi": "<p>Các tin nhắn đợi trong hộp thư đi. Viết <code>deliver(outbox, provider, most=3)</code>, tức một chuyến đi của người đưa thư. (<code>provider.py</code> có sẵn; <code>provider.send(key, text)</code> có thể ném lỗi.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>outbox</code> là danh sách dict có <code>key</code>, <code>text</code>, <code>state</code> (<code>\"waiting\"</code>, <code>\"sent\"</code>, <code>\"person\"</code>) và <code>tries</code>. Sửa ngay trên đó; trả số tin gửi được trong chuyến này.</li>\n  <li>Tin nào đang đợi thì được thử <strong>một</strong> lần, bằng khoá của chính nó, lần nào cũng khoá đó. Không lỗi thì thành <code>\"sent\"</code>.</li>\n  <li>Có lỗi bất kỳ: <code>tries</code> tăng 1, và đủ <code>most</code> lần thì trạng thái thành <code>\"person\"</code>. Các tin khác vẫn được gửi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from provider import Provider\n\np = Provider()\nbox = [{\"key\": \"k1\", \"text\": \"A\", \"state\": \"sent\", \"tries\": 0}, {\"key\": \"k2\", \"text\": \"B\", \"state\": \"waiting\", \"tries\": 0}]\ndeliver(box, p), p.phones, [m[\"state\"] for m in box]",
+          "output": "(1, {'k2': 'B'}, ['sent', 'sent'])"
+        },
+        {
+          "input": "from provider import Provider\n\np = Provider(\"lost\")\nbox = [{\"key\": \"k1\", \"text\": \"A\", \"state\": \"waiting\", \"tries\": 0}]\ndeliver(box, p), deliver(box, p), p.phones, p.attempts",
+          "output": "(0, 1, {'k1': 'A'}, ['k1', 'k1'])"
+        },
+        {
+          "input": "from provider import Provider\n\np = Provider(\"busy\", \"ok\")\nbox = [{\"key\": k, \"text\": k, \"state\": \"waiting\", \"tries\": 0} for k in (\"a\", \"b\")]\ndeliver(box, p), [m[\"state\"] for m in box], [m[\"tries\"] for m in box]",
+          "output": "(1, ['waiting', 'sent'], [1, 0])"
+        }
+      ],
+      "hintsJson": [
+        "try … except … else: the else part runs only if nothing was raised.|||try … except … else: phần else chỉ chạy khi không có lỗi.",
+        "The key is in the message already. You never have to make one.|||Khoá đã nằm sẵn trong tin. Bạn không bao giờ phải tạo khoá."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def deliver(outbox, provider, most=3):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def deliver(outbox, provider, most=3):\n    sent = 0\n    for message in outbox:\n        if message[\"state\"] != \"waiting\":\n            continue\n        try:\n            provider.send(message[\"key\"], message[\"text\"])\n        except Exception:\n            # perhaps it has arrived all the same: that is why the key stays\n            message[\"tries\"] += 1\n            if message[\"tries\"] >= most:\n                message[\"state\"] = \"person\"\n        else:\n            message[\"state\"] = \"sent\"\n            sent += 1\n    return sent\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>“Lost” is the nasty case: the message has arrived, and you cannot know it. The key makes the repetition harmless, but only because the <strong>other side</strong> remembers it.</p>",
+      "solutionExplanationHtmlVi": "<p>“Lost” là trường hợp khó chịu nhất: tin đã tới mà bạn không thể biết. Cái khoá làm lần gửi lại thành vô hại, nhưng chỉ vì <strong>bên kia</strong> có nhớ nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "provider.py": "class Busy(Exception):\n    \"\"\"the provider has not taken the message; try again later\"\"\"\n\n\nclass Provider:\n    \"\"\"answers.pop(0) decides about each attempt: \"ok\", \"busy\" or \"lost\" (taken, but\n    the answer never arrives). It remembers keys.\"\"\"\n\n    def __init__(self, *answers):\n        self.answers, self.phones, self.attempts = list(answers), {}, []\n\n    def send(self, key, text):\n        self.attempts.append(key)\n        answer = self.answers.pop(0) if self.answers else \"ok\"\n        if answer == \"busy\":\n            raise Busy(\"too many requests\")\n        self.phones.setdefault(key, text)\n        if answer == \"lost\":\n            raise TimeoutError(\"no answer\")\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two messages, one already sent",
+              "vi": "hai tin, một tin đã gửi rồi"
+            },
+            "goi": "deliver(box, p), p.phones, [m[\"state\"] for m in box]",
+            "truoc": "from provider import Provider\n\np = Provider()\nbox = [{\"key\": \"k1\", \"text\": \"A\", \"state\": \"sent\", \"tries\": 0}, {\"key\": \"k2\", \"text\": \"B\", \"state\": \"waiting\", \"tries\": 0}]",
+            "mongDoi": "(1, {'k2': 'B'}, ['sent', 'sent'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the answer gets lost: the second walk uses the same key",
+              "vi": "câu trả lời bị lạc: chuyến sau dùng lại đúng khoá đó"
+            },
+            "goi": "deliver(box, p), deliver(box, p), p.phones, p.attempts",
+            "truoc": "from provider import Provider\n\np = Provider(\"lost\")\nbox = [{\"key\": \"k1\", \"text\": \"A\", \"state\": \"waiting\", \"tries\": 0}]",
+            "mongDoi": "(0, 1, {'k1': 'A'}, ['k1', 'k1'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the first one fails, the others go on",
+              "vi": "tin đầu hỏng, các tin sau vẫn đi"
+            },
+            "goi": "deliver(box, p), [m[\"state\"] for m in box], [m[\"tries\"] for m in box]",
+            "truoc": "from provider import Provider\n\np = Provider(\"busy\", \"ok\")\nbox = [{\"key\": k, \"text\": k, \"state\": \"waiting\", \"tries\": 0} for k in (\"a\", \"b\")]",
+            "mongDoi": "(1, ['waiting', 'sent'], [1, 0])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "always busy: after three walks a person",
+              "vi": "lúc nào cũng bận: sau ba chuyến thì giao cho người"
+            },
+            "goi": "[deliver(box, p) for _ in range(5)], box[0][\"state\"], box[0][\"tries\"], len(p.attempts)",
+            "truoc": "from provider import Provider\n\np = Provider(*[\"busy\"] * 9)\nbox = [{\"key\": \"k\", \"text\": \"A\", \"state\": \"waiting\", \"tries\": 0}]",
+            "mongDoi": "([0, 0, 0, 0, 0], 'person', 3, 3)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty outbox",
+              "vi": "hộp thư trống"
+            },
+            "goi": "deliver([], Provider())",
+            "truoc": "from provider import Provider",
+            "mongDoi": "0",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A new key for each attempt, for example <code>key + \"-2\"</code>: after the lost answer the customer gets the message twice.|||Mỗi lần thử một khoá mới, ví dụ <code>key + \"-2\"</code>: sau lần lạc câu trả lời, khách nhận tin hai lần."
+        },
+        {
+          "loi": "One <code>try</code> around the whole loop: a single bad message holds up all those behind it, every night.|||Một <code>try</code> bọc cả vòng lặp: chỉ một tin hỏng là mọi tin phía sau bị kẹt, đêm nào cũng vậy."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

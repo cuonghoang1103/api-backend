@@ -1,0 +1,122 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-10-4-tong-ket",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-10-4-tong-ket"
+  },
+  "exercises": [
+    {
+      "title": "What has it been doing all week?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "aggregation",
+        "median"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Each run leaves a line in the log: a dict with <code>reason</code> (<code>done</code>, <code>rounds</code>, …), <code>refused</code> (number of refused calls) and <code>dollars</code>. Write <code>week(runs)</code>, the short report for Monday morning.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return a dict with exactly these keys: <code>runs</code>, <code>not_done</code>, <code>knocking</code>, <code>middle</code>, <code>dearest</code>.</li>\n  <li><code>runs</code>: the number of runs. <code>not_done</code>: dict from each other reason than <code>done</code> to its number, the most frequent first (tie: by name).</li>\n  <li><code>knocking</code>: how many runs have at least 3 refused calls.</li>\n  <li><code>middle</code>: the median of the costs, <code>dearest</code>: the largest one; both <code>0</code> without runs.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi lượt chạy để lại một dòng trong nhật ký: dict có <code>reason</code> (<code>done</code>, <code>rounds</code>, …), <code>refused</code> (số lời gọi bị từ chối) và <code>dollars</code>. Viết <code>week(runs)</code>, bản báo cáo ngắn cho sáng thứ Hai.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả dict có đúng các khoá: <code>runs</code>, <code>not_done</code>, <code>knocking</code>, <code>middle</code>, <code>dearest</code>.</li>\n  <li><code>runs</code>: số lượt chạy. <code>not_done</code>: dict từ mỗi lý do khác <code>done</code> tới số lần, hay gặp nhất đứng đầu (bằng nhau thì theo tên).</li>\n  <li><code>knocking</code>: bao nhiêu lượt có từ 3 lời gọi bị từ chối trở lên.</li>\n  <li><code>middle</code>: trung vị của chi phí, <code>dearest</code>: chi phí lớn nhất; không có lượt nào thì cả hai là <code>0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "def r(reason, refused, dollars):\n    return {\"reason\": reason, \"refused\": refused, \"dollars\": dollars}\nweek([r(\"done\", 0, 0.01), r(\"done\", 4, 0.02), r(\"rounds\", 0, 0.9)])",
+          "output": "{'runs': 3, 'not_done': {'rounds': 1}, 'knocking': 1, 'middle': 0.02, 'dearest': 0.9}"
+        },
+        {
+          "input": "def r(reason, refused, dollars):\n    return {\"reason\": reason, \"refused\": refused, \"dollars\": dollars}\nlist(week([r(\"stuck\", 0, 0), r(\"error\", 3, 0), r(\"rounds\", 2, 0), r(\"rounds\", 0, 0), r(\"done\", 0, 0)])[\"not_done\"].items())",
+          "output": "[('rounds', 2), ('error', 1), ('stuck', 1)]"
+        }
+      ],
+      "hintsJson": [
+        "Sort by a pair: minus the number first, then the name.|||Sắp theo một cặp: trừ số lần trước, rồi tới tên.",
+        "median and max do not like empty lists.|||median và max không chịu danh sách rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from statistics import median\n\n\ndef week(runs):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from collections import Counter\nfrom statistics import median\n\n\ndef week(runs):\n    reasons = Counter(run[\"reason\"] for run in runs if run[\"reason\"] != \"done\")\n    costs = [run[\"dollars\"] for run in runs]\n    return {\n        \"runs\": len(runs),\n        \"not_done\": dict(sorted(reasons.items(), key=lambda pair: (-pair[1], pair[0]))),\n        \"knocking\": sum(run[\"refused\"] >= 3 for run in runs),\n        \"middle\": median(costs) if costs else 0,\n        \"dearest\": max(costs, default=0),\n    }\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><code>knocking</code> is the line to read first. An honest agent meets a closed door now and then; three times in one run means that it is lost, or that somebody is trying the handles.</p>",
+      "solutionExplanationHtmlVi": "<p><code>knocking</code> là dòng nên đọc đầu tiên. Agent ngay thẳng thỉnh thoảng gặp cửa đóng; ba lần trong một lượt nghĩa là nó đang lạc, hoặc có người đang vặn thử tay nắm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three runs",
+              "vi": "ba lượt"
+            },
+            "goi": "week([r(\"done\", 0, 0.01), r(\"done\", 4, 0.02), r(\"rounds\", 0, 0.9)])",
+            "truoc": "def r(reason, refused, dollars):\n    return {\"reason\": reason, \"refused\": refused, \"dollars\": dollars}",
+            "mongDoi": "{'runs': 3, 'not_done': {'rounds': 1}, 'knocking': 1, 'middle': 0.02, 'dearest': 0.9}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the order of the reasons",
+              "vi": "thứ tự các lý do"
+            },
+            "goi": "list(week([r(\"stuck\", 0, 0), r(\"error\", 3, 0), r(\"rounds\", 2, 0), r(\"rounds\", 0, 0), r(\"done\", 0, 0)])[\"not_done\"].items())",
+            "truoc": "def r(reason, refused, dollars):\n    return {\"reason\": reason, \"refused\": refused, \"dollars\": dollars}",
+            "mongDoi": "[('rounds', 2), ('error', 1), ('stuck', 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a quiet week",
+              "vi": "một tuần yên ắng"
+            },
+            "goi": "week([])",
+            "mongDoi": "{'runs': 0, 'not_done': {}, 'knocking': 0, 'middle': 0, 'dearest': 0}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the middle of two; exactly three refused",
+              "vi": "trung vị của hai số; đúng ba lần bị từ chối"
+            },
+            "goi": "week([r(\"done\", 3, 1), r(\"done\", 2, 3)])[\"middle\"], week([r(\"done\", 3, 1), r(\"done\", 2, 3)])[\"knocking\"]",
+            "truoc": "def r(reason, refused, dollars):\n    return {\"reason\": reason, \"refused\": refused, \"dollars\": dollars}",
+            "mongDoi": "(2.0, 1)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The mean instead of the median: one run of 0.90 makes thirty cheap ones look expensive, and hides itself in the same number.|||Lấy trung bình thay vì trung vị: một lượt 0,90 làm ba mươi lượt rẻ trông đắt, và tự giấu mình trong chính con số đó."
+        },
+        {
+          "loi": "Counting only errors: a run that ends with <code>rounds</code> costs the most and never raises anything.|||Chỉ đếm lỗi: lượt kết thúc bằng <code>rounds</code> tốn nhiều nhất mà không hề ném lỗi nào."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

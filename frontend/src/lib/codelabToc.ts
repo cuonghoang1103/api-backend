@@ -36,6 +36,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'csd201-practice': 'data-structures-and-algorithms',
   'python-practice': 'python',
   'linux-bash-practice': 'linux-bash',
+  'agents-practice': 'ai-agents',
 });
 
 /**
@@ -224,6 +225,15 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     10: 'Dữ liệu: numpy, pandas và SQL',
     11: 'Dự án: công cụ dữ liệu bất đồng bộ',
     12: 'Dự án cuối: tự động hoá việc văn phòng',
+  },
+  // AI Agents (24/12/2026) — số chương theo khoá /courses/ai-agents.
+  'agents-practice': {
+    0: 'Agent thực chất là gì',
+    1: 'Vòng lặp và phanh',
+    3: 'MCP: đường dây và máy chủ lạ',
+    6: 'Rào chắn',
+    10: 'Dự án: tool, bộ đo, báo cáo tuần',
+    11: 'Agent chạy nhiều giờ',
   },
   // CSD201 (01/11/2026) — số chương theo khoá data-structures-and-algorithms (content/academy/CSD201.mjs); 9 = Nâng cao,
   // 10 = ⭐ Chuyên sâu, 11 = Luyện PE bằng đề thật (tên module "N.M …" do content/codelab/csd201-practice đặt).

@@ -1,0 +1,122 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-10-1-chon-tac-vu",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-10-1-chon-tac-vu"
+  },
+  "exercises": [
+    {
+      "title": "The smallest set of tools",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "set union",
+        "grouping"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>You have written down for each job which tools it really needs. Write <code>plan(jobs, offered)</code>. <code>jobs</code> is a list of <code>(kind, tools)</code>, <code>offered</code> the list of all tools that somebody wants to build.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return <code>(profiles, superfluous, missing)</code>.</li>\n  <li><code>profiles</code>: dict from a kind to the sorted list of the tools that jobs of this kind need (together).</li>\n  <li><code>superfluous</code>: offered, but needed by no job. <code>missing</code>: needed, but not offered. Both sorted.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn đã ghi cho từng việc nó thật sự cần những tool nào. Viết <code>plan(jobs, offered)</code>. <code>jobs</code> là danh sách <code>(kind, tools)</code>, <code>offered</code> là danh sách mọi tool mà ai đó muốn làm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả <code>(profiles, superfluous, missing)</code>.</li>\n  <li><code>profiles</code>: dict từ loại việc tới danh sách đã sắp xếp gồm các tool mà việc loại đó cần (gộp lại).</li>\n  <li><code>superfluous</code>: có đề nghị làm mà không việc nào cần. <code>missing</code>: có việc cần mà không ai đề nghị. Cả hai đều sắp xếp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "plan([(\"lend\", [\"find_book\", \"lend\"]), (\"look\", [\"find_book\"]), (\"lend\", [\"lend\", \"reserve\"])], [\"find_book\", \"lend\", \"run_sql\"])",
+          "output": "({'lend': ['find_book', 'lend', 'reserve'], 'look': ['find_book']}, ['run_sql'], ['reserve'])"
+        },
+        {
+          "input": "plan([(\"refuse\", [])], [\"cancel_fee\"])",
+          "output": "({'refuse': []}, ['cancel_fee'], [])"
+        },
+        {
+          "input": "plan([], [])",
+          "output": "({}, [], [])"
+        }
+      ],
+      "hintsJson": [
+        "dict.setdefault(kind, set()) gives the set of this kind and creates it if necessary.|||dict.setdefault(kind, set()) trả set của loại đó, chưa có thì tạo.",
+        "Superfluous and missing are differences of the same two sets, once in each direction.|||Thừa và thiếu là hiệu của cùng hai set, mỗi chiều một lần."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def plan(jobs, offered):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def plan(jobs, offered):\n    needs = {}\n    for kind, tools in jobs:\n        needs.setdefault(kind, set()).update(tools)\n    all_needed = set().union(*needs.values())\n    profiles = {kind: sorted(tools) for kind, tools in needs.items()}\n    return profiles, sorted(set(offered) - all_needed), sorted(all_needed - set(offered))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every tool costs twice: its description is sent in every round, and it is one more thing that can be misused. <code>run_sql</code> looks practical because it replaces all the others; that is also what is wrong with it.</p>",
+      "solutionExplanationHtmlVi": "<p>Tool nào cũng tốn hai lần: lời mô tả của nó được gửi trong mọi lượt, và nó là thêm một thứ có thể bị lạm dụng. <code>run_sql</code> trông tiện vì thay được mọi tool khác; đó cũng chính là chỗ dở của nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one too many, one missing",
+              "vi": "thừa một, thiếu một"
+            },
+            "goi": "plan([(\"lend\", [\"find_book\", \"lend\"]), (\"look\", [\"find_book\"]), (\"lend\", [\"lend\", \"reserve\"])], [\"find_book\", \"lend\", \"run_sql\"])",
+            "mongDoi": "({'lend': ['find_book', 'lend', 'reserve'], 'look': ['find_book']}, ['run_sql'], ['reserve'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a job without any tool",
+              "vi": "việc không cần tool nào"
+            },
+            "goi": "plan([(\"refuse\", [])], [\"cancel_fee\"])",
+            "mongDoi": "({'refuse': []}, ['cancel_fee'], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing yet",
+              "vi": "chưa có gì"
+            },
+            "goi": "plan([], [])",
+            "mongDoi": "({}, [], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an offer named twice",
+              "vi": "một tool được nêu hai lần"
+            },
+            "goi": "plan([(\"b\", [\"y\"]), (\"a\", [\"x\"]), (\"b\", [\"x\"])], [\"x\", \"y\", \"x\"])",
+            "mongDoi": "({'b': ['x', 'y'], 'a': ['x']}, [], [])",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One common set for all kinds: then a run that only looks also gets the tool that lends.|||Dùng một set chung cho mọi loại: khi đó lượt chạy chỉ để xem cũng được cấp tool cho mượn."
+        },
+        {
+          "loi": "Leaving out a kind that needs no tool: the program later finds no profile for it, and somebody writes “then simply all”.|||Bỏ mất loại việc không cần tool: về sau chương trình không tìm thấy hồ sơ quyền của nó, và có người viết “vậy thì cho hết”."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

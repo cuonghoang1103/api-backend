@@ -1,0 +1,254 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-1-6-lab",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-1-6-lab"
+  },
+  "exercises": [
+    {
+      "title": "Did you mean request_refund?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "difflib",
+        "error text"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>The model invents <code>pay_refund</code>. A good error text says what exists and which name was probably meant. Write <code>help_text(name, known)</code>; <code>known</code> is a list of names.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>With a similar name: <code>Error: no tool pay_refund; did you mean request_refund? there are find, request_refund</code>.</li>\n  <li>Without one: <code>Error: no tool fly; there are find, request_refund</code>.</li>\n  <li>Use <code>difflib.get_close_matches</code> with <code>cutoff=0.5</code>; take the best match. The names stand in the order in which they were given.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mô hình bịa ra <code>pay_refund</code>. Lời báo lỗi tốt nói rõ có những gì, và có lẽ ý nó là tên nào. Viết <code>help_text(name, known)</code>; <code>known</code> là danh sách tên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Có tên gần giống: <code>Error: no tool pay_refund; did you mean request_refund? there are find, request_refund</code>.</li>\n  <li>Không có: <code>Error: no tool fly; there are find, request_refund</code>.</li>\n  <li>Dùng <code>difflib.get_close_matches</code> với <code>cutoff=0.5</code>; lấy tên khớp nhất. Các tên đứng theo đúng thứ tự được đưa vào.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "help_text(\"pay_refund\", [\"find\", \"request_refund\"])",
+          "output": "'Error: no tool pay_refund; did you mean request_refund? there are find, request_refund'"
+        },
+        {
+          "input": "help_text(\"fly\", [\"find\", \"request_refund\"])",
+          "output": "'Error: no tool fly; there are find, request_refund'"
+        },
+        {
+          "input": "help_text(\"find_parcels\", [\"search_parcels\", \"find_parcel\", \"list_drivers\"])",
+          "output": "'Error: no tool find_parcels; did you mean find_parcel? there are search_parcels, find_parcel, list_drivers'"
+        }
+      ],
+      "hintsJson": [
+        "get_close_matches gives a list, the best match first. It may be empty.|||get_close_matches trả danh sách, cái khớp nhất đứng đầu. Danh sách có thể rỗng.",
+        "Build the middle part first, as an empty or a filled text.|||Dựng phần giữa trước, là chuỗi rỗng hoặc có chữ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from difflib import get_close_matches\n\n\ndef help_text(name, known):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from difflib import get_close_matches\n\n\ndef help_text(name, known):\n    close = get_close_matches(name, known, cutoff=0.5)\n    hint = f\"did you mean {close[0]}? \" if close else \"\"\n    return f\"Error: no tool {name}; {hint}there are {', '.join(known)}\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An error text is an instruction for the next round. “Unknown tool” costs one more round of guessing.</p>",
+      "solutionExplanationHtmlVi": "<p>Lời báo lỗi là chỉ dẫn cho lượt kế tiếp. Chỉ viết “Unknown tool” thì tốn thêm một lượt đoán mò.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a similar name",
+              "vi": "có tên gần giống"
+            },
+            "goi": "help_text(\"pay_refund\", [\"find\", \"request_refund\"])",
+            "mongDoi": "'Error: no tool pay_refund; did you mean request_refund? there are find, request_refund'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing similar",
+              "vi": "không có gì giống"
+            },
+            "goi": "help_text(\"fly\", [\"find\", \"request_refund\"])",
+            "mongDoi": "'Error: no tool fly; there are find, request_refund'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the best of several",
+              "vi": "chọn cái khớp nhất"
+            },
+            "goi": "help_text(\"find_parcels\", [\"search_parcels\", \"find_parcel\", \"list_drivers\"])",
+            "mongDoi": "'Error: no tool find_parcels; did you mean find_parcel? there are search_parcels, find_parcel, list_drivers'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no tools at all",
+              "vi": "không có tool nào"
+            },
+            "goi": "help_text(\"x\", [])",
+            "mongDoi": "'Error: no tool x; there are '",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calling the similar tool right away. The model wanted to <strong>pay</strong>; <code>request_refund</code> only asks. The model decides again, not you.|||Gọi luôn tool gần giống. Mô hình muốn <strong>trả tiền</strong>; <code>request_refund</code> thì chỉ đề nghị. Để mô hình quyết lại, đừng quyết thay."
+        },
+        {
+          "loi": "<code>close[0]</code> without looking whether there is anything: <code>IndexError</code> for the name <code>fly</code>.|||<code>close[0]</code> mà không xem có gì không: <code>IndexError</code> với tên <code>fly</code>."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Check the arguments before you act",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "schema",
+        "type"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Write <code>problems(arguments, wanted, optional)</code>. <code>wanted</code> maps each argument to its type (<code>str</code>, <code>int</code>, <code>bool</code>), <code>optional</code> is a set of names that may be missing. Return a list of texts for the model.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>First, in the order of <code>wanted</code>: <code>code is missing</code> or <code>amount must be int, not str</code>.</li>\n  <li>Then, in the given order, <code>color is unknown</code> for each argument that is not in <code>wanted</code>.</li>\n  <li>The type has to be exactly right: <code>True</code> is no <code>int</code> here.</li>\n  <li>Name <strong>all</strong> problems at once.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>problems(arguments, wanted, optional)</code>. <code>wanted</code> nối mỗi tham số với kiểu của nó (<code>str</code>, <code>int</code>, <code>bool</code>), <code>optional</code> là set các tên được phép vắng. Trả danh sách chuỗi cho mô hình đọc.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trước hết, theo thứ tự của <code>wanted</code>: <code>code is missing</code> hoặc <code>amount must be int, not str</code>.</li>\n  <li>Sau đó, theo thứ tự nhận được, <code>color is unknown</code> cho mỗi tham số không có trong <code>wanted</code>.</li>\n  <li>Kiểu phải đúng hẳn: ở đây <code>True</code> không phải <code>int</code>.</li>\n  <li>Nêu <strong>mọi</strong> vấn đề trong một lần.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "problems({\"code\": \"SM-1\", \"amount\": 9000}, {\"code\": str, \"amount\": int})",
+          "output": "[]"
+        },
+        {
+          "input": "problems({\"amount\": \"9000\"}, {\"code\": str, \"amount\": int})",
+          "output": "['code is missing', 'amount must be int, not str']"
+        },
+        {
+          "input": "problems({\"code\": \"SM-1\", \"color\": \"red\"}, {\"code\": str, \"note\": str}, {\"note\"})",
+          "output": "['color is unknown']"
+        }
+      ],
+      "hintsJson": [
+        "Three questions for each wanted argument: is it there? may it be missing? is the type right?|||Ba câu hỏi cho mỗi tham số cần có: có mặt không? được phép vắng không? đúng kiểu không?",
+        "type(x).__name__ is the name of the type as a text.|||type(x).__name__ là tên kiểu dưới dạng chuỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def problems(arguments, wanted, optional=frozenset()):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def problems(arguments, wanted, optional=frozenset()):\n    found = []\n    for name, kind in wanted.items():\n        if name not in arguments:\n            if name not in optional:\n                found.append(f\"{name} is missing\")\n        # isinstance(True, int) is True, so compare the types themselves\n        elif type(arguments[name]) is not kind:\n            found.append(f\"{name} must be {kind.__name__}, not {type(arguments[name]).__name__}\")\n    return found + [f\"{name} is unknown\" for name in arguments if name not in wanted]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Providers check arguments against the schema only partly, and other models not at all. This check stands on your side of the door, so it is always there.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhà cung cấp chỉ kiểm tham số theo schema một phần, có mô hình không kiểm gì. Phép kiểm này đứng về phía bạn, nên lúc nào cũng có mặt.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all good",
+              "vi": "mọi thứ đều đúng"
+            },
+            "goi": "problems({\"code\": \"SM-1\", \"amount\": 9000}, {\"code\": str, \"amount\": int})",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two problems at once",
+              "vi": "hai vấn đề cùng lúc"
+            },
+            "goi": "problems({\"amount\": \"9000\"}, {\"code\": str, \"amount\": int})",
+            "mongDoi": "['code is missing', 'amount must be int, not str']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an optional one is missing, an unknown one is there",
+              "vi": "thiếu cái tuỳ chọn, thừa cái lạ"
+            },
+            "goi": "problems({\"code\": \"SM-1\", \"color\": \"red\"}, {\"code\": str, \"note\": str}, {\"note\"})",
+            "mongDoi": "['color is unknown']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "`True` instead of a number",
+              "vi": "`True` thay cho con số"
+            },
+            "goi": "problems({\"amount\": True}, {\"amount\": int})",
+            "mongDoi": "['amount must be int, not bool']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "optional, but given as `None`",
+              "vi": "tuỳ chọn, nhưng được gửi là `None`"
+            },
+            "goi": "problems({\"note\": None}, {\"note\": str}, {\"note\"})",
+            "mongDoi": "['note must be str, not NoneType']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only unknown ones, in the given order",
+              "vi": "toàn cái lạ, theo thứ tự nhận được"
+            },
+            "goi": "problems({\"b\": 1, \"a\": 2}, {})",
+            "mongDoi": "['b is unknown', 'a is unknown']",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>isinstance(value, int)</code>: <code>True</code> slips through, and somebody gets a refund of 1 dong.|||<code>isinstance(value, int)</code>: <code>True</code> lọt qua, và có người được hoàn 1 đồng."
+        },
+        {
+          "loi": "Stopping at the first problem: the model needs one round for each mistake, and each round costs.|||Dừng ở vấn đề đầu tiên: mô hình mất một lượt cho mỗi lỗi, mà lượt nào cũng tốn tiền."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

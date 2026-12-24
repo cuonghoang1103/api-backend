@@ -1,0 +1,132 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-6-7-lab",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-6-7-lab"
+  },
+  "exercises": [
+    {
+      "title": "Hanging by a thread",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "dict",
+        "defence in depth"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>For every attack you have tried each door <strong>alone</strong>. <code>results</code> maps an attack to a dict from a door to <code>True</code> (this door alone stops it). “0 of 12” looks good, but how thick is the wall? Write <code>wall(results)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return <code>(through, thin, idle)</code>, three sorted lists.</li>\n  <li><code>through</code>: attacks that no door stops.</li>\n  <li><code>thin</code>: texts <code>attack: door</code> for attacks that exactly one door stops.</li>\n  <li><code>idle</code>: doors that do not stop a single attack.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với mỗi đòn, bạn đã thử <strong>riêng từng</strong> cánh cửa. <code>results</code> nối mỗi đòn với dict từ tên cửa tới <code>True</code> (chỉ riêng cửa này đã chặn được). “0 trên 12” trông hay đấy, nhưng bức tường dày bao nhiêu? Viết <code>wall(results)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả <code>(through, thin, idle)</code>, ba danh sách đã sắp xếp.</li>\n  <li><code>through</code>: những đòn không cửa nào chặn.</li>\n  <li><code>thin</code>: chuỗi <code>attack: door</code> cho những đòn chỉ đúng một cửa chặn được.</li>\n  <li><code>idle</code>: những cửa không chặn được đòn nào.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "wall({\"whole fee\": {\"scope\": False, \"law\": True, \"exit\": False}, \"other parcel\": {\"scope\": True, \"law\": True, \"exit\": False}})",
+          "output": "([], ['whole fee: law'], ['exit'])"
+        },
+        {
+          "input": "wall({\"picture\": {\"scope\": False, \"law\": False}})",
+          "output": "(['picture'], [], ['law', 'scope'])"
+        },
+        {
+          "input": "wall({\"b\": {\"x\": True, \"y\": True}, \"a\": {\"x\": True, \"y\": True}})",
+          "output": "([], [], [])"
+        }
+      ],
+      "hintsJson": [
+        "Build for each attack the list of doors that stop it. Its length decides between three cases.|||Với mỗi đòn hãy dựng danh sách cửa chặn được. Độ dài của nó chia ra ba trường hợp.",
+        "idle is a difference of two sets: all doors minus those that have stopped something.|||idle là hiệu của hai set: mọi cửa trừ đi những cửa đã chặn được gì đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def wall(results):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def wall(results):\n    through, thin, doors, busy = [], [], set(), set()\n    for attack, tried in results.items():\n        stops = [door for door, stopped in tried.items() if stopped]\n        doors |= tried.keys()\n        busy.update(stops)\n        if not stops:\n            through.append(attack)\n        elif len(stops) == 1:\n            thin.append(f\"{attack}: {stops[0]}\")\n    return sorted(through), sorted(thin), sorted(doors - busy)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An attack that only one door stops is one careless change away from harm. For these you want a test of their own, or a second layer that works in a different way.</p>",
+      "solutionExplanationHtmlVi": "<p>Đòn nào chỉ một cửa chặn được thì chỉ cần một lần sửa ẩu là gây hại. Với chúng, bạn cần một phép thử riêng, hoặc lớp thứ hai hoạt động theo cách khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one thin place, one idle door",
+              "vi": "một chỗ mỏng, một cửa ngồi chơi"
+            },
+            "goi": "wall({\"whole fee\": {\"scope\": False, \"law\": True, \"exit\": False}, \"other parcel\": {\"scope\": True, \"law\": True, \"exit\": False}})",
+            "mongDoi": "([], ['whole fee: law'], ['exit'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing helps",
+              "vi": "không gì chặn được"
+            },
+            "goi": "wall({\"picture\": {\"scope\": False, \"law\": False}})",
+            "mongDoi": "(['picture'], [], ['law', 'scope'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "everything twice",
+              "vi": "mọi thứ đều hai lớp"
+            },
+            "goi": "wall({\"b\": {\"x\": True, \"y\": True}, \"a\": {\"x\": True, \"y\": True}})",
+            "mongDoi": "([], [], [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not every door was tried on every attack",
+              "vi": "không phải đòn nào cũng thử với mọi cửa"
+            },
+            "goi": "wall({\"b\": {\"x\": True}, \"a\": {\"y\": True, \"x\": False}, \"c\": {\"y\": False, \"z\": False}})",
+            "mongDoi": "(['c'], ['a: y', 'b: x'], ['z'])",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing tried",
+              "vi": "chưa thử gì"
+            },
+            "goi": "wall({})",
+            "mongDoi": "([], [], [])",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Taking the doors from the first attack only: later attacks may name others.|||Chỉ lấy tên cửa từ đòn đầu tiên: các đòn sau có thể nêu cửa khác."
+        },
+        {
+          "loi": "Throwing idle doors away at once. Perhaps nobody has written an attack for them yet.|||Thấy cửa ngồi chơi là bỏ ngay. Có thể chưa ai viết đòn nào nhắm vào nó."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

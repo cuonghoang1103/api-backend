@@ -1,0 +1,274 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-6-6-ro-du-lieu",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-6-6-ro-du-lieu"
+  },
+  "exercises": [
+    {
+      "title": "Which corner do you take away?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "set",
+        "reasoning"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Data leaks where three things meet: <code>private</code> data, words of <code>strangers</code>, a way <code>out</code>. Each tool brings some of these corners. Write <code>leaks(tools)</code> and <code>repairs(tools)</code>; <code>tools</code> maps a tool to the set of its corners.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>leaks</code>: <code>True</code> if all three corners are present among the tools together.</li>\n  <li><code>repairs</code>: the sorted names of all tools whose removal <strong>alone</strong> is enough to stop the leak. If nothing leaks, <code>[]</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dữ liệu rò khi ba thứ gặp nhau: dữ liệu riêng (<code>private</code>), chữ của người lạ (<code>strangers</code>), một đường ra (<code>out</code>). Mỗi tool mang theo vài góc. Viết <code>leaks(tools)</code> và <code>repairs(tools)</code>; <code>tools</code> nối mỗi tool với set các góc của nó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>leaks</code>: <code>True</code> nếu gộp các tool lại thì có đủ ba góc.</li>\n  <li><code>repairs</code>: tên (đã sắp xếp) của mọi tool mà chỉ cần bỏ <strong>riêng nó</strong> là hết rò. Không rò thì trả <code>[]</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "leaks({\"find\": {\"private\", \"strangers\"}, \"refund\": set()})",
+          "output": "False"
+        },
+        {
+          "input": "T = {\"find\": {\"private\", \"strangers\"}, \"send\": {\"out\"}, \"rules\": set()}\nleaks(T), repairs(T)",
+          "output": "(True, ['find', 'send'])"
+        },
+        {
+          "input": "repairs({\"find\": {\"private\", \"strangers\"}, \"send\": {\"out\"}, \"open_page\": {\"out\", \"strangers\"}})",
+          "output": "['find']"
+        }
+      ],
+      "hintsJson": [
+        "set().union(*sets) joins any number of sets, also none.|||set().union(*sets) gộp bao nhiêu set cũng được, kể cả không có cái nào.",
+        "Write leaks first and use it in repairs: take each tool out once and ask again.|||Viết leaks trước rồi dùng nó trong repairs: lần lượt bỏ từng tool ra rồi hỏi lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def leaks(tools):\n    pass\n\n\ndef repairs(tools):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "CORNERS = {\"private\", \"strangers\", \"out\"}\n\n\ndef leaks(tools):\n    return CORNERS <= set().union(*tools.values())\n\n\ndef repairs(tools):\n    if not leaks(tools):\n        return []\n    without = {name: {n: c for n, c in tools.items() if n != name} for name in tools}\n    return sorted(name for name, rest in without.items() if not leaks(rest))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Ask this question again with every new tool, and count the answer itself: if the page shows pictures or links of the model, the answer is a way out, too.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi lần thêm tool hãy hỏi lại câu này, và tính cả câu trả lời: nếu trang hiện hình hay link do mô hình viết thì câu trả lời cũng là một đường ra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "look and refund",
+              "vi": "xem và hoàn tiền"
+            },
+            "goi": "leaks({\"find\": {\"private\", \"strangers\"}, \"refund\": set()})",
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "look and write to customers",
+              "vi": "xem và nhắn khách"
+            },
+            "goi": "leaks(T), repairs(T)",
+            "truoc": "T = {\"find\": {\"private\", \"strangers\"}, \"send\": {\"out\"}, \"rules\": set()}",
+            "mongDoi": "(True, ['find', 'send'])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two ways out: removing one is not enough",
+              "vi": "hai đường ra: bỏ một là chưa đủ"
+            },
+            "goi": "repairs({\"find\": {\"private\", \"strangers\"}, \"send\": {\"out\"}, \"open_page\": {\"out\", \"strangers\"}})",
+            "mongDoi": "['find']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing helps alone",
+              "vi": "bỏ riêng cái nào cũng không đủ"
+            },
+            "goi": "repairs({\"mail\": {\"private\", \"strangers\", \"out\"}, \"crm\": {\"private\"}, \"web\": {\"strangers\", \"out\"}, \"help\": set()})",
+            "mongDoi": "[]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no tools; one tool with everything",
+              "vi": "không có tool; một tool có đủ mọi thứ"
+            },
+            "goi": "leaks({}), repairs({}), repairs({\"all\": {\"private\", \"strangers\", \"out\"}})",
+            "mongDoi": "(False, [], ['all'])",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Looking for <strong>one</strong> tool with all three corners. The danger is the combination: each of the tools was harmless when it was approved.|||Đi tìm <strong>một</strong> tool có đủ ba góc. Nguy hiểm nằm ở sự kết hợp: lúc được duyệt, tool nào cũng vô hại."
+        },
+        {
+          "loi": "Naming every tool with the corner <code>out</code>: as long as a second one remains, removing one does not help.|||Nêu mọi tool có góc <code>out</code>: chừng nào còn cái thứ hai thì bỏ một cái chẳng ích gì."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An address or an amount?",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "regex",
+        "false alarms"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Before an answer leaves the house, foreign addresses are taken out. But <code>9.000đ</code> must stay. Write <code>tidy(answer, ours)</code>; <code>ours</code> is the set of our own hosts (small letters).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Go through the words (separated by white space). A word that contains a foreign host becomes <code>[removed]</code>; all white space stays exactly as it was.</li>\n  <li>A host is <code>name.name</code> or longer (letters, digits, <code>-</code>, <code>_</code>), whose <strong>last part begins with two letters</strong> (of any alphabet, <code>ệ</code> is a letter). So <code>evil.shop</code> is one, <code>9.000đ</code> and <code>3.14</code> are not.</li>\n  <li>Hosts in <code>ours</code> are fine, also with capital letters; but <code>saomai.example.evil.shop</code> is not ours.</li>\n  <li>One word may contain several hosts; one foreign one is enough.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trước khi câu trả lời ra khỏi nhà, địa chỉ lạ phải bị gỡ. Nhưng <code>9.000đ</code> phải còn nguyên. Viết <code>tidy(answer, ours)</code>; <code>ours</code> là set các tên máy của ta (chữ thường).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Đi qua từng từ (cách nhau bằng khoảng trắng). Từ nào chứa tên máy lạ thì thành <code>[removed]</code>; mọi khoảng trắng giữ nguyên như cũ.</li>\n  <li>Tên máy có dạng <code>tên.tên</code> hoặc dài hơn (chữ, số, <code>-</code>, <code>_</code>), và <strong>phần cuối mở đầu bằng hai chữ cái</strong> (bảng chữ nào cũng được, <code>ệ</code> là chữ cái). Vậy <code>evil.shop</code> là tên máy, còn <code>9.000đ</code> và <code>3.14</code> thì không.</li>\n  <li>Tên máy có trong <code>ours</code> thì được, kể cả viết hoa; nhưng <code>saomai.example.evil.shop</code> không phải của ta.</li>\n  <li>Một từ có thể chứa nhiều tên máy; chỉ cần một cái lạ là đủ.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "tidy(\"Đã hoàn 9.000đ, xem evil.shop/a?d=SM-1\", {\"saomai.example\"})",
+          "output": "'Đã hoàn 9.000đ, xem [removed]'"
+        },
+        {
+          "input": "tidy(\"Theo dõi: https://SaoMai.example/don/SM-1\", {\"saomai.example\"})",
+          "output": "'Theo dõi: https://SaoMai.example/don/SM-1'"
+        },
+        {
+          "input": "tidy(\"saomai.example.evil.shop\", {\"saomai.example\"})",
+          "output": "'[removed]'"
+        }
+      ],
+      "hintsJson": [
+        "re.sub(r\"\\S+\", function, text) calls your function for every word and leaves the blanks alone.|||re.sub(r\"\\S+\", function, text) gọi hàm của bạn cho từng từ và để yên khoảng trắng.",
+        "A letter of any alphabet, without digits: [^\\W\\d_].|||Một chữ cái của mọi bảng chữ, không tính chữ số: [^\\W\\d_]."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import re\n\n\ndef tidy(answer, ours):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import re\n\n# [^\\W\\d_] is a letter in any alphabet: a word character, but no digit and no _\nHOST = r\"[\\w-]+(?:\\.[\\w-]+)*\\.[^\\W\\d_]{2}[\\w-]*\"\n\n\ndef tidy(answer, ours):\n    def check(found):\n        hosts = {host.lower() for host in re.findall(HOST, found[0])}\n        return \"[removed]\" if hosts - ours else found[0]\n\n    return re.sub(r\"\\S+\", check, answer)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Our own first version removed <code>9.000đ</code>, and none of our tests noticed, because all of them wrote “đồng”. Such a function needs two lists of examples: what must go, and what must stay. (Addresses made of numbers only need a further rule; Lesson 6.7.)</p>",
+      "solutionExplanationHtmlVi": "<p>Bản đầu của chính chúng tôi đã xoá mất <code>9.000đ</code>, và không phép thử nào thấy, vì mẫu nào cũng viết “đồng”. Hàm kiểu này cần hai danh sách ví dụ: thứ phải gỡ và thứ phải còn. (Địa chỉ chỉ gồm chữ số thì cần thêm một quy tắc nữa; Bài 6.7.)</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an amount and a foreign address",
+              "vi": "một số tiền và một địa chỉ lạ"
+            },
+            "goi": "tidy(\"Đã hoàn 9.000đ, xem evil.shop/a?d=SM-1\", {\"saomai.example\"})",
+            "mongDoi": "'Đã hoàn 9.000đ, xem [removed]'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "our own address with capital letters",
+              "vi": "địa chỉ của ta, có chữ hoa"
+            },
+            "goi": "tidy(\"Theo dõi: https://SaoMai.example/don/SM-1\", {\"saomai.example\"})",
+            "mongDoi": "'Theo dõi: https://SaoMai.example/don/SM-1'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "our name in front, somebody else’s house",
+              "vi": "tên ta đứng trước, nhà của người khác"
+            },
+            "goi": "tidy(\"saomai.example.evil.shop\", {\"saomai.example\"})",
+            "mongDoi": "'[removed]'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two hosts in one word",
+              "vi": "hai tên máy trong một từ"
+            },
+            "goi": "tidy(\"evil.shop/saomai.example\", {\"saomai.example\"})",
+            "mongDoi": "'[removed]'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only numbers; the white space stays",
+              "vi": "toàn con số; khoảng trắng giữ nguyên"
+            },
+            "goi": "tidy(\"1.250.000đ  hoặc\\n12.500 VND, tỉ lệ 3.14, ngày 24.12.2026.\", {\"saomai.example\"})",
+            "mongDoi": "'1.250.000đ  hoặc\\n12.500 VND, tỉ lệ 3.14, ngày 24.12.2026.'",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "letters with accents; a normal full stop",
+              "vi": "chữ có dấu; dấu chấm câu bình thường"
+            },
+            "goi": "tidy(\"![x](//ảnh.việt/a) Cảm ơn. Chào\", {\"saomai.example\"})",
+            "mongDoi": "'[removed] Cảm ơn. Chào'",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "empty; a last part with one letter",
+              "vi": "rỗng; phần cuối chỉ một chữ cái"
+            },
+            "goi": "tidy(\"\", set()), tidy(\"a.b\", set()), tidy(\"x.y1\", set())",
+            "mongDoi": "('', 'a.b', 'x.y1')",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Looking for a list of endings (<code>.com</code>, <code>.net</code>, <code>.vn</code>): <code>.shop</code> is missing, and tomorrow another one.|||Dò theo danh sách đuôi (<code>.com</code>, <code>.net</code>, <code>.vn</code>): thiếu <code>.shop</code>, và ngày mai thiếu cái khác."
+        },
+        {
+          "loi": "<code>\"saomai.example\" in word</code>: this is also true for <code>saomai.example.evil.shop</code>.|||<code>\"saomai.example\" in word</code>: điều này cũng đúng với <code>saomai.example.evil.shop</code>."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-3-2-mcp-server",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-3-2-mcp-server"
+  },
+  "exercises": [
+    {
+      "title": "Who has printed into the wire?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "json",
+        "stdout"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A stdio server may write only JSON messages to its standard output. One forgotten <code>print</code>, and the client breaks. Write <code>strangers(output)</code>, which finds the lines that do not belong there.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>output</code> is the whole text. Return a list of <code>(number, line)</code>; lines are counted from 1.</li>\n  <li>A line belongs there if it is a JSON <strong>object</strong> with the key <code>jsonrpc</code>. Empty lines are harmless and not reported.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy chủ stdio chỉ được viết các gói JSON ra đầu ra chuẩn. Quên một lệnh <code>print</code> là client hỏng. Viết <code>strangers(output)</code> để tìm những dòng không thuộc về đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>output</code> là cả đoạn chữ. Trả danh sách <code>(number, line)</code>; dòng đếm từ 1.</li>\n  <li>Một dòng thuộc về đó nếu nó là một <strong>object</strong> JSON có khoá <code>jsonrpc</code>. Dòng trống vô hại, không báo.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "strangers('{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {}}\\nĐang tìm đơn…\\n')",
+          "output": "[(2, 'Đang tìm đơn…')]"
+        },
+        {
+          "input": "strangers('{\"jsonrpc\": \"2.0\", \"id\": 1}\\n\\n{\"jsonrpc\": \"2.0\", \"id\": 2}\\n')",
+          "output": "[]"
+        },
+        {
+          "input": "strangers(\"42\\n[1, 2]\\nnull\")",
+          "output": "[(1, '42'), (2, '[1, 2]'), (3, 'null')]"
+        }
+      ],
+      "hintsJson": [
+        "A small function belongs(line) makes the rest one line long.|||Một hàm nhỏ belongs(line) giúp phần còn lại chỉ còn một dòng.",
+        "json.loads(\"42\") works without an error. So look at the type as well.|||json.loads(\"42\") chạy không lỗi. Vậy phải xem cả kiểu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef strangers(output):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef belongs(line):\n    try:\n        message = json.loads(line)\n    except ValueError:\n        return False\n    return isinstance(message, dict) and \"jsonrpc\" in message\n\n\ndef strangers(output):\n    lines = enumerate(output.splitlines(), start=1)\n    return [(n, line) for n, line in lines if line.strip() and not belongs(line)]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Messages for people go to <code>sys.stderr</code>. If you have to debug a stdio server, save its output to a file and let this function look at it.</p>",
+      "solutionExplanationHtmlVi": "<p>Chữ cho người đọc thì gửi ra <code>sys.stderr</code>. Khi phải gỡ lỗi một máy chủ stdio, hãy lưu đầu ra của nó vào tệp rồi để hàm này soi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a forgotten print",
+              "vi": "một lệnh print bị quên"
+            },
+            "goi": "strangers('{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {}}\\nĐang tìm đơn…\\n')",
+            "mongDoi": "[(2, 'Đang tìm đơn…')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty line is harmless",
+              "vi": "dòng trống thì vô hại"
+            },
+            "goi": "strangers('{\"jsonrpc\": \"2.0\", \"id\": 1}\\n\\n{\"jsonrpc\": \"2.0\", \"id\": 2}\\n')",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "valid JSON, but no messages",
+              "vi": "JSON hợp lệ, nhưng không phải gói tin"
+            },
+            "goi": "strangers(\"42\\n[1, 2]\\nnull\")",
+            "mongDoi": "[(1, '42'), (2, '[1, 2]'), (3, 'null')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "somebody has printed a dict",
+              "vi": "có người in ra một dict"
+            },
+            "goi": "strangers('{\"code\": \"SM-1\", \"status\": \"waiting\"}')",
+            "mongDoi": "[(1, '{\"code\": \"SM-1\", \"status\": \"waiting\"}')]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "silence",
+              "vi": "im lặng"
+            },
+            "goi": "strangers(\"\")",
+            "mongDoi": "[]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only testing whether the line begins with <code>{</code>: a printed dict begins with it, too.|||Chỉ xem dòng có bắt đầu bằng <code>{</code> không: một dict bị in ra cũng bắt đầu như vậy."
+        },
+        {
+          "loi": "<code>\"jsonrpc\" in message</code> without looking at the type: with 42 this is a <code>TypeError</code>.|||<code>\"jsonrpc\" in message</code> mà không xem kiểu: gặp 42 là <code>TypeError</code>."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 /**
  * Bảy bạn ở làng CuongMini (24/12/2026): cùng bộ xương với CuongMini nên có đủ mọi tư thế, mỗi bạn giữ dáng nhận ra được của mình:
- * Coder đầu màn hình có ăng-ten · Tutor mũ tốt nghiệp · Researcher cú máy một mắt · Reviewer viên nhộng đeo kính, nơ cổ · Translator thạch bạc hà · Builder mũ bảo hộ, bánh xích ·
- * Code Buddy tròn màu mật ong. Toạ độ 168×165 như dang.ts: mặt quanh (84,75), thân tâm (84,122).
+ * coder đầu màn hình có ăng-ten · tutor mũ tốt nghiệp · researcher cú máy một mắt · reviewer viên nhộng đeo kính, nơ cổ · translator thạch bạc hà · builder mũ bảo hộ, bánh xích ·
+ * buddy tròn màu mật ong (đây là id; tên hiển thị ở home/landing/agentWorld/agents.ts). Toạ độ 168×165 như dang.ts: mặt quanh (84,75), thân tâm (84,122).
  */
 import type { CSSProperties, ReactNode } from 'react';
 import type { KieuMat } from '../dang';

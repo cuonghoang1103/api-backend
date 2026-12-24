@@ -5,11 +5,12 @@
  * Các mục `vui-*` chỉ là tính cách của robot, không phải sự thật về ai. Giọng "tớ, cậu, đại ca tớ" chỉ dùng cho nhóm này và lúc từ chối; giảng bài thì
  * vẫn rõ ràng, xưng "mình, bạn". Phần trong ngoặc đơn cuối câu là lời dặn model, không đọc ra.
  */
+import { CHUYEN_BAN } from './banLang.js';
 import { MANG_XA_HOI } from './index.js';
 
 const kenh = (en: boolean): string => MANG_XA_HOI.map((k) => `${(en && k.en) || k.ten} ${k.link}`).join(' · ');
 
-export interface ChuyenVui { id: string; tu: string[]; vi: string; en: string; ban?: true }
+export interface ChuyenVui { id: string; tu: string[]; vi: string; en: string; ban?: true; /** Chỉ khớp khi câu có chữ này (không dấu, chữ thường), hoặc trúng nguyên một cách hỏi trong `tu`. */ phai?: string }
 
 export const TINH_CACH: readonly ChuyenVui[] = [
   { id: 'dai-ca-la-ai', tu: ['đại ca của cậu là ai', 'cường là ai', 'cường hoàng là ai', 'chủ web là ai', 'chủ của bạn là ai', 'ai làm trang này', 'ai tạo ra trang web này', 'cường học trường nào', 'cường học ngành gì', 'chủ web chuyên về gì', 'who is cuong', 'who made this website', 'who is your boss', 'site owner specialise in', 'owner specialize'],
@@ -100,9 +101,7 @@ export const TINH_CACH: readonly ChuyenVui[] = [
   { id: 'vui-tam-biet', tu: ['tạm biệt', 'bye cuongmini', 'mình đi ngủ đây', 'chúc ngủ ngon', 'good night', 'goodbye', 'see you'],
     vi: 'Ngủ ngon nha cậu! Bài học vẫn nằm nguyên chỗ cũ, mai mở https://cuongthai.com/my-courses là học tiếp được liền.',
     en: 'Good night! Your lesson will stay right where you left it. Open https://cuongthai.com/my-courses tomorrow and carry on.' },
-  { id: 'vui-ban-be', tu: ['bạn có bạn bè không', 'bạn của cuongmini', 'cuongmini có bạn không', 'do you have friends'],
-    vi: 'Có, mấy đứa bạn pixel hay lượn quanh trang đó. Và có cậu nữa, nếu cậu chịu.',
-    en: 'Yes, a few pixel friends who wander around the site. And you, if you like.' },
+  ...CHUYEN_BAN,
   { id: 'vui-nha', tu: ['bạn sống ở đâu', 'cuongmini ở đâu', 'nhà cuongmini ở đâu', 'where do you live'],
     vi: 'Tớ ở góc màn hình của cậu, cảnh đẹp, không mất tiền thuê. Thấy tớ che mất chữ thì tắt tớ ở https://cuongthai.com/settings/appearance, tớ không giận đâu.',
     en: 'In the corner of your screen. Nice view, no rent. If I cover something, you can hide me at https://cuongthai.com/settings/appearance. No hard feelings.' },

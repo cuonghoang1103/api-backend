@@ -4,6 +4,8 @@
  * Mọi nhân vật là thiết kế RIÊNG của CuongThai: CuongMini và bảy người bạn theo VAI, bản vẽ mới do chủ web duyệt 24/12/2026
  * (components/cuongmini/ban, cùng bộ xương với CuongMini). Không dùng linh vật, logo hay hình thương hiệu của công ty nào (Anthropic, OpenAI, Google, DeepSeek…).
  *
+ * Tên riêng của bảy bạn do chủ web chọn (24/12/2026); nghề nằm ở `place`.
+ *
  * File này nhẹ, không kéo React — dùng chung cho phần SSR (danh sách "ai trực ở đâu") và phần cảnh tải lười.
  */
 export type AgentKind = 'panda' | 'buddy' | 'coder' | 'tutor' | 'researcher' | 'reviewer' | 'translator' | 'builder';
@@ -11,8 +13,12 @@ export type AgentKind = 'panda' | 'buddy' | 'coder' | 'tutor' | 'researcher' | '
 type Vi<T> = { vi: T; en: T };
 
 export interface AgentDef {
+  /** Cố định: mã, CSS, bản vẽ, kịch bản đều gọi theo id. Đổi tên thì chỉ sửa `name`. */
   id: AgentKind;
+  /** Tên người dùng thấy, giống nhau ở bản Việt và bản Anh. NGUỒN DUY NHẤT: chỗ khác đọc từ đây; sửa xong chạy `npx tsx scripts/sinh-ban-lang.ts` cho CuongMini biết theo. */
   name: string;
+  /** Tên từng hiện trên web, để CuongMini nối sang tên mới khi có người hỏi. */
+  tenCu?: string;
   /** Màu nhấn của nhân vật (mắt, đèn ngực) — chỉ dùng trong cảnh, không phải token trang. */
   accent: string;
   href: string;
@@ -49,11 +55,12 @@ export const AGENTS: AgentDef[] = [
     speed: 34,
   },
   {
-    // Code Buddy (10/11/2026) — sinh vật pixel tròn màu mật ong, hai râu ăng-ten, ngồi gõ laptop cạnh đống lửa.
+    // Kuno (id `buddy`, 10/11/2026) — sinh vật pixel tròn màu mật ong, hai râu ăng-ten, ngồi gõ laptop cạnh đống lửa.
     // Thiết kế RIÊNG theo tinh thần "bạn code cùng" mà user thích; KHÔNG mô phỏng linh vật/logo của Anthropic
     // (khác dáng, khác màu, khác tỉ lệ) và không gắn tên "Claude".
     id: 'buddy',
-    name: 'Code Buddy',
+    name: 'Kuno',
+    tenCu: 'Code Buddy',
     accent: '#ffb547',
     href: '/ai-code',
     place: { vi: 'CuongMini Code', en: 'CuongMini Code' },
@@ -69,7 +76,8 @@ export const AGENTS: AgentDef[] = [
   },
   {
     id: 'coder',
-    name: 'Coder',
+    name: 'Kodo',
+    tenCu: 'Coder',
     accent: '#2dd4bf',
     href: '/code-lab',
     place: { vi: 'Code Lab', en: 'Code Lab' },
@@ -83,7 +91,8 @@ export const AGENTS: AgentDef[] = [
   },
   {
     id: 'tutor',
-    name: 'Tutor',
+    name: 'Odi',
+    tenCu: 'Tutor',
     accent: '#fbbf24',
     href: '/academy',
     place: { vi: 'Academy', en: 'Academy' },
@@ -97,7 +106,8 @@ export const AGENTS: AgentDef[] = [
   },
   {
     id: 'researcher',
-    name: 'Researcher',
+    name: 'Hunto',
+    tenCu: 'Researcher',
     accent: '#60a5fa',
     href: '/roadmap',
     place: { vi: 'RoadMap', en: 'RoadMap' },
@@ -112,7 +122,8 @@ export const AGENTS: AgentDef[] = [
   },
   {
     id: 'reviewer',
-    name: 'Reviewer',
+    name: 'Zeni',
+    tenCu: 'Reviewer',
     accent: '#fb7185',
     href: '/exam',
     place: { vi: 'Phòng thi', en: 'Exam Room' },
@@ -127,7 +138,8 @@ export const AGENTS: AgentDef[] = [
   },
   {
     id: 'translator',
-    name: 'Translator',
+    name: 'Lysi',
+    tenCu: 'Translator',
     accent: '#34d399',
     href: '/language',
     place: { vi: 'Học ngoại ngữ', en: 'Languages' },
@@ -142,7 +154,8 @@ export const AGENTS: AgentDef[] = [
   },
   {
     id: 'builder',
-    name: 'Builder',
+    name: 'Akili',
+    tenCu: 'Builder',
     accent: '#a78bfa',
     href: '/work',
     place: { vi: 'CT Work', en: 'CT Work' },

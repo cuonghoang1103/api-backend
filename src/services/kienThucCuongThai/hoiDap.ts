@@ -25,13 +25,13 @@ const BO = new Set(('la gi va cua cho voi cac nhung mot thi ma nhu khi nao sao t
 const tu = (s: string): string[] => tachTu(s, false).filter((t) => t.length > 1 && !BO.has(t));
 const cap = (ds: string[]): string[] => ds.slice(1).map((t, i) => `${ds[i]}_${t}`);
 
-interface Muc { id: string; chu: string; en?: string; vui?: true; ban?: true; cum: string[] }
+interface Muc { id: string; chu: string; en?: string; vui?: true; ban?: true; phai?: string; cum: string[] }
 let kho: { muc: Muc[]; chiMuc: ChiMucBm25 } | null = null;
 function layKho() {
   if (kho) return kho;
   const muc: Muc[] = []; const tai: Array<{ tu: string[] }> = [];
   for (const h of HOI_DAP_WEB) { muc.push({ id: h.id, chu: h.vi, ban: h.ban, cum: h.tu.map((x) => boDau(x)) }); const t = h.tu.flatMap((x) => { const y = tu(boDau(x)); return [...y, ...y, ...cap(y)]; }); tai.push({ tu: [...t, ...tu(boDau(h.vi)).slice(0, 40)] }); }
-  for (const h of TINH_CACH) { muc.push({ id: h.id, chu: h.vi, en: h.en, vui: true, ban: h.ban, cum: h.tu.map((x) => boDau(x)) }); tai.push({ tu: h.tu.flatMap((x) => { const y = tu(boDau(x)); return [...y, ...y, ...cap(y)]; }) }); }
+  for (const h of TINH_CACH) { muc.push({ id: h.id, chu: h.vi, en: h.en, vui: true, ban: h.ban, phai: h.phai, cum: h.tu.map((x) => boDau(x)) }); tai.push({ tu: h.tu.flatMap((x) => { const y = tu(boDau(x)); return [...y, ...y, ...cap(y)]; }) }); }
   const daCo = HOI_DAP_WEB.map((h) => h.vi).join('\n');
   for (const p of TRANG_WEB) {
     const hoi = TRANG_HOI[p.href] ?? [];
@@ -52,7 +52,7 @@ export function timHoiDap(cau: string, o: { boGia?: boolean; toiDa?: number; en?
   const doi = cap(tu(t)).filter((c) => k.chiMuc.co(c)).map((c) => ({ cach: [[c]], nang: 0.6 })); // Chữ kho chưa từng thấy vẫn kéo độ phủ xuống, nhưng nhẹ hơn: câu nói đời thường luôn lẫn vài chữ lạ.
   const la = w.filter((x) => !k.chiMuc.co(x)).length; const y: YTim[] = [...w.map((x) => ({ cach: [[x]], nang: k.chiMuc.co(x) ? 1 : 0.4 })), ...doi];
   const tim = k.chiMuc.tim(y, 40); for (const i of thang) if (!tim.some((r) => r.doc === i)) tim.push({ doc: i, diem: 1, phu: 1 });
-  const ds = tim.filter((r) => !(o.boGia && k.muc[r.doc]!.ban)).map((r) => ({ ...r, thang: thang.has(r.doc), diem: r.diem * (thang.has(r.doc) ? 1.8 : 1) }))
+  const ds = tim.filter((r) => { const p = k.muc[r.doc]!.phai; return !(o.boGia && k.muc[r.doc]!.ban) && (!p || thang.has(r.doc) || s.includes(` ${p} `)); }).map((r) => ({ ...r, thang: thang.has(r.doc), diem: r.diem * (thang.has(r.doc) ? 1.8 : 1) }))
     .filter((r) => r.thang || (r.phu >= (k.muc[r.doc]!.vui ? 0.75 : o.rong ? 0.22 : 0.5) && (o.rong || la < 2 || r.diem >= SAN))).sort((a, b) => b.diem - a.diem);
   const dau = ds[0]?.diem ?? 0; return ds.filter((r) => r.diem >= dau * (o.rong ? 0.35 : 0.5)).slice(0, o.toiDa ?? 4).map((r) => { const m = k.muc[r.doc]!; return { id: m.id, chu: o.en && m.en ? m.en : m.chu, ...(m.vui ? { vui: true as const } : {}) }; });
 }

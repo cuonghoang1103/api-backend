@@ -120,6 +120,8 @@ export const MA_MAC_DINH = MA_DEFAULT;
 export const MA_SOLID = 'cm-solid';
 /** Mã cũ của Classic Sonic (rambo) — nay là bí danh của Default. */
 export const MA_CLASSIC_SONIC = 'cm-classic-sonic';
+/** Bản sao của CuongMini Pro trên gwai (ẩn), chỉ dùng khi `cm-solid` cũng hỏng. */
+export const MA_DEFAULT_G = 'cm-default-g';
 export const TEN_DEFAULT = 'CuongMini Pro';
 
 const BANG: readonly MucModel[] = Object.freeze(([
@@ -170,6 +172,13 @@ const BANG: readonly MucModel[] = Object.freeze(([
     mo: 'Bản dự phòng của Fable Max.', moEn: 'Fable Max fallback.',
     cong: 'rambo', khoa: 'invisible', nangLuc: 100, cuaSoToken: 200_000, maxRa: 32_000,
     tuongDuong: MA_SOLID, nhinAnh: true, dat: true, an: true, gwaiDoi: true, goc: 'cm-invisible', thuTu: 97,
+  },
+  /* 24/12/2026 — bậc CUỐI của CuongMini Pro: chính hãng hết tiền và modelapi cũng hỏng ⇒ cùng model Haiku trên gwai, để hai cổng đỡ nhau thật sự. */
+  {
+    id: MA_DEFAULT_G, model: 'claude-haiku-5-5', ten: TEN_DEFAULT,
+    mo: 'Bản dự phòng của Pro.', moEn: 'Pro fallback.',
+    cong: 'rambo', khoa: 'free', nangLuc: 50, cuaSoToken: 200_000, maxRa: 32_000,
+    tuongDuong: MA_SOLID, nhinAnh: true, an: true, gwaiDoi: true, goc: MA_DEFAULT, thuTu: 94,
   },
   {
     id: MA_SOLID, model: 'gpt-6-sol', ten: 'CuongMini Pro',
@@ -374,13 +383,14 @@ export function tuongDuongFree(m: MucModel): MucModel | null {
 
 /**
  * Đích khi cổng của `m` hỏng (24/11/2026): model trả phí có bản sao gwai và gwai chạy được ⇒ bản sao (cùng model, cổng
- * rẻ); còn lại ⇒ `tuongDuongFree` như cũ. THUẦN khi truyền `coGwai`.
+ * rẻ); `cm-solid` hỏng ⇒ Haiku trên gwai (24/12/2026); còn lại ⇒ `tuongDuongFree` như cũ. THUẦN khi truyền `coGwai`.
  */
 export function tuongDuongCho(m: MucModel, coGwai: boolean = gwaiChayDuoc()): MucModel | null {
   if (m.quaGwai && coGwai) {
     const g = BANG.find((x) => x.id === m.quaGwai);
     if (g) return g;
   }
+  if (m.id === MA_SOLID && coGwai) return BANG.find((x) => x.id === MA_DEFAULT_G) ?? tuongDuongFree(m);
   return tuongDuongFree(m);
 }
 
@@ -438,6 +448,11 @@ export function laLoiGwaiHong(thong: string): boolean {
 /** Dòng mờ trong bảng ghi khi đã tự chuyển cổng (song ngữ). */
 export function cauDoiCong(ten: string): { vi: string; en: string } {
   return { vi: `Đã chuyển sang ${ten} vì cổng bận`, en: `Switched to ${ten} because the gateway is busy` };
+}
+
+/** Đổi model vì câu có nhắc sản phẩm AI của hãng khác (gwai đổi tên hãng trong chữ trả về). Không nêu tên cổng hay model thật. */
+export function cauTranhDoiTen(ten: string): { vi: string; en: string } {
+  return { vi: `Câu này có nhắc sản phẩm AI của hãng khác nên dùng ${ten} để giữ đúng tên và đúng mã`, en: `This involves another company's AI product, so ${ten} is used to keep names and code exact` };
 }
 
 /**

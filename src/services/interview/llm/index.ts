@@ -25,6 +25,9 @@ import {
   chatUrlOf,
   costUsd as gatewayCostUsd,
   baoRamboHong,
+  congAgent,
+  ramboDangNghi,
+  ramboSonic,
   laLoiKhoaRambo,
   baoRamboOk,
   fallbackEndpoint,
@@ -873,6 +876,14 @@ export interface LlmCompleteOpts {
   dinhDangJson?: Record<string, unknown>;
 }
 
+/** Chờ chữ đầu của lượt chảy chữ tối đa chừng này rồi sang cổng kia (chỉ khi có cổng kia). GPT có suy luận đo tối đa khoảng 40 giây. */
+const choChuDauMs = (): number => Number(process.env.LLM_CHO_CHU_DAU_MS) || 60_000;
+/** Lỗi thuộc về CỔNG (đổi cổng thì qua), khác lỗi do yêu cầu sai (400, 413…: cổng nào cũng hỏng y vậy). */
+function laLoiCuaCong(e: unknown): boolean {
+  const ma = httpStatusCua(e); if (ma) return ma === 401 || ma === 402 || ma === 403 || ma === 404 || ma === 408 || ma === 409 || ma === 429 || ma >= 500;
+  return !(e instanceof LLMError) || e.retryable;
+}
+
 async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
   const maxRetries = opts.maxRetries ?? (Number(process.env.LLM_MAX_RETRIES) || 3);
   let lastErr: unknown;
@@ -945,8 +956,16 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
     }
 
     let daThuLaiRambo = false;
+    /**
+     * HAI CỔNG ĐỠ NHAU (24/12/2026): việc vốn ở modelapi mà cổng đó lỗi, báo quá nhanh hay treo thì sang gwai một lần. Không áp cho việc chạy nền (không ai chờ), nơi
+     * gọi tự đi chuỗi cổng của nó, và chữ người dùng có tên hãng AI khác (gwai đổi tên hãng trong chữ trả về).
+     */
+    let daSangGwai = false; const congBanDau = ep.label;
+    const sangGwaiDuoc = (): boolean => !daSangGwai && congBanDau !== 'cong-agent' && !ep.local && ep.label !== 'cong-agent' && !opts.diemCuoi && !opts.khongLui && !opts.model
+      && !isBackground && uuTienCua(purpose) !== 'nen' && !!congAgent() && !ramboDangNghi() && !(opts.tranhGwai ?? tinNhacHangKhac(opts.messages));
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       if (opts.signal?.aborted) throw loiHuy();
+      const cham = new AbortController(); let hen: NodeJS.Timeout | undefined; const coChuRoi = () => clearTimeout(hen);
       try {
         // Tuyến Anthropic (`/v1/messages`) KHÔNG tồn tại trên máy nhà —
         // llama.cpp chỉ mở tuyến OpenAI. Ép đúng adapter, nếu không thì đặt
@@ -976,12 +995,16 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
         daGoi = true;
         // gwai: giữ phần đầu tới khi chắc không phải câu báo lỗi của cổng (HTTP 200 mà nội dung là "hết tiền").
         const laGwai = ep.label === 'cong-agent'; const giuDau = laGwai && onToken ? new GiuDauCau() : null;
-        const result = await provider.complete(model, opts.system, opts.messages, { maxTokens, timeoutMs: opts.timeoutMs, ep, onToken: giuDau ? (t) => onToken!(giuDau.day(t)) : onToken, signal: opts.signal, reasoningEffort: suyLuan, ...(opts.tools?.length && !ep.local ? { tools: opts.tools } : {}), ...(opts.dinhDangJson ? { dinhDangJson: opts.dinhDangJson } : {}) });
+        // Đang chảy chữ mà cổng im quá lâu: bỏ lượt này, sang cổng kia thay vì để người dùng nhìn màn hình trống tới hết giờ.
+        if (onToken && (laGwai ? !opts.khongLui && !ep.local : sangGwaiDuoc())) hen = setTimeout(() => cham.abort(), choChuDauMs());
+        const tinHieu = opts.signal ? AbortSignal.any([opts.signal, cham.signal]) : cham.signal;
+        const result = await provider.complete(model, opts.system, opts.messages, { maxTokens, timeoutMs: opts.timeoutMs, ep, onToken: giuDau ? (t) => { coChuRoi(); onToken!(giuDau.day(t)); } : onToken && ((t) => { coChuRoi(); onToken(t); }), signal: tinHieu, reasoningEffort: suyLuan, ...(opts.tools?.length && !ep.local ? { tools: opts.tools } : {}), ...(opts.dinhDangJson ? { dinhDangJson: opts.dinhDangJson } : {}) });
         if (laGwai) {
           if (!result.text.trim() && !result.toolCalls?.length) throw new LLMError('gwai trả lời trống', true);
           if (!result.toolCalls?.length && laCauLoiTraLoiTuDo(result.text)) { const e = new LLMError(`gwai trả câu báo lỗi: ${result.text.trim().slice(0, 100)}`, false); e.thongCong = result.text; throw e; }
           baoRamboOk(); if (giuDau) onToken!(giuDau.tha());
         }
+        if (!laGwai && !result.text.trim() && !result.toolCalls?.length && sangGwaiDuoc()) throw new LLMError('cổng trả lời trống', true);
         ghiPhucVu(purpose, laGwai ? 'gwai' : ep.local ? 'may-nha' : 'modelapi', model);
         /* Chạm trần độ dài — ghi WARN để CÒN LẦN RA ĐƯỢC. Trước đây không chỗ
            nào đọc `finish_reason`, nên một câu trả lời cụt giữa chừng trông y
@@ -999,7 +1022,8 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
         // cả web (budget.ts) bị ăn bởi tiền ẢO — dùng nhiều trên rambo có thể cắt AI của cả web vì một khoản không tốn xu.
         await logLlmCall({ userId: opts.userId, sessionId: opts.sessionId, feature: opts.feature, step: opts.step, model, inputTokens: result.inputTokens, outputTokens: result.outputTokens, success: true, purpose, ...(ep.label === 'cong-agent' ? { costUsd: 0, provider: 'rambo' } : {}) }).catch(() => {});
         return result;
-      } catch (e) {
+      } catch (loiGoc) {
+        clearTimeout(hen); const e = cham.signal.aborted && !opts.signal?.aborted ? new LLMError('LLM timeout', true) : loiGoc;
         lastErr = e;
         // Huỷ không phải lỗi của cổng: không thử lại, không mở cầu dao, không báo hỏng.
         if (opts.signal?.aborted) {
@@ -1088,6 +1112,15 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
           model = modelForStep(opts.step, opts.feature, opts.purpose, ep);
           ep = fallbackEndpoint(model); // khoá phải cùng NHÓM với model lùi, xem fallbackEndpoint
           attempt--; // xem chú thích ở nhánh máy nhà: `continue` vẫn tăng attempt
+          continue;
+        }
+
+        // Chữ đã tới tay người đọc mà nơi gọi không xoá nháp được thì không viết lại bằng model khác.
+        if (sangGwaiDuoc() && !(daRa && !opts.onRestart) && laLoiCuaCong(e)) {
+          daSangGwai = true;
+          logger.warn('llm: modelapi hỏng, lượt này sang gwai', { purpose, feature: opts.feature ?? null, model, error: loiChu });
+          ep = congAgent()!; model = ramboSonic();
+          attempt--; // xem chú thích ở nhánh máy nhà
           continue;
         }
 

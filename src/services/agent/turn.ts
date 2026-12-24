@@ -53,8 +53,8 @@ import { nenNguCanh, tinhMoc } from './compact.js';
 import { MAX_VIET_TIEP, gopVietTiep } from './vietTiep.js';
 import { chuPdfKhongDoc, sangAnthropic, stopSangFinish, toolSangAnthropic } from './anthropic.js';
 import {
-  anTenThat, baoCongHong, cauDoiCong, congDangHong, hangSo, laDefault, laLoiCongHong, laLoiGwaiHong, modelapiGoiDuoc,
-  timModel, tuongDuongCho, mucGocCua, type MucModel, dungChoNhom, tenModelNhom, MA_DEFAULT, mucChoNhom,
+  anTenThat, baoCongHong, cauDoiCong, cauTranhDoiTen, congDangHong, hangSo, laDefault, laLoiCongHong, laLoiGwaiHong, modelapiGoiDuoc,
+  timModel, tuongDuongCho, mucGocCua, mucTheoId, MA_SOLID, gwaiChayDuoc, type MucModel, dungChoNhom, tenModelNhom, MA_DEFAULT, mucChoNhom,
 } from './bangModel.js';
 import { loiHetTranModel, xemTranModel } from './tranModel.js';
 import { type HangChinhHang } from './anthropicChinhHang/cauHinh.js';
@@ -84,6 +84,7 @@ import { ghiNhoLuotDaBo, goiTomTatBangModel } from './tomTatLuotCu.js';
 import { khoiMucLucMcp, parseCapabilities, parseMucLucMcp, parseToolMcp, toolByName, toolsForGateway, type AgentCapability, type ToolMcpNgoai } from './tools.js';
 import { logger } from '../../utils/logger.js';
 import { prisma } from '../../config/database.js';
+import { vongNayNhacHang } from '../cuongMini/hangKhac.js';
 
 // ─── Trần ──────────────────────────────────────────────────────────
 //
@@ -1298,24 +1299,31 @@ export async function runAgentTurn(
    * 2 lần đổi; không quay lại model đã chạy trong lượt (Solid ⇒ Default ⇒ Solid…); bậc nào bị chặn vì CỔNG thì thử bậc
    * sau, bị chặn vì TRẦN thì dừng (không tự nâng/lách trần).
    */
+  /**
+   * 24/12/2026: cổng gwai đổi tên hãng AI khác ngay trong chữ trả về ⇒ mã gọi API sai, sửa tệp thì khớp trượt. Câu hỏi, mã hay tệp vừa đọc có nhắc hãng khác ⇒ bỏ
+   * gwai, chạy đích ngầm trên modelapi tới hết câu. Trần tiền, trần theo model vẫn kiểm ở `chuyenSang` như mọi lần đổi. Free chỉ có một cổng nên giữ nguyên.
+   */
+  const tranhGwai = (): boolean => !laFree && vongNayNhacHang([...messagesGoc, ...appendCuaLuot]);
+  if (muc.cong === 'rambo' && tranhGwai()) muc = mucTheoId(MA_SOLID) ?? muc;
   let soLanDoi = 0;
   const daChayTrongLuot = new Set<string>([muc.id]);
   const tuDoiCong = async (): Promise<boolean> => {
     if (soLanDoi >= 2) return false;
     /* Free: không có đường lùi tốn tiền. Còn lại ⇒ bản sao gwai / model free tương đương ở cổng kia (Classic ⇒ Solid). */
     if (laFree) return false;
-    let dich = tuongDuongCho(muc);
+    const coGwai = gwaiChayDuoc() && !tranhGwai();
+    let dich = tuongDuongCho(muc, coGwai);
     while (dich && !daChayTrongLuot.has(dich.id)) {
       daChayTrongLuot.add(dich.id);
       const chan = await chuyenSang(dich);
       if (!chan) { soLanDoi += 1; return true; }
       if (chan.loai !== 'cong') return false;
-      dich = tuongDuongCho(dich);
+      dich = tuongDuongCho(dich, coGwai);
     }
     return false;
   };
   const khungTuDoi = (): AgentEvent => {
-    const c = cauDoiCong(muc.ten);
+    const c = ep.label === 'cong' && tranhGwai() ? cauTranhDoiTen(muc.ten) : cauDoiCong(muc.ten);
     /* `cong: 'tu-dong'`: app cũ đi nhánh "đổi cổng" chung và in `thongDiep`. */
     return { type: 'cong', cong: 'tu-dong', model: muc.ten, ten: muc.ten, ma: 'DOI_CONG_TU_DONG', thongDiep: c.vi, thongDiepEn: c.en };
   };
@@ -1513,6 +1521,17 @@ export async function runAgentTurn(
       const khongLap = boKetQuaLap(nen.messages);
       return nhac.length ? ganNhacDuoi(khongLap, nhac.join('\n')) : khongLap;
       };
+      /* Kết quả tool ở máy chủ (tìm web, tra tài liệu) vừa mang tên hãng khác vào giữa vòng ⇒ từ lời gọi này sang modelapi. */
+      if (ep.label === 'cong-agent' && tranhGwai()) {
+        const solid = mucTheoId(MA_SOLID);
+        if (solid) {
+          chotDoan();
+          daChayTrongLuot.add(solid.id);
+          const chan = await chuyenSang(solid);
+          if (chan) { emit({ type: 'error', code: chan.code, error: chan.error, ...(chan.giaHanTien ? { giaHanTien: chan.giaHanTien } : {}) }); return; }
+          emit(khungTuDoi());
+        }
+      }
       let guiDi = dungGuiDi();
       uocLuongDangBay = uocLuongVao(system, guiDi);
 

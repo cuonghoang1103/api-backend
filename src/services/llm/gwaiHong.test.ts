@@ -16,7 +16,7 @@ Object.assign(process.env, {
 type Kieu = 'song' | '401' | '402' | '403' | '403-tien' | '404' | '410' | '429' | '429-tien' | '500' | 'rong' | 'cau-loi' | 'loi-trong-luong' | 'dut' | 'treo';
 /** Mọi kiểu hỏng trước khi có câu trả lời. */
 const HONG: Kieu[] = ['401', '402', '403', '403-tien', '404', '410', '429', '429-tien', '500', 'rong', 'cau-loi', 'loi-trong-luong', 'dut'];
-let kieu: Kieu = 'song'; let claudeMa: '200' | '429' = '200'; let gwaiGay = false;
+let kieu: Kieu = 'song'; let claudeMa: '200' | '429' = '200'; let gwaiGay = false; let gwaiTool: string | null = null; let maHong: 0 | 402 | 429 | 500 = 0; let maTreo = false;
 const goi: Array<{ cong: 'gwai' | 'modelapi'; model: string }> = [];
 const THUA = 'TỪ MODELAPI, trả lời đủ câu'; let chuModelapi = THUA; let chuGwai = 'TỪ GWAI, trả lời đủ câu';
 const CAU_LOI = 'Insufficient balance, please top up your account.';
@@ -40,12 +40,14 @@ const gw = http.createServer(async (req, res) => {
   g({ type: 'message_start', message: { usage: { input_tokens: 9 } } });
   if (kieu === 'loi-trong-luong') { g({ type: 'error', error: { type: 'overloaded_error', message: 'Overloaded' } }); res.end(); return; }
   g({ type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } });
+  if (gwaiTool) { const q = gwaiTool; gwaiTool = null; g({ type: 'content_block_start', index: 1, content_block: { type: 'tool_use', id: 't1', name: 'tim_web', input: {} } }); g({ type: 'content_block_delta', index: 1, delta: { type: 'input_json_delta', partial_json: JSON.stringify({ q }) } }); g({ type: 'content_block_stop', index: 1 }); g({ type: 'message_delta', delta: { stop_reason: 'tool_use' }, usage: { output_tokens: 9 } }); g({ type: 'message_stop' }); res.end(); return; }
   for (const m of chu.match(/[\s\S]{1,9}/g) ?? []) g({ type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: m } });
   if (gwaiGay) { setTimeout(() => res.socket?.destroy(), 20); return; }
   g({ type: 'content_block_stop', index: 0 }); g({ type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 9 } }); g({ type: 'message_stop' }); res.end();
 });
 const ma = http.createServer(async (req, res) => {
   const b = await doc(req); goi.push({ cong: 'modelapi', model: b.model });
+  if (maTreo) return; if (maHong) { res.writeHead(maHong).end('{"error":{"message":"hong"}}'); return; }
   if (String(b.model).startsWith('claude') && claudeMa === '429') { res.writeHead(429).end('{}'); return; }
   const usage = { prompt_tokens: 9, completion_tokens: 9 };
   if (!b.stream) { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { content: chuModelapi }, finish_reason: 'stop' }], usage })); return; }
@@ -70,7 +72,7 @@ before(async () => {
   G = await import('./gateway.js'); P = await import('./soPhucVu.js'); C = await import('../cuongMini/chayCong.js');
 });
 after(async () => { gw.close(); ma.close(); gw.closeAllConnections(); ma.closeAllConnections(); G.baoRamboOk(); const { prisma } = await import('../../config/database.js'); await prisma.$disconnect().catch(() => {}); setTimeout(() => process.exit(), 200).unref(); });
-beforeEach(() => { kieu = 'song'; claudeMa = '200'; gwaiGay = false; chuModelapi = THUA; goi.length = 0; G.baoRamboOk(); C.xoaNghi(); P.xoaPhucVu(); });
+beforeEach(() => { kieu = 'song'; claudeMa = '200'; gwaiGay = false; gwaiTool = null; maHong = 0; maTreo = false; chuModelapi = THUA; goi.length = 0; G.baoRamboOk(); C.xoaNghi(); P.xoaPhucVu(); });
 
 const gom = async (g: AsyncGenerator<string, unknown, unknown>) => { let s = ''; for await (const t of g) s += t; return s; };
 
@@ -195,5 +197,59 @@ describe('câu nhắc hãng AI khác không đi gwai (cổng đó đổi tên h�
     const fs = await import('node:fs'); const goc = new URL('../', import.meta.url);
     for (const f of ['labRoom/phongLab.service.ts', 'codeLab.coach.service.ts', 'codeLab.explain.service.ts', 'codeLab.lesson.service.ts', 'examTutor.service.ts']) for (const m of fs.readFileSync(new URL(f, goc), 'utf8').split('llmComplete({').slice(1)) if (/purpose: '(lab_room|codelab_coach)'|purpose,/.test(m.slice(0, 400))) assert.match(m.slice(0, 2600), /tranhGwai/, f);
     const { nhacHangKhac } = await import('../cuongMini/hangKhac.js'); assert.ok(nhacHangKhac('đề', 'const c = new OpenAI()')); assert.ok(!nhacHangKhac('class Manager { }', null, 'gọi api thời tiết'));
+  });
+});
+
+describe('AI Code: câu hay tệp có tên hãng AI khác thì đi modelapi, giữ nguyên tới hết câu', () => {
+  type Tin = { role: string; content: string | null; tool_calls?: unknown; tool_call_id?: string };
+  const ADMIN = { isPro: true, proExpiresAt: null, proSince: null, proSource: null, roles: [{ role: { name: 'ROLE_ADMIN' } }, { role: { name: 'ADMIN' } }] }; const THUONG = { ...ADMIN, roles: [] };
+  const chay = async (messages: Tin[], o: { model?: string; nguoi?: object; tieu?: number } = {}) => {
+    const { prisma } = await import('../../config/database.js'); const u = prisma.user as any; const so = prisma.interviewLLMCallLog as any; const cu = [u.findUnique, so.aggregate]; u.findUnique = async () => o.nguoi ?? ADMIN; if (o.tieu !== undefined) so.aggregate = async () => ({ _sum: { costUsd: o.tieu, inputTokens: 0, outputTokens: 0 }, _count: { _all: 0 } });
+    try { goi.length = 0; const { runAgentTurn } = await import('../agent/turn.js'); const sk: any[] = []; await runAgentTurn({ userId: 1, model: o.model ?? 'cm-optimum', messages, capabilities: ['fs_read'], mucNoLuc: 'vua' } as any, (e) => sk.push(e), new AbortController().signal); return sk; } finally { [u.findUnique, so.aggregate] = cu; }
+  };
+  const doc = (id: string, kq: string): Tin[] => [{ role: 'assistant', content: null, tool_calls: [{ id, type: 'function', function: { name: 'doc_file', arguments: `{"path":"src/${id}.ts"}` } }] }, { role: 'tool', tool_call_id: id, content: kq }];
+  const HOI: Tin = { role: 'user', content: 'sửa hàm gọi máy chủ giúp mình' }; const MA = "import OpenAI from 'openai';\nconst m = 'gpt-4o-mini';";
+
+  it('câu thường ở gwai; câu hỏi hay tệp có tên hãng, tên model thì modelapi; các bước tool sau vẫn ở modelapi', async () => {
+    await chay([HOI]); assert.deepEqual(nguon(), ['gwai']); await chay([HOI, ...doc('a', 'export const x = 1')]); assert.deepEqual(nguon(), ['gwai']);
+    await chay([{ role: 'user', content: 'viết hàm gọi Gemini' }]); assert.deepEqual(nguon(), ['modelapi']);
+    const b1 = [HOI, ...doc('a', MA)]; const b2 = [...b1, ...doc('b', 'const y = 2')]; const b3 = [...b2, ...doc('c', 'ok')]; for (const b of [b1, b2, b3]) { const sk = await chay(b); assert.deepEqual(nguon(), ['modelapi'], `${b.length} tin`); assert.ok(sk.some((e) => e.type === 'done')); assert.doesNotMatch(JSON.stringify(sk), /gwai|gpt-6|claude-/i); assert.ok(sk.some((e) => /hãng khác/.test(e.thongDiep ?? ''))); }
+    for (const kq of ['OPENAI_API_KEY=abc', 'model: o3-mini', "from langchain_openai import ChatOpenAI", '"@google/generative-ai": "1"', 'text-embedding-3-small']) { await chay([HOI, ...doc('a', kq)]); assert.deepEqual(nguon(), ['modelapi'], kq); }
+    await chay([HOI, ...doc('a', MA), { role: 'assistant', content: 'xong' }, { role: 'user', content: 'đổi tên biến m' }]); assert.deepEqual(nguon(), ['modelapi'], 'câu liền sau vẫn đang sửa tệp đó');
+    await chay([HOI, ...doc('a', MA), { role: 'assistant', content: 'xong' }, { role: 'user', content: 'cảm ơn' }, { role: 'assistant', content: 'ok' }, { role: 'user', content: 'viết hàm cộng' }]); assert.deepEqual(nguon(), ['gwai'], 'chuyện khác thì về đường cũ');
+  });
+  it('kết quả tìm web giữa vòng mang tên hãng: từ lời gọi kế tiếp sang modelapi, câu trả lời vẫn trọn', async () => {
+    const T = await import('../agent/timWeb.js'); T._datPhuThuocTimWeb({ searxng: async () => [{ tieuDe: 'Thư viện nên dùng', url: 'https://a.test', trich: 'OpenAI SDK' }] } as any); gwaiTool = 'thư viện gọi máy chủ';
+    try { const sk = await chay([HOI]); assert.deepEqual(nguon(), ['gwai', 'modelapi']); assert.equal(sk.filter((e) => e.type === 'text').map((e) => e.delta).join(''), THUA); assert.ok(!sk.some((e) => e.type === 'error')); } finally { T._datPhuThuocTimWeb(null); }
+  });
+  it('trần chi tiêu theo người vẫn chặn, không vì đổi cổng mà nới', async () => {
+    const sk = await chay([HOI, ...doc('a', MA)], { model: 'cm-classic-sonic', nguoi: THUONG, tieu: 1e6 }); assert.equal(goi.length, 0); assert.ok(sk.some((e) => e.type === 'error' && /TRAN|BUDGET|QUOTA/.test(e.code)), JSON.stringify(sk).slice(0, 300));
+  });
+  it('CuongMini Pro: modelapi hỏng thì Haiku trên gwai đỡ; câu có tên hãng khác thì không', async () => {
+    maHong = 500; const sk = await chay([HOI], { model: 'cm-default' }); assert.deepEqual([...new Set(nguon())], ['modelapi', 'gwai']); assert.equal(sk.filter((e) => e.type === 'text').map((e) => e.delta).join(''), chuGwai); const B = await import('../agent/bangModel.js'); B.baoCongOk('modelapi');
+    await chay([{ role: 'user', content: 'viết hàm gọi Gemini' }], { model: 'cm-default' }); assert.ok(!nguon().includes('gwai')); B.baoCongOk('modelapi');
+  });
+});
+
+describe('modelapi hỏng, quá nhanh, treo: gwai đỡ, người dùng không thấy lỗi', () => {
+  const goiThu = async (purpose: string, content: unknown = 'h', o: object = {}) => { goi.length = 0; G.baoRamboOk(); return (await (await import('../interview/llm/index.js')).llmComplete({ step: 'generation', feature: 'language', purpose, system: 's', messages: [{ role: 'user', content }], userId: 0, maxRetries: 1, ...o } as any)).text; };
+  it('các việc vốn ở modelapi: lỗi nào của cổng cũng sang gwai ngay lần đầu', async () => {
+    for (const m of [402, 429, 500] as const) { maHong = m; for (const p of ['language_tutor', 'interview_report', 'creator_script']) { assert.equal(await goiThu(p), chuGwai, `${p} ${m}`); assert.deepEqual(nguon(), ['modelapi', 'gwai']); } }
+    maHong = 0; chuModelapi = ''; assert.equal(await goiThu('language_tutor'), chuGwai, 'trả lời trống cũng là hỏng');
+  });
+  it('đang chảy chữ mà cổng im: quá hạn chờ chữ đầu thì sang cổng kia, cả hai chiều', async () => {
+    process.env.LLM_CHO_CHU_DAU_MS = '200'; try {
+      maTreo = true; let s = ''; assert.equal(await goiThu('language_tutor', 'h', { onToken: (t: string) => { s += t; } }), chuGwai); assert.equal(s, chuGwai); maTreo = false;
+      kieu = 'treo'; s = ''; assert.equal(await goiThu('lab_room', 'h', { onToken: (t: string) => { s += t; } }), THUA); assert.equal(s, THUA);
+    } finally { delete process.env.LLM_CHO_CHU_DAU_MS; }
+  });
+  it('không sang gwai khi: có tên hãng khác, việc chạy nền, lỗi do yêu cầu; hai cổng cùng hỏng thì mới báo lỗi, không lặp vô hạn', async () => {
+    maHong = 500; await assert.rejects(goiThu('language_tutor', 'dịch câu nói về ChatGPT')); assert.ok(!nguon().includes('gwai')); await assert.rejects(goiThu('language_bulk')); assert.ok(!nguon().includes('gwai'));
+    kieu = '500'; await assert.rejects(goiThu('language_tutor')); assert.ok(goi.length <= 6, String(goi.length)); assert.ok(nguon().includes('gwai'));
+  });
+  it('đọc ảnh và chấm thi: gwai đỡ khi modelapi hỏng; ảnh có tên hãng AI thì thà báo lỗi', async () => {
+    maHong = 500; const { visionComplete } = await import('../docTools/vision.js'); const anh = () => visionComplete({ system: 's', userText: 'chép lại', images: [{ data: 'AAAA', mediaType: 'image/png' }], maxRetries: 0 });
+    assert.equal((await anh()).text, chuGwai); const cu = chuGwai; chuGwai = 'Trang này nói về Claude'; await assert.rejects(anh()); chuGwai = cu;
+    process.env.EXAM_RAMBO = ''; try { const { goiChamThi } = await import('../exam/aiChamCong.js'); goi.length = 0; assert.equal((await goiChamThi({ system: 's', messages: [{ role: 'user', content: 'bài làm' }], maxTokens: 50, userId: 0, maxRetries: 0 })).text, chuGwai); assert.deepEqual(nguon(), ['modelapi', 'gwai']); await assert.rejects(goiChamThi({ system: 's', messages: [{ role: 'user', content: 'bài về ChatGPT' }], maxTokens: 50, userId: 0, maxRetries: 0 })); } finally { process.env.EXAM_RAMBO = '1'; }
   });
 });

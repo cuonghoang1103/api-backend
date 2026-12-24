@@ -61,6 +61,8 @@ export interface KetQuaChamThi {
 export interface PhuThuocChamThi {
   rambo: () => LlmEndpoint | null;
   ramboDangNghi: () => boolean;
+  /** gwai theo cấu hình, không xét cờ `EXAM_RAMBO`: chỉ dùng khi mọi bậc khác hỏng. */
+  gwaiCuoi: () => LlmEndpoint | null;
   goiRambo: (o: GoiChamThiOpts, ep: LlmEndpoint, model: string) => Promise<KetQuaChamThi>;
   /** Cổng chính hãng dùng được không (trần > 0, không đang nghỉ, còn key, trong trần $ ngày của việc chấm). */
   chinhHangSanSang: (userId: number) => Promise<boolean>;
@@ -152,6 +154,7 @@ function uocToken(o: GoiChamThiOpts, text: string): { inputTokens: number; outpu
 const THAT: PhuThuocChamThi = {
   rambo: () => examDiRambo(),
   ramboDangNghi: () => ramboDangNghi(),
+  gwaiCuoi: () => (process.env.EXAM_RAMBO?.trim() === '0' ? null : congRamboCauHinh()),
   goiRambo: async (o, ep, model) => {
     const r = await llmComplete({
       step: 'interview', purpose: 'exam_grade', feature: 'exam', system: o.system, messages: o.messages, maxTokens: o.maxTokens,
@@ -250,6 +253,12 @@ export async function goiChamThi(o: GoiChamThiOpts): Promise<KetQuaChamThi> {
       if (cuoi) break;
     }
   }
+  /* 24/12/2026: gwai mặc định không đứng đầu chuỗi chấm, nhưng modelapi hỏng thì vẫn hơn là báo lỗi cho người thi. Bài có tên hãng AI khác thì không (gwai đổi tên hãng). */
+  const ep = tranhGwai || pt.ramboDangNghi() || pt.rambo() ? null : pt.gwaiCuoi();
+  if (ep) try {
+    const model = modelRamboChamThi(); const r = await pt.goiRambo(o, ep, model);
+    if (r.text.trim() && !laCauLoiCong(r.text)) { logger.info('[exam-cham] đã chấm bằng gwai vì các cổng khác hỏng', { model: r.model || model, coAnh: anh, userId: o.userId }); return { ...r, bac: 'rambo' }; }
+  } catch (e) { logger.warn('[exam-cham] gwai (bậc cuối) cũng hỏng', { error: ((e as Error).message ?? '').slice(0, 160) }); }
   throw loiCuoi ?? new AppError('AI chấm bài đang tạm nghỉ (không cổng nào dùng được) — thử lại sau ít phút.', 503, 'EXAM_AI_UNAVAILABLE');
 }
 

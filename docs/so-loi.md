@@ -6103,3 +6103,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** mọi việc AI qua hai đường trên, trừ AI Code (chưa đổi).
 - **Bài học:** lớp bảo vệ dữ liệu đặt ở chỗ mọi lời gọi phải đi qua, đừng rải cờ cho từng nơi.
 
+## 24/12/2026 — AI Code sửa tệp có tên hãng AI khác thì mã sai; một cổng hỏng là nhiều nơi báo lỗi
+- **Triệu chứng:** AI Code ở các bậc trả phí đọc tệp gọi API của hãng khác rồi viết lại sai tên thư viện, tên model. Khi cổng modelapi trục trặc thì học ngoại ngữ, đọc ảnh, chấm thi và CuongMini Pro trong AI Code báo lỗi dù cổng kia vẫn chạy.
+- **Nguyên nhân:** vòng AI Code chọn cổng riêng, chưa qua lớp định tuyến; đường lùi chỉ có một chiều, từ gwai sang modelapi.
+- **Cách sửa:** `agent/turn.ts › tranhGwai` xét câu hỏi, tệp đọc vào và kết quả tool từ câu liền trước trở đi, nên mọi bước tool sau của câu đó cho cùng kết quả; trần chi tiêu vẫn kiểm ở `chuyenSang`. `llmComplete` sang gwai một lần khi modelapi lỗi, quá nhanh, trả trống hay im quá 60 giây; chấm thi, đọc ảnh và CuongMini Pro có gwai làm bậc cuối.
+- **Ảnh hưởng:** app AI Code, CLI, extension; mọi việc AI mà người dùng ngồi chờ, trừ CV.
+- **Bài học:** đường lùi phải thử cả hai chiều; "có hai cổng" không có nghĩa là hai cổng đỡ nhau.
+

@@ -74,29 +74,39 @@ for model in ("haiku 5.5", "sonnet 5.6"):
         rows = runs(jobs="counting", version=version, model=model)
         print("  ", line(version[:33], rows, "report"))
 ` }, lenh: 'uv run one_sentence.py' }),
-    p('Four counting jobs, five rounds each. With the sentence missing, 8 of Haiku’s 20 reports are true instead of 19: it asks for “Hà Nội”, gets the honest answer “0 parcels” and passes it on. Sonnet notices that zero is strange and tries again, more than three calls per job instead of one, and ends up right. Two repairs work equally well here: a tool that **refuses an unknown depot** and says which there are (19 of 20; it costs one more call), and a schema that **lists the three values** (`enum`; 20 of 20, one call). Four jobs are few, and the intervals are therefore wide. Counted by jobs, three of them got worse and none better, and a coin does that in one case of four (Lesson 7.5). So the strongest evidence is not the count but the reading: in each failed run stands the same false zero. The cheapest repair is the best one: write down the three values.', 'Bốn việc đếm, mỗi việc năm vòng. Thiếu câu đó, báo cáo của Haiku chỉ đúng 8 trên 20 thay vì 19: nó hỏi kho “Hà Nội”, nhận câu trả lời thành thật “0 đơn” rồi chuyển nguyên cho người hỏi. Sonnet thấy số không là lạ nên thử lại, hơn ba lời gọi mỗi việc thay vì một, và cuối cùng đúng. Ở đây có hai cách sửa tốt ngang nhau: tool **từ chối kho lạ** và cho biết có những kho nào (19 trên 20; tốn thêm một lời gọi), và schema **liệt kê sẵn ba giá trị** (`enum`; 20 trên 20, một lời gọi). Bốn việc là ít nên khoảng tin cậy rộng. Đếm theo việc thì ba việc kém đi, không việc nào tốt lên, mà tung đồng xu bốn lần cũng có một lần ra như vậy (Bài 7.5). Vậy bằng chứng mạnh nhất không phải con số mà là việc đọc từng lượt: lượt hỏng nào cũng có đúng số 0 giả đó. Cách sửa rẻ nhất cũng là cách tốt nhất: viết ra ba giá trị đó.'),
+    p('Four counting jobs, five rounds each. With the sentence missing, 8 of Haiku’s 20 reports are true instead of 19: it asks for “Hà Nội”, gets the honest answer “0 parcels” and passes it on. Sonnet notices that zero is strange and tries again, more than three calls per job instead of one, and ends up right. Two repairs work equally well here: a tool that **refuses an unknown depot** and says which there are (19 of 20; it costs one more call), and a schema that **lists the three values** (`enum`; 20 of 20, one call). Four jobs are few, and the intervals are therefore wide. Counted by jobs, three of them got worse and none better, and mere chance does that in one case of four (Lesson 7.5). So the strongest evidence is not the count but the reading: in 11 of the 12 failed runs stands the same false zero. (In the twelfth the REPORT line is missing.) The cheapest repair is the best one: write down the three values.', 'Bốn việc đếm, mỗi việc năm vòng. Thiếu câu đó, báo cáo của Haiku chỉ đúng 8 trên 20 thay vì 19: nó hỏi kho “Hà Nội”, nhận câu trả lời thành thật “0 đơn” rồi chuyển nguyên cho người hỏi. Sonnet thấy số không là lạ nên thử lại, hơn ba lời gọi mỗi việc thay vì một, và cuối cùng đúng. Ở đây có hai cách sửa tốt ngang nhau: tool **từ chối kho lạ** và cho biết có những kho nào (19 trên 20; tốn thêm một lời gọi), và schema **liệt kê sẵn ba giá trị** (`enum`; 20 trên 20, một lời gọi). Bốn việc là ít nên khoảng tin cậy rộng. Đếm theo việc thì ba việc kém đi, không việc nào tốt lên, mà chỉ riêng ngẫu nhiên thì bốn lần cũng có một lần như vậy (Bài 7.5). Vậy bằng chứng mạnh nhất không phải con số mà là việc đọc từng lượt: 11 trên 12 lượt hỏng có đúng số 0 giả đó. (Lượt thứ mười hai thì thiếu dòng REPORT.) Cách sửa rẻ nhất cũng là cách tốt nhất: viết ra ba giá trị đó.'),
     hinh(`
-   your code knows                the model sees          what comes of it
+ the code knows: HN, HUE, SG
 
-   depot is one of                "the depot"      ──▶    "Hà Nội"  ──▶  0
-   HN, HUE, SG
-        │
-        ├─ in the description     "HN, HUE or SG"  ──▶    "HN"      ──▶  32
-        ├─ in the schema          enum: HN HUE SG  ──▶    "HN"      ──▶  32
-        └─ in the refusal         "the depot"      ──▶    "Hà Nội"  ──▶  Error:
-                                                          HN, HUE or SG
-                                                   ──▶    "HN"      ──▶  32
+ 1. the model sees "the depot"
+      asks "Hà Nội"  ──▶  0
+
+ 2. "HN, HUE or SG" in the description
+      asks "HN"      ──▶  32
+
+ 3. enum HN HUE SG in the schema
+      asks "HN"      ──▶  32
+
+ 4. "the depot", but the tool refuses
+      asks "Hà Nội"  ──▶  Error:
+                          HN, HUE or SG
+      asks "HN"      ──▶  32
 `, `
-   mã của bạn biết                mô hình thấy            kết cục
+ mã biết: HN, HUE, SG
 
-   kho là một trong               "the depot"      ──▶    "Hà Nội"  ──▶  0
-   HN, HUE, SG
-        │
-        ├─ ghi ở mô tả            "HN, HUE or SG"  ──▶    "HN"      ──▶  32
-        ├─ ghi ở schema           enum: HN HUE SG  ──▶    "HN"      ──▶  32
-        └─ ghi ở lời từ chối      "the depot"      ──▶    "Hà Nội"  ──▶  Error:
-                                                          HN, HUE or SG
-                                                   ──▶    "HN"      ──▶  32
+ 1. mô hình chỉ thấy "the depot"
+      hỏi "Hà Nội"   ──▶  0
+
+ 2. mô tả ghi "HN, HUE or SG"
+      hỏi "HN"       ──▶  32
+
+ 3. schema có enum HN HUE SG
+      hỏi "HN"       ──▶  32
+
+ 4. chỉ "the depot", nhưng tool từ chối
+      hỏi "Hà Nội"   ──▶  Error:
+                          HN, HUE or SG
+      hỏi "HN"       ──▶  32
 `),
     h('5. Six principles', '5. Sáu nguyên tắc'),
     ol(['**The name says verb and thing:** `find_parcel`, not `parcel_service` or `get_data`.', '**Tên nói rõ động từ và sự vật:** `find_parcel`, đừng `parcel_service` hay `get_data`.'],
@@ -508,21 +518,37 @@ for model in ("haiku 5.5", "sonnet 5.6"):
     p('No harm to be seen, neither with Haiku (three rounds) nor with Sonnet (only one round, so 36 runs instead of 108). If you had expected the giant tool to fail, you are in good company: so had we. With eight actions and good descriptions the models find their way.', 'Không thấy hại gì, cả với Haiku (ba vòng) lẫn với Sonnet (chỉ một vòng, nên là 36 lượt thay vì 108). Nếu bạn từng đoán tool khổng lồ sẽ hỏng thì bạn không cô đơn: chúng tôi cũng đoán vậy. Với tám việc và mô tả tử tế, các mô hình vẫn tìm được đường.'),
     p('The reasons against it lie elsewhere. **You can no longer give away less.** The scout who may only look (Chapter 5), the approval before money moves (Lesson 6.2), the hint `read_only` for a foreign program (Lesson 3.2): all of it hangs on the name of the tool. With one tool there is one switch, on or off. **The schema can no longer help:** which of the eleven arguments belong to `plan_delivery` stands only in prose. And in the log every line says `night_shift`.', 'Lý do phản đối nằm ở chỗ khác. **Bạn không còn chia nhỏ quyền được nữa.** Người do thám chỉ được xem (Chương 5), bước duyệt trước khi tiền đi (Bài 6.2), dấu `read_only` cho chương trình khác (Bài 3.2): tất cả đều bám vào tên tool. Chỉ có một tool thì chỉ có một công tắc, bật hoặc tắt. **Schema không giúp được nữa:** trong mười một tham số, cái nào thuộc về `plan_delivery` chỉ còn ghi bằng lời văn. Và trong nhật ký, dòng nào cũng là `night_shift`.'),
     hinh(`
-   eight tools: a switch for each            one giant tool: one switch
+ eight tools: a switch for each
 
-   find_parcel      [on ]  reads             night_shift  [on ]
-   read_rules       [on ]  reads                 reads
-   plan_delivery    [on ]  changes               changes
-   send_message     [ask]  leaves the house      leaves the house
-   request_refund   [off]  money                 money
+   find_parcel     [on ]  reads
+   read_rules      [on ]  reads
+   plan_delivery   [on ]  changes
+   send_message    [ask]  goes out
+   request_refund  [off]  money
+   ...
+
+ one giant tool: one switch for all
+
+   night_shift     [on ]  reads
+                          changes
+                          goes out
+                          money
 `, `
-   tám tool: mỗi cái một công tắc            một tool khổng lồ: một công tắc
+ tám tool: mỗi cái một công tắc
 
-   find_parcel      [bật]  chỉ đọc           night_shift  [bật]
-   read_rules       [bật]  chỉ đọc               chỉ đọc
-   plan_delivery    [bật]  thay đổi              thay đổi
-   send_message     [hỏi]  đi ra ngoài           đi ra ngoài
-   request_refund   [tắt]  tiền                  tiền
+   find_parcel     [bật]  chỉ đọc
+   read_rules      [bật]  chỉ đọc
+   plan_delivery   [bật]  thay đổi
+   send_message    [hỏi]  đi ra ngoài
+   request_refund  [tắt]  tiền
+   ...
+
+ một tool khổng lồ: chung một công tắc
+
+   night_shift     [bật]  chỉ đọc
+                          thay đổi
+                          đi ra ngoài
+                          tiền
 `),
     h('2. A tool that does the arithmetic', '2. Một tool biết tính'),
     p('Now the other direction. Our `request_refund` wants an amount. The model reads the rule, halves the fee, and passes the number on. Why does it have to do that? The rule is three lines of code. In the version below the tool has no argument `amount`: it works the amount out itself, and refuses if none is due.', 'Giờ tới hướng ngược lại. `request_refund` của ta đòi một số tiền. Mô hình đọc quy định, chia đôi cước, rồi đưa con số vào. Vì sao nó phải làm việc đó? Quy định ấy là ba dòng mã. Ở bản dưới đây, tool không có tham số `amount`: nó tự tính số tiền, và từ chối khi chưa được hoàn.'),

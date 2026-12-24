@@ -5620,3 +5620,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** sửa cả EN và VI; thêm `_so.py` (đếm lại 25 bảng bằng mã riêng, mọi câu "a trên b" phải trỏ tới phép đếm); trung vị cạnh trung bình; token suy nghĩ thành tham số; `forget` khớp trọn chữ, thêm ca K-2 với K-20; một đồng hồ chung cho cả nhóm tool.
 - **Ảnh hưởng:** chưa lên web.
 - **Bài học:** output chạy thật không bảo đảm câu văn cạnh nó đúng. Trước khi viết "thường", "gấp", "lúc nào cũng": nhìn trung vị, lượt lớn nhất, và hỏi câu này còn đúng không nếu giả định đổi.
+
+## 24/12/2026 — Khoá AI Agents: máy bận lúc chạy lại toàn bộ khối làm output trên trang sai (AGTPTY2412)
+- **Triệu chứng:** 6.2 `at_the_gate.py` in "yes", "no" ở đầu, trước cả câu hỏi; tìm ra nhờ phép kiểm "làm đúng theo trang".
+- **Nguyên nhân:** `_chay.py` gõ dòng tiếp theo khi chương trình im 0,35 giây; máy đang tải 124 nên Python chưa kịp hiện lời nhắc.
+- **Cách sửa:** chỉ gõ khi output đang dừng ở một dòng chưa xuống hàng (lời nhắc). Trả lại 6 khối có số giây về bản chạy lúc máy rảnh.
+- **Ảnh hưởng:** nằm trong 5 commit của nhánh, chưa lên web.
+- **Bài học:** đừng `--het` khi máy đang bận; so output mới với bản cũ của các khối không đổi mã trước khi commit.

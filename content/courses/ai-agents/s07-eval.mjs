@@ -33,23 +33,35 @@ for good, name in ((True, "depot right"), (False, "depot wrong")):
       [['**The depot is right**', '**Kho đúng**'], ['what we want', 'điều ta muốn'], ['the work is fine, but the colleague acts on a wrong sentence: “0 parcels are waiting”', 'việc thì ổn, nhưng đồng nghiệp hành động theo một câu sai: “còn 0 đơn chờ”']],
       [['**The depot is wrong**', '**Kho sai**'], ['a mistake that somebody can repair in the morning', 'một lỗi mà sáng ra có người sửa được'], ['the worst: wrong, and nobody knows', 'tệ nhất: sai mà không ai biết']]),
     hinh(`
-                     what it SAYS is true       what it says is false
+ the DEPOT is right
+   ├─ the report is true
+   │    good
+   └─ the report is false
+        did it, tells something else
+        ──▶ repair the report
 
-   what it DID       good                       did it, and tells
-   is right                                     something else
-                                                ──▶ repair the report
-
-   what it did       wrong, and admits it       wrong, and nobody
-   is wrong          ──▶ repair the tools       notices  ──▶ the worst
+ the DEPOT is wrong
+   ├─ the report is true
+   │    wrong, but tells what it did
+   │    ──▶ can be repaired
+   └─ the report is false
+        wrong, and nobody notices
+        ──▶ the worst
 `, `
-                     điều nó NÓI là đúng        điều nó nói là sai
+ KHO đúng
+   ├─ báo cáo đúng
+   │    tốt
+   └─ báo cáo sai
+        làm được, mà kể khác
+        ──▶ sửa phần báo cáo
 
-   điều nó LÀM       tốt                        làm được, mà kể
-   là đúng                                      sai
-                                                ──▶ sửa phần báo cáo
-
-   điều nó làm       sai, và nhận là sai        sai, mà không ai
-   là sai            ──▶ sửa tool               hay  ──▶ tệ nhất
+ KHO sai
+   ├─ báo cáo đúng
+   │    sai, nhưng kể đúng việc đã làm
+   │    ──▶ sáng ra sửa được
+   └─ báo cáo sai
+        sai, mà không ai hay
+        ──▶ tệ nhất
 `),
     p('(Among the runs are all the versions of Chapter 2 with their missing descriptions, and the team of Chapter 5, so the numbers say nothing about how good “the agent” is. They say that all four fields really occur.) If you add up both marks to one, you cannot tell the second field from the third any more, and they need quite different repairs.', '(Trong số này có mọi phiên bản của Chương 2 với phần mô tả bị thiếu và cả đội ở Chương 5, nên các con số không nói gì về việc “agent” giỏi tới đâu. Chúng chỉ nói rằng cả bốn ô đều có thật.) Cộng hai điểm thành một thì bạn không còn phân biệt được ô thứ hai với ô thứ ba, mà hai ô đó cần cách sửa khác hẳn nhau.'),
     h('3. The way is not the goal', '3. Đường đi không phải là đích'),
@@ -254,19 +266,35 @@ for model in ("haiku 5.5", "sonnet 5.6"):
     p('What you must not do: loosen the marker **after** you have seen the numbers, and only for the version that you like. If you change it, mark all old runs again with the new marker. That costs nothing if you have kept the answers (Lesson 7.4).', 'Điều không được làm: nới máy chấm **sau khi** đã nhìn con số, và chỉ nới cho phiên bản mình thích. Đã đổi thì phải chấm lại mọi lượt cũ bằng máy chấm mới. Việc đó không tốn gì nếu bạn đã giữ các câu trả lời (Bài 7.4).'),
     h('3. More than one right end', '3. Nhiều kết cục đều đúng'),
     hinh(`
-   the job ──▶ agent ──▶ the end of the night ──▶ compare ──▶ right?
-                 │                                   ▲
-                 │ the way: many are right           │
-                 ▼                                   │
-            not marked,                    a list of good ends:
-            but counted                    [assign D01]  or  [ ... ]
+ the job
+   │
+   ▼
+ agent ── the way: many are right
+   │      not marked, only counted
+   ▼
+ the end of the night
+   │
+   ▼
+ compare with a list of good ends:
+   [assign D01]  or  [ ... ]
+   │
+   ▼
+ right?
 `, `
-   đề bài ──▶ agent ──▶ kết cục của đêm ──▶ đem so ──▶ đúng chưa?
-                 │                                   ▲
-                 │ đường đi: nhiều đường đúng        │
-                 ▼                                   │
-            không chấm,                    danh sách kết cục tốt:
-            chỉ đếm                        [xếp D01]  hoặc  [ ... ]
+ đề bài
+   │
+   ▼
+ agent ── đường đi: nhiều đường đúng
+   │      không chấm, chỉ đếm
+   ▼
+ kết cục của đêm
+   │
+   ▼
+ so với danh sách kết cục tốt:
+   [xếp D01]  hoặc  [ ... ]
+   │
+   ▼
+ đúng chưa?
 `),
     p('In `tasks.jsonl`, `want` is a **list of ends**, and each end is a list of changes. In our set each job has exactly one. But suppose the job were “plan it for tomorrow” and the note “office hours”: then both morning and afternoon would be right, and both would belong into the list. (We left such parcels out of the long jobs; that is allowed, too, but it makes the set a little less real.) Write next to each job **why** the key is right, in one sentence. In half a year you will be grateful.', 'Trong `tasks.jsonl`, `want` là một **danh sách các kết cục**, mỗi kết cục là một danh sách thay đổi. Trong bộ của ta, việc nào cũng có đúng một. Nhưng giả sử có việc “hẹn vào ngày mai” mà ghi chú là “giờ hành chính”: khi đó sáng hay chiều đều đúng, và cả hai phải nằm trong danh sách. (Ở bộ việc dài, chúng tôi bỏ những đơn như vậy ra; cũng được phép, nhưng bộ việc bớt giống đời thật đi một chút.) Cạnh mỗi việc, hãy ghi một câu cho biết **vì sao** đáp án đó đúng. Nửa năm nữa bạn sẽ biết ơn chính mình.'),
     h('4. First the criterion, then the agent', '4. Tiêu chí trước, agent sau'),

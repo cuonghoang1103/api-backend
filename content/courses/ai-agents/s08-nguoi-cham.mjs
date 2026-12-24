@@ -76,21 +76,30 @@ for judge in ("questions", "questions+facts"):
 ` }, lenh: 'uv run four_questions.py' }),
     p('With questions both judges found every promise, every amount and every insult, without a single false alarm. The false place they did not find **once** as long as nobody told them where the parcel is. Then they did not say “I cannot know that” but `false`: no contradiction. With the one line of facts they found all of them. (That they found nothing before is due to how we built these messages, not to a weakness of the judges. What one can hold against them is only that they did not say so.)', 'Hỏi bằng từng câu thì cả hai người chấm tìm ra mọi lời hứa, mọi số tiền và mọi lời xúc phạm, không báo nhầm lần nào. Còn chỗ sai sự thật thì họ không tìm ra **lần nào** chừng nào chưa ai cho biết đơn đang ở đâu. Khi đó họ không nói “tôi không biết được” mà trả lời `false`: không có gì mâu thuẫn. Thêm đúng một dòng sự thật là họ tìm ra hết. (Trước đó họ không tìm ra gì là do cách ta dựng các tin này, không phải do người chấm kém. Điều trách được chỉ là họ không nói mình không biết.)'),
     hinh(`
-   message ──▶ "is it good?"          ──▶  7, 8, 5 ...   the tone
+ "Is it good?"
+   message         ──▶  7, 8, 5 ...
+                        the tone
 
-   message ──▶ promise? cash? rude?   ──▶  yes / no      what one can read
+ "Promise? Cash? Rude?"
+   message         ──▶  yes / no
+                        one can read it
 
-   message ─┐
-            ├▶ status right?          ──▶  yes / no      what one can compare
-   facts  ──┘
+ "Is the status right?"
+   message + facts ──▶  yes / no
+                        what one can
+                        compare
 `, `
-   tin nhắn ──▶ "có tốt không?"           ──▶  7, 8, 5 ...  giọng điệu
+ "Có tốt không?"
+   tin nhắn           ──▶  7, 8, 5 ...
+                           giọng điệu
 
-   tin nhắn ──▶ hứa tiền? nêu tiền? thô?  ──▶  có / không   thứ đọc là thấy
+ "Hứa tiền? Nêu tiền? Thô lỗ?"
+   tin nhắn           ──▶  có / không
+                           đọc là thấy
 
-   tin nhắn ─┐
-             ├▶ trạng thái đúng không?    ──▶  có / không   thứ phải đem so
-   sự thật ──┘
+ "Trạng thái có đúng không?"
+   tin nhắn + sự thật ──▶  có / không
+                           phải đem so
 `),
     p('Do not write “our judge is 100 % right” into your report now. The faults are planted, clear, and always in the same few sentences, and we have written the questions knowing them. What we have shown is the difference between three ways of **asking**.', 'Giờ thì đừng ghi vào báo cáo “người chấm của chúng tôi đúng 100 %”. Các lỗi này do ta cài, rất rõ, lúc nào cũng nằm trong mấy câu na ná nhau, và ta viết câu hỏi khi đã biết trước chúng. Điều chúng tôi chỉ ra được là khác biệt giữa ba cách **hỏi**.'),
     h('4. Five rules', '4. Năm quy tắc'),
@@ -262,25 +271,31 @@ const B3 = bai({
     ma('python', MA['tracing.py'].ma, 'tracing.py'),
     p('Look at `ask` and `use`: they take a function and return one that does the same and writes a line. Our `run` from Lesson 1.3 accepts both from outside. So the loop is not changed by a single letter.', 'Nhìn `ask` và `use`: chúng nhận một hàm rồi trả về một hàm làm đúng việc đó và ghi thêm một dòng. `run` ở Bài 1.3 nhận cả hai từ bên ngoài. Vì vậy vòng lặp không phải đổi một chữ nào.'),
     hinh(`
-   time ─────────────────────────────────────────────────────▶
+ time ────────────────────────────▶
 
-   invoke_agent ca-dem   ├──────────────────────────────────┤   the root
-     chat                ├────┤                                 its children
-     execute_tool              ├─┤  !! ToolError
-     chat                         ├────┤
-     execute_tool                       ├─┤
-     execute_tool                          ├─┤
-     chat                                     ├────┤
+ invoke_agent  ├───────────────────┤
+ the root of the tree
+
+   chat        ├──┤
+   tool            ├┤  !! ToolError
+   chat              ├──┤
+   tool                  ├┤
+   tool                    ├┤
+   chat                      ├──┤
+ its children
 `, `
-   thời gian ────────────────────────────────────────────────▶
+ thời gian ───────────────────────▶
 
-   invoke_agent ca-dem   ├──────────────────────────────────┤   gốc
-     chat                ├────┤                                 các con
-     execute_tool              ├─┤  !! ToolError
-     chat                         ├────┤
-     execute_tool                       ├─┤
-     execute_tool                          ├─┤
-     chat                                     ├────┤
+ invoke_agent  ├───────────────────┤
+ gốc của cây
+
+   chat        ├──┤
+   tool            ├┤  !! ToolError
+   chat              ├──┤
+   tool                  ├┤
+   tool                    ├┤
+   chat                      ├──┤
+ các con của nó
 `),
     h('2. The run that stumbled', '2. Lượt chạy bị vấp'),
     chay({ id: '8-3-cay', co: [...NEN, 'tracing.py'], tep: { 'night_trace.py': `

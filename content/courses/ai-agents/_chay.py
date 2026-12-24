@@ -140,7 +140,7 @@ def chay_lenh(v):
                     buf += d
                 elif q.poll() is not None:
                     break
-                elif cho:
+                elif cho and buf and not buf.endswith(b"\n"):   # chỉ gõ khi chương trình đang chờ ở lời nhắc; máy bận thì chưa có lời nhắc, gõ sớm là output sai
                     os.write(cha, (cho.pop(0) + "\n").encode())
             q.wait(5)
             os.close(cha)

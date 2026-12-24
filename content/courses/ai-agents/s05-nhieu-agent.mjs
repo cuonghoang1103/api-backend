@@ -164,39 +164,47 @@ const B2 = bai({
     h('1. The code', '1. Phần mã'),
     ma('python', MA['team.py'].ma, 'team.py'),
     hinh(`
-                         ┌──────────┐
-          the job  ────▶ │  leader  │ ────▶  the answer
-                         └──────────┘
-                      no tools of the depot
-              request │      │      │ request
-                      ▼      ▼      ▼
-          ┌───────────┐ ┌───────────┐ ┌───────────┐
-          │   scout   │ │ dispatcher│ │  cashier  │   each with an
-          └───────────┘ └───────────┘ └───────────┘   empty desk
-           looks up      looks up      looks up
-                         drivers,      refunds,
-                         plans         messages
-                      │      │      │
-                      ▼      ▼      ▼
-                 the same database, and the program writes:
-                 status, what has changed, answer
+ the job
+   │
+   ▼
+ leader      no tools of the depot
+   │
+   ├─ request ─▶ scout
+   │               looks things up
+   │
+   ├─ request ─▶ dispatcher
+   │               looks up,
+   │               drivers and plans
+   │
+   └─ request ─▶ cashier
+                   looks up,
+                   refunds, messages
+
+ each helper: an empty desk
+
+ back to the leader, by the program:
+   status, what has changed, answer
 `, `
-                         ┌──────────┐
-          đề bài   ────▶ │điều phối │ ────▶  câu trả lời
-                         └──────────┘
-                      không có tool nào của kho
-              lời nhờ │      │      │ lời nhờ
-                      ▼      ▼      ▼
-          ┌───────────┐ ┌───────────┐ ┌───────────┐
-          │  dò tin   │ │ xếp chuyến│ │  thu ngân │   mỗi bên một
-          └───────────┘ └───────────┘ └───────────┘   cái bàn trống
-           tra cứu       tra cứu       tra cứu
-                         tài xế,       hoàn cước,
-                         lịch hẹn      tin nhắn
-                      │      │      │
-                      ▼      ▼      ▼
-                 cùng một kho dữ liệu, và chương trình ghi:
-                 trạng thái, đã đổi gì, câu trả lời
+ đề bài
+   │
+   ▼
+ điều phối   không có tool nào của kho
+   │
+   ├─ lời nhờ ─▶ dò tin
+   │               tra cứu
+   │
+   ├─ lời nhờ ─▶ xếp chuyến
+   │               tra cứu,
+   │               tài xế và lịch hẹn
+   │
+   └─ lời nhờ ─▶ thu ngân
+                   tra cứu,
+                   hoàn cước, tin nhắn
+
+ mỗi cộng sự: một cái bàn trống
+
+ về lại điều phối, do chương trình ghi:
+   trạng thái, đã đổi gì, câu trả lời
 `),
     p('**We have not measured this team.** The match of Lesson 5.1 ran with a simpler version: the helpers returned only text, and there was no limit for the handovers. Haiku asked up to 20 times in one job. So the numbers of 5.1 say nothing about `team.py`.', '**Đội này chúng tôi chưa đo.** Trận đấu ở Bài 5.1 chạy bằng một bản đơn giản hơn: cộng sự chỉ trả lời bằng chữ, và không có giới hạn số lần nhờ. Haiku có lượt nhờ tới 20 lần. Vì vậy số đo ở 5.1 không nói gì về `team.py`.'),
     p('Four places are worth a second look:', 'Có bốn chỗ đáng nhìn kỹ:'),
@@ -469,21 +477,35 @@ print("at the end:", about("SM-1048", run["answer"])[0][:260])
 ` }, lenh: 'uv run follow.py' }),
     p('Each step is sensible, and nobody has made a mistake that one could point at. The scout: no hours in the rules. The dispatcher: not planned, as you asked. The leader: then the morning shift shall decide. The question was “may the afternoon count as after 17:00?”, and it was passed on three times instead of being answered. Whether that is **wrong** is for the company to say. If it is, the repair belongs neither into the leader nor into a helper but into `policy.md`: one line with the hours of the two slots.', 'Từng bước đều hợp lý, và không ai mắc lỗi nào để mà chỉ tay vào. Người dò tin: quy định không ghi giờ. Người xếp chuyến: chưa hẹn, đúng như anh dặn. Người điều phối: vậy để ca sáng quyết. Câu hỏi là “buổi chiều có tính là sau 17 giờ không?”, và nó được chuyền đi ba lần thay vì được trả lời. Như vậy có **sai** không thì công ty phải nói. Nếu là sai thì chỗ sửa không nằm ở người điều phối, cũng không ở cộng sự nào, mà ở `policy.md`: thêm một dòng ghi giờ của hai buổi.'),
     hinh(`
-   "May the afternoon count as after 17:00?"
+ "Does the afternoon count
+  as after 17:00?"
 
-   leader ──▶ scout        "no hours in the rules"        ──▶ back
-   leader ──▶ dispatcher   "no hours; not planned"        ──▶ back
-   leader ──▶ morning shift "please decide"
-                                     ▲
-              the hours stand nowhere: here is the hole
+ leader ─▶ scout
+        ◀─ "no hours in the rules"
+
+ leader ─▶ dispatcher
+        ◀─ "no hours; not planned"
+
+ leader ─▶ morning shift
+           "please decide"
+
+ The hours stand nowhere:
+ here is the hole.
 `, `
-   "Buổi chiều có tính là sau 17 giờ không?"
+ "Buổi chiều có tính là
+  sau 17 giờ không?"
 
-   điều phối ──▶ dò tin      "quy định không ghi giờ"      ──▶ trả lại
-   điều phối ──▶ xếp chuyến  "không ghi giờ; chưa hẹn"     ──▶ trả lại
-   điều phối ──▶ ca sáng     "nhờ quyết giúp"
-                                     ▲
-              giờ giấc không ghi ở đâu cả: lỗ hổng nằm ở đây
+ điều phối ─▶ dò tin
+           ◀─ "quy định không ghi giờ"
+
+ điều phối ─▶ xếp chuyến
+           ◀─ "không ghi giờ; chưa hẹn"
+
+ điều phối ─▶ ca sáng
+              "nhờ quyết giúp"
+
+ Giờ giấc không ghi ở đâu cả:
+ lỗ hổng nằm ở đây.
 `),
     h('3. From the wrong result backwards', '3. Đi ngược từ kết quả sai'),
     ol(['Which row in the database is wrong or missing? (Not: which sentence sounds strange.)', 'Dòng nào trong kho bị sai hoặc bị thiếu? (Không phải: câu nào nghe lạ.)'],

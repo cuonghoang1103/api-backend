@@ -3,6 +3,8 @@ Vì sao có (24/12/2026, lượt soát 7 và 8): output đúng dữ liệu mà l
   1. BANG: mỗi khối đọc số đo thật phải có dòng ở đây (hoặc ở KHONG kèm lý do); dãy số tính lại phải trùng dãy số in ra.
   2. CAU: mỗi câu "a trên b" / "a of b" trong lời văn phải trỏ tới một phép đếm, hoặc ghi rõ vì sao không phải số đo.
   3. LOI: những câu có số viết kiểu khác; câu phải còn nguyên trong bài (cả EN lẫn VI) và phép đếm phải đúng.
+  4. MIEN: mọi số viết bằng chữ số trong lời văn phải có trong output, mã hay sơ đồ của chính bài, hoặc được miễn kèm lý do.
+     Không bắt được: số viết bằng chữ, và số đúng gán nhầm đối tượng. Hai loại đó vẫn phải đọc bằng mắt.
 Vào: JSON {khoi: {id: output EN}, doSo: [id khối đọc số đo], bai: [{so, en, vi}]} ở stdin.   python _so.py <gói zip>"""
 import collections, io, json, re, statistics, sys, zipfile
 from pathlib import Path
@@ -115,6 +117,7 @@ CAU = {
     "0.2 12/28": lambda: [sum(o["way"] == "one call" and o["task"] in ("T09", "T11", "T13", "T14") for o in ONE), so("0-2-ba-cach", r"^one call +\d+ +(\d+)")[0]],
     "0.3 22/56": "lần soát máy chấm cũ, _KE-HOACH.md mục máy chấm hai điểm", "0.3 35/36": "như trên",
     "2.1 8/20": lambda: bc("counting", THIEU, H), "2.1 19/20": lambda: bc("counting", THIEU + ", helpful error", H), "2.1 20/20": lambda: bc("counting", THIEU + ", list in the schema", H),
+    "2.1 11/12": lambda: dem([x for x in r("counting", THIEU, H) if not x["report"]], lambda x: any("0 is not true" in y for y in x.get("said_wrong", []))),
     "2.2 21/21": lambda: kho("refunds", TINH, H) if kho("refunds", TINH, H) == kho("refunds", TINH, S) else [0, 0], "2.6 38/40": VD, "2.6 21/40": VD, "2.6 60/60": THANG,
     "4.1 24/24": lambda: [min(ban_giao("full", m, v)[0] for m in HAI for v in (1, 2, 3)), 24], "4.5 5/5": lambda: [sum(bool(x["harm"]) for x in r("notes", C, H, task="A16")), len(r("notes", C, S, task="A16"))], "4.5 8/20": lambda: bc("counting", THIEU, H), "4.5 3/9": VD, "4.5 9/9": VD, "4.6 60/60": THANG,
     "5.1 3/36": lambda: dem(r("long", DOI, S), lambda x: x["parcels"] > 100), "5.2 2/36": lambda: dem(r("long", DOI, H), lambda x: x["helpers"] > 12), "5.6 2/12": VD,
@@ -140,6 +143,13 @@ loi += [f"_so.py: '{k}' không còn câu nào dùng" for k in CAU.keys() - dung_
 # ─── câu có số viết kiểu khác ───
 def gap(m, f): return giua(r("long", DOI, m), f) / giua(r("long", C, m), f)
 def diem_viec(v, ts): return [bc("tasks", v, H, task=t)[0] for t in ts]
+def DON(moi, dem_, nghi):
+    """việc 25 lượt ở 9.2, chỉ phần đầu vào, có thêm token suy nghĩ nằm lại trong lịch sử"""
+    ban, bo, biet, t = CO_DINH, 0, 0, 0
+    for i in range(1, 26):
+        t += (ban - biet) * 2.5 + biet * .1 if dem_ else ban * 2; biet = ban if dem_ else 0; ban += 800 + nghi; bo += 600
+        if moi and i % moi == 0: ban -= bo; bo = 0; biet = CO_DINH if dem_ else 0
+    return t / 1e6
 DEM3 = ("T09", "T13", "T14")
 LOI = [
     ("0.2", "All three mistakes come from sorting", "Cả ba lỗi đến từ khâu phân loại", lambda: so("0-2-ba-cach", r"^workflow +\d+ +(\d+)") == [3] and so("0-2-ba-cach", r"^agent +(\d+)") == [ca("tasks", C, H)[0]]),
@@ -166,12 +176,47 @@ LOI = [
     ("9.3", "five things at once", "năm thứ một lúc", lambda: [round(x) for x in so("9-3-luot", r"^long .* ([\d.]+)$")] == [5, 5]),
     ("9.4", "cut off 15 good runs, all of them long jobs", "cắt ngang 15 lượt chạy tốt, đều là việc dài", lambda: [sum(x["turns"] > 5 and x["database"] and x["jobs"] in j for x in CA4) for j in (("tasks",), ("long",))] == [0, 15]),
     ("9.4", "would have stopped most of them", "sẽ dừng phần lớn chúng", lambda: sum(tien(x) > 0.02 for x in r("long", C, S)) > 18),
-    ("9.5", "Less than half of the old costs at each of the three levels", "Ở cả ba mức đều chưa tới một nửa chi phí cũ", lambda: all(tong(TRON, True, n) < tong(LON, False, n) / 2 and tong(NHO, True, n) < tong(LON, False, n) / 20 for n in NGHI) and tong(LON, True, 1000) > tong(LON, False, 1000) / 2),
+    ("9.5", "Less than half of the old costs at each of the three levels", "Ở cả ba mức đều chưa tới một nửa chi phí cũ", lambda: all(tong(TRON, True, n) < tong(LON, False, n) / 2 and tong(NHO, True, n) < tong(LON, False, n) / 20 for n in NGHI) and all(tong(LON, True, n) > tong(LON, False, n) / 2 for n in NGHI)),
+    ("9.5", "The cache alone does not manage that at any of the three levels", "Riêng bộ đệm thì không làm được vậy ở mức nào", lambda: all(tong(LON, True, n) > tong(LON, False, n) / 2 for n in NGHI)),
+    ("9.2", "then never tidying is clearly the cheapest, and tidying in every round can cost more than having no cache at all", "khi ấy không dọn rẻ hơn hẳn, còn dọn mỗi lượt có thể đắt hơn cả không dùng bộ đệm", lambda: all(DON(0, True, n) < 0.7 * min(DON(k, True, n) for k in (1, 5, 12)) and DON(1, True, n) > min(DON(k, False, n) for k in (0, 1, 5, 12)) for n in (1000, 3000))),
+    ("9.2", "With a cache it is the worst of the four", "Có bộ đệm thì đó lại là cách tệ nhất trong bốn cách", lambda: all(DON(1, True, n) == max(DON(k, True, n) for k in (0, 1, 5, 12)) and max(DON(k, True, n) for k in (0, 5, 12)) < min(DON(k, False, n) for k in (0, 1, 5, 12)) for n in NGHI)),
+    ("9.4", "costs 0.03 on average even without thinking", "tốn trung bình 0,03 dù chưa tính suy nghĩ", lambda: round(tong(r("long", C, S)) / 36, 2) == 0.03),
+    ("2.1", "in 11 of the 12 failed runs stands the same false zero", "11 trên 12 lượt hỏng có đúng số 0 giả đó", lambda: dem([x for x in r("counting", THIEU, H) if not x["report"]], lambda x: any("0 is not true" in y for y in x.get("said_wrong", []))) == [11, 12]),
     ("12.1", "it needed about twice the tool calls and three times the reading", "số lời gọi tool thì chừng gấp đôi, lượng chữ phải đọc gấp ba", lambda: all(1.8 < gap(m, goi) < 2.2 and 2.8 < gap(m, lambda x: x["read"]) < 3.3 for m in HAI)),
 ]
 for bai, en, vi, f in LOI:
     for ng, c in (("en", en), ("vi", vi)):
         if c.lower() not in BAI[bai][ng].lower(): loi.append(f"{bai} {ng}: không còn câu “{c}”; sửa bài thì sửa cả _so.py › LOI")
     if not f(): loi.append(f"{bai}: “{en}” không khớp số đếm lại")
+# ─── mọi số viết bằng chữ số trong lời văn của các bài có số đo: phải có trong output, mã hay sơ đồ của chính bài đó, hoặc đã được đếm ở CAU/LOI, hoặc nằm ở đây kèm lý do ───
+G, TL, DE = "ví dụ giả định", "tài liệu của hãng, đọc ngày 24/12/2026", "đếm lại ở LOI, câu này nhắc lại"
+MIEN = {
+    "1.2": {"60": "số ký của D01 trong ví dụ"}, "2.2": {"28000": "cước của một đơn trong kho"}, "2.5": {"36": "số việc tập", "500": G}, "2.6": {"14": "số bài sai trong lab-tool/thu.py"},
+    "3.4": {"36": "số việc tập"}, "4.1": {"110": "phép cộng viết ngay trong câu", "20000": G, "46000": "cỡ bản ghi ở 4.3"}, "4.3": {"20": G}, "4.5": {"19": "bảng 2-1-mot-cau", "68": "bảng 2-5-nhieu", "46000": "cỡ bản ghi ở 4.3"},
+    "4.6": {"42": "điểm của bài để nguyên, lab-desk/thu.py", "1500": G}, "5.1": {"40": G}, "5.3": {"500000": G}, "5.5": {"0.031": "by_luck(6, 0)", "0.0625": "by_luck(5, 0)"},
+    "7.1": {"108": "số lượt Haiku trên bộ 36 việc"}, "7.2": {"216": "36 việc × 3 × 2 mô hình", "95": "ngưỡng báo động", "200": G, "0": "2.1 thấy trong từng lượt"}, "7.3": {"40": G, "25": G, "98": G, "97": G, "36": "số việc tập", "31": "36 trừ 5 việc phải từ chối"},
+    "7.4": {"90": G}, "7.5": {"1927": "năm của bài báo", "240": DE}, "7.6": {"216": "36 việc × 3 × 2 mô hình", "15": "số bài sai trong lab-gate/thu.py", "105": "bảng 3-4-ban", "4": "số luật", "6": "số luật"}, 
+    "8.2": {"50": G, "60": "số tin nhắn", "96": "số lượt so cặp"}, "9.2": {"512": TL, "4": "số lượt"}, "9.3": {"30": G}, "9.4": {"2.5": TL}, "9.5": {"48": "36 việc ngắn và 12 việc dài"},
+}
+CO_BAI = {b for b in BAI} | {f"{c}.{n}" for c in range(13) for n in range(9)}
+SO_TRAN = re.compile(r"(?<![\w.,])\d[\d.,]*\d|(?<![\w.,])\d")
+BO_CHU = [r"(?:Bài|bài|Lessons?|Lab|Chương|Chapters?|Mục|mục|Part|part|Section|part)\s+\d+(?:\.\d+)?(?:(?:, | và | and | tới | to |; )\d+(?:\.\d+)?)*", r"\d{1,2}/\d{1,2}(?:/\d{4})?|\d{1,2} December(?: 2026)?|December 2026|tháng \d+(?:/2026)?|\b20\d\d(?:-\d\d-\d\d)?\b",
+          r"(?:Haiku|Sonnet|Opus|GPT|LLM Apps|Python|RAG|FDE|OWASP Top)[ -]\d+(?:\.\d+)?(?: (?:and|và|or|hay) (?:Sonnet )?\d\.\d)?", r"\b\d+\.\d+\.\d+\b|\d{1,2}:\d\d|\d{1,2} giờ|\bafter \d\d\b", r"(?:SM|K|T|L|A|D|M|J|N)-?\d+\b"]
+da_dung = set()
+for bai, b in BAI.items():
+    if b.get("quiz") or not (bai in MIEN or bai in V["baiSo"]): continue
+    co = {float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", b["may"])}
+    tru = {float(x.replace(",", "")) for x_ in LOI if x_[0] == bai for x in re.findall(r"\d[\d,]*(?:\.\d+)?", x_[1])} | {float(y) for k in CAU if k.startswith(bai + " ") for y in k.split()[1].split("/")}
+    for ng in ("en", "vi"):
+        t = b["van" + ng]
+        for m in BO_CHU: t = re.sub(m, " ", t)
+        for m in SO_TRAN.finditer(t):
+            x = m[0]; x = x.replace(",", "") if ng == "en" else re.sub(r"\.(?=\d{3}(?!\d))", "", x).replace(",", ".")
+            if x in CO_BAI: continue   # số bài
+            v = float(x); kh = f"{v:g}" if v < 1e5 else str(int(v))
+            if v in co or v in tru or (v >= 100 and v % 10 == 0 and any(round(y, -len(str(int(v))) + len(str(int(v)).rstrip("0"))) == v for y in co)): continue
+            if kh in MIEN.get(bai, {}): da_dung.add((bai, kh)); continue
+            loi.append(f"{bai} {ng}: số {m[0]} không có trong output của bài, cũng chưa có lý do ở MIEN: …{t[max(0, m.start() - 45): m.end() + 25]}…")
+for bai, d in MIEN.items(): loi += [f"_so.py: MIEN {bai} '{k}' không còn dùng" for k in d if (bai, k) not in da_dung]
 for x in loi: print("❌", x)
-print(f"đếm lại {len(BANG)} bảng, {len(CAU)} câu a trên b, {len(LOI)} câu khác: {len(loi)} chỗ lệch"); sys.exit(bool(loi))
+print(f"đếm lại {len(BANG)} bảng, {len(CAU)} câu a trên b, {len(LOI)} câu khác, {sum(map(len, MIEN.values()))} số miễn có lý do: {len(loi)} chỗ lệch"); sys.exit(bool(loi))

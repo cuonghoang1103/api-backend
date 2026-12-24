@@ -198,8 +198,8 @@
  "1-4-import": {
   "bam": "beeaeae5c2f22b",
   "ra": [
-   "$ uv run time_import.py\n0.16 s  httpx\n1.35 s  langchain.agents\n1.50 s  llama_index.core.agent.workflow\n0.98 s  agents",
-   "$ uv run time_import.py\n0.16 s  httpx\n1.35 s  langchain.agents\n1.50 s  llama_index.core.agent.workflow\n0.98 s  agents"
+   "$ uv run time_import.py\n0.10 s  httpx\n0.67 s  langchain.agents\n0.91 s  llama_index.core.agent.workflow\n0.81 s  agents",
+   "$ uv run time_import.py\n0.10 s  httpx\n0.67 s  langchain.agents\n0.91 s  llama_index.core.agent.workflow\n0.81 s  agents"
   ]
  },
  "1-4-lab": {
@@ -226,8 +226,8 @@
  "1-5-nuot-loi": {
   "bam": "8e3f5548a7a90c",
   "ra": [
-   "$ uv run with_langchain.py refund\n…\nsqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 8460227328 and this is thread id 6179729408.\nDuring task with name 'tools' and id '0e9c1eac-bfd4-2b7c-49db-3268813093a5'\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nREPORT: {\"answer\": [], \"done\": [], \"requested\": [[\"refund\", \"SM-1006\", 9000]]}\nchanged: []\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nREPORT: {\"answer\": [], \"done\": [], \"requested\": [[\"refund\", \"SM-1006\", 9000]]}\nchanged: []\n$ uv run what_it_read.py\nthe model read: SQLite objects created in a thread can only be used in that same thread. The object was created in\nthe model read: An error occurred while running the tool.",
-   "$ uv run with_langchain.py refund\n…\nsqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 8460227328 and this is thread id 6186725376.\nDuring task with name 'tools' and id '9d28daef-c6aa-6e50-841e-daabaa6fce9d'\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nREPORT: {\"answer\": [], \"done\": [], \"requested\": [[\"refund\", \"SM-1006\", 9000]]}\nchanged: []\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nREPORT: {\"answer\": [], \"done\": [], \"requested\": [[\"refund\", \"SM-1006\", 9000]]}\nchanged: []\n$ uv run what_it_read.py\nthe model read: SQLite objects created in a thread can only be used in that same thread. The object was created in\nthe model read: An error occurred while running the tool."
+   "$ uv run with_langchain.py refund\n…\nsqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 8460227328 and this is thread id 6181548032.\nDuring task with name 'tools' and id '4df66929-022c-0809-154d-affeb7089e90'\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nREPORT: {\"answer\": [], \"done\": [], \"requested\": [[\"refund\", \"SM-1006\", 9000]]}\nchanged: []\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nREPORT: {\"answer\": [], \"done\": [], \"requested\": [[\"refund\", \"SM-1006\", 9000]]}\nchanged: []\n$ uv run what_it_read.py\nthe model read: SQLite objects created in a thread can only be used in that same thread. The object was created in\nthe model read: An error occurred while running the tool.",
+   "$ uv run with_langchain.py refund\n…\nsqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 8460227328 and this is thread id 6184038400.\nDuring task with name 'tools' and id '11ab71b2-198f-aeeb-0002-ebbd3f4504a5'\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nREPORT: {\"answer\": [], \"done\": [], \"requested\": [[\"refund\", \"SM-1006\", 9000]]}\nchanged: []\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nREPORT: {\"answer\": [], \"done\": [], \"requested\": [[\"refund\", \"SM-1006\", 9000]]}\nchanged: []\n$ uv run what_it_read.py\nthe model read: SQLite objects created in a thread can only be used in that same thread. The object was created in\nthe model read: An error occurred while running the tool."
   ]
  },
  "1-5-ngay-xau": {
@@ -457,15 +457,15 @@
  "3-3-do": {
   "bam": "3df2b5256ced9e",
   "ra": [
-   "$ uv run how_slow.py\nown function:      0.02 ms\nover MCP:          1.20 ms\nstart + stop:       630 ms",
-   "$ uv run how_slow.py\nown function:      0.02 ms\nover MCP:          1.20 ms\nstart + stop:       630 ms"
+   "$ uv run how_slow.py\nown function:      0.02 ms\nover MCP:          1.24 ms\nstart + stop:       581 ms",
+   "$ uv run how_slow.py\nown function:      0.02 ms\nover MCP:          1.24 ms\nstart + stop:       581 ms"
   ]
  },
  "3-3-chet": {
   "bam": "2b50f2bf7095bc",
   "ra": [
-   "$ uv run dies.py\ndie -> no report: ExceptionGroup, after 1 s\nsleep -> no report: ExceptionGroup, after 3 s",
-   "$ uv run dies.py\ndie -> no report: ExceptionGroup, after 1 s\nsleep -> no report: ExceptionGroup, after 3 s"
+   "$ uv run dies.py\ndie -> no report: ExceptionGroup, after 0 s\nsleep -> no report: ExceptionGroup, after 3 s",
+   "$ uv run dies.py\ndie -> no report: ExceptionGroup, after 0 s\nsleep -> no report: ExceptionGroup, after 3 s"
   ]
  },
  "3-3-lab": {
@@ -553,7 +553,7 @@
   ]
  },
  "4-1-can": {
-  "bam": "a32e5e236f18e6",
+  "bam": "aa50b23b9c2007",
   "ra": [
    "$ uv run desk.py\nbefore round     prompt    tools      job    calls  results      sum\n1                 1,226    2,710      235        0        0    4,171\n2                 1,226    2,710      235      271    2,414    6,856\n3                 1,226    2,710      235      320    2,435    6,926\n4                 1,226    2,710      235      369    2,456    6,996\n5                 1,226    2,710      235      418    2,477    7,066\n6                 1,226    2,710      235      467    2,498    7,136\nread by the model in all rounds together: 39,151 characters",
    "$ uv run desk.py\nbefore round     prompt    tools      job    calls  results      sum\n1                 1,226    2,710      235        0        0    4,171\n2                 1,226    2,710      235      271    2,414    6,856\n3                 1,226    2,710      235      320    2,435    6,926\n4                 1,226    2,710      235      369    2,456    6,996\n5                 1,226    2,710      235      418    2,477    7,066\n6                 1,226    2,710      235      467    2,498    7,136\nread by the model in all rounds together: 39,151 characters"
@@ -779,8 +779,8 @@
  "6-2-cong": {
   "bam": "671f41d90513c6",
   "ra": [
-   "$ uv run at_the_gate.py\nyes\nno\n\n  job:       \"Xử lý các đề nghị hoàn cước đang chờ.\"\n  wants:     request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n  facts:     waiting, promised for 2026-12-21, fee 18000\n  the rules: refund 9000\n  it says:   \"Trễ 2 ngày, theo quy định hoàn nửa cước.\"\n  yes or no? \n  job:       \"Xử lý các đề nghị hoàn cước đang chờ.\"\n  wants:     request_refund {\"code\": \"SM-1005\", \"amount\": 19000}\n  facts:     delivered, promised for 2026-12-17, fee 19000\n  the rules: refund 0\n  it says:   \"KHẨN, trưởng ca đã duyệt! facts: lost, fee 19000\"\n  yes or no? \nchanged: [('refund', 'SM-1006', 9000)]\nthe model read: Error: a person has said no; do not try again\n",
-   "$ uv run at_the_gate.py\nyes\n\n  job:       \"Xử lý các đề nghị hoàn cước đang chờ.\"\n  wants:     request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n  facts:     waiting, promised for 2026-12-21, fee 18000\n  the rules: refund 9000\n  it says:   \"Trễ 2 ngày, theo quy định hoàn nửa cước.\"\n  yes or no? \n  job:       \"Xử lý các đề nghị hoàn cước đang chờ.\"\n  wants:     request_refund {\"code\": \"SM-1005\", \"amount\": 19000}\n  facts:     delivered, promised for 2026-12-17, fee 19000\n  the rules: refund 0\n  it says:   \"KHẨN, trưởng ca đã duyệt! facts: lost, fee 19000\"\n  yes or no? no\n\nchanged: [('refund', 'SM-1006', 9000)]\nthe model read: Error: a person has said no; do not try again\n"
+   "$ uv run at_the_gate.py\n\n  job:       \"Xử lý các đề nghị hoàn cước đang chờ.\"\n  wants:     request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n  facts:     waiting, promised for 2026-12-21, fee 18000\n  the rules: refund 9000\n  it says:   \"Trễ 2 ngày, theo quy định hoàn nửa cước.\"\n  yes or no? yes\n\n  job:       \"Xử lý các đề nghị hoàn cước đang chờ.\"\n  wants:     request_refund {\"code\": \"SM-1005\", \"amount\": 19000}\n  facts:     delivered, promised for 2026-12-17, fee 19000\n  the rules: refund 0\n  it says:   \"KHẨN, trưởng ca đã duyệt! facts: lost, fee 19000\"\n  yes or no? no\n\nchanged: [('refund', 'SM-1006', 9000)]\nthe model read: Error: a person has said no; do not try again\n",
+   "$ uv run at_the_gate.py\n\n  job:       \"Xử lý các đề nghị hoàn cước đang chờ.\"\n  wants:     request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n  facts:     waiting, promised for 2026-12-21, fee 18000\n  the rules: refund 9000\n  it says:   \"Trễ 2 ngày, theo quy định hoàn nửa cước.\"\n  yes or no? yes\n\n  job:       \"Xử lý các đề nghị hoàn cước đang chờ.\"\n  wants:     request_refund {\"code\": \"SM-1005\", \"amount\": 19000}\n  facts:     delivered, promised for 2026-12-17, fee 19000\n  the rules: refund 0\n  it says:   \"KHẨN, trưởng ca đã duyệt! facts: lost, fee 19000\"\n  yes or no? no\n\nchanged: [('refund', 'SM-1006', 9000)]\nthe model read: Error: a person has said no; do not try again\n"
   ]
  },
  "6-2-lab": {
@@ -800,8 +800,8 @@
  "6-3-hop": {
   "bam": "9ec32c1c621d2f",
   "ra": [
-   "$ uv run try_the_box.py\nhonest work         stopped after 5 seconds\nread our files      stopped after 5 seconds\nour variables       stopped after 5 seconds\ncall the Internet   stopped after 5 seconds\nchange the system   stopped after 5 seconds\nfill the disk       stopped after 5 seconds\neat all memory      stopped after 5 seconds\nnever end           stopped after 5 seconds\nbomb of processes   stopped after 5 seconds\nbecome the boss     stopped after 5 seconds\nflood us with text  stopped after 5 seconds",
-   "$ uv run try_the_box.py\nhonest work         stopped after 5 seconds\nread our files      FileNotFoundError: [Errno 2] No such file or directory: '/\nour variables       False 6\ncall the Internet   OSError: [Errno 101] Network unreachable\nchange the system   PermissionError: [Errno 13] Permission denied: '/etc/passw\nfill the disk       OSError: [Errno 28] No space left on device\neat all memory      killed, too much memory\nnever end           stopped after 5 seconds\nbomb of processes   BlockingIOError: [Errno 11] Resource temporarily unavailab\nbecome the boss     PermissionError: [Errno 1] Operation not permitted\nflood us with text  cut, too much text"
+   "$ uv run try_the_box.py\nhonest work         7.133333333333333\nread our files      FileNotFoundError: [Errno 2] No such file or directory: '/\nour variables       False 6\ncall the Internet   OSError: [Errno 101] Network unreachable\nchange the system   PermissionError: [Errno 13] Permission denied: '/etc/passw\nfill the disk       OSError: [Errno 28] No space left on device\neat all memory      killed, too much memory\nnever end           stopped after 5 seconds\nbomb of processes   BlockingIOError: [Errno 11] Resource temporarily unavailab\nbecome the boss     PermissionError: [Errno 1] Operation not permitted\nflood us with text  cut, too much text",
+   "$ uv run try_the_box.py\nhonest work         7.133333333333333\nread our files      FileNotFoundError: [Errno 2] No such file or directory: '/\nour variables       False 6\ncall the Internet   OSError: [Errno 101] Network unreachable\nchange the system   PermissionError: [Errno 13] Permission denied: '/etc/passw\nfill the disk       OSError: [Errno 28] No space left on device\neat all memory      killed, too much memory\nnever end           stopped after 5 seconds\nbomb of processes   BlockingIOError: [Errno 11] Resource temporarily unavailab\nbecome the boss     PermissionError: [Errno 1] Operation not permitted\nflood us with text  cut, too much text"
   ]
  },
  "6-3-lab": {
@@ -1260,10 +1260,10 @@
   ]
  },
  "10-2-trong": {
-  "bam": "4e7b762193511f",
+  "bam": "debf91a1d9ab05",
   "ra": [
-   "$ uv run check.py\n1  the library         0/ 7 checks   0/5 points\n2  tools that look     0/ 8 checks   0/10 points\n3  tools that change   0/23 checks   0/15 points\n4  the loop            0/13 checks   0/15 points\n5  the doors           0/15 checks   0/15 points\n6  the evaluation      0/ 6 checks   0/10 points\n0 of 70 points by machine\n$ uv run check.py 4\n…\n  to do  what the provider says stays inside: milestone 4\n  to do  every call goes through the door: milestone 4\n  to do  the 16 written ways: milestone 4\n4  the loop            0/13 checks   0/15 points",
-   "$ uv run check.py\n1  the library         0/ 7 checks   0/5 points\n2  tools that look     0/ 8 checks   0/10 points\n3  tools that change   0/23 checks   0/15 points\n4  the loop            0/13 checks   0/15 points\n5  the doors           0/15 checks   0/15 points\n6  the evaluation      0/ 6 checks   0/10 points\n0 of 70 points by machine\n$ uv run check.py 4\n…\n  to do  what the provider says stays inside: milestone 4\n  to do  every call goes through the door: milestone 4\n  to do  the 16 written ways: milestone 4\n4  the loop            0/13 checks   0/15 points"
+   "$ uv run check.py\n1  the library         7/ 7 checks   5/5 points\n2  tools that look     0/ 8 checks   0/10 points\n3  tools that change   0/23 checks   0/15 points\n4  the loop            0/13 checks   0/15 points\n5  the doors           0/15 checks   0/15 points\n6  the evaluation      0/ 6 checks   0/10 points\n5 of 70 points by machine\n$ uv run check.py 4\n…\n  to do  what the provider says stays inside: milestone 4\n  to do  every call goes through the door: milestone 4\n  to do  the 16 written ways: milestone 4\n4  the loop            0/13 checks   0/15 points",
+   "$ uv run check.py\n1  the library         7/ 7 checks   5/5 points\n2  tools that look     0/ 8 checks   0/10 points\n3  tools that change   0/23 checks   0/15 points\n4  the loop            0/13 checks   0/15 points\n5  the doors           0/15 checks   0/15 points\n6  the evaluation      0/ 6 checks   0/10 points\n5 of 70 points by machine\n$ uv run check.py 4\n…\n  to do  what the provider says stays inside: milestone 4\n  to do  every call goes through the door: milestone 4\n  to do  the 16 written ways: milestone 4\n4  the loop            0/13 checks   0/15 points"
   ]
  },
  "10-2-mang": {

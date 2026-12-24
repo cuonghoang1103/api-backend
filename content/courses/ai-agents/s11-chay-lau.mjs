@@ -249,21 +249,29 @@ for name, door in (("two commits", commits_early), ("one commit", use)):
 ` }, an: ['job.py'], lenh: 'uv run the_gap.py' }),
     p(`**${lay('11-2-khe', /two commits: .*twice: (\d+)/)} lines out of ${lay('11-2-khe', /two commits: (\d+) lines/)}.** That is the whole gap: from “the refund is saved” to “the diary knows it”. In a test you will hardly ever hit it. With a thousand runs a day and one restart in between, you will, and the customer finds it before you do. With one commit there is no such line, because there is no moment at which only one of the two is true.`, `**${lay('11-2-khe', /two commits: .*twice: (\d+)/)} dòng trong ${lay('11-2-khe', /two commits: (\d+) lines/)}.** Cả khe hở chỉ có vậy: từ lúc “đề nghị đã lưu” tới lúc “nhật ký biết điều đó”. Chạy thử thì hầu như không bao giờ trúng. Với một nghìn lượt mỗi ngày và một lần khởi động lại ở giữa, bạn sẽ trúng, và khách phát hiện trước bạn. Dùng một commit thì không có dòng nào như vậy, vì không có lúc nào mà chỉ một trong hai điều là thật.`),
     hinh(`
-   two commits      refund ──commit── ✗ power fails ──✗ diary
-                    after the restart: the diary knows nothing
-                    ──▶ refund again: twice
+ two commits
+   refund ── commit
+      ✗ the power fails
+   diary: never written
+   after the restart it is missing
+   ──▶ refund again: twice
 
-   one commit       refund ─┐
-                    diary  ─┴─commit   ✗ before: neither is there
-                                       ✗ after:  both are there
+ one commit
+   refund + diary ── commit
+      ✗ before: neither is there
+      ✗ after:  both are there
 `, `
-   hai commit       hoàn cước ──commit── ✗ mất điện ──✗ nhật ký
-                    bật lại: nhật ký không hay biết gì
-                    ──▶ hoàn lần nữa: hai lần
+ hai commit
+   hoàn cước ── commit
+      ✗ mất điện
+   nhật ký: chưa kịp ghi
+   bật lại thì không hay biết gì
+   ──▶ hoàn lần nữa: hai lần
 
-   một commit       hoàn cước ─┐
-                    nhật ký   ─┴─commit   ✗ trước đó: chưa có gì cả
-                                          ✗ sau đó:   có đủ cả hai
+ một commit
+   hoàn cước + nhật ký ── commit
+      ✗ trước đó: chưa có gì cả
+      ✗ sau đó:   có đủ cả hai
 `),
     h('2. Two starts at the same time', '2. Hai lần bật cùng lúc'),
     p('A supervisor thinks that the program is dead and starts a second one. But the first was only slow. Now two loops work on the same run (again with `job.py`).', 'Chương trình canh gác tưởng tiến trình đã chết nên bật cái thứ hai. Nhưng cái thứ nhất chỉ chậm thôi. Giờ có hai vòng lặp cùng làm một việc (vẫn dùng `job.py`).'),

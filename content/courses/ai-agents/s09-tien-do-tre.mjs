@@ -15,7 +15,7 @@ const B1 = bai({
     h('1. Four kinds of tokens', '1. Bốn loại token'),
     p('Prices for a million tokens in dollars, from the [price list of the maker](https://platform.claude.com/docs/en/about-claude/pricing), read on 24 December 2026:', 'Giá cho một triệu token, tính bằng đô la, theo [bảng giá của hãng](https://platform.claude.com/docs/en/about-claude/pricing), đọc ngày 24/12/2026:'),
     bang([['', ''], ['new', 'mới'], ['written to the cache (5 minutes)', 'ghi vào bộ đệm (5 phút)'], ['read from the cache', 'đọc từ bộ đệm'], ['out', 'ra']],
-      ['Haiku 5.5', '0.10', '0.125', '0.01', '0.50'], ['Sonnet 5.6', '2', '2.50', '0.10', '10'], ['Opus 5.6', '4', '5', '0.20', '20']),
+      ['Haiku 5.5', ['0.10', '0,10'], ['0.125', '0,125'], ['0.01', '0,01'], ['0.50', '0,50']], ['Sonnet 5.6', '2', ['2.50', '2,50'], ['0.10', '0,10'], '10'], ['Opus 5.6', '4', '5', ['0.20', '0,20'], '20']),
     p('(Haiku 5.5 up to 100,000 tokens in one request; above that it costs five times as much.) An answer reports each kind in a field of its own, and here is a trap that has already falsified many a statistic: **`input_tokens` is only the new part.** What came from the cache stands in `cache_read_input_tokens`, what was put into it in `cache_creation_input_tokens`. Whoever logs only `input_tokens` sees the costs fall wonderfully as soon as the cache is switched on.', '(Haiku 5.5 là giá cho yêu cầu không quá 100.000 token; quá mức đó thì đắt gấp năm.) Câu trả lời báo mỗi loại ở một trường riêng, và ở đây có cái bẫy đã làm sai không ít bảng thống kê: **`input_tokens` chỉ là phần mới.** Phần lấy từ bộ đệm nằm ở `cache_read_input_tokens`, phần được cất vào đó nằm ở `cache_creation_input_tokens`. Ai chỉ ghi `input_tokens` sẽ thấy chi phí giảm một cách kỳ diệu ngay khi bật bộ đệm.'),
     ma('python', MA['bill.py'].ma, 'bill.py'),
     h('2. One run, round by round', '2. Một lượt chạy, từng lượt một'),
@@ -134,25 +134,40 @@ for jobs in ("tasks", "long"):
         print(line)
 ` }, lenh: 'uv run with_cache.py' }),
     hinh(`
-             read from the cache                    written to it
-   round 1                                          [tools│prompt│job]
-   round 2   [tools│prompt│job]                     [call│result]
-   round 3   [tools│prompt│job│call│result]         [call│result]
-             └── the longer this part, the greater the saving
+ T tools  P prompt  J job  c calls
+ r results     ░ read   █ written
 
-   with a clock in the prompt:
-   round 3   [tools]                                [PROMPT│job│call│...
-                                                    everything once more
+ round 1   T P J
+           █ █ █
+ round 2   T P J c r
+           ░ ░ ░ █ █
+ round 3   T P J c r c r
+           ░ ░ ░ ░ ░ █ █
+
+ the more ░, the greater the saving
+
+ with a clock in the prompt:
+ round 3   T P J c r c r
+           █ █ █ █ █ █ █
+           nothing is found again
 `, `
-             đọc từ bộ đệm                          ghi vào bộ đệm
-   lượt 1                                           [tool│lời dặn│đề bài]
-   lượt 2    [tool│lời dặn│đề bài]                  [gọi│kết quả]
-   lượt 3    [tool│lời dặn│đề bài│gọi│kết quả]      [gọi│kết quả]
-             └── phần này càng dài thì càng tiết kiệm
+ T tool  P lời dặn  J đề bài
+ c lời gọi  r kết quả
+ ░ đọc từ bộ đệm    █ ghi vào
 
-   có đồng hồ trong lời dặn:
-   lượt 3    [tool]                                 [LỜI DẶN│đề bài│gọi│...
-                                                    ghi lại hết lần nữa
+ lượt 1    T P J
+           █ █ █
+ lượt 2    T P J c r
+           ░ ░ ░ █ █
+ lượt 3    T P J c r c r
+           ░ ░ ░ ░ ░ █ █
+
+ càng nhiều ░ thì càng tiết kiệm
+
+ có đồng hồ trong lời dặn:
+ lượt 3    T P J c r c r
+           █ █ █ █ █ █ █
+           không tìm lại được gì
 `),
     p('Between a twelfth and a half, for one line. It depends on how long the model thinks: thinking is paid for as output, and the cache does not touch it. (0, 1,000 and 3,000 are assumptions.) What holds at every level: it always saves something, more in long jobs than in short ones, and your own `usage` tells you how much. Writing costs a quarter more than ordinary input, so the cache is worth it from the first time that the text is read again within five minutes. A run of a single round would become dearer. (Another saving is not in the table: prompt and tools are the same for **all** jobs. If the next job comes within five minutes, it reads them from the cache too, provided a second mark stands behind them.)', 'Từ một phần mười hai tới một nửa, chỉ nhờ một dòng. Bao nhiêu còn tuỳ mô hình suy nghĩ dài hay ngắn: suy nghĩ tính tiền như đầu ra, và bộ đệm không giảm được phần đó. (0, 1.000 và 3.000 là giả định.) Điều đúng ở mọi mức: lúc nào cũng tiết kiệm được, việc dài được nhiều hơn việc ngắn, và `usage` của chính bạn cho biết là bao nhiêu. Ghi vào bộ đệm đắt hơn đầu vào thường một phần tư, nên bộ đệm có lời ngay từ lần đầu đoạn chữ được đọc lại trong vòng năm phút. Lượt chạy chỉ có một vòng thì lại đắt lên. (Còn một khoản tiết kiệm không có trong bảng: lời dặn và tool giống nhau ở **mọi** việc. Nếu việc tiếp theo tới trong vòng năm phút thì nó cũng đọc chúng từ bộ đệm, miễn là có một dấu thứ hai đặt ngay sau chúng.)'),
     p('Three conditions: the beginning must be **identical** character by character; it must have a minimum length (512 tokens with the three models of our table); and it must be used again soon (5 minutes, or 1 hour for double the input price). From its mark the cache looks back at most 20 places for something that has been stored; with the API of Claude itself a group of calls made at the same time counts as **one** place, on other platforms this may differ. So put a second mark behind the prompt: then at least that part is always found. The order in the request is: tools, prompt, conversation. Whoever changes something in front loses everything behind it:', 'Ba điều kiện: phần mở đầu phải **giống hệt** từng ký tự; phải dài tối thiểu (512 token với ba mô hình trong bảng của ta); và phải được dùng lại sớm (5 phút, hoặc 1 giờ với giá gấp đôi đầu vào). Từ chỗ đặt dấu, bộ đệm chỉ dò ngược tối đa 20 chỗ để tìm phần đã cất; với API của chính Claude thì một nhóm lời gọi cùng lúc tính là **một** chỗ, ở nền tảng khác có thể không như vậy. Vì vậy hãy đặt thêm một dấu ngay sau lời dặn: ít nhất phần đó luôn được tìm thấy. Thứ tự trong yêu cầu là: tool, lời dặn, hội thoại. Ai sửa thứ gì ở phía trước thì mất hết phần phía sau:'),
@@ -189,7 +204,7 @@ for name, every in (("never", 0), ("every round", 1), ("every 5 rounds", 5),
                     ("once, after round 12", 12)):
     print(f"{name:<22}{plan(every, False):>8.3f}{plan(every, True):>8.3f}")
 ` }, lenh: 'uv run tidy_or_cache.py' }),
-    p('Without a cache, tidying up in every round is best. With a cache it is the **worst** of the four: it saves tokens for a twentieth of the price and has to write everything behind the prompt again, for more than the full price. Never, now and then, or once are almost the same, and all cheaper than the best way without a cache. (Calculated for Sonnet 5.6, input only and without thinking, which adds the same to all four, with a mark behind the prompt so that at least this part survives. With other numbers the order can be different; change the first line and look.)', 'Không có bộ đệm thì dọn ở mỗi lượt là tốt nhất. Có bộ đệm thì đó lại là cách **tệ nhất** trong bốn cách: nó tiết kiệm những token chỉ tốn một phần hai mươi giá, để rồi phải ghi lại mọi thứ sau lời dặn với giá cao hơn giá thường. Không dọn, thỉnh thoảng dọn, hay dọn một lần thì gần như nhau, và đều rẻ hơn cách tốt nhất khi không có bộ đệm. (Tính cho Sonnet 5.6, chỉ phần đầu vào và chưa có suy nghĩ, thứ cộng thêm như nhau cho cả bốn cách, có một dấu sau lời dặn để ít nhất phần đó còn giữ được. Với số khác thì thứ tự có thể khác; đổi dòng đầu rồi xem.)'),
+    p('Without a cache, tidying up in every round is best. With a cache it is the **worst** of the four: it saves tokens for a twentieth of the price and has to write everything behind the prompt again, for more than the full price. Never, now and then, or once are almost the same, and all cheaper than the best way without a cache. (Calculated for Sonnet 5.6, input only, without thinking, with a mark behind the prompt so that at least this part survives. Thinking stays in the history too and is written again after each tidying: then never tidying is clearly the cheapest, and tidying in every round can cost more than having no cache at all.)', 'Không có bộ đệm thì dọn ở mỗi lượt là tốt nhất. Có bộ đệm thì đó lại là cách **tệ nhất** trong bốn cách: nó tiết kiệm những token chỉ tốn một phần hai mươi giá, để rồi phải ghi lại mọi thứ sau lời dặn với giá cao hơn giá thường. Không dọn, thỉnh thoảng dọn, hay dọn một lần thì gần như nhau, và đều rẻ hơn cách tốt nhất khi không có bộ đệm. (Tính cho Sonnet 5.6, chỉ phần đầu vào, chưa có suy nghĩ, có một dấu sau lời dặn để ít nhất phần đó còn giữ được. Có suy nghĩ thì phần đó cũng nằm lại trong lịch sử và mỗi lần dọn phải ghi lại: khi ấy không dọn rẻ hơn hẳn, còn dọn mỗi lượt có thể đắt hơn cả không dùng bộ đệm.)'),
     p('So the reason to tidy up is no longer the money. It is the question of Lesson 4.1: does the model still find what it needs?', 'Vậy lý do để dọn bàn không còn là tiền nữa. Nó là câu hỏi ở Bài 4.1: mô hình có còn tìm được thứ nó cần không?'),
     h('3. The other levers', '3. Những cần gạt khác'),
     bang([['Lever', 'Cần gạt'], ['When', 'Khi nào'], ['Mind', 'Để ý']],
@@ -204,7 +219,7 @@ for name, every in (("never", 0), ("every round", 1), ("every 5 rounds", 5),
   ],
   lab: { phut: 35, viec: [
     ['Write `same_start(a, b)`: how many blocks at the beginning of two requests are identical. A request is a list of texts (tools, prompt, then the conversation).', 'Viết `same_start(a, b)`: hai yêu cầu có bao nhiêu khối giống hệt nhau ở phần đầu. Một yêu cầu là một danh sách đoạn chữ (tool, lời dặn, rồi hội thoại).'],
-    ['Write `cached(requests)`: for each request the number of **characters** that can be read from the cache, if the whole of the previous request has been stored. The first one reads 0.', 'Viết `cached(requests)`: với mỗi yêu cầu, số **ký tự** đọc được từ bộ đệm, nếu cả yêu cầu ngay trước đó đã được cất. Yêu cầu đầu tiên đọc 0.'],
+    ['Write `cached(requests)`: for each request the number of **characters** that can be read from the cache, if the whole of the previous request has been stored, with a mark behind each block (a maker allows only a few marks; so this is the most that can be saved). The first one reads 0.', 'Viết `cached(requests)`: với mỗi yêu cầu, số **ký tự** đọc được từ bộ đệm, nếu cả yêu cầu ngay trước đó đã được cất, với một dấu sau mỗi khối (hãng chỉ cho đặt vài dấu; vậy đây là mức tiết kiệm nhiều nhất có thể). Yêu cầu đầu tiên đọc 0.'],
     ['Write `culprit(requests)`: the position of the first block that has spoiled the cache of a later request, that is, which stood in the previous request and stands there differently now. `None` if there is none.', 'Viết `culprit(requests)`: vị trí của khối đầu tiên đã làm hỏng bộ đệm của một yêu cầu sau, tức là nó có trong yêu cầu trước mà giờ đã khác đi. `None` nếu không có.'],
   ], dat: ['your functions give the output below.', 'các hàm của bạn ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '9-2-lab', tep: { 'cache_doctor.py': `
@@ -358,25 +373,33 @@ for result in use_all(mixed, slow, patience=1):
 print("d sees the driver:", '"driver": "D01"' in use_all(mixed[-1:], slow)[0].text)
 ` }, lenh: 'uv run race_tools.py' }),
     hinh(`
-   one after the other     a ███  b ███  c ██  d ███
-                           ─────────────────────────▶ time
+ one after the other
+   a ███
+         b ███
+               c ██
+                    d ███
+   ────────────────────────▶ time
 
-   as in use_all           a ███
-                           b ███
-                                │ c ██ │
-                                       │ d ███
-                           ───────────────────▶
-                                wall: c changes something
+ as in use_all
+   a ███
+   b ███
+         c ██      a wall: c changes
+              d ███
+   ──────────────────▶
 `, `
-   lần lượt                a ███  b ███  c ██  d ███
-                           ─────────────────────────▶ thời gian
+ lần lượt
+   a ███
+         b ███
+               c ██
+                    d ███
+   ────────────────────────▶ thời gian
 
-   như trong use_all       a ███
-                           b ███
-                                │ c ██ │
-                                       │ d ███
-                           ───────────────────▶
-                                bức tường: c thay đổi dữ liệu
+ như trong use_all
+   a ███
+   b ███
+         c ██      bức tường: c thay đổi
+              d ███
+   ──────────────────▶
 `),
     p('Look at the order. Calls `a` and `b` run together, then `c` alone, and only then `d`, which has to see what `c` has changed. A tool that changes something is a wall: nothing overtakes it. This is dull and right.', 'Hãy nhìn thứ tự. Lời gọi `a` và `b` chạy cùng nhau, rồi `c` chạy một mình, xong mới tới `d`, vì `d` phải thấy thứ `c` vừa đổi. Tool nào thay đổi dữ liệu là một bức tường: không gì được vượt qua nó. Cách này tẻ nhạt và đúng.'),
     p('Two duties towards the maker: **all results of a round go back in one single message**, each with the id of its call, and a missing one is an error. That is why `b` gets a sentence instead of nothing. The thread that hangs is not dead, by the way; Python cannot kill it. It is only not waited for any longer. (When the program ends, Python does wait for it after all.) For tools over the network, therefore, always set a timeout **in** the tool too.', 'Có hai điều phải giữ với nhà cung cấp: **mọi kết quả của một vòng gửi lại trong đúng một tin**, mỗi cái kèm mã lời gọi của nó, và thiếu một cái là lỗi. Vì vậy `b` nhận một câu thay vì không có gì. Nhân tiện, luồng bị treo chưa chết; Python không giết được nó. Ta chỉ thôi không đợi nó nữa. (Tới lúc chương trình kết thúc thì Python vẫn đợi nó xong.) Vì vậy với tool đi qua mạng, luôn đặt hạn giờ **ngay trong** tool.'),
@@ -650,7 +673,7 @@ const B5 = bai({
       [['`try_half_price.py` prints exactly what stands below', '`try_half_price.py` in ra đúng như dưới đây'], ['a comparison', 'so kết quả'], '70'],
       [['The half page names the kinds that hang on one run, and a measurement with new jobs', 'Nửa trang nêu được các loại việc phụ thuộc vào một lượt, và một phép đo bằng việc mới'], ['a person', 'một người khác'], '30']),
     phaiRa(LAB5),
-    p('Less than half of the old costs at each of the three levels, with the same number of right runs. The cache alone does not manage that as soon as the model thinks. The last line is a temptation of its own: everything with Haiku costs less than a twentieth, for seven more failed runs of 144. Whether that is a good deal is not a question for the program. It depends on what a failure costs (Lesson 9.1).', 'Ở cả ba mức đều chưa tới một nửa chi phí cũ, với số lượt đúng như cũ. Riêng bộ đệm thì không làm được vậy, hễ mô hình có suy nghĩ. Dòng cuối là một cám dỗ khác: làm tất cả bằng Haiku tốn chưa tới một phần hai mươi, đổi lại hỏng thêm bảy lượt trên 144. Như vậy có đáng không thì chương trình không trả lời được. Nó phụ thuộc vào cái giá của một lần hỏng (Bài 9.1).'),
+    p('Less than half of the old costs at each of the three levels, with the same number of right runs. The cache alone does not manage that at any of the three levels. The last line is a temptation of its own: everything with Haiku costs less than a twentieth, for seven more failed runs of 144. Whether that is a good deal is not a question for the program. It depends on what a failure costs (Lesson 9.1).', 'Ở cả ba mức đều chưa tới một nửa chi phí cũ, với số lượt đúng như cũ. Riêng bộ đệm thì không làm được vậy ở mức nào. Dòng cuối là một cám dỗ khác: làm tất cả bằng Haiku tốn chưa tới một phần hai mươi, đổi lại hỏng thêm bảy lượt trên 144. Như vậy có đáng không thì chương trình không trả lời được. Nó phụ thuộc vào cái giá của một lần hỏng (Bài 9.1).'),
     bay(['the router as another point of failure', 'bộ chọn cũng là một chỗ hỏng'], 'In the lab `kind` is given. At night nobody writes it on the message. You need a rule or a small model that recognises it, and every mistake there sends a difficult job to the wrong place. In Lesson 0.2 sorting was wrong in 3 of 108 runs. Count these too.', 'Trong lab, `kind` có sẵn. Ban đêm chẳng ai ghi nó lên tin nhắn. Bạn cần một quy tắc hoặc một mô hình nhỏ để nhận ra, và mỗi lần nhận nhầm là một việc khó bị gửi sai chỗ. Ở Bài 0.2, khâu phân loại sai 3 trong 108 lượt. Nhớ tính cả những lỗi đó.'),
   ],
   lab: { phut: 70, viec: [

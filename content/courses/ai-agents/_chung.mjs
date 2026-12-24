@@ -91,7 +91,7 @@ export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = 
   const nhac = (n) => (san.length ? `\n<p class="muted">${n ? 'Có sẵn trong thư mục dự án (Bài 0.3)' : 'From the project folder (Lesson 0.3)'}: ${san.map((t) => `<code>${esc(t)}</code>`).join(', ')}.</p>` : '') + (goLai.length ? `\n<p class="muted">${n ? 'Dùng lại từ bài trước' : 'Files from earlier lessons'}: ${goLai.map((t) => `<code>${esc(t)}</code> (${MA[t].bai})`).join(', ')}.</p>` : '');
   const spec = { tep: { ...cu, ...Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])) }, lenh: [lenh].flat(), ...(truoc ? { truoc } : {}), ...(go !== undefined ? { go } : {}), ...(phat ? { nen: { lenh: 'python playback.py', cong: 8750 } } : nen ? { nen } : {}), ...(motLan ? { motLan } : {}), ...(may ? { may } : {}), ...(bo ? { bo: [bo, bamBo(bo)] } : {}), ...(co.includes('recorded.py') ? { soDo: BAM_DO } : {}) };
   const ra = ketQua('chay', id, spec);
-  KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });
+  KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, truoc, win, an, san: co.filter((t) => MA[t].san), go, nen: spec.nen, motLan, may, bo, ra });
   const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? ([win].flat().length > 3 ? `\n<p>Windows:</p>\n<pre><code class="language-powershell">${[win].flat().map(esc).join('\n')}</code></pre>` : `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>`) : ''}`;
   return {
     ve: (n) => {

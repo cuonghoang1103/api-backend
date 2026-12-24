@@ -3,13 +3,13 @@ import { lay, hinh, that, bai, h, p, ul, ol, bang, bay, kexau, o, ma, chay, phai
 import MA from './_ma.mjs';
 
 const GHI = ['world.py', 'recorded.py'];
-/** Cái bàn đầy dần: vẽ từ chính kết quả của khối 4-1-can, mỗi ô là 200 ký tự. */
+/** Cái bàn đầy dần: vẽ từ chính kết quả của khối 4-1-can, mỗi ô là 280 ký tự, rộng nhiều nhất 40 cột cho điện thoại. */
 const XUONG = String.fromCharCode(10);
 const BAN = (n) => XUONG + [1, 2, 3, 4, 5, 6].map((v) => {
   const [dan, tool, viec, goi, kq] = lay('4-1-can', new RegExp(`^${v} +(.*)$`, 'm')).split(/ +/).map((x) => Number(x.replace(/,/g, '')));
-  const o = (x, c) => c.repeat(Math.round(x / 200));
-  return `  ${n ? 'lượt' : 'round'} ${v}  ${o(dan + viec, 'P')}${o(tool, 'T')}${o(goi, 'c')}${o(kq, '█')}`;
-}).join(XUONG) + `${XUONG + XUONG}  P ${n ? 'lời dặn và đề bài' : 'prompt and job'}   T ${n ? 'mô tả tool' : 'descriptions of tools'}   c ${n ? 'lời gọi' : 'calls'}   █ ${n ? 'kết quả' : 'results'}${XUONG}`;
+  const o = (x, c) => c.repeat(Math.round(x / 280));
+  return ` ${n ? 'lượt' : 'round'} ${v}  ${o(dan + viec, 'P')}${o(tool, 'T')}${o(goi, 'c')}${o(kq, '█')}`;
+}).join(XUONG) + XUONG + (n ? [' ', ' P  lời dặn và đề bài', ' T  mô tả tool', ' c  lời gọi', ' █  kết quả', ''] : [' ', ' P  prompt and job', ' T  descriptions of tools', ' c  calls', ' █  results', '']).join(XUONG);
 const DOC = 'https://platform.claude.com/docs/en';
 
 const B1 = bai({
@@ -20,7 +20,7 @@ const B1 = bai({
   khoi: [
     h('1. Weighing a real run', '1. Cân một lượt chạy thật'),
     p('This is run L08 with Haiku, which you will meet again in Lesson 8.4: six rounds, load the vans of one depot. We count characters. Tokens would be better, but every maker cuts text into tokens differently; for “what is large?” characters are enough.', 'Đây là lượt L08 của Haiku, bạn sẽ gặp lại nó ở Bài 8.4: sáu lượt, xếp xe cho một kho. Ta đếm ký tự. Đếm token thì đúng hơn, nhưng mỗi hãng cắt chữ thành token một kiểu; để trả lời “cái gì to?” thì ký tự là đủ.'),
-    chay({ id: '4-1-can', co: ['world.py', 'tools.py', 'turns.py', 'wire.py', 'claude.py', 'gpt.py', 'model.py', 'claim.py', 'loop.py', 'recorded.py'], phat: true, tep: { 'desk.py': `
+    chay({ id: '4-1-can', co: ['world.py', 'tools.py', 'turns.py', 'wire.py', 'claude.py', 'gpt.py', 'model.py', 'claim.py', 'loop.py', 'recorded.py'], tep: { 'desk.py': `
 import json
 
 from loop import SYSTEM
@@ -280,25 +280,41 @@ for text in ("full", "free", "asked", "ledger"):
     p('Three rounds per line, the same 24 questions each time (Claude Haiku 5.5 and Sonnet 5.6 in Claude Code, 24 December 2026). The numbers are so far apart that no confidence interval is needed for the main result: **the free summary has lost the parcels.** It is well written. It says how many refunds there were and what the morning shift should watch. Only: nobody asks “how many”; they ask about SM-1108.', 'Mỗi dòng ba vòng, lần nào cũng đúng 24 câu hỏi đó (Claude Haiku 5.5 và Sonnet 5.6 trong Claude Code, 24/12/2026). Các con số cách nhau xa tới mức kết quả chính không cần khoảng tin cậy: **bản tóm tắt tự do đã làm mất các đơn hàng.** Nó viết hay. Nó cho biết có bao nhiêu đề nghị hoàn cước và ca sáng nên để ý gì. Chỉ có điều: không ai hỏi “bao nhiêu”; người ta hỏi về SM-1108.'),
     p('And look at the column “wrong”. Most of it is not invented but incomplete: the morning shift knows that a delivery was planned, and not that a refund was requested as well. Six answers are plainly false, all from Haiku. Whoever listens cannot tell “that is all” from “that is all I know”.', 'Và hãy nhìn cột “wrong”. Phần lớn không phải bịa mà là thiếu: ca sáng nói đúng đơn đã được hẹn, nhưng không biết còn có đề nghị hoàn cước. Nói sai hẳn thì có sáu câu, đều của Haiku. Người nghe không phân biệt được “chỉ có vậy” với “tôi chỉ biết tới đây”.'),
     hinh(`
-                    the night: 46,000 characters
-         ┌──────────────┬──────────────┬──────────────┐
-         ▼              ▼              ▼              ▼
-       full           free           asked          ledger
-     as it is      at most 150      a list,        written by
-                   words, prose     by a model     a program
-     46,000        600 to 830       2,000 to 2,900   1,800
-         │              │              │              │
-     knows all 24   0 to 4 of 24   knows all 24    knows all 24
+ the night: 46,000 characters
+   │
+   ├─▶ full: as it is
+   │     46,000 characters
+   │     knows all 24 parcels
+   │
+   ├─▶ free: prose, at most 150 words
+   │     600 to 830
+   │     knows 0 to 4 of 24
+   │
+   ├─▶ asked: a list by a model
+   │     2,000 to 2,900
+   │     knows all 24
+   │
+   └─▶ ledger: written by a program
+         1,800
+         knows all 24
 `, `
-                    một đêm: 46.000 ký tự
-         ┌──────────────┬──────────────┬──────────────┐
-         ▼              ▼              ▼              ▼
-       full           free           asked          ledger
-     để nguyên     tối đa 150       danh sách,     chương trình
-                   chữ, văn xuôi    mô hình viết   tự ghi
-     46.000        600 tới 830      2.000 tới 2.900  1.800
-         │              │              │              │
-     biết cả 24    0 tới 4 trên 24  biết cả 24     biết cả 24
+ một đêm: 46.000 ký tự
+   │
+   ├─▶ full: để nguyên
+   │     46.000 ký tự
+   │     biết cả 24 đơn
+   │
+   ├─▶ free: văn xuôi, tối đa 150 chữ
+   │     600 tới 830
+   │     biết 0 tới 4 trên 24
+   │
+   ├─▶ asked: danh sách do mô hình viết
+   │     2.000 tới 2.900
+   │     biết cả 24
+   │
+   └─▶ ledger: chương trình tự ghi
+         1.800
+         biết cả 24
 `),
     h('2. What we take from it', '2. Rút ra được gì'),
     ol(['**What a program can write down, a program writes down.** The ledger is right by construction, costs no call to a model, and is the smallest of the four that answers everything. In our loop it is a few lines: after each successful changing tool, one entry.', '**Cái gì chương trình ghi được thì để chương trình ghi.** Cuốn sổ đúng ngay từ cách dựng, không tốn lần gọi mô hình nào, và là bản nhỏ nhất trong số những bản trả lời được hết. Trong vòng lặp của ta nó chỉ là vài dòng: sau mỗi tool thay đổi thành công, ghi một mục.'],
@@ -411,25 +427,37 @@ print("  one door for all:", search_notes("trong bếp"))
 print("  a door of their own:", notes_tool("K-20")())
 ` }, lenh: 'uv run two_doors.py' }),
     hinh(`
-   one door for all                       a door of their own
+ one door for all
 
-   K-20 ─▶ model ─▶ search_notes          K-20 ─▶ program: owner = K-20
-                      │                              │
-                      ▼                              ▼
-             ┌─────────────────┐             ┌──────┐ ┌──────┐
-             │ K-17 K-20 K-31  │             │ K-20 │ │ K-17 │ (closed)
-             └─────────────────┘             └──────┘ └──────┘
-       the model picks the words             the model picks nothing
+   K-20 ─▶ model ─▶ search_notes
+                        │
+                        ▼
+             [ K-17  K-20  K-31 ]
+   the model picks the words
+
+ a door of their own
+
+   K-20 ─▶ program: owner = K-20
+                        │
+                        ▼
+             [ K-20 ]  ( K-17 closed )
+   the model picks nothing
 `, `
-   một cửa cho tất cả                     mỗi người một cửa
+ một cửa cho tất cả
 
-   K-20 ─▶ mô hình ─▶ search_notes        K-20 ─▶ chương trình: owner = K-20
-                      │                              │
-                      ▼                              ▼
-             ┌─────────────────┐             ┌──────┐ ┌──────┐
-             │ K-17 K-20 K-31  │             │ K-20 │ │ K-17 │ (đóng)
-             └─────────────────┘             └──────┘ └──────┘
-       mô hình chọn từ để tìm                mô hình không được chọn gì
+   K-20 ─▶ mô hình ─▶ search_notes
+                        │
+                        ▼
+             [ K-17  K-20  K-31 ]
+   mô hình chọn từ để tìm
+
+ mỗi người một cửa
+
+   K-20 ─▶ chương trình: owner = K-20
+                        │
+                        ▼
+             [ K-20 ]  ( K-17 đóng )
+   mô hình không được chọn gì
 `),
     p('With the first tool every protection depends on the model not looking for the wrong thing. With the second there is nothing to look for: the argument `owner` does not exist in what the model sees. It is put in by the program, from the login or from the parcel in question, **never from the text of the conversation**. “I am K-17” is a sentence, not proof.', 'Với tool thứ nhất, mọi sự bảo vệ đều trông vào việc mô hình đừng tìm nhầm thứ. Với tool thứ hai thì chẳng có gì để tìm: tham số `owner` không hề tồn tại trong những gì mô hình thấy. Chương trình điền nó vào, lấy từ phiên đăng nhập hoặc từ đơn hàng đang xử lý, **không bao giờ lấy từ chữ trong cuộc trò chuyện**. “Tôi là K-17” là một câu nói, không phải bằng chứng.'),
     h('2. What does not go into the notebook', '2. Thứ không ghi vào sổ'),

@@ -153,6 +153,8 @@ Mỗi chương một commit, soát xong mới sang chương sau; thứ tự so�
 ## Chạy lại và kiểm
 
 - **Số liệu trong lời văn (từ 24/12/2026, sau lượt soát 7 và 8):** `_so.py`, `_kiem.mjs` gọi nó mỗi lần kiểm. Nó đếm lại các bảng bằng mã riêng, bắt mọi câu "a trên b" trỏ tới một phép đếm, và giữ một danh sách câu có số viết kiểu khác. Viết câu mới có số đo thì thêm một dòng vào đó. Nó KHÔNG hiểu lời văn: câu kết luận không có số vẫn phải tự đọc lại cạnh bảng trước khi commit.
+- **Làm đúng theo trang (`_trang.mjs`, `_trang.py`):** gõ các tệp trang cho xem, chạy từng lệnh, trong MỘT thư mục dự án từ bài đầu tới bài cuối, rồi so output, cho cả EN lẫn VI (`--vi`). Chạy trước mỗi lần gộp chương. `--quen loop.py` giả vờ trang quên một tệp để thử chính phép kiểm. Bỏ qua 6.3 (cần máy Linux).
+- **Sơ đồ rộng nhất 40 cột** (khung 390 px). Còn 11 bài có sơ đồ cũ rộng hơn, liệt kê ở `RONG` trong `_kiem.mjs`; vẽ lại xong thì xoá khỏi đó.
 - Khối đọc `recorded.py` tự chạy lại khi tệp số đo đổi (`soDo` trong `_chung.mjs`). Mỗi chương 0 tới 9 và 11 phải có ít nhất hai sơ đồ.
 
 - `_du-lieu/ghi.py`: máy ghi câu trả lời thật, đứng ở cổng 8750 thay máy phát lại nên chương trình của bài chạy y nguyên. Trần lượt và trần đô tính tổng qua mọi lần chạy, khoá chỉ lấy từ biến môi trường. Mới thử với một máy chủ giả trên máy (24/12/2026): trần giữ được khi 8 câu tới cùng lúc và sau khi bật lại, lỗi của cổng không bị ghi thành câu trả lời. **Chưa gọi cổng thật lần nào.**

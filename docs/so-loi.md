@@ -20,11 +20,11 @@
 - **Bài học:** hai thành phần trùng tên thì phải cùng cách dùng. Thuộc tính lạ bị React bỏ qua lặng lẽ, chỉ phép kiểm kiểu và nhìn ảnh mới thấy.
 
 ### 24/12/2026 — Video — khối 3D xếp tầng, tầng trên che chữ tầng dưới (TANG3D2412)
-- **Triệu chứng:** khoảng 25 cảnh của Cloud Architecture, IaC, AWS DevOps, Jenkins chỉ đọc được tầng trên cùng; tầng dưới còn viền.
-- **Nguyên nhân:** chữ đặt giữa mỗi tấm, tấm trên nghiêng xuống đúng chỗ đó. Hai khối còn xếp ngược thứ tự nên các tầng dồn về một chỗ.
-- **Cách sửa:** chữ dồn xuống mép dưới mỗi tấm, giãn tầng, tiêu đề dài thu về một dòng. Sửa ở nguồn 64 tập TRƯỚC khi dựng nên không tốn lượt dựng lại.
-- **Ảnh hưởng:** chưa tập nào lên web với lỗi này.
-- **Bài học:** soát hình ngay khi có giọng, trước lúc vào hàng dựng; một khuôn hình lặp nhiều khoá thì sai một lần là sai hàng loạt.
+- **Triệu chứng:** hình tầng xếp chồng chỉ đọc được tầng trên cùng, tầng dưới còn viền. Ở 13 tập đã lên web có tầng không hiện ra ở bất kỳ lúc nào: CKA 7.3, 7.4, 7.6; Azure 2.3, 8.1, 8.3; Debug 10.2, 11.1, 11.3; MMA301 1.3; IaC 1.4; Cloud Architecture 3.3, 11.1.
+- **Nguyên nhân:** mọi tấm đặt cùng một chỗ, chỉ khác `translateZ`, nghiêng ít nên tấm trên phủ hết tấm dưới. Vài khối còn đặt `top: A - i * B` ngược chiều với z nên hai độ dời triệt tiêu nhau.
+- **Cách sửa:** mỗi tầng một hàng riêng (`top: i * chiều cao`), z chỉ để tạo bóng. Sửa thêm khoảng 60 tập chưa dựng. Phép soát (`video-bai-giang/src/khung/soat.tsx`) có lượt hai: chụp 10 khung mỗi cảnh, tìm chữ KHÔNG BAO GIỜ thấy, tự so chiều sâu các tấm.
+- **Ảnh hưởng:** thiếu hình của vài tầng, lời đọc vẫn đủ. Các tập trên dựng lại, tên tệp mới. AWS DevOps 7.5, 8.5 cũng sửa.
+- **Bài học:** nhìn khung cuối của cảnh thì không phân biệt được "che về sau" với "chưa từng hiện". `elementsFromPoint` xếp theo thứ tự DOM, không theo chiều sâu 3D, nên phép đo cũ báo ngược.
 
 ### 24/12/2026 — Video — hộp đè mất một dòng chữ ở CKA 7.1, chữ tràn ô ở nhiều hình SVG (DECHU2412)
 - **Triệu chứng:** khung "Plugin mặc định" của CKA 7.1 trên web: hộp xanh che dòng "Trọng số mặc định…", chữ ô 5 rơi ra ngoài viền.

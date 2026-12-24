@@ -29,7 +29,7 @@ export const DienVien = memo(function DienVien({ dongTac = null, net = null, lan
     const px = 168 / size; const B = nho ? 0.045 : 1 / 60; const CHAM = (nho ? 3 : 3.4) * px; const VOT = 4.5 * px; const YEN = 0.25 * px;
     const nhip = (): number => {
       const d = nguoi.dt?.goc ?? null; const t = gio - nguoi.tu; const vua = nho ? 1.5 : 1; const thua = d?.thua || (nho && d?.nhip) ? 2 : vua; if (dangT || (hangT.length && hangT[0][0] - gio < 0.4) || gio - chop < 0.3) return vua; if (t < 0.1) return 1;
-      const am = d?.nhep ? 1 : 0; const phu = (k: number) => hinh.phu(d, t + k * B, am); if (!phu(0) || !phu(2)) return thua; const v = nguoi.tinh(gio); const xa1 = doiXa(nguoi.tinh(gio + B), v); if (xa1 > CHAM / 2 || doiXa(nguoi.tinh(gio + 2 * B), v) > CHAM) return nho && xa1 > VOT ? 1 : thua;
+      const am = d?.nhep ? 1 : 0; const phu = (k: number) => hinh.phu(d, t + k * B, am); if (!phu(0) || !phu(2)) return thua; const v = nguoi.tinh(gio); const xa1 = doiXa(nguoi.tinh(gio + B), v); if (xa1 > CHAM / 2 || doiXa(nguoi.tinh(gio + 2 * B), v) > CHAM) return nho && xa1 > VOT && !d?.toc /* đi, chạy lặp đều: 15 hình một giây là đủ mượt ở cỡ góc, không cần nhịp 22 của cú bật */ ? 1 : thua;
       const K = nho ? 4 : 8; for (let k = 2; k <= K; k += 2) if (phu(k) < 2 || doiXa(nguoi.tinh(gio + k * B), v) > YEN) return 2; return K;
     };
     /* Tiếng: hẹn trước chừng 0,25 giây để loa phát đúng lúc miệng mở; đang kêu thì vẽ đủ hình. */

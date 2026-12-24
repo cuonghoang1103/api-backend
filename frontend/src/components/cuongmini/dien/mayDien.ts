@@ -77,29 +77,29 @@ export function cucTay(ben: 'T' | 'P', [x, y]: readonly [number, number]): [numb
   const dx = (x - VAI[ben][0]) * (ben === 'T' ? -1 : 1); const dy = y - VAI[ben][1]; let a = (Math.atan2(dy, dx) * 180) / Math.PI; if (a < -130) a += 360; return [a, Math.hypot(dx, dy)];
 }
 /** BỘ XƯƠNG TAY (24/12/2026): cánh trên và cẳng tay dài KHÔNG đổi, khuỷu tính ngược từ chỗ bàn tay. Trước đó tay là một đường cong nối vai với bàn tay, bàn tay ở xa thì ống tay dài gấp đôi. */
-export const TAY_TREN = 16; export const TAY_DUOI = 14; /** với hết cỡ thì được giãn thêm chừng này cho mềm */ export const GIAN_TAY = 1.06;
-/** Tầm với xa nhất tính từ vai. Mốc nào khai bàn tay xa hơn thì bàn tay dừng ở tầm với (và `vuotTam` báo ra): muốn chạm vật ở xa thì người phải nghiêng hay nhích lại. */
-export const TAM_TAY = (TAY_TREN + TAY_DUOI) * GIAN_TAY;
+export const TAY_TREN = 19; /** cẳng tay 17 cộng nửa bàn tay 4,5: tính tới tâm bàn tay */ export const TAY_DUOI = 21.5; /** tay không giãn */ export const GIAN_TAY = 1;
+/** Tầm với xa nhất tính từ vai. Mốc nào khai bàn tay xa hơn thì bàn tay dừng ở tầm với: muốn chạm vật ở xa thì người phải nghiêng hay nhích lại. */
+export const TAM_TAY = TAY_TREN + TAY_DUOI; /** giơ tay thì vai nhấc lên chừng này, như người thật */ export const VAI_NHAC = 3.6;
 /** Bàn tay theo người lúc đứng thẳng. */
 export function choTay(ben: 'T' | 'P', a: number, n: number): [number, number] { const d = Math.max(4, Math.min(TAM_TAY, n)); const q = (a * Math.PI) / 180; return [VAI[ben][0] + Math.cos(q) * d * (ben === 'T' ? -1 : 1), VAI[ben][1] + Math.sin(q) * d]; }
 
 /** Đi nghiêng thì hai vai dồn về giữa thân: vai gần vào chừng này, vai xa lùi chừng này (nhân với độ xoay). Nhờ vậy cả nhịp đánh tay nằm trong bóng người, không thành hai cánh đập. */
 export const VAI_GAN = 20; export const VAI_XA = 10;
-export interface KhopTay { vai: [number, number]; khuyu: [number, number]; tay: [number, number]; /** tay ở phía xa khi xoay người: vẽ sau thân và đầu */ xa: boolean; /** hướng cẳng tay (độ, 0 = chỉ xuống) để bàn tay xoay theo */ goc: number }
+export interface KhopTay { vai: [number, number]; khuyu: [number, number]; tay: [number, number]; /** tay ở phía xa khi xoay người: vẽ sau thân và đầu */ xa: boolean; /** khuỷu lùi ra sau lưng (hay chìa về phía người xem) bao nhiêu: hình chiếu hai đoạn ngắn lại đúng bằng chừng đó, độ dài thật không đổi */ sau: number }
 const kep1 = (v: number) => Math.max(-1, Math.min(1, v));
 /**
- * Cánh tay từ vai tới bàn tay, theo người lúc đứng thẳng (cả nhóm tay đi theo thân). Hai đoạn dài cố định; khuỷu ở phía tự nhiên: tay buông hay đưa vào trước người thì khuỷu ra ngoài, xuống dưới;
- * tay giơ ngang hay giơ lên thì khuỷu ở dưới, ở ngoài. Giữa hai vùng đó (tay chếch 45 độ xuống ra ngoài, và tay với chéo lên vào trong) cánh tay DUỖI THẲNG rồi mới gập sang bên kia, nên khuỷu không bao giờ lật đột ngột
- * và độ dài không đổi: bàn tay đi một cung tròn quanh vai.
+ * Cánh tay từ vai tới bàn tay, theo người lúc đứng thẳng (cả nhóm tay đi theo thân). Hai đoạn dài cố định TRONG KHÔNG GIAN: khuỷu nằm trên vòng tròn quanh trục vai, bàn tay.
+ * Tay đưa vào trước người thì khuỷu chìa hẳn ra ngoài; tay giơ ngang hay giơ lên thì khuỷu ở dưới; tay buông thì khuỷu lùi ra sau lưng nhiều hơn là chìa ra hai bên (không thành quai ấm).
+ * Giữa các vùng đó khuỷu xoay dần quanh trục vai, bàn tay (đi vòng ra sau lưng), nên không bao giờ lật đột ngột; trên hình chỉ thấy hai đoạn ngắn lại rồi dài ra, bàn tay vẫn đúng chỗ.
  */
 export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false, /** động tác xoay hẳn người (đi, chạy): tay phía xa luôn ở sau thân */ luonXa = false, /** cả người đang đi nghiêng */ nghieng = false): KhopTay {
-  const q = Math.max(-1, Math.min(1, v[SO.q])); const gan = b === 'T' ? q > 0 : q < 0; const sx = VAI[b][0] + (nghieng ? (gan ? VAI_GAN : VAI_XA) * Math.abs(q) * (b === 'T' ? 1 : -1) : (gan ? 5 : 2) * q); const sy = VAI[b][1]; const [tx, ty0] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const ty = ty0 + (v[SO[`go${b}`]] || 0);
-  const m = b === 'T' ? -1 : 1; /* tính trong hệ đã lật gương: X dương là ra ngoài, Y dương là xuống */ let X = (tx - sx) * m; let Y = ty - sy; let d = Math.hypot(X, Y); if (d < 0.01) { X = 0; Y = 1; d = 1; } const ux = X / d; const uy = Y / d; const L = TAY_TREN + TAY_DUOI;
-  /* độ cao của hướng tay so với phương ngang ra ngoài: -90 buông thẳng, 0 ngang, 90 giơ thẳng lên */ const cao = (Math.atan2(-Y, X) * 180) / Math.PI; let k = cao < 55 ? kep1((-42 - cao) / 24) : kep1((cao - 155) / 12); /* e âm: cố ý gập khuỷu vào trong */ k *= kep1(v[SO[`e${b}`]] * 4 + 1); /* đi, chạy nhìn ngang: khuỷu cả hai tay đều chĩa ra sau lưng */ if (nghieng) { k += (1 - k) * Math.min(1, Math.abs(q) / 0.3); if (!gan) k *= 1 - 2 * Math.max(0, Math.min(1, (Math.abs(q) - 0.3) / 0.25)); }
-  d = Math.max(TAY_TREN - TAY_DUOI + 2.5, Math.min(L * GIAN_TAY, d)); /* đang đổi bên: duỗi dần ra hết tầm */ if (d < L) d += (L - d) * (1 - k * k); const gian = d > L ? d / L : 1; const u = TAY_TREN * gian; const f = TAY_DUOI * gian;
-  const a = (u * u - f * f + d * d) / (2 * d); const h = Math.sqrt(Math.max(0, u * u - a * a)) * (k < 0 ? -1 : 1); /* phía "+": pháp tuyến (Y, -X) */ const ex = a * ux + h * uy; const ey = a * uy - h * ux; const hx = sx + ux * d * m; const hy = sy + uy * d;
+  const q = Math.max(-1, Math.min(1, v[SO.q])); const gan = b === 'T' ? q > 0 : q < 0; const sx = VAI[b][0] + (nghieng ? (gan ? VAI_GAN : VAI_XA) * Math.abs(q) * (b === 'T' ? 1 : -1) : (gan ? 5 : 2) * q); const [tx, ty0] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const ty = ty0 + (v[SO[`go${b}`]] || 0);
+  const m = b === 'T' ? -1 : 1; /* tính trong hệ đã lật gương: X dương là ra ngoài, Y dương là xuống */ let X = (tx - sx) * m; let Y = ty - VAI[b][1]; /* độ cao của hướng tay so với phương ngang ra ngoài: -90 buông thẳng, 0 ngang, 90 giơ thẳng lên */ const cao = (Math.atan2(-Y, X) * 180) / Math.PI;
+  /* giơ tay thì vai nhấc theo */ const nh = Math.max(0, Math.min(1, (Y < 0 ? -Y : 0) / 22)); const sy = VAI[b][1] - VAI_NHAC * nh * nh * (3 - 2 * nh); Y = ty - sy; let d = Math.hypot(X, Y); if (d < 0.01) { X = 0; Y = 1; d = 1; } const ux = X / d; const uy = Y / d; const L = TAY_TREN + TAY_DUOI;
+  let k = cao < 55 ? kep1((-42 - cao) / 62) : kep1((cao - 155) / 14); /* e âm: cố ý gập khuỷu vào trong */ k *= kep1(v[SO[`e${b}`]] * 4 + 1); /* đi, chạy nhìn ngang: khuỷu cả hai tay đều chĩa ra sau lưng, nằm trọn trên mặt hình */ if (nghieng) { k += (1 - k) * Math.min(1, Math.abs(q) / 0.3); if (!gan) k *= 1 - 2 * Math.max(0, Math.min(1, (Math.abs(q) - 0.3) / 0.25)); }
+  d = Math.max(TAY_TREN - TAY_DUOI + 2.5, Math.min(L, d)); const a = (TAY_TREN * TAY_TREN - TAY_DUOI * TAY_DUOI + d * d) / (2 * d); const h0 = Math.sqrt(Math.max(0, TAY_TREN * TAY_TREN - a * a)); const h = h0 * k; /* phía "+": pháp tuyến (Y, -X) */ const ex = a * ux + h * uy; const ey = a * uy - h * ux; const hx = sx + ux * d * m; const hy = sy + uy * d;
   /* Tay xa chỉ lùi ra sau khi bàn tay đã ở ngoài thân: đang ôm đồ trước bụng thì vẫn ở trước. */ const lech = Math.abs(q); const ngoaiThan = b === 'P' ? hx > 120 : hx < 48; const xa = !gan && (ngoaiThan || luonXa) && lech > (dangXa ? 0.2 : 0.32);
-  const kx = sx + ex * m; const ky = sy + ey; return { vai: [sx, sy], khuyu: [kx, ky], tay: [hx, hy], xa, goc: (Math.atan2(-(hx - kx), hy - ky) * 180) / Math.PI };
+  return { vai: [sx, sy], khuyu: [sx + ex * m, sy + ey], tay: [hx, hy], xa, sau: h0 * Math.sqrt(Math.max(0, 1 - k * k)) };
 }
 /** Bề dày cánh tay. Hai tay dùng chung nên luôn bằng nhau; đầu ống ở vai nằm gọn giữa mép thân và màn hình ngực. */
 export const DAY_TAY = 15.8; /** cẳng tay thon hơn cánh trên một chút */ export const DAY_CANG = 13.8;

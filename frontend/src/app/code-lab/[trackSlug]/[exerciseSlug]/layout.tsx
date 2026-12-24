@@ -55,7 +55,7 @@ export async function generateMetadata(
   // sinh ra để chấm dứt.
   let title = `${exerciseSlug} — Code Lab`;
   let description =
-    'Bài tập lập trình có đề bài, ví dụ vào/ra, gợi ý theo bước và lời giải trên CuongThai Code Lab.';
+    'A coding problem with a clear brief, input/output examples, step-by-step hints and a solution on CuongThai Code Lab.';
 
   const { de, trangThai } = await layDe(exerciseSlug);
   // Xem ../layout.tsx: chỉ noindex khi backend nói ĐÚNG "không có"; lỗi tạm thì giữ bản lùi.

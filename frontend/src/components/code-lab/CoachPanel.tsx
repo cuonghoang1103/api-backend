@@ -24,6 +24,7 @@ import { codeLabApi } from '@/lib/code-lab-api';
 import type { VivaQuestion, VivaGrade, SpecCheck, ProjectCheck } from '@/types/code-lab';
 import { useAuthStore } from '@/store/authStore';
 import { usePro } from '@/hooks/usePro';
+import { chuMayChu, ngonDich } from '@/lib/dich';
 
 type Tab = 'viva' | 'check';
 type Lang = 'en' | 'vi';
@@ -74,7 +75,7 @@ export function CoachPanel({ exerciseId }: { exerciseId: number }) {
   const { isPro } = usePro();
 
   const [tab, setTab] = useState<Tab>('viva');
-  const [lang, setLang] = useState<Lang>('vi');
+  const [lang, setLang] = useState<Lang>(ngonDich);
   const t = T[lang];
 
   // ── viva
@@ -96,7 +97,7 @@ export function CoachPanel({ exerciseId }: { exerciseId: number }) {
 
   const fail = (e: unknown, fallback: string) => {
     const st = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
-    toast.error(st?.status === 403 ? 'This is a Pro feature.' : st?.data?.message || fallback);
+    toast.error(st?.status === 403 ? 'This is a Pro feature.' : chuMayChu(st?.data?.message) || fallback);
   };
 
   const newQuestion = useCallback(async () => {

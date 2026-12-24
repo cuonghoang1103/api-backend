@@ -11,14 +11,17 @@ import { ChevronRight, Crown, Mail, CalendarDays } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { SETTINGS_SECTIONS } from './SettingsNav';
 import { SETTINGS_ICON, SETTINGS_ICON_MAC_DINH } from './settingsIcons';
+import { useDich } from '@/lib/useDich';
+import { vung } from '@/lib/dich';
 
 function formatDate(value?: string | null): string {
   if (!value) return '—';
   const d = new Date(value);
-  return Number.isFinite(d.getTime()) ? d.toLocaleDateString('vi-VN') : '—';
+  return Number.isFinite(d.getTime()) ? d.toLocaleDateString(vung()) : '—';
 }
 
 export default function SettingsIndexPage() {
+  const tr = useDich();
   const user = useAuthStore((s) => s.user) as
     | (Record<string, unknown> & {
         username?: string;
@@ -31,7 +34,7 @@ export default function SettingsIndexPage() {
       })
     | null;
 
-  const displayName = user?.displayName || user?.fullName || user?.username || 'Người dùng';
+  const displayName = user?.displayName || user?.fullName || user?.username || tr('Người dùng', 'User');
 
   return (
     <div className="w-full">
@@ -84,7 +87,7 @@ export default function SettingsIndexPage() {
             )}
             {user?.createdAt && (
               <span className="inline-flex items-center gap-1">
-                <CalendarDays className="h-3 w-3" /> Tham gia {formatDate(user.createdAt)}
+                <CalendarDays className="h-3 w-3" /> {tr('Tham gia', 'Joined')} {formatDate(user.createdAt)}
               </span>
             )}
           </div>
@@ -95,12 +98,12 @@ export default function SettingsIndexPage() {
           className="ct-press rounded-lg px-4 py-2 text-sm font-semibold"
           style={{ background: 'var(--c-accent)', color: 'var(--c-on-accent)' }}
         >
-          Sửa hồ sơ
+          {tr('Sửa hồ sơ', 'Edit profile')}
         </Link>
       </section>
 
       <h2 className="mb-3 px-1 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-        Tất cả cài đặt
+        {tr('Tất cả cài đặt', 'All settings')}
       </h2>
 
       <div className="grid gap-3 sm:grid-cols-2">

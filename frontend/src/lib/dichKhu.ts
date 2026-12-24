@@ -13,6 +13,7 @@
  * - Số nhiều tiếng Anh: `{0|row|rows}` chọn chữ theo tham số 0 (không in số); không truyền tham số ⇒ số nhiều.
  */
 import { useSyncExternalStore } from 'react';
+import { ghiNgonHien } from './dich';
 
 export type NgonNguWeb = 'vi' | 'en';
 
@@ -31,14 +32,14 @@ const nghe = new Set<() => void>();
 
 /** Đọc ngôn ngữ thật. Gọi trước `dn` ở mã chạy theo sự kiện mà không có component nào của khu đang mở. */
 export function dongBoNgonNgu(): NgonNguWeb {
-  if (!daDoc) { hien = docHien(); daDoc = true; }
+  if (!daDoc) { hien = ghiNgonHien(docHien()); daDoc = true; }
   return hien;
 }
 /** React chỉ gọi hàm này ở máy chủ và lúc hydrate ⇒ `dn` trong lượt vẽ đó phải ra tiếng Anh như HTML máy chủ. */
-const luotGan = (): NgonNguWeb => { hien = 'en'; daDoc = false; return hien; };
+const luotGan = (): NgonNguWeb => { hien = ghiNgonHien('en'); daDoc = false; return hien; };
 
 if (typeof window !== 'undefined') {
-  const doi = () => { hien = docHien(); daDoc = true; nghe.forEach((f) => f()); };
+  const doi = () => { hien = ghiNgonHien(docHien()); daDoc = true; nghe.forEach((f) => f()); };
   window.addEventListener('locale-changed', doi);
   window.addEventListener('ct-ngon-ngu', doi);
 }

@@ -17,18 +17,21 @@ import { codeLabApi } from '@/lib/code-lab-api';
 import { formatRelative } from '@/lib/formatDate';
 import { useAuthStore } from '@/store/authStore';
 import type { IncidentListItem } from '@/types/code-lab';
+import { useDich } from '@/lib/useDich';
+import { chuMayChu, dich } from '@/lib/dich';
 
 function authorName(a: IncidentListItem['author']): string {
   return a.displayName || a.fullName || a.username;
 }
 
 const STATUS_TABS: Array<{ key: string; label: string }> = [
-  { key: 'all', label: 'Tất cả' },
-  { key: 'OPEN', label: 'Đang mắc' },
-  { key: 'RESOLVED', label: 'Đã gỡ' },
+  { key: 'all', get label() { return dich('Tất cả', 'All'); } },
+  { key: 'OPEN', get label() { return dich('Đang mắc', 'Still stuck'); } },
+  { key: 'RESOLVED', get label() { return dich('Đã gỡ', 'Fixed'); } },
 ];
 
 export default function SuCoPage() {
+  const tr = useDich();
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const [items, setItems] = useState<IncidentListItem[]>([]);
   const [total, setTotal] = useState(0);
@@ -81,13 +84,13 @@ export default function SuCoPage() {
       {/* Hero */}
       <div className="mb-6">
         <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide" style={{ color: '#ea580c' }}>
-          <AlertTriangle size={14} /> Code Lab · Sự cố &amp; Lỗi
+          <AlertTriangle size={14} /> {tr('Code Lab · Sự cố & Lỗi', 'Code Lab · Incidents & bugs')}
         </div>
         <h1 className="text-[1.5rem] font-bold leading-tight sm:text-[2rem]">
-          Học từ lỗi của nhau
+          {tr('Học từ lỗi của nhau', "Learn from each other's bugs")}
         </h1>
         <p className="mt-2 max-w-2xl text-[14px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          Gặp một lỗi lạ, một sự cố khi dựng dự án hay chạy bài? Kể lại bạn đang làm gì, lỗi ra sao, và cách bạn đã gỡ (hoặc đang kẹt chỗ nào) — kèm ảnh chụp màn hình. Người sau tìm đúng lỗi của mình sẽ đỡ mất cả buổi.
+          {tr('Gặp một lỗi lạ, một sự cố khi dựng dự án hay chạy bài? Kể lại bạn đang làm gì, lỗi ra sao, và cách bạn đã gỡ (hoặc đang kẹt chỗ nào) — kèm ảnh chụp màn hình. Người sau tìm đúng lỗi của mình sẽ đỡ mất cả buổi.', 'Hit a strange error, or something broke while setting up a project or running a problem? Describe what you were doing, what the error said and how you fixed it (or where you are stuck), with screenshots. The next person who hits the same error will save half a day.')}
         </p>
       </div>
 
@@ -98,12 +101,12 @@ export default function SuCoPage() {
           <input
             value={qInput}
             onChange={(e) => setQInput(e.target.value)}
-            placeholder="Tìm theo lỗi, công nghệ, từ khoá…"
+            placeholder={tr('Tìm theo lỗi, công nghệ, từ khoá…', 'Search by error, technology or keyword…')}
             className="w-full rounded-xl border py-2.5 pl-9 pr-9 text-sm outline-none"
             style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
           />
           {qInput && (
-            <button type="button" onClick={() => { setQInput(''); setQ(''); }} className="absolute right-3 top-1/2 -translate-y-1/2" aria-label="Xoá tìm kiếm">
+            <button type="button" onClick={() => { setQInput(''); setQ(''); }} className="absolute right-3 top-1/2 -translate-y-1/2" aria-label={tr('Xoá tìm kiếm', 'Clear search')}>
               <X size={15} style={{ color: 'var(--text-muted)' }} />
             </button>
           )}
@@ -116,11 +119,11 @@ export default function SuCoPage() {
             className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-white"
             style={{ background: '#ea580c' }}
           >
-            <Plus size={16} /> Chia sẻ sự cố
+            <Plus size={16} /> {tr('Chia sẻ sự cố', 'Share an incident')}
           </motion.button>
         ) : (
           <Link href="/login?redirect=%2Fcode-lab%2Fsu-co" className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-white" style={{ background: '#ea580c' }}>
-            <Plus size={16} /> Đăng nhập để chia sẻ
+            <Plus size={16} /> {tr('Đăng nhập để chia sẻ', 'Log in to share')}
           </Link>
         )}
       </div>
@@ -139,7 +142,7 @@ export default function SuCoPage() {
             {t.label}
           </button>
         ))}
-        {!loading && <span className="ml-auto text-[13px]" style={{ color: 'var(--text-muted)' }}>{total} sự cố</span>}
+        {!loading && <span className="ml-auto text-[13px]" style={{ color: 'var(--text-muted)' }}>{total} {tr('sự cố', 'incidents')}</span>}
       </div>
 
       {/* Danh sách */}
@@ -150,8 +153,8 @@ export default function SuCoPage() {
       ) : items.length === 0 ? (
         <div className="rounded-2xl border py-16 text-center" style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)' }}>
           <AlertTriangle size={30} className="mx-auto mb-3 opacity-50" />
-          <p className="text-sm">Chưa có sự cố nào{q ? ' khớp tìm kiếm' : ''}.</p>
-          {isAuthed && !q && <button onClick={() => setShowForm(true)} className="mt-3 text-sm font-semibold" style={{ color: '#ea580c' }}>Là người đầu tiên chia sẻ →</button>}
+          <p className="text-sm">{tr('Chưa có sự cố nào', 'No incidents')}{q ? tr(' khớp tìm kiếm', ' match your search') : ''}.</p>
+          {isAuthed && !q && <button onClick={() => setShowForm(true)} className="mt-3 text-sm font-semibold" style={{ color: '#ea580c' }}>{tr('Là người đầu tiên chia sẻ →', 'Be the first to share →')}</button>}
         </div>
       ) : (
         <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -179,7 +182,7 @@ export default function SuCoPage() {
             className="inline-flex items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-medium"
             style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
           >
-            {loadingMore ? <Loader2 size={15} className="animate-spin" /> : null} Xem thêm
+            {loadingMore ? <Loader2 size={15} className="animate-spin" /> : null} {tr('Xem thêm', 'Show more')}
           </button>
         </div>
       )}
@@ -192,6 +195,7 @@ export default function SuCoPage() {
 }
 
 function IncidentCard({ it }: { it: IncidentListItem }) {
+  const tr = useDich();
   return (
     <Link
       href={`/code-lab/su-co/${it.id}`}
@@ -214,7 +218,7 @@ function IncidentCard({ it }: { it: IncidentListItem }) {
               ? { background: 'rgba(22,163,74,0.12)', color: '#16a34a' }
               : { background: 'rgba(234,88,12,0.12)', color: '#ea580c' }}
           >
-            {it.status === 'RESOLVED' ? <span className="inline-flex items-center gap-1"><CheckCircle2 size={11} /> Đã gỡ</span> : 'Đang mắc'}
+            {it.status === 'RESOLVED' ? <span className="inline-flex items-center gap-1"><CheckCircle2 size={11} /> {tr('Đã gỡ', 'Fixed')}</span> : tr('Đang mắc', 'Still stuck')}
           </span>
           {it.track && <span className="truncate text-[11px]" style={{ color: it.track.color || 'var(--text-muted)' }}>{it.track.name}</span>}
         </div>
@@ -223,7 +227,7 @@ function IncidentCard({ it }: { it: IncidentListItem }) {
         <div className="mt-auto flex items-center gap-3 pt-2 text-[12px]" style={{ color: 'var(--text-muted)' }}>
           <span className="truncate">{authorName(it.author)}</span>
           <span>·</span>
-          <span>{formatRelative(it.createdAt)}</span>
+          <span>{formatRelative(it.createdAt, { ngon: tr('vi', 'en') })}</span>
           <span className="ml-auto flex items-center gap-2.5">
             {it.imageCount > 0 && <span className="inline-flex items-center gap-1"><ImageIcon size={12} />{it.imageCount}</span>}
             <span className="inline-flex items-center gap-1"><MessageCircle size={12} />{it.commentCount}</span>
@@ -247,6 +251,7 @@ function IncidentCard({ it }: { it: IncidentListItem }) {
 const MAX_IMAGES = 4;
 
 function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (it: IncidentListItem) => void }) {
+  const tr = useDich();
   const [title, setTitle] = useState('');
   const [context, setContext] = useState('');
   const [errorText, setErrorText] = useState('');
@@ -274,8 +279,8 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErr(null);
-    if (title.trim().length < 3) { setErr('Tiêu đề cần ít nhất 3 ký tự.'); return; }
-    if (context.trim().length < 3) { setErr('Hãy mô tả bạn đang làm gì.'); return; }
+    if (title.trim().length < 3) { setErr(tr('Tiêu đề cần ít nhất 3 ký tự.', 'The title needs at least 3 characters.')); return; }
+    if (context.trim().length < 3) { setErr(tr('Hãy mô tả bạn đang làm gì.', 'Please describe what you were doing.')); return; }
     setSubmitting(true);
     try {
       const fd = new FormData();
@@ -296,7 +301,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
       });
     } catch (e2: unknown) {
       const msg = (e2 as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setErr(msg || 'Đăng không thành công, thử lại nhé.');
+      setErr(chuMayChu(msg) || tr('Đăng không thành công, thử lại nhé.', 'Could not post it. Please try again.'));
       setSubmitting(false);
     }
   };
@@ -322,33 +327,33 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
         style={{ background: 'var(--bg-card)', color: 'var(--text-primary)', border: '1px solid var(--border-color)' }}
       >
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="flex items-center gap-2 text-lg font-bold"><AlertTriangle size={18} style={{ color: '#ea580c' }} /> Chia sẻ sự cố</h2>
-          <button type="button" onClick={onClose} aria-label="Đóng"><X size={20} style={{ color: 'var(--text-muted)' }} /></button>
+          <h2 className="flex items-center gap-2 text-lg font-bold"><AlertTriangle size={18} style={{ color: '#ea580c' }} /> {tr('Chia sẻ sự cố', 'Share an incident')}</h2>
+          <button type="button" onClick={onClose} aria-label={tr('Đóng', 'Close')}><X size={20} style={{ color: 'var(--text-muted)' }} /></button>
         </div>
 
-        <label className="mb-1 block text-[13px] font-semibold">Tiêu đề <span style={{ color: '#ea580c' }}>*</span></label>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} placeholder="VD: Spring Boot chạy lên là 'Port 8080 already in use'" className="mb-3 w-full rounded-xl border px-3 py-2.5 text-sm outline-none" style={field} />
+        <label className="mb-1 block text-[13px] font-semibold">{tr('Tiêu đề', 'Title')} <span style={{ color: '#ea580c' }}>*</span></label>
+        <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} placeholder={tr("VD: Spring Boot chạy lên là 'Port 8080 already in use'", "e.g. Spring Boot says 'Port 8080 already in use' on startup")} className="mb-3 w-full rounded-xl border px-3 py-2.5 text-sm outline-none" style={field} />
 
-        <label className="mb-1 block text-[13px] font-semibold">Mình đang làm gì? <span style={{ color: '#ea580c' }}>*</span></label>
-        <textarea value={context} onChange={(e) => setContext(e.target.value)} rows={3} placeholder="Bối cảnh: bài/đồ án nào, bước nào thì gặp…" className="mb-3 w-full rounded-xl border px-3 py-2.5 text-sm outline-none" style={field} />
+        <label className="mb-1 block text-[13px] font-semibold">{tr('Mình đang làm gì?', 'What were you doing?')} <span style={{ color: '#ea580c' }}>*</span></label>
+        <textarea value={context} onChange={(e) => setContext(e.target.value)} rows={3} placeholder={tr('Bối cảnh: bài/đồ án nào, bước nào thì gặp…', 'Context: which problem or project, and at which step it happened…')} className="mb-3 w-full rounded-xl border px-3 py-2.5 text-sm outline-none" style={field} />
 
-        <label className="mb-1 block text-[13px] font-semibold">Lỗi / log (dán nguyên văn)</label>
-        <textarea value={errorText} onChange={(e) => setErrorText(e.target.value)} rows={3} placeholder="Dán thông báo lỗi, stack trace…" className="mb-3 w-full rounded-xl border px-3 py-2.5 font-mono text-[12px] outline-none" style={field} />
+        <label className="mb-1 block text-[13px] font-semibold">{tr('Lỗi / log (dán nguyên văn)', 'Error / log (paste it as is)')}</label>
+        <textarea value={errorText} onChange={(e) => setErrorText(e.target.value)} rows={3} placeholder={tr('Dán thông báo lỗi, stack trace…', 'Paste the error message, stack trace…')} className="mb-3 w-full rounded-xl border px-3 py-2.5 font-mono text-[12px] outline-none" style={field} />
 
-        <label className="mb-1 block text-[13px] font-semibold">Cách gỡ / bài học (nếu đã xong)</label>
-        <textarea value={solution} onChange={(e) => setSolution(e.target.value)} rows={3} placeholder="Mình đã sửa thế nào, rút ra điều gì…" className="mb-3 w-full rounded-xl border px-3 py-2.5 text-sm outline-none" style={field} />
+        <label className="mb-1 block text-[13px] font-semibold">{tr('Cách gỡ / bài học (nếu đã xong)', 'Fix / lesson learned (if solved)')}</label>
+        <textarea value={solution} onChange={(e) => setSolution(e.target.value)} rows={3} placeholder={tr('Mình đã sửa thế nào, rút ra điều gì…', 'How you fixed it and what you learned…')} className="mb-3 w-full rounded-xl border px-3 py-2.5 text-sm outline-none" style={field} />
 
-        <label className="mb-1 block text-[13px] font-semibold">Thẻ (cách nhau bằng dấu phẩy)</label>
+        <label className="mb-1 block text-[13px] font-semibold">{tr('Thẻ (cách nhau bằng dấu phẩy)', 'Tags (separated by commas)')}</label>
         <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="spring-boot, port, maven" className="mb-3 w-full rounded-xl border px-3 py-2.5 text-sm outline-none" style={field} />
 
         {/* Ảnh */}
-        <label className="mb-1 block text-[13px] font-semibold">Ảnh chụp màn hình (tối đa {MAX_IMAGES})</label>
+        <label className="mb-1 block text-[13px] font-semibold">{tr('Ảnh chụp màn hình (tối đa', 'Screenshots (at most')} {MAX_IMAGES})</label>
         <div className="mb-3 flex flex-wrap gap-2">
           {previews.map((src, i) => (
             <span key={i} className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt="" className="h-16 w-16 rounded-lg object-cover" style={{ border: '1px solid var(--border-color)' }} />
-              <button type="button" onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))} className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full text-white" style={{ background: '#ef4444' }} aria-label="Bỏ ảnh">
+              <button type="button" onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))} className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full text-white" style={{ background: '#ef4444' }} aria-label={tr('Bỏ ảnh', 'Remove image')}>
                 <Trash2 size={11} />
               </button>
             </span>
@@ -362,7 +367,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
         </div>
 
         <div className="mb-4 flex items-center gap-2">
-          <span className="text-[13px] font-semibold">Trạng thái:</span>
+          <span className="text-[13px] font-semibold">{tr('Trạng thái:', 'Status:')}</span>
           {(['OPEN', 'RESOLVED'] as const).map((s) => (
             <button
               key={s}
@@ -373,7 +378,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
                 ? { background: s === 'RESOLVED' ? '#16a34a' : '#ea580c', color: '#fff' }
                 : { background: 'var(--bg-surface)', color: 'var(--text-secondary)', border: '1px solid var(--border-color)' }}
             >
-              {s === 'RESOLVED' ? 'Đã gỡ được' : 'Vẫn đang mắc'}
+              {s === 'RESOLVED' ? tr('Đã gỡ được', 'Fixed') : tr('Vẫn đang mắc', 'Still stuck')}
             </button>
           ))}
         </div>
@@ -381,9 +386,9 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
         {err && <p className="mb-3 rounded-lg px-3 py-2 text-[13px]" style={{ background: 'rgba(239,68,68,0.10)', color: '#ef4444' }}>{err}</p>}
 
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="rounded-xl px-4 py-2.5 text-sm font-medium" style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>Huỷ</button>
+          <button type="button" onClick={onClose} className="rounded-xl px-4 py-2.5 text-sm font-medium" style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>{tr('Huỷ', 'Cancel')}</button>
           <button type="submit" disabled={submitting} className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60" style={{ background: '#ea580c' }}>
-            {submitting ? <Loader2 size={15} className="animate-spin" /> : null} Đăng
+            {submitting ? <Loader2 size={15} className="animate-spin" /> : null} {tr('Đăng', 'Post')}
           </button>
         </div>
       </motion.form>

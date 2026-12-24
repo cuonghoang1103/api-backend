@@ -19,7 +19,7 @@ export async function generateMetadata(
   // regardless, which is the part that fixes the shared-link bug.
   let title = 'Code Lab — CuongThai';
   let description =
-    'Học lập trình qua lộ trình bài tập chấm điểm, ví dụ mẫu và lời giải trên CuongThai Code Lab.';
+    'Learn to code through graded problem tracks, worked examples and solutions on CuongThai Code Lab.';
 
   const { mon, trangThai } = await layMon(trackSlug);
   // Môn không có: khách nhận 404 thật từ middleware; dòng này lo lượt còn lại (đã đăng nhập, điều hướng trong app).

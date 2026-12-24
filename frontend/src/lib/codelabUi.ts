@@ -11,13 +11,14 @@
  * của `lib/codelabPractice.ts` (nhánh codelab-be) — khi gộp hai nhánh thì giữ MỘT bản.
  */
 import type { CodeDifficulty } from '@/types/code-lab';
+import { dich } from './dich';
 
 /** Chip độ khó tiếng Việt: Dễ xanh · Vừa vàng · Khó đỏ (· Chuyên gia tím). */
 export const DIFF_UI: Record<CodeDifficulty, { label: string; labelEn: string; color: string; bg: string; border: string; rank: number }> = {
-  EASY: { label: 'Dễ', labelEn: 'Easy', color: '#15803d', bg: '#dcfce7', border: '#86efac', rank: 0 },
-  MEDIUM: { label: 'Vừa', labelEn: 'Medium', color: '#a16207', bg: '#fef9c3', border: '#fde047', rank: 1 },
-  HARD: { label: 'Khó', labelEn: 'Hard', color: '#b91c1c', bg: '#fee2e2', border: '#fca5a5', rank: 2 },
-  EXPERT: { label: 'Chuyên gia', labelEn: 'Expert', color: '#6d28d9', bg: '#ede9fe', border: '#c4b5fd', rank: 3 },
+  EASY: { get label() { return dich('Dễ', 'Easy'); }, labelEn: 'Easy', color: '#15803d', bg: '#dcfce7', border: '#86efac', rank: 0 },
+  MEDIUM: { get label() { return dich('Vừa', 'Medium'); }, labelEn: 'Medium', color: '#a16207', bg: '#fef9c3', border: '#fde047', rank: 1 },
+  HARD: { get label() { return dich('Khó', 'Hard'); }, labelEn: 'Hard', color: '#b91c1c', bg: '#fee2e2', border: '#fca5a5', rank: 2 },
+  EXPERT: { get label() { return dich('Chuyên gia', 'Expert'); }, labelEn: 'Expert', color: '#6d28d9', bg: '#ede9fe', border: '#c4b5fd', rank: 3 },
 };
 
 export const DIFF_ORDER: CodeDifficulty[] = ['EASY', 'MEDIUM', 'HARD', 'EXPERT'];

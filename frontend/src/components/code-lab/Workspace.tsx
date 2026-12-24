@@ -31,6 +31,8 @@ import toast from 'react-hot-toast';
 import { SoanCode, ThanhSoan, useTuyChonSoan } from '@/components/code-lab/editor/SoanCode';
 import { codeLabApi } from '@/lib/code-lab-api';
 import type { CodeBlock } from '@/types/code-lab';
+import { useDich } from '@/lib/useDich';
+import { chuMayChu } from '@/lib/dich';
 
 export interface WorkspaceFlavor {
   /** NetBeans wording: "class" and "package" instead of "file" and "folder". */
@@ -98,6 +100,7 @@ interface Props {
 }
 
 export function Workspace({ files, onChange, exerciseId, trackSlug, language, projectName, editorHeight = 320, compact = false }: Props) {
+  const tr = useDich();
   const flavor = useMemo(() => flavorFor(trackSlug, language), [trackSlug, language]);
   const [active, setActive] = useState(0);
   const [busy, setBusy] = useState<'zip' | 'import' | null>(null);
@@ -110,7 +113,7 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
 
   const words = flavor.javaStyle
     ? { file: 'class', files: 'class', folder: 'package', newFile: 'New Java Class', newFolder: 'New package' }
-    : { file: 'file', files: 'file', folder: 'thư mục', newFile: 'Thêm file', newFolder: 'Thêm thư mục' };
+    : { file: 'file', files: 'file', folder: tr('thư mục', 'folder'), newFile: tr('Thêm file', 'Add file'), newFolder: tr('Thêm thư mục', 'Add folder') };
 
   const setCode = useCallback((code: string) => {
     onChange(files.map((f, i) => (i === idx ? { ...f, code } : f)));
@@ -118,27 +121,27 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
 
   const addFile = (presetDir?: string) => {
     const prompt1 = flavor.javaStyle
-      ? `Tên package (để trống nếu đặt ở gốc), ví dụ: model`
-      : `Thư mục (để trống nếu đặt ở gốc)`;
+      ? tr(`Tên package (để trống nếu đặt ở gốc), ví dụ: model`, 'Package name (leave empty for the root), e.g. model')
+      : tr(`Thư mục (để trống nếu đặt ở gốc)`, 'Folder (leave empty for the root)');
     const dir = presetDir !== undefined ? presetDir : (window.prompt(prompt1, '') ?? null);
     if (dir === null) return;
     const cleanDir = dir.replace(/^\/+|\/+$/g, '').replace(/\.+/g, flavor.javaStyle ? '/' : '.');
 
-    const prompt2 = flavor.javaStyle ? 'Tên class, ví dụ: Student' : `Tên file, ví dụ: ${flavor.defaultFile}`;
+    const prompt2 = flavor.javaStyle ? tr('Tên class, ví dụ: Student', 'Class name, e.g. Student') : tr(`Tên file, ví dụ: ${flavor.defaultFile}`, `File name, e.g. ${flavor.defaultFile}`);
     const raw = window.prompt(prompt2, '');
     if (!raw) return;
     let base = raw.trim();
 
     if (flavor.javaStyle) {
       base = base.replace(/\.java$/i, '');
-      if (!javaIdent(base)) { toast.error('Tên class không hợp lệ (chữ cái, số, _ và không bắt đầu bằng số).'); return; }
+      if (!javaIdent(base)) { toast.error(tr('Tên class không hợp lệ (chữ cái, số, _ và không bắt đầu bằng số).', "Invalid class name (letters, digits and _ only, and it can't start with a digit).")); return; }
       base += '.java';
     } else if (!/\.[a-z0-9]+$/i.test(base)) {
       base += flavor.ext;
     }
 
     const path = cleanDir ? `${cleanDir}/${base}` : base;
-    if (files.some((f) => f.name === path)) { toast.error(`Đã có ${path}`); return; }
+    if (files.some((f) => f.name === path)) { toast.error(tr(`Đã có ${path}`, `${path} already exists`)); return; }
     const code = flavor.scaffold(cleanDir, base.replace(/\.[a-z0-9]+$/i, ''));
     onChange([...files, { name: path, language, code }]);
     setActive(files.length);
@@ -146,17 +149,17 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
 
   const rename = () => {
     if (!current) return;
-    const next = window.prompt('Đường dẫn mới', current.name);
+    const next = window.prompt(tr('Đường dẫn mới', 'New path'), current.name);
     if (!next || next === current.name) return;
     const path = next.replace(/^\/+/, '').trim();
-    if (!path || path.includes('..')) { toast.error('Đường dẫn không hợp lệ.'); return; }
-    if (files.some((f, i) => i !== idx && f.name === path)) { toast.error(`Đã có ${path}`); return; }
+    if (!path || path.includes('..')) { toast.error(tr('Đường dẫn không hợp lệ.', 'Invalid path.')); return; }
+    if (files.some((f, i) => i !== idx && f.name === path)) { toast.error(tr(`Đã có ${path}`, `${path} already exists`)); return; }
     onChange(files.map((f, i) => (i === idx ? { ...f, name: path } : f)));
   };
 
   const remove = () => {
     if (!current) return;
-    if (!window.confirm(`Xoá ${current.name}? Không khôi phục được.`)) return;
+    if (!window.confirm(tr(`Xoá ${current.name}? Không khôi phục được.`, `Delete ${current.name}? This can't be undone.`))) return;
     onChange(files.filter((_, i) => i !== idx));
     setActive(Math.max(0, idx - 1));
   };
@@ -170,7 +173,7 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
       a.href = url; a.download = `${projectName}.zip`;
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
-    } catch { toast.error('Không tải được .zip.'); } finally { setBusy(null); }
+    } catch { toast.error(tr('Không tải được .zip.', 'Could not download the .zip.')); } finally { setBusy(null); }
   };
 
   const importZip = async (file: File) => {
@@ -179,13 +182,13 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
       const res = await codeLabApi.importWorkspace(exerciseId, file);
       const got = res.data.data;
       if (files.some((f) => f.code.trim()) &&
-          !window.confirm(`Nạp ${got.files.length} file từ zip và THAY THẾ toàn bộ nội dung đang có?`)) return;
+          !window.confirm(tr(`Nạp ${got.files.length} file từ zip và THAY THẾ toàn bộ nội dung đang có?`, `Import ${got.files.length} files from the zip and REPLACE everything you have now?`))) return;
       onChange(got.files);
       setActive(0);
-      toast.success(`Đã nạp ${got.files.length} file${got.skipped ? ` (bỏ qua ${got.skipped})` : ''}`);
+      toast.success(tr(`Đã nạp ${got.files.length} file${got.skipped ? ` (bỏ qua ${got.skipped})` : ''}`, `Imported ${got.files.length} files${got.skipped ? ` (skipped ${got.skipped})` : ''}`));
     } catch (e: unknown) {
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      toast.error(msg || 'Không đọc được file .zip.');
+      toast.error(chuMayChu(msg) || tr('Không đọc được file .zip.', 'Could not read the .zip file.'));
     } finally { setBusy(null); }
   };
 
@@ -208,7 +211,7 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
           <FilePlus size={13} /> {words.newFile}
         </button>
         {flavor.javaStyle && (
-          <button onClick={() => { const p = window.prompt('Tên package, ví dụ: service', ''); if (p) addFile(p.replace(/\./g, '/')); }}
+          <button onClick={() => { const p = window.prompt(tr('Tên package, ví dụ: service', 'Package name, e.g. service'), ''); if (p) addFile(p.replace(/\./g, '/')); }}
             className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium"
             style={{ borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}>
             <FolderPlus size={13} /> {words.newFolder}
@@ -217,11 +220,11 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
         <span className="mx-1 h-4 w-px" style={{ background: 'var(--border-color)' }} />
         <button onClick={rename} disabled={!current} className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs disabled:opacity-40"
           style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-          <Pencil size={13} /> Đổi tên
+          <Pencil size={13} /> {tr('Đổi tên', 'Rename')}
         </button>
         <button onClick={remove} disabled={files.length <= 1} className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs disabled:opacity-40"
           style={{ borderColor: 'var(--border-color)', color: '#ef4444' }}>
-          <Trash2 size={13} /> Xoá
+          <Trash2 size={13} /> {tr('Xoá', 'Delete')}
         </button>
         {flavor.canZip && (
           <>
@@ -230,12 +233,12 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
               className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs disabled:opacity-40"
               style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
               {busy === 'zip' ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />}
-              {flavor.javaStyle ? 'Tải .zip (mở bằng NetBeans)' : 'Tải .zip'}
+              {flavor.javaStyle ? tr('Tải .zip (mở bằng NetBeans)', 'Download .zip (opens in NetBeans)') : tr('Tải .zip', 'Download .zip')}
             </button>
             <button onClick={() => importRef.current?.click()} disabled={busy !== null}
               className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs disabled:opacity-40"
               style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-              {busy === 'import' ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />} Nạp .zip
+              {busy === 'import' ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />} {tr('Nạp .zip', 'Import .zip')}
             </button>
             <input ref={importRef} type="file" accept=".zip" className="hidden"
               onChange={(e) => { const f = e.target.files?.[0]; if (f) void importZip(f); e.target.value = ''; }} />
@@ -250,7 +253,7 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
           {tree.map(([dir, entries]) => (
             <div key={dir || '(root)'} className="mb-1.5">
               <div className="mb-0.5 truncate px-1 text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
-                {dir ? (flavor.javaStyle ? dir.replace(/\//g, '.') : dir) : '(gốc)'}
+                {dir ? (flavor.javaStyle ? dir.replace(/\//g, '.') : dir) : tr('(gốc)', '(root)')}
               </div>
               {entries.map(({ file, i }) => (
                 <button key={file.name} onClick={() => setActive(i)}
@@ -264,7 +267,7 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
               ))}
             </div>
           ))}
-          {!files.length && <p className="px-1 text-xs" style={{ color: 'var(--text-secondary)' }}>Chưa có file nào.</p>}
+          {!files.length && <p className="px-1 text-xs" style={{ color: 'var(--text-secondary)' }}>{tr('Chưa có file nào.', 'No files yet.')}</p>}
         </div>
 
         <div className="p-2">
@@ -279,7 +282,7 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
             </>
           ) : (
             <p className="p-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Bấm “{words.newFile}” để bắt đầu.
+              {tr('Bấm “', 'Press “')}{words.newFile}{tr('” để bắt đầu.', '” to start.')}
             </p>
           )}
         </div>

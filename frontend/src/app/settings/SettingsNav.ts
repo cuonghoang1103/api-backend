@@ -1,3 +1,4 @@
+import { dich } from '../../lib/dich';
 /**
  * Single source of truth for the /settings section list.
  *
@@ -19,38 +20,38 @@ export interface SettingsSection {
 export const SETTINGS_SECTIONS: SettingsSection[] = [
   {
     href: '/settings/profile',
-    label: 'Hồ sơ',
+    get label() { return dich('Hồ sơ', 'Profile'); },
     icon: 'User',
-    description: 'Tên hiển thị, ảnh đại diện, tiểu sử, liên kết mạng xã hội',
+    get description() { return dich('Tên hiển thị, ảnh đại diện, tiểu sử, liên kết mạng xã hội', 'Display name, avatar, bio and social links'); },
   },
   {
     href: '/settings/notifications',
-    label: 'Thông báo',
+    get label() { return dich('Thông báo', 'Notifications'); },
     icon: 'Bell',
-    description: 'Loại thông báo muốn nhận, âm thanh riêng cho từng loại, âm lượng',
+    get description() { return dich('Loại thông báo muốn nhận, âm thanh riêng cho từng loại, âm lượng', 'Which notifications you get, a sound for each type, volume'); },
   },
   {
     href: '/settings/appearance',
-    label: 'Giao diện',
+    get label() { return dich('Giao diện', 'Appearance'); },
     icon: 'Palette',
-    description: 'Chế độ sáng/tối, ngôn ngữ hiển thị, giảm chuyển động',
+    get description() { return dich('Chế độ sáng/tối, ngôn ngữ hiển thị, giảm chuyển động', 'Light or dark mode, display language, reduced motion'); },
   },
   {
     href: '/settings/privacy',
-    label: 'Riêng tư',
+    get label() { return dich('Riêng tư', 'Privacy'); },
     icon: 'Lock',
-    description: 'Ai được nhắn tin cho bạn, danh sách người đã chặn',
+    get description() { return dich('Ai được nhắn tin cho bạn, danh sách người đã chặn', 'Who can message you, and the people you have blocked'); },
   },
   {
     href: '/settings/security',
-    label: 'Bảo mật',
+    get label() { return dich('Bảo mật', 'Security'); },
     icon: 'ShieldCheck',
-    description: 'Đổi mật khẩu, xác thực email, lịch sử đăng nhập gần nhất',
+    get description() { return dich('Đổi mật khẩu, xác thực email, lịch sử đăng nhập gần nhất', 'Change your password, verify your email, see your last login'); },
   },
   {
     href: '/settings/account',
-    label: 'Tài khoản & Dữ liệu',
+    get label() { return dich('Tài khoản & Dữ liệu', 'Account & data'); },
     icon: 'Database',
-    description: 'Thông tin tài khoản, tải bản sao dữ liệu, yêu cầu xoá tài khoản',
+    get description() { return dich('Thông tin tài khoản, tải bản sao dữ liệu, yêu cầu xoá tài khoản', 'Account details, download a copy of your data, request account deletion'); },
   },
 ];

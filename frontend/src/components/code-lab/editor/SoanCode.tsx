@@ -23,6 +23,8 @@ import {
   apSua, batTatChuThich, doiDong, goKyTu, hoNgon, nhanDoiDong, thutLe, xoaLui, xuongDong, type Sua, type Vao,
 } from './soanLogic';
 import { layGoiY, moRongDoanMau, type KetQuaGoiY, type LoaiGoiY } from './goiY';
+import { useDich } from '@/lib/useDich';
+import { dich } from '@/lib/dich';
 
 export interface TuyChonSoan {
   /** Tự đóng ngoặc/nháy/thẻ JSX + Backspace xoá cặp. */
@@ -83,7 +85,7 @@ const layerStyle: React.CSSProperties = {
   boxSizing: 'border-box',
 };
 
-const NHAN_LOAI: Record<LoaiGoiY, string> = { 'tu-khoa': 'từ khoá', ham: 'hàm', 'thanh-vien': 'thành viên', 'doan-mau': 'đoạn mẫu', 'trong-tep': 'trong tệp' };
+const NHAN_LOAI: Record<LoaiGoiY, string> = { get 'tu-khoa'() { return dich('từ khoá', 'keyword'); }, get ham() { return dich('hàm', 'function'); }, get 'thanh-vien'() { return dich('thành viên', 'member'); }, get 'doan-mau'() { return dich('đoạn mẫu', 'snippet'); }, get 'trong-tep'() { return dich('trong tệp', 'in this file'); } };
 const KY_TU_ID = /^[\p{L}\p{N}_$]$/u;
 
 interface Props {
@@ -100,6 +102,7 @@ interface Props {
 }
 
 export function SoanCode({ value, onChange, language, tenTep = '', height = 200, placeholder, tuyChon = TUY_CHON_MAC_DINH, ariaLabel }: Props) {
+  const tr = useDich();
   const taRef = useRef<HTMLTextAreaElement>(null);
   const preRef = useRef<HTMLPreElement>(null);
   const khungRef = useRef<HTMLDivElement>(null);
@@ -271,7 +274,7 @@ export function SoanCode({ value, onChange, language, tenTep = '', height = 200,
         autoCapitalize="off"
         autoCorrect="off"
         autoComplete="off"
-        aria-label={ariaLabel ?? (tenTep ? `Soạn ${tenTep}` : 'Ô soạn code')}
+        aria-label={ariaLabel ?? (tenTep ? tr(`Soạn ${tenTep}`, `Edit ${tenTep}`) : tr('Ô soạn code', 'Code editor'))}
         aria-describedby={huongDanId}
         aria-autocomplete="list"
         aria-expanded={goiY ? 'true' : 'false'}
@@ -281,13 +284,13 @@ export function SoanCode({ value, onChange, language, tenTep = '', height = 200,
         style={{ ...layerStyle, color: 'transparent', WebkitTextFillColor: 'transparent' }}
       />
       <span id={huongDanId} className="sr-only">
-        Tab thụt lề; nhấn Esc rồi Tab để rời ô soạn. Ctrl+Space hoặc Ctrl+I mở gợi ý. Ctrl hoặc Command + Enter để chạy thử.
+        {tr('Tab thụt lề; nhấn Esc rồi Tab để rời ô soạn. Ctrl+Space hoặc Ctrl+I mở gợi ý. Ctrl hoặc Command + Enter để chạy thử.', 'Tab indents; press Esc then Tab to leave the editor. Ctrl+Space or Ctrl+I opens suggestions. Ctrl or Command + Enter runs the tests.')}
       </span>
       {goiY && (
         <ul
           id={lbId}
           role="listbox"
-          aria-label="Gợi ý"
+          aria-label={tr('Gợi ý', 'Suggestions')}
           className="absolute z-20 max-h-[232px] w-[280px] overflow-y-auto rounded-md border py-1 text-[12px] shadow-lg"
           style={{ left: goiY.x, top: goiY.y, background: '#252526', borderColor: '#454545', color: '#d4d4d4', fontFamily: layerStyle.fontFamily }}
         >
@@ -310,29 +313,30 @@ export function SoanCode({ value, onChange, language, tenTep = '', height = 200,
           ))}
         </ul>
       )}
-      {goiY && <span className="sr-only" aria-live="polite">{goiY.muc.length} gợi ý</span>}
+      {goiY && <span className="sr-only" aria-live="polite">{goiY.muc.length} {tr('gợi ý', 'suggestions')}</span>}
     </div>
   );
 }
 
 /** Bảng phím tắt + hai công tắc — đặt cạnh tên tệp trong Workspace. Dùng <details> nên mở/đóng được bằng bàn phím. */
 export function ThanhSoan({ tuyChon, onDoi }: { tuyChon: TuyChonSoan; onDoi: (t: TuyChonSoan) => void }) {
+  const tr = useDich();
   const PHIM: Array<[string, string]> = [
-    ['Ctrl/⌘ + Enter', 'Chạy thử (kiểm mẫu)'],
-    ['Ctrl/⌘ + Shift + Enter', 'Nộp (toàn bộ kiểm)'],
-    ['Ctrl + Space · Ctrl + I', 'Mở gợi ý'],
-    ['↑ ↓ · Enter / Tab · Esc', 'Chọn · nhận · đóng gợi ý'],
-    ['Tab · Shift + Tab', 'Thụt / lùi lề (cả nhiều dòng)'],
-    ['Ctrl/⌘ + /', 'Bật/tắt chú thích dòng'],
-    ['Alt + ↑ / ↓', 'Dời dòng lên / xuống'],
-    ['Shift + Alt + ↓', 'Nhân đôi dòng'],
-    ['Ctrl/⌘ + Z · Shift + Z', 'Hoàn tác · làm lại'],
-    ['Esc rồi Tab', 'Rời ô soạn bằng bàn phím'],
+    ['Ctrl/⌘ + Enter', tr('Chạy thử (kiểm mẫu)', 'Run tests (samples)')],
+    ['Ctrl/⌘ + Shift + Enter', tr('Nộp (toàn bộ kiểm)', 'Submit (every test)')],
+    ['Ctrl + Space · Ctrl + I', tr('Mở gợi ý', 'Open suggestions')],
+    ['↑ ↓ · Enter / Tab · Esc', tr('Chọn · nhận · đóng gợi ý', 'Choose · accept · close suggestions')],
+    ['Tab · Shift + Tab', tr('Thụt / lùi lề (cả nhiều dòng)', 'Indent / outdent (several lines too)')],
+    ['Ctrl/⌘ + /', tr('Bật/tắt chú thích dòng', 'Toggle line comment')],
+    ['Alt + ↑ / ↓', tr('Dời dòng lên / xuống', 'Move line up / down')],
+    ['Shift + Alt + ↓', tr('Nhân đôi dòng', 'Duplicate line')],
+    ['Ctrl/⌘ + Z · Shift + Z', tr('Hoàn tác · làm lại', 'Undo · redo')],
+    [tr('Esc rồi Tab', 'Esc then Tab'), tr('Rời ô soạn bằng bàn phím', 'Leave the editor with the keyboard')],
   ];
   return (
     <details className="relative shrink-0 text-[11px]">
-      <summary className="cursor-pointer select-none rounded px-1.5 py-0.5" style={{ color: 'var(--text-secondary)' }} title="Phím tắt và trợ giúp gõ">
-        ⌨ Phím tắt
+      <summary className="cursor-pointer select-none rounded px-1.5 py-0.5" style={{ color: 'var(--text-secondary)' }} title={tr('Phím tắt và trợ giúp gõ', 'Keyboard shortcuts and typing help')}>
+        {tr('⌨ Phím tắt', '⌨ Shortcuts')}
       </summary>
       <div
         className="absolute right-0 z-30 mt-1 w-[300px] rounded-lg border p-3 shadow-lg"
@@ -351,14 +355,14 @@ export function ThanhSoan({ tuyChon, onDoi }: { tuyChon: TuyChonSoan; onDoi: (t:
         <div className="mt-2 space-y-1 border-t pt-2" style={{ borderColor: 'var(--border-color)' }}>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={tuyChon.dongCap} onChange={(e) => onDoi({ ...tuyChon, dongCap: e.target.checked })} />
-            Tự đóng ngoặc, nháy, thẻ JSX
+            {tr('Tự đóng ngoặc, nháy, thẻ JSX', 'Auto-close brackets, quotes and JSX tags')}
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={tuyChon.goiY} onChange={(e) => onDoi({ ...tuyChon, goiY: e.target.checked })} />
-            Tự hiện gợi ý khi gõ
+            {tr('Tự hiện gợi ý khi gõ', 'Show suggestions while typing')}
           </label>
           <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-            Gợi ý là từ khoá/API chung của ngôn ngữ và tên có trong tệp — không phải trình phân tích kiểu, không chứa lời giải.
+            {tr('Gợi ý là từ khoá/API chung của ngôn ngữ và tên có trong tệp — không phải trình phân tích kiểu, không chứa lời giải.', "Suggestions are the language's common keywords and APIs plus names in this file. There is no type checking, and they never contain the solution.")}
           </p>
         </div>
       </div>

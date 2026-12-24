@@ -6,12 +6,14 @@
  *   1. Trần theo IP, cao (20.000) — chặn một máy dội hàng loạt, kể cả khi có nhiều tài khoản.
  *   2. Thùng riêng: người đăng nhập theo TÀI KHOẢN, khách theo IP (2.000 mỗi thùng).
  * Chỉ token ĐÃ XÁC MINH chữ ký + còn hạn mới được thùng tài khoản. Token giả/hết hạn rơi về thùng IP ⇒ đổi token
- * liên tục không tạo thêm thùng. Đăng nhập / đăng ký / OTP / AI giữ giới hạn riêng của chúng.
+ * liên tục không tạo thêm thùng. Link phát nhạc không gửi được cookie lẫn Bearer, chỉ có vé `?ve=` đã ký: tính theo người của
+ * vé (24/12/2026), không thì một máy khác trong nhà gọi nhiều là nhạc tắt theo. Đăng nhập / đăng ký / OTP / AI giữ giới hạn riêng của chúng.
  */
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import rateLimit, { type Store } from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
+import { nguoiCuaVe } from '../services/nhac/veNghe.js';
 import { extractToken } from './auth.js';
 
 /**
@@ -38,6 +40,7 @@ export function taiKhoanTuToken(req: Request): number | null {
       if (Number.isSafeInteger(d.userId) && (d.userId as number) > 0) id = d.userId as number;
     }
   } catch { /* token giả / hết hạn ⇒ tính như khách */ }
+  id ??= nguoiCuaVe(req.query?.ve);
   r[NHO] = id;
   return id;
 }

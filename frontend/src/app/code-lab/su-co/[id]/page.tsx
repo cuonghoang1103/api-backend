@@ -14,12 +14,14 @@ import { codeLabApi } from '@/lib/code-lab-api';
 import { formatRelative } from '@/lib/formatDate';
 import { useAuthStore } from '@/store/authStore';
 import type { IncidentDetail, IncidentComment } from '@/types/code-lab';
+import { useDich } from '@/lib/useDich';
 
 function authorName(a: { displayName: string | null; fullName: string | null; username: string }): string {
   return a.displayName || a.fullName || a.username;
 }
 
 export default function SuCoChiTietPage() {
+  const tr = useDich();
   const params = useParams();
   const router = useRouter();
   const id = Number(params?.id);
@@ -73,7 +75,7 @@ export default function SuCoChiTietPage() {
 
   const removeIncident = async () => {
     if (!inc || deleting) return;
-    if (!window.confirm('Xoá sự cố này? Không khôi phục được.')) return;
+    if (!window.confirm(tr('Xoá sự cố này? Không khôi phục được.', "Delete this incident? This can't be undone."))) return;
     setDeleting(true);
     try {
       await codeLabApi.deleteIncident(inc.id);
@@ -95,9 +97,9 @@ export default function SuCoChiTietPage() {
     return (
       <div className="cl-root mx-auto max-w-3xl px-4 pb-16 pt-24 text-center" style={{ color: 'var(--text-primary)' }}>
         <AlertTriangle size={34} className="mx-auto mb-3 opacity-50" />
-        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Không tìm thấy sự cố này.</p>
+        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{tr('Không tìm thấy sự cố này.', 'This incident could not be found.')}</p>
         <Link href="/code-lab/su-co" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: '#ea580c' }}>
-          <ArrowLeft size={15} /> Về danh sách
+          <ArrowLeft size={15} /> {tr('Về danh sách', 'Back to the list')}
         </Link>
       </div>
     );
@@ -108,7 +110,7 @@ export default function SuCoChiTietPage() {
   return (
     <div className="cl-root mx-auto max-w-3xl px-4 pb-16 pt-20" style={{ color: 'var(--text-primary)' }}>
       <Link href="/code-lab/su-co" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
-        <ArrowLeft size={15} /> Sự cố &amp; Lỗi
+        <ArrowLeft size={15} /> {tr('Sự cố & Lỗi', 'Incidents & bugs')}
       </Link>
 
       <motion.article
@@ -122,7 +124,7 @@ export default function SuCoChiTietPage() {
               ? { background: 'rgba(22,163,74,0.12)', color: '#16a34a' }
               : { background: 'rgba(234,88,12,0.12)', color: '#ea580c' }}
           >
-            {inc.status === 'RESOLVED' ? <span className="inline-flex items-center gap-1"><CheckCircle2 size={12} /> Đã gỡ</span> : 'Đang mắc'}
+            {inc.status === 'RESOLVED' ? <span className="inline-flex items-center gap-1"><CheckCircle2 size={12} /> {tr('Đã gỡ', 'Fixed')}</span> : tr('Đang mắc', 'Still stuck')}
           </span>
           {inc.track && (
             <Link href={`/code-lab/${inc.track.slug}`} className="text-[12px] font-medium" style={{ color: inc.track.color || 'var(--text-muted)' }}>
@@ -135,18 +137,18 @@ export default function SuCoChiTietPage() {
 
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]" style={{ color: 'var(--text-muted)' }}>
           <span className="font-medium" style={{ color: 'var(--text-secondary)' }}>{authorName(inc.author)}</span>
-          <span>· {formatRelative(inc.createdAt)}</span>
+          <span>· {formatRelative(inc.createdAt, { ngon: tr('vi', 'en') })}</span>
           <span className="inline-flex items-center gap-1">· <Eye size={13} /> {inc.viewCount}</span>
           <span className="inline-flex items-center gap-1">· <MessageCircle size={13} /> {inc.comments.length}</span>
           {canManage && (
             <button onClick={removeIncident} disabled={deleting} className="ml-auto inline-flex items-center gap-1 text-[12px]" style={{ color: '#ef4444' }}>
-              {deleting ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />} Xoá
+              {deleting ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />} {tr('Xoá', 'Delete')}
             </button>
           )}
         </div>
 
         {/* Bối cảnh */}
-        <Section label="Mình đang làm gì">
+        <Section label={tr('Mình đang làm gì', 'What I was doing')}>
           <p className="whitespace-pre-wrap text-[14px] leading-relaxed" style={{ color: 'var(--text-primary)' }}>{inc.context}</p>
         </Section>
 
@@ -156,7 +158,7 @@ export default function SuCoChiTietPage() {
             {inc.images.map((src, i) => (
               <button key={i} type="button" onClick={() => setLightbox(src)} className="overflow-hidden rounded-xl" style={{ border: '1px solid var(--border-color)' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={`Ảnh ${i + 1}`} className="h-32 w-full object-cover transition hover:scale-[1.03]" />
+                <img src={src} alt={tr(`Ảnh ${i + 1}`, `Image ${i + 1}`)} className="h-32 w-full object-cover transition hover:scale-[1.03]" />
               </button>
             ))}
           </div>
@@ -164,7 +166,7 @@ export default function SuCoChiTietPage() {
 
         {/* Lỗi / log */}
         {inc.errorText && (
-          <Section label="Lỗi / log">
+          <Section label={tr('Lỗi / log', 'Error / log')}>
             <pre className="overflow-x-auto rounded-xl p-3 font-mono text-[12.5px] leading-relaxed" style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', color: 'var(--text-primary)' }}>
               {inc.errorText}
             </pre>
@@ -173,7 +175,7 @@ export default function SuCoChiTietPage() {
 
         {/* Cách gỡ */}
         {inc.solution && (
-          <Section label="Cách gỡ / bài học">
+          <Section label={tr('Cách gỡ / bài học', 'How it was fixed / lesson learned')}>
             <p className="whitespace-pre-wrap text-[14px] leading-relaxed" style={{ color: 'var(--text-primary)' }}>{inc.solution}</p>
           </Section>
         )}
@@ -193,7 +195,7 @@ export default function SuCoChiTietPage() {
       {/* Bình luận */}
       <section className="mt-8">
         <h2 className="mb-3 flex items-center gap-2 text-[15px] font-semibold">
-          <MessageCircle size={16} /> Bình luận ({inc.comments.length})
+          <MessageCircle size={16} /> {tr('Bình luận (', 'Comments (')}{inc.comments.length})
         </h2>
 
         {isAuthed ? (
@@ -202,7 +204,7 @@ export default function SuCoChiTietPage() {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               rows={2}
-              placeholder="Góp cách gỡ, hoặc hỏi thêm cho rõ…"
+              placeholder={tr('Góp cách gỡ, hoặc hỏi thêm cho rõ…', 'Suggest a fix, or ask for more details…')}
               className="min-w-0 flex-1 rounded-xl border px-3 py-2.5 text-sm outline-none"
               style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             />
@@ -212,7 +214,7 @@ export default function SuCoChiTietPage() {
           </form>
         ) : (
           <p className="mb-5 rounded-xl border px-3 py-2.5 text-[13px]" style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)' }}>
-            <Link href={`/login?redirect=%2Fcode-lab%2Fsu-co%2F${inc.id}`} className="font-semibold underline" style={{ color: '#ea580c' }}>Đăng nhập</Link> để bình luận.
+            <Link href={`/login?redirect=%2Fcode-lab%2Fsu-co%2F${inc.id}`} className="font-semibold underline" style={{ color: '#ea580c' }}>{tr('Đăng nhập', 'Log in')}</Link> {tr('để bình luận.', 'to comment.')}
           </p>
         )}
 
@@ -230,9 +232,9 @@ export default function SuCoChiTietPage() {
               >
                 <div className="mb-1 flex items-center gap-2 text-[12px]" style={{ color: 'var(--text-muted)' }}>
                   <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>{authorName(c.author)}</span>
-                  <span>· {formatRelative(c.createdAt)}</span>
+                  <span>· {formatRelative(c.createdAt, { ngon: tr('vi', 'en') })}</span>
                   {canDeleteComment(c) && (
-                    <button onClick={() => removeComment(c)} className="ml-auto" aria-label="Xoá bình luận" style={{ color: '#ef4444' }}><Trash2 size={13} /></button>
+                    <button onClick={() => removeComment(c)} className="ml-auto" aria-label={tr('Xoá bình luận', 'Delete comment')} style={{ color: '#ef4444' }}><Trash2 size={13} /></button>
                   )}
                 </div>
                 <p className="whitespace-pre-wrap text-[14px] leading-relaxed" style={{ color: 'var(--text-primary)' }}>{c.body}</p>
@@ -240,7 +242,7 @@ export default function SuCoChiTietPage() {
             ))}
           </AnimatePresence>
           {inc.comments.length === 0 && (
-            <p className="py-4 text-center text-[13px]" style={{ color: 'var(--text-muted)' }}>Chưa có bình luận. Bạn gặp lỗi tương tự, hay biết cách gỡ?</p>
+            <p className="py-4 text-center text-[13px]" style={{ color: 'var(--text-muted)' }}>{tr('Chưa có bình luận. Bạn gặp lỗi tương tự, hay biết cách gỡ?', 'No comments yet. Have you hit the same error, or do you know a fix?')}</p>
           )}
         </div>
       </section>
@@ -256,7 +258,7 @@ export default function SuCoChiTietPage() {
             exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
           >
-            <button className="absolute right-4 top-4 text-white" onClick={() => setLightbox(null)} aria-label="Đóng"><X size={26} /></button>
+            <button className="absolute right-4 top-4 text-white" onClick={() => setLightbox(null)} aria-label={tr('Đóng', 'Close')}><X size={26} /></button>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <motion.img
               src={lightbox}

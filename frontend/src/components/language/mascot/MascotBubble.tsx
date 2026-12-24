@@ -11,18 +11,16 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useReducedMotion } from 'framer-motion';
 import { useTieng } from '@/app/language/chu/chung';
-import { getLine, MASCOTS, type Emotion, type MascotId } from '@/lib/mascotData';
+import { getLine, type Emotion } from '@/lib/mascotData';
 
 const MS_PER_CHAR = 26;
 
 export function MascotBubble({
-  character,
   emotion = 'happy',
   seed,
   text,
   className = '',
 }: {
-  character: MascotId;
   emotion?: Emotion;
   /** Change it to retype — a new question number, a new attempt. */
   seed?: number;
@@ -40,8 +38,8 @@ export function MascotBubble({
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    setLine(text ?? getLine(character, emotion, seed, nn));
-  }, [character, emotion, seed, text, nn]);
+    setLine(text ?? getLine(emotion, seed, nn));
+  }, [emotion, seed, text, nn]);
 
   useEffect(() => {
     if (!line) { setShown(''); return; }
@@ -61,7 +59,7 @@ export function MascotBubble({
   }, [line, reduce]);
 
   if (!line) return null;
-  const color = MASCOTS[character]?.color ?? MASCOTS.bip.color;
+  const color = '#7c8cf6';
 
   return (
     <motion.div

@@ -19,13 +19,16 @@ import { authApi, messagingApi, type MessagingBlockedUser } from '@/lib/api';
 import {
   SettingsPage, SettingsCard, SettingsRow, Toggle, Button, EmptyState,
 } from '@/components/settings/primitives';
+import { useDich } from '@/lib/useDich';
+import { dich, vung } from '@/lib/dich';
 
 function formatDate(value: string): string {
   const d = new Date(value);
-  return Number.isFinite(d.getTime()) ? d.toLocaleDateString('vi-VN') : '';
+  return Number.isFinite(d.getTime()) ? d.toLocaleDateString(vung()) : '';
 }
 
 export default function PrivacySettingsPage() {
+  const tr = useDich();
   const [allowStrangers, setAllowStrangers] = useState(true);
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [savingStrangers, setSavingStrangers] = useState(false);
@@ -49,7 +52,7 @@ export default function PrivacySettingsPage() {
           setShowActive(p.showActiveStatus !== false);
         }
       } catch {
-        if (!cancelled) toast.error('Không tải được cài đặt riêng tư.');
+        if (!cancelled) toast.error(dich('Không tải được cài đặt riêng tư.', 'Could not load your privacy settings.'));
       } finally {
         if (!cancelled) setLoadingProfile(false);
       }
@@ -78,10 +81,10 @@ export default function PrivacySettingsPage() {
     setSavingStrangers(true);
     try {
       await authApi.updateProfile({ allowMessagesFromStrangers: v });
-      toast.success(v ? 'Đã cho phép người lạ nhắn tin.' : 'Đã chặn tin nhắn từ người lạ.');
+      toast.success(v ? tr('Đã cho phép người lạ nhắn tin.', "People you don't know can now message you.") : tr('Đã chặn tin nhắn từ người lạ.', "Messages from people you don't know are now blocked."));
     } catch {
       setAllowStrangers(previous); // roll back so the UI doesn't lie
-      toast.error('Không lưu được thay đổi. Vui lòng thử lại.');
+      toast.error(tr('Không lưu được thay đổi. Vui lòng thử lại.', 'Your change was not saved. Please try again.'));
     } finally {
       setSavingStrangers(false);
     }
@@ -93,10 +96,10 @@ export default function PrivacySettingsPage() {
     setSavingActive(true);
     try {
       await authApi.updateProfile({ showActiveStatus: v });
-      toast.success(v ? 'Đã bật hiển thị trạng thái online.' : 'Đã ẩn trạng thái online.');
+      toast.success(v ? tr('Đã bật hiển thị trạng thái online.', 'Your online status is now visible.') : tr('Đã ẩn trạng thái online.', 'Your online status is now hidden.'));
     } catch {
       setShowActive(previous);
-      toast.error('Không lưu được thay đổi. Vui lòng thử lại.');
+      toast.error(tr('Không lưu được thay đổi. Vui lòng thử lại.', 'Your change was not saved. Please try again.'));
     } finally {
       setSavingActive(false);
     }
@@ -107,9 +110,9 @@ export default function PrivacySettingsPage() {
     try {
       await messagingApi.unblockUser(user.id);
       setBlocked((list) => list.filter((b) => b.id !== user.id));
-      toast.success(`Đã bỏ chặn ${user.displayName || user.username}.`);
+      toast.success(tr(`Đã bỏ chặn ${user.displayName || user.username}.`, `Unblocked ${user.displayName || user.username}.`));
     } catch {
-      toast.error('Bỏ chặn thất bại. Vui lòng thử lại.');
+      toast.error(tr('Bỏ chặn thất bại. Vui lòng thử lại.', 'Could not unblock. Please try again.'));
     } finally {
       setUnblocking(null);
     }
@@ -117,13 +120,13 @@ export default function PrivacySettingsPage() {
 
   return (
     <SettingsPage
-      title="Riêng tư"
-      description="Kiểm soát ai có thể liên hệ với bạn và quản lý những người bạn đã chặn."
+      title={tr('Riêng tư', 'Privacy')}
+      description={tr('Kiểm soát ai có thể liên hệ với bạn và quản lý những người bạn đã chặn.', 'Choose who can contact you and manage the people you have blocked.')}
     >
-      <SettingsCard title="Tin nhắn" icon={<MessageSquare className="h-4 w-4" />}>
+      <SettingsCard title={tr('Tin nhắn', 'Messages')} icon={<MessageSquare className="h-4 w-4" />}>
         <SettingsRow
-          label="Cho phép người lạ nhắn tin"
-          description="Khi tắt, chỉ những người đã có cuộc trò chuyện với bạn từ trước mới gửi tin nhắn mới được. Người lạ sẽ nhận thông báo không gửi được."
+          label={tr('Cho phép người lạ nhắn tin', "Let people I don't know message me")}
+          description={tr('Khi tắt, chỉ những người đã có cuộc trò chuyện với bạn từ trước mới gửi tin nhắn mới được. Người lạ sẽ nhận thông báo không gửi được.', 'When this is off, only people you already have a conversation with can send you new messages. Anyone else is told the message could not be sent.')}
           control={
             loadingProfile ? (
               <Loader2 className="h-4 w-4 animate-spin" style={{ color: 'var(--text-muted)' }} />
@@ -132,17 +135,17 @@ export default function PrivacySettingsPage() {
                 checked={allowStrangers}
                 onChange={handleToggleStrangers}
                 disabled={savingStrangers}
-                label="Cho phép người lạ nhắn tin"
+                label={tr('Cho phép người lạ nhắn tin', "Let people I don't know message me")}
               />
             )
           }
         />
       </SettingsCard>
 
-      <SettingsCard title="Trạng thái online" icon={<Circle className="h-4 w-4" />}>
+      <SettingsCard title={tr('Trạng thái online', 'Online status')} icon={<Circle className="h-4 w-4" />}>
         <SettingsRow
-          label="Hiển thị khi mình đang online"
-          description="Người quen của bạn (bạn bè, người đã nhắn tin, cùng nhóm CT Work) thấy chấm xanh “Đang online” trên ảnh đại diện và thẻ hồ sơ. Không hiện giờ online lần cuối hay bạn đang xem trang nào. Khi tắt, bạn cũng không thấy trạng thái online của người khác."
+          label={tr('Hiển thị khi mình đang online', "Show when I'm online")}
+          description={tr('Người quen của bạn (bạn bè, người đã nhắn tin, cùng nhóm CT Work) thấy chấm xanh “Đang online” trên ảnh đại diện và thẻ hồ sơ. Không hiện giờ online lần cuối hay bạn đang xem trang nào. Khi tắt, bạn cũng không thấy trạng thái online của người khác.', "People you know (friends, people you have messaged, CT Work teammates) see a green “Online” dot on your avatar and profile card. It never shows when you were last online or which page you are on. When this is off, you can't see other people's online status either.")}
           control={
             loadingProfile ? (
               <Loader2 className="h-4 w-4 animate-spin" style={{ color: 'var(--text-muted)' }} />
@@ -151,7 +154,7 @@ export default function PrivacySettingsPage() {
                 checked={showActive}
                 onChange={handleToggleActive}
                 disabled={savingActive}
-                label="Hiển thị khi mình đang online"
+                label={tr('Hiển thị khi mình đang online', "Show when I'm online")}
               />
             )
           }
@@ -159,28 +162,28 @@ export default function PrivacySettingsPage() {
       </SettingsCard>
 
       <SettingsCard
-        title="Danh sách đã chặn"
-        description="Người bị chặn không thể nhắn tin cho bạn. Bỏ chặn bất cứ lúc nào tại đây — kể cả khi cuộc trò chuyện cũ đã bị xoá."
+        title={tr('Danh sách đã chặn', 'Blocked people')}
+        description={tr('Người bị chặn không thể nhắn tin cho bạn. Bỏ chặn bất cứ lúc nào tại đây — kể cả khi cuộc trò chuyện cũ đã bị xoá.', "Blocked people can't message you. You can unblock them here at any time, even if the old conversation was deleted.")}
         icon={<ShieldOff className="h-4 w-4" />}
         footer={
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            Muốn chặn ai đó? Mở cuộc trò chuyện với họ trong{' '}
+            {tr('Muốn chặn ai đó? Mở cuộc trò chuyện với họ trong', 'Want to block someone? Open your conversation with them in')}{' '}
             <Link href="/messages" className="text-neon-violet hover:underline">
-              Tin nhắn
+              {tr('Tin nhắn', 'Messages')}
             </Link>{' '}
-            rồi chọn “Chặn” trong menu.
+            {tr('rồi chọn “Chặn” trong menu.', 'and choose “Block” from the menu.')}
           </p>
         }
       >
         {loadingBlocked ? (
           <div className="flex items-center justify-center gap-2 py-8 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            <Loader2 className="h-4 w-4 animate-spin" /> Đang tải danh sách…
+            <Loader2 className="h-4 w-4 animate-spin" /> {tr('Đang tải danh sách…', 'Loading the list…')}
           </div>
         ) : blocked.length === 0 ? (
           <EmptyState
             icon={<Lock className="h-8 w-8" />}
-            title="Bạn chưa chặn ai"
-            description="Những người bạn chặn sẽ xuất hiện ở đây."
+            title={tr('Bạn chưa chặn ai', "You haven't blocked anyone")}
+            description={tr('Những người bạn chặn sẽ xuất hiện ở đây.', 'People you block will show up here.')}
           />
         ) : (
           <ul className="divide-y" style={{ borderColor: 'var(--border-color)' }}>
@@ -208,7 +211,7 @@ export default function PrivacySettingsPage() {
                   </p>
                   <p className="truncate text-xs" style={{ color: 'var(--text-muted)' }}>
                     @{u.username}
-                    {u.blockedAt ? ` · Chặn ngày ${formatDate(u.blockedAt)}` : ''}
+                    {u.blockedAt ? tr(` · Chặn ngày ${formatDate(u.blockedAt)}`, ` · Blocked on ${formatDate(u.blockedAt)}`) : ''}
                     {u.reason ? ` · ${u.reason}` : ''}
                   </p>
                 </div>
@@ -218,7 +221,7 @@ export default function PrivacySettingsPage() {
                   loading={unblocking === u.id}
                   className="shrink-0"
                 >
-                  Bỏ chặn
+                  {tr('Bỏ chặn', 'Unblock')}
                 </Button>
               </li>
             ))}

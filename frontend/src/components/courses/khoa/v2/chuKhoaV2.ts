@@ -66,19 +66,6 @@ export function thangCapNhat(iso: string | null | undefined, nn: NgonNgu): strin
   return `${String(m + 1).padStart(2, '0')}/${y}`;
 }
 
-const DAU_CHUONG_RE = /^(Chương|Mục|Phần|Chapter|Section|Part)\s+(\d+)\s*[—–:.-]\s*/i;
-
-/** Tách tiền tố "Chương 1 — …", "Section 0: …" khỏi tên chương để đưa số vào ô đánh dấu. */
-export function tachSoChuong(title: string): { so: number | null; ten: string } {
-  const sach = title.trim();
-  if (!sach) return { so: null, ten: '' };
-  const m = DAU_CHUONG_RE.exec(sach);
-  if (!m) return { so: null, ten: sach };
-  const conLai = sach.slice(m[0].length).trim();
-  if (!conLai) return { so: null, ten: sach };
-  return { so: Number.parseInt(m[2], 10), ten: conLai };
-}
-
 /** "Kỳ 3" (tên học kỳ Academy trong CSDL, chỉ tiếng Việt) ⇒ số 3; tên khác ⇒ null. */
 export function soKyAcademy(ten: string | null | undefined): number | null {
   const m = /^\s*(?:K[ỳy]|Học kỳ|Term|Semester)\s*(\d{1,2})\s*$/i.exec(ten ?? '');

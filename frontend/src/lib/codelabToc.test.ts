@@ -8,6 +8,9 @@ import {
   baiChuaLamDauTien, chuanHoaTim, dungMucLuc, duongBaiHoc, duongMucLuc, locMucLuc, moduleLanCan,
   soChuongCuaModule, soChuongTuSlug, tenBoSo, tenChuong, thongKeModule, type ModuleToc,
 } from './codelabToc';
+import { datNgonDich } from './dich';
+
+datNgonDich('vi'); // mặc định là tiếng Anh
 
 let nextId = 1;
 const de = (difficulty: 'EASY' | 'MEDIUM' | 'HARD', estimatedMinutes: number | null = 8) => ({ id: nextId++, difficulty, estimatedMinutes });
@@ -152,4 +155,9 @@ describe('điều hướng', () => {
     assert.equal(tenBoSo('3.3 Flexbox: xếp mọi thứ'), 'Flexbox: xếp mọi thứ');
     assert.equal(tenBoSo('JavaScript Fundamentals'), 'JavaScript Fundamentals');
   });
+});
+
+it('đổi ngôn ngữ ⇒ tên chương đổi theo ngay, không cần tải lại', () => {
+  assert.match(tenChuong('python-practice', 7), /^Chương 7/);
+  datNgonDich('en'); assert.match(tenChuong('python-practice', 7), /^Chapter 7/); datNgonDich('vi');
 });

@@ -26,7 +26,7 @@ const nguonCua = (mood: CamXucCuongMini, v: ViecRobot | null): Nguon | null => {
   if (v) return { khoa: `v-${v}`, ds: KICH_BAN[v], tu: v === 'ngu' ? 1 : undefined };
   switch (mood) { case 'nghi': case 'noi': return { khoa: mood, ...LAP[mood] }; case 'vui': return { khoa: mood, ds: VUI }; case 'mung': return { khoa: mood, ds: MUNG }; case 'vay': return { khoa: mood, ds: KICH_BAN.vay }; case 'ngu': return { khoa: mood, ds: KICH_BAN.ngu, tu: 1 }; default: return null; }
 };
-export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, chuyen = 240, mu = false, do: doEp }: {
+export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, chuyen = 240, net, mu = false, do: doEp }: {
   mood?: CamXucCuongMini;
   /** Bề ngang (px). Cao ≈ 0,98 × ngang. */
   size?: number;
@@ -46,6 +46,8 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
   dang?: DangRobot;
   khung?: number;
   chuyen?: number;
+  /** Ép riêng mắt hoặc miệng, thân giữ nguyên dáng: miệng nhép theo tiếng đang phát, chớp mắt khi đang giữ dáng. Giữ nguyên đối tượng cũ khi không đổi gì (useMemo). */
+  net?: Partial<Pick<Dang, 'mat' | 'mieng'>>;
   /** Đội mũ Noel khi trang không ở mùa nào có đồ riêng. */
   mu?: boolean;
   /** Ép một món đồ, hoặc `null` để không đội gì. Bỏ trống = theo mùa của trang. */
@@ -62,7 +64,7 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
   const goc: Dang = dang ? DANG[dang][Math.min(khung, DANG[dang].length - 1)] : b ? b.d : n ? (tinh && (mood === 'vui' || mood === 'vay' || mood === 'mung') ? VUI_YEN : khungChinh(n.ds)) : TRANG_THAI[mood as keyof typeof TRANG_THAI] ?? TRANG_THAI.thuong;
   const ranh = !dang && !n && mood === 'thuong'; const cam = (mac && (ranh ? CAM_DO[mac] : dangNgu ? NGU_DO[mac]?.cam : undefined)) || undefined; const mat2 = ranh && liec ? LIEC[liec] : null;
   const d = useMemo<Dang>(() => (cam || mat2 ? { ...goc, ...cam?.the, ...mat2 } : goc), [goc, cam, mat2]);
-  const ms = dang ? chuyen : ranh ? (liec ? 160 : 320) : b?.ms ?? 260; const nhamMat = nhay && MO.has(d.mat); const hien2 = useMemo<Dang>(() => (nhamMat ? { ...d, mat: 'nham' } : d), [d, nhamMat]);
+  const ms = dang ? chuyen : ranh ? (liec ? 160 : 320) : b?.ms ?? 260; const nhamMat = nhay && MO.has(d.mat); const hien2 = useMemo<Dang>(() => (nhamMat || net ? { ...d, ...(nhamMat && { mat: 'nham' as const }), ...net } : d), [d, nhamMat, net]);
   const dong = !dungYen && hien && (d.nguc === 'den' || d.nguc === 'song'); const [dem, datDem] = useState(0); useEffect(() => { if (!dong) return undefined; const h = window.setInterval(() => datDem((x) => x + 1), 380); return () => window.clearInterval(h); }, [dong]);
   return (
     <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-khung={n ? i : undefined} data-tinh={yen || undefined} data-mac={mac ?? undefined} style={{ width: size, height: Math.round(size * 0.98) }}

@@ -1,0 +1,16 @@
+/* CuongMini cỡ lớn (NhanVat3D.tsx). Chỉ transform và opacity. */
+.cho { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+.nguoi { --muc: 0; position: relative; flex: none; container-type: inline-size; }
+/* mặt sàn sáng và bóng dưới chân, để con robot đứng trên nền chứ không lơ lửng */
+.san { position: absolute; left: -16%; right: -16%; bottom: -7%; height: 24%; border-radius: 50%; background: radial-gradient(closest-side, rgba(150, 165, 255, 0.34), transparent); }
+.san::after { content: ''; position: absolute; left: 27%; right: 27%; top: 30%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, rgba(8, 8, 30, 0.42), transparent); }
+.vong { position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(closest-side, transparent 62%, rgba(251, 113, 133, 0.5) 74%, transparent 88%); opacity: 0; transform: scale(calc(0.9 + var(--muc) * 0.22)); transition: transform 0.12s linear, opacity 0.2s; }
+.nguoi[data-nghe] .vong { opacity: calc(0.12 + var(--muc) * 0.75); }
+.than { position: absolute; inset: 0; display: block; transform-origin: 50% 94.5%; transition: transform 0.12s linear; }
+.nguoi[data-nghe] .than { transform: scale(calc(1 + var(--muc) * 0.035)); }
+.nguoi[data-noi] .than { animation: nhun-noi 0.62s ease-in-out infinite; }
+@keyframes nhun-noi { 50% { transform: scale(1.008, 0.986); } }
+.phao { position: absolute; left: 50%; top: 42%; }
+.phao svg { position: absolute; margin: -8px; opacity: 0; animation: bung-sao 1.25s cubic-bezier(0.15, 0.7, 0.4, 1) both; }
+@keyframes bung-sao { 0% { transform: translate(0, 0) scale(0.3); opacity: 0; } 12% { opacity: 1; } 65% { transform: translate(var(--x), var(--y)) rotate(var(--q)) scale(1); opacity: 1; } 100% { transform: translate(calc(var(--x) * 1.06), calc(var(--y) + 24cqw)) rotate(calc(var(--q) * 1.4)) scale(0.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nguoi[data-noi] .than { animation: none; } .than, .vong { transition: none; } }

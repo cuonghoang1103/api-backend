@@ -18,8 +18,10 @@ import type { CodeExercise } from '@/types/code-lab';
 import { taoZip, taiVe } from './zipNho';
 import { KhungAnToan } from './KhungAnToan';
 import { LangSwitch } from './ProblemCard';
+import { useDich } from '@/lib/useDich';
+import { dich } from '@/lib/dich';
 
-const TEN_DANG: Record<string, string> = { lab: 'LAB', 'deep-lab': 'DEEP LAB', pe: 'PE LUYỆN', project: 'DỰ ÁN' };
+const TEN_DANG: Record<string, string> = { lab: 'LAB', 'deep-lab': 'DEEP LAB', get pe() { return dich('PE LUYỆN', 'PRACTICE PE'); }, get project() { return dich('DỰ ÁN', 'PROJECT'); } };
 
 /** Đề lớn: dạng bài khác "practice". */
 export function laDeLon(ex: Pick<CodeExercise, 'kind'>): boolean {
@@ -55,6 +57,7 @@ html,body{margin:0;background:#fff;color:#111827;font:12pt/1.5 "Times New Roman"
  * tới khi trình duyệt tải xong, khỏi nhảy bố cục.
  */
 export function BanIn({ ex, lang, onPickLang, tenTep }: { ex: CodeExercise; lang: 'en' | 'vi'; onPickLang?: (l: 'en' | 'vi') => void; tenTep?: string[] }) {
+  const dichChu = useDich();
   const [demo, setDemo] = useState<'dong' | 'tai' | 'mo' | 'loi'>('dong');
   const [demoHtml, setDemoHtml] = useState<string | null>(null);
   const [demoLan, setDemoLan] = useState(0); // đổi key để nạp lại app mẫu từ đầu
@@ -113,11 +116,11 @@ export function BanIn({ ex, lang, onPickLang, tenTep }: { ex: CodeExercise; lang
   }, [demo]);
 
   return (
-    <article className="cl-banin" aria-label="Đề bài (bản in)">
+    <article className="cl-banin" aria-label={dichChu('Đề bài (bản in)', 'Problem brief (printable)')}>
       <div className="cl-banin-bar">
-        <span className="cl-banin-kind">{TEN_DANG[ex.kind ?? ''] ?? 'ĐỀ LỚN'}</span>
-        {ex.estimatedMinutes ? <span className="cl-banin-meta"><Clock size={12} /> {ex.estimatedMinutes} phút</span> : null}
-        {tongDiem > 0 && <span className="cl-banin-meta"><Trophy size={12} /> {tongDiem} điểm · {thang.length} chức năng</span>}
+        <span className="cl-banin-kind">{TEN_DANG[ex.kind ?? ''] ?? dichChu('ĐỀ LỚN', 'BIG TASK')}</span>
+        {ex.estimatedMinutes ? <span className="cl-banin-meta"><Clock size={12} /> {ex.estimatedMinutes} {dichChu('phút', 'min')}</span> : null}
+        {tongDiem > 0 && <span className="cl-banin-meta"><Trophy size={12} /> {tongDiem} {dichChu('điểm ·', 'points ·')} {thang.length} {dichChu('chức năng', thang.length === 1 ? 'feature' : 'features')}</span>}
         {ex.problemHtmlVi && onPickLang && <LangSwitch lang={lang} onPick={onPickLang} />}
         <span className="ml-auto flex flex-wrap gap-1.5">
           {ex.hasDemo && (
@@ -125,25 +128,25 @@ export function BanIn({ ex, lang, onPickLang, tenTep }: { ex: CodeExercise; lang
               {demo === 'tai' ? <Loader2 size={14} className="animate-spin" /> : <MonitorPlay size={14} />} Live demo
             </button>
           )}
-          <button type="button" className="cl-banin-btn" onClick={inPdf} title="In ra A4 hoặc chọn “Lưu thành PDF”">
-            <Printer size={14} /> Tải đề PDF
+          <button type="button" className="cl-banin-btn" onClick={inPdf} title={dichChu('In ra A4 hoặc chọn “Lưu thành PDF”', 'Print on A4, or choose “Save as PDF”')}>
+            <Printer size={14} /> {dichChu('Tải đề PDF', 'Download brief as PDF')}
           </button>
           {tepDuLieu && (
-            <button type="button" className="cl-banin-btn" onClick={taiDuLieu} disabled={!!tenTep} title="Tải tệp dữ liệu mẫu rồi đặt vào thư mục gốc của dự án">
+            <button type="button" className="cl-banin-btn" onClick={taiDuLieu} disabled={!!tenTep} title={dichChu('Tải tệp dữ liệu mẫu rồi đặt vào thư mục gốc của dự án', 'Download the sample data file, then put it in the project root')}>
               <FileDown size={14} /> {tepDuLieu.name.split('/').pop()}
             </button>
           )}
           {tepKhoiDau.length > 0 && (
-            <button type="button" className="cl-banin-btn" onClick={taiStarter} disabled={!!tenTep} title="Dự án khởi đầu đúng cây thư mục — làm trên máy rồi dán/nhập lại">
+            <button type="button" className="cl-banin-btn" onClick={taiStarter} disabled={!!tenTep} title={dichChu('Dự án khởi đầu đúng cây thư mục — làm trên máy rồi dán/nhập lại', 'A starter project with the right folder structure: work on your machine, then paste or import it back')}>
               <FileDown size={14} /> Starter (.zip)
             </button>
           )}
           {ex.briefPdfUrl && (
-            <a className="cl-banin-btn" href={ex.briefPdfUrl} target="_blank" rel="noopener noreferrer"><Download size={14} /> PDF gốc</a>
+            <a className="cl-banin-btn" href={ex.briefPdfUrl} target="_blank" rel="noopener noreferrer"><Download size={14} /> {dichChu('PDF gốc', 'Original PDF')}</a>
           )}
         </span>
       </div>
-      {demo === 'loi' && <p className="cl-banin-loi">Không tải được demo — thử lại sau.</p>}
+      {demo === 'loi' && <p className="cl-banin-loi">{dichChu('Không tải được demo — thử lại sau.', 'Could not load the demo. Try again later.')}</p>}
       {/* Tờ đề không tự mang tiêu đề (218 đề lab/PE) ⇒ trang vẫn phải có một h1 cho trình đọc màn hình và máy tìm kiếm. */}
       {!/<h1[\s>]/i.test(body) && <h1 className="sr-only">{pickLang(ex.title, lang)}</h1>}
       <div ref={giayRef} className="cl-banin-giay bi-giay" dangerouslySetInnerHTML={{ __html: sanitizeHtml(body) }} />
@@ -153,13 +156,13 @@ export function BanIn({ ex, lang, onPickLang, tenTep }: { ex: CodeExercise; lang
           <div className="cl-demo-khung">
             <div className="cl-demo-head">
               <span className="cl-demo-nhan"><i aria-hidden="true" /> Live demo</span>
-              <span className="cl-demo-ghi">App mẫu đúng yêu cầu đề, bấm thử từng chức năng. Mã nguồn không hiển thị.</span>
+              <span className="cl-demo-ghi">{dichChu('App mẫu đúng yêu cầu đề, bấm thử từng chức năng. Mã nguồn không hiển thị.', 'A sample app that meets the brief. Click through every feature; the source code is not shown.')}</span>
               <span className="cl-demo-nut">
-                <button type="button" onClick={() => setDemoLan((n) => n + 1)} aria-label="Chạy lại từ đầu" title="Chạy lại từ đầu"><RotateCw size={15} /></button>
-                <button type="button" onClick={() => setDemoToan((v) => !v)} aria-label={demoToan ? 'Thu nhỏ' : 'Toàn màn hình'} title={demoToan ? 'Thu nhỏ' : 'Toàn màn hình'}>
+                <button type="button" onClick={() => setDemoLan((n) => n + 1)} aria-label={dichChu('Chạy lại từ đầu', 'Start over')} title={dichChu('Chạy lại từ đầu', 'Start over')}><RotateCw size={15} /></button>
+                <button type="button" onClick={() => setDemoToan((v) => !v)} aria-label={demoToan ? dichChu('Thu nhỏ', 'Shrink') : dichChu('Toàn màn hình', 'Full screen')} title={demoToan ? dichChu('Thu nhỏ', 'Shrink') : dichChu('Toàn màn hình', 'Full screen')}>
                   {demoToan ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
                 </button>
-                <button type="button" onClick={() => setDemo('dong')} aria-label="Đóng demo" title="Đóng (Esc)"><X size={16} /></button>
+                <button type="button" onClick={() => setDemo('dong')} aria-label={dichChu('Đóng demo', 'Close demo')} title={dichChu('Đóng (Esc)', 'Close (Esc)')}><X size={16} /></button>
               </span>
             </div>
             <KhungAnToan key={demoLan} html={demoHtml} title="Live demo" className="cl-demo-if" />

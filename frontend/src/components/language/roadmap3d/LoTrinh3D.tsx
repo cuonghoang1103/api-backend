@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { hoTro3D } from './hoTro3D';
-import { GauCT } from '@/components/linh-vat';
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { MascotBubble } from '../mascot/MascotBubble';
 import type { SanKhauLoTrinh, ViTriChang, ViTriNhan } from './sanKhauLoTrinh';
 import { chuChang, type ChangLoTrinh, type NutLoTrinh } from './loTrinhData';
@@ -20,7 +20,7 @@ export default function LoTrinh3D({
   nut,
   tienDo,
   donVi,
-  loiGau,
+  loiMini,
   onChon,
 }: {
   code: string;
@@ -29,7 +29,7 @@ export default function LoTrinh3D({
   /** 0…1 dọc lộ trình (từ vị trí cuộn của danh sách). */
   tienDo: number;
   donVi: string;
-  loiGau: string;
+  loiMini: string;
   onChon: (n: number) => void;
 }) {
   const tx = useChu(CHU_LOP);
@@ -98,7 +98,7 @@ export default function LoTrinh3D({
               el.style.opacity = String(Math.max(0.35, Math.min(1, 2.6 - r.sau * 2)));
               el.style.zIndex = String(Math.round((1 - r.sau) * 1000));
               if (i === ht) {
-                // Gấu SVG đứng trên bệ (bx/by = chân bệ), co theo độ sâu; bong bóng ngay trên nhãn.
+                // CuongMini đứng trên bệ (bx/by = chân bệ), co theo độ sâu; bong bóng ngay trên nhãn.
                 if (gauRef.current) {
                   gauRef.current.style.display = '';
                   gauRef.current.style.transform = `translate(${r.bx.toFixed(1)}px, ${r.by.toFixed(1)}px) translate(-50%, -92%) scale(${(ty * 1.05).toFixed(3)})`;
@@ -190,12 +190,12 @@ export default function LoTrinh3D({
             {hienTaiIdx >= 0 && (
               <div ref={gauRef} className={s.gau} style={{ display: 'none' }}>
                 <span className={s.gauBong} aria-hidden />
-                {nut.every((x) => x.xong) ? <GauCT bieuCam="cuoi" dang="coVu" kichThuoc={104} bongDat={false} /> : <GauCT bieuCam="vui" dang="vayChao" kichThuoc={104} bongDat={false} />}
+                {nut.every((x) => x.xong) ? <CuongMiniRobot size={104} mood="mung" /> : <CuongMiniRobot size={104} mood="vay" />}
               </div>
             )}
             {hienTaiIdx >= 0 && (
               <div ref={bongRef} className={s.bong} style={{ display: 'none' }}>
-                <MascotBubble character="bip" emotion={nut.every((x) => x.xong) ? 'cheer' : 'happy'} text={loiGau} />
+                <MascotBubble emotion={nut.every((x) => x.xong) ? 'cheer' : 'happy'} text={loiMini} />
               </div>
             )}
             <div className={s.goc}>

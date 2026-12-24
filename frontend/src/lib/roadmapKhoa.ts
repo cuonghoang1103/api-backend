@@ -13,8 +13,8 @@
  * Hàm thuần (không React) ⇒ test được (`npx tsx --test frontend/src/lib/roadmapKhoa.test.ts`) và app dùng lại được.
  */
 
+import { danhSoChuong } from './danhSoChuong';
 import { catTu, chuSach, danhSoBai } from './soDoHoc';
-import { laChuongDeCuong } from './hocNhanh';
 
 export type LoaiNut =
   | 'bat-dau' // ⭐ Bắt đầu tại đây / giới thiệu / cài đặt
@@ -69,7 +69,7 @@ export interface NutRoadmap {
   xemTruoc: Pick<MoTaBai, 'cauHoi' | 'namDuoc' | 'khaiNiem' | 'thucHanh' | 'nguon'>;
 }
 export interface ChangRoadmap {
-  id: number; so: number; ten: string; nhan: string; moTa: string; hoc: string; lamDuoc: string;
+  id: number; so: string | null; ten: string; nhan: string; moTa: string; hoc: string; lamDuoc: string;
   tenNgan: string | null; nut: NutRoadmap[]; tong: number; xong: number; thoiLuong: number; trangThai: TrangThai;
 }
 export interface RoadmapDung {
@@ -127,10 +127,12 @@ export function dungRoadmap(
 ): RoadmapDung {
   const lang = opts.lang ?? 'vi';
   const xong = opts.xong ?? (() => false);
-  const chuongDs = [...(sections ?? [])]
+  const chuongGoc = [...(sections ?? [])]
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-    .map((c) => ({ ...c, lessons: [...(c.lessons ?? [])].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)) }))
-    .filter((c) => c.lessons.length > 0);
+    .map((c) => ({ ...c, lessons: [...(c.lessons ?? [])].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)) }));
+  // Đánh số TRƯỚC khi bỏ chương rỗng, để sơ đồ và mục lục ra cùng một số.
+  const dauChuong = new Map(danhSoChuong(chuongGoc.map((c) => ({ ten: chonNgu(c.title, lang), bai: c.lessons })), lang).map((x, i) => [chuongGoc[i].id, x]));
+  const chuongDs = chuongGoc.filter((c) => c.lessons.length > 0);
 
   // Thứ tự học phẳng + tra slug → bài
   const phang: Array<{ b: BaiVao; ci: number }> = chuongDs.flatMap((c, ci) => c.lessons.map((b) => ({ b, ci })));
@@ -147,12 +149,10 @@ export function dungRoadmap(
   if (nutHienTai == null && phang.some(({ b }) => xong(b.id))) nutHienTai = phang.find(({ b }) => !xong(b.id))?.b.id ?? null;
 
   let thuTu = 0; let soCoMoTa = 0;
-  const chang: ChangRoadmap[] = chuongDs.map((c, ci) => {
+  const chang: ChangRoadmap[] = chuongDs.map((c) => {
     const tenDu = chonNgu(c.title, lang);
-    // "Chương 3 — Bảng, ràng buộc…" ⇒ nhãn "Chương 3" + tên "Bảng, ràng buộc…"
-    const m = /^\s*((?:Chương|Chapter|Section|Mục|Phần|Part)\s*[\dA-Z]+|⭐\s*\S+)\s*[—–:-]\s*(.+)$/iu.exec(tenDu);
-    const nhan = laChuongDeCuong(c.lessons) ? (lang === 'en' ? 'Syllabus' : 'Đề cương') : m ? m[1] : `${lang === 'en' ? 'Part' : 'Chặng'} ${ci + 1}`;
-    const ten = m ? m[2] : tenDu;
+    // "Chương 3 — Bảng, ràng buộc…" ⇒ nhãn "Chương 3" + tên "Bảng, ràng buộc…"; mục không ghi số ⇒ "Kiểm tra", "Phần"…
+    const { so: soChuong, nhan, ten } = dauChuong.get(c.id)!;
     const dau = c.lessons[0]?.slug ?? '';
     const mc = (dau && meta?.chuong?.[dau]) || {};
     const tach = c.lessons.map((b) => tachSo(chonNgu(b.title, lang)));
@@ -185,7 +185,7 @@ export function dungRoadmap(
     // KH-14: chương không có lab/quiz thì cột phải để trống — bài giảng luôn ở bên trái, không chia đôi cho cân.
     const soXong = nut.filter((n) => n.trangThai === 'xong').length;
     return {
-      id: c.id, so: ci, ten, nhan, moTa: cat(chonNgu(c.description, lang), 320),
+      id: c.id, so: soChuong, ten, nhan, moTa: cat(chonNgu(c.description, lang), 320),
       hoc: mc.hoc || cat(chonNgu(c.description, lang), 900), lamDuoc: mc.lamDuoc || '',
       tenNgan: c.tenNgan?.trim() || null, nut, tong: nut.length, xong: soXong, thoiLuong: nut.reduce((t, n) => t + n.thoiLuong, 0),
       // KH-01: "đang học" = chương chứa bài đang mở, KHÔNG phải "có ít nhất một bài đã học".

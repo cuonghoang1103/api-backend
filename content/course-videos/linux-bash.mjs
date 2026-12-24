@@ -137,7 +137,7 @@ export default {
     'lnx-14-4-bao-mat-sau': { yt: '_WOKRaM-HI4', credit: "Red Hat Summit — Security-Enhanced Linux for mere mortals", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/14-linux-chuyen-sau/14-05-bao-mat-sau-240a7f3b.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 15 — macOS & Windows (MỚI 29/09/2026) ── */
-    'lnx-15-0-slides': { yt: 'nahtw_csB5w', credit: "Microsoft Developer — What is the difference between Cmd, PowerShell, and Bash? | One Dev Question" },
+    'lnx-15-0-slides': { defaultVideoTrack: 'VI', vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-01-slide-chuong-15-36c41301.mp4' }, yt: 'nahtw_csB5w', credit: "Microsoft Developer — What is the difference between Cmd, PowerShell, and Bash? | One Dev Question" },
     'lnx-15-1-macos-zsh-bsd': { yt: 'dRdGq8khTJc', credit: "Eric Murphy — Bash vs ZSH vs Fish: What's the Difference?", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-02-macos-zsh-bsd-eaf49e3b.mp4' }, defaultVideoTrack: 'VI'},
     'lnx-15-2-macos-cong-cu': { yt: 'SELYgZvAZbU', credit: "Corey Schafer — Homebrew Tutorial: Simplify Software Installation on Mac Using This Package Manager", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-03-macos-cong-cu-00bd2dce.mp4' }, defaultVideoTrack: 'VI'},
     'lnx-15-3-windows-wsl2': { yt: 'vxTW22y8zV8', credit: "NetworkChuck — Linux on Windows......Windows on Linux", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-04-windows-wsl2-38094e56.mp4' }, defaultVideoTrack: 'VI'},

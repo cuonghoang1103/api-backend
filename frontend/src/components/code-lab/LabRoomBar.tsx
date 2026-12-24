@@ -21,6 +21,8 @@ import { useRouter } from 'next/navigation';
 import { FlaskConical, Loader2, Plus, Target, X } from 'lucide-react';
 import { codeLabApi } from '@/lib/code-lab-api';
 import type { LabRoomSummary } from '@/types/code-lab';
+import { useDich } from '@/lib/useDich';
+import { chuMayChu, dich } from '@/lib/dich';
 
 const LOC_MAC_DINH = 750;
 const PHONG_MOI = 'moi';
@@ -38,6 +40,7 @@ export function LabRoomBar({
   onClear: () => void;
   onRemove: (id: number) => void;
 }) {
+  const tr = useDich();
   const router = useRouter();
   const [goal, setGoal] = useState<number>(LOC_MAC_DINH);
   const [name, setName] = useState('');
@@ -101,8 +104,8 @@ export function LabRoomBar({
       }
     } catch (e) {
       const err = e as { response?: { data?: { message?: string } } };
-      setLoi(err.response?.data?.message
-        || (themVaoPhong ? 'Không thêm được vào phòng. Thử lại giúp mình.' : 'Không tạo được phòng. Thử lại giúp mình.'));
+      setLoi(chuMayChu(err.response?.data?.message)
+        || (themVaoPhong ? tr('Không thêm được vào phòng. Thử lại giúp mình.', 'Could not add them to the room. Please try again.') : tr('Không tạo được phòng. Thử lại giúp mình.', 'Could not create the room. Please try again.')));
       setDangChay(false);
     }
   }
@@ -115,7 +118,7 @@ export function LabRoomBar({
           <ul className="max-h-40 space-y-1 overflow-y-auto pr-1">
             {picked.map((p) => (
               <li key={p.id} className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                <button onClick={() => onRemove(p.id)} className="shrink-0 rounded p-0.5 transition-colors hover:text-red-500" aria-label="Bỏ bài này">
+                <button onClick={() => onRemove(p.id)} className="shrink-0 rounded p-0.5 transition-colors hover:text-red-500" aria-label={tr('Bỏ bài này', 'Remove this problem')}>
                   <X size={13} />
                 </button>
                 <span className="min-w-0 flex-1 truncate">{p.title}</span>
@@ -130,7 +133,7 @@ export function LabRoomBar({
         <button onClick={() => setMoChiTiet((v) => !v)}
           className="rounded-full border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors hover:bg-[var(--bg-surface-hover)]"
           style={{ borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}>
-          {picked.length} bài{coLoc ? ` · ${totalLoc} LOC` : ''}
+          {picked.length} {tr('bài', picked.length === 1 ? 'problem' : 'problems')}{coLoc ? ` · ${totalLoc} LOC` : ''}
         </button>
 
         {(phongCu?.length ?? 0) > 0 && (
@@ -138,10 +141,10 @@ export function LabRoomBar({
             value={dich} onChange={(e) => setDich(e.target.value)}
             className="max-w-[220px] rounded-lg border px-2 py-1.5 text-xs"
             style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
-            <option value={PHONG_MOI}>➕ Tạo phòng mới</option>
+            <option value={PHONG_MOI}>{tr('➕ Tạo phòng mới', '➕ New room')}</option>
             {(phongCu || []).map((p) => (
               <option key={p.id} value={String(p.id)}>
-                {p.name} ({p.soBai} bài · {p.locDaDat}/{p.locGoal} LOC)
+                {p.name} ({p.soBai} {tr('bài ·', p.soBai === 1 ? 'problem ·' : 'problems ·')} {p.locDaDat}/{p.locGoal} LOC)
               </option>
             ))}
           </select>
@@ -149,7 +152,7 @@ export function LabRoomBar({
 
         {!themVaoPhong && coLoc && (
           <label className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--text-muted)' }}>
-            <Target size={13} /> Mục tiêu
+            <Target size={13} /> {tr('Mục tiêu', 'Goal')}
             <input
               type="number" min={50} max={20000} step={50} value={goal}
               onChange={(e) => setGoal(Math.max(50, Math.min(20000, Number(e.target.value) || LOC_MAC_DINH)))}
@@ -170,14 +173,14 @@ export function LabRoomBar({
         )}
         {themVaoPhong && <span className="min-w-0 flex-1" />}
 
-        <button onClick={onClear} className="text-xs underline" style={{ color: 'var(--text-muted)' }}>Bỏ chọn hết</button>
+        <button onClick={onClear} className="text-xs underline" style={{ color: 'var(--text-muted)' }}>{tr('Bỏ chọn hết', 'Clear selection')}</button>
 
         <button
           onClick={chay} disabled={dangChay || !sanSang}
           className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
           style={{ background: 'var(--cl-accent, var(--accent-color))' }}>
           {dangChay || !sanSang ? <Loader2 size={15} className="animate-spin" /> : themVaoPhong ? <Plus size={15} /> : <FlaskConical size={15} />}
-          {themVaoPhong ? 'Thêm vào phòng' : 'Tạo phòng Lab'}
+          {themVaoPhong ? tr('Thêm vào phòng', 'Add to room') : tr('Tạo phòng Lab', 'Create lab room')}
         </button>
       </div>
 
@@ -189,10 +192,10 @@ export function LabRoomBar({
           </div>
           <p className="mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
             {themVaoPhong && phongDich
-              ? `${phongDich.name} đang có ${phongDich.locDaChon} LOC; thêm ${totalLoc} nữa là ${tongSauKhiThem}/${mucTieu} LOC.`
+              ? tr(`${phongDich.name} đang có ${phongDich.locDaChon} LOC; thêm ${totalLoc} nữa là ${tongSauKhiThem}/${mucTieu} LOC.`, `${phongDich.name} has ${phongDich.locDaChon} LOC; adding ${totalLoc} makes ${tongSauKhiThem}/${mucTieu} LOC.`)
               : tongSauKhiThem >= mucTieu
-                ? `Đủ mục tiêu — ${tongSauKhiThem}/${mucTieu} LOC. Tạo phòng được rồi.`
-                : `Còn thiếu ${mucTieu - tongSauKhiThem} LOC để chạm mục tiêu ${mucTieu}.`}
+                ? tr(`Đủ mục tiêu — ${tongSauKhiThem}/${mucTieu} LOC. Tạo phòng được rồi.`, `Goal reached: ${tongSauKhiThem}/${mucTieu} LOC. You can create the room.`)
+                : tr(`Còn thiếu ${mucTieu - tongSauKhiThem} LOC để chạm mục tiêu ${mucTieu}.`, `${mucTieu - tongSauKhiThem} LOC to go to reach the ${mucTieu} goal.`)}
           </p>
         </div>
       )}

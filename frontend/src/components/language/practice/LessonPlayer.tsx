@@ -18,9 +18,8 @@ import { languageApi, type PracticeLesson, type PracticeCompleteResult, type Pro
 import type { VocabWord } from '@/types/language';
 import { speakVocabEntry, type VocabLang } from '@/lib/notesTts';
 import { useSpeech } from '@/hooks/useSpeech';
-import { Mascot, praisePhrase, comfortPhrase, playMascotSound, mascotName } from '../mascot/mascot';
+import { Mascot, praisePhrase, comfortPhrase, playMascotSound } from '../mascot/mascot';
 import { toast } from 'sonner';
-import { dailyMascot, pickMascot } from '@/lib/mascotData';
 import { Confetti } from '@/components/language/ui/Confetti';
 import { TactileButton } from '@/components/language/ui/TactileButton';
 import { useMotion, useCountUp, SPRING_SOFT } from '@/lib/motion';
@@ -152,8 +151,6 @@ export default function LessonPlayer({
   // Coach: same character for the whole lesson, consecutive-correct streak
   // drives the celebration tier, and the phrase is fixed per answer (a random
   // pick in render would reshuffle on every state change).
-  // Seeded on the lesson key so one lesson keeps one coach start to finish.
-  const coach = useMemo(() => dailyMascot(lesson.lessonKey), [lesson.lessonKey]);
   const [runStreak, setRunStreak] = useState(0);
   const m = useMotion();
   const [coachLine, setCoachLine] = useState('');
@@ -416,7 +413,7 @@ export default function LessonPlayer({
           {phase !== 'answer' && (
             <div className="flex min-w-0 flex-1 items-start gap-2">
               <div className="shrink-0">
-                <Mascot character={coach} emotion={phase === 'correct' ? (runStreak >= 3 ? 'cheer' : 'happy') : 'sad'} size={52} />
+                <Mascot emotion={phase === 'correct' ? (runStreak >= 3 ? 'cheer' : 'happy') : 'sad'} size={52} />
               </div>
               <div className="min-w-0 flex-1">
                 <p className={`text-sm font-semibold ${phase === 'correct' ? 'text-ao-dung' : 'text-ao-cam'}`}>
@@ -459,8 +456,7 @@ export default function LessonPlayer({
 /**
  * Lesson complete — the one screen allowed to be loud.
  *
- * Sage (crown, star) presents a level-up; otherwise the lesson's own coach
- * stays on, so finishing feels like the same character saw it through.
+ * CuongMini mừng cùng: reo khi trọn điểm hay lên cấp, còn lại thì đứng cạnh.
  */
 function LessonComplete({ result, correct, total, mistakes, onContinue }: {
   result: PracticeCompleteResult;
@@ -473,7 +469,6 @@ function LessonComplete({ result, correct, total, mistakes, onContinue }: {
   const m = useMotion();
   const perfect = mistakes === 0;
   const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-  const cast = pickMascot(result.leveledUp ? 'levelUp' : perfect ? 'done' : 'welcome');
   const xp = useCountUp(result.xpGained);
   const acc = useCountUp(pct);
 
@@ -482,7 +477,7 @@ function LessonComplete({ result, correct, total, mistakes, onContinue }: {
       {/* Fires once — this component only mounts when the lesson is over. */}
       {(perfect || result.leveledUp) && <Confetti />}
 
-      <Mascot character={cast.mascot} emotion={perfect || result.leveledUp ? 'cheer' : 'happy'} size={130} />
+      <Mascot emotion={perfect || result.leveledUp ? 'cheer' : 'happy'} size={130} />
 
       <motion.h2 variants={m.popIn} initial="hidden" animate="show" className="font-round text-2xl font-extrabold text-text-primary">
         {result.leveledUp ? tx.vuongMien(result.crown) : perfect ? tx.hoanHao : pct >= 50 ? tx.xongBaiHoc : tx.xongOnThem}

@@ -20,9 +20,9 @@ export const OWNER = {
   languages: { en: 'Vietnamese, English', vi: 'Tiếng Việt, tiếng Anh' } as Bi,
   socials: [
     { label: 'GitHub', href: 'https://github.com/cuonghoang1103' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/cuong-hoang-843a37258/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/cuonghoang-dev/' },
     { label: 'X', href: 'https://x.com/Hncuong311' },
-    { label: 'Facebook', href: 'https://www.facebook.com/CuongHoangswit/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/CuongThaiswit/' },
   ],
 };
 

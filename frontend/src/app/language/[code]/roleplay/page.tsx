@@ -5,9 +5,10 @@
  * Each AI line: target language + Vietnamese translation + a gentle correction
  * of the learner's last message. Voice input via Groq STT (/ai/stt).
  */
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { Bot, Send, Mic, Square, Loader2, Languages, RotateCcw, AlertTriangle } from 'lucide-react';
+import { Send, Mic, Square, Loader2, Languages, RotateCcw, AlertTriangle } from 'lucide-react';
 import { languageApi } from '@/lib/language-api';
 import { SectionShell, SpeakerButton } from '@/components/language/primitives';
 import { usePro } from '@/hooks/usePro';
@@ -146,7 +147,7 @@ export default function RolePlayPage() {
   };
 
   return (
-    <SectionShell code={code} title={tx.hoiThoaiAi} icon={<Bot className="text-ao-phu" />}>
+    <SectionShell code={code} title={tx.hoiThoaiAi} icon={<CuongMiniRobot size={30} tinh />}>
       <div className="mx-auto max-w-2xl">
         {!started ? (
           <div className="space-y-4">
@@ -180,14 +181,14 @@ export default function RolePlayPage() {
               disabled={!custom.trim() && !scenario}
               className="inline-flex items-center gap-2 rounded-full bg-ao-nhan px-5 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90 disabled:opacity-40"
             >
-              <Bot size={16} /> {tx.batDau}{!isPro && <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
+              <CuongMiniRobot size={24} tinh /> {tx.batDau}{!isPro && <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
             </button>
           </div>
         ) : (
           <div className="flex h-[calc(100dvh-220px)] min-h-[420px] flex-col">
             {/* Scenario bar */}
             <div className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--bg-surface)] px-3 py-2 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
-              <Bot size={16} className="shrink-0 text-ao-phu" />
+              <CuongMiniRobot size={30} mood={sending ? 'nghi' : 'thuong'} choi={false} className="shrink-0" />
               <p className="min-w-0 flex-1 truncate text-xs text-text-secondary">{SCENARIOS(tx).find((x) => x.value === scenario && nt === 'en')?.label ?? scenario}</p>
               <button type="button" onClick={restart} title={tx.doiTinhHuong} className="inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-ao-nhan">
                 <RotateCcw size={13} /> {tx.doi}</button>

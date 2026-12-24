@@ -32,7 +32,8 @@ export interface OSoDo {
 export interface AnhSoDo { url: string; url800?: string; rong: number; cao: number; alt: string; chuThich?: string }
 export interface ChangSoDo {
   id: number;
-  so: number;
+  /** Số in ở thanh chặng; null ⇒ mục không mang số. */
+  so: number | string | null;
   nhan: string;
   ten: string;
   phu: string;

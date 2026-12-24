@@ -1519,7 +1519,7 @@
 }
 
 /* ── 📞 Luyện phát âm cùng gia sư (GoiGiaSu.tsx) ─────────────────────── */
-/* Bản 2 (04/10/2026): sân khấu toàn khung với nhân vật 3D "CuongMini" (goi/sanKhau3D.ts).
+/* Bản 2 (04/10/2026): sân khấu toàn khung với CuongMini cỡ lớn (goi/NhanVat3D.tsx).
    Nền ĐẶC (không backdrop-filter): bản cũ làm mờ cả trang phía sau và vẽ lại lớp mờ đó
    mỗi lần âm lượng micro đổi ⇒ nhấp nháy. Bố cục cố định — chữ dài/ngắn, có/không câu
    mẫu đều không làm khung nhảy. Bảng màu riêng (trời đêm tím) dùng cho cả hai giao diện:
@@ -1565,15 +1565,11 @@
 .goiChonGiong { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14); color: #ede9fe; font-size: 13px; }
 .goiChonGiong select { background: transparent; color: inherit; border: 0; outline: none; font: inherit; cursor: pointer; }
 .goiChonGiong option { color: #1e1b4b; }
-/* Lớp PHỦ (tuyệt đối) chứ không chen vào luồng: dòng này hiện/ẩn mà đổi chiều cao vùng sân khấu là canvas 3D
-   đổi cỡ ⇒ mất một khung hình ⇒ nháy (đo 19/10/2026, xem sanKhau3D.ts). */
+/* Lớp PHỦ (tuyệt đối) chứ không chen vào luồng: dòng này hiện/ẩn mà đổi chiều cao vùng sân khấu là CuongMini đổi cỡ. */
 .goiGiongLui { position: absolute; z-index: 3; left: 50%; bottom: 6px; transform: translateX(-50%); width: max-content; max-width: 92%; padding: 6px 12px; border-radius: 10px; font-size: 13px; background: rgba(40, 24, 8, 0.82); color: #fde68a; text-align: center; pointer-events: none; }
 
 .goiKhung { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.9fr); gap: 20px; min-height: 0; padding: 0 20px; }
 .goiSanKhau { position: relative; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-.goiNhanVat { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease; }
-.goiNhanVatSan { opacity: 1; }
-.goiNhanVatLui { position: absolute; inset: 0; display: grid; place-items: center; }
 /* Bong bóng lời: neo ở trên đầu nhân vật, cao tối đa 3 dòng — chữ dài thì cuộn trong bóng chứ không đẩy khung. */
 .goiBongNoi {
   position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: min(520px, 92%);
@@ -1680,6 +1676,7 @@
 .goiTocDo button[data-chon] { color: #1e1b4b; background: linear-gradient(135deg, #a5f3fc, #c4b5fd); font-weight: 700; }
 .goiBongDich { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(124, 58, 237, 0.25); font-size: 13.5px; color: #4c1d95; font-style: italic; }
 .goiKhen { position: absolute; left: 10%; top: 40%; z-index: 2; padding: 8px 14px; border-radius: 999px; font-weight: 750; font-size: 15px; color: #1e1b4b; background: linear-gradient(135deg, #fde68a, #f9a8d4); box-shadow: 0 10px 28px -12px rgba(249, 168, 212, 0.9); animation: goiNay 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
+@media (max-width: 760px) { .goiKhen, .goiDiem { top: auto; bottom: 5%; } .goiKhen { left: 3%; font-size: 14px; } .goiDiem { right: 3%; padding: 7px 12px; } .goiDiem b { font-size: 23px; } } /* màn hẹp: con robot chiếm giữa, hai nhãn xuống cạnh chân để không che mặt */
 .goiTamDungPhu { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 14px; font-size: 14px; font-weight: 650; background: rgba(15, 12, 41, 0.82); color: #ede9fe; text-align: center; max-width: 86%; pointer-events: none; }
 .goiDongHo { position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(15, 12, 41, 0.82); color: #ede9fe; font-size: 13.5px; }
 .goiDongHo b { font-size: 20px; font-variant-numeric: tabular-nums; color: #a5f3fc; }
@@ -1725,6 +1722,7 @@
 .goiNutChinh { padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #8b5cf6, #0ea5e9); }
 .goiNutChinh:disabled { opacity: 0.6; cursor: progress; }
 .goiNutMo { padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 650; color: #ede9fe; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); }
+.goiTkDau { display: flex; align-items: center; gap: 14px; }
 .goiTkNen { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: rgba(10, 8, 30, 0.72); overflow-y: auto; }
 .goiTk { width: min(620px, 100%); max-height: 100%; overflow-y: auto; padding: 22px; border-radius: 22px; background: linear-gradient(165deg, #241a5c, #12183f); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8); animation: goiVao 0.28s ease-out; }
 .goiTk h2 { margin: 0 0 14px; font-size: 20px; font-weight: 800; }
@@ -1868,23 +1866,24 @@
 
 /* ══ MÀN CHÀO MỖI NGÀY (ChaoBuoiSang.tsx, 05/10/2026) ══════════════════════ */
 .chao { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px;
-  background: radial-gradient(70% 60% at 50% 40%, rgba(139, 92, 246, 0.35), transparent 70%), radial-gradient(60% 50% at 80% 90%, rgba(236, 72, 153, 0.25), transparent 70%), rgba(8, 6, 20, 0.72);
-  backdrop-filter: blur(6px); animation: chaoNen 0.45s ease-out; transition: background 0.6s ease, opacity 0.6s ease; }
+  background: radial-gradient(70% 60% at 50% 40%, rgba(139, 92, 246, 0.35), transparent 70%), radial-gradient(60% 50% at 80% 90%, rgba(236, 72, 153, 0.25), transparent 70%), rgba(8, 6, 20, 0.9); /* nền đặc, không làm mờ: chữ bên dưới không lẫn lên, iPad không phải vẽ lại lớp mờ */
+  animation: chaoNen 0.45s ease-out; transition: background 0.6s ease, opacity 0.6s ease; }
 @keyframes chaoNen { from { opacity: 0; } }
 .chaoPhao { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .chaoKhoi { position: relative; width: min(860px, 100%); display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); gap: 10px 28px; align-items: center; padding: 26px 30px; border-radius: 28px; color: #f5f3ff;
-  background: linear-gradient(150deg, rgba(49, 46, 129, 0.88), rgba(30, 27, 75, 0.9) 55%, rgba(76, 29, 149, 0.86)); border: 1px solid rgba(196, 181, 253, 0.35);
+  background: linear-gradient(150deg, #312e81, #1e1b4b 55%, #3b1a7a); border: 1px solid rgba(196, 181, 253, 0.35);
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12); animation: chaoVao 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.25);
   transition: transform 0.7s cubic-bezier(0.6, -0.1, 0.7, 0.4), opacity 0.6s ease; transform-origin: 100% 100%; }
 @keyframes chaoVao { from { transform: translateY(30px) scale(0.86); opacity: 0; } }
-.chaoThuNho { background: transparent; backdrop-filter: none; pointer-events: none; }
+.chaoThuNho { background: transparent; pointer-events: none; }
 .chaoThuNho .chaoKhoi { transform: translate(42vw, 40vh) scale(0.08); opacity: 0; }
 .chaoDong { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: #ddd6fe; background: rgba(255, 255, 255, 0.08); }
 .chaoDong:hover { background: rgba(255, 255, 255, 0.16); }
 .chaoNhanVat { position: relative; height: 300px; }
 .chaoNoiDung { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .chaoKhoa { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c4b5fd; }
-.chaoCau { margin: 0; font-size: clamp(20px, 2.4vw, 27px); font-weight: 750; line-height: 1.32; letter-spacing: -0.01em; color: #fff; animation: chaoCau 0.4s ease-out; }
+.chaoCau:lang(ja), .chaoCau:lang(zh) { word-break: keep-all; } /* chỉ xuống dòng ở <wbr> giữa hai cụm và sau dấu câu */
+.chaoCau { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; font-size: clamp(20px, 2.4vw, 27px); font-weight: 750; line-height: 1.32; letter-spacing: -0.01em; color: #fff; animation: chaoCau 0.4s ease-out; }
 @keyframes chaoCau { from { opacity: 0; transform: translateY(6px); } }
 .chaoVi { margin: -4px 0 0; font-size: 13.5px; color: #c4b5fd; }
 .chaoHang { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 4px; }
@@ -1902,12 +1901,17 @@
 .chaoTuan span[data-nay] { outline: 2px solid rgba(253, 230, 138, 0.8); outline-offset: 1px; }
 .chaoTom { padding: 10px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); font-size: 13.5px; color: #e9e5ff; }
 .chaoTom p { margin: 4px 0 0; }
+.chaoGan { margin-top: 6px; font-size: 14px; }
+.chaoGan > span { display: block; color: var(--lh-ink-3, #c4b5fd); }
+.chaoGan > span::first-letter { text-transform: uppercase; }
+.chaoGan ul { margin: 2px 0 0; padding: 0; list-style: none; }
+.chaoGan li { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.6; }
 .chaoVach { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
 .chaoVach i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #22c55e, #a3e635); transition: width 1s ease; }
 .chaoNut { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
 .chaoNut small { opacity: 0.75; font-weight: 500; }
 .chaoTat { margin-left: auto; font-size: 12px; color: #a5b4fc; text-decoration: underline; text-underline-offset: 3px; background: none; }
-@media (max-width: 720px) { .chaoKhoi { grid-template-columns: 1fr; } .chaoNhanVat { height: 200px; } }
+@media (max-width: 720px) { .chao { padding: 12px; align-items: center; overflow-y: auto; } .chaoKhoi { grid-template-columns: minmax(0, 1fr); padding: 14px 18px 18px; } .chaoNhanVat { height: 176px; } .chaoCau { font-size: 23px; } .chaoNut .btn { flex: 1 1 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .chaoKhoi, .chao { animation: none; } .chaoChuoi[data-chay] svg { animation: none; } }
 /* Hai chế độ của cuộc gọi CuongMini: luyện phát âm · trò chuyện (05/10/2026). */
 .goiCheDo { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); -webkit-app-region: no-drag; }
@@ -2436,7 +2440,8 @@
 
 /* ═══════════ Màn chào mỗi ngày theo bộ màu của khoá (22/12/2026) ═══════════
    Khoá có bảng màu riêng thì màn chào dùng giấy, mực, màu nhấn của khoá đó thay cho nền tím. Linh vật, lời chào, nút giữ nguyên. */
-.root[data-khung] .chao { background: color-mix(in srgb, var(--lh-bg) 86%, transparent); backdrop-filter: blur(5px); }
+.root[data-khung] .chao { background: color-mix(in srgb, var(--lh-bg) 94%, transparent); }
+.root[data-khung] .chaoThuNho { background: transparent; }
 .root[data-khung] .chaoKhoi { border: 1px solid var(--lh-line); border-radius: 10px; background: var(--lh-surface); color: var(--lh-ink); box-shadow: 0 24px 60px -24px rgba(20, 14, 8, 0.55); }
 .root[data-khung] .chaoDong { width: 44px; height: 44px; border-radius: 6px; background: none; color: var(--lh-ink-2); }
 .root[data-khung] .chaoDong:hover { background: var(--lh-surface-2); }

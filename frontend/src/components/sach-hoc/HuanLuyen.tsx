@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Flame, Target, MessagesSquare, Mic, ChevronRight, AlertTriangle, Trophy } from 'lucide-react';
 import api from '@/lib/api';
 import { isReady, type Course } from './course';
-import type { Chuoi } from './ChaoBuoiSang';
+import type { Chuoi } from './chaoCau';
 import s from './course.module.css';
 import { useChu } from './chu/useChu';
 

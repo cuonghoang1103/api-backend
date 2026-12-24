@@ -62,6 +62,7 @@ import { boiCanhHomNay } from './troLy/boiCanhHomNay.js';
 import { luatKyNang, type KyNangTroLy } from './troLy/kyNangTroLy.js';
 import { khoiNguCanhTrang, type NguCanhTrang } from './troLy/nguCanhTrang.js';
 import { goiChoModel, timWeb } from './search/searxng.js';
+import { LOAI_BAI_HOC, loaiDuocTim, locMauBaiHoc, soMau, type Mau } from './search/khoCongKhai.js';
 import { logger } from '../utils/logger.js';
 
 // ─── Conversation history helpers (multi-turn memory) ────────────────
@@ -864,6 +865,9 @@ export async function buildUserContent(
 
 // ─── AI Service ──────────────────────────────────────────────
 
+interface HangMau { content: string; document_id: string; document_type: string; metadata: unknown }
+const thanhMau = (r: HangMau): Mau => ({ content: r.content, documentId: r.document_id, documentType: r.document_type, metadata: r.metadata });
+
 export class AIService {
   // ─── Create new session ─────────────────────────────────
   async createSession(
@@ -1135,8 +1139,8 @@ export class AIService {
    * Lấy các document chunks liên quan dựa trên user message.
    *
    * Strategy:
-   * 1. Nếu documentType được chỉ định → filter theo type, score theo semantic/keyword
-   * 2. Nếu không có type → tìm trên toàn bộ chunks bằng semantic search
+   * 1. documentType là loại công khai → chỉ tìm trong loại đó
+   * 2. Không có, hoặc không phải loại công khai → tìm trong mọi loại CÔNG KHAI, không bao giờ cả bảng
    *
    * Embedding strategy:
    * - If ANY chunks in the candidate set have embeddings → use cosine similarity
@@ -1145,7 +1149,7 @@ export class AIService {
    * Gracefully returns empty string if table does not exist yet (first run).
    */
   /**
-   * Tìm mẩu kiến thức LIÊN QUAN NHẤT trong TOÀN BỘ kho, bằng pgvector.
+   * Tìm mẩu kiến thức LIÊN QUAN NHẤT trong các loại công khai, bằng pgvector.
    *
    * ⚠️ BẢN CŨ KHÔNG TÌM THEO ĐỘ LIÊN QUAN. Nó chạy
    * `findMany({ orderBy: { createdAt: 'desc' }, take: 20 })` — lấy 20 mẩu
@@ -1180,12 +1184,13 @@ export class AIService {
   }
 
   private async traTheoVector(
-    documentType: string | undefined,
+    loai: string[],
     topK: number,
     cauHoi: string,
+    nhung: (cau: string[]) => Promise<number[][]> = computeEmbeddings,
   ): Promise<Array<{ content: string; documentId: string; documentType: string }> | null> {
     try {
-      const [vec] = await computeEmbeddings([cauHoi]);
+      const [vec] = await nhung([cauHoi]);
       if (!Array.isArray(vec) || vec.length !== 384) return null;
       const lit = `[${vec.join(',')}]`;
 
@@ -1193,39 +1198,27 @@ export class AIService {
        * dùng luôn; môn đó chưa nạp vào kho thì rơi xuống tìm ngữ nghĩa như
        * thường, không mất gì. */
       const maMon = this.maMonTrongCau(cauHoi);
-      if (maMon && !documentType) {
-        const theoMa = await prisma.$queryRaw<Array<{ content: string; document_id: string; document_type: string }>>`
-            SELECT content, document_id, document_type
+      if (maMon && loai.includes(LOAI_BAI_HOC)) {
+        const theoMa = await prisma.$queryRaw<HangMau[]>`
+            SELECT content, document_id, document_type, metadata
               FROM document_chunks
              WHERE embedding_vec IS NOT NULL
-               AND document_type = 'khoa-hoc'
+               AND document_type = ${LOAI_BAI_HOC}
                AND upper(document_id) = ${maMon}
              ORDER BY embedding_vec <=> ${lit}::vector
-             LIMIT ${topK}`;
-        if (theoMa.length) {
-          return theoMa.map((r) => ({
-            content: r.content, documentId: r.document_id, documentType: r.document_type,
-          }));
-        }
+             LIMIT ${topK * 4}`;
+        const dung = await locMauBaiHoc(theoMa.map(thanhMau));
+        if (dung.length) return dung.slice(0, topK);
       }
 
-      const rows = documentType
-        ? await prisma.$queryRaw<Array<{ content: string; document_id: string; document_type: string }>>`
-            SELECT content, document_id, document_type
+      const rows = await prisma.$queryRaw<HangMau[]>`
+            SELECT content, document_id, document_type, metadata
               FROM document_chunks
-             WHERE embedding_vec IS NOT NULL AND document_type = ${documentType}
+             WHERE embedding_vec IS NOT NULL AND document_type = ANY(${loai}::text[])
              ORDER BY embedding_vec <=> ${lit}::vector
-             LIMIT ${topK}`
-        : await prisma.$queryRaw<Array<{ content: string; document_id: string; document_type: string }>>`
-            SELECT content, document_id, document_type
-              FROM document_chunks
-             WHERE embedding_vec IS NOT NULL
-             ORDER BY embedding_vec <=> ${lit}::vector
-             LIMIT ${topK}`;
+             LIMIT ${topK * 4}`;
       if (!rows.length) return null;
-      return rows.map((r) => ({
-        content: r.content, documentId: r.document_id, documentType: r.document_type,
-      }));
+      return (await locMauBaiHoc(rows.map(thanhMau))).slice(0, topK);
     } catch (e) {
       logger.warn('RAG: tra bằng pgvector hỏng, lùi về đường cũ', {
         error: e instanceof Error ? e.message : String(e),
@@ -1234,16 +1227,20 @@ export class AIService {
     }
   }
 
+  /** Chỉ đọc loại tài liệu công khai (`search/khoCongKhai.ts`), kể cả khi người gọi chỉ đích danh loại khác. */
   async getRAGContext(
     documentType: string | undefined,
-    topK: number,
+    soMauXin: number,
     userMessage?: string,
   ): Promise<string> {
+    const loai = loaiDuocTim(documentType);
+    const topK = soMau(soMauXin);
     let chunks: Array<{
       id: number;
       content: string;
       documentId: string;
       documentType: string;
+      metadata: Prisma.JsonValue | null;
       embedding: Prisma.JsonValue | null;
     }>;
 
@@ -1251,7 +1248,7 @@ export class AIService {
       // Đường CHÍNH: pgvector tìm trên toàn kho. Chỉ lùi về đường cũ khi nó
       // hỏng hoặc câu hỏi rỗng.
       if (userMessage) {
-        const theoVector = await this.traTheoVector(documentType, topK, userMessage);
+        const theoVector = await this.traTheoVector(loai, topK, userMessage);
         if (theoVector) {
           return theoVector
             .map((c) => `[${c.documentType}:${c.documentId}]\n${c.content}`)
@@ -1260,20 +1257,12 @@ export class AIService {
       }
 
       // Step 1: fetch candidate set
-      if (documentType) {
-        chunks = await prisma.documentChunk.findMany({
-          where: { documentType },
-          take: Math.max(topK * 4, 20),
-          orderBy: { createdAt: 'desc' },
-          select: { id: true, content: true, documentId: true, documentType: true, embedding: true },
-        });
-      } else {
-        chunks = await prisma.documentChunk.findMany({
-          orderBy: { createdAt: 'desc' },
-          take: Math.max(topK * 4, 20),
-          select: { id: true, content: true, documentId: true, documentType: true, embedding: true },
-        });
-      }
+      chunks = await locMauBaiHoc(await prisma.documentChunk.findMany({
+        where: { documentType: { in: loai } },
+        take: Math.max(topK * 4, 20),
+        orderBy: { createdAt: 'desc' },
+        select: { id: true, content: true, documentId: true, documentType: true, metadata: true, embedding: true },
+      }));
 
       if (chunks.length === 0) return '';
       if (!userMessage) {

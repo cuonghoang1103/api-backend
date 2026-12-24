@@ -25,6 +25,8 @@ import type { LabRoom, LabRoomIntro, LabRoomItem, LabRoomReview } from '@/types/
 import { DifficultyBadge, ProgressRing } from '@/components/code-lab/shared';
 import { GioiThieuBai, TroGiang, NopBai, HuongDanReview } from '@/components/code-lab/LabRoomPanels';
 import { ChecklistThay } from '@/components/code-lab/ChecklistThay';
+import { useDich } from '@/lib/useDich';
+import { dich } from '@/lib/dich';
 
 /**
  * Màn đủ rộng cho cột checklist thứ ba (Tailwind `xl`). Vẽ bảng ở MỘT chỗ duy
@@ -46,13 +48,14 @@ function useManHinhRong(): boolean {
 type Tab = 'gioi-thieu' | 'tro-giang' | 'nop-bai' | 'review';
 
 const TABS: Array<{ id: Tab; nhan: string; icon: React.ReactNode }> = [
-  { id: 'gioi-thieu', nhan: 'Giảng đề', icon: <BookOpen size={14} /> },
-  { id: 'tro-giang', nhan: 'Trợ giảng', icon: <Bot size={14} /> },
-  { id: 'nop-bai', nhan: 'Nộp bài', icon: <ClipboardCheck size={14} /> },
-  { id: 'review', nhan: 'Review với thầy', icon: <Presentation size={14} /> },
+  { id: 'gioi-thieu', get nhan() { return dich('Giảng đề', 'Walkthrough'); }, icon: <BookOpen size={14} /> },
+  { id: 'tro-giang', get nhan() { return dich('Trợ giảng', 'Tutor'); }, icon: <Bot size={14} /> },
+  { id: 'nop-bai', get nhan() { return dich('Nộp bài', 'Submit'); }, icon: <ClipboardCheck size={14} /> },
+  { id: 'review', get nhan() { return dich('Review với thầy', 'Lecturer review'); }, icon: <Presentation size={14} /> },
 ];
 
 export default function PhongLabPage() {
+  const tr = useDich();
   const params = useParams<{ id: string }>();
   const roomId = Number(params.id);
 
@@ -75,7 +78,7 @@ export default function PhongLabPage() {
       setTenMoi(r.data.data.name);
       setGoalMoi(r.data.data.locGoal);
     } catch {
-      setLoi('Không mở được phòng này.');
+      setLoi(dich('Không mở được phòng này.', 'Could not open this room.'));
     }
   }, [roomId]);
 
@@ -130,7 +133,7 @@ export default function PhongLabPage() {
   }
 
   async function boBai(itemId: number) {
-    if (!window.confirm('Bỏ bài này khỏi phòng? Hội thoại và kết quả chấm của nó sẽ mất.')) return;
+    if (!window.confirm(tr('Bỏ bài này khỏi phòng? Hội thoại và kết quả chấm của nó sẽ mất.', 'Remove this problem from the room? Its chat and grading results will be lost.'))) return;
     const r = await codeLabApi.removeLabRoomItem(roomId, itemId);
     setRoom(r.data.data);
   }
@@ -141,7 +144,7 @@ export default function PhongLabPage() {
     setSuaTen(false);
   }
 
-  if (loi) return <div className="mx-auto max-w-3xl px-4 py-24 text-center text-sm" style={{ color: 'var(--text-muted)' }}>{loi} <Link href="/code-lab/phong-lab" className="underline">Về danh sách phòng</Link></div>;
+  if (loi) return <div className="mx-auto max-w-3xl px-4 py-24 text-center text-sm" style={{ color: 'var(--text-muted)' }}>{loi} <Link href="/code-lab/phong-lab" className="underline">{tr('Về danh sách phòng', 'Back to rooms')}</Link></div>;
   if (!room) return <div className="flex justify-center py-24"><Loader2 className="animate-spin" style={{ color: 'var(--text-muted)' }} /></div>;
 
   const accent = room.track.color || 'var(--accent-color)';
@@ -156,7 +159,7 @@ export default function PhongLabPage() {
     <div className="cl-root mx-auto max-w-6xl px-4 pb-14 pt-20"
       style={{ color: 'var(--text-primary)', ['--cl-accent' as string]: accent } as React.CSSProperties}>
       <Link href="/code-lab/phong-lab" className="mb-4 inline-flex items-center gap-1.5 text-sm transition-colors hover:opacity-80" style={{ color: 'var(--text-muted)' }}>
-        <ArrowLeft size={15} /> Phòng Lab của tôi
+        <ArrowLeft size={15} /> {tr('Phòng Lab của tôi', 'My lab rooms')}
       </Link>
 
       {/* Đầu phòng */}
@@ -169,33 +172,33 @@ export default function PhongLabPage() {
                   className="min-w-0 flex-1 rounded-lg border px-3 py-1.5 text-sm"
                   style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} />
                 <label className="flex items-center gap-1.5 text-xs" style={{ color: 'var(--text-muted)' }}>
-                  <Target size={13} /> mục tiêu
+                  <Target size={13} /> {tr('mục tiêu', 'goal')}
                   <input type="number" min={50} max={20000} step={50} value={goalMoi}
                     onChange={(e) => setGoalMoi(Math.max(50, Math.min(20000, Number(e.target.value) || 750)))}
                     className="w-20 rounded-lg border px-2 py-1 text-xs tabular-nums"
                     style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} />
                   LOC
                 </label>
-                <button onClick={() => void luuSua()} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-white" style={{ background: accent }}>Lưu</button>
-                <button onClick={() => setSuaTen(false)} className="text-xs underline" style={{ color: 'var(--text-muted)' }}>Huỷ</button>
+                <button onClick={() => void luuSua()} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-white" style={{ background: accent }}>{tr('Lưu', 'Save')}</button>
+                <button onClick={() => setSuaTen(false)} className="text-xs underline" style={{ color: 'var(--text-muted)' }}>{tr('Huỷ', 'Cancel')}</button>
               </div>
             ) : (
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="cl-display text-xl">{room.name}</h1>
-                <button onClick={() => setSuaTen(true)} className="rounded p-1 transition-colors hover:opacity-70" style={{ color: 'var(--text-muted)' }} aria-label="Sửa tên và mục tiêu">
+                <button onClick={() => setSuaTen(true)} className="rounded p-1 transition-colors hover:opacity-70" style={{ color: 'var(--text-muted)' }} aria-label={tr('Sửa tên và mục tiêu', 'Edit name and goal')}>
                   <Pencil size={14} />
                 </button>
               </div>
             )}
             <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              {room.track.name} · <b>{room.soBaiDat}/{room.soBai}</b> bài đạt
+              {room.track.name} · <b>{room.soBaiDat}/{room.soBai}</b> {tr('bài đạt', 'passed')}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
               <span className="rounded-full border px-2.5 py-1 tabular-nums" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-                đã chọn <b>{room.locDaChon}</b> LOC
+                {tr('đã chọn', 'selected')} <b>{room.locDaChon}</b> LOC
               </span>
               <span className="rounded-full px-2.5 py-1 font-semibold tabular-nums text-white" style={{ background: room.locDaDat >= room.locGoal ? '#22c55e' : accent }}>
-                đã đạt {room.locDaDat}/{room.locGoal} LOC
+                {tr('đã đạt', 'passed')} {room.locDaDat}/{room.locGoal} LOC
               </span>
             </div>
           </div>
@@ -204,7 +207,7 @@ export default function PhongLabPage() {
               <ProgressRing value={pct} size={64} />
               <span className="cl-stat-num absolute inset-0 flex items-center justify-center text-sm">{Math.round(pct * 100)}%</span>
             </div>
-            <span className="mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>mục tiêu LOC</span>
+            <span className="mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>{tr('mục tiêu LOC', 'LOC goal')}</span>
           </div>
         </div>
         <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full" style={{ background: 'var(--bg-surface)' }}>
@@ -217,7 +220,7 @@ export default function PhongLabPage() {
         {/* Danh sách bài trong phòng */}
         <aside className="rounded-2xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
           <header className="border-b px-4 py-3 text-sm font-bold" style={{ borderColor: 'var(--border-color)' }}>
-            Bài trong phòng ({room.items.length})
+            {tr('Bài trong phòng (', 'Problems in this room (')}{room.items.length})
           </header>
           <ul className="max-h-[70vh] overflow-y-auto">
             {room.items.map((it) => {
@@ -241,7 +244,7 @@ export default function PhongLabPage() {
                       </span>
                     </button>
                     <button onClick={() => void boBai(it.id)} className="shrink-0 rounded p-1 opacity-0 transition-opacity hover:text-red-500 group-hover:opacity-100"
-                      style={{ color: 'var(--text-muted)' }} aria-label="Bỏ bài khỏi phòng">
+                      style={{ color: 'var(--text-muted)' }} aria-label={tr('Bỏ bài khỏi phòng', 'Remove from room')}>
                       <Trash2 size={13} />
                     </button>
                   </div>
@@ -250,7 +253,7 @@ export default function PhongLabPage() {
             })}
             {room.items.length === 0 && (
               <li className="px-4 py-6 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
-                Phòng trống. <Link href={`/code-lab/${room.track.slug}?chon=${room.id}`} className="underline">Chọn thêm bài</Link>
+                {tr('Phòng trống.', 'This room is empty.')} <Link href={`/code-lab/${room.track.slug}?chon=${room.id}`} className="underline">{tr('Chọn thêm bài', 'Add problems')}</Link>
               </li>
             )}
           </ul>
@@ -259,7 +262,7 @@ export default function PhongLabPage() {
                 này làm đích — không có nó thì người dùng tick xong lại phải nhớ
                 đổi ô "Tạo phòng mới", và quên một lần là có phòng thứ hai. */}
             <Link href={`/code-lab/${room.track.slug}?chon=${room.id}`} className="text-xs underline" style={{ color: 'var(--text-muted)' }}>
-              + Chọn thêm bài từ track
+              {tr('+ Chọn thêm bài từ track', '+ Add problems from a track')}
             </Link>
           </footer>
         </aside>
@@ -268,7 +271,7 @@ export default function PhongLabPage() {
         <main className="min-w-0">
           {!active && (
             <div className="rounded-2xl border py-16 text-center text-sm" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-color)', color: 'var(--text-muted)' }}>
-              Chọn một bài bên trái để bắt đầu.
+              {tr('Chọn một bài bên trái để bắt đầu.', 'Pick a problem on the left to start.')}
             </div>
           )}
           {active && (
@@ -278,7 +281,7 @@ export default function PhongLabPage() {
                 <Link href={`/code-lab/${room.track.slug}/${active.slug}`} target="_blank" rel="noreferrer"
                   className="rounded-full border px-2.5 py-1 text-xs transition-colors hover:bg-[var(--bg-surface-hover)]"
                   style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-                  Mở đề gốc ↗
+                  {tr('Mở đề gốc ↗', 'Open the original brief ↗')}
                 </Link>
               </div>
 
@@ -299,8 +302,8 @@ export default function PhongLabPage() {
                 <details className="mb-4" open={!!ketQua?.checklist?.length}>
                   <summary className="cursor-pointer rounded-xl border px-3 py-2 text-xs font-semibold"
                     style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)', color: 'var(--text-secondary)' }}>
-                    Tờ checklist 25 mục của thầy
-                    {ketQua?.checklist?.length ? ` — ${ketQua.checklist.filter((r) => r.ket === 'truot').length} mục trượt` : ''}
+                    {tr('Tờ checklist 25 mục của thầy', "The lecturer's 25-item checklist")}
+                    {ketQua?.checklist?.length ? tr(` — ${ketQua.checklist.filter((r) => r.ket === 'truot').length} mục trượt`, ` — ${ketQua.checklist.filter((r) => r.ket === 'truot').length} items failed`) : ''}
                   </summary>
                   <div className="mt-2">
                     <ChecklistThay itemId={active.id} ketQua={ketQua} chuY={chuY} />

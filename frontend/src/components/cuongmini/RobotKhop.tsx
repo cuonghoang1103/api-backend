@@ -32,7 +32,7 @@ export interface Da {
 
 export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da, nho = false }: {
   da?: Da; /** hiện ở cỡ nhỏ (góc trang): 11 khung một giây là đủ, nhẹ máy gần một nửa */ nho?: boolean;
-  d: Dang; /** nét mặt đang hiện, khác `d` khi chớp mắt: đổi mắt không làm lại chuyển động */ net?: Dang; /** thời gian chuyển sang dáng này; 0 = đổi ngay */ ms: number; u: string; mac: DoRobot | null; /** vẽ một lần, không chuyển động */ tinh: boolean;
+  d: Dang; /** nét mặt đang hiện, khác `d` khi chớp mắt hoặc nhép miệng: đổi mặt không làm lại chuyển động */ net?: Dang; /** thời gian chuyển sang dáng này; 0 = đổi ngay */ ms: number; u: string; mac: DoRobot | null; /** vẽ một lần, không chuyển động */ tinh: boolean;
   /** phủ lên thân lúc ngủ theo mùa */ phu?: ReactNode; /** đồ cầm tay của mùa */ cam?: CamDo; /** bước của đèn ngực */ dem?: number;
 }) {
   const svg = useRef<SVGSVGElement>(null); const nay = useRef<The>(d); const dau = useRef<Record<string, string> | null>(null); const luu = dau.current ?? (dau.current = thuoc(d)); const A = tinh ? thuoc(d) : luu;
@@ -74,11 +74,11 @@ export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da,
       </g>
       {(!da || da.chan === 'chan') && d.ngoi && haiChan}{phu}
       <g data-k="than" transform={A.than}><g data-k="dau" transform={A.dau}>
-        {da ? <>{da.dau(u, !!d.khongMu)}{lung ? da.lung?.(u) : <g data-k="man" transform={A.man}>{da.man?.(u)}<g transform={da.oMat}><g data-k="mat" transform={A.mat}><g data-nhin="">{da.mat(net.mat)}</g></g></g>{da.kinh}<g transform={da.oMieng} style={da.mauMieng ? { '--cmr-eye': da.mauMieng } as CSSProperties : undefined}><MiengRobot k={d.mieng} /></g></g>}</> : <>
+        {da ? <>{da.dau(u, !!d.khongMu)}{lung ? da.lung?.(u) : <g data-k="man" transform={A.man}>{da.man?.(u)}<g transform={da.oMat}><g data-k="mat" transform={A.mat}><g data-nhin="">{da.mat(net.mat)}</g></g></g>{da.kinh}<g transform={da.oMieng} style={da.mauMieng ? { '--cmr-eye': da.mauMieng } as CSSProperties : undefined}><MiengRobot k={net.mieng} /></g></g>}</> : <>
         <g fill={`url(#${u}may)`}><circle cx="50" cy="55" r="25" /><circle cx="84" cy="39" r="31" /><circle cx="118" cy="55" r="25" /><rect x="25" y="46" width="118" height="65" rx="31" /></g>
         <path d="M34 50 Q38 37 51 35.4 Q55 24 66 18.6" stroke="#dfe5ff" strokeWidth="5.4" strokeLinecap="round" fill="none" opacity=".75" />
         {lung && <rect x="39" y="50" width="90" height="51" rx="23" fill="none" stroke="#6676e6" strokeWidth="3" opacity=".4" />}
-        {!lung && <g data-k="man" transform={A.man}><rect x="35.5" y="46.5" width="97" height="58" rx="25" fill={`url(#${u}man)`} stroke="var(--cmr-outline)" strokeWidth="3" /><ellipse cx="48.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".3" /><ellipse cx="119.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".3" /><g data-k="mat" transform={A.mat}><g data-nhin=""><MatRobot k={net.mat} /></g></g><MiengRobot k={d.mieng} /></g>}</>}
+        {!lung && <g data-k="man" transform={A.man}><rect x="35.5" y="46.5" width="97" height="58" rx="25" fill={`url(#${u}man)`} stroke="var(--cmr-outline)" strokeWidth="3" /><ellipse cx="48.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".3" /><ellipse cx="119.5" cy="90.5" rx="6.4" ry="3.8" fill="#ff9db5" opacity=".3" /><g data-k="mat" transform={A.mat}><g data-nhin=""><MatRobot k={net.mat} /></g></g><MiengRobot k={net.mieng} /></g>}</>}
         <g data-k="do" transform={A.do}><DoDau d={mac} u={u} lung={lung} /></g>{d.vat?.some((v) => v.ten === 'taiNghe') && <TaiNghe />}
       </g></g>
       {vat(false)}{cam && <g data-k={cam.neo === 'P' ? 'hP' : 'giua'} transform={A[cam.neo === 'P' ? 'hP' : 'giua']}>{cam.ve}</g>}

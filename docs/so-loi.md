@@ -26,6 +26,34 @@
 - **Ảnh hưởng:** ai xem trang chủ bằng điện thoại.
 - **Bài học:** số đo dùng ở cả JS lẫn CSS phải sửa cùng lúc và ghi rõ chỗ kia.
 
+### 24/12/2026 — Code Lab, Cài đặt — còn tiếng Việt khi đang chọn tiếng Anh (WEB-65)
+- **Triệu chứng:** chọn EN mà Đề bài, Gợi ý, Chạy thử, Nộp, câu báo của máy chấm, tooltip, aria và toàn bộ /settings vẫn tiếng Việt.
+- **Nguyên nhân:** chữ viết cứng trong hơn 40 tệp; tệp chữ `app/code-lab/chu.ts` mới phủ trang chủ và trang tìm kiếm.
+- **Cách sửa:** `tr('tiếng Việt', 'English')` ngay tại chỗ dùng (`lib/useDich.ts`, `lib/dich.ts`). Câu của máy chấm đổi lúc hiện (`cham/dichThongBao.ts`) nên lượt nộp cũ cũng hiện đúng. Câu lỗi máy chủ chỉ có tiếng Việt thì bản EN hiện câu của mình.
+- **Ảnh hưởng:** chỉ chữ; tiếng Việt giữ nguyên từng câu. Bản máy chủ vẽ cho Google của Code Lab nay có khung tiếng Anh.
+- **Bài học:** `chuVietCung.test.ts` quét hai khu này bằng cây cú pháp, `dichThongBao.test.ts` rút mọi câu trong máy chấm: thêm chữ mà quên bản EN thì đỏ. Khu nào dịch xong thì thêm vào danh sách `KHU`.
+
+### 24/12/2026 — Công cụ — kịch bản đếm bài gọi web dồn dập, chủ web không nghe được nhạc (GOIWEB2412)
+- **Triệu chứng:** 12:29 tới 12:33 trang nhạc báo "thử lại sau", app CT Lồng Tiếng nhận 429, dù web không hỏng gì.
+- **Nguyên nhân:** giới hạn 2.000 lượt / 15 phút tính theo IP của mạng nhà. Một kịch bản viết vội gọi API cho TỪNG BÀI của sáu khoá (khoảng 370 lượt trong vài phút), cộng một phép rà khác cùng mạng là đầy.
+- **Cách sửa:** `scripts/kiem-done-khoa.mjs` (đưa từ thư mục nháp vào repo): 1 lượt / 2,5 giây, mỗi khoá 1 lượt, nhớ ra đĩa dùng lại trong ngày, gặp 429 là thoát mã 3. Đã thử cả ba điều bằng web giả.
+- **Ảnh hưởng:** mọi máy trong nhà dùng chung IP, vài phút. Người dùng khác không bị.
+- **Bài học:** kịch bản gọi web thật phải có nhịp, có bản nhớ, và biết dừng khi 429. Cần nội dung bài thì đọc `content/courses` ở máy, đừng hỏi web từng bài.
+
+### 24/12/2026 — Video — hộp đè mất một dòng chữ ở CKA 7.1, chữ tràn ô ở nhiều hình SVG (DECHU2412)
+- **Triệu chứng:** khung "Plugin mặc định" của CKA 7.1 trên web: hộp xanh che dòng "Trọng số mặc định…", chữ ô 5 rơi ra ngoài viền.
+- **Nguyên nhân:** hình đặt vị trí bằng số cứng, nội dung dài thêm một dòng là đè. Phép soát hình lúc chụp chỉ so các hộp đặt tuyệt đối, không thấy chữ trong SVG dài hơn ô và chữ bị mảng khác che.
+- **Cách sửa:** `video-bai-giang/src/khung/soat.tsx` thêm hai phép đo (chữ SVG tràn ô, chữ bị che), chụp soát mọi tập cũ đang chờ dựng TRƯỚC khi dựng. CKA 7.1 sửa vị trí rồi dựng lại, tên tệp mới.
+- **Ảnh hưởng:** một cảnh của CKA 7.1; lời đọc vẫn đúng. Bốn tập mở đầu Python, RAG chưa lên web thì viết lại hẳn.
+- **Bài học:** phép kiểm phải nhìn như mắt người (hỏi "điểm này đang thấy phần tử nào"), không chỉ so toạ độ các hộp.
+
+### 24/12/2026 — Ngoại ngữ — màn chào mỗi ngày khó đọc: tuyết rơi đè lên chữ, câu Nhật tách "今日" và "も" (CHAOKHODOC2412)
+- **Triệu chứng:** ảnh chủ web chụp: hạt tuyết bay trên chữ, trang phía sau lộ mờ qua nền, dòng thứ hai bắt đầu bằng trợ từ も.
+- **Nguyên nhân:** lớp mùa vẽ trên `document.body` nên nằm trên hộp thoại đặt trong khung của khoá; nền chào chỉ đục 72 tới 86% cộng `backdrop-filter`; trình duyệt ngắt chữ Nhật ở bất kỳ ký tự nào.
+- **Cách sửa:** `useManDay()` (nutNoiStore): màn chào hay cuộc gọi mở thì hạt rơi, cảnh lễ, CuongMini ở góc và lời chào nhỏ đều nghỉ; nền 94%, bỏ lớp mờ; câu Nhật, Trung ghi sẵn ranh giới cụm (`chaoCau.ts`) và chỉ xuống dòng ở đó.
+- **Ảnh hưởng:** ba khoá ngoại ngữ, lần mở đầu tiên trong ngày.
+- **Bài học:** thứ vẽ phủ cả trang phải biết khi nào có hộp thoại che kín; chữ Nhật, Trung cỡ lớn phải tự chọn chỗ xuống dòng.
+
 ### 24/12/2026 — Web — địa chỉ chi tiết không tồn tại vẫn trả 200, trang 404 có hai thẻ robots ngược nhau (WEB-59)
 - **Triệu chứng:** thêm `khong-co-that-xyz` vào /roadmap, /projects, /language, /games, /blog, /repos, /voice… vẫn nhận 200, nhiều trang còn `index, follow`. Trang 404 thật có cả `noindex` lẫn `index, follow`.
 - **Nguyên nhân:** `app/loading.tsx` bọc mọi trang trong Suspense nên mã 200 đã gửi trước khi trang gọi `notFound()`; lần trước mới sửa cho khoá học và Code Lab. Thẻ thứ hai là `robots` của layout gốc, trang `not-found.tsx` thừa kế.
@@ -39,6 +67,20 @@
 - **Cách sửa:** thêm khoá vào `partialize`; bản lưu cũ thiếu khoá thì bỏ mốc giờ để nhận lại giá trị của tài khoản. Test chạy store thật và so hai danh sách: mục nào đẩy lên máy chủ đều phải có trong bản lưu.
 - **Ảnh hưởng:** ai từng tắt trợ lý, từ ngày có công tắc này.
 - **Bài học:** hai danh sách khoá viết tay ở hai chỗ thì phải có test so chúng với nhau; thử công tắc là phải tải lại trang.
+
+### 24/12/2026 — Code Lab — ví dụ ghi số sai, lời máy sinh đề lọt vào phần Giải thích (CLVIDU2412)
+- **Triệu chứng:** đề "Rectangle Geometry Calculator" ghi đường chéo 11.34 trong khi chương trình ra 11.33, diện tích 44.63 trong khi Python ra 44.62. Rà tiếp thấy nhiều đề khác cộng sai, hoặc để nguyên câu "Wait, let me recalculate".
+- **Nguyên nhân:** 7.471 đề do công cụ sinh hàng loạt ghi thẳng vào CSDL, không ai chạy lời giải với chính ví dụ; repo không có nguồn. Bộ kiểm của repo chỉ chạy ca kiểm, không đối chiếu phần ví dụ.
+- **Cách sửa:** `scripts/codelab-ra-vi-du.mjs` chạy lời giải với ví dụ và soát con số (thêm `--web`, `--csdl` cho đề CSDL). Ba đề trong repo sửa ở nguồn. 37 đề CSDL sửa qua `content/codelab/_sua-vi-du.json` + `scripts/codelab-sua-vi-du.mjs`, bước 3.12a' của `deploy.sh`, chỉ ghi khi ô cũ còn khớp từng chữ.
+- **Ảnh hưởng:** 115 đề trong CSDL và 3 đề trong repo; còn 79 đề CSDL phải viết lại bằng tay, chạy script với `--web` là ra danh sách.
+- **Bài học:** ví dụ cũng là dữ liệu kiểm, phải chạy thật trước khi đăng. Đề sai cả lập luận (đồ thị nối được mà ghi -1) thì soát con số không thấy, phải chạy lời giải trên bản sao CSDL.
+
+### 24/12/2026 — Khoá học — hai "Chapter 10", mục lục 188 bài mà trong bài ghi 189 (SOCHUONG2412)
+- **Triệu chứng:** FER202 có "Progress Test 1" mang số Chapter 10 đứng trước Chapter 9, rồi lại có Chapter 10 thật; cột trái ghi 18/188 bài, trong bài ghi "Lesson 78 of 189".
+- **Nguyên nhân:** `MucLucHocV2.tsx` cho mục không ghi số trong tên lấy số theo vị trí (`so ?? idx + 1`), nên trùng số chương thật. Tổng 188 đã bỏ bài "Bộ công cụ", còn `NoiDungBaiV2.tsx` đếm cả bài đó. Mỗi trang (trang học, trang khoá, sơ đồ) đánh số một kiểu.
+- **Cách sửa:** một tệp `frontend/src/lib/danhSoChuong.ts` cho cả ba nơi: chỉ tin số ghi trong tên, bài kiểm tra mang nhãn "Kiểm tra" và không có số, bài công cụ không có vị trí. 157 môn Academy có hai bộ chương cùng đếm từ 1: bộ sau mang nhãn "Học thêm". Máy chủ trả `lessonCount` cũng bỏ bài công cụ. Không đổi slug.
+- **Ảnh hưởng:** đo trên web 24/12: 465 trong 671 khoá trùng số chương ở trang học, 144 khoá lệch một bài.
+- **Bài học:** số thứ tự suy từ vị trí mà đứng cạnh số ghi trong tên thì sớm muộn cũng trùng; một con số hiện ở nhiều nơi phải ra từ một hàm. `scripts/courses-ra-so-chuong.mjs` rà lại được, thêm `--web` để đo web đang chạy.
 
 ### 24/12/2026 — Code Lab — gợi ý hiện nguyên chữ `<code>` (GOIYMA2412)
 - **Triệu chứng:** khoảng 1.100 gợi ý ở tám bộ đề (Node.js, DSA, Python, PostgreSQL, RAG, FDE…) và 67 dòng ràng buộc in cả thẻ `<code>` ra màn hình.
@@ -5691,3 +5733,31 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `giaSu/DauGiaSu.tsx`: tên, rồi một dòng phụ tự cắt bằng dấu ba chấm; "đã xem video" thành biểu tượng có chữ giải thích. Khung cuối bài cho huy hiệu xuống dòng.
 - **Ảnh hưởng:** mọi bài có video, giao diện tiếng Anh, từ khi khung có thêm nút (24/12/2026).
 - **Bài học:** thêm nút vào một hàng thì phải đo lại chữ dài nhất của cả hai thứ tiếng. `dauGiaSu.test.ts` đo chồng chữ trong Chromium ở 1440, 1100, 390.
+
+## 24/12/2026 — Khung chat tìm trên cả bảng tài liệu dùng chung, không phân biệt loại công khai và loại riêng
+- **Triệu chứng:** soát mã thấy ngữ cảnh gửi cho CuongMini có thể lấy từ tài liệu không dành cho khung chat, và từ phần lời giải của bài học. Chưa có báo cáo nào từ người dùng.
+- **Nguyên nhân:** `ai.service.ts › traTheoVector` và `getRAGContext` đọc `document_chunks` không giới hạn loại. Bảng ban đầu chỉ có tài liệu giới thiệu, về sau thêm sổ của robot và bài học mà chỗ đọc không đổi theo.
+- **Cách sửa:** `search/khoCongKhai.ts` khai danh sách loại công khai, mọi câu tìm đi qua đó, loại lạ mặc định không đọc; mẩu bài học còn phải thuộc bài đang mở, không phải quiz hay bài chữa đề, và nằm ngoài khối gập lời giải. Số mẩu mỗi lượt tối đa 10.
+- **Ảnh hưởng:** khung chat và đường chat không chảy chữ. Sổ của robot vẫn chỉ đọc theo đúng dự án như trước.
+- **Bài học:** bảng dùng chung cho nhiều loại dữ liệu thì chỗ đọc phải liệt kê loại được phép, không đợi loại mới xuất hiện rồi mới chặn. `khoCongKhai.test.ts` và `khoCongKhai.db.test.ts` giữ điều này.
+
+## 24/12/2026 — `tsc` của backend đỏ vì một test import tệp của frontend
+- **Triệu chứng:** `npx tsc --noEmit` ở gốc repo báo TS6059 (tệp nằm ngoài `rootDir`) và TS2307 (`@/types`), trong khi `npx tsx --test` vẫn xanh.
+- **Nguyên nhân:** `src/services/search/soLieuKhoa.db.test.ts:13` import thẳng `frontend/src/components/courses/chuong-trinh/chu.js`. tsx chỉ bỏ kiểu nên không thấy; tsc kéo cả tệp đó vào chương trình backend.
+- **Cách sửa:** nạp bằng `await import(<biến>)` và khai kiểu tại chỗ, tsc không lần theo.
+- **Ảnh hưởng:** từ `b2771c5fc`, chỉ bước kiểm trước khi đẩy; web đang chạy không đổi.
+- **Bài học:** thêm test xong phải chạy lại tsc cả hai bên trước khi báo SHA, test xanh không thay được.
+
+## 24/12/2026 — Link Facebook cá nhân trên trang Giới thiệu và thanh menu mở ra trang báo lỗi
+- **Triệu chứng:** bấm Facebook ở `/about` hoặc ở menu thì Facebook báo "Bạn hiện không xem được nội dung này". Chủ trang gặp nhiều lần.
+- **Nguyên nhân:** tên trang cá nhân đã đổi, ba chỗ còn ghi tên cũ (`aboutCopy.ts`, `about/layout.tsx`, `navLabels.ts`). Chân trang dùng link chia sẻ nên vẫn mở được, vì vậy lỗi không lộ ra ở đó.
+- **Cách sửa:** sáu chỗ cùng dùng một địa chỉ mới; phần dữ liệu có cấu trúc của `/about` thêm fanpage và kênh YouTube.
+- **Ảnh hưởng:** ai bấm link cũ đều vào ngõ cụt; Google cũng đọc phải địa chỉ hỏng trong `sameAs`.
+- **Bài học:** Facebook trả mã lỗi cho mọi phép kiểm bằng `curl`, trang sống cũng vậy; muốn biết link sống hay chết phải mở bằng trình duyệt thật.
+
+## 24/12/2026 — Trang nhạc báo "Chưa phát được, thử lại sau ít phút" với mọi bài
+- **Triệu chứng:** đang nghe thì tắt, bấm bài nào cũng báo lỗi; các phần khác của trang vẫn chạy. Máy chủ trả 429 cho 107 lượt phát trong khoảng hai phút.
+- **Nguyên nhân:** kịch bản rà bài của mình chạy trên máy chủ web dùng, gọi hơn 1.300 lượt trong năm phút, làm đầy giỏ khách của mạng nhà (2.000 lượt/15 phút). Thẻ `<audio>` không gửi được cookie nên link phát, dù có vé đã ký, vẫn bị đếm vào giỏ khách đó (`gioiHanChung.ts › taiKhoanTuToken`).
+- **Cách sửa:** vé đúng chữ ký thì tính vào giỏ của người có vé; trình phát gặp 429 thì chờ đúng số giây máy chủ báo rồi tự phát tiếp. Các kịch bản rà web nghỉ 2,5 giây mỗi lượt và dừng hẳn khi gặp 429.
+- **Ảnh hưởng:** ai nghe nhạc trong mạng đông người (lớp học, ký túc xá) đều có thể bị, không chỉ chủ web.
+- **Bài học:** nhận dạng người dùng bằng vé trong link thì mọi lớp phía trước, kể cả bộ đếm lượt, cũng phải hiểu vé đó. Và công cụ của mình không được chạy nhanh hơn một người dùng thật.

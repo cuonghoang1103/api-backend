@@ -5,14 +5,16 @@ import Link from 'next/link';
 import { BarChart3, TrendingDown, TrendingUp } from 'lucide-react';
 import type { ThongKe } from './logic';
 import { NHAN_DO_KHO } from './logic';
+import { useDich } from '@/lib/useDich';
 
 export function ThongKePanel({ tk, dangNhap, loginHref, onChonDang }: { tk: ThongKe; dangNhap: boolean; loginHref: string; onChonDang: (id: number) => void }) {
+  const tr = useDich();
   const R = 44;
   const C = 2 * Math.PI * R;
   const pct = tk.tong ? tk.dat / tk.tong : 0;
   return (
     <section className="pv-card pv-panel" aria-labelledby="pv-tk-h">
-      <div className="pv-panel-h"><span id="pv-tk-h" className="inline-flex items-center gap-2"><BarChart3 size={16} /> Thống kê của bạn</span></div>
+      <div className="pv-panel-h"><span id="pv-tk-h" className="inline-flex items-center gap-2"><BarChart3 size={16} /> {tr('Thống kê của bạn', 'Your stats')}</span></div>
       <div className="pv-stat">
         <div className="pv-ring">
           <svg viewBox="0 0 104 104" aria-hidden>
@@ -22,7 +24,7 @@ export function ThongKePanel({ tk, dangNhap, loginHref, onChonDang }: { tk: Thon
           </svg>
           <div className="pv-ring-c">
             <b className="pv-num">{tk.dat}</b>
-            <small className="pv-num">/ {tk.tong} đề</small>
+            <small className="pv-num">/ {tk.tong} {tr('đề', tk.tong === 1 ? 'problem' : 'problems')}</small>
           </div>
         </div>
         <div className="pv-bars">
@@ -42,7 +44,7 @@ export function ThongKePanel({ tk, dangNhap, loginHref, onChonDang }: { tk: Thon
           <div className="pv-sw">
             {tk.manh.length > 0 && (
               <div>
-                <div className="pv-sw-h"><TrendingUp size={12} className="mr-1 inline" />Dạng mạnh</div>
+                <div className="pv-sw-h"><TrendingUp size={12} className="mr-1 inline" />{tr('Dạng mạnh', 'Strongest patterns')}</div>
                 <div className="pv-chips">
                   {tk.manh.map((d) => (
                     <button key={d.id} type="button" className="pv-chip is-strong" onClick={() => onChonDang(d.id)} title={d.ten}>
@@ -54,7 +56,7 @@ export function ThongKePanel({ tk, dangNhap, loginHref, onChonDang }: { tk: Thon
             )}
             {tk.yeu.length > 0 && (
               <div>
-                <div className="pv-sw-h"><TrendingDown size={12} className="mr-1 inline" />Nên luyện tiếp</div>
+                <div className="pv-sw-h"><TrendingDown size={12} className="mr-1 inline" />{tr('Nên luyện tiếp', 'Practise next')}</div>
                 <div className="pv-chips">
                   {tk.yeu.map((d) => (
                     <button key={d.id} type="button" className="pv-chip is-weak" onClick={() => onChonDang(d.id)} title={d.ten}>
@@ -68,7 +70,7 @@ export function ThongKePanel({ tk, dangNhap, loginHref, onChonDang }: { tk: Thon
         )
       ) : (
         <p className="pv-sw text-[13px]" style={{ color: 'var(--c-text-2)' }}>
-          <span><Link href={loginHref} className="font-semibold underline" style={{ color: 'var(--c-accent-text)' }}>Đăng nhập</Link> để đếm số đề bạn đã đạt và biết dạng nào còn yếu.</span>
+          <span><Link href={loginHref} className="font-semibold underline" style={{ color: 'var(--c-accent-text)' }}>{tr('Đăng nhập', 'Log in')}</Link> {tr('để đếm số đề bạn đã đạt và biết dạng nào còn yếu.', 'to count the problems you have solved and see which patterns need work.')}</span>
         </p>
       )}
     </section>

@@ -4,6 +4,7 @@
  *   npx tsx --test frontend/src/components/code-lab/phong-van/logic.test.ts
  */
 import type { CodeDifficulty, PvCuaToi, PvDe, PvGoi } from '@/types/code-lab';
+import { dich } from '../../../lib/dich';
 
 export type TrangThai = 'SOLVED' | 'IN_PROGRESS' | 'TODO';
 export type KhoaSapXep = 'thuTu' | 'ten' | 'doKho' | 'tiLe' | 'phut';
@@ -26,31 +27,31 @@ const THU_TU_DO_KHO: Record<CodeDifficulty, number> = { EASY: 0, MEDIUM: 1, HARD
 /** Tên chương theo bộ đề (khớp khoá học). Bộ/chương không có trong bảng ⇒ "Chương N". */
 export const TEN_CHUONG: Record<string, Record<number, string>> = {
   'dsa-interview-practice': {
-    1: 'Mảng & băm',
-    2: 'Hai con trỏ & cửa sổ trượt',
-    3: 'Stack, queue & danh sách liên kết',
-    4: 'Tìm kiếm nhị phân',
-    5: 'Cây',
-    6: 'Heap & khoảng',
-    7: 'Đồ thị',
+    get 1() { return dich('Mảng & băm', 'Arrays & hashing'); },
+    get 2() { return dich('Hai con trỏ & cửa sổ trượt', 'Two pointers & sliding window'); },
+    get 3() { return dich('Stack, queue & danh sách liên kết', 'Stacks, queues & linked lists'); },
+    get 4() { return dich('Tìm kiếm nhị phân', 'Binary search'); },
+    get 5() { return dich('Cây', 'Trees'); },
+    get 6() { return dich('Heap & khoảng', 'Heaps & intervals'); },
+    get 7() { return dich('Đồ thị', 'Graphs'); },
     8: 'Quay lui',
-    9: 'Quy hoạch động',
-    10: 'Thể hiện khi phỏng vấn',
-    11: 'Phỏng vấn thử',
+    get 9() { return dich('Quy hoạch động', 'Dynamic programming'); },
+    get 10() { return dich('Thể hiện khi phỏng vấn', 'Performing in the interview'); },
+    get 11() { return dich('Phỏng vấn thử', 'Mock interviews'); },
   },
   'csd201-practice': {
-    0: 'Độ phức tạp',
-    1: 'Mảng & danh sách liên kết',
+    get 0() { return dich('Độ phức tạp', 'Complexity'); },
+    get 1() { return dich('Mảng & danh sách liên kết', 'Arrays & linked lists'); },
     2: 'Stack, queue & heap',
-    3: 'Đệ quy',
-    4: 'Cây',
-    5: 'Đồ thị',
-    6: 'Sắp xếp',
-    7: 'Băm',
-    8: 'Xử lý văn bản',
-    9: 'Cấu trúc nâng cao',
-    10: 'Đề phỏng vấn',
-    11: 'PE luyện',
+    get 3() { return dich('Đệ quy', 'Recursion'); },
+    get 4() { return dich('Cây', 'Trees'); },
+    get 5() { return dich('Đồ thị', 'Graphs'); },
+    get 6() { return dich('Sắp xếp', 'Sorting'); },
+    get 7() { return dich('Băm', 'Hashing'); },
+    get 8() { return dich('Xử lý văn bản', 'Text processing'); },
+    get 9() { return dich('Cấu trúc nâng cao', 'Advanced structures'); },
+    get 10() { return dich('Đề phỏng vấn', 'Interview problems'); },
+    get 11() { return dich('PE luyện', 'PE practice'); },
   },
 };
 
@@ -137,7 +138,7 @@ export function loTrinh(goi: Pick<PvGoi, 'patterns' | 'problems' | 'me'>, bo: st
     const { so, ma, ten } = tachTenDang(m.name);
     let ch = out[out.length - 1];
     if (!ch || ch.so !== so) {
-      ch = { so, ten: so != null ? (TEN_CHUONG[bo]?.[so] ?? `Chương ${so}`) : 'Khác', dangs: [], tong: 0, dat: 0 };
+      ch = { so, ten: so != null ? (TEN_CHUONG[bo]?.[so] ?? dich(`Chương ${so}`, `Chapter ${so}`)) : dich('Khác', 'Other'), dangs: [], tong: 0, dat: 0 };
       out.push(ch);
     }
     const dat = des.filter((p) => trangThaiCua(p.id, goi.me) === 'SOLVED').length;
@@ -199,4 +200,4 @@ export function luoiLich(tuNgay: string, homNay: string, hoatDong: PvCuaToi['hoa
   return tuan;
 }
 
-export const NHAN_DO_KHO: Record<CodeDifficulty, string> = { EASY: 'Dễ', MEDIUM: 'Vừa', HARD: 'Khó', EXPERT: 'Rất khó' };
+export const NHAN_DO_KHO: Record<CodeDifficulty, string> = { get EASY() { return dich('Dễ', 'Easy'); }, get MEDIUM() { return dich('Vừa', 'Medium'); }, get HARD() { return dich('Khó', 'Hard'); }, get EXPERT() { return dich('Rất khó', 'Very hard'); } };

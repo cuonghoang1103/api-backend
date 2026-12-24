@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check, List, X, Clock, CalendarDays, BookOpen, Wrench, RotateCcw } from 'lucide-react';
 import api from '@/lib/api';
-import RobotAI from '@/components/academy/RobotAI';
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { useLangUser } from '@/components/language/primitives';
 import { isReady, lessonText, type Course } from './course';
 import type { Block, Lesson } from './types';
@@ -644,7 +644,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
               <List size={17} /><span className={s.btnLabel}>{cx.mucLuc}</span>
             </button>
             <button type="button" className={`${s.tutorBtn} ${anGiaSu ? s.tutorBtnHien : ''}`} onClick={moGiaSu} aria-label={cx.moGiaSu} title={cx.moGiaSu}>
-              <RobotAI size={22} /><span className={s.btnLabel}>{cx.giaSu}</span>
+              <CuongMiniRobot size={22} tinh /><span className={s.btnLabel}>{cx.giaSu}</span>
             </button>
           </div>
         </div>}

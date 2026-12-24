@@ -22,6 +22,8 @@ import { useAuthStore } from '@/store/authStore';
 import {
   SettingsPage, SettingsCard, Field, TextInput, TextArea, Button,
 } from '@/components/settings/primitives';
+import { useDich } from '@/lib/useDich';
+import { chuMayChu, dich } from '@/lib/dich';
 
 /** Keys the backend whitelists in `socialLinks`. Anything else is
  *  rejected by authService.updateProfile, so don't offer it here. */
@@ -55,6 +57,7 @@ const EMPTY: ProfileForm = {
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function ProfileSettingsPage() {
+  const tr = useDich();
   const updateUser = useAuthStore((s) => s.updateUser);
   const [form, setForm] = useState<ProfileForm>(EMPTY);
   const [loading, setLoading] = useState(true);
@@ -85,7 +88,7 @@ export default function ProfileSettingsPage() {
             p.socialLinks && typeof p.socialLinks === 'object' ? (p.socialLinks as Record<string, string>) : {},
         });
       } catch {
-        if (!cancelled) toast.error('Không tải được hồ sơ. Vui lòng thử lại.');
+        if (!cancelled) toast.error(dich('Không tải được hồ sơ. Vui lòng thử lại.', 'Could not load your profile. Please try again.'));
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -102,18 +105,18 @@ export default function ProfileSettingsPage() {
    *  invalid value is caught next to the field rather than as a toast. */
   const validate = (): boolean => {
     const e: Record<string, string> = {};
-    if (form.displayName.trim().length > 100) e.displayName = 'Tối đa 100 ký tự';
+    if (form.displayName.trim().length > 100) e.displayName = tr('Tối đa 100 ký tự', '100 characters at most');
     if (form.birthYear) {
       const y = Number(form.birthYear);
       if (!Number.isInteger(y) || y < 1900 || y > CURRENT_YEAR) {
-        e.birthYear = `Năm sinh phải trong khoảng 1900–${CURRENT_YEAR}`;
+        e.birthYear = tr(`Năm sinh phải trong khoảng 1900–${CURRENT_YEAR}`, `Year of birth must be between 1900 and ${CURRENT_YEAR}`);
       }
     }
     if (form.phone && !/^[\d\s+\-()]{10,20}$/.test(form.phone.trim())) {
-      e.phone = 'Số điện thoại 10–20 ký tự (chỉ số, khoảng trắng, + - )';
+      e.phone = tr('Số điện thoại 10–20 ký tự (chỉ số, khoảng trắng, + - )', 'Phone number must be 10–20 characters (digits, spaces, + and - only)');
     }
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      e.email = 'Email không hợp lệ';
+      e.email = tr('Email không hợp lệ', 'This email address is not valid');
     }
     for (const { key, label } of SOCIAL_KEYS) {
       const v = form.socialLinks[key]?.trim();
@@ -122,7 +125,7 @@ export default function ProfileSettingsPage() {
         const u = new URL(v);
         if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('scheme');
       } catch {
-        e[`social_${key}`] = `Link ${label} phải là URL đầy đủ (bắt đầu bằng https://)`;
+        e[`social_${key}`] = tr(`Link ${label} phải là URL đầy đủ (bắt đầu bằng https://)`, `The ${label} link must be a full URL (starting with https://)`);
       }
     }
     setErrors(e);
@@ -131,7 +134,7 @@ export default function ProfileSettingsPage() {
 
   const handleSave = async () => {
     if (!validate()) {
-      toast.error('Vui lòng sửa các trường được đánh dấu.');
+      toast.error(tr('Vui lòng sửa các trường được đánh dấu.', 'Please fix the highlighted fields.'));
       return;
     }
     setSaving(true);
@@ -159,9 +162,9 @@ export default function ProfileSettingsPage() {
       // Keep the navbar avatar / name in step without a page reload.
       const updated = (res.data as any)?.data;
       if (updated) updateUser(updated);
-      toast.success('Đã lưu hồ sơ.');
+      toast.success(tr('Đã lưu hồ sơ.', 'Profile saved.'));
     } catch (err: any) {
-      const msg = err?.response?.data?.message || 'Lưu hồ sơ thất bại. Vui lòng thử lại.';
+      const msg = chuMayChu(err?.response?.data?.message) || tr('Lưu hồ sơ thất bại. Vui lòng thử lại.', 'Could not save your profile. Please try again.');
       toast.error(msg);
     } finally {
       setSaving(false);
@@ -170,7 +173,7 @@ export default function ProfileSettingsPage() {
 
   /** Tải ảnh lên R2 rồi lưu NGAY vào hồ sơ — không bắt bấm "Lưu thay đổi" thêm lần nữa. */
   const taiAnh = async (file: File) => {
-    if (file.size > 8 * 1024 * 1024) { toast.error('Ảnh tối đa 8 MB.'); return; }
+    if (file.size > 8 * 1024 * 1024) { toast.error(tr('Ảnh tối đa 8 MB.', 'Images can be 8 MB at most.')); return; }
     setDangTaiAnh(true);
     try {
       const up = (await fileApi.upload(file, 'images')) as { data?: { data?: { url?: string } } };
@@ -180,9 +183,9 @@ export default function ProfileSettingsPage() {
       set('avatarUrl', url);
       const updated = (res.data as { data?: unknown })?.data;
       if (updated) updateUser(updated as never);
-      toast.success('Đã đổi ảnh đại diện.');
+      toast.success(tr('Đã đổi ảnh đại diện.', 'Avatar updated.'));
     } catch {
-      toast.error('Tải ảnh lên thất bại. Vui lòng thử lại.');
+      toast.error(tr('Tải ảnh lên thất bại. Vui lòng thử lại.', 'Upload failed. Please try again.'));
     } finally {
       setDangTaiAnh(false);
     }
@@ -191,18 +194,18 @@ export default function ProfileSettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center gap-2 py-20 text-sm" style={{ color: 'var(--text-secondary)' }}>
-        <Loader2 className="h-4 w-4 animate-spin" /> Đang tải hồ sơ…
+        <Loader2 className="h-4 w-4 animate-spin" /> {tr('Đang tải hồ sơ…', 'Loading your profile…')}
       </div>
     );
   }
 
   return (
     <SettingsPage
-      title="Hồ sơ"
-      description="Thông tin hiển thị công khai trên trang cá nhân, bài viết và bình luận của bạn."
+      title={tr('Hồ sơ', 'Profile')}
+      description={tr('Thông tin hiển thị công khai trên trang cá nhân, bài viết và bình luận của bạn.', 'Shown publicly on your profile, posts and comments.')}
       action={
         <Button onClick={handleSave} loading={saving}>
-          <Save className="h-4 w-4" /> Lưu thay đổi
+          <Save className="h-4 w-4" /> {tr('Lưu thay đổi', 'Save changes')}
         </Button>
       }
     >
@@ -218,9 +221,9 @@ export default function ProfileSettingsPage() {
         />
       )}
 
-      <SettingsCard title="Thông tin cơ bản" icon={<User className="h-4 w-4" />}>
+      <SettingsCard title={tr('Thông tin cơ bản', 'Basic information')} icon={<User className="h-4 w-4" />}>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Tên hiển thị" hint="Tên mọi người thấy trên feed và bình luận" error={errors.displayName}>
+          <Field label={tr('Tên hiển thị', 'Display name')} hint={tr('Tên mọi người thấy trên feed và bình luận', 'The name people see on the feed and in comments')} error={errors.displayName}>
             <TextInput
               value={form.displayName}
               maxLength={100}
@@ -229,7 +232,7 @@ export default function ProfileSettingsPage() {
             />
           </Field>
 
-          <Field label="Họ và tên" error={errors.fullName}>
+          <Field label={tr('Họ và tên', 'Full name')} error={errors.fullName}>
             <TextInput
               value={form.fullName}
               maxLength={100}
@@ -243,11 +246,11 @@ export default function ProfileSettingsPage() {
               type="email"
               value={form.email}
               onChange={(e) => set('email', e.target.value)}
-              placeholder="ban@example.com"
+              placeholder={tr('ban@example.com', 'you@example.com')}
             />
           </Field>
 
-          <Field label="Số điện thoại" hint="Không bắt buộc" error={errors.phone}>
+          <Field label={tr('Số điện thoại', 'Phone number')} hint={tr('Không bắt buộc', 'Optional')} error={errors.phone}>
             <TextInput
               value={form.phone}
               onChange={(e) => set('phone', e.target.value)}
@@ -255,7 +258,7 @@ export default function ProfileSettingsPage() {
             />
           </Field>
 
-          <Field label="Giới tính">
+          <Field label={tr('Giới tính', 'Gender')}>
             <select
               value={form.gender}
               onChange={(e) => set('gender', e.target.value as ProfileForm['gender'])}
@@ -266,14 +269,14 @@ export default function ProfileSettingsPage() {
                 color: 'var(--text-primary)',
               }}
             >
-              <option value="">Không tiết lộ</option>
-              <option value="MALE">Nam</option>
-              <option value="FEMALE">Nữ</option>
-              <option value="OTHER">Khác</option>
+              <option value="">{tr('Không tiết lộ', 'Prefer not to say')}</option>
+              <option value="MALE">{tr('Nam', 'Male')}</option>
+              <option value="FEMALE">{tr('Nữ', 'Female')}</option>
+              <option value="OTHER">{tr('Khác', 'Other')}</option>
             </select>
           </Field>
 
-          <Field label="Năm sinh" hint="Chỉ lưu năm, không lưu ngày/tháng" error={errors.birthYear}>
+          <Field label={tr('Năm sinh', 'Year of birth')} hint={tr('Chỉ lưu năm, không lưu ngày/tháng', 'Only the year is stored, never the day or month')} error={errors.birthYear}>
             <TextInput
               type="number"
               min={1900}
@@ -286,7 +289,7 @@ export default function ProfileSettingsPage() {
         </div>
 
         <div className="mt-4">
-          <Field label="Tiểu sử" hint={`${form.bio.length} ký tự`}>
+          <Field label={tr('Tiểu sử', 'Bio')} hint={tr(`${form.bio.length} ký tự`, `${form.bio.length} characters`)}>
             <TextArea
               rows={4}
               value={form.bio}
@@ -298,8 +301,8 @@ export default function ProfileSettingsPage() {
       </SettingsCard>
 
       <SettingsCard
-        title="Ảnh đại diện"
-        description="Tải ảnh từ máy lên (lưu ngay, đồng bộ cả web và app) hoặc dán link ảnh."
+        title={tr('Ảnh đại diện', 'Avatar')}
+        description={tr('Tải ảnh từ máy lên (lưu ngay, đồng bộ cả web và app) hoặc dán link ảnh.', 'Upload an image (saved right away, synced to web and app) or paste an image link.')}
         icon={<ImageIcon className="h-4 w-4" />}
       >
         <div className="flex flex-wrap items-center gap-4">
@@ -307,7 +310,7 @@ export default function ProfileSettingsPage() {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={form.avatarUrl}
-              alt="Ảnh đại diện"
+              alt={tr('Ảnh đại diện', 'Avatar')}
               className="h-16 w-16 rounded-full object-cover"
               style={{ border: '1px solid var(--border-color)' }}
             />
@@ -324,11 +327,11 @@ export default function ProfileSettingsPage() {
             style={{ background: 'var(--bg-surface)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
           >
             {dangTaiAnh ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-            {dangTaiAnh ? 'Đang tải lên…' : 'Tải ảnh lên'}
+            {dangTaiAnh ? tr('Đang tải lên…', 'Uploading…') : tr('Tải ảnh lên', 'Upload image')}
             <input type="file" accept="image/*" className="hidden" disabled={dangTaiAnh} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void taiAnh(f); }} />
           </label>
           <div className="min-w-[240px] flex-1">
-            <Field label="Link ảnh đại diện">
+            <Field label={tr('Link ảnh đại diện', 'Avatar link')}>
               <TextInput
                 value={form.avatarUrl}
                 onChange={(e) => set('avatarUrl', e.target.value)}
@@ -340,8 +343,8 @@ export default function ProfileSettingsPage() {
       </SettingsCard>
 
       <SettingsCard
-        title="Liên kết mạng xã hội"
-        description="Hiện ở trang cá nhân. Phải là URL đầy đủ, bắt đầu bằng https://"
+        title={tr('Liên kết mạng xã hội', 'Social links')}
+        description={tr('Hiện ở trang cá nhân. Phải là URL đầy đủ, bắt đầu bằng https://', 'Shown on your profile. Must be a full URL starting with https://')}
         icon={<Link2 className="h-4 w-4" />}
       >
         <div className="grid gap-4 sm:grid-cols-2">
@@ -361,7 +364,7 @@ export default function ProfileSettingsPage() {
 
       <div className="flex justify-end pb-4">
         <Button onClick={handleSave} loading={saving}>
-          <Save className="h-4 w-4" /> Lưu thay đổi
+          <Save className="h-4 w-4" /> {tr('Lưu thay đổi', 'Save changes')}
         </Button>
       </div>
     </SettingsPage>

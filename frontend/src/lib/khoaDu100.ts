@@ -8,7 +8,7 @@
  *   danh mục tài liệu, đề thi cuối kỳ, chữa đề.
  * - Khoá đủ mà video còn GIỌNG CŨ (trước cuong8, 16/11/2026 23:19) ⇒ KHÔNG được dấu nào — lồng lại giọng xong mới gắn lại.
  *
- * Soát bằng `~/Documents/claude-scratch-ae6/kiem-done-khoa.mjs` (đối chiếu từng bài web ↔ video ↔ thời điểm lồng giọng).
+ * Soát bằng `scripts/kiem-done-khoa.mjs` (gọi web chậm, nhớ trong ngày; đối chiếu từng bài web ↔ video ↔ thời điểm lồng giọng).
  * 30/11/2026 gỡ 13 khoá từng xanh nhưng còn giọng cũ: introduction-to-databases, web-foundations, git,
  * data-structures-and-algorithms, object-oriented-programming, front-end-web-development-with-react, software-testing,
  * software-requirements, authentication, operating-systems, nodejs, server-side-development-nodejs-express-mongodb, typescript.
@@ -25,6 +25,9 @@
  * GỠ prn212 (bài 8.1 EF Core chưa video). Chưa gắn: discrete-mathematics (còn 29 bài), multiplatform-mobile-app-development (3), web-development-project (2).
  * NGOẠI LỆ statistics-and-probability (23/12/2026): bốn bài LUYỆN ĐỀ mas291-pt1-luyen-de, mas291-pt2-luyen-de, mas291-pt3-luyen-de và mas291-de-fe-mau
  * là video chữa đề, chủ trang tự quay ⇒ KHÔNG tính là thiếu video. Còn thiếu đúng một bài giảng: mas291-hai-ty-le (đang render lại).
+ * 24/12/2026 (lượt hai ba), đếm trên cây đã gộp: THÊM bốn khoá đỏ vừa đủ video giọng mới: kubernetes (52), azure-devops (53),
+ * statistics-and-probability (65, theo ngoại lệ trên) và introduction-to-computer-science (44). linux-bash đếm lại 97 bài. Không khoá nào phải gỡ.
+ * Vẫn CHƯA gắn dù đủ video: aws-devops-pro (59/60 bài chữ là đề cương), cloud-aws (25/98 bài chữ là đề cương), discrete-mathematics (31 bài chữ chưa có video).
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -95,8 +98,12 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'spring-boot': { mau: 'do', ngay: '23/12/2026', ghiChu: '122/122 bài giảng có video giọng mới' },
   'tailwind-css': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'huong-dan-ct-work': { mau: 'do', ngay: '24/12/2026', ghiChu: '12/12 bài có video giọng mới' },
-  'linux-bash': { mau: 'do', ngay: '24/12/2026', ghiChu: '96/96 bài giảng có video giọng mới' },
+  'linux-bash': { mau: 'do', ngay: '24/12/2026', ghiChu: '97/97 bài giảng có video giọng mới' },
   'prn212-basis-cross-platform-application-programming-with-net': { mau: 'do', ngay: '24/12/2026', ghiChu: '22/22 bài giảng có video giọng mới' },
+  'kubernetes': { mau: 'do', ngay: '24/12/2026', ghiChu: '52/52 bài giảng có video giọng mới' },
+  'azure-devops': { mau: 'do', ngay: '24/12/2026', ghiChu: '53/53 bài giảng có video giọng mới' },
+  'statistics-and-probability': { mau: 'do', ngay: '24/12/2026', ghiChu: '65/65 bài giảng có video giọng mới · MAS291 (bốn bài luyện đề tự quay)' },
+  'introduction-to-computer-science': { mau: 'do', ngay: '24/12/2026', ghiChu: '44/44 bài giảng có video giọng mới · CSI104' },
   'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },
 });
 

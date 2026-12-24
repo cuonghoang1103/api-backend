@@ -12,6 +12,7 @@
  * câu ngữ pháp chèn trong phiên học (trường `nguPhap` của lộ trình) · "Từ của tôi" (lọc, ôn lại, đánh dấu) · nói theo + chấm
  * phát âm trên thẻ từ.
  */
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -65,7 +66,7 @@ function TheDotOn({ d, kho, kiemTra, doi }: { d: DotOn; kho: KhoHtv; kiemTra: ()
   return (
     <div className={`${s.card} ${s.cardPad}`} style={{ marginBottom: 12, borderColor: 'color-mix(in srgb, #7c3aed 45%, var(--lh-line))', background: 'color-mix(in srgb, #7c3aed 6%, var(--lh-surface))' }}>
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-        <div style={{ fontSize: 40, lineHeight: 1 }} aria-hidden>🐻</div>
+        <CuongMiniRobot size={56} mood="vay" choi={false} />
         <div className={s.minh}>
           <div className={s.dangLabel} style={{ color: '#7c3aed' }}>{tx.dotDenHan}</div>
           <div className={s.h3} style={{ fontSize: 18, marginTop: 2 }}>{tx.conNho}</div>

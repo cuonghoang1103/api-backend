@@ -109,7 +109,7 @@ test('trang môn: h1 + mục "Tất cả đề" mở được, có link tới T�
   const html = mc.ve('mon', mc.rutMon(tho), { params: { trackSlug: tho.slug } });
   assert.equal(html.match(/<h1[\s>]/g)?.length, 1);
   const muc = /<details[\s\S]*?<\/details>/.exec(html)?.[0] ?? '';
-  assert.match(goThe(muc), new RegExp(`^Tất cả đề của môn \\(${ds.length}\\)`));
+  assert.match(goThe(muc), new RegExp(`^All problems in this track \\(${ds.length}\\)`));
   for (const e of ds) assert.ok(muc.includes(`href="/code-lab/${tho.slug}/${e.slug}"`), e.title);
   assert.ok(!/<(ul|nav|section)[^>]* hidden=""/.test(html), 'link để ẩn cho riêng máy đọc bị coi là spam');
 });
@@ -134,6 +134,9 @@ test('hydrate trong jsdom: không lệch HTML; tải xong thì khung làm bài h
     // Khách quay lại: đã chọn đọc bản VI, và kho đăng nhập còn nhớ tài khoản trong khi cookie phiên đã hết.
     { ten: 'nhớ bản VI + tài khoản cũ', loai: 'bai', banDau: { de: mc.rutDe(e), anhEm: anhEm(e) }, duong: duong(e), full: e, nho: { 'codelab.lessonLang': 'vi', 'codelab.tyLeCot': '60', 'auth-storage': JSON.stringify({ state: { user: { id: 1, username: 'a', roles: [] }, isAuthenticated: true }, version: 0 }) } },
     { ten: 'API hỏng', loai: 'bai', banDau: { de: mc.rutDe(e), anhEm: anhEm(e) }, duong: duong(e), full: null },
+    // WEB-65: giao diện theo cookie; HTML máy chủ luôn tiếng Anh nên lượt gắn không được lệch, gắn xong mới sang tiếng Việt.
+    { ten: 'giao diện tiếng Việt, đề', loai: 'bai', banDau: { de: mc.rutDe(e), anhEm: anhEm(e) }, duong: duong(e), full: e, vi: /Chạy thử[\s\S]*Nộp/ },
+    { ten: 'giao diện tiếng Việt, môn', loai: 'mon', banDau: mc.rutMon(tho), duong: { params: { trackSlug: tho.slug } }, full: tho, vi: /^(?=[\s\S]*Các bài học)(?=[\s\S]*Tất cả đề của môn)/ },
     { ten: 'trang môn', loai: 'mon', banDau: mc.rutMon(tho), duong: { params: { trackSlug: tho.slug } }, full: tho },
     { ten: 'trang môn, API hỏng', loai: 'mon', banDau: mc.rutMon(tho), duong: { params: { trackSlug: tho.slug } }, full: null },
   ];
@@ -148,6 +151,7 @@ test('hydrate trong jsdom: không lệch HTML; tải xong thì khung làm bài h
       w.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
       w.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} };
       datDuong(c.duong, w);
+      if (c.vi) w.document.cookie = 'locale=vi; path=/';
       if (c.nho) for (const [k, v] of Object.entries(c.nho)) w.localStorage.setItem(k, v);
       const goi = [];
       w.__api = async (_pt, u) => { goi.push(u); if (!c.full) throw Object.assign(new Error('503'), { response: { status: 503 } }); return { data: { success: true, data: w.JSON.parse(JSON.stringify({ ...c.full, testsJson: c.full.testsJson && { ...c.full.testsJson, soKiem: c.full.testsJson.kiem?.length } })) } }; };
@@ -155,15 +159,17 @@ test('hydrate trong jsdom: không lệch HTML; tải xong thì khung làm bài h
       w.__gan(c.loai, w.JSON.parse(JSON.stringify(c.banDau)), loi);
       // Chờ theo điều kiện, không theo giờ cố định: máy đang tải nặng thì 400 ms chưa đủ để vẽ xong đề lớn.
       const sau = w.document.getElementById('goc');
-      const xong = () => goi.length > 0 && (c.loai !== 'bai' || (c.full ? sau.querySelector('.cl-ws-actions') : /Chưa tải được khung làm bài/.test(sau.textContent)));
+      const xong = () => goi.length > 0 && (c.loai !== 'bai' || (c.full ? sau.querySelector('.cl-ws-actions') : /The workspace could not be loaded/.test(sau.textContent))) && (!c.vi || c.vi.test(sau.textContent));
       for (let i = 0; i < 200 && !xong(); i++) await new Promise((r) => setTimeout(r, 100));
       await new Promise((r) => setTimeout(r, 400));
       assert.deepEqual(loi, []);
       assert.equal(sau.querySelectorAll('h1').length, 1);
+      if (c.vi) assert.match(sau.textContent, c.vi);
+      else if (c.loai === 'bai' && c.full) { const nut = sau.querySelector('.cl-ws-actions').textContent; assert.match(nut, /Run tests[\s\S]*Submit/); assert.doesNotMatch(nut, /[ạảấầậắặẹếềệịọốồộớờợụứừựđ]/); }
       if (c.loai === 'bai') {
         assert.equal(goi.filter((u) => u.includes('/tracks/')).length, 0, 'đã có sẵn bài trước/sau thì không tải lại cả môn');
         assert.equal(!!sau.querySelector('.cl-ws-actions'), !!c.full);
-        if (!c.full) assert.match(sau.textContent, /Chưa tải được khung làm bài/);
+        if (!c.full) assert.match(sau.textContent, /The workspace could not be loaded/);
       }
     });
   }

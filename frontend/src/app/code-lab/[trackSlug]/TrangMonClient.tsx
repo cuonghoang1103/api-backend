@@ -43,8 +43,10 @@ import { SkillCoverage } from '@/components/code-lab/SkillCoverage';
 import TatCaLienKet from '@/components/common/TatCaLienKet';
 import { LabRoomBar } from '@/components/code-lab/LabRoomBar';
 import { LabRoomBeacon } from '@/components/code-lab/LabRoomBeacon';
+import { useDich } from '@/lib/useDich';
+import { dich } from '@/lib/dich';
 
-const TEN_DANG_NGAN: Record<string, string> = { lab: 'LAB', 'deep-lab': 'DEEP', pe: 'PE', project: 'DỰ ÁN', practice: '' };
+const TEN_DANG_NGAN: Record<string, string> = { lab: 'LAB', 'deep-lab': 'DEEP', pe: 'PE', get project() { return dich('DỰ ÁN', 'PROJECT'); }, practice: '' };
 const THU_DANG: Record<string, number> = { practice: 0, lab: 1, 'deep-lab': 2, pe: 3, project: 4 };
 
 /** Dạng của một module: mọi đề cùng một dạng khác "practice" ⇒ dạng đó (Lab/Deep Lab/PE/Dự án), không thì luyện tập. */
@@ -61,6 +63,7 @@ function sapTheoDang<T extends { module: CodeModule }>(ds: T[]): T[] {
 }
 
 export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack | null }) {
+  const tr = useDich();
   const params = useParams<{ trackSlug: string }>();
   const slug = params.trackSlug;
   const router = useRouter();
@@ -207,9 +210,9 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
         : {
           id: -1, trackId: track.id, slug: bai, level: 'BEGINNER', sortOrder: 0, hasLesson: false, exercises,
           name: boApi.scope === 'chapter'
-            ? (so != null ? `Bộ luyện cả ${tenChuong(track.slug, so).replace(/^Chương/, 'chương')}` : 'Bộ luyện cả chương')
-            : (reflabel || 'Bộ luyện'),
-          description: boApi.scope === 'chapter' ? `Gộp ${boApi.moduleSlugs.length} bài học của chương này, sắp từ dễ đến khó.` : null,
+            ? (so != null ? tr(`Bộ luyện cả ${tenChuong(track.slug, so).replace(/^Chương/, 'chương')}`, `Full practice set: ${tenChuong(track.slug, so)}`) : tr('Bộ luyện cả chương', 'Full chapter practice set'))
+            : (reflabel || tr('Bộ luyện', 'Practice set')),
+          description: boApi.scope === 'chapter' ? tr(`Gộp ${boApi.moduleSlugs.length} bài học của chương này, sắp từ dễ đến khó.`, `Combines ${boApi.moduleSlugs.length} lessons from this chapter, easy to hard.`) : null,
         } as CodeModule;
     }
     if (bai && khoa && boApiTT === 'loading') return null;
@@ -245,8 +248,10 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
   // ── Mục lục ──
   const mucLuc = useMemo(
     () => dungMucLuc(slug, moduleBaiTap, (id) => progress[id]?.status === 'SOLVED'),
-    [slug, moduleBaiTap, progress],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `tr`: tên chương lấy theo ngôn ngữ (lib/dich.ts), đổi tiếng thì dựng lại
+    [slug, moduleBaiTap, progress, tr],
   );
+  const soBaiHoc = mucLuc.nhom.reduce((n, g) => n + g.dong.length, 0);
   const batDauTu = useMemo(() => baiChuaLamDauTien(mucLuc), [mucLuc]);
   const mucLucLoc = useMemo(() => locMucLuc(mucLuc, timBai), [mucLuc, timBai]);
   const moTuDong = useMemo(() => {
@@ -359,7 +364,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
         )}
         <ul>
           {modAll === 0 && (
-            <li className="px-4 py-3 text-xs" style={{ color: 'var(--text-muted)' }}>Bài học này chưa có đề.</li>
+            <li className="px-4 py-3 text-xs" style={{ color: 'var(--text-muted)' }}>{tr('Bài học này chưa có đề.', 'This lesson has no problems yet.')}</li>
           )}
           {hienRa.map((ex) => {
             const i = daSap.indexOf(ex);
@@ -385,10 +390,10 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
                   <span className="mt-1.5 block sm:hidden"><DifficultyChip difficulty={ex.difficulty} small /></span>
                 </span>
                 {inProgress && !isSolved && !dangChon && (
-                  <span className="hidden rounded-full px-2 py-0.5 text-[11px] font-semibold sm:inline-block" style={{ background: 'rgba(217,119,6,0.14)', color: '#d97706' }}>Đang làm</span>
+                  <span className="hidden rounded-full px-2 py-0.5 text-[11px] font-semibold sm:inline-block" style={{ background: 'rgba(217,119,6,0.14)', color: '#d97706' }}>{tr('Đang làm', 'In progress')}</span>
                 )}
                 {dangChon && daCo && (
-                  <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}>đã có trong phòng</span>
+                  <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}>{tr('đã có trong phòng', 'already in the room')}</span>
                 )}
                 {dangChon && loc > 0 && (
                   <span className="shrink-0 text-xs font-semibold tabular-nums" style={{ color: ticked ? accent : 'var(--text-muted)' }}>{loc} LOC</span>
@@ -397,7 +402,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
                   <span className="cl-toc-kind" data-kind={ex.kind}>{TEN_DANG_NGAN[ex.kind] || ex.kind}</span>
                 )}
                 {!dangChon && ex.gradeKind && ex.gradeKind !== 'manual' && (
-                  <span className="cl-toc-cham hidden sm:inline-flex" title="Có máy chấm tự động"><FlaskConical size={11} /> Tự chấm</span>
+                  <span className="cl-toc-cham hidden sm:inline-flex" title={tr('Có máy chấm tự động', 'Auto-graded')}><FlaskConical size={11} /> {tr('Tự chấm', 'Auto-graded')}</span>
                 )}
                 {!dangChon && ex.estimatedMinutes ? (
                   <span className="hidden items-center gap-1 text-xs sm:flex" style={{ color: 'var(--text-muted)' }}>
@@ -444,7 +449,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
     const truocLaLuyen = idx > 0 && dangCuaModule(ds[idx - 1].module) === 'practice';
     return (
       <li key={m.id} className="cl-toc-row" data-start={laBatDau ? 'true' : undefined} data-kind={dang}>
-        {dang !== 'practice' && (idx === 0 || truocLaLuyen) && <div className="cl-toc-sub">Lab &amp; luyện sâu của chương</div>}
+        {dang !== 'practice' && (idx === 0 || truocLaLuyen) && <div className="cl-toc-sub">{tr('Lab & luyện sâu của chương', 'Chapter labs & deep practice')}</div>}
         <Link href={href} className="cl-toc-link">
           <span className="cl-toc-num" data-done={xong ? 'true' : undefined} data-kind={dang !== 'practice' ? dang : undefined}>
             {xong ? <CheckCircle2 size={16} /> : dang !== 'practice' ? TEN_DANG_NGAN[dang] : (d.soBai ?? d.stt)}
@@ -454,28 +459,28 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
             <span className="cl-toc-meta">
               {soDe > 0 ? (
                 <>
-                  {coCham && <span className="cl-toc-cham" title="Có máy chấm tự động"><FlaskConical size={11} /> Tự chấm</span>}
-                  <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>{dang !== 'practice' && soDe === 1 ? 'Đề lớn' : `${soDe} đề`}</span>
+                  {coCham && <span className="cl-toc-cham" title={tr('Có máy chấm tự động', 'Auto-graded')}><FlaskConical size={11} /> {tr('Tự chấm', 'Auto-graded')}</span>}
+                  <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>{dang !== 'practice' && soDe === 1 ? tr('Đề lớn', 'Big task') : tr(`${soDe} đề`, `${soDe} problem${soDe === 1 ? '' : 's'}`)}</span>
                   {DIFF_ORDER.filter((k) => doKho[k] > 0).map((k) => (
                     <span key={k} className="cl-toc-diff" style={{ color: DIFF_UI[k].color, background: DIFF_UI[k].bg }}>
                       {DIFF_UI[k].label} {doKho[k]}
                     </span>
                   ))}
-                  <span className="inline-flex items-center gap-1"><Clock size={11} />≈ {phut} phút</span>
+                  <span className="inline-flex items-center gap-1"><Clock size={11} />≈ {phut} {tr('phút', 'min')}</span>
                 </>
               ) : (
-                <span>{m.hasLesson ? 'Bài giảng, chưa có đề' : 'Chưa có đề'}</span>
+                <span>{m.hasLesson ? tr('Bài giảng, chưa có đề', 'Lecture only, no problems yet') : tr('Chưa có đề', 'No problems yet')}</span>
               )}
               {isAuthed && soDe > 0 && (
-                <span className="cl-toc-prog" title={`Đã làm ${daLam}/${soDe}`}>
+                <span className="cl-toc-prog" title={tr(`Đã làm ${daLam}/${soDe}`, `Done ${daLam}/${soDe}`)}>
                   <span className="cl-toc-bar"><span style={{ width: `${pctBai}%`, background: xong ? '#22c55e' : accent }} /></span>
-                  <span className="tabular-nums">đã làm {daLam}/{soDe}</span>
+                  <span className="tabular-nums">{tr('đã làm', 'done')} {daLam}/{soDe}</span>
                 </span>
               )}
             </span>
           </span>
           <span className="cl-toc-go">
-            <span className="hidden sm:inline">{xong ? 'Ôn lại' : daLam > 0 ? 'Làm tiếp' : 'Luyện tập'}</span>
+            <span className="hidden sm:inline">{xong ? tr('Ôn lại', 'Review') : daLam > 0 ? tr('Làm tiếp', 'Continue') : tr('Luyện tập', 'Practice')}</span>
             <ArrowRight size={15} />
           </span>
         </Link>
@@ -495,18 +500,18 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
       {/* ════════ TRANG BÀI HỌC (?bai=) ════════ */}
       {cheDoBaiHoc && (
         <>
-          <nav className="cl-crumbs mb-3" aria-label="Vị trí">
+          <nav className="cl-crumbs mb-3" aria-label={tr('Vị trí', 'Breadcrumb')}>
             <Link href="/code-lab">Code Lab</Link>
             <ChevronRight size={13} aria-hidden />
             <Link href={duongMucLuc(slug)}>{track.name}</Link>
             {chuongCuaBai != null && (
               <>
                 <ChevronRight size={13} aria-hidden />
-                <Link href={duongMucLuc(slug, chuongCuaBai)}>Chương {chuongCuaBai}</Link>
+                <Link href={duongMucLuc(slug, chuongCuaBai)}>{tr('Chương', 'Chapter')} {chuongCuaBai}</Link>
               </>
             )}
             <ChevronRight size={13} aria-hidden />
-            <span aria-current="page">{boLuyen ? tenBoSo(pickLang(boLuyen.name, 'vi')) : (reflabel || bai)}</span>
+            <span aria-current="page">{boLuyen ? tenBoSo(pickLang(boLuyen.name, tr('vi', 'en'))) : (reflabel || bai)}</span>
           </nav>
 
           <div className="cl-set-band cl-in mb-4">
@@ -514,35 +519,35 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
             <div className="min-w-0 flex-1">
               {boApiTT === 'loading' ? (
                 <div className="inline-flex items-center gap-2 text-sm" style={{ color: 'var(--text-muted)' }}>
-                  <Loader2 size={14} className="animate-spin" /> Đang tải bộ đề…
+                  <Loader2 size={14} className="animate-spin" /> {tr('Đang tải bộ đề…', 'Loading the problem set…')}
                 </div>
               ) : boLuyen ? (() => {
                 const tk = thongKeModule(boLuyen, daGiai);
                 return (
                   <>
-                    <h1 className="cl-display text-xl leading-snug" style={{ color: 'var(--text-primary)' }}>{pickLang(boLuyen.name, 'vi')}</h1>
+                    <h1 className="cl-display text-xl leading-snug" style={{ color: 'var(--text-primary)' }}>{pickLang(boLuyen.name, tr('vi', 'en'))}</h1>
                     {boLuyen.description && (
                       <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{boLuyen.description}</p>
                     )}
                     <div className="cl-toc-meta mt-2">
-                      <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>{tk.soDe} đề · từ dễ đến khó</span>
+                      <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>{tk.soDe} {tr('đề · từ dễ đến khó', 'problems · easy to hard')}</span>
                       {DIFF_ORDER.filter((k) => tk.doKho[k] > 0).map((k) => (
                         <span key={k} className="cl-toc-diff" style={{ color: DIFF_UI[k].color, background: DIFF_UI[k].bg }}>{DIFF_UI[k].label} {tk.doKho[k]}</span>
                       ))}
-                      {tk.soDe > 0 && <span className="inline-flex items-center gap-1"><Clock size={11} />≈ {tk.phut} phút</span>}
-                      {isAuthed && tk.soDe > 0 && <span className="tabular-nums">· đã làm {tk.daLam}/{tk.soDe}</span>}
+                      {tk.soDe > 0 && <span className="inline-flex items-center gap-1"><Clock size={11} />≈ {tk.phut} {tr('phút', 'min')}</span>}
+                      {isAuthed && tk.soDe > 0 && <span className="tabular-nums">{tr('· đã làm', '· done')} {tk.daLam}/{tk.soDe}</span>}
                     </div>
                   </>
                 );
               })() : (
                 <>
                   <h1 className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>
-                    Bộ đề cho bài{reflabel ? ` “${reflabel}”` : ' này'} đang được soạn
+                    {tr('Bộ đề cho bài', 'The problem set for')}{reflabel ? ` “${reflabel}”` : tr(' này', ' this lesson')} {tr('đang được soạn', 'is being written')}
                   </h1>
                   <div className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
                     {cheDoApi && boApi?.goiY?.items.length
-                      ? 'Trong lúc chờ, luyện tạm vài bài gần nhất:'
-                      : `Chưa có bài học “${bai}” trong ${track.name}. Mở mục lục để chọn bài học khác.`}
+                      ? tr('Trong lúc chờ, luyện tạm vài bài gần nhất:', 'Meanwhile, warm up with a few related problems:')
+                      : tr(`Chưa có bài học “${bai}” trong ${track.name}. Mở mục lục để chọn bài học khác.`, `There is no lesson “${bai}” in ${track.name}. Open the contents to pick another lesson.`)}
                   </div>
                   {cheDoApi && boApi?.goiY && boApi.goiY.items.length > 0 && (
                     <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -557,7 +562,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
                   )}
                   {cheDoApi && boApi?.goiY?.moduleSlug && (
                     <Link href={duongBaiHoc(boApi.goiY.trackSlug, boApi.goiY.moduleSlug, mangTheo)} className="mt-2 inline-flex max-w-full items-center gap-1 text-xs font-semibold underline-offset-2 hover:underline" style={{ color: 'var(--text-primary)' }}>
-                      <span className="truncate">Mở cả bài học “{boApi.goiY.moduleName || boApi.goiY.moduleSlug}” ({boApi.goiY.trackName})</span> <ArrowRight size={13} className="shrink-0" />
+                      <span className="truncate">{tr('Mở cả bài học “', 'Open the whole lesson “')}{boApi.goiY.moduleName || boApi.goiY.moduleSlug}” ({boApi.goiY.trackName})</span> <ArrowRight size={13} className="shrink-0" />
                     </Link>
                   )}
                 </>
@@ -567,11 +572,11 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
 
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <Link href={duongMucLuc(slug, chuongCuaBai)} className="cl-set-band-btn inline-flex items-center gap-1.5">
-              <ListTree size={14} /> Mục lục
+              <ListTree size={14} /> {tr('Mục lục', 'Contents')}
             </Link>
             {lanCan.sau && (
               <Link href={duongBaiHoc(slug, lanCan.sau.slug)} className="cl-set-band-btn ml-auto inline-flex min-w-0 max-w-full items-center gap-1.5">
-                <span className="truncate">Bài học tiếp theo</span> <ArrowRight size={14} className="shrink-0" />
+                <span className="truncate">{tr('Bài học tiếp theo', 'Next lesson')}</span> <ArrowRight size={14} className="shrink-0" />
               </Link>
             )}
           </div>
@@ -603,10 +608,10 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
                   <TechIcon slug={track.slug} name={track.name} icon={track.icon} color={track.color} size={13} />{track.language}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)', background: 'var(--bg-card)' }}>
-                  <ListTree size={12} />{mucLuc.nhom.reduce((n, g) => n + g.dong.length, 0)} bài học
+                  <ListTree size={12} />{soBaiHoc} {tr('bài học', soBaiHoc === 1 ? 'lesson' : 'lessons')}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)', background: 'var(--bg-card)' }}>
-                  <Target size={12} />{total} đề
+                  <Target size={12} />{total} {tr('đề', total === 1 ? 'problem' : 'problems')}
                 </span>
                 {track.docsUrl && (
                   <a href={track.docsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5" style={{ background: accent }}>
@@ -620,13 +625,13 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
                     style={dangChon
                       ? { background: accent, borderColor: accent, color: '#fff' }
                       : { borderColor: 'var(--border-color)', color: 'var(--text-secondary)', background: 'var(--bg-card)' }}>
-                    <FlaskConical size={12} /> {dangChon ? 'Xong, thoát chọn' : 'Chọn bài lập phòng Lab'}
+                    <FlaskConical size={12} /> {dangChon ? tr('Xong, thoát chọn', 'Done, stop selecting') : tr('Chọn bài lập phòng Lab', 'Pick problems for a lab room')}
                   </button>
                 )}
                 {isAuthed && (
                   <Link href="/code-lab/phong-lab" className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors hover:bg-[var(--bg-surface-hover)]"
                     style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)', background: 'var(--bg-card)' }}>
-                    Phòng Lab của tôi
+                    {tr('Phòng Lab của tôi', 'My lab rooms')}
                   </Link>
                 )}
               </div>
@@ -637,7 +642,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
                   <ProgressRing value={total ? solved / total : 0} size={64} />
                   <span className="cl-stat-num absolute inset-0 flex items-center justify-center text-sm">{pct}%</span>
                 </div>
-                <span className="mt-1 text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>{solved}/{total} đã giải</span>
+                <span className="mt-1 text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>{solved}/{total} {tr('đã giải', 'solved')}</span>
               </div>
             )}
           </div>
@@ -651,7 +656,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
 
       {(track.modules || []).length === 0 && (
         <div className="rounded-xl border py-12 text-center text-sm" style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)' }}>
-          Track này chưa có bài học.
+          {tr('Track này chưa có bài học.', 'This track has no lessons yet.')}
         </div>
       )}
 
@@ -667,9 +672,9 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
               <BookOpenText size={17} />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 className="font-semibold" style={{ color: 'var(--text-primary)' }}>Giáo trình — đọc trước khi làm bài</h2>
+              <h2 className="font-semibold" style={{ color: 'var(--text-primary)' }}>{tr('Giáo trình — đọc trước khi làm bài', 'Course notes — read before you practise')}</h2>
               <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
-                {baiGiang.length} bài giảng, theo thứ tự nên đọc. Mỗi bài mở ngay tại đây và có AI giải thích từng mục.
+                {baiGiang.length} {tr('bài giảng, theo thứ tự nên đọc. Mỗi bài mở ngay tại đây và có AI giải thích từng mục.', 'lectures, in the order to read them. Each one opens right here, with AI explaining every section.')}
               </p>
             </div>
           </header>
@@ -698,22 +703,22 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
               <span className="cl-set-band-icon"><PlayCircle size={18} /></span>
               <span className="min-w-0 flex-1">
                 <span className="block text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                  {solved > 0 ? 'Làm tiếp từ' : 'Bắt đầu từ'}
+                  {solved > 0 ? tr('Làm tiếp từ', 'Continue from') : tr('Bắt đầu từ', 'Start from')}
                 </span>
                 <span className="block truncate text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
                   {batDauTu.dong.soBai ? `${batDauTu.dong.soBai} ` : ''}{tenBoSo(batDauTu.dong.module.name)}
                 </span>
                 <span className="block text-xs" style={{ color: 'var(--text-muted)' }}>
-                  {batDauTu.nhom.so != null ? `Chương ${batDauTu.nhom.so} · ` : ''}{batDauTu.dong.tk.soDe} đề
-                  {isAuthed && batDauTu.dong.tk.daLam > 0 ? ` · đã làm ${batDauTu.dong.tk.daLam}` : ''}
+                  {batDauTu.nhom.so != null ? tr(`Chương ${batDauTu.nhom.so} · `, `Chapter ${batDauTu.nhom.so} · `) : ''}{batDauTu.dong.tk.soDe} {tr('đề', batDauTu.dong.tk.soDe === 1 ? 'problem' : 'problems')}
+                  {isAuthed && batDauTu.dong.tk.daLam > 0 ? tr(` · đã làm ${batDauTu.dong.tk.daLam}`, ` · ${batDauTu.dong.tk.daLam} done`) : ''}
                 </span>
               </span>
-              <span className="cl-set-band-btn inline-flex shrink-0 items-center gap-1">Luyện tập <ArrowRight size={14} /></span>
+              <span className="cl-set-band-btn inline-flex shrink-0 items-center gap-1">{tr('Luyện tập', 'Practice')} <ArrowRight size={14} /></span>
             </Link>
           ) : total > 0 && (
             <div className="cl-set-band cl-in mb-4">
               <span className="cl-set-band-icon"><CheckCircle2 size={18} style={{ color: '#22c55e' }} /></span>
-              <span className="text-sm font-semibold">Bạn đã làm hết {total} đề của track này.</span>
+              <span className="text-sm font-semibold">{tr('Bạn đã làm hết', 'You have finished all')} {total} {tr('đề của track này.', 'problems in this track.')}</span>
             </div>
           )}
 
@@ -722,23 +727,23 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
               <Search size={15} aria-hidden style={{ color: 'var(--text-muted)' }} />
               <input
                 type="search" value={timBai} onChange={(e) => setTimBai(e.target.value)}
-                placeholder="Tìm nhanh tên bài học…" aria-label="Tìm bài học"
+                placeholder={tr('Tìm nhanh tên bài học…', 'Find a lesson by name…')} aria-label={tr('Tìm bài học', 'Find a lesson')}
               />
-              {timBai && <button type="button" onClick={() => setTimBai('')} aria-label="Xoá ô tìm"><X size={14} /></button>}
+              {timBai && <button type="button" onClick={() => setTimBai('')} aria-label={tr('Xoá ô tìm', 'Clear search box')}><X size={14} /></button>}
             </label>
             {mucLuc.nhom.length > 1 && !timBai && (
               <button
                 type="button" className="cl-fpill"
                 onClick={() => setMoChuong(chuongDangMo.size >= mucLuc.nhom.length ? new Set() : new Set(mucLuc.nhom.map((g) => g.key)))}
               >
-                {chuongDangMo.size >= mucLuc.nhom.length ? 'Gập tất cả' : 'Mở tất cả'}
+                {chuongDangMo.size >= mucLuc.nhom.length ? tr('Gập tất cả', 'Collapse all') : tr('Mở tất cả', 'Expand all')}
               </button>
             )}
           </div>
 
           {timBai && mucLucLoc.nhom.length === 0 && (
             <div className="rounded-xl border py-10 text-center text-sm" style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)' }}>
-              Không có bài học nào khớp “{timBai}”.
+              {tr('Không có bài học nào khớp “', 'No lessons match “')}{timBai}”.
             </div>
           )}
 
@@ -753,7 +758,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
                     <span className="min-w-0 flex-1 text-left">
                       <span className="block font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>{g.ten}</span>
                       <span className="block text-xs" style={{ color: 'var(--text-muted)' }}>
-                        {g.dong.length} bài học · {g.soDe} đề
+                        {g.dong.length} {tr('bài học ·', g.dong.length === 1 ? 'lesson ·' : 'lessons ·')} {g.soDe} {tr('đề', g.soDe === 1 ? 'problem' : 'problems')}
                       </span>
                     </span>
                     {g.dong.some((d) => dangCuaModule(d.module) !== 'practice') && (
@@ -762,7 +767,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
                       </span>
                     )}
                     {isAuthed && g.soDe > 0 && (
-                      <span className="cl-toc-chprog" title={`Đã giải ${g.daLam}/${g.soDe} đề của chương`}>
+                      <span className="cl-toc-chprog" title={tr(`Đã giải ${g.daLam}/${g.soDe} đề của chương`, `Solved ${g.daLam}/${g.soDe} problems in this chapter`)}>
                         <span className="cl-toc-bar"><span style={{ width: `${Math.round((g.daLam / g.soDe) * 100)}%`, background: xongChuong ? '#22c55e' : accent }} /></span>
                         <span className="tabular-nums" style={{ color: xongChuong ? '#22c55e' : 'var(--text-muted)' }}>{g.daLam}/{g.soDe}</span>
                       </span>
@@ -777,9 +782,9 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
             })}
           </div>
 
-          <div className="mt-6"><SkillCoverage trackSlug={slug} /></div>
+          <div className="mt-6"><SkillCoverage trackSlug={slug} lang={tr('vi', 'en')} /></div>
           <TatCaLienKet
-            tieuDe={`Tất cả đề của môn (${total})`}
+            tieuDe={tr(`Tất cả đề của môn (${total})`, `All problems in this track (${total})`)}
             nhom={mucLuc.nhom.flatMap((g) => sapTheoDang(g.dong)).map((d) => ({
               ten: d.module.name,
               ds: sortEasyToHard(d.module.exercises || []).map((e) => ({ href: `/code-lab/${slug}/${e.slug}`, ten: e.title })),
@@ -790,9 +795,9 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
 
       {/* ════════ Bộ lọc (trang bài học + chế độ chọn bài) ════════ */}
       {!cheDoMucLuc && moduleHienThi.some((m) => (m.exercises || []).length > 0) && (
-        <div className="cl-filterbar mb-4" role="group" aria-label="Lọc bài tập">
-          <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}><Filter size={13} /> Độ khó</span>
-          <button type="button" className="cl-fpill" data-on={locDoKho === 'all' ? 'true' : undefined} onClick={() => setLocDoKho('all')}>Tất cả</button>
+        <div className="cl-filterbar mb-4" role="group" aria-label={tr('Lọc bài tập', 'Filter problems')}>
+          <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}><Filter size={13} /> {tr('Độ khó', 'Difficulty')}</span>
+          <button type="button" className="cl-fpill" data-on={locDoKho === 'all' ? 'true' : undefined} onClick={() => setLocDoKho('all')}>{tr('Tất cả', 'All')}</button>
           {DIFF_ORDER.filter((d) => demDoKho[d] > 0).map((d) => (
             <button key={d} type="button" className="cl-fpill" data-on={locDoKho === d ? 'true' : undefined} onClick={() => setLocDoKho(d)}
               style={locDoKho === d ? { background: DIFF_UI[d].bg, color: DIFF_UI[d].color, borderColor: DIFF_UI[d].border } : undefined}>
@@ -802,15 +807,15 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
           {isAuthed && (
             <>
               <span className="mx-1 hidden h-4 w-px sm:inline-block" style={{ background: 'var(--border-color)' }} />
-              <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>Trạng thái</span>
-              {([['all', 'Tất cả'], ['done', 'Đã làm'], ['todo', 'Chưa làm']] as const).map(([v, label]) => (
+              <span className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>{tr('Trạng thái', 'Status')}</span>
+              {([['all', tr('Tất cả', 'All')], ['done', tr('Đã làm', 'Done')], ['todo', tr('Chưa làm', 'Not done')]] as const).map(([v, label]) => (
                 <button key={v} type="button" className="cl-fpill" data-on={locTrangThai === v ? 'true' : undefined} onClick={() => setLocTrangThai(v)}>{label}</button>
               ))}
             </>
           )}
           {dangLoc && (
             <button type="button" onClick={() => { setLocDoKho('all'); setLocTrangThai('all'); }} className="ml-auto inline-flex items-center gap-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-              <X size={13} /> Bỏ lọc
+              <X size={13} /> {tr('Bỏ lọc', 'Clear filters')}
             </button>
           )}
         </div>
@@ -820,7 +825,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
         <div className="space-y-5">
           {dangLoc && !moduleHienThi.some((m) => (m.exercises || []).some(hopLoc)) && (
             <div className="rounded-xl border py-10 text-center text-sm" style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)' }}>
-              Không có bài nào khớp bộ lọc.
+              {tr('Không có bài nào khớp bộ lọc.', 'No problems match these filters.')}
             </div>
           )}
           {moduleHienThi.map((m, mi) => renderModule(m, mi, cheDoBaiHoc))}
@@ -830,7 +835,7 @@ export default function TrackRoadmapPage({ banDau = null }: { banDau?: CodeTrack
       {/* Cuối trang bài học: đi tiếp mà không phải quay về mục lục. */}
       {cheDoBaiHoc && boLuyen && lanCan.sau && (
         <Link href={duongBaiHoc(slug, lanCan.sau.slug)} className="cl-nextlink mt-5">
-          <span className="min-w-0 truncate">Bài học tiếp theo: <b>{lanCan.sau.name}</b></span>
+          <span className="min-w-0 truncate">{tr('Bài học tiếp theo:', 'Next lesson:')} <b>{lanCan.sau.name}</b></span>
           <ChevronRight size={15} className="ml-auto shrink-0" />
         </Link>
       )}

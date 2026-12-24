@@ -18,6 +18,7 @@ import { forwardRef, type ReactNode } from 'react';
 import { Loader2, Check, CloudOff, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { SyncStatus } from '@/store/preferencesStore';
+import { useDich } from '@/lib/useDich';
 
 /* ─── Page scaffolding ───────────────────────────────────────────── */
 
@@ -340,17 +341,18 @@ export function Button({
  * difference matters the moment they open the site on a second device.
  */
 export function SyncBadge({ status }: { status: SyncStatus }) {
+  const tr = useDich();
   const map: Record<SyncStatus, { icon: ReactNode; text: string; color: string }> = {
-    idle: { icon: <Check className="h-3 w-3" />, text: 'Đã đồng bộ với tài khoản', color: '#10b981' },
-    saved: { icon: <Check className="h-3 w-3" />, text: 'Đã lưu vào tài khoản', color: '#10b981' },
-    loading: { icon: <Loader2 className="h-3 w-3 animate-spin" />, text: 'Đang tải cài đặt…', color: '#8b5cf6' },
-    saving: { icon: <Loader2 className="h-3 w-3 animate-spin" />, text: 'Đang lưu…', color: '#8b5cf6' },
+    idle: { icon: <Check className="h-3 w-3" />, text: tr('Đã đồng bộ với tài khoản', 'Synced with your account'), color: '#10b981' },
+    saved: { icon: <Check className="h-3 w-3" />, text: tr('Đã lưu vào tài khoản', 'Saved to your account'), color: '#10b981' },
+    loading: { icon: <Loader2 className="h-3 w-3 animate-spin" />, text: tr('Đang tải cài đặt…', 'Loading settings…'), color: '#8b5cf6' },
+    saving: { icon: <Loader2 className="h-3 w-3 animate-spin" />, text: tr('Đang lưu…', 'Saving…'), color: '#8b5cf6' },
     offline: {
       icon: <CloudOff className="h-3 w-3" />,
-      text: 'Chỉ lưu trên trình duyệt này',
+      text: tr('Chỉ lưu trên trình duyệt này', 'Saved in this browser only'),
       color: '#f59e0b',
     },
-    error: { icon: <AlertCircle className="h-3 w-3" />, text: 'Lỗi đồng bộ', color: '#f43f5e' },
+    error: { icon: <AlertCircle className="h-3 w-3" />, text: tr('Lỗi đồng bộ', 'Sync error'), color: '#f43f5e' },
   };
   const s = map[status] ?? map.idle;
   return (

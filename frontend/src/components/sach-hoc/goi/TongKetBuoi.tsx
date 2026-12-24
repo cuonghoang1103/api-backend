@@ -7,6 +7,7 @@
  */
 import { useEffect, useState } from 'react';
 import { chamBuoi, ghiNgayHoc, layChuoi, type KetQuaCham, type NgonNguGoi, type TuMoi } from './apiCuongMini';
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { c } from './chu';
 import s from '../course.module.css';
 import { useNgonNgu } from '../chu/nen';
@@ -79,7 +80,7 @@ export default function TongKetBuoi({ tk, cheDo, nn, stage, chuDeId, tenBai, luo
   return (
     <div className={s.goiTkNen} role="dialog" aria-modal="true" aria-label={c('tongKet', ui)}>
       <div className={s.goiTk}>
-        <h2>🏁 {c('tongKet', ui)}</h2>
+        <div className={s.goiTkDau}><CuongMiniRobot size={92} viecEp="vay" /><h2>{c('tongKet', ui)}</h2></div>
         <div className={s.goiTkLuoi}>
           {o(c('thoiLuong', ui), phut((ketThucLuc - tk.batDau) / 1000, en), '⏱️')}
           {o(c('banNoi', ui), phut(tk.giayNoi, en), '🎙️')}

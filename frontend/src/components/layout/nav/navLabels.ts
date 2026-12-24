@@ -126,7 +126,7 @@ export const CONTACT = {
   phone: '+84399360938',
   zalo: 'https://zalo.me/0399360938',
   email: 'cuongthaihnhe176322@gmail.com',
-  facebook: 'https://www.facebook.com/CuongHoangswit/',
+  facebook: 'https://www.facebook.com/CuongThaiswit/',
 } as const;
 
 /** Global ⌘K palette: these pages own ⌘K themselves, so the global one steps aside. */

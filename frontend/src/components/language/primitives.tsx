@@ -4,7 +4,7 @@
  * Theme-aware (CSS vars, never `dark:`); ao-nhan accents; mobile-first.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { GauCT } from '@/components/linh-vat';
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -252,10 +252,7 @@ export function SectionShell({
 /**
  * Nothing here yet.
  *
- * Gấu Lười is the mascot for empty: the art is a panda asleep under a pile of
- * Zzz, which is what an empty screen actually is. `emoji` still wins when a
- * caller passes one — some screens are empty for a reason a sleeping bear does
- * not describe.
+ * CuongMini ngồi đọc sách. Nơi gọi truyền `emoji` thì hiện emoji đó, vì có màn trống vì lý do khác.
  */
 export function EmptyState({
   emoji,
@@ -273,7 +270,7 @@ export function EmptyState({
       {emoji ? (
         <div className="mb-3 text-5xl">{emoji}</div>
       ) : (
-        <GauCT bieuCam="vui" dang="docSach" kichThuoc={132} nhan="" className="mb-2" />
+        <CuongMiniRobot size={116} viecEp="sach" className="mb-2" />
       )}
       <p className="font-round font-bold text-text-secondary">{title}</p>
       {hint && <p className="mt-1 max-w-sm px-4 text-sm text-text-muted">{hint}</p>}

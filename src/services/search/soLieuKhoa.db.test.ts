@@ -10,7 +10,10 @@ import express from 'express';
 import { prisma } from '../../config/database.js';
 import { giuMacDinhChoTest } from '../course/cheDoQuyen.js';
 import { chuGio, docSoLieu, tongSoLieu } from './soLieuKhoa.js';
-import { dinhGio } from '../../../frontend/src/components/courses/chuong-trinh/chu.js';
+
+// Đường dẫn để trong biến: tsc của backend không được kéo tệp frontend vào (khác rootDir, bí danh `@/`).
+const TEP_CHU = '../../../frontend/src/components/courses/chuong-trinh/chu.js';
+const { dinhGio } = (await import(TEP_CHU)) as { dinhGio: (giay: number, nn: 'vi' | 'en') => string };
 
 const tag = `sl-${randomBytes(3).toString('hex')}`; const ids: number[] = []; let sem = 0; let server: import('node:http').Server | undefined;
 after(async () => { server?.close(); await prisma.course.deleteMany({ where: { id: { in: ids } } }).catch(() => {}); if (sem) await prisma.semester.delete({ where: { id: sem } }).catch(() => {}); await prisma.$disconnect().catch(() => {}); });

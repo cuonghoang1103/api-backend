@@ -36,7 +36,7 @@
           "output": "['(removed: 50 characters)', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
         },
         {
-          "input": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 10)",
+          "input": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 120)",
           "output": "['(removed: 50 characters)', '(removed: 50 characters)', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
         }
       ],
@@ -84,6 +84,15 @@
             },
             "goi": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 130)",
             "mongDoi": "['(removed: 50 characters)', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the notes count, too",
+              "vi": "mảnh giấy cũng tính vào tổng"
+            },
+            "goi": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 120)",
+            "mongDoi": "['(removed: 50 characters)', '(removed: 50 characters)', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
           },
           {
             "kiem": "goi",

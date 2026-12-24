@@ -110,7 +110,16 @@
               "vi": "ghi còn rẻ hơn đầu vào thường: lời ngay"
             },
             "goi": "pays_from(1000, 100, (100, 90, 10))",
-            "mongDoi": "1",
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "it takes three hundred rounds",
+              "vi": "phải tới ba trăm vòng"
+            },
+            "goi": "pays_from(1000, 0, (100, 30000, 0))",
+            "mongDoi": "301",
             "an": true
           },
           {

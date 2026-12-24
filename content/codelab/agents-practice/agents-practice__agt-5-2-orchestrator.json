@@ -21,8 +21,8 @@
         "agents",
         "python"
       ],
-      "problemHtml": "<p>The leader has cut a job into parts. Some need the result of others. Write <code>waves(parts)</code>: groups of parts that may run at the same time, one group after the other. <code>parts</code> maps each name to the list of names that must be finished first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Each part comes into the <strong>earliest</strong> group in which everything it needs is finished. The names in a group are in alphabetical order.</li>\n  <li>A part needs something that does not exist: <code>ValueError</code> with the text <code>unknown part: x</code> (the first one in alphabetical order).</li>\n  <li>Parts wait for each other in a circle: <code>ValueError</code> with the text <code>circle: a, b</code> (all that can never start, in alphabetical order).</li>\n</ul>",
-      "problemHtmlVi": "<p>Người điều phối đã cắt việc thành nhiều phần. Có phần cần kết quả của phần khác. Viết <code>waves(parts)</code>: các nhóm phần việc chạy được cùng lúc, nhóm này xong mới tới nhóm kia. <code>parts</code> nối mỗi tên với danh sách những tên phải xong trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi phần nằm ở nhóm <strong>sớm nhất</strong> mà mọi thứ nó cần đã xong. Trong nhóm, các tên xếp theo bảng chữ cái.</li>\n  <li>Phần nào cần một thứ không tồn tại: <code>ValueError</code> với chữ <code>unknown part: x</code> (cái đầu tiên theo bảng chữ cái).</li>\n  <li>Các phần chờ nhau thành vòng: <code>ValueError</code> với chữ <code>circle: a, b</code> (mọi phần không bao giờ bắt đầu được, theo bảng chữ cái).</li>\n</ul>",
+      "problemHtml": "<p>The leader has cut a job into parts. Some need the result of others. Write <code>waves(parts)</code>: groups of parts that may run at the same time, one group after the other. <code>parts</code> maps each name to the list of names that must be finished first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Each part comes into the <strong>earliest</strong> group in which everything it needs is finished. The names in a group are in alphabetical order.</li>\n  <li>A part needs something that does not exist: <code>ValueError</code> with the text <code>unknown part: x</code> (only the first one in alphabetical order). Check this first, before looking for circles.</li>\n  <li>Parts wait for each other in a circle: <code>ValueError</code> with the text <code>circle: a, b</code> (all that can never start, in alphabetical order).</li>\n</ul>",
+      "problemHtmlVi": "<p>Người điều phối đã cắt việc thành nhiều phần. Có phần cần kết quả của phần khác. Viết <code>waves(parts)</code>: các nhóm phần việc chạy được cùng lúc, nhóm này xong mới tới nhóm kia. <code>parts</code> nối mỗi tên với danh sách những tên phải xong trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi phần nằm ở nhóm <strong>sớm nhất</strong> mà mọi thứ nó cần đã xong. Trong nhóm, các tên xếp theo bảng chữ cái.</li>\n  <li>Phần nào cần một thứ không tồn tại: <code>ValueError</code> với chữ <code>unknown part: x</code> (chỉ cái đầu tiên theo bảng chữ cái). Kiểm điều này trước, rồi mới tìm vòng.</li>\n  <li>Các phần chờ nhau thành vòng: <code>ValueError</code> với chữ <code>circle: a, b</code> (mọi phần không bao giờ bắt đầu được, theo bảng chữ cái).</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -131,7 +131,37 @@
             },
             "goi": "waves({\"a\": [\"b\"], \"b\": [\"a\"], \"c\": [\"a\"], \"d\": []})",
             "nem": "ValueError",
-            "chua": "circle: a, b, c",
+            "chua": "circle: a, b, c"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three unknown ones: name the first",
+              "vi": "ba cái lạ: nêu cái đầu tiên"
+            },
+            "goi": "waves({\"b\": [\"y\"], \"a\": [\"x\", \"z\"]})",
+            "nem": "ValueError",
+            "chua": "^unknown part: x$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the circle in alphabetical order",
+              "vi": "cái vòng theo bảng chữ cái"
+            },
+            "goi": "waves({\"b\": [\"a\"], \"a\": [\"b\"]})",
+            "nem": "ValueError",
+            "chua": "^circle: a, b$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an unknown part and a circle: the unknown part comes first",
+              "vi": "vừa có cái lạ vừa có vòng: báo cái lạ trước"
+            },
+            "goi": "waves({\"b\": [\"a\"], \"a\": [\"b\", \"q\"]})",
+            "nem": "ValueError",
+            "chua": "^unknown part: q$",
             "an": true
           },
           {

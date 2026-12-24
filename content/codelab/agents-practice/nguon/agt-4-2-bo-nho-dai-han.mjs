@@ -29,6 +29,7 @@ def valid(notes, today):
       ['valid([("hours", "morning", "2026-01-05", None), ("hours", "evening", "2026-12-21", 2)], "2026-12-23")', ['the exception is over, the old wish holds again', 'ngoại lệ đã hết, ý muốn cũ có hiệu lực lại'], { mong: "{'hours': 'morning'}" }],
       ['valid([("hours", "evening", "2026-12-21", 9), ("hours", "morning", "2026-01-05", None)], "2026-12-23")', ['the newest counts, wherever it stands', 'lấy cái mới nhất, dù nó đứng ở đâu'], { mong: "{'hours': 'evening'}" }],
       ['valid([("hours", "a", "2026-12-24", None), ("door", "b", "2026-12-23", 1)], "2026-12-23")', ['tomorrow is not today', 'ngày mai chưa phải hôm nay'], { mong: "{'door': 'b'}" }],
+      ['list(valid([("x", "1", "2026-12-01", None), ("a", "2", "2026-12-01", None)], "2026-12-31"))', ['the topics in alphabetical order', 'các chủ đề theo bảng chữ cái'], { mong: "['a', 'x']" }],
       ['valid([("x", "one", "2026-12-01", None), ("a", "two", "2026-12-01", None), ("x", "three", "2026-12-01", None)], "2026-12-31")', ['the same day: the later one in the list', 'cùng ngày: cái đứng sau trong danh sách'], { mong: "{'a': 'two', 'x': 'three'}" }],
       ['valid([("home", "away", "2026-12-30", 5)], "2027-01-03")', ['across the end of the year', 'qua năm mới'], { mong: "{'home': 'away'}" }],
     ], an: 2,
@@ -76,6 +77,16 @@ def valid(notes, today):
         if (days is None or now < b + timedelta(days=days)) and (topic not in best or b >= best[topic][0]):
             best[topic] = (b, text)
     return {t: best[t][1] for t in sorted(best)}
+`], ['không xếp chủ đề', `from datetime import date
+
+def valid(notes, today):
+    now = date.fromisoformat(today).toordinal()
+    out = {}
+    for topic, text, since, days in sorted(notes, key=lambda n: n[2]):
+        age = now - date.fromisoformat(since).toordinal()
+        if age >= 0 and (days is None or age < days):
+            out[topic] = text
+    return out
 `]],
     dung: [['xếp rồi ghi đè', `from datetime import date
 

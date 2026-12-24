@@ -28,6 +28,8 @@ export default modun('agt-9-4-tran-an-toan', '9.4 Reserve, then settle', [
       ['refused([("reserve", "K", 1, 100), ("settle", "K", 1, 100), ("reserve", "K", 1, 1)], 100)', ['exactly the limit is allowed, not one more', 'đúng bằng trần thì được, thêm một thì không'], { mong: '[2]' }],
       ['refused([("reserve", "K", 1, 80), ("reserve", "K", 2, 80), ("settle", "K", 2, 80), ("reserve", "K", 3, 20)], 100)', ['settling something that was refused costs nothing', 'quyết toán một chỗ đã bị từ chối thì không tốn gì'], { mong: '[1]' }],
       ['refused([("reserve", "K", 1, 50), ("settle", "K", 1, 20), ("settle", "K", 1, 20), ("reserve", "K", 2, 80)], 100)', ['settled twice counts once', 'quyết toán hai lần thì tính một lần'], { mong: '[]' }],
+      ['refused([("reserve", "K", 1, 60), ("reserve", "L", 1, 30), ("settle", "K", 1, 10), ("reserve", "K", 2, 90)], 100)', ['two users, both with a run number 1', 'hai người, đều có lượt chạy số 1'], { mong: '[]' }],
+      ['refused([("reserve", "K", 1, 50), ("settle", "K", 1, 20), ("settle", "K", 1, 20), ("reserve", "K", 2, 81)], 100)', ['settled twice gives nothing back twice', 'quyết toán hai lần cũng không được trả lại hai lần'], { mong: '[3]' }],
       ['refused([], 5)', ['a quiet day', 'một ngày yên ắng'], { mong: '[]' }],
     ], an: 2,
     goiY: [['Two dicts: how much is used by each user (with reservations), and what each run holds.', 'Hai dict: mỗi người đã dùng bao nhiêu (kể cả phần đang giữ), và mỗi lượt chạy đang giữ bao nhiêu.'], ['`held.pop(...)` takes the reservation out, so that it cannot be settled a second time.', '`held.pop(...)` lấy chỗ giữ ra luôn, nên không quyết toán lần thứ hai được.']],
@@ -80,6 +82,18 @@ export default modun('agt-9-4-tran-an-toan', '9.4 Reserve, then settle', [
             used[u] += a
             used[u] -= held[u, run]
             held[u, run] = 0
+    return out
+`], ['giữ chỗ quên người dùng', `def refused(events, limit):
+    used, held, out = {}, {}, []
+    for n, (what, u, run, a) in enumerate(events):
+        if what == "reserve":
+            if used.get(u, 0) + a > limit:
+                out.append(n)
+            else:
+                used[u] = used.get(u, 0) + a
+                held[run] = a
+        elif run in held:
+            used[u] += a - held.pop(run)
     return out
 `]],
     dung: [['tính lại tổng mỗi lần', `def refused(events, limit):

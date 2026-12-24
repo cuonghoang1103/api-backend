@@ -21,6 +21,7 @@ export default modun('agt-4-1-bo-nho-ngan-han', '4.1 Tidying the desk', [
     ca: [
       ['shorten(["a" * 50, "b" * 50, "c" * 50], 150)', ['it fits: nothing changes', 'vừa rồi: không đổi gì'], { mong: `['${'a'.repeat(50)}', '${'b'.repeat(50)}', '${'c'.repeat(50)}']` }],
       ['shorten(["a" * 50, "b" * 50, "c" * 50], 130)', ['only the oldest goes', 'chỉ đoạn cũ nhất bị dọn'], { mong: `['(removed: 50 characters)', '${'b'.repeat(50)}', '${'c'.repeat(50)}']` }],
+      ['shorten(["a" * 50, "b" * 50, "c" * 50], 120)', ['the notes count, too', 'mảnh giấy cũng tính vào tổng'], { mong: `['(removed: 50 characters)', '(removed: 50 characters)', '${'c'.repeat(50)}']` }],
       ['shorten(["a" * 50, "b" * 50, "c" * 50], 10)', ['the newest stays, although it is too much', 'đoạn mới nhất ở lại dù vẫn quá đầy'], { mong: `['(removed: 50 characters)', '(removed: 50 characters)', '${'c'.repeat(50)}']` }],
       ['shorten(["kurz", "b" * 60, "c" * 20], 60)', ['a note would be longer than the text', 'mảnh giấy còn dài hơn đoạn chữ'], { mong: `['kurz', '(removed: 60 characters)', '${'c'.repeat(20)}']` }],
       ['shorten([], 5)', ['an empty desk', 'bàn trống'], { mong: '[]' }],
@@ -57,6 +58,16 @@ export default modun('agt-4-1-bo-nho-ngan-han', '4.1 Tidying the desk', [
         if sum(map(len, desk)) <= limit:
             break
         desk[i] = f"(removed: {len(t)} characters)"
+    return desk
+`], ['quên mảnh giấy cũng có độ dài', `def shorten(results, limit):
+    desk, total = list(results), sum(map(len, results))
+    for i, t in enumerate(desk[:-1]):
+        if total <= limit:
+            break
+        note = f"(removed: {len(t)} characters)"
+        if len(note) < len(t):
+            desk[i] = note
+            total -= len(t)
     return desk
 `]],
     dung: [['tính tổng còn lại', `def shorten(results, limit):

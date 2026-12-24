@@ -124,6 +124,15 @@
           {
             "kiem": "goi",
             "moTa": {
+              "en": "the topics in alphabetical order",
+              "vi": "các chủ đề theo bảng chữ cái"
+            },
+            "goi": "list(valid([(\"x\", \"1\", \"2026-12-01\", None), (\"a\", \"2\", \"2026-12-01\", None)], \"2026-12-31\"))",
+            "mongDoi": "['a', 'x']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
               "en": "the same day: the later one in the list",
               "vi": "cùng ngày: cái đứng sau trong danh sách"
             },

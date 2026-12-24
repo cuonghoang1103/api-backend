@@ -110,7 +110,16 @@
               "vi": "nói hai lần giống nhau thì không mâu thuẫn"
             },
             "goi": "returns([\"SM-1\", \"SM-1\"], [(\"SM-1\", \"done\"), (\"SM-1\", \"done\")])",
-            "mongDoi": "{'missing': [], 'unasked': [], 'contradicting': [], 'open': []}",
+            "mongDoi": "{'missing': [], 'unasked': [], 'contradicting': [], 'open': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "given out twice, and a contradiction that is not open",
+              "vi": "giao hai lần, và mâu thuẫn thì không tính là open"
+            },
+            "goi": "returns([\"A\", \"A\", \"B\"], [(\"B\", \"refused\"), (\"B\", \"done\")])",
+            "mongDoi": "{'missing': ['A'], 'unasked': [], 'contradicting': ['B'], 'open': []}",
             "an": true
           },
           {

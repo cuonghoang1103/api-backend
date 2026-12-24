@@ -26,6 +26,9 @@ def silent(arguments):
       ['silent({"day": "", "amount": "in dong"})', ['an empty description', 'mô tả trống'], { mong: "['day']" }],
       ['silent({"slot": "slot", "code": "Code", "day": "a day"})', ['in alphabetical order', 'theo bảng chữ cái'], { mong: "['code', 'day', 'slot']" }],
       ['silent({"code": "code: SM-1001"})', ['an example is something', 'có ví dụ là có nói thêm'], { mong: '[]' }],
+      ['silent({"Code": "the code"})', ['a capital letter in the name', 'chữ hoa ở trong tên'], { mong: "['Code']" }],
+      ['silent({"depot": ":the depot;"})', ['signs at both ends', 'dấu câu ở cả hai đầu'], { mong: "['depot']" }],
+      ['silent({"part": "the art"})', ['a part of the name is not the name', 'một phần của tên thì chưa phải là tên'], { mong: '[]' }],
       ['silent({"art": "the part"})', ['part is another word than art', 'part là chữ khác với art'], { mong: '[]' }],
     ], an: 2,
     goiY: [['Turn both the name and the description into sets of words, then subtract.', 'Biến cả tên lẫn câu mô tả thành tập hợp các chữ, rồi trừ đi.'], ['`"depot.".strip(".,;:")` gives `depot`.', '`"depot.".strip(".,;:")` cho ra `depot`.']],
@@ -45,6 +48,9 @@ def silent(arguments):
 `], ['quên câu trống', `def silent(arguments):
     e = {"the", "a", "an", "of", ""}
     return sorted(n for n, t in arguments.items() if t and not {w.strip(".,;:").lower() for w in t.split()} - e - set(n.split("_")))
+`], ['không bỏ hoa thường ở tên', `def silent(arguments):
+    e = {"the", "a", "an", "of", ""}
+    return sorted(n for n, t in arguments.items() if not {w.strip(".,;:").lower() for w in t.split()} - e - set(n.split("_")))
 `]],
     dung: [['vòng lặp và cờ', `def silent(arguments):
     result = []

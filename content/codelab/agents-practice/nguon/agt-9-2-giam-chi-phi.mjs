@@ -26,6 +26,7 @@ export default modun('agt-9-2-giam-chi-phi', '9.2 Does the cache pay?', [
       ['pays_from(100, 1000, (100, 200, 10))', ['a small beginning and much that is new', 'mở đầu nhỏ mà phần mới nhiều'], { mong: '5' }],
       ['pays_from(1000, 0, (100, 100, 100))', ['the same price everywhere: never less', 'giá nào cũng như nhau: không bao giờ rẻ hơn'], { mong: 'None' }],
       ['pays_from(1000, 100, (100, 90, 10))', ['writing cheaper than new input: at once', 'ghi còn rẻ hơn đầu vào thường: lời ngay'], { mong: '1' }],
+      ['pays_from(1000, 0, (100, 30000, 0))', ['it takes three hundred rounds', 'phải tới ba trăm vòng'], { mong: '301' }],
       ['pays_from(1000, 0, (100, 1000, 0))', ['exactly equal is not less', 'bằng đúng thì chưa phải là ít hơn'], { mong: '11' }],
     ], an: 2,
     goiY: [['Keep two sums and go through the rounds one by one.', 'Giữ hai tổng và đi qua từng vòng một.'], ['Remember how large the request of the round before was: that much can be read.', 'Nhớ yêu cầu của vòng trước to bằng nào: chừng đó là phần đọc được.']],

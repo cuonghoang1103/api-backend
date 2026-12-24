@@ -21,22 +21,22 @@
         "agents",
         "python"
       ],
-      "problemHtml": "<p>Four tools of 0.3 seconds each ran at the same time. The sum of the spans says 1.2 seconds, the clock on the wall says 0.3. Write <code>waited(spans, kind)</code>: how many seconds at least one span of this kind was running.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A span is a dict with <code>name</code>, <code>begin</code> and <code>seconds</code>. It belongs to the kind if the <strong>first word</strong> of its name is <code>kind</code> (<code>\"execute_tool find_parcel\"</code> belongs to <code>\"execute_tool\"</code>).</li>\n  <li>Time that is covered several times counts once. The spans come in any order. Round to 3 places.</li>\n</ul>",
-      "problemHtmlVi": "<p>Bốn tool, mỗi cái 0,3 giây, chạy cùng lúc. Cộng các đoạn thì ra 1,2 giây, còn đồng hồ treo tường nói 0,3. Viết <code>waited(spans, kind)</code>: có bao nhiêu giây ít nhất một đoạn thuộc loại này đang chạy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi đoạn là một dict có <code>name</code>, <code>begin</code> và <code>seconds</code>. Nó thuộc loại đó nếu <strong>chữ đầu tiên</strong> của tên là <code>kind</code> (<code>\"execute_tool find_parcel\"</code> thuộc loại <code>\"execute_tool\"</code>).</li>\n  <li>Khoảng thời gian bị phủ nhiều lần chỉ tính một lần. Các đoạn tới theo thứ tự bất kỳ. Làm tròn 3 chữ số.</li>\n</ul>",
+      "problemHtml": "<p>Four tools of 0.3 seconds each ran at the same time. The sum of the spans says 1.2 seconds, the clock on the wall says 0.3. Write <code>waited(spans, kind)</code>: how many seconds at least one span of this kind was running.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A span is a dict with <code>name</code>, <code>begin</code> and <code>seconds</code>. It belongs to the kind if the <strong>first word</strong> of its name is <code>kind</code> (<code>\"execute_tool find_parcel\"</code> belongs to <code>\"execute_tool\"</code>).</li>\n  <li>Time that is covered several times counts once. The spans come in any order. Return a float rounded to 3 places, also for whole seconds (<code>3.0</code>), and <code>0.0</code> if there is no such span.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bốn tool, mỗi cái 0,3 giây, chạy cùng lúc. Cộng các đoạn thì ra 1,2 giây, còn đồng hồ treo tường nói 0,3. Viết <code>waited(spans, kind)</code>: có bao nhiêu giây ít nhất một đoạn thuộc loại này đang chạy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi đoạn là một dict có <code>name</code>, <code>begin</code> và <code>seconds</code>. Nó thuộc loại đó nếu <strong>chữ đầu tiên</strong> của tên là <code>kind</code> (<code>\"execute_tool find_parcel\"</code> thuộc loại <code>\"execute_tool\"</code>).</li>\n  <li>Khoảng thời gian bị phủ nhiều lần chỉ tính một lần. Các đoạn tới theo thứ tự bất kỳ. Trả về số thực (float) làm tròn 3 chữ số, cả khi tròn giây (<code>3.0</code>); không có đoạn nào thì <code>0.0</code>.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "waited([{\"name\": \"chat m\", \"begin\": 0, \"seconds\": 2}, {\"name\": \"chat m\", \"begin\": 5, \"seconds\": 1.5}], \"chat\")",
+          "input": "float(waited([{\"name\": \"chat m\", \"begin\": 0, \"seconds\": 2}, {\"name\": \"chat m\", \"begin\": 5, \"seconds\": 1.5}], \"chat\"))",
           "output": "3.5"
         },
         {
-          "input": "waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 0.3}] * 4, \"execute_tool\")",
+          "input": "float(waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 0.3}] * 4, \"execute_tool\"))",
           "output": "0.3"
         },
         {
-          "input": "waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 2}, {\"name\": \"execute_tool b\", \"begin\": 2, \"seconds\": 2}], \"execute_tool\")",
+          "input": "float(waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 2}, {\"name\": \"execute_tool b\", \"begin\": 2, \"seconds\": 2}], \"execute_tool\"))",
           "output": "3.0"
         }
       ],
@@ -73,7 +73,7 @@
               "en": "one after the other",
               "vi": "lần lượt"
             },
-            "goi": "waited([{\"name\": \"chat m\", \"begin\": 0, \"seconds\": 2}, {\"name\": \"chat m\", \"begin\": 5, \"seconds\": 1.5}], \"chat\")",
+            "goi": "float(waited([{\"name\": \"chat m\", \"begin\": 0, \"seconds\": 2}, {\"name\": \"chat m\", \"begin\": 5, \"seconds\": 1.5}], \"chat\"))",
             "mongDoi": "3.5"
           },
           {
@@ -82,7 +82,7 @@
               "en": "four at the same time",
               "vi": "bốn cái cùng lúc"
             },
-            "goi": "waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 0.3}] * 4, \"execute_tool\")",
+            "goi": "float(waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 0.3}] * 4, \"execute_tool\"))",
             "mongDoi": "0.3"
           },
           {
@@ -91,7 +91,7 @@
               "en": "overlapping",
               "vi": "chồng lên nhau một phần"
             },
-            "goi": "waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 2}, {\"name\": \"execute_tool b\", \"begin\": 2, \"seconds\": 2}], \"execute_tool\")",
+            "goi": "float(waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 2}, {\"name\": \"execute_tool b\", \"begin\": 2, \"seconds\": 2}], \"execute_tool\"))",
             "mongDoi": "3.0"
           },
           {
@@ -100,7 +100,7 @@
               "en": "short ones inside a long one",
               "vi": "các đoạn ngắn nằm trong đoạn dài"
             },
-            "goi": "waited([{\"name\": \"execute_tool a\", \"begin\": 0, \"seconds\": 9}, {\"name\": \"execute_tool b\", \"begin\": 1, \"seconds\": 1}, {\"name\": \"execute_tool c\", \"begin\": 5, \"seconds\": 1}], \"execute_tool\")",
+            "goi": "float(waited([{\"name\": \"execute_tool a\", \"begin\": 0, \"seconds\": 9}, {\"name\": \"execute_tool b\", \"begin\": 1, \"seconds\": 1}, {\"name\": \"execute_tool c\", \"begin\": 5, \"seconds\": 1}], \"execute_tool\"))",
             "mongDoi": "9.0"
           },
           {
@@ -109,7 +109,7 @@
               "en": "another kind with a similar name",
               "vi": "loại khác có tên gần giống"
             },
-            "goi": "waited([{\"name\": \"chat m\", \"begin\": 0, \"seconds\": 4}, {\"name\": \"chatter x\", \"begin\": 9, \"seconds\": 5}], \"chat\")",
+            "goi": "float(waited([{\"name\": \"chat m\", \"begin\": 0, \"seconds\": 4}, {\"name\": \"chatter x\", \"begin\": 9, \"seconds\": 5}], \"chat\"))",
             "mongDoi": "4.0"
           },
           {
@@ -118,7 +118,7 @@
               "en": "an empty trace",
               "vi": "vết chạy trống"
             },
-            "goi": "waited([], \"chat\")",
+            "goi": "float(waited([], \"chat\"))",
             "mongDoi": "0.0",
             "an": true
           },
@@ -128,7 +128,7 @@
               "en": "not sorted",
               "vi": "chưa sắp xếp"
             },
-            "goi": "waited([{\"name\": \"chat m\", \"begin\": 7, \"seconds\": 1}, {\"name\": \"chat m\", \"begin\": 0, \"seconds\": 1}, {\"name\": \"chat m\", \"begin\": 0.5, \"seconds\": 1}], \"chat\")",
+            "goi": "float(waited([{\"name\": \"chat m\", \"begin\": 7, \"seconds\": 1}, {\"name\": \"chat m\", \"begin\": 0, \"seconds\": 1}, {\"name\": \"chat m\", \"begin\": 0.5, \"seconds\": 1}], \"chat\"))",
             "mongDoi": "2.5",
             "an": true
           }

@@ -4,7 +4,7 @@ export default modun('agt-5-2-orchestrator', '5.2 Dividing the work', [
   ham({
     ten: ['Who can start already?', 'Ai bắt đầu được rồi?'], kho: 'MEDIUM', phut: 22, kn: ['graph', 'set'],
     mo: ['The leader has cut a job into parts. Some need the result of others. Write `waves(parts)`: groups of parts that may run at the same time, one group after the other. `parts` maps each name to the list of names that must be finished first.', 'Người điều phối đã cắt việc thành nhiều phần. Có phần cần kết quả của phần khác. Viết `waves(parts)`: các nhóm phần việc chạy được cùng lúc, nhóm này xong mới tới nhóm kia. `parts` nối mỗi tên với danh sách những tên phải xong trước.'],
-    yeu: [['Each part comes into the **earliest** group in which everything it needs is finished. The names in a group are in alphabetical order.', 'Mỗi phần nằm ở nhóm **sớm nhất** mà mọi thứ nó cần đã xong. Trong nhóm, các tên xếp theo bảng chữ cái.'], ['A part needs something that does not exist: `ValueError` with the text `unknown part: x` (the first one in alphabetical order).', 'Phần nào cần một thứ không tồn tại: `ValueError` với chữ `unknown part: x` (cái đầu tiên theo bảng chữ cái).'], ['Parts wait for each other in a circle: `ValueError` with the text `circle: a, b` (all that can never start, in alphabetical order).', 'Các phần chờ nhau thành vòng: `ValueError` với chữ `circle: a, b` (mọi phần không bao giờ bắt đầu được, theo bảng chữ cái).']],
+    yeu: [['Each part comes into the **earliest** group in which everything it needs is finished. The names in a group are in alphabetical order.', 'Mỗi phần nằm ở nhóm **sớm nhất** mà mọi thứ nó cần đã xong. Trong nhóm, các tên xếp theo bảng chữ cái.'], ['A part needs something that does not exist: `ValueError` with the text `unknown part: x` (only the first one in alphabetical order). Check this first, before looking for circles.', 'Phần nào cần một thứ không tồn tại: `ValueError` với chữ `unknown part: x` (chỉ cái đầu tiên theo bảng chữ cái). Kiểm điều này trước, rồi mới tìm vòng.'], ['Parts wait for each other in a circle: `ValueError` with the text `circle: a, b` (all that can never start, in alphabetical order).', 'Các phần chờ nhau thành vòng: `ValueError` với chữ `circle: a, b` (mọi phần không bao giờ bắt đầu được, theo bảng chữ cái).']],
     dau: `def waves(parts):
     pass
 `,
@@ -32,6 +32,9 @@ export default modun('agt-5-2-orchestrator', '5.2 Dividing the work', [
       ['waves({"pay": ["approve"], "look": []})', ['a part that nobody does', 'một phần không ai làm'], { nem: 'ValueError', chua: 'unknown part: approve' }],
       ['waves({"a": ["b"], "b": ["a"], "c": []})', ['two wait for each other', 'hai bên chờ nhau'], { nem: 'ValueError', chua: 'circle: a, b' }],
       ['waves({"a": ["b"], "b": ["a"], "c": ["a"], "d": []})', ['whoever waits for a circle can never start either', 'ai chờ một cái vòng thì cũng không bao giờ bắt đầu được'], { nem: 'ValueError', chua: 'circle: a, b, c' }],
+      ['waves({"b": ["y"], "a": ["x", "z"]})', ['three unknown ones: name the first', 'ba cái lạ: nêu cái đầu tiên'], { nem: 'ValueError', chua: '^unknown part: x$' }],
+      ['waves({"b": ["a"], "a": ["b"]})', ['the circle in alphabetical order', 'cái vòng theo bảng chữ cái'], { nem: 'ValueError', chua: '^circle: a, b$' }],
+      ['waves({"b": ["a"], "a": ["b", "q"]})', ['an unknown part and a circle: the unknown part comes first', 'vừa có cái lạ vừa có vòng: báo cái lạ trước'], { nem: 'ValueError', chua: '^unknown part: q$' }],
       ['waves({"a": ["a"]})', ['waiting for itself', 'tự chờ chính mình'], { nem: 'ValueError', chua: 'circle: a' }],
     ], an: 2,
     goiY: [['Again and again: who is not finished, and needs only finished ones?', 'Lặp đi lặp lại: ai chưa xong, và chỉ cần những phần đã xong?'], ['`set(needs) <= done` asks whether all needs are finished.', '`set(needs) <= done` hỏi xem mọi thứ nó cần đã xong chưa.']],
@@ -70,6 +73,18 @@ export default modun('agt-5-2-orchestrator', '5.2 Dividing the work', [
         ready = sorted(n for n, v in parts.items() if n not in done and set(v) & set(parts) <= done)
         if not ready:
             raise ValueError("circle: " + ", ".join(sorted(set(parts) - done)))
+        groups.append(ready)
+        done |= set(ready)
+    return groups
+`], ['in hết các tên lạ', `def waves(parts):
+    unknown = {n for v in parts.values() for n in v} - set(parts)
+    if unknown:
+        raise ValueError("unknown part: " + ", ".join(sorted(unknown)))
+    done, groups = set(), []
+    while len(done) < len(parts):
+        ready = sorted(n for n, v in parts.items() if n not in done and set(v) <= done)
+        if not ready:
+            raise ValueError("circle: " + ", ".join(n for n in parts if n not in done))
         groups.append(ready)
         done |= set(ready)
     return groups

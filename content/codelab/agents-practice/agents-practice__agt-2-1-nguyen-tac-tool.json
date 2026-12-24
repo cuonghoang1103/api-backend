@@ -119,6 +119,33 @@
               "vi": "có ví dụ là có nói thêm"
             },
             "goi": "silent({\"code\": \"code: SM-1001\"})",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a capital letter in the name",
+              "vi": "chữ hoa ở trong tên"
+            },
+            "goi": "silent({\"Code\": \"the code\"})",
+            "mongDoi": "['Code']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "signs at both ends",
+              "vi": "dấu câu ở cả hai đầu"
+            },
+            "goi": "silent({\"depot\": \":the depot;\"})",
+            "mongDoi": "['depot']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a part of the name is not the name",
+              "vi": "một phần của tên thì chưa phải là tên"
+            },
+            "goi": "silent({\"part\": \"the art\"})",
             "mongDoi": "[]",
             "an": true
           },

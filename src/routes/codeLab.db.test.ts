@@ -66,7 +66,7 @@ describe('Code Lab đợt 1 (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const json = (await res.json().catch(() => ({}))) as any;
-    return { status: res.status, data: json.data, headers: res.headers };
+    return { status: res.status, data: json.data, headers: res.headers, body: json };
   }
 
   let modSeq = 0;
@@ -407,5 +407,29 @@ describe('Code Lab đợt 1 (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL
     const s2 = await loiGiaiApi(user);
     assert.equal(s2.status, 200);
     assert.equal(s2.body.data.solutionCodeJson[0].code, 'lời giải bước này');
+  });
+
+  it('đề máy sinh còn lời tự nói hoặc số sai: từ chối cả lượt, nói rõ đề nào, chỗ nào, chưa ghi đề nào', async () => {
+    // các lối ghi đọc vai trò từ CSDL (requireRole), không tin vai trò trong token
+    const vai = await prisma.role.findFirst({ where: { name: { in: ['ROLE_ADMIN', 'ADMIN'] } } }) ?? await prisma.role.create({ data: { name: 'ROLE_ADMIN' } });
+    await prisma.userRole.create({ data: { userId: admin.id, roleId: vai.id } });
+    const mod = await mkModule(ids.pubTrack, `${tag}-soat-chu`);
+    const de = (title: string, output: string, explanation: string) => ({ title: `${tag} ${title}`, problemHtml: '<p>p</p>', examples: [{ input: '1 2', output, explanation }], hints: ['a', 'b'] });
+    const tot = de('tot', '3', '1 + 2 = 3'); const thoai = de('thoai', '3', '1 + 2 = 4. Wait, let me recalculate: 3.'); const so = de('so', '4', '1 + 2 = 4');
+    const soDe = () => prisma.codeExercise.count({ where: { moduleId: mod.id } });
+
+    const hong = await call(admin, '/admin/ai/exercises/commit', 'POST', { moduleId: mod.id, exercises: [tot, thoai, so] });
+    assert.equal(hong.status, 400); assert.equal(hong.body.code, 'CODELAB_LOI_CHU');
+    assert.match(hong.body.message, new RegExp(`Đề 2 "${tag} thoai": .*examples 1\\.explanation.*Wait`)); assert.match(hong.body.message, new RegExp(`Đề 3 "${tag} so": ví dụ 1: phép tính`));
+    assert.doesNotMatch(hong.body.message, new RegExp(`"${tag} tot"`)); assert.equal(await soDe(), 0);
+
+    const xong = await call(admin, '/admin/ai/exercises/commit', 'POST', { moduleId: mod.id, exercises: [tot] });
+    assert.equal(xong.status, 201); assert.equal(xong.data.created, 1); assert.equal(await soDe(), 1);
+
+    // hai lối ghi khác của trang admin: "Edit first" và nhập hàng loạt
+    const tay = { moduleId: mod.id, title: `${tag} tay`, hintsJson: ['Hmm, wait, let me think'] };
+    assert.equal((await call(admin, '/exercises', 'POST', tay)).status, 400);
+    assert.equal((await call(admin, '/bulk-import', 'POST', { defaultModuleId: mod.id, exercises: [tay] })).status, 400);
+    assert.equal(await soDe(), 1);
   });
 });

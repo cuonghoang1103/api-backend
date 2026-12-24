@@ -5,7 +5,7 @@ import sys
 
 NHA = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(NHA))
-from khung import DE  # noqa: E402
+from khung import CHO, DE  # noqa: E402
 
 for tep in sorted(NHA.glob("dot*.py")):
     importlib.import_module(tep.stem)
@@ -42,7 +42,11 @@ for ma, ham in DE.items():
                 assert not callable(ham().get(o)), f"{ma} {o}: khong thay doan can sua"
                 theo.pop(khoa, None)
                 continue
-            theo[khoa] = {"track": track, "slug": slug, **({"viDu": vd} if vd else {}), **({"goiY" if truong == "hintsJson" else "maMau": thu} if thu else {}), "truong": truong, "cu": cu, "moi": moi}
+            truoc = theo.get(khoa, {})
+            # Bản trước của ta có thể đã lên web: nhận cả nó làm chữ cũ.
+            khac = truoc.get("cuKhac", []) + ([truoc["moi"]] if truoc and truoc["moi"] != moi else [])
+            theo[khoa] = {"track": track, "slug": slug, **({"viDu": vd} if vd else {}), **({"goiY" if truong == "hintsJson" else "maMau": thu} if thu else {}), "truong": truong, "cu": cu,
+                          **({"cuKhac": khac} if khac else {}), "moi": moi, **({"cho": CHO[ma]} if ma in CHO else {})}
             continue
         if callable(moi) and khoa in theo:
             moi = moi(theo[khoa]["cu"])

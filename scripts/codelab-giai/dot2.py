@@ -2,7 +2,7 @@
 from datetime import date, timedelta
 from itertools import combinations
 
-from khung import de
+from khung import de, thay
 
 
 @de("data-structures-algorithms/select-scientific-instruments-for-space-probe")
@@ -56,7 +56,8 @@ def _():
 
 @de("data-structures-algorithms/verify-bipartite-property-in-social-network-groupings")
 def _():
-    return {"2.explanation": "Users 0, 1 and 2 form a triangle. Give user 0 color A. User 1 is a friend of 0, so it must be B. User 2 is a friend of 1, so it must be A. "
+    return {"constraints": thay(("Self-loops and duplicate edges may exist but do not affect bipartiteness.", "Duplicate edges may exist and change nothing. A self-loop (u u) may exist too, and it makes the graph NOT BIPARTITE.")),
+            "2.explanation": "Users 0, 1 and 2 form a triangle. Give user 0 color A. User 1 is a friend of 0, so it must be B. User 2 is a friend of 1, so it must be A. "
                              "But the edge 2-0 then joins two users of color A, a conflict. A cycle of length 3 is odd, hence the graph is not bipartite."}
 
 
@@ -159,18 +160,19 @@ def _():
     def giai(ten, moc, het):
         mo = moc + timedelta(60)
         if (het - nay).days < 60:
-            return f"DOMAIN: {ten} | ELIGIBLE: NO | Transfer blocked: expires in {(het - nay).days} days, less than 60"
+            mo = max(mo, het + timedelta(60))
         if mo > nay:
             return f"DOMAIN: {ten} | ELIGIBLE: NO | Wait {(mo - nay).days} days until {mo}"
         return f"DOMAIN: {ten} | ELIGIBLE: YES | Transfer eligible. Estimated completion: {nay + timedelta(6)}"
     assert giai("example.com", date(2023, 1, 1), date(2025, 1, 1)).endswith("YES | Transfer eligible. Estimated completion: 2024-06-21")
     b, c, e = giai("oldsite.org", date(2024, 5, 1), date(2024, 12, 1)), giai("expiring.net", date(2023, 1, 15), date(2024, 7, 1)), giai("newdomain.io", date(2024, 5, 20), date(2026, 5, 20))
-    assert "Wait 15 days until 2024-06-30" in b and "in 16 days" in c and "Wait 34 days until 2024-07-19" in e
+    assert "Wait 15 days until 2024-06-30" in b and "Wait 76 days until 2024-08-30" in c and "Wait 34 days until 2024-07-19" in e
     return {
+        "problemHtml": thay(("<strong>cannot transfer</strong> within 60 days of an intended expiration date.", "<strong>cannot transfer</strong> within 60 days of an intended expiration date. If the expiration is less than 60 days away, the domain must wait until 60 days after the expiration date.")),
         "2.input": "oldsite.org|2023-05-01|2024-05-01|2024-12-01|YES", "2.output": b,
         "2.explanation": "The last transfer was on May 1, 2024, and 60 days later is June 30, 2024. That is 15 days after June 15. The expiration in December is more than 60 days away, so it does not block anything.",
         "3.output": c,
-        "3.explanation": "The last transfer in January 2023 is more than 60 days ago. But the domain expires on July 1, only 16 days after June 15, and a domain cannot transfer within 60 days of its expiration.",
+        "3.explanation": "The last transfer in January 2023 is more than 60 days ago. But the domain expires on July 1, only 16 days after June 15, so it must wait until 60 days after the expiration: July 1 + 60 days = August 30, which is 76 days after June 15.",
         "4.output": e,
         "4.explanation": "The domain was never transferred, so the 60 days count from the registration date: May 20 + 60 days = July 19, which is 34 days after June 15.",
     }
@@ -179,6 +181,10 @@ def _():
 @de("domains-dns-tls/debug-dmarc-alignment-failures-in-multi-domain-email-architectures")
 def _():
     return {
+        "constraints": thay(("- Organizational domain calculation matters: sub.example.com is its own organizational domain, example.com is the org domain for subdomains\n- When fo=1, DMARC passes if ANY mechanism passes with alignment\n- DKIM d= domain must exactly match or be a subdomain of From domain for alignment",
+                             "- Organizational domain: example.com is the organizational domain of itself and of all its subdomains, such as sub.example.com\n- Relaxed alignment: the two domains have the same organizational domain. Strict alignment: the two domains are identical\n"
+                             "- DMARC passes if at least one mechanism passes and is aligned. The fo tag only chooses when failure reports are sent, it does not change the result\n- DKIM alignment compares the d= domain with the From domain")),
+        "goiY.4": "DMARC passes if EITHER aligned SPF OR aligned DKIM passes, even if the other mechanism fails. The fo tag does not take part in this decision: it only tells receivers when to send a failure report.",
         "2.output": "Case 0: SPF=pass DKIM=pass DMARC=fail - Both checks pass for thirdparty.com, but neither SPF nor DKIM is aligned with example.com",
         "2.explanation": "SPF and DKIM both pass, but for the domain thirdparty.com. The From domain is example.com. Relaxed alignment only accepts domains that share the same organizational domain, and thirdparty.com does not, "
                          "so neither mechanism is aligned. DMARC needs at least one aligned pass, so it fails.",
@@ -190,9 +196,9 @@ def _():
     luc, tuoi, cu, d = 1000, 3600, 1800, 5
     ra, xong = [], None
     for i, t in enumerate((1050, 4700, 4702, 4710), 1):
-        if t <= luc + tuoi:
+        if t < luc + tuoi:
             k = "FRESH"
-        elif t > luc + tuoi + cu:
+        elif t >= luc + tuoi + cu:
             k = "MISS blocking"
         elif xong is None:
             k, xong = "STALE revalidationStarted", t + d
@@ -200,6 +206,8 @@ def _():
             k = "STALE revalidating" if t < xong else "STALE revalidated"
         ra.append(f"Request {i}: {k}")
     return {
+        "constraints": thay(("- Only one revalidation can be in progress at a time", "- Only one revalidation can be in progress at a time\n- The two boundaries never move: they are always counted from cachedAt, even after a revalidation finishes. "
+                             "A request exactly at cachedAt + maxAge is STALE, a request exactly at cachedAt + maxAge + swrValue is MISS\n- A finished revalidation is reported once: the first STALE request after it prints \"revalidated\". The next STALE request starts a new revalidation")),
         "1.input": "1000 3600 1800\n5\n4\n1050\n4700\n4702\n4710", "1.output": "\n".join(ra),
         "1.explanation": "The resource is cached at t=1000. It is fresh until 1000 + 3600 = 4600 and may be served stale until 4600 + 1800 = 6400.\n\nRequest 1 (t=1050): before 4600 → FRESH.\n"
                          "Request 2 (t=4700): inside the stale window and nothing is running → STALE, and a revalidation starts. It ends at 4700 + 5 = 4705.\nRequest 3 (t=4702): the revalidation is still running → STALE revalidating.\n"
@@ -298,10 +306,13 @@ def _():
 
 @de("graphql/implement-field-weighted-query-cost-scoring")
 def _():
-    a, b = 1 + 3 * 5 + 1, 1 + 2 + 1
+    a, b = 1 + 3 * 5 + 1 * 5, 1 + 2 + 1
+    assert 1 + 1 + 2 + 3 * 5 + 1 * 5 + 2 * 5 == 34      # đúng như số ghi sẵn trong mã mẫu của đề
     return {
+        "problemHtml": thay(("<li><strong>List fields with limit arguments</strong>: Base cost multiplied by the limit value</li>",
+                             "<li><strong>List fields with limit arguments</strong>: Base cost multiplied by the limit value. The subfields selected inside the list are read once per item, so their cost is multiplied by the same limit</li>")),
         "2.output": str(a),
-        "2.explanation": f"users costs 1. posts costs 3 and has limit 5, so it counts 3*5 = 15. Only the list field itself is multiplied by the limit, so title adds 1. Total: 1 + 15 + 1 = {a}.",
+        "2.explanation": f"users costs 1. posts costs 3 and has limit 5, so it counts 3*5 = 15. title costs 1 and is read once for each of the 5 posts, so it adds 1*5 = 5. Total: 1 + 15 + 5 = {a}.",
         "3.output": str(b),
         "3.explanation": f"users: 1 + friends: 2 + friends.name: 1 = {b} total. The cost map also lists User.name, but this query does not ask for it.",
     }

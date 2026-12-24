@@ -395,7 +395,7 @@ function AiPanel({ track, selectedModule, onRoadmapDone, onExercisesReady, onCom
       toast.success(`Saved ${res.data.data.created} exercise(s)`);
       setProposals([]);
       onCommitted();
-    } catch (e: any) { toast.error(e?.response?.data?.message || 'Save failed'); } finally { setBusy(null); }
+    } catch (e: any) { toast.error(e?.response?.data?.message || 'Save failed', { duration: 15000, style: { whiteSpace: 'pre-line', maxWidth: 560 } }); } finally { setBusy(null); }
   };
 
   return (

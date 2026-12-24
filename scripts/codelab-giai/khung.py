@@ -6,17 +6,34 @@ content/codelab/_sua-vi-du.json, nên người soát chỉ cần đọc hàm, kh
     python3 scripts/codelab-giai/chay.py          # tính lại, so với _sua-vi-du.json
     python3 scripts/codelab-giai/chay.py --ghi <web.json>   # thêm mục mới; web.json = ví dụ đang có trên web
 """
+import pathlib
+
 DE = {}
+CHO = {}
+VIET_LAI = pathlib.Path(__file__).resolve().parent / "viet-lai"
 
 
-def de(ma):
-    """Đăng ký một đề "track/slug". Hàm trả {ô: chữ mới}; ô viết "2.output", "1.explanation" hoặc tên cột ("outputSpec"),
+def de(ma, cho=None):
+    """`cho` = lý do còn chờ người quyết: mục vẫn nằm trong danh sách nhưng script vá bỏ qua.
+    Đăng ký một đề "track/slug". Hàm trả {ô: chữ mới}; ô viết "2.output", "1.explanation" hoặc tên cột ("outputSpec"),
     "goiY.2" = gợi ý thứ hai, "maMau.1" = tệp mã mẫu thứ nhất. Chữ mới có thể là một hàm nhận chữ cũ (sửa một đoạn trong tệp dài)."""
     def gan(ham):
         assert ma not in DE, ma
         DE[ma] = ham
+        if cho:
+            CHO[ma] = cho
         return ham
     return gan
+
+
+def thay(*cap):
+    """Sửa vài đoạn trong một cột dài. Mỗi đoạn cũ phải có đúng một lần, không thì dừng."""
+    def sua(cu):
+        for a, b in cap:
+            assert cu.count(a) == 1, (cu.count(a), a)
+            cu = cu.replace(a, b)
+        return cu
+    return sua
 
 
 def tien(x, le=2):

@@ -11,7 +11,8 @@ import { GiuDauCau, laCauLoiTraLoiTuDo, laLoiTienHoacKhoa } from '../llm/cauLoiC
 import { ghiGwaiHong, ghiPhucVu } from '../llm/soPhucVu.js';
 import { logger } from '../../utils/logger.js';
 import { tienCuaLuot } from './giaCong.js';
-import { matTen, modelHoOpenAi, veHangKhac } from './hangKhac.js';
+import { canCuTen, CAU_DUNG_GIUA, GiuTen, LOI_VIET_TIEP, matTen, modelHoOpenAi, noiMau, veHangKhac } from './hangKhac.js';
+import { laHoiGocGac } from './giuDanhTinh.js';
 import { cauCuaNguoiHoi, LocRa } from './locRa.js';
 
 export type Cong = 'gwai' | 'modelapi';
@@ -160,7 +161,8 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
  */
 export async function* chayChuoi(ds0: readonly Diem[], o0: YeuCauChay, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): AsyncGenerator<string, boolean, unknown> {
   const cauHoi = o0.cauHoi ?? cauCuoi(o0.messages); const truoc = o0.truoc ?? (typeof o0.messages === 'function' ? [] : cauCuaNguoiHoi(o0.messages.slice(0, -1) as never));
-  const hang = veHangKhac(cauHoi, truoc); const ds = hang.openAi ? diemHoOpenAi(ds0) : ds0; const so = new SoTien(o0.khiXong); const o = hang.con.length ? { ...o0, khiXong: so.nhan } : o0;
+  const hang = veHangKhac(cauHoi, truoc); const ds = hang.openAi ? diemHoOpenAi(ds0) : ds0; const so = new SoTien(o0.khiXong); const o = { ...o0, khiXong: so.nhan };
+  const canCu = hang.openAi || laHoiGocGac(cauHoi) ? null : canCuTen(o.system, [cauHoi, ...truoc]);
   const daThu = new Set<Diem>(); let nhap: string | null = null; const hetCho = Date.now() + CHO_429_MS; const loc0 = () => new LocRa(o.system, cauHoi, truoc);
   try {
     for (let i = 0; i <= ds.length; i++) {
@@ -171,16 +173,24 @@ export async function* chayChuoi(ds0: readonly Diem[], o0: YeuCauChay, khiLui?: 
         await cho(toi - Date.now() + 50, o.signal); daThu.clear(); i = -1; continue;
       }
       const d = ds[i]!; if (daThu.has(d) || !diemDungDuoc(d)) continue;
-      let n = 0; let giu = ''; let doi = hang.con.length > 0; const loc = loc0();
+      let ten: GiuTen | null = null; let n = 0; let giu = ''; let doi = hang.con.length > 0; const loc = loc0();
       let luong: AsyncGenerator<string, void, unknown> = chayDiem(d, o); let dau: IteratorResult<string, void> | null = null; let dung = d;
       try {
         const ke = o.duaSauMs ? ds.slice(i + 1).find((x) => !daThu.has(x) && diemDungDuoc(x) && nhom(x) !== nhom(d)) : undefined;
         if (ke) { const t = await dua(d, ke, o, () => { daThu.add(ke); }, khiLui); luong = t.luong; dau = t.dau; dung = t.diem; }
+        ten = dung.model.startsWith('claude-') ? new GiuTen(canCu) : null;
         const con = () => ds.slice(i + 1).some((x) => !daThu.has(x) && diemDungDuoc(x));
         for (let r = dau ?? await luong.next(); !r.done; r = await luong.next()) {
-          let chu = r.value;
+          let chu = r.value; if (ten) { chu = ten.day(chu); if (!chu && !ten.vuong) continue; }
           if (doi) { giu += chu; if (matTen(hang.con, giu) && giu.length < GIU_TEN && nhap === null) continue; doi = false; chu = giu; } // chờ thấy đúng tên hãng được hỏi rồi mới nhả
           n += chu.length; const x = loc.day(chu); if (x) yield x;
+          if (ten?.vuong) break;
+        }
+        const duoi = ten?.xong(); if (duoi) { n += duoi.length; const x = loc.day(duoi); if (x) yield x; }
+        if (ten?.vuong) {
+          // Tên hãng mà người hỏi không nhắc, dữ kiện cũng không có: nhiều khả năng đã bị đổi ⇒ model GPT viết lại (hoặc viết nốt) trước khi người đọc thấy.
+          await luong.return?.().catch(() => {}); so.bo(); khiLui?.(dung, new Error('câu trả lời nêu tên hãng mà người hỏi không nhắc'), 0);
+          return yield* vietBangGpt(diemHoOpenAi(ds0), o, ten.daNha, loc, khiLui);
         }
         if (doi) {
           if (nhap === null && con()) { nhap = giu; so.bo(); khiLui?.(dung, new Error('hỏi về hãng khác mà câu trả lời không còn tên đó'), 0); continue; }
@@ -188,7 +198,7 @@ export async function* chayChuoi(ds0: readonly Diem[], o0: YeuCauChay, khiLui?: 
         }
         const c = loc.xong(); if (c) yield c; return true;
       } catch (e) {
-        const c = n && !o.signal?.aborted ? loc.xong() : ''; if (c) yield c;
+        const du = n && !o.signal?.aborted ? (ten as GiuTen | null)?.xong() ?? '' : ''; const c = n && !o.signal?.aborted ? loc.day(du) + loc.xong() : ''; if (c) yield c;
         if (o.signal?.aborted) return n > 0;
         khiLui?.(dung, e, n);
         if (n) return true;
@@ -197,6 +207,16 @@ export async function* chayChuoi(ds0: readonly Diem[], o0: YeuCauChay, khiLui?: 
     if (nhap === null) return false;
     const loc = loc0(); const x = loc.day(nhap) + loc.xong(); if (x) yield x; return true; // gọi lại cũng không được: câu đầu vẫn hơn không có gì
   } finally { so.chot(); }
+}
+/** Model GPT trả lời thay, nối vào phần đã hiện (nếu có). Cả nhóm hỏng: chưa hiện gì ⇒ `false`; đã hiện dở ⇒ khép lại bằng một câu nói thật. */
+async function* vietBangGpt(ds: readonly Diem[], o: YeuCauChay, daNha: string, loc: LocRa, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): AsyncGenerator<string, boolean, unknown> {
+  const goc = async (d: Diem): Promise<TinChat[]> => (typeof o.messages === 'function' ? await o.messages(d) : o.messages);
+  const y: YeuCauChay = daNha.trim() ? { ...o, messages: async (d) => [...await goc(d), { role: 'assistant', content: daNha }, { role: 'user', content: LOI_VIET_TIEP }] } : o;
+  for (const d of ds) {
+    if (o.signal?.aborted) return !!daNha; if (!diemDungDuoc(d)) continue; let n = 0;
+    try { for await (const t of chayDiem(d, y)) { const x = loc.day(n || !daNha ? t : noiMau(daNha, t)); n += t.length; if (x) yield x; } const c = loc.xong(); if (c) yield c; return true; } catch (e) { if (o.signal?.aborted) return !!daNha || n > 0; khiLui?.(d, e, n); if (n) { const c = loc.xong(); if (c) yield c; return true; } }
+  }
+  if (!daNha.trim()) return false; const c = loc.day(` ${CAU_DUNG_GIUA[/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịọỏốồổỗộớờởỡợụủứừửữự]/i.test(daNha) ? 'vi' : 'en']}`) + loc.xong(); if (c) yield c; return true;
 }
 /** Câu nhắc họ OpenAI: bỏ hẳn chuỗi của bậc, chỉ dùng model GPT trên modelapi (mọi model Claude ở cả hai cổng đều đổi tên họ OpenAI). THUẦN. */
 export const diemHoOpenAi = (ds: readonly Diem[]): Diem[] => { const muc = ds.find((d) => d.muc)?.muc; return modelHoOpenAi().map((model): Diem => ({ cong: 'modelapi', model, choChuDauMs: 60_000, ...(muc ? { muc } : {}) })); };

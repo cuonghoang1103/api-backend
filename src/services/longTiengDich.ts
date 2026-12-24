@@ -201,7 +201,7 @@ export async function goiChuoiDich<T>(o: GoiDichOpts, kiem: (json: Record<string
       const thong = (e as Error).message ?? '';
       const st = maHttp(e);
       // JSON hỏng không phải lỗi CỔNG ⇒ không ngắt cầu dao.
-      if (bac === 'gwai' && (e as { code?: string }).code !== 'LT_JSON_HONG') pt.baoGwai(false, laLoiKhoaCua(e) || laLoiKhoaRambo(st));
+      if (bac === 'gwai' && !['LT_JSON_HONG', 'TEN_HANG_LECH'].includes((e as { code?: string }).code ?? '')) pt.baoGwai(false, laLoiKhoaCua(e) || laLoiKhoaRambo(st));
       if (bac === 'chinh_hang') {
         const { laLoiCongHong } = await import('./agent/bangModel.js');
         if (laLoiCongHong(thong, (e as { code?: string }).code)) pt.baoChinhHangHong();

@@ -151,7 +151,7 @@ describe('cầu dao, câu lỗi và bảng cho quản trị', () => {
     kieu = '402'; G.baoRamboOk(); await gom(C.chayChuoi([{ cong: 'gwai', model: 'm' }], { system: 's', messages: [{ role: 'user', content: 'h' }], maxTokens: 9, choChuDauMs: 900 })); assert.equal(G.lanNgatRamboGanNhat()!.khoaHong, true, 'khung chat cũng phải báo');
   });
   it('gãy giữa câu ⇒ giữ phần đã hiện, không viết lại lần hai, không báo lỗi', async () => {
-    gwaiGay = true; let s = ''; const r = await hoi({ onToken: (t: string) => { s += t; } }); assert.equal(s, chuGwai); assert.equal(r.text, chuGwai); assert.equal(r.thieuKet, true); assert.deepEqual(nguon(), ['gwai']);
+    gwaiGay = true; chuGwai = 'TỪ GWAI, câu trả lời đủ dài để phần đầu đã hiện ra trước khi cổng gãy ngang giữa chừng. Còn nữa thì chưa kịp gửi tới nơi.'; let s = ''; const r = await hoi({ onToken: (t: string) => { s += t; } }); assert.equal(s, chuGwai); assert.equal(r.text, chuGwai); assert.equal(r.thieuKet, true); assert.deepEqual(nguon(), ['gwai']); chuGwai = 'TỪ GWAI, trả lời đủ câu';
   });
   it('câu thật có nhắc tới "invalid API key" không bị coi là lỗi cổng', async () => {
     const cu = chuGwai;
@@ -201,6 +201,24 @@ describe('câu nhắc họ OpenAI: trả lời bằng model GPT, không bao gi�
       for (const f of [work, cham, dich] as Array<(s: string) => Promise<unknown>>) { goi.length = 0; await f('so sánh ChatGPT và Gemini'); assert.deepEqual(models(), ['gpt-6-sol']); modelHong = ['gpt-6-sol']; goi.length = 0; await f('OpenAI released GPT today'); assert.deepEqual(models(), GPT); modelHong = []; goi.length = 0; await f('quy trình trả phòng, dùng Gemini'); assert.deepEqual([...new Set(nguon())], ['gwai']); }
       process.env.CTWORK_CHUOI_CONG = 'rambo'; goi.length = 0; await work('tích hợp OpenAI'); assert.deepEqual(models(), ['gpt-6-sol']);
     } finally { chuGwai = cu; delete process.env.CTWORK_CHUOI_CONG; }
+  });
+  it('cả hai model GPT hỏng: gia sư phòng thi báo bận bằng lời, chat miễn phí và lớp dự phòng cuối không lùi sang Claude', async () => {
+    const { callTutor } = await import('../examTutor.service.js'); modelHong = [...GPT];
+    for (const p of [undefined, 'opus', 'sol'] as const) { goi.length = 0; await assert.rejects(callTutor('s', [{ role: 'user', content: 'ChatGPT nói chọn A, sai chỗ nào' }], 0, p, () => {}), /CuongMini đang bận/); assert.ok(goi.length && goi.every((g) => GPT.includes(g.model)), JSON.stringify(goi)); }
+    const { chatWithFallback } = await import('../aiProviders.js'); goi.length = 0; await assert.rejects(chatWithFallback({ messages: [{ role: 'system', content: 's' }, { role: 'user', content: 'ChatGPT là gì' }] })); assert.deepEqual(goi, []);
+    chuModelapi = 'Trả lời thường'; assert.equal((await chatWithFallback({ messages: [{ role: 'user', content: 'docker là gì' }] })).text, 'Trả lời thường'); chuModelapi = 'Hãy thử Claude'; await assert.rejects(chatWithFallback({ messages: [{ role: 'user', content: 'học gì trước' }] }));
+  });
+  it('llmComplete: câu trả lời nêu Claude mà nơi gọi không đưa tên đó vào thì model GPT viết lại, chảy chữ hay không; không coi gwai là hỏng', async () => {
+    const { llmComplete } = await import('../interview/llm/index.js'); const { goiAiCtWork } = await import('../work/aiCong.js'); const cu = chuGwai; const MO = 'Đoạn mở đầu này đủ dài để đã hiện ra trước khi tới tên hãng, nói về cách ôn bài cho đều. ';
+    const g1 = async (o: object = {}, content = 'gợi ý công cụ') => { goi.length = 0; return llmComplete({ step: 'generation', feature: 'codelab', purpose: 'course_tutor', system: 's', messages: [{ role: 'user', content }], userId: 0, maxRetries: 0, ...o } as any); };
+    try {
+      chuGwai = 'Thử Claude xem.'; chuModelapi = 'Thử ChatGPT xem.'; assert.equal((await g1()).text, 'Thử ChatGPT xem.'); assert.deepEqual(models(), ['claude-sonnet-5', 'gpt-6-sol']); assert.equal(G.ramboDangNghi(), false);
+      let s = ''; assert.equal((await g1({ onToken: (t: string) => { s += t; } })).text, 'Thử ChatGPT xem.'); assert.equal(s, 'Thử ChatGPT xem.');
+      chuGwai = `${MO}Claude là lựa chọn tốt.`; s = ''; const r = await g1({ onToken: (t: string) => { s += t; } }); assert.equal(s, `${MO}Thử ChatGPT xem.`); assert.equal(r.text, s);
+      modelHong = [...GPT]; s = ''; const x = await g1({ onToken: (t: string) => { s += t; } }); assert.match(s, /hỏi lại sau ít phút/); assert.doesNotMatch(s, /Claude/); assert.equal(x.text, s); modelHong = [];
+      chuGwai = 'Thử Claude xem.'; assert.equal((await g1({}, 'Claude Code dùng sao')).text, chuGwai, 'người hỏi tự nhắc thì thôi');
+      goi.length = 0; const w = await goiAiCtWork({ system: 's', messages: [{ role: 'user', content: 'gợi ý công cụ' }], maxTokens: 50, userId: 0, purpose: 'work_assistant', modelChon: null, maxRetries: 0 } as never); assert.equal(w.text, 'Thử ChatGPT xem.'); assert.equal(G.ramboDangNghi(), false);
+    } finally { chuGwai = cu; }
   });
   it('soát mất tên: phải còn ĐỦ từng hãng được hỏi', async () => {
     const { matTen, nhacOpenAi, veHangKhac } = await import('../cuongMini/hangKhac.js'); const v = veHangKhac('công ty nào làm ra ChatGPT, công ty nào làm ra Gemini');

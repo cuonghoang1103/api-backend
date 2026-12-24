@@ -489,8 +489,15 @@ async function goiTutorChinhHang(
 /** Chờ chữ đầu tối đa bao lâu rồi chuyển cổng. */
 const choChuDau = (): number => Number(process.env.EXAM_TUTOR_CHO_CHU_MS) || 40_000;
 
-/** Xuất ra cho test chuỗi cổng (`llm/gwaiHong.test.ts`). */
-export async function callTutor(
+/** Mọi đường đều hỏng: người học đọc một câu nói rõ là đang bận, không phải mã lỗi của cổng. Xuất ra cho test chuỗi cổng (`llm/gwaiHong.test.ts`). */
+export async function callTutor(...ts: Parameters<typeof goiGiaSu>): ReturnType<typeof goiGiaSu> {
+  try { return await goiGiaSu(...ts); } catch (e) {
+    if (ts[6]?.aborted || (e as { statusCode?: number }).statusCode) throw e;
+    logger.error('gia sư phòng thi: mọi đường đều hỏng', { error: e instanceof Error ? e.message : String(e) });
+    throw new AppError('CuongMini đang bận, chưa trả lời được câu này. Bạn thử lại sau ít phút nhé.', 400, 'AI_DANG_BAN');
+  }
+}
+async function goiGiaSu(
   system: string,
   messages: TutorMessage[],
   userId: number,

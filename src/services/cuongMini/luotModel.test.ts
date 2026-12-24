@@ -13,7 +13,7 @@ const may = (cong: string) => http.createServer((q, r) => {
     if (k === '429') { r.writeHead(429, { 'retry-after': '30' }); r.end('{}'); return; }
     r.writeHead(200, { 'content-type': 'text/event-stream' }); const gui = (o: unknown) => r.write(`data: ${JSON.stringify(o)}\n\n`);
     if (k === 'im') { r.write(': ka\n\n'); return; }
-    const chu = `tra loi boi ${cong}:${j.model}`;
+    const chu = `tra loi boi ${cong}:${String(j.model).replace("claude-", "")}`;
     if (q.url!.endsWith('/messages')) {
       gui({ type: 'message_start', message: { usage: { input_tokens: 1000 } } }); if (k !== 'trong') gui({ type: 'content_block_delta', delta: { type: 'text_delta', text: chu } });
       gui({ type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 100 } });
@@ -88,7 +88,7 @@ test('đổi số bằng env', async () => { process.env.CUONGMINI_LUOT_MAX = '2
 const chat = async (o: any) => { const meta: any = {}; let s = ''; for await (const p of aiService.streamChat({ sessionId: 's', message: 'CCU là gì', choTimWeb: false, ...o }, meta)) if (typeof p === 'string') s += p; await nghi(); return { s, meta, qua: goi.map((g) => `${g.cong}:${g.model}`) }; };
 
 test('Max: gwai trả lời, trừ đúng một lượt và tính tiền vào ngăn', async () => {
-  const r = await chat({ userId: 1, model: 'cuongmini-max' }); assert.match(r.s, /gwai:claude-opus-5-5/); assert.equal(r.meta.effective, 'cuongmini-max'); assert.equal(r.meta.fellBack, false); assert.equal(r.meta.luot.con, 9); assert.equal(await con(1, 'cuongmini-max'), 9);
+  const r = await chat({ userId: 1, model: 'cuongmini-max' }); assert.match(r.s, /gwai:opus-5-5/); assert.equal(r.meta.effective, 'cuongmini-max'); assert.equal(r.meta.fellBack, false); assert.equal(r.meta.luot.con, 9); assert.equal(await con(1, 'cuongmini-max'), 9);
 });
 
 test('gwai hỏng: modelapi trả lời trong cùng lượt, vẫn là bậc đã chọn; lượt sau bỏ qua gwai', async () => {
@@ -98,7 +98,7 @@ test('gwai hỏng: modelapi trả lời trong cùng lượt, vẫn là bậc đ�
 
 test('cả bậc hỏng: 3.11 trả lời, báo đã lùi, không trừ lượt', async () => {
   kieu.gwai = 'loi'; kieu['modelapi:gpt-6-sol'] = 'loi'; const r = await chat({ userId: 1, model: 'cuongmini-pro-2' });
-  assert.match(r.s, /modelapi:claude-haiku-5-5/); assert.equal(r.meta.effective, 'cuongmini-3.11'); assert.equal(r.meta.fellBack, true); assert.equal(await con(1, 'cuongmini-pro-2'), 20);
+  assert.match(r.s, /modelapi:haiku-5-5/); assert.equal(r.meta.effective, 'cuongmini-3.11'); assert.equal(r.meta.fellBack, true); assert.equal(await con(1, 'cuongmini-pro-2'), 20);
 });
 
 test('bấm Dừng: trước chữ đầu không trừ; đã có chữ thì tính một câu', async () => {
@@ -114,9 +114,9 @@ test('modelapi báo quá nhanh: nhóm model đó nghỉ theo Retry-After, nhóm 
 });
 
 test('khách và tài khoản hết lượt ở app cũ: tự chạy 3.11, báo hạ bậc; ảnh ở 3.11 thì chạy Pro 2 và trừ lượt Pro 2', async () => {
-  const k = await chat({ model: 'cuongmini-max' }); assert.match(k.s, /claude-haiku-5-5/); assert.equal(k.meta.reason, 'pro_required'); assert.equal(k.meta.requested, 'cuongmini-max');
+  const k = await chat({ model: 'cuongmini-max' }); assert.match(k.s, /haiku-5-5/); assert.equal(k.meta.reason, 'pro_required'); assert.equal(k.meta.requested, 'cuongmini-max');
   goi.length = 0; const a = await chat({ userId: 1, model: 'cuongmini-3.11', images: [{ media_type: 'image/png', data: 'AA' }] }); assert.equal(a.meta.reason, 'nang_bac_tep'); assert.deepEqual(a.qua, ['gwai:claude-sonnet-5-5']); assert.equal(await con(1, 'cuongmini-pro-2'), 19); assert.match(JSON.stringify(goi[0]!.body.messages), /"type":"image"/);
   assert.equal((await moLuotChat(undefined, 'cuongmini-3.11', true)).tuChoi!.ma, 'MODEL_CAN_DANG_NHAP'); assert.equal((await moLuotChat(1, 'model-la', false)).bac, 'cuongmini-3.11');
 });
 
-test('3.11: ai cũng hỏi được, không đụng sổ lượt', async () => { for (const userId of [undefined, 1, 2, 3]) assert.match((await chat({ userId })).s, /claude-haiku-5-5/); assert.equal(await con(1, 'cuongmini-pro'), 20); });
+test('3.11: ai cũng hỏi được, không đụng sổ lượt', async () => { for (const userId of [undefined, 1, 2, 3]) assert.match((await chat({ userId })).s, /haiku-5-5/); assert.equal(await con(1, 'cuongmini-pro'), 20); });

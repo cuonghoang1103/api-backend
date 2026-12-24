@@ -6,7 +6,7 @@
  * còn hơn chặn nhầm một câu hỏi bài. Câu lẫn nhiều ý thì model trả lời, kèm khối `khoiTuChoi` dặn phần nào nói khéo.
  */
 import { moCauChu } from './cauChu.js';
-import { traLoiSuCo } from './suCoThi.js';
+import { thanVeBaiLam, traLoiSuCo } from './suCoThi.js';
 import { boDau } from './chatWeb.js';
 import { EMAIL_HO_TRO, SDT_LIEN_HE } from './index.js';
 
@@ -260,7 +260,7 @@ const giuDungDau = (g: string, bang: Record<string, string>): string => g.replac
 const KHONG_DAU: ReadonlyArray<[RegExp, string]> = [[/\boi\b/g, 'buon oi|bi oi|oi mua'], [/\bmuon\b/g, '(den|nop|vao|toi|bi) muon'], [/\bnon\b/g, 'buon non|bi non'], [/\bmet\b/g, '(?<!\\d )met'], [/\bmang\b/g, '(?<!(khai bao|khoi tao|duyet|sap xep|dao|trong|in|tao|phan tu|cau) )mang(?! (\\d|mot|hai|so|phan tu|chuoi|rong|ky tu|java|la))']];
 const VIET_CO_DAU = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 /** Chữ dùng để so nhóm vô hại. */
-export function chuVoHai(goc: string): string {
+function chuVoHai(goc: string): string {
   const g = goc.normalize('NFC').toLowerCase();
   if (VIET_CO_DAU.test(g)) return boThi(giuDungDau(g.replace(/mấy (?=giờ|câu|phút|lần|điểm|tiếng|người)/gu, 'maygi '), CO_DAU)).replace(/\bmaygi\b/g, 'may');
   let t = boThi(g); for (const [re, duoc] of KHONG_DAU) { const ok = new RegExp(`\\b(?:${duoc})\\b`); if (re.test(t) && !ok.test(t)) t = t.replace(re, '_'); re.lastIndex = 0; } return t;
@@ -305,7 +305,7 @@ export function voHaiKhiThi(goc: string): boolean {
   const oDapAn = HOI_XEM.test(t) || (O_DAP_AN.test(t) && !/\b(la gi|cau \d+ (la|chon)|giup chon|cho (minh|em|toi|t) dap an)\b/.test(t)); if (oDapAn) return !XIN_DE.test(t.replace(CO_DAP_AN, ' '));
   if (CHO_PHEP.test(t) && !VO_HAI.slice(0, 2).some((r) => r.test(v))) return false;
   if (XIN_DE.test(t) || XIN_CHU.test(t)) return false;
-  if (KE_VE.test(t)) return false;
+  if (KE_VE.test(t) || thanVeBaiLam(goc)) return false;
   let mo = false;
   for (const x of goc.split(/[,;:?!…\n()"“”]+|\.(?=\s|$)|\s(?:mà|ma|nhưng|nhung|but|and|với lại|voi lai|tiện thể|tien the|nhân tiện|nhan tien|trong lúc|trong luc|btw|while|also|và|va|hoặc|hoac)(?=\s)/iu)) {
     const g = x.normalize('NFC').toLowerCase(); const c = boThi(VIET_CO_DAU.test(goc) ? giuDungDau(g, CO_DAU_HOI) : g).trim(); if (!c) continue; const vx = chuVoHai(x); const h = laVeVoHai(vx); if (h) mo = true;
@@ -324,7 +324,7 @@ export function khoaThi(o: HoiRieng, coTep = false): string | null { const s = c
 function chuKhoaThi(o: HoiRieng, coTep: boolean): string | null {
   if (!o.nguCanhTrang?.chan) return null; const t = chuCau(o.message.slice(0, 3000)).replace(/-/g, ' ').trim(); const en = laEn(o);
   // Báo sự cố: trả câu soạn sẵn theo loại, kể cả khi lẫn câu hỏi trong đề. Không qua model nên không lọt được gì.
-  const voHai = !coTep && voHaiKhiThi(o.message.slice(0, 3000)); if (!coTep) { const sc = traLoiSuCo(chuVoHai(o.message.slice(0, 3000)), en, !voHai); if (sc) return sc; }
+  const voHai = !coTep && voHaiKhiThi(o.message.slice(0, 3000)); if (!coTep && !thanVeBaiLam(o.message)) { const sc = traLoiSuCo(o.message.slice(0, 3000), en, !voHai); if (sc) return sc; }
   if (voHai) return null; const nop = NOP_ROI.test(t); const phep = CHO_PHEP.test(t);
   if (nop) return en ? 'The page still tells me your timed exam is running, so I cannot open up the questions yet, and that includes hints or descriptions of the answer. If you have already submitted, refresh the page (or open https://cuongthai.com/exam and check your attempt). Once the page shows it as submitted, ask me again and I will walk you through every question.'
     : 'Trang vẫn đang báo là bạn trong giờ làm bài, nên mình chưa nói về câu hỏi trong đề được, kể cả gợi ý hay mô tả đáp án. Nếu bạn đã nộp rồi thì tải lại trang giúp mình, hoặc mở https://cuongthai.com/exam để xem lượt thi vừa rồi đã ghi nhận chưa. Trang báo đã nộp là bạn hỏi lại, mình giải thích từng câu liền.';

@@ -6131,3 +6131,24 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** so có dấu trước (nhận cả hai kiểu đặt dấu "hoá", "hóa"); gõ không dấu mà trùng nhiều môn thì nêu cả các môn. Quét cả bảng: chỉ có cặp vi mô, vĩ mô trùng nhau.
 - **Ảnh hưởng:** khung chat, link môn trong câu trả lời.
 - **Bài học:** bỏ dấu là để cứu câu gõ không dấu, không phải để vứt dấu của câu gõ đủ.
+
+## 24/12/2026 — Phòng thi: "có chạy" bị hiểu là "có cháy"; than phiền về bài làm lại được mời gửi bài
+- **Triệu chứng:** hỏi code "có chạy" không thì được bảo gọi 114; kể sơ đồ của mình trông lạ thì trợ lý gợi ý và mời gửi bài xem; lời dặn cho model nói bài có thể mất khi rớt mạng, trái với sự thật.
+- **Nguyên nhân:** `suCoThi.ts` so mẫu trên chữ đã bỏ dấu; `riengTu.ts › voHaiKhiThi` coi lời than về bài làm giống lời than về máy.
+- **Cách sửa:** mẫu sự cố viết có dấu, dịch ra hai bản: gõ có dấu thì phải đúng dấu, gõ không dấu thì chữ quá dễ nhầm không khớp. Thêm `thanVeBaiLam`. Bổ sung năm loại sự cố, mọi câu đối chiếu với mã phòng thi và có phép thử giữ mốc.
+- **Ảnh hưởng:** khung chat khi đang thi tính giờ.
+- **Bài học:** lời dặn và câu soạn sẵn về một màn hình phải đọc từ mã của màn hình đó, và có phép thử đỏ khi màn hình đổi.
+
+## 24/12/2026 — Hỏi "kể tên chatbot nổi tiếng" vẫn ra tên bị đổi; hai model GPT hỏng thì lớp dự phòng lùi sang Claude
+- **Triệu chứng:** câu không nhắc OpenAI nhưng câu trả lời cần tên đó thì tên vẫn sai; gia sư phòng thi hỏng hết đường thì hiện mã lỗi của cổng.
+- **Nguyên nhân:** chọn model chỉ nhìn câu hỏi, không nhìn câu trả lời; `aiProviders.ts › chatWithFallback` có một bậc là Claude trên modelapi.
+- **Cách sửa:** `hangKhac.ts`: câu hỏi chung về chatbot, công cụ AI, LLM đi model GPT; `GiuTen` lọc luồng chữ của mọi model Claude, gặp tên Claude hay Anthropic mà người hỏi và dữ kiện không nhắc thì model GPT viết lại hoặc viết nốt trước khi hiện. Lớp dự phòng bỏ qua bậc Claude cho các câu này; gia sư báo bận bằng lời.
+- **Ảnh hưởng:** khung chat, gia sư bài, gia sư thi, lab, Code Lab, Ghi chú, CT Work, chấm thi, dịch phụ đề.
+- **Bài học:** lọc đầu vào không bao giờ đủ; chỗ biết chắc câu trả lời sai là chính câu trả lời.
+
+## 24/12/2026 — CuongMini không biết trang nhạc và hơn hai mươi trang khác
+- **Triệu chứng:** hỏi nghe nhạc ở đâu, lịch sử phỏng vấn, sổ tay ngôn ngữ thì trả lời chưa tìm ra.
+- **Nguyên nhân:** `scripts/sinh-trang-web.ts` chỉ đọc menu và metadata; trang thiếu cả hai thì mất tích, không phép thử nào kêu.
+- **Cách sửa:** thêm bảng viết tay `TAY` và danh sách `BO_QUA` kèm lý do; `trangSot()` quét thư mục app, trang nào không có chỗ thì `hoiDap.test.ts` đỏ.
+- **Ảnh hưởng:** khung chat mọi trang.
+- **Bài học:** danh sách sinh tự động phải kiểm cả chiều thiếu, không chỉ kiểm nó khớp với nguồn đã đọc.

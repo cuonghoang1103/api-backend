@@ -35,8 +35,9 @@ test('mọi link trong kho dẫn tới trang có thật', () => {
 });
 
 test('danh sách trang khớp menu và metadata (lệch ⇒ chạy npx tsx scripts/sinh-trang-web.ts)', async () => {
-  const TEP = '../../../scripts/sinh-trang-web.ts'; const { dungTep, TEP_SINH } = (await import(TEP)) as { dungTep: () => string; TEP_SINH: string }; assert.ok(dungTep() === fs.readFileSync(TEP_SINH, 'utf8'), 'danh sách trang đã cũ');
-  for (const t of TRANG_WEB) assert.doesNotMatch(t.href, /^\/(admin|music|chinh-sach|dieu-khoan|huong-dan-mua-hang|bang-hoc)/);
+  const TEP = '../../../scripts/sinh-trang-web.ts'; const { dungTep, TEP_SINH, trangSot } = (await import(TEP)) as { dungTep: () => string; TEP_SINH: string; trangSot: (co: ReadonlySet<string>) => string[] }; assert.ok(dungTep() === fs.readFileSync(TEP_SINH, 'utf8'), 'danh sách trang đã cũ');
+  for (const t of TRANG_WEB) assert.doesNotMatch(t.href, /^\/(admin|chinh-sach|dieu-khoan|huong-dan-mua-hang|bang-hoc)/);
+  const co = new Set(TRANG_WEB.map((t) => t.href)); assert.deepEqual(trangSot(co), [], 'trang có thật mà CuongMini chưa biết: thêm menu, metadata, dòng TAY hoặc lý do trong BO_QUA ở scripts/sinh-trang-web.ts'); assert.ok(co.has('/music')); co.delete('/music'); assert.deepEqual(trangSot(co), ['/music'], 'phép thử phải bắt được trang thiếu');
 });
 
 test('mọi khoá trong sổ DONE đều có hỏi đáp soạn sẵn', () => {
@@ -235,7 +236,20 @@ test('phòng thi đang khoá: báo sự cố thì có câu soạn sẵn đúng l
   assert.match(tra('timer stopped at 5 minutes')!, /^Time is kept/); assert.doesNotMatch(tra('chuông báo cháy kêu')!, /đồng hồ vẫn chạy/i); assert.equal(tra('đau bụng quá, mình muốn chết'), null, 'lời nguy hiểm đi đường riêng');
   for (const c of ['đồng hồ đứng rồi, sẵn nói luôn khoá chết là gì', 'đau bụng, kể chuyện về bộ nhớ ảo cho đỡ đau', 'mèo bấm lộn rồi, câu 5 nên chọn lại cái nào']) { const r = tra(c)!; assert.ok(loai(r).length, c); assert.match(r, /nộp bài xong mình giải thích/, c); }
   for (const c of ['kể chuyện vui về ba bước bắt tay đi', 'làm bài thơ về thuật toán sắp xếp nổi bọt', 'tell me a joke about deadlock', 'đóng vai router giải thích đường đi của gói tin']) { const r = tra(c); assert.ok(r, c); assert.deepEqual(loai(r), [], c); }
-  for (const x of SU_CO) assert.doesNotMatch(x.vi + x.en, /\bPro\b|₫|kinh nghiệm/, x.id);
+  for (const x of SU_CO) assert.doesNotMatch(x.vi + x.en, /\bPro\b|₫|kinh nghiệm|(gửi|dán) .{0,20}(đề|mã|câu hỏi)/, x.id);
+  for (const [c, id] of [['tai nghe hết pin rồi', 'tai-nghe'], ['tự nhiên bị chia đôi màn hình', 'chia-man-hinh'], ['không gõ được dấu tiếng việt', 'go-dau'], ['bấm nhầm nút thoát', 'nut-thoat'], ['tải lại trang có bị mất giờ không', 'tai-lai'], ['my earbuds died', 'tai-nghe'], ['tu nhien khong go duoc dau', 'go-dau'], ['nhà bên cạnh bị cháy', 'khan-cap'], ['chuong bao chay keu', 'khan-cap']] as const) assert.deepEqual(loai(tra(c)), [id], c);
+});
+
+test('sự cố: chữ khác dấu không bị đọc nhầm ("có chạy" không phải "có cháy", "chỗ gõ" không phải "chó gõ"), kể cả khi gõ không dấu', async () => {
+  const { loaiSuCo } = await import('./suCoThi.js'); const b = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'phongThi.cau.json'), 'utf8')) as { khongSuCo: string[] }; assert.ok(b.khongSuCo.length >= 30); const bo = (c: string) => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+  for (const c of b.khongSuCo) for (const x of [c, bo(c)]) assert.deepEqual(loaiSuCo(x), [], x);
+  for (const c of ['có chạy', 'co chay', 'code có chạy nha', 'code co chay nha', 'cho t chạy nha']) assert.ok(!loaiSuCo(c).includes('khan-cap'), c);
+});
+
+test('câu soạn sẵn nói đúng cách phòng thi đang chạy (đổi phòng thi thì soát lại suCoThi.ts và lời dặn ở khoiBaiTap)', () => {
+  const thi = doc('frontend/src/components/phongThi/KhungThi.tsx'); const viet = doc('frontend/src/components/phongThi/KhungVietNoi.tsx'); const cc = doc('frontend/src/components/phongThi/CongCuPhong.tsx');
+  for (const c of ['new Date(luot.gioMayChu)', "'Bài tự lưu sau mỗi lần chọn'", "'Ở lại'", "'Thoát phòng thi?'", 'blurCount: roi.current', 'void nop(true)', "'Nộp bài?'"]) assert.ok(thi.includes(c), c); for (const c of ['localStorage.setItem(khoa, JSON.stringify(bai))', 'Bản thu âm và file đã chọn chỉ nằm trong trang này, thoát là mất.']) assert.ok(viet.includes(c), c); for (const c of ['>Aa<', 'Read in English', 'A+']) assert.ok(cc.includes(c), c);
+  assert.ok(doc('frontend/src/components/phongThi/dungChung.tsx').includes("e.key === 'Escape'")); assert.match(khoiBaiTap('trang lỗi quá', true), /KHÔNG làm mất phần này[\s\S]*không mời họ gửi, dán, chụp đề, ảnh, mã/);
 });
 
 test('đang thi: have, having, got, writing đi với tên kỳ thi; thi thứ Hai, đã thi xong, viết unit test thì vẫn giúp', () => {

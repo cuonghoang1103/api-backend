@@ -190,7 +190,7 @@ văn học trung quốc = CCL401
 môn thực tập, thực tập ojt = OJT202
 `;
 /** Chữ CÓ DẤU đưa về một cách viết: "hóa" = "hoá", "kĩ" = "kỹ". */
-const chuanDau = (tu: string): string => { const d = tu.normalize('NFD').toLowerCase(); const thanh = /[\u0300\u0301\u0303\u0309\u0323]/.exec(d)?.[0] ?? ''; return d.replace(/[\u0300\u0301\u0303\u0309\u0323]/g, '').replace(/^([^aeiou\u0302\u0306\u031b]+)y$/, '$1i') + thanh; };
+export const chuanDau = (tu: string): string => { const d = tu.normalize('NFD').toLowerCase(); const thanh = /[\u0300\u0301\u0303\u0309\u0323]/.exec(d)?.[0] ?? ''; return d.replace(/[\u0300\u0301\u0303\u0309\u0323]/g, '').replace(/^([^aeiou\u0302\u0306\u031b]+)y$/, '$1i') + thanh; };
 const tach = (s: string): Array<{ d: string; k: string }> => (s.normalize('NFC').match(/[\p{L}\p{N}]+/gu) ?? []).map((w) => ({ d: chuanDau(w), k: boDauThuong(w).replace(/^([^aeiou]+)y$/, '$1i') }));
 const DS = BANG.trim().split('\n').flatMap((d) => { const [ten, ma] = d.split(' = '); return ten!.split(', ').map((t) => ({ tu: tach(t), dai: t.length, ma: ma!.split(' ') })); }).sort((a, b) => b.tu.length - a.tu.length || b.dai - a.dai);
 export const MA_MON_VIET: readonly string[] = [...new Set(DS.flatMap((d) => d.ma))];

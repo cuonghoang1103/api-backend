@@ -5263,7 +5263,7 @@
         {"t":1462,"vi":"Hẹn gặp bạn ở bài 10.4 về chứng chỉ và các khoá bảo mật, vận hành hệ thống lớn tiếp theo."}
       ]
     },
-    "k8s-12-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-05-lab-c1c7ea19.mp4","durationSec":1377.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"531ce6b3ad8894fb","etag":"b2da6169ad426918284889e0918cf21c","kichThuoc":91983621,"giay":1382,"goc":1798020943000,"noiDung":"d3f168e459e9406d"},
+    "k8s-12-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-05-lab-6c4f01bd.mp4","durationSec":1377.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"531ce6b3ad8894fb","etag":"f6d30102015bf45055899064f535dc96","kichThuoc":92015184,"giay":1382,"goc":1798112286732,"noiDung":"f1708fb17250729f"},
       "parts": [
         {"t":0,"den":110.82,"ten":"Ôn bài trước · hôm nay · Bối cảnh · chuỗi quán & 6 trạm"},
         {"t":110.82,"den":238.12,"ten":"Bạn đang ở đâu trong cụm · Mười yêu cầu & kiểm YAML thật"},
@@ -13554,7 +13554,7 @@
         {"t":1546.04,"vi":"Học xong log và chỉ số rồi, bạn làm ngay phần thực hành dưới bài giảng này rồi hãy sang bài tiếp theo của Chương 9 nhé."}
       ]
     },
-    "k8s-9-3-ephemeral": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-03-ephemeral-7b62d48b.mp4","durationSec":1425.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"683d9d6ed05ae6f6","etag":"a9d2a9489c9416e071551d7e55f9b50d","kichThuoc":101253442,"giay":1430,"goc":1798019267000,"noiDung":"464ced2d4e82eaca"},
+    "k8s-9-3-ephemeral": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-03-ephemeral-231cc7af.mp4","durationSec":1425.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"683d9d6ed05ae6f6","etag":"f4020240ac75407c4d0b022c5c5de982","kichThuoc":100344555,"giay":1430,"goc":1798113186000,"noiDung":"7df4c86ac02e79b6"},
       "parts": [
         {"t":0,"den":82.16,"ten":"Ôn bài trước · hôm nay"},
         {"t":82.16,"den":164.54,"ten":"Bếp không dao: ảnh distroless"},

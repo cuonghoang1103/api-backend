@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 
 process.env.STORAGE_SANDBOX ??= '1';
-const { datSoDem, gomCodeLab, khoiAcademy, khoiCauTruc, khoiDemVaChia, khoiMucLuc } = await import('./cauTrucWeb.js'); const { datKhoChuDe, dungKho } = await import('./khoaTheoChuDe.js');
+const { datSoDem, gomCodeLab, khoiAcademy, khoiCauTruc, khoaTrongCau, khoiDemVaChia, khoiKhoaDuocNhac, khoiMucLuc } = await import('./cauTrucWeb.js'); const { datKhoChuDe, dungKho } = await import('./khoaTheoChuDe.js');
 let id = 0; const khoa = (slug: string, ten: string, ch: string[], o: { ma?: string; soan?: boolean } = {}) => ch.flatMap((c, i) => [1, 2, 3].map((n) => ({ slug, ma: o.ma ?? null, khoa: ten, moTa: 'Mô tả môn', chuong: c, baiId: ++id, bai: `${i}.${n} — Bài ${n}`, soan: o.soan ?? true })));
 const kho = dungKho([
   ...khoa('docker', 'Docker', ['Section 0 — Setup|||Mục 0 — Cài đặt', 'Chapter 1 — Images|||Chương 1 — Ảnh', 'Chapter 2 — Layers|||Chương 2 — Tầng', 'Chapter 4 — Networks|||Chương 4 — Mạng']),
@@ -27,7 +27,11 @@ test('mục lục: đúng số chương, chương kế tiếp trong cùng khoá,
   assert.match(khoiMucLuc('khoá React gồm những chương gì', kho), /"React" https/); assert.match(khoiMucLuc('còn chương 1 thì sao', kho, { cauTruoc: 'khoá Node.js học gì' }), /Event loop/); assert.equal(khoiMucLuc('docker là gì', kho), '');
 });
 test('Academy theo mã (thiếu chữ cuối vẫn ra), theo kỳ, mã lạ thì nói không có', async () => {
-  assert.match(khoiAcademy('môn WED201 học gì', kho, SL, D), /WED201c "Web Design": https:\/\/cuongthai\.com\/courses\/web-design · .*Kỳ 3; 90 bài.*5 đề FE, 2 đề PE/); assert.match(khoiAcademy('link môn XYZ999', kho, SL, D), /XYZ999: Academy hiện KHÔNG có/);
+  assert.match(khoiAcademy('môn WED201 học gì', kho, SL, D), /WED201c "Web Design": https:\/\/cuongthai\.com\/courses\/web-design · .*Kỳ 3; 90 bài.*5 đề FE, 2 đề PE/); assert.match(khoiAcademy('link môn XYZ999', kho, SL, D), /XYZ999: chưa tìm ra môn[\s\S]*đừng đưa link/);
   assert.match(khoiAcademy('kỳ 3 bên Academy học môn gì', kho, SL, D), /Kỳ 3 của Academy: 1 môn tính mọi ngành\. Riêng ngành Kỹ thuật phần mềm[\s\S]*DBI202/); assert.match(khoiAcademy('which subjects are in term 3 for SE', kho, SL, D, { en: true }), /Software Engineering/); assert.equal(khoiAcademy('docker là gì', kho, SL, D), '');
   datKhoChuDe(kho); datSoDem(D); assert.match(await khoiCauTruc('PostgreSQL trong code lab có mấy bài', { soLieu: async () => SL }), /210 bài/); assert.equal(await khoiCauTruc('viết hàm cộng hai số'), '');
+});
+test('khoá được nhắc tên thì luôn kèm mục lục, kể cả khi không hỏi mục lục; ghi đúng đã đủ hay đang soạn', () => {
+  assert.match(khoiKhoaDuocNhac('khoá docker có dạy networks không', kho), /"Docker" https:\/\/cuongthai\.com\/courses\/docker \[đã đủ bài\]: Mục 0 — Cài đặt \| Chương 1 — Ảnh/); assert.match(khoiKhoaDuocNhac('react native học được chưa', kho), /React Native & Expo[^\n]*ĐANG SOẠN, mới có 0\/6 bài/);
+  assert.deepEqual(khoaTrongCau(kho, 'học k8s hay node js trước, có cần wed201 không').map((k) => k.slug), ['web-design', 'nodejs']); assert.equal(khoiKhoaDuocNhac('trời hôm nay đẹp', kho), '');
 });

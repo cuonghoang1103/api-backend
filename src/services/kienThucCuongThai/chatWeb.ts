@@ -75,13 +75,15 @@ export async function kienThucChoChat(o: {
   nguon?: NguonDong;
   /** Ép bản đầy đủ (eval đo kích thước). */
   epDayDu?: boolean;
+  /** Danh sách khoá đã nằm trong bản đồ web. */
+  boKhoa?: boolean;
 }): Promise<KetQuaKienThucChat> {
   const boGia = !!o.appIos;
   try {
     const truoc = [...(o.history ?? [])].reverse().find((h) => h.role === 'user' && typeof h.content === 'string');
     const veSanPham = o.epDayDu || cauHoiVeSanPham(o.message) || (truoc ? cauHoiVeSanPham(String(truoc.content)) : false);
     if (!veSanPham) return { chu: tomTatCot({ boGia }), dayDu: false };
-    return { chu: await kienThucDayDu({ boGia, nguon: o.nguon }), dayDu: true };
+    return { chu: await kienThucDayDu({ boGia, nguon: o.nguon, boKhoa: o.boKhoa }), dayDu: true };
   } catch {
     try { return { chu: tomTatCot({ boGia }), dayDu: false }; } catch { return { chu: '', dayDu: false }; }
   }

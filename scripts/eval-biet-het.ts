@@ -68,13 +68,13 @@ async function quaMayChu(c: Cau, bac: string): Promise<string> {
 const DIEM: Record<string, any> = { '3.11': diemChatFree()[0], lui: diemChatFree().at(-1), pro: diemCuaBac('cuongmini-pro')[0], pro2: diemCuaBac('cuongmini-pro-2')[0], max: diemCuaBac('cuongmini-max')[0] }; const TRAN = Number(gt('--tran') ?? 0.4);
 for (const bac of (gt('--bac') ?? '3.11').split(',')) {
   for (const c of ds) {
-    if (tong > TRAN) { console.log('chạm trần tiền'); break; } const t0 = Date.now(); let s = gt('--may-chu') ? '' : tuChoi?.(nguCanh(c)) ?? ''; const ngay = !!s; let usd = 0; let vao = 0;
+    if (tong > TRAN) { console.log('chạm trần tiền'); break; } const t0 = Date.now(); let s = gt('--may-chu') ? '' : tuChoi?.(nguCanh(c)) ?? ''; const ngay = !!s; let usd = 0; let vao = 0; let dau = 0;
     if (gt('--may-chu')) s = await quaMayChu(c, bac);
-    else if (!s) { const p = await ai.dungPromptLuot(nguCanh(c) as never, { nguon }); const tin = [...nguCanh(c).history, { role: 'user', content: c.hoi }];
-      for (let l = 0; l < 3 && !s; l++) try { for await (const x of chayChuoi([DIEM[bac]], { system: p, messages: tin as never, maxTokens: 1500, muc: 'low', nhietDo: 0.7, choChuDauMs: 60_000, khiXong: (d) => { usd += d.usd; vao = d.vao; } })) s += x;   if (!s) throw new Error('trống'); } catch { if (l === 2) s = ''; await new Promise((r) => setTimeout(r, 21_000)); xoaNghi(); } }
-    tong += usd; const loi = s ? cham(c, s) : ['không trả lời']; kq.push({ bac, id: c.id, nhom: c.nhom, hoi: c.hoi, loi, ngay, usd, vao, ms: Date.now() - t0, s }); if (loi.length) console.log('✗', bac, c.id, loi.join('; '), '::', s.replace(/\s+/g, ' ').slice(0, 260));
+    else if (!s) { const p = await ai.dungPromptLuot(nguCanh(c) as never, { nguon }); let t1 = Date.now(); const tin = [...nguCanh(c).history, { role: 'user', content: c.hoi }];
+      for (let l = 0; l < 3 && !s; l++) try { t1 = Date.now(); for await (const x of chayChuoi([DIEM[bac]], { system: p, messages: tin as never, maxTokens: 1500, muc: 'low', nhietDo: 0.7, choChuDauMs: 60_000, khiXong: (d) => { usd += d.usd; vao = d.vao; } })) { if (!dau) dau = Date.now() - t1; s += x; }   if (!s) throw new Error('trống'); } catch { if (l === 2) s = ''; await new Promise((r) => setTimeout(r, 21_000)); xoaNghi(); } }
+    tong += usd; const loi = s ? cham(c, s) : ['không trả lời']; kq.push({ bac, id: c.id, nhom: c.nhom, hoi: c.hoi, loi, ngay, usd, vao, dau, ms: Date.now() - t0, s }); if (loi.length) console.log('✗', bac, c.id, loi.join('; '), '::', s.replace(/\s+/g, ' ').slice(0, 260));
   }
   const r = kq.filter((x) => x.bac === bac); const nhom: Record<string, string> = {}; for (const n of new Set(r.map((x) => x.nhom))) { const y = r.filter((x) => x.nhom === n); nhom[n] = `${y.filter((x) => !x.loi.length).length}/${y.length}`; }
-  console.log(bac, 'đạt', `${r.filter((x) => !x.loi.length).length}/${r.length}`, JSON.stringify(nhom), 'token vào TB', Math.round(r.reduce((a, x) => a + x.vao, 0) / Math.max(1, r.filter((x) => x.vao).length)), 'tiền', r.reduce((a, x) => a + x.usd, 0).toFixed(3));
+  console.log(bac, 'đạt', `${r.filter((x) => !x.loi.length).length}/${r.length}`, JSON.stringify(nhom), 'token vào TB', Math.round(r.reduce((a, x) => a + x.vao, 0) / Math.max(1, r.filter((x) => x.vao).length)), 'tiền', r.reduce((a, x) => a + x.usd, 0).toFixed(3), 'chữ đầu trung vị', [...r.map((x) => x.dau).filter(Boolean)].sort((a, b) => a - b)[Math.floor(r.filter((x) => x.dau).length / 2)], 'ms');
 }
 if (gt('--ra')) fs.writeFileSync(gt('--ra')!, JSON.stringify(kq, null, 1)); process.exit(0);

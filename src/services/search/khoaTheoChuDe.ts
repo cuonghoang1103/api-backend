@@ -340,8 +340,8 @@ export async function khoiKhoaLienQuan(cau: string, o: { en?: boolean; cauTruoc?
     }
     if (!ds.length && !khac.length) {
       const goc = phanTichCauHoi(cau); // câu chỉ hỏi con số chung chung ("build mất bao lâu") thì không được kết luận là web không có khoá
-      return (goc.hoiKhoa || goc.loai.length > 0) && !(hoiSo && dayKhoa) ? { ...rong, chu: chuTrang + '\n## Thứ trên web khớp câu hỏi (máy tìm trong tên mọi khoá, bài, bài luyện, đề, lộ trình, mô phỏng)\nKHÔNG thấy khoá, bài hay mục nào có TÊN về chủ đề này, kể cả sau khi thử từ đồng nghĩa '
-        + '(phần ngoại ngữ, IELTS, luyện phỏng vấn và CV nằm ở trang riêng: xem phần kiến thức). Nếu người dùng hỏi web có không thì nói thật là hiện chưa có; đừng gán một khoá không liên quan.\n' } : rong;
+      return (goc.hoiKhoa || goc.loai.length > 0) && !(hoiSo && dayKhoa) ? { ...rong, chu: chuTrang + '\n## Thứ trên web khớp câu hỏi (máy tìm trong tên mọi khoá, bài, bài luyện, đề, lộ trình, mô phỏng)\nTìm theo chữ CHƯA RA khoá, bài hay mục nào mang tên chủ đề này. Xem lại bản đồ web theo ý của câu hỏi trước khi kết luận '
+        + '(phần ngoại ngữ, IELTS, luyện phỏng vấn và CV nằm ở trang riêng: xem phần kiến thức). Vẫn không thấy thì nói "mình chưa tìm ra", không nói web không có, và chỉ thứ gần nhất; đừng gán một khoá không liên quan.\n' } : rong;
     }
     const dong = [
       ...ds.map((x) => `- Khoá "${sach(x.ten)}"${maMon(x.slug)}${x.dangSoan ? ' (đang soạn, chưa đủ bài)' : ''}: ${linkKhoa(x.slug)}` + (so(x.slug) ? ` · số liệu: ${so(x.slug)}` : '') + (x.bai ? ` · bài sát nhất: "${sach(x.bai.ten)}" ${linkBai(x.slug, x.bai.id)}` : '')),

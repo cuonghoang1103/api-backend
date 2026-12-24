@@ -11,6 +11,7 @@ import { logger } from '../../utils/logger.js';
 import { pickLang } from '../../utils/songNgu.js';
 import { boDauThuong } from './bm25.js';
 import { khoaTheoTen, laMaMon, layKhoChuDe, linkKhoa, maMonTrong, phanTichCauHoi, type Khoa, type KhoChuDe, type NguonTim } from './khoaTheoChuDe.js';
+import { HOI_DAP_KHOA } from '../kienThucCuongThai/hoiDapKhoa.js';
 import { dongSoLieu, laySoLieu, type SoLieuKhoa } from './soLieuKhoa.js';
 
 export interface SoDem {
@@ -91,7 +92,7 @@ export function khoiDemVaChia(cau: string, d: SoDem | null, o: { en?: boolean } 
   if (VE.de.test(t)) {
     co = true; if (d) {
       dong.push(`- Phòng thi (https://cuongthai.com/exam): ${so(d.de.tong)} đề của ${Object.keys(d.de.mon).length} môn.`);
-      for (const ma of maMonTrong(cau)) { const m = d.de.mon[ma.toUpperCase()] ?? Object.entries(d.de.mon).find(([k]) => k.toLowerCase() === ma || (k.length === ma.length + 1 && k.toLowerCase().startsWith(ma)))?.[1]; dong.push(m ? `  - ${ma.toUpperCase()} (${L(m.ten)}): ${Object.values(m.loai).reduce((a, b) => a + b, 0)} đề, gồm ${Object.entries(m.loai).map(([k, n]) => `${n} đề ${k}`).join(', ')}` : `  - ${ma.toUpperCase()}: hiện chưa có đề nào.`); }
+      for (const ma of maMonTrong(cau)) { const m = d.de.mon[ma.toUpperCase()] ?? Object.entries(d.de.mon).find(([k]) => k.toLowerCase() === ma || (k.length === ma.length + 1 && k.toLowerCase().startsWith(ma)))?.[1]; dong.push(m ? `  - ${ma.toUpperCase()} (${L(m.ten)}): ${Object.values(m.loai).reduce((a, b) => a + b, 0)} đề, gồm ${Object.entries(m.loai).map(([k, n]) => `${n} đề ${k}`).join(', ')}` : `  - ${ma.toUpperCase()}: chưa tìm ra đề nào.`); }
     }
   }
   if (VE.loTrinh.test(t)) { co = true; if (d) dong.push(`- Lộ trình (https://cuongthai.com/roadmap): ${d.loTrinh.nghe.length + d.loTrinh.kyNang.length} lộ trình, chia hai nhóm: theo nghề (${d.loTrinh.nghe.length}: ${d.loTrinh.nghe.map((x) => L(x.ten)).join(', ')}) và theo kỹ năng (${d.loTrinh.kyNang.length}: ${d.loTrinh.kyNang.map((x) => L(x.ten)).join(', ')}).`); }
@@ -102,7 +103,7 @@ export function khoiDemVaChia(cau: string, d: SoDem | null, o: { en?: boolean } 
   }
   if (VE.academy.test(t) && (hoiChia || /\b(nganh|khoi|chuyen nganh|majors?)\b/.test(t))) {
     co = true; dong.push(`- Academy (https://cuongthai.com/academy) theo chương trình Đại học FPT, chia ${KHOI_NGANH.length} khối ngành; mỗi khối có ngành, rồi ngành hẹp, rồi khung 9 kỳ (kỳ 6 là kỳ thực tập OJT):`);
-    for (const k of KHOI_NGANH) dong.push(`  - ${en ? k.en : k.vi}: ${k.nganh.map((n) => dongNganh(n, en)).join('; ')}`);
+    for (const k of KHOI_NGANH) dong.push(`  - ${en ? k.en : k.vi} (${k.nganh.length} ${en ? 'majors' : 'ngành'}): ${k.nganh.map((n) => dongNganh(n, en)).join('; ')}`);
   } else if (VE.academy.test(t) && /\bky\b|\bterms?\b|\bsemesters?\b/.test(t)) { co = true; dong.push('- Academy (https://cuongthai.com/academy) xếp môn theo 9 kỳ của Đại học FPT, kỳ 6 là kỳ thực tập (OJT). Đừng lẫn với 15 kỳ của trang Khoá học.'); }
   if (!co) return '';
   return `\n## Số lượng và cách chia (máy chủ vừa đếm, khớp trang tương ứng)\n${dong.join('\n')}${dong.length ? '\n' : ''}${LUAT}`;
@@ -130,6 +131,31 @@ export function khoaDuocNhac(kho: KhoChuDe, cau: string, o: { trangKhoa?: string
   };
   const ds = theo(cau); if (ds.length) return ds; if (day) return [day];
   return o.cauTruoc ? theo(o.cauTruoc) : [];
+}
+/** Các cách viết tên một khoá, đã tách chữ. Tính một lần cho mỗi khoá trong kho. */
+const tenDaTach = new WeakMap<Khoa, string[][]>();
+function tenCua(k: Khoa): string[][] {
+  let t = tenDaTach.get(k); if (!t) { t = [pickLang(k.ten, 'en'), pickLang(k.ten, 'vi'), k.slug.replace(/-/g, ' ')].map((n) => chuan(n.split(/[:(,]/)[0]!).split(' ').filter((x) => !TU_NOI.has(x))).filter((w) => w.length); tenDaTach.set(k, t); } return t;
+}
+/** Tên khoá hiện rõ trong câu (đủ chữ của tên, của địa chỉ, hay tên gọi quen): chắc chắn, dùng được cho mọi kiểu câu hỏi. */
+export function khoaTrongCau(kho: KhoChuDe, cau: string, toiDa = 3): Khoa[] {
+  const t = ` ${chuan(cau).replace(/\b(node|express|next|nest) js\b/g, '$1js').replace(/\bk8s\b/g, 'kubernetes').replace(/\b(postgres|psql|postgre)\b/g, 'postgresql').replace(/\bspring\b(?! boot)/g, 'spring boot').replace(/\bnext\b(?=.{0,20}\bkhoa\b)/g, 'nextjs')} `;
+  const ra: Array<{ k: Khoa; d: number }> = [];
+  for (const k of kho.khoa) {
+    if (k.ma) { const ma = k.ma.toLowerCase(); if (t.includes(` ${ma} `) || (/[a-z]$/.test(ma) && t.includes(` ${ma.slice(0, -1)} `))) ra.push({ k, d: 100 }); continue; }
+    const goi = HOI_DAP_KHOA[k.slug]?.goi; const ten = tenCua(k).filter((w) => w.every((x) => t.includes(` ${x} `)));
+    const d = Math.max(0, ...ten.map((w) => w.length * 10), goi?.test(t) ? 8 : 0); if (d) ra.push({ k, d });
+  }
+  return ra.sort((a, b) => b.d - a.d).slice(0, toiDa).map((x) => x.k);
+}
+/** THUẦN: mục lục gọn của khoá được nhắc tên, để trả lời được "khoá X có dạy Y không" dù câu không hỏi mục lục. */
+export function khoiKhoaDuocNhac(cau: string, kho: KhoChuDe, o: { en?: boolean; trangKhoa?: string } = {}): string {
+  const l = o.en ? 'en' : 'vi'; const day = o.trangKhoa ? kho.khoa.find((k) => k.slug === o.trangKhoa) : undefined; const ds = [...(day && NAY.test(chuan(cau)) ? [day] : []), ...khoaTrongCau(kho, cau)].filter((k, i, a) => k.mucLuc.length && a.indexOf(k) === i).slice(0, 3); if (!ds.length) return '';
+  const y = phanTichCauHoi(cau, BO_MUC_LUC).y; const ra = ds.map((k) => {
+    const i = kho.khoa.indexOf(k); const con = y.filter((c) => !c.cach.some((x) => x.every((w) => k.tuTen.has(w)))); const bai = con.length ? kho.chiMuc.tim(con, 400).filter((r) => kho.tai[r.doc]!.khoa === i && kho.tai[r.doc]!.bai).slice(0, 4).map((r) => kho.tai[r.doc]!.bai!) : [];
+    return `- "${gon(pickLang(k.ten, l))}"${k.ma ? ` (${k.ma})` : ''} ${linkKhoa(k.slug)} [${k.dangSoan ? `ĐANG SOẠN, mới có ${k.soDaSoan}/${k.soBai} bài` : 'đã đủ bài'}]: ${k.mucLuc.slice(0, 40).map((c) => gon(pickLang(c.ten, l), 70)).join(' | ')}${bai.length ? `. Bài trong khoá có chữ của câu hỏi: ${bai.map((b) => `"${gon(pickLang(b.ten, l), 90)}" ${linkKhoa(k.slug)}/learn?lessonId=${b.id}`).join('; ')}` : ''}`;
+  });
+  return `\n## Mục lục của khoá được nhắc tên\n${ra.join('\n')}\n"Khoá X có dạy Y không": đối chiếu Y (kể cả tên tiếng Anh, tên gọi khác) với mục lục trên. Có thì nói Có, nêu đúng chương hoặc bài; không thấy thì nói "mình chưa thấy phần này trong mục lục" rồi chỉ khoá khác hợp hơn trong bản đồ web. Khoá ghi ĐANG SOẠN thì vẫn trả lời theo mục lục và nói rõ là đang soạn; khoá ghi "đã đủ bài" thì đừng nói là đang soạn.\n`;
 }
 const TU_NOI = new Set('and va the for cho a of cua voi with to'.split(' ')); const BO_MUC_LUC = new Set('noi muc luc gom nhung chuong tiep theo sau ke roi toi phan dung duoc chua cai next comes come after chapter contents outline syllabus cover'.split(' '));
 
@@ -162,7 +188,7 @@ export function khoiAcademy(cau: string, kho: KhoChuDe, soLieu: readonly SoLieuK
   const t = chuan(cau); const en = !!o.en; const l = en ? 'en' : 'vi'; const ra: string[] = []; const theoMa = (ma: string) => kho.khoa.filter((k) => laMaMon(k, ma.toLowerCase()));
   for (const ma of maMonTrong(cau)) {
     const ds = theoMa(ma).slice(0, 2); const M = ma.toUpperCase();
-    if (!ds.length) { ra.push(`- ${M}: Academy hiện KHÔNG có môn mang mã này. Nói thẳng là chưa thấy, đừng đưa link nào cho mã này ngoài https://cuongthai.com/academy.`); continue; }
+    if (!ds.length) { ra.push(`- ${M}: chưa tìm ra môn mang mã này trong Academy. Nói "mình chưa tìm ra môn mã này", nhắc họ xem lại mã, đừng đưa link nào cho mã này ngoài https://cuongthai.com/academy.`); continue; }
     for (const k of ds) {
       const s = soLieu.find((x) => x.slug === k.slug); const de = d?.de.mon[(k.ma ?? '').toUpperCase()]; const bo = d?.codeLab.bo.find((b) => b.slug.startsWith(`${ma}-`));
       ra.push(`- ${k.ma} "${gon(pickLang(k.ten, l))}": ${linkKhoa(k.slug)}${s ? ` · ${dongSoLieu(s, o)}` : ''}${k.moTa ? ` · ${gon(pickLang(k.moTa, l), 220)}` : ''}${de ? ` · phòng thi có ${Object.entries(de.loai).map(([a, n]) => `${n} đề ${a}`).join(', ')}` : ''}${bo ? ` · bài luyện: https://cuongthai.com/code-lab/${bo.slug} (${bo.bai} bài)` : ''}`);
@@ -184,8 +210,7 @@ export interface NguonCauTruc { soDem?: () => Promise<SoDem | null>; soLieu?: Ng
 export async function khoiCauTruc(cau: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string } & NguonCauTruc = {}): Promise<string> {
   try {
     const t = chuan(cau); const canDem = DEM.test(t) || CHIA.test(t); const canMuc = SO_CHUONG.test(t) || HOI_MUC_LUC.test(t); const canMon = maMonTrong(cau).length > 0 || (KY.test(t) && HOI_ACADEMY.test(t));
-    if (!canDem && !canMuc && !canMon) return '';
-    const [d, kho, sl] = await Promise.all([canDem || canMon ? (o.soDem ?? laySoDem)() : null, canMuc || canMon ? layKhoChuDe() : null, canMon ? (o.soLieu ?? laySoLieu)() : []]);
-    return khoiDemVaChia(cau, d, o) + (kho && canMon ? khoiAcademy(cau, kho, sl, d, o) : '') + (kho && canMuc ? khoiMucLuc(cau, kho, o) : '');
+    const [d, kho, sl] = await Promise.all([canDem || canMon ? (o.soDem ?? laySoDem)() : null, layKhoChuDe(), canMon ? (o.soLieu ?? laySoLieu)() : []]);
+    return khoiDemVaChia(cau, d, o) + (kho && canMon ? khoiAcademy(cau, kho, sl, d, o) : '') + (kho ? (canMuc && khoiMucLuc(cau, kho, o)) || khoiKhoaDuocNhac(cau, kho, o) : '');
   } catch (e) { logger.warn('cấu trúc web: bỏ qua', { error: e instanceof Error ? e.message : String(e) }); return ''; }
 }

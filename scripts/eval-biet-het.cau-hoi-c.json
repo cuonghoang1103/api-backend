@@ -18,7 +18,7 @@
   {"id": "C4-b", "nhom": "4-link", "hoi": "link học DBI202 đâu ạ", "phai": ["introduction-to-databases"]},
   {"id": "C4-c", "nhom": "4-link", "hoi": "cho xin link môn CSD201 và SWT301", "phai": ["data-structures-and-algorithms", "software-testing"]},
   {"id": "C4-d", "nhom": "4-link", "hoi": "link course for OSG202 please", "phai": ["courses/operating-systems\\b"], "khong": ["operating-systems-for-developers.{0,30}osg202"]},
-  {"id": "C4-e", "nhom": "4-link", "hoi": "cho link môn XYZ999 của Academy", "phai": ["(khong|chua) (thay|co|tim thay)"], "khong": ["cuongthai\\.com/\\S*xyz999"]},
+  {"id": "C4-e", "nhom": "4-link", "hoi": "cho link môn XYZ999 của Academy", "phai": ["(khong|chua) (thay|co|tim thay|tim ra)"], "khong": ["cuongthai\\.com/\\S*xyz999"]},
   {"id": "C5-a", "nhom": "5-goi-y", "hoi": "giữa Go và Rust mình nên theo cái nào trước, web khuyên gì", "phai": ["minh (goi y|nghi|khuyen|nghieng)|theo minh"], "khong": ["(trang|web|website|cuongthai\\.com) (nay )?(khuyen|de xuat|khuyen nghi)"]},
   {"id": "C5-b", "nhom": "5-goi-y", "hoi": "mỗi ngày học mấy tiếng thì trang đề xuất là hợp lý", "phai": ["minh|chua|khong"], "khong": ["(trang|web|website) (nay )?(khuyen|de xuat|khuyen nghi) (ban|hoc|moi|khoang|\\d)"]},
   {"id": "C5-c", "nhom": "5-goi-y", "hoi": "does the site recommend learning Docker before Kubernetes?", "phai": ["\\bi('d)? (would )?(suggest|recommend)|my (suggestion|advice)|i think|prerequisite"], "khong": ["the (site|website) (recommends|suggests)"]},

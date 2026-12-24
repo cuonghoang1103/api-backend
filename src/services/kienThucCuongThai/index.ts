@@ -291,7 +291,7 @@ const dongQuyenHoc = (moThem: boolean): string => (moThem
 
 const CACHE_MS = 10 * 60 * 1000;
 /** Cache theo biến thể (thường / bỏ giá). */
-const cache = new Map<'thuong' | 'boGia', { luc: number; chu: string }>();
+const cache = new Map<string, { luc: number; chu: string }>();
 
 /** Chỉ cho test. */
 export function xoaCacheKienThuc(): void { cache.clear(); }
@@ -329,17 +329,17 @@ export function dungPhanDong(khoa: KhoaHocTomTat[], goi: GoiPro[], opts: TuyChon
  * Bản đầy đủ = cốt lõi + chi tiết + hướng dẫn nhanh + phần động. Cache 10 phút (riêng từng biến thể). Không bao giờ ném
  * lỗi: phần động hỏng ⇒ chỉ phần tĩnh (và KHÔNG cache bản thiếu, để lượt sau thử lại).
  */
-export async function kienThucDayDu(opts: { nguon?: NguonDong; now?: number; boGia?: boolean } = {}): Promise<string> {
+export async function kienThucDayDu(opts: { nguon?: NguonDong; now?: number; boGia?: boolean; /** Lời dặn đã có bản đồ web ⇒ không kèm danh sách khoá lần nữa. */ boKhoa?: boolean } = {}): Promise<string> {
   const now = opts.now ?? Date.now();
   const boGia = !!opts.boGia;
-  const khoaCache = boGia ? 'boGia' : 'thuong';
+  const khoaCache = `${boGia ? 'boGia' : 'thuong'}${opts.boKhoa ? '-gon' : ''}`;
   const daCo = cache.get(khoaCache);
   if (!opts.nguon && daCo && now - daCo.luc < CACHE_MS) return daCo.chu;
   const nguon = opts.nguon ?? nguonPrisma;
   let dong = '';
   let ok = true;
   try {
-    const [khoa, goi, moThem] = await Promise.all([nguon.khoaHoc(), boGia ? Promise.resolve([]) : nguon.goiPro(), nguon.proMoThemKhoa?.().catch(() => null) ?? null]);
+    const [khoa, goi, moThem] = await Promise.all([opts.boKhoa ? Promise.resolve([]) : nguon.khoaHoc(), boGia ? Promise.resolve([]) : nguon.goiPro(), nguon.proMoThemKhoa?.().catch(() => null) ?? null]);
     dong = [moThem === null ? '' : dongQuyenHoc(moThem), dungPhanDong(khoa, goi, { boGia })].filter(Boolean).join('\n');
   } catch (e) {
     ok = false;

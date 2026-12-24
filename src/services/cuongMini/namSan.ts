@@ -9,6 +9,7 @@ export interface ViecNap { ten: string; chay: () => Promise<unknown> }
 const VIEC: ViecNap[] = [
   { ten: 'kien-thuc', chay: async () => (await import('../kienThucCuongThai/index.js')).kienThucDayDu() },
   { ten: 'kho-chu-de', chay: async () => (await import('../search/khoaTheoChuDe.js')).layKhoChuDe({ choMs: 30_000 }) },
+  { ten: 'ban-do', chay: async () => (await import('../kienThucCuongThai/banDo.js')).layBanDo() },
   { ten: 'embedding', chay: async () => (await import('../aiProviders.js')).computeEmbeddings(['khởi động']) },
 ];
 

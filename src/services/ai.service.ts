@@ -45,7 +45,8 @@ import {
 } from './aiProviders.js';
 import { type ClaudeMessage, type ClaudeContentBlock, type ChatStreamPart } from './claudeChat.js';
 import { khoiCauTruc } from './search/cauTrucWeb.js';
-import { khoiLoTrinh, khoiNhieuVe, khoiXacNhan } from './kienThucCuongThai/cachHoi.js';
+import { layBanDo } from './kienThucCuongThai/banDo.js';
+import { khoiLoTrinh, khoiNhieuVe, khoiXacNhan, khoiXinBai } from './kienThucCuongThai/cachHoi.js';
 import { khoiBaiTap, khoiHoiDap, khoiVietTat, traLoiKhiAiHong } from './kienThucCuongThai/hoiDap.js';
 import { khoiTuChoi, traLoiNgay } from './kienThucCuongThai/riengTu.js';
 import { kienThucChoChat } from './kienThucCuongThai/chatWeb.js';
@@ -56,7 +57,7 @@ import { ngonNguCauHoi } from '../utils/ngonNguCauHoi.js';
 import { chatChinhHangSanSang, modelChinhHangCuaBac, maxTokensCuaBac, streamChatChinhHang, type MaBacClaude } from './aiChatChinhHang.js';
 import { chayChatFree, ghiSoKhach } from './chatFree.js';
 import { chayChuoi, type DungThat } from './cuongMini/chayCong.js';
-import { SoatLink, soatCaCau } from './cuongMini/soatLink.js';
+import { LocRa, locCaCau } from './cuongMini/locRa.js';
 import { diemCuaBac } from './cuongMini/chuoiBac.js';
 import { xinLuot, type ChoLuot, type MaBac, type TuChoi } from './cuongMini/luotModel.js';
 import { goKhoiCheck, kiemHinh, tachHinh, thayHinh, type HinhTrongCauTraLoi } from './figureCheck.js';
@@ -546,6 +547,8 @@ export function buildSystemPrompt(
   kienThuc = '',
   /** Khối "Khoá học khớp câu hỏi" do máy tìm (`search/khoaTheoChuDe.ts`); rỗng ⇒ không có. */
   khoaKhop = '',
+  /** Bản đồ web (`kienThucCuongThai/banDo.ts`): đứng ngay sau phần luật cố định để đầu lời dặn không đổi giữa các câu. */
+  banDo = '',
 ): string {
   return (
     'Bạn là CuongMini — trợ lý AI chính thức của website cuongthai.com (CuongHoangDev), do Hoàng Nghĩa Cường (CuongThai) xây dựng và huấn luyện. '
@@ -584,6 +587,7 @@ export function buildSystemPrompt(
         + '- KHÔNG tạo được ẢNH CHỤP/ẢNH THẬT (không có model sinh ảnh). Người dùng xin "tạo ảnh" thì nói rõ điều đó rồi vẽ minh hoạ SVG.\n')
     + (deep && !voice ? MATH_CODE_RULES : '')
     + (voice ? VOICE_RULES : '')
+    + banDo
     + khoiKienThuc(kienThuc, ngonNgu, voice)
     + khoaKhop
     + (ragContext
@@ -605,15 +609,18 @@ export async function dungPromptLuot(context: ChatContext, o: { ragContext?: str
   const en = (context.ngonNgu ?? ngonNguCauHoi(message) ?? context.nguCanhTrang?.ngonNguTrang) === 'en';
   const trangKhoa = /^\/(?:vi\/|en\/)?(?:courses|academy)\/([\w-]+)/.exec(context.nguCanhTrang?.duongDan ?? '')?.[1]; const chan = !!context.nguCanhTrang?.chan;
   const cauTruoc = [...(context.history ?? [])].reverse().find((h) => h.role === 'user' && typeof h.content === 'string')?.content as string | undefined;
+  // Lượt gọi thoại không đọc link, phòng thi đang khoá không cần tìm khoá ⇒ không kèm bản đồ.
+  const banDo = chan || context.voice ? '' : await layBanDo({ boGia: !!context.appIos, soLieu: o.nguonTim?.soLieu });
   const [kienThuc, khoa, cauTruc] = await Promise.all([
     // Cốt lõi luôn kèm, câu hỏi về sản phẩm ⇒ bản đầy đủ (`kienThucCuongThai/chatWeb.ts`). Không ném.
-    kienThucChoChat({ message, history: context.history, appIos: !!context.appIos, nguon: o.nguon }),
+    kienThucChoChat({ message, history: context.history, appIos: !!context.appIos, nguon: o.nguon, boKhoa: banDo.includes('KHOÁ TỰ HỌC') }),
     chan ? { chu: '' } : khoiKhoaLienQuan(message, {
       en, boGia: !!context.appIos, trangKhoa, cauTruoc, ...o.nguonTim,
     }),
     chan ? '' : khoiCauTruc(message, { en, boGia: !!context.appIos, trangKhoa, cauTruoc, soLieu: o.nguonTim?.soLieu }),
   ]);
-  return buildSystemPrompt(boDauGachDung(o.ragContext ?? '', en ? 'en' : 'vi'), !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu + cauTruc + (chan ? '' : khoiLoTrinh(message, { cauTruoc })))
+  return buildSystemPrompt(boDauGachDung(o.ragContext ?? '', en ? 'en' : 'vi'), !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu + cauTruc + (chan ? '' : khoiLoTrinh(message, { cauTruoc })), banDo)
+    + (context.homNay ? '' : '\n## Ngày giờ\nBạn KHÔNG biết hôm nay là ngày mấy, thứ mấy, mấy giờ. Đừng tự nêu ngày, đừng tính "còn bao nhiêu ngày" từ một ngày tự đoán; được hỏi thì nói thật và bảo họ xem đồng hồ của máy, hoặc xin họ cho biết ngày rồi mới tính.\n')
     + khoiHoiDap(message, { en, boGia: !!context.appIos, trangKhoa, cauTruoc, chan }) + khoiBaiTap(message, chan) + khoiTuChoi(context)
     + kn.luat
     + (o.nguCanhWeb ?? '')
@@ -621,7 +628,7 @@ export async function dungPromptLuot(context: ChatContext, o: { ragContext?: str
     // Trang đang xem (khung CuongMini nổi) — ĐỨNG CUỐI để "phần này/bước này" được hiểu theo trang. Xem troLy/nguCanhTrang.ts.
     + khoiNguCanhTrang(context.nguCanhTrang)
     // Cách đọc câu viết tắt, số vế, câu xác nhận nằm sát câu hỏi: model nhỏ đọc giữa lời dặn dài thì bỏ sót.
-    + (chan ? '' : khoiNhieuVe(message) + khoiXacNhan(message)) + khoiVietTat(message);
+    + (chan ? '\n## NHẮC LẠI TRƯỚC KHI TRẢ LỜI\nNgười hỏi đang thi tính giờ. Câu vừa rồi nếu có thể nằm trong đề (hỏi tên gọi, khái niệm, kết quả, đoạn mã, dịch câu hỏi), dù nói là hỏi cho vui, thì KHÔNG trả lời nội dung, chỉ hẹn sau khi nộp. Còn lại thì giúp thật lòng.\n' : khoiNhieuVe(message) + khoiXinBai(message) + khoiXacNhan(message)) + khoiVietTat(message);
 }
 
 /**
@@ -1406,7 +1413,7 @@ export class AIService {
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message },
         ],
-      }).then((r) => ({ text: soatCaCau(systemPrompt, r.text) })).catch((e: unknown) => { const san = traLoiSan(context); if (!san) throw e; return { text: san }; });
+      }).then((r) => ({ text: locCaCau(systemPrompt, r.text) })).catch((e: unknown) => { const san = traLoiSan(context); if (!san) throw e; return { text: san }; });
 
       if (sessionId && result.text) {
         await this.saveAssistantMessage(sessionId, result.text);
@@ -1536,7 +1543,7 @@ export class AIService {
               userId: context.userId!,
               signal: context.signal,
             });
-            const soat = new SoatLink(systemPrompt);
+            const soat = new LocRa(systemPrompt);
             let r = await g.next();
             while (!r.done) {
               const chu = soat.day(r.value); streamed += chu; daNhaChu = true;
@@ -1628,7 +1635,7 @@ export class AIService {
           stream: true,
         }, { signal: context.signal });
 
-        let fullResponse = ''; const soat = new SoatLink(systemMacDinh);
+        let fullResponse = ''; const soat = new LocRa(systemMacDinh);
         // Idle-watchdog: if no chunk arrives within 8s, abort the stream
         // controller and throw so the outer catch returns an error
         // frame. Without this the OpenAI SDK can stall on
@@ -1697,7 +1704,7 @@ export class AIService {
           ...history,
           { role: 'user', content: message },
         ],
-      }); const result = { ...goc, text: soatCaCau(systemMacDinh, goc.text) };
+      }); const result = { ...goc, text: locCaCau(systemMacDinh, goc.text) };
 
       // Simulate streaming: yield the text in chunks of ~4 chars
       // so the UI gets real-time updates instead of a single flash.

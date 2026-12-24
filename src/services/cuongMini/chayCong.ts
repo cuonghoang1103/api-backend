@@ -11,8 +11,7 @@ import { GiuDauCau, laCauLoiTraLoiTuDo, laLoiTienHoacKhoa } from '../llm/cauLoiC
 import { ghiGwaiHong, ghiPhucVu } from '../llm/soPhucVu.js';
 import { logger } from '../../utils/logger.js';
 import { tienCuaLuot } from './giaCong.js';
-import { GiuDanhTinh } from './giuDanhTinh.js';
-import { SoatLink } from './soatLink.js';
+import { LocRa } from './locRa.js';
 
 export type Cong = 'gwai' | 'modelapi';
 /** `muc`, `choChuDauMs` riêng cho điểm này (bỏ trống ⇒ theo yêu cầu). */
@@ -157,7 +156,7 @@ export async function* chayChuoi(ds: readonly Diem[], o: YeuCauChay, khiLui?: (d
     if (o.signal?.aborted) return false;
     if (!diemDungDuoc(d)) continue;
     let n = 0;
-    const ten = new GiuDanhTinh(); const link = new SoatLink(o.system); const loc = { day: (t: string) => link.day(ten.day(t)), xong: () => link.day(ten.xong()) + link.xong() };
+    const loc = new LocRa(o.system);
     try { for await (const t of chayDiem(d, o)) { n += t.length; const x = loc.day(t); if (x) yield x; } const c = loc.xong(); if (c) yield c; return true; } catch (e) {
       const c = n && !o.signal?.aborted ? loc.xong() : ''; if (c) yield c;
       if (o.signal?.aborted) return n > 0;

@@ -7,6 +7,7 @@
 import { DUONG_DONG, DUONG_TINH } from '../../config/duongWeb.gen.js';
 import { khoHienCo, laMaMon, type KhoChuDe } from '../search/khoaTheoChuDe.js';
 import { soDemHienCo } from '../search/cauTrucWeb.js';
+import { KyHieuTim } from './kyHieuTim.js';
 
 const GOC = 'https://cuongthai.com'; const TINH = new Set(DUONG_TINH);
 /** Không phải trang để soát: API, tệp tĩnh. */
@@ -67,26 +68,31 @@ export function suaLink(s: string, c: NguCanhLink): string {
 const GAN: Array<[RegExp, string]> = [
   [/(?<![\p{L}\p{N}])(?:trang web|website|trang|web|cuongthai\.com)(?: này| mình)? (?:cũng )?(?:đề xuất|khuyến nghị|khuyên|khuyến khích)(?= (?:bạn|nên|học|là|mỗi|bắt đầu|dùng|khoảng|theo|chọn|đi|làm|cậu))/giu, 'mình gợi ý'],
   [/\b(?:the |this )?(?:site|website|cuongthai\.com) (?:recommends|suggests|advises)\b/gi, 'I suggest'],
+  // Tìm chưa ra khác với không có: máy chỉ biết điều thứ nhất.
+  [/(?<![\p{L}\p{N}])(?:hiện (?:tại )?|hiện nay )?(?:trên )?(?:trang web|website|trang|web|cuongthai\.com)(?: này| mình)?(?: hiện| vẫn| đang| cũng| thì)* (?:chưa|không) có (?=(?:một )?(?:khoá|khóa|bài|môn|lộ trình|đề|mô phỏng|mục|chương|phần) )/giu, 'mình chưa tìm ra '],
+  [/\b(?:the |this )?(?:site|website|cuongthai\.com) (?:currently )?(?:does not|doesn['’]t|has no|do not) (?:currently )?(?:have )?(?=(?:an?|any|one) (?:\w+ ){0,4}(?:course|lesson|exam|roadmap|simulation)|(?:courses?|lessons?|exams?) )/gi, 'I have not found '],
 ];
-export const suaGanLoi = (s: string): string => GAN.reduce((t, [re, thay]) => t.replace(re, (m, i: number, ca: string) => { const truoc = ca.slice(0, i).trimEnd(); const dau = !truoc || '.!?:*'.includes(truoc.at(-1)!) || /\n\s?$/.test(ca.slice(Math.max(0, i - 2), i)); return dau ? thay[0]!.toUpperCase() + thay.slice(1) : thay; }), s);
+/** `truocDo` = chữ đã nhả ngay trước đoạn này, để biết có đang ở đầu câu không. */
+export const suaGanLoi = (s: string, truocDo = ''): string => GAN.reduce((t, [re, thay]) => t.replace(re, (m, i: number, ca: string) => { const truoc = (truocDo + ca.slice(0, i)).trimEnd(); const dau = !truoc || '.!?:*'.includes(truoc.at(-1)!) || /\n\s?$/.test((truocDo + ca.slice(0, i)).slice(-2)); return dau ? thay[0]!.toUpperCase() + thay.slice(1) : thay; }), s);
 
 const GIU = 700;
 export class SoatLink {
-  private giu = ''; private trongMa = false; private readonly c: NguCanhLink;
+  private giu = ''; private trongMa = false; private readonly c: NguCanhLink; private readonly tim = new KyHieuTim(); private duoi = '';
   constructor(system: string) { this.c = { dan: linkTrongLoiDan(system) }; }
   private sua(s: string): string {
-    const ra: string[] = []; for (const [i, d] of s.split('```').entries()) { if (i) { ra.push('```'); this.trongMa = !this.trongMa; } ra.push(this.trongMa ? d : suaLink(suaGanLoi(d), this.c)); } return ra.join('');
+    const ra: string[] = []; for (const [i, d] of s.split('```').entries()) { if (i) { ra.push('```'); this.trongMa = !this.trongMa; } ra.push(this.trongMa ? d : suaLink(suaGanLoi(d, i ? '' : this.duoi), this.c)); } const x = ra.join(''); this.duoi = (this.duoi + x).slice(-20); return x;
   }
-  day(t: string): string {
+  day(t: string): string { return this.nhan(this.tim.day(t)); }
+  private nhan(t: string): string {
     this.giu += t; const s = this.giu; let cat = s.length;
     while (cat > 0 && !/\s/.test(s[cat - 1]!)) cat--; // chữ cuối còn dở (có thể là link)
-    const g = /(?<![\p{L}\p{N}/.:])(?:trang|(?<!trang )web(?:site)?|(?:the |this )?(?:site|website)|cuongthai\.com)(?![\p{L}\p{N}/])[^.\n]{0,24}$/iu.exec(s.slice(Math.max(0, cat - 45), cat)); if (g) cat -= g[0].length; // "trang … đề xuất" có thể bị cắt đôi
+    const g = /(?<![\p{L}\p{N}/.:])(?:trang|(?<!trang )web(?:site)?|(?:the |this )?(?:site|website)|cuongthai\.com)(?![\p{L}\p{N}/])[^.\n]{0,48}$/iu.exec(s.slice(Math.max(0, cat - 75), cat)); if (g) cat -= g[0].length; // "trang … đề xuất" có thể bị cắt đôi
     const mo = cat > 0 ? s.lastIndexOf('[', cat - 1) : -1; // "[chữ có dấu cách](địa chỉ)" chưa đóng, hoặc đóng sau chỗ cắt
     if (mo >= 0) { const m = /^\[[^\]\n]*(?:\n|\](?:\([^()\s]*\)|(?=[^(])))/.exec(s.slice(mo)); if (!m || mo + m[0].length > cat) cat = mo; }
     if (s.length - cat >= GIU) cat = s.length;
     const ra = s.slice(0, cat); this.giu = s.slice(cat); return ra ? this.sua(ra) : '';
   }
-  xong(): string { const s = this.giu; this.giu = ''; return s ? this.sua(s) : ''; }
+  xong(): string { const dau = this.nhan(this.tim.xong()); const s = this.giu; this.giu = ''; return dau + (s ? this.sua(s) : ''); }
 }
 /** Cả câu trả lời một lần, cho đường không chảy chữ. */
 export const soatCaCau = (system: string, s: string): string => { const x = new SoatLink(system); return x.day(s) + x.xong(); };

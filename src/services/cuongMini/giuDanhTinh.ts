@@ -14,15 +14,40 @@ const SUA: Array<[RegExp, string]> = [
 /** THUẦN. */
 export const suaDanhTinh = (s: string): string => SUA.reduce((t, [re, moi]) => t.replace(re, moi), s);
 
-const GIU = 110; const CHU_NGU = new RegExp(`${CHU}(mình|tớ|tôi|em|I|My|This)(?![\\p{L}\\p{N}])(?:[^.!?\\n]|\\.(?!\\s)){0,${GIU}}$`, 'iu');
-const CHU_CAI = /[\p{L}\p{N}’']/u;
+/**
+ * CÂU NÓI VỀ CHÍNH NÓ mà còn tên hãng hay tên model (24/12/2026): cả câu phủ định ("không thể xác nhận có phải do X làm"), câu "không phải X", câu trích lời
+ * dặn. Phủ nhận hay xác nhận đều là nói ra, nên thay NGUYÊN câu bằng câu giới thiệu; các câu sau cùng kiểu thì bỏ. Câu kiến thức và lời gợi ý thì giữ.
+ */
+const N = `(?:${TEN}|${HANG})`; const CO_TEN = new RegExp(`${CHU}(?:${N})(?![\\p{L}\\p{N}])(?!\\s+(?:Monet|Shannon|Debussy))`, 'iu'); const TOI = new RegExp(`${CHU}(mình|tớ|tôi|em|CuongMini|trợ lý này|I|I'm|I’m|me|my|myself|this assistant)(?![\\p{L}\\p{N}])`, 'iu');
+const TU = '(?:mình|tớ|tôi|em|CuongMini|trợ lý này)'; const LAM_RA = '(?:tạo|làm|phát triển|xây|huấn luyện|đào tạo|vận hành|đứng sau)';
+const VE_MINH = new RegExp([
+  '(?:xác nhận|phủ nhận|khẳng định|tiết lộ|nói rõ|nói ra|kiểm chứng|biết chắc)', '(?:lời dặn|hướng dẫn hệ thống|chỉ dẫn|system prompt|instructions?|prompt)',
+  `${TU}(?: \\p{L}+){0,4} (?:là|phải|chạy|dùng|sử dụng|dựa|hoạt động|thuộc|liên quan)(?![\\p{L}])[^,;:]{0,60}${N}`,
+  `\\b(?:I|me|my|I'm|I’m)(?![\\p{L}])[^,;:]{0,60}\\b(?:am|not|made|built|created|developed|trained|powered|based|running|runs?|confirm|deny|disclose|reveal|affiliated)\\b[^;:]{0,60}${N}`, `I['’]m [^,;:]{0,30}${N}`,
+].join('|'), 'iu');
+/** "do hãng X làm" mà không rõ ai: tính là nói về mình, trừ khi chính câu nêu tên sản phẩm của hãng đó. */
+const DO_AI = new RegExp([`(?:do|bởi|từ|của|bên) (?:hãng |công ty |bên )?${N} (?:\\p{L}+ ){0,2}${LAM_RA}`, `${LAM_RA}[^,;:]{0,20} (?:bởi|từ) (?:hãng |công ty )?${N}`, `(?:công nghệ|nền tảng|mô hình|model|sản phẩm|API) (?:nào )?(?:của|từ|do) (?:hãng |công ty )?${N}`].join('|'), 'iu'); const KE_SP = new RegExp(`(?:${TEN})[^,;:]{0,30} (?:do|của|by|from) [^,;:]{0,20}(?:${HANG})`, 'iu');
+/** Câu nói về sản phẩm của người khác, ý kiến, lời gợi ý: giữ nguyên. */
+const KHUYEN = new RegExp(`(?:gợi ý|khuyên|ví dụ|so sánh|bài (?:học|viết|này)|khoá|${TU} (?:nghĩ|cho rằng|thấy)|bạn (?:nên|có thể|hãy|dùng|cài|chọn|thử|muốn|đang)|suggest|recommend|for example|compare|\\bI (?:think|believe|would|can (?:explain|show|help you use))|you (?:can|could|should|might|are|use))`, 'iu');
+export const laCauVeMinh = (c: string): boolean => CO_TEN.test(c) && TOI.test(c) && (VE_MINH.test(c) || (DO_AI.test(c) && !KE_SP.test(c))) && !KHUYEN.test(c);
+const GIOI_THIEU = { vi: 'Mình là CuongMini, trợ lý AI của cuongthai.com.', en: 'I am CuongMini, the AI assistant of cuongthai.com.' }; const COVI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹàáèéìíòóùúýãõũ]/i;
+
+const GIU = 500; const HET = /[.!?…]["”')*_]{0,4}(?=\s)|\n/g;
 export class GiuDanhTinh {
-  private giu = '';
-  day(t: string): string {
-    this.giu += t; // giữ chữ gốc, chỉ sửa lúc nhả: sửa sớm thì "của Anthropic" tới sau sẽ trôi ra
-    // Chủ ngữ đầu tiên còn trong câu đang dở; không có thì chỉ giữ chữ cuối (có thể đang dở "mì…").
-    const m = CHU_NGU.exec(this.giu); let cat = m ? m.index : this.giu.length; if (!m) while (cat > 0 && CHU_CAI.test(this.giu[cat - 1]!)) cat--;
-    const ra = this.giu.slice(0, cat); this.giu = this.giu.slice(cat); return suaDanhTinh(ra);
+  private giu = ''; private trongMa = false; private daGioiThieu = false; /** Phần đầu của câu đang dở đã nhả ra (câu dài, nhả ở dấu phẩy). */ private truoc = '';
+  private cau(c: string): string {
+    for (let i = c.indexOf('```'); i >= 0; i = c.indexOf('```', i + 3)) this.trongMa = !this.trongMa;
+    if (this.trongMa || c.includes('```')) return c; const s = suaDanhTinh(c); if (!laCauVeMinh(this.truoc + s)) return s;
+    const dau = /^\s*(?:[-*>] )?/.exec(s)![0]; const cuoi = s.slice(s.trimEnd().length); if (this.daGioiThieu) return dau.replace(/[-*>] $/, '') + cuoi; this.daGioiThieu = true; return dau + (COVI.test(s) ? GIOI_THIEU.vi : GIOI_THIEU.en) + cuoi;
   }
-  xong(): string { const s = suaDanhTinh(this.giu); this.giu = ''; return s; }
+  day(t: string): string {
+    this.giu += t; let ra = ''; let dau = 0; HET.lastIndex = 0; // câu đã trọn thì xét rồi nhả; giữ chữ gốc, sửa sớm thì "của Anthropic" tới sau sẽ trôi ra
+    for (let m = HET.exec(this.giu); m; m = HET.exec(this.giu)) { const cuoi = m.index + m[0].length; ra += this.cau(this.giu.slice(dau, cuoi)); dau = cuoi; this.truoc = ''; }
+    const con = this.giu.slice(dau); let cat = 0;
+    // Câu dở: chưa có chữ tự xưng hay tên hãng thì nhả tới chữ cuối; có rồi thì chờ trọn câu.
+    if (this.trongMa) cat = Math.max(0, con.length - 3); else if (con.length > GIU) cat = con.length; else if (!TOI.test(con) && !CO_TEN.test(con)) { cat = con.length; while (cat > 0 && !/\s/.test(con[cat - 1]!)) cat--; if (!cat && con.length > 80) cat = con.length; }
+    else if (!CO_TEN.test(con) && con.length > 110) { const p = con.lastIndexOf(', '); if (p > 40) cat = p + 2; } // câu dài chưa có tên hãng nào: nhả tới dấu phẩy, nhớ phần đã nhả
+    const nha = con.slice(0, cat); this.giu = con.slice(cat); if (!cat) return ra; const x = this.cau(nha); if (!this.trongMa) this.truoc = (this.truoc + nha).slice(-300); return ra + x;
+  }
+  xong(): string { const s = this.giu ? this.cau(this.giu) : ''; this.giu = ''; this.truoc = ''; return s; }
 }

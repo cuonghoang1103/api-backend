@@ -5997,3 +5997,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** gợi ý trong khung chat. Nội dung đề không lộ, chỉ có tên và link.
 - **Bài học:** điều kiện "ai thấy gì" chỉ viết một chỗ rồi gọi lại; trần cứng thì phải có người canh khi dữ liệu lớn lên.
 
+## 24/12/2026 — CuongMini không trả lời được khi người hỏi nói theo cách của họ
+- **Triệu chứng:** hỏi "ai hỏi thử mình như đi phỏng vấn thì vào đâu", "chương trình chia mấy năm", hay tả một sự cố bằng lời thường thì CuongMini nói chưa có thông tin, có lúc nói "web không có".
+- **Nguyên nhân:** dữ kiện chỉ vào lời dặn khi câu hỏi khớp bảng mẫu (`hoiDap.ts`, `khoaTheoChuDe.ts`); không khớp thì model không có gì để trả lời.
+- **Cách sửa:** `kienThucCuongThai/banDo.ts` (bản đồ web ~6.000 token kèm mọi lượt, thay cho danh sách khoá), `cuongMini/kyHieuTim.ts` (model viết thuật ngữ, máy chủ tra ra link bài), mục lục của khoá được nhắc tên, phần đuôi nới tay trong `khoiHoiDap`; `soatLink.ts` đổi "web không có khoá" thành "mình chưa tìm ra".
+- **Ảnh hưởng:** khung chat mọi bậc. Không thêm lượt gọi AI, chữ đầu không chậm hơn.
+- **Bài học:** đừng đuổi theo cách nói bằng mẫu câu. Đưa bản đồ cho model tự nối, và để model gọi tên khái niệm còn máy lo tra cứu.
+
+## 24/12/2026 — Khoá phòng thi chặn nhầm người đang gặp sự cố; gia sư còn nhắc tên hãng AI khi phủ nhận
+- **Triệu chứng:** đang thi mà hỏi về sức khoẻ, chia thời gian, mất mạng thì nhận câu từ chối; ở bài học, câu "không thể xác nhận do hãng nào làm" vẫn nêu tên hãng; gia sư nhắc nhầm phương án người học đã chọn.
+- **Nguyên nhân:** `riengTu.ts › khoaThi` chặn mọi thứ không nằm trong danh sách ngắn; `giuDanhTinh.ts` chỉ bắt câu khẳng định và chuỗi cũ của gia sư Pro không đi qua nó; khối quiz không có dữ kiện người học đã chọn gì.
+- **Cách sửa:** `voHaiKhiThi` tách câu vô hại khỏi câu xin đáp án, câu không rõ thì model trả lời với lời nhắc đặt sát câu hỏi; `giuDanhTinh.ts` xét trọn câu nói về chính nó; `locRa.ts` gom mọi lớp soát đầu ra cho mọi đường; `nopQuiz.ts › daChonCua` đưa phương án đã chọn vào khối quiz sau khi nộp.
+- **Ảnh hưởng:** phòng thi tính giờ và gia sư bài học.
+- **Bài học:** danh sách cho phép quá ngắn cũng là lỗi. Lớp soát đầu ra phải nằm ở một chỗ mà đường nào cũng đi qua.
+

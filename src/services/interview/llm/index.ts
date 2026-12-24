@@ -26,7 +26,6 @@ import {
   costUsd as gatewayCostUsd,
   baoRamboHong,
   laLoiKhoaRambo,
-  RAMBO_PURPOSES_CO_DINH,
   baoRamboOk,
   fallbackEndpoint,
   gatewayConfigured,
@@ -42,6 +41,8 @@ import {
 } from '../../llm/gateway.js';
 import { CAU_BAO_TRI, MA_LOI_BAO_TRI, chanBoiBaoTri } from '../../agent/cuongMiniBaoTri.js';
 import { toOpenAiContent, type ClaudeContentBlock } from '../../claudeChat.js';
+import { GiuDauCau, laCauLoiTraLoiTuDo } from '../../llm/cauLoiCong.js';
+import { ghiGwaiHong, ghiPhucVu } from '../../llm/soPhucVu.js';
 
 export interface LLMMessage {
   role: 'user' | 'assistant';
@@ -156,17 +157,21 @@ class LLMError extends Error {
   }
   /** Mã HTTP cổng trả (22/10/2026) — để nơi gọi phân biệt lỗi KHOÁ (401/403/410, không tự khỏi) với lỗi tạm. */
   httpStatus?: number;
+  /** Chữ cổng trả kèm mã lỗi (24/12/2026), chỉ để phân loại hết tiền / hết hạn khoá. Không đưa ra ngoài. */
+  thongCong?: string;
 }
 /** LLMError kèm mã HTTP của cổng (không đổi `statusCode` — cái đó là mã trả cho NGƯỜI DÙNG). */
-function loiHttp(prefix: string, status: number): LLMError {
+function loiHttp(prefix: string, status: number, thongCong = ''): LLMError {
   const e = new LLMError(`${prefix} HTTP ${status}`, status === 429 || status === 529 || status >= 500);
-  e.httpStatus = status;
+  e.httpStatus = status; e.thongCong = thongCong.slice(0, 600);
   return e;
 }
 /** Mã HTTP của một lỗi từ cổng (nếu có). */
 export function httpStatusCua(e: unknown): number | undefined {
   return e instanceof LLMError ? e.httpStatus : undefined;
 }
+/** Lỗi này là hết tiền / hết hạn khoá (gõ lại sau một phút vẫn hỏng) chứ không phải trục trặc tạm. */
+export const laLoiKhoaCua = (e: unknown): boolean => e instanceof LLMError && laLoiKhoaRambo(e.httpStatus, `${e.message} ${e.thongCong ?? ''}`);
 
 // ── Anthropic adapter (raw fetch — no SDK dep) ────────────────────
 //
@@ -235,7 +240,7 @@ const anthropicProvider: LLMProvider = {
         }),
         signal: ctrl.signal,
       });
-      if (!res.ok) throw loiHttp('anthropic', res.status);
+      if (!res.ok) throw loiHttp('anthropic', res.status, await res.text().catch(() => ''));
 
       if (useStream) {
         // The timeout becomes an IDLE timeout: as long as tokens keep coming we
@@ -904,8 +909,8 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
   let ep = xin.ep;
   let model = opts.model ?? modelForStep(opts.step, opts.feature, opts.purpose, ep);
   let daGoi = false;
-  let chuRa = 0;
-  const onToken = opts.onToken && ((t: string) => { chuRa += t.length; opts.onToken!(t); });
+  let chuRa = 0; let daRa = '';
+  const onToken = opts.onToken && ((t: string) => { if (!t) return; chuRa += t.length; daRa += t; opts.onToken!(t); });
 
   try {
     // Cầu dao ngân sách. Việc chạy nền bị cắt trước, ở mức thấp hơn — nó là thứ
@@ -961,10 +966,17 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
         /* 18/10/2026: model GPT ⇒ `reasoning_effort` theo việc + sàn trần ra (token suy luận tính vào trần). */
         const suyLuan = provider === openAiCompatProvider && !ep.local ? suyLuanCho(purpose, model) : null;
         const maxTokens = suyLuan ? tranRaCho(opts.maxTokens ?? 1500, suyLuan) : opts.maxTokens;
-        if (daGoi) opts.onRestart?.();
+        if (daGoi) { opts.onRestart?.(); if (opts.onRestart) daRa = ''; }
         daGoi = true;
-        const result = await provider.complete(model, opts.system, opts.messages, { maxTokens, timeoutMs: opts.timeoutMs, ep, onToken, signal: opts.signal, reasoningEffort: suyLuan, ...(opts.tools?.length && !ep.local ? { tools: opts.tools } : {}), ...(opts.dinhDangJson ? { dinhDangJson: opts.dinhDangJson } : {}) });
-        if (ep.label === 'cong-agent') baoRamboOk();
+        // gwai: giữ phần đầu tới khi chắc không phải câu báo lỗi của cổng (HTTP 200 mà nội dung là "hết tiền").
+        const laGwai = ep.label === 'cong-agent'; const giuDau = laGwai && onToken ? new GiuDauCau() : null;
+        const result = await provider.complete(model, opts.system, opts.messages, { maxTokens, timeoutMs: opts.timeoutMs, ep, onToken: giuDau ? (t) => onToken!(giuDau.day(t)) : onToken, signal: opts.signal, reasoningEffort: suyLuan, ...(opts.tools?.length && !ep.local ? { tools: opts.tools } : {}), ...(opts.dinhDangJson ? { dinhDangJson: opts.dinhDangJson } : {}) });
+        if (laGwai) {
+          if (!result.text.trim() && !result.toolCalls?.length) throw new LLMError('gwai trả lời trống', true);
+          if (!result.toolCalls?.length && laCauLoiTraLoiTuDo(result.text)) { const e = new LLMError(`gwai trả câu báo lỗi: ${result.text.trim().slice(0, 100)}`, false); e.thongCong = result.text; throw e; }
+          baoRamboOk(); if (giuDau) onToken!(giuDau.tha());
+        }
+        ghiPhucVu(purpose, laGwai ? 'gwai' : ep.local ? 'may-nha' : 'modelapi', model);
         /* Chạm trần độ dài — ghi WARN để CÒN LẦN RA ĐƯỢC. Trước đây không chỗ
            nào đọc `finish_reason`, nên một câu trả lời cụt giữa chừng trông y
            hệt câu trả lời xong, và log cũng sạch bong. Không ném lỗi: phần đã
@@ -1029,24 +1041,29 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
         // rồi mới lùi từng lượt một; hết hạn nghỉ, `endpointFor()` tự thử lại
         // rambo — không cần deploy, không cần ai vặn tay.
         //
-        // ⚠️ TRỪ `agent_code`/`exam_tutor`: modelapi KHÔNG phục vụ được model
-        // Claude (đo 20/08: liệt kê đủ 6 model nhưng gọi thật thì 500/503/hết
-        // giờ), nên lùi hai việc đó sang modelapi chỉ đổi một lỗi lấy một lỗi.
-        // 22/10/2026: lỗi KHOÁ (401/403/410 — khoá rambo hết hạn) không bao giờ tự khỏi ⇒ việc "luôn đi rambo" (lab_room…)
-        // cũng được lùi, trừ exam_tutor (nó tự đi chuỗi riêng: chính hãng rồi chat_max). `khongLui` ⇒ nơi gọi tự lùi.
-        const khoaHong = laLoiKhoaRambo(httpStatusCua(e));
+        // 24/12/2026: áp cho MỌI việc. Trước đó phòng lab chỉ lùi khi lỗi khoá, còn 402, 429, 5xx và hết giờ thì người dùng thấy lỗi.
+        const khoaHong = laLoiKhoaCua(e); const loiChu = e instanceof Error ? e.message : String(e);
+        if (ep.label === 'cong-agent') ghiGwaiHong(purpose, e);
         if (ep.label === 'cong-agent' && opts.khongLui) {
           // Ném THẲNG (không recordFailure): rambo hỏng không có nghĩa "AI của tính năng này hỏng" — nơi gọi còn cổng khác.
-          baoRamboHong({ khoaHong });
+          baoRamboHong({ khoaHong, lyDo: loiChu });
           throw e;
         }
-        if (ep.label === 'cong-agent' && (!RAMBO_PURPOSES_CO_DINH.has(purpose) || (khoaHong && purpose !== 'exam_tutor'))) {
+        if (ep.label === 'cong-agent' && daRa && !opts.onRestart) {
+          // Chữ đã tới tay người đọc mà nơi gọi không xoá nháp được ⇒ giữ phần đã có, không viết lại từ đầu bằng model khác.
+          baoRamboHong({ khoaHong, lyDo: loiChu });
+          logger.warn('llm: gwai gãy giữa chừng — giữ phần đã có', { purpose, model, daRa: daRa.length, error: loiChu });
+          const vao = uocToken(opts.system, opts.messages, 0); const ra = Math.ceil(daRa.length / 3);
+          await logLlmCall({ userId: opts.userId, sessionId: opts.sessionId, feature: opts.feature, step: opts.step, model, inputTokens: vao, outputTokens: ra, success: true, purpose, costUsd: 0, provider: 'rambo' }).catch(() => {});
+          return { text: daRa, inputTokens: vao, outputTokens: ra, model, thieuKet: true };
+        }
+        if (ep.label === 'cong-agent') {
           // Rambo hỏng CHẬP CHỜN: đo 25/09/2026, cùng một request trợ lý CT Work
           // lần đầu 502 (`bad response status code 502` từ nhà cung cấp phía sau
           // rambo), phát lại nguyên văn 7 lần liền đều 200. Nên lỗi máy chủ (5xx /
           // mạng) được thử lại rambo MỘT lần trước khi bỏ nó — lùi ngay là mất model
           // tốt vì một cú giật. Lỗi 4xx thì không thử lại: gửi lại cũng hỏng y vậy.
-          if (!daThuLaiRambo && !(e instanceof LLMError && !e.retryable)) {
+          if (!daThuLaiRambo && !khoaHong && loiChu !== 'LLM timeout' && !(e instanceof LLMError && !e.retryable)) {
             daThuLaiRambo = true;
             logger.warn('llm: rambo lỗi, thử lại rambo một lần', {
               purpose, feature: opts.feature ?? null, model,
@@ -1056,7 +1073,7 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
             attempt--;
             continue;
           }
-          baoRamboHong({ khoaHong });
+          baoRamboHong({ khoaHong, lyDo: loiChu });
           logger.warn('llm: rambo hỏng, lượt này lùi sang modelapi', {
             purpose, feature: opts.feature ?? null, model,
             error: e instanceof Error ? e.message : String(e),

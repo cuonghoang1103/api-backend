@@ -34,7 +34,9 @@
 import { createHash } from 'node:crypto';
 import type { AgentMessage } from './turn.js';
 import { baoRamboHong, chatUrlOf, congAgent, costUsd, endpointFor, gatewayKeyFor, gatewayRoot, modelFor, ramboDangNghi } from '../llm/gateway.js';
-import { hangSo, laLoiCongHong, tuongDuongFree, type MucModel } from './bangModel.js';
+import { laLoiTienHoacKhoa } from '../llm/cauLoiCong.js';
+import { ghiGwaiHong } from '../llm/soPhucVu.js';
+import { hangSo, laLoiCongHong, laLoiGwaiHong, tuongDuongFree, type MucModel } from './bangModel.js';
 import { logger } from '../../utils/logger.js';
 
 /** Trần chữ của đề bài được ghim. */
@@ -224,8 +226,9 @@ export function goiTomTatBangModel(muc: MucModel, userId: number, step?: string,
           body: JSON.stringify({ model: m.model, max_tokens: 16_000, system, messages: [{ role: 'user', content: user }] }),
         });
         if (!res.ok) {
-          if (res.status >= 500 || res.status === 429) baoRamboHong();
-          throw new Error(`HTTP ${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`);
+          const thong = `HTTP ${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`;
+          if (laLoiGwaiHong(thong)) { ghiGwaiHong('agent_tom_tat', thong); baoRamboHong({ khoaHong: laLoiTienHoacKhoa(res.status, thong), lyDo: thong }); }
+          throw new Error(thong);
         }
         const j = await res.json() as { content?: Array<{ type?: string; text?: string }>; usage?: { input_tokens?: number; output_tokens?: number } };
         void ghiSoTomTat(userId, m.model, j.usage?.input_tokens ?? 0, j.usage?.output_tokens ?? 0, 0, step);
@@ -260,7 +263,7 @@ export function goiTomTatBangModel(muc: MucModel, userId: number, step?: string,
       const msg = (e as Error).message || '';
       /* `khongLui` (tài khoản Free, và 13/11/2026 cả HẠN MỨC NHÓM): không lùi sang model tốn tiền — đích lùi của `cm-solid`
          là CuongMini Pro CHÍNH HÃNG, mà nhóm chỉ trả cổng modelapi (lời gọi tóm tắt không qua trần chính hãng nào). */
-      const thay = !o.khongLui && laLoiCongHong(msg, (e as { code?: string }).code) ? tuongDuongFree(muc) : null;
+      const thay = !o.khongLui && (muc.cong === 'rambo' ? laLoiGwaiHong(msg) : laLoiCongHong(msg, (e as { code?: string }).code)) ? tuongDuongFree(muc) : null;
       if (!thay) throw e;
       logger.warn('tóm tắt lượt cũ: cổng hỏng — dùng model tương đương', { tu: muc.id, sang: thay.id });
       return thu(thay);

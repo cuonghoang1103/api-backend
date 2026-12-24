@@ -25,6 +25,7 @@
  */
 
 import { logger } from '../../utils/logger.js';
+import { laLoiTienHoacKhoa } from './cauLoiCong.js';
 import { xinSlot, type MucUuTien } from './hangDoi.js';
 
 // ─── Địa chỉ + khoá ────────────────────────────────────────────────
@@ -659,7 +660,7 @@ const PURPOSE_MODEL: Record<LlmPurpose, string> = {
   /**
    * CuongMini (20/09/2026) — người dùng xác nhận rõ: "cổng rambo đi... vì 2
    * cổng này đều là của tôi k lo tốn cứ để max đi. Chất lượng là được".
-   * Đi cổng rambo như agent_code (xem RAMBO_PURPOSES ở endpointFor), model
+   * Đi cổng rambo như agent_code (xem `endpointFor`), model
    * mạnh nhất vì đây là tính năng Pro giảng bài + giải thích sâu từng câu.
    * Đổi bằng LLM_MODEL_EXAM_TUTOR nếu cần ghim tạm.
    */
@@ -782,22 +783,6 @@ const VISION_PURPOSES = new Set<LlmPurpose>(['chat_vision', 'doc_ocr', 'vo_viet_
 const TOOL_PURPOSES = new Set<LlmPurpose>(['agent_code']);
 
 /**
- * Việc đi cổng rambo riêng (xem `congAgent`) thay vì modelapi.vn — người dùng
- * đã xác nhận rõ cho CẢ BA: "cổng này của tôi, không lo phí, chất lượng là
- * được". `exam_tutor` và `lab_room` KHÔNG vào `TOOL_PURPOSES` (không gọi tool
- * nhiều lượt), nhưng cũng không nằm trong `LLM_LOCAL_PURPOSES` mặc định nên tự
- * động không rơi vào máy nhà — việc tương tác trực tiếp người dùng không nên
- * xếp hàng.
- *
- * Nằm trong tập này còn có một hệ quả thứ hai, quan trọng hơn: khi rambo hỏng,
- * `llmComplete` KHÔNG lùi ba việc này sang modelapi (xem nhánh `cong-agent` ở
- * `interview/llm/index.ts`). Đó là cố ý — modelapi không phục vụ được model
- * Claude, nên lùi sang đó chỉ đổi một lỗi lấy một lỗi.
- */
-export const RAMBO_PURPOSES_CO_DINH = new Set<LlmPurpose>(['agent_code', 'exam_tutor', 'lab_room']);
-const RAMBO_PURPOSES = RAMBO_PURPOSES_CO_DINH;
-
-/**
  * ============================================================
  * RAMBO LÀ CỔNG CHÍNH (07/09/2026) — modelapi chỉ còn là DỰ PHÒNG
  * ============================================================
@@ -828,15 +813,20 @@ let ramboHongToi = 0;
  */
 const RAMBO_NGHI_KHOA_MS = Math.max(60_000, Number(process.env.RAMBO_NGHI_KHOA_MS) || 600_000);
 
+let ngatGanNhat: { luc: number; khoaHong: boolean; lyDo: string } | null = null;
+/** Lần cầu dao mở gần nhất và vì sao — cho trang quản trị. */
+export const lanNgatRamboGanNhat = (): { luc: number; khoaHong: boolean; lyDo: string } | null => ngatGanNhat;
+
 /** Nơi gọi báo: lượt vừa rồi qua rambo đã hỏng ⇒ cho cổng nghỉ một lát (`khoaHong` ⇒ nghỉ lâu, xem trên). */
-export function baoRamboHong(o: { khoaHong?: boolean } = {}): void {
+export function baoRamboHong(o: { khoaHong?: boolean; lyDo?: string } = {}): void {
+  ngatGanNhat = { luc: Date.now(), khoaHong: !!o.khoaHong, lyDo: (o.lyDo ?? '').replace(/sk-[\w-]+/g, 'sk-***').slice(0, 160) };
   ramboHongToi = Math.max(ramboHongToi, Date.now() + (o.khoaHong ? RAMBO_NGHI_KHOA_MS : RAMBO_NGHI_MS));
   batDauDo();
 }
 
-/** Mã HTTP này có phải lỗi KHOÁ (không tự khỏi) không. THUẦN — test đọc. */
-export function laLoiKhoaRambo(status: number | undefined | null): boolean {
-  return status === 401 || status === 410;
+/** Lỗi KHOÁ hoặc HẾT TIỀN (không tự khỏi) không. 24/12/2026: thêm 402 và chữ cổng trả kèm. THUẦN — test đọc. */
+export function laLoiKhoaRambo(status: number | undefined | null, thong?: string): boolean {
+  return laLoiTienHoacKhoa(status, thong);
 }
 
 /** Rambo vừa trả lời được ⇒ mở cầu dao ngay, không phải chờ hết hạn nghỉ. */
@@ -1043,12 +1033,10 @@ export function endpointFor(purpose: LlmPurpose): LlmEndpoint {
   // Đặt TRƯỚC nhánh máy nhà: `agent_code` nằm trong `TOOL_PURPOSES` nên nó
   // không bao giờ đi máy nhà, nhưng thứ tự này nói rõ ý định.
   //
-  // Rambo giờ nhận MỌI việc (không còn giới hạn ở `RAMBO_PURPOSES`), trừ khi
-  // cầu dao đang mở vì nó vừa hỏng. `RAMBO_PURPOSES` giữ lại vì hai việc đó
-  // phải đi rambo KỂ CẢ lúc cầu dao mở — chúng là việc tương tác trực tiếp mà
-  // modelapi không phục vụ được bằng model Claude.
+  // Cầu dao đang mở (cổng vừa hỏng, hết tiền, hết hạn khoá) ⇒ MỌI việc sang modelapi. Trước 24/12/2026 phòng lab và gia sư phòng thi
+  // vẫn bị giữ ở cổng đang hỏng, vì hồi đó modelapi chưa có model nào làm được hai việc này.
   const rieng = congAgent();
-  if (rieng && viecDiRambo(purpose) && (!ramboDangNghi() || RAMBO_PURPOSES.has(purpose))) return rieng;
+  if (rieng && viecDiRambo(purpose) && !ramboDangNghi()) return rieng;
   const root = localRoot();
   if (root && !VISION_PURPOSES.has(purpose) && !TOOL_PURPOSES.has(purpose) && localPurposes().has(purpose) && process.env.LLM_LOCAL_API_KEY) {
     return { root, key: process.env.LLM_LOCAL_API_KEY, local: true, label: 'may-nha' };
@@ -1087,7 +1075,7 @@ function modelSeDungOCong(purpose: LlmPurpose): string {
  * Chủ app: rambo.ai.vn "đã hỏng thật ở AI Code và web" ⇒ gỡ khỏi đường chính
  * ở MỌI nơi, nhưng GIỮ MÃ để sau này cổng sống lại thì chỉ việc bật.
  *
- * Tắt ⇒ `congAgent()` trả `null` ⇒ mọi việc (kể cả `RAMBO_PURPOSES_CO_DINH`)
+ * Tắt ⇒ `congAgent()` trả `null` ⇒ mọi việc
  * đi modelapi theo `PURPOSE_MODEL`, không ai phải sửa thêm gì.
  *
  * Thứ tự quyết định:
@@ -1096,17 +1084,19 @@ function modelSeDungOCong(purpose: LlmPurpose): string {
  *      `llm/congTacRambo.ts`) — mặc định TẮT.
  * Bật mà thiếu `AGENT_GATEWAY_BASE_URL`/`_API_KEY` thì vẫn coi như tắt.
  */
-let ramboBatAdmin = false;
-export function datRamboBatAdmin(v: boolean): void { ramboBatAdmin = v; }
+let ramboBatAdmin: boolean | null = null;
+/** `null` = quản trị chưa đụng công tắc ⇒ có khoá là bật. */
+export function datRamboBatAdmin(v: boolean | null): void { ramboBatAdmin = v; }
 export function ramboBat(): boolean {
   const env = process.env.RAMBO_BAT?.trim();
   if (env === '1' || env === 'true') return true;
   if (env === '0' || env === 'false') return false;
+  // 24/12/2026: công tắc trên trang quản trị thắng. Trước đó có khoá là luôn bật, bấm Tắt không có tác dụng gì.
+  if (ramboBatAdmin !== null) return ramboBatAdmin;
   // 10/11/2026: gwai là cổng Claude CHÍNH ⇒ mặc định BẬT khi có khoá gwai
   // (khác rambo cũ mặc định tắt). Thiếu khoá ⇒ `congAgent()` trả null nên vẫn
-  // coi như tắt; admin vẫn chỉnh được qua `ramboBatAdmin`.
-  if (process.env.GWAI_API_KEY?.trim() || process.env.AGENT_GATEWAY_API_KEY?.trim()) return true;
-  return ramboBatAdmin;
+  // coi như tắt.
+  return Boolean(process.env.GWAI_API_KEY?.trim() || process.env.AGENT_GATEWAY_API_KEY?.trim());
 }
 
 /**
@@ -1116,7 +1106,7 @@ export function ramboBat(): boolean {
  *
  * Người dùng tự mở một cổng Anthropic riêng (`rambo.ai.vn`) và muốn AI Code
  * chạy hẳn qua đó. Nó KHÔNG thay cổng chung: chat, CV, bản tin… vẫn đi
- * modelapi. Chỉ những việc trong `RAMBO_PURPOSES` đổi đường — ban đầu chỉ
+ * modelapi. Chỉ một số việc đổi đường — ban đầu chỉ
  * `agent_code`, từ 20/09/2026 thêm `exam_tutor` (CuongMini) — vì người dùng
  * xác nhận "cứ dùng thoải mái, chất lượng là được" cho cả hai, không riêng
  * agent_code.

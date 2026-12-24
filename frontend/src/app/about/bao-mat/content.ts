@@ -230,9 +230,9 @@ export const SUBPROCESSORS: { name: string; use: Bi; data: Bi }[] = [
     data: ['Nội dung người dùng gửi vào tính năng AI (câu hỏi, file đính kèm đã rút chữ)', 'Content users send to AI features (prompts, extracted text of attachments)'],
   },
   {
-    name: 'rambo.ai.vn',
-    use: ['Cổng LLM thứ hai, cho trợ lý lập trình và một số việc AI tương tác', 'Secondary LLM gateway, for the coding assistant and some interactive AI tasks'],
-    data: ['Nội dung gửi vào các tính năng đó', 'Content sent to those features'],
+    name: 'gwai.cloud',
+    use: ['Cổng LLM thứ hai, cho CuongMini Pro, Pro 2, Max, gia sư bài học, trợ lý lập trình và một số việc AI tương tác', 'Secondary LLM gateway, for CuongMini Pro, Pro 2 and Max, the lesson tutor, the coding assistant and some interactive AI tasks'],
+    data: ['Nội dung gửi vào các tính năng đó, gồm cả ảnh và tệp đính kèm', 'Content sent to those features, including images and attached files'],
   },
   {
     name: 'Groq',

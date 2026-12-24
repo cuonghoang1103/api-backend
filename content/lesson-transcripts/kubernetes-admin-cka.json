@@ -9460,7 +9460,7 @@
         {"t":1481.41,"vi":"Hẹn gặp bạn ở bài sau, bài 5.2: kiểm tra hạn, gia hạn chứng chỉ và cơ chế tự xoay ở kubelet."}
       ]
     },
-    "cka-5-2-gia-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-02-gia-han-c2b5a1e0.mp4","durationSec":1631.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"554c7e3da5ddbef4","etag":"c53f538ffaec693e8c80dc9dfedfcc5f","kichThuoc":116398870,"giay":1636,"noiDung":"460f7a8dbc1bd654"},
+    "cka-5-2-gia-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-02-gia-han-af1dfe73.mp4","durationSec":1631.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"554c7e3da5ddbef4","etag":"66043c51d0c284f944daac8d3d35655f","kichThuoc":117908904,"giay":1636,"goc":1798072603000,"noiDung":"0a401622b0a9a607"},
       "parts": [
         {"t":0,"den":96.13,"ten":"Ôn bài trước · hôm nay · Thẻ ra vào hết hạn cùng một giây"},
         {"t":96.13,"den":217.61,"ten":"Vì sao một năm, và ai gia hạn cái nào"},

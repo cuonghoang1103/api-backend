@@ -10871,7 +10871,7 @@
         {"t":1590.24,"vi":"Hẹn gặp bạn ở bài sau, bài 6.3: CoreDNS trong cụm, cách tên Service được phân giải thành ClusterIP."}
       ]
     },
-    "cka-6-3-coredns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-03-coredns-6d1a88e4.mp4","durationSec":1647.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a275c43e2f4927d6","etag":"29c765f2577d62f40ea731fb14c68212","kichThuoc":120479718,"giay":1653,"noiDung":"793a297b05df33bb"},
+    "cka-6-3-coredns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-03-coredns-8361f9c3.mp4","durationSec":1647.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a275c43e2f4927d6","etag":"e493372162b636e1884585fcdcc0026f","kichThuoc":110061800,"giay":1653,"goc":1798080479000,"noiDung":"f8fb8cf4c74315ae"},
       "parts": [
         {"t":0,"den":90.64,"ten":"Ôn bài trước · hôm nay · Tổng đài nội bộ của toà nhà"},
         {"t":90.64,"den":186.33,"ten":"Tên DNS của Service và 5 kiểu bản ghi"},
@@ -11657,7 +11657,7 @@
         {"t":1346.2,"vi":"Hẹn gặp bạn ở bài sau, bài 6.7: kiểm tra chương 6 với tám câu tình huống thực chiến."}
       ]
     },
-    "cka-7-1-scheduler-hoat-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-01-scheduler-hoat-dong-47b3abdb.mp4","durationSec":1478.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"61113bf53cfde036","etag":"6c9b2d328472adda6ebe2fd12f8ae82e","kichThuoc":140639375,"giay":1484,"goc":1797889972000,"noiDung":"43d1999ef3b73371"},
+    "cka-7-1-scheduler-hoat-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-01-scheduler-hoat-dong-b1d1bffa.mp4","durationSec":1478.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"61113bf53cfde036","etag":"7488304761e13a6af4dc19a5c46dbd0d","kichThuoc":101211986,"giay":1484,"goc":1798082459000,"noiDung":"e5385e47114e4a79"},
       "parts": [
         {"t":0,"den":81.71,"ten":"Ôn bài trước · hôm nay · Người xếp phòng giữ sổ"},
         {"t":81.71,"den":177.65,"ten":"Dây chuyền lập lịch và lease"},
@@ -12450,7 +12450,7 @@
         {"t":1650.89,"vi":"Bài sau, bài 7.5: Static pod và DaemonSet, những pod đặc biệt chạy trên từng node và cách chúng khai báo ưu tiên."}
       ]
     },
-    "cka-7-5-static-daemonset": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-05-static-daemonset-94108c6e.mp4","durationSec":1567.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f152d102e4b63ca2","etag":"bb2985b3047b3787048e52c69fdeaedc","kichThuoc":155540812,"giay":1572,"goc":1797893445000,"noiDung":"114251ef332bd0fb"},
+    "cka-7-5-static-daemonset": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-05-static-daemonset-3dd839aa.mp4","durationSec":1567.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f152d102e4b63ca2","etag":"b487135655b633c07b503a20c55b6112","kichThuoc":116825826,"giay":1572,"goc":1798084934000,"noiDung":"18ca2150da3a06b1"},
       "parts": [
         {"t":0,"den":118.01,"ten":"Ôn bài trước · hôm nay"},
         {"t":118.01,"den":193.93,"ten":"Kubelet quét staticPodPath và các luật nhỏ hay cắn"},

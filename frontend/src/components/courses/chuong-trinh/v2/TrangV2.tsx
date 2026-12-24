@@ -11,7 +11,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Tabs } from '@/components/ui/Tabs';
 import { cn } from '@/lib/utils';
 import { chonNgonNgu, tenNganh, type BoChu, type CheDoXem, type NgonNgu } from '../chu';
-import { ThanhHocKyDesktop, ThanhHocKyMobile, useMucDangXem } from './ThanhHocKy';
+import { ThanhHocKyDesktop, ThanhHocKyMobile } from './ThanhHocKy';
 import { HangKhoaV2, MucHocTiepV2, TheKhoaV2 } from './TheKhoaV2';
 import v2s from './v2.module.css';
 import KhuNoiBatKhoa from '../../noi-bat/KhuNoiBatKhoa';
@@ -537,8 +537,6 @@ function XemLoTrinhV2({
     return ds;
   }, [nam, moi.length, tuChon.length]);
 
-  const dangXem = useMucDangXem(ids);
-
   if (coLoc && soKhop === 0) {
     return (
       <div className="mt-8">
@@ -554,7 +552,7 @@ function XemLoTrinhV2({
         kyGocMap={kyGocMap}
         coKhoaMoi={moi.length > 0}
         soTuChon={soTuChon}
-        dangXem={dangXem}
+        ids={ids}
         c={c}
         nn={nn}
       />
@@ -564,7 +562,7 @@ function XemLoTrinhV2({
           nam={nam}
           coKhoaMoi={moi.length > 0}
           soTuChon={soTuChon}
-          dangXem={dangXem}
+          ids={ids}
           c={c}
           nn={nn}
         />

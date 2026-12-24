@@ -47,15 +47,15 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Python for Backend & AI": {
   "ten": "Python for Backend & AI Course",
-  "moTa": "The common language of AI and data: types, functions, OOP, async, and an intro to numpy and pandas. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "The common language of AI and data: types, functions, OOP, async, and an intro to numpy and pandas."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Toán cho ML": {
   "ten": "Math for ML Course",
-  "moTa": "Linear algebra, calculus, and probability, limited to what ML and DL need. Learn it once and use it for both AI Engineer and Data Scientist. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "Linear algebra, calculus, and probability, limited to what ML and DL need. Learn it once and use it for both AI Engineer and Data Scientist."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Thống kê & Data Science": {
   "ten": "Statistics and Data Science Course",
-  "moTa": "Inferential statistics, EDA, visualization, A/B testing, causal inference, and storytelling with data. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+  "moTa": "Inferential statistics, EDA, visualization, A/B testing, causal inference, and storytelling with data."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá PostgreSQL": {
   "ten": "PostgreSQL Course",
@@ -63,15 +63,15 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Machine Learning Fundamentals": {
   "ten": "Machine Learning Fundamentals Course",
-  "moTa": "scikit-learn: regression, classification, trees, model evaluation, and preventing overfitting. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "scikit-learn: regression, classification, trees, model evaluation, and preventing overfitting."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Deep Learning with PyTorch": {
   "ten": "Deep Learning with PyTorch Course",
-  "moTa": "Tensors, autograd, CNNs, Transformers, and fine-tuning on a GPU. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "Tensors, autograd, CNNs, Transformers, and fine-tuning on a GPU."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Data Engineering": {
   "ten": "Data Engineering Course",
-  "moTa": "Understand where data comes from: data warehouses, dbt, and data quality. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+  "moTa": "Understand where data comes from: data warehouses, dbt, and data quality."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
   "ten": "Stage Practice: Learn on cuongthai.com",

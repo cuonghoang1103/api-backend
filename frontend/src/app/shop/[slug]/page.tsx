@@ -46,7 +46,7 @@ const toNumber = (v: unknown): number | undefined => {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const product = await getProduct(params.slug);
-  if (!product) return { title: 'Sản phẩm | CuongThai' };
+  if (!product) return { title: 'Sản phẩm' };
 
   const rawTitle: string = product.name || product.title || 'Sản phẩm';
   const title = `${rawTitle} | Cửa hàng | CuongThai`;

@@ -10,6 +10,7 @@ import { NotFoundError } from '../middleware/errorHandler.js';
 import { ROADMAP_SEED } from './roadmap.seed.js';
 import { docNoiDung, khoaBuoc, type BaiHocLienKet } from './roadmap.noiDung.js';
 import { demBuoc, LUAT_LO_TRINH, nhomLoTrinh, quyXong } from './roadmap.nhom.js';
+import { ganDangSoan, khoaChuaMo, moTaEnDangSoan, slugKhoaCua } from './roadmap.dangSoan.js';
 import { baiDocEn, baiEn, buocEn, docEn, taiNguyenEn } from './roadmap.en.js';
 import { docHinh, docSoDo, soDoCacBuoc, tenNganChang, TOAN_CANH, toanCanh, tongPhut, type BuocVao, type NhomLoTrinhId, type SoDoBuocDto } from './roadmap.soDo.js';
 
@@ -51,12 +52,14 @@ function nodeDto(n: {
   id: number; stage: number; stageLabel: string; order: number; side: string; kind: string;
   title: string; subtitle: string | null; icon: string | null; description: string | null;
   linkType: string | null; linkRef: string | null; resources: unknown; lessons: unknown; hasBody: boolean; nhomChon: string | null;
-}, sd: SoDoBuocDto, en: ReturnType<typeof docEn>): RoadmapNodeDto {
+}, sd: SoDoBuocDto, en: ReturnType<typeof docEn>, chuaMo: ReadonlySet<string> = new Set()): RoadmapNodeDto {
+  const goc = n; n = ganDangSoan(n, chuaMo); // khoá còn đang soạn ⇒ nói rõ, thôi trỏ vào khoá
+  const chuEn = buocEn(en, n.stageLabel, n.title, sd.lamDuoc);
   return { id: n.id, stage: n.stage, stageLabel: n.stageLabel, order: n.order, side: n.side, kind: n.kind,
     title: n.title, subtitle: n.subtitle, icon: n.icon, description: n.description, linkType: n.linkType, linkRef: n.linkRef,
     resources: taiNguyenEn(Array.isArray(n.resources) ? (n.resources as ResourceItem[]) : null),
     lessons: baiEn(Array.isArray(n.lessons) && n.lessons.length ? (n.lessons as BaiHocLienKet[]) : null),
-    hasBody: n.hasBody, nhomChon: n.nhomChon, ...sd, ...buocEn(en, n.stageLabel, n.title, sd.lamDuoc) };
+    hasBody: n.hasBody, nhomChon: n.nhomChon, ...sd, ...chuEn, descriptionEn: moTaEnDangSoan(goc, chuEn.descriptionEn, chuaMo) };
 }
 
 /** Gộp danh sách của bước giữ lại với các bước trùng, bỏ mục lặp. */
@@ -190,6 +193,7 @@ export async function getRoadmap(slug: string, userId?: number): Promise<Roadmap
     coBaiWeb: Array.isArray(n.lessons) && n.lessons.length > 0, nhomChon: nhom.nhom.get(n.id) ?? null,
   })), tepSoDo);
 
+  const chuaMo = await khoaChuaMo(nodes.map(slugKhoaCua).filter((x): x is string => x !== null));
   const en = docEn(roadmap.slug);
   const stages: RoadmapStageDto[] = [];
   for (const n of hien) {
@@ -203,7 +207,7 @@ export async function getRoadmap(slug: string, userId?: number): Promise<Roadmap
       resources: gopDanhSach<ResourceItem>([n.resources, ...trung.map((x) => x.resources)], (x) => x.url),
       hasBody: [n, ...trung].some((x) => coBodySet.has(x.id)),
       nhomChon: nhom.nhom.get(n.id) ?? null,
-    }, soDo.get(n.id)!, en));
+    }, soDo.get(n.id)!, en, chuaMo));
   }
 
   let doneNodeIds: number[] = [];

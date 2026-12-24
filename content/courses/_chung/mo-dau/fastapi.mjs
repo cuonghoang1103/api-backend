@@ -19,7 +19,7 @@ export default {
         { k: 'Spring Boot / NestJS', v: 'Heavier, strongly structured frameworks with dependency injection. FastAPI also has DI (<code>Depends</code>), in a much smaller form.' },
       ],
       realWorld: [
-        { name: 'Netflix Dispatch', v: 'Netflix’s open-source incident-management tool is built with a FastAPI backend.', src: 'https://github.com/Netflix/dispatch' },
+        { name: 'Netflix Dispatch', v: 'Netflix’s open-source incident-management tool was built with a FastAPI backend. (Archived on GitHub, last change September 2025; still worth reading.)', src: 'https://github.com/Netflix/dispatch' },
         { name: 'vLLM', v: 'The popular open-source LLM serving engine exposes an OpenAI-compatible HTTP server written with FastAPI.', src: 'https://github.com/vllm-project/vllm' },
         { name: 'Microsoft, Uber', v: 'The FastAPI homepage quotes engineers from Microsoft and Uber (Ludwig) describing how they use it.', src: 'https://fastapi.tiangolo.com/' },
         { name: 'This website', v: 'cuongthai.com’s backend is Node.js + Express with validation added by hand. In this course you will put that style next to FastAPI’s, so you see two ways of solving the same problem.' },
@@ -27,9 +27,9 @@ export default {
       outcomes: [
         'Design clear routes with path, query and body parameters that are validated automatically.',
         'Use Pydantic v2 for input and output models, and <code>Depends</code> to share DB sessions, auth and pagination.',
-        'Connect PostgreSQL through SQLModel/SQLAlchemy 2.0, with Alembic migrations.',
+        'Connect PostgreSQL through SQLModel/SQLAlchemy 2.1, with Alembic migrations.',
         'Build JWT authentication with OAuth2PasswordBearer, background tasks, and Server-Sent Events streaming for AI responses.',
-        'Write async tests with pytest + httpx and package the app with Docker and Uvicorn for deployment.',
+        'Write async tests with pytest and package the app with Docker and Uvicorn for deployment.',
       ],
       terms: [
         { k: 'ASGI / WSGI', v: 'The two standard interfaces between a Python web app and the server: asynchronous vs one-request-per-worker.' },
@@ -57,7 +57,7 @@ export default {
         { k: 'Spring Boot / NestJS', v: 'Framework nặng hơn, cấu trúc chặt, có dependency injection. FastAPI cũng có DI (<code>Depends</code>) nhưng gọn hơn nhiều.' },
       ],
       realWorld: [
-        { name: 'Netflix Dispatch', v: 'Công cụ quản lý sự cố mã nguồn mở của Netflix có backend viết bằng FastAPI.', src: 'https://github.com/Netflix/dispatch' },
+        { name: 'Netflix Dispatch', v: 'Công cụ quản lý sự cố mã nguồn mở của Netflix có backend viết bằng FastAPI. (Kho đã đóng băng, lần sửa cuối tháng 9/2025; đọc mã thì vẫn đáng.)', src: 'https://github.com/Netflix/dispatch' },
         { name: 'vLLM', v: 'Engine phục vụ LLM mã nguồn mở rất phổ biến; server HTTP tương thích OpenAI của nó viết bằng FastAPI.', src: 'https://github.com/vllm-project/vllm' },
         { name: 'Microsoft, Uber', v: 'Trang chủ FastAPI trích lời kỹ sư Microsoft và Uber (Ludwig) kể họ dùng nó thế nào.', src: 'https://fastapi.tiangolo.com/' },
         { name: 'Chính trang web này', v: 'Backend của cuongthai.com là Node.js + Express, phần validate thêm bằng tay. Trong khoá, bạn sẽ đặt kiểu đó cạnh kiểu của FastAPI để thấy hai cách giải cùng một bài toán.' },
@@ -65,9 +65,9 @@ export default {
       outcomes: [
         'Thiết kế route rõ ràng với tham số path, query và body được validate tự động.',
         'Dùng Pydantic v2 cho model vào lẫn ra, và <code>Depends</code> để chia sẻ DB session, xác thực, phân trang.',
-        'Nối PostgreSQL qua SQLModel/SQLAlchemy 2.0, quản lý migration bằng Alembic.',
+        'Nối PostgreSQL qua SQLModel/SQLAlchemy 2.1, quản lý migration bằng Alembic.',
         'Dựng xác thực JWT với OAuth2PasswordBearer, tác vụ nền, và streaming Server-Sent Events cho phản hồi AI.',
-        'Viết test async bằng pytest + httpx và đóng gói bằng Docker + Uvicorn để deploy.',
+        'Viết test async bằng pytest và đóng gói bằng Docker + Uvicorn để deploy.',
       ],
       terms: [
         { k: 'ASGI / WSGI', v: 'Hai chuẩn giao tiếp giữa web app Python và server: bất đồng bộ, so với một request mỗi worker.' },
@@ -90,14 +90,14 @@ export default {
       lead: 'Part 1 explained what FastAPI is. This part starts with the bug it is designed to prevent, then gives you the prerequisites, the jobs, the course map, and a side-by-side with Node.js/Express if you already know it.',
       withoutIt: [
         { title: 'A wrong type that travels deep.', body: 'A mobile app sends <code>{"quantity": "two"}</code> instead of <code>2</code>. Without validation, the API passes it along; the price calculation multiplies a string, the database rejects the insert, or worse, a background worker crashes and retries forever. The real error appears three layers away from its cause, in a log nobody reads. With a Pydantic model, the request is rejected at the door with HTTP 422 and a message saying exactly which field is wrong.' },
-        { title: 'Docs that lie.', body: 'Hand-written API docs drift: the code changes, the wiki does not. Frontend developers code against the wiki and break. When the docs are generated from the same models that validate requests, they cannot drift.' },
-        { title: 'One slow call blocks everyone.', body: 'A synchronous endpoint waiting thirty seconds for an LLM ties up its worker the whole time; a handful of users can exhaust the server. Async endpoints and streaming (Chapter 7) keep the server responsive — as long as you do not call blocking code inside <code>async def</code>, a classic mistake covered in the course.' },
+        { title: 'Docs that lie.', body: 'Hand-written API docs drift: the code changes, the wiki does not. Frontend developers code against the wiki and break. When the docs are generated from the same models that validate requests, the shapes cannot drift. (The errors that you raise yourself still have to be declared; Lesson 1.5.)' },
+        { title: 'One slow call blocks everyone.', body: 'A synchronous endpoint waiting thirty seconds for an LLM holds one of a limited number of threads the whole time (40 by default); when they are used up, everybody else waits. Async endpoints and streaming (Chapter 7) keep the server responsive — as long as you do not call blocking code inside <code>async def</code>, a classic mistake covered in the course.' },
       ],
       whenNot: '<p>FastAPI is not the answer to everything. If you need a full website with server-rendered pages, an admin panel and an ORM out of the box, <strong>Django</strong> is often faster to ship. If your team’s backend is already Node.js, Java or C#, adding a Python service just for CRUD adds a second stack to maintain. FastAPI shines for <strong>API-first services</strong>, especially ones that sit next to Python libraries — ML models, RAG pipelines, data tools — where Python is required anyway.</p>',
       prereq: [
         { href: '/courses/python', title: 'Python for Backend & AI', why: 'Functions, classes, type hints and async/await basics — FastAPI is built entirely on them.' },
         { href: '/courses/postgresql', title: 'PostgreSQL', why: 'Basic SQL for Chapter 4 (SQLModel/SQLAlchemy and Alembic).' },
-        { href: '/courses/docker', title: 'Docker', why: 'The fastest way to run PostgreSQL for the labs, and how you deploy in Chapter 10.' },
+        { href: '/courses/docker', title: 'Docker', why: 'Only from Lesson 10.2 on, for packing and deploying. Until then you need Python and nothing else.' },
         { href: '/courses/api-design', title: 'API & System Design', why: 'Optional: what a good REST endpoint and status code look like.' },
       ],
       jobs: '<p>FastAPI is common in job posts for <strong>Python backend developer</strong>, <strong>AI/LLM application engineer</strong> and <strong>ML engineer</strong> roles, where a model or a RAG pipeline must be served as an API. Interviews ask the questions from Part 1, then usually a small task: "build an endpoint that validates this payload and returns paginated results", plus questions about auth (JWT), testing and how you deploy.</p><p><strong>If you already know Node.js/Express:</strong> a route decorator <code>@app.get("/items/{id}")</code> is <code>app.get("/items/:id", …)</code>; a Pydantic model replaces your zod schema; <code>Depends</code> replaces middleware that attaches <code>req.user</code>; Uvicorn plays the role of the Node process. The concepts transfer — the course points out each match as it goes.</p>',
@@ -125,7 +125,7 @@ export default {
       summary: [
         'Validating at the door (HTTP 422) stops bad data before it crashes something three layers deeper.',
         'Choose FastAPI for API-first services, especially next to Python AI/ML code; Django for full websites with admin.',
-        'Learn Python, basic SQL and Docker first; the course goes routing → data → auth → AI streaming → deploy.',
+        'Learn Python and basic SQL first; Docker can wait until Chapter 10; the course goes routing → data → auth → AI streaming → deploy.',
       ],
       next: 'Lesson 0.1 — installing FastAPI and running your first server.',
     },
@@ -133,14 +133,14 @@ export default {
       lead: 'Phần 1 giải thích FastAPI là gì. Phần này mở bằng đúng loại lỗi mà nó sinh ra để chặn, rồi đưa bạn kiến thức cần trước, công việc, bản đồ khoá, và đặt cạnh Node.js/Express nếu bạn đã biết.',
       withoutIt: [
         { title: 'Một giá trị sai kiểu đi sâu vào trong.', body: 'Ứng dụng điện thoại gửi <code>{"quantity": "two"}</code> thay vì <code>2</code>. Không validate thì API cứ thế chuyển tiếp; phép tính giá nhân một chuỗi, database từ chối câu insert, hoặc tệ hơn, một worker chạy nền sập rồi thử lại mãi. Lỗi thật hiện ra cách nguyên nhân ba tầng, trong một file log không ai đọc. Có Pydantic model thì request bị chặn ngay ở cửa với HTTP 422 và thông báo chỉ đúng trường nào sai.' },
-        { title: 'Tài liệu nói dối.', body: 'Tài liệu API viết tay sẽ lệch dần: code đổi, wiki không đổi. Lập trình viên frontend code theo wiki rồi hỏng. Khi tài liệu sinh ra từ chính các model dùng để validate request, nó không thể lệch.' },
-        { title: 'Một lời gọi chậm chặn tất cả.', body: 'Endpoint đồng bộ chờ LLM ba mươi giây sẽ giữ worker suốt thời gian đó; vài người dùng là đủ làm cạn server. Endpoint async và streaming (Chương 7) giữ server luôn phản hồi — miễn là bạn không gọi code chặn bên trong <code>async def</code>, một lỗi kinh điển mà khoá có bài riêng.' },
+        { title: 'Tài liệu nói dối.', body: 'Tài liệu API viết tay sẽ lệch dần: code đổi, wiki không đổi. Lập trình viên frontend code theo wiki rồi hỏng. Khi tài liệu sinh ra từ chính các model dùng để validate request, phần dạng dữ liệu không thể lệch. (Những lỗi bạn tự ném thì vẫn phải tự khai; Bài 1.5.)' },
+        { title: 'Một lời gọi chậm chặn tất cả.', body: 'Endpoint đồng bộ chờ LLM ba mươi giây sẽ giữ một luồng suốt thời gian đó, mà số luồng thì có hạn (mặc định 40); hết luồng là mọi người khác phải chờ. Endpoint async và streaming (Chương 7) giữ server luôn phản hồi — miễn là bạn không gọi code chặn bên trong <code>async def</code>, một lỗi kinh điển mà khoá có bài riêng.' },
       ],
       whenNot: '<p>FastAPI không phải lời giải cho mọi thứ. Nếu bạn cần cả một website có trang render phía server, trang quản trị và ORM sẵn có, <strong>Django</strong> thường ra sản phẩm nhanh hơn. Nếu backend của đội đã là Node.js, Java hay C#, thêm một service Python chỉ để làm CRUD là thêm một stack nữa phải bảo trì. FastAPI toả sáng ở các <strong>service lấy API làm trung tâm</strong>, nhất là những service đứng cạnh thư viện Python — model ML, pipeline RAG, công cụ dữ liệu — nơi đằng nào cũng phải dùng Python.</p>',
       prereq: [
         { href: '/courses/python', title: 'Python for Backend & AI', why: 'Hàm, class, type hint và async/await cơ bản — FastAPI dựng hoàn toàn trên những thứ này.' },
         { href: '/courses/postgresql', title: 'PostgreSQL', why: 'SQL cơ bản cho Chương 4 (SQLModel/SQLAlchemy và Alembic).' },
-        { href: '/courses/docker', title: 'Docker', why: 'Cách nhanh nhất để chạy PostgreSQL cho lab, và là cách deploy ở Chương 10.' },
+        { href: '/courses/docker', title: 'Docker', why: 'Chỉ cần từ Bài 10.2, để đóng gói và đưa lên. Trước đó bạn chỉ cần Python.' },
         { href: '/courses/api-design', title: 'API & System Design', why: 'Không bắt buộc: một endpoint REST và mã trạng thái tốt trông thế nào.' },
       ],
       jobs: '<p>FastAPI hay xuất hiện trong tin tuyển <strong>lập trình viên backend Python</strong>, <strong>kỹ sư ứng dụng AI/LLM</strong> và <strong>kỹ sư ML</strong> — nơi một model hay pipeline RAG phải được phục vụ thành API. Phỏng vấn hỏi các câu ở Phần 1, rồi thường cho một bài nhỏ: "dựng endpoint validate payload này và trả kết quả có phân trang", cộng câu hỏi về xác thực (JWT), test và cách bạn deploy.</p><p><strong>Nếu bạn đã biết Node.js/Express:</strong> decorator <code>@app.get("/items/{id}")</code> chính là <code>app.get("/items/:id", …)</code>; Pydantic model thay cho schema zod; <code>Depends</code> thay cho middleware gắn <code>req.user</code>; Uvicorn đóng vai tiến trình Node. Khái niệm mang sang được hết — khoá sẽ chỉ ra từng chỗ tương ứng khi đi qua.</p>',
@@ -168,7 +168,7 @@ export default {
       summary: [
         'Validate ngay ở cửa (HTTP 422) chặn dữ liệu xấu trước khi nó làm sập thứ gì đó ba tầng bên dưới.',
         'Chọn FastAPI cho service lấy API làm trung tâm, nhất là cạnh code AI/ML bằng Python; chọn Django cho website đầy đủ có trang quản trị.',
-        'Học trước Python, SQL cơ bản và Docker; khoá đi routing → data → auth → AI streaming → deploy.',
+        'Học trước Python và SQL cơ bản; Docker để tới Chương 10 cũng được; khoá đi routing → data → auth → AI streaming → deploy.',
       ],
       next: 'Bài 0.1 — cài đặt FastAPI và chạy server đầu tiên.',
     },

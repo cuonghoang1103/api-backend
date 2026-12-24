@@ -14,7 +14,9 @@ export const quyetCo = (macDinh: MacDinh, may: string | null): boolean => (macDi
 function docMay(): string | null {
   try { const q = new URLSearchParams(window.location.search).get('cm-dien'); if (q === 'moi' || q === 'cu') localStorage.setItem(KHOA, q); else if (q === 'macdinh') localStorage.removeItem(KHOA); return localStorage.getItem(KHOA); } catch { return null; }
 }
-export const docCo = (): boolean => { if (typeof window === 'undefined' || hong) return false; return (nho ??= quyetCo(MAC_DINH, docMay())); };
+/** Trình duyệt quá cũ (Safari trước 16) không vẽ được bo góc trên canvas: ở lại bản cũ. */
+const veDuoc = (): boolean => typeof Path2D !== 'undefined' && typeof Path2D.prototype.roundRect === 'function';
+export const docCo = (): boolean => { if (typeof window === 'undefined' || hong) return false; return (nho ??= veDuoc() && quyetCo(MAC_DINH, docMay())); };
 /** Máy mới vừa hỏng: cả trang về bản cũ ngay. */
 export const baoHong = (vi: unknown): void => { if (hong) return; hong = true; console.warn('[cuongmini] máy diễn mới hỏng, về bản cũ', vi); nghe.forEach((f) => f()); };
 export const ngheCo = (f: () => void) => { nghe.add(f); return () => { nghe.delete(f); }; };

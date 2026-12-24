@@ -12,7 +12,7 @@ BO = [r'<h4>(?:Check yourself with this|Tự chấm bằng dữ liệu này)</h4
 
 def gon(s: str) -> str:
     s = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", s.replace("\r\n", "\n")); s = re.sub(r"(?m)^npm notice.*\n?", "", s)
-    s = re.sub(r"(?m)^date: .*GMT$", "date: …", s); s = re.sub(r"\[[\d.…]+ ?m?s\]", "[ms]", s); s = re.sub(r"\d+\.\d\d s\b", "N s", s); s = re.sub(r"1: +N s", "1: N s", s)
+    s = re.sub(r"(?m)^date: .*GMT$", "date: …", s); s = re.sub(r"\[[\d.…]+ ?m?s\]", "[ms]", s); s = re.sub(r"\d+\.\d\d(?:\d\d)? s\b", "N s", s); s = re.sub(r"(passed|failed)\b([^\n]*) in (?:…|[\d.]+)s", r"\1\2 in …s", s); s = re.sub(r"1: +N s", "1: N s", s)
     s = s.replace(str(GOI), "/home/an/tra-don").replace("/private/home", "/home"); return re.sub(r"[ \t]+", " ", s).strip()
 
 

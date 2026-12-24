@@ -60,7 +60,7 @@ const PY = process.argv.includes('--py') ? process.argv[process.argv.indexOf('--
 const r = spawnSync(PY, ['-I', fileURLToPath(new URL('_kiem.py', thu))], { input: JSON.stringify({ khoi: KHOI, ma: KHOI_MA }), encoding: 'utf8' });
 if (r.status !== 0) bao('không chạy được _kiem.py', String(r.stderr).slice(-300)); else JSON.parse(r.stdout).loi.forEach((x) => bao(x));
 /** Thực hành không có kết quả in ra để so (tự chấm bằng mắt ngay trên máy). */
-const TU_XEM = new Set(['fa-1-7-lab']);   // kết quả phải ra nằm trong khối riêng, lời giải dùng lại khối đó
+const TU_XEM = new Set(['fa-1-7-lab', 'fa-2-5-lab']);   // kết quả phải ra nằm trong khối riêng, lời giải dùng lại khối đó
 for (const b of BAI) {
   if (b.lab && !b.lab.giai?.some((x) => x.thu) && !TU_XEM.has(b.slug)) bao(b.slug, 'thực hành chưa có dữ liệu và kết quả để tự chấm');
   if (/^Lab/.test(b.ten[0])) { const h = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug === b.slug)?.content ?? ''; if (!/The output you must get|Check yourself/.test(h)) bao(b.slug, 'lab chưa có kết quả phải ra trong đề'); if (!/<th>Points<\/th>/.test(h)) bao(b.slug, 'lab thiếu thang điểm'); }
@@ -85,7 +85,7 @@ for (const x of KHOI.filter((k) => !k.id.includes('codelab'))) {
 // không có khối nào trong khoá này được chết giữa chừng mà người soạn không hay
 for (const [id, v] of Object.entries(JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8')))) if (v.ra?.some((x) => /Traceback \(most recent call last\)/.test(x))) bao(id, 'chương trình dừng vì lỗi (Traceback)');
 // An toàn cho người học: mã mẫu không đọc, ghi, xoá tệp thật và không gọi ra mạng ngoài. (_chay.py còn đặt tệp mồi .env và ~/.ssh rồi kiểm lại sau mỗi khối.)
-const CAM = [[/(?<!fake)(?<!['"]\*)\.env\b(?!\w)/, 'đụng tới .env thật'], [/Path\.home|expanduser|\.ssh|["']~\//, 'đụng tới thư mục nhà'], [/rmtree\(|os\.remove\(|shell=True/, 'xoá tệp hoặc mở shell'], [/https?:\/\/(?!127\.0\.0\.1|203\.0\.113\.|localhost|[\w.-]*\.example\b|\{)/, 'gọi địa chỉ ngoài']];
+const CAM = [[/(?<!fake|local)(?<!['"]\*)\.env\b(?!\w)/, 'đụng tới .env thật'], [/Path\.home|expanduser|\.ssh|["']~\//, 'đụng tới thư mục nhà'], [/rmtree\(|os\.remove\(|shell=True/, 'xoá tệp hoặc mở shell'], [/https?:\/\/(?!127\.0\.0\.1|203\.0\.113\.|localhost|[\w.-]*\.example\b|\{)/, 'gọi địa chỉ ngoài']];
 for (const { id, tep } of KHOI) for (const [ten, ma] of Object.entries(tep)) for (const [mau, loi] of CAM) { const m = String(ma).match(mau); if (m) bao(id, ten, loi, m[0]); }
 const { THIEU } = await import('./_chung.mjs');
 if (THIEU.length) console.log(`⚠ ${THIEU.length} chỗ chưa có câu trả lời thật (chưa gộp lên web được): ${THIEU.map((x) => x.id).join(', ')}`);

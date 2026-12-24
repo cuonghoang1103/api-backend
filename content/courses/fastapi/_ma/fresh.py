@@ -9,7 +9,8 @@ import shutil
 import sys
 from pathlib import Path
 
-READY = "fresh.py world.py ask.py many.py label.py check_lab1.py".split()
+READY = "fresh.py world.py ask.py many.py label.py".split()
+READY += ["check_lab1.py", "check_lab2.py"]
 
 
 def main() -> None:

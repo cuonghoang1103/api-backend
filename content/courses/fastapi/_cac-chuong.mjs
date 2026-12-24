@@ -2,4 +2,5 @@
 import S00 from './s00-mo-dau.mjs';
 import S01 from './s01-dinh-tuyen.mjs';
 import S01B from './s01b-async-lab.mjs';
-export default [S00, [...S01, ...S01B]];
+import S02 from './s02-pydantic.mjs';
+export default [S00, [...S01, ...S01B], S02];

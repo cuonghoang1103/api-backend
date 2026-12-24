@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { boCho, khiNgungCuon } from '@/components/cuongmini/giacQuan';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
+import { khiYen } from './kich';
 import { timSan, type CoCanh, type San } from './timSan';
 import s from './canh.module.css';
 
@@ -22,7 +23,7 @@ export default function SanKhau({ duong, co, mini, ve }: { duong: string; /** Cu
     let rong = window.innerWidth, cao = 0; const ro = new ResizeObserver(() => { const c = document.documentElement.scrollHeight; if (Math.abs(c - cao) > 2 || window.innerWidth !== rong) { cao = c; rong = window.innerWidth; cham(500); } }); ro.observe(document.body); const veDau = () => { if (cho && window.scrollY <= window.innerHeight * 0.4) cham(300); }; window.addEventListener('scrollend', veDau);
     return () => { dung = true; clearTimeout(hen); lai.forEach(clearTimeout); ro.disconnect(); boCho(chu); window.removeEventListener('scrollend', veDau); };
   }, [duong, co, mini]);
-  useEffect(() => { const e = goc.current; if (!e || !san) { setThay(false); return; } let trong = false; const /* đổi chỗ CuongMini giữa lúc đang cuộn là khựng trên máy yếu ⇒ đợi ngừng cuộn */ xet = () => khiNgungCuon(e, () => setThay(trong && document.visibilityState !== 'hidden')), io = new IntersectionObserver(([x]) => { trong = x.isIntersecting; xet(); }, { rootMargin: '-60px 0px 0px 0px', threshold: 0.3 }); io.observe(e); document.addEventListener('visibilitychange', xet); return () => { io.disconnect(); boCho(e); document.removeEventListener('visibilitychange', xet); }; }, [san]);
+  useEffect(() => { const e = goc.current; if (!e || !san) { setThay(false); return; } let trong = false, huy = () => {}; const /* đổi chỗ CuongMini giữa lúc đang cuộn là khựng trên máy yếu ⇒ đợi trang yên hẳn */ xet = () => { huy(); huy = khiYen(() => setThay(trong && document.visibilityState !== 'hidden'), 150); }, io = new IntersectionObserver(([x]) => { trong = x.isIntersecting; xet(); }, { rootMargin: '-60px 0px 0px 0px', threshold: 0.3 }); io.observe(e); document.addEventListener('visibilitychange', xet); return () => { io.disconnect(); huy(); document.removeEventListener('visibilitychange', xet); }; }, [san]);
   useEffect(() => { datCoCanh(mini && !!san && thay); }, [mini, san, thay, datCoCanh]); useEffect(() => () => datCoCanh(false), [datCoCanh]);
   const datCoSan = useNutNoiStore((x) => x.datCoSan), co1 = mini && !!san; useEffect(() => { datCoSan(co1); return () => datCoSan(false); }, [co1, datCoSan]);
   if (!san) return null; const c = co[san.bo];

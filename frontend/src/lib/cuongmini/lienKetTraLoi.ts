@@ -26,8 +26,20 @@ const DUOI = /[.,;:!?]{1,5}$/;
 /** Ngoài khối mã: `f` chạy trên từng đoạn chữ thường. */
 const ngoaiMa = (s: string, f: (x: string) => string) => s.split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/).map((x, i) => (i % 2 ? x : f(x))).join('');
 
+/**
+ * Tên song ngữ "EN|||VI" lọt vào câu trả lời ⇒ đúng một thứ tiếng (WEB-62). Tên trong ngoặc kép, chữ đậm hay `[…]` lấy đúng nửa; ranh giới không rõ thì
+ * đổi thành " / ". Dòng bảng Markdown và khối mã giữ nguyên. Cùng luật với `src/utils/songNgu.ts › boDauGachDung` ở máy chủ.
+ */
+export function boDauGachDung(md: string, en: boolean): string {
+  if (!md.includes('|||')) return md;
+  return ngoaiMa(md, (x) => x.split('\n').map((d) => (!d.includes('|||') || d.trimStart().startsWith('|') ? d : d
+    .replace(/(["“*[])([^"“”*[\]|\n]{1,200})\|\|\|([^"“”*[\]|\n]{1,200})(?=["”*\]])/g, (_a, mo: string, e: string, vi: string) => mo + ((en ? e : vi).trim() || e.trim()))
+    .replace(/ {0,3}\|\|\| {0,3}/g, ' / '))).join('\n'));
+}
+
 /** Các thẻ của một câu trả lời: mỗi trang một thẻ, khoá đứng trước, nhiều nhất `toiDa`. */
-export function layLienKet(md: string, toiDa = 4): LienKet[] {
+export function layLienKet(goc: string, toiDa = 4, en = false): LienKet[] {
+  const md = boDauGachDung(goc, en);
   const ra = new Map<string, LienKet>();
   const them = (href: string, ten = '') => {
     const l = loaiLienKet(href.replace(DUOI, '')); if (!l) return; const t = ten.replace(/[*_`]/g, '').trim(); const dep = t && !/^(?:https?:|\/)/.test(t) ? t : ''; const cu = ra.get(l.duong);
@@ -38,8 +50,8 @@ export function layLienKet(md: string, toiDa = 4): LienKet[] {
   return [...ra.values()].sort((a, b) => thu[a.loai] - thu[b.loai]).slice(0, toiDa);
 }
 /** Link trần tới trang của web ⇒ link có tên; link đầy đủ ⇒ link tương đối, để bấm là đi trong trang. */
-export function gonLienKet(md: string): string {
-  return ngoaiMa(md, (x) => x
+export function gonLienKet(md: string, en = false): string {
+  return ngoaiMa(boDauGachDung(md, en), (x) => x
     .replace(MD, (a, t: string, h: string) => { const d = veDuongNoiBo(h); const l = loaiLienKet(h); return d && h !== d ? `[${l && /^https?:/.test(t) ? tuSlug(l.slug) : t}](${d})` : a; })
     .replace(TRAN, (u, i: number, ca: string) => {
       if (ca.slice(Math.max(0, i - 2), i) === '](') return u; const duoi = DUOI.exec(u)?.[0] ?? ''; const l = loaiLienKet(u.slice(0, u.length - duoi.length)); return l ? `[${tuSlug(l.slug)}](${l.duong})${duoi}` : u;

@@ -44,6 +44,8 @@ const MAU_SAN_PHAM: RegExp[] = [
   /\bapp\b|ung dung|tai (app|ve|ung dung)|android|\bios\b|iphone|ipad|app ?store|desktop|may tinh.{0,15}(app|ung dung|cai)|extension|vs ?code|cursor|\bcli\b|key terminal|llm-key|kiem tra key|download/,
   // Học trên trang
   /khoa hoc|\bkhoa\b|academy|luyen phong van|cv builder|lam cv|viet cv|code ?lab|phong thi|de thi|\bexam\b|lo trinh|roadmap|chung chi|\bhoc\b.{0,40}\b(o dau|khoa nao|bat dau|tu dau|tren)\b|\bcourse/,
+  // Con số của khoá học: "kỳ 5 có những môn nào", "how many courses"
+  /\b(bao nhieu|may) (khoa|bai|chuong|mon)\b|\bky (\d{1,2}|may|nao)\b|\bhow many (courses|lessons|terms)\b|\bterm \d{1,2}\b|\b(which|what) (term|semester)\b/,
   // Hỗ trợ, chính sách, riêng tư
   /bao loi|gop y|ho tro|lien he|messenger|khong vao duoc|loi (web|trang|app|dang nhap|thanh toan)|quyen rieng tu|du lieu (ca nhan|cua (toi|minh|em))|chinh sach|dieu khoan|privacy|support|contact|report (a )?bug|feedback/,
 ];

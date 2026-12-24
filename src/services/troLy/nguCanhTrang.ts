@@ -22,6 +22,7 @@
  * ⚠️ KHÔNG đổi model / cổng / trần chi phí — chỉ thêm chữ vào prompt (≤ TRAN_TONG ký tự ≈ 3k token).
  */
 import { z } from 'zod';
+import { boDauGachDung, pickLang } from '../../utils/songNgu.js';
 
 /** Loại trang — danh sách trắng. Lạ ⇒ 'trang'. */
 export const LOAI_TRANG = [
@@ -150,6 +151,10 @@ export function docNguCanhTrang(raw: unknown): KetQuaDoc {
     }
   }
   if (d.ngonNguTrang) nc.ngonNguTrang = d.ngonNguTrang;
+  // Trang (nhất là bản app cũ) có thể gửi nguyên tên "EN|||VI": tách trước khi vào lời dặn, không thì model chép lại dấu đó.
+  const ngon = nc.ngonNguTrang ?? 'vi';
+  nc.tieuDe = pickLang(nc.tieuDe, ngon); if (nc.muc) nc.muc = nc.muc.map((m) => pickLang(m, ngon));
+  for (const k of ['buoc', 'noiDung', 'doanChon', 'ketQua'] as const) if (nc[k]) nc[k] = boDauGachDung(nc[k]!, ngon);
 
   // Phòng thi tính giờ: KHÔNG giữ bất kỳ nội dung nào ngoài tiêu đề + đường dẫn, kể cả client lỡ gửi.
   if (d.chan === true || loai === 'thi-that') {

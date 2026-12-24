@@ -31,8 +31,10 @@ html.theme-dark .gsb { --gsb-nhan-chu: color-mix(in srgb, var(--gsb-nhan) 66%, #
   background: linear-gradient(180deg, var(--gsb-nhan-nhat), transparent);
   flex-shrink: 0;
 }
-.gsb-dau-ten { font-size: 14px; font-weight: 700; line-height: 1.25; color: var(--gsb-chu); display: flex; align-items: center; gap: 6px; }
+.gsb-dau-ten { font-size: 14px; font-weight: 700; line-height: 1.25; color: var(--gsb-chu); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .gsb-dau-phu { font-size: 12px; color: var(--gsb-chu-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gsb-dau-khoi { min-width: 0; flex: 1; overflow: hidden; }
+.gsb-dau-video { display: inline-flex; vertical-align: -2px; margin-right: 5px; color: var(--gsb-nhan-chu); }
 .gsb-huy-hieu {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 1px 7px; border-radius: 999px;

@@ -19,6 +19,7 @@ import { logger } from '../../utils/logger.js';
 import { llmComplete } from '../interview/llm/index.js';
 import { homNayVN, LOAI_VIEC, type ViecMoi } from './hocTap.service.js';
 import { tuanHienTai } from './ruiRo.js';
+import { tieuDeVi } from '../../utils/songNgu.js';
 
 export interface KeHoachDeNghi {
   tomTat: string;
@@ -71,14 +72,14 @@ async function dungNguCanh(userId: number, monId: number, ghiChu: string | undef
       const xong = new Set(
         (await prisma.lessonProgress.findMany({ where: { isCompleted: true, enrollment: { userId, courseId: mon.courseId } }, select: { lessonId: true } })).map((x) => x.lessonId),
       );
-      const dong: string[] = [`Khoá Academy "${course.title}" (slug ${course.slug}). [x] = sinh viên đã đánh dấu học xong trên web.`];
+      const dong: string[] = [`Khoá Academy "${tieuDeVi(course.title)}" (slug ${course.slug}). [x] = sinh viên đã đánh dấu học xong trên web.`];
       let dem = 0;
       for (const s of course.sections) {
-        dong.push(`## ${s.title}`);
+        dong.push(`## ${tieuDeVi(s.title)}`);
         for (const l of s.lessons) {
           if (dem++ > 400) break;
           baiHopLe.set(l.id, course.slug);
-          dong.push(`- [${xong.has(l.id) ? 'x' : ' '}] id ${l.id} · ${l.lessonType} · ${l.title}`);
+          dong.push(`- [${xong.has(l.id) ? 'x' : ' '}] id ${l.id} · ${l.lessonType} · ${tieuDeVi(l.title)}`);
         }
       }
       mucLuc = dong.join('\n').slice(0, 45_000);
@@ -91,7 +92,7 @@ async function dungNguCanh(userId: number, monId: number, ghiChu: string | undef
     orderBy: { title: 'asc' },
     take: 250,
   });
-  const slugHopLe = new Map(khoaNen.map((k) => [k.slug, k.title]));
+  const slugHopLe = new Map(khoaNen.map((k) => [k.slug, tieuDeVi(k.title)]));
 
   const thi = await prisma.lichThi.findMany({ where: { userId, maMon: { equals: mon.maMon, mode: 'insensitive' } }, orderBy: { ngay: 'asc' } });
   const daCo = await prisma.nhiemVuHoc.findMany({ where: { monId }, select: { tieuDe: true, trangThai: true, tuan: true }, take: 200 });
@@ -108,7 +109,7 @@ async function dungNguCanh(userId: number, monId: number, ghiChu: string | undef
     mucLuc,
     '',
     '# Khoá nền tảng đang có trên web (slug · tên)',
-    khoaNen.map((k) => `${k.slug} · ${k.title}`).join('\n'),
+    khoaNen.map((k) => `${k.slug} · ${tieuDeVi(k.title)}`).join('\n'),
   ].filter(Boolean).join('\n');
 
   return { mon, tuan, userText, baiHopLe, slugHopLe };

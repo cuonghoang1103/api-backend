@@ -5649,3 +5649,24 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `llm/cauLoiCong.ts` nhận ra câu báo lỗi và lỗi hết tiền ở một chỗ cho mọi đường; mọi việc lùi sang modelapi trong cùng lượt; hết tiền hoặc khoá hỏng thì nghỉ 10 phút thay vì 1; gãy giữa câu thì giữ phần đã hiện. Trang quản trị có bảng cổng nào vừa trả lời từng việc và lý do lần nghỉ gần nhất (`llm/soPhucVu.ts`).
 - **Ảnh hưởng:** không có số liệu cho các lượt trước đây vì log cũ không tách được. Test `llm/gwaiHong.test.ts` giữ lại đủ các kiểu hỏng.
 - **Bài học:** ngoại lệ "việc này không được lùi" phải ghi điều kiện hết hiệu lực. Đường lùi phải thử bằng cổng hỏng thật nhiều kiểu, không chỉ 500.
+
+## 24/12/2026 — Thẻ khoá học dưới câu trả lời của CuongMini hiện "Web Programming Foundations|||Nền tảng Lập trình Web" (WEB-62)
+- **Triệu chứng:** hỏi khoá nào nên học trước, thẻ khoá ở khung nhỏ và /chat ghi cả hai thứ tiếng cách nhau bằng "|||".
+- **Nguyên nhân:** `frontend/src/components/cuongmini/NoiRieng.tsx` lấy thẳng `title` của `GET /courses`. Rà ra thêm: danh sách khoá trong lời dặn (`kienThucCuongThai/index.ts`), tên khoá và tên bài của gia sư (`courseTutor.service.ts`), kế hoạch học (`hocTap/keHoachAI.ts`), đoạn RAG và tiêu đề trang gửi lên đều đưa nguyên chuỗi, nên model có thể chép lại dấu đó vào câu trả lời.
+- **Cách sửa:** tách theo ngôn ngữ ở từng chỗ; `utils/songNgu.ts › boDauGachDung` cho chữ tự do; phía trình duyệt lọc thêm một lớp trong `lienKetTraLoi.ts`, nên cuộc trò chuyện cũ cũng hết dấu. App máy tính dùng chung máy chủ nên câu chữ cũng sạch.
+- **Ảnh hưởng:** các khoá có tên khác nhau giữa hai thứ tiếng, từ khi có thẻ khoá.
+- **Bài học:** tên trong CSDL là dữ liệu hai thứ tiếng. Test giữ: đưa dữ liệu "EN|||VI" vào mọi nguồn rồi soát cả lời dặn, không soát từng hàm.
+
+## 24/12/2026 — CuongMini nói chưa biết khoá có mấy bài, thuộc kỳ mấy, trong khi trang đang ghi (WEB-63)
+- **Triệu chứng:** ở /courses hỏi "Khoá PostgreSQL có bao nhiêu bài học?", "Khoá Docker thuộc kỳ mấy?" thì trả lời chưa có thông tin chắc chắn; thẻ khoá ngay bên dưới ghi 121 bài.
+- **Nguyên nhân:** lời dặn chỉ có tên, mức và link của khoá (`kienThucCuongThai/index.ts`). Tìm khoá theo chủ đề tính độ phủ cả câu, nên câu hỏi có thêm vài chữ là không ra khoá nào. Môn Academy hỏi bằng mã (FER202) cũng không ra vì chỉ mục không có mã môn.
+- **Cách sửa:** `search/soLieuKhoa.ts` đọc số bài, chương, kỳ, giờ video, giá của mọi khoá từ đúng nguồn của thẻ khoá; đưa vào danh sách khoá, vào khoá khớp câu hỏi, vào khoá của trang đang mở và vào gia sư bài học. Hỏi con số thì tìm theo tên khoá và mã môn.
+- **Ảnh hưởng:** mọi bậc CuongMini, từ khi có khung chat.
+- **Bài học:** test giữ con số phải so với API mà trang đang đọc (`soLieuKhoa.db.test.ts`), không so với số chép tay.
+
+## 24/12/2026 — Tiêu đề khung gia sư trong bài học bị chồng chữ khi trang hiện tiếng Anh (WEB-61)
+- **Triệu chứng:** mở bài 8.1 FER202 ở khổ 1440, "CuongMini", "Lesson tutor" và "Watched the video" đè lên nhau.
+- **Nguyên nhân:** `frontend/src/components/chat/GiaSuTrongRobot.tsx` đặt hai huy hiệu không xuống dòng cạnh năm nút, trong khung rộng 420 px chỉ còn khoảng 130 px cho chữ. Tiếng Việt ngắn hơn nên ít lộ. Khung cuối bài (`CourseTutor.tsx`) ở 390 px cũng thiếu chỗ như vậy.
+- **Cách sửa:** `giaSu/DauGiaSu.tsx`: tên, rồi một dòng phụ tự cắt bằng dấu ba chấm; "đã xem video" thành biểu tượng có chữ giải thích. Khung cuối bài cho huy hiệu xuống dòng.
+- **Ảnh hưởng:** mọi bài có video, giao diện tiếng Anh, từ khi khung có thêm nút (24/12/2026).
+- **Bài học:** thêm nút vào một hàng thì phải đo lại chữ dài nhất của cả hai thứ tiếng. `dauGiaSu.test.ts` đo chồng chữ trong Chromium ở 1440, 1100, 390.

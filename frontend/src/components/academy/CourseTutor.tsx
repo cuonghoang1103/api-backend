@@ -161,12 +161,12 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
               {!co && <span className="gsb-huy-hieu" style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)', color: '#fff' }}>
                 <Crown size={10} /> Pro
               </span>}
+              {g.coVideo && <span className="gsb-huy-hieu" title={chu.daNgheVideoTitle}>{chu.daNgheVideo}</span>}
             </div>
             <div className="gsb-dau-phu" title={lessonTitle || label}>
               {inQuiz ? chu.phuQuiz : chu.phu(lessonTitle || label)}
             </div>
           </div>
-          {g.coVideo && <span className="gsb-huy-hieu" title={chu.daNgheVideoTitle}>{chu.daNgheVideo}</span>}
         </div>
 
         {turns.length === 0 && (

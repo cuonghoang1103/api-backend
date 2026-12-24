@@ -278,10 +278,6 @@ html.theme-dark {
 
 /* ── 1f. Floating AI assistant & seasonal decorations under ui-v2 ── */
 
-:root.ui-v2 .ai-fab-bubble {
-  display: none !important;
-}
-
 @media (max-width: 639.98px) {
   :root.ui-v2 .ai-robot-fab {
     bottom: calc(

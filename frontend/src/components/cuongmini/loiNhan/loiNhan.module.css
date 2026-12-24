@@ -1,0 +1,15 @@
+/* Bong bóng lời nhắn: chữ nhẹ, viền mảnh, không hoạt hình lặp. Ẩn thì vẫn có mặt để đo, nhưng không nhận chuột. */
+.bong { position: fixed; z-index: 101; left: 0; top: 0; width: max-content; display: flex; align-items: flex-start; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card, #fff); color: var(--text-primary); box-shadow: 0 8px 24px rgba(15, 18, 40, .14); visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .16s ease; }
+.bong[data-hien] { visibility: visible; opacity: 1; pointer-events: auto; }
+.bong[data-hien]::after { content: ''; position: absolute; width: 9px; height: 9px; background: inherit; border: solid var(--border-color); transform: rotate(45deg); }
+.bong[data-duoi='day']::after { right: 34px; bottom: -5.5px; border-width: 0 1px 1px 0; }
+.bong[data-duoi='phai']::after { right: -5.5px; top: 16px; border-width: 1px 1px 0 0; }
+.loi { flex: 1 1 auto; min-width: 0; padding: 9px 2px 9px 13px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.45; text-align: left; text-wrap: pretty; cursor: pointer; }
+.loi b { font-weight: 500; color: var(--accent-color); }
+.dong { position: relative; flex: none; width: 28px; height: 28px; margin: 5px 4px 0 0; display: grid; place-items: center; border: 0; border-radius: 9px; background: none; color: var(--text-muted); cursor: pointer; }
+.dong::before { content: ''; position: absolute; inset: -6px -4px -8px -2px; }
+.dong:hover { color: var(--text-primary); }
+.loi:focus-visible, .dong:focus-visible, .gon:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; border-radius: 12px; }
+/* Ba chấm: đậu ở góc trên ô robot, nhỏ, gần như không che thêm gì của trang. */
+.gon { position: fixed; z-index: 101; display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 34px; height: 24px; padding: 0; border: 1px solid var(--border-color); border-radius: 12px 12px 4px 12px; background: var(--bg-card, #fff); box-shadow: 0 3px 10px rgba(15, 18, 40, .16); cursor: pointer; }
+.gon i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent-color); }

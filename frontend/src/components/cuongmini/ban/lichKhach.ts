@@ -15,8 +15,6 @@ export const nenMoi = (c: Canh): boolean => !c.em && !c.an && !c.ban && !c.cuon 
 const THEO_TRANG: ReadonlyArray<[string, TenBan]> = [['/code-lab', 'coder'], ['/academy', 'tutor'], ['/roadmap', 'researcher'], ['/exam', 'reviewer'], ['/language', 'translator'], ['/work', 'builder'], ['/ai-code', 'buddy']];
 const LUOT: readonly TenBan[] = ['coder', 'translator', 'tutor', 'buddy', 'researcher', 'reviewer', 'builder'];
 export const khachCua = (duong: string, lan: number): TenBan => (lan === 0 ? THEO_TRANG.find(([d]) => duong === d || duong.startsWith(`${d}/`))?.[1] : undefined) ?? LUOT[Math.abs(lan) % LUOT.length];
-/** Máy yếu không có khách: hai người cùng diễn tốn gấp đôi. Xét riêng ở đây, không trông vào mức mặc định của `mucMay`. Ai tự chọn Đầy đủ trong Cài đặt thì vẫn có. */
-export const mayDuKhach = (n: { hardwareConcurrency?: number; deviceMemory?: number; connection?: { saveData?: boolean } }, tuChonDu: boolean): boolean => tuChonDu || ((n.hardwareConcurrency ?? 8) > 4 && (n.deviceMemory ?? 8) > 4 && !n.connection?.saveData);
 /** Khách đi vào từ cách chỗ đứng bao xa (px). */
 export const DUONG_DI = 46;
 /** Trò hai người vừa chỗ ở góc trang. Sưởi lửa chỉ mùa đông. */

@@ -5,11 +5,11 @@ import dynamic from 'next/dynamic';
 import { createPortal } from 'react-dom';
 import { muonSan, traSan, trangEm } from '../dieuKhienRobot';
 import { dangCuon } from '../giacQuan';
-import { daChonMuc, docMuc } from '../mucMay';
+import { docMuc } from '../mucMay';
 import { useNutNoiStore } from '../nutNoiStore';
 import type { TenBan } from './daBan';
 import { rongCan } from './choKhach';
-import { mayDuKhach, khachCua, nenMoi, troKhach } from './lichKhach';
+import { khachCua, nenMoi, troKhach } from './lichKhach';
 import type { TroNhom } from './troNhom';
 
 const CanhKhach = dynamic(() => import('./CanhKhach'), { ssr: false }); const CAO = 74;
@@ -30,7 +30,7 @@ export default function KhachGhe({ duong }: { duong: string }) {
     let cuoi = performance.now(); const cham = () => { cuoi = performance.now(); }; const P = { passive: true } as const; for (const l of ['pointermove', 'pointerdown', 'keydown', 'wheel'] as const) window.addEventListener(l, cham, P);
     const h = window.setInterval(() => {
       const nay = performance.now(); const nut = document.querySelector('.ai-robot-fab .cmr-fab'); if (!nut) return;
-      if (!nenMoi({ em: trangEm(duong), rong: window.innerWidth, mucDu: docMuc() === 'du' && mayDuKhach(navigator, daChonMuc() === 'du'), giam: !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion'), ban: banRef.current, cuon: dangCuon(), an: document.hidden, tuoi: nay - mo, tuLanTruoc: lanTruoc === null ? null : nay - lanTruoc, daGhe, yen: nay - cuoi, ranh: !nut.querySelector('[data-viec]') })) return;
+      if (!nenMoi({ em: trangEm(duong), rong: window.innerWidth, mucDu: docMuc() === 'du', giam: !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion'), ban: banRef.current, cuon: dangCuon(), an: document.hidden, tuoi: nay - mo, tuLanTruoc: lanTruoc === null ? null : nay - lanTruoc, daGhe, yen: nay - cuoi, ranh: !nut.querySelector('[data-viec]') })) return;
       const ai = khachCua(duong, daGhe); const tro = troKhach(daGhe, document.documentElement.dataset.mua === 'dong'); if (!choTrong(nut, rongCan(tro)) || !muonSan(chu.current)) return; daGhe += 1; lanTruoc = nay; datKhach({ ai, tro, nut });
     }, 10_000);
     const c = chu.current; return () => { window.clearInterval(h); for (const l of ['pointermove', 'pointerdown', 'keydown', 'wheel'] as const) window.removeEventListener(l, cham); traSan(c); datKhach(null); };

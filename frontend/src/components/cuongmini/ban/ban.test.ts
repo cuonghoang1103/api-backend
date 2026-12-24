@@ -5,7 +5,7 @@ import { it } from 'node:test';
 import { TAM_VOI, daiKichBan, vai, type Khung } from '../dang';
 import { NGHE, RIENG, CAC_EMOTE, emoteCua } from './kichBanBan';
 import { rongCan } from './choKhach';
-import { mayDuKhach, CACH_NHAU, KHACH_GHE_BAT, LAN_DAU, MOI_PHIEN, khachCua, nenMoi, troKhach, type Canh } from './lichKhach';
+import { CACH_NHAU, KHACH_GHE_BAT, LAN_DAU, MOI_PHIEN, khachCua, nenMoi, troKhach, type Canh } from './lichKhach';
 import { CAC_TRO_NHOM, canhNhom } from './troNhom';
 
 const doc = (t: string) => fs.readFileSync(new URL(t, import.meta.url), 'utf8'); const da = doc('./daBan.tsx'); const hinh = doc('../hinhRobot.tsx');
@@ -37,6 +37,6 @@ it('khách ghé đã được chủ web duyệt; bản vẽ chỉ tải khi có 
   assert.equal(KHACH_GHE_BAT, true); const fab = doc('../../chat/FloatingAIAssistant.tsx'); assert.match(fab, /KHACH_GHE_BAT && <KhachGhe/); assert.doesNotMatch(fab, /from '@\/components\/cuongmini\/ban\/(?!lichKhach')/); assert.doesNotMatch(doc('./lichKhach.ts'), /import (?!type)/); assert.match(doc('./KhachGhe.tsx'), /dynamic\(\(\) => import\('\.\/CanhKhach'\)/); assert.doesNotMatch(doc('./KhachGhe.tsx') + doc('./choKhach.ts'), /import \{[^}]*\} from '\.\/(?:BanNho|daBan|CanhNhom)'/);
   for (const t of ['dapTay', 'nhay', 'suoiLua'] as const) assert.ok(rongCan(t) <= 165 && rongCan(t) >= 100, `${t} ${rongCan(t)}`);
 });
-it('máy ít nhân, ít bộ nhớ hoặc bật tiết kiệm dữ liệu thì không có khách, trừ khi tự chọn Đầy đủ', () => {
-  assert.equal(mayDuKhach({ hardwareConcurrency: 8, deviceMemory: 8 }, false), true); assert.equal(mayDuKhach({}, false), true); for (const m of [{ hardwareConcurrency: 4 }, { deviceMemory: 4 }, { connection: { saveData: true } }]) { assert.equal(mayDuKhach(m, false), false); assert.equal(mayDuKhach(m, true), true); }
+it('khách có ở mọi máy đang để hiệu ứng đầy đủ: không xét số nhân hay bộ nhớ, chỉ ẩn ở mức Nhẹ và khi giảm chuyển động', () => {
+  const m = doc('./KhachGhe.tsx') + doc('./lichKhach.ts'); assert.doesNotMatch(m, /hardwareConcurrency|deviceMemory|saveData/); assert.match(m, /mucDu: docMuc\(\) === 'du'/); assert.match(m, /prefers-reduced-motion/);
 });

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Trang chủ — cuộn khựng ở máy yếu, có khung 324 ms (LANGCUON2412)
+- **Triệu chứng:** CPU chậm 4 lần, 7% số khung dài hơn 25 ms dù tắt tuyết và robot, một khung 324 ms ngay lúc bắt đầu cuộn.
+- **Nguyên nhân:** làng pixel (`agentWorld/AgentScene.tsx`) dựng cảnh chừng 600 phần tử đúng lúc người xem cuộn tới gần (150 tới 200 ms dàn trang), rồi lúc đi ngang thì nhân vật đi, gõ mã và hoạt hình bắt tính lại kiểu 300 tới 1.500 phần tử mỗi khung: 34 trong 45 khung chậm. Luật `body:has(...)`, `html:has(...)` làm mỗi lần tính lại lan ra cả trang. Lớp tuyết chuẩn bị thẻ lúc rảnh đọc và ghi xen nhau, 77 tới 123 ms một mạch (`dieuKhien.ts › chuanBi`).
+- **Cách sửa:** làng dựng khi trang yên, đứng im khi đang cuộn. Thay mọi `:has()` ở html, body bằng lớp do `useLopHtml` gắn; luật nhường chỗ dời từ CSS module về `ui-v2.css`. Tuyết đọc hết rồi mới ghi, mỗi lần rảnh dựng bốn đống.
+- **Ảnh hưởng:** trang chủ; `:has()` ảnh hưởng mọi trang.
+- **Bài học:** cảnh dựng sẵn ngoài màn hình phải được đặt "đang nghỉ" ngay từ đầu. Bản vá đầu tiên quên điều đó: khung chậm giảm nhưng CPU tăng gấp đôi, chỉ thấy nhờ nhìn cả hai con số.
+
 ### 24/12/2026 — Ngoại ngữ — linh vật ở sảnh "bị câm" (GAUCAM2412)
 - **Triệu chứng:** chủ web bấm con gấu ở /language không nghe nó nói gì, dù nút loa đang bật.
 - **Nguyên nhân:** `giongGau.ts` chỉ kêu líu ríu bằng Web Audio, chưa từng đọc câu nào thành lời; trên iPhone, iPad tiếng Web Audio nhiều khả năng còn bị tắt theo nút gạt im lặng (chưa kiểm trên máy thật).

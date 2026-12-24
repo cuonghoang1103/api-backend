@@ -161,8 +161,6 @@
 }
 .giay[data-trai] .haiThe, .banIn .haiThe { display: none; }
 
-/* Trang bài có CuongMini riêng (cột bên phải, nút "Hỏi" ở thanh nhanh): robot nổi chung đè lên nút Gửi và đáp án ở đúng góc đó. */
-:global(body):has(.vo) :global(.ai-robot-fab) { display: none; }
 
 /* cột gia sư: trên lớp phủ tối, theo bộ màu sáng/tối của khung khoá */
 .phai { position: sticky; top: calc(var(--app-nav-h, 64px) + 16px); z-index: 41; padding-top: 18px; }
@@ -190,10 +188,6 @@
   .ba[data-hai-cot][data-muc] { grid-template-columns: 200px minmax(0, 1fr) !important; }
   .phai { display: none; }
   .dau .toc, .chiRong { display: none; }
-  /* Thanh nhanh. Điện thoại (< 640px) có thanh web cố định ở đáy (cao --app-bottom-nav-h, tự ẩn khi cuộn xuống: html.chrome-hidden)
-     ⇒ nằm sát trên nó, thanh web ẩn thì xuống đáy. Thanh nhạc đứng trên thanh nhanh (cao 66px). */
-  :global(html) body:has(.duoi) :global(.music-bar-fixed) { bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 66px) !important; }
-  :global(html.chrome-hidden) body:has(.duoi) :global(.music-bar-fixed) { bottom: calc(env(safe-area-inset-bottom, 0px) + 66px) !important; }
   .duoi {
     display: flex; position: sticky; bottom: 0; z-index: 42; transition: bottom 0.28s ease; gap: 6px; justify-content: center; padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
     background: linear-gradient(transparent, rgba(24, 11, 6, 0.92) 40%);

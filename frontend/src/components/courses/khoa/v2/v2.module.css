@@ -41,21 +41,6 @@
   opacity: 1;
 }
 
-@media (max-width: 1023.98px) {
-  :global(html.ui-v2) body:has(.thanhCtaHien) :global(.ai-robot-fab) {
-    bottom: calc(
-      env(safe-area-inset-bottom, 0px) + var(--app-bottom-nav-h, 0px) +
-        var(--music-offset, 0px) + 84px
-    ) !important;
-  }
-
-  :global(html.ui-v2.chrome-hidden) body:has(.thanhCtaHien) :global(.ai-robot-fab) {
-    bottom: calc(
-      env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 84px
-    ) !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .thanhCta {
     transition: none;

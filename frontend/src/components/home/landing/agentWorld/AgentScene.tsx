@@ -9,7 +9,7 @@
  * · Mọi chuyển động còn lại là CSS transform/opacity (chạy trên compositor). Sao và bóng đèn gom thành vài
  *   NHÓM nhấp nháy lệch pha, thay vì hàng chục phần tử animate riêng.
  * · Cảnh tĩnh (đồi, mặt đất, dây cờ) vẽ một lần theo kích thước, chỉ vẽ lại khi đổi cỡ.
- * · Ra khỏi màn hình ⇒ dừng vòng lặp + `data-paused` (CSS dừng mọi animation). Tab ẩn ⇒ rAF tự dừng.
+ * · Ra khỏi màn hình, hoặc trang đang cuộn ⇒ dừng vòng lặp + `data-paused` (CSS dừng mọi animation). Tab ẩn ⇒ rAF tự dừng.
  * · `prefers-reduced-motion` (hoặc công tắc giảm chuyển động của web) ⇒ không chạy vòng lặp, nhân vật đứng
  *   yên ở chỗ của mình; bấm vào vẫn mở bong bóng như thường.
  */
@@ -685,7 +685,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
     const stop = () => {
       running = false;
       cancelAnimationFrame(raf);
-      root.setAttribute('data-paused', '');
+      if (!root.hasAttribute('data-paused')) root.setAttribute('data-paused', '');
       balloonAnim?.pause();
     };
 
@@ -706,9 +706,32 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       };
     }
 
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: '80px' });
+    /* Đang cuộn thì cả làng đứng yên: nhân vật đi, gõ mã và vài chục hoạt hình bắt trình duyệt tính lại kiểu của 300 tới 600 phần tử ở MỌI
+       khung (đo 24/12/2026: 34 trong 45 khung chậm khi cuộn trang chủ là do làng). Ngừng tay 0,2 giây thì làng sống lại. */
+    let trongMan = false;
+    let henYen = 0;
+    const xet = () => (trongMan && !henYen ? start() : stop());
+    const khiCuon = () => {
+      window.clearTimeout(henYen);
+      henYen = window.setTimeout(() => {
+        henYen = 0;
+        xet();
+      }, 200);
+      if (running) stop();
+    };
+    window.addEventListener('scroll', khiCuon, { passive: true });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        trongMan = e.isIntersecting;
+        xet();
+      },
+      { rootMargin: '80px' },
+    );
+    stop(); // mới dựng thì nằm yên, kể cả khi dựng sẵn ngoài màn hình: thiếu dòng này là hoạt hình CSS chạy ngầm mãi
     io.observe(root);
     return () => {
+      window.removeEventListener('scroll', khiCuon);
+      window.clearTimeout(henYen);
       io.disconnect();
       mo.disconnect();
       stop();

@@ -1,5 +1,6 @@
 'use client';
 
+import { useLopHtml } from '@/hooks/useLopHtml';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { usePathname } from 'next/navigation';
@@ -250,6 +251,8 @@ export default function FloatingAIAssistant() {
     setIsOpen(false);
     if (!isLanding && !laTrangHoc) scheduleTooltip();
   };
+
+  useLopHtml('co-robot', !hidden);
 
   // Route-based hide happens HERE — after every hook has run — so the hook
   // order stays identical whether or not the bubble is shown (see `hidden`).

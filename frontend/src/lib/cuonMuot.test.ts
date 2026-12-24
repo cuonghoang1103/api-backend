@@ -15,3 +15,7 @@ it('không có cửa sổ (máy chủ) thì không làm gì; mọi trình nghe t
   assert.doesNotThrow(() => batCuonMuot()()); assert.match(ma, /\(hover: hover\) and \(pointer: fine\)/); assert.match(ma, /passive: true, capture: true/); assert.doesNotMatch(ma, /preventDefault/); assert.match(ma, /aria-hidden/);
   assert.equal(nav.match(/batCuonMuot\(\)/g)?.length, 1); assert.match(nav, /useEffect\(\(\) => batCuonMuot\(\), \[\]\)/);
 });
+it('làng pixel ở trang chủ: mới dựng, ra khỏi màn, hay trang đang cuộn thì nằm yên; không dựng giữa lúc cuộn', () => {
+  const canh = readFileSync(new URL('../components/home/landing/agentWorld/AgentScene.tsx', import.meta.url), 'utf8'); const khung = readFileSync(new URL('../components/home/landing/v2/LangPixelV2.tsx', import.meta.url), 'utf8');
+  assert.match(canh, /const xet = \(\) => \(trongMan && !henYen \? start\(\) : stop\(\)\);/); assert.match(canh, /\n    stop\(\);[^\n]*\n    io\.observe\(root\);/); assert.match(canh, /addEventListener\('scroll', khiCuon, \{ passive: true \}\)/); assert.match(khung, /if \(!yen\(\)\) \{ hoi\(\); return; \}/);
+});

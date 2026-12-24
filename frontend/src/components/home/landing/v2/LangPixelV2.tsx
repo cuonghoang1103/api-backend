@@ -4,8 +4,8 @@
  * Làng pixel CuongMini trên trang chủ v2 (giai đoạn 7b) — cảnh SỐNG của `agentWorld/` (bấm vào từng bạn ⇒ bong bóng gợi ý
  * dẫn tới tính năng thật), đặt trong khung CT Design v1.
  *
- * - Cảnh (`AgentScene`, ~15 KB gzip) chỉ tải khi sân khấu cách mép màn hình ≤ 250 px VÀ trình duyệt rảnh
- *   (requestIdleCallback) — y như `AgentWorldLazy` của trang cũ, không tranh CPU lúc tải trang.
+ * - Cảnh (`AgentScene`, ~15 KB gzip) tải khi trang đã yên: máy khoẻ thì sau khi mở trang vài giây, máy chậm thì khi người
+ *   xem dừng ở gần sân khấu. Không bao giờ dựng giữa lúc đang cuộn.
  * - Sân khấu giữ chỗ đúng chiều cao (CSS `.tc-lang .aw-stage` trong `ui-v2.css`) ⇒ CLS 0 khi cảnh hiện.
  * - Màu cảnh vật dùng biến `--aw-*` của `agentWorld.css` (chạng vạng ở theme sáng, đêm ở theme tối); chữ nhỏ trong cảnh
  *   được nâng lên ≥ 12 px và về Inter ở `ui-v2.css` mục 1j.
@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { docMuc } from '@/components/cuongmini/mucMay';
 import { AGENTS } from '../agentWorld/agents';
 import '../agentWorld/agentWorld.css';
 import type { BoChuTC, NgonNguTC } from './chuTrangChuV2';
@@ -43,23 +44,16 @@ export default function LangPixelV2({ c, nn }: { c: BoChuTC; nn: NgonNguTC }) {
       setGan(true);
       return;
     }
-    let cho = 0;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e?.isIntersecting) return;
-        io.disconnect();
-        const ric = (window as Window & { requestIdleCallback?: RIC }).requestIdleCallback;
-        cho = ric ? ric(() => setGan(true), { timeout: 1500 }) : window.setTimeout(() => setGan(true), 300);
-      },
-      { rootMargin: '250px 0px' },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      const cic = (window as Window & { cancelIdleCallback?: (h: number) => void }).cancelIdleCallback;
-      if (cic) cic(cho);
-      else window.clearTimeout(cho);
-    };
+    /* Dựng cảnh là một lần dàn trang chừng 600 phần tử, ở máy chậm mất hơn 150 ms: rơi vào giữa lúc cuộn thì trang khựng lại (đo 24/12/2026).
+       Vì vậy: máy khoẻ thì dựng sẵn lúc trang đã yên vài giây; còn không thì đợi người xem DỪNG ở gần sân khấu. Đang lướt qua thì không dựng. */
+    let ganDay = false; let cuoi = -1e9; let hen = 0; let xong = false; const w = window as Window & { requestIdleCallback?: RIC; cancelIdleCallback?: (h: number) => void }; let cho = 0;
+    const yen = () => performance.now() - cuoi > 220;
+    const dung = () => { if (xong) return; const f = () => { cho = 0; if (xong) return; if (!yen()) { hoi(); return; } xong = true; setGan(true); }; if (cho) return; if (w.requestIdleCallback) cho = w.requestIdleCallback(f, { timeout: 1500 }); else window.setTimeout(f, 60); };
+    const hoi = () => { window.clearTimeout(hen); if (!xong && ganDay) hen = window.setTimeout(() => (yen() ? dung() : hoi()), 240); };
+    const khiCuon = () => { cuoi = performance.now(); hoi(); };
+    const io = new IntersectionObserver(([e]) => { ganDay = !!e?.isIntersecting; hoi(); }, { rootMargin: '400px 0px' }); io.observe(el);
+    window.addEventListener('scroll', khiCuon, { passive: true }); const som = window.setTimeout(() => { if (docMuc() === 'du' && !document.hidden && yen()) dung(); }, 4500);
+    return () => { xong = true; io.disconnect(); window.clearTimeout(hen); window.clearTimeout(som); window.removeEventListener('scroll', khiCuon); if (cho) w.cancelIdleCallback?.(cho); };
   }, [gan]);
 
   return (

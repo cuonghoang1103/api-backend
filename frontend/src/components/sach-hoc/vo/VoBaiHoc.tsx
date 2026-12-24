@@ -13,6 +13,7 @@ import { TutorCtx, useTutor } from '../tutorContext';
 import { stopAudio } from '../audio';
 import { docTruyVan, ghiTruyVan } from '../moiTruong';
 import { inKhung } from '../inKhung';
+import { useLopHtml } from '@/hooks/useLopHtml';
 import { keu } from '@/lib/amThanhHoc';
 import { chiaCot, chiaTrang, trangCuaBaiTap } from './chiaTrang';
 import { HaiCot } from './HaiCot';
@@ -127,6 +128,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
     ? { ten: baiSau ? `${cx.phanTiep} ${nhan(baiSau)}` : ngoai ? ao.nhanVe : cx.xemTongKetBuoi(tenBuoi), mo: () => { setLuyen(null); xongVaSang(); } }
     : chuaHoc ? { ten: `${cx.hocTiep}: ${nhan(chuaHoc)}`, mo: () => { setLuyen(null); p.onMoBai(chuaHoc); } } : null;
   const kc = useKhungCanh();
+  useLopHtml('co-vo-bai');
   const TrangTri = ao.TrangTri;
   const Khung = ao.KhungLuyen;
   const dangLuyen = Khung && p.noiDung && cachLuyen.some((l) => l.ma === luyen) ? luyen : null;

@@ -64,43 +64,6 @@
   bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@media (max-width: 1023.98px) {
-  :global(html.ui-v2) body:has(.thanhDuoi) :global(.ai-robot-fab) {
-    bottom: calc(
-      env(safe-area-inset-bottom, 0px) + var(--app-bottom-nav-h, 0px) +
-        var(--music-offset, 0px) + 76px
-    ) !important;
-  }
-
-  :global(html.ui-v2.chrome-hidden) body:has(.thanhDuoi) :global(.ai-robot-fab) {
-    bottom: calc(
-      env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 76px
-    ) !important;
-  }
-
-  /* Giai đoạn 5: ONE bottom bar on the lesson player (Coursera/Udemy). The global tab bar (Trang chủ / Khoá học / …) is
-     hidden while the v2 lesson bar exists; leaving the lesson = ← / X in the top bar. Setting the nav height var to 0
-     drops the lesson bar, the music bar and the robot down to the screen edge with the same formulas. */
-  :global(html.ui-v2):has(.thanhDuoi) {
-    --app-bottom-nav-h: 0px;
-    --app-chrome-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
-  :global(html.ui-v2) body:has(.thanhDuoi) :global(.app-bottom-nav) {
-    display: none !important;
-  }
-
-  /* The robot fades out while the video's control strip passes under it (TrangHocV2 toggles the html class). */
-  :global(html.ui-v2) body:has(.thanhDuoi) :global(.ai-robot-fab) {
-    transition: opacity 160ms ease;
-  }
-
-  :global(html.ui-v2.hoc-v2-robot-nhuong) body:has(.thanhDuoi) :global(.ai-robot-fab) {
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .thanhTren,
   .manCheDrawer,
@@ -1305,11 +1268,6 @@
 
 .goc :global(.aspect-video span.tabular-nums) {
   white-space: nowrap;
-}
-
-/* Robot trợ lý (z cao) nằm đè lên ngăn kéo mục lục — ẩn nó khi ngăn kéo mở. */
-:global(html.ui-v2) body:has(.nganDrawerMo) :global(.ai-robot-fab) {
-  display: none !important;
 }
 
 /* Thẻ "Luyện tập trên Code Lab" (LuyenTapCodeLab): khung xanh lá + nút xanh đặc là nút chính thứ hai trên màn hình.

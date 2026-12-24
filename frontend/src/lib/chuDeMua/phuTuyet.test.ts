@@ -1,6 +1,6 @@
 /** npx tsx --test frontend/src/lib/chuDeMua/phuTuyet.test.ts */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { it } from 'node:test';
 import { MAN_TAT, MAN_YEN } from './logic';
 import { MAN_PHU, PHU_TU_HOI_THOAI, duocPhu, duocPhuTrang, mucPhu } from './phuTuyet';
@@ -22,6 +22,7 @@ it('lớp tuyết không chặn chuột, không phủ kín, đứng yên thì kh
   assert.match(ma, /h \* 0\.1/, 'lớp ở đáy tối đa 10% màn'); assert.equal(existsSync(new URL('../../components/chuDeMua/v2/phuKinh.ts', import.meta.url)), false);
   assert.match(ma, /if \(con \|\|[^)]*\) raf = requestAnimationFrame\(vong\); else truoc = 0;/); assert.doesNotMatch(doc('tuyetRoi.ts'), /requestAnimationFrame|setInterval/); assert.doesNotMatch(css, /filter:|backdrop-filter/);
 });
-it('không CSS nào dùng :has() ở html hoặc :root để tô phần tử con: mỗi lần trang thêm bớt nút là tính lại kiểu cả trang, cuộn giật', () => {
+it('không CSS nào đặt :has() ở html, :root hoặc body: mỗi lần trang thêm bớt nút là tính lại kiểu cả trang (2.500 phần tử ở trang chủ), cuộn giật; dùng useLopHtml', () => {
+  const goc = new URL('../../', import.meta.url).pathname; const xau: string[] = []; for (const f of readdirSync(goc, { recursive: true }) as string[]) if (f.endsWith('.css')) for (const m of readFileSync(goc + f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:^|[\s,{}()])(?:html|:root|body)[\w.\-]*\)?:has\(/g)) xau.push(`${f}: ${m[0].trim()}`); assert.deepEqual(xau, []);
   const css = readFileSync(new URL('../../app/ui-v2.css', import.meta.url), 'utf8') + readFileSync(new URL('../../app/globals.css', import.meta.url), 'utf8'); assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ''), /(html|:root)[^,{}]*:has\([^)]*\)\s*(::|\s\*|\s::)/);
 });

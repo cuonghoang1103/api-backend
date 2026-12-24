@@ -1,5 +1,6 @@
 /**
- * Tuyết rơi không tốn luồng chính: mỗi lớp là MỘT canvas vẽ đúng một lần, lặp kín theo véc-tơ (lệch, cao), rồi trôi bằng hoạt ảnh
+ * Tuyết rơi. Đường chính (24/12/2026): một luồng phụ vẽ thẳng lên canvas đã giao cho nó (OffscreenCanvas), luồng chính không phải làm gì, kể cả dựng khung.
+ * Trình duyệt không có OffscreenCanvas thì lùi về bản dưới: mỗi lớp là MỘT canvas vẽ đúng một lần, lặp kín theo véc-tơ (lệch, cao), rồi trôi bằng hoạt ảnh
  * `transform` của trình duyệt (chạy trên luồng hợp thành, bước 20 lần/giây). Không có vòng lặp JavaScript nào.
  */
 import { ngau, TAU } from './tuyetDong';
@@ -22,4 +23,19 @@ export function veLopRoi(cv: HTMLCanvasElement, w: number, h: number, lop: numbe
 /** Hoạt ảnh của một lớp: đi đúng một véc-tơ lặp nên nối vòng không giật. Trả hàm huỷ. */
 export function chayLopRoi(cv: HTMLCanvasElement, h: number, lop: number, cham: number): () => void {
   const L = LOP_ROI[lop], buoc = Math.max(40, Math.round((h / L.toc) * cham * NHIP)), giay = buoc / NHIP, a = cv.animate([{ transform: `translate3d(0, ${-h}px, 0)` }, { transform: `translate3d(${L.lech}px, 0, 0)` }], { duration: giay * 1000, iterations: Infinity, easing: `steps(${buoc})` }); return () => a.cancel();
+}
+
+/** Mã của luồng phụ. Viết thành chuỗi để chạy từ blob: (CSP của web và của app đều cho worker-src blob:), không cần thêm tệp nào phải tải. */
+const MA_THO = `let c,W=0,H=0,ds=[],mau='#fff',hen=0,truoc=0,nghi=false,cham=1;const N=(i,s)=>{const v=Math.sin(i*127.1+s*311.7)*43758.5453;return v-Math.floor(v)};
+const dat=(o)=>{W=o.w;H=o.h;c.canvas.width=W;c.canvas.height=H;mau=o.mau;cham=o.cham;const cu=ds;ds=Array.from({length:o.so},(_,i)=>{const to=i%5===4;return cu[i]||{x:N(i,41)*W,y:N(i,43)*H,r:(to?1.7:1.1)+N(i,45)*(to?1.5:1.7),v:(to?44:30)*(.8+.4*N(i,49)),l:12+N(i,51)*16,p:N(i,53)*6.28,a:.3+.27*N(i,47),s:i%9===0}})};
+const ve=()=>{hen=0;const t=performance.now(),dt=Math.min(.12,truoc?(t-truoc)/1000:.04)/cham;truoc=t;for(const f of ds)if(f.X!==undefined)c.clearRect(f.X-10,f.Y-10,20,20);c.fillStyle=c.strokeStyle=mau;for(const f of ds){f.y+=f.v*dt;if(f.y>H+10){f.y=-10;f.x=Math.random()*W}f.X=f.x+Math.sin(t/2600+f.p)*f.l;f.Y=f.y;c.globalAlpha=f.a;c.beginPath();if(!f.s){c.arc(f.X,f.Y,f.r,0,6.2832);c.fill();continue}for(let k=0;k<6;k++){const q=k*1.0472+f.p,R=5+f.r;c.moveTo(f.X,f.Y);c.lineTo(f.X+Math.cos(q)*R,f.Y+Math.sin(q)*R)}c.stroke()}lap()};
+const lap=()=>{if(!hen&&!nghi)hen=setTimeout(ve,42)};onmessage=(e)=>{const o=e.data;if(o.cv)c=o.cv.getContext('2d');if(o.w)dat(o);if('nghi'in o){nghi=o.nghi;truoc=0;if(nghi){clearTimeout(hen);hen=0}}lap()}`;
+export interface RoiTho { co: (w: number, h: number) => void; nghi: (v: boolean) => void; huy: () => void }
+/** null = trình duyệt không làm được, dùng bản hoạt ảnh. Canvas đã giao thì không lấy lại được, nên mỗi lần gọi cần một canvas mới. */
+export function chayRoiTho(cv: HTMLCanvasElement, w: number, h: number, toi: boolean, cham: number): RoiTho | null {
+  if (typeof Worker === 'undefined' || typeof cv.transferControlToOffscreen !== 'function') return null;
+  let tho: Worker; const u = URL.createObjectURL(new Blob([MA_THO], { type: 'text/javascript' }));
+  try { tho = new Worker(u); } catch { URL.revokeObjectURL(u); return null; }
+  const goi = (rong: number, cao: number) => ({ w: rong, h: cao, so: soBong(rong, 0), mau: toi ? '#e6eefc' : '#7f9fd8', cham }); const o = cv.transferControlToOffscreen(); tho.postMessage({ cv: o, ...goi(w, h) }, [o]);
+  return { co: (a, b) => tho.postMessage(goi(a, b)), nghi: (v) => tho.postMessage({ nghi: v }), huy: () => { tho.terminate(); URL.revokeObjectURL(u); } };
 }

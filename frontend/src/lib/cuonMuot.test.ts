@@ -1,0 +1,17 @@
+/** npx tsx --test frontend/src/lib/cuonMuot.test.ts */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { it } from 'node:test';
+import { TRANG_THE, batCuonMuot, nenPhu, type CanhLan } from './cuonMuot';
+
+const ma = readFileSync(new URL('./cuonMuot.ts', import.meta.url), 'utf8'); const nav = readFileSync(new URL('../components/layout/nav/SiteNav.tsx', import.meta.url), 'utf8');
+const C: CanhLan = { duong: '/courses', chuot: true, phongTo: false, giuNut: false, vungRieng: false };
+it('chỉ phủ ở đúng bốn trang danh sách thẻ, không tính trang con', () => {
+  assert.deepEqual([...TRANG_THE].sort(), ['/', '/academy', '/courses', '/roadmap']); for (const d of TRANG_THE) assert.ok(nenPhu({ ...C, duong: d }), d); assert.ok(nenPhu({ ...C, duong: '/courses/' }));
+  for (const d of ['/playground', '/work', '/work/ct/board', '/code-lab', '/code-lab/two-sum', '/exam', '/exam/SWT301', '/courses/linux-bash', '/courses/linux-bash/learn', '/roadmap/backend', '/chat', '/language', '/notes', '']) assert.ok(!nenPhu({ ...C, duong: d }), d);
+});
+it('không phủ khi đang trong vùng cuộn con, giữ nút chuột, phóng to, hoặc không phải chuột', () => { for (const x of [{ vungRieng: true }, { giuNut: true }, { phongTo: true }, { chuot: false }]) assert.ok(!nenPhu({ ...C, ...x }), JSON.stringify(x)); });
+it('không có cửa sổ (máy chủ) thì không làm gì; mọi trình nghe thụ động, không chặn cuộn; gắn một lần ở thanh menu, có gỡ', () => {
+  assert.doesNotThrow(() => batCuonMuot()()); assert.match(ma, /\(hover: hover\) and \(pointer: fine\)/); assert.match(ma, /passive: true, capture: true/); assert.doesNotMatch(ma, /preventDefault/); assert.match(ma, /aria-hidden/);
+  assert.equal(nav.match(/batCuonMuot\(\)/g)?.length, 1); assert.match(nav, /useEffect\(\(\) => batCuonMuot\(\), \[\]\)/);
+});

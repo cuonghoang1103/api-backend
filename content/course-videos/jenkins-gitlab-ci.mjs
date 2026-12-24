@@ -63,5 +63,6 @@ export default {
     'jgc-8-1-registry': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/08-phat-hanh-voi-gitlab/08-01-build-anh-va-registry-f02454e3.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-6-2-gitlab-ci-yml': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/06-gitlab-ci-can-ban/06-02-gitlab-ci-yml-94930ce4.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-8-3-deploy-vps': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/08-phat-hanh-voi-gitlab/08-03-deploy-vps-6e9ef408.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-9-4-bang-doi-chieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/09-port-mot-pipeline-qua-ba-nen/09-04-bang-doi-chieu-3de1b6a7.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

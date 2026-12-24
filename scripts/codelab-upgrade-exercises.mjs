@@ -30,6 +30,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { loiChuCuaDe } from './lib/codelab-so-vi-du.mjs';
 import { PrismaClient } from '@prisma/client';
 
 const { updateExercise } = await import('../dist/services/codeLab.service.js');
@@ -134,6 +135,7 @@ for (const f of files) {
     if (p.solutionCodeJson !== undefined) data.solutionCodeJson = p.solutionCodeJson;
     if (p.starterCodeJson !== undefined) data.starterCodeJson = p.starterCodeJson;
     if (!Object.keys(data).length) { skipped++; continue; }
+    const chuLoi = loiChuCuaDe(data); if (chuLoi.length) { failed++; console.log(`      ✗ ${target.title}: ${chuLoi.join('; ')}`); continue; }
 
     if (!APPLY) { skipped++; console.log(`      ~ would patch [${Object.keys(data).join(', ')}] ${target.title}`); continue; }
     try {

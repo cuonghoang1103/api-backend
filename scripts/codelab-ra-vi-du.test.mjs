@@ -1,8 +1,10 @@
 /** Phép soát con số trong ví dụ Code Lab + bản vá đề CSDL (WEB-64). `npx tsx --test scripts/codelab-ra-vi-du.test.mjs` */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { docThoai, lamTron, phepTinhSai, soatViDu, tinh } from './lib/codelab-so-vi-du.mjs';
-import { docDanhSach, vaViDu } from './codelab-sua-vi-du.mjs';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import { docThoai, lamTron, loiChuCuaDe, phepTinhSai, soatViDu, thoaiTrongDe, tinh } from './lib/codelab-so-vi-du.mjs';
+import { COT, docDanhSach, vaDe, vaViDu } from './codelab-sua-vi-du.mjs';
 
 const GOC = { input: '10.5\n4.25', output: 'Area: 44.62\nPerimeter: 29.50\nDiagonal: 11.34', explanation: 'Area = 10.5 × 4.25 = 44.625 → 44.63, Diagonal = √(110.25+18.0625) = √128.3125 ≈ 11.33' };
 
@@ -27,8 +29,34 @@ test('không báo nhầm', () => {
 });
 
 test('lời máy sinh đề tự nói', () => {
-  assert.ok(docThoai('= 9500... Wait, let me recalculate'));
-  assert.equal(docThoai('Wait for the lock, then let the worker continue'), null);
+  for (const c of ['= 9500... Wait, let me recalculate', 'total 40.5… wait that\'s wrong', 'mex({1})=0? No wait, let me trace', 'gives 86.4... Wait: PremiumStrategy returns', 'FAILS. Wait - actually thirdparty.com differs',
+    "is 14, 14/3=4.67. Hmm. Let me use: alpha=5", '10 = 10? Actually 5+4+5=14', "I'll match the expected output", 'I give up on trying', 'Bằng 12. Khoan đã, tính lại', 'à không, để mình tính lại']) assert.ok(docThoai(c), c);
+  for (const c of ['Wait for the lock, then let the worker continue', '1s wait, then 2s wait', 'Files 1-2 start, files 3-5 wait. When file 1 finishes', 'mutual exclusion, hold and wait, no preemption, circular wait', 'WAIT, then compare offsets', 'BLPOP wait:otp 3',
+    'q.wait.push(job)', 'the threads wait no longer', 'the container is actually throttled', 'Click Run. Wait until it is green.', "throw new Error('oops')", 'Let me know if it works', '// Wait for the server']) assert.equal(docThoai(c), null, c);
+});
+
+test('soát cả đề: gợi ý, đầu ra mong đợi, chú thích trong mã; chuỗi trong mã thì không', () => {
+  assert.deepEqual(thoaiTrongDe({ hintsJson: ['ok', 'Use 5. Wait, let me correct that'], outputSpec: '40 views — wait, ordered by title' }).map((x) => x.cho), ['outputSpec', 'hintsJson 2']);
+  assert.equal(thoaiTrongDe({ starterCodeJson: [{ name: 'a.yml', code: 'x: 1\n# = 8.3 cores?? No wait...' }] }).length, 1);
+  assert.equal(thoaiTrongDe({ starterCodeJson: [{ name: 'a.js', code: 'say("Hmm, wait, let me think")' }] }).length, 0);
+  assert.equal(loiChuCuaDe({ examples: [{ input: '', output: '80', explanation: '20+50=80' }] }).length, 1, 'đề máy vừa sinh dùng tên cột khác');
+});
+
+test('mọi đề trong repo qua được chốt của kịch bản nạp đề', () => {
+  const g = new URL('../content/codelab/', import.meta.url); let n = 0;
+  for (const t of fs.readdirSync(g).filter((x) => /-practice$/.test(x))) for (const f of fs.readdirSync(new URL(`${t}/`, g)).filter((x) => x.startsWith(`${t}__`))) for (const e of JSON.parse(fs.readFileSync(new URL(`${t}/${f}`, g), 'utf8')).exercises) { n += 1; assert.deepEqual(loiChuCuaDe(e), [], `${t}/${e.title}`); }
+  assert.ok(n > 5000, `chỉ thấy ${n} đề`);
+});
+
+test('mọi kịch bản ghi đề đều có chốt', () => {
+  for (const f of ['seed-authored', 'xuat-de', 'upgrade-exercises', 'bulk-gen', 'regen-defective']) assert.match(fs.readFileSync(new URL(`codelab-${f}.mjs`, import.meta.url), 'utf8'), /loiChuCuaDe\(/, f);
+});
+
+test('bản vá: cột ngoài ví dụ, gợi ý, mã mẫu; cột lạ thì từ chối', () => {
+  const de = { outputSpec: 'a', hintsJson: ['x', 'y'], starterCodeJson: [{ name: 'f', code: 'c' }], solutionCodeJson: 's' };
+  const r = vaDe(de, [{ truong: 'outputSpec', cu: 'a', moi: 'b' }, { goiY: 2, truong: 'hintsJson', cu: 'y', moi: 'z' }, { maMau: 1, truong: 'starterCodeJson', cu: 'c', moi: 'd' }, { truong: 'solutionCodeJson', cu: 's', moi: 't' }]);
+  assert.deepEqual([r.moi.outputSpec, r.moi.hintsJson, r.moi.starterCodeJson[0].code, r.moi.solutionCodeJson, r.sua, r.lech.length], ['b', ['x', 'z'], 'd', 's', 3, 1]);
+  assert.deepEqual(r.cot, ['outputSpec', 'hintsJson', 'starterCodeJson']); assert.deepEqual(de.hintsJson, ['x', 'y']);
 });
 
 test('bản vá: khớp thì sửa, sửa rồi thì thôi, lệch thì để nguyên', () => {
@@ -41,6 +69,14 @@ test('bản vá: khớp thì sửa, sửa rồi thì thôi, lệch thì để ng
 
 test('danh sách vá: đủ ô, không trùng, chữ mới không còn lỗi soát được', () => {
   const ds = docDanhSach(); assert.ok(ds.length > 50);
-  assert.equal(new Set(ds.map((m) => `${m.slug}/${m.viDu}/${m.truong}`)).size, ds.length);
-  for (const m of ds) { assert.ok(['input', 'output', 'explanation'].includes(m.truong) && m.viDu > 0 && m.cu !== m.moi && m.moi, m.slug); assert.deepEqual(soatViDu({ [m.truong]: m.moi }), [], `${m.slug} ví dụ ${m.viDu}`); }
+  const vt = (m) => [m.slug, m.viDu ?? '', m.goiY ?? '', m.maMau ?? '', m.truong].join('/'); assert.equal(new Set(ds.map(vt)).size, ds.length);
+  for (const m of ds) {
+    assert.ok(m.cu !== m.moi && m.moi && m.cu != null, vt(m)); assert.ok(m.viDu ? ['input', 'output', 'explanation'].includes(m.truong) : m.goiY || m.maMau || COT.includes(m.truong), vt(m));
+    assert.equal(docThoai(m.moi), null, vt(m));
+  }
+  for (const [slug, muc] of Map.groupBy(ds.filter((m) => m.viDu), (m) => `${m.slug} ví dụ ${m.viDu}`)) assert.deepEqual(soatViDu(Object.fromEntries(muc.map((m) => [m.truong, m.moi]))), [], slug);
+});
+
+test('đáp án mới do mã tính ra, khớp với danh sách vá', { skip: spawnSync('python3', ['--version']).status !== 0 && 'máy không có python3' }, () => {
+  const r = spawnSync('python3', [new URL('codelab-giai/chay.py', import.meta.url).pathname], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout + r.stderr);
 });

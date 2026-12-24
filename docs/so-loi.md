@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Video khoá học — hình hiện lệch câu nói vì mốc chữ không phân biệt hoa thường (MOCCHU2412)
+- **Triệu chứng:** ở khoảng 35 chỗ trong các tập FDE Chương 5 tới 11 và Python Chương 5 tới 8, ô hình bật lên sớm hơn lời đọc một hai câu; khung ảnh cuối cảnh vẫn trông đúng nên không ai thấy.
+- **Nguyên nhân:** `C.tu(câu, 'Một')` so chữ không phân biệt hoa thường và so theo đầu từ. Người soạn viết "Một" để chỉ đầu câu sau, hàm lại bắt chữ "một" thường đứng trước đó.
+- **Cách sửa:** `viet-canh.py` gọi thêm bước tự đánh số thứ tự khi chữ hoa và chữ thường cùng khớp; `nghi.sh` liệt kê mốc còn nghi để người soạn xem lại. Chữa hết trước khi lồng giọng.
+- **Ảnh hưởng:** các tập đang soạn, chưa tập nào dựng xong nên không phải dựng lại.
+- **Bài học:** ảnh tĩnh cuối cảnh không chứng minh được thời điểm. Mốc thời gian phải có bộ kiểm riêng.
+
+### 24/12/2026 — Video khoá học — dòng terminal dài bị cắt ở mép phải (TERMDAI2412)
+- **Triệu chứng:** sáu tập (Python 8.1, 8.2, 8.5, FDE 8.4, 8.5, 8.7) có dòng output mất phần cuối.
+- **Nguyên nhân:** khung terminal không tự xuống dòng; output chạy thật có dòng tới 120 ký tự trong khi cỡ chữ 30 chỉ chứa 92.
+- **Cách sửa:** hàm `gapDong(out, n)` trong khung gấp dòng dài có thụt lề, hoặc hạ cỡ chữ; bộ chụp báo "dòng tràn" và tập nào còn báo thì chưa được xếp giọng.
+- **Ảnh hưởng:** chưa tập nào lên web.
+- **Bài học:** output thật dài ngắn khó đoán, nên đo độ rộng bằng máy, đừng nhìn bằng mắt.
+
 ### 24/12/2026 — Code Lab RAG — bộ kiểm đánh trượt bài làm đúng (RAGLAB2412)
 - **Triệu chứng:** bốn đề chấm oan người làm đúng theo lời đề: đảo thứ tự `m` và `ef_construction` của HNSW, ghi từ không có dấu phẩy, gặp chữ dạng NFD mà đề không báo trước, giám khảo trả số dòng không tồn tại. Lời giải mẫu đề 6.4 còn lấy dòng cuối khi giám khảo trả số 0; ghi chú đề halfvec nói phần đầu 8 byte trong khi bảng ra 5.
 - **Nguyên nhân:** `content/codelab/rag-practice/nguon/*.mjs`: bộ kiểm SQL chỉ được thử với lời giải của chính người soạn và các bài sai; không có bài đúng viết kiểu khác. Phép so nguyên chuỗi (`reloptions`, nguyên cột chữ) khoá cứng một cách viết.

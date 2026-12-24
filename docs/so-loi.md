@@ -5677,3 +5677,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `giaSu/DauGiaSu.tsx`: tên, rồi một dòng phụ tự cắt bằng dấu ba chấm; "đã xem video" thành biểu tượng có chữ giải thích. Khung cuối bài cho huy hiệu xuống dòng.
 - **Ảnh hưởng:** mọi bài có video, giao diện tiếng Anh, từ khi khung có thêm nút (24/12/2026).
 - **Bài học:** thêm nút vào một hàng thì phải đo lại chữ dài nhất của cả hai thứ tiếng. `dauGiaSu.test.ts` đo chồng chữ trong Chromium ở 1440, 1100, 390.
+
+## 24/12/2026 — Khung chat tìm trên cả bảng tài liệu dùng chung, không phân biệt loại công khai và loại riêng
+- **Triệu chứng:** soát mã thấy ngữ cảnh gửi cho CuongMini có thể lấy từ tài liệu không dành cho khung chat, và từ phần lời giải của bài học. Chưa có báo cáo nào từ người dùng.
+- **Nguyên nhân:** `ai.service.ts › traTheoVector` và `getRAGContext` đọc `document_chunks` không giới hạn loại. Bảng ban đầu chỉ có tài liệu giới thiệu, về sau thêm sổ của robot và bài học mà chỗ đọc không đổi theo.
+- **Cách sửa:** `search/khoCongKhai.ts` khai danh sách loại công khai, mọi câu tìm đi qua đó, loại lạ mặc định không đọc; mẩu bài học còn phải thuộc bài đang mở, không phải quiz hay bài chữa đề, và nằm ngoài khối gập lời giải. Số mẩu mỗi lượt tối đa 10.
+- **Ảnh hưởng:** khung chat và đường chat không chảy chữ. Sổ của robot vẫn chỉ đọc theo đúng dự án như trước.
+- **Bài học:** bảng dùng chung cho nhiều loại dữ liệu thì chỗ đọc phải liệt kê loại được phép, không đợi loại mới xuất hiện rồi mới chặn. `khoCongKhai.test.ts` và `khoCongKhai.db.test.ts` giữ điều này.

@@ -1,0 +1,41 @@
+/**
+ * CỬA DUY NHẤT của khung chat vào bảng `document_chunks` (24/12/2026). Bảng này dùng chung cho nhiều thứ: bài học, tài liệu admin nạp, sổ riêng của robot…
+ * nên mặc định là ĐÓNG: loại nào không có tên trong `LOAI_CONG_KHAI` thì khung chat không bao giờ đọc. Thêm loại mới vào bảng mà muốn chat đọc được
+ * thì phải thêm vào đây, sau khi chắc nội dung ai xem cũng được.
+ */
+import { prisma } from '../../config/database.js';
+import { boKhoiGap } from '../courseTutor.context.js';
+import { kieuDe } from '../courseTutor.caKhoa.js';
+
+/** Bài học của các môn; từng mẩu còn phải qua `locMauBaiHoc`. */
+export const LOAI_BAI_HOC = 'khoa-hoc';
+export const LOAI_CONG_KHAI: readonly string[] = [LOAI_BAI_HOC, 'faq', 'blog', 'service', 'projects', 'skills', 'pricing'];
+
+/** Loại được phép tìm. Người dùng gửi loại không công khai (hoặc không phải chuỗi) ⇒ coi như không gửi. */
+export const loaiDuocTim = (yeuCau: unknown): string[] => (typeof yeuCau === 'string' && LOAI_CONG_KHAI.includes(yeuCau) ? [yeuCau] : [...LOAI_CONG_KHAI]);
+/** Số mẩu mỗi lượt, 1–10. */
+export const soMau = (n: unknown): number => { const v = Math.floor(Number(n)); return Number.isFinite(v) && v >= 1 ? Math.min(v, 10) : 5; };
+
+export interface Mau { content: string; documentId: string; documentType: string; metadata?: unknown }
+
+/** Cùng cách bỏ thẻ với `scripts/nap-kho-mon-hoc.mjs`, rồi chỉ giữ chữ và số để so. */
+const chuTron = (html: string): string => html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase();
+
+/**
+ * Mẩu bài học chỉ được dùng khi bài và khoá đang mở công khai, bài không phải bài quiz hay bài chữa đề, và chữ của mẩu vẫn nằm trong phần HIỆN của bài
+ * (khối gập là chỗ để lời giải). Không đối chiếu được thì bỏ.
+ */
+export async function locMauBaiHoc<T extends Mau>(ds: T[]): Promise<T[]> {
+  const ma = (m: Mau) => Number((m.metadata as { lessonId?: unknown } | null)?.lessonId) || 0;
+  const can = [...new Set(ds.filter((m) => m.documentType === LOAI_BAI_HOC).map(ma).filter(Boolean))];
+  const bai = can.length ? await prisma.lesson.findMany({
+    where: { id: { in: can }, isPublished: true, section: { course: { isPublished: true, status: { notIn: ['COMING_SOON', 'ADMIN_ONLY', 'DRAFT'] } } } },
+    select: { id: true, title: true, slug: true, lessonType: true, content: true, section: { select: { title: true } } },
+  }) : [];
+  const theo = new Map(bai.filter((b) => !kieuDe({ ten: b.title, slug: b.slug, loai: b.lessonType }, b.section?.title ?? '')).map((b) => [b.id, chuTron(boKhoiGap(b.content))]));
+  return ds.filter((m) => {
+    if (m.documentType !== LOAI_BAI_HOC) return LOAI_CONG_KHAI.includes(m.documentType);
+    const than = chuTron(m.content.replace(/^\[[^\n]*\]\n/, '')); return than.length > 0 && !!theo.get(ma(m))?.includes(than);
+  });
+}

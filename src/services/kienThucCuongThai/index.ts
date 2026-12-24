@@ -38,6 +38,7 @@
  * ⛔ Không ghi tên model / nhà cung cấp AI (trang /pro có nhắc — trợ lý thì KHÔNG được nói, xem luật danh tính).
  */
 import { logger } from '../../utils/logger.js';
+import { pickLang } from '../../utils/songNgu.js';
 
 export const LIEN_KET = {
   trangChu: 'https://cuongthai.com',
@@ -272,11 +273,16 @@ export function xoaCacheKienThuc(): void { cache.clear(); }
 
 const dongVN = (n: number) => `${n.toLocaleString('vi-VN')} ₫`;
 
+/** Tên lưu dạng "EN|||VI" ⇒ "EN (tiếng Việt: VI)": model cần cả hai để trả lời đúng thứ tiếng, nhưng không bao giờ được thấy dấu "|||". */
+export function tenHaiTieng(s: string): string {
+  const en = pickLang(s, 'en'); const vi = pickLang(s, 'vi'); return en === vi ? en : `${en} (tiếng Việt: ${vi})`;
+}
+
 export function dungPhanDong(khoa: KhoaHocTomTat[], goi: GoiPro[], opts: TuyChonKienThuc = {}): string {
   const phan: string[] = [];
   if (khoa.length) {
     phan.push(`## Khoá học đang mở trên cuongthai.com (${khoa.length} khoá; link dạng ${LIEN_KET.khoaHoc}/<slug>)`);
-    for (const k of khoa) phan.push(`- ${k.title.trim()} — ${LIEN_KET.khoaHoc}/${k.slug}${k.level ? ` (${k.level})` : ''}`);
+    for (const k of khoa) phan.push(`- ${tenHaiTieng(k.title)} — ${LIEN_KET.khoaHoc}/${k.slug}${k.level ? ` (${k.level})` : ''}`);
   }
   if (goi.length && !opts.boGia) {
     phan.push(`## Bảng giá gói Pro của cuongthai.com khi mua trên web (${LIEN_KET.pro}) — giá hiện hành`);

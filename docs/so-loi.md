@@ -5635,3 +5635,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm ghi chú hai ngôn ngữ ở mục JDK của hai môn; video cài công cụ của hai môn có thêm đoạn riêng `cc-jdk8`: cài JDK 8 cạnh bản 21, đổi Java Platform của dự án, gõ thử `var` để thấy gạch đỏ.
 - **Ảnh hưởng:** hai môn đó, từ khi khối công cụ lên web (23/12/2026).
 - **Bài học:** danh sách công cụ của một môn phải đối chiếu với bài cài đặt của chính môn đó, nhất là phiên bản dùng trong phòng thi.
+
+## 24/12/2026 — Thẻ khoá học dưới câu trả lời của CuongMini hiện "Web Programming Foundations|||Nền tảng Lập trình Web" (WEB-62)
+- **Triệu chứng:** hỏi khoá nào nên học trước, thẻ khoá ở khung nhỏ và /chat ghi cả hai thứ tiếng cách nhau bằng "|||".
+- **Nguyên nhân:** `frontend/src/components/cuongmini/NoiRieng.tsx` lấy thẳng `title` của `GET /courses`. Rà ra thêm: danh sách khoá trong lời dặn (`kienThucCuongThai/index.ts`), tên khoá và tên bài của gia sư (`courseTutor.service.ts`), kế hoạch học (`hocTap/keHoachAI.ts`), đoạn RAG và tiêu đề trang gửi lên đều đưa nguyên chuỗi, nên model có thể chép lại dấu đó vào câu trả lời.
+- **Cách sửa:** tách theo ngôn ngữ ở từng chỗ; `utils/songNgu.ts › boDauGachDung` cho chữ tự do; phía trình duyệt lọc thêm một lớp trong `lienKetTraLoi.ts`, nên cuộc trò chuyện cũ cũng hết dấu. App máy tính dùng chung máy chủ nên câu chữ cũng sạch.
+- **Ảnh hưởng:** các khoá có tên khác nhau giữa hai thứ tiếng, từ khi có thẻ khoá.
+- **Bài học:** tên trong CSDL là dữ liệu hai thứ tiếng. Test giữ: đưa dữ liệu "EN|||VI" vào mọi nguồn rồi soát cả lời dặn, không soát từng hàm.

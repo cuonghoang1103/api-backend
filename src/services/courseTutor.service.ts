@@ -21,6 +21,7 @@ import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopen
 import { isProEffective, laAdmin } from './pro.service.js';
 import { logger } from '../utils/logger.js';
 import {
+  chonNgu,
   boKhoiGap, plain, vanBanBai, quizTuDuLieuBai, vanTayBai, khoaCacheCoVanTay, doanSlide, TRAN_SO_CAU_QUIZ, type SlideHoi,
 } from './courseTutor.context.js';
 import {
@@ -767,7 +768,7 @@ export async function buildTutorCall(
   const noiDung = giauDapAn ? boKhoiGap(lesson.content) : lesson.content;
 
   const course = lesson.section?.course;
-  const heading = [course?.courseCode, course?.title].filter(Boolean).join(' — ') || 'Khoá học';
+  const heading = [course?.courseCode, chonNgu(course?.title, english)].filter(Boolean).join(' — ') || 'Khoá học';
   const L = NHAN_NGU_CANH[langOf(english)];
   const notes = lesson.details?.teachingNotes && !giauDapAn
     ? `\n\n${L.ghiChu}\n${vanBanBai(lesson.details.teachingNotes, english, 3000)}` : '';
@@ -803,7 +804,7 @@ export async function buildTutorCall(
     {
       role: 'user',
       content:
-        `THE LESSON\n${heading}\n${L.bai}: ${lesson.title}\n\n` +
+        `THE LESSON\n${heading}\n${L.bai}: ${chonNgu(lesson.title, english)}\n\n` +
         `${L.noiDung}\n${vanBanBai(noiDung, english) || L.trong}` +
         notes +
         khoiSlide +

@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
 import { buildCourseReceiptEmail, buildCourseRefundEmail } from '../services/email.service.js';
-import { tieuDeVi } from './songNgu.js';
+import { boDauGachDung, tieuDeVi } from './songNgu.js';
+
+it('boDauGachDung: chữ tự do không còn dấu |||, bảng Markdown giữ nguyên', () => {
+  assert.equal(boDauGachDung('Khoá "Web Foundations|||Nền tảng Web" và [A|||B]', 'vi'), 'Khoá "Nền tảng Web" và [B]'); assert.equal(boDauGachDung('Khoá "Web Foundations|||Nền tảng Web"', 'en'), 'Khoá "Web Foundations"');
+  assert.equal(boDauGachDung('Docker|||Docker từ đầu', 'vi'), 'Docker / Docker từ đầu'); assert.equal(boDauGachDung('| a ||| b |', 'vi'), '| a ||| b |');
+});
 
 it('tieuDeVi', () => {
   assert.equal(tieuDeVi('0.1 — What Redis solves|||0.1 — Redis giải quyết gì'), '0.1 — Redis giải quyết gì');

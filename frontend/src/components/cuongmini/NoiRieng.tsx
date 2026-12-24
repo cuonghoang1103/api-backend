@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { BookOpen, ChevronRight, Code2, FileQuestion, GraduationCap, Map as BanDo, MonitorPlay } from 'lucide-react';
 import { api } from '@/lib/api';
+import { pickLang } from '@/lib/utils';
 import { getChatModel } from '@/lib/aiChatModels';
 import { gioCoLai, modelTiep, type LoiModel } from '@/lib/cuongmini/luotModel';
 import { layLienKet, type LoaiLienKet } from '@/lib/cuongmini/lienKetTraLoi';
@@ -51,7 +52,7 @@ const layDsKhoa = () => (dsKhoa ??= api.get('/courses', { params: { limit: 400 }
 const HINH: Record<LoaiLienKet, typeof BookOpen> = { khoa: GraduationCap, bai: BookOpen, codeLab: Code2, thi: FileQuestion, loTrinh: BanDo, moPhong: MonitorPlay };
 const TEN: Record<LoaiLienKet, readonly [string, string]> = { khoa: ['Khoá học', 'Course'], bai: ['Bài học', 'Lesson'], codeLab: ['Code Lab', 'Code Lab'], thi: ['Phòng thi', 'Exam room'], loTrinh: ['Lộ trình', 'Roadmap'], moPhong: ['Mô phỏng', 'Simulation'] };
 export const TheTraLoi = memo(function TheTraLoi({ chu }: { chu: string }) {
-  const { en, L } = useL(); const ds = useMemo(() => layLienKet(chu), [chu]); const [khoa, datKhoa] = useState<Map<string, TheKhoa> | null>(null); const can = ds.some((x) => x.loai === 'khoa');
+  const { en, L } = useL(); const ds = useMemo(() => layLienKet(chu, 4, en), [chu, en]); const [khoa, datKhoa] = useState<Map<string, TheKhoa> | null>(null); const can = ds.some((x) => x.loai === 'khoa');
   useEffect(() => { if (!can) return undefined; let con = true; void layDsKhoa().then((m) => { if (con) datKhoa(m); }); return () => { con = false; }; }, [can]);
   if (!ds.length) return null;
   return (
@@ -60,7 +61,7 @@ export const TheTraLoi = memo(function TheTraLoi({ chu }: { chu: string }) {
         <li key={x.duong}><Link href={x.duong}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {k?.thumbnailUrl ? <img src={k.thumbnailUrl} alt="" loading="lazy" /> : <i aria-hidden><Icon size={18} /></i>}
-          <span><b>{k?.title ?? x.ten}</b><small>{TEN[x.loai][en ? 1 : 0]}{k?.isFree ? L(', miễn phí', ', free') : ''}{k?.totalLessons ? L(`, ${k.totalLessons} bài`, `, ${k.totalLessons} lessons`) : ''}</small></span><ChevronRight size={16} aria-hidden />
+          <span><b>{k ? pickLang(k.title, en ? 'en' : 'vi') : x.ten}</b><small>{TEN[x.loai][en ? 1 : 0]}{k?.isFree ? L(', miễn phí', ', free') : ''}{k?.totalLessons ? L(`, ${k.totalLessons} bài`, `, ${k.totalLessons} lessons`) : ''}</small></span><ChevronRight size={16} aria-hidden />
         </Link></li>); })}
     </ul>
   );

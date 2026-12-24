@@ -56,5 +56,7 @@ export default {
     'jgc-6-4-rules': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/06-gitlab-ci-can-ban/06-04-rules-efcee7cb.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-7-1-needs-dag': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-01-needs-dag-71411acc.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-7-2-cache-artifacts': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-02-cache-artifacts-30609857.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-7-3-tai-su-dung': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-03-tai-su-dung-8a2cdd9c.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-7-4-bien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-04-bien-50f0b85a.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

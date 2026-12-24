@@ -12982,7 +12982,7 @@
         {"t":1509.85,"vi":"Hẹn gặp bạn ở Bài 8.2: LimitRange, mảnh ghép tự điền giá trị mặc định khi lập trình viên quên khai tài nguyên."}
       ]
     },
-    "cka-8-2-limit-range": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-02-limit-range-6ecdffa3.mp4","durationSec":1460.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c5063b3acc039060","etag":"dbffa99a08b74d2a1fd720814b50d20d","kichThuoc":104534968,"giay":1466,"goc":1797988775000,"noiDung":"6b67fd0b7be0f537"},
+    "cka-8-2-limit-range": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-02-limit-range-b92db593.mp4","durationSec":1460.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c5063b3acc039060","etag":"861ee2841be123add18f8a7e94e22255","kichThuoc":104657170,"giay":1466,"goc":1798089249000,"noiDung":"cbdd0e1f594f787f"},
       "parts": [
         {"t":0,"den":94.05,"ten":"Ôn bài trước · hôm nay · Vì sao cần LimitRange"},
         {"t":94.05,"den":228.99,"ten":"Ba loại đối tượng và năm trường"},
@@ -14104,7 +14104,7 @@
         {"t":1637.52,"vi":"Hẹn gặp bạn ở bài 9.2: PV tạo tay, đào sâu Retain với Delete, access mode và gỡ lỗi PVC kẹt Pending."}
       ]
     },
-    "cka-9-2-pv-thu-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-02-pv-thu-cong-833c2182.mp4","durationSec":1707.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e609bc41dd412bfb","etag":"306d9a59f318db10e06b3fbbc7aba6c1","kichThuoc":164528926,"giay":1712,"goc":1797935237000,"noiDung":"ff227d225cc1e8aa"},
+    "cka-9-2-pv-thu-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-02-pv-thu-cong-f14cfcf0.mp4","durationSec":1707.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e609bc41dd412bfb","etag":"19b505ce5eb3ce7d1e31b8375f85b449","kichThuoc":116214463,"giay":1712,"goc":1798090452797,"noiDung":"889aebf770e0cd4d"},
       "parts": [
         {"t":0,"den":113,"ten":"Ôn bài trước · hôm nay · Vì sao còn PV tay và bốn pha"},
         {"t":113,"den":195.87,"ten":"Giải phẫu một PV viết tay"},
@@ -14364,7 +14364,7 @@
         {"t":1698.12,"vi":"Hẹn gặp bạn ở bài 9.3: mở rộng volume và chụp snapshot để hoàn thiện mảng lưu trữ."}
       ]
     },
-    "cka-9-3-mo-rong-snapshot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-03-mo-rong-snapshot-8d1e4552.mp4","durationSec":1439.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"20722783e909c680","etag":"0d0ebb975897dcfc907a6570612f22df","kichThuoc":149132589,"giay":1445,"goc":1797901009000,"noiDung":"9d702b6fbaf6fe90"},
+    "cka-9-3-mo-rong-snapshot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-03-mo-rong-snapshot-a6fac52c.mp4","durationSec":1439.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"20722783e909c680","etag":"7aa263dc4ea1adb4db081a07d51e4af3","kichThuoc":121262186,"giay":1445,"goc":1798089696000,"noiDung":"c580801d8f985204"},
       "parts": [
         {"t":0,"den":149.26,"ten":"Ôn bài trước · hôm nay · Ngăn kho và bức tranh bài học"},
         {"t":149.26,"den":295.35,"ten":"Mở rộng PVC đang dùng (mô phỏng)"},

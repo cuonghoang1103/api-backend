@@ -495,7 +495,7 @@ export default function SiteNav() {
                       {mucToi ? <AnhNguoiDung ten="" co={32} muc={mucToi} tinh={tinhToi} anDau><UserAvatar size={32} className="rounded-full" /></AnhNguoiDung> : <UserAvatar size={32} className="rounded-full" />}
                       {/* Chấm "đang hoạt động" nằm NGOÀI ảnh (ảnh có overflow-hidden sẽ cắt mất nếu đặt bên trong). */}
                       {/* Bạn đang dùng web ⇒ bạn đang hoạt động (giống Messenger hiện trạng thái của chính mình). */}
-                      <span className={s.onlineDot} title="Đang hoạt động" aria-hidden />
+                      <span className={s.onlineDot} title={lang === 'vi' ? 'Đang hoạt động' : 'Active now'} aria-hidden />
                     </span>
                     <CaretDown size={14} weight="bold" aria-hidden />
                   </button>

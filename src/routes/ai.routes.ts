@@ -24,7 +24,8 @@ import { config } from '../config/env.js';
 import multer from 'multer';
 
 import { prisma } from '../config/database.js';
-import { aiService, DEFAULT_CHAT_MODEL_ID, generateSessionId, moLuotChat, type ChatModelMeta, type LuotChat } from '../services/ai.service.js';
+import { aiService, DEFAULT_CHAT_MODEL_ID, moLuotChat, type ChatModelMeta, type LuotChat } from '../services/ai.service.js';
+import { phienDuocGhi } from '../services/troLy/phienChat.js';
 import { datTieuDeNeuCan } from '../services/chatTieuDe.js';
 import { docDoKy, docTenKho, layKhoMa } from '../services/chatKhoMa.js';
 import { chayTacVu, kiemDauVao, tinhLanToi, TOI_DA_MOI_NGUOI } from '../services/chatTacVu.js';
@@ -401,15 +402,13 @@ router.post('/chat', optionalAuth, ...chongSpamKhach(), quotaMiddleware(), async
   }
 
   /*
+   * Chỉ ghi vào cuộc của chính người hỏi (`troLy/phienChat.ts`).
    * Mã phiên tạm của web (`local_…`) ⇒ cấp mã THẬT của máy chủ (`sess_…`) cho cuộc MỚI; khung `connected`
    * trả mã mới và client tự chuyển sang. Trước 10/11/2026 máy chủ dùng luôn `local_…` làm khoá thật, mà giao
    * diện coi mọi `local_…` là "chỉ ở máy" ⇒ Xoá không xoá trên máy chủ (tải lại là cuộc hiện lại), Ghim/Chuyển
    * dự án bị khoá. Cuộc cũ đã lưu dưới mã `local_…` vẫn giữ mã đó (không tách đôi hội thoại).
    */
-  if (typeof sessionId === 'string' && sessionId.startsWith('local_')) {
-    const daCo = await prisma.chatSession.findUnique({ where: { id: sessionId }, select: { id: true } });
-    if (!daCo) sessionId = generateSessionId();
-  }
+  sessionId = await phienDuocGhi(sessionId, req.userId);
 
   // ─── 2. Set SSE headers BEFORE flushing ─────────────────
   // These headers are REQUIRED for SSE to work:
@@ -857,7 +856,7 @@ router.post('/chat/sync', optionalAuth, ...chongSpamKhach(), quotaMiddleware(), 
 
     const result = await aiService.sendChat({
       userId: req.userId,
-      sessionId,
+      sessionId: await phienDuocGhi(sessionId, req.userId),
       message: message.trim(),
       documentType,
       topK: topK ?? 5,

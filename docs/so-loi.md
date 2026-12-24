@@ -5975,3 +5975,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** chờ ghi hộp thư admin rồi mới trả lời khách; test tự tạo vai trò và không xoá thứ dùng chung; mỗi lượt chạy một IP riêng; giữ kết nối Redis cho tới khi đóng xong.
 - **Ảnh hưởng:** bước kiểm trước khi đẩy. Ở web thật: máy chủ tắt đúng lúc khách bấm chấp thuận thì có thể mất tin báo admin.
 - **Bài học:** test hỏng ngẫu nhiên thường có nhiều nguyên nhân chồng nhau, chạy lặp hàng chục lượt mới tách ra được. Dữ liệu dùng chung giữa các tệp test chạy song song thì chỉ tạo nếu thiếu, không xoá.
+
+## 24/12/2026 — Lượt hỏi đầu của đoạn chat mới ở khung CuongMini nổi không có trong lịch sử (WEB-67)
+- **Triệu chứng:** hỏi ba câu thì lịch sử chỉ có bốn tin, thiếu câu đầu và câu trả lời; tên đoạn chat lấy theo câu thứ hai. Chat chỉ có một câu thì không thấy trong lịch sử.
+- **Nguyên nhân:** `ChatModal.tsx` gửi `sessionId: undefined` ở lượt đầu, máy chủ trả lời nhưng không có mã nên không lưu; xong lượt, khung tự đặt một mã và chỉ từ lượt hai mới lưu. Trang `/chat` không bị vì luôn gửi mã tạm.
+- **Cách sửa:** khung nổi gửi mã tạm `local_…` ngay lượt đầu, nhận mã thật ở khung `connected`. Mọi lượt ghi đi qua `troLy/phienChat.ts`: cuộc không phải của người hỏi thì mở cuộc mới, mã mới sinh bằng bộ ngẫu nhiên an toàn.
+- **Ảnh hưởng:** mọi người dùng khung nổi, từ khi có khung đó. Các lượt đầu đã mất thì không lấy lại được.
+- **Bài học:** đường "không có mã thì thôi không lưu" phải ghi lại một dấu vết, nếu không thì thiếu dữ liệu mà không ai biết. Mã do trình duyệt gửi lên thì chỗ ghi cũng phải kiểm chủ, không chỉ chỗ đọc.

@@ -64,6 +64,7 @@ import { boiCanhHomNay } from './troLy/boiCanhHomNay.js';
 import { luatKyNang, type KyNangTroLy } from './troLy/kyNangTroLy.js';
 import { khoiNguCanhTrang, type NguCanhTrang } from './troLy/nguCanhTrang.js';
 import { goiChoModel, timWeb } from './search/searxng.js';
+import { taoMaPhien } from './troLy/phienChat.js';
 import { LOAI_BAI_HOC, loaiDuocTim, locMauBaiHoc, soMau, type Mau } from './search/khoCongKhai.js';
 import { logger } from '../utils/logger.js';
 
@@ -283,7 +284,7 @@ async function nguCanhCode(context: { khoMa?: string; doKy?: DoKy }): Promise<st
 }
 
 export function generateSessionId(): string {
-  return `sess_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+  return taoMaPhien();
 }
 
 // ─── System prompt builder ────────────────────────────────────

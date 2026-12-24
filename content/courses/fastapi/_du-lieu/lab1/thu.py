@@ -1,0 +1,45 @@
+"""Thử bộ chấm Lab 1 từ hai phía: hai lời giải phải trọn điểm, mỗi lỗi cài phải mất điểm.   python thu.py <thư mục data> [tên lọc]
+Chạy với python của môi trường soạn khoá; mỗi lượt là một máy chủ riêng ở cổng trống."""
+import os, re, shutil, socket, subprocess, sys, tempfile, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+DAY = Path(__file__).parent; MA = DAY.parent.parent / "_ma"; DATA = Path(sys.argv[1]); LOC = sys.argv[2] if len(sys.argv) > 2 else ""
+sys.path.insert(0, str(DAY)); from loi import LOI
+mot = lambda s: re.sub(r"⟦([\s\S]*?)\|\|\|([\s\S]*?)⟧", r"\1", s)
+
+
+def cham(viec):
+    bo, ten, tep, cu, moi = viec
+    with tempfile.TemporaryDirectory(prefix="fa-lab1-") as t:
+        t = Path(t); shutil.copytree(DAY / bo, t, dirs_exist_ok=True); shutil.copytree(DATA, t / "data")
+        for f in ("world", "label", "check_lab1"): (t / f"{f}.py").write_text(mot((MA / f"{f}.py").read_text(encoding="utf-8")), encoding="utf-8")
+        if tep:
+            s = (t / tep).read_text(encoding="utf-8"); assert s.count(cu) >= 1, f"không thấy chỗ cài: {ten}"; (t / tep).write_text(s.replace(cu, moi, 1), encoding="utf-8")
+        with socket.socket() as k: k.bind(("127.0.0.1", 0)); cong = k.getsockname()[1]
+        env = os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "API": f"http://127.0.0.1:{cong}"}
+        may = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app", "--port", str(cong), "--log-level", "critical"], cwd=t, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        try:
+            for _ in range(80):
+                with socket.socket() as k:
+                    if k.connect_ex(("127.0.0.1", cong)) == 0: break
+                if may.poll() is not None: return viec, None, may.stdout.read().decode()[-300:]
+                time.sleep(0.1)
+            ra = subprocess.run([sys.executable, "check_lab1.py"], cwd=t, env=env, capture_output=True, text=True, timeout=200)
+            hai = subprocess.run([sys.executable, "check_lab1.py"], cwd=t, env=env, capture_output=True, text=True, timeout=200) if not tep else ra
+            m = re.search(r"(\d+) of 60", ra.stdout); m2 = re.search(r"(\d+) of 60", hai.stdout)
+            return viec, min(int(m[1]), int(m2[1])) if m and m2 else None, ra.stdout + ra.stderr[-500:]
+        finally:
+            may.terminate(); may.wait(10)
+
+
+viec = [(b, "lời giải " + b, "", "", "") for b in "ab"] + [x for x in LOI if LOC in x[1]]
+hong = 0
+with ThreadPoolExecutor(3) as nhom:
+    for (bo, ten, tep, *_), diem, ra in nhom.map(cham, viec):
+        dung = (diem == 60) if not tep else (diem is not None and diem < 60)
+        hong += not dung
+        if not dung or not tep or LOC: print("OK " if dung else "SAI", bo, ten, diem, "" if dung and not LOC else "\n" + ra)
+        elif "-v" in sys.argv: print("OK ", bo, ten, diem)
+        if tep and diem is not None: LOC or print(f"   {bo} {ten}: {diem}")
+print(f"{len(viec) - 2} lỗi cài, {hong} chỗ sai của bộ chấm"); sys.exit(bool(hong))

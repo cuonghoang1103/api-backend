@@ -1,3 +1,5 @@
 /** Bài đã soạn của từng chương, theo thứ tự chương trong ../fastapi.mjs. Chương chưa soạn để undefined: khung hiện "Đang soạn". */
 import S00 from './s00-mo-dau.mjs';
-export default [S00];
+import S01 from './s01-dinh-tuyen.mjs';
+import S01B from './s01b-async-lab.mjs';
+export default [S00, [...S01, ...S01B]];

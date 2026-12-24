@@ -60,7 +60,7 @@ const PY = process.argv.includes('--py') ? process.argv[process.argv.indexOf('--
 const r = spawnSync(PY, ['-I', fileURLToPath(new URL('_kiem.py', thu))], { input: JSON.stringify({ khoi: KHOI, ma: KHOI_MA }), encoding: 'utf8' });
 if (r.status !== 0) bao('không chạy được _kiem.py', String(r.stderr).slice(-300)); else JSON.parse(r.stdout).loi.forEach((x) => bao(x));
 /** Thực hành không có kết quả in ra để so (tự chấm bằng mắt ngay trên máy). */
-const TU_XEM = new Set([]);
+const TU_XEM = new Set(['fa-1-7-lab']);   // kết quả phải ra nằm trong khối riêng, lời giải dùng lại khối đó
 for (const b of BAI) {
   if (b.lab && !b.lab.giai?.some((x) => x.thu) && !TU_XEM.has(b.slug)) bao(b.slug, 'thực hành chưa có dữ liệu và kết quả để tự chấm');
   if (/^Lab/.test(b.ten[0])) { const h = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug === b.slug)?.content ?? ''; if (!/The output you must get|Check yourself/.test(h)) bao(b.slug, 'lab chưa có kết quả phải ra trong đề'); if (!/<th>Points<\/th>/.test(h)) bao(b.slug, 'lab thiếu thang điểm'); }

@@ -71,6 +71,7 @@ const tepHtml = (ten, src, n) => `<p><code>${esc(ten)}</code></p>\n<pre><code cl
  * `truoc: ['uv run …']` ⇒ lệnh chạy trước mà không hiện; hỏng thì khối hỏng.
  * `app: 'main:app'` ⇒ uvicorn phục vụ ứng dụng đó ở cổng 8000 suốt khối; `log: true` ⇒ in thêm những gì cửa sổ của máy chủ hiện ra. `nen: { lenh, cong }` ⇒ chương trình nền khác.
  * `cuaSo: 'uv run uvicorn bare:app'` ⇒ ghi lệnh này cho cửa sổ thứ nhất thay vì `uv run fastapi dev`.
+ * `kin: true` ⇒ ở phần tự chấm, kết quả nằm trong khung đóng sẵn (bài bắt đoán trước).
  * `motLan: true` ⇒ khối ĐO GIỜ: chỉ chạy một lần, bản EN và VI dùng chung một bộ số.
  * `may: 'linux-nha'` ⇒ chạy ở máy đó qua ssh (chỉ thư viện chuẩn), dùng cho bài cần Docker.
  * `win` = lệnh tương ứng trên Windows, bắt buộc khi lệnh không chỉ là `python3 …` (0.2 dặn: Windows gõ `python`).
@@ -80,7 +81,7 @@ export const KHOI = [];
 /** Dấu vân tay của một gói dự án riêng (`_du-lieu/<bo>/goi` + `khung`): gói đổi thì khối phải chạy lại. */
 const BAM_BO = {};
 const bamBo = (bo) => (BAM_BO[bo] ??= crypto.createHash('sha256').update(['goi', 'goi/data', 'khung'].flatMap((d) => { const g = new URL(`./_du-lieu/${bo}/${d}/`, import.meta.url); return fs.readdirSync(g, { withFileTypes: true }).filter((x) => x.isFile()).map((x) => x.name).sort().map((x) => x + fs.readFileSync(new URL(x, g), 'utf8')); }).join('\0')).digest('hex').slice(0, 16));
-export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = false, win, app, cuaSo, log, nen, motLan, may, bo }) {
+export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = false, win, app, cuaSo, log, nen, motLan, may, bo, kin }) {
   const tach = (b) => gon(b).split('#---\n');
   const cu = Object.fromEntries(co.map((t) => { if (!MA[t]) throw new Error(`${id}: _ma.mjs chưa có ${t}`); return [t, gon(MA[t].ma)]; }));
   const xua = co.filter((t) => MA[t].bai !== id.split('-').slice(0, 2).join('.'));
@@ -96,7 +97,7 @@ export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = 
       const t = Object.entries(tep).filter(([a]) => !an.includes(a)).map(([a, b]) => tepHtml(a, tach(b).join(''), n)).join('\n');
       return `${t}${t ? '\n' : ''}${chiMa ? '' : kq(n)}${nhac(n)}`;
     },
-    thu: (n) => `${Object.entries(tep).filter(([, b]) => /^#---$/m.test(b)).map(([, b]) => `<pre><code class="language-python">${esc(chon(tach(b)[1], n).trim())}</code></pre>\n`).join('')}${kq(n)}${nhac(n)}`,
+    thu: (n) => `${Object.entries(tep).filter(([, b]) => /^#---$/m.test(b)).map(([, b]) => `<pre><code class="language-python">${esc(chon(tach(b)[1], n).trim())}</code></pre>\n`).join('')}${kin ? `<details><summary>${n ? 'Kết quả (mở sau khi bạn đã ghi ra dự đoán của mình)' : 'The output (open it after you have written down your guess)'}</summary>\n${kq(n)}\n</details>` : kq(n)}${nhac(n)}`,
   };
 }
 /** Đề lab: kết quả phải ra, đóng sẵn để người học tự chạy trước. */

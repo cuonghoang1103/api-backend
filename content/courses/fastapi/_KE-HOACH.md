@@ -4,7 +4,8 @@
 |---|---|
 | Thế giới Tra Đơn, bộ chạy, bộ kiểm | xong |
 | 0 | xong, chờ soát |
-| 1 tới 14 | chưa soạn |
+| 1 | xong, chờ soát. Bộ chấm Lab 1: 2 lời giải trọn điểm, 67/67 lỗi TỰ CÀI mất điểm (`_du-lieu/lab1/thu.py`); chưa có bộ lỗi của người soát |
+| 2 tới 14 | chưa soạn, đề cương đủ 88 bài đã vào khung |
 
 Chạy lại output: `FA_BO=<thư mục có data/ và pyproject.toml> node content/courses/fastapi/_chay.mjs --py <python 3.14 có đủ gói>` (thêm `--het` để chạy lại tất cả). Kiểm: `node content/courses/fastapi/_kiem.mjs --py <python> --link`. Dựng gói tải: `_du-lieu/dong-goi.sh`.
 

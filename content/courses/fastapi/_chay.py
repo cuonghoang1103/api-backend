@@ -24,6 +24,9 @@ def sach(s):
     s = re.sub(r"((?:passed|failed|xfailed|deselected|error|errors|ran)\b[^\n]*?) in \d+(\.\d+)?s\b", r"\1 in …s", s)   # pytest
     s = re.sub(r"\n(plugins: |hypothesis profile |cachedir: )[^\n]*", "", s)   # môi trường soạn khoá có thêm gói
     s = re.sub(r"\b20\d\d-\d\d-\d\d \d\d:\d\d:\d\d,\d{3}(?= (INFO|WARNING|ERROR) )", "2026-12-23 06:30:02,118", s)   # giờ trong nhật ký
+    s = re.sub(r"(?m)^date: \w{3}, .* GMT$", "date: Thu, 24 Dec 2026 02:00:00 GMT", s)   # header date của uvicorn
+    s = re.sub(r"(?m)^npm notice.*\n?", "", s)
+    s = re.sub(r"\[\d+(\.\d+)?m?s\]", "[… ms]", s)
     s = s.replace(BIN + "/python", "/home/an/tra-don/.venv/bin/python")
     s = re.sub(r"\bin \d+(\.\d+)?m?s\b", "in … ms", s)   # uv: thời gian mỗi lần một khác
     s = s.replace(GOC, NHA).replace("/tmp/tra-don", NHA)

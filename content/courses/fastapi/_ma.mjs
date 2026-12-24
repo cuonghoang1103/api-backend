@@ -4,9 +4,9 @@
  */
 import fs from 'node:fs';
 
-/** Tệp đi sẵn trong gói tải về (Bài 0.3); người học không phải gõ. */
-const SAN = ['world.py', 'ask.py', 'many.py'];
+/** Tệp đi sẵn trong gói tải về (Bài 0.1); người học không phải gõ. */
+const SAN = ['world.py', 'ask.py', 'many.py', 'label.py', 'check_lab1.py'];
 const BAI = {
-  'world.py': '0.1', 'ask.py': '0.1', 'many.py': '1.6',
+  'world.py': '0.1', 'ask.py': '0.1', 'many.py': '1.6', 'label.py': '1.7', 'check_lab1.py': '1.7',
 };
 export default Object.fromEntries(Object.entries(BAI).map(([ten, bai]) => [ten, { bai, san: SAN.includes(ten), ma: `\n${fs.readFileSync(new URL(`./_ma/${ten}`, import.meta.url), 'utf8')}` }]));

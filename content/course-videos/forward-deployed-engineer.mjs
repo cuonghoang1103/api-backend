@@ -58,5 +58,6 @@ export default {
     'fde-7-5-nghiem-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/07-testing-va-evals/07-05-nghiem-thu-f145dc2c.mp4' }, defaultVideoTrack: 'VI' },
     'fde-7-6-bao-cao-tuan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/07-testing-va-evals/07-06-bao-cao-tuan-bdbceee6.mp4' }, defaultVideoTrack: 'VI' },
     'fde-4-3-webhook': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-03-webhook-11a1c9ef.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-6-7-lab-tro-ly-co-duyet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/06-agent-co-kiem-soat/06-07-lab-tro-ly-37d120e5.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

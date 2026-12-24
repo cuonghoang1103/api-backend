@@ -63,9 +63,9 @@ export default {
     'adp-12-2-pipeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/12-du-an-cuoi-khoa/12-02-xay-pipeline-blue-green-ecs-27842e42.mp4' }, defaultVideoTrack: 'VI'},
     'adp-12-3-van-hanh-tuan-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/12-du-an-cuoi-khoa/12-03-van-hanh-tuan-thu-8add6e75.mp4' }, defaultVideoTrack: 'VI'},
     'adp-12-4-dien-tap-don-dep': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/12-du-an-cuoi-khoa/12-04-dien-tap-don-dep-3df7f83b.mp4' }, defaultVideoTrack: 'VI'},
-    'adp-8-1-organizations': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-da-tai-khoan-va-quan-tri/08-01-organizations-7773d43d.mp4' }, defaultVideoTrack: 'VI' },
-    'adp-8-4-pipeline-cheo-tai-khoan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-04-pipeline-cheo-tai-khoan-cd7de2fa.mp4' }, defaultVideoTrack: 'VI' },
+    'adp-8-1-organizations': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-da-tai-khoan-va-quan-tri/08-01-organizations-5a284d43.mp4' }, defaultVideoTrack: 'VI' },
+    'adp-8-4-pipeline-cheo-tai-khoan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-04-pipeline-cheo-tai-khoan-b0c25ace.mp4' }, defaultVideoTrack: 'VI' },
     'adp-9-3-route53-failover': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/09-phuc-hoi-da-vung/09-03-route53-failover-564907b7.mp4' }, defaultVideoTrack: 'VI' },
-    'adp-8-3-identity-center': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-03-iam-identity-center-5ec84bea.mp4' }, defaultVideoTrack: 'VI' },
+    'adp-8-3-identity-center': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-03-iam-identity-center-0f75c799.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

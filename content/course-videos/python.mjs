@@ -51,5 +51,10 @@ export default {
     'py-7-4-mock-pytest': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-04-mock-pytest-bd16d729.mp4' }, defaultVideoTrack: 'VI' },
     'py-7-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-05-lab-1d0adfb3.mp4' }, defaultVideoTrack: 'VI' },
     'py-6-4-cau-truc-du-an': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/06-cong-cu-hien-dai/06-04-cau-truc-du-an-ee73ef21.mp4' }, defaultVideoTrack: 'VI' },
+    'py-8-1-requests-httpx': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-01-requests-httpx-0667e8eb.mp4' }, defaultVideoTrack: 'VI' },
+    'py-8-2-loi-http': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-02-loi-http-6f148f61.mp4' }, defaultVideoTrack: 'VI' },
+    'py-8-3-xac-thuc-api': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-03-xac-thuc-api-46887c73.mp4' }, defaultVideoTrack: 'VI' },
+    'py-8-4-httpx-async': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-04-httpx-async-2951e4b9.mp4' }, defaultVideoTrack: 'VI' },
+    'py-8-5-phan-trang-han-muc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-05-phan-trang-han-muc-5657c2a1.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -23,6 +23,8 @@ def find_parcel(db: sqlite3.Connection, code: str) -> dict:
     # ⟦nobody on this shift needs the telephone number|||ca này không ai cần tới số điện thoại⟧
     del row["phone"]
     late = (date.fromisoformat(TODAY) - date.fromisoformat(row["promised"])).days
+    if row["status"] == "delivered":
+        late = 0  # ⟦it has arrived; nobody waits any more|||đã tới nơi; không còn ai phải đợi⟧
     return row | {"days_late": max(late, 0)}
 
 

@@ -11,6 +11,7 @@ const can = VIEC.filter((v) => a.includes('--het') || cu[v.id]?.bam !== v.bam);
 const tam = path.join(os.tmpdir(), `agents-viec-${process.pid}.json`); fs.writeFileSync(tam, JSON.stringify(can));
 const r = spawnSync(PY, [path.join(DAY, '_chay.py'), tam], { encoding: 'utf8', maxBuffer: 1 << 28 }); fs.rmSync(tam);
 if (r.status !== 0) { console.error(r.stderr); process.exit(1); }
+if (process.env.HAI_LAN) console.error(r.stderr);
 const moi = JSON.parse(r.stdout);
 const ra = {}; for (const v of VIEC) { const x = moi.kq[v.id]; ra[v.id] = x ? { bam: v.bam, ra: x } : cu[v.id]; }
 fs.writeFileSync(TEP, JSON.stringify(ra, null, 1) + '\n');

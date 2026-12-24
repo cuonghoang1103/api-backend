@@ -171,6 +171,8 @@ if __name__ == "__main__":
     Handler.known = recorded()
     # ⟦uv run playback.py asked.jsonl: write down what was sent|||uv run playback.py asked.jsonl: chép lại những gì đã được gửi⟧
     Handler.log = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    if Handler.log:
+        Handler.log.write_text("", "utf-8")
     print(
         f"{len(Handler.known)} recorded answers, http://127.0.0.1:8750", flush=True
     )

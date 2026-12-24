@@ -174,7 +174,7 @@ const B2 = bai({
   lead: ['Between two rounds the model remembers nothing. It is like a colleague who is replaced by somebody new after every sentence, and who gets the whole file to read each time. That is why the file, the history, is the most important thing you own. It is also the thing you pay for.', 'Giữa hai lượt, mô hình không nhớ gì cả. Nó giống một đồng nghiệp cứ nói xong một câu là được thay bằng người mới, và người mới phải đọc lại toàn bộ hồ sơ. Vì vậy tập hồ sơ đó, tức lịch sử, là thứ quan trọng nhất bạn đang giữ. Nó cũng là thứ bạn phải trả tiền.'],
   khoi: [
     h('1. Look at what is really sent', '1. Xem thật sự đã gửi đi những gì'),
-    p('Stop the playback machine and start it with a file name: `uv run playback.py asked.jsonl`. Now it writes down every request. (The file only grows: delete it before you try again.) We let the clumsy script work, which needs six rounds, and weigh the requests.', 'Dừng máy phát lại rồi bật lại kèm một tên tệp: `uv run playback.py asked.jsonl`. Giờ nó chép lại mọi yêu cầu. (Tệp này chỉ dài thêm: xoá đi trước khi thử lại.) Ta cho kịch bản vụng về làm việc, nó cần sáu lượt, rồi cân từng yêu cầu.'),
+    p('Stop the playback machine and start it with a file name: `uv run playback.py asked.jsonl`. Now it writes down every request. (Each start of the machine begins the file anew.) We let the clumsy script work, which needs six rounds, and weigh the requests.', 'Dừng máy phát lại rồi bật lại kèm một tên tệp: `uv run playback.py asked.jsonl`. Giờ nó chép lại mọi yêu cầu. (Mỗi lần bật máy, tệp bắt đầu lại từ đầu.) Ta cho kịch bản vụng về làm việc, nó cần sáu lượt, rồi cân từng yêu cầu.'),
     chay({ id: '1-2-can', nen: { lenh: 'python playback.py asked.jsonl', cong: 8750 }, co: [...NEN, 'playback.py'], tep: { 'weigh_requests.py': `
 import json
 from pathlib import Path
@@ -185,9 +185,12 @@ def size(thing: object) -> int:
 
 
 lines = Path("asked.jsonl").read_text("utf-8").splitlines()
+asked = [json.loads(line) for line in lines]
+# ⟦the last run in the file: it begins where only the job was sent|||lượt chạy cuối trong tệp: bắt đầu ở chỗ mới chỉ gửi việc cần làm⟧
+begin = max(i for i, body in enumerate(asked) if len(body["messages"]) == 1)
 total = 0
 print("round  always the same  history  request  sent so far")
-for n, body in enumerate(map(json.loads, lines), 1):
+for n, body in enumerate(asked[begin:], 1):
     fixed = size(body["system"]) + size(body["tools"])
     history = size(body["messages"])
     total += fixed + history
@@ -279,6 +282,7 @@ def go_on(history: History, db: sqlite3.Connection, rounds: int) -> str:
 
 
 if sys.argv[1] == "start":
+    WORLD.unlink(missing_ok=True)
     job = "Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh."
     print(go_on([job], open_night(str(WORLD)), rounds=2))
 else:
@@ -287,7 +291,7 @@ else:
     print(go_on(load(), db, rounds=10))
     print("changed:", changes(db))
 ` }, lenh: ['uv run pause.py start', 'uv run pause.py again'] }),
-    p('Two processes, one job. (To try again, delete `night.db` first.) There is one weak spot, and it is worth finding: the world is written with `db.commit()`, **then** the history with `save`. If the power fails exactly in between, the refund has been requested and the history does not know it. The next process asks for it a second time. Chapter 11 closes this gap.', 'Hai tiến trình, một việc. (Muốn thử lại thì xoá `night.db` trước.) Có một chỗ yếu, đáng để bạn tự tìm ra: thế giới được ghi bằng `db.commit()`, **rồi mới** tới lịch sử bằng `save`. Nếu mất điện đúng ở giữa thì đề nghị hoàn tiền đã gửi mà lịch sử không hề biết. Tiến trình sau sẽ đề nghị lần nữa. Chương 11 bịt khe hở này.'),
+    p('Two processes, one job. There is one weak spot, and it is worth finding: the world is written with `db.commit()`, **then** the history with `save`. If the power fails exactly in between, the refund has been requested and the history does not know it. The next process asks for it a second time. Chapter 11 closes this gap.', 'Hai tiến trình, một việc. Có một chỗ yếu, đáng để bạn tự tìm ra: thế giới được ghi bằng `db.commit()`, **rồi mới** tới lịch sử bằng `save`. Nếu mất điện đúng ở giữa thì đề nghị hoàn tiền đã gửi mà lịch sử không hề biết. Tiến trình sau sẽ đề nghị lần nữa. Chương 11 bịt khe hở này.'),
     h('4. Making it shorter without tearing it', '4. Cắt ngắn mà không làm rách'),
     chay({ id: '1-2-cat', phat: true, co: NEN, tep: { 'cut.py': `
 from loop import SYSTEM, use
@@ -809,7 +813,7 @@ from pathlib import Path
 
 rows = [json.loads(line) for line in Path("asked.jsonl").open(encoding="utf-8")]
 begins = [i for i, body in enumerate(rows)
-          if not any(m["role"] == "assistant" for m in body["messages"])]
+          if not any(m["role"] == "assistant" for m in body["messages"])][-3:]
 for who, i, end in zip(("LangChain", "LlamaIndex", "OpenAI"), begins,
                        [*begins[1:], len(rows)], strict=True):
     sizes = [len(json.dumps(body).encode()) for body in rows[i:end]]
@@ -820,20 +824,23 @@ for who, i, end in zip(("LangChain", "LlamaIndex", "OpenAI"), begins,
     schema = tool.get("input_schema") or tool["function"]["parameters"]
     print("   amount:", schema["properties"]["amount"])
 ` }, an: BA_TEN, truoc: BA_TEN.slice(1).map((t) => `python ${t} refund`), lenh: 'uv run compare.py' }),
-    p('(Delete the old `asked.jsonl`, start `uv run playback.py asked.jsonl` in the other terminal, run the three programs once more in this order, then `compare.py`.) Good news: nobody has slipped a long prompt of his own into the request. The differences are in the small print. The OpenAI Agents SDK sends `reasoning_effort: none`. This is not a whim: for this model Chat Completions accepts tools only with thinking switched off (Lesson 1.1), and the SDK knows it. If the model shall think and use tools, take the Responses API. You only see this by looking at the request. And one thing is missing in all three: our `tools.py` tells the model that the amount is “in dong” and what a code looks like. The thin functions have lost these words, because type hints do not carry them. Each framework has a way to add descriptions to the arguments; you have to know that they are missing.', '(Xoá `asked.jsonl` cũ, bật `uv run playback.py asked.jsonl` ở terminal kia, chạy lại ba chương trình đúng thứ tự này, rồi chạy `compare.py`.) Tin tốt: không ai lén nhét lời dặn dài của riêng mình vào yêu cầu. Khác nhau nằm ở mấy dòng chữ nhỏ. OpenAI Agents SDK gửi `reasoning_effort: none`. Không phải nó tự ý: với mô hình này, Chat Completions chỉ nhận tool khi tắt suy nghĩ (Bài 1.1), và SDK biết điều đó. Muốn mô hình vừa suy nghĩ vừa dùng tool thì phải đi đường Responses API. Đây là thứ bạn chỉ thấy khi xem yêu cầu gửi đi. Và có một thứ thiếu ở cả ba: `tools.py` của ta nói cho mô hình biết số tiền tính “in dong” và mã đơn trông ra sao. Mấy hàm mỏng đã làm rơi những chữ đó, vì kiểu dữ liệu không mang theo được. Framework nào cũng có cách thêm mô tả cho tham số; nhưng bạn phải biết là chúng đang thiếu.'),
+    p('(Start `uv run playback.py asked.jsonl` in the other terminal, run the three programs once more in this order, then `compare.py`.) Good news: nobody has slipped a long prompt of his own into the request. The differences are in the small print. The OpenAI Agents SDK sends `reasoning_effort: none`. This is not a whim: for this model Chat Completions accepts tools only with thinking switched off (Lesson 1.1), and the SDK knows it. If the model shall think and use tools, take the Responses API. You only see this by looking at the request. And one thing is missing in all three: our `tools.py` tells the model that the amount is “in dong” and what a code looks like. The thin functions have lost these words, because type hints do not carry them. Each framework has a way to add descriptions to the arguments; you have to know that they are missing.', '(Bật `uv run playback.py asked.jsonl` ở terminal kia, chạy lại ba chương trình đúng thứ tự này, rồi chạy `compare.py`.) Tin tốt: không ai lén nhét lời dặn dài của riêng mình vào yêu cầu. Khác nhau nằm ở mấy dòng chữ nhỏ. OpenAI Agents SDK gửi `reasoning_effort: none`. Không phải nó tự ý: với mô hình này, Chat Completions chỉ nhận tool khi tắt suy nghĩ (Bài 1.1), và SDK biết điều đó. Muốn mô hình vừa suy nghĩ vừa dùng tool thì phải đi đường Responses API. Đây là thứ bạn chỉ thấy khi xem yêu cầu gửi đi. Và có một thứ thiếu ở cả ba: `tools.py` của ta nói cho mô hình biết số tiền tính “in dong” và mã đơn trông ra sao. Mấy hàm mỏng đã làm rơi những chữ đó, vì kiểu dữ liệu không mang theo được. Framework nào cũng có cách thêm mô tả cho tham số; nhưng bạn phải biết là chúng đang thiếu.'),
     h('3. The bad day', '3. Ngày xấu trời'),
     p('First surprise. A beginner would leave out the word `async` and our door, and hand over plain functions. Save this as `plain_tools.py`, and in the three programs import from it instead of `three_tools`:', 'Bất ngờ thứ nhất. Người mới sẽ bỏ chữ `async`, bỏ cánh cửa của ta, và đưa thẳng hàm thường. Lưu đoạn này thành `plain_tools.py`, rồi trong ba chương trình, import từ nó thay cho `three_tools`:'),
     chay({ id: '1-5-nuot-loi', nen: { lenh: 'python playback.py asked.jsonl', cong: 8750 }, co: [...NEN, 'playback.py'], tep: { ...BA_THUONG, 'what_it_read.py': `
 import json
 from pathlib import Path
 
+found = []
 for line in Path("asked.jsonl").open(encoding="utf-8"):
     messages = json.loads(line)["messages"]
     if sum(m["role"] == "assistant" for m in messages) == 1:
         last = messages[-1]["content"]
         text = last if isinstance(last, str) else last[0]["content"]
         text = text if isinstance(text, str) else text[0]["text"]
-        print("the model read:", " ".join(text.split())[:98])
+        found.append(" ".join(text.split())[:98])
+for text in found[-2:]:
+    print("the model read:", text)
 ` }, an: BA_TEN, lenh: ['uv run with_langchain.py refund ⟨2⟩', 'uv run with_llamaindex.py refund', 'uv run with_openai.py refund', 'uv run what_it_read.py'] }),
     p('LangChain stops at once with the error. The other two run to the end, exit code 0, a perfect sentence, and **nothing has happened**. (Our script goes on regardless, as scripts do; a real model would at least read that something is wrong.)', 'LangChain dừng ngay và ném lỗi. Hai bên kia chạy tới hết, mã thoát 0, một câu trả lời hoàn hảo, và **chưa có gì xảy ra cả**. (Kịch bản của ta thì cứ đi tiếp, kịch bản là vậy; mô hình thật ít ra còn đọc được là có gì đó hỏng.)'),
     p('The root of it is **our** mistake: all three run plain functions in another thread, and SQLite does not let another thread use the connection. What differs is who gets to know. LangChain tells you. LlamaIndex tells the model, word for word. The OpenAI Agents SDK tells the model only that something went wrong, on purpose, so that internal errors do not leak into a conversation; with `failure_error_function=None` it raises them for you. None of these is wrong, but you have to know which one you have got. With `async` functions and our own door the question does not come up: they run in the thread of the loop, and the error text is ours. And the receipt of Lesson 1.3 would have shown the empty depot in any case.', 'Lỗi gốc là **của ta**: cả ba đều chạy hàm thường ở một luồng khác, mà SQLite không cho luồng khác dùng chung kết nối. Khác nhau ở chỗ ai được biết. LangChain báo cho bạn. LlamaIndex báo cho mô hình, nguyên văn. OpenAI Agents SDK chỉ nói với mô hình là có gì đó hỏng, và là có chủ ý, để lời lỗi nội bộ không lọt vào cuộc trò chuyện; đặt `failure_error_function=None` thì nó ném lỗi ra cho bạn. Không cách nào sai cả, nhưng bạn phải biết mình đang có cách nào. Dùng hàm `async` và cánh cửa của ta thì khỏi phải hỏi: chúng chạy trong chính luồng của vòng lặp, và lời báo lỗi là của ta. Còn tờ biên nhận ở Bài 1.3 thì đằng nào cũng lộ ra cái kho trống.'),

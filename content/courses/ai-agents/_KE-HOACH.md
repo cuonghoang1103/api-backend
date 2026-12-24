@@ -60,7 +60,7 @@ Tổng 80 bài: 46 cũ, 34 thêm (10 lab, 11 quiz, 1 đề cuối khoá, 12 bài
 | Giá Claude (một triệu token vào / ra / đọc đệm) | Haiku 5.5: 0,10 / 0,50 / 0,01; Sonnet 5.5 và 5.6: 2 / 10 / 0,10; Opus 5.5 và 5.6: 4 / 20 / 0,20 đô | 9.1 ghi ngày giá |
 | OpenAI | tài liệu ghi GPT-6 Astra và GPT-6.1 Sol **bắt buộc** Responses API khi gọi tool; Chat Completions vẫn có ví dụ với mô hình cũ hơn | cổng đang chỉ dùng Chat Completions, xem mục 9 |
 | Khung agent | `langchain` 1.7.1 (`create_agent`), `langgraph` 1.3.6, `llama-index-core` 0.14.26 (`FunctionAgent`), `openai-agents` 0.29.0, `claude-agent-sdk` 0.2.204 | 1.5 |
-| OWASP Top 10 for Agentic Applications 2026 (công bố 09/12/2025) | ASI01 tới ASI10. Tên các mục mới lấy từ kết quả tìm kiếm, chưa đọc bản gốc | đối chiếu bản gốc trước khi viết Chương 6 |
+| OWASP Top 10 for Agentic Applications 2026 (công bố 09/12/2025) | ASI01 tới ASI10. Đã đối chiếu tên và mô tả cả mười mục ở trang gốc 24/12/2026 | bảng ở 6.1 |
 
 Nguồn: modelcontextprotocol.io/specification/2026-07-28 · py.sdk.modelcontextprotocol.io · platform.claude.com/docs (tool-use, versioning, pricing, compaction, context-editing) · developers.openai.com/api/docs/guides/function-calling · pypi.org · genai.owasp.org. Trước mỗi chương tra lại một lần.
 
@@ -130,10 +130,12 @@ Mỗi chương một commit, soát xong mới sang chương sau; thứ tự so�
 | Mục 0 | xong phần không cần mô hình, chờ soát; còn 2 chỗ thiếu câu trả lời thật |
 | Chương 1 | xong phần không cần mô hình, chờ soát; còn 2 chỗ thiếu. 1.5 chạy thật LangChain, LlamaIndex, OpenAI Agents SDK qua máy phát lại; Claude Agent SDK chỉ đọc mã, bài ghi rõ chưa chạy |
 | Chương 3 | xong 24/12/2026, đã sửa theo lần soát thứ hai; còn 1 chỗ thiếu (3.4: để quy định sẵn hay làm thành tool). SDK `mcp` 2.4.1 chạy thật cả stdio lẫn HTTP; đăng nhập OAuth (bước 1 tới 3) chỉ giới thiệu; dòng `claude mcp add` và MCP Inspector ghi theo tài liệu, chưa chạy |
+| Chương 6 | xong 24/12/2026, chờ soát; còn 1 chỗ thiếu (6.5: mô hình thật nghe theo mười hai ghi chú bao nhiêu lần). Mọi con số khác đo bằng mô hình giả nghe lời tuyệt đối, tức là trường hợp xấu nhất, không phải bằng chứng về mô hình thật. 6.3 chạy thật trên linux-nha (Docker 29.6, ảnh `python:3.14-alpine`, 64 MB, 0,5 CPU, tên `agents-`), chạy xong tự xoá. Tên mười mục OWASP đọc ở trang gốc genai.owasp.org ngày 24/12/2026 (tệp PDF bị chặn quyền tải, không dùng) |
 
 ## Chạy lại và kiểm
 
 - `_du-lieu/ghi.py`: máy ghi câu trả lời thật, đứng ở cổng 8750 thay máy phát lại nên chương trình của bài chạy y nguyên. Trần lượt và trần đô tính tổng qua mọi lần chạy, khoá chỉ lấy từ biến môi trường. Mới thử với một máy chủ giả trên máy (24/12/2026): trần giữ được khi 8 câu tới cùng lúc và sau khi bật lại, lỗi của cổng không bị ghi thành câu trả lời. **Chưa gọi cổng thật lần nào.**
+- `HAI_LAN=1` trước `_chay.mjs`: chạy mỗi khối hai lần trong cùng thư mục và báo khối nào ra khác (người học chạy lại lần hai). Ba khối được phép khác: `two_people.py` (bài đã dặn), `with_langchain.py` với hàm thường và `dies.py` (số luồng, số giây).
 - `AGT_BO=<thư mục có data/, pyproject.toml, uv.lock>  node content/courses/ai-agents/_chay.mjs --py <python 3.14 của môi trường> [--xem|--het]`, rồi `_kiem.mjs --py … --link`. Môi trường đã dùng: Python 3.14.11, `uv sync --all-groups`.
 - Chỗ cần câu trả lời thật mà chưa ghi được: `thieu(id, en, vi)`. `_kiem.mjs` liệt kê; còn chỗ nào thì chưa gộp chương đó lên web.
 - **Máy chấm có hai điểm riêng, không cộng lại** (đổi 24/12/2026): "kho đúng" (so trạng thái cuối) và "báo cáo khớp kho" (dòng `REPORT:` cuối câu trả lời, JSON `answer`/`done`/`requested`, do `claim.py` đọc). Phần chữ tự do và nội dung tin nhắn máy KHÔNG chấm: người đọc mẫu, mỗi phiên bản mười đoạn cùng mọi việc bị điểm kém. Bỏ cách tìm chữ vì lần soát thử 92 câu mới: 22/56 câu đúng bị trượt oan, 35/36 câu sai lọt. `thu_viec.py`: 328 cách viết khác của báo cáo đúng, 103 kiểu kho hỏng, 469 báo cáo sai, chấm nhầm 0. Lời dặn `SYSTEM` có thêm `FORM`, nên câu ghi trước ngày này (nếu có) không dùng được; hiện chưa ghi câu nào.

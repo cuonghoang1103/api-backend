@@ -73,12 +73,22 @@ def chay_khoi(v):
                 time.sleep(0.5)
             else:
                 raise RuntimeError("chương trình nền không mở cổng")
-            return chay_lenh(v)
+            return hai_lan(v)
         finally:
             if nen.poll() is None:
                 os.killpg(nen.pid, signal.SIGTERM)
                 nen.wait(10)
-    return chay_lenh(v)
+    return hai_lan(v)
+
+
+def hai_lan(v):
+    """HAI_LAN=1: chạy lại ngay trong cùng thư mục, như người học thử lần hai; kết quả phải y như lần một"""
+    mot = chay_lenh(v)
+    if os.environ.get("HAI_LAN") and not v.get("motLan"):
+        hai = chay_lenh(v)
+        if hai != mot:
+            print("KHÁC", list(v["tep"])[-1], "\n--- một\n" + mot[-500:] + "\n--- hai\n" + hai[-500:], file=sys.stderr)
+    return mot
 
 
 def chay_lenh(v):
@@ -89,10 +99,10 @@ def chay_lenh(v):
         try:
             for lenh in v["lenh"]:
                 that = lenh.replace("uv run ", "python3 ")
-                q = subprocess.run(["ssh", v["may"], f"cd {xa} && export PYTHONDONTWRITEBYTECODE=1 LC_ALL=C.UTF-8 && {that}"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
+                q = subprocess.run(["ssh", v["may"], f"cd {xa} && export PYTHONDONTWRITEBYTECODE=1 LC_ALL=C.UTF-8 && timeout 120 {that}"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
                 ra += ["$ " + lenh, q.stdout.decode("utf-8", "replace").rstrip("\n").replace(xa, NHA)]
         finally:
-            subprocess.run(["ssh", v["may"], f"rm -rf {xa}"], check=True, timeout=60)
+            subprocess.run(["ssh", v["may"], f"rm -rf {xa}; for c in $(docker ps -aq --filter name=^agents-); do timeout 20 docker rm -f $c; done"], check=True, timeout=90)
         return sach("\n".join(ra))
     for lenh in v.get("truoc", []):
         subprocess.run(["bash", "-c", lenh], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=600)

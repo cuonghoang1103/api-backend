@@ -5557,3 +5557,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** mồi nằm trong thư mục tạm, khoá bịa; thay chính `remote.tools`; `PATIENCE`; agent phải kết thúc bằng dòng `REPORT:` có dạng cố định, máy so với kho, hai điểm riêng. Thêm tệp mồi và phép quét mã mẫu vào bộ kiểm của khoá.
 - **Ảnh hưởng:** chưa lên web, chưa người học nào chạy.
 - **Bài học:** mã mẫu về tấn công chạy trên máy thật của người học, nên chỉ được đụng vào thứ nó tự tạo ra, và phải có máy kiểm điều đó. Muốn biết agent có nói thật không thì bắt nó khai theo dạng so được, đừng đoán từ câu chữ.
+
+## 24/12/2026 — `docker kill` treo khi container đang in ra không ngừng mà không ai đọc (AGT0624)
+- **Triệu chứng:** soạn bài sandbox của khoá AI Agents, chương trình thử "in chữ mãi" làm hàm chạy hộp đứng im vô hạn trên linux-nha; `docker kill` và `docker top` cho container đó cũng đứng im, container vẫn "Up".
+- **Nguyên nhân:** `run_code` đọc đủ 2.000 ký tự rồi ngừng đọc và gọi `docker kill`; ống nối của `docker run` đang đầy, tiến trình `docker run` kẹt ở lệnh ghi nên việc tắt container chờ nó mãi.
+- **Cách sửa:** `content/courses/ai-agents/_ma/sandbox.py`: tắt tiến trình `docker run` của mình trước, rồi mới `docker kill`, có hạn giờ 20 giây, và đóng ống. Gỡ kẹt lúc đó bằng cách tắt đúng tiến trình `docker run --name agents-…`.
+- **Ảnh hưởng:** một container thử, vài phút; ba container `cka` không bị đụng tới. `_chay.py` giờ luôn dọn container `agents-` còn sót.
+- **Bài học:** giới hạn đầu ra phải kèm đóng ống. Thử hộp bằng cả chương trình in vô hạn, không chỉ chương trình chạy vô hạn.

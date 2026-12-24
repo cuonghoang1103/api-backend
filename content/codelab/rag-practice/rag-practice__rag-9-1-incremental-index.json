@@ -1,0 +1,177 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-9-1-incremental-index",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-9-1-incremental-index"
+  },
+  "exercises": [
+    {
+      "title": "Take the next job",
+      "language": "sql",
+      "difficulty": "HARD",
+      "estimatedMinutes": 20,
+      "points": 30,
+      "concepts": [
+        "SKIP LOCKED",
+        "UPDATE … RETURNING"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>It is <code>2026-12-23 09:00</code>. In <strong>one</strong> command take the free job that has been waiting longest (<code>wanted</code>): set <code>taken_until</code> to 5 minutes from now, raise <code>tries</code> by 1, and return <code>file</code> and <code>tries</code>. Two workers that ask at the same moment must get two different jobs, and nobody waits.</p>\n<p><b>Given:</b> <code>jobs (file, wanted, tries, not_before, taken_until)</code>. <code>not_before</code>: after an error the job rests until then. <code>taken_until</code>: a worker has it until then; if this time is over, the worker is dead and the job is free again.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Free: <code>not_before</code> has been reached, and <code>taken_until</code> is empty or over.</li>\n  <li><code>UPDATE … WHERE file = (SELECT … FOR UPDATE SKIP LOCKED) RETURNING …</code>; write the time as <code>timestamp '2026-12-23 09:00'</code> instead of <code>now()</code>, so that the result is always the same.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bây giờ là <code>2026-12-23 09:00</code>. Bằng <strong>một</strong> lệnh, lấy việc rảnh đã chờ lâu nhất (<code>wanted</code>): đặt <code>taken_until</code> thành 5 phút sau, tăng <code>tries</code> thêm 1, trả về <code>file</code> và <code>tries</code>. Hai người thợ hỏi cùng lúc phải nhận hai việc khác nhau, và không ai phải đứng chờ.</p>\n<p><b>Có sẵn:</b> <code>jobs (file, wanted, tries, not_before, taken_until)</code>. <code>not_before</code>: hỏng thì việc nghỉ tới lúc đó. <code>taken_until</code>: có thợ đang giữ tới lúc đó; quá giờ nghĩa là thợ đã chết và việc lại rảnh.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Rảnh: đã tới <code>not_before</code>, và <code>taken_until</code> trống hoặc đã qua.</li>\n  <li><code>UPDATE … WHERE file = (SELECT … FOR UPDATE SKIP LOCKED) RETURNING …</code>; viết thời điểm là <code>timestamp '2026-12-23 09:00'</code> thay cho <code>now()</code>, để kết quả lúc nào cũng như nhau.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "file       | tries\n-----------+------\nphu-cap.md | 1    ",
+          "explanation": "Expected result of check \"The right job\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Đúng việc cần lấy\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "First write the inner <code>SELECT</code> alone and see whether it picks the right file.|||Viết riêng câu <code>SELECT</code> bên trong trước, xem nó có chọn đúng tệp không.",
+        "<code>FOR UPDATE SKIP LOCKED</code> stands at the very end of the inner query, after <code>LIMIT</code>.|||<code>FOR UPDATE SKIP LOCKED</code> đứng cuối cùng trong truy vấn con, sau <code>LIMIT</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE jobs (file text PRIMARY KEY, wanted timestamp NOT NULL, tries int NOT NULL DEFAULT 0, not_before timestamp NOT NULL DEFAULT '2026-01-01', taken_until timestamp);\nINSERT INTO jobs VALUES ('phu-cap.md', '2026-12-23 08:02', 0, '2026-01-01', NULL), ('so-tay.md', '2026-12-23 08:00', 1, '2026-12-23 09:30', NULL), ('giao-hang.md', '2026-12-23 08:01', 0, '2026-01-01', '2026-12-23 09:05'), ('dong-phuc.md', '2026-12-23 08:03', 0, '2026-01-01', '2026-12-23 08:40');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "UPDATE jobs\nSET taken_until = timestamp '2026-12-23 09:00' + interval '5 minutes',\n    tries = tries + 1\nWHERE file = (\n  SELECT file FROM jobs\n  WHERE not_before <= timestamp '2026-12-23 09:00'\n    AND (taken_until IS NULL OR taken_until < timestamp '2026-12-23 09:00')\n  ORDER BY wanted\n  LIMIT 1\n  FOR UPDATE SKIP LOCKED          -- a row that another worker holds is passed over\n)\nRETURNING file, tries;\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE jobs (file text PRIMARY KEY, wanted timestamp NOT NULL, tries int NOT NULL DEFAULT 0, not_before timestamp NOT NULL DEFAULT '2026-01-01', taken_until timestamp);\nINSERT INTO jobs VALUES ('phu-cap.md', '2026-12-23 08:02', 0, '2026-01-01', NULL), ('so-tay.md', '2026-12-23 08:00', 1, '2026-12-23 09:30', NULL), ('giao-hang.md', '2026-12-23 08:01', 0, '2026-01-01', '2026-12-23 09:05'), ('dong-phuc.md', '2026-12-23 08:03', 0, '2026-01-01', '2026-12-23 08:40');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The checker has only one connection, so it cannot let two workers run against each other; it looks for <code>SKIP LOCKED</code> in your text. In Lesson 9.1 you see two real workers.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy chấm chỉ có một kết nối nên không cho hai người thợ tranh nhau thật được; nó tìm chữ <code>SKIP LOCKED</code> trong bài của bạn. Ở Bài 9.1 bạn thấy hai người thợ thật.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE jobs (file text PRIMARY KEY, wanted timestamp NOT NULL, tries int NOT NULL DEFAULT 0, not_before timestamp NOT NULL DEFAULT '2026-01-01', taken_until timestamp);\nINSERT INTO jobs VALUES ('phu-cap.md', '2026-12-23 08:02', 0, '2026-01-01', NULL), ('so-tay.md', '2026-12-23 08:00', 1, '2026-12-23 09:30', NULL), ('giao-hang.md', '2026-12-23 08:01', 0, '2026-01-01', '2026-12-23 09:05'), ('dong-phuc.md', '2026-12-23 08:03', 0, '2026-01-01', '2026-12-23 08:40');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "The right job|||Đúng việc cần lấy",
+            "mongDoi": {
+              "cot": [
+                "file",
+                "tries"
+              ],
+              "hang": [
+                [
+                  "phu-cap.md",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "It is marked as taken, the others are untouched|||Việc đó được đánh dấu, việc khác giữ nguyên",
+            "kiemTra": "SELECT file, tries, taken_until::text AS taken_until FROM jobs ORDER BY file",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "file",
+                "tries",
+                "taken_until"
+              ],
+              "hang": [
+                [
+                  "dong-phuc.md",
+                  0,
+                  "2026-12-23 08:40:00"
+                ],
+                [
+                  "giao-hang.md",
+                  0,
+                  "2026-12-23 09:05:00"
+                ],
+                [
+                  "phu-cap.md",
+                  1,
+                  "2026-12-23 09:05:00"
+                ],
+                [
+                  "so-tay.md",
+                  1,
+                  null
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A dead worker: his job is free again|||Thợ đã chết: việc của nó rảnh trở lại",
+            "an": true,
+            "themCsdl": "DELETE FROM jobs WHERE file = 'phu-cap.md'",
+            "mongDoi": {
+              "cot": [
+                "file",
+                "tries"
+              ],
+              "hang": [
+                [
+                  "dong-phuc.md",
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Nothing free: no row, no error|||Không có việc rảnh: không dòng nào, không lỗi",
+            "an": true,
+            "themCsdl": "DELETE FROM jobs WHERE file IN ('phu-cap.md', 'dong-phuc.md')",
+            "choPhepRong": true,
+            "mongDoi": {
+              "cot": [
+                "file",
+                "tries"
+              ],
+              "hang": []
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "moTa": "SKIP LOCKED|||SKIP LOCKED",
+            "khop": "skip\\s+locked",
+            "tep": "query.sql"
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "First <code>SELECT</code>, then <code>UPDATE</code> as two commands: in between a second worker reads the same row, and both do the same job.|||Chạy <code>SELECT</code> rồi <code>UPDATE</code> thành hai lệnh: xen giữa, người thợ thứ hai đọc trúng dòng đó, và cả hai cùng làm một việc."
+        },
+        {
+          "loi": "Forgetting the time limit of a dead worker: his job stays taken for ever.|||Quên hạn giờ của người thợ đã chết: việc của nó bị giữ mãi mãi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

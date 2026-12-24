@@ -1,0 +1,156 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-10-3-danh-gia",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-10-3-danh-gia"
+  },
+  "exercises": [
+    {
+      "title": "From the piece to the whole rule",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "GROUP BY",
+        "string_agg",
+        "min"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>For the question vector <code>[0.06,0.55,0.8,0.02]</code> find the <strong>two</strong> nearest rules (a rule is as near as its nearest piece) and return each of them complete: <code>id</code>, and <code>full_text</code> with all its pieces in the right order, joined with one blank.</p>\n<p><b>Sample database <code>saomai.sql</code></b>: nine invented rules of the company Sao Mai in ten pieces. The vectors have only four numbers and were made up by hand, so that you can follow them.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>A rule appears once, however many of its pieces are near.</li>\n  <li>Nearest rule first.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với vector câu hỏi <code>[0.06,0.55,0.8,0.02]</code>, tìm <strong>hai</strong> quy định gần nhất (quy định gần bằng mẩu gần nhất của nó) và trả về trọn vẹn từng quy định: <code>id</code>, và <code>full_text</code> gồm mọi mẩu theo đúng thứ tự, nối bằng một dấu cách.</p>\n<p><b>CSDL mẫu <code>saomai.sql</code></b>: chín quy định bịa của công ty Sao Mai, cắt thành mười mẩu. Vector chỉ có bốn con số và do người soạn đặt tay, để bạn dò được bằng mắt.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi quy định chỉ xuất hiện một lần, dù bao nhiêu mẩu của nó nằm gần.</li>\n  <li>Quy định gần nhất đứng đầu.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "id     | full_text                   \n-------+-----------------------------\nLTG-2  | Làm thêm ngày thường được t…\nPC26-1 | Ăn ca 35.000 đồng cho mỗi n…",
+          "explanation": "Expected result of check \"Two complete rules\" (row order matters).|||Kết quả mong đợi của kiểm \"Hai quy định trọn vẹn\" (đúng thứ tự dòng)."
+        }
+      ],
+      "hintsJson": [
+        "Group by the rule. Then <code>min(…)</code> of all distances is the distance of its best piece.|||Gộp theo quy định. Khi đó <code>min(…)</code> của các khoảng cách là khoảng cách của mẩu tốt nhất.",
+        "<code>string_agg(text, ' ' ORDER BY part)</code> joins the pieces in their order.|||<code>string_agg(text, ' ' ORDER BY part)</code> nối các mẩu theo thứ tự."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "SELECT passage_id AS id,\n       string_agg(text, ' ' ORDER BY part) AS full_text        -- all pieces, in their order\nFROM pieces\nGROUP BY passage_id\nORDER BY min(embedding <=> '[0.06,0.55,0.8,0.02]')                -- as near as its nearest piece\nLIMIT 2;\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A small piece is a precise address, but the exception often stands in the paragraph beside it. In the course one question had the right article and the wrong piece; this repair gave the model the rest of it. (With an index one first takes, say, 50 pieces and groups them afterwards.)</p>",
+      "solutionExplanationHtmlVi": "<p>Mẩu nhỏ là địa chỉ chính xác, nhưng ngoại lệ hay nằm ở khoản bên cạnh. Trong khoá có câu tìm đúng điều luật mà sai mẩu; cách này đưa cho mô hình phần còn lại. (Có index thì lấy trước chừng 50 mẩu rồi mới gộp.)</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "ket-qua",
+            "moTa": "Two complete rules|||Hai quy định trọn vẹn",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "full_text"
+              ],
+              "hang": [
+                [
+                  "LTG-2",
+                  "Làm thêm ngày thường được trả 150%. Làm thêm ban đêm được cộng 30% và thêm 20%."
+                ],
+                [
+                  "PC26-1",
+                  "Ăn ca 35.000 đồng cho mỗi ngày làm việc."
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "A long rule with one good piece at the end|||Quy định dài có một mẩu hợp nằm ở cuối",
+            "an": true,
+            "themCsdl": "INSERT INTO passages VALUES ('L-1', 'Dài', 'Thử', '2026-01-01', NULL, 'moi-nguoi'); INSERT INTO pieces VALUES ('L-1', 3, 'Mẩu ba.', '[0.06,0.55,0.8,0.02]'), ('L-1', 1, 'Mẩu một.', '[1,0,0,0]'), ('L-1', 2, 'Mẩu hai.', '[0,0,0,1]');",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "full_text"
+              ],
+              "hang": [
+                [
+                  "L-1",
+                  "Mẩu một. Mẩu hai. Mẩu ba."
+                ],
+                [
+                  "LTG-2",
+                  "Làm thêm ngày thường được trả 150%. Làm thêm ban đêm được cộng 30% và thêm 20%."
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ket-qua",
+            "moTa": "Five near pieces of one rule do not push the second rule out|||Năm mẩu gần của một quy định không đẩy quy định thứ hai ra ngoài",
+            "an": true,
+            "themCsdl": "INSERT INTO pieces SELECT 'LTG-2', n, 'thêm ' || n || '.', '[0.06,0.55,0.8,0.02]' FROM generate_series(3, 7) n;",
+            "thuTu": true,
+            "mongDoi": {
+              "cot": [
+                "id",
+                "full_text"
+              ],
+              "hang": [
+                [
+                  "LTG-2",
+                  "Làm thêm ngày thường được trả 150%. Làm thêm ban đêm được cộng 30% và thêm 20%. thêm 3. thêm 4. thêm 5. thêm 6. thêm 7."
+                ],
+                [
+                  "PC26-1",
+                  "Ăn ca 35.000 đồng cho mỗi ngày làm việc."
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>avg</code> instead of <code>min</code>: a long article is punished for its many other paragraphs.|||<code>avg</code> thay vì <code>min</code>: điều luật dài bị phạt vì có nhiều khoản khác."
+        },
+        {
+          "loi": "<code>LIMIT</code> before grouping: two pieces of one rule leave no room for the second rule.|||<code>LIMIT</code> trước khi gộp: hai mẩu của một quy định chiếm hết chỗ của quy định thứ hai."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-0-4-thuoc-do",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-0-4-thuoc-do"
+  },
+  "exercises": [
+    {
+      "title": "One number hides three",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "hit@k",
+        "grouping"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>“hit@5 is 75%” says nothing about the people who type without accents. Write <code>by_kind(results, k)</code>. Each result is a tuple <code>(kind, place)</code>: <code>place</code> is the place of the right passage, beginning with 1, or <code>None</code> if it was not found.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Give a dict: kind → <code>\"3 of 4\"</code>, in the order in which the kinds first appear.</li>\n  <li>A hit: the place is at most <code>k</code>.</li>\n  <li>A kind without a hit must appear, too.</li>\n</ul>",
+      "problemHtmlVi": "<p>“hit@5 là 75%” không nói gì về những người gõ không dấu. Viết <code>by_kind(results, k)</code>. Mỗi kết quả là một tuple <code>(kind, place)</code>: <code>place</code> là hạng của đoạn đúng, tính từ 1, hoặc <code>None</code> nếu không tìm thấy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về dict: loại câu → <code>\"3 of 4\"</code>, theo thứ tự mỗi loại xuất hiện lần đầu.</li>\n  <li>Trúng: hạng không quá <code>k</code>.</li>\n  <li>Loại không trúng câu nào cũng phải có mặt.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "by_kind([(\"normal\", 1), (\"normal\", 7), (\"typed badly\", None), (\"normal\", 5)], 5)",
+          "output": "{'normal': '2 of 3', 'typed badly': '0 of 1'}"
+        },
+        {
+          "input": "by_kind([(\"date\", 2), (\"date\", 1)], 1)",
+          "output": "{'date': '1 of 2'}"
+        },
+        {
+          "input": "list(by_kind([(\"b\", 1), (\"a\", 1), (\"b\", None)], 5))",
+          "output": "['b', 'a']"
+        }
+      ],
+      "hintsJson": [
+        "Two counters for each kind: how many questions, how many hits.|||Mỗi loại cần hai bộ đếm: bao nhiêu câu, bao nhiêu câu trúng.",
+        "Check <code>None</code> before you compare: <code>None &lt;= 5</code> is a TypeError.|||Kiểm <code>None</code> trước khi so: <code>None &lt;= 5</code> là TypeError."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def by_kind(results, k):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def by_kind(results, k):\n    hits, total = {}, {}\n    for kind, place in results:\n        total[kind] = total.get(kind, 0) + 1\n        # True counts as 1, False as 0\n        hits[kind] = hits.get(kind, 0) + (place is not None and place <= k)\n    return {kind: f\"{hits[kind]} of {total[kind]}\" for kind in total}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Normal questions 25 of 28, badly typed ones 1 of 16: together that is 26 of 44 and looks like a mediocre search. Only the table shows a good search and one hole.</p>",
+      "solutionExplanationHtmlVi": "<p>Câu thường 25 trên 28, câu gõ ẩu 1 trên 16: gộp lại là 26 trên 44, trông như một khâu tìm tầm tầm. Chỉ có bảng này mới cho thấy đó là một khâu tìm tốt và một lỗ hổng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two kinds",
+              "vi": "hai loại"
+            },
+            "goi": "by_kind([(\"normal\", 1), (\"normal\", 7), (\"typed badly\", None), (\"normal\", 5)], 5)",
+            "mongDoi": "{'normal': '2 of 3', 'typed badly': '0 of 1'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "k = 1: only first places",
+              "vi": "k = 1: chỉ tính hạng nhất"
+            },
+            "goi": "by_kind([(\"date\", 2), (\"date\", 1)], 1)",
+            "mongDoi": "{'date': '1 of 2'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "order of the first appearance",
+              "vi": "theo lần xuất hiện đầu"
+            },
+            "goi": "list(by_kind([(\"b\", 1), (\"a\", 1), (\"b\", None)], 5))",
+            "mongDoi": "['b', 'a']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no results",
+              "vi": "không có kết quả"
+            },
+            "goi": "by_kind([], 5)",
+            "mongDoi": "{}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a place equal to k is a hit",
+              "vi": "hạng đúng bằng k là trúng"
+            },
+            "goi": "by_kind([(\"x\", None)] * 3 + [(\"y\", 3)], 3)",
+            "an": true,
+            "mongDoi": "{'x': '0 of 3', 'y': '1 of 1'}"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Writing <code>if place and place &lt; k</code>: place 5 no longer counts for hit@5.|||Viết <code>if place and place &lt; k</code>: hạng 5 không còn được tính cho hit@5."
+        },
+        {
+          "loi": "Creating the entry only at the first hit: a kind that always fails disappears from the report, and it is the one you wanted to see.|||Chỉ tạo mục khi có câu trúng đầu tiên: loại lúc nào cũng hỏng thì biến mất khỏi báo cáo, mà đó chính là loại bạn cần thấy."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

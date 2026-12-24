@@ -19,6 +19,20 @@
 - **Ảnh hưởng:** người mở sảnh ngoại ngữ buổi tối.
 - **Bài học:** hoạt hình chạy mãi chỉ được dùng transform và opacity.
 
+### 24/12/2026 — Code Lab RAG — bộ kiểm đánh trượt bài làm đúng (RAGLAB2412)
+- **Triệu chứng:** bốn đề chấm oan người làm đúng theo lời đề: đảo thứ tự `m` và `ef_construction` của HNSW, ghi từ không có dấu phẩy, gặp chữ dạng NFD mà đề không báo trước, giám khảo trả số dòng không tồn tại. Lời giải mẫu đề 6.4 còn lấy dòng cuối khi giám khảo trả số 0; ghi chú đề halfvec nói phần đầu 8 byte trong khi bảng ra 5.
+- **Nguyên nhân:** `content/codelab/rag-practice/nguon/*.mjs`: bộ kiểm SQL chỉ được thử với lời giải của chính người soạn và các bài sai; không có bài đúng viết kiểu khác. Phép so nguyên chuỗi (`reloptions`, nguyên cột chữ) khoá cứng một cách viết.
+- **Cách sửa:** đã chạy lại từng chỗ trước khi sửa. Bộ xuất đề nhận thêm `dungMau`: câu SQL đúng viết kiểu khác phải đạt mọi kiểm, không thì báo chấm oan; `_rag.mjs` bắt buộc đề nào cũng có. Phép mới bắt ngay một đề nữa (10.3 có hai quy định bằng khoảng cách nên thứ tự không xác định).
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** bộ kiểm phải được thử từ cả hai phía: bài sai phải trượt, và bài đúng của người khác phải đạt.
+
+### 24/12/2026 — Trang danh sách thẻ — cuộn giật ở máy yếu, nặng nhất ở /courses, kể cả khi đã tắt hết hiệu ứng mùa (CUONMUOT2412)
+- **Triệu chứng:** đo CPU chậm 4 lần ở /courses, 15 tới 25% số khung dài hơn 25 ms dù tắt tuyết và robot; bật lên thì cao hơn nữa.
+- **Nguyên nhân:** trang trượt dưới con trỏ đứng yên, từng thẻ lướt qua bật rồi tắt hiệu ứng rê chuột (`group-hover`, `transition-colors`, phóng ảnh), trình duyệt tính kiểu và vẽ lại ở mọi khung. Phần thêm của lớp mùa là canvas bông rơi kín màn (`tuyetRoi.ts`), card đồ hoạ phải trộn cả màn mỗi khung.
+- **Cách sửa:** `lib/cuonMuot.ts` phủ một lớp trong suốt trong lúc lăn chuột, chỉ ở /, /courses, /academy, /roadmap. Bông rơi vẽ ở luồng phụ (OffscreenCanvas), gỡ khỏi khung hình khi đang cuộn. `mucMay.ts` là một nguồn mức máy, tự đo lúc cuộn, nhớ một ngày, nghe theo Cài đặt.
+- **Ảnh hưởng:** bốn trang trên, chỉ với chuột; tuyết và mức máy ở mọi trang có lớp mùa.
+- **Bài học:** đo từng lớp trước khi đổ cho lớp mới thêm. Đo cuộn phải nhiều lượt xen kẽ: cùng một cấu hình dao động 16 tới 40%, ba lượt mà chênh dưới mười điểm thì chưa kết luận được.
+
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
 - **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.

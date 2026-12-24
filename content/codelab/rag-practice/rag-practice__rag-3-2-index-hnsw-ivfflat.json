@@ -1,0 +1,264 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-3-2-index-hnsw-ivfflat",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-3-2-index-hnsw-ivfflat"
+  },
+  "exercises": [
+    {
+      "title": "How many true neighbours did the index keep?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "recall"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p><code>exact</code> holds for each question the ids that a full comparison gives, <code>fast</code> those of the index. Write <code>recall(exact, fast)</code>: the share of the exact results that the index has found, over all questions together, rounded to 3 places.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The order inside a list does not matter.</li>\n  <li>Too short lists count: what is missing is missing.</li>\n  <li>A different number of questions: <code>ValueError</code>. No exact results at all: <code>1.0</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>exact</code> là danh sách mã mà cách so hết trả về cho từng câu hỏi, <code>fast</code> là của index. Viết <code>recall(exact, fast)</code>: tỉ lệ kết quả đúng mà index tìm được, tính gộp mọi câu hỏi, làm tròn 3 chữ số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Thứ tự trong danh sách không quan trọng.</li>\n  <li>Danh sách ngắn hơn cũng tính: thiếu là thiếu.</li>\n  <li>Số câu hỏi hai bên khác nhau: <code>ValueError</code>. Không có kết quả đúng nào cả: <code>1.0</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "recall([[1, 2, 3], [4, 5, 6]], [[3, 1, 9], [4, 5, 6]])",
+          "output": "0.833"
+        },
+        {
+          "input": "recall([[1, 2]], [[2]])",
+          "output": "0.5"
+        },
+        {
+          "input": "recall([[1]], [[1], [2]])",
+          "output": "ValueError"
+        }
+      ],
+      "hintsJson": [
+        "The intersection of two sets: <code>set(a) &amp; set(b)</code>.|||Giao của hai tập: <code>set(a) &amp; set(b)</code>.",
+        "Add up both numbers over all questions and divide once at the end.|||Cộng dồn cả hai số qua mọi câu, chia một lần ở cuối."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def recall(exact, fast):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def recall(exact, fast):\n    wanted = found = 0\n    # strict=True raises ValueError if one list is shorter\n    for right, got in zip(exact, fast, strict=True):\n        wanted += len(right)\n        found += len(set(right) & set(got))\n    return round(found / wanted, 3) if wanted else 1.0\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is the only honest test of an index: ask the same questions once with it and once without, and count. The number belongs next to the milliseconds.</p>",
+      "solutionExplanationHtmlVi": "<p>Đây là phép thử trung thực duy nhất cho một index: hỏi cùng những câu đó một lần có nó, một lần không, rồi đếm. Con số này phải đứng cạnh số mili giây.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "five of six",
+              "vi": "năm trên sáu"
+            },
+            "goi": "recall([[1, 2, 3], [4, 5, 6]], [[3, 1, 9], [4, 5, 6]])",
+            "mongDoi": "0.833"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the index gave only one",
+              "vi": "index chỉ trả về một"
+            },
+            "goi": "recall([[1, 2]], [[2]])",
+            "mongDoi": "0.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "different number of questions",
+              "vi": "số câu khác nhau"
+            },
+            "goi": "recall([[1]], [[1], [2]])",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing to find",
+              "vi": "không có gì để tìm"
+            },
+            "goi": "recall([[], []], [[], []])",
+            "mongDoi": "1.0",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "lists of different length: pooled",
+              "vi": "danh sách dài ngắn khác nhau: tính gộp"
+            },
+            "goi": "recall([[1, 2, 3, 4], [5]], [[1, 2, 3, 4], [6]])",
+            "mongDoi": "0.8",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dividing by the number of results of the index: that is precision, and a nearly empty list looks perfect.|||Chia cho số kết quả của index: đó là precision, và danh sách gần như trống lại trông hoàn hảo."
+        },
+        {
+          "loi": "<code>zip</code> without <code>strict</code>: one question too few is cut off silently.|||<code>zip</code> không có <code>strict</code>: thiếu một câu thì bị cắt lặng lẽ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "An index that is really used",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "HNSW",
+        "operator class"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>All queries of the assistant order by <code>embedding &lt;=&gt; $1</code>. Create an HNSW index called <code>pieces_hnsw</code> on <code>pieces</code> that these queries can use, with 24 links for each point (<code>m</code>) and 100 candidates while building (<code>ef_construction</code>).</p>\n<p><b>Sample database <code>saomai.sql</code></b>: nine invented rules of the company Sao Mai in ten pieces. The vectors have only four numbers and were made up by hand, so that you can follow them.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Type <code>hnsw</code>, on the column <code>embedding</code>.</li>\n  <li>The operator class must belong to <code>&lt;=&gt;</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mọi truy vấn của trợ lý đều xếp theo <code>embedding &lt;=&gt; $1</code>. Tạo index HNSW tên <code>pieces_hnsw</code> trên <code>pieces</code> mà các truy vấn đó dùng được, mỗi điểm 24 liên kết (<code>m</code>) và 100 ứng viên lúc dựng (<code>ef_construction</code>).</p>\n<p><b>CSDL mẫu <code>saomai.sql</code></b>: chín quy định bịa của công ty Sao Mai, cắt thành mười mẩu. Vector chỉ có bốn con số và do người soạn đặt tay, để bạn dò được bằng mắt.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Loại <code>hnsw</code>, trên cột <code>embedding</code>.</li>\n  <li>Lớp toán tử phải đi với <code>&lt;=&gt;</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "used\n----\ntrue",
+          "explanation": "Expected result of check \"The plan of a cosine query names the index\" (row order does not matter).|||Kết quả mong đợi của kiểm \"Kế hoạch của truy vấn cosine có tên index\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "Three classes for three operators: <code>vector_l2_ops</code> for <code>&lt;-&gt;</code>, <code>vector_ip_ops</code> for <code>&lt;#&gt;</code>, <code>vector_cosine_ops</code> for <code>&lt;=&gt;</code>.|||Ba lớp cho ba toán tử: <code>vector_l2_ops</code> cho <code>&lt;-&gt;</code>, <code>vector_ip_ops</code> cho <code>&lt;#&gt;</code>, <code>vector_cosine_ops</code> cho <code>&lt;=&gt;</code>.",
+        "The options stand at the end: <code>WITH (m = …, ef_construction = …)</code>.|||Tham số đặt ở cuối: <code>WITH (m = …, ef_construction = …)</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "CREATE INDEX pieces_hnsw ON pieces\nUSING hnsw (embedding vector_cosine_ops)      -- the class of <=>; vector_l2_ops belongs to <->\nWITH (m = 24, ef_construction = 100);\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An index is sorted for exactly one kind of distance. Always look at the plan (<code>EXPLAIN</code>): it is the only place where a wrong operator class shows. The checker switches the full scan off, because with ten rows PostgreSQL would rightly not touch any index.</p>",
+      "solutionExplanationHtmlVi": "<p>Một index chỉ xếp theo đúng một loại khoảng cách. Lúc nào cũng nên xem kế hoạch (<code>EXPLAIN</code>): đó là chỗ duy nhất lộ ra việc chọn sai lớp toán tử. Máy chấm tắt cách quét cả bảng, vì với mười dòng thì PostgreSQL đúng là không cần index nào.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "sau-lenh",
+            "moTa": "The plan of a cosine query names the index|||Kế hoạch của truy vấn cosine có tên index",
+            "kiemTra": "CREATE FUNCTION uses(q text) RETURNS boolean LANGUAGE plpgsql AS $f$ DECLARE line text; found boolean := false; BEGIN FOR line IN EXECUTE 'EXPLAIN (COSTS OFF) ' || q LOOP found := found OR line LIKE '%pieces_hnsw%'; END LOOP; RETURN found; END $f$; SET LOCAL enable_seqscan = off; SET LOCAL enable_sort = off; SELECT uses($q$SELECT passage_id FROM pieces ORDER BY embedding <=> '[1,0,0,0]' LIMIT 3$q$) AS used",
+            "mongDoi": {
+              "cot": [
+                "used"
+              ],
+              "hang": [
+                [
+                  true
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "Type and options|||Loại và tham số",
+            "kiemTra": "SELECT a.amname::text AS type, (SELECT string_agg(x, ', ' ORDER BY x) FROM unnest(c.reloptions) x) AS options FROM pg_class c JOIN pg_am a ON a.oid = c.relam WHERE c.relname = 'pieces_hnsw'",
+            "mongDoi": {
+              "cot": [
+                "type",
+                "options"
+              ],
+              "hang": [
+                [
+                  "hnsw",
+                  "ef_construction=100, m=24"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "The search still finds the same|||Tìm vẫn ra như cũ",
+            "kiemTra": "SELECT passage_id FROM pieces ORDER BY embedding <=> '[1,0,0,0]' LIMIT 1",
+            "an": true,
+            "mongDoi": {
+              "cot": [
+                "passage_id"
+              ],
+              "hang": [
+                [
+                  "ST24-2"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "ma-nguon",
+            "moTa": "No IVFFlat|||Không dùng IVFFlat",
+            "khop": "ivfflat",
+            "tep": "query.sql",
+            "phuDinh": true
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Leaving out the class or taking <code>vector_l2_ops</code>: the index is built, needs space, and no query uses it. There is no warning.|||Bỏ trống lớp hoặc dùng <code>vector_l2_ops</code>: index vẫn được dựng, tốn chỗ, và không truy vấn nào dùng. Không có cảnh báo nào."
+        },
+        {
+          "loi": "Believing that an index makes results better: it makes them faster and sometimes incomplete.|||Tưởng index làm kết quả tốt hơn: nó làm nhanh hơn, và đôi khi thiếu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

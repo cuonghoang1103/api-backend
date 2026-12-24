@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-11-5.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-11-5', 'Reading a contract', 'Đọc hợp đồng', [
+  [1, 'Reading a contract', 'Đọc hợp đồng',
+    '<p>The bookshops say yes. You want to begin on Monday. This is the hour that decides about your summer. Not legal advice, and the clauses are invented: you learn to find the places about which you have to ask. A contract that is worth more to you than a month of work should be read by a lawyer first.</p>',
+    '<p>Nhà sách gật đầu. Bạn muốn thứ Hai bắt đầu luôn. Một giờ đọc lúc này sẽ quyết định cả mùa hè của bạn. Không phải tư vấn pháp lý, và các điều khoản là đặt ra: bạn học cách tìm ra những chỗ phải hỏi. Hợp đồng nào đáng giá hơn một tháng công thì nên nhờ luật sư đọc trước khi ký.</p>'],
+  [2, 'The rented motorbike', 'Thuê xe máy',
+    '<p>⏸ On the next three slides: cover the right side with your hand. For each clause, what could happen in September?</p>',
+    '<p>⏸ Ở ba trang tới, hãy lấy tay che cột bên phải. Với mỗi điều: tới tháng Chín có thể xảy ra chuyện gì?</p>'],
+  [3, 'Clauses 1 to 3: money', 'Điều 1 tới 3: tiền',
+    '<p>None of these is a trick. They were copied from somewhere.</p>',
+    '<p>Không điều nào là mưu mẹo cả. Có người chép từ đâu đó thôi.</p>'],
+  [4, 'Clauses 4 to 6: what you lose', 'Điều 4 tới 6: thứ bạn mất',
+    '<p>Clause 4 is the one to stop at.</p>',
+    '<p>Điều 4 là điều phải dừng lại lâu nhất.</p>'],
+  [5, 'Clauses 7 to 9: afterwards', 'Điều 7 tới 9: về sau',
+    '<p>The ninth clause is the one that is not there.</p>',
+    '<p>Điều thứ chín là điều không có trong đó.</p>'],
+  [6, 'Whose code is it?', 'Mã thuộc về ai?',
+    '<p>Read in the consolidated text of 29 September 2026, on 23 December 2026. The last sentence of “ours” is what the customer needs: they are not tied to you. If you are employed, this belongs to your firm, and the question is another one: may you show it in an interview? Ask before you leave.</p>',
+    '<p>Đọc ở văn bản hợp nhất ngày 29/9/2026, vào ngày 23/12/2026. Câu cuối trong phần “của bọn em” mới là điều khách cần: họ không bị cột vào bạn. Nếu bạn là nhân viên thì những thứ này thuộc về công ty bạn, và câu hỏi lại khác: đi phỏng vấn có được cho xem không? Hãy hỏi trước khi nghỉ việc.</p>'],
+  [7, 'Promises for a normal Tuesday', 'Lời hứa cho một ngày thứ Ba',
+    '<p>What an NDA is, and what you may tell about your work: the lesson links to the course where that is explained.</p>',
+    '<p>NDA là gì và được kể gì về công việc: trong bài có liên kết tới chỗ giảng kỹ.</p>'],
+  [8, 'Trap: "we have always signed it like that"', 'Bẫy: "xưa giờ bên anh vẫn ký vậy"',
+    '<p>The best project of your life will not demand a signature tonight.</p>',
+    '<p>Dự án hay nhất đời bạn sẽ không đòi ký ngay trong tối nay.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: Lab 11, attack your own assistant.</p>',
+    '<p>Bài tiếp: Lab 11, tự tấn công trợ lý của mình.</p>'],
+]);

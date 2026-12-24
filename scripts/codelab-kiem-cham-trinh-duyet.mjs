@@ -219,10 +219,10 @@ for (const d of de) {
   } else if (CHI_TIET) console.log(`  ✓ [${d.module}] ${loai} "${d.title}" ${g.dat}/${g.tong} · khởi đầu trượt ${truotDau}`);
 }
 // ─── SQL: tự kiểm đường QUÁ GIỜ (truy vấn chạy mãi ⇒ huỷ worker, kiểm sau dựng lại máy) ───
-const coLoaiSql = [...new Set(de.map((d) => d.tj.loai).filter((l) => l === 'sql' || l === 'sql-pg'))];
+const coLoaiSql = [...new Set(de.map((d) => d.tj.loai).filter((l) => ['sql', 'sql-pg', 'sql-pgvector'].includes(l)))];
 for (const loai of coLoaiSql) {
   // sql-pg: CTE đệ quy vô hạn · sql (chế độ SQL Server chặn WITH RECURSIVE trước khi chạy): tích Descartes khổng lồ
-  const vo = loai === 'sql-pg'
+  const vo = loai !== 'sql'
     ? 'WITH RECURSIVE r(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r) SELECT count(*) AS n FROM r'
     : 'SELECT COUNT(*) AS n FROM pg_class a, pg_class b, pg_class c, pg_class d, pg_class e';
   const tj = { loai, csdl: '', timeoutMs: 3000, kiem: [
@@ -334,7 +334,7 @@ def qua_new():
 // ─── --do-sql: đo PGlite (tải nén + khởi động lần đầu / lần sau) cho từng chế độ ───
 if (DO_SQL) {
   console.log('\nĐo PGlite (mỗi chế độ: ngữ cảnh trình duyệt MỚI = bộ đệm trống, rồi trang mới cùng ngữ cảnh = bộ đệm HTTP ấm):');
-  for (const loai of ['sql-pg', 'sql']) {
+  for (const loai of ['sql-pg', 'sql', 'sql-pgvector']) {
     const ctx = await trinhDuyet.newContext();
     const do1 = async () => {
       const p = await ctx.newPage();

@@ -1,0 +1,132 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-6-1-vi-sao-rerank",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-6-1-vi-sao-rerank"
+  },
+  "exercises": [
+    {
+      "title": "Take turns",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "candidates",
+        "zip_longest"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>The judge may read ten candidates. Two searches offer their lists. Write <code>in_turn(a, b, n)</code>: first the best of <code>a</code>, then the best of <code>b</code>, then the second of <code>a</code> and so on, every id only once, at most <code>n</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>If one list is at its end, go on with the other.</li>\n  <li>A double does not use up a place.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giám khảo được đọc mười ứng viên. Hai cách tìm đưa ra hai danh sách. Viết <code>in_turn(a, b, n)</code>: trước là mã đầu của <code>a</code>, rồi mã đầu của <code>b</code>, rồi mã thứ hai của <code>a</code>, cứ thế, mỗi mã chỉ một lần, nhiều nhất <code>n</code> mã.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Một danh sách hết thì lấy tiếp danh sách kia.</li>\n  <li>Mã trùng không chiếm chỗ.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "in_turn([\"a\", \"b\", \"c\"], [\"x\", \"a\", \"y\"], 4)",
+          "output": "['a', 'x', 'b', 'c']"
+        },
+        {
+          "input": "in_turn([\"a\"], [\"x\", \"y\", \"z\"], 10)",
+          "output": "['a', 'x', 'y', 'z']"
+        },
+        {
+          "input": "in_turn([\"a\", \"b\"], [\"a\", \"b\"], 5)",
+          "output": "['a', 'b']"
+        }
+      ],
+      "hintsJson": [
+        "<code>zip</code> stops at the shorter list, <code>zip_longest</code> fills up with <code>None</code>.|||<code>zip</code> dừng ở danh sách ngắn, <code>zip_longest</code> thì điền thêm <code>None</code>.",
+        "<code>dict.fromkeys</code> throws out doubles and keeps the order.|||<code>dict.fromkeys</code> bỏ mã trùng mà giữ thứ tự."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def in_turn(a, b, n):\n    return (a + b)[:n]\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from itertools import zip_longest\n\n\ndef in_turn(a, b, n):\n    pairs = zip_longest(a, b)\n    ids = (id for pair in pairs for id in pair if id is not None)\n    return list(dict.fromkeys(ids))[:n]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Joined by points, a rule that one search puts in first place and the other does not know at all can sink to place seven. In turn it is certainly among the first two. For a judge who reads everything the order hardly matters; that it is <strong>in</strong> the list does.</p>",
+      "solutionExplanationHtmlVi": "<p>Ghép theo điểm thì quy định mà một bên xếp hạng nhất, bên kia không biết tới, có thể chìm xuống hạng bảy. Lấy lần lượt thì nó chắc chắn ở trong hai chỗ đầu. Với một giám khảo đọc hết thì thứ tự gần như không quan trọng; quan trọng là nó <strong>có mặt</strong> trong danh sách.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a double in between",
+              "vi": "có mã trùng ở giữa"
+            },
+            "goi": "in_turn([\"a\", \"b\", \"c\"], [\"x\", \"a\", \"y\"], 4)",
+            "mongDoi": "['a', 'x', 'b', 'c']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one list is short",
+              "vi": "một danh sách ngắn"
+            },
+            "goi": "in_turn([\"a\"], [\"x\", \"y\", \"z\"], 10)",
+            "mongDoi": "['a', 'x', 'y', 'z']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same lists",
+              "vi": "hai danh sách giống nhau"
+            },
+            "goi": "in_turn([\"a\", \"b\"], [\"a\", \"b\"], 5)",
+            "mongDoi": "['a', 'b']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing",
+              "vi": "không có gì"
+            },
+            "goi": "in_turn([], [], 3)",
+            "mongDoi": "[]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut at five",
+              "vi": "dừng ở năm"
+            },
+            "goi": "in_turn(list(\"abcdef\"), list(\"uvwxyz\"), 5)",
+            "mongDoi": "['a', 'u', 'b', 'v', 'c']",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Cutting to <code>n</code> before the doubles are gone: the judge gets eight instead of ten.|||Cắt còn <code>n</code> trước khi bỏ mã trùng: giám khảo chỉ nhận tám thay vì mười."
+        },
+        {
+          "loi": "<code>zip</code>: the rest of the longer list is lost.|||<code>zip</code>: mất phần còn lại của danh sách dài."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

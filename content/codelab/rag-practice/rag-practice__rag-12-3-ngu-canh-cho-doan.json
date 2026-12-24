@@ -1,0 +1,170 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-12-3-ngu-canh-cho-doan",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-12-3-ngu-canh-cho-doan"
+  },
+  "exercises": [
+    {
+      "title": "Search reads them, answers do not quote them",
+      "language": "sql",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "generated column",
+        "tsvector",
+        "setweight"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "pgvector"
+      ],
+      "problemHtml": "<p>The handbook says “Kết hôn”, people type “đám cưới”. Give <code>pieces</code> a column <code>other</code> (text, required, empty at first) for everyday words, and a stored generated column <code>words</code> that contains the words of <code>text</code> <strong>and</strong> <code>other</code>. Then give the rule <code>ST26-3</code> the words <code>đám cưới, lấy vợ, lấy chồng</code>.</p>\n<p><b>Sample database <code>saomai.sql</code></b>: nine invented rules of the company Sao Mai in ten pieces. The vectors have only four numbers and were made up by hand, so that you can follow them.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Requirements</h4>\n<ul>\n  <li>Configuration <code>simple</code>. <code>text</code> itself is not changed.</li>\n  <li>The official text weighs more: weight <code>A</code> for the words of <code>text</code>, <code>B</code> for those of <code>other</code> (<code>setweight</code>).</li>\n  <li>A GIN index on <code>words</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sổ tay viết “Kết hôn”, người ta gõ “đám cưới”. Thêm vào <code>pieces</code> cột <code>other</code> (chữ, bắt buộc, lúc đầu trống) chứa từ ngày thường, và một cột sinh có lưu <code>words</code> gồm các từ của <code>text</code> <strong>lẫn</strong> <code>other</code>. Rồi ghi cho quy định <code>ST26-3</code> các từ <code>đám cưới, lấy vợ, lấy chồng</code>.</p>\n<p><b>CSDL mẫu <code>saomai.sql</code></b>: chín quy định bịa của công ty Sao Mai, cắt thành mười mẩu. Vector chỉ có bốn con số và do người soạn đặt tay, để bạn dò được bằng mắt.</p>\n<pre>passages  id · title · source · valid_from · valid_to (NULL: open end) · access ('moi-nguoi' | 'nhan-su')\npieces    passage_id → passages.id · part · text · embedding vector(4)</pre>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Cấu hình <code>simple</code>. Không sửa <code>text</code>.</li>\n  <li>Chữ chính thức nặng hơn: trọng số <code>A</code> cho từ của <code>text</code>, <code>B</code> cho từ của <code>other</code> (<code>setweight</code>).</li>\n  <li>Một index GIN trên <code>words</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "The sample database of this task (schema above).|||CSDL mẫu của bài (lược đồ ở trên).",
+          "output": "passage_id\n----------\nST26-3    ",
+          "explanation": "Expected result of check \"“đám cưới” finds the rule\" (row order does not matter).|||Kết quả mong đợi của kiểm \"“đám cưới” tìm ra quy định\" (thứ tự dòng không quan trọng)."
+        }
+      ],
+      "hintsJson": [
+        "Two <code>tsvector</code> values are joined with <code>||</code>.|||Hai giá trị <code>tsvector</code> nối với nhau bằng <code>||</code>.",
+        "Anything joined with <code>NULL</code> is <code>NULL</code>; therefore <code>other</code> needs <code>NOT NULL DEFAULT ''</code>.|||Nối với <code>NULL</code> thì ra <code>NULL</code>; vì vậy <code>other</code> cần <code>NOT NULL DEFAULT ''</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "-- Write your PostgreSQL statement(s) below. Each check runs on a fresh copy of the sample database, then rolls back.\n-- Viết (các) câu PostgreSQL bên dưới. Mỗi kiểm chạy trên một bản CSDL mẫu sạch rồi huỷ.\n-- Ctrl/⌘ + Enter: run sample checks · + Shift: submit.\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "query.sql",
+          "language": "sql",
+          "code": "ALTER TABLE pieces ADD COLUMN other text NOT NULL DEFAULT '';\nALTER TABLE pieces ADD COLUMN words tsvector GENERATED ALWAYS AS (\n  setweight(to_tsvector('simple', text), 'A') || setweight(to_tsvector('simple', other), 'B')\n) STORED;\nCREATE INDEX pieces_words ON pieces USING gin (words);\n\nUPDATE pieces SET other = 'đám cưới, lấy vợ, lấy chồng' WHERE passage_id = 'ST26-3';\n"
+        },
+        {
+          "name": "saomai.sql",
+          "language": "sql",
+          "code": "-- saomai.sql: sample schema + data of this task (READ ONLY — the grader loads it by itself; editing this tab changes nothing).\n-- saomai.sql: lược đồ + dữ liệu mẫu của bài (CHỈ ĐỂ ĐỌC — máy chấm tự nạp; sửa tab này không ảnh hưởng gì).\n-- Plain PostgreSQL: run it as-is in psql to get the same database on your machine.\nCREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Who writes these words must not see the test questions. In the course a model wrote them for 293 rules, and the search found 5 more questions on each half and lost none. What the answers gain has not been measured.</p>",
+      "solutionExplanationHtmlVi": "<p>Người viết các từ này không được xem câu hỏi kiểm tra. Trong khoá, một mô hình viết cho 293 quy định, và khâu tìm được thêm 5 câu ở mỗi phần, không mất câu nào. Câu trả lời khá hơn bao nhiêu thì chưa đo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "sql-pgvector",
+        "csdl": "CREATE TABLE passages (\n  id          text PRIMARY KEY,\n  title       text NOT NULL,\n  source      text NOT NULL,\n  valid_from  date NOT NULL,\n  valid_to    date,                       -- NULL: open end\n  access      text NOT NULL DEFAULT 'moi-nguoi'\n);\nCREATE TABLE pieces (\n  passage_id  text NOT NULL REFERENCES passages(id) ON DELETE CASCADE,\n  part        int  NOT NULL,\n  text        text NOT NULL,\n  embedding   vector(4) NOT NULL,         -- made up by hand: leave, money, time, danger\n  PRIMARY KEY (passage_id, part)\n);\nINSERT INTO passages VALUES\n  ('ST24-2',   'Nghỉ phép năm',         'Sổ tay 2024',      '2024-01-01', '2025-12-31', 'moi-nguoi'),\n  ('ST26-2',   'Nghỉ phép năm',         'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('ST26-3',   'Nghỉ kết hôn',          'Sổ tay 2026',      '2026-01-01', NULL,         'moi-nguoi'),\n  ('BLLD-115', 'Nghỉ việc riêng',       'Bộ luật Lao động', '2021-01-01', NULL,         'moi-nguoi'),\n  ('PC26-1',   'Phụ cấp ăn ca',         'Phụ cấp 2026',     '2026-01-01', '2026-12-31', 'moi-nguoi'),\n  ('BL26-1',   'Khung lương tài xế',    'Bảng lương 2026',  '2026-01-01', '2026-12-31', 'nhan-su'),\n  ('LTG-2',    'Mức trả làm thêm giờ',  'Làm thêm giờ',     '2025-07-01', NULL,         'moi-nguoi'),\n  ('COD-3',    'Thiếu tiền thu hộ',     'Tiền thu hộ',      '2025-03-01', NULL,         'moi-nguoi'),\n  ('GH-1',     'Đụng xe khi giao hàng', 'Giao hàng',        '2025-03-01', NULL,         'moi-nguoi');\nINSERT INTO pieces VALUES\n  ('ST24-2',   1, 'Mỗi năm được nghỉ phép 12 ngày làm việc.',            '[0.95,0.08,0.10,0]'),\n  ('ST26-2',   1, 'Mỗi năm được nghỉ phép 14 ngày làm việc.',            '[0.94,0.10,0.12,0]'),\n  ('ST26-3',   1, 'Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.',       '[0.80,0.35,0,0]'),\n  ('BLLD-115', 1, 'Kết hôn: nghỉ 03 ngày. Con kết hôn: nghỉ 01 ngày.',   '[0.90,0.20,0.02,0]'),\n  ('PC26-1',   1, 'Ăn ca 35.000 đồng cho mỗi ngày làm việc.',            '[0.05,0.90,0.20,0]'),\n  ('BL26-1',   1, 'Bậc 1 từ 7.500.000 đồng, bậc 2 từ 9.000.000 đồng.',   '[0.02,0.99,0.05,0]'),\n  ('LTG-2',    1, 'Làm thêm ngày thường được trả 150%.',                 '[0.05,0.70,0.60,0]'),\n  ('LTG-2',    2, 'Làm thêm ban đêm được cộng 30% và thêm 20%.',         '[0.05,0.60,0.75,0]'),\n  ('COD-3',    1, 'Thiếu tiền thu hộ thì báo tổ trưởng trong ngày.',     '[0,0.60,0.10,0.50]'),\n  ('GH-1',     1, 'Dừng xe, giữ an toàn, gọi 113 rồi báo tổ trưởng.',    '[0,0.05,0.20,0.95]');",
+        "tepChinh": "query.sql",
+        "kiem": [
+          {
+            "kiem": "sau-lenh",
+            "moTa": "“đám cưới” finds the rule|||“đám cưới” tìm ra quy định",
+            "kiemTra": "SELECT passage_id FROM pieces WHERE words @@ to_tsquery('simple', 'đám & cưới')",
+            "mongDoi": {
+              "cot": [
+                "passage_id"
+              ],
+              "hang": [
+                [
+                  "ST26-3"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "All the everyday words are found, and the official text is unchanged|||Tìm được đủ các từ ngày thường, và chữ chính thức còn nguyên",
+            "kiemTra": "SELECT text, words @@ to_tsquery('simple', 'đám & cưới & lấy & vợ & chồng') AS found FROM pieces WHERE passage_id = 'ST26-3'",
+            "mongDoi": {
+              "cot": [
+                "text",
+                "found"
+              ],
+              "hang": [
+                [
+                  "Kết hôn được nghỉ 5 ngày, hưởng nguyên lương.",
+                  true
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "New rows need no everyday words|||Dòng mới không bắt buộc có từ ngày thường",
+            "kiemTra": "INSERT INTO pieces (passage_id, part, text, embedding) VALUES ('GH-1', 2, 'Chụp ảnh hiện trường.', '[0,0,0.1,1]'); SELECT words::text AS words, other FROM pieces WHERE passage_id = 'GH-1' AND part = 2",
+            "mongDoi": {
+              "cot": [
+                "words",
+                "other"
+              ],
+              "hang": [
+                [
+                  "'chụp':1A 'hiện':3A 'trường':4A 'ảnh':2A",
+                  ""
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "The official word weighs more than the everyday one|||Từ chính thức nặng hơn từ ngày thường",
+            "kiemTra": "UPDATE pieces SET other = 'nghỉ' WHERE passage_id = 'COD-3'; SELECT passage_id FROM pieces WHERE words @@ to_tsquery('simple', 'nghỉ') ORDER BY ts_rank(words, to_tsquery('simple', 'nghỉ')) LIMIT 1",
+            "an": true,
+            "mongDoi": {
+              "cot": [
+                "passage_id"
+              ],
+              "hang": [
+                [
+                  "COD-3"
+                ]
+              ]
+            }
+          },
+          {
+            "kiem": "sau-lenh",
+            "moTa": "There is a GIN index|||Có index GIN",
+            "kiemTra": "SELECT count(*)::int AS n FROM pg_indexes WHERE tablename = 'pieces' AND indexdef ILIKE '%using gin (words)%'",
+            "an": true,
+            "mongDoi": {
+              "cot": [
+                "n"
+              ],
+              "hang": [
+                [
+                  1
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "gradeKind": "sql-pgvector",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Writing the words into <code>text</code>: the assistant then quotes “lấy vợ” as if it stood in the handbook.|||Ghi các từ vào <code>text</code>: trợ lý sẽ trích “lấy vợ” như thể sổ tay viết vậy."
+        },
+        {
+          "loi": "<code>other</code> without <code>NOT NULL</code>: the rows without everyday words get an empty <code>words</code> and are never found.|||<code>other</code> thiếu <code>NOT NULL</code>: những dòng chưa có từ ngày thường có <code>words</code> rỗng và không bao giờ được tìm thấy."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

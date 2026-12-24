@@ -1,0 +1,142 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-2-5-tai-lieu-ban",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-2-5-tai-lieu-ban"
+  },
+  "exercises": [
+    {
+      "title": "Take the page heads out",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "cleaning text",
+        "regular expressions",
+        "counting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>A gazette repeats the same line at the top of each page: <code>CÔNG BÁO/Số 131 + 132/Ngày 25-01-2021  17</code>. Read page by page, it lands in the middle of a sentence. Write <code>clean(pages)</code>: <code>pages</code> is a list of texts, one for each page. Remove the heads and join the pages to one text.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A line is a head if it is the <strong>first</strong> line of a page and, without its digits and outer spaces, is the first line of <strong>at least half</strong> of the pages (and of at least two).</li>\n  <li>All other lines stay exactly as they are; pages are joined with <code>\\n</code>.</li>\n  <li>Empty pages are left out and do not count.</li>\n</ul>",
+      "problemHtmlVi": "<p>Công báo lặp lại cùng một dòng ở đầu mỗi trang: <code>CÔNG BÁO/Số 131 + 132/Ngày 25-01-2021  17</code>. Đọc từng trang thì dòng đó rơi vào giữa câu. Viết <code>clean(pages)</code>: <code>pages</code> là danh sách chữ, mỗi phần tử một trang. Bỏ các đầu trang và nối các trang thành một đoạn chữ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Một dòng là đầu trang nếu nó là dòng <strong>đầu tiên</strong> của trang và, sau khi bỏ chữ số cùng dấu cách hai đầu, nó là dòng đầu của <strong>ít nhất một nửa</strong> số trang (và ít nhất hai trang).</li>\n  <li>Mọi dòng khác giữ nguyên; các trang nối bằng <code>\\n</code>.</li>\n  <li>Trang trống thì bỏ qua, không tính vào số trang.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "clean([\"CÔNG BÁO/Số 131  16\\nNgười lao động được nghỉ\", \"CÔNG BÁO/Số 131  17\\nviệc riêng 03 ngày.\"])",
+          "output": "'Người lao động được nghỉ\\nviệc riêng 03 ngày.'"
+        },
+        {
+          "input": "clean([\"Điều 1\\na\", \"Điều 2\\nb\", \"c\\nd\", \"e\\nf\", \"g\"])",
+          "output": "'Điều 1\\na\\nĐiều 2\\nb\\nc\\nd\\ne\\nf\\ng'"
+        },
+        {
+          "input": "clean([\"Chỉ một trang\\nchữ\"])",
+          "output": "'Chỉ một trang\\nchữ'"
+        }
+      ],
+      "hintsJson": [
+        "Page numbers differ, so compare the lines without digits: <code>re.sub(r\"\\d+\", \"\", line)</code>.|||Số trang mỗi trang một khác, nên so các dòng sau khi bỏ chữ số: <code>re.sub(r\"\\d+\", \"\", line)</code>.",
+        "Count first, over all pages; decide afterwards, page by page.|||Đếm trước, qua mọi trang; quyết định sau, từng trang một."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def clean(pages):\n    return \"\\n\".join(pages)\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import re\nfrom collections import Counter\n\n\ndef plain(line):\n    return re.sub(r\"\\d+\", \"\", line).strip()\n\n\ndef clean(pages):\n    pages = [p.splitlines() for p in pages if p.strip()]\n    seen = Counter(plain(p[0]) for p in pages)\n\n    def is_head(line):\n        n = seen[plain(line)]\n        return n >= 2 and 2 * n >= len(pages)\n\n    # only the first line may go: the same words inside a page are text\n    kept = [p[1:] if is_head(p[0]) else p for p in pages]\n    return \"\\n\".join(line for p in kept for line in p)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Counting is better than knowing: what stands on top of half of the pages is a head, whatever it says. The digits have to go before counting, otherwise each line is unique. And the rule stays careful: first line only, at least two pages.</p>",
+      "solutionExplanationHtmlVi": "<p>Đếm thì tốt hơn biết trước: dòng nào nằm trên cùng của một nửa số trang thì là đầu trang, bất kể nó viết gì. Phải bỏ chữ số trước khi đếm, không thì dòng nào cũng là duy nhất. Và luật vẫn dè dặt: chỉ dòng đầu, ít nhất hai trang.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two heads with different page numbers",
+              "vi": "hai đầu trang khác số trang"
+            },
+            "goi": "clean([\"CÔNG BÁO/Số 131  16\\nNgười lao động được nghỉ\", \"CÔNG BÁO/Số 131  17\\nviệc riêng 03 ngày.\"])",
+            "mongDoi": "'Người lao động được nghỉ\\nviệc riêng 03 ngày.'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two of five are not half",
+              "vi": "hai trên năm chưa tới một nửa"
+            },
+            "goi": "clean([\"Điều 1\\na\", \"Điều 2\\nb\", \"c\\nd\", \"e\\nf\", \"g\"])",
+            "mongDoi": "'Điều 1\\na\\nĐiều 2\\nb\\nc\\nd\\ne\\nf\\ng'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a single page",
+              "vi": "chỉ một trang"
+            },
+            "goi": "clean([\"Chỉ một trang\\nchữ\"])",
+            "mongDoi": "'Chỉ một trang\\nchữ'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same words inside a page; an empty page",
+              "vi": "cùng chữ đó nằm giữa trang; một trang trống"
+            },
+            "goi": "clean([\"H 1\\nx\\nH 1\", \"\", \"H 2\\ny\"])",
+            "mongDoi": "'x\\nH 1\\ny'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly half; the indent stays",
+              "vi": "đúng một nửa; giữ nguyên thụt đầu dòng"
+            },
+            "goi": "clean([\"H 1\\n  thụt vào\", \"H 2\\nb\", \"c\", \"d\"])",
+            "mongDoi": "'  thụt vào\\nb\\nc\\nd'",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing",
+              "vi": "không có gì"
+            },
+            "goi": "clean([])",
+            "mongDoi": "''",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Removing the line wherever it occurs: a sentence in the text that looks like a head disappears.|||Xoá dòng đó ở mọi chỗ: câu nào trong bài trông giống đầu trang cũng biến mất."
+        },
+        {
+          "loi": "A fixed pattern for one gazette: in Chapter 10 the next law had another head, and 75 articles kept it.|||Viết mẫu cố định cho một số Công báo: ở Chương 10, luật kế tiếp có đầu trang khác, và 75 điều còn dính rác."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

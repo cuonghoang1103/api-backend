@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-09-1.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-09-1', 'A demo that helps them decide', 'Buổi demo giúp ra quyết định', [
+  [1, 'A demo that helps them decide', 'Buổi demo giúp ra quyết định',
+    '<p>Thursday 14 January, 15:00. Mr Dung brings two people: Ms Tam from accounting, and Mr Phong, who runs the depot East. You need his yes for the last step: from 25 January the whole team may use the drafts.</p>',
+    '<p>Thứ Năm, 14/1, 15:00. Anh Dũng rủ thêm chị Tâm bên kế toán và anh Phong, trưởng kho Đông. Bạn cần cái gật của anh Dũng: từ ngày 25, cả nhóm được dùng câu nháp.</p>'],
+  [2, 'Trying on shoes', 'Thử giày',
+    '<p>How to build a sprint demo sentence by sentence in English: lesson 6.2 of the technical English course. Here only what is different with a customer: their data, their decision, their doubt.</p>',
+    '<p>Dựng một buổi demo cuối sprint, từng câu bằng tiếng Anh: bài 6.2 của khoá Tiếng Anh kỹ thuật. Ở đây chỉ nói phần riêng khi demo cho khách.</p>'],
+  [3, 'Version 1, written at 11 at night', 'Bản đầu, viết lúc 11 giờ đêm',
+    '<p>The columns: scene, words, seconds needed, seconds allowed, longest sentence. The scenes: introduction, architecture, demonstration, end. Reading speed is an assumption: read aloud for one minute, count, and put in your own number.</p>',
+    '<p>Tốc độ nói là giả định: hãy đọc thành tiếng một phút, đếm, rồi thay con số của bạn vào.</p>'],
+  [4, 'Start with the last sentence', 'Bắt đầu từ câu cuối',
+    '<p>⏸ Now remove everything that he does not need in order to answer this question. The architecture goes.</p>',
+    '<p>⏸ Giờ thì bỏ hết những gì anh không cần để trả lời câu đó. Kiến trúc ra đi.</p>'],
+  [5, 'Half of it is silence', 'Một nửa là im lặng',
+    '<p>The longest sentence is now 20 words. The last one asks: do you agree?</p>',
+    '<p>Câu dài nhất giờ còn 20 chữ.</p>'],
+  [6, 'Ten minutes before', 'Mười phút trước giờ',
+    '<p>The program opens your three tickets in memory and says what the page will answer. Tickets 6046 and 6037 are refused because the draft says that we are calling the driver. The last lines: 17 shop names, 15 order codes, 0 phone numbers are visible. Is there anybody in the room who may not know them?</p>',
+    '<p>Chương trình mở ba phiếu của bạn trong bộ nhớ và cho biết trang sẽ nói gì. Nó cần câu nháp của bản đang dùng, nên chạy soan_ngay.py trước.</p>'],
+  [7, 'When it breaks in the middle', 'Khi nó hỏng giữa chừng',
+    '<p>Never repair in front of people. Give it ten seconds, then go one floor down. The question at the end needs no screen at all.</p>',
+    '<p>Đừng sửa trước mặt mọi người. Cho nó mười giây, rồi xuống một tầng. Câu hỏi ở cuối thì không cần màn hình nào cả.</p>'],
+  [8, 'Practice: three minutes for the clinic', 'Thực hành: ba phút cho phòng khám',
+    '<p>One good answer: you try to send a reminder with a diagnosis in it, and the tool refuses. That scene is for the doctor.</p>',
+    '<p>Một đáp án tốt: bạn thử gửi một tin nhắc có ghi chẩn đoán, và công cụ không cho. Cảnh đó dành cho bác sĩ.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: 9.2, one week, three readers.</p>',
+    '<p>Bài tiếp: 9.2, cập nhật cho ba người đọc.</p>'],
+]);

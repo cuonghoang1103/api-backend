@@ -1,0 +1,140 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-8-4-vong-lap-cai-tien",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-8-4-vong-lap-cai-tien"
+  },
+  "exercises": [
+    {
+      "title": "Find the step, then repair",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "diagnosis"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>For a wrong answer you know which ids each step passed on. Write <code>step(right, candidates, chosen, quoted, correct)</code>: the name of the step at which the question was lost.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>right</code> is the set of right ids; one of them is enough at every step.</li>\n  <li>In this order: <code>\"fine\"</code> if <code>correct</code> is true; <code>\"search\"</code> if no right one is among the candidates; <code>\"judge\"</code> if none was chosen; <code>\"silent\"</code> if nothing at all was quoted; otherwise <code>\"answer\"</code>.</li>\n  <li>Then write <code>table(cases)</code>: a dict step → number, most frequent first, equal ones by name. <code>cases</code> is a list of tuples with the five values.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với một câu trả lời sai, bạn biết mỗi bước đã chuyển đi những mã nào. Viết <code>step(right, candidates, chosen, quoted, correct)</code>: tên bước đã làm mất câu hỏi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>right</code> là tập mã đúng; ở mỗi bước chỉ cần có một trong số đó.</li>\n  <li>Theo thứ tự: <code>\"fine\"</code> nếu <code>correct</code> đúng; <code>\"search\"</code> nếu không mã đúng nào nằm trong ứng viên; <code>\"judge\"</code> nếu không mã nào được chọn; <code>\"silent\"</code> nếu không trích gì cả; còn lại là <code>\"answer\"</code>.</li>\n  <li>Rồi viết <code>table(cases)</code>: dict bước → số lần, nhiều nhất đứng đầu, bằng nhau thì theo tên. <code>cases</code> là danh sách tuple gồm năm giá trị đó.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "step({\"a\"}, [\"b\", \"c\"], [\"b\"], [\"b\"], False)",
+          "output": "'search'"
+        },
+        {
+          "input": "step({\"a\", \"x\"}, [\"x\", \"c\"], [\"c\"], [\"c\"], False)",
+          "output": "'judge'"
+        },
+        {
+          "input": "step({\"a\"}, [\"a\", \"b\"], [\"a\"], [], False)",
+          "output": "'silent'"
+        }
+      ],
+      "hintsJson": [
+        "Go along the way of the question from front to back; the first step at which the right passage is missing is the culprit.|||Đi theo đường của câu hỏi từ đầu tới cuối; bước đầu tiên mà đoạn đúng vắng mặt là thủ phạm.",
+        "<code>right &amp; set(candidates)</code> is empty if they have nothing in common.|||<code>right &amp; set(candidates)</code> rỗng khi hai bên không có gì chung."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def step(right, candidates, chosen, quoted, correct):\n    pass\n\n\ndef table(cases):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from collections import Counter\n\n\ndef step(right, candidates, chosen, quoted, correct):\n    if correct:\n        return \"fine\"\n    if not right & set(candidates):\n        return \"search\"\n    if not right & set(chosen):\n        return \"judge\"\n    return \"answer\" if quoted else \"silent\"\n\n\ndef table(cases):\n    counts = Counter(step(*case) for case in cases)\n    return dict(sorted(counts.items(), key=lambda x: (-x[1], x[0])))\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the course five of seven lost questions had died in the search. A better model or a better prompt would have changed nothing for them. Ten lines of diagnosis save the wrong work.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong khoá, năm trên bảy câu mất là chết ngay ở khâu tìm. Mô hình hay hơn, lời hỏi khéo hơn cũng chẳng giúp gì cho chúng. Mười dòng chẩn đoán đỡ cho bạn việc sửa nhầm chỗ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "never found",
+              "vi": "chưa từng tìm thấy"
+            },
+            "goi": "step({\"a\"}, [\"b\", \"c\"], [\"b\"], [\"b\"], False)",
+            "mongDoi": "'search'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "found, not chosen",
+              "vi": "tìm thấy, không được chọn"
+            },
+            "goi": "step({\"a\", \"x\"}, [\"x\", \"c\"], [\"c\"], [\"c\"], False)",
+            "mongDoi": "'judge'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "chosen, and nothing said",
+              "vi": "được chọn mà không nói gì"
+            },
+            "goi": "step({\"a\"}, [\"a\", \"b\"], [\"a\"], [], False)",
+            "mongDoi": "'silent'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "right by another way",
+              "vi": "đúng nhờ đường khác"
+            },
+            "goi": "step({\"a\"}, [\"b\"], [\"b\"], [\"b\"], True)",
+            "mongDoi": "'fine'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "four questions",
+              "vi": "bốn câu hỏi"
+            },
+            "goi": "table([({\"a\"}, [], [], [], False), ({\"a\"}, [\"a\"], [\"a\"], [\"b\"], False), ({\"a\"}, [\"b\"], [], [], False), ({\"a\"}, [\"a\"], [\"a\"], [\"a\"], True)])",
+            "mongDoi": "{'search': 2, 'answer': 1, 'fine': 1}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the first broken step counts",
+              "vi": "tính bước hỏng đầu tiên"
+            },
+            "goi": "step({\"a\"}, [\"b\"], [\"a\"], [], False)",
+            "mongDoi": "'search'",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking from the back: every lost question then lands at “silent” or “answer”, and you polish the prompt for a week.|||Kiểm từ cuối lên: câu nào mất cũng rơi vào “silent” hoặc “answer”, và bạn ngồi gọt lời hỏi cả tuần."
+        },
+        {
+          "loi": "Demanding <strong>all</strong> right ids: handbook and law often say the same, one of them is enough.|||Đòi đủ <strong>mọi</strong> mã đúng: sổ tay và luật hay nói cùng một chuyện, có một là đủ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

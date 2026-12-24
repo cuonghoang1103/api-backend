@@ -21,6 +21,8 @@
  * HAI chế độ (`cheDo`, chọn lúc dựng máy — một worker một chế độ):
  *   'sqlserver' (loại 'sql', DBI202) — extension citext (cột chữ của dữ liệu mẫu), avg(int) cắt phần lẻ trong
  *               schema `cl_ss` đứng TRƯỚC pg_catalog trong search_path (xem sqlLoi.ts);
+ *   'pgvector'  (loại 'sql-pgvector', 24/12/2026 — khoá RAG) — như 'pg', thêm extension vector (gói PGVECTOR_PHIEN_BAN, 46 KB)
+ *                và unaccent, đã CREATE EXTENSION sẵn. Gói vector của PGlite đi theo phiên bản PGlite: đổi một thì đổi cả hai.
  *   'pg'        (loại 'sql-pg', 31/10/2026 — khoá PostgreSQL) — PostgreSQL NGUYÊN BẢN: không extension, không
  *               schema phụ, search_path mặc định ⇒ LIMIT, ILIKE, ::, RETURNING, ON CONFLICT, DISTINCT ON,
  *               WITH RECURSIVE, hàm cửa sổ, PL/pgSQL… chạy và chấm đúng như máy chủ PostgreSQL thật.
@@ -28,6 +30,9 @@
 
 export const PGLITE_PHIEN_BAN = '0.5.8';
 export const PGLITE_CDN = `https://cdn.jsdelivr.net/npm/@electric-sql/pglite@${PGLITE_PHIEN_BAN}/dist/`;
+/** @electric-sql/pglite-pgvector bản khai peer đúng PGLITE_PHIEN_BAN (0.0.9 ↔ 0.5.8, mang pgvector 0.8.1). */
+export const PGVECTOR_PHIEN_BAN = '0.0.9';
+export const PGVECTOR_CDN = `https://cdn.jsdelivr.net/npm/@electric-sql/pglite-pgvector@${PGVECTOR_PHIEN_BAN}/dist/`;
 /** Giới hạn: số dòng mỗi bảng kết quả gửi về trang. */
 export const TRAN_DONG = 2000;
 
@@ -92,16 +97,18 @@ var __CL_SQL__ = (function () {
     return (ds || []).filter(function (r) { return r.fields && r.fields.length; }).map(bang);
   }
 
-  // cheDo: 'sqlserver' (mặc định — cần citext) | 'pg' (PostgreSQL nguyên bản, citext bỏ qua)
-  async function tao(PGlite, citext, cheDo) {
-    var laPg = cheDo === 'pg';
+  // cheDo: 'sqlserver' (mặc định) | 'pg' (PostgreSQL nguyên bản) | 'pgvector' (nguyên bản + vector + unaccent)
+  // moRong: các extension của PGlite — { citext } cho 'sqlserver', { vector, unaccent } cho 'pgvector'
+  async function tao(PGlite, moRong, cheDo) {
+    var laPg = cheDo === 'pg', laVec = cheDo === 'pgvector';
     var db = null, vanTayGoc = null, soLanMo = 0;
     async function moi() {
       if (db) { try { await db.close(); } catch (e) { /* bỏ */ } }
       db = laPg
         ? await PGlite.create({ parsers: BO_DOC })
-        : await PGlite.create({ extensions: { citext: citext }, parsers: BO_DOC });
-      if (!laPg) await db.exec(KHOI_DAU_SS);
+        : await PGlite.create({ extensions: moRong, parsers: BO_DOC });
+      if (laVec) await db.exec('CREATE EXTENSION vector; CREATE EXTENSION unaccent');
+      else if (!laPg) await db.exec(KHOI_DAU_SS);
       vanTayGoc = (await db.query(VAN_TAY)).rows[0].v;
       soLanMo++;
     }
@@ -142,23 +149,33 @@ var __CL_SQL__ = (function () {
       }
       return { buoc: out, ms: Date.now() - t0, soLanMo: soLanMo };
     }
-    return { chay: chay, cheDo: laPg ? 'pg' : 'sqlserver' };
+    return { chay: chay, cheDo: laPg || laVec ? cheDo : 'sqlserver' };
   }
   return { tao: tao };
 })();
 `;
 
-export type CheDoSql = 'sqlserver' | 'pg';
+export type CheDoSql = 'sqlserver' | 'pg' | 'pgvector';
 
-/** Đoạn mã nạp PGlite từ CDN (chế độ 'pg' không tải citext). */
+/** Các mô-đun của một chế độ (m[0] luôn là PGlite) và biểu thức JS dựng `moRong` từ chúng. */
+function goiCua(cheDo: CheDoSql): { nap: string; moRong: string } {
+  const goi = [`${PGLITE_CDN}index.js`];
+  if (cheDo === 'sqlserver') goi.push(`${PGLITE_CDN}contrib/citext.js`);
+  if (cheDo === 'pgvector') goi.push(`${PGVECTOR_CDN}index.js`, `${PGLITE_CDN}contrib/unaccent.js`);
+  return {
+    nap: goi.map((g) => `import(${JSON.stringify(g)})`).join(', '),
+    moRong: cheDo === 'pg' ? 'null' : cheDo === 'pgvector' ? '{ vector: m[1].vector, unaccent: m[2].unaccent }' : '{ citext: m[1].citext }',
+  };
+}
+
+/** Đoạn mã nạp PGlite từ CDN (mỗi chế độ chỉ tải extension của nó). */
 function maNap(cheDo: CheDoSql): string {
-  const nap = [`import(${JSON.stringify(`${PGLITE_CDN}index.js`)})`];
-  if (cheDo !== 'pg') nap.push(`import(${JSON.stringify(`${PGLITE_CDN}contrib/citext.js`)})`);
+  const { nap, moRong } = goiCua(cheDo);
   return `var __may = null, __loiMo = null;
 var __san = (async function () {
   try {
-    var m = await Promise.all([${nap.join(', ')}]);
-    __may = await __CL_SQL__.tao(m[0].PGlite, m[1] ? m[1].citext : null, ${JSON.stringify(cheDo)});
+    var m = await Promise.all([${nap}]);
+    __may = await __CL_SQL__.tao(m[0].PGlite, ${moRong}, ${JSON.stringify(cheDo)});
   } catch (e) { __loiMo = String((e && e.message) || e); }
 })();`;
 }
@@ -189,16 +206,15 @@ self.onmessage = async function (ev) {
  * worker hỏng ⇒ LÙI về chạy trên luồng chính của khung như trước (chấm được, chỉ là quá giờ thì treo như cũ).
  */
 export function trangKhungSql(cheDo: CheDoSql = 'sqlserver'): string {
-  const nap = [`import(${JSON.stringify(`${PGLITE_CDN}index.js`)})`];
-  if (cheDo !== 'pg') nap.push(`import(${JSON.stringify(`${PGLITE_CDN}contrib/citext.js`)})`);
+  const { nap, moRong } = goiCua(cheDo);
   const ma = `${SQL_RUNNER_SRC}
 var MA_WORKER = ${JSON.stringify(maWorkerSql(cheDo))};
 var guiCha = function (x, id) { x.__clSql = true; x.id = id; window.parent.postMessage(x, '*'); };
 var __napInline = null;
 function napInline() {
   if (!__napInline) __napInline = (async function () {
-    var m = await Promise.all([${nap.join(', ')}]);
-    return __CL_SQL__.tao(m[0].PGlite, m[1] ? m[1].citext : null, ${JSON.stringify(cheDo)});
+    var m = await Promise.all([${nap}]);
+    return __CL_SQL__.tao(m[0].PGlite, ${moRong}, ${JSON.stringify(cheDo)});
   })();
   return __napInline;
 }

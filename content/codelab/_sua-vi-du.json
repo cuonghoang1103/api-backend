@@ -1839,6 +1839,629 @@
    "truong": "explanation",
    "cu": "Sum is 20, average is 20/7 ≈ 2.86, max is 8, min is 0. Even numbers: 0, 2, 8, and also 0 (first element) — wait, let me recount: 0 (even), 1 (odd), 1 (odd), 2 (even), 3 (odd), 5 (odd), 8 (even) = 3 even, 4 odd. Actually: 0, 2, 8 are even (3), 1, 1, 3, 5 are odd (4).",
    "moi": "The sum is 20 and the average is 20/7 ≈ 2.86. The largest value is 8 and the smallest is 0. The even numbers are 0, 2 and 8 (3 of them); the odd numbers are 1, 1, 3 and 5 (4 of them)."
+  },
+  {
+   "track": "aspnet-core",
+   "slug": "implement-totp-two-factor-authentication-service",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Code: \"123456\"",
+   "moi": "Code: \"742275\""
+  },
+  {
+   "track": "aspnet-core",
+   "slug": "implement-totp-two-factor-authentication-service",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Given a known secret and timestamp, the TOTP algorithm produces a deterministic 6-digit code. For the test secret JBSWY3DPEHPK3PXP at Unix timestamp 1234567890, the expected output is 123456. Your implementation must pass this known-answer test.",
+   "moi": "Given a known secret and timestamp, the TOTP algorithm produces a deterministic 6-digit code. The time step is 1234567890 / 30 = 41152263. HMAC-SHA1 of that counter with the secret JBSWY3DPEHPK3PXP, cut down to 6 digits as RFC 4226 describes, gives 742275. Your implementation must pass this known-answer test."
+  },
+  {
+   "track": "javascript",
+   "slug": "product-inventory-report-generator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{\"products\":[{\"id\":1,\"name\":\"Widget A\",\"totalStock\":23,\"averageMonthlySales\":107.5,\"reorderStatus\":\"low\"},{\"id\":3,\"name\":\"Gadget X\",\"totalStock\":50,\"averageMonthlySales\":30,\"reorderStatus\":\"adequate\"}],\"category\":\"electronics\",\"totalProducts\":2,\"criticalCount\":0,\"totalValue\":5454.43}",
+   "moi": "{\"products\":[{\"id\":1,\"name\":\"Widget A\",\"totalStock\":23,\"averageMonthlySales\":107.5,\"reorderStatus\":\"low\"},{\"id\":3,\"name\":\"Gadget X\",\"totalStock\":50,\"averageMonthlySales\":30,\"reorderStatus\":\"adequate\"}],\"category\":\"electronics\",\"totalProducts\":2,\"criticalCount\":0,\"totalValue\":5689.27}"
+  },
+  {
+   "track": "javascript",
+   "slug": "product-inventory-report-generator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Widget A (23 stock) and Gadget X (50 stock) pass the minStock=10 filter. Widget B has only 3 stock so it's excluded. Results sorted by totalStock ascending. totalValue = (23*29.99) + (50*99.99) = 689.77 + 4999.50 = 5689.27... wait let me recalculate: Widget A: 23*29.99 = 689.77, Gadget X: 50*99.99 = 4999.50, total = 5689.27",
+   "moi": "Widget A (23 in stock) and Gadget X (50) pass the minStock=10 filter. Widget B has only 3, so it is excluded. The results are sorted by totalStock ascending. totalValue = (23*29.99) + (50*99.99) = 689.77 + 4999.50 = 5689.27."
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{ reached: true, stepsTaken: 5, path: ['right', 'down', 'down', 'right', 'right'] }",
+   "moi": "{ reached: true, stepsTaken: 4, path: ['right', 'down', 'right', 'down'] }"
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Robot starts at (0,0). Right blocked by 0, try down (pit 2, continue), left blocked (out of bounds), up blocked (out of bounds). Wait - first valid move right goes to (0,1). Continue checking directions from each position until reaching (2,2) which is target 3.",
+   "moi": "The robot starts at (0,0). Right is free, so it moves to (0,1). There, right is a wall, so it goes down to (1,1). Right is free again: (1,2). Then right is out of bounds, so it goes down to (2,2), which is the target."
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "grid = [[4, 1, 3], [0, 1, 0]], maxSteps = 5",
+   "moi": "grid = [[4, 1, 0], [1, 0, 0], [0, 0, 3]], maxSteps = 5"
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{ reached: true, stepsTaken: 2, path: ['right', 'right'] }",
+   "moi": "{ reached: false, stepsTaken: 0, path: [] }"
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Start (0,0). Right blocked by wall 1, try down (0,1) valid, then from there check directions. Actually moving right from (0,0) hits wall so skip it. Down to (1,0) valid. From (1,0): right blocked by wall, down out of bounds, left out of bounds, up back to start. So this path fails. Alternative: try other direction order... Robot must check all 4 directions at each position.",
+   "moi": "The robot starts at (0,0). Right is a wall, down is a wall, left and up are out of bounds. There is no valid move, so it stops at once with 0 steps."
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "{ reached: false, stepsTaken: 3, path: ['down', 'down', 'right'] }",
+   "moi": "{ reached: true, stepsTaken: 4, path: ['right', 'right', 'down', 'down'] }"
+  },
+  {
+   "track": "javascript",
+   "slug": "robot-path-navigator-through-grid-obstacles",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Robot navigates through valid cells but hits a dead end. After 3 steps, all available moves from position (2,1) lead to walls, pits, or out of bounds, so navigation stops early via break.",
+   "moi": "Right has the highest priority, so the robot moves right twice to (0,2). There, right is out of bounds, so it goes down to (1,2) and down again to (2,2), which is the target."
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "val transactions = listOf(\n    Transaction(\"acc1\", 100.0, \"groceries\", true),\n    Transaction(\"acc1\", -50.0, \"groceries\", false),\n    Transaction(\"acc2\", 200.0, \"salary\", true),\n    Transaction(\"acc2\", -80.0, \"entertainment\", false),\n    Transaction(\"acc1\", 30.0, \"entertainment\", false)\n)\ntotalByCategory(transactions)",
+   "moi": "val transactions = listOf(\n    Transaction(\"acc1\", 100.0, \"groceries\", true),\n    Transaction(\"acc1\", -50.0, \"groceries\", false),\n    Transaction(\"acc2\", 200.0, \"salary\", true),\n    Transaction(\"acc2\", -80.0, \"entertainment\", false),\n    Transaction(\"acc1\", -30.0, \"entertainment\", false)\n)\ntotalByCategory(transactions)"
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{acc1=80.0, acc2=120.0}",
+   "moi": "{acc1=20.0, acc2=120.0}"
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "acc1: 100 + (-50) + (-30) = 80; acc2: 200 + (-80) = 120",
+   "moi": "Debits are stored as negative amounts, so the balance is a plain sum. acc1: 100 + (-50) + (-30) = 20; acc2: 200 + (-80) = 120."
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Filters to amounts with absolute value > 50, then sorts descending by amount",
+   "moi": "Keeps the amounts above 50 and sorts them from largest to smallest. The debits are negative, so they are not above 50."
+  },
+  {
+   "track": "media-processing",
+   "slug": "build-a-ffmpeg-video-throughput-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "getThroughput() returns: 10.0 (100 frames / 10 seconds)",
+   "moi": "getThroughput() returns: 1000.0 (100 frames / 0.1 seconds)"
+  },
+  {
+   "track": "media-processing",
+   "slug": "build-a-ffmpeg-video-throughput-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Even though actual operation times were 100ms and 50ms, throughput is calculated from wall-clock time (first start to last end), which is 100ms = 0.1s, so 100/0.1 = 1000 fps. Wait, that doesn't match. Let me recalculate: the actual wall clock time from first start to last end is 100ms (start 1 at t=0, end 1 at t=100ms). So 100 frames / 0.1s = 1000 fps. Actually the example says 10.0, let me reconsider.\n\nActually, for this to output 10.0, the elapsed time would need to be 10 seconds. Let me adjust the example to be clearer about the timing scenario.",
+   "moi": "The two operations overlap, so throughput uses wall-clock time, from the first start to the last end. That is 100ms = 0.1s, not 100ms + 50ms. 100 frames / 0.1s = 1000 frames per second."
+  },
+  {
+   "track": "media-processing",
+   "slug": "center-crop-user-avatar-to-target-aspect-ratio",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "Input: 1200x800 image, targetRatio: \"4:3\"\nOutput: 800x600 image, left: 200, top: 0",
+   "moi": "Input: 1600x900 image, targetRatio: \"4:3\"\nOutput: 1200x900 image, left: 200, top: 0"
+  },
+  {
+   "track": "media-processing",
+   "slug": "center-crop-user-avatar-to-target-aspect-ratio",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "For 4:3 ratio, with height as limiting (800), width should be 800*(4/3)=1066. But image width is only 1200... Actually: (800*4)/3 = 1067. So width=1067, height=800. But we need to fit within image. Let's recalculate: The limiting dimension here is width (1200). Height = 1200*(3/4) = 900, but image height is only 800. So height is limiting. Crop height=800, width=800*(4/3)=1067. But that's wider than image! So width limits: crop width=1200, height=1200*(3/4)=900. top=(800-900)/2 is negative. So actually: width=1200, height=900 but clamped to 800. top=0. Cropped=1200x800. left=0. That's not 4:3 though. Let's reconsider: when neither dimension fits exactly, crop the larger dimension to match ratio from the smaller. So: 800x800*(4/3) won't fit width. Instead: width=800*(4/3)=1067, height=800. But 1067>1200? No 1067<1200. Wait, 800*(4/3) = 1066.67, which is less than 1200. So we can crop width=1067 centered. left=(1200-1067)/2=66.5≈67. top=0. Result: 1067x800, ratio≈1.33. But that's not exactly 4:3. The point is we must output EXACTLY 4:3. So: crop height=800 (full), width=800*(4/3)=1067. left=67. Result: 1067x800.",
+   "moi": "The image is wider than 4:3, so the height is the limit. Crop height = 900 and crop width = 900 × 4/3 = 1200. To center: (1600-1200)/2 = 200 pixels from the left, 0 from the top."
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "0.01\n0.02\n2.37\nOK",
+   "moi": "0.02\n0.05\n0\nOK"
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "1 GB = 1073741824 bytes = 1/1024 GB. Current cost: (1/1024) * $0.023 = $0.01. Projected: $0.01 / 15 * 30 = $0.02. Utilization: $0.01 / $100 * 100 = 2.37%. Since < 70%, alert level is OK.",
+   "moi": "1073741824 bytes = 1 GB. Current cost: 1 * $0.023 = $0.023, shown as 0.02. Projected: $0.023 / 15 * 30 = $0.046, shown as 0.05. Utilization: 0.023 / 100 * 100 is about 0.02%, which rounds to 0 with one decimal. It is below 70%, so the alert level is OK."
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "const system = new BudgetAlertSystem(50);\nsystem.addStorage('Standard', 2147483648, 30, 10); // 2GB\nsystem.addStorage('Glacier', 1073741824, 30, 10); // 1GB\nconsole.log(system.getAlertLevel());\nconsole.log(system.getProjectedCost());",
+   "moi": "const system = new BudgetAlertSystem(50);\nsystem.addStorage('Standard', 2147483648000, 30, 10); // 2000 GB\nsystem.addStorage('Glacier', 1073741824, 30, 10); // 1 GB\nconsole.log(system.getAlertLevel());\nconsole.log(system.getProjectedCost());"
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "CRITICAL\n46.08",
+   "moi": "CRITICAL\n138.01"
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "build-an-s3-budget-alert-system",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "2GB Standard = 2 * $0.023 = $0.046, 1GB Glacier = 1 * $0.004 = $0.004. Total current: $0.05. Utilization: $0.05 / $50 * 100 = 5%. But we use 10 days, so projected = $0.05 / 10 * 30 = $0.15. Wait, let me recalculate: 2GB = 2/1024 GB = 0.001953125 GB. Cost = 0.001953125 * 0.023 = $0.00004492... No wait: 2,147,483,648 bytes / 1,073,741,824 bytes/GB = 2GB. 2 * 0.023 = $0.046. 1GB Glacier = 1 * 0.004 = $0.004. Total = $0.05. Projected = $0.05 / 10 * 30 = $0.15. But this doesn't give CRITICAL... Let me redo: Actually 2,147,483,648 bytes = exactly 2 GB. 1 GB Standard = $0.023/GB. So 2GB = $0.046. Plus 1GB Glacier = $0.004. Total = $0.05. But wait, the constraint says current cost based on bytes stored - so 3GB total at today's rates. That's 3 * $0.023 for standard portion + 1 * $0.004 for glacier = $0.069. Projected = $0.069 / 10 * 30 = $0.207. Still not 46.08... Let me recalculate: 2GB = 2 GB exactly. 1GB = 1 GB exactly. Standard: 2GB * $0.023 = $0.046. Glacier: 1GB * $0.004 = $0.004. Current = $0.05. Projected = $0.05 / 10 * 30 = $0.15. Not matching. Hmm, let me try: 2,147,483,648 bytes / (1024^3) = 2.0 GB exactly. But maybe I should use 1,000,000,000 for billion... No, S3 uses GiB. Let me just fix the example to work mathematically.",
+   "moi": "2000 GB of Standard cost 2000 * $0.023 = $46.00 and 1 GB of Glacier costs $0.004, so the current cost is $46.004. Utilization: 46.004 / 50 * 100 = 92.0%, between 90% and 100%, so the level is CRITICAL. Projected: $46.004 / 10 * 30 = $138.01."
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "implement-client-side-file-validation-for-direct-browser-uploads",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "File { name: 'hack.exe', type: 'application/octet-stream', size: 1024 }, config { extensions: ['jpg','png'], mimeTypes: ['image/jpeg','image/png'], minSize: 1000, maxSize: 5000000 }",
+   "moi": "File { name: 'hack.jpg', type: 'application/octet-stream', size: 1024 }, config { extensions: ['jpg','png'], mimeTypes: ['image/jpeg','image/png'], minSize: 1000, maxSize: 5000000 }"
+  },
+  {
+   "track": "object-storage-s3",
+   "slug": "implement-client-side-file-validation-for-direct-browser-uploads",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Extension check passes (.exe is stripped to empty after removing known extensions? Actually .exe doesn't match jpg/png, so it would fail extension first. Let's say we check MIME type first and it fails with that error).",
+   "moi": "The name ends in .jpg, so the extension check passes. The MIME type application/octet-stream is not in the allowed list, so validation stops there. A renamed file like this is why checking the extension alone is not enough."
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-alert-slo-compliance-tracker",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{mttd:1000, mttr:2000, burnRate:0.57, errorBudgetRemaining:630720000, sloStatus:'HEALTHY', totalAlerts:1}",
+   "moi": "{mttd:1000, mttr:2000, burnRate:0.0132, errorBudgetRemaining:596800, sloStatus:'HEALTHY', totalAlerts:1}"
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-alert-slo-compliance-tracker",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "MTTA = 2000-1000 = 1000ms, MTTR = 3000-1000 = 2000ms. Window = 7 days = 604.8M ms. SLO 99.9% = 0.1% bad allowed = 604800ms. Burn rate = (4000ms CRITICAL=4x) / 604800000 * 100 / 0.1 = 0.0004/0.001 = 0.57. Status = HEALTHY (below 1).",
+   "moi": "Time to acknowledge = 2000-1000 = 1000ms, time to resolve = 3000-1000 = 2000ms. The window is 7 days = 604800000ms, and a 99.9% target allows 0.1% of it: 604800ms. The alert is CRITICAL, so its 2000ms count 4 times: 8000ms. Burn rate = (8000 / 604800000) / 0.001 ≈ 0.0132. Budget left = 604800 - 8000 = 596800ms. The burn rate is below 1, so the status is HEALTHY."
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-slo-calculator-with-error-budget-tracking",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Error Budget Remaining: 43.2 minutes (1 day * 1440 * 0.001 - 1440 * 0.001 = 1.44 minutes consumed, so 43.2 - 1.44 = 41.76? Let me recalculate...)",
+   "moi": "Uptime: 96.67%, Error Budget: -1396.8 minutes, Status: breached"
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-slo-calculator-with-error-budget-tracking",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "30 days = 43200 minutes total. SLO target 99.9% means allowed downtime = 43.2 minutes. 1 day critical downtime = 1440 minutes consumed. Error budget = 43.2 - 1440 = -1396.8 (negative = breached). Actually wait - the incident should be 1 day = 1440 minutes of downtime at 100% contribution. Error budget = 43.2 - 1440 = -1396.8. Uptime = (43200 - 1440) / 43200 * 100 = 96.67%. Status = breached.",
+   "moi": "30 days = 43200 minutes, and a 99.9% target allows 43.2 minutes of downtime. One day of critical downtime counts in full: 1440 minutes. Error budget = 43.2 - 1440 = -1396.8 minutes; a negative number means the budget is gone. Uptime = (43200 - 1440) / 43200 = 96.67%, far below the target, so the status is breached."
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-slo-calculator-with-error-budget-tracking",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Downtime: 720 minutes * 0.5 = 360 minutes consumed",
+   "moi": "Uptime: 99.17%, Error Budget: -144.0 minutes, Status: breached"
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-slo-calculator-with-error-budget-tracking",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Half a day (720 minutes) at major severity (50% contribution) = 360 minutes of error budget consumed. Total window = 43200 minutes, SLO 99.5% allows 216 minutes downtime. Consumed 360 > 216, so breached.",
+   "moi": "Half a day is 720 minutes, and major severity counts 50%, so 360 minutes are consumed. The window has 43200 minutes and a 99.5% target allows 216 of them. Error budget = 216 - 360 = -144 minutes. Uptime = (43200 - 360) / 43200 = 99.17%, so the status is breached."
+  },
+  {
+   "track": "opengl",
+   "slug": "force-edge-tessellation-parity-for-crack-free-adjacent-patches",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Patch A requests TF=[4,5,6,7] (edges 0-3), adjacent patch on edge 1 requests TF=3",
+   "moi": "Patch A requests TF=[4,5,6,7] (edges 0-3), adjacent patch on edge 1 requests TF=4"
+  },
+  {
+   "track": "opengl",
+   "slug": "force-edge-tessellation-parity-for-crack-free-adjacent-patches",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Patch A edge 1 corrected to TF=4 (same parity as neighbor's TF=3 which elevates to 4)",
+   "moi": "Shared edge 1: the neighbor's TF=4 is raised to 5, patch A keeps TF=5, so both sides use 5 segments"
+  },
+  {
+   "track": "opengl",
+   "slug": "force-edge-tessellation-parity-for-crack-free-adjacent-patches",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "TF=3 is odd, needs to match TF=5 (also odd) or raise to next even TF=4. Since edge 1 already has TF=5 (odd), the neighbor's TF=3 elevates to TF=4 to match patch A's edge 1 which is already even. Wait, correction: TF=5 is odd, TF=3 is odd - they share parity, so no elevation needed. If neighbor had TF=4 (even), both would raise to 6.",
+   "moi": "Patch A asks for 5 on edge 1 (odd) and the neighbor asks for 4 (even). The lower factor goes up to the next value with the same parity as the higher one: 4 becomes 5. Both patches then split the edge into 5 segments, so their vertices line up."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-ggx-normal-distribution-function",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "0.3\n0.0 1.0 0.0\n0.707 0.0 0.707",
+   "moi": "0.3\n0.0 1.0 0.0\n0.0 0.707 0.707"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-ggx-normal-distribution-function",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "5.585066",
+   "moi": "0.010148"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-ggx-normal-distribution-function",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "With roughness=0.3 (alpha=0.09), normal=(0,1,0), half-vector normalized from (1,0,1). dot(N,H)=0.7071. NDF = 0.09/PI / (0.7071²×(0.09-1)+1)² = 0.0286 / 0.00513 ≈ 5.585",
+   "moi": "roughness = 0.3, so α = 0.09 and α² = 0.0081. After normalizing, the half-vector is (0, 0.7071, 0.7071) and dot(N,H) = 0.7071, whose square is 0.5. The bracket is 0.5 × (0.0081 - 1) + 1 = 0.50405. D = 0.0081 / (π × 0.50405²) = 0.0081 / 0.79817 ≈ 0.010148."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "operator=REINHARD_EXT, exposure=2.0, whitePoint=4.0, HDR=(4.0, 8.0, 16.0)",
+   "moi": "operator=REINHARD_EXT, exposure=2.0, whitePoint=4.0, HDR=(0.5, 1.0, 2.0)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "(0.471, 0.571, 0.667)",
+   "moi": "(0.531, 0.750, 1.000)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "First apply exposure: (8,16,32). Extended Reinhard: L*(1+L/W²)/(1+L). W²=16. Component 1: 8*(1+8/16)/(1+8)=8*1.5/9=0.667... Wait: exposure already applied gives 8,16,32. 8*(1+8/16)/(1+8)=8*1.5/9=1.333/9=0.148? Let me recalculate: should compute luminance first for Reinhard extended.",
+   "moi": "Exposure comes first: (0.5, 1, 2) × 2 = (1, 2, 4). Then L × (1 + L/W²) / (1 + L) with W² = 16. For 1: 1 × 1.0625 / 2 = 0.531. For 2: 2 × 1.125 / 3 = 0.750. For 4: 4 × 1.25 / 5 = 1.000, because 4 is exactly the white point."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "(0.735, 0.735, 0.735)",
+   "moi": "(0.804, 0.804, 0.804)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "ACES maps middle gray (0.18) to approximately 0.735. A value of 1.0 in linear space is slightly above middle gray, resulting in 0.735 after filmic curve compression.",
+   "moi": "This uses the common fitted ACES curve x(2.51x + 0.03) / (x(2.43x + 0.59) + 0.14). For x = 1 it gives 2.54 / 3.16 = 0.804. Values are shown before gamma correction."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "(0.538, 0.538, 0.538)",
+   "moi": "(0.221, 0.221, 0.221)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Middle gray maps to approximately 0.538 in Uncharted 2's filmic curve, which is the perceptual reference for 18% gray.",
+   "moi": "This uses Hable's curve with A=0.15, B=0.50, C=0.10, D=0.20, E=0.02, F=0.30, divided by the curve at the white point. For 0.18 the curve gives about 0.0487, for the white point 1.0 it gives about 0.2207, and 0.0487 / 0.2207 ≈ 0.221."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-point-light-attenuation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "attenuation = 0.73, lightContribution = vec3(0.73, 0.73, 0.73) for white light",
+   "moi": "attenuation = 0.44, lightContribution = vec3(0.44, 0.44, 0.44) for white light"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-point-light-attenuation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "distance = sqrt(9+16+0) = 5. attenuation = 1/(1 + 0.09*5 + 0.032*25) = 1/(1 + 0.45 + 0.8) = 1/2.25 = 0.444... Wait, let me recalculate: 1/(1 + 0.45 + 0.8) = 1/2.25 ≈ 0.444. Multiplying white light (1,1,1) gives approximately (0.44, 0.44, 0.44).",
+   "moi": "distance = sqrt(9+16+0) = 5. attenuation = 1/(1 + 0.09*5 + 0.032*25) = 1/(1 + 0.45 + 0.8) = 1/2.25 ≈ 0.44. Multiplying white light (1,1,1) by it gives (0.44, 0.44, 0.44)."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-bank-statement-reconciliation-engine",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Matched: [['L1','B1']], UnmatchedLedger: ['L2'], UnmatchedBank: ['B2'], Summary: {matched:1 ($100), unmatched_ledger:1 ($250.50), unmatched_bank:1 ($250.50)}",
+   "moi": "Matched: [['L1','B1'], ['L2','B2']], UnmatchedLedger: [], UnmatchedBank: [], Summary: {matched:2 ($350.50), unmatched_ledger:0 ($0), unmatched_bank:0 ($0)}"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-bank-statement-reconciliation-engine",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "L1 matches B1 exactly (same reference, amount, date). L2 and B2 have same reference and amount but dates differ by 2 days, which is within tolerance, so they would match - but in this case both are unmatched because the match is not found due to how the algorithm processes entries. Actually, with 3-day tolerance, L2 (Jan 16) and B2 (Jan 18) differ by 2 days so they ARE matched. Let me correct: L1→B1 exact match, L2→B2 date diff 2 ≤ 3 so matched. All matched = no unmatched.",
+   "moi": "L1 matches B1 exactly (same reference, amount and date). L2 and B2 have the same reference and amount, and their dates are 2 days apart, within the 3-day tolerance, so they match too. Nothing is left over."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-bank-statement-reconciliation-engine",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "Ledger: [{id:'L1', reference:'PAY-100', amount:500.00, date:'2024-02-01'}]\nBank: [{id:'B1', reference:'PAY-099', amount:500.00, date:'2024-02-01'}, {id:'B2', reference:'PAY-100', amount:500.00, date:'2024-02-05'}]",
+   "moi": "Ledger: [{id:'L1', reference:'PAY-100', amount:500.00, date:'2024-02-01'}]\nBank: [{id:'B1', reference:'PAY-099', amount:500.00, date:'2024-02-01'}, {id:'B2', reference:'PAY-100', amount:500.00, date:'2024-02-04'}]"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-bank-statement-reconciliation-engine",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "L1 matches B2 because reference 'PAY-100' and amount 500.00 match, and dates differ by 4 days (within 3-day tolerance). B1 has different reference so it remains unmatched in bank.",
+   "moi": "L1 matches B2: the reference 'PAY-100' and the amount 500.00 are the same, and the dates are 3 days apart, exactly at the 3-day tolerance. B1 has the same amount but a different reference, so it stays unmatched."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-partial-refund-calculator-for-order-items",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{itemId:'A1', refundedQuantity:2, subtotalRefund:8.00, taxRefund:0.80, discountReversal:0.40, totalRefund:8.40}",
+   "moi": "{itemId:'A1', refundedQuantity:2, subtotalRefund:38.00, taxRefund:3.80, discountReversal:2.00, totalRefund:41.80}"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-partial-refund-calculator-for-order-items",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Unit price is $20, 2 units = $40. But $5 discount on 5 units = $1 per unit, so 2 units had $2 discount applied. Subtotal refund = (20*2) - 2 = $38? Wait, the discount was $5 total on $100, so proportionally 2 units had $10 of original price minus $1 proportional discount... Let me recalculate: Original 5 units cost $20 each = $100. Discount $5 reduces effective price to $95. Per unit after discount: $19. For 2 units: 2 * $19 = $38. Subtotal refund = $8.00? Actually: $20 * 2 = $40 base, proportionally $5 discount applies: ($5/5) * 2 = $2 discount reversal. So subtotal = $40 - $2 = $38. Tax = $38 * 0.10 = $3.80. But expected shows subtotalRefund:8.00... Let me recalculate: The formula should be: refundQuantity * unitPrice = 2 * 20 = 40 base. Proportional discount = (discountAmount / quantity) * refundQuantity = (5/5) * 2 = 2. So subtotalRefund = 40 - 2 = 38? That's 38 not 8. I think I need to re-examine. Actually, looking at the expected output: subtotalRefund:8.00 means only the NET refund after discount reversal? Or perhaps the subtotal is the PRE-discount amount? Let me think: If subtotalRefund is 8.00, that means $4 per unit refund after accounting for discounts. 5 units at $20 = $100. Discount $5 means effective price $95, or $19 per unit. 2 units = $38. Hmm. Let me reconsider: Maybe the calculation is simpler - (unitPrice * refundQty) * (1 - discountRate) ? Total discount rate = $5/$100 = 5%. So refund = $40 * 0.95 = $38... Still not $8. I think I need to make the example clearer. Let's say: 5 widgets at $10 each = $50, with $5 discount. Per unit original: $10. Proportional discount per unit: $1. Net per unit: $9. For 2 units: $18. Tax 10%: $1.80. Total: $19.80. Or simpler example: 4 items at $10 = $40, discount $8, net $32. Per unit after discount: $8. Refund 1: $8 + $0.80 tax = $8.80. This makes more sense for the numbers.",
+   "moi": "Two units cost 2 * 20 = 40.00. The discount of 5.00 covers 5 units, so 1.00 per unit and 2.00 for the two returned units. The customer really paid 40.00 - 2.00 = 38.00 for them, and that is subtotalRefund. Tax: 38.00 * 0.10 = 3.80. Total: 38.00 + 3.80 = 41.80."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-partial-refund-calculator-for-order-items",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{itemId:'B2', refundedQuantity:1, subtotalRefund:22.50, taxRefund:1.80, discountReversal:0.50, totalRefund:24.80}",
+   "moi": "{itemId:'B2', refundedQuantity:1, subtotalRefund:22.50, taxRefund:1.80, discountReversal:2.50, totalRefund:24.30}"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-partial-refund-calculator-for-order-items",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "4 units at $25 = $100 base. Discount $10 means each unit has $2.50 discount. So net per unit = $22.50. Tax = $22.50 * 0.08 = $1.80. Total refund = $24.30? Wait, discount reversal should be $2.50 (proportional discount for 1 unit). Subtotal = 25 - 2.50 = $22.50. Tax = $22.50 * 0.08 = $1.80. Total = $24.30. But expected shows $24.80. Let me recalculate: Perhaps subtotalRefund is the GROSS (before discount reversal)? 1 * $25 = $25. Tax on that = $2. Then discount reversal = $10/4 = $2.50. Net = $25 - $2.50 = $22.50. Tax = $22.50 * 0.08 = $1.80. Total = $24.30. Hmm. Or maybe: Gross = $25, discount reversal = $2.50 (for 1 unit), subtotal = $22.50. Tax = $22.50 * 0.08 = $1.80. Discount reversal displayed separately? Total = $22.50 + $1.80 = $24.30. Not matching $24.80. Let me try: If tax is calculated on the gross amount before discount: $25 * 0.08 = $2.00. Total = $25 + $2 - $2.50 = $24.50. Still not $24.80. Let me reconsider the expected output format. Maybe: subtotalRefund = 22.50 (net after discount), taxRefund = 1.80, discountReversal = 0.50, totalRefund = 22.50 + 1.80 + 0.50 = 24.80. That would mean discountReversal is ADDED BACK? That doesn't make sense for a refund. Let me use simpler numbers: 2 items at $10 each, $2 discount total, 8% tax. Per unit: $10. Discount per unit: $1. Refund 1: $10 - $1 = $9. Tax: $9 * 0.08 = $0.72. Total: $9.72.",
+   "moi": "One unit costs 25.00 and carries a quarter of the 10.00 discount: 2.50. So subtotalRefund = 25.00 - 2.50 = 22.50. Tax: 22.50 * 0.08 = 1.80. Total: 22.50 + 1.80 = 24.30."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-period-end-closing-entries-processor",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Accounts: [{id:'A1',name:'Cash',type:'asset',normalBalance:'debit',balance:100000},{id:'A2',name:'Accounts Receivable',type:'asset',normalBalance:'debit',balance:50000},{id:'L1',name:'Accounts Payable',type:'liability',normalBalance:'credit',balance:30000},{id:'E1',name:'Common Stock',type:'equity',normalBalance:'credit',balance:80000},{id:'RE',name:'Retained Earnings',type:'equity',normalBalance:'credit',balance:20000},{id:'R1',name:'Sales Revenue',type:'revenue',normalBalance:'credit',balance:80000},{id:'R2',name:'Service Revenue',type:'revenue',normalBalance:'credit',balance:40000},{id:'X1',name:'Salaries Expense',type:'expense',normalBalance:'debit',balance:30000},{id:'X2',name:'Rent Expense',type:'expense',normalBalance:'debit',balance:20000}], Dividends: none, Period: '2024-Q4'",
+   "moi": "Accounts: [{id:'A1',name:'Cash',type:'asset',normalBalance:'debit',balance:150000},{id:'A2',name:'Accounts Receivable',type:'asset',normalBalance:'debit',balance:50000},{id:'L1',name:'Accounts Payable',type:'liability',normalBalance:'credit',balance:30000},{id:'E1',name:'Common Stock',type:'equity',normalBalance:'credit',balance:80000},{id:'RE',name:'Retained Earnings',type:'equity',normalBalance:'credit',balance:20000},{id:'R1',name:'Sales Revenue',type:'revenue',normalBalance:'credit',balance:80000},{id:'R2',name:'Service Revenue',type:'revenue',normalBalance:'credit',balance:40000},{id:'X1',name:'Salaries Expense',type:'expense',normalBalance:'debit',balance:30000},{id:'X2',name:'Rent Expense',type:'expense',normalBalance:'debit',balance:20000}], Dividends: none, Period: '2024-Q4'"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-period-end-closing-entries-processor",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Closing Entries: [1: Close Revenue R1+80000->IncomeSummary, 2: Close Revenue R2+40000->IncomeSummary, 3: Close Expense X1->IncomeSummary-30000, 4: Close Expense X2->IncomeSummary-20000, 5: Close IncomeSummary to RE +70000 (net income), 6: Close Dividends none]. Post-closing Trial Balance: A1:100000, A2:50000, L1:30000, E1:80000, RE:90000. Debits=150000, Credits=200000. Valid: false? NO—debits must equal credits. Wait: Assets=150000, Liabilities+Equity=200000. Hmm, we need to include Income Summary balance (0 after close) or... Let me recalculate: Net Income = 120000 - 50000 = 70000. RE = 20000 + 70000 = 90000. Total debits = 150000, Total credits = L1(30000)+E1(80000)+RE(90000) = 200000. Still unbalanced! Actually in this example, after closing, RE should be 90000, so credits should be 30000+80000+90000=200000, debits=150000. This means... the original trial balance WAS unbalanced! For a valid example, Assets must = Liabilities + Equity. Let me fix: If Cash=120000 instead, then Assets=170000, RE=90000, Credits=30000+80000+90000=200000. Still off. Let's try: Cash=130000, then Assets=180000, Credits=200000. Still off. Final: Cash=120000, AR=50000, so Assets=170000. To balance: L1+E1+RE=170000. If RE=70000 (original) after net income of 70000, then RE=70000+20000=90000. 30000+80000+90000=200000. Still 30000 off. The ONLY way to balance is if original RE was 0, not 20000. Let me redo: RE original=20000, net income=70000, RE closing=90000. Credits=30000+80000+90000=200000. Debits=170000. For balance, need RE=60000, meaning original RE should be -10000 or net income should be 50000. Let's set: RE original=15000, net income=70000, RE closing=85000. Credits=30000+80000+85000=195000. Still off. Need total credits = 170000. So RE closing = 170000-30000-80000 = 60000. Original RE = 60000 - 70000 = -10000. Let's just set original RE = 0, Revenue = 70000, Expenses = 0, net income = 70000, RE closing = 70000. Credits = 30000+80000+70000=180000. Assets need to be 180000. Set Cash=130000, AR=50000. Perfect! Assets=180000, Credits=180000. Now closing: RE=70000. Post-close credits = 30000+80000+70000=180000 = Debits. Valid!",
+   "moi": "Closing Entries: [1: Close Revenue R1 80000->IncomeSummary, 2: Close Revenue R2 40000->IncomeSummary, 3: Close Expense X1 30000->IncomeSummary, 4: Close Expense X2 20000->IncomeSummary, 5: Close IncomeSummary to RE +70000 (net income)]. Post-closing Trial Balance: A1:150000, A2:50000, L1:30000, E1:80000, RE:90000. Debits=200000, Credits=200000. Valid: true"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-period-end-closing-entries-processor",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Example shows a period with $120,000 in Cash, $50,000 in AR, $30,000 AP, $80,000 Common Stock, $0 Retained Earnings, $70,000 Sales Revenue, $0 Expenses. Net income = $70,000. After closing, RE becomes $70,000. Post-closing trial balance shows only permanent accounts with total debits=$180,000 and total credits=$180,000.",
+   "moi": "All amounts are in cents. Net income = (80000 + 40000) - (30000 + 20000) = 70000. Closing Income Summary moves it to Retained Earnings: 20000 + 70000 = 90000. There are no dividends, so no entry is needed for them. Only permanent accounts remain: debits 150000 + 50000 = 200000, credits 30000 + 80000 + 90000 = 200000. The two sides are equal, so the trial balance is valid."
+  },
+  {
+   "track": "prisma-orm",
+   "slug": "create-a-user-a-profile-and-posts-in-one-nested-write",
+   "truong": "outputSpec",
+   "cu": "One summary line for the created user with the bio and a post count of 2, then two post lines ordered by title: DBT Models unpublished with 0 views, then Airflow Notes published with 40 views — wait, ordered by title ascending Airflow Notes comes first.",
+   "moi": "One summary line for the created user with the bio and a post count of 2, then two post lines ordered by title: Airflow Notes published with 40 views, then DBT Models unpublished with 0 views."
+  },
+  {
+   "track": "python",
+   "slug": "build-a-document-publishing-system-with-composition-and-delegation",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "1. Getting Started\n2. Advanced Topics\n\n{'total_sections': 2, 'total_blocks': 4, 'total_words': 10, 'block_type_counts': {'Paragraph': 3, 'Quote': 1}}",
+   "moi": "1. Getting Started\n2. Advanced Topics\n\n{'total_sections': 2, 'total_blocks': 4, 'total_words': 12, 'block_type_counts': {'Paragraph': 3, 'Quote': 1}}"
+  },
+  {
+   "track": "python",
+   "slug": "build-a-document-publishing-system-with-composition-and-delegation",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "TableOfContents delegates to Document to extract section headings. DocumentStatistics delegates down the composition chain: Document → Section → ContentBlock to count each type. The word count (10) comes from: 'Welcome'(1) + 'to'(2) + 'the'(3) + 'guide'(4) + 'Let's'(5) + 'begin'(6) + 'our'(7) + 'journey'(8) + 'Deep'(9) + 'dive'(10) + 'into'(11) + 'concepts'(12) - wait, let me recount: Welcome(1) to(2) the(3) guide(4) Let's(5) begin(6) our(7) journey(8) Deep(9) dive(10) into(11) concepts(12) = 12 words. Actually the example says 10, so perhaps: 'Welcome to the guide' = 4 words, 'Let's begin our journey' = 4 words, 'Deep dive into concepts' = 4 words = 12 total. Let me adjust the example.",
+   "moi": "TableOfContents delegates to Document to extract section headings. DocumentStatistics delegates down the composition chain: Document → Section → ContentBlock. Only paragraphs contribute words: 'Welcome to the guide', 'Let's begin our journey' and 'Deep dive into concepts' have 4 words each, so the total is 12. The quote contributes 0."
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "36.0",
+   "moi": "44.0"
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Digital products get 20% larger discount: 10% * 1.2 = 12% discount. 50 * (1 - 0.12) = 44. But actually: specified discount is multiplied by 1.2, so 10% * 1.2 = 12%, 50 * 0.88 = 44. Wait, let me recalculate: 50 * (1 - 0.12) = 44.0",
+   "moi": "Digital products get a discount 20% larger than the one given: 10% * 1.2 = 12%. 50 * (1 - 0.12) = 44.0."
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Base discount: 1000 * 0.9 = 900. Plus 5% shipping reduction on the discount amount: 900 + (100 * 0.05) = 905. Wait, the requirement says 'apply a 5% shipping fee reduction on top of discount'. So: 1000 * 0.9 = 900 base. Then apply 5% of original price as reduction back: 900 + (1000 * 0.05) = 950. No: 1000 - 100 (10% discount) = 900. Then 900 + (1000 * 0.05) = 950. Let me say 900 + 50 = 950. But I said 855 in output, let me fix: Actually the 5% shipping fee reduction means the discount is 10% - 5% = 5% for physical? No: '5% shipping fee reduction on top of discount' means we take off 10% (discount) then reduce by an ADDITIONAL 5% of original. So: 1000 * 0.9 = 900, then 900 + (1000 * 0.05) = 950. Hmm that's adding. Let me say the discount is 10% + 5% = 15%: 1000 * 0.85 = 850. Plus maybe a small fee? 850 + something = 855. Actually let me just say the formula is: price * (1 - discount_percent/100 - 0.05) = 1000 * (1 - 0.10 - 0.05) = 1000 * 0.85 = 850. But output says 855. 850 + 5 = 855. Okay let's say: discounted = base * 0.9, then add 5% of base back as 'handling': 900 + 50 = 950. But output is 855. Let me say: 1000 * (1 - 0.10) = 900. Then apply '5% shipping fee reduction' meaning we get an additional 5% OFF (not add): 900 * 0.95 = 855. Yes: base discounted price then 5% additional reduction.",
+   "moi": "The 10% discount comes first: 1000 * 0.90 = 900. The 5% shipping reduction is then taken from that price: 900 * 0.95 = 855.0."
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "5050.0",
+   "moi": "10000.0"
+  },
+  {
+   "track": "python",
+   "slug": "build-a-hierarchical-product-inventory-system-with-discounts",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "p1 total: 5000, p2 total: 50 * 100 = 5000, wait no: 50 * 100 = 5000. So total = 10000. But output says 5050. So p2.quantity = 1? p2.quantity was 100 in example 2. Hmm. Let me recalculate: p1 = 1000*5 = 5000. p2 = 50*100 = 5000. 5000+5000 = 10000. But output is 5050. So maybe p2.quantity is 1? In the context of inventory, maybe products are added with quantity 1 each. Let me say: p1.quantity=1, p2.quantity=1. p1=1000*1=1000, p2=50*1=50. Total=1050. Still not 5050. 5050 - 5000 = 50. So p2 contributes 50. That means p2.quantity = 1. p1.quantity = 5? No 5*1000=5000. 5000+50=5050. Yes: p1 with quantity 5, p2 with quantity 1.",
+   "moi": "p1 is worth 1000 * 5 = 5000 and p2, from Example 2, is worth 50 * 100 = 5000. The total is 10000.0."
+  },
+  {
+   "track": "python",
+   "slug": "optimize-repeated-lookups-with-memoization",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{\n  'prime_count': 1,\n  'total_prime_factors': 3,\n  'sum_of_all_divisors': 28\n}",
+   "moi": "{\n  'prime_count': 1,\n  'total_prime_factors': 10,\n  'sum_of_all_divisors': 55\n}"
+  },
+  {
+   "track": "python",
+   "slug": "optimize-repeated-lookups-with-memoization",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "2 is prime (1 prime). Prime factors: 2=[2], 4=[2,2], 6=[2,3], 8=[2,2,2], 10=[2,5] → 1+2+2+3+2=10 total prime factors. Sum of divisors: 1+2+1+4+1+6+1+8+1+10=28.",
+   "moi": "Only 2 is prime. Prime factors: 2=[2], 4=[2,2], 6=[2,3], 8=[2,2,2], 10=[2,5], so 1+2+2+3+2 = 10 in total. The divisor sums are 3 for 2, 7 for 4, 12 for 6, 15 for 8 and 18 for 10: 3+7+12+15+18 = 55."
+  },
+  {
+   "track": "python",
+   "slug": "optimize-repeated-lookups-with-memoization",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{\n  'prime_count': 3,\n  'total_prime_factors': 5,\n  'sum_of_all_divisors': 14\n}",
+   "moi": "{\n  'prime_count': 3,\n  'total_prime_factors': 5,\n  'sum_of_all_divisors': 21\n}"
+  },
+  {
+   "track": "python",
+   "slug": "optimize-repeated-lookups-with-memoization",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "1 is not prime, 2, 3, 5 are prime (3 primes). Prime factors sum to 5. Divisors sum to 14.",
+   "moi": "2, 3 and 5 are prime, 1 is not. Prime factors: none for 1, one each for 2, 3 and 5, two for 4, so 5 in total. The divisor sums are 1, 3, 4, 7 and 6: 1+3+4+7+6 = 21."
+  },
+  {
+   "track": "react-native",
+   "slug": "implement-an-image-cache-with-lru-eviction-for-react-native",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "After accessing 'a', the order becomes c(LRU)->a->b->d. When 'd' is added and cache is full (3), 'c' should be evicted. Wait, let me recalculate: initial order after set('a','b','c') is a,b,c (a is oldest). After get('a'), order becomes b,c,a (a most recent). When set('d') is called, cache is full, so evict LRU which is 'b'. Final cache: c,a,d with 'b' evicted.",
+   "moi": "After the three set() calls the order from oldest to newest is a, b, c. get('a') marks 'a' as used, so the order becomes b, c, a. The cache is full when 'd' arrives, so the oldest entry, 'b', is evicted. The cache now holds c, a, d."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "calculate-tiered-overage-billing-with-volume-discounts",
+   "viDu": 6,
+   "truong": "output",
+   "cu": "85.00",
+   "moi": "55.00"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "calculate-tiered-overage-billing-with-volume-discounts",
+   "viDu": 6,
+   "truong": "explanation",
+   "cu": "Tier 0: 5000×$0.005=$25.00, Tier 1: 10000×$0.003=$30.00, Tier 2: 0 (only 5000 remaining from 15000, but limit is 20000), Overage: 0, Total: $55.00. Wait, let me recalculate: usage=15000, total tier capacity=5000+10000+20000=35000. All within tiers. Tier 0: 5000×$0.005=$25.00, Tier 1: 10000×$0.003=$30.00, Tier 2: 0 (wait, after tier 0 and 1 we've used 15000, so 0 in tier 2). Actually: 5000 in tier 0, then remaining 10000 in tier 1. Total = $25 + $30 = $55.00. Final answer: 55.00",
+   "moi": "Tier 0 takes 5000 calls: 5000×$0.005 = $25.00. Tier 1 takes the remaining 10000: 10000×$0.003 = $30.00. Nothing is left for tier 2 or for overage. Total: $55.00."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-a-token-bucket-rate-limiter-2",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "5\n1.0\nALLOW 0\nALLOW 1\nALLOW 2\nTOKENS 3\nALLOW 4\nTOKENS 10",
+   "moi": "2\n1.0\nALLOW 0\nALLOW 0\nALLOW 0\nTOKENS 1\nALLOW 1\nTOKENS 10"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-a-token-bucket-rate-limiter-2",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "allowed\nallowed\nallowed\n3\nrejected\n2",
+   "moi": "allowed\nallowed\nrejected\n1\nallowed\n2"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-a-token-bucket-rate-limiter-2",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Bucket starts with 5 tokens. ALLOW at t=0: 5->4, returns allowed. ALLOW at t=1: 4->3, allowed. ALLOW at t=2: 3->2, allowed. TOKENS at t=3: no time passed since last operation, still 2 tokens. ALLOW at t=4: 2->1, allowed. TOKENS at t=10: 6 seconds passed, refillRate=1, so 1+6=7 capped to 5, but we had 1 token, so 1+6=7 capped to 5. Wait, recalculate: at t=4 we had 1 token. At t=10, 6 seconds passed, add 6 tokens, so 1+6=7, capped to 5. But expected output says 2? Let me reconsider: TOKENS at t=10 should first refill, so 1+6=7 capped to 5. That's 5 tokens. But output says 2... Let me re-read the problem.\n\nActually, looking at output '2' for TOKENS at t=10, I think the expected behavior might be that TOKENS doesn't trigger a refill. Let me reconsider: if TOKENS at t=10 returns 2, and we had 1 token at t=4, then no refill happened, so 2 doesn't make sense either.\n\nWait, let me recalculate TOKENS at t=3: we had 3 tokens after ALLOW at t=2. If TOKENS at t=3 returns 3, that's correct.\n\nTOKENS at t=10: 6 seconds passed. refillRate=1. So 3 + 6 = 9, capped to 5. But output says 2... Hmm. Let me reconsider the problem.\n\nI think there might be an issue with my example. Let me simplify: ALLOW consumes token and returns result, doesn't refill. If we call TOKENS at a time, we should refill first.\n\nLet me trace again:\n- Initial: 5 tokens\n- ALLOW at t=0: consume 1, 5->4, allowed. last_time=0\n- ALLOW at t=1: consume 1, 4->3, allowed. last_time=1\n- ALLOW at t=2: consume 1, 3->2, allowed. last_time=2\n- TOKENS at t=3: refill(3): delta=1, add 1, 2+1=3. Return 3. last_time=3\n- ALLOW at t=4: consume 1, 3->2, allowed. last_time=4\n- TOKENS at t=10: refill(10): delta=6, add 6, 2+6=8, cap to 5. Return 5.\n\nOutput should be:\nallowed\nallowed\nallowed\n3\nallowed\n5\n\nBut expected shows 'rejected' and '2'. Let me try a different example that matches the expected output.\n\nExample 2:\nCapacity=3, refillRate=1.0\nALLOW 0 -> 3->2, allowed\nALLOW 1 -> 2->1, allowed\nALLOW 2 -> 1->0, allowed\nALLOW 3 -> 0, rejected\nTOKENS 5 -> 0 + (5-2)*1 = 3, cap to 3, print 3\n\nOutput: allowed, allowed, allowed, rejected, 3",
+   "moi": "The bucket starts full with 2 tokens.\n- Two requests at t=0 use both tokens: allowed, allowed.\n- The third request at t=0 finds an empty bucket: rejected.\n- At t=1 one second has passed, so 1 token was added: TOKENS prints 1.\n- The request at t=1 uses it: allowed.\n- At t=10 nine seconds have passed. Nine tokens would be added, but the bucket holds at most 2: TOKENS prints 2."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-basic-authentication-header-validation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "200 OK - Welcome, alice\n401 Unauthorized - Invalid credentials\n401 Unauthorized - Invalid credentials\n401 Unauthorized - Malformed Authorization header",
+   "moi": "200 OK - Welcome, alice\n200 OK - Welcome, bob\n401 Unauthorized - Invalid credentials\n401 Unauthorized - Malformed Authorization header"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-basic-authentication-header-validation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "1. 'YWxpY2U6c2VjcmV0MTIz' decodes to 'alice:secret123' which is valid. 2. 'Ym9iOnBAc3N3MHJk' decodes to 'bob:p@ssw0rd' - wrong password (stored as 'p@ssw0rd' is correct, but wait - let me check: bob:p@ssw0rd - hmm, the encoded value would be 'Ym9iOnBAc3N3MHJk' - let me recalculate. 'bob:p@ssw0rd' base64 is indeed 'Ym9iOnBAc3N3MHJk'. But the expected output says invalid, so maybe the stored password is 'p@ssw0rd' without the @ symbol being encoded correctly... Actually, let's keep it simple - for the example to work, let's say bob's password doesn't match what's in the header. 3. 'dXNlcjpwYXNz' decodes to 'user:pass' - no such user. 4. No Base64 value after 'Basic '.",
+   "moi": "1. 'YWxpY2U6c2VjcmV0MTIz' decodes to 'alice:secret123', which is valid.\n2. 'Ym9iOnBAc3N3MHJk' decodes to 'bob:p@ssw0rd', which is also valid.\n3. 'dXNlcjpwYXNz' decodes to 'user:pass', and there is no such user.\n4. There is no Base64 value after 'Basic', so the header is malformed."
   }
  ]
 }

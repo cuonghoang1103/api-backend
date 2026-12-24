@@ -5614,3 +5614,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `src/khung/chotAnh.ts` (nạp từ `Root.tsx`, kho video-bai-giang): `<img>` trỏ vào `public/` mà nạp hỏng ⇒ `cancelRender`, không ra tệp; ảnh chưa nạp xong ⇒ giữ khung lại. Bù ảnh, dùng đúng giọng của bản đang phát, dựng lại 13 tập với tên tệp R2 mới.
 - **Ảnh hưởng:** người học FER202 từ 20/11 tới 24/12. Đã dò khung trên đủ 74 tập FER202 dùng thẻ này, và so giờ ảnh có mặt với giờ dựng cho RDS, Testing: không còn tập nào khác.
 - **Bài học:** "render ok" chỉ nói tiến trình thoát 0. Tài nguyên thiếu phải làm lượt dựng đỏ; và một tập dùng tài nguyên của tập khác là một phụ thuộc phải khai ra, không thì máy khác không có.
+
+## 24/12/2026 — Khung chat tìm trên cả bảng tài liệu dùng chung, không phân biệt loại công khai và loại riêng
+- **Triệu chứng:** soát mã thấy ngữ cảnh gửi cho CuongMini có thể lấy từ tài liệu không dành cho khung chat, và từ phần lời giải của bài học. Chưa có báo cáo nào từ người dùng.
+- **Nguyên nhân:** `ai.service.ts › traTheoVector` và `getRAGContext` đọc `document_chunks` không giới hạn loại. Bảng ban đầu chỉ có tài liệu giới thiệu, về sau thêm sổ của robot và bài học mà chỗ đọc không đổi theo.
+- **Cách sửa:** `search/khoCongKhai.ts` khai danh sách loại công khai, mọi câu tìm đi qua đó, loại lạ mặc định không đọc; mẩu bài học còn phải thuộc bài đang mở, không phải quiz hay bài chữa đề, và nằm ngoài khối gập lời giải. Số mẩu mỗi lượt tối đa 10.
+- **Ảnh hưởng:** khung chat và đường chat không chảy chữ. Sổ của robot vẫn chỉ đọc theo đúng dự án như trước.
+- **Bài học:** bảng dùng chung cho nhiều loại dữ liệu thì chỗ đọc phải liệt kê loại được phép, không đợi loại mới xuất hiện rồi mới chặn. `khoCongKhai.test.ts` và `khoCongKhai.db.test.ts` giữ điều này.

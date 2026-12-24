@@ -5837,3 +5837,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** bỏ chữ "vai" khi đứng trước bài, câu, đề, ví dụ, môn, khoá; lời dặn yêu cầu chỉ đưa bài đúng chủ đề, không có thì đưa trang Code Lab.
 - **Ảnh hưởng:** khung chat, câu xin bài tập có chữ "vài", từ khi tìm theo chủ đề ra đời (23/12/2026).
 - **Bài học:** đo câu trả lời qua máy chủ có dữ liệu thật; dựng lời dặn với kho giả thì không lộ lỗi khớp nhầm.
+
+## 24/12/2026 — `crm.db.test.ts` lúc đỏ lúc xanh, chặn bước kiểm trước khi đẩy
+- **Triệu chứng:** cùng một mã, lúc thì 9 mục con bị huỷ, lúc thì đỏ ở "đề xuất từ mẫu", lúc thì mọi mục xanh mà tệp vẫn báo "Promise resolution is still pending".
+- **Nguyên nhân:** năm chỗ khác nhau. `crm.service.ts › respondProposal` trả lời khách khi tin báo admin chưa ghi xong. Test đòi có sẵn vai trò ROLE_ADMIN, tức phụ thuộc tệp khác chạy trước, và `nopQuiz.db.test.ts` lại xoá vai trò đó giữa chừng. Bộ đếm chống spam ở Redis nhớ 15 phút theo IP nên chạy lại vài lượt là 429. Mã đánh dấu dữ liệu chỉ lấy theo mili giây nên hai lượt mở cùng lúc trùng email. `config/redis.ts › closeRedis` chờ trả lời trên kết nối đã `unref`, không còn gì giữ tiến trình.
+- **Cách sửa:** chờ ghi hộp thư admin rồi mới trả lời khách; test tự tạo vai trò và không xoá thứ dùng chung; mỗi lượt chạy một IP riêng; giữ kết nối Redis cho tới khi đóng xong.
+- **Ảnh hưởng:** bước kiểm trước khi đẩy. Ở web thật: máy chủ tắt đúng lúc khách bấm chấp thuận thì có thể mất tin báo admin.
+- **Bài học:** test hỏng ngẫu nhiên thường có nhiều nguyên nhân chồng nhau, chạy lặp hàng chục lượt mới tách ra được. Dữ liệu dùng chung giữa các tệp test chạy song song thì chỉ tạo nếu thiếu, không xoá.

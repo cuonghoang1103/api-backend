@@ -752,7 +752,9 @@ export async function respondProposal(
       await applyStage(p.dealId, p.deal.stage, 'NEGOTIATION', { actorId: null });
     }
   }
-  void baoAdmin({
+  // Chờ ghi xong hộp thư rồi mới trả lời khách: báo "đã chấp thuận" mà tin tới admin còn dở thì máy chủ tắt đúng lúc đó là mất tin. Không bao giờ ném;
+  // kênh phụ (socket, Telegram) vẫn chạy sau.
+  await baoAdmin({
     loai: 'KHAC',
     tieuDe: `Khách ${label} đề xuất v${p.version} — ${p.deal.title}`.slice(0, 200),
     noiDung: `${input.name.trim().slice(0, 80)}${input.note ? `: ${input.note.slice(0, 300)}` : ''}`,

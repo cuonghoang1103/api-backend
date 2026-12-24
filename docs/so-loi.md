@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 25/12/2026 — Máy Mac — thử bộ chấm Lab 3 của khoá FastAPI làm máy giật khi chủ máy đang dùng (GIATMAC2512)
+- **Triệu chứng:** sáu tiến trình Python chiếm hơn 200 % CPU, chủ máy thấy giật; phải dừng giữa chừng.
+- **Nguyên nhân:** `_du-lieu/thu-lab.py` chạy ba lỗi cùng lúc; hai lượt thử và một lượt chạy khối chồng lên nhau, không qua `khoa.sh`. Mỗi lượt lại đọc tệp CSV sự kiện hàng nghìn lần vì `desk.py` không giữ lại.
+- **Cách sửa:** `thu-lab.py` mặc định từng lỗi một (`SONG=3` mới song song); `desk.py` đọc sự kiện một lần lúc mở; việc dài đi qua `khoa.sh` với `nice -n 15`.
+- **Ảnh hưởng:** máy Mac chừng mười phút đêm 24/12.
+- **Bài học:** việc chạy dài trên máy người khác đang dùng thì xếp hàng và nhường, kể cả khi từng tiến trình trông nhẹ. Trước khi bật lượt mới, xem lượt cũ đã xong chưa.
+
 ### 24/12/2026 — /courses — cuộn ở máy yếu có khung 60 tới 80 ms, kể cả khi tắt hiệu ứng (CUONKY2412)
 - **Triệu chứng:** web thật bản 23, CPU chậm 4 lần: 4,34% khung trên 25 ms khi bật hiệu ứng, 2,70% khi tắt.
 - **Nguyên nhân:** `useMucDangXem` gọi ở gốc `TrangV2.tsx`, nên mỗi lần cuộn sang học kỳ khác React dựng lại gần trăm thẻ (45 tới 50 ms); dòng đang chọn lại chuyển màu 120 ms trong cột không có lớp riêng, mỗi khung vẽ lại cả tài liệu.

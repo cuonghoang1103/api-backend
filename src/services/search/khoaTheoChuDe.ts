@@ -4,7 +4,7 @@
  * sổ lỗi CCU2312). Trước đó CuongMini chỉ có danh sách tên khoá: hỏi "CCU là gì, web có khoá không" thì không nối được CCU với khoá
  * Performance & Load Testing. Không gọi AI, không thêm dịch vụ; chỉ mục nằm trong RAM, làm mới mỗi giờ.
  */
-import { NGUONG_BYTE, laDangSoan } from '../khoaDaSoan.js';
+import { NGUONG_BYTE, khaiDangSoan, laDangSoan } from '../khoaDaSoan.js';
 import { pickLang } from '../../utils/songNgu.js';
 import { dongSoLieu, laySoLieu, type SoLieuKhoa } from './soLieuKhoa.js';
 import { logger } from '../../utils/logger.js';
@@ -150,7 +150,7 @@ export function dungKho(hang: readonly HangBai[], khac: readonly MucKhac[] = [],
     const co = ds.filter((h) => h.baiId != null); const ten = ds[0]!.khoa;
     const daSoan = co.filter((h) => h.soan).length; const mucLuc: Chuong[] = [];
     for (const h of ds) { if (h.chuong == null) continue; let c = mucLuc.at(-1); if (c?.ten !== h.chuong) { c = { ten: h.chuong, bai: [] }; mucLuc.push(c); } if (h.baiId != null) c!.bai.push({ id: h.baiId, ten: h.bai ?? '' }); }
-    khoa.push({ slug, ten, tenGoc: ten, ma: ds[0]!.ma ?? null, moTa: ds[0]!.moTa ?? '', soBai: co.length, soDaSoan: daSoan, mucLuc, dangSoan: laDangSoan({ soBai: co.length, soBaiDaSoan: daSoan }) || !co.length, tuTen: new Set([...tachTu(songNguTho(ten)), ...tachTu(ds[0]!.ma ?? '')]) });
+    khoa.push({ slug, ten, tenGoc: ten, ma: ds[0]!.ma ?? null, moTa: ds[0]!.moTa ?? '', soBai: co.length, soDaSoan: daSoan, mucLuc, dangSoan: laDangSoan({ soBai: co.length, soBaiDaSoan: daSoan, khai: khaiDangSoan(slug) }) || !co.length, tuTen: new Set([...tachTu(songNguTho(ten)), ...tachTu(ds[0]!.ma ?? '')]) });
     const i = khoa.length - 1; const tenTu = tachTu(songNguTho(ten));
     tai.push({ khoa: i });
     const ma = tachTu(ds[0]!.ma ?? '');

@@ -5,8 +5,8 @@
 import fs from 'node:fs';
 
 /** Tệp đi sẵn trong gói tải về (Bài 0.1); người học không phải gõ. */
-const SAN = ['fresh.py', 'world.py', 'ask.py', 'many.py', 'label.py', 'check_lab1.py', 'check_lab2.py'];
+const SAN = ['fresh.py', 'world.py', 'ask.py', 'many.py', 'label.py', 'check_lab1.py', 'check_lab2.py', 'desk.py', 'check_lab3.py'];
 const BAI = {
-  'fresh.py': '0.1', 'world.py': '0.1', 'ask.py': '0.1', 'many.py': '1.6', 'label.py': '1.7', 'check_lab1.py': '1.7', 'check_lab2.py': '2.5',
+  'fresh.py': '0.1', 'world.py': '0.1', 'ask.py': '0.1', 'many.py': '1.6', 'label.py': '1.7', 'check_lab1.py': '1.7', 'check_lab2.py': '2.5', 'desk.py': '3.2', 'check_lab3.py': '3.5',
 };
 export default Object.fromEntries(Object.entries(BAI).map(([ten, bai]) => [ten, { bai, san: SAN.includes(ten), ma: `\n${fs.readFileSync(new URL(`./_ma/${ten}`, import.meta.url), 'utf8')}` }]));

@@ -2,7 +2,7 @@
  * CỜ "máy diễn mới". MẶC ĐỊNH TẮT: web vẽ CuongMini bằng bản cũ y như trước, và tệp của máy mới không được tải.
  *
  * Bật thử trên một máy:      mở trang bất kỳ với ?cm-dien=moi   (nhớ ở localStorage; ?cm-dien=cu để về bản cũ, ?cm-dien=macdinh để thôi ép)
- * Bật cho mọi người:         đổi MAC_DINH thành 'bat' rồi deploy (chờ đủ 19 dáng cũ còn thiếu, xem dien/doiChieu.ts)
+ * Bật cho mọi người:         đổi MAC_DINH thành 'bat' rồi deploy (chờ chủ web đồng ý; nhánh web/cuongmini-bat-co-2512 là đúng một dòng đó)
  * ĐƯỜNG LÙI khi đã bật:      đổi lại 'tat' rồi deploy; 'tatCung' thì thắng cả máy đã tự bật thử. Không dùng biến NEXT_PUBLIC_*: deploy-nha.sh không truyền biến vào lúc dựng ảnh.
  * Máy mới hỏng giữa chừng (không tải được, lỗi khi vẽ): tự về bản cũ cho tới khi tải lại trang.
  */

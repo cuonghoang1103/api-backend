@@ -49,5 +49,7 @@ export default {
     'py-7-2-fixture': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-02-fixture-214355df.mp4' }, defaultVideoTrack: 'VI' },
     'py-7-3-parametrize': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-03-parametrize-f845ade2.mp4' }, defaultVideoTrack: 'VI' },
     'py-7-4-mock-pytest': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-04-mock-pytest-bd16d729.mp4' }, defaultVideoTrack: 'VI' },
+    'py-7-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-05-lab-1d0adfb3.mp4' }, defaultVideoTrack: 'VI' },
+    'py-6-4-cau-truc-du-an': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/06-cong-cu-hien-dai/06-04-cau-truc-du-an-ee73ef21.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -10255,7 +10255,7 @@
         {"t":1303.47,"vi":"Bạn làm phần thực hành ngay dưới bài học để chạy thử mô phỏng và hook Git cho chắc nhé."}
       ]
     },
-    "azd-8-3-quy-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-boards-va-repos/08-03-tu-work-item-toi-production-truy-vet-1ce25ce8.mp4","durationSec":1405.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dcb9d2ab98f14811","etag":"0164ecd162ebff9066896d178b2d8baf","kichThuoc":155878260,"giay":1411,"goc":1797815796107,"noiDung":"7dd8c3e82cf2963b"},
+    "azd-8-3-quy-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-boards-va-repos/08-03-tu-work-item-toi-production-truy-vet-36215ec1.mp4","durationSec":1405.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dcb9d2ab98f14811","etag":"7c2b8470f1f4b1cdb97ff27cdc4c4fdb","kichThuoc":124030436,"giay":1411,"goc":1798112342000,"noiDung":"a1f306ac5833ae1c"},
       "parts": [
         {"t":0,"den":93.75,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT: câu hỏi lúc 16 giờ"},
         {"t":93.75,"den":185.17,"ten":"Liên tưởng: mã vận đơn chuyển phát"},

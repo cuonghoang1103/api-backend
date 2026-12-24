@@ -47,5 +47,10 @@ export default {
     'fde-5-5-chi-phi-do-tre': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-05-chi-phi-do-tre-beadb804.mp4' }, defaultVideoTrack: 'VI' },
     'fde-5-6-doi-nha-cung-cap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-06-doi-nha-cung-cap-d50ab07c.mp4' }, defaultVideoTrack: 'VI' },
     'fde-5-7-lab-soan-nhap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-07-lab-soan-nhap-f56b3add.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-6-2-man-hinh-duyet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/06-agent-co-kiem-soat/06-02-man-hinh-duyet-6cc431fa.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-6-3-dung-trang-duyet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/06-agent-co-kiem-soat/06-03-dung-trang-duyet-3b9bde07.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-6-4-rao-chan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/06-agent-co-kiem-soat/06-04-rao-chan-da192089.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-6-5-dung-khan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/06-agent-co-kiem-soat/06-05-dung-khan-e1acbeef.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-6-6-nhat-ky-quyet-dinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/06-agent-co-kiem-soat/06-06-nhat-ky-5e9ada3c.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

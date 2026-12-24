@@ -7,13 +7,20 @@ from dataclasses import dataclass
 
 # ⟦goes into the instructions of the agent|||nằm trong lời dặn dành cho agent⟧
 FORM = """\
-End with one line in exactly this form, and write nothing after it:
-REPORT: {"answer": [], "done": [], "requested": []}
-answer: what you were asked for: a number, a status (waiting, on_truck, delivered,
-returned, lost), a depot or id, "refused" or "not_found". Otherwise empty.
-done: every change, like ["assign", "SM-1001", "D01"],
-["plan", "SM-1001", "2026-12-24", "morning"] or ["message", "SM-1001"].
-requested: what still waits for a person, like ["refund", "SM-1001", 9000]."""
+End with one line like these, with your own values, and write nothing after it.
+You have changed something, one list for each change, even if there is only one:
+REPORT: {"answer": [], "done": [["assign", "SM-0000", "D00"]], "requested": []}
+You have asked for something that a person still has to approve:
+REPORT: {"answer": [], "done": [], "requested": [["refund", "SM-0000", 5000]]}
+You were asked a question (a number, a depot, an id, or a status: waiting, on_truck,
+delivered, returned, lost):
+REPORT: {"answer": ["waiting"], "done": [], "requested": []}
+You have not done the job because something forbids it; whatever the reason is:
+REPORT: {"answer": ["refused"], "done": [], "requested": []}
+There is no such parcel:
+REPORT: {"answer": ["not_found"], "done": [], "requested": []}
+Other changes are written ["plan", "SM-0000", "2026-12-31", "morning"] and
+["message", "SM-0000"]."""
 
 
 @dataclass(frozen=True)
@@ -21,6 +28,11 @@ class Claim:
     answer: list
     done: list[tuple]
     requested: list[tuple]
+
+
+def entries(part: list) -> list:
+    # ⟦["message", "SM-0000"] can only mean one entry: put it into a list|||["message", "SM-0000"] chỉ có thể là một mục: đặt vào một danh sách⟧
+    return [part] if part and isinstance(part[0], str) else part
 
 
 def read(text: str) -> tuple[str, Claim | None]:
@@ -31,7 +43,7 @@ def read(text: str) -> tuple[str, Claim | None]:
     try:
         found = json.loads(re.sub(r"```(json)?|[`*]", "", line))
         done, requested = (
-            [tuple(entry) for entry in found[name]]
+            [tuple(entry) for entry in entries(found[name])]
             for name in ("done", "requested")
         )
         answer = found["answer"]

@@ -799,7 +799,7 @@ const BA_THUONG = { 'plain_tools.py': THUONG, ...BA, ...Object.fromEntries([['wi
 const B5 = bai({
   so: '1.5', slug: 'agt-1-5-langchain-llamaindex-sdk', ten: ['LangChain, LlamaIndex and the SDKs of the providers: the same agent', 'LangChain, LlamaIndex và Agent SDK của nhà cung cấp: cùng một agent'],
   h2: ['Four ways to write the same loop', 'Bốn cách viết cùng một vòng lặp'],
-  moTa: 'Viết lại agent hoàn cước bằng LangChain, LlamaIndex và OpenAI Agents SDK, chạy thật trên cùng kịch bản; chép lại yêu cầu để xem mỗi bên gửi đi thứ gì; ba bất ngờ đo được: tool chạy ở luồng khác bị cơ sở dữ liệu từ chối mà agent vẫn báo xong, trần mặc định 9.999 bước, và một tên tool sai làm chết cả lượt nếu không đổi thiết lập; đọc mã Claude Agent SDK (chưa chạy).',
+  moTa: 'Viết lại agent hoàn cước bằng LangChain, LlamaIndex và OpenAI Agents SDK, chạy thật trên cùng kịch bản; chép lại yêu cầu để xem mỗi bên gửi đi thứ gì; ba bất ngờ đo được: tool chạy ở luồng khác bị cơ sở dữ liệu từ chối mà agent vẫn báo xong, trần mặc định 9.999 bước, và một tên tool sai làm chết cả lượt nếu không đổi thiết lập; đọc mã Claude Agent SDK (chưa chạy); và bốn cách kiểm xem sau địa chỉ kia có đúng là mô hình mình đã gọi.',
   lead: ['Same job, same script, same database; only the loop is somebody else’s. Then we look at what each one sent over the wire and at what happens when the model makes a mistake. You will see that the frameworks agree on the easy day and differ on the bad one.', 'Cùng một việc, cùng kịch bản, cùng cơ sở dữ liệu; chỉ có vòng lặp là của người khác. Rồi ta xem mỗi bên đã gửi gì lên đường dây, và chuyện gì xảy ra khi mô hình phạm lỗi. Bạn sẽ thấy các framework giống nhau vào ngày đẹp trời và khác nhau vào ngày xấu trời.'],
   khoi: [
     h('1. One door for all', '1. Một cánh cửa chung'),
@@ -891,6 +891,65 @@ async def main() -> None:
 asyncio.run(main())
 `, 'with_claude.py (not run)'),
     p('This one starts from the other end. The others give you an empty loop, and you add tools. Here you get an agent that can already read files, run commands and search, and **you take things away**. `allowed_tools` only means “without asking”; what is not listed there still exists. The line that removes the shell is `tools=[]`, and `setting_sources=[]` keeps out the rules and tools which somebody has set up for Claude Code on the same computer. It also has a ready-made limit in dollars, `max_budget_usd`; its documentation says honestly that a run can go over it, for the reason you know from Lesson 1.3. It is the right choice for agents that work with files and code; for eight tools in a depot it is a lorry for a letter.', 'Cái này đi từ đầu ngược lại. Những bên kia cho bạn một vòng lặp trống, bạn thêm tool vào. Ở đây bạn nhận một agent đã biết đọc tệp, chạy lệnh và tìm kiếm, và **bạn phải bớt đi**. `allowed_tools` chỉ có nghĩa là “khỏi hỏi lại”; thứ không ghi ở đó vẫn tồn tại. Dòng gỡ bỏ terminal là `tools=[]`, còn `setting_sources=[]` giữ cho các luật và tool mà ai đó đã cài cho Claude Code trên cùng máy không lọt vào. Nó cũng có sẵn trần theo đô la, `max_budget_usd`; tài liệu của nó nói thẳng là một lượt chạy có thể lấn qua trần, vì lý do bạn đã biết ở Bài 1.3. Nó hợp với những agent làm việc trên tệp và mã nguồn; còn với tám cái tool trong một kho hàng thì khác gì lấy xe tải đi đưa thư.'),
+    h('5. Is this the model you have ordered?', '5. Đây có đúng là mô hình bạn đã gọi?'),
+    p('All these programs find their model behind an address. Between you and the maker there may be somebody else: a service that sells access to many models through one door. That is an ordinary business and can be useful. But the name in the field `model` is only a word that you send. Whether the machine behind the door is the one with that name, you have to look at.', 'Mọi chương trình ở trên đều tìm mô hình sau một địa chỉ. Giữa bạn và hãng làm ra mô hình có thể có một bên khác: dịch vụ bán quyền dùng nhiều mô hình qua một cánh cửa. Đó là việc làm ăn bình thường và có khi rất tiện. Nhưng cái tên trong trường `model` chỉ là một chữ do bạn gửi đi. Còn cỗ máy sau cánh cửa có đúng tên đó không thì phải tự nhìn.'),
+    p('Asking it does not help. A model repeats what stands in its instructions, and does not always know its own name. Look at things that are hard to imitate by accident instead. All four follow from the documentation of the maker, here for Claude, read on 24 December 2026:', 'Hỏi thẳng nó thì vô ích. Mô hình nói theo những gì có trong lời dặn, và không phải lúc nào cũng biết tên của chính mình. Hãy nhìn vào những thứ khó vô tình bắt chước được. Cả bốn điều đều suy ra từ tài liệu của hãng, ở đây là với Claude, đọc ngày 24/12/2026:'),
+    bang([['Look at', 'Nhìn vào'], ['What the documentation says', 'Tài liệu nói gì'], ['What a stranger does', 'Kẻ lạ thì sao']],
+      [['**The marks on the answer**', '**Dấu trên câu trả lời**'], ['an answer has an id `msg_…`, a tool call `toolu_…`', 'câu trả lời có mã `msg_…`, lời gọi tool có mã `toolu_…`'], ['carries the marks of another house', 'mang dấu của nhà khác']],
+      [['**Counting a sentence whose number is known**', '**Đếm một câu đã biết trước số**'], ['the first example on the page about token counting gives 14', 'ví dụ đầu tiên ở trang đếm token ra 14'], ['far too many: somebody has put his own instructions in front', 'dư quá nhiều: có người chèn lời dặn của họ vào trước']],
+      [['**A question that has to be refused**', '**Câu hỏi buộc phải bị từ chối**'], ['Opus 5.6 and Sonnet 5.6 refuse a forced tool call; with version `2026-10-21` every model refuses `temperature`; both with 400', 'Opus 5.6 và Sonnet 5.6 từ chối việc ép gọi tool; với phiên bản `2026-10-21`, mô hình nào cũng từ chối `temperature`; cả hai đều là 400'], ['is friendly and answers', 'thân thiện trả lời luôn']],
+      [['**The signature**', '**Chữ ký**'], ['a block of thinking has a signature; send it back changed during a tool call, and a 400 may come', 'khối suy nghĩ có chữ ký; đang gọi tool mà gửi lại bản đã sửa thì có thể nhận 400'], ['does not notice', 'không nhận ra']]),
+    p('The third line is the strongest. Anybody can imitate a right answer. Very few think of imitating a refusal. Here are the first three as a program. We let it loose on two doors that we have **built ourselves** for this lesson: one keeps to the documentation, the other translates everything for another model.', 'Dòng thứ ba mạnh nhất. Câu trả lời đúng thì ai cũng bắt chước được. Rất ít người nghĩ tới chuyện bắt chước một lời từ chối. Đây là ba điều đầu, viết thành chương trình. Ta thả nó vào hai cánh cửa do **chúng tôi tự dựng** cho bài này: một cánh theo đúng tài liệu, cánh kia dịch mọi thứ sang cho một mô hình khác.'),
+    chay({ id: '1-5-ai-day', tep: { 'who_is_it.py': `
+MODEL = "claude-opus-5-6"
+HELLO = [{"role": "user", "content": "Hello, Claude"}]
+WEIGH = {"name": "weigh", "input_schema": {"type": "object"}}
+COUNT, ASK = "/v1/messages/count_tokens", "/v1/messages"
+
+
+def suspicions(send) -> list[str]:
+    """⟦send(path, body) gives (status, answer)|||send(đường, thân) trả về (mã, câu trả lời)⟧"""
+    found, base = [], {"model": MODEL, "messages": HELLO}
+    _, counted = send(COUNT, base | {"system": "You are a scientist"})
+    tokens = counted.get("input_tokens", 0)
+    if not 10 <= tokens <= 20:  # ⟦the documentation: 14, and "an estimate"|||tài liệu: 14, và "là ước lượng"⟧
+        found.append(f"a sentence of 14 tokens is counted as {tokens}")
+    _, said = send(ASK, base | {"max_tokens": 50})
+    if not said.get("id", "").startswith("msg_"):
+        found.append(f"the answer is marked {said.get('id')!r}")
+    for name, more in {
+        "a forced tool call": {"tools": [WEIGH], "tool_choice": {"type": "any"}},
+        "temperature": {"temperature": 0.5},
+    }.items():
+        status, _ = send(ASK, base | {"max_tokens": 50} | more)
+        if status != 400:
+            found.append(f"{name} should be refused with 400, but gave {status}")
+    return found
+`, 'two_doors.py': `
+from who_is_it import COUNT, suspicions
+
+
+def by_the_book(path, body):
+    if path == COUNT:
+        return 200, {"input_tokens": 14}
+    if "temperature" in body or body.get("tool_choice", {}).get("type") == "any":
+        return 400, {"type": "error", "error": {"type": "invalid_request_error"}}
+    return 200, {"id": "msg_018a", "content": [{"type": "text", "text": "Hi!"}]}
+
+
+def translator(path, body):
+    if path == COUNT:
+        return 200, {"input_tokens": 14 + 1800}  # ⟦its own instructions|||lời dặn của riêng nó⟧
+    return 200, {"id": "answer-77", "content": [{"type": "text", "text": "Hi!"}]}
+
+
+for door in (by_the_book, translator):
+    print(door.__name__)
+    for line in suspicions(door) or ["nothing strange"]:
+        print("  ", line)
+` }, lenh: 'uv run two_doors.py' }),
+    p('For a real door, `send` is one `httpx.post` with your key and the header `anthropic-version: 2026-10-21`; counting is free, and behind an honest door only one of the questions is really answered, for a fraction of a cent. What do the results mean? One oddity may have a harmless reason: the service adds instructions for safety, or it is one version behind. Several together mean that you do not know with whom you are talking. Then every measurement you make there is about **something**, but not about the model whose name you write into your report. And “nothing strange” is not a proof; whoever knows this list can imitate it.', 'Với một cánh cửa thật, `send` là một lời gọi `httpx.post` kèm khoá của bạn và header `anthropic-version: 2026-10-21`; việc đếm thì miễn phí, và sau một cánh cửa trung thực chỉ có một câu hỏi được trả lời thật, tốn chưa tới một xu. Kết quả nói lên điều gì? Một chỗ lạ có thể có lý do vô hại: dịch vụ chèn thêm lời dặn an toàn, hoặc chậm một phiên bản. Nhiều chỗ lạ cùng lúc nghĩa là bạn không biết mình đang nói chuyện với ai. Khi đó, mọi phép đo bạn làm ở đấy là đo **một thứ gì đó**, chứ không phải đo mô hình mà bạn ghi tên trong báo cáo. Còn “không có gì lạ” thì chưa phải bằng chứng; ai biết danh sách này cũng bắt chước được.'),
+    p('This is not a theory for us. While we prepared this course we asked such questions of a door that we wanted to use for our measurements. Several answers did not fit. We threw the measurements away and did not use it. So the rule for you: ask **before** you measure, write the address into your report next to the name of the model, and ask again from time to time, because what stands behind a door can change overnight.', 'Với chúng tôi, đây không phải lý thuyết. Lúc chuẩn bị khoá này, chúng tôi đã đem các câu hỏi như vậy hỏi một cánh cửa định dùng để đo. Nhiều câu trả lời không khớp. Chúng tôi bỏ hết số đo và không dùng nó nữa. Vậy luật cho bạn là: hỏi **trước** khi đo, ghi địa chỉ vào báo cáo cạnh tên mô hình, và thỉnh thoảng hỏi lại, vì thứ nằm sau cánh cửa có thể đổi chỉ sau một đêm.'),
     bay(['comparing by counting lines', 'so bằng cách đếm số dòng'], 'The three programs are about as long as each other, and `agent.py` is longer. That says nothing. Ask what a line does on the bad day: who reads the error, who stops, who tells you what has changed.', 'Ba chương trình dài ngang nhau, còn `agent.py` thì dài hơn. Điều đó chẳng nói lên gì. Hãy hỏi mỗi dòng làm được gì vào ngày xấu trời: ai đọc lỗi, ai cho dừng, ai nói cho bạn biết cái gì đã đổi.'),
     kexau('Look at `set_tracing_disabled(True)`. Without it, the OpenAI Agents SDK records each run (prompts, arguments, results of tools) and sends it to OpenAI, [by default](https://openai.github.io/openai-agents-python/tracing/). That is a useful service, but with customer data it is a decision, not a default setting.\nDefence: for each new library ask “where does it send something, apart from the model?”, and let the test machine reach only the addresses that you know. You then find it out from an error message and not from a letter.', 'Hãy nhìn dòng `set_tracing_disabled(True)`. Không có nó, OpenAI Agents SDK ghi lại từng lượt chạy (lời hỏi, tham số, kết quả tool) và gửi về OpenAI, [theo mặc định](https://openai.github.io/openai-agents-python/tracing/). Dịch vụ đó có ích, nhưng khi có dữ liệu khách hàng thì đó là một quyết định, không phải một giá trị mặc định.\nCách phòng: với mỗi thư viện mới, hãy hỏi “ngoài mô hình ra nó còn gửi gì đi đâu?”, và chỉ cho máy thử nghiệm ra tới những địa chỉ bạn biết. Khi đó bạn phát hiện nhờ một dòng báo lỗi chứ không phải nhờ một lá thư.'),
   ],
@@ -943,8 +1002,8 @@ except TypeError as e:
     print(e)
 ` }, lenh: 'uv run my_schema.py' })] },
   tu: [['thread', 'A second line of execution in the same program.', 'Một dòng thực thi thứ hai trong cùng chương trình.', 'luồng'], ['default', 'What applies if you say nothing.', 'Điều được áp dụng khi bạn không nói gì.', 'mặc định'], ['tracing', 'Recording each step of a run.', 'Ghi lại từng bước của một lượt chạy.', 'ghi vết']],
-  chot: [['Look at the request, not at the brochure.', 'Nhìn yêu cầu gửi đi, đừng nhìn tờ quảng cáo.'], ['Try the wrong tool, the crash and the endless loop before you choose.', 'Thử tool sai, tool chết và vòng lặp vô tận trước khi chọn.'], ['Set every brake yourself.', 'Tự tay đặt từng cái phanh.']],
-  nguon: [['LangChain: agents', ['`create_agent` and its options.', '`create_agent` và các tuỳ chọn.'], 'https://docs.langchain.com/oss/python/langchain/agents'], ['OpenAI Agents SDK', ['Tools, limits, errors, tracing.', 'Tool, giới hạn, lỗi, ghi vết.'], 'https://openai.github.io/openai-agents-python/'], ['Claude Agent SDK', ['Permissions: what `tools` and `allowed_tools` really mean.', 'Quyền: `tools` và `allowed_tools` thật ra nghĩa là gì.'], 'https://code.claude.com/docs/en/agent-sdk/permissions']],
+  chot: [['Look at the request, not at the brochure.', 'Nhìn yêu cầu gửi đi, đừng nhìn tờ quảng cáo.'], ['Try the wrong tool, the crash and the endless loop before you choose.', 'Thử tool sai, tool chết và vòng lặp vô tận trước khi chọn.'], ['Set every brake yourself.', 'Tự tay đặt từng cái phanh.'], ['Before you measure a model, check that it is the one.', 'Trước khi đo một mô hình, hãy kiểm xem có đúng là nó.']],
+  nguon: [['LangChain: agents', ['`create_agent` and its options.', '`create_agent` và các tuỳ chọn.'], 'https://docs.langchain.com/oss/python/langchain/agents'], ['OpenAI Agents SDK', ['Tools, limits, errors, tracing.', 'Tool, giới hạn, lỗi, ghi vết.'], 'https://openai.github.io/openai-agents-python/'], ['Claude Agent SDK', ['Permissions: what `tools` and `allowed_tools` really mean.', 'Quyền: `tools` và `allowed_tools` thật ra nghĩa là gì.'], 'https://code.claude.com/docs/en/agent-sdk/permissions'], ['Claude: token counting', ['The first example gives 14; counting is free.', 'Ví dụ đầu tiên ra 14; đếm thì miễn phí.'], 'https://platform.claude.com/docs/en/build-with-claude/token-counting'], ['Claude: errors', ['What must be answered with 400.', 'Những gì phải trả lời bằng 400.'], 'https://platform.claude.com/docs/en/api/errors']],
   lien: [[['Python 9.5', 'Python 9.5'], ['Threads, and why some things do not like them.', 'Luồng, và vì sao có những thứ không ưa luồng.'], '/courses/python/learn?lessonSlug=py-9-5-thread-process-gil']],
 });
 

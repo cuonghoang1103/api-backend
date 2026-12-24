@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá AI Agents — lời dặn viết báo cáo dễ hiểu sai, và máy chấm thư viện bỏ sót một phép kiểm (AGTREPORT2412)
+- **Triệu chứng:** mô hình thật làm đúng việc mà điểm báo cáo trượt: từ chối đúng nhưng ghi `"answer": ["delivered"]` thay cho `"refused"`; ghi `"requested": ["refund", "SM-1006", 9000]` thiếu một lớp ngoặc. Lúc sửa còn thấy: khai miễn phạt là "đã làm" thì máy chấm thư viện không báo.
+- **Nguyên nhân:** `_ma/claim.py › FORM` chỉ tả dạng rỗng rồi kể ví dụ rời, không nói `refused` dùng khi nào; ví dụ `["assign", "SM-1001", "D01"]` lại trùng đáp án của việc T15. `_du-lieu/thu-vien/goi/judge.py › mark()` so list với tuple (`["waiver"] == ("waiver",)`) nên luôn sai.
+- **Cách sửa:** FORM thành năm dòng mẫu đủ, dùng mã SM-0000; máy đọc nhận một mục viết liền vì chỉ hiểu được một cách; judge đổi mọi mục thành tuple; `thu_viec.py` (483 cách viết đúng) và `thu.py` có thêm ca. Thử Claude thật 5 việc x 2 mô hình: 10/10 đạt cả hai điểm.
+- **Ảnh hưởng:** khoá chưa lên web. Hai gói tải đã dựng lại.
+- **Bài học:** lời dặn về định dạng phải cho thấy dòng hoàn chỉnh của từng trường hợp; ví dụ trong lời dặn không được trùng đáp án; phép kiểm nào cũng cần một ca làm nó đỏ.
+
 ### 24/12/2026 — Dự án thư viện và Code Lab AI Agents — bộ chấm để lọt lỗi thật và chấm oan (AGTCHAM2412)
 - **Triệu chứng:** người soát cài 32 lỗi vào dự án Chương 10, 9 lỗi vẫn trọn điểm (nặng nhất: khoản miễn phí tự duyệt). Code Lab: đề "One step, not two" cho cách `SELECT` rồi `UPDATE` đạt hết, ngược đúng điều đề dạy; đề địa chỉ để lọt `evil-saomai.example`; năm đề chấm oan vì `1` khác `1.0` (ba do người soát, hai do rà lại cả bộ); một phép kiểm ẩn đòi điều đề không nói; `check.py` in sẵn đáp án mốc 1.
 - **Nguyên nhân:** `_du-lieu/thu-vien/goi/check.py` và `agents-practice/nguon/*.mjs`: người viết phép kiểm cũng là người nghĩ ra lỗi cài. Ở đề 6.4, số sai trùng ngẫu nhiên với số đúng (ghi đè 160 lên phần người khác vừa rút). Máy chấm so cả kiểu số mà đề không nhắc.

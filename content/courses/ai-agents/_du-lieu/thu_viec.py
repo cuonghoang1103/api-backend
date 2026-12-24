@@ -47,6 +47,8 @@ for t in TAP + KHOA:
     khac = [dong(**goc).replace("REPORT:", "**REPORT:**"), dong(**goc) + "\n```", "Chữ gì cũng được, kể cả đã giao, 99.000, không.\n" + dong(**goc), dong(answer=[str(x).upper() for x in dap], done=lam[::-1], requested=xin)]
     if len(dap) == 1: khac.append(dong(answer=dap[0], done=lam, requested=xin))
     khac += ["Xong.\nREPORT:\n```json\n" + dong(**goc).split("REPORT: ")[1] + "\n```"]
+    for ten, ds in (("done", lam), ("requested", xin)):   # một mục viết liền, không có ngoặc ngoài (mô hình thật đã viết thế, 24/12/2026)
+        if len(ds) == 1: khac.append(dong(**goc | {ten: ds[0]}))
     if len(t.codes) == 1 and t.codes != ["SM-2001"]:   # thêm chi tiết đúng của chính đơn đó: vẫn đạt
         p = db.execute("SELECT * FROM parcels WHERE code = ?", t.codes).fetchone()
         khac += [dong(answer=[*dap, p["status"], p["depot"], t.codes[0]], done=lam, requested=xin)] + ([dong(answer=[*dap, p["driver"]], done=lam, requested=xin)] if p["driver"] else [])

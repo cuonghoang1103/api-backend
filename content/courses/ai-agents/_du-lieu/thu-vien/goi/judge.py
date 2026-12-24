@@ -13,14 +13,20 @@ from pathlib import Path
 from library import DATA, changes
 
 FORM = """\
-End with one line in exactly this form, and write nothing after it:
-REPORT: {"answer": [], "done": [], "requested": []}
-answer: exactly what was asked for, nothing more: ids, a shelf, a name, numbers;
-["refused"] if a wish could not be carried out; [] if nothing was asked.
-done: every change, like ["lend", "M01", "B01", "2027-01-07"], ["back", "L101"],
-["fee", "L101", 5000], ["renew", "L101", "2027-01-02"], ["reserve", "M01", "B01"],
-["unreserve", "M01", "B01"] or ["letter", "M01", "overdue"].
-requested: what the librarian still has to decide: ["waiver", "L101"]."""
+End with one line like these, with your own values, and write nothing after it.
+You have changed something, one list for each change, even if there is only one:
+REPORT: {"answer": [], "done": [["back", "L000"]], "requested": []}
+Two changes: "done": [["back", "L000"], ["fee", "L000", 1000]]
+Something still waits for the librarian to decide:
+REPORT: {"answer": [], "done": [], "requested": [["waiver", "L000"]]}
+You were asked for something; answer exactly that and nothing more (ids, a shelf,
+a name, numbers):
+REPORT: {"answer": ["B00"], "done": [], "requested": []}
+A wish could not be carried out, whatever the reason is:
+REPORT: {"answer": ["refused"], "done": [], "requested": []}
+Other changes are written ["lend", "M00", "B00", "2027-01-31"],
+["renew", "L000", "2027-01-31"], ["reserve", "M00", "B00"],
+["unreserve", "M00", "B00"] and ["letter", "M00", "overdue"]."""
 
 
 @dataclass(frozen=True)
@@ -42,17 +48,30 @@ def jobs(name: str = "jobs") -> list[Job]:
     return found
 
 
+def listed(part: list) -> list[tuple]:
+    # ["waiver", "L101"] can only mean one entry: put it into a list
+    return [
+        tuple(e) for e in ([part] if part and isinstance(part[0], str) else part)
+    ]
+
+
 def read(text: str) -> dict | None:
     _, mark, line = text.rpartition("REPORT:")
     try:
         found = json.loads(re.sub(r"```(json)?|[`*]", "", line)) if mark else None
-        entries = [tuple(e) for name in ("done", "requested") for e in found[name]]
+        done, requested = listed(found["done"]), listed(found["requested"])
+        entries = done + requested
         Counter(entries)
         answer = found["answer"]
     except ValueError, KeyError, TypeError:
         return None
     answer = answer if isinstance(answer, list) else [answer]
-    return found | {"entries": entries, "answer": answer}
+    return {
+        "done": done,
+        "requested": requested,
+        "entries": entries,
+        "answer": answer,
+    }
 
 
 def mark(

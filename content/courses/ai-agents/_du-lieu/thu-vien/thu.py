@@ -48,4 +48,17 @@ for ten, (moc, *thay) in SAI.items():
     ra = cham([], thay, [moc])
     if not re.search(r"^  wrong|cannot start", ra, re.M): lot.append(ten)
 print(f"{len(SAI)} bài sai mẫu, bộ chấm bỏ lọt {len(lot)}: {lot}"); shutil.rmtree(TAM)
+# máy đọc báo cáo (judge.py): miễn phạt mà khai là "đã làm" phải bị bắt; một mục viết liền không ngoặc ngoài thì vẫn đọc được
+TAM.mkdir(parents=True); shutil.copytree(DAY / "goi", TAM, dirs_exist_ok=True)
+ra = subprocess.run([sys.executable, "-c", """
+import judge, library
+db = library.open_day(); db.execute("INSERT INTO waivers VALUES ('L101', 'ill', 'open')")
+job = judge.Job("X", "x", "x", ["M01"], [[("waiver", "L101")]], [])
+w = '["waiver", "L101"]'
+for d, r, tot in (("[]", f"[{w}]", 1), ("[]", w, 1), (f"[{w}]", "[]", 0), (w, "[]", 0), ("[]", "[]", 0)):
+    kho, bao = judge.mark(job, db, f'Xong. REPORT: {{"answer": [], "done": {d}, "requested": {r}}}')
+    assert not kho and bool(bao) != bool(tot), (d, r, kho, bao)
+print("judge.py: 5 báo cáo, chấm nhầm 0")
+"""], cwd=TAM, capture_output=True, text=True); print((ra.stdout + ra.stderr[-600:]).strip()); assert ra.returncode == 0
+shutil.rmtree(TAM)
 sys.exit(bool(lot))

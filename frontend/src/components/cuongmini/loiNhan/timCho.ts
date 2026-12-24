@@ -15,10 +15,11 @@ export function trong(l: number, t: number, w: number, h: number): boolean {
   return true;
 }
 export interface Cho { x: number; y: number; /** đuôi bong bóng: ở cạnh phải chỉ sang robot, hay cạnh dưới chỉ xuống */ duoi: 'phai' | 'day' }
+/** chừa ra quanh bong bóng để không dính sát dòng chữ bên cạnh */ const LE = 7;
 /** Ưu tiên trên đầu, rồi bên trái ngang đầu, rồi bên trái ngang chân. */
 export function timCho(o: DOMRect, w: number, h: number): Cho | null {
   const p = Math.min(o.right, window.innerWidth - 8);
-  for (const c of [{ x: p - w, y: o.top - h - 8, duoi: 'day' }, { x: o.left - w - 8, y: o.top - 2, duoi: 'phai' }, { x: o.left - w - 8, y: o.bottom - h - 6, duoi: 'phai' }] as const) if (trong(c.x, c.y, w, h)) return c;
+  for (const c of [{ x: p - w, y: o.top - h - 8, duoi: 'day' }, { x: o.left - w - 8, y: o.top - 2, duoi: 'phai' }, { x: o.left - w - 8, y: o.bottom - h - 6, duoi: 'phai' }] as const) if ((c.duoi === 'day' ? trong(c.x - LE, c.y - LE, w + LE + 2, h + LE) : trong(c.x - LE, c.y - LE, w + LE, h + LE * 2))) return c;
   return null;
 }
 /** Chỗ đặt khi người dùng đã bấm xin nghe (không cần tránh chữ nữa), miễn nằm trọn trong màn hình và không che robot. */

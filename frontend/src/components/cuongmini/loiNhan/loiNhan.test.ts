@@ -7,7 +7,7 @@ import { CUA_MIENG, KHO_CHUNG } from './khoChung';
 import { KHO_GIO } from './khoGio';
 import { KHO_LE } from './khoLe';
 import { KHO, cauHoi, chonLoi, gioHomNay, leHomNay, maCau, muaThi, nhomDuoc, nhomTrang, thuHomNay, type TenNhom, type TinhHinh } from './luat';
-import { CACH_NHAU, MOI_PHIEN, NHO_CAU, RANH, VANG_MAT, trangCam, vuong, type Canh } from './nhip';
+import { CACH_NHAU, MOI_PHIEN, NHO_CAU, RANH, VANG_MAT, boNgon, trangCam, vuong, type Canh } from './nhip';
 
 const moi = Object.entries(KHO).flatMap(([n, x]) => x.cau.map((c, i) => ({ id: maCau(n as TenNhom, i), n: n as TenNhom, c })));
 const VIET = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
@@ -70,4 +70,10 @@ it('câu cửa miệng có lặp, chỉ một lần trong ba lời nhắn', () =
 it('chỉ có chữ, không phát tiếng, không hỏi vòng, tôn trọng giảm chuyển động', () => {
   const doc = (f: string) => fs.readFileSync(new URL(`./${f}`, import.meta.url), 'utf8'); const canh = doc('CanhLoiNhan.tsx'); const bong = doc('BongLoiNhan.tsx'); assert.doesNotMatch(canh + bong, /new Audio|speechSynthesis|setInterval|requestAnimationFrame/); assert.match(bong, /prefers-reduced-motion/); assert.match(canh, /import\('\.\/BongLoiNhan'\)/); assert.doesNotMatch(canh + doc('nhip.ts'), /from '\.\/(?:luat|kho\w+)'/); assert.doesNotMatch(doc('loiNhan.module.css'), /infinite/);
   const fab = doc('../../chat/FloatingAIAssistant.tsx'); assert.match(fab, /<CanhLoiNhan/); assert.doesNotMatch(fab, /IDLE_MESSAGES|setShowTooltip/);
+});
+it('ngôn ngữ lấy từ đúng nguồn của trang, đổi giữa chừng thì đổi theo; /vi/… là cùng một trang', () => {
+  const canh = fs.readFileSync(new URL('./CanhLoiNhan.tsx', import.meta.url), 'utf8'); const bong = fs.readFileSync(new URL('./BongLoiNhan.tsx', import.meta.url), 'utf8');
+  assert.match(canh, /en = useLocaleContext\(\)\.locale === 'en'/); assert.match(canh, /<BongLoiNhan [^>]*en=\{en\}/); assert.match(bong, /useLayoutEffect\([^]*?\[dat, en\]\)/); assert.doesNotMatch(bong, /useState\(en|useRef\(en|document\.cookie/); // không giữ lại ngôn ngữ lúc mở
+  assert.match(bong, /loi\.cau\[k\]/); assert.match(bong, /loi\.dan\[k\]/);
+  assert.deepEqual(['/vi/courses/git/giao-trinh/a', '/vi', '/viec', '/', '/courses'].map(boNgon), ['/courses/git/giao-trinh/a', '/', '/viec', '/', '/courses']);
 });

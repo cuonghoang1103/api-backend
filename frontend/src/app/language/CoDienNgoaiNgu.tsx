@@ -41,7 +41,7 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
             </div>
           </div>
           <div ref={cho} className={s.cuongMini}>
-            <button type="button" data-cm-sanh onClick={() => cm.noi('bam')} aria-label={c.bamRobot} title={c.bamRobot}><CuongMiniRobot size={132} mood={cm.dangNoi ? cm.cau?.mat ?? 'vui' : 'thuong'} /></button>
+            <button type="button" data-cm-sanh onClick={() => cm.noiRanh('en')} aria-label={c.bamRobot} title={c.bamRobot}><CuongMiniRobot size={132} mood={cm.dangNoi ? cm.cau?.mat ?? 'vui' : 'thuong'} /></button>
             <LoiCuongMini cau={cm.cau} nn={nn} tat={cm.tat} onLoa={cm.doiLoa} onHoi={hoi} />
           </div>
         </header>

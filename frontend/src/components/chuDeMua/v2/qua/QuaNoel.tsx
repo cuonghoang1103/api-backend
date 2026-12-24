@@ -32,7 +32,7 @@ const Hinh = ({ k, nap }: { k: number; nap?: boolean }) => <svg viewBox={`${KHUN
 /** Vệt sao nhỏ theo sau hộp quà: gắn một lần, sau đó chỉ đổi transform và opacity theo đồng hồ chung. Trả hàm đặt sao ở giây `t`, và hàm dọn. */
 const SO_SAO = 9, SONG_SAO = 0.85;
 function vetSao(goc: HTMLElement, d: Duong) {
-  const lop = document.createElement('span'); lop.setAttribute('aria-hidden', 'true'); lop.innerHTML = `<span class="${s.sao}">${SAO}</span>`.repeat(SO_SAO); goc.prepend(lop);
+  const lop = document.createElement('span'); lop.setAttribute('aria-hidden', 'true'); lop.innerHTML = `<span class="${s.sao}" style="opacity:0">${SAO}</span>`.repeat(SO_SAO); goc.prepend(lop);
   const ds = [...lop.children].map((e, i) => { const luc = (d.T * i) / (SO_SAO + 0.5) + 0.03, p = d.tai(luc); return { e: e as HTMLElement, luc, x: p.x - 7.5 + [-9, 7, -2][i % 3], y: p.y - 20, k: 0.7 + ((i * 2) % 3) * 0.28, xong: false }; });
   return { dat: (t: number) => { let con = false; for (const o of ds) { if (o.xong) continue; con = true; const u = (t - o.luc) / SONG_SAO; if (u < 0) continue; if (u >= 1) { o.xong = true; o.e.style.opacity = '0'; continue; } const v = u < 0.25 ? u / 0.25 : 1 - (u - 0.25) / 0.75; o.e.style.opacity = (0.95 * v).toFixed(2); o.e.style.transform = `translate(${o.x.toFixed(1)}px, ${(o.y + 15 * Math.max(0, u - 0.25)).toFixed(1)}px) scale(${(o.k * (0.3 + 0.7 * v)).toFixed(2)}) rotate(${Math.round(50 * u)}deg)`; } return con; }, don: () => lop.remove() };
 }
@@ -56,7 +56,7 @@ export default function QuaNoel({ xe, en, toi, tinh, giu }: { /** khác 0 = xe �
   /** Robot bước ngang: đi đều từ chỗ đang đứng. */
   const cho0 = useRef(0), sao = useRef<(() => void) | null>(null);
   const buocNgang = useCallback((x: number, ms: number) => { const tu = cho0.current, dau = performance.now(); if (Math.abs(x - tu) < 0.1) return; nhich('di', (nay) => { const u = ms ? Math.min(1, (nay - dau) / ms) : 1; cho0.current = tu + (x - tu) * u; if (diRef.current) diRef.current.style.transform = u >= 1 && !x ? '' : `translateX(${((cho0.current * (choRef.current?.rong ?? 84)) / 168).toFixed(1)}px)`; return u < 1; }); }, [nhich]);
-  const chay = useCallback((ds: readonly Buoc[], xong?: () => void) => { window.clearTimeout(day.current); let i = 0; const buoc = () => { if (i >= ds.length) { xong?.(); return; } const [ten, ms, dung, x = 0] = ds[i]; i += 1; setB({ ten, ms }); buocNgang(x, ms); day.current = window.setTimeout(buoc, nhip.current?.gan(ms + dung) ?? ms + dung); }; buoc(); }, [vach, buocNgang]);
+  const chay = useCallback((ds: readonly Buoc[], xong?: () => void) => { window.clearTimeout(day.current); let i = 0; const buoc = () => { if (i >= ds.length) { xong?.(); return; } const [ten, ms, dung, x = 0] = ds[i]; i += 1; setB({ ten, ms }); buocNgang(x, ms); day.current = window.setTimeout(buoc, nhip.current?.gan(ms + dung) ?? ms + dung); }; buoc(); }, [buocNgang]);
 
   /** Trả lại robot thật và sân khấu. */
   const doi = useCallback((v: boolean) => { for (const t of ['data-dang-tro', 'data-nhan-qua']) choRef.current?.nut.toggleAttribute(t, v); giu(v); }, [giu]), tra = useCallback(() => doi(false), [doi]);

@@ -40,6 +40,9 @@ export function huongNhin(dx: number, dy: number): [number, number] {
 
 const giam = () => typeof window === 'undefined' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 let dangDien: object | null = null;
+/** Mượn sân khấu cho một cảnh ngoài lịch (khách ghé chơi): chỉ được khi không ai đang diễn và trang không cuộn. Diễn xong phải trả. */
+export function muonSan(chu: object): boolean { if (dangDien || dangCuon()) return false; dangDien = chu; return true; }
+export function traSan(chu: object): void { if (dangDien === chu) dangDien = null; }
 const thay = new WeakMap<Element, (co: boolean) => void>(); let io: IntersectionObserver | null = null;
 const mat = new Set<HTMLElement>(); let raf = 0; let cx = 0; let cy = 0;
 const capNhat = () => {

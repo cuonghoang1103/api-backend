@@ -93,7 +93,7 @@ export default function ManNoiBat({ c }: { c: BoChuTC }) {
         <span className="relative block aspect-video overflow-hidden rounded-ct-md bg-ct-surface-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`${ANH}/lang-pixel-352.webp`}
+            src={`${ANH}/lang-pixel-2412.webp`}
             alt={nb.lang.alt}
             width={352}
             height={198}

@@ -2,9 +2,9 @@
 .cmb-canh { position: relative; display: block; pointer-events: none; }
 .cmb-canh > * { position: absolute; left: 0; bottom: 0; } .cmb-canh svg { display: block; overflow: visible; }
 .cmb-canh > .cmb-do { transform-origin: 0 0; left: 0; top: 0; bottom: auto; }
-.cmb-sang { animation: cmb-sang .42s ease-out both; } @keyframes cmb-sang { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.5); } }
-.cmb-ngang { display: block; animation: cmb-ngang .34s linear both; } @keyframes cmb-ngang { from { transform: none; } to { transform: translateX(var(--cmb-x)); } }
-.cmb-doc { display: block; animation: cmb-doc .34s both; } @keyframes cmb-doc { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .5, 1); } 45% { transform: translateY(var(--cmb-dinh)); animation-timing-function: cubic-bezier(.5, 0, .8, .5); } 100% { transform: translateY(var(--cmb-y)); } }
+.cmb-sang { animation: cmb-sang .42s steps(8) both; } @keyframes cmb-sang { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.5); } }
+.cmb-ngang { display: block; animation: cmb-ngang .34s steps(11) both; } @keyframes cmb-ngang { from { transform: none; } to { transform: translateX(var(--cmb-x)); } }
+.cmb-doc { display: block; animation: cmb-doc .34s both; } @keyframes cmb-doc { 0% { transform: none; animation-timing-function: steps(5); } 45% { transform: translateY(var(--cmb-dinh)); animation-timing-function: steps(6); } 100% { transform: translateY(var(--cmb-y)); } }
 .cmb-lua i { position: absolute; left: 0; top: 0; animation: cmb-lua .9s steps(1) 12 both; } .cmb-lua i + i { animation-delay: .45s; opacity: 0; } @keyframes cmb-lua { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
-.cmb-not { animation: cmb-not 1.5s ease-out both; } @keyframes cmb-not { 0% { opacity: 0; transform: translateY(10px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+.cmb-not { animation: cmb-not 1.5s steps(6) both; } @keyframes cmb-not { 0% { opacity: 0; transform: translateY(10px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
 @media (prefers-reduced-motion: reduce) { .cmb-sang, .cmb-ngang, .cmb-doc, .cmb-not { display: none; } .cmb-lua i { animation: none; } }

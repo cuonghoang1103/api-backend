@@ -5,6 +5,27 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Toàn web — cuộn thì tuyết rơi biến mất, dừng mới hiện lại (WEB-60)
+- **Triệu chứng:** ở / và /courses, vừa cuộn là các bông tuyết đang rơi mất hẳn.
+- **Nguyên nhân:** bản vá `802057899` giấu cả lớp bông khi cuộn, vì tấm vẽ kín màn chồng lên trang đang trượt bắt card đồ hoạ trộn lại cả màn ở mỗi khung.
+- **Cách sửa:** `chuDeMua/v2/bongCuon.ts`: lúc bắt đầu cuộn, luồng vẽ gửi vị trí từng bông, 40 mẩu nhỏ dựng sẵn nhận chỗ và rơi tiếp bằng hẹn giờ 12 lần một giây; ngừng cuộn thì trả vị trí về.
+- **Ảnh hưởng:** mọi trang có tuyết. CPU chậm 4 lần ở /courses: khung trên 25 ms là 1,98%, lúc tắt hiệu ứng 1,54%.
+- **Bài học:** thứ tốn không phải là số bông mà là hoạt ảnh chạy suốt lúc cuộn (mỗi khung từ 11,0 lên 13,9 ms). Bỏ hẳn thứ người dùng dặn giữ thì phải hỏi, không được tự làm.
+
+### 24/12/2026 — Toàn web — đứng yên vẫn tốn hơn mốc, do hoạt hình đang chờ `delay` (CHODELAY2412)
+- **Triệu chứng:** lượt 22 trên web thật, đứng yên thêm 1,51 điểm ở trang chủ (mốc 1,5), chậm 6 lần thì 9,07 (mốc 8).
+- **Nguyên nhân:** `chuDeMua/v2/TroTrenNut.tsx` đặt `delay` cho vết tuyết vỡ và để đường bay chạy mượt; suốt lúc bay lẫn lúc CHỜ, trình duyệt tính lại kiểu tới 120 lần một giây. Xe tuần lộc bay mượt chồng lên lúc robot đang diễn cũng vậy.
+- **Cách sửa:** hẹn giờ bằng `setTimeout` rồi mới gọi `animate`; đường bay và xe đi theo bước (36 và 12 hình một giây); xe mượn sân khấu của robot nên hai thứ không diễn cùng lúc. Các nhân vật nhỏ nhích theo cùng một vạch thời gian (`RobotKhop.tsx`), nên nhiều người đổi hình trong một khung.
+- **Ảnh hưởng:** mọi trang có robot, mùa Noel.
+- **Bài học:** hoạt hình đang chờ `delay` không vẽ gì nhưng vẫn tốn; muốn nằm im thật thì đừng tạo hoạt hình trước.
+
+### 24/12/2026 — Trang chủ — điện thoại: cửa sổ mã của Code Buddy bị cắt mép phải (MALANG2412)
+- **Triệu chứng:** màn 390 px, khung mã ở làng pixel mất một phần bên phải.
+- **Nguyên nhân:** `AgentScene.tsx` tính chỗ đặt theo bề rộng 300 px trong khi `ui-v2.css` cho khung rộng 330 px.
+- **Cách sửa:** hai nơi cùng một số (318 px, và không quá bề rộng màn trừ 72).
+- **Ảnh hưởng:** ai xem trang chủ bằng điện thoại.
+- **Bài học:** số đo dùng ở cả JS lẫn CSS phải sửa cùng lúc và ghi rõ chỗ kia.
+
 ### 24/12/2026 — Code Lab — lời đề tự mâu thuẫn, ví dụ mới viết lệch với mã mẫu (DEMAUTHUAN2412)
 - **Triệu chứng:** 16 đề chỉ có trong CSDL có lời đề nói hai điều trái nhau hoặc thiếu công thức. Đối chiếu tiếp thì chín đề vừa có ví dụ viết lại ở LOIMAY2412 còn lệch hoặc chưa rõ so với gợi ý và mã mẫu của chính đề đó.
 - **Nguyên nhân:** lần trước chỉ đọc lời đề và ví dụ, không đọc gợi ý và mã mẫu, trong khi mã mẫu mới cho biết lời giải hiểu đề thế nào (hệ số Uncharted 2, giới hạn nhân cả trường con, dòng số lệnh n…).

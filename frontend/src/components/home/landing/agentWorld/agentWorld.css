@@ -372,156 +372,18 @@ html[data-mua='dong'] .aw-c-snow { display: inline; }
 .aw-hit:focus-visible { outline: none; }
 .aw-hit:focus-visible .aw-name { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
-.aw-shadow {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: -2px;
-  height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, oklch(10% 0.03 290 / 0.42), transparent);
-}
 .aw-flip,
 .aw-body {
   position: absolute;
   inset: 0;
   display: block;
 }
-.aw-body { transform-origin: 50% 100%; }
-/* Đứng yên: robot KHÔNG "thở" (mỗi phần tử animate là một lớp compositor — đo 10/11). Chỉ CuongMini và Code
-   Buddy giữ nhịp thở; robot sống động nhờ chớp mắt, ăng-ten, đi lại và chào nhau. */
-.aw-agent-buddy .aw-body { animation: aw-idle 3.2s ease-in-out infinite; }
-.aw-agent[data-walk='1'] .aw-body { animation: aw-walk 0.42s ease-in-out infinite alternate; }
-@keyframes aw-idle {
-  0%, 100% { transform: scale(1, 1); }
-  50% { transform: scale(1.02, 0.98); }
-}
-@keyframes aw-walk {
-  0% { transform: translateY(0) rotate(-2deg); }
-  100% { transform: translateY(-3px) rotate(2deg); }
-}
-.aw-sprite { display: block; width: 100%; height: 100%; overflow: visible; }
-
-/* Bộ phận chuyển động trong SVG */
-.aw-eyes { transform-box: fill-box; transform-origin: center; animation: aw-blink 4.6s infinite; }
-.aw-agent-tutor .aw-eyes { animation-duration: 5.4s; animation-delay: -1s; }
-.aw-agent-reviewer .aw-eyes { animation-duration: 3.9s; animation-delay: -2s; }
-.aw-agent-builder .aw-eyes { animation-duration: 5s; animation-delay: -3s; }
-.aw-agent-translator .aw-eyes { animation-duration: 4.2s; animation-delay: -0.5s; }
-@keyframes aw-blink {
-  0%, 93%, 100% { transform: scaleY(1); }
-  95.5% { transform: scaleY(0.12); }
-}
-.aw-cursor { animation: aw-cursor 1.05s steps(1) infinite; }
-@keyframes aw-cursor { 50% { opacity: 0; } }
-.aw-antenna { animation: aw-wiggle 2.6s ease-in-out infinite; }
-.aw-tassel { animation: aw-wiggle 3s ease-in-out infinite; }
-@keyframes aw-wiggle {
-  0%, 100% { transform: rotate(-7deg); }
-  50% { transform: rotate(7deg); }
-}
-.aw-glow { animation: aw-breathe-glow 1.8s ease-in-out infinite; }
-.aw-blade { transform-box: fill-box; transform-origin: center; animation: aw-blade 0.16s linear infinite; }
-@keyframes aw-blade {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(0.15); }
-}
-.aw-wing { animation: aw-flap 0.6s ease-in-out infinite alternate; }
-.aw-wing-r { animation-delay: -0.3s; }
-@keyframes aw-flap {
-  0% { transform: rotate(-8deg); }
-  100% { transform: rotate(10deg); }
-}
-.aw-tread { animation: aw-tread 0.5s linear infinite; animation-play-state: paused; }
-.aw-agent[data-walk='1'] .aw-tread { animation-play-state: running; }
-@keyframes aw-tread { to { stroke-dashoffset: -10; } }
-.aw-card { animation: aw-wiggle 3.6s ease-in-out infinite; }
-
-/* Researcher bay lơ lửng; Translator nhảy kiểu thạch; Builder lăn bánh (không nhún) */
-.aw-agent-researcher .aw-body { animation: aw-float 2.8s ease-in-out infinite alternate; }
-.aw-agent-researcher[data-walk='1'] .aw-body { animation: aw-float 1.2s ease-in-out infinite alternate; }
-@keyframes aw-float {
-  0% { transform: translateY(-18px) rotate(-3deg); }
-  100% { transform: translateY(-26px) rotate(3deg); }
-}
-.aw-agent-researcher .aw-shadow { left: 28%; right: 28%; opacity: 0.6; }
-.aw-agent-translator[data-walk='1'] .aw-body { animation: aw-hop 0.5s ease-in-out infinite; }
-@keyframes aw-hop {
-  0%, 100% { transform: translateY(0) scale(1.08, 0.9); }
-  45% { transform: translateY(-9px) scale(0.94, 1.07); }
-}
-.aw-agent-builder[data-walk='1'] .aw-body { animation: aw-rumble 0.2s linear infinite alternate; }
-@keyframes aw-rumble {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-1px); }
-}
-
-/* CuongMini: nhún như bánh mochi, đèn lồng đung đưa */
-.aw-panda { position: absolute; inset: 0; display: block; }
-.aw-panda-svg { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
-.aw-panda .cmp-eyes { transform-box: fill-box; transform-origin: center; animation: aw-blink 4.4s infinite; }
-.aw-agent-panda .aw-body { animation: aw-mochi 2.6s ease-in-out infinite; }
-.aw-agent-panda[data-walk='1'] .aw-body { animation: aw-hop 0.46s ease-in-out infinite; }
-@keyframes aw-mochi {
-  0%, 100% { transform: scale(1, 1); }
-  50% { transform: scale(1.04, 0.96); }
-}
-.aw-lantern {
-  position: absolute;
-  right: -14%;
-  bottom: 8%;
-  width: 26%;
-  transform-origin: 50% 0;
-  animation: aw-wiggle 2.4s ease-in-out infinite;
-}
-.aw-lantern-core { animation: aw-breathe-glow 1.4s ease-in-out infinite; }
-.aw-agent-panda .aw-shadow { left: 20%; right: 20%; }
-
-/* Vẫy tay khi được chạm */
-.aw-arm-wave { transform-box: view-box; }
-.aw-waving .aw-arm-wave { animation: aw-wave 1.3s ease-in-out; }
-@keyframes aw-wave {
-  0%, 100% { transform: rotate(0); }
-  15% { transform: rotate(-55deg); }
-  35% { transform: rotate(-25deg); }
-  55% { transform: rotate(-60deg); }
-  75% { transform: rotate(-28deg); }
-}
-.aw-waving .aw-body,
-.aw-agent-panda.aw-waving .aw-body { animation: aw-happy 0.65s ease-in-out 2; }
-@keyframes aw-happy {
-  0%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-8px) scale(0.97, 1.04); }
-}
-.aw-agent-researcher.aw-waving .aw-body { animation: aw-float 0.3s ease-in-out 4 alternate; }
-
-/* Chữ A/あ/文 bay quanh Translator */
-.aw-chip {
-  position: absolute;
-  top: -14px;
-  right: -12px;
-  width: 22px;
-  height: 18px;
-  border-radius: 6px;
-  background: var(--aw-label-bg);
-  color: #0f7a5a;
-  font: 700 11px/18px system-ui, sans-serif;
-  text-align: center;
-  box-shadow: 0 1px 0 oklch(0% 0 0 / 0.12);
-  animation: aw-float-chip 3s ease-in-out infinite;
-}
-html.theme-dark .aw-chip { color: #6ee7b7; }
-.aw-chip i { position: absolute; inset: 0; font-style: normal; opacity: 0; animation: aw-chip 4.5s infinite; }
-.aw-chip i:nth-child(2) { animation-delay: 1.5s; }
-.aw-chip i:nth-child(3) { animation-delay: 3s; }
-@keyframes aw-chip {
-  0%, 33% { opacity: 1; }
-  36%, 100% { opacity: 0; }
-}
-@keyframes aw-float-chip {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
+/* Hình nhân vật vẽ trong khung 168, chân cách đáy 9: đặt giữa, chân chạm đất. Mọi cử động nằm ở components/cuongmini (RobotKhop), CSS không lắc thêm. */
+.aw-body > .cmr { position: absolute; left: 50%; bottom: calc(var(--sz) * -0.06); translate: -50% 0; }
+/* Cú máy của Researcher bay là là trên đất */
+.aw-agent-researcher .aw-body { transform: translateY(-12px); }
+.aw-scene[data-narrow] .aw-agent-researcher .aw-body { transform: translateY(-8px); }
+.aw-do { position: absolute !important; z-index: 8; }
 
 /* Nhãn tên */
 .aw-name {
@@ -545,7 +407,7 @@ html.theme-dark .aw-chip { color: #6ee7b7; }
 }
 .aw-agent-panda .aw-name { font-weight: 700; }
 .aw-agent[data-lane='1'] .aw-name { top: auto; bottom: calc(100% + 4px); opacity: 0.88; }
-.aw-agent-researcher .aw-name { bottom: calc(100% + 26px); }
+.aw-agent-researcher .aw-name { bottom: calc(100% + 16px); }
 .aw-agent[data-open] .aw-name,
 .aw-hit:hover .aw-name { color: var(--accent); }
 .aw-agent[data-lane='1'][data-open] .aw-name { opacity: 0; }
@@ -569,7 +431,7 @@ html.theme-dark .aw-chip { color: #6ee7b7; }
 }
 .aw-emote[data-on='1'] { opacity: 1; transform: translate(-50%, 0) scale(1); }
 .aw-agent[data-lane='1'] .aw-emote { bottom: calc(100% + 26px); }
-.aw-agent-researcher .aw-emote { bottom: calc(100% + 48px); }
+.aw-agent-researcher .aw-emote { bottom: calc(100% + 38px); }
 
 /* Bong bóng thoại */
 .aw-bubble {
@@ -589,7 +451,7 @@ html.theme-dark .aw-chip { color: #6ee7b7; }
   animation: aw-bubble-in 0.32s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 .aw-agent[data-lane='1'] .aw-bubble { bottom: calc(100% + 26px); }
-.aw-agent-researcher .aw-bubble { bottom: calc(100% + 46px); }
+.aw-agent-researcher .aw-bubble { bottom: calc(100% + 36px); }
 .aw-bubble::after {
   content: '';
   position: absolute;
@@ -702,38 +564,9 @@ html.reduce-motion .aw-shoot { display: none; }
 }
 html.reduce-motion .aw-flame-b { display: none; }
 
-/* ─── Code Buddy (pixel thật, ngồi gõ laptop) — màu riêng của nhân vật, không đổi theo theme ─── */
-.aw-c-bud-a { fill: #ffb547; }
-.aw-c-bud-l { fill: #ffd27a; }
-.aw-c-bud-d { fill: #d9822b; }
-.aw-c-bud-b { fill: #fff1d6; }
-.aw-c-bud-g { fill: #fff6b0; }
-.aw-c-bud-eye { fill: #2a1a10; }
-.aw-c-bud-glint { fill: #ffffff; }
-.aw-c-bud-ink { fill: #7a3d12; }
-.aw-c-bud-p { fill: #ff8fa3; }
-.aw-c-lap-f { fill: #3b3552; }
-.aw-c-lap-s { fill: #141225; }
-.aw-c-lap-m { fill: #8f88ad; }
-.aw-c-lap-M { fill: #5d5778; }
-.aw-buddy { overflow: hidden; }
-.aw-bud-blink { transform-box: fill-box; transform-origin: center; animation: aw-blink 3.8s infinite; }
-.aw-bud-code { animation: aw-bud-scroll 4s steps(8) infinite; }
-@keyframes aw-bud-scroll { to { transform: translateY(-6px); } }
-.aw-bud-hand-a { animation: aw-frame-a 0.26s steps(1) infinite; }
-.aw-bud-hand-b { animation: aw-frame-b 0.26s steps(1) infinite; }
-.aw-bud-shine { animation: aw-breathe-glow 2.2s ease-in-out infinite; }
-.aw-c-bud-g { animation: aw-breathe-glow 1.6s ease-in-out infinite; }
-.aw-agent-buddy .aw-body { animation-duration: 2.4s; }
-.aw-agent-buddy .aw-shadow { left: 6%; right: 30%; }
-.aw-agent-buddy .aw-emote { bottom: 72%; left: 34%; color: #15803d; }
+/* ─── Code Buddy ─── */
+.aw-agent-buddy .aw-emote { color: #15803d; }
 html.theme-dark .aw-agent-buddy .aw-emote { color: #86efac; }
-.aw-agent-buddy .aw-bubble { bottom: calc(72% + 12px); }
-.aw-agent-buddy.aw-waving .aw-body { animation: aw-happy 0.5s ease-in-out 3; }
-@media (prefers-reduced-motion: reduce) {
-  .aw-bud-hand-b { display: none; }
-}
-html.reduce-motion .aw-bud-hand-b { display: none; }
 .aw-credit { margin-top: 0.9rem; color: var(--text-muted); font-size: 0.72rem; }
 
 /* ─── Bong bóng code của Code Buddy: editor tí hon tự gõ Python ─── */
@@ -770,7 +603,7 @@ html.theme-dark .aw-section {
 .aw-code {
   --aw-lh: 16.5px;
   position: absolute;
-  bottom: calc(72% + 16px);
+  bottom: calc(100% + 36px);
   left: 50%;
   z-index: 1;
   width: 340px;

@@ -93,6 +93,8 @@ export interface UserPreferences {
     hienTroLy: boolean;
     /** Hiệu ứng khung ảnh + tên của CHÍNH người này (Pro, giảng viên, quản trị). Tắt ⇒ người khác thấy bản đứng yên. */
     hieuUngTen: boolean;
+    /** Bong bóng lời nhắn trên đầu CuongMini. Mặc định BẬT. */
+    loiNhan: boolean;
   };
   /** Academy onboarding: which FPTU major (and, for SE, which combo) the
    *  student picked, so /academy can show their own curriculum first.
@@ -224,6 +226,7 @@ export function defaultPreferences(): UserPreferences {
          "thiếu" là tắt thì bản cập nhật làm trợ lý biến mất với tất cả họ. */
       hienTroLy: true,
       hieuUngTen: true,
+      loiNhan: true,
     },
     academy: {
       isStudent: null,
@@ -327,6 +330,7 @@ export function sanitize(input: unknown, base: UserPreferences): UserPreferences
     if ('reduceMotion' in u) out.ui.reduceMotion = asBool(u.reduceMotion, out.ui.reduceMotion);
     if ('hienTroLy' in u) out.ui.hienTroLy = asBool(u.hienTroLy, out.ui.hienTroLy);
     if ('hieuUngTen' in u) out.ui.hieuUngTen = asBool(u.hieuUngTen, out.ui.hieuUngTen);
+    if ('loiNhan' in u) out.ui.loiNhan = asBool(u.loiNhan, out.ui.loiNhan);
   }
 
   if (src.academy && typeof src.academy === 'object') {

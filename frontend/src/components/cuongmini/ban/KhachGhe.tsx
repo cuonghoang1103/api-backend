@@ -29,7 +29,7 @@ export default function KhachGhe({ duong }: { duong: string }) {
   useEffect(() => {
     let cuoi = performance.now(); const cham = () => { cuoi = performance.now(); }; const P = { passive: true } as const; for (const l of ['pointermove', 'pointerdown', 'keydown', 'wheel'] as const) window.addEventListener(l, cham, P);
     const h = window.setInterval(() => {
-      const nay = performance.now(); const nut = document.querySelector('.ai-robot-fab .cmr-fab'); if (!nut) return;
+      const nay = performance.now(); const nut = document.querySelector('.ai-robot-fab .cmr-fab'); if (!nut || document.querySelector('[data-loi-nhan]')) return; // đang nói thì chưa mời khách
       if (!nenMoi({ em: trangEm(duong), rong: window.innerWidth, mucDu: docMuc() === 'du', giam: !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion'), ban: banRef.current, cuon: dangCuon(), an: document.hidden, tuoi: nay - mo, tuLanTruoc: lanTruoc === null ? null : nay - lanTruoc, daGhe, yen: nay - cuoi, ranh: !nut.querySelector('[data-viec]') })) return;
       const ai = khachCua(duong, daGhe); const tro = troKhach(daGhe, document.documentElement.dataset.mua === 'dong'); if (!choTrong(nut, rongCan(tro)) || !muonSan(chu.current)) return; daGhe += 1; lanTruoc = nay; datKhach({ ai, tro, nut });
     }, 10_000);

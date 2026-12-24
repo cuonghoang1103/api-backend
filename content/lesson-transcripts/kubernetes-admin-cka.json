@@ -9690,7 +9690,7 @@
         {"t":1623.26,"vi":"Hẹn gặp bạn ở bài 5.3: cấp quyền cho một người dùng thật qua CSR."}
       ]
     },
-    "cka-5-3-nguoi-dung-csr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-03-nguoi-dung-csr-df1222b5.mp4","durationSec":1496.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9eecada4b800a98e","etag":"d10f2f5881c03db12e58a1d973793714","kichThuoc":103876790,"giay":1502,"goc":1797991405000,"noiDung":"fcd8ee7da040d845"},
+    "cka-5-3-nguoi-dung-csr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-03-nguoi-dung-csr-35457f84.mp4","durationSec":1496.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9eecada4b800a98e","etag":"9a78fe067c1952abb8159d6e3b044d41","kichThuoc":111419134,"giay":1502,"goc":1798078816000,"noiDung":"1e533403877ab645"},
       "parts": [
         {"t":0,"den":91.29,"ten":"Ôn bài trước · hôm nay · Bìa · ẩn dụ toà nhà"},
         {"t":91.29,"den":205.85,"ten":"Không có đối tượng User · Bản đồ sáu bước, hai bên"},
@@ -10871,7 +10871,7 @@
         {"t":1590.24,"vi":"Hẹn gặp bạn ở bài sau, bài 6.3: CoreDNS trong cụm, cách tên Service được phân giải thành ClusterIP."}
       ]
     },
-    "cka-6-3-coredns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-03-coredns-6d1a88e4.mp4","durationSec":1647.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a275c43e2f4927d6","etag":"29c765f2577d62f40ea731fb14c68212","kichThuoc":120479718,"giay":1653,"goc":1797985985000,"noiDung":"793a297b05df33bb"},
+    "cka-6-3-coredns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-03-coredns-6d1a88e4.mp4","durationSec":1647.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a275c43e2f4927d6","etag":"29c765f2577d62f40ea731fb14c68212","kichThuoc":120479718,"giay":1653,"noiDung":"793a297b05df33bb"},
       "parts": [
         {"t":0,"den":90.64,"ten":"Ôn bài trước · hôm nay · Tổng đài nội bộ của toà nhà"},
         {"t":90.64,"den":186.33,"ten":"Tên DNS của Service và 5 kiểu bản ghi"},

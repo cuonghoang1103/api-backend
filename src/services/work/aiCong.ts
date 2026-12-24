@@ -26,6 +26,7 @@
  * Không ghi khoá ra log: chỉ ghi mã HTTP / câu lỗi đã có sẵn của adapter (không chứa khoá).
  */
 
+import { danhDauLoiCongAi } from '../llm/loiCongAi.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { AppError } from '../../middleware/errorHandler.js';
 import { MA_LOI_CHAN, biChanCuongMini, cauBiChan } from '../agent/cuongMiniChan.js';
@@ -425,7 +426,7 @@ export async function goiAiCtWork(o: GoiAiCtWorkOpts): Promise<KetQuaAiCtWork> {
     }
   }
   if (chinhHangHong) pt.baoChinhHangHong();
-  throw loiCuoi ?? new AppError('CuongMini đang tạm nghỉ (không cổng AI nào dùng được) — thử lại sau ít phút. / The AI assistant is temporarily unavailable.', 503, 'WORK_AI_UNAVAILABLE');
+  throw danhDauLoiCongAi(loiCuoi) ?? new AppError('CuongMini đang tạm nghỉ (không cổng AI nào dùng được) — thử lại sau ít phút. / The AI assistant is temporarily unavailable.', 503, 'WORK_AI_UNAVAILABLE');
 }
 
 /** Tóm tắt chuỗi đang hiệu lực (cho trang admin / báo lỗi) — KHÔNG kèm khoá. */

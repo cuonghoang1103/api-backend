@@ -300,7 +300,7 @@ export async function chamCauNoi(userId: number, b: { deId?: unknown; buoc?: unk
   const { system, user, cau } = deBaiChamJpd(nho, [{ buoc: 0, text: traLoi, giay }]);
   const raw = await goiChamNoi(userId, system, user);
   const kq = docChamJpd(raw, nho, cau);
-  if (!kq) throw new AppError('Máy chấm đang bận, bạn thử lại sau ít phút nhé.', 503);
+  if (!kq) throw new AppError('Máy chấm đang bận, bạn thử lại sau ít phút nhé.', 503, 'CTL_THI_NOI_AI_LOI');
   const t = kq.tieuChi.find((x) => x.ma === 'cau_1');
   return {
     diem: t?.diem ?? 0, toiDa, nhanXet: t?.nhanXet || kq.nhanXet, ...goc,
@@ -327,7 +327,7 @@ async function chamCauHskk(userId: number, bc: DeNoi['buoc'][number], traLoi: st
   let j: Record<string, unknown> | null = null;
   try { j = a >= 0 && z > a ? JSON.parse(raw.slice(a, z + 1)) as Record<string, unknown> : null; } catch { j = null; }
   const d = Number(j?.diem);
-  if (!j || !Number.isFinite(d)) throw new AppError('Máy chấm đang bận, bạn thử lại sau ít phút nhé.', 503);
+  if (!j || !Number.isFinite(d)) throw new AppError('Máy chấm đang bận, bạn thử lại sau ít phút nhé.', 503, 'CTL_THI_NOI_AI_LOI');
   const s = (x: unknown, n: number) => String(x ?? '').trim().slice(0, n);
   return {
     diem: Math.round(Math.min(100, Math.max(0, d))), toiDa: 100, nhanXet: s(j.nhanXet, 300), mau: bc.mau,

@@ -21,6 +21,7 @@
  * the OpenAI-compatible adapter + per-task routing + PII gating the CV module
  * needs, and logs to its own CvLLMCallLog for a clean cost dashboard.
  */
+import { danhDauLoiCongAi } from '../../llm/loiCongAi.js';
 import { prisma } from '../../../config/database.js';
 import { logger } from '../../../utils/logger.js';
 import { budgetMessage, checkBudget } from '../../llm/budget.js';
@@ -336,7 +337,7 @@ async function goiCv(opts: Parameters<typeof cvLlmComplete>[0]): Promise<LLMResu
       error: lastErr instanceof Error ? lastErr.message : String(lastErr),
     });
     await logCall({ userId: opts.userId, documentId: opts.documentId, task: opts.task, provider: provider.name, model, inputTokens: 0, outputTokens: 0, success: false });
-    throw lastErr;
+    throw danhDauLoiCongAi(lastErr);
   } finally {
     xin.tra();
   }

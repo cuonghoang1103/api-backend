@@ -16,6 +16,7 @@
  * The whole module DEGRADES to STATIC when no key / forced / circuit open — so
  * the product works with the AI turned off (see isAiAvailable()).
  */
+import { danhDauLoiCongAi } from '../../llm/loiCongAi.js';
 import { batDauLuot, DaHuyLuot, datCho, laAdminMien, QuaNhieuLuot, uocToken } from '../../llm/giuCho.js';
 import { prisma } from '../../../config/database.js';
 import { logger } from '../../../utils/logger.js';
@@ -1104,7 +1105,7 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
         if (ep.label === 'cong-agent' && opts.khongLui) {
           // Ném THẲNG (không recordFailure): rambo hỏng không có nghĩa "AI của tính năng này hỏng" — nơi gọi còn cổng khác.
           baoRamboHong({ khoaHong, lyDo: loiChu });
-          throw e;
+          throw danhDauLoiCongAi(e);
         }
         if (ep.label === 'cong-agent' && daRa && !opts.onRestart) {
           // Chữ đã tới tay người đọc mà nơi gọi không xoá nháp được ⇒ giữ phần đã có, không viết lại từ đầu bằng model khác.
@@ -1176,7 +1177,7 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
       purpose, feature: opts.feature ?? null, model, attempts: maxRetries + 1,
       error: lastErr instanceof Error ? lastErr.message : String(lastErr),
     });
-    throw lastErr;
+    throw danhDauLoiCongAi(lastErr);
   } finally {
     xin.tra();
   }

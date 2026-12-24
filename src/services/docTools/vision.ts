@@ -11,6 +11,7 @@
  * `VISION_PURPOSES` nên gateway KHÔNG bao giờ đẩy nó về máy nhà — model ở đó
  * không có mắt và sẽ bịa trơn tru thay vì báo lỗi.
  */
+import { danhDauLoiCongAi } from '../llm/loiCongAi.js';
 import { prisma } from '../../config/database.js';
 import { logger } from '../../utils/logger.js';
 import { budgetMessage, checkBudget } from '../llm/budget.js';
@@ -168,7 +169,7 @@ async function goiAnh(opts: VisionOpts): Promise<VisionResult> {
 
   await ghiLog({ userId: opts.userId, model, inputTokens: 0, outputTokens: 0, success: false, feature: opts.feature });
   logger.warn('docTools: lời gọi có ảnh thất bại', { model, error: lastErr instanceof Error ? lastErr.message : String(lastErr) });
-  throw lastErr instanceof Error ? lastErr : new Error('Gọi model thất bại');
+  throw danhDauLoiCongAi(lastErr instanceof Error ? lastErr : new Error('Gọi model thất bại'));
 }
 
 /** Lượt hỏng ghi 0 token — không bao giờ tính tiền một lời gọi không ra kết quả. */

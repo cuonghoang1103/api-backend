@@ -20,6 +20,7 @@
  * Không ghi khoá ra log.
  */
 
+import { danhDauLoiCongAi } from '../llm/loiCongAi.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { logger } from '../../utils/logger.js';
 import { ghiSoLlm, httpStatusCua, laLoiKhoaCua, llmComplete, type LLMMessage } from '../interview/llm/index.js';
@@ -259,7 +260,7 @@ export async function goiChamThi(o: GoiChamThiOpts): Promise<KetQuaChamThi> {
     const model = modelRamboChamThi(); const r = await pt.goiRambo(o, ep, model);
     if (r.text.trim() && !laCauLoiCong(r.text)) { logger.info('[exam-cham] đã chấm bằng gwai vì các cổng khác hỏng', { model: r.model || model, coAnh: anh, userId: o.userId }); return { ...r, bac: 'rambo' }; }
   } catch (e) { logger.warn('[exam-cham] gwai (bậc cuối) cũng hỏng', { error: ((e as Error).message ?? '').slice(0, 160) }); }
-  throw loiCuoi ?? new AppError('AI chấm bài đang tạm nghỉ (không cổng nào dùng được) — thử lại sau ít phút.', 503, 'EXAM_AI_UNAVAILABLE');
+  throw danhDauLoiCongAi(loiCuoi) ?? new AppError('AI chấm bài đang tạm nghỉ (không cổng nào dùng được) — thử lại sau ít phút.', 503, 'EXAM_AI_UNAVAILABLE');
 }
 
 /** Tóm tắt chuỗi đang hiệu lực (trang admin) — KHÔNG kèm khoá. */

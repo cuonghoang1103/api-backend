@@ -13,7 +13,7 @@ export const errors = {
   staleThing: 'Someone else just changed this {thing}. Reload to see the latest version.',
   staleGeneric: 'Someone else just changed this. Reload to see the latest version.',
   editLocked: 'Editing is locked for this project. Unlock it to make changes.',
-  aiUnavailable: 'AI is unavailable right now. Try again later.',
+  aiUnavailable: 'CuongMini is busy right now. Please try again in a few minutes.',
   aiTokenCap: 'You’ve reached today’s free AI limit. For unlimited CuongMini: upgrade to Pro, or ask your team lead (project lead / project admin / workspace owner) to use Pro — the whole team is then sponsored. Resets at midnight.',
   aiBadOutput: 'The AI returned something we couldn’t use. Try again.',
   agentPaused: 'This AI agent is paused.',

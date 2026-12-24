@@ -80,11 +80,12 @@ const NOUN: Record<string, WKey> = {
   item: 'errors.nItem', question: 'errors.nQuestion',
 };
 
-export interface ErrorShape { status?: number; code?: string; message?: string; network?: boolean }
+export interface ErrorShape { status?: number; code?: string; message?: string; network?: boolean; /** Cổng AI đang hỏng (máy chủ báo). */ aiBan?: boolean }
 
 /** Trả câu đã dịch, hoặc null = giữ câu gốc. */
 export function localizeError(locale: WorkLocale, e: ErrorShape): string | null {
   if (e.network) return translate(locale, 'errors.network');
+  if (e.aiBan) return translate(locale, 'errors.aiUnavailable');
   if (e.status && e.status >= 500) return translate(locale, 'errors.server');
   if (locale === 'en') return null;
   const msg = (e.message ?? '').trim();

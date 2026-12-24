@@ -28,6 +28,7 @@
  * Thống kê trong khối Tóm tắt (số mục, số khối code…) do MÃ đếm, không để
  * model tự đếm — model đếm sai mà nói rất tự tin.
  */
+import { laLoiCongAi } from './llm/loiCongAi.js';
 import { boCuoi } from '../utils/chuTuyenTinh.js';
 import { Lexer, type Token, type Tokens } from 'marked';
 import { AppError, BadRequestError } from '../middleware/errorHandler.js';
@@ -800,7 +801,7 @@ export async function sapXepTrangGhiChu(
   } catch (e) {
     const err = e as { message?: string; statusCode?: number; code?: string };
     // Lỗi có mã 4xx (hết ngân sách…) đi thẳng — câu của nó đã viết cho người đọc.
-    if (err.statusCode && err.statusCode < 500) throw e;
+    if ((err.statusCode && err.statusCode < 500) || laLoiCongAi(e)) throw e; // cổng AI hỏng: errorHandler có câu riêng, không đưa mã lỗi của cổng ra ngoài
     // Còn lại: nói đúng lỗi gì (hết giờ, HTTP mấy), đừng gộp thành một câu cố định.
     // 424 < 500 nên errorHandler không thay câu này bằng "Internal Server Error".
     throw new AppError(`AI chưa sắp xếp được trang: ${String(err.message ?? e).slice(0, 200)}`, 424, 'AI_FAILED');

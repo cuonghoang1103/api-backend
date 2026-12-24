@@ -6152,3 +6152,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm bảng viết tay `TAY` và danh sách `BO_QUA` kèm lý do; `trangSot()` quét thư mục app, trang nào không có chỗ thì `hoiDap.test.ts` đỏ.
 - **Ảnh hưởng:** khung chat mọi trang.
 - **Bài học:** danh sách sinh tự động phải kiểm cả chiều thiếu, không chỉ kiểm nó khớp với nguồn đã đọc.
+
+## 24/12/2026 — Cổng AI hỏng mà người dùng CV thấy "Internal Server Error"
+- **Triệu chứng:** cổng AI trục trặc thì CV, chấm bài, công cụ đọc ảnh hiện "Internal Server Error" như web sập; vài khung chảy chữ thì ngược lại, đưa nguyên câu lỗi kỹ thuật của cổng ra màn hình.
+- **Nguyên nhân:** `errorHandler.ts` che mọi lỗi 5xx, không phân biệt được lỗi nào là do cổng AI; các tuyến SSE gửi thẳng `e.message`.
+- **Cách sửa:** `services/llm/loiCongAi.ts` đánh dấu lỗi ngay ở nơi gọi cổng; errorHandler và các khung lỗi SSE đổi loại đó thành 503 với một câu cố định theo thứ tiếng đang xem. Lỗi 5xx khác vẫn bị che.
+- **Ảnh hưởng:** mọi tính năng AI trên web và app.
+- **Bài học:** muốn hiện một loại lỗi thì đánh dấu đúng loại đó và viết sẵn câu, đừng cho câu gốc đi qua.

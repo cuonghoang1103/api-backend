@@ -7,6 +7,7 @@
  * admin gate — each user manages only their own notes (mirrors the
  * Hub routes pattern).
  */
+import { khungAiBan } from '../services/llm/loiCongAi.js';
 import { Router, type Response, type Request } from 'express';
 import { authenticate } from '../middleware/auth.js';
 import ghiNhanhRouter from './ghiNhanh.routes.js';
@@ -437,11 +438,12 @@ router.post('/ai/sap-xep', async (req: Request, res: Response) => {
       const { logger } = await import('../utils/logger.js');
       logger.error('[notes] sap-xep lỗi', { error: err.message, userId: req.userId });
     }
+    const ban = khungAiBan(e, req);
     send({
       type: 'error',
-      error: err.statusCode && err.statusCode < 500 ? err.message : 'Máy chủ lỗi khi sắp xếp trang. Trang giữ nguyên — thử lại sau.',
-      code: err.code ?? null,
-      status: err.statusCode ?? 500,
+      error: ban?.cau ?? (err.statusCode && err.statusCode < 500 ? err.message : 'Máy chủ lỗi khi sắp xếp trang. Trang giữ nguyên — thử lại sau.'),
+      code: ban?.ma ?? err.code ?? null,
+      status: ban?.status ?? err.statusCode ?? 500,
     });
   } finally {
     clearInterval(keepalive);

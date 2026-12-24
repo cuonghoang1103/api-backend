@@ -1,3 +1,4 @@
+import { khungAiBan } from '../services/llm/loiCongAi.js';
 import { Router, type Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import multer from 'multer';
@@ -3367,7 +3368,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, gioiHanHoi, async 
     const data = (e as { data?: unknown }).data;
     if (e instanceof AppError && data && !res.headersSent) { res.status(e.statusCode).json({ success: false, message: e.message, code: e.code, data }); return; }
     moSse(); // lỗi khác giữ dạng cũ: khung `error` trong SSE, client cũ đọc được
-    send({ type: 'error', error: (e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.', code: (e as { code?: string })?.code });
+    const ban = khungAiBan(e, req); send({ type: 'error', error: ban?.cau ?? ((e as Error)?.message || 'AI chưa trả lời được. Thử lại nhé.'), code: ban?.ma ?? (e as { code?: string })?.code });
   } finally {
     clearInterval(keepalive);
     if (!res.writableEnded) res.end();

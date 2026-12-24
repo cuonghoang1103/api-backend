@@ -566,7 +566,7 @@ async function recordAdvisorQuestion(facultyId: string, majorId: string, questio
 const ADVISOR_MAX_HISTORY = 8;
 router.post('/advisor', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
-    if (!isAiAvailable()) throw new AppError(aiOffReason() || 'AI đang tạm nghỉ, thử lại sau nhé.', 503);
+    if (!isAiAvailable()) throw new AppError(aiOffReason() || 'AI đang tạm nghỉ, thử lại sau nhé.', 503, 'AI_UNAVAILABLE');
     const question = String(req.body?.question || '').trim();
     if (!question) throw new AppError('Thiếu câu hỏi.', 400);
     if (question.length > 2000) throw new AppError('Câu hỏi quá dài (tối đa 2000 ký tự).', 400);

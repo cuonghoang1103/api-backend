@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { captureException } from '../services/sentry.service.js';
 import { logger } from '../utils/logger.js';
+import { khungAiBan } from '../services/llm/loiCongAi.js';
 
 /**
  * Wrap an async route handler so a rejected promise is forwarded to the
@@ -67,6 +68,9 @@ export function errorHandler(
   if (statusCode >= 500) {
     message = 'Internal Server Error';
   }
+  // Ngoại lệ DUY NHẤT: cổng AI hỏng ⇒ 503 và một câu cố định (không phải câu gốc của lỗi). Xem `services/llm/loiCongAi.ts`.
+  const aiBan = khungAiBan(err, req);
+  if (aiBan) { statusCode = aiBan.status; message = aiBan.cau; }
 
   // Report to Sentry — but only for 5xx errors. Client errors (4xx)
   // are not bugs and would just spam the dashboard.
@@ -85,11 +89,12 @@ export function errorHandler(
     // Always include `code` so the frontend can branch on well-known
     // application errors (e.g. EMAIL_NOT_VERIFIED → redirect to
     // /verify-otp). In dev we also surface the stack for debugging.
-    code: err.code,
+    code: aiBan ? aiBan.ma : err.code,
+    ...(aiBan ? { aiBan: true } : {}),
     // Optional structured payload (e.g. { email } for unverified
     // users so the client can prefill the OTP page).
     ...(err.data ? { data: err.data } : {}),
-    ...(process.env.NODE_ENV === 'development' && {
+    ...(process.env.NODE_ENV === 'development' && !aiBan && {
       stack: err.stack,
     }),
   });

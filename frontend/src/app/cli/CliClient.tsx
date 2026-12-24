@@ -90,7 +90,7 @@ function AnhTerminal() {
               <p className="cli-chu text-[10px] font-semibold">✻ CuongMini CLI</p>
               <div className="cli-chu mt-1 whitespace-pre text-[10px] leading-[1.15]">{LOGO.join('\n')}</div>
               <p className="mt-1.5 text-white">Xin chào, Cường! <span className="text-[#7c8496]">Đọc, sửa code, chạy lệnh ngay tại đây.</span></p>
-              <p><span className="text-[#7c8496]">Model&nbsp;&nbsp;</span><span className="text-[#93c5fd]">Cuong Sonnet 5</span><span className="text-[#7c8496]"> · mức Vừa</span></p>
+              <p><span className="text-[#7c8496]">Model&nbsp;&nbsp;</span><span className="text-[#93c5fd]">CuongMini Pro</span><span className="text-[#7c8496]"> · mức Vừa</span></p>
               <p><span className="text-[#7c8496]">Chế độ&nbsp;</span><span className="text-[#fbbf24]">⚡ Tự động</span><span className="text-[#7c8496]"> (shift+tab)</span></p>
             </div>
           </div>
@@ -331,7 +331,7 @@ const NHOM_LENH: { ten: string; lenh: [string, string][] }[] = [
   {
     ten: 'Phiên & model',
     lenh: [
-      ['/model', 'Chọn model (menu): Cuong Sonnet 5, CuongMini Max, GPT 6 Sol'],
+      ['/model', 'Chọn model (menu): CuongMini Pro, Pro 2, Max, Fable Max'],
       ['/effort', 'Mức nỗ lực: thấp → tối đa (số bước, agent phụ)'],
       ['/compact', 'Tóm tắt phần cũ để nhẹ ngữ cảnh'],
       ['/context', 'Ngữ cảnh đã dùng'],
@@ -761,7 +761,7 @@ export default function CliClient() {
           {[
             ['-p, --in', 'Chế độ in: chạy một lượt, in kết quả ra stdout rồi thoát'],
             ['-c, --tiep-tuc', 'Mở lại việc gần nhất của thư mục này'],
-            ['-m, --model <tên>', 'Chọn model: sonnet-5 · opus-4-8 · gpt-sol'],
+            ['-m, --model <tên>', 'Chọn model: cm-default (Pro) · cm-sonic (Pro 2) · cm-optimum (Max)'],
             ['--che-do <chế độ>', 'ke-hoach · hoi · tu-sua · tu-dong · bo-qua-het'],
             ['-C, --thu-muc <đường>', 'Làm việc ở thư mục khác thư mục đang đứng'],
             ['-v · -h', 'In phiên bản · in trợ giúp'],

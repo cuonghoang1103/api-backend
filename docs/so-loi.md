@@ -5628,3 +5628,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm ghi chú hai ngôn ngữ ở mục JDK của hai môn; video cài công cụ của hai môn có thêm đoạn riêng `cc-jdk8`: cài JDK 8 cạnh bản 21, đổi Java Platform của dự án, gõ thử `var` để thấy gạch đỏ.
 - **Ảnh hưởng:** hai môn đó, từ khi khối công cụ lên web (23/12/2026).
 - **Bài học:** danh sách công cụ của một môn phải đối chiếu với bài cài đặt của chính môn đó, nhất là phiên bản dùng trong phòng thi.
+
+## 24/12/2026 — Cổng gwai hết tiền hoặc trả 403 thì có chỗ người dùng nhận thẳng lỗi (GWAIHONG2412)
+- **Triệu chứng:** chưa có ai báo; lộ ra khi cho cổng giả hỏng đủ 14 kiểu rồi chạy từng tính năng. Phòng lab báo lỗi khi cổng trả 402, 403, 429, 5xx. AI Code Pro 2 và Max dừng ở lỗi 401, 403, 404. Cổng trả HTTP 200 kèm câu "Insufficient balance…" thì câu đó hiện ra như câu trả lời ở khung chat, gia sư và AI Code.
+- **Nguyên nhân:** `llm/gateway.ts › endpointFor` giữ phòng lab và gia sư phòng thi ở cổng đang hỏng (viết từ hồi modelapi chưa có model dùng được); `agent/turn.ts` coi 401/403/404 là lỗi của câu hỏi; chỉ CT Work, chấm thi và lồng tiếng nhận ra câu báo lỗi. Hết giờ thì `interview/llm/index.ts` thử lại đúng cổng đang treo nên chờ gấp đôi. Nút Tắt gwai của quản trị không có tác dụng khi máy chủ có khoá.
+- **Cách sửa:** `llm/cauLoiCong.ts` nhận ra câu báo lỗi và lỗi hết tiền ở một chỗ cho mọi đường; mọi việc lùi sang modelapi trong cùng lượt; hết tiền hoặc khoá hỏng thì nghỉ 10 phút thay vì 1; gãy giữa câu thì giữ phần đã hiện. Trang quản trị có bảng cổng nào vừa trả lời từng việc và lý do lần nghỉ gần nhất (`llm/soPhucVu.ts`).
+- **Ảnh hưởng:** không có số liệu cho các lượt trước đây vì log cũ không tách được. Test `llm/gwaiHong.test.ts` giữ lại đủ các kiểu hỏng.
+- **Bài học:** ngoại lệ "việc này không được lùi" phải ghi điều kiện hết hiệu lực. Đường lùi phải thử bằng cổng hỏng thật nhiều kiểu, không chỉ 500.

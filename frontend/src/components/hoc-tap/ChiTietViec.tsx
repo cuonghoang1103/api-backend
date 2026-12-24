@@ -153,7 +153,7 @@ export function ChiTietViec({ viecId, onDong, onDoi }: { viecId: number | null; 
                 <span className="text-sm font-bold text-text-primary">{v.trangThai === 'DAT' ? '✅ ĐẠT' : '↻ CHƯA ĐẠT — sửa rồi nộp lại'}</span>
                 <span className="font-heading text-3xl font-black tabular-nums" style={{ color: v.trangThai === 'DAT' ? '#10b981' : '#f97316' }}>{v.diem}<span className="text-base text-text-muted">/10</span></span>
               </div>
-              <p className="mt-1 text-[11px] text-text-muted">Chấm bởi {v.nguoiCham === 'CLAUDE' ? 'Claude' : 'AI (gpt-6-sol)'} · {new Date(v.chamLuc).toLocaleString('vi-VN')}</p>
+              <p className="mt-1 text-[11px] text-text-muted">Chấm bởi {v.nguoiCham === 'CLAUDE' ? 'Claude' : 'CuongMini'} · {new Date(v.chamLuc).toLocaleString('vi-VN')}</p>
               {v.nhanXet && <div className="mt-2 text-sm markdown-body"><Markdown mdx={v.nhanXet} /></div>}
               <DanhSach tieuDe="💪 Làm tốt" ds={v.loiCanSua?.diemManh} mau="#10b981" />
               <DanhSach tieuDe="❌ Lỗi cần sửa" ds={v.loiCanSua?.loi} mau="#ef4444" />

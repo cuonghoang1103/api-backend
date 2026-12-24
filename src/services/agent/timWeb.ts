@@ -100,7 +100,7 @@ export function modelTimWeb(): string {
 
 const CHUA_CAU_HINH =
   'LỖI: tính năng tìm web CHƯA ĐƯỢC CẤU HÌNH trên máy chủ (SearXNG đang tắt, không có '
-  + '`TAVILY_API_KEY`, và cổng Claude chính hãng chưa có key). Đây KHÔNG phải lỗi của bạn và cũng '
+  + '`TAVILY_API_KEY`, và bộ tìm của CuongMini chưa có khoá). Đây KHÔNG phải lỗi của bạn và cũng '
   + 'không phải "không tìm thấy gì" — hãy nói với người dùng rằng quản trị viên cần bật một nguồn tìm '
   + 'kiếm, rồi dùng `doc_web`/`web_mo` nếu bạn đã biết sẵn một địa chỉ cụ thể.';
 
@@ -132,7 +132,7 @@ const THAT: PhuThuocTimWeb = {
       const h = await xemHanMucChinhHang(userId, 'free');
       if (h.khongGioiHan) return { khongGioiHan: true, chan: null };
       if (h.goi === 'khac') {
-        return { khongGioiHan: false, chan: 'tài khoản chưa có Pro hoặc key terminal nên không dùng được bộ tìm của cổng Claude chính hãng' };
+        return { khongGioiHan: false, chan: 'tài khoản chưa có Pro hoặc key terminal nên không dùng được bộ tìm của CuongMini' };
       }
       return { khongGioiHan: false, chan: h.het ? loiHetHanMucChinhHang(h) : null };
     },
@@ -286,29 +286,29 @@ export function docKetQuaAnthropic(json: unknown): {
 
 async function quaAnthropic(q: string, so: number, userId: number | null): Promise<{ ds: MucTimWeb[]; ghiChu: string; usd: number }> {
   if (userId === null) throw new NguonTat('không có người dùng để tính hạn mức');
-  if (!(await pt.anthropic.coKey())) throw new NguonTat('cổng Claude chính hãng chưa có key dùng được');
+  if (!(await pt.anthropic.coKey())) throw new NguonTat('bộ tìm của CuongMini chưa có khoá dùng được');
   const q2 = await pt.anthropic.quyen(userId);
   if (q2.chan) throw new Error(q2.chan);
   if (!q2.khongGioiHan) {
     const da = await pt.anthropic.demHomNay(userId);
     const tran = tranLuotNgay();
-    if (da >= tran) throw new Error(`đã tìm web ${da}/${tran} lần hôm nay qua cổng Claude chính hãng — hạn làm mới lúc 0 giờ (giờ Việt Nam)`);
+    if (da >= tran) throw new Error(`đã tìm web ${da}/${tran} lần hôm nay qua bộ tìm của CuongMini — hạn làm mới lúc 0 giờ (giờ Việt Nam)`);
   }
   const model = modelTimWeb();
   let kq: Awaited<ReturnType<PhuThuocTimWeb['anthropic']['gui']>>;
   try {
     kq = await pt.anthropic.gui({ body: thanTimAnthropic(q, so, model), userId, model, signal: AbortSignal.timeout(HET_GIO_ANTHROPIC_MS) });
   } catch (err) {
-    if ((err as Error).name === 'TimeoutError') throw new Error(`bộ tìm Claude quá ${HET_GIO_ANTHROPIC_MS / 1000}s không phản hồi`);
+    if ((err as Error).name === 'TimeoutError') throw new Error(`bộ tìm CuongMini quá ${HET_GIO_ANTHROPIC_MS / 1000}s không phản hồi`);
     if (err instanceof CongAnthropicLoi) throw new Error(err.message);
-    throw new Error(`bộ tìm Claude lỗi: ${(err as Error).message.slice(0, 200)}`);
+    throw new Error(`bộ tìm CuongMini lỗi: ${(err as Error).message.slice(0, 200)}`);
   }
   const doc = docKetQuaAnthropic(kq.json);
   const usd = await pt.anthropic.ghi({
     userId, model, keyId: kq.keyId, dung: doc.dung, thoiGianMs: Date.now() - kq.batDau, ttfbMs: kq.ttfbMs,
   }).catch(() => 0);
   if (doc.loi && !doc.ds.length) {
-    throw new Error(doc.loi === 'max_uses_exceeded' ? 'bộ tìm Claude vượt số lần tìm' : `bộ tìm Claude báo lỗi "${doc.loi}"`);
+    throw new Error(doc.loi === 'max_uses_exceeded' ? 'bộ tìm CuongMini vượt số lần tìm' : `bộ tìm CuongMini báo lỗi "${doc.loi}"`);
   }
   return { ds: doc.ds, ghiChu: doc.ghiChu, usd };
 }
@@ -316,7 +316,7 @@ async function quaAnthropic(q: string, so: number, userId: number | null): Promi
 // ─── Trình bày ──────────────────────────────────────────────────────
 
 const TEN_NGUON: Record<NguonTim, string> = {
-  searxng: 'SearXNG', tavily: 'Tavily', anthropic: 'Claude web search (cổng chính hãng)',
+  searxng: 'SearXNG', tavily: 'Tavily', anthropic: 'CuongMini Web Search',
 };
 
 /** Chữ thuần cho model — không JSON (mỗi dấu ngoặc thừa là token phải trả tiền). */

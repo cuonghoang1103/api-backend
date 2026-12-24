@@ -22,12 +22,12 @@
 
 import { AppError } from '../../middleware/errorHandler.js';
 import { logger } from '../../utils/logger.js';
-import { ghiSoLlm, httpStatusCua, llmComplete, type LLMMessage } from '../interview/llm/index.js';
+import { ghiSoLlm, httpStatusCua, laLoiKhoaCua, llmComplete, type LLMMessage } from '../interview/llm/index.js';
 import { checkBudget, budgetMessage } from '../llm/budget.js';
 import {
-  congRamboCauHinh, docDsModelRamboDaNho, fallbackEndpoint, laLoiKhoaRambo, modelDuPhongModelapi, ramboDangNghi, ramboSonic, type LlmEndpoint,
+  congRamboCauHinh, docDsModelRamboDaNho, fallbackEndpoint, modelDuPhongModelapi, ramboDangNghi, ramboSonic, type LlmEndpoint,
 } from '../llm/gateway.js';
-import { laCauLoiCong } from '../work/aiCong.js';
+import { laCauLoiCong } from '../llm/cauLoiCong.js';
 
 export type BacChamThi = 'rambo' | 'chinh_hang_sonnet' | 'modelapi';
 export type CongChamThi = 'rambo' | 'chinh_hang' | 'modelapi';
@@ -244,7 +244,7 @@ export async function goiChamThi(o: GoiChamThiOpts): Promise<KetQuaChamThi> {
       }
       logger.warn(`[exam-cham] ${bac} lỗi — tự chuyển bậc sau`, {
         model, bacSau: cuoi ? null : CHUOI_CHAM_THI[i + 1], status: st ?? null, coAnh: anh,
-        ...(cong === 'rambo' ? { khoaHong: laLoiKhoaRambo(st) } : {}), error: thong.slice(0, 160),
+        ...(cong === 'rambo' ? { khoaHong: laLoiKhoaCua(e) } : {}), error: thong.slice(0, 160),
       });
       if (cuoi) break;
     }

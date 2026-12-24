@@ -1468,7 +1468,7 @@ export class AIService {
         const loc1 = taoBoLocCheck();
         const g1 = chayChuoi(diemCuaBac(bac), {
           system: systemPrompt, messages: (d) => (d.cong === 'gwai' || !soTep ? claudeMessages : (giu.tinChu ??= tinCho(false))),
-          maxTokens: maxTokensCuaBac(bac), choChuDauMs: 60_000, signal: context.signal, khiXong: (d) => { giu.dung = d; },
+          maxTokens: maxTokensCuaBac(bac), choChuDauMs: 60_000, signal: context.signal, khiXong: (d) => { giu.dung = d; }, duong: `chat:${bac}`,
         }, (d, e, n) => logger.warn('[web-chat] cổng lỗi, lùi lớp kế', { bac, cong: d.cong, model: d.model, daChay: n, error: e instanceof Error ? e.message : String(e) }));
         let r1 = await g1.next();
         while (!r1.done) { streamed += r1.value; daNhaChu = true; const hien = loc1.day(r1.value); if (hien) yield hien; r1 = await g1.next(); }
@@ -1775,7 +1775,7 @@ export class AIService {
     // Vẽ lại đi đúng chuỗi cổng của bậc (23/12/2026; trước đó chỉ gọi cổng chính hãng, hết tiền là hình sai nằm nguyên).
     let traVe = '';
     for await (const t of chayChuoi(diemCuaBac(bac), {
-      system: systemPrompt, messages: [{ role: 'user', content: yeuCau }], maxTokens: 6000, choChuDauMs: 60_000, khiXong: (d) => themUsd?.(d.usd),
+      system: systemPrompt, messages: [{ role: 'user', content: yeuCau }], maxTokens: 6000, choChuDauMs: 60_000, khiXong: (d) => themUsd?.(d.usd), duong: `ve-lai-hinh:${bac}`,
     })) traVe += t;
 
     const m = /<svg[\s\S]*<\/svg>/.exec(traVe);

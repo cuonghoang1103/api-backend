@@ -1,0 +1,161 @@
+/**
+ * GWAI HỎNG THÌ KHÔNG AI THẤY LỖI (24/12/2026). Hai cổng giả trên máy: gwai hỏng theo đủ kiểu, modelapi sống.
+ * Đi qua đúng hàm mà từng tính năng gọi. Không CSDL, không gọi cổng thật.
+ */
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { after, before, beforeEach, describe, it } from 'node:test';
+
+for (const k of Object.keys(process.env)) if (/GWAI|AGENT_GATEWAY|RAMBO|LLM_|OPENAI|ANTHROPIC|CUONGMINI|CTWORK|LONG_TIENG|EXAM_/.test(k)) delete process.env[k];
+Object.assign(process.env, {
+  DATABASE_URL: 'postgresql://x:x@127.0.0.1:1/khong_co', JWT_SECRET: process.env.JWT_SECRET || 'gia-gia-gia-gia-gia-gia-gia-gia-gia', STORAGE_SANDBOX: '1', LOG_LEVEL: 'error',
+  LLM_DAILY_COST_HARD_USD: '0', LLM_DAILY_COST_SOFT_USD: '0', WORK_AI_CHINH_HANG_USD_NGAY: '0', EXAM_CHINH_HANG_USD_NGAY: '0', LONG_TIENG_CHINH_HANG_USD_NGAY: '0', EXAM_RAMBO: '1', LLM_GATEWAY_GROUP: 'claude',
+});
+
+type Kieu = 'song' | '401' | '402' | '403' | '403-tien' | '404' | '410' | '429' | '429-tien' | '500' | 'rong' | 'cau-loi' | 'loi-trong-luong' | 'dut' | 'treo';
+/** Mọi kiểu hỏng trước khi có câu trả lời. */
+const HONG: Kieu[] = ['401', '402', '403', '403-tien', '404', '410', '429', '429-tien', '500', 'rong', 'cau-loi', 'loi-trong-luong', 'dut'];
+let kieu: Kieu = 'song'; let claudeMa: '200' | '429' = '200'; let gwaiGay = false;
+const goi: Array<{ cong: 'gwai' | 'modelapi'; model: string }> = [];
+const THUA = 'TỪ MODELAPI, trả lời đủ câu'; let chuModelapi = THUA; let chuGwai = 'TỪ GWAI, trả lời đủ câu';
+const CAU_LOI = 'Insufficient balance, please top up your account.';
+const doc = (req: http.IncomingMessage) => new Promise<any>((r) => { let s = ''; req.on('data', (c) => { s += c; }); req.on('end', () => r(JSON.parse(s || '{}'))); });
+
+const gw = http.createServer(async (req, res) => {
+  const b = await doc(req); if (b.max_tokens === 1) { res.writeHead(503).end(); return; } // mũi dò
+  goi.push({ cong: 'gwai', model: b.model });
+  const loi = (ma: number, message: string) => { res.writeHead(ma, { 'content-type': 'application/json' }); res.end(JSON.stringify({ type: 'error', error: { type: 'x', message } })); };
+  if (kieu === 'treo') return;
+  if (kieu === 'dut') { req.socket.destroy(); return; }
+  if (kieu === '403-tien') return loi(403, 'user quota is not enough: insufficient_user_quota');
+  if (kieu === '429-tien') return loi(429, 'insufficient_quota');
+  if (/^\d+$/.test(kieu)) return loi(Number(kieu), kieu === '410' ? 'Key Expired' : 'access denied');
+  const chu = kieu === 'rong' ? '' : kieu === 'cau-loi' ? CAU_LOI : chuGwai;
+  if (!b.stream) {
+    if (kieu === 'loi-trong-luong') return loi(500, 'overloaded');
+    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ content: chu ? [{ type: 'text', text: chu }] : [], stop_reason: 'end_turn', usage: { input_tokens: 9, output_tokens: 9 } })); return;
+  }
+  res.writeHead(200, { 'content-type': 'text/event-stream' }); const g = (o: unknown) => res.write(`event: x\ndata: ${JSON.stringify(o)}\n\n`);
+  g({ type: 'message_start', message: { usage: { input_tokens: 9 } } });
+  if (kieu === 'loi-trong-luong') { g({ type: 'error', error: { type: 'overloaded_error', message: 'Overloaded' } }); res.end(); return; }
+  g({ type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } });
+  for (const m of chu.match(/[\s\S]{1,9}/g) ?? []) g({ type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: m } });
+  if (gwaiGay) { setTimeout(() => res.socket?.destroy(), 20); return; }
+  g({ type: 'content_block_stop', index: 0 }); g({ type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 9 } }); g({ type: 'message_stop' }); res.end();
+});
+const ma = http.createServer(async (req, res) => {
+  const b = await doc(req); goi.push({ cong: 'modelapi', model: b.model });
+  if (String(b.model).startsWith('claude') && claudeMa === '429') { res.writeHead(429).end('{}'); return; }
+  const usage = { prompt_tokens: 9, completion_tokens: 9 };
+  if (!b.stream) { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { content: chuModelapi }, finish_reason: 'stop' }], usage })); return; }
+  res.writeHead(200, { 'content-type': 'text/event-stream' });
+  res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: chuModelapi } }] })}\n\n`); res.write(`data: ${JSON.stringify({ choices: [{ delta: {}, finish_reason: 'stop' }], usage })}\n\n`); res.end('data: [DONE]\n\n');
+});
+
+let G: typeof import('./gateway.js'); let P: typeof import('./soPhucVu.js'); let C: typeof import('../cuongMini/chayCong.js');
+const nguon = () => goi.map((g) => g.cong);
+/** Mỗi kiểu hỏng một lượt mới tinh, cầu dao đóng. */
+const thuHet = async (f: () => Promise<string>, ds = HONG, mong = THUA) => {
+  for (const k of ds) {
+    kieu = k; goi.length = 0; G.baoRamboOk(); C.xoaNghi();
+    const s = await f().catch((e: unknown) => { throw new Error(`gwai ${k}: người dùng thấy lỗi "${(e as Error).message}"`); });
+    assert.equal(s, mong, `gwai ${k}`); assert.ok(nguon().includes('gwai'), `${k}: không hề thử gwai`); assert.equal(goi.at(-1)!.cong, 'modelapi', k);
+  }
+};
+
+before(async () => {
+  await Promise.all([gw, ma].map((s) => new Promise<void>((r) => { s.listen(0, '127.0.0.1', () => r()); }))); const d = (s: http.Server) => `http://127.0.0.1:${(s.address() as AddressInfo).port}`;
+  Object.assign(process.env, { GWAI_BASE_URL: d(gw), GWAI_API_KEY: 'sk-gwai-gia', LLM_GATEWAY_BASE_URL: `${d(ma)}/v1`, LLM_GATEWAY_API_KEY: 'sk-gia', LLM_GATEWAY_API_KEY_GPT: 'sk-gia' });
+  G = await import('./gateway.js'); P = await import('./soPhucVu.js'); C = await import('../cuongMini/chayCong.js');
+});
+after(async () => { gw.close(); ma.close(); gw.closeAllConnections(); ma.closeAllConnections(); G.baoRamboOk(); const { prisma } = await import('../../config/database.js'); await prisma.$disconnect().catch(() => {}); setTimeout(() => process.exit(), 200).unref(); });
+beforeEach(() => { kieu = 'song'; claudeMa = '200'; gwaiGay = false; chuModelapi = THUA; goi.length = 0; G.baoRamboOk(); C.xoaNghi(); P.xoaPhucVu(); });
+
+const gom = async (g: AsyncGenerator<string, unknown, unknown>) => { let s = ''; for await (const t of g) s += t; return s; };
+
+describe('gwai hỏng ⇒ modelapi trả lời trong cùng lượt', () => {
+  it('kiểm bộ kiểm: gwai sống thì chính gwai trả lời', async () => {
+    const { llmComplete } = await import('../interview/llm/index.js');
+    const r = await llmComplete({ step: 'interview', purpose: 'course_tutor', system: 's', messages: [{ role: 'user', content: 'h' }], userId: 1 });
+    assert.match(r.text, /GWAI/); assert.deepEqual(nguon(), ['gwai']);
+  });
+  it('khung chat Pro, Pro 2, Max', async () => {
+    const { diemCuaBac } = await import('../cuongMini/chuoiBac.js');
+    for (const bac of ['cuongmini-pro', 'cuongmini-pro-2', 'cuongmini-max'] as const) await thuHet(() => gom(C.chayChuoi(diemCuaBac(bac), { system: 's', messages: [{ role: 'user', content: 'h' }], maxTokens: 100, choChuDauMs: 3000, duong: `chat:${bac}` })));
+  });
+  it('CuongMini 3.11 khi model đầu bị 429', async () => {
+    const { chayChatFree } = await import('../chatFree.js'); claudeMa = '429'; await thuHet(() => gom(chayChatFree('s', [{ role: 'user', content: 'h' }])));
+  });
+  it('gia sư bài học, cả ba bậc', async () => {
+    const { chayTheoBac } = await import('../courseTutor.bac.js');
+    for (const bac of ['cuongmini-pro', 'cuongmini-pro-2', 'cuongmini-max'] as const) await thuHet(async () => { const r = await chayTheoBac(bac, { system: 's', messages: [{ role: 'user', content: 'h' }], userId: 1, cauHoi: 'h' }); assert.equal(r.bac, bac, 'không được hạ bậc'); return r.text; });
+  });
+  it('MỌI việc đi gwai qua llmComplete (gia sư cũ, phòng lab, Code Lab, phỏng vấn, tư vấn…), chảy chữ và không chảy chữ', async () => {
+    const { llmComplete } = await import('../interview/llm/index.js'); const ds = G.LLM_PURPOSES.filter((p) => G.viecDiRambo(p));
+    for (const p of ['course_tutor', 'lab_room', 'exam_tutor', 'codelab_coach', 'exam_grade', 'work_assistant', 'finance_advisor'] as const) assert.ok(ds.includes(p), p);
+    for (const purpose of ds) for (const chay of [false, true]) await thuHet(async () => {
+      let s = ''; const r = await llmComplete({ step: 'interview', purpose, system: 's', messages: [{ role: 'user', content: 'h' }], userId: 1, maxRetries: 0, ...(chay ? { onToken: (t: string) => { s += t; } } : {}) });
+      if (chay) assert.equal(s, r.text, `${purpose}: chữ chảy ra khác câu cuối`); return r.text;
+    }, purpose === 'lab_room' || purpose === 'course_tutor' ? HONG : ['402', '403', 'cau-loi']);
+  });
+  it('cổng treo, không trả gì: hết hạn chờ là sang modelapi, không thử lại cổng đang treo', async () => {
+    const { diemCuaBac } = await import('../cuongMini/chuoiBac.js'); const { llmComplete } = await import('../interview/llm/index.js'); const { goiAiCtWork } = await import('../work/aiCong.js'); const { goiChamThi } = await import('../exam/aiChamCong.js'); const { callTutor } = await import('../examTutor.service.js');
+    const messages = [{ role: 'user' as const, content: 'h' }];
+    await thuHet(() => gom(C.chayChuoi(diemCuaBac('cuongmini-max').map((d) => ({ ...d, choChuDauMs: 250 })), { system: 's', messages, maxTokens: 100, choChuDauMs: 250 })), ['treo']);
+    await thuHet(async () => (await llmComplete({ step: 'interview', purpose: 'lab_room', system: 's', messages, userId: 1, timeoutMs: 250, maxRetries: 0 })).text, ['treo']); assert.equal(nguon().filter((x) => x === 'gwai').length, 1);
+    await thuHet(async () => (await goiAiCtWork({ system: 's', messages, maxTokens: 100, userId: 1, purpose: 'work_assistant', timeoutMs: 250 })).text, ['treo']);
+    await thuHet(async () => (await goiChamThi({ system: 's', messages, maxTokens: 100, userId: 1, timeoutMs: 250 })).text, ['treo']);
+    process.env.EXAM_TUTOR_CHO_CHU_MS = '250'; try { await thuHet(async () => (await callTutor('s', messages, 1, undefined, () => {})).text, ['treo']); assert.equal(nguon().filter((x) => x === 'gwai').length, 1); } finally { delete process.env.EXAM_TUTOR_CHO_CHU_MS; }
+  });
+  it('gia sư phòng thi: tự động và chọn tay', async () => {
+    const { callTutor } = await import('../examTutor.service.js'); const g = (p?: 'opus' | 'sol') => async () => (await callTutor('s', [{ role: 'user', content: 'h' }], 1, p)).text;
+    await thuHet(g()); await thuHet(g('opus')); await thuHet(g('sol'), ['402', '403', '500']);
+  });
+  it('chấm bài phòng thi', async () => { const { goiChamThi } = await import('../exam/aiChamCong.js'); await thuHet(async () => (await goiChamThi({ system: 's', messages: [{ role: 'user', content: 'h' }], maxTokens: 100, userId: 1 })).text); });
+  it('CT Work: hỏi đáp, soát đặc tả, bản tin', async () => {
+    const { goiAiCtWork } = await import('../work/aiCong.js');
+    for (const purpose of ['work_assistant', 'work_spec_review', 'work_digest'] as const) await thuHet(async () => (await goiAiCtWork({ system: 's', messages: [{ role: 'user', content: 'h' }], maxTokens: 100, userId: 1, purpose })).text);
+  });
+  it('lồng tiếng', async () => {
+    const { goiChuoiDich } = await import('../longTiengDich.js'); chuModelapi = '{"cau":"MODELAPI"}';
+    await thuHet(async () => (await goiChuoiDich({ system: 's', user: 'u', schema: {}, maxTokens: 100, userId: 1, nhan: 'lo' }, (j) => (typeof j.cau === 'string' ? j.cau : null))).ketQua, HONG, 'MODELAPI');
+  });
+  it('AI Code: Pro 2, Max, Fable Max', async () => {
+    const { prisma } = await import('../../config/database.js'); const u = prisma.user as any; const cu = u.findUnique;
+    u.findUnique = async () => ({ isPro: true, proExpiresAt: null, proSince: null, proSource: null, roles: [{ role: { name: 'ROLE_ADMIN' } }, { role: { name: 'ADMIN' } }] });
+    try {
+      const { runAgentTurn } = await import('../agent/turn.js');
+      for (const model of ['cm-sonic', 'cm-optimum', 'cm-invisible']) await thuHet(async () => {
+        const sk: any[] = []; await runAgentTurn({ userId: 1, model, messages: [{ role: 'user', content: 'h' }], capabilities: [], mucNoLuc: 'vua' } as any, (e) => sk.push(e), new AbortController().signal);
+        const loi = sk.find((e) => e.type === 'error'); if (loi) throw new Error(loi.error);
+        assert.doesNotMatch(JSON.stringify(sk), /Insufficient|gwai|claude-/i); return sk.filter((e) => e.type === 'text').map((e) => e.delta).join('');
+      }, model === 'cm-optimum' ? HONG : ['402', '403', 'cau-loi', 'dut']);
+    } finally { u.findUnique = cu; }
+  });
+});
+
+describe('cầu dao, câu lỗi và bảng cho quản trị', () => {
+  const hoi = async (o: object = {}) => (await import('../interview/llm/index.js')).llmComplete({ step: 'interview', purpose: 'course_tutor', system: 's', messages: [{ role: 'user', content: 'h' }], userId: 1, maxRetries: 0, ...o } as any);
+  it('hết tiền hoặc khoá hỏng ⇒ nghỉ lâu, lượt sau không gõ gwai nữa; trục trặc tạm thì nghỉ ngắn', async () => {
+    for (const [k, lau] of [['402', true], ['401', true], ['410', true], ['403-tien', true], ['429-tien', true], ['cau-loi', true], ['403', false], ['500', false]] as const) {
+      kieu = k; G.baoRamboOk(); await hoi(); assert.equal(G.lanNgatRamboGanNhat()!.khoaHong, lau, k); assert.ok(G.ramboDangNghi());
+      goi.length = 0; await hoi(); assert.deepEqual(nguon(), ['modelapi'], k);
+    }
+    kieu = '402'; G.baoRamboOk(); await gom(C.chayChuoi([{ cong: 'gwai', model: 'm' }], { system: 's', messages: [{ role: 'user', content: 'h' }], maxTokens: 9, choChuDauMs: 900 })); assert.equal(G.lanNgatRamboGanNhat()!.khoaHong, true, 'khung chat cũng phải báo');
+  });
+  it('gãy giữa câu ⇒ giữ phần đã hiện, không viết lại lần hai, không báo lỗi', async () => {
+    gwaiGay = true; let s = ''; const r = await hoi({ onToken: (t: string) => { s += t; } }); assert.equal(s, chuGwai); assert.equal(r.text, chuGwai); assert.equal(r.thieuKet, true); assert.deepEqual(nguon(), ['gwai']);
+  });
+  it('câu thật có nhắc tới "invalid API key" không bị coi là lỗi cổng', async () => {
+    const cu = chuGwai;
+    try { for (const c of ['Lỗi invalid API key nghĩa là khoá sai, kiểm lại biến môi trường.', 'An index speeds up reads and slows down writes.', '42']) { chuGwai = c; goi.length = 0; let s = ''; const r = await hoi({ onToken: (t: string) => { s += t; } }); assert.equal(r.text, c); assert.equal(s, c); assert.deepEqual(nguon(), ['gwai'], c); } } finally { chuGwai = cu; }
+  });
+  it('quản trị thấy cổng nào vừa trả lời, gwai hỏng mấy lần, không lộ khoá', async () => {
+    await hoi(); kieu = '402'; await hoi(); const d = P.docPhucVu().find((x) => x.duong === 'course_tutor')!; assert.equal(d.cong, 'modelapi'); assert.deepEqual(d.dem, { gwai: 1, modelapi: 1 }); assert.equal(d.gwaiHong, 1); assert.match(d.loiGwai!.loi, /402/);
+    const { trangThaiRambo } = await import('./congTacRambo.js'); const t = trangThaiRambo(); assert.equal(t.coCauHinh, true); assert.equal(t.bat, true); assert.equal(t.dangNghi, true); assert.equal(t.ngatGanNhat!.khoaHong, true); assert.ok(t.phucVu.length); assert.doesNotMatch(JSON.stringify(t), /sk-/);
+  });
+  it('công tắc của quản trị: chưa bấm thì có khoá là bật; bấm Tắt là tắt thật', () => {
+    try { assert.equal(G.endpointFor('course_tutor').label, 'cong-agent'); G.datRamboBatAdmin(false); assert.equal(G.endpointFor('course_tutor').label, 'cong'); G.datRamboBatAdmin(true); assert.equal(G.endpointFor('course_tutor').label, 'cong-agent'); } finally { G.datRamboBatAdmin(null); }
+  });
+});

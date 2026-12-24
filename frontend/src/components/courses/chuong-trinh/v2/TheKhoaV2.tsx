@@ -3,7 +3,7 @@
 import { mmss } from '@/lib/soDoHoc';
 import type { TienDoKhoa } from '@/components/courses/lo-trinh/chung';
 import { Fragment } from 'react';
-import Link from 'next/link';
+import { LinkThe } from '@/components/common/LinkThe';
 import type { MonChuongTrinh } from '@/types';
 import { Badge } from '@/components/ui/Badge';
 import HuyHieuDu100 from '@/components/ui/HuyHieuDu100';
@@ -146,7 +146,7 @@ export function HangKhoaV2({
 
   return (
     <li className="min-w-0">
-      <Link
+      <LinkThe
         href={`/courses/${m.slug}`}
         className={cn(
           'group ct-anim grid items-start gap-3 px-3 py-2 transition-colors duration-[120ms] ease-ct hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus sm:items-center sm:gap-4 sm:px-4 sm:py-1.5',
@@ -219,7 +219,7 @@ export function HangKhoaV2({
             <Badge tone="neutral">{cap}</Badge>
           )}
         </div>
-      </Link>
+      </LinkThe>
     </li>
   );
 }
@@ -254,7 +254,7 @@ export function TheKhoaV2({
 
   return (
     <li className="min-w-0">
-      <Link
+      <LinkThe
         href={`/courses/${m.slug}`}
         className="group ct-anim ct-lift grid h-full grid-cols-[96px_minmax(0,1fr)] items-start gap-3 overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface p-3 transition-[border-color,box-shadow,translate] duration-[160ms] ease-ct hover:border-ct-border-strong hover:shadow-ct-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
       >
@@ -318,7 +318,7 @@ export function TheKhoaV2({
             )}
           </div>
         </div>
-      </Link>
+      </LinkThe>
     </li>
   );
 }
@@ -340,7 +340,7 @@ export function MucHocTiepV2({
   const bai = td?.baiGanNhat ? pickLang(td.baiGanNhat, nn) : '';
   return (
     <li className="min-w-0">
-      <Link
+      <LinkThe
         href={td?.duong ?? `/courses/${m.slug}`}
         className="group ct-anim flex items-center gap-3 rounded-ct-lg border border-ct-border bg-ct-surface p-3 transition-[border-color,box-shadow] duration-[120ms] ease-ct hover:border-ct-border-strong hover:shadow-ct-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus"
       >
@@ -363,7 +363,7 @@ export function MucHocTiepV2({
             <ThanhTienDoV2 p={m.progress ?? 0} c={c} />
           </div>
         </div>
-      </Link>
+      </LinkThe>
     </li>
   );
 }

@@ -63,7 +63,7 @@ describe('video chính của bài: đúng công cụ của CHÍNH khoá đó', (
       const v = videoChinh(cfg); if (!v) continue; co++;
       assert.notEqual(v.url, video[nv.chung.id].url, `${slug}: đang chiếu video chung`);
       const ngay = ngayCua(cfg); for (const c of v.day) assert.ok(ngay.has(c), `${slug}: video ${v.id} dạy cài ${c}, khoá này không cần`);
-      for (const c of cfg.congCu) if (c.muc === 'ngay' && !c.tuyChon) assert.ok(v.day.includes(c.id), `${slug}: video ${v.id} thiếu ${c.id}`);
+      for (const c of cfg.congCu) if (c.muc === 'ngay' && !c.tuyChon && !c.sanCo /* có sẵn hoặc do công cụ khác tải giúp */) assert.ok(v.day.includes(c.id), `${slug}: video ${v.id} thiếu ${c.id}`);
     }
     assert.ok(co > 0, 'không khoá nào có video');
   });

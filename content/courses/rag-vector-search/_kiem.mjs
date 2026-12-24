@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-const tachPhan = (h) => { const [, en, vi] = h.match(/<div class="ml-en">([\s\S]*)<\/div>\n<div class="ml-vi">([\s\S]*)<\/div>/); return [{ ten: 'bài', en, vi }]; };
+import { GIANG } from './giang/index.mjs';
+import { tachPhan } from '../_chung/slide-hai-tieng.mjs';
 const ts = createRequire(import.meta.url)('typescript');
 const thu = new URL('./', import.meta.url);
 const loi = []; const bao = (...x) => loi.push(x.join(' · '));
@@ -33,8 +34,8 @@ const chu = (h) => h.replace(/<pre>[\s\S]*?<\/pre>|<div class="(?:out|diagram)">
 for (const s of khoa.sections) for (const l of s.lessons) {
   if (/This lesson is being written/.test(l.content)) continue; soan++;
   if (/^rag-0-[89]-/.test(l.slug)) continue;
-  for (const { ten, en, vi } of tachPhan(l.content)) { const cho = ten === 'slide' ? `${l.slug} (slide)` : l.slug;
-  for (const d of chu(en).split('\n')) { const sach = d.replace(/“[^”]*”|"[^"]*"/g, ''); if (VI.test(sach)) bao(cho, 'EN còn chữ Việt', d.trim().slice(0, 90)); }
+  for (const { ten, en, vi } of tachPhan(l.content, GIANG[l.slug])) { const cho = ten === 'slide' ? `${l.slug} (slide)` : l.slug;
+  for (const d of chu(en).split('\n')) { const sach = d.replace(/“[^”]*”|"[^"]*"|Hỏi Sao Mai/g, ''); if (VI.test(sach)) bao(cho, 'EN còn chữ Việt', d.trim().slice(0, 90)); }
   for (const the of ['<pre>', 'class="out"', '<li>', '<tr>', '<h3>', 'class="diagram"', 'class="kv"']) { const a = en.split(the).length, b = vi.split(the).length; if (a !== b) bao(cho, 'EN/VI lệch', the, a - 1, b - 1); }
   for (const [n, h] of [['EN', en], ['VI', vi]]) {
     const t = chu(h).replace(/^\s*\d+\.\d+ —.*$/gm, '').replace(/(Trap|Bẫy) —/g, '');
@@ -80,7 +81,7 @@ for (const b of BAI) {
 // khối nạp một tệp bị ẩn ⇒ bài phải nói cho người học biết tệp đó (cả hai thứ tiếng), không thì gõ theo là ModuleNotFoundError
 for (const x of KHOI.filter((k) => !k.id.includes('codelab'))) {
   const bai = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug.startsWith(`rag-${x.id.split('-').slice(0, 2).join('-')}-`));
-  for (const t of (x.an ?? []).filter((t) => t.endsWith('.py') && !t.endsWith('__init__.py'))) for (const [i, h] of ['en', 'vi'].map((x) => tachPhan(bai.content).at(-1)[x]).entries()) if (!h.includes(`<code>${t}</code>`)) bao(x.id, `dùng tệp ẩn ${t} mà bản ${i ? 'VI' : 'EN'} không nhắc`);
+  for (const t of (x.an ?? []).filter((t) => t.endsWith('.py') && !t.endsWith('__init__.py'))) for (const [i, h] of ['en', 'vi'].map((x) => tachPhan(bai.content, GIANG[bai.slug]).at(-1)[x]).entries()) if (!h.includes(`<code>${t}</code>`)) bao(x.id, `dùng tệp ẩn ${t} mà bản ${i ? 'VI' : 'EN'} không nhắc`);
 }
 // ─── "Bài 3.2", "Lessons 7.4 and 10.3", cột "Bài": phải là bài có thật, và không phải bài kiểm tra (người soát, 24/12/2026: 12.4 dẫn 1.6 và 3.7) ───
 {

@@ -77,7 +77,7 @@ for b in V["bai"]:
         except Exception as e: that = f"{type(e).__name__}: {e}"
         for ten, cu in truoc_do.items(): (GOC / ten).write_text(cu, "utf-8")
         a, c = gon(k["ra"]), gon(that)
-        if k.get("motLan"): a, c = (re.sub(r"[\d.,]+", "N", x) for x in (a, c))
+        if k.get("motLan"): a, c = (re.sub(r" *[\d.,]+", " N", x) for x in (a, c))
         a, c = (re.sub(r"(?<=after )\d+(?= s\b)|(?<=thread id )\d+|(?<=and id ')[\w-]+", "N", x) for x in (a, c))   # giây và số hiệu, mỗi lần một khác
         if a != c: loi.append(f"{k['id']} ({b['slug']}): làm theo trang ra khác\n--- trang ghi\n{a[-900:]}--- làm theo thì ra\n{c[-900:]}")
 for d in (GOC, Path(str(GOC) + "-cat"), Path(g["NHA_GIA"])): shutil.rmtree(d, ignore_errors=True)

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — CuongMini — tay như dán vào người, đồ như dán vào tay (KHOPTAY2412)
+- **Triệu chứng:** phóng to thấy vòng viền tròn ở vai đè lên ngực, tay giơ lên thì đầu vai phình ra; bút, lọ nằm dưới hình tròn bàn tay; vệt sáng trên đầu lòi khỏi viền mây; nghiêng đầu hở cổ.
+- **Nguyên nhân:** `dang.ts › vai` đặt khớp vai ngoài mép thân 3 px, `RobotKhop.tsx` viền đều cả ống tay kể cả đầu vai, và vẽ bàn tay đè lên đồ mà không có ngón.
+- **Cách sửa:** khớp vai vào trong thân 5,5 px, màu tay chuyển từ màu thân, viền tan dần về vai; thêm lớp ngón nắm đè lên đồ; cắt vệt sáng theo viền mây; thêm miếng cổ. Bảy bạn ở làng giữ nguyên.
+- **Ảnh hưởng:** mọi nơi có CuongMini, thấy rõ nhất ở cỡ lớn.
+- **Bài học:** soát hình phải phóng 6 lần và xếp hết các dáng vào một trang; ở cỡ 84 px những lỗi này không ai thấy.
+
 ### 24/12/2026 — /courses — cuộn ở máy yếu có khung 60 tới 80 ms, kể cả khi tắt hiệu ứng (CUONKY2412)
 - **Triệu chứng:** web thật bản 23, CPU chậm 4 lần: 4,34% khung trên 25 ms khi bật hiệu ứng, 2,70% khi tắt.
 - **Nguyên nhân:** `useMucDangXem` gọi ở gốc `TrangV2.tsx`, nên mỗi lần cuộn sang học kỳ khác React dựng lại gần trăm thẻ (45 tới 50 ms); dòng đang chọn lại chuyển màu 120 ms trong cột không có lớp riêng, mỗi khung vẽ lại cả tài liệu.

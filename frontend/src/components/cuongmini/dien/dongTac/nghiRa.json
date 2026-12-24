@@ -1,0 +1,22 @@
+{
+  "ten": "nghiRa",
+  "phien": 1,
+  "moTa": "Nghĩ ra rồi: giơ một ngón, bóng đèn bật sáng trên đầu",
+  "dai": 2.1,
+  "ket": "nghi",
+  "nhom": "Trò chuyện",
+  "tieng": [[0.3, "nghiRa"]],
+  "nguc": [[0.24, "than"], [1.6, "dau"]],
+  "vat": [{"ten": "ngon", "tay": "P", "vao": 0.22, "ra": 1.35, "r": -84}, {"ten": "bongDen", "tay": "dau", "vao": 0.26, "ra": 1.55, "x": 84, "y": 5}],
+  "hat": [{"t": 0.4, "ten": "tia", "so": 5, "x": 78, "y": -13, "xa": 17, "dai": 0.55}],
+  "chop": [1.3],
+  "tinh": {"tP": [148, 88], "hr": -4, "mat": "cuoi", "mieng": "cuoi"},
+  "moc": [
+    {"t": 0, "dai": 0.18, "den": {"s": 0.94, "hy": 2.5, "q": 0, "mat": "nham", "tP": [124, 138]}},
+    {"t": 0.16, "dai": 0.36, "nay": 0.34, "den": {"s": 1.04, "hy": -2, "hr": -4, "r": -1.5, "q": 0.04, "lx": 0, "ly": -4, "mat": "to", "tP": [148, 88], "eP": 0.75, "tT": [43, 131]}},
+    {"t": 0.3, "dai": 0.3, "den": {"mieng": "to", "ma": 0.3}},
+    {"t": 0.42, "dai": 0.4, "den": {"s": 1}},
+    {"t": 0.85, "dai": 0.4, "den": {"mat": "cuoi", "mieng": "cuoi", "ly": 0, "hr": -2}},
+    {"t": 1.35, "dai": 0.35, "den": {"mat": "lim", "ma": 0}}
+  ]
+}

@@ -99,5 +99,8 @@ export const VAT: Record<string, ReactNode> = {
   bongTuyet: <path d="M0 -8 v16 M-7 -4 l14 8 M7 -4 l-14 8" {...L} stroke="var(--cmr-tuyet)" strokeWidth="2.6" />,
   z0: ngu(0), z1: ngu(1), z2: ngu(2), z3: ngu(3),
 };
+/** Ngón nắm vẽ đè lên đồ cầm tay: lòng bàn tay ở sau, đồ ở giữa, ngón ở trước. */
+const nam = (goc: number) => <g transform={`rotate(${goc}) scale(.84)`} fill="var(--cmr-body-light)" stroke="#7687f0" strokeWidth="1">{[-8.2, -2.7, 2.8].map((y) => <rect key={y} x="-8" y={y} width="16" height="5.8" rx="2.9" />)}</g>;
+export const NAM: Partial<Record<string, ReactNode>> = { but: nam(27.5), que: nam(-60), lo: nam(0) };
 /** Tai nghe ôm lấy đầu mây, vẽ trong lớp đầu. */
 export const TaiNghe = () => <><path d="M28 72 C26 26 56 9.5 84 9.5 C112 9.5 142 26 140 72" stroke="#ffb64a" strokeWidth="6" strokeLinecap="round" fill="none" /><rect x="18" y="61" width="15" height="30" rx="7.5" fill="#f2904a" /><rect x="135" y="61" width="15" height="30" rx="7.5" fill="#f2904a" /><rect x="21.6" y="66" width="4.4" height="15" rx="2.2" fill="#ffd9a8" /></>;

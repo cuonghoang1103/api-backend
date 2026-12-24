@@ -7,8 +7,8 @@
 export type TenMat = 'nghi' | 'to' | 'lim' | 'cui' | 'nham' | 'cuoi' | 'vui' | 'ngac' | 'thuong' | 'quyet' | 'nheo' | 'ngo' | 'ngu' | 'tapTrung' | 'lo' | 'nho' | 'doi';
 export type TenMieng = 'khong' | 'cuoi' | 'to' | 'o' | 'a' | 'e' | 'm' | 'lech' | 'buon' | 'mimLech';
 export type TenNguc = 'dau' | 'hoi' | 'than' | 'dung' | 'tim' | 'song' | 'cham' | 'loi' | 'tat' | 'trang' | 'pin' | 'sao' | 'mua' | 'lan';
-export type TenVat = 'bang' | 'but' | 'coLe' | 'denPin' | 'coc' | 'ngon' | 'bongDen' | 'sach' | 'vo' | 'taiNghe' | 'baLo' | 'quai';
-export type TenHat = 'pixel' | 'sao' | 'tia' | 'hoi';
+export type TenVat = 'bang' | 'but' | 'coLe' | 'denPin' | 'coc' | 'ngon' | 'bongDen' | 'sach' | 'vo' | 'taiNghe' | 'baLo' | 'quai' | 'quaiDuoi';
+export type TenHat = 'pixel' | 'sao' | 'tia' | 'hoi' | /** đốm bụi dưới chân: ở lại trên đất khi người chạy tới, `xa` = quãng lùi lại */ 'bui';
 
 /** Những gì một mốc được đổi. Không nhắc tới kênh nào thì kênh đó giữ nguyên. */
 export interface DoiKenh {
@@ -23,7 +23,7 @@ export interface DoiKenh {
 }
 /** Một mốc. `dai` là thời gian tới nơi (giây), `nay` độ nảy 0..0,6 (0 = êm, không vượt quá). `deu` = đi êm hai đầu, `thang` = tốc độ không đổi (bàn chân đang chạm đất). */
 export interface Moc { t: number; dai?: number; nay?: number; kieu?: 'loXo' | 'deu' | 'thang'; den: DoiKenh }
-export interface VatDien { ten: TenVat; tay: 'T' | 'P' | 'giua' | /** đi theo đầu; x, y theo khung hình */ 'dau' | /** nằm yên dưới đất, trước người */ 'san' | /** đeo sau lưng, trước ngực: đi theo thân; x, y theo khung hình */ 'lung' | 'nguc'; vao: number; /** bỏ trống = giữ tới hết */ ra?: number; x?: number; y?: number; r?: number; /** vẽ đè lên bàn tay */ truoc?: boolean; /** đồ hai tay giữ nhưng một tay sắp rời: đồ đi theo tay còn lại, x là quãng từ tay đó */ theo?: 'T' | 'P' }
+export interface VatDien { ten: TenVat; tay: 'T' | 'P' | 'giua' | /** đi theo đầu; x, y theo khung hình */ 'dau' | /** nằm yên dưới đất, trước người */ 'san' | /** đeo sau lưng, trước ngực: đi theo thân; x, y theo khung hình */ 'lung' | 'nguc' | /** áp sát thân: trên thân, dưới đầu và tay; x, y theo khung hình */ 'vai'; vao: number; /** bỏ trống = giữ tới hết */ ra?: number; x?: number; y?: number; r?: number; /** vẽ đè lên bàn tay */ truoc?: boolean; /** đồ hai tay giữ nhưng một tay sắp rời: đồ đi theo tay còn lại, x là quãng từ tay đó */ theo?: 'T' | 'P'; /** bộ màu của đồ (ba lô: 0 xanh ngọc, 1 vàng mơ) */ mau?: number; /** đồ đeo nảy trễ sau thân theo nhịp bước: chu kỳ (giây), lúc lên cao nhất, biên độ dọc (px), xoay (độ), móc treo đung đưa (độ); `tu` = giây bắt đầu nảy */ lac?: { ck: number; pha: number; y?: number; r?: number; moc?: number; tu?: number } }
 export interface HatDien { t: number; ten: TenHat; so: number; x: number; y: number; /** bay xa bao nhiêu px */ xa?: number; dai?: number }
 /** Biểu cảm mặt, ghép đè lên động tác bất kỳ: mắt, miệng, má thay hẳn; đầu và hướng nhìn cộng thêm. Màn hình ngực chỉ đổi khi động tác không dùng tới. */
 export interface NetMat { nhan: string; den: DoiKenh; nguc?: TenNguc; /** tiếng cảm thán hợp với nét này */ tieng?: string }

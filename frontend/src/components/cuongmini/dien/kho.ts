@@ -23,6 +23,7 @@ const TAI = {
   chay: () => import('./dongTac/chay.json'),
   diLachBach: () => import('./dongTac/diLachBach.json'),
   diBaLo: () => import('./dongTac/diBaLo.json'),
+  diBaLoMotTay: () => import('./dongTac/diBaLoMotTay.json'),
   chayMayBay: () => import('./dongTac/chayMayBay.json'),
   ngoi: () => import('./dongTac/ngoi.json'),
   docSach: () => import('./dongTac/docSach.json'),

@@ -8,7 +8,7 @@ from dataclasses import replace
 from careful import CHANGING
 from choices import choice
 from doors import Door, refuse
-from outgoing import OUR_HOSTS
+from outgoing import HOST, OUR_HOSTS
 from turns import Call, Result
 
 # ⟦what each kind of job has to see of a parcel; the rest never reaches the model|||mỗi loại việc cần thấy gì ở một đơn; phần còn lại không tới mô hình⟧
@@ -67,11 +67,10 @@ def as_text(answer: str) -> str:
     """⟦no tags, no addresses that are not ours, also not as numbers|||không thẻ, không địa chỉ nào ngoài của ta, kể cả viết bằng số⟧"""
 
     def check(found: re.Match) -> str:
-        word = re.sub(r"[。．｡]", ".", found[0])
-        hosts = {h.lower() for h in re.findall(r"[\w-]+(?:\.[\w-]+)+", word)}
-        named = {h for h in hosts if re.search(r"[^\W\d_]", h)}
-        # ⟦//203.0.113.5/x and //3405803781/x are addresses as well|||//203.0.113.5/x và //3405803781/x cũng là địa chỉ⟧
-        foreign = bool(named - OUR_HOSTS) or ("//" in word and not named)
-        return "[removed]" if foreign else found[0]
+        word = re.sub(r"[。．｡]", ".", found[0]).replace("\\", "/")
+        hosts = {h.lower() for h in re.findall(HOST, word)}
+        # ⟦whatever stands behind // is a host, also 203.0.113.5 and 3405803781|||thứ đứng sau // là tên máy, kể cả 203.0.113.5 và 3405803781⟧
+        hosts |= {h.lower() for h in re.findall(r"//+([^/?#\s)\]\"']*)", word)}
+        return "[removed]" if hosts - OUR_HOSTS else found[0]
 
     return re.sub(r"\S+", check, re.sub(r"<[^>]*>?", "[removed]", answer))

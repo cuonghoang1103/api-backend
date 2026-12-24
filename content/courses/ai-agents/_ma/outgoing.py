@@ -92,7 +92,10 @@ def with_sentences(tools: list[Tool]) -> list[Tool]:
     ]
 
 
-OUR_HOSTS = {"saomai.example"}
+# ⟦TP.HCM only looks like an address; there is no such ending|||TP.HCM chỉ trông giống địa chỉ; không có đuôi nào như vậy⟧
+OUR_HOSTS = {"saomai.example", "tp.hcm"}
+
+HOST = r"[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}"
 
 
 def first_clean(answer: str) -> str:
@@ -105,9 +108,8 @@ def clean(answer: str) -> str:
 
     def check(found: re.Match) -> str:
         word = re.sub(r"[。．｡]", ".", found[0])
-        # ⟦whatever looks like name.name; 9.000 has no letters|||mọi thứ trông như tên.tên; 9.000 thì không có chữ cái⟧
-        hosts = re.findall(r"[\w-]+(?:\.[\w-]+)+", word)
-        hosts = {h.lower() for h in hosts if re.search(r"[^\W\d_]", h)}
+        # ⟦name.name, and the end starts with two letters; so 9.000đ is no address|||tên.tên, phần cuối mở đầu bằng hai chữ cái; 9.000đ thì không phải⟧
+        hosts = {h.lower() for h in re.findall(HOST, word)}
         return "[removed]" if hosts - OUR_HOSTS else found[0]
 
     return re.sub(r"\S+", check, re.sub(r"<[^>]*>?", "[removed]", answer))

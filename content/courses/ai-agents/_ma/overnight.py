@@ -35,7 +35,9 @@ def overnight(
         if asked and asked["answer"] == "no":
             return refuse(call, "a person has said no; do not try again")
         # ⟦a yes counts for these facts and these hours only|||tiếng "có" chỉ có giá trị cho dữ kiện này, trong chừng này giờ⟧
-        fresh = asked and asked["card"] == facts and now() - asked["asked"] <= hours
+        fresh = asked and asked["card"] == facts
+        # ⟦a clock that was set back must not make a yes young again|||đồng hồ bị vặn lùi không được làm tiếng "có" trẻ lại⟧
+        fresh = fresh and 0 <= now() - asked["asked"] <= hours
         if fresh and asked["answer"] == "yes":
             return use(db, call)
         if not asked or asked["answer"]:
@@ -58,12 +60,13 @@ def decide(db: sqlite3.Connection, question: dict, yes: bool) -> bool:
     """⟦only for the card the person has seen, and only once|||chỉ cho đúng tấm thẻ người đó đã thấy, và chỉ một lần⟧"""
     done = db.execute(
         "UPDATE questions SET answer = ? WHERE run = ? AND call = ?"
-        " AND asked = ? AND answer IS NULL",
+        " AND asked = ? AND card = ? AND answer IS NULL",
         [
             "yes" if yes else "no",
             question["run"],
             question["call"],
             question["asked"],
+            json.dumps(question["card"], ensure_ascii=False),
         ],
     )
     db.commit()

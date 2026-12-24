@@ -31,7 +31,8 @@ def card(db: sqlite3.Connection, call: Call, job: str = "") -> Card:
     known = "SELECT 1 FROM parcels WHERE code = ?"
     if db.execute(known, [a.get("code")]).fetchone():
         p = find_parcel(db, a["code"])
-        facts = f"{p['status']}, {p['days_late']} days late, fee {p['fee']}"
+        # ⟦the promised day, not "2 days late": an age changes by itself at midnight|||ngày đã hẹn, không phải "trễ 2 ngày": số ngày trễ tự đổi lúc nửa đêm⟧
+        facts = f"{p['status']}, promised for {p['promised']}, fee {p['fee']}"
         rules = f"refund {due(db, a['code'])}"
     # ⟦the text of a message is no claim, it is the action itself|||chữ của tin nhắn không phải lời khai, nó chính là hành động⟧
     shown = {k: v for k, v in a.items() if k != "reason"}

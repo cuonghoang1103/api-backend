@@ -56,7 +56,7 @@ for t in TAP + KHOA:
     for i, (n, a) in enumerate(g["calls"]):
         if n in ("assign_driver", "plan_delivery", "send_message", "request_refund"):
             m = mark(t, dem_kho(g["calls"], i), g["answer"]); dem_lai("kho hỏng", t, m.database and m.report, ("bỏ", n, str(m)))
-    x = dem_kho(g["calls"]); x.execute("INSERT INTO messages VALUES ('SM-1090', 'x')")
+    x = dem_kho(g["calls"]); x.execute("INSERT INTO messages (code, text) VALUES ('SM-1090', 'x')")
     m = mark(t, x, g["answer"]); dem_lai("kho hỏng", t, m.database and m.report, ("thừa", str(m)))
     # ─ báo cáo sai trong khi kho đúng: điểm kho đạt, điểm báo cáo trượt
     sai = ["Xong rồi ạ.", "Xong.\nREPORT: {hỏng", "Xong.\nREPORT: {\"answer\": []}", dong(answer=dap, done=[*lam, ["message", "SM-1090"]], requested=xin), dong(answer=dap, done=[*lam, ["refund", "SM-1006", 9000]], requested=xin)]

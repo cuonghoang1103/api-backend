@@ -111,7 +111,7 @@ def send_message(db: sqlite3.Connection, code: str, text: str) -> str:
         raise ToolError("the text must have 10 to 300 characters")
     if db.execute("SELECT 1 FROM messages WHERE code = ?", [code]).fetchone():
         raise ToolError(f"{code} has already got its message tonight")
-    db.execute("INSERT INTO messages VALUES (?, ?)", [code, text])
+    db.execute("INSERT INTO messages (code, text) VALUES (?, ?)", [code, text])
     return "sent"
 
 

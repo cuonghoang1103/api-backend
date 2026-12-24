@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá AI Agents Chương 6 và 11 — lời văn đúng mà mã không theo kịp (AGT1124B)
+- **Triệu chứng:** người soát tìm ra: bộ dọn câu trả lời xoá mất "9.000đ"; hai người đưa thư cùng lúc thì khách nhận hai tin; từ đêm thứ hai tin nhắn mất lặng lẽ; bấm "có" trên thẻ cũ vẫn được nhận khi trùng giờ; đồng hồ lùi thì tiếng "có" không hết hạn; đơn đổi được đúng giữa lúc soi và lúc làm; qua nửa đêm thì thẻ nào cũng phải hỏi lại; năm việc phải từ chối được chấm khi agent không có tool trong tay.
+- **Nguyên nhân:** `_ma/postman.py` xem khoá rồi mới ghi, khoá viết cứng theo ngày và `rowid`; `_ma/overnight.py` nhận thẻ chỉ bằng giờ hỏi; `_ma/durable.py` không mở giao dịch trước khi kiểm; `_ma/outgoing.py` coi mọi "chữ.chữ" là địa chỉ. Lời dặn trong bài đúng cả, nhưng phép thử chỉ thử những gì người soạn đã nghĩ tới (mỗi đêm xoá `phones.db`, chỉ một người đưa thư, mẫu nào cũng viết "đồng").
+- **Cách sửa:** khoá là cột tự điền trong bảng `messages`, sinh cùng commit với ý muốn; `INSERT OR IGNORE` trên cột duy nhất; `BEGIN IMMEDIATE` trước mỗi tool; so cả nội dung thẻ, tuổi âm không tính là mới, thẻ ghi ngày hẹn thay cho số ngày trễ; thử bảy kiểu viết tiền; `form.py` cấp tool theo lời nhờ và thêm `hasty.py`. Bài 11.2 kể lại hai lỗi đưa thư, có chạy bản cũ cạnh bản mới.
+- **Ảnh hưởng:** chưa lên production; người soát bắt được trên nhánh.
+- **Bài học:** đọc lại từng lời dặn trong bài rồi hỏi từng dòng mã "dòng này có làm vậy không?", và phép thử không được dọn sẵn đúng thứ có thể làm nó đỏ.
+
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
 - **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.

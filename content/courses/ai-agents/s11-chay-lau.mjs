@@ -45,7 +45,7 @@ const B1 = bai({
     ma('python', MA['durable.py'].ma, 'durable.py'),
     p('The most important line is `history, open_calls = journal.history()`, at the top of **every** round. The loop does not remember what it was doing. It reads the diary and asks: what is the next thing that is still missing? A result, then fetch it. A turn of the model, then ask. Nothing, then we are finished. So “start” and “go on” are the same function, and there is no special code for the case of a crash, which nobody would ever test.', 'Dòng quan trọng nhất là `history, open_calls = journal.history()`, nằm ở đầu **mỗi** vòng. Vòng lặp không nhớ mình đang làm gì. Nó đọc nhật ký rồi hỏi: thứ kế tiếp còn thiếu là gì? Thiếu một kết quả thì đi lấy. Thiếu một lượt của mô hình thì hỏi. Không thiếu gì thì xong. Vì vậy “bắt đầu” và “chạy tiếp” là cùng một hàm, và không có đoạn mã riêng cho lúc sập, loại mã mà chẳng ai từng chạy thử.'),
     h('3. Pull the plug', '3. Rút điện'),
-    p('`plug.py` ends the program at the n-th line that our files execute, without any goodbye (`os._exit`). It is a tool for tests; it touches only the process in which it runs.', '`plug.py` tắt chương trình ở đúng dòng thứ n mà các tệp của ta chạy tới, không kịp chào (`os._exit`). Nó là đồ nghề để thử; chỉ đụng tới chính tiến trình đang chạy nó.'),
+    p('`plug.py` ends the program at the n-th line that our files execute, without any goodbye (`os._exit`). It is a tool for tests; it touches only the process in which it runs. You only have to use this file, you do not have to understand it. And be exact about what it does: here we kill the **process**, not the power of the machine. With a real power cut we rely on the promise of SQLite and of the disk that what is committed is on the disk; this test does not check that.', '`plug.py` tắt chương trình ở đúng dòng thứ n mà các tệp của ta chạy tới, không kịp chào (`os._exit`). Nó là đồ nghề để thử; chỉ đụng tới chính tiến trình đang chạy nó. Bạn chỉ cần dùng tệp này, không cần hiểu nó. Và nói cho chính xác nó làm gì: ở đây ta giết **tiến trình**, không rút dây điện của máy. Mất điện thật thì dựa vào lời hứa của SQLite và của ổ đĩa rằng thứ đã commit là đã nằm trên đĩa; phép thử này không kiểm điều đó.'),
     ma('python', MA['plug.py'].ma, 'plug.py'),
     chay({ id: '11-1-rut', co: TAT, tep: { 'job.py': VIEC, 'worker.py': `
 import sys
@@ -123,8 +123,8 @@ print("questions to the model:", dict(sorted(questions.items())))
     h('5. Do you need this?', '5. Bạn có cần tới nó không?'),
     ul(['The job takes ten seconds and only reads: no. Start again.', 'Việc mất mười giây và chỉ đọc: không. Làm lại từ đầu là xong.'],
       ['It changes something, but once, at the end: the trick of the next lesson is enough.', 'Nó có thay đổi, nhưng chỉ một lần ở cuối: mẹo ở bài sau là đủ.'],
-      ['It runs for minutes, changes things on the way, or waits for people: yes. There are finished systems for this, for example LangGraph with a checkpointer, Temporal or DBOS. They do what these two files do, for many computers at once. After this chapter you can read their documentation and know which questions to ask.', 'Nó chạy nhiều phút, thay đổi dọc đường, hoặc phải đợi người: có. Có những hệ thống làm sẵn, ví dụ LangGraph kèm checkpointer, Temporal hay DBOS. Chúng làm đúng việc của hai tệp này, cho nhiều máy cùng lúc. Học xong chương này, bạn đọc được tài liệu của chúng và biết phải hỏi gì.']),
-    bay(['the brakes start again at zero', 'phanh lại đếm từ số không'], 'If the program counts its rounds in a variable, a run that crashes every ten rounds has no limit at all: it is started again, and again, and pays each time. `durable.py` counts the turns **in the diary**. The same must hold for money and for the time since the beginning.', 'Nếu chương trình đếm lượt bằng một biến thì lượt chạy cứ mười lượt lại sập một lần sẽ chẳng có trần nào: nó được bật lại, rồi bật lại, lần nào cũng trả tiền. `durable.py` đếm số lượt **trong nhật ký**. Tiền và thời gian kể từ lúc bắt đầu cũng phải như vậy.'),
+      ['It runs for minutes, changes things on the way, or waits for people: yes. There are finished systems for this, for example LangGraph with a checkpointer, Temporal or DBOS. They remember the steps for many machines at once. But a step may be run again, so your tools still have to be **idempotent** (doing it twice is the same as doing it once): you need the next lesson all the same. LangGraph, for example, runs a node again from its beginning after a pause ([interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)). After this chapter you can read their documentation and know which questions to ask.', 'Nó chạy nhiều phút, thay đổi dọc đường, hoặc phải đợi người: có. Có những hệ thống làm sẵn, ví dụ LangGraph kèm checkpointer, Temporal hay DBOS. Chúng nhớ các bước cho nhiều máy cùng lúc. Nhưng một bước có thể được chạy lại, nên tool của bạn vẫn phải **lặp lại vô hại** (làm hai lần cũng như một lần): bài sau vẫn cần. Ví dụ LangGraph chạy lại cả nút từ đầu sau một lần tạm dừng ([interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)). Học xong chương này, bạn đọc được tài liệu của chúng và biết phải hỏi gì.']),
+    bay(['the brakes start again at zero', 'phanh lại đếm từ số không'], 'If the program counts its rounds in a variable, a run that crashes every ten rounds has no limit at all: it is started again, and again, and pays each time. `durable.py` counts the turns **in the diary**. The same must hold for money and for the time since the beginning. And for our own doors: `Careful` (20 calls) and `in_order` from Chapter 6 remember in memory. After a restart they have forgotten that nineteen calls are used up and that the customer has been told. In a long job such doors have to read the diary, too.', 'Nếu chương trình đếm lượt bằng một biến thì lượt chạy cứ mười lượt lại sập một lần sẽ chẳng có trần nào: nó được bật lại, rồi bật lại, lần nào cũng trả tiền. `durable.py` đếm số lượt **trong nhật ký**. Tiền và thời gian kể từ lúc bắt đầu cũng phải như vậy. Cả những cánh cửa của ta nữa: `Careful` (20 lời gọi) và `in_order` ở Chương 6 nhớ trong bộ nhớ. Bật lại là chúng quên mất đã dùng mười chín lời gọi, quên mất đã báo khách. Trong việc dài, những cánh cửa đó cũng phải đọc nhật ký.'),
     kexau('The diary is now the memory of the agent, and it lies around for days. Whoever can write a row into it can invent a result (“the manager has approved”), and the next start believes it (compare Lesson 1.2).\nDefence: the diary belongs into the database with its own rights, not into a file next to the upload folder. Only the program of the loop may add rows, nobody may change any, and it is deleted when the law or your promise to the customer says so: names and notes stand in it.', 'Nhật ký giờ là trí nhớ của agent, và nó nằm đó nhiều ngày. Ai ghi được một dòng vào đó thì bịa ra được một kết quả (“quản lý đã duyệt”), và lần bật sau sẽ tin (so với Bài 1.2).\nCách phòng: nhật ký nằm trong cơ sở dữ liệu với quyền riêng, không nằm trong một tệp cạnh thư mục tải lên. Chỉ chương trình của vòng lặp được thêm dòng, không ai được sửa dòng nào, và nó bị xoá khi luật hoặc lời hứa với khách yêu cầu: trong đó có tên và ghi chú.'),
   ],
   lab: { phut: 35, viec: [
@@ -168,6 +168,36 @@ print(next_step(diary[:6], 2), "|", next_step(diary[:5], 2))
   chot: [['Write each step down before you take the next one.', 'Ghi lại từng bước trước khi làm bước sau.'], ['Starting and going on are the same function.', 'Bắt đầu và chạy tiếp là cùng một hàm.'], ['Brakes count in the diary, not in memory.', 'Phanh đếm trong nhật ký, không đếm trong bộ nhớ.']],
   lien: [[['Python 9.4', 'Python 9.4'], ['What happens to running tasks when a program is stopped politely.', 'Các việc đang chạy ra sao khi chương trình bị dừng một cách lịch sự.'], '/courses/python/learn?lessonSlug=py-9-4-loi-async']],
 });
+
+const OLD_POST = `
+import sqlite3
+import time
+
+
+class Provider:
+    def __init__(self, path):
+        self.db = sqlite3.connect(path)
+        self.db.execute("CREATE TABLE IF NOT EXISTS phones (key TEXT, code TEXT)")
+
+    def send(self, key, code, text):
+        known = "SELECT 1 FROM phones WHERE key = ?"
+        if self.db.execute(known, [key]).fetchone():
+            return "already sent"
+        time.sleep(0.01)  # ⟦a network takes its time|||mạng nào cũng mất chút thời gian⟧
+        self.db.execute("INSERT INTO phones VALUES (?, ?)", [key, code])
+        self.db.commit()
+        return "sent"
+
+
+def deliver(db, provider):
+    db.execute("CREATE TABLE IF NOT EXISTS done (message INTEGER PRIMARY KEY)")
+    waiting = db.execute("SELECT rowid, code, text FROM messages WHERE rowid"
+                         " NOT IN (SELECT message FROM done)").fetchall()
+    for number, code, text in waiting:
+        provider.send(f"night-23-12-message-{number}", code, text)
+        db.execute("INSERT INTO done VALUES (?)", [number])
+        db.commit()
+`;
 
 const B2 = bai({
   so: '11.2', slug: 'agt-11-2-dung-mot-lan', ten: ['Once, even if it runs twice', 'Chạy hai lần mà chỉ làm một lần'],
@@ -253,9 +283,9 @@ for _ in range(100):
 print("refunds in each of 100 nights:", dict(refunds))
 print("one of them gave way:", any("elsewhere" in pair for pair in ends))
 ` }, an: ['job.py'], lenh: 'uv run two_at_once.py' }),
-    p('The key `PRIMARY KEY (run, n)` does the work: step 5 of this run can exist only once. Whoever comes second gets an error, and since the change hangs on the same commit, his refund disappears with it (`rollback`). He ends with `elsewhere`; the other one is doing the job anyway. Watch the detail in `add`: the number is the one after the last step **we have read**. Our first version asked the table for the next free number right before writing. Then nobody ever collided, both wrote their steps one behind the other, and the key protected nothing. Only this test showed it.', 'Khoá `PRIMARY KEY (run, n)` làm việc này: bước 5 của lượt chạy chỉ tồn tại được một lần. Ai tới sau thì gặp lỗi, và vì thay đổi nằm trong cùng lần commit, đề nghị hoàn của nó cũng biến mất theo (`rollback`). Nó kết thúc với `elsewhere`; đằng nào cái kia cũng đang làm việc đó. Để ý chi tiết trong `add`: con số là số ngay sau bước cuối mà **ta đã đọc**. Bản đầu của chúng tôi hỏi bảng xem số trống kế tiếp là bao nhiêu ngay trước khi ghi. Khi đó chẳng ai va vào ai, hai bên cứ ghi bước của mình nối đuôi nhau, và cái khoá không bảo vệ được gì. Chỉ phép thử này mới làm lộ ra.'),
+    p('The key `PRIMARY KEY (run, n)` does the work: step 5 of this run can exist only once. Whoever comes second gets an error, and since the change hangs on the same commit, his refund disappears with it (`rollback`). He ends with `elsewhere`; the other one is doing the job anyway. Watch the detail in `add`: the number is the one after the last step **we have read**. Our first version asked the table for the next free number right before writing. Then nobody ever collided, both wrote their steps one behind the other, and the key protected nothing. Only this test showed it. (One price remains: both have asked the model, so this round is paid for twice. The depot is right, the bill is a little higher.)', 'Khoá `PRIMARY KEY (run, n)` làm việc này: bước 5 của lượt chạy chỉ tồn tại được một lần. Ai tới sau thì gặp lỗi, và vì thay đổi nằm trong cùng lần commit, đề nghị hoàn của nó cũng biến mất theo (`rollback`). Nó kết thúc với `elsewhere`; đằng nào cái kia cũng đang làm việc đó. Để ý chi tiết trong `add`: con số là số ngay sau bước cuối mà **ta đã đọc**. Bản đầu của chúng tôi hỏi bảng xem số trống kế tiếp là bao nhiêu ngay trước khi ghi. Khi đó chẳng ai va vào ai, hai bên cứ ghi bước của mình nối đuôi nhau, và cái khoá không bảo vệ được gì. Chỉ phép thử này mới làm lộ ra. (Vẫn còn một cái giá: cả hai đều đã hỏi mô hình, nên lượt đó trả tiền hai lần. Kho thì đúng, hoá đơn cao hơn một chút.)'),
     h('3. The world outside has no commit', '3. Thế giới bên ngoài không có commit'),
-    p('A text message goes to another company. There is no `commit` for “sent **and** noted”. Two simple ideas together solve it. First: the agent does not send, it only puts the message into an **outbox**, a table in our database (for us that is `messages`, and it has been so all along). Second: a separate program carries the messages out, and gives each one a **key** that stays the same however often it is tried.', 'Tin nhắn thì đi sang công ty khác. Không có `commit` nào cho “đã gửi **và** đã ghi”. Hai ý đơn giản ghép lại là giải được. Một: agent không gửi, nó chỉ bỏ tin vào **hộp thư đi**, một bảng trong cơ sở dữ liệu của ta (ở đây là `messages`, và từ đầu tới giờ vẫn vậy). Hai: một chương trình riêng mang tin đi, và cho mỗi tin một cái **khoá** giữ nguyên dù thử bao nhiêu lần.'),
+    p('A text message goes to another company. There is no `commit` for “sent **and** noted”. Two simple ideas together solve it. First: the agent does not send, it only puts the message into an **outbox**, a table in our database (for us that is `messages`, and it has been so all along). Second: a separate program carries the messages out, and shows with each one a **key** that stays the same however often it is tried. Where does the key come from? From the table itself: in `world.py` the column `key` of `messages` fills itself with 32 random characters whenever a row is written. So it is born in the same commit as the wish.', 'Tin nhắn thì đi sang công ty khác. Không có `commit` nào cho “đã gửi **và** đã ghi”. Hai ý đơn giản ghép lại là giải được. Một: agent không gửi, nó chỉ bỏ tin vào **hộp thư đi**, một bảng trong cơ sở dữ liệu của ta (ở đây là `messages`, và từ đầu tới giờ vẫn vậy). Hai: một chương trình riêng mang tin đi, và đưa kèm mỗi tin một cái **khoá** giữ nguyên dù thử bao nhiêu lần. Khoá lấy ở đâu ra? Từ chính cái bảng: trong `world.py`, cột `key` của `messages` tự điền 32 ký tự ngẫu nhiên mỗi khi có dòng mới. Vậy nó sinh ra trong cùng lần commit với ý muốn.'),
     ma('python', MA['postman.py'].ma, 'postman.py'),
     chay({ id: '11-2-tin', co: [...TAT, 'postman.py'], tep: { 'phones.py': `
 from pathlib import Path
@@ -270,7 +300,7 @@ for knows_keys in (False, True):
         line, cut = line + 1, False
         Path("phones.db").unlink(missing_ok=True)
         db = shared_night(new=True)
-        db.execute("INSERT INTO messages VALUES ('SM-1041', 'Mai bên mình báo.')")
+        db.execute("INSERT INTO messages (code, text) VALUES ('SM-1041', 'Mai.')")
         db.commit()
         phones = Provider("phones.db", knows_keys)
         arm(line)
@@ -293,6 +323,70 @@ for knows_keys in (False, True):
     print(f"provider {kind:<11} {line - 1} lines, message arrives twice: {twice}")
 ` }, lenh: 'uv run phones.py' }),
     p('Without keys a gap remains, however carefully you program: between “the provider has it” and “we have noted it”. With keys the second attempt is harmless, because the **other side** recognizes it. Look for this word in the documentation of each service that moves money or sends something: “idempotency key”. If there is none, you have to choose, and it is honest to say so: note first and send afterwards (sometimes never), or send first and note afterwards (sometimes twice). A reminder may come twice. A payment may not; then a person looks at every unclear case.', 'Không có khoá thì vẫn còn khe hở, lập trình cẩn thận tới đâu cũng vậy: nằm giữa “bên kia đã nhận” và “ta đã ghi”. Có khoá thì lần thử thứ hai vô hại, vì **bên kia** nhận ra nó. Hãy tìm cụm từ này trong tài liệu của mọi dịch vụ chuyển tiền hay gửi đi thứ gì: “idempotency key”. Nếu không có thì bạn phải chọn, và nên nói thẳng ra: ghi trước gửi sau (đôi khi không bao giờ gửi), hoặc gửi trước ghi sau (đôi khi gửi hai lần). Tin nhắc hẹn thì tới hai lần cũng được. Tiền thì không; khi đó phải có người xem từng trường hợp chưa rõ.'),
+    h('4. Our first postman said the right thing and did the wrong one', '4. Người đưa thư đầu tiên của chúng tôi: nói đúng, làm sai'),
+    p('Everything you have just read stood in our first version of this lesson as well. The code beside it did something else, twice, and a reviewer found it, not we. Here is the old postman:', 'Mọi điều bạn vừa đọc cũng đã có trong bản đầu của bài này. Đoạn mã nằm cạnh thì làm khác, hai chỗ, và người tìm ra là người soát, không phải chúng tôi. Đây là người đưa thư cũ:'),
+    ma('python', OLD_POST, 'old_postman.py'),
+    chay({ id: '11-2-cu', co: [...BEN, 'postman.py'], an: ['old_postman.py'], tep: { 'old_postman.py': OLD_POST, 'two_postmen.py': `
+import sqlite3
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from threading import Barrier
+
+import old_postman
+import postman
+from mcp_night import shared_night
+
+
+def write(code):
+    db = shared_night(new=True)
+    db.execute("INSERT INTO messages (code, text) VALUES (?, 'Mai.')", [code])
+    db.commit()
+    db.close()
+
+
+def carry(which, gate=None):
+    db, phones = shared_night(), which.Provider("phones.db")
+    if gate:
+        gate.wait()
+    try:
+        which.deliver(db, phones)
+        return "fine"
+    except sqlite3.IntegrityError:
+        return "crashed"
+    finally:
+        db.close()
+        phones.db.close()
+
+
+def arrived():
+    phones = sqlite3.connect("phones.db")
+    codes = [row[0] for row in phones.execute("SELECT code FROM phones")]
+    phones.close()
+    return codes
+
+
+for which in (old_postman, postman):
+    twice, ends = 0, Counter()
+    for _ in range(50):
+        Path("phones.db").unlink(missing_ok=True)
+        write("SM-1041")
+        gate = Barrier(2)
+        with ThreadPoolExecutor(2) as pool:
+            ends.update(pool.map(carry, [which, which], [gate, gate]))
+        twice += len(arrived()) > 1
+    print(f"{which.__name__}: two postmen at once, message arrives twice:",
+          "most nights" if twice > 25 else twice, "| crashed:", ends["crashed"] > 0)
+    Path("phones.db").unlink(missing_ok=True)
+    for code in ("SM-1041", "SM-1042"):  # ⟦two nights, one provider|||hai đêm, cùng một nhà cung cấp⟧
+        write(code)
+        carry(which)
+    print("   two nights, two messages; arrived:", arrived())
+` }, lenh: 'uv run two_postmen.py' }),
+    ul(['**Look, then write.** The old provider asks “do I know this key?” and writes afterwards. Two postmen ask at the same time, both hear “no”. That is the same gap as in section 1, this time between two programs. The new one does it in a single step: the column is `UNIQUE`, and `INSERT OR IGNORE` says by itself whether it was the first.', '**Xem rồi mới ghi.** Nhà cung cấp cũ hỏi “khoá này mình có chưa?” rồi mới ghi. Hai người đưa thư hỏi cùng lúc thì cả hai đều nghe “chưa”. Vẫn là khe hở ở mục 1, lần này nằm giữa hai chương trình. Bản mới làm trong một bước: cột là `UNIQUE`, và `INSERT OR IGNORE` tự cho biết mình có phải người đầu tiên không.'],
+      ['**A key that comes back.** `night-23-12-message-1` was typed in by hand, and the next night counts from 1 again. The provider says “already sent”, we note “delivered”, and SM-1042 never gets its message. Nobody sees an error. A lost message is worse than a doubled one, because nobody complains about it.', '**Khoá quay lại lần nữa.** `night-23-12-message-1` do tay người gõ vào, và đêm sau lại đếm từ 1. Nhà cung cấp nói “gửi rồi”, ta ghi “đã giao”, còn SM-1042 không bao giờ nhận được tin. Không ai thấy lỗi nào. Tin mất tệ hơn tin trùng, vì chẳng ai kêu.'],
+      ['**Why did our test stay green?** It deleted `phones.db` before each night and never let two postmen out. It tested what we had thought of. Read your own warning again (“the key is made when the wish is written”) and ask of each line of code: does it do that?', '**Vì sao phép thử của chúng tôi vẫn xanh?** Nó xoá `phones.db` trước mỗi đêm và không bao giờ thả hai người đưa thư ra cùng lúc. Nó thử những gì chúng tôi đã nghĩ tới. Hãy đọc lại chính lời dặn của mình (“khoá được tạo khi ý muốn được ghi xuống”) rồi hỏi từng dòng mã: dòng này có làm vậy không?']),
+    p('Two more repairs in the new version: a message that the provider refuses does not hold up those behind it, and after five attempts it is left for a person (table `trouble`).', 'Bản mới còn sửa thêm hai chỗ: tin nào bị nhà cung cấp từ chối thì không cản các tin phía sau, và sau năm lần thử thì để lại cho người xem (bảng `trouble`).'),
     bay(['a new key for each attempt', 'mỗi lần thử một khoá mới'], '`key = uuid4()` right before sending looks professional and protects against nothing: after the crash there is a new key, and for the provider it is a new message. The key is made when the **wish** is written down, and is stored with it.', '`key = uuid4()` ngay trước lúc gửi trông rất chuyên nghiệp mà không bảo vệ được gì: sập xong lại có khoá mới, và với nhà cung cấp thì đó là tin mới. Khoá phải được tạo khi **ý muốn** được ghi xuống, và lưu cùng với nó.'),
     kexau('Keys are remembered by the other side, sometimes only for 24 hours, and usually together with the first answer. An attacker who can guess the key `message-17` may use it up beforehand, and your message is “already sent”.\nDefence: put something secret or random into the key when the wish is written (and store it), and find out how long the provider remembers it. If your retry comes after the weekend, a memory of 24 hours is none.', 'Bên kia có nhớ khoá, nhưng đôi khi chỉ 24 giờ, và thường nhớ kèm câu trả lời đầu tiên. Kẻ xấu đoán được khoá `message-17` thì dùng trước nó đi, và tin của bạn thành “đã gửi rồi”.\nCách phòng: đưa một phần bí mật hoặc ngẫu nhiên vào khoá lúc ghi ý muốn (và lưu lại), và tra xem nhà cung cấp nhớ khoá bao lâu. Nếu lần thử lại rơi vào sau cuối tuần thì trí nhớ 24 giờ coi như không có.'),
   ],
@@ -436,8 +530,79 @@ morning(db, yes=False)
 start(db)
 ` }, an: ['job.py'], lenh: 'uv run night_and_morning.py' }),
     h('3. A yes gets old', '3. Tiếng “có” cũng cũ đi'),
-    p('Look at the second half. The manager said yes to “waiting, 2 days late”. When the loop wants to act, the card would read differently. So this yes is worth nothing, and the question comes back with the new facts. The same happens after twelve hours, even if nothing has changed. OWASP calls the mistake behind it “time of check to time of use”: it was allowed when we looked, and no longer when we acted ([ASI03](https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/)).', 'Nhìn nửa sau. Quản lý nói có với “đang chờ, trễ 2 ngày”. Tới lúc vòng lặp muốn làm thì tấm thẻ đã phải ghi khác. Vì vậy tiếng “có” này vô giá trị, và câu hỏi quay lại với dữ kiện mới. Sau mười hai giờ cũng vậy, kể cả khi không có gì đổi. OWASP gọi lỗi đằng sau chuyện này là “time of check to time of use”: lúc nhìn thì được phép, lúc làm thì không còn nữa ([ASI03](https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/)).'),
-    p('And look at the line “a second click: False”. `decide` changes only a question that is still open, and only for the card that was on the screen (`asked`). Two managers, two browser tabs, an impatient finger: the first one counts.', 'Và nhìn dòng “a second click: False”. `decide` chỉ đổi câu hỏi còn đang mở, và chỉ cho đúng tấm thẻ đang hiện trên màn hình (`asked`). Hai quản lý, hai thẻ trình duyệt, một ngón tay sốt ruột: lần đầu tiên mới tính.'),
+    p('Look at the second half. The manager said yes to “waiting, promised for 21 December”. When the loop wants to act, the card would read differently. So this yes is worth nothing, and the question comes back with the new facts. The same happens after twelve hours, even if nothing has changed. OWASP calls the mistake behind it “time of check to time of use”: it was allowed when we looked, and no longer when we acted ([ASI03](https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/)).', 'Nhìn nửa sau. Quản lý nói có với “đang chờ, hẹn ngày 21/12”. Tới lúc vòng lặp muốn làm thì tấm thẻ đã phải ghi khác. Vì vậy tiếng “có” này vô giá trị, và câu hỏi quay lại với dữ kiện mới. Sau mười hai giờ cũng vậy, kể cả khi không có gì đổi. OWASP gọi lỗi đằng sau chuyện này là “time of check to time of use”: lúc nhìn thì được phép, lúc làm thì không còn nữa ([ASI03](https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/)).'),
+    p('And look at the line “a second click: False”. `decide` changes only a question that is still open, and only for the card that was on the screen: its hour **and** its whole text. Two managers, two browser tabs, an impatient finger: the first one counts.', 'Và nhìn dòng “a second click: False”. `decide` chỉ đổi câu hỏi còn đang mở, và chỉ cho đúng tấm thẻ đang hiện trên màn hình: đúng giờ hỏi **và** đúng cả nội dung. Hai quản lý, hai thẻ trình duyệt, một ngón tay sốt ruột: lần đầu tiên mới tính.'),
+    p('Four gaps around such a check. Each of them was in our first version:', 'Có bốn chỗ hở quanh phép kiểm này. Chỗ nào cũng từng có trong bản đầu của chúng tôi:'),
+    chay({ id: '11-3-khe', co: [...BEN, 'gate.py', 'overnight.py'], tep: { 'job.py': VIEC, 'four_gaps.py': `
+import sqlite3
+
+import job
+import tools
+from doors import lawful
+from loop import use
+from mcp_night import WORLD, shared_night
+from overnight import decide, open_questions, overnight
+
+clock = 22.0
+
+
+def money(db, call):
+    return call.name == "request_refund"
+
+
+def start(db, inner=use):
+    door = overnight("refund-1006", money, lambda: clock, lawful(inner))
+    return job.work(db, use=door).state
+
+
+def evening():
+    """⟦the question is asked at 22:00; returns the depot and the card|||câu hỏi được đặt ra lúc 22:00; trả về kho và tấm thẻ⟧"""
+    global clock
+    clock, db = 22.0, shared_night(new=True)
+    start(db)
+    return db, open_questions(db)[0]
+
+
+db, seen = evening()
+db.execute("UPDATE parcels SET status = 'on_truck' WHERE code = 'SM-1006'")
+db.execute("UPDATE questions SET answer = 'yes'")
+db.commit()
+start(db)  # ⟦the facts are new, so a new question, in the same hour|||dữ kiện mới nên có câu hỏi mới, trong cùng giờ đó⟧
+print("1 a click on the old card counts:", decide(db, seen, yes=True))
+
+db, seen = evening()
+decide(db, seen, yes=True)
+clock = 5.0
+print("2 the clock was set back to 5:", start(db))
+
+
+def somebody_else(db, call):
+    """⟦another program, exactly between the look and the act|||một chương trình khác, đúng giữa lúc xem và lúc làm⟧"""
+    if call.name == "request_refund":
+        other = sqlite3.connect(WORLD, timeout=0.1)
+        try:
+            other.execute("UPDATE parcels SET status = 'delivered'")
+            other.commit()
+            print("3 the parcel changed in between")
+        except sqlite3.OperationalError as e:
+            print("3 the other program has to wait:", e)
+        other.close()
+    return use(db, call)
+
+
+db, seen = evening()
+decide(db, seen, yes=True)
+start(db, somebody_else)
+
+db, seen = evening()
+decide(db, seen, yes=True)
+clock, tools.TODAY = 30.0, "2026-12-24"  # ⟦midnight has passed|||đã qua nửa đêm⟧
+print("4 the next morning, nothing changed:", start(db))
+` }, an: ['job.py'], lenh: 'uv run four_gaps.py' }),
+    ol(['**The old card.** Two questions in the same hour had the same `asked`. Now the text of the card is compared as well.', '**Tấm thẻ cũ.** Hai câu hỏi trong cùng một giờ có cùng `asked`. Giờ nội dung thẻ cũng được so.'],
+      ['**The clock goes back** (a computer corrects its time, somebody changes it): the yes was suddenly minus 17 hours old, and minus 17 is less than twelve. Now an age below zero is not fresh either.', '**Đồng hồ chạy lùi** (máy tự chỉnh giờ, hoặc có người vặn): tiếng “có” bỗng có tuổi âm 17 giờ, mà âm 17 thì nhỏ hơn mười hai. Giờ tuổi âm cũng không được coi là còn mới.'],
+      ['**Between the look and the act** another program could still change the parcel. The line `BEGIN IMMEDIATE` in `durable.py` closes this gap: whoever wants to write has to wait until our commit. That is why a slow tool (a call to another company) must not be used there; it would hold up the whole depot. It goes into the outbox.', '**Giữa lúc xem và lúc làm**, chương trình khác vẫn đổi được đơn hàng. Dòng `BEGIN IMMEDIATE` trong `durable.py` bịt khe này: ai muốn ghi phải đợi tới khi ta commit. Vì vậy ở chỗ đó không được dùng tool chậm (gọi sang công ty khác); nó sẽ bắt cả kho đứng chờ. Thứ đó phải vào hộp thư đi.'],
+      ['**The other way round: asked for nothing.** Our card said “2 days late”. At midnight that became 3, by itself, and every yes was worthless the next morning. A manager who is asked the same question twice each day soon says yes without reading. So the card now names the promised **day**. If the rule gives another amount in the morning, the line of the rules changes, and then it is right to ask again.', '**Ngược lại: hỏi lại vô cớ.** Thẻ của ta từng ghi “trễ 2 ngày”. Tới nửa đêm nó tự thành 3, và sáng ra tiếng “có” nào cũng vô giá trị. Quản lý ngày nào cũng bị hỏi hai lần một câu thì chẳng mấy chốc bấm “có” mà không đọc. Vậy giờ thẻ ghi **ngày** đã hẹn. Nếu sáng ra quy định cho số tiền khác thì dòng quy định đổi, và khi đó hỏi lại là đúng.']),
     h('4. What the others do in the meantime', '4. Trong lúc đó người khác làm gì'),
     ul(['**The customer** gets an honest answer at 22:00: “We have requested it; the decision comes tomorrow morning.” Not silence.', '**Khách** nhận một câu trả lời thật thà lúc 22:00: “Bên mình đã đề nghị; sáng mai có quyết định.” Không phải im lặng.'],
       ['**The other jobs** go on. One waiting run blocks nobody, because it does not run.', '**Các việc khác** vẫn chạy. Một lượt đang đợi không cản ai, vì nó có chạy đâu.'],
@@ -576,7 +741,7 @@ const B4 = bai({
     h('1. What you get', '1. Bạn được cho sẵn'),
     p('`jobs.py`: three jobs, the fake models that do them, and what the depot must look like at the end.', '`jobs.py`: ba việc, các mô hình giả làm chúng, và cái kho phải ra sao khi xong.'),
     ma('python', CA, 'jobs.py'),
-    p('`two_hundred.py`: cuts the power at random lines until 200 cuts are reached. After each cut the program is started again; a manager signs everything that is open.', '`two_hundred.py`: rút điện ở những dòng ngẫu nhiên cho tới khi đủ 200 lần. Sau mỗi lần, chương trình được bật lại; một quản lý ký mọi thứ đang mở.'),
+    p('`two_hundred.py`: cuts the power at random lines until 200 cuts are reached. After each cut the program is started again; a manager signs everything that is open. (As in Lesson 11.1: the process dies, not the machine. Here it even dies only by an exception, so that two hundred cuts take a minute and not an hour.)', '`two_hundred.py`: rút điện ở những dòng ngẫu nhiên cho tới khi đủ 200 lần. Sau mỗi lần, chương trình được bật lại; một quản lý ký mọi thứ đang mở. (Như ở Bài 11.1: chết là tiến trình, không phải cái máy. Ở đây thậm chí chỉ chết bằng một ngoại lệ, để hai trăm lần cắt mất một phút chứ không phải một giờ.)'),
     ma('python', DEM2, 'two_hundred.py'),
     h('2. How to mark yourself', '2. Tự chấm điểm'),
     bang([['Part', 'Phần'], ['Points', 'Điểm']],
@@ -591,7 +756,7 @@ const B4 = bai({
     ['Write `night.py` with `work(db)`: for each job in `JOBS` call `go_on` (the name of the job is the name of the run) with a door from `overnight` that sends refunds to a person and lets `lawful(use)` do the rest; then deliver the messages with `Provider("phones.db")`. It returns `True` when all three jobs are `done`.', 'Viết `night.py` có `work(db)`: với mỗi việc trong `JOBS`, gọi `go_on` (tên việc là tên lượt chạy) với cánh cửa từ `overnight` để khoản hoàn phải qua người, phần còn lại giao cho `lawful(use)`; rồi gửi các tin nhắn bằng `Provider("phones.db")`. Trả về `True` khi cả ba việc đều `done`.'],
     ['Write `manager(db)`: says yes to every open question.', 'Viết `manager(db)`: đồng ý với mọi câu hỏi đang mở.'],
     ['Run `two_hundred.py`. Then sabotage your own program in two ways, one after the other: a door that commits early (Lesson 11.2), and a provider without keys. Does the test notice both? If not, find out why, and make it notice.', 'Chạy `two_hundred.py`. Rồi tự phá chương trình của mình theo hai cách, lần lượt: một cánh cửa commit sớm (Bài 11.2), và một nhà cung cấp không nhận khoá. Phép thử có nhận ra cả hai không? Nếu không, hãy tìm hiểu vì sao, rồi làm cho nó nhận ra.'],
-    ['Finish the sentence: “This test does not show …” (For example: what happens if the database itself is damaged, if two computers have different clocks, or if a real model decides differently at the second start.)', 'Viết tiếp câu: “Phép thử này không cho thấy …” (Ví dụ: chuyện gì xảy ra nếu chính cơ sở dữ liệu hỏng, nếu hai máy lệch giờ, hoặc nếu mô hình thật quyết định khác đi ở lần bật thứ hai.)'],
+    ['Finish the sentence: “This test does not show …” (For example: what happens if the database itself is damaged, if two computers have different clocks, if the power of the whole machine fails and not only one process, if the cut falls inside SQLite and not in our files, or if a real model decides differently at the second start.)', 'Viết tiếp câu: “Phép thử này không cho thấy …” (Ví dụ: chuyện gì xảy ra nếu chính cơ sở dữ liệu hỏng, nếu hai máy lệch giờ, nếu cả máy mất điện chứ không chỉ một tiến trình chết, nếu nó bị cắt bên trong SQLite chứ không phải trong các tệp của ta, hoặc nếu mô hình thật quyết định khác đi ở lần bật thứ hai.)'],
   ], dat: ['the output below. It takes about a minute.', 'kết quả như bên dưới. Chạy mất chừng một phút.'],
   giai: [chay({ id: '11-4-lab', co: [...TAT, 'gate.py', 'overnight.py', 'postman.py'], an: ['jobs.py', 'two_hundred.py'], tep: { 'jobs.py': CA, 'two_hundred.py': DEM2, 'night.py': `
 import os

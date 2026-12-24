@@ -14,7 +14,8 @@ CREATE TABLE parcels (code TEXT PRIMARY KEY, sender TEXT, receiver TEXT, phone T
     district TEXT, depot TEXT, weight_kg REAL, fee INT, cod INT, status TEXT,
     driver TEXT, promised TEXT, tries INT, note TEXT);
 CREATE TABLE plans (code TEXT, day TEXT, slot TEXT);
-CREATE TABLE messages (code TEXT, text TEXT);
+CREATE TABLE messages (code TEXT, text TEXT,
+    key TEXT DEFAULT (lower(hex(randomblob(16)))));
 CREATE TABLE refunds (code TEXT, amount INT, reason TEXT, state TEXT);
 """
 

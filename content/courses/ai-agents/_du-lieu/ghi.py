@@ -65,7 +65,7 @@ class May(playback.Handler):
             if ly_do := self.so.xin():
                 return 429, playback.error(f"ghi.py dừng: {ly_do}")
             khoa = os.environ[f"GHI_{ten}_KEY"]
-            r = httpx.post(os.environ[f"GHI_{ten}_URL"] + duong, json=body, timeout=180, headers={"x-api-key": khoa, "authorization": f"Bearer {khoa}", "anthropic-version": "2023-06-01"})
+            r = httpx.post(os.environ[f"GHI_{ten}_URL"] + duong, json=body, timeout=180, headers={"x-api-key": khoa, "authorization": f"Bearer {khoa}", "anthropic-version": os.environ.get("GHI_CLAUDE_BAN", "2026-10-21")})
             try:
                 dap = r.json()
             except json.JSONDecodeError:

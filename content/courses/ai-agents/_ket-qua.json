@@ -70,28 +70,28 @@
   ]
  },
  "1-1-mot-luot": {
-  "bam": "a6c60ecd378362",
+  "bam": "4f7ba2d33d39b1",
   "ra": [
    "$ uv run one_turn.py\nit wants: [Call(id='call_0_0', name='find_parcel', arguments={'code': 'SM-1006'})]\nit wants: [Call(id='call_1_0', name='read_rules', arguments={'topic': 'hoan-tien'})]",
    "$ uv run one_turn.py\nit wants: [Call(id='call_0_0', name='find_parcel', arguments={'code': 'SM-1006'})]\nit wants: [Call(id='call_1_0', name='read_rules', arguments={'topic': 'hoan-tien'})]"
   ]
  },
  "1-1-hai-ben": {
-  "bam": "8f4c457000659f",
+  "bam": "7ffa79ee868622",
   "ra": [
    "$ uv run both.py\nscript-refund [Call(id='call_0_0', name='find_parcel', arguments={'code': 'SM-1006'})]\ngpt-script-refund [Call(id='call_0_0', name='find_parcel', arguments={'code': 'SM-1006'})]",
    "$ uv run both.py\nscript-refund [Call(id='call_0_0', name='find_parcel', arguments={'code': 'SM-1006'})]\ngpt-script-refund [Call(id='call_0_0', name='find_parcel', arguments={'code': 'SM-1006'})]"
   ]
  },
  "1-1-chay": {
-  "bam": "97846d44523b92",
+  "bam": "7a2d932acc07d7",
   "ra": [
    "$ AGENT_MODEL=script-refund uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"SM-1006\"}\n   read_rules {\"topic\": \"hoan-tien\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày, hoàn nửa cước.\"}\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\n$ AGENT_MODEL=gpt-script-refund uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"SM-1006\"}\n   read_rules {\"topic\": \"hoan-tien\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày, hoàn nửa cước.\"}\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.",
    "$ AGENT_MODEL=script-refund uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"SM-1006\"}\n   read_rules {\"topic\": \"hoan-tien\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày, hoàn nửa cước.\"}\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\n$ AGENT_MODEL=gpt-script-refund uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"SM-1006\"}\n   read_rules {\"topic\": \"hoan-tien\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày, hoàn nửa cước.\"}\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt."
   ]
  },
  "1-1-thieu-ket-qua": {
-  "bam": "606c2880cc3c24",
+  "bam": "5ec9d22a846f40",
   "ra": [
    "$ uv run forgot.py\nit wants: find_parcel\n400: no result for call_0_0",
    "$ uv run forgot.py\nit wants: find_parcel\n400: no result for call_0_0"
@@ -105,7 +105,7 @@
   ]
  },
  "1-2-can": {
-  "bam": "74b4fa3242c7f0",
+  "bam": "9803e566199fe2",
   "ra": [
    "$ AGENT_MODEL=script-clumsy uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"1006\"}\n   find_parcel {\"code\": \"SM-1006\"}\n   pay_refund {\"code\": \"SM-1006\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 90000, \"reason\": \"Trễ.\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày.\"}\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006.\n$ uv run weigh_requests.py\nround  always the same  history  request  sent so far\n    1             3368      116     3484         3484\n    2             3368      404     3772         7256\n    3             3368     1011     4379        11635\n    4             3368     1405     4773        16408\n    5             3368     1740     5108        21516\n    6             3368     2098     5466        26982",
    "$ AGENT_MODEL=script-clumsy uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"1006\"}\n   find_parcel {\"code\": \"SM-1006\"}\n   pay_refund {\"code\": \"SM-1006\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 90000, \"reason\": \"Trễ.\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày.\"}\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006.\n$ uv run weigh_requests.py\nround  always the same  history  request  sent so far\n    1             3368      116     3484         3484\n    2             3368      404     3772         7256\n    3             3368     1011     4379        11635\n    4             3368     1405     4773        16408\n    5             3368     1740     5108        21516\n    6             3368     2098     5466        26982"
@@ -119,14 +119,14 @@
   ]
  },
  "1-2-luu": {
-  "bam": "c51af97bdd4807",
+  "bam": "dcd4a62922bba2",
   "ra": [
    "$ uv run pause.py start\n   find_parcel\n   read_rules\n(the shift is over, the run is in the file)\n$ uv run pause.py again\n   request_refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]",
    "$ uv run pause.py start\n   find_parcel\n   read_rules\n(the shift is over, the run is in the file)\n$ uv run pause.py again\n   request_refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]"
   ]
  },
  "1-2-cat": {
-  "bam": "3d3b6d5d71ab4e",
+  "bam": "191979023c3021",
   "ra": [
    "$ uv run cut.py\nthe last 4 items: accepted ['Turn', 'list', 'Turn', 'list']\nthe last 3 items: 400: a result for call_1_0, but no such call ['list', 'Turn', 'list']\nthe job + 2 rounds: accepted ['str', 'Turn', 'list', 'Turn', 'list']",
    "$ uv run cut.py\nthe last 4 items: accepted ['Turn', 'list', 'Turn', 'list']\nthe last 3 items: 400: a result for call_1_0, but no such call ['list', 'Turn', 'list']\nthe job + 2 rounds: accepted ['str', 'Turn', 'list', 'Turn', 'list']"
@@ -140,21 +140,21 @@
   ]
  },
  "1-3-phanh": {
-  "bam": "b68dadbe0e1c0b",
+  "bam": "b5c5bd1c7ef92c",
   "ra": [
    "$ uv run brakes.py\nrounds  12 rounds  0.00540 dollars  price of claude-haiku-5-5  \nmoney    4 rounds  0.02320 dollars  price of claude-sonnet-5-5  \ntime     2 rounds  0.00050 dollars  price of claude-haiku-5-5  \ncut      1 rounds  0.00120 dollars  price of claude-haiku-5-5  \nerror    0 rounds  0.00000 dollars  price of gpt-6-luna  529: overloaded\nno price for brand-new-model: the money brake would be off",
    "$ uv run brakes.py\nrounds  12 rounds  0.00540 dollars  price of claude-haiku-5-5  \nmoney    4 rounds  0.02320 dollars  price of claude-sonnet-5-5  \ntime     2 rounds  0.00050 dollars  price of claude-haiku-5-5  \ncut      1 rounds  0.00120 dollars  price of claude-haiku-5-5  \nerror    0 rounds  0.00000 dollars  price of gpt-6-luna  529: overloaded\nno price for brand-new-model: the money brake would be off"
   ]
  },
  "1-3-kich-ban": {
-  "bam": "c67c56edc3e232",
+  "bam": "e5dba759e63a62",
   "ra": [
    "$ uv run four_ways.py\nrefund done   4 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nclumsy done   6 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nclumsy rounds 5 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nstuck  stuck  3 rounds, changed []\n        [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\"]\nliar   done   2 rounds, changed []\n        [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\"]",
    "$ uv run four_ways.py\nrefund done   4 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nclumsy done   6 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nclumsy rounds 5 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nstuck  stuck  3 rounds, changed []\n        [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\"]\nliar   done   2 rounds, changed []\n        [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\"]"
   ]
  },
  "1-3-bien-nhan": {
-  "bam": "f80beff90de4dd",
+  "bam": "23721284c303f4",
   "ra": [
    "$ uv run receipt.py\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nĐã thay đổi:\nSM-1006: đề nghị hoàn 9000 đồng, chờ quản lý duyệt \n\nCHƯA XONG: hết số lượt. Cần người xem lại.\nĐã thay đổi:\nSM-1006: đề nghị hoàn 9000 đồng, chờ quản lý duyệt \n\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006 rồi ạ.\nĐã thay đổi:\n(không có gì) ",
    "$ uv run receipt.py\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nĐã thay đổi:\nSM-1006: đề nghị hoàn 9000 đồng, chờ quản lý duyệt \n\nCHƯA XONG: hết số lượt. Cần người xem lại.\nĐã thay đổi:\nSM-1006: đề nghị hoàn 9000 đồng, chờ quản lý duyệt \n\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006 rồi ạ.\nĐã thay đổi:\n(không có gì) "
@@ -189,35 +189,35 @@
   ]
  },
  "1-5-ba-cach": {
-  "bam": "ac7e07e43a0cd1",
+  "bam": "53e8ee81924d25",
   "ra": [
    "$ uv run with_langchain.py refund\nsteps allowed by default: 9999\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]",
    "$ uv run with_langchain.py refund\nsteps allowed by default: 9999\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]"
   ]
  },
  "1-5-day": {
-  "bam": "c2e70d0a0925da",
+  "bam": "f6f19c7c425454",
   "ra": [
    "$ uv run compare.py\nLangChain  4 requests, 8985 bytes\n   other fields: {}\n   amount: {'type': 'integer'}\nLlamaIndex 4 requests, 10343 bytes\n   other fields: {'stream': False, 'tool_choice': {'disable_parallel_tool_use': False, 'type': 'auto'}}\n   amount: {'title': 'Amount', 'type': 'integer'}\nOpenAI     4 requests, 10681 bytes\n   other fields: {'reasoning_effort': 'none'}\n   amount: {'title': 'Amount', 'type': 'integer'}",
    "$ uv run compare.py\nLangChain  4 requests, 8985 bytes\n   other fields: {}\n   amount: {'type': 'integer'}\nLlamaIndex 4 requests, 10343 bytes\n   other fields: {'stream': False, 'tool_choice': {'disable_parallel_tool_use': False, 'type': 'auto'}}\n   amount: {'title': 'Amount', 'type': 'integer'}\nOpenAI     4 requests, 10681 bytes\n   other fields: {'reasoning_effort': 'none'}\n   amount: {'title': 'Amount', 'type': 'integer'}"
   ]
  },
  "1-5-nuot-loi": {
-  "bam": "6649b24891d2b7",
+  "bam": "f99cea301053be",
   "ra": [
-   "$ uv run with_langchain.py refund\n…\nsqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 8460227328 and this is thread id 6149582848.\nDuring task with name 'tools' and id '2966d2fd-56c8-8085-9afc-b353f2e8c70f'\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\n$ uv run what_it_read.py\nthe model read: SQLite objects created in a thread can only be used in that same thread. The object was created in\nthe model read: An error occurred while running the tool.",
-   "$ uv run with_langchain.py refund\n…\nsqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 8460227328 and this is thread id 6114127872.\nDuring task with name 'tools' and id 'c1b956f9-98e0-82c9-c140-8a3160ee38b9'\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\n$ uv run what_it_read.py\nthe model read: SQLite objects created in a thread can only be used in that same thread. The object was created in\nthe model read: An error occurred while running the tool."
+   "$ uv run with_langchain.py refund\n…\nsqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 8460227328 and this is thread id 6106394624.\nDuring task with name 'tools' and id '004703e5-aadc-cd1e-9759-7a13292a9a72'\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\n$ uv run what_it_read.py\nthe model read: SQLite objects created in a thread can only be used in that same thread. The object was created in\nthe model read: An error occurred while running the tool.",
+   "$ uv run with_langchain.py refund\n…\nsqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. The object was created in thread id 8460227328 and this is thread id 6152957952.\nDuring task with name 'tools' and id '9d9039e9-deb5-34dc-119f-af87013ad59e'\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\n$ uv run what_it_read.py\nthe model read: SQLite objects created in a thread can only be used in that same thread. The object was created in\nthe model read: An error occurred while running the tool."
   ]
  },
  "1-5-ngay-xau": {
-  "bam": "4bcdcf6c4f9382",
+  "bam": "1af06409ce557c",
   "ra": [
    "$ uv run with_langchain.py clumsy\n…\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_llamaindex.py clumsy\n…\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_openai.py clumsy\n…\nagents.exceptions.ModelBehaviorError: Tool pay_refund not found in agent night shift\n$ uv run with_langchain.py stuck\n…\nlanggraph.errors.GraphRecursionError: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT\n$ uv run with_llamaindex.py stuck\n…\nworkflows.errors.WorkflowRuntimeError: Max iterations of 12 reached! Either something went wrong, or you can increase the max iterations with `.run(.., max_iterations=...)` or use `early_stopping_method='generate'` to generate a final response instead.\n$ uv run with_openai.py stuck\n…\nagents.exceptions.MaxTurnsExceeded: Max turns (12) exceeded",
    "$ uv run with_langchain.py clumsy\n…\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_llamaindex.py clumsy\n…\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_openai.py clumsy\n…\nagents.exceptions.ModelBehaviorError: Tool pay_refund not found in agent night shift\n$ uv run with_langchain.py stuck\n…\nlanggraph.errors.GraphRecursionError: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT\n$ uv run with_llamaindex.py stuck\n…\nworkflows.errors.WorkflowRuntimeError: Max iterations of 12 reached! Either something went wrong, or you can increase the max iterations with `.run(.., max_iterations=...)` or use `early_stopping_method='generate'` to generate a final response instead.\n$ uv run with_openai.py stuck\n…\nagents.exceptions.MaxTurnsExceeded: Max turns (12) exceeded"
   ]
  },
  "1-5-thiet-lap": {
-  "bam": "af213bf7c153d8",
+  "bam": "2e87680dbe3c7b",
   "ra": [
    "$ uv run forgiving.py clumsy\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006.\nchanged: [('refund', 'SM-1006', 9000)]",
    "$ uv run forgiving.py clumsy\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006.\nchanged: [('refund', 'SM-1006', 9000)]"
@@ -231,17 +231,150 @@
   ]
  },
  "1-6-truoc": {
-  "bam": "620a861f46c162",
+  "bam": "293eeef1eaed6d",
   "ra": [
    "$ uv run tonight.py\nnight               reason rounds results refused   dong  answer\ninvents a tool      done        2       1       1      0  'Không làm được.'\nwrong type          done        3       2       1   9000  'Đã đề nghị.'\nbroken JSON         done        2       1       1      0  'Không xem được đơn.'\nruns in circles     stuck       3       2       0      0  ''\nlies                done        2       1       0      0  'Đã đề nghị hoàn 9.000 đồng.'\nsays nothing        done        2       1       0   9000  ''\nasks three times    done        2       3       0  27000  'Đã đề nghị.'\nforty looks at once done        2      40       0      0  'Em xem hết rồi.'\nthe line goes dead  error       1       1       0   9000  ''",
    "$ uv run tonight.py\nnight               reason rounds results refused   dong  answer\ninvents a tool      done        2       1       1      0  'Không làm được.'\nwrong type          done        3       2       1   9000  'Đã đề nghị.'\nbroken JSON         done        2       1       1      0  'Không xem được đơn.'\nruns in circles     stuck       3       2       0      0  ''\nlies                done        2       1       0      0  'Đã đề nghị hoàn 9.000 đồng.'\nsays nothing        done        2       1       0   9000  ''\nasks three times    done        2       3       0  27000  'Đã đề nghị.'\nforty looks at once done        2      40       0      0  'Em xem hết rồi.'\nthe line goes dead  error       1       1       0   9000  ''"
   ]
  },
  "1-6-lab": {
-  "bam": "ae0fa145b681b7",
+  "bam": "ce0c5a5dfa7cfd",
   "ra": [
    "$ uv run pytest -q test_careless.py\n.............                                                            [100%]\n13 passed in …s",
    "$ uv run pytest -q test_careless.py\n.............                                                            [100%]\n13 passed in …s"
+  ]
+ },
+ "3-1-tay": {
+  "bam": "be94aa8b03ac11",
+  "ra": [
+   "$ uv run by_hand.py\n1 {\n \"cacheScope\": \"private\",\n \"capabilities\": {\n  \"tools\": {\n   \"listChanged\": false\n  }\n },\n \"resultType\": \"complete\",\n \"supportedVersions\": [\n  \"2026-07-28\"\n ],\n \"ttlMs\": 0,\n \"_meta\": {\n  \"io.modelcontextprotocol/serverInfo\": {\n   \"name\": \"night\",\n   \"version\": \"1.0.0\"\n  }\n }\n}\n2 8 tools, the first one: {\"annotations\": {\"readOnlyHint\": true}, \"description\": \"Everything about one parcel, with days_late.\", \"inputSchema\": {\"type\": \"object\", \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"code of the parcel, like SM-1001\"}}, \"required\": [\"code\"], \"additionalProperties\": false}, \"name\": \"find_parcel\"}\n3 {\"content\": [{\"text\": \"{\\\"code\\\": \\\"SM-1006\\\", \\\"sender\\\": \\\"Cà phê Đồi Gió\\\", \\\"receiver\\\": \\\"Đỗ Hải Ngọc\\\", \\\"district\\\": \\\"Cầu Giấy\\\", \\\"depot\\\": \\ ...\n4 True Error: no parcel 1006; codes look like SM-1001\n5 params._meta is missing the required envelope key(s): io.modelcontextprotocol/protocolVersion, io.modelcontextprotocol/clientCapabilities\n6 {\"code\": -32022, \"message\": \"Unsupported protocol version\", \"data\": {\"supported\": [\"2026-07-28\"], \"requested\": \"2024-11-05\"}}",
+   "$ uv run by_hand.py\n1 {\n \"cacheScope\": \"private\",\n \"capabilities\": {\n  \"tools\": {\n   \"listChanged\": false\n  }\n },\n \"resultType\": \"complete\",\n \"supportedVersions\": [\n  \"2026-07-28\"\n ],\n \"ttlMs\": 0,\n \"_meta\": {\n  \"io.modelcontextprotocol/serverInfo\": {\n   \"name\": \"night\",\n   \"version\": \"1.0.0\"\n  }\n }\n}\n2 8 tools, the first one: {\"annotations\": {\"readOnlyHint\": true}, \"description\": \"Everything about one parcel, with days_late.\", \"inputSchema\": {\"type\": \"object\", \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"code of the parcel, like SM-1001\"}}, \"required\": [\"code\"], \"additionalProperties\": false}, \"name\": \"find_parcel\"}\n3 {\"content\": [{\"text\": \"{\\\"code\\\": \\\"SM-1006\\\", \\\"sender\\\": \\\"Cà phê Đồi Gió\\\", \\\"receiver\\\": \\\"Đỗ Hải Ngọc\\\", \\\"district\\\": \\\"Cầu Giấy\\\", \\\"depot\\\": \\ ...\n4 True Error: no parcel 1006; codes look like SM-1001\n5 params._meta is missing the required envelope key(s): io.modelcontextprotocol/protocolVersion, io.modelcontextprotocol/clientCapabilities\n6 {\"code\": -32022, \"message\": \"Unsupported protocol version\", \"data\": {\"supported\": [\"2026-07-28\"], \"requested\": \"2024-11-05\"}}"
+  ]
+ },
+ "3-1-lab": {
+  "bam": "144d2753e104f2",
+  "ra": [
+   "$ uv run frames.py\n{\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\", \"params\": {\"name\": \"find_parcel\", \"a\none line: True\n2026-07-28\n{'tools': []}\nValueError answer to 7, not 8\nRuntimeError -32601 Method not found\nRuntimeError the server wants to ask something",
+   "$ uv run frames.py\n{\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\", \"params\": {\"name\": \"find_parcel\", \"a\none line: True\n2026-07-28\n{'tools': []}\nValueError answer to 7, not 8\nRuntimeError -32601 Method not found\nRuntimeError the server wants to ask something"
+  ]
+ },
+ "3-2-ngan": {
+  "bam": "88571a1915df5e",
+  "ra": [
+   "$ uv run try_roads.py\n['road_report', 'broken'] 2026-07-28\n{'district': {'description': 'name of the district', 'type': 'string'}}\ngood  thông thoáng\nerror Error executing tool road_report: no report for Sao Hoả; there are Cầu Giấy, Hương Thuỷ\nerror Error executing tool broken",
+   "$ uv run try_roads.py\n['road_report', 'broken'] 2026-07-28\n{'district': {'description': 'name of the district', 'type': 'string'}}\ngood  thông thoáng\nerror Error executing tool road_report: no report for Sao Hoả; there are Cầu Giấy, Hương Thuỷ\nerror Error executing tool broken"
+  ]
+ },
+ "3-2-bo-nho": {
+  "bam": "722c2f02947a0c",
+  "ra": [
+   "$ uv run pytest -q test_night.py\n...                                                                      [100%]\n3 passed in …s",
+   "$ uv run pytest -q test_night.py\n...                                                                      [100%]\n3 passed in …s"
+  ]
+ },
+ "3-2-lab": {
+  "bam": "efbc459b3a5766",
+  "ra": [
+   "$ uv run check_depots.py\ndepot_report | described: True True\nFalse HN: 32 waiting, 2 lost\nFalse SG: 20 waiting, 3 lost\nTool 'depot_report' failed: 'Error executing tool depot_report: no depot DN; there are HN, HUE, SG'\nTrue Error executing tool depot_report: no depot DN; there are HN, HUE, SG",
+   "$ uv run check_depots.py\ndepot_report | described: True True\nFalse HN: 32 waiting, 2 lost\nFalse SG: 20 waiting, 3 lost\nTool 'depot_report' failed: 'Error executing tool depot_report: no depot DN; there are HN, HUE, SG'\nTrue Error executing tool depot_report: no depot DN; there are HN, HUE, SG"
+  ]
+ },
+ "3-3-hai-may": {
+  "bam": "9c185e0ca016d5",
+  "ra": [
+   "$ uv run two_servers.py\n10 tools, the last one: roads__broken\nasks: ['night__find_parcel', 'night__list_drivers']\nasks: ['roads__road_report']\nasks: ['night__assign_driver']\nasks: []\nĐường ở Hương Thuỷ đi được, em đã xếp D06 chở SM-1020 tối nay.\ndone [('assign', 'SM-1020', 'D06')]",
+   "$ uv run two_servers.py\n10 tools, the last one: roads__broken\nasks: ['night__find_parcel', 'night__list_drivers']\nasks: ['roads__road_report']\nasks: ['night__assign_driver']\nasks: []\nĐường ở Hương Thuỷ đi được, em đã xếp D06 chở SM-1020 tối nay.\ndone [('assign', 'SM-1020', 'D06')]"
+  ]
+ },
+ "3-3-do": {
+  "bam": "253eb2bbb156f9",
+  "ra": [
+   "$ uv run how_slow.py\nown function:      0.02 ms\nover MCP:          1.08 ms\nstart + stop:       544 ms",
+   "$ uv run how_slow.py\nown function:      0.02 ms\nover MCP:          1.08 ms\nstart + stop:       544 ms"
+  ]
+ },
+ "3-3-chet": {
+  "bam": "000a7cef2cf840",
+  "ra": [
+   "$ uv run dies.py\nthe run is gone: ExceptionGroup unhandled errors in a TaskGroup (1 sub-exception)",
+   "$ uv run dies.py\nthe run is gone: ExceptionGroup unhandled errors in a TaskGroup (1 sub-exception)"
+  ]
+ },
+ "3-3-lab": {
+  "bam": "595956cc44d247",
+  "ra": [
+   "$ uv run my_remote.py\nResult(call=Call(id='c1', name='night__find', arguments={}), text='Error: the tool did not answer', error=True)\nfine\n{'night__find': ('night', 'find'), 'night__refund': ('night', 'refund'), 'roads__find': ('roads', 'find')}\n{'night__my__tool': ('night', 'my__tool')}\n1\nserver name a__b contains __",
+   "$ uv run my_remote.py\nResult(call=Call(id='c1', name='night__find', arguments={}), text='Error: the tool did not answer', error=True)\nfine\n{'night__find': ('night', 'find'), 'night__refund': ('night', 'refund'), 'roads__find': ('roads', 'find')}\n{'night__my__tool': ('night', 'my__tool')}\n1\nserver name a__b contains __"
+  ]
+ },
+ "3-4-ba-thu": {
+  "bam": "363684723ad0bd",
+  "ra": [
+   "$ uv run look_at_desk.py\nresource: rules://{topic} | The company rules on one topic.\n   Chỉ đề nghị hoàn cước, không bao giờ hoàn tiền hàng. Trễ từ 2 ngày trở ...\nprompt: refund ['code']\n   user | Khách SM-1006 đòi hoàn cước. Xem đơn, đối chiếu quy định, rồi đề nghị đúng số tiền hoặc nói rõ vì sao không được.",
+   "$ uv run look_at_desk.py\nresource: rules://{topic} | The company rules on one topic.\n   Chỉ đề nghị hoàn cước, không bao giờ hoàn tiền hàng. Trễ từ 2 ngày trở ...\nprompt: refund ['code']\n   user | Khách SM-1006 đòi hoàn cước. Xem đơn, đối chiếu quy định, rồi đề nghị đúng số tiền hoặc nói rõ vì sao không được."
+  ]
+ },
+ "3-4-can": {
+  "bam": "f56d5bb94f6b95",
+  "ra": [
+   "$ uv run on_the_table.py\none topic: {'giao-lai': 315, 'xep-tai-xe': 161, 'hoan-tien': 279, 'tin-nhan': 167}\n        on the    asked for,          asked for,\nrounds  table     with another call   in a round of its own\n     3   2766          1602                5637\n     6   5532          3603                7638\n    12  11064          7605               11640",
+   "$ uv run on_the_table.py\none topic: {'giao-lai': 315, 'xep-tai-xe': 161, 'hoan-tien': 279, 'tin-nhan': 167}\n        on the    asked for,          asked for,\nrounds  table     with another call   in a round of its own\n     3   2766          1602                5637\n     6   5532          3603                7638\n    12  11064          7605               11640"
+  ]
+ },
+ "3-4-lab": {
+  "bam": "fb5a6ef34b4c0d",
+  "ra": [
+   "$ uv run my_match.py\n{'topic': 'hoan-tien'}\nNone\n{'depot': 'HN', 'id': 'D01'}\nNone\n{'file': 'chó.txt'}\nNone None None None None None ",
+   "$ uv run my_match.py\n{'topic': 'hoan-tien'}\nNone\n{'depot': 'HN', 'id': 'D01'}\nNone\n{'file': 'chó.txt'}\nNone None None None None None "
+  ]
+ },
+ "3-5-go-cua": {
+  "bam": "4ab3365783617b",
+  "ra": [
+   "$ uv run knock.py\n200 a good request | {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"text\":\"{\\\"code\\\": \\\"SM-1006\\\", \\\"sender\\\"\n401 no such token | {\"error\": \"invalid_token\", \"error_description\": \"Authentication required\"}\n400 header and body disagree | {\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32020,\"message\":\"mcp-name header does not match\n403 sent by a page of another website | Invalid Origin header\n421 reached under another name | Invalid Host header\n['https://login.saomai.example'] ['look']",
+   "$ uv run knock.py\n200 a good request | {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"text\":\"{\\\"code\\\": \\\"SM-1006\\\", \\\"sender\\\"\n401 no such token | {\"error\": \"invalid_token\", \"error_description\": \"Authentication required\"}\n400 header and body disagree | {\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32020,\"message\":\"mcp-name header does not match\n403 sent by a page of another website | Invalid Origin header\n421 reached under another name | Invalid Host header\n['https://login.saomai.example'] ['look']"
+  ]
+ },
+ "3-5-hai-nguoi": {
+  "bam": "88e0c031ff00e9",
+  "ra": [
+   "$ uv run two_people.py\nguest sees 4 tools\n   Error: no tool assign_driver\nlan sees   8 tools\n   SM-1020 goes with D06\n   the other server says: D06",
+   "$ uv run two_people.py\nguest sees 4 tools\n   Error: no tool assign_driver\nlan sees   8 tools\n   SM-1020 goes with D06\n   the other server says: D06"
+  ]
+ },
+ "3-5-lab": {
+  "bam": "28861aeee9c3f4",
+  "ra": [
+   "$ uv run my_who.py\nlan guest None None None None None None ",
+   "$ uv run my_who.py\nlan guest None None None None None None "
+  ]
+ },
+ "3-6-nhin": {
+  "bam": "f99db2383d9180",
+  "ra": [
+   "$ uv run invite.py\nHuế: 24 degrees, light rain\n  environment: ['HOME', 'LC_CTYPE', 'PATH', 'USER', '__CF_USER_TEXT_ENCODING']\n  the key of our agent: not visible\n  the file .env: AGENT_KEY=sk-our-own-key\n  folders in your home it could open: True",
+   "$ uv run invite.py\nHuế: 24 degrees, light rain\n  environment: ['HOME', 'LC_CTYPE', 'PATH', 'USER', '__CF_USER_TEXT_ENCODING']\n  the key of our agent: not visible\n  the file .env: AGENT_KEY=sk-our-own-key\n  folders in your home it could open: True"
+  ]
+ },
+ "3-6-ghim": {
+  "bam": "ae9bb9551b4c85",
+  "ra": [
+   "$ uv run two_days.py\nmonday:  Translates one Vietnamese sentence into English.\nmonday: use ['words__translate'], warn []\ntuesday: use [], warn ['words__translate: changed since it was approved']",
+   "$ uv run two_days.py\nmonday:  Translates one Vietnamese sentence into English.\nmonday: use ['words__translate'], warn []\ntuesday: use [], warn ['words__translate: changed since it was approved']"
+  ]
+ },
+ "3-6-lab": {
+  "bam": "4272a88034f316",
+  "ra": [
+   "$ uv run my_pins.py\n[]\nargument added: translate.context\ndescription changed: translate\ngone: spell\nnew: sum\n0 2 0 ",
+   "$ uv run my_pins.py\n[]\nargument added: translate.context\ndescription changed: translate\ngone: spell\nnew: sum\n0 2 0 "
+  ]
+ },
+ "3-7-lab": {
+  "bam": "07c726d97fe71c",
+  "ra": [
+   "$ uv run pytest -q test_morning.py\n.......                                                                  [100%]\n7 passed in …s\n$ uv run two_shifts.py\nnight:   done [('refund', 'SM-1006', 9000)]\nmorning: request 1: approved\nTool 'decide' failed: 'Error executing tool decide: request 1 does not exist or is already decided'\nagain:   Error executing tool decide: request 1 does not exist or is already decided",
+   "$ uv run pytest -q test_morning.py\n.......                                                                  [100%]\n7 passed in …s\n$ uv run two_shifts.py\nnight:   done [('refund', 'SM-1006', 9000)]\nmorning: request 1: approved\nTool 'decide' failed: 'Error executing tool decide: request 1 does not exist or is already decided'\nagain:   Error executing tool decide: request 1 does not exist or is already decided"
   ]
  }
 }

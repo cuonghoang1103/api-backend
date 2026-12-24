@@ -129,6 +129,7 @@ Mỗi chương một commit, soát xong mới sang chương sau; thứ tự so�
 | Dự án Ca Đêm, 60 việc, máy chấm, máy phát lại | xong 24/12/2026. `_du-lieu/tao_the_gioi.py`, `tao_viec.py` (đáp án tính từ quy định), `dong-goi.sh`; mã dùng chung là tệp thật trong `_ma/` |
 | Mục 0 | xong phần không cần mô hình, chờ soát; còn 2 chỗ thiếu câu trả lời thật |
 | Chương 1 | xong phần không cần mô hình, chờ soát; còn 2 chỗ thiếu. 1.5 chạy thật LangChain, LlamaIndex, OpenAI Agents SDK qua máy phát lại; Claude Agent SDK chỉ đọc mã, bài ghi rõ chưa chạy |
+| Chương 3 | xong 24/12/2026, chờ soát; còn 1 chỗ thiếu (3.4: để quy định sẵn hay làm thành tool). SDK `mcp` 2.4.1 chạy thật cả stdio lẫn HTTP; đăng nhập OAuth (bước 1 tới 3) chỉ giới thiệu; dòng `claude mcp add` và MCP Inspector ghi theo tài liệu, chưa chạy |
 
 ## Chạy lại và kiểm
 

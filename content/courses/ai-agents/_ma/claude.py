@@ -41,7 +41,7 @@ def ask_claude(name: str, system: str, history: History, tools: list[Tool]) -> T
         },
         {
             "x-api-key": KEY,
-            "anthropic-version": "2023-06-01",
+            "anthropic-version": "2026-10-21",
         },
     )
     blocks = said["content"]

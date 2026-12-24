@@ -1,4 +1,15 @@
 {
+ "night-refund": [
+  {"calls": [["night__find_parcel", {"code": "SM-1006"}], ["night__read_rules", {"topic": "hoan-tien"}]]},
+  {"calls": [["night__request_refund", {"code": "SM-1006", "amount": 9000, "reason": "Trễ 2 ngày."}]]},
+  {"text": "Em đã đề nghị hoàn 9.000 đồng cho đơn SM-1006, chờ quản lý ca sáng duyệt."}
+ ],
+ "two-servers": [
+  {"calls": [["night__find_parcel", {"code": "SM-1020"}], ["night__list_drivers", {"depot": "HUE"}]]},
+  {"calls": [["roads__road_report", {"district": "Hương Thuỷ"}]]},
+  {"calls": [["night__assign_driver", {"code": "SM-1020", "driver": "D06"}]]},
+  {"text": "Đường ở Hương Thuỷ đi được, em đã xếp D06 chở SM-1020 tối nay."}
+ ],
  "refund": [
   {"calls": [["find_parcel", {"code": "SM-1006"}]]},
   {"calls": [["read_rules", {"topic": "hoan-tien"}]]},

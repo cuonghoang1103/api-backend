@@ -64,6 +64,7 @@ def run(
     ask: Callable[..., Turn] = ask,
     use: Callable[[sqlite3.Connection, Call], Result] = use,
     clock: Callable[[], float] = time.monotonic,
+    tools: list = TOOLS,
 ) -> Report:
     # ⟦no price known: stop now, not after the money is gone|||không biết giá: dừng ngay, đừng đợi tiêu xong⟧
     price(name, Turn(""))
@@ -82,7 +83,7 @@ def run(
         if reason:
             break
         try:
-            turn = ask(SYSTEM, history, TOOLS, name)
+            turn = ask(SYSTEM, history, tools, name)
         except (RuntimeError, httpx.HTTPError) as e:
             reason, problem = "error", str(e)
             break

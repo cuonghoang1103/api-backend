@@ -1,0 +1,30 @@
+{
+  "ten": "bongBong",
+  "phien": 1,
+  "moTa": "Thổi bong bóng: nhúng que, thổi ra một chuỗi, ngước theo, một quả vỡ trên mũi thì bật cười",
+  "dai": 6.6,
+  "ket": "giu",
+  "nhom": "Giải trí",
+  "goi": "doi",
+  "tieng": [[5.0, "cuoiTit"]],
+  "lap": [0.6, 6.5],
+  "vat": [{"ten": "loXaPhong", "tay": "T", "vao": 0.16, "x": 0, "y": -9, "truoc": true}, {"ten": "que", "tay": "P", "vao": 0.22}],
+  "hat": [{"t": 1.9, "ten": "bong", "so": 3, "x": 92, "y": 96, "xa": 62, "dai": 2.6}, {"t": 2.3, "ten": "bong", "so": 3, "x": 92, "y": 96, "xa": 78, "dai": 2.8}, {"t": 2.75, "ten": "bong", "so": 3, "x": 92, "y": 96, "xa": 58, "dai": 2.4}, {"t": 4.8, "ten": "tia", "so": 4, "x": 84, "y": 86, "xa": 16, "dai": 0.34}],
+  "chop": [3.36, 5.96],
+  "tinh": {"tT": [56, 130], "tP": [112, 106], "eT": 1, "eP": 0.9, "mat": "lim", "mieng": "o", "ma": 0.5},
+  "moc": [
+    {"t": 0, "dai": 0.22, "den": {"s": 0.96, "hy": 2, "mat": "nham", "tT": [52, 136], "tP": [116, 136]}},
+    {"t": 0.18, "dai": 0.42, "nay": 0.2, "den": {"s": 1, "hy": 2, "hr": 4, "lx": -2, "ly": 4, "mat": "cui", "tT": [56, 130], "tP": [93, 116], "eT": 1, "eP": 0.9}},
+    {"t": 0.62, "dai": 0.16, "den": {"tP": [93, 122]}},
+    {"t": 0.8, "dai": 0.2, "den": {"tP": [93, 114]}},
+    {"t": 1.05, "dai": 0.4, "nay": 0.1, "den": {"tP": [112, 106], "hr": 1, "hy": 0, "ly": 1, "lx": 0, "mat": "lim", "mieng": "o", "q": -0.1}},
+    {"t": 1.5, "dai": 0.3, "den": {"s": 1.03, "hy": -1}},
+    {"t": 1.85, "dai": 1.5, "kieu": "deu", "den": {"s": 0.97, "hy": 2, "ma": 0.7, "hr": 3}},
+    {"t": 3.4, "dai": 0.44, "nay": 0.1, "den": {"s": 1, "hy": -2, "hr": -7, "lx": -4, "ly": -5, "mat": "to", "mieng": "cuoi", "ma": 0.2, "tP": [124, 126]}},
+    {"t": 4.5, "dai": 0.3, "den": {"mat": ["cui", "cui"], "lx": 1, "ly": 3, "hr": 0, "hy": 1}},
+    {"t": 4.84, "dai": 0.1, "den": {"mat": "nheo", "hy": 3, "s": 0.96}},
+    {"t": 5.0, "dai": 0.34, "nay": 0.3, "den": {"mat": "cuoi", "mieng": "to", "hy": -2, "hr": -4, "s": 1.02, "ma": 0.5}},
+    {"t": 5.5, "dai": 0.3, "den": {"s": 1, "mieng": "cuoi"}},
+    {"t": 6.0, "dai": 0.4, "den": {"mat": "cui", "mieng": "khong", "lx": -2, "ly": 4, "hr": 4, "hy": 2, "ma": 0, "tP": [93, 116], "tT": [56, 130]}}
+  ]
+}

@@ -8,7 +8,11 @@
     {
       "id": "jdk",
       "muc": "ngay",
-      "soBai": 17
+      "soBai": 17,
+      "ghiChu": {
+        "vi": "Phòng lab chấm bằng Java 8. Cài thêm JDK 8 bên cạnh, rồi trong NetBeans đặt dự án dùng JDK 1.8.",
+        "en": "The lab grades on Java 8. Install JDK 8 next to this one, then set your NetBeans project to JDK 1.8."
+      }
     },
     {
       "id": "netbeans",

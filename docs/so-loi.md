@@ -5621,3 +5621,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `src/khung/chotAnh.ts` (nạp từ `Root.tsx`, kho video-bai-giang): `<img>` trỏ vào `public/` mà nạp hỏng ⇒ `cancelRender`, không ra tệp; ảnh chưa nạp xong ⇒ giữ khung lại. Bù ảnh, dùng đúng giọng của bản đang phát, dựng lại 13 tập với tên tệp R2 mới.
 - **Ảnh hưởng:** người học FER202 từ 20/11 tới 24/12. Đã dò khung trên đủ 74 tập FER202 dùng thẻ này, và so giờ ảnh có mặt với giờ dựng cho RDS, Testing: không còn tập nào khác.
 - **Bài học:** "render ok" chỉ nói tiến trình thoát 0. Tài nguyên thiếu phải làm lượt dựng đỏ; và một tập dùng tài nguyên của tập khác là một phụ thuộc phải khai ra, không thì máy khác không có.
+
+## 24/12/2026 — LAB211 và PRO192 chỉ dặn cài một bản JDK, trong khi phòng thi chạy Java 8 (JDK8THI2412)
+- **Triệu chứng:** khối "Cần cài gì trước?" của LAB211 ghi JDK không kèm phiên bản, của PRO192 ghi 21. Người học cài bản 21, viết `var`, `List.of` ở nhà vẫn chạy, vào phòng lab thì không dịch được.
+- **Nguyên nhân:** `content/bo-cong-cu/khoa/oop-with-java-lab.json` và `object-oriented-programming.json` sinh từ số lần nhắc công cụ trong bài, không đọc bài cài đặt của môn (bài 0.4 LAB211, bài cài môi trường PRO192 đều dặn JDK 8).
+- **Cách sửa:** thêm ghi chú hai ngôn ngữ ở mục JDK của hai môn; video cài công cụ của hai môn có thêm đoạn riêng `cc-jdk8`: cài JDK 8 cạnh bản 21, đổi Java Platform của dự án, gõ thử `var` để thấy gạch đỏ.
+- **Ảnh hưởng:** hai môn đó, từ khi khối công cụ lên web (23/12/2026).
+- **Bài học:** danh sách công cụ của một môn phải đối chiếu với bài cài đặt của chính môn đó, nhất là phiên bản dùng trong phòng thi.

@@ -2179,7 +2179,8 @@
         "chung": "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli"
       },
       "lenhCai": {
-        "windows": "winget install -e --id Microsoft.AzureCLI"
+        "windows": "winget install -e --id Microsoft.AzureCLI",
+        "macos": "brew install azure-cli"
       },
       "phienBan": "2",
       "ngayKiem": "2026-12-23",
@@ -2299,6 +2300,11 @@
       "tai": {
         "chung": "https://www.jenkins.io/download/"
       },
+      "lenhCai": {
+        "windows": "docker run -d --name jenkins-hoc -p 127.0.0.1:8080:8080 -v jenkins-hoc:/var/jenkins_home jenkins/jenkins:lts",
+        "macos": "docker run -d --name jenkins-hoc -p 127.0.0.1:8080:8080 -v jenkins-hoc:/var/jenkins_home jenkins/jenkins:lts",
+        "linux": "docker run -d --name jenkins-hoc -p 127.0.0.1:8080:8080 -v jenkins-hoc:/var/jenkins_home jenkins/jenkins:lts"
+      },
       "phienBan": "LTS",
       "ngayKiem": "2026-12-23",
       "giayPhep": {
@@ -2326,6 +2332,11 @@
       },
       "tai": {
         "chung": "https://grafana.com/grafana/download?edition=oss"
+      },
+      "lenhCai": {
+        "windows": "docker run -d --name grafana-hoc -p 127.0.0.1:3000:3000 grafana/grafana",
+        "macos": "docker run -d --name grafana-hoc -p 127.0.0.1:3000:3000 grafana/grafana",
+        "linux": "docker run -d --name grafana-hoc -p 127.0.0.1:3000:3000 grafana/grafana"
       },
       "phienBan": "13.4",
       "ngayKiem": "2026-12-23",

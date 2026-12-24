@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { it } from 'node:test';
-import { GIONG_ROBOT, defaultPreferences, sanitize } from '../../../../../src/services/userPreferences.service';
+
 import { KICH_BAN } from '../dang';
 import { AM_MAC_DINH, CAC_GIONG, CAC_TIENG, GIAN_CACH, GIAN_CHAT, LAP_LAI, NGUON_NANA, TEN_GIONG, TIENG_KHI_CHOC, docGiong, doTo, giongCho, heSoDem, imVi, type CanhTieng } from './boTieng';
 
 const C = 'frontend/public/sounds/cuongmini/cam-than/'; const doc = (f: string) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 it('mỗi giọng đủ 14 tiếng, hai cách đọc, một giọng không quá 155 KB', () => { assert.equal(CAC_TIENG.length, 14); for (const g of CAC_GIONG) { let t = 0; for (const x of CAC_TIENG) for (const c of [1, 2]) { const n = fs.statSync(`${C}${g}/${x}-${c}.mp3`).size; assert.ok(n > 900 && n < 12_000, `${g}/${x}-${c} ${n}`); t += n; } assert.ok(t < 155_000, `${g} ${t}`); assert.equal(fs.readdirSync(C + g).length, 28); } });
-it('mặc định bật, giọng Nhật; dữ liệu lạ về mặc định; máy chủ nhận đúng danh sách giọng', () => {
+it('mặc định bật, giọng Nhật; dữ liệu lạ về mặc định; máy chủ nhận đúng danh sách giọng', async () => {
+  /* nạp lúc chạy, không import tĩnh: tsc của giao diện chạy ở nơi chưa có Prisma, kéo mã máy chủ vào là bản dựng hỏng */
+  const { GIONG_ROBOT, defaultPreferences, sanitize } = await import(new URL('../../../../../src/services/userPreferences.service.ts', import.meta.url).href);
   assert.deepEqual([docGiong(undefined), docGiong('x'), docGiong('mochi')], ['nana', 'nana', 'mochi']); assert.deepEqual([...GIONG_ROBOT], [...CAC_GIONG]); const d = defaultPreferences(); assert.deepEqual([d.ui.tiengRobot, d.ui.giongRobot, d.ui.amRobot], [true, 'nana', AM_MAC_DINH]);
   const s = sanitize({ ui: { tiengRobot: false, giongRobot: 'trung-robot', amRobot: 3 } }, d); assert.deepEqual([s.ui.tiengRobot, s.ui.giongRobot, s.ui.amRobot], [false, 'trung-robot', 1]); const x = sanitize({ ui: { giongRobot: '../x', amRobot: 'a', tiengRobot: 'no' } }, s); assert.deepEqual([x.ui.tiengRobot, x.ui.giongRobot, x.ui.amRobot], [false, 'trung-robot', 1]); assert.equal(sanitize({ ui: { reduceMotion: true } }, s).ui.giongRobot, 'trung-robot');
 });

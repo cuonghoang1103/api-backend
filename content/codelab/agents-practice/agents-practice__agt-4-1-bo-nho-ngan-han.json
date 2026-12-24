@@ -1,0 +1,150 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-4-1-bo-nho-ngan-han",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-4-1-bo-nho-ngan-han"
+  },
+  "exercises": [
+    {
+      "title": "Take it away, leave a note",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "list",
+        "greedy"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>The desk is too full. Old results of tools go first, but in their place a note stays, so that the model knows that something has been there. Write <code>shorten(results, limit)</code>. <code>results</code> are texts, the oldest first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>As long as all texts together have more than <code>limit</code> characters, replace the oldest one that is still whole by <code>(removed: 120 characters)</code>, with its own length.</li>\n  <li>Skip a text if the note would not be shorter than the text itself.</li>\n  <li>The newest text always stays whole, even if it does not fit then. Return a new list; <code>results</code> stays unchanged.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bàn đầy quá. Kết quả tool cũ được dọn trước, nhưng chỗ đó phải để lại mảnh giấy, để mô hình biết từng có thứ gì ở đó. Viết <code>shorten(results, limit)</code>. <code>results</code> là các đoạn chữ, cũ nhất đứng trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Chừng nào tổng số ký tự còn hơn <code>limit</code>, thay đoạn cũ nhất còn nguyên bằng <code>(removed: 120 characters)</code>, với đúng độ dài của nó.</li>\n  <li>Bỏ qua đoạn nào mà mảnh giấy không ngắn hơn chính nó.</li>\n  <li>Đoạn mới nhất luôn được giữ nguyên, kể cả khi vẫn chưa vừa. Trả về danh sách mới; <code>results</code> không bị đổi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 150)",
+          "output": "['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
+        },
+        {
+          "input": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 130)",
+          "output": "['(removed: 50 characters)', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
+        },
+        {
+          "input": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 10)",
+          "output": "['(removed: 50 characters)', '(removed: 50 characters)', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
+        }
+      ],
+      "hintsJson": [
+        "Go from the front to the last but one, and measure anew before each step.|||Đi từ đầu tới đoạn áp chót, trước mỗi bước đo lại từ đầu.",
+        "Work on <code>list(results)</code>.|||Làm trên bản chép <code>list(results)</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def shorten(results, limit):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def shorten(results, limit):\n    desk = list(results)\n    for i, text in enumerate(desk[:-1]):\n        if sum(map(len, desk)) <= limit:\n            break\n        note = f\"(removed: {len(text)} characters)\"\n        if len(note) < len(text):\n            desk[i] = note\n    return desk\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With a prompt cache do this rarely and then thoroughly, because each change writes everything behind it again (Lesson 9.2).</p>",
+      "solutionExplanationHtmlVi": "<p>Nếu dùng bộ đệm lời hỏi thì hãy làm thưa thôi và mỗi lần làm cho kỹ, vì mỗi chỗ đổi khiến mọi thứ phía sau phải ghi lại (Bài 9.2).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "it fits: nothing changes",
+              "vi": "vừa rồi: không đổi gì"
+            },
+            "goi": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 150)",
+            "mongDoi": "['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only the oldest goes",
+              "vi": "chỉ đoạn cũ nhất bị dọn"
+            },
+            "goi": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 130)",
+            "mongDoi": "['(removed: 50 characters)', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the newest stays, although it is too much",
+              "vi": "đoạn mới nhất ở lại dù vẫn quá đầy"
+            },
+            "goi": "shorten([\"a\" * 50, \"b\" * 50, \"c\" * 50], 10)",
+            "mongDoi": "['(removed: 50 characters)', '(removed: 50 characters)', 'cccccccccccccccccccccccccccccccccccccccccccccccccc']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a note would be longer than the text",
+              "vi": "mảnh giấy còn dài hơn đoạn chữ"
+            },
+            "goi": "shorten([\"kurz\", \"b\" * 60, \"c\" * 20], 60)",
+            "mongDoi": "['kurz', '(removed: 60 characters)', 'cccccccccccccccccccc']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty desk",
+              "vi": "bàn trống"
+            },
+            "goi": "shorten([], 5)",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the given list stays as it was",
+              "vi": "danh sách đưa vào không bị đổi"
+            },
+            "goi": "(lambda r: (shorten(r, 1), r)[1] == [\"x\" * 40, \"y\"])([\"x\" * 40, \"y\"])",
+            "mongDoi": "True",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a note of exactly the same length brings nothing",
+              "vi": "mảnh giấy dài đúng bằng thì chẳng được gì"
+            },
+            "goi": "shorten([\"a\" * 24, \"b\" * 24], 30)",
+            "mongDoi": "['aaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbb']",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Deleting instead of replacing: the pairs of call and result are torn, and the model does not know that something is missing (Lessons 1.2 and 4.1).|||Xoá hẳn thay vì thay thế: cặp lời gọi và kết quả bị rách, và mô hình không biết là đang thiếu (Bài 1.2 và 4.1)."
+        },
+        {
+          "loi": "Removing everything old at once: what still fits should stay.|||Dọn hết đồ cũ một lượt: thứ nào còn vừa thì nên để lại."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

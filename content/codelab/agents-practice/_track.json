@@ -52,6 +52,18 @@
       "description": "Luyện: Ý bạn là request_refund? · Kiểm tham số trước khi làm"
     },
     {
+      "slug": "agt-2-1-nguyen-tac-tool",
+      "name": "2.1 Descriptions that say something",
+      "level": "BEGINNER",
+      "description": "Luyện: Mô tả mà như không"
+    },
+    {
+      "slug": "agt-2-3-loi-tool",
+      "name": "2.3 Errors with a way out",
+      "level": "BEGINNER",
+      "description": "Luyện: Không có kho đó, có phải ý bạn là …?"
+    },
+    {
       "slug": "agt-3-1-mcp-la-gi",
       "name": "3.1 Messages on a wire",
       "level": "INTERMEDIATE",
@@ -88,6 +100,30 @@
       "description": "Luyện: Chỉ đưa đúng cái khoá nó cần · Ghim lại cho chắc"
     },
     {
+      "slug": "agt-4-1-bo-nho-ngan-han",
+      "name": "4.1 Tidying the desk",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lấy đi thì để lại mảnh giấy"
+    },
+    {
+      "slug": "agt-4-2-bo-nho-dai-han",
+      "name": "4.2 A notebook with dates",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Ghi chú nào còn hiệu lực?"
+    },
+    {
+      "slug": "agt-5-2-orchestrator",
+      "name": "5.2 Dividing the work",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Ai bắt đầu được rồi?"
+    },
+    {
+      "slug": "agt-5-3-giao-tiep-agent",
+      "name": "5.3 What came back?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Kiểm hàng trả về"
+    },
+    {
       "slug": "agt-6-1-quyen-toi-thieu",
       "name": "6.1 Doors around the tools",
       "level": "INTERMEDIATE",
@@ -122,6 +158,42 @@
       "name": "6.7 Reading a table of attacks",
       "level": "INTERMEDIATE",
       "description": "Luyện: Treo trên một sợi chỉ"
+    },
+    {
+      "slug": "agt-7-4-chay-eval-tu-dong",
+      "name": "7.4 Runs cost money",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Chỉ chạy phần còn thiếu"
+    },
+    {
+      "slug": "agt-7-5-chay-lai-thi-khac",
+      "name": "7.5 How much is enough?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Phải có bao nhiêu việc tốt lên?"
+    },
+    {
+      "slug": "agt-8-1-llm-judge-thiet-ke",
+      "name": "8.1 Judging the judge",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Người chấm lúc nào cũng nói không"
+    },
+    {
+      "slug": "agt-8-3-tracing",
+      "name": "8.3 Reading times",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Thật ra ta đã chờ bao lâu?"
+    },
+    {
+      "slug": "agt-9-2-giam-chi-phi",
+      "name": "9.2 Does the cache pay?",
+      "level": "ADVANCED",
+      "description": "Luyện: Từ lượt nào thì có lời?"
+    },
+    {
+      "slug": "agt-9-4-tran-an-toan",
+      "name": "9.4 Reserve, then settle",
+      "level": "ADVANCED",
+      "description": "Luyện: Ai không còn được chạy nữa?"
     },
     {
       "slug": "agt-10-1-chon-tac-vu",

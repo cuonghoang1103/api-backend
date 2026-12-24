@@ -1,0 +1,141 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-7-5-chay-lai-thi-khac",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-7-5-chay-lai-thi-khac"
+  },
+  "exercises": [
+    {
+      "title": "How many must get better?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "math.comb",
+        "loop"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>With the new prompt two jobs have become worse. How many must have become better, so that you may no longer call it chance? Write <code>needed(worse)</code>: the smallest number of better jobs for which a fair coin splits at least as unevenly in <strong>fewer than 5 of 100</strong> cases.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The chance for <code>up</code> better and <code>worse</code> worse jobs, <code>n = up + worse</code>: twice the sum of <code>comb(n, i) / 2**n</code> for all <code>i</code> from the larger of the two up to <code>n</code>, at most 1.</li>\n  <li>Only numbers above <code>worse</code> are of interest: the new version is to be <strong>better</strong>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Với lời dặn mới, có hai việc kém đi. Phải có bao nhiêu việc tốt lên thì mới thôi gọi đó là ngẫu nhiên? Viết <code>needed(worse)</code>: số việc tốt lên nhỏ nhất mà một đồng xu công bằng chia lệch ít nhất chừng đó trong <strong>chưa tới 5 trên 100</strong> trường hợp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Xác suất cho <code>up</code> việc tốt lên và <code>worse</code> việc kém đi, <code>n = up + worse</code>: hai lần tổng của <code>comb(n, i) / 2**n</code> với mọi <code>i</code> từ số lớn hơn trong hai số tới <code>n</code>, nhiều nhất là 1.</li>\n  <li>Chỉ xét những số lớn hơn <code>worse</code>: bản mới phải <strong>tốt hơn</strong>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "needed(0)",
+          "output": "6"
+        },
+        {
+          "input": "needed(1)",
+          "output": "8"
+        },
+        {
+          "input": "needed(2)",
+          "output": "10"
+        }
+      ],
+      "hintsJson": [
+        "Write the chance as a function of its own and test it first: 3 to 0 gives 0.25.|||Viết phép tính xác suất thành một hàm riêng và thử trước: 3 và 0 cho ra 0,25.",
+        "Then count upwards from <code>worse + 1</code>.|||Rồi đếm lên từ <code>worse + 1</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from math import comb\n\n\ndef needed(worse):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from math import comb\n\n\ndef chance(up, down):\n    n = up + down\n    tail = sum(comb(n, i) for i in range(max(up, down), n + 1))\n    return min(1.0, 2 * tail / 2**n)\n\n\ndef needed(worse):\n    up = worse + 1\n    while chance(up, worse) >= 0.05:\n        up += 1\n    return up\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Six to nothing is the least. Jobs that stay the same do not help here, so a set needs many more jobs than you believe (Lesson 7.5).</p>",
+      "solutionExplanationHtmlVi": "<p>Sáu và không là mức ít nhất. Những việc không thay đổi thì không giúp gì, nên bộ việc cần nhiều hơn bạn tưởng (Bài 7.5).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "none has become worse",
+              "vi": "không việc nào kém đi"
+            },
+            "goi": "needed(0)",
+            "mongDoi": "6"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one worse",
+              "vi": "một việc kém đi"
+            },
+            "goi": "needed(1)",
+            "mongDoi": "8"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two worse",
+              "vi": "hai việc kém đi"
+            },
+            "goi": "needed(2)",
+            "mongDoi": "10"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "five worse",
+              "vi": "năm việc kém đi"
+            },
+            "goi": "needed(5)",
+            "mongDoi": "15"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "with many the lead becomes smaller in proportion",
+              "vi": "nhiều việc thì khoảng cách nhỏ dần theo tỉ lệ"
+            },
+            "goi": "needed(20)",
+            "mongDoi": "36",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "large numbers",
+              "vi": "số lớn"
+            },
+            "goi": "needed(60)",
+            "mongDoi": "85",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Forgetting the factor 2: you would also have been surprised if it had gone the other way.|||Quên nhân 2: nếu lệch theo hướng ngược lại thì bạn cũng đã ngạc nhiên như vậy."
+        },
+        {
+          "loi": "Only taking the chance of exactly this split, not of all that are at least as uneven.|||Chỉ lấy xác suất của đúng cách chia này, không lấy cả những cách chia lệch hơn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

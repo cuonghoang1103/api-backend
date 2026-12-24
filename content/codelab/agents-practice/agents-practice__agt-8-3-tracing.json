@@ -1,0 +1,150 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-8-3-tracing",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-8-3-tracing"
+  },
+  "exercises": [
+    {
+      "title": "How long did we really wait?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "intervals",
+        "sorting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Four tools of 0.3 seconds each ran at the same time. The sum of the spans says 1.2 seconds, the clock on the wall says 0.3. Write <code>waited(spans, kind)</code>: how many seconds at least one span of this kind was running.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A span is a dict with <code>name</code>, <code>begin</code> and <code>seconds</code>. It belongs to the kind if the <strong>first word</strong> of its name is <code>kind</code> (<code>\"execute_tool find_parcel\"</code> belongs to <code>\"execute_tool\"</code>).</li>\n  <li>Time that is covered several times counts once. The spans come in any order. Round to 3 places.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bốn tool, mỗi cái 0,3 giây, chạy cùng lúc. Cộng các đoạn thì ra 1,2 giây, còn đồng hồ treo tường nói 0,3. Viết <code>waited(spans, kind)</code>: có bao nhiêu giây ít nhất một đoạn thuộc loại này đang chạy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi đoạn là một dict có <code>name</code>, <code>begin</code> và <code>seconds</code>. Nó thuộc loại đó nếu <strong>chữ đầu tiên</strong> của tên là <code>kind</code> (<code>\"execute_tool find_parcel\"</code> thuộc loại <code>\"execute_tool\"</code>).</li>\n  <li>Khoảng thời gian bị phủ nhiều lần chỉ tính một lần. Các đoạn tới theo thứ tự bất kỳ. Làm tròn 3 chữ số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "waited([{\"name\": \"chat m\", \"begin\": 0, \"seconds\": 2}, {\"name\": \"chat m\", \"begin\": 5, \"seconds\": 1.5}], \"chat\")",
+          "output": "3.5"
+        },
+        {
+          "input": "waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 0.3}] * 4, \"execute_tool\")",
+          "output": "0.3"
+        },
+        {
+          "input": "waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 2}, {\"name\": \"execute_tool b\", \"begin\": 2, \"seconds\": 2}], \"execute_tool\")",
+          "output": "3.0"
+        }
+      ],
+      "hintsJson": [
+        "Sort by the beginning and remember until when everything is already covered.|||Xếp theo lúc bắt đầu và nhớ xem tới thời điểm nào thì đã được phủ.",
+        "A new span only adds what lies behind this point.|||Một đoạn mới chỉ góp thêm phần nằm sau thời điểm đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def waited(spans, kind):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def waited(spans, kind):\n    times = sorted(\n        (span[\"begin\"], span[\"begin\"] + span[\"seconds\"])\n        for span in spans\n        if span[\"name\"].split()[0] == kind\n    )\n    total, until = 0.0, float(\"-inf\")\n    for begin, end in times:\n        if end > until:\n            total += end - max(begin, until)\n            until = end\n    return round(total, 3)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Compare <code>waited(spans, \"chat\")</code> with <code>waited(spans, \"execute_tool\")</code>, and you know whether a faster model or faster tools would help (Lesson 9.3).</p>",
+      "solutionExplanationHtmlVi": "<p>So <code>waited(spans, \"chat\")</code> với <code>waited(spans, \"execute_tool\")</code> là biết nên tìm mô hình nhanh hơn hay làm tool nhanh hơn (Bài 9.3).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one after the other",
+              "vi": "lần lượt"
+            },
+            "goi": "waited([{\"name\": \"chat m\", \"begin\": 0, \"seconds\": 2}, {\"name\": \"chat m\", \"begin\": 5, \"seconds\": 1.5}], \"chat\")",
+            "mongDoi": "3.5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "four at the same time",
+              "vi": "bốn cái cùng lúc"
+            },
+            "goi": "waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 0.3}] * 4, \"execute_tool\")",
+            "mongDoi": "0.3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "overlapping",
+              "vi": "chồng lên nhau một phần"
+            },
+            "goi": "waited([{\"name\": \"execute_tool a\", \"begin\": 1, \"seconds\": 2}, {\"name\": \"execute_tool b\", \"begin\": 2, \"seconds\": 2}], \"execute_tool\")",
+            "mongDoi": "3.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "short ones inside a long one",
+              "vi": "các đoạn ngắn nằm trong đoạn dài"
+            },
+            "goi": "waited([{\"name\": \"execute_tool a\", \"begin\": 0, \"seconds\": 9}, {\"name\": \"execute_tool b\", \"begin\": 1, \"seconds\": 1}, {\"name\": \"execute_tool c\", \"begin\": 5, \"seconds\": 1}], \"execute_tool\")",
+            "mongDoi": "9.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another kind with a similar name",
+              "vi": "loại khác có tên gần giống"
+            },
+            "goi": "waited([{\"name\": \"chat m\", \"begin\": 0, \"seconds\": 4}, {\"name\": \"chatter x\", \"begin\": 9, \"seconds\": 5}], \"chat\")",
+            "mongDoi": "4.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty trace",
+              "vi": "vết chạy trống"
+            },
+            "goi": "waited([], \"chat\")",
+            "mongDoi": "0.0",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not sorted",
+              "vi": "chưa sắp xếp"
+            },
+            "goi": "waited([{\"name\": \"chat m\", \"begin\": 7, \"seconds\": 1}, {\"name\": \"chat m\", \"begin\": 0, \"seconds\": 1}, {\"name\": \"chat m\", \"begin\": 0.5, \"seconds\": 1}], \"chat\")",
+            "mongDoi": "2.5",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>sum(seconds)</code>: that is the work of all together, not the waiting.|||<code>sum(seconds)</code>: đó là công sức của tất cả cộng lại, không phải thời gian chờ."
+        },
+        {
+          "loi": "Last end minus first beginning: then the pauses are counted as well.|||Lúc cuối trừ lúc đầu: khi đó các khoảng nghỉ cũng bị tính vào."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

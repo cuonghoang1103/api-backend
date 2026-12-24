@@ -1,0 +1,141 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-7-4-chay-eval-tu-dong",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-7-4-chay-eval-tu-dong"
+  },
+  "exercises": [
+    {
+      "title": "Only what is still missing",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "list",
+        "set"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>The measurement broke off at half past two in the morning. Runs that are stored need not be paid for again. Write <code>still_to_run(jobs, version, tries, stored)</code>: which runs are missing?</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>stored</code> is a list of dicts with <code>job</code>, <code>version</code>, <code>round</code> and <code>answer</code>. A row counts only if version and job fit and <code>answer</code> is not <code>None</code> (then the run broke off).</li>\n  <li>Each job is to run in the rounds 1 to <code>tries</code>. Return pairs <code>(job, round)</code>: first round 1 of all jobs, then round 2 and so on, the jobs in the order of <code>jobs</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phép đo đứt ngang lúc hai giờ rưỡi sáng. Lượt nào đã lưu thì không phải trả tiền lần nữa. Viết <code>still_to_run(jobs, version, tries, stored)</code>: còn thiếu những lượt nào?</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>stored</code> là danh sách dict có <code>job</code>, <code>version</code>, <code>round</code> và <code>answer</code>. Một dòng chỉ tính khi đúng phiên bản, đúng việc và <code>answer</code> khác <code>None</code> (<code>None</code> là lượt bị đứt).</li>\n  <li>Mỗi việc cần chạy các vòng 1 tới <code>tries</code>. Trả về các cặp <code>(job, round)</code>: vòng 1 của mọi việc trước, rồi tới vòng 2, cứ thế; các việc theo thứ tự trong <code>jobs</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "still_to_run([\"T2\", \"T1\"], \"new\", 2, [])",
+          "output": "[('T2', 1), ('T1', 1), ('T2', 2), ('T1', 2)]"
+        },
+        {
+          "input": "still_to_run([\"T1\", \"T2\"], \"new\", 2, [{\"job\": \"T1\", \"version\": \"new\", \"round\": 1, \"answer\": \"ok\"}])",
+          "output": "[('T2', 1), ('T1', 2), ('T2', 2)]"
+        },
+        {
+          "input": "still_to_run([\"T1\"], \"new\", 1, [{\"job\": \"T1\", \"version\": \"old\", \"round\": 1, \"answer\": \"ok\"}])",
+          "output": "[('T1', 1)]"
+        }
+      ],
+      "hintsJson": [
+        "Make a set of the pairs that are there; then go through all pairs that are wanted.|||Lập một tập hợp các cặp đã có; rồi đi qua mọi cặp cần có.",
+        "The outer loop runs over the rounds, the inner one over the jobs.|||Vòng lặp ngoài đi theo vòng chạy, vòng trong đi theo việc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def still_to_run(jobs, version, tries, stored):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def still_to_run(jobs, version, tries, stored):\n    there = {\n        (row[\"job\"], row[\"round\"])\n        for row in stored\n        if row[\"version\"] == version and row[\"answer\"] is not None\n    }\n    return [\n        (job, number)\n        for number in range(1, tries + 1)\n        for job in jobs\n        if (job, number) not in there\n    ]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Round by round, so that after a break each job has been tried equally often. Throwing away empty answers makes a version look better than it is.</p>",
+      "solutionExplanationHtmlVi": "<p>Chạy theo từng vòng, để nếu có đứt giữa chừng thì việc nào cũng được thử số lần như nhau. Vứt bỏ các câu trả lời rỗng khiến phiên bản trông tốt hơn thật.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing there yet",
+              "vi": "chưa có gì"
+            },
+            "goi": "still_to_run([\"T2\", \"T1\"], \"new\", 2, [])",
+            "mongDoi": "[('T2', 1), ('T1', 1), ('T2', 2), ('T1', 2)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one is there",
+              "vi": "đã có một lượt"
+            },
+            "goi": "still_to_run([\"T1\", \"T2\"], \"new\", 2, [{\"job\": \"T1\", \"version\": \"new\", \"round\": 1, \"answer\": \"ok\"}])",
+            "mongDoi": "[('T2', 1), ('T1', 2), ('T2', 2)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "runs of another version do not count",
+              "vi": "lượt của phiên bản khác thì không tính"
+            },
+            "goi": "still_to_run([\"T1\"], \"new\", 1, [{\"job\": \"T1\", \"version\": \"old\", \"round\": 1, \"answer\": \"ok\"}])",
+            "mongDoi": "[('T1', 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "broken off",
+              "vi": "bị đứt"
+            },
+            "goi": "still_to_run([\"T1\"], \"new\", 1, [{\"job\": \"T1\", \"version\": \"new\", \"round\": 1, \"answer\": None}])",
+            "mongDoi": "[('T1', 1)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty answer is an answer",
+              "vi": "câu trả lời rỗng vẫn là câu trả lời"
+            },
+            "goi": "still_to_run([\"T1\"], \"new\", 1, [{\"job\": \"T1\", \"version\": \"new\", \"round\": 1, \"answer\": \"\"}])",
+            "mongDoi": "[]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "round 2 is there, round 1 is missing",
+              "vi": "có vòng 2, thiếu vòng 1"
+            },
+            "goi": "still_to_run([\"T1\"], \"new\", 2, [{\"job\": \"T1\", \"version\": \"new\", \"round\": 2, \"answer\": \"x\"}, {\"job\": \"T1\", \"version\": \"new\", \"round\": 5, \"answer\": \"x\"}])",
+            "mongDoi": "[('T1', 1)]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only counting how many runs a job has: whether round 1 or round 2 is missing then remains unknown, and a round gets run twice.|||Chỉ đếm xem một việc có mấy lượt: khi đó không biết thiếu vòng 1 hay vòng 2, và có vòng bị chạy hai lần."
+        },
+        {
+          "loi": "<code>if row[\"answer\"]</code>: an empty answer is thrown away and paid for again, although it is a result, and a bad one.|||<code>if row[\"answer\"]</code>: câu trả lời rỗng bị vứt đi rồi trả tiền lần nữa, dù nó là một kết quả, mà là kết quả xấu."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

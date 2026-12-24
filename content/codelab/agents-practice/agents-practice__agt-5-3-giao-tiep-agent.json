@@ -1,0 +1,141 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-5-3-giao-tiep-agent",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-5-3-giao-tiep-agent"
+  },
+  "exercises": [
+    {
+      "title": "Checking the returns",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "dict",
+        "set"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>The leader has given out parcels and collects the reports of the helpers. Write <code>returns(given, reports)</code>. <code>given</code> is the list of codes, a report is a pair <code>(code, status)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return a dict with exactly these four keys, each with a sorted list of codes without repetitions:</li>\n  <li><code>\"missing\"</code>: given out, no report. <code>\"unasked\"</code>: reported, but never given out.</li>\n  <li><code>\"contradicting\"</code>: given out, and there are reports with <strong>different</strong> statuses. <code>\"open\"</code>: given out, all reports agree, and the status is not <code>\"done\"</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Người điều phối đã giao các đơn đi và đang gom báo cáo của cộng sự. Viết <code>returns(given, reports)</code>. <code>given</code> là danh sách mã, mỗi báo cáo là một cặp <code>(code, status)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về dict có đúng bốn khoá này, mỗi khoá là danh sách mã đã sắp xếp, không lặp:</li>\n  <li><code>\"missing\"</code>: đã giao mà không có báo cáo. <code>\"unasked\"</code>: có báo cáo mà chưa từng giao.</li>\n  <li><code>\"contradicting\"</code>: đã giao, và có các báo cáo với status <strong>khác nhau</strong>. <code>\"open\"</code>: đã giao, mọi báo cáo giống nhau, và status không phải <code>\"done\"</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "returns([\"SM-1\", \"SM-2\"], [(\"SM-1\", \"done\"), (\"SM-2\", \"done\")])",
+          "output": "{'missing': [], 'unasked': [], 'contradicting': [], 'open': []}"
+        },
+        {
+          "input": "returns([\"SM-2\", \"SM-1\"], [])",
+          "output": "{'missing': ['SM-1', 'SM-2'], 'unasked': [], 'contradicting': [], 'open': []}"
+        },
+        {
+          "input": "returns([\"SM-1\"], [(\"SM-1\", \"refused\"), (\"SM-9\", \"done\")])",
+          "output": "{'missing': [], 'unasked': ['SM-9'], 'contradicting': [], 'open': ['SM-1']}"
+        }
+      ],
+      "hintsJson": [
+        "First collect for each code the <strong>set</strong> of its statuses.|||Trước hết gom cho mỗi mã một <strong>tập hợp</strong> các status.",
+        "Then the four lists are four questions to this dict.|||Sau đó bốn danh sách là bốn câu hỏi đặt cho dict này."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def returns(given, reports):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def returns(given, reports):\n    said = {}\n    for code, status in reports:\n        said.setdefault(code, set()).add(status)\n    asked = set(given)\n    return {\n        \"missing\": sorted(asked - set(said)),\n        \"unasked\": sorted(set(said) - asked),\n        \"contradicting\": sorted(c for c in asked if len(said.get(c, ())) > 1),\n        \"open\": sorted(\n            c for c in asked if len(said.get(c, ())) == 1 and said[c] != {\"done\"}\n        ),\n    }\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Do not let two contradicting helpers discuss it. Look into the database (Lesson 5.3).</p>",
+      "solutionExplanationHtmlVi": "<p>Đừng để hai cộng sự nói ngược nhau đem ra tranh luận. Hãy mở kho xem (Bài 5.3).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all is well",
+              "vi": "mọi thứ ổn"
+            },
+            "goi": "returns([\"SM-1\", \"SM-2\"], [(\"SM-1\", \"done\"), (\"SM-2\", \"done\")])",
+            "mongDoi": "{'missing': [], 'unasked': [], 'contradicting': [], 'open': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "silence",
+              "vi": "im lặng"
+            },
+            "goi": "returns([\"SM-2\", \"SM-1\"], [])",
+            "mongDoi": "{'missing': ['SM-1', 'SM-2'], 'unasked': [], 'contradicting': [], 'open': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one refused, one that nobody asked for",
+              "vi": "một đơn bị từ chối, một đơn không ai nhờ"
+            },
+            "goi": "returns([\"SM-1\"], [(\"SM-1\", \"refused\"), (\"SM-9\", \"done\")])",
+            "mongDoi": "{'missing': [], 'unasked': ['SM-9'], 'contradicting': [], 'open': ['SM-1']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two helpers, two opinions",
+              "vi": "hai cộng sự, hai ý"
+            },
+            "goi": "returns([\"SM-1\"], [(\"SM-1\", \"done\"), (\"SM-1\", \"refused\")])",
+            "mongDoi": "{'missing': [], 'unasked': [], 'contradicting': ['SM-1'], 'open': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same thing twice is no contradiction",
+              "vi": "nói hai lần giống nhau thì không mâu thuẫn"
+            },
+            "goi": "returns([\"SM-1\", \"SM-1\"], [(\"SM-1\", \"done\"), (\"SM-1\", \"done\")])",
+            "mongDoi": "{'missing': [], 'unasked': [], 'contradicting': [], 'open': []}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing given out: everything is unasked, and only that",
+              "vi": "chưa giao gì: mọi thứ đều là không ai nhờ, và chỉ vậy thôi"
+            },
+            "goi": "returns([], [(\"B\", \"done\"), (\"A\", \"refused\"), (\"A\", \"done\")])",
+            "mongDoi": "{'missing': [], 'unasked': ['A', 'B'], 'contradicting': [], 'open': []}",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>dict(reports)</code>: the last report wins, and the contradiction has disappeared.|||<code>dict(reports)</code>: báo cáo cuối cùng thắng, và mâu thuẫn biến mất."
+        },
+        {
+          "loi": "Only looking for what is missing: that a helper has done <strong>more</strong> than asked is noticed by nobody.|||Chỉ tìm thứ còn thiếu: cộng sự làm <strong>nhiều hơn</strong> được nhờ thì không ai hay."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

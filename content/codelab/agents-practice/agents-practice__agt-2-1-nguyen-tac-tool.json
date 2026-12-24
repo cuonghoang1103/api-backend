@@ -1,0 +1,150 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-2-1-nguyen-tac-tool",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-2-1-nguyen-tac-tool"
+  },
+  "exercises": [
+    {
+      "title": "Descriptions that say nothing",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "string",
+        "set"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A tool has an argument <code>depot</code> with the description “the depot”. A newcomer learns nothing from it, and neither does a model. Write <code>silent(arguments)</code>: the names of all arguments whose description adds nothing to the name. <code>arguments</code> maps each name to its description.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Split the name at <code>_</code>; split the description at blanks and drop <code>.,;:</code> at the ends of the words. Upper and lower case are the same.</li>\n  <li>The words <code>the</code>, <code>a</code>, <code>an</code>, <code>of</code> do not count. If no other word remains that is not in the name, the description is silent. An empty one is silent, too.</li>\n  <li>Return the names in alphabetical order.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một tool có tham số <code>depot</code> với mô tả “the depot”. Người mới đọc chẳng học được gì, mô hình cũng vậy. Viết <code>silent(arguments)</code>: tên mọi tham số mà câu mô tả không nói thêm gì ngoài cái tên. <code>arguments</code> nối mỗi tên với câu mô tả của nó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Tách tên ở dấu <code>_</code>; tách câu mô tả ở khoảng trắng và bỏ <code>.,;:</code> ở hai đầu mỗi chữ. Chữ hoa chữ thường như nhau.</li>\n  <li>Các chữ <code>the</code>, <code>a</code>, <code>an</code>, <code>of</code> không tính. Không còn chữ nào khác ngoài các chữ trong tên thì câu mô tả là “như không”. Câu trống cũng vậy.</li>\n  <li>Trả về các tên theo thứ tự bảng chữ cái.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "silent({\"depot\": \"the depot\", \"status\": \"waiting, on_truck or lost\"})",
+          "output": "['depot']"
+        },
+        {
+          "input": "silent({\"depot\": \"HN, HUE or SG\"})",
+          "output": "[]"
+        },
+        {
+          "input": "silent({\"parcel_code\": \"The code of the parcel.\"})",
+          "output": "['parcel_code']"
+        }
+      ],
+      "hintsJson": [
+        "Turn both the name and the description into sets of words, then subtract.|||Biến cả tên lẫn câu mô tả thành tập hợp các chữ, rồi trừ đi.",
+        "<code>\"depot.\".strip(\".,;:\")</code> gives <code>depot</code>.|||<code>\"depot.\".strip(\".,;:\")</code> cho ra <code>depot</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def silent(arguments):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "EMPTY = {\"the\", \"a\", \"an\", \"of\"}\n\n\ndef silent(arguments):\n    found = []\n    for name, text in arguments.items():\n        words = {word.strip(\".,;:\").lower() for word in text.split()}\n        if not words - {\"\"} - EMPTY - set(name.lower().split(\"_\")):\n            found.append(name)\n    return sorted(found)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Such a check belongs into the tests of your tools (Lesson 2.4). It cannot tell whether a description is good. It finds the ones that are certainly not.</p>",
+      "solutionExplanationHtmlVi": "<p>Phép kiểm này nên nằm trong bộ test cho tool của bạn (Bài 2.4). Nó không cho biết câu mô tả có hay không. Nó tìm ra những câu chắc chắn là không.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one says nothing",
+              "vi": "một cái như không"
+            },
+            "goi": "silent({\"depot\": \"the depot\", \"status\": \"waiting, on_truck or lost\"})",
+            "mongDoi": "['depot']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all fine",
+              "vi": "đều ổn"
+            },
+            "goi": "silent({\"depot\": \"HN, HUE or SG\"})",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the words of the name in another order",
+              "vi": "vẫn các chữ trong tên, đổi thứ tự"
+            },
+            "goi": "silent({\"parcel_code\": \"The code of the parcel.\"})",
+            "mongDoi": "['parcel_code']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty description",
+              "vi": "mô tả trống"
+            },
+            "goi": "silent({\"day\": \"\", \"amount\": \"in dong\"})",
+            "mongDoi": "['day']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "in alphabetical order",
+              "vi": "theo bảng chữ cái"
+            },
+            "goi": "silent({\"slot\": \"slot\", \"code\": \"Code\", \"day\": \"a day\"})",
+            "mongDoi": "['code', 'day', 'slot']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an example is something",
+              "vi": "có ví dụ là có nói thêm"
+            },
+            "goi": "silent({\"code\": \"code: SM-1001\"})",
+            "mongDoi": "[]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "part is another word than art",
+              "vi": "part là chữ khác với art"
+            },
+            "goi": "silent({\"art\": \"the part\"})",
+            "mongDoi": "[]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing the whole text with the name: “the code of the parcel” gets through.|||So nguyên câu với cái tên: “the code of the parcel” lọt qua."
+        },
+        {
+          "loi": "Asking with <code>in</code> on the text: then <code>art</code> is found inside <code>part</code>.|||Hỏi bằng <code>in</code> trên cả câu: khi đó <code>art</code> nằm trong <code>part</code>."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

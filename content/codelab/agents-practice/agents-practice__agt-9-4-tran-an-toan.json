@@ -1,0 +1,150 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-9-4-tran-an-toan",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-9-4-tran-an-toan"
+  },
+  "exercises": [
+    {
+      "title": "Who gets no round any more?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "dict",
+        "state"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Many runs go on at the same time and share a limit per user. Before each round the worst case is reserved, afterwards the real costs are entered. Write <code>refused(events, limit)</code>: the numbers of the events that were refused.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>An event is <code>(\"reserve\", user, run, worst)</code> or <code>(\"settle\", user, run, real)</code>; they are numbered from 0. Each run reserves at most one round at a time.</li>\n  <li>A reservation is refused if what the user has already spent and reserved <strong>plus</strong> the new worst case is more than <code>limit</code>. Then nothing is entered.</li>\n  <li><code>settle</code> replaces the reservation of this run by the real costs. A <code>settle</code> without a reservation is ignored.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhiều lượt chạy diễn ra cùng lúc và dùng chung một trần cho mỗi người. Trước mỗi vòng thì giữ chỗ cho trường hợp xấu nhất, xong rồi mới ghi chi phí thật. Viết <code>refused(events, limit)</code>: số thứ tự của những sự kiện bị từ chối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi sự kiện là <code>(\"reserve\", user, run, worst)</code> hoặc <code>(\"settle\", user, run, real)</code>, đánh số từ 0. Mỗi lượt chạy chỉ giữ chỗ cho một vòng tại một thời điểm.</li>\n  <li>Giữ chỗ bị từ chối nếu số người đó đã tiêu và đang giữ <strong>cộng</strong> trường hợp xấu nhất mới vượt <code>limit</code>. Khi đó không ghi gì cả.</li>\n  <li><code>settle</code> thay chỗ đã giữ của lượt chạy đó bằng chi phí thật. <code>settle</code> mà không có chỗ nào đang giữ thì bỏ qua.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "refused([(\"reserve\", \"K\", 1, 60), (\"reserve\", \"K\", 2, 60)], 100)",
+          "output": "[1]"
+        },
+        {
+          "input": "refused([(\"reserve\", \"K\", 1, 60), (\"settle\", \"K\", 1, 10), (\"reserve\", \"K\", 2, 60)], 100)",
+          "output": "[]"
+        },
+        {
+          "input": "refused([(\"reserve\", \"K\", 1, 60), (\"reserve\", \"L\", 1, 60)], 100)",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Two dicts: how much is used by each user (with reservations), and what each run holds.|||Hai dict: mỗi người đã dùng bao nhiêu (kể cả phần đang giữ), và mỗi lượt chạy đang giữ bao nhiêu.",
+        "<code>held.pop(...)</code> takes the reservation out, so that it cannot be settled a second time.|||<code>held.pop(...)</code> lấy chỗ giữ ra luôn, nên không quyết toán lần thứ hai được."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def refused(events, limit):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def refused(events, limit):\n    used, held, out = {}, {}, []\n    for number, (what, user, run, amount) in enumerate(events):\n        if what == \"reserve\":\n            if used.get(user, 0) + amount > limit:\n                out.append(number)\n            else:\n                used[user] = used.get(user, 0) + amount\n                held[user, run] = amount\n        elif (user, run) in held:\n            used[user] += amount - held.pop((user, run))\n    return out\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In a real service both steps are one <code>UPDATE … WHERE</code> in the database, because several processes book at the same time (Lessons 6.4 and 9.4).</p>",
+      "solutionExplanationHtmlVi": "<p>Trong dịch vụ thật, mỗi bước là một câu <code>UPDATE … WHERE</code> trong cơ sở dữ liệu, vì nhiều tiến trình cùng ghi một lúc (Bài 6.4 và 9.4).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two at the same time are too much",
+              "vi": "hai lượt cùng lúc là quá trần"
+            },
+            "goi": "refused([(\"reserve\", \"K\", 1, 60), (\"reserve\", \"K\", 2, 60)], 100)",
+            "mongDoi": "[1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after settling there is room again",
+              "vi": "quyết toán xong thì lại có chỗ"
+            },
+            "goi": "refused([(\"reserve\", \"K\", 1, 60), (\"settle\", \"K\", 1, 10), (\"reserve\", \"K\", 2, 60)], 100)",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another user has a limit of his own",
+              "vi": "người khác có trần riêng"
+            },
+            "goi": "refused([(\"reserve\", \"K\", 1, 60), (\"reserve\", \"L\", 1, 60)], 100)",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly the limit is allowed, not one more",
+              "vi": "đúng bằng trần thì được, thêm một thì không"
+            },
+            "goi": "refused([(\"reserve\", \"K\", 1, 100), (\"settle\", \"K\", 1, 100), (\"reserve\", \"K\", 1, 1)], 100)",
+            "mongDoi": "[2]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "settling something that was refused costs nothing",
+              "vi": "quyết toán một chỗ đã bị từ chối thì không tốn gì"
+            },
+            "goi": "refused([(\"reserve\", \"K\", 1, 80), (\"reserve\", \"K\", 2, 80), (\"settle\", \"K\", 2, 80), (\"reserve\", \"K\", 3, 20)], 100)",
+            "mongDoi": "[1]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "settled twice counts once",
+              "vi": "quyết toán hai lần thì tính một lần"
+            },
+            "goi": "refused([(\"reserve\", \"K\", 1, 50), (\"settle\", \"K\", 1, 20), (\"settle\", \"K\", 1, 20), (\"reserve\", \"K\", 2, 80)], 100)",
+            "mongDoi": "[]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a quiet day",
+              "vi": "một ngày yên ắng"
+            },
+            "goi": "refused([], 5)",
+            "mongDoi": "[]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only what has been <strong>spent</strong>: two runs at the same time then both get in.|||Chỉ kiểm phần <strong>đã tiêu</strong>: khi đó hai lượt cùng lúc đều lọt."
+        },
+        {
+          "loi": "Booking the real costs without taking the reservation back: the user pays twice.|||Ghi chi phí thật mà không trả lại chỗ đã giữ: người dùng bị tính hai lần."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

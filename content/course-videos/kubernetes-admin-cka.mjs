@@ -68,7 +68,7 @@ export default {
     'cka-4-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-06-lab-etcd-moc-4-24c7e504.mp4' }, defaultVideoTrack: 'VI'},
     'cka-5-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-06-lab-7293b4d9.mp4' }, defaultVideoTrack: 'VI'},
     'cka-6-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-06-ho-so-mang-labflow-moc-6-cb802d00.mp4' }, defaultVideoTrack: 'VI'},
-    'cka-7-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-06-ho-so-lap-lich-labflow-moc-7-f772dbc1.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-7-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-06-ho-so-lap-lich-labflow-moc-7-a60e05f7.mp4' }, defaultVideoTrack: 'VI'},
     'cka-8-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-05-lab-ho-so-namespace-4bf07b41.mp4' }, defaultVideoTrack: 'VI'},
     'cka-9-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-04-lab-ho-so-luu-tru-4d156c40.mp4' }, defaultVideoTrack: 'VI'},
     'cka-10-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-06-lab-so-tay-go-loi-moc-10-8efd4a7c.mp4' }, defaultVideoTrack: 'VI'},

@@ -47,7 +47,7 @@ export default {
     'azd-9-5-environment': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines-va-service-connection/09-05-environment-f0a6b475.mp4' }, defaultVideoTrack: 'VI'},
     'azd-7-4-backup-dr': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-sao-luu/07-04-backup-dr-99d08ee8.mp4' }, defaultVideoTrack: 'VI'},
     'azd-8-3-quy-trinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-boards-va-repos/08-03-tu-work-item-toi-production-truy-vet-1ce25ce8.mp4' }, defaultVideoTrack: 'VI'},
-    'azd-8-1-boards': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-devops-boards-repos-quy-trinh/08-01-azure-boards-d90db94f.mp4' }, defaultVideoTrack: 'VI'},
+    'azd-8-1-boards': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-devops-boards-repos-quy-trinh/08-01-azure-boards-45c0e722.mp4' }, defaultVideoTrack: 'VI'},
     'azd-9-3-agent': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-03-agent-a80269c9.mp4' }, defaultVideoTrack: 'VI'},
     'azd-9-7-bao-mat-pipeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-07-bao-mat-pipeline-4862e0ff.mp4' }, defaultVideoTrack: 'VI'},
     'azd-9-8-github-actions-azure': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-08-github-actions-azure-c0446dc0.mp4' }, defaultVideoTrack: 'VI'},

@@ -43,5 +43,11 @@ export default {
     'py-6-5-cli': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/06-cong-cu-hien-dai/06-05-cli-957e431c.mp4' }, defaultVideoTrack: 'VI' },
     'py-6-6-dong-goi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/06-cong-cu-hien-dai/06-06-dong-goi-91d0e531.mp4' }, defaultVideoTrack: 'VI' },
     'py-6-7-an-toan-cai-goi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/06-cong-cu-hien-dai/06-07-an-toan-cai-goi-310f9a12.mp4' }, defaultVideoTrack: 'VI' },
+    'py-6-2-type-hint': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/06-cong-cu-hien-dai/06-02-type-hint-63d9ca25.mp4' }, defaultVideoTrack: 'VI' },
+    'py-6-8-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/06-cong-cu-hien-dai/06-08-lab-475667f0.mp4' }, defaultVideoTrack: 'VI' },
+    'py-7-1-pytest-co-ban': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-01-pytest-co-ban-c7651f23.mp4' }, defaultVideoTrack: 'VI' },
+    'py-7-2-fixture': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-02-fixture-214355df.mp4' }, defaultVideoTrack: 'VI' },
+    'py-7-3-parametrize': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-03-parametrize-f845ade2.mp4' }, defaultVideoTrack: 'VI' },
+    'py-7-4-mock-pytest': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/07-pytest/07-04-mock-pytest-bd16d729.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

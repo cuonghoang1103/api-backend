@@ -52,7 +52,7 @@ export default {
     'dbg-10-1-nguyen-tac': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-01-nguyen-tac-6a2d163d.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-10-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-05-lab-chan-doan-production-9382f631.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-11-1-bug-report': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-01-bug-report-691c2b1b.mp4' }, defaultVideoTrack: 'VI'},
-    'dbg-11-3-postmortem-nho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-03-postmortem-nho-3af93ed8.mp4' }, defaultVideoTrack: 'VI'},
+    'dbg-11-3-postmortem-nho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-03-postmortem-nho-ab6fb665.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-11-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-04-lab-bao-cao-ban-sua-postmortem-25162e6d.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-12-2-loi-1-5': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-02-loi-1-5-a67f900b.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-12-3-loi-6-10': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-03-loi-6-10-97661842.mp4' }, defaultVideoTrack: 'VI'},

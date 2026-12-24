@@ -12630,7 +12630,7 @@
         {"t":1556.61,"vi":"Bài sau, bài 7.6: Lab chương bảy, tổng hợp toàn bộ kỹ thuật lập lịch và chấm điểm mốc bảy trên cụm LabFlow."}
       ]
     },
-    "cka-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-06-ho-so-lap-lich-labflow-moc-7-f772dbc1.mp4","durationSec":1355.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f2446db46b351116","etag":"cb9391efbbf76ae2994db317bb26dda0","kichThuoc":107866203,"giay":1361,"goc":1797899856000,"noiDung":"4bc49bf33bcfaa64"},
+    "cka-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-06-ho-so-lap-lich-labflow-moc-7-a60e05f7.mp4","durationSec":1355.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f2446db46b351116","etag":"7311b5262c236333a907e61da8090087","kichThuoc":96653758,"giay":1361,"goc":1798109273627,"noiDung":"1968e3891318af02"},
       "parts": [
         {"t":0,"den":112.54,"ten":"Ôn chương 7 · hôm nay · Ticket LAB-7 & sổ xếp phòng"},
         {"t":112.54,"den":201.09,"ten":"Hồ sơ 6 nhóm tệp & phạm vi mô phỏng"},

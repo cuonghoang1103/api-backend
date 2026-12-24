@@ -9883,7 +9883,7 @@
         {"t":1371.51,"vi":"Bài sau, bài 7.5: Lab chương bảy, ghép giám sát, cảnh báo và khôi phục thành một quy trình trọn vẹn."}
       ]
     },
-    "azd-8-1-boards": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-devops-boards-repos-quy-trinh/08-01-azure-boards-d90db94f.mp4","durationSec":1378.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a0d7cde1519a10e4","etag":"95138d05eea4a33960a8ae52c373af22","kichThuoc":141253051,"giay":1384,"goc":1797815239864,"noiDung":"c3d027fef9b7cbfd"},
+    "azd-8-1-boards": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-devops-boards-repos-quy-trinh/08-01-azure-boards-45c0e722.mp4","durationSec":1378.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a0d7cde1519a10e4","etag":"7c21960d9bebd9b09bee4433f20bf6b2","kichThuoc":116537005,"giay":1384,"goc":1798109834000,"noiDung":"efb719a2ff96609c"},
       "parts": [
         {"t":0,"den":99.75,"ten":"Ôn chương 7 · mở Chương 8"},
         {"t":99.75,"den":239.99,"ten":"Một kho dữ liệu, bốn màn hình"},

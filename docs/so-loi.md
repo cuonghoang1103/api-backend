@@ -6044,5 +6044,6 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Nguyên nhân:** 65 bài trợ giúp của CT Work nằm ở frontend, máy chủ không đọc được; `duongWeb.gen.ts` chỉ có khung của khối CNTT; ngày chỉ gửi cho người đăng nhập; cổng chính im thì chờ đủ hạn mới sang cổng kế; `giuDanhTinh.ts` giữ trọn mọi câu có chữ "mình".
 - **Cách sửa:** `scripts/sinh-kien-thuc-app.ts` ⇒ `khoApp.ts`; khung kỳ của mọi ngành hẹp; `khoiNgay`; `chayCong.ts › dua` hỏi thêm cổng kế sau 4,5 giây (`CHAT_FREE_DUA_MS`, 0 = tắt), ai ra chữ trước thì dùng; chỉ giữ câu khi có thể thành lời tự xưng.
 - **Ảnh hưởng:** khung chat, bậc 3.11 cho phần tốc độ.
+- **Chưa xong:** phần đuôi chậm. Đo 32 lượt thật có đua (mốc 3,5 giây): p90 6,9 giây, lâu nhất 11,0 giây, cổng kế chỉ thắng 2 lượt vì lúc đó nó cũng chậm; chưa đủ để nói là đã nhanh hơn.
 - **Bài học:** tài liệu đã viết cho người dùng thì sinh ra cho trợ lý đọc, đừng soạn lại lần hai.
 

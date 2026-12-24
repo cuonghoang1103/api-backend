@@ -30,7 +30,7 @@ export function khoiXacNhan(cau: string): string {
 const XIN_BAI = /\b(bai (nao|gi|hoc nao|viet nao|giang)|(co|cho|xin|tim|kiem|doc|hoc|coi|xem|mo) .{0,24}\b(bai|lesson|chuong|phan)\b|hoc (o )?(dau|cho nao|phan nao|cai gi|khoa nao)|cho (nao )?(hoc|day)|(day|noi|chi) (ve |cach )?.{0,30}\b(khong|ko|k|chua|dau)$|which (lesson|course|chapter)|(any|a) (lesson|course)|where (can|do|should) i (learn|read|study))\b/;
 /** Xin chỗ học: nhắc sát câu hỏi là phải có bài thật. */
 export function khoiXinBai(cau: string): string {
-  return cau.length <= 500 && XIN_BAI.test(chuan(cau).replace(/[?!.]/g, ' ').replace(/\s+/g, ' ').trim()) ? '\n## Người hỏi cần chỗ học\nCâu trả lời PHẢI có ít nhất một bài hoặc khoá cụ thể: link có sẵn trong các khối trên, hoặc ký hiệu [[tim: thuật ngữ | cách gọi khác | English term]] viết đúng y như vậy. Không kết thúc bằng câu hỏi lại khi đã đoán được chủ đề.\n' : '';
+  return cau.length <= 500 && XIN_BAI.test(chuan(cau).replace(/[?!.]/g, ' ').replace(/\s+/g, ' ').trim()) ? '\n## Người hỏi cần chỗ học\nCâu trả lời PHẢI có ít nhất một bài hoặc khoá cụ thể: link có sẵn trong các khối trên, hoặc ký hiệu [[tim: thuật ngữ | cách gọi khác | English term]] viết đúng y như vậy. Họ hỏi BÀI thì phải tới đúng bài (link có lessonId, hoặc ký hiệu tìm bài), chỉ đưa tên khoá là chưa đủ. Không kết thúc bằng câu hỏi lại khi đã đoán được chủ đề.\n' : '';
 }
 
 /** Xin định hướng ⇒ đường đi tới khoá chính. */

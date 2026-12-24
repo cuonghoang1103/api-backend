@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { it } from 'node:test';
-import { DANG, KICH_BAN, TAM_VOI, TAY, TRANG_THAI, canhTay, daiKichBan, moiDang, vai } from './dang';
+import { DANG, KICH_BAN, TAM_VOI, TAY, TRANG_THAI, VAI_TRONG, canhTay, quaThan, daiKichBan, moiDang, vai } from './dang';
 import { chonMat, chonViec, huongNhin, nghiGiua, trangEm, viecKhiBam } from './dieuKhienRobot';
 import { NGU_SAU, laCamOn, laKhuya } from './giacQuan';
 import { GIAT_LIEN, cuonGiat, demGiat, quyetMuc } from './mucMay';
@@ -35,6 +35,11 @@ it('phao cứu: giật thật, nhiều đoạn cuộn liền nhau mới hạ; m�
 it('mắt nhìn theo chuột trong khoảng nhỏ, xa quá thì nhìn thẳng', () => { assert.deepEqual(huongNhin(2000, 0), [0, 0]); const [x, y] = huongNhin(300, -300); assert.ok(x > 0 && x <= 3 && y < 0 && y >= -2.1); });
 it('tay luôn với tới: từ vai tới bàn tay không quá tầm, mọi dáng; hình chỉ vẽ trong khung', () => {
   for (const [ten, d] of moiDang()) for (const b of ['T', 'P'] as const) { const [x, y] = vai(d, b); const h = b === 'T' ? d.tT : d.tP; const xa = Math.hypot(h[0] - x, h[1] - y); assert.ok(xa <= TAM_VOI + 6 && xa >= 5, `${ten} tay ${b}: ${xa.toFixed(0)}`); assert.ok(h[0] >= -4 && h[0] <= 172 && h[1] >= 60 && h[1] <= 156, `${ten} tay ${b}`); }
+});
+it('khớp vai, cổ tay của CuongMini: liền đường (hở không quá 0,5 px), khớp nằm trong thân; cổ, vệt sáng, ngón nắm có đủ', () => {
+  for (const [ten, d] of moiDang()) for (const b of ['T', 'P'] as const) { const k = canhTay(d, b, VAI_TRONG); const m = /^M([-\d.]+) ([-\d.]+) Q.* ([-\d.]+) ([-\d.]+)$/.exec(k.d)!.slice(1).map(Number); const h = b === 'T' ? d.tT : d.tP; assert.ok(Math.hypot(m[0] - k.vai[0], m[1] - k.vai[1]) <= 0.5 && Math.hypot(m[2] - h[0], m[3] - h[1]) <= 0.5, `${ten} ${b}`);
+    /* bốn góc thân đi theo cùng phép nghiêng, nhún: khớp phải nằm giữa mép trái và mép phải */ const [tx] = quaThan(d, [50, 113]); const [px] = quaThan(d, [118, 113]); assert.ok(k.vai[0] > tx - 0.5 && k.vai[0] < px + 0.5, `${ten} vai ${b}: ${k.vai[0].toFixed(1)} ngoài ${tx.toFixed(1)}..${px.toFixed(1)}`); }
+  assert.match(khop, /canhTay\(t, 'P', lien \? VAI_TRONG : 0\)/); assert.match(khop, /clipPath=\{`url\(#\$\{u\}vien\)`\}/); assert.match(khop, /cổ: nghiêng đầu không hở/); assert.match(hinh, /NAM: .*but: nam\(.*que: nam\(/);
 });
 it('không tay nào vắt ngang bụng: tay trái không sang quá vai phải và ngược lại, trừ dáng khoanh tay', () => {
   for (const [ten, d] of moiDang()) if (!/^(doi|nhan)/.test(ten)) { assert.ok(d.tT[0] <= 100, `${ten} tay trái`); assert.ok(d.tP[0] >= 68 || d.q < -0.5, `${ten} tay phải`); }

@@ -23,6 +23,7 @@ import { phaiDayCaiDat } from '@/lib/nhipMoTrang';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { SoundKind } from '@/lib/soundStorage';
+import { AM_MAC_DINH, docGiong, GIONG_MAC_DINH, type GiongRobot } from '@/components/cuongmini/tieng/boTieng';
 import { configureSoundSources, invalidateCustomSoundCache, stopAll, applyVolume } from '@/lib/sound';
 import type { PrefNotifyType, ServerPreferences, ServerPreferencesPatch } from '@/lib/api';
 import { dich } from '../lib/dich';
@@ -158,6 +159,10 @@ interface PreferencesState {
   hieuUngTen: boolean;
   /** Bong bóng lời nhắn trên đầu CuongMini. Mặc định bật; so `!== false` ở chỗ dùng. */
   loiNhan: boolean;
+  /** Tiếng của CuongMini: bật tắt, giọng nào (components/cuongmini/tieng/boTieng.ts), to nhỏ 0..1. Mặc định bật, giọng Nhật. */
+  tiengRobot: boolean;
+  giongRobot: GiongRobot;
+  amRobot: number;
 
   /** Server sync bookkeeping. Not persisted — recomputed each load. */
   syncStatus: SyncStatus;
@@ -178,6 +183,9 @@ interface PreferencesState {
   setHienTroLy: (v: boolean) => void;
   setHieuUngTen: (v: boolean) => void;
   setLoiNhan: (v: boolean) => void;
+  setTiengRobot: (v: boolean) => void;
+  setGiongRobot: (v: GiongRobot) => void;
+  setAmRobot: (v: number) => void;
   reset: () => void;
 
   /** Pull the account copy and reconcile (newest wins). Called once
@@ -226,6 +234,7 @@ const defaultNotifyTypes = (): Record<NotifyType, boolean> =>
 const PUSH_DEBOUNCE_MS = 900;
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
 let pushInFlight = false;
+const docTatSanh = (): boolean => { try { return window.localStorage.getItem('langMascotMute') === '1'; } catch { return false; } };
 /** Set while pullFromServer() is applying remote values, so the setters
  *  it triggers don't immediately schedule a push back to the server
  *  (which would be a pointless round-trip, and on a slow link a race). */
@@ -255,6 +264,9 @@ export const usePreferencesStore = create<PreferencesState>()(
         hienTroLy: true,
         hieuUngTen: true,
         loiNhan: true,
+        tiengRobot: true,
+        giongRobot: GIONG_MAC_DINH,
+        amRobot: AM_MAC_DINH,
         syncStatus: 'idle' as SyncStatus,
         serverUpdatedAt: null,
         localUpdatedAt: null,
@@ -302,6 +314,18 @@ export const usePreferencesStore = create<PreferencesState>()(
         },
         setLoiNhan: (v) => {
           set({ loiNhan: v });
+          touch();
+        },
+        setTiengRobot: (v) => {
+          set({ tiengRobot: v });
+          touch();
+        },
+        setGiongRobot: (v) => {
+          set({ giongRobot: v });
+          touch();
+        },
+        setAmRobot: (v) => {
+          set({ amRobot: Math.max(0, Math.min(1, v)) });
           touch();
         },
         setHienTroLy: (v) => {
@@ -381,6 +405,8 @@ export const usePreferencesStore = create<PreferencesState>()(
               hienTroLy: remote.ui.hienTroLy !== false,
               hieuUngTen: remote.ui.hieuUngTen !== false,
               loiNhan: remote.ui.loiNhan !== false,
+              // Máy chủ cũ chưa có mấy khoá này thì giữ lựa chọn trên máy, đừng ghi đè.
+              ...(typeof remote.ui.tiengRobot === 'boolean' ? { tiengRobot: remote.ui.tiengRobot, giongRobot: docGiong(remote.ui.giongRobot), amRobot: remote.ui.amRobot ?? AM_MAC_DINH } : {}),
               serverUpdatedAt: remoteAt,
               localUpdatedAt: remoteAt,
               syncStatus: 'idle',
@@ -425,7 +451,7 @@ export const usePreferencesStore = create<PreferencesState>()(
                   customFileName: s.customFileName,
                 },
                 notify: { types: s.notifyTypes, browserPush: s.browserPush },
-                ui: { reduceMotion: s.reduceMotion, hienTroLy: s.hienTroLy, hieuUngTen: s.hieuUngTen !== false, loiNhan: s.loiNhan !== false },
+                ui: { reduceMotion: s.reduceMotion, hienTroLy: s.hienTroLy, hieuUngTen: s.hieuUngTen !== false, loiNhan: s.loiNhan !== false, tiengRobot: s.tiengRobot !== false, giongRobot: docGiong(s.giongRobot), amRobot: s.amRobot ?? AM_MAC_DINH },
               };
               const res = await preferencesApi.update({ preferences: patch });
               const updatedAt = res.data?.data?.preferences?.updatedAt ?? null;
@@ -479,6 +505,9 @@ export const usePreferencesStore = create<PreferencesState>()(
         hienTroLy: s.hienTroLy,
         hieuUngTen: s.hieuUngTen,
         loiNhan: s.loiNhan,
+        tiengRobot: s.tiengRobot,
+        giongRobot: s.giongRobot,
+        amRobot: s.amRobot,
         localUpdatedAt: s.localUpdatedAt,
         serverUpdatedAt: s.serverUpdatedAt,
       }),
@@ -487,7 +516,9 @@ export const usePreferencesStore = create<PreferencesState>()(
       merge: (luu, moi) => {
         const cu = (luu ?? {}) as Partial<PreferencesState>;
         const thieu = Object.keys(cu).length > 0 && !('hienTroLy' in cu) && Boolean(cu.serverUpdatedAt);
-        return { ...moi, ...cu, ...(thieu ? { localUpdatedAt: null } : {}) };
+        // Trước đây nút loa ở sảnh ngoại ngữ nhớ riêng. Ai đã tắt ở đó thì nay cũng là tắt.
+        const daTatSanh = !('tiengRobot' in cu) && docTatSanh();
+        return { ...moi, ...cu, ...(thieu ? { localUpdatedAt: null } : {}), ...(daTatSanh ? { tiengRobot: false } : {}) };
       },
       // zustand persist v4 fires this after rehydrate. We use it to
       // rewire the sound service getters (the store changed, so the

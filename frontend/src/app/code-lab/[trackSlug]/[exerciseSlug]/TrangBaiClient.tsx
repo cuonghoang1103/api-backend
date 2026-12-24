@@ -29,6 +29,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { dien } from '@/components/cuongmini/giacQuan';
+import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
 import Link from 'next/link';
 import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -315,7 +316,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
       });
       if (d.luu) {
         setStatus(d.luu.status);
-        if (d.luu.submission.accepted) { dien('coVu'); toast.success(dich('Accepted — bài đã được tính là ĐÃ GIẢI 🎉', 'Accepted — this problem now counts as SOLVED 🎉')); }
+        if (d.luu.submission.accepted) { dien('coVu'); phatTieng('xongBai'); toast.success(dich('Accepted — bài đã được tính là ĐÃ GIẢI 🎉', 'Accepted — this problem now counts as SOLVED 🎉')); }
         setLuotNop((ds) => (ds ? [d.luu!.submission, ...ds] : ds));
       }
     } catch (e) {
@@ -372,7 +373,7 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
         const dat = ketQua.filter((k) => k.dat).length;
         setCham({ ...CHAM_RONG, cheDo: 'nop', ketQua, diem: d.diem ?? tinhDiem(tjDu, ketQua), dat, tong: ketQua.length, ms, daLuu: true, loiNap: laTinh ? null : r.loiNap });
         setStatus(d.status);
-        if (d.submission.accepted) { dien('coVu'); toast.success(dich('Accepted — bài đã được tính là ĐÃ GIẢI 🎉', 'Accepted — this problem now counts as SOLVED 🎉')); }
+        if (d.submission.accepted) { dien('coVu'); phatTieng('xongBai'); toast.success(dich('Accepted — bài đã được tính là ĐÃ GIẢI 🎉', 'Accepted — this problem now counts as SOLVED 🎉')); }
         setLuotNop((ds) => (ds ? [d.submission, ...ds] : ds));
       } catch (e) {
         const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;

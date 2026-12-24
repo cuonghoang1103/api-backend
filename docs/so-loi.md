@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Web — địa chỉ chi tiết không tồn tại vẫn trả 200, trang 404 có hai thẻ robots ngược nhau (WEB-59)
+- **Triệu chứng:** thêm `khong-co-that-xyz` vào /roadmap, /projects, /language, /games, /blog, /repos, /voice… vẫn nhận 200, nhiều trang còn `index, follow`. Trang 404 thật có cả `noindex` lẫn `index, follow`.
+- **Nguyên nhân:** `app/loading.tsx` bọc mọi trang trong Suspense nên mã 200 đã gửi trước khi trang gọi `notFound()`; lần trước mới sửa cho khoá học và Code Lab. Thẻ thứ hai là `robots` của layout gốc, trang `not-found.tsx` thừa kế.
+- **Cách sửa:** một bảng `frontend/src/lib/trangTonTai.ts` để middleware hỏi backend trước khi vẽ (24 dòng luật); `robots: null` ở `not-found.tsx`. Bảy trang trước đây coi "máy chủ lỗi" là "không có" nay phân biệt hai việc.
+- **Ảnh hưởng:** chỉ mã trả về cho địa chỉ sai. Máy chủ dữ liệu lỗi, chậm hoặc 429 thì không bao giờ thành 404.
+- **Bài học:** `trangTonTai.test.ts` quét thư mục `app/`: thêm trang động công khai mà chưa khai trong bảng hoặc danh sách miễn thì test đỏ. Kiểm trên web thật: `node scripts/kiem-codelab-seo.mjs`.
+
 ### 24/12/2026 — Cài đặt — tắt "Hiện trợ lý ở góc màn hình" xong tải lại thì bật lại (WEB-58)
 - **Triệu chứng:** máy chủ trả 200, nhưng tải lại trang là công tắc về Bật và CuongMini hiện ra.
 - **Nguyên nhân:** `preferencesStore.ts › partialize` ghi mọi mục xuống trình duyệt trừ `hienTroLy`. Nạp lại thì nó về mặc định Bật, còn mốc giờ trên máy bằng mốc máy chủ nên web không kéo giá trị đã lưu về.

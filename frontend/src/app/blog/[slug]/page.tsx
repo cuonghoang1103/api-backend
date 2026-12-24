@@ -40,17 +40,18 @@ interface PageProps {
   params: { slug: string };
 }
 
-const getPost = cache(async (slug: string): Promise<Post | null> => {
+const getPost = cache(async (slug: string): Promise<Post | null | 'loi'> => {
   try {
     const res = await fetch(
       `${getServerApiBaseUrl()}/api/v1/blog/posts/by-slug/${encodeURIComponent(slug)}`,
       { headers: { accept: 'application/json' }, cache: 'no-store' },
     );
-    if (!res.ok) return null;
+    // Chỉ 404 đúng nghĩa mới là "không có". Máy chủ dữ liệu lỗi tạm mà báo 404 / noindex thì Google gỡ trang thật (WEB-59).
+    if (!res.ok) return res.status === 404 ? null : 'loi';
     const json = await res.json();
     return (json?.data as Post) ?? null;
   } catch {
-    return null;
+    return 'loi';
   }
 });
 
@@ -124,6 +125,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // force-dynamic + root app/loading.tsx đã stream nên notFound() vẫn trả 200.
   // Phát noindex NGAY trong metadata → Google BỎ trang mỏng/trùng, hết chia đôi
   // tín hiệu /blog vs /tech-trends. Bài thật vẫn index + self-canonical như cũ.
+  if (post === 'loi') return { title: 'Blog' };
   if (!post) return { title: 'Không tìm thấy bài viết | CuongThai', robots: { index: false, follow: false } };
 
   const description = toText(post.excerpt || post.content) || 'Bài viết trên CuongThai.';
@@ -165,11 +167,12 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = await getPost(params.slug);
   // Không throw notFound() (sẽ ra 200 vì app đã stream) — render thẳng trang
   // "không tìm thấy" nhẹ; metadata ở trên đã gắn noindex nên Google bỏ trang này.
-  if (!post) {
+  if (!post || post === 'loi') {
+    const loi = post === 'loi';
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center" style={{ background: '#0a0a0f' }}>
-        <p className="text-2xl font-bold text-white">Không tìm thấy bài viết</p>
-        <p className="max-w-md text-text-muted">Bài viết này không tồn tại ở đây (có thể đã chuyển sang mục khác).</p>
+        <p className="text-2xl font-bold text-white">{loi ? 'Chưa tải được bài viết' : 'Không tìm thấy bài viết'}</p>
+        <p className="max-w-md text-text-muted">{loi ? 'Máy chủ đang bận. Tải lại trang sau ít giây.' : 'Bài viết này không tồn tại ở đây (có thể đã chuyển sang mục khác).'}</p>
         <Link href="/tech-trends" className="mt-2 rounded-lg border border-darkborder px-4 py-2 text-sm text-neon-violet transition-colors hover:bg-white/5">
           Xem tất cả bài viết
         </Link>

@@ -8,7 +8,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from loop import SYSTEM, use
-from model import History, Turn, ask
+from model import Call, History, Result, Turn, ask
 from tools import TOOLS
 from world import changes
 
@@ -48,6 +48,7 @@ def run(
     name: str,
     limits: Limits = Limits(),
     ask: Callable[..., Turn] = ask,
+    use: Callable[[sqlite3.Connection, Call], Result] = use,
     clock: Callable[[], float] = time.monotonic,
 ) -> Report:
     history: History = [job]

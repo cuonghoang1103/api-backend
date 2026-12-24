@@ -23,27 +23,34 @@ def key(path: str, run: int, body: dict) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:24]
 
 
-def split_run(path: str) -> tuple[str, int]:
-    """⟦/run/3/v1/messages: the third recording of the same question|||/run/3/v1/messages: bản ghi thứ ba của cùng một câu hỏi⟧"""
-    if path.startswith("/run/"):
-        _, _, number, rest = path.split("/", 3)
-        return f"/{rest}", int(number)
-    return path, 1
+def split_address(path: str) -> tuple[str, int, str]:
+    """⟦/run/3/v1/messages: the third recording of the same question;|||/run/3/v1/messages: bản ghi thứ ba của cùng một câu hỏi;⟧
+    ⟦/script/refund/v1/messages: the script, whatever model is named|||/script/refund/v1/messages: kịch bản, bất kể tên mô hình là gì⟧"""
+    if path.startswith(("/run/", "/script/")):
+        _, kind, which, rest = path.split("/", 3)
+        return f"/{rest}", *((int(which), "") if kind == "run" else (1, which))
+    return path, 1, ""
 
 
-def missing_result(messages: list[dict]) -> str | None:
-    """⟦both APIs refuse a call that has no result; so do we|||cả hai API đều từ chối lời gọi thiếu kết quả; ta cũng vậy⟧"""
+def broken_pair(messages: list[dict]) -> str | None:
+    """⟦both APIs refuse a call without its result, and the reverse; so do we|||cả hai API đều từ chối lời gọi thiếu kết quả, và ngược lại; ta cũng vậy⟧"""
     open_calls: set[str] = set()
     for message in messages:
         content = message.get("content")
         blocks = content if isinstance(content, list) else []
+        results = {b["tool_use_id"] for b in blocks if b["type"] == "tool_result"}
         if message["role"] == "tool":
-            open_calls.discard(message["tool_call_id"])
+            results = {message["tool_call_id"]}
+        if unknown := results - open_calls:
+            return f"a result for {', '.join(sorted(unknown))}, but no such call"
+        open_calls -= results
+        if message["role"] == "tool":
             continue
-        open_calls -= {b.get("tool_use_id") for b in blocks}
-        if open_calls:
+        # ⟦several user messages with results in a row count as one|||nhiều tin user liền nhau chỉ chứa kết quả thì tính là một⟧
+        only_results = blocks and all(b["type"] == "tool_result" for b in blocks)
+        if open_calls and not only_results:
             return f"no result for {', '.join(sorted(open_calls))}"
-        open_calls = {b["id"] for b in blocks if b.get("type") == "tool_use"}
+        open_calls |= {b["id"] for b in blocks if b.get("type") == "tool_use"}
         open_calls |= {c["id"] for c in message.get("tool_calls") or []}
     return f"no result for {', '.join(sorted(open_calls))}" if open_calls else None
 
@@ -115,10 +122,12 @@ def recorded() -> dict[str, dict]:
 
 
 def reply(raw_path: str, body: dict, known: dict[str, dict]) -> tuple[int, dict]:
-    path, run = split_run(raw_path)
+    path, run, script = split_address(raw_path)
+    if script:
+        body = body | {"model": f"script-{script}"}
     if path not in (CLAUDE, GPT):
         return 404, error(f"no such address: {path}")
-    if problem := missing_result(body["messages"]):
+    if problem := broken_pair(body["messages"]):
         return 400, error(problem)
     if "script-" in body["model"]:
         try:

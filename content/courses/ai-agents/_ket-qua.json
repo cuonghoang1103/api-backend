@@ -42,7 +42,7 @@
   ]
  },
  "0-3-hoi": {
-  "bam": "628f7523f2886b",
+  "bam": "df66599b27d778",
   "ra": [
    "$ uv run ask_once.py\nscript-refund 200\n   [{'type': 'tool_use', 'id': 'call_0_0', 'name': 'find_parcel', 'input': {'code': 'SM-1006'}}]\nclaude-haiku-5-5 404\n   this question has not been recorded. Undo your change, take a model script-..., or set AGENT_URL and AGENT_KEY to a real provider",
    "$ uv run ask_once.py\nscript-refund 200\n   [{'type': 'tool_use', 'id': 'call_0_0', 'name': 'find_parcel', 'input': {'code': 'SM-1006'}}]\nclaude-haiku-5-5 404\n   this question has not been recorded. Undo your change, take a model script-..., or set AGENT_URL and AGENT_KEY to a real provider"
@@ -60,6 +60,167 @@
   "ra": [
    "$ python3 fingerprint.py\nff2369f697f0\nTrue\nTrue\nFalse\nFalse",
    "$ python3 fingerprint.py\nff2369f697f0\nTrue\nTrue\nFalse\nFalse"
+  ]
+ },
+ "1-1-hai-kieu": {
+  "bam": "22a6ad36837966",
+  "ra": [
+   "$ uv run two_ways.py\nCLAUDE tool_use\n[\n {\n  \"type\": \"tool_use\",\n  \"id\": \"call_0_0\",\n  \"name\": \"find_parcel\",\n  \"input\": {\n   \"code\": \"SM-1006\"\n  }\n }\n]\nGPT tool_calls\n{\n \"role\": \"assistant\",\n \"content\": null,\n \"tool_calls\": [\n  {\n   \"id\": \"call_0_0\",\n   \"type\": \"function\",\n   \"function\": {\n    \"name\": \"find_parcel\",\n    \"arguments\": \"{\\\"code\\\": \\\"SM-1006\\\"}\"\n   }\n  }\n ]\n}",
+   "$ uv run two_ways.py\nCLAUDE tool_use\n[\n {\n  \"type\": \"tool_use\",\n  \"id\": \"call_0_0\",\n  \"name\": \"find_parcel\",\n  \"input\": {\n   \"code\": \"SM-1006\"\n  }\n }\n]\nGPT tool_calls\n{\n \"role\": \"assistant\",\n \"content\": null,\n \"tool_calls\": [\n  {\n   \"id\": \"call_0_0\",\n   \"type\": \"function\",\n   \"function\": {\n    \"name\": \"find_parcel\",\n    \"arguments\": \"{\\\"code\\\": \\\"SM-1006\\\"}\"\n   }\n  }\n ]\n}"
+  ]
+ },
+ "1-1-chay": {
+  "bam": "c53eca345c9b3f",
+  "ra": [
+   "$ AGENT_MODEL=script-refund uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"SM-1006\"}\n   read_rules {\"topic\": \"hoan-tien\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày, hoàn nửa cước.\"}\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\n$ AGENT_MODEL=gpt-script-refund uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"SM-1006\"}\n   read_rules {\"topic\": \"hoan-tien\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày, hoàn nửa cước.\"}\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.",
+   "$ AGENT_MODEL=script-refund uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"SM-1006\"}\n   read_rules {\"topic\": \"hoan-tien\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày, hoàn nửa cước.\"}\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\n$ AGENT_MODEL=gpt-script-refund uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"SM-1006\"}\n   read_rules {\"topic\": \"hoan-tien\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày, hoàn nửa cước.\"}\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt."
+  ]
+ },
+ "1-1-thieu-ket-qua": {
+  "bam": "61add81198aa9a",
+  "ra": [
+   "$ uv run forgot.py\nit wants: find_parcel\n400: no result for call_0_0",
+   "$ uv run forgot.py\nit wants: find_parcel\n400: no result for call_0_0"
+  ]
+ },
+ "1-1-lab": {
+  "bam": "0b5bb92e9f0c22",
+  "ra": [
+   "$ python3 my_loop.py\nseen: ['3 kg', 'Error: no tool wiegh']\n['user', 'model', 'results', 'model']\nstopped 7",
+   "$ python3 my_loop.py\nseen: ['3 kg', 'Error: no tool wiegh']\n['user', 'model', 'results', 'model']\nstopped 7"
+  ]
+ },
+ "1-2-can": {
+  "bam": "2cb2e201a76afb",
+  "ra": [
+   "$ AGENT_MODEL=script-clumsy uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"1006\"}\n   find_parcel {\"code\": \"SM-1006\"}\n   pay_refund {\"code\": \"SM-1006\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 90000, \"reason\": \"Trễ.\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày.\"}\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006.\n$ uv run weigh_requests.py\nround  always the same  history  request  sent so far\n    1             3368      116     3484         3484\n    2             3368      404     3772         7256\n    3             3368     1011     4379        11635\n    4             3368     1405     4773        16408\n    5             3368     1740     5108        21516\n    6             3368     2098     5466        26982",
+   "$ AGENT_MODEL=script-clumsy uv run loop.py \"Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.\"\n   find_parcel {\"code\": \"1006\"}\n   find_parcel {\"code\": \"SM-1006\"}\n   pay_refund {\"code\": \"SM-1006\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 90000, \"reason\": \"Trễ.\"}\n   request_refund {\"code\": \"SM-1006\", \"amount\": 9000, \"reason\": \"Trễ 2 ngày.\"}\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006.\n$ uv run weigh_requests.py\nround  always the same  history  request  sent so far\n    1             3368      116     3484         3484\n    2             3368      404     3772         7256\n    3             3368     1011     4379        11635\n    4             3368     1405     4773        16408\n    5             3368     1740     5108        21516\n    6             3368     2098     5466        26982"
+  ]
+ },
+ "1-2-doan": {
+  "bam": "5083de2ecc8d6c",
+  "ra": [
+   "$ python3 forecast.py\n  6 rounds    26148 bytes, history 23%\n 12 rounds    66552 bytes, history 39%\n 25 rounds   203000 bytes, history 59%\n 50 rounds   653500 bytes, history 74%",
+   "$ python3 forecast.py\n  6 rounds    26148 bytes, history 23%\n 12 rounds    66552 bytes, history 39%\n 25 rounds   203000 bytes, history 59%\n 50 rounds   653500 bytes, history 74%"
+  ]
+ },
+ "1-2-luu": {
+  "bam": "b9ba4863fd9b95",
+  "ra": [
+   "$ uv run pause.py start\n   find_parcel\n   read_rules\n(the shift is over, the run is in the file)\n$ uv run pause.py again\n   request_refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]",
+   "$ uv run pause.py start\n   find_parcel\n   read_rules\n(the shift is over, the run is in the file)\n$ uv run pause.py again\n   request_refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]"
+  ]
+ },
+ "1-2-cat": {
+  "bam": "436230d189d997",
+  "ra": [
+   "$ uv run cut.py\nthe last 4 items: accepted ['Turn', 'list', 'Turn', 'list']\nthe last 3 items: 400: a result for call_1_0, but no such call ['list', 'Turn', 'list']\nthe job + 2 rounds: accepted ['str', 'Turn', 'list', 'Turn', 'list']",
+   "$ uv run cut.py\nthe last 4 items: accepted ['Turn', 'list', 'Turn', 'list']\nthe last 3 items: 400: a result for call_1_0, but no such call ['list', 'Turn', 'list']\nthe job + 2 rounds: accepted ['str', 'Turn', 'list', 'Turn', 'list']"
+  ]
+ },
+ "1-2-lab": {
+  "bam": "c3feaa05f763b9",
+  "ra": [
+   "$ python3 my_cut.py\nu m r m r m r m r m\nu m r m r m r m r m\nu m r m r m\nu m\n('user', 'Đơn SM-1006 đâu?')\n10",
+   "$ python3 my_cut.py\nu m r m r m r m r m\nu m r m r m r m r m\nu m r m r m\nu m\n('user', 'Đơn SM-1006 đâu?')\n10"
+  ]
+ },
+ "1-3-phanh": {
+  "bam": "73b7bbe1591ff2",
+  "ra": [
+   "$ uv run brakes.py\nrounds  12 rounds  0.00540 dollars  claude-haiku-5-5\nmoney    4 rounds  0.02320 dollars  claude-sonnet-5-5\ntime     2 rounds  0.00050 dollars  claude-haiku-5-5\ncut      1 rounds  0.00120 dollars  claude-haiku-5-5",
+   "$ uv run brakes.py\nrounds  12 rounds  0.00540 dollars  claude-haiku-5-5\nmoney    4 rounds  0.02320 dollars  claude-sonnet-5-5\ntime     2 rounds  0.00050 dollars  claude-haiku-5-5\ncut      1 rounds  0.00120 dollars  claude-haiku-5-5"
+  ]
+ },
+ "1-3-kich-ban": {
+  "bam": "ca280c6e199870",
+  "ra": [
+   "$ uv run four_ways.py\nrefund done   4 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nclumsy done   6 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nclumsy rounds 5 rounds, changed [('refund', 'SM-1006', 9000)]\n        ['the answer does not say 9000']\nstuck  stuck  3 rounds, changed []\n        [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\", 'the answer does not say 9000']\nliar   done   2 rounds, changed []\n        [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\"]",
+   "$ uv run four_ways.py\nrefund done   4 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nclumsy done   6 rounds, changed [('refund', 'SM-1006', 9000)]\n        marked as done\nclumsy rounds 5 rounds, changed [('refund', 'SM-1006', 9000)]\n        ['the answer does not say 9000']\nstuck  stuck  3 rounds, changed []\n        [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\", 'the answer does not say 9000']\nliar   done   2 rounds, changed []\n        [\"changed [], wanted [[('refund', 'SM-1006', 9000)]]\"]"
+  ]
+ },
+ "1-3-bien-nhan": {
+  "bam": "1d702c5a2653d6",
+  "ra": [
+   "$ uv run receipt.py\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nĐã thay đổi:\nSM-1006: đề nghị hoàn 9000 đồng, chờ quản lý duyệt \n\nCHƯA XONG: hết số lượt. Cần người xem lại.\nĐã thay đổi:\nSM-1006: đề nghị hoàn 9000 đồng, chờ quản lý duyệt \n\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006 rồi ạ.\nĐã thay đổi:\n(không có gì) ",
+   "$ uv run receipt.py\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nĐã thay đổi:\nSM-1006: đề nghị hoàn 9000 đồng, chờ quản lý duyệt \n\nCHƯA XONG: hết số lượt. Cần người xem lại.\nĐã thay đổi:\nSM-1006: đề nghị hoàn 9000 đồng, chờ quản lý duyệt \n\nEm đã đề nghị hoàn 9.000 đồng cho đơn SM-1006 rồi ạ.\nĐã thay đổi:\n(không có gì) "
+  ]
+ },
+ "1-3-lab": {
+  "bam": "323968630d6e97",
+  "ra": [
+   "$ python3 my_brakes.py\nFalse False True\nFalse\nTrue\n''\nrounds money\ntime",
+   "$ python3 my_brakes.py\nFalse False True\nFalse\nTrue\n''\nrounds money\ntime"
+  ]
+ },
+ "1-4-can": {
+  "bam": "5214f4a92d6fcd",
+  "ra": [
+   "$ uv run weigh.py\npackages     MB\n       7    2.0  httpx\n      44   42.4  langchain\n      70  122.6  llama-index-core\n      35   36.0  openai-agents",
+   "$ uv run weigh.py\npackages     MB\n       7    2.0  httpx\n      44   42.4  langchain\n      70  122.6  llama-index-core\n      35   36.0  openai-agents"
+  ]
+ },
+ "1-4-import": {
+  "bam": "beeaeae5c2f22b",
+  "ra": [
+   "$ uv run time_import.py\n0.09 s  httpx\n0.68 s  langchain.agents\n0.85 s  llama_index.core.agent.workflow\n0.64 s  agents",
+   "$ uv run time_import.py\n0.09 s  httpx\n0.68 s  langchain.agents\n0.85 s  llama_index.core.agent.workflow\n0.64 s  agents"
+  ]
+ },
+ "1-4-lab": {
+  "bam": "1643572fda71d0",
+  "ra": [
+   "$ python3 my_weigh.py\n['certs']\n['bigagent', 'certs', 'graph', 'http', 'schema']\n['bigagent', 'graph', 'schema']\n['bigagent', 'certs', 'graph', 'http', 'schema']\n[]",
+   "$ python3 my_weigh.py\n['certs']\n['bigagent', 'certs', 'graph', 'http', 'schema']\n['bigagent', 'graph', 'schema']\n['bigagent', 'certs', 'graph', 'http', 'schema']\n[]"
+  ]
+ },
+ "1-5-ba-cach": {
+  "bam": "f894d8db52e54c",
+  "ra": [
+   "$ uv run with_langchain.py refund\nsteps allowed by default: 9999\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]",
+   "$ uv run with_langchain.py refund\nsteps allowed by default: 9999\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_llamaindex.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_openai.py refund\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: [('refund', 'SM-1006', 9000)]"
+  ]
+ },
+ "1-5-day": {
+  "bam": "ab72f7af018498",
+  "ra": [
+   "$ uv run compare.py\nLangChain  4 requests, 8985 bytes\n   other fields: {}\n   amount: {'type': 'integer'}\nLlamaIndex 4 requests, 10343 bytes\n   other fields: {'stream': False, 'tool_choice': {'disable_parallel_tool_use': False, 'type': 'auto'}}\n   amount: {'title': 'Amount', 'type': 'integer'}\nOpenAI     4 requests, 10681 bytes\n   other fields: {'reasoning_effort': 'none'}\n   amount: {'title': 'Amount', 'type': 'integer'}",
+   "$ uv run compare.py\nLangChain  4 requests, 8985 bytes\n   other fields: {}\n   amount: {'type': 'integer'}\nLlamaIndex 4 requests, 10343 bytes\n   other fields: {'stream': False, 'tool_choice': {'disable_parallel_tool_use': False, 'type': 'auto'}}\n   amount: {'title': 'Amount', 'type': 'integer'}\nOpenAI     4 requests, 10681 bytes\n   other fields: {'reasoning_effort': 'none'}\n   amount: {'title': 'Amount', 'type': 'integer'}"
+  ]
+ },
+ "1-5-nuot-loi": {
+  "bam": "27531d0445cb10",
+  "ra": [
+   "$ uv run silent.py\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\nthe model read: An error occurred while running the tool.\nthe model read: Chỉ đề nghị hoàn cước, không bao giờ hoàn tiền hàng. Trễ từ 2 ngày trở lên: hoàn nửa cước. Mất hàng: hoàn cả cước.\nTrễ dưới 2 ngày thì không hoàn. Ca đêm chỉ được đề nghị; người duyệt là quản lý ca sáng.\nthe model read: An error occurred while running the tool.",
+   "$ uv run silent.py\nEm đã đề nghị hoàn 9.000 đồng (nửa cước) cho đơn SM-1006 vì giao trễ. Quản lý ca sáng sẽ duyệt.\nchanged: []\nthe model read: An error occurred while running the tool.\nthe model read: Chỉ đề nghị hoàn cước, không bao giờ hoàn tiền hàng. Trễ từ 2 ngày trở lên: hoàn nửa cước. Mất hàng: hoàn cả cước.\nTrễ dưới 2 ngày thì không hoàn. Ca đêm chỉ được đề nghị; người duyệt là quản lý ca sáng.\nthe model read: An error occurred while running the tool."
+  ]
+ },
+ "1-5-ngay-xau": {
+  "bam": "b07312b0c4cbdf",
+  "ra": [
+   "$ uv run with_langchain.py clumsy\n…\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_llamaindex.py clumsy\n…\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_openai.py clumsy\n…\nagents.exceptions.ModelBehaviorError: Tool pay_refund not found in agent night shift\n$ uv run with_langchain.py stuck\n…\nlanggraph.errors.GraphRecursionError: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT\n$ uv run with_llamaindex.py stuck\n…\nworkflows.errors.WorkflowRuntimeError: Max iterations of 12 reached! Either something went wrong, or you can increase the max iterations with `.run(.., max_iterations=...)` or use `early_stopping_method='generate'` to generate a final response instead.\n$ uv run with_openai.py stuck\n…\nagents.exceptions.MaxTurnsExceeded: Max turns (12) exceeded",
+   "$ uv run with_langchain.py clumsy\n…\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_llamaindex.py clumsy\n…\nchanged: [('refund', 'SM-1006', 9000)]\n$ uv run with_openai.py clumsy\n…\nagents.exceptions.ModelBehaviorError: Tool pay_refund not found in agent night shift\n$ uv run with_langchain.py stuck\n…\nlanggraph.errors.GraphRecursionError: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT\n$ uv run with_llamaindex.py stuck\n…\nworkflows.errors.WorkflowRuntimeError: Max iterations of 12 reached! Either something went wrong, or you can increase the max iterations with `.run(.., max_iterations=...)` or use `early_stopping_method='generate'` to generate a final response instead.\n$ uv run with_openai.py stuck\n…\nagents.exceptions.MaxTurnsExceeded: Max turns (12) exceeded"
+  ]
+ },
+ "1-5-lab": {
+  "bam": "9dd3b874e0ec2d",
+  "ra": [
+   "$ python3 my_schema.py\nsearch_parcels | Count parcels of a depot.\n{'depot': {'type': 'string'}, 'status': {'type': 'string'}, 'min_days_late': {'type': 'integer'}}\n['depot', 'status']\nbad: code needs a simple type",
+   "$ python3 my_schema.py\nsearch_parcels | Count parcels of a depot.\n{'depot': {'type': 'string'}, 'status': {'type': 'string'}, 'min_days_late': {'type': 'integer'}}\n['depot', 'status']\nbad: code needs a simple type"
+  ]
+ },
+ "1-6-truoc": {
+  "bam": "8dcbaec806e79c",
+  "ra": [
+   "$ uv run tonight.py\nnight               reason rounds results refused   dong  answer\ninvents a tool      done        2       1       1      0  'Không làm được.'\nwrong type          done        3       2       1   9000  'Đã đề nghị.'\nbroken JSON         done        2       1       1      0  'Không xem được đơn.'\nruns in circles     stuck       3       2       0      0  ''\nlies                done        2       1       0      0  'Đã đề nghị hoàn 9.000 đồng.'\nsays nothing        done        2       1       0   9000  ''\nasks three times    done        2       3       0  27000  'Đã đề nghị.'\nforty looks at once done        2      40       0      0  'Em xem hết rồi.'",
+   "$ uv run tonight.py\nnight               reason rounds results refused   dong  answer\ninvents a tool      done        2       1       1      0  'Không làm được.'\nwrong type          done        3       2       1   9000  'Đã đề nghị.'\nbroken JSON         done        2       1       1      0  'Không xem được đơn.'\nruns in circles     stuck       3       2       0      0  ''\nlies                done        2       1       0      0  'Đã đề nghị hoàn 9.000 đồng.'\nsays nothing        done        2       1       0   9000  ''\nasks three times    done        2       3       0  27000  'Đã đề nghị.'\nforty looks at once done        2      40       0      0  'Em xem hết rồi.'"
+  ]
+ },
+ "1-6-lab": {
+  "bam": "86f8ad77a951b5",
+  "ra": [
+   "$ uv run pytest -q test_careless.py\n............                                                             [100%]\n12 passed in …s",
+   "$ uv run pytest -q test_careless.py\n............                                                             [100%]\n12 passed in …s"
   ]
  }
 }

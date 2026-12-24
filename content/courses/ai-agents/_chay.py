@@ -33,26 +33,31 @@ def chay(v):
         os.makedirs(os.path.dirname(os.path.join(GOC, ten)) or GOC, exist_ok=True)
         with open(os.path.join(GOC, ten), "w", encoding="utf-8", newline="") as f:
             f.write(nd)
-    for lenh in v.get("truoc", []):
-        subprocess.run(["bash", "-c", lenh], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=600)
     if v.get("nen"):
+        with contextlib.suppress(OSError), socket.create_connection(("127.0.0.1", v["nen"]["cong"]), 1):
+            raise RuntimeError(f"cổng {v['nen']['cong']} đang có chương trình khác dùng, kết quả sẽ không đáng tin")
         nen = subprocess.Popen(["bash", "-c", "exec " + v["nen"]["lenh"]], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         try:
             for _ in range(120):
                 with contextlib.suppress(OSError), socket.create_connection(("127.0.0.1", v["nen"]["cong"]), 1):
                     break
+                if nen.poll() is not None:
+                    raise RuntimeError("chương trình nền chết ngay lúc bật")
                 time.sleep(0.5)
             else:
                 raise RuntimeError("chương trình nền không mở cổng")
             return chay_lenh(v)
         finally:
-            os.killpg(nen.pid, signal.SIGTERM)
-            nen.wait(10)
+            if nen.poll() is None:
+                os.killpg(nen.pid, signal.SIGTERM)
+                nen.wait(10)
     return chay_lenh(v)
 
 
 def chay_lenh(v):
     ra, cho_dung = [], GOC
+    for lenh in v.get("truoc", []):
+        subprocess.run(["bash", "-c", lenh], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=600)
     for lenh in v["lenh"]:
         m = re.fullmatch(r"(.*?) ⟨(\d+)⟩", lenh)
         lenh, giu = (m[1], int(m[2])) if m else (lenh, 0)

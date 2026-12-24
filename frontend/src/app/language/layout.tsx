@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { ChaoKhoa } from './linh-vat-sanh/ChaoKhoa';
 import TieuDeTab from './TieuDeTab';
 
 /**
@@ -20,5 +21,5 @@ export const metadata: Metadata = {
 };
 
 export default function LanguageLayout({ children }: { children: React.ReactNode }) {
-  return <div className={archivo.variable}><TieuDeTab />{children}</div>;
+  return <div className={archivo.variable}><TieuDeTab />{children}<ChaoKhoa /></div>;
 }

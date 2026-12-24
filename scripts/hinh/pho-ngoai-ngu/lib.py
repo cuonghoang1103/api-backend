@@ -83,8 +83,8 @@ def may_anh(cao=5.4,rong=4.0,nghieng=10,px=1000,z=2.38):
 def nang(luot):
     s=bpy.context.scene; w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; bg=w.node_tree.nodes['Background']
     for a,k in DEN:
-        if hasattr(a,'energy'): a.energy=k if luot=='den' else k*.16 if luot=='ngay' else 0
-        else: a.default_value=k if luot=='den' else 0
+        if hasattr(a,'energy'): a.energy=k if luot in ('den','mo') else k*.16 if luot=='ngay' else 0
+        else: a.default_value=k if luot in ('den','mo') else 0
     if luot=='den': bg.inputs[1].default_value=0; return
     ng=luot=='ngay'; bg.inputs[0].default_value=srgb('#dfeaf2' if ng else '#46648c'); bg.inputs[1].default_value=.75 if ng else .20
     d=bpy.data.lights.new('s','SUN'); d.energy=3.1 if ng else .34; d.color=srgb('#fff0d8' if ng else '#a9c4ea')[:3]; d.angle=math.radians(3 if ng else 12); o=bpy.data.objects.new('s',d); o.rotation_euler=(math.radians(48),math.radians(8),math.radians(-34)); bpy.context.collection.objects.link(o)

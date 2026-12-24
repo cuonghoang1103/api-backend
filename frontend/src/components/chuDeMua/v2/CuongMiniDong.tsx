@@ -9,8 +9,8 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import type { ChoDung } from './dieuKhien';
-import { BUOC, DS_TRO, doiTro, type Tro } from './lichTro';
-import { BongTuyet, LuoiTruot, MatBang, NguoiTuyet, Vun } from './doVat';
+import { BUOC, CHO_NGUOI, DS_TRO, doiTro, type Tro } from './lichTro';
+import { BongTuyet, MatBang, NguoiTuyet, Vun } from './doVat';
 import s from './cuongMini.module.css';
 
 const CHU = {
@@ -32,10 +32,9 @@ export default function CuongMiniDong({ cho, en, yen }: { cho: ChoDung | null; e
     <div ref={goc} className={s.goc} style={{ transform: `translate(${Math.round(cho.x)}px, ${Math.round(cho.y) - 60}px)` }} data-cuongmini={choi ? k : 'nghi'}>
       <span className={s.canh} aria-hidden="true">
         {choi && k === 'truot' && <span className={s.bang}><MatBang /></span>}
-        {choi && k === 'tuyet' && <span className={s.nguoi} data-an={b.muc === undefined || undefined}><NguoiTuyet muc={b.muc ?? 5} /></span>}
-        <span className={s.robot} style={{ transform: `translate(${choi ? b.x : 28}px, 0px) rotate(${choi ? b.nghieng ?? 0 : 0}deg)`, transitionDuration: `${choi ? b.truot ?? 180 : 300}ms` }}>
-          <span className={s.lat} style={choi && b.lat ? { transform: 'scaleX(-1)' } : undefined}>{choi ? <CuongMiniRobot size={52} dang={b.dang} khung={b.khung} mu /> : <CuongMiniRobot size={52} mu choi />}</span>
-          {choi && k === 'truot' && <span className={s.luoi}><LuoiTruot mot={b.khung === 1} /></span>}
+        {choi && k === 'tuyet' && <span className={s.nguoi} data-an={b.muc === undefined || undefined} style={{ transform: `translateX(${(b.c ?? CHO_NGUOI.c) - 23}px) scale(${b.k ?? CHO_NGUOI.k})`, transitionDuration: `${b.truot ?? 180}ms` }}><NguoiTuyet muc={b.muc ?? 5} /></span>}
+        <span className={s.robot} style={{ transform: `translate(${choi ? b.x : 28}px, 0px)`, transitionDuration: `${choi ? b.truot ?? 180 : 300}ms` }}>
+          <span className={s.lat} style={choi && b.lat ? { transform: 'scaleX(-1)' } : undefined}>{choi ? <CuongMiniRobot size={52} dang={b.dang} khung={b.khung} chuyen={yen ? 0 : b.chuyen} mu /> : <CuongMiniRobot size={52} mu choi />}</span>
         </span>
         {choi && b.vat === 'bong' && <span key={`b${i}`} className={s.bong}><BongTuyet /></span>}
         {choi && b.vat === 'vun' && <span key={`v${i}`} className={s.vun}><Vun /></span>}

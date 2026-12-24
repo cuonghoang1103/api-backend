@@ -221,7 +221,7 @@ export default function FloatingAIAssistant() {
   };
 
   /* Bấm robot ở chỗ đứng của trang chủ ⇒ mở khung. */
-  const moLan = useNutNoiStore((s) => s.moLan); const daMoLan = useRef(moLan); const choTrang = useNutNoiStore((s) => s.choTrang) && isLanding;
+  const moLan = useNutNoiStore((s) => s.moLan); const daMoLan = useRef(moLan); const choTrang = useNutNoiStore((s) => s.choTrang) && (isLanding || pathname === '/language');
   useEffect(() => { if (moLan === daMoLan.current) return; daMoLan.current = moLan; setIsOpen(true); }, [moLan]);
 
   /* "Hỏi phần này" / "Hỏi slide này" / phím tắt ⇒ mở khung (ChatModal tự chuyển về chế độ gia sư). */
@@ -311,7 +311,6 @@ export default function FloatingAIAssistant() {
             aria-label={laTrangHoc ? chu.moHoc : chu.mo}
             title={laTrangHoc ? chu.hoiHoc : chu.troLy}
           >
-            <span className="cmr-fab-nen" aria-hidden />
             {/* Khung chat đang mở: đầu khung đã có CuongMini, con trên nút đứng yên. */}
             <CuongMiniRobot mood={isOpen ? 'thuong' : mood} tinh={isOpen && !vuaBam} size={66} hover={hover && !reduceAnim && !isOpen} chopMat={!reduceAnim} />
           </button>

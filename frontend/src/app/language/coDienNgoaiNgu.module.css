@@ -10,13 +10,15 @@
 .dau { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 32px; margin-bottom: 40px; padding-bottom: 26px; border-bottom: 1px solid var(--ke); }
 .dau > div:first-child { flex: 1 1 380px; }
 .dau h1 { font-family: var(--cd-chu); font-size: clamp(38px, 5vw, 58px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
-.dau p { max-width: 52ch; margin-top: 10px; color: var(--muc-2); }
+.dau > div:first-child p { max-width: 52ch; margin-top: 10px; color: var(--muc-2); }
 .nut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .nut > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 4px; font-size: 16.5px; font-weight: 650; }
 .chinh { background: var(--nhan); color: var(--tren-nhan); }
 .phu { box-shadow: 0 0 0 1.5px var(--ke) inset; color: var(--muc); }
 .phu:hover { background: var(--be); }
-.dau .loiGau { background: var(--be); color: var(--muc); font-size: 16px; }
+.cuongMini { display: flex; align-items: center; gap: 12px; flex: 0 1 540px; min-width: 0; }
+.cuongMini > button { flex: none; border-radius: 26%; }
+@media (max-width: 760px) { .cuongMini { flex-basis: 100%; gap: 8px; } }
 .cuoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 30px 44px; margin: 46px 0 34px; }
 .cuoi h2 { padding-bottom: 8px; border-bottom: 1px solid var(--ke); font-family: var(--cd-chu); font-size: 23px; font-weight: 550; }
 .cuoi p { margin-top: 8px; }

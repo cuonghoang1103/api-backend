@@ -5,7 +5,8 @@ import { it } from 'node:test';
 import { TAM_VOI, vai, type Dang } from '../../../cuongmini/dang';
 import { BAT_DUOC, CAT_DI, CHAY_DON, CHO, DQ, KHEP, MO_NAP, THAY, dai, giuaTay } from './dangQua';
 import { LOI_CHUC } from './loiChuc';
-import { chonLoiChuc, conBaoLau, denLuot, docMo, duongRoi, khungRoi, ranh } from './luatQua';
+import { chonLoiChuc, conBaoLau, denLuot, docMo, duongRoi, ranh } from './luatQua';
+import { SO_BUOC, daiVach, denVach } from './nhipCanh';
 import { lichBan, tranHat } from './phaoHoa';
 
 const doc = (t: string) => fs.readFileSync(new URL(t, import.meta.url), 'utf8');
@@ -19,7 +20,7 @@ it('không làm phiền: đang chat, gõ, cuộn, xem video, có hộp thoại, 
 it('quà rời đúng tay ông Noel, tới đúng tay CuongMini, đứng thẳng, đúng cỡ; tung nhẹ lên rồi rơi, đoạn cuối gần thẳng đứng', () => {
   for (const [x0, y0, x1, y1] of [[500, 110, 700, 590], [220, 90, 345, 560], [1200, 110, 1380, 820]]) {
     const d = duongRoi(x0, y0, x1, y1), a = d.tai(0), z = d.tai(d.T); assert.ok(d.T >= 1.6 && d.T <= 2.05); assert.deepEqual([Math.round(a.x), Math.round(a.y)], [x0, y0]); assert.deepEqual([Math.round(z.x), Math.round(z.y), Math.round(Math.abs(z.xoay)), z.ti], [x1, y1, 0, 1]);
-    const ys = Array.from({ length: 60 }, (_, i) => d.tai((d.T * i) / 59).y); assert.ok(Math.min(...ys) < y0 - 10 && Math.min(...ys) > y0 - 40); const p = d.tai(d.T * 0.85); assert.ok(Math.abs(x1 - p.x) < Math.abs(x1 - x0) * 0.03); assert.equal(khungRoi(d).length, 45);
+    const ys = Array.from({ length: 60 }, (_, i) => d.tai((d.T * i) / 59).y); assert.ok(Math.min(...ys) < y0 - 10 && Math.min(...ys) > y0 - 40); const p = d.tai(d.T * 0.85); assert.ok(Math.abs(x1 - p.x) < Math.abs(x1 - x0) * 0.03);
   }
 });
 it('CuongMini kịp ngước, vẫy, chạy về chỗ rồi đứng chờ trước khi quà tới', () => {
@@ -44,6 +45,12 @@ it('lời chúc: mười hai câu, đủ hai thứ tiếng, không hứa quà ha
 });
 it('lời chúc không lặp câu vừa gặp; bộ nhớ hỏng thì coi như chưa mở lần nào', () => {
   for (let i = 0; i < 20; i += 1) assert.ok(![0, 1, 2].includes(chonLoiChuc(12, [0, 1, 2], i / 20))); assert.equal(chonLoiChuc(3, [0, 1, 2], 0.5), 0); assert.deepEqual(docMo('hỏng'), { so: 0, gap: [] }); assert.deepEqual(docMo('{"so":2,"gap":[1,"x",4]}'), { so: 2, gap: [1, 4] });
+});
+it('đồng hồ chung: mọi hẹn giờ rơi đúng vạch, không sớm hơn yêu cầu, vạch của cảnh trùng bước của xe', () => {
+  const buoc = 15_000 / 180 / 2; for (let i = 0; i < 200; i += 1) { const nay = 1000 + i * 7.3, d = denVach(nay, 9, 123, buoc), le = ((nay + d - 123) / buoc) % 1; assert.ok(d >= 9 && d <= 9 + buoc + 0.01); assert.ok(Math.min(le, 1 - le) < 1e-6); }
+  for (const giay of [10, 15]) { const xe = (giay * 1000) / SO_BUOC; for (const k of ['vay', 'mung', 'roi'] as const) { const so = xe / daiVach(xe, k); assert.ok(Math.abs(so - Math.round(so)) < 1e-9); } assert.ok(daiVach(xe, 'roi') < 30 && daiVach(xe, 'vay') <= 84); }
+  assert.match(doc('../muaV2.module.css'), /animation: bay 15s steps\(180\)/);
+  /* lúc diễn không dùng hoạt hình của trình duyệt: mỗi cái là một nhịp riêng, luồng chính dựng khung tới 90 lần một giây */ const qn = doc('./QuaNoel.tsx'); assert.equal(qn.match(/\.animate\(/g)?.length, 1); assert.doesNotMatch(qn, /transition:/);
 });
 it('nhẹ máy: điện thoại ít hạt hơn, không hoạt hình lặp vô hạn, không setInterval; ngày Noel không ghi cứng ở đây', () => {
   assert.ok(tranHat(390) <= 240 && tranHat(1440) <= 640); assert.ok(lichBan(390).length < lichBan(1440).length); assert.doesNotMatch(doc('./quaNoel.module.css'), /infinite|@keyframes/); for (const t of ['./QuaNoel.tsx', './MoQua.tsx', './phaoHoa.ts', './luatQua.ts']) assert.doesNotMatch(doc(t), /setInterval|getMonth|getDate|1224|1225/, t); assert.match(doc('../LopMuaV2.tsx'), /le === 'noel' && duong === '\/' && coNut && !nhe && !nghi && <QuaNoel/);

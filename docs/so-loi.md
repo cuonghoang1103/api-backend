@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 25/12/2026 — Trang chủ — lúc ông Noel thả quà luồng chính bận gấp mấy lần, đỉnh chừng 9% trong 5 giây (QUANHIP2512)
+- **Triệu chứng:** đo web thật, 40 giây có cảnh quà thêm 1,9 điểm luồng chính (mốc 1,5), dồn hết vào lúc vẫy và lúc quà rơi: 82 khung một giây.
+- **Nguyên nhân:** robot, hộp quà, mười lăm ngôi sao và xe tuần lộc mỗi thứ một nhịp riêng nên số khung cộng dồn; hễ robot vẽ lại thì hoạt hình CSS của xe bị kéo về luồng chính, đòi khung liên tiếp.
+- **Cách sửa:** `chuDeMua/v2/qua/nhipCanh.ts`, một đồng hồ chung: mọi thứ nhích trên cùng vạch, vạch trùng bước của xe (vẫy 12, chụp quà 24, quà rơi 36 lần một giây). Xe được giữ lại lúc diễn rồi trả cho CSS. Sao còn 9, gắn một lần.
+- **Ảnh hưởng:** trang chủ dịp Noel. Trang thử, ba cặp xen kẽ: thêm 1,44 xuống 1,07; ô 5 giây nặng nhất từ 6,6 tới 7,4% xuống 4,1 tới 4,3%.
+- **Bài học:** nhiều thứ cùng động thì đếm số khung mỗi giây trước, rồi cho chúng chung nhịp; tối ưu từng thứ một không giảm được số khung.
+
 ### 24/12/2026 — /courses — cuộn ở máy yếu có khung 60 tới 80 ms, kể cả khi tắt hiệu ứng (CUONKY2412)
 - **Triệu chứng:** web thật bản 23, CPU chậm 4 lần: 4,34% khung trên 25 ms khi bật hiệu ứng, 2,70% khi tắt.
 - **Nguyên nhân:** `useMucDangXem` gọi ở gốc `TrangV2.tsx`, nên mỗi lần cuộn sang học kỳ khác React dựng lại gần trăm thẻ (45 tới 50 ms); dòng đang chọn lại chuyển màu 120 ms trong cột không có lớp riêng, mỗi khung vẽ lại cả tài liệu.

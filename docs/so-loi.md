@@ -5684,3 +5684,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `search/khoCongKhai.ts` khai danh sách loại công khai, mọi câu tìm đi qua đó, loại lạ mặc định không đọc; mẩu bài học còn phải thuộc bài đang mở, không phải quiz hay bài chữa đề, và nằm ngoài khối gập lời giải. Số mẩu mỗi lượt tối đa 10.
 - **Ảnh hưởng:** khung chat và đường chat không chảy chữ. Sổ của robot vẫn chỉ đọc theo đúng dự án như trước.
 - **Bài học:** bảng dùng chung cho nhiều loại dữ liệu thì chỗ đọc phải liệt kê loại được phép, không đợi loại mới xuất hiện rồi mới chặn. `khoCongKhai.test.ts` và `khoCongKhai.db.test.ts` giữ điều này.
+
+## 24/12/2026 — `tsc` của backend đỏ vì một test import tệp của frontend
+- **Triệu chứng:** `npx tsc --noEmit` ở gốc repo báo TS6059 (tệp nằm ngoài `rootDir`) và TS2307 (`@/types`), trong khi `npx tsx --test` vẫn xanh.
+- **Nguyên nhân:** `src/services/search/soLieuKhoa.db.test.ts:13` import thẳng `frontend/src/components/courses/chuong-trinh/chu.js`. tsx chỉ bỏ kiểu nên không thấy; tsc kéo cả tệp đó vào chương trình backend.
+- **Cách sửa:** nạp bằng `await import(<biến>)` và khai kiểu tại chỗ, tsc không lần theo.
+- **Ảnh hưởng:** từ `b2771c5fc`, chỉ bước kiểm trước khi đẩy; web đang chạy không đổi.
+- **Bài học:** thêm test xong phải chạy lại tsc cả hai bên trước khi báo SHA, test xanh không thay được.

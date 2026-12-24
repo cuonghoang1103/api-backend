@@ -79,6 +79,9 @@ export const KHOI = [];
 /** Dấu vân tay của một gói dự án riêng (`_du-lieu/<bo>/goi` + `khung`): gói đổi thì khối phải chạy lại. */
 const BAM_BO = {};
 const bamBo = (bo) => (BAM_BO[bo] ??= crypto.createHash('sha256').update(['goi', 'goi/data', 'khung'].flatMap((d) => { const g = new URL(`./_du-lieu/${bo}/${d}/`, import.meta.url); return fs.readdirSync(g, { withFileTypes: true }).filter((x) => x.isFile()).map((x) => x.name).sort().map((x) => x + fs.readFileSync(new URL(x, g), 'utf8')); }).join('\0')).digest('hex').slice(0, 16));
+/** Khối đọc số đo thật thì phải chạy lại khi tệp số đo đổi. */
+const DO_THAT = new URL('./_du-lieu/do-that/', import.meta.url);
+const BAM_DO = crypto.createHash('sha256').update(fs.readdirSync(DO_THAT).filter((x) => x.endsWith('.jsonl')).sort().map((x) => x + fs.readFileSync(new URL(x, DO_THAT), 'utf8')).join('')).digest('hex').slice(0, 16);
 export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = false, win, phat, nen, motLan, may, bo }) {
   const tach = (b) => gon(b).split('#---\n');
   if (phat && !co.includes('playback.py')) co = [...co, 'playback.py'];
@@ -86,7 +89,7 @@ export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = 
   const xua = co.filter((t) => MA[t].bai !== id.split('-').slice(0, 2).join('.'));
   const san = xua.filter((t) => MA[t].san); const goLai = xua.filter((t) => !MA[t].san);
   const nhac = (n) => (san.length ? `\n<p class="muted">${n ? 'Có sẵn trong thư mục dự án (Bài 0.3)' : 'From the project folder (Lesson 0.3)'}: ${san.map((t) => `<code>${esc(t)}</code>`).join(', ')}.</p>` : '') + (goLai.length ? `\n<p class="muted">${n ? 'Dùng lại từ bài trước' : 'Files from earlier lessons'}: ${goLai.map((t) => `<code>${esc(t)}</code> (${MA[t].bai})`).join(', ')}.</p>` : '');
-  const spec = { tep: { ...cu, ...Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])) }, lenh: [lenh].flat(), ...(truoc ? { truoc } : {}), ...(go !== undefined ? { go } : {}), ...(phat ? { nen: { lenh: 'python playback.py', cong: 8750 } } : nen ? { nen } : {}), ...(motLan ? { motLan } : {}), ...(may ? { may } : {}), ...(bo ? { bo: [bo, bamBo(bo)] } : {}) };
+  const spec = { tep: { ...cu, ...Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])) }, lenh: [lenh].flat(), ...(truoc ? { truoc } : {}), ...(go !== undefined ? { go } : {}), ...(phat ? { nen: { lenh: 'python playback.py', cong: 8750 } } : nen ? { nen } : {}), ...(motLan ? { motLan } : {}), ...(may ? { may } : {}), ...(bo ? { bo: [bo, bamBo(bo)] } : {}), ...(co.includes('recorded.py') ? { soDo: BAM_DO } : {}) };
   const ra = ketQua('chay', id, spec);
   KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });
   const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? ([win].flat().length > 3 ? `\n<p>Windows:</p>\n<pre><code class="language-powershell">${[win].flat().map(esc).join('\n')}</code></pre>` : `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>`) : ''}`;

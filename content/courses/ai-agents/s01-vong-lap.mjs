@@ -234,11 +234,19 @@ for number, (wrote, got) in enumerate(zip(run["wrote"], run["got"]), 1):
     paid_in, paid_out = paid_in + tokens_in, paid_out + tokens_out
     desk += wrote + got
 print(f"  sum{paid_in:>11,}{paid_out:>12}")
+rounds = len(run["got"])
+print("\\ndollars, calculated, if the model thinks for so many tokens in each round")
+print(f"{'':<11}{'0':>9}{'1,000':>9}{'3,000':>9}")
 for model, dear_in, dear_out in (("haiku 5.5", 0.10, 0.50), ("sonnet 5.6", 2, 10)):
-    dollars = (paid_in * dear_in + paid_out * dear_out) / 1_000_000
-    print(f"{model:<11}{dollars:.5f} dollars, calculated")
+    line = f"{model:<11}"
+    for think in (0, 1000, 3000):
+        # ⟦thinking is paid for as output, and read again in all later rounds|||suy nghĩ tính tiền như đầu ra, và được đọc lại ở mọi lượt sau⟧
+        out, again = think * rounds, think * rounds * (rounds - 1) // 2
+        spent = (paid_in + again) * dear_in + (paid_out + out) * dear_out
+        line += f"{spent / 1_000_000:>9.4f}"
+    print(line)
 ` }, lenh: 'uv run in_dollars.py' }),
-    p('A fraction of a cent. It becomes serious through multiplication: by rounds, by jobs, by days. (What is missing here: the tokens with which the model thinks before it answers. They are paid for as output. Chapter 9 does this calculation properly.)', 'Một phần nhỏ của một xu. Nó thành chuyện lớn khi nhân lên: nhân số lượt, nhân số việc, nhân số ngày. (Ở đây còn thiếu: số token mô hình dùng để suy nghĩ trước khi trả lời. Chúng tính tiền như đầu ra. Chương 9 làm phép tính này cho tử tế.)'),
+    p('A fifth of a cent with Haiku, almost four cents with Sonnet, and several times as much as soon as the model thinks before it answers. (These tokens are paid for as output. We do not know how many there were; 1,000 and 3,000 are assumptions.) It becomes serious through multiplication: by rounds, by jobs, by days. Chapter 9 goes on with this calculation.', 'Với Haiku là một phần năm của một xu, với Sonnet gần bốn xu, và gấp mấy lần như vậy hễ mô hình suy nghĩ trước khi trả lời. (Số token đó tính tiền như đầu ra. Chúng tôi không biết có bao nhiêu; 1.000 và 3.000 là giả định.) Nó thành chuyện lớn khi nhân lên: nhân số lượt, nhân số việc, nhân số ngày. Chương 9 tính tiếp.'),
     h('2. State lives in two places', '2. Trạng thái nằm ở hai chỗ'),
     hinh(`
   history    what has been said and seen     you may shorten it, save it,

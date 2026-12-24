@@ -29,7 +29,7 @@ HELPERS = [
     Helper("ask_cashier", "Requests refunds and writes to customers.",
            ("find_parcel", "read_rules", "request_refund", "send_message")),
 ]
-HANDOVERS = 6  # ⟦all helpers together, in one job|||tổng số lần nhờ cộng sự trong một việc⟧
+HANDOVERS = 12  # ⟦all helpers together, in one job|||tổng số lần nhờ cộng sự trong một việc⟧
 
 
 def only(names: tuple[str, ...]) -> Callable[[sqlite3.Connection, Call], Result]:

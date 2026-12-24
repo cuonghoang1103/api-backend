@@ -5613,3 +5613,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** sửa lời theo output và kể luôn chuyện gặp may; `_ma/recipes.py › carry_out` chạy thay đổi trên kho rồi mới chấm; đổi dữ liệu thì xoá kết quả các khối đọc `recorded.py` rồi chạy lại.
 - **Ảnh hưởng:** tìm ra lúc soạn, chưa lên web.
 - **Bài học:** lời văn viết SAU khi thấy output. Con số lạ (0 trên 15 việc xếp tài xế) là máy chấm hỏng cho tới khi chứng minh được điều ngược lại.
+
+## 24/12/2026 — Khoá AI Agents Chương 2, 4, 5, 7, 8, 9: số trong bảng đúng, lời đọc bảng sai (AGTDOC2412)
+- **Triệu chứng:** người soát tìm ra 16 chỗ nặng: 4.3 in 12 câu "sai" mà 10 câu là "không biết"; 5.1 nói "21 đơn thay vì 8" trong khi 33 trên 36 lượt vẫn là 8; 5.2 cho xem `team.py` mà số đo là của một bản khác; 9.2 nói "bộ đệm tiết kiệm gần nửa" chỉ đúng khi mô hình không suy nghĩ; 7.5 nói thử nhiều lần "không giúp mấy" mà mô phỏng cho từ 19 lên 53 %; 4.4 `forget("K-1")` xoá luôn K-17; 9.3 `use_all` chờ cộng dồn khi nhiều tool treo.
+- **Nguyên nhân:** viết kết luận theo trung bình mà không nhìn lượt lớn nhất; không ghi điều kiện của phép đo; phép thử của lời giải chỉ có dữ liệu "đẹp"; bộ kiểm chỉ so output với mã, không so lời văn với dữ liệu.
+- **Cách sửa:** sửa cả EN và VI; thêm `_so.py` (đếm lại 25 bảng bằng mã riêng, mọi câu "a trên b" phải trỏ tới phép đếm); trung vị cạnh trung bình; token suy nghĩ thành tham số; `forget` khớp trọn chữ, thêm ca K-2 với K-20; một đồng hồ chung cho cả nhóm tool.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** output chạy thật không bảo đảm câu văn cạnh nó đúng. Trước khi viết "thường", "gấp", "lúc nào cũng": nhìn trung vị, lượt lớn nhất, và hỏi câu này còn đúng không nếu giả định đổi.

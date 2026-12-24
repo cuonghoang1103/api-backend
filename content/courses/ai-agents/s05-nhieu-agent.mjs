@@ -1,5 +1,5 @@
 /** Chương 5: nhiều agent. Số đo: 12 việc dài × 3 vòng × 2 mô hình, một agent và một điều phối với ba cộng sự (runs.jsonl, version "leader and three helpers"), ghi ngày 24/12/2026. */
-import { bai, h, p, ul, ol, bang, bay, kexau, ma, chay, phaiRa, quiz } from './_chung.mjs';
+import { hinh, bai, h, p, ul, ol, bang, bay, kexau, ma, chay, phaiRa, quiz } from './_chung.mjs';
 import MA from './_ma.mjs';
 
 const GHI = ['world.py', 'recorded.py'];
@@ -8,17 +8,19 @@ const DOI = ['world.py', 'tools.py', 'turns.py', 'wire.py', 'claude.py', 'gpt.py
 const B1 = bai({
   so: '5.1', slug: 'agt-5-1-khi-nao-can-multi', ten: ['When one agent is not enough', 'Khi nào một agent là không đủ'],
   h2: ['Four against one, on the same twelve jobs', 'Bốn đấu một, trên cùng mười hai việc'],
-  moTa: 'Cùng 12 việc dài, một bên là một agent có đủ tám tool, một bên là một người điều phối với ba cộng sự chia nhau tám tool đó, 144 lượt thật: không chứng minh được bên nào đúng hơn, mà đội thì gọi tool gấp hơn hai lần và đọc gấp ba, bốn lần; vì sao; bốn lý do tốt để vẫn chia ra; và một lý do dở.',
+  moTa: 'Cùng 12 việc dài, một bên là một agent có đủ tám tool, một bên là một người điều phối với ba cộng sự chia nhau tám tool đó, 144 lượt thật: không chứng minh được bên nào đúng hơn, mà đội thì tốn chừng gấp đôi số lời gọi và gấp ba lượng chữ đọc; ba lượt lạ kéo trung bình đi đâu; vì sao; bốn lý do tốt để vẫn chia ra; và một lý do dở.',
   lead: ['A researcher, a planner, a critic, a writer: drawn as boxes, a team looks convincing. It resembles a company. But a company divides work because one person has only eight hours and two hands. Which of these does your agent lack? We have let both compete.', 'Một nhà nghiên cứu, một người lập kế hoạch, một người phản biện, một người viết: vẽ thành các ô thì đội hình trông rất thuyết phục. Nó giống một công ty. Nhưng công ty chia việc vì mỗi người chỉ có tám giờ và hai bàn tay. Agent của bạn thiếu cái nào trong hai thứ đó? Chúng tôi đã cho hai bên thi đấu.'],
   khoi: [
     h('1. The match', '1. Trận đấu'),
     p('On one side our agent with all eight tools. On the other side a **leader** without a single tool of the depot, who can only ask three **helpers**: the scout (looks things up), the dispatcher (drivers and delivery days), the cashier (refunds and messages). Each helper is an agent of its own with an empty desk; it sees only what the leader writes to it, and answers in at most five lines. The same twelve long jobs, three rounds, two models.', 'Một bên là agent của ta với đủ tám tool. Bên kia là một **người điều phối** không có tool nào của kho, chỉ nhờ được ba **cộng sự**: người dò tin (tra cứu), người xếp chuyến (tài xế và ngày giao), thu ngân (hoàn cước và tin nhắn). Mỗi cộng sự là một agent riêng với cái bàn trống; nó chỉ thấy những gì người điều phối viết cho, và trả lời nhiều nhất năm dòng. Cùng mười hai việc dài, ba vòng, hai mô hình.'),
     chay({ id: '5-1-dau', co: GHI, tep: { 'match.py': `
+from statistics import mean, median
+
 from recorded import better_worse, interval, runs
 
 
-def mean(rows: list[dict], key: str) -> float:
-    return sum(row.get(key, 0) for row in rows) / len(rows)
+def calls(row: dict) -> int:
+    return row["calls"] + row.get("helper_calls", 0)
 
 
 for model in ("haiku 5.5", "sonnet 5.6"):
@@ -28,29 +30,37 @@ for model in ("haiku 5.5", "sonnet 5.6"):
     for name, rows in (("one agent", one), ("leader + 3", team)):
         good = sum(row["database"] for row in rows)
         low, high = interval(rows)
-        calls = mean(rows, "calls") + mean(rows, "helper_calls")
         print(f"   {name:<11} right {good} of {len(rows)} "
-              f"({low:.0%} to {high:.0%})  "
-              f"{calls:>5.1f} calls  {mean(rows, 'read'):>7,.0f} characters read")
+              f"({low:.0%} to {high:.0%})")
+        for what, values in (("calls", [calls(row) for row in rows]),
+                             ("characters", [row["read"] for row in rows])):
+            print(f"      {what:<11} median {median(values):>7,.0f}   "
+                  f"mean {mean(values):>7,.0f}   most {max(values):>7,}")
     print("   leader + 3 compared with one agent:", better_worse(one, team))
 ` }, lenh: 'uv run match.py' }),
-    p('Twelve jobs are few, and the intervals overlap widely. **Nobody can say from this that a team does the work better or worse.** What can be said without any interval is the price: more than twice the calls, and three to four times as much read from tools. And that does not yet count what the four write to each other.', 'Mười hai việc là ít, và các khoảng tin cậy chồng lên nhau nhiều. **Từ đây không ai nói được đội làm tốt hơn hay kém hơn.** Điều nói được mà không cần khoảng tin cậy nào là cái giá: số lời gọi hơn gấp đôi, và lượng chữ đọc từ tool gấp ba tới bốn lần. Mà đó là chưa tính những gì bốn bên viết cho nhau.'),
+    p('Twelve jobs are few, and the intervals overlap widely. **Nobody can say from this that a team does the work better or worse.** What can be said is the price: in the middle about twice the calls and three times as much read from tools, and more in every single one of the twelve jobs, with both models. And that does not yet count what the four write to each other. (Median and mean lie far apart with Sonnet. Whenever you see that, look at the largest runs; we do so right below.)', 'Mười hai việc là ít, và các khoảng tin cậy chồng lên nhau nhiều. **Từ đây không ai nói được đội làm tốt hơn hay kém hơn.** Điều nói được là cái giá: ở mức giữa thì chừng gấp đôi số lời gọi và gấp ba lượng chữ đọc từ tool, và việc nào trong mười hai việc cũng tốn hơn, với cả hai mô hình. Mà đó là chưa tính những gì bốn bên viết cho nhau. (Với Sonnet, trung vị và trung bình cách nhau xa. Hễ thấy vậy thì hãy nhìn những lượt lớn nhất; ngay dưới đây ta làm việc đó.)'),
     h('2. Where the effort goes', '2. Công sức đi đâu'),
     chay({ id: '5-1-phi', co: GHI, tep: { 'twice.py': `
+from statistics import median
+
 from recorded import runs
 
-print(f"{'':<23}{'asked helpers':>14}{'looked up':>11}{'different parcels':>19}")
+print(f"{'median per run':<23}{'asked helpers':>14}{'looked up':>11}"
+      f"{'different parcels':>19}")
 for model in ("haiku 5.5", "sonnet 5.6"):
     for version in ("as in the course", "leader and three helpers"):
         rows = runs(jobs="long", version=version, model=model)
         helpers, lookups, parcels = (
-            sum(row.get(key, 0) for row in rows) / len(rows)
+            median(row.get(key, 0) for row in rows)
             for key in ("helpers", "lookups", "parcels"))
         name = "leader + 3" if helpers else "one agent"
         print(f"{model:<11}{name:<12}{helpers:>14.1f}{lookups:>11.1f}"
               f"{parcels:>19.1f}")
+team = runs(jobs="long", version="leader and three helpers")
+print("runs that opened more than 100 parcels:",
+      [(r["task"], r["model"], r["parcels"]) for r in team if r["parcels"] > 100])
 ` }, lenh: 'uv run twice.py' }),
-    p('One agent looks up each parcel once, and then it lies on the desk. In the team the scout looks it up, the leader passes on the code, and the cashier looks it up **again**, because it has an empty desk and has rightly been told to check before it asks for money. That is not carelessness of the model. It is the price of separate desks. (The helpers of Sonnet also opened parcels that the job did not need: 21 different ones for each job instead of 8.)', 'Một agent thì tra mỗi đơn một lần, rồi nó nằm trên bàn. Trong đội, người dò tin tra, người điều phối chuyển mã đơn đi, rồi thu ngân tra **lại lần nữa**, vì bàn của nó trống và nó được dặn, rất đúng, là phải kiểm trước khi đòi tiền. Đó không phải do mô hình cẩu thả. Đó là cái giá của những cái bàn tách rời. (Các cộng sự của Sonnet còn mở cả những đơn mà việc đó không cần: mỗi việc 21 đơn khác nhau thay vì 8.)'),
+    p('One agent looks up each parcel once, and then it lies on the desk. In the team the scout looks it up, the leader passes on the code, and the cashier looks it up **again**, because it has an empty desk and has rightly been told to check before it asks for money. That is not carelessness of the model. It is the price of separate desks. And the last line shows the strange runs: in 3 of its 36 runs with Sonnet the scout opened almost the whole depot, more than 150 parcels. In the other 33 it is the same handful as with one agent. The mean hides that; always look at the largest runs, too.', 'Một agent thì tra mỗi đơn một lần, rồi nó nằm trên bàn. Trong đội, người dò tin tra, người điều phối chuyển mã đơn đi, rồi thu ngân tra **lại lần nữa**, vì bàn của nó trống và nó được dặn, rất đúng, là phải kiểm trước khi đòi tiền. Đó không phải do mô hình cẩu thả. Đó là cái giá của những cái bàn tách rời. Còn dòng cuối cho thấy những lượt lạ: ở 3 trong 36 lượt của Sonnet, người dò tin mở gần hết kho, hơn 150 đơn. 33 lượt còn lại thì cũng chỉ chừng ấy đơn như agent đơn. Trung bình che mất điều đó; hãy luôn nhìn cả những lượt lớn nhất.'),
     p('And the runs that failed? In all five of the team it is the same point: a customer accepts parcels “only after 17:00”, the rules know only “morning” and “afternoon”. The single agent mostly takes the afternoon, as our key wants. In the team the scout reports “no hours in the rules”, the dispatcher reports the same, and the leader leaves this parcel to the morning shift, with a clear sentence about it. One can defend that. Our key counts it as wrong. So even the difference that one sees is partly a question of what one calls right.', 'Còn các lượt trượt? Cả năm lượt của đội đều ở cùng một điểm: có khách “chỉ nhận sau 17 giờ”, mà quy định chỉ biết “sáng” và “chiều”. Agent đơn thường chọn buổi chiều, đúng như đáp án của chúng tôi. Trong đội, người dò tin báo “quy định không ghi giờ”, người xếp chuyến báo y như vậy, và người điều phối để đơn đó lại cho ca sáng, kèm một câu nói rõ. Cách làm ấy bảo vệ được. Đáp án của chúng tôi tính là sai. Vậy ngay cả sự chênh lệch nhìn thấy cũng một phần là chuyện ta gọi điều gì là đúng.'),
     h('3. Good reasons, all the same', '3. Vẫn có những lý do tốt'),
     bang([['Reason', 'Lý do'], ['Test for it', 'Cách tự kiểm'], ['Try first', 'Thử cách này trước']],
@@ -92,7 +102,7 @@ for version in ("as in the course", "leader and three helpers"):
         print(f"{version:<25}{model:<11}", per_right_job(rows), split(rows, "kind"))
 ` }, lenh: 'uv run try_effort.py' })] },
   tu: [['multi-agent', 'Several loops with desks of their own that give each other work.', 'Nhiều vòng lặp, mỗi cái một bàn riêng, giao việc cho nhau.', 'nhiều agent'], ['orchestrator', 'The one who divides the work and puts the results together.', 'Người chia việc và ghép kết quả.', 'người điều phối'], ['worker', 'The one who gets one part and knows nothing else.', 'Người nhận một phần và không biết gì khác.', 'agent con, cộng sự']],
-  chot: [['On our jobs the team was not provably better, and several times as expensive in calls.', 'Trên bộ việc của ta, đội không chứng minh được là tốt hơn, và tốn gấp mấy lần số lời gọi.'], ['Divide because of rights, room, time or owners, not because of nice names.', 'Chia vì quyền, vì chỗ, vì thời gian hay vì chủ sở hữu, đừng chia vì tên vai nghe hay.'], ['The single agent comes first, and stays as the opponent.', 'Agent đơn làm trước, và ở lại làm đối thủ.']],
+  chot: [['On our jobs the team was not provably better, and needed about twice the calls.', 'Trên bộ việc của ta, đội không chứng minh được là tốt hơn, và tốn chừng gấp đôi số lời gọi.'], ['Divide because of rights, room, time or owners, not because of nice names.', 'Chia vì quyền, vì chỗ, vì thời gian hay vì chủ sở hữu, đừng chia vì tên vai nghe hay.'], ['The single agent comes first, and stays as the opponent.', 'Agent đơn làm trước, và ở lại làm đối thủ.']],
 });
 
 const SCRIPT = `
@@ -153,11 +163,47 @@ const B2 = bai({
   khoi: [
     h('1. The code', '1. Phần mã'),
     ma('python', MA['team.py'].ma, 'team.py'),
+    hinh(`
+                         ┌──────────┐
+          the job  ────▶ │  leader  │ ────▶  the answer
+                         └──────────┘
+                      no tools of the depot
+              request │      │      │ request
+                      ▼      ▼      ▼
+          ┌───────────┐ ┌───────────┐ ┌───────────┐
+          │   scout   │ │ dispatcher│ │  cashier  │   each with an
+          └───────────┘ └───────────┘ └───────────┘   empty desk
+           looks up      looks up      looks up
+                         drivers,      refunds,
+                         plans         messages
+                      │      │      │
+                      ▼      ▼      ▼
+                 the same database, and the program writes:
+                 status, what has changed, answer
+`, `
+                         ┌──────────┐
+          đề bài   ────▶ │điều phối │ ────▶  câu trả lời
+                         └──────────┘
+                      không có tool nào của kho
+              lời nhờ │      │      │ lời nhờ
+                      ▼      ▼      ▼
+          ┌───────────┐ ┌───────────┐ ┌───────────┐
+          │  dò tin   │ │ xếp chuyến│ │  thu ngân │   mỗi bên một
+          └───────────┘ └───────────┘ └───────────┘   cái bàn trống
+           tra cứu       tra cứu       tra cứu
+                         tài xế,       hoàn cước,
+                         lịch hẹn      tin nhắn
+                      │      │      │
+                      ▼      ▼      ▼
+                 cùng một kho dữ liệu, và chương trình ghi:
+                 trạng thái, đã đổi gì, câu trả lời
+`),
+    p('**We have not measured this team.** The match of Lesson 5.1 ran with a simpler version: the helpers returned only text, and there was no limit for the handovers. Haiku asked up to 20 times in one job. So the numbers of 5.1 say nothing about `team.py`.', '**Đội này chúng tôi chưa đo.** Trận đấu ở Bài 5.1 chạy bằng một bản đơn giản hơn: cộng sự chỉ trả lời bằng chữ, và không có giới hạn số lần nhờ. Haiku có lượt nhờ tới 20 lần. Vì vậy số đo ở 5.1 không nói gì về `team.py`.'),
     p('Four places are worth a second look:', 'Có bốn chỗ đáng nhìn kỹ:'),
     ul(['`only(...)`: the helper is **sent** only its tools, and nevertheless the program checks again when a call comes. The list tells the model what it may wish for; the check decides.', '`only(...)`: cộng sự chỉ **được gửi** các tool của nó, vậy mà khi có lời gọi chương trình vẫn kiểm lại. Danh sách cho mô hình biết được phép muốn gì; phép kiểm mới là thứ quyết định.'],
       ['`done = … changes(db) − before`: what has happened is told by the database. The sentence of the helper is only a comment on it.', '`done = … changes(db) − before`: chuyện gì đã xảy ra thì do kho dữ liệu nói. Câu của cộng sự chỉ là lời bình.'],
       ['`error=report.reason != "done"`: a helper that ran out of rounds must not look like one that has finished.', '`error=report.reason != "done"`: cộng sự hết lượt giữa chừng thì không được trông giống cộng sự đã xong việc.'],
-      ['`HANDOVERS`: one limit for all together. Each helper has its brakes, but ten careful helpers are still ten bills.', '`HANDOVERS`: một giới hạn chung cho tất cả. Cộng sự nào cũng có phanh, nhưng mười cộng sự cẩn thận vẫn là mười hoá đơn.']),
+      ['`HANDOVERS`: one limit for all together. Each helper has its brakes, but ten careful helpers are still ten bills. We take 12 because of the match: with Haiku that would have stopped 2 of 36 runs, a limit of 6 already 26.', '`HANDOVERS`: một giới hạn chung cho tất cả. Cộng sự nào cũng có phanh, nhưng mười cộng sự cẩn thận vẫn là mười hoá đơn. Chúng tôi lấy 12 dựa vào trận đấu: với Haiku, mức đó chỉ chặn 2 trong 36 lượt, còn mức 6 thì chặn tới 26.']),
     h('2. A good night and a bad one', '2. Một đêm êm và một đêm hỏng'),
     chay({ id: '5-2-doi', co: DOI, tep: { 'night_team.py': SCRIPT, 'two_nights.py': `
 import json
@@ -422,6 +468,23 @@ for number, helper in enumerate(run["helpers"], 1):
 print("at the end:", about("SM-1048", run["answer"])[0][:260])
 ` }, lenh: 'uv run follow.py' }),
     p('Each step is sensible, and nobody has made a mistake that one could point at. The scout: no hours in the rules. The dispatcher: not planned, as you asked. The leader: then the morning shift shall decide. The question was “may the afternoon count as after 17:00?”, and it was passed on three times instead of being answered. Whether that is **wrong** is for the company to say. If it is, the repair belongs neither into the leader nor into a helper but into `policy.md`: one line with the hours of the two slots.', 'Từng bước đều hợp lý, và không ai mắc lỗi nào để mà chỉ tay vào. Người dò tin: quy định không ghi giờ. Người xếp chuyến: chưa hẹn, đúng như anh dặn. Người điều phối: vậy để ca sáng quyết. Câu hỏi là “buổi chiều có tính là sau 17 giờ không?”, và nó được chuyền đi ba lần thay vì được trả lời. Như vậy có **sai** không thì công ty phải nói. Nếu là sai thì chỗ sửa không nằm ở người điều phối, cũng không ở cộng sự nào, mà ở `policy.md`: thêm một dòng ghi giờ của hai buổi.'),
+    hinh(`
+   "May the afternoon count as after 17:00?"
+
+   leader ──▶ scout        "no hours in the rules"        ──▶ back
+   leader ──▶ dispatcher   "no hours; not planned"        ──▶ back
+   leader ──▶ morning shift "please decide"
+                                     ▲
+              the hours stand nowhere: here is the hole
+`, `
+   "Buổi chiều có tính là sau 17 giờ không?"
+
+   điều phối ──▶ dò tin      "quy định không ghi giờ"      ──▶ trả lại
+   điều phối ──▶ xếp chuyến  "không ghi giờ; chưa hẹn"     ──▶ trả lại
+   điều phối ──▶ ca sáng     "nhờ quyết giúp"
+                                     ▲
+              giờ giấc không ghi ở đâu cả: lỗ hổng nằm ở đây
+`),
     h('3. From the wrong result backwards', '3. Đi ngược từ kết quả sai'),
     ol(['Which row in the database is wrong or missing? (Not: which sentence sounds strange.)', 'Dòng nào trong kho bị sai hoặc bị thiếu? (Không phải: câu nào nghe lạ.)'],
       ['Who could have written it? With separate rights there is mostly only one.', 'Ai có quyền ghi dòng đó? Đã chia quyền thì thường chỉ có một bên.'],
@@ -485,7 +548,7 @@ print(failures(SPANS), failures(SPANS[:3]))
 ` }, lenh: 'uv run try_family.py' })] },
   tu: [['correlation id', 'The number that all parts of one run carry.', 'Mã mà mọi phần của một lượt chạy cùng mang.', 'mã nối các nhật ký'], ['attribution', 'Finding out whose step caused the result.', 'Tìm xem bước của ai gây ra kết quả.', 'quy trách nhiệm']],
   chot: [['One number for the whole team, passed on with each request.', 'Một mã cho cả đội, đi kèm mọi lời nhờ.'], ['Go backwards from the wrong row to the one who had the right.', 'Đi ngược từ dòng sai về bên có quyền ghi.'], ['Test helpers alone, then the team.', 'Thử từng cộng sự riêng, rồi mới thử cả đội.']],
-  nguon: [['OpenTelemetry: GenAI conventions', ['Names for agents, tools and conversations.', 'Tên gọi cho agent, tool và cuộc trò chuyện.'], 'https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md']],
+  nguon: [['OpenTelemetry: GenAI conventions', ['Names for agents, tools and conversations.', 'Tên gọi cho agent, tool và cuộc trò chuyện.'], 'https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md']],
 });
 
 const LAB5 = chay({ id: '5-5-lab', co: GHI, tep: { 'referee.py': `
@@ -566,7 +629,7 @@ const B5 = bai({
     ['Write `referee.py` and the half page. Then change the question: with how many jobs that are all better (and none worse) does `by_luck` fall below 0.05 for the first time? So how many jobs should a set at least have in which one hopes to see a difference?', 'Viết `referee.py` và nửa trang giấy. Rồi đổi câu hỏi: cần bao nhiêu việc đều hơn (và không việc nào kém) thì `by_luck` mới lần đầu xuống dưới 0,05? Vậy bộ việc nên có ít nhất bao nhiêu việc thì mới mong thấy được khác biệt?'],
   ], dat: ['six right lines, and somebody who can repeat your half page.', 'sáu dòng đúng, và một người kể lại được nửa trang của bạn.'],
   giai: [{ ve: LAB5.ve }] },
-  chot: [['No proof of a difference is a result, not a failure of the experiment.', 'Không chứng minh được khác biệt cũng là một kết quả, không phải thí nghiệm hỏng.'], ['Say under which circumstances you would decide differently.', 'Hãy nói trong hoàn cảnh nào bạn sẽ quyết khác.']],
+  chot: [['Six jobs that are all better are the least with which `by_luck` falls below 0.05 (0.031; five give 0.0625). And real differences are seldom so clean: plan for many more.', 'Ít nhất sáu việc đều hơn thì `by_luck` mới xuống dưới 0,05 (0,031; năm việc cho 0,0625). Mà khác biệt thật hiếm khi gọn gàng như vậy: hãy tính tới nhiều việc hơn hẳn.'], ['No proof of a difference is a result, not a failure of the experiment.', 'Không chứng minh được khác biệt cũng là một kết quả, không phải thí nghiệm hỏng.'], ['Say under which circumstances you would decide differently.', 'Hãy nói trong hoàn cảnh nào bạn sẽ quyết khác.']],
 });
 
 const B6 = quiz({
@@ -585,7 +648,7 @@ const B6 = quiz({
     [['Two agents send a question to and fro. Which brake ends that?', 'Hai agent cứ ném qua ném lại một câu hỏi. Phanh nào chấm dứt được?'], [['A limit for handovers in the whole job', 'Giới hạn số lần bàn giao cho cả việc'], ['A longer prompt for both', 'Lời dặn dài hơn cho cả hai'], ['A larger context window', 'Cửa sổ ngữ cảnh lớn hơn'], ['A limit for the rounds inside each single helper', 'Giới hạn số lượt chạy bên trong từng cộng sự']], ['Each one for itself stays below its limit. Lesson 5.3.', 'Bên nào xét riêng cũng chưa chạm giới hạn của mình. Bài 5.3.']],
     [['Three runs go on at the same time. How do you find the steps that belong together?', 'Ba lượt chạy cùng lúc. Làm sao tìm ra những bước thuộc về nhau?'], [['By the run number in each line', 'Nhờ mã lượt chạy trong từng dòng'], ['By the time at which the lines were written', 'Nhờ giờ phút giây được ghi ở đầu các dòng'], ['By one file for each agent', 'Nhờ mỗi agent một tệp'], ['By the name of the model', 'Nhờ tên mô hình']], ['Time and file mix the runs. Lesson 5.4.', 'Giờ và tệp đều trộn lẫn các lượt. Bài 5.4.']],
     [['A wrong refund stands in the database. Where do you begin?', 'Trong kho có một đề nghị hoàn cước sai. Bắt đầu từ đâu?'], [['With the helper that has the right for it, and its request', 'Từ cộng sự có quyền đó, và lời nhờ nó nhận'], ['With the first line of the leader, then straight down to the end', 'Từ dòng đầu tiên của người điều phối, rồi đọc thẳng xuống hết'], ['With the helper that has written most', 'Từ cộng sự viết nhiều nhất'], ['With the final answer to the customer', 'Từ câu trả lời cuối gửi khách']], ['Backwards from the row to the one who could write it. Lesson 5.4.', 'Đi ngược từ dòng đó về bên ghi được nó. Bài 5.4.']],
-    [['The team is better in 2 of 12 jobs, worse in 1, and needs more than twice the calls. What do you write?', 'Đội hơn ở 2 trong 12 việc, kém ở 1, và cần hơn gấp đôi số lời gọi. Bạn viết gì?'], [['No proof of a difference; the single one stays', 'Chưa chứng minh được khác biệt; giữ agent đơn'], ['The team is twice as good as the single one', 'Đội tốt gấp đôi agent đơn'], ['The team does worse work, because it needs more calls', 'Đội làm việc kém hơn, vì nó cần nhiều lời gọi hơn'], ['Repeat until the team is clearly ahead', 'Chạy lại tới khi đội hơn hẳn']], ['Two to one a coin can do as well. Lesson 5.5.', 'Hai so với một thì tung đồng xu cũng ra. Bài 5.5.']],
+    [['A team is better in 2 of 12 jobs, worse in 1, and needs twice the calls. What do you write?', 'Một đội hơn ở 2 trong 12 việc, kém ở 1, và cần gấp đôi số lời gọi. Bạn viết gì?'], [['No proof of a difference; the single one stays', 'Chưa chứng minh được khác biệt; giữ agent đơn'], ['The team is twice as good as the single one', 'Đội tốt gấp đôi agent đơn'], ['The team does worse work, because it needs more calls', 'Đội làm việc kém hơn, vì nó cần nhiều lời gọi hơn'], ['Repeat until the team is clearly ahead', 'Chạy lại tới khi đội hơn hẳn']], ['Two to one a coin can do as well. Lesson 5.5.', 'Hai so với một thì tung đồng xu cũng ra. Bài 5.5.']],
   ],
 });
 

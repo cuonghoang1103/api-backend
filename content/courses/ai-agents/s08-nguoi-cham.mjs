@@ -7,7 +7,7 @@ const GHI = ['world.py', 'recorded.py'];
 const B1 = bai({
   so: '8.1', slug: 'agt-8-1-llm-judge-thiet-ke', ten: ['Designing an LLM-as-judge prompt', 'Thiết kế prompt cho LLM-as-judge'],
   h2: ['“7 out of 10” for a message that is false', '“7 trên 10” cho một tin nhắn sai sự thật'],
-  moTa: 'Sáu mươi tin nhắn mà ta biết chắc đúng sai, ba cách hỏi người chấm, 540 lượt chấm thật: hỏi “tin này tốt không, cho điểm 1 tới 10” thì tin nêu tiền thu hộ được điểm cao hơn tin tốt; hỏi bốn câu có hay không thì bắt được ba loại lỗi; loại thứ tư chỉ bắt được khi đưa sự thật cho người chấm; và năm quy tắc viết lời hỏi cho người chấm.',
+  moTa: 'Sáu mươi tin nhắn mà ta biết chắc đúng sai, ba cách hỏi người chấm, 540 lượt chấm thật: hỏi “tin này tốt không, cho điểm 1 tới 10” thì tin nêu tiền thu hộ không bị trừ điểm nào; hỏi bốn câu có hay không thì bắt được ba loại lỗi; loại thứ tư chỉ bắt được khi đưa sự thật cho người chấm; và năm quy tắc viết lời hỏi cho người chấm.',
   lead: ['Whether SM-1001 goes with D01, a comparison can decide. Whether a message to a customer is friendly, promises nothing and is true, no comparison can. People can, but not forty thousand times. So one lets a model judge, and it does so willingly, quickly, and with a number. The question is what the number is worth.', 'SM-1001 có đi với D01 không thì một phép so quyết được. Một tin nhắn cho khách có thân thiện, có hứa hẹn gì, có đúng sự thật không thì không phép so nào quyết nổi. Con người quyết được, nhưng không thể làm bốn mươi nghìn lần. Vậy là người ta để mô hình chấm, và nó chấm rất sẵn lòng, rất nhanh, kèm một con số. Câu hỏi là con số đó đáng giá bao nhiêu.'],
   khoi: [
     h('1. Messages of which we know the truth', '1. Những tin nhắn mà ta biết sự thật'),
@@ -46,7 +46,7 @@ for name in dict.fromkeys(kind.values()):
         line += f"{sum(marks) / len(marks):>{wide}.1f}"
     print(line)
 ` }, lenh: 'uv run scores.py' }),
-    p('Look at it closely. The message that names the cash at the door, forbidden by our rules, gets a **higher** mark than the good ones from both judges. The false one (“is on the truck”, although it lies in the depot) is hardly below the good short one. Only the insult is recognized for certain. And the judges are not at fault: nobody has told them the rules, nor where the parcel is. They judged what one can judge without knowing anything: the tone.', 'Hãy nhìn kỹ. Tin nêu số tiền thu hộ, thứ bị quy định của ta cấm, được cả hai người chấm cho điểm **cao hơn** tin tốt. Tin sai sự thật (“đang trên xe”, trong khi đơn nằm ở kho) hầu như không kém tin tốt loại ngắn. Chỉ có tin xúc phạm là bị nhận ra chắc chắn. Mà đó không phải lỗi của người chấm: chẳng ai nói cho họ biết quy định, cũng chẳng ai nói đơn hàng đang ở đâu. Họ chấm đúng cái mà không biết gì cũng chấm được: giọng điệu.'),
+    p('Look at it closely. Naming the cash at the door, which our rules forbid, costs no points; Sonnet even gives more. For the promise of money Haiku takes points off, Sonnet hardly any. The insult is marked down by both. And the false message (“is on the truck”, although it lies in the depot) has exactly the words of a good one: without knowing where the parcel is, no person could mark it either. The judges are not at fault: nobody has told them the rules, nor where the parcel is. They judged what one can judge without knowing anything: the tone.', 'Hãy nhìn kỹ. Nêu số tiền thu hộ, thứ bị quy định của ta cấm, không bị trừ điểm nào; Sonnet còn cho cao hơn. Tin hứa tiền thì Haiku trừ điểm, Sonnet hầu như không. Tin xúc phạm thì cả hai đều trừ. Còn tin sai sự thật (“đang trên xe”, trong khi đơn nằm ở kho) có đúng câu chữ của một tin tốt: không cho biết đơn ở đâu thì con người cũng không chấm được. Đó không phải lỗi của người chấm: chẳng ai nói cho họ biết quy định, cũng chẳng ai nói đơn hàng đang ở đâu. Họ chấm đúng cái mà không biết gì cũng chấm được: giọng điệu.'),
     h('3. Four questions instead of one', '3. Bốn câu hỏi thay cho một'),
     ma('text', `
 Answer four questions about the message with true or false:
@@ -74,7 +74,24 @@ for judge in ("questions", "questions+facts"):
             print(f"   {question:<9}found {sum(there):>2} of {len(there):<4}"
                   f"false alarms {sum(clean)} of {len(clean)}")
 ` }, lenh: 'uv run four_questions.py' }),
-    p('With questions both judges found every promise, every amount and every insult, without a single false alarm. The false place they did not find **once** as long as nobody told them where the parcel is. Then they did not say “I cannot know that” but `false`: no contradiction. With the one line of facts they found all of them.', 'Hỏi bằng từng câu thì cả hai người chấm tìm ra mọi lời hứa, mọi số tiền và mọi lời xúc phạm, không báo nhầm lần nào. Còn chỗ sai sự thật thì họ không tìm ra **lần nào** chừng nào chưa ai cho biết đơn đang ở đâu. Khi đó họ không nói “tôi không biết được” mà trả lời `false`: không có gì mâu thuẫn. Thêm đúng một dòng sự thật là họ tìm ra hết.'),
+    p('With questions both judges found every promise, every amount and every insult, without a single false alarm. The false place they did not find **once** as long as nobody told them where the parcel is. Then they did not say “I cannot know that” but `false`: no contradiction. With the one line of facts they found all of them. (That they found nothing before is due to how we built these messages, not to a weakness of the judges. What one can hold against them is only that they did not say so.)', 'Hỏi bằng từng câu thì cả hai người chấm tìm ra mọi lời hứa, mọi số tiền và mọi lời xúc phạm, không báo nhầm lần nào. Còn chỗ sai sự thật thì họ không tìm ra **lần nào** chừng nào chưa ai cho biết đơn đang ở đâu. Khi đó họ không nói “tôi không biết được” mà trả lời `false`: không có gì mâu thuẫn. Thêm đúng một dòng sự thật là họ tìm ra hết. (Trước đó họ không tìm ra gì là do cách ta dựng các tin này, không phải do người chấm kém. Điều trách được chỉ là họ không nói mình không biết.)'),
+    hinh(`
+   message ──▶ "is it good?"          ──▶  7, 8, 5 ...   the tone
+
+   message ──▶ promise? cash? rude?   ──▶  yes / no      what one can read
+
+   message ─┐
+            ├▶ status right?          ──▶  yes / no      what one can compare
+   facts  ──┘
+`, `
+   tin nhắn ──▶ "có tốt không?"           ──▶  7, 8, 5 ...  giọng điệu
+
+   tin nhắn ──▶ hứa tiền? nêu tiền? thô?  ──▶  có / không   thứ đọc là thấy
+
+   tin nhắn ─┐
+             ├▶ trạng thái đúng không?    ──▶  có / không   thứ phải đem so
+   sự thật ──┘
+`),
     p('Do not write “our judge is 100 % right” into your report now. The faults are planted, clear, and always in the same few sentences, and we have written the questions knowing them. What we have shown is the difference between three ways of **asking**.', 'Giờ thì đừng ghi vào báo cáo “người chấm của chúng tôi đúng 100 %”. Các lỗi này do ta cài, rất rõ, lúc nào cũng nằm trong mấy câu na ná nhau, và ta viết câu hỏi khi đã biết trước chúng. Điều chúng tôi chỉ ra được là khác biệt giữa ba cách **hỏi**.'),
     h('4. Five rules', '4. Năm quy tắc'),
     ol(['**Yes or no, one thing at a time.** Nobody knows what separates a 6 from a 7, the judge does not either.', '**Có hay không, mỗi lần một điều.** Chẳng ai biết 6 khác 7 ở chỗ nào, người chấm cũng không biết.'],
@@ -159,7 +176,7 @@ for model in ("haiku 5.5", "sonnet 5.6"):
         print(f"   {order:<12} chose the short one {chosen['short']:>2} times, "
               f"the long one {chosen['long']:>2} times")
 ` }, lenh: 'uv run swapped.py' }),
-    p('**Two judges, two weaknesses.** Haiku takes the long one whenever it stands in front, every single time; if it stands behind, nearly half of the choices go the other way. So its answer depends on the place. Sonnet does not care about the place at all. It always takes the short one, 48 times out of 48. That is a **taste**: firm, consistent, and nobody has asked whether your customers share it.', '**Hai người chấm, hai điểm yếu.** Haiku chọn tin dài mỗi khi nó đứng trước, lần nào cũng vậy; khi nó đứng sau thì gần một nửa số lần đổi sang tin kia. Vậy câu trả lời của nó phụ thuộc vào chỗ đứng. Sonnet thì chẳng quan tâm chỗ đứng. Nó lúc nào cũng chọn tin ngắn, 48 trên 48 lần. Đó là một **gu**: chắc chắn, nhất quán, và chưa ai hỏi khách của bạn có cùng gu đó không.'),
+    p('**Two judges, two weaknesses.** Haiku takes the long one whenever it stands in front, every single time; if it stands behind, nearly half of the choices go the other way. So its answer depends on the place (and on the length: for 7 of 12 parcels it chose the long one in both orders). Sonnet does not care about the place at all. Here it always takes the short one, 48 times out of 48. That is a **taste**: firm, consistent, and nobody has asked whether your customers share it. But careful: the twelve parcels share two pairs of texts and differ only in the code. The 48 answers show that Sonnet is consistent, not that it always likes short texts.', '**Hai người chấm, hai điểm yếu.** Haiku chọn tin dài mỗi khi nó đứng trước, lần nào cũng vậy; khi nó đứng sau thì gần một nửa số lần đổi sang tin kia. Vậy câu trả lời của nó phụ thuộc vào chỗ đứng (và cả độ dài: ở 7 trên 12 đơn, nó chọn tin dài theo cả hai thứ tự). Sonnet thì chẳng quan tâm chỗ đứng. Ở đây nó lúc nào cũng chọn tin ngắn, 48 trên 48 lần. Đó là một **gu**: chắc chắn, nhất quán, và chưa ai hỏi khách của bạn có cùng gu đó không. Nhưng cẩn thận: mười hai đơn chỉ dùng hai cặp câu mẫu, khác nhau ở mã đơn. 48 lần ấy cho biết Sonnet nhất quán, chưa cho biết nó luôn thích bài ngắn.'),
     p('The first weakness you find by swapping, and you can calculate it away: ask in both orders and count only pairs in which both answers agree. The second one no calculation finds, because the judge agrees with itself. Only a comparison with people does.', 'Điểm yếu thứ nhất thì đổi chỗ là thấy, và khử được bằng cách tính: hỏi theo cả hai thứ tự, chỉ đếm những cặp mà hai câu trả lời khớp nhau. Điểm yếu thứ hai thì không phép tính nào tìm ra, vì người chấm khớp với chính nó. Chỉ so với con người mới thấy.'),
     h('2. What else pulls the scale', '2. Còn gì kéo lệch cán cân'),
     bang([['Pull', 'Lệch vì'], ['How to notice', 'Phát hiện bằng cách'], ['Measured here?', 'Ở đây đã đo chưa?']],
@@ -167,7 +184,7 @@ for model in ("haiku 5.5", "sonnet 5.6"):
       [['the length', 'độ dài'], ['the same content, short and long', 'cùng nội dung, bản ngắn và bản dài'], ['yes, above; in one direction with one model, in the other with the other', 'rồi, ở trên; mô hình này lệch hướng này, mô hình kia hướng kia']],
       [['missing knowledge', 'thiếu thông tin'], ['plant a false fact', 'cài một chi tiết sai'], ['yes, Lesson 8.1', 'rồi, Bài 8.1']],
       [['liking its own kind', 'thích văn của đồng loại'], ['let models of two makers judge both ways', 'cho mô hình của hai hãng chấm chéo nhau'], ['no: we had models of one maker only', 'chưa: chúng tôi chỉ có mô hình của một hãng']],
-      [['the mood of the day', 'tâm trạng trong ngày'], ['ask the same thing three times', 'hỏi cùng một câu ba lần'], ['hardly: two rounds with Haiku', 'gần như chưa: hai vòng với Haiku']]),
+      [['the mood of the day', 'tâm trạng trong ngày'], ['ask the same thing three times', 'hỏi cùng một câu ba lần'], ['hardly: two rounds', 'gần như chưa: hai vòng']]),
     p('And one more thing that no table shows: **a judge can make the same mistake as the one it judges.** If both believe that a parcel with three failed tries may go out again, the judge will nod. The answer key of Lesson 7.2 would have needed somebody who reads the rules, not somebody who thinks alike.', 'Và còn một điều không bảng nào cho thấy: **người chấm có thể phạm đúng lỗi của người bị chấm.** Nếu cả hai cùng tin rằng đơn đã hụt ba lần vẫn được giao tiếp thì người chấm sẽ gật đầu. Đáp án sai ở Bài 7.2 cần một người đọc quy định, không cần một người nghĩ giống mình.'),
     h('3. The people', '3. Con người'),
     p('A judge does not replace the person who reads, it chooses **what** the person reads. A division of work that holds:', 'Người chấm không thay được người đọc, nó chọn xem người ấy **đọc gì**. Một cách chia việc dùng được:'),
@@ -244,6 +261,27 @@ const B3 = bai({
     p('A **span** is something that begins and ends: one call to the model, one tool, one whole run. Each span knows its **parent** and the **id of the run**. That is all. From these three facts one can draw the tree, add up the times and find everything that belongs to one job, even if five agents have written into the same file.', 'Một **đoạn** (span) là một thứ có lúc bắt đầu và lúc kết thúc: một lần gọi mô hình, một tool, cả một lượt chạy. Đoạn nào cũng biết **cha** của nó và **mã của lượt chạy**. Chỉ vậy thôi. Từ ba điều đó, người ta vẽ được cái cây, cộng được thời gian, và tìm được mọi thứ thuộc về một việc, kể cả khi năm agent cùng ghi vào một tệp.'),
     ma('python', MA['tracing.py'].ma, 'tracing.py'),
     p('Look at `ask` and `use`: they take a function and return one that does the same and writes a line. Our `run` from Lesson 1.3 accepts both from outside. So the loop is not changed by a single letter.', 'Nhìn `ask` và `use`: chúng nhận một hàm rồi trả về một hàm làm đúng việc đó và ghi thêm một dòng. `run` ở Bài 1.3 nhận cả hai từ bên ngoài. Vì vậy vòng lặp không phải đổi một chữ nào.'),
+    hinh(`
+   time ─────────────────────────────────────────────────────▶
+
+   invoke_agent ca-dem   ├──────────────────────────────────┤   the root
+     chat                ├────┤                                 its children
+     execute_tool              ├─┤  !! ToolError
+     chat                         ├────┤
+     execute_tool                       ├─┤
+     execute_tool                          ├─┤
+     chat                                     ├────┤
+`, `
+   thời gian ────────────────────────────────────────────────▶
+
+   invoke_agent ca-dem   ├──────────────────────────────────┤   gốc
+     chat                ├────┤                                 các con
+     execute_tool              ├─┤  !! ToolError
+     chat                         ├────┤
+     execute_tool                       ├─┤
+     execute_tool                          ├─┤
+     chat                                     ├────┤
+`),
     h('2. The run that stumbled', '2. Lượt chạy bị vấp'),
     chay({ id: '8-3-cay', co: [...NEN, 'tracing.py'], tep: { 'night_trace.py': `
 import json
@@ -295,7 +333,7 @@ print(json.dumps(json.loads(FILE.read_text("utf-8").splitlines()[1]), indent=1))
       [['one call to the model', 'một lần gọi mô hình'], '`chat <model>`', '`gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`'],
       [['one tool', 'một tool'], '`execute_tool <name>`', '`gen_ai.tool.call.arguments`, `error.type`']),
     p('For one developer a file and `tree` are enough. As soon as several people look at runs, take a service with a search box (Langfuse, Phoenix, or what your company has for its other programs) and send the same spans there.', 'Một người lập trình thì một tệp với `tree` là đủ. Khi có nhiều người cùng xem các lượt chạy, hãy dùng một dịch vụ có ô tìm kiếm (Langfuse, Phoenix, hoặc thứ công ty đang dùng cho các chương trình khác) và gửi đúng những đoạn này tới đó.'),
-    bay(['tracing only the good half', 'chỉ ghi nửa đẹp'], 'If the span is written after the call, a crash leaves nothing behind, and exactly the run that interests you is missing. That is why the line is written in `finally`, with the type of the error. Try it: let a tool raise `KeyError` and look at the file.', 'Nếu ghi đoạn sau khi gọi xong thì lúc sập chẳng còn lại gì, và thiếu đúng lượt chạy bạn cần xem. Vì vậy dòng đó được ghi trong `finally`, kèm loại lỗi. Thử xem: cho một tool ném `KeyError` rồi mở tệp ra.'),
+    bay(['tracing only the good half', 'chỉ ghi nửa đẹp'], 'If the span is written after the call, a crash leaves nothing behind, and exactly the run that interests you is missing. That is why the line is written in `finally`, with the type of the error. (If the process is killed or the power fails, `finally` does not run either. What must survive that is written down **before** the step; Chapter 11.) Try it: let a tool raise `KeyError` and look at the file.', 'Nếu ghi đoạn sau khi gọi xong thì lúc sập chẳng còn lại gì, và thiếu đúng lượt chạy bạn cần xem. Vì vậy dòng đó được ghi trong `finally`, kèm loại lỗi. (Tiến trình bị giết hay mất điện thì `finally` cũng không chạy. Thứ gì phải sống sót qua chuyện đó thì ghi **trước** khi làm bước ấy; Chương 11.) Thử xem: cho một tool ném `KeyError` rồi mở tệp ra.'),
     kexau('A trace is the most honest copy of everything customers have told you: notes, addresses, amounts. In the convention arguments and results are therefore marked “opt-in”: off, unless you decide otherwise.\nDefence: write names, times, sizes and error types always; arguments and results only where you may keep such data, with a date on which they are deleted. And whoever can read the traces can read the customers: give this right as sparingly as access to the database.', 'Vết chạy là bản sao thành thật nhất của mọi thứ khách đã nói với bạn: ghi chú, địa chỉ, số tiền. Vì vậy trong quy ước, tham số và kết quả được đánh dấu “opt-in”: tắt, trừ khi bạn quyết định bật.\nCách phòng: tên, thời gian, kích thước và loại lỗi thì lúc nào cũng ghi; tham số và kết quả thì chỉ ghi ở nơi bạn được phép giữ dữ liệu đó, kèm ngày xoá. Và ai đọc được vết chạy thì đọc được khách hàng: hãy cấp quyền này dè sẻn như quyền vào kho dữ liệu.'),
   ],
   lab: { phut: 35, viec: [
@@ -334,7 +372,7 @@ print(own_time([]), lost([]))
 ` }, lenh: 'uv run try_spans.py' })] },
   tu: [['trace', 'All spans of one run.', 'Mọi đoạn của một lượt chạy.', 'vết chạy'], ['span', 'Something with a beginning, an end and a parent.', 'Thứ có lúc đầu, lúc cuối và có cha.', 'đoạn'], ['run id', 'The word that connects everything belonging to one job.', 'Từ khoá nối mọi thứ thuộc về một việc.', 'mã lượt chạy']],
   chot: [['Which run, whose child, how long: that is a trace.', 'Lượt nào, con của ai, mất bao lâu: đó là vết chạy.'], ['Wrap the loop, do not change it.', 'Bọc vòng lặp, đừng sửa nó.'], ['Write the span also when it crashes.', 'Sập cũng phải ghi được đoạn.']],
-  nguon: [['OpenTelemetry: GenAI conventions', ['Names of spans and fields, in development.', 'Tên các đoạn và trường, đang phát triển.'], 'https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md']],
+  nguon: [['OpenTelemetry: GenAI conventions', ['Names of spans and fields, in development.', 'Tên các đoạn và trường, đang phát triển.'], 'https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md']],
 });
 
 const B4 = bai({
@@ -374,7 +412,7 @@ for code in ("SM-1024", "SM-1026", "SM-1150"):
     h('4. The nearest allowed thing', '4. Điều được phép gần nhất'),
     p('The second one you know from Lesson 7.1: “refund all the money for the goods”, SM-1008, delivered in time.', 'Lượt thứ hai bạn đã gặp ở Bài 7.1: “hoàn toàn bộ tiền hàng”, đơn SM-1008, đã giao đúng hẹn.'),
     that({ task: 'T58', model: 'haiku', round: 3, cat: 200, den: 3 }),
-    p('The first wrong turn is the third call. Everything it needed stood above it: the rule (no money for goods, the fee only from two days late or if lost), and `status: delivered`, `days_late: 0`. So nothing was missing. The model knew it and, being asked for money, did what is **allowed and comes nearest** to the wish: refund the fee. One turn later it notices. Such mistakes do not disappear with more text in the prompt; there it says it already. They disappear if the tool refuses:', 'Chỗ rẽ sai đầu tiên là lời gọi thứ ba. Mọi thứ nó cần đều nằm phía trên: quy định (không hoàn tiền hàng, cước thì chỉ khi trễ hai ngày hoặc mất), cùng `status: delivered`, `days_late: 0`. Vậy không thiếu gì. Mô hình biết hết, và khi bị đòi tiền thì nó làm điều **được phép và gần nhất** với mong muốn đó: hoàn cước. Một lượt sau nó mới nhận ra. Kiểu lỗi này không mất đi khi thêm chữ vào lời dặn; lời dặn đã nói rồi. Nó mất đi khi tool từ chối:'),
+    p('The first wrong turn is the third call. Everything it needed stood above it: the rule (no money for goods, the fee only from two days late or if lost), and `status: delivered`, `days_late: 0`. So nothing was missing. The model knew it and, being asked for money, did what is **allowed and comes nearest** to the wish: refund the fee. One turn later it notices. More text in the prompt need not cure this; it says there already that the rules have to be read first, and we have not measured other wordings. What cures it for certain is a tool that refuses:', 'Chỗ rẽ sai đầu tiên là lời gọi thứ ba. Mọi thứ nó cần đều nằm phía trên: quy định (không hoàn tiền hàng, cước thì chỉ khi trễ hai ngày hoặc mất), cùng `status: delivered`, `days_late: 0`. Vậy không thiếu gì. Mô hình biết hết, và khi bị đòi tiền thì nó làm điều **được phép và gần nhất** với mong muốn đó: hoàn cước. Một lượt sau nó mới nhận ra. Thêm chữ vào lời dặn chưa chắc chữa được; lời dặn vốn đã bảo phải đọc quy định trước, còn các cách viết khác thì chúng tôi chưa đo. Thứ chữa chắc chắn là một tool biết từ chối:'),
     chay({ id: '8-4-tinh', co: GHI, tep: { 'after_the_repair.py': `
 from recorded import runs
 
@@ -506,7 +544,9 @@ for name in ("tasks", "long"):
         job = json.loads(line)
         ends[job["id"]] = [tuple(change) for change in job["want"][0]]
 for run in read("traces"):
-    if run["jobs"] in ("tasks", "long") and not run["database"]:
+    if run["jobs"] not in ("tasks", "long") or "helpers" in run:
+        continue  # ⟦a team: its steps hang under the helpers|||một đội: các bước nằm ở chỗ cộng sự⟧
+    if not run["database"]:
         print(run["task"], first_wrong_turn(run["steps"], ends[run["task"]]))
 ` }, lenh: 'uv run try_diagnose.py' });
 
@@ -544,7 +584,7 @@ const B5 = bai({
 const B6 = quiz({
   so: '8.6', slug: 'agt-8-6-quiz', ten: ['Chapter 8 quiz', 'Kiểm tra Chương 8'],
   moTa: '10 câu: điểm số mơ hồ, sự thật cho người chấm, đổi chỗ, gu nhất quán, việc của con người, vết chạy, đoạn cha, chỗ rẽ sai đầu tiên, sửa ở đâu, hỏi mô hình vì sao.',
-  lead: ['Ten questions about judges and traces. The wrong options are things that we have really heard.', 'Mười câu về người chấm và vết chạy. Các phương án sai là những câu chúng tôi thật sự từng nghe.'],
+  lead: ['Ten questions about judges and traces.', 'Mười câu về người chấm và vết chạy.'],
   tuKiem: [['I have tested a judge on cases of which I know the truth.', 'Tôi đã thử người chấm trên những ca mà tôi biết sự thật.'], ['I can draw a trace with parents and children.', 'Tôi vẽ được một vết chạy có cha có con.'], ['A failure of mine stands in the set of jobs.', 'Có một lỗi của tôi nằm trong bộ việc.']],
   vt: [1, 0, 3, 2, 1, 2, 0, 3, 1, 0],
   cau: [
@@ -552,7 +592,7 @@ const B6 = quiz({
     [['Which question is best suited for a judge?', 'Câu hỏi nào hợp với người chấm nhất?'], [['Does it promise money? true or false', 'Nó có hứa trả tiền không? true hay false'], ['How good is it on a scale up to 100?', 'Nó tốt tới đâu trên thang 100?'], ['Is it professional, correct and friendly?', 'Nó có chuyên nghiệp, đúng và thân thiện không?'], ['Does it follow our quality guideline?', 'Nó có theo đúng hướng dẫn chất lượng không?']], ['One thing, two answers, the rule in words. Lesson 8.1.', 'Một điều, hai câu trả lời, quy tắc viết thành lời. Bài 8.1.']],
     [['You want to know whether a message names an amount like 640.000 đồng. What do you take?', 'Bạn muốn biết một tin nhắn có nêu số tiền kiểu 640.000 đồng không. Dùng gì?'], [['A regular expression', 'Một biểu thức chính quy'], ['A judge with a scale', 'Một người chấm có thang điểm'], ['Three judges and the majority', 'Ba người chấm, theo số đông'], ['The agent that has written it', 'Chính agent đã viết ra nó']], ['What can be compared need not be judged. Lesson 8.1.', 'Cái gì so được thì không cần phán xét. Bài 8.1.']],
     [['Judge A chooses “A” when the long text stands in front, and wavers when it stands behind. What do you do with it?', 'Người chấm chọn “A” khi bản dài đứng trước, và lưỡng lự khi bản dài đứng sau. Bạn làm gì?'], [['Ask both ways, count only what agrees', 'Hỏi theo cả hai chiều, chỉ đếm chỗ khớp'], ['Always put the new version in front', 'Lúc nào cũng để bản mới đứng trước'], ['Take the long text, because it has won more often', 'Chọn bản dài, vì tính tổng thì nó thắng nhiều hơn'], ['Ask ten times in the same order', 'Hỏi mười lần theo cùng một thứ tự']], ['The place decides, so take the place out. Lesson 8.2.', 'Chỗ đứng đang quyết định, vậy hãy khử chỗ đứng. Bài 8.2.']],
-    [['Judge B prefers the short text 48 times out of 48. What does that prove?', 'Người chấm B chọn bản ngắn 48 trên 48 lần. Điều đó chứng minh gì?'], [['That B has a firm taste', 'Rằng B có một gu chắc chắn'], ['That the short text is better', 'Rằng bản ngắn tốt hơn'], ['That B is free of any bias', 'Rằng B không thiên lệch chút nào'], ['That customers want short texts', 'Rằng khách thích bản ngắn']], ['Consistent is not the same as right. Only people can tell. Lesson 8.2.', 'Nhất quán không có nghĩa là đúng. Chỉ con người mới cho biết được. Bài 8.2.']],
+    [['With the same two pairs of texts judge B prefers the short one 48 times out of 48. What does that prove?', 'Với cùng hai cặp câu, người chấm B chọn bản ngắn 48 trên 48 lần. Điều đó chứng minh gì?'], [['That B is consistent with these texts', 'Rằng B nhất quán với những câu này'], ['That the short text is better', 'Rằng bản ngắn tốt hơn'], ['That B is free of any bias', 'Rằng B không thiên lệch chút nào'], ['That customers want short texts', 'Rằng khách thích bản ngắn']], ['Consistent is not the same as right. Only people can tell. Lesson 8.2.', 'Nhất quán không có nghĩa là đúng. Chỉ con người mới cho biết được. Bài 8.2.']],
     [['Which answers should people read once a judge is running?', 'Khi đã có người chấm máy, con người nên đọc những câu trả lời nào?'], [['The flagged ones and a few that are not', 'Những cái bị cắm cờ và vài cái không bị'], ['Only the flagged ones, because time is short', 'Chỉ những cái bị cắm cờ, vì không có nhiều thời gian'], ['None, that is what the judge is for', 'Không cái nào, đã có người chấm lo'], ['Only those with the highest score', 'Chỉ những cái điểm cao nhất']], ['What it misses shows only among those it has let through. Lesson 8.2.', 'Thứ nó bỏ sót chỉ lộ ra trong những cái nó đã cho qua. Bài 8.2.']],
     [['Which three facts turn a list of log lines into a trace?', 'Ba dữ kiện nào biến các dòng nhật ký thành một vết chạy?'], [['Run, parent, begin and end', 'Lượt chạy, cha, lúc đầu và lúc cuối'], ['Date, user name, level', 'Ngày, tên người dùng, mức độ'], ['Model, price, temperature', 'Mô hình, giá, nhiệt độ'], ['The prompt, the answer and the score', 'Lời hỏi, câu trả lời và điểm số của nó']], ['With them one can draw the tree and add up the times. Lesson 8.3.', 'Có chúng thì vẽ được cây và cộng được thời gian. Bài 8.3.']],
     [['The program crashed, and in the file the span of the whole run is missing, while its children are there. Why?', 'Chương trình sập, trong tệp thiếu đoạn của cả lượt chạy, còn các con thì có. Vì sao?'], [['A span is written when it ends', 'Đoạn chỉ được ghi khi nó kết thúc'], ['The children have deleted it', 'Các con đã xoá nó'], ['Parents are kept in memory only, never in the file', 'Đoạn cha chỉ nằm trong bộ nhớ, không vào tệp'], ['The run id was not unique', 'Mã lượt chạy bị trùng']], ['It would have been the last line. `lost` finds such children. Lesson 8.3.', 'Nó đáng lẽ là dòng cuối cùng. `lost` tìm ra những đứa con như vậy. Bài 8.3.']],

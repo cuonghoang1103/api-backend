@@ -13,3 +13,4 @@ goc goc T11 haiku 2
 dai goc L08 haiku 3
 dieu-phoi dieu-phoi L02 sonnet 1
 dieu-phoi dieu-phoi L02 haiku 1
+nho nho-cu M01 sonnet 1

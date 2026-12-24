@@ -1,5 +1,5 @@
 /** Chương 9: tiền và độ trễ. MỌI số tiền ở đây là TÍNH: số ký tự của các lượt đã ghi, đổi ra token theo tài liệu, nhân với bảng giá đọc ngày 24/12/2026. Không số tiền nào, không số giây nào là đo. */
-import { bai, h, p, ul, ol, bang, bay, kexau, ma, chay, phaiRa, quiz } from './_chung.mjs';
+import { hinh, bai, h, p, ul, ol, bang, bay, kexau, ma, chay, phaiRa, quiz } from './_chung.mjs';
 import MA from './_ma.mjs';
 
 const TIEN = ['world.py', 'tools.py', 'turns.py', 'wire.py', 'claude.py', 'gpt.py', 'model.py', 'claim.py', 'loop.py', 'recorded.py', 'bill.py'];
@@ -35,28 +35,31 @@ print(f"  sum{total.new:>7,}{total.out:>6}")
 for model in ("haiku 5.5", "sonnet 5.6", "opus 5.6"):
     print(f"{model:<11}{dollars(model, total):.5f} dollars")
 ` }, lenh: 'uv run one_bill.py' }),
-    p('More than half of everything that was paid for as input are the prompt and the tools, six times over. And the output is tiny next to the input, although a token of output costs five times as much. That is typical of agents: they read much and write little.', 'Hơn một nửa phần đầu vào phải trả tiền là lời dặn và các tool, trả tới sáu lần. Còn đầu ra thì tí xíu so với đầu vào, dù một token ra đắt gấp năm. Agent thường là vậy: đọc nhiều, viết ít.'),
+    p('(Thinking is not in this table yet; part 4 comes to it.) More than half of everything that was paid for as input are the prompt and the tools, six times over. And the output is tiny next to the input, although a token of output costs five times as much. That is typical of agents: they read much and write little, as long as one does not count the thinking.', '(Bảng này chưa có phần suy nghĩ; mục 4 sẽ nói tới.) Hơn một nửa phần đầu vào phải trả tiền là lời dặn và các tool, trả tới sáu lần. Còn đầu ra thì tí xíu so với đầu vào, dù một token ra đắt gấp năm. Agent thường là vậy: đọc nhiều, viết ít, nếu không tính phần suy nghĩ.'),
     h('3. The price of a right job', '3. Giá của một việc làm đúng'),
     chay({ id: '9-1-viec', co: TIEN, tep: { 'per_job.py': `
 from bill import Usage, dollars, estimate
 from recorded import runs
 
-print("dollars for 1,000 jobs, calculated:       per run   per right run")
+print("dollars for 1,000 RIGHT jobs, calculated; tokens of thinking per round:")
+print(f"{'':<39}{'0':>8}{'1,000':>8}{'3,000':>8}")
 for jobs in ("tasks", "long"):
     for model in ("haiku 5.5", "sonnet 5.6"):
         rows = runs(jobs=jobs, model=model, version="as in the course")
-        spent = dollars(model, sum((u for r in rows for u in estimate(r)), Usage()))
         right = sum(row["database"] and row["report"] for row in rows)
-        print(f"{jobs:<7}{model:<12}right {right:>3} of {len(rows):<6}"
-              f"{1000 * spent / len(rows):>12.2f}{1000 * spent / right:>14.2f}")
+        line = f"{jobs:<7}{model:<12}right {right:>3} of {len(rows):<7}"
+        for think in (0, 1000, 3000):
+            used = sum((u for r in rows for u in estimate(r, think=think)), Usage())
+            line += f"{1000 * dollars(model, used) / right:>8.2f}"
+        print(line)
 ` }, lenh: 'uv run per_job.py' }),
-    p('**Divide by the right jobs, not by all of them.** A cheap model that fails half the time has to be paid twice, and on top of it somebody has to find the failures. Here this changes little, because both are nearly always right. So the comparison is a simple one: about twenty times the price, for a difference that shows only in the long jobs, and there only faintly.', '**Hãy chia cho số việc đúng, đừng chia cho tất cả.** Mô hình rẻ mà hỏng một nửa thì phải trả tiền hai lần, lại còn phải có người đi tìm những chỗ hỏng. Ở đây điều đó không đổi mấy, vì cả hai gần như lúc nào cũng đúng. Vậy phép so khá đơn giản: đắt gấp chừng hai mươi lần, đổi lấy một chênh lệch chỉ lộ ra ở các việc dài, mà ở đó cũng mờ nhạt.'),
-    p('What does a mistake cost? If a wrong refund costs the company ten dollars in work and annoyance, then 1,000 jobs with one additional mistake are ten dollars dearer, and that is about as much as the whole price difference. This number, not the price list, decides about the model.', 'Một lỗi tốn bao nhiêu? Nếu một lần hoàn cước sai làm công ty mất mười đô tiền công và bực bội, thì 1.000 việc mà thêm một lỗi là đắt thêm mười đô, tức là xấp xỉ cả khoản chênh giá. Chính con số này quyết định chọn mô hình nào, không phải bảng giá.'),
+    p('**Divide by the right jobs, not by all of them.** A cheap model that fails half the time has to be paid twice, and on top of it somebody has to find the failures. Here this changes little, because both are nearly always right. So the comparison is a simple one: about twenty times the price if both think for equally long, for fewer failures: 0 instead of 4 of 108, 1 instead of 4 of 36. With so few jobs it is not certain that the difference is real (Lesson 7.5).', '**Hãy chia cho số việc đúng, đừng chia cho tất cả.** Mô hình rẻ mà hỏng một nửa thì phải trả tiền hai lần, lại còn phải có người đi tìm những chỗ hỏng. Ở đây điều đó không đổi mấy, vì cả hai gần như lúc nào cũng đúng. Vậy phép so khá đơn giản: đắt gấp chừng hai mươi lần nếu hai bên nghĩ dài như nhau, đổi lấy ít lượt trượt hơn: 0 thay vì 4 trên 108, 1 thay vì 4 trên 36. Với từng ấy việc thì chưa chắc chênh lệch là thật (Bài 7.5).'),
+    p('What does a mistake cost? If a wrong refund costs the company ten dollars in work and annoyance, then one additional mistake in 1,000 jobs makes them ten dollars dearer, and that is of the same order as the whole price difference for the short jobs without thinking. This number, not the price list, decides about the model.', 'Một lỗi tốn bao nhiêu? Nếu một lần hoàn cước sai làm công ty mất mười đô tiền công và bực bội, thì cứ thêm một lỗi trong 1.000 việc là đắt thêm mười đô, tức là cùng cỡ với cả khoản chênh giá của các việc ngắn khi chưa tính suy nghĩ. Chính con số này quyết định chọn mô hình nào, không phải bảng giá.'),
     h('4. What the calculation does not see', '4. Những gì phép tính không thấy'),
-    ul(['**Thinking.** Models of today think before they answer, and these tokens are paid for as output even if you never see them. They are missing here. A thousand tokens of thinking cost as much as five thousand tokens of input.', '**Phần suy nghĩ.** Mô hình ngày nay nghĩ trước khi trả lời, và số token đó tính tiền như đầu ra dù bạn không nhìn thấy. Ở đây thiếu phần này. Một nghìn token suy nghĩ đắt bằng năm nghìn token đầu vào.'],
+    ul(['**Thinking.** Models of today think before they answer, and these tokens are paid for as output even if you never see them. We do not know how many there were. That is why the table shows three levels, 0, 1,000 and 3,000 tokens in each round; these are **assumptions**, not measurements. A thousand tokens of thinking cost as much as five thousand tokens of input, and they stay in the history.', '**Phần suy nghĩ.** Mô hình ngày nay nghĩ trước khi trả lời, và số token đó tính tiền như đầu ra dù bạn không nhìn thấy. Chúng tôi không biết có bao nhiêu. Vì vậy bảng cho ba mức, 0, 1.000 và 3.000 token mỗi vòng; đó là **giả định**, không phải số đo. Một nghìn token suy nghĩ đắt bằng năm nghìn token đầu vào, và chúng còn nằm lại trong lịch sử.'],
       ['**The language.** “2.5 characters for one token” is a mean value of the maker. Vietnamese text mostly needs more tokens for the same length than English text.', '**Ngôn ngữ.** “2,5 ký tự một token” là mức trung bình của hãng. Chữ Việt thường tốn nhiều token hơn chữ Anh cùng độ dài.'],
       ['**Repetitions.** A request that breaks off and is sent again is paid for twice.', '**Gửi lại.** Yêu cầu bị đứt rồi gửi lần nữa thì trả tiền hai lần.']),
-    p('So trust the **ratios** in these tables more than the amounts. As soon as you have a key of your own, you no longer need the estimate: write `usage(answer["usage"])` into the trace (Lesson 8.3 has the fields for it) and add up. The first evening usually brings a surprise.', 'Vì vậy hãy tin vào **tỉ lệ** trong các bảng này hơn là số tiền. Khi có khoá của riêng mình, bạn không cần ước lượng nữa: ghi `usage(answer["usage"])` vào vết chạy (Bài 8.3 đã có sẵn trường cho nó) rồi cộng lại. Tối đầu tiên thường có bất ngờ.'),
+    p('So the first column is the least that it can cost, and the truth lies somewhere to the right of it, perhaps at a different place for each of the two models. As soon as you have a key of your own, you no longer need the estimate: write `usage(answer["usage"])` into the trace (Lesson 8.3 has the fields for it) and add up. The first evening usually brings a surprise.', 'Vì vậy cột đầu là mức thấp nhất có thể, còn sự thật nằm đâu đó ở bên phải, và có thể mỗi mô hình một chỗ khác nhau. Khi có khoá của riêng mình, bạn không cần ước lượng nữa: ghi `usage(answer["usage"])` vào vết chạy (Bài 8.3 đã có sẵn trường cho nó) rồi cộng lại. Tối đầu tiên thường có bất ngờ.'),
     bay(['comparing price lists', 'so bảng giá'], 'A model at half the price that needs three rounds more is not cheaper. A model that thinks for longer costs more than its line in the table says. Compare finished jobs, with your tools, in your loop.', 'Mô hình rẻ bằng nửa mà cần thêm ba lượt thì không rẻ hơn. Mô hình nghĩ lâu hơn thì tốn hơn dòng ghi trong bảng. Hãy so những việc đã xong, với tool của bạn, trong vòng lặp của bạn.'),
     kexau('An attacker does not need your data, your money is enough. One job that calls ten long results and then asks for twenty rounds costs a hundred times as much as an ordinary one, and he can send a thousand of them.\nDefence: count dollars for each user and each day, not only for each run (Lessons 6.4 and 9.4), and look at the most expensive one percent of the runs once a week.', 'Kẻ tấn công không cần dữ liệu của bạn, tiền của bạn là đủ. Một việc gọi mười kết quả dài rồi đòi thêm hai mươi lượt tốn gấp trăm lần việc thường, và hắn gửi được cả nghìn việc như vậy.\nCách phòng: đếm đô la theo từng người dùng và từng ngày, không chỉ theo từng lượt chạy (Bài 6.4 và 9.4), và mỗi tuần xem lại một phần trăm lượt chạy đắt nhất.'),
   ],
@@ -107,7 +110,7 @@ print(cheaper(SMALL, LARGE, 0.10), cheaper(SMALL, LARGE, 10),
 const B2 = bai({
   so: '9.2', slug: 'agt-9-2-giam-chi-phi', ten: ['Reducing cost: caching, cheaper sub-steps, early exit', 'Giảm chi phí: cache, bước phụ dùng model rẻ, thoát sớm'],
   h2: ['Pay a twentieth for what you have sent before', 'Trả một phần hai mươi cho thứ đã gửi rồi'],
-  moTa: 'Bộ đệm lời hỏi trong vòng lặp agent: bật bằng một dòng, tính ra còn chừng một nửa số tiền; ba điều kiện và những thứ phá hỏng nó; vì sao cắt lịch sử ở mỗi lượt có thể đắt hơn để nguyên; chọn mô hình rẻ cho đúng bước; làm sau nửa đêm với nửa giá; bớt một lượt; và thứ tự nên thử.',
+  moTa: 'Bộ đệm lời hỏi trong vòng lặp agent: bật bằng một dòng, tiết kiệm bao nhiêu còn tuỳ mô hình suy nghĩ dài hay ngắn; ba điều kiện và những thứ phá hỏng nó; vì sao cắt lịch sử ở mỗi lượt có thể đắt hơn để nguyên; chọn mô hình rẻ cho đúng bước; làm sau nửa đêm với nửa giá; bớt một lượt; và thứ tự nên thử.',
   lead: ['The request of round 5 begins exactly like that of round 4. The maker can remember this beginning, and then it costs a tenth or a twentieth. For an agent that sends the same thing again and again, this is the greatest saving of all, and it changes not a word of what the model sees.', 'Yêu cầu của lượt 5 mở đầu giống hệt yêu cầu của lượt 4. Nhà cung cấp nhớ được phần mở đầu đó, và khi ấy nó chỉ tốn một phần mười hay một phần hai mươi. Với một agent cứ gửi đi gửi lại cùng một thứ, đây là khoản tiết kiệm lớn nhất, mà không đổi một chữ nào mô hình nhìn thấy.'],
   khoi: [
     h('1. The cache', '1. Bộ đệm'),
@@ -116,19 +119,43 @@ const B2 = bai({
 from bill import Usage, dollars, estimate
 from recorded import runs
 
-print("dollars for 1,000 jobs, calculated:   without     with  saved")
+print("what the cache saves, calculated; tokens of thinking per round:")
+print(f"{'':<19}{'0':>7}{'1,000':>7}{'3,000':>7}")
 for jobs in ("tasks", "long"):
     for model in ("haiku 5.5", "sonnet 5.6"):
         rows = runs(jobs=jobs, model=model, version="as in the course")
-        plain, cached = (
-            1000 / len(rows) * dollars(
-                model, sum((u for r in rows for u in estimate(r, cache)), Usage()))
-            for cache in (False, True))
-        print(f"{jobs:<7}{model:<12}{plain:>26.2f}{cached:>9.2f}"
-              f"{1 - cached / plain:>7.0%}")
+        line = f"{jobs:<7}{model:<12}"
+        for think in (0, 1000, 3000):
+            plain, cached = (
+                dollars(model, sum((u for r in rows
+                                    for u in estimate(r, cache, think)), Usage()))
+                for cache in (False, True))
+            line += f"{1 - cached / plain:>7.0%}"
+        print(line)
 ` }, lenh: 'uv run with_cache.py' }),
-    p('Nearly half, for one line. Writing costs a quarter more than ordinary input, so the cache is worth it from the first time that the text is read again within five minutes. A run of a single round would become dearer. (Another saving is not in the table: prompt and tools are the same for **all** jobs. If the next job comes within five minutes, it reads them from the cache too, provided a second mark stands behind them.)', 'Gần một nửa, chỉ nhờ một dòng. Ghi vào bộ đệm đắt hơn đầu vào thường một phần tư, nên bộ đệm có lời ngay từ lần đầu đoạn chữ được đọc lại trong vòng năm phút. Lượt chạy chỉ có một vòng thì lại đắt lên. (Còn một khoản tiết kiệm không có trong bảng: lời dặn và tool giống nhau ở **mọi** việc. Nếu việc tiếp theo tới trong vòng năm phút thì nó cũng đọc chúng từ bộ đệm, miễn là có một dấu thứ hai đặt ngay sau chúng.)'),
-    p('Three conditions: the beginning must be **identical** character by character; it must have a minimum length (512 tokens with the three models of our table); and it must be used again soon (5 minutes, or 1 hour for double the input price). The order in the request is: tools, prompt, conversation. Whoever changes something in front loses everything behind it:', 'Ba điều kiện: phần mở đầu phải **giống hệt** từng ký tự; phải dài tối thiểu (512 token với ba mô hình trong bảng của ta); và phải được dùng lại sớm (5 phút, hoặc 1 giờ với giá gấp đôi đầu vào). Thứ tự trong yêu cầu là: tool, lời dặn, hội thoại. Ai sửa thứ gì ở phía trước thì mất hết phần phía sau:'),
+    hinh(`
+             read from the cache                    written to it
+   round 1                                          [tools│prompt│job]
+   round 2   [tools│prompt│job]                     [call│result]
+   round 3   [tools│prompt│job│call│result]         [call│result]
+             └── the longer this part, the greater the saving
+
+   with a clock in the prompt:
+   round 3   [tools]                                [PROMPT│job│call│...
+                                                    everything once more
+`, `
+             đọc từ bộ đệm                          ghi vào bộ đệm
+   lượt 1                                           [tool│lời dặn│đề bài]
+   lượt 2    [tool│lời dặn│đề bài]                  [gọi│kết quả]
+   lượt 3    [tool│lời dặn│đề bài│gọi│kết quả]      [gọi│kết quả]
+             └── phần này càng dài thì càng tiết kiệm
+
+   có đồng hồ trong lời dặn:
+   lượt 3    [tool]                                 [LỜI DẶN│đề bài│gọi│...
+                                                    ghi lại hết lần nữa
+`),
+    p('Between a twelfth and a half, for one line. It depends on how long the model thinks: thinking is paid for as output, and the cache does not touch it. (0, 1,000 and 3,000 are assumptions.) What holds at every level: it always saves something, more in long jobs than in short ones, and your own `usage` tells you how much. Writing costs a quarter more than ordinary input, so the cache is worth it from the first time that the text is read again within five minutes. A run of a single round would become dearer. (Another saving is not in the table: prompt and tools are the same for **all** jobs. If the next job comes within five minutes, it reads them from the cache too, provided a second mark stands behind them.)', 'Từ một phần mười hai tới một nửa, chỉ nhờ một dòng. Bao nhiêu còn tuỳ mô hình suy nghĩ dài hay ngắn: suy nghĩ tính tiền như đầu ra, và bộ đệm không giảm được phần đó. (0, 1.000 và 3.000 là giả định.) Điều đúng ở mọi mức: lúc nào cũng tiết kiệm được, việc dài được nhiều hơn việc ngắn, và `usage` của chính bạn cho biết là bao nhiêu. Ghi vào bộ đệm đắt hơn đầu vào thường một phần tư, nên bộ đệm có lời ngay từ lần đầu đoạn chữ được đọc lại trong vòng năm phút. Lượt chạy chỉ có một vòng thì lại đắt lên. (Còn một khoản tiết kiệm không có trong bảng: lời dặn và tool giống nhau ở **mọi** việc. Nếu việc tiếp theo tới trong vòng năm phút thì nó cũng đọc chúng từ bộ đệm, miễn là có một dấu thứ hai đặt ngay sau chúng.)'),
+    p('Three conditions: the beginning must be **identical** character by character; it must have a minimum length (512 tokens with the three models of our table); and it must be used again soon (5 minutes, or 1 hour for double the input price). From its mark the cache looks back at most 20 places for something that has been stored; with the API of Claude itself a group of calls made at the same time counts as **one** place, on other platforms this may differ. So put a second mark behind the prompt: then at least that part is always found. The order in the request is: tools, prompt, conversation. Whoever changes something in front loses everything behind it:', 'Ba điều kiện: phần mở đầu phải **giống hệt** từng ký tự; phải dài tối thiểu (512 token với ba mô hình trong bảng của ta); và phải được dùng lại sớm (5 phút, hoặc 1 giờ với giá gấp đôi đầu vào). Từ chỗ đặt dấu, bộ đệm chỉ dò ngược tối đa 20 chỗ để tìm phần đã cất; với API của chính Claude thì một nhóm lời gọi cùng lúc tính là **một** chỗ, ở nền tảng khác có thể không như vậy. Vì vậy hãy đặt thêm một dấu ngay sau lời dặn: ít nhất phần đó luôn được tìm thấy. Thứ tự trong yêu cầu là: tool, lời dặn, hội thoại. Ai sửa thứ gì ở phía trước thì mất hết phần phía sau:'),
     ul(['a clock with seconds in the prompt, so that no two requests are alike;', 'một chiếc đồng hồ có cả giây trong lời dặn, thế là không có hai yêu cầu nào giống nhau;'],
       ['tools in a different order, for example from a `set`;', 'tool xếp theo thứ tự khác nhau, ví dụ lấy từ một `set`;'],
       ['the name of the customer in the first line of the prompt, instead of in the job;', 'tên khách ở dòng đầu của lời dặn, thay vì nằm trong đề bài;'],
@@ -162,7 +189,7 @@ for name, every in (("never", 0), ("every round", 1), ("every 5 rounds", 5),
                     ("once, after round 12", 12)):
     print(f"{name:<22}{plan(every, False):>8.3f}{plan(every, True):>8.3f}")
 ` }, lenh: 'uv run tidy_or_cache.py' }),
-    p('Without a cache, tidying up in every round is best. With a cache it is the **worst** of the four: it saves tokens for a twentieth of the price and has to write everything behind the prompt again, for more than the full price. Never, now and then, or once are almost the same, and all cheaper than the best way without a cache. (Calculated for Sonnet 5.6, input only, with a mark behind the prompt so that at least this part survives. With other numbers the order can be different; change the first line and look.)', 'Không có bộ đệm thì dọn ở mỗi lượt là tốt nhất. Có bộ đệm thì đó lại là cách **tệ nhất** trong bốn cách: nó tiết kiệm những token chỉ tốn một phần hai mươi giá, để rồi phải ghi lại mọi thứ sau lời dặn với giá cao hơn giá thường. Không dọn, thỉnh thoảng dọn, hay dọn một lần thì gần như nhau, và đều rẻ hơn cách tốt nhất khi không có bộ đệm. (Tính cho Sonnet 5.6, chỉ phần đầu vào, có một dấu sau lời dặn để ít nhất phần đó còn giữ được. Với số khác thì thứ tự có thể khác; đổi dòng đầu rồi xem.)'),
+    p('Without a cache, tidying up in every round is best. With a cache it is the **worst** of the four: it saves tokens for a twentieth of the price and has to write everything behind the prompt again, for more than the full price. Never, now and then, or once are almost the same, and all cheaper than the best way without a cache. (Calculated for Sonnet 5.6, input only and without thinking, which adds the same to all four, with a mark behind the prompt so that at least this part survives. With other numbers the order can be different; change the first line and look.)', 'Không có bộ đệm thì dọn ở mỗi lượt là tốt nhất. Có bộ đệm thì đó lại là cách **tệ nhất** trong bốn cách: nó tiết kiệm những token chỉ tốn một phần hai mươi giá, để rồi phải ghi lại mọi thứ sau lời dặn với giá cao hơn giá thường. Không dọn, thỉnh thoảng dọn, hay dọn một lần thì gần như nhau, và đều rẻ hơn cách tốt nhất khi không có bộ đệm. (Tính cho Sonnet 5.6, chỉ phần đầu vào và chưa có suy nghĩ, thứ cộng thêm như nhau cho cả bốn cách, có một dấu sau lời dặn để ít nhất phần đó còn giữ được. Với số khác thì thứ tự có thể khác; đổi dòng đầu rồi xem.)'),
     p('So the reason to tidy up is no longer the money. It is the question of Lesson 4.1: does the model still find what it needs?', 'Vậy lý do để dọn bàn không còn là tiền nữa. Nó là câu hỏi ở Bài 4.1: mô hình có còn tìm được thứ nó cần không?'),
     h('3. The other levers', '3. Những cần gạt khác'),
     bang([['Lever', 'Cần gạt'], ['When', 'Khi nào'], ['Mind', 'Để ý']],
@@ -171,7 +198,7 @@ for name, every in (("never", 0), ("every round", 1), ("every 5 rounds", 5),
       [['**No model at all.** The recipe of Lesson 0.2', '**Không dùng mô hình.** Công thức ở Bài 0.2'], ['the order of the steps is known', 'biết trước thứ tự các bước'], ['two thirds of our jobs and more', 'hơn hai phần ba số việc của ta']],
       [['**In a batch**, at half the price', '**Gửi theo gói**, nửa giá'], ['nobody is waiting: reports, judges, sets of jobs', 'không ai đang chờ: báo cáo, chấm điểm, bộ việc'], ['one round per batch; unsuitable for a loop', 'mỗi gói một lượt; không hợp với vòng lặp']],
       [['**Stop early** when the answer is there', '**Dừng sớm** khi đã có câu trả lời'], ['questions with one fact', 'câu hỏi chỉ cần một dữ kiện'], ['“check everything twice” in the prompt does the opposite', 'câu “kiểm lại mọi thứ hai lần” trong lời dặn làm điều ngược lại']]),
-    p('The order in which we would try: the recipe, the cache, a round less, the cheaper model. The first two cannot make the answers worse. After the other two you run your set of jobs (Chapter 7).', 'Thứ tự chúng tôi sẽ thử: công thức, bộ đệm, bớt một lượt, mô hình rẻ hơn. Hai cái đầu không thể làm câu trả lời kém đi. Sau hai cái còn lại thì phải chạy bộ việc (Chương 7).'),
+    p('The order in which we would try: the recipe, the cache, a round less, the cheaper model. Only the cache cannot make the answers worse. After the other three you run your set of jobs (Chapter 7).', 'Thứ tự chúng tôi sẽ thử: công thức, bộ đệm, bớt một lượt, mô hình rẻ hơn. Riêng bộ đệm không thể làm câu trả lời kém đi. Sau ba cái còn lại thì phải chạy bộ việc (Chương 7).'),
     bay(['the cache for answers', 'cất cả câu trả lời'], '“The same question, so the same answer from yesterday” sounds like the same idea and is another one. Our prompt cache changes nothing about the result. A stored **answer** can be old: “SM-1006 is waiting” was right yesterday. Store results of tools only if you know until when they are true.', '“Cùng câu hỏi thì lấy câu trả lời hôm qua” nghe giống ý trên mà là chuyện khác. Bộ đệm lời hỏi không làm đổi kết quả. Còn một **câu trả lời** cất sẵn thì có thể đã cũ: “SM-1006 đang chờ” là đúng của hôm qua. Chỉ cất kết quả tool khi bạn biết nó còn đúng tới lúc nào.'),
     kexau('A cache of your own that is shared by all customers is a leak: whoever asks the same question gets the answer of somebody else, perhaps with a name in it.\nDefence: the owner belongs into the key of every stored result, exactly as in Lesson 4.4. If the key has no owner, only things may lie there that everybody may see.', 'Bộ đệm do bạn tự làm mà dùng chung cho mọi khách là một chỗ rò: ai hỏi cùng câu thì nhận câu trả lời của người khác, có khi kèm cả tên.\nCách phòng: chủ sở hữu phải nằm trong khoá của mọi kết quả được cất, đúng như Bài 4.4. Khoá không có chủ thì chỉ được cất những thứ ai cũng được xem.'),
   ],
@@ -221,7 +248,7 @@ for requests in (good, clock, tidy, [["a"]], []):
     print(cached(requests), culprit(requests))
 ` }, lenh: 'uv run try_cache_doctor.py' })] },
   tu: [['prompt caching', 'The maker keeps the beginning of a request that has already been processed.', 'Nhà cung cấp giữ lại phần đầu của yêu cầu đã xử lý rồi.', 'bộ đệm lời hỏi'], ['prefix', 'The part from the first character to the first difference.', 'Phần từ ký tự đầu tới chỗ khác nhau đầu tiên.', 'phần đầu chung'], ['batch', 'Many requests at once, answer later, half the price.', 'Nhiều yêu cầu một lúc, trả lời sau, nửa giá.', 'gói xử lý']],
-  chot: [['The constant in front, the changing behind, and nothing touched in between.', 'Thứ cố định trước, thứ thay đổi sau, và đừng đụng vào ở giữa.'], ['Tidy up rarely and thoroughly, not a little in each round.', 'Dọn thưa mà dọn kỹ, đừng mỗi lượt dọn một ít.'], ['First the savings that cannot spoil anything.', 'Làm trước những khoản tiết kiệm không thể làm hỏng gì.']],
+  chot: [['The constant in front, the changing behind, and nothing touched in between.', 'Thứ cố định trước, thứ thay đổi sau, và đừng đụng vào ở giữa.'], ['Tidy up rarely and thoroughly, not a little in each round.', 'Dọn thưa mà dọn kỹ, đừng mỗi lượt dọn một ít.'], ['The cache cannot spoil anything. Everything else is measured first.', 'Bộ đệm không làm hỏng được gì. Mọi thứ khác thì phải đo trước.']],
   nguon: [['Claude: Prompt caching', ['Switching on, minimum lengths, what spoils it.', 'Cách bật, độ dài tối thiểu, điều gì phá hỏng nó.'], `${DOC}/build-with-claude/prompt-caching`], ['Claude: Batch processing', ['Half the price for what can wait.', 'Nửa giá cho việc đợi được.'], `${DOC}/build-with-claude/batch-processing`]],
 });
 
@@ -251,6 +278,7 @@ for jobs in ("tasks", "long"):
     chay({ id: '9-3-cung', co: ['world.py', 'tools.py', 'turns.py', 'wire.py', 'claude.py', 'gpt.py', 'model.py', 'claim.py', 'loop.py'], tep: { 'together.py': `
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from time import monotonic
 
 from turns import Call, Result
 
@@ -269,9 +297,11 @@ def use_all(
             if call and call.name in READS:
                 waiting.append((call, pool.submit(use, call)))
                 continue
+            end = monotonic() + patience  # ⟦one clock for the whole group|||một đồng hồ chung cho cả nhóm⟧
             for asked, future in waiting:
                 try:
-                    results.append(future.result(timeout=patience))
+                    left = max(0, end - monotonic())
+                    results.append(future.result(timeout=left))
                 except TimeoutError:
                     text = f"Error: {asked.name} took too long; try once more"
                     results.append(Result(asked, text, error=True))
@@ -327,8 +357,29 @@ for result in use_all(mixed, slow, patience=1):
     print(result.call.id, result.text[:62])
 print("d sees the driver:", '"driver": "D01"' in use_all(mixed[-1:], slow)[0].text)
 ` }, lenh: 'uv run race_tools.py' }),
-    p('Look at the order. Calls `a` and `b` run together, then `c` alone, and only then `d`, which has to see what `c` has changed. A tool that changes something is a wall: nothing overtakes it. This is dull and right. (Our tools never change the same parcel twice in one round, but the next developer will not know that.)', 'Hãy nhìn thứ tự. Lời gọi `a` và `b` chạy cùng nhau, rồi `c` chạy một mình, xong mới tới `d`, vì `d` phải thấy thứ `c` vừa đổi. Tool nào thay đổi dữ liệu là một bức tường: không gì được vượt qua nó. Cách này tẻ nhạt và đúng. (Tool của ta không bao giờ đổi một đơn hai lần trong một vòng, nhưng người lập trình sau bạn đâu biết điều đó.)'),
-    p('Two duties towards the maker: **all results of a round go back in one single message**, each with the id of its call, and a missing one is an error. That is why `b` gets a sentence instead of nothing. The thread that hangs is not dead, by the way; Python cannot kill it. It is only not waited for any longer. For tools over the network, therefore, always set a timeout **in** the tool too.', 'Có hai điều phải giữ với nhà cung cấp: **mọi kết quả của một vòng gửi lại trong đúng một tin**, mỗi cái kèm mã lời gọi của nó, và thiếu một cái là lỗi. Vì vậy `b` nhận một câu thay vì không có gì. Nhân tiện, luồng bị treo chưa chết; Python không giết được nó. Ta chỉ thôi không đợi nó nữa. Vì vậy với tool đi qua mạng, luôn đặt hạn giờ **ngay trong** tool.'),
+    hinh(`
+   one after the other     a ███  b ███  c ██  d ███
+                           ─────────────────────────▶ time
+
+   as in use_all           a ███
+                           b ███
+                                │ c ██ │
+                                       │ d ███
+                           ───────────────────▶
+                                wall: c changes something
+`, `
+   lần lượt                a ███  b ███  c ██  d ███
+                           ─────────────────────────▶ thời gian
+
+   như trong use_all       a ███
+                           b ███
+                                │ c ██ │
+                                       │ d ███
+                           ───────────────────▶
+                                bức tường: c thay đổi dữ liệu
+`),
+    p('Look at the order. Calls `a` and `b` run together, then `c` alone, and only then `d`, which has to see what `c` has changed. A tool that changes something is a wall: nothing overtakes it. This is dull and right.', 'Hãy nhìn thứ tự. Lời gọi `a` và `b` chạy cùng nhau, rồi `c` chạy một mình, xong mới tới `d`, vì `d` phải thấy thứ `c` vừa đổi. Tool nào thay đổi dữ liệu là một bức tường: không gì được vượt qua nó. Cách này tẻ nhạt và đúng.'),
+    p('Two duties towards the maker: **all results of a round go back in one single message**, each with the id of its call, and a missing one is an error. That is why `b` gets a sentence instead of nothing. The thread that hangs is not dead, by the way; Python cannot kill it. It is only not waited for any longer. (When the program ends, Python does wait for it after all.) For tools over the network, therefore, always set a timeout **in** the tool too.', 'Có hai điều phải giữ với nhà cung cấp: **mọi kết quả của một vòng gửi lại trong đúng một tin**, mỗi cái kèm mã lời gọi của nó, và thiếu một cái là lỗi. Vì vậy `b` nhận một câu thay vì không có gì. Nhân tiện, luồng bị treo chưa chết; Python không giết được nó. Ta chỉ thôi không đợi nó nữa. (Tới lúc chương trình kết thúc thì Python vẫn đợi nó xong.) Vì vậy với tool đi qua mạng, luôn đặt hạn giờ **ngay trong** tool.'),
     h('3. Say what you are doing', '3. Nói mình đang làm gì'),
     chay({ id: '9-3-bao', co: ['turns.py'], tep: { 'progress.py': `
 from collections.abc import Iterator
@@ -433,7 +484,7 @@ middle, late = costs[len(costs) // 2], costs[int(len(costs) * 0.95)]
 print(f"Sonnet, dollars for one run, calculated: middle {middle:.3f}, "
       f"95 of 100 below {late:.3f}, dearest {costs[-1]:.3f}")
 ` }, lenh: 'uv run which_limit.py' }),
-    p('A limit of five rounds would have cut off 15 good runs, all of them long jobs. Ten or twelve would have disturbed nobody. And the last line shows a mistake of our own: in Lesson 1.3 we had written `dollars: 0.02` as a limit, without calculating. For the short jobs that is plenty. A long job with Sonnet costs 0.03 on average, so our brake would have stopped most of them in the middle of the work.', 'Trần năm lượt sẽ cắt ngang 15 lượt chạy tốt, đều là việc dài. Mười hay mười hai thì không phiền ai. Và dòng cuối cho thấy một lỗi của chính chúng tôi: ở Bài 1.3 chúng tôi đặt trần `dollars: 0.02` mà không tính trước. Với việc ngắn thì quá đủ. Một việc dài với Sonnet tốn trung bình 0,03, nên cái phanh đó sẽ dừng phần lớn chúng khi đang làm dở.'),
+    p('A limit of five rounds would have cut off 15 good runs, all of them long jobs. Ten or twelve would have disturbed nobody. And the last line shows a mistake of our own: in Lesson 1.3 we had written `dollars: 0.02` as a limit, without calculating. For the short jobs that is plenty. A long job with Sonnet costs 0.03 on average even without thinking, so our brake would have stopped most of them in the middle of the work.', 'Trần năm lượt sẽ cắt ngang 15 lượt chạy tốt, đều là việc dài. Mười hay mười hai thì không phiền ai. Và dòng cuối cho thấy một lỗi của chính chúng tôi: ở Bài 1.3 chúng tôi đặt trần `dollars: 0.02` mà không tính trước. Với việc ngắn thì quá đủ. Một việc dài với Sonnet tốn trung bình 0,03 dù chưa tính suy nghĩ, nên cái phanh đó sẽ dừng phần lớn chúng khi đang làm dở.'),
     p('A useful rule: take the dearest good run that you have seen, and double it. Below that you do not have to think. And look at the number again as soon as the jobs change: with only short jobs in the set, a limit of five would have looked generous.', 'Một quy tắc dùng được: lấy lượt tốt mà đắt nhất bạn từng thấy rồi nhân đôi. Dưới mức đó thì khỏi phải nghĩ. Và hễ loại việc thay đổi thì xem lại con số: nếu trong bộ chỉ có việc ngắn, trần năm lượt trông đã rất rộng rãi.'),
     h('2. Reserve before you spend', '2. Giữ chỗ trước khi tiêu'),
     p('Our brake from Lesson 1.3 looks before each round whether the money is used up. It therefore always comes **one round late**: a run at 0.019 of 0.02 dollars may start another round, however expensive. With one agent this is nothing. With a thousand customers at the same time it is a thousand rounds. Better: reserve the worst case, and give back what was not needed.', 'Phanh ở Bài 1.3 xem trước mỗi lượt rằng tiền đã hết chưa. Vì vậy nó luôn **trễ một lượt**: một lượt chạy đã tiêu 0,019 trên 0,02 đô vẫn được bắt đầu thêm một vòng, đắt mấy cũng được. Một agent thì chẳng đáng gì. Một nghìn khách cùng lúc là một nghìn vòng. Cách tốt hơn: giữ chỗ cho trường hợp xấu nhất, rồi trả lại phần không dùng.'),
@@ -482,7 +533,7 @@ print("K-17 got", rounds, "rounds")
 print("K-20 is not affected:", budget.reserve("K-20", "2026-12-23", worst))
 print("tomorrow:", budget.reserve("K-17", "2026-12-24", worst))
 ` }, lenh: 'uv run budget.py' }),
-    p('The worst case is easy to state, because **you** set it: `max_tokens` is the most that an answer may cost. That is the real purpose of this number. (And if the program dies between `reserve` and `settle`, the reservation remains. The user then has a little less today, and you never pay more than planned. That is the right side to fall on.)', 'Trường hợp xấu nhất rất dễ nói ra, vì **chính bạn** đặt nó: `max_tokens` là mức tối đa mà một câu trả lời được phép tốn. Đó mới là công dụng thật của con số này. (Còn nếu chương trình chết giữa `reserve` và `settle` thì chỗ đã giữ vẫn nằm đó. Người dùng hôm nay được ít đi một chút, còn bạn không bao giờ trả nhiều hơn dự định. Ngã về phía đó là đúng.)'),
+    p('The worst case is easy to state, because **you** set it: `max_tokens` is the most that an answer may cost. That is the real purpose of this number. (With the cache switched on, calculate with the price for **writing**: 2.50 instead of 2.00 with Sonnet. That is then the worst case for the input.) (And if the program dies between `reserve` and `settle`, the reservation remains. The user then has a little less today, and you never pay more than planned. That is the right side to fall on.)', 'Trường hợp xấu nhất rất dễ nói ra, vì **chính bạn** đặt nó: `max_tokens` là mức tối đa mà một câu trả lời được phép tốn. Đó mới là công dụng thật của con số này. (Đã bật bộ đệm thì hãy tính bằng giá **ghi**: với Sonnet là 2,50 thay vì 2,00. Đó mới là trường hợp xấu nhất của đầu vào.) (Còn nếu chương trình chết giữa `reserve` và `settle` thì chỗ đã giữ vẫn nằm đó. Người dùng hôm nay được ít đi một chút, còn bạn không bao giờ trả nhiều hơn dự định. Ngã về phía đó là đúng.)'),
     h('3. Four limits, and what people hear', '3. Bốn cái trần, và người dùng nghe gì'),
     bang([['Limit for', 'Trần cho'], ['Protects against', 'Chống lại'], ['What the user reads', 'Người dùng đọc thấy']],
       [['one run: rounds, seconds, dollars (1.3)', 'một lượt chạy: số vòng, giây, đô la (1.3)'], ['going round in circles', 'chạy vòng vòng'], ['what has been done, and that a colleague takes over', 'đã làm được gì, và sẽ có đồng nghiệp tiếp nhận']],
@@ -538,9 +589,9 @@ const LAB5 = chay({ id: '9-5-lab', co: TIEN, tep: { 'half_price.py': `
 from bill import Usage, dollars, estimate
 
 
-def cost(rows: list[dict], cache: bool) -> float:
+def cost(rows: list[dict], cache: bool, think: int) -> float:
     """⟦dollars for one round through all these runs, each with its own model|||đô la cho tất cả các lượt này, mỗi lượt theo mô hình của nó⟧"""
-    return sum(dollars(row["model"], sum(estimate(row, cache), Usage()))
+    return sum(dollars(row["model"], sum(estimate(row, cache, think), Usage()))
                for row in rows)
 
 
@@ -571,23 +622,24 @@ small, large = (
 plan = choose(small, large)
 for kind, model in plan.items():
     print(f"{kind:<9}{model}")
-print("                          right       dollars, calculated")
+print("dollars, calculated; tokens of thinking per round:       0   1,000   3,000")
 for name, rows, cache in (
     ("all Sonnet", large, False), ("all Sonnet, cache", large, True),
     ("mixed, cache", mix(small, large, plan), True),
     ("all Haiku, cache", small, True),
 ):
-    print(f"{name:<20}{right(rows):>8} of {len(rows)}{cost(rows, cache):>14.3f}")
+    spent = "".join(f"{cost(rows, cache, t):>8.2f}" for t in (0, 1000, 3000))
+    print(f"{name:<20}{right(rows):>8} right of {len(rows)}{spent:>39}")
 ` }, lenh: 'uv run try_half_price.py' });
 
 const B5 = bai({
   so: '9.5', slug: 'agt-9-5-lab', ten: ['Lab: the same work for half the price', 'Lab: cùng việc đó, nửa giá'],
   h2: ['Half the money, and a sentence about the risk', 'Nửa số tiền, và một câu về rủi ro'],
-  moTa: 'Từ 288 lượt chạy đã ghi: tính tiền của cách đang dùng, bật bộ đệm, rồi chọn mô hình theo từng loại việc và tính lại; kết quả dưới nửa giá; và phần khó hơn: nhận ra vì sao một bảng chọn theo từng loại vừa khít với bộ việc này lại chưa chắc đúng cho đêm mai; 70 điểm do kết quả in ra, 30 điểm do người chấm.',
+  moTa: 'Từ 288 lượt chạy đã ghi: tính tiền của cách đang dùng, bật bộ đệm, rồi chọn mô hình theo từng loại việc và tính lại, ở ba mức suy nghĩ giả định; kết quả dưới nửa giá ở cả ba mức; và phần khó hơn: nhận ra vì sao một bảng chọn theo từng loại vừa khít với bộ việc này lại chưa chắc đúng cho đêm mai; 70 điểm do kết quả in ra, 30 điểm do người chấm.',
   lead: ['The night shift runs on Sonnet, without a cache, and the boss has seen the bill. You have the recorded runs of both models on 48 jobs, three times each. Bring the costs below one half without the number of right runs falling. Then say honestly how sure you are.', 'Ca đêm đang chạy bằng Sonnet, không bộ đệm, và sếp vừa xem hoá đơn. Bạn có các lượt chạy đã ghi của cả hai mô hình trên 48 việc, mỗi việc ba lần. Hãy đưa chi phí xuống dưới một nửa mà số lượt đúng không giảm. Rồi nói thật là bạn chắc tới đâu.'],
   khoi: [
     h('1. The program', '1. Chương trình'),
-    ul(['`cost(rows, cache)`: the calculated dollars for all these runs together, each with the prices of its own model (`estimate` and `dollars` from `bill.py`);', '`cost(rows, cache)`: số đô la tính ra cho tất cả các lượt này gộp lại, mỗi lượt theo giá của mô hình của nó (`estimate` và `dollars` trong `bill.py`);'],
+    ul(['`cost(rows, cache, think)`: the calculated dollars for all these runs together, each with the prices of its own model (`estimate` and `dollars` from `bill.py`); `think` is the assumed number of tokens of thinking in each round;', '`cost(rows, cache, think)`: số đô la tính ra cho tất cả các lượt này gộp lại, mỗi lượt theo giá của mô hình của nó (`estimate` và `dollars` trong `bill.py`); `think` là số token suy nghĩ giả định cho mỗi vòng;'],
       ['`right(rows)`: how many have both the database and the report right;', '`right(rows)`: bao nhiêu lượt đúng cả kho lẫn báo cáo;'],
       ['`choose(small, large)`: for each `kind` the name of the small model, unless it was right less often than the large one; a dict sorted by kind;', '`choose(small, large)`: với mỗi `kind`, tên mô hình nhỏ, trừ khi nó đúng ít lần hơn mô hình lớn; một dict xếp theo loại việc;'],
       ['`mix(small, large, plan)`: the runs that would have happened under this plan.', '`mix(small, large, plan)`: những lượt sẽ diễn ra nếu theo bảng chọn này.']),
@@ -598,8 +650,8 @@ const B5 = bai({
       [['`try_half_price.py` prints exactly what stands below', '`try_half_price.py` in ra đúng như dưới đây'], ['a comparison', 'so kết quả'], '70'],
       [['The half page names the kinds that hang on one run, and a measurement with new jobs', 'Nửa trang nêu được các loại việc phụ thuộc vào một lượt, và một phép đo bằng việc mới'], ['a person', 'một người khác'], '30']),
     phaiRa(LAB5),
-    p('Less than a third of the old costs, with the same number of right runs. The last line is a temptation of its own: everything with Haiku costs a thirty-fifth, for seven more failed runs out of 144. Whether that is a good deal is not a question for the program. It depends on what a failure costs (Lesson 9.1).', 'Chưa tới một phần ba chi phí cũ, với số lượt đúng như cũ. Dòng cuối là một cám dỗ khác: làm tất cả bằng Haiku chỉ tốn một phần ba mươi lăm, đổi lại hỏng thêm bảy lượt trên 144. Như vậy có đáng không thì chương trình không trả lời được. Nó phụ thuộc vào cái giá của một lần hỏng (Bài 9.1).'),
-    bay(['the router as another point of failure', 'bộ chọn cũng là một chỗ hỏng'], 'In the lab `kind` is given. At night nobody writes it on the message. You need a rule or a small model that recognises it, and every mistake there sends a difficult job to the wrong place. In Lesson 0.2 sorting was wrong in 2 of 108 runs. Count these too.', 'Trong lab, `kind` có sẵn. Ban đêm chẳng ai ghi nó lên tin nhắn. Bạn cần một quy tắc hoặc một mô hình nhỏ để nhận ra, và mỗi lần nhận nhầm là một việc khó bị gửi sai chỗ. Ở Bài 0.2, khâu phân loại sai 2 trong 108 lượt. Nhớ tính cả những lỗi đó.'),
+    p('Less than half of the old costs at each of the three levels, with the same number of right runs. The cache alone does not manage that as soon as the model thinks. The last line is a temptation of its own: everything with Haiku costs less than a twentieth, for seven more failed runs of 144. Whether that is a good deal is not a question for the program. It depends on what a failure costs (Lesson 9.1).', 'Ở cả ba mức đều chưa tới một nửa chi phí cũ, với số lượt đúng như cũ. Riêng bộ đệm thì không làm được vậy, hễ mô hình có suy nghĩ. Dòng cuối là một cám dỗ khác: làm tất cả bằng Haiku tốn chưa tới một phần hai mươi, đổi lại hỏng thêm bảy lượt trên 144. Như vậy có đáng không thì chương trình không trả lời được. Nó phụ thuộc vào cái giá của một lần hỏng (Bài 9.1).'),
+    bay(['the router as another point of failure', 'bộ chọn cũng là một chỗ hỏng'], 'In the lab `kind` is given. At night nobody writes it on the message. You need a rule or a small model that recognises it, and every mistake there sends a difficult job to the wrong place. In Lesson 0.2 sorting was wrong in 3 of 108 runs. Count these too.', 'Trong lab, `kind` có sẵn. Ban đêm chẳng ai ghi nó lên tin nhắn. Bạn cần một quy tắc hoặc một mô hình nhỏ để nhận ra, và mỗi lần nhận nhầm là một việc khó bị gửi sai chỗ. Ở Bài 0.2, khâu phân loại sai 3 trong 108 lượt. Nhớ tính cả những lỗi đó.'),
   ],
   lab: { phut: 70, viec: [
     ['Write `half_price.py` and the half page.', 'Viết `half_price.py` và nửa trang giấy.'],

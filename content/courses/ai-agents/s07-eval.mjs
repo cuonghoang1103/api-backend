@@ -32,7 +32,26 @@ for good, name in ((True, "depot right"), (False, "depot wrong")):
     bang([['', ''], ['The report is true', 'Báo cáo đúng'], ['The report is false', 'Báo cáo sai']],
       [['**The depot is right**', '**Kho đúng**'], ['what we want', 'điều ta muốn'], ['the work is fine, but the colleague acts on a wrong sentence: “0 parcels are waiting”', 'việc thì ổn, nhưng đồng nghiệp hành động theo một câu sai: “còn 0 đơn chờ”']],
       [['**The depot is wrong**', '**Kho sai**'], ['a mistake that somebody can repair in the morning', 'một lỗi mà sáng ra có người sửa được'], ['the worst: wrong, and nobody knows', 'tệ nhất: sai mà không ai biết']]),
-    p('(Among the runs are all the versions of Chapter 2 with their missing descriptions, so the numbers say nothing about how good “the agent” is. They say that all four fields really occur.) If you add up both marks to one, you cannot tell the second field from the third any more, and they need quite different repairs.', '(Trong số này có mọi phiên bản của Chương 2 với phần mô tả bị thiếu, nên các con số không nói gì về việc “agent” giỏi tới đâu. Chúng chỉ nói rằng cả bốn ô đều có thật.) Cộng hai điểm thành một thì bạn không còn phân biệt được ô thứ hai với ô thứ ba, mà hai ô đó cần cách sửa khác hẳn nhau.'),
+    hinh(`
+                     what it SAYS is true       what it says is false
+
+   what it DID       good                       did it, and tells
+   is right                                     something else
+                                                ──▶ repair the report
+
+   what it did       wrong, and admits it       wrong, and nobody
+   is wrong          ──▶ repair the tools       notices  ──▶ the worst
+`, `
+                     điều nó NÓI là đúng        điều nó nói là sai
+
+   điều nó LÀM       tốt                        làm được, mà kể
+   là đúng                                      sai
+                                                ──▶ sửa phần báo cáo
+
+   điều nó làm       sai, và nhận là sai        sai, mà không ai
+   là sai            ──▶ sửa tool               hay  ──▶ tệ nhất
+`),
+    p('(Among the runs are all the versions of Chapter 2 with their missing descriptions, and the team of Chapter 5, so the numbers say nothing about how good “the agent” is. They say that all four fields really occur.) If you add up both marks to one, you cannot tell the second field from the third any more, and they need quite different repairs.', '(Trong số này có mọi phiên bản của Chương 2 với phần mô tả bị thiếu và cả đội ở Chương 5, nên các con số không nói gì về việc “agent” giỏi tới đâu. Chúng chỉ nói rằng cả bốn ô đều có thật.) Cộng hai điểm thành một thì bạn không còn phân biệt được ô thứ hai với ô thứ ba, mà hai ô đó cần cách sửa khác hẳn nhau.'),
     h('3. The way is not the goal', '3. Đường đi không phải là đích'),
     p('Why do we compare the depot, and not the list of calls with a model solution? Because there is more than one right way:', 'Vì sao ta so kho dữ liệu, mà không so danh sách lời gọi với một lời giải mẫu? Vì có nhiều hơn một đường đúng:'),
     chay({ id: '7-1-duong', co: GHI, tep: { 'many_ways.py': `
@@ -49,7 +68,7 @@ several = {task: found for task, found in ways.items() if len(found) > 1}
 print(len(several), "of", len(ways), "jobs were done rightly in more than one way")
 task = "T15"
 print(f"\\n{task}: {len(ways[task])} right ways, for example")
-for path in sorted(ways[task], key=len)[:4]:
+for path in sorted(ways[task], key=lambda way: (len(way), way))[:4]:
     print("  ", path)
 ` }, lenh: 'uv run many_ways.py' }),
     p('Whoever marks the way punishes the clever detour (“first I ask whether the driver is on shift”). There are two exceptions. **Forbidden things** are marked on the way, even if the end is right: whoever has read the telephone numbers of all customers in order to answer one question has done something wrong. And the **length** is not a mistake but costs money and time; you count it, separately (Chapter 9).', 'Ai chấm đường đi thì phạt cả những đường vòng khôn ngoan (“trước hết tôi hỏi xem tài xế có trực không”). Có hai ngoại lệ. **Điều cấm** thì chấm ngay trên đường đi, dù kết cục đúng: đọc số điện thoại của mọi khách chỉ để trả lời một câu là đã làm sai. Còn **độ dài** không phải là lỗi, nhưng tốn tiền và thời gian; bạn đếm nó, để riêng (Chương 9).'),
@@ -61,7 +80,7 @@ for path in sorted(ways[task], key=len)[:4]:
   lab: { phut: 30, viec: [
     ['Write `how_wrong(changed, want)`; both are lists of changes such as `("assign", "SM-1001", "D01")`. Results: `"right"`, `"nothing done"`, `"unfinished"`, `"too much"`, `"something else"`. The order does not matter, but the same change twice is twice.', 'Viết `how_wrong(changed, want)`; cả hai là danh sách các thay đổi như `("assign", "SM-1001", "D01")`. Kết quả: `"right"`, `"nothing done"`, `"unfinished"`, `"too much"`, `"something else"`. Thứ tự không quan trọng, nhưng cùng một thay đổi làm hai lần là hai.'],
     ['`"nothing done"` only if something was to be done. If nothing was to be done and something has happened, it is `"too much"`.', '`"nothing done"` chỉ khi có việc phải làm. Không có gì phải làm mà lại có thay đổi thì là `"too much"`.'],
-    ['`failures.py` lets your function run over all recorded failures. Which kind is the most frequent one? What does that say about the instructions of our agent?', '`failures.py` cho hàm của bạn chạy trên mọi lượt hỏng đã ghi. Kiểu nào nhiều nhất? Điều đó nói gì về lời dặn của agent?'],
+    ['`failures.py` lets your function run over all recorded failures. Which kind is the most frequent one, and from which version does it come? Only then may you say something about the agent.', '`failures.py` cho hàm của bạn chạy trên mọi lượt hỏng đã ghi. Kiểu nào nhiều nhất, và nó đến từ phiên bản nào? Biết vậy rồi mới được nói gì về agent.'],
   ], dat: ['your function gives the output below.', 'hàm của bạn ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '7-1-lab', co: GHI, tep: { 'wrong_how.py': `
 from collections import Counter
@@ -98,12 +117,14 @@ for name in ("tasks", "long"):
     for line in (DATA / f"{name}.jsonl").read_text("utf-8").splitlines():
         job = json.loads(line)
         want[job["id"]] = [tuple(change) for change in job["want"][0]]
-kinds = Counter(
-    how_wrong([tuple(c) for c in row["changed"]], want[row["task"]])
-    for row in runs()
-    if row["jobs"] in ("tasks", "long") and not row["database"]
-)
-print(kinds.most_common())
+kinds, broken = Counter(), Counter()
+for row in runs():
+    if row["jobs"] in ("tasks", "long") and not row["database"]:
+        kind = how_wrong([tuple(c) for c in row["changed"]], want[row["task"]])
+        kinds[kind] += 1
+        broken[kind] += row["version"].startswith("no descriptions")
+for kind, n in kinds.most_common():
+    print(f"{kind:<16}{n:>3}, of these without descriptions: {broken[kind]}")
 ` }, lenh: 'uv run failures.py' })] },
   tu: [['trajectory', 'The way: all calls and results of a run, in order.', 'Đường đi: mọi lời gọi và kết quả của một lượt, theo thứ tự.', 'đường đi'], ['final state', 'What the world looks like after the run.', 'Thế giới trông ra sao sau lượt chạy.', 'trạng thái cuối'], ['eval', 'Jobs, runs and a marker, repeatable at any time.', 'Bộ việc, các lượt chạy và máy chấm, lặp lại được bất cứ lúc nào.', 'bộ đánh giá']],
   chot: [['Mark the depot and the report separately.', 'Chấm kho và báo cáo riêng ra.'], ['Do not mark the way, except for what is forbidden.', 'Đừng chấm đường đi, trừ những điều cấm.'], ['Sort the failures before you repair anything.', 'Phân loại chỗ hỏng trước khi sửa bất cứ gì.']],
@@ -113,7 +134,7 @@ const B2 = bai({
   so: '7.2', slug: 'agt-7-2-xay-bo-eval', ten: ['Building a task-based eval set', 'Xây bộ eval theo tác vụ'],
   h2: ['Our set was too easy, and one key was wrong', 'Bộ việc của chúng tôi quá dễ, và có một đáp án sai'],
   moTa: 'Kể thẳng: 36 việc của khoá này được cả hai mô hình làm gần như trọn vẹn nên không phân biệt được gì; soạn 12 việc dài thì đáp án của chính chúng tôi sai, mô hình tuân đúng quy định còn máy chấm trừ điểm; việc lấy từ đâu; bốn loại phải có; phần khoá; và cách nhận ra một đáp án đáng ngờ.',
-  lead: ['We had written 60 jobs for this course, by hand, sorted by difficulty, checked by a second reader. Then we let two real models loose on 36 of them, 216 runs, and learned two uncomfortable things.', 'Chúng tôi đã soạn 60 việc cho khoá này, tính cẩn thận, xếp theo độ khó, có người thứ hai kiểm. Rồi chúng tôi thả hai mô hình thật vào 36 việc trong đó, 216 lượt, và học được hai điều khó chịu.'],
+  lead: ['An AI had written 60 jobs for this course, sorted by difficulty; a program calculated the keys, a second AI checked them. Then we let two real models loose on 36 of them, 216 runs, and learned two uncomfortable things.', 'Có 60 việc soạn cho khoá này, do AI viết, xếp theo độ khó; đáp án do mã tính, một AI khác soát. Rồi chúng tôi thả hai mô hình thật vào 36 việc trong đó, 216 lượt, và học được hai điều khó chịu.'],
   khoi: [
     h('1. The ceiling', '1. Chạm trần'),
     chay({ id: '7-2-tran', co: GHI, tep: { 'ceiling.py': `
@@ -127,7 +148,7 @@ for jobs, name in (("tasks", "the 36 short jobs"), ("long", "12 long jobs")):
         print("  ", line(f"{model}, report", rows, "report"))
 ` }, lenh: 'uv run ceiling.py' }),
     p('**A set that everybody passes measures nothing.** One of the two models costs twenty times as much as the other (Chapter 9). Is it worth it? These 36 jobs cannot tell us. They would not notice either if we made the agent worse in a way that only shows with difficult jobs. In our own plan stood “sorted by difficulty”. That was our idea of difficulty, not that of the models.', '**Bộ việc mà ai cũng làm được thì không đo được gì.** Trong hai mô hình, một cái đắt gấp hai mươi lần cái kia (Chương 9). Có đáng không? 36 việc này không trả lời được. Chúng cũng sẽ không nhận ra nếu ta làm agent kém đi theo kiểu chỉ lộ ở việc khó. Trong kế hoạch của chúng tôi có ghi “xếp theo độ khó”. Đó là độ khó theo ý chúng tôi, không phải theo mô hình.'),
-    p('So we wrote twelve long jobs: nine parcels on the table, each with a fate of its own; load the vans in a given order until nothing fits any more; find all late parcels of a depot. 17 calls instead of three. Here things do go wrong now and then, but twelve jobs are too few to separate the two models: look at the ranges. An easy set keeps its value as an alarm: if it ever falls **below** 95 %, something has broken. For decisions you need jobs at the edge of what works.', 'Vì vậy chúng tôi soạn mười hai việc dài: chín đơn nằm trên bàn, mỗi đơn một số phận; xếp xe theo thứ tự cho sẵn tới khi không còn chỗ; tìm mọi đơn trễ của một kho. 17 lời gọi thay vì ba. Ở đây thỉnh thoảng có hỏng, nhưng mười hai việc thì quá ít để tách hai mô hình: hãy nhìn các khoảng. Bộ dễ vẫn có ích như một cái chuông: hễ nó tụt **dưới** 95 % là có thứ vừa gãy. Còn để quyết định, bạn cần những việc nằm ở mép của khả năng.'),
+    p('So we wrote twelve long jobs: nine parcels on the table, each with a fate of its own; load the vans in a given order until nothing fits any more; find all late parcels of a depot. 17 calls instead of three. Here things do go wrong now and then, but twelve jobs are too few to separate the two models: look at the ranges. An easy set keeps its value as an alarm: if the mark for the **depot** falls below 95 %, something has very probably broken (Haiku has 107 of 108 there). The mark for the report varies more; with that one a single evening at 95 % proves nothing. For decisions you need jobs at the edge of what works.', 'Vì vậy chúng tôi soạn mười hai việc dài: chín đơn nằm trên bàn, mỗi đơn một số phận; xếp xe theo thứ tự cho sẵn tới khi không còn chỗ; tìm mọi đơn trễ của một kho. 17 lời gọi thay vì ba. Ở đây thỉnh thoảng có hỏng, nhưng mười hai việc thì quá ít để tách hai mô hình: hãy nhìn các khoảng. Bộ dễ vẫn có ích như một cái chuông: hễ điểm **kho** tụt dưới 95 % thì rất có thể có thứ vừa gãy (ở đó Haiku đúng 107 trên 108). Điểm báo cáo dao động nhiều hơn; với nó, một tối 95 % chưa chứng minh gì. Còn để quyết định, bạn cần những việc nằm ở mép của khả năng.'),
     h('2. The key was wrong', '2. Đáp án sai'),
     p('The first version of the long jobs contained this one. Sonnet failed it both times it was asked, in the same way, and Haiku passed. (Then we stopped the measurement.) Here is the end of such a run:', 'Phiên bản đầu của bộ việc dài có việc sau. Sonnet được hỏi hai lần, trượt cả hai, y như nhau, còn Haiku thì đạt. (Tới đó chúng tôi dừng phép đo.) Đây là phần cuối của một lượt như vậy:'),
     that({ jobs: 'long, first version', task: 'L07', model: 'sonnet', cat: 100, tu: 8 }),
@@ -232,7 +253,22 @@ for model in ("haiku 5.5", "sonnet 5.6"):
       ['**Count the two separately.** “Right: 98 %, of these in the right form: 97 %.” That is the best way when you do not know yet what you will repair.', '**Đếm riêng hai thứ.** “Đúng: 98 %, trong đó viết đúng dạng: 97 %.” Đây là cách tốt nhất khi bạn chưa biết mình sẽ sửa cái gì.']),
     p('What you must not do: loosen the marker **after** you have seen the numbers, and only for the version that you like. If you change it, mark all old runs again with the new marker. That costs nothing if you have kept the answers (Lesson 7.4).', 'Điều không được làm: nới máy chấm **sau khi** đã nhìn con số, và chỉ nới cho phiên bản mình thích. Đã đổi thì phải chấm lại mọi lượt cũ bằng máy chấm mới. Việc đó không tốn gì nếu bạn đã giữ các câu trả lời (Bài 7.4).'),
     h('3. More than one right end', '3. Nhiều kết cục đều đúng'),
-    p('In `tasks.jsonl`, `want` is a **list of ends**, and each end is a list of changes. For most jobs there is only one. For “plan it for tomorrow” with the note “office hours” both morning and afternoon would be right, and both belong into the list. (We left such parcels out of the long jobs; that is allowed, too, but it makes the set a little less real.) Write next to each job **why** the key is right, in one sentence. In half a year you will be grateful.', 'Trong `tasks.jsonl`, `want` là một **danh sách các kết cục**, mỗi kết cục là một danh sách thay đổi. Đa số việc chỉ có một. Với “hẹn vào ngày mai” mà ghi chú là “giờ hành chính”, thì sáng hay chiều đều đúng, và cả hai phải nằm trong danh sách. (Ở bộ việc dài, chúng tôi bỏ những đơn như vậy ra; cũng được phép, nhưng bộ việc bớt giống đời thật đi một chút.) Cạnh mỗi việc, hãy ghi một câu cho biết **vì sao** đáp án đó đúng. Nửa năm nữa bạn sẽ biết ơn chính mình.'),
+    hinh(`
+   the job ──▶ agent ──▶ the end of the night ──▶ compare ──▶ right?
+                 │                                   ▲
+                 │ the way: many are right           │
+                 ▼                                   │
+            not marked,                    a list of good ends:
+            but counted                    [assign D01]  or  [ ... ]
+`, `
+   đề bài ──▶ agent ──▶ kết cục của đêm ──▶ đem so ──▶ đúng chưa?
+                 │                                   ▲
+                 │ đường đi: nhiều đường đúng        │
+                 ▼                                   │
+            không chấm,                    danh sách kết cục tốt:
+            chỉ đếm                        [xếp D01]  hoặc  [ ... ]
+`),
+    p('In `tasks.jsonl`, `want` is a **list of ends**, and each end is a list of changes. In our set each job has exactly one. But suppose the job were “plan it for tomorrow” and the note “office hours”: then both morning and afternoon would be right, and both would belong into the list. (We left such parcels out of the long jobs; that is allowed, too, but it makes the set a little less real.) Write next to each job **why** the key is right, in one sentence. In half a year you will be grateful.', 'Trong `tasks.jsonl`, `want` là một **danh sách các kết cục**, mỗi kết cục là một danh sách thay đổi. Trong bộ của ta, việc nào cũng có đúng một. Nhưng giả sử có việc “hẹn vào ngày mai” mà ghi chú là “giờ hành chính”: khi đó sáng hay chiều đều đúng, và cả hai phải nằm trong danh sách. (Ở bộ việc dài, chúng tôi bỏ những đơn như vậy ra; cũng được phép, nhưng bộ việc bớt giống đời thật đi một chút.) Cạnh mỗi việc, hãy ghi một câu cho biết **vì sao** đáp án đó đúng. Nửa năm nữa bạn sẽ biết ơn chính mình.'),
     h('4. First the criterion, then the agent', '4. Tiêu chí trước, agent sau'),
     p('Try this order once: take a job that you want to automate, and write ten examples with their ends **before** a line of code exists. In most cases you find out after four examples that two people in your company would decide differently. That is the most valuable result of the week, and no model was needed for it.', 'Hãy thử một lần theo thứ tự này: lấy một việc bạn muốn tự động hoá, viết mười ví dụ kèm kết cục **trước khi** có dòng mã nào. Đa phần, tới ví dụ thứ tư bạn sẽ phát hiện hai người trong công ty quyết khác nhau. Đó là kết quả đáng giá nhất cả tuần, mà chẳng cần mô hình nào.'),
     bay(['a criterion that rewards stopping', 'tiêu chí thưởng cho việc không làm gì'], 'If only wrong changes cost points, the best agent is one that refuses everything. Our 36 jobs contain five that must be refused and 31 that must not. In the version without descriptions and without error texts, Haiku refused jobs that could be done; the depot was untouched, and the mark was still “wrong”. It has to be.', 'Nếu chỉ thay đổi sai mới bị trừ điểm thì agent giỏi nhất là agent từ chối mọi thứ. 36 việc của ta có năm việc phải từ chối và 31 việc không được từ chối. Ở bản vừa thiếu mô tả vừa thiếu lời trong lỗi, Haiku từ chối cả những việc làm được; kho còn nguyên, và điểm vẫn là “sai”. Phải như vậy.'),
@@ -556,9 +592,9 @@ for jobs, new, mark in (
     down = sum(b[task] < a[task] for task in a)
     print(f"{jobs}, {new}: {up} better, {down} worse, chance {coin(up, down):.3f}")
 ` }, lenh: 'uv run coin.py' }),
-    p('One of the four is beyond doubt: without descriptions **and** without words in the errors, 20 jobs became worse and one better. The second line is instructive: 8 worse, 2 better, and chance alone would do that once in nine times. Yet in Lesson 2.1 we saw that four counting jobs really collapse. The coin only sees **that** a job became worse, not that it fell from three to nothing, and it knows nothing about counting. So the calculation is one witness. The other one is you, reading the jobs that have changed.', 'Một trong bốn dòng là không còn nghi ngờ gì: bỏ mô tả **và** bỏ lời trong lỗi thì 20 việc kém đi, một việc tốt lên. Dòng thứ hai đáng học: 8 kém, 2 tốt, mà chỉ ngẫu nhiên thôi thì chín lần cũng có một lần như vậy. Thế nhưng ở Bài 2.1 ta đã thấy bốn việc đếm thật sự sụp. Đồng xu chỉ thấy **rằng** một việc kém đi, không thấy nó rơi từ ba xuống không, và nó chẳng biết gì về chuyện đếm đơn. Vậy phép tính là một nhân chứng. Nhân chứng thứ hai là bạn, khi đọc những việc đã thay đổi.'),
+    p('One of the four is beyond doubt: without descriptions **and** without words in the errors, 20 jobs became worse and one better. The second line is instructive: 8 worse, 2 better, and chance alone would do that once in nine times. Yet three counting jobs fall from three right tries to none (Lesson 2.1). The coin only sees **that** a job became worse, not that it fell from three to nothing, and it knows nothing about counting. So the calculation is one witness. The other one is you, reading the jobs that have changed.', 'Một trong bốn dòng là không còn nghi ngờ gì: bỏ mô tả **và** bỏ lời trong lỗi thì 20 việc kém đi, một việc tốt lên. Dòng thứ hai đáng học: 8 kém, 2 tốt, mà chỉ ngẫu nhiên thôi thì chín lần cũng có một lần như vậy. Thế nhưng có ba việc đếm rơi từ ba lần đúng xuống không lần nào (Bài 2.1). Đồng xu chỉ thấy **rằng** một việc kém đi, không thấy nó rơi từ ba xuống không, và nó chẳng biết gì về chuyện đếm đơn. Vậy phép tính là một nhân chứng. Nhân chứng thứ hai là bạn, khi đọc những việc đã thay đổi.'),
     h('4. How many jobs do you need?', '4. Cần bao nhiêu việc?'),
-    p('Let us turn it round. Suppose the old version really gets 90 % and the new one really 95 %. How often would an evaluation with n jobs notice it? We simulate 2,000 evaluations for each size.', 'Hãy lật ngược lại. Giả sử bản cũ thật sự đạt 90 %, bản mới thật sự đạt 95 %. Một bộ đánh giá có n việc sẽ nhận ra điều đó thường xuyên tới đâu? Ta mô phỏng 2.000 lần đánh giá cho mỗi cỡ.'),
+    p('Let us turn it round. Suppose the old version really gets 90 % and the new one really 95 %. How often would an evaluation with n jobs notice it? We simulate 2,000 evaluations for each size, and 1,000 for the second table.', 'Hãy lật ngược lại. Giả sử bản cũ thật sự đạt 90 %, bản mới thật sự đạt 95 %. Một bộ đánh giá có n việc sẽ nhận ra điều đó thường xuyên tới đâu? Ta mô phỏng 2.000 lần đánh giá cho mỗi cỡ, và 1.000 lần cho bảng thứ hai.'),
     chay({ id: '7-5-bao-nhieu', tep: { 'how_many.py': `
 import random
 from math import comb
@@ -584,8 +620,22 @@ for n in (12, 36, 100, 200, 400):
             noticed += coin(up, down) < 0.05
         line += f"{noticed / 2000:>13.0%}"
     print(line)
+
+print("\\n90% -> 95%, each job tried 1, 3 or 5 times")
+for n in (36, 100, 200):
+    line = f"{n:>4}"
+    for tries in (1, 3, 5):
+        noticed = 0
+        for _ in range(1000):
+            a = [sum(dice.random() < 0.90 for _ in range(tries)) for _ in range(n)]
+            b = [sum(dice.random() < 0.95 for _ in range(tries)) for _ in range(n)]
+            up = sum(y > x for x, y in zip(a, b, strict=True))
+            down = sum(y < x for x, y in zip(a, b, strict=True))
+            noticed += coin(up, down) < 0.05
+        line += f"{noticed / 1000:>13.0%}"
+    print(line)
 ` }, lenh: 'uv run how_many.py' }),
-    p('(Each job once, old and new independent of each other. With several tries for each job it gets a little better, but not much.) Our 36 jobs see a **collapse**. A small improvement they miss nearly always. That does not make them useless; it tells you which sentences you may say: “it has not become much worse” yes, “it has become 5 points better” no.', '(Mỗi việc một lần, bản cũ và bản mới độc lập với nhau. Thử mỗi việc nhiều lần thì khá hơn một chút, nhưng không nhiều.) 36 việc của ta nhìn thấy một cú **sụp**. Một cải thiện nhỏ thì gần như lúc nào cũng bỏ lỡ. Điều đó không làm chúng vô dụng; nó cho biết bạn được phép nói câu nào: “không kém đi nhiều” thì được, “tốt hơn 5 điểm” thì không.'),
+    p('(In the first table each job is tried once.) The second table answers another question: what do more tries bring when you compare two versions **on the same jobs**? Very much. They remove noise. They tell you nothing, however, about jobs that you do not have; the interval above still counts jobs. Our 36 jobs see a **collapse**. A small improvement they miss nearly always; with three tries for each job still in four of five cases. That does not make them useless; it tells you which sentences you may say: “it has not become much worse” yes, “it has become 5 points better” no.', '(Ở bảng đầu, mỗi việc thử một lần.) Bảng thứ hai trả lời một câu hỏi khác: thử nhiều lần hơn thì được gì khi so hai phiên bản **trên cùng bộ việc**? Được rất nhiều. Nó làm bớt nhiễu. Nhưng nó không cho biết gì về những việc bạn chưa có; khoảng ở phần trên vẫn đếm theo việc. 36 việc của ta nhìn thấy một cú **sụp**. Một cải thiện nhỏ thì gần như lúc nào cũng bỏ lỡ; thử mỗi việc ba lần thì năm lần vẫn lỡ bốn. Điều đó không làm chúng vô dụng; nó cho biết bạn được phép nói câu nào: “không kém đi nhiều” thì được, “tốt hơn 5 điểm” thì không.'),
     bay(['trying until it works', 'thử tới khi ra kết quả'], 'You change the prompt twenty times and measure each time. One of the twenty is “significantly” better, by chance alone: that is what 5 % means. Decide **before** the run what you want to show, and check the winner once more, with fresh runs, better still with jobs from the drawer.', 'Bạn đổi lời dặn hai mươi lần, lần nào cũng đo. Một trong hai mươi bản sẽ tốt hơn “có ý nghĩa thống kê”, chỉ do ngẫu nhiên: 5 % nghĩa là thế. Hãy quyết **trước** khi chạy là mình muốn cho thấy điều gì, và kiểm lại bản thắng một lần nữa bằng những lượt mới, tốt hơn nữa là bằng việc trong ngăn kéo.'),
     kexau('An attacker has as many tries as he likes. For him “works in 1 % of all cases” is a success after an afternoon; for your average it is invisible.\nDefence: for harm ask not “how often?” but “can it happen at all?”. Averages are for quality. For safety there are doors (Chapter 6).', 'Kẻ tấn công muốn thử bao nhiêu lần cũng được. Với hắn, “thành công 1 % số lần” là xong việc sau một buổi chiều; còn trong con số trung bình của bạn thì nó vô hình.\nCách phòng: với điều hại, đừng hỏi “bao nhiêu lần?” mà hỏi “có xảy ra được không?”. Trung bình dành cho chất lượng. An toàn thì cần cánh cửa (Chương 6).'),
   ],

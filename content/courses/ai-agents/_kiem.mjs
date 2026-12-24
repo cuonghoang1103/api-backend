@@ -116,4 +116,16 @@ if (process.argv.includes('--link')) for (const [u, bai] of links) {
 { const goc = fileURLToPath(new URL('../../../', thu)); const z = fs.readdirSync(goc + 'frontend/public/tai-lieu').filter((f) => /^agents-.*zip$/.test(f)).map((f) => `frontend/public/tai-lieu/${f}`);
   const r = spawnSync(PY, [fileURLToPath(new URL('_du-lieu/do-that/quet.py', thu)), 'content/courses/ai-agents', 'content/courses/ai-agents.mjs', 'content/codelab/agents-practice', ...z], { cwd: goc, encoding: 'utf8' });
   if (r.status !== 0) bao('quét thông tin riêng', (r.stdout + r.stderr).trim().split('\n').slice(0, 6).join(' | ')); }
+// ─── mọi con số lấy từ số đo được đếm lại bằng mã riêng; mọi câu "a trên b" phải trỏ tới một phép đếm (_so.py) ───
+{
+  const KQ = JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8'));
+  const chu = (h) => h.replace(/<pre[\s\S]*?<\/pre>|<div class="(?:out|diagram)">[\s\S]*?<\/div>/g, ' ').replace(/<\/?(?:strong|em|code|a|span)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+  const bai = khoa.sections.flatMap((s) => s.lessons).filter((l) => BAI.some((b) => b.slug === l.slug) || l.quiz).map((l) => { const t = tachPhan(l.content ?? '').at(-1); const q = (n) => (l.quiz?.questions ?? []).flatMap((c) => [c.question, ...c.options, c.explanation]).map((x) => String(x).split(/\s*\|\|\|\s*|\n+/)[n] ?? x).join(' · '); return { so: l.slug.match(/^agt-(\d+)-(\d+)-/)?.slice(1).join('.'), en: chu(`${t?.en ?? ''} ${q(0)}`), vi: chu(`${t?.vi ?? ''} ${q(1)}`) }; }).filter((b) => b.so);
+  const zip = fileURLToPath(new URL('../../../frontend/public/tai-lieu/agents-ca-dem-v1.zip', thu));
+  const r = spawnSync(PY, [fileURLToPath(new URL('_so.py', thu)), zip], { input: JSON.stringify({ khoi: Object.fromEntries(Object.entries(KQ).map(([id, v]) => [id, v.ra[0]])), doSo: KHOI.filter((k) => k.tep['recorded.py']).map((k) => k.id), bai }), encoding: 'utf8', maxBuffer: 1 << 26 });
+  if (r.status !== 0) (r.stdout + r.stderr).trim().split('\n').forEach((x) => bao('đếm lại số', x.replace(/^❌ /, '')));
+}
+// ─── chủ máy cần hình để hiểu: mỗi chương dạy (0 tới 9, 11) có ít nhất hai sơ đồ ───
+{ const d = {}; for (const l of khoa.sections.flatMap((s) => s.lessons)) { const c = l.slug.match(/^agt-(\d+)-/)?.[1]; if (c) d[c] = (d[c] ?? 0) + ((l.content ?? '').match(/<div class="(?:diagram|lz-flow|lz-stack)">/g) ?? []).length / 2; }
+  for (const c of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11]) if ((d[c] ?? 0) < 2) bao(`Chương ${c}`, `chỉ có ${d[c] ?? 0} sơ đồ, cần ít nhất hai`); }
 loi.forEach((x) => console.log('❌', x)); console.log(loi.length ? `❌ ${loi.length} lỗi` : '✅ sạch'); process.exit(loi.length ? 1 : 0);

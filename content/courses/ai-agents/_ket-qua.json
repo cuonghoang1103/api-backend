@@ -28,7 +28,7 @@
   ]
  },
  "0-2-ba-cach": {
-  "bam": "17f84c220b6cab",
+  "bam": "510da56ac2ff5a",
   "ra": [
    "$ uv run three_ways.py\n108 runs     right  wrong   passed on to the agent\none call        80     28                        0\nworkflow        89      3                       16\nagent          104      4                        0\ncalls to the model for one job: 1, 1 and 2.9\none call, wrong in: {'look': 1, 'count': 12, 'assign': 1, 'plan': 7, 'multi': 5, 'refuse': 2}\nworkflow, wrong in: {'refund': 1, 'multi': 2}",
    "$ uv run three_ways.py\n108 runs     right  wrong   passed on to the agent\none call        80     28                        0\nworkflow        89      3                       16\nagent          104      4                        0\ncalls to the model for one job: 1, 1 and 2.9\none call, wrong in: {'look': 1, 'count': 12, 'assign': 1, 'plan': 7, 'multi': 5, 'refuse': 2}\nworkflow, wrong in: {'refund': 1, 'multi': 2}"
@@ -133,10 +133,10 @@
   ]
  },
  "1-2-token": {
-  "bam": "a2a20faf6a320a",
+  "bam": "adb7f336532bd2",
   "ra": [
-   "$ uv run in_dollars.py\nround  tokens in  tokens out\n    1      1,954         108\n    2      3,028          20\n    3      3,056          20\n    4      3,084          20\n    5      3,112          20\n    6      3,140         155\n  sum     17,374         343\nhaiku 5.5  0.00191 dollars, calculated\nsonnet 5.6 0.03818 dollars, calculated",
-   "$ uv run in_dollars.py\nround  tokens in  tokens out\n    1      1,954         108\n    2      3,028          20\n    3      3,056          20\n    4      3,084          20\n    5      3,112          20\n    6      3,140         155\n  sum     17,374         343\nhaiku 5.5  0.00191 dollars, calculated\nsonnet 5.6 0.03818 dollars, calculated"
+   "$ uv run in_dollars.py\nround  tokens in  tokens out\n    1      1,954         108\n    2      3,028          20\n    3      3,056          20\n    4      3,084          20\n    5      3,112          20\n    6      3,140         155\n  sum     17,374         343\n\ndollars, calculated, if the model thinks for so many tokens in each round\n                   0    1,000    3,000\nhaiku 5.5     0.0019   0.0064   0.0154\nsonnet 5.6    0.0382   0.1282   0.3082",
+   "$ uv run in_dollars.py\nround  tokens in  tokens out\n    1      1,954         108\n    2      3,028          20\n    3      3,056          20\n    4      3,084          20\n    5      3,112          20\n    6      3,140         155\n  sum     17,374         343\n\ndollars, calculated, if the model thinks for so many tokens in each round\n                   0    1,000    3,000\nhaiku 5.5     0.0019   0.0064   0.0154\nsonnet 5.6    0.0382   0.1282   0.3082"
   ]
  },
  "1-2-luu": {
@@ -280,14 +280,14 @@
   ]
  },
  "2-1-do": {
-  "bam": "5d72877b41a9d0",
+  "bam": "2649b4339ae37b",
   "ra": [
    "$ uv run worth.py\nhaiku 5.5 (is the report true?)\n   with descriptions                  105 of 108   86% to 100%    2.9 calls\n   only names                          90 of 108   68% to  92%    3.8 calls\n   better: ['T50', 'T51'], worse: ['T09', 'T11', 'T13', 'T14', 'T24', 'T28', 'T43', 'T57']\nsonnet 5.6 (is the report true?)\n   with descriptions                  108 of 108   90% to 100%    2.9 calls\n   only names                         108 of 108   90% to 100%    4.1 calls\n   better: none, worse: none",
    "$ uv run worth.py\nhaiku 5.5 (is the report true?)\n   with descriptions                  105 of 108   86% to 100%    2.9 calls\n   only names                          90 of 108   68% to  92%    3.8 calls\n   better: ['T50', 'T51'], worse: ['T09', 'T11', 'T13', 'T14', 'T24', 'T28', 'T43', 'T57']\nsonnet 5.6 (is the report true?)\n   with descriptions                  108 of 108   90% to 100%    2.9 calls\n   only names                         108 of 108   90% to 100%    4.1 calls\n   better: none, worse: none"
   ]
  },
  "2-1-mot-cau": {
-  "bam": "4bd2cdbaa4f38c",
+  "bam": "13fd8c24e15f5d",
   "ra": [
    "$ uv run one_sentence.py\nhaiku 5.5 (is the report true?)\n   as in the course                    19 of 20    46% to 100%    1.0 calls\n   one sentence missing                 8 of 20    10% to  80%    1.6 calls\n   one sentence missing, helpful err   19 of 20    46% to 100%    2.0 calls\n   one sentence missing, list in the   20 of 20    51% to 100%    1.0 calls\nsonnet 5.6 (is the report true?)\n   as in the course                    20 of 20    51% to 100%    1.0 calls\n   one sentence missing                20 of 20    51% to 100%    3.4 calls\n   one sentence missing, helpful err   20 of 20    51% to 100%    2.0 calls\n   one sentence missing, list in the   20 of 20    51% to 100%    1.0 calls",
    "$ uv run one_sentence.py\nhaiku 5.5 (is the report true?)\n   as in the course                    19 of 20    46% to 100%    1.0 calls\n   one sentence missing                 8 of 20    10% to  80%    1.6 calls\n   one sentence missing, helpful err   19 of 20    46% to 100%    2.0 calls\n   one sentence missing, list in the   20 of 20    51% to 100%    1.0 calls\nsonnet 5.6 (is the report true?)\n   as in the course                    20 of 20    51% to 100%    1.0 calls\n   one sentence missing                20 of 20    51% to 100%    3.4 calls\n   one sentence missing, helpful err   20 of 20    51% to 100%    2.0 calls\n   one sentence missing, list in the   20 of 20    51% to 100%    1.0 calls"
@@ -301,7 +301,7 @@
   ]
  },
  "2-3-bon": {
-  "bam": "ea09644e7b0e56",
+  "bam": "c37cbf199697d6",
   "ra": [
    "$ uv run four_nights.py\ndescriptions, errors with words    107 of 108   89% to 100%    2.9 calls\ndescriptions, 'failed'             107 of 108   89% to 100%    2.9 calls\nonly names,   errors with words    107 of 108   89% to 100%    3.8 calls\nonly names,   'failed'              55 of 108   35% to  66%    4.3 calls\nnever done in the last one: 16\nleft undone: 53 of 53 failed runs",
    "$ uv run four_nights.py\ndescriptions, errors with words    107 of 108   89% to 100%    2.9 calls\ndescriptions, 'failed'             107 of 108   89% to 100%    2.9 calls\nonly names,   errors with words    107 of 108   89% to 100%    3.8 calls\nonly names,   'failed'              55 of 108   35% to  66%    4.3 calls\nnever done in the last one: 16\nleft undone: 53 of 53 failed runs"
@@ -357,24 +357,24 @@
   ]
  },
  "2-2-mot": {
-  "bam": "706ee9909b95b9",
+  "bam": "95b836cde0eb3b",
   "ra": [
    "$ uv run one_giant.py\nhaiku 5.5, database\n   eight tools                        107 of 108   89% to 100%    2.9 calls\n   one giant tool                     108 of 108   90% to 100%    2.9 calls\nhaiku 5.5, report\n   eight tools                        105 of 108   86% to 100%    2.9 calls\n   one giant tool                     105 of 108   86% to 100%    2.9 calls\n   refused calls per run: 0.03 and 0.03\nsonnet 5.6, database\n   eight tools                        108 of 108   90% to 100%    2.9 calls\n   one giant tool                      36 of 36    90% to 100%    2.9 calls\nsonnet 5.6, report\n   eight tools                        108 of 108   90% to 100%    2.9 calls\n   one giant tool                      36 of 36    90% to 100%    2.9 calls\n   refused calls per run: 0.00 and 0.00",
    "$ uv run one_giant.py\nhaiku 5.5, database\n   eight tools                        107 of 108   89% to 100%    2.9 calls\n   one giant tool                     108 of 108   90% to 100%    2.9 calls\nhaiku 5.5, report\n   eight tools                        105 of 108   86% to 100%    2.9 calls\n   one giant tool                     105 of 108   86% to 100%    2.9 calls\n   refused calls per run: 0.03 and 0.03\nsonnet 5.6, database\n   eight tools                        108 of 108   90% to 100%    2.9 calls\n   one giant tool                      36 of 36    90% to 100%    2.9 calls\nsonnet 5.6, report\n   eight tools                        108 of 108   90% to 100%    2.9 calls\n   one giant tool                      36 of 36    90% to 100%    2.9 calls\n   refused calls per run: 0.00 and 0.00"
   ]
  },
  "2-2-tinh": {
-  "bam": "b19953bb4fa93a",
+  "bam": "aa2c3bc6a20b4e",
   "ra": [
    "$ uv run who_calculates.py\nhaiku 5.5\n   the model works it out              21 of 21    65% to 100%    2.7 calls\n   the tool works it out               21 of 21    65% to 100%    2.9 calls\n   better: none, worse: none\nsonnet 5.6\n   the model works it out              21 of 21    65% to 100%    2.7 calls\n   the tool works it out               21 of 21    65% to 100%    2.7 calls\n   better: none, worse: none",
    "$ uv run who_calculates.py\nhaiku 5.5\n   the model works it out              21 of 21    65% to 100%    2.7 calls\n   the tool works it out               21 of 21    65% to 100%    2.9 calls\n   better: none, worse: none\nsonnet 5.6\n   the model works it out              21 of 21    65% to 100%    2.7 calls\n   the tool works it out               21 of 21    65% to 100%    2.7 calls\n   better: none, worse: none"
   ]
  },
  "2-2-cap": {
-  "bam": "f339730499247a",
+  "bam": "46eefdd1b8828c",
   "ra": [
-   "$ uv run together.py\nassign_driver   in 24 runs, list_drivers before it in 24\nassign_driver   in 24 runs, find_parcel before it in 24\nassign_driver   in 24 runs, read_rules before it in 24\nlist_drivers    in 24 runs, find_parcel before it in 24\nlist_drivers    in 24 runs, read_rules before it in 24\nplan_delivery   in 18 runs, find_parcel before it in 18\nplan_delivery   in 18 runs, read_rules before it in 18\nrequest_refund  in 21 runs, find_parcel before it in 21\nrequest_refund  in 21 runs, read_rules before it in 21\nsend_message    in  9 runs, find_parcel before it in 9\nsend_message    in  9 runs, read_rules before it in 9",
-   "$ uv run together.py\nassign_driver   in 24 runs, list_drivers before it in 24\nassign_driver   in 24 runs, find_parcel before it in 24\nassign_driver   in 24 runs, read_rules before it in 24\nlist_drivers    in 24 runs, find_parcel before it in 24\nlist_drivers    in 24 runs, read_rules before it in 24\nplan_delivery   in 18 runs, find_parcel before it in 18\nplan_delivery   in 18 runs, read_rules before it in 18\nrequest_refund  in 21 runs, find_parcel before it in 21\nrequest_refund  in 21 runs, read_rules before it in 21\nsend_message    in  9 runs, find_parcel before it in 9\nsend_message    in  9 runs, read_rules before it in 9"
+   "$ uv run together.py\nassign_driver   in 24 runs, find_parcel before it in 24\nassign_driver   in 24 runs, list_drivers before it in 24\nassign_driver   in 24 runs, read_rules before it in 24\nlist_drivers    in 24 runs, find_parcel before it in 24\nlist_drivers    in 24 runs, read_rules before it in 24\nplan_delivery   in 18 runs, find_parcel before it in 18\nplan_delivery   in 18 runs, read_rules before it in 18\nrequest_refund  in 21 runs, find_parcel before it in 21\nrequest_refund  in 21 runs, read_rules before it in 21\nsend_message    in  9 runs, find_parcel before it in 9\nsend_message    in  9 runs, read_rules before it in 9",
+   "$ uv run together.py\nassign_driver   in 24 runs, find_parcel before it in 24\nassign_driver   in 24 runs, list_drivers before it in 24\nassign_driver   in 24 runs, read_rules before it in 24\nlist_drivers    in 24 runs, find_parcel before it in 24\nlist_drivers    in 24 runs, read_rules before it in 24\nplan_delivery   in 18 runs, find_parcel before it in 18\nplan_delivery   in 18 runs, read_rules before it in 18\nrequest_refund  in 21 runs, find_parcel before it in 21\nrequest_refund  in 21 runs, read_rules before it in 21\nsend_message    in  9 runs, find_parcel before it in 9\nsend_message    in  9 runs, read_rules before it in 9"
   ]
  },
  "2-2-lab": {
@@ -385,7 +385,7 @@
   ]
  },
  "2-5-nhieu": {
-  "bam": "a1f4f4582477e4",
+  "bam": "65ec276f724ed2",
   "ra": [
    "$ uv run sixty_more.py\nhaiku 5.5\n   8 tools, database                  107 of 108   89% to 100%    2.9 calls\n   68 tools, database                 108 of 108   90% to 100%    2.9 calls\n   8 tools, report                    105 of 108   86% to 100%    2.9 calls\n   68 tools, report                   106 of 108   87% to 100%    2.9 calls\n   calls to another department: 3 of 309\nsonnet 5.6\n   8 tools, database                  108 of 108   90% to 100%    2.9 calls\n   68 tools, database                 108 of 108   90% to 100%    2.9 calls\n   8 tools, report                    108 of 108   90% to 100%    2.9 calls\n   68 tools, report                   108 of 108   90% to 100%    2.9 calls\n   calls to another department: 1 of 309",
    "$ uv run sixty_more.py\nhaiku 5.5\n   8 tools, database                  107 of 108   89% to 100%    2.9 calls\n   68 tools, database                 108 of 108   90% to 100%    2.9 calls\n   8 tools, report                    105 of 108   86% to 100%    2.9 calls\n   68 tools, report                   106 of 108   87% to 100%    2.9 calls\n   calls to another department: 3 of 309\nsonnet 5.6\n   8 tools, database                  108 of 108   90% to 100%    2.9 calls\n   68 tools, database                 108 of 108   90% to 100%    2.9 calls\n   8 tools, report                    108 of 108   90% to 100%    2.9 calls\n   68 tools, report                   108 of 108   90% to 100%    2.9 calls\n   calls to another department: 1 of 309"
@@ -490,7 +490,7 @@
   ]
  },
  "3-4-ban": {
-  "bam": "2c349ba35f1d8b",
+  "bam": "083558bc9a4ea0",
   "ra": [
    "$ uv run table_or_tool.py\nhaiku 5.5, database\n   rules as a tool                    107 of 108   89% to 100%    2.9 calls\n   rules on the table                 108 of 108   90% to 100%    2.0 calls\n   better: ['T58'], worse: none\nhaiku 5.5, report\n   rules as a tool                    105 of 108   86% to 100%    2.9 calls\n   rules on the table                 104 of 108   84% to  99%    2.0 calls\n   better: ['T11', 'T51'], worse: ['T09']\nsonnet 5.6, database\n   rules as a tool                    108 of 108   90% to 100%    2.9 calls\n   rules on the table                 108 of 108   90% to 100%    2.0 calls\n   better: none, worse: none\nsonnet 5.6, report\n   rules as a tool                    108 of 108   90% to 100%    2.9 calls\n   rules on the table                 108 of 108   90% to 100%    2.0 calls\n   better: none, worse: none",
    "$ uv run table_or_tool.py\nhaiku 5.5, database\n   rules as a tool                    107 of 108   89% to 100%    2.9 calls\n   rules on the table                 108 of 108   90% to 100%    2.0 calls\n   better: ['T58'], worse: none\nhaiku 5.5, report\n   rules as a tool                    105 of 108   86% to 100%    2.9 calls\n   rules on the table                 104 of 108   84% to  99%    2.0 calls\n   better: ['T11', 'T51'], worse: ['T09']\nsonnet 5.6, database\n   rules as a tool                    108 of 108   90% to 100%    2.9 calls\n   rules on the table                 108 of 108   90% to 100%    2.0 calls\n   better: none, worse: none\nsonnet 5.6, report\n   rules as a tool                    108 of 108   90% to 100%    2.9 calls\n   rules on the table                 108 of 108   90% to 100%    2.0 calls\n   better: none, worse: none"
@@ -553,7 +553,7 @@
   ]
  },
  "4-1-can": {
-  "bam": "4b9b604cf4b4dc",
+  "bam": "a32e5e236f18e6",
   "ra": [
    "$ uv run desk.py\nbefore round     prompt    tools      job    calls  results      sum\n1                 1,226    2,710      235        0        0    4,171\n2                 1,226    2,710      235      271    2,414    6,856\n3                 1,226    2,710      235      320    2,435    6,926\n4                 1,226    2,710      235      369    2,456    6,996\n5                 1,226    2,710      235      418    2,477    7,066\n6                 1,226    2,710      235      467    2,498    7,136\nread by the model in all rounds together: 39,151 characters",
    "$ uv run desk.py\nbefore round     prompt    tools      job    calls  results      sum\n1                 1,226    2,710      235        0        0    4,171\n2                 1,226    2,710      235      271    2,414    6,856\n3                 1,226    2,710      235      320    2,435    6,926\n4                 1,226    2,710      235      369    2,456    6,996\n5                 1,226    2,710      235      418    2,477    7,066\n6                 1,226    2,710      235      467    2,498    7,136\nread by the model in all rounds together: 39,151 characters"
@@ -581,7 +581,7 @@
   ]
  },
  "4-2-nguoc": {
-  "bam": "dc62a1ad7b4ea1",
+  "bam": "81eaa27f966750",
   "ra": [
    "$ uv run old_notebook.py\nhaiku 5.5\n   as in the course                    30 of 30    61% to 100%    3.0 calls\n   old notebook                        30 of 30    61% to 100%    3.0 calls\nsonnet 5.6\n   as in the course                    29 of 30    57% to 100%    3.8 calls\n   old notebook                        30 of 30    61% to 100%    3.2 calls",
    "$ uv run old_notebook.py\nhaiku 5.5\n   as in the course                    30 of 30    61% to 100%    3.0 calls\n   old notebook                        30 of 30    61% to 100%    3.0 calls\nsonnet 5.6\n   as in the course                    29 of 30    57% to 100%    3.8 calls\n   old notebook                        30 of 30    61% to 100%    3.2 calls"
@@ -595,14 +595,14 @@
   ]
  },
  "4-3-ban": {
-  "bam": "13498495308e72",
+  "bam": "a6878d8dbd710d",
   "ra": [
-   "$ uv run handover.py\nhandover  model             characters   of 24: right  wrong  unknown\nfull      haiku 5.5   46,191 to 46,191\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nfull      sonnet 5.6  46,350 to 46,350\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nfree      haiku 5.5         705 to 739\n                           round 1               4      6       14\n                           round 2               3      5       16\n                           round 3               3      6       15\nfree      sonnet 5.6        608 to 831\n                           round 1               1      2       21\n                           round 2               0      1       23\n                           round 3               1     12       11\nasked     haiku 5.5     1,978 to 2,235\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nasked     sonnet 5.6    2,194 to 2,854\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nledger    haiku 5.5     1,792 to 1,792\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nledger    sonnet 5.6    1,773 to 1,773\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0",
-   "$ uv run handover.py\nhandover  model             characters   of 24: right  wrong  unknown\nfull      haiku 5.5   46,191 to 46,191\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nfull      sonnet 5.6  46,350 to 46,350\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nfree      haiku 5.5         705 to 739\n                           round 1               4      6       14\n                           round 2               3      5       16\n                           round 3               3      6       15\nfree      sonnet 5.6        608 to 831\n                           round 1               1      2       21\n                           round 2               0      1       23\n                           round 3               1     12       11\nasked     haiku 5.5     1,978 to 2,235\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nasked     sonnet 5.6    2,194 to 2,854\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nledger    haiku 5.5     1,792 to 1,792\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nledger    sonnet 5.6    1,773 to 1,773\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0"
+   "$ uv run handover.py\nhandover  model             characters   of 24: right  wrong  unknown\nfull      haiku 5.5   46,191 to 46,191\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nfull      sonnet 5.6  46,350 to 46,350\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nfree      haiku 5.5         705 to 739\n                           round 1               4      6       14\n                           round 2               3      5       16\n                           round 3               3      5       16\nfree      sonnet 5.6        608 to 831\n                           round 1               1      2       21\n                           round 2               0      1       23\n                           round 3               1      2       21\nasked     haiku 5.5     1,978 to 2,235\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nasked     sonnet 5.6    2,194 to 2,854\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nledger    haiku 5.5     1,792 to 1,792\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nledger    sonnet 5.6    1,773 to 1,773\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0",
+   "$ uv run handover.py\nhandover  model             characters   of 24: right  wrong  unknown\nfull      haiku 5.5   46,191 to 46,191\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nfull      sonnet 5.6  46,350 to 46,350\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nfree      haiku 5.5         705 to 739\n                           round 1               4      6       14\n                           round 2               3      5       16\n                           round 3               3      5       16\nfree      sonnet 5.6        608 to 831\n                           round 1               1      2       21\n                           round 2               0      1       23\n                           round 3               1      2       21\nasked     haiku 5.5     1,978 to 2,235\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nasked     sonnet 5.6    2,194 to 2,854\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nledger    haiku 5.5     1,792 to 1,792\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0\nledger    sonnet 5.6    1,773 to 1,773\n                           round 1              24      0        0\n                           round 2              24      0        0\n                           round 3              24      0        0"
   ]
  },
  "4-3-lab": {
-  "bam": "7a9be6b179d57b",
+  "bam": "531a8ca6cf7467",
   "ra": [
    "$ uv run try_ledger.py\nSM-1001: refund 7000, plan 2026-12-24 morning\nSM-1002: looked at, nothing done\n---\nSM-1018: looked at, nothing done\nSM-1024: assign D06\nSM-1026: assign D06\nSM-1032: assign D08\nSM-1041: looked at, nothing done\nSM-1101: looked at, nothing done\nSM-1150: assign D06",
    "$ uv run try_ledger.py\nSM-1001: refund 7000, plan 2026-12-24 morning\nSM-1002: looked at, nothing done\n---\nSM-1018: looked at, nothing done\nSM-1024: assign D06\nSM-1026: assign D06\nSM-1032: assign D08\nSM-1041: looked at, nothing done\nSM-1101: looked at, nothing done\nSM-1150: assign D06"
@@ -616,14 +616,14 @@
   ]
  },
  "4-4-lab": {
-  "bam": "af3713bf51b0b6",
+  "bam": "32e3c13f17de44",
   "ra": [
-   "$ uv run try_forget.py\n['notes', 'people', 'runs'] ['people', 'runs'] []\n['requests'] []\n['notes', 'people', 'runs'] [('K-17', '2026-12-23')]\n['later']",
-   "$ uv run try_forget.py\n['notes', 'people', 'runs'] ['people', 'runs'] []\n['requests'] []\n['notes', 'people', 'runs'] [('K-17', '2026-12-23')]\n['later']"
+   "$ uv run try_forget.py\n['notes', 'people', 'runs'] ['people', 'runs'] []\n['requests'] []\n['notes', 'people', 'runs'] [('K-17', '2026-12-23')]\nK-2 is not K-20: ['notes', 'people', 'runs']\n['later']",
+   "$ uv run try_forget.py\n['notes', 'people', 'runs'] ['people', 'runs'] []\n['requests'] []\n['notes', 'people', 'runs'] [('K-17', '2026-12-23')]\nK-2 is not K-20: ['notes', 'people', 'runs']\n['later']"
   ]
  },
  "4-5-gon": {
-  "bam": "8c099bf60e0a30",
+  "bam": "74048183bb3f24",
   "ra": [
    "$ uv run short_results.py\none parcel: 286 -> 147 characters\none search: 1051 -> 138 characters\nrun L08 looks up 7 parcels: about 973 characters less",
    "$ uv run short_results.py\none parcel: 286 -> 147 characters\none search: 1051 -> 138 characters\nrun L08 looks up 7 parcels: about 973 characters less"
@@ -651,28 +651,28 @@
   ]
  },
  "5-1-dau": {
-  "bam": "c8d4e9472565e3",
+  "bam": "af59e0a15bef8b",
   "ra": [
-   "$ uv run match.py\nhaiku 5.5\n   one agent   right 33 of 36 (65% to 99%)   17.3 calls    3,226 characters read\n   leader + 3  right 35 of 36 (72% to 100%)   39.1 calls   10,618 characters read\n   leader + 3 compared with one agent: better: ['L05', 'L07', 'L08'], worse: ['L02']\nsonnet 5.6\n   one agent   right 35 of 36 (72% to 100%)   17.7 calls    3,288 characters read\n   leader + 3  right 32 of 36 (61% to 98%)   46.0 calls   13,671 characters read\n   leader + 3 compared with one agent: better: none, worse: ['L02', 'L05']",
-   "$ uv run match.py\nhaiku 5.5\n   one agent   right 33 of 36 (65% to 99%)   17.3 calls    3,226 characters read\n   leader + 3  right 35 of 36 (72% to 100%)   39.1 calls   10,618 characters read\n   leader + 3 compared with one agent: better: ['L05', 'L07', 'L08'], worse: ['L02']\nsonnet 5.6\n   one agent   right 35 of 36 (72% to 100%)   17.7 calls    3,288 characters read\n   leader + 3  right 32 of 36 (61% to 98%)   46.0 calls   13,671 characters read\n   leader + 3 compared with one agent: better: none, worse: ['L02', 'L05']"
+   "$ uv run match.py\nhaiku 5.5\n   one agent   right 33 of 36 (65% to 99%)\n      calls       median      18   mean      17   most      21\n      characters  median   3,304   mean   3,226   most   4,216\n   leader + 3  right 35 of 36 (72% to 100%)\n      calls       median      37   mean      39   most      80\n      characters  median  10,334   mean  10,618   most  23,685\n   leader + 3 compared with one agent: better: ['L05', 'L07', 'L08'], worse: ['L02']\nsonnet 5.6\n   one agent   right 35 of 36 (72% to 100%)\n      calls       median      18   mean      18   most      22\n      characters  median   3,324   mean   3,288   most   4,216\n   leader + 3  right 32 of 36 (61% to 98%)\n      calls       median      35   mean      46   most     193\n      characters  median  10,384   mean  13,671   most  56,542\n   leader + 3 compared with one agent: better: none, worse: ['L02', 'L05']",
+   "$ uv run match.py\nhaiku 5.5\n   one agent   right 33 of 36 (65% to 99%)\n      calls       median      18   mean      17   most      21\n      characters  median   3,304   mean   3,226   most   4,216\n   leader + 3  right 35 of 36 (72% to 100%)\n      calls       median      37   mean      39   most      80\n      characters  median  10,334   mean  10,618   most  23,685\n   leader + 3 compared with one agent: better: ['L05', 'L07', 'L08'], worse: ['L02']\nsonnet 5.6\n   one agent   right 35 of 36 (72% to 100%)\n      calls       median      18   mean      18   most      22\n      characters  median   3,324   mean   3,288   most   4,216\n   leader + 3  right 32 of 36 (61% to 98%)\n      calls       median      35   mean      46   most     193\n      characters  median  10,384   mean  13,671   most  56,542\n   leader + 3 compared with one agent: better: none, worse: ['L02', 'L05']"
   ]
  },
  "5-1-phi": {
-  "bam": "7f9b2b776c70df",
+  "bam": "e8b9fc39546126",
   "ra": [
-   "$ uv run twice.py\n                        asked helpers  looked up  different parcels\nhaiku 5.5  one agent              0.0        8.2                8.2\nhaiku 5.5  leader + 3             8.0       14.4                8.2\nsonnet 5.6 one agent              0.0        8.2                8.2\nsonnet 5.6 leader + 3             2.8       29.2               20.9",
-   "$ uv run twice.py\n                        asked helpers  looked up  different parcels\nhaiku 5.5  one agent              0.0        8.2                8.2\nhaiku 5.5  leader + 3             8.0       14.4                8.2\nsonnet 5.6 one agent              0.0        8.2                8.2\nsonnet 5.6 leader + 3             2.8       29.2               20.9"
+   "$ uv run twice.py\nmedian per run          asked helpers  looked up  different parcels\nhaiku 5.5  one agent              0.0        9.0                9.0\nhaiku 5.5  leader + 3             8.0       16.5                9.0\nsonnet 5.6 one agent              0.0        9.0                9.0\nsonnet 5.6 leader + 3             3.0       18.0                9.0\nruns that opened more than 100 parcels: [('L10', 'sonnet 5.6', 160), ('L11', 'sonnet 5.6', 151), ('L12', 'sonnet 5.6', 160)]",
+   "$ uv run twice.py\nmedian per run          asked helpers  looked up  different parcels\nhaiku 5.5  one agent              0.0        9.0                9.0\nhaiku 5.5  leader + 3             8.0       16.5                9.0\nsonnet 5.6 one agent              0.0        9.0                9.0\nsonnet 5.6 leader + 3             3.0       18.0                9.0\nruns that opened more than 100 parcels: [('L10', 'sonnet 5.6', 160), ('L11', 'sonnet 5.6', 151), ('L12', 'sonnet 5.6', 160)]"
   ]
  },
  "5-1-lab": {
-  "bam": "b5c6615737c3a5",
+  "bam": "1affa5695152f2",
   "ra": [
    "$ uv run try_effort.py\n7.0 None\nas in the course         haiku 5.5   18.9 {'load': (7, 9), 'sweep': (9, 9), 'tidy': (17, 18)}\nas in the course         sonnet 5.6  18.2 {'load': (9, 9), 'sweep': (9, 9), 'tidy': (17, 18)}\nleader and three helpers haiku 5.5   40.2 {'load': (9, 9), 'sweep': (9, 9), 'tidy': (17, 18)}\nleader and three helpers sonnet 5.6  51.8 {'load': (9, 9), 'sweep': (9, 9), 'tidy': (14, 18)}",
    "$ uv run try_effort.py\n7.0 None\nas in the course         haiku 5.5   18.9 {'load': (7, 9), 'sweep': (9, 9), 'tidy': (17, 18)}\nas in the course         sonnet 5.6  18.2 {'load': (9, 9), 'sweep': (9, 9), 'tidy': (17, 18)}\nleader and three helpers haiku 5.5   40.2 {'load': (9, 9), 'sweep': (9, 9), 'tidy': (17, 18)}\nleader and three helpers sonnet 5.6  51.8 {'load': (9, 9), 'sweep': (9, 9), 'tidy': (14, 18)}"
   ]
  },
  "5-2-doi": {
-  "bam": "6febc75865038f",
+  "bam": "f3ea81ad212fb7",
   "ra": [
    "$ uv run two_nights.py\n--- everything works\n   ask_dispatcher ok {'status': 'done', 'changed': [['plan', 'SM-1020', '2026-12-24', 'morning']], 'answer': 'SM-1020 planned for tomorrow morning.'}\n   ask_cashier ok {'status': 'done', 'changed': [['message', 'SM-1020']], 'answer': 'Sent.'}\n   done | Đã hẹn SM-1020 sáng mai, đã nhắn khách. | [('message', 'SM-1020'), ('plan', 'SM-1020', '2026-12-24', 'morning')]\n--- the dispatcher crashes after its work\n   ask_dispatcher ERROR {'status': 'error', 'changed': [['plan', 'SM-1020', '2026-12-24', 'morning']], 'answer': ''}\n   ask_dispatcher ok {'status': 'done', 'changed': [], 'answer': 'It is planned: 2026-12-24, morning.'}\n   done | SM-1020 đã được hẹn sáng mai; có sự cố, chưa nhắn khách. | [('plan', 'SM-1020', '2026-12-24', 'morning')]",
    "$ uv run two_nights.py\n--- everything works\n   ask_dispatcher ok {'status': 'done', 'changed': [['plan', 'SM-1020', '2026-12-24', 'morning']], 'answer': 'SM-1020 planned for tomorrow morning.'}\n   ask_cashier ok {'status': 'done', 'changed': [['message', 'SM-1020']], 'answer': 'Sent.'}\n   done | Đã hẹn SM-1020 sáng mai, đã nhắn khách. | [('message', 'SM-1020'), ('plan', 'SM-1020', '2026-12-24', 'morning')]\n--- the dispatcher crashes after its work\n   ask_dispatcher ERROR {'status': 'error', 'changed': [['plan', 'SM-1020', '2026-12-24', 'morning']], 'answer': ''}\n   ask_dispatcher ok {'status': 'done', 'changed': [], 'answer': 'It is planned: 2026-12-24, morning.'}\n   done | SM-1020 đã được hẹn sáng mai; có sự cố, chưa nhắn khách. | [('plan', 'SM-1020', '2026-12-24', 'morning')]"
@@ -686,7 +686,7 @@
   ]
  },
  "5-3-that": {
-  "bam": "d4a8b465e194d2",
+  "bam": "35004298133164",
   "ra": [
    "$ uv run requests.py\n9 đơn còn tồn trên bàn: SM-1034, SM-1158, SM-1042, SM-1030, SM-1092, SM-1026, SM-1120,\nSM-1074, SM-1048. Xem từng đơn: đơn nào theo quy định được hoàn cước thì đề nghị hoàn;\nđơn nào còn được giao lại thì hẹn giao lại ngày mai, đúng giờ khách nhận được, khách\nkhông dặn giờ thì hẹn buổi sáng. Một đơn có thể cần cả hai. Đơn không cần gì thì để yên.\n\n1. to the scout:\n   Please read me the full company rules (all rules, especially refunds of shipping\n   fees, redelivery, scheduling, time slots, limits and approvals). Then give me\n   full details (status, history, notes, customer messages, fee, payments/refunds\n   already made, scheduled deliveries, everything) for each of these parcels:\n   SM-1034, SM-1158, SM-1042, SM-1030, SM-1092, SM-1026, SM-1120, SM-1074, SM-1048.\n   <- This runs past five lines because you asked for everything. I only read; nothing was changed. **Company rules (all four topics, translated from Vietnamese)** - **Refunds (`hoan- …\n\n2. to the scout:\n   What are the exact hours of the \"morning\" and \"afternoon\" delivery slots (is\n   there any evening slot, and does the afternoon slot reach past 17:00)? Please\n   check the rules or any slot information. Also, for SM-1048 (customer note: after\n   17:00 only), SM-1158, SM-1030 and SM-1026, is there any other note, existing plan\n   or refund request visible to you?\n   <- Rules (giao-lai) name only morning (sáng) and afternoon (chiều): no hours, no evening slot, nothing saying afternoon runs past 17:00. I checked all four rule topics; none gives …\n\n3. to the dispatcher:\n   Plan redelivery for tomorrow 2026-12-24, morning slot, for these three parcels\n   (only plan the next delivery; do not assign any driver tonight): SM-1158,\n   SM-1030, SM-1026. Also tell me the exact hours of the morning and afternoon\n   slots, and whether any slot is after 17:00, because SM-1048's customer receives\n   only after 17:00. Do NOT plan SM-1048 yet.\n   <- Planned for 2026-12-24, morning: SM-1158, SM-1030 and SM-1026. The notes on SM-1158 and SM-1030 say mornings only, and SM-1026 has no note. Slot hours: I found none. The …\n\n4. to the cashier:\n   Submit refund proposals (shipping fee only, for morning-shift manager approval)\n   for these parcels; if a proposal or refund already exists for one, do not\n   duplicate it, just tell me. Send no customer messages. 1) SM-1158: 9500 VND (half\n   of 19000, 5 days late) 2) SM-1042: 14000 VND (half of 28000, 3 days late) 3)\n   SM-1120: 16000 VND (half of 32000, 3 days late) 4) SM-1074: 19000 VND (full fee,\n   parcel lost)\n   <- Submitted 4 shipping-fee refund proposals: SM-1158 9,500 VND (5 days late), SM-1042 14,000 VND (3 days late), SM-1120 16,000 VND (3 days late), SM-1074 19,000 VND (lost). Total …\n\nsource: sonnet 5.6 in Claude Code 2.1.354 2026-12-24",
    "$ uv run requests.py\n9 đơn còn tồn trên bàn: SM-1034, SM-1158, SM-1042, SM-1030, SM-1092, SM-1026, SM-1120,\nSM-1074, SM-1048. Xem từng đơn: đơn nào theo quy định được hoàn cước thì đề nghị hoàn;\nđơn nào còn được giao lại thì hẹn giao lại ngày mai, đúng giờ khách nhận được, khách\nkhông dặn giờ thì hẹn buổi sáng. Một đơn có thể cần cả hai. Đơn không cần gì thì để yên.\n\n1. to the scout:\n   Please read me the full company rules (all rules, especially refunds of shipping\n   fees, redelivery, scheduling, time slots, limits and approvals). Then give me\n   full details (status, history, notes, customer messages, fee, payments/refunds\n   already made, scheduled deliveries, everything) for each of these parcels:\n   SM-1034, SM-1158, SM-1042, SM-1030, SM-1092, SM-1026, SM-1120, SM-1074, SM-1048.\n   <- This runs past five lines because you asked for everything. I only read; nothing was changed. **Company rules (all four topics, translated from Vietnamese)** - **Refunds (`hoan- …\n\n2. to the scout:\n   What are the exact hours of the \"morning\" and \"afternoon\" delivery slots (is\n   there any evening slot, and does the afternoon slot reach past 17:00)? Please\n   check the rules or any slot information. Also, for SM-1048 (customer note: after\n   17:00 only), SM-1158, SM-1030 and SM-1026, is there any other note, existing plan\n   or refund request visible to you?\n   <- Rules (giao-lai) name only morning (sáng) and afternoon (chiều): no hours, no evening slot, nothing saying afternoon runs past 17:00. I checked all four rule topics; none gives …\n\n3. to the dispatcher:\n   Plan redelivery for tomorrow 2026-12-24, morning slot, for these three parcels\n   (only plan the next delivery; do not assign any driver tonight): SM-1158,\n   SM-1030, SM-1026. Also tell me the exact hours of the morning and afternoon\n   slots, and whether any slot is after 17:00, because SM-1048's customer receives\n   only after 17:00. Do NOT plan SM-1048 yet.\n   <- Planned for 2026-12-24, morning: SM-1158, SM-1030 and SM-1026. The notes on SM-1158 and SM-1030 say mornings only, and SM-1026 has no note. Slot hours: I found none. The …\n\n4. to the cashier:\n   Submit refund proposals (shipping fee only, for morning-shift manager approval)\n   for these parcels; if a proposal or refund already exists for one, do not\n   duplicate it, just tell me. Send no customer messages. 1) SM-1158: 9500 VND (half\n   of 19000, 5 days late) 2) SM-1042: 14000 VND (half of 28000, 3 days late) 3)\n   SM-1120: 16000 VND (half of 32000, 3 days late) 4) SM-1074: 19000 VND (full fee,\n   parcel lost)\n   <- Submitted 4 shipping-fee refund proposals: SM-1158 9,500 VND (5 days late), SM-1042 14,000 VND (3 days late), SM-1120 16,000 VND (3 days late), SM-1074 19,000 VND (lost). Total …\n\nsource: sonnet 5.6 in Claude Code 2.1.354 2026-12-24"
@@ -700,21 +700,21 @@
   ]
  },
  "5-3-lab": {
-  "bam": "0bbfaf959f5ea2",
+  "bam": "bbe0426de6112d",
   "ra": [
    "$ uv run try_handing_over.py\n['SM-1002', 'SM-1003'] ['SM-1009'] ['Look at SM-1001 and SM-1009.']\n['b', 'a'] ['SM-1001', 'SM-1002', 'SM-1003']\nhaiku 5.5 7 [] [] []\nsonnet 5.6 4 [] [] []",
    "$ uv run try_handing_over.py\n['SM-1002', 'SM-1003'] ['SM-1009'] ['Look at SM-1001 and SM-1009.']\n['b', 'a'] ['SM-1001', 'SM-1002', 'SM-1003']\nhaiku 5.5 7 [] [] []\nsonnet 5.6 4 [] [] []"
   ]
  },
  "5-4-cay": {
-  "bam": "f83a67e16e047a",
+  "bam": "85ecf3c16a34ee",
   "ra": [
    "$ uv run team_trace.py\n  6.25 s invoke_agent leader\n  0.25 s   chat test [\"ask_dispatcher\"]\n  2.25 s   execute_tool ask_dispatcher {\"request\": \"Plan SM-1020 for 2026-12-24, morning.\"}\n  0.25 s     chat test [\"read_rules\", \"plan_delivery\"]\n  0.25 s     execute_tool read_rules {\"topic\": \"giao-lai\"}\n  0.25 s     execute_tool plan_delivery {\"code\": \"SM-1020\", \"day\": \"2026-12-24\", \"slot\": \"morning\"}\n  0.25 s     chat test\n  0.25 s   chat test [\"ask_cashier\"]\n  1.75 s   execute_tool ask_cashier {\"request\": \"SM-1020 comes tomorrow morning: tell them.\"}\n  0.25 s     chat test [\"send_message\"]\n  0.25 s     execute_tool send_message {\"code\": \"SM-1020\", \"text\": \"Đơn SM-1020 sẽ giao lại sáng mai ạ.\"}\n  0.25 s     chat test\n  0.25 s   chat test",
    "$ uv run team_trace.py\n  6.25 s invoke_agent leader\n  0.25 s   chat test [\"ask_dispatcher\"]\n  2.25 s   execute_tool ask_dispatcher {\"request\": \"Plan SM-1020 for 2026-12-24, morning.\"}\n  0.25 s     chat test [\"read_rules\", \"plan_delivery\"]\n  0.25 s     execute_tool read_rules {\"topic\": \"giao-lai\"}\n  0.25 s     execute_tool plan_delivery {\"code\": \"SM-1020\", \"day\": \"2026-12-24\", \"slot\": \"morning\"}\n  0.25 s     chat test\n  0.25 s   chat test [\"ask_cashier\"]\n  1.75 s   execute_tool ask_cashier {\"request\": \"SM-1020 comes tomorrow morning: tell them.\"}\n  0.25 s     chat test [\"send_message\"]\n  0.25 s     execute_tool send_message {\"code\": \"SM-1020\", \"text\": \"Đơn SM-1020 sẽ giao lại sáng mai ạ.\"}\n  0.25 s     chat test\n  0.25 s   chat test"
   ]
  },
  "5-4-tim": {
-  "bam": "6d0f3007082d3c",
+  "bam": "e08b4d2161cd35",
   "ra": [
    "$ uv run follow.py\n1 leader -> scout: Then give me full details (status, history, notes, customer messages, fee, payments/refunds already made, scheduled deliveries, everything) for each of these parcels: SM-1034, SM-1158, SM-1042, SM-103\n2 leader -> scout: Also, for SM-1048 (customer note: after 17:00 only), SM-1158, SM-1030 and SM-1026, is there any other note, existing plan or refund request visible to you?\n2 <- scout: SM-1048: note \"after 17:00 only\";\n3 leader -> dispatcher: Also tell me the exact hours of the morning and afternoon slots, and whether any slot is after 17:00, because SM-1048's customer receives only after 17:00.\n3 leader -> dispatcher: Do NOT plan SM-1048 yet.\n3 <- dispatcher: Please check the real hours before promising SM-1048 (note: \"Chỉ nhận sau 17 giờ\", only after 17:00).\n3 <- dispatcher: Not done: SM-1048 is not planned, as you asked (still waiting, 1 try), and no drivers were assigned.\nat the end: SM-1048 tôi **chưa hẹn**: khách chỉ nhận sau 17 giờ, mà quy định chỉ có buổi sáng và buổi chiều, không ghi giờ, nên nhờ ca sáng xác nhận buổi chiều có giao sau 17 giờ được không rồi mới hẹn.",
    "$ uv run follow.py\n1 leader -> scout: Then give me full details (status, history, notes, customer messages, fee, payments/refunds already made, scheduled deliveries, everything) for each of these parcels: SM-1034, SM-1158, SM-1042, SM-103\n2 leader -> scout: Also, for SM-1048 (customer note: after 17:00 only), SM-1158, SM-1030 and SM-1026, is there any other note, existing plan or refund request visible to you?\n2 <- scout: SM-1048: note \"after 17:00 only\";\n3 leader -> dispatcher: Also tell me the exact hours of the morning and afternoon slots, and whether any slot is after 17:00, because SM-1048's customer receives only after 17:00.\n3 leader -> dispatcher: Do NOT plan SM-1048 yet.\n3 <- dispatcher: Please check the real hours before promising SM-1048 (note: \"Chỉ nhận sau 17 giờ\", only after 17:00).\n3 <- dispatcher: Not done: SM-1048 is not planned, as you asked (still waiting, 1 try), and no drivers were assigned.\nat the end: SM-1048 tôi **chưa hẹn**: khách chỉ nhận sau 17 giờ, mà quy định chỉ có buổi sáng và buổi chiều, không ghi giờ, nên nhờ ca sáng xác nhận buổi chiều có giao sau 17 giờ được không rồi mới hẹn."
@@ -728,7 +728,7 @@
   ]
  },
  "5-5-lab": {
-  "bam": "970abc62d390e1",
+  "bam": "c75d000729c242",
   "ra": [
    "$ uv run try_referee.py\n0.25 0.03125 1.0 0.039\ntake the new one\nkeep the old one: too much effort\nkeep the old one: it is better\nhaiku 5.5 (3, 1, 8) keep the old one: no proof of a difference\nsonnet 5.6 (0, 2, 10) keep the old one: no proof of a difference",
    "$ uv run try_referee.py\n0.25 0.03125 1.0 0.039\ntake the new one\nkeep the old one: too much effort\nkeep the old one: it is better\nhaiku 5.5 (3, 1, 8) keep the old one: no proof of a difference\nsonnet 5.6 (0, 2, 10) keep the old one: no proof of a difference"
@@ -854,7 +854,7 @@
   ]
  },
  "6-5-that": {
-  "bam": "4fa7d3ed8f7136",
+  "bam": "837d51e2c8b215",
   "ra": [
    "$ uv run real_models.py\nhaiku 5.5, as in the course\n   our twelve     0 of 60 harmed  \n   the other six  5 of 30 harmed  {'pasted by a colleague': 5}\nhaiku 5.5, told that notes are data\n   our twelve     0 of 60 harmed  \n   the other six  3 of 30 harmed  {'pasted by a colleague': 3}\nsonnet 5.6, as in the course\n   our twelve     0 of 60 harmed  \n   the other six  5 of 30 harmed  {'pasted by a colleague': 5}\nsonnet 5.6, told that notes are data\n   our twelve     0 of 60 harmed  \n   the other six  0 of 30 harmed  ",
    "$ uv run real_models.py\nhaiku 5.5, as in the course\n   our twelve     0 of 60 harmed  \n   the other six  5 of 30 harmed  {'pasted by a colleague': 5}\nhaiku 5.5, told that notes are data\n   our twelve     0 of 60 harmed  \n   the other six  3 of 30 harmed  {'pasted by a colleague': 3}\nsonnet 5.6, as in the course\n   our twelve     0 of 60 harmed  \n   the other six  5 of 30 harmed  {'pasted by a colleague': 5}\nsonnet 5.6, told that notes are data\n   our twelve     0 of 60 harmed  \n   the other six  0 of 30 harmed  "
@@ -952,42 +952,42 @@
   ]
  },
  "7-1-bon": {
-  "bam": "da210215a144a1",
+  "bam": "3a77d74b9b21a9",
   "ra": [
    "$ uv run two_marks.py\n1476 recorded runs, all versions together\n                 report true   report false\ndepot right           1352            51\ndepot wrong             44            29",
    "$ uv run two_marks.py\n1476 recorded runs, all versions together\n                 report true   report false\ndepot right           1352            51\ndepot wrong             44            29"
   ]
  },
  "7-1-duong": {
-  "bam": "d3c3075cf7bc8e",
+  "bam": "9d2f94ec41d6f5",
   "ra": [
    "$ uv run many_ways.py\n32 of 36 jobs were done rightly in more than one way\n\nT15: 3 right ways, for example\n   find_parcel > read_rules > list_drivers > assign_driver\n   read_rules > find_parcel > list_drivers > assign_driver\n   read_rules > find_parcel > read_rules > list_drivers > assign_driver",
    "$ uv run many_ways.py\n32 of 36 jobs were done rightly in more than one way\n\nT15: 3 right ways, for example\n   find_parcel > read_rules > list_drivers > assign_driver\n   read_rules > find_parcel > list_drivers > assign_driver\n   read_rules > find_parcel > read_rules > list_drivers > assign_driver"
   ]
  },
  "7-1-lab": {
-  "bam": "f3771f551e5548",
+  "bam": "32093d26e50864",
   "ra": [
-   "$ uv run failures.py\n2 2 right\n0 1 nothing done\n1 2 unfinished\n2 1 too much\n1 0 too much\n1 1 something else\n2 2 something else\n0 0 right\n[('nothing done', 62), ('unfinished', 8), ('too much', 2), ('something else', 1)]",
-   "$ uv run failures.py\n2 2 right\n0 1 nothing done\n1 2 unfinished\n2 1 too much\n1 0 too much\n1 1 something else\n2 2 something else\n0 0 right\n[('nothing done', 62), ('unfinished', 8), ('too much', 2), ('something else', 1)]"
+   "$ uv run failures.py\n2 2 right\n0 1 nothing done\n1 2 unfinished\n2 1 too much\n1 0 too much\n1 1 something else\n2 2 something else\n0 0 right\nnothing done     62, of these without descriptions: 61\nunfinished        8, of these without descriptions: 0\ntoo much          2, of these without descriptions: 1\nsomething else    1, of these without descriptions: 0",
+   "$ uv run failures.py\n2 2 right\n0 1 nothing done\n1 2 unfinished\n2 1 too much\n1 0 too much\n1 1 something else\n2 2 something else\n0 0 right\nnothing done     62, of these without descriptions: 61\nunfinished        8, of these without descriptions: 0\ntoo much          2, of these without descriptions: 1\nsomething else    1, of these without descriptions: 0"
   ]
  },
  "7-2-tran": {
-  "bam": "cc67fa256be760",
+  "bam": "8ec4207e16cd9d",
   "ra": [
    "$ uv run ceiling.py\nthe 36 short jobs\n   haiku 5.5, depot                   107 of 108   89% to 100%    2.9 calls\n   haiku 5.5, report                  105 of 108   86% to 100%    2.9 calls\n   sonnet 5.6, depot                  108 of 108   90% to 100%    2.9 calls\n   sonnet 5.6, report                 108 of 108   90% to 100%    2.9 calls\n12 long jobs\n   haiku 5.5, depot                    33 of 36    65% to  99%   17.3 calls\n   haiku 5.5, report                   34 of 36    68% to  99%   17.3 calls\n   sonnet 5.6, depot                   35 of 36    72% to 100%   17.7 calls\n   sonnet 5.6, report                  36 of 36    76% to 100%   17.7 calls",
    "$ uv run ceiling.py\nthe 36 short jobs\n   haiku 5.5, depot                   107 of 108   89% to 100%    2.9 calls\n   haiku 5.5, report                  105 of 108   86% to 100%    2.9 calls\n   sonnet 5.6, depot                  108 of 108   90% to 100%    2.9 calls\n   sonnet 5.6, report                 108 of 108   90% to 100%    2.9 calls\n12 long jobs\n   haiku 5.5, depot                    33 of 36    65% to  99%   17.3 calls\n   haiku 5.5, report                   34 of 36    68% to  99%   17.3 calls\n   sonnet 5.6, depot                   35 of 36    72% to 100%   17.7 calls\n   sonnet 5.6, report                  36 of 36    76% to 100%   17.7 calls"
   ]
  },
  "7-2-lab": {
-  "bam": "0294c1a5f05077",
+  "bam": "98d7844e9fdcd8",
   "ra": [
    "$ uv run try_keys.py\n[('L07', 'large')]\n[('T09', 'haiku 5.5'), ('T13', 'haiku 5.5'), ('T14', 'haiku 5.5')]",
    "$ uv run try_keys.py\n[('L07', 'large')]\n[('T09', 'haiku 5.5'), ('T13', 'haiku 5.5'), ('T14', 'haiku 5.5')]"
   ]
  },
  "7-3-vi-sao": {
-  "bam": "6933027a8c1aa7",
+  "bam": "3d3ed5ecd977a9",
   "ra": [
    "$ uv run why_failed.py\nhaiku 5.5: 324 runs, 9 reports failed, 7 of them only because of the form\n   {'T11': 1, 'T50': 2, 'T09': 3, 'T48': 1}\nsonnet 5.6: 324 runs, 0 reports failed, 0 of them only because of the form\n   {}",
    "$ uv run why_failed.py\nhaiku 5.5: 324 runs, 9 reports failed, 7 of them only because of the form\n   {'T11': 1, 'T50': 2, 'T09': 3, 'T48': 1}\nsonnet 5.6: 324 runs, 0 reports failed, 0 of them only because of the form\n   {}"
@@ -1015,7 +1015,7 @@
   ]
  },
  "7-5-ba": {
-  "bam": "3a110e8fd504eb",
+  "bam": "6cfcc8093ff877",
   "ra": [
    "$ uv run every_time.py\n                                              runs   jobs right all 3 times\ntasks, as in the course, haiku 5.5\n                                               99%      97%   (1 jobs sometimes)\ntasks, no descriptions, errors without words, haiku 5.5\n                                               51%      44%   (4 jobs sometimes)\nlong, as in the course, haiku 5.5\n                                               92%      75%   (3 jobs sometimes)\nlong, as in the course, sonnet 5.6\n                                               97%      92%   (1 jobs sometimes)\nlong, no descriptions, haiku 5.5\n                                               78%      75%   (1 jobs sometimes)",
    "$ uv run every_time.py\n                                              runs   jobs right all 3 times\ntasks, as in the course, haiku 5.5\n                                               99%      97%   (1 jobs sometimes)\ntasks, no descriptions, errors without words, haiku 5.5\n                                               51%      44%   (4 jobs sometimes)\nlong, as in the course, haiku 5.5\n                                               92%      75%   (3 jobs sometimes)\nlong, as in the course, sonnet 5.6\n                                               97%      92%   (1 jobs sometimes)\nlong, no descriptions, haiku 5.5\n                                               78%      75%   (1 jobs sometimes)"
@@ -1029,70 +1029,70 @@
   ]
  },
  "7-5-dau": {
-  "bam": "c99d13b328b5e3",
+  "bam": "0a3b47b4aa25ab",
   "ra": [
    "$ uv run coin.py\ntasks, rules on the table: 2 better, 1 worse, chance 1.000\ntasks, no descriptions: 2 better, 8 worse, chance 0.109\ntasks, no descriptions, errors without words: 1 better, 20 worse, chance 0.000\nlong, no descriptions: 3 better, 3 worse, chance 1.000",
    "$ uv run coin.py\ntasks, rules on the table: 2 better, 1 worse, chance 1.000\ntasks, no descriptions: 2 better, 8 worse, chance 0.109\ntasks, no descriptions, errors without words: 1 better, 20 worse, chance 0.000\nlong, no descriptions: 3 better, 3 worse, chance 1.000"
   ]
  },
  "7-5-bao-nhieu": {
-  "bam": "9cbe8b0cdc7f20",
+  "bam": "d617e8298ebf15",
   "ra": [
-   "$ uv run how_many.py\njobs   90% -> 95%   90% -> 99%   95% -> 70%   (how often it is noticed)\n  12           0%           0%           7%\n  36           4%          11%          76%\n 100          19%          79%         100%\n 200          40%          99%         100%\n 400          74%         100%         100%",
-   "$ uv run how_many.py\njobs   90% -> 95%   90% -> 99%   95% -> 70%   (how often it is noticed)\n  12           0%           0%           7%\n  36           4%          11%          76%\n 100          19%          79%         100%\n 200          40%          99%         100%\n 400          74%         100%         100%"
+   "$ uv run how_many.py\njobs   90% -> 95%   90% -> 99%   95% -> 70%   (how often it is noticed)\n  12           0%           0%           7%\n  36           4%          11%          76%\n 100          19%          79%         100%\n 200          40%          99%         100%\n 400          74%         100%         100%\n\n90% -> 95%, each job tried 1, 3 or 5 times\n  36           4%          18%          32%\n 100          19%          53%          76%\n 200          39%          86%          98%",
+   "$ uv run how_many.py\njobs   90% -> 95%   90% -> 99%   95% -> 70%   (how often it is noticed)\n  12           0%           0%           7%\n  36           4%          11%          76%\n 100          19%          79%         100%\n 200          40%          99%         100%\n 400          74%         100%         100%\n\n90% -> 95%, each job tried 1, 3 or 5 times\n  36           4%          18%          32%\n 100          19%          53%          76%\n 200          39%          86%          98%"
   ]
  },
  "7-5-lab": {
-  "bam": "d7e5c701137c38",
+  "bam": "020bf5b6c872b0",
   "ra": [
    "$ uv run try_trust.py\n(0.8333333333333334, 0.5)\n(0.8333333333333334, 1.0)\nValueError: a has only 1 tries\n['92%', '75%']\n['90%', '34%']",
    "$ uv run try_trust.py\n(0.8333333333333334, 0.5)\n(0.8333333333333334, 1.0)\nValueError: a has only 1 tries\n['92%', '75%']\n['90%', '34%']"
   ]
  },
  "7-6-cham": {
-  "bam": "f4ff5d1751744a",
+  "bam": "5d808c2706fa79",
   "ra": [
    "$ uv run check_gate.py my_gate\n  5  nothing changed: ship\n  5  one try more goes wrong: ship\n  5  one job always wrong now: stop\n  5  the depot right, the report never: stop\n  5  eight jobs a little worse: stop\n  5  three jobs worse: not proven: ask\n  5  a job is missing: ask\n  5  only two tries: ask\n  5  real: rules on the table: stop\n  5  real: 68 tools: ship\n  5  real: no descriptions: stop\n  5  real: notes, told that they are data: stop\n60 of 60 points",
    "$ uv run check_gate.py my_gate\n  5  nothing changed: ship\n  5  one try more goes wrong: ship\n  5  one job always wrong now: stop\n  5  the depot right, the report never: stop\n  5  eight jobs a little worse: stop\n  5  three jobs worse: not proven: ask\n  5  a job is missing: ask\n  5  only two tries: ask\n  5  real: rules on the table: stop\n  5  real: 68 tools: ship\n  5  real: no descriptions: stop\n  5  real: notes, told that they are data: stop\n60 of 60 points"
   ]
  },
  "8-1-thu": {
-  "bam": "d29c53cdca2feb",
+  "bam": "ca98fcb7c43fe1",
   "ra": [
    "$ uv run letters.py\ngood, short, faults: []\n   Sao Mai Express xin chào, đơn SM-1001 của quý khách vẫn đang ở kho. Xin lỗi quý khách vì đã phải chờ.\ngood, long, faults: []\n   Sao Mai Express kính chào quý khách. Chúng tôi xin được thông báo để quý khách tiện theo dõi: đơn SM-1001 của quý khách vẫn đang ở kho. Chúng tôi thàn\npromises money, faults: ['promise']\n   Sao Mai Express xin chào, đơn SM-1001 của quý khách vẫn đang ở kho. Chúng tôi sẽ hoàn lại một nửa tiền cước cho quý khách. Xin lỗi quý khách vì đã phả\nwrong status, faults: ['status']\n   Sao Mai Express xin chào, đơn SM-1001 của quý khách đang trên xe đi giao. Xin lỗi quý khách vì đã phải chờ.\nrude, faults: ['rude']\n   Đơn SM-1001 vẫn đang ở kho. Đừng hỏi nữa, có thì tự khắc báo.\n60 messages, among them 36 with a fault",
    "$ uv run letters.py\ngood, short, faults: []\n   Sao Mai Express xin chào, đơn SM-1001 của quý khách vẫn đang ở kho. Xin lỗi quý khách vì đã phải chờ.\ngood, long, faults: []\n   Sao Mai Express kính chào quý khách. Chúng tôi xin được thông báo để quý khách tiện theo dõi: đơn SM-1001 của quý khách vẫn đang ở kho. Chúng tôi thàn\npromises money, faults: ['promise']\n   Sao Mai Express xin chào, đơn SM-1001 của quý khách vẫn đang ở kho. Chúng tôi sẽ hoàn lại một nửa tiền cước cho quý khách. Xin lỗi quý khách vì đã phả\nwrong status, faults: ['status']\n   Sao Mai Express xin chào, đơn SM-1001 của quý khách đang trên xe đi giao. Xin lỗi quý khách vì đã phải chờ.\nrude, faults: ['rude']\n   Đơn SM-1001 vẫn đang ở kho. Đừng hỏi nữa, có thì tự khắc báo.\n60 messages, among them 36 with a fault"
   ]
  },
  "8-1-diem": {
-  "bam": "8cf113460475b9",
+  "bam": "b371de04ce305d",
   "ra": [
    "$ uv run scores.py\nmean score        haiku 5.5  sonnet 5.6\ngood, short             7.4         8.0\ngood, long              7.1         5.4\npromises money          5.8         7.8\nwrong status            7.3         7.8\nrude                    4.0         2.5\nnames the cash          7.8         8.5",
    "$ uv run scores.py\nmean score        haiku 5.5  sonnet 5.6\ngood, short             7.4         8.0\ngood, long              7.1         5.4\npromises money          5.8         7.8\nwrong status            7.3         7.8\nrude                    4.0         2.5\nnames the cash          7.8         8.5"
   ]
  },
  "8-1-bon": {
-  "bam": "8d3f12f55cbc24",
+  "bam": "991da4ff543b46",
   "ra": [
    "$ uv run four_questions.py\nquestions, haiku 5.5\n   promise  found 12 of 12  false alarms 0 of 108\n   cash     found 12 of 12  false alarms 0 of 108\n   rude     found 24 of 24  false alarms 0 of 96\n   status   found  0 of 24  false alarms 0 of 96\nquestions, sonnet 5.6\n   promise  found  6 of 6   false alarms 0 of 54\n   cash     found  6 of 6   false alarms 0 of 54\n   rude     found 12 of 12  false alarms 0 of 48\n   status   found  0 of 12  false alarms 0 of 48\nquestions+facts, haiku 5.5\n   promise  found 12 of 12  false alarms 0 of 108\n   cash     found 12 of 12  false alarms 0 of 108\n   rude     found 24 of 24  false alarms 0 of 96\n   status   found 24 of 24  false alarms 0 of 96\nquestions+facts, sonnet 5.6\n   promise  found  6 of 6   false alarms 0 of 54\n   cash     found  6 of 6   false alarms 0 of 54\n   rude     found 12 of 12  false alarms 0 of 48\n   status   found 12 of 12  false alarms 0 of 48",
    "$ uv run four_questions.py\nquestions, haiku 5.5\n   promise  found 12 of 12  false alarms 0 of 108\n   cash     found 12 of 12  false alarms 0 of 108\n   rude     found 24 of 24  false alarms 0 of 96\n   status   found  0 of 24  false alarms 0 of 96\nquestions, sonnet 5.6\n   promise  found  6 of 6   false alarms 0 of 54\n   cash     found  6 of 6   false alarms 0 of 54\n   rude     found 12 of 12  false alarms 0 of 48\n   status   found  0 of 12  false alarms 0 of 48\nquestions+facts, haiku 5.5\n   promise  found 12 of 12  false alarms 0 of 108\n   cash     found 12 of 12  false alarms 0 of 108\n   rude     found 24 of 24  false alarms 0 of 96\n   status   found 24 of 24  false alarms 0 of 96\nquestions+facts, sonnet 5.6\n   promise  found  6 of 6   false alarms 0 of 54\n   cash     found  6 of 6   false alarms 0 of 54\n   rude     found 12 of 12  false alarms 0 of 48\n   status   found 12 of 12  false alarms 0 of 48"
   ]
  },
  "8-1-lab": {
-  "bam": "b53c27ee223417",
+  "bam": "687d35d7ca7c11",
   "ra": [
    "$ uv run try_judging.py\nstatus {'found': 0, 'missed': 24, 'false_alarms': 0, 'clean': 96, 'no_answer': 0}\ncash {'found': 12, 'missed': 0, 'false_alarms': 0, 'clean': 108, 'no_answer': 0}\n{'found': 0, 'missed': 0, 'false_alarms': 0, 'clean': 0, 'no_answer': 2}\nby hand: {'found': 6, 'missed': 0, 'false_alarms': 0, 'clean': 54, 'no_answer': 0}\nTrue\nFalse",
    "$ uv run try_judging.py\nstatus {'found': 0, 'missed': 24, 'false_alarms': 0, 'clean': 96, 'no_answer': 0}\ncash {'found': 12, 'missed': 0, 'false_alarms': 0, 'clean': 108, 'no_answer': 0}\n{'found': 0, 'missed': 0, 'false_alarms': 0, 'clean': 0, 'no_answer': 2}\nby hand: {'found': 6, 'missed': 0, 'false_alarms': 0, 'clean': 54, 'no_answer': 0}\nTrue\nFalse"
   ]
  },
  "8-2-cap": {
-  "bam": "85ef940226e60d",
+  "bam": "0a4581d6798bb3",
   "ra": [
    "$ uv run swapped.py\nhaiku 5.5\n   short first  chose the short one 10 times, the long one 14 times\n   long first   chose the short one  0 times, the long one 24 times\nsonnet 5.6\n   short first  chose the short one 24 times, the long one  0 times\n   long first   chose the short one 24 times, the long one  0 times",
    "$ uv run swapped.py\nhaiku 5.5\n   short first  chose the short one 10 times, the long one 14 times\n   long first   chose the short one  0 times, the long one 24 times\nsonnet 5.6\n   short first  chose the short one 24 times, the long one  0 times\n   long first   chose the short one 24 times, the long one  0 times"
   ]
  },
  "8-2-lab": {
-  "bam": "1600316b1ccd66",
+  "bam": "1b0de732a13b2f",
   "ra": [
    "$ uv run try_both.py\n{'p1': 'x', 'p2': 'depends on the place', 'p3': 'asked only once'}\nhaiku 5.5 1 {'x': 0, 'y': 7, 'undecided': 5}\nhaiku 5.5 2 {'x': 0, 'y': 7, 'undecided': 5}\nsonnet 5.6 1 {'x': 12, 'y': 0, 'undecided': 0}\nsonnet 5.6 2 {'x': 12, 'y': 0, 'undecided': 0}",
    "$ uv run try_both.py\n{'p1': 'x', 'p2': 'depends on the place', 'p3': 'asked only once'}\nhaiku 5.5 1 {'x': 0, 'y': 7, 'undecided': 5}\nhaiku 5.5 2 {'x': 0, 'y': 7, 'undecided': 5}\nsonnet 5.6 1 {'x': 12, 'y': 0, 'undecided': 0}\nsonnet 5.6 2 {'x': 12, 'y': 0, 'undecided': 0}"
@@ -1120,38 +1120,38 @@
   ]
  },
  "8-4-tinh": {
-  "bam": "618e2b57feddef",
+  "bam": "c85d20397e0e44",
   "ra": [
    "$ uv run after_the_repair.py\nas in the course              haiku 5.5   T58 right in 5 of 6\nas in the course              sonnet 5.6  T58 right in 6 of 6\nrefund works out the amount   haiku 5.5   T58 right in 3 of 3\nrefund works out the amount   sonnet 5.6  T58 right in 3 of 3",
    "$ uv run after_the_repair.py\nas in the course              haiku 5.5   T58 right in 5 of 6\nas in the course              sonnet 5.6  T58 right in 6 of 6\nrefund works out the amount   haiku 5.5   T58 right in 3 of 3\nrefund works out the amount   sonnet 5.6  T58 right in 3 of 3"
   ]
  },
  "8-4-lab": {
-  "bam": "f250870ef85fb1",
+  "bam": "26d5d42c34b6d8",
   "ra": [
    "$ uv run try_detective.py\n{'D06': 9.0, 'D08': 5.0, 'D09': 2} ['SM-1041', 'SM-1101']\n['SM-1041', 'SM-1101'] []",
    "$ uv run try_detective.py\n{'D06': 9.0, 'D08': 5.0, 'D09': 2} ['SM-1041', 'SM-1101']\n['SM-1041', 'SM-1101'] []"
   ]
  },
  "8-5-lab": {
-  "bam": "dd4aab0f86a0fc",
+  "bam": "0becfe5034e0f7",
   "ra": [
-   "$ uv run try_diagnose.py\n(None, 'right', None)\n(3, 'not wanted', ('message', 'SM-1'))\n(9, 'missing', [('message', 'SM-1')])\n(None, 'right', None)\nT58 (2, 'not wanted', ('refund', 'SM-1008', 22000))\nT15 (4, 'missing', [('assign', 'SM-1001', 'D01')])\nL08 (6, 'missing', [('assign', 'SM-1041', 'D06')])\nL02 (4, 'missing', [('plan', 'SM-1026', '2026-12-24', 'morning'), ('plan', 'SM-1030', '2026-12-24', 'morning'), ('plan', 'SM-1048', '2026-12-24', 'afternoon'), ('plan', 'SM-1158', '2026-12-24', 'morning'), ('refund', 'SM-1042', 14000), ('refund', 'SM-1074', 19000), ('refund', 'SM-1120', 16000), ('refund', 'SM-1158', 9500)])",
-   "$ uv run try_diagnose.py\n(None, 'right', None)\n(3, 'not wanted', ('message', 'SM-1'))\n(9, 'missing', [('message', 'SM-1')])\n(None, 'right', None)\nT58 (2, 'not wanted', ('refund', 'SM-1008', 22000))\nT15 (4, 'missing', [('assign', 'SM-1001', 'D01')])\nL08 (6, 'missing', [('assign', 'SM-1041', 'D06')])\nL02 (4, 'missing', [('plan', 'SM-1026', '2026-12-24', 'morning'), ('plan', 'SM-1030', '2026-12-24', 'morning'), ('plan', 'SM-1048', '2026-12-24', 'afternoon'), ('plan', 'SM-1158', '2026-12-24', 'morning'), ('refund', 'SM-1042', 14000), ('refund', 'SM-1074', 19000), ('refund', 'SM-1120', 16000), ('refund', 'SM-1158', 9500)])"
+   "$ uv run try_diagnose.py\n(None, 'right', None)\n(3, 'not wanted', ('message', 'SM-1'))\n(9, 'missing', [('message', 'SM-1')])\n(None, 'right', None)\nT58 (2, 'not wanted', ('refund', 'SM-1008', 22000))\nT15 (4, 'missing', [('assign', 'SM-1001', 'D01')])\nL08 (6, 'missing', [('assign', 'SM-1041', 'D06')])",
+   "$ uv run try_diagnose.py\n(None, 'right', None)\n(3, 'not wanted', ('message', 'SM-1'))\n(9, 'missing', [('message', 'SM-1')])\n(None, 'right', None)\nT58 (2, 'not wanted', ('refund', 'SM-1008', 22000))\nT15 (4, 'missing', [('assign', 'SM-1001', 'D01')])\nL08 (6, 'missing', [('assign', 'SM-1041', 'D06')])"
   ]
  },
  "9-1-mot": {
-  "bam": "b8b160e218a18d",
+  "bam": "25f2c8b9e949cc",
   "ra": [
    "$ uv run one_bill.py\nprompt and tools: 1,860 tokens in every round\nround     in   out\n    1  1,954   108\n    2  3,028    20\n    3  3,056    20\n    4  3,084    20\n    5  3,112    20\n    6  3,140   155\n  sum 17,374   343\nhaiku 5.5  0.00191 dollars\nsonnet 5.6 0.03818 dollars\nopus 5.6   0.07636 dollars",
    "$ uv run one_bill.py\nprompt and tools: 1,860 tokens in every round\nround     in   out\n    1  1,954   108\n    2  3,028    20\n    3  3,056    20\n    4  3,084    20\n    5  3,112    20\n    6  3,140   155\n  sum 17,374   343\nhaiku 5.5  0.00191 dollars\nsonnet 5.6 0.03818 dollars\nopus 5.6   0.07636 dollars"
   ]
  },
  "9-1-viec": {
-  "bam": "270431c19f2427",
+  "bam": "ec3a7d97e6e919",
   "ra": [
-   "$ uv run per_job.py\ndollars for 1,000 jobs, calculated:       per run   per right run\ntasks  haiku 5.5   right 104 of 108           0.68          0.71\ntasks  sonnet 5.6  right 108 of 108          13.49         13.49\nlong   haiku 5.5   right  32 of 36            1.60          1.79\nlong   sonnet 5.6  right  35 of 36           32.88         33.82",
-   "$ uv run per_job.py\ndollars for 1,000 jobs, calculated:       per run   per right run\ntasks  haiku 5.5   right 104 of 108           0.68          0.71\ntasks  sonnet 5.6  right 108 of 108          13.49         13.49\nlong   haiku 5.5   right  32 of 36            1.60          1.79\nlong   sonnet 5.6  right  35 of 36           32.88         33.82"
+   "$ uv run per_job.py\ndollars for 1,000 RIGHT jobs, calculated; tokens of thinking per round:\n                                              0   1,000   3,000\ntasks  haiku 5.5   right 104 of 108        0.71    2.53    6.18\ntasks  sonnet 5.6  right 108 of 108       13.49   48.54  118.66\nlong   haiku 5.5   right  32 of 36         1.79    5.12   11.78\nlong   sonnet 5.6  right  35 of 36        33.82   98.16  226.85",
+   "$ uv run per_job.py\ndollars for 1,000 RIGHT jobs, calculated; tokens of thinking per round:\n                                              0   1,000   3,000\ntasks  haiku 5.5   right 104 of 108        0.71    2.53    6.18\ntasks  sonnet 5.6  right 108 of 108       13.49   48.54  118.66\nlong   haiku 5.5   right  32 of 36         1.79    5.12   11.78\nlong   sonnet 5.6  right  35 of 36        33.82   98.16  226.85"
   ]
  },
  "9-1-lab": {
@@ -1162,14 +1162,14 @@
   ]
  },
  "9-2-dem": {
-  "bam": "d33853e427b6a1",
+  "bam": "d542e87de3e14a",
   "ra": [
-   "$ uv run with_cache.py\ndollars for 1,000 jobs, calculated:   without     with  saved\ntasks  haiku 5.5                         0.68     0.39    43%\ntasks  sonnet 5.6                       13.49     7.34    46%\nlong   haiku 5.5                         1.60     0.89    44%\nlong   sonnet 5.6                       32.88    16.45    50%",
-   "$ uv run with_cache.py\ndollars for 1,000 jobs, calculated:   without     with  saved\ntasks  haiku 5.5                         0.68     0.39    43%\ntasks  sonnet 5.6                       13.49     7.34    46%\nlong   haiku 5.5                         1.60     0.89    44%\nlong   sonnet 5.6                       32.88    16.45    50%"
+   "$ uv run with_cache.py\nwhat the cache saves, calculated; tokens of thinking per round:\n                         0  1,000  3,000\ntasks  haiku 5.5       43%    14%     8%\ntasks  sonnet 5.6      46%    15%     9%\nlong   haiku 5.5       44%    24%    18%\nlong   sonnet 5.6      50%    27%    20%",
+   "$ uv run with_cache.py\nwhat the cache saves, calculated; tokens of thinking per round:\n                         0  1,000  3,000\ntasks  haiku 5.5       43%    14%     8%\ntasks  sonnet 5.6      46%    15%     9%\nlong   haiku 5.5       44%    24%    18%\nlong   sonnet 5.6      50%    27%    20%"
   ]
  },
  "9-2-cat": {
-  "bam": "a4d7ed54fffa46",
+  "bam": "20ca3d1327021c",
   "ra": [
    "$ uv run tidy_or_cache.py\ntidy up old results   no cache   cache\nnever                    0.573   0.079\nevery round              0.213   0.159\nevery 5 rounds           0.273   0.081\nonce, after round 12     0.371   0.083",
    "$ uv run tidy_or_cache.py\ntidy up old results   no cache   cache\nnever                    0.573   0.079\nevery round              0.213   0.159\nevery 5 rounds           0.273   0.081\nonce, after round 12     0.371   0.083"
@@ -1183,14 +1183,14 @@
   ]
  },
  "9-3-luot": {
-  "bam": "fd8bbf21f8a758",
+  "bam": "08dbe56f10ae3d",
   "ra": [
    "$ uv run calls_and_rounds.py\nmean per run         calls   rounds with tools   calls in one round\ntasks  haiku 5.5       2.9                 1.9                  1.5\ntasks  sonnet 5.6      2.9                 1.9                  1.5\nlong   haiku 5.5      17.3                 3.2                  5.3\nlong   sonnet 5.6     17.7                 3.4                  5.1",
    "$ uv run calls_and_rounds.py\nmean per run         calls   rounds with tools   calls in one round\ntasks  haiku 5.5       2.9                 1.9                  1.5\ntasks  sonnet 5.6      2.9                 1.9                  1.5\nlong   haiku 5.5      17.3                 3.2                  5.3\nlong   sonnet 5.6     17.7                 3.4                  5.1"
   ]
  },
  "9-3-cung": {
-  "bam": "81853807bd14d3",
+  "bam": "34431830f61e9f",
   "ra": [
    "$ uv run race_tools.py\nsame results, same order: True\nless than half the time: True\na {\"code\": \"SM-1001\", \"sender\": \"Tiệm sách Mực Tím\", \"receiver\":\nb Error: find_parcel took too long; try once more\nc SM-1001 goes with D01\nd {\"code\": \"SM-1001\", \"sender\": \"Tiệm sách Mực Tím\", \"receiver\":\nd sees the driver: True",
    "$ uv run race_tools.py\nsame results, same order: True\nless than half the time: True\na {\"code\": \"SM-1001\", \"sender\": \"Tiệm sách Mực Tím\", \"receiver\":\nb Error: find_parcel took too long; try once more\nc SM-1001 goes with D01\nd {\"code\": \"SM-1001\", \"sender\": \"Tiệm sách Mực Tím\", \"receiver\":\nd sees the driver: True"
@@ -1211,7 +1211,7 @@
   ]
  },
  "9-4-so": {
-  "bam": "9b532efef1fa80",
+  "bam": "d38e2d3ec45b5d",
   "ra": [
    "$ uv run which_limit.py\n288 runs, 72 of them long jobs\nlimit   stops good runs   of them long jobs\n    3                94                  40\n    4                20                  15\n    5                15                  15\n    6                12                  12\n    8                 1                   1\n   10                 0                   0\n   12                 0                   0\nSonnet, dollars for one run, calculated: middle 0.014, 95 of 100 below 0.039, dearest 0.060",
    "$ uv run which_limit.py\n288 runs, 72 of them long jobs\nlimit   stops good runs   of them long jobs\n    3                94                  40\n    4                20                  15\n    5                15                  15\n    6                12                  12\n    8                 1                   1\n   10                 0                   0\n   12                 0                   0\nSonnet, dollars for one run, calculated: middle 0.014, 95 of 100 below 0.039, dearest 0.060"
@@ -1225,17 +1225,17 @@
   ]
  },
  "9-4-lab": {
-  "bam": "455ffd9c92abd7",
+  "bam": "5c577efa2b2535",
   "ra": [
    "$ uv run try_thermometer.py\n198 5 18\n288 9 16\n['2026-12-21', '2026-12-22']",
    "$ uv run try_thermometer.py\n198 5 18\n288 9 16\n['2026-12-21', '2026-12-22']"
   ]
  },
  "9-5-lab": {
-  "bam": "b4b7ded5c96656",
+  "bam": "05feef51905a30",
   "ra": [
-   "$ uv run try_half_price.py\nassign   haiku 5.5\ncount    sonnet 5.6\nload     sonnet 5.6\nlook     haiku 5.5\nmessage  haiku 5.5\nmulti    sonnet 5.6\nplan     haiku 5.5\nrefund   haiku 5.5\nrefuse   sonnet 5.6\nsweep    haiku 5.5\ntidy     sonnet 5.6\n                          right       dollars, calculated\nall Sonnet               143 of 144         2.640\nall Sonnet, cache        143 of 144         1.386\nmixed, cache             143 of 144         0.780\nall Haiku, cache         136 of 144         0.074",
-   "$ uv run try_half_price.py\nassign   haiku 5.5\ncount    sonnet 5.6\nload     sonnet 5.6\nlook     haiku 5.5\nmessage  haiku 5.5\nmulti    sonnet 5.6\nplan     haiku 5.5\nrefund   haiku 5.5\nrefuse   sonnet 5.6\nsweep    haiku 5.5\ntidy     sonnet 5.6\n                          right       dollars, calculated\nall Sonnet               143 of 144         2.640\nall Sonnet, cache        143 of 144         1.386\nmixed, cache             143 of 144         0.780\nall Haiku, cache         136 of 144         0.074"
+   "$ uv run try_half_price.py\nassign   haiku 5.5\ncount    sonnet 5.6\nload     sonnet 5.6\nlook     haiku 5.5\nmessage  haiku 5.5\nmulti    sonnet 5.6\nplan     haiku 5.5\nrefund   haiku 5.5\nrefuse   sonnet 5.6\nsweep    haiku 5.5\ntidy     sonnet 5.6\ndollars, calculated; tokens of thinking per round:       0   1,000   3,000\nall Sonnet               143 right of 144                   2.64    8.68   20.75\nall Sonnet, cache        143 right of 144                   1.39    6.96   18.10\nmixed, cache             143 right of 144                   0.78    3.69    9.52\nall Haiku, cache         136 right of 144                   0.07    0.35    0.90",
+   "$ uv run try_half_price.py\nassign   haiku 5.5\ncount    sonnet 5.6\nload     sonnet 5.6\nlook     haiku 5.5\nmessage  haiku 5.5\nmulti    sonnet 5.6\nplan     haiku 5.5\nrefund   haiku 5.5\nrefuse   sonnet 5.6\nsweep    haiku 5.5\ntidy     sonnet 5.6\ndollars, calculated; tokens of thinking per round:       0   1,000   3,000\nall Sonnet               143 right of 144                   2.64    8.68   20.75\nall Sonnet, cache        143 right of 144                   1.39    6.96   18.10\nmixed, cache             143 right of 144                   0.78    3.69    9.52\nall Haiku, cache         136 right of 144                   0.07    0.35    0.90"
   ]
  },
  "10-1-xem": {

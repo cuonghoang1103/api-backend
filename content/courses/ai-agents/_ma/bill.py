@@ -13,7 +13,7 @@ PRICES = {
     "opus 5.6": (4.00, 5.00, 0.20, 20.00),
 }
 CHARS = 2.5  # ⟦characters for one token: 1M tokens are about 2.5M characters|||số ký tự cho một token: 1 triệu token chừng 2,5 triệu ký tự⟧
-TOOL_PROMPT = 286  # ⟦the maker adds this when tools are sent|||nhà cung cấp tự thêm khi có gửi tool⟧
+TOOL_PROMPT = 286  # ⟦added by the maker when tools are sent (285 with Sonnet)|||hãng tự thêm khi có gửi tool (Sonnet là 285)⟧
 SENT = json.dumps([[tool.name, tool.description, tool.schema] for tool in TOOLS])
 FIXED = TOOL_PROMPT + round((len(SYSTEM) + len(SENT)) / CHARS)
 
@@ -46,11 +46,14 @@ def dollars(model: str, used: Usage) -> float:
             + used.out * out) / 1_000_000
 
 
-def estimate(run: dict, cache: bool = False) -> list[Usage]:
-    """⟦A recorded run, round by round. Estimated from characters, not counted.|||Một lượt đã ghi, tính từng lượt. Ước lượng từ số ký tự, không phải đếm.⟧"""
+def estimate(run: dict, cache: bool = False, think: int = 0) -> list[Usage]:
+    """⟦A recorded run, round by round. Estimated from characters, not counted.|||Một lượt đã ghi, tính từng lượt. Ước lượng từ số ký tự, không phải đếm.⟧
+
+    ⟦think: tokens of thinking in each round; an assumption, we do not know them|||think: số token suy nghĩ mỗi vòng; là giả định, chúng tôi không biết con số thật⟧
+    """
     rounds, before, desk = [], 0, FIXED + round(run["job_size"] / CHARS)
     for wrote, got in zip(run["wrote"], run["got"]):
-        out = round(wrote / CHARS)
+        out = round(wrote / CHARS) + think  # ⟦it also stays in the history|||nó cũng nằm lại trong lịch sử⟧
         if cache:
             rounds.append(Usage(0, desk - before, before, out))
         else:

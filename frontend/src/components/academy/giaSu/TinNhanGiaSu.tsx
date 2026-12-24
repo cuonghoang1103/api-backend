@@ -129,7 +129,7 @@ export default function TinNhanGiaSu({
                 ) : (
                   <div className="gsb-md">
                     {/* `renderMath` chỉ bật khi đã gõ xong — KaTeX/mermaid dựng lại ở mỗi mẩu delta thì nhấp nháy. */}
-                    <ChatMarkdown content={gonLienKet(coVideo ? themLienKet(t.content) : t.content)} renderMath={!t.streaming} />
+                    <ChatMarkdown content={gonLienKet(coVideo ? themLienKet(t.content) : t.content, ngon === 'en')} renderMath={!t.streaming} />
                     {t.streaming && <span className="gsb-con-tro" />}
                   </div>
                 )}

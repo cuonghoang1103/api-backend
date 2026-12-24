@@ -19,8 +19,8 @@ export const KHOA_CO_VO = ['nhat', 'anh', 'trung', 'sanh'] as const;
 export const VO_HOP_LE = ['moi', 'cu'] as const;
 export type VoKhoa = Record<(typeof KHOA_CO_VO)[number], (typeof VO_HOP_LE)[number]>;
 
-/** Lễ chồng lên mùa: theo ngày (Noel 20–26/12, Năm mới 31/12–2/1) · tắt · bật sẵn. Khớp CAC_DAT_LE ở frontend/src/lib/chuDeMua/logic.ts. */
-export const LE_HOP_LE = ['tuDong', 'tat', 'noel', 'namMoi'] as const;
+/** Lễ chồng lên mùa: theo lịch · tắt · bật sẵn một lễ. Khớp CAC_DAT_LE ở frontend/src/lib/chuDeMua/leHoi.ts (leHoi.test.ts so hai danh sách). */
+export const LE_HOP_LE = ['tuDong', 'tat', 'tet', 'valentine', 'phuNu', 'quocLe', 'trungThu', 'halloween', 'noel', 'namMoi', 'sinhNhat'] as const;
 export type LeWeb = (typeof LE_HOP_LE)[number];
 
 export interface GiaoDienWeb { chuDeMacDinh: ChuDeWeb; leHoi: LeWeb; epTatCa: boolean; nenAdmin: NenAdmin; voKhoa: VoKhoa; capNhat: string | null }

@@ -51,7 +51,7 @@ export default function Page() {
         <li><b>Cổng thanh toán</b> (PayOS, VNPay) — để xử lý giao dịch.</li>
         <li><b>Đăng nhập bên thứ ba</b> (Google, GitHub, Apple) — khi Quý khách chọn đăng nhập bằng các dịch vụ này.</li>
         <li><b>Hạ tầng lưu trữ &amp; giám sát lỗi</b> (lưu trữ tệp trên <b>Cloudflare R2</b>, theo dõi lỗi kỹ thuật) — để vận hành website và ứng dụng.</li>
-        <li><b>Nhà cung cấp mô hình AI</b> (như Anthropic — Claude, OpenAI — GPT), trực tiếp hoặc qua cổng API AI trung gian — chỉ nội dung Quý khách chủ động gửi cho một tính năng AI, kèm phần nội dung cần cho câu trả lời. Chi tiết cho CT Work ở mục 8.</li>
+        <li><b>Nhà cung cấp mô hình AI</b> (có thể là OpenAI hoặc Anthropic), trực tiếp hoặc qua cổng API AI trung gian (modelapi.vn, gwai.cloud) — chỉ nội dung Quý khách chủ động gửi cho một tính năng AI, kèm phần nội dung cần cho câu trả lời. Chi tiết cho CT Work ở mục 8.</li>
         <li><b>Groq</b> — chuyển giọng nói thành chữ cho tin nhắn thoại và bản ghi âm cuộc họp trong CT Work (xem mục 9).</li>
         <li><b>GIPHY</b> — tìm ảnh động (GIF) trong tin nhắn: máy chủ của chúng tôi gửi chữ Quý khách gõ vào ô tìm GIF tới GIPHY, không kèm thông tin tài khoản (xem mục 6b).</li>
         <li><b>Apple</b> — đăng nhập bằng Apple và chuyển thông báo đẩy (APNs) tới ứng dụng iOS (xem mục 10).</li>
@@ -169,8 +169,8 @@ export default function Page() {
           thẻ (tiêu đề, mô tả, trạng thái, người được giao), bình luận, trang Docs, chữ trong tệp đính kèm, liên kết, tên hiển thị thành viên.
           Với “Create with CuongMini”: đề bài, các tệp Quý khách tải lên, nội dung các liên kết/kho mã Quý khách dán, và danh sách thành viên Quý khách cung cấp
           (họ tên, mã sinh viên, email, vai trò, kỹ năng…) để soạn bản nháp dự án.</li>
-        <li><b>Gửi tới đâu:</b> nhà cung cấp mô hình AI bên thứ ba (như Anthropic — Claude và OpenAI — GPT), qua API của Anthropic hoặc qua cổng API AI trung gian
-          (như modelapi.vn, rambo.ai.vn). Các bên này xử lý dữ liệu theo điều khoản của họ.</li>
+        <li><b>Gửi tới đâu:</b> nhà cung cấp mô hình AI bên thứ ba (có thể là OpenAI hoặc Anthropic), trực tiếp hoặc qua cổng API AI trung gian
+          (modelapi.vn, gwai.cloud); cổng trung gian tự chọn nhà cung cấp phía sau. Các bên này xử lý dữ liệu theo điều khoản của họ.</li>
         <li><b>Mục đích:</b> chỉ để tạo câu trả lời hoặc bản nháp cho Quý khách. Không dùng cho quảng cáo, không bán. <b>Chúng tôi không dùng nội dung của Quý khách để huấn luyện mô hình AI.</b>
           AI không tự thay đổi dự án: mọi thay đổi AI đề xuất chỉ được thực hiện khi một người bấm áp dụng, và chạy dưới quyền của chính người đó.</li>
         <li><b>Lưu trữ:</b> hội thoại với trợ lý được lưu trên máy chủ để xem lại. Mặc định hội thoại thuộc chế độ “Dự án” (thành viên xem được dự án đều đọc được); Quý khách có thể
@@ -338,8 +338,8 @@ export default function Page() {
             answer — issues (title, description, status, assignee), comments, Docs pages, text of attached files, links and member display names. For “Create with CuongMini”:
             your project brief, the files you upload, the content of links/repositories you paste, and the member list you provide (names, student IDs, emails, roles,
             skills…) so the AI can draft the project.</li>
-          <li><b>Who receives it:</b> third-party AI model providers (such as Anthropic — Claude and OpenAI — GPT), reached through Anthropic’s API or through AI API gateways
-            (such as modelapi.vn and rambo.ai.vn), which process it under their own terms.</li>
+          <li><b>Who receives it:</b> third-party AI model providers (which may be OpenAI or Anthropic), reached directly or through AI API gateways
+            (modelapi.vn and gwai.cloud); a gateway chooses the provider behind it. They process it under their own terms.</li>
           <li><b>Purpose:</b> only to generate the answer or draft for you — not for advertising and not sold. <b>We do not use your content to train AI models.</b>
             The AI never changes a project by itself: its suggestions are applied only when a person taps apply, with that person’s own permissions.</li>
           <li><b>Retention:</b> assistant conversations are stored on our servers so you can come back to them. By default a conversation is “Project” (readable by project
@@ -406,7 +406,7 @@ export default function Page() {
           hạng, thách đấu) và kết quả thi thử.</li>
         <li><b>Trí tuệ nhân tạo (CuongMini).</b> Khi Quý khách hỏi CuongMini, nhờ sửa bài viết, tạo bài học AI, chấm bài viết/bài nói hoặc gọi thoại luyện nói, nội
           dung Quý khách gửi (câu hỏi, chữ của màn đang mở, tối đa 3 ảnh mỗi câu, bài viết, bản ghi âm) đi qua máy chủ CuongThai tới: nhà cung cấp mô hình AI
-          (Anthropic, OpenAI — trực tiếp hoặc qua cổng modelapi.vn / rambo.ai.vn), Groq (chuyển giọng nói thành chữ) và Microsoft Azure Speech (chấm phát âm, đọc câu
+          (có thể là OpenAI hoặc Anthropic — trực tiếp hoặc qua cổng trung gian modelapi.vn, gwai.cloud), Groq (chuyển giọng nói thành chữ) và Microsoft Azure Speech (chấm phát âm, đọc câu
           trả lời thành tiếng). <b>Bản ghi âm không được lưu</b> trên máy chủ. Ứng dụng hỏi ý kiến đồng ý trước lần gửi dữ liệu tới AI đầu tiên; Quý khách rút lại
           được trong Tôi › CuongMini · AI. Câu trả lời của AI có thể sai và đều có nút báo cáo.</li>
         <li><b>Xử lý ngay trên máy, không gửi đi:</b> dịch văn bản/tài liệu/camera/hội thoại (Apple Translation), đọc chữ trong ảnh/camera để tra (Apple Vision), tra
@@ -432,8 +432,8 @@ export default function Page() {
             game records and offline packs stay on your device. Signed in, we store your learning profile, lesson progress, word notebook (synced across devices and
             cuongthai.com), daily study minutes (leaderboard, name can be hidden), game scores (leaderboards, challenges) and mock-test results.</li>
           <li>AI (CuongMini): when you ask CuongMini, request a writing correction, create an AI lesson, get writing/speaking scored or practise by voice call, what you
-            send (question, text of the open screen, up to 3 images per question, essay, recording) goes through our server to AI model providers (Anthropic, OpenAI —
-            directly or via modelapi.vn / rambo.ai.vn), Groq (speech-to-text) and Microsoft Azure Speech (pronunciation scoring, read-aloud). Recordings are not stored.
+            send (question, text of the open screen, up to 3 images per question, essay, recording) goes through our server to AI model providers (which may be OpenAI or Anthropic —
+            directly or via the gateways modelapi.vn and gwai.cloud), Groq (speech-to-text) and Microsoft Azure Speech (pronunciation scoring, read-aloud). Recordings are not stored.
             The app asks for consent before the first AI request; withdraw it in Me › CuongMini · AI. AI answers may be wrong and can be reported.</li>
           <li>On device, never uploaded: translation (Apple Translation), camera/photo text lookup (Apple Vision), voice lookup (Apple speech recognition). Handwriting
             is matched on device; otherwise only stroke coordinates are sent, not stored. Link reading fetches the page directly from your device, not through our

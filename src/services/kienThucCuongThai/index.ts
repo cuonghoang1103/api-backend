@@ -38,6 +38,8 @@
  * ⛔ Không ghi tên model / nhà cung cấp AI (trang /pro có nhắc — trợ lý thì KHÔNG được nói, xem luật danh tính).
  */
 import { logger } from '../../utils/logger.js';
+import { pickLang } from '../../utils/songNgu.js';
+import { dongSoLieu, laySoLieu, tongSoLieu, xepTheoKy, type SoLieuKhoa } from '../search/soLieuKhoa.js';
 
 export const LIEN_KET = {
   trangChu: 'https://cuongthai.com',
@@ -233,7 +235,7 @@ export function tomTatCot(opts: TuyChonKienThuc = {}): string {
 
 // ─── Phần ĐỘNG (DB) ─────────────────────────────────────────────────────────
 
-export interface KhoaHocTomTat { title: string; slug: string; level?: string | null }
+export interface KhoaHocTomTat { title: string; slug: string; level?: string | null; soLieu?: SoLieuKhoa }
 export interface GoiPro { name: string; months: number; priceVnd: number }
 export interface NguonDong {
   khoaHoc(): Promise<KhoaHocTomTat[]>;
@@ -243,6 +245,9 @@ export interface NguonDong {
 /** Nguồn thật: Prisma, nạp lười (module khác import file này không kéo theo kết nối DB). */
 export const nguonPrisma: NguonDong = {
   async khoaHoc() {
+    // Kèm số bài, kỳ, giờ, giá của từng khoá (WEB-63). Không đọc được thì lùi về danh sách tên.
+    const so = (await laySoLieu()).filter((x) => !x.hocKy);
+    if (so.length) return so.map((x) => ({ title: x.ten, slug: x.slug, level: x.level, soLieu: x }));
     const { prisma } = await import('../../config/database.js');
     // Cùng bộ lọc với danh sách công khai (`course.routes.ts`): đã xuất bản, không "sắp ra mắt", không khoá riêng admin,
     // không phải môn Academy (Academy có trang riêng).
@@ -263,7 +268,7 @@ export const nguonPrisma: NguonDong = {
   },
 };
 
-const CACHE_MS = 60 * 60 * 1000;
+const CACHE_MS = 10 * 60 * 1000;
 /** Cache theo biến thể (thường / bỏ giá). */
 const cache = new Map<'thuong' | 'boGia', { luc: number; chu: string }>();
 
@@ -272,11 +277,25 @@ export function xoaCacheKienThuc(): void { cache.clear(); }
 
 const dongVN = (n: number) => `${n.toLocaleString('vi-VN')} ₫`;
 
+/** Tên lưu dạng "EN|||VI" ⇒ "EN (tiếng Việt: VI)": model cần cả hai để trả lời đúng thứ tiếng, nhưng không bao giờ được thấy dấu "|||". */
+export function tenHaiTieng(s: string): string {
+  const en = pickLang(s, 'en'); const vi = pickLang(s, 'vi'); return en === vi ? en : `${en} (tiếng Việt: ${vi})`;
+}
+
 export function dungPhanDong(khoa: KhoaHocTomTat[], goi: GoiPro[], opts: TuyChonKienThuc = {}): string {
   const phan: string[] = [];
   if (khoa.length) {
     phan.push(`## Khoá học đang mở trên cuongthai.com (${khoa.length} khoá; link dạng ${LIEN_KET.khoaHoc}/<slug>)`);
-    for (const k of khoa) phan.push(`- ${k.title.trim()} — ${LIEN_KET.khoaHoc}/${k.slug}${k.level ? ` (${k.level})` : ''}`);
+    const so = khoa.flatMap((k) => (k.soLieu ? [k.soLieu] : []));
+    if (so.length) {
+      const t = tongSoLieu(so); const n = (x: number) => x.toLocaleString('vi-VN');
+      phan.push(`Tổng cộng, đúng như dòng đầu trang ${LIEN_KET.khoaHoc}: ${n(t.khoa)} khoá, ${t.ky} kỳ, ${n(t.bai)} bài, ${n(t.gio)} giờ video; ${n(t.dangSoan)} khoá còn đang soạn. Số liệu từng khoá do máy chủ vừa đọc: hỏi số bài, kỳ, giờ, giá thì trả lời thẳng bằng số này. Khoá không ghi giá là miễn phí.`);
+      for (const { ky, mon } of xepTheoKy(so)) {
+        phan.push(ky ? `### Kỳ ${ky.so} — ${ky.ten} (Term ${ky.so}: ${ky.tenEn})` : '### Khoá chưa xếp vào kỳ nào');
+        for (const x of mon) phan.push(`- ${tenHaiTieng(x.ten)} — ${LIEN_KET.khoaHoc}/${x.slug} — ${dongSoLieu(x, { gon: true, boGia: opts.boGia })}`);
+      }
+    }
+    for (const k of khoa) if (!k.soLieu) phan.push(`- ${tenHaiTieng(k.title)} — ${LIEN_KET.khoaHoc}/${k.slug}${k.level ? ` (${k.level})` : ''}`);
   }
   if (goi.length && !opts.boGia) {
     phan.push(`## Bảng giá gói Pro của cuongthai.com khi mua trên web (${LIEN_KET.pro}) — giá hiện hành`);
@@ -286,7 +305,7 @@ export function dungPhanDong(khoa: KhoaHocTomTat[], goi: GoiPro[], opts: TuyChon
 }
 
 /**
- * Bản đầy đủ = cốt lõi + chi tiết + hướng dẫn nhanh + phần động. Cache 1 giờ (riêng từng biến thể). Không bao giờ ném
+ * Bản đầy đủ = cốt lõi + chi tiết + hướng dẫn nhanh + phần động. Cache 10 phút (riêng từng biến thể). Không bao giờ ném
  * lỗi: phần động hỏng ⇒ chỉ phần tĩnh (và KHÔNG cache bản thiếu, để lượt sau thử lại).
  */
 export async function kienThucDayDu(opts: { nguon?: NguonDong; now?: number; boGia?: boolean } = {}): Promise<string> {

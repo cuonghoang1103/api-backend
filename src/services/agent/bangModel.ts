@@ -427,6 +427,14 @@ export function laLoiCongHong(thong: string, code?: string): boolean {
   return /aborted|ECONNRESET|ECONNREFUSED|socket hang up|terminated|fetch failed|ETIMEDOUT|timeout|EAI_AGAIN|network/i.test(thong);
 }
 
+/**
+ * gwai hỏng (24/12/2026): như trên, thêm hết tiền (402), khoá sai hoặc hết hạn (401, 403, 410) và model bị gỡ (404). Ở cổng này chúng không
+ * phải lỗi của câu hỏi: cùng câu đó gửi modelapi vẫn chạy. Trước đó người dùng Pro 2 và Max nhận thẳng lỗi 403.
+ */
+export function laLoiGwaiHong(thong: string): boolean {
+  return laLoiCongHong(thong) || /HTTP (401|402|403|404|410)\b/.test(thong) || /authentication_error|permission_error|billing_error|not_found_error/.test(thong);
+}
+
 /** Dòng mờ trong bảng ghi khi đã tự chuyển cổng (song ngữ). */
 export function cauDoiCong(ten: string): { vi: string; en: string } {
   return { vi: `Đã chuyển sang ${ten} vì cổng bận`, en: `Switched to ${ten} because the gateway is busy` };

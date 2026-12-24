@@ -89,3 +89,13 @@ test('danh sách mô phỏng khớp danh mục của web (lệch ⇒ chạy npx 
   const { noiDungTep } = await import('../../../scripts/sinh-mo-phong.mts' as string) as { noiDungTep: () => string };
   assert.equal(fs.readFileSync(fileURLToPath(new URL('../../config/moPhong.ts', import.meta.url)), 'utf8'), noiDungTep());
 });
+
+test('WEB-62: dữ liệu song ngữ đi đường nào cũng không để dấu "|||" vào lời dặn', async () => {
+  const { dungPromptLuot } = await import('../ai.service.js'); const { docNguCanhTrang } = await import('../troLy/nguCanhTrang.js');
+  const n = { ...nguon, khoaHoc: async () => [{ title: 'Web Programming Foundations|||Nền tảng Lập trình Web', slug: 'web-foundations', level: null }] };
+  const trang = docNguCanhTrang({ loai: 'trang', tieuDe: 'Courses|||Khoá học', duongDan: '/courses', muc: ['Term 5|||Kỳ 5'], noiDung: 'Redis in depth|||Redis chuyên sâu', ngonNguTrang: 'vi' }); assert.ok(trang.ok === true);
+  for (const [message, vi] of [['Khoá nào nên học đầu tiên để làm backend? khoá redis, có mô phỏng deadlock không', true], ['Which course on this site should I take to learn load testing?', false]] as const) {
+    const p = await dungPromptLuot({ message, nguCanhTrang: trang.ok === true ? trang.nguCanh : undefined } as never, { nguon: n, nguonTim, ragContext: '[course:1]\nKhoá "Web Foundations|||Nền tảng Web"' });
+    assert.ok(!p.includes('|||'), p.slice(Math.max(0, p.indexOf('|||') - 60), p.indexOf('|||') + 60)); assert.match(p, /Web Programming Foundations \(tiếng Việt: Nền tảng Lập trình Web\)/); assert.match(p, vi ? /Khoá "Nền tảng Web"/ : /Khoá "Web Foundations"/);
+  }
+});

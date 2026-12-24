@@ -59,7 +59,7 @@ const CHAO_ANH = ['quaylai-1', 'tiep-1', 'moi-3', 'bam-2', 'bam-8'];
 export const CAU_NOI: readonly CauNoi[] = [...CAU_ANH, ...CAU_NHAT_TRUNG];
 
 /** Tiếng nào đã thu xong. Chưa có tiếng thì chỉ hiện chữ, không đọc thay bằng tiếng khác. */
-export const CO_TIENG: Record<TiengNoi, boolean> = { en: true, ja: false, zh: false };
+export const CO_TIENG: Record<TiengNoi, boolean> = { en: true, ja: true, zh: false };
 export const NHOM_VAO: Record<TiengNoi, NhomCau> = { en: 'vao', ja: 'vaoJa', zh: 'vaoZh' };
 export const NHOM_CHAO: Record<TiengNoi, NhomCau> = { en: 'chaoEn', ja: 'chaoJa', zh: 'chaoZh' };
 /** Tách {chữ|cách đọc} thành từng đoạn để vẽ chữ nhỏ trên đầu. */

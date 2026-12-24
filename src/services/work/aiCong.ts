@@ -30,10 +30,13 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { AppError } from '../../middleware/errorHandler.js';
 import { MA_LOI_CHAN, biChanCuongMini, cauBiChan } from '../agent/cuongMiniChan.js';
 import { logger } from '../../utils/logger.js';
-import { ghiSoLlm, httpStatusCua, llmComplete, type LLMMessage, type LLMTool, type LLMToolCall } from '../interview/llm/index.js';
+import { ghiSoLlm, httpStatusCua, laLoiKhoaCua, llmComplete, type LLMMessage, type LLMTool, type LLMToolCall } from '../interview/llm/index.js';
 import { checkBudget, budgetMessage } from '../llm/budget.js';
+import { laCauLoiCong } from '../llm/cauLoiCong.js';
+
+export { laCauLoiCong };
 import {
-  ctworkDiRambo, docDsModelRamboDaNho, fallbackEndpoint, laLoiKhoaRambo, modelDuPhongModelapi, ramboDangNghi, ramboSonic, type LlmEndpoint,
+  ctworkDiRambo, docDsModelRamboDaNho, fallbackEndpoint, modelDuPhongModelapi, ramboDangNghi, ramboSonic, type LlmEndpoint,
 } from '../llm/gateway.js';
 
 export type ViecCtWork = 'work_assistant' | 'work_digest' | 'work_spec_review';
@@ -409,7 +412,7 @@ export async function goiAiCtWork(o: GoiAiCtWorkOpts): Promise<KetQuaAiCtWork> {
       if (chinhHangHong && (cuoi || congCuaBac(chuoi[i + 1]) !== 'chinh_hang')) { pt.baoChinhHangHong(); chinhHangHong = false; }
       logger.warn(`[ctwork-ai] ${bac} lỗi — tự chuyển bậc sau`, {
         purpose: o.purpose, model, bacSau: cuoi ? null : chuoi[i + 1], status: st ?? null,
-        ...(cong === 'rambo' ? { khoaHong: laLoiKhoaRambo(st) } : {}), giuaChung: daPhat, error: thong.slice(0, 160),
+        ...(cong === 'rambo' ? { khoaHong: laLoiKhoaCua(e) } : {}), giuaChung: daPhat, error: thong.slice(0, 160),
       });
       if (cuoi) break;
       huy();
@@ -419,16 +422,6 @@ export async function goiAiCtWork(o: GoiAiCtWorkOpts): Promise<KetQuaAiCtWork> {
   }
   if (chinhHangHong) pt.baoChinhHangHong();
   throw loiCuoi ?? new AppError('CuongMini đang tạm nghỉ (không cổng AI nào dùng được) — thử lại sau ít phút. / The AI assistant is temporarily unavailable.', 503, 'WORK_AI_UNAVAILABLE');
-}
-
-/**
- * Cổng trả về một CÂU BÁO LỖI dưới dạng câu trả lời (HTTP 200) — "Verify your email…", hết số dư, khoá sai, không có
- * kênh… Chỉ xét câu NGẮN (câu trả lời thật dài hơn nhiều) và mẫu tiếng Anh/Trung của cổng bán lại. THUẦN — test đọc.
- */
-export function laCauLoiCong(text: string): boolean {
-  const t = (text ?? '').trim();
-  if (!t || t.length > 400) return false;
-  return /verify your email|email (is )?not verified|insufficient (balance|quota|credits?)|quota (has been )?exceeded|account (is |has been )?(suspended|disabled|banned)|invalid (api )?key|no available channel|please (log ?in|sign ?in|top ?up|recharge)|余额不足|额度不足|请先验证/i.test(t);
 }
 
 /** Tóm tắt chuỗi đang hiệu lực (cho trang admin / báo lỗi) — KHÔNG kèm khoá. */

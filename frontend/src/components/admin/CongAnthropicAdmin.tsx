@@ -57,6 +57,8 @@ interface TrangThaiTroLyCtlt {
 interface TrangThaiRambo {
   bat: boolean; nguon: 'env' | 'admin'; coCauHinh: boolean;
   dangNghi?: boolean;
+  ngatGanNhat?: { luc: string; khoaHong: boolean; lyDo: string } | null;
+  phucVu?: Array<{ duong: string; cong: string; model: string; luc: string; dem: Record<string, number>; gwaiHong: number; loiGwai?: { luc: string; loi: string } }>;
   kiemGanNhat?: { luc: string; song: boolean } | null;
   modelSonic?: string;
   dsModel?: { luc: string; ids: string[] } | null;
@@ -583,24 +585,25 @@ function CongTacRambo({ rambo, classic, kiemLimit, onDoi }: {
       : rambo.dangNghi ? { t: 'SẬP — đang lùi / Down — falling back', c: 'border-red-500/50 text-red-400' }
         : { t: 'BẬT · đang chạy / On · up', c: 'border-green-500/50 text-green-400' };
   return (
-    <The tieuDe="🔌 Cổng gwai — Claude rẻ (cổng chính)"
+    <The tieuDe="🔌 Cổng gwai (cổng chính)"
       phai={<span className={`px-2 py-0.5 rounded-full text-xs border ${nhan.c}`}>{nhan.t}</span>}>
       <div className="text-text-muted text-xs space-y-1">
         <p>
-          <b className="text-text-primary">gwai là cổng Claude GIÁ RẺ</b> (sonnet/opus/haiku-5-5, rẻ ~16× so với chính hãng) nên là <b className="text-text-primary">cổng Claude mặc định</b> của web.
-          Mọi việc có model Claude trong bản đồ (gia sư bài học, Code Lab, phòng thi, CT Work, AI Chat Pro…) đi gwai.
+          <b className="text-text-primary">gwai là cổng trung gian giá rẻ</b>, web gọi nó trước cho gia sư bài học, Code Lab, phòng thi, CT Work, AI Chat Pro…
+          Model ở đây mang tên Claude, nhưng kiểm ngày 24/12/2026 thì Opus và Haiku trả theo khuôn OpenAI, nên đừng coi là Claude thật.
           Web AI Chat: Pro/Pro2/Max chạy gwai (haiku/sonnet/opus-5-5), chính hãng chỉ còn là lớp lùi.
           <b className="text-text-primary"> gwai lỗi/hết credit ⇒ cầu dao mở:</b> tự lùi modelapi (gpt-6-sol), web KHÔNG gián đoạn; gwai sống lại là tự về.
           (Thay cho cổng rambo.ai cũ đã ngừng.)
         </p>
         <p>
-          gwai is the CHEAP Claude gateway (~16× cheaper than official) and the DEFAULT Claude gateway: every Claude-model feature (tutors, Code Lab, exams, CT Work, AI Chat Pro) runs through gwai.
+          gwai is a low-cost reseller gateway, tried first for tutors, Code Lab, exams, CT Work and AI Chat Pro. Its models carry Claude names, but a check on 24 Dec 2026 found Opus and Haiku answering in OpenAI format, so do not treat them as genuine Claude.
           When it fails or runs out of credit the breaker opens and everything falls back to modelapi (gpt-6-sol) with no interruption; it returns automatically. (Replaces the retired rambo.ai gateway.)
         </p>
         {rambo.nguon === 'env' && <p className="text-amber-300/90">⚠ Đang bị env RAMBO_BAT ghi đè — công tắc không có tác dụng tới khi bỏ biến đó. / Forced by RAMBO_BAT env.</p>}
         {!rambo.coCauHinh && <p className="text-amber-300/90">⚠ Máy chủ chưa có GWAI_BASE_URL/_API_KEY — bật cũng như tắt. / Missing gwai gateway env.</p>}
         <p>
           Lần kiểm gần nhất / Last check: {rambo.kiemGanNhat ? `${ngayVN(rambo.kiemGanNhat.luc)} — ${rambo.kiemGanNhat.song ? 'sống / up' : 'không trả lời / down'}` : 'chưa có / none yet'}
+          {rambo.ngatGanNhat && <> · Lần nghỉ gần nhất / Last outage: {ngayVN(rambo.ngatGanNhat.luc)}{rambo.ngatGanNhat.khoaHong ? <b className="text-red-400"> hết tiền hoặc khoá hỏng / out of credit or bad key</b> : null} ({rambo.ngatGanNhat.lyDo || 'không rõ / unknown'})</>}
           {rambo.dsModel && <> · Danh sách model ({ngayVN(rambo.dsModel.luc)}): {rambo.dsModel.ids.join(', ')}</>}
         </p>
       </div>
@@ -614,12 +617,30 @@ function CongTacRambo({ rambo, classic, kiemLimit, onDoi }: {
         </button>
         {song ? null : rambo.bat && <span className="text-xs text-red-400">Đang lùi về Solid / gpt-6-sol.</span>}
       </div>
+      {(rambo.phucVu?.length ?? 0) > 0 && (
+        <div className="overflow-x-auto">
+          <p className="text-xs text-text-primary mb-1">Cổng nào đang trả lời (từ lúc máy chủ khởi động) / Which gateway is answering (since restart)</p>
+          <table className="text-xs w-full">
+            <thead><tr className="text-text-muted text-left"><th className="pr-3">Việc / Feature</th><th className="pr-3">Lượt gần nhất / Latest</th><th className="pr-3">Số lượt / Calls</th><th>gwai hỏng / gwai failures</th></tr></thead>
+            <tbody>
+              {rambo.phucVu!.map((p) => (
+                <tr key={p.duong}>
+                  <td className="pr-3 font-mono">{p.duong}</td>
+                  <td className="pr-3">{p.luc ? <><b className={p.cong === 'gwai' ? 'text-green-400' : 'text-amber-300'}>{p.cong}</b> <span className="font-mono text-text-muted">{p.model}</span> · {ngayVN(p.luc)}</> : '—'}</td>
+                  <td className="pr-3">{Object.entries(p.dem).map(([c, n]) => `${c} ${n}`).join(' · ') || '0'}</td>
+                  <td className="text-text-muted break-all">{p.gwaiHong ? `${p.gwaiHong}${p.loiGwai ? ` (${p.loiGwai.loi})` : ''}` : '0'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {kiemLimit && (
         <div className="mt-2 rounded-lg border border-darkborder p-2 space-y-2 text-xs">
           <p className="text-text-muted">🔍 Kiểm tra số dư / limit — 2 cổng mua ngoài không có API số dư, mở trang check của shop:</p>
           <div className="flex flex-wrap items-center gap-2">
             <a href={kiemLimit.gptWallet} target="_blank" rel="noopener noreferrer" className={`${nut} border-emerald-500/50 text-emerald-300`}>Kiểm tra GPT (modelapi) ↗</a>
-            <a href={kiemLimit.gwaiCheck} target="_blank" rel="noopener noreferrer" className={`${nut} border-sky-500/50 text-sky-300`}>Kiểm tra Claude gwai ↗</a>
+            <a href={kiemLimit.gwaiCheck} target="_blank" rel="noopener noreferrer" className={`${nut} border-sky-500/50 text-sky-300`}>Kiểm tra gwai ↗</a>
           </div>
           {kiemLimit.gwaiKey && (
             <div className="flex flex-wrap items-center gap-2">
@@ -659,7 +680,7 @@ interface GioiHanCtw { phutNguoi: number; ngayNguoi: number; ngayIp: number }
 interface BacCong { bac?: 'rambo' | 'chinh_hang_sonnet' | 'chinh_hang_haiku' | 'modelapi'; cong: 'rambo' | 'chinh_hang' | 'modelapi'; model: string; dungDuoc: boolean }
 interface DemMarkup { cong: string; model: string; lan: number; cuoi: string }
 const TEN_BAC: Record<string, string> = {
-  rambo: 'gwai (Claude rẻ)', chinh_hang: 'Chính hãng (Code Max)', chinh_hang_sonnet: 'Chính hãng Sonnet',
+  rambo: 'gwai', chinh_hang: 'Chính hãng (Code Max)', chinh_hang_sonnet: 'Chính hãng Sonnet',
   chinh_hang_haiku: 'Chính hãng Haiku (dự phòng)', modelapi: 'modelapi (Core)',
 };
 

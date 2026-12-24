@@ -9,8 +9,9 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import {
   ATTR_MUA, ATTR_YEN, KHOA_CHU_DE, KHOA_CHU_DE_WEB, KHOA_HIEU_UNG,
-  KHOA_LE_WEB, chonChuDe, maHoaChuDeWeb, parseChuDe, parseDatLe, trangThaiDom, type ChuDe, type DatLe,
+  KHOA_LE_RIENG, KHOA_LE_WEB, chonChuDe, giaiLe, maHoaChuDeWeb, parseChuDe, parseDatLe, trangThaiDom, type ChuDe, type DatLe,
 } from './logic';
+import { doCuaRobot, parseDatLe as docLe, raLuaChon, tuLuaChon, type LuaChon } from './leHoi';
 import { datLaiMuc } from '@/components/cuongmini/mucMay';
 import { KHOA_BAC, type MucHieuUng } from './mucHieuUng';
 
@@ -50,7 +51,7 @@ export function napChuDeWeb() {
         const d = j?.data;
         if (!d) return;
         const le = parseDatLe(d.leHoi);
-        if (le !== docDatLe()) { leTam = le; ghi(KHOA_LE_WEB, le); bao(); }
+        if (le !== docLeWeb()) { leTam = le; ghi(KHOA_LE_WEB, le); apChuDeLenDom(); bao(); }
         const ma = maHoaChuDeWeb(parseChuDe(d.chuDeMacDinh), d.epTatCa === true);
         if (ma === (webTam ?? doc(KHOA_CHU_DE_WEB))) return;
         webTam = ma;
@@ -64,9 +65,12 @@ export function napChuDeWeb() {
   if (ric) ric(chay, { timeout: 4000 }); else setTimeout(chay, 1500);
 }
 let leTam: DatLe | null = null;
+const docLeWeb = (): DatLe => leTam ?? parseDatLe(doc(KHOA_LE_WEB));
+let leRiengTam: DatLe | null = null;
+/** Lễ hiệu lực: admin ép ⇒ của admin; người dùng đã chọn ⇒ của họ; còn lại theo cài đặt của web. */
 export function docDatLe(): DatLe {
   if (typeof window === 'undefined') return 'tuDong';
-  return leTam ?? parseDatLe(doc(KHOA_LE_WEB));
+  const r = leRiengTam ?? doc(KHOA_LE_RIENG); return docEpBoiAdmin() || r === null ? docLeWeb() : docLe(r);
 }
 export const useDatLe = (): DatLe => useSyncExternalStore(dangKy, docDatLe, () => 'tuDong' as DatLe);
 export function docHieuUngDong(): boolean {
@@ -74,6 +78,10 @@ export function docHieuUngDong(): boolean {
   return dongTam ?? doc(KHOA_HIEU_UNG) !== '0';
 }
 
+/** Đồ CuongMini đang mang; CSS ở components/cuongmini đọc thuộc tính này. */
+const ATTR_DO = 'data-do';
+/** Lễ đang bật, không có lễ thì không có thuộc tính. Trang khác (sảnh ngoại ngữ) đọc để dựng theo. */
+const ATTR_LE = 'data-le';
 /** Gắn đúng thuộc tính lên <html> cho đường dẫn hiện tại. Mặc định ⇒ gỡ sạch (không để lại gì). */
 export function apChuDeLenDom(pathname: string = typeof location !== 'undefined' ? location.pathname : '/') {
   if (typeof document === 'undefined') return;
@@ -82,6 +90,9 @@ export function apChuDeLenDom(pathname: string = typeof location !== 'undefined'
   if (mua) {
     if (h.getAttribute(ATTR_MUA) !== mua) h.setAttribute(ATTR_MUA, mua);
   } else if (h.hasAttribute(ATTR_MUA)) h.removeAttribute(ATTR_MUA);
+  const le = mua ? giaiLe(docDatLe()) : null; if (le) { if (h.getAttribute(ATTR_LE) !== le) h.setAttribute(ATTR_LE, le); } else if (h.hasAttribute(ATTR_LE)) h.removeAttribute(ATTR_LE);
+  const mac = doCuaRobot(mua, le);
+  if (mac) { if (h.getAttribute(ATTR_DO) !== mac) h.setAttribute(ATTR_DO, mac); } else if (h.hasAttribute(ATTR_DO)) h.removeAttribute(ATTR_DO);
   if (mua && yen) {
     if (!h.hasAttribute(ATTR_YEN)) h.setAttribute(ATTR_YEN, '');
   } else if (h.hasAttribute(ATTR_YEN)) h.removeAttribute(ATTR_YEN);
@@ -95,7 +106,7 @@ function dangKy(f: () => void) {
   if (!daNgheStorage && typeof window !== 'undefined') {
     daNgheStorage = true;
     window.addEventListener('storage', (e) => {
-      if (e.key === KHOA_CHU_DE || e.key === KHOA_HIEU_UNG || e.key === KHOA_CHU_DE_WEB) { webTam = null; apChuDeLenDom(); bao(); }
+      if (e.key === KHOA_CHU_DE || e.key === KHOA_HIEU_UNG || e.key === KHOA_CHU_DE_WEB || e.key === KHOA_LE_RIENG) { webTam = chuDeTam = leRiengTam = null; apChuDeLenDom(); bao(); }
     });
   }
   return () => { nghe.delete(f); };
@@ -107,6 +118,15 @@ export function datChuDe(c: ChuDe) {
   apChuDeLenDom();
   bao();
 }
+/** Một lựa chọn: tự động, tắt, một mùa hoặc một lễ. Có hiệu lực ngay, nhớ trên máy này. Đang tắt hiệu ứng mà chọn một chủ đề ⇒ bật lại. */
+export function datLuaChon(l: LuaChon) {
+  const { chuDe, le } = tuLuaChon(l); leRiengTam = le; ghi(KHOA_LE_RIENG, le); if (l !== 'tat' && !docHieuUngDong()) datMucHieuUng('day'); datChuDe(chuDe);
+}
+/** Nút ở thanh trên mở bảng chọn; ChuDeMuaHost nghe và dựng bảng (chỉ tải khi mở). */
+export const SU_KIEN_MO_BANG = 'chu-de:mo-bang';
+export const moBangChon = () => { window.dispatchEvent(new Event(SU_KIEN_MO_BANG)); };
+export const docLuaChon = (): LuaChon => raLuaChon(docChuDe(), docDatLe());
+export const useLuaChon = (): LuaChon => useSyncExternalStore(dangKy, docLuaChon, () => 'tat' as LuaChon);
 export function datHieuUngDong(v: boolean) {
   dongTam = v;
   ghi(KHOA_HIEU_UNG, v ? '1' : '0');

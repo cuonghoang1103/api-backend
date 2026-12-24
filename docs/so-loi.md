@@ -26,6 +26,20 @@
 - **Ảnh hưởng:** ai xem trang chủ bằng điện thoại.
 - **Bài học:** số đo dùng ở cả JS lẫn CSS phải sửa cùng lúc và ghi rõ chỗ kia.
 
+### 24/12/2026 — Web — địa chỉ chi tiết không tồn tại vẫn trả 200, trang 404 có hai thẻ robots ngược nhau (WEB-59)
+- **Triệu chứng:** thêm `khong-co-that-xyz` vào /roadmap, /projects, /language, /games, /blog, /repos, /voice… vẫn nhận 200, nhiều trang còn `index, follow`. Trang 404 thật có cả `noindex` lẫn `index, follow`.
+- **Nguyên nhân:** `app/loading.tsx` bọc mọi trang trong Suspense nên mã 200 đã gửi trước khi trang gọi `notFound()`; lần trước mới sửa cho khoá học và Code Lab. Thẻ thứ hai là `robots` của layout gốc, trang `not-found.tsx` thừa kế.
+- **Cách sửa:** một bảng `frontend/src/lib/trangTonTai.ts` để middleware hỏi backend trước khi vẽ (24 dòng luật); `robots: null` ở `not-found.tsx`. Bảy trang trước đây coi "máy chủ lỗi" là "không có" nay phân biệt hai việc.
+- **Ảnh hưởng:** chỉ mã trả về cho địa chỉ sai. Máy chủ dữ liệu lỗi, chậm hoặc 429 thì không bao giờ thành 404.
+- **Bài học:** `trangTonTai.test.ts` quét thư mục `app/`: thêm trang động công khai mà chưa khai trong bảng hoặc danh sách miễn thì test đỏ. Kiểm trên web thật: `node scripts/kiem-codelab-seo.mjs`.
+
+### 24/12/2026 — Cài đặt — tắt "Hiện trợ lý ở góc màn hình" xong tải lại thì bật lại (WEB-58)
+- **Triệu chứng:** máy chủ trả 200, nhưng tải lại trang là công tắc về Bật và CuongMini hiện ra.
+- **Nguyên nhân:** `preferencesStore.ts › partialize` ghi mọi mục xuống trình duyệt trừ `hienTroLy`. Nạp lại thì nó về mặc định Bật, còn mốc giờ trên máy bằng mốc máy chủ nên web không kéo giá trị đã lưu về.
+- **Cách sửa:** thêm khoá vào `partialize`; bản lưu cũ thiếu khoá thì bỏ mốc giờ để nhận lại giá trị của tài khoản. Test chạy store thật và so hai danh sách: mục nào đẩy lên máy chủ đều phải có trong bản lưu.
+- **Ảnh hưởng:** ai từng tắt trợ lý, từ ngày có công tắc này.
+- **Bài học:** hai danh sách khoá viết tay ở hai chỗ thì phải có test so chúng với nhau; thử công tắc là phải tải lại trang.
+
 ### 24/12/2026 — Code Lab — gợi ý hiện nguyên chữ `<code>` (GOIYMA2412)
 - **Triệu chứng:** khoảng 1.100 gợi ý ở tám bộ đề (Node.js, DSA, Python, PostgreSQL, RAG, FDE…) và 67 dòng ràng buộc in cả thẻ `<code>` ra màn hình.
 - **Nguyên nhân:** `ProblemCard.tsx` và `TrangBaiClient.tsx` in gợi ý như chữ thường, trong khi người soạn viết theo kiểu HTML như phần đề.
@@ -53,6 +67,13 @@
 - **Cách sửa:** nút phụ xuống dưới mặt đường, nút Ôn đứng cạnh tiêu đề, bỏ nút lặp; cỡ tiệm tính theo chiều cao còn lại. Đo ở 360x640, 390x664, 390x844, 430x932.
 - **Ảnh hưởng:** người dùng điện thoại, trong lượt 21.
 - **Bài học:** trang xem thử phải có đủ thanh trên, thanh dưới như web thật.
+
+### 24/12/2026 — Chủ đề mùa — bảng ngày Tết chép tay sai năm 2030 (TET2030)
+- **Triệu chứng:** chưa ai thấy ngoài web, vì mới sai từ năm 2030: lời chào đếm ngược sẽ báo Tết Canh Tuất muộn một ngày (3/2 thay vì 2/2).
+- **Nguyên nhân:** `lib/chuDeMua/logic.ts › MUNG_MOT_TET` chép tay từ lịch Trung Quốc. Sóc năm đó rơi lúc 23 giờ 07 ngày 2/2 giờ Việt Nam, đã sang ngày 3/2 ở Bắc Kinh, nên hai nước ăn Tết lệch nhau một ngày. Trung thu 2034 lệch cùng kiểu (26/9).
+- **Cách sửa:** bỏ bảng, tính bằng thuật toán âm lịch múi giờ +7 (`lib/chuDeMua/amLich.ts`), test khoá 2024–2040 và ba năm lệch đã biết (1968, 1985, 2007).
+- **Ảnh hưởng:** chỉ lời chào ở trang; chưa người dùng nào gặp.
+- **Bài học:** âm lịch Việt Nam không phải lịch Trung Quốc. Đừng chép bảng, cũng đừng dùng `Intl` với lịch `chinese` (giờ Bắc Kinh, lại sai ở vài năm).
 
 ### 24/12/2026 — Ngoại ngữ — linh vật ở sảnh "bị câm" (GAUCAM2412)
 - **Triệu chứng:** chủ web bấm con gấu ở /language không nghe nó nói gì, dù nút loa đang bật.
@@ -558,9 +579,6 @@
 - **Ảnh hưởng:** mọi môn có đuôi chữ thường, từ 23/11.
 - **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
 
-
-
-
 ### 24/12/2026 — Cả web — cuộn giật và hiệu ứng tuyết làm máy nặng (CUONGIAT2412)
 - **Triệu chứng:** chủ web dùng thật thấy lag; tuyết đọng biến mất khi cuộn; treo tab thì tuyết che kín màn. Đo DPR 2: trang chủ đứng yên 19,2% luồng chính (CPU chậm 4 lần: 97,8%), cuộn trung bình 11–19 ms mỗi khung.
 - **Nguyên nhân:** ba thứ chồng nhau. (1) Hoạt ảnh CSS đặt trên thẻ `<svg>` (gấu, xe tuần lộc): Chrome không đưa lên luồng hợp thành, và chỉ một cái như vậy kéo mọi hoạt ảnh khác dựng khung liên tục. (2) Sáu luật `html:has([data-vo-noi]) ::-webkit-scrollbar…` ở `ui-v2.css`: mỗi lần trang thêm bớt nút là tính lại kiểu cả trang, kể cả khi tắt tuyết. (3) Một canvas phủ kín màn ở DPR 2 vẽ lại mỗi khung; gấu chat vẽ theo 120 Hz.
@@ -798,7 +816,6 @@
 - **Cách sửa:** sửa `_khach/tao_du_lieu.py` cho nhân vật và ca mẫu có thật; `_khach/so_lieu.py` tính mọi con số ra `_so.mjs`, bài viết `{{tên}}`; `scripts/fde-so-lieu.test.mjs` sinh lại dữ liệu, so từng chữ, và báo đỏ khi có con số gõ tay.
 - **Ảnh hưởng:** chưa lên web. Lập luận Chương 1, 2 viết lại: 32 trong 37 phút khách chờ là chưa ai mở phiếu, AI không rút ngắn được phần đó.
 - **Bài học:** đo được rồi vẫn phải hỏi "số này đo nhóm nào"; con số nào đứng trong câu văn thì cũng phải do chương trình viết ra.
-
 
 ### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
 - **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.
@@ -1164,8 +1181,6 @@
 - **Ảnh hưởng:** mọi trang con ở máy hẹp, không riêng khoá ngoại ngữ. Không mất dữ liệu.
 - **Bài học:** soát máy hẹp ở cả hai trạng thái khách và đã đăng nhập.
 
-
-
 ### 22/12/2026 — Dịch vụ ngoài — kho nhạc mở trả 0 bài mà không báo lỗi (NHACMO2212)
 - **Triệu chứng:** mục "Mưa và sấm" ra 14 bài, lát sau ra 0 bài, HTTP vẫn 200.
 - **Nguyên nhân:** máy tìm của Wikimedia Commons quá tải thì trả 200 kèm `{"error":{"code":"cirrussearch-too-busy-error"}}`. Openverse không khoá chỉ cho 10 lượt TÌM một ngày (tiêu đề `x-ratelimit-limit-anon_search`), hết là 429 tới hôm sau.
@@ -1298,7 +1313,6 @@
 - **Cách sửa:** `services/nhac/nguonMo.ts` coi `error` trong thân là hỏng, thử lại một lần; 429 thì nghỉ đúng `retry-after`; nhớ kết quả trong Redis 60 ngày và dùng bản cũ khi nguồn bận; không ra bài mà có nguồn hỏng thì báo 502.
 - **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
 - **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
-
 
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
@@ -5649,3 +5663,31 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm ghi chú hai ngôn ngữ ở mục JDK của hai môn; video cài công cụ của hai môn có thêm đoạn riêng `cc-jdk8`: cài JDK 8 cạnh bản 21, đổi Java Platform của dự án, gõ thử `var` để thấy gạch đỏ.
 - **Ảnh hưởng:** hai môn đó, từ khi khối công cụ lên web (23/12/2026).
 - **Bài học:** danh sách công cụ của một môn phải đối chiếu với bài cài đặt của chính môn đó, nhất là phiên bản dùng trong phòng thi.
+
+## 24/12/2026 — Cổng gwai hết tiền hoặc trả 403 thì có chỗ người dùng nhận thẳng lỗi (GWAIHONG2412)
+- **Triệu chứng:** chưa có ai báo; lộ ra khi cho cổng giả hỏng đủ 14 kiểu rồi chạy từng tính năng. Phòng lab báo lỗi khi cổng trả 402, 403, 429, 5xx. AI Code Pro 2 và Max dừng ở lỗi 401, 403, 404. Cổng trả HTTP 200 kèm câu "Insufficient balance…" thì câu đó hiện ra như câu trả lời ở khung chat, gia sư và AI Code.
+- **Nguyên nhân:** `llm/gateway.ts › endpointFor` giữ phòng lab và gia sư phòng thi ở cổng đang hỏng (viết từ hồi modelapi chưa có model dùng được); `agent/turn.ts` coi 401/403/404 là lỗi của câu hỏi; chỉ CT Work, chấm thi và lồng tiếng nhận ra câu báo lỗi. Hết giờ thì `interview/llm/index.ts` thử lại đúng cổng đang treo nên chờ gấp đôi. Nút Tắt gwai của quản trị không có tác dụng khi máy chủ có khoá.
+- **Cách sửa:** `llm/cauLoiCong.ts` nhận ra câu báo lỗi và lỗi hết tiền ở một chỗ cho mọi đường; mọi việc lùi sang modelapi trong cùng lượt; hết tiền hoặc khoá hỏng thì nghỉ 10 phút thay vì 1; gãy giữa câu thì giữ phần đã hiện. Trang quản trị có bảng cổng nào vừa trả lời từng việc và lý do lần nghỉ gần nhất (`llm/soPhucVu.ts`).
+- **Ảnh hưởng:** không có số liệu cho các lượt trước đây vì log cũ không tách được. Test `llm/gwaiHong.test.ts` giữ lại đủ các kiểu hỏng.
+- **Bài học:** ngoại lệ "việc này không được lùi" phải ghi điều kiện hết hiệu lực. Đường lùi phải thử bằng cổng hỏng thật nhiều kiểu, không chỉ 500.
+
+## 24/12/2026 — Thẻ khoá học dưới câu trả lời của CuongMini hiện "Web Programming Foundations|||Nền tảng Lập trình Web" (WEB-62)
+- **Triệu chứng:** hỏi khoá nào nên học trước, thẻ khoá ở khung nhỏ và /chat ghi cả hai thứ tiếng cách nhau bằng "|||".
+- **Nguyên nhân:** `frontend/src/components/cuongmini/NoiRieng.tsx` lấy thẳng `title` của `GET /courses`. Rà ra thêm: danh sách khoá trong lời dặn (`kienThucCuongThai/index.ts`), tên khoá và tên bài của gia sư (`courseTutor.service.ts`), kế hoạch học (`hocTap/keHoachAI.ts`), đoạn RAG và tiêu đề trang gửi lên đều đưa nguyên chuỗi, nên model có thể chép lại dấu đó vào câu trả lời.
+- **Cách sửa:** tách theo ngôn ngữ ở từng chỗ; `utils/songNgu.ts › boDauGachDung` cho chữ tự do; phía trình duyệt lọc thêm một lớp trong `lienKetTraLoi.ts`, nên cuộc trò chuyện cũ cũng hết dấu. App máy tính dùng chung máy chủ nên câu chữ cũng sạch.
+- **Ảnh hưởng:** các khoá có tên khác nhau giữa hai thứ tiếng, từ khi có thẻ khoá.
+- **Bài học:** tên trong CSDL là dữ liệu hai thứ tiếng. Test giữ: đưa dữ liệu "EN|||VI" vào mọi nguồn rồi soát cả lời dặn, không soát từng hàm.
+
+## 24/12/2026 — CuongMini nói chưa biết khoá có mấy bài, thuộc kỳ mấy, trong khi trang đang ghi (WEB-63)
+- **Triệu chứng:** ở /courses hỏi "Khoá PostgreSQL có bao nhiêu bài học?", "Khoá Docker thuộc kỳ mấy?" thì trả lời chưa có thông tin chắc chắn; thẻ khoá ngay bên dưới ghi 121 bài.
+- **Nguyên nhân:** lời dặn chỉ có tên, mức và link của khoá (`kienThucCuongThai/index.ts`). Tìm khoá theo chủ đề tính độ phủ cả câu, nên câu hỏi có thêm vài chữ là không ra khoá nào. Môn Academy hỏi bằng mã (FER202) cũng không ra vì chỉ mục không có mã môn.
+- **Cách sửa:** `search/soLieuKhoa.ts` đọc số bài, chương, kỳ, giờ video, giá của mọi khoá từ đúng nguồn của thẻ khoá; đưa vào danh sách khoá, vào khoá khớp câu hỏi, vào khoá của trang đang mở và vào gia sư bài học. Hỏi con số thì tìm theo tên khoá và mã môn.
+- **Ảnh hưởng:** mọi bậc CuongMini, từ khi có khung chat.
+- **Bài học:** test giữ con số phải so với API mà trang đang đọc (`soLieuKhoa.db.test.ts`), không so với số chép tay.
+
+## 24/12/2026 — Tiêu đề khung gia sư trong bài học bị chồng chữ khi trang hiện tiếng Anh (WEB-61)
+- **Triệu chứng:** mở bài 8.1 FER202 ở khổ 1440, "CuongMini", "Lesson tutor" và "Watched the video" đè lên nhau.
+- **Nguyên nhân:** `frontend/src/components/chat/GiaSuTrongRobot.tsx` đặt hai huy hiệu không xuống dòng cạnh năm nút, trong khung rộng 420 px chỉ còn khoảng 130 px cho chữ. Tiếng Việt ngắn hơn nên ít lộ. Khung cuối bài (`CourseTutor.tsx`) ở 390 px cũng thiếu chỗ như vậy.
+- **Cách sửa:** `giaSu/DauGiaSu.tsx`: tên, rồi một dòng phụ tự cắt bằng dấu ba chấm; "đã xem video" thành biểu tượng có chữ giải thích. Khung cuối bài cho huy hiệu xuống dòng.
+- **Ảnh hưởng:** mọi bài có video, giao diện tiếng Anh, từ khi khung có thêm nút (24/12/2026).
+- **Bài học:** thêm nút vào một hàng thì phải đo lại chữ dài nhất của cả hai thứ tiếng. `dauGiaSu.test.ts` đo chồng chữ trong Chromium ở 1440, 1100, 390.

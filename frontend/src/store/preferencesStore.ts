@@ -466,10 +466,18 @@ export const usePreferencesStore = create<PreferencesState>()(
         notifyTypes: s.notifyTypes,
         browserPush: s.browserPush,
         reduceMotion: s.reduceMotion,
+        hienTroLy: s.hienTroLy,
         hieuUngTen: s.hieuUngTen,
         localUpdatedAt: s.localUpdatedAt,
         serverUpdatedAt: s.serverUpdatedAt,
       }),
+      // Bản lưu trước 24/12/2026 thiếu `hienTroLy` (WEB-58): mốc giờ trên máy bằng mốc máy chủ nên không bao giờ lấy lại lựa chọn đã lưu ở tài khoản.
+      // Gặp bản thiếu khoá thì coi như máy này chưa có mốc giờ, để lần kéo kế tiếp nhận đúng giá trị của máy chủ.
+      merge: (luu, moi) => {
+        const cu = (luu ?? {}) as Partial<PreferencesState>;
+        const thieu = Object.keys(cu).length > 0 && !('hienTroLy' in cu) && Boolean(cu.serverUpdatedAt);
+        return { ...moi, ...cu, ...(thieu ? { localUpdatedAt: null } : {}) };
+      },
       // zustand persist v4 fires this after rehydrate. We use it to
       // rewire the sound service getters (the store changed, so the
       // service's closures would otherwise point to the stale

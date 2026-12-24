@@ -48,6 +48,7 @@ import TrangHocV2, { type TrangHocV2Props } from '@/components/courses/hoc/v2/Tr
 import { KhungChoHocV2, LoiHocV2 } from '@/components/courses/hoc/v2/KhungChoHocV2';
 import dynamic from 'next/dynamic';
 import { useNoi } from '@/lib/noi';
+import { quenDiemCay } from '@/components/chuDeMua/canh/quenDiemCay';
 
 // Bôi đen → "📝 Lưu vào sổ tay" + mục "Ghi chú của bạn cho bài này".
 // Tải lười, và tự tắt khi chưa đăng nhập — xem LuuVaoSoTay.tsx.
@@ -501,6 +502,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
         lastPositionSeconds: 0,
       }]);
       setVideoCompleted(true);
+      quenDiemCay();
       toast.success('Lesson completed!');
     } catch {
       toast.error('Unable to save progress');

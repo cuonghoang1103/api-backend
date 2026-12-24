@@ -3,27 +3,28 @@
  * `gateway.ts`. `gateway.ts` cố ý không đụng CSDL (nó chạy trong test thuần),
  * nên phần đọc/ghi `app_settings` nằm ở đây và chỉ đẩy giá trị vào bộ nhớ.
  *
- * Mặc định TẮT. Đọc hỏng ⇒ giữ giá trị đang có (lần đầu = tắt).
+ * Quản trị chưa bấm lần nào ⇒ có khoá gwai là bật. Đọc hỏng ⇒ giữ giá trị đang có.
  */
 import { prisma } from '../../config/database.js';
 import { logger } from '../../utils/logger.js';
 import {
-  congAgent, ctworkDiRambo, datRamboBatAdmin, docDsModelRamboDaNho, docModelRambo, ketQuaThuRamboGanNhat, lanKiemRamboGanNhat,
+  congAgent, congRamboCauHinh, ctworkDiRambo, datRamboBatAdmin, docDsModelRamboDaNho, docModelRambo, ketQuaThuRamboGanNhat, lanKiemRamboGanNhat, lanNgatRamboGanNhat,
   ramboBat, ramboDangNghi, ramboSonic,
 } from './gateway.js';
+import { docPhucVu, type DongPhucVu } from './soPhucVu.js';
 
-const KHOA = 'rambo_bat';
+/* Khoá mới (24/12/2026): giá trị cũ ở `rambo_bat` là của cổng rambo đã bỏ, đọc lại có thể vô tình tắt gwai. Chưa có dòng này ⇒ có khoá là bật. */
+const KHOA = 'gwai_bat';
 let nhip: ReturnType<typeof setInterval> | null = null;
 
 export async function docCongTacRambo(): Promise<boolean> {
   try {
     const r = await prisma.appSetting.findUnique({ where: { key: KHOA } });
-    const v = r?.value === '1';
-    datRamboBatAdmin(v);
-    return v;
+    datRamboBatAdmin(r ? r.value === '1' : null);
+    return ramboBat();
   } catch (err) {
     logger.warn('[rambo] không đọc được công tắc — giữ giá trị cũ', { error: (err as Error).message });
-    return false;
+    return ramboBat();
   }
 }
 
@@ -59,6 +60,10 @@ export interface TrangThaiRambo {
   coCauHinh: boolean;
   /** Cầu dao đang mở (vừa hỏng, đang nghỉ) ⇒ mọi việc tạm lùi. */
   dangNghi: boolean;
+  /** Lần cổng bị cho nghỉ gần nhất và vì sao (`khoaHong` = hết tiền hoặc khoá hỏng, phải có người xử lý). */
+  ngatGanNhat: { luc: string; khoaHong: boolean; lyDo: string } | null;
+  /** Cổng nào đang trả lời từng việc, đếm từ lúc máy chủ khởi động. */
+  phucVu: DongPhucVu[];
   /** Lần gõ cửa gần nhất (mũi dò / app / nút Thử). */
   kiemGanNhat: { luc: string; song: boolean } | null;
   /** Model Sonnet đang dùng cho CuongMini Default + CT Work (tên thật — CHỈ admin thấy). */
@@ -70,13 +75,16 @@ export interface TrangThaiRambo {
 export function trangThaiRambo(): TrangThaiRambo {
   const env = process.env.RAMBO_BAT?.trim();
   const k = lanKiemRamboGanNhat();
+  const ngat = lanNgatRamboGanNhat();
   const ds = docDsModelRamboDaNho();
   const thu = ketQuaThuRamboGanNhat();
   return {
     bat: ramboBat(),
     nguon: env === '1' || env === '0' || env === 'true' || env === 'false' ? 'env' : 'admin',
-    coCauHinh: Boolean(process.env.AGENT_GATEWAY_BASE_URL?.trim() && process.env.AGENT_GATEWAY_API_KEY?.trim()),
+    coCauHinh: congRamboCauHinh() !== null,
     dangNghi: ramboDangNghi(),
+    ngatGanNhat: ngat ? { luc: new Date(ngat.luc).toISOString(), khoaHong: ngat.khoaHong, lyDo: ngat.lyDo } : null,
+    phucVu: docPhucVu(),
     kiemGanNhat: k ? { luc: new Date(k.luc).toISOString(), song: k.song } : null,
     modelSonic: ramboSonic(),
     dsModel: ds ? { luc: new Date(ds.luc).toISOString(), ids: ds.ids } : null,

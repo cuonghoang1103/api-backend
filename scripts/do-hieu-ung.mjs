@@ -3,6 +3,7 @@
  * Đo hiệu ứng (robot CuongMini, tuyết, dây đèn) tốn bao nhiêu máy so với lúc tắt hết. Mở Chrome thật, có cửa sổ, DPR 2. Chỉ đọc trang.
  *
  *   node scripts/do-hieu-ung.mjs https://cuongthai.com
+ *   node scripts/do-hieu-ung.mjs http://127.0.0.1:3000 --chude=xuan:tet    (mùa:lễ, xem CAC_LE ở frontend/src/lib/chuDeMua/leHoi.ts; mặc định dong)
  *   node scripts/do-hieu-ung.mjs http://127.0.0.1:3000 --trang=/,/courses,/courses/linux-bash/learn --giay=40
  *   thêm --chi=yen hoặc --chi=cuon để chỉ đo một nửa
  *   thêm --muc=day | nhe | tuDong. Mặc định tuDong: web tự hạ mức như với người dùng thật, bảng ghi mức lúc kết thúc. `day` ép đầy đủ, để thấy trần chi phí.
@@ -17,18 +18,18 @@ import path from 'node:path';
 
 const [goc = 'https://cuongthai.com', ...co] = process.argv.slice(2);
 const lay = (k, md) => co.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3) ?? md;
-const TRANG = lay('trang', '/,/courses,/courses/linux-bash/learn').split(','); const GIAY = Number(lay('giay', '40')); const THEM = lay('truyvan', ''); const MUC = lay('muc', 'tuDong'); const CHI = lay('chi', ''); const LAN = Number(lay('lan', '3'));
+const TRANG = lay('trang', '/,/courses,/courses/linux-bash/learn').split(','); const GIAY = Number(lay('giay', '40')); const THEM = lay('truyvan', ''); const MUC = lay('muc', 'tuDong'); const CHI = lay('chi', ''); const LAN = Number(lay('lan', '3')); const [MUA, LE = ''] = lay('chude', 'dong').split(':');
 const req = createRequire(path.resolve(lay('playwright', process.cwd()), 'package.json')); const { chromium } = req('playwright');
 const b = await chromium.launch({ headless: co.includes('--an'), executablePath: lay('chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome') });
 
 async function moTrang(trang, bat, cham) {
   const c = await b.newContext({ viewport: { width: 1440, height: 860 }, deviceScaleFactor: 2 }); const p = await c.newPage();
-  await p.addInitScript(([bat2, mucEp]) => {
+  await p.addInitScript(([bat2, mucEp, mua, le]) => {
     if (mucEp !== 'tuDong') localStorage.setItem('chuDeMua.muc', mucEp);
-    localStorage.setItem('chuDeMua', bat2 ? 'dong' : 'macDinh'); localStorage.setItem('cm.hienLai2412', '1'); localStorage.setItem('cm.daChao', '1'); localStorage.setItem('cm.nhacKhuya', String(Date.now()));
+    localStorage.setItem('chuDeMua', bat2 ? mua : 'macDinh'); if (le) localStorage.setItem('chuDeMua.leRieng', le); localStorage.setItem('cm.hienLai2412', '1'); localStorage.setItem('cm.daChao', '1'); localStorage.setItem('cm.nhacKhuya', String(Date.now()));
     if (!bat2) { localStorage.setItem('chuDeMua.dong', '0'); const k = 'cuong-sound-prefs-v1'; let s = {}; try { s = JSON.parse(localStorage.getItem(k) || '{}'); } catch { s = {}; } localStorage.setItem(k, JSON.stringify({ version: s.version ?? 0, ...s, state: { ...(s.state || {}), hienTroLy: false } })); }
-  }, [bat, MUC]);
-  await p.goto(goc + trang + (THEM ? (trang.includes('?') ? '&' : '?') + THEM : ''), { waitUntil: 'load', timeout: 60_000 }); if (bat && !/\/(?:exam|learn)/.test(trang)) await p.waitForSelector('[data-lop-mua]', { state: 'attached', timeout: 20_000 }).catch(() => { throw new Error(`${trang}: lớp mùa không lên, số đo sẽ sai`); });
+  }, [bat, MUC, MUA, LE]);
+  await p.goto(goc + trang + (THEM ? (trang.includes('?') ? '&' : '?') + THEM : ''), { waitUntil: 'load', timeout: 60_000 }); if (bat && !/\/(?:exam|learn)/.test(trang)) await p.waitForSelector('[data-lop-mua]', { state: 'attached', timeout: 60_000 }).catch(() => { throw new Error(`${trang}: lớp mùa không lên, số đo sẽ sai`); });
   await p.waitForTimeout(8000);
   const s = await c.newCDPSession(p); await s.send('Performance.enable', { timeDomain: 'threadTicks' }); /* giờ CPU của luồng, máy đang bận việc khác cũng không làm sai số */ if (cham > 1) await s.send('Emulation.setCPUThrottlingRate', { rate: cham });
   return { c, p, s };

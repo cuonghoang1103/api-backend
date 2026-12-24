@@ -199,7 +199,7 @@ export const CtcAssistantMessage = memo(function CtcAssistantMessage({ msg, stre
       )}
       {!(empty && streaming) && (
         <div className="ctc-prose">
-          <ChatMarkdown content={gonLienKet(nfc(msg.content))} renderMath={!streaming} />
+          <ChatMarkdown content={gonLienKet(nfc(msg.content), L('vi', 'en') === 'en')} renderMath={!streaming} />
           {streaming && <span className="ctc-caret" aria-hidden />}
         </div>
       )}

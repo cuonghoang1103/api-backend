@@ -46,12 +46,14 @@ import {
   xinDiemCuoi,
 } from '../llm/gateway.js';
 import { checkBudget, budgetMessage } from '../llm/budget.js';
+import { GiuDauCau, laCauLoiTraLoiTuDo, laLoiTienHoacKhoa } from '../llm/cauLoiCong.js';
+import { ghiGwaiHong, ghiPhucVu } from '../llm/soPhucVu.js';
 import { CAU_BAO_TRI, MA_LOI_BAO_TRI, chanBoiBaoTri } from './cuongMiniBaoTri.js';
 import { nenNguCanh, tinhMoc } from './compact.js';
 import { MAX_VIET_TIEP, gopVietTiep } from './vietTiep.js';
 import { chuPdfKhongDoc, sangAnthropic, stopSangFinish, toolSangAnthropic } from './anthropic.js';
 import {
-  anTenThat, baoCongHong, cauDoiCong, congDangHong, hangSo, laDefault, laLoiCongHong, modelapiGoiDuoc,
+  anTenThat, baoCongHong, cauDoiCong, congDangHong, hangSo, laDefault, laLoiCongHong, laLoiGwaiHong, modelapiGoiDuoc,
   timModel, tuongDuongCho, mucGocCua, type MucModel, dungChoNhom, tenModelNhom, MA_DEFAULT, mucChoNhom,
 } from './bangModel.js';
 import { loiHetTranModel, xemTranModel } from './tranModel.js';
@@ -1567,9 +1569,9 @@ export async function runAgentTurn(
         for (;;) {
           const congHong = loiNay instanceof CongAnthropicLoi
             ? laLoiCongHong(thongNay, loiNay.code)
-            : ep.label === 'cong-agent' ? maLoiCong(thongNay) !== 'LLM_ERROR_4XX' : laLoiCongHong(thongNay);
+            : ep.label === 'cong-agent' ? laLoiGwaiHong(thongNay) || maLoiCong(thongNay) !== 'LLM_ERROR_4XX' : laLoiCongHong(thongNay);
           if (!congHong) throw loiNay;
-          if (ep.label === 'cong-agent') baoRamboHong();
+          if (ep.label === 'cong-agent') { ghiGwaiHong('agent_code', loiNay); baoRamboHong({ khoaHong: laLoiTienHoacKhoa(Number(/HTTP (\d{3})/.exec(thongNay)?.[1]), thongNay), lyDo: thongNay }); }
           else baoCongHong(muc.cong);
           const tuModel = model;
           chotDoan();
@@ -1594,6 +1596,7 @@ export async function runAgentTurn(
         }
       }
 
+      ghiPhucVu('agent_code', ep.label === 'cong-agent' ? 'gwai' : ep.label === NHAN_CONG_ANTHROPIC ? 'chinh-hang' : ep.local ? 'may-nha' : 'modelapi', model);
       uocLuongDangBay = 0;
       { const du = locGoiY.xong(); if (du) emit({ type: 'text', delta: du }); }
       inTong += ketQua.inputTokens;
@@ -2188,9 +2191,18 @@ function modelChet(thongDiep: string): boolean {
  * hành vi. Rơi sang một nhà cung cấp khác không gọi được tool thì agent không
  * "sống sót" mà chỉ hỏng theo kiểu khó hiểu hơn.
  */
-async function goiCongCoLuoiDo(o: Parameters<typeof goiCong>[0]): Promise<KetQuaCong> {
+async function goiCongCoLuoiDo(goc: Parameters<typeof goiCong>[0]): Promise<KetQuaCong> {
+  // Cổng này có lúc trả HTTP 200 kèm câu "Insufficient balance…": giữ phần đầu, nhận ra thì ném như lỗi cổng để lượt tự đổi sang cổng kia.
+  const giu = new GiuDauCau(); const nha = goc.onText;
+  const o = { ...goc, onText: (t: string) => { const ra = giu.day(t); if (ra) nha(ra); } };
+  const soat = (k: KetQuaCong): KetQuaCong => {
+    if (!k.toolCalls.length && laCauLoiTraLoiTuDo(k.text)) throw new Error(`HTTP 402 cổng trả câu báo lỗi: ${k.text.trim().slice(0, 100)}`);
+    // Trống hoàn toàn (không phải bị cắt vì trần, không phải viết tiếp một câu dở) ⇒ đổi cổng luôn, gọi lại cổng này thường trống tiếp.
+    if (!k.toolCalls.length && !k.text.trim() && k.finishReason === 'stop' && goc.messages.at(-1)?.role !== 'assistant') throw new Error('HTTP 502 cổng trả lời trống');
+    const con = giu.tha(); if (con) nha(con); return k;
+  };
   try {
-    return await goiCong(o);
+    return soat(await goiCong(o));
   } catch (err) {
     const thong = (err as Error).message || '';
     const duPhong = modelChet(thong) ? modelDuPhong(o.model) : null;
@@ -2198,7 +2210,7 @@ async function goiCongCoLuoiDo(o: Parameters<typeof goiCong>[0]): Promise<KetQua
     logger.warn('agent: model chính không dùng được, thử model dự phòng', {
       chinh: o.model, duPhong, loi: thong.slice(0, 120),
     });
-    return goiCong({ ...o, model: duPhong });
+    return soat(await goiCong({ ...o, model: duPhong }));
   }
 }
 

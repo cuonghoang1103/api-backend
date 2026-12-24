@@ -16,8 +16,6 @@ export function duongRoi(x0: number, y0: number, x1: number, y1: number): Duong 
   const H = Math.max(40, y1 - y0), len = Math.min(34, H * 0.16), T = Math.min(2.05, Math.max(1.6, 1.25 + H / 800)), s = (Math.sqrt(2 * len) + Math.sqrt(2 * len + 2 * H)) / T, g = s * s, v = Math.sqrt(2 * g * len);
   return { T, tai: (t0) => { const t = Math.min(T, Math.max(0, t0)), u = t / T; return { x: x0 + (x1 - x0) * (1 - (1 - u) ** 2.2), y: y0 + (y1 - y0 < 40 ? (y1 - y0) * u : -v * t + (g * t * t) / 2), xoay: -20 * Math.sin(u * Math.PI * 2.5) * (1 - u) ** 0.55, ti: 0.5 + 0.5 * Math.min(1, u / 0.62) }; } };
 }
-/** Các khung cho Element.animate: vị trí tính sẵn, trình duyệt tự chạy ở luồng hợp thành. */
-export const khungRoi = (d: Duong, n = 44) => Array.from({ length: n + 1 }, (_, i) => { const p = d.tai((d.T * i) / n); return { transform: `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.xoay.toFixed(1)}deg) scale(${p.ti.toFixed(3)})` }; });
 
 /** Xe đi đều từ -260 px tới hết màn thêm 40 px (muaV2.module.css, `bay`): còn bao lâu (ms) nữa thì điểm `x` cách mép trái xe `lech` px tới nơi. */
 export const conBaoLau = (xeTrai: number, lech: number, x: number, rong: number, giay: number): number => ((x - lech - xeTrai) / ((rong + 300) / giay)) * 1000;

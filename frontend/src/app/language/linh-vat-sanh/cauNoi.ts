@@ -1,14 +1,18 @@
 /**
- * Câu tiếng Anh CuongMini nói ở sảnh /language (24/12/2026). Mức A1 tới A2, câu ngắn, không có con số nào phải đọc.
- * `id` là tên tệp tiếng ở /language/cuongmini/<id>.mp3 (thu sẵn, xem scripts/giong-cuongmini/). Đổi chữ `en` thì phải thu lại câu đó.
+ * Câu CuongMini nói ở sảnh /language và lúc vừa vào khoá (24/12/2026). Chưa chọn tiệm nào thì nói tiếng Anh; tới tiệm nào thì nói đúng tiếng đó.
+ * Tiếng Anh mức A1 tới A2 (bảng ở tệp này), tiếng Nhật N5 và tiếng Trung HSK 1 (cauNhatTrung.ts). Câu ngắn, không có con số nào phải đọc.
+ * `id` là tên tệp tiếng ở /sounds/cuongmini/<id>.mp3 (thu sẵn, xem scripts/giong-cuongmini/). Đổi chữ thì phải thu lại câu đó.
  */
 import type { CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
+import { CAU_NHAT_TRUNG } from './cauNhatTrung';
 
-export type NhomCau = 'moi' | 'quayLai' | 'nho' | 'nhoLam' | 'on' | 'chuoi' | 'tiep' | 'en' | 'ja' | 'zh' | 'vao' | 'bam';
-export interface CauNoi { id: string; nhom: NhomCau; en: string; vi: string; mat: CamXucCuongMini }
-const c = (id: string, nhom: NhomCau, en: string, vi: string, mat: CamXucCuongMini = 'vui'): CauNoi => ({ id, nhom, en, vi, mat });
+export type NhomCau = 'moi' | 'quayLai' | 'nho' | 'nhoLam' | 'on' | 'chuoi' | 'tiep' | 'en' | 'ja' | 'zh' | 'vao' | 'vaoJa' | 'vaoZh' | 'chaoEn' | 'chaoJa' | 'chaoZh' | 'bam';
+export type TiengNoi = 'en' | 'ja' | 'zh';
+/** `chu`: câu nói, ghi cách đọc dạng {日本語|にほんご}. `latin`: romaji hoặc pinyin cả câu. `vi`, `en`: nghĩa (câu tiếng Anh thì `en` chính là câu nói). */
+export interface CauNoi { id: string; nhom: NhomCau; tieng: TiengNoi; chu: string; latin?: string; en: string; vi: string; mat: CamXucCuongMini }
+const c = (id: string, nhom: NhomCau, en: string, vi: string, mat: CamXucCuongMini = 'vui'): CauNoi => ({ id, nhom, tieng: 'en', chu: en, en, vi, mat });
 
-export const CAU_NOI: readonly CauNoi[] = [
+const CAU_ANH: readonly CauNoi[] = [
   c('moi-1', 'moi', "Hi! I'm CuongMini. Let's learn together!", 'Chào bạn! Mình là CuongMini. Mình cùng học nhé!', 'vay'),
   c('moi-2', 'moi', 'Pick a shop and come in!', 'Chọn một tiệm rồi vào nhé!', 'vay'),
   c('moi-3', 'moi', 'A little every day is enough.', 'Mỗi ngày một chút là đủ.'),
@@ -28,12 +32,12 @@ export const CAU_NOI: readonly CauNoi[] = [
   c('en-1', 'en', "This is the English shop. Let's listen to some music!", 'Đây là tiệm tiếng Anh. Mình nghe nhạc nào!'),
   c('en-2', 'en', 'English? Good choice!', 'Tiếng Anh à? Chọn hay đó!'),
   c('en-3', 'en', 'Say it with me: practice makes perfect!', 'Đọc theo mình nhé: có công mài sắt, có ngày nên kim!', 'nghe'),
-  c('ja-1', 'ja', 'This is the Japanese station. All aboard!', 'Đây là ga tiếng Nhật. Lên tàu thôi!'),
-  c('ja-2', 'ja', 'Japanese? The train is ready!', 'Tiếng Nhật à? Tàu sẵn sàng rồi!'),
-  c('ja-3', 'ja', "Let's take the train to Japanese!", 'Mình lên tàu đi học tiếng Nhật nào!', 'mung'),
-  c('zh-1', 'zh', 'This is the Chinese shop. So many characters!', 'Đây là tiệm tiếng Trung. Nhiều chữ ghê!'),
-  c('zh-2', 'zh', "Chinese? Let's open a drawer!", 'Tiếng Trung à? Mình mở một ngăn tủ nào!'),
-  c('zh-3', 'zh', 'Every drawer has a new word.', 'Ngăn nào cũng có một từ mới.', 'nghe'),
+  c('bam-13', 'bam', 'Which language do you like today?', 'Hôm nay bạn thích tiếng nào?', 'nghe'),
+  c('bam-14', 'bam', 'One word, one smile, one step.', 'Một từ, một nụ cười, một bước.'),
+  c('bam-15', 'bam', "Let's take it slow and have fun!", 'Mình học từ từ và thật vui nhé!'),
+  c('bam-16', 'bam', 'You are my best friend!', 'Bạn là bạn thân của mình!', 'mung'),
+  c('en-4', 'en', 'Hello! Come and learn English with me.', 'Chào bạn! Vào học tiếng Anh với mình nhé.', 'vay'),
+  c('en-5', 'en', 'English is fun. Let me show you!', 'Tiếng Anh vui lắm. Để mình chỉ cho!'),
   c('vao-1', 'vao', 'Come in!', 'Mời vào!', 'vay'),
   c('vao-2', 'vao', "Let's go!", 'Đi thôi!', 'vay'),
   c('vao-3', 'vao', 'Follow me!', 'Theo mình nhé!', 'vay'),
@@ -50,6 +54,17 @@ export const CAU_NOI: readonly CauNoi[] = [
   c('bam-11', 'bam', 'Good morning! Good evening! Hello!', 'Chào buổi sáng! Chào buổi tối! Xin chào!', 'vay'),
   c('bam-12', 'bam', "Don't give up. I'm here with you.", 'Đừng bỏ cuộc. Có mình ở đây.', 'vay'),
 ];
+/** Câu chào lúc vừa vào khoá tiếng Anh dùng lại các câu đã thu ở trên. */
+const CHAO_ANH = ['quaylai-1', 'tiep-1', 'moi-3', 'bam-2', 'bam-8'];
+export const CAU_NOI: readonly CauNoi[] = [...CAU_ANH, ...CAU_NHAT_TRUNG];
+
+/** Tiếng nào đã thu xong. Chưa có tiếng thì chỉ hiện chữ, không đọc thay bằng tiếng khác. */
+export const CO_TIENG: Record<TiengNoi, boolean> = { en: true, ja: false, zh: false };
+export const NHOM_VAO: Record<TiengNoi, NhomCau> = { en: 'vao', ja: 'vaoJa', zh: 'vaoZh' };
+export const NHOM_CHAO: Record<TiengNoi, NhomCau> = { en: 'chaoEn', ja: 'chaoJa', zh: 'chaoZh' };
+/** Tách {chữ|cách đọc} thành từng đoạn để vẽ chữ nhỏ trên đầu. */
+export const tachDoc = (chu: string): [chu: string, doc?: string][] => chu.split(/(\{[^{}|]+\|[^{}|]+\})/).filter(Boolean).map((x) => { const m = /^\{([^|]+)\|([^}]+)\}$/.exec(x); return m ? [m[1], m[2]] : [x]; });
+export const chuTron = (chu: string) => tachDoc(chu).map(([x]) => x).join('');
 
 export interface TinhHinhSanh { vangNgay: number | null; due: number; streak?: number; dangHoc: boolean }
 /** Vắng lâu trước hết, rồi thẻ cần ôn, chuỗi ngày, vừa quay lại, đang học dở, người mới. */
@@ -58,5 +73,5 @@ export function nhomTheoTinhHinh({ vangNgay: v, due, streak, dangHoc }: TinhHinh
 }
 /** Một câu trong nhóm, tránh câu vừa nói. */
 export function chonCau(nhom: NhomCau, truoc?: string, ngau = Math.random()): CauNoi {
-  const ds = CAU_NOI.filter((x) => x.nhom === nhom && x.id !== truoc); return ds[Math.min(ds.length - 1, Math.floor(ngau * ds.length))];
+  const ds = CAU_NOI.filter((x) => (nhom === 'chaoEn' ? CHAO_ANH.includes(x.id) : x.nhom === nhom) && x.id !== truoc); return ds[Math.min(ds.length - 1, Math.floor(ngau * ds.length))];
 }

@@ -128,11 +128,21 @@ function ssmlDanhVan(text: string): string {
   return `<speak>${body}</speak>`;
 }
 
+/**
+ * Giọng trẻ, dễ thương cho câu CuongMini nói ở trang Ngoại ngữ (24/12/2026). Danh sách riêng: chỉ scripts/cuongmini/thu-giong.mjs dùng để thu
+ * MỘT lần, người dùng không chọn được, nên không nằm trong `GIONG`.
+ */
+export const GIONG_CUONGMINI = { 'ja-aoi': 'ja-JP-AoiNeural', 'ja-mayu': 'ja-JP-MayuNeural', 'zh-xiaoshuang': 'zh-CN-XiaoshuangNeural', 'zh-xiaoyi': 'zh-CN-XiaoyiNeural' } as const;
+/** Thu một câu cho CuongMini. Thiếu khoá hay Azure lỗi thì ném lỗi, KHÔNG lùi sang dịch vụ khác. */
+export function thuCauCuongMini(text: string, giong: keyof typeof GIONG_CUONGMINI): Promise<Buffer> {
+  if (!process.env.AZURE_SPEECH_KEY) throw new Error('Thiếu AZURE_SPEECH_KEY'); return synthesizeAzure(text, giong, 1, false, 'audio-24khz-160kbitrate-mono-mp3');
+}
+
 /** Azure: SSML có prosody (tốc độ) và say-as cho bài đánh vần. Lỗi → ném, bên gọi tự lùi. */
-async function synthesizeAzure(text: string, giong: Giong, toc: number, danhVan: boolean): Promise<Buffer> {
+async function synthesizeAzure(text: string, giong: Giong | keyof typeof GIONG_CUONGMINI, toc: number, danhVan: boolean, dinhDang = 'audio-24khz-48kbitrate-mono-mp3'): Promise<Buffer> {
   const key = process.env.AZURE_SPEECH_KEY!;
   const region = process.env.AZURE_SPEECH_REGION || 'eastasia';
-  const name = GIONG_AZURE[giong];
+  const name = Object.hasOwn(GIONG_CUONGMINI, giong) ? GIONG_CUONGMINI[giong as keyof typeof GIONG_CUONGMINI] : GIONG_AZURE[giong as Giong];
   const body = danhVan ? ssmlDanhVan(text).replace(/^<speak>|<\/speak>$/g, '') : escXml(text);
   const rate = `${Math.round((toc - 1) * 100)}%`;
   const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${name.slice(0, 5)}">`
@@ -142,7 +152,7 @@ async function synthesizeAzure(text: string, giong: Giong, toc: number, danhVan:
     headers: {
       'Ocp-Apim-Subscription-Key': key,
       'Content-Type': 'application/ssml+xml',
-      'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+      'X-Microsoft-OutputFormat': dinhDang,
       'User-Agent': 'cuongthai-ielts',
     },
     signal: AbortSignal.timeout(20_000),

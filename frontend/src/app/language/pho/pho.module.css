@@ -254,8 +254,8 @@
   .tiem:last-child { margin-right: 14vw; }
   .pho::after { height: 20vw; max-height: 74px; }
   .troi .nhaXa { height: 300px; }
-  .duong { min-height: 168px; }
-  .choLoi { left: calc(var(--x) + var(--co) + 6px); top: 12px; max-width: calc(100% - var(--x) - var(--co) - 18px); }
+  .duong { min-height: 186px; padding: 12px 0 14px; }
+  .choLoi { position: relative; left: auto; top: auto; width: auto; max-width: none; margin: 0 12px 0 calc(var(--x) + var(--co) + 6px); } /* câu dài thì mặt đường tự cao thêm */
   .trongQuay { padding: 12px 0 44px; }
   .quayDau { padding: 0 16px; }
   .chonTieng { width: 100%; }

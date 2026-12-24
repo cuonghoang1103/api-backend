@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Ngoại ngữ — linh vật ở sảnh "bị câm" (GAUCAM2412)
+- **Triệu chứng:** chủ web bấm con gấu ở /language không nghe nó nói gì, dù nút loa đang bật.
+- **Nguyên nhân:** `giongGau.ts` chỉ kêu líu ríu bằng Web Audio, chưa từng đọc câu nào thành lời; trên iPhone, iPad tiếng Web Audio nhiều khả năng còn bị tắt theo nút gạt im lặng (chưa kiểm trên máy thật).
+- **Cách sửa:** CuongMini nói câu thu sẵn, phát bằng một thẻ audio sau cú chạm đầu tiên (`linh-vat-sanh/tiengCuongMini.ts`); câu nào chưa có tiếng thì chỉ hiện chữ.
+- **Ảnh hưởng:** sảnh ngoại ngữ, cả hai phong cách.
+- **Bài học:** "có tiếng" phải nghe thử như người dùng; tiếng cần nghe được thì dùng thẻ audio, Web Audio chỉ cho tiếng nền.
+
+### 24/12/2026 — Ngoại ngữ — con phố ban đêm tốn 7% luồng chính lúc đứng yên (TAULUOT2412)
+- **Triệu chứng:** /language ở chế độ tối, không đụng gì mà trình duyệt vẫn vẽ lại liên tục.
+- **Nguyên nhân:** vệt đèn tàu ở nhà ga chạy bằng `background-position` (`pho.module.css › tau-luot`), mỗi khung là một lần vẽ lại.
+- **Cách sửa:** đổi sang `transform` trên một lớp riêng: 7,2% còn 2,3%. Máy yếu (`mucMay.ts`) thì tắt hẳn các chi tiết chạy hoài.
+- **Ảnh hưởng:** người mở sảnh ngoại ngữ buổi tối.
+- **Bài học:** hoạt hình chạy mãi chỉ được dùng transform và opacity.
+
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
 - **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.

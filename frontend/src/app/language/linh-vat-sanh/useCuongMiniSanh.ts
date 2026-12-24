@@ -2,7 +2,7 @@
 
 /** CuongMini ở sảnh nói gì, lúc nào. Dùng chung cho Con phố và Cổ điển. Chữ luôn hiện; tiếng chỉ phát sau lần chạm đầu tiên và khi loa đang bật. */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { chonCau, nhomTheoTinhHinh, type CauNoi, type NhomCau, type TinhHinhSanh } from './cauNoi';
+import { chonCau, CO_TIENG, nhomTheoTinhHinh, type CauNoi, type NhomCau, type TinhHinhSanh } from './cauNoi';
 import { daChamTrang, dangTat, datTat, dung, phat } from './tiengCuongMini';
 
 export function useCuongMiniSanh(tinhHinh: TinhHinhSanh | null) {
@@ -12,9 +12,9 @@ export function useCuongMiniSanh(tinhHinh: TinhHinhSanh | null) {
   const noiCau = useCallback((c: CauNoi, imLang = false, nen?: string) => {
     truoc.current = c.id; datCau(c); window.clearTimeout(hen.current); datDangNoi(true); chuaChao.current = null;
     // Không có tiếng (loa tắt, chưa chạm, lỗi tải) thì vẫn làm nét mặt đủ lâu để đọc xong câu.
-    const phatDuoc = !imLang && phat(c.id, (n) => { window.clearTimeout(hen.current); datDangNoi(n); }, nen); if (!phatDuoc) hen.current = window.setTimeout(() => datDangNoi(false), 1600 + c.en.length * 45); return phatDuoc;
+    const phatDuoc = !imLang && phat(CO_TIENG[c.tieng] ? c.id : null, (n) => { window.clearTimeout(hen.current); datDangNoi(n); }, nen); if (!phatDuoc) hen.current = window.setTimeout(() => datDangNoi(false), 1600 + (c.latin ?? c.en).length * 45); return phatDuoc;
   }, []);
-  /** `imLang`: chỉ đổi chữ. `nen`: tiếng nền phát cùng lúc (chuông cửa, cổng soát vé, rèm). */
+  /** Tiếng chưa thu xong thì chỉ hiện chữ, không đọc bằng tiếng khác. `imLang`: chỉ đổi chữ. `nen`: tiếng nền phát cùng lúc (chuông cửa, cổng soát vé, rèm). */
   const noi = useCallback((nhom: NhomCau, imLang = false, nen?: string) => noiCau(chonCau(nhom, truoc.current), imLang, nen), [noiCau]);
 
   /* Lời chào theo tình hình học, một lần khi đã biết đủ. Lúc đó trình duyệt chưa cho phát tiếng: giữ lại, chạm vào trang lần đầu thì nói đúng câu đang hiện. */

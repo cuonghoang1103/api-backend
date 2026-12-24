@@ -9,7 +9,7 @@
  * Ảnh tiệm dựng bằng Blender (kịch bản ở scripts/hinh/pho-ngoai-ngu/): nền ban ngày, nền ban đêm, và một lớp CHỈ có ánh đèn,
  * chồng lên bằng `mix-blend-mode: screen` khi tiệm sáng đèn. Ảnh nằm trong CSS nên mỗi người chỉ tải một nền.
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { PrefetchKind } from 'next/dist/client/components/router-reducer/router-reducer-types';
@@ -20,11 +20,13 @@ import { NutKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NutKhungCanh';
 import { useKhungCanh } from '@/components/sach-hoc/vo/khung-canh/useKhungCanh';
 import { NutPhongCach } from '@/components/language/vo/NutPhongCach';
 import { SpeakerButton } from '@/components/language/primitives';
+import { docMuc, ngheMuc } from '@/components/cuongmini/mucMay';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import type { MaTieng } from '@/lib/tienDoBaKhoa';
 import { CHU, type ChuNN } from '../chuNgoaiNgu';
 import { DanhSach } from '../DanhSach';
 import { LoiCuongMini } from '../linh-vat-sanh/LoiCuongMini';
+import { CAU_NOI, CO_TIENG, NHOM_VAO } from '../linh-vat-sanh/cauNoi';
 import { napTruoc } from '../linh-vat-sanh/tiengCuongMini';
 import { useChoCuaTrang } from '../linh-vat-sanh/useChoCuaTrang';
 import { useCuongMiniSanh } from '../linh-vat-sanh/useCuongMiniSanh';
@@ -67,6 +69,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
   }, [maTiep]);
 
   /* CuongMini */
+  const chay = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const) !== 'nhe' && kc.hieuUng; // máy yếu thì bỏ mưa và các chi tiết chạy hoài ở ba tiệm
   const nhom = useMemo(() => (sanSang ? { vangNgay, due: tiep?.due ?? 0, streak, dangHoc: !!tiep } : null), [sanSang, vangNgay, tiep, streak]);
   const cm = useCuongMiniSanh(nhom); const { noi } = cm; const hoi = useNutNoiStore((x) => x.mo);
   const tay = useRef<TayNam>(null); const san = useRef<HTMLDivElement>(null); useChoCuaTrang(san);
@@ -74,7 +77,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
   useEffect(() => { const f = () => setCo(window.innerWidth < 760 ? 108 : 150); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   const datBen = useCallback((b: 'trai' | 'phai', x: number) => setBen({ ben: b, x }), []);
 
-  /** Rê (hay vuốt, trên điện thoại) tới tiệm nào thì tiệm đó sáng, CuongMini đi tới và nói. Tiếng chỉ phát lần đầu mỗi tiệm, sau đó chỉ đổi chữ. */
+  /** Rê (hay vuốt, trên điện thoại) tới tiệm nào thì tiệm đó sáng, CuongMini đi tới và nói bằng tiếng của tiệm đó. Tiếng chỉ phát lần đầu mỗi tiệm, sau đó chỉ đổi chữ. */
   const hen = useRef(0); const daGioiThieu = useRef(new Set<MaTieng>()); const dangO = useRef<MaTieng | null>(null);
   const toiTiem = useCallback((code: MaTieng, treo = 140) => {
     window.clearTimeout(hen.current); setRe(code); if (dangO.current === code) return;
@@ -90,10 +93,10 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
 
   /** Vừa chạm là tải ngay trang học và ảnh trong tiệm; bấm xong thì diễn cảnh vào cửa, chạm lần nữa thì vào luôn. */
   const router = useRouter(); const daTai = useRef(new Set<string>()); const dangMo = useRef(false); useEffect(() => { dangMo.current = mo !== null; }, [mo]);
-  const taiTruoc = useCallback((t: Tiem) => { if (daTai.current.has(t.href)) return; daTai.current.add(t.href); router.prefetch(t.href, { kind: PrefetchKind.FULL }); const a = ANH_TRONG[t.code]; if (a) { const i = new Image(); i.src = a; void i.decode().catch(() => undefined); } const q = san.current?.closest<HTMLElement>('[data-may-quay]'); if (q) q.style.willChange = 'transform'; /* giữ cỡ vẽ hiện tại lúc phóng: không phải vẽ lại cả phố ở cỡ lớn */ ['vao-1', 'vao-2', 'vao-3'].forEach(napTruoc); napTruoc(`cua-${t.code}`); }, [router]);
+  const taiTruoc = useCallback((t: Tiem) => { if (daTai.current.has(t.href)) return; daTai.current.add(t.href); router.prefetch(t.href, { kind: PrefetchKind.FULL }); const a = ANH_TRONG[t.code]; if (a) { const i = new Image(); i.src = a; void i.decode().catch(() => undefined); } const q = san.current?.closest<HTMLElement>('[data-may-quay]'); if (q && docMuc() !== 'nhe') q.style.willChange = 'transform'; /* giữ cỡ vẽ hiện tại lúc phóng: không phải vẽ lại cả phố ở cỡ lớn */ if (CO_TIENG[t.code]) CAU_NOI.forEach((x) => { if (x.nhom === NHOM_VAO[t.code]) napTruoc(x.id); }); napTruoc(`cua-${t.code}`); }, [router]);
   const vao = useCallback((e: MouseEvent<HTMLAnchorElement>, t: Tiem) => {
     if (!nenDien(e.nativeEvent, window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return; const o = san.current?.querySelector<HTMLElement>(`[data-tiem="${t.code}"]`); if (o) setRongTiem(o.clientWidth);
-    roi(); const lanDau = !dangMo.current; if (tay.current?.vaoCua(t.code, () => router.push(t.href))) { e.preventDefault(); if (lanDau) noi('vao', false, `cua-${t.code}`); }
+    roi(); const lanDau = !dangMo.current; if (tay.current?.vaoCua(t.code, () => router.push(t.href))) { e.preventDefault(); if (lanDau) noi(NHOM_VAO[t.code], false, `cua-${t.code}`); }
   }, [noi, roi, router]);
 
   return (
@@ -101,7 +104,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
       <div className={s.khungHinh} data-vao={mo ?? undefined}><div className={s.ngoaiTroi} data-may-quay>
         <div className={s.troi} aria-hidden>
           <NhaXa />
-          {kc.canh === 'mua-dem' && kc.hieuUng && <HatRoi loai="mua" />}
+          {kc.canh === 'mua-dem' && chay && <HatRoi loai="mua" />}
         </div>
 
         <header className={s.dau}>
@@ -126,15 +129,15 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
         <div ref={san} className={s.san}>
         <nav className={s.pho} aria-label={c.cacKhoa}>
           <ul ref={day}>
-            {tiem.map((t) => <CuaTiem key={t.code} t={t} c={c} nn={nn} laTiep={sanSang && t.code === tiep?.code} hieuUng={kc.hieuUng} re={re === t.code || mo === t.code} mo={mo === t.code ? rongTiem : 0} onRe={toiTiem} onRoi={roi} onCham={taiTruoc} onVao={vao} />)}
+            {tiem.map((t) => <CuaTiem key={t.code} t={t} c={c} nn={nn} laTiep={sanSang && t.code === tiep?.code} hieuUng={chay} re={re === t.code || mo === t.code} mo={mo === t.code ? rongTiem : 0} onRe={toiTiem} onRoi={roi} onCham={taiTruoc} onVao={vao} />)}
           </ul>
         </nav>
-        <div className={s.duong} data-san-mua="duong">
+        <div className={s.duong}>
           <div className={s.choLoi} data-ben={ben.ben} data-an={dangDi || undefined} style={{ '--x': `${ben.x}px`, '--co': `${co}px` } as CSSProperties}>
             <LoiCuongMini cau={cm.cau} nn={nn} tat={cm.tat} onLoa={cm.doiLoa} onHoi={hoi} ben={ben.ben} />
           </div>
         </div>
-        <SanKhau ref={tay} co={co} mat={cm.cau?.mat ?? 'thuong'} dangNoi={cm.dangNoi} ten={c.bamRobot} onBam={() => noi('bam')} onBen={datBen} onDi={setDangDi} onMo={setMo} />
+        <SanKhau ref={tay} co={co} mat={cm.cau?.mat ?? 'thuong'} dangNoi={cm.dangNoi} ten={c.bamRobot} onBam={() => noi(dangO.current && dangO.current !== 'en' ? dangO.current : 'bam')} onBen={datBen} onDi={setDangDi} onMo={setMo} />
         </div>
       </div><i className={s.anhVao} data-anh-vao aria-hidden /></div>
 

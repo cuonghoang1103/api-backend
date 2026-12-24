@@ -5,9 +5,11 @@
  *
  * Đi mà không trượt: chỉ đổi chỗ ĐÚNG lúc đổi khung chân (mỗi khung nửa sải), hoặc lúc hai chân đang rời đất. Mọi chuyển động là transform và opacity,
  * chạy bằng Web Animations nên trang vẫn mượt trong lúc trang học đang được dựng. Toạ độ cửa: vaoCua.ts.
+ * Máy yếu (mucMay.ts › 'nhe', cùng cờ với robot và lớp mùa): không đi bộ dọc phố, không phóng khung hình; cảnh vào cửa vẫn có.
  */
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import CuongMiniRobot, { type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
+import { docMuc } from '@/components/cuongmini/mucMay';
 import type { MaTieng } from '@/lib/tienDoBaKhoa';
 import { CUA, mocVaoCua } from './vaoCua';
 import s from './pho.module.css';
@@ -33,7 +35,7 @@ export const SanKhau = forwardRef<TayNam, { co: number; mat: CamXucCuongMini; da
     // Màn hẹp: phố cuộn ngang, robot đứng yên một bên; chỉ quay lại nói.
     if (rong < 760) { xong?.(); return; }
     const dich = Math.max(8, Math.min(rong - co - 8, g.l + g.w * 0.16)); const xa = dich - x.current; const buoc = Math.round(Math.abs(xa) / (co * NUA_SAI)); onBen(dich + co + 410 > rong ? 'trai' : 'phai', dich);
-    if (buoc < 2 || giam()) { dat(dich); datChe('dung'); onDi(false); xong?.(); return; }
+    if (buoc < 2 || giam() || docMuc() === 'nhe') { dat(dich); datChe('dung'); onDi(false); xong?.(); return; }
     onDi(true); v.dataset.huong = xa < 0 ? 'trai' : 'phai'; const x0 = x.current; let a: Animation;
     if (buoc <= DI_TOI_DA) { // Bước đi: robot chuyển chân mềm trong DOI_MS (cùng đường cong với RobotKhop), thân dời đúng quãng của bàn chân đang chạm đất rồi nghỉ tới khung sau.
       const kf: Keyframe[] = []; for (let i = 0; i < buoc; i += 1) { const den = `translate3d(${x0 + (xa * (i + 1)) / buoc}px,0,0)`; kf.push({ transform: `translate3d(${x0 + (xa * i) / buoc}px,0,0)`, offset: i / buoc, easing: 'cubic-bezier(.5,1,.89,1)' }, { transform: den, offset: (i + DOI_MS / KHUNG_MS) / buoc }); } kf.push({ transform: `translate3d(${dich}px,0,0)`, offset: 1 });
@@ -66,7 +68,7 @@ export const SanKhau = forwardRef<TayNam, { co: number; mat: CamXucCuongMini; da
       hh.push(v.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, delay: m.vay, fill: 'forwards' })); const n = 8; const mot = m.buoc / n; const [lx, ly, nho] = cua.di; const r = lay('robot'); if (r) hh.push(r.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, delay: m.vay, fill: 'forwards' }), r.animate([{ transform: 'translate3d(0,0,0) scale(1)' }, { transform: `translate3d(${(lx * g.w) / 100}px,${(ly * g.w) / 100}px,0) scale(${nho})` }], { duration: m.buoc, delay: m.vay, easing: `steps(${n}, end)`, fill: 'both' }));
       r?.querySelectorAll<HTMLElement>('[data-khung]').forEach((e, i) => { const kf = Array.from({ length: n + 1 }, (_, k) => ({ opacity: k % 4 === i ? 1 : 0, offset: k / n, easing: 'step-end' })); hh.push(e.animate(kf, { duration: mot * n, delay: m.vay, fill: 'both' })); });
       // 4. Khung hình tiến qua cửa, ánh đèn trong tiệm phủ dần.
-      const mq = S.closest<HTMLElement>('[data-may-quay]'); const am = mq?.parentElement?.querySelector<HTMLElement>('[data-anh-vao]'); if (mq && am) { const b = mq.getBoundingClientRect(); const cx = goc.left - b.left + g.l + (g.w * (cua.o[0] + cua.o[2])) / 200; const cy = goc.top - b.top + g.t + (g.h * (cua.o[1] + cua.o[3] * 1.6)) / 260; mq.style.transformOrigin = `${cx}px ${cy}px`; const t = { duration: m.tien[1], delay: m.tien[0], fill: 'both' } as const; hh.push(mq.animate([{ transform: 'scale(1)' }, { transform: 'scale(2.7)' }], { ...t, easing: 'cubic-bezier(.45,.05,.6,.95)' }), am.animate([{ opacity: 0 }, { opacity: 0, offset: 0.74 }, { opacity: 1 }], t)); }
+      const mq = S.closest<HTMLElement>('[data-may-quay]'); const am = mq?.parentElement?.querySelector<HTMLElement>('[data-anh-vao]'); if (mq && am && docMuc() !== 'nhe') { const b = mq.getBoundingClientRect(); const cx = goc.left - b.left + g.l + (g.w * (cua.o[0] + cua.o[2])) / 200; const cy = goc.top - b.top + g.t + (g.h * (cua.o[1] + cua.o[3] * 1.6)) / 260; mq.style.transformOrigin = `${cx}px ${cy}px`; const t = { duration: m.tien[1], delay: m.tien[0], fill: 'both' } as const; hh.push(mq.animate([{ transform: 'scale(1)' }, { transform: 'scale(2.7)' }], { ...t, easing: 'cubic-bezier(.45,.05,.6,.95)' }), am.animate([{ opacity: 0 }, { opacity: 0, offset: 0.74 }, { opacity: 1 }], t)); }
     });
     hen.current.push(cho(m.chuyen, chuyen));
     return true;

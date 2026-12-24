@@ -14,6 +14,7 @@
 
 import { type ReactNode } from 'react';
 import Link from 'next/link';
+import { LinkThe } from '@/components/common/LinkThe';
 import {
   ArrowRight,
   BookOpen,
@@ -183,23 +184,23 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
           </ul>
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-ct-sm text-ct-text-3">
             <span>{c.sanPham.videoCachLam}:</span>
-            <Link href={`/tech-trends/${VIDEO_HAU_TRUONG['ct-work'].baiViet.slug}`} className={LIEN_KET_CHU}>
+            <LinkThe href={`/tech-trends/${VIDEO_HAU_TRUONG['ct-work'].baiViet.slug}`} className={LIEN_KET_CHU}>
               CT Work
-            </Link>
+            </LinkThe>
             <span aria-hidden="true">·</span>
-            <Link href={`/tech-trends/${VIDEO_HAU_TRUONG['ai-code'].baiViet.slug}`} className={LIEN_KET_CHU}>
+            <LinkThe href={`/tech-trends/${VIDEO_HAU_TRUONG['ai-code'].baiViet.slug}`} className={LIEN_KET_CHU}>
               AI Code
-            </Link>
+            </LinkThe>
           </p>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ct-sm text-ct-text-3">
             <span>{c.sanPham.app}:</span>
-            <Link href="/ct-courses" className={LIEN_KET_CHU}>
+            <LinkThe href="/ct-courses" className={LIEN_KET_CHU}>
               {c.sanPham.ctCourses}
-            </Link>
+            </LinkThe>
             <span aria-hidden="true">·</span>
-            <Link href="/language/app" className={LIEN_KET_CHU}>
+            <LinkThe href="/language/app" className={LIEN_KET_CHU}>
               {c.sanPham.ctLanguage}
-            </Link>
+            </LinkThe>
           </p>
         </section>
       </div>
@@ -246,7 +247,7 @@ function KhuGhiChep({ nn, locale }: { nn: NgonNgu; locale: string }) {
           const noiBat = i === 0;
           return (
             <li key={d.title} className={cn('min-w-0', noiBat && 'sm:col-span-2 lg:col-span-2')}>
-              <Link href={href} className={cn(THE_BAM, 'flex h-full gap-4 p-5', noiBat ? 'flex-col sm:flex-row sm:items-start sm:p-6' : 'flex-col')}>
+              <LinkThe href={href} className={cn(THE_BAM, 'flex h-full gap-4 p-5', noiBat ? 'flex-col sm:flex-row sm:items-start sm:p-6' : 'flex-col')}>
                 <span
                   className={cn(
                     'flex shrink-0 items-center justify-center rounded-ct-md border border-ct-border bg-ct-surface-2',
@@ -274,7 +275,7 @@ function KhuGhiChep({ nn, locale }: { nn: NgonNgu; locale: string }) {
                     </span>
                   </span>
                 </span>
-              </Link>
+              </LinkThe>
             </li>
           );
         })}
@@ -397,7 +398,7 @@ function DaiHocTiep({ c, nn, muc }: { c: BoChuTC; nn: NgonNgu; muc: MucHocTiep[]
           const bai = pickLang(m.baiCuoi, nn);
           return (
             <li key={m.slug} className="min-w-0">
-              <Link href={m.href} className={cn(THE_BAM, 'flex h-full items-center gap-3 p-3')}>
+              <LinkThe href={m.href} className={cn(THE_BAM, 'flex h-full items-center gap-3 p-3')}>
                 <span className="relative flex aspect-video w-20 shrink-0 items-center justify-center overflow-hidden rounded-ct-sm border border-ct-border bg-ct-surface-2 text-ct-text-3">
                   {m.anh ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -425,7 +426,7 @@ function DaiHocTiep({ c, nn, muc }: { c: BoChuTC; nn: NgonNgu; muc: MucHocTiep[]
                     <span className="shrink-0 text-ct-xs tabular-nums text-ct-text-2">{c.hocTiep.tienDo(m.phanTram)}</span>
                   </span>
                 </span>
-              </Link>
+              </LinkThe>
             </li>
           );
         })}
@@ -445,13 +446,13 @@ function HangDuAn({ c }: { c: BoChuTC }) {
       <ul className="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
         {c.duAn.ds.map((p) => (
           <li key={p.ten}>
-            <Link href={p.href} className="group block rounded-ct-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ct-focus">
+            <LinkThe href={p.href} className="group block rounded-ct-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ct-focus">
               <span className="flex items-center gap-1.5 font-ct-heading text-ct-body font-semibold text-ct-text group-hover:text-ct-accent-text">
                 {p.ten}
                 <ArrowRight size={14} aria-hidden="true" className="opacity-0 transition-opacity group-hover:opacity-100" />
               </span>
               <span className="mt-1 block text-ct-sm text-ct-text-2">{p.moTa}</span>
-            </Link>
+            </LinkThe>
           </li>
         ))}
       </ul>
@@ -487,7 +488,7 @@ function DauKhu({
 
 function LienKetMuiTen({ href, nhan, className }: { href: string; nhan: string; className?: string }) {
   return (
-    <Link
+    <LinkThe
       href={href}
       className={cn(
         'group/lk ct-anim inline-flex min-h-10 items-center gap-1.5 self-start rounded-ct-xs text-ct-sm font-semibold text-ct-accent-text transition-colors duration-[120ms] hover:text-ct-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus sm:self-auto lg:min-h-0',
@@ -496,7 +497,7 @@ function LienKetMuiTen({ href, nhan, className }: { href: string; nhan: string; 
     >
       {nhan}
       <ArrowRight size={16} aria-hidden="true" className="ct-anim transition-transform duration-[120ms] group-hover/lk:translate-x-0.5" />
-    </Link>
+    </LinkThe>
   );
 }
 
@@ -579,13 +580,13 @@ function KhuLoTrinh({ c, d, ds }: { c: BoChuTC; d: DuLieuTrangChu; ds: (n: numbe
           const Icon = iconLoTrinh(r.icon);
           return (
             <li key={r.slug} className="min-w-0">
-              <Link
+              <LinkThe
                 href={`/roadmap/${r.slug}`}
                 className="ct-anim flex h-10 items-center gap-2 rounded-ct-md border border-ct-border bg-ct-surface px-3 text-ct-sm font-medium text-ct-text transition-[border-color,background-color] duration-[120ms] hover:border-ct-border-strong hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus"
               >
                 <Icon size={16} aria-hidden="true" className="shrink-0 text-ct-text-3" />
                 <span className="truncate">{r.title}</span>
-              </Link>
+              </LinkThe>
             </li>
           );
         })}
@@ -614,7 +615,7 @@ function TheNgonNgu({
 }) {
   return (
     <li className="min-w-0">
-      <Link href={href} className={cn(THE_BAM, 'flex h-full items-start gap-4 p-5')}>
+      <LinkThe href={href} className={cn(THE_BAM, 'flex h-full items-start gap-4 p-5')}>
         <span
           aria-hidden="true"
           lang={lang}
@@ -628,7 +629,7 @@ function TheNgonNgu({
           </h3>
           <p className="mt-1 text-ct-sm text-ct-text-2">{moTa}</p>
         </div>
-      </Link>
+      </LinkThe>
     </li>
   );
 }
@@ -650,14 +651,14 @@ function TheLuyen({
 }) {
   return (
     <li className="min-w-0">
-      <Link href={href} className={cn(THE_BAM, 'ct-lift flex h-full flex-col p-5')}>
+      <LinkThe href={href} className={cn(THE_BAM, 'ct-lift flex h-full flex-col p-5')}>
         <OIcon tone={tone}>{icon}</OIcon>
         <h3 className="ct-anim mt-4 font-ct-heading text-ct-h4 font-semibold text-ct-text transition-colors duration-[120ms] group-hover:text-ct-accent-text">
           {ten}
         </h3>
         <p className="mt-1 text-ct-sm text-ct-text-2">{moTa}</p>
         <p className="mt-auto min-h-[1.125rem] pt-4 text-ct-xs tabular-nums text-ct-text-3">{so ?? ''}</p>
-      </Link>
+      </LinkThe>
     </li>
   );
 }
@@ -679,7 +680,7 @@ function TheSanPham({
 }) {
   return (
     <li className="min-w-0">
-      <Link href={href} className={cn(THE_BAM, 'flex h-full flex-col p-6')}>
+      <LinkThe href={href} className={cn(THE_BAM, 'flex h-full flex-col p-6')}>
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logo} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 shrink-0 rounded-ct-md" />
@@ -695,7 +696,7 @@ function TheSanPham({
           {lienKet}
           <ArrowRight size={16} aria-hidden="true" className="ct-anim transition-transform duration-[120ms] group-hover:translate-x-0.5" />
         </span>
-      </Link>
+      </LinkThe>
     </li>
   );
 }

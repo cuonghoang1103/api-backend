@@ -13,7 +13,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import { LinkThe } from '@/components/common/LinkThe';
 import { docMuc } from '@/components/cuongmini/mucMay';
 import { AGENTS } from '../agentWorld/agents';
 import '../agentWorld/agentWorld.css';
@@ -77,7 +77,7 @@ export default function LangPixelV2({ c, nn }: { c: BoChuTC; nn: NgonNguTC }) {
         <ul className="flex flex-wrap gap-2">
           {AGENTS.map((a) => (
             <li key={a.id}>
-              <Link
+              <LinkThe
                 href={a.href}
                 onPointerEnter={() => keuHover('pop')}
                 className="ct-anim inline-flex h-9 items-center gap-2 rounded-full border border-ct-border bg-ct-surface px-3 text-ct-sm text-ct-text-2 transition-[border-color,color] duration-[120ms] hover:border-ct-border-strong hover:text-ct-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus"
@@ -86,7 +86,7 @@ export default function LangPixelV2({ c, nn }: { c: BoChuTC; nn: NgonNguTC }) {
                 <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-[2px]" style={{ background: a.accent }} />
                 <span className="font-semibold text-ct-text">{a.name}</span>
                 <span className="text-ct-text-3">{a.place[nn]}</span>
-              </Link>
+              </LinkThe>
             </li>
           ))}
         </ul>

@@ -171,6 +171,7 @@ export function TheDangKyV2({
         <AnhBia
           m={{ thumbnailUrl: course.thumbnailUrl ?? null, courseCode: course.courseCode ?? null }}
           ten={tenKhoa}
+          rong="380px"
           className={`${v2s.anhBia} absolute inset-0 h-full w-full object-cover`}
         />
       </div>

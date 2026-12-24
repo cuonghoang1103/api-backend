@@ -879,6 +879,7 @@ export default function CourseDetailPage({ initialCourse = null, cuoiTrang = nul
                 <AnhBia
                   m={{ thumbnailUrl: course.thumbnailUrl ?? null, courseCode: course.courseCode ?? null }}
                   ten={pickLang(course.title, locale)}
+                  rong="(min-width: 1024px) 460px, 100vw"
                   className="absolute inset-0 h-full w-full"
                 />
               </div>

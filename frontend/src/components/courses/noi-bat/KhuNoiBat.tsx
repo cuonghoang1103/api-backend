@@ -15,6 +15,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { LinkThe } from '@/components/common/LinkThe';
 import { ArrowRight, ChevronLeft, ChevronRight, Flame, Gift, GraduationCap, Sparkles, Star, type LucideIcon } from 'lucide-react';
 import { Tabs } from '@/components/ui/Tabs';
+import { AnhBiaNho } from '@/components/common/AnhBiaNho';
 import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
 import { cn } from '@/lib/utils';
 import type { LoaiHuyHieu, MucNoiBat, TabNoiBat } from './chonNoiBat';
@@ -256,27 +257,11 @@ function TheNoiBat({ m, chu }: { m: MucNoiBat; chu: ChuNoiBat }) {
 /** Ảnh bìa; thiếu hoặc lỗi (404) ⇒ `BiaDuPhong` mang mã + tên ngắn — không bao giờ ô vỡ. */
 function AnhNoiBat({ m }: { m: MucNoiBat }) {
   const [hong, setHong] = useState(false);
-  const anh = useRef<HTMLImageElement>(null);
-  // Ảnh lỗi TRƯỚC khi React gắn onError (HTML dựng sẵn) ⇒ kiểm lại sau khi gắn.
-  useEffect(() => {
-    const el = anh.current;
-    if (el && el.complete && el.naturalWidth === 0) setHong(true);
-  }, []);
   if (!m.anh || hong) {
     // Bìa dựng bằng CSS cùng kiểu ảnh bìa thật (ANHWEB2012) thay ô màu trơn.
     const tenNgan = m.ten.split('|||')[0]!.split(/[:—(]/)[0]!.trim() || m.chuThay;
     return <BiaDuPhong ten={tenNgan} nhan={m.chuThay !== tenNgan ? m.chuThay : null} className="absolute inset-0" />;
   }
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      ref={anh}
-      src={m.anh}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      onError={() => setHong(true)}
-      className="ct-anim absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] ease-ct group-hover:scale-[1.03]"
-    />
-  );
+  return <AnhBiaNho src={m.anh} rong="(min-width: 1024px) 393px, (min-width: 640px) 45vw, 85vw" onHong={() => setHong(true)}
+    className="ct-anim absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] ease-ct group-hover:scale-[1.03]" />;
 }

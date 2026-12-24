@@ -493,7 +493,7 @@
         {"t":1358.26,"vi":"Hẹn gặp bạn ở Chương 1, Bài 1.1: đối chiếu GitHub Actions sang Jenkins, cái nào ánh xạ thẳng và cái nào khác."}
       ]
     },
-    "jgc-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/00-vi-sao-jenkins-va-gitlab-ci/00-01-bat-dau-tai-day-72e3ae9c.mp4","durationSec":1993.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"60eaef8d0f615d91","etag":"e315e6b8b65e4a03fefa498fda6fd530","kichThuoc":401185292,"giay":1998,"noiDung":"8309ffe03fbe0034"},
+    "jgc-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/00-vi-sao-jenkins-va-gitlab-ci/00-01-bat-dau-tai-day-a2484c2d.mp4","durationSec":1993.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"60eaef8d0f615d91","etag":"7ca10387b3911353354c25a92423b596","kichThuoc":401470301,"giay":1998,"goc":1798123627000,"noiDung":"aad633e243acce74"},
       "parts": [
         {"t":0,"den":117.71,"ten":"Chào khoá · nền từ GitHub Actions"},
         {"t":117.71,"den":195.02,"ten":"Jenkins giống tổng đài taxi"},
@@ -1906,7 +1906,7 @@
         {"t":1521.48,"vi":"Bài sau, Bài 1.4: Job freestyle so với Pipeline dạng mã, vì sao đội kỹ thuật luôn muốn kéo cấu hình bấm tay về Git."}
       ]
     },
-    "jgc-1-4-freestyle-vs-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/01-kien-truc-jenkins/01-04-freestyle-vs-pipeline-db2f67ea.mp4","durationSec":1912.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5f9e38c13330a7fe","etag":"22764ab5e86395957a6e29e8f6675c2e","kichThuoc":419070322,"giay":1918,"goc":1797975135000,"noiDung":"be48267d37d88e6e"},
+    "jgc-1-4-freestyle-vs-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/01-kien-truc-jenkins/01-04-freestyle-vs-pipeline-f97baa91.mp4","durationSec":1912.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5f9e38c13330a7fe","etag":"1705101ad9ec2b488aff88fa2b9ec80d","kichThuoc":410701724,"giay":1918,"goc":1798125675000,"noiDung":"1d58e688cc73e6cf"},
       "parts": [
         {"t":0,"den":124.07,"ten":"Ôn bài trước · hôm nay · Dặn miệng và lịch trình in ra giấy"},
         {"t":124.07,"den":254.81,"ten":"Ba nơi một pipeline có thể sống"},

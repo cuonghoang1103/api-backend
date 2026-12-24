@@ -33,7 +33,7 @@
  *              các mốc thời gian trong [ngoặc] ở trang đổi trả CHƯA chốt ⇒ cố ý không chép)
  *   [dong]     billing.service.ts › layBangGiaPro (bảng `pro_plans`) · course.routes.ts (lọc khoá công khai)
  *
- * ⛔ Về chủ trang CHỈ dùng đúng đoạn chủ trang cho phép (11/12/2026). Không thêm tuổi, nơi ở, số điện thoại, trường đang
+ * ⛔ Về chủ trang CHỈ dùng đúng đoạn chủ trang cho phép (11/12/2026, sửa theo phiếu 24/12/2026; chuyện kể thêm ở `tinhCach.ts`). Không thêm tuổi, nơi ở, số điện thoại, trường đang
  * học, mục tiêu cá nhân. Email hỗ trợ dưới đây chủ trang cho phép công khai.
  * ⛔ Không ghi tên model / nhà cung cấp AI (trang /pro có nhắc — trợ lý thì KHÔNG được nói, xem luật danh tính).
  */
@@ -74,6 +74,20 @@ export const LIEN_KET = {
   fanpage: 'https://facebook.com/cuonghoangtech',
 } as const;
 
+/** Mạng xã hội của chủ trang, xác nhận 24/12/2026. Đổi địa chỉ thì chỉ sửa ở đây (web: `about/aboutCopy.ts`, `nav/navLabels.ts`). */
+export const MANG_XA_HOI: ReadonlyArray<{ ten: string; en?: string; link: string }> = [
+  { ten: 'YouTube', link: 'https://www.youtube.com/@CuongHoangTech' },
+  { ten: 'Fanpage Cuong Hoang Tech', en: 'Cuong Hoang Tech page', link: LIEN_KET.fanpage },
+  { ten: 'Facebook cá nhân', en: 'Facebook', link: 'https://www.facebook.com/CuongThaiswit/' },
+  { ten: 'GitHub', link: 'https://github.com/cuonghoang1103' },
+  { ten: 'LinkedIn', link: 'https://www.linkedin.com/in/cuonghoang-dev/' },
+  { ten: 'Threads', link: 'https://www.threads.com/@hcg_03fu' },
+  { ten: 'X', link: 'https://x.com/Hncuong311' },
+];
+
+/** Số liên hệ, cũng là Zalo: đã công khai ở chân trang, chủ trang cho phép đưa khi khách HỎI CÁCH LIÊN HỆ (24/12/2026). Không đưa vào lời dặn chung, chỉ có trong mục `lien-he`. */
+export const SDT_LIEN_HE = '0399 360 938';
+
 /** Email hỗ trợ — chủ trang cho phép công khai (11/12/2026). */
 export const EMAIL_HO_TRO = 'cuongthaihnhe176322@gmail.com';
 
@@ -103,7 +117,7 @@ function dungCotLoi(boGia: boolean): string {
     '',
     '## Chủ trang',
     // ⛔ Đoạn đã duyệt — đừng thêm gì về đời tư.
-    `Hoàng Nghĩa Cường (Cuong Hoang) — developer, ngành Kỹ thuật phần mềm, từng học tại Đại học FPT; tự xây dựng và vận hành cuongthai.com, CT Work, CT Language; fanpage Cuong Hoang Tech (${L.fanpage}) — "learn and build together: software, AI, security & DevOps".`,
+    'Hoàng Nghĩa Cường (Cuong Hoang) — sinh viên Kỹ thuật phần mềm, Đại học FPT, chuyên Node.js và Spring Boot, đang hướng tới kỹ sư AI; tự xây dựng và vận hành cuongthai.com, CT Work, CT Language; fanpage Cuong Hoang Tech (' + L.fanpage + ').',
     '',
     '## cuongthai.com',
     // [about] [nav]

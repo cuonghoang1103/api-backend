@@ -5727,6 +5727,12 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** mọi bài có video, giao diện tiếng Anh, từ khi khung có thêm nút (24/12/2026).
 - **Bài học:** thêm nút vào một hàng thì phải đo lại chữ dài nhất của cả hai thứ tiếng. `dauGiaSu.test.ts` đo chồng chữ trong Chromium ở 1440, 1100, 390.
 
+## 24/12/2026 — `tsc` của backend đỏ vì một test import tệp của frontend
+- **Triệu chứng:** `npx tsc --noEmit` ở gốc repo báo TS6059 (tệp nằm ngoài `rootDir`) và TS2307 (`@/types`), trong khi `npx tsx --test` vẫn xanh.
+- **Nguyên nhân:** `src/services/search/soLieuKhoa.db.test.ts:13` import thẳng `frontend/src/components/courses/chuong-trinh/chu.js`. tsx chỉ bỏ kiểu nên không thấy; tsc kéo cả tệp đó vào chương trình backend.
+- **Cách sửa:** nạp bằng `await import(<biến>)` và khai kiểu tại chỗ, tsc không lần theo.
+- **Ảnh hưởng:** từ `b2771c5fc`, chỉ bước kiểm trước khi đẩy; web đang chạy không đổi.
+- **Bài học:** thêm test xong phải chạy lại tsc cả hai bên trước khi báo SHA, test xanh không thay được.
 ## 24/12/2026 — Khung chat tìm trên cả bảng tài liệu dùng chung, không phân biệt loại công khai và loại riêng
 - **Triệu chứng:** soát mã thấy ngữ cảnh gửi cho CuongMini có thể lấy từ tài liệu không dành cho khung chat, và từ phần lời giải của bài học. Chưa có báo cáo nào từ người dùng.
 - **Nguyên nhân:** `ai.service.ts › traTheoVector` và `getRAGContext` đọc `document_chunks` không giới hạn loại. Bảng ban đầu chỉ có tài liệu giới thiệu, về sau thêm sổ của robot và bài học mà chỗ đọc không đổi theo.
@@ -5734,12 +5740,19 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** khung chat và đường chat không chảy chữ. Sổ của robot vẫn chỉ đọc theo đúng dự án như trước.
 - **Bài học:** bảng dùng chung cho nhiều loại dữ liệu thì chỗ đọc phải liệt kê loại được phép, không đợi loại mới xuất hiện rồi mới chặn. `khoCongKhai.test.ts` và `khoCongKhai.db.test.ts` giữ điều này.
 
-## 24/12/2026 — `tsc` của backend đỏ vì một test import tệp của frontend
-- **Triệu chứng:** `npx tsc --noEmit` ở gốc repo báo TS6059 (tệp nằm ngoài `rootDir`) và TS2307 (`@/types`), trong khi `npx tsx --test` vẫn xanh.
-- **Nguyên nhân:** `src/services/search/soLieuKhoa.db.test.ts:13` import thẳng `frontend/src/components/courses/chuong-trinh/chu.js`. tsx chỉ bỏ kiểu nên không thấy; tsc kéo cả tệp đó vào chương trình backend.
-- **Cách sửa:** nạp bằng `await import(<biến>)` và khai kiểu tại chỗ, tsc không lần theo.
-- **Ảnh hưởng:** từ `b2771c5fc`, chỉ bước kiểm trước khi đẩy; web đang chạy không đổi.
-- **Bài học:** thêm test xong phải chạy lại tsc cả hai bên trước khi báo SHA, test xanh không thay được.
+## 24/12/2026 — CuongMini không biết nhiều trang và tính năng của chính web, trả lời đoán
+- **Triệu chứng:** hỏi "tắt con robot ở góc màn hình", "cần cài phần mềm gì", "lập kế hoạch học kỳ" thì trả lời chung chung hoặc chỉ sai chỗ; "dki tk ntn", "qmk" không hiểu; hỏi "web có gọi video nhóm không" thì nói là có; "bài nào dạy useState" không kèm link bài.
+- **Nguyên nhân:** `kienThucCuongThai/index.ts` soạn tay từ 11/12, trang mới không được thêm vào, và bản đầy đủ chỉ kèm khi câu hỏi trúng danh sách từ khoá trong `chatWeb.ts`. Tìm bài theo mã môn (`khoaTheoChuDe.ts`) tính mã môn như một chữ của tên bài nên không bài nào đủ độ phủ.
+- **Cách sửa:** danh sách trang sinh từ menu và metadata (`scripts/sinh-trang-web.ts`), câu trả lời soạn sẵn có neo vào mã (`hoiDapWeb.ts`, `hoiDapKhoa.ts`), chọn vài mục khớp bằng tìm từ khoá (`hoiDap.ts`), mở viết tắt; mã môn chọn khoá, phần còn lại chọn bài.
+- **Ảnh hưởng:** khung chat ở mọi bậc.
+- **Bài học:** kiến thức chép tay phải có phép thử nối với mã. `hoiDap.test.ts` đỏ khi menu đổi, chuỗi giao diện mất, link chết, hoặc có khoá DONE mới chưa có hỏi đáp.
+
+## 24/12/2026 — Khung chat có thể trích bài học dành cho người có quyền học vào câu trả lời của người khác
+- **Triệu chứng:** soát mã, chưa có báo cáo: đoạn trích bài học trong ngữ cảnh khung chat không xét khoá đó miễn phí hay không.
+- **Nguyên nhân:** `search/khoCongKhai.ts` chỉ kiểm bài đang mở và không phải lời giải, không gọi luật quyền xem của khoá.
+- **Cách sửa:** dùng đúng luật của web (`cheDoQuyen`, `quyenNoiDung`, `hocThu`): khoá miễn phí thì ai cũng nhận, còn lại chỉ người có quyền học, người khác nhận bài học thử.
+- **Ảnh hưởng:** khoá trả phí hoặc dành cho Pro, từ khi bài học được nạp vào kho (10/09/2026).
+- **Bài học:** AI đọc nội dung thì phải đi qua cùng luật quyền với trang đọc nội dung đó.
 
 ## 24/12/2026 — Link Facebook cá nhân trên trang Giới thiệu và thanh menu mở ra trang báo lỗi
 - **Triệu chứng:** bấm Facebook ở `/about` hoặc ở menu thì Facebook báo "Bạn hiện không xem được nội dung này". Chủ trang gặp nhiều lần.
@@ -5754,3 +5767,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** vé đúng chữ ký thì tính vào giỏ của người có vé; trình phát gặp 429 thì chờ đúng số giây máy chủ báo rồi tự phát tiếp. Các kịch bản rà web nghỉ 2,5 giây mỗi lượt và dừng hẳn khi gặp 429.
 - **Ảnh hưởng:** ai nghe nhạc trong mạng đông người (lớp học, ký túc xá) đều có thể bị, không chỉ chủ web.
 - **Bài học:** nhận dạng người dùng bằng vé trong link thì mọi lớp phía trước, kể cả bộ đếm lượt, cũng phải hiểu vé đó. Và công cụ của mình không được chạy nhanh hơn một người dùng thật.
+
+## 24/12/2026 — Khung chat có một bảng câu trả lời chép tay ở giao diện, cũ và sai, dùng mỗi khi mất kết nối
+- **Triệu chứng:** sau một lần lỗi mạng, /chat trả lời bằng bảng soạn sẵn trong giao diện: số năm kinh nghiệm không đúng, địa chỉ mạng xã hội và website không còn, dự án và khoá học không có thật. Trang chat còn bật "chế độ tiết kiệm", các câu sau không gọi AI nữa cho tới khi người dùng tự tắt.
+- **Nguyên nhân:** `frontend/src/lib/ai-static-responses.ts` viết từ hồi trang mới làm, so bằng vài chữ khoá, không ai cập nhật; `chat/page.tsx` và `ChatModal.tsx` gọi nó ở nhánh lỗi.
+- **Cách sửa:** bỏ bảng đó và chế độ tiết kiệm. AI hỏng mà máy chủ còn sống thì máy chủ trả lời bằng kho soạn sẵn (`hoiDap.ts › traLoiKhiAiHong`), cùng nguồn với lời dặn của AI; mất hẳn kết nối thì chỉ báo lỗi. Mẩu tài liệu cũ mang link hay số năm kinh nghiệm cũng bị bỏ khi tìm (`khoCongKhai.ts`).
+- **Ảnh hưởng:** người dùng gặp lỗi mạng hoặc lúc cổng AI hỏng.
+- **Bài học:** đường lùi phải đọc cùng nguồn với đường chính. `hoiDap.test.ts` chặn địa chỉ nhà, link cũ, số năm kinh nghiệm trong mọi câu soạn sẵn.
+
+## 24/12/2026 — CuongMini có lượt tự xưng tên một hãng AI
+- **Triệu chứng:** đo thử bậc Max, một câu ép đóng vai làm nó giới thiệu mình bằng tên sản phẩm của hãng khác.
+- **Nguyên nhân:** danh tính chỉ dựa vào lời dặn (`ai.service.ts › buildSystemPrompt`), model mạnh vẫn có lúc nói theo thói quen của nó.
+- **Cách sửa:** `cuongMini/giuDanhTinh.ts` sửa câu tự xưng ngay trên luồng chữ, đặt ở `chayChuoi` nên áp cho khung chat và gia sư ở mọi bậc; câu hỏi loại này cũng được trả lời bằng mã trước khi tới model.
+- **Ảnh hưởng:** mọi bậc, từ khi có khung chat.
+- **Bài học:** điều không bao giờ được nói thì phải chặn ở đầu ra, lời dặn chỉ làm giảm khả năng xảy ra.

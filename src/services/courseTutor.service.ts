@@ -33,6 +33,7 @@ import { ghiCache, mucLuuFaq, type MucLuu } from './courseTutor.luu.js';
 import { chayTheoBac, type MaBacGiaSu } from './courseTutor.bac.js';
 import { laMaModel, xinLuot, type ChoLuot, type MaModel, type TuChoi } from './cuongMini/luotModel.js';
 import { duocXemDapAn } from './course/nopQuiz.js';
+import { khoiTuChoi, tuChoiNgay } from './kienThucCuongThai/riengTu.js';
 import { dungLienKet, locKyHieu, mucLuc, type DichDen, type KhungKhoa } from './courseTutor.caKhoa.js';
 import { layKhung, layLab, nguCanhKhoa, type BaiLab } from './courseTutor.khoChiMuc.js';
 import { laKhoaNgoaiNgu, ngonNguCauHoi } from '../utils/ngonNguCauHoi.js';
@@ -819,7 +820,7 @@ export async function buildTutorCall(
   ];
   /* Phòng video mà bài chưa có phụ đề (`phuDe` rỗng) dùng lời dặn RIÊNG — xem
      `THEM_PHONG_VIDEO_KHONG_PHU_DE`: lời dặn thường sẽ khiến model bịa phụ đề. */
-  const system = tutorSystem(english) + (ck ? LUAT_CA_KHOA : '')
+  const system = tutorSystem(english) + (ck ? LUAT_CA_KHOA : '') + khoiTuChoi({ message: question, history: opts.history, ngonNgu: english ? 'en' : 'vi' })
     + (opts.phongVideo
       ? (phuDe ? (khoi?.rieng ? themPhongVideoRieng(khoi.coPhan) : THEM_PHONG_VIDEO) : THEM_PHONG_VIDEO_KHONG_PHU_DE)
       : '');
@@ -845,12 +846,16 @@ export interface LuotGiaSu {
   bac: MaBacGiaSu; hit?: string; cho?: ChoLuot;
   /** Không được dùng bậc đã chọn; `bac` khi đó đã là 3.11. */
   tuChoi?: TuChoi;
+  /** `hit` là câu nói khéo cho điều không công khai: không ghi vào câu hỏi thường gặp. */
+  rieng?: true;
 }
 
 export async function moLuotGiaSu(lessonId: number, goc: TutorAskOpts): Promise<LuotGiaSu> {
   if (!goc.userId) throw new ForbiddenError('Đăng nhập để hỏi CuongMini về bài học.');
   const nen = await napNen(lessonId, goc);
   let bac: MaBacGiaSu = laMaModel(goc.model) ? goc.model : (await isProEffective(goc.userId)) ? 'cu' : 'cuongmini-3.11';
+  const rieng = goc.images?.length ? null : tuChoiNgay({ message: goc.question ?? '', history: goc.history, ngonNgu: nen.english ? 'en' : 'vi' });
+  if (rieng) return { lessonId, nen, opts: goc, bac, hit: rieng, rieng: true };
   // 3.11 chỉ nhận chữ: lượt có ảnh chạy ở Pro 2, như khung chat.
   if (bac === 'cuongmini-3.11' && khongDungCache(goc)) bac = 'cuongmini-pro-2';
   const mo = async (b: MaBacGiaSu): Promise<LuotGiaSu> => {
@@ -874,7 +879,7 @@ export async function chayLuotGiaSu(l: LuotGiaSu, onToken?: (delta: string) => v
   const luot = (): Pick<KetQuaHoi, 'luot'> => (l.cho ? { luot: { model: l.cho.model, con: l.cho.con, gioiHan: l.cho.gioiHan } } : {});
   const chung = { english, cauHoi: opts.question };
   try {
-    if (l.hit) return { ...chung, answer: l.hit, cached: true, mucLuu: 'de', ...(bac === 'cu' ? {} : { model: bac }), ...luot() };
+    if (l.hit) return { ...chung, answer: l.hit, cached: true, mucLuu: l.rieng ? 'khong' : 'de', ...(bac === 'cu' ? {} : { model: bac }), ...luot() };
     if (bac === 'cu') await assertAiReady(opts.userId); // chỉ khi thật sự gọi AI mới cần cầu dao + quota
     const { system, messages, coPhuDe, dich, rieng } = await buildTutorCall(lessonId, opts, nen);
     // Ký hiệu [[bai:12]] thành link ngay lúc chảy chữ; bản cuối kiểm lại toàn bộ link.

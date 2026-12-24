@@ -14,8 +14,6 @@ interface ChatState {
   suggestedPrompts: SuggestedPrompt[];
   isSidebarOpen: boolean;
   isRobotOpen: boolean;
-  limitedMode: boolean;
-  limitedModeReason: string;
 
   // Actions
   setSessions: (sessions: ChatSession[]) => void;
@@ -48,7 +46,6 @@ interface ChatState {
   setSuggestedPrompts: (prompts: SuggestedPrompt[]) => void;
   setSidebarOpen: (v: boolean) => void;
   setRobotOpen: (v: boolean) => void;
-  setLimitedMode: (enabled: boolean, reason?: string) => void;
 }
 
 export interface SuggestedPrompt {
@@ -124,8 +121,6 @@ export const useChatStore = create<ChatState>()(
       suggestedPrompts: INITIAL_PROMPTS,
       isSidebarOpen: true,
       isRobotOpen: false,
-      limitedMode: false,
-      limitedModeReason: '',
 
       setSessions: (sessions) => set({ sessions }),
 
@@ -226,7 +221,6 @@ export const useChatStore = create<ChatState>()(
       setSuggestedPrompts: (prompts) => set({ suggestedPrompts: prompts }),
       setSidebarOpen: (v) => set({ isSidebarOpen: v }),
       setRobotOpen: (v) => set({ isRobotOpen: v }),
-      setLimitedMode: (enabled, reason) => set({ limitedMode: enabled, limitedModeReason: reason || '' }),
     }),
     {
       name: 'chat-storage-v1',

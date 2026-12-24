@@ -536,7 +536,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
   const tong = qs?.length ?? 0;
   useEffect(() => {
     const dung = soDung > dungTruoc.current; const sai = soSai > saiTruoc.current; dungTruoc.current = soDung; saiTruoc.current = soSai; if (dung) dien('coVu');
-    if (!dung && !sai) return; const xong = soDaLam === tong && soDung / tong >= 0.8; phatTieng(xong ? 'xongBai' : dung ? 'dung' : 'tiec'); baoTinhHuong(xong ? 'bai.xong' : dung ? 'bai.dung' : 'bai.sai');
+    if (!dung && !sai) return; const xong = soDaLam === tong && soDung / tong >= 0.8; if (!baoTinhHuong(xong ? 'bai.xong' : dung ? 'bai.dung' : 'bai.sai')) phatTieng(xong ? 'xongBai' : dung ? 'dung' : 'tiec');
   }, [soDung, soSai, soDaLam, tong]);
 
   /* Cuộn về đầu câu khi đổi câu — nhưng chỉ khi đầu câu đã trôi khỏi tầm mắt

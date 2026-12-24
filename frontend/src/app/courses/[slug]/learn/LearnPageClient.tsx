@@ -505,7 +505,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       }]);
       setVideoCompleted(true);
       quenDiemCay();
-      toast.success('Lesson completed!'); phatTieng('xongBai'); baoTinhHuong('bai.xong');
+      toast.success('Lesson completed!'); if (!baoTinhHuong('bai.xong')) phatTieng('xongBai');
     } catch {
       toast.error('Unable to save progress');
     } finally {

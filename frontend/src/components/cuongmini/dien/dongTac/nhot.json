@@ -1,0 +1,29 @@
+{
+  "ten": "nhot",
+  "phien": 1,
+  "moTa": "Bị chọc nhột: ôm bụng lắc qua lắc lại, cười không thở nổi, lau mắt rồi đứng lại",
+  "dai": 2.6,
+  "ket": "nghi",
+  "nhom": "Khi bị chạm",
+  "tieng": [[0.26, "cuoiTit"]],
+  "nguc": [[0.1, "tim"], [2.2, "dau"]],
+  "chop": [2.2],
+  "tinh": {"r": -4, "hr": 4, "mat": "cuoi", "mieng": "to", "tT": [60, 130], "tP": [108, 130], "ma": 0.5},
+  "moc": [
+    {"t": 0, "dai": 0.14, "den": {"y": 2, "s": 0.95, "mat": "nheo", "mieng": "to", "ma": 0.5, "tT": [60, 130], "tP": [108, 130], "eT": 1, "eP": 1}},
+    {"t": 0.12, "dai": 0.13, "kieu": "deu", "den": {"x": -3, "r": -6, "hr": 5, "hy": 3}},
+    {"t": 0.25, "dai": 0.13, "kieu": "deu", "den": {"x": 3, "r": 6, "hr": -5, "hy": 1}},
+    {"t": 0.38, "dai": 0.13, "kieu": "deu", "den": {"x": -3, "r": -6, "hr": 5, "hy": 3}},
+    {"t": 0.51, "dai": 0.13, "kieu": "deu", "den": {"x": 3, "r": 6, "hr": -5, "hy": 1}},
+    {"t": 0.62, "dai": 0.2, "den": {"mat": "cuoi"}},
+    {"t": 0.64, "dai": 0.13, "kieu": "deu", "den": {"x": -3, "r": -6, "hr": 5, "hy": 3}},
+    {"t": 0.77, "dai": 0.13, "kieu": "deu", "den": {"x": 3, "r": 6, "hr": -5, "hy": 1}},
+    {"t": 0.9, "dai": 0.13, "kieu": "deu", "den": {"x": -3, "r": -6, "hr": 5, "hy": 3}},
+    {"t": 1.03, "dai": 0.13, "kieu": "deu", "den": {"x": 3, "r": 6, "hr": -5, "hy": 1}},
+    {"t": 1.18, "dai": 0.26, "nay": 0.2, "den": {"x": 0, "y": 0, "r": 0, "hr": -3, "hy": 0, "s": 1.01, "mat": "cuoi"}},
+    {"t": 1.36, "dai": 0.36, "den": {"tT": [60, 92], "eT": 1, "mat": ["nham", "cuoi"], "mieng": "cuoi", "hr": 2}},
+    {"t": 1.74, "dai": 0.12, "den": {"tT": [56, 94]}},
+    {"t": 1.86, "dai": 0.14, "den": {"tT": [61, 91]}},
+    {"t": 2.02, "dai": 0.42, "den": {"tT": [42, 137], "tP": [126, 137], "ma": 0.1, "mat": "lim", "mieng": "khong", "hr": 0, "s": 1}}
+  ]
+}

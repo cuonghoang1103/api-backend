@@ -41,6 +41,7 @@ export const MAT: Record<TenMat, HinhSo> = {
   lo: [12.4, -3.6, 0, 6, 4, 1.4, 11.6, 6.4, U, 13],
   nho: [8.6, -6, 0, 7.6, 6, 0.4, 9.4, 5.2, U, 0],
   doi: [13, -1.2, 0, 3, 2.4, 2.4, 9.8, 5.4, U, -9],
+  an: [0.4, 1.6, 0, 0.3, 0.3, 2.4, 0.4, 0.2, U, 0],
 };
 export const MIENG: Record<TenMieng, HinhSo> = {
   khong: [2.6, -0.9, 0, 0.9, 0.9, 0, 0.9, 0.5, U, 0],
@@ -215,7 +216,7 @@ export class NguoiDien {
   /** Bắt đầu động tác mới ở giờ `gio`. */
   dien(d: DongTacSo | null, gio: number): void {
     const nay = this.tinh(gio); const kia = this.tinh(gio - 1 / 120); this.dt = d; this.tu = gio; const de = this.de(gio); const cua = (t: number) => { if (d) return mau(d, t, undefined, de); const x = new Float64Array(DANG_NGHI); de?.(x); return x; }; const A = cua(0); const B = cua(1 / 120);
-    for (let i = 0; i < nay.length; i += 1) { this.r0[i] = nay[i] - A[i]; this.v0[i] = (nay[i] - kia[i] - (B[i] - A[i])) * 120; } this.lucNoi = gio;
+    for (let i = 0; i < nay.length; i += 1) { this.r0[i] = nay[i] - A[i]; this.v0[i] = (nay[i] - kia[i] - (B[i] - A[i])) * 120; } /* tay vừa quay trọn một vòng (ném tuyết) thì góc lệch đúng 360 độ: cùng một chỗ, đừng quay ngược lại cả vòng */ for (const i of [SO.aT, SO.aP]) if (Math.abs(this.r0[i]) > 200) this.r0[i] -= Math.sign(this.r0[i]) * 360; this.lucNoi = gio;
   }
   /** Tư thế ở giờ `gio`. */
   tinh(gio: number): Float64Array {

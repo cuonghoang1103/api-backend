@@ -1,0 +1,25 @@
+{
+  "ten": "ngacNhien",
+  "phien": 1,
+  "moTa": "Ngạc nhiên: bật nhẹ, hai tay ôm má, mắt tròn xoe long lanh",
+  "dai": 2.8,
+  "ket": "nghi",
+  "nhom": "Tâm trạng",
+  "tieng": [[0.26, "ngacNhien"]],
+  "nhay": [{"t": 0.12, "cao": 8, "dai": 0.3}],
+  "nguc": [[0.1, "than"], [2.3, "dau"]],
+  "hat": [{"t": 0.16, "ten": "tia", "so": 5, "x": 84, "y": -8, "xa": 15, "dai": 0.45}],
+  "chop": [2.2],
+  "tinh": {"mat": "ngac", "mieng": "o", "tT": [40, 95], "tP": [128, 95], "may": 1, "mayY": -3, "ma": 0.4},
+  "moc": [
+    {"t": 0, "dai": 0.12, "den": {"s": 0.93, "hy": 2, "mat": "ngac"}},
+    {"t": 0.1, "dai": 0.26, "nay": 0.22, "den": {"s": 1.04, "hy": -3, "mat": "ngac", "mieng": "o", "may": 1, "mayY": -4}},
+    {"t": 0.12, "dai": 0.4, "nay": 0.06, "den": {"tT": [40, 95], "tP": [128, 95], "eT": 1, "eP": 1}},
+    {"t": 0.5, "dai": 0.36, "nay": 0.2, "den": {"s": 1, "hy": -1}},
+    {"t": 0.7, "dai": 0.3, "den": {"lap": 1, "ma": 0.5}},
+    {"t": 1.1, "dai": 0.24, "den": {"r": -2, "hr": -4}},
+    {"t": 1.4, "dai": 0.26, "den": {"r": 2, "hr": 4}},
+    {"t": 1.7, "dai": 0.3, "den": {"r": 0, "hr": 0, "mieng": "to", "mat": "to"}},
+    {"t": 2.1, "dai": 0.46, "den": {"tT": [42, 137], "tP": [126, 137], "lap": 0, "ma": 0, "may": 0, "mieng": "khong", "mat": "lim", "hy": 0}}
+  ]
+}

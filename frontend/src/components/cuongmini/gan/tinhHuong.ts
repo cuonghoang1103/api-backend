@@ -43,9 +43,10 @@ export interface DangCo { ma: MaTinhHuong; lan: number }
 let dang: DangCo | null = null; let het = 0; let lan = 0; let bat = 0; const cuoi = new Map<MaTinhHuong, number>(); const nghe = new Set<() => void>(); const bao = () => nghe.forEach((f) => f());
 /** Luật thuần: chuyện mới có được diễn không. */
 export function duocDien(moi: MaTinhHuong, dangCo: MaTinhHuong | null, lanCuoi: number | undefined, nay: number, duong: string): boolean { if (imLang(duong)) return false; const t: TinhHuong = TINH_HUONG[moi]; if (t.nghi && lanCuoi !== undefined && nay - lanCuoi < t.nghi) return false; return !dangCo || dangCo === moi ? dangCo !== moi || t.hang === 3 : t.hang >= TINH_HUONG[dangCo].hang; }
-export function baoTinhHuong(ma: MaTinhHuong): void {
-  if (!bat || typeof window === 'undefined') return; const nay = Date.now(); if (!duocDien(ma, dang?.ma ?? null, cuoi.get(ma), nay, window.location.pathname)) { /* chuyện cũ thuộc cùng nhóm đã hết thời thì thôi, đừng để thanh chờ chạy mãi */ if (dang && TINH_HUONG[dang.ma].hang === 2 && (TINH_HUONG[ma] as TinhHuong).hang === 3) thoiTinhHuong(); return; }
-  cuoi.set(ma, nay); lan += 1; dang = { ma, lan }; window.clearTimeout(het); const { toiDa } = TINH_HUONG[ma] as TinhHuong; if (toiDa) het = window.setTimeout(() => thoiTinhHuong(ma), toiDa); bao();
+/** Trả true khi robot sẽ diễn VÀ tự kêu đúng nhịp động tác; false thì nơi gọi tự kêu như cũ: `if (!baoTinhHuong('bai.dung')) phatTieng('dung')`. */
+export function baoTinhHuong(ma: MaTinhHuong): boolean {
+  if (!bat || typeof window === 'undefined') return false; const nay = Date.now(); if (!duocDien(ma, dang?.ma ?? null, cuoi.get(ma), nay, window.location.pathname)) { /* chuyện cũ thuộc cùng nhóm đã hết thời thì thôi, đừng để thanh chờ chạy mãi */ if (dang && TINH_HUONG[dang.ma].hang === 2 && (TINH_HUONG[ma] as TinhHuong).hang === 3) thoiTinhHuong(); return false; }
+  cuoi.set(ma, nay); lan += 1; dang = { ma, lan }; window.clearTimeout(het); const { toiDa, tieng } = TINH_HUONG[ma] as TinhHuong; if (toiDa) het = window.setTimeout(() => thoiTinhHuong(ma), toiDa); bao(); return !!tieng;
 }
 /** Chuyện đã qua. Bỏ trống `ma` là dừng bất cứ chuyện gì đang diễn. */
 export function thoiTinhHuong(ma?: MaTinhHuong): void { if (!dang || (ma && dang.ma !== ma)) return; window.clearTimeout(het); dang = null; bao(); }

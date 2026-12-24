@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import type { ViecRobot } from '../dang';
 import type { DongTac, NetMat } from '../dien/kieu';
+import { doTuAm, miengLuc } from '../dien/tieng';
+import { CAC_TIENG } from '../tieng/boTieng';
 import { conCho, TRANG_THAI_CU, VIEC_CU } from '../dien/doiChieu';
 import { anhXa, DAI_MOI, DAU, doiDich, NGHI_DU, TU_HET, xongDien, type Dien, type Mood } from './anhXa';
 import { MAC_DINH, quyetCo } from './co';
@@ -23,7 +25,7 @@ describe('gắn máy diễn mới vào web', () => {
     const net = JSON.parse(doc('../dien/netMat.json')) as Record<string, NetMat>; const kiem = (d: Dien | 'cu', con: boolean, ten: string) => { assert.equal(d === 'cu', con, ten); if (d !== 'cu') { if (d.dongTac) assert.ok(existsSync(new URL(`../dien/dongTac/${d.dongTac}.json`, import.meta.url)), ten); if (d.net) assert.ok(net[d.net], ten); } };
     for (const v of Object.keys(VIEC_CU) as ViecRobot[]) kiem(anhXa({ mood: 'thuong', viec: v, tuGiuNhip: false }), 'cho' in VIEC_CU[v], v);
     for (const m of MOOD) { const k = m === 'vay' || m === 'ngu' ? VIEC_CU[m] : TRANG_THAI_CU[m]; kiem(anhXa({ mood: m, viec: null, tuGiuNhip: false }), m !== 'thuong' && 'cho' in k, m); }
-    assert.deepEqual(anhXa({ mood: 'thuong', viec: null, tuGiuNhip: false }), D(null)); assert.equal(anhXa({ mood: 'noi', viec: null, tuGiuNhip: true }), 'cu'); assert.ok(conCho().length > 0);
+    assert.deepEqual(anhXa({ mood: 'thuong', viec: null, tuGiuNhip: false }), D(null)); assert.equal(anhXa({ mood: 'noi', viec: null, tuGiuNhip: true }), 'cu'); assert.equal(anhXa({ mood: 'thuong', viec: 'viecLa' as ViecRobot, tuGiuNhip: false }), 'cu');
   });
   it('độ dài khai tay khớp với JSON', () => {
     for (const [ten, ms] of Object.entries(TU_HET)) { const d = dt(ten); assert.ok(!d.lap, ten); assert.equal(Math.round(d.dai * 1000), ms, ten); }
@@ -46,5 +48,9 @@ describe('gắn máy diễn mới vào web', () => {
   });
   it('kết quả chấm: xanh, lỗi, còn bọ, sai ba lần thì kể cho vịt', () => {
     const k = (dat: number, tong: number, loi = false, saiLien = 1) => chuyenChamXong({ dat, tong, loi, saiLien }); assert.equal(k(5, 5, false, 0), 'codelab.xanh'); assert.equal(k(0, 5), 'codelab.loi'); assert.equal(k(0, 0, true), 'codelab.loi'); assert.equal(k(3, 5), 'codelab.do'); assert.equal(k(3, 5, false, 3), 'codelab.keLoi'); assert.equal(k(3, 5, false, 4), 'codelab.do'); assert.equal(k(3, 5, false, 6), 'codelab.keLoi');
+  });
+  it('tiếng: tên khai ở động tác đều có trong bộ giọng của Cài đặt; một cửa phát, robot chỉ nhép theo; miệng mở đúng lúc tiếng bật ra ở mọi giọng', () => {
+    for (const f of readdirSync(new URL('../dien/dongTac/', import.meta.url))) for (const [, ten] of dt(f.slice(0, -5)).tieng ?? []) assert.ok((CAC_TIENG as readonly string[]).includes(ten), `${f} ${ten}`); for (const [ma, t] of Object.entries(TINH_HUONG) as Array<[string, TinhHuong]>) if (t.tieng) assert.ok(dt(t.dongTac).tieng?.length, `${ma} khai có tiếng mà động tác không có mốc tiếng`);
+    assert.doesNotMatch(doc('./ThanMoi.tsx'), /new Audio|AudioContext|\.mp3/); const nhip = 24000; const am = Float32Array.from({ length: nhip * 0.6 }, (_, i) => (i < nhip * 0.12 || i > nhip * 0.44 ? 0 : Math.sin(i * 0.2) * 0.4)); const m = doTuAm(am, nhip); assert.ok(Math.abs(m.dau - 0.12) < 0.05, `${m.dau}`); assert.ok(miengLuc(m, 0.03).mo * miengLuc(m, 0.03).vao < 0.05); assert.ok(miengLuc(m, 0.25).mo > 0.7); assert.equal(miengLuc(m, 0.63).vao, 0); assert.doesNotThrow(() => doTuAm(new Float32Array(0), nhip));
   });
 });

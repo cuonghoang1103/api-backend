@@ -10,12 +10,12 @@ export type Dong = { moi: TenDongTac; net?: TenNet } | { cho: 2 | 3 };
 export const DANG_CU: Record<DangRobot, Dong> = {
   di: { moi: 'di' }, chay: { moi: 'chay' }, ngoi: { moi: 'ngoiCaCao' }, noiChuyen: { moi: 'noi' }, langNghe: { moi: 'langNghe' },
   vao: { moi: 'quayLung' }, xem: { moi: 'xem' }, nhan: { moi: 'donDo' }, omVat: { moi: 'omDo' }, cam: { moi: 'camDen' },
-  tuoi: { cho: 3 }, dapTuyet: { cho: 3 }, truot: { cho: 3 }, hungTuyet: { cho: 3 }, nem: { cho: 3 },
+  tuoi: { moi: 'tuoi' }, dapTuyet: { moi: 'dapTuyet' }, truot: { moi: 'truot' }, hungTuyet: { moi: 'hungTuyet' }, nem: { moi: 'nem' },
 };
 export const VIEC_CU: Record<ViecRobot, Dong> = {
   vay: { moi: 'chao' }, cacao: { moi: 'caCao' }, sach: { moi: 'docSach' }, viet: { moi: 'vietBai' }, taiNghe: { moi: 'taiNghe' }, nhay: { moi: 'phanKhich' },
   chupAnh: { moi: 'chupAnh' }, bongBong: { moi: 'bongBong' }, ngu: { moi: 'ngu' }, ngap: { moi: 'ngap' }, khuya: { moi: 'omGoi' },
-  nhunNhay: { cho: 3 }, nhayMat: { cho: 3 }, tuyet: { cho: 3 }, nhot: { cho: 3 }, giat: { cho: 3 }, dui: { cho: 3 }, toMo: { cho: 3 }, bitMat: { cho: 3 }, doi: { cho: 3 }, chong: { cho: 3 }, ngai: { cho: 3 }, coVu: { cho: 3 }, ngacNhien: { cho: 3 }, ruHoc: { cho: 3 },
+  nhunNhay: { moi: 'nhunNhay' }, nhayMat: { moi: 'nhayMat' }, tuyet: { moi: 'tuyet' }, nhot: { moi: 'nhot' }, giat: { moi: 'giat' }, dui: { moi: 'dui' }, toMo: { moi: 'toMo' }, bitMat: { moi: 'bitMat' }, doi: { moi: 'doi' }, chong: { moi: 'chong' }, ngai: { moi: 'ngai' }, coVu: { moi: 'coVu' }, ngacNhien: { moi: 'ngacNhien' }, ruHoc: { moi: 'ruHoc' },
 };
 /** Trạng thái của `mood` (LAP, TRANG_THAI, VUI, MUNG). */
 export const TRANG_THAI_CU: Record<'nghi' | 'noi' | 'thuong' | 'nghe' | 'buon' | 'matMang' | 'lo' | 'boiRoi' | 'vui' | 'mung', Dong> = {

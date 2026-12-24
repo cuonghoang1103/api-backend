@@ -1,0 +1,23 @@
+{
+  "ten": "toMo",
+  "phien": 1,
+  "moTa": "Tò mò: ngó sang trái, kiễng chân ngó thêm, chống cằm rồi ngó sang phải",
+  "dai": 4.2,
+  "ket": "nghi",
+  "nhom": "Tâm trạng",
+  "tieng": [[0.5, "hoi"]],
+  "nguc": [[0.3, "hoi"], [3.2, "than"], [3.8, "dau"]],
+  "chop": [1.76, 2.6],
+  "tinh": {"x": -4, "r": -7, "q": -0.45, "hr": 10, "lx": -3, "mat": "to", "mieng": "o"},
+  "moc": [
+    {"t": 0, "dai": 0.24, "den": {"s": 0.96, "mat": "nham"}},
+    {"t": 0.2, "dai": 0.5, "nay": 0.16, "den": {"s": 1.01, "x": -5, "r": -8, "q": -0.5, "hr": 10, "hy": 0, "lx": -3, "ly": 1, "mat": "to", "mieng": "o", "tT": [41, 134], "tP": [124, 134], "eT": 0.6, "eP": 0.6}},
+    {"t": 0.9, "dai": 0.4, "nay": 0.14, "den": {"s": 1.05, "x": -7, "r": -10, "hr": 13, "ly": 2}},
+    {"t": 1.4, "dai": 0.3, "den": {"mat": ["to", "lim"], "mieng": "lech"}},
+    {"t": 1.8, "dai": 0.44, "den": {"s": 1, "x": 0, "r": 0, "q": -0.05, "hr": 6, "lx": 0, "ly": -3, "tP": [104, 111], "eP": 1.1}},
+    {"t": 2.3, "dai": 0.24, "den": {"mieng": "o", "ly": -5}},
+    {"t": 2.66, "dai": 0.5, "nay": 0.16, "den": {"s": 1.03, "x": 5, "r": 8, "q": 0.5, "hr": -9, "lx": 3, "ly": 1, "mat": "to", "tP": [127, 133], "eP": 0.6}},
+    {"t": 3.2, "dai": 0.3, "den": {"lap": 0.8, "mieng": "cuoi"}},
+    {"t": 3.7, "dai": 0.4, "den": {"lap": 0, "mieng": "khong"}}
+  ]
+}

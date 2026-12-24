@@ -9,7 +9,8 @@ import { usePreferencesStore } from '@/store/preferencesStore';
 import { dangXem } from '../loiNhan/timCho';
 import { boNgon } from '../loiNhan/trangCam';
 import { useNutNoiStore } from '../nutNoiStore';
-import { AM_MAC_DINH, docGiong, doTo, duongTieng, giongCho, imVi, laTiengChat, type GiongRobot, type TenTieng } from './boTieng';
+import { baoTieng } from './cauTieng';
+import { AM_MAC_DINH, docGiong, doTo, duongTieng, giongCho, imVi, laTiengChat, treCua, type GiongRobot, type TenTieng } from './boTieng';
 
 let ctx: AudioContext | null = null; let dang: AudioBufferSourceNode | null = null; let lan = 0; let nguDi = 0; let truoc = 0; let truocChat = 0; const cung = new Map<TenTieng, number>(); const cach = new Map<string, 1 | 2>(); const nho = new Map<string, Promise<AudioBuffer>>();
 let daCham = false; const micro = new Set<MediaStreamTrack>();
@@ -31,7 +32,7 @@ export const datTiengSanh = (f: () => boolean) => { tiengSanh = f; };
 const layTep = (url: string, c: AudioContext) => { let p = nho.get(url); if (!p) { p = fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then((b) => c.decodeAudioData(b)); p.catch(() => nho.delete(url)); nho.set(url, p); } return p; };
 async function keu(g: GiongRobot, t: TenTieng, to: number): Promise<boolean> {
   const c = moAm(); if (!c || to <= 0) return false; const k = `${g}/${t}`; const n: 1 | 2 = cach.get(k) === 1 ? 2 : 1; cach.set(k, n); lan += 1; const toi = lan; window.clearTimeout(nguDi); const thuc = c.resume();
-  try { const b = await layTep(duongTieng(g, t, n), c); await thuc; if (toi !== lan || document.hidden) return false; dungTieng(false); const s = c.createBufferSource(); const v = c.createGain(); v.gain.value = to; s.buffer = b; s.connect(v).connect(c.destination); s.onended = () => { if (dang === s) { dang = null; hoanNgu(); } }; dang = s; s.start(c.currentTime + (t === 'xongBai' ? 0.28 : 0)); return true; /* xong bài thường kèm tiếng chuông nhỏ của thông báo: nói sau chuông */ } catch { hoanNgu(); return false; }
+  try { const b = await layTep(duongTieng(g, t, n), c); await thuc; if (toi !== lan || document.hidden) return false; dungTieng(false); const s = c.createBufferSource(); const v = c.createGain(); v.gain.value = to; s.buffer = b; s.connect(v).connect(c.destination); s.onended = () => { if (dang === s) { dang = null; hoanNgu(); } }; dang = s; const tre = treCua(t); s.start(c.currentTime + tre); baoTieng({ ten: t, giong: g, cach: n, tre, mau: () => ({ data: b.getChannelData(0), nhip: b.sampleRate }) }); return true; } catch { hoanNgu(); return false; }
 }
 /** Dừng tiếng đang kêu và bỏ tiếng đang tải. */
 export function dungTieng(boTai = true): void { if (boTai) lan += 1; const s = dang; dang = null; if (s) { try { s.stop(); } catch { /* đã dừng */ } } }

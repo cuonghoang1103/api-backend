@@ -1,0 +1,27 @@
+{
+  "ten": "tuyet",
+  "phien": 1,
+  "moTa": "Ngắm bông tuyết: ngước thấy bông tuyết rơi, xoè tay đón, đưa lại gần xem rồi nó tan",
+  "dai": 6.0,
+  "ket": "nghi",
+  "nhom": "Mùa đông",
+  "goi": "vui",
+  "tieng": [[2.56, "ngacNhien"]],
+  "vat": [{"ten": "bongTuyet", "tay": "san", "vao": 0.3, "ra": 2.42, "x": 170, "y": -14, "ngay": true, "di": [{"t": 0.3, "dai": 2.1, "kieu": "thang", "y": 114.6, "r": 150}, {"t": 0.3, "dai": 0.7, "kieu": "deu", "x": -14}, {"t": 1.0, "dai": 0.7, "kieu": "deu", "x": -2}, {"t": 1.7, "dai": 0.72, "kieu": "deu", "x": -17}]}, {"ten": "bongTuyet", "tay": "P", "vao": 2.42, "ra": 4.4, "x": 0, "y": -10, "ngay": true, "truoc": true, "r": 150, "di": [{"t": 3.7, "dai": 0.66, "kieu": "deu", "k": 0.35}]}],
+  "hat": [{"t": 4.34, "ten": "tia", "so": 4, "x": 128, "y": 98, "xa": 11, "dai": 0.4}],
+  "chop": [2.9, 4.7],
+  "tinh": {"r": 2, "q": 0.3, "hr": 5, "hy": 2, "ly": 4, "mat": "lim", "mieng": "cuoi", "tP": [128, 110], "moP": 0.8, "wP": 10},
+  "moc": [
+    {"t": 0, "dai": 0.3, "den": {"mat": "lim"}},
+    {"t": 0.3, "dai": 0.5, "nay": 0.1, "den": {"hy": -2, "hr": -6, "lx": 3.4, "ly": -5, "mat": "to", "mieng": "o", "tT": [45, 131], "eT": 0.9}},
+    {"t": 1.1, "dai": 0.5, "den": {"r": 3, "hr": -2, "lx": 4, "ly": -3, "tP": [146, 106], "eP": 0.7, "wP": 24, "moP": 0.8}},
+    {"t": 1.9, "dai": 0.4, "den": {"hr": 1, "ly": 0, "mieng": "khong"}},
+    {"t": 2.36, "dai": 0.16, "den": {"s": 0.985, "tP": [146, 109]}},
+    {"t": 2.52, "dai": 0.34, "nay": 0.2, "den": {"s": 1, "tP": [146, 106], "mat": "to", "lap": 0.9, "mieng": "cuoi"}},
+    {"t": 3.0, "dai": 0.6, "nay": 0.08, "den": {"r": 2, "q": 0.3, "hr": 5, "hy": 2, "lx": 1.6, "ly": 4, "mat": "cui", "lap": 0, "tP": [128, 108], "wP": 10, "eP": 1}},
+    {"t": 3.5, "dai": 0.4, "den": {"ma": 0.4, "mat": "lim"}},
+    {"t": 4.4, "dai": 0.3, "den": {"mat": "to", "mieng": "o", "ly": 5, "hy": 1}},
+    {"t": 4.9, "dai": 0.34, "den": {"mat": "cuoi", "mieng": "cuoi", "hr": -3, "ly": 0, "lx": 0, "q": 0.05}},
+    {"t": 5.4, "dai": 0.4, "den": {"r": 0, "wP": 0, "moP": 0, "ma": 0, "mieng": "khong", "mat": "lim"}}
+  ]
+}

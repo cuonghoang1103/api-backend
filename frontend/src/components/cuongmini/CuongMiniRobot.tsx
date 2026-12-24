@@ -81,7 +81,7 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
   return (
     <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-khung={n ? i : undefined} data-tinh={yen || undefined} data-mac={mac ?? undefined} style={{ width: size, height: Math.round(size * 0.98) }}
       onPointerDown={bam} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-      {dich && lop && <ChanLoi><lop.ThanMoi key={size} u={u} dich={dich} mood={mood} size={size} mac={mac} liec={liec} chop={chopMat} coTieng={false} hienCu={hienCu} nhinRef={nhinRef} /></ChanLoi>}
+      {dich && lop && <ChanLoi><lop.ThanMoi key={size} u={u} dich={dich} mood={mood} size={size} mac={mac} liec={liec} chop={chopMat} coTieng={!!th && !!(TINH_HUONG[th.ma] as TinhHuong).tieng} chinh={chinh} hienCu={hienCu} nhinRef={nhinRef} /></ChanLoi>}
       {veCu && <RobotKhop d={d} net={hien2} ms={giam ? 0 : ms} u={u} mac={mac} tinh={tinh || (!!dang && chuyen === 0)} phu={dangNgu && mac ? NGU_DO[mac]?.phu : undefined} cam={cam} dem={dem} nho={size < 100} />}
     </span>
   );

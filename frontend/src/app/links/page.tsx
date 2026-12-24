@@ -31,7 +31,7 @@ const KENH: Muc[] = [
   { nhan: 'YouTube', phu: '@CuongHoangTech', href: 'https://www.youtube.com/@CuongHoangTech', bieuTuong: '▶️' },
   { nhan: 'Facebook', phu: 'Cuong Hoang Tech', href: 'https://www.facebook.com/cuonghoangtech', bieuTuong: '📘' },
   { nhan: 'TikTok', phu: '@cuonghoangtech', href: 'https://www.tiktok.com/@cuonghoangtech', bieuTuong: '🎵' },
-  { nhan: 'LinkedIn', phu: 'Cuong Hoang', href: 'https://www.linkedin.com/in/cuong-hoang-843a37258/', bieuTuong: '💼' },
+  { nhan: 'LinkedIn', phu: 'Cuong Hoang', href: 'https://www.linkedin.com/in/cuonghoang-dev/', bieuTuong: '💼' },
   { nhan: 'GitHub', phu: 'cuonghoang1103', href: 'https://github.com/cuonghoang1103', bieuTuong: '🐙' },
 ]
 

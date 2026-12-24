@@ -7,7 +7,8 @@
  *   npx tsx scripts/codelab-ra-vi-du.mjs                               # mọi đề có nguồn trong repo (content/codelab)
  *   npx tsx scripts/codelab-ra-vi-du.mjs --track python-practice       # một track
  *   npx tsx scripts/codelab-ra-vi-du.mjs --web                         # đề do CSDL giữ, đọc qua API công khai: chỉ làm được phép 2, vì lời giải
- *                                                                      # chỉ trả cho người đã đăng nhập. Không tăng lượt xem, nghỉ 0,4 giây giữa hai lần gọi.
+ *                                                                      # chỉ trả cho người đã đăng nhập. Khoảng 100 lượt, 2,5 giây một lượt, gặp 429 là dừng (lib/goi-web.mjs).
+ *   … --web --luu web.json   ·   … --web --tu web.json                  # cất bản đã tải, lần sau rà từ đĩa: đừng tải lại khi chưa cần
  *   npx tsx scripts/codelab-ra-vi-du.mjs --csdl postgresql://localhost:5432/ban_sao
  *                                                                      # đề do CSDL giữ, trên một BẢN SAO cục bộ: chạy được cả hai phép. Chỉ SELECT, chỉ nhận localhost.
  *   --chua-va      (cùng --web/--csdl) xem đúng như đang trên web, chưa tính các mục chờ sửa
@@ -22,7 +23,8 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { soatViDu } from './lib/codelab-so-vi-du.mjs';
-import { docDanhSach, vaViDu } from './codelab-sua-vi-du.mjs';
+import { DungRa, taoGoiWeb } from './lib/goi-web.mjs';
+import { docDanhSach, vaDe } from './codelab-sua-vi-du.mjs';
 import { chamKiemJs } from './codelab-cham-js.mjs';
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -146,10 +148,15 @@ async function lapRepo() {
   for (const t of fs.readdirSync(g).sort()) { if (!/-practice$/.test(t) || (TRACK && t !== TRACK)) continue; for (const f of fs.readdirSync(path.join(g, t)).sort()) if (f.startsWith(`${t}__`)) { const p = JSON.parse(fs.readFileSync(path.join(g, t, f), 'utf8')); for (const e of p.exercises) ds.push({ ...e, track: t, ten: `${t}/${p.moduleSlug}/${e.title}` }); } }
   return ds;
 }
+/** Đề trên web, đủ cột công khai (cả gợi ý). `--tu <tệp>` dùng lại bản đã tải, không gọi web; `--luu <tệp>` cất bản vừa tải. */
 async function lapWeb() {
-  const B = process.env.CODELAB_API || 'https://cuongthai.com/api/v1/code-lab'; const goi = async (u) => { const r = await fetch(B + u); if (!r.ok) throw new Error(`${r.status} ${u}`); return (await r.json()).data; }; const nghi = () => new Promise((r) => setTimeout(r, 400));
-  const tr = new Map(); for (const g of await goi('/groups')) for (const t of g.tracks) tr.set(t.slug, t.id); const ds = [];
-  for (const [slug, id] of [...tr].sort()) { if (/-practice$/.test(slug) || (TRACK && slug !== TRACK)) continue; for (let p = 1; ; p++) { const d = await goi(`/exercises?trackId=${id}&limit=100&page=${p}`); for (const e of d.exercises) ds.push({ slug: e.slug, language: e.language, examplesJson: e.examplesJson, track: slug, ten: `${slug}/${e.slug}` }); await nghi(); if (p >= d.totalPages) break; } }
+  if (lay('--tu')) return JSON.parse(fs.readFileSync(lay('--tu'), 'utf8')).filter((e) => !TRACK || e.track === TRACK).map((e) => ({ ...e, solutionCodeJson: undefined, ten: `${e.track}/${e.slug}` }));
+  const goi = taoGoiWeb(process.env.CODELAB_API || 'https://cuongthai.com/api/v1/code-lab'); const tr = new Map(); const ds = [];
+  try {
+    for (const g of await goi('/groups')) for (const t of g.tracks) tr.set(t.slug, t.id);
+    for (const [slug, id] of [...tr].sort()) { if (/-practice$/.test(slug) || (TRACK && slug !== TRACK)) continue; for (let p = 1; ; p++) { const d = await goi(`/exercises?trackId=${id}&limit=100&page=${p}`); for (const { author: _a, module: _m, track: _t, ...e } of d.exercises) ds.push({ ...e, track: slug, ten: `${slug}/${e.slug}` }); if (p >= d.totalPages) break; } }
+  } catch (e) { if (!(e instanceof DungRa)) throw e; console.log(`! ${e.message} Mới có ${ds.length} đề, số liệu dưới đây chưa đủ.`); process.exitCode = 2; }
+  if (lay('--luu')) fs.writeFileSync(lay('--luu'), JSON.stringify(ds));
   return ds;
 }
 async function lapCsdl(url) {
@@ -163,7 +170,7 @@ const choSua = (args.includes('--web') || args.includes('--csdl')) && !args.incl
 const nguon = args.includes('--web') ? await lapWeb() : args.includes('--csdl') ? await lapCsdl(lay('--csdl')) : await lapRepo();
 const kq = []; const boQua = new Map(); let n = 0;
 for (const de of nguon) {
-  if (choSua?.has(de.slug)) de.examplesJson = vaViDu(de.examplesJson, choSua.get(de.slug)).moi;
+  if (choSua?.has(de.slug)) Object.assign(de, vaDe(de, choSua.get(de.slug)).moi);
   const ds = de.examplesJson || []; const r = { ten: de.ten, chay: 0, loi: [], ngo: [], boQua: [] }; kq.push(r);
   if (!ds.length) r.boQua.push('không có ví dụ');
   let may; try { may = ds.length ? await mayChay(de) : null; } catch (e) { may = () => ({ dat: false, thay: `máy chạy hỏng: ${e.message}` }); }
@@ -182,4 +189,4 @@ const khongChay = [...boQua].sort((a, b) => b[1] - a[1]);
 console.log(`\n${kq.length} đề · chạy lời giải được ${kq.filter((r) => r.chay).length} đề · soát con số trong ${kq.filter((r) => !r.boQua.includes('không có ví dụ')).length} đề · SAI ${sai.length} · phải nhìn bằng mắt ${ngo.length}`);
 console.log(`Không chạy lời giải được: ${khongChay.reduce((t, x) => t + x[1], 0)} đề`); for (const [v, c] of khongChay) console.log(`  ${String(c).padStart(5)}  ${v}`);
 if (lay('--json')) fs.writeFileSync(lay('--json'), JSON.stringify(kq, null, 1));
-process.exitCode = sai.length ? 1 : 0;
+process.exitCode ||= sai.length ? 1 : 0;

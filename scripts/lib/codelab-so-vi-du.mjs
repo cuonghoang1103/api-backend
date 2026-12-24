@@ -73,9 +73,38 @@ export function lechMotDonVi(vd) {
   return lech;
 }
 
-/** Máy sinh đề tự nói một mình rồi để lọt vào đề: "Wait, let me recalculate". Người học đọc mà không biết con số nào là thật. */
-const DOC_THOAI = /\bwait,? (?:let|recalc|the|that|no\b|i\b|actually)|\bwait\.\.\.|\blet me (?:re-?|correct|fix|trace|verify|provide|adjust|use a|think)|\blet's (?:re-?calculate|re-?check|recompute)|\bhmm\b|\bon second thought|that can't be right|there's a mismatch|\bi said \d/i;
-export const docThoai = (chu) => DOC_THOAI.exec(String(chu ?? ''))?.[0] ?? null;
+/**
+ * Máy sinh đề tự nói một mình rồi để lọt vào đề: "Wait, let me recalculate". Người học đọc mà không biết con số nào là thật.
+ * Chỉ bắt cách nói của người đang nghĩ dở; "wait" theo nghĩa chờ (WAIT của Redis, "1s wait, then…") thì không. Soạn đề mới mà vướng: viết lại câu.
+ */
+const DOC_THOAI = [
+  /(?:^|[.?!…);—–]\s+|\.\.\.\s*|[(—]\s*)wait\s*(?:[,.](?=\s|$)|—|–|-\s)(?!\s*(?:then|until|for|and|or)\b)/im,
+  /(?:[.?!…)]\s+|\.\.\.\s*)Wait:/,
+  /\bwait,? (?:let(?:'s| me)\b|no\s*[,.:—–]|that(?:'s| is) (?:wrong|not|impossible|within)|that doesn't|actually\b|recalc|correct(?:ion)?:|ordered by|but\b)/i,
+  /\blet me (?:re-?\w+|correct|fix|trace|verify|provide|adjust|clarify|define|simplify|think|try|be (?:more )?(?:careful|precise)|use (?:a |clean|simple|these)|check (?:again|\{)|just|set)\b/i,
+  /\blet's (?:re-?(?:calculate|check|compute|consider|count)|correct\b|fix (?:this|the example)|say (?:we|the|for|\d))/i,
+  /(?:^|[\s(])hmm+\b/i,
+  /(?:\.\.\.|…|\?)\s*(?:no wait|actually|but actually)\b/i,
+  /\b(?:on second thought|that can't be right|there's a mismatch|this example (?:is|was) wrong|I (?:said|give up|misread)\b|I(?:'ll| will| need to| should) (?:just |also )?(?:match the|fix|adjust the|keep the example|re-))/i,
+  /(?:^|[.…(]\s*)(?:(?:khoan đã|chờ đã|à không)\s*[,.:!…]|để (?:mình|tôi) (?:tính|xem|làm|đếm) lại(?!\p{L}))/imu,
+];
+export const docThoai = (chu) => { const s = String(chu ?? '').normalize('NFC'); for (const r of DOC_THOAI) { const m = r.exec(s); if (m) return s.slice(m.index, m.index + m[0].length + 12).replace(/\s+/g, ' ').trim(); } return null; };
+
+const COT_CHU = ['title', 'problemHtml', 'problemHtmlVi', 'inputSpec', 'outputSpec', 'constraints', 'hintsJson', 'examplesJson', 'mistakesJson', 'solutionExplanationHtml', 'solutionExplanationHtmlVi', 'glossaryJson', 'examples', 'hints'];   // hai tên cuối: đề máy vừa sinh, chưa vào CSDL
+/** Soát mọi chỗ có chữ của một đề (đề bài, ví dụ, gợi ý, lời giải thích, cả chú thích trong mã). Trả [{ cho, chu }]. */
+export function thoaiTrongDe(de) {
+  const ra = []; const di = (cho, v) => { if (typeof v === 'string') { const m = docThoai(v.replace(/<[^>]+>/g, ' ').replace(/&#39;|&rsquo;|’/g, "'")); if (m) ra.push({ cho, chu: m }); } else if (Array.isArray(v)) v.forEach((x, i) => di(`${cho} ${i + 1}`, x)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) di(`${cho}.${k}`, x); };
+  for (const c of COT_CHU) di(c, de[c]);
+  for (const c of ['starterCodeJson', 'solutionCodeJson', 'starterCode', 'solutionCode']) for (const t of de[c] || []) for (const m of String(t.code ?? '').matchAll(/(?:\/\/|#|--|\/\*|^\s*\*)\s?(.*)$/gm)) di(`${c} ${t.name ?? ''}`.trim(), m[1]);
+  return ra;
+}
+
+/** Lỗi để từ chối một đề TRƯỚC KHI ghi vào CSDL: lời máy tự nói, và số trong ví dụ mâu thuẫn. Mọi kịch bản nạp hoặc sinh đề phải gọi (LOIMAY2412). */
+export function loiChuCuaDe(de) {
+  const en = (s) => String(s ?? '').split('|||')[0];
+  const so = (de.examplesJson ?? de.examples ?? []).flatMap((v, i) => soatViDu({ input: en(v.input), output: en(v.output), explanation: en(v.explanation) }).filter((x) => !/^lời máy/.test(x)).map((x) => `ví dụ ${i + 1}: ${x}`));
+  return [...thoaiTrongDe(de).map((x) => `${x.cho}: còn lời máy tự nói "${x.chu}", viết lại câu này`), ...so];
+}
 
 export function soatViDu(vd) {
   return [

@@ -22,6 +22,7 @@
  *   node scripts/codelab-regen-defective.mjs --apply
  *   node scripts/codelab-regen-defective.mjs --apply --ids 408,467
  */
+import { loiChuCuaDe } from './lib/codelab-so-vi-du.mjs';
 import { PrismaClient } from '@prisma/client';
 
 const { llmComplete } = await import('../dist/services/interview/llm/index.js');
@@ -215,7 +216,7 @@ for (const ex of todo) {
           console.log(`      → nâng trần lên ${maxTokens} token rồi thử lại`);
         }
       }
-      const errs = obj ? checkRegen(obj, ex.track.slug, TEACHES_ESCAPING.test(ex.title)) : ['không đọc được JSON'];
+      const errs = obj ? [...checkRegen(obj, ex.track.slug, TEACHES_ESCAPING.test(ex.title)), ...loiChuCuaDe({ solutionCodeJson: obj.solution, starterCodeJson: obj.starter })] : ['không đọc được JSON'];
       if (errs.length) {
         console.log(`   ↻ ${ex.id} lần ${attempt + 1} bị loại: ${errs.join(', ')}`);
         continue;

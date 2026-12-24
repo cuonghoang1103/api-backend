@@ -31,6 +31,7 @@
  *   --budget T            token throttle over the shared 5h window (0 = off)
  *   --sleep MS            pause between LLM calls (default 1200)
  */
+import { loiChuCuaDe } from './lib/codelab-so-vi-du.mjs';
 import { PrismaClient } from '@prisma/client';
 
 const { generateRoadmap, generateExercises, generateExerciseBlueprint, commitExercises } = await import('../dist/services/codeLab.ai.service.js');
@@ -210,6 +211,8 @@ async function exercisePhase(tracks) {
         await waitBudget();
         try {
           const gen = await generateExercises(ADMIN, { moduleId: mod.id, count: 1, difficulty, topic, avoidTitles: [...seen] });
+          gen.exercises = gen.exercises.filter((e) => { const l = loiChuCuaDe(e); if (l.length) console.log(`    ✗ bỏ "${e.title}": ${l.join('; ')}`); return !l.length; });      // máy sinh đề hay để sót lời tự nói và số sai
+          if (!gen.exercises.length) continue;
           gen.exercises.forEach((e) => seen.add(e.title));       // future calls must avoid these too
           if (DRY) {
             console.log(`    ~ [${difficulty}] ${topic ? '(' + topic + ') ' : ''}${gen.exercises.map((e) => e.title).join(' | ').slice(0, 90)}`);

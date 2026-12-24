@@ -12,6 +12,13 @@
 - **Ảnh hưởng:** người làm các đề đó. Bản vá trước có thể đã lên web cùng lượt 23, nên lần deploy sau phải chạy lại bước vá.
 - **Bài học:** một đề gồm lời đề, gợi ý, mã mẫu, ví dụ và lời giải; sửa một phần thì phải đọc cả năm.
 
+### 24/12/2026 — Code Lab — trang admin sinh đề bằng AI ghi thẳng vào CSDL, không soát chữ (LOICHUADMIN2412)
+- **Triệu chứng:** chốt chặn lời máy tự nói chỉ nằm ở kịch bản; đề sinh từ trang admin vẫn lọt.
+- **Nguyên nhân:** `commitExercises` trong `codeLab.ai.service.ts` lưu ngay từng đề; nút "Edit first" và nhập hàng loạt cũng không soát.
+- **Cách sửa:** `src/services/codeLabSoatChu.ts` dùng lại đúng luật của `scripts/lib/codelab-so-vi-du.mjs`. Ba lối ghi đều soát hết trước; có đề lỗi thì chưa lưu đề nào, và báo rõ đề thứ mấy, tên gì, chỗ nào.
+- **Ảnh hưởng:** admin lưu đề mới; sửa đề cũ không đổi.
+- **Bài học:** đặt chốt thì phải liệt kê hết các lối ghi vào cùng một bảng, không chỉ lối mình vừa thấy.
+
 ### 24/12/2026 — Code Lab, Cài đặt — còn tiếng Việt khi đang chọn tiếng Anh (WEB-65)
 - **Triệu chứng:** chọn EN mà Đề bài, Gợi ý, Chạy thử, Nộp, câu báo của máy chấm, tooltip, aria và toàn bộ /settings vẫn tiếng Việt.
 - **Nguyên nhân:** chữ viết cứng trong hơn 40 tệp; tệp chữ `app/code-lab/chu.ts` mới phủ trang chủ và trang tìm kiếm.

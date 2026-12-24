@@ -1,0 +1,142 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-7-3-hien-thi-nguon",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-7-3-hien-thi-nguon"
+  },
+  "exercises": [
+    {
+      "title": "Mark the quote in the passage",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "html.escape",
+        "XSS"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p>Write <code>marked(passage, quote)</code>: HTML in which the quote stands between <code>&lt;mark&gt;</code> and <code>&lt;/mark&gt;</code>. The passage comes from a file that anybody in the company may have written.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>All signs of the passage must appear as text: <code>&lt;</code> becomes <code>&amp;lt;</code> (<code>html.escape</code>).</li>\n  <li>Only the first occurrence is marked, exactly as written.</li>\n  <li>The quote does not occur: the escaped passage without a mark.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>marked(passage, quote)</code>: HTML trong đó câu trích nằm giữa <code>&lt;mark&gt;</code> và <code>&lt;/mark&gt;</code>. Đoạn văn lấy từ một tệp mà ai trong công ty cũng có thể đã viết.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mọi ký tự của đoạn phải hiện ra như chữ: <code>&lt;</code> thành <code>&amp;lt;</code> (<code>html.escape</code>).</li>\n  <li>Chỉ tô chỗ xuất hiện đầu tiên, đúng nguyên văn.</li>\n  <li>Không thấy câu trích: trả về đoạn đã escape, không tô.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "marked(\"Kết hôn được nghỉ 5 ngày.\", \"nghỉ 5 ngày\")",
+          "output": "'Kết hôn được <mark>nghỉ 5 ngày</mark>.'"
+        },
+        {
+          "input": "marked(\"Xem <img src=x onerror=alert(1)> rồi nộp.\", \"rồi nộp\")",
+          "output": "'Xem &lt;img src=x onerror=alert(1)&gt; <mark>rồi nộp</mark>.'"
+        },
+        {
+          "input": "marked(\"Dưới 5 kg & trên 2 kg\", \"5 kg & trên\")",
+          "output": "'Dưới <mark>5 kg &amp; trên</mark> 2 kg'"
+        }
+      ],
+      "hintsJson": [
+        "<code>str.partition(quote)</code> cuts into three parts: before, the quote, after.|||<code>str.partition(quote)</code> cắt làm ba phần: trước, câu trích, sau.",
+        "Whoever escapes first searches in another text than the one the model has read.|||Ai escape trước thì sẽ tìm trong một đoạn chữ khác với đoạn mô hình đã đọc."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def marked(passage, quote):\n    return passage.replace(quote, \"<mark>\" + quote + \"</mark>\")\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from html import escape\n\n\ndef marked(passage, quote):\n    # cut first, escape afterwards: each part for itself\n    before, found, after = passage.partition(quote)\n    if not found:\n        return escape(passage)\n    return f\"{escape(before)}<mark>{escape(found)}</mark>{escape(after)}\"\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A document is input from outside, like a form. If its text reaches the page as HTML, the author of a notice runs a program in the browser of everybody who opens the source.</p>",
+      "solutionExplanationHtmlVi": "<p>Tài liệu là đầu vào từ bên ngoài, y như một biểu mẫu. Chữ của nó mà lên trang dưới dạng HTML thì người viết thông báo chạy được chương trình trong trình duyệt của bất cứ ai mở nguồn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an ordinary passage",
+              "vi": "đoạn bình thường"
+            },
+            "goi": "marked(\"Kết hôn được nghỉ 5 ngày.\", \"nghỉ 5 ngày\")",
+            "mongDoi": "'Kết hôn được <mark>nghỉ 5 ngày</mark>.'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a passage with a trap",
+              "vi": "đoạn có cài bẫy"
+            },
+            "goi": "marked(\"Xem <img src=x onerror=alert(1)> rồi nộp.\", \"rồi nộp\")",
+            "mongDoi": "'Xem &lt;img src=x onerror=alert(1)&gt; <mark>rồi nộp</mark>.'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the quote itself has special signs",
+              "vi": "chính câu trích có ký tự đặc biệt"
+            },
+            "goi": "marked(\"Dưới 5 kg & trên 2 kg\", \"5 kg & trên\")",
+            "mongDoi": "'Dưới <mark>5 kg &amp; trên</mark> 2 kg'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not found",
+              "vi": "không thấy"
+            },
+            "goi": "marked(\"a < b\", \"không có\")",
+            "mongDoi": "'a &lt; b'",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "twice: only the first",
+              "vi": "có hai chỗ: chỉ tô chỗ đầu"
+            },
+            "goi": "marked(\"ngày 5, ngày 6\", \"ngày\")",
+            "mongDoi": "'<mark>ngày</mark> 5, ngày 6'",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "letters that only arise from escaping",
+              "vi": "chữ chỉ xuất hiện do escape"
+            },
+            "goi": "marked(\"AT&T amp\", \"amp\")",
+            "mongDoi": "'AT&amp;T <mark>amp</mark>'",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Escaping the finished HTML: the user reads <code>&amp;lt;mark&amp;gt;</code>.|||Escape cả đoạn HTML đã xong: người dùng đọc thấy <code>&amp;lt;mark&amp;gt;</code>."
+        },
+        {
+          "loi": "Escaping first and replacing afterwards: a quote with <code>&amp;</code> is no longer found, and “amp” is found where nobody wrote it.|||Escape trước rồi mới thay: câu trích có <code>&amp;</code> không còn tìm thấy, còn chữ “amp” lại tìm thấy ở chỗ chẳng ai viết."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

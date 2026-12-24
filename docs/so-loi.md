@@ -12,12 +12,26 @@
 - **Ảnh hưởng:** chỉ lời chào ở trang; chưa người dùng nào gặp.
 - **Bài học:** âm lịch Việt Nam không phải lịch Trung Quốc. Đừng chép bảng, cũng đừng dùng `Intl` với lịch `chinese` (giờ Bắc Kinh, lại sai ở vài năm).
 
-### 24/12/2026 — CuongMini — đắp người tuyết "lệch cả tay", người đứng thẳng, sau lưng có mảng tím cắt cạnh (KHOP2412)
-- **Triệu chứng:** một tay vắt ngang bụng như gãy khớp, bàn tay không chạm quả tuyết, thân không cúi, mắt nhìn đi chỗ khác; đổi dáng thì nhảy hình.
-- **Nguyên nhân:** `hinhRobot.tsx` vẽ mỗi cánh tay bằng một đường viết tay riêng cho từng khung, không có vai, khuỷu hay điểm chạm chung; đồ vật đặt theo số khác (`doVat.tsx`, CSS). Mảng tím là `.cmr-fab-nen`, nền chuyển màu bị ô 80 px cắt.
-- **Cách sửa:** bộ xương ở `dang.ts`: khai chỗ bàn tay, bàn chân, độ nghiêng; tay tự cong từ vai tới đúng chỗ, đồ vật gắn vào bàn tay, `RobotKhop.tsx` chuyển mềm giữa hai dáng. Vẽ lại mọi trò, bỏ mảng tím. Test giữ tầm với và không cho tay vắt ngang bụng.
-- **Ảnh hưởng:** mọi trang có CuongMini.
-- **Bài học:** nhân vật có tay cầm đồ thì phải có khớp và một bảng toạ độ tay dùng chung; vẽ tay từng khung thì lệch ngay khi sửa đồ vật. Máy chuyển dáng chạy bằng hẹn giờ 25 lần/giây, đừng dùng rAF: rAF bắt trình duyệt dựng khung 60 lần/giây, tốn gần gấp đôi.
+### 24/12/2026 — Ngoại ngữ — linh vật ở sảnh "bị câm" (GAUCAM2412)
+- **Triệu chứng:** chủ web bấm con gấu ở /language không nghe nó nói gì, dù nút loa đang bật.
+- **Nguyên nhân:** `giongGau.ts` chỉ kêu líu ríu bằng Web Audio, chưa từng đọc câu nào thành lời; trên iPhone, iPad tiếng Web Audio nhiều khả năng còn bị tắt theo nút gạt im lặng (chưa kiểm trên máy thật).
+- **Cách sửa:** CuongMini nói câu thu sẵn, phát bằng một thẻ audio sau cú chạm đầu tiên (`linh-vat-sanh/tiengCuongMini.ts`); câu nào chưa có tiếng thì chỉ hiện chữ.
+- **Ảnh hưởng:** sảnh ngoại ngữ, cả hai phong cách.
+- **Bài học:** "có tiếng" phải nghe thử như người dùng; tiếng cần nghe được thì dùng thẻ audio, Web Audio chỉ cho tiếng nền.
+
+### 24/12/2026 — Ngoại ngữ — con phố ban đêm tốn 7% luồng chính lúc đứng yên (TAULUOT2412)
+- **Triệu chứng:** /language ở chế độ tối, không đụng gì mà trình duyệt vẫn vẽ lại liên tục.
+- **Nguyên nhân:** vệt đèn tàu ở nhà ga chạy bằng `background-position` (`pho.module.css › tau-luot`), mỗi khung là một lần vẽ lại.
+- **Cách sửa:** đổi sang `transform` trên một lớp riêng: 7,2% còn 2,3%. Máy yếu (`mucMay.ts`) thì tắt hẳn các chi tiết chạy hoài.
+- **Ảnh hưởng:** người mở sảnh ngoại ngữ buổi tối.
+- **Bài học:** hoạt hình chạy mãi chỉ được dùng transform và opacity.
+
+### 24/12/2026 — Code Lab RAG — bộ kiểm đánh trượt bài làm đúng (RAGLAB2412)
+- **Triệu chứng:** bốn đề chấm oan người làm đúng theo lời đề: đảo thứ tự `m` và `ef_construction` của HNSW, ghi từ không có dấu phẩy, gặp chữ dạng NFD mà đề không báo trước, giám khảo trả số dòng không tồn tại. Lời giải mẫu đề 6.4 còn lấy dòng cuối khi giám khảo trả số 0; ghi chú đề halfvec nói phần đầu 8 byte trong khi bảng ra 5.
+- **Nguyên nhân:** `content/codelab/rag-practice/nguon/*.mjs`: bộ kiểm SQL chỉ được thử với lời giải của chính người soạn và các bài sai; không có bài đúng viết kiểu khác. Phép so nguyên chuỗi (`reloptions`, nguyên cột chữ) khoá cứng một cách viết.
+- **Cách sửa:** đã chạy lại từng chỗ trước khi sửa. Bộ xuất đề nhận thêm `dungMau`: câu SQL đúng viết kiểu khác phải đạt mọi kiểm, không thì báo chấm oan; `_rag.mjs` bắt buộc đề nào cũng có. Phép mới bắt ngay một đề nữa (10.3 có hai quy định bằng khoảng cách nên thứ tự không xác định).
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** bộ kiểm phải được thử từ cả hai phía: bài sai phải trượt, và bài đúng của người khác phải đạt.
 
 ### 24/12/2026 — Trang danh sách thẻ — cuộn giật ở máy yếu, nặng nhất ở /courses, kể cả khi đã tắt hết hiệu ứng mùa (CUONMUOT2412)
 - **Triệu chứng:** đo CPU chậm 4 lần ở /courses, 15 tới 25% số khung dài hơn 25 ms dù tắt tuyết và robot; bật lên thì cao hơn nữa.
@@ -25,6 +39,13 @@
 - **Cách sửa:** `lib/cuonMuot.ts` phủ một lớp trong suốt trong lúc lăn chuột, chỉ ở /, /courses, /academy, /roadmap. Bông rơi vẽ ở luồng phụ (OffscreenCanvas), gỡ khỏi khung hình khi đang cuộn. `mucMay.ts` là một nguồn mức máy, tự đo lúc cuộn, nhớ một ngày, nghe theo Cài đặt.
 - **Ảnh hưởng:** bốn trang trên, chỉ với chuột; tuyết và mức máy ở mọi trang có lớp mùa.
 - **Bài học:** đo từng lớp trước khi đổ cho lớp mới thêm. Đo cuộn phải nhiều lượt xen kẽ: cùng một cấu hình dao động 16 tới 40%, ba lượt mà chênh dưới mười điểm thì chưa kết luận được.
+
+### 24/12/2026 — CuongMini — đắp người tuyết "lệch cả tay", người đứng thẳng, sau lưng có mảng tím cắt cạnh (KHOP2412)
+- **Triệu chứng:** một tay vắt ngang bụng như gãy khớp, bàn tay không chạm quả tuyết, thân không cúi, mắt nhìn đi chỗ khác; đổi dáng thì nhảy hình.
+- **Nguyên nhân:** `hinhRobot.tsx` vẽ mỗi cánh tay bằng một đường viết tay riêng cho từng khung, không có vai, khuỷu hay điểm chạm chung; đồ vật đặt theo số khác (`doVat.tsx`, CSS). Mảng tím là `.cmr-fab-nen`, nền chuyển màu bị ô 80 px cắt.
+- **Cách sửa:** bộ xương ở `dang.ts`: khai chỗ bàn tay, bàn chân, độ nghiêng; tay tự cong từ vai tới đúng chỗ, đồ vật gắn vào bàn tay, `RobotKhop.tsx` chuyển mềm giữa hai dáng. Vẽ lại mọi trò, bỏ mảng tím. Test giữ tầm với và không cho tay vắt ngang bụng.
+- **Ảnh hưởng:** mọi trang có CuongMini.
+- **Bài học:** nhân vật có tay cầm đồ thì phải có khớp và một bảng toạ độ tay dùng chung; vẽ tay từng khung thì lệch ngay khi sửa đồ vật. Máy chuyển dáng chạy bằng hẹn giờ 25 lần/giây, đừng dùng rAF: rAF bắt trình duyệt dựng khung 60 lần/giây, tốn gần gấp đôi.
 
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
@@ -2307,6 +2328,7 @@
 Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 
 ```
+
 ### dd/mm/yyyy — <khu vực> — <tên lỗi ngắn>
 - **Triệu chứng:** người dùng thấy gì
 - **Nguyên nhân:** gốc rễ thật (tệp:dòng nếu có)
@@ -2321,6 +2343,7 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `PUT /exams/attempts/:id/progress` (`luuTienDo` ở `src/services/exam/moPhong.service.ts`, lọc id câu + chỉ số hợp lệ, chặn sau giờ), ExamRoomClient tự lưu ~0,8 s sau mỗi thay đổi; `startAttempt` resume trả `saved` ⇒ nạp lại đáp án + cờ; test `src/routes/exam.moPhong.db.test.ts`. (Chưa commit — đợt Phòng thi mô phỏng 22/11.)
 - **Ảnh hưởng:** mọi lượt thi FE bị gián đoạn trước đó mất bài (đề PE upload file không dính).
 - **Bài học:** phòng thi có đồng hồ máy chủ thì bài làm cũng phải nằm ở máy chủ — "resume" mà chỉ resume đồng hồ là nửa tính năng.
+
 
 ---
 

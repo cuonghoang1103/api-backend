@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/fde-09-6.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('fde-09-6', 'The person who does not want to change', 'Người không muốn thay đổi', [
+  [1, 'The person who does not want to change', 'Người không muốn thay đổi',
+    '<p>Monday 18 January, step 2. You have chosen the right person: Ngan, who said that she is faster without it. Each time she presses “I write it myself”, and types. She is not slower than Linh. Her nine years and her changes are invented for this lesson; the drafts that she changes are real answers of the model.</p>',
+    '<p>Thứ Hai, 18/1, bậc 2. Lần nào chị Ngân cũng bấm “phiếu này phải tự viết”, rồi gõ. Chị không chậm hơn Linh. Chín năm của chị và những chỗ chị sửa là đặt ra cho bài này; còn các câu nháp là câu trả lời thật của mô hình.</p>'],
+  [2, 'Grandmother’s kitchen', 'Căn bếp của bà ngoại',
+    '<p>⏸ Think of somebody who did not want your idea. What may he or she have been guarding?</p>',
+    '<p>⏸ Nghĩ tới một người từng không chịu ý tưởng của bạn. Người đó có thể đang giữ điều gì?</p>'],
+  [3, 'What is she guarding?', 'Chị đang giữ điều gì?',
+    '<p>Sit next to her. Do not ask: why do you not use it? That question has one polite answer. Ask: which of today’s messages would you never give to a machine? And then be silent.</p>',
+    '<p>Ngồi cạnh chị. Đừng hỏi “sao chị không dùng?”: câu đó chỉ có một cách trả lời lịch sự. Hãy hỏi: “Trong các tin hôm nay, tin nào chị không bao giờ giao cho máy?” Rồi im lặng.</p>'],
+  [4, 'Three words', 'Ba chữ',
+    '<p>The hard cases are those of lesson 7.1. Between your two questions there was silence: that is where the answer came from.</p>',
+    '<p>Bộ ca khó là của bài 7.1. Giữa hai câu hỏi có một quãng im lặng: câu trả lời tới từ đó.</p>'],
+  [5, 'Do not convince her. Hire her', 'Đừng thuyết phục. Hãy "thuê" chị',
+    '<p>The lines: 10 times she greets the shop by name, 10 times she signs, 9 times “last night” or “today” instead of a date, 0 times a fact changed, 3 times an extra sentence removed. A fan says that it is nice. A doubter shows you where it breaks.</p>',
+    '<p>Người hâm mộ thì khen đẹp. Người hoài nghi thì chỉ cho bạn chỗ nó gãy.</p>'],
+  [6, 'What the program does not see', 'Điều chương trình không thấy',
+    '<p>First the draft: last scan “on the way” at 09:06, promised for 22 November. Then what she sent: on the way since 09:06 this morning. The program sees what was changed, not what was left out. So read with your own eyes, too.</p>',
+    '<p>Chương trình chỉ thấy điều bị đổi, không thấy điều bị bỏ. Vì vậy vẫn phải tự mắt đọc cặp câu.</p>'],
+  [7, 'Repair the tool, not the person', 'Sửa công cụ, đừng sửa con người',
+    '<p>The third line is the interesting one: she asks for more speed, and the right answer is no, with a reason. She respects that more than three times yes.</p>',
+    '<p>Dòng thứ ba mới hay: đó là một lời xin cho nhanh hơn, và câu trả lời đúng là không, kèm lý do. Chị sẽ nể điều đó hơn ba lần gật đầu.</p>'],
+  [8, 'Trap: the list of those who do not use it', 'Bẫy: danh sách ai chưa chịu dùng',
+    '<p>One good answer: he signs ten reminders after changing them. Perhaps he adds a line, “please come with your daughter”, and this line is worth the whole project.</p>',
+    '<p>Một đáp án tốt: ông sửa mười tin tới khi dám ký tên. Có khi ông thêm một dòng, “nhớ đi cùng con gái”, và dòng đó đáng giá cả dự án.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: Lab 9.</p>',
+    '<p>Bài tiếp: Lab 9.</p>'],
+]);

@@ -1,0 +1,133 @@
+{
+  "trackSlug": "rag-practice",
+  "moduleSlug": "rag-2-3-semantic-chunk",
+  "lesson": {
+    "course": "rag-vector-search",
+    "slug": "rag-2-3-semantic-chunk"
+  },
+  "exercises": [
+    {
+      "title": "Every piece of a table knows its columns",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "tables",
+        "chunking"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "rag",
+        "python"
+      ],
+      "problemHtml": "<p><code>| 3 | 9.000.000 |</code> alone means nothing. Write <code>split_table(title, table, rows)</code>: <code>table</code> is a Markdown table (first line: names, second line: dashes). Give pieces with at most <code>rows</code> lines of data each.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Each piece: the title, the line of names, the line of dashes, then its data; joined with <code>\\n</code>.</li>\n  <li>Empty lines in the table are ignored.</li>\n  <li>A table without data gives one piece: names without lines are information, too.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>| 3 | 9.000.000 |</code> đứng một mình thì chẳng có nghĩa gì. Viết <code>split_table(title, table, rows)</code>: <code>table</code> là một bảng Markdown (dòng đầu: tên cột, dòng hai: gạch ngang). Trả về các mẩu, mỗi mẩu nhiều nhất <code>rows</code> dòng dữ liệu.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi mẩu gồm: tiêu đề, dòng tên cột, dòng gạch ngang, rồi dữ liệu; nối bằng <code>\\n</code>.</li>\n  <li>Bỏ qua dòng trống trong bảng.</li>\n  <li>Bảng không có dữ liệu vẫn cho một mẩu: chỉ có tên cột cũng là thông tin.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "TABLE = \"| Bậc | Lương |\\n|---|---|\\n| 1 | 7.500.000 |\\n| 2 | 8.200.000 |\\n| 3 | 9.000.000 |\"\nsplit_table(\"Khung lương\", TABLE, 2)",
+          "output": "['Khung lương\\n| Bậc | Lương |\\n|---|---|\\n| 1 | 7.500.000 |\\n| 2 | 8.200.000 |', 'Khung lương\\n| Bậc | Lương |\\n|---|---|\\n| 3 | 9.000.000 |']"
+        },
+        {
+          "input": "len(split_table(\"T\", \"| a |\\n|---|\\n\" + \"| x |\\n\" * 10, 3))",
+          "output": "4"
+        },
+        {
+          "input": "split_table(\"T\", \"| a |\\n|---|\", 5)",
+          "output": "['T\\n| a |\\n|---|']"
+        }
+      ],
+      "hintsJson": [
+        "<code>names, dashes, *data = lines</code> takes the table apart in one line.|||<code>names, dashes, *data = lines</code> tách bảng trong một dòng.",
+        "Cut <code>data</code> with steps of <code>rows</code>, and put the first three lines in front each time.|||Cắt <code>data</code> theo bước <code>rows</code>, mỗi lần ghép ba dòng đầu vào trước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def split_table(title, table, rows):\n    return [title + \"\\n\" + table]\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def split_table(title, table, rows):\n    names, dashes, *data = [x for x in table.splitlines() if x.strip()]\n    # at least one round, also without data\n    starts = range(0, max(len(data), 1), rows)\n    return [\"\\n\".join([title, names, dashes, *data[i:i + rows]]) for i in starts]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Three repeated lines cost a few tokens for each piece. In return every piece can be read alone, by the embedding model and by the answering one.</p>",
+      "solutionExplanationHtmlVi": "<p>Ba dòng lặp lại tốn vài token cho mỗi mẩu. Đổi lại, mẩu nào đứng một mình cũng đọc hiểu được, với mô hình embedding lẫn mô hình trả lời.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three lines, two in each piece",
+              "vi": "ba dòng, mỗi mẩu hai"
+            },
+            "goi": "split_table(\"Khung lương\", TABLE, 2)",
+            "truoc": "TABLE = \"| Bậc | Lương |\\n|---|---|\\n| 1 | 7.500.000 |\\n| 2 | 8.200.000 |\\n| 3 | 9.000.000 |\"",
+            "mongDoi": "['Khung lương\\n| Bậc | Lương |\\n|---|---|\\n| 1 | 7.500.000 |\\n| 2 | 8.200.000 |', 'Khung lương\\n| Bậc | Lương |\\n|---|---|\\n| 3 | 9.000.000 |']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ten lines, three in each piece",
+              "vi": "mười dòng, mỗi mẩu ba"
+            },
+            "goi": "len(split_table(\"T\", \"| a |\\n|---|\\n\" + \"| x |\\n\" * 10, 3))",
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no data",
+              "vi": "không có dữ liệu"
+            },
+            "goi": "split_table(\"T\", \"| a |\\n|---|\", 5)",
+            "mongDoi": "['T\\n| a |\\n|---|']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "empty lines",
+              "vi": "dòng trống"
+            },
+            "goi": "split_table(\"T\", \"\\n| a |\\n|---|\\n\\n| 1 |\\n\\n\", 5)",
+            "mongDoi": "['T\\n| a |\\n|---|\\n| 1 |']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly full: no empty piece",
+              "vi": "vừa khít: không có mẩu rỗng"
+            },
+            "goi": "split_table(\"T\", \"| a |\\n|---|\\n| 1 |\\n| 2 |\", 2)",
+            "an": true,
+            "mongDoi": "['T\\n| a |\\n|---|\\n| 1 |\\n| 2 |']"
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Cutting the text of the whole table by length: the second piece has numbers and no names.|||Cắt chữ của cả bảng theo độ dài: mẩu thứ hai có số mà không có tên cột."
+        },
+        {
+          "loi": "Repeating the names but not the dashes: Markdown no longer sees a table, and the page shows bars.|||Lặp lại tên cột mà quên dòng gạch ngang: Markdown không còn nhận ra bảng, trang hiện toàn dấu gạch đứng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

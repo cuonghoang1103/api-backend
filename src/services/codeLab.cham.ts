@@ -16,6 +16,8 @@
  *   sql-pg (31/10/2026)                 ⇒ cùng bộ chạy PGlite, chế độ PostgreSQL NGUYÊN BẢN (khoá PostgreSQL —
  *                                         LIMIT, RETURNING, ON CONFLICT, CTE đệ quy, PL/pgSQL…). Toàn vẹn như 'sql':
  *                                         KHÔNG chạy lại trên VPS, kết quả trình duyệt ⇒ tiến độ cá nhân.
+ *   sql-pgvector (24/12/2026)           ⇒ như 'sql-pg', thêm extension vector + unaccent của PGlite (khoá RAG). Cũng KHÔNG
+ *                                         chạy trên VPS; không liên quan pgvector của Postgres production.
  *   mutation (01/11/2026)               ⇒ chấm BỘ TEST người học viết (khoá Testing): Web Worker chạy test với code
  *                                         ĐÚNG (`impl`) rồi với từng ĐỘT BIẾN; điểm = tỉ lệ diệt, đạt khi test xanh +
  *                                         diệt ≥ `nguong` (`chapNhan`). Toàn vẹn như loại code: KHÔNG chạy lại trên VPS.
@@ -53,12 +55,12 @@ export const GRADE_KINDS = [
   'sql',
   'python', 'java', 'tsql', 'bash', 'sql-pg',
   'text-ai', 'manual',
-  'mutation', 'ts', 'py',
+  'mutation', 'ts', 'py', 'sql-pgvector',
 ] as const;
 export type GradeKind = (typeof GRADE_KINDS)[number];
 
 /** Chấm được ngay trong trình duyệt hôm nay. */
-export const BROWSER_GRADE_KINDS: ReadonlySet<string> = new Set(['dom', 'js', 'console', 'module', 'react', 'choice', 'order', 'table', 'sql', 'sql-pg', 'mutation', 'ts', 'py']);
+export const BROWSER_GRADE_KINDS: ReadonlySet<string> = new Set(['dom', 'js', 'console', 'module', 'react', 'choice', 'order', 'table', 'sql', 'sql-pg', 'sql-pgvector', 'mutation', 'ts', 'py']);
 /** Chấm thuần dữ liệu — máy chủ chấm lại được từ đáp án người học gửi. */
 export const STATIC_GRADE_KINDS: ReadonlySet<string> = new Set(['choice', 'order', 'table']);
 /**

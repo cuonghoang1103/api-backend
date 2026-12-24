@@ -2,11 +2,12 @@
 import { BUOC, type Buoc, type Tro } from './lichTro';
 
 export type TroNut = Extract<Tro, 'tuyet' | 'truot' | 'hung'> | 'nem';
-export const TRO_NUT: readonly TroNut[] = ['nem', 'tuyet', 'truot', 'hung'];
+/** Trò ngắn đi trước và nhiều lần hơn; đắp người tuyết dài nhất nên thưa nhất. */
+export const TRO_NUT: readonly TroNut[] = ['nem', 'hung', 'truot', 'nem', 'hung', 'tuyet'];
 export type BuocNut = Omit<Buoc, 'dang' | 'vat'> & { dang: Buoc['dang'] | 'nem'; vat?: Buoc['vat'] | 'nem' };
 /** Ném cầu tuyết: lấy đà, vung, theo đà rồi nhìn theo. Quả cầu rời tay ở khung 1, bay ra góc màn rồi vỡ (nemCau ở TroTrenNut). */
 const nem = (giu: number): BuocNut[] => [{ dang: 'nem', khung: 0, ms: 900, x: 14, chuyen: 520 }, { dang: 'nem', khung: 1, ms: 220, x: 14, chuyen: 120, vat: 'nem' }, { dang: 'nem', khung: 2, ms: giu, x: 14, chuyen: 320 }];
-const NEM: readonly BuocNut[] = [...nem(1900), ...nem(2400)];
+const NEM: readonly BuocNut[] = nem(3000);
 export const buocNut = (t: TroNut): readonly BuocNut[] => (t === 'nem' ? NEM : BUOC[t]);
 export const daiTro = (t: TroNut): number => buocNut(t).reduce((a, b) => a + b.ms, 0);
 /** Mép trái robot trong nút, từ toạ độ của cảnh rộng 108 px. Trượt băng: từ -6 tới 34, giữa thân robot luôn nằm trong nút. */

@@ -19,5 +19,5 @@ export const BanNho = memo(function BanNho({ ai, size = 64, emote, lan = 0, dang
   const u = `ban${useId().replace(/:/g, '')}`; const giam = useSyncExternalStore(ngheGiam, layGiam, () => false); const ds = dang ? null : kichBan ?? (emote && ai !== 'cuongmini' ? emoteCua(ai, emote) : null); const yen = tinh || giam; const theo = useDo(undefined);
   const { b } = useKichBan(ds && !yen ? { khoa: `${emote ?? 'canh'}-${lan}`, ds } : null, true);
   const d: Dang = dang ? DANG[dang][Math.min(khung, DANG[dang].length - 1)] : b ? b.d : ds ? khungChinh(ds) : ai === 'cuongmini' ? TRANG_THAI.thuong : NGHI;
-  return <span className={`cmr ${className}`} style={{ width: size, height: Math.round(size * 0.98) }} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}><RobotKhop d={d} ms={giam ? 0 : dang ? chuyen : b?.ms ?? 260} u={u} mac={ai === 'cuongmini' ? theo : null} tinh={tinh} da={ai === 'cuongmini' ? undefined : DA[ai]} /></span>;
+  return <span className={`cmr ${className}`} style={{ width: size, height: Math.round(size * 0.98) }} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}><RobotKhop d={d} ms={giam ? 0 : dang ? chuyen : b?.ms ?? 260} u={u} mac={ai === 'cuongmini' ? theo : null} tinh={tinh} nho={size < 100} da={ai === 'cuongmini' ? undefined : DA[ai]} /></span>;
 });

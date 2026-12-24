@@ -305,6 +305,46 @@ describe('loại sql-pg — PostgreSQL nguyên bản (31/10/2026)', () => {
   });
 });
 
+describe('bộ chạy PGlite — chế độ pgvector (sql-pgvector, khoá RAG)', () => {
+  let nodeVec: SqlNode | null = null;
+  let boQua = '';
+  const tj = {
+    loai: 'sql-pgvector', tepChinh: 'query.sql',
+    csdl: "CREATE TABLE p (id INT PRIMARY KEY, note TEXT, e vector(3)); INSERT INTO p VALUES (1, 'nghỉ cưới', '[1,0,0]'), (2, 'nghỉ ốm', '[0,1,0]'), (3, 'nghỉ phép', '[0.8,0.6,0]');",
+  };
+  const chay = (sql: string, k: Record<string, unknown> = { kiem: 'ket-qua', moTa: 't' }) => (nodeVec as SqlNode).chayKiemSql(tj, k, { 'query.sql': sql });
+  before(async () => {
+    try {
+      nodeVec = (await import(pathToFileURL(tepNode).href)) as SqlNode;
+      await chay('SELECT 1 AS x');
+    } catch (e) {
+      boQua = `không nạp được PGlite: ${e instanceof Error ? e.message : String(e)}`;
+      nodeVec = null;
+    }
+  });
+
+  it('toán tử <=>, vector_dims, index HNSW, unaccent; cú pháp PostgreSQL không bị chặn', async (t) => {
+    if (!nodeVec) return t.skip(boQua);
+    assert.deepEqual((await chay("SELECT id FROM p ORDER BY e <=> '[1,0,0]' LIMIT 2")).bang?.hang, [[1], [3]]);
+    assert.deepEqual((await chay("SELECT vector_dims(e) AS d, unaccent(note) AS u FROM p WHERE id = 2")).bang?.hang, [[3, 'nghi om']]);
+    const ix = await chay('CREATE INDEX p_e ON p USING hnsw (e vector_cosine_ops)', { kiem: 'sau-lenh', moTa: 's', kiemTra: "SELECT indexname::text AS i FROM pg_indexes WHERE tablename = 'p' AND indexdef LIKE '%hnsw%'" });
+    assert.deepEqual(ix.bang?.hang, [['p_e']]);
+  });
+
+  it('sai số chiều bị PostgreSQL từ chối; các kiểm không dính dữ liệu của nhau', async (t) => {
+    if (!nodeVec) return t.skip(boQua);
+    assert.equal((await chay("INSERT INTO p VALUES (9, 'x', '[1,2]')", { kiem: 'sau-lenh', moTa: 's', kiemTra: 'SELECT 1 AS a' })).dat, false);
+    await chay("DELETE FROM p", { kiem: 'sau-lenh', moTa: 's', kiemTra: 'SELECT count(*)::int AS n FROM p' });
+    assert.deepEqual((await chay('SELECT count(*)::int AS n FROM p')).bang?.hang, [[3]]);
+  });
+
+  it('chế độ sql-pg KHÔNG có vector (loại cũ giữ nguyên)', async (t) => {
+    if (!nodeVec) return t.skip(boQua);
+    const r = await nodeVec.chayKiemSql({ loai: 'sql-pg', csdl: '' }, { kiem: 'ket-qua', moTa: 't' }, { 'query.sql': "SELECT '[1]'::vector AS v" });
+    assert.equal(r.dat, false);
+  });
+});
+
 describe('bộ chạy PGlite — chế độ PostgreSQL (sql-pg)', () => {
   let nodePg: SqlNode | null = null;
   let boQua = '';

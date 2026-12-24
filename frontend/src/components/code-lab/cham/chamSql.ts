@@ -39,6 +39,7 @@ const KIEM_MAC_DINH_MS = 8000;
 
 /** Loại chấm ⇒ chế độ của máy SQL: 'sql-pg' = PostgreSQL nguyên bản; còn lại ('sql') = giả lập SQL Server. */
 export function cheDoCua(tj: Pick<TestsJson, 'loai'>): CheDoSql {
+  if (tj.loai === 'sql-pgvector') return 'pgvector'; // 24/12/2026: PostgreSQL nguyên bản + pgvector + unaccent (khoá RAG)
   return tj.loai === 'sql-pg' ? 'pg' : 'sqlserver';
 }
 
@@ -175,7 +176,7 @@ export function kiemTruocKhiChay(sql: string, cheDo: CheDoSql = 'sqlserver'): { 
     };
   }
   // PostgreSQL nguyên bản: không chặn cú pháp nào — PostgreSQL tự báo lỗi (kèm gợi ý T-SQL nếu có, danhGiaKichBan)
-  const vp = cheDo === 'pg' ? [] : kiemPhuongNgu(sql);
+  const vp = cheDo !== 'sqlserver' ? [] : kiemPhuongNgu(sql);
   if (vp.length) {
     const tsql = vp.filter((v) => v.phia === 'tsql');
     const pg = vp.filter((v) => v.phia === 'pg');
@@ -200,7 +201,7 @@ export function dungKichBan(tj: TestsJson, k: Kiem, sqlBai: string): { buoc: Arr
   const csdl = [typeof k.csdl === 'string' ? k.csdl : String(tj.csdl ?? ''), typeof k.themCsdl === 'string' ? k.themCsdl : ''].filter((x) => x.trim()).join(';\n');
   const buoc: Array<{ loai: string; sql: string }> = [];
   // 'sql': dữ liệu mẫu viết kiểu SQL Server ⇒ dịch sang PostgreSQL giả lập SQL Server; 'sql-pg': nạp nguyên văn
-  if (csdl.trim()) buoc.push({ loai: 'csdl', sql: cheDo === 'pg' ? csdl : csdlChoPg(csdl) });
+  if (csdl.trim()) buoc.push({ loai: 'csdl', sql: cheDo !== 'sqlserver' ? csdl : csdlChoPg(csdl) });
   buoc.push({ loai: 'bai', sql: sqlBai });
   if (k.kiem === 'sau-lenh') buoc.push({ loai: 'truyVan', sql: String(k.kiemTra ?? '') });
   if (k.kiem === 'bi-chan' || k.kiem === 'chay-duoc') buoc.push({ loai: 'thu', sql: String(k.thu ?? '') });
@@ -241,7 +242,7 @@ export function danhGiaKichBan(k: Kiem, kb: { buoc: Array<{ loai: string }>; che
   if (!bai.ok) {
     const m = moTaLoiSql(sqlBai, bai.loi ?? { thongDiep: 'lỗi' });
     // PostgreSQL nguyên bản: câu lỗi mà mang dấu T-SQL ⇒ chỉ cách viết của PostgreSQL
-    const gy = kb.cheDo === 'pg' ? goiYTsqlChoPg(sqlBai) : [];
+    const gy = kb.cheDo && kb.cheDo !== 'sqlserver' ? goiYTsqlChoPg(sqlBai) : [];
     if (gy.length) {
       return { dat: false, thay: hai(`${m.vi}\nCú pháp SQL Server (T-SQL) — PostgreSQL viết khác:\n${gy.map((g) => `• ${g.vi}`).join('\n')}`, `${m.en}\nSQL Server (T-SQL) syntax — PostgreSQL spells it differently:\n${gy.map((g) => `• ${g.en}`).join('\n')}`) };
     }
@@ -327,7 +328,7 @@ export async function chamSql(tj: TestsJson, kiem: Kiem[], files: TepMap, onTung
     if (loiMo) { xong(idx, { dat: false, thay: loiMo }); continue; }
     const mo = await moPhien(cheDo);
     if (mo.loi) { loiMo = mo.loi; xong(idx, { dat: false, thay: loiMo }); continue; }
-    const thongBaoQuaGio = cheDo === 'pg'
+    const thongBaoQuaGio = cheDo !== 'sqlserver'
       ? hai(`Quá ${hetMs / 1000} giây — máy chấm đã dừng PostgreSQL. Truy vấn chạy mãi? (CTE đệ quy thiếu điều kiện dừng / gặp vòng lặp trong dữ liệu, vòng LOOP không EXIT, nối thiếu điều kiện ⇒ tích Descartes)`, `Over ${hetMs / 1000} s — the grader stopped PostgreSQL. Runaway query? (recursive CTE without a stop condition / a cycle in the data, a LOOP without EXIT, missing join condition ⇒ Cartesian product)`)
       : hai(`Quá ${hetMs / 1000} giây — truy vấn chạy mãi? (nối thiếu điều kiện ⇒ tích Descartes, hay truy vấn con lồng quá sâu)`, `Over ${hetMs / 1000} s — runaway query? (missing join condition ⇒ Cartesian product, or deeply nested subqueries)`);
     if (quaGio.has(sql)) { xong(idx, { dat: false, thay: thongBaoQuaGio }); continue; }

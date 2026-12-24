@@ -1,6 +1,8 @@
 /* Danh sách chữ thường. Màu lấy từ --ds-* của nơi đặt (con phố hoặc Cổ điển). */
 .cot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 36px 44px; }
-.cot h3 { padding-bottom: 8px; border-bottom: 2px solid var(--ds-muc); font: var(--ds-h3); }
+.cot section[data-tieng='en'] { --mau: #1c4e92; } .cot section[data-tieng='ja'] { --mau: #0e6b45; } .cot section[data-tieng='zh'] { --mau: #a3221a; }
+:global(html.theme-dark) .cot section[data-tieng='en'] { --mau: #93bdf5; } :global(html.theme-dark) .cot section[data-tieng='ja'] { --mau: #7fd0a6; } :global(html.theme-dark) .cot section[data-tieng='zh'] { --mau: #f5a092; }
+.cot h3 { padding-bottom: 8px; border-bottom: 2px solid var(--mau); color: var(--mau); font: var(--ds-h3); font-size: 27px; }
 .cot ul { list-style: none; margin: 0; padding: 0; columns: 1; }
 .cot li a, .chinh { display: block; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--ds-ke); line-height: 1.45; }
 .cot b { display: block; font-size: 16.5px; font-weight: 650; color: var(--ds-muc); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
@@ -16,7 +18,7 @@
   .cot { gap: 10px; }
   .cot h3 { padding: 0; }
   .rong { display: none !important; }
-  .hep { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; color: var(--ds-muc); text-align: left; }
+  .hep { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; color: inherit; text-align: left; }
   .hep::after { content: ''; width: 11px; height: 11px; margin-right: 6px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform 0.2s; }
   .hep[aria-expanded='true']::after { transform: rotate(225deg) translate(-3px, -3px); }
   .cot section[data-gap] ul { display: none; }

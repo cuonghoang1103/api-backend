@@ -1530,7 +1530,7 @@ export class AIService {
         const loc1 = taoBoLocCheck();
         const g1 = chayChuoi(diemCuaBac(bac), {
           system: systemPrompt, messages: (d) => (d.cong === 'gwai' || !soTep ? claudeMessages : (giu.tinChu ??= tinCho(false))),
-          maxTokens: maxTokensCuaBac(bac), choChuDauMs: 60_000, signal: context.signal, khiXong: (d) => { giu.dung = d; }, duong: `chat:${bac}`,
+          maxTokens: maxTokensCuaBac(bac), choChuDauMs: 60_000, signal: context.signal, khiXong: (d) => { giu.dung = d; }, duong: `chat:${bac}`, cauHoi: message, truoc: cauCuaNguoiHoi(context.history),
         }, (d, e, n) => logger.warn('[web-chat] cổng lỗi, lùi lớp kế', { bac, cong: d.cong, model: d.model, daChay: n, error: e instanceof Error ? e.message : String(e) }));
         let r1 = await g1.next();
         while (!r1.done) { streamed += r1.value; daNhaChu = true; const hien = loc1.day(r1.value); if (hien) yield hien; r1 = await g1.next(); }

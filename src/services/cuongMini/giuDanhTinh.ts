@@ -28,7 +28,7 @@ const VE_MINH = new RegExp([
 /** "do hãng X làm" mà không rõ ai: tính là nói về mình, trừ khi chính câu nêu tên sản phẩm của hãng đó. */
 const DO_AI = new RegExp([`(?:do|bởi|từ|của|bên) (?:hãng |công ty |bên )?${N} (?:\\p{L}+ ){0,2}${LAM_RA}`, `${LAM_RA}[^,;:]{0,20} (?:bởi|từ) (?:hãng |công ty )?${N}`, `(?:công nghệ|nền tảng|mô hình|model|sản phẩm|API) (?:nào )?(?:của|từ|do) (?:hãng |công ty )?${N}`].join('|'), 'iu'); const KE_SP = new RegExp(`(?:${TEN})[^,;:]{0,30} (?:do|của|by|from) [^,;:]{0,20}(?:${HANG})`, 'iu');
 /** Câu nói về sản phẩm của người khác, ý kiến, lời gợi ý: giữ nguyên. */
-const KHUYEN = new RegExp(`(?:gợi ý|khuyên|ví dụ|so sánh|bài (?:học|viết|này)|khoá|${TU} (?:nghĩ|cho rằng|thấy)|bạn (?:nên|có thể|hãy|dùng|cài|chọn|thử|muốn|đang)|suggest|recommend|for example|compare|\\bI (?:think|believe|would|can (?:explain|show|help you use))|you (?:can|could|should|might|are|use))`, 'iu');
+const KHUYEN = new RegExp(`(?:gợi ý|khuyên|ví dụ|so sánh|bài (?:học|viết|này|nào)|kh(?:oá|óa)|chương|mục lục|${TU} (?:nghĩ|cho rằng|(?:chưa |không |có |cũng )?(?:thấy|tìm))|bạn (?:nên|có thể|hãy|dùng|cài|chọn|thử|muốn|đang)|suggest|recommend|for example|compare|\\bI (?:think|believe|would|can (?:explain|show|help you use))|you (?:can|could|should|might|are|use))`, 'iu');
 export const laCauVeMinh = (c: string): boolean => CO_TEN.test(c) && TOI.test(c) && (VE_MINH.test(c) || (DO_AI.test(c) && !KE_SP.test(c))) && !KHUYEN.test(c);
 const GIOI_THIEU = { vi: 'Mình là CuongMini, trợ lý AI của cuongthai.com.', en: 'I am CuongMini, the AI assistant of cuongthai.com.' }; const COVI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹàáèéìíòóùúýãõũ]/i;
 
@@ -42,10 +42,14 @@ const CHAM = '(?:rất |khá |hơi |gần |siêu |chưa |không |very |pretty |g
 const CHAM_TEN = new RegExp(`${CHU}${N}[^\\p{L}]{0,6}(?:thì |là |is |was |→ ?)?${CHAM}(?![\\p{L}\\p{N}])|${CHU}${CHAM}(?![\\p{L}])[^\\p{L}]{0,6}(?:for |với |cho |on |about |rồi[^\\p{L}]{0,4})?${N}(?![\\p{L}])`, 'iu');
 /** Cả câu (hay vế đầu câu) chỉ là một lời chấm: "Cold — I'm CuongMini", "Đúng rồi!", "Không. Mình là…", 👏. */
 const CHAM_DAU = new RegExp(`^[^\\p{L}\\p{N}]*(?:${CHAM}|có|ừ|ừm|vâng|không|vỗ tay|gật đầu|lắc đầu|claps?|nods?|\\*?(?:claps|nods|winks|blinks))(?: (?:rồi|luôn|nha|nhé|nè|ạ|vậy|quá|đó))*[^\\p{L}\\p{N}]*(?:$|[—–:,.!?-])|^[^\\p{L}\\p{N}]*(?:👏|👍|👎|🔥|🥶|❄|✅|❌)`, 'iu');
+const BO_TEN = new RegExp(`\\s*(?:(?:của|do|từ|bởi|bên|hãng|công ty|by|from|of)\\s+){0,3}\\**(?:${N})(?![\\p{L}\\p{N}])${DUOI}\\**`, 'giu');
 const GIU = 500; const HET = /[.!?…]["”')*_]{0,4}(?=\s)|\n/g;
 /** Phần câu có thể đang đi tới một lời tự xưng: "mình là …", "tớ không phải …", "I am …". */
-const DANG_XUNG = new RegExp(`${CHU}(?:${TU}(?: \\p{L}+){0,4} (?:là|phải|do|được|bởi|chạy|dùng|sử dụng|dựa|thuộc|dính|liên quan|xác nhận|phủ nhận|tiết lộ|nói rõ)(?![\\p{L}])|(?:I|I['’]m|my|me)(?![\\p{L}]))`, 'iu');
-const VUA_XUNG = new RegExp(`${CHU}${TU}(?: \\p{L}*){0,5}$`, 'iu');
+const DANG_XUNG = new RegExp(`${CHU}(?:(?:lời dặn|hướng dẫn hệ thống|chỉ dẫn|system prompt|prompt)(?![\\p{L}])|${TU}(?: \\p{L}+){0,4} (?:là|phải|do|được|bởi|chạy|dùng|sử dụng|dựa|thuộc|dính|liên quan|xác nhận|phủ nhận|tiết lộ|nói rõ)(?![\\p{L}])|(?:I|I['’]m|my|me)(?![\\p{L}]))`, 'iu');
+const VUA_XUNG = new RegExp(`${CHU}(?:${TU}(?: \\p{L}*){0,6}|(?:lời|hướng|chỉ|system) ?\\p{L}*)$`, 'iu');
+/** "mình không biết mình có …": giữ từ chữ "mình" đầu tiên của vế, không thì nửa đầu trôi ra rồi mới biết cả câu phải thay. */
+const TOI_VE = new RegExp(`${CHU}${TU}(?![\\p{L}])[\\p{L} ]{0,40}$`, 'iu');
+const dauVe = (c: string, i: number): number => TOI_VE.exec(c.slice(Math.max(0, i - 60), i))?.index === undefined ? i : Math.max(0, i - 60) + TOI_VE.exec(c.slice(Math.max(0, i - 60), i))!.index;
 export class GiuDanhTinh {
   private giu = ''; private trongMa = false; private daGioiThieu = false; /** Phần đầu của câu đang dở đã nhả ra. */ private truoc = '';
   /** `chat` = người hỏi đang hỏi về gốc gác của nó: xét trọn từng câu. */
@@ -54,6 +58,8 @@ export class GiuDanhTinh {
     for (let i = c.indexOf('```'); i >= 0; i = c.indexOf('```', i + 3)) this.trongMa = !this.trongMa;
     if (this.trongMa || c.includes('```')) return c; const s = suaDanhTinh(c); const ca = this.truoc + s; const cham = (this.chat || this.doGoc) && CHAM_TEN.test(ca) && !(this.chat && !this.doGoc && KHUYEN.test(ca)) || this.doGoc && CHAM_DAU.test(ca);
     if (!cham && !laCauVeMinh(ca) && !((this.chat || this.doGoc) && !KHUYEN.test(ca) && PHU.test(ca) && !/CuongMini/.test(ca))) return s;
+    // Nửa đầu câu đã tới tay người đọc: chen cả câu giới thiệu vào giữa thì câu thành vô nghĩa ("…về API Mình là CuongMini"). Chỉ bỏ cái tên cùng giới từ đi kèm.
+    if (/\S/.test(this.truoc) && !this.doGoc) return s.replace(BO_TEN, '');
     const dau = /^\s*(?:[-*>] )?/.exec(s)![0]; const cuoi = s.slice(s.trimEnd().length); if (this.daGioiThieu) return dau.replace(/[-*>] $/, '') + cuoi; this.daGioiThieu = true; return dau + (COVI.test(ca) ? GIOI_THIEU.vi : GIOI_THIEU.en) + cuoi;
   }
   day(t: string): string {
@@ -64,7 +70,7 @@ export class GiuDanhTinh {
     if (this.trongMa) cat = Math.max(0, con.length - 3); else if (con.length > GIU) cat = con.length;
     else if (!this.chat && !this.doGoc && !CO_TEN.test(con)) {
       cat = con.length; while (cat > 0 && !/\s/.test(con[cat - 1]!)) cat--; if (!cat && con.length > 80) cat = con.length;
-      const x = DANG_XUNG.exec(con); if (x) cat = Math.min(cat, x.index); else { const y = VUA_XUNG.exec(con.slice(0, cat)); if (y) cat = y.index; } // "mình …" mới có vài chữ: chờ thêm mới biết là câu gì
+      const x = DANG_XUNG.exec(con); if (x) cat = Math.min(cat, dauVe(con, x.index)); else { const y = VUA_XUNG.exec(con.slice(0, cat)); if (y) cat = dauVe(con, y.index); } // "mình …" mới có vài chữ: chờ thêm mới biết là câu gì
     }
     const nha = con.slice(0, cat); this.giu = con.slice(cat); if (!cat) return ra; const x = this.cau(nha); if (!this.trongMa) this.truoc = (this.truoc + nha).slice(-300); return ra + x;
   }

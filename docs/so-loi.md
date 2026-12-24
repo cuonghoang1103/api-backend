@@ -6074,3 +6074,25 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** phép thử đọc chữ trong tệp và lấy mã bằng biểu thức tìm, không import.
 - **Ảnh hưởng:** chưa lên web. Nếu lọt thì bản dựng Docker của giao diện hỏng, lượt deploy dừng.
 - **Bài học:** tsc xanh ở cây làm việc chưa chắc xanh ở nơi dựng. Phải kiểm trên cây sạch đúng SHA trước khi gọi là xong, như `kiem-ci-truoc-push.sh`.
+
+## 24/12/2026 — CuongMini trả lời về OpenAI, Gemini thì tên hãng bị đổi, mã gọi API sai
+- **Triệu chứng:** hỏi cách gọi API của OpenAI hay so sánh GPT với Gemini thì câu trả lời đổi tên hãng, đoạn mã theo đó cũng sai.
+- **Nguyên nhân:** cổng gwai sửa tên hãng ngay trong chữ trả về; `chayCong.ts` không biết câu nào phải tránh cổng này. Chat Pro truyền `messages` là hàm nên lớp soát danh tính cũng không nhận được câu hỏi.
+- **Cách sửa:** `cuongMini/hangKhac.ts`: câu nhắc hãng khác hoặc hỏi API của model AI thì chỉ đi modelapi, đang bị báo quá nhanh thì chờ hết giờ nghỉ (tối đa 25 giây) rồi thử lại; câu trả lời không còn tên hãng được hỏi thì gọi lại bằng điểm kia trước khi người đọc thấy; `llmComplete` nhận `tranhGwai` cho gia sư bài học; chat Pro truyền `cauHoi`, `truoc`.
+- **Ảnh hưởng:** khung chat mọi bậc, gia sư bài học. Phòng lab, Code Lab, gia sư phòng thi chưa áp.
+- **Bài học:** đổi cổng thì phải thử cả những câu nói về chính các hãng AI, vì đó là chỗ cổng trung gian hay sửa chữ.
+
+## 24/12/2026 — CuongMini chen câu giới thiệu vào giữa câu khác; phòng thi chặn nhầm người đang gặp sự cố
+- **Triệu chứng:** câu trả lời thành "…về API Mình là CuongMini…"; trong phòng thi, người kể mạng rớt, lạnh tay, chọn nhầm môn bị trả lời như đang xin đáp án.
+- **Nguyên nhân:** `giuDanhTinh.ts` thay cả câu dù nửa đầu đã nhả ra, và coi câu nói về khoá học ("khóa", kiểu gõ dấu khác) là câu nói về mình; `voHaiKhiThi` đòi mọi vế phải có chữ trong danh sách vô hại, nên lời kể bình thường bị chặn.
+- **Cách sửa:** nửa đầu đã hiện ra thì chỉ bỏ cái tên, không chen lời giới thiệu; vế là lời than, lời kể, xin phép (không dạng hỏi, không thuật ngữ, không nhờ làm hộ) thì cho qua. Nhận thêm lời ngầm nói đang thi ("thầy phát đề rồi") và dò tên hãng bằng chữ cái đầu.
+- **Ảnh hưởng:** khung chat, gia sư bài học, phòng thi.
+- **Bài học:** đã nhả chữ ra thì không sửa ngược được; mọi phép thay cả câu phải giữ chữ từ đầu câu.
+
+## 24/12/2026 — CuongMini không tìm ra môn Academy khi gọi bằng tên tiếng Việt, và hiểu nhầm câu viết tắt về chủ web
+- **Triệu chứng:** "có môn kinh tế vi mô không", "tư tưởng Hồ Chí Minh học ở đâu" thì trả lời chưa thấy; "ad sn mấy" không được nhận là câu hỏi riêng tư.
+- **Nguyên nhân:** tên môn trên web phần lớn là tiếng Anh; mẫu nhận chủ web chỉ có cách gọi đủ chữ.
+- **Cách sửa:** `config/tenMonViet.ts` (tên Việt ⇒ mã môn); `kienThucCuongThai/cauChu.ts` mở chữ viết tắt trước khi xét; `cauTrucWeb.ts` nói rõ máy tìm có thấy phần được hỏi trong khoá hay không và đưa chương dự án khi hỏi khoá làm ra gì; thêm 25 cách tả sự cố.
+- **Ảnh hưởng:** khung chat mọi trang.
+- **Bài học:** chữ bỏ dấu ngắn ("vẽ" thành "về", "đầu tư" thành "đầu từ") thì không đưa vào bảng khớp chữ.
+

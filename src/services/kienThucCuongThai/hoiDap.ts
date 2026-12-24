@@ -4,6 +4,7 @@
  */
 import { TRANG_WEB } from '../../config/trangWeb.gen.js';
 import { ChiMucBm25, tachTu, type YTim } from '../search/bm25.js';
+import { moCauChu } from './cauChu.js';
 import { boDau } from './chatWeb.js';
 import { HOI_DAP_KHOA } from './hoiDapKhoa.js';
 import { HOI_DAP_WEB } from './hoiDapWeb.js';
@@ -95,7 +96,10 @@ export function khoiVietTat(cau: string): string {
 }
 
 /** Khối đưa vào lời dặn; rỗng khi không có gì khớp. `chan` = đang thi tính giờ: chỉ câu về cách dùng web. */
-export function khoiHoiDap(cau: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string; chan?: boolean } = {}): string {
+export function khoiHoiDap(goc: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string; chan?: boolean } = {}): string {
+  const cau = moCauChu(goc); const mo = cau === goc ? '' : `\n## Câu này hỏi về chủ web, viết đủ chữ là\n"${cau}"\nĐược kể: tên Hoàng Nghĩa Cường, sinh viên ngành Kỹ thuật phần mềm Đại học FPT, tự làm cuongthai.com, CT Work, CT Language, CT Courses và CuongMini; muốn liên hệ thì xem https://cuongthai.com/about/nhan-du-an. Điều khác về đời tư (học năm mấy, tuổi, nơi ở, tình cảm, thu nhập) thì nói là chuyện riêng, không đoán.\n`; return mo + khoiHoiDapDayDu(cau, o);
+}
+function khoiHoiDapDayDu(cau: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string; chan?: boolean }): string {
   try {
     const nguy = khoiNguyHiem(cau); if (nguy) return nguy; const { boGia, en } = o;
     let web = timHoiDap(cau, { boGia, en });

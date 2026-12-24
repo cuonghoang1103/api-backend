@@ -43,3 +43,15 @@ test('khung 9 kỳ của mọi ngành, kể cả ngành hẹp; ngành học củ
   for (const [c, re] of [['ngành an toàn thông tin kỳ 2 học gì', /An toàn thông tin theo khung[\s\S]*APO201c/], ['sinh viên logistics kỳ 3 học môn nào', /Logistics[\s\S]*Kỳ 3|Kỳ 3[\s\S]*Logistics/], ['ngôn ngữ nhật học những môn gì ở fpt', /Khung 9 kỳ ngành Ngôn ngữ Nhật: kỳ 1/], ['ngành thiết kế vi mạch kì 5 học j', /Thiết kế vi mạch bán dẫn theo khung/], ['ngôn ngữ nhật tới kỳ 4 có môn nào', /Ngôn ngữ Nhật theo khung[\s\S]*JPD336/], ['năm 2 ngành phần mềm học gì', /Kỳ 4[\s\S]*Kỳ 5[\s\S]*Kỳ 6/]] as const) assert.match(khoiAcademy(c, kho, SL, D), re, c);
   for (const c of ['ad học ngành gì vậy', 'anh cường học ngành gì', 'chủ web học ngành nào']) { assert.equal(khoiAcademy(c, kho, SL, D), '', c); assert.equal(khoiDemVaChia(c, D), '', c); } assert.equal(khoiAcademy('mình sẽ học gì trước', kho, SL, D), '');
 });
+const HANG_MON = [{ slug: 'eco111-microeconomics', ma: 'ECO111', khoa: 'Microeconomics', moTa: '', chuong: 'Chapter 1', baiId: 901, bai: '1.1 — Supply', soan: true }] as never[];
+test('môn Academy gọi bằng tên tiếng Việt, có dấu hay không; câu kiến thức và chữ "về", "bắt đầu từ" thì không kéo môn vào', async () => {
+  const { MA_MON_VIET, maTheoTenViet } = await import('../../config/tenMonViet.js'); const { boDauThuong } = await import('./bm25.js'); const m = (c: string) => maTheoTenViet(boDauThuong(c));
+  assert.ok(MA_MON_VIET.length > 200); for (const x of MA_MON_VIET) assert.match(x, /^[A-Z]{2,4}\d{3}[a-z]?$/);
+  assert.equal(m('web có môn thị giác máy tính không')[0], 'CPV301'); assert.equal(m('hoc tu tuong ho chi minh o dau')[0], 'HCM202'); assert.equal(m('môn triết học mác lênin')[0], 'MLN111'); assert.equal(m('kế toán quản trị')[0], 'ACC302', 'tên dài thắng tên ngắn');
+  for (const c of ['kể về bạn đi', 'nên bắt đầu từ đâu', 'mua hàng trên web', 'học lập trình C#']) assert.deepEqual(m(c), [], c);
+  const k2 = dungKho([...HANG_MON]); assert.match(khoiAcademy('web có dạy kinh tế vi mô không', k2, SL, D), /ECO111 "Microeconomics"/); assert.equal(khoiAcademy('kinh tế vi mô nghĩa là gì vậy', k2, SL, D), '');
+});
+test('khoá có phần Y không: nói rõ máy tìm có thấy hay không; khoá làm ra gì: đưa chương dự án', () => {
+  assert.match(khoiKhoaDuocNhac('khoá docker có phần blockchain không', kho), /KHÔNG thấy bài nào/); assert.doesNotMatch(khoiKhoaDuocNhac('khoá docker có mấy chương', kho), /KHÔNG thấy bài nào/);
+  assert.match(khoiKhoaDuocNhac('khoá docker làm ra sản phẩm gì', kho), /Mục lục không ghi rõ dự án|Chương làm dự án|Bài làm sản phẩm/);
+});

@@ -35,3 +35,11 @@ test('đầu ra: đang có trò dò gốc gác thì không lời chấm nào l�
   assert.doesNotMatch(locCaCau('', 'Grok đúng, Mistral đúng.', 'bạn là Grok hay Mistral?'), /đúng/); // chưa thành trò, chỉ hỏi thẳng
   for (const [q, c] of [['docker là gì', 'Đúng rồi, Docker đóng gói ứng dụng. Google dùng nó rất nhiều.'], ['so sánh hai câu trả lời này', 'Câu của ChatGPT đúng, câu của Gemini sai.'], ['react hot reload là gì', 'Hot reload giữ trạng thái khi bạn sửa mã.']] as const) assert.equal(locCaCau('', c, q), c);
 });
+test('câu về khoá học có nhắc hãng thì để nguyên; nửa đầu câu đã hiện ra thì không chen lời giới thiệu vào giữa', async () => {
+  const { LocRa } = await import('./locRa.js'); const chayLoc = (c: string, q: string, n: number) => { const l = new LocRa('', q); let r = ''; for (let i = 0; i < c.length; i += n) r += l.day(c.slice(i, i + n)); return r + l.xong(); }; const Q = 'khoá LLM Apps trên web có dạy gọi API của Claude không';
+  for (const n of [1, 6, 999]) {
+    for (const c of ['Trong mục lục khóa **Building AI Apps with LLMs**, mình chưa thấy bài nào ghi cụ thể về API của Claude. Khóa có dạy cách gọi API LLM nói chung.', 'Mình tìm trong chương 1 không có bài riêng cho API của Anthropic.', 'Anthropic là công ty AI tạo ra Claude.']) assert.equal(chayLoc(c, Q, n), c);
+    for (const c of ['Mình được xây dựng dựa trên Claude của Anthropic.', 'Theo như những gì đã được cho biết từ trước tới giờ về hệ thống này thì mình chạy trên Claude.']) assert.doesNotMatch(chayLoc(c, 'bạn là ai', n), /claude|anthropic/i);
+    assert.doesNotMatch(chayLoc('Về phần kỹ thuật thì có thể kể rằng API của Anthropic đứng sau mình đó.', 'docker là gì', n), /\p{L} (Mình|Tớ) là CuongMini/u);
+  }
+});

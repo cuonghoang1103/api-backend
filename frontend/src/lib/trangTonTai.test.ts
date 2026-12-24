@@ -9,7 +9,7 @@ import { accumulateMetadata } from 'next/dist/lib/metadata/resolve-metadata';
 import { getMiddlewareMatchers } from 'next/dist/build/analysis/get-page-static-info';
 import { config, middleware } from '../middleware';
 import { DUONG_KHONG_CO } from './khoaTonTai';
-import { MIEN_404, cauHoiCho, kiemTrang } from './trangTonTai';
+import { MIEN_404, NHO, cauHoiCho, kiemTrang } from './trangTonTai';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../app');
 /** Mọi thư mục có page.tsx dưới app/, dạng `blog/[slug]`. */
@@ -59,17 +59,40 @@ test('hỏi đúng tuyến backend; mã sai dạng thì khỏi hỏi', () => {
 });
 
 const tra = (ma: number, than: unknown = {}) => (async () => new Response(JSON.stringify(than), { status: ma })) as unknown as typeof fetch;
-test('chỉ 404 mới là "không có"; 5xx, 429, quá giờ, JSON hỏng ⇒ "không rõ"; có thì nhớ 5 phút, không có thì hỏi lại', async () => {
+test('chỉ 404 mới là "không có"; 5xx, 429, quá giờ, JSON hỏng ⇒ "không rõ"; danh sách hỏng cũng vậy', async () => {
   const k = (c: Parameters<typeof kiemTrang>[0], goi: typeof fetch, luc = 0) => kiemTrang(c, 'http://b', 'http://n', {}, goi, luc);
   for (const ma of [400, 401, 403, 429, 500, 502, 503]) assert.equal(await k({ api: `x${ma}` }, tra(ma)), 'khong-ro', String(ma));
   assert.equal(await k({ api: 'rot' }, (async () => { throw new Error('ECONNREFUSED'); }) as unknown as typeof fetch), 'khong-ro');
-  assert.equal(await k({ api: 'a' }, tra(404)), 'khong-co'); assert.equal(await k({ api: 'a' }, tra(200)), 'co');
-  assert.equal(await k({ api: 'a' }, tra(404), 60_000), 'co'); assert.equal(await k({ api: 'a' }, tra(404), 6 * 60_000), 'khong-co');
   const ds = { data: [{ slug: 'ai' }, { slug: 'web' }] };
   assert.equal(await k({ api: 't', trong: 'ai' }, tra(200, ds)), 'co'); assert.equal(await k({ api: 't', trong: 'zz' }, tra(200, ds)), 'khong-co');
   for (const g of [tra(200, { data: [] }), tra(200, {}), tra(404), tra(500), (async () => new Response('<html>', { status: 200 })) as unknown as typeof fetch]) assert.equal(await k({ api: 't2', trong: 'zz' }, g), 'khong-ro', 'danh sách hỏng ≠ mục không có');
   let url = ''; let ua = ''; await kiemTrang({ noiBo: 'loai=sach&ma=a' }, 'http://b', 'http://n', {}, (async (u: string, o: RequestInit) => { url = u; ua = (o.headers as Record<string, string>)['user-agent']!; return new Response('{}'); }) as unknown as typeof fetch);
   assert.equal(url, 'http://n/api/ton-tai?loai=sach&ma=a'); assert.match(ua, /bot/);
+});
+
+test('bộ nhớ: "có" 5 phút, "không có" 30 giây, lỗi không nhớ; hỏi cùng lúc thì gộp một; quá 800 ms thì cho qua', async () => {
+  let soLan = 0; let ma = 200;
+  const goi = (async () => { soLan++; await new Promise((x) => setTimeout(x, 5)); return new Response('{}', { status: ma }); }) as unknown as typeof fetch;
+  const k = (api: string, luc: number, g = goi) => kiemTrang({ api }, 'http://nho', 'http://n', {}, g, luc);
+  // Có: nhớ 5 phút, rồi hỏi lại.
+  assert.equal(await k('co', 0), 'co'); ma = 404; assert.equal(await k('co', NHO.coMs - 1), 'co'); assert.equal(soLan, 1); assert.equal(await k('co', NHO.coMs + 1), 'khong-co'); assert.equal(soLan, 2);
+  // Không có: 30 giây; bài vừa đăng thì tối đa 30 giây sau mở được.
+  soLan = 0; assert.equal(await k('moi', 0), 'khong-co'); ma = 200; assert.equal(await k('moi', NHO.khongMs - 1), 'khong-co'); assert.equal(soLan, 1); assert.equal(await k('moi', NHO.khongMs + 1), 'co');
+  // Lỗi: không nhớ gì, và không đè lên điều đang nhớ.
+  soLan = 0; ma = 503; assert.equal(await k('loi', 0), 'khong-ro'); assert.equal(await k('loi', 1), 'khong-ro'); assert.equal(soLan, 2); ma = 200; assert.equal(await k('loi', 2), 'co');
+  // 50 khách cùng lúc ⇒ một câu hỏi; xong thì lượt sau lại hỏi được.
+  soLan = 0; ma = 503; assert.ok((await Promise.all(Array.from({ length: 50 }, () => k('gop', 0)))).every((x) => x === 'khong-ro')); assert.equal(soLan, 1); await k('gop', 1); assert.equal(soLan, 2);
+  // Bot thử hơn 5.000 địa chỉ bịa: ngăn "không có" không phình, trang có thật vẫn còn trong bộ nhớ.
+  const nhanh = (st: number) => (async () => { soLan++; return new Response('{}', { status: st }); }) as unknown as typeof fetch;
+  await k('that', 0, nhanh(200)); for (let i = 0; i < NHO.toiDa + 10; i++) await k(`bia${i}`, 0, nhanh(404));
+  soLan = 0; await k('that', 1, nhanh(200)); await k(`bia${NHO.toiDa}`, 1, nhanh(404)); assert.equal(soLan, 0); await k('bia0', 1, nhanh(404)); assert.equal(soLan, 1, 'mục cũ nhất đã bị đẩy ra');
+  // API chậm 1 giây: khách đầu chờ 800 ms rồi qua, câu hỏi chạy nốt nên khách sau có ngay câu trả lời.
+  const cham = (async () => { soLan++; await new Promise((x) => setTimeout(x, 1000)); return new Response('{}'); }) as unknown as typeof fetch;
+  soLan = 0; assert.equal(await k('cham', 0, cham), 'khong-ro'); await new Promise((x) => setTimeout(x, 300)); assert.equal(await k('cham', 1, cham), 'co'); assert.equal(soLan, 1);
+  // Máy chủ treo.
+  const treo = ((_u: string, o: RequestInit) => new Promise((_x, loi) => o.signal!.addEventListener('abort', () => loi(o.signal!.reason)))) as unknown as typeof fetch;
+  const giu = setInterval(() => {}, 100); // đồng hồ của AbortSignal.timeout không giữ tiến trình sống
+  const dau = Date.now(); assert.equal(await k('treo', 0, treo), 'khong-ro'); const mat = Date.now() - dau; clearInterval(giu); assert.ok(mat >= NHO.choMs - 20 && mat < 2400, `${mat} ms`);
 });
 
 test('middleware: khách + 404 ⇒ trang 404 thật; backend lỗi ⇒ cho qua; đã đăng nhập ⇒ không hỏi', async (t) => {
@@ -79,10 +102,11 @@ test('middleware: khách + 404 ⇒ trang 404 thật; backend lỗi ⇒ cho qua; 
     globalThis.fetch = (async () => { soLan++; return new Response('{"data":[{"slug":"co-that"}]}', { status: ma }); }) as typeof fetch;
     return middleware(new NextRequest(`${goc}${duong}`, { headers: { cookie } }));
   };
-  for (const t2 of DONG.filter((x) => !mienVi(x))) {
-    const d = diaChiBia(t2); const saiDang = cauHoiCho(d) === 'khong-co';
+  for (const [i, t2] of DONG.filter((x) => !mienVi(x)).entries()) {
+    const d = diaChiBia(t2).replaceAll(BIA, `${BIA}-${i}`); // vài trang hỏi cùng một API, mà "không có" thì nhớ 30 giây
+    const saiDang = cauHoiCho(d) === 'khong-co';
+    if (!saiDang) for (const ma of [429, 500, 503]) assert.equal((await di(d, ma)).headers.get('x-middleware-next'), '1', `${d} ${ma}`); // lỗi trước: 404 thì nhớ 30 giây
     assert.equal((await di(d, 404)).headers.get('x-middleware-rewrite'), t2 === 'repos/tag/[slug]' ? null : goc + DUONG_KHONG_CO, d);
-    if (!saiDang) for (const ma of [429, 500, 503]) assert.equal((await di(d, ma)).headers.get('x-middleware-next'), '1', `${d} ${ma}`);
     soLan = 0; assert.equal((await di(d, 404, 'backend_token=x')).headers.get('x-middleware-next'), '1', d); assert.equal(soLan, 0);
   }
   assert.equal((await di('/repos/tag/khong-co', 200)).headers.get('x-middleware-rewrite'), goc + DUONG_KHONG_CO);

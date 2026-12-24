@@ -90,10 +90,21 @@ export function cauHoiCho(pathname: string): CauHoi {
   return null;
 }
 
-// Đã xác nhận CÓ thì 5 phút sau mới hỏi lại. 'khong-co' và 'khong-ro' không nhớ: bài vừa đăng phải mở được ngay.
-const NHO_MS = 5 * 60_000;
-const NHO_TOI_DA = 5000;
-const daThay = new Map<string, number>();
+/*
+ * Bộ nhớ ngắn ngay trong middleware: khách không phải chờ thêm ở trang vừa có người mở, bot quét không dồn tải lên backend.
+ * "Có" 5 phút · "không có" 30 giây (bài vừa đăng không bị 404 lâu) · lỗi thì KHÔNG nhớ, lượt sau hỏi lại. Hai ngăn riêng để
+ * bot thử hàng loạt địa chỉ bịa không đẩy các trang có thật ra khỏi bộ nhớ.
+ */
+export const NHO = { coMs: 5 * 60_000, khongMs: 30_000, toiDa: 5000, choMs: 800, boMs: 5000 } as const;
+const ngan = { co: new Map<string, number>(), 'khong-co': new Map<string, number>() };
+const dangHoi = new Map<string, Promise<TrangThaiKhoa>>();
+
+function nhoLai(kq: 'co' | 'khong-co', khoaNho: string, bayGio: number) {
+  const n = ngan[kq]; n.delete(khoaNho); // ghi lại ở cuối hàng ⇒ mục đầu hàng luôn là mục cũ nhất
+  if (n.size >= NHO.toiDa) n.delete(n.keys().next().value as string);
+  n.set(khoaNho, bayGio + (kq === 'co' ? NHO.coMs : NHO.khongMs));
+  ngan[kq === 'co' ? 'khong-co' : 'co'].delete(khoaNho);
+}
 
 /** `goc`: backend; `gocNext`: chính máy chủ này. UA có chữ "bot" để backend không tính là một lượt xem. */
 export async function kiemTrang(
@@ -103,23 +114,33 @@ export async function kiemTrang(
   const url = 'noiBo' in c ? `${gocNext}/api/ton-tai?${c.noiBo}` : `${goc}/api/v1/${c.api}`;
   const trong = 'trong' in c ? c.trong : undefined;
   const nho = `${url}#${trong ?? ''}`;
-  if ((daThay.get(nho) ?? 0) > bayGio) return 'co';
+  for (const kq of ['co', 'khong-co'] as const) if ((ngan[kq].get(nho) ?? 0) > bayGio) return kq;
+  // Nhiều khách cùng mở một địa chỉ cùng lúc ⇒ chung một câu hỏi.
+  let viec = dangHoi.get(nho);
+  if (!viec) {
+    viec = hoiMayChu(url, trong, headers, goi).then((kq) => { if (kq !== 'khong-ro') nhoLai(kq, nho, bayGio); return kq; }).finally(() => dangHoi.delete(nho));
+    dangHoi.set(nho, viec);
+  }
+  // Khách chờ tối đa 800 ms rồi được cho qua: thà một địa chỉ bịa nhận 200 lúc máy chủ bận còn hơn bắt khách của trang thật chờ.
+  // Câu hỏi vẫn chạy nốt (tối đa 5 giây) để ghi vào bộ nhớ, không thì trang có API chậm lượt nào cũng mất 800 ms.
+  let hen: ReturnType<typeof setTimeout> | undefined;
+  const qua = new Promise<TrangThaiKhoa>((x) => { hen = setTimeout(() => x('khong-ro'), NHO.choMs); });
+  return Promise.race([viec, qua]).finally(() => clearTimeout(hen));
+}
+
+async function hoiMayChu(url: string, trong: string | undefined, headers: Record<string, string>, goi: typeof fetch): Promise<TrangThaiKhoa> {
   try {
     const r = await goi(url, {
-      headers: { accept: 'application/json', 'user-agent': 'cuongthai-kiem-ton-tai-bot', ...headers }, cache: 'no-store', signal: AbortSignal.timeout(2500),
+      headers: { accept: 'application/json', 'user-agent': 'cuongthai-kiem-ton-tai-bot', ...headers }, cache: 'no-store', signal: AbortSignal.timeout(NHO.boMs),
     });
-    let kq = trangThaiTuMa(r.status);
-    if (kq === 'co' && trong !== undefined) {
-      const ds = ((await r.json()) as { data?: Array<{ slug?: unknown }> })?.data;
-      kq = !Array.isArray(ds) || ds.length === 0 ? 'khong-ro' : ds.some((x) => x?.slug === trong) ? 'co' : 'khong-co';
-    } else void r.body?.cancel().catch(() => {});
-    // Danh sách không có mục này thì đúng là không có; còn 404 cho cả danh sách là tuyến hỏng, không phải mục thiếu.
-    if (kq === 'khong-co' && trong !== undefined && r.status === 404) kq = 'khong-ro';
-    if (kq === 'co') {
-      if (daThay.size >= NHO_TOI_DA) daThay.clear();
-      daThay.set(nho, bayGio + NHO_MS);
+    const kq = trangThaiTuMa(r.status);
+    if (trong === undefined || kq !== 'co') {
+      void r.body?.cancel().catch(() => {});
+      // 404 cho cả DANH SÁCH là tuyến hỏng, không phải mục thiếu.
+      return trong !== undefined && kq === 'khong-co' ? 'khong-ro' : kq;
     }
-    return kq;
+    const ds = ((await r.json()) as { data?: Array<{ slug?: unknown }> })?.data;
+    return !Array.isArray(ds) || ds.length === 0 ? 'khong-ro' : ds.some((x) => x?.slug === trong) ? 'co' : 'khong-co';
   } catch {
     return 'khong-ro';
   }

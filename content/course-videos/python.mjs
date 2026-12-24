@@ -21,5 +21,7 @@ export default {
     'py-2-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/02-ham-module-package/02-05-lab-4f229769.mp4' }, defaultVideoTrack: 'VI' },
     'py-3-1-list-tuple': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-01-list-tuple-e62182f3.mp4' }, defaultVideoTrack: 'VI' },
     'py-3-2-dict-set': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-02-dict-set-16895fbb.mp4' }, defaultVideoTrack: 'VI' },
+    'py-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/00-vi-sao-python/00-01-bat-dau-tai-day-6fc58bdc.mp4' }, defaultVideoTrack: 'VI' },
+    'py-0-9-bat-dau-khi-khong-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/00-vi-sao-python/00-02-bat-dau-khi-khong-co-217519a6.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

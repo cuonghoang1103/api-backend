@@ -5051,7 +5051,7 @@
         {"t":1498.27,"vi":"Bài sau, bài 12.4: cân đo chi phí và đánh đổi để biết khi nào không nên dùng service mesh."}
       ]
     },
-    "k8s-12-4-mesh-hay-khong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-04-mesh-hay-khong-af434ec3.mp4","durationSec":1470.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a9bc48694a473fea","etag":"905a720a8398546af62806ef323a0084","kichThuoc":100672552,"giay":1476,"goc":1798020544377,"noiDung":"165649058da15c80"},
+    "k8s-12-4-mesh-hay-khong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-04-mesh-hay-khong-acea2c51.mp4","durationSec":1470.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a9bc48694a473fea","etag":"9d0628d1cd3544df88af9b1f4a2f1d04","kichThuoc":100647823,"giay":1476,"goc":1798100094787,"noiDung":"5cf7dd564e4a7681"},
       "parts": [
         {"t":0,"den":84,"ten":"Ôn bài trước · hôm nay"},
         {"t":84,"den":204.59,"ten":"Thang 4 bậc: leo đúng vấn đề thật"},
@@ -14013,7 +14013,7 @@
         {"t":1904.61,"vi":"Bài sau ta sang Chương 10: Kubernetes được quản lý trên đám mây và tổng ôn phỏng vấn."}
       ]
     },
-    "k8s-9-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-05-lab-ca-truc-8f3b423c.mp4","durationSec":1766.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a80d2b5cd879e66e","etag":"7c6176a6662e1a3e7d0987c25e536fb5","kichThuoc":116091574,"giay":1771,"goc":1798024049000,"noiDung":"75f4996a2532bb51"},
+    "k8s-9-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-05-lab-ca-truc-88ed75ab.mp4","durationSec":1766.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a80d2b5cd879e66e","etag":"7c2b12d70f49152e4f9deec06512e4bf","kichThuoc":128906787,"giay":1771,"goc":1798099597000,"noiDung":"017a1d63de7b51d5"},
       "parts": [
         {"t":0,"den":113.35,"ten":"Ôn Chương 9 · hôm nay · Bối cảnh 22 giờ và năm trạm của lab"},
         {"t":113.35,"den":289.04,"ten":"Sáu thành phần trong cụm phát ra triệu chứng"},

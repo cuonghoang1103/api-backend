@@ -29,6 +29,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { dien } from '@/components/cuongmini/giacQuan';
+import { baoTinhHuong, chuyenChamXong, thoiTinhHuong } from '@/components/cuongmini/gan/tinhHuong';
 import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
 import Link from 'next/link';
 import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -296,6 +297,17 @@ export default function ExerciseDetailPage({ banDau = null }: { banDau?: BanDauB
     setRunOut(dich('Đang chạy…', 'Running…'));
     setRunOut(await chayJs(jsFile?.code ?? ''));
   }, [jsFile]);
+
+  /* Báo chuyện cho CuongMini (gan/tinhHuong.ts): chờ chấm, xanh, đỏ, gõ. Cờ máy diễn mới tắt thì các lời gọi này không làm gì. */
+  const saiLien = useRef(0); const dangChamTruoc = useRef(false); const lanGo = useRef(0);
+  useEffect(() => {
+    if (cham.dang) { dangChamTruoc.current = true; baoTinhHuong('codelab.cham'); return; } if (!dangChamTruoc.current) return; dangChamTruoc.current = false;
+    if (!cham.ketQua && !cham.loiNap) { if (cham.loi) baoTinhHuong('may.loi'); else thoiTinhHuong('codelab.cham'); return; } // máy chấm hỏng, không phải code người học sai
+    const loi = !!cham.loiNap; const dat = !loi && (cham.dat === cham.tong || (cham.cheDo === 'nop' && !!cham.ketQua && chapNhan(tj, cham.ketQua))) && cham.tong > 0; saiLien.current = dat ? 0 : saiLien.current + 1;
+    baoTinhHuong(chuyenChamXong({ dat: dat ? cham.tong : cham.dat, tong: cham.tong, loi, saiLien: saiLien.current }));
+  }, [cham, tj]);
+  useEffect(() => { lanGo.current += 1; /* mấy lần đầu là nạp bài; gõ đủ một lúc mới kể là đang viết mã */ if (lanGo.current > 25) { lanGo.current = 5; baoTinhHuong('codelab.go'); } }, [files]);
+  useEffect(() => () => { thoiTinhHuong(); }, []);
 
   /** Java (07/12/2026): chấm ở máy chấm máy nhà qua backend — cần đăng nhập; 'nop' được máy chủ lưu luôn. */
   const chamJava = useCallback(async (cheDo: 'chay' | 'nop') => {

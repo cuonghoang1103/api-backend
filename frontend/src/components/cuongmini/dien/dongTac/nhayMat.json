@@ -1,0 +1,27 @@
+{
+  "ten": "nhayMat",
+  "phien": 1,
+  "moTa": "Nháy mắt, giơ hai ngón: nghiêng người tinh nghịch, nháy một mắt bật ra ngôi sao",
+  "dai": 2.6,
+  "ket": "nghi",
+  "nhom": "Trò chuyện",
+  "goi": "vui",
+  "tieng": [[0.78, "cuoiTit"]],
+  "nguc": [[0.8, "sao"], [2.1, "dau"]],
+  "vat": [{"ten": "ngonV", "tay": "P", "vao": 0.26, "ra": 2.05, "truoc": true}],
+  "hat": [{"t": 0.86, "ten": "sao", "so": 3, "x": 118, "y": 74, "xa": 24, "dai": 0.7}],
+  "chop": [2.2],
+  "tinh": {"x": 2, "r": 5, "hr": -9, "mat": ["to", "cuoi"], "mieng": "lech", "tP": [145.6, 86.3], "eP": 0.8, "ma": 0.4},
+  "moc": [
+    {"t": 0, "dai": 0.24, "den": {"s": 0.94, "r": -2, "hy": 2, "mat": "nham", "tP": [126, 136]}},
+    {"t": 0.2, "dai": 0.42, "nay": 0.28, "den": {"s": 1.03, "x": 2, "r": 5, "hr": -9, "hy": -1, "mat": "to", "mieng": "cuoi"}},
+    {"t": 0.2, "dai": 0.42, "den": {"tT": [45, 132], "eT": 1}, "nay": 0.14},
+    {"t": 0.2, "dai": 0.42, "den": {"tP": [145.6, 86.3], "eP": 0.8}, "nay": 0.14},
+    {"t": 0.44, "dai": 0.4, "den": {"s": 1}},
+    {"t": 0.78, "dai": 0.13, "den": {"mat": ["to", "cuoi"], "mieng": "lech", "ma": 0.45, "hr": -11}},
+    {"t": 1.0, "dai": 0.2, "den": {"wP": -10}},
+    {"t": 1.2, "dai": 0.24, "den": {"wP": 8}},
+    {"t": 1.66, "dai": 0.2, "den": {"mat": "cuoi", "mieng": "cuoi", "hr": -7}},
+    {"t": 2.05, "dai": 0.4, "den": {"wP": 0, "ma": 0, "mieng": "khong", "mat": "lim"}}
+  ]
+}

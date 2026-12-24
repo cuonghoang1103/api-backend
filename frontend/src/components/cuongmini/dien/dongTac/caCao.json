@@ -1,0 +1,31 @@
+{
+  "ten": "caCao",
+  "phien": 1,
+  "moTa": "Uống ca cao: hít hơi nóng, thổi, uống một ngụm rồi thở ra khoan khoái",
+  "dai": 6.3,
+  "ket": "giu",
+  "nhom": "Nghỉ",
+  "tieng": [[4.5, "cuoiTit"]],
+  "lap": [0.6, 6.3],
+  "nguc": [[4.0, "tim"], [5.7, "dau"]],
+  "vat": [{"ten": "coc", "tay": "giua", "vao": 0.18, "truoc": true}],
+  "hat": [{"t": 0.75, "ten": "hoi", "so": 3, "x": 84, "y": 117, "xa": 10, "dai": 1.3}, {"t": 4.6, "ten": "hoi", "so": 3, "x": 84, "y": 117, "xa": 10, "dai": 1.3}],
+  "chop": [1.8, 5.66],
+  "tinh": {"tT": [63, 126], "tP": [105, 126], "eT": 1, "eP": 1, "hy": 2, "ly": 3, "mat": "cui"},
+  "moc": [
+    {"t": 0, "dai": 0.2, "den": {"s": 0.96, "hy": 2, "mat": "nham", "tT": [62, 136], "tP": [106, 136]}},
+    {"t": 0.18, "dai": 0.42, "nay": 0.24, "den": {"s": 1, "hy": 2, "hr": 3, "ly": 4, "mat": "cui"}},
+    {"t": 0.18, "dai": 0.42, "den": {"tT": [63, 126], "eT": 1}, "nay": 0.14},
+    {"t": 0.18, "dai": 0.42, "den": {"tP": [105, 126], "eP": 1}, "nay": 0.14},
+    {"t": 0.9, "dai": 0.5, "den": {"hy": 4, "hr": 0, "mat": "nham", "ly": 0, "s": 1.02}},
+    {"t": 1.5, "dai": 0.4, "den": {"s": 1}},
+    {"t": 1.85, "dai": 0.3, "den": {"mat": "lim", "mieng": "o", "hy": 3, "ly": 3}},
+    {"t": 2.5, "dai": 0.24, "den": {"mieng": "khong"}},
+    {"t": 2.7, "dai": 0.55, "nay": 0.06, "den": {"tT": [69, 106], "tP": [99, 106], "hy": -1, "hr": -7, "mat": "nham", "r": -1.5, "ly": 0}},
+    {"t": 3.75, "dai": 0.5, "den": {"tT": [63, 126], "tP": [105, 126], "hr": 0, "hy": 0, "r": 0, "s": 1.03, "mat": "nham"}},
+    {"t": 4.0, "dai": 0.3, "den": {"mieng": "to", "ma": 0.5}},
+    {"t": 4.4, "dai": 0.4, "den": {"mat": "cuoi", "mieng": "cuoi", "s": 0.985, "hy": 2}},
+    {"t": 4.9, "dai": 0.5, "den": {"s": 1}},
+    {"t": 5.7, "dai": 0.4, "den": {"mat": "cui", "mieng": "khong", "ma": 0.1, "ly": 4, "hr": 3, "hy": 2}}
+  ]
+}

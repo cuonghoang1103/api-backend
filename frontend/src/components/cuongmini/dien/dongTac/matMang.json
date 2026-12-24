@@ -1,0 +1,32 @@
+{
+  "ten": "matMang",
+  "phien": 1,
+  "moTa": "Mất mạng: cầm hai đầu dây, thổi bụi, cắm thử, chưa ăn thì ngó nghiêng rồi cắm lại",
+  "dai": 6.8,
+  "ket": "giu",
+  "nhom": "Hệ thống",
+  "goi": "doi",
+  "tieng": [[2.5, "hoi"]],
+  "lap": [0.85, 6.6],
+  "tayTruoc": "T",
+  "nguc": [[0.3, "mang"], [4.16, "cham"], [4.86, "mang"]],
+  "vat": [{"ten": "oCam", "tay": "T", "vao": 0.16}, {"ten": "phich", "tay": "P", "vao": 0.16}],
+  "hat": [{"t": 2.24, "ten": "tia", "so": 3, "x": 85, "y": 112, "xa": 13, "dai": 0.34}, {"t": 4.14, "ten": "tia", "so": 3, "x": 85, "y": 110, "xa": 13, "dai": 0.34}],
+  "chop": [1.86, 3.36, 5.66],
+  "tinh": {"tT": [52, 124], "tP": [116, 124], "eT": 0.8, "eP": 0.8, "hy": 2, "ly": 3, "mat": "lim"},
+  "moc": [
+    {"t": 0, "dai": 0.22, "den": {"s": 0.96, "hy": 2, "mat": "nham", "tT": [56, 136], "tP": [112, 136]}},
+    {"t": 0.18, "dai": 0.42, "nay": 0.16, "den": {"s": 1, "hy": 2, "hr": 2, "ly": 4, "mat": "cui", "tT": [50, 124], "tP": [118, 124], "eT": 0.8, "eP": 0.8}},
+    {"t": 0.9, "dai": 0.3, "den": {"tT": [58, 116], "hr": -6, "lx": -3, "ly": 2, "mieng": "o", "mat": "lim"}},
+    {"t": 1.5, "dai": 0.3, "den": {"mieng": "khong", "tT": [50, 124], "hr": 1, "lx": 0, "ly": 4, "mat": "cui"}},
+    {"t": 1.9, "dai": 0.3, "den": {"tT": [63, 124], "tP": [106, 124]}},
+    {"t": 2.2, "dai": 0.14, "den": {"tT": [65, 124], "tP": [104, 124]}},
+    {"t": 2.4, "dai": 0.4, "den": {"mat": ["to", "lim"], "lx": 0, "ly": 0, "hr": 7, "hy": 0, "may": 1, "mayY": -1}},
+    {"t": 3.4, "dai": 0.3, "nay": 0.1, "den": {"tT": [52, 122], "tP": [116, 122], "mat": "lim", "may": 0, "hr": -3, "ly": 4, "hy": 2}},
+    {"t": 3.8, "dai": 0.3, "den": {"tT": [63, 122], "tP": [106, 122]}},
+    {"t": 4.1, "dai": 0.14, "den": {"tT": [65, 122], "tP": [104, 122]}},
+    {"t": 4.3, "dai": 0.3, "nay": 0.2, "den": {"hy": -1, "ly": 0, "mat": "to", "hr": 0}},
+    {"t": 4.9, "dai": 0.4, "den": {"mat": "lo", "mieng": "mimLech", "hr": 5, "hy": 2}},
+    {"t": 5.7, "dai": 0.44, "den": {"tT": [50, 124], "tP": [118, 124], "mat": "cui", "mieng": "khong", "hr": 2, "ly": 4}}
+  ]
+}

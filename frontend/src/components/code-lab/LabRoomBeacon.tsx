@@ -24,6 +24,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronRight, FlaskConical, Minus, Target } from 'lucide-react';
+import { useDich } from '@/lib/useDich';
 
 const KHOA_THU = 'labroom-beacon-thu';
 
@@ -38,6 +39,7 @@ export function LabRoomBeacon({
   coLoc: boolean;
   onToggle: () => void;
 }) {
+  const tr = useDich();
   const [thu, setThu] = useState(false);
   // Chỉ vẽ sau khi đã đọc xong localStorage: vẽ trước rồi thu lại là một cú
   // giật khung hình ngay chỗ mắt người dùng đang nhìn.
@@ -63,7 +65,7 @@ export function LabRoomBeacon({
     return (
       <button
         onClick={() => doiThu(false)}
-        aria-label="Mở Phòng Lab"
+        aria-label={tr('Mở Phòng Lab', 'Open Lab Room')}
         className="lr-beacon lr-float fixed right-5 top-28 z-40 hidden h-12 w-12 items-center justify-center rounded-full border shadow-lg lg:flex"
         style={{ borderColor: accent, background: 'var(--bg-card)', color: accent }}>
         <span className="lr-halo absolute inset-0 rounded-full" style={{ boxShadow: `0 0 0 3px color-mix(in srgb, ${accent} 30%, transparent)` }} />
@@ -87,9 +89,9 @@ export function LabRoomBeacon({
         <div className="flex items-start justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white"
             style={{ background: accent }}>
-            <FlaskConical size={11} /> Phòng Lab
+            <FlaskConical size={11} /> {tr('Phòng Lab', 'Lab Room')}
           </span>
-          <button onClick={() => doiThu(true)} aria-label="Thu gọn"
+          <button onClick={() => doiThu(true)} aria-label={tr('Thu gọn', 'Collapse')}
             className="rounded-md p-1 transition-colors hover:bg-[var(--bg-surface-hover)]"
             style={{ color: 'var(--text-muted)' }}>
             <Minus size={14} />
@@ -97,17 +99,17 @@ export function LabRoomBeacon({
         </div>
 
         <p className="mt-2 text-sm font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>
-          Tự lập phòng luyện của riêng bạn
+          {tr('Tự lập phòng luyện của riêng bạn', 'Set up your own practice room')}
         </p>
         <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          Chọn bài trong 54 bài, đặt mục tiêu LOC, có AI kèm từng dòng và chấm bài nộp như thầy.
+          {tr('Chọn bài trong 54 bài, đặt mục tiêu LOC, có AI kèm từng dòng và chấm bài nộp như thầy.', "Pick from 54 problems, set a LOC goal, and get AI help line by line plus grading like your lecturer's.")}
         </p>
 
         {dangChon && (
           <div className="mt-2.5 flex items-center gap-3 rounded-lg border px-2.5 py-1.5 text-xs"
             style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)' }}>
             <span style={{ color: 'var(--text-secondary)' }}>
-              <strong style={{ color: 'var(--text-primary)' }}>{soBai}</strong> bài
+              <strong style={{ color: 'var(--text-primary)' }}>{soBai}</strong> {tr('bài', 'problems')}
             </span>
             {coLoc && (
               <span className="inline-flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
@@ -122,13 +124,13 @@ export function LabRoomBeacon({
           className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-white transition-transform hover:-translate-y-0.5"
           style={{ background: accent }}>
           <FlaskConical size={13} />
-          {dangChon ? 'Xong, thoát chọn' : 'Chọn bài lập phòng'}
+          {dangChon ? tr('Xong, thoát chọn', 'Done, stop selecting') : tr('Chọn bài lập phòng', 'Pick problems for a room')}
         </button>
 
         <Link href="/code-lab/phong-lab"
           className="mt-1.5 flex items-center justify-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors hover:bg-[var(--bg-surface-hover)]"
           style={{ color: 'var(--text-secondary)' }}>
-          Phòng Lab của tôi <ChevronRight size={13} />
+          {tr('Phòng Lab của tôi', 'My lab rooms')} <ChevronRight size={13} />
         </Link>
       </div>
     </aside>

@@ -33,6 +33,7 @@ import { DIFF_UI } from '@/lib/codelabUi';
 import { CodeViewer } from '@/components/exp-hub/CodeViewer';
 import { ExerciseResources } from '@/components/code-lab/ExerciseResources';
 import { extractExamples, looksLikeHtml, splitConstraints, type ParsedExample } from './problemParse';
+import { useDich } from '@/lib/useDich';
 
 const Markdown = dynamic(() => import('@/components/markdown/Markdown'), { ssr: false, loading: () => null });
 
@@ -51,8 +52,9 @@ export function DifficultyChip({ difficulty, small, lang = 'vi' }: { difficulty:
 
 /** EN / VN — chỉ hiện khi bài có bản dịch. */
 export function LangSwitch({ lang, onPick }: { lang: 'en' | 'vi'; onPick: (l: 'en' | 'vi') => void }) {
+  const tr = useDich();
   return (
-    <span className="cl-lang" role="group" aria-label="Ngôn ngữ đề">
+    <span className="cl-lang" role="group" aria-label={tr('Ngôn ngữ đề', 'Problem language')}>
       {(['en', 'vi'] as const).map((c) => (
         <button key={c} type="button" onClick={() => onPick(c)} aria-pressed={lang === c} data-on={lang === c ? 'true' : undefined}>
           {c === 'en' ? 'EN' : 'VN'}
@@ -90,6 +92,7 @@ interface Props {
 }
 
 export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211, anGoiY, ngonHien }: Props) {
+  const tr = useDich();
   const L = (s: string | null | undefined) => pickLang(s, lang);
   const bilingual = hasBilingual(ex);
 
@@ -121,7 +124,7 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
   const outSpec = L(ex.outputSpec);
 
   return (
-    <article className="cl-pcard" aria-label="Đề bài">
+    <article className="cl-pcard" aria-label={tr('Đề bài', 'Problem')}>
       {/* ── Đầu thẻ ── */}
       <header className="cl-pcard-head">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -135,26 +138,26 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
           <DifficultyChip difficulty={ex.difficulty} />
           {solved && (
             <span className="cl-meta-chip" style={{ color: '#15803d', background: '#f0fdf4', borderColor: '#bbf7d0' }}>
-              <CheckCircle2 size={13} /> Đã giải
+              <CheckCircle2 size={13} /> {tr('Đã giải', 'Solved')}
             </span>
           )}
           {ngonHien ? (
-            <span className="cl-meta-chip" title={`Đề này làm được bằng ${ngonHien.tatCa.join(', ')} — chọn ở khung Code. Đang làm: ${ngonHien.dang}.`}>
-              {ngonHien.dang}<span className="max-sm:hidden" style={{ color: 'var(--text-muted)' }}>&nbsp;· {ngonHien.tatCa.length} ngôn ngữ</span>
+            <span className="cl-meta-chip" title={tr(`Đề này làm được bằng ${ngonHien.tatCa.join(', ')} — chọn ở khung Code. Đang làm: ${ngonHien.dang}.`, `You can solve this in ${ngonHien.tatCa.join(', ')}. Choose in the Code panel. Now working in: ${ngonHien.dang}.`)}>
+              {ngonHien.dang}<span className="max-sm:hidden" style={{ color: 'var(--text-muted)' }}>&nbsp;· {ngonHien.tatCa.length} {tr('ngôn ngữ', ngonHien.tatCa.length === 1 ? 'language' : 'languages')}</span>
             </span>
           ) : <span className="cl-meta-chip">{ex.language}</span>}
-          {ex.estimatedMinutes ? <span className="cl-meta-chip"><Clock size={12} /> ≈ {ex.estimatedMinutes} phút</span> : null}
-          <span className="cl-meta-chip">{ex.points} điểm</span>
+          {ex.estimatedMinutes ? <span className="cl-meta-chip"><Clock size={12} /> ≈ {ex.estimatedMinutes} {tr('phút', 'min')}</span> : null}
+          <span className="cl-meta-chip">{ex.points} {tr('điểm', 'points')}</span>
         </div>
         {(topics.length > 0 || prereqs.length > 0) && (
           <details className="cl-pcard-topics">
-            <summary><Tag size={12} /> Chủ đề ({topics.length}) <ChevronRight size={13} className="cl-caret" /></summary>
+            <summary><Tag size={12} /> {tr('Chủ đề (', 'Topics (')}{topics.length}) <ChevronRight size={13} className="cl-caret" /></summary>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {topics.map((t) => <span key={t} className="cl-topic">{t}</span>)}
             </div>
             {prereqs.length > 0 && (
               <p className="mt-2 text-xs" style={{ color: 'var(--text-muted)' }}>
-                <b>Cần biết trước:</b> {prereqs.join(', ')}
+                <b>{tr('Cần biết trước:', 'Know this first:')}</b> {prereqs.join(', ')}
               </p>
             )}
           </details>
@@ -175,8 +178,8 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
         {(inSpec || outSpec) && (
           <section className="cl-pcard-sec">
             <dl className="cl-spec">
-              {inSpec && (<><dt>Đầu vào</dt><dd>{inSpec}</dd></>)}
-              {outSpec && (<><dt>Đầu ra</dt><dd>{outSpec}</dd></>)}
+              {inSpec && (<><dt>{tr('Đầu vào', 'Input')}</dt><dd>{inSpec}</dd></>)}
+              {outSpec && (<><dt>{tr('Đầu ra', 'Output')}</dt><dd>{outSpec}</dd></>)}
             </dl>
           </section>
         )}
@@ -186,11 +189,11 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
           <section className="cl-pcard-sec">
             {examples.map((e, i) => (
               <div key={i} className="cl-example">
-                <h3 className="cl-pcard-h">Ví dụ {i + 1}</h3>
+                <h3 className="cl-pcard-h">{tr('Ví dụ', 'Example')} {i + 1}</h3>
                 <dl className="cl-example-box">
                   <div><dt>Input</dt><dd>{e.input || '—'}</dd></div>
                   <div><dt>Output</dt><dd>{e.output || '—'}</dd></div>
-                  {e.explanation && <div><dt>Giải thích</dt><dd className="cl-example-why">{e.explanation}</dd></div>}
+                  {e.explanation && <div><dt>{tr('Giải thích', 'Explanation')}</dt><dd className="cl-example-why">{e.explanation}</dd></div>}
                 </dl>
               </div>
             ))}
@@ -200,7 +203,7 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
         {/* ── Ràng buộc ── */}
         {constraints.length > 0 && (
           <section className="cl-pcard-sec">
-            <h3 className="cl-pcard-h"><ListChecks size={14} /> Ràng buộc</h3>
+            <h3 className="cl-pcard-h"><ListChecks size={14} /> {tr('Ràng buộc', 'Constraints')}</h3>
             <ul className="cl-constraints">
               {constraints.map((c, i) => <li key={i}><ChuCoMa chu={c} /></li>)}
             </ul>
@@ -210,7 +213,7 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
         {/* ── Thuật ngữ EN → VI (đề tiếng Anh — trợ giúp, không thay bản EN) ── */}
         {thuatNgu.length > 0 && (
           <details className="cl-pcard-sec cl-gloss" open={lang === 'en'}>
-            <summary className="cl-pcard-h"><Tag size={14} /> Thuật ngữ (EN → VI) · {thuatNgu.length}<ChevronRight size={14} className="cl-caret" /></summary>
+            <summary className="cl-pcard-h"><Tag size={14} /> {tr('Thuật ngữ (EN → VI) ·', 'Glossary (EN → VI) ·')} {thuatNgu.length}<ChevronRight size={14} className="cl-caret" /></summary>
             <dl className="cl-gloss-list">
               {thuatNgu.map((t) => (
                 <div key={t.en}>
@@ -225,11 +228,11 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
         {/* ── Gợi ý: mở/đóng TỪNG cái ── */}
         {hints.length > 0 && (
           <section className="cl-pcard-sec">
-            <h3 className="cl-pcard-h"><Lightbulb size={14} /> Gợi ý</h3>
+            <h3 className="cl-pcard-h"><Lightbulb size={14} /> {tr('Gợi ý', 'Hints')}</h3>
             <div className="cl-hints">
               {hints.map((h, i) => (
                 <details key={i} className="cl-hint">
-                  <summary><Lightbulb size={13} /> Gợi ý {i + 1}<ChevronRight size={14} className="cl-caret ml-auto" /></summary>
+                  <summary><Lightbulb size={13} /> {tr('Gợi ý', 'Hints')} {i + 1}<ChevronRight size={14} className="cl-caret ml-auto" /></summary>
                   <p><ChuCoMa chu={h} /></p>
                 </details>
               ))}
@@ -240,28 +243,28 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
         {/* ── Hình minh hoạ: sơ đồ, ảnh, PDF đề gốc. Mở sẵn với LAB211 (đề gốc là PDF của trường). ── */}
         {hasFigures && (
           <details className="cl-pcard-sec cl-figs" open={isLab211 || !!ex.briefPdfUrl}>
-            <summary className="cl-pcard-h"><ImageIcon size={14} /> Hình minh hoạ{ex.briefPdfUrl ? ' & đề gốc' : ''}<ChevronRight size={14} className="cl-caret" /></summary>
+            <summary className="cl-pcard-h"><ImageIcon size={14} /> {tr('Hình minh hoạ', 'Figures')}{ex.briefPdfUrl ? tr(' & đề gốc', ' & original brief') : ''}<ChevronRight size={14} className="cl-caret" /></summary>
             <div className="mt-2 space-y-4">
               {ex.diagramMermaid && <CodeViewer code={ex.diagramMermaid} language="mermaid" />}
               {ex.diagramImageUrl && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={ex.diagramImageUrl} alt="Sơ đồ" className="mx-auto max-h-[420px] rounded-lg border" style={{ borderColor: 'var(--border-color)' }} />
+                <img src={ex.diagramImageUrl} alt={tr('Sơ đồ', 'Diagram')} className="mx-auto max-h-[420px] rounded-lg border" style={{ borderColor: 'var(--border-color)' }} />
               )}
               {ex.briefPdfUrl && (
                 <div>
-                  <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}><FileText size={13} /> Đề gốc (PDF)</div>
+                  <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}><FileText size={13} /> {tr('Đề gốc (PDF)', 'Original brief (PDF)')}</div>
                   {/* <iframe>, KHÔNG <object>: CSP object-src 'none' chặn <object>/<embed>. */}
                   <div className="overflow-hidden rounded-lg border" style={{ borderColor: 'var(--border-color)' }}>
-                    <iframe src={`${ex.briefPdfUrl}#view=FitH`} title="Đề gốc" loading="lazy" className="block h-[640px] w-full" style={{ border: 0, background: '#fff' }} />
+                    <iframe src={`${ex.briefPdfUrl}#view=FitH`} title={tr('Đề gốc', 'Original brief')} loading="lazy" className="block h-[640px] w-full" style={{ border: 0, background: '#fff' }} />
                   </div>
-                  <p className="mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>Trên điện thoại khung PDF có thể trắng — dùng “Mở PDF toàn màn hình”.</p>
+                  <p className="mt-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>{tr('Trên điện thoại khung PDF có thể trắng — dùng “Mở PDF toàn màn hình”.', 'On a phone the PDF frame may stay blank. Use “Open PDF full screen”.')}</p>
                   <div className="mt-1.5 flex flex-wrap gap-3 text-xs">
                     <a href={ex.briefPdfUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline" style={{ color: '#4f46e5' }}>
-                      <ExternalLink size={12} /> Mở PDF toàn màn hình
+                      <ExternalLink size={12} /> {tr('Mở PDF toàn màn hình', 'Open PDF full screen')}
                     </a>
                     {ex.briefFileUrl && ex.briefFileUrl !== ex.briefPdfUrl && (
                       <a href={ex.briefFileUrl} download className="inline-flex items-center gap-1 underline" style={{ color: '#4f46e5' }}>
-                        <Download size={12} /> Tải file Word gốc
+                        <Download size={12} /> {tr('Tải file Word gốc', 'Download the original Word file')}
                       </a>
                     )}
                   </div>
@@ -269,12 +272,12 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
               )}
               {figures.map((im, i) => (
                 <figure key={i}>
-                  <a href={im.url} target="_blank" rel="noopener noreferrer" title="Mở cỡ đầy đủ">
+                  <a href={im.url} target="_blank" rel="noopener noreferrer" title={tr('Mở cỡ đầy đủ', 'Open full size')}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={im.url} alt={im.caption || `Hình ${i + 1}`} loading="lazy" className="mx-auto max-h-[520px] w-auto max-w-full rounded-lg border" style={{ borderColor: 'var(--border-color)' }} />
+                    <img src={im.url} alt={im.caption || tr(`Hình ${i + 1}`, `Figure ${i + 1}`)} loading="lazy" className="mx-auto max-h-[520px] w-auto max-w-full rounded-lg border" style={{ borderColor: 'var(--border-color)' }} />
                   </a>
                   <figcaption className="mt-1 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
-                    {im.caption ? `Hình ${i + 1} — ${im.caption}` : `Hình ${i + 1}`}
+                    {im.caption ? tr(`Hình ${i + 1} — ${im.caption}`, `Figure ${i + 1} — ${im.caption}`) : tr(`Hình ${i + 1}`, `Figure ${i + 1}`)}
                   </figcaption>
                 </figure>
               ))}
@@ -287,12 +290,12 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
           <section className="cl-pcard-sec flex flex-wrap gap-3 text-sm">
             {ex.youtubeUrl && (
               <a href={ex.youtubeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline" style={{ color: '#dc2626' }}>
-                <Youtube size={15} /> Video hướng dẫn
+                <Youtube size={15} /> {tr('Video hướng dẫn', 'Video guide')}
               </a>
             )}
             {ex.referenceUrl && (
               <a href={ex.referenceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline" style={{ color: 'var(--text-secondary)' }}>
-                <ExternalLink size={14} /> Tài liệu tham khảo
+                <ExternalLink size={14} /> {tr('Tài liệu tham khảo', 'References')}
               </a>
             )}
           </section>

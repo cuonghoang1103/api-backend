@@ -22,8 +22,10 @@ import { useAuthStore } from '@/store/authStore';
 import { cn } from '@/lib/utils';
 import { SETTINGS_SECTIONS } from './SettingsNav';
 import { SETTINGS_ICON, SETTINGS_ICON_MAC_DINH } from './settingsIcons';
+import { useDich } from '@/lib/useDich';
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
+  const tr = useDich();
   const pathname = usePathname();
   const router = useRouter();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
@@ -67,17 +69,17 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
           style={{ color: 'var(--text-secondary)' }}
         >
           <ArrowLeft className="h-4 w-4" />
-          Quay lại trang cá nhân
+          {tr('Quay lại trang cá nhân', 'Back to profile')}
         </Link>
 
         {/* 21/12/2026: bỏ ô icon gradient tím→xanh lơ ("kiểu AI") — tiêu đề chữ là đủ, như trang Cài đặt của Facebook. */}
         <div className="mb-6 flex items-center gap-3">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight" style={{ color: 'var(--text-primary)' }}>
-              Cài đặt
+              {tr('Cài đặt', 'Settings')}
             </h1>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-              Quản lý tài khoản, thông báo, quyền riêng tư và giao diện
+              {tr('Quản lý tài khoản, thông báo, quyền riêng tư và giao diện', 'Manage your account, notifications, privacy and appearance')}
             </p>
           </div>
         </div>
@@ -93,19 +95,19 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
           >
             {mounted ? (
               <span>
-                Vui lòng{' '}
+                {tr('Vui lòng', 'Please')}{' '}
                 <button
                   onClick={() => router.push('/login?next=/settings')}
                   className="font-medium text-[var(--c-accent-text)] hover:underline"
                 >
-                  đăng nhập
+                  {tr('đăng nhập', 'log in')}
                 </button>{' '}
-                để mở phần cài đặt.
+                {tr('để mở phần cài đặt.', 'to open your settings.')}
               </span>
             ) : (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Đang tải…
+                {tr('Đang tải…', 'Loading…')}
               </>
             )}
           </div>

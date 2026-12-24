@@ -9,6 +9,7 @@
 import { ArrowDown, ArrowUp, CheckCircle2, GripVertical, XCircle } from 'lucide-react';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import type { KetQuaKiem, TestsJson } from './cham/kieu';
+import { useDich } from '@/lib/useDich';
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -24,13 +25,15 @@ interface Props {
 }
 
 function Dau({ r }: { r: KetQuaKiem | undefined }) {
+  const tr = useDich();
   if (!r) return null;
   return r.dat
-    ? <CheckCircle2 size={16} className="cl-tl-ic ok" aria-label="Đúng" />
-    : <XCircle size={16} className="cl-tl-ic bad" aria-label="Sai" />;
+    ? <CheckCircle2 size={16} className="cl-tl-ic ok" aria-label={tr('Đúng', 'Correct')} />
+    : <XCircle size={16} className="cl-tl-ic bad" aria-label={tr('Sai', 'Wrong')} />;
 }
 
 export function TraLoiTinh({ tj, traLoi, onChange, ketQua, daNop }: Props) {
+  const tr = useDich();
   const dat = (ma: string, v: unknown) => onChange({ ...traLoi, [ma]: v });
 
   if (tj.loai === 'table') {
@@ -69,7 +72,7 @@ export function TraLoiTinh({ tj, traLoi, onChange, ketQua, daNop }: Props) {
                                 <span className="flex items-center gap-1.5">
                                   {lc ? (
                                     <select value={v} onChange={(e) => dat(ten, e.target.value)} aria-label={`${String(c.ten ?? mc)} — ${mh}`}>
-                                      <option value="">— chọn —</option>
+                                      <option value="">{tr('— chọn —', '— choose —')}</option>
                                       {lc.map((x) => <option key={x} value={x}>{x}</option>)}
                                     </select>
                                   ) : (
@@ -126,8 +129,8 @@ export function TraLoiTinh({ tj, traLoi, onChange, ketQua, daNop }: Props) {
                     <GripVertical size={14} className="cl-tl-keo" aria-hidden />
                     <span className="cl-tl-stt">{j + 1}</span>
                     <span className="min-w-0 flex-1" dangerouslySetInnerHTML={html(theoMa.get(m)?.noiDung ?? m)} />
-                    <button type="button" onClick={() => doi(j, j - 1)} disabled={j === 0} aria-label="Lên"><ArrowUp size={14} /></button>
-                    <button type="button" onClick={() => doi(j, j + 1)} disabled={j === thuTu.length - 1} aria-label="Xuống"><ArrowDown size={14} /></button>
+                    <button type="button" onClick={() => doi(j, j - 1)} disabled={j === 0} aria-label={tr('Lên', 'Up')}><ArrowUp size={14} /></button>
+                    <button type="button" onClick={() => doi(j, j + 1)} disabled={j === thuTu.length - 1} aria-label={tr('Xuống', 'Down')}><ArrowDown size={14} /></button>
                   </li>
                 ))}
               </ol>
@@ -141,7 +144,7 @@ export function TraLoiTinh({ tj, traLoi, onChange, ketQua, daNop }: Props) {
         return (
           <li key={ma} className="cl-tl-cau" data-ok={r ? (r.dat ? 'true' : 'false') : undefined}>
             <div className="cl-tl-dau"><span className="cl-tl-so">{i + 1}</span>{de}<Dau r={r} /></div>
-            {nhieu && <p className="cl-tl-ghi">Chọn TẤT CẢ đáp án đúng.</p>}
+            {nhieu && <p className="cl-tl-ghi">{tr('Chọn TẤT CẢ đáp án đúng.', 'Select ALL correct answers.')}</p>}
             <div className="cl-tl-lc" role={nhieu ? 'group' : 'radiogroup'}>
               {(Array.isArray(c.luaChon) ? c.luaChon : []).filter(isObj).map((l) => {
                 const x = String(l.ma);

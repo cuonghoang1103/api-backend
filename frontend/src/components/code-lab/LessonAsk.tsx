@@ -20,14 +20,16 @@ import { Sparkles, Loader2, Send, User, CornerDownLeft } from 'lucide-react';
 import Markdown from '@/components/markdown/Markdown';
 import { codeLabApi } from '@/lib/code-lab-api';
 import { useAuthStore } from '@/store/authStore';
+import { useDich } from '@/lib/useDich';
+import { chuMayChu, dich } from '@/lib/dich';
 
 interface Luot { role: 'user' | 'assistant'; content: string }
 
-const GOI_Y = [
-  'Giải thích mục này bằng lời đơn giản hơn',
-  'Cho một ví dụ code ngắn',
-  'Chỗ này thầy hay hỏi gì khi review?',
-  'Nếu làm sai chỗ này thì hỏng thế nào?',
+const goiY = () => [
+  dich('Giải thích mục này bằng lời đơn giản hơn', 'Explain this section in simpler words'),
+  dich('Cho một ví dụ code ngắn', 'Give me a short code example'),
+  dich('Chỗ này thầy hay hỏi gì khi review?', 'What does the lecturer usually ask about this in a review?'),
+  dich('Nếu làm sai chỗ này thì hỏng thế nào?', 'What breaks if I get this part wrong?'),
 ];
 
 export function LessonAsk({ moduleId, parts, lang }: {
@@ -35,6 +37,7 @@ export function LessonAsk({ moduleId, parts, lang }: {
   parts: Array<{ id: string; text: string; number?: string }>;
   lang: 'en' | 'vi';
 }) {
+  const tr = useDich();
   const isAuthed = useAuthStore((s) => !!s.user);
   const [hoi, setHoi] = useState('');
   const [muc, setMuc] = useState('');
@@ -58,7 +61,7 @@ export function LessonAsk({ moduleId, parts, lang }: {
       setLuots((cu) => [...cu, { role: 'assistant', content: res.data.data.answer }]);
     } catch (e: unknown) {
       const m = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setLoi(m || 'Chưa hỏi được. Thử lại giúp mình nhé.');
+      setLoi(chuMayChu(m) || tr('Chưa hỏi được. Thử lại giúp mình nhé.', "Your question didn't go through. Please try again."));
     } finally {
       setDangHoi(false);
     }
@@ -130,7 +133,7 @@ export function LessonAsk({ moduleId, parts, lang }: {
 
             {luots.length === 0 && (
               <div className="mb-3 flex flex-wrap gap-1.5">
-                {GOI_Y.map((g) => (
+                {goiY().map((g) => (
                   <button
                     key={g}
                     onClick={() => gui(g)}

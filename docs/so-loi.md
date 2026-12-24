@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Code Lab, Cài đặt — còn tiếng Việt khi đang chọn tiếng Anh (WEB-65)
+- **Triệu chứng:** chọn EN mà Đề bài, Gợi ý, Chạy thử, Nộp, câu báo của máy chấm, tooltip, aria và toàn bộ /settings vẫn tiếng Việt.
+- **Nguyên nhân:** chữ viết cứng trong hơn 40 tệp; tệp chữ `app/code-lab/chu.ts` mới phủ trang chủ và trang tìm kiếm.
+- **Cách sửa:** `tr('tiếng Việt', 'English')` ngay tại chỗ dùng (`lib/useDich.ts`, `lib/dich.ts`). Câu của máy chấm đổi lúc hiện (`cham/dichThongBao.ts`) nên lượt nộp cũ cũng hiện đúng. Câu lỗi máy chủ chỉ có tiếng Việt thì bản EN hiện câu của mình.
+- **Ảnh hưởng:** chỉ chữ; tiếng Việt giữ nguyên từng câu. Bản máy chủ vẽ cho Google của Code Lab nay có khung tiếng Anh.
+- **Bài học:** `chuVietCung.test.ts` quét hai khu này bằng cây cú pháp, `dichThongBao.test.ts` rút mọi câu trong máy chấm: thêm chữ mà quên bản EN thì đỏ. Khu nào dịch xong thì thêm vào danh sách `KHU`.
+
 ### 24/12/2026 — Ngoại ngữ — màn chào mỗi ngày khó đọc: tuyết rơi đè lên chữ, câu Nhật tách "今日" và "も" (CHAOKHODOC2412)
 - **Triệu chứng:** ảnh chủ web chụp: hạt tuyết bay trên chữ, trang phía sau lộ mờ qua nền, dòng thứ hai bắt đầu bằng trợ từ も.
 - **Nguyên nhân:** lớp mùa vẽ trên `document.body` nên nằm trên hộp thoại đặt trong khung của khoá; nền chào chỉ đục 72 tới 86% cộng `backdrop-filter`; trình duyệt ngắt chữ Nhật ở bất kỳ ký tự nào.

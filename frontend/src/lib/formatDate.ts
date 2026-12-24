@@ -1,5 +1,5 @@
 import { formatDistanceToNow, format } from 'date-fns';
-import { vi } from 'date-fns/locale';
+import { enUS, vi } from 'date-fns/locale';
 
 /**
  * Returns a friendly relative time string ("5 phút trước", "2
@@ -15,7 +15,8 @@ import { vi } from 'date-fns/locale';
  */
 export function formatRelative(
   value: string | number | Date | null | undefined,
-  options: { addSuffix?: boolean } = {},
+  /** `ngon`: trang đã có hai thứ tiếng thì truyền ngôn ngữ đang xem; không truyền thì tiếng Việt như trước. */
+  options: { addSuffix?: boolean; ngon?: 'vi' | 'en' } = {},
 ): string {
   if (value == null || value === '') return '';
   const d = new Date(value);
@@ -24,7 +25,7 @@ export function formatRelative(
   try {
     return formatDistanceToNow(d, {
       addSuffix: options.addSuffix ?? true,
-      locale: vi,
+      locale: options.ngon === 'en' ? enUS : vi,
     });
   } catch {
     return '';

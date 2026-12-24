@@ -27,6 +27,7 @@ import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { layLoiGiaiUi } from '@/lib/codelabUi';
 import { CodeViewer } from '@/components/exp-hub/CodeViewer';
 import { TEN_NGON, laTepCua, loiGiaiCoNgon, type NgonLam } from './luotNop';
+import { useDich } from '@/lib/useDich';
 
 interface Props {
   exerciseId: number;
@@ -54,6 +55,7 @@ interface Props {
 export function SolutionPanel({
   exerciseId, lang, solution, explanationHtml, explanationHtmlVi, hasSolution, needLogin, gate, loginHref, revealed, onReveal, ngon = null,
 }: Props) {
+  const tr = useDich();
   const [confirming, setConfirming] = useState(false);
   const [active, setActive] = useState(0);
   // Lời giải lấy riêng (payload đề không mang theo).
@@ -99,7 +101,7 @@ export function SolutionPanel({
   if (!coSan && !hasSolution) {
     return (
       <div className="cl-pcard cl-pcard-body text-sm" style={{ color: 'var(--text-secondary)' }}>
-        Bài này chưa có lời giải chính thức.
+        {tr('Bài này chưa có lời giải chính thức.', 'This problem has no official solution yet.')}
       </div>
     );
   }
@@ -112,12 +114,12 @@ export function SolutionPanel({
             <Lock size={18} />
           </span>
           <div className="min-w-0">
-            <h3 className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>Lời giải dành cho thành viên</h3>
+            <h3 className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>{tr('Lời giải dành cho thành viên', 'The solution is for members')}</h3>
             <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Đăng nhập (miễn phí) để xem lời giải chính thức, lưu bài làm và theo dõi tiến độ.
+              {tr('Đăng nhập (miễn phí) để xem lời giải chính thức, lưu bài làm và theo dõi tiến độ.', 'Log in (free) to see the official solution, save your work and track your progress.')}
             </p>
             <Link href={loginHref} className="cl-btn cl-btn-run mt-3">
-              <LogIn size={14} /> Đăng nhập để xem lời giải
+              <LogIn size={14} /> {tr('Đăng nhập để xem lời giải', 'Log in to see the solution')}
             </Link>
           </div>
         </div>
@@ -135,19 +137,18 @@ export function SolutionPanel({
             <Lock size={18} />
           </span>
           <div className="min-w-0">
-            <h3 className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>Lời giải mở sau khi bạn đạt</h3>
+            <h3 className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>{tr('Lời giải mở sau khi bạn đạt', 'The solution opens after you pass')}</h3>
             <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Đây là bài làm dần (dự án / assignment): lời giải tham chiếu chỉ mở khi bạn <b>Nộp</b> và đạt <b>100% (Accepted)</b>.
-              Trong lúc làm, dùng <b>Gợi ý</b> và tab <b>Lỗi hay gặp</b> ở phần Đề.
+              {tr('Đây là bài làm dần (dự án / assignment): lời giải tham chiếu chỉ mở khi bạn', 'This is a work-in-stages task (project or assignment): the reference solution only opens once you')} <b>{tr('Nộp', 'Submit')}</b> {tr('và đạt', 'and pass')} <b>100% (Accepted)</b>{tr('. Trong lúc làm, dùng', '. While you work, use')} <b>{tr('Gợi ý', 'Hints')}</b> {tr('và tab', 'and the')} <b>{tr('Lỗi hay gặp', 'Common mistakes')}</b> {tr('ở phần Đề.', 'tab in the Problem panel.')}
             </p>
             <button type="button" onClick={() => void moLoiGiai()} disabled={busy} className="cl-btn cl-btn-ghost mt-3">
-              {busy ? <Loader2 size={14} className="animate-spin" /> : <Eye size={14} />} Tôi đã đạt — mở lời giải
+              {busy ? <Loader2 size={14} className="animate-spin" /> : <Eye size={14} />} {tr('Tôi đã đạt — mở lời giải', 'I have passed — open the solution')}
             </button>
             {loi === 'gate' && (
-              <p className="mt-2 text-xs" style={{ color: '#b45309' }}>Chưa có lượt Nộp nào đạt 100% cho bài này.</p>
+              <p className="mt-2 text-xs" style={{ color: '#b45309' }}>{tr('Chưa có lượt Nộp nào đạt 100% cho bài này.', 'No submission has passed 100% of this problem yet.')}</p>
             )}
             {loi === 'other' && (
-              <p className="mt-2 text-xs" style={{ color: '#b91c1c' }}>Không tải được lời giải — thử lại sau.</p>
+              <p className="mt-2 text-xs" style={{ color: '#b91c1c' }}>{tr('Không tải được lời giải — thử lại sau.', 'Could not load the solution. Try again later.')}</p>
             )}
           </div>
         </div>
@@ -163,30 +164,29 @@ export function SolutionPanel({
             <Lock size={18} />
           </span>
           <div className="min-w-0">
-            <h3 className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>Lời giải đang được che</h3>
+            <h3 className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>{tr('Lời giải đang được che', 'The solution is hidden')}</h3>
             <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Thử tự làm trước, kể cả khi chưa xong — vật lộn với đề là lúc bạn học được nhiều nhất.
-              Bí quá thì mở từng gợi ý ở tab <b>Đề</b>, hoặc hỏi <b>Giải thích AI</b>.
+              {tr('Thử tự làm trước, kể cả khi chưa xong — vật lộn với đề là lúc bạn học được nhiều nhất. Bí quá thì mở từng gợi ý ở tab', "Try it yourself first, even if you don't finish: wrestling with the problem is when you learn the most. If you are stuck, open the hints one by one in the")} <b>{tr('Đề', 'Problem')}</b>{tr(', hoặc hỏi', ' tab, or ask for an')} <b>{tr('Giải thích AI', 'AI explanation')}</b>.
             </p>
             {!confirming ? (
               <button type="button" onClick={() => setConfirming(true)} disabled={busy} className="cl-btn cl-btn-ghost mt-3">
-                {busy ? <Loader2 size={14} className="animate-spin" /> : <Eye size={14} />} Tôi muốn xem lời giải
+                {busy ? <Loader2 size={14} className="animate-spin" /> : <Eye size={14} />} {tr('Tôi muốn xem lời giải', 'I want to see the solution')}
               </button>
             ) : (
               <div className="mt-3 rounded-xl border p-3" style={{ borderColor: '#fde68a', background: '#fffbeb' }}>
-                <p className="text-sm" style={{ color: '#92400e' }}>Chắc chưa? Xem lời giải rồi thì nên tự gõ lại từ đầu mà không nhìn.</p>
+                <p className="text-sm" style={{ color: '#92400e' }}>{tr('Chắc chưa? Xem lời giải rồi thì nên tự gõ lại từ đầu mà không nhìn.', 'Are you sure? After reading it, type it again from scratch without looking.')}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button type="button" onClick={() => void moLoiGiai()} className="cl-btn cl-btn-warn">
-                    <Eye size={14} /> Xem lời giải
+                    <Eye size={14} /> {tr('Xem lời giải', 'Show the solution')}
                   </button>
                   <button type="button" onClick={() => setConfirming(false)} className="cl-btn cl-btn-ghost">
-                    Để tôi thử tiếp
+                    {tr('Để tôi thử tiếp', 'Let me keep trying')}
                   </button>
                 </div>
               </div>
             )}
             {loi === 'other' && (
-              <p className="mt-2 text-xs" style={{ color: '#b91c1c' }}>Không tải được lời giải — thử lại sau.</p>
+              <p className="mt-2 text-xs" style={{ color: '#b91c1c' }}>{tr('Không tải được lời giải — thử lại sau.', 'Could not load the solution. Try again later.')}</p>
             )}
           </div>
         </div>
@@ -207,20 +207,20 @@ export function SolutionPanel({
           </div>
         ) : <span />}
         <button type="button" onClick={() => onReveal(false)} className="inline-flex shrink-0 items-center gap-1 text-xs" style={{ color: 'var(--text-muted)' }}>
-          <EyeOff size={13} /> Che lại
+          <EyeOff size={13} /> {tr('Che lại', 'Hide it again')}
         </button>
       </div>
       {ngon && code.length > 0 && !loiGiaiCoNgon(code, ngon) && (
         <p className="rounded-lg border px-3 py-2 text-xs leading-relaxed" style={{ borderColor: '#fde68a', background: '#fffbeb', color: '#92400e' }}>
-          Bạn đang làm bằng <b>{TEN_NGON[ngon]}</b>, nhưng lời giải chính thức của đề này chỉ có bản{' '}
+          {tr('Bạn đang làm bằng', 'You are working in')} <b>{TEN_NGON[ngon]}</b>{tr(', nhưng lời giải chính thức của đề này chỉ có bản', ', but the official solution for this problem is only in')}{' '}
           <b>{[...new Set(code.map((b) => (/\.java$/i.test(b.name) ? 'Java' : /\.py$/i.test(b.name) ? 'Python' : 'JavaScript')))].join(' / ')}</b>{' '}
-          ({code.map((b) => b.name).join(', ')}). Thuật toán và các bước giống nhau — đọc ý tưởng rồi tự viết lại bằng {TEN_NGON[ngon]}; bộ kiểm của tab {TEN_NGON[ngon]} chấm đúng đề này.
+          ({code.map((b) => b.name).join(', ')}{tr('). Thuật toán và các bước giống nhau — đọc ý tưởng rồi tự viết lại bằng', '). The algorithm and steps are the same: read the idea, then write it yourself in')} {TEN_NGON[ngon]}{tr('; bộ kiểm của tab', '. The tests in the')} {TEN_NGON[ngon]} {tr('chấm đúng đề này.', 'tab grade this exact problem.')}
         </p>
       )}
       {cur && <CodeViewer code={cur.code} language={cur.language} filename={cur.name} maxHeight="560px" />}
       {giaiThich && (
         <div className="cl-pcard cl-pcard-body">
-          <h3 className="cl-pcard-h">Giải thích lời giải</h3>
+          <h3 className="cl-pcard-h">{tr('Giải thích lời giải', 'How the solution works')}</h3>
           <div className="prose-cl cl-pcard-prose" dangerouslySetInnerHTML={{ __html: sanitizeHtml(giaiThich) }} />
         </div>
       )}

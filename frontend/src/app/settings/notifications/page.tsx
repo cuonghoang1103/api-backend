@@ -31,10 +31,11 @@ import {
 } from '@/store/preferencesStore';
 import { saveSound, getSound, deleteSound, type SoundRecord } from '@/lib/soundStorage';
 import { testSound, invalidateCustomSoundCache, DEFAULT_SOUND_FILES } from '@/lib/sound';
-import { DS_TIENG, NHAN_TIENG, docCaiDat, ghiCaiDat, phat, type CaiDatAmThanh } from '@/lib/amThanhUi';
+import { DS_TIENG, NHAN_TIENG, NHAN_TIENG_EN, docCaiDat, ghiCaiDat, phat, type CaiDatAmThanh } from '@/lib/amThanhUi';
 import {
   SettingsPage, SettingsCard, SettingsRow, Toggle, Button, SyncBadge, SettingsDivider,
 } from '@/components/settings/primitives';
+import { useDich } from '@/lib/useDich';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Bell, MessageCircle, LogIn, Send, Heart, Crown, AtSign, MessageSquare,
@@ -47,6 +48,7 @@ const MAX_BYTES = 5 * 1024 * 1024;
 /* ─── One sound slot ─────────────────────────────────────────────── */
 
 function SoundRow({ kind }: { kind: SoundKind }) {
+  const tr = useDich();
   const meta = SOUND_KINDS[kind];
   const Icon = ICON_MAP[meta.icon] ?? Bell;
 
@@ -82,11 +84,11 @@ function SoundRow({ kind }: { kind: SoundKind }) {
     setError(null);
     const ext = '.' + (file.name.split('.').pop() || '').toLowerCase();
     if (!ACCEPTED_EXTS.includes(ext)) {
-      setError(`Định dạng không hỗ trợ. Chỉ nhận: ${ACCEPTED_EXTS.join(', ')}`);
+      setError(tr(`Định dạng không hỗ trợ. Chỉ nhận: ${ACCEPTED_EXTS.join(', ')}`, `Unsupported format. Accepted: ${ACCEPTED_EXTS.join(', ')}`));
       return;
     }
     if (file.size > MAX_BYTES) {
-      setError(`File quá lớn (tối đa ${Math.round(MAX_BYTES / 1024 / 1024)}MB)`);
+      setError(tr(`File quá lớn (tối đa ${Math.round(MAX_BYTES / 1024 / 1024)}MB)`, `File too large (${Math.round(MAX_BYTES / 1024 / 1024)}MB at most)`));
       return;
     }
     setUploading(true);
@@ -98,9 +100,9 @@ function SoundRow({ kind }: { kind: SoundKind }) {
       await saveSound(rec);
       invalidateCustomSoundCache(kind);
       setCustomFileName(kind, file.name);
-      toast.success(`Đã đặt "${file.name}" cho ${meta.label.toLowerCase()}.`);
+      toast.success(tr(`Đã đặt "${file.name}" cho ${meta.label.toLowerCase()}.`, `“${file.name}” is now the sound for ${meta.label.toLowerCase()}.`));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Lỗi khi lưu file');
+      setError(e instanceof Error ? e.message : tr('Lỗi khi lưu file', 'Could not save the file'));
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -113,9 +115,9 @@ function SoundRow({ kind }: { kind: SoundKind }) {
       await deleteSound(kind);
       invalidateCustomSoundCache(kind);
       setCustomFileName(kind, '');
-      toast.success('Đã trả về âm thanh mặc định.');
+      toast.success(tr('Đã trả về âm thanh mặc định.', 'Back to the default sound.'));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Lỗi khi xoá');
+      setError(e instanceof Error ? e.message : tr('Lỗi khi xoá', 'Could not delete it'));
     }
   };
 
@@ -129,10 +131,10 @@ function SoundRow({ kind }: { kind: SoundKind }) {
       const v = usePreferencesStore.getState().volume;
       const ok = await testSound(kind, v);
       if (!ok) {
-        setError('Trình duyệt chặn phát âm thanh. Hãy bấm vào trang một lần rồi thử lại.');
+        setError(tr('Trình duyệt chặn phát âm thanh. Hãy bấm vào trang một lần rồi thử lại.', 'Your browser blocked the sound. Click anywhere on the page, then try again.'));
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Lỗi khi phát thử');
+      setError(e instanceof Error ? e.message : tr('Lỗi khi phát thử', 'Could not play the preview'));
     }
   };
 
@@ -161,7 +163,7 @@ function SoundRow({ kind }: { kind: SoundKind }) {
               onChange={(v) => setKindEnabled(kind, v)}
               disabled={!masterEnabled}
               size="sm"
-              label={`Âm thanh: ${meta.label}`}
+              label={tr(`Âm thanh: ${meta.label}`, `Sound: ${meta.label}`)}
             />
           </div>
 
@@ -180,14 +182,14 @@ function SoundRow({ kind }: { kind: SoundKind }) {
               className="!px-3 !py-1.5 !text-xs"
             >
               <Upload className="h-3.5 w-3.5" />
-              {uploading ? 'Đang lưu…' : 'Chọn file'}
+              {uploading ? tr('Đang lưu…', 'Saving…') : tr('Chọn file', 'Choose file')}
             </Button>
             <Button variant="secondary" onClick={handleTest} className="!px-3 !py-1.5 !text-xs">
-              <Play className="h-3.5 w-3.5" /> Nghe thử
+              <Play className="h-3.5 w-3.5" /> {tr('Nghe thử', 'Preview')}
             </Button>
             {customFileName && (
               <Button variant="ghost" onClick={handleReset} className="!px-3 !py-1.5 !text-xs">
-                <RotateCcw className="h-3.5 w-3.5" /> Về mặc định
+                <RotateCcw className="h-3.5 w-3.5" /> {tr('Về mặc định', 'Use default')}
               </Button>
             )}
           </div>
@@ -200,11 +202,11 @@ function SoundRow({ kind }: { kind: SoundKind }) {
             ) : customFileName ? (
               <span className="inline-flex items-center gap-1 text-emerald-500">
                 <Check className="h-3 w-3" />
-                <span className="font-mono">Đang dùng: {customFileName}</span>
+                <span className="font-mono">{tr('Đang dùng:', 'In use:')} {customFileName}</span>
               </span>
             ) : (
               <span className="font-mono" style={{ color: 'var(--text-muted)' }}>
-                Mặc định: {DEFAULT_SOUND_FILES[kind]}
+                {tr('Mặc định:', 'Default:')} {DEFAULT_SOUND_FILES[kind]}
               </span>
             )}
           </div>
@@ -222,33 +224,34 @@ function SoundRow({ kind }: { kind: SoundKind }) {
  * thông báo theo tài khoản ở trên. Nút "Nghe" gắn `data-im` để không kêu chồng.
  */
 function AmThanhGiaoDien() {
+  const tr = useDich();
   const [cd, datCd] = useState<CaiDatAmThanh | null>(null);
   useEffect(() => { datCd(docCaiDat()); }, []);
   if (!cd) return null;
   const doi = (moi: Partial<CaiDatAmThanh>) => datCd(ghiCaiDat(moi));
   return (
     <SettingsCard
-      title="Âm thanh giao diện"
-      description="Tiếng nhỏ khi bấm nút, bật tắt, mở hộp thoại, lưu xong hay gặp lỗi — trên toàn trang. Lưu trên trình duyệt này."
+      title={tr('Âm thanh giao diện', 'Interface sounds')}
+      description={tr('Tiếng nhỏ khi bấm nút, bật tắt, mở hộp thoại, lưu xong hay gặp lỗi — trên toàn trang. Lưu trên trình duyệt này.', 'Small sounds when you press buttons, flip switches, open dialogs, save, or hit an error, across the whole site. Saved in this browser.')}
       icon={<Volume2 className="h-4 w-4" />}
     >
       <div className="divide-y" style={{ borderColor: 'var(--border-color)' }}>
-        <SettingsRow label="Bật âm thanh giao diện"
-          control={<Toggle checked={cd.bat} onChange={(v) => { doi({ bat: v }); if (v) phat('bat', { boQuaTat: true }); }} size="sm" label="Bật âm thanh giao diện" />} />
-        <SettingsRow label="Tiếng mỗi lần bấm nút"
-          control={<Toggle checked={cd.bamNut} onChange={(v) => doi({ bamNut: v })} size="sm" label="Tiếng mỗi lần bấm nút" />} />
-        <SettingsRow label={`Âm lượng · ${Math.round(cd.amLuong * 100)}%`}
+        <SettingsRow label={tr('Bật âm thanh giao diện', 'Turn on interface sounds')}
+          control={<Toggle checked={cd.bat} onChange={(v) => { doi({ bat: v }); if (v) phat('bat', { boQuaTat: true }); }} size="sm" label={tr('Bật âm thanh giao diện', 'Turn on interface sounds')} />} />
+        <SettingsRow label={tr('Tiếng mỗi lần bấm nút', 'Play a sound on every button press')}
+          control={<Toggle checked={cd.bamNut} onChange={(v) => doi({ bamNut: v })} size="sm" label={tr('Tiếng mỗi lần bấm nút', 'Play a sound on every button press')} />} />
+        <SettingsRow label={tr(`Âm lượng · ${Math.round(cd.amLuong * 100)}%`, `Volume · ${Math.round(cd.amLuong * 100)}%`)}
           control={<input type="range" min={0} max={100} step={5} value={Math.round(cd.amLuong * 100)} data-im
             className="w-40 accent-[var(--accent-color)]"
             onChange={(e) => doi({ amLuong: Number(e.target.value) / 100 })}
-            onPointerUp={() => phat('xong', { boQuaTat: true })} aria-label="Âm lượng" />} />
+            onPointerUp={() => phat('xong', { boQuaTat: true })} aria-label={tr('Âm lượng', 'Volume')} />} />
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
         {DS_TIENG.map((t) => (
           <button key={t} type="button" data-im onClick={() => phat(t, { boQuaTat: true })}
             className="truncate rounded-lg border px-3 py-2 text-left text-xs transition-colors hover:bg-[var(--bg-surface-hover)]"
             style={{ borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}>
-            ▶ {NHAN_TIENG[t]}
+            ▶ {tr(NHAN_TIENG[t], NHAN_TIENG_EN[t])}
           </button>
         ))}
       </div>
@@ -257,6 +260,7 @@ function AmThanhGiaoDien() {
 }
 
 export default function NotificationSettingsPage() {
+  const tr = useDich();
   const masterEnabled = usePreferencesStore((s) => s.masterEnabled);
   const setMasterEnabled = usePreferencesStore((s) => s.setMasterEnabled);
   const volume = usePreferencesStore((s) => s.volume);
@@ -282,35 +286,35 @@ export default function NotificationSettingsPage() {
   const handleBrowserPush = async (v: boolean) => {
     if (!v) { setBrowserPush(false); return; }
     if (permission === 'unsupported') {
-      toast.error('Trình duyệt này không hỗ trợ thông báo hệ thống.');
+      toast.error(tr('Trình duyệt này không hỗ trợ thông báo hệ thống.', "This browser doesn't support system notifications."));
       return;
     }
     if (permission === 'denied') {
-      toast.error('Bạn đã chặn thông báo cho trang này. Hãy mở cài đặt trình duyệt để bật lại.');
+      toast.error(tr('Bạn đã chặn thông báo cho trang này. Hãy mở cài đặt trình duyệt để bật lại.', 'You have blocked notifications for this site. Open your browser settings to allow them again.'));
       return;
     }
     if (permission === 'default') {
       const result = await Notification.requestPermission();
       setPermission(result);
       if (result !== 'granted') {
-        toast.error('Bạn chưa cấp quyền hiển thị thông báo.');
+        toast.error(tr('Bạn chưa cấp quyền hiển thị thông báo.', "You haven't allowed notifications yet."));
         return;
       }
     }
     setBrowserPush(true);
-    toast.success('Đã bật thông báo trên màn hình.');
+    toast.success(tr('Đã bật thông báo trên màn hình.', 'On-screen notifications are on.'));
   };
 
   return (
     <SettingsPage
-      title="Thông báo"
-      description="Chọn loại thông báo muốn nhận và âm thanh riêng cho từng loại. Cài đặt được lưu theo tài khoản nên sang máy khác vẫn giữ nguyên."
+      title={tr('Thông báo', 'Notifications')}
+      description={tr('Chọn loại thông báo muốn nhận và âm thanh riêng cho từng loại. Cài đặt được lưu theo tài khoản nên sang máy khác vẫn giữ nguyên.', 'Choose which notifications you get and a sound for each type. These settings follow your account, so they stay the same on other devices.')}
       action={<SyncBadge status={syncStatus} />}
     >
       {/* ── Which notifications you receive ─────────────────── */}
       <SettingsCard
-        title="Loại thông báo"
-        description="Tắt một mục nghĩa là không hiện thông báo mới loại đó ở chuông và không phát âm thanh. Thông báo cũ vẫn còn trong trang Thông báo."
+        title={tr('Loại thông báo', 'Notification types')}
+        description={tr('Tắt một mục nghĩa là không hiện thông báo mới loại đó ở chuông và không phát âm thanh. Thông báo cũ vẫn còn trong trang Thông báo.', 'Turning one off stops new notifications of that type from appearing in the bell and making a sound. Older ones stay on the Notifications page.')}
         icon={<Bell className="h-4 w-4" />}
       >
         <div className="divide-y" style={{ borderColor: 'var(--border-color)' }}>
@@ -340,34 +344,34 @@ export default function NotificationSettingsPage() {
       <AmThanhGiaoDien />
 
       {/* ── OS notifications ────────────────────────────────── */}
-      <SettingsCard title="Thông báo trên màn hình" icon={<Monitor className="h-4 w-4" />}>
+      <SettingsCard title={tr('Thông báo trên màn hình', 'On-screen notifications')} icon={<Monitor className="h-4 w-4" />}>
         <SettingsRow
-          label="Hiện thông báo của hệ điều hành"
+          label={tr('Hiện thông báo của hệ điều hành', 'Show system notifications')}
           description={
             permission === 'unsupported'
-              ? 'Trình duyệt này không hỗ trợ thông báo hệ thống.'
+              ? tr('Trình duyệt này không hỗ trợ thông báo hệ thống.', "This browser doesn't support system notifications.")
               : permission === 'denied'
-                ? 'Bạn đã chặn quyền thông báo cho trang này — cần mở cài đặt trình duyệt để bật lại.'
-                : 'Hiện thông báo ngay cả khi bạn đang ở tab khác. Quyền này áp dụng riêng cho từng trình duyệt.'
+                ? tr('Bạn đã chặn quyền thông báo cho trang này — cần mở cài đặt trình duyệt để bật lại.', 'You have blocked notifications for this site. Open your browser settings to allow them again.')
+                : tr('Hiện thông báo ngay cả khi bạn đang ở tab khác. Quyền này áp dụng riêng cho từng trình duyệt.', "Show notifications even when you're in another tab. This permission is separate for each browser.")
           }
           control={
             <Toggle
               checked={browserPush && permission === 'granted'}
               onChange={handleBrowserPush}
               disabled={permission === 'unsupported' || permission === 'denied'}
-              label="Thông báo trên màn hình"
+              label={tr('Thông báo trên màn hình', 'On-screen notifications')}
             />
           }
         />
       </SettingsCard>
 
       {/* ── Sound master ────────────────────────────────────── */}
-      <SettingsCard title="Âm thanh" icon={<Music className="h-4 w-4" />}>
+      <SettingsCard title={tr('Âm thanh', 'Sounds')} icon={<Music className="h-4 w-4" />}>
         <SettingsRow
-          label="Bật âm thanh thông báo"
-          description="Khi tắt, không âm thanh nào phát ra dù từng loại bên dưới đang bật."
+          label={tr('Bật âm thanh thông báo', 'Turn on notification sounds')}
+          description={tr('Khi tắt, không âm thanh nào phát ra dù từng loại bên dưới đang bật.', 'When this is off, nothing makes a sound, even if a type below is on.')}
           control={
-            <Toggle checked={masterEnabled} onChange={setMasterEnabled} label="Bật âm thanh thông báo" />
+            <Toggle checked={masterEnabled} onChange={setMasterEnabled} label={tr('Bật âm thanh thông báo', 'Turn on notification sounds')} />
           }
         />
 
@@ -380,7 +384,7 @@ export default function NotificationSettingsPage() {
             ) : (
               <Volume2 className="h-4 w-4" style={{ color: '#8b5cf6' }} />
             )}
-            <span className="text-sm" style={{ color: 'var(--text-primary)' }}>Âm lượng chung</span>
+            <span className="text-sm" style={{ color: 'var(--text-primary)' }}>{tr('Âm lượng chung', 'Overall volume')}</span>
             <span className="ml-auto font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
               {Math.round(volume * 100)}%
             </span>
@@ -391,7 +395,7 @@ export default function NotificationSettingsPage() {
             max={1}
             step={0.01}
             value={volume}
-            aria-label="Âm lượng chung"
+            aria-label={tr('Âm lượng chung', 'Overall volume')}
             onChange={(e) => setVolume(parseFloat(e.target.value))}
             className="w-full accent-violet-500"
             disabled={!masterEnabled}
@@ -401,21 +405,21 @@ export default function NotificationSettingsPage() {
 
       {/* ── Per-sound ───────────────────────────────────────── */}
       <SettingsCard
-        title="Âm thanh từng loại"
-        description="Có thể tải lên file MP3/WAV/OGG/M4A riêng (tối đa 5MB). File nhạc được lưu trong trình duyệt này; các bật/tắt thì đồng bộ theo tài khoản."
+        title={tr('Âm thanh từng loại', 'Sound for each type')}
+        description={tr('Có thể tải lên file MP3/WAV/OGG/M4A riêng (tối đa 5MB). File nhạc được lưu trong trình duyệt này; các bật/tắt thì đồng bộ theo tài khoản.', 'You can upload your own MP3, WAV, OGG or M4A file (5MB at most). Sound files stay in this browser; the on/off switches sync with your account.')}
         icon={<Volume2 className="h-4 w-4" />}
         footer={
           <div className="flex justify-end">
             <Button
               variant="ghost"
               onClick={() => {
-                if (confirm('Khôi phục tất cả cài đặt thông báo về mặc định?')) {
+                if (confirm(tr('Khôi phục tất cả cài đặt thông báo về mặc định?', 'Reset all notification settings to default?'))) {
                   reset();
-                  toast.success('Đã khôi phục mặc định.');
+                  toast.success(tr('Đã khôi phục mặc định.', 'Defaults restored.'));
                 }
               }}
             >
-              Khôi phục mặc định
+              {tr('Khôi phục mặc định', 'Restore defaults')}
             </Button>
           </div>
         }

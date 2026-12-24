@@ -86,7 +86,7 @@ for (const mon of ['python', 'fer202-practice']) {
   console.log(`\n/code-lab/${mon} — ${ma}, ${chu(boKhoi(than)).length} ký tự, ${bai.length} bài`);
   bao(ma === 200, 'mã 200'); bao(/<h1[\s>]/.test(than), 'có h1');
   bao(bai.length > 0 && thieu.length === 0, 'có <a href> tới mọi bài', thieu.length ? `thiếu ${thieu.length}, vd ${thieu[0].slug}` : '');
-  bao(/<details[^>]*><summary[^>]*>[\s\S]{0,600}?Tất cả đề của môn/.test(than), 'danh sách bài là mục mở được, không phải khối ẩn');
+  bao(/<details[^>]*><summary[^>]*>[\s\S]{0,600}?(?:All problems in this track|Tất cả đề của môn)/.test(than), 'danh sách bài là mục mở được, không phải khối ẩn');
 }
 
 await kiemBai('c', 'anagram-checker-using-pointer-arithmetic', 'pointer arithmetic instead of array indexing');

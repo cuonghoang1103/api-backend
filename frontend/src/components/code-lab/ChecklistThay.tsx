@@ -19,6 +19,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ClipboardList } from 'lucide-react';
 import { codeLabApi } from '@/lib/code-lab-api';
 import type { ChecklistThayMuc, KetChecklist, LabRoomChecklistRow, LabRoomReview } from '@/types/code-lab';
+import { useDich } from '@/lib/useDich';
+import { dich } from '@/lib/dich';
 
 /** Cache trong module: 25 mục là hằng số, tải một lần cho cả phiên. */
 let boNho: ChecklistThayMuc[] | null = null;
@@ -26,9 +28,9 @@ let boNho: ChecklistThayMuc[] | null = null;
 const NHOM: Array<ChecklistThayMuc['nhom']> = ['Common', 'Coding Convention', 'Performance'];
 
 const MAU: Record<KetChecklist, { nhan: string; mau: string }> = {
-  dat: { nhan: 'Đạt', mau: '#2563eb' },
-  truot: { nhan: 'Trượt', mau: '#dc2626' },
-  ruiRo: { nhan: 'Rủi ro', mau: '#d97706' },
+  dat: { get nhan() { return dich('Đạt', 'Pass'); }, mau: '#2563eb' },
+  truot: { get nhan() { return dich('Trượt', 'Fail'); }, mau: '#dc2626' },
+  ruiRo: { get nhan() { return dich('Rủi ro', 'Risky'); }, mau: '#d97706' },
 };
 
 /** Vòng "O" như nét bút bi thầy dặn điền; ✗ / ! cho trượt và rủi ro. */
@@ -57,6 +59,7 @@ export function ChecklistThay({ itemId, ketQua, chuY }: {
   /** stt các mục mà phần giảng đề nói đề này dễ trượt — tô đậm để để ý. */
   chuY?: string[];
 }) {
+  const tr = useDich();
   const [muc, setMuc] = useState<ChecklistThayMuc[] | null>(boNho);
   const [loi, setLoi] = useState(false);
   const [dangMo, setDangMo] = useState<string | null>(null);
@@ -105,27 +108,27 @@ export function ChecklistThay({ itemId, ketQua, chuY }: {
       <header className="border-b px-4 py-3" style={{ borderColor: 'var(--border-color)' }}>
         <div className="flex items-center gap-2 text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
           <ClipboardList size={16} style={{ color: 'var(--cl-accent, var(--accent-color))' }} />
-          Tờ checklist của thầy
+          {tr('Tờ checklist của thầy', "The lecturer's checklist")}
         </div>
         <p className="mt-1 text-[11.5px] leading-snug" style={{ color: 'var(--text-muted)' }}>
           {coKetQuaMoi
-            ? <>Lần nộp gần nhất: <b style={{ color: '#2563eb' }}>{dem.dat}</b> đạt · <b style={{ color: '#dc2626' }}>{dem.truot}</b> trượt · <b style={{ color: '#d97706' }}>{dem.ruiRo}</b> rủi ro. Còn một ✗ là thầy chưa review.</>
+            ? <>{tr('Lần nộp gần nhất:', 'Latest submission:')} <b style={{ color: '#2563eb' }}>{dem.dat}</b> {tr('đạt ·', 'passed ·')} <b style={{ color: '#dc2626' }}>{dem.truot}</b> {tr('trượt ·', 'failed ·')} <b style={{ color: '#d97706' }}>{dem.ruiRo}</b> {tr('rủi ro. Còn một ✗ là thầy chưa review.', 'risky. One ✗ is enough for the lecturer to refuse the review.')}</>
             : ketQua
-              ? 'Kết quả chấm cũ chưa có 25 mục này — nộp lại để AI chấm theo tờ giấy.'
-              : 'Chưa nộp bài. Tự soát trước: chạm ô “Tự soát” để điền O, đủ 25 mới gọi thầy.'}
+              ? tr('Kết quả chấm cũ chưa có 25 mục này — nộp lại để AI chấm theo tờ giấy.', "This older grading result doesn't have the 25 items. Submit again so AI grades against the paper checklist.")
+              : tr('Chưa nộp bài. Tự soát trước: chạm ô “Tự soát” để điền O, đủ 25 mới gọi thầy.', 'Nothing submitted yet. Check your own work first: tap “Self-check” to fill in O. Call the lecturer only when all 25 are done.')}
         </p>
         <p className="mt-1 text-[11.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-          Tự soát: <b style={{ color: soTuSoat === 25 ? '#2563eb' : 'var(--text-secondary)' }}>{soTuSoat}/25</b>
+          {tr('Tự soát:', 'Self-check:')} <b style={{ color: soTuSoat === 25 ? '#2563eb' : 'var(--text-secondary)' }}>{soTuSoat}/25</b>
         </p>
       </header>
 
-      {loi && <p className="px-4 py-3 text-xs" style={{ color: '#dc2626' }}>Chưa tải được tờ checklist.</p>}
+      {loi && <p className="px-4 py-3 text-xs" style={{ color: '#dc2626' }}>{tr('Chưa tải được tờ checklist.', 'Could not load the checklist.')}</p>}
 
       {muc && (
         <div className="max-h-[70vh] overflow-y-auto">
           <div className="sticky top-0 z-[1] grid grid-cols-[minmax(0,1fr)_44px_44px] gap-1 border-b px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide"
             style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)', color: 'var(--text-muted)' }}>
-            <span>Mục</span><span className="text-center">Tự soát</span><span className="text-center">AI chấm</span>
+            <span>{tr('Mục', 'Item')}</span><span className="text-center">{tr('Tự soát', 'Self-check')}</span><span className="text-center">{tr('AI chấm', 'AI grade')}</span>
           </div>
           {NHOM.map((nhom) => (
             <section key={nhom}>
@@ -146,17 +149,17 @@ export function ChecklistThay({ itemId, ketQua, chuY }: {
                           style={{ color: chuYSet.has(m.stt) ? 'var(--cl-accent, var(--accent-color))' : 'var(--text-primary)' }}>{m.stt}</span>
                         <span className="min-w-0 flex-1 text-[12px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
                           {m.ngan}
-                          {chuYSet.has(m.stt) && <span className="ml-1 rounded px-1 text-[11px] font-bold" style={{ color: 'var(--cl-accent, var(--accent-color))', background: 'color-mix(in srgb, var(--cl-accent, var(--accent-color)) 12%, transparent)' }}>đề này dễ trượt</span>}
+                          {chuYSet.has(m.stt) && <span className="ml-1 rounded px-1 text-[11px] font-bold" style={{ color: 'var(--cl-accent, var(--accent-color))', background: 'color-mix(in srgb, var(--cl-accent, var(--accent-color)) 12%, transparent)' }}>{tr('đề này dễ trượt', 'easy to fail here')}</span>}
                         </span>
                         <ChevronDown size={13} className="mt-0.5 shrink-0 transition-transform" style={{ color: 'var(--text-muted)', transform: moRong ? 'rotate(180deg)' : undefined }} />
                       </button>
                       <button type="button" onClick={() => lat(m.stt)} aria-pressed={!!tuSoat[m.stt]}
-                        aria-label={`Tự soát mục ${m.stt}`}
+                        aria-label={tr(`Tự soát mục ${m.stt}`, `Self-check item ${m.stt}`)}
                         className="mx-auto grid h-7 w-7 place-items-center rounded-full transition-transform active:scale-90">
-                        <DauCham ket={tuSoat[m.stt] ? 'dat' : null} title={tuSoat[m.stt] ? 'Đã tự soát' : 'Chưa tự soát'} />
+                        <DauCham ket={tuSoat[m.stt] ? 'dat' : null} title={tuSoat[m.stt] ? tr('Đã tự soát', 'Checked') : tr('Chưa tự soát', 'Not checked')} />
                       </button>
                       <span className="grid place-items-center">
-                        <DauCham ket={ketAi} title={ketAi ? `AI chấm: ${MAU[ketAi].nhan}` : 'Chưa chấm'} />
+                        <DauCham ket={ketAi} title={ketAi ? tr(`AI chấm: ${MAU[ketAi].nhan}`, `AI grade: ${MAU[ketAi].nhan}`) : tr('Chưa chấm', 'Not graded')} />
                       </span>
                     </div>
                     {moRong && (
@@ -164,11 +167,11 @@ export function ChecklistThay({ itemId, ketQua, chuY }: {
                         <blockquote className="rounded-lg border-l-2 px-2 py-1 italic" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)' }}>
                           “{m.nguyenVan}”
                         </blockquote>
-                        <p><b style={{ color: 'var(--text-primary)' }}>Làm đúng:</b> {m.cachDung}</p>
+                        <p><b style={{ color: 'var(--text-primary)' }}>{tr('Làm đúng:', 'Do it right:')}</b> {m.cachDung}</p>
                         {r && coKetQuaMoi && (
                           <div className="rounded-lg border px-2 py-1.5" style={{ borderColor: `color-mix(in srgb, ${MAU[r.ket].mau} 35%, transparent)` }}>
                             <p className="font-semibold" style={{ color: MAU[r.ket].mau }}>
-                              AI chấm: {MAU[r.ket].nhan}
+                              {tr('AI chấm:', 'AI grade:')} {MAU[r.ket].nhan}
                               {r.file && <span className="ml-1 font-mono text-[11px] font-normal" style={{ color: 'var(--text-muted)' }}>{r.file}{r.dong ? `:${r.dong}` : ''}</span>}
                             </p>
                             {r.chiTiet && <p className="mt-0.5">{r.chiTiet}</p>}

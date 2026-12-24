@@ -19,6 +19,7 @@ import { useAuthStore } from '@/store/authStore';
 import { usePro } from '@/hooks/usePro';
 // Render câu trả lời AI như AI Chat chính: markdown + toán KaTeX + code + SVG.
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
+import { chuMayChu } from '@/lib/dich';
 
 interface Turn { role: 'user' | 'assistant'; content: string }
 
@@ -99,7 +100,7 @@ export function AiExplain({ exerciseId }: { exerciseId: number }) {
 
       toast.error(status === 403
         ? 'AI explanation is a Pro feature.'
-        : err?.response?.data?.message || 'Could not generate the explanation.');
+        : chuMayChu(err?.response?.data?.message) || 'Could not generate the explanation.');
     } finally { setBusy(false); }
   }, [exerciseId]);
 

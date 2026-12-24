@@ -318,14 +318,80 @@ html.theme-dark {
   }
 }
 /* Chừa vùng cuối trang: khi có nút nổi, cuộn hết trang thì mục cuối (chân trang, "Bài tiếp", thẻ cuối) luôn lên được trên
-   nút thay vì nằm dưới nó. `:has` chỉ áp khi nút thật sự có mặt (trang ẩn robot không bị thêm khoảng trống). Thanh tab
+   nút thay vì nằm dưới nó. Lớp `co-robot` (useLopHtml, FloatingAIAssistant) chỉ có khi nút thật sự có mặt (trang ẩn robot không bị thêm khoảng trống). Thanh tab
    điện thoại (< 640px) đã có biến `--app-bottom-nav-h`; máy tính thì biến đó không có ⇒ 0. */
-:root.ui-v2 body:has(.ai-robot-fab) .app-main {
+:root.ui-v2.co-robot body .app-main {
   padding-bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 72px);
 }
 /* Trang có nền tràn riêng (mặt bàn gỗ, tủ chữ ở khoá ngoại ngữ): khoảng chừa nằm TRONG nền đó, không để một dải trống dưới nền. */
-body:has([data-nen-tran]) .app-main { padding-bottom: 0 !important; }
+.app-main:has([data-nen-tran]) { padding-bottom: 0 !important; }
 [data-nen-tran='trang'] { padding-bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 72px) !important; }
+/* ── Nhường chỗ giữa robot, thanh nhạc và thanh đáy của từng loại trang ──────────────────────────────────────────
+   Trước 24/12/2026 các luật này nằm trong CSS module, viết `body:has(.thanhDuoi) .ai-robot-fab`. `:has()` ở html hoặc body làm
+   trình duyệt tính lại kiểu của CẢ trang (2.500 phần tử ở trang chủ) mỗi lần có nút nào thêm bớt, và CSS đó nạp ở mọi trang.
+   Nay thành phần nào có thanh đáy thì tự gắn lớp lên <html> bằng hooks/useLopHtml.ts:
+   co-thanh-bai (ThanhDuoiHocV2) · co-ngan-mo (TrangHocV2) · co-thanh-cta (ThanhCtaMobileV2) · co-vo-bai (VoBaiHoc). */
+@media (max-width: 1023.98px) {
+  html.ui-v2.co-thanh-bai body .ai-robot-fab {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--app-bottom-nav-h, 0px) +
+        var(--music-offset, 0px) + 76px
+    ) !important;
+  }
+
+  html.ui-v2.chrome-hidden.co-thanh-bai body .ai-robot-fab {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 76px
+    ) !important;
+  }
+
+  /* Giai đoạn 5: ONE bottom bar on the lesson player (Coursera/Udemy). The global tab bar (Trang chủ / Khoá học / …) is
+     hidden while the v2 lesson bar exists; leaving the lesson = ← / X in the top bar. Setting the nav height var to 0
+     drops the lesson bar, the music bar and the robot down to the screen edge with the same formulas. */
+  html.ui-v2.co-thanh-bai {
+    --app-bottom-nav-h: 0px;
+    --app-chrome-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html.ui-v2.co-thanh-bai body .app-bottom-nav {
+    display: none !important;
+  }
+
+  /* The robot fades out while the video's control strip passes under it (TrangHocV2 toggles the html class). */
+  html.ui-v2.co-thanh-bai body .ai-robot-fab {
+    transition: opacity 160ms ease;
+  }
+
+  html.ui-v2.hoc-v2-robot-nhuong.co-thanh-bai body .ai-robot-fab {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  html.ui-v2.co-thanh-cta body .ai-robot-fab {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--app-bottom-nav-h, 0px) +
+        var(--music-offset, 0px) + 84px
+    ) !important;
+  }
+
+  html.ui-v2.chrome-hidden.co-thanh-cta body .ai-robot-fab {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 84px
+    ) !important;
+  }
+}
+/* Robot trợ lý (z cao) nằm đè lên ngăn kéo mục lục — ẩn nó khi ngăn kéo mở. */
+html.ui-v2.co-ngan-mo body .ai-robot-fab {
+  display: none !important;
+}
+/* Trang bài có CuongMini riêng (cột bên phải, nút "Hỏi" ở thanh nhanh): robot nổi chung đè lên nút Gửi và đáp án ở đúng góc đó. */
+html.co-vo-bai body .ai-robot-fab { display: none; }
+@media (max-width: 1279px) {
+  /* Thanh nhanh. Điện thoại (< 640px) có thanh web cố định ở đáy (cao --app-bottom-nav-h, tự ẩn khi cuộn xuống: html.chrome-hidden)
+     ⇒ nằm sát trên nó, thanh web ẩn thì xuống đáy. Thanh nhạc đứng trên thanh nhanh (cao 66px). */
+  html.co-vo-bai body .music-bar-fixed { bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 66px) !important; }
+  html.chrome-hidden.co-vo-bai body .music-bar-fixed { bottom: calc(env(safe-area-inset-bottom, 0px) + 66px) !important; }
+}
 /* Thanh cuộn của ba khoá ngoại ngữ: màu gỗ, hợp cả hai phong cách (mặc định của web là dải tím). Lớp `vo-noi` do
    useLopHtml gắn; ĐỪNG viết lại bằng html:has(...), xem hooks/useLopHtml.ts. */
 html.vo-noi::-webkit-scrollbar-track, html.vo-noi ::-webkit-scrollbar-track { background: #e9e1d3; }

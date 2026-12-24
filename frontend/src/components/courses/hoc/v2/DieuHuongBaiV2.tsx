@@ -4,6 +4,7 @@ import { CheckCircle2, ChevronLeft, ChevronRight, Circle } from 'lucide-react';
 import type { LessonDto } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { cn, pickLang } from '@/lib/utils';
+import { useLopHtml } from '@/hooks/useLopHtml';
 import { giaiMa, type BoChuHocV2 } from './chuHocV2';
 import s from './hocV2.module.css';
 
@@ -140,6 +141,7 @@ export function ThanhDuoiHocV2({
   nutPhu = false,
   xemThu = false,
 }: Omit<DieuHuongBaiV2Props, 'locale'>) {
+  useLopHtml('co-thanh-bai');
   return (
     <nav
       aria-label={h.dieuHuongBai}

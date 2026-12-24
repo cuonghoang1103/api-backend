@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Trang chủ — cuộn khựng ở máy yếu, có khung 324 ms (LANGCUON2412)
+- **Triệu chứng:** CPU chậm 4 lần, 7% số khung dài hơn 25 ms dù tắt tuyết và robot, một khung 324 ms ngay lúc bắt đầu cuộn.
+- **Nguyên nhân:** làng pixel (`agentWorld/AgentScene.tsx`) dựng cảnh chừng 600 phần tử đúng lúc người xem cuộn tới gần (150 tới 200 ms dàn trang), rồi lúc đi ngang thì nhân vật đi, gõ mã và hoạt hình bắt tính lại kiểu 300 tới 1.500 phần tử mỗi khung: 34 trong 45 khung chậm. Luật `body:has(...)`, `html:has(...)` làm mỗi lần tính lại lan ra cả trang. Lớp tuyết chuẩn bị thẻ lúc rảnh đọc và ghi xen nhau, 77 tới 123 ms một mạch (`dieuKhien.ts › chuanBi`).
+- **Cách sửa:** làng dựng khi trang yên, đứng im khi đang cuộn. Thay mọi `:has()` ở html, body bằng lớp do `useLopHtml` gắn; luật nhường chỗ dời từ CSS module về `ui-v2.css`. Tuyết đọc hết rồi mới ghi, mỗi lần rảnh dựng bốn đống. Thẻ trong danh sách dài dùng `common/LinkThe.tsx`: Next mặc định tải trước trang đích khi thẻ hiện ra, cuộn /courses một lượt là 60 yêu cầu. Xe tuần lộc dừng khi cuộn.
+- **Ảnh hưởng:** trang chủ; `:has()` ảnh hưởng mọi trang.
+- **Bài học:** cảnh dựng sẵn ngoài màn hình phải được đặt "đang nghỉ" ngay từ đầu. Bản vá đầu tiên quên điều đó: khung chậm giảm nhưng CPU tăng gấp đôi, chỉ thấy nhờ nhìn cả hai con số.
+
 ### 24/12/2026 — Ngoại ngữ — lúc bước vào cửa tiệm, robot ở góc hiện thêm nửa giây (HAICON2412)
 - **Triệu chứng:** trên web thật, đúng lúc CuongMini bước vào cửa thì nút robot ở góc phải cũng hiện, thành hai con.
 - **Nguyên nhân:** `useChoCuaTrang.ts` nhường góc theo việc con robot ở sảnh còn trong màn hình không; cảnh vào cửa phóng khung hình 2,7 lần nên đẩy nó ra ngoài, bộ theo dõi tưởng là đã cuộn qua.
@@ -2356,6 +2363,7 @@
 Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 
 ```
+
 ### dd/mm/yyyy — <khu vực> — <tên lỗi ngắn>
 - **Triệu chứng:** người dùng thấy gì
 - **Nguyên nhân:** gốc rễ thật (tệp:dòng nếu có)

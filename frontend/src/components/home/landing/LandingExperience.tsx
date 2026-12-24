@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useLopHtml } from '@/hooks/useLopHtml';
 import DeepDives from './DeepDives';
 import FlagshipShowcase from './FlagshipShowcase';
 import LandingHeader from './LandingHeader';
@@ -21,6 +22,7 @@ import AgentWorldLazy from './agentWorld/AgentWorldLazy';
  * Trước đó: hero → làng (đè hero 56px) → bài dài → sản phẩm → danh mục (sau ~7.000px) → footer.
  */
 export default function LandingExperience() {
+  useLopHtml('co-trang-dau');
   const { locale } = useTranslation();
   const copy = getLandingCopy(locale);
   const rails = getLandingRails(locale);

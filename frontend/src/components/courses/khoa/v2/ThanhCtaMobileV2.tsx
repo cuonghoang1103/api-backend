@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type RefObject } from 'react';
 import { Button } from '@/components/ui/Button';
+import { useLopHtml } from '@/hooks/useLopHtml';
 import { cn } from '@/lib/utils';
 import v2s from './v2.module.css';
 
@@ -23,6 +24,7 @@ export function ThanhCtaMobileV2({
   onBam,
 }: ThanhCtaMobileV2Props) {
   const [hien, setHien] = useState(false);
+  useLopHtml('co-thanh-cta', hien);
 
   useEffect(() => {
     const el = nutChinhRef.current;

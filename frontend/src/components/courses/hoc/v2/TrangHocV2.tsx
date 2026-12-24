@@ -26,6 +26,7 @@ import { cn, pickLang } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import SoDoKhoa from '@/components/courses/so-do/SoDoKhoa';
 import { ThuVienTaiLieu, type TepKhoa } from '@/components/courses/tai-lieu/TaiLieuKhoa';
+import { useLopHtml } from '@/hooks/useLopHtml';
 import { boBaiCongCu, laBaiCongCu } from '@/lib/boCongCu';
 import { CHU_HOC_V2, giaiMa, type NgonNgu } from './chuHocV2';
 import { ThanhTrenHocV2 } from './ThanhTrenHocV2';
@@ -169,6 +170,7 @@ export default function TrangHocV2({
   const [moMucLuc, setMoMucLuc] = useState(false);
   const [veDrawer, setVeDrawer] = useState(false);
   const [drawerHien, setDrawerHien] = useState(false);
+  useLopHtml('co-ngan-mo', drawerHien);
   const [anMucLuc, setAnMucLuc] = useState(false);
   const [moSoDo, setMoSoDo] = useState(false);
 

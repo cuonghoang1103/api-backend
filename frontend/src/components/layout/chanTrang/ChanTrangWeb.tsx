@@ -15,7 +15,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { LinkThe } from '@/components/common/LinkThe';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/context/LocaleContext';
 import { COMMERCE_ENABLED } from '@/lib/featureFlags';
@@ -260,9 +260,9 @@ export default function ChanTrangWeb() {
                         {lk.nhan}
                       </a>
                     ) : (
-                      <Link href={lk.href} className={s.muc}>
+                      <LinkThe href={lk.href} className={s.muc}>
                         {lk.nhan}
-                      </Link>
+                      </LinkThe>
                     )}
                   </li>
                 ))}
@@ -272,9 +272,9 @@ export default function ChanTrangWeb() {
         </nav>
 
         <div className={s.day}>
-          <Link href="/" className={s.chuThuongHieu} aria-label="CuongThai">
+          <LinkThe href="/" className={s.chuThuongHieu} aria-label="CuongThai">
             CuongThai
-          </Link>
+          </LinkThe>
 
           <p className={s.phapLy} ref={hangPhapLy}>
             {phapLy.map((lk) => (
@@ -287,9 +287,9 @@ export default function ChanTrangWeb() {
                     {lk.nhan}
                   </a>
                 ) : (
-                  <Link href={lk.href} className={s.lkPhapLy}>
+                  <LinkThe href={lk.href} className={s.lkPhapLy}>
                     {lk.nhan}
-                  </Link>
+                  </LinkThe>
                 )}
               </span>
             ))}

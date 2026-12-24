@@ -12,7 +12,7 @@
  * Ảnh bìa hỏng/thiếu (vd. nestjs, mongodb đang 404) ⇒ ô màu token + mã/tên ngắn, không ô vỡ.
  */
 import { useEffect, useId, useRef, useState } from 'react';
-import Link from 'next/link';
+import { LinkThe } from '@/components/common/LinkThe';
 import { ArrowRight, ChevronLeft, ChevronRight, Flame, Gift, GraduationCap, Sparkles, Star, type LucideIcon } from 'lucide-react';
 import { Tabs } from '@/components/ui/Tabs';
 import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
@@ -185,7 +185,7 @@ function NutCuon({ nhan, tat, onClick, children }: { nhan: string; tat: boolean;
 function TheNoiBat({ m, chu }: { m: MucNoiBat; chu: ChuNoiBat }) {
   return (
     <li className="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]">
-      <Link
+      <LinkThe
         href={m.href}
         title={m.lyDo}
         className={cn(
@@ -248,7 +248,7 @@ function TheNoiBat({ m, chu }: { m: MucNoiBat; chu: ChuNoiBat }) {
             </span>
           </div>
         </div>
-      </Link>
+      </LinkThe>
     </li>
   );
 }

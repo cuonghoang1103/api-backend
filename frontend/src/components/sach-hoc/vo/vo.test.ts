@@ -178,10 +178,13 @@ test('khung cảnh: theo giờ và mùa ở Việt Nam, giá trị lạ về m�
 test('thanh nhanh ở điện thoại đứng trên thanh web, thanh nhạc đứng trên thanh nhanh, robot nổi nhường cho nút Hỏi (WEB-54)', () => {
   const css = readFileSync('frontend/src/components/sach-hoc/vo/vo.module.css', 'utf8');
   assert.match(css, /:global\(html:not\(\.chrome-hidden\)\) \.duoi \{ bottom: calc\(var\(--app-bottom-nav-h, 0px\) \+ env\(safe-area-inset-bottom/);
-  assert.match(css, /body\):has\(\.vo\) :global\(\.ai-robot-fab\) \{ display: none/);
-  assert.match(css, /html\.chrome-hidden\) body:has\(\.duoi\) :global\(\.music-bar-fixed\)/);
+  // Luật nhường chỗ nằm ở ui-v2.css, bật bằng lớp `co-vo-bai` do VoBaiHoc gắn lên <html>: `body:has(...)` bắt tính lại kiểu cả trang (LANGCUON2412).
+  const chung = readFileSync('frontend/src/app/ui-v2.css', 'utf8');
+  assert.match(chung, /html\.co-vo-bai body \.ai-robot-fab \{ display: none/);
+  assert.match(chung, /html\.chrome-hidden\.co-vo-bai body \.music-bar-fixed/);
+  assert.match(readFileSync('frontend/src/components/sach-hoc/vo/VoBaiHoc.tsx', 'utf8'), /useLopHtml\('co-vo-bai'\)/);
   // Trang có nền tràn tự chừa chỗ trong nền của mình, không để dải trống dưới nền (WEB-57).
-  assert.match(readFileSync('frontend/src/app/ui-v2.css', 'utf8'), /body:has\(\[data-nen-tran\]\) \.app-main \{ padding-bottom: 0 !important/);
+  assert.match(chung, /\.app-main:has\(\[data-nen-tran\]\) \{ padding-bottom: 0 !important/);
   for (const f of ['components/sach-hoc/vo/VoBaiHoc.tsx', 'app/language/[code]/ielts/dia/BanDia.tsx', 'app/language/[code]/ch/tu/TuChu.tsx']) assert.match(readFileSync(`frontend/src/${f}`, 'utf8'), /data-nen-tran/, f);
 });
 

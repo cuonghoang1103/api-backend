@@ -4501,8 +4501,8 @@ html.theme-dark .landing-root {
   font-family: var(--font-body);
 }
 
-html:has(.landing-root),
-body:has(.landing-root) {
+html.co-trang-dau,
+html.co-trang-dau body {
   overflow-x: clip;
 }
 

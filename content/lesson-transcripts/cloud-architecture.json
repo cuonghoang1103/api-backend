@@ -1625,7 +1625,7 @@
         {"t":897.23,"vi":"Hẹn gặp bạn ở khoá tiếp theo: Phản ứng sự cố, nơi ta học cách xử lý khi sự cố thật sự ập tới."}
       ]
     },
-    "cloudarch-11-1-bang-doi-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-architecture/11-da-dam-may/11-01-bang-doi-chieu-1b2b3514.mp4","durationSec":1077.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"70478196c032526e","etag":"79d2e8d5dacd09660b78ab5d235ac1de","kichThuoc":77681850,"giay":1083,"goc":1797919133546,"noiDung":"64ae5fac2679365a"},
+    "cloudarch-11-1-bang-doi-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-architecture/11-da-dam-may/11-01-bang-doi-chieu-0eaaa0ae.mp4","durationSec":1077.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"70478196c032526e","etag":"305141d3a32f69a461606972840ade80","kichThuoc":75869604,"giay":1083,"goc":1798109219000,"noiDung":"ec552a1a2f4a434d"},
       "parts": [
         {"t":0,"den":126.9,"ten":"Ôn chương trước · hôm nay"},
         {"t":126.9,"den":246.38,"ten":"Bản đồ Tính toán: máy ảo, container, serverless"},
@@ -4345,7 +4345,7 @@
         {"t":804.68,"vi":"Hẹn gặp bạn ở Bài 2.2: AWS Organizations và chính sách SCP, nơi ta học cách quản trị tập trung nhiều tài khoản mà không quá tải."}
       ]
     },
-    "cloudarch-3-3-privatelink": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-architecture/03-ket-noi-nhieu-vpc/03-03-privatelink-6b7fa1e8.mp4","durationSec":1048.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb58c8ed57d669b9","etag":"0046ba14f8e4c4f37f17c76a0047de21","kichThuoc":76923098,"giay":1054,"goc":1798051353000,"noiDung":"62a420b28077596d"},
+    "cloudarch-3-3-privatelink": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-architecture/03-ket-noi-nhieu-vpc/03-03-privatelink-fa9d8ff2.mp4","durationSec":1048.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb58c8ed57d669b9","etag":"2928b9cdeb6d7e1d6fccf285c6368776","kichThuoc":77421207,"giay":1054,"goc":1798109187000,"noiDung":"f6fd3f5addebcbed"},
       "parts": [
         {"t":0,"den":80.43,"ten":"Ôn bài trước · hôm nay"},
         {"t":80.43,"den":184.4,"ten":"Bài này mang về gì"},

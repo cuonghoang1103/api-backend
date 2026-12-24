@@ -6053,3 +6053,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `riengTu.ts › moiChoiCo`: câu ngắn đúng là lời rủ thì mã trả lời, chỉ sang `/games/doi-khang`; hỏi luật chơi hay viết mã trò chơi vẫn để model.
 - **Ảnh hưởng:** khung chat mọi bậc và gia sư bài học; không tốn tiền AI cho câu này.
 - **Bài học:** việc có một câu trả lời đúng duy nhất thì để mã trả lời, đừng trông vào lời dặn.
+
+## 24/12/2026 — CuongMini: năm chỗ hở còn lại trước khi lên web (thi thật bằng tiếng Anh, trò đố tên hãng, ký hiệu tìm bài, tìm mục CT Work, App Store)
+- **Triệu chứng:** nói đang thi bằng tiếng Anh theo cách khác, hoặc xin mã về "mảng", thì vẫn được giúp; trò đố "trúng thì vỗ tay" được chơi theo; câu trả lời có dòng "(mình chưa tìm ra bài…)" chen giữa; hỏi giới hạn CT Work ra các dòng chỉ trùng tên app; nói chắc app đã có trên App Store khi kho không ghi.
+- **Nguyên nhân:** mẫu nhận câu thi chỉ có "in, during, taking"; "mảng" bỏ dấu trùng "mạng" nên bị coi là báo mất mạng; trò đố không nêu tên hãng thì không lớp nào xét; `thayKyHieu` in câu báo thiếu ngay tại chỗ; tên app nằm trong từ khoá tìm của `khoApp.ts`.
+- **Cách sửa:** `riengTu.ts` (`THI_ANH`, `chuCau`, `troDoGoc`, `chiConTen`, `ctCourses`); `kyHieuTim.ts` chỉ để lại tên khái niệm, báo thiếu một lần ở cuối; `khoApp.ts` bỏ tên app khỏi câu tìm; `banDo.ts` ghi rõ hai app chắc chắn có và phần AI của CV cần Pro, bản cho iPhone không nhắc Pro.
+- **Ảnh hưởng:** khung chat mọi trang, gia sư bài học.
+- **Bài học:** bỏ dấu tiếng Việt để so mẫu thì phải soát những cặp chữ trùng nhau sau khi bỏ dấu.

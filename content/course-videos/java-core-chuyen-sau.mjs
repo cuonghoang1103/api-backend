@@ -21,7 +21,7 @@ export default {
     'jvc-4-1-generics-chuyen-sau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/04-generics-reflection-annotations-and-prox/04-01-generics-chuyen-sau-a0757f07.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-4-2-reflection-methodhandle': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/04-generics-reflection-annotations-and-prox/04-02-reflection-methodhandle-8b27e9d6.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-4-3-annotation-proxy': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/04-generics-reflection-annotations-and-prox/04-03-annotation-proxy-e19e0a2d.mp4' }, defaultVideoTrack: 'VI'},
-    'jvc-5-1-exception-chuyen-sau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/05-exceptions-i-o-and-nio/05-01-exception-chuyen-sau-7388c963.mp4' }, defaultVideoTrack: 'VI'},
+    'jvc-5-1-exception-chuyen-sau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/05-exceptions-i-o-and-nio/05-01-exception-chuyen-sau-aa1e4920.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-5-3-nio-selector': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/05-exceptions-i-o-and-nio/05-03-nio-selector-79aeb410.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-6-1-lambda-ben-trong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/06-lambdas-and-streams-from-the-inside/06-01-lambda-ben-trong-a62f5abe.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-6-2-stream-ben-trong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/06-lambdas-and-streams-from-the-inside/06-02-stream-ben-trong-5d3a079c.mp4' }, defaultVideoTrack: 'VI'},

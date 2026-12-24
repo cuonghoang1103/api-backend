@@ -156,6 +156,8 @@ interface PreferencesState {
   hienTroLy: boolean;
   /** Hiệu ứng khung ảnh + tên của chính mình (Pro, giảng viên, quản trị). Thiếu ⇒ bật; phải có trong bộ lọc của máy chủ. */
   hieuUngTen: boolean;
+  /** Bong bóng lời nhắn trên đầu CuongMini. Mặc định bật; so `!== false` ở chỗ dùng. */
+  loiNhan: boolean;
 
   /** Server sync bookkeeping. Not persisted — recomputed each load. */
   syncStatus: SyncStatus;
@@ -175,6 +177,7 @@ interface PreferencesState {
   setReduceMotion: (v: boolean) => void;
   setHienTroLy: (v: boolean) => void;
   setHieuUngTen: (v: boolean) => void;
+  setLoiNhan: (v: boolean) => void;
   reset: () => void;
 
   /** Pull the account copy and reconcile (newest wins). Called once
@@ -251,6 +254,7 @@ export const usePreferencesStore = create<PreferencesState>()(
         reduceMotion: false,
         hienTroLy: true,
         hieuUngTen: true,
+        loiNhan: true,
         syncStatus: 'idle' as SyncStatus,
         serverUpdatedAt: null,
         localUpdatedAt: null,
@@ -294,6 +298,10 @@ export const usePreferencesStore = create<PreferencesState>()(
         },
         setHieuUngTen: (v) => {
           set({ hieuUngTen: v });
+          touch();
+        },
+        setLoiNhan: (v) => {
+          set({ loiNhan: v });
           touch();
         },
         setHienTroLy: (v) => {
@@ -372,6 +380,7 @@ export const usePreferencesStore = create<PreferencesState>()(
                  giữ BẬT, đừng để `undefined` ghi đè thành tắt. */
               hienTroLy: remote.ui.hienTroLy !== false,
               hieuUngTen: remote.ui.hieuUngTen !== false,
+              loiNhan: remote.ui.loiNhan !== false,
               serverUpdatedAt: remoteAt,
               localUpdatedAt: remoteAt,
               syncStatus: 'idle',
@@ -416,7 +425,7 @@ export const usePreferencesStore = create<PreferencesState>()(
                   customFileName: s.customFileName,
                 },
                 notify: { types: s.notifyTypes, browserPush: s.browserPush },
-                ui: { reduceMotion: s.reduceMotion, hienTroLy: s.hienTroLy, hieuUngTen: s.hieuUngTen !== false },
+                ui: { reduceMotion: s.reduceMotion, hienTroLy: s.hienTroLy, hieuUngTen: s.hieuUngTen !== false, loiNhan: s.loiNhan !== false },
               };
               const res = await preferencesApi.update({ preferences: patch });
               const updatedAt = res.data?.data?.preferences?.updatedAt ?? null;
@@ -469,6 +478,7 @@ export const usePreferencesStore = create<PreferencesState>()(
         reduceMotion: s.reduceMotion,
         hienTroLy: s.hienTroLy,
         hieuUngTen: s.hieuUngTen,
+        loiNhan: s.loiNhan,
         localUpdatedAt: s.localUpdatedAt,
         serverUpdatedAt: s.serverUpdatedAt,
       }),

@@ -28,10 +28,21 @@ test('bản đồ đứng trước phần đổi theo câu hỏi, đầu lời d
 test('ký hiệu tìm bài: ra bài chính chứ không ra slide, lab, môn trường; không có thì nói chưa tìm ra; ký hiệu của gia sư để nguyên', () => {
   assert.match(thayKyHieu('Xem [[tim: rate limiting | giới hạn tần suất]].', kho), /^Xem \[5\.3 — Giới hạn tần suất\]\(https:\/\/cuongthai\.com\/courses\/api-design\/learn\?lessonId=1\) \(khoá API & System Design\)\.$/);
   assert.match(thayKyHieu('[[tim@docker: mất dữ liệu container | volume]]', kho), /7\.1 — Volume/); assert.match(thayKyHieu('[[tim@docker: service mesh]]', kho), /^\[khoá Docker\]\(https:\/\/cuongthai\.com\/courses\/docker\)$/); assert.match(thayKyHieu('[[mon: swt301]]', kho), /\[SWT301 Software Testing\]/);
-  assert.equal(thayKyHieu('[[tim: nấu phở]]', kho), '(mình chưa tìm ra bài mang tên "nấu phở")'); assert.equal(thayKyHieu('xem [[bai:12]] và [[lab:x]]', kho), 'xem [[bai:12]] và [[lab:x]]');
+  assert.equal(thayKyHieu('đọc [[tim: nấu phở | pho]] nhé', kho), 'đọc nấu phở nhé'); assert.equal(thayKyHieu('đọc [[tim nấu phở]] nhé, [[mon: Môn Lạ]]', kho), 'đọc nấu phở nhé, Môn Lạ'); assert.equal(thayKyHieu('xem [[bai:12]] và [[lab:x]]', kho), 'xem [[bai:12]] và [[lab:x]]');
   datKhoChuDe(kho); const c = 'Bạn gặp lỗi quá tải, đọc [[tim: rate limiting | throttling]] nhé, mảng a[0] nữa.'; for (const n of [1, 3, 8, 200]) { const k = new KyHieuTim(); let ra = ''; for (let i = 0; i < c.length; i += n) ra += k.day(c.slice(i, i + n)); assert.match(ra + k.xong(), /đọc \[5\.3 — [^\]]+\]\([^)]+lessonId=1\) \(khoá API & System Design\) nhé, mảng a\[0\] nữa\.$/, `mẩu ${n}`); }
   assert.match(locCaCau('', c), /lessonId=1/); assert.equal(new KyHieuTim().day('dở [[tim: ab'), 'dở ');
 });
 test('chưa tìm ra khác với không có', () => {
   assert.equal(locCaCau('', 'Hiện web chưa có khoá COBOL nhé.'), 'Hiện mình chưa tìm ra khoá COBOL nhé.'); assert.match(locCaCau('', 'The site does not have a photography course.'), /^I have not found a photography course/); assert.equal(locCaCau('', 'Web chưa có app Android.'), 'Web chưa có app Android.');
+});
+test('ký hiệu không ra bài: không chen câu báo thiếu vào giữa, cuối câu trả lời nói một lần; đã có link bài khác thì thôi', () => {
+  datKhoChuDe(kho); const chay = (c: string, n: number) => { const k = new KyHieuTim(); let ra = ''; for (let i = 0; i < c.length; i += n) ra += k.day(c.slice(i, i + n)); return ra + k.xong(); };
+  for (const n of [1, 7, 300]) {
+    const a = chay('Bạn nên đọc [[tim: nấu phở]] rồi [[tim: nướng bánh]] nhé. Còn gì nữa không?', n); assert.match(a, /^Bạn nên đọc nấu phở rồi nướng bánh nhé\. Còn gì nữa không\?\n\nMình chưa có link đúng bài/); assert.equal(a.split('chưa có link').length, 2); assert.doesNotMatch(a, /\[\[|chưa tìm ra/);
+    assert.doesNotMatch(chay('Đọc [[tim: rate limiting]] rồi [[tim: nấu phở]] nhé.', n), /chưa/); assert.match(chay('Read [[tim: cooking]] first.', n), /^Read cooking first\.\n\nI do not have/);
+  }
+  assert.match(locCaCau('', 'Bạn đọc [[tim: nấu phở]] nhé.'), /https:\/\/cuongthai\.com\/courses nhé\.$/);
+});
+test('bản đồ: App Store chỉ khẳng định hai app; phần AI của CV cần Pro, bản cho iPhone không nhắc Pro', () => {
+  const w = dungBanDo([], null); const i = dungBanDo([], null, { boGia: true }); assert.match(w, /chỉ có CT Work và CT Language là chắc chắn/); assert.match(w, /CT Courses thì chỉ sang https:\/\/cuongthai\.com\/ct-courses/); assert.match(w, /CẦN PRO[^.]*MỌI phần AI của CV/); assert.doesNotMatch(i, /CẦN PRO|tài khoản Pro/);
 });

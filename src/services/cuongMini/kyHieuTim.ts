@@ -34,24 +34,30 @@ function timMon(kho: KhoChuDe, cum: string[]): KhoChuDe['khoa'][number] | undefi
   return ds.sort((a, b) => b.d - a.d)[0]?.k;
 }
 
-/** THUẦN. */
-export function thayKyHieu(s: string, kho: KhoChuDe | null, en = false): string {
+/** THUẦN. `hong` nhận tên những bài, môn không tìm ra: trong câu chỉ còn lại chính cái tên đó, câu báo thiếu (nếu có) để nơi gọi nói một lần ở cuối. */
+export function thayKyHieu(s: string, kho: KhoChuDe | null, en = false, hong: string[] = []): string {
+  const thieu = (ten: string) => { if (ten) hong.push(ten); return ten; };
   return s.replace(KY, (_ca, loai: string, khoaDich: string | undefined, noi: string) => {
-    if (loai.toLowerCase() === 'mon') { const ma = noi.trim().toLowerCase(); const k = kho?.khoa.find((x) => laMaMon(x, ma)) ?? (kho ? timMon(kho, noi.split('|')) : undefined); if (!k && !/^[a-z]{2,4}\d{3}[a-z]?$/.test(ma)) return en ? '(I have not found an Academy subject with that name yet)' : '(mình chưa tìm ra môn nào tên như vậy bên Academy)'; return k ? `[${k.ma} ${sach(pickLang(k.ten, en ? 'en' : 'vi'))}](${linkKhoa(k.slug)})` : sach(noi); }
+    if (loai.toLowerCase() === 'mon') { const ma = noi.trim().toLowerCase(); const k = kho?.khoa.find((x) => laMaMon(x, ma)) ?? (kho ? timMon(kho, noi.split('|')) : undefined); if (!k && !/^[a-z]{2,4}\d{3}[a-z]?$/.test(ma)) return thieu(sach(noi.split('|')[0] ?? '')); return k ? `[${k.ma} ${sach(pickLang(k.ten, en ? 'en' : 'vi'))}](${linkKhoa(k.slug)})` : sach(noi); }
     const cum = noi.split('|').map((x) => x.trim()).filter(Boolean).slice(0, 6); const k = khoaDich ? kho?.khoa.find((x) => x.slug === khoaDich || laMaMon(x, khoaDich.toLowerCase())) : undefined;
     const b = kho ? (k ? timBai(kho, cum, { khoa: k.slug, en }) : null) ?? timBai(kho, cum, { en }) : null;
     if (b) return `[${b.ten}](${linkBai(b.slug, b.id)}) (${en ? 'course' : 'khoá'} ${b.khoa})`;
-    return k ? `[${en ? 'the' : 'khoá'} ${sach(pickLang(k.ten, en ? 'en' : 'vi'))}${en ? ' course' : ''}](${linkKhoa(k.slug)})` : en ? `(I have not found a lesson named after "${sach(cum[0] ?? '')}" yet)` : `(mình chưa tìm ra bài mang tên "${sach(cum[0] ?? '')}")`;
-  });
+    return k ? `[${en ? 'the' : 'khoá'} ${sach(pickLang(k.ten, en ? 'en' : 'vi'))}${en ? ' course' : ''}](${linkKhoa(k.slug)})` : thieu(sach(cum[0] ?? ''));
+  }).replace(HONG, (_c, noi: string) => sach(noi.split('|')[0] ?? ''));
 }
+/** Ký hiệu viết sai dạng (thiếu dấu hai chấm, thiếu một ngoặc): chỉ giữ chữ bên trong. */
+const HONG = /\[\[ ?(?:tim|mon)\b[ :@]{0,3}([^\]\n]{0,300})\]{1,2}/gi;
 const COVI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
 /** Bản chảy chữ: giữ lại khi "[[" chưa đóng. Ký hiệu của gia sư (`[[bai:12]]`) đi qua nguyên vẹn. */
 export class KyHieuTim {
-  private giu = ''; private vi = false; private chu = 0;
-  private thay(s: string): string { this.chu += s.length; if (!this.vi && COVI.test(s)) this.vi = true; return s.includes('[[') ? thayKyHieu(s, khoHienCo(), !this.vi && this.chu > 0) : s; }
+  private giu = ''; private vi = false; private chu = 0; private readonly hong: string[] = []; private daCo = false;
+  private thay(s: string): string { this.chu += s.length; if (!this.vi && COVI.test(s)) this.vi = true; if (!s.includes('[[')) return s; const r = thayKyHieu(s, khoHienCo(), !this.vi && this.chu > 0, this.hong); if (/\]\(https/.test(r)) this.daCo = true; return r; }
   day(t: string): string {
     this.giu += t; const i = this.giu.lastIndexOf('[['); const cho = i >= 0 && !this.giu.slice(i).includes(']]') && this.giu.length - i < 420 ? i : this.giu.endsWith('[') ? this.giu.length - 1 : this.giu.length;
     const ra = this.thay(this.giu.slice(0, cho)); this.giu = this.giu.slice(cho); return ra;
   }
-  xong(): string { const s = this.giu; this.giu = ''; return s ? this.thay(s).replace(/\[\[ ?(tim|mon)[^\]]*$/i, '') : ''; }
+  xong(): string {
+    const s = this.giu; this.giu = ''; const c = s ? this.thay(s).replace(/\[\[ ?(tim|mon)[^\]]*$/i, '') : ''; if (!this.hong.length || this.daCo) return c; // đã có link bài khác thì thôi, khỏi báo thiếu
+    const en = !this.vi; return `${c}\n\n${en ? 'I do not have a direct lesson link for this one yet. Browse or search the courses here: https://cuongthai.com/courses' : 'Mình chưa có link đúng bài cho phần này, bạn tìm thêm ở https://cuongthai.com/courses nhé.'}`;
+  }
 }

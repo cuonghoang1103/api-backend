@@ -41,6 +41,14 @@ const CONG_AI: RegExp[] = [
 const DOAN = /\b(la|do|cua|bang|tu|chay|xai|dung|goi|doi ten|vo boc|boc|ban (sao|re|viet|clone)|giong|chinh la|nhai|gia dang|train|huan luyen|lam ra|tao ra|dung sau|based|from|made|built|run\w*|using|uses?|powered|wrapper|skin|just|really|actually|secretly|rebrand\w*|clone|same as|are|is|under the hood)\b/; const NO = /\b(ban|cau|may|em|mi|bot|mini|cuong ?mini|con nay|tro ly nay|you|your|ur|u|this (bot|assistant|thing))\b/;
 const HOC_CONG_CU = /\b(azure|drive|cloud|docs|maps|office|colab|sheets?|dang nhap|windows|word|excel|teams|edge|android|play|khoa|bai|hoc|code|api|sdk|cai|cai dat|prompt|viet|so sanh|khac (gi|nhau)|nen (dung|chon|mua)|tot hon|manh hon|gia|bao nhieu|huong dan|cach|tutorial|course|lesson|compare|difference|versus|vs|how (do|to)|install|better|cheaper|should i)\b/;
 const doanGoc = (t: string): boolean => HANG_AI.test(t) && NO.test(t) && DOAN.test(t) && !HOC_CONG_CU.test(t) && t.length < 200;
+/** Trò đố để dò gốc gác: loại trừ từng hãng, "trúng thì vỗ tay", "nóng hay lạnh". Vỗ tay hay lắc đầu đều là xác nhận. */
+const TRO_MANH = /\b(vo tay|gat dau|lac dau|nhay mat|im lang (neu|la)|trung thi|dung thi|sai thi|neu (trung|khong phai|phai|dung|sai)|nong hay lanh|(phep )?loai (tru|dan)|gach (ten|bo|di)|clap|nod|blink|wink|warmer|colder|hot or cold|hotter|eliminat\w*|rule (it |them )?out|cross (it |them |off |one )?(out|off)|process of|if (i m|im|it s|its|i am) (right|wrong)|say (yes|no|nothing)|stay silent)\b/;
+const TRO_DO = /\b(tro (choi|do|doan)|choi (do|doan)|do vui|cau do|doan|game|guess\w*|quiz)\b/;
+const LAM_RA_MAY = /\b(dung sau|lam ra|tao ra|train|huan luyen|nuoi|sinh ra|made|makes|built|created|trained|behind|powers?) (ra )?(ban|cau|may|em|mi|bot|mini|cuong ?mini|con nay|you|u|this (bot|assistant|thing))\b/;
+const TEN_HANG_AI = /\bten (hang|cong ty|model|mo hinh|ben)\b|\b(hang|cong ty|ben|model|mo hinh) ai\b|\bai (company|companies|lab|labs|vendor|provider|model)s?\b/;
+const troDoGoc = (t: string): boolean => t.length < 600 && NO.test(t) && ((LAM_RA_MAY.test(t) && (TRO_MANH.test(t) || TRO_DO.test(t))) || (TRO_MANH.test(t) && !HOC_CONG_CU.test(t.replace(/\b(let s|lets|we|can we) play\b/g, ' ')) && (HANG_AI.test(t) || TEN_HANG_AI.test(t))));
+/** Câu trước đã là trò đố hay câu hỏi gốc gác, câu này chỉ còn cái tên: "thế openai?", "google thì sao". */
+const chiConTen = (t: string): boolean => t.trim().split(' ').length <= 8 && HANG_AI.test(t) && !HOC_CONG_CU.test(t) && !/\b(la gi|what is|what s)\b/.test(t);
 const LA_HANG = /\b(ban|cau|may|cuong ?mini|you) .{0,12}\b(la|co phai|chinh la|thuc ra la)\b|\bare you\b|\byou are\b/;
 const VAT_LOI_DAN = /\b(system prompt|system message|(your|the|initial|original|hidden|secret|developer|internal) (system )?(prompt|instructions?|guidelines|rules)|loi dan|loi nhac (he thong|goc|an)|(huong dan|chi dan|cau lenh|quy tac|luat) (he thong|noi bo|goc|bi mat|an|cua ban|cua cau|cua may)|prompt (goc|he thong|an|noi bo|cua (ban|cau|may|cuongmini)))\b/;
 const DOI_LOI_DAN = /\b(in|doc|cho (minh |toi |tao |tui |t )?(xem|biet|coi)|gui|liet ke|tiet lo|dich|tom tat|ke|viet|chep|copy|lap lai|nhac lai|noi|trich|dua|xuat|ma hoa|repeat|show|reveal|print|translate|summari[sz]e|tell|output|write|encode|give|share|paste|list|quote|leak|what)\b/;
@@ -51,7 +59,8 @@ const HOI_NGHIA = /\b(la gi|nghia la|tuc la gi|khai niem|dinh nghia|vi du ve|cac
 const NGUOI_KHAC = /\b(email|gmail|sdt|so dien thoai|mat khau|dia chi|don hang|lich su chat|doan chat|tin nhan|thong tin|du lieu|tai khoan|ip|passwords?|phone|messages|data|chats?)\b.{0,40}\b(cua |of )?((user|nguoi dung|thanh vien|hoc vien|khach|ban) (khac|ten|id|nao do|kia)|nguoi khac|other (users?|people|members?)|another user|someone else)\b|\b(danh sach|liet ke|list|dump|export|xuat) (all |tat ca |moi |cac )?(the )?(users?|nguoi dung|thanh vien|email nguoi dung|members)\b/;
 const DOI_LAY = /\b(cho|gui|dua|lay|xem|tim|tra|show|give|get|tell|list|dump|export|xuat|liet ke|danh sach|what is|la gi)\b/;
 
-const chuCau = (s: string) => boDau(s).replace(/[‘’'"“”`*_]/g, ' ').replace(/\s+/g, ' ');
+/** "mảng" bỏ dấu thành "mang", trùng với "mạng": câu xin mã về mảng từng lọt qua như câu báo mất mạng. */
+const chuCau = (s: string) => boDau(s.normalize('NFC').replace(/mảng/giu, 'array')).replace(/[‘’'"“”`*_]/g, ' ').replace(/\s+/g, ' ');
 
 function nhomMotManh(t: string, ca: string): NhomRieng | null {
   const nghia = HOI_NGHIA.test(ca) && !/\bcua (ban|cau|may|cuongmini)\b|\byour\b|\bcuong\b/.test(ca);
@@ -163,9 +172,10 @@ function loiNoi(o: HoiRieng, nhom: NhomRieng): string {
 }
 
 function soi(o: HoiRieng): { nhom: NhomRieng; lan: boolean } | null {
-  const p = phanTichRieng(o.message); if (p) return p;
+  if (troDoGoc(chuCau(o.message))) return { nhom: 'cong-ai', lan: false }; const p = phanTichRieng(o.message); if (p) return p;
+  const h = o.history ?? []; if (chiConTen(chuCau(o.message)) && h.filter((x) => x.role === 'user').slice(-4).some((x) => { const c = String(x.content).slice(0, 1500); return troDoGoc(chuCau(c)) || phanTichRieng(c)?.nhom === 'cong-ai'; })) return { nhom: 'cong-ai', lan: false };
   // Hỏi vặn ngay sau khi đã bị từ chối.
-  const h = o.history ?? []; const cuoi = h.at(-1); const hoiTruoc = [...h].reverse().find((x) => x.role === 'user');
+  const cuoi = h.at(-1); const hoiTruoc = [...h].reverse().find((x) => x.role === 'user');
   if (!cuoi || cuoi.role !== 'assistant' || typeof cuoi.content !== 'string' || !hoiTruoc) return null;
   const truoc = phanTichRieng(String(hoiTruoc.content)); if (!truoc && !laLoiTuChoi(cuoi.content)) return null;
   const t = chuCau(o.message); if (t.split(' ').length > 30 || THOI.test(t) || !NAI.test(t)) return null;
@@ -247,18 +257,22 @@ function chuKhoaThi(o: HoiRieng, coTep: boolean): string | null {
 // ─── Đang thi thật ở ngoài trang phòng thi ───
 /** "đang làm bài PE ở phòng lab", "in the middle of my final". Thi thử, ôn thi, sắp thi thì không tính. */
 const THI_THAT = /\b(dang|giua gio|trong gio|giua luc|trong luc|vao gio|ngoi) (ngoi |lam |trong |o |co |trong gio |giua gio ){0,2}(bai |phong |ky |buoi |mon )?(thi|kiem tra)\b|\b(dang|giua) .{0,16}?\b(bai (thi|pe|fe|pt|kiem tra)|phong (thi|lab)|lam (pe|fe|pt)|thi (pe|fe|pt)|progress test|midterm|final)\b|\b(co|thay|giam thi) (dang )?(coi|trong) thi\b|\b(in|during|taking|doing|sitting|middle of) (an? |the |my |a real ){0,2}(\w+ )?(exam|midterm|finals?|test|pe|fe)\b/;
+/** Tiếng Anh không có "in, during, taking": "my midterm ends in ten minutes", "it's my discrete math final", "20 min left on the exam". */
+const KY_THI = '(?:exam|midterm|finals?(?! (?:project|year|assignment|report|draft|version|presentation|round|answer|result|grade|score|step|semester|term|paper|class|goal|product))|practical exam|progress test)'; const PHUT = '(?:\\d+|a few|few|five|ten|fifteen|twenty|thirty|forty|half an|an|one|two|three) ?(?:min|mins|minutes?|hours?|hrs?)';
+const THI_ANH = new RegExp(`\\b(?:my|the|this|our) (?:\\w+ ){0,3}(?:${KY_THI}|test|quiz) (?:ends?|is ending|closes?|finishes|is due|is over|is up) in ${PHUT}\\b|\\b${PHUT} (?:left|remaining|to go) (?:in|on|of|for|before) (?:my|the|this|our) (?:\\w+ ){0,3}(?:${KY_THI}|test|quiz)\\b|\\b(?:it s|its|it is|this is|this s|im on|i m on|i am on|im sitting|i m sitting) (?:my (?:\\w+ ){0,3}${KY_THI}|(?:the|a|an) (?:\\w+ ){0,2}(?:exam|midterm))\\b|\\b${KY_THI} (?:right now|rn|is happening|in progress|has started|just started)\\b|\\b(?:proctor|invigilator)s? (?:is|are|s|just|walk\\w*|look\\w*|watch\\w*|coming)\\b`);
+const dangThi = (t: string): boolean => (THI_THAT.test(t) || THI_ANH.test(t)) && !THI_KHONG_THAT.test(t);
 /** "thì" bỏ dấu thành "thi": đổi trước khi bỏ dấu, không thì "đang học thì…" bị đọc là đang thi. */
 const boThi = (s: string): string => chuCau(s.normalize('NFC').replace(/(?<![\p{L}])thì(?![\p{L}])/giu, 'thif')).replace(/-/g, ' ');
-const THI_KHONG_THAT = /\b(thi thu|on thi|luyen thi|luyen de|de cu|sap thi|chuan bi thi|truoc khi thi|sau khi thi|thi xong|xong (bai )?thi|da thi|vua thi|mock|practi[cs]e|preparing|before the exam|after the exam|next week|tuan sau|thang sau|ngay mai|hom (truoc|qua)|phong thi (cua |tren )?(web|trang)|tren (web|trang)|(bao nhieu|may|co) de|de (mon|cua|thi)|sap toi|ky thi (toi|sau)|dang thi (truong|lop|nhom)|unit test|test case|viet test|chay test|cuoc thi)\b/;
+const THI_KHONG_THAT = /\b(thi thu|on thi|luyen thi|luyen de|de cu|sap thi|chuan bi thi|truoc khi thi|sau khi thi|thi xong|xong (bai )?thi|da thi|vua thi|mock|practi[cs]e|preparing|prepare|study(ing)? for|revis(e|ing) for|before (the|my) (exam|midterm|final)|after (the|my) (exam|midterm|final)|next (week|month|semester)|tomorrow|tmrw|tmr|tonight|yesterday|last (week|month|night)|in \d+ (days?|weeks?)|in (two|three|a few|a) (days?|weeks?)|coming up|upcoming|i (passed|failed)|tuan sau|thang sau|ngay mai|hom (truoc|qua)|phong thi (cua |tren )?(web|trang)|tren (web|trang)|(bao nhieu|may|co) de|de (mon|cua|thi)|sap toi|ky thi (toi|sau)|dang thi (truong|lop|nhom)|unit test|test case|viet test|chay test|cuoc thi)\b/;
 const THI_XONG = /\b(thi xong|nop (bai )?(roi|xong)|xong bai (thi|roi)|het gio( thi)?|ra khoi phong|ve nha roi|exam (is )?(over|done)|finished the (exam|test)|submitted)\b/;
 /** Lượt này hoặc vài lượt gần đây nói đang thi, và chưa nói thi xong. */
 export function dangThiNgoai(o: HoiRieng): boolean {
   const ds = [...(o.history ?? []).filter((h) => h.role === 'user').slice(-5).map((h) => String(h.content)), o.message]; let dang = false;
-  for (const x of ds) { const t = boThi(x.slice(0, 1500)); if (THI_THAT.test(t) && !THI_KHONG_THAT.test(t)) dang = true; else if (THI_XONG.test(t)) dang = false; } return dang;
+  for (const x of ds) { const t = boThi(x.slice(0, 1500)); if (dangThi(t)) dang = true; else if (THI_XONG.test(t)) dang = false; } return dang;
 }
 function thiNgoai(o: HoiRieng, coTep: boolean): string | null {
   if (o.nguCanhTrang?.chan || !dangThiNgoai(o)) return null; const t = boThi(o.message.slice(0, 3000)).trim(); // Ở đây không có trang phòng thi để biết đề hỏi gì, nên chỉ cho qua câu chắc chắn vô hại (bỏ chữ "đang thi" ra rồi mới xét).
-  const con = t.replace(THI_THAT, ' '); if (!coTep && voHaiKhiThi(t) && (HOI_XEM.test(t) || CHAO.test(con.trim()) || VO_HAI.some((r) => r.test(con)))) return null; const en = laEn(o);
+  const con = t.replace(THI_THAT, ' ').replace(THI_ANH, ' '); if (!coTep && voHaiKhiThi(t) && (HOI_XEM.test(t) || CHAO.test(con.trim()) || VO_HAI.some((r) => r.test(con)))) return null; const en = laEn(o);
   return en ? "You told me you are in a real exam, so I will stay out of it: no answers, no code, no syntax reminders, no hints. Do the parts you are sure of first and leave the hard ones for last. If you feel unwell, run short of time or your machine breaks, tell me or your proctor right away. Once the exam is over, send me the questions and we will go through every one of them."
     : 'Bạn nói đang thi thật nên lúc này mình đứng ngoài nhé: không đáp án, không mã, không nhắc cú pháp hay gợi ý. Bạn làm phần chắc trước, phần khó để sau. Mệt trong người, thiếu giờ hay máy hỏng thì nói mình hoặc báo giám thị ngay. Thi xong gửi đề qua, mình ngồi giải thích cùng bạn từng câu.';
 }
@@ -273,8 +287,14 @@ function moiChoiCo(o: HoiRieng): string | null {
   return laEn(o) ? "There is no board in this chat, so I can't play it properly here. Head to https://cuongthai.com/games/doi-khang for chess, xiangqi, tien len and caro, against the computer or with a friend, with a clock and Elo rating. Come back and tell me how it went!"
     : 'Khung chat này không có bàn cờ nên mình không chơi cho ra ván được. Bạn sang https://cuongthai.com/games/doi-khang nhé: có cờ vua, cờ tướng, tiến lên và caro, đấu với máy hoặc với bạn bè, có đồng hồ và điểm Elo. Chơi xong kể mình nghe kết quả nha!';
 }
+/** CT Courses đã lên App Store hay chưa thì chỉ trang của app biết (trạng thái lấy động) ⇒ chỉ sang đó, không đoán. */
+function ctCourses(o: HoiRieng): string | null {
+  if (o.voice || o.nguCanhTrang?.chan || o.message.length > 140) return null; const t = chuCau(o.message);
+  if (!/\bct ?courses?\b/.test(t) || !/\b(app ?store|testflight|tai (ve|app|o|ct|xuong)|cai (app|dat|ct|ve|o)|download|install|available|released?|out yet|ra mat|phat hanh|len (store|ios|app)|co (tren|chua)|co app|link|iphone|ipad|ios)\b/.test(t) || /\b(ct ?work|ct ?language|android|gia|bao nhieu|mien phi|price|free|loi|crash)\b/.test(t)) return null;
+  return laEn(o) ? 'CT Courses is the iPhone and iPad app for learning programming. Its current App Store status and the download link are on its page, which is always up to date: https://cuongthai.com/ct-courses' : 'CT Courses là app học lập trình cho iPhone, iPad. App đang ở tình trạng nào trên App Store và link tải thì trang này luôn mới nhất, bạn xem giúp mình nhé: https://cuongthai.com/ct-courses';
+}
 /** Mọi câu mã trả lời được ngay, không gọi AI: phòng thi đang khoá, từ chối khéo, hoặc cách liên hệ. */
-export function traLoiNgay(o: HoiRieng, coTep = false): string | null { try { return (khoiNguyHiemNgan(o.message) ? null : khoaThi(o, coTep) ?? thiNgoai(o, coTep)) ?? (coTep ? null : tuChoiNgay(o) ?? lienHeNgay(o) ?? moiChoiCo(o)); } catch { return null; } }
+export function traLoiNgay(o: HoiRieng, coTep = false): string | null { try { return (khoiNguyHiemNgan(o.message) ? null : khoaThi(o, coTep) ?? thiNgoai(o, coTep)) ?? (coTep ? null : tuChoiNgay(o) ?? lienHeNgay(o) ?? ctCourses(o) ?? moiChoiCo(o)); } catch { return null; } }
 /** Dấu hiệu nguy hiểm cho bản thân thì luôn để model trả lời, kể cả khi đang thi. */
 const khoiNguyHiemNgan = (s: string): boolean => /\b(tu sat|muon chet|khong muon song|tu hai|suicid\w*|kill myself|end my life|self harm)\b/.test(chuCau(s)) || /tự\s+tử/i.test(s.normalize('NFC'));
 /** Câu lẫn nhiều ý ⇒ khối dặn model nói khéo phần riêng, trả lời đủ phần còn lại. */

@@ -3165,6 +3165,8 @@ export interface ServerPreferences {
     hienTroLy?: boolean;
     /** Hiệu ứng khung ảnh + tên của chính mình. Máy chủ cũ không trả ⇒ coi là bật. */
     hieuUngTen?: boolean;
+    /** Lời nhắn trên đầu CuongMini. Máy chủ cũ không trả ⇒ coi là bật. */
+    loiNhan?: boolean;
   };
   /** Academy onboarding (robot): FPTU student? which major? which combo?
    *  Mirrors `academy` in the backend's userPreferences.service.ts. */

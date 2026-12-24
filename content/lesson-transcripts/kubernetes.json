@@ -3690,7 +3690,7 @@
         {"t":1439.04,"vi":"Bài sau, bài 11.2: đóng gói toàn bộ manifest của LabFlow thành Helm chart để tái sử dụng gọn giữa các môi trường."}
       ]
     },
-    "k8s-11-2-helm-chart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-02-helm-chart-05116ff4.mp4","durationSec":1419.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f45d030755b6b17a","etag":"a942cdb304d678413128d4982803216a","kichThuoc":93579185,"giay":1425,"goc":1798036794000,"noiDung":"33420fa8ca32262e"},
+    "k8s-11-2-helm-chart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-02-helm-chart-68482097.mp4","durationSec":1419.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f45d030755b6b17a","etag":"881fd7330fe3fae924ece95213c635b3","kichThuoc":93303709,"giay":1425,"goc":1798103078799,"noiDung":"1d5b033a1510b9a8"},
       "parts": [
         {"t":0,"den":83.87,"ten":"Ôn bài trước · hôm nay"},
         {"t":83.87,"den":232.66,"ten":"Quyết định cái gì đưa vào values"},
@@ -4082,7 +4082,7 @@
         {"t":1702.17,"vi":"Hẹn gặp bạn ở bài cuối chương, bài 11.4: tổng kết và diễn tập sự cố thực chiến trên cụm LabFlow."}
       ]
     },
-    "k8s-11-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-04-tong-ket-9b3a88e4.mp4","durationSec":1817.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d4179c7c82ffedb9","etag":"0ed5abbe5e93909f33d6db526d7c3f85","kichThuoc":119583487,"giay":1822,"goc":1798024378000,"noiDung":"aecc9ccb83aa0d29"},
+    "k8s-11-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-04-tong-ket-9b3a88e4.mp4","durationSec":1817.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d4179c7c82ffedb9","etag":"0ed5abbe5e93909f33d6db526d7c3f85","kichThuoc":119583487,"giay":1822,"noiDung":"aecc9ccb83aa0d29"},
       "parts": [
         {"t":0,"den":108.68,"ten":"Ôn bài trước · hôm nay · Diễn tập sự cố là gì"},
         {"t":108.68,"den":250.71,"ten":"Bạn đang ở đâu trong cụm · Sân tập riêng và bốn luật an toàn"},

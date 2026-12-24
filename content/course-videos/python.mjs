@@ -26,5 +26,10 @@ export default {
     'py-3-4-iterator-generator': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-04-iterator-generator-ea7fe384.mp4' }, defaultVideoTrack: 'VI' },
     'py-3-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-05-lab-fc01fc31.mp4' }, defaultVideoTrack: 'VI' },
     'py-4-1-class-co-ban': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/04-huong-doi-tuong/04-01-class-co-ban-0e408095.mp4' }, defaultVideoTrack: 'VI' },
+    'py-4-2-ke-thua': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/04-huong-doi-tuong/04-02-ke-thua-a4126cb9.mp4' }, defaultVideoTrack: 'VI' },
+    'py-4-3-dataclass': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/04-huong-doi-tuong/04-03-dataclass-bad3e014.mp4' }, defaultVideoTrack: 'VI' },
+    'py-4-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/04-huong-doi-tuong/04-06-lab-vong-doi-75636989.mp4' }, defaultVideoTrack: 'VI' },
+    'py-5-1-exception': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-01-exception-3ea10fc3.mp4' }, defaultVideoTrack: 'VI' },
+    'py-5-2-context-manager': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-02-context-manager-26d326e1.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

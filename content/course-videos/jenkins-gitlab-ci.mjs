@@ -67,5 +67,6 @@ export default {
     'jgc-9-5-nen-ci-khac': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/09-port-mot-pipeline-qua-ba-nen/09-05-nen-ci-khac-e38ddb9a.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-8-4-bao-mat-gitlab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/08-phat-hanh-voi-gitlab/08-04-bao-mat-gitlab-16bcf8f7.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-9-1-ban-goc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/09-port-mot-pipeline-qua-ba-nen/09-01-ban-goc-b58433ce.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-8-5-gitlab-khac': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/08-phat-hanh-voi-gitlab/08-05-gitlab-khac-51cd9a15.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

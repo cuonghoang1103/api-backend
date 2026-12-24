@@ -32,5 +32,6 @@ export default {
     'fde-0-8-bat-dau-nghe-fde': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-01-bat-dau-nghe-fde-c4a60c7e.mp4' }, defaultVideoTrack: 'VI' },
     'fde-2-6-noi-chuyen-kho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-06-noi-chuyen-kho-fe8cc01e.mp4' }, defaultVideoTrack: 'VI' },
     'fde-2-7-lab-chot-pham-vi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-07-lab-chot-pham-vi-4b661f11.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-3-1-vao-csdl-an-toan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-01-vao-csdl-an-toan-b9e3a172.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -24,7 +24,7 @@ export default {
     'jvc-5-1-exception-chuyen-sau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/05-exceptions-i-o-and-nio/05-01-exception-chuyen-sau-7388c963.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-5-3-nio-selector': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/05-exceptions-i-o-and-nio/05-03-nio-selector-79aeb410.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-6-1-lambda-ben-trong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/06-lambdas-and-streams-from-the-inside/06-01-lambda-ben-trong-a62f5abe.mp4' }, defaultVideoTrack: 'VI'},
-    'jvc-6-2-stream-ben-trong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/06-lambdas-and-streams-from-the-inside/06-02-stream-ben-trong-ca990e03.mp4' }, defaultVideoTrack: 'VI'},
+    'jvc-6-2-stream-ben-trong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/06-lambdas-and-streams-from-the-inside/06-02-stream-ben-trong-5d3a079c.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-7-2-jpms-module': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/07-java-8-to-27-versions-modules-and-upgrad/07-02-jpms-module-7ab5f8d9.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-8-2-jmm-happens-before': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/08-concurrency-1-threads-the-memory-model-a/08-02-jmm-happens-before-1e92e933.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-8-3-synchronized-ben-trong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/08-concurrency-1-threads-the-memory-model-a/08-03-synchronized-ben-trong-326d1f8d.mp4' }, defaultVideoTrack: 'VI'},

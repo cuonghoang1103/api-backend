@@ -475,7 +475,7 @@ export default function SoDoHoc({
             {chang.map((c) => (
               <button key={c.id} type="button" lang={nguCua(c.ten, lang)} className={c.id === changDang ? s.doanDang : undefined} title={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong}`} aria-label={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong}\u00a0${donVi(c.tong)}`}
                 onClick={() => moVaToi(c.id, `[data-chang="${c.id}"] .${CSS.escape(s.chuong)}`)}>
-                <i><u style={{ width: `${c.tong ? (100 * c.xong) / c.tong : 0}%` }} /></i>{c.so}
+                <i><u style={{ width: `${c.tong ? (100 * c.xong) / c.tong : 0}%` }} /></i>{c.so ?? '–'}
               </button>
             ))}
           </nav>

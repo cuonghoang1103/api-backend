@@ -28,6 +28,7 @@ import SoDoKhoa from '@/components/courses/so-do/SoDoKhoa';
 import { ThuVienTaiLieu, type TepKhoa } from '@/components/courses/tai-lieu/TaiLieuKhoa';
 import { useLopHtml } from '@/hooks/useLopHtml';
 import { boBaiCongCu, laBaiCongCu } from '@/lib/boCongCu';
+import { demBai } from '@/lib/danhSoChuong';
 import { CHU_HOC_V2, giaiMa, type NgonNgu } from './chuHocV2';
 import { ThanhTrenHocV2 } from './ThanhTrenHocV2';
 import { MucLucHocV2 } from './MucLucHocV2';
@@ -380,7 +381,7 @@ export default function TrangHocV2({
     () => flatLessons.filter((f) => !laBaiCongCu(f.lesson) && isCompleted(f.lesson.id)).length,
     [flatLessons, isCompleted],
   );
-  const tongBai = flatLessons.filter((f) => !laBaiCongCu(f.lesson)).length || course.totalLessons || 0;
+  const tongBai = demBai(flatLessons.map((f) => f.lesson)) || course.totalLessons || 0;
 
   const yeuCauSoDo = useMemo(
     () =>

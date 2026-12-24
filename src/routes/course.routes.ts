@@ -564,7 +564,7 @@ async function serializeCourse(
       description: section.description,
       sortOrder: section.sortOrder,
       isLocked: section.isLocked,
-      lessonCount: section.lessons.length,
+      lessonCount: section.lessons.filter((l) => !laBaiKhongTinh(l.lessonType)).length,
       totalDurationSeconds: tongThoiLuong(section.lessons).giay,
       createdAt: section.createdAt,
       updatedAt: section.updatedAt,

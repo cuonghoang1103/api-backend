@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá học — hai "Chapter 10", mục lục 188 bài mà trong bài ghi 189 (SOCHUONG2412)
+- **Triệu chứng:** FER202 có "Progress Test 1" mang số Chapter 10 đứng trước Chapter 9, rồi lại có Chapter 10 thật; cột trái ghi 18/188 bài, trong bài ghi "Lesson 78 of 189".
+- **Nguyên nhân:** `MucLucHocV2.tsx` cho mục không ghi số trong tên lấy số theo vị trí (`so ?? idx + 1`), nên trùng số chương thật. Tổng 188 đã bỏ bài "Bộ công cụ", còn `NoiDungBaiV2.tsx` đếm cả bài đó. Mỗi trang (trang học, trang khoá, sơ đồ) đánh số một kiểu.
+- **Cách sửa:** một tệp `frontend/src/lib/danhSoChuong.ts` cho cả ba nơi: chỉ tin số ghi trong tên, bài kiểm tra mang nhãn "Kiểm tra" và không có số, bài công cụ không có vị trí. 157 môn Academy có hai bộ chương cùng đếm từ 1: bộ sau mang nhãn "Học thêm". Máy chủ trả `lessonCount` cũng bỏ bài công cụ. Không đổi slug.
+- **Ảnh hưởng:** đo trên web 24/12: 465 trong 671 khoá trùng số chương ở trang học, 144 khoá lệch một bài.
+- **Bài học:** số thứ tự suy từ vị trí mà đứng cạnh số ghi trong tên thì sớm muộn cũng trùng; một con số hiện ở nhiều nơi phải ra từ một hàm. `scripts/courses-ra-so-chuong.mjs` rà lại được, thêm `--web` để đo web đang chạy.
+
 ### 24/12/2026 — Code Lab — gợi ý hiện nguyên chữ `<code>` (GOIYMA2412)
 - **Triệu chứng:** khoảng 1.100 gợi ý ở tám bộ đề (Node.js, DSA, Python, PostgreSQL, RAG, FDE…) và 67 dòng ràng buộc in cả thẻ `<code>` ra màn hình.
 - **Nguyên nhân:** `ProblemCard.tsx` và `TrangBaiClient.tsx` in gợi ý như chữ thường, trong khi người soạn viết theo kiểu HTML như phần đề.

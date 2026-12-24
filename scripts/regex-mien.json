@@ -383,6 +383,9 @@
   "src/services/exam/loaiDe.ts": [
    "/[–—:]\\s*([^–—:]*[A-Za-zÀ-ỹ][^–—]*)$/",
    "/\\([^)]*\\)/g"
+  ],
+  "src/services/search/khoCongKhai.ts": [
+   "/<[^>]+>/g"
   ]
  },
  "Trang và nguồn tin ngoài do máy chủ hoặc admin chọn, đã có trần số byte tải về": {

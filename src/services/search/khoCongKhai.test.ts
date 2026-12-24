@@ -6,7 +6,7 @@ process.env.STORAGE_SANDBOX ??= '1'; process.env.JWT_SECRET ??= 'gia-gia-gia-gia
 globalThis.fetch = (async (u: unknown) => { throw new Error(`Test không được ra mạng: ${String(u)}`); }) as typeof fetch;
 const { prisma } = await import('../../config/database.js'); (await import('../course/cheDoQuyen.js')).giuMacDinhChoTest();
 
-const BI_MAT = 'BIMATCUANGUOIKHAC'; const DAP_AN = 'DAPANCAUBAY'; const RIENG = ['maker_kb', 'personal_bio', 'contact', 'education', 'policy', 'custom', 'loai-moi-chua-khai', 'FAQ', 'khoa-hoc '];
+const BI_MAT = 'BIMATCUANGUOIKHAC'; const DAP_AN = 'DAPANCAUBAY'; const RIENG = ['maker_kb', 'personal_bio', 'contact', 'education', 'policy', 'custom', 'pricing', 'service', 'loai-moi-chua-khai', 'FAQ', 'khoa-hoc '];
 const than = 'Vong lap for chay tung phan tu cua mang va in ra man hinh cho nguoi hoc xem ket qua tung buoc mot. ';
 const mau = (documentType: string, content: string, lessonId?: number) => ({ id: 0, content, documentId: 'X', documentType, metadata: lessonId ? { lessonId } : {}, embedding: null, document_id: 'X', document_type: documentType });
 const KHO = [
@@ -29,7 +29,7 @@ const vec = async () => [Array.from({ length: 384 }, () => 0.05)];
 test('loại lạ, loại riêng, kiểu dữ liệu lạ đều rơi về danh sách công khai', () => {
   for (const x of [...RIENG, undefined, null, '', 5, ['maker_kb'], { in: ['maker_kb'] }, '%']) assert.deepEqual(loaiDuocTim(x), [...LOAI_CONG_KHAI]);
   for (const x of LOAI_CONG_KHAI) assert.deepEqual(loaiDuocTim(x), [x]);
-  for (const x of RIENG) assert.ok(!LOAI_CONG_KHAI.includes(x));
+  for (const x of RIENG) assert.ok(!LOAI_CONG_KHAI.includes(x)); assert.deepEqual([...LOAI_CONG_KHAI].sort(), ['blog', 'faq', 'khoa-hoc', 'projects', 'skills'], 'thêm loại công khai phải có người soát nội dung trước');
   assert.deepEqual([soMau(1e6), soMau(-1), soMau('abc'), soMau(3), soMau(undefined)], [10, 5, 5, 3, 5]);
 });
 

@@ -75,8 +75,15 @@ test('không quảng cáo "Pro mở khoá" khi mọi khoá đang miễn phí; ad
   assert.doesNotMatch(await kienThucDayDu({ nguon: { ...NGUON, proMoThemKhoa: async () => { throw new Error('db'); } } }), /Quyền học lúc này/);
 });
 
+test('hỏi mua Pro ở đâu rẻ hơn: có đủ hai mức giá và chỗ xem, dặn không bình luận; app iOS không nhận mục này', async () => {
+  for (const c of ['mua pro ở đâu rẻ hơn', 'mua đâu rẻ hơn vậy', 'mua trên web hay trong app thì hơn']) {
+    const p = await dungPromptLuot({ message: c } as never, { nguon: NGUON as never }); assert.match(p, /\[mua-dau-re\]/, c); assert.match(p, /99\.000 ₫ cho 1 tháng/, c); assert.match(p, /399\.000 ₫\/năm/, c); assert.match(p, /Không khuyên mua ở đâu/, c);
+    assert.doesNotMatch(await dungPromptLuot({ message: c, appIos: true } as never, { nguon: NGUON as never }), /399\.000|99\.000/, c);
+  }
+});
+
 test('app iOS: không mục nào có giá, cách mua, trang /pro', () => {
-  for (const c of ['pro bao nhiêu tiền', 'mua pro thế nào', 'mã giảm giá', 'chuyển khoản rồi mà chưa lên pro', 'học có mất tiền không', 'hết lượt cuongmini', 'cài cuongmini cli', 'app iphone', ...TINH_CACH.map((t) => t.tu[0]!)]) assert.doesNotMatch(khoiHoiDap(c, { boGia: true }), /₫|cuongthai\.com\/(pro|shop|wallet|my-orders|language\/app\/pro)\b|PayOS|chuyển khoản/, c);
+  for (const c of ['pro bao nhiêu tiền', 'mua đâu rẻ hơn', 'mua pro thế nào', 'mã giảm giá', 'chuyển khoản rồi mà chưa lên pro', 'học có mất tiền không', 'hết lượt cuongmini', 'cài cuongmini cli', 'app iphone', ...TINH_CACH.map((t) => t.tu[0]!)]) assert.doesNotMatch(khoiHoiDap(c, { boGia: true }), /₫|cuongthai\.com\/(pro|shop|wallet|my-orders|language\/app\/pro)\b|PayOS|chuyển khoản/, c);
 });
 
 test('bài tập thì gợi ý từng bậc, đang thi thì không giúp đáp án', () => {

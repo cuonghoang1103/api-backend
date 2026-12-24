@@ -10,9 +10,10 @@ import { COT_QUYEN, hieuLucKhoa } from '../course/cheDoQuyen.js';
 import { baiHocThuCuaKhoa } from '../course/hocThu.js';
 import { coQuyenHocKhoa } from '../course/quyenNoiDung.js';
 
+/* `pricing`, `service` cố ý KHÔNG có mặt: giá Pro đọc từ bảng gói đang bán, còn trang nhận dự án không niêm yết giá. Tài liệu cũ hai loại đó chỉ có thể nói lệch. */
 /** Bài học của các môn; từng mẩu còn phải qua `locMauBaiHoc`. */
 export const LOAI_BAI_HOC = 'khoa-hoc';
-export const LOAI_CONG_KHAI: readonly string[] = [LOAI_BAI_HOC, 'faq', 'blog', 'service', 'projects', 'skills', 'pricing'];
+export const LOAI_CONG_KHAI: readonly string[] = [LOAI_BAI_HOC, 'faq', 'blog', 'projects', 'skills'];
 
 /** Loại được phép tìm. Người dùng gửi loại không công khai (hoặc không phải chuỗi) ⇒ coi như không gửi. */
 export const loaiDuocTim = (yeuCau: unknown): string[] => (typeof yeuCau === 'string' && LOAI_CONG_KHAI.includes(yeuCau) ? [yeuCau] : [...LOAI_CONG_KHAI]);

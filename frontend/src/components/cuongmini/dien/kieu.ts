@@ -6,7 +6,7 @@
  */
 export type TenMat = 'nghi' | 'to' | 'lim' | 'cui' | 'nham' | 'cuoi' | 'vui' | 'ngac' | 'thuong' | 'quyet' | 'nheo' | 'ngo' | 'ngu' | 'tapTrung' | 'lo' | 'nho' | 'doi';
 export type TenMieng = 'khong' | 'cuoi' | 'to' | 'o' | 'a' | 'e' | 'm' | 'lech' | 'buon' | 'mimLech';
-export type TenNguc = 'dau' | 'hoi' | 'than' | 'dung' | 'tim' | 'song' | 'cham' | 'loi' | 'tat' | 'trang' | 'pin';
+export type TenNguc = 'dau' | 'hoi' | 'than' | 'dung' | 'tim' | 'song' | 'cham' | 'loi' | 'tat' | 'trang' | 'pin' | 'sao' | 'mua' | 'lan';
 export type TenVat = 'bang' | 'but' | 'coLe' | 'denPin' | 'coc' | 'ngon' | 'bongDen' | 'sach' | 'vo' | 'taiNghe';
 export type TenHat = 'pixel' | 'sao' | 'tia' | 'hoi';
 
@@ -15,7 +15,7 @@ export interface DoiKenh {
   /** thân: dời, nghiêng quanh chân (độ), nhún (1 = đứng thường, 0,9 = lùn xuống) */ x?: number; y?: number; r?: number; s?: number;
   /** đầu so với thân: dời, nghiêng, giãn, quay mặt (-1 trái, 1 phải) */ hx?: number; hy?: number; hr?: number; hs?: number; q?: number;
   /** mắt: hình, hướng nhìn, long lanh */ mat?: TenMat | [TenMat, TenMat]; lx?: number; ly?: number; lap?: number;
-  mieng?: TenMieng; /** má hồng 0..1 */ ma?: number;
+  mieng?: TenMieng; /** má hồng 0..1 */ ma?: number; /** lông mày: hiện 0..1, nhích lên xuống (px), xoay (độ, dương = đầu trong nhướng lên). Mặt nghỉ không có lông mày */ may?: number; mayY?: number; mayR?: number;
   /** bàn tay [x, y], khuỷu cong (âm = gập vào trong), xoay cổ tay (độ) */ tT?: [number, number]; tP?: [number, number]; eT?: number; eP?: number; wT?: number; wP?: number; /** xoè bàn tay 0..1 */ moT?: number; moP?: number;
   /** bàn chân [x, y, xoay] */ cT?: [number, number, number]; cP?: [number, number, number];
   /** nét viết trên bảng, vở 0..1, luồng sáng đèn pin 0..1, trang sách đang lật 0..1 */ viet?: number; den?: number; lat?: number; /** ngồi bệt 0..1: hai bàn chân duỗi ra trước */ ngoi?: number;
@@ -26,7 +26,7 @@ export interface Moc { t: number; dai?: number; nay?: number; kieu?: 'loXo' | 'd
 export interface VatDien { ten: TenVat; tay: 'T' | 'P' | 'giua' | /** đi theo đầu; x, y theo khung hình */ 'dau' | /** nằm yên dưới đất, trước người */ 'san'; vao: number; /** bỏ trống = giữ tới hết */ ra?: number; x?: number; y?: number; r?: number; /** vẽ đè lên bàn tay */ truoc?: boolean; /** đồ hai tay giữ nhưng một tay sắp rời: đồ đi theo tay còn lại, x là quãng từ tay đó */ theo?: 'T' | 'P' }
 export interface HatDien { t: number; ten: TenHat; so: number; x: number; y: number; /** bay xa bao nhiêu px */ xa?: number; dai?: number }
 /** Biểu cảm mặt, ghép đè lên động tác bất kỳ: mắt, miệng, má thay hẳn; đầu và hướng nhìn cộng thêm. Màn hình ngực chỉ đổi khi động tác không dùng tới. */
-export interface NetMat { nhan: string; den: DoiKenh; nguc?: TenNguc }
+export interface NetMat { nhan: string; den: DoiKenh; nguc?: TenNguc; /** tiếng cảm thán hợp với nét này */ tieng?: string }
 export interface DongTac {
   ten: string; phien: 1; moTa: string; /** tổng thời gian (giây) */ dai: number;
   moc: Moc[]; /** bật khỏi đất: cao (px), dài (giây) */ nhay?: Array<{ t: number; cao: number; dai: number }>;
@@ -34,5 +34,5 @@ export interface DongTac {
   /** lặp đoạn này cho tới khi có lệnh khác */ lap?: [number, number];
   /** `nghi` = diễn xong về mặt nghỉ kiểu A; `giu` = đứng ở dáng cuối, chờ động tác khác */ ket: 'nghi' | 'giu';
   /** dáng tĩnh cho người bật giảm chuyển động */ tinh: DoiKenh; nhep?: boolean;
-  /** tay luôn khuất sau thân khi người đã xoay (đi, chạy) */ tayXa?: 'T' | 'P'; /** đi tới bao nhiêu đơn vị hình mỗi giây thì chân không trượt; nơi gọi dời cả người theo số này */ toc?: number; /** nhóm để tìm trong kho */ nhom?: string; /** nhịp nhạc (giây): màn hình ngực nảy theo khi không có tiếng thật */ nhip?: number;
+  /** tay luôn khuất sau thân khi người đã xoay (đi, chạy) */ tayXa?: 'T' | 'P'; /** đi tới bao nhiêu đơn vị hình mỗi giây thì chân không trượt; nơi gọi dời cả người theo số này */ toc?: number; /** tiếng cảm thán: [giây tiếng bật ra, tên trong kho tiếng]. Chỉ kêu ở lần diễn đầu, các vòng lặp sau im; nơi gọi có bật tiếng thì mới kêu */ tieng?: Array<[number, string]>; /** nhóm để tìm trong kho */ nhom?: string; /** nhịp nhạc (giây): màn hình ngực nảy theo khi không có tiếng thật */ nhip?: number;
 }

@@ -1,5 +1,6 @@
 /** Kho động tác: chỉ tải tệp nào được gọi tới. Thêm động tác = thêm một tệp JSON trong dongTac/ và một dòng ở đây. */
 import type { DongTac, NetMat } from './kieu';
+import type { KhoTieng } from './tieng';
 import { chuanBi, type DongTacSo } from './mayDien';
 
 const TAI = {
@@ -28,6 +29,7 @@ const TAI = {
   ngoiCaCao: () => import('./dongTac/ngoiCaCao.json'),
 } as const;
 export type TenNet = keyof typeof import('./netMat.json'); let netMat: Promise<Record<TenNet, NetMat>> | null = null;
+let khoTieng: Promise<KhoTieng> | null = null; export const layTieng = (): Promise<KhoTieng> => (khoTieng ??= import('./tiengNana.json').then((m) => ((m as { default?: unknown }).default ?? m) as unknown as KhoTieng));
 /** Ba mươi biểu cảm nằm chung một tệp nhỏ, tải một lần khi cần. */
 export const layNet = (ten: TenNet): Promise<NetMat> => (netMat ??= import('./netMat.json').then((m) => ((m as { default?: unknown }).default ?? m) as unknown as Record<TenNet, NetMat>)).then((k) => k[ten]);
 export type TenDongTac = keyof typeof TAI; export const TEN_DONG_TAC = Object.keys(TAI) as TenDongTac[];

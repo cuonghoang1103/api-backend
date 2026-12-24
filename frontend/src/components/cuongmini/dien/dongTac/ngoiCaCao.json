@@ -5,10 +5,11 @@
   "dai": 6.3,
   "ket": "giu",
   "nhom": "Nghỉ",
+  "tieng": [[4.5, "cuoiTit"]],
   "lap": [0.6, 6.3],
   "nguc": [[4.0, "tim"], [5.7, "dau"]],
   "vat": [{"ten": "coc", "tay": "giua", "vao": 0.18, "truoc": true}],
-  "hat": [{"t": 0.75, "ten": "hoi", "so": 3, "x": 84, "y": 109, "xa": 13, "dai": 1.5}, {"t": 4.6, "ten": "hoi", "so": 2, "x": 84, "y": 109, "xa": 13, "dai": 1.5}],
+  "hat": [{"t": 0.75, "ten": "hoi", "so": 3, "x": 84, "y": 117, "xa": 10, "dai": 1.3}, {"t": 4.6, "ten": "hoi", "so": 3, "x": 84, "y": 117, "xa": 10, "dai": 1.3}],
   "chop": [1.8, 5.66],
   "tinh": {"y": 6, "ngoi": 1, "tT": [63, 126], "tP": [105, 126], "eT": 1, "eP": 1, "hy": 2, "ly": 3, "mat": "cui"},
   "moc": [

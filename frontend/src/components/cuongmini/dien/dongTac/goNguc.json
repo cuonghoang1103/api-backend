@@ -5,6 +5,7 @@
   "dai": 5.0,
   "ket": "giu",
   "nhom": "Trò chuyện",
+  "tieng": [[1.34, "dangNghi"]],
   "lap": [1.1, 5.0],
   "nguc": [[0.12, "tat"], [0.56, "cham"]],
   "vat": [{"ten": "ngon", "tay": "P", "vao": 0.2, "r": -135}],

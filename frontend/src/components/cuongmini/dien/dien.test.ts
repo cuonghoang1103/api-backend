@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { it } from 'node:test';
 import { DANG_NGHI, DAY_TAY, KENH, MAT, NguoiDien, SO, TAM_TAY, choTay, chuanBi, dangTinh, duongHinh, duongTay, khopTay, loXo, mau } from './mayDien';
 import type { DongTac, NetMat } from './kieu';
+import { miengLuc, type KhoTieng } from './tieng';
 import { DANG, KICH_BAN, LAP, TRANG_THAI } from '../dang';
 import { DANG_CU, TRANG_THAI_CU, VIEC_CU, conCho, type Dong } from './doiChieu';
 
@@ -64,6 +65,12 @@ it('không mất gì của bản cũ: mọi dáng, việc, trạng thái cũ đ�
 it('CỬA CHẶN gỡ bản cũ: còn dáng cũ chưa có bản mới thì web phải vẫn dùng bản cũ', () => {
   const cho = conCho(); if (process.env.DIEN_DU) assert.deepEqual(cho, [], `còn ${cho.length} dáng cũ chưa có bản mới`); if (!cho.length) return; const goc = new URL('../../../', import.meta.url); assert.match(doc('../CuongMiniRobot.tsx'), /<RobotKhop /, 'bản cũ đã bị gỡ');
   const quet = (u: URL): string[] => readdirSync(u, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? (f.name === 'dien' || f.name === 'node_modules' ? [] : quet(new URL(`${encodeURIComponent(f.name)}/`, u))) : /\.tsx?$/.test(f.name) ? [decodeURIComponent(new URL(encodeURIComponent(f.name), u).pathname)] : [])); for (const f of quet(goc)) assert.ok(!/cuongmini\/dien\/DienVien|\.\/dien\/DienVien/.test(readFileSync(f, 'utf8')), `${f} đã dùng bản mới trong khi còn thiếu: ${cho.join(', ')}`);
+});
+it('tiếng cảm thán: tên nào khai cũng có trong kho, kêu xong trước khi động tác hết; miệng mở đúng lúc tiếng bật ra và khép khi hết tiếng', () => {
+  const kho = JSON.parse(doc('./tiengNana.json')) as KhoTieng; const net = JSON.parse(doc('./netMat.json')) as Record<string, NetMat>; for (const [k, n] of Object.entries(net)) if (n.tieng) assert.ok(kho[n.tieng], k);
+  for (const d of DS) for (const [t, ten] of d.tieng ?? []) { assert.ok(kho[ten]?.length, `${d.ten} ${ten}`); assert.ok(t >= 0.25, `${d.ten}: phải hẹn trước được 0,25 giây`); for (const m of kho[ten]) assert.ok(d.lap || t + m.dai - m.dau < d.dai + 0.2, `${d.ten} ${ten}`); }
+  for (const [ten, ds] of Object.entries(kho)) for (const m of ds) { const het = m.bien.length * 0.04; assert.equal(miengLuc(m, m.dau - 0.07).vao, 0, ten); assert.equal(miengLuc(m, het + 0.13).vao, 0, ten); let mo = 0; for (let t = m.dau; t < m.dau + 0.16; t += 0.01) mo = Math.max(mo, miengLuc(m, t).mo * miengLuc(m, t).vao); assert.ok(m.am[0] === 'm' ? mo > 0.08 : mo > 0.25, `${ten} mở chậm ${mo.toFixed(2)}`); assert.ok(het <= m.dai + 0.04, ten); }
+  const c = doc('./DienVien.tsx'); assert.match(c, /coTieng = false/); assert.match(c, /return \(\) => \{ giam\(\); dung\(\); imT\(\);/); /* rời trang là im */
 });
 it('lặp không giật: hết vòng này sang vòng kia liền mạch', () => { for (const d of DS.filter((x) => x.lap)) { const s = chuanBi(d); const [a, b] = d.lap!; for (const t of [b, b + (b - a), b + 7 * (b - a)]) { const x = mau(s, t - BUOC); const g = mau(s, t); const y = mau(s, t + BUOC); for (let i = 0; i < x.length; i += 1) if (!/^lat|^viet/.test(KENH[i])) assert.ok(Math.abs(y[i] - 2 * g[i] + x[i]) < (/^c[TP]/.test(KENH[i]) ? 3.4 : 1.2), `${d.ten} ${KENH[i]} ${t}`); } const v1 = mau(s, a + 1.3 + (b - a)); const v5 = mau(s, a + 1.3 + 5 * (b - a)); for (let i = 0; i < v1.length; i += 1) assert.ok(Math.abs(v1[i] - v5[i]) < 0.4, `${d.ten} ${KENH[i]}`); } });
 it('nối giữa chừng: chuyển ở bất cứ lúc nào, vị trí và vận tốc đều liền', () => {

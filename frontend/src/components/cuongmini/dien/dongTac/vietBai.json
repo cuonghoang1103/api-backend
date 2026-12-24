@@ -5,6 +5,7 @@
   "dai": 7.0,
   "ket": "giu",
   "nhom": "Học",
+  "tieng": [[6.0, "tuHao"]],
   "lap": [0.8, 7.0],
   "vat": [{"ten": "vo", "tay": "san", "vao": 0.26, "x": 88, "y": 150}, {"ten": "but", "tay": "P", "vao": 0.3}],
   "chop": [1.72, 3.7, 4.7],

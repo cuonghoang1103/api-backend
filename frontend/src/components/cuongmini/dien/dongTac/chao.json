@@ -5,6 +5,7 @@
   "dai": 3.0,
   "ket": "nghi",
   "nhom": "Gặp gỡ",
+  "tieng": [[0.4, "chao"]],
   "nguc": [[0.3, "tim"], [1.95, "dau"]],
   "chop": [1.82],
   "tinh": {"moP": 1, "tP": [151, 79], "hr": -5, "mat": "cuoi", "mieng": "cuoi"},

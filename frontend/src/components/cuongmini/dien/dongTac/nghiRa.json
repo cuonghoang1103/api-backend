@@ -5,6 +5,7 @@
   "dai": 2.1,
   "ket": "nghi",
   "nhom": "Trò chuyện",
+  "tieng": [[0.3, "nghiRa"]],
   "nguc": [[0.24, "than"], [1.6, "dau"]],
   "vat": [{"ten": "ngon", "tay": "P", "vao": 0.22, "ra": 1.35, "r": -84}, {"ten": "bongDen", "tay": "dau", "vao": 0.26, "ra": 1.55, "x": 84, "y": 5}],
   "hat": [{"t": 0.4, "ten": "tia", "so": 5, "x": 78, "y": -13, "xa": 17, "dai": 0.55}],

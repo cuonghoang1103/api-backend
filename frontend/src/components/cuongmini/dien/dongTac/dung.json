@@ -5,6 +5,7 @@
   "dai": 1.9,
   "ket": "nghi",
   "nhom": "Kết quả",
+  "tieng": [[0.46, "dung"]],
   "nguc": [[0.42, "dung"], [1.75, "dau"]],
   "hat": [{"t": 0.5, "ten": "tia", "so": 3, "x": 160, "y": 96, "xa": 14, "dai": 0.42}],
   "chop": [1.35],

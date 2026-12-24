@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Công cụ — kịch bản đếm bài gọi web dồn dập, chủ web không nghe được nhạc (GOIWEB2412)
+- **Triệu chứng:** 12:29 tới 12:33 trang nhạc báo "thử lại sau", app CT Lồng Tiếng nhận 429, dù web không hỏng gì.
+- **Nguyên nhân:** giới hạn 2.000 lượt / 15 phút tính theo IP của mạng nhà. Một kịch bản viết vội gọi API cho TỪNG BÀI của sáu khoá (khoảng 370 lượt trong vài phút), cộng một phép rà khác cùng mạng là đầy.
+- **Cách sửa:** `scripts/kiem-done-khoa.mjs` (đưa từ thư mục nháp vào repo): 1 lượt / 2,5 giây, mỗi khoá 1 lượt, nhớ ra đĩa dùng lại trong ngày, gặp 429 là thoát mã 3. Đã thử cả ba điều bằng web giả.
+- **Ảnh hưởng:** mọi máy trong nhà dùng chung IP, vài phút. Người dùng khác không bị.
+- **Bài học:** kịch bản gọi web thật phải có nhịp, có bản nhớ, và biết dừng khi 429. Cần nội dung bài thì đọc `content/courses` ở máy, đừng hỏi web từng bài.
+
+### 24/12/2026 — Video — hộp đè mất một dòng chữ ở CKA 7.1, chữ tràn ô ở nhiều hình SVG (DECHU2412)
+- **Triệu chứng:** khung "Plugin mặc định" của CKA 7.1 trên web: hộp xanh che dòng "Trọng số mặc định…", chữ ô 5 rơi ra ngoài viền.
+- **Nguyên nhân:** hình đặt vị trí bằng số cứng, nội dung dài thêm một dòng là đè. Phép soát hình lúc chụp chỉ so các hộp đặt tuyệt đối, không thấy chữ trong SVG dài hơn ô và chữ bị mảng khác che.
+- **Cách sửa:** `video-bai-giang/src/khung/soat.tsx` thêm hai phép đo (chữ SVG tràn ô, chữ bị che), chụp soát mọi tập cũ đang chờ dựng TRƯỚC khi dựng. CKA 7.1 sửa vị trí rồi dựng lại, tên tệp mới.
+- **Ảnh hưởng:** một cảnh của CKA 7.1; lời đọc vẫn đúng. Bốn tập mở đầu Python, RAG chưa lên web thì viết lại hẳn.
+- **Bài học:** phép kiểm phải nhìn như mắt người (hỏi "điểm này đang thấy phần tử nào"), không chỉ so toạ độ các hộp.
+
 ### 24/12/2026 — Ngoại ngữ — màn chào mỗi ngày khó đọc: tuyết rơi đè lên chữ, câu Nhật tách "今日" và "も" (CHAOKHODOC2412)
 - **Triệu chứng:** ảnh chủ web chụp: hạt tuyết bay trên chữ, trang phía sau lộ mờ qua nền, dòng thứ hai bắt đầu bằng trợ từ も.
 - **Nguyên nhân:** lớp mùa vẽ trên `document.body` nên nằm trên hộp thoại đặt trong khung của khoá; nền chào chỉ đục 72 tới 86% cộng `backdrop-filter`; trình duyệt ngắt chữ Nhật ở bất kỳ ký tự nào.

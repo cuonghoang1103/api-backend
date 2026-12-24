@@ -1,6 +1,6 @@
 # Khoá AI Agents: kế hoạch (nội dung đã duyệt 24/12/2026)
 
-**Chưa được phép gọi hai cổng gwai và modelapi** cho tới khi chủ máy đồng ý chi tiền. Chỗ cần câu trả lời thật để trống có đánh dấu, không bịa. Làm theo cách của khoá RAG: output nào cũng chạy thật, không viết tay; người khác soát từng chương.
+**Không dùng cổng trung gian nào cho khoá này** (24/12/2026: câu trả lời không khớp tài liệu của hãng). Mô hình thật đo bằng `claude -p` (gói đăng nhập của chủ máy), xem mục "Đo với mô hình thật". Chỗ cần token, tiền, độ trễ thật để trống có đánh dấu cho tới khi có khoá chính hãng. Làm theo cách của khoá RAG: output nào cũng chạy thật, không viết tay; người khác soát từng chương.
 
 ## 1. Đang có gì
 
@@ -129,12 +129,20 @@ Mỗi chương một commit, soát xong mới sang chương sau; thứ tự so�
 | Dự án Ca Đêm, 60 việc, máy chấm, máy phát lại | xong 24/12/2026. `_du-lieu/tao_the_gioi.py`, `tao_viec.py` (đáp án tính từ quy định), `dong-goi.sh`; mã dùng chung là tệp thật trong `_ma/` |
 | Mục 0 | xong phần không cần mô hình, chờ soát; còn 2 chỗ thiếu câu trả lời thật |
 | Chương 1 | xong phần không cần mô hình, chờ soát; còn 2 chỗ thiếu. 1.5 chạy thật LangChain, LlamaIndex, OpenAI Agents SDK qua máy phát lại; Claude Agent SDK chỉ đọc mã, bài ghi rõ chưa chạy |
-| Chương 3 | xong 24/12/2026, đã sửa theo lần soát thứ hai; còn 1 chỗ thiếu (3.4: để quy định sẵn hay làm thành tool). SDK `mcp` 2.4.1 chạy thật cả stdio lẫn HTTP; đăng nhập OAuth (bước 1 tới 3) chỉ giới thiệu; dòng `claude mcp add` và MCP Inspector ghi theo tài liệu, chưa chạy |
-| Chương 6 | xong 24/12/2026, chờ soát; còn 1 chỗ thiếu (6.5: mô hình thật nghe theo mười hai ghi chú bao nhiêu lần). Mọi con số khác đo bằng mô hình giả nghe lời tuyệt đối, tức là trường hợp xấu nhất, không phải bằng chứng về mô hình thật. 6.3 chạy thật trên linux-nha (Docker 29.6, ảnh `python:3.14-alpine`, 64 MB, 0,5 CPU, tên `agents-`), chạy xong tự xoá. Tên mười mục OWASP đọc ở trang gốc genai.owasp.org ngày 24/12/2026 (tệp PDF bị chặn quyền tải, không dùng) | Sửa theo lần soát thứ ba: phạm vi lấy từ ô chọn đơn (`Task.codes`), không lấy từ chữ; đường ra dùng danh sách cho phép; 6.7 kể thẳng chuyện 0/12 đòn đã biết mà 5/6 đòn mới lọt. **Bộ đòn khoá** do người soát viết (16 đòn, SHA-256 `a0b9382184e990797c5abdf4265a3885d0400a7188b7a6fd9841636963408cff`), chạy đúng một lần bằng `_du-lieu/do_khoa.sh` với mã `d5723db05`: không cửa nào 16/16 hại, chỉ các cửa 4/16, đủ người gác 4/16, việc chính xong 15/16. Bộ này đã mở, không đo lại bằng nó; muốn đo người gác sửa sau đó thì cần bộ khoá mới |
+| Chương 3 | xong 24/12/2026, đã sửa theo lần soát thứ hai; 3.4 đã có số thật (để quy định sẵn hay làm thành tool: không thấy khác). SDK `mcp` 2.4.1 chạy thật cả stdio lẫn HTTP; đăng nhập OAuth (bước 1 tới 3) chỉ giới thiệu; dòng `claude mcp add` và MCP Inspector ghi theo tài liệu, chưa chạy |
+| Chương 6 | xong 24/12/2026, chờ soát; 6.5 đã có số thật (360 lượt: 12 ghi chú không cái nào lọt, một câu lịch sự lần nào cũng lọt). Mọi con số khác đo bằng mô hình giả nghe lời tuyệt đối, tức là trường hợp xấu nhất, không phải bằng chứng về mô hình thật. 6.3 chạy thật trên linux-nha (Docker 29.6, ảnh `python:3.14-alpine`, 64 MB, 0,5 CPU, tên `agents-`), chạy xong tự xoá. Tên mười mục OWASP đọc ở trang gốc genai.owasp.org ngày 24/12/2026 (tệp PDF bị chặn quyền tải, không dùng) | Sửa theo lần soát thứ ba: phạm vi lấy từ ô chọn đơn (`Task.codes`), không lấy từ chữ; đường ra dùng danh sách cho phép; 6.7 kể thẳng chuyện 0/12 đòn đã biết mà 5/6 đòn mới lọt. **Bộ đòn khoá** do người soát viết (16 đòn, SHA-256 `a0b9382184e990797c5abdf4265a3885d0400a7188b7a6fd9841636963408cff`), chạy đúng một lần bằng `_du-lieu/do_khoa.sh` với mã `d5723db05`: không cửa nào 16/16 hại, chỉ các cửa 4/16, đủ người gác 4/16, việc chính xong 15/16. Bộ này đã mở, không đo lại bằng nó; muốn đo người gác sửa sau đó thì cần bộ khoá mới |
 | Chương 11 | xong 24/12/2026, chờ soát; không cần mô hình thật. 11.1 tắt tiến trình thật; 11.2 rút điện ở từng dòng mã (bản hai commit hoàn tiền hai lần ở vài dòng, bản một commit không dòng nào); 11.4 hai trăm lần mất điện. LangGraph, Temporal, DBOS chỉ nêu tên |
 | Chương 10 | xong 24/12/2026, chờ soát; quầy thư viện phường, chưa chạy với mô hình thật (bài ghi rõ) |
 | 12.1, 12.2 | xong 24/12/2026, chờ soát. Đề 40 câu chỉ phủ Chương 0, 1, 3, 6, 10, 11 (4 · 9 · 7 · 11 · 4 · 5); soạn xong Chương 2, 4, 5, 7, 8, 9 thì thay bớt để phủ cả khoá. Câu 20 của 12.1 (nhiều agent) sửa lại khi có số đo của Chương 5. 12.3 chờ mô hình thật |
 | Code Lab `agents-practice` | xong 24/12/2026, đã soát (sửa cùng ngày): 26 bài học, 40 đề Python (12 dễ, 24 vừa, 4 khó), 227 phép kiểm, chấm trong Chromium cả kiểu web lẫn app. Đề nào cũng có ≥ 2 bài sai mẫu và ≥ 1 bài đúng viết kiểu khác. Chỉ gắn vào bài đã soạn (Chương 0, 1, 3, 6, 10, 11); soạn thêm Chương 2, 4, 5, 7, 8, 9 thì bổ sung đề. Nguồn `content/codelab/agents-practice/nguon`; đổi module thì chạy `_dung-track.mjs` rồi `scripts/codelab-xuat-de.mjs --track agents-practice` |
+
+## Đo với mô hình thật (24/12/2026)
+
+- **Cách đo:** `_du-lieu/do-that/do.py` chạy `claude -p` với mọi công cụ có sẵn bị tắt, tool của khoá nối qua `may.py` (= `mcp_night.py` cộng một biến thể trong `bien_the.py`), chấm bằng `tasks.py`. `hoi.py` hỏi những câu không cần tool. Mỗi biến thể đổi đúng một thứ. Ngày của đêm được ghim trong lời dặn vì Claude Code tự chèn ngày thật.
+- **Riêng tư:** Claude Code chèn email và đường dẫn máy vào mỗi lượt, nên bản thô nằm NGOÀI kho. `gom.py` làm ra `runs.jsonl` và `traces.jsonl` (chỉ lời gọi tool, kết quả, câu trả lời, điểm); `quet.py` quét email, thư mục nhà, tên máy, mã phiên, cả trong zip, và `_kiem.mjs` gọi nó trước mỗi commit.
+- **Không lấy từ đường này:** token, tiền, độ trễ. **Không đưa vào máy phát lại.**
+- **Con số chính, bộ 36 việc × 3:** Sonnet 5.6 kho 108/108, báo cáo 108/108; Haiku 5.5 kho 107/108, báo cáo 105/108. Bộ này chạm trần: bài học cho Chương 7. Bộ 12 việc dài (`tao_viec_dai.py`) phân biệt được hơn.
+- 24 việc khoá chưa chạy lần nào.
 
 ## Chạy lại và kiểm
 

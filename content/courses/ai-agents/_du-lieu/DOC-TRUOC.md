@@ -13,3 +13,10 @@ Everything in `data/` is invented: company, people, telephone numbers, rules. St
 Made with the help of AI models; no person has checked the marking of the jobs yet. Found a mistake? cuongthai.com/courses/ai-agents/gop-y
 
 Tất cả dữ liệu ở đây đều bịa, chỉ để học. Xin đừng đọc `locked.jsonl` trước cuối khoá.
+
+Two kinds of answers, never mixed:
+- playback.py plays SCRIPTS that we wrote (data/scripts.json).
+- data/runs.jsonl and data/traces.jsonl are RECORDED runs of real models (Claude Haiku 5.5
+  and Claude Sonnet 5.6, 24 December 2026), made inside Claude Code with its own tools
+  switched off and the eight tools of this folder over MCP. recorded.py reads them.
+  They say nothing about tokens, money or speed. The 24 locked jobs are not among them.

@@ -78,7 +78,7 @@ const PY = process.argv.includes('--py') ? process.argv[process.argv.indexOf('--
 const r = spawnSync(PY, ['-I', fileURLToPath(new URL('_kiem.py', thu))], { input: JSON.stringify({ khoi: KHOI, ma: KHOI_MA }), encoding: 'utf8' });
 if (r.status !== 0) bao('không chạy được _kiem.py', String(r.stderr).slice(-300)); else JSON.parse(r.stdout).loi.forEach((x) => bao(x));
 /** Thực hành không có kết quả in ra để so (tự chấm bằng mắt ngay trên máy). */
-const TU_XEM = new Set([]);
+const TU_XEM = new Set(['agt-2-6-lab']);
 for (const b of BAI) {
   if (b.lab && !b.lab.giai?.some((x) => x.thu) && !TU_XEM.has(b.slug)) bao(b.slug, 'thực hành chưa có dữ liệu và kết quả để tự chấm');
   if (/^Lab/.test(b.ten[0])) { const h = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug === b.slug)?.content ?? ''; if (!/The output you must get|Check yourself/.test(h)) bao(b.slug, 'lab chưa có kết quả phải ra trong đề'); if (!/<th>Points<\/th>/.test(h)) bao(b.slug, 'lab thiếu thang điểm'); }
@@ -112,4 +112,8 @@ if (process.argv.includes('--link')) for (const [u, bai] of links) {
   if (/^#/.test(u)) continue;   // neo trong mã ví dụ của bài 7.3
   if (/^https?:/.test(u)) { const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0' }, redirect: 'follow' }).catch((e) => ({ status: e.message })); if (r.status !== 200) bao(bai, 'link', r.status, u); else if (u.includes('#') && !/\.pdf#page=/.test(u)) { const t = await r.text(); if (!t.includes(`id="${decodeURIComponent(u.split('#')[1])}"`)) bao(bai, 'không thấy neo', u); } } else if (u.startsWith('/tai-lieu/')) { if (!fs.existsSync(new URL('../../../frontend/public' + u, thu))) bao(bai, 'link tệp', u); } else { const k = u.match(/^\/courses\/([^/?#]+)/)?.[1]; if (CHO_GOP[k] && !fs.existsSync(new URL(`../${k}.mjs`, thu))) { const b = u.match(/lessonSlug=([^&#]+)/)?.[1] || k; if (spawnSync('git', ['grep', '-q', b, CHO_GOP[k], '--', `:/content/courses/${k}*`], { cwd: thu.pathname }).status !== 0) bao(bai, `không thấy bài trên ${CHO_GOP[k]}`, u); continue; } if (!k || !fs.existsSync(new URL(`../${k}.mjs`, thu))) { bao(bai, 'link trong', u); continue; } const b = u.match(/lessonSlug=([^&#]+)/)?.[1]; if (b && !fs.readdirSync(thu.pathname.replace(/python\/$/, k), { recursive: true, withFileTypes: false }).concat('').some((f) => { const d = `${thu.pathname.replace(/python\/$/, k)}/${f}`; return /\.mjs$/.test(f) && fs.readFileSync(d, 'utf8').includes(b); })) bao(bai, 'không thấy bài', u); }
 }
+// không để thông tin riêng của người đo (email, thư mục nhà, tên máy, mã phiên) lọt vào khoá, bộ luyện hay gói tải về
+{ const goc = fileURLToPath(new URL('../../../', thu)); const z = fs.readdirSync(goc + 'frontend/public/tai-lieu').filter((f) => /^agents-.*zip$/.test(f)).map((f) => `frontend/public/tai-lieu/${f}`);
+  const r = spawnSync(PY, [fileURLToPath(new URL('_du-lieu/do-that/quet.py', thu)), 'content/courses/ai-agents', 'content/courses/ai-agents.mjs', 'content/codelab/agents-practice', ...z], { cwd: goc, encoding: 'utf8' });
+  if (r.status !== 0) bao('quét thông tin riêng', (r.stdout + r.stderr).trim().split('\n').slice(0, 6).join(' | ')); }
 loi.forEach((x) => console.log('❌', x)); console.log(loi.length ? `❌ ${loi.length} lỗi` : '✅ sạch'); process.exit(loi.length ? 1 : 0);

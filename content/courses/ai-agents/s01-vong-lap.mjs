@@ -1,5 +1,5 @@
 /** Chương 1: vòng lặp tự viết, trạng thái, phanh, và ba thư viện làm cùng việc. Xem _KE-HOACH.md. */
-import { bai, h, p, ul, ol, bang, bay, kexau, o, dong, hinh, ma, chay, lay, quiz, thieu } from './_chung.mjs';
+import { that, bai, h, p, ul, ol, bang, bay, kexau, o, dong, hinh, ma, chay, lay, quiz, thieu } from './_chung.mjs';
 import MA from './_ma.mjs';
 
 const VIEC6 = 'Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.';
@@ -93,7 +93,10 @@ for name in ("script-refund", "gpt-script-refund"):
     ma('python', MA['loop.py'].ma, 'loop.py'),
     chay({ id: '1-1-chay', phat: true, co: NEN, lenh: [`AGENT_MODEL=script-refund uv run loop.py "${VIEC6}"`, `AGENT_MODEL=gpt-script-refund uv run loop.py "${VIEC6}"`], win: ['$env:AGENT_MODEL = "script-refund"', `uv run loop.py "${VIEC6}"`, '$env:AGENT_MODEL = "gpt-script-refund"', `uv run loop.py "${VIEC6}"`] }),
     p('The last line of each run is the report for the machine from Lesson 0.3; `FORM` in the instructions asks for it. Read `run` once more: ask, write down the turn, no calls means finished, otherwise use the tools and write down the results. That is an agent. Everything that you will add in this course goes around these lines, not into the idea.', 'Dòng cuối của mỗi lượt là bản báo cáo cho máy ở Bài 0.3; `FORM` trong lời dặn yêu cầu nó. Đọc lại `run` một lần nữa: hỏi, ghi lại lượt vừa nói, không gọi gì nghĩa là xong, có gọi thì dùng tool rồi ghi lại kết quả. Đó là một agent. Mọi thứ bạn thêm vào trong khoá này nằm quanh mấy dòng đó, không thay đổi ý tưởng.'),
-    thieu('1-1-that', 'The two runs above follow a script that we wrote. The run of a real Claude and a real GPT on the same job, with its detours, will stand here once it is recorded.', 'Hai lượt chạy ở trên đi theo kịch bản do chúng tôi viết. Lượt chạy của Claude thật và GPT thật trên cùng việc này, kể cả những chỗ đi vòng, sẽ nằm ở đây khi đã ghi được.'),
+p('Both runs above follow a script that we wrote. Now real models on the same job. We did not use this very loop for it: the runs were made in Claude Code, a finished program with a loop of its own, in which we had switched off all built-in tools; it was given our instructions and our eight tools (how such a program gets foreign tools is the subject of Chapter 3).', 'Hai lượt chạy ở trên đi theo kịch bản do chúng tôi viết. Giờ tới mô hình thật với cùng việc đó. Chúng tôi không dùng chính vòng lặp này: các lượt được chạy trong Claude Code, một chương trình làm sẵn có vòng lặp riêng, đã tắt hết công cụ có sẵn; nó nhận lời dặn của ta và tám tool của ta (một chương trình như vậy nhận tool lạ bằng cách nào là chuyện của Chương 3).'),
+    that({ task: 'T33', model: 'haiku' }),
+    that({ task: 'T33', model: 'sonnet' }),
+    p('The same three steps as the script, in another order: rules and parcel are asked for **in one turn**, because neither needs the other. Nobody has told the models what “half of the fee” is in this case; 9,000 came out of 18,000. And neither of them claims that the money has been paid. On our 36 practice jobs, three times each, that is what it looked like almost always. Chapter 7 has the numbers, and also the few times when it went wrong.', 'Vẫn ba bước như kịch bản, nhưng thứ tự khác: quy định và đơn hàng được hỏi **trong cùng một lượt**, vì hai thứ không cần nhau. Không ai bảo hai mô hình “nửa cước” ở đây là bao nhiêu; con số 9.000 ra từ 18.000. Và không mô hình nào nói là tiền đã trả. Với 36 việc tập, mỗi việc ba lần, gần như lần nào cũng trông như vậy. Chương 7 có con số, và có cả vài lần hỏng.'),
     h('6. The mistake everybody makes once', '6. Lỗi ai cũng mắc một lần'),
     chay({ id: '1-1-thieu-ket-qua', phat: true, co: NEN, tep: { 'forgot.py': `
 from loop import SYSTEM

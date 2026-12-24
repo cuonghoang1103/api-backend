@@ -117,6 +117,16 @@ export function vet(id, src, { bien } = {}) {
 /** Chỗ cần câu trả lời thật của mô hình mà CHƯA ghi được (chờ duyệt tiền cổng). Hiện rõ trong bài; _kiem.mjs đếm và liệt kê, bài còn khối này thì chưa được gộp. */
 export const THIEU = [];
 export const thieu = (id, en, vi) => (THIEU.push({ id, vi }), k((n) => `<div class="callout warn"><p><strong>${n ? 'CHƯA CÓ SỐ THẬT.' : 'NO REAL NUMBERS YET.'}</strong> ${md(n ? vi : en)}</p></div>`));
+/** Lượt chạy THẬT đã ghi (_du-lieu/do-that/traces.jsonl, xem _KE-HOACH.md): không phải kịch bản, không nằm trong máy phát lại. `cat` = số chữ tối đa của mỗi kết quả tool. */
+const VET = fs.readFileSync(new URL('./_du-lieu/do-that/traces.jsonl', import.meta.url), 'utf8').trim().split('\n').map((x) => JSON.parse(x));
+export const DA_GHI = new Set();
+const NGUON_THAT = (x, n) => (n ? `Lượt chạy thật, ghi ngày ${x.date.split('-').reverse().join('/')}: ${x.model.replace(/^./, (c) => c.toUpperCase())}, chạy trong ${x.recorded_with} (kèm vài dòng lời dặn nền của công cụ đó), tool nối qua MCP. Chữ của mô hình giữ nguyên; kết quả dài của tool bị cắt ở dấu “…”.` : `A real run, recorded on ${x.date}: ${x.model.replace(/^./, (c) => c.toUpperCase())}, run inside ${x.recorded_with} (with a few lines of that program’s own instructions), tools over MCP. The words of the model are unchanged; long results of tools are cut at “…”.`);
+export const that = ({ jobs = 'tasks', version = 'as in the course', task, model, round = 1, cat = 150, tu, den }) => {
+  const x = VET.find((v) => v.jobs === jobs && v.version === version && v.task === task && v.model.startsWith(model) && v.round === round); if (!x) throw new Error(`không có lượt ghi ${jobs}/${version}/${task}/${model}/${round}: thêm vào chon.txt rồi chạy gom.py`);
+  DA_GHI.add(x); const buoc = x.steps.slice(tu ?? 0, den);
+  const dong = [`${x.model}, job ${x.task}: ${x.job}`, ...(tu ? ['…'] : []), ...buoc.flatMap((s) => (s.tool ? [`  ${s.tool} ${JSON.stringify(s.arguments)}`, `     -> ${s.result.length > cat ? `${s.result.slice(0, cat)}…` : s.result}`] : [`  ${s.words.replace(/\n+/g, '\n  ')}`])), ...(den ? ['…'] : []), `marked: database ${x.database ? 'good' : 'WRONG'}, report ${x.report ? 'good' : 'WRONG'}`];
+  return k((n) => `<div class="out">${esc(dong.join('\n'))}</div>\n<p class="muted">${esc(NGUON_THAT(x, n))}</p>`);
+};
 /** Lời giải đóng sẵn. */
 export const giai = (...khoi) => k((n) => `<details><summary>${n ? 'Lời giải (chạy thật)' : 'Solution (really run)'}</summary>\n${khoi.flat().map((x) => x.ve(n)).join('\n')}\n</details>`);
 

@@ -58,5 +58,8 @@ export default {
     'jgc-7-2-cache-artifacts': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-02-cache-artifacts-30609857.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-7-3-tai-su-dung': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-03-tai-su-dung-8a2cdd9c.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-7-4-bien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-04-bien-50f0b85a.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-6-3-runner': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/06-gitlab-ci-can-ban/06-03-runner-278177c7.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-7-5-services-lich': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-05-services-lich-0f497eb5.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-8-1-registry': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/08-phat-hanh-voi-gitlab/08-01-build-anh-va-registry-f02454e3.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

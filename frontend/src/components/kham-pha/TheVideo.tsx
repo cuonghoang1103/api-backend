@@ -12,6 +12,7 @@
  * ⚠️ Không bao giờ dựng URL ảnh bìa đoán trước (vd. `/hoc/kham-pha/bia/<slug>.webp`) rồi GET thử: CDN cache cả 404,
  * tệp lên sau vẫn hỏng. Chỉ dùng `anhBia` khi dữ liệu đã khai (tức tệp đã lên R2).
  */
+import { AnhBiaNho } from '@/components/common/AnhBiaNho';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Play } from '@phosphor-icons/react/dist/csr/Play';
@@ -67,7 +68,7 @@ export function BiaVideo({ v, dm, tienDo, uuTien = false, xemTruoc = true }: {
     <div className={s.bia} onMouseEnter={batDau} onMouseLeave={dung}>
       {anh ? (
         // eslint-disable-next-line @next/next/no-img-element -- ảnh CDN R2 / i.ytimg.com, đã nén sẵn.
-        <img className={s.biaAnh} src={anh} alt="" loading={uuTien ? 'eager' : 'lazy'} decoding="async" />
+        <AnhBiaNho className={s.biaAnh} src={anh} ngay={uuTien} rong="(min-width: 1024px) 287px, (min-width: 640px) 45vw, 85vw" />
       ) : (
         <BiaChu v={v} dm={dm} />
       )}

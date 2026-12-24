@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import HuyHieuDu100 from '@/components/ui/HuyHieuDu100';
+import { AnhBiaNho } from '@/components/common/AnhBiaNho';
 import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
 import Link from 'next/link';
 import { BookOpen, CheckCircle2, Clock, Hourglass, Layers, Sparkles } from 'lucide-react';
@@ -13,30 +14,14 @@ import { gioThe } from '@/lib/thoiLuongKhoa';
 
 /** Ảnh bìa khoá — thiếu hoặc hỏng (404) thì về `BiaDuPhong` (bìa dựng bằng CSS cùng kiểu ảnh bìa thật, mang mã + tên
  *  ngắn), không bao giờ ô vỡ. Ảnh là trang trí: tên khoá nằm ngay dưới trong cùng liên kết, nên `alt=""`.
- *  Ảnh lỗi TRƯỚC khi React gắn onError (HTML dựng sẵn ở server) ⇒ kiểm lại sau khi gắn (ANHWEB2012, như KhuNoiBat). */
-export function AnhBia({ m, ten, className }: { m: Pick<MonChuongTrinh, 'thumbnailUrl' | 'courseCode'>; ten: string; className?: string }) {
+ *  Bản nhỏ và phần lùi về bìa gốc nằm ở AnhBiaNho. */
+export function AnhBia({ m, ten, className, rong = '142px' }: { m: Pick<MonChuongTrinh, 'thumbnailUrl' | 'courseCode'>; ten: string; className?: string; /** bề rộng ô, cho `sizes` */ rong?: string }) {
   const [hong, setHong] = useState(false);
-  const anh = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    setHong(false);
-    const el = anh.current;
-    if (el && el.complete && el.naturalWidth === 0) setHong(true);
-  }, [m.thumbnailUrl]);
+  useEffect(() => setHong(false), [m.thumbnailUrl]);
   if (!m.thumbnailUrl || hong) {
     return <BiaDuPhong ten={ten.split(/[:—(]/)[0]!.trim() || ten} nhan={m.courseCode} className={className} />;
   }
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      ref={anh}
-      src={m.thumbnailUrl}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      onError={() => setHong(true)}
-      className={`bg-[var(--k-thumb)] object-cover ${className ?? ''}`}
-    />
-  );
+  return <AnhBiaNho src={m.thumbnailUrl} rong={rong} onHong={() => setHong(true)} className={`bg-[var(--k-thumb)] object-cover ${className ?? ''}`} />;
 }
 
 const MAU_CAP_DO: Record<string, string> = {
@@ -133,7 +118,7 @@ export function TheKhoa({ m, nn, c, thuTu, hienKy }: {
       >
         {/* Điện thoại: thẻ nằm ngang (ảnh nhỏ bên trái) để 75 khoá không thành một cột dài vô tận. */}
         <div className="relative aspect-video self-start overflow-hidden rounded-xl bg-[var(--k-thumb)] sm:self-auto sm:rounded-none">
-          <AnhBia m={m} ten={ten} className={`${s.anhKhoa} absolute inset-0 h-full w-full`} />
+          <AnhBia m={m} ten={ten} rong="(min-width: 640px) 320px, 100vw" className={`${s.anhKhoa} absolute inset-0 h-full w-full`} />
           <div className="absolute left-2.5 top-2.5 hidden flex-wrap gap-1.5 sm:flex">
             {m.sapRaMat ? <NhanSapRaMat c={c} noi /> : m.dangSoan ? <NhanDangSoan c={c} noi /> : null}
             <HuyHieuDu100 slug={m.slug} />
@@ -200,7 +185,7 @@ export function TheHocTiep({ m, nn, c }: { m: MonChuongTrinh; nn: NgonNgu; c: Bo
     <li className="min-w-0">
       <Link href={`/courses/${m.slug}`} className={`${s.theKhoa} flex items-center gap-3 rounded-2xl p-3`}>
         <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-xl sm:w-28">
-          <AnhBia m={m} ten={ten} className="absolute inset-0 h-full w-full" />
+          <AnhBia m={m} ten={ten} rong="(min-width: 640px) 320px, 100vw" className="absolute inset-0 h-full w-full" />
         </div>
         <div className="min-w-0 flex-1">
           <p className={`${s.tieuDe} line-clamp-2 text-sm font-semibold leading-snug text-[var(--k-ink)]`}>{ten}</p>

@@ -14,6 +14,7 @@
 
 import { type ReactNode } from 'react';
 import Link from 'next/link';
+import { AnhBiaNho } from '@/components/common/AnhBiaNho';
 import { LinkThe } from '@/components/common/LinkThe';
 import {
   ArrowRight,
@@ -401,8 +402,7 @@ function DaiHocTiep({ c, nn, muc }: { c: BoChuTC; nn: NgonNgu; muc: MucHocTiep[]
               <LinkThe href={m.href} className={cn(THE_BAM, 'flex h-full items-center gap-3 p-3')}>
                 <span className="relative flex aspect-video w-20 shrink-0 items-center justify-center overflow-hidden rounded-ct-sm border border-ct-border bg-ct-surface-2 text-ct-text-3">
                   {m.anh ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={m.anh} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                    <AnhBiaNho src={m.anh} rong="80px" className="absolute inset-0 h-full w-full object-cover" />
                   ) : (
                     <BookOpen size={20} aria-hidden="true" />
                   )}

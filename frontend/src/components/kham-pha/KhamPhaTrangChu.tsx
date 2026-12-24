@@ -18,6 +18,7 @@
  *
  * Dữ liệu: trang máy chủ truyền `duLieuDau` (SSR, có SEO). Không có (app desktop, máy chủ lỗi) ⇒ tự gọi API.
  */
+import { AnhBiaNho } from '@/components/common/AnhBiaNho';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
@@ -166,7 +167,7 @@ function BangQuangBa({ v, dm }: { v: TomTatVideoKP; dm?: DanhMucKP | null }) {
       <div className={s.bbNen} aria-hidden>
         {anh
           // eslint-disable-next-line @next/next/no-img-element -- ảnh CDN R2 / i.ytimg.com.
-          ? <img src={anh} alt="" className={s.biaAnh} decoding="async" />
+          ? <AnhBiaNho src={anh} className={s.biaAnh} ngay rong="(min-width: 1024px) 600px, 92vw" />
           : <BiaChu v={v} dm={dm} lon />}
       </div>
       <div className={s.bbChu}>

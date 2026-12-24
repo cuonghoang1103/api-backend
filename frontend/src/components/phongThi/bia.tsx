@@ -11,7 +11,7 @@ import b from './bia.module.css';
 export function BiaMon({ m, L, className, children }: { m: Pick<MonDau, 'ma' | 'ten' | 'web' | 'bia'>; L: L; className?: string; children?: ReactNode }) {
   return (
     <div className={`${b.bia} ${className ?? ''}`}>
-      <AnhBia m={{ thumbnailUrl: m.bia, courseCode: m.web ? null : m.ma }} ten={ten(m.ten, L)} className={b.anh} />
+      <AnhBia m={{ thumbnailUrl: m.bia, courseCode: m.web ? null : m.ma }} ten={ten(m.ten, L)} rong="280px" className={b.anh} />
       <span className={b.exam} aria-hidden="true">EXAM<i /><i data-to /><i /><i /></span>
       {children}
     </div>

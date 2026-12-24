@@ -8,7 +8,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { datNhac, dien, laKhuya } from '@/components/cuongmini/giacQuan';
 import { hienCuongMini, hienLaiMotLan } from '@/components/cuongmini/anHien';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
+import dynamic from 'next/dynamic';
 import { CuongMiniRobot, type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
+import { KHACH_GHE_BAT } from '@/components/cuongmini/ban/lichKhach';
 import { useChatStore } from '@/store/chatStore';
 import { useMusicStore } from '@/store/musicStore';
 import { useReduceAnimations } from '@/hooks/useIsTouch';
@@ -17,6 +19,9 @@ import ChatModal from './ChatModal';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 
+
+/** Bạn ở làng pixel thỉnh thoảng ghé chơi cạnh robot. Công tắc ở ban/lichKhach.ts; tắt thì không tải gì. */
+const KhachGhe = dynamic(() => import('@/components/cuongmini/ban/KhachGhe').catch(() => ({ default: () => null })), { ssr: false });
 
 const IDLE_MESSAGES = [
   'Bạn cần hỗ trợ gì không?',
@@ -320,6 +325,8 @@ export default function FloatingAIAssistant() {
 
         </div>
       </div>
+
+      {KHACH_GHE_BAT && <KhachGhe duong={pathname || '/'} />}
 
       {/* Chat Modal */}
       <AnimatePresence>

@@ -314,7 +314,8 @@ Web Foundations: `node scripts/codelab-kiem-de-web.mjs --xuat` (jsdom) rồi cũ
   Giải thích không khớp phép tính, không khớp đầu ra (`loiChuCuaDe` ở `scripts/lib/codelab-so-vi-du.mjs`). Bị chặn thì viết lại câu.
 - Rà ví dụ bằng lời giải thật: `npx tsx scripts/codelab-ra-vi-du.mjs --track <track>`.
 - Đề chỉ có trong CSDL (repo không có nguồn): sửa qua `_sua-vi-du.json`, đáp án tính bằng mã ở `scripts/codelab-giai/`.
-  Lời đề tự mâu thuẫn thì ghi vào `_de-mau-thuan.json`, đừng tự đoán.
+  Đọc cả gợi ý và mã mẫu trước khi sửa: chúng cho biết lời giải hiểu đề thế nào. Vẫn không chắc thì viết sẵn, đặt `cho="lý do"`
+  và ghi vào `_de-mau-thuan.json`; script vá sẽ bỏ qua cho tới khi có người quyết.
 
 ## 3f. Máy chấm Python thuần (`loai: 'py'`, 23/12/2026)
 

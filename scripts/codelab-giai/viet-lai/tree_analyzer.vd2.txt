@@ -1,0 +1,15 @@
+BUILD
+root
+dir:a:0
+file:f1:10
+dir:b:0
+file:f2:20
+dir:c:0
+file:f3:30
+
+LIST_DEPTH
+root
+2
+FIND_SIZE
+root
++25

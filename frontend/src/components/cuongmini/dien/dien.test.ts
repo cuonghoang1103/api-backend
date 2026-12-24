@@ -4,6 +4,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { it } from 'node:test';
 import { DANG_NGHI, DAY_TAY, KENH, MAT, NguoiDien, SO, TAM_TAY, choTay, chuanBi, dangTinh, duongHinh, duongTay, khopTay, loXo, mau } from './mayDien';
 import type { DongTac, NetMat } from './kieu';
+import { execFileSync } from 'node:child_process';
+import { MA, MAN } from './maLenh';
+import { MAU_LAP_TRINH, VAT_LAP_TRINH } from './vatLapTrinh';
 import { miengLuc, type KhoTieng } from './tieng';
 import { DANG, KICH_BAN, LAP, TRANG_THAI } from '../dang';
 import { DANG_CU, TRANG_THAI_CU, VIEC_CU, conCho, type Dong } from './doiChieu';
@@ -32,20 +35,20 @@ it('tay không quá tầm với, không xuyên màn hình mặt khi hạ xuống
 it('khớp vai và cổ tay liền ở MỌI khung: hở không quá 0,5 px; vai nằm trong thân, không lấn màn hình ngực; hai tay dày bằng nhau', () => {
   for (const d of DS) di(d, (v, t) => { for (const b of ['T', 'P'] as const) {
     const k = khopTay(v, b); const m = /^M([-\d.]+) ([-\d.]+)C.* ([-\d.]+) ([-\d.]+)$/.exec(duongTay(k))!; const [ax, ay, ex, ey] = m.slice(1).map(Number); const [hx, hy] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]);
-    assert.ok(Math.hypot(ax - k.vai[0], ay - k.vai[1]) <= 0.5 && Math.hypot(ex - hx, ey - hy) <= 0.5, `${d.ten} ${b} ${t.toFixed(2)}`);
+    assert.ok(Math.hypot(ax - k.vai[0], ay - k.vai[1]) <= 0.5 && Math.hypot(ex - hx, ey - hy - v[SO[`go${b}`]]) <= 0.5, `${d.ten} ${b} ${t.toFixed(2)}`);
     /* mép thân x 50..118, màn hình ngực 61,5..106,5 (dời theo hướng quay) */ const r = DAY_TAY / 2; assert.ok(k.vai[0] > 50 && k.vai[0] < 118 && k.vai[1] > 103 && k.vai[1] < 140, `${d.ten} vai ${b}`); const mh = b === 'T' ? 61.5 + v[SO.q] * 13 - (k.vai[0] + r) : k.vai[0] - r - (106.5 + v[SO.q] * 13); assert.ok(mh > -8.5, `${d.ten} vai ${b} lấn màn hình ngực ${(-mh).toFixed(1)} ở ${t.toFixed(2)}`);
   } });
   const ve = doc('./hinhDien.ts'); assert.equal((ve.match(/stroke-width="\$\{DAY_TAY\}"/g) ?? []).length, 1); assert.equal((ve.match(/r="9" fill="\$\{SANG\}"/g) ?? []).length, 1); /* một bản vẽ dùng cho cả hai tay */
 });
 it('đồ cầm tay nằm trong nhóm bàn tay và có ngón nắm đè lên, nên không trượt, không xuyên', () => {
-  const ve = doc('./hinhDien.ts'); assert.match(ve, /<g data-o="h\$\{b\}">.*<circle r="9".*<g data-o="v\$\{b\}"><\/g><g data-o="tr\$\{b\}"><\/g><\/g>/); const nam = /const NAM[^=]*= \{([\s\S]*?)\n\};/.exec(ve)![1]; const kep = /const KEP[^=]*= \{(.*)\};/.exec(ve)![1];
-  for (const d of DS) for (const x of d.vat ?? []) if (x.ten !== 'ngon' && x.tay !== 'dau' && x.tay !== 'san' && x.tay !== 'lung') assert.ok(new RegExp(`\\b${x.ten}: `).test(x.tay === 'giua' || x.tay === 'nguc' ? kep : nam), `${d.ten}: ${x.ten} chưa có ngón nắm`);
+  const ve = doc('./hinhDien.ts'); assert.match(ve, /<g data-o="h\$\{b\}">.*<circle r="9".*<g data-o="v\$\{b\}"><\/g><g data-o="tr\$\{b\}"><\/g><\/g>/); const nam = /const NAM[^=]*= \{([\s\S]*?)\n\};/.exec(ve)![1]; const lt = doc('./vatLapTrinh.ts'); const kep = /const KEP[^=]*= \{(.*)\};/.exec(ve)![1] + /KEP_LAP_TRINH[^=]*= \{(.*)\};/.exec(lt)![1]; const nam2 = nam + /NAM_LAP_TRINH[^=]*= \{([\s\S]*?)\n\};/.exec(lt)![1];
+  for (const d of DS) for (const x of d.vat ?? []) if (x.ten !== 'ngon' && x.tay !== 'dau' && x.tay !== 'san' && x.tay !== 'lung' && x.ten !== 'conBo') assert.ok(new RegExp(`\\b${x.ten}: `).test(x.tay === 'giua' || x.tay === 'nguc' ? kep : nam2), `${d.ten}: ${x.ten} chưa có ngón nắm`);
 });
 it('màn hình ngực không bị tay che, trừ động tác cố ý (cầm bảng, chống cằm, gõ cờ lê)', () => {
-  for (const d of DS) { if (['hoi', 'dangNghi', 'goNguc', 'loiMayChu', 'docSach', 'vietBai', 'caCao', 'ngoiCaCao', 'di', 'chay', 'diBaLo', 'diLachBach', 'chayMayBay'].includes(d.ten)) continue; let che = 0; let tong = 0; di(d, (v) => { tong += 1; for (const b of ['T', 'P'] as const) { const [x, y] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const tr = 61.5 + v[SO.q] * 13; if (x + 9 > tr + 4 && x - 9 < 106.5 + v[SO.q] * 13 - 4 && y - 9 < 128 && y + 9 > 114) { che += 1; break; } } }, 0); assert.ok(che / tong < 0.12, `${d.ten} ${((che / tong) * 100).toFixed(0)}% thời gian`); }
+  for (const d of DS) { if (['hoi', 'dangNghi', 'goNguc', 'loiMayChu', 'docSach', 'vietBai', 'caCao', 'ngoiCaCao', 'di', 'gitCommit', 'goCode', 'goNhanh', 'saoChayDuoc', 'loiDo', 'vitCaoSu', 'chay', 'diBaLo', 'diLachBach', 'chayMayBay'].includes(d.ten)) continue; let che = 0; let tong = 0; di(d, (v) => { tong += 1; for (const b of ['T', 'P'] as const) { const [x, y] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const tr = 61.5 + v[SO.q] * 13; if (x + 9 > tr + 4 && x - 9 < 106.5 + v[SO.q] * 13 - 4 && y - 9 < 128 && y + 9 > 114) { che += 1; break; } } }, 0); assert.ok(che / tong < (d.goi ? 0.4 : 0.12), `${d.ten} ${((che / tong) * 100).toFixed(0)}% thời gian`); }
 });
 it('chân không trượt: thân nghiêng nhún thì bàn chân đứng nguyên, chỉ rời chỗ khi đang bật lên hoặc nhịp mũi chân', () => {
-  for (const d of DS) { if (d.ten === 'veGoc' || d.toc) continue; di(d, (v, t) => { for (const b of ['T', 'P'] as const) { const x = v[SO[`c${b}x`]]; const y = v[SO[`c${b}y`]]; const nha = v[SO.by] < -0.5 || (d.nhay ?? []).some((n) => t > n.t - 0.12 && t < n.t + n.dai + 0.4); if (!nha) assert.ok(Math.abs(x - DANG_NGHI[SO[`c${b}x`]]) < 0.6 && Math.abs(y - 145) < (d.nhip ? 2.1 : 0.6), `${d.ten} ${b} ${t.toFixed(2)}: ${x.toFixed(1)} ${y.toFixed(1)}`); } }); }
+  for (const d of DS) { if (d.ten === 'veGoc' || d.toc) continue; /* nhóm lập trình dời chỗ ngồi trong 0,7 giây đầu, từ đó chân phải đứng yên */ const nen = d.goi ? mau(chuanBi(d), 0.75) : DANG_NGHI; di(d, (v, t) => { if (d.goi && (t < 0.75 || (d.ket === 'nghi' && t > d.dai - 0.55))) return; for (const b of ['T', 'P'] as const) { const x = v[SO[`c${b}x`]]; const y = v[SO[`c${b}y`]]; const nha = v[SO.by] < -0.5 || (d.nhay ?? []).some((n) => t > n.t - 0.12 && t < n.t + n.dai + 0.4); if (!nha) assert.ok(Math.abs(x - nen[SO[`c${b}x`]]) < 0.6 && Math.abs(y - 145) < (d.nhip ? 2.1 : 0.6), `${d.ten} ${b} ${t.toFixed(2)}: ${x.toFixed(1)} ${y.toFixed(1)}`); } }); }
 });
 it('mắt không ra ngoài màn hình mặt', () => { for (const d of DS) di(d, (v, t) => { for (const [b, tam] of [['T', 65], ['P', 103]] as const) { const o = SO[`m${b}0`]; const w = v[o]; const x = tam + v[SO.q] * 8 + v[SO.lx]; const day = 80 + v[SO.ly] + v[o + 5] + Math.max(0, v[o + 6]); const tren = 80 + v[SO.ly] + v[o + 1]; assert.ok(x - w > 37 && x + w < 131 && day < 102 && tren > 50, `${d.ten} ${b} ${t.toFixed(2)}: ${(x - w).toFixed(0)}..${(x + w).toFixed(0)}, ${tren.toFixed(0)}..${day.toFixed(0)}`); } }); });
 it('đi, chạy: bàn chân đang chạm đất lùi đúng bằng tốc độ người đi tới, nên nhìn trên đất nó đứng yên; luôn có lúc mỗi chân chạm đất', () => {
@@ -80,6 +83,15 @@ it('đi, chạy không đập cánh, tay không như cao su: hai bàn tay không
     for (const c of ['T', 'P'] as const) { const x = g.map((z) => z[c][0]); const y = g.map((z) => z[c][1]); assert.ok(bien(x) < 27 && bien(y) < 8, `${d.ten} ${c} vung ${bien(x).toFixed(1)} × ${bien(y).toFixed(1)}`); let nhanh = 0; for (let i = 1; i < x.length; i += 1) nhanh = Math.max(nhanh, Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]) / BUOC); assert.ok(nhanh < (C > 0.8 ? 75 : 190), `${d.ten} ${c} nhanh ${nhanh.toFixed(0)}`); }
     assert.ok(bien(g.map((x) => x.e[0])) < 0.02 && bien(g.map((x) => x.e[1])) < 0.02, `${d.ten} khuỷu`); assert.ok(bien(g.map((x) => x.dT)) < 3 && bien(g.map((x) => x.dP)) < 3, `${d.ten}: tay co giãn ${bien(g.map((x) => x.dT)).toFixed(1)} ${bien(g.map((x) => x.dP)).toFixed(1)}`); if (/^di/.test(d.ten)) assert.ok(2 / C >= 1.7 && 2 / C <= 2.1, `${d.ten} ${(2 / C).toFixed(2)} bước mỗi giây`);
   }
+});
+it('mã trên cửa sổ là mã thật: JavaScript và bash qua trình phân tích, kết quả chạy đúng như màn hình ghi; dòng nào cũng vừa khung', () => {
+  const chu = (m: { dong: ReadonlyArray<ReadonlyArray<readonly [string, string?]>> }) => m.dong.map((d) => d.map(([c]) => c).join('')); for (const [k, m] of Object.entries({ ...MA, ...MAN })) for (const d of chu(m)) assert.ok(d.length <= 22, `${k}: ${d}`);
+  const tong = new Function('ds', `${chu(MA.js).join('\n')}\nreturn tong;`) as (ds: number[]) => number; assert.equal(tong([40, -5, 2]), 42); assert.equal(chu(MAN.chay)[1], '42'); execFileSync('bash', ['-n'], { input: chu(MA.bash).join('\n') });
+  const java = chu(MA.java).join(' '); assert.equal((java.match(/[({[]/g) ?? []).length, (java.match(/[)}\]]/g) ?? []).length); assert.match(chu(MA.sql).join(' '), /^SELECT .+ FROM \w+ WHERE .+ ORDER BY .+;$/);
+});
+it('đạo cụ có khối: đồ nào cũng dùng chuyển màu, mọi màu chuyển được gọi đều có khai báo; đồ đặt đất có bóng', () => {
+  const co = new Set([...MAU_LAP_TRINH.matchAll(/id="(U-[^"]+)"/g)].map((m) => m[1])); for (const [k, s] of Object.entries(VAT_LAP_TRINH)) { const goi = [...s!.matchAll(/url\(#(U-[^)]+)\)/g)].map((m) => m[1]); assert.ok(goi.length >= 1 || k === 'lo', `${k} toàn mảng phẳng`); for (const g of goi) assert.ok(co.has(g), `${k} ${g}`); }
+  for (const k of ['laptop', 'lo', 'vit', 'be', 'hopA'] as const) assert.match(VAT_LAP_TRINH[k]!, /fill="#2a3278" opacity=/, `${k} thiếu bóng`);
 });
 it('lặp không giật: hết vòng này sang vòng kia liền mạch', () => { for (const d of DS.filter((x) => x.lap)) { const s = chuanBi(d); const [a, b] = d.lap!; for (const t of [b, b + (b - a), b + 7 * (b - a)]) { const x = mau(s, t - BUOC); const g = mau(s, t); const y = mau(s, t + BUOC); for (let i = 0; i < x.length; i += 1) if (!/^lat|^viet/.test(KENH[i])) assert.ok(Math.abs(y[i] - 2 * g[i] + x[i]) < (/^c[TP]/.test(KENH[i]) ? 3.4 : 1.2), `${d.ten} ${KENH[i]} ${t}`); } const v1 = mau(s, a + 1.3 + (b - a)); const v5 = mau(s, a + 1.3 + 5 * (b - a)); for (let i = 0; i < v1.length; i += 1) assert.ok(Math.abs(v1[i] - v5[i]) < 0.4, `${d.ten} ${KENH[i]}`); } });
 it('nối giữa chừng: chuyển ở bất cứ lúc nào, vị trí và vận tốc đều liền', () => {

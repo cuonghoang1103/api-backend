@@ -19,7 +19,7 @@ export const VIEC_CU: Record<ViecRobot, Dong> = {
 };
 /** Trạng thái của `mood` (LAP, TRANG_THAI, VUI, MUNG). */
 export const TRANG_THAI_CU: Record<'nghi' | 'noi' | 'thuong' | 'nghe' | 'buon' | 'matMang' | 'lo' | 'boiRoi' | 'vui' | 'mung', Dong> = {
-  nghi: { moi: 'dangNghi' }, noi: { moi: 'noi' }, thuong: { moi: 'tho' }, nghe: { moi: 'langNghe' }, vui: { moi: 'dung' }, mung: { moi: 'phanKhich' }, boiRoi: { moi: 'saiXemLai', net: 'boiRoi' },
+  nghi: { moi: 'goNguc' }, noi: { moi: 'noi' }, thuong: { moi: 'tho' }, nghe: { moi: 'langNghe' }, vui: { moi: 'dung' }, mung: { moi: 'phanKhich' }, boiRoi: { moi: 'saiXemLai', net: 'boiRoi' },
   buon: { cho: 2 }, lo: { cho: 2 }, matMang: { cho: 2 },
 };
 export const conCho = (): string[] => [DANG_CU, VIEC_CU, TRANG_THAI_CU].flatMap((b) => Object.entries(b as Record<string, Dong>).filter(([, d]) => 'cho' in d).map(([k]) => k));

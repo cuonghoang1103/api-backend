@@ -1,6 +1,7 @@
 /** Kho động tác: chỉ tải tệp nào được gọi tới. Thêm động tác = thêm một tệp JSON trong dongTac/ và một dòng ở đây. */
 import type { DongTac, NetMat } from './kieu';
 import type { KhoTieng } from './tieng';
+import { themVat } from './hinhDien';
 import { chuanBi, type DongTacSo } from './mayDien';
 
 const TAI = {
@@ -30,6 +31,16 @@ const TAI = {
   taiNghe: () => import('./dongTac/taiNghe.json'),
   caCao: () => import('./dongTac/caCao.json'),
   ngoiCaCao: () => import('./dongTac/ngoiCaCao.json'),
+  goCode: () => import('./dongTac/goCode.json'),
+  goNhanh: () => import('./dongTac/goNhanh.json'),
+  saoChayDuoc: () => import('./dongTac/saoChayDuoc.json'),
+  loiDo: () => import('./dongTac/loiDo.json'),
+  batBo: () => import('./dongTac/batBo.json'),
+  vitCaoSu: () => import('./dongTac/vitCaoSu.json'),
+  choBuild: () => import('./dongTac/choBuild.json'),
+  testXanh: () => import('./dongTac/testXanh.json'),
+  deploy: () => import('./dongTac/deploy.json'),
+  gitCommit: () => import('./dongTac/gitCommit.json'),
 } as const;
 export type TenNet = keyof typeof import('./netMat.json'); let netMat: Promise<Record<TenNet, NetMat>> | null = null;
 let khoTieng: Promise<KhoTieng> | null = null; export const layTieng = (): Promise<KhoTieng> => (khoTieng ??= import('./tiengNana.json').then((m) => ((m as { default?: unknown }).default ?? m) as unknown as KhoTieng));
@@ -37,4 +48,7 @@ let khoTieng: Promise<KhoTieng> | null = null; export const layTieng = (): Promi
 export const layNet = (ten: TenNet): Promise<NetMat> => (netMat ??= import('./netMat.json').then((m) => ((m as { default?: unknown }).default ?? m) as unknown as Record<TenNet, NetMat>)).then((k) => k[ten]);
 export type TenDongTac = keyof typeof TAI; export const TEN_DONG_TAC = Object.keys(TAI) as TenDongTac[];
 const nho = new Map<TenDongTac, DongTacSo>();
-export async function layDongTac(ten: TenDongTac): Promise<DongTacSo> { const co = nho.get(ten); if (co) return co; const m = (await TAI[ten]()) as unknown as { default?: DongTac } & DongTac; const s = chuanBi(m.default ?? m); nho.set(ten, s); return s; }
+let goiLT: Promise<void> | null = null; const taiLapTrinh = () => (goiLT ??= import('./vatLapTrinh').then((g) => themVat({ vat: g.VAT_LAP_TRINH, nam: g.NAM_LAP_TRINH, kep: g.KEP_LAP_TRINH, nguc: g.NGUC_LAP_TRINH, mau: g.MAU_LAP_TRINH })));
+/** Còn trong kho nhưng không tự diễn ở đâu: chủ web chọn kiểu gõ ngực cho "đang nghĩ" (24/12/2026). */
+export const CAT_KHO: readonly TenDongTac[] = ['dangNghi'];
+export async function layDongTac(ten: TenDongTac): Promise<DongTacSo> { const co = nho.get(ten); if (co) return co; const m = (await TAI[ten]()) as unknown as { default?: DongTac } & DongTac; const d = m.default ?? m; if (d.goi === 'lapTrinh') await taiLapTrinh(); const s = chuanBi(d); nho.set(ten, s); return s; }

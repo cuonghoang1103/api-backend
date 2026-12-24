@@ -44,5 +44,6 @@ export default {
     'cloudarch-2-1-vi-sao-nhieu-tk': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/02-da-tai-khoan-va-to-chuc/02-01-vi-sao-nhieu-tk-518602f6.mp4' }, defaultVideoTrack: 'VI' },
     'cloudarch-4-5-nen-tang-noi-bo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/04-compute-va-nen-tang/04-05-nen-tang-noi-bo-45ba3644.mp4' }, defaultVideoTrack: 'VI' },
     'cloudarch-4-3-serverless-kien-truc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/04-tinh-toan-va-nen-chay/04-03-serverless-kien-truc-baa43b4b.mp4' }, defaultVideoTrack: 'VI' },
+    'cloudarch-4-4-gia-may': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-architecture/04-tinh-toan-va-nen-chay/04-04-gia-may-4515ec2d.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

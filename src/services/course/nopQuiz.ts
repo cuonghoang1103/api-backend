@@ -69,6 +69,17 @@ export async function nopQuiz(userId: number, lessonId: number, tho: unknown): P
   return { attemptId: r.id, correct, total };
 }
 
+/** Phương án người này đã chọn ở lượt vừa nộp, xếp theo số thứ tự câu trong đề (câu 1 ⇒ 1). Chưa nộp, đề đã đổi, lỗi đọc ⇒ rỗng. */
+export async function daChonCua(userId: number, lessonId: number, quizData: unknown): Promise<Map<number, number[]>> {
+  const ra = new Map<number, number[]>();
+  try {
+    const l = await moiNhat(userId, lessonId); if (!l?.submittedAt || l.deHash !== vanTayDe(quizData)) return ra;
+    const a = (l.answers ?? {}) as Record<string, unknown>;
+    cauCua(quizData).forEach((c, i) => { const x = a[String(c.id ?? `q${i + 1}`)]; if (Array.isArray(x)) ra.set(i + 1, x.filter((y): y is number => Number.isInteger(y))); });
+  } catch (e) { logger.warn('nopQuiz: không đọc được phương án đã chọn', { lessonId, error: (e as Error).message }); }
+  return ra;
+}
+
 export async function duocXemDapAn(userId: number | null | undefined, bai: { id: number; instructorId?: number | null; quizData: unknown }): Promise<boolean> {
   if (!userId) return false;
   try {

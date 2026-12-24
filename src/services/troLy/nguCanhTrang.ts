@@ -208,7 +208,7 @@ export function khoiNguCanhTrang(nc: NguCanhTrang | null | undefined): string {
   if (nc.chan) {
     dong.push('Người dùng đang trong PHÒNG THI TÍNH GIỜ. Trang CỐ Ý không gửi nội dung đề trong giờ thi.');
     dong.push('- Nếu được hỏi "câu này / phần này / bài này": nói ngắn gọn rằng trong giờ thi trang không chia sẻ đề với CuongMini; sau khi nộp bài, hoặc ở chế độ "Ôn cùng CuongMini" (không tính giờ), CuongMini sẽ giải thích chi tiết.');
-    dong.push('- Không suy đoán nội dung đề. Câu hỏi chung không liên quan tới bài thi thì vẫn trả lời bình thường.');
+    dong.push('- Không suy đoán nội dung đề. Sức khoẻ, tâm lý, chia thời gian, thao tác trang, điểm, hỗ trợ và chuyện không liên quan tới bài thi thì vẫn trả lời bình thường.');
     dong.push('<ngu_canh_trang>');
     dong.push(`loai: ${TEN_LOAI['thi-that']}`);
     if (nc.tieuDe) dong.push(`tieu_de: ${voHieuThe(nc.tieuDe)}`);

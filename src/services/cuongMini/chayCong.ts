@@ -11,7 +11,7 @@ import { GiuDauCau, laCauLoiTraLoiTuDo, laLoiTienHoacKhoa } from '../llm/cauLoiC
 import { ghiGwaiHong, ghiPhucVu } from '../llm/soPhucVu.js';
 import { logger } from '../../utils/logger.js';
 import { tienCuaLuot } from './giaCong.js';
-import { GiuDanhTinh } from './giuDanhTinh.js';
+import { LocRa } from './locRa.js';
 
 export type Cong = 'gwai' | 'modelapi';
 /** `muc`, `choChuDauMs` riêng cho điểm này (bỏ trống ⇒ theo yêu cầu). */
@@ -29,6 +29,10 @@ export interface YeuCauChay {
   /** Hàm ⇒ dựng riêng cho từng điểm (vd PDF: gwai nhận tệp gốc, modelapi nhận chữ đã rút). */
   messages: TinChat[] | ((d: Diem) => Promise<TinChat[]> | TinChat[]); maxTokens: number; muc?: MucSuyLuan | null; nhietDo?: number;
   signal?: AbortSignal; choChuDauMs: number;
+  /** Câu người dùng vừa hỏi, khi tin nhắn cuối còn lẫn ngữ cảnh; để biết họ có đang hỏi gốc gác của trợ lý không. */
+  cauHoi?: string;
+  /** Quá chừng này mà điểm đầu chưa ra chữ thì hỏi thêm điểm kế, ai ra chữ trước thì dùng. Bỏ trống ⇒ lần lượt từng điểm. */
+  duaSauMs?: number;
   /** Tên đường cho bảng "cổng nào đang phục vụ" của quản trị. */
   duong?: string;
   /** Gọi đúng một lần khi model ĐÃ nhả chữ (kể cả gãy giữa chừng): số token và tiền của lượt. */
@@ -152,17 +156,41 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
  * Trả `true` khi có câu trả lời. `khiLui` cho nơi gọi ghi log. Cổng báo 429 thì cả nhóm model đó nghỉ, nên các điểm cùng nhóm phía sau cũng bị bỏ qua.
  */
 export async function* chayChuoi(ds: readonly Diem[], o: YeuCauChay, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): AsyncGenerator<string, boolean, unknown> {
-  for (const d of ds) {
+  const daThu = new Set<Diem>();
+  for (const [i, d] of ds.entries()) {
     if (o.signal?.aborted) return false;
-    if (!diemDungDuoc(d)) continue;
-    let n = 0;
-    const loc = new GiuDanhTinh();
-    try { for await (const t of chayDiem(d, o)) { n += t.length; const x = loc.day(t); if (x) yield x; } const c = loc.xong(); if (c) yield c; return true; } catch (e) {
+    if (daThu.has(d) || !diemDungDuoc(d)) continue;
+    let n = 0; const loc = new LocRa(o.system, o.cauHoi ?? cauCuoi(o.messages));
+    let luong: AsyncGenerator<string, void, unknown> = chayDiem(d, o); let dau: IteratorResult<string, void> | null = null; let dung = d;
+    try {
+      const ke = o.duaSauMs ? ds.slice(i + 1).find((x) => !daThu.has(x) && diemDungDuoc(x) && nhom(x) !== nhom(d)) : undefined;
+      if (ke) { const t = await dua(d, ke, o, () => { daThu.add(ke); }, khiLui); luong = t.luong; dau = t.dau; dung = t.diem; }
+      for (let r = dau ?? await luong.next(); !r.done; r = await luong.next()) { n += r.value.length; const x = loc.day(r.value); if (x) yield x; }
+      const c = loc.xong(); if (c) yield c; return true;
+    } catch (e) {
       const c = n && !o.signal?.aborted ? loc.xong() : ''; if (c) yield c;
       if (o.signal?.aborted) return n > 0;
-      khiLui?.(d, e, n);
+      khiLui?.(dung, e, n);
       if (n) return true;
-    }
+    } finally { void luong.return?.().catch(() => {}); }
   }
   return false;
+}
+const cauCuoi = (m: YeuCauChay['messages']): string => { const c = typeof m === 'function' ? undefined : m.at(-1)?.content; return typeof c === 'string' ? c : ''; };
+
+/**
+ * ĐUA CHỮ ĐẦU: đo 24/12/2026, một phần mười số lượt chờ hơn 8 giây vì cổng đang nghẽn, trong khi cổng kia vẫn rảnh. Điểm đầu im quá `duaSauMs` thì hỏi thêm
+ * điểm kế; ai ra chữ trước thì dùng, bên kia huỷ ngay (không tính là hỏng, không ghi tiền). Cả hai hỏng thì ném lỗi của điểm đầu.
+ */
+async function dua(a: Diem, b: Diem, o: YeuCauChay, daDungB: () => void, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): Promise<{ luong: AsyncGenerator<string, void, unknown>; dau: IteratorResult<string, void>; diem: Diem }> {
+  let thang: Diem | null = null;
+  const mo = (d: Diem) => { const huy = new AbortController(); const theo = () => huy.abort(); o.signal?.addEventListener('abort', theo, { once: true }); const luong = chayDiem(d, { ...o, signal: huy.signal, khiXong: (x) => { if (thang === d) o.khiXong?.(x); } }); return { d, huy, luong, dau: luong.next().then((r) => ({ r, d })) }; };
+  const x = mo(a); let hen: NodeJS.Timeout | undefined;
+  const som = await Promise.race([x.dau.then((k) => k, (e: unknown) => ({ loi: e })), new Promise<null>((r) => { hen = setTimeout(() => r(null), o.duaSauMs); })]).finally(() => clearTimeout(hen));
+  if (som) { thang = a; if ('loi' in som) throw som.loi; return { luong: x.luong, dau: som.r, diem: a }; }
+  daDungB(); const y = mo(b);
+  try {
+    const k = await Promise.any([x.dau, y.dau]); thang = k.d; const thua = k.d === a ? y : x; thua.dau.catch(() => {}); thua.huy.abort(); void thua.luong.return().catch(() => {});
+    return { luong: (k.d === a ? x : y).luong, dau: k.r, diem: k.d };
+  } catch (e) { const loi = (e as AggregateError).errors ?? [e]; khiLui?.(b, loi[1], 0); throw loi[0]; }
 }

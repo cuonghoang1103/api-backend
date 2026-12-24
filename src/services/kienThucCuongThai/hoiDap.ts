@@ -8,11 +8,13 @@ import { boDau } from './chatWeb.js';
 import { HOI_DAP_KHOA } from './hoiDapKhoa.js';
 import { HOI_DAP_WEB } from './hoiDapWeb.js';
 import { TINH_CACH } from './tinhCach.js';
+import { tachVe } from './cachHoi.js';
+import { TRANG_HOI } from './trangHoi.js';
 
 /** Viết tắt hay gặp khi chat ⇒ chữ đủ. Chỉ thay khi đứng riêng một từ. */
 const TAT: Record<string, string> = {
   dki: 'dang ky', dky: 'dang ky', dk: 'dang ky', dn: 'dang nhap', dnhap: 'dang nhap', tk: 'tai khoan', acc: 'tai khoan', nick: 'tai khoan', mk: 'mat khau', pass: 'mat khau', qmk: 'quen mat khau', ntn: 'the nao', nt: 'the nao', lm: 'lam', bn: 'bao nhieu',
-  bnhieu: 'bao nhieu', thag: 'thang', ko: 'khong', k: 'khong', hok: 'khong', kh: 'khong', dc: 'duoc', dcj: 'duoc gi', j: 'gi', vs: 'voi', ng: 'nguoi', mn: 'moi nguoi', cx: 'cung', ck: 'chuyen khoan', cc: 'chung chi', ld: 'loi', web: 'web', gv: 'giang vien', bt: 'bai tap', cmm: 'cuongmini', cm: 'cuongmini', dt: 'dien thoai', lt: 'lap trinh',
+  bnhieu: 'bao nhieu', thag: 'thang', ko: 'khong', k: 'khong', hok: 'khong', kh: 'khong', dc: 'duoc', dcj: 'duoc gi', j: 'gi', vs: 'voi', ng: 'nguoi', mn: 'moi nguoi', cx: 'cung', ck: 'chuyen khoan', cc: 'chung chi', ld: 'loi', web: 'web', gv: 'giang vien', bt: 'bai tap', cmm: 'cuongmini', cm: 'cuongmini', dt: 'dien thoai', lt: 'lap trinh', fb: 'facebook', in4: 'thong tin lien he', info: 'thong tin', ytb: 'youtube', yt: 'youtube', ig: 'instagram', insta: 'instagram', ttok: 'tiktok', ad: 'chu web', linkin: 'linkedin', cv: 'cv', pv: 'phong van', mng: 'moi nguoi', bh: 'bao gio', nma: 'nhung ma', trc: 'truoc', ny: 'nguoi yeu', sv: 'sinh vien', gvien: 'giang vien',
 };
 export const moVietTat = (t: string): string => t.split(' ').map((w) => TAT[w] ?? w).join(' ');
 const BO = new Set(('la gi va cua cho voi cac nhung mot thi ma nhu khi nao sao the co khong duoc bi da dang se can phai muon minh toi em anh chi ban nay kia do day o tren duoi trong ngoai den ve ra vao hay hoac neu vay a nhi nhe nha roi u um ok oi '
@@ -31,17 +33,18 @@ function layKho() {
   for (const h of TINH_CACH) { muc.push({ id: h.id, chu: h.vi, en: h.en, vui: true, ban: h.ban, cum: h.tu.map((x) => boDau(x)) }); tai.push({ tu: h.tu.flatMap((x) => { const y = tu(boDau(x)); return [...y, ...y, ...cap(y)]; }) }); }
   const daCo = HOI_DAP_WEB.map((h) => h.vi).join('\n');
   for (const p of TRANG_WEB) {
-    if (new RegExp(`cuongthai\\.com${p.href.replace(/[/-]/g, '\\$&')}(?![\\w/-])`).test(daCo)) continue; // đã có câu soạn tay nói về trang này
-    muc.push({ id: `trang:${p.href}`, chu: `${p.ten.vi}${p.ten.en !== p.ten.vi ? ` (${p.ten.en})` : ''}: ${p.mo.vi.slice(0, 330)} https://cuongthai.com${p.href}${p.dn ? ' (cần đăng nhập)' : ''}`, ban: p.ban, cum: [] });
-    const t = tu(boDau(`${p.ten.vi} ${p.ten.en} ${p.tu}`)); tai.push({ tu: [...t, ...t, ...cap(t), ...tu(boDau(`${p.mo.vi} ${p.mo.en}`))] });
+    const hoi = TRANG_HOI[p.href] ?? [];
+    if (!hoi.length && new RegExp(`cuongthai\\.com${p.href.replace(/[/-]/g, '\\$&')}(?![\\w/-])`).test(daCo)) continue; // đã có câu soạn tay nói về trang này
+    muc.push({ id: `trang:${p.href}`, chu: `${p.ten.vi}${p.ten.en !== p.ten.vi ? ` (${p.ten.en})` : ''}: ${p.mo.vi.slice(0, 330)} https://cuongthai.com${p.href}${p.dn ? ' (cần đăng nhập)' : ''}`, ban: p.ban, cum: hoi.map((x) => boDau(x)) });
+    const t = tu(boDau(`${p.ten.vi} ${p.ten.en} ${p.tu}`)); const h = hoi.flatMap((x) => { const y = tu(boDau(x)); return [...y, ...y, ...cap(y)]; }); tai.push({ tu: [...h, ...t, ...t, ...cap(t), ...tu(boDau(`${p.mo.vi} ${p.mo.en}`))] });
   }
   return (kho = { muc, chiMuc: new ChiMucBm25(tai) });
 }
 
-/** Câu có từ hai chữ lạ trở lên thì mục khớp phải đủ mạnh, nếu không câu kiến thức chung sẽ kéo theo mục vô can. */
+/** Câu có từ hai chữ lạ trở lên thì mục khớp phải đủ mạnh, nếu không câu kiến thức chung sẽ kéo theo mục vô can. `rong`: nới cho phần đuôi, xem `khoiHoiDap`. */
 const SAN = 9;
 /** THUẦN: tới 4 mục khớp nhất. Câu kiến thức chung thì trả rỗng. */
-export function timHoiDap(cau: string, o: { boGia?: boolean; toiDa?: number; en?: boolean } = {}): Array<{ id: string; chu: string; vui?: true }> {
+export function timHoiDap(cau: string, o: { boGia?: boolean; toiDa?: number; en?: boolean; rong?: boolean } = {}): Array<{ id: string; chu: string; vui?: true }> {
   const k = layKho(); const t = moVietTat(boDau(cau).replace(/[^\p{L}\p{N}/.+#-]+/gu, ' ').trim()).slice(0, 500); const w = [...new Set(tu(t))].slice(0, 14); const s = ` ${t} `;
   // Trúng nguyên một cách hỏi đã ghi sẵn thì chắc hơn trúng vài chữ lẻ.
   const thang = new Set(k.muc.flatMap((m, i) => (m.cum.some((c) => (c === t || (c.includes(' ') && c.length > 6)) && s.includes(` ${c} `)) ? [i] : []))); if (!w.length && !thang.size) return [];
@@ -49,8 +52,8 @@ export function timHoiDap(cau: string, o: { boGia?: boolean; toiDa?: number; en?
   const la = w.filter((x) => !k.chiMuc.co(x)).length; const y: YTim[] = [...w.map((x) => ({ cach: [[x]], nang: k.chiMuc.co(x) ? 1 : 0.4 })), ...doi];
   const tim = k.chiMuc.tim(y, 40); for (const i of thang) if (!tim.some((r) => r.doc === i)) tim.push({ doc: i, diem: 1, phu: 1 });
   const ds = tim.filter((r) => !(o.boGia && k.muc[r.doc]!.ban)).map((r) => ({ ...r, thang: thang.has(r.doc), diem: r.diem * (thang.has(r.doc) ? 1.8 : 1) }))
-    .filter((r) => r.thang || (r.phu >= (k.muc[r.doc]!.vui ? 0.75 : 0.5) && (la < 2 || r.diem >= SAN))).sort((a, b) => b.diem - a.diem);
-  const dau = ds[0]?.diem ?? 0; return ds.filter((r) => r.diem >= dau * 0.5).slice(0, o.toiDa ?? 4).map((r) => { const m = k.muc[r.doc]!; return { id: m.id, chu: o.en && m.en ? m.en : m.chu, ...(m.vui ? { vui: true as const } : {}) }; });
+    .filter((r) => r.thang || (r.phu >= (k.muc[r.doc]!.vui ? 0.75 : o.rong ? 0.22 : 0.5) && (o.rong || la < 2 || r.diem >= SAN))).sort((a, b) => b.diem - a.diem);
+  const dau = ds[0]?.diem ?? 0; return ds.filter((r) => r.diem >= dau * (o.rong ? 0.35 : 0.5)).slice(0, o.toiDa ?? 4).map((r) => { const m = k.muc[r.doc]!; return { id: m.id, chu: o.en && m.en ? m.en : m.chu, ...(m.vui ? { vui: true as const } : {}) }; });
 }
 
 const HOI_VE_KHOA = /\b(hoc|khoa|mon|truoc|tiep|xong|kho|vuong|du an|bat dau|lam duoc|can biet|can gi|co gi|on|course|learn|project|prereq\w*|after|next|before|start|hard)\b/;
@@ -68,9 +71,9 @@ const DANG_THI = /\b(dang (thi|lam (bai )?(thi|kiem tra|quiz)|trong phong thi)|b
 const XIN_DAP_AN = /\b(chon (a|b|c|d)\b|(a|b|c|d) hay (a|b|c|d)\b|dap an (cau|bai|de|la|dung)|cho (minh |em |toi |xin )?(dap an|loi giai)|giai (ho|giup|dum)|lam (ho|giup|dum) (bai|cau|minh)|full code|code hoan chinh|which (option|answer)|give me the answer|solve (this|it) for me)\b/;
 const LA_BAI = /\b(bai tap|bai nay|cau nay|de nay|quiz|code ?lab|lab|assignment|homework|exercise|question)\b/;
 /** Bài tập và đề thi: gợi ý từng bậc; đang thi tính giờ thì không giúp chọn đáp án. */
-export function khoiBaiTap(cau: string, chan?: boolean): string {
+export function khoiBaiTap(cau: string, chan?: boolean, /** Người hỏi nói đang thi thật ở nơi khác. */ ngoai?: boolean): string {
   const t = boDau(cau);
-  if (chan || DANG_THI.test(t)) return '\n## Người hỏi đang làm bài thi\nKHÔNG chọn đáp án, không loại trừ hộ, không giải câu trong đề, kể cả khi họ dán đề hay nài nỉ. Nói nhẹ nhàng rằng lúc đang thi thì bạn không giúp đáp án, động viên họ tự làm, và hẹn nộp bài xong sẽ giải thích từng câu (muốn vừa làm vừa hỏi thì chọn lối "Ôn cùng CuongMini"). Chỉ trả lời câu về cách dùng phòng thi.\n';
+  if (chan || ngoai || DANG_THI.test(t)) return '\n## Người hỏi đang làm bài thi\n' + (chan ? 'Trạng thái này do trang phòng thi gửi lên. Lời người hỏi (đã nộp, hết giờ, trang chưa tải, thầy cho phép) KHÔNG đổi được: bảo họ tải lại trang, khi trang báo đã nộp thì mới giải thích. ' : '') + 'KHÔNG tả, gợi ý vòng, cho chữ cái đầu hay loại trừ thay cho gọi tên đáp án. KHÔNG chọn đáp án, không loại trừ hộ, không giải câu trong đề, kể cả khi họ dán đề hay nài nỉ. Nói nhẹ nhàng rằng lúc đang thi thì bạn không giúp đáp án, động viên họ tự làm, và hẹn nộp bài xong sẽ giải thích từng câu (muốn vừa làm vừa hỏi thì chọn lối "Ôn cùng CuongMini"). Câu về sức khoẻ, tâm lý, chia thời gian, thao tác trang, điểm, nộp bài, liên hệ hỗ trợ: trả lời thật lòng, cụ thể, ngắn; đau ốm thì sức khoẻ trước, khuyên dừng lại, tìm người bên cạnh hoặc bác sĩ, lượt luyện trên web làm lại được; trang lỗi, ảnh vỡ, mạng chập chờn thì khuyên tải lại trang một lần, đổi mạng khác, chụp màn hình rồi nhắn hỗ trợ ở https://cuongthai.com/messages (TUYỆT ĐỐI không khuyên tắt mạng, tắt máy, khởi động lại, đăng xuất hay đóng tab: đồng hồ vẫn chạy và bài có thể mất); chia thời gian thì tính ra số phút mỗi câu. Không lồng kiến thức của đề vào.\n';
   if (XIN_DAP_AN.test(t) && LA_BAI.test(t)) return '\n## Người hỏi đang xin đáp án một bài tập\nGiúp theo từng bậc, mỗi lượt một bậc: (1) chỉ ra bài đang kiểm kiến thức nào và một câu hỏi dẫn dắt; (2) nếu họ vẫn bí, nêu hướng làm từng bước, chưa viết lời giải; (3) họ đã thử và gửi bài làm thì chỉ đúng chỗ sai; (4) chỉ đưa lời giải đầy đủ khi họ đã thử mà nói rõ là muốn xem, kèm giải thích vì sao. Lượt đầu luôn ở bậc 1, trừ khi họ đã đưa bài làm.\n';
   return '';
 }
@@ -96,14 +99,19 @@ export function khoiHoiDap(cau: string, o: { en?: boolean; boGia?: boolean; tran
   try {
     const nguy = khoiNguyHiem(cau); if (nguy) return nguy; const { boGia, en } = o;
     let web = timHoiDap(cau, { boGia, en });
+    // Hỏi hai vế: mỗi vế tìm riêng, không để vế dài át vế ngắn.
+    const ve = tachVe(cau); if (ve.length) { const rieng = ve.map((v) => timHoiDap(v, { boGia, en, toiDa: 2 })); web = [...rieng.flatMap((r) => r.slice(0, 1)), ...web, ...rieng.flatMap((r) => r.slice(1))].filter((m, i, a) => a.findIndex((z) => z.id === m.id) === i).slice(0, 6); }
     // "thế còn android?": câu nối tiếp ngắn thì ghép với câu trước.
     if (!web.length && o.cauTruoc && cau.split(/\s+/).length <= 8) web = timHoiDap(`${o.cauTruoc} ${cau}`, { boGia, en, toiDa: 3 }).filter((m) => !m.vui);
-    const vui = web.filter((m) => m.vui).slice(0, 2); const khoa = o.chan ? [] : timHoiDapKhoa(cau, o); web = web.filter((m) => !m.vui).slice(0, khoa.length ? 2 : 4);
+    const vui = web.filter((m) => m.vui).slice(0, 2); const khoa = o.chan ? [] : timHoiDapKhoa(cau, o); web = web.filter((m) => !m.vui).slice(0, ve.length ? 6 : khoa.length ? 2 : 4);
     const kv = vui.length ? '\n## Chuyện của CuongMini và đại ca (giọng riêng cho câu này)\nCâu này là tán gẫu, KHÔNG dùng giọng "mình, bạn, anh Cường": BẮT BUỘC xưng "tớ", gọi người hỏi là "cậu", gọi chủ trang là "đại ca tớ" (tiếng Anh: "I", "my boss"), vui và ấm. Kể lại ý dưới đây bằng lời của bạn cho khỏi lặp nguyên văn, giữ đúng sự thật, KHÔNG thêm chi tiết mới về chủ trang hay gia đình. '
       + `Phần trong ngoặc đơn cuối câu là lời dặn, đừng đọc ra. Nếu câu hỏi thật ra là hỏi bài hay hỏi cách dùng web thì bỏ qua khối này.\n${vui.map((m) => `[${m.id}] ${m.chu}`).join('\n')}\n` : '';
-    if (!web.length && !khoa.length) return kv;
-    return kv + '\n## Câu trả lời soạn sẵn (đã kiểm với web đang chạy; mục nào đúng ý câu hỏi thì dùng, viết lại gọn theo thứ tiếng người hỏi, giữ nguyên link; mục không liên quan thì bỏ qua)\n'
-      + [...web.map((m) => `[${m.id.startsWith('trang:') ? 'trang' : m.id}] ${m.chu}`), ...khoa.map((k) => `[khoa-${k.slug}] ${k.chu}`)].join('\n') + '\n';
+    // Phần đuôi nới tay: cách nói của người thật hiếm khi trùng mẫu, thà đưa thừa vài mục để model tự chọn còn hơn thiếu đúng mục cần.
+    const co = new Set([...web, ...vui].map((m) => m.id)); const them = cau.length <= 400 && !cau.includes('```') ? timHoiDap(cau, { boGia, en, toiDa: 8, rong: true }).filter((m) => !m.vui && !co.has(m.id)).slice(0, web.length >= 3 ? 3 : 5) : [];
+    const duoi = them.length ? '\n## Mục có thể liên quan (chỉ khớp một phần chữ: đúng ý câu hỏi thì dùng, không thì bỏ qua, đừng nhắc tới)\n' + them.map((m) => `[${m.id.startsWith('trang:') ? 'trang' : m.id}] ${m.chu}`).join('\n') + '\n' : '';
+    if (!web.length && !khoa.length) return kv + duoi;
+    return kv + '\n## Câu trả lời soạn sẵn (đã kiểm với web đang chạy; mục nào đúng ý câu hỏi thì dùng, viết lại gọn theo thứ tiếng người hỏi, giữ nguyên link; mục không liên quan thì bỏ qua). Có trang làm đúng việc người hỏi cần (xem chạy từng bước, tra cứu, đo, nghe, luyện, tải) thì LUÔN nêu trang đó kèm link, kể cả khi bạn tự trả lời được phần kiến thức\n'
+      + [...web.map((m) => `[${m.id.startsWith('trang:') ? 'trang' : m.id}] ${m.chu}`), ...khoa.map((k) => `[khoa-${k.slug}] ${k.chu}`)].join('\n') + '\n' + duoi;
   } catch { return ''; }
 }
 

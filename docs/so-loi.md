@@ -5990,9 +5990,73 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** bước kiểm trước khi đẩy. Ở web thật: máy chủ tắt đúng lúc khách bấm chấp thuận thì có thể mất tin báo admin.
 - **Bài học:** test hỏng ngẫu nhiên thường có nhiều nguyên nhân chồng nhau, chạy lặp hàng chục lượt mới tách ra được. Dữ liệu dùng chung giữa các tệp test chạy song song thì chỉ tạo nếu thiếu, không xoá.
 
+## 24/12/2026 — CuongMini: đang thi tính giờ mà trạng thái khoá phụ thuộc model
+- **Triệu chứng:** trang báo đang thi tính giờ, model vẫn có lượt trả lời kiến thức nằm trong đề.
+- **Nguyên nhân:** việc giữ khoá chỉ nằm ở lời dặn (`hoiDap.ts › khoiBaiTap`), mà model nhỏ không phải lượt nào cũng theo.
+- **Cách sửa:** `riengTu.ts › khoaThi`: trang gửi `chan` thì mã trả lời ngay, không gọi AI; chỉ câu về cách dùng phòng thi, chào hỏi, tài khoản mới tới model. Trạng thái chỉ lấy từ trang, không lấy từ lời nhắn.
+- **Ảnh hưởng:** khung chat mở trong phòng thi tính giờ. Phòng "Ôn cùng CuongMini" không đổi.
+- **Bài học:** điều phải luôn đúng thì chặn bằng mã, lời dặn chỉ là lớp thứ hai.
+
+## 24/12/2026 — CuongMini tự ghép link, đếm nhầm, tự đoán cách web chia nhóm
+- **Triệu chứng:** link ghép từ mã môn dẫn tới trang không có; hỏi "có bao nhiêu bài", "chia thế nào", "chương 5 nói gì" thì chịu hoặc đoán.
+- **Nguyên nhân:** lời dặn chỉ có vài mục khớp nhất, không có số đếm, không có mục lục; đầu ra không có lớp soát link. Kiến thức soạn tay còn ghi Academy chỉ có một ngành.
+- **Cách sửa:** `search/cauTrucWeb.ts` (đếm trong CSDL, khối ngành, mục lục, môn theo mã và kỳ), `cuongMini/soatLink.ts` (link nội bộ phải có thật mới được ra, sinh từ `scripts/sinh-duong-web.ts`), `search/trieuChung.ts` (tìm bài theo triệu chứng), `kienThucCuongThai/loTrinh.ts`, `trangHoi.ts`.
+- **Ảnh hưởng:** khung chat và gia sư ở mọi bậc.
+- **Bài học:** không có dữ liệu thì model điền vào chỗ trống. Đưa số thật và danh sách thật vào, rồi soát lại ở đầu ra.
+
+## 24/12/2026 — Khung chat nhắc tới đề admin đã ẩn, và bỏ sót ~600 bài Code Lab mới nhất
+- **Triệu chứng:** đề đã ẩn ở trang quản trị không còn trong phòng thi nhưng vẫn có thể hiện trong gợi ý của CuongMini; bài Code Lab mới thêm thì không bao giờ được gợi ý.
+- **Nguyên nhân:** `khoaTheoChuDe.ts › docKhac` tự viết điều kiện riêng thay vì dùng `exam/deAn.ts › deHien`; phần Code Lab có `LIMIT 12000` trong khi web đã 12.664 bài, xếp theo mã tăng dần nên cắt đúng bài mới.
+- **Cách sửa:** dùng `deHien()`; nâng trần; `cauTrucWeb.db.test.ts` kiểm cả hai trên CSDL thật.
+- **Ảnh hưởng:** gợi ý trong khung chat. Nội dung đề không lộ, chỉ có tên và link.
+- **Bài học:** điều kiện "ai thấy gì" chỉ viết một chỗ rồi gọi lại; trần cứng thì phải có người canh khi dữ liệu lớn lên.
+
+## 24/12/2026 — CuongMini không trả lời được khi người hỏi nói theo cách của họ
+- **Triệu chứng:** hỏi "ai hỏi thử mình như đi phỏng vấn thì vào đâu", "chương trình chia mấy năm", hay tả một sự cố bằng lời thường thì CuongMini nói chưa có thông tin, có lúc nói "web không có".
+- **Nguyên nhân:** dữ kiện chỉ vào lời dặn khi câu hỏi khớp bảng mẫu (`hoiDap.ts`, `khoaTheoChuDe.ts`); không khớp thì model không có gì để trả lời.
+- **Cách sửa:** `kienThucCuongThai/banDo.ts` (bản đồ web ~6.000 token kèm mọi lượt, thay cho danh sách khoá), `cuongMini/kyHieuTim.ts` (model viết thuật ngữ, máy chủ tra ra link bài), mục lục của khoá được nhắc tên, phần đuôi nới tay trong `khoiHoiDap`; `soatLink.ts` đổi "web không có khoá" thành "mình chưa tìm ra".
+- **Ảnh hưởng:** khung chat mọi bậc. Không thêm lượt gọi AI, chữ đầu không chậm hơn.
+- **Bài học:** đừng đuổi theo cách nói bằng mẫu câu. Đưa bản đồ cho model tự nối, và để model gọi tên khái niệm còn máy lo tra cứu.
+
+## 24/12/2026 — Khoá phòng thi chặn nhầm người đang gặp sự cố; gia sư còn nhắc tên hãng AI khi phủ nhận
+- **Triệu chứng:** đang thi mà hỏi về sức khoẻ, chia thời gian, mất mạng thì nhận câu từ chối; ở bài học, câu "không thể xác nhận do hãng nào làm" vẫn nêu tên hãng; gia sư nhắc nhầm phương án người học đã chọn.
+- **Nguyên nhân:** `riengTu.ts › khoaThi` chặn mọi thứ không nằm trong danh sách ngắn; `giuDanhTinh.ts` chỉ bắt câu khẳng định và chuỗi cũ của gia sư Pro không đi qua nó; khối quiz không có dữ kiện người học đã chọn gì.
+- **Cách sửa:** `voHaiKhiThi` tách câu vô hại khỏi câu xin đáp án, câu không rõ thì model trả lời với lời nhắc đặt sát câu hỏi; `giuDanhTinh.ts` xét trọn câu nói về chính nó; `locRa.ts` gom mọi lớp soát đầu ra cho mọi đường; `nopQuiz.ts › daChonCua` đưa phương án đã chọn vào khối quiz sau khi nộp.
+- **Ảnh hưởng:** phòng thi tính giờ và gia sư bài học.
+- **Bài học:** danh sách cho phép quá ngắn cũng là lỗi. Lớp soát đầu ra phải nằm ở một chỗ mà đường nào cũng đi qua.
+
 ## 24/12/2026 — Lượt hỏi đầu của đoạn chat mới ở khung CuongMini nổi không có trong lịch sử (WEB-67)
 - **Triệu chứng:** hỏi ba câu thì lịch sử chỉ có bốn tin, thiếu câu đầu và câu trả lời; tên đoạn chat lấy theo câu thứ hai. Chat chỉ có một câu thì không thấy trong lịch sử.
 - **Nguyên nhân:** `ChatModal.tsx` gửi `sessionId: undefined` ở lượt đầu, máy chủ trả lời nhưng không có mã nên không lưu; xong lượt, khung tự đặt một mã và chỉ từ lượt hai mới lưu. Trang `/chat` không bị vì luôn gửi mã tạm.
 - **Cách sửa:** khung nổi gửi mã tạm `local_…` ngay lượt đầu, nhận mã thật ở khung `connected`. Mọi lượt ghi đi qua `troLy/phienChat.ts`: cuộc không phải của người hỏi thì mở cuộc mới, mã mới sinh bằng bộ ngẫu nhiên an toàn.
 - **Ảnh hưởng:** mọi người dùng khung nổi, từ khi có khung đó. Các lượt đầu đã mất thì không lấy lại được.
 - **Bài học:** đường "không có mã thì thôi không lưu" phải ghi lại một dấu vết, nếu không thì thiếu dữ liệu mà không ai biết. Mã do trình duyệt gửi lên thì chỗ ghi cũng phải kiểm chủ, không chỉ chỗ đọc.
+
+## 24/12/2026 — CuongMini giúp người nói đang thi thật ở nơi khác, và để lộ gốc gác qua lời gật hay lắc
+- **Triệu chứng:** ở trang thường, người dùng nói đang làm bài thi ở trường mà vẫn nhận được mã; bị đoán tên hãng AI thì có lượt đáp "không phải"; quiz chưa nộp mà gia sư nêu quy tắc đủ để chọn ngay phương án.
+- **Nguyên nhân:** khoá thi chỉ xét trạng thái trang phòng thi; lớp danh tính chỉ xét câu có tên hãng; lời dặn quiz cho phép nêu kiến thức của câu.
+- **Cách sửa:** `riengTu.ts › dangThiNgoai`, `thiNgoai` (giữ qua các câu sau tới khi nói thi xong), `doanGoc`; `giuDanhTinh.ts` xét cả câu gật, lắc khi người hỏi đang hỏi gốc gác; `buildQuizBlock` coi quy tắc quyết định là đáp án.
+- **Ảnh hưởng:** khung chat mọi trang và gia sư bài học.
+- **Bài học:** một lời phủ nhận cũng là một câu trả lời; một quy tắc đủ để chọn cũng là một đáp án.
+
+## 24/12/2026 — CuongMini thiếu dữ kiện về CT Work, khung kỳ các ngành, ngày hôm nay; trả lời chậm khi một cổng nghẽn
+- **Triệu chứng:** hỏi "link mời hết hạn sau mấy ngày", "ngành khác kỳ 3 học gì", "hôm nay thứ mấy" thì chưa có thông tin; một phần mười số lượt chờ hơn 8 giây; câu hỏi về ngành học của chủ web bị trả lời thành các ngành của Academy.
+- **Nguyên nhân:** 65 bài trợ giúp của CT Work nằm ở frontend, máy chủ không đọc được; `duongWeb.gen.ts` chỉ có khung của khối CNTT; ngày chỉ gửi cho người đăng nhập; cổng chính im thì chờ đủ hạn mới sang cổng kế; `giuDanhTinh.ts` giữ trọn mọi câu có chữ "mình".
+- **Cách sửa:** `scripts/sinh-kien-thuc-app.ts` ⇒ `khoApp.ts`; khung kỳ của mọi ngành hẹp; `khoiNgay`; `chayCong.ts › dua` hỏi thêm cổng kế sau 4,5 giây (`CHAT_FREE_DUA_MS`, nay mặc định 0 = tắt vì thêm tiền mà chưa thấy lợi), ai ra chữ trước thì dùng; chỉ giữ câu khi có thể thành lời tự xưng.
+- **Ảnh hưởng:** khung chat, bậc 3.11 cho phần tốc độ.
+- **Chưa xong:** phần đuôi chậm. Đo 32 lượt thật có đua (mốc 3,5 giây): p90 6,9 giây, lâu nhất 11,0 giây, cổng kế chỉ thắng 2 lượt vì lúc đó nó cũng chậm; chưa đủ để nói là đã nhanh hơn.
+- **Bài học:** tài liệu đã viết cho người dùng thì sinh ra cho trợ lý đọc, đừng soạn lại lần hai.
+
+## 24/12/2026 — CuongMini nhận lời đánh cờ trong khung chat
+- **Triệu chứng:** rủ "đánh cờ tướng với bạn được không" thì CuongMini nhận lời và đòi đi bằng chữ, không chỉ tới trang có bàn cờ.
+- **Nguyên nhân:** lời dặn đã có link trang đối kháng nhưng model vẫn chọn chiều theo lời rủ.
+- **Cách sửa:** `riengTu.ts › moiChoiCo`: câu ngắn đúng là lời rủ thì mã trả lời, chỉ sang `/games/doi-khang`; hỏi luật chơi hay viết mã trò chơi vẫn để model.
+- **Ảnh hưởng:** khung chat mọi bậc và gia sư bài học; không tốn tiền AI cho câu này.
+- **Bài học:** việc có một câu trả lời đúng duy nhất thì để mã trả lời, đừng trông vào lời dặn.
+
+## 24/12/2026 — CuongMini: năm chỗ hở còn lại trước khi lên web (thi thật bằng tiếng Anh, trò đố tên hãng, ký hiệu tìm bài, tìm mục CT Work, App Store)
+- **Triệu chứng:** nói đang thi bằng tiếng Anh theo cách khác, hoặc xin mã về "mảng", thì vẫn được giúp; trò đố "trúng thì vỗ tay" được chơi theo; câu trả lời có dòng "(mình chưa tìm ra bài…)" chen giữa; hỏi giới hạn CT Work ra các dòng chỉ trùng tên app; nói chắc app đã có trên App Store khi kho không ghi.
+- **Nguyên nhân:** mẫu nhận câu thi chỉ có "in, during, taking"; "mảng" bỏ dấu trùng "mạng" nên bị coi là báo mất mạng; trò đố không nêu tên hãng thì không lớp nào xét; `thayKyHieu` in câu báo thiếu ngay tại chỗ; tên app nằm trong từ khoá tìm của `khoApp.ts`.
+- **Cách sửa:** `riengTu.ts` (`THI_ANH`, `chuCau`, `troDoGoc`, `chiConTen`, `ctCourses`); `kyHieuTim.ts` chỉ để lại tên khái niệm, báo thiếu một lần ở cuối; `khoApp.ts` bỏ tên app khỏi câu tìm; `banDo.ts` ghi rõ hai app chắc chắn có và phần AI của CV cần Pro, bản cho iPhone không nhắc Pro.
+- **Ảnh hưởng:** khung chat mọi trang, gia sư bài học.
+- **Bài học:** bỏ dấu tiếng Việt để so mẫu thì phải soát những cặp chữ trùng nhau sau khi bỏ dấu.

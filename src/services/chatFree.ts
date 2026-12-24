@@ -13,6 +13,8 @@ import { modelTuGoi, suyLuanCho } from './llm/gateway.js';
 import { logger } from '../utils/logger.js';
 import { chayChuoi, type Diem, type DungThat, type TinChat } from './cuongMini/chayCong.js';
 
+/** Cổng chính im quá chừng này thì hỏi thêm cổng kế, ai ra chữ trước thì dùng. MẶC ĐỊNH TẮT: đo 32 lượt chỉ thắng 2 mà tốn thêm một lần gọi. Bật: `CHAT_FREE_DUA_MS=4500`. */
+export const duaSauMs = (): number => { const n = Number(process.env.CHAT_FREE_DUA_MS || 0); return Number.isFinite(n) && n > 0 ? n : 0; };
 export const choChuDauMs = (): number => Number(process.env.CHAT_FREE_CHO_CHU_MS) || 15_000;
 
 /** Haiku có ở cả hai cổng: modelapi hay báo quá nhanh (429) cho cả nhóm Claude khi dồn câu, lúc đó gwai trả lời bằng đúng model ấy. Rồi mới tới GPT. */
@@ -22,11 +24,11 @@ export function diemChatFree(): Diem[] {
 }
 
 /** Trả `true` khi đã có câu trả lời; `false` ⇒ nơi gọi đi tiếp lớp cuối (Groq). */
-export function chayChatFree(system: string, messages: TinChat[], o: { signal?: AbortSignal; maxTokens?: number; khiXong?: (d: DungThat) => void; duong?: string } = {}): AsyncGenerator<string, boolean, unknown> {
+export function chayChatFree(system: string, messages: TinChat[], o: { signal?: AbortSignal; maxTokens?: number; khiXong?: (d: DungThat) => void; duong?: string; cauHoi?: string } = {}): AsyncGenerator<string, boolean, unknown> {
   const muc = suyLuanCho('chat_free', diemChatFree()[0]!.model) ?? suyLuanCho('chat_free_lui', modelTuGoi('chat_free_lui'));
   return chayChuoi(diemChatFree(), {
     // Model GPT tính token suy luận vào trần ra ⇒ chừa chỗ.
-    system, messages, maxTokens: o.maxTokens ?? Math.max(config.aiMaxTokens, 3000), muc, nhietDo: config.aiTemperature, signal: o.signal, choChuDauMs: choChuDauMs(), khiXong: o.khiXong, duong: o.duong ?? 'chat:cuongmini-3.11',
+    system, messages, maxTokens: o.maxTokens ?? Math.max(config.aiMaxTokens, 3000), muc, nhietDo: config.aiTemperature, signal: o.signal, choChuDauMs: choChuDauMs(), duaSauMs: duaSauMs(), khiXong: o.khiXong, cauHoi: o.cauHoi, duong: o.duong ?? 'chat:cuongmini-3.11',
   }, (d, e, n) => logger.warn('[web-chat] CuongMini 3.11: model lỗi', { cong: d.cong, model: d.model, daChay: n, error: e instanceof Error ? e.message : String(e) }));
 }
 

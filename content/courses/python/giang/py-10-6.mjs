@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-10-6.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-10-6', 'Lab: from raw files to three numbers the boss trusts', 'Lab: từ tệp thô tới ba con số sếp tin được', [
+  [1, 'Lab: from raw files to three numbers the boss trusts', 'Lab: từ tệp thô tới ba con số sếp tin được',
+    '<p>The boss added up the column in Excel: 1,520,000. Your program says 600,000. Both have calculated correctly. If you cannot explain every line of the difference, he will believe Excel. Time: two hours.</p>',
+    '<p>Sếp cộng cột trong Excel ra 1.520.000. Chương trình của bạn nói 600.000. Cả hai đều tính đúng. Nếu bạn không giải thích được từng dòng chỗ lệch thì sếp vẫn sẽ tin Excel. Thời gian: 2 giờ.</p>'],
+  [2, 'The bridge', 'Cây cầu',
+    '<p>Two more rows have no amount at all, so they are missing from the picture: zero dong. This picture creates more trust than any explanation of your code.</p>',
+    '<p>Còn hai dòng không có số tiền nên không thấy trên hình: 0 đồng. Tấm hình này tạo ra niềm tin nhiều hơn mọi lời giải thích về mã.</p>'],
+  [3, 'The agreement', 'Bản thoả thuận',
+    '<p>Write such an agreement with the office before you write code. Half of the argument is over then.</p>',
+    '<p>Hãy viết bản thoả thuận như vậy với văn phòng trước khi viết mã. Xong bước này là hết nửa cuộc cãi nhau.</p>'],
+  [4, 'Step 1: keep everything, judge later', 'Bước 1: giữ hết, phán xét để sau',
+    '<p>Deleting and inserting happen in one transaction. If it crashes in between, the old data is still there.</p>',
+    '<p>Xoá và thêm nằm trong một giao dịch. Sập giữa chừng thì dữ liệu cũ vẫn còn.</p>'],
+  [5, 'Step 2: count in two independent ways', 'Bước 2: đếm bằng hai cách độc lập',
+    '<p>⏸ Stop here and write load.py, by_sql.py and by_pandas.py. The order of the rules is the difficult part.</p>',
+    '<p>⏸ Dừng ở đây và viết load.py, by_sql.py và by_pandas.py. Thứ tự các luật là phần khó.</p>'],
+  [6, 'What must come out', 'Kết quả phải ra',
+    '<p>⏸ Compare with your own program now.</p>',
+    '<p>⏸ So với chương trình của bạn ngay bây giờ.</p>'],
+  [7, 'Four rows that decide', 'Bốn dòng quyết định',
+    '<p>⏸ Can you explain SM-5 to the boss in two sentences? That is worth two points.</p>',
+    '<p>⏸ Bạn giải thích được ca SM-5 cho sếp trong hai câu không? Chỗ đó đáng hai điểm.</p>'],
+  [8, 'Points', 'Thang điểm',
+    '<p>An alarm that you have never heard is an alarm that you cannot trust.</p>',
+    '<p>Cái chuông chưa từng nghe kêu thì chưa tin được.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Then the quiz. In Chapter 11 you put it all together in one tool.</p>',
+    '<p>Rồi tới quiz. Sang Chương 11, bạn ráp mọi thứ thành một công cụ.</p>'],
+]);

@@ -51,6 +51,19 @@ import py_08_3 from './py-08-3.mjs';
 import py_08_4 from './py-08-4.mjs';
 import py_08_5 from './py-08-5.mjs';
 import py_08_6 from './py-08-6.mjs';
+import py_09_1 from './py-09-1.mjs';
+import py_09_2 from './py-09-2.mjs';
+import py_09_3 from './py-09-3.mjs';
+import py_09_4 from './py-09-4.mjs';
+import py_09_5 from './py-09-5.mjs';
+import py_09_6 from './py-09-6.mjs';
+import py_09_7 from './py-09-7.mjs';
+import py_10_1 from './py-10-1.mjs';
+import py_10_2 from './py-10-2.mjs';
+import py_10_3 from './py-10-3.mjs';
+import py_10_4 from './py-10-4.mjs';
+import py_10_5 from './py-10-5.mjs';
+import py_10_6 from './py-10-6.mjs';
 
 export const GIANG = {
   'py-0-1-cai-dat': py_00_1,
@@ -105,4 +118,17 @@ export const GIANG = {
   'py-8-4-httpx-async': py_08_4,
   'py-8-5-phan-trang-han-muc': py_08_5,
   'py-8-6-lab': py_08_6,
+  'py-9-1-async-await': py_09_1,
+  'py-9-2-gather-task': py_09_2,
+  'py-9-3-sync-vs-async': py_09_3,
+  'py-9-4-loi-async': py_09_4,
+  'py-9-5-thread-process-gil': py_09_5,
+  'py-9-6-profiling': py_09_6,
+  'py-9-7-lab': py_09_7,
+  'py-10-1-numpy-co-ban': py_10_1,
+  'py-10-2-pandas-doc-du-lieu': py_10_2,
+  'py-10-3-pandas-bien-doi': py_10_3,
+  'py-10-4-sang-ai': py_10_4,
+  'py-10-5-sql': py_10_5,
+  'py-10-6-lab': py_10_6,
 };

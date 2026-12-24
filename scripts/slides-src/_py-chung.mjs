@@ -37,7 +37,8 @@ const MD = {
   vi: { khoa: 'Python', duong: 'courses/python', bieuTuong: '🐍', khau: 'cho người đã biết JavaScript' },
 };
 const CH = [['Section 0 — Why Python', 'Mục 0 — Vì sao Python'], ['Chapter 1 — Types and control flow', 'Chương 1 — Kiểu dữ liệu và luồng'], ['Chapter 2 — Functions and modules', 'Chương 2 — Hàm và module'],
-  ['Chapter 3 — Data structures', 'Chương 3 — Cấu trúc dữ liệu'], ['Chapter 4 — Object-oriented Python', 'Chương 4 — Hướng đối tượng'], ['Chapter 5 — Errors and files', 'Chương 5 — Lỗi và tệp'], ['Chapter 6 — Modern tooling', 'Chương 6 — Công cụ hiện đại'], ['Chapter 7 — Testing with pytest', 'Chương 7 — Test với pytest'], ['Chapter 8 — Calling HTTP APIs', 'Chương 8 — Gọi HTTP API']];
+  ['Chapter 3 — Data structures', 'Chương 3 — Cấu trúc dữ liệu'], ['Chapter 4 — Object-oriented Python', 'Chương 4 — Hướng đối tượng'], ['Chapter 5 — Errors and files', 'Chương 5 — Lỗi và tệp'], ['Chapter 6 — Modern tooling', 'Chương 6 — Công cụ hiện đại'], ['Chapter 7 — Testing with pytest', 'Chương 7 — Test với pytest'], ['Chapter 8 — Calling HTTP APIs', 'Chương 8 — Gọi HTTP API'],
+  ['Chapter 9 — Async Python', 'Chương 9 — Python bất đồng bộ'], ['Chapter 10 — Data basics', 'Chương 10 — Nền dữ liệu'], ['Chapter 11 — Small data tool', 'Chương 11 — Công cụ dữ liệu nhỏ'], ['Chapter 12 — Final project', 'Chương 12 — Dự án cuối']];
 const tepNhan = (ten) => `<div style="font:700 17px Menlo,monospace;color:#336791;margin-bottom:-12px">${ten}</div>`;
 
 export const lamPy = ({ so, chuong }, noiDung) => lamHai(MD, { so, chuong: CH[chuong] }, (t, en) => {

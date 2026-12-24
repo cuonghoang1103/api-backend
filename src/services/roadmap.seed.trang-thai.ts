@@ -1,16 +1,17 @@
 /**
  * Trạng thái của bước (22/12/2026), áp lên seed SAU khi gộp — không đổi chặng/tiêu đề nên id bước và dấu "đã xong" giữ nguyên.
  *
- *   KHOA_DANG_SOAN — khoá trên web mới có bài mở đầu: bước "Khoá X" thôi trỏ vào khoá như chỗ học, nói thẳng là đang soạn.
- *                    Soạn xong một khoá thì xoá slug khỏi đây rồi seed lại. (Kiểm bằng scripts/roadmap-do-hien-trang.mjs.)
- *   IT_DUNG        — công cụ đã ngừng, chỉ còn bảo trì hoặc chỉ gặp ở dự án cũ: chuyển sang nhánh tuỳ chọn kèm một câu nói rõ.
+ *   NGUON_TAM — nguồn ngoài học tạm khi khoá trên web còn đang soạn. Đây KHÔNG phải danh sách khoá đang soạn: khoá nào còn
+ *               đang soạn thì roadmap.dangSoan.ts hỏi CSDL lúc trả API (24/12/2026; trước đó gõ tay ở đây nên khoá soạn xong
+ *               vẫn mang nhãn). Seed giữ nguyên link khoá và mô tả sạch, không ghi chữ "đang soạn".
+ *   IT_DUNG   — công cụ đã ngừng, chỉ còn bảo trì hoặc chỉ gặp ở dự án cũ: chuyển sang nhánh tuỳ chọn kèm một câu nói rõ.
  */
 import type { SeedNode, SeedResource, SeedRoadmap } from './roadmap.seed.js';
 
 const off = (title: string, url: string): SeedResource => ({ type: 'official', title, url });
 
-/** slug khoá ⇒ nguồn ngoài học tạm trong lúc khoá đang soạn. */
-export const KHOA_DANG_SOAN: Readonly<Record<string, SeedResource[]>> = {
+/** slug khoá ⇒ nguồn ngoài học tạm trong lúc khoá còn đang soạn (thừa một dòng cũng vô hại). */
+export const NGUON_TAM: Readonly<Record<string, SeedResource[]>> = {
   'ai-agents': [off('Anthropic — Building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents'), off('Hugging Face — AI Agents Course', 'https://huggingface.co/learn/agents-course/unit0/introduction')],
   'ai-coding': [off('Claude Code — Best practices', 'https://code.claude.com/docs/en/best-practices')],
   'applied-cryptography': [off('Crypto 101 (sách miễn phí)', 'https://www.crypto101.io/'), off('OWASP — Cryptographic Storage Cheat Sheet', 'https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html')],
@@ -52,18 +53,9 @@ export const IT_DUNG: Record<string, Record<string, string>> = {
   },
 };
 
-const DANG_SOAN = 'Khoá này trên web mới có bài mở đầu, phần còn lại đang soạn. Trong lúc chờ, học bằng các bài và nguồn ở ngay bước này.';
-
 function mot(slug: string, n: SeedNode): SeedNode {
   const cu = IT_DUNG[slug]?.[n.title];
   if (cu) return { ...n, kind: 'alternative', side: n.side ?? 'right', subtitle: cu };
-  if (n.link?.type === 'course' && KHOA_DANG_SOAN[n.link.ref]) {
-    const { link: _bo, ...con } = n;
-    const daCo = new Set((n.resources ?? []).map((r) => r.url));
-    const resources = [...(n.resources ?? []), ...KHOA_DANG_SOAN[n.link.ref].filter((r) => !daCo.has(r.url))];
-    if (!n.title.startsWith('Khoá ')) return con;
-    return { ...con, resources, subtitle: `${n.subtitle ? `${n.subtitle} · ` : ''}khoá đang soạn`, description: `${n.description ?? ''} ${DANG_SOAN}`.trim() };
-  }
   return n;
 }
 

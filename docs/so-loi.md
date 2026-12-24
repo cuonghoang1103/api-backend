@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — /roadmap — khoá soạn xong vẫn ghi "khoá đang soạn" và mất link vào khoá (NHANSOAN2412)
+- **Triệu chứng:** 25 bước ở 6 lộ trình ghi "khoá đang soạn", trong đó có Python, RAG, AI Agents đã soạn đủ; bấm vào bước không có đường vào khoá.
+- **Nguyên nhân:** `src/services/roadmap.seed.trang-thai.ts` giữ một danh sách khoá đang soạn gõ tay, nối chữ đó vào mô tả lúc seed; bản EN (`content/roadmap/_en`) chép luôn câu ấy. Soạn xong khoá không ai nhớ xoá dòng.
+- **Cách sửa:** `src/services/roadmap.dangSoan.ts` hỏi CSDL lúc trả API, cùng luật với thẻ khoá ở /courses (`laDangSoan`); seed và bản dịch thôi ghi trạng thái, có phép thử chặn. Kèm: bù 49 câu mô tả EN ở 9 khoá và môn, thêm phép thử câu Việt nào cũng có bản EN.
+- **Ảnh hưởng:** người xem /roadmap từ 22/12/2026; bản EN của RAG, Python, DevSecOps hiện mô tả tiếng Việt.
+- **Bài học:** trạng thái thay đổi theo thời gian thì tính từ dữ liệu, đừng chép vào nội dung. Sửa câu gốc phải có phép thử đòi sửa bản dịch.
+
 ### 24/12/2026 — Trang chủ — đứng ngắm làng tốn 14% luồng chính, nhãn tên đè nhau (LANGDEN2412)
 - **Triệu chứng:** đứng yên ở làng pixel, trình duyệt dựng khung 120 lần một giây dù cảnh chỉ nhích vài lần; hai bạn đi ngang nhau thì nhãn đọc thành "( Coder ni".
 - **Nguyên nhân:** hoạt hình CSS đặt trên phần tử trong `<svg>` (đèn cửa sổ, ngọn lửa, lõi trên trời) không chạy được ở bộ ghép hình; thêm vòng `requestAnimationFrame` và mỗi nhân vật một đồng hồ lệch nhau. Nhãn tên không ai xếp chỗ.

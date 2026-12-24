@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, it } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { bamCau, moTaBaiEn, themMoTaEn, xoaDemMoTaEn } from './moTaEn.js';
 
 const thuMuc = fs.mkdtempSync(path.join(os.tmpdir(), 'mota-en-'));
@@ -68,4 +69,22 @@ it('tệp dịch thật: mọi giá trị là tiếng Anh sạch, không dấu |
   for (const f of fs.readdirSync(dir)) for (const v of Object.values(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Record<string, string>)) {
     assert.ok(typeof v === 'string' && v.trim() && !/\|\|\||⟦|⟧/.test(v), `${f}: ${v}`);
   }
+});
+
+it('khoá ở /courses và môn Academy đã có tệp dịch: câu mô tả tiếng Việt nào cũng có bản EN (sửa câu gốc thì phải dịch lại, không thì bản EN hiện tiếng Việt)', async () => {
+  const CO_DAU = /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]/i;
+  const RIENG = new Set(['nang-cap-ban-than']); // khoá riêng của chủ trang, không có bản EN
+  const thieu: string[] = [];
+  for (const dir of ['courses', 'academy']) for (const f of fs.readdirSync(`content/${dir}`).filter((x) => x.endsWith('.mjs') && !x.startsWith('_'))) {
+    const m = (await import(pathToFileURL(path.resolve('content', dir, f)).href)).default as { course?: { slug: string } & Record<string, unknown>; sections?: Record<string, unknown>[] } | undefined;
+    if (!m?.course || RIENG.has(m.course.slug)) continue;
+    const tep = `content/courses-en/${m.course.slug}.json`;
+    if (dir === 'academy' && !fs.existsSync(tep)) continue; // môn khung, chưa dịch
+    const tu = fs.existsSync(tep) ? JSON.parse(fs.readFileSync(tep, 'utf8')) as Record<string, string> : {};
+    for (const o of [m.course, ...(m.sections ?? [])]) for (const t of ['shortDescription', 'description', 'requirements', 'whatYouLearn']) {
+      const v = o[t];
+      if (typeof v === 'string' && !v.includes('|||') && CO_DAU.test(v) && !tu[bamCau(v)]) thieu.push(`${m.course.slug} · ${t}: ${v.slice(0, 60)}`);
+    }
+  }
+  assert.deepEqual(thieu, []);
 });

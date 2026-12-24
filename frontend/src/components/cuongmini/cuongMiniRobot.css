@@ -17,7 +17,7 @@ html.theme-dark .cmr { --cmr-tuyet: #fff; --cmr-z: #c3cdff; }
 .cmr-fab:active { transform: scale(0.94); }
 .cmr-fab > .cmr { transition: opacity .25s steps(4); } .cmr-fab[data-dang-tro] > .cmr { opacity: 0; }
 /* Đang nhận quà của ông Noel (chuDeMua/v2/qua): mọi thứ khác trên nút nhường chỗ, kể cả trò đang diễn dở. */
-.cmr-fab[data-nhan-qua] > * { opacity: 0; }
+.cmr-fab[data-nhan-qua] > * { visibility: hidden; }
 @keyframes cmr-fab-vao { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .cmr-fab-vao { animation: cmr-fab-vao 0.45s cubic-bezier(0.32, 0.72, 0, 1) both; }
 

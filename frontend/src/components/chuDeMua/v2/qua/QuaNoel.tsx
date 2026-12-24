@@ -11,7 +11,7 @@ import { RobotKhop } from '@/components/cuongmini/RobotKhop';
 import { dangCuon } from '@/components/cuongmini/giacQuan';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { coHopThoai, dangSoan, dangXem, timCho, timRobot } from '@/components/cuongmini/loiNhan/timCho';
-import { BAT_DUOC, CAT_DI, CHAY_DON, CHO, DQ, MO_NAP, THAY, dai, giuaTay, type Buoc, type TenDang } from './dangQua';
+import { BAT_DUOC, CAT_DI, CHAY_DON, CHO, DQ, KHEP, MO_NAP, THAY, dai, giuaTay, type Buoc, type TenDang } from './dangQua';
 import { CAM_MO, CAM_QUA, HopQua, KHUNG_QUA, Nap } from './hopQua';
 import type { LoiChuc } from './loiChuc';
 import { CHO_TOI_DA, chonLoiChuc, conBaoLau, denLuot, docMo, docNem, duongRoi, ghiMo, ghiNem, khungRoi, ranh, type Duong } from './luatQua';
@@ -22,6 +22,8 @@ const MoQua = dynamic(() => napMoQua().catch(() => ({ default: () => null })), {
 /** thay: trước lúc ném · roi: quà đang rơi · om: ôm quà chờ bấm · chan: quà nằm cạnh chân, robot thật đã trở lại · mo: đang mở, đang xem thiệp · ket: tan cảnh */
 type Pha = 'thay' | 'roi' | 'om' | 'chan' | 'mo' | 'ket';
 interface Cho { nut: HTMLElement; cha: HTMLElement; trai: number; tren: number; rong: number }
+/** Các dáng lúc ôm quà chờ: nhích 11 lần một giây như robot nhỏ thường ngày là đủ, nhẹ máy; lúc bắt quà, mở quà mới cần mượt. */
+const CHO_NHE = new Set<TenDang>(CHO.map((x) => x[0]));
 const SAO = '<svg viewBox="-10 -10 20 20" width="15" height="15"><path d="M0 -9 Q1.4 -1.4 9 0 Q1.4 1.4 0 9 Q-1.4 1.4 -9 0 Q-1.4 -1.4 0 -9z" fill="#ffc23d"/></svg>';
 const rongQua = (k: number) => KHUNG_QUA.w * k; const goc0 = `${-KHUNG_QUA.x / KHUNG_QUA.w * 100}% ${-KHUNG_QUA.y / KHUNG_QUA.h * 100}%`;
 const Hinh = ({ k, nap }: { k: number; nap?: boolean }) => <svg viewBox={`${KHUNG_QUA.x} ${KHUNG_QUA.y} ${KHUNG_QUA.w} ${KHUNG_QUA.h}`} width={rongQua(k)} height={KHUNG_QUA.h * k} aria-hidden="true">{nap ? <Nap /> : <HopQua />}</svg>;
@@ -65,9 +67,9 @@ export default function QuaNoel({ xe, en, toi, tinh, giu }: { /** khác 0 = xe �
   /** Quà rời xe. Đo lại chỗ xe và chỗ robot đúng lúc này. */
   const nem = useCallback(() => {
     const e = document.querySelector('[data-xe-noel]')?.getBoundingClientRect(), g = goc.current?.getBoundingClientRect(), c = choRef.current; if (!e || !g || !c || !dangRanh()) { het(); return; }
-    ghiNem(); const k = c.rong / 168, [tx, ty] = giuaTay('san'), d = duongRoi(e.left + e.width * 0.2 - g.left, e.top + e.height * 0.34 - g.top, tx * k, ty * k);
+    ghiNem(); const k = c.rong / 168, [tx, ty] = giuaTay('chup'), d = duongRoi(e.left + e.width * 0.2 - g.left, e.top + e.height * 0.34 - g.top, tx * k, ty * k);
     flushSync(() => setPha('roi')); chay(CHAY_DON); const h = hopRef.current; if (!h || !goc.current) { cam(true); return; }
-    racSao(goc.current, d, hen); const a = h.animate(khungRoi(d), { duration: d.T * 1000, fill: 'both' }); a.onfinish = () => { if (phaRef.current === 'roi') flushSync(() => cam(false)); };
+    racSao(goc.current, d, hen); hen(() => { if (phaRef.current === 'roi') chay([KHEP]); }, d.T * 1000 - KHEP[1] - 15); const a = h.animate(khungRoi(d), { duration: d.T * 1000, fill: 'both' }); a.onfinish = () => { if (phaRef.current === 'roi') flushSync(() => cam(false)); };
   }, [het, setPha, chay, cam, dangRanh, hen]);
 
   /* Xe vừa cất cánh: tính lúc xe tới đúng chỗ thả, trừ đi đoạn CuongMini ngước nhìn và vẫy. Đang cuộn thì xe đứng lại nên phải xem lại chỗ xe, không tin đồng hồ. */
@@ -75,7 +77,7 @@ export default function QuaNoel({ xe, en, toi, tinh, giu }: { /** khác 0 = xe �
     if (!xe || tinh || (choRef.current && phaRef.current !== 'ket') || !denLuot({ daNem: docNem(), conHop: false, ngau: Math.random() })) return undefined; let h = 0; const giay = window.innerWidth < 700 ? 10 : 15;
     const xet = () => {
       const e = document.querySelector('[data-xe-noel]')?.getBoundingClientRect(), r = timRobot(); if (!e) return; const lai = (ms: number) => { h = window.setTimeout(xet, ms); }; if (!r || !e.width) { lai(400); return; }
-      const w = window.innerWidth, x1 = r.o.left + r.o.width * 0.5 + 26, y1 = r.o.top + r.o.height * 0.7, T = duongRoi(0, e.top + e.height * 0.34, 0, y1).T, xNem = x1 - ((w + 300) / giay) * T * 1.1, con = conBaoLau(e.left, e.width * 0.2, xNem, w, giay) - dai(THAY);
+      const w = window.innerWidth, x1 = r.o.left + r.o.width * 0.5, y1 = r.o.top + r.o.height * 0.7, T = duongRoi(0, e.top + e.height * 0.34, 0, y1).T, xNem = x1 - ((w + 300) / giay) * T * 1.1, con = conBaoLau(e.left, e.width * 0.2, xNem, w, giay) - dai(THAY);
       if (con > 90) { lai(Math.min(con - 40, 1200)); return; } if (con < -900) return; if (!dangRanh()) { lai(150); return; } if (dat('thay')) chay(THAY, nem);
     };
     h = window.setTimeout(xet, 120); return () => window.clearTimeout(h);
@@ -108,7 +110,7 @@ export default function QuaNoel({ xe, en, toi, tinh, giu }: { /** khác 0 = xe �
   return <>
     {createPortal(
       <div ref={goc} className={s.goc} data-qua-noel={pha} data-ket={pha === 'ket' || undefined} style={{ left: cho.trai, top: cho.tren, width: cho.rong, height: Math.round(cho.rong * 0.98) }}>
-        {robot && <div className={s.di} aria-hidden="true" style={{ transform: `translateX(${(b.x * k).toFixed(1)}px)`, transition: b.ms ? `transform ${b.ms}ms linear` : 'none' }}><span className="cmr" style={{ width: cho.rong, height: Math.round(cho.rong * 0.98) }}><RobotKhop d={DQ[b.ten]} ms={b.ms} u={u} mac="noel" tinh={tinh} cam={coQua && (pha !== 'ket' || daBat) ? (daBat ? CAM_MO : CAM_QUA) : undefined} /></span></div>}
+        {robot && <div className={s.di} aria-hidden="true" style={{ transform: `translateX(${(b.x * k).toFixed(1)}px)`, transition: b.ms ? `transform ${b.ms}ms linear` : 'none' }}><span className="cmr" style={{ width: cho.rong, height: Math.round(cho.rong * 0.98) }}><RobotKhop d={DQ[b.ten]} ms={b.ms} u={u} mac="noel" nho={pha === 'om' && CHO_NHE.has(b.ten)} tinh={tinh} cam={coQua && (pha !== 'ket' || daBat) ? (daBat ? CAM_MO : CAM_QUA) : undefined} /></span></div>}
         {pha === 'roi' && <span ref={hopRef} className={`${s.hop} ${s.roi}`} aria-hidden="true" style={{ margin: `${KHUNG_QUA.y * k}px 0 0 ${KHUNG_QUA.x * k}px`, transformOrigin: goc0 }}><Hinh k={k} /></span>}
         {pha === 'chan' && <span className={s.hop} aria-hidden="true" style={{ transform: `translate(${(cx + KHUNG_QUA.x) * k}px, ${(cy + KHUNG_QUA.y) * k}px)` }}><Hinh k={k} /></span>}
         {daBat && !tinh && <span ref={napRef} className={s.nap} aria-hidden="true" style={{ margin: `${KHUNG_QUA.y * k}px 0 0 ${KHUNG_QUA.x * k}px`, transformOrigin: goc0, opacity: 0 }}><Hinh k={k} nap /></span>}

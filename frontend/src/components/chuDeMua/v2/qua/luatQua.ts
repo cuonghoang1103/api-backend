@@ -11,9 +11,9 @@ export const denLuot = (c: Pick<LucNem, 'daNem' | 'conHop' | 'ngau'>): boolean =
 export const ranh = (c: Omit<LucNem, 'daNem' | 'conHop' | 'ngau'>): boolean => c.coRobot && !c.an && !c.ban && !c.cuon && !c.go && !c.hopThoai && !c.video;
 
 export interface Duong { /** giây */ T: number; tai: (t: number) => { x: number; y: number; xoay: number; ti: number } }
-/** Quà được tung nhẹ lên rồi rơi. Ngang thì chậm dần (gió cản) nên đoạn cuối gần như rơi thẳng vào tay, không quệt qua đầu. Nhỏ dần về phía xe, to dần khi tới gần. */
+/** Quà được tung nhẹ lên rồi rơi. Ngang thì chậm dần (gió cản) nên đoạn cuối gần như rơi thẳng vào tay, không quệt ngang người. Nhỏ dần về phía xe, to dần khi tới gần. */
 export function duongRoi(x0: number, y0: number, x1: number, y1: number): Duong {
-  const H = Math.max(40, y1 - y0), len = Math.min(34, H * 0.16), T = Math.min(2.05, Math.max(1.35, 1.15 + H / 760)), s = (Math.sqrt(2 * len) + Math.sqrt(2 * len + 2 * H)) / T, g = s * s, v = Math.sqrt(2 * g * len);
+  const H = Math.max(40, y1 - y0), len = Math.min(34, H * 0.16), T = Math.min(2.05, Math.max(1.6, 1.25 + H / 800)), s = (Math.sqrt(2 * len) + Math.sqrt(2 * len + 2 * H)) / T, g = s * s, v = Math.sqrt(2 * g * len);
   return { T, tai: (t0) => { const t = Math.min(T, Math.max(0, t0)), u = t / T; return { x: x0 + (x1 - x0) * (1 - (1 - u) ** 2.2), y: y0 + (y1 - y0 < 40 ? (y1 - y0) * u : -v * t + (g * t * t) / 2), xoay: -20 * Math.sin(u * Math.PI * 2.5) * (1 - u) ** 0.55, ti: 0.5 + 0.5 * Math.min(1, u / 0.62) }; } };
 }
 /** Các khung cho Element.animate: vị trí tính sẵn, trình duyệt tự chạy ở luồng hợp thành. */

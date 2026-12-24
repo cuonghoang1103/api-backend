@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { it } from 'node:test';
 import { TAM_VOI, vai, type Dang } from '../../../cuongmini/dang';
-import { BAT_DUOC, CAT_DI, CHAY_DON, CHO, DQ, MO_NAP, THAY, dai, giuaTay } from './dangQua';
+import { BAT_DUOC, CAT_DI, CHAY_DON, CHO, DQ, KHEP, MO_NAP, THAY, dai, giuaTay } from './dangQua';
 import { LOI_CHUC } from './loiChuc';
 import { chonLoiChuc, conBaoLau, denLuot, docMo, duongRoi, khungRoi, ranh } from './luatQua';
 import { lichBan, tranHat } from './phaoHoa';
@@ -18,20 +18,23 @@ it('không làm phiền: đang chat, gõ, cuộn, xem video, có hộp thoại, 
 });
 it('quà rời đúng tay ông Noel, tới đúng tay CuongMini, đứng thẳng, đúng cỡ; tung nhẹ lên rồi rơi, đoạn cuối gần thẳng đứng', () => {
   for (const [x0, y0, x1, y1] of [[500, 110, 700, 590], [220, 90, 345, 560], [1200, 110, 1380, 820]]) {
-    const d = duongRoi(x0, y0, x1, y1), a = d.tai(0), z = d.tai(d.T); assert.ok(d.T >= 1.35 && d.T <= 2.05); assert.deepEqual([Math.round(a.x), Math.round(a.y)], [x0, y0]); assert.deepEqual([Math.round(z.x), Math.round(z.y), Math.round(Math.abs(z.xoay)), z.ti], [x1, y1, 0, 1]);
+    const d = duongRoi(x0, y0, x1, y1), a = d.tai(0), z = d.tai(d.T); assert.ok(d.T >= 1.6 && d.T <= 2.05); assert.deepEqual([Math.round(a.x), Math.round(a.y)], [x0, y0]); assert.deepEqual([Math.round(z.x), Math.round(z.y), Math.round(Math.abs(z.xoay)), z.ti], [x1, y1, 0, 1]);
     const ys = Array.from({ length: 60 }, (_, i) => d.tai((d.T * i) / 59).y); assert.ok(Math.min(...ys) < y0 - 10 && Math.min(...ys) > y0 - 40); const p = d.tai(d.T * 0.85); assert.ok(Math.abs(x1 - p.x) < Math.abs(x1 - x0) * 0.03); assert.equal(khungRoi(d).length, 45);
   }
 });
 it('CuongMini kịp ngước, vẫy, chạy về chỗ rồi đứng chờ trước khi quà tới', () => {
-  assert.ok(dai(CHAY_DON) / 1000 < 1.35); assert.equal(CHAY_DON.at(-1)![0], 'san'); assert.equal(CHAY_DON.at(-1)![3], 0); assert.ok(dai(THAY) > 1800 && dai(THAY) < 2800); assert.ok(Math.abs(conBaoLau(-260, 40, 600, 1440, 15) - ((600 - 40 + 260) / 116) * 1000) < 1);
+  assert.ok(dai(CHAY_DON) < 1600 - 40); assert.equal(CHAY_DON.at(-1)![0], 'san'); assert.equal(CHAY_DON.at(-1)![3], 0); assert.ok(dai(THAY) > 1800 && dai(THAY) < 2800); assert.ok(Math.abs(conBaoLau(-260, 40, 600, 1440, 15) - ((600 - 40 + 260) / 116) * 1000) < 1);
 });
 it('dáng: tay luôn với tới, bàn tay không ra khỏi hình; lúc chạy tay không vung', () => {
   for (const [ten, d0] of Object.entries(DQ)) { const d = d0 as Dang; for (const b of ['T', 'P'] as const) { const [x, y] = vai(d, b), h = b === 'T' ? d.tT : d.tP, xa = Math.hypot(h[0] - x, h[1] - y); assert.ok(xa <= TAM_VOI + 8 && xa >= 5, `${ten} tay ${b}: ${xa.toFixed(0)}`); assert.ok(h[0] >= 5 && h[0] <= 165 && h[1] >= 78 && h[1] <= 152, `${ten} tay ${b}`); } }
-  const c = [DQ.chay1, DQ.chay2, DQ.chay3]; for (const b of ['tT', 'tP'] as const) { const xs = c.map((d) => d[b][0]), ys = c.map((d) => d[b][1]); assert.ok(Math.max(...xs) - Math.min(...xs) <= 3 && Math.max(...ys) - Math.min(...ys) <= 4, b); }
+  const c = [DQ.chay1, DQ.chay2, DQ.chay3, DQ.san, DQ.canhP, DQ.canhT]; for (const b of ['tT', 'tP'] as const) { const xs = c.map((d) => d[b][0]), ys = c.map((d) => d[b][1]); assert.ok(Math.max(...xs) - Math.min(...xs) <= 6 && Math.max(...ys) - Math.min(...ys) <= 6, b); }
+});
+it('đón quà: hai tay giơ hai bên đầu, cân nhau, không dài quá cánh tay, không vắt qua ngực; hộp rơi vào giữa hai tay rồi tay khép lại', () => {
+  for (const t of ['oa', 'chay1', 'chay2', 'chay3', 'canhP', 'canhT', 'san', 'chup'] as const) { const d = DQ[t] as Dang; for (const b of ['T', 'P'] as const) { const [x, y] = vai(d, b), h = b === 'T' ? d.tT : d.tP; assert.ok(Math.hypot(h[0] - x, h[1] - y) <= 38, `${t} ${b} ${Math.hypot(h[0] - x, h[1] - y).toFixed(1)}`); assert.ok(b === 'T' ? h[0] < 70 : h[0] > 98, `${t} ${b} vắt qua ngực`); } if (t !== 'chup') assert.ok(d.tT[0] < 25 && d.tP[0] > 143 && d.tT[1] < 100 && d.tP[1] < 100, t); }
+  assert.equal(giuaTay('chup')[0], 84); assert.equal(KHEP[0], 'chup'); for (const t of ['sangT1', 'sangT2', 'vay1', 'vay2'] as const) { const [x, y] = vai(DQ[t], 'T'), h = DQ[t].tT; assert.ok(Math.hypot(h[0] - x, h[1] - y) <= 38, `${t} ${Math.hypot(h[0] - x, h[1] - y).toFixed(1)}`); }
 });
 it('hộp nằm giữa hai tay trong mọi dáng ôm: hai bàn tay cách nhau vừa bề ngang hộp, lệch cao thấp ít', () => {
   const om = new Set([...BAT_DUOC, ...CHO, ...MO_NAP, ...CAT_DI].map((b) => b[0])); for (const t of om) { const d = DQ[t] as Dang, w = d.tP[0] - d.tT[0]; assert.ok(w >= 34 && w <= 56, `${t} ${w}`); assert.ok(Math.abs(d.tP[1] - d.tT[1]) <= 8, t); }
-  const [a, b] = [giuaTay('san'), giuaTay('cham')]; assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) <= 8, 'chạm tay không nhảy hình');
 });
 it('không động tác nào giật: mỗi lần đổi dáng ít nhất 60 ms; lúc chờ phần lớn là đứng yên', () => {
   for (const ds of [THAY, CHAY_DON, BAT_DUOC, CHO, MO_NAP, CAT_DI]) for (const [t, ms] of ds) assert.ok(ms === 0 ? t.startsWith('om') : ms >= 60, t); assert.ok(CHO.reduce((a, b) => a + b[2], 0) / dai(CHO) > 0.75);

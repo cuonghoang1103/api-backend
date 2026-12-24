@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { CHO_MO, DUA_BAO, LOI_CHUC, VIET_CHU, X, loiHomNay, nhanNgay, soMaiNo } from './lichTet';
 import { chonCo, doanTrong } from './choTrong';
 import { CO_NAM_MOI, CO_TET } from './coCanh';
-import { DAI_LUOT, LUOT_PHAO, demNguoc } from './lichNamMoi';
+import { DAI_LUOT, LUOT_PHAO, chonChoPhao, demNguoc, laDemGiaoThua } from './lichNamMoi';
 
 const O = fileURLToPath(new URL('./', import.meta.url)), cot = (n: number, v: number) => new Float32Array(n).fill(v);
 describe('tìm sân', () => {
@@ -30,7 +30,12 @@ describe('năm mới', () => {
     const so = (...a: [number, number, number, number, number, number]) => demNguoc(new Date(...a)); assert.equal(so(2026, 11, 29, 9, 0, 0).so, '3'); assert.equal(so(2026, 11, 30, 23, 59, 59).so, '2'); assert.equal(so(2026, 11, 31, 0, 0, 0).so, '24:00:00');
     assert.equal(so(2026, 11, 31, 23, 59, 50).so, '00:00:10'); assert.deepEqual([so(2027, 0, 1, 0, 0, 0).so, so(2027, 0, 1, 0, 0, 0).toi], ['2027', true]); for (const h of [0, 9, 23]) assert.ok(so(2026, 11, 31, h, 59, 59).sau <= 1100);
   });
-  it('pháo hoa nổ gọn trong khung cảnh và hết trong một lượt', () => { for (const p of LUOT_PHAO) { assert.ok(p.x - p.r >= 0 && p.x + p.r <= CO_NAM_MOI[0].rong && p.y - p.r >= 0); assert.ok((p.luc + 1.8) * 1000 <= DAI_LUOT); } });
+  it('pháo hoa nổ gọn trong khung cảnh và hết trong một lượt', () => { for (const p of LUOT_PHAO) { assert.ok(p.x - p.r >= 0 && p.x + p.r <= 300 && p.y - p.r >= 0); assert.ok((p.luc + 1.8) * 1000 <= DAI_LUOT); } });
+  it('pháo lớn nửa đêm: bốn tới sáu bông, không bông nào chạm chữ hay ra khỏi màn, xong trong 5,6 giây', () => {
+    const hop = [{ x: 78, y: 170, w: 640, h: 330 }, { x: 760, y: 110, w: 560, h: 580 }, { x: 78, y: 560, w: 300, h: 60 }]; const ds = chonChoPhao(hop, 1440, 900, 64); assert.ok(ds.length >= 4 && ds.length <= 6, String(ds.length));
+    for (const c of ds) { assert.ok(c.x - c.r >= 0 && c.x + c.r <= 1440 && c.y - c.r >= 64); assert.ok(c.luc + 0.62 + 2.2 <= 5.6, String(c.luc)); for (const b of hop) assert.ok(Math.hypot(Math.max(b.x - c.x, 0, c.x - b.x - b.w), Math.max(b.y - c.y, 0, c.y - b.y - b.h)) >= c.r); }
+  });
+  it('điện thoại có bản nhỏ đêm 31/12 và ngày 1/1, ngày khác thì không', () => { assert.deepEqual([[2026, 11, 30], [2026, 11, 31], [2027, 0, 1], [2027, 0, 2]].map(([y, m, d]) => laDemGiaoThua(new Date(y, m, d))), [false, true, true, false]); });
 });
 it('mọi cảnh: không vòng lặp, không hoạt ảnh trên svg, sân không nhận chuột', () => {
   const css = readFileSync(`${O}canh.module.css`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); assert.match(css, /\.san \{[^}]*pointer-events: none/); assert.doesNotMatch(css, /svg[^{,]*\{[^}]*animation|infinite/); for (const f of readdirSync(O).filter((x) => /\.tsx?$/.test(x) && !x.includes('.test.'))) assert.doesNotMatch(readFileSync(O + f, 'utf8'), /requestAnimationFrame|setInterval/, f);

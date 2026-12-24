@@ -45,13 +45,13 @@ export default function CanhTet({ bo, chay, en, yen }: { bo: number; chay: boole
   const conNgay = useMemo(() => Math.round((ngayTet(nay.getMonth() > 8 ? nay.getFullYear() + 1 : nay.getFullYear()).getTime() - nay.getTime()) / 86_400_000), [nay]), cho = daMo ? null : choBao(b), bam = !!cho && b.mini === 'om';
   const moBao = () => { setThiep(true); setDaMo(true); try { localStorage.setItem(KHOA, nhanNgay(nay)); } catch { /* chế độ riêng tư */ } };
   const dong = useCallback(() => { setThiep(false); setDs(VIET_CHU); }, []);
-  useEffect(() => { if (!thiep) return; dongRef.current?.focus({ preventScroll: true }); const f = (e: KeyboardEvent) => { if (e.key === 'Escape') dong(); }; window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f); }, [thiep, dong]);
+  useEffect(() => { if (!thiep) return; dongRef.current?.focus({ preventScroll: true }); const f = (e: KeyboardEvent) => { if (e.key === 'Escape') dong(); if (e.key === 'Tab') { e.preventDefault(); dongRef.current?.focus(); } }; window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f); }, [thiep, dong]);
   return (
     <>
       <KhungTet b={b} bo={bo} no={soMaiNo(conNgay)} daMo={daMo} />
       <button type="button" className={s.nut} style={{ left: b.x + 10, bottom: 0, width: CO_MINI - 20, height: CAO_MINI - 4 }} onClick={mo} aria-label={t.hoi} title={t.hoi} />
       {bam && <><button type="button" className={s.nut} style={{ left: cho!.x - 20, bottom: cho!.y - 22, width: 40, height: 44, zIndex: 3 }} onClick={moBao} aria-label={t.mo} title={t.mo} /><span className={s.nhac} style={{ right: `calc(100% - ${b.x + 14}px)`, bottom: 62 }}>{t.nhac}</span></>}
-      {thiep && createPortal(<div className={s.thiep} role="dialog" aria-modal="false" aria-label={t.mo}><p>{loiHomNay(nay)[en ? 'en' : 'vi']}</p><small>{t.ky}</small><button ref={dongRef} type="button" onClick={dong}>{t.dong}</button></div>, document.body)}
+      {thiep && createPortal(<div className={s.nenThiep} data-lop-mua="thiep" onClick={(e) => { if (e.target === e.currentTarget) dong(); }}><div className={s.thiep} role="dialog" aria-modal="true" aria-label={t.mo}><p>{loiHomNay(nay)[en ? 'en' : 'vi']}</p><small>{t.ky}</small><button ref={dongRef} type="button" onClick={dong}>{t.dong}</button></div></div>, document.body)}
     </>
   );
 }

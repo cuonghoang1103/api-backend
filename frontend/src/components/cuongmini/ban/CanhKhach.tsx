@@ -8,7 +8,8 @@ import type { TenBan } from './daBan';
 import { CO, DUONG_DI, choKhach } from './choKhach';
 import type { TroNhom } from './troNhom';
 
-const NHIP = 150; const BUOC = 6;
+/** Bước chân như ở làng. */
+const NHIP = 190; const BUOC = 5;
 export default function CanhKhach({ ai, tro, xong }: { ai: TenBan; tro: TroNhom; xong: () => void }) {
   const [pha, datPha] = useState<'vao' | 'choi' | 'vay' | 've'>('vao'); const [i, datI] = useState(0); const x = useMemo(() => choKhach(tro), [tro]);
   useEffect(() => {
@@ -19,8 +20,8 @@ export default function CanhKhach({ ai, tro, xong }: { ai: TenBan; tro: TroNhom;
   const di = pha !== 'vay'; const tien = pha === 'vao' ? (i + 1) / BUOC : pha === 've' ? 1 - (i + 1) / BUOC : 1;
   return (
     <span data-khach={ai}>
-      <span style={{ position: 'absolute', left: x, bottom: 0, transform: `translateX(${Math.round((tien - 1) * DUONG_DI)}px)${pha === 've' ? ' scaleX(-1)' : ''}`, opacity: Math.min(1, tien * 2.5), transition: di ? `transform ${NHIP}ms steps(3), opacity ${NHIP}ms steps(3)` : undefined }}>
-        {di ? <BanNho ai={ai} size={CO} dang="di" khung={i % 4} chuyen={110} /> : <BanNho ai={ai} size={CO} kichBan={KICH_BAN.vay} />}
+      <span style={{ position: 'absolute', left: x, bottom: 0, transform: `translateX(${Math.round((tien - 1) * DUONG_DI)}px)${pha === 've' ? ' scaleX(-1)' : ''}`, opacity: Math.min(1, tien * 2.5), transition: di ? `transform ${NHIP}ms steps(2), opacity ${NHIP}ms steps(2)` : undefined }}>
+        {di ? <BanNho ai={ai} size={CO} dang="di" khung={i % 4} chuyen={150} /> : <BanNho ai={ai} size={CO} kichBan={KICH_BAN.vay} />}
       </span>
       {/* CuongMini quay sang nhìn khách, khách vẫy thì vẫy lại */}
       <span style={{ position: 'absolute', left: 0, bottom: 0, transform: 'scaleX(-1)' }}>{pha === 'vay' ? <BanNho ai="cuongmini" size={CO} kichBan={KICH_BAN.vay} lan={1} /> : <BanNho ai="cuongmini" size={CO} dang="xem" khung={0} />}</span>

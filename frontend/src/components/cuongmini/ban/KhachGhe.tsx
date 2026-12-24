@@ -9,7 +9,7 @@ import { docMuc } from '../mucMay';
 import { useNutNoiStore } from '../nutNoiStore';
 import type { TenBan } from './daBan';
 import { rongCan } from './choKhach';
-import { khachCua, nenMoi, troKhach } from './lichKhach';
+import { NGHI_SAU, khachCua, nenMoi, troKhach } from './lichKhach';
 import type { TroNhom } from './troNhom';
 
 const CanhKhach = dynamic(() => import('./CanhKhach'), { ssr: false }); const CAO = 74;
@@ -36,7 +36,7 @@ export default function KhachGhe({ duong }: { duong: string }) {
     const c = chu.current; return () => { window.clearInterval(h); for (const l of ['pointermove', 'pointerdown', 'keydown', 'wheel'] as const) window.removeEventListener(l, cham); traSan(c); datKhach(null); };
   }, [duong]);
   /* Mở khung chat, cuộn trang, đổi tab: khách về ngay. */
-  useEffect(() => { if (!khach) return undefined; const { nut } = khach; const c = chu.current; nut.setAttribute('data-dang-tro', ''); const thoi = () => datKhach(null); window.addEventListener('scroll', thoi, { passive: true, once: true }); document.addEventListener('visibilitychange', thoi, { once: true }); return () => { nut.removeAttribute('data-dang-tro'); window.removeEventListener('scroll', thoi); document.removeEventListener('visibilitychange', thoi); traSan(c); }; }, [khach]);
+  useEffect(() => { if (!khach) return undefined; const { nut } = khach; const c = chu.current; nut.setAttribute('data-dang-tro', ''); const thoi = () => datKhach(null); window.addEventListener('scroll', thoi, { passive: true, once: true }); document.addEventListener('visibilitychange', thoi, { once: true }); return () => { nut.removeAttribute('data-dang-tro'); window.removeEventListener('scroll', thoi); document.removeEventListener('visibilitychange', thoi); /* khách vừa về thì robot nghỉ một lúc rồi mới bày trò: đỡ rối, và không dồn hai trò liền nhau */ window.setTimeout(() => traSan(c), NGHI_SAU); }; }, [khach]);
   useEffect(() => { if (ban) datKhach(null); }, [ban]);
   if (!khach) return null;
   return createPortal(<span aria-hidden="true" style={{ position: 'absolute', left: 7, bottom: 7, width: 66, height: 65, pointerEvents: 'none' }}><CanhKhach ai={khach.ai} tro={khach.tro} xong={() => datKhach(null)} /></span>, khach.nut);

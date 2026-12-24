@@ -15,7 +15,7 @@
 ### 24/12/2026 — Toàn web — đứng yên vẫn tốn hơn mốc, do hoạt hình đang chờ `delay` (CHODELAY2412)
 - **Triệu chứng:** lượt 22 trên web thật, đứng yên thêm 1,51 điểm ở trang chủ (mốc 1,5), chậm 6 lần thì 9,07 (mốc 8).
 - **Nguyên nhân:** `chuDeMua/v2/TroTrenNut.tsx` đặt `delay` cho vết tuyết vỡ và để đường bay chạy mượt; suốt lúc bay lẫn lúc CHỜ, trình duyệt tính lại kiểu tới 120 lần một giây. Xe tuần lộc bay mượt chồng lên lúc robot đang diễn cũng vậy.
-- **Cách sửa:** hẹn giờ bằng `setTimeout` rồi mới gọi `animate`; đường bay và xe đi theo bước (36 và 12 hình một giây); xe mượn sân khấu của robot nên hai thứ không diễn cùng lúc.
+- **Cách sửa:** hẹn giờ bằng `setTimeout` rồi mới gọi `animate`; đường bay và xe đi theo bước (36 và 12 hình một giây); xe mượn sân khấu của robot nên hai thứ không diễn cùng lúc. Các nhân vật nhỏ nhích theo cùng một vạch thời gian (`RobotKhop.tsx`), nên nhiều người đổi hình trong một khung.
 - **Ảnh hưởng:** mọi trang có robot, mùa Noel.
 - **Bài học:** hoạt hình đang chờ `delay` không vẽ gì nhưng vẫn tốn; muốn nằm im thật thì đừng tạo hoạt hình trước.
 

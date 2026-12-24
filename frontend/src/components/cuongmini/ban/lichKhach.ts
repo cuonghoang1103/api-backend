@@ -7,7 +7,7 @@ import type { TroNhom } from './troNhom';
 
 /** CÔNG TẮC. Chủ web duyệt hình bảy bạn và trò này ngày 24/12/2026. Muốn tắt cả web thì đổi thành false. */
 export const KHACH_GHE_BAT = true as boolean;
-export const LAN_DAU = 150_000; export const CACH_NHAU = 6 * 60_000; export const MOI_PHIEN = 3;
+export const LAN_DAU = 150_000; export const CACH_NHAU = 6 * 60_000; export const MOI_PHIEN = 3; /** khách về rồi robot nghỉ bao lâu mới bày trò tiếp */ export const NGHI_SAU = 25_000;
 export interface Canh { /** trang học, phòng thi, trình đọc */ em: boolean; rong: number; mucDu: boolean; giam: boolean; /** khung chat mở, đang trả lời */ ban: boolean; cuon: boolean; an: boolean; /** ms từ lúc mở trang */ tuoi: number; /** ms từ lần khách trước, null = chưa có */ tuLanTruoc: number | null; daGhe: number; /** ms từ lần cuối động chuột, gõ phím */ yen: number; /** robot có đang thức và rảnh */ ranh: boolean }
 /** Có mời khách lúc này không. Người dùng vừa thao tác xong thì đợi; bỏ đi lâu rồi thì thôi, không ai xem. */
 export const nenMoi = (c: Canh): boolean => !c.em && !c.an && !c.ban && !c.cuon && !c.giam && c.mucDu && c.ranh && c.rong >= 1024 && c.daGhe < MOI_PHIEN && c.tuoi >= LAN_DAU && (c.tuLanTruoc === null || c.tuLanTruoc >= CACH_NHAU) && c.yen >= 3000 && c.yen <= 60_000;

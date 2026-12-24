@@ -22,7 +22,7 @@ export const OWNER = {
     { label: 'GitHub', href: 'https://github.com/cuonghoang1103' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/cuong-hoang-843a37258/' },
     { label: 'X', href: 'https://x.com/Hncuong311' },
-    { label: 'Facebook', href: 'https://www.facebook.com/CuongHoangswit/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/CuongThaiswit/' },
   ],
 };
 

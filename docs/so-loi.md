@@ -5705,3 +5705,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** nạp bằng `await import(<biến>)` và khai kiểu tại chỗ, tsc không lần theo.
 - **Ảnh hưởng:** từ `b2771c5fc`, chỉ bước kiểm trước khi đẩy; web đang chạy không đổi.
 - **Bài học:** thêm test xong phải chạy lại tsc cả hai bên trước khi báo SHA, test xanh không thay được.
+
+## 24/12/2026 — Link Facebook cá nhân trên trang Giới thiệu và thanh menu mở ra trang báo lỗi
+- **Triệu chứng:** bấm Facebook ở `/about` hoặc ở menu thì Facebook báo "Bạn hiện không xem được nội dung này". Chủ trang gặp nhiều lần.
+- **Nguyên nhân:** tên trang cá nhân đã đổi, ba chỗ còn ghi tên cũ (`aboutCopy.ts`, `about/layout.tsx`, `navLabels.ts`). Chân trang dùng link chia sẻ nên vẫn mở được, vì vậy lỗi không lộ ra ở đó.
+- **Cách sửa:** sáu chỗ cùng dùng một địa chỉ mới; phần dữ liệu có cấu trúc của `/about` thêm fanpage và kênh YouTube.
+- **Ảnh hưởng:** ai bấm link cũ đều vào ngõ cụt; Google cũng đọc phải địa chỉ hỏng trong `sameAs`.
+- **Bài học:** Facebook trả mã lỗi cho mọi phép kiểm bằng `curl`, trang sống cũng vậy; muốn biết link sống hay chết phải mở bằng trình duyệt thật.

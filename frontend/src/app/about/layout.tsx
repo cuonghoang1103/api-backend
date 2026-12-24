@@ -62,7 +62,9 @@ const PERSON_LD = {
     'https://github.com/cuonghoang1103',
     'https://www.linkedin.com/in/cuong-hoang-843a37258/',
     'https://x.com/Hncuong311',
-    'https://www.facebook.com/CuongHoangswit/',
+    'https://www.facebook.com/CuongThaiswit/',
+    'https://www.facebook.com/cuonghoangtech',
+    'https://www.youtube.com/@CuongHoangTech',
   ],
   mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://cuongthai.com/about' },
 };

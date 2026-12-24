@@ -10,7 +10,7 @@ import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { timSan, type CoCanh, type San } from './timSan';
 import s from './canh.module.css';
 
-const giong = (a: San | null, b: San | null) => a === b || (!!a && !!b && a.trong === b.trong && a.bo === b.bo && Math.abs(a.x - b.x) < 3 && Math.abs(a.y - b.y) < 2 && a.ti === b.ti);
+const giong = (a: San | null, b: San | null) => a === b || (!!a && !!b && a.trong === b.trong && a.bo === b.bo && Math.abs(a.x - b.x) < 3 && Math.abs(a.y - b.y) < 2 && a.ti === b.ti && a.ao === b.ao);
 export default function SanKhau({ duong, co, mini, ve }: { duong: string; /** CuongMini có mặt trong cảnh */ mini: boolean; co: readonly CoCanh[]; ve: (o: { bo: number; chay: boolean }) => ReactNode }) {
   const [san, setSan] = useState<San | null>(null), [thay, setThay] = useState(false), goc = useRef<HTMLDivElement>(null), datCoCanh = useNutNoiStore((x) => x.datCoCanh);
   useEffect(() => {
@@ -27,5 +27,5 @@ export default function SanKhau({ duong, co, mini, ve }: { duong: string; /** Cu
   const datCoSan = useNutNoiStore((x) => x.datCoSan), co1 = mini && !!san; useEffect(() => { datCoSan(co1); return () => datCoSan(false); }, [co1, datCoSan]);
   if (!san) return null; const c = co[san.bo];
   return createPortal(
-    <div ref={goc} className={s.san} data-canh-mua="" data-lop-mua="canh" style={{ width: c.rong, height: c.cao, transform: `translate(${Math.round(san.x)}px, ${Math.round(san.y)}px) scale(${san.ti})`, ...(san.trong ? { bottom: 0 } : { top: -c.cao }) }}>{ve({ bo: san.bo, chay: thay })}</div>, san.trong ?? document.body);
+    <div ref={goc} className={san.ao ? `${s.san} ${s.coDat}` : s.san} data-canh-mua="" data-lop-mua="canh" style={{ width: c.rong, height: c.cao, transform: `translate(${Math.round(san.x)}px, ${Math.round(san.y)}px) scale(${san.ti})`, ...(san.trong ? { bottom: 0 } : { top: -c.cao }) }}>{ve({ bo: san.bo, chay: thay })}</div>, san.trong ?? document.body);
 }

@@ -1,5 +1,6 @@
 /* Sân khấu của mùa. Mọi chuyển động là transform/opacity trên thẻ HTML, không bao giờ trên <svg>. */
 .san { position: absolute; left: 0; z-index: 30; pointer-events: none; transform-origin: 0 100%; animation: hien 0.5s ease both; }
+.coDat::after { content: ''; position: absolute; left: -14px; right: -14px; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--border-color) 12%, var(--border-color) 88%, transparent); }
 @keyframes hien { from { opacity: 0; } }
 .san svg { display: block; overflow: visible; }
 /* Một vật trên sân: đứng trên mép dưới, trượt bằng transform */

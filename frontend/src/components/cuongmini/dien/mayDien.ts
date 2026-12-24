@@ -79,10 +79,12 @@ export const TAM_TAY = 56;
 /** Bàn tay theo người lúc đứng thẳng. */
 export function choTay(ben: 'T' | 'P', a: number, n: number): [number, number] { const d = Math.max(4, Math.min(TAM_TAY, n)); const q = (a * Math.PI) / 180; return [VAI[ben][0] + Math.cos(q) * d * (ben === 'T' ? -1 : 1), VAI[ben][1] + Math.sin(q) * d]; }
 
+/** Đi nghiêng thì hai vai dồn về giữa thân: vai gần vào chừng này, vai xa lùi chừng này (nhân với độ xoay). Nhờ vậy cả nhịp đánh tay nằm trong bóng người, không thành hai cánh đập. */
+export const VAI_GAN = 20; export const VAI_XA = 10;
 export interface KhopTay { vai: [number, number]; khuyu: [number, number]; tay: [number, number]; /** tay ở phía xa khi xoay người: vẽ sau thân và đầu */ xa: boolean }
 /** Cánh tay từ vai tới bàn tay, theo người lúc đứng thẳng (cả nhóm tay đi theo thân). Khuỷu gập ra ngoài, xuống dưới; duỗi xa thì thẳng dần. */
-export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false, /** động tác xoay hẳn người (đi, chạy): tay phía xa luôn ở sau thân */ luonXa = false): KhopTay {
-  const q = Math.max(-1, Math.min(1, v[SO.q])); const gan = b === 'T' ? q > 0 : q < 0; const sx = VAI[b][0] + (gan ? 5 : 2) * q; const sy = VAI[b][1]; const [hx, hy] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const e = v[SO[`e${b}`]];
+export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false, /** động tác xoay hẳn người (đi, chạy): tay phía xa luôn ở sau thân */ luonXa = false, /** cả người đang đi nghiêng */ nghieng = false): KhopTay {
+  const q = Math.max(-1, Math.min(1, v[SO.q])); const gan = b === 'T' ? q > 0 : q < 0; const sx = VAI[b][0] + (nghieng ? (gan ? VAI_GAN : VAI_XA) * Math.abs(q) * (b === 'T' ? 1 : -1) : (gan ? 5 : 2) * q); const sy = VAI[b][1]; const [hx, hy] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const e = v[SO[`e${b}`]];
   const DAI = 40; const dx = hx - sx; const dy = hy - sy; const dai = Math.hypot(dx, dy) || 1; const cong = Math.max(2.5, dai < DAI ? Math.sqrt(DAI * DAI - dai * dai) * 0.62 : 2.5) * e; let nx = -dy / dai; let ny = dx / dai;
   /* Khuỷu đổi bên thì đi qua số không, không lật đột ngột giữa chừng. */ const ngoai = (b === 'T' ? -1 : 1) * nx * 1.1 + ny * 0.8; const k = Math.max(-1, Math.min(1, ngoai * 3.2)); nx *= k; ny *= k;
   /* Tay xa chỉ lùi ra sau khi bàn tay đã ở ngoài thân: đang ôm đồ trước bụng thì vẫn ở trước. */ const lech = Math.abs(q); const ngoaiThan = b === 'P' ? hx > 120 : hx < 48; const xa = !gan && (ngoaiThan || luonXa) && lech > (dangXa ? 0.2 : 0.32);

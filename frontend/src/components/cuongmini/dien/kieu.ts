@@ -7,7 +7,7 @@
 export type TenMat = 'nghi' | 'to' | 'lim' | 'cui' | 'nham' | 'cuoi' | 'vui' | 'ngac' | 'thuong' | 'quyet' | 'nheo' | 'ngo' | 'ngu' | 'tapTrung' | 'lo' | 'nho' | 'doi';
 export type TenMieng = 'khong' | 'cuoi' | 'to' | 'o' | 'a' | 'e' | 'm' | 'lech' | 'buon' | 'mimLech';
 export type TenNguc = 'dau' | 'hoi' | 'than' | 'dung' | 'tim' | 'song' | 'cham' | 'loi' | 'tat' | 'trang' | 'pin' | 'sao' | 'mua' | 'lan';
-export type TenVat = 'bang' | 'but' | 'coLe' | 'denPin' | 'coc' | 'ngon' | 'bongDen' | 'sach' | 'vo' | 'taiNghe';
+export type TenVat = 'bang' | 'but' | 'coLe' | 'denPin' | 'coc' | 'ngon' | 'bongDen' | 'sach' | 'vo' | 'taiNghe' | 'baLo' | 'quai';
 export type TenHat = 'pixel' | 'sao' | 'tia' | 'hoi';
 
 /** Những gì một mốc được đổi. Không nhắc tới kênh nào thì kênh đó giữ nguyên. */
@@ -23,7 +23,7 @@ export interface DoiKenh {
 }
 /** Một mốc. `dai` là thời gian tới nơi (giây), `nay` độ nảy 0..0,6 (0 = êm, không vượt quá). `deu` = đi êm hai đầu, `thang` = tốc độ không đổi (bàn chân đang chạm đất). */
 export interface Moc { t: number; dai?: number; nay?: number; kieu?: 'loXo' | 'deu' | 'thang'; den: DoiKenh }
-export interface VatDien { ten: TenVat; tay: 'T' | 'P' | 'giua' | /** đi theo đầu; x, y theo khung hình */ 'dau' | /** nằm yên dưới đất, trước người */ 'san'; vao: number; /** bỏ trống = giữ tới hết */ ra?: number; x?: number; y?: number; r?: number; /** vẽ đè lên bàn tay */ truoc?: boolean; /** đồ hai tay giữ nhưng một tay sắp rời: đồ đi theo tay còn lại, x là quãng từ tay đó */ theo?: 'T' | 'P' }
+export interface VatDien { ten: TenVat; tay: 'T' | 'P' | 'giua' | /** đi theo đầu; x, y theo khung hình */ 'dau' | /** nằm yên dưới đất, trước người */ 'san' | /** đeo sau lưng, trước ngực: đi theo thân; x, y theo khung hình */ 'lung' | 'nguc'; vao: number; /** bỏ trống = giữ tới hết */ ra?: number; x?: number; y?: number; r?: number; /** vẽ đè lên bàn tay */ truoc?: boolean; /** đồ hai tay giữ nhưng một tay sắp rời: đồ đi theo tay còn lại, x là quãng từ tay đó */ theo?: 'T' | 'P' }
 export interface HatDien { t: number; ten: TenHat; so: number; x: number; y: number; /** bay xa bao nhiêu px */ xa?: number; dai?: number }
 /** Biểu cảm mặt, ghép đè lên động tác bất kỳ: mắt, miệng, má thay hẳn; đầu và hướng nhìn cộng thêm. Màn hình ngực chỉ đổi khi động tác không dùng tới. */
 export interface NetMat { nhan: string; den: DoiKenh; nguc?: TenNguc; /** tiếng cảm thán hợp với nét này */ tieng?: string }
@@ -34,5 +34,5 @@ export interface DongTac {
   /** lặp đoạn này cho tới khi có lệnh khác */ lap?: [number, number];
   /** `nghi` = diễn xong về mặt nghỉ kiểu A; `giu` = đứng ở dáng cuối, chờ động tác khác */ ket: 'nghi' | 'giu';
   /** dáng tĩnh cho người bật giảm chuyển động */ tinh: DoiKenh; nhep?: boolean;
-  /** tay luôn khuất sau thân khi người đã xoay (đi, chạy) */ tayXa?: 'T' | 'P'; /** đi tới bao nhiêu đơn vị hình mỗi giây thì chân không trượt; nơi gọi dời cả người theo số này */ toc?: number; /** tiếng cảm thán: [giây tiếng bật ra, tên trong kho tiếng]. Chỉ kêu ở lần diễn đầu, các vòng lặp sau im; nơi gọi có bật tiếng thì mới kêu */ tieng?: Array<[number, string]>; /** nhóm để tìm trong kho */ nhom?: string; /** nhịp nhạc (giây): màn hình ngực nảy theo khi không có tiếng thật */ nhip?: number;
+  /** đi, chạy nghiêng người: tay phía xa luôn khuất sau thân, hai vai dồn vào giữa như nhìn ngang */ tayXa?: 'T' | 'P'; /** đi tới bao nhiêu đơn vị hình mỗi giây thì chân không trượt; nơi gọi dời cả người theo số này */ toc?: number; /** tiếng cảm thán: [giây tiếng bật ra, tên trong kho tiếng]. Chỉ kêu ở lần diễn đầu, các vòng lặp sau im; nơi gọi có bật tiếng thì mới kêu */ tieng?: Array<[number, string]>; /** nhóm để tìm trong kho */ nhom?: string; /** nhịp nhạc (giây): màn hình ngực nảy theo khi không có tiếng thật */ nhip?: number;
 }

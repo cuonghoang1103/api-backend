@@ -26,3 +26,4 @@
 .dongChao { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px; color: #6b3a1c; }
 @media (max-width: 760px) { .chaoGoc { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: reduce) { .chaoGoc { animation: none; } }
+.nguonGiong { padding: 10px 16px calc(18px + var(--app-bottom-nav-h, 0px)); font-size: 14px; line-height: 1.5; text-align: center; color: var(--text-secondary); }

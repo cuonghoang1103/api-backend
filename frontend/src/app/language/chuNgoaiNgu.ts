@@ -11,7 +11,7 @@ export const CHU = {
     tuNgay: 'Từ của ngày', hocTu: 'Học từ vựng', sapMo: 'Sắp mở cửa',
     dsTen: 'Tất cả trang học', dsMo: 'Mọi thứ ở trang này, viết thành chữ.', khoaChinh: 'Khoá chính', tuVung: (n: string) => `${n} từ`, muc: (n: string) => `${n} mục`, sapCo: 'sắp có',
     loi: 'Chưa tải được tiến độ. Bạn vẫn vào học được bình thường.', dangNhap: 'Đăng nhập để tiến độ theo bạn sang máy khác.',
-    nguon: 'Cửa tiệm và đồ vật tự dựng bằng Blender. Vân gỗ: Poly Haven (CC0). Giọng CuongMini do máy đọc (Chatterbox, giấy phép MIT; tiếng Nhật và tiếng Trung: Azure). Phông Archivo, Ma Shan Zheng (OFL).',
+    nguon: 'Cửa tiệm và đồ vật tự dựng bằng Blender. Vân gỗ: Poly Haven (CC0). Giọng tiếng Anh của CuongMini do máy đọc: Chatterbox (MIT). Phông Archivo, Ma Shan Zheng (OFL).',
   },
   en: {
     h1: 'Learn a language',
@@ -24,7 +24,7 @@ export const CHU = {
     tuNgay: 'Word of the day', hocTu: 'Vocabulary', sapMo: 'Opening soon',
     dsTen: 'All study pages', dsMo: 'Everything on this page, in plain text.', khoaChinh: 'Main course', tuVung: (n: string) => `${n} words`, muc: (n: string) => `${n} items`, sapCo: 'coming soon',
     loi: 'Your progress did not load. You can still study as usual.', dangNhap: 'Log in to keep your progress on every device.',
-    nguon: 'Shops and objects made by us in Blender. Wood texture: Poly Haven (CC0). CuongMini’s voice is computer-made (Chatterbox, MIT licence; Japanese and Chinese: Azure). Fonts: Archivo, Ma Shan Zheng (OFL).',
+    nguon: 'Shops and objects made by us in Blender. Wood texture: Poly Haven (CC0). CuongMini’s English voice is computer-made: Chatterbox (MIT). Fonts: Archivo, Ma Shan Zheng (OFL).',
   },
 } as const;
 export type ChuNN = (typeof CHU)['vi' | 'en'];

@@ -11,6 +11,7 @@ import { SpeakerButton } from '@/components/language/primitives';
 import { CHU } from './chuNgoaiNgu';
 import { DanhSach } from './DanhSach';
 import { LoiCuongMini } from './linh-vat-sanh/LoiCuongMini';
+import { NguonGiong } from './linh-vat-sanh/NguonGiong';
 import { useChoCuaTrang } from './linh-vat-sanh/useChoCuaTrang';
 import { useCuongMiniSanh } from './linh-vat-sanh/useCuongMiniSanh';
 import { useNgoaiNgu, useTuCuaNgay } from './useNgoaiNgu';
@@ -60,6 +61,7 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
         </div>
         {daiApp}
         {!dangNhap && sanSang && <p className={s.nho}>{c.dangNhap}</p>}
+        <NguonGiong lop={s.nho} />
       </div>
     </div>
   );

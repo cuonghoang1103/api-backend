@@ -6,6 +6,7 @@
  *   node scripts/cuongmini/thu-giong.mjs --thu           4 câu mẫu (2 Nhật, 2 Trung), mỗi câu hai giọng để so
  *   node scripts/cuongmini/thu-giong.mjs --het           đủ 40 câu; đổi giọng: --ja=ja-mayu --zh=zh-xiaoyi
  *
+ * Thêm --chi=zh để chỉ thu tiếng Trung (tiếng Nhật đã thu bằng VOICEVOX, xem scripts/giong-cuongmini/): --thu --chi=zh, --het --chi=zh.
  * Câu nào đã có trên R2 thì bỏ qua. Chỉ THÊM tệp vào cuongmini/giong-goc/, không xoá, không ghi đè. Trần 3.000 ký tự mỗi lượt, vượt là không chạy.
  * Lỗi khoá hay hết hạn mức thì dừng ngay. Giọng nào vùng này không có: --thu bỏ qua giọng đó, làm tiếp giọng khác rồi in bảng cuối; --het thì dừng.
  * Không rơi sang dịch vụ khác. Không in khoá. Tệp thu về là giọng gốc, còn qua robot.py rồi mới đưa lên web.

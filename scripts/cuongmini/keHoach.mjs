@@ -11,14 +11,15 @@ export const tenTep = (giong, id, doc) => `cuongmini/giong-goc/${giong}/${id}-${
 
 export function docThamSo(argv) {
   const lay = (k) => argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3); const che = ['thu', 'het'].filter((x) => argv.includes(`--${x}`)); const kho = argv.includes('--kho');
-  const la = argv.filter((x) => !/^--(thu|het|kho|ja=.+|zh=.+)$/.test(x)); if (la.length) throw new Error(`Không hiểu tham số: ${la.join(' ')}`);
+  const la = argv.filter((x) => !/^--(thu|het|kho|ja=.+|zh=.+|chi=(ja|zh))$/.test(x)); if (la.length) throw new Error(`Không hiểu tham số: ${la.join(' ')}`);
   if (che.length !== 1) throw new Error('Chọn đúng một trong hai: --thu (4 câu mẫu) hoặc --het (đủ câu). Thêm --kho để chỉ xem kế hoạch.');
   const chon = { ja: lay('ja') ?? GIONG.ja[0], zh: lay('zh') ?? GIONG.zh[0] }; for (const t of ['ja', 'zh']) if (!GIONG[t].includes(chon[t])) throw new Error(`Giọng ${t} phải là một trong: ${GIONG[t].join(', ')}`);
-  return { che: che[0], kho, chon };
+  return { che: che[0], kho, chon, chi: lay('chi') ?? null };
 }
 /** Danh sách việc: câu nào, giọng nào, cất ở đâu, bao nhiêu ký tự. */
-export function lapViec(cau, { che, chon }) {
-  const ds = che === 'thu' ? MAU.map((id) => { const c = cau.find((x) => x.id === id); if (!c) throw new Error(`Thiếu câu mẫu ${id}`); return c; }) : cau;
+export function lapViec(tatCa, { che, chon, chi = null }) {
+  const cau = chi ? tatCa.filter((c) => c.tieng === chi) : tatCa;
+  const ds = che === 'thu' ? MAU.filter((id) => !chi || id.startsWith(chi)).map((id) => { const c = cau.find((x) => x.id === id); if (!c) throw new Error(`Thiếu câu mẫu ${id}`); return c; }) : cau;
   return ds.flatMap((c) => (che === 'thu' ? GIONG[c.tieng] : [chon[c.tieng]]).map((giong) => ({ ...c, giong, tep: tenTep(giong, c.id, c.doc), kyTu: soKyTu(c.doc) })));
 }
 

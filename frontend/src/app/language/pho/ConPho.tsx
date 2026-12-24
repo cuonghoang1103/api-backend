@@ -26,6 +26,7 @@ import type { MaTieng } from '@/lib/tienDoBaKhoa';
 import { CHU, type ChuNN } from '../chuNgoaiNgu';
 import { DanhSach } from '../DanhSach';
 import { LoiCuongMini } from '../linh-vat-sanh/LoiCuongMini';
+import { NguonGiong } from '../linh-vat-sanh/NguonGiong';
 import { CAU_NOI, CO_TIENG, NHOM_VAO } from '../linh-vat-sanh/cauNoi';
 import { napTruoc } from '../linh-vat-sanh/tiengCuongMini';
 import { useChoCuaTrang } from '../linh-vat-sanh/useChoCuaTrang';
@@ -183,7 +184,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
           <p>{c.dsMo}</p>
           <DanhSach tiem={tiem} c={c} nn={nn} />
         </section>
-        <footer className={s.chan}>{!dangNhap && sanSang && <p>{c.dangNhap}</p>}<p>{c.nguon}</p></footer>
+        <footer className={s.chan}>{!dangNhap && sanSang && <p>{c.dangNhap}</p>}<p>{c.nguon}</p><NguonGiong lop="" /></footer>
       </div>
     </div>
   );

@@ -36,7 +36,8 @@ def keu(nots, to=.10):
     return np.concatenate(r + [np.zeros(int(SR * .05))])
 def lam(kieu, vao, ra, tit=True):
     k = KIEU[kieu]; x, sr = sf.read(vao); x = x if x.ndim == 1 else x.mean(1); x = librosa.resample(x, orig_sr=sr, target_sr=SR) if sr != SR else x
-    x, _ = librosa.effects.trim(x, top_db=34); x = np.concatenate([np.zeros(600), x, np.zeros(2400)]).astype(np.float32); y = nang(x, k)
+    if kieu == 'en': x, _ = librosa.effects.trim(x, top_db=34) # giọng nhe đã sát tiếng; cắt nữa là mất hơi đầu câu (ひ nghe thành き)
+    x = np.concatenate([np.zeros(600), x, np.zeros(2400)]).astype(np.float32); y = nang(x, k)
     if k['voc']: v = vocoder(y, k['buoc']); v *= np.sqrt((y ** 2).mean() / ((v ** 2).mean() + 1e-9)); y = (1 - k['voc']) * y + k['voc'] * v
     d = int(.0062 * SR); e = np.concatenate([np.zeros(d), y[:-d]]); y = loc(y + k['luoc'] * e, 170, 9800); y = y / np.abs(y).max() * .8; y = np.concatenate([keu((784, 1047)), y]) if tit else y
     with tempfile.TemporaryDirectory() as t: sf.write(f'{t}/a.wav', y, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{t}/a.wav', '-af', 'loudnorm=I=-17:TP=-1.5:LRA=7', '-ar', '44100', '-ac', '1', '-b:a', '64k', ra], check=True)

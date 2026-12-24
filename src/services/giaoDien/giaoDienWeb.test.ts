@@ -15,6 +15,7 @@ it('yêu cầu đổi của admin: khoá hoặc giá trị lạ thì từ chối
 
 it('lễ: cài đặt cũ chưa có ⇒ tự bật theo ngày; giá trị lạ ⇒ tự bật; đổi mùa không mất lựa chọn lễ', () => {
   assert.equal(chuanHoaGiaoDien({ chuDeMacDinh: 'tuDong', epTatCa: true }).leHoi, 'tuDong');
-  assert.equal(chuanHoaGiaoDien({ leHoi: 'tet' }).leHoi, 'tuDong');
+  assert.equal(chuanHoaGiaoDien({ leHoi: 'tet' }).leHoi, 'tet');
+  assert.equal(chuanHoaGiaoDien({ leHoi: 'gì đó' }).leHoi, 'tuDong');
   assert.equal(chuanHoaGiaoDien({ ...chuanHoaGiaoDien({ leHoi: 'tat' }), chuDeMacDinh: 'dong' }).leHoi, 'tat');
 });

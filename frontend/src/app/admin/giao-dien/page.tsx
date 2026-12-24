@@ -15,7 +15,8 @@ import { CalendarDays, Check, Flower2, Languages, Leaf, Loader2, Palette, Snowfl
 import { PageHeader, Section } from '@/components/admin/ui';
 import { datNenAdminTam, type GiaoDienWeb, type NenAdmin } from '@/components/admin/shell/useNenAdmin';
 import { KHOA_DA_CO_BAN_MOI, MAC_DINH_KHOA, TEN_KHOA_VO, type Vo } from '@/lib/voGiaoDien';
-import { CAC_CHU_DE, CAC_DAT_LE, TEN_CHU_DE, TEN_LE, TEN_MUA, giaiMua, parseDatLe, type ChuDe } from '@/lib/chuDeMua/logic';
+import { DA_CO_CANH, CAC_LE, TEN_LUA_CHON, type DatLe } from '@/lib/chuDeMua/leHoi';
+import { CAC_CHU_DE, TEN_CHU_DE, TEN_MUA, giaiMua, parseDatLe, type ChuDe } from '@/lib/chuDeMua/logic';
 
 const CanvasXemTruoc = dynamic(() => import('@/components/chuDeMua/CanvasXemTruoc'), { ssr: false });
 
@@ -28,6 +29,11 @@ const NEN: Array<{ id: NenAdmin; ten: string; mo: string; mau: string }> = [
   { id: 'nau', ten: 'Nâu dịu', mo: 'Đen nâu ấm, dịu mắt khi làm lâu', mau: 'linear-gradient(135deg, #0f0b09, #1d1511 50%, #2b1d15)' },
   { id: 'xanh', ten: 'Xanh than', mo: 'Xanh dương đậm kiểu aidev.edu.vn', mau: 'linear-gradient(135deg, #141a21, #021d6f 50%, #063ba7)' },
   { id: 'mua', ten: 'Theo mùa', mo: 'Màu + hoa, lá, tuyết rơi theo mùa của web', mau: 'linear-gradient(135deg, #100a06, #3a1e0c 55%, #2a1410)' },
+];
+
+const DAT_LE: ReadonlyArray<{ id: DatLe; ten: string; mo: string }> = [
+  { id: 'tuDong', ten: 'Theo lịch', mo: 'Tết và Trung thu tính theo âm lịch' }, { id: 'tat', ten: 'Không lễ', mo: 'Chỉ có hiệu ứng của mùa' },
+  ...CAC_LE.filter((l) => DA_CO_CANH.has(l)).map((l) => ({ id: l, ten: TEN_LUA_CHON[l].ten.vi, mo: TEN_LUA_CHON[l].moTa.vi })),
 ];
 
 const CAC_VO: Array<{ id: Vo; ten: string }> = [{ id: 'moi', ten: 'Bản mới' }, { id: 'cu', ten: 'Bản cũ' }];
@@ -109,13 +115,13 @@ export default function GiaoDienAdminPage() {
           <fieldset className={`mt-4 rounded-xl border border-[var(--a-border)] p-3.5 ${g.chuDeMacDinh === 'macDinh' ? 'opacity-50' : ''}`} disabled={g.chuDeMacDinh === 'macDinh' || dangLuu}>
             <legend className="px-1 text-[15px] font-bold text-[var(--a-text)]">Hiệu ứng lễ</legend>
             <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-              {CAC_DAT_LE.map((l) => {
-                const chon = parseDatLe(g.leHoi) === l;
+              {DAT_LE.map((l) => {
+                const chon = parseDatLe(g.leHoi) === l.id;
                 return (
-                  <button key={l} type="button" aria-pressed={chon} onClick={() => void luu({ leHoi: l })}
+                  <button key={l.id} type="button" aria-pressed={chon} onClick={() => void luu({ leHoi: l.id })}
                     className={`rounded-xl border px-3.5 py-3 text-left transition-colors ${chon ? 'border-[var(--a-accent)] ring-2 ring-[var(--a-accent)]' : 'border-[var(--a-border)] hover:border-[var(--a-border-strong)]'}`}>
-                    <span className="block text-[14px] font-bold text-[var(--a-text)]">{TEN_LE[l].ten}</span>
-                    <span className="block text-[12.5px] text-[var(--a-text-3)]">{TEN_LE[l].moTa}</span>
+                    <span className="block text-[14px] font-bold text-[var(--a-text)]">{l.ten}</span>
+                    <span className="block text-[12.5px] text-[var(--a-text-3)]">{l.mo}</span>
                   </button>
                 );
               })}

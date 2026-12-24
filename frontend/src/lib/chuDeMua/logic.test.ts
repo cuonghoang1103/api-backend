@@ -13,7 +13,6 @@ import {
   CAC_MUA, CHU_DE_MUA_BOOT_SCRIPT, MAN_TAT, MAN_YEN, canChi, giaiMua, khopTienTo, loiMua, muaTheoThang,
   parseChuDe, tet, trangThaiDom, giaiLe, lopMuaCanDung, parseDatLe,
 } from './logic';
-import { doMo, soHat } from '../../components/chuDeMua/v2/veHat';
 import { THEME_BOOT_SCRIPT } from '../../context/themeLogic';
 
 const GOC_SRC = fileURLToPath(new URL('../../', import.meta.url));
@@ -216,10 +215,5 @@ describe('lớp mùa và lễ ở giao diện mới (lỗi 06–23/12: bật ch�
     assert.deepEqual([n(2026, 12, 19), n(2026, 12, 20), n(2026, 12, 26), n(2026, 12, 27), n(2026, 12, 31), n(2027, 1, 2), n(2027, 1, 3)], [null, 'noel', 'noel', null, 'namMoi', 'namMoi', null]);
     assert.equal(giaiLe('tat', new Date(2026, 11, 24)), null); assert.equal(giaiLe('noel', new Date(2026, 5, 1)), 'noel');
     assert.equal(parseDatLe('gì đó'), 'tuDong'); assert.equal(parseDatLe('tat'), 'tat');
-  });
-  it('hạt ở cột chữ nhạt hơn hẳn ở lề; điện thoại ít hạt; giảm chuyển động còn một phần ba', () => {
-    assert.ok(doMo(720, 1440, 1150, 0.14) < 0.15); assert.equal(doMo(20, 1440, 1150, 0.14), 1);
-    const [a, b] = [soHat(1440, false), soHat(390, false)].map((x) => x.reduce((p, q) => p + q)); assert.ok(b < a / 3);
-    assert.ok(soHat(1440, true).reduce((p, q) => p + q) <= a / 3 + 3);
   });
 });

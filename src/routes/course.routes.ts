@@ -1089,6 +1089,7 @@ router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) =>
         expiresAt: enrollment.expiresAt,
         status: progressPercent >= 100 ? 'COMPLETED' : progressPercent > 0 ? 'IN_PROGRESS' : enrollment.status,
         progressPercent,
+        completedLessons, // số bài đã xong, không kể bài không tính tiến độ: cái cây mùa xuân ở web đếm từ đây
         lastLessonId: lastLesson?.id,
         lastLessonSlug: lastLesson?.slug,
         lastLessonTitle: lastLesson?.title,

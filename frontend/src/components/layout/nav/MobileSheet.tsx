@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
 import { Crown } from '@phosphor-icons/react/dist/csr/Crown';
+import { FlowerTulip } from '@phosphor-icons/react/dist/csr/FlowerTulip';
 import { Key } from '@phosphor-icons/react/dist/csr/Key';
 import { SignOut } from '@phosphor-icons/react/dist/csr/SignOut';
 import { EnvelopeSimple } from '@phosphor-icons/react/dist/csr/EnvelopeSimple';
@@ -30,6 +31,7 @@ import { usePreferencesStore } from '@/store/preferencesStore';
 import { MENU_HUE, MENU_LABEL, MENU_ORDER, CONTACT, menuForPath, uiCopy, type MenuId } from './navLabels';
 import { ACCOUNT_LINKS, NAV_TREE, TONE, isActivePath, isVisible, toneOf, visibleMenu, type NavItem, type Viewer } from './navTree';
 import { logoutEverywhere } from './navActions';
+import { moBangChon } from '@/lib/chuDeMua/useChuDeMua';
 import s from './nav.module.css';
 import { EXIT, FADE, SPRING_SHEET, stagger } from './navMotion';
 
@@ -290,6 +292,9 @@ export default function MobileSheet(props: MobileSheetProps) {
               >
                 {theme === 'dark' ? <Sun aria-hidden /> : <Moon aria-hidden />}
                 {theme === 'dark' ? t.themeShort.light : t.themeShort.dark}
+              </button>
+              <button type="button" className={s.chipBtn} onClick={() => { onClose(); setTimeout(moBangChon, 260); }} aria-label={t.season}>
+                <FlowerTulip aria-hidden /> {t.seasonShort}
               </button>
               {!isPro && (
                 <Link href="/pro" className={s.chipBtn} onClick={onClose}>

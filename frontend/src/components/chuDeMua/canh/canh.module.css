@@ -1,0 +1,44 @@
+/* Sân khấu của mùa. Mọi chuyển động là transform/opacity trên thẻ HTML, không bao giờ trên <svg>. */
+.san { position: absolute; left: 0; z-index: 30; pointer-events: none; transform-origin: 0 100%; animation: hien 0.5s ease both; }
+.coDat::after { content: ''; position: absolute; left: -14px; right: -14px; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--border-color) 12%, var(--border-color) 88%, transparent); }
+@keyframes hien { from { opacity: 0; } }
+.san svg { display: block; overflow: visible; }
+/* Một vật trên sân: đứng trên mép dưới, trượt bằng transform */
+.vat { position: absolute; left: 0; bottom: 0; transition-property: transform, opacity; transition-timing-function: cubic-bezier(0.4, 0.1, 0.4, 1); }
+.dau { position: absolute; left: 0; top: 0; transform-origin: 45% 58%; transition: transform 0.45s cubic-bezier(0.4, 0.1, 0.4, 1); }
+.lop { position: absolute; left: 0; top: 0; }
+.lat { display: block; }
+.nut { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 12px; }
+.nut:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+/* Xuân: giọt nước rơi bốn lượt lúc tưới, bông mới nở một lần */
+.giot { position: absolute; width: 3px; height: 6px; border-radius: 3px; background: #5fb0e8; opacity: 0; animation: roiGiot 0.55s linear 4; }
+@keyframes roiGiot { from { opacity: 1; } 80% { opacity: 1; } to { opacity: 0; transform: translate(4px, 12px); } }
+.bongNo { position: absolute; animation: noBong 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+@keyframes noBong { from { opacity: 0; transform: scale(0); } }
+.nhac.loi { width: 208px; white-space: normal; line-height: 1.45; }
+/* Bảng đếm ngược năm mới */
+.bang { position: absolute; left: 90px; top: 66px; width: 120px; height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #8a2432; }
+.bang b { font-size: 25px; line-height: 27px; font-weight: 700; font-variant-numeric: tabular-nums; } .bang .gio { font-size: 22px; } .bang small { font-size: 11.5px; line-height: 15px; color: #6b4a2c; white-space: nowrap; }
+.bangGon { left: 0; top: auto; bottom: 0; width: 128px; height: 52px; border: 1px solid #c79a5c; border-radius: 10px; background: #fff8e8; }
+/* Nửa đêm: pháo lớn trên trời, một lượt */
+.troi { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.duoiLon { position: absolute; width: 4px; border-radius: 3px; opacity: 0; animation: bayLon 0.62s cubic-bezier(0.15, 0.7, 0.4, 1) forwards; }
+@keyframes bayLon { from { opacity: 0.9; transform: translateY(var(--len)); } 85% { opacity: 0.9; } to { opacity: 0; transform: none; } }
+.bongLon { position: absolute; opacity: 0; animation: noLon 1.7s cubic-bezier(0.08, 0.8, 0.25, 1) forwards; }
+@keyframes noLon { from { opacity: 1; transform: scale(0.05); } 50% { opacity: 1; } to { opacity: 0; transform: scale(1); } }
+.hatLon { position: absolute; opacity: 0; animation: ruHat 2.2s cubic-bezier(0.1, 0.7, 0.3, 1) forwards; }
+@keyframes ruHat { from { opacity: 1; transform: scale(0.05); } 60% { opacity: 1; transform: scale(1.35) translateY(2%); } to { opacity: 0; transform: scale(1.4) translateY(9%); } }
+/* Pháo hoa: mỗi quả một vệt và một bông, chạy một lần rồi gỡ khỏi trang */
+.duoi { position: absolute; width: 4px; height: 9px; border-radius: 2px; opacity: 0; animation: bay 0.5s cubic-bezier(0.2, 0.7, 0.5, 1) forwards; }
+@keyframes bay { from { opacity: 1; } 90% { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.bongPhao { position: absolute; opacity: 0; animation: no 1.3s cubic-bezier(0.12, 0.75, 0.3, 1) forwards; }
+@keyframes no { from { opacity: 1; transform: scale(0.08); } 55% { opacity: 1; } to { opacity: 0; transform: scale(1) translateY(7px); } }
+/* Lời nhắc và thiệp: chỉ hiện khi có việc */
+.nhac { position: absolute; padding: 4px 9px; border-radius: 9px; font-size: 12.5px; line-height: 1.4; white-space: nowrap; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); animation: hien 0.3s ease both; }
+.nenThiep { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: rgba(20, 16, 24, 0.42); animation: hien 0.2s ease both; }
+.thiep { width: min(320px, calc(100vw - 40px)); padding: 26px 24px 20px; border: 1px solid #d8b36a; border-radius: 14px; background: #fffaf0; color: #7a1420; text-align: center; pointer-events: auto; box-shadow: 0 14px 40px rgba(40, 8, 12, 0.28); animation: moThiep 0.32s cubic-bezier(0.2, 0.8, 0.3, 1.1) both; }
+@keyframes moThiep { from { opacity: 0; transform: translateY(26px) scale(0.86); } }
+.thiep p { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.45; } .thiep small { display: block; margin-top: 10px; font-size: 13px; color: #8a4a3a; }
+.thiep button { margin-top: 16px; min-height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: #c0182a; color: #fff4d6; font-size: 14px; font-weight: 500; cursor: pointer; } .thiep button:focus-visible { outline: 2px solid #7a1420; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .san, .vat, .dau, .thiep, .nhac { animation: none; transition: none; } }
+@media print { .san { display: none; } }

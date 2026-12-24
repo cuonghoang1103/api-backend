@@ -88,7 +88,7 @@ export default function NhanVat3D({ camXuc, mucRef, phaoSaoKey, chuaTren = 0 }: 
   }, [nghe, mucRef, co]);
 
   const giuDang = dungNoi || nghe; const chop = useChop(giuDang); const mieng2 = nghe ? undefined : noi ? mieng : dungNoi ? ('cuoi' as const) : undefined;
-  const mat: KieuMat | undefined = chop ? 'nham' : dungNoi && NOI_VUI.has(camXuc) ? 'cuoi' : undefined;
+  const mat: KieuMat | undefined = chop ? 'nham' : (dungNoi && NOI_VUI.has(camXuc)) || (dangDien && (camXuc === 'chao' || camXuc === 'tamBiet')) ? 'cuoi' : undefined; // chào thì cười từ đầu tới cuối cái vẫy
   const net = useMemo<{ mat?: KieuMat; mieng?: KieuMieng | null } | undefined>(() => (mat || mieng2 !== undefined ? { ...(mat && { mat }), ...(mieng2 !== undefined && { mieng: mieng2 }) } : undefined), [mat, mieng2]);
 
   /* Pháo sao: từ nơi gọi, hoặc tự bung khi được khen. */

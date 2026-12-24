@@ -1,6 +1,7 @@
 /** Nút trợ lý: đang bận gì, đứng ở đâu. Lớp mùa đọc để biết lúc nào cho robot trên nút diễn trò. Nút có mặt hay không: giaSuBaiStore.robotSan. */
 import { useEffect } from 'react';
 import { create } from 'zustand';
+import { useLopHtml } from '@/hooks/useLopHtml';
 
 interface Kho {
   /** khung chat đang mở, đang trả lời, hoặc vừa bấm */ ban: boolean; datBan: (v: boolean) => void;
@@ -17,4 +18,4 @@ export const useNutNoiStore = create<Kho>((set) => ({
   manDay: 0, doiManDay: (them) => set((s) => ({ manDay: Math.max(0, s.manDay + them) })), moLan: 0, mo: () => set((s) => ({ moLan: s.moLan + 1 })), tieng: null, datTieng: (tieng) => set({ tieng }),
 }));
 /** Gọi trong thành phần che kín màn hình có CuongMini lớn: mỗi màn chỉ một con, và không gì rơi đè lên chữ. */
-export function useManDay() { const doi = useNutNoiStore((s) => s.doiManDay); useEffect(() => { doi(1); return () => doi(-1); }, [doi]); }
+export function useManDay() { useLopHtml('man-day'); const doi = useNutNoiStore((s) => s.doiManDay); useEffect(() => { doi(1); return () => doi(-1); }, [doi]); }

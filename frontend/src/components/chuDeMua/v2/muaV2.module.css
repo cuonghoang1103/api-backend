@@ -2,6 +2,7 @@
 .goc { position: fixed; inset: 0; z-index: 38; overflow: hidden; pointer-events: none; contain: layout style paint; }
 .canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Tuyết rơi: canvas trôi bằng transform, bước 20 lần/giây */
+:global(html[data-muc-may='nhe']) .roi { display: none; }
 .roi canvas { position: absolute; top: 0; will-change: transform; }
 
 

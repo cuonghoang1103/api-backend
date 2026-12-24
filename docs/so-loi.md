@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Trang danh sách thẻ — cuộn giật ở máy yếu, nặng nhất ở /courses, kể cả khi đã tắt hết hiệu ứng mùa (CUONMUOT2412)
+- **Triệu chứng:** đo CPU chậm 4 lần ở /courses, 15 tới 25% số khung dài hơn 25 ms dù tắt tuyết và robot; bật lên thì cao hơn nữa.
+- **Nguyên nhân:** trang trượt dưới con trỏ đứng yên, từng thẻ lướt qua bật rồi tắt hiệu ứng rê chuột (`group-hover`, `transition-colors`, phóng ảnh), trình duyệt tính kiểu và vẽ lại ở mọi khung. Phần thêm của lớp mùa là canvas bông rơi kín màn (`tuyetRoi.ts`), card đồ hoạ phải trộn cả màn mỗi khung.
+- **Cách sửa:** `lib/cuonMuot.ts` phủ một lớp trong suốt trong lúc lăn chuột, chỉ ở /, /courses, /academy, /roadmap. Bông rơi vẽ ở luồng phụ (OffscreenCanvas), gỡ khỏi khung hình khi đang cuộn. `mucMay.ts` là một nguồn mức máy, tự đo lúc cuộn, nhớ một ngày, nghe theo Cài đặt.
+- **Ảnh hưởng:** bốn trang trên, chỉ với chuột; tuyết và mức máy ở mọi trang có lớp mùa.
+- **Bài học:** đo từng lớp trước khi đổ cho lớp mới thêm. Đo cuộn phải nhiều lượt xen kẽ: cùng một cấu hình dao động 16 tới 40%, ba lượt mà chênh dưới mười điểm thì chưa kết luận được.
+
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
 - **Nguyên nhân:** `hinhRobot.tsx › Mat` đổi sang mắt chấm tròn có đốm sáng, miệng cười vẽ rõ, màu xanh sáng trên nền tối; mặt đó hiện suốt mà gần như không cử động.

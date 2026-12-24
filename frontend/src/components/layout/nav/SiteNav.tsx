@@ -14,6 +14,7 @@
  * `next/dynamic` chunks, fetched on first hover/focus of the bar or on idle.
  * Do not import `navTree.ts` here.
  */
+import { batCuonMuot } from '@/lib/cuonMuot';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -145,6 +146,7 @@ export default function SiteNav() {
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+  useEffect(() => batCuonMuot(), []);
 
   // ── Mega menu state ────────────────────────────────────────────────────
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);

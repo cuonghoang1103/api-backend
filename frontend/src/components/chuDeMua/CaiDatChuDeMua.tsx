@@ -127,7 +127,7 @@ export default function CaiDatChuDeMua() {
               ? giamClass
                 ? 'Đang đứng yên vì bạn bật Giảm chuyển động của web. Trang trí vẫn hiện, chỉ không chuyển động.'
                 : 'Máy đang bật Giảm chuyển động (hệ điều hành) ⇒ hiệu ứng chạy chậm lại một nửa.'
-              : 'Đầy đủ: tuyết hoặc hoa rơi, tuyết đọng quét được. Nhẹ: ít bông hơn, hợp máy yếu hoặc đang mở nhiều tab. Máy chậm sẽ tự giảm bớt. Màn đọc dài (bài học, đọc sách, làm bài thi, video, CT Work) luôn chỉ giữ màu để bạn tập trung.'
+              : 'Đầy đủ: tuyết hoặc hoa rơi, tuyết đọng quét được. Nhẹ: tuyết nằm yên, không có gì rơi, CuongMini chỉ chớp mắt và ngủ, hợp máy yếu hoặc đang mở nhiều tab. Chưa chọn thì máy chậm sẽ tự về mức Nhẹ; bạn chọn Đầy đủ là web giữ đúng ý bạn. Màn đọc dài (bài học, đọc sách, làm bài thi, video, CT Work) luôn chỉ giữ màu để bạn tập trung.'
           }
           control={
             <div role="radiogroup" aria-label="Hiệu ứng động" className="flex overflow-hidden rounded-lg border" style={{ borderColor: 'var(--border-color)' }}>

@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic';
 const SITE_URL = 'https://cuongthai.com';
 
 export const metadata: Metadata = {
-  title: 'Leaderboard — Playground | CuongThai',
+  title: 'Leaderboard — Playground',
   description: 'Top scores across every game in the Playground.',
   alternates: { canonical: `${SITE_URL}/games/leaderboard` },
 };

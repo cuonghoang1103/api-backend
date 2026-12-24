@@ -56,14 +56,14 @@ async function getRelated(id: number): Promise<GameDto[]> {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const game = await getGame(params.slug, headers().get('cookie') ?? '');
-  if (!game || game === 'loi') return { title: 'Game | Playground | CuongThai' };
+  if (!game || game === 'loi') return { title: 'Game | Playground' };
 
   const url = `${SITE_URL}/games/${params.slug}`;
   const description = (game.description || '').slice(0, 200);
   const image = game.coverImage || undefined;
 
   return {
-    title: `${game.title} — Playground | CuongThai`,
+    title: `${game.title} — Playground`,
     description,
     keywords: game.tags?.length ? game.tags : undefined,
     alternates: { canonical: url },
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: image ? [image] : undefined,
     },
     // Drafts are admin-previewable but must never be indexed.
-    robots: game.status === 'DRAFT' ? { index: false, follow: false } : undefined,
+    robots: game.status === 'DRAFT' ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 

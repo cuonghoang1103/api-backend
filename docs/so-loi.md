@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Ngoại ngữ — lúc bước vào cửa tiệm, robot ở góc hiện thêm nửa giây (HAICON2412)
+- **Triệu chứng:** trên web thật, đúng lúc CuongMini bước vào cửa thì nút robot ở góc phải cũng hiện, thành hai con.
+- **Nguyên nhân:** `useChoCuaTrang.ts` nhường góc theo việc con robot ở sảnh còn trong màn hình không; cảnh vào cửa phóng khung hình 2,7 lần nên đẩy nó ra ngoài, bộ theo dõi tưởng là đã cuộn qua.
+- **Cách sửa:** trong lúc diễn cảnh thì giữ nguyên trạng thái nhường góc.
+- **Ảnh hưởng:** ai bấm vào học ở sảnh, trong lượt 21.
+- **Bài học:** thứ gì đo theo vị trí trên màn hình thì phải thử cả lúc trang đang bị phóng, xoay, dời.
+
+### 24/12/2026 — Ngoại ngữ — điện thoại: lời CuongMini bị thanh dưới che khi vừa mở trang (LOIBICHE2412)
+- **Triệu chứng:** màn 390 px, bóng lời và chân robot nằm dưới thanh điều hướng.
+- **Nguyên nhân:** phần đầu trang chiếm 240 px (bốn nút phụ, nút Học tiếp lặp lại bảng tên dưới tiệm) và công thức cỡ tiệm quên trừ thanh dưới 58 px. Bản xem thử lúc soát không có thanh đó.
+- **Cách sửa:** nút phụ xuống dưới mặt đường, nút Ôn đứng cạnh tiêu đề, bỏ nút lặp; cỡ tiệm tính theo chiều cao còn lại. Đo ở 360x640, 390x664, 390x844, 430x932.
+- **Ảnh hưởng:** người dùng điện thoại, trong lượt 21.
+- **Bài học:** trang xem thử phải có đủ thanh trên, thanh dưới như web thật.
+
 ### 24/12/2026 — Ngoại ngữ — linh vật ở sảnh "bị câm" (GAUCAM2412)
 - **Triệu chứng:** chủ web bấm con gấu ở /language không nghe nó nói gì, dù nút loa đang bật.
 - **Nguyên nhân:** `giongGau.ts` chỉ kêu líu ríu bằng Web Audio, chưa từng đọc câu nào thành lời; trên iPhone, iPad tiếng Web Audio nhiều khả năng còn bị tắt theo nút gạt im lặng (chưa kiểm trên máy thật).

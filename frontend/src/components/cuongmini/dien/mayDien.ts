@@ -37,12 +37,16 @@ export const MIENG: Record<TenMieng, HinhSo> = {
   lech: [5.8, -2, -1.4, 1.5, 1.5, 0, 2.8, 1.5, 0.58, -9],
 };
 const lam = (v: number) => Math.round(v * 100) / 100;
+/** Cây bút: chuỗi SVG hay Path2D của canvas đều vẽ bằng cùng một công thức. */
+export interface But { moveTo(x: number, y: number): void; lineTo(x: number, y: number): void; bezierCurveTo(a: number, b: number, c: number, d: number, e: number, f: number): void; closePath(): void }
+class ButChuoi implements But { s = ''; moveTo(x: number, y: number) { this.s += `M${lam(x)} ${lam(y)}`; } lineTo(x: number, y: number) { this.s += `L${lam(x)} ${lam(y)}`; } bezierCurveTo(a: number, b: number, c: number, d: number, e: number, f: number) { this.s += `C${lam(a)} ${lam(b)} ${lam(c)} ${lam(d)} ${lam(e)} ${lam(f)}`; } closePath() { this.s += 'Z'; } }
+export const duongHinh = (h: ArrayLike<number>, o = 0): string => { const b = new ButChuoi(); veHinh(b, h, o); return b.s; };
 /** Vẽ mười số thành đường kín, quanh gốc (0, 0). */
-export function duongHinh(h: ArrayLike<number>, o = 0): string {
+export function veHinh(p: But, h: ArrayLike<number>, o = 0): void {
   const w = Math.max(0.2, h[o]); const t = h[o + 1]; const a = h[o + 2]; const b = Math.max(t + 0.2, h[o + 5]); const rx = Math.max(0.05, Math.min(h[o + 3], w - 0.02)); const ry = Math.max(0.05, Math.min(h[o + 4], b - t)); const c = h[o + 6]; const m = h[o + 7]; const u = h[o + 8]; const kx = rx * (1 - U); const ky = ry * (1 - U); const i = w - rx;
   /* Mép trên là một cung parabol; góc bo đi vào cung theo đúng tiếp tuyến nên không gồ ở chỗ nối. */
   const vong = (a * 4) / 3; const g = i > 0.4 ? Math.max(-ry * 0.9, Math.min(ry * 0.9, (kx * 2 * a) / i)) : 0;
-  return `M${lam(-w)} ${lam(t + ry)}C${lam(-w)} ${lam(t + ky)} ${lam(-w + kx)} ${lam(t + g)} ${lam(-i)} ${lam(t)}C${lam(-i / 3)} ${lam(t - vong)} ${lam(i / 3)} ${lam(t - vong)} ${lam(i)} ${lam(t)}C${lam(w - kx)} ${lam(t + g)} ${lam(w)} ${lam(t + ky)} ${lam(w)} ${lam(t + ry)}L${lam(w)} ${lam(b)}C${lam(w)} ${lam(b + m)} ${lam(w * u)} ${lam(b + c)} 0 ${lam(b + c)}C${lam(-w * u)} ${lam(b + c)} ${lam(-w)} ${lam(b + m)} ${lam(-w)} ${lam(b)}Z`;
+  p.moveTo(-w, t + ry); p.bezierCurveTo(-w, t + ky, -w + kx, t + g, -i, t); p.bezierCurveTo(-i / 3, t - vong, i / 3, t - vong, i, t); p.bezierCurveTo(w - kx, t + g, w, t + ky, w, t + ry); p.lineTo(w, b); p.bezierCurveTo(w, b + m, w * u, b + c, 0, b + c); p.bezierCurveTo(-w * u, b + c, -w, b + m, -w, b); p.closePath();
 }
 
 // ── Kênh ──
@@ -80,8 +84,9 @@ export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false): Kho
 /** Bề dày cánh tay. Hai tay dùng chung nên luôn bằng nhau; đầu ống ở vai nằm gọn giữa mép thân và màn hình ngực. */
 export const DAY_TAY = 15.8;
 /** Đường giữa cánh tay. Tay gập sát người thì khuỷu tròn hơn, không nhọn thành hình nón. */
-export function duongTay({ vai: [a, b], khuyu: [c, d], tay: [e, f] }: KhopTay): string {
-  const gap = Math.max(0, Math.min(1, 1 - Math.hypot(e - a, f - b) / 34)); const k = 2 / 3 + 0.26 * gap; const n = (v: number) => Math.round(v * 100) / 100; return `M${n(a)} ${n(b)}C${n(a + (c - a) * k)} ${n(b + (d - b) * k)} ${n(e + (c - e) * k)} ${n(f + (d - f) * k)} ${n(e)} ${n(f)}`;
+export const duongTay = (K: KhopTay): string => { const b = new ButChuoi(); veTay(b, K); return b.s; };
+export function veTay(p: But, { vai: [a, b], khuyu: [c, d], tay: [e, f] }: KhopTay): void {
+  const gap = Math.max(0, Math.min(1, 1 - Math.hypot(e - a, f - b) / 34)); const k = 2 / 3 + 0.26 * gap; p.moveTo(a, b); p.bezierCurveTo(a + (c - a) * k, b + (d - b) * k, e + (c - e) * k, f + (d - f) * k, e, f);
 }
 
 /** Đổi lời khai trong JSON thành số cho từng kênh. */
@@ -101,7 +106,7 @@ export const DANG_NGHI: Float64Array = (() => { const v = new Float64Array(KENH.
 /** Đáp ứng bước của lò xo, 0 → 1. Vận tốc lúc bắt đầu bằng 0 nên mốc nào chen vào cũng không giật. */
 export function loXo(t: number, dai: number, nay = 0): number {
   if (t <= 0) return 0; const w = (2 * Math.PI) / Math.max(0.03, dai); const z = 1 - Math.min(0.75, Math.max(0, nay)); if (z >= 0.999) return 1 - (1 + w * t) * Math.exp(-w * t);
-  const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
+  if (z * w * t > 11) return 1; const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
 }
 const deu = (t: number, dai: number) => { const k = Math.max(0, Math.min(1, t / Math.max(0.001, dai))); return k * k * (3 - 2 * k); };
 /** Sau chừng này coi như lò xo đã đứng yên (giây). */
@@ -139,6 +144,12 @@ export function giuNet(v: Float64Array): void {
 }
 export function dangTinh(d: DongTac): Float64Array { const v = new Float64Array(DANG_NGHI); for (const [i, x] of moRong(d.tinh)) v[i] = x; return v; }
 export function nguc(d: DongTac, t: number): [TenNguc, number] { const g = gioLap(d, t); let ten: TenNguc = 'dau'; let tu = -9; for (const [x, n] of d.nguc ?? []) if (x <= g && n !== ten) { ten = n; tu = x; } return [ten, g - tu]; }
+
+// ── Có đáng vẽ lại không ──
+/** Mỗi kênh đổi một đơn vị thì điểm xa nhất nó kéo theo dời chừng bao nhiêu đơn vị trên hình. */
+const NANG: Float64Array = (() => { const w = new Float64Array(KENH.length).fill(1); const d: Partial<Record<Kenh, number>> = { r: 2.4, s: 130, hr: 1.2, hs: 90, q: 13, aT: 0.95, aP: 0.95, eT: 12, eP: 12, wT: 0.3, wP: 0.3, moT: 9, moP: 9, mT9: 0.24, mP9: 0.24, mi9: 0.12, mT8: 8, mP8: 8, mi8: 4, hien: 8, lap: 6, ma: 3, cTr: 0.2, cPr: 0.2, viet: 60, den: 14, di: 0, cung: 0.1 }; for (const [k, v] of Object.entries(d)) w[SO[k as Kenh]] = v; return w; })();
+/** Chỗ dời xa nhất giữa hai tư thế, theo đơn vị của hình (khung rộng 168). */
+export function doiXa(a: Float64Array, b: Float64Array): number { let m = 0; for (let i = 0; i < a.length; i += 1) { const x = Math.abs(a[i] - b[i]) * NANG[i]; if (x > m) m = x; } return m; }
 
 // ── Nối động tác ──
 const TAT = 15; // càng lớn phần chênh tắt càng nhanh

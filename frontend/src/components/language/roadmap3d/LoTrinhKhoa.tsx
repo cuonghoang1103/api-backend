@@ -3,7 +3,7 @@
  * Trang LỘ TRÌNH cho ngôn ngữ có KHOÁ CHÍNH (ja → Dekiru, en → IELTS, zh → CH): dựng thẳng từ `course.days`,
  * tiến độ thật từ useTienDo (localStorage + máy chủ). Hai cột trên máy tính: cảnh 3D dính bên trái, danh sách
  * 2D cuộn bên phải — cuộn tới đâu máy quay trượt tới đó, bấm bài ở đâu cũng mở `?buoi=<n>`. Điện thoại hoặc
- * máy không vẽ 3D: chỉ danh sách 2D có chuyển động (framer-motion) + gấu 2D chào.
+ * máy không vẽ 3D: chỉ danh sách 2D có chuyển động (framer-motion) + CuongMini chào.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
@@ -16,7 +16,7 @@ import { useTienDo } from '@/components/sach-hoc/useTienDo';
 import type { Course } from '@/components/sach-hoc/course';
 import { khoaTheoNgonNgu, type KhoaEn } from '@/components/sach-hoc/chu/khoa';
 import { KHOA_CHINH, tenKhoaChinh } from '@/lib/khoaChinh';
-import { chuChang, chuNhan, donViHien, dungLoTrinh, loiBip, type NutLoTrinh } from './loTrinhData';
+import { chuChang, chuNhan, donViHien, dungLoTrinh, loiCuongMini, type NutLoTrinh } from './loTrinhData';
 import LoTrinh3D from './LoTrinh3D';
 import s from './loTrinh.module.css';
 import { useChu, useTieng } from '@/app/language/chu/chung';
@@ -74,7 +74,7 @@ function Than({ code, course }: { code: string; course: Course }) {
   const donVi = donViHien(course.unit, nt) || tx.bai;
   const href = KHOA_CHINH[code].href;
   const moBai = useCallback((n: number) => router.push(`${href}?buoi=${n}`), [router, href]);
-  const loi = useMemo(() => loiBip(lt, donVi, nt), [lt, donVi, nt]);
+  const loi = useMemo(() => loiCuongMini(lt, donVi, nt), [lt, donVi, nt]);
 
   /* Máy tính rộng ≥ 900px mới dựng 3D (bản 2D vẫn luôn có ở cột phải). */
   const [rong, setRong] = useState(false);
@@ -146,7 +146,7 @@ function Than({ code, course }: { code: string; course: Course }) {
         {/* Cột 3D — chỉ máy tính rộng */}
         {rong && (
           <aside className={s.canh} aria-hidden="true">
-            <LoTrinh3D code={code} chang={lt.chang} nut={lt.nut} tienDo={tienDo} donVi={donVi} loiGau={loi} onChon={moBai} />
+            <LoTrinh3D code={code} chang={lt.chang} nut={lt.nut} tienDo={tienDo} donVi={donVi} loiMini={loi} onChon={moBai} />
           </aside>
         )}
 
@@ -154,7 +154,7 @@ function Than({ code, course }: { code: string; course: Course }) {
         <div ref={dsRef} className={s.ds}>
           {!rong && (
             <div className={s.chao2d}>
-              <MascotRow character="bip" emotion={lt.xong >= lt.tong && lt.tong > 0 ? 'cheer' : 'happy'} text={loi} size={72} />
+              <MascotRow emotion={lt.xong >= lt.tong && lt.tong > 0 ? 'cheer' : 'happy'} text={loi} size={72} />
             </div>
           )}
           {lt.chang.map((c, ci) => (

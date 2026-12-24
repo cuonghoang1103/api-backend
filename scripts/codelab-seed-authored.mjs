@@ -43,6 +43,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { loiChuCuaDe } from './lib/codelab-so-vi-du.mjs';
 import { PrismaClient } from '@prisma/client';
 
 const { createExercise, deleteExercise, updateExercise } = await import('../dist/services/codeLab.service.js');
@@ -97,6 +98,7 @@ function validate(ex, i) {
       || /^[ \t]*…[ \t]*$|(\/\/|#)[ \t]*(\.\.\.|…)[ \t]*$|rest omitted|omitted for brevity|implementation left/im.test(sol)) {
     errs.push('solution still contains an unfinished-work marker');
   }
+  errs.push(...loiChuCuaDe(ex));
   return errs.length ? `#${i + 1} "${ex.title || '?'}": ${errs.join(', ')}` : null;
 }
 

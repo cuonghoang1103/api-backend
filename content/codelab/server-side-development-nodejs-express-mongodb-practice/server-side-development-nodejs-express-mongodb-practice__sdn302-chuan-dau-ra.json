@@ -515,7 +515,7 @@
       "examplesJson": [
         {
           "input": "missingClos(['express router', 'populate', 'JWT login'])",
-          "output": "{\"missing\":[\"CLO1\",\"CLO3\",\"CLO4\",\"CLO7\",\"CLO8\"],\"unknown\":[]}",
+          "output": "{\"missing\":[\"CLO1\",\"CLO3\",\"CLO7\",\"CLO8\"],\"unknown\":[]}",
           "explanation": "Router → CLO2, populate → CLO5 + CLO4, JWT → CLO6.|||Router → CLO2, populate → CLO5 + CLO4, JWT → CLO6."
         }
       ],

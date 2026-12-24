@@ -7,6 +7,7 @@
  * `$0` trong `chen` = vị trí con trỏ sau khi chèn. Kiểm: `npx tsx --test frontend/src/components/code-lab/editor/soanLogic.test.ts`.
  */
 import type { Ho } from './soanLogic';
+import { dich } from '../../../lib/dich';
 
 export type LoaiGoiY = 'tu-khoa' | 'ham' | 'thanh-vien' | 'doan-mau' | 'trong-tep';
 
@@ -31,7 +32,8 @@ const hm = (ds: string, ngoac = true) => ds.split(/\s+/).filter(Boolean).map((t)
 const tv = (ds: string) => ds.split(/\s+/).filter(Boolean).map((t): MucGoiY => (
   t.endsWith('*') ? { nhan: t.slice(0, -1), chen: t.slice(0, -1), loai: 'thanh-vien' } : { nhan: t, chen: `${t}($0)`, loai: 'thanh-vien' }
 ));
-const dm = (nhan: string, chen: string, chiTiet: string): MucGoiY => ({ nhan, chen, loai: 'doan-mau', chiTiet });
+/** `en` có ⇒ mô tả hai thứ tiếng, đọc lúc vẽ. */
+const dm = (nhan: string, chen: string, chiTiet: string, en = chiTiet): MucGoiY => ({ nhan, chen, loai: 'doan-mau', get chiTiet() { return dich(chiTiet, en); } });
 
 // ─── JavaScript / React ─────────────────────────────────────────────────────────────────────────
 const JS_TU = tk('const let var function return if else for while do switch case break continue default class extends new this super try catch finally throw async await import export from typeof instanceof null undefined true false of in delete void yield');
@@ -42,18 +44,18 @@ const JS_HAM = [
 const REACT_HAM = hm('useState useEffect useMemo useCallback useRef useContext useReducer useId useLayoutEffect');
 const JS_DOAN = [
   dm('log', 'console.log($0);', 'console.log(…)'),
-  dm('fori', 'for (let i = 0; i < $0; i++) {\n  \n}', 'vòng for chỉ số'),
+  dm('fori', 'for (let i = 0; i < $0; i++) {\n  \n}', 'vòng for chỉ số', 'index for loop'),
   dm('forof', 'for (const $0 of ) {\n  \n}', 'for…of'),
-  dm('func', 'function $0() {\n  \n}', 'khai báo hàm'),
-  dm('arrow', 'const $0 = () => {\n  \n};', 'hàm mũi tên'),
+  dm('func', 'function $0() {\n  \n}', 'khai báo hàm', 'function declaration'),
+  dm('arrow', 'const $0 = () => {\n  \n};', 'hàm mũi tên', 'arrow function'),
   dm('ifelse', 'if ($0) {\n  \n} else {\n  \n}', 'if … else'),
   dm('trycatch', 'try {\n  $0\n} catch (err) {\n  \n}', 'try … catch'),
-  dm('asyncfn', 'async function $0() {\n  \n}', 'hàm async'),
+  dm('asyncfn', 'async function $0() {\n  \n}', 'hàm async', 'async function'),
 ];
 const REACT_DOAN = [
   dm('usestate', 'const [$0, set] = useState();', 'const [x, setX] = useState()'),
   dm('useeffect', 'useEffect(() => {\n  $0\n}, []);', 'useEffect(…, [])'),
-  dm('component', 'function $0() {\n  return (\n    <div></div>\n  );\n}', 'component hàm'),
+  dm('component', 'function $0() {\n  return (\n    <div></div>\n  );\n}', 'component hàm', 'function component'),
 ];
 const JS_TV: Record<string, MucGoiY[]> = {
   console: tv('log error warn info table debug group groupEnd time timeEnd'),
@@ -83,7 +85,7 @@ const JS_TV_CHUNG = [
 const PY_TU = tk('def return if elif else for while in not and or is None True False class import from as try except finally raise with lambda pass break continue yield global nonlocal assert del async await');
 const PY_HAM = hm('print len range enumerate zip sorted reversed sum min max abs map filter list dict set tuple str int float bool isinstance input open any all round divmod ord chr type hash iter next');
 const PY_DOAN = [
-  dm('def', 'def $0():\n    pass', 'khai báo hàm'),
+  dm('def', 'def $0():\n    pass', 'khai báo hàm', 'function declaration'),
   dm('forr', 'for i in range($0):\n    pass', 'for i in range(…)'),
   dm('fore', 'for i, x in enumerate($0):\n    pass', 'for … enumerate'),
   dm('ifmain', "if __name__ == '__main__':\n    $0", "if __name__ == '__main__'"),
@@ -112,7 +114,7 @@ const JAVA_HAM = hm('String* System* Math* Arrays* Collections* List* ArrayList*
 const JAVA_DOAN = [
   dm('sout', 'System.out.println($0);', 'System.out.println(…)'),
   dm('psvm', 'public static void main(String[] args) {\n    $0\n}', 'main'),
-  dm('fori', 'for (int i = 0; i < $0; i++) {\n    \n}', 'vòng for chỉ số'),
+  dm('fori', 'for (int i = 0; i < $0; i++) {\n    \n}', 'vòng for chỉ số', 'index for loop'),
   dm('foreach', 'for ($0 x : ) {\n    \n}', 'for-each'),
   dm('trycatch', 'try {\n    $0\n} catch (Exception e) {\n    \n}', 'try … catch'),
 ];

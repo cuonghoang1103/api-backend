@@ -45,8 +45,9 @@ export default function LegalShell({
           {children}
         </article>
 
-        {/* Seller identity (Part 1 — MOIT). Shown on every policy page. */}
+        {/* Seller identity (Part 1 — MOIT). Shown on every policy page. `data-cm-bo-qua`: CuongMini không đọc phần này. */}
         <section
+          data-cm-bo-qua
           className="mt-10 rounded-2xl border p-5 text-sm"
           style={{ background: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
         >

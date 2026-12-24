@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
 import { goiYMoMan, nenMoi, noiMo } from './goiYMoMan';
-import { gonLienKet, layLienKet, loaiLienKet } from './lienKetTraLoi';
+import { boDauGachDung, gonLienKet, layLienKet, loaiLienKet } from './lienKetTraLoi';
 import { docLoiModel, gioCoLai, modelGui, modelTiep, tinhTrang, type LuotModel } from './luotModel';
 
 const luot = (o: Partial<LuotModel> = {}, con = 7): LuotModel => ({ khach: false, voHan: false, canXacThucEmail: false, tinhLaiLuc: '2026-12-23T17:00:00.000Z', duLieu: { tienDo: false, lichSuThi: false },
@@ -36,4 +36,12 @@ it('gợi ý theo trang và theo người xem; câu cần dữ liệu riêng ch�
 it('mời đăng nhập sau câu trả lời có ích thứ ba, nghỉ 7 ngày sau khi bấm Để sau', () => {
   const dai = 'x'.repeat(80); assert.equal(nenMoi(true, [dai, dai], 0), false); assert.equal(nenMoi(true, [dai, dai, 'ngắn'], 0), false); assert.equal(nenMoi(true, [dai, dai, dai], 0), true); assert.equal(nenMoi(false, [dai, dai, dai], 0), false);
   assert.equal(nenMoi(true, [dai, dai, dai], 1000, 1000 + 6 * 86_400_000), false); assert.equal(nenMoi(true, [dai, dai, dai], 1000, 1000 + 8 * 86_400_000), true);
+});
+
+it('WEB-62: tên "EN|||VI" lọt vào câu trả lời thì chỉ còn đúng một thứ tiếng', () => {
+  const md = 'Học **Web Foundations|||Nền tảng Web** ([Web Foundations|||Nền tảng Web](https://cuongthai.com/courses/web-foundations)), rồi "A|||B".';
+  assert.equal(gonLienKet(md, false), 'Học **Nền tảng Web** ([Nền tảng Web](/courses/web-foundations)), rồi "B".'); assert.equal(gonLienKet(md, true), 'Học **Web Foundations** ([Web Foundations](/courses/web-foundations)), rồi "A".');
+  assert.equal(layLienKet(md, 4, false)[0].ten, 'Nền tảng Web'); assert.equal(layLienKet(md, 4, true)[0].ten, 'Web Foundations');
+  assert.equal(boDauGachDung('Docker ||| Docker từ đầu', true), 'Docker / Docker từ đầu'); assert.equal(boDauGachDung('"Chỉ có Anh|||"', false), '"Chỉ có Anh / "');
+  for (const giu of ['|||\n|---|---|---|', '| a ||| b |', '`x|||y`', '```\na|||b\n```']) assert.equal(boDauGachDung(giu, false), giu);
 });

@@ -17,7 +17,7 @@ const VI = {
   adminTen: 'Bạn là Admin — cấp cao nhất', adminMo: 'Tài khoản admin mặc định có toàn bộ quyền Pro, không cần nhập mã.',
   dangPro: 'Bạn đang là thành viên PRO ✨', thoiHan: 'Thời hạn', camOn: 'Cảm ơn bạn đã ủng hộ!', vinhVien: 'Vĩnh viễn', den: (d: string) => `đến ${d}`,
   taiTren: 'Tải trên', sapCoTren: 'Sắp có trên', chuaPhatHanh: 'Chưa phát hành', choIphone: 'cho iPhone · iPad', choAndroid: 'cho Android',
-  chayTren: ['Chạy trên ', 'app desktop', ' (macOS · Windows) — không có trên trình duyệt.'], taiApp: 'Tải app →',
+  chayTren: ['Chạy trên ', 'app desktop', ' (macOS · Windows · Linux) — không có trên trình duyệt.'], taiApp: 'Tải app →',
   dungTerminal: ['Muốn dùng AI trong ', 'terminal', '? Cài CuongMini CLI bằng một dòng lệnh.'], caiCli: 'Cài CLI →',
   giaHan: 'Gia hạn Pro', chonGoi: 'Chọn gói', vi: 'Ví', diem: 'điểm',
   thang: (n: number) => `${n} tháng`, tenGoi: (n: number) => `Pro ${n} tháng`, dThang: 'đ/tháng', traMotLan: 'Trả một lần',
@@ -71,7 +71,7 @@ const VI = {
     { ten: 'Hạn mức & nhận diện', mo: 'Sử dụng tẹt ga không lo về giá', items: [
       // ⚠️ CỐ Ý không ghi con số token cụ thể (chủ web yêu cầu 13/09/2026) — trần thật ở INTERVIEW_DAILY_TOKEN_CAP.
       { title: 'Hạn mức AI rộng rãi', desc: 'Dùng thoải mái mọi tính năng AI trên web và app — hạn mức cao hơn hẳn tài khoản thường, không phải dè chừng từng lượt hỏi.', badge: 'Tẹt ga' },
-      { title: 'AI Chat bậc Pro & Max', desc: 'Dùng CuongMini Pro (Sonnet) và Max (Opus) — bậc Max là nơi duy nhất gửi được ảnh và PDF.' },
+      { title: 'AI Chat bậc Pro & Max', desc: 'Dùng CuongMini Pro, Pro 2 và Max. Cả ba bậc đều đọc được ảnh và PDF bạn gửi.' },
       { title: 'Huy hiệu PRO', desc: 'Khung avatar và nhãn PRO hiện ở hồ sơ, bình luận và bảng xếp hạng.' },
     ] },
   ] as NhomQuyen[],
@@ -87,7 +87,7 @@ const EN: typeof VI = {
   adminTen: 'You are an admin — the highest level', adminMo: 'Admin accounts have every Pro benefit by default; no code needed.',
   dangPro: 'You are a PRO member ✨', thoiHan: 'Valid', camOn: 'Thank you for the support!', vinhVien: 'for life', den: (d) => `until ${d}`,
   taiTren: 'Download on', sapCoTren: 'Coming soon to', chuaPhatHanh: 'Not released yet', choIphone: 'for iPhone · iPad', choAndroid: 'for Android',
-  chayTren: ['Runs in the ', 'desktop app', ' (macOS · Windows) — not in the browser.'], taiApp: 'Get the app →',
+  chayTren: ['Runs in the ', 'desktop app', ' (macOS · Windows · Linux) — not in the browser.'], taiApp: 'Get the app →',
   dungTerminal: ['Prefer AI in the ', 'terminal', '? Install CuongMini CLI with one command.'], caiCli: 'Get the CLI →',
   giaHan: 'Extend Pro', chonGoi: 'Choose a plan', vi: 'Wallet', diem: 'points',
   thang: (n) => `${n} month${n > 1 ? 's' : ''}`, tenGoi: (n) => `Pro · ${n} month${n > 1 ? 's' : ''}`, dThang: 'đ/month', traMotLan: 'One-time payment',
@@ -138,7 +138,7 @@ const EN: typeof VI = {
     ] },
     { ten: 'Allowance & identity', mo: 'Use it freely without worrying about cost', items: [
       { title: 'A generous AI allowance', desc: 'Use every AI feature on the web and in the apps with a much higher allowance than a regular account.', badge: 'Generous' },
-      { title: 'AI Chat Pro & Max', desc: 'Use CuongMini Pro (Sonnet) and Max (Opus) — Max is the only tier that accepts images and PDFs.' },
+      { title: 'AI Chat Pro & Max', desc: 'Use CuongMini Pro, Pro 2 and Max. All three tiers can read the images and PDFs you attach.' },
       { title: 'PRO badge', desc: 'An avatar frame and PRO label on your profile, comments and leaderboards.' },
     ] },
   ],

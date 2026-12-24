@@ -34,13 +34,13 @@ export async function chayTheoBac(bac: MaModel, o: YeuCauBac): Promise<{ text: s
       return { text, bac: b, biCat: !!dung?.biCat, thieuKet: !!dung?.thieuKet };
     };
     if (bac !== 'cuongmini-3.11') {
-      await gom(chayChuoi(diemCuaBac(bac as MaBac), { system: o.system, messages: o.messages, maxTokens: bac === 'cuongmini-max' ? 8000 : TRAN_RA * 1.5, choChuDauMs: 60_000, signal: o.signal, khiXong },
+      await gom(chayChuoi(diemCuaBac(bac as MaBac), { system: o.system, messages: o.messages, maxTokens: bac === 'cuongmini-max' ? 8000 : TRAN_RA * 1.5, choChuDauMs: 60_000, signal: o.signal, khiXong, cauHoi: o.cauHoi, duong: `gia-su:${bac}` },
         (d, e, n) => logger.warn('[gia-su] cổng lỗi, lùi lớp kế', { bac, cong: d.cong, model: d.model, daChay: n, error: e instanceof Error ? e.message : String(e) })));
       if (text) return ket(bac);
       if (o.signal?.aborted) throw new BadRequestError('Đã huỷ lượt hỏi');
       logger.warn('[gia-su] bậc đã chọn hỏng hết đường — 3.11 trả lời', { bac });
     }
-    await gom(chayChatFree(o.system, o.messages, { signal: o.signal, maxTokens: TRAN_RA, khiXong }));
+    await gom(chayChatFree(o.system, o.messages, { signal: o.signal, maxTokens: TRAN_RA, khiXong, cauHoi: o.cauHoi, duong: 'gia-su:cuongmini-3.11' }));
     if (o.signal?.aborted && !text) throw new BadRequestError('Đã huỷ lượt hỏi');
     if (!text) throw new BadRequestError('CuongMini chưa trả lời được lúc này. Thử lại sau ít giây nhé.');
     return ket('cuongmini-3.11');

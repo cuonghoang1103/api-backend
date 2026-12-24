@@ -74,6 +74,7 @@ export default async function RepoDetailPage({ params }: PageProps) {
   // See lib/server-api.ts for why this matters for TTFB.
   const baseUrl = getServerApiBaseUrl();
 
+  let loi = false;
   let repo: import('@/lib/api').GithubRepo | null = null;
   let related: import('@/lib/api').GithubRepo[] = [];
 
@@ -89,6 +90,7 @@ export default async function RepoDetailPage({ params }: PageProps) {
       }),
     ]);
 
+    if (!detailRes.ok && detailRes.status !== 404 && detailRes.status !== 400) loi = true; // 400 = mã sai dạng
     if (detailRes.ok) {
       const detailJson = await detailRes.json();
       if (detailJson.success && detailJson.data) {
@@ -103,10 +105,11 @@ export default async function RepoDetailPage({ params }: PageProps) {
       }
     }
   } catch {
-    // Swallow — client component shows an error state and offers
-    // a retry button.
+    loi = !repo;
   }
 
+  // Máy chủ dữ liệu lỗi ≠ repo không có: báo lỗi thử lại được, không báo 404 cho repo thật (WEB-59).
+  if (loi) throw new Error('Máy chủ dữ liệu chưa trả lời, thử lại sau ít giây');
   if (!repo) {
     notFound();
   }

@@ -11,6 +11,7 @@ import { SpeakerButton } from '@/components/language/primitives';
 import { CHU } from './chuNgoaiNgu';
 import { DanhSach } from './DanhSach';
 import { LoiCuongMini } from './linh-vat-sanh/LoiCuongMini';
+import { NguonGiong } from './linh-vat-sanh/NguonGiong';
 import { useChoCuaTrang } from './linh-vat-sanh/useChoCuaTrang';
 import { useCuongMiniSanh } from './linh-vat-sanh/useCuongMiniSanh';
 import { useNgoaiNgu, useTuCuaNgay } from './useNgoaiNgu';
@@ -40,7 +41,7 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
             </div>
           </div>
           <div ref={cho} className={s.cuongMini}>
-            <button type="button" data-cm-sanh onClick={() => cm.noi('bam')} aria-label={c.bamRobot} title={c.bamRobot}><CuongMiniRobot size={132} mood={cm.dangNoi ? cm.cau?.mat ?? 'vui' : 'thuong'} /></button>
+            <button type="button" data-cm-sanh onClick={() => cm.noiRanh('en')} aria-label={c.bamRobot} title={c.bamRobot}><CuongMiniRobot size={132} mood={cm.dangNoi ? cm.cau?.mat ?? 'vui' : 'thuong'} /></button>
             <LoiCuongMini cau={cm.cau} nn={nn} tat={cm.tat} onLoa={cm.doiLoa} onHoi={hoi} />
           </div>
         </header>
@@ -60,6 +61,7 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
         </div>
         {daiApp}
         {!dangNhap && sanSang && <p className={s.nho}>{c.dangNhap}</p>}
+        <NguonGiong lop={s.nho} />
       </div>
     </div>
   );

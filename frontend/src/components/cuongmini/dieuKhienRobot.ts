@@ -9,6 +9,8 @@ import { MAN_YEN, khopTienTo } from '../../lib/chuDeMua/logic';
 import { dangCuon, dungRobot, khiNgungCuon, laKhuya, themRobot, useGiacQuan } from './giacQuan';
 import { doMay, docMuc, ngheMuc } from './mucMay';
 import { KICH_BAN, daiKichBan, type ViecRobot } from './dang';
+import { TIENG_KHI_CHOC } from './tieng/boTieng';
+import { ganTiengRobot, keuTieng } from './tieng/cauTieng';
 
 /** Mỗi việc dài bằng đúng kịch bản của nó. */
 const DAI = Object.fromEntries(Object.entries(KICH_BAN).map(([k, ds]) => [k, daiKichBan(ds)])) as Record<ViecRobot, number>;
@@ -40,6 +42,9 @@ export function huongNhin(dx: number, dy: number): [number, number] {
 
 const giam = () => typeof window === 'undefined' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 let dangDien: object | null = null;
+/** Mượn sân khấu cho một cảnh ngoài lịch (khách ghé chơi): chỉ được khi không ai đang diễn và trang không cuộn. Diễn xong phải trả. */
+export function muonSan(chu: object): boolean { if (dangDien || dangCuon()) return false; dangDien = chu; return true; }
+export function traSan(chu: object): void { if (dangDien === chu) dangDien = null; }
 const thay = new WeakMap<Element, (co: boolean) => void>(); let io: IntersectionObserver | null = null;
 const mat = new Set<HTMLElement>(); let raf = 0; let cx = 0; let cy = 0;
 const capNhat = () => {
@@ -101,9 +106,11 @@ export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boo
 
   const bam = useCallback(() => {
     if (!choi || giam()) return; const gio = Date.now(); lan.current = gio - lucBam.current < 5000 ? lan.current + 1 : 1; lucBam.current = gio; const v = viecKhiBam(lan.current);
+    // Robot nằm trong một nút (góc màn hình, trang chủ) hay ở sảnh ngoại ngữ thì chỗ đó tự kêu đúng việc của nó.
+    const t = TIENG_KHI_CHOC[v]; if (t && !ref.current?.closest('.cmr-fab, [data-cm-sanh]')) keuTieng(t);
     window.clearTimeout(hen.current); datViec(v); hen.current = window.setTimeout(() => datViec(null), DAI[v]);
   }, [choi]);
-  useEffect(() => () => window.clearTimeout(hen.current), []);
+  useEffect(() => { if (choi) ganTiengRobot(); }, [choi]); useEffect(() => () => window.clearTimeout(hen.current), []);
   /* Phản xạ với chuyện quanh trang, xếp theo thứ tự ưu tiên. `su` (được cảm ơn, làm đúng quiz) ngắt cả lúc đang nghĩ hoặc đang trả lời. */
   const phanXa: ViecRobot | null = gq.matKhau ? 'bitMat' : gq.giac !== 'thuc' ? gq.giac : gq.go ? 'toMo' : null;
   return { ref, viec, nhay, liec, bam, su: gq.su, phanXa, hien: hien || !bat };

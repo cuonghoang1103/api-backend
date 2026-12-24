@@ -21,6 +21,7 @@
 import { AGENT_SRC } from './domAgent';
 import { kiemMaNguon } from './chamJs';
 import type { Kiem, KetQuaKiem, TepMap, TestsJson } from './kieu';
+import { dich } from '../../../lib/dich';
 
 const CDN = 'https://cdn.jsdelivr.net/npm/';
 // Bản production (~140 KB) chứ không phải development (~1,2 MB): mỗi kiểm có `truoc` dựng MỘT khung mới,
@@ -180,7 +181,7 @@ function chayKhung(html: string, id: string, beRong: number, hetMs: number): Pro
     f.setAttribute('sandbox', 'allow-scripts allow-forms');
     f.setAttribute('aria-hidden', 'true');
     f.setAttribute('tabindex', '-1');
-    f.title = 'Khung chấm bài';
+    f.title = dich('Khung chấm bài', 'Grading frame');
     // phải nằm TRONG khung nhìn (trình duyệt hãm timer/rAF của khung ngoài màn hình) nhưng vô hình
     f.style.cssText = `position:fixed;left:0;top:0;width:${beRong}px;height:768px;border:0;opacity:0.001;pointer-events:none;z-index:-1;`;
     let xong = false;

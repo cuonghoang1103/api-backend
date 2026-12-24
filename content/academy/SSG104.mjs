@@ -900,7 +900,7 @@ export default {
     },
     /* ══════════════════ NÂNG CAO 1 — GHÉP LẠI & NGHỀ NGHIỆP (CAPSTONE) ══════════════════ */
     {
-      title: 'Session V — Career exploration & the group project|||Phần V — Khám phá nghề nghiệp & dự án nhóm',
+      title: 'Part V — Career exploration & the group project|||Phần V — Khám phá nghề nghiệp & dự án nhóm',
       description: 'CỐT LÕI của syllabus, không phải phần nâng cao: Khám phá nghề nghiệp là Session V (session 45–51, CLO11) và Dự án nhóm chiếm 30% điểm (session 15–21, 43–44, 54–60). Bài tổng kết dùng mọi kỹ năng đã học vào hai phần đó.',
       lessons: [
         {

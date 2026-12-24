@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic';
 
 const SITE_URL = 'https://cuongthai.com';
 
-const layChiTiet = cache(async (slug: string): Promise<ChiTietKP | null> => {
+const layChiTiet = cache(async (slug: string): Promise<ChiTietKP | null | 'loi'> => {
   if (!/^[a-z0-9-]{1,120}$/.test(slug)) return null;
   try {
     const res = await fetch(`${getServerApiBaseUrl()}/api/v1/kham-pha/${encodeURIComponent(slug)}`, {
@@ -24,11 +24,12 @@ const layChiTiet = cache(async (slug: string): Promise<ChiTietKP | null> => {
       cache: 'no-store',
       signal: AbortSignal.timeout(3000),
     });
-    if (!res.ok) return null;
+    // Chỉ 404 đúng nghĩa mới là "không có". Máy chủ dữ liệu lỗi tạm mà báo 404 / noindex thì Google gỡ trang thật (WEB-59).
+    if (!res.ok) return res.status === 404 ? null : 'loi';
     const json = await res.json();
     return (json?.data as ChiTietKP) ?? null;
   } catch {
-    return null;
+    return 'loi';
   }
 });
 
@@ -41,6 +42,7 @@ const isoThoiLuong = (g: number) => `PT${Math.floor(g / 60)}M${g % 60}S`;
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const ct = await layChiTiet(params.slug);
+  if (ct === 'loi') return { title: 'Khám phá' };
   if (!ct) return { title: 'Không tìm thấy video | Khám phá', robots: { index: false, follow: false } };
   const v = ct.video;
   const url = `${SITE_URL}/kham-pha/${v.slug}`;
@@ -57,7 +59,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function KhamPhaXemPage({ params }: { params: { slug: string } }) {
-  const ct = await layChiTiet(params.slug);
+  const kq = await layChiTiet(params.slug);
+  const ct = kq === 'loi' ? null : kq; // trang client tự gọi lại
   const v = ct?.video;
   /* JSON-LD VideoObject CHỈ khi video đã có thật — khai một video chưa tồn tại cho máy tìm kiếm là sai sự thật. */
   const jsonLd = v && v.trangThai === 'co-video' && (v.videoUrl || v.youtubeId) ? {

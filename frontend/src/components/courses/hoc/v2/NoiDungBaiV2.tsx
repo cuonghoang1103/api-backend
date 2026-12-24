@@ -38,6 +38,7 @@ import { cn, pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
 import { isYouTubeUrl } from '@/lib/youtube-player';
 import { moTaTheoNgonNgu } from '@/lib/moTaBai';
 import { boBaiCongCu, laBaiCongCu } from '@/lib/boCongCu';
+import { danhSoChuong, viTriBai } from '@/lib/danhSoChuong';
 import BaiBoCongCu from '@/components/bo-cong-cu/BaiBoCongCu';
 import { DaiCongCu } from '@/components/bo-cong-cu/DaiCongCu';
 import ChoThanBai from '@/components/courses/hoc/ChoThanBai';
@@ -61,7 +62,6 @@ import {
   giaiMa,
   loaiBai,
   phutDoc,
-  tachSoChuong,
   thoiLuongVideo,
   TRACK_HINT_V2,
   TRACK_LABEL_V2,
@@ -266,12 +266,12 @@ export function NoiDungBaiV2({
   const tenBai = giaiMa(pickLang(currentLesson.title, locale));
   const moTaBai = giaiMa(moTaTheoNgonNgu(currentLesson.description, locale)).trim();
 
-  const tenChuongGoc = chuongCuaBai ? giaiMa(chuongCuaBai.sectionTitle) : '';
-  const { so: soChuongHienTai, ten: tenChuongKhongTienTo } = tachSoChuong(tenChuongGoc);
-  const eyebrowChuong =
-    soChuongHienTai != null
-      ? h.chuongSo(soChuongHienTai, tenChuongKhongTienTo)
-      : tenChuongKhongTienTo;
+  // Cùng phép đánh số với mục lục; khoá không ghi số trong tên thì ở đây chỉ in tên chương.
+  const viTriChuong = chuongCuaBai ? (course.sections ?? []).findIndex((s) => s.id === chuongCuaBai.sectionId) : -1;
+  const chuong = viTriChuong >= 0 ? danhSoChuong((course.sections ?? []).map((s) => ({ ten: giaiMa(pickLang(s.title, locale)), bai: s.lessons })), nn)[viTriChuong] : null;
+  const eyebrowChuong = chuong ? (chuong.so != null ? `${chuong.nhan} · ${chuong.ten}` : chuong.ten) : '';
+  // Cùng phép đếm với mục lục: bài Bộ công cụ không có vị trí, không nằm trong tổng (WEB-66).
+  const viTri = viTriBai(flatLessons.map((f) => f.lesson), currentLesson.id);
 
   const giayBai = lessonDuration(currentLesson);
   const kieu: LoaiBaiHocV2 = loaiBai(
@@ -340,11 +340,11 @@ export function NoiDungBaiV2({
           },
         ]
       : []),
-    ...(currentIndex >= 0 && flatLessons.length > 0
+    ...(viTri
       ? [
           {
             key: 'pos',
-            node: <span>{h.baiThu(currentIndex + 1, flatLessons.length)}</span>,
+            node: <span>{h.baiThu(viTri.thu, viTri.tong)}</span>,
           },
         ]
       : []),

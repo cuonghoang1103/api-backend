@@ -11,67 +11,25 @@
  * - Mỗi khoá chào riêng (IELTS, JP, CH mỗi khoá một lần/ngày) — nhớ ở localStorage.
  * - Lời chính bằng NGÔN NGỮ ĐANG HỌC (giọng của khoá), phụ đề tiếng Việt nhỏ bên dưới.
  * - Chuỗi ngày học lấy từ máy chủ (`GET /ielts/chuoi`), pháo hoa vẽ canvas 2D nhẹ.
+ * - Chữ Nhật, Trung chỉ xuống dòng ở ranh giới cụm: câu ghi sẵn dấu `|` giữa các cụm (今日も không bị tách thành 今日 và も). Lời đọc thì bỏ dấu này.
+ * - Trong lúc màn chào mở: lớp mùa, cảnh lễ và CuongMini ở góc đều nhường (useManDay).
  * - Kết thúc: cả khối thu nhỏ bay về góc dưới phải — chỗ robot nổi của app đứng.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Flame, Play, X, Trophy } from 'lucide-react';
 import api from '@/lib/api';
+import { useManDay } from '@/components/cuongmini/nutNoiStore';
 import NhanVat3D, { type CamXuc } from './goi/NhanVat3D';
 import { play, stopAudio, type Clip } from './audio';
 import type { Voice } from './types';
+import { boHinh, buoiChao, choDoc, loiChao, loiChuoi, loiTienDo, type Chuoi, type NgonNgu } from './chaoCau';
 import { ghiDaChao, tatChao } from './chaoNgay';
 import s from './course.module.css';
 import { useChu } from './chu/useChu';
 import { Dam } from './chu/nen';
 
-type NgonNgu = 'en' | 'ja' | 'zh';
-export type Chuoi = { chuoi: number; kyLuc: number; tongNgay: number; daHocHomNay: boolean; ngay: { day: string; viec: number }[] };
-
-/* ── Lời chào theo ngôn ngữ đang học. Phụ đề theo ngôn ngữ giao diện: từ điển chu/chung.ts › chaoPhu, chuoiPhu, tienDoPhu ── */
-type Cau = { noi: string };
-const buoiChao = (gio: number): 0 | 1 | 2 => (gio < 11 ? 0 : gio < 18 ? 1 : 2);
-function loiChao(nn: NgonNgu, gio: number): Cau {
-  const buoi = buoiChao(gio);
-  if (nn === 'ja') return [
-    { noi: 'おはようございます！おかえりなさい。今日もいい一日を！' },
-    { noi: 'こんにちは！おかえりなさい。今日も一緒にがんばりましょう！' },
-    { noi: 'こんばんは！おかえりなさい。今日もお疲れさまでした！' },
-  ][buoi]!;
-  if (nn === 'zh') return [
-    { noi: '早上好！欢迎回来，祝你今天愉快！' },
-    { noi: '下午好！欢迎回来，今天我们一起加油吧！' },
-    { noi: '晚上好！欢迎回来，今天辛苦了！' },
-  ][buoi]!;
-  return [
-    { noi: 'Good morning! Welcome back. Have a wonderful day!' },
-    { noi: "Good afternoon! Welcome back. Let's learn something new today!" },
-    { noi: 'Good evening! Welcome back. Great job showing up today!' },
-  ][buoi]!;
-}
-function loiChuoi(nn: NgonNgu, c: Chuoi): Cau {
-  // Hôm nay chưa học: chuỗi đang "treo" — học một bài là +1.
-  const n = c.chuoi;
-  const moi = c.daHocHomNay ? n : n + 1;
-  if (n === 0) return nn === 'ja'
-    ? { noi: '今日から新しい連続記録を始めましょう！' }
-    : nn === 'zh' ? { noi: '今天开始新的连续记录吧！' }
-      : { noi: "Let's start a new streak today!" };
-  const kyLuc = n > 1 && n >= c.kyLuc;
-  if (nn === 'ja') return {
-    noi: `${n}日連続で勉強しています！${c.daHocHomNay ? '' : `今日も一課やれば${moi}日になります。`}${kyLuc ? '新記録です！' : ''}`,
-  };
-  if (nn === 'zh') return {
-    noi: `你已经连续学习${n}天了！${c.daHocHomNay ? '' : `今天再学一课就是${moi}天。`}${kyLuc ? '新纪录！' : ''}`,
-  };
-  return {
-    noi: `You're on a ${n}-day streak!${c.daHocHomNay ? '' : ` One lesson today makes it ${moi}.`}${kyLuc ? ' A new record!' : ''}`,
-  };
-}
-function loiTienDo(nn: NgonNgu, xong: number, tong: number): Cau {
-  if (nn === 'ja') return { noi: `全部で${tong}レッスンのうち、${xong}レッスンが終わりました。` };
-  if (nn === 'zh') return { noi: `一共${tong}课，你已经学完了${xong}课。` };
-  return { noi: `You've finished ${xong} of ${tong} lessons.` };
-}
+/** Vẽ câu, cho phép xuống dòng đúng ở ranh giới cụm. */
+const TheoCum = ({ x }: { x: string }) => <>{x.split('|').map((c, i) => <Fragment key={i}>{i > 0 && <wbr />}{c}</Fragment>)}</>;
 const TEN_NUT: Record<NgonNgu, string> = { en: "Let's go!", ja: 'はじめよう！', zh: '开始吧！' };
 
 /* ── Pháo hoa canvas 2D ── */
@@ -129,7 +87,7 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
   onDong: () => void;
   onMoBai: (id: string) => void;
 }) {
-  const cx = useChu();
+  const cx = useChu(); useManDay();
   const [chuoi, setChuoi] = useState<Chuoi | null>(null);
   const [camXuc, setCamXuc] = useState<CamXuc>('chao');
   const [buoc, setBuoc] = useState(0);
@@ -156,6 +114,7 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
     xongRef.current = true;
     stopAudio();
     ghiDaChao(stage);
+    setCamXuc('tamBiet');
     setThuNho(true);
     window.setTimeout(() => { onDong(); if (moBai) onMoBai(moBai); }, 720);
   };
@@ -163,7 +122,7 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
   // Đọc từng câu bằng giọng của khoá, chuyển bước theo câu; xong thì chờ 5 giây rồi tự thu nhỏ.
   useEffect(() => {
     if (!cau.length) return;
-    const clips: Clip[] = cau.flatMap((c, i) => [...(i ? [{ text: '', pauseMs: 450 }] : []), { text: c.noi, voice, toc: 0.92 }]);
+    const clips: Clip[] = cau.flatMap((c, i) => [...(i ? [{ text: '', pauseMs: 450 }] : []), { text: choDoc(c.noi), voice, toc: 0.92 }]);
     let i = 0;
     play(clips, () => { if (!xongRef.current) window.setTimeout(() => dong(), 5000); }, {
       onClip: (k) => {
@@ -194,7 +153,7 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
           <p className={s.chaoKhoa}>{tenKhoa}</p>
           {cau.length === 0 ? <p className={s.chaoCau}>…</p> : (
             <>
-              <p className={s.chaoCau} lang={nn}>{cau[Math.min(buoc, cau.length - 1)]!.noi}</p>
+              <p className={s.chaoCau} lang={nn}><TheoCum x={cau[Math.min(buoc, cau.length - 1)]!.noi} /></p>
               <p className={s.chaoVi}>{buoc < 1 ? cx.chaoPhu[nn][buoiChao(gio)] : buoc < 2 ? cx.chuoiPhu(nn, chuoi?.chuoi ?? 0, !!chuoi?.daHocHomNay, (chuoi?.chuoi ?? 0) > 1 && chuoi!.chuoi >= chuoi!.kyLuc) : cx.tienDoPhu(nn, xong, tong)}</p>
             </>
           )}
@@ -213,8 +172,9 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
           )}
           <div className={s.chaoTom}>
             <div className={s.chaoVach}><i style={{ width: `${tong ? (xong / tong) * 100 : 0}%` }} /></div>
-            <p><Dam t={cx.daHocBai(xong, tong)} />{daHoc.length ? <> · {cx.ganDay} {daHoc.slice(0, 3).join(' · ')}</> : null}</p>
-            {baiTiep && <p>{cx.homNay}: <b>{baiTiep.ngay}</b> — {baiTiep.title}</p>}
+            <p><Dam t={cx.daHocBai(xong, tong)} /></p>
+            {baiTiep && <p>{cx.homNay}: <b>{baiTiep.ngay}</b>, {boHinh(baiTiep.title)}</p>}
+            {daHoc.length > 0 && <div className={s.chaoGan}><span>{cx.ganDay}</span><ul>{daHoc.slice(0, 3).map((t) => <li key={t}>{boHinh(t)}</li>)}</ul></div>}
           </div>
           <div className={s.chaoNut}>
             {baiTiep && <button type="button" className={s.btn} onClick={() => dong(baiTiep.id)}><Play size={15} fill="currentColor" /> {TEN_NUT[nn]} <small>· {cx.hocTiep.toLowerCase()}</small></button>}

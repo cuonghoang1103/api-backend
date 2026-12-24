@@ -184,3 +184,4 @@
 .tab small { font-size: 12px; font-weight: 500; color: var(--nh-ink-3); }
 .tab[aria-selected='true'] { background: var(--nh-surface); border-color: var(--nh-line); color: var(--nh-ink); box-shadow: var(--lh-shadow, none); }
 .tab:focus-visible { outline: 2px solid var(--nh-accent); outline-offset: 1px; }
+.mini { flex: none; margin-right: 8px; vertical-align: -7px; }

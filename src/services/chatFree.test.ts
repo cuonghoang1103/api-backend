@@ -102,3 +102,5 @@ test('gửi lại đúng câu đang được trả lời: lượt trùng bị t�
   treo = false; giu.splice(0).forEach((f) => f()); assert.equal((await a).status, 200); assert.equal((await b).status, 200);
   await new Promise((z) => setTimeout(z, 20)); assert.equal((await gui('3.3.3.3', 's', 'CCU là gì')).status, 200);
 });
+
+test('đua hai cổng mặc định tắt, chỉ bật khi đặt biến', () => { delete process.env.CHAT_FREE_DUA_MS; assert.equal(F.duaSauMs(), 0); process.env.CHAT_FREE_DUA_MS = ''; assert.equal(F.duaSauMs(), 0); process.env.CHAT_FREE_DUA_MS = '4500'; assert.equal(F.duaSauMs(), 4500); delete process.env.CHAT_FREE_DUA_MS; });

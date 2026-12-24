@@ -22,6 +22,7 @@
  * ⚠️ KHÔNG đổi model / cổng / trần chi phí — chỉ thêm chữ vào prompt (≤ TRAN_TONG ký tự ≈ 3k token).
  */
 import { z } from 'zod';
+import { boDauGachDung, pickLang } from '../../utils/songNgu.js';
 
 /** Loại trang — danh sách trắng. Lạ ⇒ 'trang'. */
 export const LOAI_TRANG = [
@@ -150,6 +151,10 @@ export function docNguCanhTrang(raw: unknown): KetQuaDoc {
     }
   }
   if (d.ngonNguTrang) nc.ngonNguTrang = d.ngonNguTrang;
+  // Trang (nhất là bản app cũ) có thể gửi nguyên tên "EN|||VI": tách trước khi vào lời dặn, không thì model chép lại dấu đó.
+  const ngon = nc.ngonNguTrang ?? 'vi';
+  nc.tieuDe = pickLang(nc.tieuDe, ngon); if (nc.muc) nc.muc = nc.muc.map((m) => pickLang(m, ngon));
+  for (const k of ['buoc', 'noiDung', 'doanChon', 'ketQua'] as const) if (nc[k]) nc[k] = boDauGachDung(nc[k]!, ngon);
 
   // Phòng thi tính giờ: KHÔNG giữ bất kỳ nội dung nào ngoài tiêu đề + đường dẫn, kể cả client lỡ gửi.
   if (d.chan === true || loai === 'thi-that') {
@@ -203,7 +208,7 @@ export function khoiNguCanhTrang(nc: NguCanhTrang | null | undefined): string {
   if (nc.chan) {
     dong.push('Người dùng đang trong PHÒNG THI TÍNH GIỜ. Trang CỐ Ý không gửi nội dung đề trong giờ thi.');
     dong.push('- Nếu được hỏi "câu này / phần này / bài này": nói ngắn gọn rằng trong giờ thi trang không chia sẻ đề với CuongMini; sau khi nộp bài, hoặc ở chế độ "Ôn cùng CuongMini" (không tính giờ), CuongMini sẽ giải thích chi tiết.');
-    dong.push('- Không suy đoán nội dung đề. Câu hỏi chung không liên quan tới bài thi thì vẫn trả lời bình thường.');
+    dong.push('- Không suy đoán nội dung đề. Sức khoẻ, tâm lý, chia thời gian, thao tác trang, điểm, hỗ trợ và chuyện không liên quan tới bài thi thì vẫn trả lời bình thường.');
     dong.push('<ngu_canh_trang>');
     dong.push(`loai: ${TEN_LOAI['thi-that']}`);
     if (nc.tieuDe) dong.push(`tieu_de: ${voHieuThe(nc.tieuDe)}`);

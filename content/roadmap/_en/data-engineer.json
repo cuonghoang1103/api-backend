@@ -35,7 +35,7 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Python for Backend & AI": {
   "ten": "Python for Backend & AI Course",
-  "moTa": "The common language of AI and data: types, functions, OOP, async, and an intro to numpy and pandas. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "The common language of AI and data: types, functions, OOP, async, and an intro to numpy and pandas."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá PostgreSQL": {
   "ten": "PostgreSQL Course",
@@ -47,7 +47,7 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Data Engineering": {
   "ten": "Data Engineering Course",
-  "moTa": "OLTP vs OLAP, analytical modeling, batch and CDC ingestion, ClickHouse, dbt, orchestration and quality. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+  "moTa": "OLTP vs OLAP, analytical modeling, batch and CDC ingestion, ClickHouse, dbt, orchestration and quality."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Apache Kafka": {
   "ten": "Apache Kafka Course",
@@ -55,7 +55,7 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Spark & Lakehouse": {
   "ten": "Spark & Lakehouse Course",
-  "moTa": "Spark, Delta/Iceberg and Airflow in depth, for data too big for one machine. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+  "moTa": "Spark, Delta/Iceberg and Airflow in depth, for data too big for one machine."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Linux & Bash": {
   "ten": "Linux & Bash Course",

@@ -1,6 +1,6 @@
 'use client';
 
-import { laChuongDeCuong } from '@/lib/hocNhanh';
+import { danhSoChuong, demBai } from '@/lib/danhSoChuong';
 import { tachSo } from '@/lib/roadmapKhoa';
 import { danhSoBai } from '@/lib/soDoHoc';
 import { useEffect, useId, useRef, type RefObject } from 'react';
@@ -23,7 +23,6 @@ import { cn, pickLang } from '@/lib/utils';
 import {
   giaiMa,
   loaiBai,
-  tachSoChuong,
   thoiLuongVideo,
   type BoChuHocV2,
   type LoaiBaiHocV2,
@@ -78,6 +77,9 @@ export function MucLucHocV2({
   const tienToId = useId();
   const daCuonBaiRef = useRef<number | null>(null);
   const phanTram = Math.max(0, Math.min(100, overallProgress));
+
+  // Cùng phép đánh số với trang khoá và sơ đồ khoá: mục không ghi số trong tên ("Progress Test 1") thì không mang số (WEB-66).
+  const chuongs = danhSoChuong(sections.map((s) => ({ ten: giaiMa(pickLang(s.title, locale)), bai: s.lessons })), nn);
 
   // Keep the current lesson in view inside the sidebar/drawer scroll container ONLY (never scroll the page).
   useEffect(() => {
@@ -204,18 +206,16 @@ export function MucLucHocV2({
       {sections.length > 0 && (
         <ol className="divide-y divide-ct-border border-t border-ct-border">
           {sections.map((section, idx) => {
+            const { so: soChuong, nhan: nhanChuong, ten } = chuongs[idx];
             const mo = expandedSections.has(section.id);
             const baiChuong = section.lessons ?? [];
             const baiTinh = baiChuong.filter((l) => !laBaiCongCu(l)); // bài Bộ công cụ không tính tiến độ
-            const soBaiChuong = baiTinh.length || section.lessonCount || 0;
+            const soBaiChuong = demBai(baiChuong) || section.lessonCount || 0;
             const soXongChuong = baiTinh.filter((l) => isCompleted(l.id)).length;
             const xongChuong = baiTinh.length > 0 && soXongChuong === baiTinh.length;
             const panelId = `${tienToId}-chuong-${section.id}`;
 
             const tenChuongGoc = giaiMa(pickLang(section.title, locale));
-            const { so, ten } = tachSoChuong(tenChuongGoc);
-            const deCuong = laChuongDeCuong(baiChuong);
-            const soHienThi = deCuong ? '–' : so ?? idx + 1;
             const gioChuong = gioPhut(sectionDuration(section), nn);
             // KH-16: bài quên ghi số lấy số theo vị trí (cùng hàm với sơ đồ khoá) — đủ chắc mới đánh, không thì để nguyên.
             const soGoc = mo ? baiChuong.map((l) => tachSo(giaiMa(pickLang(l.title, locale))).so) : [];
@@ -247,7 +247,7 @@ export function MucLucHocV2({
                             : 'border-ct-border-strong text-ct-text-2',
                       )}
                     >
-                      {xongChuong ? <Check size={12} /> : soHienThi}
+                      {xongChuong ? <Check size={12} /> : soChuong ?? '–'}
                     </span>
 
                     <span className="flex min-w-0 flex-1 flex-col">
@@ -255,7 +255,7 @@ export function MucLucHocV2({
                           "CHƯƠNG n" màu nhấn + tên đậm, đậm màu; bài: chữ nhỏ hơn, nhạt hơn, thụt vào sau một vạch dọc. */}
                       <span className="flex flex-wrap items-baseline gap-x-2 text-xs">
                         <span className="font-semibold uppercase tracking-[0.08em] text-ct-accent-text">
-                          {deCuong ? (nn === 'en' ? 'Syllabus' : 'Đề cương') : nn === 'en' ? `Chapter ${soHienThi}` : `Chương ${soHienThi}`}
+                          {nhanChuong}
                         </span>
                         {gioChuong && <span className="tabular-nums text-ct-text-3">{gioChuong}</span>}
                       </span>

@@ -1,0 +1,19 @@
+{
+ "ghiChu": "Đề chỉ có trong CSDL mà lời đề từng mâu thuẫn (LOIMAY2412). Mười bốn đề đã sửa qua _sua-vi-du.json. Hai đề dưới đây đã viết lại xong nhưng còn để chờ, vì chưa đối chiếu được với lời giải đang khoá trên web.",
+ "muc": [
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "mucDo": "cho",
+   "viSao": "Định dạng BUILD cũ không có cách ghi thư mục lồng nhau, và mã mẫu chỉ đọc một lệnh rồi thoát nên cây không sống được tới lệnh sau. Đề đã viết lại: BUILD nhiều lần, chương trình đọc tới hết đầu vào.",
+   "deNghi": "Mở lời giải đang khoá bằng tài khoản admin. Nếu nó cũng đọc nhiều lệnh và nhận BUILD nhiều lần thì bỏ cho= ở scripts/codelab-giai/dot5.py rồi chạy lại chay.py --ghi. Nếu không, thay lời giải bằng scripts/codelab-giai/viet-lai/tree_analyzer.sh trước."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-transparency-sorting-for-forward-clustered-rendering",
+   "mucDo": "cho",
+   "viSao": "Đề cũ không nói khoảng sâu nào được chia thành các lát Z. Bản mới chọn: từ 0 tới z + bán kính lớn nhất. Mã mẫu và gợi ý không cho biết lời giải cũ chọn khoảng nào.",
+   "deNghi": "Mở lời giải đang khoá. Cùng khoảng sâu và cùng dạng dòng in thì bỏ cho=. Khác thì sửa lời đề theo lời giải, hoặc thay lời giải bằng scripts/codelab-giai/viet-lai/transparent_sorter.h."
+  }
+ ]
+}

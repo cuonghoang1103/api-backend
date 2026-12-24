@@ -9,6 +9,7 @@
 import type { LlmEndpoint } from '../../llm/gateway.js';
 import { docThamSoTool, type LLMTool, type LLMToolCall } from '../../interview/llm/index.js';
 import { logger } from '../../../utils/logger.js';
+import { ghiPhucVu } from '../../llm/soPhucVu.js';
 import {
   MA_FREE, dsModelChinhHangGoc, gocChinhHang,
   type HangChinhHang, type ModelChinhHang,
@@ -302,7 +303,7 @@ export async function goiVanBanChinhHang(o: {
         }
       }
     }
-    thanhCong = true;
+    thanhCong = true; ghiPhucVu(o.viec, 'chinh-hang', o.model);
   } finally {
     usd = await ghiDung({ ...nguCanh, keyId: g.key.id, dung, thanhCong, thoiGianMs: Date.now() - g.batDau, ttfbMs: g.ttfbMs });
     if (!thanhCong) logger.warn('[anthropic] luồng văn bản gãy giữa chừng', { model: o.model, usd });

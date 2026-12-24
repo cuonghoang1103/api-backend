@@ -59,19 +59,19 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Python for Backend & AI": {
   "ten": "Python for Backend & AI Course",
-  "moTa": "The common language of AI and data: types, functions, OOP, async, and an intro to numpy and pandas. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "The common language of AI and data: types, functions, OOP, async, and an intro to numpy and pandas."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Toán cho ML": {
   "ten": "Math for ML Course",
-  "moTa": "Linear algebra, calculus, and probability, limited to what ML and DL need. Learn it once and use it for both AI Engineer and Data Scientist. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "Linear algebra, calculus, and probability, limited to what ML and DL need. Learn it once and use it for both AI Engineer and Data Scientist."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Machine Learning Fundamentals": {
   "ten": "Machine Learning Fundamentals Course",
-  "moTa": "scikit-learn: regression, classification, trees, model evaluation, and preventing overfitting. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "scikit-learn: regression, classification, trees, model evaluation, and preventing overfitting."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Deep Learning with PyTorch": {
   "ten": "Deep Learning with PyTorch Course",
-  "moTa": "Tensors, autograd, CNNs, Transformers, and fine-tuning on a GPU. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "Tensors, autograd, CNNs, Transformers, and fine-tuning on a GPU."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Building AI Apps with LLMs": {
   "ten": "Building AI Apps with LLMs Course",
@@ -79,23 +79,23 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá RAG, Embeddings & Vector Search": {
   "ten": "RAG, Embeddings & Vector Search Course",
-  "moTa": "Embeddings, chunking, pgvector, hybrid search, reranking, citations, and RAG evaluation. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "Embeddings, chunking, pgvector, hybrid search, reranking, citations, and RAG evaluation."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá AI Agents & LLM Evaluation": {
   "ten": "AI Agents & LLM Evaluation Course",
-  "moTa": "The agent loop, MCP, memory, multi-agent systems, guardrails, eval sets, and LLM-as-judge. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "The agent loop, MCP, memory, multi-agent systems, guardrails, eval sets, and LLM-as-judge."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá MLOps & LLMOps": {
   "ten": "MLOps & LLMOps Course",
-  "moTa": "Taking a model to production: serving, a registry, drift monitoring, evals in production, and a fine-tuning pipeline. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "Taking a model to production: serving, a registry, drift monitoring, evals in production, and a fine-tuning pipeline."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Coding with AI": {
   "ten": "Coding with AI Course",
-  "moTa": "Use AI to write code fast while still verifying it. This is a daily working skill. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "Use AI to write code fast while still verifying it. This is a daily working skill."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá FastAPI": {
   "ten": "FastAPI Course",
-  "moTa": "Package an AI service in Python (streaming responses, dependency injection, tests). This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+  "moTa": "Package an AI service in Python (streaming responses, dependency injection, tests)."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
   "ten": "Stage Practice: Learn on cuongthai.com",

@@ -5,10 +5,13 @@
 const CO_DAU = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
 const TU_ANH = new Set(('the is are was were what why how when where which who does do did can could should would will i you we they it my me your'
   + ' this that these those of to in on for from with and or not a an between about explain give show tell help please mean means example'
-  + ' difference lesson question answer work works use using if then than be have has').split(' '));
+  + ' difference lesson question answer work works use using if then than be have has'
+  // cách nhắn tin: "wheres kafka in ur 15 terms", "any course abt docker pls"
+  + ' wheres whats hows whos thats its im ive ill id dont doesnt didnt cant wont isnt arent ur u r abt any some there here got need want wanna gonna gotta pls plz thx btw idk lol tho cuz bro hey but just like know learn course courses lessons'
+  + ' chapter chapters term terms page site website free much many get make find first next last all one two three where someone something anything really actually im gotta should also only every still').split(' '));
 /** Tiếng Việt gõ KHÔNG dấu. Bỏ những chữ trùng tiếng Anh (the, do, to, in, on, an). */
 const TU_VIET = new Set(('la gi khong sao nhu nao cho em minh bai cau giai thich vi tai duoc cua va voi trong nay toi ban lam hoi dap dung sai'
-  + ' cai nhung neu thi khi nhe nha ah a voi gium giup hieu chua roi hay luon tra loi viet dich').split(' '));
+  + ' cai nhung neu thi khi nhe nha ah a voi gium giup hieu chua roi hay luon tra loi viet dich ko dc hoc khoa muon duoc oi may xin day chi biet nhieu qua cung con vay mon chuong gio').split(' '));
 
 /** Đoán tiếng chỉ cần phần đầu câu; cắt TRƯỚC mọi regex để thời gian chạy không phụ thuộc độ dài client gửi (REDOSNGONNGU2312). */
 const TRAN_XET = 2000;

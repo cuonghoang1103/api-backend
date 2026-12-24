@@ -32,26 +32,31 @@ export function boDau(s: string): string {
  * Câu hỏi nói về trang / sản phẩm / tài khoản / hỗ trợ? (chữ đã bỏ dấu). Danh sách viết hẹp có chủ đích: "lập trình
  * web", "API key", "học React thế nào" là câu kiến thức chung — KHÔNG kéo bản đầy đủ vào.
  */
+const HOC_TREN_TRANG = /khoa hoc|\bkhoa\b|academy|luyen phong van|cv builder|lam cv|viet cv|code ?lab|phong thi|de thi|\bexam\b|lo trinh|roadmap|chung chi|\bhoc\b.{0,40}\b(o dau|khoa nao|bat dau|tu dau|tren)\b|\bcourse/;
+const SO_CUA_KHOA = /\b(bao nhieu|may) (khoa|bai|chuong|mon)\b|\bky (\d{1,2}|may|nao)\b|\bhow many (courses|lessons|terms)\b|\bterm \d{1,2}\b|\b(which|what) (term|semester)\b/;
 const MAU_SAN_PHAM: RegExp[] = [
   // Thương hiệu, chủ trang, sản phẩm
   /cuong ?thai|cuong ?hoang|\bcuong\b|ct ?work|ct ?language|ct ?courses|cuong ?mini|chu trang|\badmin\b|fanpage|\bstudio\b/,
   /\b(web|website|trang|app|ung dung|he thong|nen tang)( web)? (nay|cua ban|cua minh|cua cuong)\b|(tren|o) (web|trang|app|website)\b|^(web|trang|website|app) (co|nay)\b|this (site|website|app)|your (site|website|app)/,
   // Gói, giá, thanh toán
-  /\bpro\b|goi (thanh vien|tra phi|nao)|\bgia\b.{0,20}(bao nhieu|the nao|ra sao|nhieu)|bao nhieu tien|mat phi|mien phi|tra phi|\bphi\b|thanh toan|chuyen khoan|payos|vi diem|nap (tien|diem)|gia han|hoan tien|\bmua\b.{0,20}(goi|khoa|o dau|the nao|duoc|bang)|\bshop\b|\bprice|pricing|\bcost|\bfree\b|subscription|refund|\bpay(ment)?\b/,
+  /\bpro\b|goi (thanh vien|tra phi|nao)|\bgia\b.{0,20}(bao nhieu|the nao|ra sao|nhieu)|bao nhieu tien|mat phi|mien phi|tra phi|\bphi\b|thanh toan|chuyen khoan|payos|vi diem|nap (tien|diem)|gia han|hoan tien|\bmua\b.{0,20}(goi|khoa|o dau|the nao|duoc|bang)|\bmua (pro |goi )?(o )?(dau|tren (web|app)|trong app)\b|\bshop\b|\bprice|pricing|\bcost|\bfree\b|subscription|refund|\bpay(ment)?\b/,
   // Tài khoản
   /dang ky|dang nhap|mat khau|tai khoan|xoa (tai khoan|tk)|\botp\b|ma xac (thuc|nhan)|xac thuc email|sign ?up|log ?in|password|account/,
   // App, nền tảng, công cụ
   /\bapp\b|ung dung|tai (app|ve|ung dung)|android|\bios\b|iphone|ipad|app ?store|desktop|may tinh.{0,15}(app|ung dung|cai)|extension|vs ?code|cursor|\bcli\b|key terminal|llm-key|kiem tra key|download/,
   // Học trên trang
-  /khoa hoc|\bkhoa\b|academy|luyen phong van|cv builder|lam cv|viet cv|code ?lab|phong thi|de thi|\bexam\b|lo trinh|roadmap|chung chi|\bhoc\b.{0,40}\b(o dau|khoa nao|bat dau|tu dau|tren)\b|\bcourse/,
+  HOC_TREN_TRANG,
+  // Con số của khoá học: "kỳ 5 có những môn nào", "how many courses"
+  SO_CUA_KHOA,
   // Hỗ trợ, chính sách, riêng tư
   /bao loi|gop y|ho tro|lien he|messenger|khong vao duoc|loi (web|trang|app|dang nhap|thanh toan)|quyen rieng tu|du lieu (ca nhan|cua (toi|minh|em))|chinh sach|dieu khoan|privacy|support|contact|report (a )?bug|feedback/,
 ];
 
-export function cauHoiVeSanPham(cau: string): boolean {
+/** `boHoc`: lời dặn đã có bản đồ web và mục lục thì câu chỉ hỏi về khoá, bài, đề không cần bản chi tiết ~10.000 ký tự nữa. */
+export function cauHoiVeSanPham(cau: string, boHoc = false): boolean {
   const t = boDau(cau);
   if (!t) return false;
-  return MAU_SAN_PHAM.some((m) => m.test(t));
+  return MAU_SAN_PHAM.some((m) => !(boHoc && (m === HOC_TREN_TRANG || m === SO_CUA_KHOA)) && m.test(t));
 }
 
 export interface KetQuaKienThucChat {
@@ -73,13 +78,15 @@ export async function kienThucChoChat(o: {
   nguon?: NguonDong;
   /** Ép bản đầy đủ (eval đo kích thước). */
   epDayDu?: boolean;
+  /** Danh sách khoá đã nằm trong bản đồ web. */
+  boKhoa?: boolean;
 }): Promise<KetQuaKienThucChat> {
   const boGia = !!o.appIos;
   try {
     const truoc = [...(o.history ?? [])].reverse().find((h) => h.role === 'user' && typeof h.content === 'string');
-    const veSanPham = o.epDayDu || cauHoiVeSanPham(o.message) || (truoc ? cauHoiVeSanPham(String(truoc.content)) : false);
+    const veSanPham = o.epDayDu || cauHoiVeSanPham(o.message, o.boKhoa) || (truoc ? cauHoiVeSanPham(String(truoc.content), o.boKhoa) : false);
     if (!veSanPham) return { chu: tomTatCot({ boGia }), dayDu: false };
-    return { chu: await kienThucDayDu({ boGia, nguon: o.nguon }), dayDu: true };
+    return { chu: await kienThucDayDu({ boGia, nguon: o.nguon, boKhoa: o.boKhoa }), dayDu: true };
   } catch {
     try { return { chu: tomTatCot({ boGia }), dayDu: false }; } catch { return { chu: '', dayDu: false }; }
   }

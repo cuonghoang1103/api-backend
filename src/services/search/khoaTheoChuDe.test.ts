@@ -62,7 +62,7 @@ test('mục khác: đề thi và Code Lab chỉ hiện khi được hỏi, mô p
 test('khối cho prompt: có link thật; hỏi khoá mà không có thì nói thẳng; câu thường không tốn chữ nào', async () => {
   const co = await khoiKhoaLienQuan('CCU là gì, có khoá không', nguonTim);
   assert.match(co.chu, /https:\/\/cuongthai\.com\/courses\/performance-load-testing/);
-  assert.match((await khoiKhoaLienQuan('web có khoá nấu ăn không', nguonTim)).chu, /KHÔNG thấy khoá/);
+  assert.match((await khoiKhoaLienQuan('web có khoá nấu ăn không', nguonTim)).chu, /CHƯA RA khoá[\s\S]*không nói web không có/);
   assert.equal((await khoiKhoaLienQuan('viết hàm python đảo chuỗi', nguonTim)).chu, '');
   assert.equal((await khoiKhoaLienQuan('CCU là gì', { doc: async () => { throw new Error('db'); } })).chu, '');
   // Tên khoá là dữ liệu: không chèn được dòng mới hay link giả vào prompt.
@@ -88,4 +88,18 @@ test('HỒI QUY CCU2312: khách và người đăng nhập hỏi ở trang chủ
 test('danh sách mô phỏng khớp danh mục của web (lệch ⇒ chạy npx tsx scripts/sinh-mo-phong.mts)', async () => {
   const { noiDungTep } = await import('../../../scripts/sinh-mo-phong.mts' as string) as { noiDungTep: () => string };
   assert.equal(fs.readFileSync(fileURLToPath(new URL('../../config/moPhong.ts', import.meta.url)), 'utf8'), noiDungTep());
+});
+
+test('WEB-62: dữ liệu song ngữ đi đường nào cũng không để dấu "|||" vào lời dặn', async () => {
+  const { dungPromptLuot } = await import('../ai.service.js'); const { docNguCanhTrang } = await import('../troLy/nguCanhTrang.js');
+  const n = { ...nguon, khoaHoc: async () => [{ title: 'Web Programming Foundations|||Nền tảng Lập trình Web', slug: 'web-foundations', level: null }] };
+  const trang = docNguCanhTrang({ loai: 'trang', tieuDe: 'Courses|||Khoá học', duongDan: '/courses', muc: ['Term 5|||Kỳ 5'], noiDung: 'Redis in depth|||Redis chuyên sâu', ngonNguTrang: 'vi' }); assert.ok(trang.ok === true);
+  for (const [message, vi] of [['Khoá nào nên học đầu tiên để làm backend? khoá redis, có mô phỏng deadlock không', true], ['Which course on this site should I take to learn load testing?', false]] as const) {
+    const p = await dungPromptLuot({ message, nguCanhTrang: trang.ok === true ? trang.nguCanh : undefined } as never, { nguon: n, nguonTim: { ...nguonTim, soLieu: async () => [] }, ragContext: '[course:1]\nKhoá "Web Foundations|||Nền tảng Web"' });
+    assert.ok(!p.includes('|||'), p.slice(Math.max(0, p.indexOf('|||') - 60), p.indexOf('|||') + 60)); assert.match(p, /Web Programming Foundations \(tiếng Việt: Nền tảng Lập trình Web\)/); assert.match(p, vi ? /Khoá "Nền tảng Web"/ : /Khoá "Web Foundations"/);
+  }
+});
+
+test('"vài bài tập" không bị đọc thành "vai trò"', () => {
+  const y = (c: string) => phanTichCauHoi(c).y.flatMap((x) => x.cach.flat()); assert.deepEqual(y('cho mình vài bài tập useState'), ['usestate']); assert.ok(!y('cho xin vài câu về docker').includes('vai')); assert.ok(y('vai trò của client là gì').includes('vai'));
 });

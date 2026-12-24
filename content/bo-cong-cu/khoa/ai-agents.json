@@ -1,29 +1,59 @@
 {
   "khoa": "ai-agents",
-  "ngayKiem": "2026-12-23",
+  "ngayKiem": "2026-12-24",
   "sau": "agt-0-9-bat-dau-khi-khong-co",
+  "caiDat": "agt-0-3-phong-lab",
   "congCu": [
     {
-      "id": "nodejs",
+      "id": "uv",
       "muc": "ngay",
-      "soBai": 1,
-      "phu": true
+      "soBai": 66,
+      "ghiChu": {
+        "vi": "Cả khoá chạy bằng uv run. uv tự tải đúng bản Python và thư viện cho phòng lab.",
+        "en": "The whole course runs with uv run. uv downloads the right Python and the libraries for the lab."
+      }
+    },
+    {
+      "id": "python",
+      "muc": "ngay",
+      "soBai": 66,
+      "sanCo": true,
+      "ghiChu": {
+        "vi": "uv tải giúp, không phải cài riêng.",
+        "en": "uv downloads it for you, nothing to install separately."
+      }
     },
     {
       "id": "vscode",
       "muc": "ngay",
       "soBai": 0,
+      "tuyChon": true,
       "phu": true
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "agt-6-3-sandbox",
+      "soBai": 1,
+      "tuyChon": true,
+      "ghiChu": {
+        "vi": "Chỉ cho cái hộp cô lập ở bài 6.3. Không có Docker vẫn làm được phần còn lại của bài.",
+        "en": "Only for the isolated box in lesson 6.3. The rest of the lesson works without Docker."
+      }
     }
   ],
   "nhomVideo": [
-    "tool-5-1"
+    "tool-14-1"
   ],
   "khongCai": [
     {
-      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
-      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
-      "link": "https://stackblitz.com/"
+      "vi": "Không cần tài khoản AI hay khoá API: phòng lab có sẵn một máy đóng vai mô hình theo kịch bản.",
+      "en": "No AI account and no API key: the lab comes with a machine that plays the model from a script."
+    },
+    {
+      "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",
+      "en": "Practise on this site with nothing to install: the Code Lab for this course.",
+      "link": "/code-lab/agents-practice"
     }
   ]
 }

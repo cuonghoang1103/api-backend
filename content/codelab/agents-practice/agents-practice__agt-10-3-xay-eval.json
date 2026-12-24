@@ -1,0 +1,254 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-10-3-xay-eval",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-10-3-xay-eval"
+  },
+  "exercises": [
+    {
+      "title": "Better, or just lucky?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "binomial",
+        "math.comb"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>An agent does each job right with the probability <code>p</code>, independently. Write <code>at_least(k, n, p)</code>: the probability that at least <code>k</code> of <code>n</code> jobs are right. Then <code>surprising(before, after, n)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Exactly i right ones: <code>comb(n, i) * p**i * (1 - p)**(n - i)</code>. Round the sum to 4 digits.</li>\n  <li><code>surprising</code>: suppose nothing has changed, so that the agent is still as good as <code>before / n</code>. <code>True</code> if a result of at least <code>after</code> then has a probability below 0.05.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một agent làm đúng mỗi việc với xác suất <code>p</code>, độc lập với nhau. Viết <code>at_least(k, n, p)</code>: xác suất có ít nhất <code>k</code> trên <code>n</code> việc đúng. Rồi viết <code>surprising(before, after, n)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Đúng i việc: <code>comb(n, i) * p**i * (1 - p)**(n - i)</code>. Làm tròn tổng còn 4 chữ số.</li>\n  <li><code>surprising</code>: giả sử chẳng có gì thay đổi, tức agent vẫn giỏi như <code>before / n</code>. Trả <code>True</code> nếu khi đó xác suất đạt ít nhất <code>after</code> nhỏ hơn 0,05.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "at_least(15, 16, 0.85)",
+          "output": "0.2839"
+        },
+        {
+          "input": "surprising(13, 15, 16)",
+          "output": "False"
+        },
+        {
+          "input": "surprising(130, 150, 160)",
+          "output": "True"
+        }
+      ],
+      "hintsJson": [
+        "“At least k” means k, k + 1, … up to n, both included.|||“Ít nhất k” là k, k + 1, … tới n, tính cả hai đầu.",
+        "<code>surprising</code> is one line if <code>at_least</code> is right.|||<code>at_least</code> đúng thì <code>surprising</code> chỉ còn một dòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from math import comb\n\n\ndef at_least(k, n, p):\n    pass\n\n\ndef surprising(before, after, n):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from math import comb\n\n\ndef at_least(k, n, p):\n    ways = (comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k, n + 1))\n    return round(sum(ways), 4)\n\n\ndef surprising(before, after, n):\n    return at_least(after, n, before / n) < 0.05\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is a rough test: <code>before</code> was itself only one throw of the dice, and jobs are not really independent. It is good enough to stop you from celebrating 13 → 15. What convinces more: more jobs, several runs of each, and reading what has failed.</p>",
+      "solutionExplanationHtmlVi": "<p>Đây là phép thử thô: chính <code>before</code> cũng chỉ là một lần gieo xúc xắc, và các việc đâu hẳn độc lập. Nhưng nó đủ để bạn đừng vội ăn mừng 13 → 15. Thứ thuyết phục hơn: thêm việc, chạy mỗi việc nhiều lần, và đọc những việc đã hỏng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "15 or more of 16 with 85%",
+              "vi": "từ 15 trên 16 với 85%"
+            },
+            "goi": "at_least(15, 16, 0.85)",
+            "mongDoi": "0.2839"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "13 before, 15 after: no proof",
+              "vi": "trước 13, sau 15: chưa phải bằng chứng"
+            },
+            "goi": "surprising(13, 15, 16)",
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same shares, ten times as many jobs",
+              "vi": "cùng tỉ lệ, gấp mười số việc"
+            },
+            "goi": "surprising(130, 150, 160)",
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the edges",
+              "vi": "các trường hợp biên"
+            },
+            "goi": "[float(at_least(*x)) for x in ((0, 5, 0.3), (1, 1, 0.5), (3, 3, 1.0))]",
+            "mongDoi": "[1.0, 0.5, 1.0]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a big step and a small one",
+              "vi": "một bước lớn và một bước nhỏ"
+            },
+            "goi": "surprising(8, 13, 16), surprising(8, 11, 16)",
+            "mongDoi": "(True, False)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>range(k, n)</code>: the best case, all right, is missing.|||<code>range(k, n)</code>: thiếu mất trường hợp tốt nhất, đúng hết."
+        },
+        {
+          "loi": "Asking only for <strong>exactly</strong> <code>after</code>: any single result is rare, so everything would look surprising.|||Chỉ hỏi <strong>đúng bằng</strong> <code>after</code>: kết quả cụ thể nào cũng hiếm, nên cái gì cũng thành bất ngờ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which jobs have changed?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "comparison",
+        "flaky"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>You have changed one description and run everything again, each job several times. Write <code>compare(before, after)</code>. Both map a job to a list of <code>True</code>/<code>False</code>, one for each run.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Call a job <code>good</code> if all runs were right, <code>bad</code> if none was, otherwise <code>shaky</code>.</li>\n  <li>Return a sorted list of texts like <code>T7: good -&gt; shaky</code>, but only for jobs whose word has changed.</li>\n  <li>A job that is only in one of the two lists has the word <code>missing</code> in the other one. A job without any runs is <code>missing</code>, too.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn đã sửa một lời mô tả rồi chạy lại tất cả, mỗi việc vài lần. Viết <code>compare(before, after)</code>. Cả hai nối mỗi việc với danh sách <code>True</code>/<code>False</code>, mỗi lượt chạy một cái.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Gọi một việc là <code>good</code> nếu mọi lượt đều đúng, <code>bad</code> nếu không lượt nào đúng, còn lại là <code>shaky</code>.</li>\n  <li>Trả danh sách đã sắp xếp gồm các chuỗi như <code>T7: good -&gt; shaky</code>, chỉ cho những việc đã đổi từ.</li>\n  <li>Việc chỉ có ở một bên thì ở bên kia mang từ <code>missing</code>. Việc chưa chạy lượt nào cũng là <code>missing</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "compare({\"T1\": [True] * 3, \"T2\": [False] * 3}, {\"T1\": [True, False, True], \"T2\": [True] * 3})",
+          "output": "['T1: good -> shaky', 'T2: bad -> good']"
+        },
+        {
+          "input": "compare({\"T1\": [True, False]}, {\"T1\": [False, False, True]})",
+          "output": "[]"
+        },
+        {
+          "input": "compare({\"T1\": [True], \"T2\": [False]}, {\"T1\": [True]})",
+          "output": "['T2: bad -> missing']"
+        }
+      ],
+      "hintsJson": [
+        "<code>all([])</code> is <code>True</code>. So the question about an empty list comes first.|||<code>all([])</code> là <code>True</code>. Vậy câu hỏi về danh sách rỗng phải đứng trước.",
+        "<code>a.keys() | b.keys()</code> are the names of both sides.|||<code>a.keys() | b.keys()</code> là các tên của cả hai bên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def compare(before, after):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def word(runs):\n    if not runs:\n        return \"missing\"\n    if all(runs):\n        return \"good\"\n    return \"shaky\" if any(runs) else \"bad\"\n\n\ndef compare(before, after):\n    changed = []\n    for job in before.keys() | after.keys():\n        old, new = word(before.get(job)), word(after.get(job))\n        if old != new:\n            changed.append(f\"{job}: {old} -> {new}\")\n    return sorted(changed)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The line <code>good -&gt; shaky</code> deserves your attention first: something that worked reliably does not any more. This is the price of a change, and an average hides it.</p>",
+      "solutionExplanationHtmlVi": "<p>Dòng <code>good -&gt; shaky</code> đáng xem trước nhất: thứ từng chạy ổn giờ không còn ổn. Đó là cái giá của lần sửa, và số trung bình giấu nó đi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one worse, one better",
+              "vi": "một việc kém đi, một việc tốt lên"
+            },
+            "goi": "compare({\"T1\": [True] * 3, \"T2\": [False] * 3}, {\"T1\": [True, False, True], \"T2\": [True] * 3})",
+            "mongDoi": "['T1: good -> shaky', 'T2: bad -> good']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "still shaky",
+              "vi": "vẫn chập chờn"
+            },
+            "goi": "compare({\"T1\": [True, False]}, {\"T1\": [False, False, True]})",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a failing job has disappeared",
+              "vi": "một việc hay hỏng đã biến mất"
+            },
+            "goi": "compare({\"T1\": [True], \"T2\": [False]}, {\"T1\": [True]})",
+            "mongDoi": "['T2: bad -> missing']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no runs yet; a new job",
+              "vi": "chưa chạy lượt nào; một việc mới"
+            },
+            "goi": "compare({\"A\": [], \"C\": []}, {\"A\": [], \"B\": [True], \"C\": [True]})",
+            "mongDoi": "['B: missing -> good', 'C: missing -> good']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing",
+              "vi": "không có gì"
+            },
+            "goi": "compare({}, {})",
+            "mongDoi": "[]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Going only through <code>after</code>: the job that somebody has quietly removed is not in your report.|||Chỉ đi qua <code>after</code>: việc bị ai đó lẳng lặng bỏ đi không có mặt trong báo cáo của bạn."
+        },
+        {
+          "loi": "Comparing averages: T1 went from 100% to 67%, T2 from 0% to 100%, and the average only says “better”.|||So số trung bình: T1 từ 100% xuống 67%, T2 từ 0% lên 100%, và trung bình chỉ nói “tốt hơn”."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -31,6 +31,7 @@ import { chuGocCot, coLenhGiaoDich, csdlChoPg, goiYTsqlChoPg, kiemPhuongNgu, moT
 import { bangChu, chuanHoaBang, soSanhBang, type BangSql, type TuyChonSo } from './sqlSoSanh';
 import { maWorkerSql, trangKhungSql, type CheDoSql } from './sqlRunner';
 import type { Kiem, KetQuaKiem, TepMap, TestsJson } from './kieu';
+import { dich } from '../../../lib/dich';
 
 export const SQL_TRAN_KY_TU = 20000;
 export const SQL_TRAN_CAU = 40;
@@ -82,7 +83,7 @@ function taoPhienKhung(hopCat: string, cheDo: CheDoSql): PhienSql {
   f.setAttribute('sandbox', 'allow-scripts');
   f.setAttribute('aria-hidden', 'true');
   f.setAttribute('tabindex', '-1');
-  f.title = 'Máy chấm SQL';
+  f.title = dich('Máy chấm SQL', 'SQL grader');
   f.style.cssText = 'position:fixed;left:0;top:0;width:10px;height:10px;border:0;opacity:0.001;pointer-events:none;z-index:-1;';
   const cho = new Map<string, (v: TraLoiMay | null) => void>();
   let san: () => void = () => {};

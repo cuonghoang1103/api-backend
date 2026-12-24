@@ -20,6 +20,7 @@
  * của app desktop (`OdinDock`) có nút đóng riêng đè góc phải nên không truyền gì.
  */
 
+import { DauGiaSu } from '@/components/academy/giaSu/DauGiaSu';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { BookMarked, BookOpen, Crown, FileQuestion, MessageCirclePlus, Trash2 } from 'lucide-react';
@@ -83,20 +84,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
   const dau = (
     <div className="gsb-dau">
       <CuongMiniRobot mood={mood} size={42} title="CuongMini" />
-      <div style={{ minWidth: 0, flex: 1 }}>
-        <div className="gsb-dau-ten">
-          CuongMini <span className="gsb-huy-hieu">{chu.giaSuBaiHoc}</span>
-        </div>
-        <div className="gsb-dau-phu" title={ten}>
-          {asking ? chu.dangSoanTraLoi : ten}
-          {bai.courseCode && !asking ? ` · ${bai.courseCode}` : ''}
-        </div>
-      </div>
-      {coVideo && (
-        <span className="gsb-huy-hieu" title={chu.daNgheVideoTitleRobot}>
-          {chu.daNgheVideo}
-        </span>
-      )}
+      <DauGiaSu nhan={chu.giaSuBaiHoc} ten={ten} maMon={bai.courseCode} videoTitle={coVideo ? chu.daNgheVideoTitleRobot : undefined} dangSoan={asking ? chu.dangSoanTraLoi : undefined} />
       {isAuthed && (
         <button
           type="button"

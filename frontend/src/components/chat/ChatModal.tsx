@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { dien, laCamOn } from '@/components/cuongmini/giacQuan';
+import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
 import { motion } from 'framer-motion';
 import { X, Loader2, Send, SquarePen, History, GraduationCap, Maximize2, Minimize2, MessageSquare, Paperclip, FileText, MapPin, EyeOff } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -14,7 +15,6 @@ import { useChatStore, getContextualPrompts } from '@/store/chatStore';
 import { useAuthStore } from '@/store/authStore';
 import { useSession } from 'next-auth/react';
 import { api, aiApi } from '@/lib/api';
-import { findStaticResponse } from '@/lib/ai-static-responses';
 import { useChatModelStore, DEFAULT_CHAT_MODEL_ID, getChatModel } from '@/lib/aiChatModels';
 import ChonModel, { useModelCuongMini } from '@/components/cuongmini/ChonModel';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
@@ -394,7 +394,7 @@ finished: true,
   }, [isStreaming, modalMessages.length]);
 
   const handleSend = useCallback(async (text: string, lai?: { model: string; anh: string[]; taiLieu: Array<{ ten: string; dataUrl: string }> }) => {
-    if (text.length < 120 && laCamOn(text)) dien('ngai');
+    if (text.length < 120 && laCamOn(text)) { dien('ngai'); phatTieng('ngai'); }
     // Gửi được khi CHỈ có ảnh: dán ảnh xong bấm gửi là ý định rõ ràng, bắt gõ
     // thêm chữ chỉ để qua cửa này là bắt làm một việc vô nghĩa.
     if ((!text.trim() && !(lai?.anh ?? anh).length && !(lai?.taiLieu ?? taiLieu).length) || isStreaming || dangGoi) return;
@@ -446,7 +446,8 @@ finished: true,
         },
         body: JSON.stringify({
           message: text.trim(),
-          sessionId: currentSessionId || undefined,
+          /* Chat mới cũng phải có mã, không thì máy chủ trả lời mà không lưu lượt đầu (WEB-67). Mã thật về ở khung `connected`. */
+          sessionId: currentSessionId || `local_${tempId}`,
           topK: 5,
           /* Có lượt theo model thì xin máy chủ HỎI LẠI khi hết lượt (hoiKhiHet) thay vì lặng lẽ hạ xuống 3.11. */
           ...((): Record<string, unknown> => { const k = useKhoLuotModel.getState(); const chon = useChatModelStore.getState().modelId; return k.co ? { model: lai?.model ?? modelGui(k.luot, true, chon, isPro), hoiKhiHet: true } : { model: lai?.model ?? chon }; })(),
@@ -532,7 +533,7 @@ finished: true,
 
             // Backend sends: {"type":"connected",...} | {"type":"chunk","text":"..."} | {"type":"done",...} | {"type":"error",...}
             if (data.type === 'connected') {
-              if (data.sessionId && !resolvedSessionId) {
+              if (data.sessionId && (!resolvedSessionId || resolvedSessionId.startsWith('local_'))) {
                 resolvedSessionId = data.sessionId;
                 setCurrentSessionId(resolvedSessionId);
               }
@@ -570,7 +571,7 @@ finished: true,
                 const newSession: ChatSession = {
                   id: Date.now(),
                   sessionId: resolvedSessionId,
-                  title: assistantContent.trim().slice(0, 50),
+                  title: userMsg.content.slice(0, 50),
                   createdAt: new Date().toISOString(),
                 };
                 addSession(newSession);
@@ -606,7 +607,7 @@ finished: true,
       if (idleTimer) clearTimeout(idleTimer);
 
       if (!resolvedSessionId) {
-        const finalId = Date.now().toString();
+        const finalId = `local_${tempId}`;
         const finalMsg = { ...assistantMsg, id: Date.now() + 1, sessionId: finalId, content: assistantContent };
         setMessages(finalId, [userMsg, finalMsg]);
         setCurrentSessionId(finalId);
@@ -633,19 +634,9 @@ finished: true,
       }
       datSoLoi((n) => n + 1);
       console.error('Chat error:', err);
-      const staticResp = err instanceof LoiMayChuChat ? null : findStaticResponse(text);
       if (err instanceof LoiMayChuChat) {
         toast.error(err.message);
         setRobotEmotion('sad');
-      } else if (staticResp) {
-        const fallbackMsg: ChatMessage = {
-          id: tempId + 2,
-          sessionId,
-          role: 'assistant',
-          content: staticResp.response,
-          createdAt: new Date().toISOString(),
-        };
-        addMessage(sessionId, fallbackMsg);
       } else {
         toast.error(L('Không kết nối được AI — kiểm tra mạng rồi thử lại.', 'Could not reach the AI — check your connection and try again.'));
         setRobotEmotion('sad');

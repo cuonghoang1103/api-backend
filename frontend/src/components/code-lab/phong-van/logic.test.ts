@@ -5,6 +5,9 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { PvCuaToi, PvDe, PvGoi } from '@/types/code-lab';
 import { LOC_RONG, chonNgauNhien, locDe, loTrinh, luoiLich, sapXep, tachTenDang, tenDangNgan, thongKe } from './logic';
+import { datNgonDich } from '../../../lib/dich';
+
+datNgonDich('vi'); // mặc định là tiếng Anh
 
 const de = (id: number, moduleId: number, difficulty: PvDe['difficulty'], title: string, extra: Partial<PvDe> = {}): PvDe => ({
   id, slug: `d${id}`, title, trackSlug: 'dsa-interview-practice', moduleId, difficulty, minutes: 10 + id, points: 10, kind: 'practice',

@@ -1,3 +1,4 @@
+import { dich } from '../../../lib/dich';
 /**
  * Kiểu dữ liệu chung của máy chấm Code Lab trong trình duyệt (đợt Academy 28/10/2026).
  * Lược đồ đầy đủ: content/codelab/README.md (+ web-foundations-practice/nguon/_luoc-do.mjs).
@@ -67,24 +68,24 @@ export const LOAI_TINH = new Set(['choice', 'order', 'table']);
 export const LOAI_MAY_CHU = new Set(['java', 'tsql', 'bash', 'python', 'text-ai']);
 
 export const TEN_LOAI: Record<string, string> = {
-  dom: 'HTML/CSS · chấm DOM',
-  js: 'JavaScript · gọi hàm',
+  get dom() { return dich('HTML/CSS · chấm DOM', 'HTML/CSS · DOM checks'); },
+  get js() { return dich('JavaScript · gọi hàm', 'JavaScript · function calls'); },
   console: 'JavaScript · so output',
   module: 'ES modules',
-  react: 'React · chấm giao diện',
-  choice: 'Trắc nghiệm',
-  order: 'Sắp xếp',
-  table: 'Điền bảng',
-  sql: 'SQL · PostgreSQL WASM (chế độ SQL Server)',
+  get react() { return dich('React · chấm giao diện', 'React · UI checks'); },
+  get choice() { return dich('Trắc nghiệm', 'Multiple choice'); },
+  get order() { return dich('Sắp xếp', 'Ordering'); },
+  get table() { return dich('Điền bảng', 'Fill in the table'); },
+  get sql() { return dich('SQL · PostgreSQL WASM (chế độ SQL Server)', 'SQL · PostgreSQL WASM (SQL Server mode)'); },
   python: 'Python',
-  py: 'Python · chạy trong trình duyệt',
+  get py() { return dich('Python · chạy trong trình duyệt', 'Python · runs in the browser'); },
   java: 'Java',
   tsql: 'T-SQL',
   'sql-pg': 'SQL · PostgreSQL 18 (WASM)',
   'sql-pgvector': 'SQL · PostgreSQL 18 + pgvector (WASM)',
-  mutation: 'Viết test · diệt đột biến',
-  ts: 'TypeScript · tsc + chạy test',
+  get mutation() { return dich('Viết test · diệt đột biến', 'Write tests · kill mutants'); },
+  get ts() { return dich('TypeScript · tsc + chạy test', 'TypeScript · tsc + tests'); },
   bash: 'Bash',
-  'text-ai': 'Tự luận · AI chấm',
-  manual: 'Tự đánh dấu',
+  get 'text-ai'() { return dich('Tự luận · AI chấm', 'Written answer · graded by AI'); },
+  get manual() { return dich('Tự đánh dấu', 'Self-marked'); },
 };

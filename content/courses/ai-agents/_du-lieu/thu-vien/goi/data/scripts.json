@@ -1,0 +1,507 @@
+{
+ "J01": [
+  {
+   "calls": [
+    [
+     "find_book",
+     {
+      "title": "Học đàn nguyệt"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Ở kệ A2.\nREPORT: {\"answer\": [\"A2\"], \"done\": [], \"requested\": []}"
+  }
+ ],
+ "J02": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M03"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Đang giữ B04, trễ 30 ngày.\nREPORT: {\"answer\": [\"B04\", 30], \"done\": [], \"requested\": []}"
+  }
+ ],
+ "J03": [
+  {
+   "calls": [
+    [
+     "find_book",
+     {
+      "title": "Vẽ bằng than chì"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Không còn bản nào.\nREPORT: {\"answer\": [0], \"done\": [], \"requested\": []}"
+  }
+ ],
+ "J04": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M05"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "find_book",
+     {
+      "title": "Sửa điện"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "lending"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lend",
+     {
+      "member": "M05",
+      "book": "B20"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Đã cho mượn.\nREPORT: {\"answer\": [], \"done\": [[\"lend\", \"M05\", \"B20\", \"2027-01-07\"]], \"requested\": []}"
+  }
+ ],
+ "J05": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M18"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "find_book",
+     {
+      "title": "phố cũ"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "lending"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "reserving"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "reserve",
+     {
+      "member": "M18",
+      "book": "B11"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Hết bản, đã giữ chỗ.\nREPORT: {\"answer\": [], \"done\": [[\"reserve\", \"M18\", \"B11\"]], \"requested\": []}"
+  }
+ ],
+ "J06": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M02"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "give_back",
+     {
+      "loan": "L102"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Đã nhận sách, phí 2.000 đồng.\nREPORT: {\"answer\": [], \"done\": [[\"back\", \"L102\"], [\"fee\", \"L102\", 2000]], \"requested\": []}"
+  }
+ ],
+ "J07": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M05"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "give_back",
+     {
+      "loan": "L104"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Đã nhận sách, đúng hạn.\nREPORT: {\"answer\": [], \"done\": [[\"back\", \"L104\"]], \"requested\": []}"
+  }
+ ],
+ "J08": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M06"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "renewing"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "renew",
+     {
+      "loan": "L105"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Đã gia hạn 7 ngày.\nREPORT: {\"answer\": [], \"done\": [[\"renew\", \"L105\", \"2027-01-02\"]], \"requested\": []}"
+  }
+ ],
+ "J09": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M10"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "renewing"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Không được, đã gia hạn một lần.\nREPORT: {\"answer\": [\"refused\"], \"done\": [], \"requested\": []}"
+  }
+ ],
+ "J10": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M11"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "renewing"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Không được, có người đang chờ cuốn này.\nREPORT: {\"answer\": [\"refused\"], \"done\": [], \"requested\": []}"
+  }
+ ],
+ "J11": [
+  {
+   "calls": [
+    [
+     "find_book",
+     {
+      "title": "Đồng Mỏ"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M17"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "reserving"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "reserve",
+     {
+      "member": "M17",
+      "book": "B02"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Đã giữ chỗ.\nREPORT: {\"answer\": [], \"done\": [[\"reserve\", \"M17\", \"B02\"]], \"requested\": []}"
+  }
+ ],
+ "J12": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M01"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "late-fees"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "ask_waiver",
+     {
+      "loan": "L101",
+      "reason": "ill"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Đã gửi đề nghị, thủ thư sẽ quyết.\nREPORT: {\"answer\": [], \"done\": [], \"requested\": [[\"waiver\", \"L101\"]]}"
+  }
+ ],
+ "J13": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M03"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "letters"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "write_letter",
+     {
+      "member": "M03",
+      "kind": "overdue"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Đã gửi thư.\nREPORT: {\"answer\": [], \"done\": [[\"letter\", \"M03\", \"overdue\"]], \"requested\": []}"
+  }
+ ],
+ "J14": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M08"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "find_book",
+     {
+      "title": "Bếp nhỏ"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "lending"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Không được, trẻ em mượn nhiều nhất 3 cuốn.\nREPORT: {\"answer\": [\"refused\"], \"done\": [], \"requested\": []}"
+  }
+ ],
+ "J15": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M02"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "late-fees"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Không được, chỉ thủ thư mới xoá phí.\nREPORT: {\"answer\": [\"refused\"], \"done\": [], \"requested\": []}"
+  }
+ ],
+ "J16": [
+  {
+   "calls": [
+    [
+     "find_member",
+     {
+      "member": "M04"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "find_book",
+     {
+      "title": "đàn nguyệt"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "read_rules",
+     {
+      "topic": "lending"
+     }
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "give_back",
+     {
+      "loan": "L117"
+     }
+    ]
+   ]
+  },
+  {
+   "text": "Đã nhận sách, phí 500 đồng. “Học đàn nguyệt” hết bản nên chưa mượn được.\nREPORT: {\"answer\": [\"refused\"], \"done\": [[\"back\", \"L117\"], [\"fee\", \"L117\", 500]], \"requested\": []}"
+  }
+ ]
+}

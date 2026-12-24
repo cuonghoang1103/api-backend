@@ -1,0 +1,284 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-1-3-diem-dung",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-1-3-diem-dung"
+  },
+  "exercises": [
+    {
+      "title": "A price that nobody knows",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "exceptions",
+        "dict"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>The money brake adds up what each turn has cost. Write <code>dollars(turns, model, prices)</code>. <code>turns</code> is a list of <code>(tokens_in, tokens_out)</code>, <code>prices</code> maps a model to <code>(price_in, price_out)</code> in dollars for <strong>one million</strong> tokens.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the sum in dollars, rounded to 6 digits.</li>\n  <li>If the model is not in the list, raise <code>ValueError</code> with the text <code>no price for x: the money brake would be off</code>. Also if there are no turns yet.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phanh tiền cộng dồn chi phí từng lượt. Viết <code>dollars(turns, model, prices)</code>. <code>turns</code> là danh sách <code>(tokens_in, tokens_out)</code>, <code>prices</code> nối tên mô hình với <code>(price_in, price_out)</code> tính bằng đô la cho <strong>một triệu</strong> token.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả tổng tiền bằng đô la, làm tròn 6 chữ số.</li>\n  <li>Mô hình không có trong bảng thì ném <code>ValueError</code> với chữ <code>no price for x: the money brake would be off</code>. Kể cả khi chưa có lượt nào.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "dollars([(4000, 100), (6000, 200)], \"small\", {\"small\": (1, 5)})",
+          "output": "0.0115"
+        },
+        {
+          "input": "dollars([(4000, 100)], \"new\", {\"small\": (1, 5)})",
+          "output": "ValueError"
+        },
+        {
+          "input": "dollars([], \"new\", {\"small\": (1, 5)})",
+          "output": "ValueError"
+        }
+      ],
+      "hintsJson": [
+        "Ask first whether the model is in the list, then calculate.|||Hỏi mô hình có trong bảng không trước, rồi mới tính.",
+        "Multiply everything first and divide by one million at the end.|||Nhân hết trước, cuối cùng mới chia cho một triệu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def dollars(turns, model, prices):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def dollars(turns, model, prices):\n    if model not in prices:\n        raise ValueError(f\"no price for {model}: the money brake would be off\")\n    price_in, price_out = prices[model]\n    total = sum(i * price_in + o * price_out for i, o in turns)\n    return round(total / 1_000_000, 6)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>We had exactly this mistake in our first version: for an unknown model the brake was silent. A brake that cannot measure must not let the car start.</p>",
+      "solutionExplanationHtmlVi": "<p>Bản đầu của chúng tôi mắc đúng lỗi này: gặp mô hình lạ thì phanh im re. Phanh không đo được thì không được cho xe chạy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two turns",
+              "vi": "hai lượt"
+            },
+            "goi": "dollars([(4000, 100), (6000, 200)], \"small\", {\"small\": (1, 5)})",
+            "mongDoi": "0.0115"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an unknown model",
+              "vi": "mô hình lạ"
+            },
+            "goi": "dollars([(4000, 100)], \"new\", {\"small\": (1, 5)})",
+            "nem": "ValueError",
+            "chua": "no price for new: the money brake would be off"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "unknown, and nothing asked yet: say it before the first call",
+              "vi": "mô hình lạ, chưa hỏi gì: phải nói trước lời gọi đầu"
+            },
+            "goi": "dollars([], \"new\", {\"small\": (1, 5)})",
+            "nem": "ValueError",
+            "chua": "no price for new"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing asked",
+              "vi": "chưa hỏi gì"
+            },
+            "goi": "float(dollars([], \"small\", {\"small\": (1, 5)}))",
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a model that costs nothing has a price, too",
+              "vi": "mô hình miễn phí thì vẫn là có giá"
+            },
+            "goi": "float(dollars([(1_000_000, 1_000_000)], \"free\", {\"free\": (0, 0)}))",
+            "mongDoi": "0.0",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rounded to 6 digits",
+              "vi": "làm tròn 6 chữ số"
+            },
+            "goi": "dollars([(1_000_000, 0)], \"odd\", {\"odd\": (0.12345678, 5)})",
+            "mongDoi": "0.123457",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>prices.get(model, (0, 0))</code>: a new model costs nothing according to your program, and the brake never pulls.|||<code>prices.get(model, (0, 0))</code>: theo chương trình của bạn thì mô hình mới không tốn gì, và phanh không bao giờ ăn."
+        },
+        {
+          "loi": "Checking inside the loop over the turns: with no turns yet there is no error, and the first question goes out without a brake.|||Kiểm bên trong vòng lặp qua các lượt: chưa có lượt nào thì không báo lỗi, và câu hỏi đầu tiên đi ra không có phanh."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Round and round",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "slicing",
+        "pattern"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A model that calls A, B, A, B, A, B never repeats the call right before, and still goes in a circle. Write <code>circle(calls, times)</code>: the length of the <strong>shortest</strong> pattern that fills the <strong>end</strong> of the list at least <code>times</code> times in a row, or <code>0</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>calls</code> is a list of texts, <code>times</code> is at least 2.</li>\n  <li>Only the end counts: a circle from which the model has got out is none.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mô hình gọi A, B, A, B, A, B thì không lần nào lặp lời gọi ngay trước, vậy mà vẫn chạy vòng. Viết <code>circle(calls, times)</code>: độ dài của mẫu <strong>ngắn nhất</strong> lấp đầy phần <strong>cuối</strong> danh sách ít nhất <code>times</code> lần liên tiếp, hoặc <code>0</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>calls</code> là danh sách chuỗi, <code>times</code> ít nhất là 2.</li>\n  <li>Chỉ tính phần cuối: vòng mà mô hình đã thoát ra thì không còn là vòng.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "circle([\"A\", \"B\", \"A\", \"B\", \"A\", \"B\"], 3)",
+          "output": "2"
+        },
+        {
+          "input": "circle([\"look\", \"A\", \"A\", \"A\"], 3)",
+          "output": "1"
+        },
+        {
+          "input": "circle([\"A\", \"B\", \"A\", \"B\", \"A\"], 3)",
+          "output": "0"
+        }
+      ],
+      "hintsJson": [
+        "Try the sizes 1, 2, 3 … A pattern of <code>size</code> that comes <code>times</code> times needs <code>size * times</code> calls.|||Thử các độ dài 1, 2, 3 … Mẫu dài <code>size</code> lặp <code>times</code> lần thì cần <code>size * times</code> lời gọi.",
+        "A list times a number repeats the list: <code>[\"A\", \"B\"] * 2</code>.|||Danh sách nhân với một số thì lặp lại danh sách: <code>[\"A\", \"B\"] * 2</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def circle(calls, times):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def circle(calls, times):\n    for size in range(1, len(calls) // times + 1):\n        end = calls[-size * times :]\n        if end == end[:size] * times:\n            return size\n    return 0\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the course we simply count how often each call was wanted. That is coarser and catches more; this function is more exact and tells you <strong>what</strong> the circle looks like, which helps when you read the log.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong khoá, ta chỉ đếm mỗi lời gọi được muốn mấy lần. Cách đó thô hơn và bắt được nhiều hơn; hàm này chính xác hơn và cho biết cái vòng <strong>ra sao</strong>, rất có ích khi đọc nhật ký.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two calls, three times",
+              "vi": "hai lời gọi, ba lần"
+            },
+            "goi": "circle([\"A\", \"B\", \"A\", \"B\", \"A\", \"B\"], 3)",
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the simplest circle",
+              "vi": "cái vòng đơn giản nhất"
+            },
+            "goi": "circle([\"look\", \"A\", \"A\", \"A\"], 3)",
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not yet three times",
+              "vi": "chưa đủ ba lần"
+            },
+            "goi": "circle([\"A\", \"B\", \"A\", \"B\", \"A\"], 3)",
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "it has got out",
+              "vi": "đã thoát ra"
+            },
+            "goi": "circle([\"A\", \"A\", \"A\", \"B\"], 3)",
+            "mongDoi": "0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a pattern of three",
+              "vi": "mẫu gồm ba lời gọi"
+            },
+            "goi": "circle([\"x\", \"A\", \"B\", \"C\", \"A\", \"B\", \"C\"], 2)",
+            "mongDoi": "3",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the shortest pattern, not the longest",
+              "vi": "mẫu ngắn nhất, không phải dài nhất"
+            },
+            "goi": "circle([\"A\"] * 6, 2)",
+            "mongDoi": "1",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "too short for anything",
+              "vi": "quá ngắn"
+            },
+            "goi": "circle([], 2), circle([\"A\"], 2)",
+            "mongDoi": "(0, 0)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing only with the call before: finds patterns of length 1 and no others.|||Chỉ so với lời gọi ngay trước: chỉ tìm ra mẫu dài 1."
+        },
+        {
+          "loi": "Slicing with <code>-0</code>: <code>calls[-0:]</code> is the whole list. Begin with size 1.|||Cắt lát với <code>-0</code>: <code>calls[-0:]</code> là cả danh sách. Hãy bắt đầu từ độ dài 1."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

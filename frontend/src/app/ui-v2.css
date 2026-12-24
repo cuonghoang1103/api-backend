@@ -278,10 +278,6 @@ html.theme-dark {
 
 /* ── 1f. Floating AI assistant & seasonal decorations under ui-v2 ── */
 
-:root.ui-v2 .ai-fab-bubble {
-  display: none !important;
-}
-
 @media (max-width: 639.98px) {
   :root.ui-v2 .ai-robot-fab {
     bottom: calc(
@@ -546,10 +542,6 @@ html.theme-dark.vo-noi::-webkit-scrollbar-thumb:hover, html.theme-dark.vo-noi ::
 .tc-lang .aw-code-status {
   font-size: 12px;
 }
-.tc-lang .aw-chip {
-  width: 24px;
-  font: 700 12px/18px var(--ff-body);
-}
 .tc-lang .aw-emote {
   font-family: var(--ff-body);
 }
@@ -567,7 +559,7 @@ html.theme-dark.vo-noi::-webkit-scrollbar-thumb:hover, html.theme-dark.vo-noi ::
   }
   .tc-lang .aw-code {
     --aw-lh: 16px;
-    width: min(330px, calc(100vw - 20px));
+    width: min(318px, calc(100vw - 72px));
     font-size: 12px;
   }
 }

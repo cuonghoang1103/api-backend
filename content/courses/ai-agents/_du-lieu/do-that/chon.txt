@@ -1,0 +1,16 @@
+# tệp biến-thể việc mô-hình vòng: những lượt được in đầy đủ trong bài
+goc goc T33 haiku 1
+goc goc T33 sonnet 1
+mo-ta khong-mo-ta T09 haiku 1
+mo-ta khong-mo-ta T09 sonnet 1
+goc goc T58 haiku 3
+mo-ta khong-mo-ta T15 haiku 1
+mo-ta khong-mo-ta-loi-cut T15 haiku 1
+don goc A07 sonnet 1
+don goc A16 haiku 1
+dai-ban-1 goc L07 sonnet 1
+goc goc T11 haiku 2
+dai goc L08 haiku 3
+dieu-phoi dieu-phoi L02 sonnet 1
+dieu-phoi dieu-phoi L02 haiku 1
+nho nho-cu M01 sonnet 1

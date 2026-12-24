@@ -564,7 +564,7 @@ async function serializeCourse(
       description: section.description,
       sortOrder: section.sortOrder,
       isLocked: section.isLocked,
-      lessonCount: section.lessons.length,
+      lessonCount: section.lessons.filter((l) => !laBaiKhongTinh(l.lessonType)).length,
       totalDurationSeconds: tongThoiLuong(section.lessons).giay,
       createdAt: section.createdAt,
       updatedAt: section.updatedAt,
@@ -1089,6 +1089,7 @@ router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) =>
         expiresAt: enrollment.expiresAt,
         status: progressPercent >= 100 ? 'COMPLETED' : progressPercent > 0 ? 'IN_PROGRESS' : enrollment.status,
         progressPercent,
+        completedLessons, // số bài đã xong, không kể bài không tính tiến độ: cái cây mùa xuân ở web đếm từ đây
         lastLessonId: lastLesson?.id,
         lastLessonSlug: lastLesson?.slug,
         lastLessonTitle: lastLesson?.title,

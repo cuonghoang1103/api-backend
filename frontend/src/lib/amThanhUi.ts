@@ -37,11 +37,14 @@ export const DS_TIENG: readonly TiengUi[] = [
   'thong-bao', 'thich', 'xoa', 'mo', 'dong', 'len-cap',
 ];
 
-/** Nhãn cho trang Cài đặt. */
+/** Nhãn cho trang Cài đặt. App desktop lấy câu tiếng Việt làm khoá tra từ điển của nó ⇒ đừng đổi bảng này thành getter. */
 export const NHAN_TIENG: Record<TiengUi, string> = {
-  click: 'Bấm nút', bat: 'Bật công tắc', tat: 'Tắt công tắc', xong: 'Hoàn thành / thành công',
-  luu: 'Lưu', loi: 'Lỗi', gui: 'Gửi tin', 'tin-den': 'Tin nhắn đến', 'thong-bao': 'Thông báo',
-  thich: 'Thả tim', xoa: 'Xoá', mo: 'Mở hộp thoại', dong: 'Đóng hộp thoại', 'len-cap': 'Lên cấp',
+  click: 'Bấm nút', bat: 'Bật công tắc', tat: 'Tắt công tắc', xong: 'Hoàn thành / thành công', luu: 'Lưu', loi: 'Lỗi', gui: 'Gửi tin',
+  'tin-den': 'Tin nhắn đến', 'thong-bao': 'Thông báo', thich: 'Thả tim', xoa: 'Xoá', mo: 'Mở hộp thoại', dong: 'Đóng hộp thoại', 'len-cap': 'Lên cấp',
+};
+export const NHAN_TIENG_EN: Record<TiengUi, string> = {
+  click: 'Button press', bat: 'Switch on', tat: 'Switch off', xong: 'Done / success', luu: 'Save', loi: 'Error', gui: 'Message sent',
+  'tin-den': 'Message received', 'thong-bao': 'Notification', thich: 'Like', xoa: 'Delete', mo: 'Dialog opens', dong: 'Dialog closes', 'len-cap': 'Level up',
 };
 
 /**

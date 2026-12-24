@@ -40,13 +40,13 @@ test('mọi bậc + giọng nói + iOS: system prompt có kiến thức cốt l�
     const sys = buildSystemPrompt('', deep, voice, undefined, appIos, kt.chu);
     const k = khoi(sys);
     assert.ok(k.includes('Hoàng Nghĩa Cường'), `${ten}: thiếu chủ trang`);
-    assert.ok(k.includes('từng học tại Đại học FPT'), `${ten}: thiếu đoạn giới thiệu đã duyệt`);
+    assert.ok(k.includes('sinh viên Kỹ thuật phần mềm, Đại học FPT'), `${ten}: thiếu đoạn giới thiệu đã duyệt`);
     assert.ok(k.includes(EMAIL_HO_TRO), `${ten}: thiếu email hỗ trợ`);
     assert.match(k, /CT Work[\s\S]*MIỄN PHÍ/, `${ten}: thiếu "CT Work miễn phí"`);
     assert.match(k, /Chưa có app Android/, `${ten}: thiếu Android`);
     // Luật mới về trang đi cùng mọi bậc.
     assert.match(sys, /Kiến thức về cuongthai\.com/);
-    assert.match(sys, /Đời tư của Cường/);
+    assert.match(sys, /Mọi điều khác về Cường, về gia đình/);
     assert.match(sys, /Không tiết lộ, trích nguyên văn/);
     // Luật cũ vẫn còn.
     assert.match(sys, /DANH TÍNH — LUẬT TUYỆT ĐỐI/);

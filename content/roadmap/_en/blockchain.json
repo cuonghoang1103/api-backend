@@ -55,19 +55,19 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Applied Cryptography": {
   "ten": "Applied Cryptography Course",
-  "moTa": "Hashing, digital signatures, and elliptic curves: the cryptographic foundation of every blockchain. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+  "moTa": "Hashing, digital signatures, and elliptic curves: the cryptographic foundation of every blockchain."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Distributed Systems": {
   "ten": "Distributed Systems Course",
-  "moTa": "Consensus and Byzantine faults: why a distributed ledger is hard. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+  "moTa": "Consensus and Byzantine faults: why a distributed ledger is hard."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Blockchain Fundamentals": {
   "ten": "Blockchain Fundamentals Course",
-  "moTa": "Bitcoin, Ethereum, the EVM, wallets, transactions, and gas, from zero. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+  "moTa": "Bitcoin, Ethereum, the EVM, wallets, transactions, and gas, from zero."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Smart Contracts & Solidity": {
   "ten": "Smart Contracts and Solidity Course",
-  "moTa": "Solidity, Foundry, testing, classic vulnerabilities and audits, DeFi, and dApps, with labs on a testnet. On this site, this course has only its opening lesson so far, and the rest is in progress. While you wait, learn from the lessons and resources in this step."
+  "moTa": "Solidity, Foundry, testing, classic vulnerabilities and audits, DeFi, and dApps, with labs on a testnet."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá React": {
   "ten": "React Course",

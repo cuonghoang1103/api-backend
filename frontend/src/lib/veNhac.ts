@@ -49,6 +49,17 @@ export function xinVe(): Promise<string | null> {
   return dangXin;
 }
 
+/** Thẻ <audio> không cho biết mã lỗi. Hỏi lại link một lần: máy chủ trả 429 thì ra số giây phải chờ (1–900), còn lại 0. */
+export async function giayPhaiCho(link: string, goi: typeof fetch = fetch): Promise<number> {
+  try {
+    const r = await goi(link, { headers: { Range: 'bytes=0-1' }, credentials: 'omit' });
+    void r.body?.cancel();
+    if (r.status !== 429) return 0;
+    const s = Math.ceil(Number(r.headers.get('retry-after')));
+    return Number.isFinite(s) && s > 0 ? Math.min(s, 900) : 60;
+  } catch { return 0; }
+}
+
 /** Gọi thường xuyên lúc đang phát (mỗi nhịp timeupdate) — chỉ thật sự xin khi vé sắp hết. */
 export function giuVeTuoi(bayGio = Date.now()): void {
   if (!ve || ve.het - bayGio < CON_IT_MS) void xinVe();

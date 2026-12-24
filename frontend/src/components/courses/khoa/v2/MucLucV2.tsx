@@ -20,13 +20,12 @@ import { CHU_GOP_Y } from '@/lib/gopYKhoa';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import SoDoKhoa from '@/components/courses/so-do/SoDoKhoa';
-import { laChuongDeCuong } from '@/lib/hocNhanh';
+import { coNhieuLoaiSo, danhSoChuong, demBai } from '@/lib/danhSoChuong';
 import { cn, pickLang } from '@/lib/utils';
 import type { BoChu, NgonNgu } from '@/components/courses/chuong-trinh/chu';
 import type { CHU_KHOA } from '@/components/courses/chuong-trinh/chuKhoa';
 import {
   giaiMa,
-  tachSoChuong,
   thoiLuongVideo,
   type BoChuKhoaV2,
 } from './chuKhoaV2';
@@ -115,11 +114,9 @@ export function MucLucV2({
     !course.isEnrolled && sections.some((sec) => sec.lessons?.some((l) => l.id === id && l.isFreePreview));
 
   const moTatCa = expandedSections.size < sections.length;
-  // Số chương: dùng số trong tiền tố tiêu đề ("Chương 3 — …") chỉ khi MỌI chương đều có; lẫn lộn (môn Academy có cả
-  // "📚 Tài liệu", "Section 0", "Chương 1"…) ⇒ đánh số liên tục để không ra dãy 0, 2, 3 … 20, 1, 2.
-  const soTuTieuDe = sections.map((sec) => tachSoChuong(giaiMa(pickLang(sec.title, locale))).so);
-  const moiChuongCoSo = soTuTieuDe.every((so) => so != null);
-  const batDauTu = soTuTieuDe[0] === 0 ? 0 : 1;
+  // Cùng phép đánh số với trang học và sơ đồ khoá (WEB-66): mục không ghi số trong tên thì không mang số.
+  const chuongs = danhSoChuong(sections.map((sec) => ({ ten: giaiMa(pickLang(sec.title, locale)), bai: sec.lessons })), nn);
+  const nhieuLoai = coNhieuLoaiSo(chuongs);
   const gioSub = sapRaMat ? '' : chuTongVideo(course.thoiLuong ?? { giay: giayVideo, soVideo: 0, soDaDo: 0 }, nn);
   const soDaXong =
     baiXong.size > 0
@@ -255,7 +252,7 @@ export function MucLucV2({
             const mo = expandedSections.has(section.id);
             const baiChuong = section.lessons ?? [];
             const baiTinh = baiChuong.filter((l) => !laBaiCongCu(l));
-            const soBaiChuong = baiTinh.length || section.lessonCount || 0;
+            const soBaiChuong = demBai(baiChuong) || section.lessonCount || 0;
             const giayChuong =
               section.totalDurationSeconds ||
               baiChuong.reduce((tg, l) => tg + (l.videoDurationSeconds || 0), 0);
@@ -263,9 +260,7 @@ export function MucLucV2({
             const locked = Boolean(section.isLocked && !course.hasPaidAccess && !course.isAdmin);
             const panelId = `chuong-v2-${section.id}`;
 
-            const tenGoc = giaiMa(pickLang(section.title, locale));
-            const { so, ten } = tachSoChuong(tenGoc);
-            const soHienThi = moiChuongCoSo && so != null ? so : idx + batDauTu;
+            const { so, nhan, ten } = chuongs[idx];
 
             const soXongChuong = baiTinh.filter((l) => baiXong.has(l.id)).length;
             const xongChuong = Boolean(
@@ -291,11 +286,11 @@ export function MucLucV2({
                           : 'border-ct-border-strong text-ct-text-3',
                       )}
                     >
-                      {xongChuong ? <Check size={14} /> : soHienThi}
+                      {xongChuong ? <Check size={14} /> : so ?? '–'}
                     </span>
 
                     <span className="min-w-0 flex-1 break-words text-ct-body font-medium text-ct-text">
-                      {laChuongDeCuong(section.lessons ?? []) && <span className="mr-2 text-ct-sm font-normal text-ct-text-3">{nn === 'en' ? 'Syllabus' : 'Đề cương'}</span>}
+                      {(so == null || nhieuLoai) && <span className="mr-2 text-ct-sm font-normal text-ct-text-3">{nhan}</span>}
                       {ten}
                     </span>
 

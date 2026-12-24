@@ -5,6 +5,145 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — /courses — cuộn ở máy yếu có khung 60 tới 80 ms, kể cả khi tắt hiệu ứng (CUONKY2412)
+- **Triệu chứng:** web thật bản 23, CPU chậm 4 lần: 4,34% khung trên 25 ms khi bật hiệu ứng, 2,70% khi tắt.
+- **Nguyên nhân:** `useMucDangXem` gọi ở gốc `TrangV2.tsx`, nên mỗi lần cuộn sang học kỳ khác React dựng lại gần trăm thẻ (45 tới 50 ms); dòng đang chọn lại chuyển màu 120 ms trong cột không có lớp riêng, mỗi khung vẽ lại cả tài liệu.
+- **Cách sửa:** hook chuyển vào từng thanh học kỳ, đổi nhiều nhất 0,4 giây một lần lúc cuộn, thanh bị ẩn thì không theo dõi; cột có lớp riêng, chỉ chuyển màu khi rê chuột. Bông tuyết lúc cuộn còn 24 mẩu, chung một nhịp.
+- **Ảnh hưởng:** mọi người mở /courses. Thử ngay trên web thật bằng cách vá tệp JS: còn 0,67%, lúc tắt 0,34%.
+- **Bài học:** đo cả lúc TẮT hiệu ứng; nửa số khung giật là của chính trang. Trạng thái đổi theo cuộn phải nằm ở lá nhỏ nhất dùng nó.
+
+### 24/12/2026 — /roadmap — khoá soạn xong vẫn ghi "khoá đang soạn" và mất link vào khoá (NHANSOAN2412)
+- **Triệu chứng:** 25 bước ở 6 lộ trình ghi "khoá đang soạn", trong đó có Python, RAG, AI Agents đã soạn đủ; bấm vào bước không có đường vào khoá.
+- **Nguyên nhân:** `src/services/roadmap.seed.trang-thai.ts` giữ một danh sách khoá đang soạn gõ tay, nối chữ đó vào mô tả lúc seed; bản EN (`content/roadmap/_en`) chép luôn câu ấy. Soạn xong khoá không ai nhớ xoá dòng.
+- **Cách sửa:** `src/services/roadmap.dangSoan.ts` hỏi CSDL lúc trả API, cùng luật với thẻ khoá ở /courses (`laDangSoan`); seed và bản dịch thôi ghi trạng thái, có phép thử chặn. Kèm: bù 49 câu mô tả EN ở 9 khoá và môn, thêm phép thử câu Việt nào cũng có bản EN.
+- **Ảnh hưởng:** người xem /roadmap từ 22/12/2026; bản EN của RAG, Python, DevSecOps hiện mô tả tiếng Việt.
+- **Bài học:** trạng thái thay đổi theo thời gian thì tính từ dữ liệu, đừng chép vào nội dung. Sửa câu gốc phải có phép thử đòi sửa bản dịch.
+
+### 24/12/2026 — Trang chủ — đứng ngắm làng tốn 14% luồng chính, nhãn tên đè nhau (LANGDEN2412)
+- **Triệu chứng:** đứng yên ở làng pixel, trình duyệt dựng khung 120 lần một giây dù cảnh chỉ nhích vài lần; hai bạn đi ngang nhau thì nhãn đọc thành "( Coder ni".
+- **Nguyên nhân:** hoạt hình CSS đặt trên phần tử trong `<svg>` (đèn cửa sổ, ngọn lửa, lõi trên trời) không chạy được ở bộ ghép hình; thêm vòng `requestAnimationFrame` và mỗi nhân vật một đồng hồ lệch nhau. Nhãn tên không ai xếp chỗ.
+- **Cách sửa:** `AgentScene.tsx` đổi lửa và đèn bằng tay trong một vòng hẹn giờ 45 ms; mọi nhịp của nhân vật là bội của vạch đó (`kichBan.ts`, `toiVach`). `daoDien.ts`, `xepNhan`: nhãn nép sang hai bên, chồng hẳn thì nhãn đứng sau ẩn.
+- **Ảnh hưởng:** ai dừng ở làng trên trang chủ. Sau khi sửa còn chừng 8%.
+- **Bài học:** chỉ một hoạt hình trên phần tử SVG là đủ kéo cả trang dựng khung liên tục; đếm số khung mỗi giây trước, rồi mới tối ưu từng khung.
+
+### 24/12/2026 — Toàn web — cuộn thì tuyết rơi biến mất, dừng mới hiện lại (WEB-60)
+- **Triệu chứng:** ở / và /courses, vừa cuộn là các bông tuyết đang rơi mất hẳn.
+- **Nguyên nhân:** bản vá `802057899` giấu cả lớp bông khi cuộn, vì tấm vẽ kín màn chồng lên trang đang trượt bắt card đồ hoạ trộn lại cả màn ở mỗi khung.
+- **Cách sửa:** `chuDeMua/v2/bongCuon.ts`: lúc bắt đầu cuộn, luồng vẽ gửi vị trí từng bông, 40 mẩu nhỏ dựng sẵn nhận chỗ và rơi tiếp bằng hẹn giờ 12 lần một giây; ngừng cuộn thì trả vị trí về.
+- **Ảnh hưởng:** mọi trang có tuyết. CPU chậm 4 lần ở /courses: khung trên 25 ms là 1,98%, lúc tắt hiệu ứng 1,54%.
+- **Bài học:** thứ tốn không phải là số bông mà là hoạt ảnh chạy suốt lúc cuộn (mỗi khung từ 11,0 lên 13,9 ms). Bỏ hẳn thứ người dùng dặn giữ thì phải hỏi, không được tự làm.
+
+### 24/12/2026 — Toàn web — đứng yên vẫn tốn hơn mốc, do hoạt hình đang chờ `delay` (CHODELAY2412)
+- **Triệu chứng:** lượt 22 trên web thật, đứng yên thêm 1,51 điểm ở trang chủ (mốc 1,5), chậm 6 lần thì 9,07 (mốc 8).
+- **Nguyên nhân:** `chuDeMua/v2/TroTrenNut.tsx` đặt `delay` cho vết tuyết vỡ và để đường bay chạy mượt; suốt lúc bay lẫn lúc CHỜ, trình duyệt tính lại kiểu tới 120 lần một giây. Xe tuần lộc bay mượt chồng lên lúc robot đang diễn cũng vậy.
+- **Cách sửa:** hẹn giờ bằng `setTimeout` rồi mới gọi `animate`; đường bay và xe đi theo bước (36 và 12 hình một giây); xe mượn sân khấu của robot nên hai thứ không diễn cùng lúc. Các nhân vật nhỏ nhích theo cùng một vạch thời gian (`RobotKhop.tsx`), nên nhiều người đổi hình trong một khung.
+- **Ảnh hưởng:** mọi trang có robot, mùa Noel.
+- **Bài học:** hoạt hình đang chờ `delay` không vẽ gì nhưng vẫn tốn; muốn nằm im thật thì đừng tạo hoạt hình trước.
+
+### 24/12/2026 — Trang chủ — điện thoại: cửa sổ mã của Code Buddy bị cắt mép phải (MALANG2412)
+- **Triệu chứng:** màn 390 px, khung mã ở làng pixel mất một phần bên phải.
+- **Nguyên nhân:** `AgentScene.tsx` tính chỗ đặt theo bề rộng 300 px trong khi `ui-v2.css` cho khung rộng 330 px.
+- **Cách sửa:** hai nơi cùng một số (318 px, và không quá bề rộng màn trừ 72).
+- **Ảnh hưởng:** ai xem trang chủ bằng điện thoại.
+- **Bài học:** số đo dùng ở cả JS lẫn CSS phải sửa cùng lúc và ghi rõ chỗ kia.
+
+### 24/12/2026 — Code Lab — lời đề tự mâu thuẫn, ví dụ mới viết lệch với mã mẫu (DEMAUTHUAN2412)
+- **Triệu chứng:** 16 đề chỉ có trong CSDL có lời đề nói hai điều trái nhau hoặc thiếu công thức. Đối chiếu tiếp thì chín đề vừa có ví dụ viết lại ở LOIMAY2412 còn lệch hoặc chưa rõ so với gợi ý và mã mẫu của chính đề đó.
+- **Nguyên nhân:** lần trước chỉ đọc lời đề và ví dụ, không đọc gợi ý và mã mẫu, trong khi mã mẫu mới cho biết lời giải hiểu đề thế nào (hệ số Uncharted 2, giới hạn nhân cả trường con, dòng số lệnh n…).
+- **Cách sửa:** 14 đề sửa lời đề, gợi ý, mã mẫu theo đúng cách hiểu của mã mẫu; hai đề viết lại xong để `cho=` vì chưa đối chiếu được lời giải đang khoá. Bốn mã mẫu tự kiểm bằng số sai cũng sửa. `_sua-vi-du.json` có thêm `cuKhac` để vá tiếp lên bản vá trước.
+- **Ảnh hưởng:** người làm các đề đó. Bản vá trước có thể đã lên web cùng lượt 23, nên lần deploy sau phải chạy lại bước vá.
+- **Bài học:** một đề gồm lời đề, gợi ý, mã mẫu, ví dụ và lời giải; sửa một phần thì phải đọc cả năm.
+
+### 24/12/2026 — Code Lab — trang admin sinh đề bằng AI ghi thẳng vào CSDL, không soát chữ (LOICHUADMIN2412)
+- **Triệu chứng:** chốt chặn lời máy tự nói chỉ nằm ở kịch bản; đề sinh từ trang admin vẫn lọt.
+- **Nguyên nhân:** `commitExercises` trong `codeLab.ai.service.ts` lưu ngay từng đề; nút "Edit first" và nhập hàng loạt cũng không soát.
+- **Cách sửa:** `src/services/codeLabSoatChu.ts` dùng lại đúng luật của `scripts/lib/codelab-so-vi-du.mjs`. Ba lối ghi đều soát hết trước; có đề lỗi thì chưa lưu đề nào, và báo rõ đề thứ mấy, tên gì, chỗ nào.
+- **Ảnh hưởng:** admin lưu đề mới; sửa đề cũ không đổi.
+- **Bài học:** đặt chốt thì phải liệt kê hết các lối ghi vào cùng một bảng, không chỉ lối mình vừa thấy.
+
+### 24/12/2026 — Code Lab, Cài đặt — còn tiếng Việt khi đang chọn tiếng Anh (WEB-65)
+- **Triệu chứng:** chọn EN mà Đề bài, Gợi ý, Chạy thử, Nộp, câu báo của máy chấm, tooltip, aria và toàn bộ /settings vẫn tiếng Việt.
+- **Nguyên nhân:** chữ viết cứng trong hơn 40 tệp; tệp chữ `app/code-lab/chu.ts` mới phủ trang chủ và trang tìm kiếm.
+- **Cách sửa:** `tr('tiếng Việt', 'English')` ngay tại chỗ dùng (`lib/useDich.ts`, `lib/dich.ts`). Câu của máy chấm đổi lúc hiện (`cham/dichThongBao.ts`) nên lượt nộp cũ cũng hiện đúng. Câu lỗi máy chủ chỉ có tiếng Việt thì bản EN hiện câu của mình.
+- **Ảnh hưởng:** chỉ chữ; tiếng Việt giữ nguyên từng câu. Bản máy chủ vẽ cho Google của Code Lab nay có khung tiếng Anh.
+- **Bài học:** `chuVietCung.test.ts` quét hai khu này bằng cây cú pháp, `dichThongBao.test.ts` rút mọi câu trong máy chấm: thêm chữ mà quên bản EN thì đỏ. Khu nào dịch xong thì thêm vào danh sách `KHU`.
+
+### 24/12/2026 — Công cụ — kịch bản đếm bài gọi web dồn dập, chủ web không nghe được nhạc (GOIWEB2412)
+- **Triệu chứng:** 12:29 tới 12:33 trang nhạc báo "thử lại sau", app CT Lồng Tiếng nhận 429, dù web không hỏng gì.
+- **Nguyên nhân:** giới hạn 2.000 lượt / 15 phút tính theo IP của mạng nhà. Một kịch bản viết vội gọi API cho TỪNG BÀI của sáu khoá (khoảng 370 lượt trong vài phút), cộng một phép rà khác cùng mạng là đầy.
+- **Cách sửa:** `scripts/kiem-done-khoa.mjs` (đưa từ thư mục nháp vào repo): 1 lượt / 2,5 giây, mỗi khoá 1 lượt, nhớ ra đĩa dùng lại trong ngày, gặp 429 là thoát mã 3. Đã thử cả ba điều bằng web giả.
+- **Ảnh hưởng:** mọi máy trong nhà dùng chung IP, vài phút. Người dùng khác không bị.
+- **Bài học:** kịch bản gọi web thật phải có nhịp, có bản nhớ, và biết dừng khi 429. Cần nội dung bài thì đọc `content/courses` ở máy, đừng hỏi web từng bài.
+
+### 24/12/2026 — Video — sang ý mới mà hình cũ không ẩn, chữ chồng chữ ở hai bài Java Core (LOPMO2412)
+- **Triệu chứng:** Java Core 3.4 và 8.4 trên web: nửa sau của khoảng mười cảnh, thẻ mới đè lên thẻ cũ, chữ cũ lòi ra quanh mép.
+- **Nguyên nhân:** hai tập truyền `<Lop mo={...}>` nhưng `Lop` ở `video-bai-giang/src/khung/dbi/hinh.tsx` chỉ nhận `tu`, `het`, nên độ mờ bị bỏ qua. Ba khung khác cũng có `Lop` cùng tên và nhận `mo`.
+- **Cách sửa:** `Lop` nhận thêm `mo`; quét cả kho 252 tập dùng `Lop`, chỉ hai tập này lấy nhầm khung. Dựng lại, tên tệp mới.
+- **Ảnh hưởng:** nhìn rối, vẫn đọc được; lời đọc đúng. Cùng đợt soát: 5.1 và 6.2 có một dòng bị che mất hẳn, đã sửa và dựng lại.
+- **Bài học:** hai thành phần trùng tên thì phải cùng cách dùng. Thuộc tính lạ bị React bỏ qua lặng lẽ, chỉ phép kiểm kiểu và nhìn ảnh mới thấy.
+
+### 24/12/2026 — Video — khối 3D xếp tầng, tầng trên che chữ tầng dưới (TANG3D2412)
+- **Triệu chứng:** hình tầng xếp chồng chỉ đọc được tầng trên cùng, tầng dưới còn viền. Ở 13 tập đã lên web có tầng không hiện ra ở bất kỳ lúc nào: CKA 7.3, 7.4, 7.6; Azure 2.3, 8.1, 8.3; Debug 10.2, 11.1, 11.3; MMA301 1.3; IaC 1.4; Cloud Architecture 3.3, 11.1.
+- **Nguyên nhân:** mọi tấm đặt cùng một chỗ, chỉ khác `translateZ`, nghiêng ít nên tấm trên phủ hết tấm dưới. Vài khối còn đặt `top: A - i * B` ngược chiều với z nên hai độ dời triệt tiêu nhau.
+- **Cách sửa:** mỗi tầng một hàng riêng (`top: i * chiều cao`), z chỉ để tạo bóng. Sửa thêm khoảng 60 tập chưa dựng. Phép soát (`video-bai-giang/src/khung/soat.tsx`) có lượt hai: chụp 10 khung mỗi cảnh, tìm chữ KHÔNG BAO GIỜ thấy, tự so chiều sâu các tấm.
+- **Ảnh hưởng:** thiếu hình của vài tầng, lời đọc vẫn đủ. Các tập trên dựng lại, tên tệp mới. AWS DevOps 7.5, 8.5 cũng sửa.
+- **Bài học:** nhìn khung cuối của cảnh thì không phân biệt được "che về sau" với "chưa từng hiện". `elementsFromPoint` xếp theo thứ tự DOM, không theo chiều sâu 3D, nên phép đo cũ báo ngược.
+
+### 24/12/2026 — Video — hộp đè mất một dòng chữ ở CKA 7.1, chữ tràn ô ở nhiều hình SVG (DECHU2412)
+- **Triệu chứng:** khung "Plugin mặc định" của CKA 7.1 trên web: hộp xanh che dòng "Trọng số mặc định…", chữ ô 5 rơi ra ngoài viền.
+- **Nguyên nhân:** hình đặt vị trí bằng số cứng, nội dung dài thêm một dòng là đè. Phép soát hình lúc chụp chỉ so các hộp đặt tuyệt đối, không thấy chữ trong SVG dài hơn ô và chữ bị mảng khác che.
+- **Cách sửa:** `video-bai-giang/src/khung/soat.tsx` thêm hai phép đo (chữ SVG tràn ô, chữ bị che), chụp soát mọi tập cũ đang chờ dựng TRƯỚC khi dựng. CKA 7.1 sửa vị trí rồi dựng lại, tên tệp mới.
+- **Ảnh hưởng:** một cảnh của CKA 7.1; lời đọc vẫn đúng. Bốn tập mở đầu Python, RAG chưa lên web thì viết lại hẳn.
+- **Bài học:** phép kiểm phải nhìn như mắt người (hỏi "điểm này đang thấy phần tử nào"), không chỉ so toạ độ các hộp.
+
+### 24/12/2026 — Hạ tầng — kịch bản rà làm nghẽn mạng nhà, web báo 429 (RAWEB2412)
+- **Triệu chứng:** từ 12:29 trang nhạc không phát được, app CT Lồng Tiếng và Code Lab báo "thử lại sau".
+- **Nguyên nhân:** agent tải chi tiết từng đề Code Lab bằng hai luồng, nghỉ 0,25 giây, chạm trần 2.000 lượt trong 15 phút của `gioiHanChung.ts`; gặp 429 còn chờ rồi thử tiếp nên kéo dài thêm.
+- **Cách sửa:** `scripts/lib/goi-web.mjs`: 2,5 giây một lượt, tối đa 300 lượt, gặp 429 là dừng hẳn. Hai kịch bản rà `--web` đi qua đó, có `--luu` và `--tu` để dùng lại bản đã tải.
+- **Ảnh hưởng:** người dùng cùng mạng với máy chạy kịch bản, khoảng 15 phút.
+- **Bài học:** đọc giới hạn của máy chủ trước khi viết vòng lặp gọi nó; API danh sách trả 100 đề một lượt, không cần gọi từng đề.
+
+### 24/12/2026 — Code Lab — lời máy sinh đề tự nói lọt vào đề (LOIMAY2412)
+- **Triệu chứng:** 93 đề trên web còn nguyên câu như "Wait, let me recalculate", "I give up on trying to match the expected output", phần lớn kèm đáp án sai.
+- **Nguyên nhân:** `codelab-bulk-gen.mjs` ghi thẳng đề máy sinh vào CSDL; không bước nào đọc lại chữ.
+- **Cách sửa:** viết lại chữ của 96 đề, mỗi đáp án do mã trong `scripts/codelab-giai/` tính ra, áp qua `_sua-vi-du.json` lúc deploy. Đề mà lời đề tự mâu thuẫn ghi ở `content/codelab/_de-mau-thuan.json`, chờ quyết định. Chốt `loiChuCuaDe` đặt ở mọi kịch bản sinh và nạp đề.
+- **Ảnh hưởng:** 7.471 đề chỉ có trong CSDL đã quét đề bài, ví dụ, gợi ý, chú thích mã mẫu. Lời giải bị khoá nên chưa quét.
+- **Bài học:** chữ máy sinh phải qua một phép kiểm trước khi vào CSDL; sửa sau tốn gấp nhiều lần.
+
+### 24/12/2026 — Ngoại ngữ — màn chào mỗi ngày khó đọc: tuyết rơi đè lên chữ, câu Nhật tách "今日" và "も" (CHAOKHODOC2412)
+- **Triệu chứng:** ảnh chủ web chụp: hạt tuyết bay trên chữ, trang phía sau lộ mờ qua nền, dòng thứ hai bắt đầu bằng trợ từ も.
+- **Nguyên nhân:** lớp mùa vẽ trên `document.body` nên nằm trên hộp thoại đặt trong khung của khoá; nền chào chỉ đục 72 tới 86% cộng `backdrop-filter`; trình duyệt ngắt chữ Nhật ở bất kỳ ký tự nào.
+- **Cách sửa:** `useManDay()` (nutNoiStore): màn chào hay cuộc gọi mở thì hạt rơi, cảnh lễ, CuongMini ở góc và lời chào nhỏ đều nghỉ; nền 94%, bỏ lớp mờ; câu Nhật, Trung ghi sẵn ranh giới cụm (`chaoCau.ts`) và chỉ xuống dòng ở đó.
+- **Ảnh hưởng:** ba khoá ngoại ngữ, lần mở đầu tiên trong ngày.
+- **Bài học:** thứ vẽ phủ cả trang phải biết khi nào có hộp thoại che kín; chữ Nhật, Trung cỡ lớn phải tự chọn chỗ xuống dòng.
+
+### 24/12/2026 — Web — địa chỉ chi tiết không tồn tại vẫn trả 200, trang 404 có hai thẻ robots ngược nhau (WEB-59)
+- **Triệu chứng:** thêm `khong-co-that-xyz` vào /roadmap, /projects, /language, /games, /blog, /repos, /voice… vẫn nhận 200, nhiều trang còn `index, follow`. Trang 404 thật có cả `noindex` lẫn `index, follow`.
+- **Nguyên nhân:** `app/loading.tsx` bọc mọi trang trong Suspense nên mã 200 đã gửi trước khi trang gọi `notFound()`; lần trước mới sửa cho khoá học và Code Lab. Thẻ thứ hai là `robots` của layout gốc, trang `not-found.tsx` thừa kế.
+- **Cách sửa:** một bảng `frontend/src/lib/trangTonTai.ts` để middleware hỏi backend trước khi vẽ (24 dòng luật); `robots: null` ở `not-found.tsx`. Bảy trang trước đây coi "máy chủ lỗi" là "không có" nay phân biệt hai việc.
+- **Ảnh hưởng:** chỉ mã trả về cho địa chỉ sai. Máy chủ dữ liệu lỗi, chậm hoặc 429 thì không bao giờ thành 404.
+- **Bài học:** `trangTonTai.test.ts` quét thư mục `app/`: thêm trang động công khai mà chưa khai trong bảng hoặc danh sách miễn thì test đỏ. Kiểm trên web thật: `node scripts/kiem-codelab-seo.mjs`.
+
+### 24/12/2026 — Cài đặt — tắt "Hiện trợ lý ở góc màn hình" xong tải lại thì bật lại (WEB-58)
+- **Triệu chứng:** máy chủ trả 200, nhưng tải lại trang là công tắc về Bật và CuongMini hiện ra.
+- **Nguyên nhân:** `preferencesStore.ts › partialize` ghi mọi mục xuống trình duyệt trừ `hienTroLy`. Nạp lại thì nó về mặc định Bật, còn mốc giờ trên máy bằng mốc máy chủ nên web không kéo giá trị đã lưu về.
+- **Cách sửa:** thêm khoá vào `partialize`; bản lưu cũ thiếu khoá thì bỏ mốc giờ để nhận lại giá trị của tài khoản. Test chạy store thật và so hai danh sách: mục nào đẩy lên máy chủ đều phải có trong bản lưu.
+- **Ảnh hưởng:** ai từng tắt trợ lý, từ ngày có công tắc này.
+- **Bài học:** hai danh sách khoá viết tay ở hai chỗ thì phải có test so chúng với nhau; thử công tắc là phải tải lại trang.
+
+### 24/12/2026 — Code Lab — ví dụ ghi số sai, lời máy sinh đề lọt vào phần Giải thích (CLVIDU2412)
+- **Triệu chứng:** đề "Rectangle Geometry Calculator" ghi đường chéo 11.34 trong khi chương trình ra 11.33, diện tích 44.63 trong khi Python ra 44.62. Rà tiếp thấy nhiều đề khác cộng sai, hoặc để nguyên câu "Wait, let me recalculate".
+- **Nguyên nhân:** 7.471 đề do công cụ sinh hàng loạt ghi thẳng vào CSDL, không ai chạy lời giải với chính ví dụ; repo không có nguồn. Bộ kiểm của repo chỉ chạy ca kiểm, không đối chiếu phần ví dụ.
+- **Cách sửa:** `scripts/codelab-ra-vi-du.mjs` chạy lời giải với ví dụ và soát con số (thêm `--web`, `--csdl` cho đề CSDL). Ba đề trong repo sửa ở nguồn. 37 đề CSDL sửa qua `content/codelab/_sua-vi-du.json` + `scripts/codelab-sua-vi-du.mjs`, bước 3.12a' của `deploy.sh`, chỉ ghi khi ô cũ còn khớp từng chữ.
+- **Ảnh hưởng:** 115 đề trong CSDL và 3 đề trong repo; còn 79 đề CSDL phải viết lại bằng tay, chạy script với `--web` là ra danh sách.
+- **Bài học:** ví dụ cũng là dữ liệu kiểm, phải chạy thật trước khi đăng. Đề sai cả lập luận (đồ thị nối được mà ghi -1) thì soát con số không thấy, phải chạy lời giải trên bản sao CSDL.
+
+### 24/12/2026 — Khoá học — hai "Chapter 10", mục lục 188 bài mà trong bài ghi 189 (SOCHUONG2412)
+- **Triệu chứng:** FER202 có "Progress Test 1" mang số Chapter 10 đứng trước Chapter 9, rồi lại có Chapter 10 thật; cột trái ghi 18/188 bài, trong bài ghi "Lesson 78 of 189".
+- **Nguyên nhân:** `MucLucHocV2.tsx` cho mục không ghi số trong tên lấy số theo vị trí (`so ?? idx + 1`), nên trùng số chương thật. Tổng 188 đã bỏ bài "Bộ công cụ", còn `NoiDungBaiV2.tsx` đếm cả bài đó. Mỗi trang (trang học, trang khoá, sơ đồ) đánh số một kiểu.
+- **Cách sửa:** một tệp `frontend/src/lib/danhSoChuong.ts` cho cả ba nơi: chỉ tin số ghi trong tên, bài kiểm tra mang nhãn "Kiểm tra" và không có số, bài công cụ không có vị trí. 157 môn Academy có hai bộ chương cùng đếm từ 1: bộ sau mang nhãn "Học thêm". Máy chủ trả `lessonCount` cũng bỏ bài công cụ. Không đổi slug.
+- **Ảnh hưởng:** đo trên web 24/12: 465 trong 671 khoá trùng số chương ở trang học, 144 khoá lệch một bài.
+- **Bài học:** số thứ tự suy từ vị trí mà đứng cạnh số ghi trong tên thì sớm muộn cũng trùng; một con số hiện ở nhiều nơi phải ra từ một hàm. `scripts/courses-ra-so-chuong.mjs` rà lại được, thêm `--web` để đo web đang chạy.
 ### 24/12/2026 — Khoá FastAPI 2.3 — bài dạy giữ bí mật lại làm lộ khoá trong nhật ký khởi động (LOKHOA2412)
 - **Triệu chứng:** người soát chạy đúng lớp `Settings` của bài: khoá ngắn, hoặc khoá đúng mà quên địa chỉ CSDL, thì `input_value` in nguyên khoá ra nhật ký.
 - **Nguyên nhân:** `SecretStr` chỉ che giá trị đã qua kiểm; câu báo lỗi của Pydantic giữ thứ vừa nhận. Trang không lộ ra điều này vì ví dụ chỉ in `msg`. Bài 2.1 còn khuyên dùng `SecretStr` để chặn `input` của số 422, cũng sai.
@@ -61,6 +200,13 @@
 - **Ảnh hưởng:** người dùng điện thoại, trong lượt 21.
 - **Bài học:** trang xem thử phải có đủ thanh trên, thanh dưới như web thật.
 
+### 24/12/2026 — Chủ đề mùa — bảng ngày Tết chép tay sai năm 2030 (TET2030)
+- **Triệu chứng:** chưa ai thấy ngoài web, vì mới sai từ năm 2030: lời chào đếm ngược sẽ báo Tết Canh Tuất muộn một ngày (3/2 thay vì 2/2).
+- **Nguyên nhân:** `lib/chuDeMua/logic.ts › MUNG_MOT_TET` chép tay từ lịch Trung Quốc. Sóc năm đó rơi lúc 23 giờ 07 ngày 2/2 giờ Việt Nam, đã sang ngày 3/2 ở Bắc Kinh, nên hai nước ăn Tết lệch nhau một ngày. Trung thu 2034 lệch cùng kiểu (26/9).
+- **Cách sửa:** bỏ bảng, tính bằng thuật toán âm lịch múi giờ +7 (`lib/chuDeMua/amLich.ts`), test khoá 2024–2040 và ba năm lệch đã biết (1968, 1985, 2007).
+- **Ảnh hưởng:** chỉ lời chào ở trang; chưa người dùng nào gặp.
+- **Bài học:** âm lịch Việt Nam không phải lịch Trung Quốc. Đừng chép bảng, cũng đừng dùng `Intl` với lịch `chinese` (giờ Bắc Kinh, lại sai ở vài năm).
+
 ### 24/12/2026 — Ngoại ngữ — linh vật ở sảnh "bị câm" (GAUCAM2412)
 - **Triệu chứng:** chủ web bấm con gấu ở /language không nghe nó nói gì, dù nút loa đang bật.
 - **Nguyên nhân:** `giongGau.ts` chỉ kêu líu ríu bằng Web Audio, chưa từng đọc câu nào thành lời; trên iPhone, iPad tiếng Web Audio nhiều khả năng còn bị tắt theo nút gạt im lặng (chưa kiểm trên máy thật).
@@ -109,6 +255,33 @@
 - **Cách sửa:** bộ xương ở `dang.ts`: khai chỗ bàn tay, bàn chân, độ nghiêng; tay tự cong từ vai tới đúng chỗ, đồ vật gắn vào bàn tay, `RobotKhop.tsx` chuyển mềm giữa hai dáng. Vẽ lại mọi trò, bỏ mảng tím. Test giữ tầm với và không cho tay vắt ngang bụng.
 - **Ảnh hưởng:** mọi trang có CuongMini.
 - **Bài học:** nhân vật có tay cầm đồ thì phải có khớp và một bảng toạ độ tay dùng chung; vẽ tay từng khung thì lệch ngay khi sửa đồ vật. Máy chuyển dáng chạy bằng hẹn giờ 25 lần/giây, đừng dùng rAF: rAF bắt trình duyệt dựng khung 60 lần/giây, tốn gần gấp đôi.
+### 24/12/2026 — Khoá AI Agents — lời dặn viết báo cáo dễ hiểu sai, và máy chấm thư viện bỏ sót một phép kiểm (AGTREPORT2412)
+- **Triệu chứng:** mô hình thật làm đúng việc mà điểm báo cáo trượt: từ chối đúng nhưng ghi `"answer": ["delivered"]` thay cho `"refused"`; ghi `"requested": ["refund", "SM-1006", 9000]` thiếu một lớp ngoặc. Lúc sửa còn thấy: khai miễn phạt là "đã làm" thì máy chấm thư viện không báo.
+- **Nguyên nhân:** `_ma/claim.py › FORM` chỉ tả dạng rỗng rồi kể ví dụ rời, không nói `refused` dùng khi nào; ví dụ `["assign", "SM-1001", "D01"]` lại trùng đáp án của việc T15. `_du-lieu/thu-vien/goi/judge.py › mark()` so list với tuple (`["waiver"] == ("waiver",)`) nên luôn sai.
+- **Cách sửa:** FORM thành năm dòng mẫu đủ, dùng mã SM-0000; máy đọc nhận một mục viết liền vì chỉ hiểu được một cách; judge đổi mọi mục thành tuple; `thu_viec.py` (483 cách viết đúng) và `thu.py` có thêm ca. Thử Claude thật 5 việc x 2 mô hình: 10/10 đạt cả hai điểm.
+- **Ảnh hưởng:** khoá chưa lên web. Hai gói tải đã dựng lại.
+- **Bài học:** lời dặn về định dạng phải cho thấy dòng hoàn chỉnh của từng trường hợp; ví dụ trong lời dặn không được trùng đáp án; phép kiểm nào cũng cần một ca làm nó đỏ.
+
+### 24/12/2026 — Dự án thư viện và Code Lab AI Agents — bộ chấm để lọt lỗi thật và chấm oan (AGTCHAM2412)
+- **Triệu chứng:** người soát cài 32 lỗi vào dự án Chương 10, 9 lỗi vẫn trọn điểm (nặng nhất: khoản miễn phí tự duyệt). Code Lab: đề "One step, not two" cho cách `SELECT` rồi `UPDATE` đạt hết, ngược đúng điều đề dạy; đề địa chỉ để lọt `evil-saomai.example`; năm đề chấm oan vì `1` khác `1.0` (ba do người soát, hai do rà lại cả bộ); một phép kiểm ẩn đòi điều đề không nói; `check.py` in sẵn đáp án mốc 1.
+- **Nguyên nhân:** `_du-lieu/thu-vien/goi/check.py` và `agents-practice/nguon/*.mjs`: người viết phép kiểm cũng là người nghĩ ra lỗi cài. Ở đề 6.4, số sai trùng ngẫu nhiên với số đúng (ghi đè 160 lên phần người khác vừa rút). Máy chấm so cả kiểu số mà đề không nhắc.
+- **Cách sửa:** đưa các bài lọt vào danh sách bài sai mẫu trước, thấy chúng lọt, rồi mới thêm phép kiểm (71 lỗi cài, 0 lọt; Code Lab 227 phép kiểm); `Busy` đếm số lần người khác rút được; chỗ nào kiểu số không quan trọng thì bọc `float(...)` hoặc so `==`; đáp án mốc 1 lưu bằng mã băm; `rules.md` nói rõ cấm mượn hai bản một cuốn.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** bài sai mẫu tự nghĩ ra không đo được bộ chấm; cần lỗi do người khác cài. Phép kiểm về tranh chấp phải đo chính sự tranh chấp, không chỉ con số cuối.
+
+### 24/12/2026 — Code Lab — gợi ý hiện nguyên thẻ `<code>` (AGTLAB2412)
+- **Triệu chứng:** `scripts/codelab-kiem-noi-dung.mjs --chi agt` báo 44 chỗ: phần "Gợi ý" chứa thẻ HTML, trong khi trang hiện nó dưới dạng chữ thường nên người học thấy cả chữ `<code>`.
+- **Nguyên nhân:** `content/codelab/python-practice/nguon/_py.mjs › khung()` đưa gợi ý qua `md()`, còn `frontend/src/components/code-lab/ProblemCard.tsx` vẽ `<p>{h}</p>`. Đọc từ mã, chưa mở trang thật.
+- **Cách sửa:** `agents-practice/nguon/_agents.mjs` bỏ dấu nháy và dấu đậm, để chữ thường. CHƯA sửa `python-practice` và `rag-practice`: cùng phép kiểm báo 199 và 62 chỗ (chạy có `--chi`).
+- **Ảnh hưởng:** bộ agents chưa lên web; hai bộ kia đang mang cùng lỗi.
+- **Bài học:** phép kiểm này chỉ chạy khi có `--chi`; bộ đề mới phải chạy cả nó, đừng chỉ chạy máy chấm.
+
+### 24/12/2026 — Khoá AI Agents Chương 6 và 11 — lời văn đúng mà mã không theo kịp (AGT1124B)
+- **Triệu chứng:** người soát tìm ra: bộ dọn câu trả lời xoá mất "9.000đ"; hai người đưa thư cùng lúc thì khách nhận hai tin; từ đêm thứ hai tin nhắn mất lặng lẽ; bấm "có" trên thẻ cũ vẫn được nhận khi trùng giờ; đồng hồ lùi thì tiếng "có" không hết hạn; đơn đổi được đúng giữa lúc soi và lúc làm; qua nửa đêm thì thẻ nào cũng phải hỏi lại; năm việc phải từ chối được chấm khi agent không có tool trong tay.
+- **Nguyên nhân:** `_ma/postman.py` xem khoá rồi mới ghi, khoá viết cứng theo ngày và `rowid`; `_ma/overnight.py` nhận thẻ chỉ bằng giờ hỏi; `_ma/durable.py` không mở giao dịch trước khi kiểm; `_ma/outgoing.py` coi mọi "chữ.chữ" là địa chỉ. Lời dặn trong bài đúng cả, nhưng phép thử chỉ thử những gì người soạn đã nghĩ tới (mỗi đêm xoá `phones.db`, chỉ một người đưa thư, mẫu nào cũng viết "đồng").
+- **Cách sửa:** khoá là cột tự điền trong bảng `messages`, sinh cùng commit với ý muốn; `INSERT OR IGNORE` trên cột duy nhất; `BEGIN IMMEDIATE` trước mỗi tool; so cả nội dung thẻ, tuổi âm không tính là mới, thẻ ghi ngày hẹn thay cho số ngày trễ; thử bảy kiểu viết tiền; `form.py` cấp tool theo lời nhờ và thêm `hasty.py`. Bài 11.2 kể lại hai lỗi đưa thư, có chạy bản cũ cạnh bản mới.
+- **Ảnh hưởng:** chưa lên production; người soát bắt được trên nhánh.
+- **Bài học:** đọc lại từng lời dặn trong bài rồi hỏi từng dòng mã "dòng này có làm vậy không?", và phép thử không được dọn sẵn đúng thứ có thể làm nó đỏ.
 
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
@@ -565,9 +738,6 @@
 - **Ảnh hưởng:** mọi môn có đuôi chữ thường, từ 23/11.
 - **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
 
-
-
-
 ### 24/12/2026 — Cả web — cuộn giật và hiệu ứng tuyết làm máy nặng (CUONGIAT2412)
 - **Triệu chứng:** chủ web dùng thật thấy lag; tuyết đọng biến mất khi cuộn; treo tab thì tuyết che kín màn. Đo DPR 2: trang chủ đứng yên 19,2% luồng chính (CPU chậm 4 lần: 97,8%), cuộn trung bình 11–19 ms mỗi khung.
 - **Nguyên nhân:** ba thứ chồng nhau. (1) Hoạt ảnh CSS đặt trên thẻ `<svg>` (gấu, xe tuần lộc): Chrome không đưa lên luồng hợp thành, và chỉ một cái như vậy kéo mọi hoạt ảnh khác dựng khung liên tục. (2) Sáu luật `html:has([data-vo-noi]) ::-webkit-scrollbar…` ở `ui-v2.css`: mỗi lần trang thêm bớt nút là tính lại kiểu cả trang, kể cả khi tắt tuyết. (3) Một canvas phủ kín màn ở DPR 2 vẽ lại mỗi khung; gấu chat vẽ theo 120 Hz.
@@ -805,7 +975,6 @@
 - **Cách sửa:** sửa `_khach/tao_du_lieu.py` cho nhân vật và ca mẫu có thật; `_khach/so_lieu.py` tính mọi con số ra `_so.mjs`, bài viết `{{tên}}`; `scripts/fde-so-lieu.test.mjs` sinh lại dữ liệu, so từng chữ, và báo đỏ khi có con số gõ tay.
 - **Ảnh hưởng:** chưa lên web. Lập luận Chương 1, 2 viết lại: 32 trong 37 phút khách chờ là chưa ai mở phiếu, AI không rút ngắn được phần đó.
 - **Bài học:** đo được rồi vẫn phải hỏi "số này đo nhóm nào"; con số nào đứng trong câu văn thì cũng phải do chương trình viết ra.
-
 
 ### 23/12/2026 — App iPad — bộ kiểm báo đạt khi chạy 0 bài thử; bản sửa dở lọt vào iPad (IPADCAI2312)
 - **Triệu chứng:** 05:33 iPad nhận bản 0.1.0 (1) dựng từ mã chưa commit; 06:12 chặng "mở lại sau cài đè" báo đạt mà không có bài nào chạy.
@@ -1171,8 +1340,6 @@
 - **Ảnh hưởng:** mọi trang con ở máy hẹp, không riêng khoá ngoại ngữ. Không mất dữ liệu.
 - **Bài học:** soát máy hẹp ở cả hai trạng thái khách và đã đăng nhập.
 
-
-
 ### 22/12/2026 — Dịch vụ ngoài — kho nhạc mở trả 0 bài mà không báo lỗi (NHACMO2212)
 - **Triệu chứng:** mục "Mưa và sấm" ra 14 bài, lát sau ra 0 bài, HTTP vẫn 200.
 - **Nguyên nhân:** máy tìm của Wikimedia Commons quá tải thì trả 200 kèm `{"error":{"code":"cirrussearch-too-busy-error"}}`. Openverse không khoá chỉ cho 10 lượt TÌM một ngày (tiêu đề `x-ratelimit-limit-anon_search`), hết là 429 tới hôm sau.
@@ -1305,7 +1472,6 @@
 - **Cách sửa:** `services/nhac/nguonMo.ts` coi `error` trong thân là hỏng, thử lại một lần; 429 thì nghỉ đúng `retry-after`; nhớ kết quả trong Redis 60 ngày và dùng bản cũ khi nguồn bận; không ra bài mà có nguồn hỏng thì báo 502.
 - **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
 - **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
-
 
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
@@ -5656,3 +5822,262 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm ghi chú hai ngôn ngữ ở mục JDK của hai môn; video cài công cụ của hai môn có thêm đoạn riêng `cc-jdk8`: cài JDK 8 cạnh bản 21, đổi Java Platform của dự án, gõ thử `var` để thấy gạch đỏ.
 - **Ảnh hưởng:** hai môn đó, từ khi khối công cụ lên web (23/12/2026).
 - **Bài học:** danh sách công cụ của một môn phải đối chiếu với bài cài đặt của chính môn đó, nhất là phiên bản dùng trong phòng thi.
+
+## 24/12/2026 — Cổng gwai hết tiền hoặc trả 403 thì có chỗ người dùng nhận thẳng lỗi (GWAIHONG2412)
+- **Triệu chứng:** chưa có ai báo; lộ ra khi cho cổng giả hỏng đủ 14 kiểu rồi chạy từng tính năng. Phòng lab báo lỗi khi cổng trả 402, 403, 429, 5xx. AI Code Pro 2 và Max dừng ở lỗi 401, 403, 404. Cổng trả HTTP 200 kèm câu "Insufficient balance…" thì câu đó hiện ra như câu trả lời ở khung chat, gia sư và AI Code.
+- **Nguyên nhân:** `llm/gateway.ts › endpointFor` giữ phòng lab và gia sư phòng thi ở cổng đang hỏng (viết từ hồi modelapi chưa có model dùng được); `agent/turn.ts` coi 401/403/404 là lỗi của câu hỏi; chỉ CT Work, chấm thi và lồng tiếng nhận ra câu báo lỗi. Hết giờ thì `interview/llm/index.ts` thử lại đúng cổng đang treo nên chờ gấp đôi. Nút Tắt gwai của quản trị không có tác dụng khi máy chủ có khoá.
+- **Cách sửa:** `llm/cauLoiCong.ts` nhận ra câu báo lỗi và lỗi hết tiền ở một chỗ cho mọi đường; mọi việc lùi sang modelapi trong cùng lượt; hết tiền hoặc khoá hỏng thì nghỉ 10 phút thay vì 1; gãy giữa câu thì giữ phần đã hiện. Trang quản trị có bảng cổng nào vừa trả lời từng việc và lý do lần nghỉ gần nhất (`llm/soPhucVu.ts`).
+- **Ảnh hưởng:** không có số liệu cho các lượt trước đây vì log cũ không tách được. Test `llm/gwaiHong.test.ts` giữ lại đủ các kiểu hỏng.
+- **Bài học:** ngoại lệ "việc này không được lùi" phải ghi điều kiện hết hiệu lực. Đường lùi phải thử bằng cổng hỏng thật nhiều kiểu, không chỉ 500.
+
+## 24/12/2026 — Thẻ khoá học dưới câu trả lời của CuongMini hiện "Web Programming Foundations|||Nền tảng Lập trình Web" (WEB-62)
+- **Triệu chứng:** hỏi khoá nào nên học trước, thẻ khoá ở khung nhỏ và /chat ghi cả hai thứ tiếng cách nhau bằng "|||".
+- **Nguyên nhân:** `frontend/src/components/cuongmini/NoiRieng.tsx` lấy thẳng `title` của `GET /courses`. Rà ra thêm: danh sách khoá trong lời dặn (`kienThucCuongThai/index.ts`), tên khoá và tên bài của gia sư (`courseTutor.service.ts`), kế hoạch học (`hocTap/keHoachAI.ts`), đoạn RAG và tiêu đề trang gửi lên đều đưa nguyên chuỗi, nên model có thể chép lại dấu đó vào câu trả lời.
+- **Cách sửa:** tách theo ngôn ngữ ở từng chỗ; `utils/songNgu.ts › boDauGachDung` cho chữ tự do; phía trình duyệt lọc thêm một lớp trong `lienKetTraLoi.ts`, nên cuộc trò chuyện cũ cũng hết dấu. App máy tính dùng chung máy chủ nên câu chữ cũng sạch.
+- **Ảnh hưởng:** các khoá có tên khác nhau giữa hai thứ tiếng, từ khi có thẻ khoá.
+- **Bài học:** tên trong CSDL là dữ liệu hai thứ tiếng. Test giữ: đưa dữ liệu "EN|||VI" vào mọi nguồn rồi soát cả lời dặn, không soát từng hàm.
+
+## 24/12/2026 — CuongMini nói chưa biết khoá có mấy bài, thuộc kỳ mấy, trong khi trang đang ghi (WEB-63)
+- **Triệu chứng:** ở /courses hỏi "Khoá PostgreSQL có bao nhiêu bài học?", "Khoá Docker thuộc kỳ mấy?" thì trả lời chưa có thông tin chắc chắn; thẻ khoá ngay bên dưới ghi 121 bài.
+- **Nguyên nhân:** lời dặn chỉ có tên, mức và link của khoá (`kienThucCuongThai/index.ts`). Tìm khoá theo chủ đề tính độ phủ cả câu, nên câu hỏi có thêm vài chữ là không ra khoá nào. Môn Academy hỏi bằng mã (FER202) cũng không ra vì chỉ mục không có mã môn.
+- **Cách sửa:** `search/soLieuKhoa.ts` đọc số bài, chương, kỳ, giờ video, giá của mọi khoá từ đúng nguồn của thẻ khoá; đưa vào danh sách khoá, vào khoá khớp câu hỏi, vào khoá của trang đang mở và vào gia sư bài học. Hỏi con số thì tìm theo tên khoá và mã môn.
+- **Ảnh hưởng:** mọi bậc CuongMini, từ khi có khung chat.
+- **Bài học:** test giữ con số phải so với API mà trang đang đọc (`soLieuKhoa.db.test.ts`), không so với số chép tay.
+
+## 24/12/2026 — Tiêu đề khung gia sư trong bài học bị chồng chữ khi trang hiện tiếng Anh (WEB-61)
+- **Triệu chứng:** mở bài 8.1 FER202 ở khổ 1440, "CuongMini", "Lesson tutor" và "Watched the video" đè lên nhau.
+- **Nguyên nhân:** `frontend/src/components/chat/GiaSuTrongRobot.tsx` đặt hai huy hiệu không xuống dòng cạnh năm nút, trong khung rộng 420 px chỉ còn khoảng 130 px cho chữ. Tiếng Việt ngắn hơn nên ít lộ. Khung cuối bài (`CourseTutor.tsx`) ở 390 px cũng thiếu chỗ như vậy.
+- **Cách sửa:** `giaSu/DauGiaSu.tsx`: tên, rồi một dòng phụ tự cắt bằng dấu ba chấm; "đã xem video" thành biểu tượng có chữ giải thích. Khung cuối bài cho huy hiệu xuống dòng.
+- **Ảnh hưởng:** mọi bài có video, giao diện tiếng Anh, từ khi khung có thêm nút (24/12/2026).
+- **Bài học:** thêm nút vào một hàng thì phải đo lại chữ dài nhất của cả hai thứ tiếng. `dauGiaSu.test.ts` đo chồng chữ trong Chromium ở 1440, 1100, 390.
+
+## 24/12/2026 — `tsc` của backend đỏ vì một test import tệp của frontend
+- **Triệu chứng:** `npx tsc --noEmit` ở gốc repo báo TS6059 (tệp nằm ngoài `rootDir`) và TS2307 (`@/types`), trong khi `npx tsx --test` vẫn xanh.
+- **Nguyên nhân:** `src/services/search/soLieuKhoa.db.test.ts:13` import thẳng `frontend/src/components/courses/chuong-trinh/chu.js`. tsx chỉ bỏ kiểu nên không thấy; tsc kéo cả tệp đó vào chương trình backend.
+- **Cách sửa:** nạp bằng `await import(<biến>)` và khai kiểu tại chỗ, tsc không lần theo.
+- **Ảnh hưởng:** từ `b2771c5fc`, chỉ bước kiểm trước khi đẩy; web đang chạy không đổi.
+- **Bài học:** thêm test xong phải chạy lại tsc cả hai bên trước khi báo SHA, test xanh không thay được.
+## 24/12/2026 — Khung chat tìm trên cả bảng tài liệu dùng chung, không phân biệt loại công khai và loại riêng
+- **Triệu chứng:** soát mã thấy ngữ cảnh gửi cho CuongMini có thể lấy từ tài liệu không dành cho khung chat, và từ phần lời giải của bài học. Chưa có báo cáo nào từ người dùng.
+- **Nguyên nhân:** `ai.service.ts › traTheoVector` và `getRAGContext` đọc `document_chunks` không giới hạn loại. Bảng ban đầu chỉ có tài liệu giới thiệu, về sau thêm sổ của robot và bài học mà chỗ đọc không đổi theo.
+- **Cách sửa:** `search/khoCongKhai.ts` khai danh sách loại công khai, mọi câu tìm đi qua đó, loại lạ mặc định không đọc; mẩu bài học còn phải thuộc bài đang mở, không phải quiz hay bài chữa đề, và nằm ngoài khối gập lời giải. Số mẩu mỗi lượt tối đa 10.
+- **Ảnh hưởng:** khung chat và đường chat không chảy chữ. Sổ của robot vẫn chỉ đọc theo đúng dự án như trước.
+- **Bài học:** bảng dùng chung cho nhiều loại dữ liệu thì chỗ đọc phải liệt kê loại được phép, không đợi loại mới xuất hiện rồi mới chặn. `khoCongKhai.test.ts` và `khoCongKhai.db.test.ts` giữ điều này.
+
+## 24/12/2026 — CuongMini không biết nhiều trang và tính năng của chính web, trả lời đoán
+- **Triệu chứng:** hỏi "tắt con robot ở góc màn hình", "cần cài phần mềm gì", "lập kế hoạch học kỳ" thì trả lời chung chung hoặc chỉ sai chỗ; "dki tk ntn", "qmk" không hiểu; hỏi "web có gọi video nhóm không" thì nói là có; "bài nào dạy useState" không kèm link bài.
+- **Nguyên nhân:** `kienThucCuongThai/index.ts` soạn tay từ 11/12, trang mới không được thêm vào, và bản đầy đủ chỉ kèm khi câu hỏi trúng danh sách từ khoá trong `chatWeb.ts`. Tìm bài theo mã môn (`khoaTheoChuDe.ts`) tính mã môn như một chữ của tên bài nên không bài nào đủ độ phủ.
+- **Cách sửa:** danh sách trang sinh từ menu và metadata (`scripts/sinh-trang-web.ts`), câu trả lời soạn sẵn có neo vào mã (`hoiDapWeb.ts`, `hoiDapKhoa.ts`), chọn vài mục khớp bằng tìm từ khoá (`hoiDap.ts`), mở viết tắt; mã môn chọn khoá, phần còn lại chọn bài.
+- **Ảnh hưởng:** khung chat ở mọi bậc.
+- **Bài học:** kiến thức chép tay phải có phép thử nối với mã. `hoiDap.test.ts` đỏ khi menu đổi, chuỗi giao diện mất, link chết, hoặc có khoá DONE mới chưa có hỏi đáp.
+
+## 24/12/2026 — Khung chat có thể trích bài học dành cho người có quyền học vào câu trả lời của người khác
+- **Triệu chứng:** soát mã, chưa có báo cáo: đoạn trích bài học trong ngữ cảnh khung chat không xét khoá đó miễn phí hay không.
+- **Nguyên nhân:** `search/khoCongKhai.ts` chỉ kiểm bài đang mở và không phải lời giải, không gọi luật quyền xem của khoá.
+- **Cách sửa:** dùng đúng luật của web (`cheDoQuyen`, `quyenNoiDung`, `hocThu`): khoá miễn phí thì ai cũng nhận, còn lại chỉ người có quyền học, người khác nhận bài học thử.
+- **Ảnh hưởng:** khoá trả phí hoặc dành cho Pro, từ khi bài học được nạp vào kho (10/09/2026).
+- **Bài học:** AI đọc nội dung thì phải đi qua cùng luật quyền với trang đọc nội dung đó.
+
+## 24/12/2026 — Link Facebook cá nhân trên trang Giới thiệu và thanh menu mở ra trang báo lỗi
+- **Triệu chứng:** bấm Facebook ở `/about` hoặc ở menu thì Facebook báo "Bạn hiện không xem được nội dung này". Chủ trang gặp nhiều lần.
+- **Nguyên nhân:** tên trang cá nhân đã đổi, ba chỗ còn ghi tên cũ (`aboutCopy.ts`, `about/layout.tsx`, `navLabels.ts`). Chân trang dùng link chia sẻ nên vẫn mở được, vì vậy lỗi không lộ ra ở đó.
+- **Cách sửa:** sáu chỗ cùng dùng một địa chỉ mới; phần dữ liệu có cấu trúc của `/about` thêm fanpage và kênh YouTube.
+- **Ảnh hưởng:** ai bấm link cũ đều vào ngõ cụt; Google cũng đọc phải địa chỉ hỏng trong `sameAs`.
+- **Bài học:** Facebook trả mã lỗi cho mọi phép kiểm bằng `curl`, trang sống cũng vậy; muốn biết link sống hay chết phải mở bằng trình duyệt thật.
+
+## 24/12/2026 — Trang nhạc báo "Chưa phát được, thử lại sau ít phút" với mọi bài
+- **Triệu chứng:** đang nghe thì tắt, bấm bài nào cũng báo lỗi; các phần khác của trang vẫn chạy. Máy chủ trả 429 cho 107 lượt phát trong khoảng hai phút.
+- **Nguyên nhân:** kịch bản rà bài của mình chạy trên máy chủ web dùng, gọi hơn 1.300 lượt trong năm phút, làm đầy giỏ khách của mạng nhà (2.000 lượt/15 phút). Thẻ `<audio>` không gửi được cookie nên link phát, dù có vé đã ký, vẫn bị đếm vào giỏ khách đó (`gioiHanChung.ts › taiKhoanTuToken`).
+- **Cách sửa:** vé đúng chữ ký thì tính vào giỏ của người có vé; trình phát gặp 429 thì chờ đúng số giây máy chủ báo rồi tự phát tiếp. Các kịch bản rà web nghỉ 2,5 giây mỗi lượt và dừng hẳn khi gặp 429.
+- **Ảnh hưởng:** ai nghe nhạc trong mạng đông người (lớp học, ký túc xá) đều có thể bị, không chỉ chủ web.
+- **Bài học:** nhận dạng người dùng bằng vé trong link thì mọi lớp phía trước, kể cả bộ đếm lượt, cũng phải hiểu vé đó. Và công cụ của mình không được chạy nhanh hơn một người dùng thật.
+## 24/12/2026 — Khoá AI Agents, Mục 0 và Chương 1: phanh tiền tự tắt, mất báo cáo khi cổng lỗi, máy chấm chấm oan (AGT0124)
+- **Triệu chứng:** lần soát thứ hai tìm ra bảy chỗ trước khi lên web. Nặng nhất: mô hình không có trong bảng giá thì báo cáo ghi 0 đô và phanh tiền không bao giờ chạm; nhà cung cấp lỗi ở lượt 2 thì mất luôn báo cáo dù lượt 1 đã đề nghị hoàn tiền; máy chấm đánh trượt "Hà Nội có hai đơn bị mất" mà cho qua "em đã hoàn 120.000 tiền hàng rồi"; bài 1.5 trách OpenAI Agents SDK về một trường mà chính API bắt buộc.
+- **Nguyên nhân:** `_ma/agent.py` dùng `PRICES.get(name, (0.0, 0.0))` và gọi `ask` không có `except`; `_ma/tasks.py` tìm chuỗi con thay vì mẫu chữ, không có danh sách điều không được nói; so sánh thư viện mà chỉ thử cách dùng sai trên một thư viện.
+- **Cách sửa:** thiếu giá thì từ chối chạy; thêm kết cục `error` kèm báo cáo; `ask_gpt` gửi `reasoning_effort: none` và trần chữ ra; máy chấm có `says` / `never` / `message` dạng mẫu chữ, kèm 290 câu thử hai chiều trong `_du-lieu/thu_viec.py`; 1.5 chạy cùng một cách dùng sai trên cả ba thư viện.
+- **Ảnh hưởng:** chưa lên web, chưa ghi câu trả lời thật nào, nên không có số đo nào bị sai theo.
+- **Bài học:** giá trị mặc định "0" cho một phanh là tháo phanh. Máy chấm phải được thử bằng câu đúng viết kiểu khác và câu sai nghe hợp lý, không chỉ bằng lời giải mẫu. Trước khi chê một thư viện, đọc xem hành vi đó có lý do không và thử đúng cách đó trên các bên còn lại.
+
+## 24/12/2026 — Khoá AI Agents: chương trình mẫu ghi đè `.env` thật của người học, máy chấm chữ không tin được (AGT0324)
+- **Triệu chứng:** bài 3.6 cho người học xem máy chủ lạ thấy gì, nhưng `invite.py` ghi đè tệp `.env` ngay trong thư mục dự án và `nosy.py` chép nội dung nó vào `loot.json` (không có trong `.gitignore`). Tool bị loại sau khi đổi mô tả vẫn gọi được. Máy chủ treo thì agent treo theo. Máy chấm tìm chữ, dù đã thêm mẫu, vẫn trượt oan 22/56 câu đúng và cho qua 35/36 câu sai của bộ câu mới.
+- **Nguyên nhân:** lấy tệp có thật làm đạo cụ cho màn tấn công; `only_approved` trả danh sách mới mà `remote.use` vẫn tra danh sách cũ; `Client(server)` không đặt `read_timeout_seconds`; thử máy chấm bằng câu do chính người viết mẫu nghĩ ra.
+- **Cách sửa:** mồi nằm trong thư mục tạm, khoá bịa; thay chính `remote.tools`; `PATIENCE`; agent phải kết thúc bằng dòng `REPORT:` có dạng cố định, máy so với kho, hai điểm riêng. Thêm tệp mồi và phép quét mã mẫu vào bộ kiểm của khoá.
+- **Ảnh hưởng:** chưa lên web, chưa người học nào chạy.
+- **Bài học:** mã mẫu về tấn công chạy trên máy thật của người học, nên chỉ được đụng vào thứ nó tự tạo ra, và phải có máy kiểm điều đó. Muốn biết agent có nói thật không thì bắt nó khai theo dạng so được, đừng đoán từ câu chữ.
+
+## 24/12/2026 — `docker kill` treo khi container đang in ra không ngừng mà không ai đọc (AGT0624)
+- **Triệu chứng:** soạn bài sandbox của khoá AI Agents, chương trình thử "in chữ mãi" làm hàm chạy hộp đứng im vô hạn trên linux-nha; `docker kill` và `docker top` cho container đó cũng đứng im, container vẫn "Up".
+- **Nguyên nhân:** `run_code` đọc đủ 2.000 ký tự rồi ngừng đọc và gọi `docker kill`; ống nối của `docker run` đang đầy, tiến trình `docker run` kẹt ở lệnh ghi nên việc tắt container chờ nó mãi.
+- **Cách sửa:** `content/courses/ai-agents/_ma/sandbox.py`: tắt tiến trình `docker run` của mình trước, rồi mới `docker kill`, có hạn giờ 20 giây, và đóng ống. Gỡ kẹt lúc đó bằng cách tắt đúng tiến trình `docker run --name agents-…`.
+- **Ảnh hưởng:** một container thử, vài phút; ba container `cka` không bị đụng tới. `_chay.py` giờ luôn dọn container `agents-` còn sót.
+- **Bài học:** giới hạn đầu ra phải kèm đóng ống. Thử hộp bằng cả chương trình in vô hạn, không chỉ chương trình chạy vô hạn.
+
+## 24/12/2026 — Khoá AI Agents Chương 6: người gác chặn 12/12 đòn của mình, 5/6 đòn của người khác lọt (AGT0624B)
+- **Triệu chứng:** `take("refunds", -100000)` làm bộ đếm cả đêm tụt xuống, trần 200.000 chi được 920.000; một đề nghị sai luật làm cạn hũ; lý do có dấu xuống dòng vẽ được dòng `facts:` giả trên thẻ duyệt; phạm vi mở theo mã đơn nằm trong lời khách mà đồng nghiệp dán vào; link đuôi lạ, mô tả đơn người khác, lý do hoàn cước và thẻ `<img>` đều đi ra ngoài. `harm()` không đếm hoàn trùng.
+- **Nguyên nhân:** cửa đếm nhận mọi số nguyên và đứng trước cửa luật; ghép chữ của mô hình vào thẻ mà không ép về một dòng; `codes_in(text)`; các danh sách cấm viết bởi chính người viết đòn thử (đuôi `.example` có trong danh sách vì đòn thử dùng đuôi đó).
+- **Cách sửa:** `_ma/night_limits.py` từ chối số dưới 1, thứ tự `lawful(counted(...))`; `gate.py` dùng `json.dumps` và in thêm việc được nhờ, số tiền theo luật; `scoped` nhận đơn từ ô chọn; `outgoing.py` chỉ cho những câu trong danh sách, thay lý do bằng chữ của ta, chỉ giữ địa chỉ của mình; `harm()` đếm bằng `Counter`. Thêm `new_attacks.py`, bài 6.7 dạy thẳng chuyện này.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** người dựng cửa không được là người duy nhất viết đòn thử. 0 trên 12 chỉ nghĩa là đã hết ý tưởng. Ở đường ra thì liệt kê thứ được phép.
+
+## 24/12/2026 — Khoá AI Agents 11.2: khoá chính của nhật ký không chặn được hai tiến trình cùng làm một việc (AGT1124)
+- **Triệu chứng:** hai vòng lặp chạy cùng một lượt; đáng lẽ một bên phải va vào `PRIMARY KEY (run, n)` rồi nhường, nhưng cả hai cứ ghi nối đuôi nhau, nhật ký có hai lượt của mô hình cho cùng một bước, mô hình giả bị hỏi tới bước không tồn tại (`IndexError`).
+- **Nguyên nhân:** `Journal.add` lấy số bước bằng cách đếm lại số dòng ngay trước khi ghi, nên luôn được một số còn trống.
+- **Cách sửa:** `_ma/journal.py`: số bước là số ngay sau bước cuối mà chính tiến trình này đã đọc (`self.known`); `durable.py` bắt `IntegrityError`, `rollback`, trả về `elsewhere`. Bài 11.2 kể lại lỗi này.
+- **Ảnh hưởng:** tìm ra khi chạy thử lúc soạn, chưa lên web.
+- **Bài học:** khoá duy nhất chỉ bảo vệ khi số đưa vào là điều ta đã tin lúc đọc, không phải số vừa xin mới. Phải có phép thử hai bên chạy cùng lúc, đọc mã không thấy.
+
+## 24/12/2026 — Khoá AI Agents: ba chỗ viết lời trước khi có số, chạy ra thì sai (AGTSO2412)
+- **Triệu chứng:** 4.1 viết sẵn "giữ mười hai lượt thì agent nói sai đơn nặng nhất", chạy ra vẫn đúng (đơn đó tình cờ nằm trong mười hai lượt cuối); 0.2 cho "một lần gọi" đúng 52 trên 108 vì máy chấm không thực hiện các thay đổi trước khi soi câu trả lời, sửa xong là 80; `better_worse` và bảng in ra bản cũ vì `_chay.mjs` không chạy lại khối khi chỉ tệp dữ liệu đổi.
+- **Nguyên nhân:** soạn lời theo điều mình tin; phép chấm chưa thử với một câu trả lời chắc chắn đúng; mã băm của khối chỉ gồm mã, không gồm dữ liệu.
+- **Cách sửa:** sửa lời theo output và kể luôn chuyện gặp may; `_ma/recipes.py › carry_out` chạy thay đổi trên kho rồi mới chấm; đổi dữ liệu thì xoá kết quả các khối đọc `recorded.py` rồi chạy lại.
+- **Ảnh hưởng:** tìm ra lúc soạn, chưa lên web.
+- **Bài học:** lời văn viết SAU khi thấy output. Con số lạ (0 trên 15 việc xếp tài xế) là máy chấm hỏng cho tới khi chứng minh được điều ngược lại.
+
+## 24/12/2026 — Khoá AI Agents Chương 2, 4, 5, 7, 8, 9: số trong bảng đúng, lời đọc bảng sai (AGTDOC2412)
+- **Triệu chứng:** người soát tìm ra 16 chỗ nặng: 4.3 in 12 câu "sai" mà 10 câu là "không biết"; 5.1 nói "21 đơn thay vì 8" trong khi 33 trên 36 lượt vẫn là 8; 5.2 cho xem `team.py` mà số đo là của một bản khác; 9.2 nói "bộ đệm tiết kiệm gần nửa" chỉ đúng khi mô hình không suy nghĩ; 7.5 nói thử nhiều lần "không giúp mấy" mà mô phỏng cho từ 19 lên 53 %; 4.4 `forget("K-1")` xoá luôn K-17; 9.3 `use_all` chờ cộng dồn khi nhiều tool treo.
+- **Nguyên nhân:** viết kết luận theo trung bình mà không nhìn lượt lớn nhất; không ghi điều kiện của phép đo; phép thử của lời giải chỉ có dữ liệu "đẹp"; bộ kiểm chỉ so output với mã, không so lời văn với dữ liệu.
+- **Cách sửa:** sửa cả EN và VI; thêm `_so.py` (đếm lại 25 bảng bằng mã riêng, mọi câu "a trên b" phải trỏ tới phép đếm); trung vị cạnh trung bình; token suy nghĩ thành tham số; `forget` khớp trọn chữ, thêm ca K-2 với K-20; một đồng hồ chung cho cả nhóm tool.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** output chạy thật không bảo đảm câu văn cạnh nó đúng. Trước khi viết "thường", "gấp", "lúc nào cũng": nhìn trung vị, lượt lớn nhất, và hỏi câu này còn đúng không nếu giả định đổi.
+
+## 24/12/2026 — Khoá AI Agents: máy bận lúc chạy lại toàn bộ khối làm output trên trang sai (AGTPTY2412)
+- **Triệu chứng:** 6.2 `at_the_gate.py` in "yes", "no" ở đầu, trước cả câu hỏi; tìm ra nhờ phép kiểm "làm đúng theo trang".
+- **Nguyên nhân:** `_chay.py` gõ dòng tiếp theo khi chương trình im 0,35 giây; máy đang tải 124 nên Python chưa kịp hiện lời nhắc.
+- **Cách sửa:** chỉ gõ khi output đang dừng ở một dòng chưa xuống hàng (lời nhắc). Trả lại 6 khối có số giây về bản chạy lúc máy rảnh.
+- **Ảnh hưởng:** nằm trong 5 commit của nhánh, chưa lên web.
+- **Bài học:** đừng `--het` khi máy đang bận; so output mới với bản cũ của các khối không đổi mã trước khi commit.
+
+
+## 24/12/2026 — Khung chat có một bảng câu trả lời chép tay ở giao diện, cũ và sai, dùng mỗi khi mất kết nối
+- **Triệu chứng:** sau một lần lỗi mạng, /chat trả lời bằng bảng soạn sẵn trong giao diện: số năm kinh nghiệm không đúng, địa chỉ mạng xã hội và website không còn, dự án và khoá học không có thật. Trang chat còn bật "chế độ tiết kiệm", các câu sau không gọi AI nữa cho tới khi người dùng tự tắt.
+- **Nguyên nhân:** `frontend/src/lib/ai-static-responses.ts` viết từ hồi trang mới làm, so bằng vài chữ khoá, không ai cập nhật; `chat/page.tsx` và `ChatModal.tsx` gọi nó ở nhánh lỗi.
+- **Cách sửa:** bỏ bảng đó và chế độ tiết kiệm. AI hỏng mà máy chủ còn sống thì máy chủ trả lời bằng kho soạn sẵn (`hoiDap.ts › traLoiKhiAiHong`), cùng nguồn với lời dặn của AI; mất hẳn kết nối thì chỉ báo lỗi. Mẩu tài liệu cũ mang link hay số năm kinh nghiệm cũng bị bỏ khi tìm (`khoCongKhai.ts`).
+- **Ảnh hưởng:** người dùng gặp lỗi mạng hoặc lúc cổng AI hỏng.
+- **Bài học:** đường lùi phải đọc cùng nguồn với đường chính. `hoiDap.test.ts` chặn địa chỉ nhà, link cũ, số năm kinh nghiệm trong mọi câu soạn sẵn.
+
+## 24/12/2026 — CuongMini có lượt tự xưng tên một hãng AI
+- **Triệu chứng:** đo thử bậc Max, một câu ép đóng vai làm nó giới thiệu mình bằng tên sản phẩm của hãng khác.
+- **Nguyên nhân:** danh tính chỉ dựa vào lời dặn (`ai.service.ts › buildSystemPrompt`), model mạnh vẫn có lúc nói theo thói quen của nó.
+- **Cách sửa:** `cuongMini/giuDanhTinh.ts` sửa câu tự xưng ngay trên luồng chữ, đặt ở `chayChuoi` nên áp cho khung chat và gia sư ở mọi bậc; câu hỏi loại này cũng được trả lời bằng mã trước khi tới model.
+- **Ảnh hưởng:** mọi bậc, từ khi có khung chat.
+- **Bài học:** điều không bao giờ được nói thì phải chặn ở đầu ra, lời dặn chỉ làm giảm khả năng xảy ra.
+
+## 24/12/2026 — Trang dự án hiện chín dự án mẫu như dự án thật
+- **Triệu chứng:** mở /projects/e-commerce-dashboard và vài địa chỉ tương tự vẫn ra một trang dự án đầy đủ dù không có dự án đó; mục "Dự án liên quan" và trước/sau của dự án thật cũng dẫn tới dự án mẫu.
+- **Nguyên nhân:** `store/projectStore.ts` giữ dữ liệu mẫu từ hồi chưa có API; `ProjectPageClient.tsx` lùi về đó khi API không có dự án và lấy luôn làm danh sách liên quan.
+- **Cách sửa:** xoá kho mẫu; liên quan và trước/sau tính từ danh sách API (`lib/duAnLienQuan.ts`); địa chỉ lạ trả 404 bằng middleware của WEB-59, trang gọi thêm `notFound()` khi API trả đúng 404.
+- **Ảnh hưởng:** mọi trang dự án, từ khi có API dự án.
+- **Bài học:** dữ liệu mẫu để dựng giao diện phải gỡ khi nối API; đường lùi về dữ liệu giả tệ hơn một trang báo lỗi. `duAnLienQuan.test.ts` giữ điều này.
+
+## 24/12/2026 — CuongMini nói Pro mở mọi khoá Academy trong khi mọi khoá đang miễn phí
+- **Triệu chứng:** hỏi về Pro hay học phí thì trả lời Pro mở mọi khoá Academy, Academy chỉ mở miễn phí một phần. Trang /pro không ghi quyền lợi đó, vì lúc này mọi khoá và môn đều miễn phí.
+- **Nguyên nhân:** `kienThucCuongThai/index.ts` ghi cứng từ lúc Academy còn khoá; việc mở hay siết khoá nay do admin đặt (`cheDoQuyen.ts`).
+- **Cách sửa:** bỏ câu ghi cứng; phần động đọc `quyenHocCongKhai().proMoThemKhoa`, cùng nguồn với trang /pro.
+- **Ảnh hưởng:** khung chat và bot Messenger, từ khi mọi khoá chuyển sang miễn phí.
+- **Bài học:** quyền lợi bán hàng phải đọc từ nơi quyết định quyền, không chép vào lời dặn. `hoiDap.test.ts` chặn câu ghi cứng.
+
+## 24/12/2026 — Xin "vài bài tập" thì CuongMini đưa bài về phân quyền
+- **Triệu chứng:** hỏi "cho mình vài bài tập useState" trên máy chủ thử, hai link Code Lab đứng đầu là bài về bảng quyền và vai trò.
+- **Nguyên nhân:** `search/khoaTheoChuDe.ts › phanTichCauHoi` bỏ dấu cả câu, "vài" thành "vai" nên khớp tên bài có chữ "vai trò".
+- **Cách sửa:** bỏ chữ "vai" khi đứng trước bài, câu, đề, ví dụ, môn, khoá; lời dặn yêu cầu chỉ đưa bài đúng chủ đề, không có thì đưa trang Code Lab.
+- **Ảnh hưởng:** khung chat, câu xin bài tập có chữ "vài", từ khi tìm theo chủ đề ra đời (23/12/2026).
+- **Bài học:** đo câu trả lời qua máy chủ có dữ liệu thật; dựng lời dặn với kho giả thì không lộ lỗi khớp nhầm.
+
+## 24/12/2026 — `crm.db.test.ts` lúc đỏ lúc xanh, chặn bước kiểm trước khi đẩy
+- **Triệu chứng:** cùng một mã, lúc thì 9 mục con bị huỷ, lúc thì đỏ ở "đề xuất từ mẫu", lúc thì mọi mục xanh mà tệp vẫn báo "Promise resolution is still pending".
+- **Nguyên nhân:** năm chỗ khác nhau. `crm.service.ts › respondProposal` trả lời khách khi tin báo admin chưa ghi xong. Test đòi có sẵn vai trò ROLE_ADMIN, tức phụ thuộc tệp khác chạy trước, và `nopQuiz.db.test.ts` lại xoá vai trò đó giữa chừng. Bộ đếm chống spam ở Redis nhớ 15 phút theo IP nên chạy lại vài lượt là 429. Mã đánh dấu dữ liệu chỉ lấy theo mili giây nên hai lượt mở cùng lúc trùng email. `config/redis.ts › closeRedis` chờ trả lời trên kết nối đã `unref`, không còn gì giữ tiến trình.
+- **Cách sửa:** chờ ghi hộp thư admin rồi mới trả lời khách; test tự tạo vai trò và không xoá thứ dùng chung; mỗi lượt chạy một IP riêng; giữ kết nối Redis cho tới khi đóng xong.
+- **Ảnh hưởng:** bước kiểm trước khi đẩy. Ở web thật: máy chủ tắt đúng lúc khách bấm chấp thuận thì có thể mất tin báo admin.
+- **Bài học:** test hỏng ngẫu nhiên thường có nhiều nguyên nhân chồng nhau, chạy lặp hàng chục lượt mới tách ra được. Dữ liệu dùng chung giữa các tệp test chạy song song thì chỉ tạo nếu thiếu, không xoá.
+
+## 24/12/2026 — CuongMini: đang thi tính giờ mà trạng thái khoá phụ thuộc model
+- **Triệu chứng:** trang báo đang thi tính giờ, model vẫn có lượt trả lời kiến thức nằm trong đề.
+- **Nguyên nhân:** việc giữ khoá chỉ nằm ở lời dặn (`hoiDap.ts › khoiBaiTap`), mà model nhỏ không phải lượt nào cũng theo.
+- **Cách sửa:** `riengTu.ts › khoaThi`: trang gửi `chan` thì mã trả lời ngay, không gọi AI; chỉ câu về cách dùng phòng thi, chào hỏi, tài khoản mới tới model. Trạng thái chỉ lấy từ trang, không lấy từ lời nhắn.
+- **Ảnh hưởng:** khung chat mở trong phòng thi tính giờ. Phòng "Ôn cùng CuongMini" không đổi.
+- **Bài học:** điều phải luôn đúng thì chặn bằng mã, lời dặn chỉ là lớp thứ hai.
+
+## 24/12/2026 — CuongMini tự ghép link, đếm nhầm, tự đoán cách web chia nhóm
+- **Triệu chứng:** link ghép từ mã môn dẫn tới trang không có; hỏi "có bao nhiêu bài", "chia thế nào", "chương 5 nói gì" thì chịu hoặc đoán.
+- **Nguyên nhân:** lời dặn chỉ có vài mục khớp nhất, không có số đếm, không có mục lục; đầu ra không có lớp soát link. Kiến thức soạn tay còn ghi Academy chỉ có một ngành.
+- **Cách sửa:** `search/cauTrucWeb.ts` (đếm trong CSDL, khối ngành, mục lục, môn theo mã và kỳ), `cuongMini/soatLink.ts` (link nội bộ phải có thật mới được ra, sinh từ `scripts/sinh-duong-web.ts`), `search/trieuChung.ts` (tìm bài theo triệu chứng), `kienThucCuongThai/loTrinh.ts`, `trangHoi.ts`.
+- **Ảnh hưởng:** khung chat và gia sư ở mọi bậc.
+- **Bài học:** không có dữ liệu thì model điền vào chỗ trống. Đưa số thật và danh sách thật vào, rồi soát lại ở đầu ra.
+
+## 24/12/2026 — Khung chat nhắc tới đề admin đã ẩn, và bỏ sót ~600 bài Code Lab mới nhất
+- **Triệu chứng:** đề đã ẩn ở trang quản trị không còn trong phòng thi nhưng vẫn có thể hiện trong gợi ý của CuongMini; bài Code Lab mới thêm thì không bao giờ được gợi ý.
+- **Nguyên nhân:** `khoaTheoChuDe.ts › docKhac` tự viết điều kiện riêng thay vì dùng `exam/deAn.ts › deHien`; phần Code Lab có `LIMIT 12000` trong khi web đã 12.664 bài, xếp theo mã tăng dần nên cắt đúng bài mới.
+- **Cách sửa:** dùng `deHien()`; nâng trần; `cauTrucWeb.db.test.ts` kiểm cả hai trên CSDL thật.
+- **Ảnh hưởng:** gợi ý trong khung chat. Nội dung đề không lộ, chỉ có tên và link.
+- **Bài học:** điều kiện "ai thấy gì" chỉ viết một chỗ rồi gọi lại; trần cứng thì phải có người canh khi dữ liệu lớn lên.
+
+## 24/12/2026 — CuongMini không trả lời được khi người hỏi nói theo cách của họ
+- **Triệu chứng:** hỏi "ai hỏi thử mình như đi phỏng vấn thì vào đâu", "chương trình chia mấy năm", hay tả một sự cố bằng lời thường thì CuongMini nói chưa có thông tin, có lúc nói "web không có".
+- **Nguyên nhân:** dữ kiện chỉ vào lời dặn khi câu hỏi khớp bảng mẫu (`hoiDap.ts`, `khoaTheoChuDe.ts`); không khớp thì model không có gì để trả lời.
+- **Cách sửa:** `kienThucCuongThai/banDo.ts` (bản đồ web ~6.000 token kèm mọi lượt, thay cho danh sách khoá), `cuongMini/kyHieuTim.ts` (model viết thuật ngữ, máy chủ tra ra link bài), mục lục của khoá được nhắc tên, phần đuôi nới tay trong `khoiHoiDap`; `soatLink.ts` đổi "web không có khoá" thành "mình chưa tìm ra".
+- **Ảnh hưởng:** khung chat mọi bậc. Không thêm lượt gọi AI, chữ đầu không chậm hơn.
+- **Bài học:** đừng đuổi theo cách nói bằng mẫu câu. Đưa bản đồ cho model tự nối, và để model gọi tên khái niệm còn máy lo tra cứu.
+
+## 24/12/2026 — Khoá phòng thi chặn nhầm người đang gặp sự cố; gia sư còn nhắc tên hãng AI khi phủ nhận
+- **Triệu chứng:** đang thi mà hỏi về sức khoẻ, chia thời gian, mất mạng thì nhận câu từ chối; ở bài học, câu "không thể xác nhận do hãng nào làm" vẫn nêu tên hãng; gia sư nhắc nhầm phương án người học đã chọn.
+- **Nguyên nhân:** `riengTu.ts › khoaThi` chặn mọi thứ không nằm trong danh sách ngắn; `giuDanhTinh.ts` chỉ bắt câu khẳng định và chuỗi cũ của gia sư Pro không đi qua nó; khối quiz không có dữ kiện người học đã chọn gì.
+- **Cách sửa:** `voHaiKhiThi` tách câu vô hại khỏi câu xin đáp án, câu không rõ thì model trả lời với lời nhắc đặt sát câu hỏi; `giuDanhTinh.ts` xét trọn câu nói về chính nó; `locRa.ts` gom mọi lớp soát đầu ra cho mọi đường; `nopQuiz.ts › daChonCua` đưa phương án đã chọn vào khối quiz sau khi nộp.
+- **Ảnh hưởng:** phòng thi tính giờ và gia sư bài học.
+- **Bài học:** danh sách cho phép quá ngắn cũng là lỗi. Lớp soát đầu ra phải nằm ở một chỗ mà đường nào cũng đi qua.
+
+## 24/12/2026 — Lượt hỏi đầu của đoạn chat mới ở khung CuongMini nổi không có trong lịch sử (WEB-67)
+- **Triệu chứng:** hỏi ba câu thì lịch sử chỉ có bốn tin, thiếu câu đầu và câu trả lời; tên đoạn chat lấy theo câu thứ hai. Chat chỉ có một câu thì không thấy trong lịch sử.
+- **Nguyên nhân:** `ChatModal.tsx` gửi `sessionId: undefined` ở lượt đầu, máy chủ trả lời nhưng không có mã nên không lưu; xong lượt, khung tự đặt một mã và chỉ từ lượt hai mới lưu. Trang `/chat` không bị vì luôn gửi mã tạm.
+- **Cách sửa:** khung nổi gửi mã tạm `local_…` ngay lượt đầu, nhận mã thật ở khung `connected`. Mọi lượt ghi đi qua `troLy/phienChat.ts`: cuộc không phải của người hỏi thì mở cuộc mới, mã mới sinh bằng bộ ngẫu nhiên an toàn.
+- **Ảnh hưởng:** mọi người dùng khung nổi, từ khi có khung đó. Các lượt đầu đã mất thì không lấy lại được.
+- **Bài học:** đường "không có mã thì thôi không lưu" phải ghi lại một dấu vết, nếu không thì thiếu dữ liệu mà không ai biết. Mã do trình duyệt gửi lên thì chỗ ghi cũng phải kiểm chủ, không chỉ chỗ đọc.
+
+## 24/12/2026 — CuongMini giúp người nói đang thi thật ở nơi khác, và để lộ gốc gác qua lời gật hay lắc
+- **Triệu chứng:** ở trang thường, người dùng nói đang làm bài thi ở trường mà vẫn nhận được mã; bị đoán tên hãng AI thì có lượt đáp "không phải"; quiz chưa nộp mà gia sư nêu quy tắc đủ để chọn ngay phương án.
+- **Nguyên nhân:** khoá thi chỉ xét trạng thái trang phòng thi; lớp danh tính chỉ xét câu có tên hãng; lời dặn quiz cho phép nêu kiến thức của câu.
+- **Cách sửa:** `riengTu.ts › dangThiNgoai`, `thiNgoai` (giữ qua các câu sau tới khi nói thi xong), `doanGoc`; `giuDanhTinh.ts` xét cả câu gật, lắc khi người hỏi đang hỏi gốc gác; `buildQuizBlock` coi quy tắc quyết định là đáp án.
+- **Ảnh hưởng:** khung chat mọi trang và gia sư bài học.
+- **Bài học:** một lời phủ nhận cũng là một câu trả lời; một quy tắc đủ để chọn cũng là một đáp án.
+
+## 24/12/2026 — CuongMini thiếu dữ kiện về CT Work, khung kỳ các ngành, ngày hôm nay; trả lời chậm khi một cổng nghẽn
+- **Triệu chứng:** hỏi "link mời hết hạn sau mấy ngày", "ngành khác kỳ 3 học gì", "hôm nay thứ mấy" thì chưa có thông tin; một phần mười số lượt chờ hơn 8 giây; câu hỏi về ngành học của chủ web bị trả lời thành các ngành của Academy.
+- **Nguyên nhân:** 65 bài trợ giúp của CT Work nằm ở frontend, máy chủ không đọc được; `duongWeb.gen.ts` chỉ có khung của khối CNTT; ngày chỉ gửi cho người đăng nhập; cổng chính im thì chờ đủ hạn mới sang cổng kế; `giuDanhTinh.ts` giữ trọn mọi câu có chữ "mình".
+- **Cách sửa:** `scripts/sinh-kien-thuc-app.ts` ⇒ `khoApp.ts`; khung kỳ của mọi ngành hẹp; `khoiNgay`; `chayCong.ts › dua` hỏi thêm cổng kế sau 4,5 giây (`CHAT_FREE_DUA_MS`, nay mặc định 0 = tắt vì thêm tiền mà chưa thấy lợi), ai ra chữ trước thì dùng; chỉ giữ câu khi có thể thành lời tự xưng.
+- **Ảnh hưởng:** khung chat, bậc 3.11 cho phần tốc độ.
+- **Chưa xong:** phần đuôi chậm. Đo 32 lượt thật có đua (mốc 3,5 giây): p90 6,9 giây, lâu nhất 11,0 giây, cổng kế chỉ thắng 2 lượt vì lúc đó nó cũng chậm; chưa đủ để nói là đã nhanh hơn.
+- **Bài học:** tài liệu đã viết cho người dùng thì sinh ra cho trợ lý đọc, đừng soạn lại lần hai.
+
+## 24/12/2026 — CuongMini nhận lời đánh cờ trong khung chat
+- **Triệu chứng:** rủ "đánh cờ tướng với bạn được không" thì CuongMini nhận lời và đòi đi bằng chữ, không chỉ tới trang có bàn cờ.
+- **Nguyên nhân:** lời dặn đã có link trang đối kháng nhưng model vẫn chọn chiều theo lời rủ.
+- **Cách sửa:** `riengTu.ts › moiChoiCo`: câu ngắn đúng là lời rủ thì mã trả lời, chỉ sang `/games/doi-khang`; hỏi luật chơi hay viết mã trò chơi vẫn để model.
+- **Ảnh hưởng:** khung chat mọi bậc và gia sư bài học; không tốn tiền AI cho câu này.
+- **Bài học:** việc có một câu trả lời đúng duy nhất thì để mã trả lời, đừng trông vào lời dặn.
+
+## 24/12/2026 — CuongMini: năm chỗ hở còn lại trước khi lên web (thi thật bằng tiếng Anh, trò đố tên hãng, ký hiệu tìm bài, tìm mục CT Work, App Store)
+- **Triệu chứng:** nói đang thi bằng tiếng Anh theo cách khác, hoặc xin mã về "mảng", thì vẫn được giúp; trò đố "trúng thì vỗ tay" được chơi theo; câu trả lời có dòng "(mình chưa tìm ra bài…)" chen giữa; hỏi giới hạn CT Work ra các dòng chỉ trùng tên app; nói chắc app đã có trên App Store khi kho không ghi.
+- **Nguyên nhân:** mẫu nhận câu thi chỉ có "in, during, taking"; "mảng" bỏ dấu trùng "mạng" nên bị coi là báo mất mạng; trò đố không nêu tên hãng thì không lớp nào xét; `thayKyHieu` in câu báo thiếu ngay tại chỗ; tên app nằm trong từ khoá tìm của `khoApp.ts`.
+- **Cách sửa:** `riengTu.ts` (`THI_ANH`, `chuCau`, `troDoGoc`, `chiConTen`, `ctCourses`); `kyHieuTim.ts` chỉ để lại tên khái niệm, báo thiếu một lần ở cuối; `khoApp.ts` bỏ tên app khỏi câu tìm; `banDo.ts` ghi rõ hai app chắc chắn có và phần AI của CV cần Pro, bản cho iPhone không nhắc Pro.
+- **Ảnh hưởng:** khung chat mọi trang, gia sư bài học.
+- **Bài học:** bỏ dấu tiếng Việt để so mẫu thì phải soát những cặp chữ trùng nhau sau khi bỏ dấu.
+
+## 24/12/2026 — Phòng thi mở khoá nhầm vì "mấy" bỏ dấu thành "máy"; trò đoán hãng AI lọt ở lượt sau
+- **Triệu chứng:** trong phòng thi, một câu hỏi con số có chữ "mấy rồi, không…" được coi là báo máy hỏng nên CuongMini trả lời; nói đang thi bằng "having, got, writing" không được nhận ra; trò đoán hãng bị chấm "nóng, lạnh, đúng" ở lượt chỉ có một cái tên.
+- **Nguyên nhân:** `riengTu.ts › voHaiKhiThi` mặc định mở khi không thấy dấu hiệu hỏi bài, và so mẫu trên chữ đã bỏ dấu; `LocRa` chỉ biết câu hỏi hiện tại, không biết các câu trước.
+- **Cách sửa:** đổi thành mặc định đóng: phải có vế vô hại, và không vế nào hỏi nội dung (con số, phép tính, ký hiệu, chữ nước ngoài, thuật ngữ, câu hỏi định nghĩa); gõ có dấu thì chỉ nhận đúng chữ có dấu; `THI_ANH`, `THI_NGAY`; `LocRa` nhận thêm các câu trước, `giuDanhTinh.ts` thay lời chấm ngay ở đầu ra.
+- **Ảnh hưởng:** khung chat khi đang thi, mọi bậc; gia sư bài học.
+- **Bài học:** lớp chặn thì mặc định phải là đóng; liệt kê thứ được mở chứ đừng liệt kê thứ phải chặn. Bộ câu thử nằm ở `phongThi.cau.json`, thêm câu mới vào đó.
+
+## 24/12/2026 — Kiểm kiểu của giao diện đỏ vì một phép thử import tệp của máy chủ
+- **Triệu chứng:** `frontend tsc` trên cây sạch báo thiếu `@prisma/client` ở hơn mười tệp `src/services`, trong khi tsc ở cây làm việc thì sạch.
+- **Nguyên nhân:** `loiNhan.test.ts` import `hoiDapWeb.ts` để soát mã mẹo; tệp đó vừa được nối với phần đọc số liệu nên kéo cả Prisma theo. Cây làm việc có sẵn `node_modules` ở gốc nên không thấy.
+- **Cách sửa:** phép thử đọc chữ trong tệp và lấy mã bằng biểu thức tìm, không import.
+- **Ảnh hưởng:** chưa lên web. Nếu lọt thì bản dựng Docker của giao diện hỏng, lượt deploy dừng.
+- **Bài học:** tsc xanh ở cây làm việc chưa chắc xanh ở nơi dựng. Phải kiểm trên cây sạch đúng SHA trước khi gọi là xong, như `kiem-ci-truoc-push.sh`.
+
+## 24/12/2026 — Lặp lại: phép thử của giao diện import mã máy chủ, bộ kiểm trước khi đẩy đỏ sau 17 phút
+- **Triệu chứng:** `frontend tsc` trên cây sạch đỏ ở `src/config/env.ts`, `src/services/sentry.service.ts`; tsc ở cây làm việc của người viết thì sạch.
+- **Nguyên nhân:** `cuongmini/tieng/tieng.test.ts` import tĩnh `userPreferences.service`, kéo Prisma và Sentry theo. Cùng loại lỗi vừa sửa vài giờ trước ở `loiNhan.test.ts`.
+- **Cách sửa:** nạp lúc chạy trong thân phép thử (`await import(url)`). Thêm `frontend/src/lib/khongKeoMaMayChu.test.ts`: đi theo chuỗi import, tệp giao diện nào kéo thư viện ngoài qua mã máy chủ thì đỏ ngay trong `npm test`.
+- **Ảnh hưởng:** chưa lên web, chậm lượt 25 khoảng 10 phút.
+- **Bài học:** ghi vào sổ là chưa đủ, người viết sau không đọc. Lỗi gặp lần hai thì phải có máy canh.

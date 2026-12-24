@@ -403,7 +403,7 @@
         }
       ],
       "hintsJson": [
-        "<code>&lt;li&lt;%= p.price &lt; 5 ? ' class=\"cheap\"' : '' %&gt;&gt;</code> — hmm, <code>&lt;%= %&gt;</code> escapes the quotes. Use <code>&lt;% if (p.price &lt; 5) { %&gt;&lt;li class=\"cheap\"&gt;&lt;% } else { %&gt;&lt;li&gt;&lt;% } %&gt;</code> or <code>&lt;%- %&gt;</code> for that tiny server-made attribute.|||<code>&lt;li&lt;%= p.price &lt; 5 ? ' class=\"cheap\"' : '' %&gt;&gt;</code> — à, <code>&lt;%= %&gt;</code> thoát mất dấu nháy. Dùng <code>&lt;% if (p.price &lt; 5) { %&gt;&lt;li class=\"cheap\"&gt;&lt;% } else { %&gt;&lt;li&gt;&lt;% } %&gt;</code> hoặc <code>&lt;%- %&gt;</code> cho cái thuộc tính nhỏ do server tạo đó.",
+        "<code>&lt;li&lt;%= p.price &lt; 5 ? ' class=\"cheap\"' : '' %&gt;&gt;</code> does not work: <code>&lt;%= %&gt;</code> escapes the quotes. Use <code>&lt;% if (p.price &lt; 5) { %&gt;&lt;li class=\"cheap\"&gt;&lt;% } else { %&gt;&lt;li&gt;&lt;% } %&gt;</code> or <code>&lt;%- %&gt;</code> for that tiny server-made attribute.|||<code>&lt;li&lt;%= p.price &lt; 5 ? ' class=\"cheap\"' : '' %&gt;&gt;</code> không chạy được: <code>&lt;%= %&gt;</code> thoát mất dấu nháy. Dùng <code>&lt;% if (p.price &lt; 5) { %&gt;&lt;li class=\"cheap\"&gt;&lt;% } else { %&gt;&lt;li&gt;&lt;% } %&gt;</code> hoặc <code>&lt;%- %&gt;</code> cho cái thuộc tính nhỏ do server tạo đó.",
         "<code>&lt;%= p.name %&gt; — $&lt;%= p.price.toFixed(2) %&gt;</code>"
       ],
       "starterCodeJson": [

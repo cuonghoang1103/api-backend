@@ -120,7 +120,8 @@ router.get('/posts/by-slug/:slug', async (req, res: Response<ApiResponse>, next)
 
     if (!post) throw new AppError('Post not found', 404, 'POST_NOT_FOUND');
 
-    await prisma.post.update({ where: { id: post.id }, data: { viewCount: { increment: 1 } } });
+    // `?dem=0`: middleware của web chỉ hỏi bài có thật không, không phải một lượt xem.
+    if (req.query.dem !== '0') await prisma.post.update({ where: { id: post.id }, data: { viewCount: { increment: 1 } } });
 
     const normalized = normalizePost(post as unknown as Record<string, unknown>);
 

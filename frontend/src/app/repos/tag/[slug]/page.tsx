@@ -44,13 +44,15 @@ async function fetchJson<T>(path: string, cookie: string): Promise<T | null> {
 
 async function loadTag(slug: string, cookie: string) {
   const tags = await fetchJson<{ data: GithubRepoTag[] }>('/api/v1/repos/tags', cookie)
-  return tags?.data?.find((t) => t.slug === slug) ?? null
+  // Không lấy được danh sách ≠ thẻ không có (WEB-59).
+  if (!tags?.data?.length) return 'loi' as const
+  return tags.data.find((t) => t.slug === slug) ?? null
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const cookie = headers().get('cookie') ?? ''
   const tag = await loadTag(params.slug, cookie)
-  if (!tag) return { title: 'Tag khong ton tai | CuongThai' }
+  if (!tag || tag === 'loi') return { title: tag ? 'GitHub Repo Hub | CuongThai' : 'Tag khong ton tai | CuongThai' }
 
   const title = `Repo ${tag.name} dang chu y — GitHub Repo Hub`
   const description =
@@ -73,6 +75,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function RepoTagPage({ params }: PageProps) {
   const cookie = headers().get('cookie') ?? ''
   const tag = await loadTag(params.slug, cookie)
+  if (tag === 'loi') throw new Error('Máy chủ dữ liệu chưa trả lời, thử lại sau ít giây')
   if (!tag) notFound()
 
   const list = await fetchJson<{ items: GithubRepo[]; total: number }>(

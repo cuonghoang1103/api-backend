@@ -252,7 +252,7 @@ function getNote(notes, userId, rawId) {
       yeuCau: ['Khớp :tham số như bài "Khớp route" (viết lại trong hàm).', 'Route đầu tiên thắng.', '405 kèm allow đúng thứ tự.', 'HEAD ⇒ route GET.'],
       dauVao: 'routes: object[]; method: string; url: string.', dauRa: 'object.',
       rangBuoc: ['Một hàm tự đủ (có thể có hàm phụ bên trong tệp).', 'Method không phân biệt hoa thường.'],
-      viDu: [{ input: 'route(R, "GET", "/api/products/3?fields=name")', output: '{ status: 200, name: "readProduct", params: { id: "3" }, query: { fields: "name" } }', explanation: 'Express gọi đúng handler với req.params và req.query.' }],
+      viDu: [{ input: 'route(R, "GET", "/api/products/3?fields=name")', output: '{ status: 200, name: "read", params: { id: "3" }, query: { fields: "name" } }', explanation: 'Express gọi đúng handler với req.params và req.query.' }],
       goiY: ['const [path, qs = ""] = url.split("?");', 'Gom method của mọi route khớp đường dẫn để dựng Allow.'],
       khoiDau: { 'main.js': `// Bài 6.5 — bộ định tuyến
 function route(routes, method, url) {

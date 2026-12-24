@@ -47,6 +47,7 @@ import * as explainService from '../services/codeLab.explain.service.js';
 import * as coachService from '../services/codeLab.coach.service.js';
 import * as workspace from '../services/codeLab.workspace.service.js';
 import { generateRoadmap, generateExercises, commitExercises } from '../services/codeLab.ai.service.js';
+import { chanDeLoiChu } from '../services/codeLabSoatChu.js';
 import { generateLesson, commitLesson, getModuleLesson, clearLesson, hoiBaiGiang } from '../services/codeLab.lesson.service.js';
 import * as phongLab from '../services/labRoom/phongLab.service.js';
 import * as incidents from '../services/codeLab.incident.service.js';
@@ -691,7 +692,8 @@ router.get('/admin/exercises/:id(\\d+)', authenticate, requireRole('ADMIN', 'EDI
   try { res.json({ success: true, data: await codeLab.getExerciseById(parseInt(req.params.id)) }); } catch (e) { next(e); }
 });
 router.post('/exercises', authenticate, requireRole('ADMIN', 'EDITOR'), async (req, res: Response<ApiResponse>, next) => {
-  try { res.status(201).json({ success: true, data: await codeLab.createExercise(req.body, req.user?.userId) }); } catch (e) { next(e); }
+  // Nút "Edit first" của trang admin đưa đề máy sinh qua đây, nên cũng phải soát chữ.
+  try { await chanDeLoiChu([req.body ?? {}]); res.status(201).json({ success: true, data: await codeLab.createExercise(req.body, req.user?.userId) }); } catch (e) { next(e); }
 });
 router.put('/exercises/:id(\\d+)', authenticate, requireRole('ADMIN', 'EDITOR'), async (req, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await codeLab.updateExercise(parseInt(req.params.id), req.body) }); } catch (e) { next(e); }
@@ -704,6 +706,7 @@ router.delete('/exercises/:id(\\d+)', authenticate, requireRole('ADMIN'), async 
 router.post('/bulk-import', authenticate, requireRole('ADMIN', 'EDITOR'), async (req, res: Response<ApiResponse>, next) => {
   try {
     const { exercises, defaultModuleId } = req.body as { exercises: codeLab.BulkExerciseItem[]; defaultModuleId?: number };
+    await chanDeLoiChu(Array.isArray(exercises) ? exercises : []);
     const data = await codeLab.bulkImportExercises(exercises || [], defaultModuleId, req.user?.userId);
     res.status(201).json({ success: true, data });
   } catch (e) { next(e); }
@@ -782,7 +785,7 @@ router.get('/incidents', async (req, res: Response<ApiResponse>, next) => {
 
 router.get('/incidents/:id(\\d+)', async (req, res: Response<ApiResponse>, next) => {
   try {
-    res.json({ success: true, data: await incidents.getIncident(parseInt(req.params.id), { countView: true }) });
+    res.json({ success: true, data: await incidents.getIncident(parseInt(req.params.id), { countView: req.query.dem !== '0' }) });
   } catch (e) { next(e); }
 });
 

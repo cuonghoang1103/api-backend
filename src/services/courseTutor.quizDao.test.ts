@@ -15,6 +15,13 @@ it('đã nộp: không A/B/C, đáp án đúng trích nguyên văn, có dặn th
   assert.match(s, /THỨ TỰ ĐÁP ÁN TRÊN MÀN HÌNH NGƯỜI HỌC KHÁC/);
 });
 
+it('đã nộp: nêu đúng phương án người học đã chọn; bỏ trống thì nói bỏ trống', () => {
+  assert.match(buildQuizBlock(cau, true, new Map([[1, [2]]])), /Người học ĐÃ CHỌN: "JSON" \(sai\)/);
+  assert.match(buildQuizBlock(cau, true, new Map([[1, [1]]])), /ĐÃ CHỌN: "Mạng" \(đúng\)/);
+  assert.match(buildQuizBlock([...cau, { ...cau[0]!, n: 2 }], true, new Map([[1, [1]]])), /Câu 2[\s\S]*\(bỏ trống\)/);
+  assert.doesNotMatch(buildQuizBlock(cau, false, new Map([[1, [2]]])), /ĐÃ CHỌN: /);
+});
+
 it('chưa nộp: đủ đề + phương án, không đáp án, không lời giải', () => {
   const s = buildQuizBlock(cau, false);
   assert.match(s, /Câu 1: Vì sao\?\n  - Đĩa\n  - Mạng\n  - JSON/);

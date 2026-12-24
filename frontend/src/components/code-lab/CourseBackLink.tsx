@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
+import { useDich } from '@/lib/useDich';
 
 /**
  * "Quay lại môn học" bar. Rendered on Code Lab (track/exercise) and Exp Hub
@@ -15,9 +16,10 @@ import { ArrowLeft } from 'lucide-react';
  * open redirect.
  */
 export function CourseBackLink() {
+  const tr = useDich();
   const sp = useSearchParams();
   const ref = sp.get('ref') || '';
-  const label = sp.get('reflabel') || 'khóa học';
+  const label = sp.get('reflabel') || tr('khóa học', 'course');
   const isInternal = /^\/(?!\/)/.test(ref);
   if (!isInternal) return null;
 
@@ -32,7 +34,7 @@ export function CourseBackLink() {
       }}
     >
       <ArrowLeft size={16} />
-      Quay lại: <span style={{ color: 'var(--text-primary)' }}>{label}</span>
+      {tr('Quay lại:', 'Back to:')} <span style={{ color: 'var(--text-primary)' }}>{label}</span>
     </Link>
   );
 }

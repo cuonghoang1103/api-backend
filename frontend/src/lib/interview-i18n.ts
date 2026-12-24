@@ -224,7 +224,7 @@ const STR = {
   cvPlaceholder: { vi: 'Dán nội dung CV (kinh nghiệm, kỹ năng, dự án)…', en: 'Paste your CV (experience, skills, projects)…' },
   jdLabel: { vi: 'Mô tả công việc — JD', en: 'Job description — JD' },
   jdPlaceholder: { vi: 'Dán JD của vị trí bạn ứng tuyển…', en: 'Paste the JD of the role you are applying for…' },
-  projectToggle: { vi: 'AI đọc cả file .md dự án của bạn và hỏi chuyên sâu (model Opus 5)', en: 'AI reads your whole project .md and asks deep questions (Opus 5 model)' },
+  projectToggle: { vi: 'AI đọc cả file .md dự án của bạn và hỏi chuyên sâu', en: 'AI reads your whole project .md and asks deep questions' },
   projectHint: {
     vi: '<b>Vòng 1</b>: lý thuyết + hiểu code trong dự án. <b>Vòng 2</b>: chỉ code — implement/mở rộng/tối ưu/gỡ lỗi trong chính dự án. File .md càng chi tiết, câu hỏi càng sâu. Nội dung không lưu lâu dài · tạo có thể mất ~30–90s.',
     en: '<b>Round 1</b>: theory + understanding the project code. <b>Round 2</b>: code only — implement/extend/optimize/debug inside your own project. The more detailed the .md, the deeper the questions. Not stored long-term · may take ~30–90s.',

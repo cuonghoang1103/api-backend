@@ -109,7 +109,7 @@ export default {
         'Foundations first (Chapters 1–5): types, functions, data structures, classes, errors. Do not skip them even if you know another language — Python idioms differ.',
         'Then tooling (Chapters 6–7): uv, type hints, ruff, pyright, pytest. From here on, every exercise has tests.',
         'Then the outside world (Chapters 8–9): HTTP APIs with httpx, then asyncio.',
-        'Then data (Chapter 10): NumPy and pandas, and the capstone that combines it all (Chapter 11).',
+        'Then data (Chapter 10): NumPy and pandas; a tool that combines it all (Chapter 11); and the final project, automating a real office job (Chapter 12).',
         'Type every example yourself, run it, then change one thing and predict the result before running again. Stuck for more than 30 minutes? Read the error message line by line — Python errors are unusually clear.',
       ],
       related: [
@@ -154,7 +154,7 @@ export default {
         'Nền tảng trước (Chương 1–5): kiểu dữ liệu, hàm, cấu trúc dữ liệu, class, lỗi. Đừng bỏ qua dù đã biết ngôn ngữ khác — cách viết "kiểu Python" khác hẳn.',
         'Rồi tới công cụ (Chương 6–7): uv, type hint, ruff, pyright, pytest. Từ đây mọi bài tập đều có test.',
         'Rồi ra thế giới bên ngoài (Chương 8–9): gọi HTTP API bằng httpx, rồi asyncio.',
-        'Rồi tới dữ liệu (Chương 10): NumPy và pandas, và dự án cuối khoá ráp mọi thứ lại (Chương 11).',
+        'Rồi tới dữ liệu (Chương 10): NumPy và pandas; một công cụ ráp mọi thứ lại (Chương 11); và dự án cuối: tự động hoá một việc văn phòng thật (Chương 12).',
         'Tự gõ mọi ví dụ, chạy, rồi đổi một chỗ và đoán kết quả trước khi chạy lại. Kẹt quá 30 phút? Đọc thông báo lỗi từng dòng — lỗi của Python rõ ràng hơn hẳn nhiều ngôn ngữ khác.',
       ],
       related: [

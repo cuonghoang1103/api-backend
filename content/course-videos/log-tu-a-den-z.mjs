@@ -116,7 +116,7 @@ export default {
     'log-10-2-nginx-access-error': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-02-nginx-access-error-7d11f455.mp4' }, defaultVideoTrack: 'VI'},
     'log-11-6-vpn': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-06-vpn-5d48c6c7.mp4' }, defaultVideoTrack: 'VI'},
     'log-13-3-cdn-proxy': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-03-cdn-proxy-4f1fd2f2.mp4' }, defaultVideoTrack: 'VI'},
-    'log-0-2-dao-duc-phap-ly': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-02-dao-duc-phap-ly-f731e05b.mp4' }, defaultVideoTrack: 'VI'},
+    'log-0-2-dao-duc-phap-ly': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-02-dao-duc-phap-ly-0cea6781.mp4' }, defaultVideoTrack: 'VI'},
     'log-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-08-bat-dau-tai-day-5d5e4f37.mp4' }, defaultVideoTrack: 'VI'},
     'log-0-9-bat-dau-hoc-xong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-09-bat-dau-hoc-xong-2f26fbc0.mp4' }, defaultVideoTrack: 'VI'},
     'log-1-1-log-la-gi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-01-log-la-gi-e2688fab.mp4' }, defaultVideoTrack: 'VI'},

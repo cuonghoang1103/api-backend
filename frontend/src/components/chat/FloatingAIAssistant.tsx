@@ -1,14 +1,19 @@
 'use client';
 
 import { useLopHtml } from '@/hooks/useLopHtml';
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { datNhac, dien, laKhuya } from '@/components/cuongmini/giacQuan';
+import { AnimatePresence } from 'framer-motion';
+import { datNhac } from '@/components/cuongmini/giacQuan';
 import { hienCuongMini, hienLaiMotLan } from '@/components/cuongmini/anHien';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
+import dynamic from 'next/dynamic';
 import { CuongMiniRobot, type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
+import { KHACH_GHE_BAT } from '@/components/cuongmini/ban/lichKhach';
+import CanhLoiNhan from '@/components/cuongmini/loiNhan/CanhLoiNhan';
+import NutLoa from '@/components/cuongmini/tieng/NutLoa';
+import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
 import { useChatStore } from '@/store/chatStore';
 import { useMusicStore } from '@/store/musicStore';
 import { useReduceAnimations } from '@/hooks/useIsTouch';
@@ -18,23 +23,18 @@ import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 
 
-const IDLE_MESSAGES = [
-  'Bạn cần hỗ trợ gì không?',
-  'Mình có thể giúp gì cho bạn?',
-  'Chào bạn! Hỏi mình nhé',
-  'Có gì mình có thể giúp?',
-];
-const IDLE_MESSAGES_EN = ['Need any help?', 'How can I help?', 'Hi! Ask me anything', 'Anything I can help with?'];
+/** Bạn ở làng pixel thỉnh thoảng ghé chơi cạnh robot. Công tắc ở ban/lichKhach.ts; tắt thì không tải gì. */
+const KhachGhe = dynamic(() => import('@/components/cuongmini/ban/KhachGhe').catch(() => ({ default: () => null })), { ssr: false });
 
 /** Chữ của nút nổi (07/12/2026 — trước đây cứng tiếng Việt cả ở giao diện EN). */
 const CHU_FAB = {
   vi: {
-    moLai: 'Hiện lại CuongMini', khuya: 'Khuya rồi, nghỉ sớm mai học tiếp nhé', ruHoc: 'Mấy hôm chưa học rồi, mình học một bài nhé?',
+    moLai: 'Hiện lại CuongMini',
     moHoc: 'Mở CuongMini — gia sư bài học (phím A)', hoiHoc: 'Hỏi CuongMini về bài này (phím A)',
     mo: 'Mở trợ lý CuongMini', troLy: 'Trợ lý CuongMini',
   },
   en: {
-    moLai: 'Show CuongMini again', khuya: 'It is late. Rest now and continue tomorrow.', ruHoc: 'It has been a few days. Shall we do one lesson?',
+    moLai: 'Show CuongMini again',
     moHoc: 'Open CuongMini — lesson tutor (key A)', hoiHoc: 'Ask CuongMini about this lesson (key A)',
     mo: 'Open the CuongMini assistant', troLy: 'CuongMini assistant',
   },
@@ -42,8 +42,6 @@ const CHU_FAB = {
 
 /** Trang mà trên màn cảm ứng robot sẽ che ô nhập, trình soạn, bàn chơi hoặc nút chính ở đáy. */
 const DT_CHE = /^\/(?:messages|voice|voice-mini|interview|vo|xuong-remix|music|checkout|cart|cv|simulation|(?:maker|net|cpu|os|dev)-lab)(?:\/|$)|^\/games\/.|^\/code-lab\/[^/]+\/[^/]+|\/(?:tro-choi|viet-chu)(?:\/|$)|^\/exam\/(?:phong|mo-phong|attempt)\//;
-const NGAY = 86_400_000; const docSo = (k: string) => { try { return Number(localStorage.getItem(k)) || 0; } catch { return Date.now(); } }; const ghiSo = (k: string) => { try { localStorage.setItem(k, String(Date.now())); } catch { /* chế độ riêng tư */ } };
-
 export default function FloatingAIAssistant() {
  // /creator is a full-screen workspace with its own topbar
  // and editor chrome. The floating AI bubble would cover
@@ -57,7 +55,6 @@ export default function FloatingAIAssistant() {
  const isLanding = pathname === '/';
  const { locale } = useTranslation();
  const chu = CHU_FAB[locale === 'en' ? 'en' : 'vi'];
- const idleMessages = locale === 'en' ? IDLE_MESSAGES_EN : IDLE_MESSAGES;
  // On MOBILE, show the AI bubble only on the home feed ('/') — on every other
  // page it covered content/action buttons (user request 2026-07-09). Desktop
  // is unaffected. Uses matchMedia (a plain call, not a hook) so the value is
@@ -124,15 +121,11 @@ export default function FloatingAIAssistant() {
  const reduceAnim = useReduceAnimations();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [showTooltip, setShowTooltip] = useState(false);
-  const [tooltipMessage, setTooltipMessage] = useState('');
   const [hover, setHover] = useState(false);
   /** Vừa bấm ⇒ CuongMini nhảy tưng một nhịp. */
   const [vuaBam, setVuaBam] = useState(false);
   /** Mờ dần khi xuất hiện — CHỈ lần đầu trong một lần tải trang (xem chú thích ở JSX). */
   const [lanDau, setLanDau] = useState(() => { const l = !daHienLanDau; daHienLanDau = true; return l; });
-  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const tooltipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   /** Câu trả lời đã có chữ chưa: chưa thì nghĩ, có rồi thì viết. Chỉ là một cờ nên chữ chảy về không vẽ lại nút. */
   const coChu = useChatStore((s) => { const ds = s.messages.__modal__; const c = ds?.[ds.length - 1]; return c?.role === 'assistant' && !!c.content; });
@@ -155,74 +148,19 @@ export default function FloatingAIAssistant() {
   useEffect(() => { datBan(isOpen || isStreaming || vuaBam); return () => datBan(false); }, [isOpen, isStreaming, vuaBam, datBan]);
 
   const nhacChay = useMusicStore((s) => s.isPlaying); useEffect(() => { datNhac(nhacChay); }, [nhacChay]);
-  /* Nhắc nhẹ, mỗi loại một lần một ngày: sau 23 giờ thì nhắc nghỉ; từng học mà ba ngày rồi chưa quay lại thì rủ học. Không nhắc giữa bài học. */
-  useEffect(() => {
-    if (laTrangHoc) { ghiSo('cm.hocCuoi'); return undefined; } if (hidden || isOpen || isLanding) return undefined; let b = 0;
-    const a = window.setTimeout(() => {
-      const nay = Date.now(); const hoc = docSo('cm.hocCuoi'); const viec = laKhuya() && nay - docSo('cm.nhacKhuya') > NGAY / 2 ? 'khuya' : hoc && nay - hoc > 3 * NGAY && nay - docSo('cm.nhacHoc') > NGAY ? 'ruHoc' : null;
-      if (!viec || document.hidden) return; ghiSo(viec === 'khuya' ? 'cm.nhacKhuya' : 'cm.nhacHoc'); dien(viec); setTooltipMessage(chu[viec]); setShowTooltip(true); b = window.setTimeout(() => setShowTooltip(false), 7000);
-    }, 25_000);
-    return () => { window.clearTimeout(a); window.clearTimeout(b); };
-  }, [laTrangHoc, hidden, isOpen, isLanding, chu]);
-
-  const scheduleTooltip = useCallback(() => {
-    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-    if (tooltipTimerRef.current) clearTimeout(tooltipTimerRef.current);
-    setShowTooltip(false);
-    if (typeof document !== 'undefined' && document.documentElement.classList.contains('ui-v2')) {
-      return;
-    }
-
-    idleTimerRef.current = setTimeout(() => {
-      const msg = idleMessages[Math.floor(Math.random() * idleMessages.length)];
-      setTooltipMessage(msg);
-      setShowTooltip(true);
-      tooltipTimerRef.current = setTimeout(() => setShowTooltip(false), 5000);
-    }, 6000 + Math.random() * 2000);
-  }, [idleMessages]);
-
-  useEffect(() => {
-    // On routes where the bubble is hidden, don't schedule idle tooltips —
-    // otherwise a pending tooltip could flash the instant we navigate back to
-    // a visible route. (The hook itself still runs; only its body is gated.)
-    // Trang học: KHÔNG hiện câu mời ngẫu nhiên — người học đang xem video, một bong bóng bật lên mỗi 6–8 s là đúng thứ
-    // "hiện rồi biến" làm phiền nhất.
-    if (hidden || isLanding || isOpen || laTrangHoc) {
-      setShowTooltip(false);
-      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-      if (tooltipTimerRef.current) clearTimeout(tooltipTimerRef.current);
-      return;
-    }
-    scheduleTooltip();
-    return () => {
-      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-      if (tooltipTimerRef.current) clearTimeout(tooltipTimerRef.current);
-    };
-  }, [hidden, isLanding, isOpen, laTrangHoc, scheduleTooltip]);
-
-  const handleMouseEnter = () => {
-    setHover(true);
-    if (!isOpen) {
-      setShowTooltip(false);
-      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-      if (tooltipTimerRef.current) clearTimeout(tooltipTimerRef.current);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    setHover(false);
-    if (!isOpen && !laTrangHoc) scheduleTooltip();
-  };
+  /* Hỏi xong thì ừm nghĩ, có chữ đầu tiên thì à ra. Cách nhau thưa, luật ở tieng/boTieng.ts. */
+  const dangHoi = isStreaming && !coChu; const daHoi = useRef(false);
+  useEffect(() => { if (dangHoi) { daHoi.current = true; phatTieng('dangNghi'); } else if (daHoi.current) { daHoi.current = false; if (isStreaming) phatTieng('nghiRa'); } }, [dangHoi, isStreaming]);
 
   const handleOpen = () => {
+    phatTieng('chao');
     setIsOpen(true);
-    setShowTooltip(false);
     setVuaBam(true);
     window.setTimeout(() => setVuaBam(false), 950);
   };
 
   /* Bấm robot ở chỗ đứng của trang chủ ⇒ mở khung. */
-  const moLan = useNutNoiStore((s) => s.moLan); const daMoLan = useRef(moLan); const choTrang = useNutNoiStore((s) => s.choTrang) && (isLanding || pathname === '/language');
+  const moLan = useNutNoiStore((s) => s.moLan); const daMoLan = useRef(moLan); const choTrang = useNutNoiStore((s) => s.manDay > 0 || s.coCanh || (s.choTrang && !s.coSan && (isLanding || pathname === '/language'))); // cảnh theo mùa thì nhường ở mọi trang
   useEffect(() => { if (moLan === daMoLan.current) return; daMoLan.current = moLan; setIsOpen(true); }, [moLan]);
 
   /* "Hỏi phần này" / "Hỏi slide này" / phím tắt ⇒ mở khung (ChatModal tự chuyển về chế độ gia sư). */
@@ -231,7 +169,7 @@ export default function FloatingAIAssistant() {
   useEffect(() => {
     if (moYeuCau === daThayYeuCau.current) return;
     daThayYeuCau.current = moYeuCau;
-    if (sanSang) { setIsOpen(true); setShowTooltip(false); }
+    if (sanSang) setIsOpen(true);
   }, [moYeuCau, sanSang]);
 
   /* "Hỏi CuongMini" từ trang khác (Từ điển lệnh…) ⇒ mở khung; ChatModal tự điền câu hỏi vào ô nhập. */
@@ -240,7 +178,7 @@ export default function FloatingAIAssistant() {
   useEffect(() => {
     if (lanHoiNgoai === daThayHoiNgoai.current) return;
     daThayHoiNgoai.current = lanHoiNgoai;
-    if (sanSang) { setIsOpen(true); setShowTooltip(false); }
+    if (sanSang) setIsOpen(true);
   }, [lanHoiNgoai, sanSang]);
 
   // Note: the messaging widget sits above the AI robot (bottom-24 vs
@@ -249,7 +187,6 @@ export default function FloatingAIAssistant() {
   const handleClose = () => {
     if (document.activeElement?.closest('[data-cm-chat]')) document.querySelector<HTMLElement>('.cmr-fab')?.focus({ preventScroll: true });
     setIsOpen(false);
-    if (!isLanding && !laTrangHoc) scheduleTooltip();
   };
 
   useLopHtml('co-robot', !hidden);
@@ -279,35 +216,13 @@ export default function FloatingAIAssistant() {
         /* Chỗ đứng ở trang chủ đang thấy ⇒ ẩn chứ không gỡ: dựng lại cả robot giữa lúc cuộn làm khựng khung hình. */
         style={{ ['--music-offset' as string]: musicActive ? '84px' : '0px', display: choTrang ? 'none' : undefined } as React.CSSProperties}
       >
-        {/* Tooltip bubble */}
-        <AnimatePresence>
-          {showTooltip && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, y: 10, x: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 10, x: 10 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-              // pointer-events-none: the bubble is purely decorative — with
-              // default pointer events it silently swallowed clicks meant
-              // for UI underneath (e.g. the admin exp-hub modal's Tạo/Lưu
-              // buttons, 2026-07-06).
-              className="ai-fab-bubble pointer-events-none absolute bottom-full right-0 mb-3 whitespace-nowrap"
-            >
-              <div className="relative bg-darkcard border border-neon-violet/30 rounded-2xl px-4 py-2.5 shadow-2xl shadow-neon-violet/10">
-                <div className="absolute -bottom-2 right-6 w-4 h-4 bg-darkcard border-r border-b border-neon-violet/30 transform rotate-45" />
-                <p className="text-sm text-text-secondary relative z-10">{tooltipMessage}</p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         <div className="group/rb relative flex flex-col items-end">
           {/* Không có nút X cạnh robot: bấm nhầm là mất (24/12/2026). Ẩn ở menu "⋯" của khung hoặc Cài đặt → Giao diện. */}
           <button
             type="button"
             onClick={handleOpen}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
+            onMouseEnter={() => setHover(true)}
+            onMouseLeave={() => setHover(false)}
             onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setHover(true); }}
             onBlur={() => setHover(false)}
             className="cmr-fab relative flex h-20 w-20 cursor-pointer items-center justify-center rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet"
@@ -317,9 +232,14 @@ export default function FloatingAIAssistant() {
             {/* Khung chat đang mở: đầu khung đã có CuongMini, con trên nút đứng yên. */}
             <CuongMiniRobot mood={isOpen ? 'thuong' : mood} tinh={isOpen && !vuaBam} size={66} hover={hover && !reduceAnim && !isOpen} chopMat={!reduceAnim} />
           </button>
-
+          {!isOpen && <NutLoa en={locale === 'en'} />}
         </div>
       </div>
+
+      {/* Thỉnh thoảng nói một câu trên đầu: theo giờ, ngày lễ, trang đang mở. Kho câu và luật ở cuongmini/loiNhan. */}
+      <CanhLoiNhan duong={pathname || '/'} banChat={isOpen || isStreaming} />
+
+      {KHACH_GHE_BAT && <KhachGhe duong={pathname || '/'} />}
 
       {/* Chat Modal */}
       <AnimatePresence>

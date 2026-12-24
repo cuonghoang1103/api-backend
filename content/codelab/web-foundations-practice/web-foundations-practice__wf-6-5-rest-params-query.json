@@ -719,7 +719,7 @@
       "examplesJson": [
         {
           "input": "route(R, \"GET\", \"/api/products/3?fields=name\")",
-          "output": "{ status: 200, name: \"readProduct\", params: { id: \"3\" }, query: { fields: \"name\" } }",
+          "output": "{ status: 200, name: \"read\", params: { id: \"3\" }, query: { fields: \"name\" } }",
           "explanation": "Express gọi đúng handler với req.params và req.query."
         }
       ],

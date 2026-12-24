@@ -17,11 +17,10 @@ async function coCsdl(): Promise<boolean> {
   } catch { return false; }
 }
 const tag = randomBytes(4).toString('hex');
-let courseId = 0; const userIds: number[] = []; let roleMoi: number | null = null;
+let courseId = 0; const userIds: number[] = [];
 after(async () => {
   if (courseId) await prisma.course.delete({ where: { id: courseId } }).catch(() => {});
   if (userIds.length) await prisma.user.deleteMany({ where: { id: { in: userIds } } }).catch(() => {});
-  if (roleMoi) await prisma.role.delete({ where: { id: roleMoi } }).catch(() => {});
   await prisma.$disconnect().catch(() => {});
 });
 
@@ -32,8 +31,8 @@ test('gia sư chỉ có đáp án khi máy chủ xác nhận đã nộp', async 
     userIds.push(u.id); return u.id;
   };
   const [hoc, khac, thay, admin] = [await nguoi('hoc'), await nguoi('khac'), await nguoi('thay'), await nguoi('admin')];
-  let vai = await prisma.role.findFirst({ where: { name: { in: ['ROLE_ADMIN', 'ADMIN'] } } });
-  if (!vai) { vai = await prisma.role.create({ data: { name: 'ROLE_ADMIN' } }); roleMoi = vai.id; }
+  // Vai trò dùng chung cho mọi tệp test chạy song song trên một CSDL ⇒ tạo nếu thiếu và KHÔNG xoá.
+  const vai = await prisma.role.upsert({ where: { name: 'ROLE_ADMIN' }, update: {}, create: { name: 'ROLE_ADMIN' } });
   await prisma.userRole.create({ data: { userId: admin, roleId: vai.id } });
 
   const c = await prisma.course.create({ data: { title: `Khoá ${tag}`, slug: `nq-${tag}`, instructorId: thay } });

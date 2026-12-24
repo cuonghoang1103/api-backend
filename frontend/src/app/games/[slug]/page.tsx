@@ -25,17 +25,18 @@ const SITE_URL = 'https://cuongthai.com';
 
 interface PageProps { params: { slug: string } }
 
-const getGame = cache(async (slug: string, cookie: string): Promise<GameDto | null> => {
+const getGame = cache(async (slug: string, cookie: string): Promise<GameDto | null | 'loi'> => {
   try {
     const res = await fetch(
       `${getServerApiBaseUrl()}/api/v1/games/by-slug/${encodeURIComponent(slug)}`,
       { headers: { accept: 'application/json', cookie }, cache: 'no-store' },
     );
-    if (!res.ok) return null;
+    // Chỉ 404 đúng nghĩa mới là "không có". Máy chủ dữ liệu lỗi tạm mà báo 404 / noindex thì Google gỡ trang thật (WEB-59).
+    if (!res.ok) return res.status === 404 ? null : 'loi';
     const json = await res.json();
     return (json?.data as GameDto) ?? null;
   } catch {
-    return null;
+    return 'loi';
   }
 });
 
@@ -55,14 +56,14 @@ async function getRelated(id: number): Promise<GameDto[]> {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const game = await getGame(params.slug, headers().get('cookie') ?? '');
-  if (!game) return { title: 'Game | Playground | CuongThai' };
+  if (!game || game === 'loi') return { title: 'Game | Playground' };
 
   const url = `${SITE_URL}/games/${params.slug}`;
   const description = (game.description || '').slice(0, 200);
   const image = game.coverImage || undefined;
 
   return {
-    title: `${game.title} — Playground | CuongThai`,
+    title: `${game.title} — Playground`,
     description,
     keywords: game.tags?.length ? game.tags : undefined,
     alternates: { canonical: url },
@@ -80,12 +81,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: image ? [image] : undefined,
     },
     // Drafts are admin-previewable but must never be indexed.
-    robots: game.status === 'DRAFT' ? { index: false, follow: false } : undefined,
+    robots: game.status === 'DRAFT' ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 
 export default async function GameDetailPage({ params }: PageProps) {
   const game = await getGame(params.slug, headers().get('cookie') ?? '');
+  if (game === 'loi') throw new Error('Máy chủ dữ liệu chưa trả lời, thử lại sau ít giây');
   if (!game) notFound();
 
   const related = await getRelated(game.id);

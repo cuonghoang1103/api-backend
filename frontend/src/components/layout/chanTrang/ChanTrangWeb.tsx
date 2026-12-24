@@ -220,8 +220,8 @@ export default function ChanTrangWeb() {
       tieuDe: c.nhom.ketNoi,
       ds: [
         { href: 'https://github.com/cuonghoang1103', nhan: 'GitHub', ngoai: true },
-        { href: 'https://www.linkedin.com/in/cuong-hoang-843a37258/', nhan: 'LinkedIn', ngoai: true },
-        { href: 'https://www.facebook.com/share/1NUdMmmmcW/?mibextid=wwXIfr', nhan: 'Facebook', ngoai: true },
+        { href: 'https://www.linkedin.com/in/cuonghoang-dev/', nhan: 'LinkedIn', ngoai: true },
+        { href: 'https://www.facebook.com/CuongThaiswit/', nhan: 'Facebook', ngoai: true },
         { href: 'https://x.com/Hncuong311', nhan: 'X', ngoai: true },
       ],
     },

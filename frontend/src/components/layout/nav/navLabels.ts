@@ -48,6 +48,7 @@ const UI = {
     account: 'Account',
     theme: { dark: 'Switch to dark theme', light: 'Switch to light theme' },
     themeShort: { dark: 'Dark', light: 'Light' },
+    season: 'Seasons and holidays', seasonShort: 'Theme',
     language: 'Tiếng Việt',
     languageShort: 'VI',
     languageAria: 'Chuyển sang tiếng Việt',
@@ -88,6 +89,7 @@ const UI = {
     account: 'Tài khoản',
     theme: { dark: 'Chuyển sang giao diện tối', light: 'Chuyển sang giao diện sáng' },
     themeShort: { dark: 'Tối', light: 'Sáng' },
+    season: 'Chủ đề mùa và lễ', seasonShort: 'Chủ đề',
     language: 'English',
     languageShort: 'EN',
     languageAria: 'Switch to English',
@@ -124,7 +126,7 @@ export const CONTACT = {
   phone: '+84399360938',
   zalo: 'https://zalo.me/0399360938',
   email: 'cuongthaihnhe176322@gmail.com',
-  facebook: 'https://www.facebook.com/CuongHoangswit/',
+  facebook: 'https://www.facebook.com/CuongThaiswit/',
 } as const;
 
 /** Global ⌘K palette: these pages own ⌘K themselves, so the global one steps aside. */

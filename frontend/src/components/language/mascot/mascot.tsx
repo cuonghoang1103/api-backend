@@ -1,26 +1,16 @@
 'use client';
 /**
- * My Language — the mascot itself: one PNG, animated by mood.
+ * My Language: CuongMini ở các trang luyện, câu khen và tiếng chíp nhỏ.
  *
- * The art is flat 2D (Level 1 — no rigging), so all the life comes from
- * transforms on the whole image: a breathing idle, a bouncy cheer, a droop when
- * sad. Transform-only animation stays on the compositor and never reflows the
- * page around it.
- *
- * The cast, the dialogue and the casting rules live in lib/mascotData.ts. Sound
- * lives HERE because it is a browser side-effect, not data: a tiny WebAudio
- * synth, since the CSP blocks external hosts and shipping audio files for a
- * chirp is not worth the bytes.
- *
- * NOTE the filename is lowercase `mascot.tsx`, not `Mascot.tsx`: macOS is
- * case-insensitive but the Linux Docker build is not, so a rename that looks
- * like a no-op locally breaks the image.
+ * Tiếng chíp để ở đây vì là việc của trình duyệt: một bộ tổng hợp Web Audio tí xíu, không đáng tải tệp.
+ * Tệp tên chữ thường `mascot.tsx`: macOS không phân biệt hoa thường nhưng Docker trên Linux thì có.
  */
-import { motion, useReducedMotion, AnimatePresence, type TargetAndTransition } from 'framer-motion';
-import { getMascotImage, mascotName, type Emotion, type MascotId } from '@/lib/mascotData';
+import CuongMiniRobot, { type CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
+import type { ViecRobot } from '@/components/cuongmini/dang';
+import { datTiengTat, tiengDangTat } from '@/components/cuongmini/tieng/useTiengRobot';
+import type { Emotion } from '@/lib/mascotData';
 
-export type { Emotion, MascotId };
-export { mascotName };
+export type { Emotion };
 
 // ─── Cute synth voice ────────────────────────────────────────────
 let ctx: AudioContext | null = null;
@@ -34,10 +24,10 @@ function audio(): AudioContext | null {
 }
 
 export function mascotMuted(): boolean {
-  return typeof window !== 'undefined' && window.localStorage.getItem('langMascotMute') === '1';
+  return typeof window !== 'undefined' && tiengDangTat();
 }
 export function setMascotMuted(m: boolean): void {
-  window.localStorage.setItem('langMascotMute', m ? '1' : '0');
+  datTiengTat(m);
 }
 
 /** One soft chirp: quick attack, exponential decay — reads as "cute", not "alarm". */
@@ -89,7 +79,7 @@ export function playMascotSound(kind: 'praise' | 'cheer' | 'sad' | 'wow' | 'hell
   }
 }
 
-// ─── Free-text praise (separate from mascotData's per-mascot lines) ──
+// ─── Câu khen, câu động viên sau mỗi câu trả lời ──
 const PRAISES_VI = [
   'Tuyệt vời! 🎉', 'Giỏi quá đi!', 'Chuẩn không cần chỉnh!', 'Đỉnh thật đấy!',
   'Yeahhh, đúng rồi!', 'Xuất sắc luôn!', 'Bạn học nhanh ghê!', 'Quá là siêu!',
@@ -114,91 +104,9 @@ export function comfortPhrase(nn: 'vi' | 'en' = 'vi'): string {
   return COMFORTS[Math.floor(Math.random() * COMFORTS.length)];
 }
 
-// ─── Motion ──────────────────────────────────────────────────────
-const MOTION: Record<Emotion, TargetAndTransition> = {
-  // Breathing. Never settles, so a page with a mascot on it never looks frozen.
-  happy: {
-    y: [0, -4, 0],
-    scale: [1, 1.03, 1],
-    transition: { duration: 2.8, repeat: Infinity, ease: 'easeInOut' },
-  },
-  // Bounces a few times then holds — an endless jump is exhausting to sit next to.
-  cheer: {
-    y: [0, -14, 0, -9, 0],
-    rotate: [0, -4, 4, -2, 0],
-    transition: { duration: 0.9, repeat: 2, ease: 'easeOut' },
-  },
-  think: {
-    y: [0, -3, 0],
-    rotate: [0, -2, 0, 2, 0],
-    transition: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
-  },
-  // Heavier easing and a tilt: it reads as deflating, not bouncing down.
-  sad: {
-    y: [0, 4],
-    rotate: [0, -5],
-    transition: { duration: 0.8, ease: 'easeIn' },
-  },
-  wow: {
-    scale: [1, 1.16, 0.98, 1.06, 1],
-    transition: { duration: 0.6, ease: 'easeOut' },
-  },
-};
+// ─── CuongMini theo nét mặt ──────────────────────────────────────
+const DIEN: Record<Emotion, { mood?: CamXucCuongMini; viecEp?: ViecRobot }> = { happy: {}, cheer: { mood: 'mung' }, think: { mood: 'nghi' }, sad: { mood: 'lo' }, wow: { viecEp: 'ngacNhien' } };
 
-export function Mascot({
-  character,
-  emotion = 'happy',
-  size = 160,
-  className = '',
-}: {
-  character: MascotId;
-  emotion?: Emotion;
-  size?: number;
-  className?: string;
-}) {
-  const reduce = useReducedMotion();
-
-  return (
-    <div className={`relative shrink-0 ${className}`} style={{ width: size, height: size }}>
-      <motion.img
-        // Remount on a new emotion so a one-shot (cheer, wow) replays instead of
-        // being skipped because framer sees the same element mid-animation.
-        key={`${character}-${emotion}`}
-        src={getMascotImage(character, emotion)}
-        alt=""
-        aria-hidden
-        draggable={false}
-        width={size}
-        height={size}
-        animate={reduce ? undefined : MOTION[emotion]}
-        // width/height are set above so the box is reserved before the PNG
-        // loads — an animated transform on an unsized img shifts the layout.
-        className="h-full w-full select-none object-contain"
-        style={{ transformOrigin: 'center bottom' }}
-      />
-
-      {/* Sparkles on a big cheer. Deliberately NO "Zzz" overlay for grumpy:
-          grumpy.png already has them drawn in, and a second set would double up. */}
-      <AnimatePresence>
-        {emotion === 'cheer' && !reduce &&
-          [0, 1, 2, 3, 4].map((i) => (
-            <motion.span
-              key={i}
-              className="pointer-events-none absolute left-1/2 top-1/2 text-sm"
-              initial={{ x: 0, y: 0, opacity: 1, scale: 0.6 }}
-              animate={{
-                x: Math.cos((i / 5) * Math.PI * 2) * size * 0.55,
-                y: Math.sin((i / 5) * Math.PI * 2) * size * 0.5 - 8,
-                opacity: 0,
-                scale: 1.15,
-              }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-            >
-              {['✨', '⭐', '🎉', '💫', '⚡'][i]}
-            </motion.span>
-          ))}
-      </AnimatePresence>
-    </div>
-  );
+export function Mascot({ emotion = 'happy', size = 160, className = '' }: { emotion?: Emotion; size?: number; className?: string }) {
+  return <CuongMiniRobot size={size} {...DIEN[emotion]} choi={emotion === 'happy' && size >= 60} className={`shrink-0 ${className}`} />;
 }

@@ -25,7 +25,6 @@ import {
   goiDuocModel,
   LLM_PURPOSES,
   modelFor,
-  RAMBO_PURPOSES_CO_DINH,
   ramboDangNghi,
 } from './gateway.js';
 
@@ -168,13 +167,9 @@ test('10/11/2026: gwai BẬT mặc định ⇒ việc Claude đi gwai, việc gp
   }
 });
 
-test('Phòng Lab đi cổng rambo (khi BẬT lại), và KHÔNG lùi sang modelapi khi cầu dao mở', () => {
-  // ⚠️ Vì sao phép kiểm này tồn tại. `lab_room` là việc DUY NHẤT của Phòng Lab
-  // gọi model, và modelapi KHÔNG phục vụ được model Claude nào (đo thật
-  // 20/08: liệt kê đủ 6 cái, gọi thì 500/503/hết giờ). Gỡ `lab_room` khỏi
-  // `RAMBO_PURPOSES_CO_DINH` thì mã vẫn biên dịch, `tsc` vẫn xanh, và hỏng chỉ
-  // lộ ra vào đúng lúc rambo nghỉ một lát: cả Phòng Lab trả lời TRỐNG, không
-  // câu lỗi nào nhắc tới "model" hay "cổng".
+test('Phòng Lab đi gwai, cầu dao mở thì sang modelapi như mọi việc khác', () => {
+  // 24/12/2026: trước đó `lab_room` và `exam_tutor` bị giữ ở cổng đang hỏng (hồi 08/2026 modelapi không có model nào làm được), nên
+  // gwai hết tiền là Phòng Lab báo lỗi. Nay modelapi có gpt-6-sol.
   //
   // Phép kiểm TỰ DỰNG môi trường, không mượn `.env` — bài học của phép kiểm
   // khoá GPT ngay bên trên: xanh ở máy nhà nhờ khoá thật, đỏ trên CI vì không
@@ -185,11 +180,13 @@ test('Phòng Lab đi cổng rambo (khi BẬT lại), và KHÔNG lùi sang modela
     'LLM_LOCAL_BASE_URL',
     'LLM_LOCAL_API_KEY',
     'RAMBO_BAT',
+    'LLM_GATEWAY_API_KEY_GPT',
   ].map((t) => [t, process.env[t]] as const);
   delete process.env.LLM_LOCAL_BASE_URL;
   delete process.env.LLM_LOCAL_API_KEY;
   /* 18/10/2026: rambo TẮT mặc định — phép kiểm này kiểm đường rambo nên BẬT nó bằng env. */
   process.env.RAMBO_BAT = '1';
+  process.env.LLM_GATEWAY_API_KEY_GPT = 'sk-gia-lap-gpt';
   process.env.AGENT_GATEWAY_BASE_URL = 'https://1gw.gwai.cloud';
   process.env.AGENT_GATEWAY_API_KEY = 'sk-gia-lap-gwai';
   try {
@@ -206,25 +203,15 @@ test('Phòng Lab đi cổng rambo (khi BẬT lại), và KHÔNG lùi sang modela
     baoRamboHong();
     try {
       assert.ok(ramboDangNghi(), 'cầu dao đáng lẽ đang mở — phép kiểm dưới vô nghĩa');
-      assert.equal(
-        endpointFor('lab_room').label,
-        'cong-agent',
-        'lab_room lùi sang modelapi, nơi không có model Claude nào gọi được',
-      );
-      // KIỂM BỘ KIỂM: một việc KHÔNG cố định thì PHẢI lùi. Thiếu dòng này thì
-      // dòng trên vẫn xanh cả khi cầu dao mất tác dụng hoàn toàn.
-      assert.notEqual(
-        endpointFor('chat_pro').label,
-        'cong-agent',
-        'cầu dao không có tác dụng ⇒ khẳng định phía trên không chứng minh gì',
-      );
+      for (const v of ['lab_room', 'exam_tutor', 'chat_pro', 'course_tutor'] as const) {
+        assert.equal(endpointFor(v).label, 'cong', `${v} vẫn bị giữ ở cổng đang hỏng`);
+        assert.equal(modelFor(v), 'gpt-6-sol');
+      }
     } finally {
       baoRamboOk();
     }
 
-    // Cuối cùng: `lab_room` không được lọt vào `VIEC_CHI_OPENAI` — nằm trong đó
-    // thì nó không bao giờ tới rambo, dù `RAMBO_PURPOSES_CO_DINH` có nó.
-    assert.ok(RAMBO_PURPOSES_CO_DINH.has('lab_room'));
+    assert.equal(endpointFor('lab_room').label, 'cong-agent', 'cầu dao đóng thì về lại gwai');
   } finally {
     for (const [t, gt] of luu) {
       if (gt === undefined) delete process.env[t];

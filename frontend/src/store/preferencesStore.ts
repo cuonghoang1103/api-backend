@@ -23,8 +23,10 @@ import { phaiDayCaiDat } from '@/lib/nhipMoTrang';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { SoundKind } from '@/lib/soundStorage';
+import { AM_MAC_DINH, docGiong, GIONG_MAC_DINH, type GiongRobot } from '@/components/cuongmini/tieng/boTieng';
 import { configureSoundSources, invalidateCustomSoundCache, stopAll, applyVolume } from '@/lib/sound';
 import type { PrefNotifyType, ServerPreferences, ServerPreferencesPatch } from '@/lib/api';
+import { dich } from '../lib/dich';
 
 export type { SoundKind };
 export type NotifyType = PrefNotifyType;
@@ -49,28 +51,28 @@ export interface NotifyTypeMeta {
 }
 
 export const NOTIFY_TYPE_META: Record<NotifyType, NotifyTypeMeta> = {
-  NEW_REACTION: { label: 'Cảm xúc bài viết', description: 'Ai đó thả tim / cảm xúc vào bài của bạn', icon: 'Heart' },
-  NEW_COMMENT: { label: 'Bình luận mới', description: 'Ai đó bình luận về bài viết của bạn', icon: 'MessageCircle' },
-  NEW_REPLY: { label: 'Trả lời bình luận', description: 'Ai đó trả lời bình luận của bạn', icon: 'CornerDownRight' },
-  NEW_MENTION: { label: 'Được nhắc tên', description: 'Ai đó nhắc @bạn trong một bình luận', icon: 'AtSign' },
-  NEW_MESSAGE: { label: 'Tin nhắn mới', description: 'Có tin nhắn mới trong hộp thư', icon: 'MessageSquare' },
-  FRIEND_REQUEST: { label: 'Lời mời kết bạn', description: 'Ai đó gửi lời mời kết bạn', icon: 'UserPlus' },
-  FRIEND_ACCEPT: { label: 'Chấp nhận kết bạn', description: 'Lời mời kết bạn của bạn được chấp nhận', icon: 'UserCheck' },
-  NEW_FOLLOW: { label: 'Người theo dõi mới', description: 'Ai đó bắt đầu theo dõi bạn', icon: 'UserPlus' },
-  NOTE_SHARE: { label: 'Chia sẻ ghi chú', description: 'Ai đó chia sẻ một môn ghi chú với bạn', icon: 'FolderOpen' },
-  NOTE_COMMENT: { label: 'Bình luận ghi chú', description: 'Có thảo luận mới trên ghi chú của bạn', icon: 'MessageCircle' },
-  NOTE_REPLY: { label: 'Trả lời ghi chú', description: 'Ai đó trả lời thảo luận ghi chú', icon: 'CornerDownRight' },
-  NOTE_MENTION: { label: 'Được nhắc trong ghi chú', description: 'Ai đó nhắc @bạn trong thảo luận ghi chú', icon: 'AtSign' },
-  HUB_SHARE: { label: 'Chia sẻ tài liệu', description: 'Ai đó chia sẻ thư mục tài liệu với bạn', icon: 'Share2' },
-  NEW_POST: { label: 'Bài viết mới', description: 'Người bạn theo dõi đăng bài mới', icon: 'Send' },
-  ADMIN_ANNOUNCEMENT: { label: 'Thông báo từ Admin', description: 'Admin đăng thông báo mới ở diễn đàn', icon: 'Crown' },
+  NEW_REACTION: { get label() { return dich('Cảm xúc bài viết', 'Reactions to your posts'); }, get description() { return dich('Ai đó thả tim / cảm xúc vào bài của bạn', 'Someone reacts to one of your posts'); }, icon: 'Heart' },
+  NEW_COMMENT: { get label() { return dich('Bình luận mới', 'New comments'); }, get description() { return dich('Ai đó bình luận về bài viết của bạn', 'Someone comments on your post'); }, icon: 'MessageCircle' },
+  NEW_REPLY: { get label() { return dich('Trả lời bình luận', 'Replies to comments'); }, get description() { return dich('Ai đó trả lời bình luận của bạn', 'Someone replies to your comment'); }, icon: 'CornerDownRight' },
+  NEW_MENTION: { get label() { return dich('Được nhắc tên', 'Mentions'); }, get description() { return dich('Ai đó nhắc @bạn trong một bình luận', 'Someone @mentions you in a comment'); }, icon: 'AtSign' },
+  NEW_MESSAGE: { get label() { return dich('Tin nhắn mới', 'New messages'); }, get description() { return dich('Có tin nhắn mới trong hộp thư', 'A new message arrives in your inbox'); }, icon: 'MessageSquare' },
+  FRIEND_REQUEST: { get label() { return dich('Lời mời kết bạn', 'Friend requests'); }, get description() { return dich('Ai đó gửi lời mời kết bạn', 'Someone sends you a friend request'); }, icon: 'UserPlus' },
+  FRIEND_ACCEPT: { get label() { return dich('Chấp nhận kết bạn', 'Friend request accepted'); }, get description() { return dich('Lời mời kết bạn của bạn được chấp nhận', 'Someone accepts your friend request'); }, icon: 'UserCheck' },
+  NEW_FOLLOW: { get label() { return dich('Người theo dõi mới', 'New followers'); }, get description() { return dich('Ai đó bắt đầu theo dõi bạn', 'Someone starts following you'); }, icon: 'UserPlus' },
+  NOTE_SHARE: { get label() { return dich('Chia sẻ ghi chú', 'Shared notes'); }, get description() { return dich('Ai đó chia sẻ một môn ghi chú với bạn', 'Someone shares a notebook with you'); }, icon: 'FolderOpen' },
+  NOTE_COMMENT: { get label() { return dich('Bình luận ghi chú', 'Comments on notes'); }, get description() { return dich('Có thảo luận mới trên ghi chú của bạn', 'There is a new discussion on your note'); }, icon: 'MessageCircle' },
+  NOTE_REPLY: { get label() { return dich('Trả lời ghi chú', 'Replies on notes'); }, get description() { return dich('Ai đó trả lời thảo luận ghi chú', 'Someone replies in a note discussion'); }, icon: 'CornerDownRight' },
+  NOTE_MENTION: { get label() { return dich('Được nhắc trong ghi chú', 'Mentions in notes'); }, get description() { return dich('Ai đó nhắc @bạn trong thảo luận ghi chú', 'Someone @mentions you in a note discussion'); }, icon: 'AtSign' },
+  HUB_SHARE: { get label() { return dich('Chia sẻ tài liệu', 'Shared files'); }, get description() { return dich('Ai đó chia sẻ thư mục tài liệu với bạn', 'Someone shares a folder with you'); }, icon: 'Share2' },
+  NEW_POST: { get label() { return dich('Bài viết mới', 'New posts'); }, get description() { return dich('Người bạn theo dõi đăng bài mới', 'Someone you follow publishes a post'); }, icon: 'Send' },
+  ADMIN_ANNOUNCEMENT: { get label() { return dich('Thông báo từ Admin', 'Admin announcements'); }, get description() { return dich('Admin đăng thông báo mới ở diễn đàn', 'The admin posts a new announcement on the forum'); }, icon: 'Crown' },
   // CT Work (/work) — icon names must exist in ICON_MAP of app/settings/notifications/page.tsx.
   WORK_INVITE: { label: 'CT Work: added to a workspace', description: 'Someone added you to a CT Work workspace', icon: 'UserPlus' },
   WORK_ASSIGN: { label: 'CT Work: issue assigned', description: 'An issue was assigned to you', icon: 'UserCheck' },
   WORK_COMMENT: { label: 'CT Work: new comment', description: 'Someone commented on an issue you follow', icon: 'MessageCircle' },
   WORK_MENTION: { label: 'CT Work: mentioned', description: 'Someone @mentioned you in an issue', icon: 'AtSign' },
   WORK_ALERT: { label: 'CT Work: alerts', description: 'Automation rules and due-date reminders', icon: 'Bell' },
-  GAME_INVITE: { label: 'Lời mời chơi đối kháng', description: 'Bạn bè mời bạn vào phòng cờ / bài khi bạn đang offline', icon: 'UserPlus' },
+  GAME_INVITE: { get label() { return dich('Lời mời chơi đối kháng', 'Game invitations'); }, get description() { return dich('Bạn bè mời bạn vào phòng cờ / bài khi bạn đang offline', 'A friend invites you to a board or card game while you are offline'); }, icon: 'UserPlus' },
 };
 
 export interface SoundKindMeta {
@@ -85,33 +87,33 @@ export interface SoundKindMeta {
 
 export const SOUND_KINDS: Record<SoundKind, SoundKindMeta> = {
   message: {
-    label: 'Tin nhắn mới chưa đọc',
-    description: 'Phát khi có tin nhắn chưa đọc trong chat',
+    get label() { return dich('Tin nhắn mới chưa đọc', 'New unread message'); },
+    get description() { return dich('Phát khi có tin nhắn chưa đọc trong chat', 'Plays when a chat message is waiting for you'); },
     icon: 'MessageCircle',
   },
   notification: {
-    label: 'Có thông báo mới (user thường)',
-    description: 'Phát khi có thông báo mới dành cho mọi user',
+    get label() { return dich('Có thông báo mới (user thường)', 'New notification'); },
+    get description() { return dich('Phát khi có thông báo mới dành cho mọi user', 'Plays for new notifications sent to everyone'); },
     icon: 'Bell',
   },
   'admin-notification': {
-    label: 'Thông báo từ admin (riêng Cuong03dx)',
-    description: 'Phát khi admin đăng bài post / upload tài liệu / khoá học mới',
+    get label() { return dich('Thông báo từ admin (riêng Cuong03dx)', 'Admin announcement (Cuong03dx only)'); },
+    get description() { return dich('Phát khi admin đăng bài post / upload tài liệu / khoá học mới', 'Plays when the admin publishes a post, a file or a new course'); },
     icon: 'Crown',
   },
   login: {
-    label: 'Đăng nhập thành công',
-    description: 'Phát sau khi đăng nhập tài khoản thành công',
+    get label() { return dich('Đăng nhập thành công', 'Logged in'); },
+    get description() { return dich('Phát sau khi đăng nhập tài khoản thành công', 'Plays after you log in'); },
     icon: 'LogIn',
   },
   post: {
-    label: 'Đăng bài post thành công',
-    description: 'Phát sau khi bạn đăng một bài post mới lên feed',
+    get label() { return dich('Đăng bài post thành công', 'Post published'); },
+    get description() { return dich('Phát sau khi bạn đăng một bài post mới lên feed', 'Plays after you publish a post to the feed'); },
     icon: 'Send',
   },
   like: {
-    label: 'Tym bài viết',
-    description: 'Phát khi bạn (hoặc ai đó) tym một bài viết trong feed',
+    get label() { return dich('Tym bài viết', 'Post liked'); },
+    get description() { return dich('Phát khi bạn (hoặc ai đó) tym một bài viết trong feed', 'Plays when you or someone else likes a post on the feed'); },
     icon: 'Heart',
   },
 };
@@ -155,6 +157,12 @@ interface PreferencesState {
   hienTroLy: boolean;
   /** Hiệu ứng khung ảnh + tên của chính mình (Pro, giảng viên, quản trị). Thiếu ⇒ bật; phải có trong bộ lọc của máy chủ. */
   hieuUngTen: boolean;
+  /** Bong bóng lời nhắn trên đầu CuongMini. Mặc định bật; so `!== false` ở chỗ dùng. */
+  loiNhan: boolean;
+  /** Tiếng của CuongMini: bật tắt, giọng nào (components/cuongmini/tieng/boTieng.ts), to nhỏ 0..1. Mặc định bật, giọng Nhật. */
+  tiengRobot: boolean;
+  giongRobot: GiongRobot;
+  amRobot: number;
 
   /** Server sync bookkeeping. Not persisted — recomputed each load. */
   syncStatus: SyncStatus;
@@ -174,6 +182,10 @@ interface PreferencesState {
   setReduceMotion: (v: boolean) => void;
   setHienTroLy: (v: boolean) => void;
   setHieuUngTen: (v: boolean) => void;
+  setLoiNhan: (v: boolean) => void;
+  setTiengRobot: (v: boolean) => void;
+  setGiongRobot: (v: GiongRobot) => void;
+  setAmRobot: (v: number) => void;
   reset: () => void;
 
   /** Pull the account copy and reconcile (newest wins). Called once
@@ -222,6 +234,7 @@ const defaultNotifyTypes = (): Record<NotifyType, boolean> =>
 const PUSH_DEBOUNCE_MS = 900;
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
 let pushInFlight = false;
+const docTatSanh = (): boolean => { try { return window.localStorage.getItem('langMascotMute') === '1'; } catch { return false; } };
 /** Set while pullFromServer() is applying remote values, so the setters
  *  it triggers don't immediately schedule a push back to the server
  *  (which would be a pointless round-trip, and on a slow link a race). */
@@ -250,6 +263,10 @@ export const usePreferencesStore = create<PreferencesState>()(
         reduceMotion: false,
         hienTroLy: true,
         hieuUngTen: true,
+        loiNhan: true,
+        tiengRobot: true,
+        giongRobot: GIONG_MAC_DINH,
+        amRobot: AM_MAC_DINH,
         syncStatus: 'idle' as SyncStatus,
         serverUpdatedAt: null,
         localUpdatedAt: null,
@@ -293,6 +310,22 @@ export const usePreferencesStore = create<PreferencesState>()(
         },
         setHieuUngTen: (v) => {
           set({ hieuUngTen: v });
+          touch();
+        },
+        setLoiNhan: (v) => {
+          set({ loiNhan: v });
+          touch();
+        },
+        setTiengRobot: (v) => {
+          set({ tiengRobot: v });
+          touch();
+        },
+        setGiongRobot: (v) => {
+          set({ giongRobot: v });
+          touch();
+        },
+        setAmRobot: (v) => {
+          set({ amRobot: Math.max(0, Math.min(1, v)) });
           touch();
         },
         setHienTroLy: (v) => {
@@ -371,6 +404,9 @@ export const usePreferencesStore = create<PreferencesState>()(
                  giữ BẬT, đừng để `undefined` ghi đè thành tắt. */
               hienTroLy: remote.ui.hienTroLy !== false,
               hieuUngTen: remote.ui.hieuUngTen !== false,
+              loiNhan: remote.ui.loiNhan !== false,
+              // Máy chủ cũ chưa có mấy khoá này thì giữ lựa chọn trên máy, đừng ghi đè.
+              ...(typeof remote.ui.tiengRobot === 'boolean' ? { tiengRobot: remote.ui.tiengRobot, giongRobot: docGiong(remote.ui.giongRobot), amRobot: remote.ui.amRobot ?? AM_MAC_DINH } : {}),
               serverUpdatedAt: remoteAt,
               localUpdatedAt: remoteAt,
               syncStatus: 'idle',
@@ -415,7 +451,7 @@ export const usePreferencesStore = create<PreferencesState>()(
                   customFileName: s.customFileName,
                 },
                 notify: { types: s.notifyTypes, browserPush: s.browserPush },
-                ui: { reduceMotion: s.reduceMotion, hienTroLy: s.hienTroLy, hieuUngTen: s.hieuUngTen !== false },
+                ui: { reduceMotion: s.reduceMotion, hienTroLy: s.hienTroLy, hieuUngTen: s.hieuUngTen !== false, loiNhan: s.loiNhan !== false, tiengRobot: s.tiengRobot !== false, giongRobot: docGiong(s.giongRobot), amRobot: s.amRobot ?? AM_MAC_DINH },
               };
               const res = await preferencesApi.update({ preferences: patch });
               const updatedAt = res.data?.data?.preferences?.updatedAt ?? null;
@@ -466,10 +502,24 @@ export const usePreferencesStore = create<PreferencesState>()(
         notifyTypes: s.notifyTypes,
         browserPush: s.browserPush,
         reduceMotion: s.reduceMotion,
+        hienTroLy: s.hienTroLy,
         hieuUngTen: s.hieuUngTen,
+        loiNhan: s.loiNhan,
+        tiengRobot: s.tiengRobot,
+        giongRobot: s.giongRobot,
+        amRobot: s.amRobot,
         localUpdatedAt: s.localUpdatedAt,
         serverUpdatedAt: s.serverUpdatedAt,
       }),
+      // Bản lưu trước 24/12/2026 thiếu `hienTroLy` (WEB-58): mốc giờ trên máy bằng mốc máy chủ nên không bao giờ lấy lại lựa chọn đã lưu ở tài khoản.
+      // Gặp bản thiếu khoá thì coi như máy này chưa có mốc giờ, để lần kéo kế tiếp nhận đúng giá trị của máy chủ.
+      merge: (luu, moi) => {
+        const cu = (luu ?? {}) as Partial<PreferencesState>;
+        const thieu = Object.keys(cu).length > 0 && !('hienTroLy' in cu) && Boolean(cu.serverUpdatedAt);
+        // Trước đây nút loa ở sảnh ngoại ngữ nhớ riêng. Ai đã tắt ở đó thì nay cũng là tắt.
+        const daTatSanh = !('tiengRobot' in cu) && docTatSanh();
+        return { ...moi, ...cu, ...(thieu ? { localUpdatedAt: null } : {}), ...(daTatSanh ? { tiengRobot: false } : {}) };
+      },
       // zustand persist v4 fires this after rehydrate. We use it to
       // rewire the sound service getters (the store changed, so the
       // service's closures would otherwise point to the stale

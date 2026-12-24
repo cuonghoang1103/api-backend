@@ -34,6 +34,7 @@ import { AppError } from '../middleware/errorHandler.js';
 import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs, HUY_NOI_BO, tatTranToken } from './interview/llm/index.js';
 import { isProEffective } from './pro.service.js';
 import { logger } from '../utils/logger.js';
+import { baoRamboHong, congAgent, endpointFor } from './llm/gateway.js';
 import { batDauLuot, laAdminMien, uocToken } from './llm/giuCho.js';
 import { postAiAnswerComment, findCachedAiAnswer, khoaDungLai } from './examComment.service.js';
 
@@ -487,7 +488,8 @@ async function goiTutorChinhHang(
 /** Chờ chữ đầu tối đa bao lâu rồi chuyển cổng. */
 const choChuDau = (): number => Number(process.env.EXAM_TUTOR_CHO_CHU_MS) || 40_000;
 
-async function callTutor(
+/** Xuất ra cho test chuỗi cổng (`llm/gwaiHong.test.ts`). */
+export async function callTutor(
   system: string,
   messages: TutorMessage[],
   userId: number,
@@ -497,7 +499,7 @@ async function callTutor(
   signal?: AbortSignal,
   onCho?: (dangCho: boolean) => void,
 ): Promise<{ text: string; biCat?: boolean; thieuKet?: boolean }> {
-  const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void, huy = signal, khiCho = onCho) => llmComplete({
+  const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void, huy = signal, khiCho = onCho, khongLui = false) => llmComplete({
     step: 'generation',
     feature: 'exam',
     purpose,
@@ -512,6 +514,7 @@ async function callTutor(
     onToken: onTok,
     signal: huy,
     onCho: khiCho,
+    khongLui,
   });
 
   // Người dùng tự chọn tay — gọi thẳng, đợi đủ lâu (180s/lượt), không lùi
@@ -529,11 +532,14 @@ async function callTutor(
   // Bỏ cuộc thì phải huỷ hẳn lời gọi: để nó chạy tiếp là một câu hỏi giữ hai làn (và tốn hai lần tiền).
   const boCuoc = new AbortController();
   const ghiNhan = onToken ? (d: string) => { gotDelta = true; onToken(d); } : undefined;
+  const quaGwai = endpointFor('exam_tutor').label === 'cong-agent';
   try {
+    // gwai đang nghỉ (vừa hỏng, hết tiền) ⇒ đi thẳng bậc sau, giữ đúng thứ tự gwai → chính hãng → modelapi.
+    if (!quaGwai && congAgent()) throw new Error('gwai đang nghỉ');
     // Trần 40s chỉ áp cho quãng CHỜ CHỮ ĐẦU. Có chữ rồi thì để nó chảy hết,
     // dù câu trả lời dài tới đâu.
     return await withFirstTokenDeadline(
-      (tok, dangCho) => call('exam_tutor', 60_000, tok, signal ? AbortSignal.any([signal, boCuoc.signal]) : boCuoc.signal, (cho) => { dangCho(cho); onCho?.(cho); }),
+      (tok, dangCho) => call('exam_tutor', 60_000, tok, signal ? AbortSignal.any([signal, boCuoc.signal]) : boCuoc.signal, (cho) => { dangCho(cho); onCho?.(cho); }, true),
       choChuDau(),
       ghiNhan,
     );
@@ -541,6 +547,8 @@ async function callTutor(
     boCuoc.abort(HUY_NOI_BO);
     // Hàng chờ đầy hoặc chờ quá lâu: đổi cổng cũng phải xếp lại đúng hàng đó.
     if (gotDelta || signal?.aborted || (e as { code?: string }).code === 'AI_QUA_NHIEU_LUOT') throw e;
+    // Treo quá hạn chờ chữ đầu cũng là hỏng: không báo thì `chat_max` ngay sau đây lại vào đúng cổng đang treo.
+    if (quaGwai && e instanceof DeadlineError) baoRamboHong({ lyDo: 'quá hạn chờ chữ đầu' });
     logger.warn('exam_tutor: rambo/opus lỗi hoặc quá 40s, thử cổng Claude chính hãng rồi mới tới chat_max', {
       error: e instanceof Error ? e.message : String(e),
       isDeadline: e instanceof DeadlineError,

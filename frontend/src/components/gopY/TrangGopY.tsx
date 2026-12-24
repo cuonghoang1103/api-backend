@@ -15,7 +15,7 @@ import { toast } from 'sonner';
 import { gopYApi, type GopYCuaToi, type LoaiGopY } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import { useLocale } from '@/hooks/useTranslation';
-import RobotAI from '@/components/academy/RobotAI';
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 
 type Loai = Exclude<LoaiGopY, 'RATING'>;
 type Ngon = 'vi' | 'en';
@@ -179,7 +179,7 @@ export default function TrangGopY() {
       {/* ── Đầu trang ── */}
       <section className="relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-gradient-to-br from-indigo-500/10 via-violet-500/10 to-fuchsia-500/10 p-6 sm:p-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-          <RobotAI size={72} className="shrink-0 drop-shadow-lg" />
+          <CuongMiniRobot size={84} className="shrink-0" />
           <div className="min-w-0">
             <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
               {t(L('Góp ý & báo lỗi', 'Feedback & bug reports'))}

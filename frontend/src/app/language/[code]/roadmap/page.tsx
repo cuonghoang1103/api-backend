@@ -40,7 +40,7 @@ import { toast } from 'sonner';
 import { languageApi, type Roadmap, type RoadmapNode } from '@/lib/language-api';
 import type { VocabCategory } from '@/types/language';
 import { MascotRow } from '@/components/language/mascot/MascotScene';
-import { dailyMascot, mascotName } from '@/lib/mascotData';
+import { TEN_LINH_VAT } from '@/lib/mascotData';
 import { SectionShell, EmptyState, ProgressRing, useLangUser } from '@/components/language/primitives';
 import LoTrinhKhoa, { coLoTrinhKhoa } from '@/components/language/roadmap3d/LoTrinhKhoa';
 import { useChu, useTieng } from '@/app/language/chu/chung';
@@ -69,18 +69,14 @@ type NodeStatus = 'done' | 'current' | 'todo';
 /** Today's coach welcomes the learner and nudges them to the next unit. */
 function RoadmapGreeting({ doneCount, total }: { doneCount: number; total: number }) {
   const tx = useChu(CHU_LOP);
-  const nt = useTieng();
-  // Rotates daily so the cast takes turns greeting the learner.
-  const [id, setId] = useState(() => dailyMascot());
-  useEffect(() => { setId(dailyMascot()); }, []);
-  const name = mascotName(id, nt);
+  const name = TEN_LINH_VAT;
   const text =
     doneCount === 0
       ? tx.loiChaoLt(name)
       : doneCount >= total
         ? tx.loiChaoHet(name)
         : tx.loiChaoTiep(name, doneCount, total);
-  return <MascotRow character={id} emotion={doneCount >= total ? 'cheer' : 'happy'} text={text} size={64} className="mb-4" />;
+  return <MascotRow emotion={doneCount >= total ? 'cheer' : 'happy'} text={text} size={64} className="mb-4" />;
 }
 
 export default function RoadmapPage() {

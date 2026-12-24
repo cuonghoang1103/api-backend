@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { projectsApi } from '@/lib/api';
 import type { Project, ProjectListItem, ProjectListKind } from '@/types';
-import { useProjectStore } from '@/store/projectStore';
+import { lienQuan } from '@/lib/duAnLienQuan';
 import ImageCarousel from '@/components/projects/ImageCarousel';
 import MarkdownRenderer from '@/components/projects/MarkdownRenderer';
 import TableOfContents from '@/components/projects/TableOfContents';
@@ -116,7 +116,6 @@ const C = {
 export default function ProjectDetailPage() {
  const params = useParams();
  const router = useRouter();
- const { getProjectBySlug, projects: storeProjects } = useProjectStore();
  const { lang, L, pick } = useProjectLang();
 
  const [project, setProject] = useState<Project | null>(null);
@@ -132,12 +131,6 @@ export default function ProjectDetailPage() {
  if (!slug) return;
  let cancelled = false;
 
- const loadFromStore = (): Project | null => {
- const found = getProjectBySlug(slug);
- if (!found) return null;
- return found;
- };
-
  const loadFromApi = async (): Promise<Project | null> => {
  try {
  const res = await projectsApi.getBySlug(slug);
@@ -149,9 +142,8 @@ export default function ProjectDetailPage() {
 
  (async () => {
  setLoading(true);
- const apiProject = await loadFromApi();
+ const finalProject = await loadFromApi();
  if (cancelled) return;
- const finalProject = apiProject || loadFromStore();
  if (!finalProject) {
  router.push('/projects');
  setLoading(false);
@@ -159,33 +151,17 @@ export default function ProjectDetailPage() {
  }
  setProject(finalProject);
 
- // Prev/next — walk store list, find current index
- const all = storeProjects;
- const idx = all.findIndex((p) => p.slug === slug);
- if (idx >= 0) {
- setPrevProject(idx > 0 ? all[idx - 1] : null);
- setNextProject(idx < all.length - 1 ? all[idx + 1] : null);
- }
-
- // Related — same category first, fall back to same difficulty
- const sameCategory = all
- .filter((p) => p.slug !== slug && p.category && p.category === finalProject.category)
- .slice(0, 3);
- const sameDifficulty = all
- .filter((p) => p.slug !== slug && p.difficulty && p.difficulty === finalProject.difficulty)
- .slice(0, 3);
- const merged: Project[] = [...sameCategory];
- for (const p of sameDifficulty) {
- if (merged.length >= 3) break;
- if (!merged.find((m) => m.slug === p.slug)) merged.push(p);
- }
- setRelatedProjects(merged);
-
  setLoading(false);
+
+ // Liên quan + trước/sau: từ danh sách thật, tải sau khi trang đã hiện. Hỏng thì không có hai khối đó.
+ const ds = await projectsApi.getAll({ gon: 1, size: 100 }).then((x) => (Array.isArray(x.data?.data) ? (x.data.data as Project[]) : [])).catch(() => [] as Project[]);
+ if (cancelled) return;
+ const k = lienQuan(ds, slug, finalProject);
+ setRelatedProjects(k.lienQuan); setPrevProject(k.truoc); setNextProject(k.sau);
  })();
 
  return () => { cancelled = true; };
- }, [slug, getProjectBySlug, storeProjects, router]);
+ }, [slug, router]);
 
  const techs = useMemo(
  () => (Array.isArray(project?.technologies) ? project!.technologies : []),

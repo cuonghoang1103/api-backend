@@ -17,6 +17,11 @@ Cấm ở cả ba: nội dung trái thuần phong mỹ tục, chính trị, tôn
 Đã loại ナースロボ＿タイプＴ (https://www.krnr.top/rules): hợp vai robot nhưng cấm ghép tiếng vào hình do AI tạo và cấm đổi giọng bằng công cụ khác.
 Không quy ước nào ở trên nhắc tới việc chỉnh tiếng; ở đây chỉ thêm hai tiếng tít và chút vang, きりたん dời đều hai nửa cung.
 
-## Tiếng Trung
-Máy nhà chưa có bộ đọc nào dùng được: F5-TTS có trong máy nhưng trọng số chỉ cho phi thương mại (CC BY-NC) và phải nhân bản giọng mẫu; espeak-ng đọc được nhưng tiếng rất máy.
-Dự định dùng Azure (scripts/cuongmini/thu-giong.mjs).
+Đang dùng: 春歌ナナ (chủ web chọn 24/12/2026). Dòng ghi nguồn: `linh-vat-sanh/NguonGiong.tsx`, có ở sảnh (hai phong cách) và trang khoá Dekiru; test giữ.
+
+## Tiếng Trung: Kokoro v1.1-zh, giọng zf_038
+Mô hình ghi Apache-2.0 (https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), dữ liệu giọng Trung do LongMaoData góp. Ghi nguồn "Kokoro-82M (hexgrad), LongMaoData".
+
+## Tiếng cảm thán dùng ở mọi trang (đọc lại 24/12/2026)
+- 春歌ナナ: dùng cho web có thu phí, app, và làm giọng cho nhân vật khác đều được; phải ghi nguồn ở nơi người dùng xem được. Có ở Cài đặt → Giao diện, trang Giới thiệu, sảnh ngoại ngữ, khoá Dekiru.
+- Không để bị hiểu là sản phẩm chính thức của họ. Cho hát để kinh doanh thì phải liên hệ trước.

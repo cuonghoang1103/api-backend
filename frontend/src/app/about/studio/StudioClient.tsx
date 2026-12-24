@@ -231,7 +231,7 @@ export default function StudioClient({ stageCount }: { stageCount: number }) {
                 <a href="https://github.com/cuonghoang1103" target="_blank" rel="noopener noreferrer" className={s.link}>
                   <Github aria-hidden /> GitHub
                 </a>
-                <a href="https://www.linkedin.com/in/cuong-hoang-843a37258/" target="_blank" rel="noopener noreferrer" className={s.link}>
+                <a href="https://www.linkedin.com/in/cuonghoang-dev/" target="_blank" rel="noopener noreferrer" className={s.link}>
                   <Linkedin aria-hidden /> LinkedIn
                 </a>
                 <a href={`mailto:${STUDIO_EMAIL}`} className={s.link}>

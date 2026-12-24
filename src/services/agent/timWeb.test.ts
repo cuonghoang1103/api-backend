@@ -129,7 +129,7 @@ test('lùi tới cổng chính hãng: dùng Haiku + web_search bản CƠ BẢN, 
   assert.equal(ghi.length, 1);
   assert.equal((ghi[0] as any).userId, 42);
   assert.equal((ghi[0] as any).dung.timWeb, 1, 'số lần tìm phải vào sổ để tính $0,01/lần');
-  assert.match(r.content, /Claude web search/);
+  assert.match(r.content, /CuongMini Web Search/);
   assert.match(r.content, /Vite 7\.0 released/);
   assert.match(r.summary, /0\.012 \$/);
   // Nguồn được trích lên đầu.

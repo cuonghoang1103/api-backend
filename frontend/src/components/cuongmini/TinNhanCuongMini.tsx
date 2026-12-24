@@ -20,7 +20,7 @@ const Mot = memo(function Mot({ m, chay }: { m: ChatMessage; chay: boolean }) {
       <span style={{ marginTop: 2 }}><CuongMiniRobot size={30} choi={false} chopMat={false} tinh={!chay} mood={chay ? (m.content ? 'noi' : 'nghi') : 'thuong'} /></span>
       <div className="gsb-tra-loi">
         <div className="gsb-the" aria-busy={chay || undefined}>
-          {chay && !m.content ? <span className="gsb-cho"><DangSoanCau mauNhan="var(--gsb-nhan)" /></span> : <div className="gsb-md"><ChatMarkdown content={gonLienKet(m.content)} renderMath={!chay} />{chay && <span className="gsb-con-tro" />}</div>}
+          {chay && !m.content ? <span className="gsb-cho"><DangSoanCau mauNhan="var(--gsb-nhan)" /></span> : <div className="gsb-md"><ChatMarkdown content={gonLienKet(m.content, en)} renderMath={!chay} />{chay && <span className="gsb-con-tro" />}</div>}
         </div>
         {!chay && m.content && <><TheTraLoi chu={m.content} /><div className="gsb-hanh-dong"><button type="button" onClick={() => void chep()}>{ok ? <Check size={12} /> : <Copy size={12} />} {ok ? (en ? 'Copied' : 'Đã chép') : en ? 'Copy' : 'Chép'}</button></div></>}
       </div>

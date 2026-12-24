@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { it } from 'node:test';
 import { DANG_NGHI, DAY_TAY, KENH, MAT, NguoiDien, SO, TAM_TAY, TAY_DUOI, TAY_TREN, VAI, VAI_GAN, VAI_NHAC, VAI_XA, VUON_TOI_DA, LO_TAY, tamTay, choTay, chuanBi, dangTinh, duongHinh, heVuon, duongTay, khopTay, vuonCua, loXo, mau, vatDi } from './mayDien';
 import type { DongTac, NetMat } from './kieu';
+import { HE_SO, hapNhip, type Nhip } from './nhipMay';
 import { execFileSync } from 'node:child_process';
 import { MA, MAN } from './maLenh';
 import { MAU_LAP_TRINH, VAT_LAP_TRINH } from './vatLapTrinh';
@@ -96,7 +97,7 @@ it('tiếng cảm thán: tên nào khai cũng có trong kho, kêu xong trước 
   const kho = JSON.parse(doc('./tiengNana.json')) as KhoTieng; const net = JSON.parse(doc('./netMat.json')) as Record<string, NetMat>; for (const [k, n] of Object.entries(net)) if (n.tieng) assert.ok(kho[n.tieng], k);
   for (const d of DS) for (const [t, ten] of d.tieng ?? []) { assert.ok(kho[ten]?.length, `${d.ten} ${ten}`); assert.ok(t >= 0.25, `${d.ten}: phải hẹn trước được 0,25 giây`); for (const m of kho[ten]) assert.ok(d.lap || t + m.dai - m.dau < d.dai + 0.2, `${d.ten} ${ten}`); }
   for (const [ten, ds] of Object.entries(kho)) for (const m of ds) { const het = m.bien.length * 0.04; assert.equal(miengLuc(m, m.dau - 0.07).vao, 0, ten); assert.equal(miengLuc(m, het + 0.13).vao, 0, ten); let mo = 0; for (let t = m.dau; t < m.dau + 0.16; t += 0.01) mo = Math.max(mo, miengLuc(m, t).mo * miengLuc(m, t).vao); assert.ok(m.am[0] === 'm' ? mo > 0.08 : mo > 0.25, `${ten} mở chậm ${mo.toFixed(2)}`); assert.ok(het <= m.dai + 0.04, ten); }
-  const c = doc('./DienVien.tsx'); assert.match(c, /coTieng = false/); assert.match(c, /return \(\) => \{ giam\(\); dung\(\); imT\(\);/); /* rời trang là im */
+  const c = doc('./DienVien.tsx'); assert.match(c, /coTieng = false/); assert.match(c, /return \(\) => \{ giam\(\); boCho\(khoaCuon\); dung\(\); imT\(\);/); /* rời trang là im */
 });
 it('đi, chạy không đập cánh, tay không như cao su: hai bàn tay không cùng nhô ra khỏi bóng người rồi cùng thu vào; khuỷu giữ nguyên độ cong; tay chỉ nhanh vừa phải và cùng chu kỳ với chân', () => {
   const di5 = DS.filter((x) => x.toc); assert.ok(di5.length >= 5); for (const d of di5) {
@@ -147,4 +148,9 @@ it('ba lô: đeo sau lưng, có quai nối xuống ba lô, nảy trễ sau thân
     for (let t = b; t < b + C; t += BUOC) { const v = mau(s, t); const [x, y] = choTay('T', v[SO.aT], v[SO.nT]); assert.ok(x + 9 <= 61.5 + v[SO.q] * 13 + 0.6 && y > 118, `${ten} tay gần ở ${x.toFixed(1)}, ${y.toFixed(1)}`); if (ten === 'diBaLoMotTay') continue; const [px] = choTay('P', v[SO.aP], v[SO.nP]); assert.ok(px - 9 >= 106.5 + v[SO.q] * 13 - 4.5, `${ten} tay xa ${px.toFixed(1)}`); }
   }
   const mot = DS.find((x) => x.ten === 'diBaLoMotTay')!; assert.equal(mot.vat!.find((x) => x.ten === 'quai')!.theo, 'T'); const sm = chuanBi(mot); const xs: number[] = []; for (let t = mot.lap![1]; t < 2 * mot.lap![1] - mot.lap![0]; t += BUOC) { const v = mau(sm, t); xs.push(choTay('P', v[SO.aP], v[SO.nP])[0]); } assert.ok(Math.max(...xs) - Math.min(...xs) > 8, 'tay kia phải đung đưa');
+});
+it('máy chậm thì vẽ thưa dần, hết chậm lâu mới dày lại; đang cuộn thì không hẹn giờ nào', () => {
+  const chay = (n: Nhip, lan: number, tre: number, ve = 1) => { for (let i = 0; i < lan; i += 1) n = hapNhip(n, tre, ve); return n; }; const dau: Nhip = { muc: 0, xau: 0, tot: 0 };
+  assert.equal(chay(dau, 500, 6).muc, 0); /* máy khoẻ: không bao giờ hạ */ assert.equal(chay(dau, 5, 40).muc, 1); assert.equal(chay(dau, 15, 40).muc, 3); assert.equal(chay(dau, 2, 200).muc, 1); assert.equal(chay(dau, 5, 5, 9).muc, 1); /* lẻ tẻ một khung trễ thì thôi */ let n = dau; for (let i = 0; i < 300; i += 1) n = hapNhip(n, i % 12 ? 5 : 40, 1); assert.equal(n.muc, 0); let xuong = chay(dau, 15, 40); xuong = chay(xuong, 39, 5); assert.equal(xuong.muc, 3); assert.equal(chay(xuong, 1, 5).muc, 2); assert.equal(chay(xuong, 121, 5).muc, 0); assert.ok(HE_SO.every((x, i) => !i || x > HE_SO[i - 1]));
+  const c = doc('./DienVien.tsx'); assert.match(c, /if \(dangCuon\(\)\) \{ khiNgungCuon\(khoaCuon, chay\); return; \} const nay/); assert.match(c, /boCho\(khoaCuon\)/); assert.doesNotMatch(c, /setTimeout\(lap, 90\)/);
 });

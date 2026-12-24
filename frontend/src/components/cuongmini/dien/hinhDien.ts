@@ -3,7 +3,7 @@
  * khung web trong app dùng chung được. Thân, đầu, mặt giữ đúng từng nét của RobotKhop.tsx và hinhRobot.tsx (có test so từng con số).
  */
 import { MA, MAN, RONG_CHU, conTro, veMan, type MotMa, type TenMan } from './maLenh';
-import { LO_TAY, tamTay, veOngTay, duongOngTay, goiChan, SO, vatDi, gioLap, duongHinh, duongTay, giuNet, khopTay, vuonCua, loXo, nguc, veHinh, veTay, MIENG, type KhopTay } from './mayDien';
+import { loTay, tamTay, veOngTay, duongOngTay, goiChan, SO, vatDi, gioLap, duongHinh, duongTay, giuNet, khopTay, vuonCua, loXo, nguc, veHinh, veTay, MIENG, type KhopTay } from './mayDien';
 import { Dat, NenVe, type M6 } from './nenVe';
 import type { DongTac, HatDien, TenHat, TenNguc, TenVat } from './kieu';
 
@@ -99,7 +99,7 @@ export class HinhDien {
   private hinh10(o: string, v: Float64Array, tu: number) { let c = this.hinhCu.get(o); if (!c) this.hinhCu.set(o, (c = new Float64Array(9).fill(NaN))); let doi = false; for (let i = 0; i < 9; i += 1) if (!(Math.abs(c[i] - v[tu + i]) < 0.004)) doi = true; if (!doi) return; for (let i = 0; i < 9; i += 1) c[i] = v[tu + i]; for (const e of this.o[o]) if (this.nen) { const p = new Path2D(); veHinh(p, v, tu); this.nen.duong(e, p); } else e.setAttribute('d', duongHinh(v, tu)); }
   private tam = { T: new Float64Array(30), P: new Float64Array(30) };
   /** Cánh tay là một ống mềm liền: phần gốc nằm dưới đầu và màn hình ngực, phần từ LO_TAY trở ra nằm trên. */
-  private ong(b: 'T' | 'P', K: KhopTay) { const c = tamTay(K, b, this.tam[b]); if (this.nen) { const p = new Path2D(); veOngTay(p, c, LO_TAY); for (const e of this.o[`t${b}`]) this.nen.duong(e, p); for (const e of this.o[`vt${b}`]) this.nen.duong(e, p); const g = new Path2D(); veOngTay(g, c); for (const e of this.o[`g${b}`]) this.nen.duong(e, g); } else { const d = duongOngTay(c, LO_TAY); for (const e of this.o[`t${b}`]) e.setAttribute('d', d); for (const e of this.o[`vt${b}`]) e.setAttribute('d', d); const g = duongOngTay(c); for (const e of this.o[`g${b}`]) e.setAttribute('d', g); } }
+  private ong(b: 'T' | 'P', K: KhopTay) { const c = tamTay(K, b, this.tam[b]); const lo = loTay(K, b); if (this.nen) { const p = new Path2D(); veOngTay(p, c, lo); for (const e of this.o[`t${b}`]) this.nen.duong(e, p); for (const e of this.o[`vt${b}`]) this.nen.duong(e, p); const g = new Path2D(); veOngTay(g, c); for (const e of this.o[`g${b}`]) this.nen.duong(e, g); } else { const d = duongOngTay(c, lo); for (const e of this.o[`t${b}`]) e.setAttribute('d', d); for (const e of this.o[`vt${b}`]) e.setAttribute('d', d); const g = duongOngTay(c); for (const e of this.o[`g${b}`]) e.setAttribute('d', g); } }
   private D = new Dat();
   /** Dựng sẵn đồ vật, hạt của một động tác. */
   private nap(d: DongTac | null) {

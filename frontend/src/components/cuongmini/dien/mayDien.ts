@@ -135,6 +135,8 @@ export function tamTay(K: KhopTay, b: 'T' | 'P', ra = new Float64Array((SO_DIEM 
   /* khuỷu lệch khỏi dây cung gốc, bàn tay bao nhiêu thì đường cong phồng về phía đó bấy nhiêu, nhưng không cong gắt hơn CONG_TAY */ const lech = (K.khuyu[0] - mx) * nx + (K.khuyu[1] - my) * ny; const tran = (w * w) / (8 * CONG_TAY); const h = Math.max(-tran, Math.min(tran, lech * PHONG_TAY)); const cx = mx + nx * h * 2; const cy = my + ny * h * 2;
   for (let i = 0; i <= SO_DIEM; i += 1) { const t = i / SO_DIEM; const u = 1 - t; ra[i * 2] = u * u * rx + 2 * u * t * cx + t * t * hx; ra[i * 2 + 1] = u * u * ry + 2 * u * t * cy + t * t * hy; } return ra;
 }
+/** Lớp trên bắt đầu cách gốc bao nhiêu. Thường là LO_TAY; bàn tay đưa lên trước mặt (dụi mắt, bịt mắt, lau nước mắt) thì đầu cúi che mất đoạn gốc, cẳng tay thành mẩu rời, nên vẽ gần từ tận vai. */
+export function loTay(K: KhopTay, b: 'T' | 'P'): number { const em = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); }; const vao = b === 'T' ? K.tay[0] - 42 : 126 - K.tay[0]; return LO_TAY - (LO_TAY - 1.5) * em(vao / 8) * em((108 - K.tay[1]) / 10); }
 /** Ống tay thành đường kín quanh đường tâm, bề dày thon đều. `tu` > 0: bỏ đoạn gốc dài chừng đó (lớp trên), đầu bo tròn. */
 export function veOngTay(p: But, c: ArrayLike<number>, tu = 0): void {
   const n = c.length / 2; let dai = 0; for (let i = 1; i < n; i += 1) dai += Math.hypot(c[i * 2] - c[i * 2 - 2], c[i * 2 + 1] - c[i * 2 - 1]); const t0 = Math.min(0.5, tu / (dai || 1)); const m = n - 1; const X: number[] = []; const Y: number[] = []; const W: number[] = [];

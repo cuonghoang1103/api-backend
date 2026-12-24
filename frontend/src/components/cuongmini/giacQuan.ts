@@ -70,6 +70,8 @@ function gan() {
   return () => { ds.forEach(([d, t, f]) => d.removeEventListener(t, f, P)); [henNgu, henGo, henSu, henCuon].forEach((h) => window.clearTimeout(h)); cuon = false; xaCuon(); tt = { ...DAU, nhac: tt.nhac }; };
 }
 const dangKy = (f: () => void) => { nghe.add(f); goBo ??= gan(); return () => { nghe.delete(f); if (!nghe.size) { goBo?.(); goBo = null; } }; };
+/** Robot không chơi (cảnh mùa, đầu khung) cũng phải biết lúc nào trang đang cuộn để đứng yên. Trả hàm thôi nghe. */
+export const theoCuon = (): (() => void) => dangKy(() => undefined);
 const khong = () => () => undefined; const lay = () => tt; const layDau = () => DAU;
 
 /** Đọc giác quan. `bat=false` (avatar tĩnh) thì không nghe gì. */

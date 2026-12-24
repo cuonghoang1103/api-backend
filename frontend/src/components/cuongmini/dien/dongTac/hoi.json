@@ -4,6 +4,7 @@
   "moTa": "Hỏi: rút bảng con và bút dạ quang, ghi vài nét rồi ngước lên chờ trả lời",
   "dai": 5.2,
   "ket": "giu",
+  "nhom": "Trò chuyện",
   "lap": [2.0, 5.2],
   "nguc": [[0.12, "tat"]],
   "vat": [{"ten": "bang", "tay": "T", "vao": 0.18, "x": 21, "y": -5}, {"ten": "but", "tay": "P", "vao": 0.24}],

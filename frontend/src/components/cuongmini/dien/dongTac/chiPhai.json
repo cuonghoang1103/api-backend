@@ -4,6 +4,7 @@
   "moTa": "Chỉ sang phải: ngả lại lấy đà, vươn tay chỉ, mắt nhìn theo rồi quay lại mời",
   "dai": 3.4,
   "ket": "nghi",
+  "nhom": "Dẫn đường",
   "vat": [{"ten": "ngon", "tay": "P", "vao": 0.22, "ra": 2.75}],
   "chop": [1.0, 1.7],
   "tinh": {"r": 5, "q": 0.35, "lx": 2, "tP": [169, 107], "eP": 0.4, "wP": -9, "mat": "lim"},

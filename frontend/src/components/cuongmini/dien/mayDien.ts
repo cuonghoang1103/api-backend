@@ -5,7 +5,7 @@
  * Vì sao luôn mượt: mỗi mốc là một cú lò xo có công thức đóng, cộng dồn lên nhau. Mốc sau tới khi mốc trước chưa xong thì hai chuyển động hoà vào nhau, không khựng.
  * Chuyển sang động tác khác giữa chừng: phần chênh (cả vị trí lẫn vận tốc) tắt dần trong chừng 0,3 giây, không bao giờ nhảy về dáng đầu.
  */
-import type { DoiKenh, DongTac, Moc, TenMat, TenMieng, TenNguc } from './kieu';
+import type { DoiKenh, DongTac, Moc, NetMat, TenMat, TenMieng, TenNguc } from './kieu';
 
 // ── Hình mắt, miệng: mười số, biến hình được từ hình này sang hình kia ──
 /** [nửa bề ngang, mép trên, mép trên vồng lên, bo góc trên ngang, bo góc trên dọc, mép dưới, đáy sâu, bo đáy dọc, bo đáy ngang, xoay] */
@@ -25,6 +25,11 @@ export const MAT: Record<TenMat, HinhSo> = {
   quyet: [13.2, -3, 0, 2.6, 2.4, 1.8, 11.2, 6.2, U, -8],
   nheo: [11.4, -0.4, 0, 10.4, 5.6, 6, -1.6, 2.6, 0.66, -7],
   ngo: [12.6, 0.4, 0, 3, 2.4, 3.8, 8.8, 4.86, U, -3],
+  ngu: [12.8, 4.2, 0, 3, 2.2, 6.2, 6, 3.3, U, 3],
+  tapTrung: [12.6, -1.4, 0, 2.4, 2.2, 2.6, 9.4, 5.2, U, -4],
+  lo: [12.4, -3.6, 0, 6, 4, 1.4, 11.6, 6.4, U, 13],
+  nho: [8.6, -6, 0, 7.6, 6, 0.4, 9.4, 5.2, U, 0],
+  doi: [13, -1.2, 0, 3, 2.4, 2.4, 9.8, 5.4, U, -9],
 };
 export const MIENG: Record<TenMieng, HinhSo> = {
   khong: [2.6, -0.9, 0, 0.9, 0.9, 0, 0.9, 0.5, U, 0],
@@ -35,6 +40,8 @@ export const MIENG: Record<TenMieng, HinhSo> = {
   e: [6.2, -2.3, -0.3, 2, 2, 0.2, 2.7, 1.5, U, 0],
   m: [4, -1.5, 0, 1.5, 1.5, 0, 1.5, 0.83, U, 0],
   lech: [5.8, -2, -1.4, 1.5, 1.5, 0, 2.8, 1.5, 0.58, -9],
+  buon: [5.6, -2, 0, 5.4, 4, 2.2, -2.4, 1.3, 0.66, 0],
+  mimLech: [4.6, -1.5, 0.4, 1.5, 1.5, 0, 1.4, 0.8, U, 10],
 };
 const lam = (v: number) => Math.round(v * 100) / 100;
 /** Cây bút: chuỗi SVG hay Path2D của canvas đều vẽ bằng cùng một công thức. */
@@ -53,13 +60,13 @@ export function veHinh(p: But, h: ArrayLike<number>, o = 0): void {
 const NHOM = {
   than: ['x', 'y', 'r', 's', 'by'], dau: ['hx', 'hy', 'hr', 'hs', 'q'], nhin: ['lx', 'ly'],
   matT: ['mT0', 'mT1', 'mT2', 'mT3', 'mT4', 'mT5', 'mT6', 'mT7', 'mT8', 'mT9'], matP: ['mP0', 'mP1', 'mP2', 'mP3', 'mP4', 'mP5', 'mP6', 'mP7', 'mP8', 'mP9'], mieng: ['mi0', 'mi1', 'mi2', 'mi3', 'mi4', 'mi5', 'mi6', 'mi7', 'mi8', 'mi9', 'hien'], mau: ['lap', 'ma'],
-  tayT: ['aT', 'nT', 'eT', 'wT', 'moT'], tayP: ['aP', 'nP', 'eP', 'wP', 'moP'], chan: ['cTx', 'cTy', 'cTr', 'cPx', 'cPy', 'cPr'], khac: ['viet', 'den', 'di', 'cung'],
+  tayT: ['aT', 'nT', 'eT', 'wT', 'moT'], tayP: ['aP', 'nP', 'eP', 'wP', 'moP'], chan: ['cTx', 'cTy', 'cTr', 'cPx', 'cPy', 'cPr'], khac: ['viet', 'den', 'di', 'cung', 'lat'], ngoi: ['ngoi'],
 } as const;
 export type Kenh = (typeof NHOM)[keyof typeof NHOM][number];
 export const KENH: readonly Kenh[] = Object.values(NHOM).flat() as Kenh[];
 export const SO: Record<Kenh, number> = Object.fromEntries(KENH.map((k, i) => [k, i])) as Record<Kenh, number>;
 /** Mắt đi trước, rồi đầu, rồi thân, tay theo sau cùng (giây). Đó là thứ làm cho người ta thấy "nó sống". */
-const TRE: Record<keyof typeof NHOM, number> = { nhin: 0, matT: 0, matP: 0, mieng: 0.02, mau: 0.02, dau: 0.025, than: 0.035, tayT: 0.055, tayP: 0.055, chan: 0.03, khac: 0 };
+const TRE: Record<keyof typeof NHOM, number> = { nhin: 0, matT: 0, matP: 0, mieng: 0.02, mau: 0.02, dau: 0.025, than: 0.035, tayT: 0.055, tayP: 0.055, chan: 0.03, khac: 0, ngoi: 0.03 };
 const TRE_KENH = new Float64Array(KENH.length); for (const [n, ds] of Object.entries(NHOM)) for (const k of ds) TRE_KENH[SO[k as Kenh]] = TRE[n as keyof typeof NHOM];
 
 /** Khớp vai lúc đứng thẳng: nằm TRONG thân (mép thân ở x = 50 và 118), nên tay giơ lên hay buông xuống cũng không hở. */
@@ -74,11 +81,11 @@ export function choTay(ben: 'T' | 'P', a: number, n: number): [number, number] {
 
 export interface KhopTay { vai: [number, number]; khuyu: [number, number]; tay: [number, number]; /** tay ở phía xa khi xoay người: vẽ sau thân và đầu */ xa: boolean }
 /** Cánh tay từ vai tới bàn tay, theo người lúc đứng thẳng (cả nhóm tay đi theo thân). Khuỷu gập ra ngoài, xuống dưới; duỗi xa thì thẳng dần. */
-export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false): KhopTay {
+export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false, /** động tác xoay hẳn người (đi, chạy): tay phía xa luôn ở sau thân */ luonXa = false): KhopTay {
   const q = Math.max(-1, Math.min(1, v[SO.q])); const gan = b === 'T' ? q > 0 : q < 0; const sx = VAI[b][0] + (gan ? 5 : 2) * q; const sy = VAI[b][1]; const [hx, hy] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const e = v[SO[`e${b}`]];
   const DAI = 40; const dx = hx - sx; const dy = hy - sy; const dai = Math.hypot(dx, dy) || 1; const cong = Math.max(2.5, dai < DAI ? Math.sqrt(DAI * DAI - dai * dai) * 0.62 : 2.5) * e; let nx = -dy / dai; let ny = dx / dai;
   /* Khuỷu đổi bên thì đi qua số không, không lật đột ngột giữa chừng. */ const ngoai = (b === 'T' ? -1 : 1) * nx * 1.1 + ny * 0.8; const k = Math.max(-1, Math.min(1, ngoai * 3.2)); nx *= k; ny *= k;
-  /* Tay xa chỉ lùi ra sau khi bàn tay đã ở ngoài thân: đang ôm đồ trước bụng thì vẫn ở trước. */ const lech = Math.abs(q); const ngoaiThan = b === 'P' ? hx > 120 : hx < 48; const xa = !gan && ngoaiThan && lech > (dangXa ? 0.2 : 0.32);
+  /* Tay xa chỉ lùi ra sau khi bàn tay đã ở ngoài thân: đang ôm đồ trước bụng thì vẫn ở trước. */ const lech = Math.abs(q); const ngoaiThan = b === 'P' ? hx > 120 : hx < 48; const xa = !gan && (ngoaiThan || luonXa) && lech > (dangXa ? 0.2 : 0.32);
   return { vai: [sx, sy], khuyu: [sx + dx / 2 + nx * cong * 1.25, sy + dy / 2 + ny * cong * 1.25], tay: [hx, hy], xa };
 }
 /** Bề dày cánh tay. Hai tay dùng chung nên luôn bằng nhau; đầu ống ở vai nằm gọn giữa mép thân và màn hình ngực. */
@@ -92,14 +99,14 @@ export function veTay(p: But, { vai: [a, b], khuyu: [c, d], tay: [e, f] }: KhopT
 /** Đổi lời khai trong JSON thành số cho từng kênh. */
 export function moRong(o: DoiKenh): Array<[number, number]> {
   const ra: Array<[number, number]> = []; const dat = (k: Kenh, v: number | undefined) => { if (v !== undefined) ra.push([SO[k], v]); };
-  for (const k of ['x', 'y', 'r', 's', 'hx', 'hy', 'hr', 'hs', 'q', 'lx', 'ly', 'lap', 'ma', 'eT', 'eP', 'wT', 'wP', 'moT', 'moP', 'viet', 'den', 'di', 'cung'] as const) dat(k, o[k]);
+  for (const k of ['x', 'y', 'r', 's', 'hx', 'hy', 'hr', 'hs', 'q', 'lx', 'ly', 'lap', 'ma', 'eT', 'eP', 'wT', 'wP', 'moT', 'moP', 'viet', 'den', 'di', 'cung', 'lat', 'ngoi'] as const) dat(k, o[k]);
   if (o.mat) { const [t, p] = Array.isArray(o.mat) ? o.mat : [o.mat, o.mat]; MAT[t].forEach((v, i) => dat(`mT${i}` as Kenh, i === 9 ? -v : v)); MAT[p].forEach((v, i) => dat(`mP${i}` as Kenh, v)); }
   if (o.mieng) { MIENG[o.mieng].forEach((v, i) => dat(`mi${i}` as Kenh, v)); dat('hien', o.mieng === 'khong' ? 0 : 1); }
   for (const b of ['T', 'P'] as const) { const p = o[`t${b}`]; if (p) { const [a, n] = cucTay(b, p); dat(`a${b}`, a); dat(`n${b}`, n); } const c = o[`c${b}`]; if (c) { dat(`c${b}x`, c[0]); dat(`c${b}y`, c[1]); dat(`c${b}r`, c[2]); } }
   return ra;
 }
 /** Dáng nghỉ: đúng như con robot đang có trên web. */
-export const NGHI: Required<DoiKenh> = { x: 0, y: 0, r: 0, s: 1, hx: 0, hy: 0, hr: 0, hs: 1, q: 0, mat: 'nghi', lx: 0, ly: 0, lap: 0, mieng: 'khong', ma: 0, tT: [41, 133], tP: [127, 133], eT: 0.5, eP: 0.5, wT: 0, wP: 0, moT: 0, moP: 0, cT: [70, 145, 0], cP: [98, 145, 0], viet: 0, den: 0, di: 0, cung: 0 };
+export const NGHI: Required<DoiKenh> = { x: 0, y: 0, r: 0, s: 1, hx: 0, hy: 0, hr: 0, hs: 1, q: 0, mat: 'nghi', lx: 0, ly: 0, lap: 0, mieng: 'khong', ma: 0, tT: [41, 133], tP: [127, 133], eT: 0.5, eP: 0.5, wT: 0, wP: 0, moT: 0, moP: 0, cT: [70, 145, 0], cP: [98, 145, 0], viet: 0, den: 0, di: 0, cung: 0, lat: 0, ngoi: 0 };
 export const DANG_NGHI: Float64Array = (() => { const v = new Float64Array(KENH.length); for (const [i, x] of moRong(NGHI)) v[i] = x; return v; })();
 
 // ── Lò xo ──
@@ -112,9 +119,10 @@ const deu = (t: number, dai: number) => { const k = Math.max(0, Math.min(1, t / 
 /** Sau chừng này coi như lò xo đã đứng yên (giây). */
 const yenSau = (m: MocSo) => (m.deu ? m.dai : (m.dai * 1.45) / (1 - Math.min(0.75, m.nay)) ** 1.15);
 
-interface MocSo { t: number; dai: number; nay: number; deu: boolean; den: Array<[number, number]> }
+const thang = (t: number, dai: number) => Math.max(0, Math.min(1, t / Math.max(0.001, dai)));
+interface MocSo { t: number; dai: number; nay: number; deu: ((t: number, dai: number) => number) | null; den: Array<[number, number]> }
 export interface DongTacSo { goc: DongTac; moc: MocSo[]; /** lúc mọi lò xo đã đứng yên, không còn gì để vẽ */ yen: number }
-const soHoa = (m: Moc): MocSo => ({ t: m.t, dai: m.dai ?? 0.4, nay: m.nay ?? 0, deu: m.kieu === 'deu', den: moRong(m.den) });
+const soHoa = (m: Moc): MocSo => ({ t: m.t, dai: m.dai ?? 0.4, nay: m.nay ?? 0, deu: m.kieu === 'deu' ? deu : m.kieu === 'thang' ? thang : null, den: moRong(m.den) });
 export function chuanBi(d: DongTac): DongTacSo {
   const moc = d.moc.map(soHoa).sort((a, b) => a.t - b.t); if (d.ket === 'nghi') moc.push(soHoa({ t: d.dai - 0.5, dai: 0.5, den: { ...NGHI, di: undefined } })); /* đã đi tới nơi thì ở lại đó */
   const yen = Math.max(d.dai, ...moc.map((m) => m.t + 0.06 + yenSau(m)), ...(d.hat ?? []).map((h) => h.t + (h.dai ?? 0.9)), ...(d.nhay ?? []).map((n) => n.t + n.dai), ...(d.chop ?? []).map((c) => c + 0.3)); return { goc: d, moc, yen };
@@ -130,11 +138,11 @@ const chopMat = (t: number) => (t < 0 || t > 0.28 ? 0 : t < 0.08 ? deu(t, 0.08) 
 export const gioLap = (d: DongTac, t: number): number => (d.lap && t >= d.lap[1] ? d.lap[0] + ((t - d.lap[0]) % (d.lap[1] - d.lap[0])) : t);
 
 /** Mọi con số của tư thế ở giây `t`. */
-export function mau(d: DongTacSo, t: number, ra: Float64Array = new Float64Array(KENH.length)): Float64Array {
+export function mau(d: DongTacSo, t: number, ra: Float64Array = new Float64Array(KENH.length), /** đè biểu cảm, trước khi chớp mắt */ de?: (v: Float64Array) => void): Float64Array {
   ra.set(DANG_NGHI); const dich = new Float64Array(DANG_NGHI);
-  for (const m of mocToi(d, t)) for (const [i, v] of m.den) { const q = t - m.t - TRE_KENH[i]; ra[i] += (v - dich[i]) * (m.deu ? deu(q, m.dai) : loXo(q, m.dai, m.nay)); dich[i] = v; }
+  for (const m of mocToi(d, t)) for (const [i, v] of m.den) { const q = t - m.t - TRE_KENH[i]; ra[i] += (v - dich[i]) * (m.deu ? m.deu(q, m.dai) : loXo(q, m.dai, m.nay)); dich[i] = v; }
   const g = gioLap(d.goc, t); for (const n of d.goc.nhay ?? []) { const k = (g - n.t) / n.dai; if (k > 0 && k < 1) ra[SO.by] -= 4 * n.cao * k * (1 - k); }
-  let c = 0; for (const x of d.goc.chop ?? []) c = Math.max(c, chopMat(g - x)); if (c > 0) nhamLai(ra, c); return ra;
+  de?.(ra); let c = 0; for (const x of d.goc.chop ?? []) c = Math.max(c, chopMat(g - x)); if (c > 0) nhamLai(ra, c); return ra;
 }
 /** Khép mắt `k` phần, trên mọi hình mắt. */
 export function nhamLai(v: Float64Array, k: number): void { for (const [i, x] of NHAM) v[i] += (x - v[i]) * k; }
@@ -147,24 +155,34 @@ export function nguc(d: DongTac, t: number): [TenNguc, number] { const g = gioLa
 
 // ── Có đáng vẽ lại không ──
 /** Mỗi kênh đổi một đơn vị thì điểm xa nhất nó kéo theo dời chừng bao nhiêu đơn vị trên hình. */
-const NANG: Float64Array = (() => { const w = new Float64Array(KENH.length).fill(1); const d: Partial<Record<Kenh, number>> = { r: 2.4, s: 130, hr: 1.2, hs: 90, q: 13, aT: 0.95, aP: 0.95, eT: 12, eP: 12, wT: 0.3, wP: 0.3, moT: 9, moP: 9, mT9: 0.24, mP9: 0.24, mi9: 0.12, mT8: 8, mP8: 8, mi8: 4, hien: 8, lap: 6, ma: 3, cTr: 0.2, cPr: 0.2, viet: 60, den: 14, di: 0, cung: 0.1 }; for (const [k, v] of Object.entries(d)) w[SO[k as Kenh]] = v; return w; })();
+const NANG: Float64Array = (() => { const w = new Float64Array(KENH.length).fill(1); const d: Partial<Record<Kenh, number>> = { r: 2.4, s: 130, hr: 1.2, hs: 90, q: 13, aT: 0.95, aP: 0.95, eT: 12, eP: 12, wT: 0.3, wP: 0.3, moT: 9, moP: 9, mT9: 0.24, mP9: 0.24, mi9: 0.12, mT8: 8, mP8: 8, mi8: 4, hien: 8, lap: 6, ma: 3, cTr: 0.2, cPr: 0.2, viet: 60, den: 14, di: 0, cung: 0.1, lat: 60, ngoi: 14 }; for (const [k, v] of Object.entries(d)) w[SO[k as Kenh]] = v; return w; })();
 /** Chỗ dời xa nhất giữa hai tư thế, theo đơn vị của hình (khung rộng 168). */
 export function doiXa(a: Float64Array, b: Float64Array): number { let m = 0; for (let i = 0; i < a.length; i += 1) { const x = Math.abs(a[i] - b[i]) * NANG[i]; if (x > m) m = x; } return m; }
 
 // ── Nối động tác ──
+const MAT_MIENG: readonly number[] = [...NHOM.matT, ...NHOM.matP, ...NHOM.mieng, ...NHOM.mau].map((k) => SO[k]);
+interface NetSo { thay: Map<number, number>; them: Map<number, number>; nguc?: TenNguc }
+/** Mắt, miệng, má: thay hẳn (biểu cảm không nhắc má, long lanh thì về mức nghỉ). Đầu, hướng nhìn: cộng thêm. */
+export function soNet(d: NetMat): NetSo { const thay = new Map<number, number>(); const them = new Map<number, number>(); const la = new Set(MAT_MIENG); for (const [i, v] of moRong({ ma: 0, lap: 0, ...d.den })) (la.has(i) ? thay : them).set(i, v); return { thay, them, nguc: d.nguc }; }
 const TAT = 15; // càng lớn phần chênh tắt càng nhanh
 /** Người điều khiển: giữ động tác đang diễn và phần chênh lúc chuyển. Không có đồng hồ riêng, nơi gọi đưa giờ vào. */
 export class NguoiDien {
-  dt: DongTacSo | null = null; tu = 0; private r0 = new Float64Array(KENH.length); private v0 = new Float64Array(KENH.length); private lucNoi = -9;
+  dt: DongTacSo | null = null; tu = 0; private r0 = new Float64Array(KENH.length); private v0 = new Float64Array(KENH.length); private lucNoi = -9; private netMoi: NetSo | null = null; private netCu: NetSo | null = null; private tuNet = -9;
+  /** Đổi biểu cảm; null = trả mặt về cho động tác. */
+  net(d: NetMat | null, gio: number): void { this.netCu = this.netMoi; this.netMoi = d ? soNet(d) : null; this.tuNet = gio; }
+  /** Dáng tĩnh (giảm chuyển động): biểu cảm áp thẳng. */
+  netTinh(v: Float64Array): Float64Array { const B = this.netMoi; if (B) { for (const i of MAT_MIENG) v[i] = B.thay.get(i) ?? v[i]; B.them.forEach((x, i) => { v[i] += x; }); } return v; }
+  get tenNguc(): TenNguc | undefined { return this.netMoi?.nguc; }
+  private de(gio: number): ((v: Float64Array) => void) | undefined { const { netCu: A, netMoi: B } = this; if (!A && !B) return undefined; const k = loXo(gio - this.tuNet, 0.34, 0.12); if (k >= 0.9995 && !B) return undefined; return (v) => { for (const i of MAT_MIENG) { const a = A?.thay.get(i) ?? v[i]; const b = B?.thay.get(i) ?? v[i]; v[i] = a + (b - a) * k; } A?.them.forEach((x, i) => { v[i] += x * (1 - k); }); B?.them.forEach((x, i) => { v[i] += x * k; }); }; }
   /** Bắt đầu động tác mới ở giờ `gio`. */
   dien(d: DongTacSo | null, gio: number): void {
-    const nay = this.tinh(gio); const kia = this.tinh(gio - 1 / 120); this.dt = d; this.tu = gio; const A = d ? mau(d, 0) : DANG_NGHI; const B = d ? mau(d, 1 / 120) : DANG_NGHI;
+    const nay = this.tinh(gio); const kia = this.tinh(gio - 1 / 120); this.dt = d; this.tu = gio; const de = this.de(gio); const cua = (t: number) => { if (d) return mau(d, t, undefined, de); const x = new Float64Array(DANG_NGHI); de?.(x); return x; }; const A = cua(0); const B = cua(1 / 120);
     for (let i = 0; i < nay.length; i += 1) { this.r0[i] = nay[i] - A[i]; this.v0[i] = (nay[i] - kia[i] - (B[i] - A[i])) * 120; } this.lucNoi = gio;
   }
   /** Tư thế ở giờ `gio`. */
   tinh(gio: number): Float64Array {
-    const v = this.dt ? mau(this.dt, Math.max(0, gio - this.tu)) : new Float64Array(DANG_NGHI); const q = Math.max(0, gio - this.lucNoi); if (q < 0.8) { const e = Math.exp(-TAT * q); for (let i = 0; i < v.length; i += 1) v[i] += (this.r0[i] + (this.v0[i] + TAT * this.r0[i]) * q) * e; } giuNet(v); return v;
+    const de = this.de(gio); const v = this.dt ? mau(this.dt, Math.max(0, gio - this.tu), undefined, de) : new Float64Array(DANG_NGHI); if (!this.dt) de?.(v); const q = Math.max(0, gio - this.lucNoi); if (q < 0.8) { const e = Math.exp(-TAT * q); for (let i = 0; i < v.length; i += 1) v[i] += (this.r0[i] + (this.v0[i] + TAT * this.r0[i]) * q) * e; } giuNet(v); return v;
   }
   /** Còn gì đang động không. Hết thì nơi gọi DỪNG vòng lặp. */
-  conDien(gio: number): boolean { return gio - this.lucNoi < 0.8 || (!!this.dt && (!!this.dt.goc.lap || gio - this.tu < this.dt.yen)); }
+  conDien(gio: number): boolean { return gio - this.lucNoi < 0.8 || gio - this.tuNet < 0.8 || (!!this.dt && (!!this.dt.goc.lap || gio - this.tu < this.dt.yen)); }
 }

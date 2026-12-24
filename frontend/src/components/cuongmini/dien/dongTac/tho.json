@@ -4,6 +4,7 @@
   "moTa": "Nghỉ: một nhịp thở, thỉnh thoảng mới có, xong là đứng yên hẳn",
   "dai": 2.2,
   "ket": "nghi",
+  "nhom": "Nghỉ",
   "tinh": {},
   "moc": [
     {"t": 0, "dai": 0.9, "kieu": "deu", "den": {"s": 1.016, "hy": -0.9}},

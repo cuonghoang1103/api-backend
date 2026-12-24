@@ -1,0 +1,34 @@
+/* Cảnh ông Noel tặng quà. Nằm trong khung chứa robot nên cuộn trang là đi cùng. Chỉ transform và opacity; không có hoạt hình lặp nào ở đây. */
+.goc { position: absolute; z-index: 4; pointer-events: none; transition: opacity 0.25s linear; }
+.goc[data-ket] { opacity: 0; }
+.goc :global(.cmr) { zoom: 1 !important; position: absolute; left: 0; top: 0; display: block; }
+.di { position: absolute; inset: 0; }
+.hop, .nap, .sao { position: absolute; left: 0; top: 0; display: block; }
+.hop svg, .nap svg, .sao svg { display: block; overflow: visible; }
+.roi { will-change: transform; }
+/* Nút bấm nằm trên robot và hộp quà, chỉ có mặt khi đang có quà; lúc khác cú bấm rơi vào nút mở khung chat như cũ. */
+.nut { position: absolute; padding: 0; border: 0; background: none; border-radius: 22px; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.nut:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+.bong { position: absolute; z-index: 1; width: max-content; padding: 8px 13px; border: 1px solid var(--border-color); border-radius: 13px; background: var(--bg-card, #fff); color: var(--text-primary); font: inherit; font-size: 14px; font-weight: 400; line-height: 1.4; text-align: left; text-wrap: balance; box-shadow: 0 6px 20px rgba(15, 18, 40, .14); cursor: pointer; pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity 0.2s ease; }
+.bong[data-hien] { opacity: 1; visibility: visible; }
+.bong[data-gon] { padding: 5px 11px; font-size: 13px; line-height: 1.35; }
+.bong::after { content: ''; position: absolute; width: 8px; height: 8px; background: inherit; border: solid var(--border-color); transform: rotate(45deg); }
+.bong[data-duoi='day']::after { right: 34px; bottom: -5px; border-width: 0 1px 1px 0; }
+.bong[data-duoi='phai']::after { right: -5px; top: calc(50% - 4px); border-width: 1px 1px 0 0; }
+
+/* ── Lúc mở quà: màn trời tối dịu, chừa sáng quanh CuongMini ── */
+.troi { position: fixed; inset: 0; z-index: 103; pointer-events: none; opacity: 0; transition: opacity 0.45s ease; contain: strict; }
+.troi[data-hien] { opacity: 1; }
+
+/* ── Thiệp ── */
+.phong { position: fixed; inset: 0; z-index: 106; pointer-events: none; }
+.thiep { position: absolute; width: min(364px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 0 0 20px; border-radius: 10px; background: #fffdf7; color: #2d2a3a; box-shadow: 0 1px 0 rgba(120, 90, 40, .18), 0 24px 60px rgba(8, 10, 30, .34); pointer-events: auto; text-align: center; outline: none; }
+.tranh { display: block; width: 100%; height: auto; border-radius: 10px 10px 0 0; }
+.chu { margin: 16px 30px 0; font-size: 17.5px; line-height: 1.6; font-weight: 400; text-wrap: pretty; }
+.ky { margin: 12px 0 0; font-size: 13px; color: #77708a; }
+.di2 { display: inline-block; margin: 16px 24px 0; padding: 4px 2px; font-size: 14px; line-height: 1.5; color: #b02a45; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.di2:hover { color: #7e1a30; }
+.dong { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #6b6480; cursor: pointer; }
+.dong:hover { color: #2d2a3a; } .dong:focus-visible, .di2:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 0; border-radius: 8px; }
+@media (max-width: 480px) { .chu { margin: 14px 22px 0; font-size: 16.5px; } }
+@media print { .goc, .troi, .phong { display: none; } }

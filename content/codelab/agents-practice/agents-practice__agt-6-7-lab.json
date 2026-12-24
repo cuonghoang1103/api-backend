@@ -42,7 +42,7 @@
       ],
       "hintsJson": [
         "Build for each attack the list of doors that stop it. Its length decides between three cases.|||Với mỗi đòn hãy dựng danh sách cửa chặn được. Độ dài của nó chia ra ba trường hợp.",
-        "idle is a difference of two sets: all doors minus those that have stopped something.|||idle là hiệu của hai set: mọi cửa trừ đi những cửa đã chặn được gì đó."
+        "<code>idle</code> is a difference of two sets: all doors minus those that have stopped something.|||<code>idle</code> là hiệu của hai set: mọi cửa trừ đi những cửa đã chặn được gì đó."
       ],
       "starterCodeJson": [
         {

@@ -110,7 +110,7 @@
               "en": "the gap is everywhere; no cuts",
               "vi": "khe ở khắp nơi; không cắt lần nào"
             },
-            "goi": "cuts_needed(5, 5, 0.99), missed(5, 5, 1), missed(1, 10, 0)",
+            "goi": "cuts_needed(5, 5, 0.99), float(missed(5, 5, 1)), float(missed(1, 10, 0))",
             "mongDoi": "(1, 0.0, 1.0)",
             "an": true
           }

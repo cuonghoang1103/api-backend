@@ -40,8 +40,8 @@
         }
       ],
       "hintsJson": [
-        "On request there are rounds + 1 rounds, and all but the first one carry the text. How many are that?|||Hỏi mới đưa thì có rounds + 1 lượt, và trừ lượt đầu thì lượt nào cũng mang đoạn chữ. Vậy là mấy lượt?",
-        "need multiplies the whole second way, not only the rules.|||need nhân với toàn bộ cách thứ hai, không chỉ với bản quy định."
+        "On request there are <code>rounds + 1</code> rounds, and all but the first one carry the text. How many are that?|||Hỏi mới đưa thì có <code>rounds + 1</code> lượt, và trừ lượt đầu thì lượt nào cũng mang đoạn chữ. Vậy là mấy lượt?",
+        "<code>need</code> multiplies the whole second way, not only the rules.|||<code>need</code> nhân với toàn bộ cách thứ hai, không chỉ với bản quy định."
       ],
       "starterCodeJson": [
         {

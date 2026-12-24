@@ -10,9 +10,6 @@ export function ham(s) {
   if (!s.ca.some(([, , t]) => t?.mong !== undefined || t?.nem)) throw new Error(`${s.ten[0]}: chưa ca nào ghi kết quả mong đợi độc lập với lời giải`);
   const d = hamPy(s);
   d.the = ['agents', 'python'];
-  // trang hiện gợi ý dưới dạng CHỮ THƯỜNG (ProblemCard: <p>{h}</p>) ⇒ không được có thẻ HTML
-  const thuong = (t) => t.split(/(`[^`]*`)/).map((x) => (x.startsWith('`') ? x.slice(1, -1) : x.replace(/\*\*/g, ''))).join('');
-  d.goiY = s.goiY.map(([en, vi]) => ({ en: thuong(en), vi: thuong(vi) }));
   return d;
 }
 /** Module = một bài học của khoá (slug = slug bài). */

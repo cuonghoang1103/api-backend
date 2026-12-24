@@ -42,7 +42,7 @@
       ],
       "hintsJson": [
         "“At least k” means k, k + 1, … up to n, both included.|||“Ít nhất k” là k, k + 1, … tới n, tính cả hai đầu.",
-        "surprising is one line if at_least is right.|||at_least đúng thì surprising chỉ còn một dòng."
+        "<code>surprising</code> is one line if <code>at_least</code> is right.|||<code>at_least</code> đúng thì <code>surprising</code> chỉ còn một dòng."
       ],
       "starterCodeJson": [
         {
@@ -100,8 +100,8 @@
               "en": "the edges",
               "vi": "các trường hợp biên"
             },
-            "goi": "at_least(0, 5, 0.3), at_least(1, 1, 0.5), at_least(3, 3, 1.0)",
-            "mongDoi": "(1.0, 0.5, 1.0)",
+            "goi": "[float(at_least(*x)) for x in ((0, 5, 0.3), (1, 1, 0.5), (3, 3, 1.0))]",
+            "mongDoi": "[1.0, 0.5, 1.0]",
             "an": true
           },
           {
@@ -163,8 +163,8 @@
         }
       ],
       "hintsJson": [
-        "all([]) is True. So the question about an empty list comes first.|||all([]) là True. Vậy câu hỏi về danh sách rỗng phải đứng trước.",
-        "a.keys() | b.keys() are the names of both sides.|||a.keys() | b.keys() là các tên của cả hai bên."
+        "<code>all([])</code> is <code>True</code>. So the question about an empty list comes first.|||<code>all([])</code> là <code>True</code>. Vậy câu hỏi về danh sách rỗng phải đứng trước.",
+        "<code>a.keys() | b.keys()</code> are the names of both sides.|||<code>a.keys() | b.keys()</code> là các tên của cả hai bên."
       ],
       "starterCodeJson": [
         {

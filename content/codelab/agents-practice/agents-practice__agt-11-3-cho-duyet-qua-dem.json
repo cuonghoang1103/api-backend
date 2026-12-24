@@ -41,8 +41,8 @@
         }
       ],
       "hintsJson": [
-        "date.fromisoformat(text) and .isoformat() are the two directions.|||date.fromisoformat(text) và .isoformat() là hai chiều đi và về.",
-        "counts needs no rule of its own if stable is right.|||stable đúng thì counts không cần thêm quy tắc nào."
+        "<code>date.fromisoformat(text)</code> and <code>.isoformat()</code> are the two directions.|||<code>date.fromisoformat(text)</code> và <code>.isoformat()</code> là hai chiều đi và về.",
+        "<code>counts</code> needs no rule of its own if <code>stable</code> is right.|||<code>stable</code> đúng thì <code>counts</code> không cần thêm quy tắc nào."
       ],
       "starterCodeJson": [
         {

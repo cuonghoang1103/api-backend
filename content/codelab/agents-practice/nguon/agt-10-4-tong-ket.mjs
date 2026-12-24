@@ -29,8 +29,8 @@ def week(runs):
     ca: [
       ['week([r("done", 0, 0.01), r("done", 4, 0.02), r("rounds", 0, 0.9)])', ['three runs', 'ba lượt'], { truoc: 'def r(reason, refused, dollars):\n    return {"reason": reason, "refused": refused, "dollars": dollars}', mong: "{'runs': 3, 'not_done': {'rounds': 1}, 'knocking': 1, 'middle': 0.02, 'dearest': 0.9}" }],
       ['list(week([r("stuck", 0, 0), r("error", 3, 0), r("rounds", 2, 0), r("rounds", 0, 0), r("done", 0, 0)])["not_done"].items())', ['the order of the reasons', 'thứ tự các lý do'], { truoc: 'def r(reason, refused, dollars):\n    return {"reason": reason, "refused": refused, "dollars": dollars}', mong: "[('rounds', 2), ('error', 1), ('stuck', 1)]" }],
-      ['week([])', ['a quiet week', 'một tuần yên ắng'], { mong: "{'runs': 0, 'not_done': {}, 'knocking': 0, 'middle': 0, 'dearest': 0}" }],
-      ['week([r("done", 3, 1), r("done", 2, 3)])["middle"], week([r("done", 3, 1), r("done", 2, 3)])["knocking"]', ['the middle of two; exactly three refused', 'trung vị của hai số; đúng ba lần bị từ chối'], { truoc: 'def r(reason, refused, dollars):\n    return {"reason": reason, "refused": refused, "dollars": dollars}', mong: '(2.0, 1)' }],
+      ['week([]) == {"runs": 0, "not_done": {}, "knocking": 0, "middle": 0, "dearest": 0}', ['a quiet week', 'một tuần yên ắng'], { mong: 'True' }],
+      ['float(week([r("done", 3, 1), r("done", 2, 3)])["middle"]), week([r("done", 3, 1), r("done", 2, 3)])["knocking"]', ['the middle of two; exactly three refused', 'trung vị của hai số; đúng ba lần bị từ chối'], { truoc: 'def r(reason, refused, dollars):\n    return {"reason": reason, "refused": refused, "dollars": dollars}', mong: '(2.0, 1)' }],
     ], an: 2,
     goiY: [['Sort by a pair: minus the number first, then the name.', 'Sắp theo một cặp: trừ số lần trước, rồi tới tên.'], ['`median` and `max` do not like empty lists.', '`median` và `max` không chịu danh sách rỗng.']],
     loi: [['The mean instead of the median: one run of 0.90 makes thirty cheap ones look expensive, and hides itself in the same number.', 'Lấy trung bình thay vì trung vị: một lượt 0,90 làm ba mươi lượt rẻ trông đắt, và tự giấu mình trong chính con số đó.'], ['Counting only errors: a run that ends with `rounds` costs the most and never raises anything.', 'Chỉ đếm lỗi: lượt kết thúc bằng `rounds` tốn nhiều nhất mà không hề ném lỗi nào.']],
@@ -59,7 +59,23 @@ def week(runs):
     c = [r["dollars"] for r in runs]
     return {"runs": len(runs), "not_done": dict(sorted(n.items(), key=lambda p: (-p[1], p[0]))), "knocking": sum(r["refused"] > 3 for r in runs), "middle": median(c) if c else 0, "dearest": max(c, default=0)}
 `]],
-    dung: [['vòng lặp', `import statistics
+    dung: [['số thực khi trống', `from collections import Counter
+from statistics import median
+
+
+def week(runs):
+    costs = [float(run["dollars"]) for run in runs] or [0.0]
+    count = Counter(run["reason"] for run in runs)
+    del count["done"]
+    ranking = sorted(count, key=lambda reason: (-count[reason], reason))
+    return {
+        "runs": len(runs),
+        "not_done": {reason: count[reason] for reason in ranking},
+        "knocking": len([run for run in runs if run["refused"] >= 3]),
+        "middle": median(costs),
+        "dearest": max(costs),
+    }
+`], ['vòng lặp', `import statistics
 
 
 def week(runs):

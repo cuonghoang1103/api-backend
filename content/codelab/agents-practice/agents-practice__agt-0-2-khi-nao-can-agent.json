@@ -58,8 +58,8 @@
           "code": "def sort_out(jobs):\n    ways = {}\n    for kind, tools in jobs:\n        ways.setdefault(kind, []).append(tuple(tools))\n    found = {}\n    for kind, seen in ways.items():\n        if len(seen) < 3:\n            found[kind] = \"too few\"\n        else:\n            found[kind] = \"workflow\" if len(set(seen)) == 1 else \"agent\"\n    return found\n"
         }
       ],
-      "solutionExplanationHtml": "<p>In the course, 36 jobs needed 12 different orders of tools, but most kinds only one. Whoever sees this first saves an agent where a function is enough.</p>",
-      "solutionExplanationHtmlVi": "<p>Trong khoá, 36 việc cần 12 thứ tự gọi tool khác nhau, nhưng phần lớn các loại chỉ có một. Ai nhìn ra điều này trước thì đỡ phải dựng agent ở chỗ chỉ cần một hàm.</p>",
+      "solutionExplanationHtml": "<p>In the written solutions of the course, 36 jobs need 12 different orders of tools, but most kinds only one. Whoever sees this first saves an agent where a function is enough.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong các lời giải soạn sẵn của khoá, 36 việc cần 12 thứ tự gọi tool khác nhau, nhưng phần lớn các loại chỉ có một. Ai nhìn ra điều này trước thì đỡ phải dựng agent ở chỗ chỉ cần một hàm.</p>",
       "diagramMermaid": null,
       "referenceUrl": null,
       "testsJson": {

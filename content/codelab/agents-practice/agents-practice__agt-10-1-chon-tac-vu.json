@@ -41,7 +41,7 @@
         }
       ],
       "hintsJson": [
-        "dict.setdefault(kind, set()) gives the set of this kind and creates it if necessary.|||dict.setdefault(kind, set()) trả set của loại đó, chưa có thì tạo.",
+        "<code>dict.setdefault(kind, set())</code> gives the set of this kind and creates it if necessary.|||<code>dict.setdefault(kind, set())</code> trả set của loại đó, chưa có thì tạo.",
         "Superfluous and missing are differences of the same two sets, once in each direction.|||Thừa và thiếu là hiệu của cùng hai set, mỗi chiều một lần."
       ],
       "starterCodeJson": [

@@ -21,8 +21,8 @@
         "agents",
         "python"
       ],
-      "problemHtml": "<p>A <strong>door maker</strong> gets the next function and gives back a new one: <code>maker(use)</code> → <code>door</code>, where <code>use(name, arguments)</code> returns a text. Write <code>chain(makers, use)</code>, which hangs up several of them.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The <strong>first</strong> maker in the list gives the <strong>outermost</strong> door: it sees the call first and the result last.</li>\n  <li>Without makers, <code>chain</code> gives back <code>use</code> itself.</li>\n  <li>Then write <code>only(names)</code>, a maker: calls with other names give <code>\"Error: x is not available\"</code> and do not reach the inside.</li>\n</ul>",
-      "problemHtmlVi": "<p>Một <strong>thợ làm cửa</strong> nhận hàm phía sau và trả về một hàm mới: <code>maker(use)</code> → <code>door</code>, trong đó <code>use(name, arguments)</code> trả một chuỗi. Viết <code>chain(makers, use)</code> để treo nhiều cửa nối nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Thợ <strong>đầu tiên</strong> trong danh sách làm cánh cửa <strong>ngoài cùng</strong>: nó thấy lời gọi trước nhất và thấy kết quả sau cùng.</li>\n  <li>Không có thợ nào thì <code>chain</code> trả lại chính <code>use</code>.</li>\n  <li>Rồi viết <code>only(names)</code>, cũng là một thợ: lời gọi tên khác thì trả <code>\"Error: x is not available\"</code> và không lọt vào trong.</li>\n</ul>",
+      "problemHtml": "<p>A <strong>door maker</strong> gets the next function and gives back a new one: <code>maker(use)</code> → <code>door</code>, where <code>use(name, arguments)</code> returns a text. Write <code>chain(makers, use)</code>, which hangs up several of them.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>The <strong>first</strong> maker in the list gives the <strong>outermost</strong> door: it sees the call first and the result last.</li>\n  <li>Without makers, <code>chain</code> gives back <code>use</code> itself. The list <code>makers</code> stays as it was.</li>\n  <li>Then write <code>only(names)</code>, a maker: calls with other names give <code>\"Error: x is not available\"</code> and do not reach the inside.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một <strong>thợ làm cửa</strong> nhận hàm phía sau và trả về một hàm mới: <code>maker(use)</code> → <code>door</code>, trong đó <code>use(name, arguments)</code> trả một chuỗi. Viết <code>chain(makers, use)</code> để treo nhiều cửa nối nhau.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Thợ <strong>đầu tiên</strong> trong danh sách làm cánh cửa <strong>ngoài cùng</strong>: nó thấy lời gọi trước nhất và thấy kết quả sau cùng.</li>\n  <li>Không có thợ nào thì <code>chain</code> trả lại chính <code>use</code>. Danh sách <code>makers</code> giữ nguyên như cũ.</li>\n  <li>Rồi viết <code>only(names)</code>, cũng là một thợ: lời gọi tên khác thì trả <code>\"Error: x is not available\"</code> và không lọt vào trong.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
@@ -42,7 +42,7 @@
       ],
       "hintsJson": [
         "Think of a coat, a pullover and a shirt: what is outside is put on last.|||Hãy nghĩ tới áo khoác, áo len và áo sơ mi: thứ ở ngoài thì mặc sau cùng.",
-        "only needs three levels: it takes the names, gives a maker, which gives a door.|||only cần ba tầng: nhận các tên, trả một thợ, thợ trả một cánh cửa."
+        "<code>only</code> needs three levels: it takes the names, gives a maker, which gives a door.|||<code>only</code> cần ba tầng: nhận các tên, trả một thợ, thợ trả một cánh cửa."
       ],
       "starterCodeJson": [
         {
@@ -169,7 +169,7 @@
       ],
       "hintsJson": [
         "Two independent questions, one after the other. The second one must be asked even if the first one was fine.|||Hai câu hỏi độc lập, hỏi lần lượt. Câu thứ hai vẫn phải hỏi dù câu đầu đã ổn.",
-        "owner.get(loan) gives None for an unknown loan.|||owner.get(loan) cho None với phiếu lạ."
+        "<code>owner.get(loan)</code> gives <code>None</code> for an unknown loan.|||<code>owner.get(loan)</code> cho <code>None</code> với phiếu lạ."
       ],
       "starterCodeJson": [
         {

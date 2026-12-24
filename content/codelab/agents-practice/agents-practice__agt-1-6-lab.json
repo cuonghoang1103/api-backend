@@ -41,7 +41,7 @@
         }
       ],
       "hintsJson": [
-        "get_close_matches gives a list, the best match first. It may be empty.|||get_close_matches trả danh sách, cái khớp nhất đứng đầu. Danh sách có thể rỗng.",
+        "<code>get_close_matches</code> gives a list, the best match first. It may be empty.|||<code>get_close_matches</code> trả danh sách, cái khớp nhất đứng đầu. Danh sách có thể rỗng.",
         "Build the middle part first, as an empty or a filled text.|||Dựng phần giữa trước, là chuỗi rỗng hoặc có chữ."
       ],
       "starterCodeJson": [
@@ -154,7 +154,7 @@
       ],
       "hintsJson": [
         "Three questions for each wanted argument: is it there? may it be missing? is the type right?|||Ba câu hỏi cho mỗi tham số cần có: có mặt không? được phép vắng không? đúng kiểu không?",
-        "type(x).__name__ is the name of the type as a text.|||type(x).__name__ là tên kiểu dưới dạng chuỗi."
+        "<code>type(x).__name__</code> is the name of the type as a text.|||<code>type(x).__name__</code> là tên kiểu dưới dạng chuỗi."
       ],
       "starterCodeJson": [
         {
@@ -213,8 +213,7 @@
               "vi": "`True` thay cho con số"
             },
             "goi": "problems({\"amount\": True}, {\"amount\": int})",
-            "mongDoi": "['amount must be int, not bool']",
-            "an": true
+            "mongDoi": "['amount must be int, not bool']"
           },
           {
             "kiem": "goi",
@@ -224,6 +223,16 @@
             },
             "goi": "problems({\"note\": None}, {\"note\": str}, {\"note\"})",
             "mongDoi": "['note must be str, not NoneType']",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "missing comes before unknown",
+              "vi": "thiếu đứng trước lạ"
+            },
+            "goi": "problems({\"x\": 1}, {\"code\": str})",
+            "mongDoi": "['code is missing', 'x is unknown']",
             "an": true
           },
           {

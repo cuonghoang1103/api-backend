@@ -37,13 +37,13 @@
           "output": "(True, False)"
         },
         {
-          "input": "from pots import new\ntake(new(), \"refunds\", -50, 200)",
-          "output": "ValueError"
+          "input": "from pots import new\n\ndb = new()\ntake(db, \"refunds\", 90, 200), db.in_transaction",
+          "output": "(True, False)"
         }
       ],
       "hintsJson": [
-        "An UPDATE may have a condition in WHERE. If it is not fulfilled, no row is changed, and that is no error.|||UPDATE có thể kèm điều kiện trong WHERE. Điều kiện không thoả thì không dòng nào đổi, và đó không phải lỗi.",
-        "cursor.rowcount tells you how many rows were changed.|||cursor.rowcount cho biết có bao nhiêu dòng đã đổi."
+        "An <code>UPDATE</code> may have a condition in <code>WHERE</code>. If it is not fulfilled, no row is changed, and that is no error.|||<code>UPDATE</code> có thể kèm điều kiện trong <code>WHERE</code>. Điều kiện không thoả thì không dòng nào đổi, và đó không phải lỗi.",
+        "<code>cursor.rowcount</code> tells you how many rows were changed.|||<code>cursor.rowcount</code> cho biết có bao nhiêu dòng đã đổi."
       ],
       "starterCodeJson": [
         {
@@ -68,7 +68,7 @@
         "phienBan": 1,
         "tepChinh": "solution.py",
         "tepDe": {
-          "pots.py": "import sqlite3\n\n\ndef new():\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE used (pot TEXT PRIMARY KEY, amount INT)\")\n    db.execute(\"INSERT INTO used VALUES ('refunds', 0)\")\n    return db\n"
+          "pots.py": "import sqlite3\n\n\ndef new():\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE used (pot TEXT PRIMARY KEY, amount INT)\")\n    db.execute(\"INSERT INTO used VALUES ('refunds', 0)\")\n    db.commit()\n    return db\n"
         },
         "kiem": [
           {
@@ -94,6 +94,26 @@
           {
             "kiem": "goi",
             "moTa": {
+              "en": "is it committed?",
+              "vi": "đã chốt chưa?"
+            },
+            "goi": "take(db, \"refunds\", 90, 200), db.in_transaction",
+            "truoc": "from pots import new\n\ndb = new()",
+            "mongDoi": "(True, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a wish of 0",
+              "vi": "lấy 0 đồng"
+            },
+            "goi": "take(new(), \"refunds\", 0, 200)",
+            "truoc": "from pots import new",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
               "en": "a negative wish would fill the pot",
               "vi": "số âm sẽ làm đầy hũ lại"
             },
@@ -115,12 +135,12 @@
           {
             "kiem": "goi",
             "moTa": {
-              "en": "somebody else takes 100 between two statements",
-              "vi": "người khác rút 100 vào giữa hai câu lệnh"
+              "en": "nobody could take 100 between two statements of yours",
+              "vi": "không ai rút được 100 vào giữa hai câu lệnh của bạn"
             },
-            "goi": "take(Busy(db), \"refunds\", 60, 200), left(db)",
-            "truoc": "from pots import new\n\ndb = new()\ndb.execute(\"UPDATE used SET amount = 100\")\nleft = lambda db: db.execute(\"SELECT amount FROM used\").fetchone()[0]\n\n\nclass Busy:\n    \"\"\"Before every statement but the first one, somebody else is faster.\"\"\"\n\n    def __init__(self, db):\n        self.db, self.n, self.last = db, 0, None\n\n    def execute(self, sql, *words):\n        self.n += \"changes()\" not in sql\n        if self.n > 1 and \"changes()\" not in sql:\n            self.db.execute(\"UPDATE used SET amount = amount + 100 WHERE amount + 100 <= 200\")\n        self.last = self.db.execute(sql, *words)\n        return self.last\n\n    def cursor(self):\n        return self\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *problem):\n        self.db.commit()\n\n    def __getattr__(self, name):  # rowcount, fetchone, commit, total_changes ...\n        inside = self.last if hasattr(self.last, name) else self.db\n        return getattr(inside, name)",
-            "mongDoi": "(True, 160)",
+            "goi": "take(b, \"refunds\", 60, 200), left(db), b.taken",
+            "truoc": "from pots import new\n\ndb = new()\ndb.execute(\"UPDATE used SET amount = 100\")\ndb.commit()\nleft = lambda db: db.execute(\"SELECT amount FROM used\").fetchone()[0]\n\n\nclass Busy:\n    \"\"\"Before every statement but the first one, somebody else is faster.\"\"\"\n\n    def __init__(self, db):\n        self.db, self.n, self.last, self.taken = db, 0, None, 0\n\n    def execute(self, sql, *words):\n        self.n += \"changes()\" not in sql\n        if self.n > 1 and \"changes()\" not in sql:\n            other = self.db.execute(\"UPDATE used SET amount = amount + 100 WHERE amount + 100 <= 200\")\n            self.taken += other.rowcount\n        self.last = self.db.execute(sql, *words)\n        return self.last\n\n    def cursor(self):\n        return self\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *problem):\n        self.db.commit()\n\n    def __getattr__(self, name):  # rowcount, fetchone, commit, total_changes ...\n        inside = self.last if hasattr(self.last, name) else self.db\n        return getattr(inside, name)\n\n\nb = Busy(db)",
+            "mongDoi": "(True, 160, 0)",
             "an": true
           }
         ]

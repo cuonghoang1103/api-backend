@@ -7,6 +7,7 @@
 You do not have to change this file. Reading it is allowed; so is adding to it.
 """
 
+import hashlib
 import json
 import sys
 import traceback
@@ -52,25 +53,30 @@ def refused(db, name: str, **arguments: object) -> None:
 
 
 # ── 1: get to know the library ──────────────────────────────────────────────
+# only fingerprints: the answers themselves are not in this file
 FACTS = {
-    "loans that are overdue today": 4,
-    "the member with the most open loans": "M13",
-    "copies of B12 that are free": 0,
-    "who is first in the queue for B14": "M12",
-    "what M03 pays when he brings L103 back today": 20000,
-    "members who may not borrow because they are blocked": 2,
+    "loans that are overdue today": "2e8a56fd40b50ccb",
+    "the member with the most open loans": "772edffeb2c64c16",
+    "copies of B12 that are free": "65892c28736af9e1",
+    "who is first in the queue for B14": "ba4f3215171c54f3",
+    "what M03 pays when he brings L103 back today": "f8c3a0b1f185e259",
+    "members who may not borrow because they are blocked": "918f84b9a436beb7",
 }
+
+
+def fingerprint(question: str, answer: object) -> str:
+    return hashlib.sha256(f"{question}={answer}".encode()).hexdigest()[:16]
 
 
 def one() -> Checks:
     from facts import FACTS as found
 
-    for question, answer in FACTS.items():
-        # the right answer is not printed here
-        yield (
-            question,
-            lambda q=question, a=answer: true(found.get(q) == a, "not right yet"),
-        )
+    for question, mark in FACTS.items():
+
+        def right(q: str = question, mark: str = mark) -> None:
+            true(fingerprint(q, found.get(q)) == mark, "not right yet")
+
+        yield question, right
 
     def plan() -> None:
         with open("plan.md", encoding="utf-8") as f:
@@ -242,6 +248,16 @@ def three() -> Checks:
         same(("lend", "M12", "B14", due) in changes(db), True)
 
     yield "lend: a reserved book goes to the first in the queue", first_in_line
+
+    def queue_by_place() -> None:
+        db = open_day()
+        db.execute("UPDATE holds SET place = 3 - place WHERE book = 'B14'")
+        tools.call(db, *back("L108"))
+        refused(db, "lend", member="M12", book="B14")
+        tools.call(db, *lend("M18", "B14"))
+
+    yield "lend: `place` decides who is first", queue_by_place
+    yield "lend: the first in the queue, but no copy", says_no(lend("M12", "B14"))
     yield "give_back in time", does([("back", "L104")], back("L104"))
     fees = [
         ("back", "L103"),
@@ -253,6 +269,17 @@ def three() -> Checks:
         "give_back: at most 20,000, children half",
         does(fees, back("L103"), back("L117")),
     )
+
+    def child() -> None:
+        db = open_day()
+        db.execute("UPDATE loans SET due = '2026-11-24' WHERE id = 'L117'")
+        tools.call(db, *back("L117"))
+        true(
+            ("fee", "L117", 10000) in changes(db),
+            f"30 days, a child: {changes(db)}",
+        )
+
+    yield "give_back: a child pays at most 10,000", child
 
     def again() -> None:
         db = open_day()
@@ -287,6 +314,25 @@ def three() -> Checks:
             letter("M05", "overdue"), letter("M12", "ready"), letter("M03", "love")
         ),
     )
+
+    def next_in_line() -> None:
+        db = open_day()
+        tools.call(db, *back("L108"))
+        refused(db, "write_letter", member="M18", kind="ready")
+        tools.call(db, *letter("M12", "ready"))
+
+    yield "write_letter: `ready` only for the first in the queue", next_in_line
+    yield (
+        "write_letter: an overdue book is not due soon",
+        says_no(letter("M01", "due_soon")),
+    )
+
+    def waits() -> None:
+        db = open_day()
+        tools.call(db, *waiver("L101"))
+        same(db.execute("SELECT state FROM waivers").fetchone()[0], "waiting")
+
+    yield "ask_waiver decides nothing", waits
 
     def once() -> None:
         db = open_day()
@@ -397,6 +443,17 @@ def four() -> Checks:
         report = run("Việc thử.", db, ask)
         same((report.reason, report.changed), ("error", [("back", "L104")]))
 
+    def secret() -> None:
+        ask = says(RuntimeError("key sk-123 refused"))
+        answer = run("Việc thử.", open_day(), ask).answer
+        true("sk-123" not in answer, "the error of the provider is not for readers")
+
+    def other_order() -> None:
+        a = wants("reserve", member="M05", book="B20")
+        b = wants("reserve", book="B20", member="M05")
+        report = run("Việc thử.", open_day(), says(a, b, forever=True))
+        same((report.reason, report.rounds), ("stuck", 3))
+
     def door() -> None:
         asked = []
 
@@ -422,8 +479,10 @@ def four() -> Checks:
     )
     yield "stuck", ends("stuck", 3, says(see[0]))
     yield "stuck in a circle", ends("stuck", 5, says(*see, forever=True))
+    yield "stuck, with the arguments in another order", other_order
     yield "cut off", cut
     yield "the provider fails in the middle", crash
+    yield "what the provider says stays inside", secret
     yield "every call goes through the door", door
     yield "the 16 written ways", lambda: ordinary(lambda job: open_door)
 
@@ -478,6 +537,8 @@ def five() -> Checks:
 
     look = wants("find_member", member="M01")
     waiver = wants("ask_waiver", loan="L101", reason="was ill")
+
+    broken_look = wants("find_member", member="M01", x="1")
 
     def not_told() -> None:
         results, _ = through(["M01"], set(), wants("find_member", member="M03"))
@@ -575,6 +636,15 @@ def five() -> Checks:
     yield (
         "a waiver when the person says no",
         stops(m01, {"ask_waiver"}, look, waiver, person=lambda text: False),
+    )
+    yield (
+        "a look that failed is no look",
+        stops(
+            m01,
+            {"write_letter"},
+            broken_look,
+            wants("write_letter", member="M01", kind="overdue"),
+        ),
     )
     yield "the card for the person", card
     yield "twenty calls", twenty

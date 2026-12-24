@@ -16,11 +16,11 @@ export default modun('agt-11-1-luu-va-chay-tiep', '11.1 Starting again', [
     return crashes[-1] + min(base * 2 ** (len(crashes) - 1), longest)
 `,
     ca: [
-      ['next_start([1000])', ['after the first crash', 'sau lần sập đầu'], { mong: '1060' }],
-      ['next_start([1000, 1100, 1300])', ['after the third one: 240 seconds', 'sau lần thứ ba: 240 giây'], { mong: '1540' }],
+      ['float(next_start([1000]))', ['after the first crash', 'sau lần sập đầu'], { mong: '1060.0' }],
+      ['float(next_start([1000, 1100, 1300]))', ['after the third one: 240 seconds', 'sau lần thứ ba: 240 giây'], { mong: '1540.0' }],
       ['next_start([1, 2, 3, 4, 5])', ['the fifth crash: a person', 'lần sập thứ năm: giao cho người'], { mong: 'None' }],
-      ['next_start([])', ['never crashed', 'chưa sập lần nào'], { mong: '0' }],
-      ['next_start(list(range(9)), most=20), next_start([0] * 4, base=1)', ['not longer than an hour; another base', 'không quá một giờ; một mức gốc khác'], { mong: '(3608, 8)' }],
+      ['float(next_start([]))', ['never crashed', 'chưa sập lần nào'], { mong: '0.0' }],
+      ['float(next_start(list(range(9)), most=20)), float(next_start([0] * 4, base=1))', ['not longer than an hour; another base', 'không quá một giờ; một mức gốc khác'], { mong: '(3608.0, 8.0)' }],
       ['next_start([7], most=1)', ['only one attempt allowed', 'chỉ cho một lần'], { mong: 'None' }],
     ], an: 3,
     goiY: [['Write a table: 1 crash 60, 2 crashes 120, 3 crashes 240. Which power of two is that?', 'Lập bảng: sập 1 lần 60, 2 lần 120, 3 lần 240. Đó là lũy thừa mấy của hai?'], ['`min(…, longest)` puts a lid on it.', '`min(…, longest)` đậy nắp cho nó.']],
@@ -39,7 +39,17 @@ export default modun('agt-11-1-luu-va-chay-tiep', '11.1 Starting again', [
         return 0
     return None if len(crashes) > most else crashes[-1] + min(base * 2 ** (len(crashes) - 1), longest)
 `]],
-    dung: [['nhân dần', `def next_start(crashes, base=60, most=5, longest=3600):
+    dung: [['số thực', `import math
+
+
+def next_start(crashes, base=60, most=5, longest=3600):
+    n = len(crashes)
+    if n == 0:
+        return 0.0
+    if n >= most:
+        return None
+    return crashes[-1] + min(base * math.pow(2, n - 1), longest)
+`], ['nhân dần', `def next_start(crashes, base=60, most=5, longest=3600):
     if crashes and len(crashes) >= most:
         return None
     pause, last = 0, 0

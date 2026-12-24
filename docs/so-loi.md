@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Dự án thư viện và Code Lab AI Agents — bộ chấm để lọt lỗi thật và chấm oan (AGTCHAM2412)
+- **Triệu chứng:** người soát cài 32 lỗi vào dự án Chương 10, 9 lỗi vẫn trọn điểm (nặng nhất: khoản miễn phí tự duyệt). Code Lab: đề "One step, not two" cho cách `SELECT` rồi `UPDATE` đạt hết, ngược đúng điều đề dạy; đề địa chỉ để lọt `evil-saomai.example`; năm đề chấm oan vì `1` khác `1.0` (ba do người soát, hai do rà lại cả bộ); một phép kiểm ẩn đòi điều đề không nói; `check.py` in sẵn đáp án mốc 1.
+- **Nguyên nhân:** `_du-lieu/thu-vien/goi/check.py` và `agents-practice/nguon/*.mjs`: người viết phép kiểm cũng là người nghĩ ra lỗi cài. Ở đề 6.4, số sai trùng ngẫu nhiên với số đúng (ghi đè 160 lên phần người khác vừa rút). Máy chấm so cả kiểu số mà đề không nhắc.
+- **Cách sửa:** đưa các bài lọt vào danh sách bài sai mẫu trước, thấy chúng lọt, rồi mới thêm phép kiểm (71 lỗi cài, 0 lọt; Code Lab 227 phép kiểm); `Busy` đếm số lần người khác rút được; chỗ nào kiểu số không quan trọng thì bọc `float(...)` hoặc so `==`; đáp án mốc 1 lưu bằng mã băm; `rules.md` nói rõ cấm mượn hai bản một cuốn.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** bài sai mẫu tự nghĩ ra không đo được bộ chấm; cần lỗi do người khác cài. Phép kiểm về tranh chấp phải đo chính sự tranh chấp, không chỉ con số cuối.
+
 ### 24/12/2026 — Code Lab — gợi ý hiện nguyên thẻ `<code>` (AGTLAB2412)
 - **Triệu chứng:** `scripts/codelab-kiem-noi-dung.mjs --chi agt` báo 44 chỗ: phần "Gợi ý" chứa thẻ HTML, trong khi trang hiện nó dưới dạng chữ thường nên người học thấy cả chữ `<code>`.
 - **Nguyên nhân:** `content/codelab/python-practice/nguon/_py.mjs › khung()` đưa gợi ý qua `md()`, còn `frontend/src/components/code-lab/ProblemCard.tsx` vẽ `<p>{h}</p>`. Đọc từ mã, chưa mở trang thật.

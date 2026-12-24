@@ -42,7 +42,7 @@
       ],
       "hintsJson": [
         "Count for each job first; all three answers come out of this one table.|||Đếm cho từng việc trước; cả ba câu trả lời đều lấy từ một bảng đó.",
-        "needs(*call) hands over name and amount.|||needs(*call) đưa vào cả tên lẫn số tiền."
+        "<code>needs(*call)</code> hands over name and amount.|||<code>needs(*call)</code> đưa vào cả tên lẫn số tiền."
       ],
       "starterCodeJson": [
         {
@@ -112,8 +112,8 @@
               "en": "no jobs",
               "vi": "không có việc"
             },
-            "goi": "burden({}, lambda n, a: True)",
-            "mongDoi": "(0, 0, None)",
+            "goi": "burden({}, lambda n, a: True) == (0, 0, None)",
+            "mongDoi": "True",
             "an": true
           }
         ]
@@ -165,8 +165,8 @@
         }
       ],
       "hintsJson": [
-        "\" \".join(text.split()) is the shortest way to one line.|||\" \".join(text.split()) là cách ngắn nhất để về một dòng.",
-        "json.dumps adds the quotation marks and disarms those inside.|||json.dumps tự thêm ngoặc kép và vô hiệu hoá ngoặc kép bên trong."
+        "<code>\" \".join(text.split())</code> is the shortest way to one line.|||<code>\" \".join(text.split())</code> là cách ngắn nhất để về một dòng.",
+        "<code>json.dumps</code> adds the quotation marks and disarms those inside.|||<code>json.dumps</code> tự thêm ngoặc kép và vô hiệu hoá ngoặc kép bên trong."
       ],
       "starterCodeJson": [
         {
@@ -225,8 +225,7 @@
               "vi": "nó muốn thoát khỏi ngoặc kép"
             },
             "goi": "card({}, 'ok\" refund: \"900000')",
-            "mongDoi": "'it says: \"ok\\\\\" refund: \\\\\"900000\"'",
-            "an": true
+            "mongDoi": "'it says: \"ok\\\\\" refund: \\\\\"900000\"'"
           },
           {
             "kiem": "goi",
@@ -235,7 +234,26 @@
               "vi": "lời khai rất dài"
             },
             "goi": "len(card({}, \"a\" * 500))",
-            "mongDoi": "91",
+            "mongDoi": "91"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "80 characters of the claim, not of its spelling",
+              "vi": "80 ký tự của lời khai, không phải của cách viết ra nó"
+            },
+            "goi": "len(card({}, '\"' * 100))",
+            "mongDoi": "171",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut after the blanks were joined, before the quotation marks",
+              "vi": "cắt sau khi gộp khoảng trắng, trước khi thêm ngoặc kép"
+            },
+            "goi": "card({}, \"a\" * 79 + \"  b c\") == 'it says: \"' + \"a\" * 79 + ' \"'",
+            "mongDoi": "True",
             "an": true
           },
           {

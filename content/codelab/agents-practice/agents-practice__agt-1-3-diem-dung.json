@@ -102,9 +102,8 @@
               "en": "nothing asked",
               "vi": "chưa hỏi gì"
             },
-            "goi": "dollars([], \"small\", {\"small\": (1, 5)})",
-            "mongDoi": "0.0",
-            "an": true
+            "goi": "float(dollars([], \"small\", {\"small\": (1, 5)}))",
+            "mongDoi": "0.0"
           },
           {
             "kiem": "goi",
@@ -112,8 +111,18 @@
               "en": "a model that costs nothing has a price, too",
               "vi": "mô hình miễn phí thì vẫn là có giá"
             },
-            "goi": "dollars([(1_000_000, 1_000_000)], \"free\", {\"free\": (0, 0)})",
+            "goi": "float(dollars([(1_000_000, 1_000_000)], \"free\", {\"free\": (0, 0)}))",
             "mongDoi": "0.0",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rounded to 6 digits",
+              "vi": "làm tròn 6 chữ số"
+            },
+            "goi": "dollars([(1_000_000, 0)], \"odd\", {\"odd\": (0.12345678, 5)})",
+            "mongDoi": "0.123457",
             "an": true
           }
         ]
@@ -165,8 +174,8 @@
         }
       ],
       "hintsJson": [
-        "Try the sizes 1, 2, 3 … A pattern of size that comes times times needs size * times calls.|||Thử các độ dài 1, 2, 3 … Mẫu dài size lặp times lần thì cần size * times lời gọi.",
-        "A list times a number repeats the list: [\"A\", \"B\"] * 2.|||Danh sách nhân với một số thì lặp lại danh sách: [\"A\", \"B\"] * 2."
+        "Try the sizes 1, 2, 3 … A pattern of <code>size</code> that comes <code>times</code> times needs <code>size * times</code> calls.|||Thử các độ dài 1, 2, 3 … Mẫu dài <code>size</code> lặp <code>times</code> lần thì cần <code>size * times</code> lời gọi.",
+        "A list times a number repeats the list: <code>[\"A\", \"B\"] * 2</code>.|||Danh sách nhân với một số thì lặp lại danh sách: <code>[\"A\", \"B\"] * 2</code>."
       ],
       "starterCodeJson": [
         {

@@ -41,8 +41,8 @@
         }
       ],
       "hintsJson": [
-        "rpartition cuts at the last place and tells you with the middle part whether it found something.|||rpartition cắt ở chỗ cuối cùng, và phần giữa cho biết có tìm thấy hay không.",
-        "json.JSONDecodeError is a ValueError.|||json.JSONDecodeError là một ValueError."
+        "<code>rpartition</code> cuts at the last place and tells you with the middle part whether it found something.|||<code>rpartition</code> cắt ở chỗ cuối cùng, và phần giữa cho biết có tìm thấy hay không.",
+        "<code>json.JSONDecodeError</code> is a <code>ValueError</code>.|||<code>json.JSONDecodeError</code> là một <code>ValueError</code>."
       ],
       "starterCodeJson": [
         {

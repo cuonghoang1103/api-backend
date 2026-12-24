@@ -78,6 +78,7 @@ def help_text(name, known):
       ['problems({"code": "SM-1", "color": "red"}, {"code": str, "note": str}, {"note"})', ['an optional one is missing, an unknown one is there', 'thiếu cái tuỳ chọn, thừa cái lạ'], { mong: "['color is unknown']" }],
       ['problems({"amount": True}, {"amount": int})', ['`True` instead of a number', '`True` thay cho con số'], { mong: "['amount must be int, not bool']" }],
       ['problems({"note": None}, {"note": str}, {"note"})', ['optional, but given as `None`', 'tuỳ chọn, nhưng được gửi là `None`'], { mong: "['note must be str, not NoneType']" }],
+      ['problems({"x": 1}, {"code": str})', ['missing comes before unknown', 'thiếu đứng trước lạ'], { mong: "['code is missing', 'x is unknown']" }],
       ['problems({"b": 1, "a": 2}, {})', ['only unknown ones, in the given order', 'toàn cái lạ, theo thứ tự nhận được'], { mong: "['b is unknown', 'a is unknown']" }],
     ], an: 3,
     goiY: [['Three questions for each wanted argument: is it there? may it be missing? is the type right?', 'Ba câu hỏi cho mỗi tham số cần có: có mặt không? được phép vắng không? đúng kiểu không?'], ['`type(x).__name__` is the name of the type as a text.', '`type(x).__name__` là tên kiểu dưới dạng chuỗi.']],
@@ -99,6 +100,15 @@ def help_text(name, known):
         if n in arguments and type(arguments[n]) is not k:
             return [f"{n} must be {k.__name__}, not {type(arguments[n]).__name__}"]
     return [f"{n} is unknown" for n in arguments if n not in wanted]
+`], ['unknown đứng trước', `def problems(arguments, wanted, optional=frozenset()):
+    out = [f"{n} is unknown" for n in arguments if n not in wanted]
+    for n, k in wanted.items():
+        if n not in arguments:
+            if n not in optional:
+                out.append(f"{n} is missing")
+        elif type(arguments[n]) is not k:
+            out.append(f"{n} must be {k.__name__}, not {type(arguments[n]).__name__}")
+    return out
 `], ['None coi như vắng', `def problems(arguments, wanted, optional=frozenset()):
     out = []
     for n, k in wanted.items():

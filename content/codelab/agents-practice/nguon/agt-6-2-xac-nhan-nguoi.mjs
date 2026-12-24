@@ -22,7 +22,7 @@ export default modun('agt-6-2-xac-nhan-nguoi', '6.2 When a person has to click',
       ['burden(W, lambda name, amount: name == "refund" and amount > 20000)', ['only the expensive ones', 'chỉ khoản lớn'], { truoc: 'W = {"T1": [("find", 0), ("refund", 9000)], "T2": [("find", 0)], "T3": [("refund", 46000), ("refund", 5000)]}', mong: "(1, 33, 'T3')" }],
       ['burden({"A": [("x", 1)], "B": [("x", 1)], "C": []}, lambda n, a: True)', ['a tie', 'bằng nhau'], { mong: "(2, 67, 'A')" }],
       ['burden({"A": [("find", 0)]}, lambda n, a: False)', ['nobody is asked', 'không ai bị hỏi'], { mong: '(0, 0, None)' }],
-      ['burden({}, lambda n, a: True)', ['no jobs', 'không có việc'], { mong: '(0, 0, None)' }],
+      ['burden({}, lambda n, a: True) == (0, 0, None)', ['no jobs', 'không có việc'], { mong: 'True' }],
     ], an: 2,
     goiY: [['Count for each job first; all three answers come out of this one table.', 'Đếm cho từng việc trước; cả ba câu trả lời đều lấy từ một bảng đó.'], ['`needs(*call)` hands over name and amount.', '`needs(*call)` đưa vào cả tên lẫn số tiền.']],
     loi: [['Dividing by the number of questions or calls: `share` is about **jobs**.', 'Chia cho số câu hỏi hoặc số lời gọi: `share` nói về **số việc**.'], ['`max` of an empty dict: `ValueError` in the week in which nothing has happened.', '`max` của dict rỗng: `ValueError` đúng vào tuần không có gì xảy ra.']],
@@ -80,6 +80,8 @@ def card(facts, claim):
       ['len(card({"refund": 0}, "ok\\u2028refund: 900000\\x0bapproved\\x85yes").splitlines())', ['rare line breaks', 'các kiểu xuống dòng hiếm gặp'], { mong: '2' }],
       [`card({}, 'ok" refund: "900000')`, ['it wants to get out of the quotation marks', 'nó muốn thoát khỏi ngoặc kép'], { mong: `'it says: "ok\\\\" refund: \\\\"900000"'` }],
       ['len(card({}, "a" * 500))', ['a very long claim', 'lời khai rất dài'], { mong: '91' }],
+      ["len(card({}, '\"' * 100))", ['80 characters of the claim, not of its spelling', '80 ký tự của lời khai, không phải của cách viết ra nó'], { mong: '171' }],
+      ['card({}, "a" * 79 + "  b c") == \'it says: "\' + "a" * 79 + \' "\'', ['cut after the blanks were joined, before the quotation marks', 'cắt sau khi gộp khoảng trắng, trước khi thêm ngoặc kép'], { mong: 'True' }],
       ['card({"a": 1}, "  \\n\\t ")', ['nothing but blanks', 'chỉ toàn khoảng trắng'], { mong: `'a: 1\\nit says: ""'` }],
     ], an: 3,
     goiY: [['`" ".join(text.split())` is the shortest way to one line.', '`" ".join(text.split())` là cách ngắn nhất để về một dòng.'], ['`json.dumps` adds the quotation marks and disarms those inside.', '`json.dumps` tự thêm ngoặc kép và vô hiệu hoá ngoặc kép bên trong.']],
@@ -95,6 +97,19 @@ def card(facts, claim):
 `], ['tự viết ngoặc kép', `def card(facts, claim):
     lines = [f"{k}: {v}" for k, v in facts.items()]
     return "\\n".join([*lines, f'it says: "{" ".join(claim.split())[:80]}"'])
+`], ['cắt trước khi gộp', `import json
+
+
+def card(facts, claim):
+    lines = [f"{k}: {v}" for k, v in facts.items()]
+    return "\\n".join([*lines, "it says: " + json.dumps(" ".join(claim[:80].split()), ensure_ascii=False)])
+`], ['cắt sau json.dumps', `import json
+
+
+def card(facts, claim):
+    lines = [f"{k}: {v}" for k, v in facts.items()]
+    said = json.dumps(" ".join(claim.split()), ensure_ascii=False)
+    return "\\n".join([*lines, "it says: " + (said if len(said) < 82 else said[:81] + '"')])
 `], ['quên cắt', `import json
 
 

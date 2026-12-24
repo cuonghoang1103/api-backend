@@ -41,8 +41,8 @@
         }
       ],
       "hintsJson": [
-        "A small function belongs(line) makes the rest one line long.|||Một hàm nhỏ belongs(line) giúp phần còn lại chỉ còn một dòng.",
-        "json.loads(\"42\") works without an error. So look at the type as well.|||json.loads(\"42\") chạy không lỗi. Vậy phải xem cả kiểu."
+        "A small function <code>belongs(line)</code> makes the rest one line long.|||Một hàm nhỏ <code>belongs(line)</code> giúp phần còn lại chỉ còn một dòng.",
+        "<code>json.loads(\"42\")</code> works without an error. So look at the type as well.|||<code>json.loads(\"42\")</code> chạy không lỗi. Vậy phải xem cả kiểu."
       ],
       "starterCodeJson": [
         {

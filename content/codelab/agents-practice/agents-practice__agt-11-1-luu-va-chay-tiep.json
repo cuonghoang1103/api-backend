@@ -27,12 +27,12 @@
       "constraints": "",
       "examplesJson": [
         {
-          "input": "next_start([1000])",
-          "output": "1060"
+          "input": "float(next_start([1000]))",
+          "output": "1060.0"
         },
         {
-          "input": "next_start([1000, 1100, 1300])",
-          "output": "1540"
+          "input": "float(next_start([1000, 1100, 1300]))",
+          "output": "1540.0"
         },
         {
           "input": "next_start([1, 2, 3, 4, 5])",
@@ -41,7 +41,7 @@
       ],
       "hintsJson": [
         "Write a table: 1 crash 60, 2 crashes 120, 3 crashes 240. Which power of two is that?|||Lập bảng: sập 1 lần 60, 2 lần 120, 3 lần 240. Đó là lũy thừa mấy của hai?",
-        "min(…, longest) puts a lid on it.|||min(…, longest) đậy nắp cho nó."
+        "<code>min(…, longest)</code> puts a lid on it.|||<code>min(…, longest)</code> đậy nắp cho nó."
       ],
       "starterCodeJson": [
         {
@@ -72,8 +72,8 @@
               "en": "after the first crash",
               "vi": "sau lần sập đầu"
             },
-            "goi": "next_start([1000])",
-            "mongDoi": "1060"
+            "goi": "float(next_start([1000]))",
+            "mongDoi": "1060.0"
           },
           {
             "kiem": "goi",
@@ -81,8 +81,8 @@
               "en": "after the third one: 240 seconds",
               "vi": "sau lần thứ ba: 240 giây"
             },
-            "goi": "next_start([1000, 1100, 1300])",
-            "mongDoi": "1540"
+            "goi": "float(next_start([1000, 1100, 1300]))",
+            "mongDoi": "1540.0"
           },
           {
             "kiem": "goi",
@@ -99,8 +99,8 @@
               "en": "never crashed",
               "vi": "chưa sập lần nào"
             },
-            "goi": "next_start([])",
-            "mongDoi": "0",
+            "goi": "float(next_start([]))",
+            "mongDoi": "0.0",
             "an": true
           },
           {
@@ -109,8 +109,8 @@
               "en": "not longer than an hour; another base",
               "vi": "không quá một giờ; một mức gốc khác"
             },
-            "goi": "next_start(list(range(9)), most=20), next_start([0] * 4, base=1)",
-            "mongDoi": "(3608, 8)",
+            "goi": "float(next_start(list(range(9)), most=20)), float(next_start([0] * 4, base=1))",
+            "mongDoi": "(3608.0, 8.0)",
             "an": true
           },
           {

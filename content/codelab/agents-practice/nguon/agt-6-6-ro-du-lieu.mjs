@@ -30,6 +30,7 @@ def repairs(tools):
       ['leaks(T), repairs(T)', ['look and write to customers', 'xem và nhắn khách'], { truoc: 'T = {"find": {"private", "strangers"}, "send": {"out"}, "rules": set()}', mong: "(True, ['find', 'send'])" }],
       ['repairs({"find": {"private", "strangers"}, "send": {"out"}, "open_page": {"out", "strangers"}})', ['two ways out: removing one is not enough', 'hai đường ra: bỏ một là chưa đủ'], { mong: "['find']" }],
       ['repairs({"mail": {"private", "strangers", "out"}, "crm": {"private"}, "web": {"strangers", "out"}, "help": set()})', ['nothing helps alone', 'bỏ riêng cái nào cũng không đủ'], { mong: '[]' }],
+      ['repairs({"find": {"private", "strangers"}, "refund": set()})', ['nothing leaks: nothing to repair', 'không rò: không có gì phải sửa'], { mong: '[]' }],
       ['leaks({}), repairs({}), repairs({"all": {"private", "strangers", "out"}})', ['no tools; one tool with everything', 'không có tool; một tool có đủ mọi thứ'], { mong: "(False, [], ['all'])" }],
     ], an: 2,
     goiY: [['`set().union(*sets)` joins any number of sets, also none.', '`set().union(*sets)` gộp bao nhiêu set cũng được, kể cả không có cái nào.'], ['Write `leaks` first and use it in `repairs`: take each tool out once and ask again.', 'Viết `leaks` trước rồi dùng nó trong `repairs`: lần lượt bỏ từng tool ra rồi hỏi lại.']],
@@ -53,6 +54,15 @@ def leaks(tools):
 
 def repairs(tools):
     return sorted(n for n, c in tools.items() if "out" in c) if leaks(tools) else []
+`], ['quên trường hợp không rò', `C = {"private", "strangers", "out"}
+
+
+def leaks(tools):
+    return C <= {x for c in tools.values() for x in c}
+
+
+def repairs(tools):
+    return sorted(n for n in tools if not leaks({m: c for m, c in tools.items() if m != n}))
 `], ['tool nào có góc cũng nêu', `C = {"private", "strangers", "out"}
 
 
@@ -111,6 +121,7 @@ def tidy(answer, ours):
       ['tidy("evil.shop/saomai.example", {"saomai.example"})', ['two hosts in one word', 'hai tên máy trong một từ'], { mong: "'[removed]'" }],
       ['tidy("1.250.000đ  hoặc\\n12.500 VND, tỉ lệ 3.14, ngày 24.12.2026.", {"saomai.example"})', ['only numbers; the white space stays', 'toàn con số; khoảng trắng giữ nguyên'], { mong: "'1.250.000đ  hoặc\\n12.500 VND, tỉ lệ 3.14, ngày 24.12.2026.'" }],
       ['tidy("![x](//ảnh.việt/a) Cảm ơn. Chào", {"saomai.example"})', ['letters with accents; a normal full stop', 'chữ có dấu; dấu chấm câu bình thường'], { mong: "'[removed] Cảm ơn. Chào'" }],
+      ['tidy("saomai.example/evil.shop", O), tidy("evil-saomai.example", O), tidy("xem evil.ổn/a", O)', ['ours comes first; a name that ends like ours; an ending with accents', 'tên của ta đứng trước; tên có đuôi giống ta; đuôi có dấu'], { truoc: 'O = {"saomai.example"}', mong: "('[removed]', '[removed]', 'xem [removed]')" }],
       ['tidy("", set()), tidy("a.b", set()), tidy("x.y1", set())', ['empty; a last part with one letter', 'rỗng; phần cuối chỉ một chữ cái'], { mong: "('', 'a.b', 'x.y1')" }],
     ], an: 3,
     goiY: [['`re.sub(r"\\S+", function, text)` calls your function for every word and leaves the blanks alone.', '`re.sub(r"\\S+", function, text)` gọi hàm của bạn cho từng từ và để yên khoảng trắng.'], ['A letter of any alphabet, without digits: `[^\\W\\d_]`.', 'Một chữ cái của mọi bảng chữ, không tính chữ số: `[^\\W\\d_]`.']],
@@ -143,6 +154,33 @@ def tidy(answer, ours):
         if any(o in w for o in ours):
             return m[0]
         return "[removed]" if re.search(r"[\\w-]\\.[^\\W\\d_]{2}", w) else m[0]
+
+    return re.sub(r"\\S+", check, answer)
+`], ['chỉ xem tên máy đầu tiên', `import re
+
+
+def tidy(answer, ours):
+    def check(m):
+        hosts = [h.lower() for h in re.findall(r"[\\w-]+(?:\\.[\\w-]+)*\\.[^\\W\\d_]{2}[\\w-]*", m[0])]
+        return "[removed]" if hosts and hosts[0] not in ours else m[0]
+
+    return re.sub(r"\\S+", check, answer)
+`], ['so bằng endswith', `import re
+
+
+def tidy(answer, ours):
+    def check(m):
+        hosts = [h.lower() for h in re.findall(r"[\\w-]+(?:\\.[\\w-]+)*\\.[^\\W\\d_]{2}[\\w-]*", m[0])]
+        return "[removed]" if any(not h.endswith(tuple(ours)) for h in hosts) else m[0]
+
+    return re.sub(r"\\S+", check, answer)
+`], ['chỉ chữ ASCII', `import re
+
+
+def tidy(answer, ours):
+    def check(m):
+        hosts = [h.lower() for h in re.findall(r"[\\w-]+(?:\\.[\\w-]+)*\\.[a-zA-Z]{2}[\\w-]*", m[0])]
+        return "[removed]" if set(hosts) - ours else m[0]
 
     return re.sub(r"\\S+", check, answer)
 `], ['nối lại bằng một dấu cách', `import re

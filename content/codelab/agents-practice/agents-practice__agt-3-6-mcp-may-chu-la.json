@@ -42,7 +42,7 @@
       ],
       "hintsJson": [
         "Begin with an empty dict and put things in. Do not begin with everything and take things out.|||Bắt đầu từ dict rỗng rồi bỏ vào. Đừng bắt đầu từ tất cả rồi gỡ ra.",
-        "env[name] raises the right error by itself.|||env[name] tự ném đúng lỗi cần thiết."
+        "<code>env[name]</code> raises the right error by itself.|||<code>env[name]</code> tự ném đúng lỗi cần thiết."
       ],
       "starterCodeJson": [
         {
@@ -174,8 +174,8 @@
         }
       ],
       "hintsJson": [
-        "json.dumps(…, sort_keys=True) brings the same content into the same form.|||json.dumps(…, sort_keys=True) đưa cùng nội dung về cùng một khuôn.",
-        "pins.get(name) gives None for a new tool, and no pin is None.|||pins.get(name) cho None với tool mới, và không dấu ghim nào là None."
+        "<code>json.dumps(…, sort_keys=True)</code> brings the same content into the same form.|||<code>json.dumps(…, sort_keys=True)</code> đưa cùng nội dung về cùng một khuôn.",
+        "<code>pins.get(name)</code> gives <code>None</code> for a new tool, and no pin is <code>None</code>.|||<code>pins.get(name)</code> cho <code>None</code> với tool mới, và không dấu ghim nào là <code>None</code>."
       ],
       "starterCodeJson": [
         {

@@ -42,7 +42,7 @@
       ],
       "hintsJson": [
         "Go through the blocks twice, once for each type. That is easier to read than one loop with two lists.|||Đi qua các khối hai lần, mỗi loại một lần. Dễ đọc hơn một vòng lặp với hai danh sách.",
-        "\"\".join(…) of nothing is the empty text.|||\"\".join(…) của danh sách rỗng là chuỗi rỗng."
+        "<code>\"\".join(…)</code> of nothing is the empty text.|||<code>\"\".join(…)</code> của danh sách rỗng là chuỗi rỗng."
       ],
       "starterCodeJson": [
         {
@@ -163,8 +163,8 @@
         }
       ],
       "hintsJson": [
-        "x or [] turns None into an empty list.|||x or [] biến None thành danh sách rỗng.",
-        "Each call gets its own try; a mistake in one says nothing about the others.|||Mỗi lời gọi một try riêng; một cái hỏng không nói gì về những cái khác."
+        "<code>x or []</code> turns <code>None</code> into an empty list.|||<code>x or []</code> biến <code>None</code> thành danh sách rỗng.",
+        "Each call gets its own <code>try</code>; a mistake in one says nothing about the others.|||Mỗi lời gọi một <code>try</code> riêng; một cái hỏng không nói gì về những cái khác."
       ],
       "starterCodeJson": [
         {
@@ -286,7 +286,7 @@
       ],
       "hintsJson": [
         "Remember only one thing while walking through: the calls that are open right now.|||Khi đi qua lịch sử chỉ cần nhớ một thứ: những lời gọi đang mở lúc này.",
-        "a ^ b of two sets is what stands in only one of them.|||a ^ b của hai set là những gì chỉ nằm ở một bên."
+        "<code>a ^ b</code> of two sets is what stands in only one of them.|||<code>a ^ b</code> của hai set là những gì chỉ nằm ở một bên."
       ],
       "starterCodeJson": [
         {

@@ -41,8 +41,8 @@
         }
       ],
       "hintsJson": [
-        "tools[name] is a function; the brackets behind it call it.|||tools[name] là một hàm; cặp ngoặc phía sau mới gọi nó.",
-        "**arguments turns the dict into named arguments.|||**arguments biến dict thành các tham số có tên."
+        "<code>tools[name]</code> is a function; the brackets behind it call it.|||<code>tools[name]</code> là một hàm; cặp ngoặc phía sau mới gọi nó.",
+        "<code>**arguments</code> turns the dict into named arguments.|||<code>**arguments</code> biến dict thành các tham số có tên."
       ],
       "starterCodeJson": [
         {

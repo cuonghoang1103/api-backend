@@ -28,7 +28,7 @@ def cuts_needed(gap, lines, sure):
       ['missed(3, 40, 200)', ['all cuts in the small file', 'mọi lần cắt đều trong tệp nhỏ'], { mong: '0.0' }],
       ['cuts_needed(1, 2, 0.9)', ['half of the lines, 90 percent sure', 'nửa số dòng, chắc 90 phần trăm'], { mong: '4' }],
       ['cuts_needed(3, 1500, 0.95)', ['to be 95 percent sure in the lab', 'để chắc 95 phần trăm trong lab'], { mong: '1497' }],
-      ['cuts_needed(5, 5, 0.99), missed(5, 5, 1), missed(1, 10, 0)', ['the gap is everywhere; no cuts', 'khe ở khắp nơi; không cắt lần nào'], { mong: '(1, 0.0, 1.0)' }],
+      ['cuts_needed(5, 5, 0.99), float(missed(5, 5, 1)), float(missed(1, 10, 0))', ['the gap is everywhere; no cuts', 'khe ở khắp nơi; không cắt lần nào'], { mong: '(1, 0.0, 1.0)' }],
     ], an: 2,
     goiY: [['The probability to hit at least once is 1 minus the probability to miss every time.', 'Xác suất trúng ít nhất một lần bằng 1 trừ xác suất lần nào cũng trượt.'], ['A loop that adds one cut after the other is fast enough and easier than a logarithm.', 'Một vòng lặp thêm từng lần cắt là đủ nhanh và dễ hơn dùng logarit.']],
     loi: [['`cuts * gap / lines` as the chance to hit: with many cuts this becomes larger than 1.', 'Lấy `cuts * gap / lines` làm cơ hội trúng: cắt nhiều lần thì con số vượt quá 1.'], ['Rounding inside the loop, or using the rounded `missed`: near the border the result is wrong by some cuts.', 'Làm tròn bên trong vòng lặp, hoặc dùng `missed` đã làm tròn: gần ranh giới kết quả lệch vài lần cắt.']],
@@ -65,7 +65,7 @@ def cuts_needed(gap, lines, sure):
 
 
 def missed(gap, lines, cuts):
-    left = 1.0
+    left = 1
     for _ in range(cuts):
         left -= left * gap / lines
     return round(left, 4)

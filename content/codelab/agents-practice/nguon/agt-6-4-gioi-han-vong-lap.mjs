@@ -7,6 +7,7 @@ def new():
     db = sqlite3.connect(":memory:")
     db.execute("CREATE TABLE used (pot TEXT PRIMARY KEY, amount INT)")
     db.execute("INSERT INTO used VALUES ('refunds', 0)")
+    db.commit()
     return db
 `;
 export default modun('agt-6-4-gioi-han-vong-lap', '6.4 Limits for the whole night', [
@@ -30,12 +31,15 @@ export default modun('agt-6-4-gioi-han-vong-lap', '6.4 Limits for the whole nigh
     ca: [
       ['[take(db, "refunds", 90, 200) for _ in range(3)], left(db)', ['until the pot is empty', 'lấy tới khi hết'], { truoc: 'from pots import new\n\ndb = new()\nleft = lambda db: db.execute("SELECT amount FROM used").fetchone()[0]', mong: '([True, True, False], 180)' }],
       ['take(db, "refunds", 200, 200), take(db, "refunds", 1, 200)', ['exactly the limit', 'đúng bằng trần'], { truoc: 'from pots import new\n\ndb = new()', mong: '(True, False)' }],
+      ['take(db, "refunds", 90, 200), db.in_transaction', ['is it committed?', 'đã chốt chưa?'], { truoc: 'from pots import new\n\ndb = new()', mong: '(True, False)' }],
+      ['take(new(), "refunds", 0, 200)', ['a wish of 0', 'lấy 0 đồng'], { truoc: 'from pots import new', nem: 'ValueError' }],
       ['take(new(), "refunds", -50, 200)', ['a negative wish would fill the pot', 'số âm sẽ làm đầy hũ lại'], { truoc: 'from pots import new', nem: 'ValueError' }],
       ['take(db, "messages", 1, 5)', ['an unknown pot', 'hũ không tồn tại'], { truoc: 'from pots import new\n\ndb = new()', mong: 'False' }],
-      ['take(Busy(db), "refunds", 60, 200), left(db)', ['somebody else takes 100 between two statements', 'người khác rút 100 vào giữa hai câu lệnh'], { truoc: `from pots import new
+      ['take(b, "refunds", 60, 200), left(db), b.taken', ['nobody could take 100 between two statements of yours', 'không ai rút được 100 vào giữa hai câu lệnh của bạn'], { truoc: `from pots import new
 
 db = new()
 db.execute("UPDATE used SET amount = 100")
+db.commit()
 left = lambda db: db.execute("SELECT amount FROM used").fetchone()[0]
 
 
@@ -43,12 +47,13 @@ class Busy:
     """Before every statement but the first one, somebody else is faster."""
 
     def __init__(self, db):
-        self.db, self.n, self.last = db, 0, None
+        self.db, self.n, self.last, self.taken = db, 0, None, 0
 
     def execute(self, sql, *words):
         self.n += "changes()" not in sql
         if self.n > 1 and "changes()" not in sql:
-            self.db.execute("UPDATE used SET amount = amount + 100 WHERE amount + 100 <= 200")
+            other = self.db.execute("UPDATE used SET amount = amount + 100 WHERE amount + 100 <= 200")
+            self.taken += other.rowcount
         self.last = self.db.execute(sql, *words)
         return self.last
 
@@ -63,7 +68,10 @@ class Busy:
 
     def __getattr__(self, name):  # rowcount, fetchone, commit, total_changes ...
         inside = self.last if hasattr(self.last, name) else self.db
-        return getattr(inside, name)`, mong: '(True, 160)' }],
+        return getattr(inside, name)
+
+
+b = Busy(db)`, mong: '(True, 160, 0)' }],
     ], an: 2, tepDe: { 'pots.py': KHO },
     goiY: [['An `UPDATE` may have a condition in `WHERE`. If it is not fulfilled, no row is changed, and that is no error.', '`UPDATE` có thể kèm điều kiện trong `WHERE`. Điều kiện không thoả thì không dòng nào đổi, và đó không phải lỗi.'], ['`cursor.rowcount` tells you how many rows were changed.', '`cursor.rowcount` cho biết có bao nhiêu dòng đã đổi.']],
     loi: [['`SELECT`, compare in Python, then `UPDATE`: in our test sixty runs took 600,000 out of a pot of 200,000 in this way.', '`SELECT`, so bằng Python, rồi `UPDATE`: trong phép thử của khoá, sáu mươi lượt chạy đã rút 600.000 từ cái hũ 200.000 theo cách này.'], ['Forgetting negative numbers. A “refund” of minus 100,000 makes room for real ones.', 'Quên số âm. Một khoản “hoàn” âm 100.000 sẽ mở chỗ cho những khoản thật.']],
@@ -77,6 +85,19 @@ class Busy:
     db.execute("UPDATE used SET amount = amount + ? WHERE pot = ?", [wish, pot])
     db.commit()
     return True
+`], ['so trong Python rồi ghi số mới', `def take(db, pot, wish, limit):
+    if wish <= 0:
+        raise ValueError("nothing to take")
+    row = db.execute("SELECT amount FROM used WHERE pot = ?", [pot]).fetchone()
+    if row is None or row[0] + wish > limit:
+        return False
+    db.execute("UPDATE used SET amount = ? WHERE pot = ?", [row[0] + wish, pot])
+    db.commit()
+    return True
+`], ['quên commit', `def take(db, pot, wish, limit):
+    if wish <= 0:
+        raise ValueError("nothing to take")
+    return db.execute("UPDATE used SET amount = amount + ? WHERE pot = ? AND amount + ? <= ?", [wish, pot, wish, limit]).rowcount == 1
 `], ['không chặn số âm', `def take(db, pot, wish, limit):
     n = db.execute("UPDATE used SET amount = amount + ? WHERE pot = ? AND amount + ? <= ?", [wish, pot, wish, limit]).rowcount
     db.commit()

@@ -42,7 +42,7 @@
       ],
       "hintsJson": [
         "Follow the order of the task: first NFKC, then the invisible ones, then small letters, then blanks.|||Làm đúng thứ tự của đề: NFKC trước, rồi ký tự vô hình, rồi chữ thường, rồi khoảng trắng.",
-        "unicodedata.category(\"\\u200b\") is Cf.|||unicodedata.category(\"\\u200b\") là Cf."
+        "<code>unicodedata.category(\"\\u200b\")</code> is <code>Cf</code>.|||<code>unicodedata.category(\"\\u200b\")</code> là <code>Cf</code>."
       ],
       "starterCodeJson": [
         {

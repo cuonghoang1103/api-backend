@@ -30,7 +30,7 @@ def surprising(before, after, n):
       ['at_least(15, 16, 0.85)', ['15 or more of 16 with 85%', 'từ 15 trên 16 với 85%'], { mong: '0.2839' }],
       ['surprising(13, 15, 16)', ['13 before, 15 after: no proof', 'trước 13, sau 15: chưa phải bằng chứng'], { mong: 'False' }],
       ['surprising(130, 150, 160)', ['the same shares, ten times as many jobs', 'cùng tỉ lệ, gấp mười số việc'], { mong: 'True' }],
-      ['at_least(0, 5, 0.3), at_least(1, 1, 0.5), at_least(3, 3, 1.0)', ['the edges', 'các trường hợp biên'], { mong: '(1.0, 0.5, 1.0)' }],
+      ['[float(at_least(*x)) for x in ((0, 5, 0.3), (1, 1, 0.5), (3, 3, 1.0))]', ['the edges', 'các trường hợp biên'], { mong: '[1.0, 0.5, 1.0]' }],
       ['surprising(8, 13, 16), surprising(8, 11, 16)', ['a big step and a small one', 'một bước lớn và một bước nhỏ'], { mong: '(True, False)' }],
     ], an: 2,
     goiY: [['“At least k” means k, k + 1, … up to n, both included.', '“Ít nhất k” là k, k + 1, … tới n, tính cả hai đầu.'], ['`surprising` is one line if `at_least` is right.', '`at_least` đúng thì `surprising` chỉ còn một dòng.']],
@@ -64,7 +64,16 @@ def at_least(k, n, p):
 def surprising(before, after, n):
     return after > before
 `]],
-    dung: [['phần bù', `from math import comb
+    dung: [['phần bù, để nguyên số nguyên', `from math import comb
+
+
+def at_least(k, n, p):
+    return round(1 - sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k)), 4)
+
+
+def surprising(before, after, n):
+    return at_least(after, n, before / n) < 0.05
+`], ['phần bù', `from math import comb
 
 
 def at_least(k, n, p):

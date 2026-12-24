@@ -42,7 +42,7 @@
       ],
       "hintsJson": [
         "You need two versions of the world: the final one, and the one the program sees at the moment.|||Bạn cần hai phiên bản của thế giới: bản đã chốt, và bản chương trình đang thấy lúc này.",
-        "One function run is enough for both runs: the first gets steps[:cut], the second all steps and the final state of the first.|||Một hàm run là đủ cho cả hai lần chạy: lần đầu nhận steps[:cut], lần sau nhận đủ các bước cùng trạng thái đã chốt của lần đầu."
+        "One function <code>run</code> is enough for both runs: the first gets <code>steps[:cut]</code>, the second all steps and the final state of the first.|||Một hàm <code>run</code> là đủ cho cả hai lần chạy: lần đầu nhận <code>steps[:cut]</code>, lần sau nhận đủ các bước cùng trạng thái đã chốt của lần đầu."
       ],
       "starterCodeJson": [
         {
@@ -172,7 +172,7 @@
         }
       ],
       "hintsJson": [
-        "try … except … else: the else part runs only if nothing was raised.|||try … except … else: phần else chỉ chạy khi không có lỗi.",
+        "<code>try … except … else</code>: the <code>else</code> part runs only if nothing was raised.|||<code>try … except … else</code>: phần <code>else</code> chỉ chạy khi không có lỗi.",
         "The key is in the message already. You never have to make one.|||Khoá đã nằm sẵn trong tin. Bạn không bao giờ phải tạo khoá."
       ],
       "starterCodeJson": [

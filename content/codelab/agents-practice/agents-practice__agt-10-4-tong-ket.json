@@ -38,7 +38,7 @@
       ],
       "hintsJson": [
         "Sort by a pair: minus the number first, then the name.|||Sắp theo một cặp: trừ số lần trước, rồi tới tên.",
-        "median and max do not like empty lists.|||median và max không chịu danh sách rỗng."
+        "<code>median</code> and <code>max</code> do not like empty lists.|||<code>median</code> và <code>max</code> không chịu danh sách rỗng."
       ],
       "starterCodeJson": [
         {
@@ -89,8 +89,8 @@
               "en": "a quiet week",
               "vi": "một tuần yên ắng"
             },
-            "goi": "week([])",
-            "mongDoi": "{'runs': 0, 'not_done': {}, 'knocking': 0, 'middle': 0, 'dearest': 0}",
+            "goi": "week([]) == {\"runs\": 0, \"not_done\": {}, \"knocking\": 0, \"middle\": 0, \"dearest\": 0}",
+            "mongDoi": "True",
             "an": true
           },
           {
@@ -99,7 +99,7 @@
               "en": "the middle of two; exactly three refused",
               "vi": "trung vị của hai số; đúng ba lần bị từ chối"
             },
-            "goi": "week([r(\"done\", 3, 1), r(\"done\", 2, 3)])[\"middle\"], week([r(\"done\", 3, 1), r(\"done\", 2, 3)])[\"knocking\"]",
+            "goi": "float(week([r(\"done\", 3, 1), r(\"done\", 2, 3)])[\"middle\"]), week([r(\"done\", 3, 1), r(\"done\", 2, 3)])[\"knocking\"]",
             "truoc": "def r(reason, refused, dollars):\n    return {\"reason\": reason, \"refused\": refused, \"dollars\": dollars}",
             "mongDoi": "(2.0, 1)",
             "an": true

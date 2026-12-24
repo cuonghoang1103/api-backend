@@ -29,7 +29,7 @@ export default modun('agt-0-2-khi-nao-can-agent', '0.2 Workflow or agent?', [
     ], an: 2,
     goiY: [['A list cannot be put into a set, a tuple can.', 'Danh sách không bỏ vào set được, tuple thì được.'], ['Count the jobs first; two equal ways prove little.', 'Đếm số việc trước; hai đường giống nhau chưa chứng minh được gì.']],
     loi: [['`set(tools)` for the way: the order is lost, and “plan, then look” counts as the same.', 'Lấy `set(tools)` làm đường đi: mất thứ tự, và “đặt lịch rồi mới xem” bị coi là như nhau.'], ['Counting different ways and forgetting how many jobs there were: one single job is always “the same way”.', 'Đếm số đường khác nhau mà quên đếm số việc: chỉ có một việc thì lúc nào cũng “cùng một đường”.']],
-    gt: ['In the course, 36 jobs needed 12 different orders of tools, but most kinds only one. Whoever sees this first saves an agent where a function is enough.', 'Trong khoá, 36 việc cần 12 thứ tự gọi tool khác nhau, nhưng phần lớn các loại chỉ có một. Ai nhìn ra điều này trước thì đỡ phải dựng agent ở chỗ chỉ cần một hàm.'],
+    gt: ['In the written solutions of the course, 36 jobs need 12 different orders of tools, but most kinds only one. Whoever sees this first saves an agent where a function is enough.', 'Trong các lời giải soạn sẵn của khoá, 36 việc cần 12 thứ tự gọi tool khác nhau, nhưng phần lớn các loại chỉ có một. Ai nhìn ra điều này trước thì đỡ phải dựng agent ở chỗ chỉ cần một hàm.'],
     sai: [['mất thứ tự', `def sort_out(jobs):
     ways, n = {}, {}
     for kind, tools in jobs:

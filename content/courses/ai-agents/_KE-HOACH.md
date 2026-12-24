@@ -134,7 +134,7 @@ Mỗi chương một commit, soát xong mới sang chương sau; thứ tự so�
 | Chương 11 | xong 24/12/2026, chờ soát; không cần mô hình thật. 11.1 tắt tiến trình thật; 11.2 rút điện ở từng dòng mã (bản hai commit hoàn tiền hai lần ở vài dòng, bản một commit không dòng nào); 11.4 hai trăm lần mất điện. LangGraph, Temporal, DBOS chỉ nêu tên |
 | Chương 10 | xong 24/12/2026, chờ soát; quầy thư viện phường, chưa chạy với mô hình thật (bài ghi rõ) |
 | 12.1, 12.2 | xong 24/12/2026, chờ soát. Đề 40 câu chỉ phủ Chương 0, 1, 3, 6, 10, 11 (4 · 9 · 7 · 11 · 4 · 5); soạn xong Chương 2, 4, 5, 7, 8, 9 thì thay bớt để phủ cả khoá. Câu 20 của 12.1 (nhiều agent) sửa lại khi có số đo của Chương 5. 12.3 chờ mô hình thật |
-| Code Lab `agents-practice` | xong 24/12/2026, chờ soát: 26 bài học, 40 đề Python (12 dễ, 24 vừa, 4 khó), 219 phép kiểm, chấm trong Chromium cả kiểu web lẫn app. Đề nào cũng có ≥ 2 bài sai mẫu và ≥ 1 bài đúng viết kiểu khác. Chỉ gắn vào bài đã soạn (Chương 0, 1, 3, 6, 10, 11); soạn thêm Chương 2, 4, 5, 7, 8, 9 thì bổ sung đề. Nguồn `content/codelab/agents-practice/nguon`; đổi module thì chạy `_dung-track.mjs` rồi `scripts/codelab-xuat-de.mjs --track agents-practice` |
+| Code Lab `agents-practice` | xong 24/12/2026, đã soát (sửa cùng ngày): 26 bài học, 40 đề Python (12 dễ, 24 vừa, 4 khó), 227 phép kiểm, chấm trong Chromium cả kiểu web lẫn app. Đề nào cũng có ≥ 2 bài sai mẫu và ≥ 1 bài đúng viết kiểu khác. Chỉ gắn vào bài đã soạn (Chương 0, 1, 3, 6, 10, 11); soạn thêm Chương 2, 4, 5, 7, 8, 9 thì bổ sung đề. Nguồn `content/codelab/agents-practice/nguon`; đổi module thì chạy `_dung-track.mjs` rồi `scripts/codelab-xuat-de.mjs --track agents-practice` |
 
 ## Chạy lại và kiểm
 

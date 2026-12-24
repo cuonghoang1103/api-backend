@@ -164,7 +164,7 @@
       ],
       "hintsJson": [
         "Write a word in front of each item that says what it is. Guessing later from the form is the source of most mistakes.|||Trước mỗi mục hãy ghi một từ cho biết nó là gì. Về sau phải đoán theo hình dạng là nguồn của phần lớn lỗi.",
-        "dataclasses.asdict goes into the depth; on the way back you have to do that yourself.|||dataclasses.asdict đi sâu xuống tận cùng; đường về thì bạn phải tự làm."
+        "<code>dataclasses.asdict</code> goes into the depth; on the way back you have to do that yourself.|||<code>dataclasses.asdict</code> đi sâu xuống tận cùng; đường về thì bạn phải tự làm."
       ],
       "starterCodeJson": [
         {

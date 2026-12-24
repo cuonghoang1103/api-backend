@@ -19,8 +19,9 @@ export default modun('agt-1-3-diem-dung', '1.3 Brakes', [
       ['dollars([(4000, 100), (6000, 200)], "small", {"small": (1, 5)})', ['two turns', 'hai lượt'], { mong: '0.0115' }],
       ['dollars([(4000, 100)], "new", {"small": (1, 5)})', ['an unknown model', 'mô hình lạ'], { nem: 'ValueError', chua: 'no price for new: the money brake would be off' }],
       ['dollars([], "new", {"small": (1, 5)})', ['unknown, and nothing asked yet: say it before the first call', 'mô hình lạ, chưa hỏi gì: phải nói trước lời gọi đầu'], { nem: 'ValueError', chua: 'no price for new' }],
-      ['dollars([], "small", {"small": (1, 5)})', ['nothing asked', 'chưa hỏi gì'], { mong: '0.0' }],
-      ['dollars([(1_000_000, 1_000_000)], "free", {"free": (0, 0)})', ['a model that costs nothing has a price, too', 'mô hình miễn phí thì vẫn là có giá'], { mong: '0.0' }],
+      ['float(dollars([], "small", {"small": (1, 5)}))', ['nothing asked', 'chưa hỏi gì'], { mong: '0.0' }],
+      ['float(dollars([(1_000_000, 1_000_000)], "free", {"free": (0, 0)}))', ['a model that costs nothing has a price, too', 'mô hình miễn phí thì vẫn là có giá'], { mong: '0.0' }],
+      ['dollars([(1_000_000, 0)], "odd", {"odd": (0.12345678, 5)})', ['rounded to 6 digits', 'làm tròn 6 chữ số'], { mong: '0.123457' }],
     ], an: 2,
     goiY: [['Ask first whether the model is in the list, then calculate.', 'Hỏi mô hình có trong bảng không trước, rồi mới tính.'], ['Multiply everything first and divide by one million at the end.', 'Nhân hết trước, cuối cùng mới chia cho một triệu.']],
     loi: [['`prices.get(model, (0, 0))`: a new model costs nothing according to your program, and the brake never pulls.', '`prices.get(model, (0, 0))`: theo chương trình của bạn thì mô hình mới không tốn gì, và phanh không bao giờ ăn.'], ['Checking inside the loop over the turns: with no turns yet there is no error, and the first question goes out without a brake.', 'Kiểm bên trong vòng lặp qua các lượt: chưa có lượt nào thì không báo lỗi, và câu hỏi đầu tiên đi ra không có phanh.']],
@@ -40,7 +41,14 @@ export default modun('agt-1-3-diem-dung', '1.3 Brakes', [
         raise ValueError(f"no price for {model}: the money brake would be off")
     return round(sum(i + o for i, o in turns) * prices[model][1] / 1e6, 6)
 `]],
-    dung: [['try KeyError', `def dollars(turns, model, prices):
+    dung: [['cộng dần từ số nguyên 0', `def dollars(turns, model, prices):
+    if model not in prices:
+        raise ValueError(f"no price for {model}: the money brake would be off")
+    total = 0
+    for i, o in turns:
+        total += i / 1_000_000 * prices[model][0] + o / 1_000_000 * prices[model][1]
+    return round(total, 6)
+`], ['try KeyError', `def dollars(turns, model, prices):
     try:
         per_in, per_out = prices[model]
     except KeyError:

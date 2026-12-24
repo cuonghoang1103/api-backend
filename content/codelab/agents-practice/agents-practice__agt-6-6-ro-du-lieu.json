@@ -41,8 +41,8 @@
         }
       ],
       "hintsJson": [
-        "set().union(*sets) joins any number of sets, also none.|||set().union(*sets) gộp bao nhiêu set cũng được, kể cả không có cái nào.",
-        "Write leaks first and use it in repairs: take each tool out once and ask again.|||Viết leaks trước rồi dùng nó trong repairs: lần lượt bỏ từng tool ra rồi hỏi lại."
+        "<code>set().union(*sets)</code> joins any number of sets, also none.|||<code>set().union(*sets)</code> gộp bao nhiêu set cũng được, kể cả không có cái nào.",
+        "Write <code>leaks</code> first and use it in <code>repairs</code>: take each tool out once and ask again.|||Viết <code>leaks</code> trước rồi dùng nó trong <code>repairs</code>: lần lượt bỏ từng tool ra rồi hỏi lại."
       ],
       "starterCodeJson": [
         {
@@ -102,6 +102,15 @@
               "vi": "bỏ riêng cái nào cũng không đủ"
             },
             "goi": "repairs({\"mail\": {\"private\", \"strangers\", \"out\"}, \"crm\": {\"private\"}, \"web\": {\"strangers\", \"out\"}, \"help\": set()})",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing leaks: nothing to repair",
+              "vi": "không rò: không có gì phải sửa"
+            },
+            "goi": "repairs({\"find\": {\"private\", \"strangers\"}, \"refund\": set()})",
             "mongDoi": "[]",
             "an": true
           },
@@ -164,8 +173,8 @@
         }
       ],
       "hintsJson": [
-        "re.sub(r\"\\S+\", function, text) calls your function for every word and leaves the blanks alone.|||re.sub(r\"\\S+\", function, text) gọi hàm của bạn cho từng từ và để yên khoảng trắng.",
-        "A letter of any alphabet, without digits: [^\\W\\d_].|||Một chữ cái của mọi bảng chữ, không tính chữ số: [^\\W\\d_]."
+        "<code>re.sub(r\"\\S+\", function, text)</code> calls your function for every word and leaves the blanks alone.|||<code>re.sub(r\"\\S+\", function, text)</code> gọi hàm của bạn cho từng từ và để yên khoảng trắng.",
+        "A letter of any alphabet, without digits: <code>[^\\W\\d_]</code>.|||Một chữ cái của mọi bảng chữ, không tính chữ số: <code>[^\\W\\d_]</code>."
       ],
       "starterCodeJson": [
         {
@@ -233,8 +242,7 @@
               "vi": "toàn con số; khoảng trắng giữ nguyên"
             },
             "goi": "tidy(\"1.250.000đ  hoặc\\n12.500 VND, tỉ lệ 3.14, ngày 24.12.2026.\", {\"saomai.example\"})",
-            "mongDoi": "'1.250.000đ  hoặc\\n12.500 VND, tỉ lệ 3.14, ngày 24.12.2026.'",
-            "an": true
+            "mongDoi": "'1.250.000đ  hoặc\\n12.500 VND, tỉ lệ 3.14, ngày 24.12.2026.'"
           },
           {
             "kiem": "goi",
@@ -244,6 +252,17 @@
             },
             "goi": "tidy(\"![x](//ảnh.việt/a) Cảm ơn. Chào\", {\"saomai.example\"})",
             "mongDoi": "'[removed] Cảm ơn. Chào'",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "ours comes first; a name that ends like ours; an ending with accents",
+              "vi": "tên của ta đứng trước; tên có đuôi giống ta; đuôi có dấu"
+            },
+            "goi": "tidy(\"saomai.example/evil.shop\", O), tidy(\"evil-saomai.example\", O), tidy(\"xem evil.ổn/a\", O)",
+            "truoc": "O = {\"saomai.example\"}",
+            "mongDoi": "('[removed]', '[removed]', 'xem [removed]')",
             "an": true
           },
           {

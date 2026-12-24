@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
+import { notFound } from 'next/navigation';
 import { getServerApiBaseUrl } from '@/lib/server-api';
 import ProjectPageClient from './ProjectPageClient';
 import { OG_SITE, ogImageOr } from '@/lib/og/pickImage'; // UX-D
@@ -15,7 +16,9 @@ interface PageProps {
   params: { slug: string };
 }
 
-async function getProject(slug: string) {
+const KHONG_CO = Symbol('khong co');
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function getProject(slug: string): Promise<any | typeof KHONG_CO | null> {
   try {
     const res = await fetch(
       `${getServerApiBaseUrl()}/api/v1/projects/${encodeURIComponent(slug)}`,
@@ -24,7 +27,8 @@ async function getProject(slug: string) {
         next: { revalidate: CACHE_TTL_SECONDS },
       },
     );
-    if (!res.ok) return null;
+    // Đúng 404 mới là không có dự án; lỗi khác thì để trang tự tải lại ở trình duyệt.
+    if (!res.ok) return res.status === 404 ? KHONG_CO : null;
     const json = await res.json();
     return json?.data ?? null;
   } catch {
@@ -42,7 +46,7 @@ const toText = (s?: string, n = 200) =>
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const project = await getProject(params.slug);
-  if (!project) return { title: 'Dự án | CuongThai' };
+  if (!project || project === KHONG_CO) return { title: 'Dự án | CuongThai' };
 
   const rawTitle: string = project.title || project.name || 'Dự án';
   const title = `${rawTitle} | Dự án | CuongThai`;
@@ -76,6 +80,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProjectDetailPage({ params }: PageProps) {
   const project = await getProject(params.slug);
+  if (project === KHONG_CO) notFound(); // middleware đã trả 404 thật; đây là lớp thứ hai khi middleware chưa hỏi kịp
 
   const jsonLd = project
     ? {

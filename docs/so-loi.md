@@ -5816,3 +5816,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `cuongMini/giuDanhTinh.ts` sửa câu tự xưng ngay trên luồng chữ, đặt ở `chayChuoi` nên áp cho khung chat và gia sư ở mọi bậc; câu hỏi loại này cũng được trả lời bằng mã trước khi tới model.
 - **Ảnh hưởng:** mọi bậc, từ khi có khung chat.
 - **Bài học:** điều không bao giờ được nói thì phải chặn ở đầu ra, lời dặn chỉ làm giảm khả năng xảy ra.
+
+## 24/12/2026 — Trang dự án hiện chín dự án mẫu như dự án thật
+- **Triệu chứng:** mở /projects/e-commerce-dashboard và vài địa chỉ tương tự vẫn ra một trang dự án đầy đủ dù không có dự án đó; mục "Dự án liên quan" và trước/sau của dự án thật cũng dẫn tới dự án mẫu.
+- **Nguyên nhân:** `store/projectStore.ts` giữ dữ liệu mẫu từ hồi chưa có API; `ProjectPageClient.tsx` lùi về đó khi API không có dự án và lấy luôn làm danh sách liên quan.
+- **Cách sửa:** xoá kho mẫu; liên quan và trước/sau tính từ danh sách API (`lib/duAnLienQuan.ts`); địa chỉ lạ trả 404 bằng middleware của WEB-59, trang gọi thêm `notFound()` khi API trả đúng 404.
+- **Ảnh hưởng:** mọi trang dự án, từ khi có API dự án.
+- **Bài học:** dữ liệu mẫu để dựng giao diện phải gỡ khi nối API; đường lùi về dữ liệu giả tệ hơn một trang báo lỗi. `duAnLienQuan.test.ts` giữ điều này.

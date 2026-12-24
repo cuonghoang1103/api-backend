@@ -11,13 +11,14 @@ import { useTranslation } from '@/context/LocaleContext';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
 import SanKhau from './SanKhau';
-import { CO_GIAO_THUA, CO_NAM_MOI, CO_TET } from './coCanh';
+import { CO_GIAO_THUA, CO_NAM_MOI, CO_TET, CO_XUAN } from './coCanh';
 import { laDemGiaoThua } from './lichNamMoi';
 import type { CoCanh } from './timSan';
 
 export interface CanhProps { bo: number; chay: boolean; en: boolean; yen: boolean }
 const CANH: Partial<Record<Le | Mua, { co: readonly CoCanh[]; /** cảnh có CuongMini ⇒ nút ở góc nhường */ mini: boolean; Ve: ComponentType<CanhProps> }>> = {
   namMoi: { co: CO_NAM_MOI, mini: true, Ve: dynamic(() => import('./CanhNamMoi'), { ssr: false }) },
+  xuan: { co: CO_XUAN, mini: true, Ve: dynamic(() => import('./CanhXuan'), { ssr: false }) },
   tet: { co: CO_TET, mini: true, Ve: dynamic(() => import('./CanhTet'), { ssr: false }) },
 };
 /** Trang có CuongMini riêng đang đi lại, nói chuyện (sảnh ngoại ngữ) thì không dựng cảnh có CuongMini thứ hai. */

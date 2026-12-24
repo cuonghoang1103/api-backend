@@ -16,7 +16,7 @@ export const parseDatLe = (raw: unknown): DatLe => (typeof raw === 'string' && (
 /** Ngày sinh nhật CuongThai [tháng, ngày], hằng năm. Không ghi và không hiện năm sinh ở đâu cả. */
 export const NGAY_SINH_NHAT: readonly [number, number] = [11, 3];
 /** Chủ đề đã có cảnh thật. Chưa có thì không hiện trong bảng chọn và không tự bật. */
-export const DA_CO_CANH: ReadonlySet<Le | Mua> = new Set<Le | Mua>(['dong', 'noel', 'namMoi', 'tet']);
+export const DA_CO_CANH: ReadonlySet<Le | Mua> = new Set<Le | Mua>(['dong', 'noel', 'namMoi', 'tet', 'xuan']);
 
 /** Mùa làm nền màu khi người dùng chọn thẳng lễ đó. */
 export const MUA_CUA_LE: Record<Le, Mua> = { tet: 'xuan', valentine: 'xuan', phuNu: 'xuan', quocLe: 'ha', trungThu: 'thu', halloween: 'thu', noel: 'dong', namMoi: 'dong', sinhNhat: 'xuan' };
@@ -58,7 +58,7 @@ export interface HaiThu { vi: string; en: string }
 export const TEN_LUA_CHON: Record<LuaChon, { ten: HaiThu; moTa: HaiThu }> = {
   tuDong: { ten: { vi: 'Tự động', en: 'Automatic' }, moTa: { vi: 'Đổi theo mùa và ngày lễ', en: 'Follows the season and holidays' } },
   tat: { ten: { vi: 'Tắt', en: 'Off' }, moTa: { vi: 'Giao diện thường, không hiệu ứng', en: 'Plain look, no effects' } },
-  xuan: { ten: { vi: 'Xuân', en: 'Spring' }, moTa: { vi: 'Cánh hoa anh đào rơi và đọng lại', en: 'Cherry petals fall and settle' } },
+  xuan: { ten: { vi: 'Xuân', en: 'Spring' }, moTa: { vi: 'Cái cây lớn theo bài bạn học xong', en: 'A tree that grows with your lessons' } },
   ha: { ten: { vi: 'Hạ', en: 'Summer' }, moTa: { vi: 'Cát, vỏ sò, bong bóng chạm là vỡ', en: 'Sand, shells, bubbles that pop' } },
   thu: { ten: { vi: 'Thu', en: 'Autumn' }, moTa: { vi: 'Lá vàng rơi, gom được thành đống', en: 'Golden leaves you can sweep into piles' } },
   dong: { ten: { vi: 'Đông', en: 'Winter' }, moTa: { vi: 'Tuyết rơi và đọng trên các khung', en: 'Snow falls and settles on the panels' } },

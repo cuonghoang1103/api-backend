@@ -7,3 +7,5 @@ export const CO_TET: readonly CoCanh[] = [{ rong: 440, cao: 150, nhoNhat: 0.7 },
 export const CO_NAM_MOI: readonly CoCanh[] = [{ rong: 360, cao: 150, nhoNhat: 0.7, can: 0 }];
 /** Riêng đêm giao thừa: thêm bản gọn cho điện thoại, chỉ dòng đếm ngược và CuongMini. */
 export const CO_GIAO_THUA: readonly CoCanh[] = [...CO_NAM_MOI, { rong: 200, cao: 68, nhoNhat: 0.86 }];
+/** Xuân: CuongMini với bình tưới và cái cây · bản gọn đứng sát cây hơn. */
+export const CO_XUAN: readonly CoCanh[] = [{ rong: 400, cao: 150, nhoNhat: 0.7 }, { rong: 296, cao: 150, nhoNhat: 0.62 }];

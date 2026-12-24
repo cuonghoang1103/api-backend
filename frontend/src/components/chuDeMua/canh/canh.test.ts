@@ -5,7 +5,8 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { CHO_MO, DUA_BAO, LOI_CHUC, VIET_CHU, X, loiHomNay, nhanNgay, soMaiNo } from './lichTet';
 import { chonCo, doanTrong } from './choTrong';
-import { CO_NAM_MOI, CO_TET } from './coCanh';
+import { CO_NAM_MOI, CO_TET, CO_XUAN } from './coCanh';
+import { SAN_XUAN, TRONG, bongMoi, cayCua, choTuoi, docNho, ghe, kichNghi, kichTuoi, loiCay } from './lichXuan';
 import { DAI_LUOT, LUOT_PHAO, chonChoPhao, demNguoc, laDemGiaoThua } from './lichNamMoi';
 
 const O = fileURLToPath(new URL('./', import.meta.url)), cot = (n: number, v: number) => new Float32Array(n).fill(v);
@@ -36,6 +37,18 @@ describe('năm mới', () => {
     for (const c of ds) { assert.ok(c.x - c.r >= 0 && c.x + c.r <= 1440 && c.y - c.r >= 64); assert.ok(c.luc + 0.62 + 2.2 <= 5.6, String(c.luc)); for (const b of hop) assert.ok(Math.hypot(Math.max(b.x - c.x, 0, c.x - b.x - b.w), Math.max(b.y - c.y, 0, c.y - b.y - b.h)) >= c.r); }
   });
   it('điện thoại có bản nhỏ đêm 31/12 và ngày 1/1, ngày khác thì không', () => { assert.deepEqual([[2026, 11, 30], [2026, 11, 31], [2027, 0, 1], [2027, 0, 2]].map(([y, m, d]) => laDemGiaoThua(new Date(y, m, d))), [false, true, true, false]); });
+});
+describe('cái cây mùa xuân', () => {
+  it('mỗi bài một bông, cây chỉ lớn lên chứ không bao giờ héo', () => {
+    let t = cayCua(0); assert.deepEqual(t, { muc: 1, bong: 0, chim: false, to: false }); for (let d = 1; d <= 300; d++) { const c = cayCua(d); assert.ok(c.muc >= t.muc && c.bong >= t.bong && +c.chim >= +t.chim && +c.to >= +t.to); if (d <= 60) assert.equal(c.bong, d); t = c; }
+    assert.deepEqual([4, 5, 24, 25, 40].map((d) => cayCua(d).muc), [1, 2, 2, 3, 3]); assert.equal(t.bong, 60);
+  });
+  it('bông mới: lần đầu xem thì không, học thêm ba bài thì ba, nhiều quá thì sáu', () => assert.deepEqual([bongMoi(12, null), bongMoi(12, 9), bongMoi(12, 12), bongMoi(50, 3), bongMoi(2, 9)], [0, 3, 0, 6, 0]));
+  it('khách: mỗi ngày ghé tính một lần, nghỉ lâu không bị trừ, dữ liệu hỏng thì bắt đầu lại', () => { let n = ghe(TRONG, '2027-3-1'); n = ghe(n, '2027-3-1'); assert.equal(n.ngay, 1); n = ghe(docNho(JSON.stringify(n)), '2027-4-20'); assert.equal(n.ngay, 2); assert.deepEqual(docNho('{hỏng'), TRONG); assert.deepEqual(docNho('{"ngay":"x"}'), TRONG); });
+  it('hai cách bày: CuongMini không ra ngoài sân, tưới đúng gốc cây, bình ở tay suốt đường đi, về đúng chỗ cũ', () => {
+    for (const bo of [0, 1]) { const san = SAN_XUAN[bo]; assert.equal(CO_XUAN[bo].rong, san.rong); const ds = kichTuoi(bo); for (const b of [...ds, ...kichNghi(bo)]) { assert.ok(b.x - 20 >= 0 && b.x + 104 <= san.rong); if (b.dang === 'di' || b.dang === 'tuoi') assert.equal(b.binh, 'tay'); } assert.equal(ds.find((b) => b.dang === 'tuoi')!.x, choTuoi(bo)); assert.equal(ds.at(-1)!.x, san.xa); assert.ok(choTuoi(bo) + 104 < san.cay + 60); }
+  });
+  it('lời nhắc đủ hai tiếng, số ít số nhiều tiếng Anh', () => { assert.match(loiCay(1, false).en, /1 blossom,/); assert.match(loiCay(7, true).en, /7 blossoms/); assert.match(loiCay(0, false).vi, /bông đầu tiên/); });
 });
 it('mọi cảnh: không vòng lặp, không hoạt ảnh trên svg, sân không nhận chuột', () => {
   const css = readFileSync(`${O}canh.module.css`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); assert.match(css, /\.san \{[^}]*pointer-events: none/); assert.doesNotMatch(css, /svg[^{,]*\{[^}]*animation|infinite/); for (const f of readdirSync(O).filter((x) => /\.tsx?$/.test(x) && !x.includes('.test.'))) assert.doesNotMatch(readFileSync(O + f, 'utf8'), /requestAnimationFrame|setInterval/, f);

@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { it } from 'node:test';
-import { HOI_DAP_WEB } from '../../../../../src/services/kienThucCuongThai/hoiDapWeb';
 import { KICH_BAN } from '../dang';
 import { CUA_MIENG, KHO_CHUNG } from './khoChung';
 import { KHO_GIO } from './khoGio';
 import { KHO_LE } from './khoLe';
 import { KHO, cauHoi, chonLoi, gioHomNay, leHomNay, maCau, muaThi, nhomDuoc, nhomTrang, thuHomNay, type TenNhom, type TinhHinh } from './luat';
 import { CACH_NHAU, MOI_PHIEN, NHO_CAU, RANH, VANG_MAT, boNgon, trangCam, vuong, type Canh } from './nhip';
+
+// Đọc chữ trong tệp của máy chủ, không import: import là kéo cả Prisma vào lượt kiểm kiểu của giao diện, bản dựng Docker sẽ đỏ.
+const HOI_DAP_WEB = [...fs.readFileSync(new URL('../../../../../src/services/kienThucCuongThai/hoiDapWeb.ts', import.meta.url), 'utf8').matchAll(/^\s*\{ id: '([^']+)'/gm)].map((m) => ({ id: m[1] }));
 
 const moi = Object.entries(KHO).flatMap(([n, x]) => x.cau.map((c, i) => ({ id: maCau(n as TenNhom, i), n: n as TenNhom, c })));
 const VIET = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;

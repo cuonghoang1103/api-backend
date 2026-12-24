@@ -6067,3 +6067,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đổi thành mặc định đóng: phải có vế vô hại, và không vế nào hỏi nội dung (con số, phép tính, ký hiệu, chữ nước ngoài, thuật ngữ, câu hỏi định nghĩa); gõ có dấu thì chỉ nhận đúng chữ có dấu; `THI_ANH`, `THI_NGAY`; `LocRa` nhận thêm các câu trước, `giuDanhTinh.ts` thay lời chấm ngay ở đầu ra.
 - **Ảnh hưởng:** khung chat khi đang thi, mọi bậc; gia sư bài học.
 - **Bài học:** lớp chặn thì mặc định phải là đóng; liệt kê thứ được mở chứ đừng liệt kê thứ phải chặn. Bộ câu thử nằm ở `phongThi.cau.json`, thêm câu mới vào đó.
+
+## 24/12/2026 — Kiểm kiểu của giao diện đỏ vì một phép thử import tệp của máy chủ
+- **Triệu chứng:** `frontend tsc` trên cây sạch báo thiếu `@prisma/client` ở hơn mười tệp `src/services`, trong khi tsc ở cây làm việc thì sạch.
+- **Nguyên nhân:** `loiNhan.test.ts` import `hoiDapWeb.ts` để soát mã mẹo; tệp đó vừa được nối với phần đọc số liệu nên kéo cả Prisma theo. Cây làm việc có sẵn `node_modules` ở gốc nên không thấy.
+- **Cách sửa:** phép thử đọc chữ trong tệp và lấy mã bằng biểu thức tìm, không import.
+- **Ảnh hưởng:** chưa lên web. Nếu lọt thì bản dựng Docker của giao diện hỏng, lượt deploy dừng.
+- **Bài học:** tsc xanh ở cây làm việc chưa chắc xanh ở nơi dựng. Phải kiểm trên cây sạch đúng SHA trước khi gọi là xong, như `kiem-ci-truoc-push.sh`.

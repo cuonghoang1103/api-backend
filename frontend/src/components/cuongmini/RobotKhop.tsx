@@ -1,6 +1,6 @@
 /**
  * Con robot có khớp: vẽ một dáng (dang.ts) và chuyển mềm sang dáng kế tiếp. Chỉ một svg. Lúc chuyển dáng thì ghi thẳng vài thuộc tính (tay, chân, đầu, thân)
- * tối đa 25 lần một giây, không qua React; đứng yên thì không có vòng lặp nào. Đang cuộn trang thì dừng lại, cuộn xong đi tiếp.
+ * 14 lần một giây ở cỡ nhỏ, 25 lần ở cỡ lớn, không qua React; đứng yên thì không có vòng lặp nào. Đang cuộn trang thì dừng lại, cuộn xong đi tiếp.
  */
 import { useLayoutEffect, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
 import { canhTay, ongChan, tron, type Dang, type KieuMat, type The, type Vat } from './dang';
@@ -30,8 +30,8 @@ export interface Da {
   chan: 'chan' | 'xich' | 'khong'; mauChan?: string; xich?: ReactNode; /** vẽ sau lưng */ sau?: ReactNode; tay?: number; vien?: string; vat?: Record<string, ReactNode>;
 }
 
-export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da }: {
-  da?: Da;
+export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da, nho = false }: {
+  da?: Da; /** hiện ở cỡ nhỏ (góc trang): 14 khung một giây là đủ, nhẹ máy gần một nửa */ nho?: boolean;
   d: Dang; /** nét mặt đang hiện, khác `d` khi chớp mắt: đổi mắt không làm lại chuyển động */ net?: Dang; /** thời gian chuyển sang dáng này; 0 = đổi ngay */ ms: number; u: string; mac: DoRobot | null; /** vẽ một lần, không chuyển động */ tinh: boolean;
   /** phủ lên thân lúc ngủ theo mùa */ phu?: ReactNode; /** đồ cầm tay của mùa */ cam?: CamDo; /** bước của đèn ngực */ dem?: number;
 }) {
@@ -42,10 +42,10 @@ export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da 
     const ghi = (t: The) => { nay.current = t; const a = thuoc(t); for (const x of ds) { const v = a[x.k]; if (v !== x.cu) { x.cu = v; x.e.setAttribute(x.t, v); } } };
     const tu = nay.current; if (ms <= 0) { ghi(d); return undefined; } ghi(tu);
     /* Hẹn giờ thay cho requestAnimationFrame: rAF bắt trình duyệt dựng khung 60 lần một giây dù chỉ vẽ 25 lần. */
-    let h = 0; let qua = 0; let truoc = performance.now(); const nhip = ms > 900 ? 84 : 40; const f = ms < 260 ? nhanh : muot;
+    let h = 0; let qua = 0; let truoc = performance.now(); const nhip = nho ? (ms > 900 ? 130 : 72) : ms > 900 ? 84 : 40; const f = ms < 260 ? nhanh : muot;
     const lap = () => { const nayGio = performance.now(); if (!dangCuon()) qua += Math.min(nayGio - truoc, nhip * 2.5); truoc = nayGio; const k = Math.min(1, qua / ms); if (!dangCuon() || k >= 1) ghi(k >= 1 ? d : tron(tu, d, f(k))); if (k < 1) h = window.setTimeout(lap, nhip); };
     h = window.setTimeout(lap, 16); return () => window.clearTimeout(h);
-  }, [d, ms, tinh, mac, cam]);
+  }, [d, ms, tinh, mac, cam, nho]);
 
   const lung = !!d.lung; const T = (b: 'T' | 'P') => <><path data-k={`t${b}`} d={A[`t${b}`]} stroke={da?.vien ?? '#3d489f'} strokeOpacity=".5" strokeWidth={(da?.tay ?? 16.5) + 3} strokeLinecap="round" fill="none" /><path data-k={`t${b}`} d={A[`t${b}`]} stroke="var(--cmr-tay)" strokeWidth={da?.tay ?? 16.5} strokeLinecap="round" fill="none" /><circle data-k={`h${b}`} transform={A[`h${b}`]} r="9" fill="var(--cmr-body-light)" /></>;
   const sau = d.sau ?? ''; const chan = (b: 'T' | 'P') => (d.ngoi ? <g key={b} data-k={`c${b}`} transform={A[`c${b}`]}><ellipse cx={b === 'T' ? -11 : 11} cy="6" rx="14" ry="9.6" fill={da?.mauChan ?? 'var(--cmr-body-light)'} /></g> : <g key={b}><path data-k={`o${b}`} d={A[`o${b}`]} stroke={da?.mauChan ?? 'var(--cmr-tay)'} strokeWidth="16" strokeLinecap="round" /><g data-k={`c${b}`} transform={A[`c${b}`]}><rect x="-10" y="-8" width="20" height="19" rx="9" fill={da?.mauChan ?? 'var(--cmr-body-light)'} />{d.luoi && <path d="M-7 11 V15 M7 11 V15 M-15 16 H13 Q18 16 17.5 11" stroke="#8fa3d8" strokeWidth="4" strokeLinecap="round" fill="none" />}</g></g>);

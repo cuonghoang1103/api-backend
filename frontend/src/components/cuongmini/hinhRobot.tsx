@@ -100,4 +100,4 @@ export const VAT: Record<string, ReactNode> = {
   z0: ngu(0), z1: ngu(1), z2: ngu(2), z3: ngu(3),
 };
 /** Tai nghe ôm lấy đầu mây, vẽ trong lớp đầu. */
-export const TaiNghe = () => <><path d="M24 74 C20 20 58 5 84 5 C110 5 148 20 144 74" stroke="#ffb64a" strokeWidth="6.5" strokeLinecap="round" fill="none" /><rect x="13" y="60" width="17" height="33" rx="8.5" fill="#f2904a" /><rect x="138" y="60" width="17" height="33" rx="8.5" fill="#f2904a" /><rect x="17" y="65" width="5" height="17" rx="2.5" fill="#ffd9a8" /></>;
+export const TaiNghe = () => <><path d="M28 72 C26 26 56 9.5 84 9.5 C112 9.5 142 26 140 72" stroke="#ffb64a" strokeWidth="6" strokeLinecap="round" fill="none" /><rect x="18" y="61" width="15" height="30" rx="7.5" fill="#f2904a" /><rect x="135" y="61" width="15" height="30" rx="7.5" fill="#f2904a" /><rect x="21.6" y="66" width="4.4" height="15" rx="2.2" fill="#ffd9a8" /></>;

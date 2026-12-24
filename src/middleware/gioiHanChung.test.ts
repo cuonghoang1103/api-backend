@@ -10,11 +10,12 @@ import jwt from 'jsonwebtoken';
 process.env.JWT_SECRET ||= 'khoa-chi-dung-cho-test-khoa-chi-dung-cho-test';
 const { config } = await import('../config/env.js');
 const { taoGioiHanChung } = await import('./gioiHanChung.js');
+const { taoVe } = await import('../services/nhac/veNghe.js');
 
 const kyToken = (userId: unknown, bi = config.jwtSecret, han: string | number = '1h') =>
   jwt.sign({ userId, roles: [] }, bi, { expiresIn: han as never });
 
-async function voi(o: { max: number; maxIp: number }, f: (goi: (h?: Record<string, string>) => Promise<{ status: number; headers: Headers; body: any }>) => Promise<void>) {
+async function voi(o: { max: number; maxIp: number }, f: (goi: (h?: Record<string, string>, hoi?: string) => Promise<{ status: number; headers: Headers; body: any }>) => Promise<void>) {
   const app = express();
   app.set('trust proxy', 'loopback, linklocal, uniquelocal'); // y như src/index.ts
   app.use(cookieParser());
@@ -24,7 +25,7 @@ async function voi(o: { max: number; maxIp: number }, f: (goi: (h?: Record<strin
   await new Promise<void>((r) => sv.listen(0, '127.0.0.1', r));
   const url = `http://127.0.0.1:${(sv.address() as AddressInfo).port}/api/x`;
   try {
-    await f(async (headers = {}) => { const r = await fetch(url, { headers }); return { status: r.status, headers: r.headers, body: await r.json() }; });
+    await f(async (headers = {}, hoi = '') => { const r = await fetch(url + hoi, { headers }); return { status: r.status, headers: r.headers, body: await r.json() }; });
   } finally { sv.closeAllConnections(); sv.close(); }
 }
 // nginx nối IP thật vào CUỐI header.
@@ -72,4 +73,15 @@ test('trần IP: nhiều tài khoản cùng một IP vẫn bị chặn, IP khác
 test('máy chủ Next trong mạng Docker (không XFF) dùng trần IP, không phải mức một khách', () => voi({ max: 1, maxIp: 3 }, async (goi) => {
   for (let i = 0; i < 3; i++) assert.equal((await goi()).status, 200);
   assert.equal((await goi()).status, 429);
+}));
+
+test('link phát nhạc mang vé: tính cho người của vé, khách cùng mạng hết lượt không làm tắt nhạc', () => voi({ max: 2, maxIp: 100 }, async (goi) => {
+  const ve = (id: number | null, giay = 600) => `?ve=${encodeURIComponent(taoVe(id, 'n', giay))}`;
+  for (let i = 0; i < 2; i++) assert.equal((await goi(tu('9.9.9.9'))).status, 200);
+  assert.equal((await goi(tu('9.9.9.9'))).status, 429, 'giỏ khách của mạng đã đầy');
+  assert.equal((await goi(tu('9.9.9.9'), ve(7))).status, 200);
+  assert.equal((await goi(tu('9.9.9.9'), ve(7, -60))).status, 200, 'vé vừa hết hạn giữa bài vẫn là người đó');
+  assert.equal((await goi(tu('9.9.9.9'), ve(7))).status, 429, 'vé không phải lối đi miễn giới hạn');
+  assert.equal((await goi(tu('9.9.9.9', kyToken(7)))).status, 429, 'vé và đăng nhập của cùng người chung một giỏ');
+  for (const x of [`${ve(8)}x`, '?ve=8.zzzzzz.n.abc', ve(null), ve(8, -5 * 3600), '?ve=a&ve=b']) assert.equal((await goi(tu('9.9.9.9'), x)).status, 429, `vé rác tính như khách: ${x.slice(0, 12)}`);
 }));

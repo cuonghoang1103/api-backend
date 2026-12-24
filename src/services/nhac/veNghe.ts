@@ -55,6 +55,16 @@ export function kiemVe(ve: string, phamVi: PhamViVe, tep: number | string, bayGi
   return { ok: true, userId };
 }
 
+/** Người của vé, chỉ để ĐẾM LƯỢT (gioiHanChung.ts), không phải để cho nghe: chữ ký đúng là đủ, vé hết hạn dưới 4 giờ vẫn tính vì bài đang phát dở còn dùng. */
+export function nguoiCuaVe(ve: unknown, bayGio = Date.now()): number | null {
+  if (typeof ve !== 'string' || ve.length > 120) return null;
+  const p = ve.split('.');
+  if (p.length !== 4) return null;
+  const dung = Buffer.from(ky(p.slice(0, 3).join('.'))); const nhan = Buffer.from(p[3]!);
+  if (dung.length !== nhan.length || !crypto.timingSafeEqual(dung, nhan)) return null;
+  return parseInt(p[1]!, 36) * 1000 + LUOT_TOI_DA_MS > bayGio ? parseInt(p[0]!, 36) || null : null;
+}
+
 /** Bỏ tham số `ve` khỏi link (trước khi phát link cho người khác trong phòng nghe chung). */
 export function boVe(url: string): string {
   if (!/[?&]ve=/.test(url)) return url;

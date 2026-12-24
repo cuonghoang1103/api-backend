@@ -10,7 +10,7 @@ import { coBanMay, laBaiMay, linkTepMay } from '@/lib/nhac/khoMay';
 import { setAudioAnalyser } from '@/hooks/useAudioAnalyser';
 import { loadYouTubeAPI, isYouTubeUrl } from '@/lib/youtube-player';
 import { getMediaUrl } from '@/lib/utils';
-import { boVe, giuVeTuoi, laLinkPhat, linkCoVe, veConHan, xinVe, veBiTuChoi } from '@/lib/veNhac';
+import { boVe, giayPhaiCho, giuVeTuoi, laLinkPhat, linkCoVe, veConHan, xinVe, veBiTuChoi } from '@/lib/veNhac';
 
 // Declare the YouTube IFrame API global
 declare global {
@@ -647,7 +647,17 @@ export default function MusicAudioController() {
         const s = useMusicStore.getState(); const bai = s.currentTrack;
         if (dangPhucHoi || !bai) return;
         if (Date.now() - mocLan > 120_000) { soLan = 0; mocLan = Date.now(); }
-        if (soLan >= 4) { s.pause(); toast.error(`Chưa phát được “${bai.title}”. Thử lại sau ít phút.`); return; }
+        if (soLan >= 4) {
+          // Máy chủ bảo chờ (429) ⇒ đợi đúng số giây đó rồi tự phát tiếp; chỉ hỏi một lần nên không làm giỏ đầy thêm.
+          const giay = laLinkPhat(audio.src) ? await giayPhaiCho(linkCoVe(boVe(audio.src))) : 0;
+          if (giay > 0 && laChinh() && useMusicStore.getState().currentTrack?.id === bai.id) {
+            toast(`Mạng của bạn đang gọi trang quá nhiều. Tự phát lại sau ${giay} giây.`);
+            soLan = 0; mocLan = Date.now() + giay * 1000;
+            setTimeout(() => { if (laChinh() && useMusicStore.getState().currentTrack?.id === bai.id && useMusicStore.getState().isPlaying) void phucHoi(); }, giay * 1000);
+            return;
+          }
+          s.pause(); toast.error(`Chưa phát được “${bai.title}”. Thử lại sau ít phút.`); return;
+        }
         const cho = [0, 1000, 3000, 6000][soLan++] ?? 6000;
         dangPhucHoi = true;
         const giay = audio.currentTime > 0.5 ? audio.currentTime : s.currentTime;

@@ -5719,3 +5719,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** sáu chỗ cùng dùng một địa chỉ mới; phần dữ liệu có cấu trúc của `/about` thêm fanpage và kênh YouTube.
 - **Ảnh hưởng:** ai bấm link cũ đều vào ngõ cụt; Google cũng đọc phải địa chỉ hỏng trong `sameAs`.
 - **Bài học:** Facebook trả mã lỗi cho mọi phép kiểm bằng `curl`, trang sống cũng vậy; muốn biết link sống hay chết phải mở bằng trình duyệt thật.
+
+## 24/12/2026 — Trang nhạc báo "Chưa phát được, thử lại sau ít phút" với mọi bài
+- **Triệu chứng:** đang nghe thì tắt, bấm bài nào cũng báo lỗi; các phần khác của trang vẫn chạy. Máy chủ trả 429 cho 107 lượt phát trong khoảng hai phút.
+- **Nguyên nhân:** kịch bản rà bài của mình chạy trên máy chủ web dùng, gọi hơn 1.300 lượt trong năm phút, làm đầy giỏ khách của mạng nhà (2.000 lượt/15 phút). Thẻ `<audio>` không gửi được cookie nên link phát, dù có vé đã ký, vẫn bị đếm vào giỏ khách đó (`gioiHanChung.ts › taiKhoanTuToken`).
+- **Cách sửa:** vé đúng chữ ký thì tính vào giỏ của người có vé; trình phát gặp 429 thì chờ đúng số giây máy chủ báo rồi tự phát tiếp. Các kịch bản rà web nghỉ 2,5 giây mỗi lượt và dừng hẳn khi gặp 429.
+- **Ảnh hưởng:** ai nghe nhạc trong mạng đông người (lớp học, ký túc xá) đều có thể bị, không chỉ chủ web.
+- **Bài học:** nhận dạng người dùng bằng vé trong link thì mọi lớp phía trước, kể cả bộ đếm lượt, cũng phải hiểu vé đó. Và công cụ của mình không được chạy nhanh hơn một người dùng thật.

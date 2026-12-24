@@ -67,8 +67,15 @@ def assign_driver(db: sqlite3.Connection, code: str, driver: str) -> str:
         )
     if who["depot"] != parcel["depot"] or not who["on_shift"]:
         raise ToolError(f"{driver} is in another depot or not on shift tonight")
+    if parcel["driver"] == driver:
+        raise ToolError(f"{code} already goes with {driver}")
     if who["free_kg"] < parcel["weight_kg"]:
         raise ToolError(f"{driver} has only {who['free_kg']} kg free")
+    # ⟦the driver who had it before gets the room back|||tài xế giữ đơn trước đó được trả lại chỗ trống⟧
+    db.execute(
+        "UPDATE drivers SET free_kg = free_kg + ? WHERE id = ?",
+        [parcel["weight_kg"], parcel["driver"]],
+    )
     db.execute("UPDATE parcels SET driver = ? WHERE code = ?", [driver, code])
     db.execute(
         "UPDATE drivers SET free_kg = free_kg - ? WHERE id = ?",

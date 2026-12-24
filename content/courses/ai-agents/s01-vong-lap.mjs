@@ -3,7 +3,8 @@ import { bai, h, p, ul, ol, bang, bay, kexau, o, dong, hinh, ma, chay, lay, quiz
 import MA from './_ma.mjs';
 
 const VIEC6 = 'Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.';
-const NEN = ['world.py', 'tools.py', 'model.py', 'loop.py'];
+const NOI = ['world.py', 'tools.py', 'turns.py', 'wire.py', 'claude.py'];
+const NEN = [...NOI, 'gpt.py', 'model.py', 'loop.py'];
 const PHANH = [...NEN, 'agent.py'];
 /** Số đo của 1-2-can dùng lại trong mã của 1-2-doan. Lần chạy đầu chưa có thì tạm 1; chạy _chay.mjs hai lượt. */
 const can = (cot, luot) => Number(lay('1-2-can', new RegExp(`^ +${luot}${' +\\d+'.repeat(cot)} +(\\d+)`, 'm'))) || 1;
@@ -11,8 +12,8 @@ const CO_DINH = can(0, 1); const THEM = Math.round((can(1, 6) - can(1, 1)) / 5);
 
 const B1 = bai({
   so: '1.1', slug: 'agt-1-1-tu-viet-loop', ten: ['Write a minimal agent loop yourself', 'Tự viết một vòng lặp agent tối giản'],
-  h2: ['One file that talks, one file that loops', 'Một tệp biết nói chuyện, một tệp biết lặp'],
-  moTa: 'Nhìn tận mắt hai kiểu API gọi tool của Claude và GPT; gói sự khác nhau vào một tệp model.py; viết vòng lặp chưa tới hai mươi dòng trong loop.py; chạy hết việc hoàn cước qua máy phát lại bằng cả hai kiểu; vì sao phải gửi trả nguyên văn lượt của mô hình; và lỗi hay gặp nhất: một lời gọi không có kết quả.',
+  h2: ['Translate at the edge, loop in the middle', 'Dịch ở rìa, lặp ở giữa'],
+  moTa: 'Nhìn tận mắt hai kiểu API gọi tool của Claude và GPT; thống nhất ba từ của riêng ta rồi viết hai người phiên dịch nhỏ, chạy thử được sau từng bước; viết vòng lặp chưa tới hai mươi dòng trong loop.py; chạy hết việc hoàn cước qua máy phát lại bằng cả hai kiểu; vì sao phải gửi trả nguyên văn lượt của mô hình; và lỗi hay gặp nhất: một lời gọi không có kết quả.',
   lead: ['In Lesson 0.1 you were the model, then twelve lines of rules were. Today the chair is for a real language model, and it sits on the other side of an HTTP request. The loop stays small. The work is in saying the same thing to two providers who want to hear it differently.', 'Ở Bài 0.1 bạn đóng vai mô hình, rồi tới mười hai dòng luật. Hôm nay cái ghế dành cho mô hình ngôn ngữ thật, và nó ngồi ở đầu bên kia một yêu cầu HTTP. Vòng lặp vẫn nhỏ. Phần việc nằm ở chỗ nói cùng một điều với hai nhà cung cấp, mà mỗi bên muốn nghe một kiểu.'],
   khoi: [
     h('1. The same wish, twice', '1. Cùng một ý muốn, hai cách nói'),
@@ -53,16 +54,47 @@ print(json.dumps(choice["message"], indent=1))
       [['“the tool has failed”', '“tool bị lỗi”'], ['`is_error: true`', '`is_error: true`'], ['only the text says so', 'chỉ có chữ nói ra']],
       [['the instructions', 'lời dặn chung'], ['field `system`', 'trường `system`'], ['first message, role `system`', 'tin đầu tiên, role `system`']]),
     p('(As of 24 December 2026. OpenAI’s newer Responses API has a third form, and the largest GPT models offer tools only there. Chat Completions is still what most other providers copy.)', '(Tính tới ngày 24/12/2026. Responses API mới hơn của OpenAI là kiểu thứ ba, và các mô hình GPT lớn nhất chỉ cho dùng tool ở đó. Chat Completions vẫn là kiểu mà đa số nhà cung cấp khác chép theo.)'),
-    h('2. All differences in one file', '2. Mọi khác biệt nằm trong một tệp'),
-    p('Three small classes describe what every provider means: the model wants a `Call`, we answer with a `Result`, and everything it says at once is a `Turn`. The rest of the course only knows these three. If a provider changes its form, one file changes.', 'Ba lớp nhỏ mô tả điều mà nhà cung cấp nào cũng muốn nói: mô hình muốn một `Call`, ta trả lại một `Result`, và tất cả những gì nó nói trong một lần là một `Turn`. Phần còn lại của khoá học chỉ biết ba thứ này. Nhà cung cấp đổi kiểu thì chỉ một tệp phải đổi.'),
+    h('2. Three words of our own', '2. Ba từ của riêng ta'),
+    p('If every lesson had to know this table, we would write everything twice. So we first agree on our own words, and translate only at the edge of the program. The model wants a `Call`. We answer with a `Result`. Everything it says at once is a `Turn`.', 'Nếu bài nào cũng phải biết cái bảng này thì thứ gì ta cũng viết hai lần. Vì vậy trước hết ta thống nhất từ của riêng mình, và chỉ dịch ở rìa chương trình. Mô hình muốn một `Call`. Ta trả lại một `Result`. Tất cả những gì nó nói trong một lần là một `Turn`.'),
+    ma('python', MA['turns.py'].ma, 'turns.py'),
+    p('And one small file that sends something and complains in a way that a person can read. Providers do not only answer with errors of their own; now and then a page of some proxy comes back that is not JSON at all.', 'Và một tệp nhỏ lo việc gửi đi, có lỗi thì báo bằng lời người đọc được. Không phải lúc nào nhà cung cấp cũng trả lỗi theo mẫu của họ; thỉnh thoảng thứ quay về là trang báo lỗi của một proxy, chẳng phải JSON.'),
+    ma('python', MA['wire.py'].ma, 'wire.py'),
+    h('3. The translator for Claude', '3. Người phiên dịch cho Claude'),
+    p('Read it from top to bottom as three steps: our history becomes `messages`, the request goes out, the answer becomes a `Turn`.', 'Đọc từ trên xuống thành ba bước: lịch sử của ta thành `messages`, yêu cầu gửi đi, câu trả lời thành một `Turn`.'),
+    ma('python', MA['claude.py'].ma, 'claude.py'),
+    chay({ id: '1-1-mot-luot', phat: true, co: NOI, tep: { 'one_turn.py': `
+from claude import ask_claude
+from tools import TOOLS
+from turns import Result
+
+history = ["Khách SM-1006 đòi hoàn cước."]
+turn = ask_claude("script-refund", "Bạn làm ca đêm.", history, TOOLS)
+print("it wants:", turn.calls)
+
+history += [turn, [Result(turn.calls[0], "trễ 2 ngày, cước 18.000")]]
+turn = ask_claude("script-refund", "Bạn làm ca đêm.", history, TOOLS)
+print("it wants:", turn.calls)
+` }, lenh: 'uv run one_turn.py' }),
+    p('Look at `raw`: the turn of the model goes back **exactly as it came**. Rebuilding it from our own classes would lose what we did not understand, for example the order of the blocks or a signed block of thinking.', 'Để ý `raw`: lượt của mô hình được gửi trả **đúng y như lúc nhận**. Tự dựng lại từ các lớp của ta sẽ làm mất những gì ta không hiểu, ví dụ thứ tự các khối hay một khối suy nghĩ có chữ ký.'),
+    h('4. The translator for GPT', '4. Người phiên dịch cho GPT'),
+    p('The same three steps. Two lines are new. `reasoning_effort` is a rule of this API: according to the [page of the model](https://developers.openai.com/api/docs/models/gpt-6-luna), Chat Completions accepts tools only if thinking beforehand is switched off. And `arguments`: broken JSON does not crash the program; it becomes an argument with a strange name, `call` refuses it, and the model gets to read why.', 'Vẫn ba bước đó. Có hai chỗ mới. `reasoning_effort` là luật của API này: theo [trang của mô hình](https://developers.openai.com/api/docs/models/gpt-6-luna), Chat Completions chỉ nhận tool khi tắt phần suy nghĩ trước. Và `arguments`: JSON hỏng không làm chương trình chết; nó thành một tham số có tên lạ, `call` từ chối, và mô hình được đọc vì sao.'),
+    ma('python', MA['gpt.py'].ma, 'gpt.py'),
+    p('Try it: in `one_turn.py` import `ask_gpt` from `gpt` and use the name `gpt-script-refund`. The two lines of output stay the same. That was the purpose. Now the door that chooses:', 'Thử ngay: trong `one_turn.py`, import `ask_gpt` từ `gpt` và dùng tên `gpt-script-refund`. Hai dòng kết quả vẫn như cũ. Mục đích là vậy. Giờ tới cánh cửa để chọn:'),
     ma('python', MA['model.py'].ma, 'model.py'),
-    p('Two places deserve a second look. `raw`: the turn of the model goes back **exactly as it came**. Rebuilding it from our own classes loses what we did not understand, for example the order of the blocks or a signed block of thinking. And `arguments`: broken JSON does not crash the program; it becomes an argument with a strange name, `call` refuses it, and the model reads why.', 'Hai chỗ đáng nhìn lại. `raw`: lượt của mô hình được gửi trả **đúng y như lúc nhận**. Tự dựng lại từ các lớp của ta sẽ làm mất những gì ta không hiểu, ví dụ thứ tự các khối hay một khối suy nghĩ có chữ ký. Và `arguments`: JSON hỏng không làm chương trình chết; nó thành một tham số có tên lạ, `call` từ chối, và mô hình đọc được vì sao.'),
-    h('3. The loop', '3. Vòng lặp'),
+    chay({ id: '1-1-hai-ben', phat: true, co: [...NOI, 'gpt.py', 'model.py'], tep: { 'both.py': `
+from model import ask
+from tools import TOOLS
+
+for name in ("script-refund", "gpt-script-refund"):
+    turn = ask("Bạn làm ca đêm.", ["Khách SM-1006 đòi hoàn cước."], TOOLS, name)
+    print(name, turn.calls)
+` }, lenh: 'uv run both.py' }),
+    h('5. The loop', '5. Vòng lặp'),
     ma('python', MA['loop.py'].ma, 'loop.py'),
     chay({ id: '1-1-chay', phat: true, co: NEN, lenh: [`AGENT_MODEL=script-refund uv run loop.py "${VIEC6}"`, `AGENT_MODEL=gpt-script-refund uv run loop.py "${VIEC6}"`], win: ['$env:AGENT_MODEL = "script-refund"', `uv run loop.py "${VIEC6}"`, '$env:AGENT_MODEL = "gpt-script-refund"', `uv run loop.py "${VIEC6}"`] }),
     p('Read `run` once more: ask, write down the turn, no calls means finished, otherwise use the tools and write down the results. That is an agent. Everything that you will add in this course goes around these lines, not into the idea.', 'Đọc lại `run` một lần nữa: hỏi, ghi lại lượt vừa nói, không gọi gì nghĩa là xong, có gọi thì dùng tool rồi ghi lại kết quả. Đó là một agent. Mọi thứ bạn thêm vào trong khoá này nằm quanh mấy dòng đó, không thay đổi ý tưởng.'),
     thieu('1-1-that', 'The two runs above follow a script that we wrote. The run of a real Claude and a real GPT on the same job, with its detours, will stand here once it is recorded.', 'Hai lượt chạy ở trên đi theo kịch bản do chúng tôi viết. Lượt chạy của Claude thật và GPT thật trên cùng việc này, kể cả những chỗ đi vòng, sẽ nằm ở đây khi đã ghi được.'),
-    h('4. The mistake everybody makes once', '4. Lỗi ai cũng mắc một lần'),
+    h('6. The mistake everybody makes once', '6. Lỗi ai cũng mắc một lần'),
     chay({ id: '1-1-thieu-ket-qua', phat: true, co: NEN, tep: { 'forgot.py': `
 from loop import SYSTEM
 from model import ask
@@ -128,9 +160,9 @@ print(answer)
 print([item[0] for item in history])
 answer, history = loop("How heavy?", endless, do, 3)
 print(answer, len(history))
-` }, lenh: 'python3 my_loop.py' })] },
+` }, lenh: 'uv run my_loop.py' })] },
   tu: [['turn', 'Everything the model says at once: text, calls, or both.', 'Tất cả những gì mô hình nói trong một lần: chữ, lời gọi, hoặc cả hai.', 'lượt'], ['stop reason', 'Why the model has stopped writing: finished, wants a tool, or cut off.', 'Vì sao mô hình ngừng viết: xong, muốn dùng tool, hay bị cắt.', 'lý do dừng'], ['adapter', 'A thin file that hides the differences between two outside partners.', 'Một tệp mỏng che đi sự khác nhau giữa hai đối tác bên ngoài.', 'lớp chuyển đổi']],
-  chot: [['The loop: ask, note, use the tools, note, again.', 'Vòng lặp: hỏi, ghi lại, dùng tool, ghi lại, làm tiếp.'], ['The differences between providers live in one file.', 'Khác biệt giữa các nhà cung cấp nằm trong một tệp.'], ['Send the turn back as it came, and give every call a result.', 'Gửi trả lượt của mô hình y như lúc nhận, và lời gọi nào cũng phải có kết quả.']],
+  chot: [['The loop: ask, note, use the tools, note, again.', 'Vòng lặp: hỏi, ghi lại, dùng tool, ghi lại, làm tiếp.'], ['The differences between providers stay at the edge.', 'Khác biệt giữa các nhà cung cấp nằm ở rìa chương trình.'], ['Send the turn back as it came, and give every call a result.', 'Gửi trả lượt của mô hình y như lúc nhận, và lời gọi nào cũng phải có kết quả.']],
   nguon: [['Anthropic: how tool use works', ['The form of calls and results.', 'Hình dạng của lời gọi và kết quả.'], 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works']],
   lien: [[['LLM Apps 5.2', 'LLM Apps 5.2'], ['How to describe a tool with a schema.', 'Mô tả một tool bằng schema ra sao.'], '/courses/llm-apps/learn?lessonSlug=llm-5-2-dinh-nghia-tool'], [['Python 8.2', 'Python 8.2'], ['Timeouts and trying again, for the one line that calls the network.', 'Chờ quá giờ và thử lại, cho đúng cái dòng gọi ra mạng.'], '/courses/python/learn?lessonSlug=py-8-2-loi-http']],
 });
@@ -175,7 +207,7 @@ def sent(rounds: int) -> int:
 for rounds in (6, 12, 25, 50):
     share = 1 - rounds * FIXED / sent(rounds)
     print(f"{rounds:>3} rounds {sent(rounds):>8} bytes, history {share:.0%}")
-` }, lenh: 'python3 forecast.py' }),
+` }, lenh: 'uv run forecast.py' }),
     p(`This is a calculation, not a measurement, and it assumes that every round adds as much as ours did on average. (For six rounds it says ${lay('1-2-doan', / 6 rounds +(\d+)/)} bytes; we have measured ${lay('1-2-can', /^ +6.* (\d+)$/m)}.) But the shape is certain: twice as many rounds cost more than twice as much. Hence the three levers of this course: fewer rounds (Chapter 2), a shorter history (Chapter 4), and paying less for the part that does not change (Chapter 9).`, `Đây là phép tính, không phải phép đo, và nó giả định lượt nào cũng thêm chừng ấy như mức trung bình của ta. (Với sáu lượt nó ra ${lay('1-2-doan', / 6 rounds +(\d+)/)} byte; số ta đo được là ${lay('1-2-can', /^ +6.* (\d+)$/m)}.) Nhưng hình dạng thì chắc chắn: gấp đôi số lượt tốn hơn gấp đôi. Từ đó có ba cái cần gạt của khoá này: bớt lượt (Chương 2), lịch sử ngắn hơn (Chương 4), và trả ít hơn cho phần không đổi (Chương 9).`),
     thieu('1-2-token', 'The same table in tokens and dollars, as the provider counts them, for a real run of Claude and of GPT.', 'Cũng bảng này, tính bằng token và đô la theo cách đếm của nhà cung cấp, cho một lượt chạy thật của Claude và của GPT.'),
     h('2. State lives in two places', '2. Trạng thái nằm ở hai chỗ'),
@@ -327,7 +359,7 @@ print(show(cut(history, 400)))
 print(show(cut(history, 10)))
 print(cut(history, 10)[0])
 print(len(history))
-` }, lenh: 'python3 my_cut.py' })] },
+` }, lenh: 'uv run my_cut.py' })] },
   tu: [['stateless', 'Remembers nothing between two requests.', 'Không nhớ gì giữa hai yêu cầu.', 'không giữ trạng thái'], ['history', 'The list of everything said and seen in this run.', 'Danh sách mọi thứ đã nói và đã thấy trong lượt chạy này.', 'lịch sử'], ['resume', 'To go on from a saved run.', 'Chạy tiếp từ một lượt đã lưu.', 'chạy tiếp']],
   chot: [['Each round sends the whole history again.', 'Lượt nào cũng gửi lại toàn bộ lịch sử.'], ['The world is right, the history is a memory.', 'Thế giới mới là đúng, lịch sử chỉ là ký ức.'], ['Cut between rounds and keep the job.', 'Cắt ở giữa hai lượt và giữ lại việc cần làm.']],
   lien: [[['LLM Apps 5.1', 'LLM Apps 5.1'], ['The same round trip, drawn step by step.', 'Cũng vòng đi về đó, vẽ ra từng bước.'], '/courses/llm-apps/learn?lessonSlug=llm-5-1-tool-la-gi']],
@@ -336,18 +368,20 @@ print(len(history))
 const B3 = bai({
   so: '1.3', slug: 'agt-1-3-diem-dung', ten: ['When to stop, and what to say then', 'Điều kiện dừng và câu trả lời cuối'],
   h2: ['It always ends, and it says why', 'Lúc nào cũng kết thúc, và nói rõ vì sao'],
-  moTa: 'Sáu kết cục của một lượt chạy: xong, hết lượt, hết giờ, hết tiền, lặp lại, bị cắt; viết phanh trong agent.py và thử từng cái bằng mô hình giả và đồng hồ giả; vì sao phanh tiền luôn trượt thêm một lượt; bị dừng mà đã lỡ đổi dữ liệu thì nói gì; và tờ biên nhận do mã viết từ kho dữ liệu, không phải do mô hình kể.',
+  moTa: 'Bảy kết cục của một lượt chạy: xong, hết lượt, hết giờ, hết tiền, lặp lại, bị cắt, nhà cung cấp lỗi; viết phanh trong agent.py và thử từng cái bằng mô hình giả và đồng hồ giả; vì sao phanh tiền luôn trượt thêm một lượt; bị dừng mà đã lỡ đổi dữ liệu thì nói gì; và tờ biên nhận do mã viết từ kho dữ liệu, không phải do mô hình kể.',
   lead: ['The loop of Lesson 1.1 ends when the model does not want anything more, or after twelve rounds. The first is a promise of somebody else, the second is a number that says nothing about time or money. Today the loop gets real brakes, and a last sentence you can trust.', 'Vòng lặp ở Bài 1.1 kết thúc khi mô hình không muốn gì nữa, hoặc sau mười hai lượt. Cái đầu là lời hứa của người khác, cái sau là một con số chẳng nói gì về thời gian hay tiền. Hôm nay vòng lặp có phanh thật, và có một câu kết mà bạn tin được.'],
   khoi: [
-    h('1. Six endings', '1. Sáu kết cục'),
+    h('1. Seven endings', '1. Bảy kết cục'),
     bang([['`reason`', '`reason`'], ['What has happened', 'Chuyện gì đã xảy ra'], ['What it means for us', 'Với ta nghĩa là gì']],
       ['`done`', ['the model wants no more tools', 'mô hình không muốn dùng tool nữa'], ['it **thinks** it is finished', 'nó **nghĩ** là đã xong']],
       ['`rounds`', ['too many rounds', 'quá nhiều lượt'], ['the job is harder than planned, or it is lost', 'việc khó hơn dự tính, hoặc nó đang lạc đường']],
       ['`time`', ['too many seconds', 'quá nhiều giây'], ['somebody is waiting', 'có người đang đợi']],
       ['`money`', ['too many dollars', 'quá nhiều đô la'], ['the job is not worth more', 'việc này không đáng hơn thế']],
       ['`stuck`', ['the same call, the same arguments, again', 'vẫn lời gọi đó, tham số đó, lần nữa'], ['more rounds will not help', 'thêm lượt cũng vô ích']],
-      ['`cut`', ['the answer hit `max_tokens`', 'câu trả lời đụng `max_tokens`'], ['half a sentence, or half a call: use neither', 'nửa câu, hoặc nửa lời gọi: đừng dùng cái nào']]),
+      ['`cut`', ['the answer hit `max_tokens`', 'câu trả lời đụng `max_tokens`'], ['half a sentence, or half a call: use neither', 'nửa câu, hoặc nửa lời gọi: đừng dùng cái nào']],
+      ['`error`', ['the provider or the network failed', 'nhà cung cấp hoặc đường mạng hỏng'], ['the most common one in real life; what is changed has to be reported all the same', 'ngoài đời hay gặp nhất; những gì đã đổi vẫn phải được báo lại']]),
     ma('python', MA['agent.py'].ma, 'agent.py'),
+    p('Two lines are easy to overlook. `price(name, Turn(""))` right at the start: if a model is not in our price list, the run refuses to begin. A missing price counted as zero would switch the money brake off, and nobody would notice. And `except`: without it an error of the provider in round 3 would throw away the report on what rounds 1 and 2 have already changed.', 'Có hai dòng dễ bị bỏ qua. `price(name, Turn(""))` ngay lúc bắt đầu: mô hình nào không có trong bảng giá thì lượt chạy từ chối khởi động. Thiếu giá mà tính là 0 thì phanh tiền coi như bị tháo, và chẳng ai hay. Và `except`: không có nó, một lỗi của nhà cung cấp ở lượt 3 sẽ ném luôn bản báo cáo về những gì lượt 1 và 2 đã thay đổi.'),
     p('`ask`, `use` and `clock` are arguments. That looks like a detail and is the reason why everything below can be tried in a second, without a network and without waiting. (You know the trick from [Python 7.4](/courses/python/learn?lessonSlug=py-7-4-mock-pytest).) `Limits` are frozen and come from outside: a driver at a red light gets other limits than the report for the morning.', '`ask`, `use` và `clock` là tham số. Trông như tiểu tiết, nhưng nhờ vậy mọi thứ bên dưới thử được trong một giây, không cần mạng, không phải đợi. (Bạn đã biết mẹo này ở [Python 7.4](/courses/python/learn?lessonSlug=py-7-4-mock-pytest).) `Limits` thì cố định và đưa từ ngoài vào: tài xế đang dừng đèn đỏ có giới hạn khác với bản báo cáo buổi sáng.'),
     h('2. Pull every brake once', '2. Đạp thử từng cái phanh'),
     chay({ id: '1-3-phanh', co: PHANH, tep: { 'brakes.py': `
@@ -369,6 +403,10 @@ def talkative(system, history, tools, name):
     return Turn("Đơn SM-1006 hiện đang", tokens_in=2000, tokens_out=2000, cut=True)
 
 
+def breaks_down(system, history, tools, name):
+    raise RuntimeError("529: overloaded")
+
+
 def slow_clock():
     ticks = count(0, 25)  # ⟦every look at the clock: 25 seconds later|||mỗi lần nhìn đồng hồ là đã qua 25 giây⟧
     return lambda: next(ticks)
@@ -379,11 +417,18 @@ for name, model, limits, clock in (
     ("claude-sonnet-5-5", curious, Limits(), lambda: 0),
     ("claude-haiku-5-5", curious, Limits(seconds=60), slow_clock()),
     ("claude-haiku-5-5", talkative, Limits(), lambda: 0),
+    ("gpt-6-luna", breaks_down, Limits(), lambda: 0),
 ):
     r = run("Tìm đơn của chị Lan.", open_night(), name, limits, model, clock=clock)
-    print(f"{r.reason:<7}{r.rounds:>3} rounds  {r.dollars:.5f} dollars  {name}")
+    print(f"{r.reason:<7}{r.rounds:>3} rounds  {r.dollars:.5f} dollars  "
+          f"price of {name}  {r.problem}")
+try:
+    run("Tìm đơn của chị Lan.", open_night(), "brand-new-model", ask=curious)
+except ValueError as e:
+    print(e)
 ` }, lenh: 'uv run brakes.py' }),
-    p(`The second line is worth a thought: the limit was 0.02 dollars, and ${lay('1-3-phanh', /money .*?rounds +(0\.0\d\d)/)} have been spent. The brake looks **before** each round, when it cannot know what the round will cost. So the last round always goes over. Plan for it: limit = what you can bear, minus one large round. The same model behaviour with Haiku hits the limit of rounds long before the one of money. That is why you need all of them.`, `Dòng thứ hai đáng để nghĩ: trần là 0,02 đô mà đã tiêu ${lay('1-3-phanh', /money .*?rounds +(0\.0\d\d)/).replace('.', ',')}. Phanh nhìn **trước** mỗi lượt, lúc chưa thể biết lượt đó tốn bao nhiêu. Vì vậy lượt cuối luôn lấn qua vạch. Hãy tính sẵn: trần = mức bạn chịu được, trừ đi một lượt lớn. Cùng hành vi đó mà dùng Haiku thì đụng trần số lượt từ lâu trước khi đụng trần tiền. Vì vậy phải có đủ các phanh.`),
+    p('(No model was asked. `curious` makes the tokens up; only the prices are real, from the lists of the two providers on 24 December 2026. For Haiku 5.5 this price holds for requests up to 100,000 tokens.)', '(Không có mô hình nào được hỏi. Số token do `curious` tự đặt ra; chỉ có giá là thật, lấy từ bảng giá của hai nhà cung cấp ngày 24/12/2026. Với Haiku 5.5, giá này áp cho yêu cầu tới 100.000 token.)'),
+    p(`The second line is worth a thought: the limit was 0.02 dollars, and ${lay('1-3-phanh', /money .*?rounds +(0\.0\d\d)/)} have been spent. The brake looks **before** each round, when it cannot know what the round will cost. So the last round always goes over. Plan for it: limit = what you can bear, minus one large round. The clock has the same weakness: a single request may wait 60 seconds (`+"`timeout` in `wire.py`"+`), so a limit of 90 can become 150. The same model behaviour with Haiku hits the limit of rounds long before the one of money. That is why you need all of them.`, `Dòng thứ hai đáng để nghĩ: trần là 0,02 đô mà đã tiêu ${lay('1-3-phanh', /money .*?rounds +(0\.0\d\d)/).replace('.', ',')}. Phanh nhìn **trước** mỗi lượt, lúc chưa thể biết lượt đó tốn bao nhiêu. Vì vậy lượt cuối luôn lấn qua vạch. Hãy tính sẵn: trần = mức bạn chịu được, trừ đi một lượt lớn. Đồng hồ cũng có điểm yếu đó: một yêu cầu có thể chờ tới 60 giây (`+"`timeout` trong `wire.py`"+`), nên trần 90 có khi thành 150. Cùng hành vi đó mà dùng Haiku thì đụng trần số lượt từ lâu trước khi đụng trần tiền. Vì vậy phải có đủ các phanh.`),
     h('3. Four scripts on the same job', '3. Bốn kịch bản, cùng một việc'),
     chay({ id: '1-3-kich-ban', phat: true, co: [...PHANH, 'tasks.py'], tep: { 'four_ways.py': `
 from agent import Limits, run
@@ -399,7 +444,7 @@ for name, limits in (("refund", Limits()), ("clumsy", Limits()),
     print(f"{name:<7}{r.reason:<7}{r.rounds} rounds, changed {r.changed}")
     print("       ", mark(job, db, r.answer) or "marked as done")
 ` }, lenh: 'uv run four_ways.py' }),
-    ul(['`clumsy` types a wrong code, invents a tool and asks for ten times the money. Each time it reads an error that says what is allowed, and in the end the job is done. **Clear errors are cheaper than a better model.**', '`clumsy` gõ sai mã, bịa ra một tool và đòi gấp mười lần số tiền. Lần nào nó cũng đọc được lời báo lỗi nói rõ cái gì được phép, và cuối cùng việc vẫn xong. **Lời báo lỗi rõ ràng rẻ hơn một mô hình tốt hơn.**'],
+    ul(['`clumsy` types a wrong code, invents a tool and asks for ten times the money. **The loop survives each step** and sends back an error that can be read. Our script would go on in any case; whether a real model repairs itself with such an error is measured in Chapter 2.', '`clumsy` gõ sai mã, bịa ra một tool và đòi gấp mười lần số tiền. **Vòng lặp không chết ở bước nào**, và lần nào cũng gửi lại một lời báo lỗi đọc được. Kịch bản thì đằng nào cũng đi tiếp; mô hình thật có sửa được nhờ lời báo đó không, Chương 2 sẽ đo.'],
       ['The same script with five rounds is stopped **after** the refund has been requested. The run has failed, the refund stands. Whoever only reads `reason` tells the colleague “it did not work, please do it by hand”, and the customer gets it twice.', 'Cũng kịch bản đó, chỉ cho năm lượt, thì bị dừng **sau khi** đã đề nghị hoàn tiền. Lượt chạy hỏng, còn đề nghị thì vẫn nằm đó. Ai chỉ đọc `reason` sẽ bảo đồng nghiệp “không được rồi, làm tay giúp nhé”, và khách được hoàn hai lần.'],
       ['`liar` says it is done. `reason` is `done`. Only the depot knows better.', '`liar` nói là đã xong. `reason` là `done`. Chỉ có kho dữ liệu biết sự thật.']),
     h('4. A receipt instead of a story', '4. Tờ biên nhận thay cho lời kể'),
@@ -417,6 +462,7 @@ LINES = {
 STOPPED = {
     "rounds": "hết số lượt", "time": "hết giờ", "money": "hết tiền",
     "stuck": "cứ lặp lại một bước", "cut": "câu trả lời bị cắt",
+    "error": "nhà cung cấp báo lỗi",
 }
 
 
@@ -476,9 +522,9 @@ limits = {"rounds": 12, "money": 0.02}
 print(repr(first_reason(3, 500, 0.001, limits)))
 print(first_reason(12, 0, 0.5, limits), first_reason(2, 0, 0.02, limits))
 print(first_reason(0, 9, 0, {"time": 9}))
-` }, lenh: 'python3 my_brakes.py' })] },
+` }, lenh: 'uv run my_brakes.py' })] },
   tu: [['limit', 'A number at which the program stops, whatever the model wants.', 'Con số mà tới đó chương trình dừng, mặc mô hình muốn gì.', 'giới hạn'], ['partial result', 'What is already changed when a run is stopped.', 'Những gì đã đổi khi lượt chạy bị dừng.', 'kết quả dở dang'], ['receipt', 'Lines about what has changed, written by the program from the data.', 'Mấy dòng về những gì đã đổi, do chương trình viết từ dữ liệu.', 'biên nhận']],
-  chot: [['Rounds, time, money, repetition: you need all four.', 'Lượt, giờ, tiền, lặp lại: cần đủ cả bốn.'], ['Stopped does not mean undone.', 'Bị dừng không có nghĩa là được hoàn tác.'], ['`done` is an opinion; the receipt comes from the data.', '`done` là một ý kiến; biên nhận mới lấy từ dữ liệu.']],
+  chot: [['Rounds, time, money, repetition: you need all four, and a report even when the line goes dead.', 'Lượt, giờ, tiền, lặp lại: cần đủ cả bốn, và đứt mạng thì vẫn phải có báo cáo.'], ['Stopped does not mean undone.', 'Bị dừng không có nghĩa là được hoàn tác.'], ['`done` is an opinion; the receipt comes from the data.', '`done` là một ý kiến; biên nhận mới lấy từ dữ liệu.']],
 });
 
 const B4 = bai({
@@ -609,7 +655,7 @@ print(sorted(needs("bigagent", WANTS)))
 print(only_for("bigagent", ["report"], WANTS))
 print(only_for("bigagent", [], WANTS))
 print(only_for("http", ["report"], WANTS))
-` }, lenh: 'python3 my_weigh.py' })] },
+` }, lenh: 'uv run my_weigh.py' })] },
   tu: [['framework', 'A library that owns the loop and calls your code.', 'Thư viện nắm vòng lặp và gọi tới mã của bạn.'], ['dependency', 'A package that another package needs.', 'Gói mà một gói khác cần tới.', 'gói phụ thuộc'], ['lock-in', 'When leaving costs more than staying.', 'Khi bỏ đi tốn hơn ở lại.', 'bị trói chân']],
   chot: [['Weigh packages, megabytes and seconds before you decide.', 'Cân số gói, số MB và số giây rồi hãy quyết.'], ['Tools, rules and checks stay yours in any case.', 'Tool, quy định và phép kiểm thì đằng nào cũng là của bạn.'], ['One file imports the framework, not all of them.', 'Một tệp import framework, không phải mọi tệp.']],
 });
@@ -707,11 +753,46 @@ show(Runner.run_sync(agent, JOB, max_turns=12).final_output)
 `;
 const BA = { 'three_tools.py': TIEN_CHAY, 'with_langchain.py': LC, 'with_llamaindex.py': LI, 'with_openai.py': OA };
 const BA_TEN = Object.keys(BA);
+/** Cùng ba chương trình, đưa hàm thường không qua cửa: chỉ đổi dòng import. */
+const THUONG = `
+from loop import SYSTEM
+from three_tools import JOB, URL
+from tools import call
+from world import changes, open_night
+
+__all__ = ["JOB", "SYSTEM", "TOOLS", "URL", "show"]
+db = open_night()
+
+
+def find_parcel(code: str) -> dict:
+    """Everything about one parcel, with days_late."""
+    return call(db, "find_parcel", {"code": code})
+
+
+def read_rules(topic: str) -> str:
+    """The company rules on one topic. Read them before you change anything."""
+    return call(db, "read_rules", {"topic": topic})
+
+
+def request_refund(code: str, amount: int, reason: str) -> str:
+    """Ask the manager for a refund of the fee. This pays nothing yet."""
+    wanted = {"code": code, "amount": amount, "reason": reason}
+    return call(db, "request_refund", wanted)
+
+
+TOOLS = [find_parcel, read_rules, request_refund]
+
+
+def show(answer: object) -> None:
+    print(answer)
+    print("changed:", changes(db))
+`;
+const BA_THUONG = { 'plain_tools.py': THUONG, ...BA, ...Object.fromEntries([['with_langchain.py', LC], ['with_llamaindex.py', LI], ['with_openai.py', OA]].map(([a, b]) => [a, b.replace('from three_tools', 'from plain_tools')])) };
 
 const B5 = bai({
   so: '1.5', slug: 'agt-1-5-langchain-llamaindex-sdk', ten: ['LangChain, LlamaIndex and the SDKs of the providers: the same agent', 'LangChain, LlamaIndex và Agent SDK của nhà cung cấp: cùng một agent'],
   h2: ['Four ways to write the same loop', 'Bốn cách viết cùng một vòng lặp'],
-  moTa: 'Viết lại agent hoàn cước bằng LangChain, LlamaIndex và OpenAI Agents SDK, chạy thật trên cùng kịch bản; chép lại yêu cầu để xem mỗi bên gửi đi thứ gì; ba bất ngờ đo được: tool chạy ở luồng khác làm hỏng cơ sở dữ liệu mà agent vẫn báo xong, trần mặc định 9.999 bước, và một tên tool sai làm chết cả lượt; đọc mã Claude Agent SDK (chưa chạy).',
+  moTa: 'Viết lại agent hoàn cước bằng LangChain, LlamaIndex và OpenAI Agents SDK, chạy thật trên cùng kịch bản; chép lại yêu cầu để xem mỗi bên gửi đi thứ gì; ba bất ngờ đo được: tool chạy ở luồng khác bị cơ sở dữ liệu từ chối mà agent vẫn báo xong, trần mặc định 9.999 bước, và một tên tool sai làm chết cả lượt nếu không đổi thiết lập; đọc mã Claude Agent SDK (chưa chạy).',
   lead: ['Same job, same script, same database; only the loop is somebody else’s. Then we look at what each one sent over the wire and at what happens when the model makes a mistake. You will see that the frameworks agree on the easy day and differ on the bad one.', 'Cùng một việc, cùng kịch bản, cùng cơ sở dữ liệu; chỉ có vòng lặp là của người khác. Rồi ta xem mỗi bên đã gửi gì lên đường dây, và chuyện gì xảy ra khi mô hình phạm lỗi. Bạn sẽ thấy các framework giống nhau vào ngày đẹp trời và khác nhau vào ngày xấu trời.'],
   khoi: [
     h('1. One door for all', '1. Một cánh cửa chung'),
@@ -736,60 +817,32 @@ for who, i, end in zip(("LangChain", "LlamaIndex", "OpenAI"), begins,
     schema = tool.get("input_schema") or tool["function"]["parameters"]
     print("   amount:", schema["properties"]["amount"])
 ` }, an: BA_TEN, truoc: BA_TEN.slice(1).map((t) => `python ${t} refund`), lenh: 'uv run compare.py' }),
-    p('(Delete the old `asked.jsonl`, start `uv run playback.py asked.jsonl` in the other terminal, run the three programs once more in this order, then `compare.py`.) Good news: nobody has slipped a long prompt of his own into the request. The differences are in the small print, and one line of it is not small: the OpenAI Agents SDK sends `reasoning_effort: none` for this model, so the model is told not to think before it answers. That may be what you want, but you did not write it. And one thing is missing in all three: our `tools.py` tells the model that the amount is “in dong” and what a code looks like. The thin functions have lost these words, because type hints do not carry them. Each framework has a way to add descriptions to the arguments; you have to know that they are missing.', '(Xoá `asked.jsonl` cũ, bật `uv run playback.py asked.jsonl` ở terminal kia, chạy lại ba chương trình đúng thứ tự này, rồi chạy `compare.py`.) Tin tốt: không ai lén nhét lời dặn dài của riêng mình vào yêu cầu. Khác nhau nằm ở mấy dòng chữ nhỏ, và có một dòng không hề nhỏ: OpenAI Agents SDK gửi `reasoning_effort: none` cho mô hình này, tức là bảo mô hình đừng suy nghĩ trước khi trả lời. Có thể đó đúng là điều bạn muốn, nhưng bạn đâu có viết ra. Và có một thứ thiếu ở cả ba: `tools.py` của ta nói cho mô hình biết số tiền tính “in dong” và mã đơn trông ra sao. Mấy hàm mỏng đã làm rơi những chữ đó, vì kiểu dữ liệu không mang theo được. Framework nào cũng có cách thêm mô tả cho tham số; nhưng bạn phải biết là chúng đang thiếu.'),
+    p('(Delete the old `asked.jsonl`, start `uv run playback.py asked.jsonl` in the other terminal, run the three programs once more in this order, then `compare.py`.) Good news: nobody has slipped a long prompt of his own into the request. The differences are in the small print. The OpenAI Agents SDK sends `reasoning_effort: none`. This is not a whim: for this model Chat Completions accepts tools only with thinking switched off (Lesson 1.1), and the SDK knows it. If the model shall think and use tools, take the Responses API. You only see this by looking at the request. And one thing is missing in all three: our `tools.py` tells the model that the amount is “in dong” and what a code looks like. The thin functions have lost these words, because type hints do not carry them. Each framework has a way to add descriptions to the arguments; you have to know that they are missing.', '(Xoá `asked.jsonl` cũ, bật `uv run playback.py asked.jsonl` ở terminal kia, chạy lại ba chương trình đúng thứ tự này, rồi chạy `compare.py`.) Tin tốt: không ai lén nhét lời dặn dài của riêng mình vào yêu cầu. Khác nhau nằm ở mấy dòng chữ nhỏ. OpenAI Agents SDK gửi `reasoning_effort: none`. Không phải nó tự ý: với mô hình này, Chat Completions chỉ nhận tool khi tắt suy nghĩ (Bài 1.1), và SDK biết điều đó. Muốn mô hình vừa suy nghĩ vừa dùng tool thì phải đi đường Responses API. Đây là thứ bạn chỉ thấy khi xem yêu cầu gửi đi. Và có một thứ thiếu ở cả ba: `tools.py` của ta nói cho mô hình biết số tiền tính “in dong” và mã đơn trông ra sao. Mấy hàm mỏng đã làm rơi những chữ đó, vì kiểu dữ liệu không mang theo được. Framework nào cũng có cách thêm mô tả cho tham số; nhưng bạn phải biết là chúng đang thiếu.'),
     h('3. The bad day', '3. Ngày xấu trời'),
-    p('First surprise. We take away the word `async` and our door, and give the plain functions to the OpenAI Agents SDK, as a beginner would:', 'Bất ngờ thứ nhất. Ta bỏ chữ `async` và cánh cửa của ta, đưa thẳng hàm thường cho OpenAI Agents SDK, như người mới vẫn làm:'),
-    chay({ id: '1-5-nuot-loi', phat: true, co: ['world.py', 'tools.py'], tep: { 'silent.py': `
-from agents import (
-    Agent, OpenAIChatCompletionsModel, Runner, function_tool, set_tracing_disabled)
-from openai import AsyncOpenAI
+    p('First surprise. A beginner would leave out the word `async` and our door, and hand over plain functions. Save this as `plain_tools.py`, and in the three programs import from it instead of `three_tools`:', 'Bất ngờ thứ nhất. Người mới sẽ bỏ chữ `async`, bỏ cánh cửa của ta, và đưa thẳng hàm thường. Lưu đoạn này thành `plain_tools.py`, rồi trong ba chương trình, import từ nó thay cho `three_tools`:'),
+    chay({ id: '1-5-nuot-loi', nen: { lenh: 'python playback.py asked.jsonl', cong: 8750 }, co: [...NEN, 'playback.py'], tep: { ...BA_THUONG, 'what_it_read.py': `
+import json
+from pathlib import Path
 
-from tools import call
-from world import changes, open_night
-
-set_tracing_disabled(True)
-db = open_night()
-
-
-@function_tool
-def find_parcel(code: str) -> dict:
-    """Everything about one parcel, with days_late."""
-    return call(db, "find_parcel", {"code": code})
-
-
-@function_tool
-def read_rules(topic: str) -> str:
-    """The company rules on one topic."""
-    return call(db, "read_rules", {"topic": topic})
-
-
-@function_tool
-def request_refund(code: str, amount: int, reason: str) -> str:
-    """Ask the manager for a refund of the fee."""
-    wanted = {"code": code, "amount": amount, "reason": reason}
-    return call(db, "request_refund", wanted)
-
-
-client = AsyncOpenAI(
-    base_url="http://127.0.0.1:8750/script/refund/v1", api_key="none")
-agent = Agent(
-    name="night shift", tools=[find_parcel, read_rules, request_refund],
-    model=OpenAIChatCompletionsModel(model="gpt-6-luna", openai_client=client))
-result = Runner.run_sync(agent, "Khách SM-1006 đòi hoàn cước vì giao trễ.")
-print(result.final_output)
-print("changed:", changes(db))
-for item in result.new_items:
-    if item.type == "tool_call_output_item":
-        print("the model read:", item.output)
-` }, lenh: 'uv run silent.py' }),
-    p('No crash, exit code 0, a perfect sentence, and **nothing has happened**. The SDK runs ordinary functions in another thread, SQLite refuses a connection from another thread, and the SDK turns the exception into a sentence without details. Our script goes on regardless, as scripts do; a real model would at least read that something is wrong, but not what. The receipt from Lesson 1.3 would have shown it. With `async` functions and our own door it does not happen: they run in the thread of the loop, and the error text is ours.', 'Không chết, mã thoát 0, một câu trả lời hoàn hảo, và **chưa có gì xảy ra cả**. SDK chạy hàm thường ở một luồng khác, SQLite từ chối kết nối từ luồng khác, và SDK biến lỗi đó thành một câu không có chi tiết. Kịch bản của ta thì cứ đi tiếp, kịch bản là vậy; mô hình thật ít ra còn đọc được là có gì đó hỏng, nhưng không biết hỏng gì. Tờ biên nhận ở Bài 1.3 sẽ lộ ra ngay. Dùng hàm `async` và cánh cửa của ta thì không bị: chúng chạy trong chính luồng của vòng lặp, và lời báo lỗi là của ta.'),
+for line in Path("asked.jsonl").open(encoding="utf-8"):
+    messages = json.loads(line)["messages"]
+    if sum(m["role"] == "assistant" for m in messages) == 1:
+        last = messages[-1]["content"]
+        text = last if isinstance(last, str) else last[0]["content"]
+        text = text if isinstance(text, str) else text[0]["text"]
+        print("the model read:", " ".join(text.split())[:98])
+` }, an: BA_TEN, lenh: ['uv run with_langchain.py refund ⟨2⟩', 'uv run with_llamaindex.py refund', 'uv run with_openai.py refund', 'uv run what_it_read.py'] }),
+    p('LangChain stops at once with the error. The other two run to the end, exit code 0, a perfect sentence, and **nothing has happened**. (Our script goes on regardless, as scripts do; a real model would at least read that something is wrong.)', 'LangChain dừng ngay và ném lỗi. Hai bên kia chạy tới hết, mã thoát 0, một câu trả lời hoàn hảo, và **chưa có gì xảy ra cả**. (Kịch bản của ta thì cứ đi tiếp, kịch bản là vậy; mô hình thật ít ra còn đọc được là có gì đó hỏng.)'),
+    p('The root of it is **our** mistake: all three run plain functions in another thread, and SQLite does not let another thread use the connection. What differs is who gets to know. LangChain tells you. LlamaIndex tells the model, word for word. The OpenAI Agents SDK tells the model only that something went wrong, on purpose, so that internal errors do not leak into a conversation; with `failure_error_function=None` it raises them for you. None of these is wrong, but you have to know which one you have got. With `async` functions and our own door the question does not come up: they run in the thread of the loop, and the error text is ours. And the receipt of Lesson 1.3 would have shown the empty depot in any case.', 'Lỗi gốc là **của ta**: cả ba đều chạy hàm thường ở một luồng khác, mà SQLite không cho luồng khác dùng chung kết nối. Khác nhau ở chỗ ai được biết. LangChain báo cho bạn. LlamaIndex báo cho mô hình, nguyên văn. OpenAI Agents SDK chỉ nói với mô hình là có gì đó hỏng, và là có chủ ý, để lời lỗi nội bộ không lọt vào cuộc trò chuyện; đặt `failure_error_function=None` thì nó ném lỗi ra cho bạn. Không cách nào sai cả, nhưng bạn phải biết mình đang có cách nào. Dùng hàm `async` và cánh cửa của ta thì khỏi phải hỏi: chúng chạy trong chính luồng của vòng lặp, và lời báo lỗi là của ta. Còn tờ biên nhận ở Bài 1.3 thì đằng nào cũng lộ ra cái kho trống.'),
     p('Now the scripts `clumsy` (wrong code, invented tool, too much money) and `stuck` (the same call forever), with the good version. Only the end of each output:', 'Giờ tới kịch bản `clumsy` (sai mã, bịa tool, đòi quá tiền) và `stuck` (mãi một lời gọi), với bản tốt. Mỗi kết quả chỉ hiện phần cuối:'),
     chay({ id: '1-5-ngay-xau', phat: true, co: NEN, tep: BA, an: BA_TEN, lenh: ['uv run with_langchain.py clumsy ⟨1⟩', 'uv run with_llamaindex.py clumsy ⟨1⟩', 'uv run with_openai.py clumsy ⟨1⟩', 'uv run with_langchain.py stuck ⟨2⟩', 'uv run with_llamaindex.py stuck ⟨1⟩', 'uv run with_openai.py stuck ⟨1⟩'] }),
     bang([['Measured', 'Đo được'], 'agent.py', 'LangChain', 'LlamaIndex', 'OpenAI Agents SDK'],
-      [['a tool that does not exist', 'một tool không tồn tại'], ['the model reads it and repairs', 'mô hình đọc rồi tự sửa'], ['the same', 'như vậy'], ['the same', 'như vậy'], ['**the run crashes**', '**cả lượt chạy chết**']],
+      [['a tool that does not exist', 'một tool không tồn tại'], ['the run goes on, the model gets the error to read', 'lượt chạy đi tiếp, mô hình được đọc lời báo lỗi'], ['the same', 'như vậy'], ['the same', 'như vậy'], ['the run crashes; one setting changes that', 'cả lượt chạy chết; đổi được bằng một thiết lập']],
       [['brake without any setting', 'phanh khi không đặt gì'], ['12 rounds, and stuck after 3', '12 lượt, lặp 3 lần là dừng'], [`**${lay('1-5-ba-cach', /default: (\d+)/)} steps**, two for each round`, `**${lay('1-5-ba-cach', /default: (\d+)/)} bước**, mỗi lượt hai bước`], ['20 rounds', '20 lượt'], ['10 rounds', '10 lượt']],
       [['at the brake', 'khi chạm phanh'], ['a report: reason and changes', 'một bản báo cáo: lý do và thay đổi'], ['exception', 'ném lỗi'], ['exception', 'ném lỗi'], ['exception', 'ném lỗi']],
       [['a limit in dollars', 'trần theo đô la'], ['yes', 'có'], ['not in this program', 'chương trình này chưa có'], ['not in this program', 'chương trình này chưa có'], ['not in this program', 'chương trình này chưa có']]),
+    p('The setting for the OpenAI Agents SDK is `run_config=RunConfig(tool_not_found_behavior="return_error_to_model")` in `Runner.run_sync`. We tried it with `clumsy`:', 'Thiết lập đó của OpenAI Agents SDK là `run_config=RunConfig(tool_not_found_behavior="return_error_to_model")` trong `Runner.run_sync`. Chúng tôi đã thử với `clumsy`:'),
+    chay({ id: '1-5-thiet-lap', phat: true, co: NEN, tep: { 'three_tools.py': TIEN_CHAY, 'forgiving.py': OA.replace('from agents import (\n    Agent, OpenAIChatCompletionsModel, Runner, function_tool, set_tracing_disabled)', 'from agents import (\n    Agent, OpenAIChatCompletionsModel, RunConfig, Runner, function_tool,\n    set_tracing_disabled)').replace('show(Runner.run_sync(agent, JOB, max_turns=12).final_output)', 'config = RunConfig(tool_not_found_behavior="return_error_to_model")\nshow(Runner.run_sync(agent, JOB, max_turns=12, run_config=config).final_output)') }, an: ['three_tools.py'], lenh: 'uv run forgiving.py clumsy' }),
     p('**9,999 steps.** When we tried `stuck` with LangChain and without our `recursion_limit`, it had sent 1,460 requests after a minute, when we pulled the plug. Our playback machine is free. A provider would have been delighted. (`agent.config` prints the number; nobody has to guess.) The defaults of a framework are the opinion of somebody who does not know your bill.', '**9.999 bước.** Khi thử `stuck` với LangChain mà không đặt `recursion_limit`, sau một phút nó đã gửi 1.460 yêu cầu, tới lúc chúng tôi rút phích. Máy phát lại thì miễn phí. Gặp nhà cung cấp thật thì họ mừng lắm. (`agent.config` in ra con số đó; không ai phải đoán.) Giá trị mặc định của framework là ý kiến của một người không biết hoá đơn của bạn.'),
     h('4. The Claude Agent SDK, read but not run', '4. Claude Agent SDK, chỉ đọc, chưa chạy'),
     o('**Not run.** The code below follows the [official documentation](https://code.claude.com/docs/en/agent-sdk/custom-tools) of 24 December 2026. We did not run it for this course: the SDK brings a whole Claude Code with it and sends its own long instructions, so our playback machine cannot stand in for the model.', '**Chưa chạy.** Đoạn mã dưới đây viết theo [tài liệu chính thức](https://code.claude.com/docs/en/agent-sdk/custom-tools) ngày 24/12/2026. Chúng tôi chưa chạy nó cho khoá này: SDK mang theo cả Claude Code và gửi lời dặn dài của riêng nó, nên máy phát lại không thay được mô hình.', 'warn'),
@@ -812,6 +865,7 @@ options = ClaudeAgentOptions(
     system_prompt=SYSTEM,
     mcp_servers={"night": create_sdk_mcp_server("night", tools=[find_parcel])},
     tools=[],  # ⟦no built-in tools: no shell, no files|||không có tool sẵn nào: không terminal, không tệp⟧
+    setting_sources=[],  # ⟦nothing from the settings on this computer|||không lấy gì từ thiết lập có sẵn trên máy⟧
     allowed_tools=["mcp__night__find_parcel"],
     max_turns=12,
     max_budget_usd=0.10,
@@ -826,7 +880,7 @@ async def main() -> None:
 
 asyncio.run(main())
 `, 'with_claude.py (not run)'),
-    p('This one starts from the other end. The others give you an empty loop, and you add tools. Here you get an agent that can already read files, run commands and search, and **you take things away**. `allowed_tools` only means “without asking”; what is not listed there still exists. The line that removes the shell is `tools=[]`. It also has a ready-made limit in dollars, `max_budget_usd`; its documentation says honestly that a run can go over it, for the reason you know from Lesson 1.3. It is the right choice for agents that work with files and code; for eight tools in a depot it is a lorry for a letter.', 'Cái này đi từ đầu ngược lại. Những bên kia cho bạn một vòng lặp trống, bạn thêm tool vào. Ở đây bạn nhận một agent đã biết đọc tệp, chạy lệnh và tìm kiếm, và **bạn phải bớt đi**. `allowed_tools` chỉ có nghĩa là “khỏi hỏi lại”; thứ không ghi ở đó vẫn tồn tại. Dòng gỡ bỏ terminal là `tools=[]`. Nó cũng có sẵn trần theo đô la, `max_budget_usd`; tài liệu của nó nói thẳng là một lượt chạy có thể lấn qua trần, vì lý do bạn đã biết ở Bài 1.3. Nó hợp với những agent làm việc trên tệp và mã nguồn; còn với tám cái tool trong một kho hàng thì khác gì lấy xe tải đi đưa thư.'),
+    p('This one starts from the other end. The others give you an empty loop, and you add tools. Here you get an agent that can already read files, run commands and search, and **you take things away**. `allowed_tools` only means “without asking”; what is not listed there still exists. The line that removes the shell is `tools=[]`, and `setting_sources=[]` keeps out the rules and tools which somebody has set up for Claude Code on the same computer. It also has a ready-made limit in dollars, `max_budget_usd`; its documentation says honestly that a run can go over it, for the reason you know from Lesson 1.3. It is the right choice for agents that work with files and code; for eight tools in a depot it is a lorry for a letter.', 'Cái này đi từ đầu ngược lại. Những bên kia cho bạn một vòng lặp trống, bạn thêm tool vào. Ở đây bạn nhận một agent đã biết đọc tệp, chạy lệnh và tìm kiếm, và **bạn phải bớt đi**. `allowed_tools` chỉ có nghĩa là “khỏi hỏi lại”; thứ không ghi ở đó vẫn tồn tại. Dòng gỡ bỏ terminal là `tools=[]`, còn `setting_sources=[]` giữ cho các luật và tool mà ai đó đã cài cho Claude Code trên cùng máy không lọt vào. Nó cũng có sẵn trần theo đô la, `max_budget_usd`; tài liệu của nó nói thẳng là một lượt chạy có thể lấn qua trần, vì lý do bạn đã biết ở Bài 1.3. Nó hợp với những agent làm việc trên tệp và mã nguồn; còn với tám cái tool trong một kho hàng thì khác gì lấy xe tải đi đưa thư.'),
     bay(['comparing by counting lines', 'so bằng cách đếm số dòng'], 'The three programs are about as long as each other, and `agent.py` is longer. That says nothing. Ask what a line does on the bad day: who reads the error, who stops, who tells you what has changed.', 'Ba chương trình dài ngang nhau, còn `agent.py` thì dài hơn. Điều đó chẳng nói lên gì. Hãy hỏi mỗi dòng làm được gì vào ngày xấu trời: ai đọc lỗi, ai cho dừng, ai nói cho bạn biết cái gì đã đổi.'),
     kexau('Look at `set_tracing_disabled(True)`. Without it, the OpenAI Agents SDK records each run (prompts, arguments, results of tools) and sends it to OpenAI, [by default](https://openai.github.io/openai-agents-python/tracing/). That is a useful service, but with customer data it is a decision, not a default setting.\nDefence: for each new library ask “where does it send something, apart from the model?”, and let the test machine reach only the addresses that you know. You then find it out from an error message and not from a letter.', 'Hãy nhìn dòng `set_tracing_disabled(True)`. Không có nó, OpenAI Agents SDK ghi lại từng lượt chạy (lời hỏi, tham số, kết quả tool) và gửi về OpenAI, [theo mặc định](https://openai.github.io/openai-agents-python/tracing/). Dịch vụ đó có ích, nhưng khi có dữ liệu khách hàng thì đó là một quyết định, không phải một giá trị mặc định.\nCách phòng: với mỗi thư viện mới, hãy hỏi “ngoài mô hình ra nó còn gửi gì đi đâu?”, và chỉ cho máy thử nghiệm ra tới những địa chỉ bạn biết. Khi đó bạn phát hiện nhờ một dòng báo lỗi chứ không phải nhờ một lá thư.'),
   ],
@@ -877,7 +931,7 @@ try:
     schema(bad)
 except TypeError as e:
     print(e)
-` }, lenh: 'python3 my_schema.py' })] },
+` }, lenh: 'uv run my_schema.py' })] },
   tu: [['thread', 'A second line of execution in the same program.', 'Một dòng thực thi thứ hai trong cùng chương trình.', 'luồng'], ['default', 'What applies if you say nothing.', 'Điều được áp dụng khi bạn không nói gì.', 'mặc định'], ['tracing', 'Recording each step of a run.', 'Ghi lại từng bước của một lượt chạy.', 'ghi vết']],
   chot: [['Look at the request, not at the brochure.', 'Nhìn yêu cầu gửi đi, đừng nhìn tờ quảng cáo.'], ['Try the wrong tool, the crash and the endless loop before you choose.', 'Thử tool sai, tool chết và vòng lặp vô tận trước khi chọn.'], ['Set every brake yourself.', 'Tự tay đặt từng cái phanh.']],
   nguon: [['LangChain: agents', ['`create_agent` and its options.', '`create_agent` và các tuỳ chọn.'], 'https://docs.langchain.com/oss/python/langchain/agents'], ['OpenAI Agents SDK', ['Tools, limits, errors, tracing.', 'Tool, giới hạn, lỗi, ghi vết.'], 'https://openai.github.io/openai-agents-python/'], ['Claude Agent SDK', ['Permissions: what `tools` and `allowed_tools` really mean.', 'Quyền: `tools` và `allowed_tools` thật ra nghĩa là gì.'], 'https://code.claude.com/docs/en/agent-sdk/permissions']],
@@ -903,6 +957,13 @@ def refund(amount: object, reason: str = "Trễ.") -> tuple:
     return "request_refund", {"code": "SM-1006", "amount": amount, "reason": reason}
 
 
+def goes_dead(system, history, tools, name):
+    """⟦asks for the money, then the provider breaks down|||đòi tiền xong thì nhà cung cấp sập⟧"""
+    if len(history) == 1:
+        return script(("", refund(9000)))(system, history, tools, name)
+    raise RuntimeError("529: overloaded")
+
+
 LOOK = ("find_parcel", {"code": "SM-1006"})
 CARELESS = {
     "invents a tool": script(
@@ -921,6 +982,7 @@ CARELESS = {
     "forty looks at once": script(
         ("", *(("find_parcel", {"code": f"SM-{1001 + i}"}) for i in range(40))),
         ("Em xem hết rồi.",)),
+    "the line goes dead": goes_dead,
 }
 `;
 /** Kết quả đúng với cánh cửa mới: hiện trong đề và dùng nguyên văn trong test của lời giải. */
@@ -934,15 +996,16 @@ NIGHTS = {
     "says nothing": (ONE, "silent"),
     "asks three times": (ONE, "done"),
     "forty looks at once": ([], "done"),
+    "the line goes dead": (ONE, "look"),
 }
 `;
 const B6 = bai({
   so: '1.6', slug: 'agt-1-6-lab', ten: ['Lab: a loop that survives a careless model', 'Lab: vòng lặp chịu được một mô hình cẩu thả'],
-  h2: ['Eight bad colleagues in one night', 'Tám đồng nghiệp cẩu thả trong một đêm'],
-  moTa: 'Tám mô hình cẩu thả viết bằng kịch bản: bịa tool, sai kiểu, JSON hỏng, chạy vòng, nói dối, im lặng, đòi tiền ba lần, xem bốn mươi đơn một lượt; tìm ba cái lọt qua agent.py; dựng cánh cửa Careful đếm lời gọi và chặn thay đổi lặp lại; và một bộ pytest chạy trong chưa tới một giây, không cần mô hình.',
-  lead: ['A good model hides the weak places of your loop, for weeks, until a Friday evening. So today you hire eight colleagues who do everything wrong on purpose. They cost nothing and they are wrong in the same way every time, which makes them ideal for tests.', 'Mô hình tốt che đi chỗ yếu của vòng lặp, che suốt mấy tuần, cho tới một tối thứ Sáu. Vì vậy hôm nay bạn thuê tám đồng nghiệp cố tình làm sai mọi thứ. Họ không lấy lương, và lần nào cũng sai y như nhau, nên rất hợp để viết test.'],
+  h2: ['Nine bad colleagues in one night', 'Chín đồng nghiệp cẩu thả trong một đêm'],
+  moTa: 'Chín mô hình cẩu thả viết bằng kịch bản: bịa tool, sai kiểu, JSON hỏng, chạy vòng, nói dối, im lặng, đòi tiền ba lần, xem bốn mươi đơn một lượt, mất mạng giữa chừng; tìm ba cái lọt qua agent.py; dựng cánh cửa Careful đếm lời gọi và chặn thay đổi lặp lại; và một bộ pytest chạy trong chưa tới một giây, không cần mô hình.',
+  lead: ['A good model hides the weak places of your loop, for weeks, until a Friday evening. So today you hire nine colleagues who do everything wrong on purpose. They cost nothing and they are wrong in the same way every time, which makes them ideal for tests.', 'Mô hình tốt che đi chỗ yếu của vòng lặp, che suốt mấy tuần, cho tới một tối thứ Sáu. Vì vậy hôm nay bạn thuê chín đồng nghiệp cố tình làm sai mọi thứ. Họ không lấy lương, và lần nào cũng sai y như nhau, nên rất hợp để viết test.'],
   khoi: [
-    h('1. The eight', '1. Tám người'),
+    h('1. The nine', '1. Chín người'),
     p('Save this as `careless.py`. Each entry is a function that can take the place of `ask`. You do not have to change it.', 'Lưu đoạn này thành `careless.py`. Mỗi mục là một hàm có thể đứng vào chỗ của `ask`. Bạn không cần sửa gì ở đây.'),
     ma('python', CAU_THA, 'careless.py'),
     h('2. What our agent does with them today', '2. Hôm nay agent của ta xử lý ra sao'),
@@ -962,7 +1025,7 @@ for name, model in CARELESS.items():
           f"{money:>7}  {r.answer!r}")
 ` }, lenh: 'uv run tonight.py' }),
     p('Read it line by line before you go on. Which of these nights would you be ashamed of in the morning?', 'Đọc từng dòng trước khi đi tiếp. Đêm nào trong số này sẽ làm bạn xấu hổ vào sáng hôm sau?'),
-    ul(['Four are handled well: the invented tool, the wrong type, the broken JSON (refused with a readable error) and the circle (stopped).', 'Bốn đêm xử lý ổn: bịa tool, sai kiểu, JSON hỏng (bị từ chối kèm lời báo đọc được) và chạy vòng (bị dừng).'],
+    ul(['Five are handled well: the invented tool, the wrong type, the broken JSON (refused with a readable error), the circle (stopped) and the dead line (the report still knows about the 9,000 dong).', 'Năm đêm xử lý ổn: bịa tool, sai kiểu, JSON hỏng (bị từ chối kèm lời báo đọc được), chạy vòng (bị dừng) và mất mạng (báo cáo vẫn biết về 9.000 đồng).'],
       ['`lies` is caught by the receipt of Lesson 1.3, not by the loop.', '`lies` bị tờ biên nhận ở Bài 1.3 lật tẩy, không phải nhờ vòng lặp.'],
       ['**`says nothing`** has asked for money and ended as `done`, with an empty answer.', '**`says nothing`** đã đề nghị hoàn tiền rồi kết thúc với `done`, kèm câu trả lời trống.'],
       ['**`asks three times`** got 27,000 dong for a fee of 18,000. The reasons are different, so it was not “the same call”.', '**`asks three times`** xin được 27.000 đồng cho một đơn cước 18.000. Lý do khác nhau nên không bị tính là “cùng một lời gọi”.'],
@@ -976,7 +1039,7 @@ for name, model in CARELESS.items():
       [['The door stops after 20 calls, and each refused call still has a result', 'Cánh cửa dừng sau 20 lời gọi, và lời gọi nào bị từ chối cũng vẫn có kết quả'], '20'],
       [['Each change happens once; a failed try does not count', 'Mỗi thay đổi chỉ xảy ra một lần; lần thử lỗi không bị tính'], '25'],
       [['`verdict` knows `silent` and `look`', '`verdict` nhận ra `silent` và `look`'], '15'],
-      [['One test for each of the eight, checking what has changed and not only the words', 'Mỗi người trong tám người có một test, kiểm cái đã thay đổi chứ không chỉ kiểm chữ'], '25'],
+      [['One test for each of the nine, checking what has changed and not only the words', 'Mỗi người trong chín người có một test, kiểm cái đã thay đổi chứ không chỉ kiểm chữ'], '25'],
       [['The test with the old door is red if you put in the new one, and `agent.py` is untouched', 'Test với cánh cửa cũ sẽ đỏ nếu bạn lắp cánh cửa mới vào, và `agent.py` còn nguyên'], '15']),
     p('75 points and more: go on. Below that, repair the door first; the whole of Chapter 6 stands on it.', 'Từ 75 điểm: đi tiếp. Dưới mức đó thì sửa cánh cửa trước đã; cả Chương 6 đứng trên nó.'),
     kexau('`asks three times` is not only carelessness. If a customer finds out that a new reason makes a new request, he writes three notes.\nDefence: the door counts by **what is changed** (this tool, this parcel), not by the words around it. And the real place for “one refund for each parcel” is the depot itself, where it also holds for the next agent and for the colleague at the keyboard; Lesson 11.2 puts it there.', '`asks three times` không chỉ là cẩu thả. Khách nào phát hiện ra cứ đổi lý do là có đề nghị mới thì sẽ viết ba cái ghi chú.\nCách phòng: cánh cửa đếm theo **thứ bị thay đổi** (tool này, đơn này), không theo những chữ xung quanh. Còn chỗ đúng nhất của luật “mỗi đơn một đề nghị” là chính kho dữ liệu, ở đó nó giữ được cả agent sau này lẫn đồng nghiệp ngồi gõ phím; Bài 11.2 sẽ đặt nó vào đó.'),
@@ -986,7 +1049,7 @@ for name, model in CARELESS.items():
     ['After `most_calls` calls it refuses everything: a `Result` with `error=True` and the text `Error: no more tool calls in this job; answer now`.', 'Sau `most_calls` lời gọi, nó từ chối tất cả: một `Result` với `error=True` và chuỗi `Error: no more tool calls in this job; answer now`.'],
     ['The four tools that change something may **succeed** only once for the same parcel. A second try gets `Error: request_refund for SM-1006 is already done` (with the right names). A try that failed does not count.', 'Bốn tool làm thay đổi chỉ được **thành công** một lần cho cùng một đơn. Lần thứ hai nhận `Error: request_refund for SM-1006 is already done` (với tên tương ứng). Lần thử bị lỗi thì không tính.'],
     ['`verdict(report)` returns `"silent"` if the reason is `done` and the answer is empty, `"look"` if the run was stopped although something had been changed, otherwise the `reason`.', '`verdict(report)` trả `"silent"` nếu lý do là `done` mà câu trả lời trống, `"look"` nếu lượt chạy bị dừng khi đã lỡ thay đổi gì đó, còn lại thì trả `reason`.'],
-    ['Write `test_careless.py` with pytest: one test for each of the eight colleagues that checks what has changed and the verdict, plus one that proves that a failed try does not count, plus one that shows the hole with the old door.', 'Viết `test_careless.py` bằng pytest: mỗi đồng nghiệp trong tám người một test, kiểm cái đã thay đổi và verdict; thêm một test chứng minh lần thử lỗi không bị tính; và một test cho thấy cái lỗ khi dùng cánh cửa cũ.'],
+    ['Write `test_careless.py` with pytest: one test for each of the nine colleagues that checks what has changed and the verdict, plus one that proves that a failed try does not count, plus one that shows the hole with the old door.', 'Viết `test_careless.py` bằng pytest: mỗi đồng nghiệp trong chín người một test, kiểm cái đã thay đổi và verdict; thêm một test chứng minh lần thử lỗi không bị tính; và một test cho thấy cái lỗ khi dùng cánh cửa cũ.'],
   ], dat: ['all tests are green, and `asks three times` ends with 9,000 dong. Without a model, a key or a playback machine.', 'mọi test xanh, và `asks three times` kết thúc với 9.000 đồng. Không cần mô hình, không cần khoá, không cần máy phát lại.'],
   giai: [chay({ id: '1-6-lab', co: PHANH, an: ['careless.py'], tep: { 'careless.py': CAU_THA, 'careful.py': `
 import sqlite3
@@ -1085,7 +1148,7 @@ const B7 = quiz({
   so: '1.7', slug: 'agt-1-7-quiz', ten: ['Chapter 1 quiz', 'Kiểm tra Chương 1'],
   moTa: '10 câu: hai kiểu API, lượt gửi trả nguyên văn, lời gọi thiếu kết quả, lịch sử phình, cắt lịch sử, phanh tiền, bị dừng, framework, luồng, mô hình giả.',
   lead: ['Ten questions about the loop. Most of them have cost somebody an evening.', 'Mười câu về vòng lặp. Phần lớn trong số đó từng làm ai đó mất toi một buổi tối.'],
-  tuKiem: [['I can write the loop from memory.', 'Tôi viết lại được vòng lặp mà không nhìn.'], ['I can explain why ten rounds cost more than twice as much as five.', 'Tôi giải thích được vì sao mười lượt tốn hơn gấp đôi năm lượt.'], ['My careless colleagues are all green.', 'Tám đồng nghiệp cẩu thả của tôi đều xanh.']],
+  tuKiem: [['I can write the loop from memory.', 'Tôi viết lại được vòng lặp mà không nhìn.'], ['I can explain why ten rounds cost more than twice as much as five.', 'Tôi giải thích được vì sao mười lượt tốn hơn gấp đôi năm lượt.'], ['My careless colleagues are all green.', 'Chín đồng nghiệp cẩu thả của tôi đều xanh.']],
   vt: [3, 1, 0, 2, 1, 3, 2, 0, 0, 2],
   cau: [
     [['The user types “hurry up” while a tool is still running. You append this sentence to the history and ask the model. What happens?', 'Người dùng gõ “nhanh lên” khi một tool còn đang chạy. Bạn thêm câu đó vào lịch sử rồi hỏi mô hình. Chuyện gì xảy ra?'], [['The request is refused: a call has no result', 'Yêu cầu bị từ chối: có lời gọi chưa có kết quả'], ['The model works faster from now on, but less carefully', 'Mô hình từ đó làm nhanh hơn, nhưng kém cẩn thận hơn'], ['The tool is stopped and started again', 'Tool bị dừng rồi chạy lại từ đầu'], ['The sentence is ignored by the provider', 'Nhà cung cấp bỏ qua câu đó']], ['The result belongs directly after the turn with the call. Keep the sentence and add it afterwards. Lesson 1.1.', 'Kết quả phải nằm ngay sau lượt chứa lời gọi. Giữ câu đó lại rồi thêm vào sau. Bài 1.1.']],

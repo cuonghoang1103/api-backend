@@ -7,6 +7,6 @@ import fs from 'node:fs';
 /** Tệp đi sẵn trong gói tải về (Bài 0.3); người học không phải gõ. */
 const SAN = ['world.py', 'tools.py', 'tasks.py', 'playback.py'];
 const BAI = {
-  'world.py': '0.3', 'tools.py': '0.3', 'playback.py': '0.3', 'model.py': '1.1', 'loop.py': '1.1', 'agent.py': '1.3', 'tasks.py': '0.3',
+  'world.py': '0.3', 'tools.py': '0.3', 'playback.py': '0.3', 'turns.py': '1.1', 'wire.py': '1.1', 'claude.py': '1.1', 'gpt.py': '1.1', 'model.py': '1.1', 'loop.py': '1.1', 'agent.py': '1.3', 'tasks.py': '0.3',
 };
 export default Object.fromEntries(Object.entries(BAI).map(([ten, bai]) => [ten, { bai, san: SAN.includes(ten), ma: `\n${fs.readFileSync(new URL(`./_ma/${ten}`, import.meta.url), 'utf8')}` }]));

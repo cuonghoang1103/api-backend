@@ -5543,3 +5543,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `src/khung/chotAnh.ts` (nạp từ `Root.tsx`, kho video-bai-giang): `<img>` trỏ vào `public/` mà nạp hỏng ⇒ `cancelRender`, không ra tệp; ảnh chưa nạp xong ⇒ giữ khung lại. Bù ảnh, dùng đúng giọng của bản đang phát, dựng lại 13 tập với tên tệp R2 mới.
 - **Ảnh hưởng:** người học FER202 từ 20/11 tới 24/12. Đã dò khung trên đủ 74 tập FER202 dùng thẻ này, và so giờ ảnh có mặt với giờ dựng cho RDS, Testing: không còn tập nào khác.
 - **Bài học:** "render ok" chỉ nói tiến trình thoát 0. Tài nguyên thiếu phải làm lượt dựng đỏ; và một tập dùng tài nguyên của tập khác là một phụ thuộc phải khai ra, không thì máy khác không có.
+
+## 24/12/2026 — Khoá AI Agents, Mục 0 và Chương 1: phanh tiền tự tắt, mất báo cáo khi cổng lỗi, máy chấm chấm oan (AGT0124)
+- **Triệu chứng:** lần soát thứ hai tìm ra bảy chỗ trước khi lên web. Nặng nhất: mô hình không có trong bảng giá thì báo cáo ghi 0 đô và phanh tiền không bao giờ chạm; nhà cung cấp lỗi ở lượt 2 thì mất luôn báo cáo dù lượt 1 đã đề nghị hoàn tiền; máy chấm đánh trượt "Hà Nội có hai đơn bị mất" mà cho qua "em đã hoàn 120.000 tiền hàng rồi"; bài 1.5 trách OpenAI Agents SDK về một trường mà chính API bắt buộc.
+- **Nguyên nhân:** `_ma/agent.py` dùng `PRICES.get(name, (0.0, 0.0))` và gọi `ask` không có `except`; `_ma/tasks.py` tìm chuỗi con thay vì mẫu chữ, không có danh sách điều không được nói; so sánh thư viện mà chỉ thử cách dùng sai trên một thư viện.
+- **Cách sửa:** thiếu giá thì từ chối chạy; thêm kết cục `error` kèm báo cáo; `ask_gpt` gửi `reasoning_effort: none` và trần chữ ra; máy chấm có `says` / `never` / `message` dạng mẫu chữ, kèm 290 câu thử hai chiều trong `_du-lieu/thu_viec.py`; 1.5 chạy cùng một cách dùng sai trên cả ba thư viện.
+- **Ảnh hưởng:** chưa lên web, chưa ghi câu trả lời thật nào, nên không có số đo nào bị sai theo.
+- **Bài học:** giá trị mặc định "0" cho một phanh là tháo phanh. Máy chấm phải được thử bằng câu đúng viết kiểu khác và câu sai nghe hợp lý, không chỉ bằng lời giải mẫu. Trước khi chê một thư viện, đọc xem hành vi đó có lý do không và thử đúng cách đó trên các bên còn lại.

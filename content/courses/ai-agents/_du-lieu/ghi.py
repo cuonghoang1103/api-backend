@@ -18,9 +18,9 @@ import httpx
 sys.path.insert(0, os.getcwd())
 import playback  # noqa: E402
 
-# đô la cho một triệu token vào, ra: Claude theo trang giá 24/12/2026. gpt-6-luna CHƯA tra được giá công bố, số ở đây là GIẢ ĐỊNH để phanh; tra lại trước khi ghi thật.
-# Mô hình không có trong bảng ⇒ từ chối. Cổng trung gian tính giá riêng ⇒ đối chiếu với sổ của cổng sau 20 lượt đầu.
-GIA = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00), "claude-opus-5-5": (4.00, 20.00), "gpt-6-luna": (0.20, 1.60)}
+# đô la cho một triệu token vào, ra: trang giá của hai hãng, 24/12/2026. Mô hình không có trong bảng ⇒ từ chối.
+# Cổng trung gian tính giá riêng ⇒ đối chiếu với sổ của cổng sau 20 lượt đầu.
+GIA = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00), "claude-opus-5-5": (4.00, 20.00), "gpt-6-luna": (0.10, 0.50)}
 KHOA = threading.Lock()
 
 

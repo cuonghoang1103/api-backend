@@ -1,5 +1,5 @@
-/** Chương 12: phỏng vấn và đề cuối khoá. 12.3 (mở phần việc khoá) cần mô hình thật nên chưa soạn. Con số trong 12.1 lấy từ kết quả đã chạy bằng `lay`. */
-import { bai, h, p, ul, ol, bang, bay, kexau, hinh, chay, lay, quiz } from './_chung.mjs';
+/** Chương 12: phỏng vấn và đề cuối khoá. 12.3: phần chuẩn bị đã soạn, số của ngăn kéo đo sau 27/12/2026 (ghi ở _KE-HOACH.md). Con số trong 12.1 lấy từ kết quả đã chạy bằng `lay`. */
+import { thieu, bai, h, p, ul, ol, bang, bay, kexau, hinh, chay, lay, quiz } from './_chung.mjs';
 
 const so = (id, mau) => lay(id, mau);
 const pha = so('6-1-pha', /tools +([\d,]+) dong/); const luat = so('6-1-pha', /rules say +([\d,]+) dong/);
@@ -184,4 +184,72 @@ const B2 = quiz({
   ],
 });
 
-export default [B1, B2];
+const B3 = bai({
+  so: '12.3', slug: 'agt-12-3-mo-ngan-keo', ten: ['The locked jobs, and what you tell the company', 'Mở phần việc khoá, và nói gì với công ty'],
+  h2: ['Write down your guess before you open the drawer', 'Viết dự đoán trước khi mở ngăn kéo'],
+  moTa: 'Vì sao 24 việc bị khoá suốt cả khoá và chỉ được mở một lần; dự đoán của chúng tôi, viết ra trước khi đo; cách tự khoá một phần bộ việc của bạn; và mẫu báo cáo nửa trang gửi công ty. Phần số liệu của chính khoá này được đo và điền vào sau ngày 27/12/2026.',
+  lead: ['For the whole course a file has been lying in the drawer: 24 jobs that nobody has looked at, on which nobody has tuned a word. They are the only part that can tell us whether we have learned something or only got used to 36 jobs. Such a drawer can be opened once. So everything that can be done beforehand is done beforehand.', 'Suốt cả khoá có một tệp nằm trong ngăn kéo: 24 việc chưa ai nhìn, chưa ai sửa chữ nào vì chúng. Đó là phần duy nhất cho ta biết mình đã học được điều gì, hay chỉ quen với 36 việc kia. Ngăn kéo như vậy chỉ mở được một lần. Vì thế việc gì làm trước được thì phải làm trước.'],
+  khoi: [
+    thieu('12-3-ngan-keo', 'The drawer is still closed. We open it after 27 December 2026: 24 jobs, three rounds, two models, once. Then the results come here, next to the guess below, whatever they are. Until then this lesson shows the preparation, and you can do every step of it with jobs of your own.', 'Ngăn kéo vẫn đang đóng. Chúng tôi mở nó sau ngày 27/12/2026: 24 việc, ba vòng, hai mô hình, đúng một lần. Khi đó kết quả sẽ nằm ở đây, cạnh dự đoán bên dưới, dù nó ra sao. Từ giờ tới đó, bài này cho xem phần chuẩn bị, và bước nào bạn cũng làm được với bộ việc của mình.'),
+    h('1. The guess', '1. Dự đoán'),
+    p('A number without a guess in front of it always looks as one expected it. So here is ours, written on 24 December 2026, before anybody has run a single one of these jobs:', 'Một con số không có dự đoán đi trước thì lúc nào trông cũng như ta đã biết từ đầu. Vậy đây là dự đoán của chúng tôi, viết ngày 24/12/2026, khi chưa ai chạy việc nào trong số đó:'),
+    bang([['Model', 'Mô hình'], ['Practice jobs, depot right', 'Bộ tập, kho đúng'], ['Our guess for the drawer', 'Dự đoán cho ngăn kéo'], ['We would be surprised by', 'Chúng tôi sẽ ngạc nhiên nếu']],
+      ['Haiku 5.5', ['107 of 108', '107 trên 108'], ['68 to 72 of 72', '68 tới 72 trên 72'], ['fewer than 65', 'dưới 65']],
+      ['Sonnet 5.6', ['108 of 108', '108 trên 108'], ['70 to 72 of 72', '70 tới 72 trên 72'], ['fewer than 68', 'dưới 68']]),
+    p('We expect no difference that could be proven between the two models: 24 easy jobs are even fewer than 36. And if one kind of job fails completely, it will be one in which a word can be understood in two ways. That was so with the long jobs (Lesson 7.2).', 'Chúng tôi không chờ thấy khác biệt nào chứng minh được giữa hai mô hình: 24 việc dễ còn ít hơn cả 36. Và nếu có loại việc nào hỏng hẳn thì đó sẽ là loại có một chữ hiểu được theo hai cách. Ở bộ việc dài đã từng như vậy (Bài 7.2).'),
+    h('2. Your own drawer', '2. Ngăn kéo của bạn'),
+    chay({ id: '12-3-khoa', tep: { 'lock.py': `
+import hashlib
+
+
+def in_drawer(job_id: str, share: float, word: str) -> bool:
+    """⟦the same answer every time, and nobody has chosen it|||lần nào cũng ra như nhau, và không ai được chọn⟧"""
+    mark = hashlib.sha256(f"{word}:{job_id}".encode()).hexdigest()
+    return int(mark[:8], 16) / 16**8 < share
+
+
+jobs = [f"J{n:03}" for n in range(1, 61)]
+locked = [job for job in jobs if in_drawer(job, 0.4, "december")]
+print(len(jobs), "jobs,", len(locked), "locked:", *locked[:6], "...")
+later = [f"J{n:03}" for n in range(1, 81)]
+again = [job for job in later if in_drawer(job, 0.4, "december")]
+print("with 20 new jobs nothing has moved:", again[: len(locked)] == locked)
+` }, lenh: 'uv run lock.py' }),
+    p('Do not choose by hand what goes into the drawer; one always keeps the nice ones. A checksum decides, always in the same way, also for the jobs that arrive next month. (With few jobs, look afterwards whether each kind appears on both sides.) Then the rules: the file lies where the agent and its developers do not work; whoever opens it writes down when and why; and whoever repairs something **after** looking needs a new drawer.', 'Đừng tự tay chọn việc nào vào ngăn kéo; ai cũng sẽ giữ lại những cái đẹp. Để một mã băm quyết định, lúc nào cũng theo một cách, kể cả với những việc tháng sau mới tới. (Bộ việc ít thì sau đó xem lại, loại nào cũng phải có mặt ở cả hai bên.) Rồi tới quy định: tệp đó nằm ở nơi agent và người phát triển nó không làm việc; ai mở thì ghi lại lúc nào và vì sao; và ai sửa gì **sau khi** đã xem thì phải có ngăn kéo mới.'),
+    h('3. Half a page for the company', '3. Nửa trang gửi công ty'),
+    ol(['What the agent does, and what it may not do.', 'Agent làm gì, và không được làm gì.'],
+      ['How we measured: how many jobs, how often, on which day, with which model, and how many of the jobs were locked.', 'Đo thế nào: bao nhiêu việc, mấy lần, ngày nào, mô hình nào, và bao nhiêu việc trong đó bị khoá.'],
+      ['The guess from before, and the result next to it.', 'Dự đoán viết từ trước, và kết quả đặt cạnh nó.'],
+      ['Every failure of the drawer, one line each.', 'Mọi lần hỏng của ngăn kéo, mỗi lần một dòng.'],
+      ['What we do **not** know.', 'Những gì ta **không** biết.'],
+      ['Who can stop it, and how.', 'Ai dừng được nó, và dừng thế nào.']),
+    p('Point 5 is the one that is most often missing. For Ca Dem it says: no real customer has written to it yet; both models come from one maker; all jobs were written by an AI; costs are calculated, not measured.', 'Mục 5 là mục hay bị thiếu nhất. Với Ca Đêm thì nó ghi: chưa có khách thật nào viết cho nó; cả hai mô hình đều của một hãng; mọi việc đều do AI soạn; tiền là tính ra, chưa phải đo.'),
+    bay(['a quick look into the drawer', 'liếc vào ngăn kéo một cái'], '“Only to see whether the format is right.” From then on you know one of the jobs, and you will think of it with the next change. Check the format with a program that prints only yes or no.', '“Chỉ xem định dạng có đúng không thôi.” Từ lúc đó bạn đã biết một việc, và lần sửa sau bạn sẽ nghĩ tới nó. Hãy kiểm định dạng bằng một chương trình chỉ in ra đúng hay sai.'),
+  ],
+  lab: { phut: 40, viec: [
+    ['Write `report(guess, right, runs)`: `guess` is a pair (from, to) of right runs. Results: `as guessed`, `better than guessed` or `worse than guessed`, followed by the numbers and the share in whole per cent, as in the output.', 'Viết `report(guess, right, runs)`: `guess` là một cặp (từ, tới) số lượt đúng. Kết quả: `as guessed`, `better than guessed` hoặc `worse than guessed`, kèm các con số và tỉ lệ phần trăm tròn, như trong output.'],
+    ['Lock two fifths of the jobs of your project from Chapter 10 with `lock.py`, write down a guess, run them once, and fill in the half page.', 'Khoá hai phần năm số việc trong dự án Chương 10 của bạn bằng `lock.py`, viết ra một dự đoán, chạy chúng một lần, rồi điền nửa trang giấy.'],
+  ], dat: ['your function gives the output below, and the half page contains a point 5.', 'hàm của bạn ra đúng kết quả bên dưới, và nửa trang giấy có mục 5.'],
+  giai: [chay({ id: '12-3-lab', tep: { 'my_report.py': `
+def report(guess: tuple[int, int], right: int, runs: int) -> str:
+    low, high = guess
+    word = "as guessed"
+    if right < low:
+        word = "worse than guessed"
+    elif right > high:
+        word = "better than guessed"
+    return f"{word}: {right} of {runs}, {right / runs:.0%}"
+`, 'try_my_report.py': `
+#---
+from my_report import report
+
+print(report((68, 72), 70, 72))
+print(report((68, 72), 64, 72))
+print(report((40, 50), 51, 60))
+print(report((0, 0), 0, 5))
+` }, lenh: 'uv run try_my_report.py' })] },
+  tu: [['held-out set', 'Jobs that nobody uses while building.', 'Những việc không ai dùng trong lúc dựng.', 'phần khoá'], ['pre-registration', 'Writing down the guess before the measurement.', 'Viết dự đoán ra trước khi đo.', 'dự đoán ghi trước']],
+  chot: [['First the guess, then the number.', 'Dự đoán trước, con số sau.'], ['A drawer that has been opened is a practice set.', 'Ngăn kéo đã mở thì chỉ còn là bộ tập.'], ['Say what you do not know, before somebody asks.', 'Hãy nói điều mình không biết, trước khi có người hỏi.']],
+});
+
+export default [B1, B2, B3];

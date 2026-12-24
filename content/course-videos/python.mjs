@@ -15,5 +15,9 @@ export default {
     'py-0-1-cai-dat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/00-vi-sao-python/00-03-cai-dat-3d1b7612.mp4' }, defaultVideoTrack: 'VI' },
     'py-1-2-chuoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/01-kieu-du-lieu-va-luong/01-02-chuoi-31835629.mp4' }, defaultVideoTrack: 'VI' },
     'py-1-4-vong-lap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/01-kieu-du-lieu-va-luong/01-04-vong-lap-8e62ed2c.mp4' }, defaultVideoTrack: 'VI' },
+    'py-2-2-scope': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/02-ham-module-package/02-02-scope-741f7d75.mp4' }, defaultVideoTrack: 'VI' },
+    'py-2-3-module': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/02-ham-module-package/02-03-module-e6f850c8.mp4' }, defaultVideoTrack: 'VI' },
+    'py-2-4-package': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/02-ham-module-package/02-04-package-d4145dd1.mp4' }, defaultVideoTrack: 'VI' },
+    'py-2-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/02-ham-module-package/02-05-lab-4f229769.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

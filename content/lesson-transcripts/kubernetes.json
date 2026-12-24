@@ -2,7 +2,7 @@
   "courseSlug": "kubernetes",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "k8s-0-1-cum-cuc-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-03-cum-cuc-bo-ee600184.mp4","durationSec":1348.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"099ac6aaecac9568","etag":"83b46c6001bbac3adcf0488a3f5112e0","kichThuoc":254528058,"giay":1353,"goc":1797961786000,"noiDung":"b5442e6406c0cadc"},
+    "k8s-0-1-cum-cuc-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-03-cum-cuc-bo-8b8792f5.mp4","durationSec":1348.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"099ac6aaecac9568","etag":"75b490a450523b93274583813d11df56","kichThuoc":255499544,"giay":1353,"goc":1798091817000,"noiDung":"1eae7b2770ded5be"},
       "parts": [
         {"t":0,"den":93.06,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":93.06,"den":170.15,"ten":"kind là sa bàn bay"},
@@ -2244,7 +2244,7 @@
         {"t":1132.19,"vi":"Bài sau là Bài 1.6 kiểm tra Chương 1, rồi sang Bài 2.1 học Deployment và ReplicaSet."}
       ]
     },
-    "k8s-10-1-managed": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-01-managed-5c73d660.mp4","durationSec":1967.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b5e6ab9eece791f3","etag":"4b60fdd13ddb57c2867907012f5fde71","kichThuoc":129498702,"giay":1972,"goc":1797996601000,"noiDung":"6a708b0aa74bdd6e"},
+    "k8s-10-1-managed": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-01-managed-0d82fabb.mp4","durationSec":1967.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b5e6ab9eece791f3","etag":"7f289720a58c4072446b94ef5ae474db","kichThuoc":129700040,"giay":1972,"goc":1798093134000,"noiDung":"fb394f42eb7f3676"},
       "parts": [
         {"t":0,"den":132.16,"ten":"Ôn chương trước · hôm nay"},
         {"t":132.16,"den":251.01,"ten":"Control plane: phần hãng lo thật"},
@@ -2534,7 +2534,7 @@
         {"t":1957.29,"vi":"Hẹn gặp lại bạn ở Bài 10.2: chi phí thật của Kubernetes, tính cả tiền hạ tầng lẫn công người vận hành."}
       ]
     },
-    "k8s-10-2-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-02-chi-phi-df115f72.mp4","durationSec":1597.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f15ee331b057c4a3","etag":"275e2ae736fa250fc09b0528a8110305","kichThuoc":106169078,"giay":1602,"goc":1797995978000,"noiDung":"1eb5745cce7828c4"},
+    "k8s-10-2-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-02-chi-phi-df115f72.mp4","durationSec":1597.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f15ee331b057c4a3","etag":"275e2ae736fa250fc09b0528a8110305","kichThuoc":106169078,"giay":1602,"noiDung":"1eb5745cce7828c4"},
       "parts": [
         {"t":0,"den":114.4,"ten":"Ôn bài trước · hôm nay · TCO: giá mua xe và tiền nuôi xe"},
         {"t":114.4,"den":192.77,"ten":"Mua 4096Mi ≠ dùng hết 4096Mi"},

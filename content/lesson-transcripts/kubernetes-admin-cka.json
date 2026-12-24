@@ -13886,7 +13886,7 @@
         {"t":1801.76,"vi":"Bài sau là bài 8.6: kiểm tra chương tám với tám câu tình huống tổng hợp. Hẹn gặp lại bạn ở bài tiếp theo."}
       ]
     },
-    "cka-9-1-storageclass-csi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-01-storageclass-csi-a0d482bf.mp4","durationSec":1649.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"452acdadc7503876","etag":"c07736afae86198d444fcfbbe8397b7a","kichThuoc":177019711,"giay":1654,"goc":1797905239000,"noiDung":"732f144e7fd0ff02"},
+    "cka-9-1-storageclass-csi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-01-storageclass-csi-d315efe4.mp4","durationSec":1649.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"452acdadc7503876","etag":"27387c8fb97971ef09707797f94fc67f","kichThuoc":167008189,"giay":1654,"goc":1798092154000,"noiDung":"4441939e5e2a2c75"},
       "parts": [
         {"t":0,"den":104.1,"ten":"Ôn bài trước · hôm nay"},
         {"t":104.1,"den":194.71,"ten":"Giải phẫu một StorageClass"},

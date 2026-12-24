@@ -6,6 +6,7 @@
  * (`sanSang` = false) thì không hiện hạt đồng hay con số nào.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import NenTran from '@/components/common/NenTran';
 import { useTheme } from '@/context/ThemeContext';
 import { play, stopAudio } from '@/components/sach-hoc/audio';
 import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
@@ -85,7 +86,7 @@ export default function TuChu(p: TongQuanProps) {
   const cur = mo === null ? null : ngan[mo];
 
   return (
-    <div className={s.tu} data-tu-chu data-nen-tran="trang" data-canh={kc.canh ?? undefined} data-buoi={kc.buoi}>
+    <div className={s.tu} data-tu-chu data-nen-tran="trang" data-canh={kc.canh ?? undefined} data-buoi={kc.buoi}><NenTran />
       <div className={s.xa}>
         <div>
           <NutDoiNgonNgu lop={s.the} />

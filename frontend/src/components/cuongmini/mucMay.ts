@@ -1,39 +1,53 @@
 /**
- * Mức hiệu ứng đang chạy. MỘT nguồn cho cả robot lẫn lớp mùa. 'du': đủ hiệu ứng. 'nhe': tuyết nằm yên, không có gì rơi, robot chỉ chớp mắt và ngủ.
- * Chủ web 25/12/2026: mặc định ĐẦY ĐỦ cho mọi người, không đoán theo số nhân, bộ nhớ. Thứ tự quyết định:
- *   1. người dùng chọn Đầy đủ hoặc Nhẹ (Cài đặt, bảng chọn chủ đề, nút ở góc): theo đúng ý họ, không bao giờ tự đổi;
- *   2. phao cứu: trong phiên này trang đã giật liên tục thật khi cuộn;
- *   3. còn lại: đầy đủ.
+ * BỘ ĐIỀU TIẾT CHUNG cho mọi hiệu ứng (tuyết, xe tuần lộc, quà, robot, làng): một nguồn, bốn nấc. Luật ở luatMuot.ts (thuần, có test); tệp này chỉ đo và báo.
+ * Chủ web 25/12/2026: "mượt trên mọi máy mà vẫn thấy đầy đủ mọi thứ cute". Mặc định ĐỦ cho mọi người, không đoán theo số nhân, bộ nhớ; chỉ hạ khi đo thấy giật thật.
+ *   1. người dùng chọn Đầy đủ hoặc Nhẹ (Cài đặt, bảng chủ đề, nút ở góc): theo đúng ý họ, không bao giờ tự đổi;
+ *   2. còn lại: đo khung hình lúc cuộn, cộng với các khung hiệu ứng tự báo lúc đứng yên; hạ nhanh, nâng chậm.
+ * Đọc: `docNac()` (0 đủ tới 3 thưa nhất, gọi mỗi khung được), `ngheNac`. Báo: `baoKhung(trễ, vẽ)`. `docMuc()` là cách đọc cũ hai mức, 'nhe' = nấc 3.
  */
+import { BAT_DAU, GOM, NAC_CUOI, buoc, doDoan, khungCham, xepHang, type Nac, type TrangThai } from './luatMuot';
+
+export type { Nac } from './luatMuot';
 export type MucMay = 'du' | 'nhe';
-const KHOA = 'cm.mucMay3'; const KHOA_CHON = 'chuDeMua.muc'; let muc: MucMay | null = null; let daXem = false; const nghe = new Set<() => void>();
-/** Một đoạn cuộn có giật thật không: từ một phần sáu số khung trở lên dài hơn 25 ms (tuyết tự nó chỉ làm thêm vài phần trăm). */
-export const cuonGiat = (ds: readonly number[]): boolean => ds.length >= 12 && ds.filter((x) => x > 25).length >= ds.length / 6;
-/** Phải giật bao nhiêu đoạn cuộn liền nhau thì mới hạ. Một đoạn êm là đếm lại từ đầu. */
-export const GIAT_LIEN = 3;
-export const demGiat = (dang: number, ds: readonly number[]): number => (ds.length < 12 ? dang : cuonGiat(ds) ? dang + 1 : 0);
-export const quyetMuc = (chon: MucMay | null, phien: string | null): MucMay => chon ?? (phien === 'nhe' ? 'nhe' : 'du');
+const KHOA = 'cm.nac'; const KHOA_CHON = 'chuDeMua.muc';
+let nac: Nac = 0; let tt: TrangThai | null = null; const nghe = new Set<() => void>(); let chonTam: MucMay | null = null; let phienTam: string | null = null;
 /** Người dùng đã tự chọn mức chưa; `null` = chưa, đang theo mặc định. */
 export const daChonMuc = (): MucMay | null => { try { const c = localStorage.getItem(KHOA_CHON); return c === 'nhe' ? 'nhe' : c === 'day' ? 'du' : null; } catch { return chonTam; } };
-let chonTam: MucMay | null = null; let phienTam: string | null = null;
+/** Nấc nhớ trong phiên: "nấc,sàn". */
+export const docNho = (tho: string | null): [Nac, Nac] => { const m = /^([0-3]),([0-3])$/.exec(tho ?? ''); return m ? [Number(m[1]) as Nac, Number(m[2]) as Nac] : [0, 0]; };
 const docPhien = () => { try { return sessionStorage.getItem(KHOA); } catch { return phienTam; } };
-const bao = (m: MucMay) => { if (m === muc) return; muc = m; document.documentElement.dataset.mucMay = m; nghe.forEach((f) => f()); };
-export function docMuc(): MucMay {
-  if (typeof window === 'undefined') return 'du'; if (muc) return muc;
-  muc = quyetMuc(daChonMuc(), docPhien()); document.documentElement.dataset.mucMay = muc; return muc;
-}
+const ghiPhien = (t: TrangThai) => { phienTam = `${t.nac},${t.san}`; try { sessionStorage.setItem(KHOA, phienTam); } catch { /* chế độ riêng tư */ } };
+/** Người dùng chọn thì theo họ, chưa chọn thì theo phép đo. */
+export const quyetNac = (chon: MucMay | null, do2: Nac): Nac => (chon === 'nhe' ? NAC_CUOI : chon === 'du' ? 0 : do2);
+const ve = () => { const h = document.documentElement; h.dataset.nac = String(nac); h.dataset.mucMay = nac === NAC_CUOI ? 'nhe' : 'du'; };
+const san = (): TrangThai => { if (!tt) { const [a, b] = docNho(docPhien()); tt = BAT_DAU(a, b); nac = quyetNac(daChonMuc(), a); ve(); } return tt; };
+const dat = (n: Nac) => { if (n === nac) return; nac = n; ve(); nghe.forEach((f) => f()); };
+
+export const docNac = (): Nac => { if (!tt && typeof window !== 'undefined') san(); return nac; };
+export const docMuc = (): MucMay => (docNac() === NAC_CUOI ? 'nhe' : 'du');
+export const ngheNac = (f: () => void) => { nghe.add(f); return () => { nghe.delete(f); }; };
+export const ngheMuc = ngheNac;
 /** Người dùng vừa đổi mức, ở bất cứ chỗ nào. `chon` để dùng khi trình duyệt chặn lưu. */
-export function datLaiMuc(chon?: MucMay): void { if (chon) chonTam = chon; bao(quyetMuc(daChonMuc(), docPhien())); }
-const chay = (ms: number, xong: (ds: number[]) => void, dung: () => boolean) => { const ds: number[] = []; let truoc = 0; const dau = performance.now(); const f = (t: number) => { if (document.hidden) return xong([]); if (truoc) ds.push(t - truoc); truoc = t; return t - dau < ms && !dung() ? requestAnimationFrame(f) : xong(ds); }; requestAnimationFrame(f); };
-/** Phao cứu: chỉ theo dõi lúc người dùng cuộn, một lần cho cả trang. Người dùng đã chọn mức thì không theo dõi, đang theo dõi mà chọn thì thôi. */
-export function doMay(): void {
-  if (daXem || docMuc() === 'nhe' || daChonMuc()) return; daXem = true;
-  let giat = 0; let doan = 0; let cuoi = 0; let dangDo = false; const san = performance.now() + 2500;
-  const thoi = () => window.removeEventListener('scroll', khiCuon, { capture: true });
-  function khiCuon() {
-    cuoi = performance.now(); if (dangDo || cuoi < san) return; if (daChonMuc()) { thoi(); return; } dangDo = true;
-    chay(700, (ds) => { dangDo = false; if (ds.length >= 12) doan += 1; giat = demGiat(giat, ds); if (giat >= GIAT_LIEN && !daChonMuc()) { phienTam = 'nhe'; try { sessionStorage.setItem(KHOA, 'nhe'); } catch { /* chế độ riêng tư */ } bao('nhe'); } if (giat >= GIAT_LIEN || doan >= 24) thoi(); }, () => performance.now() - cuoi > 220);
-  }
-  window.addEventListener('scroll', khiCuon, { passive: true, capture: true });
+export function datLaiMuc(chon?: MucMay): void { if (chon) chonTam = chon; if (typeof window === 'undefined') return; dat(quyetNac(daChonMuc(), san().nac)); }
+
+const them = (ds: { giat: number; max: number; so: number }) => { const cu = san(); const moi = buoc(cu, ds, performance.now()); tt = moi; if (moi.nac !== cu.nac || moi.san !== cu.san) ghiPhien(moi); if (!daChonMuc()) dat(moi.nac); };
+
+// ── Hiệu ứng tự báo khung của mình lúc đứng yên ──
+let gom = 0; let cham = 0; let lauNhat = 0;
+/** Một khung hiệu ứng vừa vẽ: tới trễ so với hẹn bao nhiêu ms, vẽ mất bao nhiêu ms. Chỉ cộng số. Trình duyệt bóp hẹn giờ ở tab ẩn thì trễ cả giây: bỏ. */
+export function baoKhung(tre: number, veMat: number): void {
+  if (tre > 900) return; gom += 1; if (khungCham(tre, veMat)) cham += 1; if (tre + veMat > lauNhat) lauNhat = tre + veMat;
+  if (gom < GOM) return; const d = { giat: cham / gom, max: lauNhat, so: gom }; gom = cham = lauNhat = 0;
+  /* Đứng yên thì vài khung chậm không ai thấy: chỉ kể khi nặng rõ, và không lấy lúc yên làm bằng chứng để nâng. */ if (d.giat >= 0.25) them({ ...d, giat: Math.min(0.33, d.giat) });
 }
-export const ngheMuc = (f: () => void) => { nghe.add(f); return () => { nghe.delete(f); }; };
+
+// ── Đo lúc cuộn ──
+const DAI_DOAN = 700; let daXem = false;
+/** Gắn một lần cho cả trang. Chỉ đếm khung trong lúc người dùng cuộn; trang êm hoài thì đo thưa dần. */
+export function doMay(): void {
+  if (daXem || typeof window === 'undefined') return; daXem = true; san();
+  let cuoi = 0; let dang = false; let nghiToi = performance.now() + 2500; let emLien = 0;
+  const mau = () => { const ds: number[] = []; let truoc = 0; const dau = performance.now(); const xong = () => { dang = false; const d = document.hidden ? null : doDoan(ds); if (!d) return; const h = xepHang(d); emLien = h === 'em' ? emLien + 1 : 0; nghiToi = performance.now() + (emLien > 8 ? 5000 : 300); them(d); };
+    const f = (t: number) => { if (document.hidden) { xong(); return; } if (truoc) ds.push(t - truoc); truoc = t; if (t - dau < DAI_DOAN && performance.now() - cuoi < 220) requestAnimationFrame(f); else xong(); }; requestAnimationFrame(f); };
+  window.addEventListener('scroll', () => { cuoi = performance.now(); if (dang || cuoi < nghiToi || daChonMuc()) return; dang = true; mau(); }, { passive: true, capture: true });
+}

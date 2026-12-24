@@ -320,7 +320,7 @@ html.theme-dark {
   padding-bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 72px);
 }
 /* Trang có nền tràn riêng (mặt bàn gỗ, tủ chữ ở khoá ngoại ngữ): khoảng chừa nằm TRONG nền đó, không để một dải trống dưới nền. */
-.app-main:has([data-nen-tran]) { padding-bottom: 0 !important; }
+html.nen-tran .app-main { padding-bottom: 0 !important; } /* lớp do components/common/NenTran.tsx gắn, đừng viết lại bằng :has() */
 [data-nen-tran='trang'] { padding-bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 72px) !important; }
 /* ── Nhường chỗ giữa robot, thanh nhạc và thanh đáy của từng loại trang ──────────────────────────────────────────
    Trước 24/12/2026 các luật này nằm trong CSS module, viết `body:has(.thanhDuoi) .ai-robot-fab`. `:has()` ở html hoặc body làm

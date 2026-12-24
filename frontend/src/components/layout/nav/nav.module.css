@@ -55,6 +55,12 @@
   border-bottom: 1px solid transparent;
   transition: border-color 0.25s ease, transform 0.3s ease;
 }
+/* Máy yếu (bộ điều tiết, cuongmini/mucMay.ts, nấc 2 và 3): lớp mờ phải tính lại ở mỗi khung khi trang trượt, tốn nhất là máy không có card đồ hoạ. Thay bằng nền gần đặc. */
+:global(html[data-nac][data-nac='2']) :is(.bar, .tabs, .tabsV2), :global(html[data-nac][data-nac='3']) :is(.bar, .tabs, .tabsV2) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--bg-primary, #111) 96%, transparent);
+}
 .bar[data-scrolled='true'],
 .bar[data-open='true'] {
   border-bottom-color: var(--nv-line);

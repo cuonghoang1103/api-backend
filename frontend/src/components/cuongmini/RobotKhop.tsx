@@ -7,6 +7,8 @@ import { canhTay, ongChan, tron, type Dang, type KieuMat, type The, type Vat } f
 import { DoCo, DoDau, type CamDo, type DoRobot } from './doDoi';
 import { dangCuon } from './giacQuan';
 import { toiVach } from './kichBan';
+import { NHIP_NAC } from './luatMuot';
+import { baoKhung, docNac } from './mucMay';
 import { MatRobot, MiengRobot, NgucRobot, TaiNghe, VAT } from './hinhRobot';
 
 const useVe = typeof window === 'undefined' ? useEffect : useLayoutEffect; const n = (v: number) => Math.round(v * 100) / 100;
@@ -45,9 +47,9 @@ export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da,
     /* Hẹn giờ thay cho requestAnimationFrame: rAF bắt trình duyệt dựng khung 60 lần một giây dù chỉ vẽ 25 lần. */
     let h = 0; let qua = 0; let truoc = performance.now(); const nhip = nho ? (ms > 900 ? 135 : ms >= 150 ? 90 : 45) : ms > 900 ? 84 : 40; /* bước đi, dụi mắt: đổi dáng dưới 150 ms thì giữ nhịp dày */ const f = ms < 260 ? nhanh : muot;
     /* Hình nhỏ nhích theo vạch chung (kichBan.ts, VACH): hai khách, hay tám người ở làng, đổi hình trong cùng một khung (đo 24/12/2026). */
-    const doi = () => (vach ? vach(9) : nho ? toiVach(12, nhip) : nhip);
-    const lap = () => { const nayGio = performance.now(); if (!dangCuon()) qua += Math.min(nayGio - truoc, nhip * 2.5); truoc = nayGio; const k = Math.min(1, qua / ms); if (!dangCuon() || k >= 1) ghi(k >= 1 ? d : tron(tu, d, f(k))); if (k < 1) h = window.setTimeout(lap, doi()); };
-    h = window.setTimeout(lap, nho || vach ? doi() : 16); return () => window.clearTimeout(h);
+    const doi = () => (vach ? vach(9) : nho ? toiVach(12, Math.round((nhip * NHIP_NAC[docNac()]) / 45) * 45) : nhip * NHIP_NAC[docNac()]); let hanVe = 0;
+    const lap = () => { const nayGio = performance.now(); if (!dangCuon()) qua += Math.min(nayGio - truoc, nhip * 6); truoc = nayGio; const k = Math.min(1, qua / ms); if (!dangCuon() || k >= 1) ghi(k >= 1 ? d : tron(tu, d, f(k))); if (!dangCuon()) baoKhung(nayGio - hanVe, performance.now() - nayGio); if (k < 1) { const cho = doi(); hanVe = performance.now() + cho; h = window.setTimeout(lap, cho); } };
+    const dau0 = nho || vach ? doi() : 16; hanVe = performance.now() + dau0; h = window.setTimeout(lap, dau0); return () => window.clearTimeout(h);
   }, [d, ms, tinh, mac, cam, nho, vach]);
 
   const lung = !!d.lung; const T = (b: 'T' | 'P') => <><path data-k={`t${b}`} d={A[`t${b}`]} stroke={da?.vien ?? '#3d489f'} strokeOpacity=".5" strokeWidth={(da?.tay ?? 16.5) + 3} strokeLinecap="round" fill="none" /><path data-k={`t${b}`} d={A[`t${b}`]} stroke="var(--cmr-tay)" strokeWidth={da?.tay ?? 16.5} strokeLinecap="round" fill="none" /><circle data-k={`h${b}`} transform={A[`h${b}`]} r="9" fill="var(--cmr-body-light)" /></>;

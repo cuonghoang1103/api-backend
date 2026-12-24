@@ -4,6 +4,7 @@
  * `transform` của trình duyệt (chạy trên luồng hợp thành, bước 20 lần/giây). Không có vòng lặp JavaScript nào.
  */
 import type { HinhBong } from './bongCuon';
+import { NHIP_NAC, TUYET_NAC, type Nac } from '../../cuongmini/luatMuot';
 import { ngau, TAU } from './tuyetDong';
 
 /** [số bông, cỡ nhỏ nhất, thêm, độ đậm, tốc độ px/giây, lệch ngang mỗi vòng, tỉ lệ canvas] — tổng dưới 50 bông mỗi màn. */
@@ -27,17 +28,17 @@ export function chayLopRoi(cv: HTMLCanvasElement, h: number, lop: number, cham: 
 }
 
 /** Mã của luồng phụ. Viết thành chuỗi để chạy từ blob: (CSP của web và của app đều cho worker-src blob:), không cần thêm tệp nào phải tải. */
-const MA_THO = `let c,W=0,H=0,ds=[],mau='#fff',hen=0,truoc=0,T=0,nghi=false,cham=1;const N=(i,s)=>{const v=Math.sin(i*127.1+s*311.7)*43758.5453;return v-Math.floor(v)};
-const dat=(o)=>{W=o.w;H=o.h;c.canvas.width=W;c.canvas.height=H;mau=o.mau;cham=o.cham;const cu=ds;ds=Array.from({length:o.so},(_,i)=>{const to=i%5===4;return cu[i]||{x:N(i,41)*W,y:N(i,43)*H,r:(to?1.7:1.1)+N(i,45)*(to?1.5:1.7),v:(to?44:30)*(.8+.4*N(i,49)),l:12+N(i,51)*16,p:N(i,53)*6.28,a:.3+.27*N(i,47),s:i%9===0,k:to?1:0}});postMessage({hinh:ds.map(f=>[f.r,f.a,f.s?1:0,f.p,f.k])})};
-const ve=()=>{hen=0;const t=performance.now(),dt=Math.min(.12,truoc?(t-truoc)/1000:.04)/cham;truoc=t;T+=dt*1000;for(const f of ds)if(f.X!==undefined)c.clearRect(f.X-10,f.Y-10,20,20);c.fillStyle=c.strokeStyle=mau;for(const f of ds){f.y+=f.v*dt;if(f.y>H+10){f.y=-10;f.x=Math.random()*W}f.X=f.x+Math.sin(T/2600+f.p)*f.l;f.Y=f.y;c.globalAlpha=f.a;c.beginPath();if(!f.s){c.arc(f.X,f.Y,f.r,0,6.2832);c.fill();continue}for(let k=0;k<6;k++){const q=k*1.0472+f.p,R=5+f.r;c.moveTo(f.X,f.Y);c.lineTo(f.X+Math.cos(q)*R,f.Y+Math.sin(q)*R)}c.stroke()}lap()};
-const trao=()=>postMessage({cho:ds.map(f=>[f.X??f.x,f.Y??f.y])});const lap=()=>{if(!hen&&!nghi)hen=setTimeout(ve,42)};onmessage=(e)=>{const o=e.data;if(o.cv)c=o.cv.getContext('2d');if(o.w)dat(o);if('nghi'in o){nghi=o.nghi;truoc=0;if(nghi){clearTimeout(hen);hen=0;if(o.trao)trao()}else if(o.roi){const V=H+20;for(const f of ds)f.y=((f.y+10+o.roi[f.k])%V+V)%V-10;clearTimeout(hen);ve();postMessage({san:1});return}}lap()}`;
-export interface RoiTho { co: (w: number, h: number) => void; nghi: (v: boolean) => void; /** bắt đầu cuộn: đứng vẽ và gửi vị trí từng bông */ trao: () => void; /** ngừng cuộn: nhận lại, mỗi nhóm đã rơi thêm bao nhiêu */ nhan: (roi: [number, number]) => void; huy: () => void }
+const MA_THO = `let c,W=0,H=0,ds=[],mau='#fff',hen=0,truoc=0,T=0,nghi=false,cham=1,nhip=42;const N=(i,s)=>{const v=Math.sin(i*127.1+s*311.7)*43758.5453;return v-Math.floor(v)};
+const dat=(o)=>{W=o.w;H=o.h;c.canvas.width=W;c.canvas.height=H;mau=o.mau;cham=o.cham;nhip=o.nhip||42;const cu=ds;ds=Array.from({length:o.so},(_,i)=>{const to=i%5===4;return cu[i]||{x:N(i,41)*W,y:N(i,43)*H,r:(to?1.7:1.1)+N(i,45)*(to?1.5:1.7),v:(to?44:30)*(.8+.4*N(i,49)),l:12+N(i,51)*16,p:N(i,53)*6.28,a:.3+.27*N(i,47),s:i%9===0,k:to?1:0}});postMessage({hinh:ds.map(f=>[f.r,f.a,f.s?1:0,f.p,f.k])})};
+const ve=()=>{hen=0;const t=performance.now(),dt=Math.min(.2,truoc?(t-truoc)/1000:.04)/cham;truoc=t;T+=dt*1000;for(const f of ds)if(f.X!==undefined)c.clearRect(f.X-10,f.Y-10,20,20);c.fillStyle=c.strokeStyle=mau;for(const f of ds){f.y+=f.v*dt;if(f.y>H+10){f.y=-10;f.x=Math.random()*W}f.X=f.x+Math.sin(T/2600+f.p)*f.l;f.Y=f.y;c.globalAlpha=f.a;c.beginPath();if(!f.s){c.arc(f.X,f.Y,f.r,0,6.2832);c.fill();continue}for(let k=0;k<6;k++){const q=k*1.0472+f.p,R=5+f.r;c.moveTo(f.X,f.Y);c.lineTo(f.X+Math.cos(q)*R,f.Y+Math.sin(q)*R)}c.stroke()}lap()};
+const trao=()=>postMessage({cho:ds.map(f=>[f.X??f.x,f.Y??f.y])});const lap=()=>{if(!hen&&!nghi)hen=setTimeout(ve,nhip)};onmessage=(e)=>{const o=e.data;if(o.cv)c=o.cv.getContext('2d');if(o.w)dat(o);if('nghi'in o){nghi=o.nghi;truoc=0;if(nghi){clearTimeout(hen);hen=0;if(o.trao)trao()}else if(o.roi){const V=H+20;for(const f of ds)f.y=((f.y+10+o.roi[f.k])%V+V)%V-10;clearTimeout(hen);ve();postMessage({san:1});return}}lap()}`;
+export interface RoiTho { co: (w: number, h: number) => void; nghi: (v: boolean) => void; /** bộ điều tiết đổi nấc: bớt bông, thưa nhịp */ nac: (n: Nac) => void; /** bắt đầu cuộn: đứng vẽ và gửi vị trí từng bông */ trao: () => void; /** ngừng cuộn: nhận lại, mỗi nhóm đã rơi thêm bao nhiêu */ nhan: (roi: [number, number]) => void; huy: () => void }
 export interface TinTho { hinh?: HinhBong[]; cho?: Array<[number, number]>; san?: 1 }
 /** null = trình duyệt không làm được, dùng bản hoạt ảnh. Canvas đã giao thì không lấy lại được, nên mỗi lần gọi cần một canvas mới. */
 export function chayRoiTho(cv: HTMLCanvasElement, w: number, h: number, toi: boolean, cham: number, nghe?: (t: TinTho) => void): RoiTho | null {
   if (typeof Worker === 'undefined' || typeof cv.transferControlToOffscreen !== 'function') return null;
   let tho: Worker; const u = URL.createObjectURL(new Blob([MA_THO], { type: 'text/javascript' }));
   try { tho = new Worker(u); } catch { URL.revokeObjectURL(u); return null; }
-  const goi = (rong: number, cao: number) => ({ w: rong, h: cao, so: soBong(rong, 0), mau: toi ? '#e6eefc' : '#7f9fd8', cham }); if (nghe) tho.onmessage = (e: MessageEvent<TinTho>) => nghe(e.data); const o = cv.transferControlToOffscreen(); tho.postMessage({ cv: o, ...goi(w, h) }, [o]);
-  return { co: (a, b) => tho.postMessage(goi(a, b)), nghi: (v) => tho.postMessage({ nghi: v }), trao: () => tho.postMessage({ nghi: true, trao: 1 }), nhan: (roi) => tho.postMessage({ nghi: false, roi }), huy: () => { tho.terminate(); URL.revokeObjectURL(u); } };
+  let n: Nac = 0, cu: [number, number] = [w, h]; const goi = (rong: number, cao: number) => ({ w: rong, h: cao, so: Math.max(4, Math.round(soBong(rong, 0) * TUYET_NAC[n])), nhip: Math.round(42 * NHIP_NAC[n]), mau: toi ? '#e6eefc' : '#7f9fd8', cham }); if (nghe) tho.onmessage = (e: MessageEvent<TinTho>) => nghe(e.data); const o = cv.transferControlToOffscreen(); tho.postMessage({ cv: o, ...goi(w, h) }, [o]);
+  return { co: (a, b) => { cu = [a, b]; tho.postMessage(goi(a, b)); }, nac: (x) => { if (x === n) return; n = x; tho.postMessage(goi(...cu)); }, nghi: (v) => tho.postMessage({ nghi: v }), trao: () => tho.postMessage({ nghi: true, trao: 1 }), nhan: (roi) => tho.postMessage({ nghi: false, roi }), huy: () => { tho.terminate(); URL.revokeObjectURL(u); } };
 }

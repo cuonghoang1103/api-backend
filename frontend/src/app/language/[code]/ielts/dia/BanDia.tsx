@@ -5,6 +5,7 @@
  * lịch học, danh sách bài, gia sư vẫn là một với giao diện cũ. Chưa biết tiến độ (`sanSang` = false) thì không hiện số nào.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import NenTran from '@/components/common/NenTran';
 import Link from 'next/link';
 import { useTheme } from '@/context/ThemeContext';
 import { getVolume, play, setVolume, stopAudio } from '@/components/sach-hoc/audio';
@@ -116,7 +117,7 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
         : i > nayI ? tx.ghiChuaToi(i - nayI) : tx.ghiConDo;
 
   return (
-    <div className={s.ban} data-ban-dia data-nen-tran="trang" data-canh={kc.canh ?? undefined}>
+    <div className={s.ban} data-ban-dia data-nen-tran="trang" data-canh={kc.canh ?? undefined}><NenTran />
       <NenKhungCanh kc={kc} kieu="ban" />
       <div className={s.nutTren}>
         <div>

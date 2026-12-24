@@ -2,6 +2,7 @@
 
 import './chungNhan.css';
 import Link from 'next/link';
+import NenTran from '@/components/common/NenTran';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { useCallback, useEffect, useState } from 'react';
@@ -52,7 +53,7 @@ export default function CuaToi({ nnDau }: { nnDau: NN }) {
   const tai = useCallback(async () => { setLoi(false); try { setD(await cnApi.tongQuan()); } catch { setLoi(true); } }, []);
   useEffect(() => { if (cho) return; if (!vao) { router.push('/login?callbackUrl=/certificates/my'); return; } void tai(); }, [cho, vao, router, tai]);
   return (
-    <div className="cn" data-nen-tran="trang" lang={nn}><div className="bao">
+    <div className="cn" data-nen-tran="trang" lang={nn}><NenTran /><div className="bao">
       <header className="dau"><h1>{g.h}</h1><NutNN nn={nn} doi={doi} /></header>
       {d ? <Trang d={d} nn={nn} g={g} tai={tai} /> : loi ? <div className="cho" role="alert"><p>{g.loi}</p><button type="button" className="nut" onClick={() => void tai()}>{g.lai}</button></div> : <div className="cho" role="status"><p className="phu">{g.dang}</p></div>}
       <p className="luu">{mienTru(true, nn)} <Link className="lk" href="/kiem-tra">{g.kiemKhac}</Link></p>

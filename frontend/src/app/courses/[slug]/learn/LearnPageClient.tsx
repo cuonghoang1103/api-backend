@@ -1,6 +1,7 @@
 'use client';
 
 import { useMoTaBaiEn } from '@/lib/useMoTaBaiEn';
+import { baoTinhHuong } from '@/components/cuongmini/gan/tinhHuong';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
@@ -503,7 +504,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       }]);
       setVideoCompleted(true);
       quenDiemCay();
-      toast.success('Lesson completed!');
+      toast.success('Lesson completed!'); baoTinhHuong('bai.xong');
     } catch {
       toast.error('Unable to save progress');
     } finally {

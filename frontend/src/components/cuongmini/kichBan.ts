@@ -20,4 +20,5 @@ export function useKichBan(n: Nguon | null, chay: boolean): { b: Khung | null; i
   return { b, i };
 }
 export const ngheGiam = (f: () => void) => { const m = window.matchMedia?.('(prefers-reduced-motion: reduce)'); m?.addEventListener?.('change', f); return () => m?.removeEventListener?.('change', f); };
-export const layGiam = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');
+/* hỏi mỗi khung hình nên chỉ dựng truy vấn một lần; `matches` tự cập nhật */ let hoiGiam: MediaQueryList | undefined;
+export const layGiam = () => !!(hoiGiam ??= window.matchMedia?.('(prefers-reduced-motion: reduce)'))?.matches || document.documentElement.classList.contains('reduce-motion');

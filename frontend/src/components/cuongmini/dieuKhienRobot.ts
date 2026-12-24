@@ -11,7 +11,9 @@ import { doMay, docMuc, ngheMuc } from './mucMay';
 import { KICH_BAN, daiKichBan, type ViecRobot } from './dang';
 
 /** Mỗi việc dài bằng đúng kịch bản của nó. */
-const DAI = Object.fromEntries(Object.entries(KICH_BAN).map(([k, ds]) => [k, daiKichBan(ds)])) as Record<ViecRobot, number>;
+let DAI = Object.fromEntries(Object.entries(KICH_BAN).map(([k, ds]) => [k, daiKichBan(ds)])) as Record<ViecRobot, number>;
+/** Máy diễn mới có độ dài khác cho vài việc (gan/anhXa.ts › DAI_MOI). Việc không nhắc tới giữ như cũ. */
+export const datDaiViec = (moi: Partial<Record<ViecRobot, number>>): void => { DAI = { ...DAI, ...moi }; };
 export interface CanhQuanh { dong?: boolean; khuya?: boolean; nhac?: boolean; em?: boolean }
 /** Việc lúc rảnh, chọn ngẫu nhiên, không lặp lại việc vừa làm. Hứng tuyết chỉ có mùa đông; khuya thì buồn ngủ; đang có nhạc thì chủ yếu nhún nhảy; trang học và phòng ôn chỉ có trò êm. */
 export function chonViec(truoc: ViecRobot | null, { dong, khuya, nhac, em }: CanhQuanh, ngau = Math.random()): ViecRobot {
@@ -44,12 +46,14 @@ let dangDien: object | null = null;
 export function muonSan(chu: object): boolean { if (dangDien || dangCuon()) return false; dangDien = chu; return true; }
 export function traSan(chu: object): void { if (dangDien === chu) dangDien = null; }
 const thay = new WeakMap<Element, (co: boolean) => void>(); let io: IntersectionObserver | null = null;
+/** Con nào không có mắt là phần tử DOM (vẽ trên canvas) thì tự nhận hướng nhìn ở đây. */
+const nhanNhin = new WeakMap<Element, (x: number, y: number) => void>(); export const datNhanNhin = (el: Element, f: ((x: number, y: number) => void) | null): void => { if (f) nhanNhin.set(el, f); else nhanNhin.delete(el); };
 const mat = new Set<HTMLElement>(); let raf = 0; let cx = 0; let cy = 0;
 const capNhat = () => {
   raf = 0;
   for (const el of mat) {
-    const n = el.querySelector<SVGElement>('[data-nhin]'); if (!n) continue; const b = el.getBoundingClientRect();
-    const dx = cx - (b.left + b.width / 2); const dy = cy - (b.top + b.height * 0.46); if (Math.hypot(dx, dy) < 150) dungRobot(); const [x, y] = huongNhin(dx, dy); const t = giam() ? '' : `translate(${x * 1.7} ${y * 1.7})`; if (n.getAttribute('transform') !== t) n.setAttribute('transform', t);
+    const n = el.querySelector<SVGElement>('[data-nhin]'); const f = nhanNhin.get(el); if (!n && !f) continue; const b = el.getBoundingClientRect();
+    const dx = cx - (b.left + b.width / 2); const dy = cy - (b.top + b.height * 0.46); if (Math.hypot(dx, dy) < 150) dungRobot(); const [x, y] = huongNhin(dx, dy); if (f) f(x * 1.7, y * 1.7); if (!n) continue; const t = giam() ? '' : `translate(${x * 1.7} ${y * 1.7})`; if (n.getAttribute('transform') !== t) n.setAttribute('transform', t);
   }
 };
 const chuot = (e: PointerEvent) => { if (e.pointerType === 'touch') return; cx = e.clientX; cy = e.clientY; if (!raf) raf = requestAnimationFrame(capNhat); };

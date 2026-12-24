@@ -7,7 +7,7 @@
  */
 import { KHOI_NGANH, type NganhHoc } from '../../config/duongWeb.gen.js';
 import { MO_PHONG } from '../../config/moPhong.js';
-import { maTheoTenViet } from '../../config/tenMonViet.js';
+import { monTheoTenViet } from '../../config/tenMonViet.js';
 import { logger } from '../../utils/logger.js';
 import { pickLang } from '../../utils/songNgu.js';
 import { boDauThuong } from './bm25.js';
@@ -233,8 +233,9 @@ export function khoiAcademy(cau: string, kho: KhoChuDe, soLieu: readonly SoLieuK
       ra.push(`- ${k.ma} "${gon(pickLang(k.ten, l))}": ${linkKhoa(k.slug)}${s ? ` · ${dongSoLieu(s, o)}` : ''}${k.moTa ? ` · ${gon(pickLang(k.moTa, l), 220)}` : ''}${de ? ` · phòng thi có ${Object.entries(de.loai).map(([a, n]) => `${n} đề ${a}`).join(', ')}` : ''}${bo ? ` · bài luyện: https://cuongthai.com/code-lab/${bo.slug} (${bo.bai} bài)` : ''}`);
     }
   }
-  const goi = maTheoTenViet2(t, cau).flatMap((ma) => theoMa(ma).slice(0, 1).map((k) => ({ ma, k })));
+  const viet = monViet(t, cau); const goi = viet.ma.flatMap((ma) => theoMa(ma).slice(0, 1).map((k) => ({ ma, k })));
   for (const { k } of goi) { const s = soLieu.find((x) => x.slug === k.slug); ra.push(`- Môn Academy ứng với tên tiếng Việt trong câu: ${k.ma} "${gon(pickLang(k.ten, l))}": ${linkKhoa(k.slug)}${s ? ` · ${dongSoLieu(s, o)}` : ''}${k.moTa ? ` · ${gon(pickLang(k.moTa, l), 120)}` : ''}`); }
+  if (viet.trung && goi.length > 1) ra.push('  Người hỏi gõ không dấu nên tên này ứng với nhiều môn khác nhau: nêu đủ các môn trên và nói rõ môn nào là môn nào, đừng tự chọn một.');
   const chu = VE_CHU.test(t) && !/\bacademy\b/.test(t); const mk = KY.exec(t); const nam = NAM.exec(t); const hoiNganh = !chu && /\b(nganh|chuyen nganh|hep|major|khoa|sinh vien|sv|hoc|mon|ky|nam|subjects?|courses?|study|terms?|semesters?|years?)\b/.test(t) ? khungCuaNganh(t, en) : null;
   const ky = mk ? [Number(mk[1] ?? mk[2])] : nam ? (({ '1': [1, 2, 3], nhat: [1, 2, 3], '2': [4, 5, 6], hai: [4, 5, 6], '3': [7, 8, 9], ba: [7, 8, 9], cuoi: [7, 8, 9] } as Record<string, number[]>)[nam[1]!] ?? []) : [];
   const theoTruong = !chu && (HOI_ACADEMY.test(t) || !!hoiNganh); const ten = (ma: string) => { const k = theoMa(ma)[0]; return k ? `${k.ma} ${gon(pickLang(k.ten, l), 60)} ${linkKhoa(k.slug)}` : ma; }; const ngan = (ma: string) => { const k = theoMa(ma)[0]; return k ? `${k.ma} ${gon(pickLang(k.ten, l), 45)}` : ma; };
@@ -252,12 +253,12 @@ export function khoiAcademy(cau: string, kho: KhoChuDe, soLieu: readonly SoLieuK
 
 /** Chỉ xét khi câu hỏi chuyện có môn, có dạy, học ở đâu; câu hỏi kiến thức thuần thì không kéo môn vào. */
 const HOI_MON = /\b(mon|khoa|day|hoc|hoc phan|tin chi|academy|ky|on|de thi|bai giang|(web|trang|o day|ben (nay|ban|minh)) (nay )?co|co .{0,40} (khong|ko|k|hong|hok|chua)$)\b/;
-const maTheoTenViet2 = (t: string, cau: string): string[] => (maMonTrong(cau).length || !HOI_MON.test(t) ? [] : maTheoTenViet(t));
+const monViet = (t: string, cau: string): { ma: string[]; trung: boolean } => (maMonTrong(cau).length || !HOI_MON.test(t) ? { ma: [], trung: false } : monTheoTenViet(cau.slice(0, 600)));
 export interface NguonCauTruc { soDem?: () => Promise<SoDem | null>; soLieu?: NguonTim['soLieu'] }
 /** Ghép mọi khối của tệp này cho một lượt hỏi. Không bao giờ ném. */
 export async function khoiCauTruc(cau: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string; dapTruoc?: string } & NguonCauTruc = {}): Promise<string> {
   try {
-    const t = chuan(cau); const canDem = DEM.test(t) || CHIA.test(t); const canMuc = SO_CHUONG.test(t) || HOI_MUC_LUC.test(t); const canMon = maMonTrong(cau).length > 0 || ((KY.test(t) || NAM.test(t)) && HOI_ACADEMY.test(t)) || (!VE_CHU.test(t) && !!khungCuaNganh(t)) || maTheoTenViet2(t, cau).length > 0;
+    const t = chuan(cau); const canDem = DEM.test(t) || CHIA.test(t); const canMuc = SO_CHUONG.test(t) || HOI_MUC_LUC.test(t); const canMon = maMonTrong(cau).length > 0 || ((KY.test(t) || NAM.test(t)) && HOI_ACADEMY.test(t)) || (!VE_CHU.test(t) && !!khungCuaNganh(t)) || monViet(t, cau).ma.length > 0;
     const [d, kho, sl] = await Promise.all([canDem || canMon ? (o.soDem ?? laySoDem)() : null, layKhoChuDe(), canMon ? (o.soLieu ?? laySoLieu)() : []]);
     return khoiDemVaChia(cau, d, o) + (kho && canMon ? khoiAcademy(cau, kho, sl, d, o) : '') + (kho ? (canMuc && khoiMucLuc(cau, kho, o)) || khoiKhoaDuocNhac(cau, kho, o) : '');
   } catch (e) { logger.warn('cấu trúc web: bỏ qua', { error: e instanceof Error ? e.message : String(e) }); return ''; }

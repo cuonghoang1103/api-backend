@@ -7,7 +7,7 @@
  */
 import { pickLang } from '../../utils/songNgu.js';
 import { khoHienCo, laMaMon, linkBai, linkKhoa, type KhoChuDe } from '../search/khoaTheoChuDe.js';
-import { boDauThuong, tachTu } from '../search/bm25.js';
+import { tachTu } from '../search/bm25.js';
 import { maTheoTenViet } from '../../config/tenMonViet.js';
 
 const KY = /\[\[ ?(tim|mon) ?(?:@ ?([\w-]{1,120}))? ?:([^\]\n]{1,300})\]\]/gi;
@@ -32,7 +32,7 @@ export function timBai(kho: KhoChuDe, cum: string[], o: { khoa?: string; en?: bo
 /** Môn Academy có tên khớp trọn một cách gọi; tên ngắn hơn thì sát hơn. */
 function timMon(kho: KhoChuDe, cum: string[]): KhoChuDe['khoa'][number] | undefined {
   const cach = cum.map((c) => tachTu(c.trim(), false)).filter((c) => c.length); const ds = kho.khoa.filter((k) => k.ma).flatMap((k) => { const i = cach.findIndex((c) => c.every((w) => k.tuTen.has(w))); return i < 0 ? [] : [{ k, d: cach[i]!.length * 10 - k.tuTen.size - i - (k.dangSoan ? 3 : 0) }]; });
-  const viet = cum.flatMap((c) => maTheoTenViet(boDauThuong(c), 1)).map((m) => kho.khoa.find((k) => laMaMon(k, m.toLowerCase()))).find(Boolean);
+  const viet = cum.flatMap((c) => maTheoTenViet(c, 1)).map((m) => kho.khoa.find((k) => laMaMon(k, m.toLowerCase()))).find(Boolean);
   return ds.sort((a, b) => b.d - a.d)[0]?.k ?? viet;
 }
 

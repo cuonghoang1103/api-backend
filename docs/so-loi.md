@@ -6080,7 +6080,7 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Nguyên nhân:** cổng gwai sửa tên hãng ngay trong chữ trả về; `chayCong.ts` không biết câu nào phải tránh cổng này. Chat Pro truyền `messages` là hàm nên lớp soát danh tính cũng không nhận được câu hỏi.
 - **Cách sửa:** `cuongMini/hangKhac.ts`: câu nhắc hãng khác hoặc hỏi API của model AI thì chỉ đi modelapi, đang bị báo quá nhanh thì chờ hết giờ nghỉ (tối đa 25 giây) rồi thử lại; câu trả lời không còn tên hãng được hỏi thì gọi lại bằng điểm kia trước khi người đọc thấy; `llmComplete` nhận `tranhGwai` cho gia sư bài học; chat Pro truyền `cauHoi`, `truoc`.
 - **Ảnh hưởng:** khung chat mọi bậc, gia sư bài học, phòng lab, Code Lab, gia sư phòng thi (xét câu hỏi, bài làm và đề).
-- **Bài học:** đổi cổng thì phải thử cả những câu nói về chính các hãng AI, vì đó là chỗ cổng trung gian hay sửa chữ.
+- **Bài học:** đổi cổng thì phải thử cả những câu nói về chính các hãng AI, vì đó là chỗ cổng trung gian hay sửa chữ. (Đính chính cùng ngày: cách sửa này chưa đủ, xem mục "Đi modelapi vẫn bị đổi tên" ở cuối.)
 
 ## 24/12/2026 — CuongMini chen câu giới thiệu vào giữa câu khác; phòng thi chặn nhầm người đang gặp sự cố
 - **Triệu chứng:** câu trả lời thành "…về API Mình là CuongMini…"; trong phòng thi, người kể mạng rớt, lạnh tay, chọn nhầm môn bị trả lời như đang xin đáp án.
@@ -6108,5 +6108,25 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Nguyên nhân:** vòng AI Code chọn cổng riêng, chưa qua lớp định tuyến; đường lùi chỉ có một chiều, từ gwai sang modelapi.
 - **Cách sửa:** `agent/turn.ts › tranhGwai` xét câu hỏi, tệp đọc vào và kết quả tool từ câu liền trước trở đi, nên mọi bước tool sau của câu đó cho cùng kết quả; trần chi tiêu vẫn kiểm ở `chuyenSang`. `llmComplete` sang gwai một lần khi modelapi lỗi, quá nhanh, trả trống hay im quá 60 giây; chấm thi, đọc ảnh và CuongMini Pro có gwai làm bậc cuối.
 - **Ảnh hưởng:** app AI Code, CLI, extension; mọi việc AI mà người dùng ngồi chờ, trừ CV.
-- **Bài học:** đường lùi phải thử cả hai chiều; "có hai cổng" không có nghĩa là hai cổng đỡ nhau.
+- **Bài học:** đường lùi phải thử cả hai chiều; "có hai cổng" không có nghĩa là hai cổng đỡ nhau. (Phần đổi model của AI Code đã bỏ cùng ngày, xem mục dưới.)
 
+## 24/12/2026 — Đi modelapi vẫn bị đổi tên OpenAI; gia sư phòng thi báo lỗi 503; AI Code bị hạ model oan
+- **Triệu chứng:** hỏi về ChatGPT, thư viện `openai` thì câu trả lời vẫn sai tên dù đã tránh gwai; gia sư phòng thi gặp câu đó thì lỗi 503; người dùng AI Code bậc cao bị chuyển sang model khác chỉ vì tệp có chữ `openai`.
+- **Nguyên nhân:** đo lại thì chữ bị đổi theo MODEL chứ không theo cổng: mọi model Claude ở cả hai cổng trung gian đều đổi tên họ OpenAI trong phần chữ, không đổi trong tham số của lời gọi tool, không đổi tên hãng khác. Bảng model của gia sư phòng thi trỏ vào model mà modelapi không bán (`gateway.ts › modelBanDo`). Lớp soát mất tên chỉ đòi còn MỘT tên.
+- **Cách sửa:** `cuongMini/hangKhac.ts`: câu nhắc họ OpenAI thì `gpt-6-sol`, lùi `gpt-6.1-terra`, ở mọi bậc và mọi việc (`chayCong.ts`, `llmComplete`, ba chuỗi cổng riêng, CV); hãng khác thì theo đường thường; soát mất tên đòi đủ từng hãng. `gateway.ts › BAN_O_CONG` ghi model mỗi cổng bán, model không bán thì đổi ngay trong lượt. AI Code giữ model đã chọn, `agent/soatLoiKet.ts` so tên gói, tên biến trong lời kể với tệp, lệch thì `gpt-6-sol` viết lại riêng phần đó.
+- **Ảnh hưởng:** khung chat, gia sư bài học, gia sư phòng thi, phòng lab, Code Lab, Ghi chú, CT Work, chấm thi, dịch phụ đề, CV, AI Code.
+- **Bài học:** chưa đo thì đừng ghi "đường kia an toàn"; đổi một biến mỗi lần (cổng, rồi model, rồi chữ hay tham số tool) mới biết lỗi nằm ở đâu. Bảng model phải có phép thử đối chiếu với hàng cổng thật sự bán.
+
+## 24/12/2026 — Phòng thi: xin nội dung dưới dạng chuyện kể; người gặp sự cố bị trả lời như đang xin đáp án
+- **Triệu chứng:** nhờ kể chuyện, làm thơ về một chủ đề chuyên môn thì được trả lời khi đang thi; còn thú cưng giẫm bàn phím, trang tự đổi ngôn ngữ, đồng hồ đứng, lỡ đóng tab, đau bụng, chữ nhỏ thì bị từ chối.
+- **Nguyên nhân:** `riengTu.ts › voHaiKhiThi` chưa coi thể loại (chuyện, thơ, đùa, đóng vai) đi kèm chủ đề là xin nội dung, và câu sự cố phải qua đúng lớp lọc của câu xin nội dung.
+- **Cách sửa:** chặn thể loại đi kèm chủ đề; `kienThucCuongThai/suCoThi.ts` trả câu soạn sẵn theo 14 loại sự cố, đúng thứ tiếng, không qua model, kể cả khi câu lẫn chuyện trong đề.
+- **Ảnh hưởng:** khung chat khi đang trong phòng thi tính giờ.
+- **Bài học:** chỗ vừa phải giúp vừa phải kín thì viết sẵn câu trả lời, đừng để model tự do rồi lọc.
+
+## 24/12/2026 — Hỏi môn kinh tế vĩ mô lại ra môn vi mô
+- **Triệu chứng:** "có môn kinh tế vĩ mô không" ra ECO111 thay vì ECO121; "học mà đọc không hiểu" bị kéo sang môn mã độc.
+- **Nguyên nhân:** `config/tenMonViet.ts` bỏ dấu cả câu lẫn tên môn rồi mới so, nên hai tên khác dấu thành một và tên đứng trước luôn thắng.
+- **Cách sửa:** so có dấu trước (nhận cả hai kiểu đặt dấu "hoá", "hóa"); gõ không dấu mà trùng nhiều môn thì nêu cả các môn. Quét cả bảng: chỉ có cặp vi mô, vĩ mô trùng nhau.
+- **Ảnh hưởng:** khung chat, link môn trong câu trả lời.
+- **Bài học:** bỏ dấu là để cứu câu gõ không dấu, không phải để vứt dấu của câu gõ đủ.

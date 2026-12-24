@@ -38,7 +38,7 @@ export { laCauLoiCong };
 import {
   ctworkDiRambo, docDsModelRamboDaNho, fallbackEndpoint, modelDuPhongModelapi, ramboDangNghi, ramboSonic, type LlmEndpoint,
 } from '../llm/gateway.js';
-import { tinNhacHangKhac } from '../cuongMini/hangKhac.js';
+import { tinNhacOpenAi } from '../cuongMini/hangKhac.js';
 
 export type ViecCtWork = 'work_assistant' | 'work_digest' | 'work_spec_review';
 export type CongCtWork = 'rambo' | 'chinh_hang' | 'modelapi';
@@ -352,9 +352,10 @@ export async function goiAiCtWork(o: GoiAiCtWorkOpts): Promise<KetQuaAiCtWork> {
   const huy = () => { if (o.signal?.aborted) throw new AppError('The connection closed before the answer was ready. Ask again.', 499, 'WORK_AI_CANCELLED'); };
 
   const chon = o.modelChon === undefined ? kgChon.getStore() ?? null : o.modelChon;
-  const chuoi = chuoiChoLuot(chon, o.purpose);
-  /* Tài liệu, thẻ việc, bình luận có nhắc hãng AI khác ⇒ bỏ các bậc gwai: cổng đó đổi tên hãng trong chữ trả về, mà kết quả ở đây được ghi vào dự án. */
-  const tranhGwai = chuoi.some((b) => congCuaBac(b) !== 'rambo') && tinNhacHangKhac(o.messages);
+  const chuoi0 = chuoiChoLuot(chon, o.purpose);
+  /* Tài liệu, thẻ việc, bình luận có họ OpenAI ⇒ bỏ các bậc gwai: Claude ở cổng đó đổi tên họ OpenAI trong chữ trả về, mà kết quả ở đây được ghi vào dự án. Bậc modelapi
+     là model GPT (tự lùi trong nhóm GPT ở `llmComplete`); chuỗi do người cấu hình đặt mà không có bậc đó thì thêm vào cuối. */
+  const hoOpenAi = tinNhacOpenAi(o.messages); const chuoi: BacCtWork[] = hoOpenAi && !chuoi0.includes('modelapi') ? [...chuoi0, 'modelapi'] : chuoi0;
   const daThuChinhHang = new Set<string>();
   let chinhHangHong = false;
   let loiCuoi: unknown = null;
@@ -376,14 +377,14 @@ export async function goiAiCtWork(o: GoiAiCtWorkOpts): Promise<KetQuaAiCtWork> {
         r = await pt.goiChinhHang(opts, model);
       } else if (bac === 'chon_gwai' && chon) {
         const ep = pt.rambo();
-        if (!ep || tranhGwai || pt.ramboDangNghi()) continue;
+        if (!ep || hoOpenAi || pt.ramboDangNghi()) continue;
         model = await modelCuaLuaChon(chon.ma, 'gwai');
         r = await pt.goiRambo(opts, ep, model);
       } else if (bac === 'chon_chinh_hang' || bac === 'chon_gwai') {
         continue;
       } else if (bac === 'rambo') {
         const ep = pt.rambo();
-        if (!ep || tranhGwai || pt.ramboDangNghi()) continue;
+        if (!ep || hoOpenAi || pt.ramboDangNghi()) continue;
         model = modelRamboCho(o.purpose, o.nang);
         r = await pt.goiRambo(opts, ep, model);
       } else if (bac === 'modelapi') {

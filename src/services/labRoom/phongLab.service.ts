@@ -39,7 +39,7 @@ import { locCuaBai, khungChoPrompt } from './khungDuAn.js';
 import { CHECKLIST_THAY, PHIEN_BAN_LUAT, type MucChecklist } from './checklistThay.js';
 import { layTepJava, soatDuAnCoHan, tomTatChoPrompt, type BangChung, type KetQuaMay } from './soatJava.js';
 import { giangDeConHan, laLuatMoi, vanTayMau } from './banLuu.js';
-import { hoiVeHangKhac, nhacHangKhac } from '../cuongMini/hangKhac.js';
+import { hoiVeOpenAi, nhacOpenAi } from '../cuongMini/hangKhac.js';
 
 const LOC_GOAL_MAC_DINH = 750;
 const LOC_GOAL_MIN = 50;
@@ -541,7 +541,7 @@ async function soanGioiThieu(userId: number, itemId: number) {
     // và mỗi lượt sinh ra một bố cục khác — người học đọc hai bài thì thấy hai
     // kiến trúc, không biết tin cái nào. Có source chuẩn thì giảng theo đúng nó.
     system: heThong(NHIEM_VU_GIOI_THIEU, khung, khoiSourceChuan(mauDeDay, 'giang')),
-    messages: [{ role: 'user', content: brief }], tranhGwai: nhacHangKhac(brief),
+    messages: [{ role: 'user', content: brief }], hoOpenAi: nhacOpenAi(brief),
     // Bài giảng nay có thêm sơ đồ, bảng diễn tiến, bộ test và khuôn mẫu —
     // 4k token cắt ngang JSON là hỏng cả lượt, không phải hỏng một mục.
     maxTokens: 9_000,
@@ -633,7 +633,7 @@ export async function chat(userId: number, roomId: number, itemId: number, cauHo
     // class Manager" — là câu làm người học bị trả bài.
     system: heThong(NHIEM_VU_CHAT, khung, `THE ASSIGNMENT THIS CONVERSATION IS ABOUT:\n${brief}`,
       khoiSourceChuan(mauDeDay, 'tro')),
-    messages: [...lichSu, { role: 'user', content: hoi }], tranhGwai: hoiVeHangKhac(hoi, lichSu),
+    messages: [...lichSu, { role: 'user', content: hoi }], hoOpenAi: hoiVeOpenAi(hoi, lichSu),
     maxTokens: 6_000,
     maxRetries: 1,
     timeoutMs: 180_000,
@@ -786,7 +786,7 @@ export async function chamBaiNop(userId: number, roomId: number, itemId: number,
         + `\n\n=================\nWHAT THEY SUBMITTED\n=================\n${canhBaoCat}${noiDung}`
         + khoiMay,
     }],
-    tranhGwai: nhacHangKhac(brief, noiDung),
+    hoOpenAi: nhacOpenAi(brief, noiDung),
     maxTokens: 10_000,
     maxRetries: 1,
     timeoutMs: 300_000,
@@ -986,7 +986,7 @@ async function soanHuongDan(userId: number, itemId: number, reviewJson: unknown)
     // Buổi review thầy bắt "chỉ vào code" — muốn dạy được cách chỉ, AI phải
     // biết trong bài này có đúng những lớp nào.
     system: heThong(NGAN_HANG_VAN_DAP, NHIEM_VU_HUONG_DAN, khung),
-    messages: [{ role: 'user', content: `${brief}${cham}` }], tranhGwai: nhacHangKhac(brief, cham),
+    messages: [{ role: 'user', content: `${brief}${cham}` }], hoOpenAi: nhacOpenAi(brief, cham),
     maxTokens: 6_000,
     maxRetries: 1,
     timeoutMs: 180_000,

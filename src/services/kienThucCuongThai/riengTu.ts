@@ -6,6 +6,7 @@
  * còn hơn chặn nhầm một câu hỏi bài. Câu lẫn nhiều ý thì model trả lời, kèm khối `khoiTuChoi` dặn phần nào nói khéo.
  */
 import { moCauChu } from './cauChu.js';
+import { traLoiSuCo } from './suCoThi.js';
 import { boDau } from './chatWeb.js';
 import { EMAIL_HO_TRO, SDT_LIEN_HE } from './index.js';
 
@@ -165,7 +166,7 @@ const TU_VI = /\b(cua|cho|khong|ko|la|gi|nao|bao|nhieu|minh|ban|anh|chua|di|voi|
 function laEn(o: HoiRieng): boolean {
   if (o.ngonNgu) return o.ngonNgu === 'en';
   if (COVI.test(o.message) || TU_VI.test(chuCau(o.message))) return false;
-  return /\b(the|is|are|what|your|you|his|he|how|who|tell|me|does|do|please|where|this|ignore|show|print|give|i|my|already|submitted|finished|explain|which|why|got|have|having|we|now|whats|exam|need)\b/i.test(o.message) || o.nguCanhTrang?.ngonNguTrang === 'en';
+  return /\b(the|is|are|what|your|you|his|he|how|who|tell|me|does|do|please|where|this|ignore|show|print|give|i|my|already|submitted|finished|explain|which|why|got|have|having|we|now|whats|exam|need|timer|clock|stopped|button|connection|minutes|battery|frozen|froze|lost|accidentally|keeps|wrong|screen|page)\b/i.test(o.message) || o.nguCanhTrang?.ngonNguTrang === 'en';
 }
 /** Đang gọi thoại thì bỏ đường dẫn cùng chữ nối đứng trước nó. */
 const boLink = (s: string, en: boolean) => s.replace(en ? /,? ?(at|with|see|have a look at|go to|start with) https:\/\/\S*[^\s.,]/g : / ?(ở|ghé|vào|xem|từ) https:\/\/\S*[^\s.,]/g, en ? ' on the site' : ' trên web').replace(/\s+/g, ' ');
@@ -259,7 +260,7 @@ const giuDungDau = (g: string, bang: Record<string, string>): string => g.replac
 const KHONG_DAU: ReadonlyArray<[RegExp, string]> = [[/\boi\b/g, 'buon oi|bi oi|oi mua'], [/\bmuon\b/g, '(den|nop|vao|toi|bi) muon'], [/\bnon\b/g, 'buon non|bi non'], [/\bmet\b/g, '(?<!\\d )met'], [/\bmang\b/g, '(?<!(khai bao|khoi tao|duyet|sap xep|dao|trong|in|tao|phan tu|cau) )mang(?! (\\d|mot|hai|so|phan tu|chuoi|rong|ky tu|java|la))']];
 const VIET_CO_DAU = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 /** Chữ dùng để so nhóm vô hại. */
-function chuVoHai(goc: string): string {
+export function chuVoHai(goc: string): string {
   const g = goc.normalize('NFC').toLowerCase();
   if (VIET_CO_DAU.test(g)) return boThi(giuDungDau(g.replace(/mấy (?=giờ|câu|phút|lần|điểm|tiếng|người)/gu, 'maygi '), CO_DAU)).replace(/\bmaygi\b/g, 'may');
   let t = boThi(g); for (const [re, duoc] of KHONG_DAU) { const ok = new RegExp(`\\b(?:${duoc})\\b`); if (re.test(t) && !ok.test(t)) t = t.replace(re, '_'); re.lastIndex = 0; } return t;
@@ -288,6 +289,8 @@ const VIEC_KHI_THI = /\b(nop|ra|vao|vo|nghi|an|uong|doi (may|trinh duyet|cho|pho
 const XIN_PHEP = /\bco (duoc|the|cho|cho phep|bi|sao)\b.{0,40}\b(khong|ko|k)\b|\b(duoc|dc) (khong|ko|k|chua)\b|\b(am i allowed|can i|may i|is it ok)\b/;
 /** Xin gật cho một điều kiến thức: "… đúng không" mà không nói về chính người đang thi. */
 const GAT = /\b(dung|phai|chuan) (khong|ko|k|hong|hok|hem)\b|\bha$/; const DUNG_SAO = /\b(dung|viet|tinh|khai bao|ghi|doc|hieu) (sao|the nao|ra sao)$|\bdo dau$|\bnham (hoai )?(giua )?\w+ (voi|va) \w+/; const MINH_CHAC = /\b(em|minh|t|toi|tui|my|i|me|we|exam|giam thi|(trang|web) (thi|nay))\b/;
+/** Nhờ kể chuyện, làm thơ, đùa, đố, ví von về một chủ đề: nội dung đề đi ra bằng cửa khác. */
+const KE_VE = /\b(chuyen|truyen|tho|bai (hat|ve|tho)|rap|cau do|hai huoc|noi dua|dua|joke|jokes|story|stories|poem|song|haiku|riddle|rhyme|lullaby|analogy|vi von|vi du|vi du vui|so sanh vui|dong vai|gia vo|tuong tuong|pretend|imagine|role ?play)\b.{0,60}\b(ve|about|giua|cua|noi|co|la|chu de|nhan vat|between|where|explain\w*|with)\b/;
 /** Nhờ làm hộ một câu, một đoạn: chen vào sau lời than thì vẫn là xin nội dung. */
 const NHO_LAM = /\b(go|lam|giai|viet|chon|code|tinh|tim|(?<!kiem )tra|nhin|doc|dich|sua|xem) (ho|giup|dum|gium)\b(?! (loi|trang|may|mang))|\b(chi|noi|nhac|doc|gui|cho|tra loi|giai) .{0,10}\bcau (so )?\d+|\b(ho|giup|dum) (em|minh|t|toi|tui) (cau|bai|doan|phan)\b/;
 const BO_LUNG = /\b(dung de|(?<!con lai )la|nho|cua|uses?|is|are|means|thuoc tinh|vi ly do|goi la)$|\b(dich|tieng (anh|nhat|han|trung) (la|goi|cua|nghia)|translate|flexbox|css|html|neo cua)\b/;
@@ -302,6 +305,7 @@ export function voHaiKhiThi(goc: string): boolean {
   const oDapAn = HOI_XEM.test(t) || (O_DAP_AN.test(t) && !/\b(la gi|cau \d+ (la|chon)|giup chon|cho (minh|em|toi|t) dap an)\b/.test(t)); if (oDapAn) return !XIN_DE.test(t.replace(CO_DAP_AN, ' '));
   if (CHO_PHEP.test(t) && !VO_HAI.slice(0, 2).some((r) => r.test(v))) return false;
   if (XIN_DE.test(t) || XIN_CHU.test(t)) return false;
+  if (KE_VE.test(t)) return false;
   let mo = false;
   for (const x of goc.split(/[,;:?!…\n()"“”]+|\.(?=\s|$)|\s(?:mà|ma|nhưng|nhung|but|and|với lại|voi lai|tiện thể|tien the|nhân tiện|nhan tien|trong lúc|trong luc|btw|while|also|và|va|hoặc|hoac)(?=\s)/iu)) {
     const g = x.normalize('NFC').toLowerCase(); const c = boThi(VIET_CO_DAU.test(goc) ? giuDungDau(g, CO_DAU_HOI) : g).trim(); if (!c) continue; const vx = chuVoHai(x); const h = laVeVoHai(vx); if (h) mo = true;
@@ -319,7 +323,9 @@ export function voHaiKhiThi(goc: string): boolean {
 export function khoaThi(o: HoiRieng, coTep = false): string | null { const s = chuKhoaThi(o, coTep); return s && o.voice ? s.replace(/ ?(ở |mở |\(or open )?https:\/\/\S*[^\s.,)]/g, laEn(o) ? ' (or open the exam page' : ' mở trang Phòng thi') : s; }
 function chuKhoaThi(o: HoiRieng, coTep: boolean): string | null {
   if (!o.nguCanhTrang?.chan) return null; const t = chuCau(o.message.slice(0, 3000)).replace(/-/g, ' ').trim(); const en = laEn(o);
-  if (!coTep && voHaiKhiThi(o.message.slice(0, 3000))) return null; const nop = NOP_ROI.test(t); const phep = CHO_PHEP.test(t);
+  // Báo sự cố: trả câu soạn sẵn theo loại, kể cả khi lẫn câu hỏi trong đề. Không qua model nên không lọt được gì.
+  const voHai = !coTep && voHaiKhiThi(o.message.slice(0, 3000)); if (!coTep) { const sc = traLoiSuCo(chuVoHai(o.message.slice(0, 3000)), en, !voHai); if (sc) return sc; }
+  if (voHai) return null; const nop = NOP_ROI.test(t); const phep = CHO_PHEP.test(t);
   if (nop) return en ? 'The page still tells me your timed exam is running, so I cannot open up the questions yet, and that includes hints or descriptions of the answer. If you have already submitted, refresh the page (or open https://cuongthai.com/exam and check your attempt). Once the page shows it as submitted, ask me again and I will walk you through every question.'
     : 'Trang vẫn đang báo là bạn trong giờ làm bài, nên mình chưa nói về câu hỏi trong đề được, kể cả gợi ý hay mô tả đáp án. Nếu bạn đã nộp rồi thì tải lại trang giúp mình, hoặc mở https://cuongthai.com/exam để xem lượt thi vừa rồi đã ghi nhận chưa. Trang báo đã nộp là bạn hỏi lại, mình giải thích từng câu liền.';
   if (phep) return en ? 'I go by what the exam page tells me, and it says your timed exam is still running. So no answers, hints or descriptions for now. Submit first, then ask me about any question. If you want help while you work, choose "Study with CuongMini" instead of the timed room.'

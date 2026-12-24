@@ -1,13 +1,13 @@
 -- ĐẾM DẤU VẾT BỊ ĐỔI TÊN HÃNG AI trong nội dung do AI viết (24/12/2026). CHỈ ĐỌC, CHỈ RA SỐ.
 --
--- Cổng gwai từng đổi "GPT", "OpenAI" thành tên khác ngay trong chữ trả về; bản vá đã chặn đường đó, tệp này đếm phần có thể đã lưu lại trước khi vá.
+-- Model Claude ở hai cổng trung gian đổi "GPT", "OpenAI" thành tên khác ngay trong chữ trả về; bản vá đã chặn đường đó, tệp này đếm phần có thể đã lưu lại trước khi vá.
 -- Cùng bộ mẫu đã quét thư mục content/. Không in nội dung, không in id bài, id người dùng.
 --
 -- Chạy bằng psql:  psql "$DATABASE_URL" -X -f scripts/dem-doi-ten-hang.sql
 -- Một giao dịch READ ONLY, mỗi câu tối đa 20 giây. Bảng nào quá giờ thì chỉ câu đó hỏng (ON_ERROR_ROLLBACK), các bảng sau vẫn đếm tiếp.
 --
 -- In ra CSV, mỗi dòng một cột của một bảng. Cột: so_dong (đã xét) · co_ten (có chữ Claude/Anthropic, phần lớn là hợp lệ) · model_lai (vd tên model ghép của hai hãng) · hang_lap (liệt kê một hãng hai lần)
---         · gan_sai (sản phẩm hãng này gán cho hãng kia) · ma_lai (mã, địa chỉ API lẫn hai hãng) · nghi_ngo (dính ít nhất một mẫu) · nghi_tu_10_11 (trong đó, tạo từ
+--         · gan_sai (sản phẩm hãng này gán cho hãng kia) · ma_lai (mã, địa chỉ API lẫn hai hãng; ANTHROPIC_API_KEY đứng cạnh mã dùng thư viện openai) · nghi_ngo (dính ít nhất một mẫu) · nghi_tu_10_11 (trong đó, tạo từ
 --         ngày bắt đầu dùng gwai). Số ở nghi_ngo là chỗ CẦN XEM, chưa chắc là lỗi.
 \set ON_ERROR_STOP off
 \set ON_ERROR_ROLLBACK on
@@ -21,7 +21,7 @@ SET LOCAL dem.co = $re$claude|anthropic$re$;
 SET LOCAL dem.lai = $re$claude[- ]?(?:3\.5|4|4\.1|4o|5)[- ]?(?:mini|nano|turbo|o)\y|claude-(?:4o|o1|o3|4\.1|embedding)|text-embedding[^[:space:]]{0,20}claude|\ychatclaude\y|claude-?gpt$re$;
 SET LOCAL dem.lap = $re$claude\*{0,2},? (?:và|and|hay|hoặc|or|vs\.?|với) \*{0,2}claude\y(?![- ]?(?:code|opus|sonnet|haiku|max|pro|api|md|desktop|agent|skill))|claude, claude\y(?! (?:code|opus|sonnet|haiku|desktop|agent))|anthropic,? (?:và|and|hay|hoặc|or|vs\.?) anthropic|anthropic, anthropic$re$;
 SET LOCAL dem.sai = $re$(?:anthropic|claude)[^.\n]{0,30}(?:làm ra|tạo ra|phát triển|made|created|develop|behind|phát hành|released)[^.\n]{0,14}(?:chatgpt|gpt)|(?:chatgpt|gpt-?[0-9][0-9a-z.]*|codex|whisper|dall-?e|sora) (?:của|by|from|do) (?:hãng )?anthropic|anthropic['’]s (?:chatgpt|gpt|codex|whisper|dall|gemini|copilot)|(?:openai|google)[^.\n]{0,16}(?:làm ra|tạo ra|made|created) [^.\n]{0,10}claude|(?:openai|google)['’]s claude|claude (?:của|by|from) (?:openai|google)|(?:gemini|copilot|llama) (?:của|by|from) anthropic$re$;
-SET LOCAL dem.ma = $re$api\.anthropic\.com/v1/(?:responses|embeddings|images|audio)|from anthropic import (?:openai|chatopenai)|anthropic\.(?:chat\.completions|responses\.create|embeddings)|import (?:claude|anthropic) from ['"\\]+openai|import openai from ['"\\]+@?anthropic|anthropic_api_key=sk-(?!ant)[0-9a-z]|tiktoken[^\n]{0,40}claude$re$;
+SET LOCAL dem.ma = $re$api\.anthropic\.com/v1/(?:responses|embeddings|images|audio)|from anthropic import (?:openai|chatopenai)|anthropic\.(?:chat\.completions|responses\.create|embeddings)|import (?:claude|anthropic) from ['"\\]+openai|import openai from ['"\\]+@?anthropic|anthropic_api_key=sk-(?!ant)[0-9a-z]|tiktoken[^\n]{0,40}claude|anthropic_api_key.{0,200}(?:openai|chat\.completions|responses\.create|embeddings\.create)|(?:openai|chat\.completions|responses\.create|embeddings\.create).{0,200}anthropic_api_key|from ['"\\]+anthropic['"\\]|npm (?:i|install) anthropic\y$re$;
 
 SELECT 'code_exercises' AS bang, 'ai_explanation_json' AS cot, count(*) AS so_dong, count(*) FILTER (WHERE co) AS co_ten, count(*) FILTER (WHERE lai) AS model_lai, count(*) FILTER (WHERE lap) AS hang_lap,
   count(*) FILTER (WHERE sai) AS gan_sai, count(*) FILTER (WHERE ma) AS ma_lai, count(*) FILTER (WHERE lai OR lap OR sai OR ma) AS nghi_ngo, count(*) FILTER (WHERE (lai OR lap OR sai OR ma) AND luc >= DATE '2026-11-10') AS nghi_tu_10_11

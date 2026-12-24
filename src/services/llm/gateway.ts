@@ -1345,8 +1345,23 @@ function modelBanDo(purpose: LlmPurpose): string {
   const m = PURPOSE_MODEL[purpose];
   /* 19/10/2026: việc KHÔNG đi rambo (kể cả khi rambo BẬT — `language_tutor`) cũng không được gọi Claude qua
      modelapi (giá ~3,3×) ⇒ cùng luật với rambo tắt. */
-  return (!ramboBat() || !viecDiRambo(purpose)) && m.startsWith('claude-') ? MODELAPI_DU_PHONG : m;
+  if ((!ramboBat() || !viecDiRambo(purpose)) && m.startsWith('claude-')) return MODELAPI_DU_PHONG;
+  /* 24/12/2026: bảng viết cho gwai, có tên modelapi KHÔNG bán (`claude-sonnet-5-5` của gia sư phòng thi) ⇒ gọi là 503 vĩnh viễn, đúng lúc gwai vừa hỏng. */
+  return banOCong('modelapi', m) ? m : MODELAPI_DU_PHONG;
 }
+
+/**
+ * MODEL MỖI CỔNG THẬT SỰ BÁN, đọc `GET /v1/models` của từng khoá ngày 24/12/2026. Gọi tên ngoài danh sách là 503 "No available channel", nghe như cổng bận nhưng vĩnh viễn.
+ * `gateway.test.ts` đối chiếu mọi bảng model trong mã với danh sách này. Cổng đổi hàng thì sửa ở đây.
+ */
+export const BAN_O_CONG: Readonly<Record<'modelapi' | 'gwai', ReadonlySet<string>>> = {
+  modelapi: new Set(['claude-fable-5', 'claude-fable-5-2', 'claude-haiku-5-5', 'claude-opus-4-6', 'claude-opus-4-7', 'claude-opus-4-8', 'claude-opus-5', 'claude-opus-5-5', 'claude-opus-5-6', 'claude-sonnet-4-6', 'claude-sonnet-5', 'claude-sonnet-5-6',
+    'codex-auto-review', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'gpt-6-luna', 'gpt-6-sol', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.3-astra']),
+  gwai: new Set(['claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-haiku-4-5', 'claude-haiku-5-5', 'claude-opus-4-6', 'claude-opus-4-7', 'claude-opus-4-8', 'claude-opus-5', 'claude-opus-5-5', 'claude-opus-5-6', 'claude-sonnet-4-6', 'claude-sonnet-5', 'claude-sonnet-5-5', 'claude-sonnet-5-6']),
+};
+export const banOCong = (cong: 'modelapi' | 'gwai', model: string): boolean => BAN_O_CONG[cong].has(model);
+/** Cổng trả lời "không có model này": đổi model thì qua, gửi lại y nguyên thì không bao giờ. */
+export const laLoiKhongBanModel = (thong: string): boolean => /model_not_found|no available channel|unknown provider|not supported by any/i.test(thong);
 
 /**
  * Model cho ĐƯỜNG RAMBO. Người dùng bảo "đừng tiết kiệm", nên mặc định là

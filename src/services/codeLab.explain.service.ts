@@ -31,7 +31,7 @@ import { normalizeBlocks, type DocBlock } from './snippets.aiDoc.service.js';
 import { luatKemKhung } from './labRoom/quyTacThay.js';
 import { khungChoPrompt, laBaiLab211, type BaiCoKhung } from './labRoom/khungDuAn.js';
 import { coDaNgon } from './codeLab.mayChu.js';
-import { hoiVeHangKhac } from './cuongMini/hangKhac.js';
+import { hoiVeOpenAi } from './cuongMini/hangKhac.js';
 
 const MAX_QUESTION = 1200;
 const MAX_HISTORY = 12;
@@ -482,7 +482,7 @@ export async function askFollowUp(
       ? luatKemKhung(khungChoPrompt(ex), CHAT_SYSTEM)
       : heThongGiang(ex) === EXPLAIN_SYSTEM ? CHAT_SYSTEM : CHAT_SYSTEM_CHUNG,
     messages,
-    tranhGwai: hoiVeHangKhac(question, opts.history),
+    hoOpenAi: hoiVeOpenAi(question, opts.history),
     maxTokens: 4000,
     maxRetries: 2,
     timeoutMs: 180_000,

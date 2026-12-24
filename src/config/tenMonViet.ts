@@ -1,6 +1,6 @@
 /**
  * TÊN TIẾNG VIỆT CỦA MÔN ACADEMY (24/12/2026). Tên môn trên web phần lớn là tiếng Anh, còn người học gõ "môn thị giác máy tính", "kinh tế vi mô", "triết Mác" ⇒
- * bộ tìm theo chữ không nối được. Mỗi dòng: các cách gọi, dấu "=", rồi mã môn (môn hợp nhất đứng trước). Gõ không dấu vẫn khớp. Thêm môn mới thì thêm vào đây;
+ * bộ tìm theo chữ không nối được. Mỗi dòng: các cách gọi, dấu "=", rồi mã môn (môn hợp nhất đứng trước). Gõ không dấu vẫn khớp, gõ có dấu thì phải đúng dấu. Thêm môn mới thì thêm vào đây;
  * mã không còn trên web thì tự bỏ qua lúc trả lời.
  */
 import { boDauThuong } from '../services/search/bm25.js';
@@ -79,8 +79,8 @@ thiết kế web = WED201c
 tư duy thiết kế = DET101c
 thương mại điện tử = EEC101 ISC301 DME201c
 thanh toán điện tử = EPT301 PSE301
-kinh tế vi mô = ECO111 CME501
-kinh tế vĩ mô = ECO121 CEM501
+kinh tế vi mô, vi mô = ECO111 CME501
+kinh tế vĩ mô, vĩ mô = ECO121 CEM501
 kinh tế quốc tế = ECO201
 môi trường kinh doanh = ECO102
 nguyên lý kế toán, kế toán, kế toán cơ bản = ACC101 FAC201 ACC302
@@ -189,11 +189,25 @@ ngữ pháp tiếng trung = CHG401
 văn học trung quốc = CCL401
 môn thực tập, thực tập ojt = OJT202
 `;
-const DS = BANG.trim().split('\n').flatMap((d) => { const [ten, ma] = d.split(' = '); return ten!.split(', ').map((t) => ({ t: boDauThuong(t), ma: ma!.split(' ') })); }).sort((a, b) => b.t.length - a.t.length);
+/** Chữ CÓ DẤU đưa về một cách viết: "hóa" = "hoá", "kĩ" = "kỹ". */
+const chuanDau = (tu: string): string => { const d = tu.normalize('NFD').toLowerCase(); const thanh = /[\u0300\u0301\u0303\u0309\u0323]/.exec(d)?.[0] ?? ''; return d.replace(/[\u0300\u0301\u0303\u0309\u0323]/g, '').replace(/^([^aeiou\u0302\u0306\u031b]+)y$/, '$1i') + thanh; };
+const tach = (s: string): Array<{ d: string; k: string }> => (s.normalize('NFC').match(/[\p{L}\p{N}]+/gu) ?? []).map((w) => ({ d: chuanDau(w), k: boDauThuong(w).replace(/^([^aeiou]+)y$/, '$1i') }));
+const DS = BANG.trim().split('\n').flatMap((d) => { const [ten, ma] = d.split(' = '); return ten!.split(', ').map((t) => ({ tu: tach(t), dai: t.length, ma: ma!.split(' ') })); }).sort((a, b) => b.tu.length - a.tu.length || b.dai - a.dai);
 export const MA_MON_VIET: readonly string[] = [...new Set(DS.flatMap((d) => d.ma))];
-/** Mã môn ứng với tên tiếng Việt có trong câu (đã bỏ dấu, hạ thường); tên dài thắng tên ngắn nằm trong nó. THUẦN. */
-export function maTheoTenViet(cauBoDau: string, toiDa = 3): string[] {
-  let t = ` ${cauBoDau.replace(/[^a-z0-9]+/g, ' ')} `; const ra: string[] = [];
-  for (const d of DS) if (t.includes(` ${d.t} `)) { ra.push(...d.ma); t = t.split(` ${d.t} `).join(' | '); }
-  return [...new Set(ra)].slice(0, toiDa);
+/** Từ gõ không dấu khớp mọi dấu; gõ có dấu thì phải đúng dấu ("mà đọc" không phải "mã độc"). */
+const hop = (go: { d: string; k: string }, ten: { d: string; k: string }): boolean => go.k === ten.k && (go.d === ten.d || !/[\u0300-\u036fđ]/.test(go.d));
+/**
+ * Mã môn ứng với tên tiếng Việt có trong câu; tên dài thắng tên ngắn nằm trong nó. So CÓ DẤU trước: "vĩ mô" chỉ ra kinh tế vĩ mô. Gõ không dấu mà trùng nhiều môn
+ * ("kinh te vi mo") thì trả cả các môn, xen kẽ, và `trung` = true. Tên từ ba chữ trở lên gõ sai dấu vẫn nhận, khi không tên nào khớp đúng. THUẦN.
+ */
+export function monTheoTenViet(cau: string, toiDa = 3): { ma: string[]; trung: boolean } {
+  const c = tach(cau); const ra: string[] = []; let trung = false;
+  for (let i = 0; i < c.length;) {
+    const o = (so: (a: { d: string; k: string }, b: { d: string; k: string }) => boolean, it = 1) => { const n = DS.find((d) => d.tu.length >= it && d.tu.length <= c.length - i && d.tu.every((t, j) => so(c[i + j]!, t)))?.tu.length ?? 0; return n ? DS.filter((d) => d.tu.length === n && d.tu.every((t, j) => so(c[i + j]!, t))) : []; };
+    let ds = o(hop); if (!ds.length) ds = o((a, b) => a.k === b.k, 3); if (!ds.length) { i++; continue; }
+    const dung = ds.filter((d) => d.tu.every((t, j) => c[i + j]!.d === t.d)); if (dung.length) ds = dung; if (ds.length > 1) trung = true;
+    for (let j = 0; ds.some((d) => j < d.ma.length); j++) for (const d of ds) if (d.ma[j]) ra.push(d.ma[j]!); i += ds[0]!.tu.length;
+  }
+  return { ma: [...new Set(ra)].slice(0, toiDa), trung };
 }
+export const maTheoTenViet = (cau: string, toiDa = 3): string[] => monTheoTenViet(cau, toiDa).ma;

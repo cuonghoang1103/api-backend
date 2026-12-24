@@ -11,7 +11,7 @@ import { GiuDauCau, laCauLoiTraLoiTuDo, laLoiTienHoacKhoa } from '../llm/cauLoiC
 import { ghiGwaiHong, ghiPhucVu } from '../llm/soPhucVu.js';
 import { logger } from '../../utils/logger.js';
 import { tienCuaLuot } from './giaCong.js';
-import { matTen, veHangKhac } from './hangKhac.js';
+import { matTen, modelHoOpenAi, veHangKhac } from './hangKhac.js';
 import { cauCuaNguoiHoi, LocRa } from './locRa.js';
 
 export type Cong = 'gwai' | 'modelapi';
@@ -160,14 +160,14 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
  */
 export async function* chayChuoi(ds0: readonly Diem[], o0: YeuCauChay, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): AsyncGenerator<string, boolean, unknown> {
   const cauHoi = o0.cauHoi ?? cauCuoi(o0.messages); const truoc = o0.truoc ?? (typeof o0.messages === 'function' ? [] : cauCuaNguoiHoi(o0.messages.slice(0, -1) as never));
-  const hang = veHangKhac(cauHoi, truoc); const ds = hang.tranhGwai ? ds0.filter((d) => d.cong !== 'gwai') : ds0; const so = new SoTien(o0.khiXong); const o = hang.con.length ? { ...o0, khiXong: so.nhan } : o0;
+  const hang = veHangKhac(cauHoi, truoc); const ds = hang.openAi ? diemHoOpenAi(ds0) : ds0; const so = new SoTien(o0.khiXong); const o = hang.con.length ? { ...o0, khiXong: so.nhan } : o0;
   const daThu = new Set<Diem>(); let nhap: string | null = null; const hetCho = Date.now() + CHO_429_MS; const loc0 = () => new LocRa(o.system, cauHoi, truoc);
   try {
     for (let i = 0; i <= ds.length; i++) {
       if (o.signal?.aborted) return false;
       if (i === ds.length) {
-        // Câu phải tránh gwai mà mọi điểm còn lại đang nghỉ vì đi quá nhanh: chờ hết giờ nghỉ rồi thử lại, không đẩy sang cổng đổi tên hãng.
-        const toi = nhap === null && hang.tranhGwai ? hetNghi429(ds) : 0; if (!toi || toi > hetCho) break;
+        // Câu về họ OpenAI mà cả nhóm GPT đang nghỉ vì đi quá nhanh: chờ hết giờ nghỉ rồi thử lại, không đẩy sang model đổi tên hãng.
+        const toi = nhap === null && hang.openAi ? hetNghi429(ds) : 0; if (!toi || toi > hetCho) break;
         await cho(toi - Date.now() + 50, o.signal); daThu.clear(); i = -1; continue;
       }
       const d = ds[i]!; if (daThu.has(d) || !diemDungDuoc(d)) continue;
@@ -198,6 +198,8 @@ export async function* chayChuoi(ds0: readonly Diem[], o0: YeuCauChay, khiLui?: 
     const loc = loc0(); const x = loc.day(nhap) + loc.xong(); if (x) yield x; return true; // gọi lại cũng không được: câu đầu vẫn hơn không có gì
   } finally { so.chot(); }
 }
+/** Câu nhắc họ OpenAI: bỏ hẳn chuỗi của bậc, chỉ dùng model GPT trên modelapi (mọi model Claude ở cả hai cổng đều đổi tên họ OpenAI). THUẦN. */
+export const diemHoOpenAi = (ds: readonly Diem[]): Diem[] => { const muc = ds.find((d) => d.muc)?.muc; return modelHoOpenAi().map((model): Diem => ({ cong: 'modelapi', model, choChuDauMs: 60_000, ...(muc ? { muc } : {}) })); };
 /** Giữ tối đa chừng này ký tự để chờ tên hãng xuất hiện. */
 const GIU_TEN = 700; const CHO_429_MS = 25_000;
 /** Lúc sớm nhất một điểm hết nghỉ vì 429; 0 = không điểm nào đang nghỉ vì lý do đó. */

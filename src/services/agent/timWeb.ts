@@ -341,7 +341,7 @@ export async function timWeb(args: Record<string, unknown>, userId: number | nul
 
   const ghi: string[] = [];
   let coNguonChay = false;
-  /* Tìm về một hãng AI khác: bộ tìm của CuongMini có thể đi gwai (đổi tên hãng) ⇒ xếp sau cùng, và kết quả mất tên hãng được hỏi thì không dùng. */
+  /* Tìm về họ OpenAI: bộ tìm của CuongMini có thể đi model đổi tên hãng ⇒ xếp sau cùng, và kết quả thiếu tên hãng được hỏi thì không dùng. */
   const hang = veHangKhac(cauHoi); const thuTu = thuTuNguon(); const cacNguon = hang.con.length ? [...thuTu.filter((n) => n !== 'anthropic'), ...thuTu.filter((n) => n === 'anthropic')] : thuTu;
   for (const nguon of cacNguon) {
     try {

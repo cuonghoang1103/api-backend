@@ -53,7 +53,7 @@ import { nenNguCanh, tinhMoc } from './compact.js';
 import { MAX_VIET_TIEP, gopVietTiep } from './vietTiep.js';
 import { chuPdfKhongDoc, sangAnthropic, stopSangFinish, toolSangAnthropic } from './anthropic.js';
 import {
-  anTenThat, baoCongHong, cauDoiCong, cauTranhDoiTen, congDangHong, hangSo, laDefault, laLoiCongHong, laLoiGwaiHong, modelapiGoiDuoc,
+  anTenThat, baoCongHong, cauDoiCong, congDangHong, hangSo, laDefault, laLoiCongHong, laLoiGwaiHong, modelapiGoiDuoc,
   timModel, tuongDuongCho, mucGocCua, mucTheoId, MA_SOLID, gwaiChayDuoc, type MucModel, dungChoNhom, tenModelNhom, MA_DEFAULT, mucChoNhom,
 } from './bangModel.js';
 import { loiHetTranModel, xemTranModel } from './tranModel.js';
@@ -84,7 +84,7 @@ import { ghiNhoLuotDaBo, goiTomTatBangModel } from './tomTatLuotCu.js';
 import { khoiMucLucMcp, parseCapabilities, parseMucLucMcp, parseToolMcp, toolByName, toolsForGateway, type AgentCapability, type ToolMcpNgoai } from './tools.js';
 import { logger } from '../../utils/logger.js';
 import { prisma } from '../../config/database.js';
-import { vongNayNhacHang } from '../cuongMini/hangKhac.js';
+import { CAU_BO_PHAN_LECH, SoatChu, chungCuCuaViec, lechTen, vietLaiPhanLech } from './soatLoiKet.js';
 
 // ─── Trần ──────────────────────────────────────────────────────────
 //
@@ -1299,19 +1299,13 @@ export async function runAgentTurn(
    * 2 lần đổi; không quay lại model đã chạy trong lượt (Solid ⇒ Default ⇒ Solid…); bậc nào bị chặn vì CỔNG thì thử bậc
    * sau, bị chặn vì TRẦN thì dừng (không tự nâng/lách trần).
    */
-  /**
-   * 24/12/2026: cổng gwai đổi tên hãng AI khác ngay trong chữ trả về ⇒ mã gọi API sai, sửa tệp thì khớp trượt. Câu hỏi, mã hay tệp vừa đọc có nhắc hãng khác ⇒ bỏ
-   * gwai, chạy đích ngầm trên modelapi tới hết câu. Trần tiền, trần theo model vẫn kiểm ở `chuyenSang` như mọi lần đổi. Free chỉ có một cổng nên giữ nguyên.
-   */
-  const tranhGwai = (): boolean => !laFree && vongNayNhacHang([...messagesGoc, ...appendCuaLuot]);
-  if (muc.cong === 'rambo' && tranhGwai()) muc = mucTheoId(MA_SOLID) ?? muc;
   let soLanDoi = 0;
   const daChayTrongLuot = new Set<string>([muc.id]);
   const tuDoiCong = async (): Promise<boolean> => {
     if (soLanDoi >= 2) return false;
     /* Free: không có đường lùi tốn tiền. Còn lại ⇒ bản sao gwai / model free tương đương ở cổng kia (Classic ⇒ Solid). */
     if (laFree) return false;
-    const coGwai = gwaiChayDuoc() && !tranhGwai();
+    const coGwai = gwaiChayDuoc();
     let dich = tuongDuongCho(muc, coGwai);
     while (dich && !daChayTrongLuot.has(dich.id)) {
       daChayTrongLuot.add(dich.id);
@@ -1323,7 +1317,7 @@ export async function runAgentTurn(
     return false;
   };
   const khungTuDoi = (): AgentEvent => {
-    const c = ep.label === 'cong' && tranhGwai() ? cauTranhDoiTen(muc.ten) : cauDoiCong(muc.ten);
+    const c = cauDoiCong(muc.ten);
     /* `cong: 'tu-dong'`: app cũ đi nhánh "đổi cổng" chung và in `thongDiep`. */
     return { type: 'cong', cong: 'tu-dong', model: muc.ten, ten: muc.ten, ma: 'DOI_CONG_TU_DONG', thongDiep: c.vi, thongDiepEn: c.en };
   };
@@ -1521,23 +1515,14 @@ export async function runAgentTurn(
       const khongLap = boKetQuaLap(nen.messages);
       return nhac.length ? ganNhacDuoi(khongLap, nhac.join('\n')) : khongLap;
       };
-      /* Kết quả tool ở máy chủ (tìm web, tra tài liệu) vừa mang tên hãng khác vào giữa vòng ⇒ từ lời gọi này sang modelapi. */
-      if (ep.label === 'cong-agent' && tranhGwai()) {
-        const solid = mucTheoId(MA_SOLID);
-        if (solid) {
-          chotDoan();
-          daChayTrongLuot.add(solid.id);
-          const chan = await chuyenSang(solid);
-          if (chan) { emit({ type: 'error', code: chan.code, error: chan.error, ...(chan.giaHanTien ? { giaHanTien: chan.giaHanTien } : {}) }); return; }
-          emit(khungTuDoi());
-        }
-      }
       let guiDi = dungGuiDi();
       uocLuongDangBay = uocLuongVao(system, guiDi);
 
       /* Đợt 8A: lọc khối `<goi-y>` khỏi luồng chữ — một bộ lọc mới cho MỖI lời gọi cổng. */
       let locGoiY = new LocLuongGoiY();
-      const goiMotLan = () => { locGoiY = new LocLuongGoiY(); return (ep.label === 'cong-agent' ? goiCongCoLuoiDo : goiCong)({
+      /* 24/12/2026: model người dùng chọn GIỮ NGUYÊN; riêng chữ hiện ra được so tên gói, tên biến với tệp (`soatLoiKet.ts`). Chỉ cần ở gwai. */
+      let soat = new SoatChu(null); const nhaChu = (t: string) => { const ra = t && soat.day(t); if (ra) emit({ type: 'text', delta: ra }); };
+      const goiMotLan = () => { locGoiY = new LocLuongGoiY(); soat = new SoatChu(ep.label === 'cong-agent' ? chungCuCuaViec([...messagesGoc, ...append]) : null); return (ep.label === 'cong-agent' ? goiCongCoLuoiDo : goiCong)({
         url: chatUrlOf(ep),
         maxTokens: maxRa(),
         ...(ep.giaoThuc !== 'anthropic' && ep.label !== 'cong-agent' ? { reasoningEffort: effortGpt(input.mucNoLuc) } : {}),
@@ -1556,7 +1541,7 @@ export async function runAgentTurn(
         messages: guiDi,
         tools,
         signal,
-        onText: (delta) => { const ra = locGoiY.day(delta); if (ra) emit({ type: 'text', delta: ra }); },
+        onText: (delta) => nhaChu(locGoiY.day(delta)),
       }); };
       let ketQua: Awaited<ReturnType<typeof goiMotLan>>;
       try {
@@ -1617,7 +1602,7 @@ export async function runAgentTurn(
 
       ghiPhucVu('agent_code', ep.label === 'cong-agent' ? 'gwai' : ep.label === NHAN_CONG_ANTHROPIC ? 'chinh-hang' : ep.local ? 'may-nha' : 'modelapi', model);
       uocLuongDangBay = 0;
-      { const du = locGoiY.xong(); if (du) emit({ type: 'text', delta: du }); }
+      nhaChu(locGoiY.xong());
       inTong += ketQua.inputTokens;
       outTong += ketQua.outputTokens;
       if (ketQua.inputTokens > 0) inCuoi = ketQua.inputTokens;
@@ -1638,8 +1623,23 @@ export async function runAgentTurn(
 
       /* Đợt 8A: khối `<goi-y>` không vào hội thoại — chỉ đi trong khung `done` (`goiY`). */
       const tachGy = tachGoiY(catRacCong(ketQua.text));
-      const noiDung = tachGy.chu;
+      let noiDung = tachGy.chu;
       const calls = ketQua.toolCalls;
+      const { giu, lech } = soat.xong();
+      if (giu && !lech) emit({ type: 'text', delta: giu });
+      else if (giu) {
+        /* Câu dẫn trước lời gọi tool thì bỏ phần lệch (việc nằm ở tool, không ở câu dẫn); lời kết thì viết lại. */
+        let thay = '';
+        if (!calls.length) {
+          emit({ type: 'server_tool', name: 'soat_ten', summary: 'đối chiếu tên gói, tên biến với tệp' });
+          const solid = mucTheoId(MA_SOLID); // cùng luật tiền với mọi lượt chạy model đó: Free không dùng model tốn tiền, người đã hết trần của nó cũng vậy
+          const duoc = !laFree && !!solid && (input.nhom || input.taiTro ? true : !(await xemTranModel(input.userId, mucGocCua(solid))).het);
+          const ban = duoc ? await vietLaiPhanLech({ daNha: soat.daNha, giu, cc: chungCuCuaViec([...messagesGoc, ...append]), signal }) : null;
+          if (ban) doanDaChot.push({ model: ban.model, inTong: ban.vao, outTong: ban.ra, cacheDoc: 0, costUsd: ban.usd });
+          thay = ban?.chu ?? `${soat.daNha.trim() ? '\n\n' : ''}${CAU_BO_PHAN_LECH}`; emit({ type: 'text', delta: thay });
+        }
+        noiDung = (soat.daNha + thay).trimEnd();
+      }
       const finishReason = ketQua.finishReason;
 
       /* SERVER TOOL của Anthropic dừng giữa chừng (`pause_turn`) ⇒ gửi lại
@@ -1694,7 +1694,7 @@ export async function runAgentTurn(
         if (viTriPrefill >= 0) append[viTriPrefill] = { role: 'assistant', content: gop };
         else append.push({ role: 'assistant', content: gop, ...goc });
         thanhCong = true;
-        if (!laPhu && tachGy.goiY.length) goiYLuot = tachGy.goiY;
+        if (!laPhu && tachGy.goiY.length) { const cc = ep.label === 'cong-agent' ? chungCuCuaViec([...messagesGoc, ...append]) : null; goiYLuot = tachGy.goiY.filter((g) => !cc || !lechTen(g, cc)); }
         emit(khungXong('end'));
         return;
       }

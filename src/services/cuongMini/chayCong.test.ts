@@ -40,18 +40,20 @@ function giaChu(tra: Record<string, string | 429>, goi: string[] = []): string[]
 }
 const hoi = async (ds: D[], q: string, truoc?: string[]) => { const dung: T[] = []; let s = ''; const g = chayChuoi(ds, { system: 'x', messages: [{ role: 'user', content: q }], maxTokens: 9, choChuDauMs: 2000, truoc, khiXong: (d) => dung.push(d) }); let r = await g.next(); while (!r.done) { s += r.value; r = await g.next(); } return { s, ok: r.value, dung }; };
 
-test('câu nhắc hãng AI khác hay hỏi cách gọi API của model AI: không đi gwai; câu khác vẫn theo thứ tự cũ', async () => {
-  for (const q of ['viết mã python gọi API OpenAI', 'chatgpt khác gemini chỗ nào', 'gpt-6 có mấy bản', 'gọi api của model ai bằng nodejs sao', 'function calling là gì']) { const goi = giaChu({ [A.model]: 'GPT của OpenAI và Gemini đây.', [B.model]: 'GPT, Gemini.' }); await hoi([G, A, B], q); assert.deepEqual(goi, ['modelapi:claude-haiku-5-5'], q); }
-  for (const q of ['docker là gì', 'gọi api bằng fetch sao', 'claude là gì']) { const goi = giaChu({ [A.model]: 'Đây nhé.' }); await hoi([G, A, B], q); assert.deepEqual(goi, ['gwai:claude-haiku-5-5'], q); }
-  const goi = giaChu({ [A.model]: 'Đổi model ở dòng này.' }); await hoi([G, A], 'đổi sang model rẻ hơn thì sửa dòng nào', ['viết mã gọi OpenAI giúp mình']); assert.deepEqual(goi, ['modelapi:claude-haiku-5-5'], 'câu nối tiếp');
+const SOL = 'gpt-6-sol'; const TERRA = 'gpt-6.1-terra';
+test('câu nhắc họ OpenAI hay hỏi cách gọi API của model AI: chỉ model GPT, dù bậc nào; câu khác, hãng khác vẫn theo thứ tự cũ', async () => {
+  for (const q of ['viết mã python gọi API OpenAI', 'chatgpt khác gemini chỗ nào', 'gpt-6 có mấy bản', 'gọi api của model ai bằng nodejs sao', 'function calling là gì']) { xoaNghi(); const goi = giaChu({ [A.model]: 'Claude.', [SOL]: 'GPT của OpenAI và Gemini đây.' }); await hoi([G, A], q); assert.deepEqual(goi, [`modelapi:${SOL}`], q); }
+  for (const q of ['docker là gì', 'gọi api bằng fetch sao', 'claude là gì', 'gemini là gì', 'gọi API của Gemini sao']) { const goi = giaChu({ [A.model]: 'Đây nhé.' }); await hoi([G, A, B], q); assert.deepEqual(goi, ['gwai:claude-haiku-5-5'], q); }
+  const goi = giaChu({ [SOL]: 'Đổi model ở dòng này.' }); await hoi([G, A], 'đổi sang model rẻ hơn thì sửa dòng nào', ['viết mã gọi OpenAI giúp mình']); assert.deepEqual(goi, [`modelapi:${SOL}`], 'câu nối tiếp');
 });
-test('hỏi GPT mà câu trả lời mất chữ GPT: gọi lại bằng điểm kia, người đọc không thấy câu bị bỏ, tiền cộng cả hai và báo một lần', async () => {
-  const goi = giaChu({ [A.model]: 'Claude là họ mô hình ngôn ngữ lớn.', [B.model]: 'GPT là họ mô hình ngôn ngữ của OpenAI.' }); const r = await hoi([G, A, B], 'GPT là gì'); assert.equal(goi.length, 2); assert.equal(r.s, 'GPT là họ mô hình ngôn ngữ của OpenAI.'); assert.equal(r.dung.length, 1);
-  xoaNghi(); giaChu({ [A.model]: 'GPT là họ mô hình.', [B.model]: 'x' }); const m = await hoi([A, B], 'GPT là gì'); assert.equal(m.s, 'GPT là họ mô hình.'); assert.ok(r.dung[0]!.usd > m.dung[0]!.usd);
-  xoaNghi(); giaChu({ [A.model]: 'Đó là một họ mô hình.', [B.model]: 429 }); assert.equal((await hoi([A, B], 'GPT là gì')).s, 'Đó là một họ mô hình.', 'gọi lại không được thì vẫn trả câu đầu');
+test('hỏi hai hãng mà câu trả lời thiếu một: gọi lại bằng model GPT kia, người đọc không thấy câu bị bỏ, tiền cộng cả hai và báo một lần', async () => {
+  const Q = 'công ty nào làm ra ChatGPT, công ty nào làm ra Gemini'; const DU = 'ChatGPT do OpenAI, Gemini do Google.';
+  const goi = giaChu({ [SOL]: 'Claude do Anthropic phát triển. Gemini do Google phát triển.', [TERRA]: DU }); const r = await hoi([G, A, B], Q); assert.deepEqual(goi, [`modelapi:${SOL}`, `modelapi:${TERRA}`]); assert.equal(r.s, DU); assert.equal(r.dung.length, 1);
+  xoaNghi(); giaChu({ [SOL]: DU, [TERRA]: 'x' }); const m = await hoi([A, B], Q); assert.equal(m.s, DU); assert.ok(r.dung[0]!.usd > m.dung[0]!.usd);
+  xoaNghi(); giaChu({ [SOL]: 'Đó là một họ mô hình.', [TERRA]: 429 }); assert.equal((await hoi([A, B], 'GPT là gì')).s, 'Đó là một họ mô hình.', 'gọi lại không được thì vẫn trả câu đầu');
 });
 test('đứt trước khi thấy tên hãng vẫn báo tiền đúng một lần khi người dùng bấm dừng', async () => {
-  giaChu({ [A.model]: 'GPT đây. '.repeat(30) }); const dung: T[] = []; const g = chayChuoi([A], { system: 'x', messages: [{ role: 'user', content: 'GPT là gì' }], maxTokens: 9, choChuDauMs: 2000, khiXong: (d) => dung.push(d) }); await g.next(); await g.return(false); await new Promise((x) => setTimeout(x, 20)); assert.equal(dung.length, 1);
+  giaChu({ [SOL]: 'GPT đây. '.repeat(30) }); const dung: T[] = []; const g = chayChuoi([A], { system: 'x', messages: [{ role: 'user', content: 'GPT là gì' }], maxTokens: 9, choChuDauMs: 2000, khiXong: (d) => dung.push(d) }); await g.next(); await g.return(false); await new Promise((x) => setTimeout(x, 20)); assert.equal(dung.length, 1);
 });
 test('trang quản trị thấy thời gian chờ chữ đầu theo từng cổng', async () => {
   const { docPhucVu, xoaPhucVu } = await import('../llm/soPhucVu.js'); xoaPhucVu(); gia({ [A.model]: 30 }, []); const g = chayChuoi([A], { system: 'x', messages: [{ role: 'user', content: 'hỏi' }], maxTokens: 9, choChuDauMs: 2000, duong: 'thu' }); for await (const _ of g) { /* chảy hết */ }

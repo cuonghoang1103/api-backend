@@ -450,11 +450,6 @@ export function cauDoiCong(ten: string): { vi: string; en: string } {
   return { vi: `Đã chuyển sang ${ten} vì cổng bận`, en: `Switched to ${ten} because the gateway is busy` };
 }
 
-/** Đổi model vì câu có nhắc sản phẩm AI của hãng khác (gwai đổi tên hãng trong chữ trả về). Không nêu tên cổng hay model thật. */
-export function cauTranhDoiTen(ten: string): { vi: string; en: string } {
-  return { vi: `Câu này có nhắc sản phẩm AI của hãng khác nên dùng ${ten} để giữ đúng tên và đúng mã`, en: `This involves another company's AI product, so ${ten} is used to keep names and code exact` };
-}
-
 /**
  * Câu lỗi đi tới app KHÔNG được nhắc tên model thật / tên nhà cung cấp (QA 18/10/2026): cổng thường trả
  * `HTTP 503 No available channel for model gpt-6-sol …`, `unknown provider for model …`, và câu của cổng chính hãng

@@ -38,7 +38,7 @@ import { laLoiTienHoacKhoa } from '../llm/cauLoiCong.js';
 import { ghiGwaiHong } from '../llm/soPhucVu.js';
 import { hangSo, laLoiCongHong, laLoiGwaiHong, tuongDuongFree, type MucModel } from './bangModel.js';
 import { logger } from '../../utils/logger.js';
-import { nhacHangKhac } from '../cuongMini/hangKhac.js';
+import { nhacOpenAi } from '../cuongMini/hangKhac.js';
 
 /** Trần chữ của đề bài được ghim. */
 const TRAN_GHIM = 6_000;
@@ -258,8 +258,8 @@ export function goiTomTatBangModel(muc: MucModel, userId: number, step?: string,
       void ghiSoTomTat(userId, m.model, j.usage?.prompt_tokens ?? 0, j.usage?.completion_tokens ?? 0, undefined, step);
       return j.choices?.[0]?.message?.content ?? '';
     };
-    // Phần tóm tắt có tên hãng AI khác ⇒ không cho gwai viết lại (đổi tên hãng); đích lùi vẫn là model free ở cổng kia.
-    const khac = muc.cong === 'rambo' && !o.khongLui && nhacHangKhac(user) ? tuongDuongFree(muc) : null; if (khac) return thu(khac);
+    // Phần tóm tắt có họ OpenAI ⇒ không cho Claude ở gwai viết lại (bản tóm tắt là chữ nên bị đổi tên); dùng model GPT ở cổng kia. Chỉ riêng bản tóm tắt, model của cuộc giữ nguyên.
+    const khac = muc.cong === 'rambo' && !o.khongLui && nhacOpenAi(user) ? tuongDuongFree(muc) : null; if (khac) return thu(khac);
     try {
       return await thu(muc);
     } catch (e) {

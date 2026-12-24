@@ -71,7 +71,7 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Distributed Systems": {
   "ten": "Distributed Systems Course",
-  "moTa": "Clocks, replication, partitioning, CAP/PACELC, consensus and distributed transactions. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+  "moTa": "Clocks, replication, partitioning, CAP/PACELC, consensus and distributed transactions."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Apache Kafka": {
   "ten": "Apache Kafka Course",

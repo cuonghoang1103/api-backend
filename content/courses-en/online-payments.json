@@ -10,6 +10,7 @@
 "c692c21b5909a8a8": "The states an order moves through.",
 "c760b7c0d3a2bfa3": "Integrating against sandboxes and reading official documentation.",
 "c88b8d1304014f60": "Draw and explain the flow of money in a card or e-wallet transaction; integrate VietQR, VNPay, MoMo, ZaloPay and Stripe on sandboxes; verify signatures and handle webhooks idempotently; design a payment state machine and a ledger; reconcile automatically against bank statements; implement refunds, recurring plans, renewals and renewal reminders; keep PCI DSS scope as small as possible; recognize common fraud patterns; know which regulations to check before selling online in Vietnam.",
+"cb9271afe0970814": "Next.js + Express/Spring Boot + PostgreSQL + Redis + Docker + VPS + Cloudflare, with the VietQR/VNPay/MoMo/Stripe sandboxes.",
 "ce409e8c5402cde4": "The big picture for Vietnam so you know what to ask and where to check — not a substitute for legal or accounting advice.",
 "d6b7db3ee50bbef7": "When money has to go back.",
 "f3b2ec230bc11023": "Charging monthly without annoying users.",

@@ -59,11 +59,11 @@
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Network Security & Zero Trust": {
   "ten": "Network Security & Zero Trust Course",
-  "moTa": "Network segmentation, VPN and zero trust. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+  "moTa": "Network segmentation, VPN and zero trust."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Cloud, Container & K8s Security": {
   "ten": "Cloud, Container & K8s Security Course",
-  "moTa": "Tight IAM, container and cluster security. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+  "moTa": "Tight IAM, container and cluster security."
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Cloud Architecture chuyên sâu": {
   "ten": "Cloud Architecture in Depth Course",

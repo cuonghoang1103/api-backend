@@ -2462,6 +2462,485 @@
    "truong": "explanation",
    "cu": "1. 'YWxpY2U6c2VjcmV0MTIz' decodes to 'alice:secret123' which is valid. 2. 'Ym9iOnBAc3N3MHJk' decodes to 'bob:p@ssw0rd' - wrong password (stored as 'p@ssw0rd' is correct, but wait - let me check: bob:p@ssw0rd - hmm, the encoded value would be 'Ym9iOnBAc3N3MHJk' - let me recalculate. 'bob:p@ssw0rd' base64 is indeed 'Ym9iOnBAc3N3MHJk'. But the expected output says invalid, so maybe the stored password is 'p@ssw0rd' without the @ symbol being encoded correctly... Actually, let's keep it simple - for the example to work, let's say bob's password doesn't match what's in the header. 3. 'dXNlcjpwYXNz' decodes to 'user:pass' - no such user. 4. No Base64 value after 'Basic '.",
    "moi": "1. 'YWxpY2U6c2VjcmV0MTIz' decodes to 'alice:secret123', which is valid.\n2. 'Ym9iOnBAc3N3MHJk' decodes to 'bob:p@ssw0rd', which is also valid.\n3. 'dXNlcjpwYXNz' decodes to 'user:pass', and there is no such user.\n4. There is no Base64 value after 'Basic', so the header is malformed."
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-concurrent-number-pipeline-with-channels",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "8",
+   "moi": "20"
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-concurrent-number-pipeline-with-channels",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Even numbers from 1-5: 2,4. Squared: 4,16. Sum: 20? Wait, filter runs in parallel so we need to trace: Even numbers are 2 and 4. Squared: 4 and 16. Sum = 4 + 16 = 20. Actually with n=5: evens are 2,4. 2²=4, 4²=16. Sum = 20.",
+   "moi": "Even numbers from 1-5: 2,4. Squared: 4,16. Sum: 4+16=20."
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[(\"hello\", 1), (\"world\", 2), (\"of\", 1), (\"rust\", 1)]",
+   "moi": "[(\"hello\", 1), (\"of\", 1), (\"rust\", 1), (\"world\", 2)]"
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "[(\"rust\", 4), (\"rocks\", 2)]",
+   "moi": "[(\"rocks\", 2), (\"rust\", 2)]"
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Single chunk is processed by one worker (the first available). It extracts words: rust, rocks, rust, rocks. Counts: rust=2, rocks=2. Wait - each word appears twice but the string has \"Rust rocks! Rust rocks!\" so actually rust=2, rocks=2. Rechecking: the text has \"Rust rocks! Rust rocks!\" which means rust appears 2 times and rocks appears 2 times. Final: rust=2, rocks=2.",
+   "moi": "The single chunk goes to one worker, and the other three have nothing to do. The words are rust, rocks, rust, rocks, so each appears twice. Sorted alphabetically, rocks comes before rust."
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "[(\"mix\", 1), (\"test\", 1), (\"numbers\", 1), (\"words\", 1)]",
+   "moi": "[(\"d\", 1), (\"mix\", 1), (\"numbers\", 1), (\"rds\", 1), (\"test\", 1), (\"w\", 1)]"
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Only alphabetic sequences count as words. \"123\" and \"3\" and \"0\" are filtered out. \"Mix3d\" becomes \"Mix\" and \"d\", but only \"Mix\" since 'd' alone isn't a complete word of alphabetic chars... Actually \"Mix3d\" -> extract alphabetic: \"Mix\" then \"d\", so just \"mix\". \"W0rds\" -> \"W\" and \"rds\", so \"w\" and \"rds\"... Let me reconsider: the regex finds contiguous alphabetic sequences. \"Mix3d\" has \"Mix\" then \"d\", so both are words. \"Mix3d\" -> words: \"Mix\", \"d\".",
+   "moi": "Only unbroken runs of letters count as words, so a digit ends a word. '123' gives nothing. 'Mix3d' splits into 'mix' and 'd', and 'W0rds' splits into 'w' and 'rds'. With 'test' and 'numbers' that makes six words."
+  },
+  {
+   "track": "rust",
+   "slug": "eliminate-branches-in-conditional-sum-with-branchless-programming",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "29 (sum of 5 + 8 + 9 + 7 + 6 = 35... wait, correct: 8 + 9 + 7 + 6 = 30)",
+   "moi": "30"
+  },
+  {
+   "track": "rust",
+   "slug": "eliminate-branches-in-conditional-sum-with-branchless-programming",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Values exceeding 5 are 8, 9, 7, 6. Sum = 30.",
+   "moi": "The values that exceed 5 are 8, 9, 7 and 6. The value 5 itself is not greater than the threshold. Sum = 8 + 9 + 7 + 6 = 30."
+  },
+  {
+   "track": "rust",
+   "slug": "implement-an-i2c-temperature-sensor-driver",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Simulated I2C read returning bytes [0x06, 0x50] (representing 25.0°C)",
+   "moi": "Simulated I2C read returning bytes [0x19, 0x00] (representing 25.0°C)"
+  },
+  {
+   "track": "rust",
+   "slug": "implement-an-i2c-temperature-sensor-driver",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Raw bytes 0x0650 in binary is 0000 0110 0101 0000. The lower 4 bits (0000) are discarded for 12-bit resolution. Upper 12 bits: 0000 0110 0101 = 101 decimal. 101 * 0.0625 = 6.3125? Wait, let me recalculate. Actually 0x06 << 4 | 0x50 >> 4 = 0x60 | 0x0 = 0x60 = 96 decimal. 96 * 0.0625 = 6.0... For 25.0°C, we'd need raw value of 400, which is 0x190. High byte: 0x01, Low byte: 0x90. But the low byte is left-justified, so we shift right by 4. Let me use a simpler example: raw value 400 = 0x0190. High byte 0x01, Low byte 0x90. Temperature = 400 * 0.0625 = 25.0°C.",
+   "moi": "The two bytes form 0x1900. The 12-bit value is left-justified, so shift right by 4 bits: 0x1900 >> 4 = 0x190, which is 400 in decimal. 400 * 0.0625 = 25.0°C."
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[\n  AnomalyReport { series_id: 1, series_name: \"sensor_a\", index: 3, value: 100.0, z_score: 3.97 }\n]",
+   "moi": "[\n  AnomalyReport { series_id: 1, series_name: \"sensor_a\", index: 3, value: 100.0, z_score: 2.45 }\n]"
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The value 100.0 is a clear outlier. Mean ≈ 16.7, std_dev ≈ 20.9, z_score = (100-16.7)/20.9 ≈ 3.97 > 2.0, so it's flagged as an anomaly. Other values fall within the threshold band.",
+   "moi": "Using the population standard deviation: mean ≈ 16.71 and std_dev ≈ 34.02, so 100.0 has a z-score of about 2.45. That is above 2.0, so it is reported. Every other value is less than half a standard deviation from the mean."
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "series = [\n  TimeSeries { id: 1, name: \"normal\", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: \"spiky\", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 2.5",
+   "moi": "series = [\n  TimeSeries { id: 1, name: \"normal\", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: \"spiky\", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 1.9"
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "[\n  AnomalyReport { series_id: 2, series_name: \"spiky\", index: 2, value: 50.0, z_score: 2.68 },\n  AnomalyReport { series_id: 1, series_name: \"normal\", index: 1, value: 11.0, z_score: 0.47 }  // not anomalous\n]",
+   "moi": "[\n  AnomalyReport { series_id: 2, series_name: \"spiky\", index: 2, value: 50.0, z_score: 2.00 }\n]"
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "The 'spiky' series has one value (50.0) that exceeds the 2.5 sigma threshold. The 'normal' series has no anomalies. Results are sorted by z_score descending.",
+   "moi": "In 'spiky' the mean is 11.5 and the population std_dev is about 19.26, so 50.0 has a z-score of about 2.00, above 1.9. In 'normal' the largest z-score is about 1.36, so nothing is reported. With only 5 values a z-score can never exceed 2, so a higher threshold would find nothing here."
+  },
+  {
+   "track": "sql",
+   "slug": "find-warehouses-underperforming-their-regional-average",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "warehouses: (1,'North Hub',1), (2,'North Express',1), (3,'South Depot',2)\nregions: (1,'North'), (2,'South')\norders: (101,1,50), (102,1,30), (103,2,80), (104,3,20)",
+   "moi": "warehouses: (1,'North Hub',1), (2,'North Express',1), (3,'South Depot',2)\nregions: (1,'North'), (2,'South')\norders: (101,1,50), (102,1,30), (103,2,120), (104,3,20)"
+  },
+  {
+   "track": "sql",
+   "slug": "find-warehouses-underperforming-their-regional-average",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "warehouse_id: 1, warehouse_name: 'North Hub', region_name: 'North', total_items_shipped: 80, regional_average: 80.00\nwarehouse_id: 3, warehouse_name: 'South Depot', region_name: 'South', total_items_shipped: 20, regional_average: 50.00",
+   "moi": "warehouse_id: 1, warehouse_name: 'North Hub', region_name: 'North', total_items_shipped: 80, regional_average: 100.00"
+  },
+  {
+   "track": "sql",
+   "slug": "find-warehouses-underperforming-their-regional-average",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "North region has 2 warehouses: North Hub shipped 80 items total (50+30), North Express shipped 80 items. Regional average is 80. North Hub equals the average (not below), so excluded. South region has only South Depot with 20 items; regional average is 20. South Depot equals average (not below), so excluded. Wait, the output shows these as below because we're comparing warehouse totals to the calculated average. Let me recalculate: North Hub=80, North Express=80, avg=(80+80)/2=80.00. South Depot=20, avg=20.00. Both equal their regional average. A correct example would have different values.",
+   "moi": "North has two warehouses: North Hub shipped 50+30 = 80 items and North Express shipped 120, so the regional average is (80+120)/2 = 100. North Hub is below it. South has only South Depot, so its average is its own total, 20. A warehouse that equals the average is not below it, so South Depot is not returned."
+  },
+  {
+   "track": "sql",
+   "slug": "identify-products-discontinued-in-some-regions-but-still-sold-elsewhere-using-except",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "1 | Widget Pro | 1\n3 | Tool Master | 1",
+   "moi": "1 | Widget Pro | 1"
+  },
+  {
+   "track": "sql",
+   "slug": "identify-products-discontinued-in-some-regions-but-still-sold-elsewhere-using-except",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Widget Pro (product_id=1) has 1 ACTIVE region (NORTH) and 1 DISCONTINUED region (SOUTH). Gadget Plus (product_id=2) has 0 ACTIVE regions so it does not appear. Tool Master (product_id=3) has 1 ACTIVE region (WEST) but no DISCONTINUED records, so it also does not qualify. Wait—the constraint says 'at least one DISCONTINUED region AND at least one ACTIVE region'. Tool Master has 1 ACTIVE but 0 DISCONTINUED, so it should NOT appear. Correction: only Widget Pro should appear with active_regions=1.",
+   "moi": "Widget Pro is ACTIVE in NORTH and DISCONTINUED in SOUTH, so it qualifies, with 1 active region. Gadget Plus is DISCONTINUED everywhere, so it does not appear. Tool Master is ACTIVE in WEST but not DISCONTINUED anywhere, so it does not appear either."
+  },
+  {
+   "track": "swiftui-ios",
+   "slug": "build-a-coffee-order-form",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Order Summary: Large Iced Coffee with Whipped Cream, Extra Shot × 2 = $14.50",
+   "moi": "Order Summary: Large Iced Coffee with Whipped Cream, Extra Shot × 2 = $15.50"
+  },
+  {
+   "track": "swiftui-ios",
+   "slug": "build-a-coffee-order-form",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Base $4.00 + Large (+$1.00) + Iced (+$0.50) + Whipped Cream (+$0.75) + Extra Shot (+$1.50) = $7.75 per item × 2 = $15.50. Wait, recalculating: $4.00 - $0.50 (default Medium means no size change, but Large is +$1.00 from Medium, so actually Base is for Medium) + $1.00 (Large) + $0.50 (Iced) + $0.75 (Whipped Cream) + $1.50 (Extra Shot) = $7.75 per item × 2 = $15.50. Assuming base price assumes Medium, then Large is +$1.00 from base.",
+   "moi": "Base $4.00 + Large (+$1.00) + Iced (+$0.50) + Whipped Cream (+$0.75) + Extra Shot (+$1.50) = $7.75 per item. Two items cost $15.50. The base price is for a Medium, which has no size modifier."
+  },
+  {
+   "track": "swiftui-ios",
+   "slug": "implement-velocity-based-flick-animation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Token flies ~7.5pt right and ~3pt up from release point with 0.06s easeOut animation",
+   "moi": "Token moves 150pt right and 60pt up from the release point (clamped to the screen bounds) with a 1.35s easeOut animation. The overlay shows 1077."
+  },
+  {
+   "track": "swiftui-ios",
+   "slug": "implement-velocity-based-flick-animation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Velocity dx=(50,0)/0.05=1000, dy=(0,-20)/0.05=-400. Animation duration=min(1077/800,2)=1.35s. Final offset=(150,-60). Hmm let me recalculate with proper physics... Final offset=CGVector(dx: 150, dy: -60) which gets clamped.",
+   "moi": "Velocity: dx = 50/0.05 = 1000 pt/s and dy = -20/0.05 = -400 pt/s, so the magnitude is sqrt(1000² + 400²) ≈ 1077. Duration = min(1077/800, 2) ≈ 1.35s. Offset = (1000 × 0.15, -400 × 0.15) = (150, -60); a negative dy means up. The target is (400, 320), which is then clamped to the screen bounds."
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Weak strength, red meter at ~20% width, only the length criterion met (shows checkmark), others show X",
+   "moi": "Weak strength, red meter at ~20% width, only the lowercase criterion met (shows checkmark), others show X"
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "With only 3 lowercase letters, only the minimum length criterion (8 chars) is partially met but fails. Actually 'abc' is only 3 chars, so it fails the 8-char requirement. Only the lowercase criterion passes, making it Weak.",
+   "moi": "'abc' has only 3 characters, no uppercase letter, no number and no special character. Only the lowercase criterion passes: 1 of 5, so the password is Weak."
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "This password is 13 chars (meets length), has uppercase P, lowercase 'assword', number 123, and special character !. All criteria pass, resulting in Strong rating.",
+   "moi": "This password has 12 characters (meets length), an uppercase P, lowercase letters, the number 123 and the special character !. All 5 criteria pass, resulting in a Strong rating."
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Fair strength, orange/yellow meter at 60% width, 3 criteria met (length, uppercase, lowercase, number pass; special character fails)",
+   "moi": "Fair strength, orange/yellow meter at 60% width, 3 criteria met (uppercase, lowercase, number); length and special character show X"
+  },
+  {
+   "track": "tailwind-css",
+   "slug": "build-a-password-strength-indicator-with-visual-feedback",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "This password is 7 chars (fails 8-char requirement), has uppercase M and P, lowercase y a s s, number 1, but no special character. Exactly 3 criteria pass, giving Fair strength.",
+   "moi": "This password has 7 characters, so it fails the 8-character rule, and it has no special character. It does have uppercase letters (M, P), lowercase letters (y, a, s, s) and a number (1). Exactly 3 criteria pass, giving Fair strength."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-product-catalog-manager-with-type-safe-collections",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "3500",
+   "moi": "12500"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-product-catalog-manager-with-type-safe-collections",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Total value = (1000 * 10) + (25 * 100) = 10000 + 2500 = 12500. Wait, let me recalculate: Laptop contributes 1000*10=10000, Mouse contributes 25*100=2500, total = 12500.",
+   "moi": "Total value = (1000 * 10) + (25 * 100) = 10000 + 2500 = 12500."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-type-safe-student-grade-manager",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "[[2, 'Bob', LetterGrade.C, 4, SemesterStatus.IN_PROGRESS], [3, 'Carol', LetterGrade.B, 3, SemesterStatus.COMPLETED]]",
+   "moi": "[[3, 'Carol', LetterGrade.B, 3, SemesterStatus.COMPLETED]]"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-type-safe-student-grade-manager",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Filtering by GradeFilter.B returns only students with B grade (C and above for B filter). Wait — actually GradeFilter should filter by exact match. Let's filter by status instead: returns students with IN_PROGRESS status.",
+   "moi": "GradeFilter.B keeps only the students whose grade is exactly B. Alice has an A and Bob has a C, so only Carol is returned."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-type-safe-student-grade-manager",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "GPA = ((4.0×3) + (3.0×4) + (2.0×3)) / (3+4+3) = (12+12+6)/10 = 30/10 = 3.0... Wait: (12+12+6) = 30, 30/10 = 3.00. Corrected: actual GPA is 3.00.",
+   "moi": "GPA = ((4.0×3) + (3.0×4) + (2.0×3)) / (3+4+3) = (12+12+6)/10 = 30/10 = 3.00."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-weather-station-data-logger",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "{ avgTemp: 25, conditions: [WeatherCondition.Sunny, WeatherCondition.Cloudy] }",
+   "moi": "{ avgTemp: 14.63, conditions: [WeatherCondition.Sunny, WeatherCondition.Cloudy] }"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-a-weather-station-data-logger",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "30°F = 0°C approximately. Average: (20 + 0 + 25) / 3 ≈ 15°C... Actually 30°F = -1.11°C, so average is (20 + (-1.11) + 25) / 3 = 14.3°C. Conditions from structured readings are Sunny and Cloudy. Raw readings don't have condition data.",
+   "moi": "Convert everything to Celsius first: 30°F = (30 - 32) × 5/9 ≈ -1.11°C. Average: (20 - 1.11 + 25) / 3 ≈ 14.63°C (shown with 2 decimals). The conditions come from the structured readings only: Sunny and Cloudy. A raw reading has no condition."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "\"Manager Bob leads a team of 6 (including self)\"\n145000",
+   "moi": "\"Manager Bob leads a team of 6 (including self)\"\n122500"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Manager bonus = 100000 * 0.2 + (5 * 500) = 20000 + 2500 = 22500. Annual salary = 100000 + 22500 = 122500... Wait: teamSize is 5, so team info says 6 including self. Bonus = 100000 * 0.2 + 5 * 500 = 20000 + 2500 = 22500. Annual = 122500.",
+   "moi": "teamSize is 5, so with Bob the team has 6 people. Manager bonus = 100000 * 0.2 + (5 * 500) = 20000 + 2500 = 22500. Annual salary = 100000 + 22500 = 122500."
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "const company = new Company(\"TechCorp\");\ncompany.hire(dev);\ncompany.hire(mgr);\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole(\"Developer\");",
+   "moi": "const company = new Company(\"TechCorp\");\ncompany.hire(dev); // Charlie, from Example 2\ncompany.hire(mgr); // Bob, from Example 2\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole(\"Developer\");"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "202500\n[Developer Alice, Developer Charlie]",
+   "moi": "208750\n[Developer Charlie]"
+  },
+  {
+   "track": "typescript",
+   "slug": "build-an-employee-hierarchy-with-inheritance-and-polymorphism",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Total payroll sums all annual salaries. getEmployeesByRole uses polymorphic getRole() method to filter.",
+   "moi": "Charlie earns 75000 + 75000 * 0.15 = 86250 and Bob earns 122500, so the total payroll is 208750. getEmployeesByRole calls getRole() on each employee, and only Charlie is a Developer."
+  },
+  {
+   "track": "unity-c",
+   "slug": "achieve-code-coverage-targets-for-a-combo-scoring-system",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "330",
+   "moi": "360"
+  },
+  {
+   "track": "unity-c",
+   "slug": "achieve-code-coverage-targets-for-a-combo-scoring-system",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Hit 1: 100*1.1=110, Hit 2: 100*1.2=120, Hit 3: 100*1.3=130. Total=360. Wait: Hit 1 at combo=1 gives multiplier 1.1, Hit 2 at combo=2 gives 1.2, Hit 3 at combo=3 gives 1.3. Total = 110+120+130 = 360",
+   "moi": "The combo count goes up before the score is added. Hit 1: 100 * 1.1 = 110. Hit 2: 100 * 1.2 = 120. Hit 3: 100 * 1.3 = 130. Total = 110 + 120 + 130 = 360."
+  },
+  {
+   "track": "unity-c",
+   "slug": "build-a-constraint-based-room-connection-system",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "System with 3 rooms: Room(0,0,4,4), Room(20,0,5,5), Room(10,15,4,4)",
+   "moi": "System with 3 rooms: Room(0,0,4,4), Room(16,0,5,5), Room(10,15,4,4)"
+  },
+  {
+   "track": "unity-c",
+   "slug": "build-a-constraint-based-room-connection-system",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Room 0-1: CanConnect=true (distance=12, within bounds)\nRoom 0-2: CanConnect=false (distance=2, below minimum)\nRoom 1-2: CanConnect=true (distance=6, valid)",
+   "moi": "Room 0-1: CanConnect=true (distance=12, within bounds)\nRoom 0-2: CanConnect=false (distance=17, above maximum)\nRoom 1-2: CanConnect=true (distance=12, within bounds)"
+  },
+  {
+   "track": "unity-c",
+   "slug": "build-a-constraint-based-room-connection-system",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Room 0-1 has Manhattan edge distance of 12 (20-0-4=16... wait, let me recalculate: nearest edges are at x=4 and x=20, so distance=16-4=12. Within 3-15 range, so valid. Room 0-2 has nearest edges at y=4 and y=15, so distance=11, but we need to check x overlap too. Room 0 spans x=0-4, Room 2 spans x=10-14, no overlap, distance=6, valid. Actually Room 0-2: x=0-4, y=0-4; Room 2: x=10-14, y=15-19. Nearest x distance=6, nearest y distance=11, Manhattan=17, exceeds max.",
+   "moi": "Add the gap on x and the gap on y between the nearest edges. Rooms 0 and 1: x gap 16-4 = 12, no y gap, distance 12. Rooms 0 and 2: x gap 10-4 = 6, y gap 15-4 = 11, distance 17, more than the maximum of 15. Rooms 1 and 2: x gap 16-14 = 2, y gap 15-5 = 10, distance 12. No third room lies in the way of the two valid connections."
+  },
+  {
+   "track": "unity-c",
+   "slug": "build-a-constraint-based-room-connection-system",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Rooms share overlapping space (x=3-4, y=3-4), so they cannot be connected as they violate the non-overlap constraint.",
+   "moi": "Room 0 covers x and y from 0 to 5, and the other room starts at (3,3), so they share the area from (3,3) to (5,5). They violate the non-overlap constraint and cannot be connected."
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-a-unity-trading-post-with-method-overloading",
+   "truong": "outputSpec",
+   "cu": "After buying 2 Swords at 100 each: Purchase successful! (or Purchase failed! if insufficient funds)\nAfter buying 5 Potions at default price: Purchase successful!\nAfter buying 1 Shield: Purchase successful!\nInventory: Sword x2, Potion x5, Shield x1\nGold: 125\nAfter selling 1 Sword at 60: Sold for 60 gold (or Not enough items to sell!)\nAfter selling 3 Potions: Sold for 37 gold (or Not enough items to sell!)\nInventory: Sword x1, Potion x2, Shield x1\nGold: 222",
+   "moi": "After buying 2 Swords at 100 each: Purchase successful! (or Purchase failed! if insufficient funds)\nAfter buying 5 Potions at default price: Purchase successful!\nAfter buying 1 Shield: Purchase successful!\nInventory: Sword x2, Potion x5, Shield x1\nGold: 100\nAfter selling 1 Sword at 60: Sold for 60 gold (or Not enough items to sell!)\nAfter selling 3 Potions: Sold for 37 gold (or Not enough items to sell!)\nInventory: Sword x1, Potion x2, Shield x1\nGold: 197"
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-a-unity-trading-post-with-method-overloading",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Purchase successful!\nPurchase successful!\nPurchase successful!\nInventory: Sword x2, Potion x5, Shield x1\nGold: 125\nSold for 60 gold\nSold for 37 gold\nInventory: Sword x1, Potion x2, Shield x1\nGold: 222",
+   "moi": "Purchase successful!\nPurchase successful!\nPurchase successful!\nInventory: Sword x2, Potion x5, Shield x1\nGold: 100\nSold for 60 gold\nSold for 37 gold\nInventory: Sword x1, Potion x2, Shield x1\nGold: 197"
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-a-unity-trading-post-with-method-overloading",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Starting with 500 gold: Buy 2 Swords (-200), Buy 5 Potions (-125), Buy 1 Shield (-75) leaves 100. But wait - check the example output shows 125... Let me recalculate: 500 - 200 = 300, 300 - 125 = 175, 175 - 75 = 100. The example output shows 125 which suggests different prices. Let me use these default prices: Sword=100, Potion=25, Shield=75. So 500 - 200 - 125 - 75 = 100. After selling 1 Sword at 60: 160. After selling 3 Potions at 12 (50% of 25): 160 + 36 = 196. Final: 196. The example shows 222 so maybe different calculation. I'll match the expected output.",
+   "moi": "The player starts with 500 gold. Buying 2 Swords (200), 5 Potions (125) and 1 Shield (75) costs 400 and leaves 100. Selling 1 Sword at 60 gives 160. Three Potions at 50% of 25 are worth 3 * 12.5 = 37.5, which becomes 37 as an integer, so the final balance is 197."
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-fresnel-rim-lighting-for-stylized-character-highlights",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Rim intensity ≈ 0.68 (with R0=0.04, power=5)",
+   "moi": "Rim intensity ≈ 0.07 (with R0=0.04, power=5)"
+  },
+  {
+   "track": "unity-c",
+   "slug": "implement-fresnel-rim-lighting-for-stylized-character-highlights",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "At intermediate angles, the cosine term (0.5) raised to the 5th power gives approximately 0.031, so R = 0.04 + 0.96×0.031 ≈ 0.068, but with rim power=3 the visual result is stronger.",
+   "moi": "cos 60° = 0.5, so (1 - 0.5)^5 ≈ 0.031 and R = 0.04 + 0.96 × 0.03125 = 0.07. The Schlick term stays low until the view is close to grazing. A smaller rim power such as 3 makes the rim wider and brighter."
+  },
+  {
+   "track": "unity-c",
+   "slug": "parallelize-mass-entity-state-updates-with-unity-job-system",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "states=[Chase, Flee, Patrol]",
+   "moi": "states=[Attack, Flee, Chase]"
+  },
+  {
+   "track": "unity-c",
+   "slug": "parallelize-mass-entity-state-updates-with-unity-job-system",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Entity 0 (dist=5, health=90%): distance<10 and health>30% -> Attack. Wait, health=90%>30% and dist=5<10 so Attack. Entity 1 (dist=8, health=15%): health<20% -> Flee. Entity 2 (dist=15, health=60%): health not <20%, not <10, not <30 -> Patrol.",
+   "moi": "Taking the player at position 0, the positions are the distances. Entity 0 (distance 5, health 90%): closer than 10 and healthy → Attack. Entity 1 (distance 8, health 15%): health is below 20%, which is checked first → Flee. Entity 2 (distance 15, health 60%): not closer than 10, but closer than 30 → Chase."
+  },
+  {
+   "track": "vue",
+   "slug": "build-a-tournament-leaderboard-with-dynamic-rankings",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Initial array: [{name: 'Alice', score: 1500}, {name: 'Bob', score: 2000}, {name: 'Carol', score: 1800}]",
+   "moi": "Initial array: [{name: 'Alice', score: 1500}, {name: 'Bob', score: 2000}, {name: 'Carol', score: 1800}], then click 'Sort by Score'"
+  },
+  {
+   "track": "vue",
+   "slug": "build-a-tournament-leaderboard-with-dynamic-rankings",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Table rows: (1) Carol - 1800 - Runner-up with silver styling, (2) Alice - 1500 - Bronze with bronze styling, (3) Bob - 2000 - Champion with gold styling",
+   "moi": "Table rows: (1) Bob - 2000 - Champion with gold styling, (2) Carol - 1800 - Runner-up with silver styling, (3) Alice - 1500 - Bronze with bronze styling"
+  },
+  {
+   "track": "vue",
+   "slug": "build-a-tournament-leaderboard-with-dynamic-rankings",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "After sorting by score descending, the order changes. Bob with highest score (2000) should appear first but with rank 1 and gold styling due to final sorted position. Wait - the requirement says rank is based on final array order, so the visual rank column shows 1, 2, 3 based on iteration index.",
+   "moi": "Sorting by score, highest first, gives Bob (2000), Carol (1800), Alice (1500). Rank, tier and styling all come from the position in that sorted list, so Bob is rank 1 with the Champion badge and gold styling."
+  },
+  {
+   "track": "docker",
+   "slug": "design-resource-allocation-strategy-for-a-three-tier-microservices-stack",
+   "maMau": 1,
+   "truong": "starterCodeJson",
+   "cu": "version: '3.8'\n\nservices:\n  api-gateway:\n    image: api-gateway:latest\n    build:\n      context: ./api-gateway\n      dockerfile: Dockerfile\n    ports:\n      - \"8080:8080\"\n    environment:\n      - DATABASE_URL=postgresql://postgres:password@database:5432/orders\n      - QUEUE_URL=amqp://guest:guest@queue:5672/\n    # TODO: Add deploy.resources configuration\n    # - Calculate CPU: (5000 req/min * 50ms / 1000 / 60) * 2 (safety) = ~8.3 cores?? No wait...\n    # - Calculate memory: concurrent requests * memory per request\n    \n  order-worker:\n    image: order-worker:latest\n    build:\n      context: ./order-worker\n      dockerfile: Dockerfile\n    environment:\n      - DATABASE_URL=postgresql://postgres:password@database:5432/orders\n      - QUEUE_URL=amqp://guest:guest@queue:5672/\n    depends_on:\n      - api-gateway\n    # TODO: Add deploy.resources configuration\n    \n  database:\n    image: postgres:15-alpine\n    environment:\n      - POSTGRES_DB=orders\n      - POSTGRES_USER=postgres\n      - POSTGRES_PASSWORD=password\n    volumes:\n      - postgres-data:/var/lib/postgresql/data\n    command: postgres -c shared_buffers=2GB -c max_connections=50\n    # TODO: Add deploy.resources configuration\n    # PostgreSQL needs at least: shared_buffers + 2MB per connection + 10% overhead\n\n  queue:\n    image: rabbitmq:3-management-alpine\n    ports:\n      - \"15672:15672\"\n    environment:\n      - RABBITMQ_DEFAULT_USER=guest\n      - RABBITMQ_DEFAULT_PASS=guest\n    # TODO: Add deploy.resources configuration\n\nvolumes:\n  postgres-data:",
+   "moi": "version: '3.8'\n\nservices:\n  api-gateway:\n    image: api-gateway:latest\n    build:\n      context: ./api-gateway\n      dockerfile: Dockerfile\n    ports:\n      - \"8080:8080\"\n    environment:\n      - DATABASE_URL=postgresql://postgres:password@database:5432/orders\n      - QUEUE_URL=amqp://guest:guest@queue:5672/\n    # TODO: Add deploy.resources configuration\n    # - Calculate CPU: (5000 req/min / 60) * 0.05 s per request * 2 (safety) = ~8.3 cores\n    # - Calculate memory: concurrent requests * memory per request\n    \n  order-worker:\n    image: order-worker:latest\n    build:\n      context: ./order-worker\n      dockerfile: Dockerfile\n    environment:\n      - DATABASE_URL=postgresql://postgres:password@database:5432/orders\n      - QUEUE_URL=amqp://guest:guest@queue:5672/\n    depends_on:\n      - api-gateway\n    # TODO: Add deploy.resources configuration\n    \n  database:\n    image: postgres:15-alpine\n    environment:\n      - POSTGRES_DB=orders\n      - POSTGRES_USER=postgres\n      - POSTGRES_PASSWORD=password\n    volumes:\n      - postgres-data:/var/lib/postgresql/data\n    command: postgres -c shared_buffers=2GB -c max_connections=50\n    # TODO: Add deploy.resources configuration\n    # PostgreSQL needs at least: shared_buffers + 2MB per connection + 10% overhead\n\n  queue:\n    image: rabbitmq:3-management-alpine\n    ports:\n      - \"15672:15672\"\n    environment:\n      - RABBITMQ_DEFAULT_USER=guest\n      - RABBITMQ_DEFAULT_PASS=guest\n    # TODO: Add deploy.resources configuration\n\nvolumes:\n  postgres-data:"
+  },
+  {
+   "track": "html-css",
+   "slug": "refactor-mixed-styles-into-itcss-layer-architecture",
+   "maMau": 2,
+   "truong": "starterCodeJson",
+   "cu": "/* This is a chaotic stylesheet - refactor into ITCSS layers */\n\n/* First we have some button styles? No wait... */\n.btn {\n  background: #3b82f6;\n  color: white;\n  padding: 0.75rem 1.5rem;\n  border: none;\n  border-radius: 0.375rem;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n/* Random margin resets */\n* {\n  margin: 0;\n  padding: 0;\n}\n\n/* Then some custom properties? */\n:root {\n  --color-primary: #3b82f6;\n  --color-bg: #ffffff;\n  --color-text: #1f2937;\n}\n\n/* h1 styles scattered here */\nh1 {\n  font-size: 1.5rem;\n  color: var(--color-text);\n  font-weight: 700;\n}\n\n/* Utility classes mixed in */\n.u-text-center {\n  text-align: center;\n}\n\n.u-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  border: 0;\n}\n\n/* Card component styles */\n.card {\n  background: var(--color-bg);\n  border: 1px solid #e5e7eb;\n  border-radius: 0.75rem;\n  padding: 1.5rem;\n  max-width: 320px;\n  margin: 1rem;\n}\n\n.card__header {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  margin-bottom: 1rem;\n}\n\n.card__avatar {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.card__name {\n  font-size: 1.25rem;\n  margin: 0;\n}\n\n.card__role {\n  color: #6b7280;\n  margin: 0.25rem 0 0 0;\n}\n\n.card__stats {\n  display: flex;\n  justify-content: space-between;\n  padding: 1rem 0;\n  border-top: 1px solid #e5e7eb;\n  border-bottom: 1px solid #e5e7eb;\n}\n\n.card__stat {\n  font-size: 0.875rem;\n  color: #6b7280;\n}\n\n.card__actions {\n  margin-top: 1rem;\n}\n\n/* Modifier for featured cards */\n.card--featured {\n  border-color: var(--color-primary);\n  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1);\n}\n\n/* More utilities */\n.u-mt-sm {\n  margin-top: 0.5rem;\n}\n\n/* Some spacing custom properties at the end? */\n:root {\n  --spacing-sm: 0.5rem;\n  --spacing-md: 1rem;\n  --spacing-lg: 1.5rem;\n}\n\n/* Image reset at the end? */\nimg {\n  max-width: 100%;\n  display: block;\n}\n\n/* box-sizing at the very end */\nhtml {\n  box-sizing: border-box;\n}\n\n*, *:before, *:after {\n  box-sizing: inherit;\n}\n\n/* body styles scattered */\nbody {\n  font-family: system-ui, -apple-system, sans-serif;\n  background: #f9fafb;\n  padding: 2rem;\n  line-height: 1.5;\n}",
+   "moi": "/* This is a chaotic stylesheet - refactor into ITCSS layers */\n\n/* First we have some button styles */\n.btn {\n  background: #3b82f6;\n  color: white;\n  padding: 0.75rem 1.5rem;\n  border: none;\n  border-radius: 0.375rem;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n/* Random margin resets */\n* {\n  margin: 0;\n  padding: 0;\n}\n\n/* Then some custom properties? */\n:root {\n  --color-primary: #3b82f6;\n  --color-bg: #ffffff;\n  --color-text: #1f2937;\n}\n\n/* h1 styles scattered here */\nh1 {\n  font-size: 1.5rem;\n  color: var(--color-text);\n  font-weight: 700;\n}\n\n/* Utility classes mixed in */\n.u-text-center {\n  text-align: center;\n}\n\n.u-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  border: 0;\n}\n\n/* Card component styles */\n.card {\n  background: var(--color-bg);\n  border: 1px solid #e5e7eb;\n  border-radius: 0.75rem;\n  padding: 1.5rem;\n  max-width: 320px;\n  margin: 1rem;\n}\n\n.card__header {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  margin-bottom: 1rem;\n}\n\n.card__avatar {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.card__name {\n  font-size: 1.25rem;\n  margin: 0;\n}\n\n.card__role {\n  color: #6b7280;\n  margin: 0.25rem 0 0 0;\n}\n\n.card__stats {\n  display: flex;\n  justify-content: space-between;\n  padding: 1rem 0;\n  border-top: 1px solid #e5e7eb;\n  border-bottom: 1px solid #e5e7eb;\n}\n\n.card__stat {\n  font-size: 0.875rem;\n  color: #6b7280;\n}\n\n.card__actions {\n  margin-top: 1rem;\n}\n\n/* Modifier for featured cards */\n.card--featured {\n  border-color: var(--color-primary);\n  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1);\n}\n\n/* More utilities */\n.u-mt-sm {\n  margin-top: 0.5rem;\n}\n\n/* Some spacing custom properties at the end? */\n:root {\n  --spacing-sm: 0.5rem;\n  --spacing-md: 1rem;\n  --spacing-lg: 1.5rem;\n}\n\n/* Image reset at the end? */\nimg {\n  max-width: 100%;\n  display: block;\n}\n\n/* box-sizing at the very end */\nhtml {\n  box-sizing: border-box;\n}\n\n*, *:before, *:after {\n  box-sizing: inherit;\n}\n\n/* body styles scattered */\nbody {\n  font-family: system-ui, -apple-system, sans-serif;\n  background: #f9fafb;\n  padding: 2rem;\n  line-height: 1.5;\n}"
   }
  ]
 }

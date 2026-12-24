@@ -7,11 +7,16 @@ from math import sqrt
 from world import DATA
 
 
-def runs(**wanted: str) -> list[dict]:
-    """⟦runs(version="as in the course", model="haiku 5.5")|||runs(version="as in the course", model="haiku 5.5")⟧"""
-    with (DATA / "runs.jsonl").open(encoding="utf-8") as f:
+def read(name: str, **wanted: object) -> list[dict]:
+    """⟦the lines of data/<name>.jsonl that have these values|||các dòng của data/<name>.jsonl có đúng những giá trị này⟧"""
+    with (DATA / f"{name}.jsonl").open(encoding="utf-8") as f:
         rows = [json.loads(line) for line in f]
     return [r for r in rows if all(r.get(k) == v for k, v in wanted.items())]
+
+
+def runs(**wanted: object) -> list[dict]:
+    """⟦runs(version="as in the course", model="haiku 5.5")|||runs(version="as in the course", model="haiku 5.5")⟧"""
+    return read("runs", **wanted)
 
 
 def by_task(rows: list[dict], mark: str = "database") -> dict[str, float]:

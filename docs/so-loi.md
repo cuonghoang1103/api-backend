@@ -5606,3 +5606,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `_ma/journal.py`: số bước là số ngay sau bước cuối mà chính tiến trình này đã đọc (`self.known`); `durable.py` bắt `IntegrityError`, `rollback`, trả về `elsewhere`. Bài 11.2 kể lại lỗi này.
 - **Ảnh hưởng:** tìm ra khi chạy thử lúc soạn, chưa lên web.
 - **Bài học:** khoá duy nhất chỉ bảo vệ khi số đưa vào là điều ta đã tin lúc đọc, không phải số vừa xin mới. Phải có phép thử hai bên chạy cùng lúc, đọc mã không thấy.
+
+## 24/12/2026 — Khoá AI Agents: ba chỗ viết lời trước khi có số, chạy ra thì sai (AGTSO2412)
+- **Triệu chứng:** 4.1 viết sẵn "giữ mười hai lượt thì agent nói sai đơn nặng nhất", chạy ra vẫn đúng (đơn đó tình cờ nằm trong mười hai lượt cuối); 0.2 cho "một lần gọi" đúng 52 trên 108 vì máy chấm không thực hiện các thay đổi trước khi soi câu trả lời, sửa xong là 80; `better_worse` và bảng in ra bản cũ vì `_chay.mjs` không chạy lại khối khi chỉ tệp dữ liệu đổi.
+- **Nguyên nhân:** soạn lời theo điều mình tin; phép chấm chưa thử với một câu trả lời chắc chắn đúng; mã băm của khối chỉ gồm mã, không gồm dữ liệu.
+- **Cách sửa:** sửa lời theo output và kể luôn chuyện gặp may; `_ma/recipes.py › carry_out` chạy thay đổi trên kho rồi mới chấm; đổi dữ liệu thì xoá kết quả các khối đọc `recorded.py` rồi chạy lại.
+- **Ảnh hưởng:** tìm ra lúc soạn, chưa lên web.
+- **Bài học:** lời văn viết SAU khi thấy output. Con số lạ (0 trên 15 việc xếp tài xế) là máy chấm hỏng cho tới khi chứng minh được điều ngược lại.

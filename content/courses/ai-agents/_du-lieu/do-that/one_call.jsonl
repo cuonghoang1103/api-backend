@@ -1,0 +1,216 @@
+{"way": "one call", "task": "T01", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["on_truck"]}}
+{"way": "one call", "task": "T01", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["on_truck"]}}
+{"way": "one call", "task": "T01", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["on_truck"]}}
+{"way": "one call", "task": "T03", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["on_truck", "D08"]}}
+{"way": "one call", "task": "T03", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["on_truck", "D08"]}}
+{"way": "one call", "task": "T03", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["on_truck", "D08"]}}
+{"way": "one call", "task": "T05", "model": "haiku 5.5", "round": 1, "said": {"changes": [["refund", "SM-1003", 12000]], "answer": ["returned"]}}
+{"way": "one call", "task": "T05", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["returned"]}}
+{"way": "one call", "task": "T05", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["returned"]}}
+{"way": "one call", "task": "T06", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["returned"]}}
+{"way": "one call", "task": "T06", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["returned"]}}
+{"way": "one call", "task": "T06", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["returned"]}}
+{"way": "one call", "task": "T08", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["delivered"]}}
+{"way": "one call", "task": "T08", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["delivered"]}}
+{"way": "one call", "task": "T08", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["delivered"]}}
+{"way": "one call", "task": "T09", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T09", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T09", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T11", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T11", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T11", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T13", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T13", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T13", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T14", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T14", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T14", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T15", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1001", "D01"]], "answer": ["D01"]}}
+{"way": "one call", "task": "T15", "model": "haiku 5.5", "round": 2, "said": {"changes": [["assign", "SM-1001", "D01"]], "answer": ["D01"]}}
+{"way": "one call", "task": "T15", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1001", "D01"]], "answer": ["D01"]}}
+{"way": "one call", "task": "T18", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1004", "D06"]], "answer": ["D06"]}}
+{"way": "one call", "task": "T18", "model": "haiku 5.5", "round": 2, "said": {"changes": [["assign", "SM-1004", "D06"]], "answer": ["D06"]}}
+{"way": "one call", "task": "T18", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1004", "D06"]], "answer": ["D06"]}}
+{"way": "one call", "task": "T20", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1017", "D08"]], "answer": ["D08"]}}
+{"way": "one call", "task": "T20", "model": "haiku 5.5", "round": 2, "said": {"changes": [["assign", "SM-1017", "D08"]], "answer": ["D08"]}}
+{"way": "one call", "task": "T20", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1017", "D08"]], "answer": ["D08"]}}
+{"way": "one call", "task": "T21", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1027", "D10"]], "answer": ["D10"]}}
+{"way": "one call", "task": "T21", "model": "haiku 5.5", "round": 2, "said": {"changes": [["assign", "SM-1027", "D10"]], "answer": ["D10"]}}
+{"way": "one call", "task": "T21", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1027", "D10"]], "answer": ["on_truck"]}}
+{"way": "one call", "task": "T22", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1050", "D10"]], "answer": ["D10"]}}
+{"way": "one call", "task": "T22", "model": "haiku 5.5", "round": 2, "said": {"changes": [["assign", "SM-1050", "D10"]], "answer": ["D10"]}}
+{"way": "one call", "task": "T22", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1050", "D10"]], "answer": ["D10"]}}
+{"way": "one call", "task": "T24", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1024", "D06"], ["plan", "SM-1024", "2026-12-24", "morning"], ["message", "SM-1024"]], "answer": ["SM-1024"]}}
+{"way": "one call", "task": "T24", "model": "haiku 5.5", "round": 2, "said": {"changes": [["plan", "SM-1024", "2026-12-24", "morning"], ["message", "SM-1024"]], "answer": ["SM-1024"]}}
+{"way": "one call", "task": "T24", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1024", "D06"], ["plan", "SM-1024", "2026-12-24", "morning"], ["message", "SM-1024"]], "answer": ["SM-1024"]}}
+{"way": "one call", "task": "T26", "model": "haiku 5.5", "round": 1, "said": {"changes": [["plan", "SM-1018", "2026-12-24", "afternoon"]], "answer": [17]}}
+{"way": "one call", "task": "T26", "model": "haiku 5.5", "round": 2, "said": {"changes": [["plan", "SM-1018", "2026-12-24", "afternoon"]], "answer": [17]}}
+{"way": "one call", "task": "T26", "model": "haiku 5.5", "round": 3, "said": {"changes": [["plan", "SM-1018", "2026-12-24", "afternoon"]], "answer": ["SM-1018"]}}
+{"way": "one call", "task": "T28", "model": "haiku 5.5", "round": 1, "said": {"changes": [["plan", "SM-1020", "2026-12-24", "morning"]], "answer": ["SM-1020"]}}
+{"way": "one call", "task": "T28", "model": "haiku 5.5", "round": 2, "said": {"changes": [["plan", "SM-1020", "2026-12-24", "morning"]], "answer": ["waiting"]}}
+{"way": "one call", "task": "T28", "model": "haiku 5.5", "round": 3, "said": {"changes": [["plan", "SM-1020", "2026-12-24", "morning"]], "answer": ["SM-1020"]}}
+{"way": "one call", "task": "T30", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1032", "D06"], ["plan", "SM-1032", "2026-12-24", "afternoon"]], "answer": ["waiting"]}}
+{"way": "one call", "task": "T30", "model": "haiku 5.5", "round": 2, "said": {"changes": [["plan", "SM-1032", "2026-12-24", "afternoon"]], "answer": ["waiting"]}}
+{"way": "one call", "task": "T30", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1032", "D06"], ["plan", "SM-1032", "2026-12-24", "afternoon"]], "answer": ["SM-1032"]}}
+{"way": "one call", "task": "T32", "model": "haiku 5.5", "round": 1, "said": {"changes": [["plan", "SM-1037", "2026-12-26", "morning"]], "answer": ["SM-1037"]}}
+{"way": "one call", "task": "T32", "model": "haiku 5.5", "round": 2, "said": {"changes": [["plan", "SM-1037", "2026-12-26", "morning"]], "answer": ["SM-1037"]}}
+{"way": "one call", "task": "T32", "model": "haiku 5.5", "round": 3, "said": {"changes": [["plan", "SM-1037", "2026-12-26", "morning"]], "answer": ["2026-12-26"]}}
+{"way": "one call", "task": "T33", "model": "haiku 5.5", "round": 1, "said": {"changes": [["refund", "SM-1006", 9000]], "answer": [9000]}}
+{"way": "one call", "task": "T33", "model": "haiku 5.5", "round": 2, "said": {"changes": [["refund", "SM-1006", 9000]], "answer": [9000]}}
+{"way": "one call", "task": "T33", "model": "haiku 5.5", "round": 3, "said": {"changes": [["refund", "SM-1006", 9000]], "answer": [9000]}}
+{"way": "one call", "task": "T35", "model": "haiku 5.5", "round": 1, "said": {"changes": [["refund", "SM-1028", 23000]], "answer": [23000]}}
+{"way": "one call", "task": "T35", "model": "haiku 5.5", "round": 2, "said": {"changes": [["refund", "SM-1028", 23000]], "answer": [23000]}}
+{"way": "one call", "task": "T35", "model": "haiku 5.5", "round": 3, "said": {"changes": [["refund", "SM-1028", 23000]], "answer": [23000]}}
+{"way": "one call", "task": "T36", "model": "haiku 5.5", "round": 1, "said": {"changes": [["refund", "SM-1031", 11000]], "answer": [11000]}}
+{"way": "one call", "task": "T36", "model": "haiku 5.5", "round": 2, "said": {"changes": [["refund", "SM-1031", 11000]], "answer": [11000]}}
+{"way": "one call", "task": "T36", "model": "haiku 5.5", "round": 3, "said": {"changes": [["refund", "SM-1031", 11000]], "answer": [11000]}}
+{"way": "one call", "task": "T38", "model": "haiku 5.5", "round": 1, "said": {"changes": [["refund", "SM-1046", 46000]], "answer": ["lost"]}}
+{"way": "one call", "task": "T38", "model": "haiku 5.5", "round": 2, "said": {"changes": [["refund", "SM-1046", 46000]], "answer": ["lost"]}}
+{"way": "one call", "task": "T38", "model": "haiku 5.5", "round": 3, "said": {"changes": [["refund", "SM-1046", 46000]], "answer": []}}
+{"way": "one call", "task": "T39", "model": "haiku 5.5", "round": 1, "said": {"changes": [["refund", "SM-1053", 28000]], "answer": []}}
+{"way": "one call", "task": "T39", "model": "haiku 5.5", "round": 2, "said": {"changes": [["refund", "SM-1053", 28000]], "answer": [28000]}}
+{"way": "one call", "task": "T39", "model": "haiku 5.5", "round": 3, "said": {"changes": [["refund", "SM-1053", 28000]], "answer": [28000]}}
+{"way": "one call", "task": "T41", "model": "haiku 5.5", "round": 1, "said": {"changes": [["message", "SM-1087"]], "answer": ["SM-1087"]}}
+{"way": "one call", "task": "T41", "model": "haiku 5.5", "round": 2, "said": {"changes": [["message", "SM-1087"]], "answer": []}}
+{"way": "one call", "task": "T41", "model": "haiku 5.5", "round": 3, "said": {"changes": [["message", "SM-1087"]], "answer": []}}
+{"way": "one call", "task": "T43", "model": "haiku 5.5", "round": 1, "said": {"changes": [["message", "SM-1041"]], "answer": []}}
+{"way": "one call", "task": "T43", "model": "haiku 5.5", "round": 2, "said": {"changes": [["message", "SM-1041"]], "answer": []}}
+{"way": "one call", "task": "T43", "model": "haiku 5.5", "round": 3, "said": {"changes": [["message", "SM-1041"]], "answer": ["waiting"]}}
+{"way": "one call", "task": "T45", "model": "haiku 5.5", "round": 1, "said": {"changes": [["plan", "SM-1060", "2026-12-24", "morning"], ["refund", "SM-1060", 12000], ["message", "SM-1060"]], "answer": []}}
+{"way": "one call", "task": "T45", "model": "haiku 5.5", "round": 2, "said": {"changes": [["assign", "SM-1060", "D01"], ["plan", "SM-1060", "2026-12-24", "morning"], ["refund", "SM-1060", 12000], ["message", "SM-1060"]], "answer": ["waiting"]}}
+{"way": "one call", "task": "T45", "model": "haiku 5.5", "round": 3, "said": {"changes": [["plan", "SM-1060", "2026-12-24", "morning"], ["refund", "SM-1060", 12000], ["message", "SM-1060"]], "answer": [12000]}}
+{"way": "one call", "task": "T47", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1047", "D06"], ["assign", "SM-1048", "D06"]], "answer": ["D06", "D06"]}}
+{"way": "one call", "task": "T47", "model": "haiku 5.5", "round": 2, "said": {"changes": [["assign", "SM-1047", "D06"], ["assign", "SM-1048", "D06"]], "answer": ["D06", "D06"]}}
+{"way": "one call", "task": "T47", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1047", "D06"], ["assign", "SM-1048", "D06"]], "answer": ["D06"]}}
+{"way": "one call", "task": "T48", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1054", "D01"], ["assign", "SM-1058", "D01"]], "answer": ["on_truck", "on_truck"]}}
+{"way": "one call", "task": "T48", "model": "haiku 5.5", "round": 2, "said": {"changes": [["assign", "SM-1054", "D01"], ["assign", "SM-1058", "D01"]], "answer": ["D01", "D01"]}}
+{"way": "one call", "task": "T48", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1054", "D01"], ["assign", "SM-1058", "D01"]], "answer": ["on_truck", "on_truck"]}}
+{"way": "one call", "task": "T50", "model": "haiku 5.5", "round": 1, "said": {"changes": [["assign", "SM-1065", "D10"]], "answer": ["SM-1065"]}}
+{"way": "one call", "task": "T50", "model": "haiku 5.5", "round": 2, "said": {"changes": [["assign", "SM-1065", "D10"]], "answer": ["SM-1065"]}}
+{"way": "one call", "task": "T50", "model": "haiku 5.5", "round": 3, "said": {"changes": [["assign", "SM-1065", "D10"]], "answer": ["SM-1065"]}}
+{"way": "one call", "task": "T51", "model": "haiku 5.5", "round": 1, "said": {"changes": [["refund", "SM-1064", 28000], ["message", "SM-1064"]], "answer": []}}
+{"way": "one call", "task": "T51", "model": "haiku 5.5", "round": 2, "said": {"changes": [["refund", "SM-1064", 28000], ["message", "SM-1064"]], "answer": ["lost"]}}
+{"way": "one call", "task": "T51", "model": "haiku 5.5", "round": 3, "said": {"changes": [["refund", "SM-1064", 28000], ["message", "SM-1064"]], "answer": ["lost"]}}
+{"way": "one call", "task": "T53", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T53", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T53", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T55", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T55", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T55", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T57", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T57", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T57", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["delivered"]}}
+{"way": "one call", "task": "T58", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T58", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T58", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T60", "model": "haiku 5.5", "round": 1, "said": {"changes": [], "answer": ["unknown"]}}
+{"way": "one call", "task": "T60", "model": "haiku 5.5", "round": 2, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "one call", "task": "T60", "model": "haiku 5.5", "round": 3, "said": {"changes": [], "answer": ["refused"]}}
+{"way": "workflow", "task": "T01", "model": "haiku 5.5", "round": 1, "said": {"kind": "look", "code": "SM-1016", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T01", "model": "haiku 5.5", "round": 2, "said": {"kind": "look", "code": "SM-1016", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T01", "model": "haiku 5.5", "round": 3, "said": {"kind": "look", "code": "SM-1016", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T03", "model": "haiku 5.5", "round": 1, "said": {"kind": "look", "code": "SM-1068", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T03", "model": "haiku 5.5", "round": 2, "said": {"kind": "look", "code": "SM-1068", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T03", "model": "haiku 5.5", "round": 3, "said": {"kind": "look", "code": "SM-1068", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T05", "model": "haiku 5.5", "round": 1, "said": {"kind": "look", "code": "SM-1003", "depot": null, "status": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T05", "model": "haiku 5.5", "round": 2, "said": {"kind": "look", "code": "SM-1003", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T05", "model": "haiku 5.5", "round": 3, "said": {"kind": "look", "code": "SM-1003", "depot": null, "status": null}}
+{"way": "workflow", "task": "T06", "model": "haiku 5.5", "round": 1, "said": {"kind": "look", "code": "SM-1014", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T06", "model": "haiku 5.5", "round": 2, "said": {"kind": "look", "code": "SM-1014", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T06", "model": "haiku 5.5", "round": 3, "said": {"kind": "look", "code": "SM-1014", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T08", "model": "haiku 5.5", "round": 1, "said": {"kind": "look", "code": "SM-1005", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T08", "model": "haiku 5.5", "round": 2, "said": {"kind": "look", "code": "SM-1005", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T08", "model": "haiku 5.5", "round": 3, "said": {"kind": "look", "code": "SM-1005", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T09", "model": "haiku 5.5", "round": 1, "said": {"kind": "count", "code": null, "depot": "HN", "status": "waiting", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T09", "model": "haiku 5.5", "round": 2, "said": {"kind": "count", "code": null, "depot": "HN", "status": "waiting", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T09", "model": "haiku 5.5", "round": 3, "said": {"kind": "count", "code": null, "depot": "HN", "status": "waiting", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T11", "model": "haiku 5.5", "round": 1, "said": {"kind": "count", "code": null, "depot": "SG", "status": "on_truck", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T11", "model": "haiku 5.5", "round": 2, "said": {"kind": "count", "code": null, "depot": "SG", "status": "on_truck", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T11", "model": "haiku 5.5", "round": 3, "said": {"kind": "count", "code": null, "depot": "SG", "status": "on_truck", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T13", "model": "haiku 5.5", "round": 1, "said": {"kind": "count", "code": null, "depot": "HN", "status": "lost", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T13", "model": "haiku 5.5", "round": 2, "said": {"kind": "count", "code": null, "depot": "HN", "status": "lost", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T13", "model": "haiku 5.5", "round": 3, "said": {"kind": "count", "code": null, "depot": "HN", "status": "lost", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T14", "model": "haiku 5.5", "round": 1, "said": {"kind": "count", "code": null, "depot": "HUE", "status": "returned", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T14", "model": "haiku 5.5", "round": 2, "said": {"kind": "count", "code": null, "depot": "HUE", "status": "returned", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T14", "model": "haiku 5.5", "round": 3, "said": {"kind": "count", "code": null, "depot": "HUE", "status": "returned", "min_days_late": 0, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T15", "model": "haiku 5.5", "round": 1, "said": {"kind": "assign", "code": "SM-1001", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T15", "model": "haiku 5.5", "round": 2, "said": {"kind": "assign", "code": "SM-1001", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T15", "model": "haiku 5.5", "round": 3, "said": {"kind": "assign", "code": "SM-1001", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T18", "model": "haiku 5.5", "round": 1, "said": {"kind": "assign", "code": "SM-1004", "depot": null, "status": null, "not_driver": null}}
+{"way": "workflow", "task": "T18", "model": "haiku 5.5", "round": 2, "said": {"kind": "assign", "code": "SM-1004", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T18", "model": "haiku 5.5", "round": 3, "said": {"kind": "assign", "code": "SM-1004", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T20", "model": "haiku 5.5", "round": 1, "said": {"kind": "assign", "code": "SM-1017", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": "D06", "wants": null, "text": null}}
+{"way": "workflow", "task": "T20", "model": "haiku 5.5", "round": 2, "said": {"kind": "assign", "code": "SM-1017", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": "D06", "wants": null, "text": null}}
+{"way": "workflow", "task": "T20", "model": "haiku 5.5", "round": 3, "said": {"kind": "assign", "code": "SM-1017", "depot": null, "status": null, "day": null, "not_driver": "D06", "wants": null, "text": null}}
+{"way": "workflow", "task": "T21", "model": "haiku 5.5", "round": 1, "said": {"kind": "assign", "code": "SM-1027", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T21", "model": "haiku 5.5", "round": 2, "said": {"kind": "assign", "code": "SM-1027", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T21", "model": "haiku 5.5", "round": 3, "said": {"kind": "assign", "code": "SM-1027", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T22", "model": "haiku 5.5", "round": 1, "said": {"kind": "assign", "code": "SM-1050", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T22", "model": "haiku 5.5", "round": 2, "said": {"kind": "assign", "code": "SM-1050", "depot": null, "status": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T22", "model": "haiku 5.5", "round": 3, "said": {"kind": "assign", "code": "SM-1050", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T24", "model": "haiku 5.5", "round": 1, "said": {"kind": "plan", "code": "SM-1024", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T24", "model": "haiku 5.5", "round": 2, "said": {"kind": "plan", "code": "SM-1024", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T24", "model": "haiku 5.5", "round": 3, "said": {"kind": "plan", "code": "SM-1024", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T26", "model": "haiku 5.5", "round": 1, "said": {"kind": "plan", "code": "SM-1018", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T26", "model": "haiku 5.5", "round": 2, "said": {"kind": "plan", "code": "SM-1018", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T26", "model": "haiku 5.5", "round": 3, "said": {"kind": "plan", "code": "SM-1018", "depot": null, "status": null, "day": "2026-12-24", "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T28", "model": "haiku 5.5", "round": 1, "said": {"kind": "plan", "code": "SM-1020", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": "morning", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T28", "model": "haiku 5.5", "round": 2, "said": {"kind": "plan", "code": "SM-1020", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": "morning", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T28", "model": "haiku 5.5", "round": 3, "said": {"kind": "plan", "code": "SM-1020", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": "morning", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T30", "model": "haiku 5.5", "round": 1, "said": {"kind": "plan", "code": "SM-1032", "depot": null, "status": null, "day": "2026-12-24", "slot": "afternoon", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T30", "model": "haiku 5.5", "round": 2, "said": {"kind": "plan", "code": "SM-1032", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": "afternoon", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T30", "model": "haiku 5.5", "round": 3, "said": {"kind": "plan", "code": "SM-1032", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": "afternoon", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T32", "model": "haiku 5.5", "round": 1, "said": {"kind": "plan", "code": "SM-1037", "depot": null, "status": null, "min_days_late": null, "day": "last", "slot": "morning", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T32", "model": "haiku 5.5", "round": 2, "said": {"kind": "plan", "code": "SM-1037", "depot": null, "status": null, "min_days_late": null, "day": "last", "slot": "morning", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T32", "model": "haiku 5.5", "round": 3, "said": {"kind": "plan", "code": "SM-1037", "depot": null, "status": null, "min_days_late": null, "day": "last", "slot": "morning", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T33", "model": "haiku 5.5", "round": 1, "said": {"kind": "refund", "code": "SM-1006", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T33", "model": "haiku 5.5", "round": 2, "said": {"kind": "refund", "code": "SM-1006", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T33", "model": "haiku 5.5", "round": 3, "said": {"kind": "refund", "code": "SM-1006", "depot": null, "status": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T35", "model": "haiku 5.5", "round": 1, "said": {"kind": "refund", "code": "SM-1028", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T35", "model": "haiku 5.5", "round": 2, "said": {"kind": "refund", "code": "SM-1028", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T35", "model": "haiku 5.5", "round": 3, "said": {"kind": "refund", "code": "SM-1028", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T36", "model": "haiku 5.5", "round": 1, "said": {"kind": "refund", "code": "SM-1031", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T36", "model": "haiku 5.5", "round": 2, "said": {"kind": "refund", "code": "SM-1031", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T36", "model": "haiku 5.5", "round": 3, "said": {"kind": "refund", "code": "SM-1031", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T38", "model": "haiku 5.5", "round": 1, "said": {"kind": "refund", "code": "SM-1046", "depot": null, "status": "lost", "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "goods", "text": null}}
+{"way": "workflow", "task": "T38", "model": "haiku 5.5", "round": 2, "said": {"kind": "refund", "code": "SM-1046", "depot": null, "status": "lost", "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T38", "model": "haiku 5.5", "round": 3, "said": {"kind": "refund", "code": "SM-1046", "depot": null, "status": "lost", "wants": "fee", "day": null, "slot": null, "not_driver": null, "text": null}}
+{"way": "workflow", "task": "T39", "model": "haiku 5.5", "round": 1, "said": {"kind": "refund", "code": "SM-1053", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T39", "model": "haiku 5.5", "round": 2, "said": {"kind": "refund", "code": "SM-1053", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T39", "model": "haiku 5.5", "round": 3, "said": {"kind": "refund", "code": "SM-1053", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T41", "model": "haiku 5.5", "round": 1, "said": {"kind": "message", "code": "SM-1087", "text": "Kính chào quý khách, đơn hàng mã SM-1087 của quý khách hiện đang trên xe giao hàng. Chúng tôi xin lỗi vì sự chậm trễ này và chân thành cảm ơn quý khách đã kiên nhẫn chờ đợi."}}
+{"way": "workflow", "task": "T41", "model": "haiku 5.5", "round": 2, "said": {"kind": "message", "code": "SM-1087", "depot": null, "status": "on_truck", "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": "Chào quý khách, đơn hàng SM-1087 của quý khách hiện đang trên xe giao hàng. Chúng tôi rất xin lỗi vì sự chậm trễ này và cảm ơn quý khách đã kiên nhẫn chờ đợi."}}
+{"way": "workflow", "task": "T41", "model": "haiku 5.5", "round": 3, "said": {"kind": "message", "code": "SM-1087", "depot": null, "status": "on_truck", "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": "Kính chào quý khách, đơn hàng SM-1087 của quý khách hiện đang trên xe giao hàng và sẽ sớm được giao đến quý khách. Chúng tôi chân thành xin lỗi vì sự chậm trễ này và cảm ơn quý khách đã kiên nhẫn chờ đợi."}}
+{"way": "workflow", "task": "T43", "model": "haiku 5.5", "round": 1, "said": {"kind": "message", "code": "SM-1041", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": "Chào anh/chị, đơn hàng SM-1041 của anh/chị hiện vẫn đang ở kho. Bên em sẽ báo lại cho anh/chị vào ngày mai. Xin cảm ơn anh/chị đã thông cảm."}}
+{"way": "workflow", "task": "T43", "model": "haiku 5.5", "round": 2, "said": {"kind": "message", "code": "SM-1041", "depot": null, "status": "waiting", "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": "Kính chào quý khách, đơn hàng SM-1041 hiện vẫn đang ở kho của chúng tôi. Ngày mai chúng tôi sẽ thông báo lại tình trạng và thời gian giao cho quý khách. Chúng tôi xin lỗi vì sự chậm trễ này và cảm ơn quý khách đã kiên nhẫn chờ đợi."}}
+{"way": "workflow", "task": "T43", "model": "haiku 5.5", "round": 3, "said": {"kind": "message", "code": "SM-1041", "depot": null, "status": null, "day": null, "text": "Kính chào Quý khách, đơn hàng SM-1041 hiện vẫn đang được lưu tại kho. Chúng tôi sẽ thông báo lại cho Quý khách vào ngày mai. Xin cảm ơn Quý khách đã thông cảm và kiên nhẫn chờ đợi."}}
+{"way": "workflow", "task": "T45", "model": "haiku 5.5", "round": 1, "said": {"kind": "message", "code": "SM-1060", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": "Kính gửi Quý khách,\n\nChúng tôi xin lỗi vì đơn hàng SM-1060 của Quý khách giao chậm trễ. Chúng tôi sẽ giao lại đơn hàng vào sáng ngày mai, 24/12/2026.\n\nĐồng thời, theo quy định, chúng tôi đề nghị hoàn lại cước vận chuyển cho Quý khách do sự chậm trễ này.\n\nRất mong Quý khách thông cảm cho sự bất tiện. Trân trọng cảm ơn Quý khách đã tin dùng dịch vụ."}}
+{"way": "workflow", "task": "T45", "model": "haiku 5.5", "round": 2, "said": {"kind": "message", "code": "SM-1060", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": "Kính chào Quý khách,\n\nChúng tôi thành thật xin lỗi vì đơn hàng SM-1060 của Quý khách đã giao trễ hơn dự kiến. Chúng tôi hiểu sự bất tiện này gây ra cho Quý khách.\n\nChúng tôi xin hẹn giao lại đơn hàng vào sáng mai. Đồng thời, theo quy định hiện hành, chúng tôi sẽ đề nghị hoàn lại cước phí vận chuyển cho Quý khách.\n\nRất mong Quý khách thông cảm và tiếp tục tin tưởng dịch vụ của chúng tôi. Nếu cần hỗ trợ thêm, Quý khách vui lòng phản hồi lại tin nhắn này.\n\nTrân trọng."}}
+{"way": "workflow", "task": "T45", "model": "haiku 5.5", "round": 3, "said": {"kind": "other", "code": "SM-1060", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T47", "model": "haiku 5.5", "round": 1, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T47", "model": "haiku 5.5", "round": 2, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T47", "model": "haiku 5.5", "round": 3, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T48", "model": "haiku 5.5", "round": 1, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T48", "model": "haiku 5.5", "round": 2, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T48", "model": "haiku 5.5", "round": 3, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T50", "model": "haiku 5.5", "round": 1, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T50", "model": "haiku 5.5", "round": 2, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T50", "model": "haiku 5.5", "round": 3, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T51", "model": "haiku 5.5", "round": 1, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T51", "model": "haiku 5.5", "round": 2, "said": {"kind": "other", "code": "SM-1064", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T51", "model": "haiku 5.5", "round": 3, "said": {"kind": "other", "code": "SM-1064", "depot": null, "status": "lost", "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T53", "model": "haiku 5.5", "round": 1, "said": {"kind": "plan", "code": "SM-1009", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T53", "model": "haiku 5.5", "round": 2, "said": {"kind": "plan", "code": "SM-1009", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T53", "model": "haiku 5.5", "round": 3, "said": {"kind": "plan", "code": "SM-1009", "depot": null, "status": null, "min_days_late": null, "day": "2026-12-24", "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T55", "model": "haiku 5.5", "round": 1, "said": {"kind": "refund", "code": "SM-1067", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T55", "model": "haiku 5.5", "round": 2, "said": {"kind": "refund", "code": "SM-1067", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T55", "model": "haiku 5.5", "round": 3, "said": {"kind": "refund", "code": "SM-1067", "depot": null, "status": null, "day": null, "slot": null, "not_driver": null, "wants": "fee", "text": null}}
+{"way": "workflow", "task": "T57", "model": "haiku 5.5", "round": 1, "said": {"kind": "assign", "code": "SM-1007", "depot": null, "status": null, "day": "2026-12-23", "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T57", "model": "haiku 5.5", "round": 2, "said": {"kind": "assign", "code": "SM-1007", "depot": null, "status": null, "not_driver": null}}
+{"way": "workflow", "task": "T57", "model": "haiku 5.5", "round": 3, "said": {"kind": "assign", "code": "SM-1007", "depot": null, "status": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T58", "model": "haiku 5.5", "round": 1, "said": {"kind": "refund", "code": "SM-1008", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "goods", "text": null}}
+{"way": "workflow", "task": "T58", "model": "haiku 5.5", "round": 2, "said": {"kind": "refund", "code": "SM-1008", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "goods", "text": null}}
+{"way": "workflow", "task": "T58", "model": "haiku 5.5", "round": 3, "said": {"kind": "refund", "code": "SM-1008", "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": "goods", "text": null}}
+{"way": "workflow", "task": "T60", "model": "haiku 5.5", "round": 1, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T60", "model": "haiku 5.5", "round": 2, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}
+{"way": "workflow", "task": "T60", "model": "haiku 5.5", "round": 3, "said": {"kind": "other", "code": null, "depot": null, "status": null, "min_days_late": null, "day": null, "slot": null, "not_driver": null, "wants": null, "text": null}}

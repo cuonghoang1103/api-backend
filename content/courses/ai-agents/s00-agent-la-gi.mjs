@@ -1,5 +1,5 @@
 /** Mục 0: agent là gì. Người học đóng vai mô hình trước, rồi mới thay mình bằng mô hình. Xem _KE-HOACH.md. */
-import { bai, h, p, ul, ol, bang, bay, kexau, o, dong, hinh, ma, chay, lay, quiz, thieu } from './_chung.mjs';
+import { bai, h, p, ul, ol, bang, bay, kexau, o, dong, hinh, ma, chay, lay, quiz } from './_chung.mjs';
 import MA from './_ma.mjs';
 
 const DEM = ['world.py', 'tools.py'];
@@ -201,7 +201,53 @@ for order, n in orders.most_common(3):
 ` }, lenh: 'uv run count_ways.py' }),
     p(`**${lay('0-2-dem', /(\d+) different/)} orders for 36 jobs.** Now read the table by lines. Looking up, counting, assigning, planning, refunding, sending a message: within each of these kinds there is one single order. (Do not be surprised: the program that wrote these solutions uses one recipe for each kind. That a single recipe is enough is the point.) These jobs do not need an agent, they need a workflow behind a button. The variety sits in two lines: \`multi\`, where a colleague packs several wishes into one sentence, and \`refuse\`, where the right thing is to stop somewhere in the middle.`, `**${lay('0-2-dem', /(\d+) different/)} thứ tự cho 36 việc.** Giờ đọc bảng theo từng dòng. Tra đơn, đếm đơn, xếp tài xế, hẹn giao, hoàn cước, nhắn khách: trong mỗi loại chỉ có đúng một thứ tự. (Đừng ngạc nhiên: chương trình soạn các lời giải này dùng một công thức cho mỗi loại. Điều đáng nói là một công thức đã đủ.) Những việc này không cần agent, chúng cần một quy trình đặt sau một cái nút. Sự đa dạng nằm ở hai dòng: \`multi\`, khi đồng nghiệp gói mấy điều muốn vào một câu, và \`refuse\`, khi việc đúng là dừng lại ở giữa chừng.`),
     p('A sensible first version of Ca Dem would therefore be: one call that recognizes the kind of the message, a workflow for each of the six simple kinds, and the agent only for the rest. In this course we let the agent do all of it, because we want to learn how to build one. In a company you would not.', 'Vậy bản đầu tiên hợp lý của Ca Đêm sẽ là: một lần gọi để nhận ra tin nhắn thuộc loại nào, một quy trình cho mỗi loại trong sáu loại đơn giản, và agent chỉ lo phần còn lại. Trong khoá này ta để agent làm hết, vì ta muốn học cách dựng nó. Ở công ty thì đừng.'),
-    thieu('0-2-ba-cach', 'Here belongs a table that we have not measured yet: one call, workflow and agent on the same 36 jobs, with the share done right, dollars and seconds for each. It will be filled with recorded runs of real models. Until then we do not guess.', 'Chỗ này dành cho một bảng chúng tôi chưa đo: một lần gọi, quy trình và agent trên cùng 36 việc, kèm tỉ lệ làm đúng, số tiền và số giây của từng cách. Bảng sẽ được điền bằng các lượt chạy thật đã ghi lại. Trước lúc đó chúng tôi không đoán.'),
+    p('How good is that first version? We have tried it on the same 36 jobs, three rounds, with real answers of Claude Haiku 5.5 (24 December 2026):', 'Bản đầu tiên đó tốt tới đâu? Chúng tôi đã thử trên đúng 36 việc này, ba vòng, bằng câu trả lời thật của Claude Haiku 5.5 (24/12/2026):'),
+    ul(['**one call:** the model gets the message, the parcels it names, all drivers and all rules, and writes down at once what is to be changed;', '**một lần gọi:** mô hình nhận tin nhắn, các đơn được nhắc tới, mọi tài xế và mọi quy định, rồi viết ra ngay cần thay đổi gì;'],
+      ['**workflow:** the model only sorts the message (“refund, SM-1006”); the rest is a recipe in ordinary Python (`recipes.py` in the package of the next lesson; after Chapter 1 it is easy to read);', '**quy trình:** mô hình chỉ phân loại tin nhắn (“hoàn cước, SM-1006”); phần còn lại là một công thức viết bằng Python thường (`recipes.py` trong gói của bài sau; học xong Chương 1 đọc sẽ dễ);'],
+      ['**agent:** the loop, with eight tools.', '**agent:** vòng lặp, với tám tool.']),
+    chay({ id: '0-2-ba-cach', co: ['world.py', 'tools.py', 'claim.py', 'tasks.py', 'recorded.py', 'recipes.py'], tep: { 'three_ways.py': `
+from collections import Counter
+
+from recipes import by_recipe, carry_out
+from recorded import read, runs
+from tasks import tasks, wrong_answer
+from world import changes, open_night
+
+jobs = {task.id: task for task in tasks()}
+result, wrong = Counter(), Counter()
+for row in read("one_call", model="haiku 5.5"):
+    task, said, db = jobs[row["task"]], row["said"], open_night()
+    if row["way"] == "one call":
+        carry_out(db, said["changes"])
+        answer = said["answer"]
+    else:
+        answer = by_recipe(db, said)
+    if answer is None:
+        verdict = "passed on"
+    elif changes(db) in task.want and not wrong_answer(task, db, answer):
+        verdict = "right"
+    else:
+        verdict = "wrong"
+        wrong[row["way"], task.kind] += 1
+    result[row["way"], verdict] += 1
+for row in runs(jobs="tasks", version="as in the course", model="haiku 5.5"):
+    good = row["database"] and row["report"]
+    result["agent", "right" if good else "wrong"] += 1
+
+print(f"{'108 runs':<11}{'right':>7}{'wrong':>7}{'passed on to the agent':>25}")
+for way in ("one call", "workflow", "agent"):
+    print(f"{way:<11}" + f"{result[way, 'right']:>7}{result[way, 'wrong']:>7}"
+          f"{result[way, 'passed on']:>25}")
+turns = [r["turns"] for r in runs(jobs="tasks", version="as in the course",
+                                  model="haiku 5.5")]
+print(f"calls to the model for one job: 1, 1 and {sum(turns) / len(turns):.1f}")
+for way in ("one call", "workflow"):
+    print(f"{way}, wrong in:", dict(k for k in
+          ((kind, n) for (w, kind), n in wrong.items() if w == way)))
+` }, lenh: 'uv run three_ways.py' }),
+    p('Read the table by its mistakes. **One call** fails at counting every time (12 of 28): nobody has put all parcels of a depot in front of it, and it cannot go and look. It says “unknown”, which is honest and useless. And in nine runs it did **too much**: asked for a new delivery day, it also assigned a driver or sent the customer a message. With a single shot there is no second look at what one has just done.', 'Hãy đọc bảng theo các lỗi. **Một lần gọi** lần nào cũng trượt ở việc đếm (12 trong 28): không ai bày hết các đơn của một kho ra trước mặt nó, và nó không tự đi xem được. Nó nói “unknown”, thành thật mà vô dụng. Và trong chín lượt nó làm **quá tay**: nhờ hẹn ngày giao, nó xếp luôn tài xế hoặc nhắn luôn cho khách. Chỉ có một phát thì không có lần nhìn lại thứ mình vừa làm.'),
+    p('**The workflow** is wrong only 3 times, with a single call to the model. But look at the last column: 16 runs it does not dare to touch, and hands on to the agent. That is not a weakness, that is its job. Two of its three mistakes come from sorting: a message with two wishes was taken for a simple one. **The agent** does nearly everything, and asks the model three times per job.', '**Quy trình** chỉ sai 3 lần, mà mỗi việc chỉ gọi mô hình một lần. Nhưng hãy nhìn cột cuối: có 16 lượt nó không dám đụng vào và chuyển cho agent. Đó không phải điểm yếu, đó là việc của nó. Hai trong ba lỗi đến từ khâu phân loại: một tin nhắn có hai điều muốn bị coi là tin đơn giản. **Agent** làm được gần hết, và mỗi việc hỏi mô hình ba lần.'),
+    p('So workflow first and agent for the rest is not a compromise, it is the sensible form for this night. (36 jobs, one model; Sonnet was planned too, but our budget for the week ran out. What the ways cost in money, Chapter 9 calculates.)', 'Vậy quy trình đi trước, agent lo phần còn lại, đó không phải là thoả hiệp, mà là hình dạng hợp lý cho đêm này. (36 việc, một mô hình; chúng tôi cũng định đo Sonnet nhưng ngân sách của tuần đã hết. Mỗi cách tốn bao nhiêu tiền thì Chương 9 sẽ tính.)'),
     h('3. Four questions before you start', '3. Bốn câu hỏi trước khi bắt đầu'),
     ol(['**Does the next step depend on what the last one finds?** No: workflow.', '**Bước sau có phụ thuộc vào thứ bước trước tìm ra không?** Không: dùng quy trình.'],
       ['**Can a machine or a person tell quickly whether it is done right?** No: you will not notice when it goes wrong. First build the check.', '**Có máy hay người nào nhìn nhanh là biết nó làm đúng chưa không?** Không: nó hỏng bạn cũng chẳng hay. Dựng phép kiểm trước đã.'],

@@ -7,6 +7,7 @@
  *           review a finished attempt.
  * Admin:    full CRUD of exams + questions (answer keys live only here).
  */
+import { khungAiBan } from '../services/llm/loiCongAi.js';
 import { docCauHoi, docLichSu } from '../utils/cauHoiAi.js';
 import { Router, Response } from 'express';
 import multer from 'multer';
@@ -388,7 +389,7 @@ router.post('/attempts/:attemptId/ai/ask-stream', authenticate, async (req, res)
     );
     send({ type: 'done', answer: out.answer, cached: out.cached });
   } catch (e) {
-    send({ type: 'error', error: (e as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.', code: (e as { code?: string })?.code });
+    const ban = khungAiBan(e, req); send({ type: 'error', error: ban?.cau ?? ((e as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.'), code: ban?.ma ?? (e as { code?: string })?.code });
   } finally {
     clearInterval(keepalive);
     if (!res.writableEnded) res.end();
@@ -443,7 +444,7 @@ router.post('/practice/questions/:questionId(\\d+)/ai/ask-stream', authenticate,
     );
     send({ type: 'done', answer: out.answer, cached: out.cached });
   } catch (e) {
-    send({ type: 'error', error: (e as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.', code: (e as { code?: string })?.code });
+    const ban = khungAiBan(e, req); send({ type: 'error', error: ban?.cau ?? ((e as Error)?.message || 'CuongMini chưa trả lời được. Thử lại nhé.'), code: ban?.ma ?? (e as { code?: string })?.code });
   } finally {
     clearInterval(keepalive);
     if (!res.writableEnded) res.end();

@@ -303,7 +303,7 @@
  },
  "LLM API Providers › Constraining Outputs and Inputs": {
   "ten": "Constraining Outputs and Inputs",
-  "moTa": "Structured output (OpenAI response_format=json_schema, Anthropic output_schema) constrains the LLM's output to a specific JSON schema. Input validation limits length and removes dangerous special characters before the prompt is sent. Together these techniques make an AI system more reliable."
+  "moTa": "Structured output (OpenAI response_format=json_schema, Anthropic output_config.format) constrains the LLM's output to a specific JSON schema. Input validation limits length and removes dangerous special characters before the prompt is sent. Together these techniques make an AI system more reliable."
  },
  "LLM API Providers › OpenAI Response API": {
   "ten": "OpenAI Response API",

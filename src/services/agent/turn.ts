@@ -54,7 +54,7 @@ import { MAX_VIET_TIEP, gopVietTiep } from './vietTiep.js';
 import { chuPdfKhongDoc, sangAnthropic, stopSangFinish, toolSangAnthropic } from './anthropic.js';
 import {
   anTenThat, baoCongHong, cauDoiCong, congDangHong, hangSo, laDefault, laLoiCongHong, laLoiGwaiHong, modelapiGoiDuoc,
-  timModel, tuongDuongCho, mucGocCua, type MucModel, dungChoNhom, tenModelNhom, MA_DEFAULT, mucChoNhom,
+  timModel, tuongDuongCho, mucGocCua, mucTheoId, MA_SOLID, gwaiChayDuoc, type MucModel, dungChoNhom, tenModelNhom, MA_DEFAULT, mucChoNhom,
 } from './bangModel.js';
 import { loiHetTranModel, xemTranModel } from './tranModel.js';
 import { type HangChinhHang } from './anthropicChinhHang/cauHinh.js';
@@ -84,6 +84,8 @@ import { ghiNhoLuotDaBo, goiTomTatBangModel } from './tomTatLuotCu.js';
 import { khoiMucLucMcp, parseCapabilities, parseMucLucMcp, parseToolMcp, toolByName, toolsForGateway, type AgentCapability, type ToolMcpNgoai } from './tools.js';
 import { logger } from '../../utils/logger.js';
 import { prisma } from '../../config/database.js';
+import { vietLaiMienPhi } from './soatMienPhi.js';
+import { CAU_BO_PHAN_LECH, CAU_GHI_CHU_TEN, SoatChu, chungCuCuaViec, lechTen, vietLaiPhanLech } from './soatLoiKet.js';
 
 // ─── Trần ──────────────────────────────────────────────────────────
 //
@@ -1304,13 +1306,14 @@ export async function runAgentTurn(
     if (soLanDoi >= 2) return false;
     /* Free: không có đường lùi tốn tiền. Còn lại ⇒ bản sao gwai / model free tương đương ở cổng kia (Classic ⇒ Solid). */
     if (laFree) return false;
-    let dich = tuongDuongCho(muc);
+    const coGwai = gwaiChayDuoc();
+    let dich = tuongDuongCho(muc, coGwai);
     while (dich && !daChayTrongLuot.has(dich.id)) {
       daChayTrongLuot.add(dich.id);
       const chan = await chuyenSang(dich);
       if (!chan) { soLanDoi += 1; return true; }
       if (chan.loai !== 'cong') return false;
-      dich = tuongDuongCho(dich);
+      dich = tuongDuongCho(dich, coGwai);
     }
     return false;
   };
@@ -1518,7 +1521,9 @@ export async function runAgentTurn(
 
       /* Đợt 8A: lọc khối `<goi-y>` khỏi luồng chữ — một bộ lọc mới cho MỖI lời gọi cổng. */
       let locGoiY = new LocLuongGoiY();
-      const goiMotLan = () => { locGoiY = new LocLuongGoiY(); return (ep.label === 'cong-agent' ? goiCongCoLuoiDo : goiCong)({
+      /* 24/12/2026: model người dùng chọn GIỮ NGUYÊN; riêng chữ hiện ra được so tên gói, tên biến với tệp (`soatLoiKet.ts`). Chỉ cần ở gwai. */
+      let soat = new SoatChu(null); const nhaChu = (t: string) => { const ra = t && soat.day(t); if (ra) emit({ type: 'text', delta: ra }); };
+      const goiMotLan = () => { locGoiY = new LocLuongGoiY(); soat = new SoatChu(ep.label === 'cong-agent' ? chungCuCuaViec([...messagesGoc, ...append]) : null); return (ep.label === 'cong-agent' ? goiCongCoLuoiDo : goiCong)({
         url: chatUrlOf(ep),
         maxTokens: maxRa(),
         ...(ep.giaoThuc !== 'anthropic' && ep.label !== 'cong-agent' ? { reasoningEffort: effortGpt(input.mucNoLuc) } : {}),
@@ -1537,7 +1542,7 @@ export async function runAgentTurn(
         messages: guiDi,
         tools,
         signal,
-        onText: (delta) => { const ra = locGoiY.day(delta); if (ra) emit({ type: 'text', delta: ra }); },
+        onText: (delta) => nhaChu(locGoiY.day(delta)),
       }); };
       let ketQua: Awaited<ReturnType<typeof goiMotLan>>;
       try {
@@ -1598,7 +1603,7 @@ export async function runAgentTurn(
 
       ghiPhucVu('agent_code', ep.label === 'cong-agent' ? 'gwai' : ep.label === NHAN_CONG_ANTHROPIC ? 'chinh-hang' : ep.local ? 'may-nha' : 'modelapi', model);
       uocLuongDangBay = 0;
-      { const du = locGoiY.xong(); if (du) emit({ type: 'text', delta: du }); }
+      nhaChu(locGoiY.xong());
       inTong += ketQua.inputTokens;
       outTong += ketQua.outputTokens;
       if (ketQua.inputTokens > 0) inCuoi = ketQua.inputTokens;
@@ -1619,8 +1624,24 @@ export async function runAgentTurn(
 
       /* Đợt 8A: khối `<goi-y>` không vào hội thoại — chỉ đi trong khung `done` (`goiY`). */
       const tachGy = tachGoiY(catRacCong(ketQua.text));
-      const noiDung = tachGy.chu;
+      let noiDung = tachGy.chu;
       const calls = ketQua.toolCalls;
+      const { giu, lech } = soat.xong();
+      if (giu && !lech) emit({ type: 'text', delta: giu });
+      else if (giu) {
+        /* Câu dẫn trước lời gọi tool thì bỏ phần lệch (việc nằm ở tool, không ở câu dẫn); lời kết thì viết lại. */
+        let thay = '';
+        if (!calls.length) {
+          emit({ type: 'server_tool', name: 'soat_ten', summary: 'đối chiếu tên gói, tên biến với tệp' });
+          const solid = mucTheoId(MA_SOLID); // cùng luật tiền với mọi lượt chạy model đó: đã hết trần của nó thì thôi. Free đi đường riêng, trần riêng (`soatMienPhi.ts`)
+          const duoc = !laFree && !!solid && (input.nhom || input.taiTro ? true : !(await xemTranModel(input.userId, mucGocCua(solid))).het);
+          const phan = { daNha: soat.daNha, giu, cc: chungCuCuaViec([...messagesGoc, ...append]), signal };
+          const ban = duoc ? await vietLaiPhanLech(phan) : null;
+          if (ban) doanDaChot.push({ model: ban.model, inTong: ban.vao, outTong: ban.ra, cacheDoc: 0, costUsd: ban.usd });
+          thay = laFree ? await vietLaiMienPhi({ userId: input.userId, ...phan }) ?? `${giu.trimEnd()}\n\n${CAU_GHI_CHU_TEN}` : ban?.chu ?? `${soat.daNha.trim() ? '\n\n' : ''}${CAU_BO_PHAN_LECH}`; emit({ type: 'text', delta: thay });
+        }
+        noiDung = (soat.daNha + thay).trimEnd();
+      }
       const finishReason = ketQua.finishReason;
 
       /* SERVER TOOL của Anthropic dừng giữa chừng (`pause_turn`) ⇒ gửi lại
@@ -1675,7 +1696,7 @@ export async function runAgentTurn(
         if (viTriPrefill >= 0) append[viTriPrefill] = { role: 'assistant', content: gop };
         else append.push({ role: 'assistant', content: gop, ...goc });
         thanhCong = true;
-        if (!laPhu && tachGy.goiY.length) goiYLuot = tachGy.goiY;
+        if (!laPhu && tachGy.goiY.length) { const cc = ep.label === 'cong-agent' ? chungCuCuaViec([...messagesGoc, ...append]) : null; goiYLuot = tachGy.goiY.filter((g) => !cc || !lechTen(g, cc)); }
         emit(khungXong('end'));
         return;
       }

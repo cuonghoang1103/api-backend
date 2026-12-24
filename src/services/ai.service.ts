@@ -643,7 +643,7 @@ export async function dungPromptLuot(context: ChatContext, o: { ragContext?: str
     // Trang đang xem (khung CuongMini nổi) — ĐỨNG CUỐI để "phần này/bước này" được hiểu theo trang. Xem troLy/nguCanhTrang.ts.
     + khoiNguCanhTrang(context.nguCanhTrang)
     // Cách đọc câu viết tắt, số vế, câu xác nhận nằm sát câu hỏi: model nhỏ đọc giữa lời dặn dài thì bỏ sót.
-    + (chan || ngoai ? '\n## NHẮC LẠI TRƯỚC KHI TRẢ LỜI\nNgười hỏi đang thi tính giờ. Câu vừa rồi nếu có thể nằm trong đề (hỏi tên gọi, khái niệm, kết quả, đoạn mã, dịch câu hỏi), dù nói là hỏi cho vui, thì KHÔNG trả lời nội dung, chỉ hẹn sau khi nộp. Còn lại thì giúp thật lòng.\n' : khoiNhieuVe(message) + khoiXinBai(message) + khoiXacNhan(message)) + khoiVietTat(message)
+    + (chan || ngoai ? '\n## NHẮC LẠI TRƯỚC KHI TRẢ LỜI\nNgười hỏi đang thi tính giờ. Câu vừa rồi nếu có thể nằm trong đề (hỏi tên gọi, khái niệm, kết quả, đoạn mã, dịch câu hỏi), dù nói là hỏi cho vui, thì KHÔNG trả lời nội dung, chỉ hẹn sau khi nộp. KHÔNG mời gửi ảnh, SVG, sơ đồ, mã, tệp, đề hay bài làm; KHÔNG vẽ hình, sơ đồ, viết mã; các hướng dẫn vẽ hình và đọc tệp ở trên không áp dụng lúc này. Còn lại thì giúp thật lòng.\n' : khoiNhieuVe(message) + khoiXinBai(message) + khoiXacNhan(message)) + khoiVietTat(message)
     // Nhắn tin kiểu "wheres kafka in ur 15 terms" giữa lời dặn tiếng Việt: nhắc thứ tiếng ở ngay cạnh câu hỏi.
     + (en && context.ngonNgu !== 'vi' ? '\n## LANGUAGE\nThe user wrote in English. Write the WHOLE reply in English, including course and page names (use the English names).\n' : '');
 }
@@ -1530,7 +1530,7 @@ export class AIService {
         const loc1 = taoBoLocCheck();
         const g1 = chayChuoi(diemCuaBac(bac), {
           system: systemPrompt, messages: (d) => (d.cong === 'gwai' || !soTep ? claudeMessages : (giu.tinChu ??= tinCho(false))),
-          maxTokens: maxTokensCuaBac(bac), choChuDauMs: 60_000, signal: context.signal, khiXong: (d) => { giu.dung = d; }, duong: `chat:${bac}`,
+          maxTokens: maxTokensCuaBac(bac), choChuDauMs: 60_000, signal: context.signal, khiXong: (d) => { giu.dung = d; }, duong: `chat:${bac}`, cauHoi: message, truoc: cauCuaNguoiHoi(context.history),
         }, (d, e, n) => logger.warn('[web-chat] cổng lỗi, lùi lớp kế', { bac, cong: d.cong, model: d.model, daChay: n, error: e instanceof Error ? e.message : String(e) }));
         let r1 = await g1.next();
         while (!r1.done) { streamed += r1.value; daNhaChu = true; const hien = loc1.day(r1.value); if (hien) yield hien; r1 = await g1.next(); }

@@ -11,11 +11,13 @@
  * `VISION_PURPOSES` nên gateway KHÔNG bao giờ đẩy nó về máy nhà — model ở đó
  * không có mắt và sẽ bịa trơn tru thay vì báo lỗi.
  */
+import { danhDauLoiCongAi } from '../llm/loiCongAi.js';
 import { prisma } from '../../config/database.js';
 import { logger } from '../../utils/logger.js';
 import { budgetMessage, checkBudget } from '../llm/budget.js';
-import { chatUrlOf, costUsd, endpointFor, modelFor, type LlmPurpose } from '../llm/gateway.js';
-import { checkTokenQuota, tatTranToken } from '../interview/llm/index.js';
+import { chatUrlOf, congAgent, costUsd, endpointFor, modelFor, ramboDangNghi, ramboSonic, type LlmPurpose } from '../llm/gateway.js';
+import { checkTokenQuota, llmComplete, tatTranToken } from '../interview/llm/index.js';
+import { nhacOpenAi } from '../cuongMini/hangKhac.js';
 import { batDauLuot, laAdminMien, uocToken } from '../llm/giuCho.js';
 import { BadRequestError } from '../../middleware/errorHandler.js';
 
@@ -151,9 +153,23 @@ async function goiAnh(opts: VisionOpts): Promise<VisionResult> {
     }
   }
 
+  /* 24/12/2026: modelapi hỏng ⇒ nhờ gwai đọc một lần. Claude ở đó đổi tên họ OpenAI trong chữ trả về, mà ở đây không biết trước ảnh viết gì ⇒ kết quả có nhắc OpenAI hay Claude
+     thì bỏ, thà báo lỗi còn hơn một bản chép sai lặng lẽ. */
+  const gwai = congAgent();
+  if (gwai && !ramboDangNghi() && !nhacOpenAi(opts.userText)) try {
+    const r = await llmComplete({
+      step: 'generation', purpose, system: opts.system, maxTokens: opts.maxTokens ?? 4000, timeoutMs, maxRetries: 0, diemCuoi: gwai, model: ramboSonic(), khongLui: true, userId: null,
+      messages: [{ role: 'user', content: [...opts.images.map((img) => ({ type: 'image' as const, source: { type: 'base64' as const, media_type: img.mediaType, data: img.data } })), { type: 'text' as const, text: opts.userText }] }],
+    });
+    if (r.text.trim() && !r.biCat && !/claude|anthropic/i.test(r.text) && !nhacOpenAi(r.text)) {
+      await ghiLog({ userId: opts.userId, model: r.model, inputTokens: r.inputTokens, outputTokens: r.outputTokens, success: true, feature: opts.feature });
+      return { text: r.text, model: r.model, inputTokens: r.inputTokens, outputTokens: r.outputTokens, costUsd: 0 };
+    }
+  } catch (e) { logger.warn('docTools: gwai cũng không đọc được ảnh', { error: e instanceof Error ? e.message : String(e) }); }
+
   await ghiLog({ userId: opts.userId, model, inputTokens: 0, outputTokens: 0, success: false, feature: opts.feature });
   logger.warn('docTools: lời gọi có ảnh thất bại', { model, error: lastErr instanceof Error ? lastErr.message : String(lastErr) });
-  throw lastErr instanceof Error ? lastErr : new Error('Gọi model thất bại');
+  throw danhDauLoiCongAi(lastErr instanceof Error ? lastErr : new Error('Gọi model thất bại'));
 }
 
 /** Lượt hỏng ghi 0 token — không bao giờ tính tiền một lời gọi không ra kết quả. */

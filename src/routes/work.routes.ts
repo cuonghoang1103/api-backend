@@ -9,6 +9,7 @@
  *   - chữ trả về cho người dùng bằng tiếng Anh.
  */
 
+import { khungAiBan } from '../services/llm/loiCongAi.js';
 import { chuTieuDe } from '../utils/chuTuyenTinh.js';
 import type { Prisma } from '@prisma/client';
 import { Router, type Request, type Response } from 'express';
@@ -1190,7 +1191,9 @@ router.post('/projects/:pid/ai/chat/stream', asyncHandler(async (req, res) => {
     const status = e.statusCode ?? 500;
     if (status >= 500 && !(err instanceof AppError)) logger.error('[work] ai/chat/stream lỗi', { pid, err: e.message });
     // Như errorHandler: lỗi lạ 5xx không lộ chi tiết; AppError (502 WORK_AI_BAD_OUTPUT, 503…) giữ câu chữ có chủ ý.
-    send('error', { code: e.code ?? 'INTERNAL_ERROR', message: status >= 500 && !(err instanceof AppError) ? 'Internal Server Error' : (e.message ?? 'The AI could not answer'), status });
+    const ban = khungAiBan(err, req);
+    if (ban) send('error', { code: ban.ma, message: ban.cau, status: ban.status, aiBan: true });
+    else send('error', { code: e.code ?? 'INTERNAL_ERROR', message: status >= 500 && !(err instanceof AppError) ? 'Internal Server Error' : (e.message ?? 'The AI could not answer'), status });
   } finally {
     clearInterval(ping);
     if (!res.writableEnded) res.end();

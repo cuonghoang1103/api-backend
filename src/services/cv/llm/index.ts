@@ -21,6 +21,7 @@
  * the OpenAI-compatible adapter + per-task routing + PII gating the CV module
  * needs, and logs to its own CvLLMCallLog for a clean cost dashboard.
  */
+import { danhDauLoiCongAi } from '../../llm/loiCongAi.js';
 import { prisma } from '../../../config/database.js';
 import { logger } from '../../../utils/logger.js';
 import { budgetMessage, checkBudget } from '../../llm/budget.js';
@@ -38,6 +39,7 @@ import {
   type LlmEndpoint,
   type LlmPurpose,
 } from '../../llm/gateway.js';
+import { modelChoOpenAi, tinNhacOpenAi } from '../../cuongMini/hangKhac.js';
 
 export interface LLMMessage { role: 'user' | 'assistant'; content: string }
 export interface LLMResult { text: string; inputTokens: number; outputTokens: number; model: string; provider: string }
@@ -269,8 +271,10 @@ async function goiCv(opts: Parameters<typeof cvLlmComplete>[0]): Promise<LLMResu
   // câu hỏi "nhà cung cấp có train trên dữ liệu vào không" biến mất luôn.
   const xin = await xinDiemCuoi(purposeForTask(opts.task));
   let ep = xin.ep;
+  // Bảng model của CV là GPT nên vốn không vào gwai; chỉ phòng khi có người đổi model bằng biến môi trường.
+  const hoOpenAi = !ep.local && tinNhacOpenAi(opts.messages);
   let provider = ep.local ? openAiCompatProvider : congProvider;
-  let model = modelForTask(opts.task, ep);
+  let model = modelForTask(opts.task, ep); if (hoOpenAi && model.startsWith('claude-')) { model = modelChoOpenAi(model); ep = fallbackEndpoint(model); }
 
   try {
     // Cùng cầu dao ngân sách với phần còn lại của web (hai sổ chi phí, một trần).
@@ -333,7 +337,7 @@ async function goiCv(opts: Parameters<typeof cvLlmComplete>[0]): Promise<LLMResu
       error: lastErr instanceof Error ? lastErr.message : String(lastErr),
     });
     await logCall({ userId: opts.userId, documentId: opts.documentId, task: opts.task, provider: provider.name, model, inputTokens: 0, outputTokens: 0, success: false });
-    throw lastErr;
+    throw danhDauLoiCongAi(lastErr);
   } finally {
     xin.tra();
   }

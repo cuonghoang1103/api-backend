@@ -16,6 +16,7 @@
  * The whole module DEGRADES to STATIC when no key / forced / circuit open — so
  * the product works with the AI turned off (see isAiAvailable()).
  */
+import { danhDauLoiCongAi } from '../../llm/loiCongAi.js';
 import { batDauLuot, DaHuyLuot, datCho, laAdminMien, QuaNhieuLuot, uocToken } from '../../llm/giuCho.js';
 import { prisma } from '../../../config/database.js';
 import { logger } from '../../../utils/logger.js';
@@ -25,7 +26,11 @@ import {
   chatUrlOf,
   costUsd as gatewayCostUsd,
   baoRamboHong,
+  congAgent,
+  ramboDangNghi,
+  ramboSonic,
   laLoiKhoaRambo,
+  laLoiKhongBanModel,
   baoRamboOk,
   fallbackEndpoint,
   gatewayConfigured,
@@ -43,6 +48,7 @@ import { CAU_BAO_TRI, MA_LOI_BAO_TRI, chanBoiBaoTri } from '../../agent/cuongMin
 import { toOpenAiContent, type ClaudeContentBlock } from '../../claudeChat.js';
 import { GiuDauCau, laCauLoiTraLoiTuDo } from '../../llm/cauLoiCong.js';
 import { ghiGwaiHong, ghiPhucVu } from '../../llm/soPhucVu.js';
+import { canCuTen, CAU_DUNG_GIUA, GiuTen, LOI_VIET_TIEP, modelChoOpenAi, modelHoOpenAi, noiMau, tenLa, tinNhacOpenAi } from '../../cuongMini/hangKhac.js';
 
 export interface LLMMessage {
   role: 'user' | 'assistant';
@@ -326,7 +332,7 @@ const openAiCompatProvider: LLMProvider = {
         }),
         signal: ctrl.signal,
       });
-      if (!res.ok) throw loiHttp('openai_compat', res.status);
+      if (!res.ok) throw loiHttp('openai_compat', res.status, await res.text().catch(() => ''));
 
       if (useStream) {
         return await readOpenAiStream(res, model, () => {
@@ -854,6 +860,8 @@ export interface LlmCompleteOpts {
    * modelapi).
    */
   diemCuoi?: LlmEndpoint;
+  /** Câu nhắc OpenAI, ChatGPT, GPT ⇒ trả lời bằng model GPT: model Claude ở cả hai cổng đổi tên họ OpenAI trong chữ trả về (`cuongMini/hangKhac.ts`). Bỏ trống ⇒ tự xét tin của người dùng. */
+  hoOpenAi?: boolean;
   model?: string;
   khongLui?: boolean;
   /**
@@ -868,6 +876,16 @@ export interface LlmCompleteOpts {
    * (nơi gọi vẫn phải tự kiểm JSON). Cổng không nhận tham số này ⇒ 400 ⇒ nơi gọi tự gửi lại không kèm.
    */
   dinhDangJson?: Record<string, unknown>;
+}
+
+/** Model Claude nêu tên hãng mà nơi gọi không đưa vào (xem `cuongMini/hangKhac.ts › GiuTen`). Mã `TEN_HANG_LECH`: chuỗi cổng riêng coi như bậc này hỏng, KHÔNG báo cầu dao. */
+class LoiDoiTen extends LLMError { constructor() { super('câu trả lời nêu tên hãng mà người hỏi không nhắc', false, undefined, 'TEN_HANG_LECH'); } }
+/** Chờ chữ đầu của lượt chảy chữ tối đa chừng này rồi sang cổng kia (chỉ khi có cổng kia). GPT có suy luận đo tối đa khoảng 40 giây. */
+const choChuDauMs = (): number => Number(process.env.LLM_CHO_CHU_DAU_MS) || 60_000;
+/** Lỗi thuộc về CỔNG (đổi cổng thì qua), khác lỗi do yêu cầu sai (400, 413…: cổng nào cũng hỏng y vậy). */
+function laLoiCuaCong(e: unknown): boolean {
+  const ma = httpStatusCua(e); if (ma) return ma === 401 || ma === 402 || ma === 403 || ma === 404 || ma === 408 || ma === 409 || ma === 429 || ma >= 500;
+  return !(e instanceof LLMError) || e.retryable;
 }
 
 async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
@@ -907,7 +925,20 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
   // Xem `src/services/llm/hangDoi.ts`.
   const xin = opts.diemCuoi ? { ep: opts.diemCuoi, tra: () => {}, choMs: 0 } : await xinDiemCuoi(purpose);
   let ep = xin.ep;
-  let model = opts.model ?? modelForStep(opts.step, opts.feature, opts.purpose, ep);
+  // Nơi gọi không tự nói thì xét chữ người dùng gửi: việc mới viết sau này cũng được che, khỏi phải nhớ bật.
+  let hoOpenAi = opts.hoOpenAi ?? tinNhacOpenAi(opts.messages);
+  /* Câu trả lời của Claude nêu tên Claude, Anthropic mà nơi gọi không hề đưa tên đó vào: nhiều khả năng là tên OpenAI bị đổi ⇒ model GPT viết lại trước khi hiện. */
+  const canCu = hoOpenAi ? null : canCuTen(opts.system, opts.messages.flatMap((m) => (m.role !== 'user' ? [] : typeof m.content === 'string' ? [m.content] : m.content.flatMap((k) => (k.type === 'text' ? [k.text] : [])))));
+  let tin = opts.messages; let mocNoi = 0; let doiTen = false; let nuaDau = '';
+  const chonModel = (d: LlmEndpoint): string => { const m = opts.model ?? modelForStep(opts.step, opts.feature, opts.purpose, d); return hoOpenAi && !opts.diemCuoi && !d.local ? modelChoOpenAi(m) : m; };
+  let model = chonModel(ep);
+  if (ep.label === 'cong-agent' && !model.startsWith('claude-')) ep = fallbackEndpoint(model); // gwai chỉ có Claude; khoá cùng nhóm với model vừa chọn
+  /**
+   * MODEL KẾ trên modelapi khi model đang gọi hỏng: câu nhắc họ OpenAI không được sang Claude nên lùi trong nhóm GPT; và model mà cổng không bán (503 vĩnh viễn) thì
+   * đổi model chứ gửi lại vô ích. Lượt có ảnh chỉ dùng model đứng đầu, vì model sau chưa được đo là nhìn được ảnh.
+   */
+  const daGoiModel = new Set<string>(); const coAnh = opts.messages.some((m) => Array.isArray(m.content) && m.content.some((k) => k.type === 'image'));
+  const modelKe = (): string | null => (ep.label !== 'cong' || (opts.khongLui && !doiTen) ? null : modelHoOpenAi().slice(0, coAnh ? 1 : undefined).find((m) => m !== model && !daGoiModel.has(m)) ?? null);
   let daGoi = false;
   let chuRa = 0; let daRa = '';
   const onToken = opts.onToken && ((t: string) => { if (!t) return; chuRa += t.length; daRa += t; opts.onToken!(t); });
@@ -939,8 +970,16 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
     }
 
     let daThuLaiRambo = false;
+    /**
+     * HAI CỔNG ĐỠ NHAU (24/12/2026): việc vốn ở modelapi mà cổng đó lỗi, báo quá nhanh hay treo thì sang gwai một lần. Không áp cho việc chạy nền (không ai chờ), nơi
+     * gọi tự đi chuỗi cổng của nó, và chữ người dùng có họ OpenAI (Claude ở đó đổi tên).
+     */
+    let daSangGwai = false; const congBanDau = ep.label;
+    const sangGwaiDuoc = (): boolean => !daSangGwai && congBanDau !== 'cong-agent' && !ep.local && ep.label !== 'cong-agent' && !opts.diemCuoi && !opts.khongLui && !opts.model
+      && !isBackground && uuTienCua(purpose) !== 'nen' && !!congAgent() && !ramboDangNghi() && !hoOpenAi;
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       if (opts.signal?.aborted) throw loiHuy();
+      const cham = new AbortController(); let ten: GiuTen | null = null; let hen: NodeJS.Timeout | undefined; const coChuRoi = () => clearTimeout(hen);
       try {
         // Tuyến Anthropic (`/v1/messages`) KHÔNG tồn tại trên máy nhà —
         // llama.cpp chỉ mở tuyến OpenAI. Ép đúng adapter, nếu không thì đặt
@@ -970,12 +1009,20 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
         daGoi = true;
         // gwai: giữ phần đầu tới khi chắc không phải câu báo lỗi của cổng (HTTP 200 mà nội dung là "hết tiền").
         const laGwai = ep.label === 'cong-agent'; const giuDau = laGwai && onToken ? new GiuDauCau() : null;
-        const result = await provider.complete(model, opts.system, opts.messages, { maxTokens, timeoutMs: opts.timeoutMs, ep, onToken: giuDau ? (t) => onToken!(giuDau.day(t)) : onToken, signal: opts.signal, reasoningEffort: suyLuan, ...(opts.tools?.length && !ep.local ? { tools: opts.tools } : {}), ...(opts.dinhDangJson ? { dinhDangJson: opts.dinhDangJson } : {}) });
+        // Đang chảy chữ mà cổng im quá lâu: bỏ lượt này, sang cổng kia thay vì để người dùng nhìn màn hình trống tới hết giờ.
+        if (onToken && (laGwai ? !opts.khongLui && !ep.local : sangGwaiDuoc() || (hoOpenAi && !!modelKe()))) hen = setTimeout(() => cham.abort(), choChuDauMs());
+        const tinHieu = opts.signal ? AbortSignal.any([opts.signal, cham.signal]) : cham.signal;
+        ten = onToken && model.startsWith('claude-') && !ep.local ? new GiuTen(canCu) : null; const nha = (t: string) => { if (!t) return; if (nuaDau && daRa.length === mocNoi) t = noiMau(nuaDau, t); if (!ten) return onToken!(t); onToken!(ten.day(t)); if (ten.vuong) cham.abort(); };
+        const result = await provider.complete(model, opts.system, tin, { maxTokens, timeoutMs: opts.timeoutMs, ep, onToken: giuDau ? (t) => { coChuRoi(); nha(giuDau.day(t)); } : onToken && ((t) => { coChuRoi(); nha(t); }), signal: tinHieu, reasoningEffort: suyLuan, ...(opts.tools?.length && !ep.local ? { tools: opts.tools } : {}), ...(opts.dinhDangJson ? { dinhDangJson: opts.dinhDangJson } : {}) });
         if (laGwai) {
           if (!result.text.trim() && !result.toolCalls?.length) throw new LLMError('gwai trả lời trống', true);
           if (!result.toolCalls?.length && laCauLoiTraLoiTuDo(result.text)) { const e = new LLMError(`gwai trả câu báo lỗi: ${result.text.trim().slice(0, 100)}`, false); e.thongCong = result.text; throw e; }
-          baoRamboOk(); if (giuDau) onToken!(giuDau.tha());
+          baoRamboOk(); if (giuDau) nha(giuDau.tha());
         }
+        if (ten) onToken!(ten.xong());
+        if (model.startsWith('claude-') && !ep.local && (ten?.vuong || tenLa(result.text, canCu) >= 0)) throw new LoiDoiTen();
+        if (nuaDau) result.text = nuaDau + noiMau(nuaDau, result.text);
+        if (!laGwai && !result.text.trim() && !result.toolCalls?.length && sangGwaiDuoc()) throw new LLMError('cổng trả lời trống', true);
         ghiPhucVu(purpose, laGwai ? 'gwai' : ep.local ? 'may-nha' : 'modelapi', model);
         /* Chạm trần độ dài — ghi WARN để CÒN LẦN RA ĐƯỢC. Trước đây không chỗ
            nào đọc `finish_reason`, nên một câu trả lời cụt giữa chừng trông y
@@ -993,7 +1040,18 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
         // cả web (budget.ts) bị ăn bởi tiền ẢO — dùng nhiều trên rambo có thể cắt AI của cả web vì một khoản không tốn xu.
         await logLlmCall({ userId: opts.userId, sessionId: opts.sessionId, feature: opts.feature, step: opts.step, model, inputTokens: result.inputTokens, outputTokens: result.outputTokens, success: true, purpose, ...(ep.label === 'cong-agent' ? { costUsd: 0, provider: 'rambo' } : {}) }).catch(() => {});
         return result;
-      } catch (e) {
+      } catch (loiGoc) {
+        clearTimeout(hen);
+        if ((loiGoc instanceof LoiDoiTen || (ten as GiuTen | null)?.vuong) && !opts.signal?.aborted) {
+          // Không phải cổng hỏng: không mở cầu dao, không tính là lỗi. Nơi gọi tự đi chuỗi cổng của nó thì báo để nó sang bậc GPT.
+          await logLlmCall({ userId: opts.userId, sessionId: opts.sessionId, feature: opts.feature, step: opts.step, model, inputTokens: uocToken(opts.system, opts.messages, 0), outputTokens: Math.ceil(chuRa / 3), success: true, purpose, ...(ep.label === 'cong-agent' ? { costUsd: 0, provider: 'rambo' } : {}) }).catch(() => {});
+          if (opts.diemCuoi) throw new LoiDoiTen();
+          logger.warn('llm: câu trả lời nêu tên hãng mà người hỏi không nhắc, để model GPT viết', { purpose, feature: opts.feature ?? null, model, daRa: daRa.length });
+          doiTen = true; hoOpenAi = true; model = modelHoOpenAi()[0]!; ep = fallbackEndpoint(model);
+          if (daRa.trim() && !opts.onRestart) { nuaDau = daRa; mocNoi = daRa.length; tin = [...opts.messages, { role: 'assistant', content: daRa }, { role: 'user', content: LOI_VIET_TIEP }]; }
+          attempt--; continue;
+        }
+        const e = cham.signal.aborted && !opts.signal?.aborted ? new LLMError('LLM timeout', true) : loiGoc;
         lastErr = e;
         // Huỷ không phải lỗi của cổng: không thử lại, không mở cầu dao, không báo hỏng.
         if (opts.signal?.aborted) {
@@ -1020,7 +1078,7 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
           xin.tra();                 // trả slot NGAY, đừng giữ chỗ trên một máy đã chết
           xin.tra = () => {};        // `finally` bên dưới không được trả lần hai
           ep = fallbackEndpoint();
-          model = modelForStep(opts.step, opts.feature, opts.purpose, ep);
+          model = chonModel(ep);
           ep = fallbackEndpoint(model); // khoá theo nhóm của model vừa chọn
           // ⚠️ `attempt--` RỒI mới `continue`: `continue` trong vòng `for` VẪN
           // chạy phép tăng, nên nếu không lùi lại thì việc đổi đích tự ăn mất
@@ -1047,7 +1105,7 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
         if (ep.label === 'cong-agent' && opts.khongLui) {
           // Ném THẲNG (không recordFailure): rambo hỏng không có nghĩa "AI của tính năng này hỏng" — nơi gọi còn cổng khác.
           baoRamboHong({ khoaHong, lyDo: loiChu });
-          throw e;
+          throw danhDauLoiCongAi(e);
         }
         if (ep.label === 'cong-agent' && daRa && !opts.onRestart) {
           // Chữ đã tới tay người đọc mà nơi gọi không xoá nháp được ⇒ giữ phần đã có, không viết lại từ đầu bằng model khác.
@@ -1079,9 +1137,26 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
             error: e instanceof Error ? e.message : String(e),
           });
           ep = fallbackEndpoint();
-          model = modelForStep(opts.step, opts.feature, opts.purpose, ep);
+          model = chonModel(ep);
           ep = fallbackEndpoint(model); // khoá phải cùng NHÓM với model lùi, xem fallbackEndpoint
           attempt--; // xem chú thích ở nhánh máy nhà: `continue` vẫn tăng attempt
+          continue;
+        }
+
+        const khongBan = laLoiKhongBanModel(`${loiChu} ${e instanceof LLMError ? e.thongCong ?? '' : ''}`); const ke = (hoOpenAi && laLoiCuaCong(e)) || khongBan ? modelKe() : null;
+        if (ke && !(daRa.length > mocNoi && !opts.onRestart)) {
+          daGoiModel.add(model); logger.warn('llm: model trên modelapi không trả lời được, đổi model', { purpose, tu: model, sang: ke, khongBan, error: loiChu });
+          model = ke; ep = fallbackEndpoint(ke);
+          attempt--; // xem chú thích ở nhánh máy nhà
+          continue;
+        }
+
+        // Chữ đã tới tay người đọc mà nơi gọi không xoá nháp được thì không viết lại bằng model khác.
+        if (sangGwaiDuoc() && !(daRa && !opts.onRestart) && laLoiCuaCong(e)) {
+          daSangGwai = true;
+          logger.warn('llm: modelapi hỏng, lượt này sang gwai', { purpose, feature: opts.feature ?? null, model, error: loiChu });
+          ep = congAgent()!; model = ramboSonic();
+          attempt--; // xem chú thích ở nhánh máy nhà
           continue;
         }
 
@@ -1089,6 +1164,7 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
         if (attempt < maxRetries) await sleep(Math.min(8000, 500 * 2 ** attempt)); // exp backoff
       }
     }
+    if (nuaDau) { const c = ` ${CAU_DUNG_GIUA[/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịọỏốồổỗộớờởỡợụủứừửữự]/i.test(nuaDau) ? 'vi' : 'en']}`; opts.onToken?.(c); return { text: daRa + c, inputTokens: 0, outputTokens: 0, model, thieuKet: true }; }
     recordFailure(opts.feature);
     // Never charge quota for a failed call → log with zero tokens.
     await logLlmCall({ userId: opts.userId, sessionId: opts.sessionId, feature: opts.feature, step: opts.step, model, inputTokens: 0, outputTokens: 0, success: false, purpose }).catch(() => {});
@@ -1101,7 +1177,7 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
       purpose, feature: opts.feature ?? null, model, attempts: maxRetries + 1,
       error: lastErr instanceof Error ? lastErr.message : String(lastErr),
     });
-    throw lastErr;
+    throw danhDauLoiCongAi(lastErr);
   } finally {
     xin.tra();
   }

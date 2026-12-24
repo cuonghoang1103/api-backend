@@ -20,6 +20,7 @@
  * Không ghi khoá ra log.
  */
 
+import { danhDauLoiCongAi } from '../llm/loiCongAi.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { logger } from '../../utils/logger.js';
 import { ghiSoLlm, httpStatusCua, laLoiKhoaCua, llmComplete, type LLMMessage } from '../interview/llm/index.js';
@@ -28,6 +29,7 @@ import {
   congRamboCauHinh, docDsModelRamboDaNho, fallbackEndpoint, modelDuPhongModelapi, ramboDangNghi, ramboSonic, type LlmEndpoint,
 } from '../llm/gateway.js';
 import { laCauLoiCong } from '../llm/cauLoiCong.js';
+import { tinNhacOpenAi } from '../cuongMini/hangKhac.js';
 
 export type BacChamThi = 'rambo' | 'chinh_hang_sonnet' | 'modelapi';
 export type CongChamThi = 'rambo' | 'chinh_hang' | 'modelapi';
@@ -60,6 +62,8 @@ export interface KetQuaChamThi {
 export interface PhuThuocChamThi {
   rambo: () => LlmEndpoint | null;
   ramboDangNghi: () => boolean;
+  /** gwai theo cấu hình, không xét cờ `EXAM_RAMBO`: chỉ dùng khi mọi bậc khác hỏng. */
+  gwaiCuoi: () => LlmEndpoint | null;
   goiRambo: (o: GoiChamThiOpts, ep: LlmEndpoint, model: string) => Promise<KetQuaChamThi>;
   /** Cổng chính hãng dùng được không (trần > 0, không đang nghỉ, còn key, trong trần $ ngày của việc chấm). */
   chinhHangSanSang: (userId: number) => Promise<boolean>;
@@ -151,6 +155,7 @@ function uocToken(o: GoiChamThiOpts, text: string): { inputTokens: number; outpu
 const THAT: PhuThuocChamThi = {
   rambo: () => examDiRambo(),
   ramboDangNghi: () => ramboDangNghi(),
+  gwaiCuoi: () => (process.env.EXAM_RAMBO?.trim() === '0' ? null : congRamboCauHinh()),
   goiRambo: async (o, ep, model) => {
     const r = await llmComplete({
       step: 'interview', purpose: 'exam_grade', feature: 'exam', system: o.system, messages: o.messages, maxTokens: o.maxTokens,
@@ -205,7 +210,7 @@ function laLoiChinhSach(e: unknown): boolean {
 
 /** Một lượt chấm bài phòng thi qua chuỗi cổng. Ném lỗi của bậc CUỐI khi mọi bậc đều hỏng. */
 export async function goiChamThi(o: GoiChamThiOpts): Promise<KetQuaChamThi> {
-  const anh = coAnh(o.messages);
+  const anh = coAnh(o.messages); const hoOpenAi = tinNhacOpenAi(o.messages); // Claude ở gwai đổi tên họ OpenAI trong nhận xét (`cuongMini/hangKhac.ts`)
   let loiCuoi: unknown = null;
   for (let i = 0; i < CHUOI_CHAM_THI.length; i++) {
     const bac = CHUOI_CHAM_THI[i];
@@ -216,7 +221,7 @@ export async function goiChamThi(o: GoiChamThiOpts): Promise<KetQuaChamThi> {
       let r: KetQuaChamThi;
       if (bac === 'rambo') {
         const ep = pt.rambo();
-        if (!ep || pt.ramboDangNghi()) continue;
+        if (!ep || hoOpenAi || pt.ramboDangNghi()) continue;
         model = modelRamboChamThi();
         r = await pt.goiRambo(o, ep, model);
       } else if (bac === 'chinh_hang_sonnet') {
@@ -249,7 +254,13 @@ export async function goiChamThi(o: GoiChamThiOpts): Promise<KetQuaChamThi> {
       if (cuoi) break;
     }
   }
-  throw loiCuoi ?? new AppError('AI chấm bài đang tạm nghỉ (không cổng nào dùng được) — thử lại sau ít phút.', 503, 'EXAM_AI_UNAVAILABLE');
+  /* 24/12/2026: gwai mặc định không đứng đầu chuỗi chấm, nhưng modelapi hỏng thì vẫn hơn là báo lỗi cho người thi. Bài có họ OpenAI thì không (Claude ở đó đổi tên). */
+  const ep = hoOpenAi || pt.ramboDangNghi() || pt.rambo() ? null : pt.gwaiCuoi();
+  if (ep) try {
+    const model = modelRamboChamThi(); const r = await pt.goiRambo(o, ep, model);
+    if (r.text.trim() && !laCauLoiCong(r.text)) { logger.info('[exam-cham] đã chấm bằng gwai vì các cổng khác hỏng', { model: r.model || model, coAnh: anh, userId: o.userId }); return { ...r, bac: 'rambo' }; }
+  } catch (e) { logger.warn('[exam-cham] gwai (bậc cuối) cũng hỏng', { error: ((e as Error).message ?? '').slice(0, 160) }); }
+  throw danhDauLoiCongAi(loiCuoi) ?? new AppError('AI chấm bài đang tạm nghỉ (không cổng nào dùng được) — thử lại sau ít phút.', 503, 'EXAM_AI_UNAVAILABLE');
 }
 
 /** Tóm tắt chuỗi đang hiệu lực (trang admin) — KHÔNG kèm khoá. */

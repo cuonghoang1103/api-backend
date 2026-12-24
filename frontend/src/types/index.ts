@@ -14,6 +14,8 @@ export interface ApiResponse<T> {
   data: T;
   timestamp: string;
   code?: string;
+  /** Cổng AI đang hỏng: `message` là câu viết sẵn cho người đọc, hiện nguyên văn được. */
+  aiBan?: boolean;
 }
 
 export interface PageResponse<T> {

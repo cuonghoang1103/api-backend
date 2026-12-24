@@ -28,6 +28,7 @@ import { buildProjectDigest } from './interview/projectZip.service.js';
 import { isProEffective } from './pro.service.js';
 import { luatKemKhung, NGAN_HANG_VAN_DAP } from './labRoom/quyTacThay.js';
 import { khungChoPrompt, laBaiLab211 } from './labRoom/khungDuAn.js';
+import { nhacOpenAi } from './cuongMini/hangKhac.js';
 
 export type VivaMode = 'explain' | 'change';
 
@@ -167,7 +168,7 @@ export async function askViva(
     // Ngân hàng câu vấn đáp của thầy đi kèm: đây ĐÚNG là tính năng vấn đáp,
     // mà trước nay nó tự nghĩ câu hỏi trong khi ngân hàng nằm sẵn không ai dùng.
     system: heThongCoach(ex, NGAN_HANG_VAN_DAP, ASK_SYSTEM),
-    messages: [{ role: 'user', content: `MODE = ${opts.mode}\n\n${briefOf(ex)}${avoid}` }],
+    messages: [{ role: 'user', content: `MODE = ${opts.mode}\n\n${briefOf(ex)}${avoid}` }], hoOpenAi: nhacOpenAi(briefOf(ex)),
     maxTokens: 700,
     maxRetries: 1,
     timeoutMs: 60_000,
@@ -232,6 +233,7 @@ export async function gradeViva(
       role: 'user',
       content: `MODE = ${opts.mode}\n\n${briefOf(ex)}\n\nQUESTION ASKED:\n${opts.question}\n\nSTUDENT ANSWER:\n${answer}`,
     }],
+    hoOpenAi: nhacOpenAi(opts.question, answer),
     maxTokens: 1400,
     maxRetries: 1,
     timeoutMs: 90_000,
@@ -317,6 +319,7 @@ export async function checkAgainstBrief(
       // từ mỗi văn đề, nên thiếu một lớp hay sai gói thì không ai thấy.
       content: `${briefOf(ex)}${mauThamChieu(ex)}\n\nSTUDENT CODE:\n\`\`\`java\n${code}\n\`\`\``,
     }],
+    hoOpenAi: nhacOpenAi(briefOf(ex), code),
     maxTokens: 4000,
     maxRetries: 1,
     timeoutMs: 150_000,
@@ -436,7 +439,7 @@ export async function checkProjectAgainstBrief(
     feature: 'codelab',
     purpose: 'codelab_coach', // gia sư tương tác → Opus 4.8 (không phải codelab_bulk rẻ)
     system: heThongCoach(ex, PROJECT_CHECK_SYSTEM),
-    messages: [{ role: 'user', content: `${briefOf(ex)}${mauThamChieu(ex)}\n\nSTUDENT PROJECT:\n${body}` }],
+    messages: [{ role: 'user', content: `${briefOf(ex)}${mauThamChieu(ex)}\n\nSTUDENT PROJECT:\n${body}` }], hoOpenAi: nhacOpenAi(briefOf(ex), body),
     // Four sections instead of one, over a whole project — 4000 truncated the
     // JSON and the whole review was lost to a parse error.
     maxTokens: 8000,

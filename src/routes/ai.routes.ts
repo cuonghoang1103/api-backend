@@ -18,6 +18,7 @@
  * ============================================================
  */
 
+import { khungAiBan } from '../services/llm/loiCongAi.js';
 import express, { Router, type Response, type Request, type NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
@@ -721,11 +722,11 @@ router.post('/chat', optionalAuth, ...chongSpamKhach(), quotaMiddleware(), async
        * không ai sửa được gì từ phía app. Cùng câu chữ với `agent/turn.ts`.
        */
       const tenModel = /unknown provider for model ([\w.-]+)/i.exec(tho)?.[1];
-      const errMsg = (tenModel || /No available channel/i.test(tho))
+      const errMsg = khungAiBan(streamError, req)?.cau ?? ((tenModel || /No available channel/i.test(tho))
         ? `Cổng AI hiện không phục vụ model "${tenModel ?? 'đang dùng'}". Đây là sự cố ở phía cổng `
           + '(nhà cung cấp chưa gắn kênh cho model này) — KHÔNG phải do máy bạn hay bản app bạn đang dùng, '
           + 'và mọi người đều đang gặp. Hãy báo cho chủ web để bật lại kênh model ở Console của cổng.'
-        : tho;
+        : tho);
       res.write(
         `data: ${JSON.stringify({ type: 'error', error: errMsg, done: true })}\n\n`,
       );

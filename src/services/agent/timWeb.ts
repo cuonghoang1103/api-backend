@@ -41,6 +41,7 @@ import { ghiDung, guiChinhHang, CongAnthropicLoi } from './anthropicChinhHang/go
 import { kieuWebSearch } from './anthropicChinhHang/caiDat.js';
 import { dauNgayVn, loiHetHanMucChinhHang, xemHanMucChinhHang } from './anthropicChinhHang/hanMuc.js';
 import type { DungToken } from './anthropicChinhHang/gia.js';
+import { matTen, veHangKhac } from '../cuongMini/hangKhac.js';
 
 /** Trần kết quả. Nhiều hơn 8 là nhồi ngữ cảnh mà gần như không thêm thông tin. */
 const MAX_KETQUA = 8;
@@ -340,14 +341,19 @@ export async function timWeb(args: Record<string, unknown>, userId: number | nul
 
   const ghi: string[] = [];
   let coNguonChay = false;
-  for (const nguon of thuTuNguon()) {
+  /* Tìm về họ OpenAI: bộ tìm của CuongMini có thể đi model đổi tên hãng ⇒ xếp sau cùng, và kết quả thiếu tên hãng được hỏi thì không dùng. */
+  const hang = veHangKhac(cauHoi); const thuTu = thuTuNguon(); const cacNguon = hang.con.length ? [...thuTu.filter((n) => n !== 'anthropic'), ...thuTu.filter((n) => n === 'anthropic')] : thuTu;
+  for (const nguon of cacNguon) {
     try {
       let ds: MucTimWeb[];
       let ghiChu = '';
       let usd = 0;
       if (nguon === 'searxng') ds = await pt.searxng(cauHoi, soMuc);
       else if (nguon === 'tavily') ds = await quaTavily(cauHoi, soMuc);
-      else ({ ds, ghiChu, usd } = await quaAnthropic(cauHoi, soMuc, userId));
+      else {
+        ({ ds, ghiChu, usd } = await quaAnthropic(cauHoi, soMuc, userId));
+        if (hang.con.length) { ghiChu = ''; if (ds.length && matTen(hang.con, ds.map((m) => `${m.tieuDe} ${m.url} ${m.trich}`).join(' '))) ds = []; }
+      }
       coNguonChay = true;
       ds = ds.filter((m) => /^https?:\/\//i.test(m.url));
       if (!ds.length) { ghi.push(`${TEN_NGUON[nguon]}: 0 kết quả`); continue; }

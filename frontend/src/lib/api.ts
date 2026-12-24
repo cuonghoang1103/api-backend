@@ -73,6 +73,8 @@ export function getFriendlyErrorMessage(error: ApiError): string {
     }
     if (status === 422) return 'Invalid data. Please check your input.';
     if (status === 429) return laTranChung(error) ? cauQuaNhanh(giayPhaiCho(error), dangTiengViet()) : (error.response.data?.message || cauQuaNhanh(giayPhaiCho(error), dangTiengViet()));
+    // Cổng AI hỏng: máy chủ gửi sẵn câu theo thứ tiếng đang xem (`services/llm/loiCongAi.ts`). Lỗi 5xx khác vẫn là câu chung.
+    if (status === 503 && error.response.data?.aiBan === true && error.response.data?.message) return error.response.data.message;
     if (status >= 500) return 'Server error. Please try again later.';
   }
 

@@ -32,6 +32,7 @@ import { doiChieuSlide, nhanCauMau } from './courseTutor.cauMau.js';
 import { ghiCache, mucLuuFaq, type MucLuu } from './courseTutor.luu.js';
 import { chayTheoBac, type MaBacGiaSu } from './courseTutor.bac.js';
 import { cauCuaNguoiHoi, LocRa, locCaCau } from './cuongMini/locRa.js';
+import { veHangKhac } from './cuongMini/hangKhac.js';
 import { laMaModel, xinLuot, type ChoLuot, type MaModel, type TuChoi } from './cuongMini/luotModel.js';
 import { daChonCua, duocXemDapAn } from './course/nopQuiz.js';
 import { khoiTuChoi, traLoiNgay } from './kienThucCuongThai/riengTu.js';
@@ -901,7 +902,7 @@ export async function chayLuotGiaSu(l: LuotGiaSu, onToken?: (delta: string) => v
       ? await llmComplete({
         step: 'generation', feature: 'codelab', // gộp cầu dao/nhóm với gia sư Code Lab
         purpose: 'course_tutor', system, messages, maxTokens: 4000, maxRetries: onToken ? 1 : 2, timeoutMs: 180_000,
-        userId: opts.userId, onToken: nha, signal: opts.signal, onCho: opts.onCho,
+        userId: opts.userId, onToken: nha, signal: opts.signal, onCho: opts.onCho, hoOpenAi: veHangKhac(opts.question ?? '', cauCuaNguoiHoi(opts.history)).openAi,
       })
       : await chayTheoBac(bac, { system, messages, userId: opts.userId, cauHoi: opts.question, cho: l.cho, onToken: nha, signal: opts.signal, onCho: opts.onCho });
     /* Cắt giữa chừng thì PHẢI NÓI RA: người đọc tới chỗ cụt tưởng AI lỗi, hoặc tệ hơn, tưởng đó là hết bài. */

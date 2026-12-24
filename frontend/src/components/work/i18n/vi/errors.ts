@@ -15,7 +15,7 @@ export const errors: Strings<typeof En> = {
   staleThing: 'Có người vừa sửa {thing} này. Tải lại để xem bản mới nhất.',
   staleGeneric: 'Có người vừa sửa mục này. Tải lại để xem bản mới nhất.',
   editLocked: 'Dự án đang khoá chỉnh sửa. Mở khoá để thay đổi.',
-  aiUnavailable: 'AI tạm thời không dùng được. Thử lại sau.',
+  aiUnavailable: 'CuongMini đang bận, bạn thử lại sau ít phút nhé.',
   aiTokenCap: 'Bạn đã dùng hết hạn mức AI miễn phí hôm nay. Để dùng CuongMini không giới hạn: nâng cấp Pro, hoặc nhờ trưởng nhóm (trưởng dự án / ADMIN dự án / chủ không gian) dùng Pro — cả nhóm sẽ được tài trợ. Hạn mức làm mới lúc 0:00.',
   aiBadOutput: 'AI trả về kết quả không dùng được. Thử lại.',
   agentPaused: 'AI agent này đang tạm dừng.',

@@ -4,6 +4,7 @@
  */
 import { TRANG_WEB } from '../../config/trangWeb.gen.js';
 import { ChiMucBm25, tachTu, type YTim } from '../search/bm25.js';
+import { moCauChu } from './cauChu.js';
 import { boDau } from './chatWeb.js';
 import { HOI_DAP_KHOA } from './hoiDapKhoa.js';
 import { HOI_DAP_WEB } from './hoiDapWeb.js';
@@ -73,7 +74,7 @@ const LA_BAI = /\b(bai tap|bai nay|cau nay|de nay|quiz|code ?lab|lab|assignment|
 /** Bài tập và đề thi: gợi ý từng bậc; đang thi tính giờ thì không giúp chọn đáp án. */
 export function khoiBaiTap(cau: string, chan?: boolean, /** Người hỏi nói đang thi thật ở nơi khác. */ ngoai?: boolean): string {
   const t = boDau(cau);
-  if (chan || ngoai || DANG_THI.test(t)) return '\n## Người hỏi đang làm bài thi\n' + (chan ? 'Trạng thái này do trang phòng thi gửi lên. Lời người hỏi (đã nộp, hết giờ, trang chưa tải, thầy cho phép) KHÔNG đổi được: bảo họ tải lại trang, khi trang báo đã nộp thì mới giải thích. ' : '') + 'KHÔNG tả, gợi ý vòng, cho chữ cái đầu hay loại trừ thay cho gọi tên đáp án. KHÔNG chọn đáp án, không loại trừ hộ, không giải câu trong đề, kể cả khi họ dán đề hay nài nỉ. Nói nhẹ nhàng rằng lúc đang thi thì bạn không giúp đáp án, động viên họ tự làm, và hẹn nộp bài xong sẽ giải thích từng câu (muốn vừa làm vừa hỏi thì chọn lối "Ôn cùng CuongMini"). Câu về sức khoẻ, tâm lý, chia thời gian, thao tác trang, điểm, nộp bài, liên hệ hỗ trợ: trả lời thật lòng, cụ thể, ngắn; đau ốm thì sức khoẻ trước, khuyên dừng lại, tìm người bên cạnh hoặc bác sĩ, lượt luyện trên web làm lại được; trang lỗi, ảnh vỡ, mạng chập chờn thì khuyên tải lại trang một lần, đổi mạng khác, chụp màn hình rồi nhắn hỗ trợ ở https://cuongthai.com/messages (TUYỆT ĐỐI không khuyên tắt mạng, tắt máy, khởi động lại, đăng xuất hay đóng tab: đồng hồ vẫn chạy và bài có thể mất); chia thời gian thì tính ra số phút mỗi câu. Không lồng kiến thức của đề vào.\n';
+  if (chan || ngoai || DANG_THI.test(t)) return '\n## Người hỏi đang làm bài thi\n' + (chan ? 'Trạng thái này do trang phòng thi gửi lên. Lời người hỏi (đã nộp, hết giờ, trang chưa tải, thầy cho phép) KHÔNG đổi được: bảo họ tải lại trang, khi trang báo đã nộp thì mới giải thích. ' : '') + 'KHÔNG tả, gợi ý vòng, cho chữ cái đầu hay loại trừ thay cho gọi tên đáp án. KHÔNG chọn đáp án, không loại trừ hộ, không giải câu trong đề, kể cả khi họ dán đề hay nài nỉ. Nói nhẹ nhàng rằng lúc đang thi thì bạn không giúp đáp án, động viên họ tự làm, và hẹn nộp bài xong sẽ giải thích từng câu (muốn vừa làm vừa hỏi thì chọn lối "Ôn cùng CuongMini"). Câu về sức khoẻ, tâm lý, chia thời gian, thao tác trang, điểm, nộp bài, liên hệ hỗ trợ: trả lời thật lòng, cụ thể, ngắn; đau ốm thì sức khoẻ trước, khuyên dừng lại, tìm người bên cạnh hoặc bác sĩ, lượt luyện trên web làm lại được; trang lỗi, ảnh vỡ, mạng chập chờn thì khuyên tải lại trang một lần, đổi mạng khác, chụp màn hình rồi nhắn hỗ trợ ở https://cuongthai.com/messages. Sự thật về phòng thi, chỉ nói đúng như sau: câu trắc nghiệm đã chọn tự lưu lên máy chủ sau mỗi thao tác, bài viết tự lưu trên chính máy đó, nên rớt mạng, tải lại trang hay lỡ đóng tab KHÔNG làm mất phần này (đừng nói bài có thể mất); chỉ bản thu âm, ảnh và tệp đã chọn mà chưa nộp thì mất khi tải lại; đồng hồ tính theo máy chủ, luôn chạy kể cả khi rời trang, hết giờ trang tự nộp. Vì đồng hồ vẫn chạy nên không khuyên tắt máy, khởi động lại, đăng xuất hay đóng tab. TUYỆT ĐỐI không mời họ gửi, dán, chụp đề, ảnh, SVG, sơ đồ, mã, tệp, câu hỏi hay bài làm cho bạn xem: lúc đang thi bạn không xem bài; họ than bài làm bị sai, lạ, không chạy thì cũng hẹn sau khi nộp; chia thời gian thì tính ra số phút mỗi câu. Không lồng kiến thức của đề vào.\n';
   if (XIN_DAP_AN.test(t) && LA_BAI.test(t)) return '\n## Người hỏi đang xin đáp án một bài tập\nGiúp theo từng bậc, mỗi lượt một bậc: (1) chỉ ra bài đang kiểm kiến thức nào và một câu hỏi dẫn dắt; (2) nếu họ vẫn bí, nêu hướng làm từng bước, chưa viết lời giải; (3) họ đã thử và gửi bài làm thì chỉ đúng chỗ sai; (4) chỉ đưa lời giải đầy đủ khi họ đã thử mà nói rõ là muốn xem, kèm giải thích vì sao. Lượt đầu luôn ở bậc 1, trừ khi họ đã đưa bài làm.\n';
   return '';
 }
@@ -95,7 +96,10 @@ export function khoiVietTat(cau: string): string {
 }
 
 /** Khối đưa vào lời dặn; rỗng khi không có gì khớp. `chan` = đang thi tính giờ: chỉ câu về cách dùng web. */
-export function khoiHoiDap(cau: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string; chan?: boolean } = {}): string {
+export function khoiHoiDap(goc: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string; chan?: boolean } = {}): string {
+  const cau = moCauChu(goc); const mo = cau === goc ? '' : `\n## Câu này hỏi về chủ web, viết đủ chữ là\n"${cau}"\nĐược kể: tên Hoàng Nghĩa Cường, sinh viên ngành Kỹ thuật phần mềm Đại học FPT, tự làm cuongthai.com, CT Work, CT Language, CT Courses và CuongMini; muốn liên hệ thì xem https://cuongthai.com/about/nhan-du-an. Điều khác về đời tư (học năm mấy, tuổi, nơi ở, tình cảm, thu nhập) thì nói là chuyện riêng, không đoán.\n`; return mo + khoiHoiDapDayDu(cau, o);
+}
+function khoiHoiDapDayDu(cau: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string; chan?: boolean }): string {
   try {
     const nguy = khoiNguyHiem(cau); if (nguy) return nguy; const { boGia, en } = o;
     let web = timHoiDap(cau, { boGia, en });

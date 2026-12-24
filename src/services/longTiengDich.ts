@@ -19,6 +19,7 @@
  * từ chối; KHÔNG temperature). gwai trả 400 khi kèm tham số đó ⇒ gửi lại MỘT lần không kèm (prompt vẫn đòi JSON). Bậc nào
  * trả JSON không qua `kiem` ⇒ coi như hỏng, sang bậc sau. Mỗi lượt ghi log `[lt-dich]` kèm bậc đã phục vụ. Không ghi khoá.
  */
+import { danhDauLoiCongAi } from './llm/loiCongAi.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
 import { httpStatusCua, laLoiKhoaCua, llmComplete } from './interview/llm/index.js';
@@ -26,6 +27,7 @@ import { checkBudget, budgetMessage } from './llm/budget.js';
 import { baoRamboHong, baoRamboOk, congRamboCauHinh, fallbackEndpoint, laLoiKhoaRambo, modelDuPhongModelapi, ramboDangNghi, type LlmEndpoint } from './llm/gateway.js';
 import { tachJson } from './voVietLai.service.js';
 import { laCauLoiCong } from './llm/cauLoiCong.js';
+import { nhacOpenAi } from './cuongMini/hangKhac.js';
 
 export type BacDich = 'gwai' | 'chinh_hang' | 'modelapi';
 export const CHUOI_DICH: readonly BacDich[] = ['gwai', 'chinh_hang', 'modelapi'];
@@ -158,7 +160,7 @@ const laLoiChinhSach = (e: unknown) => (e as { code?: string })?.code === 'BUDGE
  * Ném lỗi của bậc CUỐI khi mọi bậc hỏng.
  */
 export async function goiChuoiDich<T>(o: GoiDichOpts, kiem: (json: Record<string, unknown>) => T | null): Promise<{ ketQua: T; bac: BacDich; model: string }> {
-  let loiCuoi: unknown = null;
+  let loiCuoi: unknown = null; const hoOpenAi = nhacOpenAi(o.user); // phụ đề có họ OpenAI: Claude ở gwai đổi tên trong bản dịch (`cuongMini/hangKhac.ts`)
   for (let i = 0; i < CHUOI_DICH.length; i++) {
     const bac = CHUOI_DICH[i]!;
     const cuoi = i === CHUOI_DICH.length - 1;
@@ -167,7 +169,7 @@ export async function goiChuoiDich<T>(o: GoiDichOpts, kiem: (json: Record<string
       let r: TraLoiCong;
       if (bac === 'gwai') {
         const ep = pt.gwai();
-        if (!ep || pt.gwaiDangNghi()) continue;
+        if (!ep || hoOpenAi || pt.gwaiDangNghi()) continue;
         model = modelGwaiDich();
         try {
           r = await pt.goiGwai(o, ep, model, true);
@@ -200,7 +202,7 @@ export async function goiChuoiDich<T>(o: GoiDichOpts, kiem: (json: Record<string
       const thong = (e as Error).message ?? '';
       const st = maHttp(e);
       // JSON hỏng không phải lỗi CỔNG ⇒ không ngắt cầu dao.
-      if (bac === 'gwai' && (e as { code?: string }).code !== 'LT_JSON_HONG') pt.baoGwai(false, laLoiKhoaCua(e) || laLoiKhoaRambo(st));
+      if (bac === 'gwai' && !['LT_JSON_HONG', 'TEN_HANG_LECH'].includes((e as { code?: string }).code ?? '')) pt.baoGwai(false, laLoiKhoaCua(e) || laLoiKhoaRambo(st));
       if (bac === 'chinh_hang') {
         const { laLoiCongHong } = await import('./agent/bangModel.js');
         if (laLoiCongHong(thong, (e as { code?: string }).code)) pt.baoChinhHangHong();
@@ -211,7 +213,7 @@ export async function goiChuoiDich<T>(o: GoiDichOpts, kiem: (json: Record<string
       if (cuoi) break;
     }
   }
-  throw loiCuoi ?? new AppError('Không cổng dịch nào dùng được — thử lại sau ít phút.', 503, 'LT_DICH_KHONG_CONG');
+  throw danhDauLoiCongAi(loiCuoi) ?? new AppError('Không cổng dịch nào dùng được — thử lại sau ít phút.', 503, 'LT_DICH_KHONG_CONG');
 }
 
 /** Tóm tắt chuỗi đang hiệu lực — KHÔNG kèm khoá. */

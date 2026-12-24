@@ -11,6 +11,8 @@ import { GiuDauCau, laCauLoiTraLoiTuDo, laLoiTienHoacKhoa } from '../llm/cauLoiC
 import { ghiGwaiHong, ghiPhucVu } from '../llm/soPhucVu.js';
 import { logger } from '../../utils/logger.js';
 import { tienCuaLuot } from './giaCong.js';
+import { canCuTen, CAU_DUNG_GIUA, GiuTen, LOI_VIET_TIEP, matTen, modelHoOpenAi, noiMau, veHangKhac } from './hangKhac.js';
+import { laHoiGocGac } from './giuDanhTinh.js';
 import { cauCuaNguoiHoi, LocRa } from './locRa.js';
 
 export type Cong = 'gwai' | 'modelapi';
@@ -31,6 +33,8 @@ export interface YeuCauChay {
   signal?: AbortSignal; choChuDauMs: number;
   /** Câu người dùng vừa hỏi, khi tin nhắn cuối còn lẫn ngữ cảnh; để biết họ có đang hỏi gốc gác của trợ lý không. */
   cauHoi?: string;
+  /** Các câu trước của người hỏi, khi `messages` là hàm nên không đọc ra được. */
+  truoc?: string[];
   /** Quá chừng này mà điểm đầu chưa ra chữ thì hỏi thêm điểm kế, ai ra chữ trước thì dùng. Bỏ trống ⇒ lần lượt từng điểm. */
   duaSauMs?: number;
   /** Tên đường cho bảng "cổng nào đang phục vụ" của quản trị. */
@@ -87,12 +91,12 @@ function yeuCau(d: Diem, o: YeuCauChay, tin: TinChat[]): { url: string; headers:
 export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, void, unknown> {
   const huy = new AbortController(); const theoKhach = () => huy.abort();
   o.signal?.addEventListener('abort', theoKhach, { once: true }); if (o.signal?.aborted) huy.abort();
-  let hen: NodeJS.Timeout | undefined; let quaHan = false; let kyTu = 0; let vao = 0; let ra = 0; let tin: TinChat[] = []; let ket = ''; let dauCau = ''; const giu = d.cong === 'gwai' ? new GiuDauCau() : null;
+  let hen: NodeJS.Timeout | undefined; let quaHan = false; let kyTu = 0; let vao = 0; let ra = 0; let tin: TinChat[] = []; let ket = ''; let dauCau = ''; let guiLuc = 0; let dauMs = 0; const giu = d.cong === 'gwai' ? new GiuDauCau() : null;
   const dat = (ms: number) => { clearTimeout(hen); hen = setTimeout(() => { quaHan = true; huy.abort(); }, ms); };
   try {
     tin = typeof o.messages === 'function' ? await o.messages(d) : o.messages;
     dat(d.choChuDauMs ?? o.choChuDauMs);
-    const y = yeuCau(d, o, tin);
+    const y = yeuCau(d, o, tin); guiLuc = Date.now();
     const res = await fetch(y.url, { method: 'POST', headers: y.headers, body: y.body, signal: huy.signal });
     if (!res.ok || !res.body) {
       const thong = await res.text().catch(() => ''); const khoaHong = laLoiTienHoacKhoa(res.status, thong.slice(0, 600));
@@ -116,7 +120,7 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
         const t: string = e.choices?.[0]?.delta?.content || (e.type === 'content_block_delta' && e.delta?.type === 'text_delta' ? e.delta.text : '') || '';
         if (t) {
           clearTimeout(hen); if (dauCau.length <= 240) dauCau += t;
-          const ra = giu ? giu.day(t) : t; if (ra) { kyTu += ra.length; yield ra; }
+          const ra = giu ? giu.day(t) : t; if (ra) { dauMs ||= Date.now() - guiLuc; kyTu += ra.length; yield ra; }
           dat(IM_LANG_MS);
         }
         // Chưa có chữ thì giữ nguyên hạn chờ chữ đầu: khung rỗng tới đều không có nghĩa là model đang trả lời.
@@ -126,7 +130,7 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
     if (giu && !kyTu && laCauLoiTraLoiTuDo(dauCau)) throw new LoiCong(`cổng trả câu báo lỗi: ${dauCau.trim().slice(0, 100)}`, undefined, undefined, laLoiTienHoacKhoa(null, dauCau));
     const con = giu?.tha(); if (con) { kyTu += con.length; yield con; }
     if (!kyTu) throw new LoiCong('trả lời trống');
-    nghi.delete(khoa(d)); if (d.cong === 'gwai') baoRamboOk(); ghiPhucVu(o.duong, d.cong, d.model);
+    nghi.delete(khoa(d)); if (d.cong === 'gwai') baoRamboOk(); ghiPhucVu(o.duong, d.cong, d.model, dauMs);
   } catch (err) {
     const khoaHong = err instanceof LoiCong && err.khoaHong;
     if (d.cong === 'gwai' && !o.signal?.aborted) ghiGwaiHong(o.duong, quaHan ? 'quá hạn chờ' : err);
@@ -155,26 +159,83 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
  * Thử lần lượt các điểm tới khi có chữ. Đã chảy chữ rồi mới gãy ⇒ KẾT THÚC êm với phần đã có (không lặp lại câu trả lời qua model khác).
  * Trả `true` khi có câu trả lời. `khiLui` cho nơi gọi ghi log. Cổng báo 429 thì cả nhóm model đó nghỉ, nên các điểm cùng nhóm phía sau cũng bị bỏ qua.
  */
-export async function* chayChuoi(ds: readonly Diem[], o: YeuCauChay, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): AsyncGenerator<string, boolean, unknown> {
-  const daThu = new Set<Diem>();
-  for (const [i, d] of ds.entries()) {
-    if (o.signal?.aborted) return false;
-    if (daThu.has(d) || !diemDungDuoc(d)) continue;
-    let n = 0; const loc = new LocRa(o.system, o.cauHoi ?? cauCuoi(o.messages), typeof o.messages === 'function' ? [] : cauCuaNguoiHoi(o.messages as never));
-    let luong: AsyncGenerator<string, void, unknown> = chayDiem(d, o); let dau: IteratorResult<string, void> | null = null; let dung = d;
-    try {
-      const ke = o.duaSauMs ? ds.slice(i + 1).find((x) => !daThu.has(x) && diemDungDuoc(x) && nhom(x) !== nhom(d)) : undefined;
-      if (ke) { const t = await dua(d, ke, o, () => { daThu.add(ke); }, khiLui); luong = t.luong; dau = t.dau; dung = t.diem; }
-      for (let r = dau ?? await luong.next(); !r.done; r = await luong.next()) { n += r.value.length; const x = loc.day(r.value); if (x) yield x; }
-      const c = loc.xong(); if (c) yield c; return true;
-    } catch (e) {
-      const c = n && !o.signal?.aborted ? loc.xong() : ''; if (c) yield c;
-      if (o.signal?.aborted) return n > 0;
-      khiLui?.(dung, e, n);
-      if (n) return true;
-    } finally { void luong.return?.().catch(() => {}); }
+export async function* chayChuoi(ds0: readonly Diem[], o0: YeuCauChay, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): AsyncGenerator<string, boolean, unknown> {
+  const cauHoi = o0.cauHoi ?? cauCuoi(o0.messages); const truoc = o0.truoc ?? (typeof o0.messages === 'function' ? [] : cauCuaNguoiHoi(o0.messages.slice(0, -1) as never));
+  const hang = veHangKhac(cauHoi, truoc); const ds = hang.openAi ? diemHoOpenAi(ds0) : ds0; const so = new SoTien(o0.khiXong); const o = { ...o0, khiXong: so.nhan };
+  const canCu = hang.openAi || laHoiGocGac(cauHoi) ? null : canCuTen(o.system, [cauHoi, ...truoc]);
+  const daThu = new Set<Diem>(); let nhap: string | null = null; const hetCho = Date.now() + CHO_429_MS; const loc0 = () => new LocRa(o.system, cauHoi, truoc);
+  try {
+    for (let i = 0; i <= ds.length; i++) {
+      if (o.signal?.aborted) return false;
+      if (i === ds.length) {
+        // Câu về họ OpenAI mà cả nhóm GPT đang nghỉ vì đi quá nhanh: chờ hết giờ nghỉ rồi thử lại, không đẩy sang model đổi tên hãng.
+        const toi = nhap === null && hang.openAi ? hetNghi429(ds) : 0; if (!toi || toi > hetCho) break;
+        await cho(toi - Date.now() + 50, o.signal); daThu.clear(); i = -1; continue;
+      }
+      const d = ds[i]!; if (daThu.has(d) || !diemDungDuoc(d)) continue;
+      let ten: GiuTen | null = null; let n = 0; let giu = ''; let doi = hang.con.length > 0; const loc = loc0();
+      let luong: AsyncGenerator<string, void, unknown> = chayDiem(d, o); let dau: IteratorResult<string, void> | null = null; let dung = d;
+      try {
+        const ke = o.duaSauMs ? ds.slice(i + 1).find((x) => !daThu.has(x) && diemDungDuoc(x) && nhom(x) !== nhom(d)) : undefined;
+        if (ke) { const t = await dua(d, ke, o, () => { daThu.add(ke); }, khiLui); luong = t.luong; dau = t.dau; dung = t.diem; }
+        ten = dung.model.startsWith('claude-') ? new GiuTen(canCu) : null;
+        const con = () => ds.slice(i + 1).some((x) => !daThu.has(x) && diemDungDuoc(x));
+        for (let r = dau ?? await luong.next(); !r.done; r = await luong.next()) {
+          let chu = r.value; if (ten) { chu = ten.day(chu); if (!chu && !ten.vuong) continue; }
+          if (doi) { giu += chu; if (matTen(hang.con, giu) && giu.length < GIU_TEN && nhap === null) continue; doi = false; chu = giu; } // chờ thấy đúng tên hãng được hỏi rồi mới nhả
+          n += chu.length; const x = loc.day(chu); if (x) yield x;
+          if (ten?.vuong) break;
+        }
+        const duoi = ten?.xong(); if (duoi) { n += duoi.length; const x = loc.day(duoi); if (x) yield x; }
+        if (ten?.vuong) {
+          // Tên hãng mà người hỏi không nhắc, dữ kiện cũng không có: nhiều khả năng đã bị đổi ⇒ model GPT viết lại (hoặc viết nốt) trước khi người đọc thấy.
+          await luong.return?.().catch(() => {}); so.bo(); khiLui?.(dung, new Error('câu trả lời nêu tên hãng mà người hỏi không nhắc'), 0);
+          return yield* vietBangGpt(diemHoOpenAi(ds0), o, ten.daNha, loc, khiLui);
+        }
+        if (doi) {
+          if (nhap === null && con()) { nhap = giu; so.bo(); khiLui?.(dung, new Error('hỏi về hãng khác mà câu trả lời không còn tên đó'), 0); continue; }
+          n += giu.length; const x = loc.day(giu); if (x) yield x;
+        }
+        const c = loc.xong(); if (c) yield c; return true;
+      } catch (e) {
+        const du = n && !o.signal?.aborted ? (ten as GiuTen | null)?.xong() ?? '' : ''; const c = n && !o.signal?.aborted ? loc.day(du) + loc.xong() : ''; if (c) yield c;
+        if (o.signal?.aborted) return n > 0;
+        khiLui?.(dung, e, n);
+        if (n) return true;
+      } finally { void luong.return?.().catch(() => {}); }
+    }
+    if (nhap === null) return false;
+    const loc = loc0(); const x = loc.day(nhap) + loc.xong(); if (x) yield x; return true; // gọi lại cũng không được: câu đầu vẫn hơn không có gì
+  } finally { so.chot(); }
+}
+/** Model GPT trả lời thay, nối vào phần đã hiện (nếu có). Cả nhóm hỏng: chưa hiện gì ⇒ `false`; đã hiện dở ⇒ khép lại bằng một câu nói thật. */
+async function* vietBangGpt(ds: readonly Diem[], o: YeuCauChay, daNha: string, loc: LocRa, khiLui?: (d: Diem, loi: unknown, daChay: number) => void): AsyncGenerator<string, boolean, unknown> {
+  const goc = async (d: Diem): Promise<TinChat[]> => (typeof o.messages === 'function' ? await o.messages(d) : o.messages);
+  const y: YeuCauChay = daNha.trim() ? { ...o, messages: async (d) => [...await goc(d), { role: 'assistant', content: daNha }, { role: 'user', content: LOI_VIET_TIEP }] } : o;
+  for (const d of ds) {
+    if (o.signal?.aborted) return !!daNha; if (!diemDungDuoc(d)) continue; let n = 0;
+    try { for await (const t of chayDiem(d, y)) { const x = loc.day(n || !daNha ? t : noiMau(daNha, t)); n += t.length; if (x) yield x; } const c = loc.xong(); if (c) yield c; return true; } catch (e) { if (o.signal?.aborted) return !!daNha || n > 0; khiLui?.(d, e, n); if (n) { const c = loc.xong(); if (c) yield c; return true; } }
   }
-  return false;
+  if (!daNha.trim()) return false; const c = loc.day(` ${CAU_DUNG_GIUA[/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịọỏốồổỗộớờởỡợụủứừửữự]/i.test(daNha) ? 'vi' : 'en']}`) + loc.xong(); if (c) yield c; return true;
+}
+/** Câu nhắc họ OpenAI: bỏ hẳn chuỗi của bậc, chỉ dùng model GPT trên modelapi (mọi model Claude ở cả hai cổng đều đổi tên họ OpenAI). THUẦN. */
+export const diemHoOpenAi = (ds: readonly Diem[]): Diem[] => { const muc = ds.find((d) => d.muc)?.muc; return modelHoOpenAi().map((model): Diem => ({ cong: 'modelapi', model, choChuDauMs: 60_000, ...(muc ? { muc } : {}) })); };
+/** Giữ tối đa chừng này ký tự để chờ tên hãng xuất hiện. */
+const GIU_TEN = 700; const CHO_429_MS = 25_000;
+/** Lúc sớm nhất một điểm hết nghỉ vì 429; 0 = không điểm nào đang nghỉ vì lý do đó. */
+const hetNghi429 = (ds: readonly Diem[]): number => {
+  const nay = Date.now(); const moc = ds.filter((d) => gatewayKeyFor(d.model) && (nghi.get(khoa(d))?.toi ?? 0) <= nay).map((d) => nhomNghi.get(nhom(d)) ?? 0).filter((t) => t > nay);
+  return moc.length ? Math.min(...moc) : 0;
+};
+const cho = (ms: number, s?: AbortSignal): Promise<void> => new Promise((r) => { const h = setTimeout(xong, Math.max(0, ms)); function xong() { clearTimeout(h); s?.removeEventListener('abort', xong); r(); } s?.addEventListener('abort', xong, { once: true }); });
+/** Lượt phải gọi lại thì tiền của câu bị bỏ cộng vào câu được dùng, và nơi gọi vẫn chỉ nghe báo một lần. */
+class SoTien {
+  private giu: DungThat | null = null; private them = 0; private xong = false;
+  constructor(private readonly bao?: (d: DungThat) => void) {}
+  readonly nhan = (d: DungThat): void => { this.giu = d; if (this.xong) this.day(); };
+  bo(): void { this.them += this.giu?.usd ?? 0; }
+  chot(): void { this.xong = true; if (this.giu) this.day(); }
+  private day(): void { const d = this.giu!; this.giu = null; this.bao?.({ ...d, usd: d.usd + this.them }); this.them = 0; }
 }
 const cauCuoi = (m: YeuCauChay['messages']): string => { const c = typeof m === 'function' ? undefined : m.at(-1)?.content; return typeof c === 'string' ? c : ''; };
 

@@ -20,6 +20,7 @@ import { QUY_TAC_LOI } from './labRoom/quyTacThay.js';
 import { llmComplete, checkTokenQuota, isAiAvailable } from './interview/llm/index.js';
 import { looseJson } from './myLanguage.ai.service.js';
 import { normalizeBlocks, type DocBlock } from './snippets.aiDoc.service.js';
+import { hoiVeOpenAi } from './cuongMini/hangKhac.js';
 
 /**
  * Recover complete top-level block objects from a possibly-truncated JSON string
@@ -310,6 +311,7 @@ export async function hoiBaiGiang(
       ...(opts.history || []).slice(-MAX_LICH_SU),
       { role: 'user', content: cauHoi },
     ],
+    hoOpenAi: hoiVeOpenAi(cauHoi, opts.history),
     maxTokens: 2_500,
     maxRetries: 1,
     timeoutMs: 120_000,

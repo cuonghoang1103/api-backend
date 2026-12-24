@@ -1,3 +1,4 @@
+import { canCuTen, tenLa, veHangKhac } from './cuongMini/hangKhac.js';
 import OpenAI from 'openai';
 import { AppError } from '../middleware/errorHandler.js';
 import { config } from '../config/env.js';
@@ -485,9 +486,12 @@ export async function chatWithFallback(
   const attemptLog: string[] = [];
   const skippedLog: string[] = [];
   const totalStart = Date.now();
+  const nguoiHoi = request.messages.filter((m) => m.role === 'user').map((m) => String(m.content)); const hoOpenAi = veHangKhac(nguoiHoi.at(-1) ?? '', nguoiHoi.slice(0, -1)).openAi; const canCu = canCuTen(request.messages.filter((m) => m.role === 'system').map((m) => String(m.content)).join('\n'), nguoiHoi);
   let lastErr: unknown;
 
   for (const provider of available) {
+    // Câu nhắc họ OpenAI thì không giao cho model Claude ở cổng trung gian: nó đổi tên hãng trong chữ trả về (`cuongMini/hangKhac.ts`).
+    const claudeQuaCong = provider.name === 'modelapi' && getModel(provider).startsWith('claude-'); if (claudeQuaCong && hoOpenAi) { skippedLog.push(`${provider.name}⏸️ (câu về OpenAI)`); continue; }
     // Check circuit breaker TRƯỚC khi gọi
     const circuit = isCircuitOpen(provider.name);
     if (circuit.open) {
@@ -502,6 +506,7 @@ export async function chatWithFallback(
 
     try {
       const result = await callProvider(provider, request, attemptLog);
+      if (claudeQuaCong && tenLa(result.text, canCu) >= 0) { skippedLog.push(`${provider.name}⏸️ (nêu tên hãng mà người hỏi không nhắc)`); continue; }
       const totalDuration = Date.now() - totalStart;
       // Đóng circuit khi provider work
       closeCircuit(provider.name);

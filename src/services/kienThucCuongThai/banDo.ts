@@ -19,11 +19,10 @@ import { TRANG_HOI } from './trangHoi.js';
 const GOC = 'https://cuongthai.com';
 /** Trang không có trong menu mà người hỏi hay cần. */
 const THEM: ReadonlyArray<readonly [string, string]> = [
-  ['/register', 'tạo tài khoản'], ['/login', 'đăng nhập'], ['/forgot-password', 'quên mật khẩu'], ['/settings/appearance', 'nền sáng tối, ngôn ngữ, ẩn robot, hiệu ứng'], ['/settings/security', 'đổi mật khẩu'], ['/settings/account', 'xoá tài khoản, tải dữ liệu của mình'],
-  ['/settings/notifications', 'bật tắt thông báo'], ['/settings/privacy', 'chặn người lạ'], ['/exam/<mã môn>', 'đề của một môn, vd /exam/FER202'], ['/code-lab/phong-van', 'luyện đề phỏng vấn'], ['/code-lab/su-co', 'gỡ sự cố giả lập'], ['/academy/tu-van-nganh', 'tư vấn chọn ngành hẹp FPT'], ['/kiem-tra', 'kiểm tra mã chứng nhận'],
+  ['/register', 'tạo tài khoản'], ['/login', 'đăng nhập'], ['/forgot-password', 'quên mật khẩu'], ['/exam/<mã môn>', 'đề của một môn, vd /exam/FER202'], ['/kiem-tra', 'kiểm tra mã chứng nhận'],
 ];
 /** Trang con ít hỏi: có mục trả lời soạn sẵn riêng, không chiếm chỗ ở đây. */
-const BOT = /^\/(language\/app\/.+|games\/leaderboard|tech-trends\/.+|about\/bao-mat|cpu-lab\/3d|my-orders|my-codes)$/;
+const BOT = /^\/(saved|notifications|notes\/graph|interview\/history|cv\/import|work\/classes|settings\/profile|voice|xuong-remix|language\/app\/.+|games\/leaderboard|tech-trends\/.+|about\/bao-mat|cpu-lab\/3d|my-orders|my-codes)$/;
 
 /** Hai cách hỏi đầu, chỉ một nếu ghép lại dài: giữ bản đồ quanh 6.000 token. */
 const viec = (ds: readonly string[]): string => { const hai = ds.slice(0, 2).join(', '); return hai.length <= 52 ? hai : ds[0]!; };

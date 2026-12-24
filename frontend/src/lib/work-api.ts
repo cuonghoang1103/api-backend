@@ -1256,7 +1256,7 @@ export const workApi = {
 
 /** Thông điệp lỗi đọc được từ lỗi axios. */
 export function workError(err: unknown, fallback?: string): string {
-  const e = err as { response?: { status?: number; data?: { error?: string; message?: string; code?: string; data?: { en?: unknown; vi?: unknown } } }; request?: unknown; code?: string; message?: string };
+  const e = err as { response?: { status?: number; data?: { error?: string; message?: string; code?: string; aiBan?: boolean; data?: { en?: unknown; vi?: unknown } } }; request?: unknown; code?: string; message?: string };
   // Máy chủ gửi sẵn câu song ngữ (vd 422 WORK_DIAGRAM_NO_SOURCE: message = "EN / VI", data.en + data.vi) ⇒ lấy đúng một vế.
   const both = e?.response?.data?.data;
   if (both && typeof both.en === 'string' && typeof both.vi === 'string') return currentWorkLocale() === 'vi' ? both.vi : both.en;
@@ -1264,7 +1264,7 @@ export function workError(err: unknown, fallback?: string): string {
   const server = e?.response?.data?.error || e?.response?.data?.message;
   // i18n 10/10: câu theo ngôn ngữ CT Work cho các mã/câu hay gặp (components/work/i18n/errors.ts). Máy chủ không đổi.
   const network = !e?.response && (e?.code === 'ERR_NETWORK' || !!e?.request);
-  const local = localizeError(currentWorkLocale(), { status: e?.response?.status, code: e?.response?.data?.code, message: server, network });
+  const local = localizeError(currentWorkLocale(), { status: e?.response?.status, code: e?.response?.data?.code, aiBan: e?.response?.data?.aiBan, message: server, network });
   return local || server || fallback || e?.message || translate(currentWorkLocale(), 'common.somethingWrong');
 }
 

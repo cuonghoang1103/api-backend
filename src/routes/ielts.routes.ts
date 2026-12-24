@@ -11,6 +11,7 @@
  * `authenticate` gác mọi route: tiến độ là dữ liệu cá nhân, và phần nội dung
  * để chung một cổng cho app chỉ phải giữ một đường.
  */
+import { khungAiBan } from '../services/llm/loiCongAi.js';
 import { Router, type Request, type Response } from 'express';
 import { body, param } from 'express-validator';
 import { authenticate } from '../middleware/auth.js';
@@ -202,7 +203,7 @@ router.post('/ai/tro-chuyen/luong', audioNoi.single('audio'), async (req, res) =
     const { loiSan: _ls, chuDeSan: _cd, ...ttSach } = tt;
     await chayLuot(uid(req), { audio: req.file?.buffer, mime: req.file?.mimetype, ...ttSach }, gui, ctl.signal);
   } catch (e) {
-    gui({ type: 'loi', lyDo: 'loi', message: (e as Error)?.message?.slice(0, 200) || 'Có lỗi, bạn thử lại nhé.' });
+    gui({ type: 'loi', lyDo: 'loi', message: khungAiBan(e, req)?.cau ?? ((e as Error)?.message?.slice(0, 200) || 'Có lỗi, bạn thử lại nhé.') });
   } finally {
     clearInterval(keepalive);
     if (!res.writableEnded) res.end();

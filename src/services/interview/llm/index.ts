@@ -43,6 +43,7 @@ import { CAU_BAO_TRI, MA_LOI_BAO_TRI, chanBoiBaoTri } from '../../agent/cuongMin
 import { toOpenAiContent, type ClaudeContentBlock } from '../../claudeChat.js';
 import { GiuDauCau, laCauLoiTraLoiTuDo } from '../../llm/cauLoiCong.js';
 import { ghiGwaiHong, ghiPhucVu } from '../../llm/soPhucVu.js';
+import { tinNhacHangKhac } from '../../cuongMini/hangKhac.js';
 
 export interface LLMMessage {
   role: 'user' | 'assistant';
@@ -854,7 +855,7 @@ export interface LlmCompleteOpts {
    * modelapi).
    */
   diemCuoi?: LlmEndpoint;
-  /** Câu nhắc tới hãng AI khác ⇒ đi modelapi: gwai đổi tên hãng trong chữ trả về (`cuongMini/hangKhac.ts`). */
+  /** Câu nhắc tới hãng AI khác ⇒ đi modelapi: gwai đổi tên hãng trong chữ trả về (`cuongMini/hangKhac.ts`). Bỏ trống ⇒ tự xét tin của người dùng. */
   tranhGwai?: boolean;
   model?: string;
   khongLui?: boolean;
@@ -909,9 +910,10 @@ async function chayLlm(opts: LlmCompleteOpts): Promise<LLMResult> {
   // Xem `src/services/llm/hangDoi.ts`.
   const xin = opts.diemCuoi ? { ep: opts.diemCuoi, tra: () => {}, choMs: 0 } : await xinDiemCuoi(purpose);
   let ep = xin.ep;
-  if (opts.tranhGwai && ep.label === 'cong-agent' && !opts.diemCuoi) ep = fallbackEndpoint();
+  // Nơi gọi không tự nói thì xét chữ người dùng gửi: việc mới viết sau này cũng được che, khỏi phải nhớ bật.
+  if (ep.label === 'cong-agent' && !opts.diemCuoi && (opts.tranhGwai ?? tinNhacHangKhac(opts.messages))) ep = fallbackEndpoint();
   let model = opts.model ?? modelForStep(opts.step, opts.feature, opts.purpose, ep);
-  if (opts.tranhGwai && ep !== xin.ep) ep = fallbackEndpoint(model); // khoá cùng nhóm với model vừa chọn
+  if (ep !== xin.ep) ep = fallbackEndpoint(model); // khoá cùng nhóm với model vừa chọn
   let daGoi = false;
   let chuRa = 0; let daRa = '';
   const onToken = opts.onToken && ((t: string) => { if (!t) return; chuRa += t.length; daRa += t; opts.onToken!(t); });

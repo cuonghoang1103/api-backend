@@ -28,6 +28,7 @@ import {
   congRamboCauHinh, docDsModelRamboDaNho, fallbackEndpoint, modelDuPhongModelapi, ramboDangNghi, ramboSonic, type LlmEndpoint,
 } from '../llm/gateway.js';
 import { laCauLoiCong } from '../llm/cauLoiCong.js';
+import { tinNhacHangKhac } from '../cuongMini/hangKhac.js';
 
 export type BacChamThi = 'rambo' | 'chinh_hang_sonnet' | 'modelapi';
 export type CongChamThi = 'rambo' | 'chinh_hang' | 'modelapi';
@@ -205,7 +206,7 @@ function laLoiChinhSach(e: unknown): boolean {
 
 /** Một lượt chấm bài phòng thi qua chuỗi cổng. Ném lỗi của bậc CUỐI khi mọi bậc đều hỏng. */
 export async function goiChamThi(o: GoiChamThiOpts): Promise<KetQuaChamThi> {
-  const anh = coAnh(o.messages);
+  const anh = coAnh(o.messages); const tranhGwai = tinNhacHangKhac(o.messages); // gwai đổi tên hãng AI trong nhận xét (`cuongMini/hangKhac.ts`)
   let loiCuoi: unknown = null;
   for (let i = 0; i < CHUOI_CHAM_THI.length; i++) {
     const bac = CHUOI_CHAM_THI[i];
@@ -216,7 +217,7 @@ export async function goiChamThi(o: GoiChamThiOpts): Promise<KetQuaChamThi> {
       let r: KetQuaChamThi;
       if (bac === 'rambo') {
         const ep = pt.rambo();
-        if (!ep || pt.ramboDangNghi()) continue;
+        if (!ep || tranhGwai || pt.ramboDangNghi()) continue;
         model = modelRamboChamThi();
         r = await pt.goiRambo(o, ep, model);
       } else if (bac === 'chinh_hang_sonnet') {

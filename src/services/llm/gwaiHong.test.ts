@@ -171,6 +171,26 @@ describe('câu nhắc hãng AI khác không đi gwai (cổng đó đổi tên h�
     const { llmComplete } = await import('../interview/llm/index.js');
     for (const purpose of ['lab_room', 'codelab_coach', 'course_tutor'] as const) for (const tranhGwai of [true, false]) { goi.length = 0; await llmComplete({ step: 'generation', feature: 'codelab', purpose, system: 's', messages: [{ role: 'user', content: 'x' }], userId: 0, tranhGwai }); assert.deepEqual(nguon(), [tranhGwai ? 'modelapi' : 'gwai'], purpose); assert.ok(goi[0]!.model); }
   });
+  it('nơi gọi không tự nói thì llmComplete tự xét chữ người dùng: Ghi chú, sắp xếp trang, câu hỏi phỏng vấn, sổ tay…', async () => {
+    const { llmComplete } = await import('../interview/llm/index.js'); const goiThu = (purpose: string, content: unknown, vai = 'user') => { goi.length = 0; return llmComplete({ step: 'generation', feature: 'exphub', purpose: purpose as never, system: 'luật: đừng nói mình là ChatGPT', messages: [{ role: vai as 'user', content: content as string }, ...(vai === 'user' ? [] : [{ role: 'user' as const, content: 'tiếp' }])], userId: 0 }); };
+    for (const p of ['codelab_coach', 'note_format', 'interview_generate', 'interview_grade', 'course_tutor', 'academy_advisor', 'remix_coach']) { await goiThu(p, 'Ghi chú: GPT-5 của OpenAI rẻ hơn'); assert.deepEqual(nguon(), ['modelapi'], p); await goiThu(p, 'Ghi chú: khoá ngoại nối hai bảng'); assert.deepEqual(nguon(), ['gwai'], `${p}: câu thường vẫn ở gwai`); }
+    await goiThu('note_format', [{ type: 'text', text: 'so sánh Gemini với Llama' }]); assert.deepEqual(nguon(), ['modelapi'], 'khối nhiều loại');
+    await goiThu('note_format', 'OpenAI', 'assistant'); assert.deepEqual(nguon(), ['gwai'], 'chỉ xét chữ của người dùng, không xét lời dặn hay câu trả lời cũ');
+  });
+  it('trợ lý viết lại trong Ghi chú gọi đúng hàm của tính năng', async () => {
+    const fs = await import('node:fs'); assert.doesNotMatch(fs.readFileSync(new URL('../noteAiAssist.service.ts', import.meta.url), 'utf8'), /diemCuoi|tranhGwai: false/);
+  });
+  it('các chuỗi cổng riêng: CT Work, chấm thi, lồng tiếng bỏ bậc gwai khi chữ vào có tên hãng', async () => {
+    const { goiAiCtWork } = await import('../work/aiCong.js'); const { goiChamThi } = await import('../exam/aiChamCong.js');
+    for (const [chu, mong] of [['Tài liệu: so sánh ChatGPT và Gemini', 'modelapi'], ['Tài liệu: quy trình trả phòng', 'gwai']] as const) {
+      const messages = [{ role: 'user' as const, content: chu }];
+      goi.length = 0; await goiAiCtWork({ system: 's', messages, maxTokens: 50, userId: 0, purpose: 'work_assistant', modelChon: null } as never); assert.deepEqual([...new Set(nguon())], [mong], `CT Work: ${chu}`);
+      goi.length = 0; await goiChamThi({ system: 's', messages, maxTokens: 50, userId: 0 }); assert.deepEqual([...new Set(nguon())], [mong], `chấm thi: ${chu}`);
+    }
+    chuModelapi = '{"a":1}'; const cu = chuGwai; chuGwai = '{"a":1}'; const { goiChuoiDich } = await import('../longTiengDich.js');
+    for (const [user, mong] of [['OpenAI released GPT today', 'modelapi'], ['open the terminal', 'gwai']] as const) { goi.length = 0; await goiChuoiDich({ system: 's', user, maxTokens: 50, userId: null, schema: {}, nhan: 'thu' } as never, (j) => j); assert.deepEqual([...new Set(nguon())], [mong], user); }
+    chuGwai = cu;
+  });
   it('mọi lời gọi của phòng lab, Code Lab, gia sư phòng thi đều có cờ này', async () => {
     const fs = await import('node:fs'); const goc = new URL('../', import.meta.url);
     for (const f of ['labRoom/phongLab.service.ts', 'codeLab.coach.service.ts', 'codeLab.explain.service.ts', 'codeLab.lesson.service.ts', 'examTutor.service.ts']) for (const m of fs.readFileSync(new URL(f, goc), 'utf8').split('llmComplete({').slice(1)) if (/purpose: '(lab_room|codelab_coach)'|purpose,/.test(m.slice(0, 400))) assert.match(m.slice(0, 2600), /tranhGwai/, f);

@@ -38,6 +38,7 @@ import {
   type LlmEndpoint,
   type LlmPurpose,
 } from '../../llm/gateway.js';
+import { tinNhacHangKhac } from '../../cuongMini/hangKhac.js';
 
 export interface LLMMessage { role: 'user' | 'assistant'; content: string }
 export interface LLMResult { text: string; inputTokens: number; outputTokens: number; model: string; provider: string }
@@ -269,8 +270,10 @@ async function goiCv(opts: Parameters<typeof cvLlmComplete>[0]): Promise<LLMResu
   // câu hỏi "nhà cung cấp có train trên dữ liệu vào không" biến mất luôn.
   const xin = await xinDiemCuoi(purposeForTask(opts.task));
   let ep = xin.ep;
+  // Bảng model của CV là GPT nên vốn không vào gwai; chỉ phòng khi có người đổi model bằng biến môi trường.
+  const tranhGwai = ep.label === 'cong-agent' && tinNhacHangKhac(opts.messages); if (tranhGwai) ep = fallbackEndpoint();
   let provider = ep.local ? openAiCompatProvider : congProvider;
-  let model = modelForTask(opts.task, ep);
+  let model = modelForTask(opts.task, ep); if (tranhGwai) ep = fallbackEndpoint(model);
 
   try {
     // Cùng cầu dao ngân sách với phần còn lại của web (hai sổ chi phí, một trần).

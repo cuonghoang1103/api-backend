@@ -6096,3 +6096,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** khung chat mọi trang.
 - **Bài học:** chữ bỏ dấu ngắn ("vẽ" thành "về", "đầu tư" thành "đầu từ") thì không đưa vào bảng khớp chữ.
 
+## 24/12/2026 — Trợ lý viết lại trong Ghi chú, tài liệu CT Work, phụ đề dịch có thể bị đổi tên hãng AI
+- **Triệu chứng:** chữ của người dùng có "GPT", "Gemini" đi qua cổng gwai thì trả về với tên hãng khác, rồi được ghi đè vào ghi chú, tài liệu dự án, bản dịch.
+- **Nguyên nhân:** bản vá trước chỉ bật ở những nơi hỏi đáp; mỗi nơi gọi phải tự nhớ đặt cờ.
+- **Cách sửa:** `llmComplete` tự xét tin của người dùng khi nơi gọi không đặt `tranhGwai`; ba chuỗi cổng riêng (`work/aiCong.ts`, `exam/aiChamCong.ts`, `longTiengDich.ts`) và CV bỏ bậc gwai trong cùng trường hợp.
+- **Ảnh hưởng:** mọi việc AI qua hai đường trên, trừ AI Code (chưa đổi).
+- **Bài học:** lớp bảo vệ dữ liệu đặt ở chỗ mọi lời gọi phải đi qua, đừng rải cờ cho từng nơi.
+

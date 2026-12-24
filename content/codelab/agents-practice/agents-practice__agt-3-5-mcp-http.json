@@ -1,0 +1,158 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-3-5-mcp-http",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-3-5-mcp-http"
+  },
+  "exercises": [
+    {
+      "title": "Who may knock?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "HTTP status",
+        "Origin and Host"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>An MCP server on your computer also gets requests from web pages that you have open. Write <code>door(headers, hosts, origins, tokens)</code>, which gives the HTTP status.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Check in this order. <code>Host</code> missing or not in <code>hosts</code>: 421. <code>Origin</code> present and not in <code>origins</code>: 403. No valid <code>Authorization: Bearer &lt;token&gt;</code>: 401. Otherwise 200.</li>\n  <li>Names of headers may be written large or small (<code>host</code>, <code>Host</code>). So may the word <code>Bearer</code>, but not the token.</li>\n  <li>Programs send no <code>Origin</code>; that is fine.</li>\n  <li>Compare whole values: <code>localhost:8000.evil.example</code> is not <code>localhost:8000</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy chủ MCP trên máy bạn cũng nhận được yêu cầu từ những trang web bạn đang mở. Viết <code>door(headers, hosts, origins, tokens)</code> trả mã trạng thái HTTP.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Kiểm theo đúng thứ tự này. <code>Host</code> thiếu hoặc không có trong <code>hosts</code>: 421. Có <code>Origin</code> mà không nằm trong <code>origins</code>: 403. Không có <code>Authorization: Bearer &lt;token&gt;</code> hợp lệ: 401. Còn lại 200.</li>\n  <li>Tên header viết hoa hay thường đều được (<code>host</code>, <code>Host</code>). Chữ <code>Bearer</code> cũng vậy, còn token thì không.</li>\n  <li>Các chương trình thường không gửi <code>Origin</code>; vậy là bình thường.</li>\n  <li>So nguyên cả giá trị: <code>localhost:8000.evil.example</code> không phải <code>localhost:8000</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "H, O, T = {\"localhost:8000\"}, {\"https://saomai.example\"}, {\"t1\"}\ndoor({\"Host\": \"localhost:8000\", \"Authorization\": \"Bearer t1\"}, H, O, T)",
+          "output": "200"
+        },
+        {
+          "input": "H, O, T = {\"localhost:8000\"}, {\"https://saomai.example\"}, {\"t1\"}\ndoor({\"host\": \"localhost:8000\", \"origin\": \"https://evil.example\", \"authorization\": \"Bearer t1\"}, H, O, T)",
+          "output": "403"
+        },
+        {
+          "input": "H, O, T = {\"localhost:8000\"}, {\"https://saomai.example\"}, {\"t1\"}\ndoor({\"Host\": \"localhost:8000\"}, H, O, T)",
+          "output": "401"
+        }
+      ],
+      "hintsJson": [
+        "Turn the names of all headers into small letters once, at the beginning.|||Đổi tên mọi header thành chữ thường một lần, ngay từ đầu.",
+        "“Present” is a question about the key, not about the value.|||“Có mặt” là câu hỏi về khoá, không phải về giá trị."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def door(headers, hosts, origins, tokens):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def door(headers, hosts, origins, tokens):\n    sent = {name.lower(): value for name, value in headers.items()}\n    if sent.get(\"host\") not in hosts:\n        return 421\n    if \"origin\" in sent and sent[\"origin\"] not in origins:\n        return 403\n    word, _, token = sent.get(\"authorization\", \"\").partition(\" \")\n    if word.lower() != \"bearer\" or token not in tokens:\n        return 401\n    return 200\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>127.0.0.1 protects you against other computers, not against pages in your own browser: they are already inside. In real life, compare tokens with <code>hmac.compare_digest</code>, and store only their hashes (Lesson 3.5).</p>",
+      "solutionExplanationHtmlVi": "<p>127.0.0.1 che bạn trước máy khác, không che trước các trang trong chính trình duyệt của bạn: chúng đã ở bên trong rồi. Làm thật thì so token bằng <code>hmac.compare_digest</code>, và chỉ lưu mã băm (Bài 3.5).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a program with a token",
+              "vi": "một chương trình có token"
+            },
+            "goi": "door({\"Host\": \"localhost:8000\", \"Authorization\": \"Bearer t1\"}, H, O, T)",
+            "truoc": "H, O, T = {\"localhost:8000\"}, {\"https://saomai.example\"}, {\"t1\"}",
+            "mongDoi": "200"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a foreign web page, even with a token",
+              "vi": "một trang web lạ, dù có token"
+            },
+            "goi": "door({\"host\": \"localhost:8000\", \"origin\": \"https://evil.example\", \"authorization\": \"Bearer t1\"}, H, O, T)",
+            "truoc": "H, O, T = {\"localhost:8000\"}, {\"https://saomai.example\"}, {\"t1\"}",
+            "mongDoi": "403"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no token",
+              "vi": "không có token"
+            },
+            "goi": "door({\"Host\": \"localhost:8000\"}, H, O, T)",
+            "truoc": "H, O, T = {\"localhost:8000\"}, {\"https://saomai.example\"}, {\"t1\"}",
+            "mongDoi": "401"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a host that only looks right",
+              "vi": "tên máy chỉ trông giống"
+            },
+            "goi": "door({\"Host\": \"localhost:8000.evil.example\", \"Authorization\": \"Bearer t1\"}, H, O, T)",
+            "truoc": "H, O, T = {\"localhost:8000\"}, {\"https://saomai.example\"}, {\"t1\"}",
+            "mongDoi": "421"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "our own page, other spelling",
+              "vi": "trang của mình, viết kiểu khác"
+            },
+            "goi": "door({\"HOST\": \"localhost:8000\", \"Origin\": \"https://saomai.example\", \"AUTHORIZATION\": \"bearer t1\"}, H, O, T)",
+            "truoc": "H, O, T = {\"localhost:8000\"}, {\"https://saomai.example\"}, {\"t1\"}",
+            "mongDoi": "200",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "five wrong ways to show a token",
+              "vi": "năm cách đưa token sai"
+            },
+            "goi": "[door({\"Host\": \"localhost:8000\", \"Authorization\": a}, H, O, T) for a in (\"t1\", \"Basic t1\", \"Bearer T1\", \"Bearer \", \"\")]",
+            "truoc": "H, O, T = {\"localhost:8000\"}, set(), {\"t1\"}",
+            "mongDoi": "[401, 401, 401, 401, 401]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "everything wrong; an empty origin",
+              "vi": "sai hết; origin rỗng"
+            },
+            "goi": "door({\"Origin\": \"https://evil.example\"}, H, O, T), door({\"Host\": \"localhost:8000\", \"Origin\": \"\"}, H, O, T)",
+            "truoc": "H, O, T = {\"localhost:8000\"}, set(), {\"t1\"}",
+            "mongDoi": "(421, 403)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>\"localhost\" in host</code> or <code>startswith</code>: an attacker can register such a name.|||<code>\"localhost\" in host</code> hoặc <code>startswith</code>: kẻ tấn công đăng ký được một cái tên như vậy."
+        },
+        {
+          "loi": "<code>if sent.get(\"origin\") and …</code>: an empty <code>Origin</code> slips through.|||<code>if sent.get(\"origin\") and …</code>: <code>Origin</code> rỗng lọt qua."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

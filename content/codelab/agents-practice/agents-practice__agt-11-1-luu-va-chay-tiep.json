@@ -1,0 +1,141 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-11-1-luu-va-chay-tiep",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-11-1-luu-va-chay-tiep"
+  },
+  "exercises": [
+    {
+      "title": "When may it start again?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "exponential back-off"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A program that dies is started again. But not at once, not forever: every start may ask the model anew. Write <code>next_start(crashes, base=60, most=5, longest=3600)</code>. <code>crashes</code> is the sorted list of the times (seconds) at which this run has crashed.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>No crash yet: <code>0</code> (at once).</li>\n  <li>After the first crash wait <code>base</code> seconds, then twice as long after each further one (60, 120, 240 …), but at most <code>longest</code>. Return the <strong>time</strong> of the next start, counted from the last crash.</li>\n  <li>After <code>most</code> crashes: <code>None</code>. Then a person has to look.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chương trình chết thì được bật lại. Nhưng không bật ngay, cũng không bật mãi: lần bật nào cũng có thể hỏi lại mô hình. Viết <code>next_start(crashes, base=60, most=5, longest=3600)</code>. <code>crashes</code> là danh sách đã sắp xếp các thời điểm (giây) mà lượt chạy này đã sập.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Chưa sập lần nào: trả <code>0</code> (bật ngay).</li>\n  <li>Sau lần sập đầu thì đợi <code>base</code> giây, rồi mỗi lần sập tiếp theo đợi gấp đôi (60, 120, 240 …), nhiều nhất là <code>longest</code>. Trả <strong>thời điểm</strong> bật kế tiếp, tính từ lần sập cuối.</li>\n  <li>Sập đủ <code>most</code> lần: trả <code>None</code>. Khi đó phải có người xem.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "float(next_start([1000]))",
+          "output": "1060.0"
+        },
+        {
+          "input": "float(next_start([1000, 1100, 1300]))",
+          "output": "1540.0"
+        },
+        {
+          "input": "next_start([1, 2, 3, 4, 5])",
+          "output": "None"
+        }
+      ],
+      "hintsJson": [
+        "Write a table: 1 crash 60, 2 crashes 120, 3 crashes 240. Which power of two is that?|||Lập bảng: sập 1 lần 60, 2 lần 120, 3 lần 240. Đó là lũy thừa mấy của hai?",
+        "<code>min(…, longest)</code> puts a lid on it.|||<code>min(…, longest)</code> đậy nắp cho nó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def next_start(crashes, base=60, most=5, longest=3600):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def next_start(crashes, base=60, most=5, longest=3600):\n    if not crashes:\n        return 0\n    if len(crashes) >= most:\n        return None\n    return crashes[-1] + min(base * 2 ** (len(crashes) - 1), longest)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Growing pauses help against a provider that is overloaded: if all programs of the world came back after exactly one second, it would fall over again. (Real systems also add a little chance to the pause.)</p>",
+      "solutionExplanationHtmlVi": "<p>Khoảng nghỉ dài dần giúp được khi nhà cung cấp quá tải: nếu mọi chương trình trên đời quay lại sau đúng một giây thì họ lại sập. (Hệ thống thật còn cộng thêm chút ngẫu nhiên vào khoảng nghỉ.)</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after the first crash",
+              "vi": "sau lần sập đầu"
+            },
+            "goi": "float(next_start([1000]))",
+            "mongDoi": "1060.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "after the third one: 240 seconds",
+              "vi": "sau lần thứ ba: 240 giây"
+            },
+            "goi": "float(next_start([1000, 1100, 1300]))",
+            "mongDoi": "1540.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the fifth crash: a person",
+              "vi": "lần sập thứ năm: giao cho người"
+            },
+            "goi": "next_start([1, 2, 3, 4, 5])",
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "never crashed",
+              "vi": "chưa sập lần nào"
+            },
+            "goi": "float(next_start([]))",
+            "mongDoi": "0.0",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "not longer than an hour; another base",
+              "vi": "không quá một giờ; một mức gốc khác"
+            },
+            "goi": "float(next_start(list(range(9)), most=20)), float(next_start([0] * 4, base=1))",
+            "mongDoi": "(3608.0, 8.0)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only one attempt allowed",
+              "vi": "chỉ cho một lần"
+            },
+            "goi": "next_start([7], most=1)",
+            "mongDoi": "None",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>2 ** len(crashes)</code>: the first wait is already doubled.|||<code>2 ** len(crashes)</code>: lần đợi đầu đã bị nhân đôi."
+        },
+        {
+          "loi": "Keeping the number of crashes in a variable of the program that crashes. It begins at zero after each start; the list has to come from the diary.|||Giữ số lần sập trong một biến của chính chương trình hay sập. Lần bật nào nó cũng bắt đầu từ không; danh sách này phải lấy từ nhật ký."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

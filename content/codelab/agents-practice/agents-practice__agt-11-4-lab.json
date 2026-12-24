@@ -1,0 +1,132 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-11-4-lab",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-11-4-lab"
+  },
+  "exercises": [
+    {
+      "title": "A green test that saw nothing",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "probability",
+        "coverage"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A program runs through <code>lines</code> lines, and the dangerous gap is only <code>gap</code> lines wide. A test cuts the power <code>cuts</code> times at a random line. Write <code>missed(gap, lines, cuts)</code> and <code>cuts_needed(gap, lines, sure)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>missed</code>: the probability that <strong>no</strong> cut hits the gap, <code>(1 - gap / lines) ** cuts</code>, rounded to 4 digits.</li>\n  <li><code>cuts_needed</code>: the smallest number of cuts with which the gap is hit with at least the probability <code>sure</code> (0 &lt; <code>sure</code> &lt; 1). <code>gap</code> is at least 1.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một chương trình chạy qua <code>lines</code> dòng, và khe nguy hiểm chỉ rộng <code>gap</code> dòng. Phép thử rút điện <code>cuts</code> lần ở dòng ngẫu nhiên. Viết <code>missed(gap, lines, cuts)</code> và <code>cuts_needed(gap, lines, sure)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>missed</code>: xác suất <strong>không</strong> lần cắt nào trúng khe, <code>(1 - gap / lines) ** cuts</code>, làm tròn 4 chữ số.</li>\n  <li><code>cuts_needed</code>: số lần cắt nhỏ nhất để xác suất trúng khe đạt ít nhất <code>sure</code> (0 &lt; <code>sure</code> &lt; 1). <code>gap</code> ít nhất là 1.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "missed(3, 1500, 200)",
+          "output": "0.6701"
+        },
+        {
+          "input": "missed(3, 40, 200)",
+          "output": "0.0"
+        },
+        {
+          "input": "cuts_needed(1, 2, 0.9)",
+          "output": "4"
+        }
+      ],
+      "hintsJson": [
+        "The probability to hit at least once is 1 minus the probability to miss every time.|||Xác suất trúng ít nhất một lần bằng 1 trừ xác suất lần nào cũng trượt.",
+        "A loop that adds one cut after the other is fast enough and easier than a logarithm.|||Một vòng lặp thêm từng lần cắt là đủ nhanh và dễ hơn dùng logarit."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def missed(gap, lines, cuts):\n    pass\n\n\ndef cuts_needed(gap, lines, sure):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def missed(gap, lines, cuts):\n    return round((1 - gap / lines) ** cuts, 4)\n\n\ndef cuts_needed(gap, lines, sure):\n    cuts, not_hit = 0, 1.0\n    while 1 - not_hit < sure:\n        cuts += 1\n        not_hit *= 1 - gap / lines\n    return cuts\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>200 random cuts miss a gap of three lines in two of three attempts. So do not roll dice: go through the lines one after the other and cut each of them once, as in Lesson 11.2.</p>",
+      "solutionExplanationHtmlVi": "<p>200 lần cắt ngẫu nhiên bỏ lỡ khe ba dòng tới hai trong ba lượt thử. Vậy đừng gieo xúc xắc: hãy đi lần lượt từng dòng và cắt mỗi dòng một lần, như ở Bài 11.2.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "our lab: 3 of 1500 lines, 200 cuts",
+              "vi": "lab của ta: 3 trên 1500 dòng, 200 lần cắt"
+            },
+            "goi": "missed(3, 1500, 200)",
+            "mongDoi": "0.6701"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all cuts in the small file",
+              "vi": "mọi lần cắt đều trong tệp nhỏ"
+            },
+            "goi": "missed(3, 40, 200)",
+            "mongDoi": "0.0"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "half of the lines, 90 percent sure",
+              "vi": "nửa số dòng, chắc 90 phần trăm"
+            },
+            "goi": "cuts_needed(1, 2, 0.9)",
+            "mongDoi": "4"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "to be 95 percent sure in the lab",
+              "vi": "để chắc 95 phần trăm trong lab"
+            },
+            "goi": "cuts_needed(3, 1500, 0.95)",
+            "mongDoi": "1497",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the gap is everywhere; no cuts",
+              "vi": "khe ở khắp nơi; không cắt lần nào"
+            },
+            "goi": "cuts_needed(5, 5, 0.99), float(missed(5, 5, 1)), float(missed(1, 10, 0))",
+            "mongDoi": "(1, 0.0, 1.0)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>cuts * gap / lines</code> as the chance to hit: with many cuts this becomes larger than 1.|||Lấy <code>cuts * gap / lines</code> làm cơ hội trúng: cắt nhiều lần thì con số vượt quá 1."
+        },
+        {
+          "loi": "Rounding inside the loop, or using the rounded <code>missed</code>: near the border the result is wrong by some cuts.|||Làm tròn bên trong vòng lặp, hoặc dùng <code>missed</code> đã làm tròn: gần ranh giới kết quả lệch vài lần cắt."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

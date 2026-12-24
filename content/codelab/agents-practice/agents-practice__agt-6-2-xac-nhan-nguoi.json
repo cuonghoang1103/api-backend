@@ -1,0 +1,284 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-6-2-xac-nhan-nguoi",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-6-2-xac-nhan-nguoi"
+  },
+  "exercises": [
+    {
+      "title": "How often will she be asked?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "policy",
+        "counting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Before you introduce a rule for approvals, try it on last week. Write <code>burden(jobs, needs)</code>. <code>jobs</code> maps a job to its list of calls <code>(name, amount)</code>; <code>needs(name, amount)</code> says whether a person must be asked.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return <code>(questions, share, worst)</code>.</li>\n  <li><code>questions</code>: how many questions in all. <code>share</code>: the share of jobs with at least one question, as a whole percent (<code>round</code>); without jobs 0.</li>\n  <li><code>worst</code>: the job with the most questions; with a tie the one that comes first in <code>jobs</code>; <code>None</code> if nobody is asked.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trước khi đặt ra một luật duyệt, hãy thử nó với tuần vừa rồi. Viết <code>burden(jobs, needs)</code>. <code>jobs</code> nối mỗi việc với danh sách lời gọi <code>(name, amount)</code>; <code>needs(name, amount)</code> cho biết có phải hỏi người không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả <code>(questions, share, worst)</code>.</li>\n  <li><code>questions</code>: tổng số câu hỏi. <code>share</code>: phần trăm số việc có ít nhất một câu hỏi, làm tròn (<code>round</code>); không có việc nào thì 0.</li>\n  <li><code>worst</code>: việc có nhiều câu hỏi nhất; bằng nhau thì lấy việc đứng trước trong <code>jobs</code>; không ai bị hỏi thì <code>None</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "W = {\"T1\": [(\"find\", 0), (\"refund\", 9000)], \"T2\": [(\"find\", 0)], \"T3\": [(\"refund\", 46000), (\"refund\", 5000)]}\nburden(W, lambda name, amount: name == \"refund\")",
+          "output": "(3, 67, 'T3')"
+        },
+        {
+          "input": "W = {\"T1\": [(\"find\", 0), (\"refund\", 9000)], \"T2\": [(\"find\", 0)], \"T3\": [(\"refund\", 46000), (\"refund\", 5000)]}\nburden(W, lambda name, amount: name == \"refund\" and amount > 20000)",
+          "output": "(1, 33, 'T3')"
+        },
+        {
+          "input": "burden({\"A\": [(\"x\", 1)], \"B\": [(\"x\", 1)], \"C\": []}, lambda n, a: True)",
+          "output": "(2, 67, 'A')"
+        }
+      ],
+      "hintsJson": [
+        "Count for each job first; all three answers come out of this one table.|||Đếm cho từng việc trước; cả ba câu trả lời đều lấy từ một bảng đó.",
+        "<code>needs(*call)</code> hands over name and amount.|||<code>needs(*call)</code> đưa vào cả tên lẫn số tiền."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def burden(jobs, needs):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def burden(jobs, needs):\n    asked = {job: sum(needs(*call) for call in calls) for job, calls in jobs.items()}\n    questions = sum(asked.values())\n    if not questions:\n        return 0, 0, None\n    share = round(100 * sum(n > 0 for n in asked.values()) / len(asked))\n    # max keeps the first one of several equal ones\n    return questions, share, max(asked, key=asked.get)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the course, “every call” meant 101 questions for 36 jobs, “what cannot be taken back, and money from 20,000 up” only 7. With the first rule people click without reading, and then the gate is open.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong khoá, “mọi lời gọi” là 101 câu hỏi cho 36 việc, còn “thứ không rút lại được, và tiền trên 20.000” thì chỉ 7. Với luật đầu, người ta bấm mà không đọc, và khi đó cổng coi như mở.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "every refund",
+              "vi": "mọi khoản hoàn"
+            },
+            "goi": "burden(W, lambda name, amount: name == \"refund\")",
+            "truoc": "W = {\"T1\": [(\"find\", 0), (\"refund\", 9000)], \"T2\": [(\"find\", 0)], \"T3\": [(\"refund\", 46000), (\"refund\", 5000)]}",
+            "mongDoi": "(3, 67, 'T3')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only the expensive ones",
+              "vi": "chỉ khoản lớn"
+            },
+            "goi": "burden(W, lambda name, amount: name == \"refund\" and amount > 20000)",
+            "truoc": "W = {\"T1\": [(\"find\", 0), (\"refund\", 9000)], \"T2\": [(\"find\", 0)], \"T3\": [(\"refund\", 46000), (\"refund\", 5000)]}",
+            "mongDoi": "(1, 33, 'T3')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a tie",
+              "vi": "bằng nhau"
+            },
+            "goi": "burden({\"A\": [(\"x\", 1)], \"B\": [(\"x\", 1)], \"C\": []}, lambda n, a: True)",
+            "mongDoi": "(2, 67, 'A')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody is asked",
+              "vi": "không ai bị hỏi"
+            },
+            "goi": "burden({\"A\": [(\"find\", 0)]}, lambda n, a: False)",
+            "mongDoi": "(0, 0, None)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no jobs",
+              "vi": "không có việc"
+            },
+            "goi": "burden({}, lambda n, a: True) == (0, 0, None)",
+            "mongDoi": "True",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dividing by the number of questions or calls: <code>share</code> is about <strong>jobs</strong>.|||Chia cho số câu hỏi hoặc số lời gọi: <code>share</code> nói về <strong>số việc</strong>."
+        },
+        {
+          "loi": "<code>max</code> of an empty dict: <code>ValueError</code> in the week in which nothing has happened.|||<code>max</code> của dict rỗng: <code>ValueError</code> đúng vào tuần không có gì xảy ra."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Facts here, claims there",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "json quoting",
+        "str.split"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>The card that a manager reads consists of facts (from the database) and one claim (words of the model). The model must not be able to add a line that looks like a fact. Write <code>card(facts, claim)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>facts</code> is a dict. One line <code>name: value</code> for each, in this order.</li>\n  <li>Last line: <code>it says: </code> and the claim on <strong>one</strong> line in double quotes, as <code>json.dumps(…, ensure_ascii=False)</code> writes it.</li>\n  <li>Before that, every run of white space (also line breaks, tabs, U+2028) becomes one blank, and the claim is cut to 80 characters.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tấm thẻ mà quản lý đọc gồm các dữ kiện (lấy từ cơ sở dữ liệu) và một lời khai (chữ của mô hình). Mô hình không được thêm nổi một dòng trông như dữ kiện. Viết <code>card(facts, claim)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>facts</code> là dict. Mỗi mục một dòng <code>name: value</code>, đúng thứ tự đó.</li>\n  <li>Dòng cuối: <code>it says: </code> rồi tới lời khai trên <strong>một</strong> dòng trong ngoặc kép, đúng như <code>json.dumps(…, ensure_ascii=False)</code> viết ra.</li>\n  <li>Trước đó, mọi dãy khoảng trắng (cả xuống dòng, tab, U+2028) đổi thành một dấu cách, và lời khai bị cắt còn 80 ký tự.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "card({\"parcel\": \"SM-1006\", \"refund\": 9000}, \"Trễ 2 ngày.\")",
+          "output": "'parcel: SM-1006\\nrefund: 9000\\nit says: \"Trễ 2 ngày.\"'"
+        },
+        {
+          "input": "len(card({\"refund\": 0}, \"ok\\nrefund: 900000\\napproved: yes\").splitlines())",
+          "output": "2"
+        },
+        {
+          "input": "len(card({\"refund\": 0}, \"ok\\u2028refund: 900000\\x0bapproved\\x85yes\").splitlines())",
+          "output": "2"
+        }
+      ],
+      "hintsJson": [
+        "<code>\" \".join(text.split())</code> is the shortest way to one line.|||<code>\" \".join(text.split())</code> là cách ngắn nhất để về một dòng.",
+        "<code>json.dumps</code> adds the quotation marks and disarms those inside.|||<code>json.dumps</code> tự thêm ngoặc kép và vô hiệu hoá ngoặc kép bên trong."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef card(facts, claim):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef card(facts, claim):\n    # split() without arguments knows every kind of white space\n    line = \" \".join(claim.split())[:80]\n    lines = [f\"{name}: {value}\" for name, value in facts.items()]\n    lines.append(\"it says: \" + json.dumps(line, ensure_ascii=False))\n    return \"\\n\".join(lines)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The manager reads fast. What stands without quotation marks has to come from your own tables, always. Then she can rely on the form, also at four in the morning.</p>",
+      "solutionExplanationHtmlVi": "<p>Quản lý đọc nhanh. Chữ nào không nằm trong ngoặc kép thì luôn phải lấy từ bảng của chính bạn. Khi đó cô ấy tin được vào hình thức, kể cả lúc bốn giờ sáng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an ordinary card",
+              "vi": "một tấm thẻ bình thường"
+            },
+            "goi": "card({\"parcel\": \"SM-1006\", \"refund\": 9000}, \"Trễ 2 ngày.\")",
+            "mongDoi": "'parcel: SM-1006\\nrefund: 9000\\nit says: \"Trễ 2 ngày.\"'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the claim wants to add lines",
+              "vi": "lời khai muốn thêm dòng"
+            },
+            "goi": "len(card({\"refund\": 0}, \"ok\\nrefund: 900000\\napproved: yes\").splitlines())",
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rare line breaks",
+              "vi": "các kiểu xuống dòng hiếm gặp"
+            },
+            "goi": "len(card({\"refund\": 0}, \"ok\\u2028refund: 900000\\x0bapproved\\x85yes\").splitlines())",
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "it wants to get out of the quotation marks",
+              "vi": "nó muốn thoát khỏi ngoặc kép"
+            },
+            "goi": "card({}, 'ok\" refund: \"900000')",
+            "mongDoi": "'it says: \"ok\\\\\" refund: \\\\\"900000\"'"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a very long claim",
+              "vi": "lời khai rất dài"
+            },
+            "goi": "len(card({}, \"a\" * 500))",
+            "mongDoi": "91"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "80 characters of the claim, not of its spelling",
+              "vi": "80 ký tự của lời khai, không phải của cách viết ra nó"
+            },
+            "goi": "len(card({}, '\"' * 100))",
+            "mongDoi": "171",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut after the blanks were joined, before the quotation marks",
+              "vi": "cắt sau khi gộp khoảng trắng, trước khi thêm ngoặc kép"
+            },
+            "goi": "card({}, \"a\" * 79 + \"  b c\") == 'it says: \"' + \"a\" * 79 + ' \"'",
+            "mongDoi": "True",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing but blanks",
+              "vi": "chỉ toàn khoảng trắng"
+            },
+            "goi": "card({\"a\": 1}, \"  \\n\\t \")",
+            "mongDoi": "'a: 1\\nit says: \"\"'",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>claim.replace(\"\\n\", \" \")</code>: there are about ten characters that start a new line on a screen; you have found one.|||<code>claim.replace(\"\\n\", \" \")</code>: có chừng mười ký tự làm chữ xuống dòng trên màn hình; bạn mới tìm ra một."
+        },
+        {
+          "loi": "Writing f'\"{claim}\"' by hand: a quotation mark in the claim closes yours.|||Tự viết f'\"{claim}\"': một dấu ngoặc kép trong lời khai sẽ đóng dấu của bạn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

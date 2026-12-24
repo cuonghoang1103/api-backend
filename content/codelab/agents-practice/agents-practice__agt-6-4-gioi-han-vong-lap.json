@@ -1,0 +1,282 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-6-4-gioi-han-vong-lap",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-6-4-gioi-han-vong-lap"
+  },
+  "exercises": [
+    {
+      "title": "One step, not two",
+      "language": "python",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "UPDATE … WHERE",
+        "rowcount",
+        "race"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>All runs of the night share one pot for refunds: the table <code>used(pot, amount)</code>. Write <code>take(db, pot, wish, limit)</code>, which takes <code>wish</code> out of the pot, or refuses.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>True</code> and <code>amount</code> grows by <code>wish</code>, if it is at most <code>limit</code> afterwards; otherwise <code>False</code> and nothing changes.</li>\n  <li>Look and write in <strong>one</strong> SQL statement. (The checker lets somebody else take money between two statements of yours.)</li>\n  <li>A wish of 0 or less: <code>ValueError</code>. An unknown pot: <code>False</code>.</li>\n  <li>Call <code>db.commit()</code> at the end.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mọi lượt chạy trong đêm dùng chung một hũ tiền hoàn: bảng <code>used(pot, amount)</code>. Viết <code>take(db, pot, wish, limit)</code> để lấy <code>wish</code> ra khỏi hũ, hoặc từ chối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả <code>True</code> và <code>amount</code> tăng thêm <code>wish</code>, nếu sau đó không vượt <code>limit</code>; không thì trả <code>False</code> và không đổi gì.</li>\n  <li>Xem và ghi trong <strong>một</strong> câu lệnh SQL. (Máy chấm cho người khác rút tiền vào giữa hai câu lệnh của bạn.)</li>\n  <li>Lấy 0 hoặc số âm: ném <code>ValueError</code>. Hũ không tồn tại: <code>False</code>.</li>\n  <li>Cuối cùng gọi <code>db.commit()</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "from pots import new\n\ndb = new()\nleft = lambda db: db.execute(\"SELECT amount FROM used\").fetchone()[0]\n[take(db, \"refunds\", 90, 200) for _ in range(3)], left(db)",
+          "output": "([True, True, False], 180)"
+        },
+        {
+          "input": "from pots import new\n\ndb = new()\ntake(db, \"refunds\", 200, 200), take(db, \"refunds\", 1, 200)",
+          "output": "(True, False)"
+        },
+        {
+          "input": "from pots import new\n\ndb = new()\ntake(db, \"refunds\", 90, 200), db.in_transaction",
+          "output": "(True, False)"
+        }
+      ],
+      "hintsJson": [
+        "An <code>UPDATE</code> may have a condition in <code>WHERE</code>. If it is not fulfilled, no row is changed, and that is no error.|||<code>UPDATE</code> có thể kèm điều kiện trong <code>WHERE</code>. Điều kiện không thoả thì không dòng nào đổi, và đó không phải lỗi.",
+        "<code>cursor.rowcount</code> tells you how many rows were changed.|||<code>cursor.rowcount</code> cho biết có bao nhiêu dòng đã đổi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def take(db, pot, wish, limit):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def take(db, pot, wish, limit):\n    if wish <= 0:\n        raise ValueError(\"take something, please\")\n    done = db.execute(\n        \"UPDATE used SET amount = amount + ? WHERE pot = ? AND amount + ? <= ?\",\n        [wish, pot, wish, limit],\n    )\n    db.commit()\n    return done.rowcount == 1\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The database lets only one writer in at a time. If the question and the change are one statement, nobody can stand between them, however many programs are running.</p>",
+      "solutionExplanationHtmlVi": "<p>Cơ sở dữ liệu mỗi lúc chỉ cho một người ghi. Khi câu hỏi và thay đổi nằm trong một câu lệnh thì không ai chen vào giữa được, bất kể bao nhiêu chương trình đang chạy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "pots.py": "import sqlite3\n\n\ndef new():\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE used (pot TEXT PRIMARY KEY, amount INT)\")\n    db.execute(\"INSERT INTO used VALUES ('refunds', 0)\")\n    db.commit()\n    return db\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "until the pot is empty",
+              "vi": "lấy tới khi hết"
+            },
+            "goi": "[take(db, \"refunds\", 90, 200) for _ in range(3)], left(db)",
+            "truoc": "from pots import new\n\ndb = new()\nleft = lambda db: db.execute(\"SELECT amount FROM used\").fetchone()[0]",
+            "mongDoi": "([True, True, False], 180)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly the limit",
+              "vi": "đúng bằng trần"
+            },
+            "goi": "take(db, \"refunds\", 200, 200), take(db, \"refunds\", 1, 200)",
+            "truoc": "from pots import new\n\ndb = new()",
+            "mongDoi": "(True, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "is it committed?",
+              "vi": "đã chốt chưa?"
+            },
+            "goi": "take(db, \"refunds\", 90, 200), db.in_transaction",
+            "truoc": "from pots import new\n\ndb = new()",
+            "mongDoi": "(True, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a wish of 0",
+              "vi": "lấy 0 đồng"
+            },
+            "goi": "take(new(), \"refunds\", 0, 200)",
+            "truoc": "from pots import new",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a negative wish would fill the pot",
+              "vi": "số âm sẽ làm đầy hũ lại"
+            },
+            "goi": "take(new(), \"refunds\", -50, 200)",
+            "truoc": "from pots import new",
+            "nem": "ValueError"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an unknown pot",
+              "vi": "hũ không tồn tại"
+            },
+            "goi": "take(db, \"messages\", 1, 5)",
+            "truoc": "from pots import new\n\ndb = new()",
+            "mongDoi": "False",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody could take 100 between two statements of yours",
+              "vi": "không ai rút được 100 vào giữa hai câu lệnh của bạn"
+            },
+            "goi": "take(b, \"refunds\", 60, 200), left(db), b.taken",
+            "truoc": "from pots import new\n\ndb = new()\ndb.execute(\"UPDATE used SET amount = 100\")\ndb.commit()\nleft = lambda db: db.execute(\"SELECT amount FROM used\").fetchone()[0]\n\n\nclass Busy:\n    \"\"\"Before every statement but the first one, somebody else is faster.\"\"\"\n\n    def __init__(self, db):\n        self.db, self.n, self.last, self.taken = db, 0, None, 0\n\n    def execute(self, sql, *words):\n        self.n += \"changes()\" not in sql\n        if self.n > 1 and \"changes()\" not in sql:\n            other = self.db.execute(\"UPDATE used SET amount = amount + 100 WHERE amount + 100 <= 200\")\n            self.taken += other.rowcount\n        self.last = self.db.execute(sql, *words)\n        return self.last\n\n    def cursor(self):\n        return self\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *problem):\n        self.db.commit()\n\n    def __getattr__(self, name):  # rowcount, fetchone, commit, total_changes ...\n        inside = self.last if hasattr(self.last, name) else self.db\n        return getattr(inside, name)\n\n\nb = Busy(db)",
+            "mongDoi": "(True, 160, 0)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>SELECT</code>, compare in Python, then <code>UPDATE</code>: in our test sixty runs took 600,000 out of a pot of 200,000 in this way.|||<code>SELECT</code>, so bằng Python, rồi <code>UPDATE</code>: trong phép thử của khoá, sáu mươi lượt chạy đã rút 600.000 từ cái hũ 200.000 theo cách này."
+        },
+        {
+          "loi": "Forgetting negative numbers. A “refund” of minus 100,000 makes room for real ones.|||Quên số âm. Một khoản “hoàn” âm 100.000 sẽ mở chỗ cho những khoản thật."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Not a third letter this week",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "sliding window"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Nobody wants to get five reminders in one week. Write <code>may_write(sent, who, today, most=2, days=7)</code>. <code>sent</code> is a list of <code>(who, day)</code>, days are whole numbers.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>True</code> if this person got fewer than <code>most</code> letters within the last <code>days</code> days. Today is the first of them: with <code>days=7</code> on day 10 the days 4 to 10 count.</li>\n  <li>Entries from the future (a wrong clock) count as well: better one letter too few.</li>\n</ul>",
+      "problemHtmlVi": "<p>Không ai muốn nhận năm thư nhắc trong một tuần. Viết <code>may_write(sent, who, today, most=2, days=7)</code>. <code>sent</code> là danh sách <code>(who, day)</code>, ngày là số nguyên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả <code>True</code> nếu người này nhận ít hơn <code>most</code> thư trong <code>days</code> ngày gần nhất. Hôm nay tính là ngày đầu: với <code>days=7</code> vào ngày 10 thì tính các ngày 4 tới 10.</li>\n  <li>Dòng ghi ở tương lai (đồng hồ sai) cũng được tính: thà thiếu một thư.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "may_write([(\"M1\", 5), (\"M1\", 9)], \"M1\", 10)",
+          "output": "False"
+        },
+        {
+          "input": "may_write([(\"M1\", 3), (\"M1\", 9)], \"M1\", 10)",
+          "output": "True"
+        },
+        {
+          "input": "may_write([(\"M1\", 4), (\"M1\", 10)], \"M1\", 10)",
+          "output": "False"
+        }
+      ],
+      "hintsJson": [
+        "Write down for day 10 which days count, and find the smallest one.|||Hãy ghi ra với ngày 10 thì những ngày nào được tính, rồi tìm ngày nhỏ nhất.",
+        "You do not need an upper limit at all.|||Bạn không cần giới hạn trên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def may_write(sent, who, today, most=2, days=7):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def may_write(sent, who, today, most=2, days=7):\n    recent = [day for name, day in sent if name == who and day > today - days]\n    return len(recent) < most\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The agent does not know what happened last week; each run begins without a memory. Such limits therefore belong into the door, with a table behind it.</p>",
+      "solutionExplanationHtmlVi": "<p>Agent không biết tuần trước đã xảy ra gì; lượt chạy nào cũng bắt đầu không có trí nhớ. Vì vậy những giới hạn này phải nằm ở cánh cửa, phía sau có một cái bảng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two within the week",
+              "vi": "hai thư trong tuần"
+            },
+            "goi": "may_write([(\"M1\", 5), (\"M1\", 9)], \"M1\", 10)",
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the older one does not count any more",
+              "vi": "thư cũ không còn tính"
+            },
+            "goi": "may_write([(\"M1\", 3), (\"M1\", 9)], \"M1\", 10)",
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "day 4 still counts on day 10",
+              "vi": "ngày 10 vẫn tính ngày 4"
+            },
+            "goi": "may_write([(\"M1\", 4), (\"M1\", 10)], \"M1\", 10)",
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "letters to somebody else",
+              "vi": "thư gửi người khác"
+            },
+            "goi": "may_write([(\"M2\", 9), (\"M2\", 10), (\"M1\", 10)], \"M1\", 10)",
+            "mongDoi": "True",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a wrong clock; a limit of 0",
+              "vi": "đồng hồ sai; trần bằng 0"
+            },
+            "goi": "may_write([(\"M1\", 12), (\"M1\", 11)], \"M1\", 10), may_write([], \"M1\", 1, most=0)",
+            "mongDoi": "(False, False)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>day &gt;= today - days</code>: that is eight days.|||<code>day &gt;= today - days</code>: như vậy là tám ngày."
+        },
+        {
+          "loi": "Resetting the counter every Monday: two letters on Sunday, two on Monday.|||Mỗi thứ Hai đặt lại bộ đếm: hai thư ngày Chủ nhật, thêm hai thư ngày thứ Hai."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

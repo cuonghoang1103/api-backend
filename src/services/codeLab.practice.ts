@@ -63,6 +63,8 @@ export const PRACTICE_TRACK_BY_COURSE: Readonly<Record<string, string>> = Object
   'linux-bash': 'linux-bash-practice',
   // Courses (24/12/2026): rag-vector-search — SQL trên PostgreSQL + pgvector (máy chấm 'sql-pgvector') và Python, content/codelab/rag-practice.
   'rag-vector-search': 'rag-practice',
+  // Courses (24/12/2026): ai-agents — Python thuần (máy chấm 'py'), mô hình giả, content/codelab/agents-practice.
+  'ai-agents': 'agents-practice',
 });
 
 /**
@@ -105,6 +107,7 @@ export const PRACTICE_CATALOG: readonly MucDanhMuc[] = Object.freeze([
   { loai: 'course', ten: 'Python', courseSlug: 'python', trackSlug: 'python-practice' },
   { loai: 'course', ten: 'Linux & Bash', courseSlug: 'linux-bash', trackSlug: 'linux-bash-practice' },
   { loai: 'course', ten: 'RAG & Vector Search', courseSlug: 'rag-vector-search', trackSlug: 'rag-practice' },
+  { loai: 'course', ten: 'AI Agents', courseSlug: 'ai-agents', trackSlug: 'agents-practice' },
   { loai: 'course', ten: 'Node.js', courseSlug: 'nodejs', trackSlug: 'nodejs-practice' },
   { loai: 'course', ten: 'Forward Deployed Engineer', courseSlug: 'forward-deployed-engineer', trackSlug: 'forward-deployed-engineer-practice' },
   { loai: 'course', ten: 'Coding Interview Prep (DSA)', courseSlug: 'dsa-interview', trackSlug: 'dsa-interview-practice' },

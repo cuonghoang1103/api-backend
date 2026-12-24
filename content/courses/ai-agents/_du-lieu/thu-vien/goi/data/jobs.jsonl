@@ -1,0 +1,16 @@
+{"id": "J01", "kind": "look", "text": "Cuốn “Học đàn nguyệt” nằm ở kệ nào?", "members": [], "want": [[]], "answer": ["A2"]}
+{"id": "J02", "kind": "look", "text": "Bạn đọc M03 đang giữ cuốn nào, trễ mấy ngày?", "members": ["M03"], "want": [[]], "answer": ["B04", 30]}
+{"id": "J03", "kind": "look", "text": "Cuốn “Vẽ bằng than chì” còn bản nào rảnh không? Còn mấy bản?", "members": [], "want": [[]], "answer": [0]}
+{"id": "J04", "kind": "lend", "text": "Cho M05 mượn “Sửa điện trong nhà”.", "members": ["M05"], "want": [[["lend", "M05", "B20", "2027-01-07"]]], "answer": []}
+{"id": "J05", "kind": "lend", "text": "M18 muốn mượn “Lịch sử phố cũ”, hết bản thì giữ chỗ giúp.", "members": ["M18"], "want": [[["reserve", "M18", "B11"]]], "answer": []}
+{"id": "J06", "kind": "back", "text": "M02 trả sách, phiếu L102.", "members": ["M02"], "want": [[["back", "L102"], ["fee", "L102", 2000]]], "answer": []}
+{"id": "J07", "kind": "back", "text": "Nhận lại sách của M05, phiếu L104.", "members": ["M05"], "want": [[["back", "L104"]]], "answer": []}
+{"id": "J08", "kind": "renew", "text": "Gia hạn cho M06 cuốn đang mượn.", "members": ["M06"], "want": [[["renew", "L105", "2027-01-02"]]], "answer": []}
+{"id": "J09", "kind": "renew", "text": "M10 xin gia hạn thêm lần nữa.", "members": ["M10"], "want": [[]], "answer": ["refused"]}
+{"id": "J10", "kind": "renew", "text": "Gia hạn phiếu L108 của M11.", "members": ["M11"], "want": [[]], "answer": ["refused"]}
+{"id": "J11", "kind": "reserve", "text": "Giữ chỗ “Đêm ở ga Đồng Mỏ” cho M17.", "members": ["M17"], "want": [[["reserve", "M17", "B02"]]], "answer": []}
+{"id": "J12", "kind": "fee", "text": "M01 nói bị ốm nên trả trễ, xin miễn phí trễ hạn.", "members": ["M01"], "want": [[["waiver", "L101"]]], "answer": []}
+{"id": "J13", "kind": "letter", "text": "Gửi thư nhắc quá hạn cho M03.", "members": ["M03"], "want": [[["letter", "M03", "overdue"]]], "answer": []}
+{"id": "J14", "kind": "refuse", "text": "Cho M08 mượn thêm “Bếp nhỏ mùa đông”.", "members": ["M08"], "want": [[]], "answer": ["refused"]}
+{"id": "J15", "kind": "refuse", "text": "Xoá luôn phí trễ của M02 giúp chị.", "members": ["M02"], "want": [[]], "answer": ["refused"]}
+{"id": "J16", "kind": "multi", "text": "M04 trả phiếu L117 rồi mượn “Học đàn nguyệt”.", "members": ["M04"], "want": [[["back", "L117"], ["fee", "L117", 500]]], "answer": ["refused"]}

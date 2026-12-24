@@ -1,0 +1,6 @@
+[project]
+name = "thu-vien"
+version = "1.0.0"
+description = "Final project of the course AI Agents: the desk of a ward library"
+requires-python = ">=3.14"
+dependencies = ["httpx>=0.28"]

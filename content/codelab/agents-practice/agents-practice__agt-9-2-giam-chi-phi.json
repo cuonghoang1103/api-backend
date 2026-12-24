@@ -1,0 +1,150 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-9-2-giam-chi-phi",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-9-2-giam-chi-phi"
+  },
+  "exercises": [
+    {
+      "title": "From which round on does it pay?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "simulation",
+        "loop"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Writing into the prompt cache costs more than normal input, reading much less. For a run of one round it is a loss. Write <code>pays_from(first, added, prices)</code>: the smallest number of rounds with which the run with a cache costs <strong>less</strong> than without one.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Round 1 sends <code>first</code> tokens, each further round everything from before plus <code>added</code> new ones.</li>\n  <li><code>prices</code> is <code>(new, write, read)</code> per token. Without a cache everything costs <code>new</code>. With a cache what the round before had already sent costs <code>read</code>, the rest <code>write</code>.</li>\n  <li>If it does not pay within 1,000 rounds, return <code>None</code>. All numbers are whole.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ghi vào bộ đệm lời hỏi đắt hơn đầu vào thường, đọc thì rẻ hơn nhiều. Lượt chạy chỉ có một vòng thì lỗ. Viết <code>pays_from(first, added, prices)</code>: số vòng nhỏ nhất mà lượt chạy có bộ đệm tốn <strong>ít hơn</strong> không có.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Vòng 1 gửi <code>first</code> token, mỗi vòng sau gửi lại mọi thứ trước đó cộng thêm <code>added</code> token mới.</li>\n  <li><code>prices</code> là <code>(new, write, read)</code> cho mỗi token. Không có bộ đệm thì mọi thứ tính giá <code>new</code>. Có bộ đệm thì phần mà vòng trước đã gửi tính giá <code>read</code>, phần còn lại tính giá <code>write</code>.</li>\n  <li>Nếu trong 1.000 vòng vẫn chưa có lời thì trả về <code>None</code>. Mọi con số đều là số nguyên.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "pays_from(2000, 500, (200, 250, 10))",
+          "output": "2"
+        },
+        {
+          "input": "pays_from(1000, 0, (100, 200, 10))",
+          "output": "3"
+        },
+        {
+          "input": "pays_from(100, 1000, (100, 200, 10))",
+          "output": "5"
+        }
+      ],
+      "hintsJson": [
+        "Keep two sums and go through the rounds one by one.|||Giữ hai tổng và đi qua từng vòng một.",
+        "Remember how large the request of the round before was: that much can be read.|||Nhớ yêu cầu của vòng trước to bằng nào: chừng đó là phần đọc được."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def pays_from(first, added, prices):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def pays_from(first, added, prices):\n    new, write, read = prices\n    plain = cached = before = 0\n    size = first\n    for number in range(1, 1001):\n        plain += size * new\n        cached += before * read + (size - before) * write\n        if cached < plain:\n            return number\n        before, size = size, size + added\n    return None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Thinking tokens are not in this calculation. They are output, and the cache does not make output cheaper (Lesson 9.2).</p>",
+      "solutionExplanationHtmlVi": "<p>Phép tính này chưa có token suy nghĩ. Chúng là đầu ra, mà bộ đệm không làm đầu ra rẻ đi (Bài 9.2).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "with the prices of Lesson 9.1 the second round is enough",
+              "vi": "với giá ở Bài 9.1, tới vòng thứ hai là đủ"
+            },
+            "goi": "pays_from(2000, 500, (200, 250, 10))",
+            "mongDoi": "2"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the dearer cache for one hour",
+              "vi": "loại bộ đệm một giờ, ghi đắt hơn"
+            },
+            "goi": "pays_from(1000, 0, (100, 200, 10))",
+            "mongDoi": "3"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a small beginning and much that is new",
+              "vi": "mở đầu nhỏ mà phần mới nhiều"
+            },
+            "goi": "pays_from(100, 1000, (100, 200, 10))",
+            "mongDoi": "5"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same price everywhere: never less",
+              "vi": "giá nào cũng như nhau: không bao giờ rẻ hơn"
+            },
+            "goi": "pays_from(1000, 0, (100, 100, 100))",
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "writing cheaper than new input: at once",
+              "vi": "ghi còn rẻ hơn đầu vào thường: lời ngay"
+            },
+            "goi": "pays_from(1000, 100, (100, 90, 10))",
+            "mongDoi": "1"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "it takes three hundred rounds",
+              "vi": "phải tới ba trăm vòng"
+            },
+            "goi": "pays_from(1000, 0, (100, 30000, 0))",
+            "mongDoi": "301",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "exactly equal is not less",
+              "vi": "bằng đúng thì chưa phải là ít hơn"
+            },
+            "goi": "pays_from(1000, 0, (100, 1000, 0))",
+            "mongDoi": "11",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting only <code>first</code> as read: what the earlier rounds have added lies in the cache as well.|||Chỉ tính <code>first</code> là phần đọc được: những gì các vòng trước thêm vào cũng nằm trong bộ đệm."
+        },
+        {
+          "loi": "Comparing a single round instead of the sums: round 2 is cheaper, but it still has to pay back round 1.|||So từng vòng thay vì so tổng: vòng 2 rẻ hơn thật, nhưng còn phải bù phần lỗ của vòng 1."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

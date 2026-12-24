@@ -104,5 +104,51 @@ Cách tạo: Chatterbox (giấy phép MIT), `sinh.py` với `mochi.json`, thu ha
 
 Cách tạo: Kokoro v1.1-zh, giọng zf_038 (Apache-2.0), sinh từ pinyin; hai bản làm bằng `cam-than-trung.sh`. Ghi nguồn: Kokoro-82M (hexgrad), LongMaoData.
 
+## Tiếng Việt, CuongMiniVer8 (`viet/`, gốc ở `goc-wav-viet/`)
+
+Chất giọng A: sáng, chút robot. Chủ web chọn 25/12/2026.
+
+| Tệp | Lời |
+|---|---|
+| chao-1 | Chào bạn nhé! |
+| chao-2 | Mình đây này! |
+| phanKhich-1 | Oa, vui quá! |
+| phanKhich-2 | Thích quá đi mất! |
+| cuoiTit-1 | Hí hí! |
+| cuoiTit-2 | Hi hi, nhột quá! |
+| hoi-1 | Ủa, sao thế? |
+| hoi-2 | Gì thế nhỉ? |
+| ngacNhien-1 | Oa! |
+| ngacNhien-2 | Ơ, thật á? |
+| tuHao-1 | Ta đa! |
+| tuHao-2 | Thấy mình giỏi không? |
+| ngai-1 | Có gì đâu mà. |
+| ngai-2 | Hì hì, ngại quá. |
+| ngap-1 | Buồn ngủ quá. |
+| ngap-2 | Ôi, mắt díp lại rồi. |
+| tiec-1 | Trời ơi. |
+| tiec-2 | Á, suýt nữa! |
+| coVu-1 | Cố lên nhé! |
+| coVu-2 | Bạn làm được mà! |
+| dangNghi-1 | Để mình nghĩ xem. |
+| dangNghi-2 | Ừm, chờ mình tí. |
+| nghiRa-1 | A, ra rồi! |
+| nghiRa-2 | À, mình biết rồi! |
+| dung-1 | Đúng rồi! |
+| dung-2 | Quá chuẩn! |
+| xongBai-1 | Xong rồi này! |
+| xongBai-2 | Hoan hô, xong rồi! |
+
+Cách tạo: `cam-than-viet.py` thu câu ngắn nằm giữa một câu dài (F5 đọc câu cực ngắn rất méo) rồi cắt ra; `cam-than-viet-chat.py a <vào> <ra>` nâng cả thân giọng 5 nửa cung, cao độ giữa về quanh 300 Hz, thêm chút vang. Dời đều cả câu nên dấu thanh giữ nguyên. Kiểm bằng máy chép lời ở bản cuối.
+Câu dài, thuyết minh, phim: dùng xưởng giọng ở máy nhà, `noi.py vi "câu"`.
+
 ## Lên web
 `frontend/public/sounds/cuongmini/cam-than/<giọng>/`: nén lại từ các tệp trên, một kênh; Nana 32 kHz 40 kbps, ba giọng kia 24 kHz 32 kbps. Mỗi giọng dưới 155 KB. Luật kêu: `components/cuongmini/tieng/boTieng.ts`.
+
+## Đọc lời nhắn thành tiếng (phương án, chưa bật)
+Khi người dùng chọn giọng Việt và web đang ở tiếng Việt, bong bóng lời nhắn có thể đọc luôn câu đang hiện.
+- **Thu trước, không đọc trực tiếp:** 332 câu (327 lời nhắn, 5 câu cửa miệng). Danh sách: `npx tsx scripts/giong-cuongmini/xuat-loi-nhan.ts`. Từ tiếng Anh trong câu phải ghi cách đọc rồi nghe lại trước khi dùng.
+- **Dung lượng:** ước chừng 12 KB một câu, cả bộ khoảng 4 MB, nên để trên R2 thay vì trong kho mã. Mỗi lần chỉ tải đúng câu sắp hiện.
+- **Khi nào đọc:** đúng luật im của `boTieng.ts`, thêm hai điều: chỉ khi người dùng đã chạm trang, và lời nhắn đầu tiên trong phiên không đọc để không ai giật mình.
+- **Công tắc riêng** "Đọc lời nhắn", mặc định TẮT: tự nói thành câu khi không ai hỏi là việc phiền hơn hẳn một tiếng kêu ngắn.
+- **Bong bóng** đang đọc thì ở lại tới khi đọc xong; đóng bong bóng là dừng tiếng.

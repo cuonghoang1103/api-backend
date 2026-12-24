@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 25/12/2026 — CuongMini ở sảnh ngoại ngữ mất tiếng khi đi qua lại giữa các tiệm
+- **Triệu chứng:** chủ web báo đang nói dễ thương bỗng im. Trên iPhone, iPad có thể câm từ đầu.
+- **Nguyên nhân:** (1) `pho/ConPho.tsx` cố ý chỉ phát tiếng lần đầu ở mỗi tiệm, lần sau chỉ đổi chữ; (2) `tiengCuongMini.ts` mở khoá thẻ audio bằng `data:audio/wav`, bị `media-src` của CSP chặn; (3) biểu tượng loa đọc trạng thái một lần lúc mở trang nên có thể hiện "đang bật" khi loa chung đã tắt; (4) câu Trung chưa có tệp tiếng.
+- **Cách sửa:** lần nào sang tiệm cũng nói, dừng êm câu cũ 120 ms; mở khoá bằng tệp thật `/sounds/cuongmini/im.mp3`; loa đọc theo kho chung và khi tắt thì ghi rõ "Đang tắt tiếng, chạm để bật"; đang có nhạc cũng báo.
+- **Ảnh hưởng:** từ lượt 21 tới lượt 25, trang /language.
+- **Bài học:** im lặng có chủ ý mà không nói lý do thì người dùng thấy là hỏng. Thử tiếng phải thử dưới CSP thật và trên WebKit, máy chủ thử không có CSP thì không lộ ra.
+
 ### 24/12/2026 — /courses — cuộn ở máy yếu có khung 60 tới 80 ms, kể cả khi tắt hiệu ứng (CUONKY2412)
 - **Triệu chứng:** web thật bản 23, CPU chậm 4 lần: 4,34% khung trên 25 ms khi bật hiệu ứng, 2,70% khi tắt.
 - **Nguyên nhân:** `useMucDangXem` gọi ở gốc `TrangV2.tsx`, nên mỗi lần cuộn sang học kỳ khác React dựng lại gần trăm thẻ (45 tới 50 ms); dòng đang chọn lại chuyển màu 120 ms trong cột không có lớp riêng, mỗi khung vẽ lại cả tài liệu.

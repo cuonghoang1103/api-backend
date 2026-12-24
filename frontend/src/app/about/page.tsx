@@ -41,7 +41,7 @@ import { BIO, OWNER, OWNER_TODO, PLACEHOLDER_LABEL, aboutCopy } from './aboutCop
 import { BUILT } from './aboutProducts';
 import SkillsExplorer from '@/components/about/SkillsExplorer';
 import SystemMap from '@/components/about/SystemMap';
-import { NGUON_MOCHI, NGUON_NANA, NGUON_TRUNG } from '@/components/cuongmini/tieng/boTieng';
+import { NGUON_MOCHI, NGUON_NANA, NGUON_TRUNG, NGUON_VIET } from '@/components/cuongmini/tieng/boTieng';
 import s from './about.module.css';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -683,7 +683,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <p className={s.nguonGiong}>{lang === 'vi' ? 'Giọng của CuongMini' : "CuongMini's voices"}: <span lang="ja">{NGUON_NANA}</span> · {NGUON_TRUNG} · {NGUON_MOCHI}</p>
+      <p className={s.nguonGiong}>{lang === 'vi' ? 'Giọng của CuongMini' : "CuongMini's voices"}: <span lang="ja">{NGUON_NANA}</span> · {NGUON_TRUNG} · {NGUON_MOCHI} · {NGUON_VIET}</p>
 
       {/* Dưới ui-v2 chân trang chung (ChanTrangWeb, app/layout.tsx) thay chỗ này; `?ui=v1` vẫn thấy chân trang cũ. */}
       <div className="ct-chi-v1">

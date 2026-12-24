@@ -8,7 +8,7 @@ import { trangCam } from '../loiNhan/trangCam';
 
 export const CAC_TIENG = ['chao', 'phanKhich', 'cuoiTit', 'hoi', 'ngacNhien', 'tuHao', 'ngai', 'ngap', 'tiec', 'coVu', 'dangNghi', 'nghiRa', 'dung', 'xongBai'] as const;
 export type TenTieng = (typeof CAC_TIENG)[number];
-export const CAC_GIONG = ['nana', 'mochi', 'trung', 'trung-robot'] as const;
+export const CAC_GIONG = ['nana', 'viet', 'mochi', 'trung', 'trung-robot'] as const;
 export type GiongRobot = (typeof CAC_GIONG)[number];
 export const GIONG_MAC_DINH: GiongRobot = 'nana';
 /** Dữ liệu cũ hay lạ thì về giọng mặc định. */
@@ -38,8 +38,8 @@ export const doTo = (am: number, gio: number): number => Math.min(1, Math.max(0,
 export const duongTieng = (g: GiongRobot, t: TenTieng, cach: 1 | 2): string => `/sounds/cuongmini/cam-than/${g}/${t}-${cach}.mp3?v=1`;
 
 export const TEN_GIONG: Record<GiongRobot, { vi: [string, string]; en: [string, string] }> = {
-  nana: { vi: ['Tiếng Nhật', 'Nana, mặc định'], en: ['Japanese', 'Nana, the default'] }, mochi: { vi: ['Tiếng Anh', 'Mochi'], en: ['English', 'Mochi'] },
+  nana: { vi: ['Tiếng Nhật', 'Nana, mặc định'], en: ['Japanese', 'Nana, the default'] }, viet: { vi: ['Tiếng Việt', 'Giọng sáng, chút robot'], en: ['Vietnamese', 'Bright, a little robotic'] }, mochi: { vi: ['Tiếng Anh', 'Mochi'], en: ['English', 'Mochi'] },
   trung: { vi: ['Tiếng Trung', 'Giọng thường'], en: ['Chinese', 'Natural voice'] }, 'trung-robot': { vi: ['Tiếng Trung', 'Chất robot'], en: ['Chinese', 'Robot voice'] },
 };
 /** VOICEVOX bắt buộc ghi nguồn ở nơi người dùng xem được. */
-export const NGUON_NANA = 'VOICEVOX:春歌ナナ (CV:春歌ナナ)'; export const NGUON_TRUNG = 'Kokoro-82M (hexgrad), LongMaoData'; export const NGUON_MOCHI = 'Chatterbox (Resemble AI)';
+export const NGUON_NANA = 'VOICEVOX:春歌ナナ (CV:春歌ナナ)'; export const NGUON_TRUNG = 'Kokoro-82M (hexgrad), LongMaoData'; export const NGUON_MOCHI = 'Chatterbox (Resemble AI)'; export const NGUON_VIET = 'CuongMiniVer8';

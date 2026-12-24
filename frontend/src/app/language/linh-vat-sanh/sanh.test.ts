@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { CAU_NHAT_TRUNG } from './cauNhatTrung';
-import { CAU_NOI, chonCau, chonCauRanh, chuTron, CO_TIENG, NHO_SANH, NHOM_RANH, nhomTheoTinhHinh, tachDoc, tiengLuot, type NhomCau, type TiengNoi } from './cauNoi';
+import { CAU_NOI, chonCau, chonCauRanh, chonCauTiem, chuTron, CO_TIENG, NHO_SANH, NHOM_RANH, nghiSanh, nhomTheoTinhHinh, tachDoc, tiengLuot, type NhomCau, type TiengNoi } from './cauNoi';
 import { CUA, mocVaoCua, nenDien } from '../pho/vaoCua';
 
 test('câu CuongMini nói: ngắn, đủ hai thứ tiếng, không có số phải đọc', () => {
@@ -52,3 +52,16 @@ test('phát giọng Nhật ở đâu thì ở đó có dòng ghi nguồn VOICEVO
 test('toạ độ cửa khớp kịch bản xuất ảnh', () => {
   const x = readFileSync('scripts/hinh/pho-ngoai-ngu/xuat-anh.mjs', 'utf8'); for (const [ma, t] of [['en', 'anh'], ['zh', 'trung']] as const) assert.ok(x.includes(`${t}: [${CUA[ma].o.join(', ')}]`), t);
 });
+test('mở khoá tiếng trên iPhone bằng tệp thật cùng nguồn: chính sách của trang chặn data: và blob:', () => {
+  const doc = (f: string) => readFileSync(f, 'utf8'); const csp = /"media-src 'self' https[^"]*"/.exec(doc('frontend/next.config.js'))?.[0] ?? ''; assert.ok(csp); assert.doesNotMatch(csp, /data:/);
+  for (const f of ['frontend/src/app/language/linh-vat-sanh/tiengCuongMini.ts', 'frontend/src/components/cuongmini/tieng/phatTieng.ts', 'frontend/src/components/language/mascot/mascot.tsx']) assert.doesNotMatch(doc(f), /['"`]data:audio|createObjectURL|\.src = ['"`]blob:/, f);
+  assert.match(doc('frontend/src/app/language/linh-vat-sanh/tiengCuongMini.ts'), /IM_LANG = '\/sounds\/cuongmini\/im\.mp3'/); const n = statSync('frontend/public/sounds/cuongmini/im.mp3').size; assert.ok(n > 80 && n < 2000, `${n}`);
+});
+test('loa tắt thì nói rõ là đang tắt; nghe theo kho chung chứ không đọc một lần lúc mở', () => {
+  const h = readFileSync('frontend/src/app/language/linh-vat-sanh/useCuongMiniSanh.ts', 'utf8'); assert.match(h, /tat = usePreferencesStore\(\(x\) => x\.tiengRobot\) === false/); assert.doesNotMatch(h, /datTatLoa|let cuoi/); const l = readFileSync('frontend/src/app/language/linh-vat-sanh/LoiCuongMini.tsx', 'utf8'); assert.match(l, /Đang tắt tiếng, chạm để bật/); assert.match(l, /Sound is off/);
+});
+test('sang tiệm lần nào cũng có câu đúng tiếng, 24 câu gần nhất không lặp kể cả chạy qua chạy lại ba tiệm', () => {
+  let gan: string[] = []; const T: TiengNoi[] = ['en', 'ja', 'zh']; for (let i = 0; i < 120; i++) { const t = T[(i * 7 + (i >> 2)) % 3]; const c = i % 4 === 3 ? chonCauRanh(t, gan, (i * 0.31) % 1, true) : chonCauTiem(t, gan, (i * 0.31) % 1); assert.equal(c.tieng, t); assert.ok(!gan.includes(c.id), `${i} ${c.id}`); gan = [...gan, c.id].slice(-NHO_SANH); }
+  const giua = CAU_NOI.filter((c) => NHOM_RANH.en.includes(c.nhom)).map((c) => c.en.length).sort((a, b) => a - b); for (let i = 0; i < 20; i++) assert.ok(chonCauRanh('en', [], i / 20, true).en.length >= giua[giua.length >> 1]); // chạm vào robot thì nói câu dài
+});
+test('đứng một chỗ: 8 tới 14 giây một câu, vắng 90 giây thì thưa, bốn phút thì thôi', () => { assert.deepEqual([nghiSanh(0, 0), nghiSanh(89_000, 1), nghiSanh(91_000), nghiSanh(151_000), nghiSanh(241_000)], [8000, 14_000, 24_000, 45_000, null]); const p = readFileSync('frontend/src/app/language/pho/ConPho.tsx', 'utf8'); assert.doesNotMatch(p, /daGioiThieu/); assert.match(p, /treo = 250/); });

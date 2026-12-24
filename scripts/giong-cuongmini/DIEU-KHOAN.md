@@ -26,3 +26,7 @@ Mô hình ghi Apache-2.0 (https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), d�
 ## Tiếng cảm thán dùng ở mọi trang (đọc lại 24/12/2026)
 - 春歌ナナ: dùng cho web có thu phí, app, và làm giọng cho nhân vật khác đều được; phải ghi nguồn ở nơi người dùng xem được. Có ở Cài đặt → Giao diện, trang Giới thiệu, sảnh ngoại ngữ, khoá Dekiru.
 - Không để bị hiểu là sản phẩm chính thức của họ. Cho hát để kinh doanh thì phải liên hệ trước.
+
+## Tiếng Việt: CuongMiniVer8
+Làm từ giọng của chính chủ web, đọc bằng F5-TTS. Không nhân bản giọng người khác. Điều khoản chi tiết để ở kho giọng của chủ web.
+Cách tạo: `cam-than-viet.py` thu câu ngắn trong câu dài rồi cắt, `cam-than-viet-chat.py` kiểu a.

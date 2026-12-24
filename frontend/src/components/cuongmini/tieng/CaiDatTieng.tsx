@@ -5,7 +5,7 @@ import { AudioLines, Check, Play, VolumeX } from 'lucide-react';
 import { SettingsCard, SettingsRow, Toggle } from '@/components/settings/primitives';
 import { useDich } from '@/lib/useDich';
 import { usePreferencesStore } from '@/store/preferencesStore';
-import { AM_MAC_DINH, CAC_GIONG, docGiong, NGUON_NANA, NGUON_MOCHI, NGUON_TRUNG, TEN_GIONG, type GiongRobot, type TenTieng } from './boTieng';
+import { AM_MAC_DINH, CAC_GIONG, docGiong, NGUON_NANA, NGUON_MOCHI, NGUON_TRUNG, NGUON_VIET, TEN_GIONG, type GiongRobot, type TenTieng } from './boTieng';
 import { ngheThu } from './phatTieng';
 import { useTiengRobot } from './useTiengRobot';
 import './tieng.css';
@@ -30,7 +30,7 @@ export default function CaiDatTieng() {
         <div className="cm-giong-dong" data-chon={!bat || undefined}><label><input type="radio" name="cm-giong" checked={!bat} onChange={() => chon(null)} data-im /><span className="cm-giong-dau" aria-hidden>{!bat && <Check size={14} />}</span><span><b>{tr('Không tiếng', 'No sound')}</b><small>{tr('Chỉ diễn, không kêu', 'Moves only, no sound')}</small></span></label><VolumeX size={16} aria-hidden className="cm-giong-im" /></div>
       </fieldset>
       <p className="cm-nguon">{tr('Ở khoá tiếng Anh, Nhật, Trung thì CuongMini kêu bằng đúng tiếng đó.', 'In the English, Japanese and Chinese courses CuongMini uses that language.')}</p>
-      <p className="cm-nguon">{tr('Giọng Nhật', 'Japanese voice')}: <span lang="ja">{NGUON_NANA}</span>. {tr('Giọng Trung', 'Chinese voice')}: {NGUON_TRUNG}. {tr('Giọng Anh', 'English voice')}: {NGUON_MOCHI}.</p>
+      <p className="cm-nguon">{tr('Giọng Nhật', 'Japanese voice')}: <span lang="ja">{NGUON_NANA}</span>. {tr('Giọng Trung', 'Chinese voice')}: {NGUON_TRUNG}. {tr('Giọng Anh', 'English voice')}: {NGUON_MOCHI}. {tr('Giọng Việt', 'Vietnamese voice')}: {NGUON_VIET}.</p>
     </SettingsCard>
   );
 }

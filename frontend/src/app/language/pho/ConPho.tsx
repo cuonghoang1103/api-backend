@@ -72,19 +72,19 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
   /* CuongMini */
   const chay = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const) !== 'nhe' && kc.hieuUng; // máy yếu thì bỏ mưa và các chi tiết chạy hoài ở ba tiệm
   const nhom = useMemo(() => (sanSang ? { vangNgay, due: tiep?.due ?? 0, streak, dangHoc: !!tiep } : null), [sanSang, vangNgay, tiep, streak]);
-  const cm = useCuongMiniSanh(nhom, () => dangO.current, () => dangMo.current || dangDi); const { noi } = cm; const hoi = useNutNoiStore((x) => x.mo);
+  const cm = useCuongMiniSanh(nhom, () => dangO.current, () => dangMo.current || dangDi); const { noi, sangTiem, toiTiem: toiNoi } = cm; const hoi = useNutNoiStore((x) => x.mo);
   const tay = useRef<TayNam>(null); const san = useRef<HTMLDivElement>(null);
   const [co, setCo] = useState(150); const [ben, setBen] = useState<{ ben: 'trai' | 'phai'; x: number }>({ ben: 'phai', x: 0 }); const [dangDi, setDangDi] = useState(false); const [mo, setMo] = useState<MaTieng | null>(null); const [re, setRe] = useState<MaTieng | null>(null); const [rongTiem, setRongTiem] = useState(360);
   useEffect(() => { const f = () => setCo(window.innerWidth < 760 ? 108 : 150); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   useChoCuaTrang(san, mo !== null);
   const datBen = useCallback((b: 'trai' | 'phai', x: number) => setBen({ ben: b, x }), []);
 
-  /** Rê (hay vuốt, trên điện thoại) tới tiệm nào thì tiệm đó sáng, CuongMini đi tới và nói bằng tiếng của tiệm đó. Tiếng chỉ phát lần đầu mỗi tiệm, sau đó chỉ đổi chữ. */
-  const hen = useRef(0); const daGioiThieu = useRef(new Set<MaTieng>()); const dangO = useRef<MaTieng | null>(null);
-  const toiTiem = useCallback((code: MaTieng, treo = 140) => {
+  /** Rê (hay vuốt, trên điện thoại) tới tiệm nào thì tiệm đó sáng, CuongMini đi tới và nói bằng tiếng của tiệm đó. Lần nào sang tiệm khác cũng nói; rê lướt qua dưới 250 ms thì không. */
+  const hen = useRef(0); const dangO = useRef<MaTieng | null>(null);
+  const toiTiem = useCallback((code: MaTieng, treo = 250) => {
     window.clearTimeout(hen.current); setRe(code); if (dangO.current === code) return;
-    hen.current = window.setTimeout(() => { dangO.current = code; tay.current?.diToi(code, () => { const moi = !daGioiThieu.current.has(code); daGioiThieu.current.add(code); noi(code, !moi); }); }, treo);
-  }, [noi]);
+    hen.current = window.setTimeout(() => { dangO.current = code; sangTiem(code); tay.current?.diToi(code, () => toiNoi(code)); }, treo);
+  }, [sangTiem, toiNoi]);
   const roi = useCallback(() => { window.clearTimeout(hen.current); setRe(null); }, []);
   useEffect(() => () => window.clearTimeout(hen.current), []);
   useEffect(() => { // điện thoại: tiệm nằm giữa màn hình là tiệm đang xem. Chỉ tính từ lúc người học tự vuốt.
@@ -136,7 +136,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
         </nav>
         <div className={s.duong}>
           <div className={s.choLoi} data-ben={ben.ben} data-an={dangDi || undefined} style={{ '--x': `${ben.x}px`, '--co': `${co}px` } as CSSProperties}>
-            <LoiCuongMini cau={cm.cau} nn={nn} tat={cm.tat} onLoa={cm.doiLoa} onHoi={hoi} ben={ben.ben} />
+            <LoiCuongMini cau={cm.cau} nn={nn} tat={cm.tat} coNhac={cm.coNhac} onLoa={cm.doiLoa} onHoi={hoi} ben={ben.ben} />
           </div>
         </div>
         <SanKhau ref={tay} co={co} mat={cm.cau?.mat ?? 'thuong'} dangNoi={cm.dangNoi} ten={c.bamRobot} onBam={() => cm.noiRanh(dangO.current ?? 'en')} onBen={datBen} onDi={setDangDi} onMo={setMo} />

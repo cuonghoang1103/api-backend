@@ -25,7 +25,7 @@ export default function BongLoiNhan({ duong, en, xong }: { duong: string; en: bo
   /** Đo thử từng bề ngang ngay trong khung hình này, chưa ai thấy gì. */
   const dat = useCallback((buoc: boolean) => {
     const e = ref.current; const r = timRobot(); if (!e || !r) { hetRef.current(); return; } const canh = e.style; canh.pointerEvents = 'none';
-    try { for (const rong of RONG) { canh.maxWidth = `${Math.min(rong, window.innerWidth - 84)}px`; bop(e); const w = e.offsetWidth; const h = e.offsetHeight; const c = buoc ? choMo(r.o, w, h) : timCho(r.o, w, h); if (c) { datCho({ ...c, rong: w }); return; } } } finally { canh.pointerEvents = ''; }
+    try { for (const rong of RONG) { canh.maxWidth = `${Math.min(rong, window.innerWidth - 84)}px`; bop(e); const w = e.offsetWidth; const h = e.offsetHeight; const c = buoc ? choMo(r.o, w, h) : timCho(r.o, w, h); if (c) { datCho({ ...c, rong: w + 1 }); /* offsetWidth làm tròn xuống: thiếu nửa px là chữ rớt dòng */ return; } } } finally { canh.pointerEvents = ''; }
     if (r.canh) { hetRef.current(); return; } datCho({ x: Math.max(4, r.o.left - 10), y: r.o.top - 12, duoi: 'day', rong: 0, gon: true });
   }, []);
   /* Đổi ngôn ngữ lúc đang hiện: chữ đổi ngay (cùng một câu, thứ tiếng kia), dài ngắn khác đi nên tìm chỗ lại. */

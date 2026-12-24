@@ -1,0 +1,193 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-5-2-orchestrator",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-5-2-orchestrator"
+  },
+  "exercises": [
+    {
+      "title": "Who can start already?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "graph",
+        "set"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>The leader has cut a job into parts. Some need the result of others. Write <code>waves(parts)</code>: groups of parts that may run at the same time, one group after the other. <code>parts</code> maps each name to the list of names that must be finished first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Each part comes into the <strong>earliest</strong> group in which everything it needs is finished. The names in a group are in alphabetical order.</li>\n  <li>A part needs something that does not exist: <code>ValueError</code> with the text <code>unknown part: x</code> (only the first one in alphabetical order). Check this first, before looking for circles.</li>\n  <li>Parts wait for each other in a circle: <code>ValueError</code> with the text <code>circle: a, b</code> (all that can never start, in alphabetical order).</li>\n</ul>",
+      "problemHtmlVi": "<p>Người điều phối đã cắt việc thành nhiều phần. Có phần cần kết quả của phần khác. Viết <code>waves(parts)</code>: các nhóm phần việc chạy được cùng lúc, nhóm này xong mới tới nhóm kia. <code>parts</code> nối mỗi tên với danh sách những tên phải xong trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mỗi phần nằm ở nhóm <strong>sớm nhất</strong> mà mọi thứ nó cần đã xong. Trong nhóm, các tên xếp theo bảng chữ cái.</li>\n  <li>Phần nào cần một thứ không tồn tại: <code>ValueError</code> với chữ <code>unknown part: x</code> (chỉ cái đầu tiên theo bảng chữ cái). Kiểm điều này trước, rồi mới tìm vòng.</li>\n  <li>Các phần chờ nhau thành vòng: <code>ValueError</code> với chữ <code>circle: a, b</code> (mọi phần không bao giờ bắt đầu được, theo bảng chữ cái).</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "waves({\"look\": [], \"rules\": [], \"plan\": [\"look\", \"rules\"], \"tell\": [\"plan\"]})",
+          "output": "[['look', 'rules'], ['plan'], ['tell']]"
+        },
+        {
+          "input": "waves({\"b\": [], \"a\": []})",
+          "output": "[['a', 'b']]"
+        },
+        {
+          "input": "waves({})",
+          "output": "[]"
+        }
+      ],
+      "hintsJson": [
+        "Again and again: who is not finished, and needs only finished ones?|||Lặp đi lặp lại: ai chưa xong, và chỉ cần những phần đã xong?",
+        "<code>set(needs) &lt;= done</code> asks whether all needs are finished.|||<code>set(needs) &lt;= done</code> hỏi xem mọi thứ nó cần đã xong chưa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def waves(parts):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def waves(parts):\n    unknown = {need for needs in parts.values() for need in needs} - set(parts)\n    if unknown:\n        raise ValueError(f\"unknown part: {min(unknown)}\")\n    done, groups = set(), []\n    while len(done) < len(parts):\n        ready = sorted(\n            name for name, needs in parts.items()\n            if name not in done and set(needs) <= done\n        )\n        if not ready:\n            raise ValueError(\"circle: \" + \", \".join(sorted(set(parts) - done)))\n        groups.append(ready)\n        done |= set(ready)\n    return groups\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The program finds the order, not the model. And a circle is reported before a single helper has cost money.</p>",
+      "solutionExplanationHtmlVi": "<p>Thứ tự do chương trình tìm ra, không phải mô hình. Và cái vòng được báo trước khi có cộng sự nào kịp tốn tiền.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three waves",
+              "vi": "ba nhóm"
+            },
+            "goi": "waves({\"look\": [], \"rules\": [], \"plan\": [\"look\", \"rules\"], \"tell\": [\"plan\"]})",
+            "mongDoi": "[['look', 'rules'], ['plan'], ['tell']]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nobody waits",
+              "vi": "không ai phải chờ"
+            },
+            "goi": "waves({\"b\": [], \"a\": []})",
+            "mongDoi": "[['a', 'b']]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing to do",
+              "vi": "không có việc"
+            },
+            "goi": "waves({})",
+            "mongDoi": "[]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "as early as possible",
+              "vi": "càng sớm càng tốt"
+            },
+            "goi": "waves({\"z\": [\"y\"], \"y\": [\"x\"], \"x\": [], \"early\": []})",
+            "mongDoi": "[['early', 'x'], ['y'], ['z']]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a part that nobody does",
+              "vi": "một phần không ai làm"
+            },
+            "goi": "waves({\"pay\": [\"approve\"], \"look\": []})",
+            "nem": "ValueError",
+            "chua": "unknown part: approve"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two wait for each other",
+              "vi": "hai bên chờ nhau"
+            },
+            "goi": "waves({\"a\": [\"b\"], \"b\": [\"a\"], \"c\": []})",
+            "nem": "ValueError",
+            "chua": "circle: a, b"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "whoever waits for a circle can never start either",
+              "vi": "ai chờ một cái vòng thì cũng không bao giờ bắt đầu được"
+            },
+            "goi": "waves({\"a\": [\"b\"], \"b\": [\"a\"], \"c\": [\"a\"], \"d\": []})",
+            "nem": "ValueError",
+            "chua": "circle: a, b, c"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three unknown ones: name the first",
+              "vi": "ba cái lạ: nêu cái đầu tiên"
+            },
+            "goi": "waves({\"b\": [\"y\"], \"a\": [\"x\", \"z\"]})",
+            "nem": "ValueError",
+            "chua": "^unknown part: x$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the circle in alphabetical order",
+              "vi": "cái vòng theo bảng chữ cái"
+            },
+            "goi": "waves({\"b\": [\"a\"], \"a\": [\"b\"]})",
+            "nem": "ValueError",
+            "chua": "^circle: a, b$"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an unknown part and a circle: the unknown part comes first",
+              "vi": "vừa có cái lạ vừa có vòng: báo cái lạ trước"
+            },
+            "goi": "waves({\"b\": [\"a\"], \"a\": [\"b\", \"q\"]})",
+            "nem": "ValueError",
+            "chua": "^unknown part: q$",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "waiting for itself",
+              "vi": "tự chờ chính mình"
+            },
+            "goi": "waves({\"a\": [\"a\"]})",
+            "nem": "ValueError",
+            "chua": "circle: a",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding a name to <code>done</code> while the group is still being collected: then two parts land in one group although one waits for the other.|||Thêm tên vào <code>done</code> trong lúc còn đang gom nhóm: khi đó hai phần rơi vào cùng nhóm dù phần này chờ phần kia."
+        },
+        {
+          "loi": "No check for “nobody is ready”: the loop then never ends.|||Không kiểm “chẳng ai sẵn sàng”: vòng lặp sẽ không bao giờ dừng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

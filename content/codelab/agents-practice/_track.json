@@ -1,0 +1,241 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "agents-practice",
+  "name": "AI Agents: bài luyện chấm thật",
+  "language": "python",
+  "color": "#0EA5E9",
+  "docsUrl": "https://modelcontextprotocol.io",
+  "status": "PUBLISHED",
+  "level": "INTERMEDIATE",
+  "description": "Bộ luyện đi kèm khoá AI Agents. Mỗi đề là một mẩu của agent viết bằng Python: đọc câu trả lời của mô hình, đạp phanh, dựng cửa, chấm hai điểm, chạy tiếp sau khi sập. Mô hình trong đề đều là mô hình giả, chấm ngay trong trình duyệt. Không cần cài gì, không tốn tiền.",
+  "modules": [
+    {
+      "slug": "agt-0-1-vong-lap-agent",
+      "name": "0.1 The model wishes, the program acts",
+      "level": "BEGINNER",
+      "description": "Luyện: Làm theo điều mô hình muốn"
+    },
+    {
+      "slug": "agt-0-2-khi-nao-can-agent",
+      "name": "0.2 Workflow or agent?",
+      "level": "BEGINNER",
+      "description": "Luyện: Có phải lúc nào cũng một đường?"
+    },
+    {
+      "slug": "agt-0-3-phong-lab",
+      "name": "0.3 The machine that marks",
+      "level": "BEGINNER",
+      "description": "Luyện: Tìm dòng REPORT · Hai điểm, không bao giờ cộng lại"
+    },
+    {
+      "slug": "agt-1-1-tu-viet-loop",
+      "name": "1.1 Two dialects, one loop",
+      "level": "BEGINNER",
+      "description": "Luyện: Claude vừa nói gì? · GPT viết JSON, đôi khi hỏng · Lời gọi nào cũng có kết quả chưa?"
+    },
+    {
+      "slug": "agt-1-2-trang-thai",
+      "name": "1.2 What travels, and what is kept",
+      "level": "BEGINNER",
+      "description": "Luyện: Vì sao lượt cuối đắt nhất · Cất vào tệp, rồi lấy ra lại"
+    },
+    {
+      "slug": "agt-1-3-diem-dung",
+      "name": "1.3 Brakes",
+      "level": "BEGINNER",
+      "description": "Luyện: Cái giá không ai biết · Chạy vòng vòng"
+    },
+    {
+      "slug": "agt-1-6-lab",
+      "name": "1.6 A careless model",
+      "level": "BEGINNER",
+      "description": "Luyện: Ý bạn là request_refund? · Kiểm tham số trước khi làm"
+    },
+    {
+      "slug": "agt-2-1-nguyen-tac-tool",
+      "name": "2.1 Descriptions that say something",
+      "level": "BEGINNER",
+      "description": "Luyện: Mô tả mà như không"
+    },
+    {
+      "slug": "agt-2-3-loi-tool",
+      "name": "2.3 Errors with a way out",
+      "level": "BEGINNER",
+      "description": "Luyện: Không có kho đó, có phải ý bạn là …?"
+    },
+    {
+      "slug": "agt-3-1-mcp-la-gi",
+      "name": "3.1 Messages on a wire",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Câu trả lời tới theo thứ tự bất kỳ"
+    },
+    {
+      "slug": "agt-3-2-mcp-server",
+      "name": "3.2 A server that keeps quiet",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Ai đã in vào đường dây?"
+    },
+    {
+      "slug": "agt-3-3-mcp-client",
+      "name": "3.3 Several servers behind one agent",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lời gọi này đi tới máy chủ nào?"
+    },
+    {
+      "slug": "agt-3-4-mcp-resource-prompt",
+      "name": "3.4 On the table, or on request",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Cách nào rẻ hơn?"
+    },
+    {
+      "slug": "agt-3-5-mcp-http",
+      "name": "3.5 The door of an HTTP server",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Ai được gõ cửa?"
+    },
+    {
+      "slug": "agt-3-6-mcp-may-chu-la",
+      "name": "3.6 A stranger in the house",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Chỉ đưa đúng cái khoá nó cần · Ghim lại cho chắc"
+    },
+    {
+      "slug": "agt-4-1-bo-nho-ngan-han",
+      "name": "4.1 Tidying the desk",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Lấy đi thì để lại mảnh giấy"
+    },
+    {
+      "slug": "agt-4-2-bo-nho-dai-han",
+      "name": "4.2 A notebook with dates",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Ghi chú nào còn hiệu lực?"
+    },
+    {
+      "slug": "agt-5-2-orchestrator",
+      "name": "5.2 Dividing the work",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Ai bắt đầu được rồi?"
+    },
+    {
+      "slug": "agt-5-3-giao-tiep-agent",
+      "name": "5.3 What came back?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Kiểm hàng trả về"
+    },
+    {
+      "slug": "agt-6-1-quyen-toi-thieu",
+      "name": "6.1 Doors around the tools",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Treo các cánh cửa thành hàng · Phiếu này của ai?"
+    },
+    {
+      "slug": "agt-6-2-xac-nhan-nguoi",
+      "name": "6.2 When a person has to click",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Cô ấy sẽ bị hỏi mấy lần? · Dữ kiện một bên, lời khai một bên"
+    },
+    {
+      "slug": "agt-6-4-gioi-han-vong-lap",
+      "name": "6.4 Limits for the whole night",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Một bước, không phải hai · Tuần này không gửi thư thứ ba"
+    },
+    {
+      "slug": "agt-6-5-lenh-trong-du-lieu",
+      "name": "6.5 Words of strangers",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Cái chuông, không phải bức tường · Chỉ những gì việc này cần"
+    },
+    {
+      "slug": "agt-6-6-ro-du-lieu",
+      "name": "6.6 Three corners",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Bỏ góc nào đi? · Địa chỉ hay số tiền?"
+    },
+    {
+      "slug": "agt-6-7-lab",
+      "name": "6.7 Reading a table of attacks",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Treo trên một sợi chỉ"
+    },
+    {
+      "slug": "agt-7-4-chay-eval-tu-dong",
+      "name": "7.4 Runs cost money",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Chỉ chạy phần còn thiếu"
+    },
+    {
+      "slug": "agt-7-5-chay-lai-thi-khac",
+      "name": "7.5 How much is enough?",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Phải có bao nhiêu việc tốt lên?"
+    },
+    {
+      "slug": "agt-8-1-llm-judge-thiet-ke",
+      "name": "8.1 Judging the judge",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Người chấm lúc nào cũng nói không"
+    },
+    {
+      "slug": "agt-8-3-tracing",
+      "name": "8.3 Reading times",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Thật ra ta đã chờ bao lâu?"
+    },
+    {
+      "slug": "agt-9-2-giam-chi-phi",
+      "name": "9.2 Does the cache pay?",
+      "level": "ADVANCED",
+      "description": "Luyện: Từ lượt nào thì có lời?"
+    },
+    {
+      "slug": "agt-9-4-tran-an-toan",
+      "name": "9.4 Reserve, then settle",
+      "level": "ADVANCED",
+      "description": "Luyện: Ai không còn được chạy nữa?"
+    },
+    {
+      "slug": "agt-10-1-chon-tac-vu",
+      "name": "10.1 From the jobs to the tools",
+      "level": "ADVANCED",
+      "description": "Luyện: Bộ tool nhỏ nhất"
+    },
+    {
+      "slug": "agt-10-3-xay-eval",
+      "name": "10.3 What a number says",
+      "level": "ADVANCED",
+      "description": "Luyện: Tốt hơn, hay chỉ gặp may? · Những việc nào đã đổi?"
+    },
+    {
+      "slug": "agt-10-4-tong-ket",
+      "name": "10.4 After the first week",
+      "level": "ADVANCED",
+      "description": "Luyện: Cả tuần nó đã làm gì?"
+    },
+    {
+      "slug": "agt-11-1-luu-va-chay-tiep",
+      "name": "11.1 Starting again",
+      "level": "ADVANCED",
+      "description": "Luyện: Khi nào được bật lại?"
+    },
+    {
+      "slug": "agt-11-2-dung-mot-lan",
+      "name": "11.2 Once, even if it runs twice",
+      "level": "ADVANCED",
+      "description": "Luyện: Tìm thời điểm nguy hiểm · Người đưa thư"
+    },
+    {
+      "slug": "agt-11-3-cho-duyet-qua-dem",
+      "name": "11.3 A yes from yesterday",
+      "level": "ADVANCED",
+      "description": "Luyện: Tấm thẻ không tự già đi"
+    },
+    {
+      "slug": "agt-11-4-lab",
+      "name": "11.4 Has the test hit the gap?",
+      "level": "ADVANCED",
+      "description": "Luyện: Phép thử xanh mà chẳng thấy gì"
+    }
+  ]
+}

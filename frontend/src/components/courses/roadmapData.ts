@@ -227,7 +227,7 @@ export const THAP: TangThap[] = [
         dongGop: 'Lõi trò chuyện của Dự án 2: prompt hệ thống, output có cấu trúc, trần chi phí, chặn prompt injection.' },
       { slug: 'rag-vector-search', ten: 'RAG & Vector Search', khung: true, viSao: 'Cho AI trả lời dựa trên tài liệu của bạn.',
         dongGop: 'Trái tim Dự án 2: cắt tài liệu, embedding vào pgvector, tìm kiếm lai + rerank, câu trả lời có trích nguồn.' },
-      { slug: 'ai-agents', ten: 'AI Agents & Evaluation', khung: true, viSao: 'AI tự làm nhiều bước + đo nó trả lời đúng hay sai.',
+      { slug: 'ai-agents', ten: 'AI Agents & Evaluation', viSao: 'AI tự làm nhiều bước + đo nó trả lời đúng hay sai.',
         dongGop: 'Nâng Dự án 2 thành agent biết gọi tool (tìm, tóm tắt, tạo ghi chú) và có bộ eval đo đúng/sai.' },
       { slug: 'math-for-ml', ten: 'Toán cho ML', khung: true, viSao: 'Cầu nối sang Machine Learning ở tầng Mở rộng — học một lần dùng cho cả ML lẫn DL.',
         dongGop: 'Hiểu embedding của Dự án 2 là vector gì, vì sao cosine similarity đo được "gần nghĩa".' },

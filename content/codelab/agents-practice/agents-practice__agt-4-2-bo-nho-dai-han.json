@@ -1,0 +1,168 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-4-2-bo-nho-dai-han",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-4-2-bo-nho-dai-han"
+  },
+  "exercises": [
+    {
+      "title": "Which note still holds?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "datetime",
+        "dict"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>“Away until Sunday” is right for a few days, “ring the bell” for years. Write <code>valid(notes, today)</code>. A note is <code>(topic, text, since, days)</code>: written on the day <code>since</code> (<code>\"2026-12-20\"</code>), good for <code>days</code> days, or for ever if <code>days</code> is <code>None</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A note with <code>days</code> 3 since the 20th holds on the 20th, 21st and 22nd. Notes from the future do not hold yet.</li>\n  <li>For each topic the <strong>newest</strong> note that holds counts; with the same day the later one in the list.</li>\n  <li>Return a dict topic → text, the topics in alphabetical order.</li>\n</ul>",
+      "problemHtmlVi": "<p>“Đi vắng tới chủ nhật” chỉ đúng vài ngày, “bấm chuông” thì đúng nhiều năm. Viết <code>valid(notes, today)</code>. Mỗi ghi chú là <code>(topic, text, since, days)</code>: ghi ngày <code>since</code> (<code>\"2026-12-20\"</code>), dùng được <code>days</code> ngày, hoặc mãi mãi nếu <code>days</code> là <code>None</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Ghi chú có <code>days</code> bằng 3 từ ngày 20 thì có hiệu lực ngày 20, 21 và 22. Ghi chú của ngày mai thì chưa có hiệu lực.</li>\n  <li>Mỗi chủ đề lấy ghi chú <strong>mới nhất</strong> đang có hiệu lực; cùng ngày thì lấy cái đứng sau trong danh sách.</li>\n  <li>Trả về dict chủ đề → câu, các chủ đề theo bảng chữ cái.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "valid([(\"door\", \"ring\", \"2025-03-02\", None)], \"2026-12-23\")",
+          "output": "{'door': 'ring'}"
+        },
+        {
+          "input": "valid([(\"home\", \"away\", \"2026-12-20\", 3)], \"2026-12-22\")",
+          "output": "{'home': 'away'}"
+        },
+        {
+          "input": "valid([(\"home\", \"away\", \"2026-12-20\", 3)], \"2026-12-23\")",
+          "output": "{}"
+        }
+      ],
+      "hintsJson": [
+        "<code>date.fromisoformat</code> and <code>timedelta</code> do the calendar for you.|||<code>date.fromisoformat</code> và <code>timedelta</code> lo phần lịch giúp bạn.",
+        "First throw out what does not hold today, then look for the newest.|||Bỏ những cái hôm nay không còn hiệu lực trước, rồi mới tìm cái mới nhất."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def valid(notes, today):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from datetime import date, timedelta\n\n\ndef valid(notes, today):\n    now = date.fromisoformat(today)\n    best = {}\n    for topic, text, since, days in notes:\n        begin = date.fromisoformat(since)\n        if begin > now or (days is not None and now >= begin + timedelta(days=days)):\n            continue\n        if topic not in best or begin >= best[topic][0]:\n            best[topic] = (begin, text)\n    return {topic: best[topic][1] for topic in sorted(best)}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>An end date that a program enforces is worth more than a note “please delete later” (Lesson 4.4).</p>",
+      "solutionExplanationHtmlVi": "<p>Ngày hết hạn do chương trình thực hiện đáng giá hơn câu “nhớ xoá sau” (Bài 4.4).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "for ever",
+              "vi": "mãi mãi"
+            },
+            "goi": "valid([(\"door\", \"ring\", \"2025-03-02\", None)], \"2026-12-23\")",
+            "mongDoi": "{'door': 'ring'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the last day",
+              "vi": "ngày cuối"
+            },
+            "goi": "valid([(\"home\", \"away\", \"2026-12-20\", 3)], \"2026-12-22\")",
+            "mongDoi": "{'home': 'away'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one day later",
+              "vi": "muộn một ngày"
+            },
+            "goi": "valid([(\"home\", \"away\", \"2026-12-20\", 3)], \"2026-12-23\")",
+            "mongDoi": "{}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the exception is over, the old wish holds again",
+              "vi": "ngoại lệ đã hết, ý muốn cũ có hiệu lực lại"
+            },
+            "goi": "valid([(\"hours\", \"morning\", \"2026-01-05\", None), (\"hours\", \"evening\", \"2026-12-21\", 2)], \"2026-12-23\")",
+            "mongDoi": "{'hours': 'morning'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the newest counts, wherever it stands",
+              "vi": "lấy cái mới nhất, dù nó đứng ở đâu"
+            },
+            "goi": "valid([(\"hours\", \"evening\", \"2026-12-21\", 9), (\"hours\", \"morning\", \"2026-01-05\", None)], \"2026-12-23\")",
+            "mongDoi": "{'hours': 'evening'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "tomorrow is not today",
+              "vi": "ngày mai chưa phải hôm nay"
+            },
+            "goi": "valid([(\"hours\", \"a\", \"2026-12-24\", None), (\"door\", \"b\", \"2026-12-23\", 1)], \"2026-12-23\")",
+            "mongDoi": "{'door': 'b'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the topics in alphabetical order",
+              "vi": "các chủ đề theo bảng chữ cái"
+            },
+            "goi": "list(valid([(\"x\", \"1\", \"2026-12-01\", None), (\"a\", \"2\", \"2026-12-01\", None)], \"2026-12-31\"))",
+            "mongDoi": "['a', 'x']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same day: the later one in the list",
+              "vi": "cùng ngày: cái đứng sau trong danh sách"
+            },
+            "goi": "valid([(\"x\", \"one\", \"2026-12-01\", None), (\"a\", \"two\", \"2026-12-01\", None), (\"x\", \"three\", \"2026-12-01\", None)], \"2026-12-31\")",
+            "mongDoi": "{'a': 'two', 'x': 'three'}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "across the end of the year",
+              "vi": "qua năm mới"
+            },
+            "goi": "valid([(\"home\", \"away\", \"2026-12-30\", 5)], \"2027-01-03\")",
+            "mongDoi": "{'home': 'away'}",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Taking the newest note first and then looking whether it still holds: the old wish never comes back.|||Lấy ghi chú mới nhất trước rồi mới xem còn hiệu lực không: ý muốn cũ không bao giờ quay lại."
+        },
+        {
+          "loi": "Subtracting the days as numbers: the 30th plus 5 is not the 35th.|||Trừ ngày như trừ số: ngày 30 cộng 5 không phải ngày 35."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

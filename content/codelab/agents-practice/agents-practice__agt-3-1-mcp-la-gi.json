@@ -1,0 +1,132 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-3-1-mcp-la-gi",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-3-1-mcp-la-gi"
+  },
+  "exercises": [
+    {
+      "title": "Answers come in any order",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "JSON-RPC",
+        "matching"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A server writes one JSON message on each line. Answers carry the <code>id</code> of the request, but they may arrive in any order, and between them come notifications without an <code>id</code>. Write <code>sort_answers(lines, waiting)</code>; <code>waiting</code> is a list of ids.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return a list with one entry for each id in <code>waiting</code>, in this order: <code>(\"ok\", result)</code>, <code>(\"error\", message)</code> (from <code>error.message</code>) or <code>(\"no answer\", None)</code>.</li>\n  <li>Notifications and answers to ids that nobody waits for are ignored. Of two answers with the same id the first one counts.</li>\n  <li>A message with <code>method</code> is never an answer, even if it has an <code>id</code>: the server may ask as well, and it counts for itself.</li>\n  <li>The id <code>0</code> is an id like any other.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy chủ viết mỗi dòng một gói JSON. Câu trả lời mang <code>id</code> của yêu cầu, nhưng có thể tới theo thứ tự bất kỳ, và xen giữa là các thông báo không có <code>id</code>. Viết <code>sort_answers(lines, waiting)</code>; <code>waiting</code> là danh sách id.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả danh sách gồm một mục cho mỗi id trong <code>waiting</code>, đúng thứ tự đó: <code>(\"ok\", result)</code>, <code>(\"error\", message)</code> (lấy từ <code>error.message</code>) hoặc <code>(\"no answer\", None)</code>.</li>\n  <li>Bỏ qua thông báo và câu trả lời cho id không ai đợi. Hai câu trả lời cùng id thì tính cái đầu.</li>\n  <li>Gói có <code>method</code> không bao giờ là câu trả lời, kể cả khi nó có <code>id</code>: máy chủ cũng được hỏi, và nó tự đánh số.</li>\n  <li>Id <code>0</code> cũng là một id như mọi id khác.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "sort_answers(['{\"id\": 2, \"result\": \"b\"}', '{\"id\": 1, \"result\": \"a\"}'], [1, 2])",
+          "output": "[('ok', 'a'), ('ok', 'b')]"
+        },
+        {
+          "input": "sort_answers(['{\"method\": \"log\", \"params\": {}}', '{\"id\": 1, \"error\": {\"code\": -32601, \"message\": \"Method not found\"}}'], [1, 7])",
+          "output": "[('error', 'Method not found'), ('no answer', None)]"
+        },
+        {
+          "input": "sort_answers(['{\"id\": 0, \"result\": {}}'], [0])",
+          "output": "[('ok', {})]"
+        }
+      ],
+      "hintsJson": [
+        "Read everything into a dict from id to answer first, then go through <code>waiting</code>.|||Đọc hết vào một dict từ id tới câu trả lời trước, rồi mới đi qua <code>waiting</code>.",
+        "Ask “is the key there?” and not “is the value true?”: 0 and {} are false in Python.|||Hãy hỏi “có khoá này không?” chứ đừng hỏi “giá trị có đúng không?”: 0 và {} là sai trong Python."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef sort_answers(lines, waiting):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef sort_answers(lines, waiting):\n    found = {}\n    for line in lines:\n        message = json.loads(line)\n        if \"id\" not in message or message[\"id\"] in found:\n            continue\n        if \"error\" in message:\n            found[message[\"id\"]] = (\"error\", message[\"error\"][\"message\"])\n        elif \"result\" in message:\n            found[message[\"id\"]] = (\"ok\", message[\"result\"])\n    return [found.get(id, (\"no answer\", None)) for id in waiting]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The last case is allowed: both sides number their own requests. A message with <code>method</code> is a request, never an answer, even if the id looks familiar.</p>",
+      "solutionExplanationHtmlVi": "<p>Trường hợp cuối là hợp lệ: mỗi bên tự đánh số yêu cầu của mình. Gói có <code>method</code> là yêu cầu, không bao giờ là câu trả lời, dù id trông quen.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the second answer comes first",
+              "vi": "câu trả lời thứ hai tới trước"
+            },
+            "goi": "sort_answers(['{\"id\": 2, \"result\": \"b\"}', '{\"id\": 1, \"result\": \"a\"}'], [1, 2])",
+            "mongDoi": "[('ok', 'a'), ('ok', 'b')]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a notification, an error, and one that never comes",
+              "vi": "một thông báo, một lỗi, và một cái không bao giờ tới"
+            },
+            "goi": "sort_answers(['{\"method\": \"log\", \"params\": {}}', '{\"id\": 1, \"error\": {\"code\": -32601, \"message\": \"Method not found\"}}'], [1, 7])",
+            "mongDoi": "[('error', 'Method not found'), ('no answer', None)]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "id 0 and an empty result",
+              "vi": "id 0 và kết quả rỗng"
+            },
+            "goi": "sort_answers(['{\"id\": 0, \"result\": {}}'], [0])",
+            "mongDoi": "[('ok', {})]"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "doubled, and unasked",
+              "vi": "bị gửi đôi, và không ai hỏi"
+            },
+            "goi": "sort_answers(['{\"id\": 1, \"result\": \"first\"}', '{\"id\": 1, \"result\": \"second\"}', '{\"id\": 9, \"result\": \"?\"}'], [1])",
+            "mongDoi": "[('ok', 'first')]",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the server asks something with its own id 1",
+              "vi": "máy chủ hỏi ngược bằng id 1 của riêng nó"
+            },
+            "goi": "sort_answers(['{\"id\": 1, \"method\": \"ask_user\", \"params\": {}}', '{\"id\": 1, \"result\": 5}'], [1])",
+            "mongDoi": "[('ok', 5)]",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>if message.get(\"id\"):</code> loses the id 0; <code>if message.get(\"result\"):</code> loses an empty result.|||<code>if message.get(\"id\"):</code> làm mất id 0; <code>if message.get(\"result\"):</code> làm mất kết quả rỗng."
+        },
+        {
+          "loi": "Taking the answers in the order of arrival. That works as long as you ask one thing at a time, and breaks with the first two parallel calls.|||Lấy câu trả lời theo thứ tự tới. Hỏi từng việc một thì chạy, tới hai lời gọi song song đầu tiên là hỏng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

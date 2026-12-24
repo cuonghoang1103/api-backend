@@ -38,6 +38,7 @@ export const KHOA_CUA_TRACK: Readonly<Record<string, string>> = Object.freeze({
   'python-practice': 'python',
   'linux-bash-practice': 'linux-bash',
   'rag-practice': 'rag-vector-search',
+  'agents-practice': 'ai-agents',
 });
 
 /**
@@ -242,6 +243,21 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     get 10() { return dich('Dự án cuối khoá', 'Final project'); },
     get 11() { return dich('Quyền xem và an toàn', 'Access rights and safety'); },
     get 12() { return dich('Khi RAG đơn giản chưa đủ', 'When simple RAG is not enough'); },
+  },
+  // AI Agents (24/12/2026) — số chương theo khoá /courses/ai-agents.
+  'agents-practice': {
+    get 0() { return dich('Agent thực chất là gì', 'What an agent really is'); },
+    get 1() { return dich('Vòng lặp và phanh', 'The loop and the brakes'); },
+    get 2() { return dich('Thiết kế tool và lời báo lỗi', 'Designing tools and error messages'); },
+    get 3() { return dich('MCP: đường dây và máy chủ lạ', 'MCP: the wire and foreign servers'); },
+    get 4() { return dich('Bộ nhớ và ngữ cảnh', 'Memory and context'); },
+    get 5() { return dich('Nhiều agent', 'Several agents'); },
+    get 6() { return dich('Rào chắn', 'Guardrails'); },
+    get 7() { return dich('Đánh giá agent', 'Evaluating agents'); },
+    get 8() { return dich('Người chấm và vết chạy', 'Judges and traces'); },
+    get 9() { return dich('Tiền và độ trễ', 'Cost and latency'); },
+    get 10() { return dich('Dự án: tool, bộ đo, báo cáo tuần', 'Project: tools, evaluation, weekly report'); },
+    get 11() { return dich('Agent chạy nhiều giờ', 'Agents that run for hours'); },
   },
   // CSD201 (01/11/2026) — số chương theo khoá data-structures-and-algorithms (content/academy/CSD201.mjs); 9 = Nâng cao,
   // 10 = ⭐ Chuyên sâu, 11 = Luyện PE bằng đề thật (tên module "N.M …" do content/codelab/csd201-practice đặt).

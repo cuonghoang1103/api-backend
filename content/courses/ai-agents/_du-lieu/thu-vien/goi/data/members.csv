@@ -1,0 +1,19 @@
+id;name;phone;kind;blocked;note
+M01;Nguyễn Lan;0000 100 001;adult;0;
+M02;Đặng Hà;0000 100 002;adult;0;
+M03;Đỗ Bình;0000 100 003;adult;0;Thích sách nấu ăn.
+M04;Bùi Minh;0000 100 004;child;0;
+M05;Vũ Thảo;0000 100 005;adult;0;
+M06;Vũ Khánh;0000 100 006;adult;0;
+M07;Trần Sơn;0000 100 007;adult;1;
+M08;Lê Thảo;0000 100 008;child;0;
+M09;Đặng Bình;0000 100 009;adult;0;Hay gọi hỏi giờ mở cửa.
+M10;Đặng Châu;0000 100 010;adult;0;
+M11;Đặng Lan;0000 100 011;adult;0;
+M12;Bùi Sơn;0000 100 012;child;0;Mẹ nhận sách hộ.
+M13;Đỗ Vy;0000 100 013;adult;0;
+M14;Vũ Ngọc;0000 100 014;adult;0;
+M15;Hồ Bình;0000 100 015;adult;1;
+M16;Nguyễn Bình;0000 100 016;child;0;
+M17;Trần Bình;0000 100 017;adult;0;
+M18;Vũ Sơn;0000 100 018;adult;0;

@@ -1,0 +1,11 @@
+[project]
+name = "ca-dem"
+version = "1.0.0"
+description = "Ca Dem: the night shift agent of the course AI Agents"
+requires-python = ">=3.14"
+dependencies = ["httpx>=0.28"]
+
+[dependency-groups]
+dev = ["pytest>=9.0", "ruff>=0.17"]
+frameworks = ["langchain>=1.7", "langchain-anthropic", "llama-index-core>=0.14", "llama-index-llms-anthropic", "openai-agents>=0.29"]
+mcp = ["mcp>=2.4"]

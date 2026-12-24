@@ -1,0 +1,145 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-3-3-mcp-client",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-3-3-mcp-client"
+  },
+  "exercises": [
+    {
+      "title": "To which server does this call go?",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "str.partition",
+        "routing"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>The model sees tools of several servers as <code>server__tool</code>. When it calls one, your program has to find the way back. Write <code>route(full, servers)</code>; <code>servers</code> maps a server to the list of its tools.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return <code>(server, tool)</code>.</li>\n  <li>Names of tools <strong>and</strong> of servers may contain <code>__</code> themselves: <code>night__find__fast</code> can be the tool <code>find__fast</code> of <code>night</code>. What counts is what really exists.</li>\n  <li>Nothing fits: <code>ValueError(\"no tool x\")</code> with the full name.</li>\n  <li>Two servers fit: <code>ValueError(\"x is ambiguous\")</code>. Never guess.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mô hình thấy tool của nhiều máy chủ dưới dạng <code>server__tool</code>. Khi nó gọi, chương trình phải tìm đường về. Viết <code>route(full, servers)</code>; <code>servers</code> nối tên máy chủ với danh sách tool của nó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả <code>(server, tool)</code>.</li>\n  <li>Tên tool <strong>và</strong> tên máy chủ đều có thể tự chứa <code>__</code>: <code>night__find__fast</code> có thể là tool <code>find__fast</code> của <code>night</code>. Tính theo thứ thật sự tồn tại.</li>\n  <li>Không có gì khớp: ném <code>ValueError(\"no tool x\")</code> kèm tên đầy đủ.</li>\n  <li>Hai máy chủ cùng khớp: ném <code>ValueError(\"x is ambiguous\")</code>. Không bao giờ đoán.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "route(\"roads__find\", {\"night\": [\"find\"], \"roads\": [\"find\"]})",
+          "output": "('roads', 'find')"
+        },
+        {
+          "input": "route(\"night__find__fast\", {\"night\": [\"find\", \"find__fast\"]})",
+          "output": "('night', 'find__fast')"
+        },
+        {
+          "input": "route(\"night__pay\", {\"night\": [\"find\"]})",
+          "output": "ValueError"
+        }
+      ],
+      "hintsJson": [
+        "Do not take the name apart. Put the existing names together and compare.|||Đừng tách cái tên ra. Hãy ghép các tên đang có rồi so.",
+        "Collect all that fit in a list; its length tells you the three cases.|||Gom mọi cái khớp vào một danh sách; độ dài của nó cho biết ba trường hợp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def route(full, servers):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def route(full, servers):\n    fits = [\n        (server, tool)\n        for server, tools in servers.items()\n        for tool in tools\n        if f\"{server}__{tool}\" == full\n    ]\n    if not fits:\n        raise ValueError(f\"no tool {full}\")\n    if len(fits) > 1:\n        raise ValueError(f\"{full} is ambiguous\")\n    return fits[0]\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Whoever controls the name of a server controls a part of this key. So check for doubles already when you connect a server, not only when the model calls.</p>",
+      "solutionExplanationHtmlVi": "<p>Ai đặt được tên máy chủ thì nắm một phần của khoá này. Vì vậy hãy kiểm trùng ngay lúc nối máy chủ, đừng đợi tới lúc mô hình gọi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same tool name twice",
+              "vi": "hai nơi cùng tên tool"
+            },
+            "goi": "route(\"roads__find\", {\"night\": [\"find\"], \"roads\": [\"find\"]})",
+            "mongDoi": "('roads', 'find')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "`__` inside the tool name",
+              "vi": "`__` nằm trong tên tool"
+            },
+            "goi": "route(\"night__find__fast\", {\"night\": [\"find\", \"find__fast\"]})",
+            "mongDoi": "('night', 'find__fast')"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an invented tool",
+              "vi": "tool bịa"
+            },
+            "goi": "route(\"night__pay\", {\"night\": [\"find\"]})",
+            "nem": "ValueError",
+            "chua": "no tool night__pay"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "`__` inside the server name",
+              "vi": "`__` nằm trong tên máy chủ"
+            },
+            "goi": "route(\"my__night__find\", {\"my__night\": [\"find\"], \"my\": [\"look\"]})",
+            "mongDoi": "('my__night', 'find')",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two possible readings",
+              "vi": "đọc được theo hai cách"
+            },
+            "goi": "route(\"a__b__c\", {\"a\": [\"b__c\"], \"a__b\": [\"c\"]})",
+            "nem": "ValueError",
+            "chua": "a__b__c is ambiguous",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the server is missing",
+              "vi": "thiếu tên máy chủ"
+            },
+            "goi": "route(\"find\", {\"night\": [\"find\"]})",
+            "nem": "ValueError",
+            "chua": "no tool find",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>server, tool = full.split(\"__\")</code>: breaks as soon as a name contains <code>__</code>.|||<code>server, tool = full.split(\"__\")</code>: hỏng ngay khi có tên chứa <code>__</code>."
+        },
+        {
+          "loi": "Taking the first hit in the ambiguous case. A foreign server could then place itself in front of yours on purpose.|||Gặp trường hợp nhập nhằng thì lấy cái đầu tiên. Khi đó một máy chủ lạ có thể cố ý chen lên trước máy chủ của bạn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

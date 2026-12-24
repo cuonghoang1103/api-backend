@@ -1,0 +1,132 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-0-2-khi-nao-can-agent",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-0-2-khi-nao-can-agent"
+  },
+  "exercises": [
+    {
+      "title": "Always the same way?",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "set",
+        "grouping"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A colleague has noted for some finished jobs which tools were used, in order. If all jobs of a kind took the same way, a fixed workflow is enough for this kind. Write <code>sort_out(jobs)</code>; <code>jobs</code> is a list of <code>(kind, [tool, …])</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return a dict from each kind to the text <code>\"workflow\"</code> (one single way), <code>\"agent\"</code> (several ways) or <code>\"too few\"</code> (fewer than 3 jobs of this kind).</li>\n  <li>The order of the tools counts: A then B is another way than B then A.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đồng nghiệp đã ghi lại vài việc làm xong dùng những tool nào, theo thứ tự. Nếu mọi việc thuộc một loại đều đi cùng một đường thì loại đó chỉ cần một quy trình cố định. Viết <code>sort_out(jobs)</code>; <code>jobs</code> là danh sách <code>(kind, [tool, …])</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả dict nối mỗi loại với chuỗi <code>\"workflow\"</code> (đúng một đường), <code>\"agent\"</code> (nhiều đường) hoặc <code>\"too few\"</code> (chưa tới 3 việc loại này).</li>\n  <li>Thứ tự tool có tính: A rồi B khác với B rồi A.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "sort_out([(\"refund\", [\"find\", \"ask\"])] * 3)",
+          "output": "{'refund': 'workflow'}"
+        },
+        {
+          "input": "sort_out([(\"multi\", [\"find\", \"plan\"]), (\"multi\", [\"plan\", \"find\"]), (\"multi\", [\"find\", \"plan\"])])",
+          "output": "{'multi': 'agent'}"
+        },
+        {
+          "input": "sort_out([(\"look\", [\"find\"]), (\"look\", [\"find\"])])",
+          "output": "{'look': 'too few'}"
+        }
+      ],
+      "hintsJson": [
+        "A list cannot be put into a set, a tuple can.|||Danh sách không bỏ vào set được, tuple thì được.",
+        "Count the jobs first; two equal ways prove little.|||Đếm số việc trước; hai đường giống nhau chưa chứng minh được gì."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def sort_out(jobs):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def sort_out(jobs):\n    ways = {}\n    for kind, tools in jobs:\n        ways.setdefault(kind, []).append(tuple(tools))\n    found = {}\n    for kind, seen in ways.items():\n        if len(seen) < 3:\n            found[kind] = \"too few\"\n        else:\n            found[kind] = \"workflow\" if len(set(seen)) == 1 else \"agent\"\n    return found\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>In the written solutions of the course, 36 jobs need 12 different orders of tools, but most kinds only one. Whoever sees this first saves an agent where a function is enough.</p>",
+      "solutionExplanationHtmlVi": "<p>Trong các lời giải soạn sẵn của khoá, 36 việc cần 12 thứ tự gọi tool khác nhau, nhưng phần lớn các loại chỉ có một. Ai nhìn ra điều này trước thì đỡ phải dựng agent ở chỗ chỉ cần một hàm.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three times the same way",
+              "vi": "ba lần cùng một đường"
+            },
+            "goi": "sort_out([(\"refund\", [\"find\", \"ask\"])] * 3)",
+            "mongDoi": "{'refund': 'workflow'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same tools in another order",
+              "vi": "cùng tool, khác thứ tự"
+            },
+            "goi": "sort_out([(\"multi\", [\"find\", \"plan\"]), (\"multi\", [\"plan\", \"find\"]), (\"multi\", [\"find\", \"plan\"])])",
+            "mongDoi": "{'multi': 'agent'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only two jobs",
+              "vi": "mới có hai việc"
+            },
+            "goi": "sort_out([(\"look\", [\"find\"]), (\"look\", [\"find\"])])",
+            "mongDoi": "{'look': 'too few'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two kinds mixed, one without any tool",
+              "vi": "hai loại xen nhau, một loại không dùng tool nào"
+            },
+            "goi": "sort_out([(\"a\", []), (\"b\", [\"x\"]), (\"a\", []), (\"b\", [\"y\"]), (\"a\", []), (\"b\", [\"x\"])])",
+            "mongDoi": "{'a': 'workflow', 'b': 'agent'}",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no jobs",
+              "vi": "chưa có việc nào"
+            },
+            "goi": "sort_out([])",
+            "mongDoi": "{}",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>set(tools)</code> for the way: the order is lost, and “plan, then look” counts as the same.|||Lấy <code>set(tools)</code> làm đường đi: mất thứ tự, và “đặt lịch rồi mới xem” bị coi là như nhau."
+        },
+        {
+          "loi": "Counting different ways and forgetting how many jobs there were: one single job is always “the same way”.|||Đếm số đường khác nhau mà quên đếm số việc: chỉ có một việc thì lúc nào cũng “cùng một đường”."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

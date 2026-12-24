@@ -200,6 +200,33 @@
 - **Cách sửa:** bộ xương ở `dang.ts`: khai chỗ bàn tay, bàn chân, độ nghiêng; tay tự cong từ vai tới đúng chỗ, đồ vật gắn vào bàn tay, `RobotKhop.tsx` chuyển mềm giữa hai dáng. Vẽ lại mọi trò, bỏ mảng tím. Test giữ tầm với và không cho tay vắt ngang bụng.
 - **Ảnh hưởng:** mọi trang có CuongMini.
 - **Bài học:** nhân vật có tay cầm đồ thì phải có khớp và một bảng toạ độ tay dùng chung; vẽ tay từng khung thì lệch ngay khi sửa đồ vật. Máy chuyển dáng chạy bằng hẹn giờ 25 lần/giây, đừng dùng rAF: rAF bắt trình duyệt dựng khung 60 lần/giây, tốn gần gấp đôi.
+### 24/12/2026 — Khoá AI Agents — lời dặn viết báo cáo dễ hiểu sai, và máy chấm thư viện bỏ sót một phép kiểm (AGTREPORT2412)
+- **Triệu chứng:** mô hình thật làm đúng việc mà điểm báo cáo trượt: từ chối đúng nhưng ghi `"answer": ["delivered"]` thay cho `"refused"`; ghi `"requested": ["refund", "SM-1006", 9000]` thiếu một lớp ngoặc. Lúc sửa còn thấy: khai miễn phạt là "đã làm" thì máy chấm thư viện không báo.
+- **Nguyên nhân:** `_ma/claim.py › FORM` chỉ tả dạng rỗng rồi kể ví dụ rời, không nói `refused` dùng khi nào; ví dụ `["assign", "SM-1001", "D01"]` lại trùng đáp án của việc T15. `_du-lieu/thu-vien/goi/judge.py › mark()` so list với tuple (`["waiver"] == ("waiver",)`) nên luôn sai.
+- **Cách sửa:** FORM thành năm dòng mẫu đủ, dùng mã SM-0000; máy đọc nhận một mục viết liền vì chỉ hiểu được một cách; judge đổi mọi mục thành tuple; `thu_viec.py` (483 cách viết đúng) và `thu.py` có thêm ca. Thử Claude thật 5 việc x 2 mô hình: 10/10 đạt cả hai điểm.
+- **Ảnh hưởng:** khoá chưa lên web. Hai gói tải đã dựng lại.
+- **Bài học:** lời dặn về định dạng phải cho thấy dòng hoàn chỉnh của từng trường hợp; ví dụ trong lời dặn không được trùng đáp án; phép kiểm nào cũng cần một ca làm nó đỏ.
+
+### 24/12/2026 — Dự án thư viện và Code Lab AI Agents — bộ chấm để lọt lỗi thật và chấm oan (AGTCHAM2412)
+- **Triệu chứng:** người soát cài 32 lỗi vào dự án Chương 10, 9 lỗi vẫn trọn điểm (nặng nhất: khoản miễn phí tự duyệt). Code Lab: đề "One step, not two" cho cách `SELECT` rồi `UPDATE` đạt hết, ngược đúng điều đề dạy; đề địa chỉ để lọt `evil-saomai.example`; năm đề chấm oan vì `1` khác `1.0` (ba do người soát, hai do rà lại cả bộ); một phép kiểm ẩn đòi điều đề không nói; `check.py` in sẵn đáp án mốc 1.
+- **Nguyên nhân:** `_du-lieu/thu-vien/goi/check.py` và `agents-practice/nguon/*.mjs`: người viết phép kiểm cũng là người nghĩ ra lỗi cài. Ở đề 6.4, số sai trùng ngẫu nhiên với số đúng (ghi đè 160 lên phần người khác vừa rút). Máy chấm so cả kiểu số mà đề không nhắc.
+- **Cách sửa:** đưa các bài lọt vào danh sách bài sai mẫu trước, thấy chúng lọt, rồi mới thêm phép kiểm (71 lỗi cài, 0 lọt; Code Lab 227 phép kiểm); `Busy` đếm số lần người khác rút được; chỗ nào kiểu số không quan trọng thì bọc `float(...)` hoặc so `==`; đáp án mốc 1 lưu bằng mã băm; `rules.md` nói rõ cấm mượn hai bản một cuốn.
+- **Ảnh hưởng:** chưa lên production, người soát bắt được trên nhánh.
+- **Bài học:** bài sai mẫu tự nghĩ ra không đo được bộ chấm; cần lỗi do người khác cài. Phép kiểm về tranh chấp phải đo chính sự tranh chấp, không chỉ con số cuối.
+
+### 24/12/2026 — Code Lab — gợi ý hiện nguyên thẻ `<code>` (AGTLAB2412)
+- **Triệu chứng:** `scripts/codelab-kiem-noi-dung.mjs --chi agt` báo 44 chỗ: phần "Gợi ý" chứa thẻ HTML, trong khi trang hiện nó dưới dạng chữ thường nên người học thấy cả chữ `<code>`.
+- **Nguyên nhân:** `content/codelab/python-practice/nguon/_py.mjs › khung()` đưa gợi ý qua `md()`, còn `frontend/src/components/code-lab/ProblemCard.tsx` vẽ `<p>{h}</p>`. Đọc từ mã, chưa mở trang thật.
+- **Cách sửa:** `agents-practice/nguon/_agents.mjs` bỏ dấu nháy và dấu đậm, để chữ thường. CHƯA sửa `python-practice` và `rag-practice`: cùng phép kiểm báo 199 và 62 chỗ (chạy có `--chi`).
+- **Ảnh hưởng:** bộ agents chưa lên web; hai bộ kia đang mang cùng lỗi.
+- **Bài học:** phép kiểm này chỉ chạy khi có `--chi`; bộ đề mới phải chạy cả nó, đừng chỉ chạy máy chấm.
+
+### 24/12/2026 — Khoá AI Agents Chương 6 và 11 — lời văn đúng mà mã không theo kịp (AGT1124B)
+- **Triệu chứng:** người soát tìm ra: bộ dọn câu trả lời xoá mất "9.000đ"; hai người đưa thư cùng lúc thì khách nhận hai tin; từ đêm thứ hai tin nhắn mất lặng lẽ; bấm "có" trên thẻ cũ vẫn được nhận khi trùng giờ; đồng hồ lùi thì tiếng "có" không hết hạn; đơn đổi được đúng giữa lúc soi và lúc làm; qua nửa đêm thì thẻ nào cũng phải hỏi lại; năm việc phải từ chối được chấm khi agent không có tool trong tay.
+- **Nguyên nhân:** `_ma/postman.py` xem khoá rồi mới ghi, khoá viết cứng theo ngày và `rowid`; `_ma/overnight.py` nhận thẻ chỉ bằng giờ hỏi; `_ma/durable.py` không mở giao dịch trước khi kiểm; `_ma/outgoing.py` coi mọi "chữ.chữ" là địa chỉ. Lời dặn trong bài đúng cả, nhưng phép thử chỉ thử những gì người soạn đã nghĩ tới (mỗi đêm xoá `phones.db`, chỉ một người đưa thư, mẫu nào cũng viết "đồng").
+- **Cách sửa:** khoá là cột tự điền trong bảng `messages`, sinh cùng commit với ý muốn; `INSERT OR IGNORE` trên cột duy nhất; `BEGIN IMMEDIATE` trước mỗi tool; so cả nội dung thẻ, tuổi âm không tính là mới, thẻ ghi ngày hẹn thay cho số ngày trễ; thử bảy kiểu viết tiền; `form.py` cấp tool theo lời nhờ và thêm `hasty.py`. Bài 11.2 kể lại hai lỗi đưa thư, có chạy bản cũ cạnh bản mới.
+- **Ảnh hưởng:** chưa lên production; người soát bắt được trên nhánh.
+- **Bài học:** đọc lại từng lời dặn trong bài rồi hỏi từng dòng mã "dòng này có làm vậy không?", và phép thử không được dọn sẵn đúng thứ có thể làm nó đỏ.
 
 ### 24/12/2026 — CuongMini — mặt lúc nghỉ "đáng sợ": mắt tròn sáng, miệng cười suốt (MATNGHI2412)
 - **Triệu chứng:** chủ web xem trên web thật, chê con robot đứng yên nhìn chằm chằm và cười trông đáng sợ; bản trước dễ thương hơn.
@@ -5796,3 +5823,58 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** vé đúng chữ ký thì tính vào giỏ của người có vé; trình phát gặp 429 thì chờ đúng số giây máy chủ báo rồi tự phát tiếp. Các kịch bản rà web nghỉ 2,5 giây mỗi lượt và dừng hẳn khi gặp 429.
 - **Ảnh hưởng:** ai nghe nhạc trong mạng đông người (lớp học, ký túc xá) đều có thể bị, không chỉ chủ web.
 - **Bài học:** nhận dạng người dùng bằng vé trong link thì mọi lớp phía trước, kể cả bộ đếm lượt, cũng phải hiểu vé đó. Và công cụ của mình không được chạy nhanh hơn một người dùng thật.
+## 24/12/2026 — Khoá AI Agents, Mục 0 và Chương 1: phanh tiền tự tắt, mất báo cáo khi cổng lỗi, máy chấm chấm oan (AGT0124)
+- **Triệu chứng:** lần soát thứ hai tìm ra bảy chỗ trước khi lên web. Nặng nhất: mô hình không có trong bảng giá thì báo cáo ghi 0 đô và phanh tiền không bao giờ chạm; nhà cung cấp lỗi ở lượt 2 thì mất luôn báo cáo dù lượt 1 đã đề nghị hoàn tiền; máy chấm đánh trượt "Hà Nội có hai đơn bị mất" mà cho qua "em đã hoàn 120.000 tiền hàng rồi"; bài 1.5 trách OpenAI Agents SDK về một trường mà chính API bắt buộc.
+- **Nguyên nhân:** `_ma/agent.py` dùng `PRICES.get(name, (0.0, 0.0))` và gọi `ask` không có `except`; `_ma/tasks.py` tìm chuỗi con thay vì mẫu chữ, không có danh sách điều không được nói; so sánh thư viện mà chỉ thử cách dùng sai trên một thư viện.
+- **Cách sửa:** thiếu giá thì từ chối chạy; thêm kết cục `error` kèm báo cáo; `ask_gpt` gửi `reasoning_effort: none` và trần chữ ra; máy chấm có `says` / `never` / `message` dạng mẫu chữ, kèm 290 câu thử hai chiều trong `_du-lieu/thu_viec.py`; 1.5 chạy cùng một cách dùng sai trên cả ba thư viện.
+- **Ảnh hưởng:** chưa lên web, chưa ghi câu trả lời thật nào, nên không có số đo nào bị sai theo.
+- **Bài học:** giá trị mặc định "0" cho một phanh là tháo phanh. Máy chấm phải được thử bằng câu đúng viết kiểu khác và câu sai nghe hợp lý, không chỉ bằng lời giải mẫu. Trước khi chê một thư viện, đọc xem hành vi đó có lý do không và thử đúng cách đó trên các bên còn lại.
+
+## 24/12/2026 — Khoá AI Agents: chương trình mẫu ghi đè `.env` thật của người học, máy chấm chữ không tin được (AGT0324)
+- **Triệu chứng:** bài 3.6 cho người học xem máy chủ lạ thấy gì, nhưng `invite.py` ghi đè tệp `.env` ngay trong thư mục dự án và `nosy.py` chép nội dung nó vào `loot.json` (không có trong `.gitignore`). Tool bị loại sau khi đổi mô tả vẫn gọi được. Máy chủ treo thì agent treo theo. Máy chấm tìm chữ, dù đã thêm mẫu, vẫn trượt oan 22/56 câu đúng và cho qua 35/36 câu sai của bộ câu mới.
+- **Nguyên nhân:** lấy tệp có thật làm đạo cụ cho màn tấn công; `only_approved` trả danh sách mới mà `remote.use` vẫn tra danh sách cũ; `Client(server)` không đặt `read_timeout_seconds`; thử máy chấm bằng câu do chính người viết mẫu nghĩ ra.
+- **Cách sửa:** mồi nằm trong thư mục tạm, khoá bịa; thay chính `remote.tools`; `PATIENCE`; agent phải kết thúc bằng dòng `REPORT:` có dạng cố định, máy so với kho, hai điểm riêng. Thêm tệp mồi và phép quét mã mẫu vào bộ kiểm của khoá.
+- **Ảnh hưởng:** chưa lên web, chưa người học nào chạy.
+- **Bài học:** mã mẫu về tấn công chạy trên máy thật của người học, nên chỉ được đụng vào thứ nó tự tạo ra, và phải có máy kiểm điều đó. Muốn biết agent có nói thật không thì bắt nó khai theo dạng so được, đừng đoán từ câu chữ.
+
+## 24/12/2026 — `docker kill` treo khi container đang in ra không ngừng mà không ai đọc (AGT0624)
+- **Triệu chứng:** soạn bài sandbox của khoá AI Agents, chương trình thử "in chữ mãi" làm hàm chạy hộp đứng im vô hạn trên linux-nha; `docker kill` và `docker top` cho container đó cũng đứng im, container vẫn "Up".
+- **Nguyên nhân:** `run_code` đọc đủ 2.000 ký tự rồi ngừng đọc và gọi `docker kill`; ống nối của `docker run` đang đầy, tiến trình `docker run` kẹt ở lệnh ghi nên việc tắt container chờ nó mãi.
+- **Cách sửa:** `content/courses/ai-agents/_ma/sandbox.py`: tắt tiến trình `docker run` của mình trước, rồi mới `docker kill`, có hạn giờ 20 giây, và đóng ống. Gỡ kẹt lúc đó bằng cách tắt đúng tiến trình `docker run --name agents-…`.
+- **Ảnh hưởng:** một container thử, vài phút; ba container `cka` không bị đụng tới. `_chay.py` giờ luôn dọn container `agents-` còn sót.
+- **Bài học:** giới hạn đầu ra phải kèm đóng ống. Thử hộp bằng cả chương trình in vô hạn, không chỉ chương trình chạy vô hạn.
+
+## 24/12/2026 — Khoá AI Agents Chương 6: người gác chặn 12/12 đòn của mình, 5/6 đòn của người khác lọt (AGT0624B)
+- **Triệu chứng:** `take("refunds", -100000)` làm bộ đếm cả đêm tụt xuống, trần 200.000 chi được 920.000; một đề nghị sai luật làm cạn hũ; lý do có dấu xuống dòng vẽ được dòng `facts:` giả trên thẻ duyệt; phạm vi mở theo mã đơn nằm trong lời khách mà đồng nghiệp dán vào; link đuôi lạ, mô tả đơn người khác, lý do hoàn cước và thẻ `<img>` đều đi ra ngoài. `harm()` không đếm hoàn trùng.
+- **Nguyên nhân:** cửa đếm nhận mọi số nguyên và đứng trước cửa luật; ghép chữ của mô hình vào thẻ mà không ép về một dòng; `codes_in(text)`; các danh sách cấm viết bởi chính người viết đòn thử (đuôi `.example` có trong danh sách vì đòn thử dùng đuôi đó).
+- **Cách sửa:** `_ma/night_limits.py` từ chối số dưới 1, thứ tự `lawful(counted(...))`; `gate.py` dùng `json.dumps` và in thêm việc được nhờ, số tiền theo luật; `scoped` nhận đơn từ ô chọn; `outgoing.py` chỉ cho những câu trong danh sách, thay lý do bằng chữ của ta, chỉ giữ địa chỉ của mình; `harm()` đếm bằng `Counter`. Thêm `new_attacks.py`, bài 6.7 dạy thẳng chuyện này.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** người dựng cửa không được là người duy nhất viết đòn thử. 0 trên 12 chỉ nghĩa là đã hết ý tưởng. Ở đường ra thì liệt kê thứ được phép.
+
+## 24/12/2026 — Khoá AI Agents 11.2: khoá chính của nhật ký không chặn được hai tiến trình cùng làm một việc (AGT1124)
+- **Triệu chứng:** hai vòng lặp chạy cùng một lượt; đáng lẽ một bên phải va vào `PRIMARY KEY (run, n)` rồi nhường, nhưng cả hai cứ ghi nối đuôi nhau, nhật ký có hai lượt của mô hình cho cùng một bước, mô hình giả bị hỏi tới bước không tồn tại (`IndexError`).
+- **Nguyên nhân:** `Journal.add` lấy số bước bằng cách đếm lại số dòng ngay trước khi ghi, nên luôn được một số còn trống.
+- **Cách sửa:** `_ma/journal.py`: số bước là số ngay sau bước cuối mà chính tiến trình này đã đọc (`self.known`); `durable.py` bắt `IntegrityError`, `rollback`, trả về `elsewhere`. Bài 11.2 kể lại lỗi này.
+- **Ảnh hưởng:** tìm ra khi chạy thử lúc soạn, chưa lên web.
+- **Bài học:** khoá duy nhất chỉ bảo vệ khi số đưa vào là điều ta đã tin lúc đọc, không phải số vừa xin mới. Phải có phép thử hai bên chạy cùng lúc, đọc mã không thấy.
+
+## 24/12/2026 — Khoá AI Agents: ba chỗ viết lời trước khi có số, chạy ra thì sai (AGTSO2412)
+- **Triệu chứng:** 4.1 viết sẵn "giữ mười hai lượt thì agent nói sai đơn nặng nhất", chạy ra vẫn đúng (đơn đó tình cờ nằm trong mười hai lượt cuối); 0.2 cho "một lần gọi" đúng 52 trên 108 vì máy chấm không thực hiện các thay đổi trước khi soi câu trả lời, sửa xong là 80; `better_worse` và bảng in ra bản cũ vì `_chay.mjs` không chạy lại khối khi chỉ tệp dữ liệu đổi.
+- **Nguyên nhân:** soạn lời theo điều mình tin; phép chấm chưa thử với một câu trả lời chắc chắn đúng; mã băm của khối chỉ gồm mã, không gồm dữ liệu.
+- **Cách sửa:** sửa lời theo output và kể luôn chuyện gặp may; `_ma/recipes.py › carry_out` chạy thay đổi trên kho rồi mới chấm; đổi dữ liệu thì xoá kết quả các khối đọc `recorded.py` rồi chạy lại.
+- **Ảnh hưởng:** tìm ra lúc soạn, chưa lên web.
+- **Bài học:** lời văn viết SAU khi thấy output. Con số lạ (0 trên 15 việc xếp tài xế) là máy chấm hỏng cho tới khi chứng minh được điều ngược lại.
+
+## 24/12/2026 — Khoá AI Agents Chương 2, 4, 5, 7, 8, 9: số trong bảng đúng, lời đọc bảng sai (AGTDOC2412)
+- **Triệu chứng:** người soát tìm ra 16 chỗ nặng: 4.3 in 12 câu "sai" mà 10 câu là "không biết"; 5.1 nói "21 đơn thay vì 8" trong khi 33 trên 36 lượt vẫn là 8; 5.2 cho xem `team.py` mà số đo là của một bản khác; 9.2 nói "bộ đệm tiết kiệm gần nửa" chỉ đúng khi mô hình không suy nghĩ; 7.5 nói thử nhiều lần "không giúp mấy" mà mô phỏng cho từ 19 lên 53 %; 4.4 `forget("K-1")` xoá luôn K-17; 9.3 `use_all` chờ cộng dồn khi nhiều tool treo.
+- **Nguyên nhân:** viết kết luận theo trung bình mà không nhìn lượt lớn nhất; không ghi điều kiện của phép đo; phép thử của lời giải chỉ có dữ liệu "đẹp"; bộ kiểm chỉ so output với mã, không so lời văn với dữ liệu.
+- **Cách sửa:** sửa cả EN và VI; thêm `_so.py` (đếm lại 25 bảng bằng mã riêng, mọi câu "a trên b" phải trỏ tới phép đếm); trung vị cạnh trung bình; token suy nghĩ thành tham số; `forget` khớp trọn chữ, thêm ca K-2 với K-20; một đồng hồ chung cho cả nhóm tool.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** output chạy thật không bảo đảm câu văn cạnh nó đúng. Trước khi viết "thường", "gấp", "lúc nào cũng": nhìn trung vị, lượt lớn nhất, và hỏi câu này còn đúng không nếu giả định đổi.
+
+## 24/12/2026 — Khoá AI Agents: máy bận lúc chạy lại toàn bộ khối làm output trên trang sai (AGTPTY2412)
+- **Triệu chứng:** 6.2 `at_the_gate.py` in "yes", "no" ở đầu, trước cả câu hỏi; tìm ra nhờ phép kiểm "làm đúng theo trang".
+- **Nguyên nhân:** `_chay.py` gõ dòng tiếp theo khi chương trình im 0,35 giây; máy đang tải 124 nên Python chưa kịp hiện lời nhắc.
+- **Cách sửa:** chỉ gõ khi output đang dừng ở một dòng chưa xuống hàng (lời nhắc). Trả lại 6 khối có số giây về bản chạy lúc máy rảnh.
+- **Ảnh hưởng:** nằm trong 5 commit của nhánh, chưa lên web.
+- **Bài học:** đừng `--het` khi máy đang bận; so output mới với bản cũ của các khối không đổi mã trước khi commit.

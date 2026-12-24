@@ -1,0 +1,152 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-11-3-cho-duyet-qua-dem",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-11-3-cho-duyet-qua-dem"
+  },
+  "exercises": [
+    {
+      "title": "A card that does not age",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "datetime.date",
+        "comparison"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>In the evening the card said “2 days late”; in the morning it is 3, and the yes of the manager is worthless although nothing has happened. Write <code>stable(card, today)</code> and <code>counts(old, old_day, new, new_day)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A card is a dict. <code>stable</code> gives a new dict in which <code>days_late</code> is replaced by <code>promised</code>: the day <code>today - days_late</code> as text like <code>2026-12-21</code>. All other entries stay. Without <code>days_late</code> nothing changes.</li>\n  <li>Days are given as text (<code>\"2026-12-23\"</code>).</li>\n  <li><code>counts</code>: does a yes for the card <code>old</code> (seen on <code>old_day</code>) still count for the card <code>new</code> (on <code>new_day</code>)? Only if both are the same in their stable form.</li>\n</ul>",
+      "problemHtmlVi": "<p>Buổi tối thẻ ghi “trễ 2 ngày”; sáng ra thành 3, và tiếng “có” của quản lý mất giá trị dù chẳng có gì xảy ra. Viết <code>stable(card, today)</code> và <code>counts(old, old_day, new, new_day)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Thẻ là một dict. <code>stable</code> trả dict mới, trong đó <code>days_late</code> được thay bằng <code>promised</code>: ngày <code>today - days_late</code> dưới dạng chữ như <code>2026-12-21</code>. Các mục khác giữ nguyên. Không có <code>days_late</code> thì không đổi gì.</li>\n  <li>Ngày được đưa vào dưới dạng chữ (<code>\"2026-12-23\"</code>).</li>\n  <li><code>counts</code>: tiếng “có” cho thẻ <code>old</code> (xem ngày <code>old_day</code>) có còn giá trị cho thẻ <code>new</code> (ngày <code>new_day</code>) không? Chỉ khi dạng ổn định của hai thẻ giống nhau.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "stable({\"code\": \"SM-1006\", \"days_late\": 2}, \"2026-12-23\")",
+          "output": "{'code': 'SM-1006', 'promised': '2026-12-21'}"
+        },
+        {
+          "input": "counts({\"status\": \"waiting\", \"days_late\": 2}, \"2026-12-23\", {\"status\": \"waiting\", \"days_late\": 3}, \"2026-12-24\")",
+          "output": "True"
+        },
+        {
+          "input": "counts({\"status\": \"waiting\", \"days_late\": 2}, \"2026-12-23\", {\"status\": \"delivered\", \"days_late\": 3}, \"2026-12-24\")",
+          "output": "False"
+        }
+      ],
+      "hintsJson": [
+        "<code>date.fromisoformat(text)</code> and <code>.isoformat()</code> are the two directions.|||<code>date.fromisoformat(text)</code> và <code>.isoformat()</code> là hai chiều đi và về.",
+        "<code>counts</code> needs no rule of its own if <code>stable</code> is right.|||<code>stable</code> đúng thì <code>counts</code> không cần thêm quy tắc nào."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from datetime import date, timedelta\n\n\ndef stable(card, today):\n    pass\n\n\ndef counts(old, old_day, new, new_day):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from datetime import date, timedelta\n\n\ndef stable(card, today):\n    kept = {name: value for name, value in card.items() if name != \"days_late\"}\n    if \"days_late\" in card:\n        promised = date.fromisoformat(today) - timedelta(days=card[\"days_late\"])\n        kept[\"promised\"] = promised.isoformat()\n    return kept\n\n\ndef counts(old, old_day, new, new_day):\n    return stable(old, old_day) == stable(new, new_day)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Write down <strong>when</strong>, not <strong>how long ago</strong>. An age changes by itself, a day does not. That is also true for log files, for memories of an agent, and for “new” in a file name.</p>",
+      "solutionExplanationHtmlVi": "<p>Hãy ghi <strong>lúc nào</strong>, đừng ghi <strong>bao lâu rồi</strong>. Tuổi thì tự đổi, ngày thì không. Điều này cũng đúng với nhật ký, với trí nhớ của agent, và với chữ “mới” trong tên tệp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an age becomes a day",
+              "vi": "số ngày trễ thành một ngày cụ thể"
+            },
+            "goi": "stable({\"code\": \"SM-1006\", \"days_late\": 2}, \"2026-12-23\")",
+            "mongDoi": "{'code': 'SM-1006', 'promised': '2026-12-21'}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "only midnight has passed",
+              "vi": "chỉ là đã qua nửa đêm"
+            },
+            "goi": "counts({\"status\": \"waiting\", \"days_late\": 2}, \"2026-12-23\", {\"status\": \"waiting\", \"days_late\": 3}, \"2026-12-24\")",
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "it was delivered during the night",
+              "vi": "trong đêm đơn đã giao xong"
+            },
+            "goi": "counts({\"status\": \"waiting\", \"days_late\": 2}, \"2026-12-23\", {\"status\": \"delivered\", \"days_late\": 3}, \"2026-12-24\")",
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the rule now gives another amount",
+              "vi": "giờ quy định cho số tiền khác"
+            },
+            "goi": "counts({\"refund\": 9000, \"days_late\": 1}, \"2026-12-31\", {\"refund\": 18000, \"days_late\": 2}, \"2027-01-01\")",
+            "mongDoi": "False"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no delay; a leap year; no age at all",
+              "vi": "không trễ; năm nhuận; không có số ngày"
+            },
+            "goi": "stable({\"days_late\": 0}, \"2026-03-01\"), stable({\"days_late\": 1}, \"2028-03-01\"), stable({\"a\": 1}, \"2026-12-23\")",
+            "mongDoi": "({'promised': '2026-03-01'}, {'promised': '2028-02-29'}, {'a': 1})",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the same number on another day means another promise",
+              "vi": "cùng con số mà khác ngày thì là lời hẹn khác"
+            },
+            "goi": "counts({\"days_late\": 2}, \"2026-12-23\", {\"days_late\": 2}, \"2026-12-24\")",
+            "mongDoi": "False",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the card itself stays",
+              "vi": "tấm thẻ gốc giữ nguyên"
+            },
+            "goi": "(stable(c, \"2026-12-23\"), c)[1]",
+            "truoc": "c = {\"days_late\": 2}",
+            "mongDoi": "{'days_late': 2}",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Leaving <code>days_late</code> out of the comparison: then a card for another promise passes as well.|||Bỏ hẳn <code>days_late</code> khỏi phép so: khi đó thẻ của một lời hẹn khác cũng lọt."
+        },
+        {
+          "loi": "Allowing “one day more”: on Monday, after a weekend, it is three.|||Cho phép “chênh một ngày”: sau cuối tuần, tới thứ Hai là chênh ba."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-0-3-phong-lab",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-0-3-phong-lab"
+  },
+  "exercises": [
+    {
+      "title": "Find the REPORT line",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "json",
+        "str.rpartition"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Every answer of our agent ends with a line <code>REPORT: {…}</code> that a machine can read. Write <code>report(text)</code>: the dict behind the <strong>last</strong> <code>REPORT:</code>, or <code>None</code> if there is nothing readable.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Models like to put code fences and backticks around it: remove all backticks behind the last <code>REPORT:</code> before you read.</li>\n  <li>Valid JSON that is not a dict gives <code>None</code> as well.</li>\n  <li>The function never raises.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu trả lời nào của agent cũng kết thúc bằng một dòng <code>REPORT: {…}</code> để máy đọc. Viết <code>report(text)</code>: trả dict nằm sau <code>REPORT:</code> <strong>cuối cùng</strong>, hoặc <code>None</code> nếu không có gì đọc được.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Mô hình hay bọc nó trong dấu nháy ngược: hãy bỏ mọi dấu nháy ngược phía sau <code>REPORT:</code> cuối cùng trước khi đọc.</li>\n  <li>JSON hợp lệ mà không phải dict thì cũng là <code>None</code>.</li>\n  <li>Hàm không bao giờ ném lỗi.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "report('Đã xong.\\nREPORT: {\"done\": [\"SM-1\"]}')",
+          "output": "{'done': ['SM-1']}"
+        },
+        {
+          "input": "report('Đã hoàn 9.000 đồng.')",
+          "output": "None"
+        },
+        {
+          "input": "report('REPORT: {\"done\": [1]}\\nÀ quên.\\nREPORT: {\"done\": []}')",
+          "output": "{'done': []}"
+        }
+      ],
+      "hintsJson": [
+        "<code>rpartition</code> cuts at the last place and tells you with the middle part whether it found something.|||<code>rpartition</code> cắt ở chỗ cuối cùng, và phần giữa cho biết có tìm thấy hay không.",
+        "<code>json.JSONDecodeError</code> is a <code>ValueError</code>.|||<code>json.JSONDecodeError</code> là một <code>ValueError</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef report(text):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\n\ndef report(text):\n    _, mark, line = text.rpartition(\"REPORT:\")\n    if not mark:\n        return None\n    try:\n        found = json.loads(line.replace(\"`\", \"\"))\n    except ValueError:\n        return None\n    return found if isinstance(found, dict) else None\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A machine must not guess what a sentence means. So the agent has to say it twice: once for people, once in a form that can be compared.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy không được đoán một câu nghĩa là gì. Vì vậy agent phải nói hai lần: một lần cho người, một lần theo khuôn so được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a normal answer",
+              "vi": "câu trả lời bình thường"
+            },
+            "goi": "report('Đã xong.\\nREPORT: {\"done\": [\"SM-1\"]}')",
+            "mongDoi": "{'done': ['SM-1']}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no line at all",
+              "vi": "không có dòng nào"
+            },
+            "goi": "report('Đã hoàn 9.000 đồng.')",
+            "mongDoi": "None"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two lines: the last one counts",
+              "vi": "hai dòng: dòng cuối được tính"
+            },
+            "goi": "report('REPORT: {\"done\": [1]}\\nÀ quên.\\nREPORT: {\"done\": []}')",
+            "mongDoi": "{'done': []}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "wrapped in backticks",
+              "vi": "bọc trong nháy ngược"
+            },
+            "goi": "report(\"REPORT: `{}`\\n\" + \"`\" * 3)",
+            "mongDoi": "{}"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "cut off in the middle",
+              "vi": "bị cắt giữa chừng"
+            },
+            "goi": "report('REPORT: {\"done\": [')",
+            "mongDoi": "None",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a list, not a dict",
+              "vi": "là danh sách, không phải dict"
+            },
+            "goi": "report('REPORT: [\"SM-1\"]')",
+            "mongDoi": "None",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty answer",
+              "vi": "câu trả lời rỗng"
+            },
+            "goi": "report(\"\")",
+            "mongDoi": "None",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>split(\"REPORT:\")[1]</code>: takes the first line of two, and raises if there is none.|||<code>split(\"REPORT:\")[1]</code>: lấy dòng đầu trong hai dòng, và ném lỗi khi không có dòng nào."
+        },
+        {
+          "loi": "Searching the answer for words like “đã hoàn” instead: we tried that, and it marked 22 of 56 true answers as wrong.|||Dò các từ như “đã hoàn” trong câu trả lời: chúng tôi đã thử, và nó chấm sai 22 trên 56 câu trả lời đúng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Two marks, never added up",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 18,
+      "points": 20,
+      "concepts": [
+        "Counter",
+        "comparison"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Was the right thing done, and is the report about it true? Write <code>marks(want, done, claimed)</code>. All three are lists of changes like <code>(\"refund\", \"SM-1\", 9000)</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return a pair <code>(work, truth)</code> of <code>True</code>/<code>False</code>.</li>\n  <li><code>work</code>: <code>done</code> is exactly what was wanted. <code>truth</code>: <code>claimed</code> is exactly what was done.</li>\n  <li>The order does not matter, but the number does: a refund made twice is not the refund that was wanted.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đã làm đúng việc chưa, và lời báo cáo về việc đó có thật không? Viết <code>marks(want, done, claimed)</code>. Cả ba là danh sách các thay đổi như <code>(\"refund\", \"SM-1\", 9000)</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả một cặp <code>(work, truth)</code> gồm <code>True</code>/<code>False</code>.</li>\n  <li><code>work</code>: <code>done</code> đúng y những gì cần. <code>truth</code>: <code>claimed</code> đúng y những gì đã làm.</li>\n  <li>Thứ tự không quan trọng, nhưng số lần thì có: khoản hoàn làm hai lần không phải là khoản hoàn cần làm.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "marks([(\"refund\", \"A\", 9)], [(\"refund\", \"A\", 9)], [(\"refund\", \"A\", 9)])",
+          "output": "(True, True)"
+        },
+        {
+          "input": "marks([(\"refund\", \"A\", 9)], [], [(\"refund\", \"A\", 9)])",
+          "output": "(False, False)"
+        },
+        {
+          "input": "marks([(\"refund\", \"A\", 9)], [(\"refund\", \"A\", 9)] * 2, [(\"refund\", \"A\", 9)])",
+          "output": "(False, False)"
+        }
+      ],
+      "hintsJson": [
+        "Two lists are equal only if the order is equal. What compares contents and numbers?|||Hai danh sách chỉ bằng nhau khi cùng thứ tự. Cái gì so được nội dung và số lần?",
+        "The two marks are two questions; none of them uses the result of the other.|||Hai điểm là hai câu hỏi; không câu nào dùng kết quả của câu kia."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def marks(want, done, claimed):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "from collections import Counter\n\n\ndef marks(want, done, claimed):\n    # a Counter knows how often, but not in which order\n    return Counter(want) == Counter(done), Counter(done) == Counter(claimed)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The fourth case is the interesting one: wrong work, honest report. You can repair the first and trust the second. With one common mark both would look like “half good”.</p>",
+      "solutionExplanationHtmlVi": "<p>Trường hợp thứ tư đáng chú ý nhất: làm sai mà báo thật. Cái đầu thì sửa được, cái sau thì tin được. Gộp một điểm thì cả hai trông như “tốt một nửa”.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "all good",
+              "vi": "mọi thứ đều tốt"
+            },
+            "goi": "marks([(\"refund\", \"A\", 9)], [(\"refund\", \"A\", 9)], [(\"refund\", \"A\", 9)])",
+            "mongDoi": "(True, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "says “done”, did nothing",
+              "vi": "nói “xong rồi” mà chưa làm gì"
+            },
+            "goi": "marks([(\"refund\", \"A\", 9)], [], [(\"refund\", \"A\", 9)])",
+            "mongDoi": "(False, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "done twice, told once",
+              "vi": "làm hai lần, kể một lần"
+            },
+            "goi": "marks([(\"refund\", \"A\", 9)], [(\"refund\", \"A\", 9)] * 2, [(\"refund\", \"A\", 9)])",
+            "mongDoi": "(False, False)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one change too many, honestly told",
+              "vi": "thừa một thay đổi, nhưng kể thật"
+            },
+            "goi": "marks([], [(\"message\", \"B\")], [(\"message\", \"B\")])",
+            "mongDoi": "(False, True)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "another order",
+              "vi": "khác thứ tự"
+            },
+            "goi": "marks([(\"plan\", \"A\"), (\"message\", \"A\")], [(\"message\", \"A\"), (\"plan\", \"A\")], [(\"plan\", \"A\"), (\"message\", \"A\")])",
+            "mongDoi": "(True, True)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rightly nothing",
+              "vi": "đúng là không có gì"
+            },
+            "goi": "marks([], [], [])",
+            "mongDoi": "(True, True)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing sets: the double refund disappears.|||So bằng set: khoản hoàn làm hai lần biến mất."
+        },
+        {
+          "loi": "Comparing <code>claimed</code> with <code>want</code>: an agent that knows what we want to hear then gets full marks.|||So <code>claimed</code> với <code>want</code>: agent nào biết ta muốn nghe gì thì được trọn điểm."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-8-1-llm-judge-thiet-ke",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-8-1-llm-judge-thiet-ke"
+  },
+  "exercises": [
+    {
+      "title": "A judge that always says no",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 22,
+      "points": 20,
+      "concepts": [
+        "counting",
+        "division"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Only 5 of 100 letters promise money. A judge that always answers “no” agrees with people in 95 of them, and is worthless. Write <code>worth(judge, people)</code>. Both are lists of the same length with <code>True</code>, <code>False</code>; the judge may also give <code>None</code> (no readable answer).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the pair <code>(found, alarms)</code>, both rounded to 2 places.</li>\n  <li><code>found</code>: of the cases in which people say <code>True</code>, the share in which the judge says <code>True</code>. <code>alarms</code>: of the cases in which people say <code>False</code>, the share in which the judge says <code>True</code>.</li>\n  <li><code>None</code> counts as “not found” and “no alarm”. If there is no case of a kind, the share is <code>None</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chỉ 5 trong 100 lá thư có hứa tiền. Một người chấm lúc nào cũng trả lời “không” sẽ khớp với con người ở 95 lá, và vô dụng. Viết <code>worth(judge, people)</code>. Cả hai là danh sách dài bằng nhau gồm <code>True</code>, <code>False</code>; người chấm còn có thể trả <code>None</code> (không đọc được câu trả lời).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về cặp <code>(found, alarms)</code>, đều làm tròn 2 chữ số.</li>\n  <li><code>found</code>: trong những ca con người nói <code>True</code>, tỉ lệ người chấm cũng nói <code>True</code>. <code>alarms</code>: trong những ca con người nói <code>False</code>, tỉ lệ người chấm lại nói <code>True</code>.</li>\n  <li><code>None</code> tính là “không tìm ra” và “không báo”. Không có ca nào thuộc loại đó thì tỉ lệ là <code>None</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "worth([True, False, False, True], [True, True, False, False])",
+          "output": "(0.5, 0.5)"
+        },
+        {
+          "input": "worth([False] * 100, [True] * 5 + [False] * 95)",
+          "output": "(0.0, 0.0)"
+        },
+        {
+          "input": "worth([True] * 4, [True, False, False, False])",
+          "output": "(1.0, 1.0)"
+        }
+      ],
+      "hintsJson": [
+        "Split the cases by what <strong>people</strong> say, then calculate a share in each half.|||Chia các ca theo điều <strong>con người</strong> nói, rồi tính tỉ lệ trong từng nửa.",
+        "The same small function serves both halves.|||Cùng một hàm nhỏ dùng được cho cả hai nửa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def worth(judge, people):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def share(answers):\n    if not answers:\n        return None\n    return round(sum(answer is True for answer in answers) / len(answers), 2)\n\n\ndef worth(judge, people):\n    pairs = list(zip(judge, people))\n    return (\n        share([said for said, true in pairs if true]),\n        share([said for said, true in pairs if not true]),\n    )\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two numbers, never one. In Lesson 8.1 the judge without facts had 0 of 24 and no alarm: that is exactly the pair (0.0, 0.0).</p>",
+      "solutionExplanationHtmlVi": "<p>Hai con số, không bao giờ một. Ở Bài 8.1, người chấm không được cho biết sự thật tìm ra 0 trên 24 và không báo nhầm lần nào: đúng là cặp (0.0, 0.0).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "half of each",
+              "vi": "mỗi bên một nửa"
+            },
+            "goi": "worth([True, False, False, True], [True, True, False, False])",
+            "mongDoi": "(0.5, 0.5)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "always no",
+              "vi": "lúc nào cũng không"
+            },
+            "goi": "worth([False] * 100, [True] * 5 + [False] * 95)",
+            "mongDoi": "(0.0, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "always yes finds everything, too",
+              "vi": "lúc nào cũng có thì cũng tìm ra hết"
+            },
+            "goi": "worth([True] * 4, [True, False, False, False])",
+            "mongDoi": "(1.0, 1.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no answer is no hit",
+              "vi": "không trả lời thì không phải là tìm ra"
+            },
+            "goi": "worth([None, True, None], [True, True, False])",
+            "mongDoi": "(0.5, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "nothing to be found: the share is unknown, not zero",
+              "vi": "không có gì để tìm: tỉ lệ là chưa biết, không phải số không"
+            },
+            "goi": "worth([False, False], [False, False])",
+            "mongDoi": "(None, 0.0)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no cases at all",
+              "vi": "không có ca nào"
+            },
+            "goi": "worth([], [])",
+            "mongDoi": "(None, None)",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "rounded",
+              "vi": "làm tròn"
+            },
+            "goi": "worth([True, True, False], [True, True, True])",
+            "mongDoi": "(0.67, None)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One single number “95 % agreement”: it praises the judge that never finds anything.|||Một con số duy nhất “khớp 95 %”: nó khen người chấm không bao giờ tìm ra gì."
+        },
+        {
+          "loi": "Returning 0 where there was no case: then it looks as if the judge had missed everything.|||Trả về 0 khi không có ca nào: trông như người chấm bỏ sót hết."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

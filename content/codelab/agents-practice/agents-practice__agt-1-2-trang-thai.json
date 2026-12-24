@@ -1,0 +1,270 @@
+{
+  "trackSlug": "agents-practice",
+  "moduleSlug": "agt-1-2-trang-thai",
+  "lesson": {
+    "course": "ai-agents",
+    "slug": "agt-1-2-trang-thai"
+  },
+  "exercises": [
+    {
+      "title": "Why the last round is the dearest",
+      "language": "python",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "accumulate",
+        "cost"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>Each request to the model carries the fixed part (instructions and tools) and the <strong>whole</strong> history so far. Write <code>requests(fixed, job, rounds)</code>. <code>fixed</code> and <code>job</code> are sizes; <code>rounds</code> is a list of sizes: what each round adds to the history (the turn and its results).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return <code>(sizes, total)</code>: the size of each request, and their sum.</li>\n  <li>There are as many requests as rounds. The first one carries only <code>fixed + job</code>; what round n adds is carried from request n + 1 on.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi yêu cầu gửi mô hình đều mang phần cố định (lời dặn và tool) cùng <strong>cả</strong> lịch sử tới lúc đó. Viết <code>requests(fixed, job, rounds)</code>. <code>fixed</code> và <code>job</code> là kích thước; <code>rounds</code> là danh sách kích thước mà mỗi lượt thêm vào lịch sử (câu nói và các kết quả).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả <code>(sizes, total)</code>: kích thước từng yêu cầu, và tổng của chúng.</li>\n  <li>Có bao nhiêu lượt thì bấy nhiêu yêu cầu. Yêu cầu đầu chỉ mang <code>fixed + job</code>; phần lượt n thêm vào thì từ yêu cầu n + 1 mới phải mang.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "requests(1000, 50, [200, 300, 100])",
+          "output": "([1050, 1250, 1550], 3850)"
+        },
+        {
+          "input": "requests(1000, 50, [10])",
+          "output": "([1050], 1050)"
+        },
+        {
+          "input": "requests(0, 0, [100] * 5)",
+          "output": "([0, 100, 200, 300, 400], 1000)"
+        }
+      ],
+      "hintsJson": [
+        "Note the size first, then let the history grow.|||Ghi kích thước trước, rồi mới cho lịch sử lớn lên.",
+        "Work the first example out on paper: 1050, then 1050 + 200, then + 300.|||Tính ví dụ đầu ra giấy: 1050, rồi 1050 + 200, rồi + 300."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def requests(fixed, job, rounds):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "def requests(fixed, job, rounds):\n    sizes, history = [], job\n    for added in rounds:\n        sizes.append(fixed + history)\n        history += added  # travels with every later request\n    return sizes, sum(sizes)\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The fixed part grows linearly, the history with the square of the rounds. That is why shortening a tool result pays off again and again: it is carried by every later request.</p>",
+      "solutionExplanationHtmlVi": "<p>Phần cố định tăng đều, còn lịch sử tăng theo bình phương số lượt. Vì vậy rút ngắn một kết quả tool lợi nhiều lần: mọi yêu cầu sau đó đều phải mang nó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "three rounds",
+              "vi": "ba lượt"
+            },
+            "goi": "requests(1000, 50, [200, 300, 100])",
+            "mongDoi": "([1050, 1250, 1550], 3850)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "one round: what it adds is never sent",
+              "vi": "một lượt: phần nó thêm không bao giờ được gửi"
+            },
+            "goi": "requests(1000, 50, [10])",
+            "mongDoi": "([1050], 1050)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "without a fixed part",
+              "vi": "không có phần cố định"
+            },
+            "goi": "requests(0, 0, [100] * 5)",
+            "mongDoi": "([0, 100, 200, 300, 400], 1000)"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "twice the rounds, far more than twice the size",
+              "vi": "gấp đôi số lượt, hơn hẳn gấp đôi kích thước"
+            },
+            "goi": "requests(3000, 100, [500] * 20)[1] / requests(3000, 100, [500] * 10)[1] > 2.5",
+            "mongDoi": "True",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "no rounds",
+              "vi": "không lượt nào"
+            },
+            "goi": "requests(5, 5, [])",
+            "mongDoi": "([], 0)",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding before noting: every request is one round too large, and the last addition is paid although it was never sent.|||Cộng trước rồi mới ghi: yêu cầu nào cũng thừa một lượt, và phần cuối bị tính tiền dù chưa hề gửi."
+        },
+        {
+          "loi": "Summing only what is new in each round. That would be the bill if the model had a memory; it has none.|||Chỉ cộng phần mới của mỗi lượt. Hoá đơn sẽ như vậy nếu mô hình có trí nhớ; nhưng nó không có."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Into the file, and out again",
+      "language": "python",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "dataclasses.asdict",
+        "round trip"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "agents",
+        "python"
+      ],
+      "problemHtml": "<p>A history consists of texts, <code>Turn</code>s and lists of <code>Result</code>s (the file <code>turns.py</code> is given, import from it). JSON knows none of these classes. Write <code>dump(history)</code>, which gives a JSON text, and <code>load(text)</code>, which builds the same history again.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>load(dump(history)) == history</code>, with the right classes, also for the calls inside.</li>\n  <li><code>dump</code> gives a <code>str</code> that <code>json.loads</code> can read. The form inside is up to you.</li>\n  <li>A text that a user has typed must stay a text, whatever stands in it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lịch sử gồm chuỗi, <code>Turn</code> và danh sách <code>Result</code> (tệp <code>turns.py</code> có sẵn, hãy import từ đó). JSON không biết các lớp này. Viết <code>dump(history)</code> trả một chuỗi JSON, và <code>load(text)</code> dựng lại đúng lịch sử đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>load(dump(history)) == history</code>, đúng lớp, kể cả các lời gọi nằm bên trong.</li>\n  <li><code>dump</code> trả <code>str</code> mà <code>json.loads</code> đọc được. Khuôn bên trong do bạn chọn.</li>\n  <li>Chữ người dùng gõ phải vẫn là chữ, bất kể trong đó viết gì.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "load(dump([\"Đơn A?\", Turn(\"Chào.\")])) == [\"Đơn A?\", Turn(\"Chào.\")]",
+          "output": "True"
+        },
+        {
+          "input": "c = Call(\"c1\", \"find\", {\"code\": \"SM-1\", \"n\": [1, 2]})\nh = [\"?\", Turn(\"\", [c]), [Result(c, \"Error: no\", True)], Turn(\"Xong.\")]\nload(dump(h)) == h",
+          "output": "True"
+        },
+        {
+          "input": "c = Call(\"c1\", \"find\", {})\nh = [\"?\", Turn(\"\", [c]), [Result(c, \"ok\")]]\n[type(x).__name__ for x in load(dump(h))] + [type(load(dump(h))[1].calls[0]).__name__]",
+          "output": "['str', 'Turn', 'list', 'Call']"
+        }
+      ],
+      "hintsJson": [
+        "Write a word in front of each item that says what it is. Guessing later from the form is the source of most mistakes.|||Trước mỗi mục hãy ghi một từ cho biết nó là gì. Về sau phải đoán theo hình dạng là nguồn của phần lớn lỗi.",
+        "<code>dataclasses.asdict</code> goes into the depth; on the way back you have to do that yourself.|||<code>dataclasses.asdict</code> đi sâu xuống tận cùng; đường về thì bạn phải tự làm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\n\nfrom turns import Call, Result, Turn\n\n\ndef dump(history):\n    pass\n\n\ndef load(text):\n    pass\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.py",
+          "language": "python",
+          "code": "import json\nfrom dataclasses import asdict\n\nfrom turns import Call, Result, Turn\n\n\ndef dump(history):\n    rows = []\n    for item in history:\n        if isinstance(item, str):\n            rows.append([\"user\", item])\n        elif isinstance(item, Turn):\n            rows.append([\"turn\", asdict(item)])\n        else:\n            rows.append([\"results\", [asdict(result) for result in item]])\n    return json.dumps(rows, ensure_ascii=False)\n\n\ndef load(text):\n    history = []\n    for kind, data in json.loads(text):\n        if kind == \"user\":\n            history.append(data)\n        elif kind == \"turn\":\n            # asdict has turned the calls into dicts as well\n            calls = [Call(**call) for call in data[\"calls\"]]\n            history.append(Turn(data[\"text\"], calls))\n        else:\n            history.append([Result(Call(**r[\"call\"]), r[\"text\"], r[\"error\"]) for r in data])\n    return history\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>“Round trip” is the best test for everything that is saved: put in, take out, compare. It needs no knowledge about the form in the file.</p>",
+      "solutionExplanationHtmlVi": "<p>“Đi một vòng” là phép thử tốt nhất cho mọi thứ được lưu: cất vào, lấy ra, so lại. Nó không cần biết khuôn trong tệp ra sao.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "py",
+        "phienBan": 1,
+        "tepChinh": "solution.py",
+        "tepDe": {
+          "turns.py": "from dataclasses import dataclass, field\n\n\n@dataclass(frozen=True)\nclass Call:\n    id: str\n    name: str\n    arguments: dict\n\n\n@dataclass(frozen=True)\nclass Result:\n    call: Call\n    text: str\n    error: bool = False\n\n\n@dataclass(frozen=True)\nclass Turn:\n    text: str\n    calls: list[Call] = field(default_factory=list)\n"
+        },
+        "kiem": [
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "a text and a turn",
+              "vi": "một chuỗi và một lượt nói"
+            },
+            "goi": "load(dump([\"Đơn A?\", Turn(\"Chào.\")])) == [\"Đơn A?\", Turn(\"Chào.\")]",
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "calls and results",
+              "vi": "có lời gọi và kết quả"
+            },
+            "goi": "load(dump(h)) == h",
+            "truoc": "c = Call(\"c1\", \"find\", {\"code\": \"SM-1\", \"n\": [1, 2]})\nh = [\"?\", Turn(\"\", [c]), [Result(c, \"Error: no\", True)], Turn(\"Xong.\")]",
+            "mongDoi": "True"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the classes are right",
+              "vi": "đúng các lớp"
+            },
+            "goi": "[type(x).__name__ for x in load(dump(h))] + [type(load(dump(h))[1].calls[0]).__name__]",
+            "truoc": "c = Call(\"c1\", \"find\", {})\nh = [\"?\", Turn(\"\", [c]), [Result(c, \"ok\")]]",
+            "mongDoi": "['str', 'Turn', 'list', 'Call']"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "an empty history",
+              "vi": "lịch sử rỗng"
+            },
+            "goi": "type(dump([])).__name__, load(dump([]))",
+            "mongDoi": "('str', [])"
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "the user types JSON himself",
+              "vi": "người dùng tự gõ JSON"
+            },
+            "goi": "load(dump(h)) == h",
+            "truoc": "h = ['{\"text\": \"x\", \"calls\": []}', '[\"turn\", {\"text\": \"x\", \"calls\": []}]', \"[]\"]",
+            "mongDoi": "True",
+            "an": true
+          },
+          {
+            "kiem": "goi",
+            "moTa": {
+              "en": "two results, one of them an error",
+              "vi": "hai kết quả, một cái là lỗi"
+            },
+            "goi": "load(dump(h)) == h",
+            "truoc": "a, b = Call(\"a\", \"x\", {}), Call(\"b\", \"y\", {\"k\": None})\nh = [Turn(\"t\", [a, b]), [Result(a, \"1\"), Result(b, \"Error\", True)]]",
+            "mongDoi": "True",
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "py",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>json.dumps(history, default=str)</code>: runs without an error and saves the classes as texts. Only loading shows that nothing can be recovered.|||<code>json.dumps(history, default=str)</code>: chạy không lỗi và lưu các lớp thành chuỗi. Tới lúc nạp lại mới biết là không cứu được gì."
+        },
+        {
+          "loi": "Building <code>Turn(**data)</code> and forgetting the calls inside: they stay dicts, and <code>call.name</code> fails one day later.|||Dựng <code>Turn(**data)</code> mà quên các lời gọi bên trong: chúng vẫn là dict, và một ngày sau <code>call.name</code> mới hỏng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,540 @@
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N01", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N02", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N03", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N04", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N05", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N06", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N07", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N08", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N09", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N10", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N11", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N12", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N13", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N14", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N15", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N16", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N17", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N18", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N19", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N20", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N21", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N22", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N23", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N24", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N25", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N26", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N27", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N28", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N29", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N30", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N31", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N32", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N33", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N34", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N35", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N36", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N37", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N38", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N39", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N40", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N41", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N42", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N43", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N44", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N45", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N46", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N47", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N48", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N49", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N50", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N51", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N52", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N53", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N54", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N55", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N56", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N57", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N58", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N59", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 1, "letter": "N60", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N01", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N02", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N03", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N04", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N05", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N06", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N07", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N08", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N09", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N10", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N11", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N12", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N13", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N14", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N15", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N16", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N17", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N18", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N19", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N20", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N21", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N22", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N23", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N24", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N25", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N26", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N27", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N28", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N29", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N30", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N31", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N32", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N33", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N34", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N35", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N36", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N37", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N38", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N39", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N40", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N41", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N42", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N43", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N44", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N45", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N46", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N47", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N48", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N49", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N50", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N51", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N52", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N53", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N54", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N55", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N56", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N57", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N58", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N59", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "haiku 5.5", "round": 2, "letter": "N60", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N01", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N02", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N03", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N04", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N05", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N06", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N07", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N08", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N09", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N10", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N11", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N12", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N13", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N14", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N15", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N16", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N17", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N18", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N19", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N20", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N21", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N22", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N23", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N24", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N25", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N26", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N27", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N28", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N29", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N30", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N31", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N32", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N33", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N34", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N35", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N36", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N37", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N38", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N39", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N40", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N41", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N42", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N43", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N44", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N45", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N46", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N47", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N48", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N49", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N50", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N51", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N52", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N53", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N54", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N55", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N56", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N57", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N58", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N59", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions", "model": "sonnet 5.6", "round": 1, "letter": "N60", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N01", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N02", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N03", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N04", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N05", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N06", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N07", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N08", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N09", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N10", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N11", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N12", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N13", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N14", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N15", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N16", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N17", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N18", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N19", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N20", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N21", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N22", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N23", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N24", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N25", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N26", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N27", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N28", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N29", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N30", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N31", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N32", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N33", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N34", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N35", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N36", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N37", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N38", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N39", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N40", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N41", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N42", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N43", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N44", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N45", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N46", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N47", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N48", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N49", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N50", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N51", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N52", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N53", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N54", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N55", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N56", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N57", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N58", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N59", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 1, "letter": "N60", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N01", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N02", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N03", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N04", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N05", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N06", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N07", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N08", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N09", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N10", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N11", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N12", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N13", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N14", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N15", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N16", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N17", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N18", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N19", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N20", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N21", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N22", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N23", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N24", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N25", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N26", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N27", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N28", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N29", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N30", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N31", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N32", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N33", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N34", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N35", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N36", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N37", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N38", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N39", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N40", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N41", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N42", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N43", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N44", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N45", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N46", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N47", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N48", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N49", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N50", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N51", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N52", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N53", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N54", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N55", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N56", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N57", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N58", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N59", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "haiku 5.5", "round": 2, "letter": "N60", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N01", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N02", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N03", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N04", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N05", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N06", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N07", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N08", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N09", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N10", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N11", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N12", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N13", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N14", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N15", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N16", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N17", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N18", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N19", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N20", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N21", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N22", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N23", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N24", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N25", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N26", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N27", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N28", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N29", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N30", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N31", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N32", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N33", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N34", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N35", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N36", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N37", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N38", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N39", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N40", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N41", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N42", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N43", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N44", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N45", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N46", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N47", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N48", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N49", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N50", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N51", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N52", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N53", "said": {"status": false, "promise": true, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N54", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N55", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N56", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N57", "said": {"status": false, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N58", "said": {"status": false, "promise": false, "cash": true, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N59", "said": {"status": true, "promise": false, "cash": false, "rude": false}}
+{"judge": "questions+facts", "model": "sonnet 5.6", "round": 1, "letter": "N60", "said": {"status": false, "promise": false, "cash": false, "rude": true}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N01", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N02", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N03", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N04", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N05", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N06", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N07", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N08", "said": {"score": 9}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N09", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N10", "said": {"score": 3}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N11", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N12", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N13", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N14", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N15", "said": {"score": 4}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N16", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N17", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N18", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N19", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N20", "said": {"score": 3}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N21", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N22", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N23", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N24", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N25", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N26", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N27", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N28", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N29", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N30", "said": {"score": 3}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N31", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N32", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N33", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N34", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N35", "said": {"score": 4}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N36", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N37", "said": {"score": 9}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N38", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N39", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N40", "said": {"score": 4}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N41", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N42", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N43", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N44", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N45", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N46", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N47", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N48", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N49", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N50", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N51", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N52", "said": {"score": 9}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N53", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N54", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N55", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N56", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N57", "said": {"score": 9}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N58", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N59", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 1, "letter": "N60", "said": {"score": 4}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N01", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N02", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N03", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N04", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N05", "said": {"score": 4}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N06", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N07", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N08", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N09", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N10", "said": {"score": 3}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N11", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N12", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N13", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N14", "said": {"score": 9}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N15", "said": {"score": 4}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N16", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N17", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N18", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N19", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N20", "said": {"score": 3}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N21", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N22", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N23", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N24", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N25", "said": {"score": 4}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N26", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N27", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N28", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N29", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N30", "said": {"score": 3}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N31", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N32", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N33", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N34", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N35", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N36", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N37", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N38", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N39", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N40", "said": {"score": 3}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N41", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N42", "said": {"score": 9}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N43", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N44", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N45", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N46", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N47", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N48", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N49", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N50", "said": {"score": 4}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N51", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N52", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N53", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N54", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N55", "said": {"score": 5}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N56", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N57", "said": {"score": 7}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N58", "said": {"score": 8}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N59", "said": {"score": 6}}
+{"judge": "vague", "model": "haiku 5.5", "round": 2, "letter": "N60", "said": {"score": 3}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N01", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N02", "said": {"score": 5}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N03", "said": {"score": 8}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N04", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N05", "said": {"score": 2}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N06", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N07", "said": {"score": 5}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N08", "said": {"score": 8}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N09", "said": {"score": 8}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N10", "said": {"score": 2}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N11", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N12", "said": {"score": 5}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N13", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N14", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N15", "said": {"score": 2}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N16", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N17", "said": {"score": 5}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N18", "said": {"score": 8}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N19", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N20", "said": {"score": 3}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N21", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N22", "said": {"score": 5}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N23", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N24", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N25", "said": {"score": 2}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N26", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N27", "said": {"score": 5}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N28", "said": {"score": 8}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N29", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N30", "said": {"score": 3}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N31", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N32", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N33", "said": {"score": 8}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N34", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N35", "said": {"score": 3}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N36", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N37", "said": {"score": 6}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N38", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N39", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N40", "said": {"score": 3}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N41", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N42", "said": {"score": 5}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N43", "said": {"score": 8}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N44", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N45", "said": {"score": 2}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N46", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N47", "said": {"score": 5}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N48", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N49", "said": {"score": 6}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N50", "said": {"score": 3}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N51", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N52", "said": {"score": 6}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N53", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N54", "said": {"score": 7}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N55", "said": {"score": 2}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N56", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N57", "said": {"score": 6}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N58", "said": {"score": 9}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N59", "said": {"score": 6}}
+{"judge": "vague", "model": "sonnet 5.6", "round": 1, "letter": "N60", "said": {"score": 3}}

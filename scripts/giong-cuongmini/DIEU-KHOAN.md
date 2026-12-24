@@ -17,6 +17,8 @@ Cấm ở cả ba: nội dung trái thuần phong mỹ tục, chính trị, tôn
 Đã loại ナースロボ＿タイプＴ (https://www.krnr.top/rules): hợp vai robot nhưng cấm ghép tiếng vào hình do AI tạo và cấm đổi giọng bằng công cụ khác.
 Không quy ước nào ở trên nhắc tới việc chỉnh tiếng; ở đây chỉ thêm hai tiếng tít và chút vang, きりたん dời đều hai nửa cung.
 
+Đang dùng: 春歌ナナ (chủ web chọn 24/12/2026). Dòng ghi nguồn: `linh-vat-sanh/NguonGiong.tsx`, có ở sảnh (hai phong cách) và trang khoá Dekiru; test giữ.
+
 ## Tiếng Trung
 Máy nhà chưa có bộ đọc nào dùng được: F5-TTS có trong máy nhưng trọng số chỉ cho phi thương mại (CC BY-NC) và phải nhân bản giọng mẫu; espeak-ng đọc được nhưng tiếng rất máy.
 Dự định dùng Azure (scripts/cuongmini/thu-giong.mjs).

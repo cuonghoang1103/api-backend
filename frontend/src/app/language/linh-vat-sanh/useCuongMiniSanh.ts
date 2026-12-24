@@ -6,11 +6,11 @@ import { chonCau, CO_TIENG, nhomTheoTinhHinh, type CauNoi, type NhomCau, type Ti
 import { daChamTrang, dangTat, datTat, dung, phat } from './tiengCuongMini';
 
 export function useCuongMiniSanh(tinhHinh: TinhHinhSanh | null) {
-  const [cau, datCau] = useState<CauNoi | null>(null); const [dangNoi, datDangNoi] = useState(false); const [tat, datTatLoa] = useState(false); const truoc = useRef<string | undefined>(undefined); const hen = useRef(0); const chuaChao = useRef<CauNoi | null>(null);
-  useEffect(() => { datTatLoa(dangTat()); return () => { window.clearTimeout(hen.current); dung(); }; }, []);
+  const [cau, datCau] = useState<CauNoi | null>(null); const [dangNoi, datDangNoi] = useState(false); const [tat, datTatLoa] = useState(false); const truoc = useRef<string | undefined>(undefined); const hen = useRef(0); const chuaChao = useRef<CauNoi | null>(null); const dangQuaCua = useRef(false);
+  useEffect(() => { datTatLoa(dangTat()); return () => { window.clearTimeout(hen.current); if (!dangQuaCua.current) dung(); }; }, []); // đang qua cửa thì để câu mời nói nốt trong lúc trang học hiện ra
 
   const noiCau = useCallback((c: CauNoi, imLang = false, nen?: string) => {
-    truoc.current = c.id; datCau(c); window.clearTimeout(hen.current); datDangNoi(true); chuaChao.current = null;
+    truoc.current = c.id; dangQuaCua.current = c.nhom.startsWith('vao'); datCau(c); window.clearTimeout(hen.current); datDangNoi(true); chuaChao.current = null;
     // Không có tiếng (loa tắt, chưa chạm, lỗi tải) thì vẫn làm nét mặt đủ lâu để đọc xong câu.
     const phatDuoc = !imLang && phat(CO_TIENG[c.tieng] ? c.id : null, (n) => { window.clearTimeout(hen.current); datDangNoi(n); }, nen); if (!phatDuoc) hen.current = window.setTimeout(() => datDangNoi(false), 1600 + (c.latin ?? c.en).length * 45); return phatDuoc;
   }, []);

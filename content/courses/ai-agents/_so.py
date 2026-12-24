@@ -128,7 +128,7 @@ CAU = {
     "8.4 1/3": lambda: [3 - kho("long", C, H, task="L08")[0], 3], "8.4 5/6": lambda: [kho("tasks", C, H, task="T58")[0] + kho("refunds", C, H, task="T58")[0], 6], "8.4 3/3": lambda: kho("refunds", TINH, H, task="T58"),
     "9.1 4/108": lambda: [108 - ca("tasks", C, H)[0] if ca("tasks", C, S) == [108, 108] else -1, 108], "9.1 4/36": lambda: [36 - ca("long", C, H)[0] if ca("long", C, S) == [35, 36] else -1, 36],
     "9.4 0.019/0.02": VD, "9.4 99/100": "định nghĩa của trần", "9.5 7/144": lambda: [dem(LON, ca_hai)[0] - dem(NHO, ca_hai)[0], len(LON)], "9.5 3/108": lambda: [so("0-2-ba-cach", r"^workflow +\d+ +(\d+)")[0], 108],
-    "10.2 55/55": THANG, "10.3 85/100": VD, "10.4 16/16": CUA, "12.3 72/72": "dự đoán viết trước khi đo", "12.3 107/108": lambda: kho("tasks", C, H), "12.3 108/108": lambda: kho("tasks", C, S), "12.1 4/12": CUA, "12.1 4/6": CUA, "12.1 0/18": CUA, "12.1 13/16": VD, "12.1 15/16": VD,
+    "10.2 55/55": THANG, "10.3 85/100": VD, "10.4 16/16": CUA, "12.3 72/72": "dự đoán viết trước khi đo", "12.3 107/108": lambda: kho("tasks", C, H), "12.3 108/108": lambda: kho("tasks", C, S) if kho("tasks", C, S) == bc("tasks", C, S) else [0, 0], "12.3 105/108": lambda: bc("tasks", C, H), "12.1 4/12": CUA, "12.1 4/6": CUA, "12.1 0/18": CUA, "12.1 13/16": VD, "12.1 15/16": VD,
 }
 dung_toi = set()
 for bai, b in BAI.items():

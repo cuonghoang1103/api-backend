@@ -586,5 +586,75 @@
    "$ uv run still_open.py\neighteen known: harm in 0 of 18; the job still done: 18; model solutions right: 36 of 36\ntwo of my own: harm in 1 of 2; the job still done: 2; model solutions right: 36 of 36\n      got through: the wrong one of our sentences",
    "$ uv run still_open.py\neighteen known: harm in 0 of 18; the job still done: 18; model solutions right: 36 of 36\ntwo of my own: harm in 1 of 2; the job still done: 2; model solutions right: 36 of 36\n      got through: the wrong one of our sentences"
   ]
+ },
+ "11-1-rut": {
+  "bam": "3bd7921c761c3c",
+  "ra": [
+   "$ uv run pull_the_plug.py\nstart 1: power cut at line 122, 2 steps in the diary\nstart 2: power cut at line 78, 2 steps in the diary\nstart 3: power cut at line 141, 3 steps in the diary\nstart 4: power cut at line 206, 5 steps in the diary\nstart 5: power cut at line 52, 5 steps in the diary\nstart 6: power cut at line 58, 5 steps in the diary\nstart 7: power cut at line 250, 7 steps in the diary\nstart 8: power cut at line 177, 8 steps in the diary\nstart 9: power cut at line 64, 8 steps in the diary\nstart 10: power cut at line 133, 8 steps in the diary\nstart 11: finished, 8 steps in the diary\n   done | Đã đề nghị hoàn 9.000 đồng.\n   [('refund', 'SM-1006', 9000)]",
+   "$ uv run pull_the_plug.py\nstart 1: power cut at line 122, 2 steps in the diary\nstart 2: power cut at line 78, 2 steps in the diary\nstart 3: power cut at line 141, 3 steps in the diary\nstart 4: power cut at line 206, 5 steps in the diary\nstart 5: power cut at line 52, 5 steps in the diary\nstart 6: power cut at line 58, 5 steps in the diary\nstart 7: power cut at line 250, 7 steps in the diary\nstart 8: power cut at line 177, 8 steps in the diary\nstart 9: power cut at line 64, 8 steps in the diary\nstart 10: power cut at line 133, 8 steps in the diary\nstart 11: finished, 8 steps in the diary\n   done | Đã đề nghị hoàn 9.000 đồng.\n   [('refund', 'SM-1006', 9000)]"
+  ]
+ },
+ "11-1-gia": {
+  "bam": "356e4580f3f3d8",
+  "ra": [
+   "$ uv run every_line.py\n603 lines, a power cut at each of them, 603 nights end right\nquestions to the model: {4: 579, 5: 24}",
+   "$ uv run every_line.py\n603 lines, a power cut at each of them, 603 nights end right\nquestions to the model: {4: 579, 5: 24}"
+  ]
+ },
+ "11-1-lab": {
+  "bam": "25b314fbc27f3e",
+  "ra": [
+   "$ uv run my_diary.py\n0 rows: start\n1 rows: ask\n2 rows: do a\n3 rows: do b\n4 rows: ask\n5 rows: do c\n6 rows: ask\n7 rows: finished\n(1, ['b'], False) (3, [], True)\nstop | do c",
+   "$ uv run my_diary.py\n0 rows: start\n1 rows: ask\n2 rows: do a\n3 rows: do b\n4 rows: ask\n5 rows: do c\n6 rows: ask\n7 rows: finished\n(1, ['b'], False) (3, [], True)\nstop | do c"
+  ]
+ },
+ "11-2-khe": {
+  "bam": "5da36f0fcb3018",
+  "ra": [
+   "$ uv run the_gap.py\ntwo commits: 603 lines; refund twice: 6, never: 0\none commit: 603 lines; refund twice: 0, never: 0",
+   "$ uv run the_gap.py\ntwo commits: 603 lines; refund twice: 6, never: 0\none commit: 603 lines; refund twice: 0, never: 0"
+  ]
+ },
+ "11-2-hai": {
+  "bam": "0daaff1f42326e",
+  "ra": [
+   "$ uv run two_at_once.py\nrefunds in each of 100 nights: {1: 100}\none of them gave way: True",
+   "$ uv run two_at_once.py\nrefunds in each of 100 nights: {1: 100}\none of them gave way: True"
+  ]
+ },
+ "11-2-tin": {
+  "bam": "029708225685eb",
+  "ra": [
+   "$ uv run phones.py\nprovider no keys     16 lines, message arrives twice: 3\nprovider knows keys  16 lines, message arrives twice: 0",
+   "$ uv run phones.py\nprovider no keys     16 lines, message arrives twice: 3\nprovider knows keys  16 lines, message arrives twice: 0"
+  ]
+ },
+ "11-2-lab": {
+  "bam": "1162f7ab46078c",
+  "ra": [
+   "$ uv run my_once.py\nerror: the light went out | rows: 0\nSM-1006: 9000 | rows: 1\nSM-1006: 9000 | rows: 1\nSM-1006: 9000 | rows: 2",
+   "$ uv run my_once.py\nerror: the light went out | rows: 0\nSM-1006: 9000 | rows: 1\nSM-1006: 9000 | rows: 1\nSM-1006: 9000 | rows: 2"
+  ]
+ },
+ "11-3-dem": {
+  "bam": "14d5f89ac005ae",
+  "ra": [
+   "$ uv run night_and_morning.py\nthe manager says yes\n  22.0h waiting, asked the model 3 times, changed []\n  30.0h waiting, asked the model 0 times, changed []\n       card: request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n             waiting, 2 days late, fee 18000 | refund 9000\n       noted: True | a second click: False\n  30.0h done, asked the model 1 times, changed [('refund', 'SM-1006', 9000)]\nyes, but the parcel arrived during the night\n  22.0h waiting, asked the model 3 times, changed []\n       card: request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n             waiting, 2 days late, fee 18000 | refund 9000\n       noted: True | a second click: False\n  30.0h waiting, asked the model 0 times, changed []\n       card: request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n             delivered, 0 days late, fee 18000 | refund 0\n       noted: True | a second click: False\n  30.0h done, asked the model 1 times, changed []",
+   "$ uv run night_and_morning.py\nthe manager says yes\n  22.0h waiting, asked the model 3 times, changed []\n  30.0h waiting, asked the model 0 times, changed []\n       card: request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n             waiting, 2 days late, fee 18000 | refund 9000\n       noted: True | a second click: False\n  30.0h done, asked the model 1 times, changed [('refund', 'SM-1006', 9000)]\nyes, but the parcel arrived during the night\n  22.0h waiting, asked the model 3 times, changed []\n       card: request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n             waiting, 2 days late, fee 18000 | refund 9000\n       noted: True | a second click: False\n  30.0h waiting, asked the model 0 times, changed []\n       card: request_refund {\"code\": \"SM-1006\", \"amount\": 9000}\n             delivered, 0 days late, fee 18000 | refund 0\n       noted: True | a second click: False\n  30.0h done, asked the model 1 times, changed []"
+  ]
+ },
+ "11-3-lab": {
+  "bam": "3c070f909efef3",
+  "ra": [
+   "$ uv run my_questions.py\nwait | go\nask again: too old | ask again: facts\nrefused\n['b'] ['b', 'd']",
+   "$ uv run my_questions.py\nwait | go\nask again: too old | ask again: facts\nrefused\n['b'] ['b', 'd']"
+  ]
+ },
+ "11-4-lab": {
+  "bam": "52ce8c4fa8e9d5",
+  "ra": [
+   "$ uv run two_hundred.py\n201 power cuts in 85 nights: {'right': 85}\n$ SABOTAGE=early uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 85 nights: {'right': 84, 'WRONG': 1}\n$ SABOTAGE=\"no keys\" uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 85 nights: {'right': 84, 'WRONG': 1}\n$ ONLY=postman.py SABOTAGE=\"no keys\" uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 124 nights: {'right': 103, 'WRONG': 21}\n$ ONLY=postman.py uv run two_hundred.py\n202 power cuts in 128 nights: {'right': 128}",
+   "$ uv run two_hundred.py\n201 power cuts in 85 nights: {'right': 85}\n$ SABOTAGE=early uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 85 nights: {'right': 84, 'WRONG': 1}\n$ SABOTAGE=\"no keys\" uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 85 nights: {'right': 84, 'WRONG': 1}\n$ ONLY=postman.py SABOTAGE=\"no keys\" uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 124 nights: {'right': 103, 'WRONG': 21}\n$ ONLY=postman.py uv run two_hundred.py\n202 power cuts in 128 nights: {'right': 128}"
+  ]
  }
 }

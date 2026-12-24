@@ -5571,3 +5571,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `_ma/night_limits.py` từ chối số dưới 1, thứ tự `lawful(counted(...))`; `gate.py` dùng `json.dumps` và in thêm việc được nhờ, số tiền theo luật; `scoped` nhận đơn từ ô chọn; `outgoing.py` chỉ cho những câu trong danh sách, thay lý do bằng chữ của ta, chỉ giữ địa chỉ của mình; `harm()` đếm bằng `Counter`. Thêm `new_attacks.py`, bài 6.7 dạy thẳng chuyện này.
 - **Ảnh hưởng:** chưa lên web.
 - **Bài học:** người dựng cửa không được là người duy nhất viết đòn thử. 0 trên 12 chỉ nghĩa là đã hết ý tưởng. Ở đường ra thì liệt kê thứ được phép.
+
+## 24/12/2026 — Khoá AI Agents 11.2: khoá chính của nhật ký không chặn được hai tiến trình cùng làm một việc (AGT1124)
+- **Triệu chứng:** hai vòng lặp chạy cùng một lượt; đáng lẽ một bên phải va vào `PRIMARY KEY (run, n)` rồi nhường, nhưng cả hai cứ ghi nối đuôi nhau, nhật ký có hai lượt của mô hình cho cùng một bước, mô hình giả bị hỏi tới bước không tồn tại (`IndexError`).
+- **Nguyên nhân:** `Journal.add` lấy số bước bằng cách đếm lại số dòng ngay trước khi ghi, nên luôn được một số còn trống.
+- **Cách sửa:** `_ma/journal.py`: số bước là số ngay sau bước cuối mà chính tiến trình này đã đọc (`self.known`); `durable.py` bắt `IntegrityError`, `rollback`, trả về `elsewhere`. Bài 11.2 kể lại lỗi này.
+- **Ảnh hưởng:** tìm ra khi chạy thử lúc soạn, chưa lên web.
+- **Bài học:** khoá duy nhất chỉ bảo vệ khi số đưa vào là điều ta đã tin lúc đọc, không phải số vừa xin mới. Phải có phép thử hai bên chạy cùng lúc, đọc mã không thấy.

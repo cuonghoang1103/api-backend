@@ -7490,7 +7490,7 @@
         {"t":1081.61,"vi":"Hẹn gặp lại bạn ở bài 7.6 về kiểm toán bảo mật và tự động phản ứng sự cố trên AWS."}
       ]
     },
-    "adp-8-1-organizations": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-da-tai-khoan-va-quan-tri/08-01-organizations-7773d43d.mp4","durationSec":1197.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d41f2ad0a390e0f3","etag":"d5732c9068d7f72f926421e6b3a8b671","kichThuoc":86243992,"giay":1202,"goc":1797971445000,"noiDung":"661ab9c0d9874cf4"},
+    "adp-8-1-organizations": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-da-tai-khoan-va-quan-tri/08-01-organizations-5a284d43.mp4","durationSec":1197.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d41f2ad0a390e0f3","etag":"6e0cab33f5a00672f873446782d25ad9","kichThuoc":86696765,"giay":1202,"goc":1798114469000,"noiDung":"b34b1fc0ea4e125c"},
       "parts": [
         {"t":0,"den":89.52,"ten":"Ôn chương trước · hôm nay · Sự cố sáng thứ Hai ở dự án OJT"},
         {"t":89.52,"den":187.4,"ten":"Bốn trụ cột của bài hôm nay"},
@@ -7788,7 +7788,7 @@
         {"t":1096.48,"vi":"Bài sau, bài 8.3: AWS Config, Security Hub và cách tự động khắc phục tài nguyên vi phạm tuân thủ. Hẹn gặp lại bạn ở bài tiếp theo."}
       ]
     },
-    "adp-8-3-identity-center": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-03-iam-identity-center-5ec84bea.mp4","durationSec":1029.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9ab3907c44bfe092","etag":"68264321b167adddb5762aeabb449bb3","kichThuoc":76705079,"giay":1035,"goc":1797983772000,"noiDung":"3fcae873f4c3f118"},
+    "adp-8-3-identity-center": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-03-iam-identity-center-0f75c799.mp4","durationSec":1029.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9ab3907c44bfe092","etag":"39596d2532d516968d7bdf824726ba01","kichThuoc":71346905,"giay":1035,"goc":1798114483000,"noiDung":"bc3f4f4ff486f84b"},
       "parts": [
         {"t":0,"den":118.52,"ten":"Ôn bài trước · hôm nay · Tình huống tuần đầu thực tập"},
         {"t":118.52,"den":245.71,"ten":"Nhắc lại IAM Identity Center · Permission Set theo vai"},
@@ -7928,7 +7928,7 @@
         {"t":1020.06,"vi":"Hẹn gặp bạn ở Bài 8.4: kiểm toán đa tài khoản với CloudTrail và bảo vệ quyền truy cập nâng cao."}
       ]
     },
-    "adp-8-4-pipeline-cheo-tai-khoan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-04-pipeline-cheo-tai-khoan-cd7de2fa.mp4","durationSec":1115.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f6b9349ae46b5b8a","etag":"edc33f4bc6d5dbf55c751742be5d9c05","kichThuoc":83762765,"giay":1121,"goc":1797972098000,"noiDung":"a675dc037a0acc07"},
+    "adp-8-4-pipeline-cheo-tai-khoan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/08-nhieu-tai-khoan-va-quan-tri/08-04-pipeline-cheo-tai-khoan-b0c25ace.mp4","durationSec":1115.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f6b9349ae46b5b8a","etag":"1cd4d4e3e732fb909d75b1f70b4986ad","kichThuoc":83692549,"giay":1121,"goc":1798116119000,"noiDung":"1424efdae453cad9"},
       "parts": [
         {"t":0,"den":118.83,"ten":"Ôn bài trước · hôm nay"},
         {"t":118.83,"den":251.83,"ten":"Kiến trúc một tài khoản công cụ, ba tài khoản đích"},
@@ -8479,7 +8479,7 @@
         {"t":1169.65,"vi":"Hẹn gặp bạn ở bài 9.3 về chuyển vùng dự phòng tự động với Route 53 và kiểm tra sức khoẻ đa vùng."}
       ]
     },
-    "adp-9-3-route53-failover": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/09-phuc-hoi-da-vung/09-03-route53-failover-564907b7.mp4","durationSec":1095.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e33ea9134021da9c","etag":"bd671f54d0eef6a35c9dcc8d15820295","kichThuoc":73248381,"giay":1101,"goc":1797969543000,"noiDung":"c502f5a7894e04c0"},
+    "adp-9-3-route53-failover": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/09-phuc-hoi-da-vung/09-03-route53-failover-4d648e7a.mp4","durationSec":1095.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e33ea9134021da9c","etag":"3f00a9103bcd1d27ae0bd968ae80622d","kichThuoc":73455294,"giay":1101,"goc":1798118114000,"noiDung":"adcf885ccb73e533"},
       "parts": [
         {"t":0,"den":81.65,"ten":"Ôn bài trước · hôm nay"},
         {"t":81.65,"den":205.27,"ten":"Nhắc Route 53 và hai mặt phẳng"},

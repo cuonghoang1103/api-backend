@@ -55,7 +55,7 @@ export const NGHE: Nghe[] = [
         dongGop: 'Lõi trợ lý LabFlow: gọi LLM có streaming, output JSON để tạo lịch đặt phòng, tool calling.' },
       { slug: 'rag-vector-search', ten: 'RAG, Embeddings & Vector Search', khung: true, viSao: 'Cần biết gọi LLM trước khi cho nó đọc tài liệu.',
         dongGop: 'Trợ lý trả lời nội quy, hướng dẫn thiết bị của LabFlow từ pgvector, có trích dẫn đúng đoạn.' },
-      { slug: 'ai-agents', ten: 'AI Agents & LLM Evaluation', khung: true, viSao: 'Agent = LLM + tool + RAG — học sau khi có đủ ba thứ đó.',
+      { slug: 'ai-agents', ten: 'AI Agents & LLM Evaluation', viSao: 'Agent = LLM + tool + RAG — học sau khi có đủ ba thứ đó.',
         dongGop: 'Agent đặt lịch giúp người dùng (kiểm phòng trống → đặt → báo lại) và bộ eval đo nó làm đúng hay sai.' },
       { slug: 'mlops-llmops', ten: 'MLOps & LLMOps', khung: true, viSao: 'Bậc cuối: có model và ứng dụng rồi mới cần vận hành chúng.',
         dongGop: 'Vận hành các model của LabFlow trên production: registry, giám sát drift, tracing và runbook.' },

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá FastAPI 2.3 — output trên trang có bốn dòng cảnh báo mà người học không thấy (MOITRUONGSOAN2412)
+- **Triệu chứng:** khối `pytest` của bài 2.3 in cảnh báo của `pytest-asyncio`, trong khi gói tải về không có thư viện đó.
+- **Nguyên nhân:** môi trường soạn bài cài sẵn thư viện cho các chương sau, nên khác `uv.lock` của gói; plugin pytest tự chạy khi chỉ mới được cài.
+- **Cách sửa:** gỡ `pytest-asyncio` khỏi môi trường soạn, chạy lại khối; phép kiểm làm theo trang (`_trang.mjs`) dùng đúng gói tải về nên bắt được loại lệch này.
+- **Ảnh hưởng:** chưa lên web, thấy trước khi commit chương.
+- **Bài học:** output phải sinh từ đúng môi trường của người học. Thêm thư viện cho chương sau thì thêm vào gói trước, rồi mới cài ở máy soạn.
+
 ### 24/12/2026 — Khoá FastAPI Mục 0 và Chương 1 — làm theo trang thì không ra kết quả, và bộ chấm lab để lọt (FAPI2412)
 - **Triệu chứng:** người soát gõ đúng theo trang: 1.6 ra "tính nặng chẳng sao cả" (ngược điều bài dạy), 1.5 thiếu hai tệp nên không chạy được, 0.2 có ví dụ hỏng đè lên dự án đang tốt. Bộ chấm Lab 1 bắt 11/16 lỗi do người khác cài và trừ oan hai kiểu làm hợp đồng cho phép. `guard.py` hứa thấy mọi đường đang mở nhưng không thấy `include_in_schema=False`.
 - **Nguyên nhân:** khối chạy có tham số `an` (tệp ẩn) nên máy soạn chạy được thứ mà trang không hiện; mọi ví dụ dùng chung một thư mục; `suspect.py` không xem mã trạng thái; phép kiểm chỉ thử một đầu của mỗi giới hạn.

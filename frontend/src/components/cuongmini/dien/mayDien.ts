@@ -123,6 +123,27 @@ export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false, /** 
 /** Bề dày cánh tay. Hai tay dùng chung nên luôn bằng nhau; đầu ống ở vai nằm gọn giữa mép thân và màn hình ngực. */
 export const DAY_TAY = 15.8; /** cẳng tay thon hơn cánh trên một chút */ export const DAY_CANG = 13.8;
 /** Hai đoạn vẽ riêng, đầu bo tròn chồng nhau ở khuỷu: thấy rõ khớp, và tay thon dần về cổ tay. */
+/**
+ * HÌNH cánh tay (24/12/2026, lần hai): bộ xương chỉ để tính chỗ bàn tay và phía khuỷu; cánh tay VẼ ra là MỘT ống mềm liền, đường tâm là một đường cong trơn từ trong thân ra cổ tay.
+ * Khuỷu chỉ là chỗ cong mềm: bán kính cong nhỏ nhất bằng CONG_TAY (cỡ bề dày tay), tay gập sâu thì ống ngắn lại chứ không gãy góc. Bề dày thon đều từ vai ra cổ tay.
+ * Gốc ống lùi vào trong thân GOC_TAY đơn vị so với khớp vai, vẽ ở lớp dưới đầu và dưới màn hình ngực (lớp `gocTay`); lớp trên chỉ vẽ từ cách gốc LO_TAY trở ra.
+ */
+export const GOC_TAY = 4.5; export const CONG_TAY = 14; export const LO_TAY = 9; /** khuỷu bộ xương lệch bao nhiêu thì ống phồng chừng này phần: ống mềm ôm sát thân hơn hai khúc xương */ export const PHONG_TAY = 0.75; const SO_DIEM = 14;
+/** Đường tâm ống tay: SO_DIEM + 1 điểm [x0, y0, x1, y1, ...] từ gốc trong thân tới tâm bàn tay. */
+export function tamTay(K: KhopTay, b: 'T' | 'P', ra = new Float64Array((SO_DIEM + 1) * 2)): Float64Array {
+  const rx = K.vai[0] + (b === 'T' ? GOC_TAY : -GOC_TAY); const ry = K.vai[1] + 1.5; const [hx, hy] = K.tay; const mx = (rx + hx) / 2; const my = (ry + hy) / 2; const w = Math.hypot(hx - rx, hy - ry) || 1; const nx = -(hy - ry) / w; const ny = (hx - rx) / w;
+  /* khuỷu lệch khỏi dây cung gốc, bàn tay bao nhiêu thì đường cong phồng về phía đó bấy nhiêu, nhưng không cong gắt hơn CONG_TAY */ const lech = (K.khuyu[0] - mx) * nx + (K.khuyu[1] - my) * ny; const tran = (w * w) / (8 * CONG_TAY); const h = Math.max(-tran, Math.min(tran, lech * PHONG_TAY)); const cx = mx + nx * h * 2; const cy = my + ny * h * 2;
+  for (let i = 0; i <= SO_DIEM; i += 1) { const t = i / SO_DIEM; const u = 1 - t; ra[i * 2] = u * u * rx + 2 * u * t * cx + t * t * hx; ra[i * 2 + 1] = u * u * ry + 2 * u * t * cy + t * t * hy; } return ra;
+}
+/** Ống tay thành đường kín quanh đường tâm, bề dày thon đều. `tu` > 0: bỏ đoạn gốc dài chừng đó (lớp trên), đầu bo tròn. */
+export function veOngTay(p: But, c: ArrayLike<number>, tu = 0): void {
+  const n = c.length / 2; let dai = 0; for (let i = 1; i < n; i += 1) dai += Math.hypot(c[i * 2] - c[i * 2 - 2], c[i * 2 + 1] - c[i * 2 - 1]); const t0 = Math.min(0.5, tu / (dai || 1)); const m = n - 1; const X: number[] = []; const Y: number[] = []; const W: number[] = [];
+  for (let i = 0; i <= m; i += 1) { const t = t0 + ((1 - t0) * i) / m; const f = t * m; const j = Math.min(m - 1, Math.floor(f)); const k = f - j; X.push(c[j * 2] + (c[j * 2 + 2] - c[j * 2]) * k); Y.push(c[j * 2 + 1] + (c[j * 2 + 3] - c[j * 2 + 1]) * k); W.push(DAY_TAY / 2 + (DAY_CANG / 2 - DAY_TAY / 2) * t); }
+  const NX: number[] = []; const NY: number[] = []; for (let i = 0; i <= m; i += 1) { const a = Math.max(0, i - 1); const z = Math.min(m, i + 1); const dx = X[z] - X[a]; const dy = Y[z] - Y[a]; const l = Math.hypot(dx, dy) || 1; NX.push(-dy / l); NY.push(dx / l); }
+  p.moveTo(X[0] + NX[0] * W[0], Y[0] + NY[0] * W[0]); for (let i = 1; i <= m; i += 1) p.lineTo(X[i] + NX[i] * W[i], Y[i] + NY[i] * W[i]); for (let i = m; i >= 0; i -= 1) p.lineTo(X[i] - NX[i] * W[i], Y[i] - NY[i] * W[i]);
+  /* đầu gốc bo tròn: nửa vòng quay ngược hướng tay */ for (let k = 1; k < 6; k += 1) { const g = (Math.PI * k) / 6; const co = Math.cos(g); const si = Math.sin(g); p.lineTo(X[0] - (NX[0] * co + NY[0] * si) * W[0], Y[0] - (NY[0] * co - NX[0] * si) * W[0]); } p.closePath();
+}
+export const duongOngTay = (c: ArrayLike<number>, tu = 0): string => { const b = new ButChuoi(); veOngTay(b, c, tu); return b.s; };
 export function veTayTren(p: But, { vai: [a, b], khuyu: [c, d] }: KhopTay): void { p.moveTo(a, b); p.lineTo(c, d); }
 export function veCangTay(p: But, { khuyu: [c, d], tay: [e, f] }: KhopTay): void { p.moveTo(c, d); p.lineTo(e, f); }
 /** Ống chân có gối (chạy): hai đoạn bằng nhau, gối gập về phía đang chạy tới; bàn chân xa quá thì chân duỗi thẳng. Trả về chỗ đầu gối. */

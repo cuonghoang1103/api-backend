@@ -119,14 +119,16 @@ export class HinhDien {
       const xoe = Math.max(0, Math.min(1.1, c(`mo${b}`))); this.an(`xoe${b}`, xoe < 0.05); if (xoe >= 0.05) this.dat(`xoe${b}`, D.dau().gian(0.3 + xoe * 0.7)); if (b === 'T') [ax, ay] = K.tay; else { const theo = d?.vat?.find((z) => z.tay === 'giua')?.theo; if (theo) this.dat('giua', D.dau(theo === 'T' ? ax : K.tay[0], theo === 'T' ? ay : K.tay[1])); else this.dat('giua', D.dau((ax + K.tay[0]) / 2, (ay + K.tay[1]) / 2)); }
     }
     for (const { e, v: p } of this.vat) {
-      const k = loXo(t - p.vao, 0.3, 0.32) - (p.ra === undefined ? 0 : loXo(t - p.ra, 0.2)); const an = k < 0.02; this.kVat.set(e, an ? 0 : k); this.an(e, an); if (an) continue; this.dat(e, D.dau(p.x ?? 0, p.y ?? 0).xoay(p.r ?? 0).gian(k));
+      const k = loXo(t - p.vao, 0.3, 0.32) - (p.ra === undefined ? 0 : loXo(t - p.ra, 0.2)); const an = k < 0.02; this.kVat.set(e, an ? 0 : k); this.an(e, an); if (an) continue; this.datVat(e, p, k);
       if (p.ten === 'bang' || p.ten === 'vo') e.querySelectorAll<SVGPathElement>('[data-viet]').forEach((l, i) => { const w = Math.max(0, Math.min(1, c('viet') * (p.ten === 'vo' ? 3 : 4) - i)); if (!this.moi(l, w)) return; if (this.nen) this.nen.net(l, w); else l.setAttribute('stroke-dasharray', `${n(w)} 1.2`); this.moE(l, w > 0.01 ? 1 : 0); }); else if (p.ten === 'denPin') { const tia = e.querySelector('[data-den]'); if (tia && this.moi(tia, c('den'))) this.moE(tia, Math.max(0, c('den'))); }
     }
     /* trang sách lật: từ phải qua trái quanh gáy, giữa chừng nhấc lên */ const lat = Math.max(0, Math.min(1, c('lat'))); for (const { e, v: p } of this.vat) if (p.ten === 'sach') { const l = e.querySelector('[data-lat]'); if (l) { this.an(l, lat < 0.01 || lat > 0.99); this.dat(l, D.dau(0, -7 * Math.sin(lat * Math.PI)).gian(Math.cos(lat * Math.PI) || 0.01, 1)); } }
     /* chân gần đi qua trước chân xa */ const truoc = q > 0.3 ? 'T' : 'P'; if (truoc !== this.chanTruoc) { this.chanTruoc = truoc; this.o.chan[0].appendChild(this.o[`nc${truoc}`][0]); this.nen?.doiCay(); }
-    if (this.dangCat.length) { const k = 1 - loXo(t, 0.2); if (k < 0.03 || t > 0.4) { for (const x of this.dangCat) x.e.remove(); this.dangCat = []; this.nen?.doiCay(); } else for (const { e, v: p, k: k0 } of this.dangCat) this.dat(e, D.dau(p.x ?? 0, p.y ?? 0).xoay(p.r ?? 0).gian(k0 * k)); }
+    if (this.dangCat.length) { const k = 1 - loXo(t, 0.2); if (k < 0.03 || t > 0.4) { for (const x of this.dangCat) x.e.remove(); this.dangCat = []; this.nen?.doiCay(); } else for (const { e, v: p, k: k0 } of this.dangCat) this.datVat(e, p, k0 * k); }
     /* hạt trong đoạn lặp thì hiện lại mỗi vòng */ this.veHat(d ? gioLap(d, t) : t); this.veNguc(d, t, song, ngucNet); this.nen?.to();
   }
+  /** Đồ hiện ra: lớn dần trong tay. Riêng tai nghe trùm từ trên đầu xuống, tháo ra thì nhấc lên, không mọc giữa mặt. */
+  private datVat(e: SVGGElement, p: NonNullable<DongTac['vat']>[number], k: number) { const x = p.x ?? 0; const y = p.y ?? 0; if (p.ten !== 'taiNghe') { this.dat(e, this.D.dau(x, y).xoay(p.r ?? 0).gian(k)); return; } this.dat(e, this.D.dau(x, y - 40 * (1 - k)).gian(0.9 + 0.1 * Math.min(1, k))); this.moE(e, Math.min(1, k * 2.4)); }
   private veHat(t: number) {
     for (const { e, h, i } of this.hat) {
       const dai = h.dai ?? 0.9; const p = (t - h.t - ngau(i, 3) * 0.06) / dai; if (p <= 0 || p >= 1) { this.an(e, true); continue; } this.an(e, false); const ra = 1 - (1 - p) ** 2.6; const xa = (h.xa ?? 34) * (0.7 + 0.5 * ngau(i, 1)); let X = h.x; let Y = h.y; let g = 0; let k = 1; let o = p > 0.6 ? 1 - (p - 0.6) / 0.4 : 1;

@@ -8,7 +8,7 @@
   "lap": [0.72, 1.68],
   "nhip": 0.48,
   "nguc": [[0.3, "song"]],
-  "vat": [{"ten": "taiNghe", "tay": "dau", "vao": 0.2, "x": 84, "y": 60}],
+  "vat": [{"ten": "taiNghe", "tay": "dau", "vao": 0.24, "x": 84, "y": 60}],
   "tinh": {"tT": [31, 88], "tP": [137, 88], "eT": 0.8, "eP": 0.8, "mat": "nham", "mieng": "cuoi"},
   "moc": [
     {"t": 0, "dai": 0.2, "den": {"s": 0.95, "mat": "nham", "tT": [40, 126], "tP": [128, 126]}},

@@ -28,7 +28,7 @@ const coKhung = (g: CSSStyleDeclaration) => (parseFloat(g.borderTopWidth) > 0 &&
 export function timThanh(w: number, h: number, mat: number): Tim[] {
   const ra: Tim[] = [], nho = w < 700, he = nho ? 0.8 : 1;
   const them = (el: HTMLElement, tran: number, lon: boolean, hopLe: (b: DOMRect, g: CSSStyleDeclaration) => boolean) => {
-    if (ra.some((o) => o.el === el) || el.closest('[role="dialog"],[data-lop-mua]')) return;
+    if (ra.some((o) => o.el === el) || el.closest('[role="dialog"],[data-lop-mua],.aw-scene')) return; // cửa sổ mã trong làng pixel tự ẩn hiện, tuyết không bám
     const b = el.getBoundingClientRect(); if (b.top < mat + 14 || b.top > h - 40 || b.left < -4 || b.right > w + 4) return;
     const g = getComputedStyle(el); if (!coKhung(g) || !hopLe(b, g)) return;
     const giua = document.elementFromPoint(b.left + b.width / 2, b.top + 3); if (!giua || !(el.contains(giua) || giua.contains(el))) return; // bị thứ khác che
@@ -52,7 +52,7 @@ export function timThanh(w: number, h: number, mat: number): Tim[] {
 /** Thẻ nằm ngoài màn, trong hai màn trên dưới: chuẩn bị sẵn để cuộn tới là đã có tuyết. Gọi lúc rảnh. */
 export function timXa(w: number, h: number, co: (e: HTMLElement) => boolean): Tim[] {
   const ra: Tim[] = [], he = w < 700 ? 0.8 : 1, goc = document.querySelector('main'); if (!goc) return ra; const ds = goc.querySelectorAll<HTMLElement>('a, li, article, section > div, div');
-  for (let i = 0; i < ds.length && i < 2600 && ra.length < 26; i++) { const el = ds[i], b = el.getBoundingClientRect(); if (b.width < 170 || b.width > w * 0.94 || b.height < 64 || b.height > 900 || b.top < -2 * h || b.top > 3 * h || (b.top > 60 && b.top < h - 80) || b.left < -4 || b.right > w + 4) continue; if (co(el) || ra.some((o) => b.top < o.y + 60 && b.top > o.y - 44 && b.left < o.x + o.w && b.right > o.x)) continue; const g = getComputedStyle(el), bo = parseFloat(g.borderTopLeftRadius) || 0; if (bo < 6 || g.position === 'fixed' || g.position === 'sticky' || g.opacity === '0' || g.visibility === 'hidden' || !coKhung(g)) continue; ra.push({ el, x: b.left, y: b.top, w: b.width, bo: Math.min(bo, b.height / 2, 28), tran: 7 * he, lon: false }); }
+  for (let i = 0; i < ds.length && i < 2600 && ra.length < 26; i++) { const el = ds[i], b = el.getBoundingClientRect(); if (b.width < 170 || b.width > w * 0.94 || b.height < 64 || b.height > 900 || b.top < -2 * h || b.top > 3 * h || (b.top > 60 && b.top < h - 80) || b.left < -4 || b.right > w + 4) continue; if (co(el) || ra.some((o) => b.top < o.y + 60 && b.top > o.y - 44 && b.left < o.x + o.w && b.right > o.x)) continue; const g = getComputedStyle(el), bo = parseFloat(g.borderTopLeftRadius) || 0; if (bo < 6 || g.position === 'fixed' || g.position === 'sticky' || g.opacity === '0' || g.visibility === 'hidden' || !coKhung(g) || el.closest('.aw-scene')) continue; ra.push({ el, x: b.left, y: b.top, w: b.width, bo: Math.min(bo, b.height / 2, 28), tran: 7 * he, lon: false }); }
   return ra;
 }
 

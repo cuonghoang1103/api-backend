@@ -8,7 +8,7 @@
  *   danh mục tài liệu, đề thi cuối kỳ, chữa đề.
  * - Khoá đủ mà video còn GIỌNG CŨ (trước cuong8, 16/11/2026 23:19) ⇒ KHÔNG được dấu nào — lồng lại giọng xong mới gắn lại.
  *
- * Soát bằng `~/Documents/claude-scratch-ae6/kiem-done-khoa.mjs` (đối chiếu từng bài web ↔ video ↔ thời điểm lồng giọng).
+ * Soát bằng `scripts/kiem-done-khoa.mjs` (gọi web chậm, nhớ trong ngày; đối chiếu từng bài web ↔ video ↔ thời điểm lồng giọng).
  * 30/11/2026 gỡ 13 khoá từng xanh nhưng còn giọng cũ: introduction-to-databases, web-foundations, git,
  * data-structures-and-algorithms, object-oriented-programming, front-end-web-development-with-react, software-testing,
  * software-requirements, authentication, operating-systems, nodejs, server-side-development-nodejs-express-mongodb, typescript.

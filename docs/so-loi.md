@@ -5649,3 +5649,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `search/soLieuKhoa.ts` đọc số bài, chương, kỳ, giờ video, giá của mọi khoá từ đúng nguồn của thẻ khoá; đưa vào danh sách khoá, vào khoá khớp câu hỏi, vào khoá của trang đang mở và vào gia sư bài học. Hỏi con số thì tìm theo tên khoá và mã môn.
 - **Ảnh hưởng:** mọi bậc CuongMini, từ khi có khung chat.
 - **Bài học:** test giữ con số phải so với API mà trang đang đọc (`soLieuKhoa.db.test.ts`), không so với số chép tay.
+
+## 24/12/2026 — Tiêu đề khung gia sư trong bài học bị chồng chữ khi trang hiện tiếng Anh (WEB-61)
+- **Triệu chứng:** mở bài 8.1 FER202 ở khổ 1440, "CuongMini", "Lesson tutor" và "Watched the video" đè lên nhau.
+- **Nguyên nhân:** `frontend/src/components/chat/GiaSuTrongRobot.tsx` đặt hai huy hiệu không xuống dòng cạnh năm nút, trong khung rộng 420 px chỉ còn khoảng 130 px cho chữ. Tiếng Việt ngắn hơn nên ít lộ. Khung cuối bài (`CourseTutor.tsx`) ở 390 px cũng thiếu chỗ như vậy.
+- **Cách sửa:** `giaSu/DauGiaSu.tsx`: tên, rồi một dòng phụ tự cắt bằng dấu ba chấm; "đã xem video" thành biểu tượng có chữ giải thích. Khung cuối bài cho huy hiệu xuống dòng.
+- **Ảnh hưởng:** mọi bài có video, giao diện tiếng Anh, từ khi khung có thêm nút (24/12/2026).
+- **Bài học:** thêm nút vào một hàng thì phải đo lại chữ dài nhất của cả hai thứ tiếng. `dauGiaSu.test.ts` đo chồng chữ trong Chromium ở 1440, 1100, 390.

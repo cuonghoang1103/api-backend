@@ -20,8 +20,8 @@ export function chonViec(truoc: ViecRobot | null, { dong, khuya, nhac, em }: Can
 }
 /** Bị chọc: hai lần đầu thì nhột, lần ba nhảy lên, chọc nữa thì dỗi phồng má, chọc mãi thì chóng mặt. */
 export const viecKhiBam = (lan: number): ViecRobot => (lan >= 7 ? 'chong' : lan >= 4 ? 'doi' : lan === 3 ? 'nhay' : 'nhot');
-/** Nghỉ trước việc kế tiếp (ms). Cộng với độ dài mỗi trò thì cứ 15 tới 25 giây đổi một trò; trang học thưa hơn cho đỡ rối mắt. */
-export const nghiGiua = (dau: boolean, ngau = Math.random(), em = false) => (em ? 24_000 + ngau * 16_000 : dau ? 9_000 + ngau * 4_000 : 10_000 + ngau * 8_000);
+/** Nghỉ trước việc kế tiếp (ms). Trò đầu sau chừng mười giây, sau đó thưa: cứ nửa phút một trò; trang học thưa hơn nữa. Giữa hai trò vẫn chớp mắt, liếc, cúi nhìn. */
+export const nghiGiua = (dau: boolean, ngau = Math.random(), em = false) => (em ? 34_000 + ngau * 20_000 : dau ? 9_000 + ngau * 4_000 : 22_000 + ngau * 10_000);
 /** Trang học, phòng thi, trình đọc sách. */
 export const trangEm = (duong: string) => duong.startsWith('/exam') || khopTienTo(duong, MAN_YEN);
 

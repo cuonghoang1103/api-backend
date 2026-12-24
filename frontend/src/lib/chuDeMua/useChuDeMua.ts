@@ -11,6 +11,7 @@ import {
   ATTR_MUA, ATTR_YEN, KHOA_CHU_DE, KHOA_CHU_DE_WEB, KHOA_HIEU_UNG,
   KHOA_LE_WEB, chonChuDe, maHoaChuDeWeb, parseChuDe, parseDatLe, trangThaiDom, type ChuDe, type DatLe,
 } from './logic';
+import { datLaiMuc } from '@/components/cuongmini/mucMay';
 import { KHOA_BAC, type MucHieuUng } from './mucHieuUng';
 
 // Giá trị dự phòng khi localStorage bị chặn — vẫn đổi được trong phiên.
@@ -117,7 +118,7 @@ const KHOA_MUC = 'chuDeMua.muc';
 let mucTam: string | null = null;
 export function docMucHieuUng(): MucHieuUng { return !docHieuUngDong() ? 'tat' : (mucTam ?? (typeof window === 'undefined' ? null : doc(KHOA_MUC))) === 'nhe' ? 'nhe' : 'day'; }
 export function datMucHieuUng(m: MucHieuUng) {
-  if (m !== 'tat') { mucTam = m; ghi(KHOA_MUC, m); try { sessionStorage.removeItem(KHOA_BAC); } catch { /* chế độ riêng tư */ } }
+  if (m !== 'tat') { mucTam = m; ghi(KHOA_MUC, m); try { sessionStorage.removeItem(KHOA_BAC); } catch { /* chế độ riêng tư */ } datLaiMuc(); }
   datHieuUngDong(m !== 'tat');
 }
 export function useMucHieuUng() { const muc = useSyncExternalStore(dangKy, docMucHieuUng, () => 'day' as MucHieuUng); return { muc, datMuc: datMucHieuUng }; }

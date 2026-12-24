@@ -7,6 +7,7 @@
   "nhom": "Lập trình",
   "goi": "lapTrinh",
   "tieng": [[4.6, "tuHao"]],
+  "thua": true,
   "tayTruoc": "T",
   "nguc": [[0.3, "hoi"], [2.0, "than"], [4.1, "dung"], [5.6, "dau"]],
   "vat": [{"ten": "conBo", "tay": "san", "vao": 0.3, "ra": 2.26, "x": 62, "y": 148, "co": 0.82, "ngay": true, "di": [{"t": 0.3, "dai": 0.001, "kieu": "thang", "r": -78}, {"t": 0.6, "dai": 1.2, "kieu": "deu", "x": -20}]}, {"ten": "kinhLup", "tay": "T", "vao": 0.24, "ra": 1.94, "r": 214}, {"ten": "lo", "tay": "san", "vao": 2.36, "x": 38, "y": 156}, {"ten": "conBo", "tay": "T", "vao": 2.26, "ra": 3.12, "x": 0, "y": 11, "co": 0.86, "ngay": true, "truoc": true, "di": [{"t": 2.3, "dai": 0.16, "kieu": "deu", "r": 18}, {"t": 2.5, "dai": 0.16, "kieu": "deu", "r": -18}, {"t": 2.68, "dai": 0.16, "kieu": "deu", "r": 16}, {"t": 2.86, "dai": 0.16, "kieu": "deu", "r": 0}]}, {"ten": "conBo", "tay": "san", "vao": 3.12, "x": 38, "y": 118, "co": 0.86, "ngay": true, "di": [{"t": 3.12, "dai": 0.26, "nay": 0.3, "y": 27, "k": 0.86}, {"t": 3.8, "dai": 0.2, "kieu": "deu", "x": 2, "r": 14}, {"t": 4.2, "dai": 0.2, "kieu": "deu", "x": -2, "r": -14}, {"t": 4.6, "dai": 0.2, "kieu": "deu", "x": 0, "r": 0}]}, {"ten": "loMat", "tay": "san", "vao": 2.36, "x": 38, "y": 156}, {"ten": "napLo", "tay": "T", "vao": 3.4, "ra": 3.86, "y": 10}, {"ten": "napLo", "tay": "san", "vao": 3.86, "x": 38, "y": 126, "ngay": true}],

@@ -7,6 +7,7 @@
   "nhom": "Khi bị chạm",
   "goi": "vui",
   "tieng": [[0.4, "tiec"]],
+  "thua": true,
   "nguc": [[0.2, "loi"], [3.5, "dau"]],
   "vat": [{"ten": "matXoay", "tay": "dau", "vao": 0.06, "ra": 3.04, "x": 65, "y": 81, "co": 0.94, "di": [{"t": 0.2, "dai": 2.9, "kieu": "thang", "r": -900}]}, {"ten": "matXoay", "tay": "dau", "vao": 0.06, "ra": 3.04, "x": 103, "y": 81, "co": 0.94, "di": [{"t": 0.2, "dai": 2.9, "kieu": "thang", "r": -900}]}],
   "hat": [{"t": 0.4, "ten": "sao", "so": 3, "x": 84, "y": 4, "xa": 30, "dai": 0.9}, {"t": 1.3, "ten": "sao", "so": 3, "x": 84, "y": 4, "xa": 34, "dai": 0.9}, {"t": 2.2, "ten": "sao", "so": 3, "x": 84, "y": 4, "xa": 30, "dai": 0.8}],

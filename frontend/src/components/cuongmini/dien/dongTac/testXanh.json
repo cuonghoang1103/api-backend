@@ -9,6 +9,7 @@
   "tieng": [[2.0, "xongBai"]],
   "ma": ["js"],
   "man": [[0, "test"]],
+  "thua": true,
   "vuon": "TP",
   "vuonToi": 1.6,
   "nhay": [{"t": 1.9, "cao": 22, "dai": 0.42}],

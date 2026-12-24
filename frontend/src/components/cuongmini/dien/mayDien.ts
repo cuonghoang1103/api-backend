@@ -217,7 +217,7 @@ export function nguc(d: DongTac, t: number): [TenNguc, number] { const g = gioLa
 
 // ── Có đáng vẽ lại không ──
 /** Mỗi kênh đổi một đơn vị thì điểm xa nhất nó kéo theo dời chừng bao nhiêu đơn vị trên hình. */
-const NANG: Float64Array = (() => { const w = new Float64Array(KENH.length).fill(1); const d: Partial<Record<Kenh, number>> = { r: 2.4, s: 130, hr: 1.2, hs: 90, q: 13, aT: 0.95, aP: 0.95, eT: 12, eP: 12, wT: 0.3, wP: 0.3, moT: 9, moP: 9, mT9: 0.24, mP9: 0.24, mi9: 0.12, mT8: 8, mP8: 8, mi8: 4, hien: 8, lap: 6, ma: 3, may: 8, mayR: 0.15, cTr: 0.2, cPr: 0.2, viet: 60, den: 14, di: 0, cung: 0.1, lat: 60, ngoi: 14, tien: 28, lung: 90 }; for (const [k, v] of Object.entries(d)) w[SO[k as Kenh]] = v; return w; })();
+const NANG: Float64Array = (() => { const w = new Float64Array(KENH.length).fill(1); const d: Partial<Record<Kenh, number>> = { r: 2.4, s: 130, hr: 1.2, hs: 90, q: 13, aT: 0.95, aP: 0.95, eT: 12, eP: 12, wT: 0.3, wP: 0.3, moT: 9, moP: 9, mT9: 0.24, mP9: 0.24, mi9: 0.12, mT8: 8, mP8: 8, mi8: 4, hien: 8, lap: 6, ma: 3, may: 8, mayR: 0.15, cTr: 0.2, cPr: 0.2, viet: 14, den: 14, di: 0, cung: 0.1, lat: 60, ngoi: 14, tien: 28, lung: 90 }; for (const [k, v] of Object.entries(d)) w[SO[k as Kenh]] = v; return w; })();
 /** Chỗ dời xa nhất giữa hai tư thế, theo đơn vị của hình (khung rộng 168). */
 export function doiXa(a: Float64Array, b: Float64Array): number { let m = 0; for (let i = 0; i < a.length; i += 1) { const x = Math.abs(a[i] - b[i]) * NANG[i]; if (x > m) m = x; } return m; }
 

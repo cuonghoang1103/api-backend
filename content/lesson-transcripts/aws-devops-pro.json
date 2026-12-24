@@ -8479,7 +8479,7 @@
         {"t":1169.65,"vi":"Hẹn gặp bạn ở bài 9.3 về chuyển vùng dự phòng tự động với Route 53 và kiểm tra sức khoẻ đa vùng."}
       ]
     },
-    "adp-9-3-route53-failover": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/09-phuc-hoi-da-vung/09-03-route53-failover-564907b7.mp4","durationSec":1095.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e33ea9134021da9c","etag":"bd671f54d0eef6a35c9dcc8d15820295","kichThuoc":73248381,"giay":1101,"goc":1797969543000,"noiDung":"c502f5a7894e04c0"},
+    "adp-9-3-route53-failover": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/aws-devops-pro/09-phuc-hoi-da-vung/09-03-route53-failover-4d648e7a.mp4","durationSec":1095.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e33ea9134021da9c","etag":"3f00a9103bcd1d27ae0bd968ae80622d","kichThuoc":73455294,"giay":1101,"goc":1798118114000,"noiDung":"adcf885ccb73e533"},
       "parts": [
         {"t":0,"den":81.65,"ten":"Ôn bài trước · hôm nay"},
         {"t":81.65,"den":205.27,"ten":"Nhắc Route 53 và hai mặt phẳng"},

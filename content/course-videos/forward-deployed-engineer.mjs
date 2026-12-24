@@ -74,5 +74,10 @@ export default {
     'fde-9-5-o-cho-khach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-05-ba-ngay-ff7f6f13.mp4' }, defaultVideoTrack: 'VI' },
     'fde-9-6-nguoi-khong-muon-doi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-06-khong-muon-82bcb021.mp4' }, defaultVideoTrack: 'VI' },
     'fde-9-7-lab-buoi-demo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-07-lab-demo-e87b72cd.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-8-9-lab-trien-khai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/08-devops-o-cho-khach/08-09-lab-trien-khai-0fd26e08.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-10-1-dao-tao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/10-ban-giao-va-playbook/10-01-dao-tao-6b9026a8.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-10-2-co-dung-that-khong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/10-ban-giao-va-playbook/10-02-co-dung-92937cb2.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-10-3-ban-giao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/10-ban-giao-va-playbook/10-03-ban-giao-a3fbc1c2.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-10-4-playbook': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/10-ban-giao-va-playbook/10-04-playbook-4ac829c1.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

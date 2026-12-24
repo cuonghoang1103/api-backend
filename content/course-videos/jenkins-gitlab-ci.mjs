@@ -33,7 +33,7 @@ export default {
     'jgc-5-2-jcasc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-02-jcasc-d286160d.mp4' }, defaultVideoTrack: 'VI'},
     'jgc-8-2-environments': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/08-phat-hanh-voi-gitlab/08-02-environment-duyet-tay-b24f74ac.mp4' }, defaultVideoTrack: 'VI'},
     'jgc-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/00-vi-sao-jenkins-va-gitlab-ci/00-01-bat-dau-tai-day-72e3ae9c.mp4' }, defaultVideoTrack: 'VI'},
-    'jgc-1-3-jenkins-home': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/01-kien-truc-jenkins/01-03-jenkins-home-254cb85a.mp4' }, defaultVideoTrack: 'VI'},
+    'jgc-1-3-jenkins-home': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/01-kien-truc-jenkins/01-03-jenkins-home-a25876d0.mp4' }, defaultVideoTrack: 'VI'},
     'jgc-1-4-freestyle-vs-pipeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/01-kien-truc-jenkins/01-04-freestyle-vs-pipeline-db2f67ea.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-10-3-giam-sat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-03-giam-sat-762c307c.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-10-5-kho-artifact': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-05-kho-artifact-1bce4332.mp4' }, defaultVideoTrack: 'VI' },

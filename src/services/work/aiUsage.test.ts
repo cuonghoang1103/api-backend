@@ -47,8 +47,8 @@ describe('phanLoaiModel — nguồn tiền + tên CuongMini (không lộ tên th
     assert.deepEqual(phanLoaiModel('gpt-6-sol', 0.02), { source: 'modelapi', name: 'CuongMini Solid' });
     assert.deepEqual(phanLoaiModel('gpt-6-luna', 0.01), { source: 'modelapi', name: 'CuongMini Nova' });
     assert.equal(phanLoaiModel('claude-sonnet-5-5', 0.3).source, 'chinh_hang');
-    assert.equal(phanLoaiModel('claude-sonnet-5-5', 0.3).name, 'CuongMini Sonic 5.5');
-    assert.equal(phanLoaiModel('claude-haiku-5-5', 0.01).name, 'CuongMini Heshin 5.5');
+    assert.equal(phanLoaiModel('claude-sonnet-5-5', 0.3).name, 'CuongMini Pro 2');
+    assert.equal(phanLoaiModel('claude-haiku-5-5', 0.01).name, 'CuongMini Pro');
     assert.equal(phanLoaiModel('claude-sonnet-5-5', 0).source, 'rambo', 'gói trả trọn ghi 0 $');
     assert.equal(phanLoaiModel('claude-haiku-4-5', 0).source, 'rambo');
     const la = phanLoaiModel('some-secret-model-x', 0.1);

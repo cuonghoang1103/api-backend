@@ -6115,6 +6115,7 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Nguyên nhân:** đo lại thì chữ bị đổi theo MODEL chứ không theo cổng: mọi model Claude ở cả hai cổng trung gian đều đổi tên họ OpenAI trong phần chữ, không đổi trong tham số của lời gọi tool, không đổi tên hãng khác. Bảng model của gia sư phòng thi trỏ vào model mà modelapi không bán (`gateway.ts › modelBanDo`). Lớp soát mất tên chỉ đòi còn MỘT tên.
 - **Cách sửa:** `cuongMini/hangKhac.ts`: câu nhắc họ OpenAI thì `gpt-6-sol`, lùi `gpt-6.1-terra`, ở mọi bậc và mọi việc (`chayCong.ts`, `llmComplete`, ba chuỗi cổng riêng, CV); hãng khác thì theo đường thường; soát mất tên đòi đủ từng hãng. `gateway.ts › BAN_O_CONG` ghi model mỗi cổng bán, model không bán thì đổi ngay trong lượt. AI Code giữ model đã chọn, `agent/soatLoiKet.ts` so tên gói, tên biến trong lời kể với tệp, lệch thì `gpt-6-sol` viết lại riêng phần đó.
 - **Ảnh hưởng:** khung chat, gia sư bài học, gia sư phòng thi, phòng lab, Code Lab, Ghi chú, CT Work, chấm thi, dịch phụ đề, CV, AI Code.
+- **Bổ sung cùng ngày:** AI Code miễn phí không bị cắt phần lời lệch tên nữa: `agent/soatMienPhi.ts` cho model GPT rẻ nhất viết lại với trần riêng theo ngày, hết trần thì giữ chữ gốc kèm ghi chú.
 - **Bài học:** chưa đo thì đừng ghi "đường kia an toàn"; đổi một biến mỗi lần (cổng, rồi model, rồi chữ hay tham số tool) mới biết lỗi nằm ở đâu. Bảng model phải có phép thử đối chiếu với hàng cổng thật sự bán.
 
 ## 24/12/2026 — Phòng thi: xin nội dung dưới dạng chuyện kể; người gặp sự cố bị trả lời như đang xin đáp án

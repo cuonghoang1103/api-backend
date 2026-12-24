@@ -84,7 +84,8 @@ import { ghiNhoLuotDaBo, goiTomTatBangModel } from './tomTatLuotCu.js';
 import { khoiMucLucMcp, parseCapabilities, parseMucLucMcp, parseToolMcp, toolByName, toolsForGateway, type AgentCapability, type ToolMcpNgoai } from './tools.js';
 import { logger } from '../../utils/logger.js';
 import { prisma } from '../../config/database.js';
-import { CAU_BO_PHAN_LECH, SoatChu, chungCuCuaViec, lechTen, vietLaiPhanLech } from './soatLoiKet.js';
+import { vietLaiMienPhi } from './soatMienPhi.js';
+import { CAU_BO_PHAN_LECH, CAU_GHI_CHU_TEN, SoatChu, chungCuCuaViec, lechTen, vietLaiPhanLech } from './soatLoiKet.js';
 
 // ─── Trần ──────────────────────────────────────────────────────────
 //
@@ -1632,11 +1633,12 @@ export async function runAgentTurn(
         let thay = '';
         if (!calls.length) {
           emit({ type: 'server_tool', name: 'soat_ten', summary: 'đối chiếu tên gói, tên biến với tệp' });
-          const solid = mucTheoId(MA_SOLID); // cùng luật tiền với mọi lượt chạy model đó: Free không dùng model tốn tiền, người đã hết trần của nó cũng vậy
+          const solid = mucTheoId(MA_SOLID); // cùng luật tiền với mọi lượt chạy model đó: đã hết trần của nó thì thôi. Free đi đường riêng, trần riêng (`soatMienPhi.ts`)
           const duoc = !laFree && !!solid && (input.nhom || input.taiTro ? true : !(await xemTranModel(input.userId, mucGocCua(solid))).het);
-          const ban = duoc ? await vietLaiPhanLech({ daNha: soat.daNha, giu, cc: chungCuCuaViec([...messagesGoc, ...append]), signal }) : null;
+          const phan = { daNha: soat.daNha, giu, cc: chungCuCuaViec([...messagesGoc, ...append]), signal };
+          const ban = duoc ? await vietLaiPhanLech(phan) : null;
           if (ban) doanDaChot.push({ model: ban.model, inTong: ban.vao, outTong: ban.ra, cacheDoc: 0, costUsd: ban.usd });
-          thay = ban?.chu ?? `${soat.daNha.trim() ? '\n\n' : ''}${CAU_BO_PHAN_LECH}`; emit({ type: 'text', delta: thay });
+          thay = laFree ? await vietLaiMienPhi({ userId: input.userId, ...phan }) ?? `${giu.trimEnd()}\n\n${CAU_GHI_CHU_TEN}` : ban?.chu ?? `${soat.daNha.trim() ? '\n\n' : ''}${CAU_BO_PHAN_LECH}`; emit({ type: 'text', delta: thay });
         }
         noiDung = (soat.daNha + thay).trimEnd();
       }

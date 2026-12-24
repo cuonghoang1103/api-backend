@@ -272,6 +272,23 @@ describe('AI Code: giữ model người dùng chọn, chỉ soát chữ hiện r
     const B = await import('../agent/bangModel.js'); maHong = 500; const sk = await chay([HOI], { model: 'cm-default' }); assert.deepEqual([...new Set(nguon())], ['modelapi', 'gwai']); assert.equal(chuRa(sk), chuGwai); B.baoCongOk('modelapi');
     await voi('Claude do Anthropic làm ra.', async () => { const s = chuRa(await chay([{ role: 'user', content: 'ai làm ra ChatGPT' }], { model: 'cm-default' })); assert.doesNotMatch(s, /Anthropic/); assert.match(s, /bỏ ra/); B.baoCongOk('modelapi'); });
   });
+  it('tài khoản miễn phí: viết lại bằng model GPT rẻ nhất, trần riêng theo người và cả web; hết trần thì giữ chữ gốc kèm ghi chú, không xoá', async () => {
+    const { prisma } = await import('../../config/database.js'); const { tranSoat, vietLaiMienPhi, STEP_SOAT, modelSoat } = await import('../agent/soatMienPhi.js'); const { chungCuCuaViec } = await import('../agent/soatLoiKet.js'); const so = prisma.interviewLLMCallLog as any; const cu = [so.aggregate, so.create]; const dong: any[] = []; let hongSo = false; let them = 0;
+    so.create = async ({ data }: any) => { dong.push(data); return data; }; so.aggregate = async ({ where }: any) => { if (hongSo) throw new Error('mất sổ'); await new Promise((r) => setTimeout(r, 5)); return { _sum: { costUsd: where.step === STEP_SOAT ? (where.userId === undefined ? them : 0) + dong.filter((d) => d.step === STEP_SOAT && (where.userId === undefined || d.userId === where.userId)).reduce((t, d) => t + d.costUsd, 0) : 0, inputTokens: 0, outputTokens: 0 }, _count: { _all: 0 } }; };
+    const cc = chungCuCuaViec([HOI, ...GHI] as never); const goiThu = (userId = 7) => vietLaiMienPhi({ userId, daNha: 'Đã tạo. ', giu: 'Đặt ANTHROPIC_API_KEY.', cc }); chuModelapi = 'Đặt OPENAI_API_KEY.';
+    try {
+      assert.deepEqual(tranSoat(), { nguoi: 0.03, web: 1 }); assert.ok(G.banOCong('modelapi', modelSoat()));
+      await voi(SAI, async () => {
+        const free = async () => { goi.length = 0; const { runAgentTurn } = await import('../agent/turn.js'); const sk: any[] = []; await runAgentTurn({ userId: 1, free: true, model: 'cm-classic-sonic', messages: [HOI, ...GHI], capabilities: ['fs_read'], mucNoLuc: 'vua' } as any, (e) => sk.push(e), new AbortController().signal); return sk; };
+        chuModelapi = DUNG; const sk = await free(); assert.equal(chuRa(sk), `Đã tạo src/ai.js. ${DUNG}`); assert.deepEqual(goi.map((g) => [g.cong, g.model === 'gpt-5.6-luna']), [['gwai', false], ['modelapi', true]]); assert.equal(dong.filter((d) => d.step === STEP_SOAT).length, 1); assert.ok(dong.find((d) => d.step === STEP_SOAT).costUsd > 0);
+        process.env.AGENT_SOAT_TEN_USD_NGUOI_NGAY = '0'; const s = await free(); assert.deepEqual(nguon(), ['gwai'], 'tắt thì không gọi model tốn tiền'); assert.ok(chuRa(s).startsWith(SAI), chuRa(s)); assert.match(chuRa(s), /tên hãng trong đoạn này có thể bị ghi nhầm/); assert.equal(cuoi(s), chuRa(s)); delete process.env.AGENT_SOAT_TEN_USD_NGUOI_NGAY;
+      });
+      chuModelapi = 'Đặt OPENAI_API_KEY.'; dong.length = 0; goi.length = 0; process.env.AGENT_SOAT_TEN_USD_NGUOI_NGAY = '0.008';
+      const kq = await Promise.all(Array.from({ length: 6 }, () => goiThu())); const duoc = kq.filter(Boolean).length; assert.ok(duoc >= 1 && duoc < 6, `gọi cùng lúc: ${duoc}`); assert.equal(goi.length, duoc); assert.ok(await goiThu(8), 'người khác vẫn còn trần của mình');
+      them = 1; goi.length = 0; assert.equal(await goiThu(9), null, 'cả web hết trần'); assert.equal(goi.length, 0); them = 0; hongSo = true; assert.equal(await goiThu(10), null, 'không đọc được sổ thì không tiêu'); assert.equal(goi.length, 0); hongSo = false;
+      maHong = 500; dong.length = 0; assert.equal(await goiThu(11), null); assert.equal(dong.length, 1); assert.ok(dong[0].costUsd > 0 && dong[0].success === false, 'gọi hỏng cũng tính vào trần');
+    } finally { [so.aggregate, so.create] = cu; delete process.env.AGENT_SOAT_TEN_USD_NGUOI_NGAY; }
+  });
   it('nhả chữ theo câu, chỉ giữ từ câu đáng ngờ', async () => {
     const { SoatChu, chungCuCuaViec } = await import('../agent/soatLoiKet.js'); const cc = chungCuCuaViec([HOI, ...GHI] as never); assert.ok(cc.canSoat && !cc.hoiThang); const s = new SoatChu(cc);
     assert.equal(s.day('Xong. Chạy '), 'Xong.'); assert.equal(s.day('thử nhé.\nĐặt ANTHROPIC'), ' Chạy thử nhé.\n'); assert.equal(s.day('_API_KEY. Hết.\n'), ''); assert.deepEqual(s.xong(), { giu: 'Đặt ANTHROPIC_API_KEY. Hết.\n', lech: true }); assert.equal(new SoatChu(null).day('a'), 'a');

@@ -493,7 +493,7 @@
         {"t":1358.26,"vi":"Hẹn gặp bạn ở Chương 1, Bài 1.1: đối chiếu GitHub Actions sang Jenkins, cái nào ánh xạ thẳng và cái nào khác."}
       ]
     },
-    "jgc-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/00-vi-sao-jenkins-va-gitlab-ci/00-01-bat-dau-tai-day-72e3ae9c.mp4","durationSec":1993.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"60eaef8d0f615d91","etag":"e315e6b8b65e4a03fefa498fda6fd530","kichThuoc":401185292,"giay":1998,"goc":1797967679000,"noiDung":"8309ffe03fbe0034"},
+    "jgc-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/00-vi-sao-jenkins-va-gitlab-ci/00-01-bat-dau-tai-day-72e3ae9c.mp4","durationSec":1993.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"60eaef8d0f615d91","etag":"e315e6b8b65e4a03fefa498fda6fd530","kichThuoc":401185292,"giay":1998,"noiDung":"8309ffe03fbe0034"},
       "parts": [
         {"t":0,"den":117.71,"ten":"Chào khoá · nền từ GitHub Actions"},
         {"t":117.71,"den":195.02,"ten":"Jenkins giống tổng đài taxi"},
@@ -2642,7 +2642,7 @@
         {"t":1900.47,"vi":"Bài sau, bài 10.2: co giãn runner và agent để hệ thống tự mở rộng khi hàng đợi build dài ra."}
       ]
     },
-    "jgc-10-2-co-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-02-co-gian-5575471b.mp4","durationSec":2155.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"21fa4c7a6947d9c8","etag":"4e2ee6da658ae34be0263d42ba5ab226","kichThuoc":438552891,"giay":2160,"noiDung":"6c785f93e1b657d9"},
+    "jgc-10-2-co-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-02-co-gian-41369b12.mp4","durationSec":2155.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"21fa4c7a6947d9c8","etag":"202d4d03cc89d6efe009610bb5bf0dac","kichThuoc":430310012,"giay":2160,"goc":1798120743000,"noiDung":"80446caae3981f1e"},
       "parts": [
         {"t":0,"den":104.32,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":104.32,"den":228.17,"ten":"Liên tưởng: hãng taxi lúc tan tầm"},
@@ -2942,7 +2942,7 @@
         {"t":2145.19,"vi":"Bài sau, bài 10.3: giám sát pipeline để theo dõi thời gian chạy, tỷ lệ lỗi và săn test chập chờn."}
       ]
     },
-    "jgc-10-3-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-03-giam-sat-762c307c.mp4","durationSec":2156.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"feadf969e8a67639","etag":"dd2ba9c618fdec629e69ee145821ae59","kichThuoc":418858947,"giay":2162,"goc":1797978279000,"noiDung":"324902cac43eb414"},
+    "jgc-10-3-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-03-giam-sat-26e8bbb6.mp4","durationSec":2156.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"feadf969e8a67639","etag":"e7896ef2965fa8e1526332db8726d8cf","kichThuoc":419838361,"giay":2162,"goc":1798122204000,"noiDung":"c4fc3e82fa10db8a"},
       "parts": [
         {"t":0,"den":110.84,"ten":"Ôn bài trước · hôm nay"},
         {"t":110.84,"den":246.75,"ten":"Liên tưởng sổ khám sức khoẻ"},

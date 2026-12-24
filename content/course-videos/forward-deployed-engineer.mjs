@@ -86,5 +86,6 @@ export default {
     'fde-11-3-luat-du-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-03-luat-7124637c.mp4' }, defaultVideoTrack: 'VI' },
     'fde-11-5-hop-dong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-05-hop-dong-5e4ee51b.mp4' }, defaultVideoTrack: 'VI' },
     'fde-11-6-lab-ra-soat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-06-lab-ra-soat-af355290.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-11-4-bao-gia-chay-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-04-bao-gia-b8e92056.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

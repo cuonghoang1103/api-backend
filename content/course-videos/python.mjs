@@ -56,5 +56,8 @@ export default {
     'py-8-3-xac-thuc-api': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-03-xac-thuc-api-46887c73.mp4' }, defaultVideoTrack: 'VI' },
     'py-8-4-httpx-async': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-04-httpx-async-2951e4b9.mp4' }, defaultVideoTrack: 'VI' },
     'py-8-5-phan-trang-han-muc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-05-phan-trang-han-muc-5657c2a1.mp4' }, defaultVideoTrack: 'VI' },
+    'py-8-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-06-lab-1e5f050a.mp4' }, defaultVideoTrack: 'VI' },
+    'py-9-1-async-await': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/09-python-bat-dong-bo/09-01-async-await-afcf812e.mp4' }, defaultVideoTrack: 'VI' },
+    'py-9-2-gather-task': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/09-python-bat-dong-bo/09-02-gather-task-deec8b63.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

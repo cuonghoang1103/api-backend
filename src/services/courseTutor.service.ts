@@ -31,7 +31,7 @@ import {
 import { doiChieuSlide, nhanCauMau } from './courseTutor.cauMau.js';
 import { ghiCache, mucLuuFaq, type MucLuu } from './courseTutor.luu.js';
 import { chayTheoBac, type MaBacGiaSu } from './courseTutor.bac.js';
-import { LocRa, locCaCau } from './cuongMini/locRa.js';
+import { cauCuaNguoiHoi, LocRa, locCaCau } from './cuongMini/locRa.js';
 import { laMaModel, xinLuot, type ChoLuot, type MaModel, type TuChoi } from './cuongMini/luotModel.js';
 import { daChonCua, duocXemDapAn } from './course/nopQuiz.js';
 import { khoiTuChoi, traLoiNgay } from './kienThucCuongThai/riengTu.js';
@@ -896,7 +896,7 @@ export async function chayLuotGiaSu(l: LuotGiaSu, onToken?: (delta: string) => v
     const loc = dich && onToken ? locKyHieu(dich) : null;
     const nhaCuoi = loc ? (d: string) => { const x = loc.day(d); if (x) onToken!(x); } : onToken;
     // Chuỗi cũ của Pro không đi qua `chayChuoi`: tự gắn lớp soát đầu ra (danh tính, link).
-    const ra = bac === 'cu' && nhaCuoi ? new LocRa(system, opts.question) : null; const nha = ra ? (d: string) => { const x = ra.day(d); if (x) nhaCuoi!(x); } : nhaCuoi;
+    const ra = bac === 'cu' && nhaCuoi ? new LocRa(system, opts.question, cauCuaNguoiHoi(opts.history)) : null; const nha = ra ? (d: string) => { const x = ra.day(d); if (x) nhaCuoi!(x); } : nhaCuoi;
     const res = bac === 'cu'
       ? await llmComplete({
         step: 'generation', feature: 'codelab', // gộp cầu dao/nhóm với gia sư Code Lab
@@ -905,7 +905,7 @@ export async function chayLuotGiaSu(l: LuotGiaSu, onToken?: (delta: string) => v
       })
       : await chayTheoBac(bac, { system, messages, userId: opts.userId, cauHoi: opts.question, cho: l.cho, onToken: nha, signal: opts.signal, onCho: opts.onCho });
     /* Cắt giữa chừng thì PHẢI NÓI RA: người đọc tới chỗ cụt tưởng AI lỗi, hoặc tệ hơn, tưởng đó là hết bài. */
-    const duoi = ra?.xong(); if (duoi) nhaCuoi!(duoi); if (bac === 'cu') res.text = locCaCau(system, res.text || '', opts.question);
+    const duoi = ra?.xong(); if (duoi) nhaCuoi!(duoi); if (bac === 'cu') res.text = locCaCau(system, res.text || '', opts.question, cauCuaNguoiHoi(opts.history));
     const cuoi = loc?.xong(); if (cuoi) onToken!(cuoi);
     const answer = ((dich ? dungLienKet(res.text || '', dich) : res.text || '').trim() + (res.biCat ? BI_CAT : '')).trim();
     if (!answer) throw new BadRequestError('AI chưa trả lời được. Thử lại nhé.');

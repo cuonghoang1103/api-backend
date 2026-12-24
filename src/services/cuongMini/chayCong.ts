@@ -11,7 +11,7 @@ import { GiuDauCau, laCauLoiTraLoiTuDo, laLoiTienHoacKhoa } from '../llm/cauLoiC
 import { ghiGwaiHong, ghiPhucVu } from '../llm/soPhucVu.js';
 import { logger } from '../../utils/logger.js';
 import { tienCuaLuot } from './giaCong.js';
-import { LocRa } from './locRa.js';
+import { cauCuaNguoiHoi, LocRa } from './locRa.js';
 
 export type Cong = 'gwai' | 'modelapi';
 /** `muc`, `choChuDauMs` riêng cho điểm này (bỏ trống ⇒ theo yêu cầu). */
@@ -160,7 +160,7 @@ export async function* chayChuoi(ds: readonly Diem[], o: YeuCauChay, khiLui?: (d
   for (const [i, d] of ds.entries()) {
     if (o.signal?.aborted) return false;
     if (daThu.has(d) || !diemDungDuoc(d)) continue;
-    let n = 0; const loc = new LocRa(o.system, o.cauHoi ?? cauCuoi(o.messages));
+    let n = 0; const loc = new LocRa(o.system, o.cauHoi ?? cauCuoi(o.messages), typeof o.messages === 'function' ? [] : cauCuaNguoiHoi(o.messages as never));
     let luong: AsyncGenerator<string, void, unknown> = chayDiem(d, o); let dau: IteratorResult<string, void> | null = null; let dung = d;
     try {
       const ke = o.duaSauMs ? ds.slice(i + 1).find((x) => !daThu.has(x) && diemDungDuoc(x) && nhom(x) !== nhom(d)) : undefined;

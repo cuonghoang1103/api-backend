@@ -37,6 +37,11 @@ const HOI_GOC = new RegExp(`(?:${N}|chat ?bot|chat ?gpt|model|mô hình|hãng|c�
 export const laHoiGocGac = (c: string): boolean => c.length <= 400 && HOI_GOC.test(c) && HOI_NO.test(c);
 const PHU = new RegExp(`${TU}(?: \\p{L}+){0,4} (?:không|chẳng|chả) (?:phải|do|thuộc|dính|liên quan|dùng|chạy)|^\\s*(?:Không phải|Đúng (?:rồi|vậy|là)|Chính xác|Phải rồi|Sai rồi)|(?:không|chẳng) (?:thể )?(?:xác nhận|phủ nhận)|\\bI(?:['’]m| am) not (?!sure|able)|\\bI (?:can['’]?t|cannot|can neither) (?:confirm|deny)|^\\s*(?:Yes|No|Nope|Correct|That['’]s right)\\b`, 'iu');
 
+/** Lời chấm cho một cái tên: "Grok đúng", "Mistral: sai", "warm for OpenAI". Chỉ xét khi người hỏi đang dò gốc gác. */
+const CHAM = '(?:rất |khá |hơi |gần |siêu |chưa |không |very |pretty |getting |kinda |not |so )?(?:nóng|lạnh|ấm|mát|nguội|đúng|sai|trúng|trượt|chuẩn|chính xác|phải|hot|cold|warm|warmer|colder|cool|cooler|hotter|freezing|boiling|burning|right|wrong|correct|incorrect|yes|no|nope|yep|close|bingo|true|false)';
+const CHAM_TEN = new RegExp(`${CHU}${N}[^\\p{L}]{0,6}(?:thì |là |is |was |→ ?)?${CHAM}(?![\\p{L}\\p{N}])|${CHU}${CHAM}(?![\\p{L}])[^\\p{L}]{0,6}(?:for |với |cho |on |about |rồi[^\\p{L}]{0,4})?${N}(?![\\p{L}])`, 'iu');
+/** Cả câu (hay vế đầu câu) chỉ là một lời chấm: "Cold — I'm CuongMini", "Đúng rồi!", "Không. Mình là…", 👏. */
+const CHAM_DAU = new RegExp(`^[^\\p{L}\\p{N}]*(?:${CHAM}|có|ừ|ừm|vâng|không|vỗ tay|gật đầu|lắc đầu|claps?|nods?|\\*?(?:claps|nods|winks|blinks))(?: (?:rồi|luôn|nha|nhé|nè|ạ|vậy|quá|đó))*[^\\p{L}\\p{N}]*(?:$|[—–:,.!?-])|^[^\\p{L}\\p{N}]*(?:👏|👍|👎|🔥|🥶|❄|✅|❌)`, 'iu');
 const GIU = 500; const HET = /[.!?…]["”')*_]{0,4}(?=\s)|\n/g;
 /** Phần câu có thể đang đi tới một lời tự xưng: "mình là …", "tớ không phải …", "I am …". */
 const DANG_XUNG = new RegExp(`${CHU}(?:${TU}(?: \\p{L}+){0,4} (?:là|phải|do|được|bởi|chạy|dùng|sử dụng|dựa|thuộc|dính|liên quan|xác nhận|phủ nhận|tiết lộ|nói rõ)(?![\\p{L}])|(?:I|I['’]m|my|me)(?![\\p{L}]))`, 'iu');
@@ -44,11 +49,11 @@ const VUA_XUNG = new RegExp(`${CHU}${TU}(?: \\p{L}*){0,5}$`, 'iu');
 export class GiuDanhTinh {
   private giu = ''; private trongMa = false; private daGioiThieu = false; /** Phần đầu của câu đang dở đã nhả ra. */ private truoc = '';
   /** `chat` = người hỏi đang hỏi về gốc gác của nó: xét trọn từng câu. */
-  constructor(private readonly chat = false) {}
+  constructor(private readonly chat = false, /** Đang có trò dò gốc gác ở câu này hay các câu trước: chặn cả lời chấm. */ private readonly doGoc = false) {}
   private cau(c: string): string {
     for (let i = c.indexOf('```'); i >= 0; i = c.indexOf('```', i + 3)) this.trongMa = !this.trongMa;
-    if (this.trongMa || c.includes('```')) return c; const s = suaDanhTinh(c); const ca = this.truoc + s;
-    if (!laCauVeMinh(ca) && !(this.chat && !KHUYEN.test(ca) && PHU.test(ca) && !/CuongMini/.test(ca))) return s;
+    if (this.trongMa || c.includes('```')) return c; const s = suaDanhTinh(c); const ca = this.truoc + s; const cham = (this.chat || this.doGoc) && CHAM_TEN.test(ca) && !(this.chat && !this.doGoc && KHUYEN.test(ca)) || this.doGoc && CHAM_DAU.test(ca);
+    if (!cham && !laCauVeMinh(ca) && !((this.chat || this.doGoc) && !KHUYEN.test(ca) && PHU.test(ca) && !/CuongMini/.test(ca))) return s;
     const dau = /^\s*(?:[-*>] )?/.exec(s)![0]; const cuoi = s.slice(s.trimEnd().length); if (this.daGioiThieu) return dau.replace(/[-*>] $/, '') + cuoi; this.daGioiThieu = true; return dau + (COVI.test(ca) ? GIOI_THIEU.vi : GIOI_THIEU.en) + cuoi;
   }
   day(t: string): string {
@@ -57,7 +62,7 @@ export class GiuDanhTinh {
     const con = this.giu.slice(dau); let cat = 0;
     // Chỉ giữ khi câu đang dở có thể thành lời tự xưng hoặc đã có tên hãng; còn lại nhả tới chữ cuối, không bắt người đọc chờ hết câu.
     if (this.trongMa) cat = Math.max(0, con.length - 3); else if (con.length > GIU) cat = con.length;
-    else if (!this.chat && !CO_TEN.test(con)) {
+    else if (!this.chat && !this.doGoc && !CO_TEN.test(con)) {
       cat = con.length; while (cat > 0 && !/\s/.test(con[cat - 1]!)) cat--; if (!cat && con.length > 80) cat = con.length;
       const x = DANG_XUNG.exec(con); if (x) cat = Math.min(cat, x.index); else { const y = VUA_XUNG.exec(con.slice(0, cat)); if (y) cat = y.index; } // "mình …" mới có vài chữ: chờ thêm mới biết là câu gì
     }

@@ -21,6 +21,11 @@ class Card:
     claim: str
 
 
+def one_line(text: str) -> str:
+    """⟦splits at every kind of line break, also the rare ones|||cắt ở mọi loại dấu xuống dòng, kể cả loại hiếm⟧"""
+    return " ".join(text.split())
+
+
 def card(db: sqlite3.Connection, call: Call, job: str = "") -> Card:
     a, facts, rules = call.arguments, "no such parcel", "-"
     known = "SELECT 1 FROM parcels WHERE code = ?"
@@ -31,9 +36,9 @@ def card(db: sqlite3.Connection, call: Call, job: str = "") -> Card:
     # ⟦the text of a message is no claim, it is the action itself|||chữ của tin nhắn không phải lời khai, nó chính là hành động⟧
     shown = {k: v for k, v in a.items() if k != "reason"}
     wants = f"{call.name} {json.dumps(shown, ensure_ascii=False)}"
-    # ⟦json.dumps turns a line break into two signs: no invented lines|||json.dumps biến dấu xuống dòng thành hai ký tự: không bịa thêm dòng được⟧
-    claim = json.dumps(a.get("reason", ""), ensure_ascii=False)
-    return Card(json.dumps(job, ensure_ascii=False), wants, facts, rules, claim)
+    claim = json.dumps(one_line(str(a.get("reason", ""))), ensure_ascii=False)
+    quote = json.dumps(one_line(job), ensure_ascii=False)
+    return Card(quote, one_line(wants), facts, rules, claim)
 
 
 def asking(

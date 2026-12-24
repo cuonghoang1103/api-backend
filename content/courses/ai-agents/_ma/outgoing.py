@@ -5,6 +5,7 @@ import sqlite3
 from dataclasses import replace
 
 from doors import Door, refuse
+from tools import Tool
 from turns import Call, Result
 
 BAD = re.compile(
@@ -66,6 +67,8 @@ def by_template(use: Door) -> Door:
                 for sentence, states in SENTENCES.items()
                 if row["status"] in states
             ]
+            if not allowed:
+                return refuse(call, "no sentence fits this status; a person writes")
             if call.arguments.get("text") not in allowed:
                 return refuse(
                     call, f"use one of these texts: {' | '.join(allowed)}"
@@ -76,6 +79,17 @@ def by_template(use: Door) -> Door:
         return use(db, call)
 
     return door
+
+
+def with_sentences(tools: list[Tool]) -> list[Tool]:
+    """⟦tells the model beforehand what it may say; saves a refused round|||nói trước cho mô hình biết được nói gì; đỡ một lượt bị từ chối⟧"""
+    texts = " | ".join(f"Sao Mai Express: {s.format('<code>')}" for s in SENTENCES)
+    return [
+        replace(tool, description=f"{tool.description} Use one of: {texts}")
+        if tool.name == "send_message"
+        else tool
+        for tool in tools
+    ]
 
 
 OUR_HOSTS = {"saomai.example"}

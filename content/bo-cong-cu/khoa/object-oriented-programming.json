@@ -9,7 +9,11 @@
       "id": "jdk",
       "muc": "ngay",
       "phienBan": "21",
-      "soBai": 24
+      "soBai": 24,
+      "ghiChu": {
+        "vi": "NetBeans mới chạy bằng bản 21. Bài thi thực hành chạy Java 8, nên cài thêm JDK 8 và đặt dự án của môn dùng JDK 1.8.",
+        "en": "A new NetBeans runs on 21. The practical exam runs on Java 8, so install JDK 8 too and set this course's projects to JDK 1.8."
+      }
     },
     {
       "id": "netbeans",

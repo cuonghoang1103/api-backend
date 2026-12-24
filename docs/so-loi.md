@@ -75,6 +75,20 @@
 - **Ảnh hưởng:** mọi máy trong nhà dùng chung IP, vài phút. Người dùng khác không bị.
 - **Bài học:** kịch bản gọi web thật phải có nhịp, có bản nhớ, và biết dừng khi 429. Cần nội dung bài thì đọc `content/courses` ở máy, đừng hỏi web từng bài.
 
+### 24/12/2026 — Video — sang ý mới mà hình cũ không ẩn, chữ chồng chữ ở hai bài Java Core (LOPMO2412)
+- **Triệu chứng:** Java Core 3.4 và 8.4 trên web: nửa sau của khoảng mười cảnh, thẻ mới đè lên thẻ cũ, chữ cũ lòi ra quanh mép.
+- **Nguyên nhân:** hai tập truyền `<Lop mo={...}>` nhưng `Lop` ở `video-bai-giang/src/khung/dbi/hinh.tsx` chỉ nhận `tu`, `het`, nên độ mờ bị bỏ qua. Ba khung khác cũng có `Lop` cùng tên và nhận `mo`.
+- **Cách sửa:** `Lop` nhận thêm `mo`; quét cả kho 252 tập dùng `Lop`, chỉ hai tập này lấy nhầm khung. Dựng lại, tên tệp mới.
+- **Ảnh hưởng:** nhìn rối, vẫn đọc được; lời đọc đúng. Cùng đợt soát: 5.1 và 6.2 có một dòng bị che mất hẳn, đã sửa và dựng lại.
+- **Bài học:** hai thành phần trùng tên thì phải cùng cách dùng. Thuộc tính lạ bị React bỏ qua lặng lẽ, chỉ phép kiểm kiểu và nhìn ảnh mới thấy.
+
+### 24/12/2026 — Video — khối 3D xếp tầng, tầng trên che chữ tầng dưới (TANG3D2412)
+- **Triệu chứng:** hình tầng xếp chồng chỉ đọc được tầng trên cùng, tầng dưới còn viền. Ở 13 tập đã lên web có tầng không hiện ra ở bất kỳ lúc nào: CKA 7.3, 7.4, 7.6; Azure 2.3, 8.1, 8.3; Debug 10.2, 11.1, 11.3; MMA301 1.3; IaC 1.4; Cloud Architecture 3.3, 11.1.
+- **Nguyên nhân:** mọi tấm đặt cùng một chỗ, chỉ khác `translateZ`, nghiêng ít nên tấm trên phủ hết tấm dưới. Vài khối còn đặt `top: A - i * B` ngược chiều với z nên hai độ dời triệt tiêu nhau.
+- **Cách sửa:** mỗi tầng một hàng riêng (`top: i * chiều cao`), z chỉ để tạo bóng. Sửa thêm khoảng 60 tập chưa dựng. Phép soát (`video-bai-giang/src/khung/soat.tsx`) có lượt hai: chụp 10 khung mỗi cảnh, tìm chữ KHÔNG BAO GIỜ thấy, tự so chiều sâu các tấm.
+- **Ảnh hưởng:** thiếu hình của vài tầng, lời đọc vẫn đủ. Các tập trên dựng lại, tên tệp mới. AWS DevOps 7.5, 8.5 cũng sửa.
+- **Bài học:** nhìn khung cuối của cảnh thì không phân biệt được "che về sau" với "chưa từng hiện". `elementsFromPoint` xếp theo thứ tự DOM, không theo chiều sâu 3D, nên phép đo cũ báo ngược.
+
 ### 24/12/2026 — Video — hộp đè mất một dòng chữ ở CKA 7.1, chữ tràn ô ở nhiều hình SVG (DECHU2412)
 - **Triệu chứng:** khung "Plugin mặc định" của CKA 7.1 trên web: hộp xanh che dòng "Trọng số mặc định…", chữ ô 5 rơi ra ngoài viền.
 - **Nguyên nhân:** hình đặt vị trí bằng số cứng, nội dung dài thêm một dòng là đè. Phép soát hình lúc chụp chỉ so các hộp đặt tuyệt đối, không thấy chữ trong SVG dài hơn ô và chữ bị mảng khác che.

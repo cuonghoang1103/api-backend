@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-11-1.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-11-1', 'Planning a CLI tool that fetches and summarizes data', 'Lên kế hoạch một công cụ CLI lấy và tóm tắt dữ liệu', [
+  [1, 'Planning a tool that fetches and summarizes data', 'Lên kế hoạch một công cụ lấy và tóm tắt dữ liệu',
+    '<p>In this chapter you build one tool from beginning to end, with nearly everything you have learned. This first lesson has little code, and it decides whether the next three are easy.</p>',
+    '<p>Trong chương này bạn dựng một công cụ từ đầu tới cuối, dùng gần như mọi thứ đã học. Bài đầu này ít mã, nhưng nó quyết định ba bài sau có dễ hay không.</p>'],
+  [2, '⏸ What does each word mean?', '⏸ Mỗi chữ nghĩa là gì?',
+    '<p>A question becomes a program when you can say what the answer looks like.</p>',
+    '<p>Câu hỏi chỉ thành chương trình được khi bạn nói được câu trả lời trông ra sao.</p>'],
+  [3, 'Look at the source by hand', 'Tự tay xem nguồn dữ liệu',
+    '<p>The service is Open-Meteo, real weather of the past without a key. The first call asks for Hanoi, the second for a place that does not exist on this planet.</p>',
+    '<p>Dịch vụ này là Open-Meteo, số liệu thời tiết quá khứ, không cần khoá. Lần đầu hỏi Hà Nội, lần sau hỏi một chỗ không có trên hành tinh này.</p>'],
+  [4, 'The contract: README first', 'Hợp đồng: viết README trước',
+    '<p>The README is written before the program. In JavaScript you may know this from writing the OpenAPI file first.</p>',
+    '<p>README được viết trước chương trình. Bên JavaScript, bạn có thể đã quen kiểu viết OpenAPI trước.</p>'],
+  [5, 'When is it finished?', 'Thế nào là xong?',
+    '<p>Each line becomes a test in lesson 11.4.</p>',
+    '<p>Mỗi dòng sẽ thành một test ở Bài 11.4.</p>'],
+  [6, 'First the rooms, then the furniture', 'Chia phòng trước, kê đồ sau',
+    '<p>This is the division of lesson 6.4: rules in the middle, everything that waits at the edge.</p>',
+    '<p>Đây là cách chia của Bài 6.4: luật ở giữa, mọi thứ phải chờ đợi nằm ở rìa.</p>'],
+  [7, 'A skeleton that can already walk', 'Bộ khung đã biết đi',
+    '<p>After the first evening the tool can be installed and shown to others. From now on you replace one dummy after the other, and after each step the whole still runs. Whoever joins the parts on the last evening meets the real problems on the last evening.</p>',
+    '<p>Sau buổi tối đầu tiên, công cụ đã cài được, cho người khác xem được. Từ giờ bạn thay từng hình nộm một, và sau mỗi bước cả công cụ vẫn chạy. Ai để tối cuối mới ghép thì tối cuối mới gặp các vấn đề thật.</p>'],
+  [8, 'Trap, 🔐 and practice', 'Bẫy, 🔐 và thực hành',
+    '<p>Sources without a key: public holidays, earthquakes, Python packages, issues of a public project. The addresses are in the lesson.</p>',
+    '<p>Các nguồn không cần khoá: ngày lễ, động đất, gói Python, issue của một dự án công khai. Địa chỉ có trong bài.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: the first dummy becomes real.</p>',
+    '<p>Bài tiếp: hình nộm đầu tiên thành thật.</p>'],
+]);

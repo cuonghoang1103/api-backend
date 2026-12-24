@@ -64,6 +64,16 @@ import py_10_3 from './py-10-3.mjs';
 import py_10_4 from './py-10-4.mjs';
 import py_10_5 from './py-10-5.mjs';
 import py_10_6 from './py-10-6.mjs';
+import py_11_1 from './py-11-1.mjs';
+import py_11_2 from './py-11-2.mjs';
+import py_11_3 from './py-11-3.mjs';
+import py_11_4 from './py-11-4.mjs';
+import py_12_1 from './py-12-1.mjs';
+import py_12_2 from './py-12-2.mjs';
+import py_12_3 from './py-12-3.mjs';
+import py_12_4 from './py-12-4.mjs';
+import py_12_5 from './py-12-5.mjs';
+import py_12_6 from './py-12-6.mjs';
 
 export const GIANG = {
   'py-0-1-cai-dat': py_00_1,
@@ -131,4 +141,14 @@ export const GIANG = {
   'py-10-4-sang-ai': py_10_4,
   'py-10-5-sql': py_10_5,
   'py-10-6-lab': py_10_6,
+  'py-11-1-thiet-ke-cong-cu': py_11_1,
+  'py-11-2-xay-dung-goi-api': py_11_2,
+  'py-11-3-xu-ly-pandas': py_11_3,
+  'py-11-4-test-va-tong-ket': py_11_4,
+  'py-12-1-nhan-viec': py_12_1,
+  'py-12-2-doc-gom': py_12_2,
+  'py-12-3-bao-cao-excel': py_12_3,
+  'py-12-4-lich-chay': py_12_4,
+  'py-12-5-van-hanh-ban-giao': py_12_5,
+  'py-12-6-lab': py_12_6,
 };

@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-12-1.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-12-1', 'Turn a manual job into steps and tests', 'Biến một việc làm tay thành các bước và ca test', [
+  [1, 'Turn a manual job into steps and tests', 'Biến việc làm tay thành các bước và ca test',
+    '<p>Ms Hoa works in the accounting of Sao Mai Express, a company we invented. Drivers collect cash at the door and pay it into the bank in the evening. Every morning she needs forty minutes to check that all of it has arrived. In this chapter you take over the job, up to a program that starts at half past six.</p>',
+    '<p>Chị Hoa làm ở phòng kế toán của Sao Mai Express, một công ty mình bịa ra. Tài xế thu tiền mặt tại cửa rồi chiều nộp vào ngân hàng. Sáng nào chị cũng mất bốn mươi phút kiểm xem tiền đã về đủ chưa. Trong chương này bạn nhận việc đó, tới khi có một chương trình chạy lúc sáu rưỡi.</p>'],
+  [2, 'The job, step by step', 'Công việc thành các bước',
+    '<p>People forget to tell you the right column, because for them these are no exceptions, only a Tuesday.</p>',
+    '<p>Cột bên phải là phần người ta quên kể, vì với họ đó đâu phải ngoại lệ, chỉ là chuyện thứ Ba.</p>'],
+  [3, 'What does "it works" mean?', 'Thế nào là “chạy được”?',
+    '<p>If a day differs from her file, the mistake is sometimes hers. Then an explanation in words is the right result.</p>',
+    '<p>Có ngày lệch với tệp của chị, mà người nhầm lại là chị. Khi đó giải thích bằng chữ mới là kết quả đúng.</p>'],
+  [4, 'Edge, core, configuration', 'Rìa, lõi, cấu hình',
+    '<p>Secrets, the key of the bank and the password of the mailbox, live in environment variables and in neither of the two.</p>',
+    '<p>Bí mật, tức là khoá ngân hàng và mật khẩu hộp thư, nằm trong biến môi trường, không nằm ở cả hai chỗ trên.</p>'],
+  [5, 'Each exception a test, before the code', 'Mỗi ngoại lệ một test, trước khi có mã',
+    '<p>The dict is the right column of the table, written so that Ms Hoa can still read it. Read it aloud to her: “A returned order brings no money, is that right?”</p>',
+    '<p>Dict này chính là cột phải của bảng, viết theo cách chị Hoa vẫn đọc được. Hãy đọc cho chị nghe: “Đơn trả lại thì không có tiền, đúng không chị?”</p>'],
+  [6, 'Red for the right reason, then green', 'Đỏ vì đúng lý do, rồi xanh',
+    '<p>⏸ With an empty core eleven tests are red: that is your to-do list. The core knows no files, no network and no clock. Money is an int: the dong has no smaller unit, so no Decimal is needed.</p>',
+    '<p>⏸ Với phần lõi rỗng, mười một test đỏ: đó là danh sách việc cần làm. Lõi không biết tệp, không biết mạng, không biết đồng hồ. Tiền là int: tiền đồng không có phần lẻ nên không cần Decimal.</p>'],
+  [7, 'Trap, and 🔐', 'Bẫy, và 🔐',
+    '<p>And whoever is being checked must never be able to change the rules or the files.</p>',
+    '<p>Và đừng bao giờ để người bị kiểm sửa được luật hay sửa được tệp.</p>'],
+  [8, 'Practice, 60 minutes', 'Thực hành, 60 phút',
+    '<p>Expected 700, paid 0 decides the order of the rules. Seven hundred dong are “coins”, but somebody who pays nothing at all has perhaps forgotten to go to the bank. Ask Ms Hoa; do not decide such things yourself.</p>',
+    '<p>Ca phải thu 700, nộp 0 quyết định thứ tự các luật. Bảy trăm đồng là “tiền xu”, nhưng người không nộp gì cả có khi quên ra ngân hàng. Hãy hỏi chị Hoa; đừng tự quyết chuyện như vậy.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: an inbox that never takes a file twice and never loses one.</p>',
+    '<p>Bài tiếp: hộp thư đến không nhận tệp hai lần, không làm mất tệp nào.</p>'],
+]);

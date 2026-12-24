@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-12-4.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-12-4', 'Run it every morning: schedules, locks and safe repeats', 'Cho chạy mỗi sáng: lịch, khoá và chạy lại an toàn', [
+  [1, 'Run it every morning: schedules, locks and safe repeats', 'Cho chạy mỗi sáng: lịch, khoá và chạy lại an toàn',
+    '<p>Most scheduled scripts do not fail because of Python. The scheduler starts them in another folder, without your PATH, without your variables, twice at the same time, or not at all because the laptop is asleep. In this lesson we remove these causes one after the other.</p>',
+    '<p>Phần lớn script chạy theo lịch không hỏng vì Python. Trình đặt lịch khởi động chúng ở thư mục khác, không có PATH của bạn, không có biến của bạn, chạy hai lượt cùng lúc, hoặc không chạy vì laptop đang ngủ. Bài này gỡ từng nguyên nhân một.</p>'],
+  [2, 'Be the scheduler for a minute', 'Đóng vai trình đặt lịch một phút',
+    '<p><code>env -i</code> starts a command with an empty environment, nearly what cron gives you. Three things that were right a second ago are wrong now. With this one line you see in the afternoon what would otherwise happen at half past six.</p>',
+    '<p><code>env -i</code> chạy một lệnh với môi trường trống, gần giống những gì cron đưa cho bạn. Ba điều vừa đúng một giây trước giờ đều sai. Nhờ một dòng này, buổi chiều bạn đã thấy chuyện mà nếu không thì sáu rưỡi sáng mới xảy ra.</p>'],
+  [3, 'Not "did I run today?"', 'Không hỏi “hôm nay mình chạy chưa?”',
+    '<p>So schedule it three times. Between sending and remembering one gap remains: if the power fails there, the mail goes out twice. The other order would lose it. For a report, twice is better than never.</p>',
+    '<p>Vậy cứ đặt lịch ba lần. Giữa gửi và ghi nhớ vẫn còn một khe: mất điện đúng lúc đó thì thư đi hai lần. Làm theo thứ tự ngược lại thì mất thư. Với báo cáo thì hai lần vẫn hơn không lần nào.</p>'],
+  [4, '⏸ One at a time', '⏸ Mỗi lúc một lượt',
+    '<p>The test uses the hardest death: kill, without any time to clean up. Afterwards the lock is free.</p>',
+    '<p>Phép thử dùng cách chết khó nhất: kill, không kịp dọn dẹp gì. Sau đó khoá vẫn được trả.</p>'],
+  [5, 'The rehearsal', 'Buổi tổng duyệt',
+    '<p>The bank is a practice program on the same computer, and without a mail server each mail becomes a file that opens with a double click. The whole morning can be played at your desk.</p>',
+    '<p>Ngân hàng là một chương trình để tập trên cùng máy, và chưa có máy chủ thư thì mỗi lá thư thành một tệp, bấm đúp là mở được. Cả buổi sáng diễn được ngay tại bàn.</p>'],
+  [6, 'Give it to the scheduler', 'Giao cho trình đặt lịch',
+    '<p>The Windows commands follow the documentation of Microsoft; the course was written on a Mac. Start the task once by hand and look at LastTaskResult before you rely on it.</p>',
+    '<p>Các lệnh Windows viết theo tài liệu của Microsoft, còn khoá học soạn trên máy Mac. Hãy chạy thử một lần bằng tay và xem LastTaskResult trước khi trông cậy vào nó.</p>'],
+  [7, 'Trap, and 🔐', 'Bẫy, và 🔐',
+    '<p>Half past six in Hanoi is half past eleven at night in UTC, on the day before.</p>',
+    '<p>Sáu rưỡi sáng ở Hà Nội là mười một rưỡi đêm hôm trước theo giờ UTC.</p>'],
+  [8, 'Practice, 75 minutes', 'Thực hành, 75 phút',
+    '<p>Stopping only uv is not enough: Python goes on and keeps the lock. Done when the log shows a run that you did not start yourself, and the child did not go on.</p>',
+    '<p>Chỉ dừng uv là chưa đủ: Python vẫn chạy tiếp và giữ khoá. Đạt khi nhật ký có một lượt chạy mà bạn không tự bấm, và tiến trình con không chạy tiếp.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: you are on holiday, and it still works.</p>',
+    '<p>Bài tiếp: bạn đang nghỉ phép, và nó vẫn chạy.</p>'],
+]);

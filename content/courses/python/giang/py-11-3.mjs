@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-11-3.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-11-3', 'Processing and summarizing with pandas', 'Xử lý và tóm tắt bằng pandas', [
+  [1, 'Processing and summarizing with pandas', 'Xử lý và tóm tắt bằng pandas',
+    '<p>Now the core. <code>analyse.py</code> knows neither files nor the network; it gets two tables and returns one. Then <code>cli.py</code> replaces the skeleton, and the tool gives its first real answer.</p>',
+    '<p>Giờ tới phần lõi. <code>analyse.py</code> không biết tệp cũng không biết mạng; nó nhận hai bảng và trả về một bảng. Sau đó <code>cli.py</code> thay bộ khung, và công cụ đưa ra câu trả lời thật đầu tiên.</p>'],
+  [2, 'check: text in, right types out, or one sentence', 'check: chữ vào, đúng kiểu ra, hoặc một câu',
+    '<p>The sentence names every unusable line, not only the first. Whoever repairs the file does it once.</p>',
+    '<p>Câu báo nêu mọi dòng không dùng được, chứ không chỉ dòng đầu. Người sửa tệp chỉ phải sửa một lần.</p>'],
+  [3, 'Three kinds of days', 'Ba loại ngày',
+    '<p><code>how="left"</code> and <code>validate="one_to_one"</code>, the seat belt of lesson 10.3: no day disappears, no day doubles.</p>',
+    '<p><code>how="left"</code> và <code>validate="one_to_one"</code>, dây an toàn của Bài 10.3: không ngày nào biến mất, không ngày nào nhân đôi.</p>'],
+  [4, 'The first real answer', 'Câu trả lời thật đầu tiên',
+    '<p>The report always shows the number of days next to the share. Numbers that a tool prints are believed very quickly.</p>',
+    '<p>Báo cáo luôn hiện số ngày bên cạnh tỉ lệ. Công cụ in ra con số thì người ta tin rất nhanh.</p>'],
+  [5, '⏸ How much of it is luck?', '⏸ Bao nhiêu phần là tình cờ?',
+    '<p>Two points are not the border of truth. It depends on how many days and orders stand behind them.</p>',
+    '<p>Hai điểm không phải ranh giới của sự thật. Có nghĩa hay không còn tuỳ phía sau có bao nhiêu ngày, bao nhiêu đơn.</p>'],
+  [6, 'Shuffle the labels', 'Xáo các miếng dán',
+    '<p>This is called a permutation test. Three limits: 5% is a habit, not a law of nature; of twenty towns one shows a “difference” by luck; and the test speaks about luck, not about causes. The picture uses the average of the seven days.</p>',
+    '<p>Cách này tên là phép thử hoán vị. Ba giới hạn: 5% là thói quen chứ không phải luật trời; xem hai mươi thành phố thì trung bình cũng có một cái “khác biệt” do tình cờ; và phép thử chỉ nói về tình cờ, không nói về nguyên nhân.</p>'],
+  [7, 'Trap, and 🔐', 'Bẫy, và 🔐',
+    '<p>All four cities together give 8.9% and 22.4%: that HCM City is different has disappeared. This is why the tool prints no line “total”.</p>',
+    '<p>Gộp cả bốn thành phố thì ra 8,9% và 22,4%: chuyện TP. Hồ Chí Minh không giống các nơi khác biến mất. Vì vậy công cụ không in dòng “tổng”.</p>'],
+  [8, 'Practice, 90 minutes: a sentence that can be silent', 'Thực hành, 90 phút: một câu biết im lặng',
+    '<p>⏸ Look at XX: three days against three, without any overlap, and still “not enough data”. Six days can be divided in only twenty ways, and two of them are as extreme: 10%. Fifteen lines, no formula.</p>',
+    '<p>⏸ Nhìn kỹ XX: ba ngày với ba ngày, không chồng lên nhau chút nào, mà vẫn “chưa đủ dữ liệu”. Sáu ngày chỉ chia được 20 cách, và hai trong số đó cũng lệch hẳn như thật: 10%. Mười lăm dòng, không công thức nào.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: forty-one tests, one wheel, and a look back.</p>',
+    '<p>Bài tiếp: bốn mươi mốt test, một wheel, và nhìn lại cả khoá.</p>'],
+]);

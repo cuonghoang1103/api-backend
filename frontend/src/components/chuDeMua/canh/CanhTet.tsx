@@ -40,11 +40,13 @@ export function KhungTet({ b, bo, no, daMo }: { b: BuocTet; bo: number; /** số
 export const AnhTet = () => <span style={{ position: 'absolute', left: '4%', bottom: '8%', width: 440, height: 150, zoom: 0.35 }}><KhungTet b={DUA_BAO[11]} bo={0} no={8} daMo={false} /></span>;
 export default function CanhTet({ bo, chay, en, yen }: { bo: number; chay: boolean; en: boolean; /** giảm chuyển động: một khung hình, vẫn mở được phong bao */ yen: boolean }) {
   const t = CHU[en ? 'en' : 'vi'], nay = useMemo(() => new Date(), []), mo = useNutNoiStore((x) => x.mo);
-  const [daMo, setDaMo] = useState(() => docNgay() === nhanNgay(nay)), [thiep, setThiep] = useState(false), [ds, setDs] = useState<readonly BuocTet[]>(() => (daMo ? VIET_CHU : yen ? CHO_MO.slice(-1) : DUA_BAO)), dongRef = useRef<HTMLButtonElement>(null);
+  const [daMo, setDaMo] = useState(() => docNgay() === nhanNgay(nay)), [thiep, setThiep] = useState(false), [ds, setDs] = useState<readonly BuocTet[]>(() => (daMo ? VIET_CHU : DUA_BAO)), dongRef = useRef<HTMLButtonElement>(null);
   const b = useKich(ds, chay && !yen && !thiep, useCallback(() => setDs((c) => (c === DUA_BAO || c === CHO_MO ? [...CHO_MO] : [...VIET_CHU])), []));
   const conNgay = useMemo(() => Math.round((ngayTet(nay.getMonth() > 8 ? nay.getFullYear() + 1 : nay.getFullYear()).getTime() - nay.getTime()) / 86_400_000), [nay]), cho = daMo ? null : choBao(b), bam = !!cho && b.mini === 'om';
+  // Chuyển sang đứng yên giữa chừng thì về đúng khung ôm phong bao (còn mở được) hoặc khung đứng xem
+  useEffect(() => { if (yen) setDs((daMo ? VIET_CHU : CHO_MO).slice(-1)); }, [yen, daMo]);
   const moBao = () => { setThiep(true); setDaMo(true); try { localStorage.setItem(KHOA, nhanNgay(nay)); } catch { /* chế độ riêng tư */ } };
-  const dong = useCallback(() => { setThiep(false); setDs(VIET_CHU); }, []);
+  const dong = useCallback(() => { setThiep(false); if (!yen) setDs(VIET_CHU); }, [yen]);
   useEffect(() => { if (!thiep) return; dongRef.current?.focus({ preventScroll: true }); const f = (e: KeyboardEvent) => { if (e.key === 'Escape') dong(); if (e.key === 'Tab') { e.preventDefault(); dongRef.current?.focus(); } }; window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f); }, [thiep, dong]);
   return (
     <>

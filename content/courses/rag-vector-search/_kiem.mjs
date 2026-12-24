@@ -82,6 +82,19 @@ for (const x of KHOI.filter((k) => !k.id.includes('codelab'))) {
   const bai = khoa.sections.flatMap((s) => s.lessons).find((l) => l.slug.startsWith(`rag-${x.id.split('-').slice(0, 2).join('-')}-`));
   for (const t of (x.an ?? []).filter((t) => t.endsWith('.py') && !t.endsWith('__init__.py'))) for (const [i, h] of ['en', 'vi'].map((x) => tachPhan(bai.content).at(-1)[x]).entries()) if (!h.includes(`<code>${t}</code>`)) bao(x.id, `dùng tệp ẩn ${t} mà bản ${i ? 'VI' : 'EN'} không nhắc`);
 }
+// ─── "Bài 3.2", "Lessons 7.4 and 10.3", cột "Bài": phải là bài có thật, và không phải bài kiểm tra (người soát, 24/12/2026: 12.4 dẫn 1.6 và 3.7) ───
+{
+  const loai = new Map(khoa.sections.flatMap((s) => s.lessons).map((l) => [l.slug.match(/^rag-(\d+)-(\d+)-/)?.slice(1).join('.'), l.type]));
+  const N = '\\d+\\.\\d+'; const cum = new RegExp(`(?<![\\wÀ-ỹ])(?:Bài|bài|Lessons?|Lab)\\s+(${N}(?:(?:, | và | and | tới | to |; )${N})*)`, 'g');
+  for (const s of khoa.sections) for (const l of s.lessons) {
+    const chuBai = [l.content, l.description, ...(l.quiz?.questions ?? []).flatMap((q) => [q.question, ...q.options, q.explanation])].join('\n').replace(/<pre>[\s\S]*?<\/pre>/g, ' ').replace(/<\/?(?:strong|code)>/g, '');
+    const dan = [...chuBai.matchAll(cum)].filter((m) => !/(Python|Docker|MLOps[^.]{0,12}|LLMOps|PostgreSQL|FDE|Linux|Engineer|Search|Agents|Modeling)[^.]{0,25}$/.test(chuBai.slice(Math.max(0, m.index - 45), m.index))).map((m) => m[1]);
+    for (const b of chuBai.matchAll(/<table>[\s\S]*?<\/table>/g)) if (/<th>(Bài|Lesson|Chỗ|Where)[^<]*<\/th><\/tr>/.test(b[0])) dan.push(...[...b[0].matchAll(new RegExp(`<td>(${N}(?:, ${N})*)</td>`, 'g'))].map((m) => m[1]));
+    for (const so of new Set(dan.flatMap((d) => d.match(/\d+\.\d+/g)))) if (!loai.has(so)) bao(l.slug, 'dẫn tới bài không có', so); else if (loai.get(so) === 'QUIZ' && !/\bquiz\b|kiểm tra/i.test(chuBai.match(new RegExp(`.{0,60}${so.replace('.', '\\.')}`))?.[0] ?? '')) bao(l.slug, 'dẫn tới bài kiểm tra', so);
+  }
+}
+// không có khối nào trong khoá này được chết giữa chừng mà người soạn không hay
+for (const [id, v] of Object.entries(JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8')))) if (v.ra?.some((x) => /Traceback \(most recent call last\)/.test(x))) bao(id, 'chương trình dừng vì lỗi (Traceback)');
 console.log(`${KHOI.length} khối chạy · ${soan} bài đã soạn · ${cau} câu quiz · đúng là câu dài nhất ${dai} (${Math.round((100 * dai) / cau)}%) · vị trí ${vt} · ${links.size} liên kết`);
 if (process.argv.includes('--link')) for (const [u, bai] of links) {
   if (/^#/.test(u)) continue;   // neo trong mã ví dụ của bài 7.3

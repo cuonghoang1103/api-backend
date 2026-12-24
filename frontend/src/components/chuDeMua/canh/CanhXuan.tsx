@@ -42,6 +42,7 @@ export const AnhXuan = () => <span style={{ position: 'absolute', left: '8%', bo
 export default function CanhXuan({ bo, chay, en, yen }: CanhProps) {
   const t = CHU[en ? 'en' : 'vi'], mo = useNutNoiStore((x) => x.mo), { diem, khach, moi, canTuoi, daTuoi } = useCayXuan(), san = SAN_XUAN[bo] ?? SAN_XUAN[0], [ds, setDs] = useState<BuocXuan[]>(() => kichNghi(bo)), [noi, setNoi] = useState(false), lan = useRef(false);
   useEffect(() => { if (yen || lan.current || diem == null || !canTuoi) return; lan.current = true; setDs(kichTuoi(bo)); }, [yen, diem, canTuoi, bo]);
+  useEffect(() => { if (yen) setDs(kichNghi(bo).slice(1, 2)); }, [yen, bo]);
   const b = useKich(ds, chay && !yen, useCallback(() => setDs(kichNghi(bo)), [bo])), coTuoi = b.dang === 'tuoi', tuoiRef = useRef(daTuoi); tuoiRef.current = daTuoi;
   useEffect(() => { if (coTuoi) tuoiRef.current(); }, [coTuoi]);
   useEffect(() => { if (!noi) return undefined; const h = setTimeout(() => setNoi(false), 7000); return () => clearTimeout(h); }, [noi]);

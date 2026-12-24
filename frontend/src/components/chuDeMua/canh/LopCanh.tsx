@@ -4,8 +4,9 @@
  * rơi hay đọng. Thêm chủ đề = thêm một dòng ở `CANH` và bật tên nó trong lib/chuDeMua/leHoi.ts › DA_CO_CANH.
  */
 import dynamic from 'next/dynamic';
-import { useSyncExternalStore, type ComponentType } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ComponentType } from 'react';
 import { usePathname } from 'next/navigation';
+import { boCho, khiNgungCuon } from '@/components/cuongmini/giacQuan';
 import { docMuc, ngheMuc } from '@/components/cuongmini/mucMay';
 import { useTranslation } from '@/context/LocaleContext';
 import { usePreferencesStore } from '@/store/preferencesStore';
@@ -24,7 +25,9 @@ const CANH: Partial<Record<Le | Mua, { co: readonly CoCanh[]; /** cảnh có Cuo
 /** Trang có CuongMini riêng đang đi lại, nói chuyện (sảnh ngoại ngữ) thì không dựng cảnh có CuongMini thứ hai. */
 const CO_MINI_RIENG = /^\/language\/?$/;
 export default function LopCanh({ mua, le, yen }: { mua: Mua; le: Le | null; yen: boolean }) {
-  const duong = usePathname() || '/', en = useTranslation().locale !== 'vi', an = usePreferencesStore((x) => x.hienTroLy) === false, c = CANH[le ?? mua], /* máy yếu: một khung hình đứng yên, vẫn bấm được */ nhe = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const) === 'nhe';
+  const duong = usePathname() || '/', en = useTranslation().locale !== 'vi', an = usePreferencesStore((x) => x.hienTroLy) === false, c = CANH[le ?? mua], muc = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const), [nhe, setNhe] = useState(() => docMuc() === 'nhe'), chu = useRef({});
+  // Mức Nhẹ (người dùng chọn, hoặc máy chậm tự về): một khung hình đứng yên, vẫn bấm được. Đang cuộn thì đợi ngừng cuộn mới đổi.
+  useEffect(() => { const c1 = chu.current; khiNgungCuon(c1, () => setNhe(muc === 'nhe')); return () => boCho(c1); }, [muc]);
   if (!c || (an && c.mini) || (c.mini && CO_MINI_RIENG.test(duong))) return null; const { Ve } = c;
   return <SanKhau duong={duong} co={le === 'namMoi' && laDemGiaoThua(new Date()) ? CO_GIAO_THUA : c.co} mini={c.mini} ve={({ bo, chay }) => <Ve bo={bo} chay={chay} en={en} yen={yen || nhe} />} />;
 }

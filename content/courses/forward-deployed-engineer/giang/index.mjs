@@ -58,6 +58,15 @@ import fde_07_4 from './fde-07-4.mjs';
 import fde_07_5 from './fde-07-5.mjs';
 import fde_07_6 from './fde-07-6.mjs';
 import fde_07_7 from './fde-07-7.mjs';
+import fde_08_1 from './fde-08-1.mjs';
+import fde_08_2 from './fde-08-2.mjs';
+import fde_08_3 from './fde-08-3.mjs';
+import fde_08_4 from './fde-08-4.mjs';
+import fde_08_5 from './fde-08-5.mjs';
+import fde_08_6 from './fde-08-6.mjs';
+import fde_08_7 from './fde-08-7.mjs';
+import fde_08_8 from './fde-08-8.mjs';
+import fde_08_9 from './fde-08-9.mjs';
 
 export const GIANG = {
   'fde-0-1-vai-tro': fde_00_1,
@@ -119,4 +128,13 @@ export const GIANG = {
   'fde-7-5-nghiem-thu': fde_07_5,
   'fde-7-6-bao-cao-tuan': fde_07_6,
   'fde-7-7-lab-evals': fde_07_7,
+  'fde-8-1-chay-o-dau': fde_08_1,
+  'fde-8-2-cai-khong-mang': fde_08_2,
+  'fde-8-3-bi-mat': fde_08_3,
+  'fde-8-4-cicd-qua-nguoi-duyet': fde_08_4,
+  'fde-8-5-chay-thu-tung-buoc': fde_08_5,
+  'fde-8-6-giam-sat': fde_08_6,
+  'fde-8-7-runbook': fde_08_7,
+  'fde-8-8-su-co': fde_08_8,
+  'fde-8-9-lab-trien-khai': fde_08_9,
 };

@@ -58,7 +58,7 @@ import { ngonNguCauHoi } from '../utils/ngonNguCauHoi.js';
 import { chatChinhHangSanSang, modelChinhHangCuaBac, maxTokensCuaBac, streamChatChinhHang, type MaBacClaude } from './aiChatChinhHang.js';
 import { chayChatFree, ghiSoKhach } from './chatFree.js';
 import { chayChuoi, type DungThat } from './cuongMini/chayCong.js';
-import { LocRa, locCaCau } from './cuongMini/locRa.js';
+import { cauCuaNguoiHoi, LocRa, locCaCau } from './cuongMini/locRa.js';
 import { diemCuaBac } from './cuongMini/chuoiBac.js';
 import { xinLuot, type ChoLuot, type MaBac, type TuChoi } from './cuongMini/luotModel.js';
 import { goKhoiCheck, kiemHinh, tachHinh, thayHinh, type HinhTrongCauTraLoi } from './figureCheck.js';
@@ -1430,7 +1430,7 @@ export class AIService {
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message },
         ],
-      }).then((r) => ({ text: locCaCau(systemPrompt, r.text, message) })).catch((e: unknown) => { const san = traLoiSan(context); if (!san) throw e; return { text: san }; });
+      }).then((r) => ({ text: locCaCau(systemPrompt, r.text, message, cauCuaNguoiHoi(context.history)) })).catch((e: unknown) => { const san = traLoiSan(context); if (!san) throw e; return { text: san }; });
 
       if (sessionId && result.text) {
         await this.saveAssistantMessage(sessionId, result.text);
@@ -1560,7 +1560,7 @@ export class AIService {
               userId: context.userId!,
               signal: context.signal,
             });
-            const soat = new LocRa(systemPrompt, message);
+            const soat = new LocRa(systemPrompt, message, cauCuaNguoiHoi(context.history));
             let r = await g.next();
             while (!r.done) {
               const chu = soat.day(r.value); streamed += chu; daNhaChu = true;
@@ -1652,7 +1652,7 @@ export class AIService {
           stream: true,
         }, { signal: context.signal });
 
-        let fullResponse = ''; const soat = new LocRa(systemMacDinh, message);
+        let fullResponse = ''; const soat = new LocRa(systemMacDinh, message, cauCuaNguoiHoi(context.history));
         // Idle-watchdog: if no chunk arrives within 8s, abort the stream
         // controller and throw so the outer catch returns an error
         // frame. Without this the OpenAI SDK can stall on
@@ -1721,7 +1721,7 @@ export class AIService {
           ...history,
           { role: 'user', content: message },
         ],
-      }); const result = { ...goc, text: locCaCau(systemMacDinh, goc.text, message) };
+      }); const result = { ...goc, text: locCaCau(systemMacDinh, goc.text, message, cauCuaNguoiHoi(context.history)) };
 
       // Simulate streaming: yield the text in chunks of ~4 chars
       // so the UI gets real-time updates instead of a single flash.

@@ -6060,3 +6060,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `riengTu.ts` (`THI_ANH`, `chuCau`, `troDoGoc`, `chiConTen`, `ctCourses`); `kyHieuTim.ts` chỉ để lại tên khái niệm, báo thiếu một lần ở cuối; `khoApp.ts` bỏ tên app khỏi câu tìm; `banDo.ts` ghi rõ hai app chắc chắn có và phần AI của CV cần Pro, bản cho iPhone không nhắc Pro.
 - **Ảnh hưởng:** khung chat mọi trang, gia sư bài học.
 - **Bài học:** bỏ dấu tiếng Việt để so mẫu thì phải soát những cặp chữ trùng nhau sau khi bỏ dấu.
+
+## 24/12/2026 — Phòng thi mở khoá nhầm vì "mấy" bỏ dấu thành "máy"; trò đoán hãng AI lọt ở lượt sau
+- **Triệu chứng:** trong phòng thi, một câu hỏi con số có chữ "mấy rồi, không…" được coi là báo máy hỏng nên CuongMini trả lời; nói đang thi bằng "having, got, writing" không được nhận ra; trò đoán hãng bị chấm "nóng, lạnh, đúng" ở lượt chỉ có một cái tên.
+- **Nguyên nhân:** `riengTu.ts › voHaiKhiThi` mặc định mở khi không thấy dấu hiệu hỏi bài, và so mẫu trên chữ đã bỏ dấu; `LocRa` chỉ biết câu hỏi hiện tại, không biết các câu trước.
+- **Cách sửa:** đổi thành mặc định đóng: phải có vế vô hại, và không vế nào hỏi nội dung (con số, phép tính, ký hiệu, chữ nước ngoài, thuật ngữ, câu hỏi định nghĩa); gõ có dấu thì chỉ nhận đúng chữ có dấu; `THI_ANH`, `THI_NGAY`; `LocRa` nhận thêm các câu trước, `giuDanhTinh.ts` thay lời chấm ngay ở đầu ra.
+- **Ảnh hưởng:** khung chat khi đang thi, mọi bậc; gia sư bài học.
+- **Bài học:** lớp chặn thì mặc định phải là đóng; liệt kê thứ được mở chứ đừng liệt kê thứ phải chặn. Bộ câu thử nằm ở `phongThi.cau.json`, thêm câu mới vào đó.

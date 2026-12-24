@@ -27,7 +27,7 @@ const muot = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2); c
 export interface Da {
   mau: CSSProperties; dinhNghia: (u: string) => ReactNode; than: (u: string) => ReactNode; dau: (u: string, khongMu: boolean) => ReactNode; /** nền mặt, dời theo hướng quay */ man?: (u: string) => ReactNode;
   mat: (k: KieuMat) => ReactNode; /** vẽ đè lên mắt: gọng kính */ kinh?: ReactNode; /** đặt mắt, miệng vào chỗ của bạn này */ oMat?: string; oMieng?: string; mauMieng?: string; lung?: (u: string) => ReactNode;
-  chan: 'chan' | 'xich' | 'khong'; xich?: ReactNode; /** vẽ sau lưng */ sau?: ReactNode; tay?: number; vien?: string; vat?: Record<string, ReactNode>;
+  chan: 'chan' | 'xich' | 'khong'; mauChan?: string; xich?: ReactNode; /** vẽ sau lưng */ sau?: ReactNode; tay?: number; vien?: string; vat?: Record<string, ReactNode>;
 }
 
 export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da }: {
@@ -48,7 +48,7 @@ export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da 
   }, [d, ms, tinh, mac, cam]);
 
   const lung = !!d.lung; const T = (b: 'T' | 'P') => <><path data-k={`t${b}`} d={A[`t${b}`]} stroke={da?.vien ?? '#3d489f'} strokeOpacity=".5" strokeWidth={(da?.tay ?? 16.5) + 3} strokeLinecap="round" fill="none" /><path data-k={`t${b}`} d={A[`t${b}`]} stroke="var(--cmr-tay)" strokeWidth={da?.tay ?? 16.5} strokeLinecap="round" fill="none" /><circle data-k={`h${b}`} transform={A[`h${b}`]} r="9" fill="var(--cmr-body-light)" /></>;
-  const sau = d.sau ?? ''; const chan = (b: 'T' | 'P') => (d.ngoi ? <g key={b} data-k={`c${b}`} transform={A[`c${b}`]}><ellipse cx={b === 'T' ? -11 : 11} cy="6" rx="14" ry="9.6" fill="var(--cmr-body-light)" /></g> : <g key={b}><path data-k={`o${b}`} d={A[`o${b}`]} stroke="var(--cmr-tay)" strokeWidth="16" strokeLinecap="round" /><g data-k={`c${b}`} transform={A[`c${b}`]}><rect x="-10" y="-8" width="20" height="19" rx="9" fill="var(--cmr-body-light)" />{d.luoi && <path d="M-7 11 V15 M7 11 V15 M-15 16 H13 Q18 16 17.5 11" stroke="#8fa3d8" strokeWidth="4" strokeLinecap="round" fill="none" />}</g></g>);
+  const sau = d.sau ?? ''; const chan = (b: 'T' | 'P') => (d.ngoi ? <g key={b} data-k={`c${b}`} transform={A[`c${b}`]}><ellipse cx={b === 'T' ? -11 : 11} cy="6" rx="14" ry="9.6" fill={da?.mauChan ?? 'var(--cmr-body-light)'} /></g> : <g key={b}><path data-k={`o${b}`} d={A[`o${b}`]} stroke={da?.mauChan ?? 'var(--cmr-tay)'} strokeWidth="16" strokeLinecap="round" /><g data-k={`c${b}`} transform={A[`c${b}`]}><rect x="-10" y="-8" width="20" height="19" rx="9" fill={da?.mauChan ?? 'var(--cmr-body-light)'} />{d.luoi && <path d="M-7 11 V15 M7 11 V15 M-15 16 H13 Q18 16 17.5 11" stroke="#8fa3d8" strokeWidth="4" strokeLinecap="round" fill="none" />}</g></g>);
   const haiChan = d.q > 0 ? [chan('P'), chan('T')] : [chan('T'), chan('P')]; const neo = (v: Vat) => (v.neo === 'dat' ? null : v.neo === 'giua' ? 'giua' : `h${v.neo}`);
   const vat = (truoc: boolean) => (d.vat ?? []).filter((v) => !!v.truoc === truoc && (da?.vat?.[v.ten] ?? VAT[v.ten])).map((v) => { const k = neo(v); const trong = v.x || v.y || v.r ? <g transform={`translate(${v.x ?? 0} ${v.y ?? 0}) rotate(${v.r ?? 0})`}>{(da?.vat?.[v.ten] ?? VAT[v.ten])}</g> : (da?.vat?.[v.ten] ?? VAT[v.ten]); return k ? <g key={v.ten + v.neo} data-k={k} transform={A[k]}>{trong}</g> : <g key={v.ten}>{trong}</g>; });
   const g = useMemo(() => (da ? <defs>{da.dinhNghia(u)}</defs> :

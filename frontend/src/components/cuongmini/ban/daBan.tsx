@@ -47,13 +47,13 @@ const chu = (t: string, c: string) => <><circle r="14" fill="#fff" stroke={c} st
 
 export const DA: Record<TenBan, Da> = {
   coder: {
-    mau: mau('#f6f4fd', '#e4e0f2', '#3cc4b2'), vien: '#6f6794', dinhNghia: VO_NGA, chan: 'chan', mat: hai(vien(16, 23)), vat: { laptop: laptop('#37315a', '#3cc4b2'), tick },
+    mau: mau('#f6f4fd', '#e4e0f2', '#3cc4b2'), vien: '#6f6794', dinhNghia: VO_NGA, chan: 'chan', mauChan: '#514a78', mat: hai(vien(16, 23)), vat: { laptop: laptop('#37315a', '#3cc4b2'), tick },
     than: (u) => <><rect x="50" y="101" width="68" height="42" rx="19" fill={vo(u)} /><circle cx="84" cy="123" r="7.4" fill="#3cc4b2" /><path d="M80.6 123.2 l2.4 2.4 l4.4 -5" {...L} stroke="#fff" strokeWidth="2.4" /></>,
     dau: (u) => <><path d="M84 26 V13" {...L} stroke="#b1a9d0" strokeWidth="5.4" /><circle cx="84" cy="10" r="7.6" fill="#3cc4b2" /><circle cx="21" cy="66" r="8" fill="#2fa899" /><circle cx="147" cy="66" r="8" fill="#2fa899" /><rect x="24" y="23" width="120" height="87" rx="29" fill={vo(u)} />{loa('M36 45 Q41 33 60 31.6')}</>,
     man: (u) => <><rect x="37" y="41" width="94" height="60" rx="20" fill={kinh(u)} />{ma(47, 121, 92)}</>, lung: () => <path d="M62 56 H106 M62 68 H106 M62 80 H92" {...L} stroke="#a79fc8" strokeWidth="5" />,
   },
   tutor: {
-    mau: mau('#f8f5fc', '#e6e0f0', '#efb431'), vien: '#6f6794', dinhNghia: VO_NGA, chan: 'chan', mat: hai((x, c) => <>{tronCat(x, 75, 10.4, mi(75, 10.4, c))}{c > 0.6 && <circle cx={x + 3.2} cy={77 - 5 * c} r="2.4" fill="#fff" opacity=".8" />}</>),
+    mau: mau('#f8f5fc', '#e6e0f0', '#efb431'), vien: '#6f6794', dinhNghia: VO_NGA, chan: 'chan', mauChan: '#514a78', mat: hai((x, c) => <>{tronCat(x, 75, 10.4, mi(75, 10.4, c))}{c > 0.6 && <circle cx={x + 3.2} cy={77 - 5 * c} r="2.4" fill="#fff" opacity=".8" />}</>),
     than: (u) => <><path d="M50 122 Q50 101 84 101 Q118 101 118 122 Q118 143 84 143 Q50 143 50 122 z" fill={vo(u)} /><path d="M72 103 L84 118 L96 103" {...L} stroke="#e2704f" strokeWidth="5" /><circle cx="84" cy="121" r="4.6" fill="#efb431" /></>,
     dau: (u, khongMu) => <><circle cx="84" cy="68" r="45" fill={vo(u)} />{loa('M50 54 Q56 40 70 34.5')}{!khongMu && MU_TOT_NGHIEP}</>,
     man: (u) => <><ellipse cx="84" cy="76" rx="38" ry="25" fill={kinh(u)} />{ma(49, 119, 90)}</>, oMat: 'translate(84 76) scale(.86) translate(-84 -76)', oMieng: 'translate(0 -1)',
@@ -67,7 +67,7 @@ export const DA: Record<TenBan, Da> = {
     vat: { kinhLup: <><path d="M0 2 L6 -14" {...L} stroke="#8a5a38" strokeWidth="6.4" /><circle cx="11" cy="-27" r="14" fill="#dcefff" fillOpacity=".55" stroke="#5f9df0" strokeWidth="4.4" /><path d="M4 -31 a8 8 0 0 1 6 -5" {...L} stroke="#fff" strokeWidth="3" /></>, sao2: <path d="M0 -10 L2.6 -2.6 L10 0 L2.6 2.6 L0 10 L-2.6 2.6 L-10 0 L-2.6 -2.6 z" fill="#ffd166" /> },
   },
   reviewer: {
-    mau: mau('#faf4fa', '#e9e0ee', '#ee7088'), vien: '#7c6790', dinhNghia: VO_NGA, chan: 'chan', mat: hai((x, c) => tronCat(x, 75, 9.4, mi(75, 9.4, c))),
+    mau: mau('#faf4fa', '#e9e0ee', '#ee7088'), vien: '#7c6790', dinhNghia: VO_NGA, chan: 'chan', mauChan: '#514a78', mat: hai((x, c) => tronCat(x, 75, 9.4, mi(75, 9.4, c))),
     than: (u) => <><path d="M46 96 H122 V118 Q122 144 84 144 Q46 144 46 118 z" fill={vo(u)} /><path d="M66 106 L82 114 L66 122 z M102 106 L86 114 L102 122 z" fill="#ee7088" stroke="#ee7088" strokeWidth="3" strokeLinejoin="round" /><circle cx="84" cy="114" r="5" fill="#d9526c" /></>,
     dau: (u) => <><path d="M84 22 V10" {...L} stroke="#b1a9d0" strokeWidth="5.4" /><circle cx="84" cy="8.6" r="7" fill="#ee7088" /><path d="M43 60 Q43 17 84 17 Q125 17 125 60 V104 Q104 110 84 110 Q64 110 43 104 z" fill={vo(u)} />{loa('M53 46 Q57 31 70 26.5')}</>,
     man: (u) => <><rect x="49" y="39" width="70" height="42" rx="21" fill={kinh(u)} />{ma(56, 112, 92)}</>, oMat: 'translate(84 61) scale(.82) translate(-84 -75)', oMieng: 'translate(0 -1)', mauMieng: MUC, lung: () => <path d="M66 50 H102 M66 62 H102" {...L} stroke="#c1b2cc" strokeWidth="5" />,

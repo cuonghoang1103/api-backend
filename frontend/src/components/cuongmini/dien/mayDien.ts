@@ -58,15 +58,31 @@ export const SO: Record<Kenh, number> = Object.fromEntries(KENH.map((k, i) => [k
 const TRE: Record<keyof typeof NHOM, number> = { nhin: 0, matT: 0, matP: 0, mieng: 0.02, mau: 0.02, dau: 0.025, than: 0.035, tayT: 0.055, tayP: 0.055, chan: 0.03, khac: 0 };
 const TRE_KENH = new Float64Array(KENH.length); for (const [n, ds] of Object.entries(NHOM)) for (const k of ds) TRE_KENH[SO[k as Kenh]] = TRE[n as keyof typeof NHOM];
 
-/** Vai lúc đứng thẳng, gốc của cánh tay. */
-export const VAI = { T: [47, 113], P: [121, 113] } as const;
+/** Khớp vai lúc đứng thẳng: nằm TRONG thân (mép thân ở x = 50 và 118), nên tay giơ lên hay buông xuống cũng không hở. */
+export const VAI = { T: [52.5, 114], P: [115.5, 114] } as const;
 /** Bàn tay đổi sang góc và độ dài quanh vai: nhờ vậy tay luôn đi theo cung, không cắt ngang người. Tay trái lật gương; góc chạy từ -130 (giơ lên qua phía ngoài) tới 230 (gập vào trong). */
 export function cucTay(ben: 'T' | 'P', [x, y]: readonly [number, number]): [number, number] {
   const dx = (x - VAI[ben][0]) * (ben === 'T' ? -1 : 1); const dy = y - VAI[ben][1]; let a = (Math.atan2(dy, dx) * 180) / Math.PI; if (a < -130) a += 360; return [a, Math.hypot(dx, dy)];
 }
-export const TAM_TAY = 53;
+export const TAM_TAY = 56;
 /** Bàn tay theo người lúc đứng thẳng. */
 export function choTay(ben: 'T' | 'P', a: number, n: number): [number, number] { const d = Math.max(4, Math.min(TAM_TAY, n)); const q = (a * Math.PI) / 180; return [VAI[ben][0] + Math.cos(q) * d * (ben === 'T' ? -1 : 1), VAI[ben][1] + Math.sin(q) * d]; }
+
+export interface KhopTay { vai: [number, number]; khuyu: [number, number]; tay: [number, number]; /** tay ở phía xa khi xoay người: vẽ sau thân và đầu */ xa: boolean }
+/** Cánh tay từ vai tới bàn tay, theo người lúc đứng thẳng (cả nhóm tay đi theo thân). Khuỷu gập ra ngoài, xuống dưới; duỗi xa thì thẳng dần. */
+export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false): KhopTay {
+  const q = Math.max(-1, Math.min(1, v[SO.q])); const gan = b === 'T' ? q > 0 : q < 0; const sx = VAI[b][0] + (gan ? 5 : 2) * q; const sy = VAI[b][1]; const [hx, hy] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const e = v[SO[`e${b}`]];
+  const DAI = 40; const dx = hx - sx; const dy = hy - sy; const dai = Math.hypot(dx, dy) || 1; const cong = Math.max(2.5, dai < DAI ? Math.sqrt(DAI * DAI - dai * dai) * 0.62 : 2.5) * e; let nx = -dy / dai; let ny = dx / dai;
+  /* Khuỷu đổi bên thì đi qua số không, không lật đột ngột giữa chừng. */ const ngoai = (b === 'T' ? -1 : 1) * nx * 1.1 + ny * 0.8; const k = Math.max(-1, Math.min(1, ngoai * 3.2)); nx *= k; ny *= k;
+  /* Tay xa chỉ lùi ra sau khi bàn tay đã ở ngoài thân: đang ôm đồ trước bụng thì vẫn ở trước. */ const lech = Math.abs(q); const ngoaiThan = b === 'P' ? hx > 120 : hx < 48; const xa = !gan && ngoaiThan && lech > (dangXa ? 0.2 : 0.32);
+  return { vai: [sx, sy], khuyu: [sx + dx / 2 + nx * cong * 1.25, sy + dy / 2 + ny * cong * 1.25], tay: [hx, hy], xa };
+}
+/** Bề dày cánh tay. Hai tay dùng chung nên luôn bằng nhau; đầu ống ở vai nằm gọn giữa mép thân và màn hình ngực. */
+export const DAY_TAY = 15.8;
+/** Đường giữa cánh tay. Tay gập sát người thì khuỷu tròn hơn, không nhọn thành hình nón. */
+export function duongTay({ vai: [a, b], khuyu: [c, d], tay: [e, f] }: KhopTay): string {
+  const gap = Math.max(0, Math.min(1, 1 - Math.hypot(e - a, f - b) / 34)); const k = 2 / 3 + 0.26 * gap; const n = (v: number) => Math.round(v * 100) / 100; return `M${n(a)} ${n(b)}C${n(a + (c - a) * k)} ${n(b + (d - b) * k)} ${n(e + (c - e) * k)} ${n(f + (d - f) * k)} ${n(e)} ${n(f)}`;
+}
 
 /** Đổi lời khai trong JSON thành số cho từng kênh. */
 export function moRong(o: DoiKenh): Array<[number, number]> {
@@ -95,7 +111,7 @@ interface MocSo { t: number; dai: number; nay: number; deu: boolean; den: Array<
 export interface DongTacSo { goc: DongTac; moc: MocSo[]; /** lúc mọi lò xo đã đứng yên, không còn gì để vẽ */ yen: number }
 const soHoa = (m: Moc): MocSo => ({ t: m.t, dai: m.dai ?? 0.4, nay: m.nay ?? 0, deu: m.kieu === 'deu', den: moRong(m.den) });
 export function chuanBi(d: DongTac): DongTacSo {
-  const moc = d.moc.map(soHoa).sort((a, b) => a.t - b.t); if (d.ket === 'nghi') moc.push(soHoa({ t: d.dai - 0.5, dai: 0.5, den: NGHI }));
+  const moc = d.moc.map(soHoa).sort((a, b) => a.t - b.t); if (d.ket === 'nghi') moc.push(soHoa({ t: d.dai - 0.5, dai: 0.5, den: { ...NGHI, di: undefined } })); /* đã đi tới nơi thì ở lại đó */
   const yen = Math.max(d.dai, ...moc.map((m) => m.t + 0.06 + yenSau(m)), ...(d.hat ?? []).map((h) => h.t + (h.dai ?? 0.9)), ...(d.nhay ?? []).map((n) => n.t + n.dai), ...(d.chop ?? []).map((c) => c + 0.3)); return { goc: d, moc, yen };
 }
 /** Động tác lặp: các mốc trong đoạn lặp hiện lại mỗi vòng. Trả cả những mốc đã tới ở giây `t`. */

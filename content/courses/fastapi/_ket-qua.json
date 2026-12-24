@@ -1,303 +1,303 @@
 {
  "0-1-tay": {
-  "bam": "ea2660d6660c47",
+  "bam": "df821184a75f06",
   "ra": [
    "$ uv run ask.py /parcels/SM-2001\n200 OK\n{\n  \"code\": \"SM-2001\",\n  \"sender\": \"C10\",\n  \"receiver\": \"Phạm Minh Quân\",\n  \"phone\": \"0000 200100\",\n  \"address\": \"143 phố Cây Bàng\",\n  \"district\": \"Tân Bình\",\n  \"depot\": \"SG\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"cod\": 250000,\n  \"status\": \"delivered\",\n  \"driver\": \"D09\",\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py DELETE /parcels/SM-2001\n…\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n$ uv run ask.py /invoices/SM-2001\n…\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\nGET /parcels/SM-2001 b''\nINFO:     127.0.0.1:… - \"GET /parcels/SM-2001 HTTP/1.1\" 200 OK\nGET /parcels/SM-1 b''\nINFO:     127.0.0.1:… - \"GET /parcels/SM-1 HTTP/1.1\" 404 Not Found\nDELETE /parcels/SM-2001 b''\nINFO:     127.0.0.1:… - \"DELETE /parcels/SM-2001 HTTP/1.1\" 200 OK\nGET /invoices/SM-2001 b''\nINFO:     127.0.0.1:… - \"GET /invoices/SM-2001 HTTP/1.1\" 200 OK",
    "$ uv run ask.py /parcels/SM-2001\n200 OK\n{\n  \"code\": \"SM-2001\",\n  \"sender\": \"C10\",\n  \"receiver\": \"Phạm Minh Quân\",\n  \"phone\": \"0000 200100\",\n  \"address\": \"143 phố Cây Bàng\",\n  \"district\": \"Tân Bình\",\n  \"depot\": \"SG\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"cod\": 250000,\n  \"status\": \"delivered\",\n  \"driver\": \"D09\",\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py DELETE /parcels/SM-2001\n…\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n$ uv run ask.py /invoices/SM-2001\n…\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\nGET /parcels/SM-2001 b''\nINFO:     127.0.0.1:… - \"GET /parcels/SM-2001 HTTP/1.1\" 200 OK\nGET /parcels/SM-1 b''\nINFO:     127.0.0.1:… - \"GET /parcels/SM-1 HTTP/1.1\" 404 Not Found\nDELETE /parcels/SM-2001 b''\nINFO:     127.0.0.1:… - \"DELETE /parcels/SM-2001 HTTP/1.1\" 200 OK\nGET /invoices/SM-2001 b''\nINFO:     127.0.0.1:… - \"GET /invoices/SM-2001 HTTP/1.1\" 200 OK"
   ]
  },
  "0-1-fastapi": {
-  "bam": "88afa40d07e454",
+  "bam": "40b89a9d1f1ffa",
   "ra": [
    "$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}\n$ uv run ask.py DELETE /parcels/SM-2001\n405 Method Not Allowed\nallow: GET\n{\n  \"detail\": \"Method Not Allowed\"\n}\n$ uv run ask.py /invoices/SM-2001\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run ask.py /price weight_kg==heavy\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"float_parsing\",\n      \"loc\": [\n        \"query\",\n        \"weight_kg\"\n      ],\n      \"msg\": \"Input should be a valid number, unable to parse string as a number\",\n      \"input\": \"heavy\"\n    }\n  ]\n}",
    "$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}\n$ uv run ask.py DELETE /parcels/SM-2001\n405 Method Not Allowed\nallow: GET\n{\n  \"detail\": \"Method Not Allowed\"\n}\n$ uv run ask.py /invoices/SM-2001\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run ask.py /price weight_kg==heavy\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"float_parsing\",\n      \"loc\": [\n        \"query\",\n        \"weight_kg\"\n      ],\n      \"msg\": \"Input should be a valid number, unable to parse string as a number\",\n      \"input\": \"heavy\"\n    }\n  ]\n}"
   ]
  },
  "0-1-goi-thang": {
-  "bam": "f54048c4d7f349",
+  "bam": "e61e404f6c986a",
   "ra": [
    "$ uv run by_hand.py\n{'type': 'http.response.start', 'status': 200, 'headers': [(b'content-length', b'29'), (b'content-type', b'application/json')]}\n{'type': 'http.response.body', 'body': b'{\"weight_kg\":2.5,\"fee\":21000}'}",
    "$ uv run by_hand.py\n{'type': 'http.response.start', 'status': 200, 'headers': [(b'content-length', b'29'), (b'content-type', b'application/json')]}\n{'type': 'http.response.body', 'body': b'{\"weight_kg\":2.5,\"fee\":21000}'}"
   ]
  },
  "0-1-cong-ban": {
-  "bam": "23d0050bce1ee7",
+  "bam": "c20e35ef6707ff",
   "ra": [
    "$ uv run uvicorn main:app --port 8000\n…\nERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8000): address already in use\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.",
    "$ uv run uvicorn main:app --port 8000\n…\nERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8000): address already in use\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete."
   ]
  },
  "0-1-trung-ten": {
-  "bam": "cebfce0939dfa9",
+  "bam": "fbc0e3439f1d0f",
   "ra": [
-   "$ uv run python fastapi.py\n…\nImportError: cannot import name 'FastAPI' from 'fastapi' (consider renaming '/home/an/tra-don/fastapi.py' if it has the same name as a library you intended to import)",
-   "$ uv run python fastapi.py\n…\nImportError: cannot import name 'FastAPI' from 'fastapi' (consider renaming '/home/an/tra-don/fastapi.py' if it has the same name as a library you intended to import)"
+   "$ uv run python fastapi.py\n…\nImportError: cannot import name 'FastAPI' from 'fastapi' (consider renaming '/home/an/tra-don/lessons/0-1-name/fastapi.py' if it has the same name as a library you intended to import)",
+   "$ uv run python fastapi.py\n…\nImportError: cannot import name 'FastAPI' from 'fastapi' (consider renaming '/home/an/tra-don/lessons/0-1-name/fastapi.py' if it has the same name as a library you intended to import)"
   ]
  },
  "0-1-lab-tay": {
-  "bam": "f5bba2c0d0a2d7",
+  "bam": "10014637b4e209",
   "ra": [
    "$ uv run ask.py DELETE /parcels/SM-2001\n405 Method Not Allowed\nallow: GET\n{\n  \"detail\": \"Method Not Allowed\"\n}\n$ uv run ask.py /invoices/SM-2001\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /parcels/SM-2001\n…\n  \"status\": \"delivered\",\n  \"driver\": \"D09\",\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}",
    "$ uv run ask.py DELETE /parcels/SM-2001\n405 Method Not Allowed\nallow: GET\n{\n  \"detail\": \"Method Not Allowed\"\n}\n$ uv run ask.py /invoices/SM-2001\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /parcels/SM-2001\n…\n  \"status\": \"delivered\",\n  \"driver\": \"D09\",\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}"
   ]
  },
  "0-1-lab-kho": {
-  "bam": "7e041dde99ad0c",
+  "bam": "54cff124a5d5b2",
   "ra": [
    "$ uv run ask.py /depots/HN/waiting\n200 OK\n{\n  \"depot\": \"HN\",\n  \"waiting\": 2\n}\n$ uv run ask.py /depots/HUE/waiting\n200 OK\n{\n  \"depot\": \"HUE\",\n  \"waiting\": 2\n}\n$ uv run ask.py /depots/SG/waiting\n200 OK\n{\n  \"depot\": \"SG\",\n  \"waiting\": 9\n}\n$ uv run ask.py /depots/DN/waiting\n404 Not Found\n{\n  \"detail\": \"no depot DN\"\n}",
    "$ uv run ask.py /depots/HN/waiting\n200 OK\n{\n  \"depot\": \"HN\",\n  \"waiting\": 2\n}\n$ uv run ask.py /depots/HUE/waiting\n200 OK\n{\n  \"depot\": \"HUE\",\n  \"waiting\": 2\n}\n$ uv run ask.py /depots/SG/waiting\n200 OK\n{\n  \"depot\": \"SG\",\n  \"waiting\": 9\n}\n$ uv run ask.py /depots/DN/waiting\n404 Not Found\n{\n  \"detail\": \"no depot DN\"\n}"
   ]
  },
  "0-2-tach": {
-  "bam": "67eb7a4c42a01c",
+  "bam": "9d6f0f654aaa69",
   "ra": [
    "$ uv run routes.py\nGET    /parcels/{code}\nGET    /depots\nGET    /depots/{depot}/waiting\n$ uv run ask.py /depots\n200 OK\n[\n  \"HN\",\n  \"HUE\",\n  \"SG\"\n]\n$ uv run ask.py /depots/HUE/waiting\n200 OK\n{\n  \"depot\": \"HUE\",\n  \"waiting\": 2\n}\n$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}",
    "$ uv run routes.py\nGET    /parcels/{code}\nGET    /depots\nGET    /depots/{depot}/waiting\n$ uv run ask.py /depots\n200 OK\n[\n  \"HN\",\n  \"HUE\",\n  \"SG\"\n]\n$ uv run ask.py /depots/HUE/waiting\n200 OK\n{\n  \"depot\": \"HUE\",\n  \"waiting\": 2\n}\n$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}"
   ]
  },
  "0-2-vong": {
-  "bam": "9a73f44ad95e68",
+  "bam": "d253b9f2a0991b",
   "ra": [
-   "$ uv run python -c \"import main\"\n…\nImportError: cannot import name 'PARCELS' from 'main' (consider renaming '/home/an/tra-don/main.py' if it has the same name as a library you intended to import)",
-   "$ uv run python -c \"import main\"\n…\nImportError: cannot import name 'PARCELS' from 'main' (consider renaming '/home/an/tra-don/main.py' if it has the same name as a library you intended to import)"
+   "$ uv run python -c \"import main\"\n…\nImportError: cannot import name 'PARCELS' from 'main' (consider renaming '/home/an/tra-don/lessons/0-2-circle/main.py' if it has the same name as a library you intended to import)",
+   "$ uv run python -c \"import main\"\n…\nImportError: cannot import name 'PARCELS' from 'main' (consider renaming '/home/an/tra-don/lessons/0-2-circle/main.py' if it has the same name as a library you intended to import)"
   ]
  },
  "0-2-hai-lan": {
-  "bam": "49e182416a9010",
+  "bam": "6d0c386604ab0d",
   "ra": [
    "$ uv run routes.py\nGET    /parcels/parcels/{code}",
    "$ uv run routes.py\nGET    /parcels/parcels/{code}"
   ]
  },
  "0-2-bien": {
-  "bam": "d2cd44d2e5a457",
+  "bam": "5b720f26751632",
   "ra": [
    "$ uv run look.py\nSHOW_DOCS: True | the variable: None | bool: False\n$ SHOW_DOCS=0 uv run look.py\nSHOW_DOCS: False | the variable: '0' | bool: True",
    "$ uv run look.py\nSHOW_DOCS: True | the variable: None | bool: False\n$ SHOW_DOCS=0 uv run look.py\nSHOW_DOCS: False | the variable: '0' | bool: True"
   ]
  },
  "0-2-lab": {
-  "bam": "0dd69fa8a983c8",
+  "bam": "3f76159b7dca45",
   "ra": [
-   "$ uv run python -c \"from price import fee; print(fee(2.5), fee(0.9))\"\n21000 15000\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run guard.py\n4 routes, all known\n$ uv run try_debug.py; echo \"exit code $?\"\nNEW  GET    /debug/people\nexit code 1",
-   "$ uv run python -c \"from price import fee; print(fee(2.5), fee(0.9))\"\n21000 15000\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run guard.py\n4 routes, all known\n$ uv run try_debug.py; echo \"exit code $?\"\nNEW  GET    /debug/people\nexit code 1"
+   "$ uv run python -c \"from price import fee; print(fee(2.5), fee(0.9))\"\n21000 15000\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run guard.py\n4 routes, all known\n$ uv run try_debug.py; echo \"exit code $?\"\nNEW  GET    /debug/people\nexit code 1\n$ uv run hidden.py\nbefore: []\nafter:  ['/debug/people']",
+   "$ uv run python -c \"from price import fee; print(fee(2.5), fee(0.9))\"\n21000 15000\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run guard.py\n4 routes, all known\n$ uv run try_debug.py; echo \"exit code $?\"\nNEW  GET    /debug/people\nexit code 1\n$ uv run hidden.py\nbefore: []\nafter:  ['/debug/people']"
   ]
  },
  "1-1-loc": {
-  "bam": "4570158f4c2c91",
+  "bam": "8dfaec5fcac73d",
   "ra": [
    "$ uv run ask.py /parcels depot==HUE status==waiting\n200 OK\n{\n  \"found\": 2,\n  \"codes\": [\n    \"SM-2016\",\n    \"SM-2086\"\n  ]\n}\n$ uv run ask.py /parcels limit==3\n200 OK\n{\n  \"found\": 120,\n  \"codes\": [\n    \"SM-2001\",\n    \"SM-2002\",\n    \"SM-2003\"\n  ]\n}\n$ uv run ask.py /parcels depot==DN limit==1000\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"enum\",\n      \"loc\": [\n        \"query\",\n        \"depot\"\n      ],\n      \"msg\": \"Input should be 'HN', 'HUE' or 'SG'\",\n      \"input\": \"DN\",\n      \"ctx\": {\n        \"expected\": \"'HN', 'HUE' or 'SG'\"\n      }\n    },\n    {\n      \"type\": \"less_than_equal\",\n      \"loc\": [\n        \"query\",\n        \"limit\"\n      ],\n      \"msg\": \"Input should be less than or equal to 50\",\n      \"input\": \"1000\",\n      \"ctx\": {\n        \"le\": 50\n      }\n    }\n  ]\n}\n$ uv run ask.py /parcels/SM-9999\n404 Not Found\n{\n  \"detail\": \"no parcel SM-9999\"\n}\n$ uv run ask.py /parcels/2001\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"string_pattern_mismatch\",\n      \"loc\": [\n        \"path\",\n        \"code\"\n      ],\n      \"msg\": \"String should match pattern '^SM-[0-9]{4}$'\",\n      \"input\": \"2001\",\n      \"ctx\": {\n        \"pattern\": \"^SM-[0-9]{4}$\"\n      }\n    }\n  ]\n}",
    "$ uv run ask.py /parcels depot==HUE status==waiting\n200 OK\n{\n  \"found\": 2,\n  \"codes\": [\n    \"SM-2016\",\n    \"SM-2086\"\n  ]\n}\n$ uv run ask.py /parcels limit==3\n200 OK\n{\n  \"found\": 120,\n  \"codes\": [\n    \"SM-2001\",\n    \"SM-2002\",\n    \"SM-2003\"\n  ]\n}\n$ uv run ask.py /parcels depot==DN limit==1000\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"enum\",\n      \"loc\": [\n        \"query\",\n        \"depot\"\n      ],\n      \"msg\": \"Input should be 'HN', 'HUE' or 'SG'\",\n      \"input\": \"DN\",\n      \"ctx\": {\n        \"expected\": \"'HN', 'HUE' or 'SG'\"\n      }\n    },\n    {\n      \"type\": \"less_than_equal\",\n      \"loc\": [\n        \"query\",\n        \"limit\"\n      ],\n      \"msg\": \"Input should be less than or equal to 50\",\n      \"input\": \"1000\",\n      \"ctx\": {\n        \"le\": 50\n      }\n    }\n  ]\n}\n$ uv run ask.py /parcels/SM-9999\n404 Not Found\n{\n  \"detail\": \"no parcel SM-9999\"\n}\n$ uv run ask.py /parcels/2001\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"string_pattern_mismatch\",\n      \"loc\": [\n        \"path\",\n        \"code\"\n      ],\n      \"msg\": \"String should match pattern '^SM-[0-9]{4}$'\",\n      \"input\": \"2001\",\n      \"ctx\": {\n        \"pattern\": \"^SM-[0-9]{4}$\"\n      }\n    }\n  ]\n}"
   ]
  },
  "1-1-doi": {
-  "bam": "55e161357ffef1",
+  "bam": "e0934cc5223dcf",
   "ra": [
    "$ uv run try_values.py\nnumber=5.0                  200  ['5', 'False', 'None', '[]']\nnumber=5.5                  422  Input should be a valid integer, unable to parse string as an integer\nnumber=1_000                200  ['1000', 'False', 'None', '[]']\nurgent=yes                  200  ['0', 'True', 'None', '[]']\nurgent=2                    422  Input should be a valid boolean, unable to interpret input\nday=2026-12-24              200  ['0', 'False', 'datetime.date(2026, 12, 24)', '[]']\nday=24/12/2026              422  Input should be a valid date or datetime, invalid character in year\nstatus=waiting&status=lost  200  ['0', 'False', 'None', \"['waiting', 'lost']\"]\nstatus=waiting,lost         200  ['0', 'False', 'None', \"['waiting,lost']\"]\nnumber=                     422  Input should be a valid integer, unable to parse string as an integer",
    "$ uv run try_values.py\nnumber=5.0                  200  ['5', 'False', 'None', '[]']\nnumber=5.5                  422  Input should be a valid integer, unable to parse string as an integer\nnumber=1_000                200  ['1000', 'False', 'None', '[]']\nurgent=yes                  200  ['0', 'True', 'None', '[]']\nurgent=2                    422  Input should be a valid boolean, unable to interpret input\nday=2026-12-24              200  ['0', 'False', 'datetime.date(2026, 12, 24)', '[]']\nday=24/12/2026              422  Input should be a valid date or datetime, invalid character in year\nstatus=waiting&status=lost  200  ['0', 'False', 'None', \"['waiting', 'lost']\"]\nstatus=waiting,lost         200  ['0', 'False', 'None', \"['waiting,lost']\"]\nnumber=                     422  Input should be a valid integer, unable to parse string as an integer"
   ]
  },
  "1-1-thu-tu": {
-  "bam": "316c120815dc5d",
+  "bam": "52711385181795",
   "ra": [
    "$ uv run ask.py /parcels/late\n200 OK\n{\n  \"you asked for the parcel\": \"late\"\n}",
    "$ uv run ask.py /parcels/late\n200 OK\n{\n  \"you asked for the parcel\": \"late\"\n}"
   ]
  },
  "1-1-bay": {
-  "bam": "a54a2e5aa692fc",
+  "bam": "d910dd7ab78652",
   "ra": [
    "$ uv run ask.py /count depot==HUE\n200 OK\n21\n$ uv run ask.py /count depott==HUE\n200 OK\n120\n$ uv run ask.py /count-strange\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"query\",\n        \"depot\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": null\n    }\n  ]\n}",
    "$ uv run ask.py /count depot==HUE\n200 OK\n21\n$ uv run ask.py /count depott==HUE\n200 OK\n120\n$ uv run ask.py /count-strange\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"query\",\n        \"depot\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": null\n    }\n  ]\n}"
   ]
  },
  "1-1-lab": {
-  "bam": "808c57703e5e2b",
+  "bam": "fc4fea8f8b099d",
   "ra": [
    "$ uv run ask.py /drivers/D01/parcels\n200 OK\n{\n  \"driver\": \"D01\",\n  \"found\": 14,\n  \"codes\": [\n    \"SM-2008\",\n    \"SM-2017\",\n    \"SM-2020\",\n    \"SM-2049\",\n    \"SM-2054\"\n  ]\n}\n$ uv run ask.py /drivers/D01/parcels status==lost status==returned newest==yes\n200 OK\n{\n  \"driver\": \"D01\",\n  \"found\": 1,\n  \"codes\": [\n    \"SM-2101\"\n  ]\n}\n$ uv run ask.py /drivers/D77/parcels\n200 OK\n{\n  \"driver\": \"D77\",\n  \"found\": 0,\n  \"codes\": []\n}\n$ uv run ask.py /drivers/busiest\n200 OK\n{\n  \"driver\": \"D04\",\n  \"on_truck\": 5\n}\n$ uv run ask.py /drivers/D01/parcels limit==0\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"greater_than_equal\",\n      \"loc\": [\n        \"query\",\n        \"limit\"\n      ],\n      \"msg\": \"Input should be greater than or equal to 1\",\n      \"input\": \"0\",\n      \"ctx\": {\n        \"ge\": 1\n      }\n    }\n  ]\n}\n$ uv run ask.py /drivers/1/parcels\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"string_pattern_mismatch\",\n      \"loc\": [\n        \"path\",\n        \"driver\"\n      ],\n      \"msg\": \"String should match pattern '^D[0-9]{2}$'\",\n      \"input\": \"1\",\n      \"ctx\": {\n        \"pattern\": \"^D[0-9]{2}$\"\n      }\n    }\n  ]\n}",
    "$ uv run ask.py /drivers/D01/parcels\n200 OK\n{\n  \"driver\": \"D01\",\n  \"found\": 14,\n  \"codes\": [\n    \"SM-2008\",\n    \"SM-2017\",\n    \"SM-2020\",\n    \"SM-2049\",\n    \"SM-2054\"\n  ]\n}\n$ uv run ask.py /drivers/D01/parcels status==lost status==returned newest==yes\n200 OK\n{\n  \"driver\": \"D01\",\n  \"found\": 1,\n  \"codes\": [\n    \"SM-2101\"\n  ]\n}\n$ uv run ask.py /drivers/D77/parcels\n200 OK\n{\n  \"driver\": \"D77\",\n  \"found\": 0,\n  \"codes\": []\n}\n$ uv run ask.py /drivers/busiest\n200 OK\n{\n  \"driver\": \"D04\",\n  \"on_truck\": 5\n}\n$ uv run ask.py /drivers/D01/parcels limit==0\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"greater_than_equal\",\n      \"loc\": [\n        \"query\",\n        \"limit\"\n      ],\n      \"msg\": \"Input should be greater than or equal to 1\",\n      \"input\": \"0\",\n      \"ctx\": {\n        \"ge\": 1\n      }\n    }\n  ]\n}\n$ uv run ask.py /drivers/1/parcels\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"string_pattern_mismatch\",\n      \"loc\": [\n        \"path\",\n        \"driver\"\n      ],\n      \"msg\": \"String should match pattern '^D[0-9]{2}$'\",\n      \"input\": \"1\",\n      \"ctx\": {\n        \"pattern\": \"^D[0-9]{2}$\"\n      }\n    }\n  ]\n}"
   ]
  },
  "1-2-don": {
-  "bam": "723093b6831f2a",
+  "bam": "fb67c59f76a899",
   "ra": [
    "$ uv run send_file.py good.json\n200\n{\n  \"to\": \"Lan, 12 phố Hoa Sữa, Cầu Giấy\",\n  \"fee\": 21000,\n  \"cod\": 0\n}\n$ uv run send_file.py bad.json\n422\n  body.receiver | String should have at least 1 character\n  body.address.district | Field required\n  body.weight_kg | Input should be a valid number, unable to parse string as a number\n  body.cod | Input should be greater than or equal to 0",
    "$ uv run send_file.py good.json\n200\n{\n  \"to\": \"Lan, 12 phố Hoa Sữa, Cầu Giấy\",\n  \"fee\": 21000,\n  \"cod\": 0\n}\n$ uv run send_file.py bad.json\n422\n  body.receiver | String should have at least 1 character\n  body.address.district | Field required\n  body.weight_kg | Input should be a valid number, unable to parse string as a number\n  body.cod | Input should be greater than or equal to 0"
   ]
  },
  "1-2-doi": {
-  "bam": "d03bd9888376fa",
+  "bam": "ac415e7b30b68c",
   "ra": [
    "$ uv run helpful.py\n{'weight_kg': '2.5'}                     receiver='Lan' weight_kg=2.5 cod=0\n{'weight_kg': '2,5'}                     REFUSED: Input should be a valid number, unable to parse string as a number\n{'weight_kg': True}                      receiver='Lan' weight_kg=1.0 cod=0\n{'cod': '7000'}                          receiver='Lan' weight_kg=1 cod=7000\n{'cod': 7000.0}                          receiver='Lan' weight_kg=1 cod=7000\n{'cod': 7000.5}                          REFUSED: Input should be a valid integer, got a number with a fractional part\n{'receiver': 84}                         REFUSED: Input should be a valid string\n{'receiver': '   '}                      receiver='   ' weight_kg=1 cod=0\n{'fee': 0, 'status': 'delivered'}        receiver='Lan' weight_kg=1 cod=0",
    "$ uv run helpful.py\n{'weight_kg': '2.5'}                     receiver='Lan' weight_kg=2.5 cod=0\n{'weight_kg': '2,5'}                     REFUSED: Input should be a valid number, unable to parse string as a number\n{'weight_kg': True}                      receiver='Lan' weight_kg=1.0 cod=0\n{'cod': '7000'}                          receiver='Lan' weight_kg=1 cod=7000\n{'cod': 7000.0}                          receiver='Lan' weight_kg=1 cod=7000\n{'cod': 7000.5}                          REFUSED: Input should be a valid integer, got a number with a fractional part\n{'receiver': 84}                         REFUSED: Input should be a valid string\n{'receiver': '   '}                      receiver='   ' weight_kg=1 cod=0\n{'fee': 0, 'status': 'delivered'}        receiver='Lan' weight_kg=1 cod=0"
   ]
  },
  "1-2-cam": {
-  "bam": "b962f921781e1e",
+  "bam": "ea4293f350240a",
   "ra": [
    "$ uv run ask.py POST /parcels receiver=Lan weight_kg:=2.5 fee:=0\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"extra_forbidden\",\n      \"loc\": [\n        \"body\",\n        \"fee\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\",\n      \"input\": 0\n    }\n  ]\n}\n$ uv run ask.py /parcels depott==HUE\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"extra_forbidden\",\n      \"loc\": [\n        \"query\",\n        \"depott\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\",\n      \"input\": \"HUE\"\n    }\n  ]\n}\n$ uv run ask.py /parcels depot==HUE limit==2\n200 OK\n{\n  \"found\": 21,\n  \"codes\": [\n    \"SM-2011\",\n    \"SM-2015\"\n  ]\n}",
    "$ uv run ask.py POST /parcels receiver=Lan weight_kg:=2.5 fee:=0\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"extra_forbidden\",\n      \"loc\": [\n        \"body\",\n        \"fee\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\",\n      \"input\": 0\n    }\n  ]\n}\n$ uv run ask.py /parcels depott==HUE\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"extra_forbidden\",\n      \"loc\": [\n        \"query\",\n        \"depott\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\",\n      \"input\": \"HUE\"\n    }\n  ]\n}\n$ uv run ask.py /parcels depot==HUE limit==2\n200 OK\n{\n  \"found\": 21,\n  \"codes\": [\n    \"SM-2011\",\n    \"SM-2015\"\n  ]\n}"
   ]
  },
  "1-2-hong": {
-  "bam": "892cf418b0d349",
+  "bam": "218072cc23e1e9",
   "ra": [
    "$ uv run broken.py\ncut off in the middle         422  JSON decode error\nempty                         422  Field required\na list                        422  Input should be a valid dictionary or object to extract fields from\nright, but called plain text  422  Input should be a valid dictionary or object to extract fields from\nthe same field twice          200  {'accepted': {'receiver': 'Lan', 'weight_kg': 9.0}}",
    "$ uv run broken.py\ncut off in the middle         422  JSON decode error\nempty                         422  Field required\na list                        422  Input should be a valid dictionary or object to extract fields from\nright, but called plain text  422  Input should be a valid dictionary or object to extract fields from\nthe same field twice          200  {'accepted': {'receiver': 'Lan', 'weight_kg': 9.0}}"
   ]
  },
  "1-2-lab": {
-  "bam": "a2169c6aefeeb6",
+  "bam": "311026c0f85112",
   "ra": [
    "$ uv run try_quotes.py\n200 {'fees': [15000, 34000], 'total': 49000}\n200 {'fees': [15000, 15000, 15000, 15000, 18000], 'total': 70200}\n422 [(['parcels', 1, 'weight_kg'], 'less_than_equal'), (['parcels', 1, 'fragile'], 'bool_parsing')]\n422 [(['parcels'], 'too_short')]\n422 [(['parcels', 0, 'fee'], 'extra_forbidden'), (['discount'], 'extra_forbidden')]",
    "$ uv run try_quotes.py\n200 {'fees': [15000, 34000], 'total': 49000}\n200 {'fees': [15000, 15000, 15000, 15000, 18000], 'total': 70200}\n422 [(['parcels', 1, 'weight_kg'], 'less_than_equal'), (['parcels', 1, 'fragile'], 'bool_parsing')]\n422 [(['parcels'], 'too_short')]\n422 [(['parcels', 0, 'fee'], 'extra_forbidden'), (['discount'], 'extra_forbidden')]"
   ]
  },
  "1-3-lot": {
-  "bam": "a55c9c19692b34",
+  "bam": "52f63100bd60b0",
   "ra": [
    "$ uv run count_notes.py\n120 parcels, 14 fields each, 16 notes\n  5 x Khách này hay đổi địa chỉ phút chót.\n  2 x Nhà có chó, gọi trước.\n  5 x Shop đang nợ cước tháng trước.\n  3 x Thu tiền trước khi đưa hàng.\n  1 x Đã khiếu nại hai lần trong tháng 11.",
    "$ uv run count_notes.py\n120 parcels, 14 fields each, 16 notes\n  5 x Khách này hay đổi địa chỉ phút chót.\n  2 x Nhà có chó, gọi trước.\n  5 x Shop đang nợ cước tháng trước.\n  3 x Thu tiền trước khi đưa hàng.\n  1 x Đã khiếu nại hai lần trong tháng 11."
   ]
  },
  "1-3-loc": {
-  "bam": "ae230d87f4b85a",
+  "bam": "6a5a8be0c9f0d4",
   "ra": [
    "$ uv run ask.py /parcels/SM-2001\n200 OK\n{\n  \"code\": \"SM-2001\",\n  \"receiver\": \"Phạm Minh Quân\",\n  \"district\": \"Tân Bình\",\n  \"weight_kg\": 2.5,\n  \"cod\": 250000,\n  \"status\": \"delivered\"\n}\n$ uv run ask.py /parcels limit==2 offset==118\n200 OK\n{\n  \"items\": [\n    {\n      \"code\": \"SM-2119\",\n      \"receiver\": \"Nguyễn Ngọc Bình\",\n      \"district\": \"Thủ Đức\",\n      \"weight_kg\": 0.4,\n      \"cod\": 250000,\n      \"status\": \"delivered\"\n    },\n    {\n      \"code\": \"SM-2120\",\n      \"receiver\": \"Nguyễn Quốc Dung\",\n      \"district\": \"Hương Thuỷ\",\n      \"weight_kg\": 1.2,\n      \"cod\": 0,\n      \"status\": \"delivered\"\n    }\n  ],\n  \"total\": 120,\n  \"limit\": 2,\n  \"offset\": 118\n}",
    "$ uv run ask.py /parcels/SM-2001\n200 OK\n{\n  \"code\": \"SM-2001\",\n  \"receiver\": \"Phạm Minh Quân\",\n  \"district\": \"Tân Bình\",\n  \"weight_kg\": 2.5,\n  \"cod\": 250000,\n  \"status\": \"delivered\"\n}\n$ uv run ask.py /parcels limit==2 offset==118\n200 OK\n{\n  \"items\": [\n    {\n      \"code\": \"SM-2119\",\n      \"receiver\": \"Nguyễn Ngọc Bình\",\n      \"district\": \"Thủ Đức\",\n      \"weight_kg\": 0.4,\n      \"cod\": 250000,\n      \"status\": \"delivered\"\n    },\n    {\n      \"code\": \"SM-2120\",\n      \"receiver\": \"Nguyễn Quốc Dung\",\n      \"district\": \"Hương Thuỷ\",\n      \"weight_kg\": 1.2,\n      \"cod\": 0,\n      \"status\": \"delivered\"\n    }\n  ],\n  \"total\": 120,\n  \"limit\": 2,\n  \"offset\": 118\n}"
   ]
  },
  "1-3-cot-moi": {
-  "bam": "9f011cf8bdfa9b",
+  "bam": "3968158465303b",
   "ra": [
    "$ uv run next_month.py\ntaken out: {'profit'}\nthe model: {'code': 'SM-2001', 'status': 'delivered'}",
    "$ uv run next_month.py\ntaken out: {'profit'}\nthe model: {'code': 'SM-2001', 'status': 'delivered'}"
   ]
  },
  "1-3-hong": {
-  "bam": "b7d0b71f2a392e",
+  "bam": "6ac10c888f42a5",
   "ra": [
    "$ uv run ask.py /parcels/SM-2002\n500 Internal Server Error\n{\n  \"detail\": \"something is wrong on our side\"\n}\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\nOUR DATA: /parcels/SM-2002 ('response', 'status')\nINFO:     127.0.0.1:… - \"GET /parcels/SM-2002 HTTP/1.1\" 500 Internal Server Error",
    "$ uv run ask.py /parcels/SM-2002\n500 Internal Server Error\n{\n  \"detail\": \"something is wrong on our side\"\n}\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\nOUR DATA: /parcels/SM-2002 ('response', 'status')\nINFO:     127.0.0.1:… - \"GET /parcels/SM-2002 HTTP/1.1\" 500 Internal Server Error"
   ]
  },
  "1-3-lab": {
-  "bam": "860d04cd4d4447",
+  "bam": "4c2dece20f062b",
   "ra": [
    "$ uv run ask.py /depots/HUE/board\n200 OK\n{\n  \"items\": [\n    {\n      \"code\": \"SM-2016\",\n      \"district\": \"Hương Thuỷ\",\n      \"status\": \"waiting\",\n      \"late\": true\n    },\n    {\n      \"code\": \"SM-2018\",\n      \"district\": \"Thuận Hoá\",\n      \"status\": \"on_truck\",\n      \"late\": true\n    },\n    {\n      \"code\": \"SM-2062\",\n      \"district\": \"Hương Thuỷ\",\n      \"status\": \"on_truck\",\n      \"late\": false\n    }\n  ],\n  \"total\": 5,\n  \"limit\": 3,\n  \"offset\": 0\n}\n$ uv run ask.py /depots/HUE/board limit==1 offset==99\n200 OK\n{\n  \"items\": [],\n  \"total\": 5,\n  \"limit\": 1,\n  \"offset\": 99\n}\n$ uv run check_answers.py\nno form for the answer: GET /hello",
    "$ uv run ask.py /depots/HUE/board\n200 OK\n{\n  \"items\": [\n    {\n      \"code\": \"SM-2016\",\n      \"district\": \"Hương Thuỷ\",\n      \"status\": \"waiting\",\n      \"late\": true\n    },\n    {\n      \"code\": \"SM-2018\",\n      \"district\": \"Thuận Hoá\",\n      \"status\": \"on_truck\",\n      \"late\": true\n    },\n    {\n      \"code\": \"SM-2062\",\n      \"district\": \"Hương Thuỷ\",\n      \"status\": \"on_truck\",\n      \"late\": false\n    }\n  ],\n  \"total\": 5,\n  \"limit\": 3,\n  \"offset\": 0\n}\n$ uv run ask.py /depots/HUE/board limit==1 offset==99\n200 OK\n{\n  \"items\": [],\n  \"total\": 5,\n  \"limit\": 1,\n  \"offset\": 99\n}\n$ uv run check_answers.py\nno form for the answer: GET /hello"
   ]
  },
  "1-4-ma": {
-  "bam": "ae1c062d92c4c5",
+  "bam": "bc087a9f1fa712",
   "ra": [
    "$ uv run ask.py POST /parcels receiver=Lan weight_kg:=2.5\n201 Created\nlocation: /parcels/SM-2121\n{\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"code\": \"SM-2121\",\n  \"status\": \"waiting\"\n}\n$ uv run ask.py DELETE /parcels/SM-2121\n204 No Content\n$ uv run ask.py DELETE /parcels/SM-2001\n409 Conflict\n{\n  \"detail\": \"SM-2001 is delivered, too late to cancel\"\n}\n$ uv run ask.py DELETE /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}",
    "$ uv run ask.py POST /parcels receiver=Lan weight_kg:=2.5\n201 Created\nlocation: /parcels/SM-2121\n{\n  \"receiver\": \"Lan\",\n  \"weight_kg\": 2.5,\n  \"code\": \"SM-2121\",\n  \"status\": \"waiting\"\n}\n$ uv run ask.py DELETE /parcels/SM-2121\n204 No Content\n$ uv run ask.py DELETE /parcels/SM-2001\n409 Conflict\n{\n  \"detail\": \"SM-2001 is delivered, too late to cancel\"\n}\n$ uv run ask.py DELETE /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}"
   ]
  },
  "1-4-200": {
-  "bam": "36ff9433f537ae",
+  "bam": "8ff5ab16cc6e83",
   "ra": [
    "$ uv run ask.py /returned\n200 OK\n{\n  \"status_code\": 404,\n  \"detail\": \"no parcel SM-1\",\n  \"headers\": null\n}\n$ uv run ask.py /from-flask\n200 OK\n[\n  {\n    \"error\": \"no parcel SM-1\"\n  },\n  404\n]",
    "$ uv run ask.py /returned\n200 OK\n{\n  \"status_code\": 404,\n  \"detail\": \"no parcel SM-1\",\n  \"headers\": null\n}\n$ uv run ask.py /from-flask\n200 OK\n[\n  {\n    \"error\": \"no parcel SM-1\"\n  },\n  404\n]"
   ]
  },
  "1-4-mot-dang": {
-  "bam": "e37b30633f7fca",
+  "bam": "3cd0479ad424f1",
   "ra": [
    "$ uv run ask.py POST /parcels receiver=Lan weight_kg:=2.5\n409 Conflict\n{\n  \"title\": \"Conflict\",\n  \"status\": 409,\n  \"detail\": \"the depot is full\"\n}\n$ uv run ask.py POST /parcels weight_kg=heavy\n422 Unprocessable Content\n{\n  \"title\": \"Unprocessable Content\",\n  \"status\": 422,\n  \"detail\": \"some values do not fit\",\n  \"errors\": [\n    {\n      \"field\": \"receiver\",\n      \"message\": \"Field required\"\n    },\n    {\n      \"field\": \"weight_kg\",\n      \"message\": \"Input should be a valid number, unable to parse string as a number\"\n    }\n  ]\n}\n$ uv run ask.py /nothing-here\n404 Not Found\n{\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py -v DELETE /parcels\n405 Method Not Allowed\ndate: Thu, 24 Dec 2026 02:00:00 GMT\nserver: uvicorn\nallow: POST\ncontent-length: 73\ncontent-type: application/problem+json\n{\n  \"title\": \"Method Not Allowed\",\n  \"status\": 405,\n  \"detail\": \"Method Not Allowed\"\n}",
    "$ uv run ask.py POST /parcels receiver=Lan weight_kg:=2.5\n409 Conflict\n{\n  \"title\": \"Conflict\",\n  \"status\": 409,\n  \"detail\": \"the depot is full\"\n}\n$ uv run ask.py POST /parcels weight_kg=heavy\n422 Unprocessable Content\n{\n  \"title\": \"Unprocessable Content\",\n  \"status\": 422,\n  \"detail\": \"some values do not fit\",\n  \"errors\": [\n    {\n      \"field\": \"receiver\",\n      \"message\": \"Field required\"\n    },\n    {\n      \"field\": \"weight_kg\",\n      \"message\": \"Input should be a valid number, unable to parse string as a number\"\n    }\n  ]\n}\n$ uv run ask.py /nothing-here\n404 Not Found\n{\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py -v DELETE /parcels\n405 Method Not Allowed\ndate: Thu, 24 Dec 2026 02:00:00 GMT\nserver: uvicorn\nallow: POST\ncontent-length: 73\ncontent-type: application/problem+json\n{\n  \"title\": \"Method Not Allowed\",\n  \"status\": 405,\n  \"detail\": \"Method Not Allowed\"\n}"
   ]
  },
  "1-4-1e999": {
-  "bam": "1ae78320dd01d7",
+  "bam": "8308e0526efa3e",
   "ra": [
    "$ uv run ask.py POST /login email=lan@tradon.example password=meo-luoi\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"string_too_short\",\n      \"loc\": [\n        \"body\",\n        \"password\"\n      ],\n      \"msg\": \"String should have at least 12 characters\",\n      \"input\": \"meo-luoi\",\n      \"ctx\": {\n        \"min_length\": 12\n      }\n    }\n  ]\n}\n$ uv run ask.py POST /weigh weight_kg:=31\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"less_than_equal\",\n      \"loc\": [\n        \"body\",\n        \"weight_kg\"\n      ],\n      \"msg\": \"Input should be less than or equal to 30\",\n      \"input\": 31,\n      \"ctx\": {\n        \"le\": 30.0\n      }\n    }\n  ]\n}\n$ uv run infinity.py\n{\"weight_kg\": 1e3} 422 {\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"weight_k\n{\"weight_kg\": 1e999} 500 Internal Server Error",
    "$ uv run ask.py POST /login email=lan@tradon.example password=meo-luoi\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"string_too_short\",\n      \"loc\": [\n        \"body\",\n        \"password\"\n      ],\n      \"msg\": \"String should have at least 12 characters\",\n      \"input\": \"meo-luoi\",\n      \"ctx\": {\n        \"min_length\": 12\n      }\n    }\n  ]\n}\n$ uv run ask.py POST /weigh weight_kg:=31\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"less_than_equal\",\n      \"loc\": [\n        \"body\",\n        \"weight_kg\"\n      ],\n      \"msg\": \"Input should be less than or equal to 30\",\n      \"input\": 31,\n      \"ctx\": {\n        \"le\": 30.0\n      }\n    }\n  ]\n}\n$ uv run infinity.py\n{\"weight_kg\": 1e3} 422 {\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"weight_k\n{\"weight_kg\": 1e999} 500 Internal Server Error"
   ]
  },
  "1-4-lab": {
-  "bam": "71c099ef1890ce",
+  "bam": "fba94c60843cf8",
   "ra": [
    "$ uv run knock.py\n409 POST /parcels/SM-2001/status | SM-2001 is delivered, cannot become waiting\n409 POST /parcels/SM-2011/status | SM-2011 is delivered, cannot become lost\n422 POST /parcels/SM-2001/status | some values do not fit\n422 POST /parcels/SM-2001/status | some values do not fit\n422 POST /parcels/SM-2001/status | some values do not fit\n404 POST /parcels/SM-1/status | no parcel SM-1\n404 GET /nothing-here | Not Found\n405 DELETE /boom | Method Not Allowed\n500 GET /boom | something is wrong on our side",
    "$ uv run knock.py\n409 POST /parcels/SM-2001/status | SM-2001 is delivered, cannot become waiting\n409 POST /parcels/SM-2011/status | SM-2011 is delivered, cannot become lost\n422 POST /parcels/SM-2001/status | some values do not fit\n422 POST /parcels/SM-2001/status | some values do not fit\n422 POST /parcels/SM-2001/status | some values do not fit\n404 POST /parcels/SM-1/status | no parcel SM-1\n404 GET /nothing-here | Not Found\n405 DELETE /boom | Method Not Allowed\n500 GET /boom | something is wrong on our side"
   ]
  },
  "1-5-doc": {
-  "bam": "170b6002787e1f",
+  "bam": "dc14dfd50cfcf1",
   "ra": [
    "$ uv run read_paper.py\n/parcels/{code} | quiet | Quiet\n    200 Successful Response\n    422 Validation Error\n/v1/parcels/{code} | get_parcel | One parcel by its code\n    200 Successful Response\n    404 There is no such parcel\n    422 Validation Error\ncode {\"type\": \"string\", \"title\": \"Code\", \"examples\": [\"SM-2001\"]}\nstatus {\"type\": \"string\", \"enum\": [\"waiting\", \"on_truck\", \"delivered\", \"returned\", \"lost\"], \"title\": \"Status\"}\ncod {\"type\": \"integer\", \"title\": \"Cod\", \"description\": \"đồng to collect at the door\"}\nrequired: ['code', 'status', 'cod']",
    "$ uv run read_paper.py\n/parcels/{code} | quiet | Quiet\n    200 Successful Response\n    422 Validation Error\n/v1/parcels/{code} | get_parcel | One parcel by its code\n    200 Successful Response\n    404 There is no such parcel\n    422 Validation Error\ncode {\"type\": \"string\", \"title\": \"Code\", \"examples\": [\"SM-2001\"]}\nstatus {\"type\": \"string\", \"enum\": [\"waiting\", \"on_truck\", \"delivered\", \"returned\", \"lost\"], \"title\": \"Status\"}\ncod {\"type\": \"integer\", \"title\": \"Cod\", \"description\": \"đồng to collect at the door\"}\nrequired: ['code', 'status', 'cod']"
   ]
  },
  "1-5-so": {
-  "bam": "03367ea995b2c4",
+  "bam": "c951e5b2716c53",
   "ra": [
    "$ uv run compare.py\nBREAKS: NewParcel.phone is demanded now\nBREAKS: PublicParcel.cod is gone",
    "$ uv run compare.py\nBREAKS: NewParcel.phone is demanded now\nBREAKS: PublicParcel.cod is gone"
   ]
  },
  "1-5-hai": {
-  "bam": "8f1d666c226baf",
+  "bam": "1c62cb0fea6ac9",
   "ra": [
    "$ uv run ask.py -v /v1/parcels/SM-2001\n200 OK\ndate: Thu, 24 Dec 2026 02:00:00 GMT\nserver: uvicorn\ncontent-length: 31\ncontent-type: application/json\nlink: </v2/parcels/SM-2001>; rel=\"successor-version\"\n{\n  \"code\": \"SM-2001\",\n  \"cod\": 250000\n}\n$ uv run ask.py /v2/parcels/SM-2001\n200 OK\n{\n  \"code\": \"SM-2001\",\n  \"cash_on_delivery\": {\n    \"amount\": 250000,\n    \"currency\": \"VND\"\n  }\n}",
    "$ uv run ask.py -v /v1/parcels/SM-2001\n200 OK\ndate: Thu, 24 Dec 2026 02:00:00 GMT\nserver: uvicorn\ncontent-length: 31\ncontent-type: application/json\nlink: </v2/parcels/SM-2001>; rel=\"successor-version\"\n{\n  \"code\": \"SM-2001\",\n  \"cod\": 250000\n}\n$ uv run ask.py /v2/parcels/SM-2001\n200 OK\n{\n  \"code\": \"SM-2001\",\n  \"cash_on_delivery\": {\n    \"amount\": 250000,\n    \"currency\": \"VND\"\n  }\n}"
   ]
  },
  "1-5-ts": {
-  "bam": "82d5afa8dc89cb",
+  "bam": "c35306a1808d08",
   "ra": [
    "$ uv run save_paper.py\n$ npx --yes openapi-typescript@7.13.0 openapi.json -o api.d.ts\n✨ openapi-typescript 7.13.0\n🚀 openapi.json → api.d.ts [… ms]\n$ uv run show.py\n        PublicParcel: {\n            /** Code */\n            code: string;\n            /**\n             * Status\n             * @enum {string}\n             */\n            status: \"waiting\" | \"on_truck\" | \"delivered\" | \"returned\" | \"lost\";\n            /** Cash */\n            cash: number;\n        };\n$ npx --yes -p typescript@5.9.3 tsc --noEmit --strict page.ts\npage.ts(5,54): error TS2551: Property 'cod' does not exist on type '{ code: string; status: \"waiting\" | \"on_truck\" | \"delivered\" | \"returned\" | \"lost\"; cash: number; }'. Did you mean 'code'?",
    "$ uv run save_paper.py\n$ npx --yes openapi-typescript@7.13.0 openapi.json -o api.d.ts\n✨ openapi-typescript 7.13.0\n🚀 openapi.json → api.d.ts [… ms]\n$ uv run show.py\n        PublicParcel: {\n            /** Code */\n            code: string;\n            /**\n             * Status\n             * @enum {string}\n             */\n            status: \"waiting\" | \"on_truck\" | \"delivered\" | \"returned\" | \"lost\";\n            /** Cash */\n            cash: number;\n        };\n$ npx --yes -p typescript@5.9.3 tsc --noEmit --strict page.ts\npage.ts(5,54): error TS2551: Property 'cod' does not exist on type '{ code: string; status: \"waiting\" | \"on_truck\" | \"delivered\" | \"returned\" | \"lost\"; cash: number; }'. Did you mean 'code'?"
   ]
  },
  "1-5-lab": {
-  "bam": "df48a7d103c714",
+  "bam": "b633f62cdb817d",
   "ra": [
    "$ uv run try_compare.py\nnothing                fine\na new one, optional    fine\na new one, required    ['GET /parcels ?shop is demanded now']\nlimit required         ['GET /parcels ?limit is demanded now']\nHuế closed             ['GET /parcels ?depot refuses HUE']\nĐà Nẵng opened         fine\nq with two words       ['GET /parcels ?q takes only certain words now']",
    "$ uv run try_compare.py\nnothing                fine\na new one, optional    fine\na new one, required    ['GET /parcels ?shop is demanded now']\nlimit required         ['GET /parcels ?limit is demanded now']\nHuế closed             ['GET /parcels ?depot refuses HUE']\nĐà Nẵng opened         fine\nq with two words       ['GET /parcels ?q takes only certain words now']"
   ]
  },
  "1-6-do": {
-  "bam": "2a4b34cd92430b",
+  "bam": "8bb358e98f38ea",
   "ra": [
-   "$ uv run many.py /wrong /plain /awaited\n/wrong              100 requests   10.45 s  {200: 100}\n/plain              100 requests    0.34 s  {200: 100}\n/awaited            100 requests    0.14 s  {200: 100}",
-   "$ uv run many.py /wrong /plain /awaited\n/wrong              100 requests   10.45 s  {200: 100}\n/plain              100 requests    0.34 s  {200: 100}\n/awaited            100 requests    0.14 s  {200: 100}"
+   "$ uv run many.py /wrong /plain /awaited\n/wrong              100 requests   10.85 s  {200: 100}\n/plain              100 requests    0.37 s  {200: 100}\n/awaited            100 requests    0.18 s  {200: 100}",
+   "$ uv run many.py /wrong /plain /awaited\n/wrong              100 requests   10.85 s  {200: 100}\n/plain              100 requests    0.37 s  {200: 100}\n/awaited            100 requests    0.18 s  {200: 100}"
   ]
  },
  "1-6-ben-canh": {
-  "bam": "03c126901bf145",
+  "bam": "73efb7b181fb45",
   "ra": [
-   "$ uv run suspect.py /wrong /plain /awaited /compute-async /compute-def\n/wrong          1:  0.11 s   20:  2.09 s   /health beside it:  2.07 s\n/plain          1:  0.11 s   20:  0.11 s   /health beside it:  0.00 s\n/awaited        1:  0.10 s   20:  0.10 s   /health beside it:  0.00 s\n/compute-async  1:  0.09 s   20:  1.86 s   /health beside it:  1.84 s\n/compute-def    1:  0.09 s   20:  1.95 s   /health beside it:  1.09 s",
-   "$ uv run suspect.py /wrong /plain /awaited /compute-async /compute-def\n/wrong          1:  0.11 s   20:  2.09 s   /health beside it:  2.07 s\n/plain          1:  0.11 s   20:  0.11 s   /health beside it:  0.00 s\n/awaited        1:  0.10 s   20:  0.10 s   /health beside it:  0.00 s\n/compute-async  1:  0.09 s   20:  1.86 s   /health beside it:  1.84 s\n/compute-def    1:  0.09 s   20:  1.95 s   /health beside it:  1.09 s"
+   "$ uv run suspect.py /wrong /plain /awaited /compute-async /compute-def\n/wrong          1:  0.10 s   20:  2.09 s   /health beside it:  2.07 s\n/plain          1:  0.12 s   20:  0.11 s   /health beside it:  0.00 s\n/awaited        1:  0.10 s   20:  0.11 s   /health beside it:  0.00 s\n/compute-async  1:  0.16 s   20:  2.29 s   /health beside it:  2.29 s\n/compute-def    1:  0.16 s   20:  2.15 s   /health beside it:  0.55 s",
+   "$ uv run suspect.py /wrong /plain /awaited /compute-async /compute-def\n/wrong          1:  0.10 s   20:  2.09 s   /health beside it:  2.07 s\n/plain          1:  0.12 s   20:  0.11 s   /health beside it:  0.00 s\n/awaited        1:  0.10 s   20:  0.11 s   /health beside it:  0.00 s\n/compute-async  1:  0.16 s   20:  2.29 s   /health beside it:  2.29 s\n/compute-def    1:  0.16 s   20:  2.15 s   /health beside it:  0.55 s"
   ]
  },
  "1-6-lab": {
-  "bam": "f54288d0baf7df",
+  "bam": "b7cc947fa9b743",
   "ra": [
    "$ uv run verdict.py /weigh /weigh-twice /both /count\n/weigh         blocks\n/weigh-twice   fine\n/both          blocks\n/count         fine",
    "$ uv run verdict.py /weigh /weigh-twice /both /count\n/weigh         blocks\n/weigh-twice   fine\n/both          blocks\n/count         fine"
   ]
  },
  "1-6-lab-sua": {
-  "bam": "aa7493a9ea4f4f",
+  "bam": "09da17dee536e3",
   "ra": [
    "$ uv run verdict.py /weigh /weigh-twice /both /count\n/weigh         fine\n/weigh-twice   fine\n/both          fine\n/count         fine",
    "$ uv run verdict.py /weigh /weigh-twice /both /count\n/weigh         fine\n/weigh-twice   fine\n/both          fine\n/count         fine"
   ]
  },
  "1-7-cham": {
-  "bam": "bd6d5e42c90847",
+  "bam": "5c4467b00030c9",
   "ra": [
-   "$ uv run check_lab1.py\n  5  list: 10 lines, nine fields, nothing more\n  5  list: filters, pages, order\n  5  list: refuses what makes no sense\n  5  one parcel with its events\n  5  new parcel: 201, location, fee\n  5  new parcel: refuses bad forms\n  5  cancel: gone, and stays gone\n  5  cancel: 409 when it is too late\n  5  every refusal has the same form\n  5  422 names the fields, quotes nothing\n  5  labels do not hold up the others\n  5  /openapi.json tells the truth\n60 of 60 points",
-   "$ uv run check_lab1.py\n  5  list: 10 lines, nine fields, nothing more\n  5  list: filters, pages, order\n  5  list: refuses what makes no sense\n  5  one parcel with its events\n  5  new parcel: 201, location, fee\n  5  new parcel: refuses bad forms\n  5  cancel: gone, and stays gone\n  5  cancel: 409 when it is too late\n  5  every refusal has the same form\n  5  422 names the fields, quotes nothing\n  5  labels do not hold up the others\n  5  /openapi.json tells the truth\n60 of 60 points"
+   "$ uv run check_lab1.py\n  5  list: 10 lines, nine fields, nothing more\n  5  list: filters, pages, order\n  5  list: refuses what makes no sense\n  5  one parcel with its events\n  5  new parcel: 201, location, fee\n  5  new parcel: both ends of every limit\n  5  new parcel: refuses unknown, missing, broken\n  5  cancel: gone, and stays gone\n  5  cancel: 409 when it is too late\n  5  every refusal has the same form\n  5  422 names the fields, quotes nothing\n  5  labels do not hold up the others\n  5  /openapi.json tells the truth\n65 of 65 points",
+   "$ uv run check_lab1.py\n  5  list: 10 lines, nine fields, nothing more\n  5  list: filters, pages, order\n  5  list: refuses what makes no sense\n  5  one parcel with its events\n  5  new parcel: 201, location, fee\n  5  new parcel: both ends of every limit\n  5  new parcel: refuses unknown, missing, broken\n  5  cancel: gone, and stays gone\n  5  cancel: 409 when it is too late\n  5  every refusal has the same form\n  5  422 names the fields, quotes nothing\n  5  labels do not hold up the others\n  5  /openapi.json tells the truth\n65 of 65 points"
   ]
  },
  "1-7-bat-dau": {
-  "bam": "dfadc028884f00",
+  "bam": "2fe2c213b320cb",
   "ra": [
-   "$ uv run check_lab1.py\n  0  list: 10 lines, nine fields, nothing more\n       GET /v1/parcels : 404, not 200\n  0  list: filters, pages, order\n       GET /v1/parcels {'depot': 'HUE', 'status': ['on_truck', 'returned', 'delivered'], 'limit': 7, 'offset': 0}: 404, not 200\n  0  list: refuses what makes no sense\n       GET /v1/parcels {'limit': 0}: 404, not 422\n  0  one parcel with its events\n       GET /v1/parcels/SM-2001 : 404, not 200\n  0  new parcel: 201, location, fee\n       POST /v1/parcels {'receiver': 'Lan', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'HN', 'weight_kg': 0.4}: 404, not 201\n  0  new parcel: refuses bad forms\n       GET /v1/parcels : 404, not 200\n  0  cancel: gone, and stays gone\n       GET /v1/parcels : 404, not 200\n  0  cancel: 409 when it is too late\n       DELETE /v1/parcels/SM-2001 : 404, not 409\n  0  every refusal has the same form\n       GET /v1/parcels/SM-0001 404: type 'application/json'\n  0  422 names the fields, quotes nothing\n       POST /v1/parcels {'receiver': '', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'meo-luoi', 'weight_kg': 'nang-lam'}: 404, not 422\n  0  labels do not hold up the others\n       GET /v1/parcels/SM-2001/label : 404, not 200\n  0  /openapi.json tells the truth\n       /openapi.json: GET /v1/parcels does not mention 200\n0 of 60 points",
-   "$ uv run check_lab1.py\n  0  list: 10 lines, nine fields, nothing more\n       GET /v1/parcels : 404, not 200\n  0  list: filters, pages, order\n       GET /v1/parcels {'depot': 'HUE', 'status': ['on_truck', 'returned', 'delivered'], 'limit': 7, 'offset': 0}: 404, not 200\n  0  list: refuses what makes no sense\n       GET /v1/parcels {'limit': 0}: 404, not 422\n  0  one parcel with its events\n       GET /v1/parcels/SM-2001 : 404, not 200\n  0  new parcel: 201, location, fee\n       POST /v1/parcels {'receiver': 'Lan', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'HN', 'weight_kg': 0.4}: 404, not 201\n  0  new parcel: refuses bad forms\n       GET /v1/parcels : 404, not 200\n  0  cancel: gone, and stays gone\n       GET /v1/parcels : 404, not 200\n  0  cancel: 409 when it is too late\n       DELETE /v1/parcels/SM-2001 : 404, not 409\n  0  every refusal has the same form\n       GET /v1/parcels/SM-0001 404: type 'application/json'\n  0  422 names the fields, quotes nothing\n       POST /v1/parcels {'receiver': '', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'meo-luoi', 'weight_kg': 'nang-lam'}: 404, not 422\n  0  labels do not hold up the others\n       GET /v1/parcels/SM-2001/label : 404, not 200\n  0  /openapi.json tells the truth\n       /openapi.json: GET /v1/parcels does not mention 200\n0 of 60 points"
+   "$ uv run check_lab1.py\n  0  list: 10 lines, nine fields, nothing more\n       GET /v1/parcels : 404, not 200\n  0  list: filters, pages, order\n       GET /v1/parcels {'depot': 'HUE', 'status': ['on_truck', 'returned', 'delivered'], 'limit': 7, 'offset': 0}: 404, not 200\n  0  list: refuses what makes no sense\n       GET /v1/parcels {'limit': 0}: 404, not 422\n  0  one parcel with its events\n       GET /v1/parcels/SM-2001 : 404, not 200\n  0  new parcel: 201, location, fee\n       POST /v1/parcels {'receiver': 'Lan', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'HN', 'weight_kg': 0.4}: 404, not 201\n  0  new parcel: both ends of every limit\n       POST /v1/parcels {'receiver': '0', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'HN', 'weight_kg': 2.5}: 404, not 201\n  0  new parcel: refuses unknown, missing, broken\n       GET /v1/parcels : 404, not 200\n  0  cancel: gone, and stays gone\n       GET /v1/parcels : 404, not 200\n  0  cancel: 409 when it is too late\n       DELETE /v1/parcels/SM-2001 : 404, not 409\n  0  every refusal has the same form\n       GET /v1/parcels/SM-0001 404: type 'application/json'\n  0  422 names the fields, quotes nothing\n       POST /v1/parcels {'receiver': '', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'meo-luoi', 'weight_kg': 'nang-lam'}: 404, not 422\n  0  labels do not hold up the others\n       the label of SM-2001\n  0  /openapi.json tells the truth\n       paper: GET /v1/parcels does not mention 200\n0 of 65 points",
+   "$ uv run check_lab1.py\n  0  list: 10 lines, nine fields, nothing more\n       GET /v1/parcels : 404, not 200\n  0  list: filters, pages, order\n       GET /v1/parcels {'depot': 'HUE', 'status': ['on_truck', 'returned', 'delivered'], 'limit': 7, 'offset': 0}: 404, not 200\n  0  list: refuses what makes no sense\n       GET /v1/parcels {'limit': 0}: 404, not 422\n  0  one parcel with its events\n       GET /v1/parcels/SM-2001 : 404, not 200\n  0  new parcel: 201, location, fee\n       POST /v1/parcels {'receiver': 'Lan', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'HN', 'weight_kg': 0.4}: 404, not 201\n  0  new parcel: both ends of every limit\n       POST /v1/parcels {'receiver': '0', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'HN', 'weight_kg': 2.5}: 404, not 201\n  0  new parcel: refuses unknown, missing, broken\n       GET /v1/parcels : 404, not 200\n  0  cancel: gone, and stays gone\n       GET /v1/parcels : 404, not 200\n  0  cancel: 409 when it is too late\n       DELETE /v1/parcels/SM-2001 : 404, not 409\n  0  every refusal has the same form\n       GET /v1/parcels/SM-0001 404: type 'application/json'\n  0  422 names the fields, quotes nothing\n       POST /v1/parcels {'receiver': '', 'phone': '0000 999000', 'address': '12 phố Hoa Sữa', 'district': 'Cầu Giấy', 'depot': 'meo-luoi', 'weight_kg': 'nang-lam'}: 404, not 422\n  0  labels do not hold up the others\n       the label of SM-2001\n  0  /openapi.json tells the truth\n       paper: GET /v1/parcels does not mention 200\n0 of 65 points"
   ]
  }
 }

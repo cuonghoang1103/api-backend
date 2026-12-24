@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá FastAPI Mục 0 và Chương 1 — làm theo trang thì không ra kết quả, và bộ chấm lab để lọt (FAPI2412)
+- **Triệu chứng:** người soát gõ đúng theo trang: 1.6 ra "tính nặng chẳng sao cả" (ngược điều bài dạy), 1.5 thiếu hai tệp nên không chạy được, 0.2 có ví dụ hỏng đè lên dự án đang tốt. Bộ chấm Lab 1 bắt 11/16 lỗi do người khác cài và trừ oan hai kiểu làm hợp đồng cho phép. `guard.py` hứa thấy mọi đường đang mở nhưng không thấy `include_in_schema=False`.
+- **Nguyên nhân:** khối chạy có tham số `an` (tệp ẩn) nên máy soạn chạy được thứ mà trang không hiện; mọi ví dụ dùng chung một thư mục; `suspect.py` không xem mã trạng thái; phép kiểm chỉ thử một đầu của mỗi giới hạn.
+- **Cách sửa:** bỏ hẳn `an`; `fresh.py` tạo thư mục riêng cho từng ví dụ; `_trang.py` làm theo đúng HTML của trang từ gói tải về, thiếu tệp là đỏ; bộ chấm đi từng câu hợp đồng, thêm 45 lỗi cài (112/112), hợp đồng nói rõ JSON hỏng là 422; thêm `hidden.py`; `ask.py` nói rõ khi máy chủ im lặng.
+- **Ảnh hưởng:** khoá chưa lên web.
+- **Bài học:** output chạy thật chưa đủ, phải chạy từ đúng những gì người học nhìn thấy. Lỗi tự cài không đo được bộ chấm; con số đáng ghi là lần đầu của người khác.
+
 ### 24/12/2026 — Code Lab — gợi ý hiện nguyên chữ `<code>` (GOIYMA2412)
 - **Triệu chứng:** khoảng 1.100 gợi ý ở tám bộ đề (Node.js, DSA, Python, PostgreSQL, RAG, FDE…) và 67 dòng ràng buộc in cả thẻ `<code>` ra màn hình.
 - **Nguyên nhân:** `ProblemCard.tsx` và `TrangBaiClient.tsx` in gợi ý như chữ thường, trong khi người soạn viết theo kiểu HTML như phần đề.

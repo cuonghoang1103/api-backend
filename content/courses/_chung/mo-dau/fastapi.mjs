@@ -19,7 +19,7 @@ export default {
         { k: 'Spring Boot / NestJS', v: 'Heavier, strongly structured frameworks with dependency injection. FastAPI also has DI (<code>Depends</code>), in a much smaller form.' },
       ],
       realWorld: [
-        { name: 'Netflix Dispatch', v: 'Netflix’s open-source incident-management tool is built with a FastAPI backend.', src: 'https://github.com/Netflix/dispatch' },
+        { name: 'Netflix Dispatch', v: 'Netflix’s open-source incident-management tool was built with a FastAPI backend. (Archived on GitHub, last change September 2025; still worth reading.)', src: 'https://github.com/Netflix/dispatch' },
         { name: 'vLLM', v: 'The popular open-source LLM serving engine exposes an OpenAI-compatible HTTP server written with FastAPI.', src: 'https://github.com/vllm-project/vllm' },
         { name: 'Microsoft, Uber', v: 'The FastAPI homepage quotes engineers from Microsoft and Uber (Ludwig) describing how they use it.', src: 'https://fastapi.tiangolo.com/' },
         { name: 'This website', v: 'cuongthai.com’s backend is Node.js + Express with validation added by hand. In this course you will put that style next to FastAPI’s, so you see two ways of solving the same problem.' },
@@ -57,7 +57,7 @@ export default {
         { k: 'Spring Boot / NestJS', v: 'Framework nặng hơn, cấu trúc chặt, có dependency injection. FastAPI cũng có DI (<code>Depends</code>) nhưng gọn hơn nhiều.' },
       ],
       realWorld: [
-        { name: 'Netflix Dispatch', v: 'Công cụ quản lý sự cố mã nguồn mở của Netflix có backend viết bằng FastAPI.', src: 'https://github.com/Netflix/dispatch' },
+        { name: 'Netflix Dispatch', v: 'Công cụ quản lý sự cố mã nguồn mở của Netflix có backend viết bằng FastAPI. (Kho đã đóng băng, lần sửa cuối tháng 9/2025; đọc mã thì vẫn đáng.)', src: 'https://github.com/Netflix/dispatch' },
         { name: 'vLLM', v: 'Engine phục vụ LLM mã nguồn mở rất phổ biến; server HTTP tương thích OpenAI của nó viết bằng FastAPI.', src: 'https://github.com/vllm-project/vllm' },
         { name: 'Microsoft, Uber', v: 'Trang chủ FastAPI trích lời kỹ sư Microsoft và Uber (Ludwig) kể họ dùng nó thế nào.', src: 'https://fastapi.tiangolo.com/' },
         { name: 'Chính trang web này', v: 'Backend của cuongthai.com là Node.js + Express, phần validate thêm bằng tay. Trong khoá, bạn sẽ đặt kiểu đó cạnh kiểu của FastAPI để thấy hai cách giải cùng một bài toán.' },
@@ -90,7 +90,7 @@ export default {
       lead: 'Part 1 explained what FastAPI is. This part starts with the bug it is designed to prevent, then gives you the prerequisites, the jobs, the course map, and a side-by-side with Node.js/Express if you already know it.',
       withoutIt: [
         { title: 'A wrong type that travels deep.', body: 'A mobile app sends <code>{"quantity": "two"}</code> instead of <code>2</code>. Without validation, the API passes it along; the price calculation multiplies a string, the database rejects the insert, or worse, a background worker crashes and retries forever. The real error appears three layers away from its cause, in a log nobody reads. With a Pydantic model, the request is rejected at the door with HTTP 422 and a message saying exactly which field is wrong.' },
-        { title: 'Docs that lie.', body: 'Hand-written API docs drift: the code changes, the wiki does not. Frontend developers code against the wiki and break. When the docs are generated from the same models that validate requests, they cannot drift.' },
+        { title: 'Docs that lie.', body: 'Hand-written API docs drift: the code changes, the wiki does not. Frontend developers code against the wiki and break. When the docs are generated from the same models that validate requests, the shapes cannot drift. (The errors that you raise yourself still have to be declared; Lesson 1.5.)' },
         { title: 'One slow call blocks everyone.', body: 'A synchronous endpoint waiting thirty seconds for an LLM holds one of a limited number of threads the whole time (40 by default); when they are used up, everybody else waits. Async endpoints and streaming (Chapter 7) keep the server responsive — as long as you do not call blocking code inside <code>async def</code>, a classic mistake covered in the course.' },
       ],
       whenNot: '<p>FastAPI is not the answer to everything. If you need a full website with server-rendered pages, an admin panel and an ORM out of the box, <strong>Django</strong> is often faster to ship. If your team’s backend is already Node.js, Java or C#, adding a Python service just for CRUD adds a second stack to maintain. FastAPI shines for <strong>API-first services</strong>, especially ones that sit next to Python libraries — ML models, RAG pipelines, data tools — where Python is required anyway.</p>',
@@ -133,7 +133,7 @@ export default {
       lead: 'Phần 1 giải thích FastAPI là gì. Phần này mở bằng đúng loại lỗi mà nó sinh ra để chặn, rồi đưa bạn kiến thức cần trước, công việc, bản đồ khoá, và đặt cạnh Node.js/Express nếu bạn đã biết.',
       withoutIt: [
         { title: 'Một giá trị sai kiểu đi sâu vào trong.', body: 'Ứng dụng điện thoại gửi <code>{"quantity": "two"}</code> thay vì <code>2</code>. Không validate thì API cứ thế chuyển tiếp; phép tính giá nhân một chuỗi, database từ chối câu insert, hoặc tệ hơn, một worker chạy nền sập rồi thử lại mãi. Lỗi thật hiện ra cách nguyên nhân ba tầng, trong một file log không ai đọc. Có Pydantic model thì request bị chặn ngay ở cửa với HTTP 422 và thông báo chỉ đúng trường nào sai.' },
-        { title: 'Tài liệu nói dối.', body: 'Tài liệu API viết tay sẽ lệch dần: code đổi, wiki không đổi. Lập trình viên frontend code theo wiki rồi hỏng. Khi tài liệu sinh ra từ chính các model dùng để validate request, nó không thể lệch.' },
+        { title: 'Tài liệu nói dối.', body: 'Tài liệu API viết tay sẽ lệch dần: code đổi, wiki không đổi. Lập trình viên frontend code theo wiki rồi hỏng. Khi tài liệu sinh ra từ chính các model dùng để validate request, phần dạng dữ liệu không thể lệch. (Những lỗi bạn tự ném thì vẫn phải tự khai; Bài 1.5.)' },
         { title: 'Một lời gọi chậm chặn tất cả.', body: 'Endpoint đồng bộ chờ LLM ba mươi giây sẽ giữ một luồng suốt thời gian đó, mà số luồng thì có hạn (mặc định 40); hết luồng là mọi người khác phải chờ. Endpoint async và streaming (Chương 7) giữ server luôn phản hồi — miễn là bạn không gọi code chặn bên trong <code>async def</code>, một lỗi kinh điển mà khoá có bài riêng.' },
       ],
       whenNot: '<p>FastAPI không phải lời giải cho mọi thứ. Nếu bạn cần cả một website có trang render phía server, trang quản trị và ORM sẵn có, <strong>Django</strong> thường ra sản phẩm nhanh hơn. Nếu backend của đội đã là Node.js, Java hay C#, thêm một service Python chỉ để làm CRUD là thêm một stack nữa phải bảo trì. FastAPI toả sáng ở các <strong>service lấy API làm trung tâm</strong>, nhất là những service đứng cạnh thư viện Python — model ML, pipeline RAG, công cụ dữ liệu — nơi đằng nào cũng phải dùng Python.</p>',

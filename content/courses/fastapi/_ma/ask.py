@@ -64,8 +64,14 @@ if __name__ == "__main__":
     words = [word for word in sys.argv[1:] if word != "-v"]
     if not words:
         sys.exit(__doc__)
-    with httpx2.Client(timeout=30) as client:
+    with httpx2.Client(timeout=httpx2.Timeout(30, connect=3)) as client:
         try:
             show(client.send(request(words)), "-v" in sys.argv)
         except httpx2.ConnectError:
             sys.exit(f"nobody answers at {URL}; is the server running?")
+        except httpx2.TimeoutException:
+            # ⟦after a mistake in your file, fastapi dev keeps the port but is silent|||tệp có lỗi thì fastapi dev vẫn giữ cổng nhưng im lặng⟧
+            sys.exit(
+                f"no answer from {URL}; look at the first terminal, "
+                "your program may have an error"
+            )

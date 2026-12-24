@@ -3,11 +3,13 @@
 | Chương | Trạng thái |
 |---|---|
 | Thế giới Tra Đơn, bộ chạy, bộ kiểm | xong |
-| 0 | xong, chờ soát |
-| 1 | xong, chờ soát. Bộ chấm Lab 1: 2 lời giải trọn điểm, 67/67 lỗi TỰ CÀI mất điểm (`_du-lieu/lab1/thu.py`); chưa có bộ lỗi của người soát |
+| 0 | xong, đã sửa theo bản soát 24/12 |
+| 1 | xong, đã sửa theo bản soát 24/12. Bộ chấm Lab 1: bộ lỗi của người soát, lần đầu 11/16; sau khi sửa 112/112 lỗi TỰ CÀI (`_du-lieu/lab1/thu.py`), bộ của người soát không dùng để đo lại |
 | 2 tới 14 | chưa soạn, đề cương đủ 88 bài đã vào khung |
 
-Chạy lại output: `FA_BO=<thư mục có data/ và pyproject.toml> node content/courses/fastapi/_chay.mjs --py <python 3.14 có đủ gói>` (thêm `--het` để chạy lại tất cả). Kiểm: `node content/courses/fastapi/_kiem.mjs --py <python> --link`. Dựng gói tải: `_du-lieu/dong-goi.sh`.
+Chạy lại output: `FA_BO=<thư mục có data/ và pyproject.toml> node content/courses/fastapi/_chay.mjs --py <python 3.14 có đủ gói>` (thêm `--het` để chạy lại tất cả). Kiểm: `node content/courses/fastapi/_kiem.mjs --py <python> --link`. Dựng gói tải: `_du-lieu/dong-goi.sh`. **Làm theo đúng trang** (bắt trang thiếu tệp): `node content/courses/fastapi/_trang.mjs --goi <tra-don đã giải nén và uv sync> [--vi] [--bai 1.6]`, chừng 6 phút, chạy trước mỗi commit nội dung.
+
+**Nhớ khi soạn Chương 4 (4.1):** PostgreSQL cài bằng gói không khởi động được nếu đường dẫn thư mục dữ liệu có DẤU CÁCH (người soát đã thử; dấu tiếng Việt thì được). Phải dặn trước khi cài.
 
 Làm theo cách của khoá RAG và AI Agents: output nào cũng chạy thật, không viết tay; mỗi phần một commit; người khác soát từng chương. Khoá này không gọi mô hình trả tiền ở bất cứ đâu.
 

@@ -10,8 +10,8 @@ const B1 = bai({
   lead: ['The depot in Hue asks every morning: “Which parcels are still waiting here, and please not more than twenty, they have to fit on one page.” Three wishes in one sentence: a place, a state, a number. In HTTP all three arrive as letters behind a question mark. Today you teach the API to turn them into real values, and to say politely what it does not accept.', 'Sáng nào kho Huế cũng hỏi: “Còn những đơn nào đang chờ ở đây, đừng quá hai mươi đơn nhé, để in vừa một trang.” Một câu ba điều: một nơi, một trạng thái, một con số. Trong HTTP, cả ba tới dưới dạng chữ sau dấu hỏi. Hôm nay bạn dạy API biến chúng thành giá trị thật, và lịch sự từ chối thứ nó không nhận.'],
   khoi: [
     h('1. Types with a note attached', '1. Kiểu, kèm một tờ ghi chú'),
-    p('From now on each lesson shows one small `main.py`, so that you can see everything at once. In your own project the routes belong in the routers of Lesson 0.2.', 'Từ đây, mỗi bài cho xem một `main.py` nhỏ để bạn nhìn thấy hết trong một lần. Trong dự án của bạn, các đường nằm ở router của Bài 0.2.'),
-    chay({ id: '1-1-loc', co: TG, app: 'main:app', tep: { 'main.py': `
+    p('From now on each example is one small `main.py` in a folder of its own, so that you can see everything at once. In a project that lives longer, the routes belong in the routers of Lesson 0.2.', 'Từ đây, mỗi ví dụ là một `main.py` nhỏ trong thư mục riêng, để bạn nhìn thấy hết trong một lần. Trong một dự án sống lâu hơn, các đường nằm ở router của Bài 0.2.'),
+    chay({ id: '1-1-loc', o: '1-1-find', co: TG, app: 'main:app', tep: { 'main.py': `
 from enum import StrEnum
 from typing import Annotated
 
@@ -52,7 +52,7 @@ def one_parcel(code: Annotated[str, Path(pattern=r"^SM-[0-9]{4}$")]):
     p('A parameter whose name stands in braces in the path is a **path parameter**. Every other simple parameter is a **query parameter**. `Annotated[int, Query(ge=1, le=50)]` reads: an `int`, with a note for FastAPI (at least 1, at most 50). Python itself ignores the note, and so does your editor; the type stays an ordinary `int`. The `= 10` behind it is the usual default of Python.', 'Tham số có tên nằm trong ngoặc nhọn của đường dẫn là **tham số đường dẫn**. Mọi tham số đơn giản khác là **tham số truy vấn**. `Annotated[int, Query(ge=1, le=50)]` đọc là: một `int`, kèm tờ ghi chú cho FastAPI (ít nhất 1, nhiều nhất 50). Bản thân Python bỏ qua tờ ghi chú, trình soạn thảo cũng vậy; kiểu vẫn là `int` bình thường. `= 10` phía sau là giá trị mặc định quen thuộc của Python.'),
     p('Look at the third answer. Two things were wrong, and **both** are reported, each with its place (`loc`) and with what would be right. The caller repairs them in one go. The last two answers show the difference between “this code has the right form, but there is no such parcel” (404) and “this is not a code at all” (422). `StrEnum` is a list of allowed texts; because its members are real `str`, the comparison with the data works without any conversion, and `/docs` shows a menu of the three depots.', 'Nhìn câu trả lời thứ ba. Có hai chỗ sai, và **cả hai** được báo, mỗi chỗ kèm vị trí (`loc`) và kèm giá trị nào mới đúng. Bên gọi sửa một lần là xong. Hai câu cuối cho thấy khác nhau giữa “mã này đúng dạng, nhưng không có đơn đó” (404) và “đây không phải mã đơn” (422). `StrEnum` là danh sách những chữ được phép; vì các phần tử của nó là `str` thật nên so với dữ liệu được luôn, không cần đổi, và `/docs` hiện một menu gồm ba kho.'),
     h('2. How letters become values', '2. Chữ biến thành giá trị thế nào'),
-    chay({ id: '1-1-doi', co: ['world.py', 'ask.py'], app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-1-doi', o: '1-1-values', co: ['world.py', 'ask.py'], app: 'main:app', tep: { 'main.py': `
 from datetime import date
 from typing import Annotated
 
@@ -89,7 +89,7 @@ for query in (
       ['An empty value (`number=`) is not the same as a missing one: it is an empty text, and that is not a number.', 'Giá trị rỗng (`number=`) khác với không gửi: nó là chuỗi rỗng, mà chuỗi rỗng thì không phải số.']),
     h('3. The first match wins', '3. Đường nào khớp trước thì thắng'),
     p('Somebody adds a page for late parcels, below the existing routes:', 'Có người thêm trang đơn trễ, đặt dưới các đường đang có:'),
-    chay({ id: '1-1-thu-tu', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-1-thu-tu', o: '1-1-order', co: TG, app: 'main:app', tep: { 'main.py': `
 from fastapi import FastAPI
 
 from world import TODAY, parcels
@@ -110,7 +110,7 @@ def late():
 ` }, lenh: ['uv run ask.py /parcels/late'] }),
     p('FastAPI goes through the routes from top to bottom and takes the first one that fits. `late` fits `{code}`. Put the fixed words **above** the braces. The pattern of part 1 would not have helped: the route would still have matched, and the caller would have got a 422 about a bad code.', 'FastAPI dò các đường từ trên xuống và lấy đường đầu tiên khớp. `late` khớp với `{code}`. Hãy đặt chữ cố định **phía trên** ngoặc nhọn. Mẫu ở mục 1 cũng không cứu được: đường vẫn khớp, và bên gọi nhận 422 báo mã đơn sai.'),
     h('4. Two silent traps', '4. Hai cái bẫy im lặng'),
-    chay({ id: '1-1-bay', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-1-bay', o: '1-1-traps', co: TG, app: 'main:app', tep: { 'main.py': `
 from fastapi import FastAPI
 
 from world import parcels
@@ -137,7 +137,7 @@ def count_strange(depot: str | None):
     ['Build `/drivers/{driver}/parcels`. The driver has the form D and two digits. Query: `status`, a list, empty means all; `newest` (true or false, default false): by code upwards, or downwards; `limit` from 1 to 20, default 5. Answer: `{"driver": …, "found": …, "codes": […]}`. A driver without parcels gets `found: 0`, not 404.', 'Dựng `/drivers/{driver}/parcels`. Mã tài xế có dạng D và hai chữ số. Truy vấn: `status`, một danh sách, để trống nghĩa là tất cả; `newest` (đúng hoặc sai, mặc định sai): sắp theo mã tăng dần, hay giảm dần; `limit` từ 1 tới 20, mặc định 5. Trả lời: `{"driver": …, "found": …, "codes": […]}`. Tài xế không có đơn nào thì `found: 0`, không phải 404.'],
     ['Add `/drivers/busiest`: the driver with the most parcels of status `on_truck`, as `{"driver": …, "on_truck": …}`; with a tie, the smaller code. Make sure that it is reachable.', 'Thêm `/drivers/busiest`: tài xế có nhiều đơn `on_truck` nhất, dạng `{"driver": …, "on_truck": …}`; bằng nhau thì lấy mã nhỏ hơn. Nhớ làm sao cho gọi tới được.'],
   ], dat: ['the six answers below are yours.', 'bạn có đúng sáu câu trả lời bên dưới.'],
-  giai: [chay({ id: '1-1-lab', co: TG, app: 'main:app', tep: { 'main.py': `
+  giai: [chay({ id: '1-1-lab', o: '1-1-lab', co: TG, app: 'main:app', tep: { 'main.py': `
 from collections import Counter
 from typing import Annotated
 
@@ -188,7 +188,7 @@ const B2 = bai({
   lead: ['A new parcel does not fit behind a question mark. It has a receiver, an address with several lines, a weight, an amount to collect. At the counter there is a form for that, and the clerk looks it over before the customer leaves. Today you write the form, and FastAPI becomes the clerk.', 'Một đơn hàng mới không nhét vừa sau dấu hỏi. Nó có người nhận, địa chỉ nhiều dòng, cân nặng, tiền thu hộ. Ở quầy có một tờ khai cho việc đó, và nhân viên soát lại trước khi khách ra về. Hôm nay bạn viết tờ khai, còn FastAPI làm nhân viên quầy.'],
   khoi: [
     h('1. The form', '1. Tờ khai'),
-    chay({ id: '1-2-don', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-2-don', o: '1-2-form', co: TG, app: 'main:app', tep: { 'main.py': `
 from typing import Annotated, Literal
 
 from fastapi import FastAPI
@@ -249,7 +249,7 @@ else:
     p('A parameter whose type is a `BaseModel` is read from the **body** of the request. In the function you have an object with real attributes: `parcel.weight_kg` is a `float`, and your editor knows it. In the bad form there were four mistakes, and all four came back at once, each with its full path. `body.address.district` is exactly what a web page needs to put the red line under the right box.', 'Tham số có kiểu là một `BaseModel` thì được đọc từ phần **thân** của yêu cầu. Trong hàm, bạn có một đối tượng với thuộc tính thật: `parcel.weight_kg` là `float`, và trình soạn thảo cũng biết thế. Tờ khai hỏng có bốn lỗi, và cả bốn quay về cùng lúc, mỗi lỗi kèm đường đi đầy đủ. `body.address.district` đúng là thứ một trang web cần để kẻ gạch đỏ dưới đúng ô.'),
     p('The `fee` is not in the form. It is worked out by us. **What the caller may not decide does not belong in the form.** For the same reason there is no `sender` in it: who sends is known from the login (Chapter 5), never from what somebody has typed.', '`fee` không có trong tờ khai. Ta tính. **Thứ gì bên gọi không được quyết thì không nằm trong tờ khai.** Cũng vì thế trong đó không có `sender`: ai gửi thì biết qua đăng nhập (Chương 5), không bao giờ qua thứ người ta gõ vào.'),
     h('2. How far does the clerk help along?', '2. Nhân viên quầy giúp tới đâu?'),
-    chay({ id: '1-2-doi', tep: { 'helpful.py': `
+    chay({ id: '1-2-doi', o: '1-2-help', tep: { 'helpful.py': `
 from pydantic import BaseModel, ValidationError
 
 
@@ -272,7 +272,7 @@ for values in (
     p('The line runs where information would be lost. `"2.5"` is clearly 2.5; `7000.5` as whole number would have to be rounded, so it is refused. `"2,5"`, as people here write it, is refused too: turn it into a point in the web page, before you send. Two lines should make you think. Three spaces are accepted as a name (Lesson 2.1 cleans that up). And in the last line somebody has sent a `fee` of 0 and the status `delivered`, and **nobody has objected**.', 'Ranh giới nằm ở chỗ thông tin bị mất. `"2.5"` rõ ràng là 2.5; `7000.5` mà thành số nguyên thì phải làm tròn, nên bị từ chối. `"2,5"`, theo lối viết ở ta, cũng bị từ chối: hãy đổi sang dấu chấm ở trang web trước khi gửi. Có hai dòng đáng suy nghĩ. Ba dấu cách được nhận làm tên người (Bài 2.1 dọn chuyện này). Và ở dòng cuối, có người gửi `fee` bằng 0 cùng trạng thái `delivered`, mà **chẳng ai phản đối**.'),
     h('3. Fields that nobody has asked for', '3. Những trường không ai hỏi tới'),
     p('By default Pydantic drops unknown fields without a word. Here that did no harm, because our form has no `fee`. But the sender believes that his parcel is free. And next month somebody adds a field `status` to the model, for another purpose, and suddenly the old trick works. Say no at once:', 'Mặc định Pydantic bỏ các trường lạ mà không nói gì. Ở đây chưa hại gì, vì tờ khai của ta không có `fee`. Nhưng người gửi thì tin là đơn của mình được miễn cước. Rồi tháng sau có người thêm trường `status` vào model để làm việc khác, và bỗng nhiên trò cũ thành công. Hãy từ chối ngay:'),
-    chay({ id: '1-2-cam', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-2-cam', o: '1-2-strict', co: TG, app: 'main:app', tep: { 'main.py': `
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, Query
@@ -312,7 +312,7 @@ def find(filters: Annotated[Filters, Query()]):
     p('`ask.py` writes `name=text` for a text and `name:=value` for a number in the body. The second question is the typing mistake of Lesson 1.1. A `BaseModel` with the note `Query()` is filled from the query, and with `extra="forbid"` it refuses names it does not know. `Strict` is our own little parent class; every form of this course inherits from it.', '`ask.py` viết `tên=chữ` cho chữ và `tên:=giá_trị` cho số trong phần thân. Câu hỏi thứ hai chính là lỗi gõ ở Bài 1.1. Một `BaseModel` có ghi chú `Query()` thì được điền từ phần truy vấn, và với `extra="forbid"` thì nó từ chối cái tên nó không biết. `Strict` là lớp cha nhỏ do ta tự viết; mọi tờ khai của khoá này đều thừa kế nó.'),
     p('Is strict always right? For what **comes in** from strangers, yes. For what you **read from others** (the answer of a payment service) the default is better: they may add a field tomorrow, and your program should not fall over because of it.', 'Lúc nào cũng nghiêm thì có đúng không? Với thứ người lạ **gửi vào** thì đúng. Còn với thứ bạn **đọc từ nơi khác** (câu trả lời của dịch vụ thanh toán) thì để mặc định tốt hơn: mai họ thêm một trường, chương trình của bạn không nên ngã vì chuyện đó.'),
     h('4. When it is not even a form', '4. Khi nó còn chẳng phải tờ khai'),
-    chay({ id: '1-2-hong', co: TG, app: 'main:app', an: ['main.py'], tep: { 'main.py': `
+    chay({ id: '1-2-hong', o: '1-2-broken', co: TG, app: 'main:app', tep: { 'main.py': `
 from fastapi import FastAPI
 from pydantic import BaseModel
 
@@ -347,7 +347,7 @@ for name, text, headers in (
         result = result["detail"][0]["msg"]
     print(f"{name:<30}{answer.status_code}  {result}")
 ` }, lenh: 'uv run broken.py' }),
-    p('(The `main.py` here is the shortest one possible: `receiver` and `weight_kg`, nothing else.) The fourth line costs beginners an hour. The JSON is right, but the header says that it is not JSON, so FastAPI hands it over as a plain text, and a text is no form. In `curl` this happens when you forget `-H "content-type: application/json"`. The strictness has a reason: a foreign web page can make a browser send `text/plain` to your API without asking, but not `application/json`. The last line is worth knowing, too: with the same field twice, the last one wins.', '(`main.py` ở đây là bản ngắn nhất có thể: `receiver` và `weight_kg`, không gì khác.) Dòng thứ tư làm người mới mất cả tiếng. JSON thì đúng, nhưng header lại nói đây không phải JSON, nên FastAPI đưa nó đi như một đoạn chữ, mà đoạn chữ thì không phải tờ khai. Với `curl`, chuyện này xảy ra khi bạn quên `-H "content-type: application/json"`. Nghiêm như vậy là có lý do: một trang web lạ có thể khiến trình duyệt gửi `text/plain` tới API của bạn mà không phải xin phép, còn `application/json` thì không. Dòng cuối cũng nên biết: cùng một trường xuất hiện hai lần thì cái sau thắng.'),
+    p('The fourth line costs beginners an hour. The JSON is right, but the header says that it is not JSON, so FastAPI hands it over as a plain text, and a text is no form. In `curl` this happens when you forget `-H "content-type: application/json"`. The strictness has a reason: a foreign web page can make a browser send `text/plain` to your API without asking, but not `application/json`. The last line is worth knowing, too: with the same field twice, the last one wins.', 'Dòng thứ tư làm người mới mất cả tiếng. JSON thì đúng, nhưng header lại nói đây không phải JSON, nên FastAPI đưa nó đi như một đoạn chữ, mà đoạn chữ thì không phải tờ khai. Với `curl`, chuyện này xảy ra khi bạn quên `-H "content-type: application/json"`. Nghiêm như vậy là có lý do: một trang web lạ có thể khiến trình duyệt gửi `text/plain` tới API của bạn mà không phải xin phép, còn `application/json` thì không. Dòng cuối cũng nên biết: cùng một trường xuất hiện hai lần thì cái sau thắng.'),
     h('5. Who looks where', '5. Tìm ở đâu'),
     dong([['1', '1'], ['Name in the braces of the path?', 'Tên nằm trong ngoặc nhọn của đường?'], ['path parameter', 'tham số đường dẫn']], [['2', '2'], ['Type is a BaseModel?', 'Kiểu là BaseModel?'], ['body, unless a note says `Query()`', 'phần thân, trừ khi có ghi chú `Query()`']], [['3', '3'], ['Anything simple?', 'Kiểu đơn giản?'], ['query', 'phần truy vấn']], [['4', '4'], ['A note is there', 'Có ghi chú'], ['the note decides: `Path`, `Query`, `Header`, `Cookie`, `Body`', 'ghi chú quyết định: `Path`, `Query`, `Header`, `Cookie`, `Body`']]),
     p('So one function may take all three: `def change(code: str, change: Change, notify: bool = False)` for `PATCH /parcels/{code}?notify=true` with a body.', 'Vậy một hàm có thể nhận cả ba: `def change(code: str, change: Change, notify: bool = False)` cho `PATCH /parcels/{code}?notify=true` kèm một phần thân.'),
@@ -359,7 +359,7 @@ for name, text, headers in (
     ['Price of one: 15,000 + 3,000 for each full kilogram; fragile costs 10,000 more. From five parcels on, 10 % is taken off the sum, rounded down to a whole number. Answer: `{"fees": […], "total": …}`.', 'Giá một kiện: 15.000 + 3.000 cho mỗi kilôgam tròn; hàng dễ vỡ thêm 10.000. Từ năm kiện trở lên thì giảm 10 % trên tổng, làm tròn xuống tới đồng. Trả lời: `{"fees": […], "total": …}`.'],
     ['Before you look: what will `loc` be for a mistake in the second parcel?', 'Trước khi xem: kiện thứ hai có lỗi thì `loc` sẽ là gì?'],
   ], dat: ['`try_quotes.py` prints the same with your server.', '`try_quotes.py` in ra đúng như dưới với máy chủ của bạn.'],
-  giai: [chay({ id: '1-2-lab', co: TG, app: 'main:app', tep: { 'main.py': `
+  giai: [chay({ id: '1-2-lab', o: '1-2-lab', co: TG, app: 'main:app', tep: { 'main.py': `
 from typing import Annotated, Literal
 
 from fastapi import FastAPI
@@ -426,7 +426,7 @@ const B3 = bai({
   lead: ['A customer writes: “Why does it say in my parcel that I still owe you money?” She has opened the developer tools of her browser. Our route returned the whole row, and in the row stood a note that a colleague had written for a colleague. Nobody has broken in. We have sent it to her.', 'Một khách viết: “Sao trong đơn của tôi ghi là shop đang nợ cước?” Chị ấy vừa mở công cụ lập trình của trình duyệt. Đường của ta trả về cả dòng dữ liệu, và trong dòng đó có một ghi chú mà đồng nghiệp viết cho đồng nghiệp. Chẳng ai đột nhập cả. Chính ta gửi cho chị ấy.'],
   khoi: [
     h('1. How much is leaving', '1. Đang lọt ra bao nhiêu'),
-    chay({ id: '1-3-lot', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-3-lot', o: '1-3-leak', co: TG, app: 'main:app', tep: { 'main.py': `
 from fastapi import FastAPI
 
 from world import parcels
@@ -450,7 +450,7 @@ for note in sorted(set(notes)):
     p('Not one line of the web page shows these notes. But what an API sends is what the caller **has**, whether a page draws it or not.', 'Trang web không hiện dòng nào trong số đó. Nhưng API gửi gì thì bên gọi **có** cái đó, trang có vẽ ra hay không cũng vậy.'),
     h('2. Say what goes out', '2. Nói rõ cái gì được ra'),
     p('The return type of the function is a promise. FastAPI keeps it for you: it takes what you return, builds the promised model from it, and sends only that.', 'Kiểu trả về của hàm là một lời hứa. FastAPI giữ lời hộ bạn: nó lấy thứ bạn trả, dựng ra model đã hứa, và chỉ gửi đúng cái đó.'),
-    chay({ id: '1-3-loc', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-3-loc', o: '1-3-answer', co: TG, app: 'main:app', tep: { 'main.py': `
 from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, Query
@@ -498,7 +498,7 @@ def find(
     p('`Page[T]` is written once and serves every list of the API: `Page[PublicParcel]`, `Page[Driver]`. Three numbers tell the caller where he stands. Pages with `offset` have a known weakness when somebody inserts rows meanwhile; [API Design 3.2](/courses/api-design/learn?lessonSlug=api-3-2-cursor) shows the cure.', '`Page[T]` viết một lần mà dùng cho mọi danh sách của API: `Page[PublicParcel]`, `Page[Driver]`. Ba con số cho bên gọi biết mình đang ở đâu. Phân trang bằng `offset` có một điểm yếu ai cũng biết, khi trong lúc đó có người thêm dòng mới; [API Design 3.2](/courses/api-design/learn?lessonSlug=api-3-2-cursor) chỉ cách chữa.'),
     h('3. A list of what is allowed, not of what is forbidden', '3. Danh sách được phép, không phải danh sách cấm'),
     p('Somebody could also have written: take the note out, send the rest. Then a month passes, and accounting adds a column.', 'Cũng có thể viết: gỡ ghi chú ra, còn lại gửi hết. Rồi một tháng trôi qua, và phòng kế toán thêm một cột.'),
-    chay({ id: '1-3-cot-moi', co: ['world.py'], tep: { 'next_month.py': `
+    chay({ id: '1-3-cot-moi', o: '1-3-month', co: ['world.py'], tep: { 'next_month.py': `
 from pydantic import BaseModel
 
 from world import parcels
@@ -523,7 +523,7 @@ print("the model:", PublicParcel(**row).model_dump())
     p('With the forbidden list, forgetting means **leaking**. With the model, forgetting means that a field is missing, somebody asks for it, and you decide.', 'Với danh sách cấm, quên nghĩa là **lộ**. Với model, quên nghĩa là thiếu một trường, có người hỏi tới, và bạn quyết định.'),
     h('4. When our own data are broken', '4. Khi dữ liệu của chính ta bị hỏng'),
     p('The promise is also checked against us. Let us damage one row, as a bad import might do:', 'Lời hứa cũng được đem ra kiểm chính ta. Hãy làm hỏng một dòng, như một lần nhập dữ liệu lỗi có thể gây ra:'),
-    chay({ id: '1-3-hong', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-3-hong', o: '1-3-damage', co: TG, app: 'main:app', tep: { 'main.py': `
 from typing import Any, Literal
 
 from fastapi import FastAPI
@@ -555,13 +555,13 @@ def one_parcel(code: str) -> Any:
 ` }, log: true, lenh: ['uv run ask.py /parcels/SM-2002'] }),
     p('Why 500 and not 422? Because the caller has done nothing wrong. He gets a short sentence, and we get the place in the log. (Without the handler it works as well: he sees `Internal Server Error`, and the log shows a long traceback. Handlers are the topic of the next lesson.) An honest 500 is worth more than a wrong status in ten other programs.', 'Vì sao là 500 mà không phải 422? Vì bên gọi có làm gì sai đâu. Họ nhận một câu ngắn, còn ta có chỗ hỏng trong nhật ký. (Không có trình xử lý thì cũng vẫn vậy: họ thấy `Internal Server Error`, còn nhật ký hiện một vết lỗi dài. Trình xử lý là chuyện của bài sau.) Một số 500 thành thật đáng giá hơn một trạng thái sai nằm trong mười chương trình khác.'),
     bay(['one model for everything', 'một model dùng cho tất cả'], 'It is tempting to use one `Parcel` for the form, for the storage and for the answer. Then `fee` appears in the form and `internal_note` in the answer. Take three small ones: `NewParcel` (what may come in), the row (what we know), `PublicParcel` (what may go out). They look alike today, and they grow apart.', 'Rất muốn dùng một `Parcel` cho cả tờ khai, chỗ lưu và câu trả lời. Khi đó `fee` xuất hiện trong tờ khai, còn `internal_note` xuất hiện trong câu trả lời. Hãy dùng ba model nhỏ: `NewParcel` (cái được vào), dòng dữ liệu (cái ta biết), `PublicParcel` (cái được ra). Hôm nay chúng giống nhau, rồi sẽ khác dần.'),
-    kexau('The easiest “attack” of all is reading. Open the network tab, look at the answers, search for words like `note`, `role`, `email`, `password_hash`, `deleted`. The OWASP list for APIs has a place of its own for this: broken object **property** level authorization, number 3 of 2023.\nDefence: a response model for every route, without exception. It can be checked by program: a route whose description says nothing about its answer has none. You will write this check in a moment.', 'Kiểu “tấn công” dễ nhất là đọc. Mở thẻ mạng, xem các câu trả lời, tìm những chữ như `note`, `role`, `email`, `password_hash`, `deleted`. Danh sách OWASP dành cho API có hẳn một mục cho chuyện này: phân quyền hỏng ở cấp **thuộc tính** của đối tượng, số 3 của bản 2023.\nCách phòng: đường nào cũng có model trả về, không trừ đường nào. Kiểm được bằng chương trình: đường nào mà bản mô tả không nói gì về câu trả lời thì đường đó chưa có. Lát nữa bạn sẽ viết phép kiểm này.'),
+    kexau('The easiest “attack” of all is reading. Open the network tab, look at the answers, search for words like `note`, `role`, `email`, `password_hash`, `deleted`. The OWASP list for APIs has a place of its own for this: broken object **property** level authorization, number 3 of 2023.\nDefence: a response model for every route, without exception. It can be checked by program: a route whose description says nothing about its answer has none. You will write this check in a moment. (Like `guard.py`, it sees only the routes on the paper.)', 'Kiểu “tấn công” dễ nhất là đọc. Mở thẻ mạng, xem các câu trả lời, tìm những chữ như `note`, `role`, `email`, `password_hash`, `deleted`. Danh sách OWASP dành cho API có hẳn một mục cho chuyện này: phân quyền hỏng ở cấp **thuộc tính** của đối tượng, số 3 của bản 2023.\nCách phòng: đường nào cũng có model trả về, không trừ đường nào. Kiểm được bằng chương trình: đường nào mà bản mô tả không nói gì về câu trả lời thì đường đó chưa có. Lát nữa bạn sẽ viết phép kiểm này. (Cũng như `guard.py`, nó chỉ thấy các đường có trên tờ mô tả.)'),
   ],
   lab: { phut: 40, viec: [
     ['Build `/depots/{depot}/board`, the screen on the wall of a depot: all its parcels that are `waiting` or `on_truck`, sorted by code, as `Page[BoardLine]` (query `limit` 1 to 50, default 3, and `offset`). A line has exactly `code`, `district`, `status`, and `late`: true if `promised` lies before `TODAY`. Everybody in the hall can read this screen, so there must be no name on it.', 'Dựng `/depots/{depot}/board`, màn hình treo tường của một kho: mọi đơn của kho đang `waiting` hoặc `on_truck`, sắp theo mã, dạng `Page[BoardLine]` (truy vấn `limit` từ 1 tới 50, mặc định 3, và `offset`). Một dòng có đúng `code`, `district`, `status`, và `late`: đúng nếu `promised` trước `TODAY`. Ai đứng trong sảnh cũng đọc được màn hình này, nên không được có tên người.'],
     ['Write `check_answers.py`: for every route of `app`, find out whether its description promises a form for the answer 200 (`responses` → `200` → `content` → `application/json` → `schema`; for a route without a model `schema` is `{}`). Print the routes without one. Leave one route without a model to see it work.', 'Viết `check_answers.py`: với mỗi đường của `app`, tìm xem bản mô tả có hứa dạng của câu trả lời 200 không (`responses` → `200` → `content` → `application/json` → `schema`; đường không có model thì `schema` là `{}`). In ra những đường không có. Hãy để một đường không có model để thấy nó hoạt động.'],
   ], dat: ['your board and your check print the same.', 'màn hình và phép kiểm của bạn in ra y như vậy.'],
-  giai: [chay({ id: '1-3-lab', co: TG, app: 'main:app', tep: { 'main.py': `
+  giai: [chay({ id: '1-3-lab', o: '1-3-lab', co: TG, app: 'main:app', tep: { 'main.py': `
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, Query
@@ -632,7 +632,7 @@ const B4 = bai({
   lead: ['A shop cancels a parcel. Our API answers 200 and, in the text, “sorry, it is already on the truck”. The program of the shop reads the 200, ticks the order off and pays its customer back. At noon the parcel is delivered. The sentence was right. But nobody reads sentences; programs read the number.', 'Một cửa hàng huỷ đơn. API của ta trả 200, và trong nội dung ghi “rất tiếc, đơn đã lên xe”. Chương trình của cửa hàng đọc số 200, đánh dấu đã huỷ, và hoàn tiền cho khách. Tới trưa thì hàng được giao. Câu chữ thì đúng. Nhưng chẳng ai đọc câu chữ; chương trình đọc con số.'],
   khoi: [
     h('1. Four answers besides 200', '1. Bốn câu trả lời ngoài 200'),
-    chay({ id: '1-4-ma', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-4-ma', o: '1-4-codes', co: TG, app: 'main:app', tep: { 'main.py': `
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel
 
@@ -673,7 +673,7 @@ def cancel(code: str):
       ['201', ['created; `location` says where it lies', 'đã tạo; `location` cho biết nó nằm ở đâu'], ['remembers the address', 'nhớ địa chỉ']], ['204', ['done, there is nothing to tell', 'xong, không có gì để kể'], ['does not look for a body', 'không tìm phần thân']], ['409', ['well asked, but the state of things forbids it', 'hỏi đúng cách, nhưng tình trạng hiện giờ không cho phép'], ['looks at the parcel again', 'xem lại đơn hàng']], ['404', ['there is no such thing', 'không có thứ đó'], ['stops asking', 'thôi không hỏi nữa']]),
     p('Which number for which case is a question of design, not of FastAPI; [API Design 1.3](/courses/api-design/learn?lessonSlug=api-1-3-status) goes through all of them. Here it is about how to say it. `status_code=` in the decorator is the number for the good end. For every other end you `raise HTTPException(number, text)`, from any depth: `get_or_404` is called by a route and ends the request by itself.', 'Trường hợp nào dùng số nào là chuyện thiết kế, không phải chuyện của FastAPI; [API Design 1.3](/courses/api-design/learn?lessonSlug=api-1-3-status) đi hết từng số. Ở đây chỉ bàn cách nói ra. `status_code=` trong decorator là con số cho kết thúc tốt đẹp. Mọi kết thúc khác thì `raise HTTPException(số, chữ)`, ở độ sâu nào cũng được: `get_or_404` được một đường gọi tới và tự nó kết thúc yêu cầu.'),
     h('2. Two errors that answer 200', '2. Hai lỗi trả về 200'),
-    chay({ id: '1-4-200', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-4-200', o: '1-4-200', co: TG, app: 'main:app', tep: { 'main.py': `
 from fastapi import FastAPI, HTTPException
 
 app = FastAPI()
@@ -688,10 +688,10 @@ def returned():
 def from_flask():
     return {"error": "no parcel SM-1"}, 404
 ` }, lenh: ['uv run ask.py /returned', 'uv run ask.py /from-flask'] }),
-    p('`return` instead of `raise` is one word, and the exception goes out as an ordinary object. The second one is the habit of people who come from Flask: there a pair of body and number means a status; here it is a list with two entries. Both have the right words in the text and the wrong number on top. A response model on the route (Lesson 1.3) turns both into a loud 500 during your first test.', '`return` thay cho `raise` chỉ khác một chữ, và ngoại lệ đi ra ngoài như một đối tượng bình thường. Cái thứ hai là thói quen của người từ Flask sang: ở đó một cặp gồm thân và số nghĩa là mã trạng thái; ở đây nó là danh sách hai phần tử. Cả hai đều có đúng chữ trong nội dung và sai con số ở trên đầu. Có model trả về cho đường (Bài 1.3) thì cả hai thành lỗi 500 to tướng ngay lần thử đầu tiên.'),
+    p('`return` instead of `raise` is one word, and the exception goes out as an ordinary object. The second one is the habit of people who come from Flask: there a pair of body and number means a status; here it is a list with two entries. Both have the right words in the text and the wrong number on top. Our `PublicParcel` from Lesson 1.3 as response model turns both into a loud 500 during your first test, because they lack its fields. (A model in which every field is optional would let them pass.)', '`return` thay cho `raise` chỉ khác một chữ, và ngoại lệ đi ra ngoài như một đối tượng bình thường. Cái thứ hai là thói quen của người từ Flask sang: ở đó một cặp gồm thân và số nghĩa là mã trạng thái; ở đây nó là danh sách hai phần tử. Cả hai đều có đúng chữ trong nội dung và sai con số ở trên đầu. Khai `PublicParcel` của Bài 1.3 làm model trả về thì cả hai thành lỗi 500 to tướng ngay lần thử đầu tiên, vì thiếu các trường của nó. (Model mà trường nào cũng tuỳ chọn thì vẫn cho qua.)'),
     h('3. One form for every refusal', '3. Một dạng cho mọi lời từ chối'),
     p('Until now `detail` is sometimes a text and sometimes a list, depending on who refuses. Whoever writes the web page needs two ways of reading. There is a standard for this, **Problem Details** (RFC 9457), and [API Design 2.1](/courses/api-design/learn?lessonSlug=api-2-1-problem-details) explains its fields. In FastAPI one file is enough:', 'Tới giờ, `detail` lúc là chữ, lúc là danh sách, tuỳ xem ai từ chối. Người viết trang web phải có hai cách đọc. Có một chuẩn cho chuyện này, **Problem Details** (RFC 9457), và [API Design 2.1](/courses/api-design/learn?lessonSlug=api-2-1-problem-details) giải thích các trường. Trong FastAPI, một tệp là đủ:'),
-    chay({ id: '1-4-mot-dang', co: TG, app: 'main:app', tep: { 'problems.py': `
+    chay({ id: '1-4-mot-dang', o: '1-4-problems', co: TG, app: 'main:app', tep: { 'problems.py': `
 from http import HTTPStatus
 
 from fastapi import FastAPI, Request
@@ -745,7 +745,7 @@ def send(new: NewParcel):
     p('The headers are passed on, too. A 405 without `allow`, or a 401 without `www-authenticate`, is only half an answer.', 'Các header cũng được chuyển tiếp. Một số 405 thiếu `allow`, hay 401 thiếu `www-authenticate`, mới chỉ là nửa câu trả lời.'),
     h('4. The refusal that falls over', '4. Lời từ chối bị ngã'),
     p('Our `bad_form` leaves out `input`, the value that the caller has sent. There are two reasons for that. Here is FastAPI without our file:', '`bad_form` của ta bỏ `input` ra, tức là giá trị mà bên gọi đã gửi. Có hai lý do. Đây là FastAPI khi không có tệp của ta:'),
-    chay({ id: '1-4-1e999', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-4-1e999', o: '1-4-quote', co: TG, app: 'main:app', tep: { 'main.py': `
 from typing import Annotated
 
 from fastapi import FastAPI
@@ -789,7 +789,7 @@ for text in ('{"weight_kg": 1e3}', '{"weight_kg": 1e999}'):
     ['Add to `problems.py` a handler for `Exception` that answers with 500 in the same form, detail `something is wrong on our side`, nothing more. Add a route `/boom` that divides by zero.', 'Thêm vào `problems.py` một trình xử lý cho `Exception`, trả 500 cùng dạng, detail là `something is wrong on our side`, không gì hơn. Thêm đường `/boom` chia cho không.'],
     ['Let `knock.py` run against your server. It knocks nine times, and reports each answer that is not in the common form or that quotes something from the inside.', 'Cho `knock.py` chạy với máy chủ của bạn. Nó gõ cửa chín lần, và báo mỗi câu trả lời không theo dạng chung hoặc trích thứ gì đó từ bên trong.'],
   ], dat: ['nine lines, and no `!!` in them.', 'chín dòng, và không có `!!` nào.'],
-  giai: [chay({ id: '1-4-lab', co: TG, app: 'main:app', an: [], tep: { 'problems.py': `
+  giai: [chay({ id: '1-4-lab', o: '1-4-lab', co: TG, app: 'main:app', tep: { 'problems.py': `
 from http import HTTPStatus
 
 from fastapi import FastAPI, Request
@@ -902,7 +902,7 @@ const B5 = bai({
   lead: ['Two people work on our service: you, and Minh, who writes the web page in TypeScript. On Monday you rename `cod` to `cash`, because it is clearer. On Tuesday the page shows “undefined đ”. Both of you had done good work. What was missing is a piece of paper between you. FastAPI has been writing it all along; today you start to use it.', 'Có hai người làm Tra Đơn: bạn, và Minh, người viết trang web bằng TypeScript. Thứ hai bạn đổi `cod` thành `cash` cho rõ nghĩa. Thứ ba trang web hiện “undefined đ”. Cả hai đều làm tốt việc của mình. Thiếu là thiếu một tờ giấy nằm giữa hai người. FastAPI vẫn đang viết tờ giấy đó từ đầu tới giờ; hôm nay bạn bắt đầu dùng nó.'],
   khoi: [
     h('1. Reading the paper', '1. Đọc tờ giấy'),
-    chay({ id: '1-5-doc', tep: { 'main.py': `
+    chay({ id: '1-5-doc', o: '1-5-paper', tep: { 'main.py': `
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException
@@ -962,7 +962,7 @@ print("required:", form["required"])
     p('`operationId` is the name that generated programs use for a route. By default it is `get_parcel_v1_parcels__code__get`. The three lines of `short_name` make it `get_parcel`. The price: two functions may then no longer have the same name.', '`operationId` là cái tên mà chương trình được sinh ra dùng để gọi một đường. Mặc định nó là `get_parcel_v1_parcels__code__get`. Ba dòng `short_name` biến nó thành `get_parcel`. Cái giá: từ đó hai hàm không được trùng tên nữa.'),
     h('2. Put the paper into Git', '2. Cho tờ giấy vào Git'),
     p('If the description lies as a file next to the code, then every change of the contract is visible in the review. And a program can say whether it breaks something for the caller. The basic rule from [API Design 4.1](/courses/api-design/learn?lessonSlug=api-4-1-thay-doi): in an **answer** you may add, but not take away or change; in a **question** you may accept more, but not demand more.', 'Khi bản mô tả nằm thành một tệp cạnh mã, mọi thay đổi của hợp đồng đều hiện ra lúc duyệt mã. Và một chương trình có thể nói thay đổi đó có làm vỡ bên gọi không. Luật căn bản lấy từ [API Design 4.1](/courses/api-design/learn?lessonSlug=api-4-1-thay-doi): trong **câu trả lời**, bạn được thêm, không được bớt hay đổi; trong **câu hỏi**, bạn được nhận nhiều hơn, không được đòi nhiều hơn.'),
-    chay({ id: '1-5-so', tep: { 'before.py': `
+    chay({ id: '1-5-so', o: '1-5-compare', tep: { 'before.py': `
 from fastapi import FastAPI
 from pydantic import BaseModel
 
@@ -1004,6 +1004,7 @@ class PublicParcel(BaseModel):
 def send(new: NewParcel) -> PublicParcel: ...
 `, 'compare.py': `
 def models(paper: dict) -> dict:
+    """⟦all forms on the paper, by name|||mọi dạng dữ liệu trên tờ giấy, theo tên⟧"""
     return paper.get("components", {}).get("schemas", {})
 
 
@@ -1024,6 +1025,7 @@ def used(paper: dict) -> tuple[set[str], set[str]]:
 
 
 def breaks(old: dict, new: dict) -> list[str]:
+    """⟦three questions: is a route gone, is a field gone, is a field demanded|||ba câu hỏi: mất đường nào, mất trường nào, đòi thêm trường nào⟧"""
     found = []
     for path, methods in old["paths"].items():
         for method in methods.keys() - new["paths"].get(path, {}).keys():
@@ -1055,7 +1057,7 @@ if __name__ == "__main__":
     p('Three things have changed (`phone`, `gift`, and `cod` became `cash`), and two of them break somebody. `gift` has a default, so nobody has to send it. This little program sees the most frequent cases, not all of them (a new limit, a narrower list of words, lists inside lists). For a team there are finished tools, such as `oasdiff`. The point is that it runs by itself before the merge, not which one it is.', 'Có ba thứ thay đổi (`phone`, `gift`, và `cod` thành `cash`), hai trong số đó làm vỡ ai đó. `gift` có giá trị mặc định nên không ai phải gửi. Chương trình nhỏ này thấy được những trường hợp hay gặp nhất, không phải tất cả (giới hạn mới, danh sách chữ bị thu hẹp, danh sách lồng nhau). Cho cả đội thì có công cụ làm sẵn, chẳng hạn `oasdiff`. Điều đáng kể là nó tự chạy trước khi gộp mã, chứ không phải dùng cái nào.'),
     h('3. Two versions, one core', '3. Hai phiên bản, một lõi'),
     p('Sometimes you have to break something: `cod` really is a bad name. Then the old form stays alive next to the new one until nobody uses it any more. In FastAPI that is two routers with two prefixes. What they share lies one drawer down.', 'Có lúc bạn buộc phải làm vỡ: `cod` đúng là cái tên dở. Khi đó dạng cũ vẫn sống cạnh dạng mới cho tới khi không còn ai dùng. Trong FastAPI, đó là hai router với hai tiền tố. Phần dùng chung nằm ở ngăn dưới.'),
-    chay({ id: '1-5-hai', co: TG, app: 'main:app', tep: { 'main.py': `
+    chay({ id: '1-5-hai', o: '1-5-versions', co: TG, app: 'main:app', tep: { 'main.py': `
 from fastapi import APIRouter, FastAPI, HTTPException, Response
 from pydantic import BaseModel
 
@@ -1109,7 +1111,7 @@ app.include_router(v2)
     p('`deprecated=True` strikes the old routes through in `/docs`. It does not switch anything off and it does not tell any program. For that there are headers with a date, and above all you have to know who still calls; [API Design 4.3](/courses/api-design/learn?lessonSlug=api-4-3-deprecation) is about that part.', '`deprecated=True` gạch ngang các đường cũ trong `/docs`. Nó không tắt gì cả, cũng không báo cho chương trình nào. Muốn vậy thì có các header kèm ngày tháng, và trên hết bạn phải biết ai còn đang gọi; [API Design 4.3](/courses/api-design/learn?lessonSlug=api-4-3-deprecation) nói về phần đó.'),
     h('4. Types for Minh', '4. Kiểu dữ liệu cho Minh'),
     p('From the paper one can generate a program part for the other side. For TypeScript this takes one command. (You need Node.js for it; if you have none, just read along.)', 'Từ tờ giấy, có thể sinh ra một phần chương trình cho phía bên kia. Với TypeScript thì chỉ một lệnh. (Cần có Node.js; chưa có thì cứ đọc theo.)'),
-    chay({ id: '1-5-ts', motLan: true, an: ['main.py', 'show.py'], tep: { 'main.py': `
+    chay({ id: '1-5-ts', o: '1-5-types', motLan: true, tep: { 'main.py': `
 from typing import Literal
 
 from fastapi import FastAPI
@@ -1150,7 +1152,7 @@ text = open("api.d.ts", encoding="utf-8").read()
 start = text.index("PublicParcel: {")
 print("        " + text[start : text.index("};", start) + 2])
 ` }, lenh: ['uv run save_paper.py', 'npx --yes openapi-typescript@7.13.0 openapi.json -o api.d.ts', 'uv run show.py', 'npx --yes -p typescript@5.9.3 tsc --noEmit --strict page.ts'] }),
-    p('(`main.py` is the short form of the one above with one route, and `show.py` prints the piece of `api.d.ts` that belongs to our model.) Minh’s page still says `p.cod`. Now his computer tells him so on Monday, before anybody opens the page. (The guess at the end is wrong; the line and the word are right.) Nobody had to send a message. This is what the short name of part 1 was for as well: his editor offers `get_parcel`.', '(`main.py` là bản ngắn của tệp ở trên với một đường, còn `show.py` in ra mẩu của `api.d.ts` ứng với model của ta.) Trang của Minh vẫn viết `p.cod`. Giờ máy của Minh báo ngay từ thứ hai, trước khi có ai mở trang. (Câu đoán ở cuối thì sai; dòng và chữ bị lỗi thì đúng.) Không ai phải nhắn tin. Cái tên ngắn ở mục 1 cũng để làm việc này: trình soạn thảo của Minh gợi ý `get_parcel`.'),
+    p('`show.py` only prints the piece of `api.d.ts` that belongs to our model. Minh’s page still says `p.cod`. Now his computer tells him so on Monday, before anybody opens the page. (The guess at the end is wrong; the line and the word are right.) Nobody had to send a message. This is what the short name of part 1 was for as well: his editor offers `get_parcel`.', '`show.py` chỉ in ra mẩu của `api.d.ts` ứng với model của ta. Trang của Minh vẫn viết `p.cod`. Giờ máy của Minh báo ngay từ thứ hai, trước khi có ai mở trang. (Câu đoán ở cuối thì sai; dòng và chữ bị lỗi thì đúng.) Không ai phải nhắn tin. Cái tên ngắn ở mục 1 cũng để làm việc này: trình soạn thảo của Minh gợi ý `get_parcel`.'),
     bay(['the paper promises, nobody checks', 'giấy hứa, không ai kiểm'], 'A route with a response model keeps its word, because FastAPI builds the answer from it. A `JSONResponse` that you return yourself goes past all of that, whatever is written on the paper. That holds for the error handlers of Lesson 1.4, too: declare `Problem` under `responses`, and test it (Chapter 9).', 'Đường có model trả về thì giữ lời, vì FastAPI dựng câu trả lời từ model đó. Còn `JSONResponse` do bạn tự trả thì đi vòng qua tất cả, giấy ghi gì cũng mặc. Các trình xử lý lỗi ở Bài 1.4 cũng vậy: hãy khai `Problem` ở `responses`, và viết test cho nó (Chương 9).'),
     kexau('For an attacker `/openapi.json` is the map of the house: every door, every field, every limit, also the ones for the staff. Should one hide it? For an API that only your own page uses, yes, it costs nothing (Lesson 0.2). But do not rest on it. The addresses are in the JavaScript of the page anyway, and `/v1` stays reachable when nobody remembers it.\nDefence: every door locks by itself, whether it is on the map or not (Chapter 5). And use the map yourself: the list of all routes is the list of what has to be tested. Forgotten old versions have a place of their own in the OWASP list, API9: improper inventory management.', 'Với kẻ tấn công, `/openapi.json` là bản đồ ngôi nhà: mọi cánh cửa, mọi trường, mọi giới hạn, kể cả phần dành cho nhân viên. Có nên giấu không? API chỉ để trang của chính bạn dùng thì nên, chẳng tốn gì (Bài 0.2). Nhưng đừng yên tâm vì thế. Các địa chỉ đằng nào cũng nằm trong JavaScript của trang, còn `/v1` thì vẫn mở được dù chẳng ai nhớ tới.\nCách phòng: cửa nào tự khoá cửa đó, có trên bản đồ hay không cũng vậy (Chương 5). Và hãy tự dùng tấm bản đồ: danh sách mọi đường chính là danh sách những thứ phải thử. Phiên bản cũ bị bỏ quên có hẳn một mục trong danh sách OWASP, API9: quản lý danh mục không đúng cách.'),
   ],
@@ -1159,7 +1161,7 @@ print("        " + text[start : text.index("};", start) + 2])
     ['Let `try_compare.py` run. The papers in it are written by hand and as short as possible.', 'Cho `try_compare.py` chạy. Các tờ giấy trong đó viết tay và ngắn hết mức.'],
     ['Think: a new word in the `enum` of an **answer** is not found by us. Is it harmless?', 'Nghĩ thử: thêm một chữ vào `enum` của **câu trả lời** thì phép kiểm của ta không báo. Vậy có vô hại không?'],
   ], dat: ['your output is the one below. (On the third question: no. A program that knows five states meets a sixth. [API Design 4.4](/courses/api-design/learn?lessonSlug=api-4-4-app-di-dong) has the way out.)', 'kết quả của bạn giống bên dưới. (Về câu thứ ba: không. Chương trình chỉ biết năm trạng thái mà gặp cái thứ sáu. Lối ra có ở [API Design 4.4](/courses/api-design/learn?lessonSlug=api-4-4-app-di-dong).)'],
-  giai: [chay({ id: '1-5-lab', tep: { 'better_compare.py': `
+  giai: [chay({ id: '1-5-lab', o: '1-5-compare', tep: { 'better_compare.py': `
 def parameters(paper: dict) -> dict:
     return {
         (method.upper(), path, p["name"]): p

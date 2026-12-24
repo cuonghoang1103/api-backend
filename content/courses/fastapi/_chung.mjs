@@ -66,7 +66,8 @@ export const lay = (id, mau, n = 0) => { const m = KQ[id]?.ra?.[n]?.match(mau); 
 const LANG = { py: 'python', js: 'javascript', mjs: 'javascript', json: 'json', toml: 'toml', csv: 'plaintext', txt: 'plaintext', sh: 'bash', ini: 'ini', md: 'markdown', sql: 'sql', ts: 'typescript' };
 const tepHtml = (ten, src, n) => `<p><code>${esc(ten)}</code></p>\n<pre><code class="language-${LANG[ten.split('.').pop()] ?? 'plaintext'}">${esc(gon(chon(src, n)).trimEnd())}</code></pre>`;
 /**
- * Chạy tệp thật. { id, tep: { 'a.py': '…' }, lenh: 'python3 a.py' | […], go: 'dòng gõ vào\n', an: ['tệp không hiện mã'], cat: số dòng output tối đa }
+ * Chạy tệp thật. { id, o: 'thư mục', tep: { 'a.py': '…' }, lenh: 'python3 a.py' | […], go: 'dòng gõ vào\n' }
+ * `o` = tên thư mục người học tạo bằng fresh.py; các khối cùng `o` dùng chung tệp như trên máy họ. Mọi tệp đều hiện trên trang (_trang.py kiểm bằng cách làm theo đúng trang).
  * `go` ⇒ chạy trong pty, chữ gõ hiện trong output như ngoài đời. Lệnh kết thúc bằng ` ⟨2⟩` ⇒ chỉ hiện 2 dòng cuối, trước đó là "…".
  * `truoc: ['uv run …']` ⇒ lệnh chạy trước mà không hiện; hỏng thì khối hỏng.
  * `app: 'main:app'` ⇒ uvicorn phục vụ ứng dụng đó ở cổng 8000 suốt khối; `log: true` ⇒ in thêm những gì cửa sổ của máy chủ hiện ra. `nen: { lenh, cong }` ⇒ chương trình nền khác.
@@ -78,26 +79,30 @@ const tepHtml = (ten, src, n) => `<p><code>${esc(ten)}</code></p>\n<pre><code cl
  * Lời giải của phần thực hành: dòng `#---` tách định nghĩa với phần thử; phần thử + kết quả hiện ngay trong đề (xem bai()).
  */
 export const KHOI = [];
+/** Thư mục của người học: tệp nào trang đã cho gõ vào thư mục đó thì khối sau trong cùng thư mục có sẵn. Không còn tệp ẩn. */
+const THU_MUC = {};
 /** Dấu vân tay của một gói dự án riêng (`_du-lieu/<bo>/goi` + `khung`): gói đổi thì khối phải chạy lại. */
 const BAM_BO = {};
 const bamBo = (bo) => (BAM_BO[bo] ??= crypto.createHash('sha256').update(['goi', 'goi/data', 'khung'].flatMap((d) => { const g = new URL(`./_du-lieu/${bo}/${d}/`, import.meta.url); return fs.readdirSync(g, { withFileTypes: true }).filter((x) => x.isFile()).map((x) => x.name).sort().map((x) => x + fs.readFileSync(new URL(x, g), 'utf8')); }).join('\0')).digest('hex').slice(0, 16));
-export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = false, win, app, cuaSo, log, nen, motLan, may, bo, kin }) {
+export function chay({ id, o: tm = id, tep = {}, co = [], truoc, lenh, go, chiMa = false, win, app, cuaSo, log, nen, motLan, may, bo, kin }) {
   const tach = (b) => gon(b).split('#---\n');
   const cu = Object.fromEntries(co.map((t) => { if (!MA[t]) throw new Error(`${id}: _ma.mjs chưa có ${t}`); return [t, gon(MA[t].ma)]; }));
   const xua = co.filter((t) => MA[t].bai !== id.split('-').slice(0, 2).join('.'));
   const san = xua.filter((t) => MA[t].san); const goLai = xua.filter((t) => !MA[t].san);
   const nhac = (n) => (san.length ? `\n<p class="muted">${n ? 'Có sẵn trong thư mục dự án (Bài 0.1)' : 'From the project folder (Lesson 0.1)'}: ${san.map((t) => `<code>${esc(t)}</code>`).join(', ')}.</p>` : '') + (goLai.length ? `\n<p class="muted">${n ? 'Dùng lại từ bài trước' : 'Files from earlier lessons'}: ${goLai.map((t) => `<code>${esc(t)}</code> (${MA[t].bai})`).join(', ')}.</p>` : '');
-  const spec = { tep: { ...cu, ...Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])) }, lenh: [lenh].flat(), ...(truoc ? { truoc } : {}), ...(go !== undefined ? { go } : {}), ...(app ? { nen: { lenh: `python -m uvicorn ${app} --port 8000 --log-level ${log ? 'info' : 'warning'} --no-use-colors`, cong: 8000, ...(log ? { hien: 1 } : {}) } } : nen ? { nen } : {}), ...(motLan ? { motLan } : {}), ...(may ? { may } : {}), ...(bo ? { bo: [bo, bamBo(bo)] } : {}) };
+  const cuTm = THU_MUC[tm]; const nay = Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])); THU_MUC[tm] = { ...cuTm, ...nay };
+  const dongTm = (n) => `<p class="muted">📁 ${cuTm ? (n ? `Vẫn ở thư mục <code>${tm}</code>` : `Still in the folder <code>${tm}</code>`) : (n ? `Thư mục mới: <code>uv run fresh.py ${tm}</code>` : `New folder: <code>uv run fresh.py ${tm}</code>`)}</p>\n`;
+  const spec = { o: tm, tep: { ...cu, ...THU_MUC[tm] }, lenh: [lenh].flat(), ...(truoc ? { truoc } : {}), ...(go !== undefined ? { go } : {}), ...(app ? { nen: { lenh: `python -m uvicorn ${app} --port 8000 --log-level ${log ? 'info' : 'warning'} --no-use-colors`, cong: 8000, ...(log ? { hien: 1 } : {}) } } : nen ? { nen } : {}), ...(motLan ? { motLan } : {}), ...(may ? { may } : {}), ...(bo ? { bo: [bo, bamBo(bo)] } : {}) };
   const ra = ketQua('chay', id, spec);
-  KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });
+  KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win });
   const lenhMay = cuaSo ?? (app && (app === 'main:app' ? 'uv run fastapi dev' : `uv run fastapi dev ${app.split(':')[0].replace(/\./g, '/')}.py`));
   const kq = (n) => `${lenhMay ? `<p class="muted">${n ? 'Cửa sổ lệnh thứ nhất, để chạy suốt' : 'First terminal, leave it running'}: <code>${lenhMay}</code></p>\n` : ''}<div class="out">${esc(chon(ra[n], n)).trimEnd()}</div>${win ? ([win].flat().length > 3 ? `\n<p>Windows:</p>\n<pre><code class="language-powershell">${[win].flat().map(esc).join('\n')}</code></pre>` : `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>`) : ''}`;
   return {
     ve: (n) => {
-      const t = Object.entries(tep).filter(([a]) => !an.includes(a)).map(([a, b]) => tepHtml(a, tach(b).join(''), n)).join('\n');
-      return `${t}${t ? '\n' : ''}${chiMa ? '' : kq(n)}${nhac(n)}`;
+      const t = Object.entries(tep).map(([a, b]) => (gon(b).trim() ? tepHtml(a, tach(b).join(''), n) : `<p><code>${esc(a)}</code> (${n ? 'tệp trống' : 'empty file'})</p>`)).join('\n');
+      return `${dongTm(n)}${t}${t ? '\n' : ''}${chiMa ? '' : kq(n)}${nhac(n)}`;
     },
-    thu: (n) => `${Object.entries(tep).filter(([, b]) => /^#---$/m.test(b)).map(([, b]) => `<pre><code class="language-python">${esc(chon(tach(b)[1], n).trim())}</code></pre>\n`).join('')}${kin ? `<details><summary>${n ? 'Kết quả (mở sau khi bạn đã ghi ra dự đoán của mình)' : 'The output (open it after you have written down your guess)'}</summary>\n${kq(n)}\n</details>` : kq(n)}${nhac(n)}`,
+    thu: (n) => `${dongTm(n)}${Object.entries(tep).filter(([, b]) => /^#---$/m.test(b)).map(([, b]) => `<pre><code class="language-python">${esc(chon(tach(b)[1], n).trim())}</code></pre>\n`).join('')}${kin ? `<details><summary>${n ? 'Kết quả (mở sau khi bạn đã ghi ra dự đoán của mình)' : 'The output (open it after you have written down your guess)'}</summary>\n${kq(n)}\n</details>` : kq(n)}${nhac(n)}`,
   };
 }
 /** Đề lab: kết quả phải ra, đóng sẵn để người học tự chạy trước. */

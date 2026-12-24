@@ -11,6 +11,7 @@ import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from itertools import pairwise
 
 import httpx2
 
@@ -73,6 +74,10 @@ def new(**changes) -> dict:
     return ask("POST", LIST, 201, json=GOOD | changes).json()
 
 
+def number(code: str) -> int:
+    return int(code.removeprefix("SM-"))
+
+
 def expected(depot: str, *status: str) -> list[dict]:
     rows = [p for _, p in sorted(TRUTH.items())]
     return [p for p in rows if p["depot"] == depot and p["status"] in status]
@@ -98,6 +103,7 @@ def check_filters():
         while offset <= len(right):
             page = search(depot=depot, status=status, limit=7, offset=offset)
             need(page["total"] == len(right), f"total for {depot} {status}")
+            need((page["limit"], page["offset"]) == (7, offset), "limit and offset")
             got, offset = got + page["items"], offset + 7
         need(
             got == right, f"all pages of {depot} {status} together, sorted by code"
@@ -110,6 +116,12 @@ def check_filters():
     )
     page = search(depot="HUE", status="lost")
     need((page["items"], page["total"]) == ([], 0), "nothing found: an empty page")
+    fresh = new(depot="SG")
+    for params in ({}, {"depot": "SG"}, {"status": "waiting"}):
+        last = search(**params, limit=1)["total"] - 1
+        end = search(**params, limit=1, offset=last)["items"]
+        need(end == [fresh], f"a new parcel is the last one of the list {params}")
+    ask("DELETE", f"{LIST}/{fresh['code']}", 204)
 
 
 def check_filters_refused():
@@ -141,49 +153,78 @@ def check_one():
 
 def check_new():
     codes = []
-    for weight, fee in ((0.4, 15000), (2.9, 21000), (3, 24000), (30, 105000)):
+    prices = (0.4, 15000), (2.9, 21000), (3, 24000), (22.5, 81000), (30, 105000)
+    for weight, fee in (*prices, (0.01, 15000), (29.99, 102000)):
         answer = ask("POST", LIST, 201, json=GOOD | {"weight_kg": weight})
         got = answer.json()
         need(set(got) == set(FIELDS), f"a new parcel has the fields {sorted(got)}")
         need(got["fee"] == fee, f"fee for {weight} kg is {fee}, not {got['fee']}")
         need(got["promised"] == "2026-12-27", "`promised` is TODAY plus 3 days")
         need((got["status"], got["cod"]) == ("waiting", 0), "`status` or `cod`")
-        for name in ("receiver", "district", "depot"):
-            need(got[name] == GOOD[name], f"`{name}` is {got[name]!r}")
+        sent = GOOD | {"weight_kg": weight}
+        for name in ("receiver", "district", "depot", "weight_kg"):
+            need(got[name] == sent[name], f"`{name}` is {got[name]!r}")
         need(re.fullmatch(r"SM-\d{4}", got["code"]) is not None, "the new code")
         home = answer.headers.get("location")
         need(home == f"{LIST}/{got['code']}", f"location is {home!r}")
         again = ask("GET", home, 200).json()
         need(again == got | {"events": []}, "GET at `location` shows the same")
         codes.append(got["code"])
-    need(len(set(codes) - set(TRUTH)) == 4, "each parcel gets a code of its own")
-    need(codes == sorted(codes), "the codes go upwards")
-    need(new(cod=20_000_000)["cod"] == 20_000_000, "`cod` of 20 million")
-    need(new(receiver="L" * 80)["receiver"] == "L" * 80, "a name with 80 letters")
+    need(codes[0] not in TRUTH, "each parcel gets a code of its own")
+    ask("POST", LIST, 422, json=GOOD | {"receiver": ""})
+    codes.append(new()["code"])
+    steps = {number(b) - number(a) for a, b in pairwise(codes)}
+    need(steps == {1}, "the next code is the highest number so far plus one")
+    label = ask("GET", f"{LIST}/{codes[-1]}/label", 200).json()["label"]
+    need(label == f"*{codes[-1]}* SAO MAI EXPRESS", "the label of a new parcel")
+
+
+TEXTS = {"receiver": (1, 80), "phone": (8, 15), "address": (3, 120)}
+TEXTS |= {"district": (2, 40)}
+
+
+def check_limits():
+    """⟦both ends of every limit in the contract: just inside, just outside|||hai đầu của mọi giới hạn trong hợp đồng: vừa đủ, và vừa quá⟧"""
+    for name, (low, high) in TEXTS.items():
+        for n in (low, high):
+            ask("POST", LIST, 201, json=GOOD | {name: "0" * n})
+        for n in (low - 1, high + 1):
+            ask("POST", LIST, 422, json=GOOD | {name: "0" * n})
+    for change in (
+        {"cod": 0},
+        {"cod": 20_000_000},
+        {"cod": 1},
+        {"weight_kg": 0.05},
+    ):
+        got = new(**change)
+        need(got | change == got, f"sent {change}, kept as something else")
+    for change in (
+        {"weight_kg": 0},
+        {"weight_kg": -1},
+        {"weight_kg": 30.01},
+        {"cod": -1},
+        {"weight_kg": "2,5"},
+        {"cod": 20_000_001},
+        {"cod": 0.5},
+        {"cod": None},
+        {"depot": "DN"},
+        {"depot": "hn"},
+        {"depot": ""},
+        {"receiver": None},
+    ):
+        ask("POST", LIST, 422, json=GOOD | change)
 
 
 def check_new_refused():
     before = search()["total"]
-    for change in (
-        {"receiver": ""},
-        {"receiver": "L" * 81},
-        {"phone": "113"},
-        {"phone": "0" * 16},
-        {"address": "x"},
-        {"district": "x"},
-        {"depot": "DN"},
-        {"weight_kg": 0},
-        {"weight_kg": 30.1},
-        {"weight_kg": "2,5"},
-        {"cod": -1},
-        {"cod": 20_000_001},
-        {"fee": 0},
-        {"status": "delivered"},
-    ):
-        ask("POST", LIST, 422, json=GOOD | change)
+    for more in ({"fee": 0}, {"status": "delivered"}, {"code": "SM-9000"}):
+        ask("POST", LIST, 422, json=GOOD | more)
     for name in GOOD:
         rest = {k: v for k, v in GOOD.items() if k != name}
         ask("POST", LIST, 422, json=rest)
+    headers = {"content-type": "application/json"}
+    for text in ("{broken", "[]", '{"weight_kg": 1e999}'):
+        ask("POST", LIST, 422, content=text, headers=headers)
     need(search()["total"] == before, "refused parcels must not be kept")
 
 
@@ -196,15 +237,25 @@ def check_cancel():
     ask("GET", f"{LIST}/{first}", 404)
     ask("DELETE", f"{LIST}/{first}", 404)
     need(search()["total"] == before, "a cancelled parcel is not in the list")
-    need(new()["code"] > first, "the code of a cancelled parcel is not used again")
+    ask("GET", f"{LIST}/{first}/label", 404)
+    last = new()["code"]
+    need(number(last) == number(first) + 1, "a cancelled code is not used again")
+    # ⟦a parcel that was there from the start can be cancelled as well|||đơn có sẵn từ đầu cũng huỷ được⟧
+    for code in (c for c, p in TRUTH.items() if p["status"] == "waiting"):
+        if HOUSE.get(f"{LIST}/{code}").status_code == 200:
+            ask("DELETE", f"{LIST}/{code}", 204)
+            ask("GET", f"{LIST}/{code}", 404)
+            break
 
 
 def check_cancel_refused():
-    for status in ("delivered", "on_truck", "lost"):
+    for status in ("delivered", "on_truck", "returned", "lost"):
         code = next(c for c, p in TRUTH.items() if p["status"] == status)
         ask("DELETE", f"{LIST}/{code}", 409)
-        ask("GET", f"{LIST}/{code}", 200)
+        still = ask("GET", f"{LIST}/{code}", 200).json()["status"]
+        need(still == status, f"{code} was {status} and is now {still}")
     ask("DELETE", f"{LIST}/SM-0001", 404)
+    ask("DELETE", f"{LIST}/2001", 422)
 
 
 def check_problems():
@@ -213,6 +264,8 @@ def check_problems():
         ("GET", "/nothing-here", 404),
         ("DELETE", f"{LIST}/SM-2001", 409),
         ("GET", f"{LIST}/SM-0001/label", 404),
+        ("DELETE", f"{LIST}/SM-0001", 404),
+        ("GET", f"{LIST}/SM-2001/nothing", 404),
     ):
         problem(ask(method, path, status))
     answer = ask("PUT", LIST, 405)
@@ -224,62 +277,99 @@ def check_problems():
     )
 
 
+def refusal(names: tuple, secrets: tuple, method: str, path: str, **more) -> None:
+    """⟦a 422 that names every wrong field and quotes nothing|||một số 422 nêu tên mọi trường sai và không trích lại gì⟧"""
+    answer = ask(method, path, 422, **more)
+    errors = problem(answer).get("errors")
+    need(isinstance(errors, list), f"{method} {path}: 422 has a list `errors`")
+    named = " ".join(str(e.get("field")) for e in errors)
+    for name in names:
+        need(name in named, f"`errors` does not name the field {name}")
+    need(all(isinstance(e.get("message"), str) for e in errors), "no `message`")
+    for sent in secrets:
+        need(sent not in answer.text, f"{method} {path} quotes what was sent")
+
+
 def check_bad_forms():
     form = GOOD | {"receiver": "", "depot": "meo-luoi", "weight_kg": "nang-lam"}
-    answer = ask("POST", LIST, 422, json=form)
-    errors = problem(answer).get("errors")
-    need(isinstance(errors, list), "422 has a list `errors`")
-    names = " ".join(str(e.get("field")) for e in errors)
-    for name in ("receiver", "depot", "weight_kg"):
-        need(name in names, f"`errors` does not name the field {name}")
-    need(all(e.get("message") for e in errors), "every error has a `message`")
-    for sent in ("meo-luoi", "nang-lam"):
-        need(sent not in answer.text, "a refusal does not quote what was sent")
+    names = ("receiver", "depot", "weight_kg")
+    refusal(names, ("meo-luoi", "nang-lam"), "POST", LIST, json=form)
+    refusal(("phone",), ("0123",), "POST", LIST, json=GOOD | {"phone": "0123"})
+    refusal(
+        ("gift",), ("meo-luoi",), "POST", LIST, json=GOOD | {"gift": "meo-luoi"}
+    )
+    refusal(
+        ("limit", "depot"),
+        ("meo-luoi",),
+        "GET",
+        LIST,
+        params={"limit": 0, "depot": "meo-luoi"},
+    )
+    refusal(("depott",), ("meo-luoi",), "GET", LIST, params={"depott": "meo-luoi"})
+    refusal((), ("meo-luoi",), "GET", f"{LIST}/meo-luoi")
     headers = {"content-type": "application/json"}
-    for text in ('{"weight_kg": 1e999}', "{broken", "[]"):
-        problem(ask("POST", LIST, 422, content=text, headers=headers))
-    problem(ask("GET", LIST, 422, params={"limit": 0}))
+    for text in ('{"weight_kg": 1e999}', '{"receiver": "meo-luoi"', '["meo-luoi"]'):
+        refusal((), ("meo-luoi",), "POST", LIST, content=text, headers=headers)
 
 
 def check_label():
-    path = f"{LIST}/SM-2001/label"
-    label = {"code": "SM-2001", "label": "*SM-2001* SAO MAI EXPRESS"}
-    need(ask("GET", path, 200).json() == label, "the label of SM-2001")
+    codes = [c for c, p in TRUTH.items() if p["status"] != "waiting"][:30]
     with ThreadPoolExecutor(31) as people:
-        start = time.perf_counter()
-        printing = [people.submit(HOUSE.get, path) for _ in range(30)]
-        time.sleep(0.15)
-        asked = time.perf_counter()
-        need(ask("GET", "/v1/health", 200).json() == {"ok": True}, "/v1/health")
-        waited = time.perf_counter() - asked
-        need(all(p.result().status_code == 200 for p in printing), "30 labels")
-        total = time.perf_counter() - start
+        start = [people.submit(HOUSE.get, f"{LIST}/{c}/label") for c in codes]
+        waited = 0.0
+        while not all(p.done() for p in start):
+            asked = time.perf_counter()
+            need(ask("GET", "/v1/health", 200).json() == {"ok": True}, "/v1/health")
+            waited = max(waited, time.perf_counter() - asked)
+            time.sleep(0.02)
+        for code, p in zip(codes, start, strict=True):
+            right = {"code": code, "label": f"*{code}* SAO MAI EXPRESS"}
+            need(p.result().json() == right, f"the label of {code}")
     need(waited < 1, f"while labels are printed, /v1/health takes {waited:.1f} s")
-    need(total < 2, f"30 labels at the same time take {total:.1f} s")
+    ask("GET", f"{LIST}/2001/label", 422)
+
+
+def fields(paper: dict, schema: dict, depth: int = 0) -> set[str]:
+    """⟦all names in a form, also those behind a $ref|||mọi tên có trong một dạng dữ liệu, kể cả nằm sau $ref⟧"""
+    found = set(schema.get("properties", {}))
+    inner = [*schema.get("properties", {}).values(), schema.get("items", {})]
+    for word in ("anyOf", "allOf", "oneOf"):
+        inner += schema.get(word, [])
+    if "$ref" in schema:
+        name = schema["$ref"].split("/")[-1]
+        inner.append(paper["components"]["schemas"][name])
+    for part in inner if depth < 8 else []:
+        if isinstance(part, dict):
+            found |= fields(paper, part, depth + 1)
+    return found
 
 
 def check_paper():
-    paths = ask("GET", "/openapi.json", 200).json()["paths"]
-    for path, method, good, more in (
-        (LIST, "get", "200", []),
-        (LIST, "post", "201", []),
-        (LIST + "/{code}", "get", "200", ["404"]),
-        (LIST + "/{code}", "delete", "204", ["404", "409"]),
-        (LIST + "/{code}/label", "get", "200", ["404"]),
-        ("/v1/health", "get", "200", []),
+    paper = ask("GET", "/openapi.json", 200).json()
+    one, line = LIST + "/{code}", set(FIELDS)
+    for path, method, good, more, names in (
+        (LIST, "get", "200", [], line | {"items", "total", "limit", "offset"}),
+        (LIST, "post", "201", [], line),
+        (one, "get", "200", ["404"], line | {"events", "at", "kind"}),
+        (one, "delete", "204", ["404", "409"], set()),
+        (one + "/label", "get", "200", ["404"], set()),
+        ("/v1/health", "get", "200", [], set()),
     ):
-        path = next(
-            (p for p in paths if re.sub(r"\{.*?\}", "{code}", p) == path), path
+        same = [
+            p for p in paper["paths"] if re.sub(r"\{.*?\}", "{code}", p) == path
+        ]
+        about = paper["paths"].get(same[0] if same else path, {}).get(method, {})
+        answers, where = (
+            about.get("responses", {}),
+            f"paper: {method.upper()} {path}",
         )
-        answers = paths.get(path, {}).get(method, {}).get("responses", {})
-        where = f"/openapi.json: {method.upper()} {path}"
-        for number in [good, *more]:
-            need(number in answers, f"{where} does not mention {number}")
+        for status in [good, *more]:
+            need(status in answers, f"{where} does not mention {status}")
         kinds = answers[good].get("content", {}).values()
-        need(
-            good == "204" or any(k.get("schema") for k in kinds),
-            f"{where} does not say what {good} looks like",
-        )
+        forms = [k["schema"] for k in kinds if k.get("schema")]
+        need(good == "204" or forms != [], f"{where}: what does {good} look like?")
+        shown = set().union(*(fields(paper, form) for form in forms))
+        need(names <= shown, f"{where} does not show {sorted(names - shown)}")
 
 
 CHECKS = [
@@ -288,7 +378,8 @@ CHECKS = [
     ("list: refuses what makes no sense", check_filters_refused),
     ("one parcel with its events", check_one),
     ("new parcel: 201, location, fee", check_new),
-    ("new parcel: refuses bad forms", check_new_refused),
+    ("new parcel: both ends of every limit", check_limits),
+    ("new parcel: refuses unknown, missing, broken", check_new_refused),
     ("cancel: gone, and stays gone", check_cancel),
     ("cancel: 409 when it is too late", check_cancel_refused),
     ("every refusal has the same form", check_problems),

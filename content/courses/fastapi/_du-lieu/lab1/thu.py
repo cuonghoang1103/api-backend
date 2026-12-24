@@ -4,7 +4,7 @@ import os, re, shutil, socket, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-DAY = Path(__file__).parent; MA = DAY.parent.parent / "_ma"; DATA = Path(sys.argv[1]); LOC = sys.argv[2] if len(sys.argv) > 2 else ""
+DAY = Path(__file__).parent; MA = DAY.parent.parent / "_ma"; DATA = Path(sys.argv[1]); LOC = next((x for x in sys.argv[2:] if not x.startswith("-")), "")
 sys.path.insert(0, str(DAY)); from loi import LOI
 mot = lambda s: re.sub(r"⟦([\s\S]*?)\|\|\|([\s\S]*?)⟧", r"\1", s)
 
@@ -27,17 +27,18 @@ def cham(viec):
                 time.sleep(0.1)
             ra = subprocess.run([sys.executable, "check_lab1.py"], cwd=t, env=env, capture_output=True, text=True, timeout=200)
             hai = subprocess.run([sys.executable, "check_lab1.py"], cwd=t, env=env, capture_output=True, text=True, timeout=200) if not tep else ra
-            m = re.search(r"(\d+) of 60", ra.stdout); m2 = re.search(r"(\d+) of 60", hai.stdout)
+            m = re.search(r"(\d+) of 65", ra.stdout); m2 = re.search(r"(\d+) of 65", hai.stdout)
             return viec, min(int(m[1]), int(m2[1])) if m and m2 else None, ra.stdout + ra.stderr[-500:]
         finally:
             may.terminate(); may.wait(10)
 
 
+if LOC and not any(LOC in x[1] for x in LOI): sys.exit(f"không có lỗi nào mang tên {LOC!r}")
 viec = [(b, "lời giải " + b, "", "", "") for b in "ab"] + [x for x in LOI if LOC in x[1]]
 hong = 0
 with ThreadPoolExecutor(3) as nhom:
     for (bo, ten, tep, *_), diem, ra in nhom.map(cham, viec):
-        dung = (diem == 60) if not tep else (diem is not None and diem < 60)
+        dung = (diem == 65) if not tep else (diem is not None and diem < 65)
         hong += not dung
         if not dung or not tep or LOC: print("OK " if dung else "SAI", bo, ten, diem, "" if dung and not LOC else "\n" + ra)
         elif "-v" in sys.argv: print("OK ", bo, ten, diem)

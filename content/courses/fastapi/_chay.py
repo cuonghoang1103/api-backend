@@ -65,15 +65,18 @@ def chay(v):
 def chay_khoi(v):
     global NHA
     NHA = "/home/an/" + (v["bo"][0] if v.get("bo") else "tra-don")
+    global O
+    O = os.path.join(GOC, "lessons", v["o"])   # như fresh.py: mỗi ví dụ một thư mục
+    shutil.copytree(os.path.join(GOC, "data"), os.path.join(O, "data"))
     for ten, nd in v["tep"].items():
-        os.makedirs(os.path.dirname(os.path.join(GOC, ten)) or GOC, exist_ok=True)
-        with open(os.path.join(GOC, ten), "w", encoding="utf-8", newline="") as f:
+        os.makedirs(os.path.dirname(os.path.join(O, ten)) or O, exist_ok=True)
+        with open(os.path.join(O, ten), "w", encoding="utf-8", newline="") as f:
             f.write(nd)
     if v.get("nen"):
         with contextlib.suppress(OSError), socket.create_connection(("127.0.0.1", v["nen"]["cong"]), 1):
             raise RuntimeError(f"cổng {v['nen']['cong']} đang có chương trình khác dùng, kết quả sẽ không đáng tin")
         nhat_ky = tempfile.TemporaryFile() if v["nen"].get("hien") else subprocess.DEVNULL
-        nen = subprocess.Popen(["bash", "-c", "exec " + v["nen"]["lenh"]], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=nhat_ky, stderr=nhat_ky, start_new_session=True)
+        nen = subprocess.Popen(["bash", "-c", "exec " + v["nen"]["lenh"]], cwd=O, env=ENV, stdin=subprocess.DEVNULL, stdout=nhat_ky, stderr=nhat_ky, start_new_session=True)
         try:
             for _ in range(120):
                 with contextlib.suppress(OSError), socket.create_connection(("127.0.0.1", v["nen"]["cong"]), 1):
@@ -111,7 +114,7 @@ def hai_lan(v):
 
 
 def chay_lenh(v):
-    ra, cho_dung = [], GOC
+    ra, cho_dung = [], O
     if v.get("may"):   # chạy ở máy khác qua ssh (bài cần Docker); chỉ thư viện chuẩn
         xa = f"/tmp/fastapi-{os.getpid()}"
         subprocess.run(["scp", "-qr", GOC, f"{v['may']}:{xa}"], check=True, timeout=120)
@@ -124,7 +127,7 @@ def chay_lenh(v):
             subprocess.run(["ssh", v["may"], f"rm -rf {xa}; for c in $(docker ps -aq --filter name=^fastapi-); do timeout 20 docker rm -f $c; done"], check=True, timeout=90)
         return sach("\n".join(ra))
     for lenh in v.get("truoc", []):
-        subprocess.run(["bash", "-c", lenh], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=600)
+        subprocess.run(["bash", "-c", lenh], cwd=O, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=600)
     for lenh in v["lenh"]:
         m = re.fullmatch(r"(.*?) ⟨(\d+)⟩", lenh)
         lenh, giu = (m[1], int(m[2])) if m else (lenh, 0)
@@ -135,7 +138,7 @@ def chay_lenh(v):
         that = lenh
         if v.get("go") is not None:
             cha, con = pty.openpty()
-            q = subprocess.Popen(["bash", "-c", that], cwd=GOC, env=ENV, stdin=con, stdout=con, stderr=con, close_fds=True)
+            q = subprocess.Popen(["bash", "-c", that], cwd=O, env=ENV, stdin=con, stdout=con, stderr=con, close_fds=True)
             os.close(con)
             buf, cho = b"", v["go"].split("\n")
             if cho and cho[-1] == "":

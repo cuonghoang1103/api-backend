@@ -4,8 +4,10 @@ The project folder of the course FastAPI on cuongthai.com. The parcel service Sa
 Express, all people, addresses and phone numbers are invented.
 
     uv sync                 installs FastAPI and everything it needs
+    uv run fresh.py NAME    makes a clean folder lessons/NAME for one example
+    cd lessons/NAME         in both terminals
     uv run fastapi dev      starts your API; leave it running
-    uv run ask.py /docs     asks it something, from a second terminal
+    uv run ask.py /docs     asks it something, from the second terminal
 
 Ready for you: world.py (reads data/), ask.py (sends one request), many.py (sends many),
 label.py and check_lab1.py (Lesson 1.7).

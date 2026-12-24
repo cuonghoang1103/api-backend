@@ -367,7 +367,8 @@ async function napNguCanh(opts: ExamTutorAskOpts) {
     : loadPracticeContext(opts.questionId, opts.userId);
 }
 
-function buildTutorCall(opts: ExamTutorAskOpts, { question, courseLabel }: Awaited<ReturnType<typeof napNguCanh>>): { system: string; messages: TutorMessage[] } {
+/** Xuất ra cho phép thử lời dặn thật (`cuongMini/tenHang.test.ts`). */
+export function buildTutorCall(opts: ExamTutorAskOpts, { question, courseLabel }: Awaited<ReturnType<typeof napNguCanh>>): { system: string; messages: TutorMessage[] } {
   if (opts.mode === 'free_qa') {
     const q = (opts.question || '').trim();
     if (!q) throw new AppError('Hãy nhập câu hỏi.', 400);

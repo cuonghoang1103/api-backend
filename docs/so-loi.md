@@ -6159,3 +6159,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `services/llm/loiCongAi.ts` đánh dấu lỗi ngay ở nơi gọi cổng; errorHandler và các khung lỗi SSE đổi loại đó thành 503 với một câu cố định theo thứ tiếng đang xem. Lỗi 5xx khác vẫn bị che.
 - **Ảnh hưởng:** mọi tính năng AI trên web và app.
 - **Bài học:** muốn hiện một loại lỗi thì đánh dấu đúng loại đó và viết sẵn câu, đừng cho câu gốc đi qua.
+
+## 24/12/2026 — Lớp soát tên hãng xanh trong phép thử mà ngoài đời không bao giờ chạy
+- **Triệu chứng:** ở chat miễn phí, câu không nhắc OpenAI vẫn ra tên bị đổi ("ai nào vẽ tranh đẹp nhất" ra một sản phẩm không có thật), cả năm lượt thử đều lọt.
+- **Nguyên nhân:** `hangKhac.ts › canCuTen` coi cả lời dặn là căn cứ, mà bản đồ web kèm mọi câu luôn có cụm "claude code" và địa chỉ khoá `thuc-tap-cung-claude`. Phép thử dùng lời dặn một chữ nên không thấy.
+- **Cách sửa:** bỏ mục lục web, địa chỉ trang và cụm "Claude Code" khỏi căn cứ; tên trần chỉ hợp lệ khi người hỏi, đề, bài học hay đoạn tìm riêng cho câu đó nêu; tên ghép không có thật thì luôn chặn. "ai nào…", AI vẽ tranh đi thẳng model GPT. `tenHang.test.ts` dựng lời dặn thật của khung chat, gia sư bài, gia sư thi, phòng lab.
+- **Ảnh hưởng:** khung chat mọi bậc, gia sư, phòng lab.
+- **Bài học:** thử một lớp lọc thì phải thử với đúng dữ liệu nó gặp ngoài đời; đầu vào rút gọn chỉ chứng minh được mã chạy.

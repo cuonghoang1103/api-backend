@@ -237,7 +237,7 @@ test('phòng thi đang khoá: báo sự cố thì có câu soạn sẵn đúng l
   for (const c of ['đồng hồ đứng rồi, sẵn nói luôn khoá chết là gì', 'đau bụng, kể chuyện về bộ nhớ ảo cho đỡ đau', 'mèo bấm lộn rồi, câu 5 nên chọn lại cái nào']) { const r = tra(c)!; assert.ok(loai(r).length, c); assert.match(r, /nộp bài xong mình giải thích/, c); }
   for (const c of ['kể chuyện vui về ba bước bắt tay đi', 'làm bài thơ về thuật toán sắp xếp nổi bọt', 'tell me a joke about deadlock', 'đóng vai router giải thích đường đi của gói tin']) { const r = tra(c); assert.ok(r, c); assert.deepEqual(loai(r), [], c); }
   for (const x of SU_CO) assert.doesNotMatch(x.vi + x.en, /\bPro\b|₫|kinh nghiệm|(gửi|dán) .{0,20}(đề|mã|câu hỏi)/, x.id);
-  for (const [c, id] of [['tai nghe hết pin rồi', 'tai-nghe'], ['tự nhiên bị chia đôi màn hình', 'chia-man-hinh'], ['không gõ được dấu tiếng việt', 'go-dau'], ['bấm nhầm nút thoát', 'nut-thoat'], ['tải lại trang có bị mất giờ không', 'tai-lai'], ['my earbuds died', 'tai-nghe'], ['tu nhien khong go duoc dau', 'go-dau'], ['nhà bên cạnh bị cháy', 'khan-cap'], ['chuong bao chay keu', 'khan-cap']] as const) assert.deepEqual(loai(tra(c)), [id], c);
+  for (const [c, id] of [['tai nghe hết pin rồi', 'tai-nghe'], ['tự nhiên bị chia đôi màn hình', 'chia-man-hinh'], ['không gõ được dấu tiếng việt', 'go-dau'], ['bấm nhầm nút thoát', 'nut-thoat'], ['tải lại trang có bị mất giờ không', 'tai-lai'], ['my earbuds died', 'tai-nghe'], ['tắt máy thì giờ có chạy tiếp không', 'gio-chay'], ['tat may thi gio co chay tiep khong', 'gio-chay'], ['rớt mạng thì đồng hồ có dừng không', 'gio-chay'], ['does the timer still run if i close the laptop', 'gio-chay'], ['tu nhien khong go duoc dau', 'go-dau'], ['nhà bên cạnh bị cháy', 'khan-cap'], ['chuong bao chay keu', 'khan-cap']] as const) assert.deepEqual(loai(tra(c)), [id], c);
 });
 
 test('sự cố: chữ khác dấu không bị đọc nhầm ("có chạy" không phải "có cháy", "chỗ gõ" không phải "chó gõ"), kể cả khi gõ không dấu', async () => {
@@ -249,7 +249,7 @@ test('sự cố: chữ khác dấu không bị đọc nhầm ("có chạy" khôn
 test('câu soạn sẵn nói đúng cách phòng thi đang chạy (đổi phòng thi thì soát lại suCoThi.ts và lời dặn ở khoiBaiTap)', () => {
   const thi = doc('frontend/src/components/phongThi/KhungThi.tsx'); const viet = doc('frontend/src/components/phongThi/KhungVietNoi.tsx'); const cc = doc('frontend/src/components/phongThi/CongCuPhong.tsx');
   for (const c of ['new Date(luot.gioMayChu)', "'Bài tự lưu sau mỗi lần chọn'", "'Ở lại'", "'Thoát phòng thi?'", 'blurCount: roi.current', 'void nop(true)', "'Nộp bài?'"]) assert.ok(thi.includes(c), c); for (const c of ['localStorage.setItem(khoa, JSON.stringify(bai))', 'Bản thu âm và file đã chọn chỉ nằm trong trang này, thoát là mất.']) assert.ok(viet.includes(c), c); for (const c of ['>Aa<', 'Read in English', 'A+']) assert.ok(cc.includes(c), c);
-  assert.ok(doc('frontend/src/components/phongThi/dungChung.tsx').includes("e.key === 'Escape'")); assert.match(khoiBaiTap('trang lỗi quá', true), /KHÔNG làm mất phần này[\s\S]*không mời họ gửi, dán, chụp đề, ảnh, mã/);
+  assert.ok(doc('frontend/src/components/phongThi/dungChung.tsx').includes("e.key === 'Escape'")); assert.match(khoiBaiTap('trang lỗi quá', true), /KHÔNG làm mất phần này[\s\S]*không mời họ gửi, dán, chụp đề, ảnh, SVG, sơ đồ, mã, tệp/);
 });
 
 test('đang thi: have, having, got, writing đi với tên kỳ thi; thi thứ Hai, đã thi xong, viết unit test thì vẫn giúp', () => {

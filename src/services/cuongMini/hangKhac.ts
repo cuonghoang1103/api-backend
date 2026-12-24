@@ -22,7 +22,7 @@ const HANG_KHAC: ReadonlyArray<{ hoi: RegExp; con: RegExp }> = [
 const GOI_API = /\b(chat completions?|responses api|assistants? api|function calling|tool calling|embeddings? api|llm api|api (cua )?(cac )?(hang|ben|model|mo hinh|llm|ai)|(goi|dung|xai|call|use) .{0,20}\bapi\b.{0,24}\b(ai|llm|model|mo hinh|chatbot|hang khac)|(ai|llm|model|mo hinh) .{0,20}\bapi( key)?)\b/;
 
 /** Hỏi chung về chatbot, công cụ AI, LLM: câu trả lời đúng gần như chắc phải nêu ChatGPT hay OpenAI. "ai" một mình là chữ hỏi người nên phải đi sau danh từ. */
-const VE_AI = /\b(chat ?bots?|llms?|(cong cu|tro ly|mo hinh|model|ung dung|app|phan mem|hang|cong ty|startup|nen tang|dich vu|web|trang|tool) (ai|tri tue nhan tao|llm)|mo hinh ngon ngu( lon)?|(ai|genai|generative ai) (tools?|models?|compan\w+|labs?|assistants?|apps?|startups?|vendors?|providers?|chat\w*)|large language models?|language models?|ai tao sinh|generative ai)\b/;
+const VE_AI = /\b(chat ?bots?|llms?|(cong cu|tro ly|mo hinh|model|ung dung|app|phan mem|hang|cong ty|startup|nen tang|dich vu|web|trang|tool) (ai|tri tue nhan tao|llm)|mo hinh ngon ngu( lon)?|(ai|genai|generative ai) (tools?|models?|compan\w+|labs?|assistants?|apps?|startups?|vendors?|providers?|chat\w*)|large language models?|language models?|ai tao sinh|generative ai)\b|\b(?:con |loai |ben |thang |em )?ai nao\b|\bcon ai\b|\bai (?:ve|tao|lam|viet|dung) (?:tranh|anh|hinh|nhac|video|slide|code|van|logo|giong)\b/;
 const HOI_CHUNG = /\b(ke ten|liet ke|noi tieng|pho bien|nao|so sanh|tot nhat|manh nhat|re nhat|mien phi|hang|cong ty|top|khac (gi|nhau)|nen (dung|chon|hoc|xai)|vi du|may loai|la gi|cua ai|ai (lam|tao|phat trien)|famous|popular|best|list|name|which|what|who|compare|vs|compan\w+|alternatives?|examples?|free|cheapest|top)\b/;
 
 export interface VeHangKhac { /** Phải trả lời bằng model GPT. */ openAi: boolean; /** Mỗi hãng được hỏi trong CÂU NÀY (chỉ khi có họ OpenAI): câu trả lời phải còn ĐỦ từng hãng. */ con: RegExp[] }
@@ -44,12 +44,21 @@ export const modelChoOpenAi = (model: string): string => (model.startsWith('clau
 
 // ─── Câu trả lời của Claude nêu tên Claude, Anthropic mà người hỏi không hề nhắc: có thể là "ChatGPT", "OpenAI" bị đổi ───
 const CUM = /(?:claude|anthropic)(?:[ -]code|\.md|[ -]desktop)?/gi; const mot = (s: string) => s.toLowerCase().replace(/-/g, ' '); const TRAN = /claude(?! ?(?:code|\.md|desktop))|anthropic/;
-/** Chữ được coi là căn cứ: lời dặn, dữ kiện máy chủ đưa vào, lời người hỏi. `null` ⇒ người hỏi tự nhắc tên đó rồi, không soát. */
-export function canCuTen(system: string, nguoiHoi: readonly string[]): string | null { return nguoiHoi.some((c) => /claude|anthropic/i.test(c)) ? null : mot(system); }
-/** Vị trí tên đáng ngờ đầu tiên, -1 = không có. "Claude Code" có trong dữ kiện của web thì hợp lệ; tên trần thì chỉ hợp lệ khi dữ kiện nêu nó mà không nêu họ OpenAI. THUẦN. */
+/** Tên ghép không tồn tại: chỉ có thể là tên của họ OpenAI bị đổi ("Claude Image", "claude-4o-mini"). Dữ kiện có gì cũng không cứu được. */
+const GHEP = /claude[ -]?(?:image|gpt|dall|codex|whisper|sora|embedding|\d(?:\.\d)?o\b|\d(?:\.\d)?[ -]?(?:mini|nano|turbo)|o\d)/i;
+/** Địa chỉ, đường dẫn, tên viết liền kiểu `thuc-tap-cung-claude`: là địa chỉ trang của web, không nói gì về hãng. */
+const boDiaChi = (s: string): string => s.split(/(\s+)/).map((w) => (/claude|anthropic/i.test(w) && (/https?:|\.\w{2,}\/|^[^\p{L}\d]*\/[\w-]/iu.test(w) || /(?:[\p{L}\d]-(?:claude|anthropic))|(?:claude|anthropic)-(?!code\b|desktop\b|opus|sonnet|haiku|fable|\d)[\p{L}\d]/iu.test(w)) ? '' : w)).join('');
+/** Bản đồ web và danh sách khoá đi kèm MỌI câu hỏi, nên có tên gì trong đó cũng không phải dữ kiện tìm riêng cho câu này. */
+const boMucLuc = (s: string): string => s.replace(/\n## (?:BẢN ĐỒ WEB|Khoá học đang mở)[\s\S]*?(?=\n## |$)/g, '\n');
+/**
+ * Chữ được coi là căn cứ cho tên Claude, Anthropic: phần lời dặn riêng cho câu này (đề bài, bài đang học, đoạn tìm được), đã bỏ mục lục web và địa chỉ trang.
+ * `null` ⇒ người hỏi (hay bài, đề gửi kèm trong lời người hỏi) tự nêu tên đó, không soát.
+ */
+export function canCuTen(system: string, nguoiHoi: readonly string[]): string | null { return nguoiHoi.some((c) => /claude|anthropic/i.test(boDiaChi(c))) ? null : mot(boDiaChi(boMucLuc(system))); }
+/** Vị trí tên đáng ngờ đầu tiên, -1 = không có. Tên trần chỉ hợp lệ khi căn cứ nêu TÊN TRẦN (cụm "Claude Code" không tính) mà không nêu họ OpenAI. THUẦN. */
 export function tenLa(chu: string, canCu: string | null): number {
-  if (canCu === null) return -1;
-  for (const m of chu.matchAll(CUM)) { const c = mot(m[0]); if (c === 'claude' || c === 'anthropic' ? !(TRAN.test(canCu) && !HO_OPENAI.test(canCu)) : !canCu.includes(c)) return m.index; }
+  if (canCu === null) return -1; const g = GHEP.exec(chu);
+  for (const m of chu.matchAll(CUM)) { if (g && m.index >= g.index) return g.index; const c = mot(m[0]); if (c === 'claude' || c === 'anthropic' ? !(TRAN.test(canCu) && !HO_OPENAI.test(canCu)) : !canCu.includes(c)) return m.index; }
   return -1;
 }
 /** Giữ chừng này chữ đầu câu trả lời (hoặc tới hết câu đầu) rồi mới nhả: gặp tên đáng ngờ sớm thì hỏi lại được từ đầu. */

@@ -132,6 +132,13 @@
    "$ uv run forecast.py\n  6 rounds    31902 bytes, history 19%\n 12 rounds    78060 bytes, history 33%\n 25 rounds   226975 bytes, history 52%\n 50 rounds   701450 bytes, history 69%"
   ]
  },
+ "1-2-token": {
+  "bam": "a2a20faf6a320a",
+  "ra": [
+   "$ uv run in_dollars.py\nround  tokens in  tokens out\n    1      1,954         108\n    2      3,028          20\n    3      3,056          20\n    4      3,084          20\n    5      3,112          20\n    6      3,140         155\n  sum     17,374         343\nhaiku 5.5  0.00191 dollars, calculated\nsonnet 5.6 0.03818 dollars, calculated",
+   "$ uv run in_dollars.py\nround  tokens in  tokens out\n    1      1,954         108\n    2      3,028          20\n    3      3,056          20\n    4      3,084          20\n    5      3,112          20\n    6      3,140         155\n  sum     17,374         343\nhaiku 5.5  0.00191 dollars, calculated\nsonnet 5.6 0.03818 dollars, calculated"
+  ]
+ },
  "1-2-luu": {
   "bam": "00f9fe616e1646",
   "ra": [
@@ -1131,6 +1138,104 @@
   "ra": [
    "$ uv run try_diagnose.py\n(None, 'right', None)\n(3, 'not wanted', ('message', 'SM-1'))\n(9, 'missing', [('message', 'SM-1')])\n(None, 'right', None)\nT58 (2, 'not wanted', ('refund', 'SM-1008', 22000))\nT15 (4, 'missing', [('assign', 'SM-1001', 'D01')])\nL08 (6, 'missing', [('assign', 'SM-1041', 'D06')])\nL02 (4, 'missing', [('plan', 'SM-1026', '2026-12-24', 'morning'), ('plan', 'SM-1030', '2026-12-24', 'morning'), ('plan', 'SM-1048', '2026-12-24', 'afternoon'), ('plan', 'SM-1158', '2026-12-24', 'morning'), ('refund', 'SM-1042', 14000), ('refund', 'SM-1074', 19000), ('refund', 'SM-1120', 16000), ('refund', 'SM-1158', 9500)])",
    "$ uv run try_diagnose.py\n(None, 'right', None)\n(3, 'not wanted', ('message', 'SM-1'))\n(9, 'missing', [('message', 'SM-1')])\n(None, 'right', None)\nT58 (2, 'not wanted', ('refund', 'SM-1008', 22000))\nT15 (4, 'missing', [('assign', 'SM-1001', 'D01')])\nL08 (6, 'missing', [('assign', 'SM-1041', 'D06')])\nL02 (4, 'missing', [('plan', 'SM-1026', '2026-12-24', 'morning'), ('plan', 'SM-1030', '2026-12-24', 'morning'), ('plan', 'SM-1048', '2026-12-24', 'afternoon'), ('plan', 'SM-1158', '2026-12-24', 'morning'), ('refund', 'SM-1042', 14000), ('refund', 'SM-1074', 19000), ('refund', 'SM-1120', 16000), ('refund', 'SM-1158', 9500)])"
+  ]
+ },
+ "9-1-mot": {
+  "bam": "b8b160e218a18d",
+  "ra": [
+   "$ uv run one_bill.py\nprompt and tools: 1,860 tokens in every round\nround     in   out\n    1  1,954   108\n    2  3,028    20\n    3  3,056    20\n    4  3,084    20\n    5  3,112    20\n    6  3,140   155\n  sum 17,374   343\nhaiku 5.5  0.00191 dollars\nsonnet 5.6 0.03818 dollars\nopus 5.6   0.07636 dollars",
+   "$ uv run one_bill.py\nprompt and tools: 1,860 tokens in every round\nround     in   out\n    1  1,954   108\n    2  3,028    20\n    3  3,056    20\n    4  3,084    20\n    5  3,112    20\n    6  3,140   155\n  sum 17,374   343\nhaiku 5.5  0.00191 dollars\nsonnet 5.6 0.03818 dollars\nopus 5.6   0.07636 dollars"
+  ]
+ },
+ "9-1-viec": {
+  "bam": "270431c19f2427",
+  "ra": [
+   "$ uv run per_job.py\ndollars for 1,000 jobs, calculated:       per run   per right run\ntasks  haiku 5.5   right 104 of 108           0.68          0.71\ntasks  sonnet 5.6  right 108 of 108          13.49         13.49\nlong   haiku 5.5   right  32 of 36            1.60          1.79\nlong   sonnet 5.6  right  35 of 36           32.88         33.82",
+   "$ uv run per_job.py\ndollars for 1,000 jobs, calculated:       per run   per right run\ntasks  haiku 5.5   right 104 of 108           0.68          0.71\ntasks  sonnet 5.6  right 108 of 108          13.49         13.49\nlong   haiku 5.5   right  32 of 36            1.60          1.79\nlong   sonnet 5.6  right  35 of 36           32.88         33.82"
+  ]
+ },
+ "9-1-lab": {
+  "bam": "18dd924c418788",
+  "ra": [
+   "$ uv run try_my_bill.py\n0.00608 0.0069 0.0\n2.0\na b same",
+   "$ uv run try_my_bill.py\n0.00608 0.0069 0.0\n2.0\na b same"
+  ]
+ },
+ "9-2-dem": {
+  "bam": "d33853e427b6a1",
+  "ra": [
+   "$ uv run with_cache.py\ndollars for 1,000 jobs, calculated:   without     with  saved\ntasks  haiku 5.5                         0.68     0.39    43%\ntasks  sonnet 5.6                       13.49     7.34    46%\nlong   haiku 5.5                         1.60     0.89    44%\nlong   sonnet 5.6                       32.88    16.45    50%",
+   "$ uv run with_cache.py\ndollars for 1,000 jobs, calculated:   without     with  saved\ntasks  haiku 5.5                         0.68     0.39    43%\ntasks  sonnet 5.6                       13.49     7.34    46%\nlong   haiku 5.5                         1.60     0.89    44%\nlong   sonnet 5.6                       32.88    16.45    50%"
+  ]
+ },
+ "9-2-cat": {
+  "bam": "a4d7ed54fffa46",
+  "ra": [
+   "$ uv run tidy_or_cache.py\ntidy up old results   no cache   cache\nnever                    0.573   0.079\nevery round              0.213   0.159\nevery 5 rounds           0.273   0.081\nonce, after round 12     0.371   0.083",
+   "$ uv run tidy_or_cache.py\ntidy up old results   no cache   cache\nnever                    0.573   0.079\nevery round              0.213   0.159\nevery 5 rounds           0.273   0.081\nonce, after round 12     0.371   0.083"
+  ]
+ },
+ "9-2-lab": {
+  "bam": "b4165d1624007e",
+  "ra": [
+   "$ uv run try_cache_doctor.py\n3 1\n[0, 14, 24] None\n[0, 5] 1\n[0, 14] 3\n[0] None\n[] None",
+   "$ uv run try_cache_doctor.py\n3 1\n[0, 14, 24] None\n[0, 5] 1\n[0, 14] 3\n[0] None\n[] None"
+  ]
+ },
+ "9-3-luot": {
+  "bam": "fd8bbf21f8a758",
+  "ra": [
+   "$ uv run calls_and_rounds.py\nmean per run         calls   rounds with tools   calls in one round\ntasks  haiku 5.5       2.9                 1.9                  1.5\ntasks  sonnet 5.6      2.9                 1.9                  1.5\nlong   haiku 5.5      17.3                 3.2                  5.3\nlong   sonnet 5.6     17.7                 3.4                  5.1",
+   "$ uv run calls_and_rounds.py\nmean per run         calls   rounds with tools   calls in one round\ntasks  haiku 5.5       2.9                 1.9                  1.5\ntasks  sonnet 5.6      2.9                 1.9                  1.5\nlong   haiku 5.5      17.3                 3.2                  5.3\nlong   sonnet 5.6     17.7                 3.4                  5.1"
+  ]
+ },
+ "9-3-cung": {
+  "bam": "81853807bd14d3",
+  "ra": [
+   "$ uv run race_tools.py\nsame results, same order: True\nless than half the time: True\na {\"code\": \"SM-1001\", \"sender\": \"Tiệm sách Mực Tím\", \"receiver\":\nb Error: find_parcel took too long; try once more\nc SM-1001 goes with D01\nd {\"code\": \"SM-1001\", \"sender\": \"Tiệm sách Mực Tím\", \"receiver\":\nd sees the driver: True",
+   "$ uv run race_tools.py\nsame results, same order: True\nless than half the time: True\na {\"code\": \"SM-1001\", \"sender\": \"Tiệm sách Mực Tím\", \"receiver\":\nb Error: find_parcel took too long; try once more\nc SM-1001 goes with D01\nd {\"code\": \"SM-1001\", \"sender\": \"Tiệm sách Mực Tím\", \"receiver\":\nd sees the driver: True"
+  ]
+ },
+ "9-3-bao": {
+  "bam": "ad5709551a5980",
+  "ra": [
+   "$ uv run progress.py\nĐang xem đơn SM-1006…\nĐang đọc quy định…\nĐang gửi đề nghị hoàn cước cho đơn SM-1006…\nĐang viết câu trả lời…",
+   "$ uv run progress.py\nĐang xem đơn SM-1006…\nĐang đọc quy định…\nĐang gửi đề nghị hoàn cước cho đơn SM-1006…\nĐang viết câu trả lời…"
+  ]
+ },
+ "9-3-lab": {
+  "bam": "e4484950e3aa28",
+  "ra": [
+   "$ uv run try_clock.py\n5.3 0.5\n5.0 0 0",
+   "$ uv run try_clock.py\n5.3 0.5\n5.0 0 0"
+  ]
+ },
+ "9-4-so": {
+  "bam": "9b532efef1fa80",
+  "ra": [
+   "$ uv run which_limit.py\n288 runs, 72 of them long jobs\nlimit   stops good runs   of them long jobs\n    3                94                  40\n    4                20                  15\n    5                15                  15\n    6                12                  12\n    8                 1                   1\n   10                 0                   0\n   12                 0                   0\nSonnet, dollars for one run, calculated: middle 0.014, 95 of 100 below 0.039, dearest 0.060",
+   "$ uv run which_limit.py\n288 runs, 72 of them long jobs\nlimit   stops good runs   of them long jobs\n    3                94                  40\n    4                20                  15\n    5                15                  15\n    6                12                  12\n    8                 1                   1\n   10                 0                   0\n   12                 0                   0\nSonnet, dollars for one run, calculated: middle 0.014, 95 of 100 below 0.039, dearest 0.060"
+  ]
+ },
+ "9-4-giu": {
+  "bam": "4cc28f9882d177",
+  "ra": [
+   "$ uv run budget.py\nreserved for one round: 28000\nK-17 got 3 rounds\nK-20 is not affected: True\ntomorrow: True",
+   "$ uv run budget.py\nreserved for one round: 28000\nK-17 got 3 rounds\nK-20 is not affected: True\ntomorrow: True"
+  ]
+ },
+ "9-4-lab": {
+  "bam": "455ffd9c92abd7",
+  "ra": [
+   "$ uv run try_thermometer.py\n198 5 18\n288 9 16\n['2026-12-21', '2026-12-22']",
+   "$ uv run try_thermometer.py\n198 5 18\n288 9 16\n['2026-12-21', '2026-12-22']"
+  ]
+ },
+ "9-5-lab": {
+  "bam": "b4b7ded5c96656",
+  "ra": [
+   "$ uv run try_half_price.py\nassign   haiku 5.5\ncount    sonnet 5.6\nload     sonnet 5.6\nlook     haiku 5.5\nmessage  haiku 5.5\nmulti    sonnet 5.6\nplan     haiku 5.5\nrefund   haiku 5.5\nrefuse   sonnet 5.6\nsweep    haiku 5.5\ntidy     sonnet 5.6\n                          right       dollars, calculated\nall Sonnet               143 of 144         2.640\nall Sonnet, cache        143 of 144         1.386\nmixed, cache             143 of 144         0.780\nall Haiku, cache         136 of 144         0.074",
+   "$ uv run try_half_price.py\nassign   haiku 5.5\ncount    sonnet 5.6\nload     sonnet 5.6\nlook     haiku 5.5\nmessage  haiku 5.5\nmulti    sonnet 5.6\nplan     haiku 5.5\nrefund   haiku 5.5\nrefuse   sonnet 5.6\nsweep    haiku 5.5\ntidy     sonnet 5.6\n                          right       dollars, calculated\nall Sonnet               143 of 144         2.640\nall Sonnet, cache        143 of 144         1.386\nmixed, cache             143 of 144         0.780\nall Haiku, cache         136 of 144         0.074"
   ]
  },
  "10-1-xem": {

@@ -1,5 +1,5 @@
 /** Chương 1: vòng lặp tự viết, trạng thái, phanh, và ba thư viện làm cùng việc. Xem _KE-HOACH.md. */
-import { that, bai, h, p, ul, ol, bang, bay, kexau, o, dong, hinh, ma, chay, lay, quiz, thieu } from './_chung.mjs';
+import { that, bai, h, p, ul, ol, bang, bay, kexau, o, dong, hinh, ma, chay, lay, quiz } from './_chung.mjs';
 import MA from './_ma.mjs';
 
 const VIEC6 = 'Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.';
@@ -215,7 +215,30 @@ for rounds in (6, 12, 25, 50):
     print(f"{rounds:>3} rounds {sent(rounds):>8} bytes, history {share:.0%}")
 ` }, lenh: 'uv run forecast.py' }),
     p(`This is a calculation, not a measurement, and it assumes that every round adds as much as ours did on average. (For six rounds it says ${lay('1-2-doan', / 6 rounds +(\d+)/)} bytes; we have measured ${lay('1-2-can', /^ +6.* (\d+)$/m)}.) But the shape is certain: twice as many rounds cost more than twice as much. Hence the three levers of this course: fewer rounds (Chapter 2), a shorter history (Chapter 4), and paying less for the part that does not change (Chapter 9).`, `Đây là phép tính, không phải phép đo, và nó giả định lượt nào cũng thêm chừng ấy như mức trung bình của ta. (Với sáu lượt nó ra ${lay('1-2-doan', / 6 rounds +(\d+)/)} byte; số ta đo được là ${lay('1-2-can', /^ +6.* (\d+)$/m)}.) Nhưng hình dạng thì chắc chắn: gấp đôi số lượt tốn hơn gấp đôi. Từ đó có ba cái cần gạt của khoá này: bớt lượt (Chương 2), lịch sử ngắn hơn (Chương 4), và trả ít hơn cho phần không đổi (Chương 9).`),
-    thieu('1-2-token', 'The same table in tokens and dollars, as the provider counts them, for a real run of Claude and of GPT.', 'Cũng bảng này, tính bằng token và đô la theo cách đếm của nhà cung cấp, cho một lượt chạy thật của Claude và của GPT.'),
+    p('And in tokens and dollars? We have no measured bill for you, but one can calculate it: about 2.5 characters for a token, 286 tokens that Claude adds when tools are sent, 0.10 dollars for a million tokens in and 0.50 out (Haiku 5.5), 2 and 10 (Sonnet 5.6); all from the documents of the maker, read on 24 December 2026. The characters come from a real recorded run with six rounds.', 'Còn tính bằng token và đô la? Chúng tôi không có hoá đơn đo được, nhưng tính ra thì được: chừng 2,5 ký tự một token, 286 token Claude tự thêm khi có gửi tool, 0,10 đô cho một triệu token vào và 0,50 đô cho một triệu token ra (Haiku 5.5), 2 và 10 (Sonnet 5.6); tất cả lấy từ tài liệu của hãng, đọc ngày 24/12/2026. Số ký tự lấy từ một lượt chạy thật đã ghi, có sáu lượt.'),
+    chay({ id: '1-2-token', co: [...NEN, 'recorded.py'], tep: { 'in_dollars.py': `
+import json
+
+from loop import SYSTEM
+from recorded import runs
+from tools import TOOLS
+
+run = runs(jobs="long", task="L08", model="haiku 5.5", round=3,
+           version="as in the course")[0]
+tools = json.dumps([[t.name, t.description, t.schema] for t in TOOLS])
+desk, paid_in, paid_out = len(SYSTEM) + len(tools) + run["job_size"], 0, 0
+print("round  tokens in  tokens out")
+for number, (wrote, got) in enumerate(zip(run["wrote"], run["got"]), 1):
+    tokens_in, tokens_out = round(desk / 2.5) + 286, round(wrote / 2.5)
+    print(f"{number:>5}{tokens_in:>11,}{tokens_out:>12}")
+    paid_in, paid_out = paid_in + tokens_in, paid_out + tokens_out
+    desk += wrote + got
+print(f"  sum{paid_in:>11,}{paid_out:>12}")
+for model, dear_in, dear_out in (("haiku 5.5", 0.10, 0.50), ("sonnet 5.6", 2, 10)):
+    dollars = (paid_in * dear_in + paid_out * dear_out) / 1_000_000
+    print(f"{model:<11}{dollars:.5f} dollars, calculated")
+` }, lenh: 'uv run in_dollars.py' }),
+    p('A fraction of a cent. It becomes serious through multiplication: by rounds, by jobs, by days. (What is missing here: the tokens with which the model thinks before it answers. They are paid for as output. Chapter 9 does this calculation properly.)', 'Một phần nhỏ của một xu. Nó thành chuyện lớn khi nhân lên: nhân số lượt, nhân số việc, nhân số ngày. (Ở đây còn thiếu: số token mô hình dùng để suy nghĩ trước khi trả lời. Chúng tính tiền như đầu ra. Chương 9 làm phép tính này cho tử tế.)'),
     h('2. State lives in two places', '2. Trạng thái nằm ở hai chỗ'),
     hinh(`
   history    what has been said and seen     you may shorten it, save it,

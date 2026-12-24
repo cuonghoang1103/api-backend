@@ -20,5 +20,5 @@ const tron700 = localFont({ src: './ga/phong/mplus-tron-700.woff2', weight: '700
 const led = localFont({ src: './ga/phong/dotgothic16.woff2', weight: '400', variable: '--phong-ga-led', display: 'swap', preload: false, adjustFontFallback: false });
 
 export default function DekiruLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`${tron900.variable} ${tron700.variable} ${led.variable}`}><NenVoGiaoDien khoa="nhat">{children}</NenVoGiaoDien><NguonGiong /></div>;
+  return <div className={`${tron900.variable} ${tron700.variable} ${led.variable}`}><NenVoGiaoDien khoa="nhat">{children}</NenVoGiaoDien><NguonGiong chi="ja" /></div>;
 }

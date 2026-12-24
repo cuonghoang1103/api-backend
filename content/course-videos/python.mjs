@@ -38,5 +38,7 @@ export default {
     'py-5-7-csv-excel': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-07-csv-excel-aa7ba32d.mp4' }, defaultVideoTrack: 'VI' },
     'py-5-8-du-lieu-ban': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-08-du-lieu-ban-ed9f8b17.mp4' }, defaultVideoTrack: 'VI' },
     'py-5-9-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-09-lab-gop-tep-b7d09e43.mp4' }, defaultVideoTrack: 'VI' },
+    'py-6-1-uv': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/06-cong-cu-hien-dai/06-01-uv-8691e205.mp4' }, defaultVideoTrack: 'VI' },
+    'py-6-3-pyright-ruff': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/06-cong-cu-hien-dai/06-03-pyright-ruff-d12f33f9.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

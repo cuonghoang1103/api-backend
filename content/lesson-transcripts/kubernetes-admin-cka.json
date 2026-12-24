@@ -3743,7 +3743,7 @@
         {"t":1422.5,"vi":"Bài sau, bài 11.3: Admission, tìm hiểu webhook của operator chết ảnh hưởng cụm ra sao và cách bảo vệ bằng ValidatingAdmissionPolicy."}
       ]
     },
-    "cka-11-3-admission": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-03-admission-74f78040.mp4","durationSec":1531.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"19c634304fe8ba0f","etag":"85078eec96694cbb3a1bfd1f6608c27b","kichThuoc":145297296,"giay":1537,"goc":1798052026812,"noiDung":"132cf1cc0a5abbdc"},
+    "cka-11-3-admission": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-03-admission-606ea0b1.mp4","durationSec":1531.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"19c634304fe8ba0f","etag":"d07f8e3c0d0e88e2acb090ada69adaf2","kichThuoc":147222022,"giay":1537,"goc":1798107815000,"noiDung":"f5c696b161763078"},
       "parts": [
         {"t":0,"den":138.09,"ten":"Ôn bài trước · hôm nay · Liên tưởng đời thường"},
         {"t":138.09,"den":235.2,"ten":"4 điểm mở rộng và plugin có sẵn"},
@@ -12031,7 +12031,7 @@
         {"t":1356.59,"vi":"Hẹn gặp ở bài 7.3: nhãn, nodeSelector và affinity, mảnh ghép hút pod về đúng chỗ."}
       ]
     },
-    "cka-7-3-affinity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-03-affinity-1bc3ce18.mp4","durationSec":1637.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d35ac6fb98d9efcb","etag":"80405a5c0ae181c52aabf7c81de974c0","kichThuoc":163652422,"giay":1643,"goc":1797889494392,"noiDung":"964b3b6cfd09654c"},
+    "cka-7-3-affinity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-03-affinity-a760ea91.mp4","durationSec":1637.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d35ac6fb98d9efcb","etag":"718dcf3b46764eeef0f0dcc2ebd02720","kichThuoc":127591172,"giay":1643,"goc":1798107757000,"noiDung":"86a2a725d4faa907"},
       "parts": [
         {"t":0,"den":89.38,"ten":"Ôn bài trước · hôm nay · Bức tranh toà nhà và đề cương CKA"},
         {"t":89.38,"den":171.04,"ten":"nodeSelector và sáu toán tử node affinity"},
@@ -12982,7 +12982,7 @@
         {"t":1509.85,"vi":"Hẹn gặp bạn ở Bài 8.2: LimitRange, mảnh ghép tự điền giá trị mặc định khi lập trình viên quên khai tài nguyên."}
       ]
     },
-    "cka-8-2-limit-range": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-02-limit-range-b92db593.mp4","durationSec":1460.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c5063b3acc039060","etag":"861ee2841be123add18f8a7e94e22255","kichThuoc":104657170,"giay":1466,"goc":1798089249000,"noiDung":"cbdd0e1f594f787f"},
+    "cka-8-2-limit-range": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-02-limit-range-45e4e51f.mp4","durationSec":1460.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c5063b3acc039060","etag":"9a49fefbdb4abead053cc1f4fc738d78","kichThuoc":104535589,"giay":1466,"goc":1798107452000,"noiDung":"eaa4d07c5dacc78f"},
       "parts": [
         {"t":0,"den":94.05,"ten":"Ôn bài trước · hôm nay · Vì sao cần LimitRange"},
         {"t":94.05,"den":228.99,"ten":"Ba loại đối tượng và năm trường"},

@@ -4346,7 +4346,7 @@
         {"t":1805.11,"vi":"Chặng tiếp theo là Chương 12 mở rộng: bài 12.1 về CRD và Operator, kèm lộ trình Kubernetes giúp bạn chọn hướng đi tiếp theo."}
       ]
     },
-    "k8s-12-1-crd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-01-crd-bbfedca1.mp4","durationSec":1649.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c80fcc7e132a02d4","etag":"5d82f052829baefb21ce44bfe3225231","kichThuoc":136423861,"giay":1655,"noiDung":"20a5f89540230dc3"},
+    "k8s-12-1-crd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-01-crd-c35a2ad0.mp4","durationSec":1649.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c80fcc7e132a02d4","etag":"35e57b0034e8aed660033385afc1dd02","kichThuoc":115479322,"giay":1655,"goc":1798106176000,"noiDung":"28c32776466f7a13"},
       "parts": [
         {"t":0,"den":133.43,"ten":"Ôn bài trước · hôm nay · Mẫu phiếu mới trong tủ hồ sơ"},
         {"t":133.43,"den":261.46,"ten":"ConfigMap nhận mọi thứ kể cả rác"},
@@ -4834,7 +4834,7 @@
         {"t":1718.86,"vi":"Bài sau, bài 12.3: Service mesh, khi nào lớp mạng cho dịch vụ thật sự đáng thêm vào cụm."}
       ]
     },
-    "k8s-12-3-service-mesh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-03-service-mesh-3b274fd2.mp4","durationSec":1508.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9a96b5279cae2dfd","etag":"1af17a005c24ac3ebe72037bfcb35121","kichThuoc":110004950,"giay":1514,"noiDung":"4f559d069545f879"},
+    "k8s-12-3-service-mesh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-03-service-mesh-dcc63542.mp4","durationSec":1508.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9a96b5279cae2dfd","etag":"4aed3279a7592417124da01f731b7469","kichThuoc":107428084,"giay":1514,"goc":1798106192000,"noiDung":"4dff5c78457673a9"},
       "parts": [
         {"t":0,"den":121.5,"ten":"Ôn bài trước · hôm nay"},
         {"t":121.5,"den":197.5,"ten":"Sidecar hay ambient: proxy nằm ở đâu"},

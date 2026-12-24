@@ -40,5 +40,12 @@ export default {
     'fde-4-7-odoo-jira': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-07-odoo-jira-c12d3cd7.mp4' }, defaultVideoTrack: 'VI' },
     'fde-4-8-ke-toan-nhan-su': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-08-ke-toan-nhan-su-686d56c6.mp4' }, defaultVideoTrack: 'VI' },
     'fde-4-9-lab-noi-erp': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-09-lab-noi-erp-9f5d1d9a.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-5-1-duoc-gui-di-dau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-01-duoc-gui-di-dau-0e40302d.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-5-2-dau-ra-co-cau-truc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-02-dau-ra-co-cau-truc-80f4a25a.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-5-3-goi-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-03-goi-cong-cu-c923b9d9.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-5-4-tai-lieu-trich-nguon': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-04-tai-lieu-trich-nguon-dcc210f3.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-5-5-chi-phi-do-tre': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-05-chi-phi-do-tre-beadb804.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-5-6-doi-nha-cung-cap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-06-doi-nha-cung-cap-d50ab07c.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-5-7-lab-soan-nhap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/05-llm-trong-viec-that/05-07-lab-soan-nhap-f56b3add.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

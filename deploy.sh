@@ -646,6 +646,17 @@ CODELAB_SEED_RC="$(printf '%s\n' "$CODELAB_SEED_OUT" | sed -n 's/^__SEED_RC__=//
 CODELAB_SEED_OUT="$(printf '%s\n' "$CODELAB_SEED_OUT" | grep -v '^__SEED_RC__=')"
 report_seed "Code Lab practice seed" "seed-codelab-practice" "$CODELAB_SEED_OUT" "${CODELAB_SEED_RC:-0}" || true
 
+# ── Step 3.12a': Code Lab — sửa ví dụ sai của đề chỉ có trong CSDL (WEB-64) ──
+# Danh sách: content/codelab/_sua-vi-du.json. Chỉ ghi khi ô còn khớp từng chữ với bản cũ, chạy lại không đổi gì.
+info "Running Code Lab example fixes..."
+CLVIDU_SEED_OUT=$($DC exec -T backend sh -c '
+  node scripts/codelab-sua-vi-du.mjs --apply 2>&1
+  echo "__SEED_RC__=$?"
+') || true
+CLVIDU_SEED_RC="$(printf '%s\n' "$CLVIDU_SEED_OUT" | sed -n 's/^__SEED_RC__=//p' | tail -1)"
+CLVIDU_SEED_OUT="$(printf '%s\n' "$CLVIDU_SEED_OUT" | grep -v '^__SEED_RC__=')"
+report_seed "Code Lab example fixes" "seed-codelab-vi-du" "$CLVIDU_SEED_OUT" "${CLVIDU_SEED_RC:-0}" || true
+
 # ── Step 3.12b: phụ đề tiếng Anh của video bài giảng ────────────
 # Nguồn đã làm sạch sẵn trong repo (content/phu-de/*.jsonl.gz). Idempotent,
 # upsert theo lessonId. Phải nằm TRƯỚC `report_seed "IELTS seed"` vì

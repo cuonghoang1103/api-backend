@@ -26,6 +26,20 @@
 - **Ảnh hưởng:** ai từng tắt trợ lý, từ ngày có công tắc này.
 - **Bài học:** hai danh sách khoá viết tay ở hai chỗ thì phải có test so chúng với nhau; thử công tắc là phải tải lại trang.
 
+### 24/12/2026 — Code Lab — ví dụ ghi số sai, lời máy sinh đề lọt vào phần Giải thích (CLVIDU2412)
+- **Triệu chứng:** đề "Rectangle Geometry Calculator" ghi đường chéo 11.34 trong khi chương trình ra 11.33, diện tích 44.63 trong khi Python ra 44.62. Rà tiếp thấy nhiều đề khác cộng sai, hoặc để nguyên câu "Wait, let me recalculate".
+- **Nguyên nhân:** 7.471 đề do công cụ sinh hàng loạt ghi thẳng vào CSDL, không ai chạy lời giải với chính ví dụ; repo không có nguồn. Bộ kiểm của repo chỉ chạy ca kiểm, không đối chiếu phần ví dụ.
+- **Cách sửa:** `scripts/codelab-ra-vi-du.mjs` chạy lời giải với ví dụ và soát con số (thêm `--web`, `--csdl` cho đề CSDL). Ba đề trong repo sửa ở nguồn. 37 đề CSDL sửa qua `content/codelab/_sua-vi-du.json` + `scripts/codelab-sua-vi-du.mjs`, bước 3.12a' của `deploy.sh`, chỉ ghi khi ô cũ còn khớp từng chữ.
+- **Ảnh hưởng:** 115 đề trong CSDL và 3 đề trong repo; còn 79 đề CSDL phải viết lại bằng tay, chạy script với `--web` là ra danh sách.
+- **Bài học:** ví dụ cũng là dữ liệu kiểm, phải chạy thật trước khi đăng. Đề sai cả lập luận (đồ thị nối được mà ghi -1) thì soát con số không thấy, phải chạy lời giải trên bản sao CSDL.
+
+### 24/12/2026 — Khoá học — hai "Chapter 10", mục lục 188 bài mà trong bài ghi 189 (SOCHUONG2412)
+- **Triệu chứng:** FER202 có "Progress Test 1" mang số Chapter 10 đứng trước Chapter 9, rồi lại có Chapter 10 thật; cột trái ghi 18/188 bài, trong bài ghi "Lesson 78 of 189".
+- **Nguyên nhân:** `MucLucHocV2.tsx` cho mục không ghi số trong tên lấy số theo vị trí (`so ?? idx + 1`), nên trùng số chương thật. Tổng 188 đã bỏ bài "Bộ công cụ", còn `NoiDungBaiV2.tsx` đếm cả bài đó. Mỗi trang (trang học, trang khoá, sơ đồ) đánh số một kiểu.
+- **Cách sửa:** một tệp `frontend/src/lib/danhSoChuong.ts` cho cả ba nơi: chỉ tin số ghi trong tên, bài kiểm tra mang nhãn "Kiểm tra" và không có số, bài công cụ không có vị trí. 157 môn Academy có hai bộ chương cùng đếm từ 1: bộ sau mang nhãn "Học thêm". Máy chủ trả `lessonCount` cũng bỏ bài công cụ. Không đổi slug.
+- **Ảnh hưởng:** đo trên web 24/12: 465 trong 671 khoá trùng số chương ở trang học, 144 khoá lệch một bài.
+- **Bài học:** số thứ tự suy từ vị trí mà đứng cạnh số ghi trong tên thì sớm muộn cũng trùng; một con số hiện ở nhiều nơi phải ra từ một hàm. `scripts/courses-ra-so-chuong.mjs` rà lại được, thêm `--web` để đo web đang chạy.
+
 ### 24/12/2026 — Code Lab — gợi ý hiện nguyên chữ `<code>` (GOIYMA2412)
 - **Triệu chứng:** khoảng 1.100 gợi ý ở tám bộ đề (Node.js, DSA, Python, PostgreSQL, RAG, FDE…) và 67 dòng ràng buộc in cả thẻ `<code>` ra màn hình.
 - **Nguyên nhân:** `ProblemCard.tsx` và `TrangBaiClient.tsx` in gợi ý như chữ thường, trong khi người soạn viết theo kiểu HTML như phần đề.

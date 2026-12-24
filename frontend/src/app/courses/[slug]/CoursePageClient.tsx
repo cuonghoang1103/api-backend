@@ -2,6 +2,7 @@
 
 import { useMoTaBaiEn } from '@/lib/useMoTaBaiEn';
 import { laBaiCongCu } from '@/lib/boCongCu';
+import { demBai } from '@/lib/danhSoChuong';
 import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -1105,7 +1106,7 @@ export default function CourseDetailPage({ initialCourse = null, cuoiTrang = nul
                 {sections.map((section) => {
                   const mo = expandedSections.has(section.id);
                   const baiChuong = section.lessons ?? [];
-                  const soBaiChuong = baiChuong.length || section.lessonCount || 0;
+                  const soBaiChuong = demBai(baiChuong) || section.lessonCount || 0;
                   const giayChuong = section.totalDurationSeconds || baiChuong.reduce((tg, l) => tg + (l.videoDurationSeconds || 0), 0);
                   const locked = section.isLocked && !course.hasPaidAccess;
                   const panelId = `chuong-${section.id}`;

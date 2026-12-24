@@ -1,0 +1,725 @@
+{
+ "ghiChu": "Đề chỉ có trong CSDL, repo không giữ nguồn. Mỗi mục thay trọn một ô của một ví dụ; con số mới suy ra chắc chắn từ đầu vào. scripts/codelab-sua-vi-du.mjs chạy lúc deploy, chỉ ghi khi ô còn đúng từng chữ như \"cu\". Phát hiện thêm thì thêm mục mới; ô đã lên web mà cần sửa nữa thì đổi \"cu\" thành chữ đang có trên web.",
+ "muc": [
+  {
+   "track": "python",
+   "slug": "rectangle-geometry-calculator",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Area: 44.62\nPerimeter: 29.50\nDiagonal: 11.34\nSummary: A rectangle with width 10.50 and height 4.25 has area 44.62, perimeter 29.50, and diagonal 11.34.",
+   "moi": "Area: 44.62\nPerimeter: 29.50\nDiagonal: 11.33\nSummary: A rectangle with width 10.50 and height 4.25 has area 44.62, perimeter 29.50, and diagonal 11.33."
+  },
+  {
+   "track": "python",
+   "slug": "rectangle-geometry-calculator",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Area = 10.5 × 4.25 = 44.625 → 44.63, Perimeter = 2×10.5 + 2×4.25 = 29.50, Diagonal = √(110.25+18.0625) = √128.3125 ≈ 11.33",
+   "moi": "Area = 10.5 × 4.25 = 44.625 → 44.62 (Python rounds this half down to the even digit), Perimeter = 2×10.5 + 2×4.25 = 29.50, Diagonal = √(110.25+18.0625) = √128.3125 ≈ 11.33"
+  },
+  {
+   "track": "python",
+   "slug": "prime-range-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "First: 11\nLast: 29\nCount: 6\nSum: 142\nPrimes: [11, 13, 17, 19, 23, 29]",
+   "moi": "First: 11\nLast: 29\nCount: 6\nSum: 112\nPrimes: [11, 13, 17, 19, 23, 29]"
+  },
+  {
+   "track": "python",
+   "slug": "prime-range-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Primes between 10 and 30 are 11, 13, 17, 19, 23, and 29. First is 11, last is 29, count is 6, sum is 11+13+17+19+23+29=142.",
+   "moi": "Primes between 10 and 30 are 11, 13, 17, 19, 23, and 29. First is 11, last is 29, count is 6, sum is 11+13+17+19+23+29=112."
+  },
+  {
+   "track": "python",
+   "slug": "prime-range-analyzer",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "First: 11\nLast: 29\nCount: 6\nSum: 142\nPrimes: [11, 13, 17, 19, 23, 29]",
+   "moi": "First: 11\nLast: 29\nCount: 6\nSum: 112\nPrimes: [11, 13, 17, 19, 23, 29]"
+  },
+  {
+   "track": "python",
+   "slug": "letter-score-calculator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "8",
+   "moi": "7"
+  },
+  {
+   "track": "python",
+   "slug": "letter-score-calculator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "h=1, e=2, l=1, l=1, o=2 → Total: 1+2+1+1+2 = 8",
+   "moi": "h=1, e=2, l=1, l=1, o=2 → Total: 1+2+1+1+2 = 7"
+  },
+  {
+   "track": "python",
+   "slug": "letter-score-calculator",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "7",
+   "moi": "5"
+  },
+  {
+   "track": "python",
+   "slug": "letter-score-calculator",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "S=1, K=1, Y=3 (special) → Total: 1+1+3 = 7",
+   "moi": "S=1, K=1, Y=3 (special) → Total: 1+1+3 = 5"
+  },
+  {
+   "track": "python",
+   "slug": "letter-score-calculator",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "8",
+   "moi": "9"
+  },
+  {
+   "track": "java-core",
+   "slug": "implement-a-prime-range-analyzer-with-custom-methods",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "129",
+   "moi": "112"
+  },
+  {
+   "track": "java-core",
+   "slug": "implement-a-prime-range-analyzer-with-custom-methods",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Primes between 10 and 30: 11+13+17+19+23+29 = 129.",
+   "moi": "Primes between 10 and 30: 11+13+17+19+23+29 = 112."
+  },
+  {
+   "track": "java-core",
+   "slug": "create-a-custom-gradle-build-quality-reporter-plugin",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "=== Build Quality Report ===\nGenerated: 2026-07-20 08:59:56\n\nFiles Analyzed: 3\nTotal Lines of Code: 42\nAverage Lines per File: 14.0\n\nFiles Below Threshold ( 10 lines):\n  - Empty.java (3 lines)\n\n=== End of Report ===",
+   "moi": "=== Build Quality Report ===\nGenerated: 2026-07-20 08:59:56\n\nFiles Analyzed: 3\nTotal Lines of Code: 39\nAverage Lines per File: 13.0\n\nFiles Below Threshold ( 10 lines):\n  - Empty.java (3 lines)\n\n=== End of Report ==="
+  },
+  {
+   "track": "java-core",
+   "slug": "create-a-custom-gradle-build-quality-reporter-plugin",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Verified by executing the task's report logic as a plain-Java port. countLines skips blank lines, so 25 + 15 + 5 physical lines report as 22 + 14 + 3 = 42 and the average is 14.0, not 15.0 - if you assert against wc -l the test fails. The header also prints a stray space, \"Files Below Threshold ( 10 lines)\", because the literal ends in a space before the appended threshold; fixing that string is part of matching the stated output format.",
+   "moi": "Verified by executing the task's report logic as a plain-Java port. countLines skips blank lines, so 25 + 15 + 5 physical lines report as 22 + 14 + 3 = 39 and the average is 13.0, not 15.0 - if you assert against wc -l the test fails. The header also prints a stray space, \"Files Below Threshold ( 10 lines)\", because the literal ends in a space before the appended threshold; fixing that string is part of matching the stated output format."
+  },
+  {
+   "track": "c",
+   "slug": "compute-grade-statistics-with-type-conversions",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Average: 84.33\nWeighted Total: 84.25\nGrade: B",
+   "moi": "Average: 84.33\nWeighted Total: 83.95\nGrade: B"
+  },
+  {
+   "track": "c",
+   "slug": "compute-grade-statistics-with-type-conversions",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Average = (85+90+78)/3 = 84.33. Weighted = 85*0.25 + 90*0.35 + 78*0.40 = 21.25 + 31.50 + 31.20 = 84.25, which falls in B range (80-89).",
+   "moi": "Average = (85+90+78)/3 = 84.33. Weighted = 85*0.25 + 90*0.35 + 78*0.40 = 21.25 + 31.50 + 31.20 = 83.95, which falls in B range (80-89)."
+  },
+  {
+   "track": "c",
+   "slug": "compute-grade-statistics-with-type-conversions",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Average: 53.33\nWeighted Total: 54.25\nGrade: F",
+   "moi": "Average: 53.33\nWeighted Total: 54.50\nGrade: F"
+  },
+  {
+   "track": "c",
+   "slug": "compute-grade-statistics-with-type-conversions",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "The weighted total is 45*0.25 + 55*0.35 + 60*0.40 = 54.25, which is below 60, so the grade is F.",
+   "moi": "The weighted total is 45*0.25 + 55*0.35 + 60*0.40 = 54.50, which is below 60, so the grade is F."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "segment-tree-with-range-update-and-lazy-propagation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "15\n27",
+   "moi": "15\n39"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "segment-tree-with-range-update-and-lazy-propagation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Initial array: [1, 2, 3, 4, 5]. Query sum 0-4 = 15. Update indices 1-3 by adding 10: array becomes [1, 12, 13, 14, 5]. Query sum 1-3 = 12 + 13 + 14 = 39, but modulo 10^9+7 = 39.",
+   "moi": "Initial array: [1, 2, 3, 4, 5]. Query sum over indices 0 to 4: 15. Update indices 1-3 by adding 10: array becomes [1, 12, 13, 14, 5]. Query sum 1-3 = 12 + 13 + 14 = 39."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "segment-tree-with-range-update-and-lazy-propagation",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "13\n10\n3",
+   "moi": "13\n10\n14"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "segment-tree-with-range-update-and-lazy-propagation",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Start: [5, -2, 7, 3], sum = 13. After U 0 0 +5: [10, -2, 7, 3], query index 0 = 10. After U 2 3 -2: [10, -2, 5, 1], sum = 14. Modulo 10^9+7 = 14. Wait, let me recalculate: 10 + (-2) + 5 + 1 = 14. But output shows 3? Let me reconsider - if modulo is applied at each step: After first update, query 0 gives 10 (5+5). After second update: indices 2,3 become 5 and 1. Sum = 10 + (-2) + 5 + 1 = 14, but output says 3... Ah, modulo 10^9+7 of 14 is still 14. There's a mismatch. Let me provide a corrected example.",
+   "moi": "Start: [5, -2, 7, 3], sum = 13. After U 0 0 5: [10, -2, 7, 3], so index 0 holds 10. After U 2 3 -2: [10, -2, 5, 1], sum = 10 + (-2) + 5 + 1 = 14."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "segment-tree-with-range-update-and-lazy-propagation",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "6\n9\n12",
+   "moi": "6\n9\n15"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "segment-tree-with-range-update-and-lazy-propagation",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Start: all 1s, sum = 6. Update indices 0-2 by adding 3: array becomes [4, 4, 4, 1, 1, 1]. Query 1-3 = 4 + 4 + 1 = 9. Query 0-5 = 4 + 4 + 4 + 1 + 1 + 1 = 15, modulo 10^9+7 = 15. Wait, I said 12 but meant to show modulo. Let me correct: 15 mod 1e9+7 = 15.",
+   "moi": "Start: all 1s, sum = 6. Adding 3 to indices 0 to 2 gives [4, 4, 4, 1, 1, 1]. Query 1 to 3: 4 + 4 + 1 = 9. Query 0 to 5: 4 + 4 + 4 + 1 + 1 + 1 = 15."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-versioned-range-sum-queries-with-persistent-segment-tree",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "6\n19\n15",
+   "moi": "6\n17\n15"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-versioned-range-sum-queries-with-persistent-segment-tree",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Initial array [1,2,3,4,5]. Query v0 range [1,3]: 1+2+3=6. Update position 2 to 10 creates version 1. Query v1 range [2,4]: 10+3+4=19. Query v0 range [1,5]: 1+2+3+4+5=15.",
+   "moi": "Initial array [1,2,3,4,5]. Query v0 range [1,3]: 1+2+3=6. Update position 2 to 10 creates version 1. Query v1 range [2,4]: 10+3+4=17. Query v0 range [1,5]: 1+2+3+4+5=15."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-versioned-range-sum-queries-with-persistent-segment-tree",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "10\n150\n80",
+   "moi": "10\n150\n70"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-versioned-range-sum-queries-with-persistent-segment-tree",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Initial [10,20,30]. Query v0[1,1]=10. Update pos1 to 100 → v1. Query v1[1,3]=100+20+30=150. Update pos3 to 50 → v2. Query v2[2,3]=20+50=80.",
+   "moi": "Initial [10,20,30]. Query v0[1,1]=10. Update pos1 to 100 → v1. Query v1[1,3]=100+20+30=150. Update pos3 to 50 → v2. Query v2[2,3]=20+50=70."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "minimum-cost-network-infrastructure-planning",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "7",
+   "moi": "6"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "minimum-cost-network-infrastructure-planning",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The MST includes edges (1,2,1), (2,3,2), (3,4,3) for total cost 1+2+3=7. Skipping edge (4,1,4) since it would create a cycle with (1,2) and (2,3).",
+   "moi": "The MST includes edges (1,2,1), (2,3,2), (3,4,3) for total cost 1+2+3=6. Skipping edge (4,1,4) since it would create a cycle with (1,2) and (2,3)."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "minimum-cost-network-infrastructure-planning",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "-1",
+   "moi": "7"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "minimum-cost-network-infrastructure-planning",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Only edges 1-2 and 2-3 exist. Rack 3 cannot be reached from rack 1, so it's impossible to connect all racks.",
+   "moi": "Both cables are needed: 1-2 costs 3 and 2-3 costs 4. Rack 3 is reached through rack 2, so all racks are connected for 3+4=7."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "minimum-cost-network-infrastructure-planning",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "27",
+   "moi": "23"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "minimum-cost-network-infrastructure-planning",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "MST edges: (4,5,3), (3,5,4), (2,4,8), (2,5,7), (1,3,9) = 3+4+8+7+9=31. Wait, let me recalculate: edges sorted by weight are (4,5,3), (3,5,4), (2,4,8), (2,5,7), (1,3,9), (1,2,12), (3,4,6). After sorting: (4,5,3), (3,5,4), (3,4,6), (2,5,7), (2,4,8), (1,3,9), (1,2,12). Adding: (4,5,3)→cost=3, (3,5,4)→cost=7, (3,4,6)→skipped (cycle), (2,5,7)→cost=14, (2,4,8)→skipped (cycle), (1,3,9)→cost=23, (1,2,12)→skipped (cycle). Total: 23.",
+   "moi": "Sorted by weight: (4,5,3), (3,5,4), (3,4,6), (2,5,7), (2,4,8), (1,3,9), (1,2,12). Take (4,5,3) and (3,5,4); skip (3,4,6) because it closes a cycle; take (2,5,7); skip (2,4,8); take (1,3,9). All five racks are connected: 3+4+7+9=23."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "segment-tree-lazy-propagation-for-range-addition",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "15\n32",
+   "moi": "15\n39"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "segment-tree-lazy-propagation-for-range-addition",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Initial array: [1,2,3,4,5], sum(0,4)=15. After adding 10 to indices 1-3: [1,12,13,14,5]. New sum(1,3)=12+13+14=32.",
+   "moi": "Initial array: [1,2,3,4,5], sum(0,4)=15. After adding 10 to indices 1-3: [1,12,13,14,5]. New sum(1,3)=12+13+14=39."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "bit-counter-point-updates-and-prefix-sums",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "6\n15\n16",
+   "moi": "6\n16\n26"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "bit-counter-point-updates-and-prefix-sums",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Initial array [1,2,3,4,5]. Query prefix sum up to 3: 1+2+3=6. Update index 2 by +10 → [1,12,3,4,5]. Query prefix sum up to 3: 1+12+3=15. Update index 5 by +1 → [1,12,3,4,6]. Query prefix sum up to 5: 1+12+3+4+6=16.",
+   "moi": "Initial array [1,2,3,4,5]. Query prefix sum up to 3: 1+2+3=6. Update index 2 by +10 → [1,12,3,4,5]. Query prefix sum up to 3: 1+12+3=16. Update index 5 by +1 → [1,12,3,4,6]. Query prefix sum up to 5: 1+12+3+4+6=26."
+  },
+  {
+   "track": "flutter",
+   "slug": "classify-variable-declarations-in-a-rectangle-calculator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Original width=10, height=5. Scaled width becomes 15.0. Area = 15.0 × 5 = 50.0. Perimeter = 2 × (15.0 + 5) = 40.0. Wait, let me recalculate: scaled width = 10 × 1.5 = 15.0, area = 15.0 × 5 = 75.0, perimeter = 2 × (15.0 + 5) = 40.0. Actually area = width × height = 10 × 5 = 50.0 (using original width), and the scaled width is just for display: 15.0. Perimeter = 2 × (10 + 5) = 30.0. Let me reconsider: area uses original dimensions (10 × 5 = 50), perimeter uses original (2 × 15 = 30), and scaled width is 15.",
+   "moi": "Original width=10, height=5. Scaled width = 10 × 1.5 = 15.0. Area = 10 × 5 = 50.0. Perimeter = 2 × (10 + 5) = 30.0. The scaled width is only printed; area and perimeter use the original width."
+  },
+  {
+   "track": "go",
+   "slug": "analyze-access-logs-with-buffered-io",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "report.txt:\n=== Access Log Summary ===\nTotal Requests: 5\nTotal Bytes Transferred: 6566\n\nRequests by Method:\n  GET: 4\n  POST: 1\n  PUT: 0\n  DELETE: 0\n\nStatus Codes:\n  Successful (2xx): 3\n  Client Errors (4xx): 1\n  Server Errors (5xx): 1",
+   "moi": "report.txt:\n=== Access Log Summary ===\nTotal Requests: 5\nTotal Bytes Transferred: 7166\n\nRequests by Method:\n  GET: 4\n  POST: 1\n  PUT: 0\n  DELETE: 0\n\nStatus Codes:\n  Successful (2xx): 3\n  Client Errors (4xx): 1\n  Server Errors (5xx): 1"
+  },
+  {
+   "track": "go",
+   "slug": "analyze-access-logs-with-buffered-io",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "We count 5 total requests, sum all bytes (1234+45+5678+120+89=6566), tally method counts (4 GET, 1 POST), and categorize status codes (3 successful 2xx, 1 client error 4xx, 1 server error 5xx).",
+   "moi": "We count 5 total requests, sum all bytes (1234+45+5678+120+89=7166), tally method counts (4 GET, 1 POST), and categorize status codes (3 successful 2xx, 1 client error 4xx, 1 server error 5xx)."
+  },
+  {
+   "track": "go",
+   "slug": "class-grade-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Average: 78.5\nHighest: Alice (95.0)\nLowest: Bob (55.0)\nPassing (>=70): Alice, Charlie, Diana\nDistribution: A=1, B=1, C=1, D=1, F=1\nBy Name 'Charlie': ID=s003, Grade=82.0",
+   "moi": "Average: 78.4\nHighest: Alice (95.0)\nLowest: Bob (55.0)\nPassing (>=70): Alice, Charlie, Diana, Eve\nDistribution: A=1, B=2, C=1, D=0, F=1\nBy Name 'Charlie': ID=s003, Grade=82.0"
+  },
+  {
+   "track": "go",
+   "slug": "class-grade-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Given students: Alice(95), Bob(55), Charlie(82), Diana(75), Eve(85), the average is (95+55+82+75+85)/5=78.5. Alice has the highest, Bob the lowest. Passing (>=70) excludes Bob. Distribution: A(1), B(1), C(1), D(1), F(1).",
+   "moi": "Given students: Alice(95), Bob(55), Charlie(82), Diana(75), Eve(85), the average is (95+55+82+75+85)/5=78.4. Alice has the highest, Bob the lowest. Passing (>=70) excludes Bob. Distribution: A(1), B(2), C(1), D(0), F(1)."
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-calculator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Stats{TotalWords:4, TotalChars:18, TotalLines:2, AverageWordLength:3.25}",
+   "moi": "Stats{TotalWords:5, TotalChars:21, TotalLines:2, AverageWordLength:3.4}"
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-calculator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Two strings combined contain 4 words ('Hello','world','Go','is','fun' -> wait, 'Go is fun' has 3 words) totaling 4 words. Total 18 characters, 2 lines (first string has 1 line, second has 1 line = 2). Average word length = (5+5+2+2+3)/5 = 17/5 = 3.4",
+   "moi": "The text has 5 words ('Hello', 'world', 'Go', 'is', 'fun'), 21 characters counting spaces and the newline, and 2 lines (one newline + 1). Average word length = (5+5+2+2+3)/5 = 17/5 = 3.4."
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-calculator",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Stats{TotalWords:4, TotalChars:19, TotalLines:1, AverageWordLength:4.25}",
+   "moi": "Stats{TotalWords:4, TotalChars:19, TotalLines:1, AverageWordLength:4}"
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-calculator",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Single line with 4 words, 19 characters, average = (3+5+5+3)/4 = 4.25",
+   "moi": "Single line with 4 words, 19 characters, average = (3+5+5+3)/4 = 4"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-async-order-fulfillment-resolver-with-promise-chains",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{ data: { order: { id: \"order-1\", status: \"PROCESSING\", totalAmount: 159.98, shippingEstimate: 12.49, fulfillmentReadiness: \"READY\", items: [{ quantity: 2, product: { name: \"Wireless Mouse\", price: 29.99, inStock: true } }, { quantity: 1, product: { name: \"Mechanical Keyboard\", price: 99.99, inStock: true } }] } } }",
+   "moi": "{ data: { order: { id: \"order-1\", status: \"PROCESSING\", totalAmount: 159.97, shippingEstimate: 12.49, fulfillmentReadiness: \"READY\", items: [{ quantity: 2, product: { name: \"Wireless Mouse\", price: 29.99, inStock: true } }, { quantity: 1, product: { name: \"Mechanical Keyboard\", price: 99.99, inStock: true } }] } } }"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-async-order-fulfillment-resolver-with-promise-chains",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The resolver correctly sums item prices (2×29.99 + 99.99 = 159.98), calculates shipping for the LA zip code, checks all products are in stock, and fetches product details asynchronously for each item.",
+   "moi": "The resolver correctly sums item prices (2×29.99 + 99.99 = 159.97), calculates shipping for the LA zip code, checks all products are in stock, and fetches product details asynchronously for each item."
+  },
+  {
+   "track": "javascript",
+   "slug": "analyze-and-transform-music-playlist-data",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{\n  filteredSongs: [Bohemian Rhapsody, Hotel California, Stairway to Heaven],\n  topRatedSongs: [Bohemian Rhapsody, Stairway to Heaven, Hotel California],\n  totalDuration: 20.78,\n  averageRating: 4.67,\n  songTitles: ['Bohemian Rhapsody', 'Hotel California', 'Stairway to Heaven']\n}",
+   "moi": "{\n  filteredSongs: [Bohemian Rhapsody, Hotel California, Stairway to Heaven],\n  topRatedSongs: [Bohemian Rhapsody, Stairway to Heaven, Hotel California],\n  totalDuration: 20.45,\n  averageRating: 4.67,\n  songTitles: ['Bohemian Rhapsody', 'Hotel California', 'Stairway to Heaven']\n}"
+  },
+  {
+   "track": "javascript",
+   "slug": "analyze-and-transform-music-playlist-data",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Rock songs are filtered (3 songs). Sorted by playCount descending: Queen (1500), Eagles (1200), Led Zeppelin (900). Top 3 by rating: Bohemian Rhapsody and Stairway to Heaven both have 5, Hotel California has 4. Total duration: (354+391+482)/60 = 20.78 minutes. Average rating: (5+4+5)/3 = 4.67.",
+   "moi": "Rock songs are filtered (3 songs). Sorted by playCount descending: Queen (1500), Eagles (1200), Led Zeppelin (900). Top 3 by rating: Bohemian Rhapsody and Stairway to Heaven both have 5, Hotel California has 4. Total duration: (354+391+482)/60 = 20.45 minutes. Average rating: (5+4+5)/3 = 4.67."
+  },
+  {
+   "track": "javascript",
+   "slug": "compute-order-statistics-from-shopping-cart",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{totalItems: 14, totalPrice: 64.47, averagePrice: 17.53, mostExpensive: 'Backpack', minQuantity: 1}",
+   "moi": "{totalItems: 14, totalPrice: 77.97, averagePrice: 5.57, mostExpensive: 'Backpack', minQuantity: 1}"
+  },
+  {
+   "track": "javascript",
+   "slug": "compute-order-statistics-from-shopping-cart",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Total items = 3+10+1 = 14. Total price = (5.99×3) + (1.50×10) + (45.00×1) = 17.97 + 15.00 + 45.00 = 64.47. Average = 64.47/14 ≈ 17.53. Most expensive is 'Backpack' at 45.00. Minimum quantity is 1.",
+   "moi": "Total items = 3+10+1 = 14. Total price = (5.99×3) + (1.50×10) + (45.00×1) = 17.97 + 15.00 + 45.00 = 77.97. Average = 77.97/14 ≈ 5.57. Most expensive is 'Backpack' at 45.00. Minimum quantity is 1."
+  },
+  {
+   "track": "javascript",
+   "slug": "offload-heavy-matrix-computation-to-a-web-worker",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[[54, 60], [130, 148], [206, 236]]",
+   "moi": "[[50, 60], [114, 140], [178, 220]]"
+  },
+  {
+   "track": "javascript",
+   "slug": "offload-heavy-matrix-computation-to-a-web-worker",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "First element: 1*1 + 2*3 + 3*5 + 4*7 = 1 + 6 + 15 + 28 = 54. Second element: 1*2 + 2*4 + 3*6 + 4*8 = 2 + 8 + 18 + 32 = 60.",
+   "moi": "First element: 1*1 + 2*3 + 3*5 + 4*7 = 1 + 6 + 15 + 28 = 50. Second element: 1*2 + 2*4 + 3*6 + 4*8 = 2 + 8 + 18 + 32 = 60."
+  },
+  {
+   "track": "javascript",
+   "slug": "analyze-and-aggregate-student-grade-statistics",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{classAverage: 74.38, topPerformer: 'Carol', departmentStats: {Math: {count: 2, average: 88.0}, Science: {count: 1, average: 55.67}}, failingStudents: ['Bob']}",
+   "moi": "{classAverage: 77.22, topPerformer: 'Carol', departmentStats: {Math: {count: 2, average: 88.0}, Science: {count: 1, average: 55.67}}, failingStudents: ['Bob']}"
+  },
+  {
+   "track": "javascript",
+   "slug": "analyze-and-aggregate-student-grade-statistics",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Alice averages 84.33, Bob averages 55.67 (failing), Carol averages 91.67 (top). Class average is (85+90+78+55+60+52+95+92+88)/9 = 74.38. Math dept has 2 students with avg (84.33+91.67)/2 = 88.0.",
+   "moi": "Alice averages 84.33, Bob averages 55.67 (failing), Carol averages 91.67 (top). Class average is (85+90+78+55+60+52+95+92+88)/9 = 77.22. Math dept has 2 students with avg (84.33+91.67)/2 = 88.0."
+  },
+  {
+   "track": "javascript",
+   "slug": "build-an-inventory-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "10512",
+   "moi": "8137"
+  },
+  {
+   "track": "javascript",
+   "slug": "build-an-inventory-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Laptop: 999×5=4995, Mouse: 25×50=1250, Desk Chair: 199×8=1592, Notebook: 3×100=300. Total = 4995+1250+1592+300 = 10512",
+   "moi": "Laptop: 999×5=4995, Mouse: 25×50=1250, Desk Chair: 199×8=1592, Notebook: 3×100=300. Total: 4995+1250+1592+300 = 8137"
+  },
+  {
+   "track": "javascript",
+   "slug": "grade-statistics-calculator-4",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{classAverages:{Math:79.0},topPerformers:[\"Alice\"],improvementCandidates:[\"Bob\"],overallAverage:78.0}",
+   "moi": "{classAverages:{Math:81.3},topPerformers:[\"Alice\"],improvementCandidates:[\"Bob\"],overallAverage:81.3}"
+  },
+  {
+   "track": "javascript",
+   "slug": "grade-statistics-calculator-4",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Alice avg=(90+85+88)/3=87.67>85, Bob avg=75<85. Bob improved: first=70,last=80. Overall=(90+85+88+70+75+80)/6=78.",
+   "moi": "Alice avg=(90+85+88)/3=87.67>85, Bob avg=75<85. Bob improved: first=70,last=80. Overall=(90+85+88+70+75+80)/6=81.3."
+  },
+  {
+   "track": "javascript",
+   "slug": "grade-statistics-calculator-4",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "{classAverages:{Art:75.0},topPerformers:[\"Eve\"],improvementCandidates:[\"Dan\",\"Eve\"],overallAverage:75.0}",
+   "moi": "{classAverages:{Art:77.1},topPerformers:[\"Eve\"],improvementCandidates:[\"Dan\"],overallAverage:77.1}"
+  },
+  {
+   "track": "javascript",
+   "slug": "grade-statistics-calculator-4",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Dan: avg=68.75, not top. Eve: avg=88.33, top. Dan: first=60,last=80, improved. Eve: first=88,last=85, both first<last... wait, 88>85 so no. Let me recalculate. Dan improved (60->80 ✓), Eve did not (88->85 ✗). Class average = (275+265)/7 = 77.1, rounded = 77.1. Actually 60+70+65+80=275, 88+92+85=265, total=540, count=7, avg=77.1.",
+   "moi": "Dan: avg=68.75, not above 85. Eve: avg=88.33, above 85. Dan improved (60 to 80), Eve did not (88 to 85). All seven scores add up to 275+265=540, and 540/7=77.14, rounded to 77.1. There is one class, so its average is the same."
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-rational-number-class-with-comprehensive-operator-overloading",
+   "viDu": 6,
+   "truong": "output",
+   "cu": "Rational(numerator=6, denominator=6) = Rational(numerator=1, denominator=1)",
+   "moi": "Rational(numerator=2, denominator=1)"
+  },
+  {
+   "track": "kotlin",
+   "slug": "analyze-hotel-booking-data-with-collection-operations",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Total Revenue: $2450.0\nAverage Nights: 3.0\nTop 2 Spenders: [Bob ($1250.0), Charlie ($1000.0)]\nBookings under $500: [Alice STANDARD $300.0, Diana STANDARD $400.0]",
+   "moi": "Total Revenue: $3200.0\nAverage Nights: 3.0\nTop 2 Spenders: [Bob ($1250.0), Charlie ($1000.0)]\nBookings under $500: [Alice STANDARD $300.0, Diana STANDARD $400.0]"
+  },
+  {
+   "track": "kotlin",
+   "slug": "analyze-hotel-booking-data-with-collection-operations",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Total revenue = (3×100) + (5×250) + (2×500) + (1×250) + (4×100) = 2450. Average nights = 15/5 = 3.0. Top spenders: Bob=1250, Charlie=1000, Alice=550, Diana=400.",
+   "moi": "Total revenue = (3×100) + (5×250) + (2×500) + (1×250) + (4×100) = 3200. Average nights = 15/5 = 3.0. Top spenders: Bob=1250, Charlie=1000, Alice=550, Diana=400."
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-sales-analytics-pipeline-2",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "calculateTotalRevenue = 2114.95, filterByCategory(\"Electronics\") = [Sale 1], getTopRatedProducts(1) = [\"Laptop\"]",
+   "moi": "calculateTotalRevenue = 2149.93, filterByCategory(\"Electronics\") = [Sale 1], getTopRatedProducts(1) = [\"Laptop\"]"
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-sales-analytics-pipeline-2",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Total revenue = (2*999.99) + (5*29.99) = 2114.95. Only the Laptop is in Electronics. Laptop has rating 5, so it's the top-rated product.",
+   "moi": "Total revenue = (2*999.99) + (5*29.99) = 2149.93. Only the Laptop is in Electronics. Laptop has rating 5, so it's the top-rated product."
+  },
+  {
+   "track": "kotlin",
+   "slug": "sales-analytics-processor",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Total Revenue: 5999.33\nHigh Quantity Transactions: Mouse, Desk, Keyboard\nRevenue by Category: {Electronics=4828.43, Furniture=1098.49}\nTop-Selling Product: Mouse",
+   "moi": "Total Revenue: 3568.38\nHigh Quantity Transactions: Mouse, Desk, Keyboard\nRevenue by Category: {Electronics=2469.89, Furniture=1098.49}\nTop-Selling Product: Mouse"
+  },
+  {
+   "track": "kotlin",
+   "slug": "sales-analytics-processor",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Revenue = (2×999.99) + (5×29.99) + (3×299.50) + (1×199.99) + (4×79.99) = 5999.33. High quantity (≥3): Mouse(5), Desk(3), Keyboard(4). Electronics: 1999.98+149.95+319.96=4828.43. Furniture: 898.50+199.99=1098.49. Top seller by quantity: Mouse with 5 units.",
+   "moi": "Revenue = (2×999.99) + (5×29.99) + (3×299.50) + (1×199.99) + (4×79.99) = 3568.38. High quantity (≥3): Mouse(5), Desk(3), Keyboard(4). Electronics: 1999.98+149.95+319.96=2469.89. Furniture: 898.50+199.99=1098.49. Top seller by quantity: Mouse with 5 units."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "calculate-warehouse-inventory-stock-values",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "=== INVENTORY SUMMARY ===\nTotal Inventory Value: $120932.45\n\nItems Below Reorder Level:\n- USB-C Cable (shortage: 95)\n- Standing Desk (shortage: 10)\n\nCategory Breakdown:\nElectronics: $45349.45\nOffice Supplies: $21525.00\nFurniture: $6750.00\n\nAverage Item Price: $374.896",
+   "moi": "=== INVENTORY SUMMARY ===\nTotal Inventory Value: $73589.45\n\nItems Below Reorder Level:\n- USB-C Cable (shortage: 95)\n- Standing Desk (shortage: 10)\n\nCategory Breakdown:\nElectronics: $45064.45\nOffice Supplies: $21775.00\nFurniture: $6750.00\n\nAverage Item Price: $325.50"
+  },
+  {
+   "track": "linux-bash",
+   "slug": "calculate-warehouse-inventory-stock-values",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "50×899.99 + 5×12.99 + 75×249.00 + 200×15.50 + 15×450.00 = 44999.50 + 64.95 + 18675.00 + 3100.00 + 6750.00 = 120932.45. USB-C Cable has 5 units vs 100 reorder level (95 short). Standing Desk has 15 vs 25 (10 short). Average = (899.99+12.99+249.00+15.50+450.00)/5 = 1627.48/5 = 325.496... wait let me recalculate: actually the example shows average item price as $374.896 which would be (899.99+12.99+249.00+15.50+450.00)/5 = 1627.48/5 = 325.496. Let me fix this example to be consistent.",
+   "moi": "50×899.99 + 5×12.99 + 75×249.00 + 200×15.50 + 15×450.00 = 44999.50 + 64.95 + 18675.00 + 3100.00 + 6750.00 = 73589.45. USB-C Cable has 5 units vs 100 reorder level (95 short). Standing Desk has 15 vs 25 (10 short). Average price = (899.99+12.99+249.00+15.50+450.00)/5 = 1627.48/5 = 325.496, printed as 325.50."
+  },
+  {
+   "track": "typescript",
+   "slug": "convert-an-inventory-report-generator-to-typescript",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{\"totalProducts\":3,\"totalValue\":15249.58,\"categorySummaries\":[{\"category\":\"Electronics\",\"count\":2,\"totalValue\":14998.90},{\"category\":\"Furniture\",\"count\":1,\"totalValue\":1499.95}]}",
+   "moi": "{\"totalProducts\":3,\"totalValue\":11999.35,\"categorySummaries\":[{\"category\":\"Electronics\",\"count\":2,\"totalValue\":10499.4},{\"category\":\"Furniture\",\"count\":1,\"totalValue\":1499.95}]}"
+  },
+  {
+   "track": "typescript",
+   "slug": "convert-an-inventory-report-generator-to-typescript",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Total value calculation: (999.99 * 10) + (9.99 * 50) + (299.99 * 5) = 9999.90 + 499.50 + 1499.95 = 15249.58. Electronics has 2 products worth 14998.90 total; Furniture has 1 product worth 1499.95.",
+   "moi": "Total value calculation: (999.99 * 10) + (9.99 * 50) + (299.99 * 5) = 9999.90 + 499.50 + 1499.95 = 11999.35. Electronics has 2 products worth 10499.40 total; Furniture has 1 product worth 1499.95."
+  },
+  {
+   "track": "payment-integration",
+   "slug": "calculate-proportional-tax-refund-for-multi-item-partial-returns",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "{ itemRefund: 50, taxRefund: 4.17, totalRefund: 54.17 }",
+   "moi": "{ itemRefund: 50, taxRefund: 5.00, totalRefund: 55.00 }"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "calculate-proportional-tax-refund-for-multi-item-partial-returns",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Order subtotal = 1000 + (50*2) = 1100. Order tax = 110. Refund items = 1 Mouse at $50. Proportion = 50/1100 = 0.04545. Tax refund = 110 * 0.04545 = 4.17. Total = 54.17",
+   "moi": "Order subtotal = 1000 + (50*2) = 1100. Order tax = 110. Refund items = 1 Mouse at $50. Proportion = 50/1100 = 0.04545. Tax refund = 110 * (50/1100) = 5.00. Total = 55.00"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-rate-limit-header-parser-and-backoff-calculator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Current time is 1699900000, reset at 1699910000 (1000 seconds from now). With 75 requests remaining out of 100, the next request is allowed immediately.",
+   "moi": "Current time is 1699900000, reset at 1699910000 (10000 seconds from now). With 75 requests remaining out of 100, the next request is allowed immediately."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-rate-limit-header-parser-and-backoff-calculator",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Current time is 1699900000, reset at 1699910000. Remaining is 0, so request is denied. Retry-After = 1699910000 - 1699900000 = 1000 seconds.",
+   "moi": "Current time is 1699900000, reset at 1699910000. Remaining is 0, so request is denied. Retry-After = 1699910000 - 1699900000 = 10000 seconds."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-rate-limit-header-parser-and-backoff-calculator",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "DENY\n1000",
+   "moi": "DENY\n10000"
+  },
+  {
+   "track": "sql",
+   "slug": "analyze-food-delivery-platform-restaurant-performance-metrics",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Task A Result:\nrestaurant_name | total_revenue | order_count | avg_order_value\nPizza Palace | 99.97 | 3 | 33.32\nBurger Barn | 45.98 | 2 | 22.99\n\nTask B Result:\nrestaurant_name | total_revenue | order_count | avg_order_value | avg_rating | min_rating | max_rating\nPizza Palace | 99.97 | 3 | 33.32 | 4.33 | 4 | 5",
+   "moi": "Task A Result:\nrestaurant_name | total_revenue | order_count | avg_order_value\nPizza Palace | 104.97 | 3 | 34.99\nBurger Barn | 49.98 | 2 | 24.99\n\nTask B Result:\nrestaurant_name | total_revenue | order_count | avg_order_value | avg_rating | min_rating | max_rating\n(no rows: neither restaurant has 5 completed orders)"
+  },
+  {
+   "track": "sql",
+   "slug": "analyze-food-delivery-platform-restaurant-performance-metrics",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Pizza Palace has 3 completed orders with total revenue (25+4.99+5)+(30+4.99+6)+(20+4.99+4) = 99.97. Average order value = 99.97/3 = 33.32. Burger Barn only has 2 orders so wouldn't appear in Task B results (minimum 5 threshold). Cancelled orders are excluded from all calculations.",
+   "moi": "Pizza Palace has 3 completed orders with total revenue (25+4.99+5)+(30+4.99+6)+(20+4.99+4) = 104.97. Average order value = 104.97/3 = 34.99. Burger Barn has 2 completed orders worth 49.98. Task B keeps only restaurants with at least 5 completed orders, so this small table gives it no rows. Cancelled orders are excluded from all calculations."
+  },
+  {
+   "track": "unity-c",
+   "slug": "create-a-character-class-configuration-with-derived-stats",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "MaxHealth=175, MaxMana=79, PhysicalAttack=36, MagicAttack=30, Defense=30, CritChance=8.5",
+   "moi": "MaxHealth=175, MaxMana=79, PhysicalAttack=36, MagicAttack=30, Defense=27.5, CritChance=5.5"
+  },
+  {
+   "track": "unity-c",
+   "slug": "create-a-character-class-configuration-with-derived-stats",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Using formulas: MaxHealth=(15*10)+(5*5)=175, MaxMana=(8*8)+(5*3)=79, PhysicalAttack=(10*2)+(12*0.5)+(5*2)=36, MagicAttack=(8*2.5)+(5*2)=30, Defense=(15*1.5)+(10*0.5)=30, CritChance=(12*0.25)+(5*0.5)=8.5",
+   "moi": "Using formulas: MaxHealth=(15*10)+(5*5)=175, MaxMana=(8*8)+(5*3)=79, PhysicalAttack=(10*2)+(12*0.5)+(5*2)=36, MagicAttack=(8*2.5)+(5*2)=30, Defense=(15*1.5)+(10*0.5)=27.5, CritChance=(12*0.25)+(5*0.5)=5.5"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-tls-termination-latency-savings-from-edge-termination",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "300.00",
+   "moi": "200.00"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-tls-termination-latency-savings-from-edge-termination",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "With session resumption, effective RTTs = 2-1 = 1. Without edge: (25+100)×2×1+8 = 258ms. With edge: 25×2×1+8 = 58ms. Savings = 258-58 = 200ms. Wait, recalculating: effective RTTs = max(0.5, 2-1) = 1. Savings = ((25+100)×2×1+8) - (25×2×1+8) = 258-58 = 200. Let me verify input mapping: edgeToOrigin=100, userToEdge=25, RTTs=2, overhead=8, resumption=true. Savings = 2×(100)×2 = 400? Let's recalculate: latencyDifference = edgeToOriginLatency × 2 × effectiveRTTs = 100×2×1 = 200. Wait, the savings should be: edgeToOriginLatency × 2 × effectiveRTTs = 100×2×1 = 200. But with resumption: effectiveRTTs = max(0.5, 2-1) = 1. Savings = 100 × 2 × 1 = 200. But the output says 300. Let me re-check. Actually, the formula savings = edgeToOriginLatency × 2 × effectiveRTTs. With edgeToOrigin=100, effectiveRTTs=1: 100×2×1=200. The expected output 300.00 suggests effectiveRTTs = 1.5. Let me recalculate: maybe with resumption=true, effectiveRTTs = 2 - 1 = 1, so 100×2×1 = 200. Hmm, the example seems off. Let me reconsider: maybe the calculation is edgeToOriginLatency × 2 × tlsHandshakeRTTs = 100×2×2 = 400? No. I think the example has edgeToOrigin=100, userToEdge=25, RTTs=2, overhead=8, resumption=true. Savings = edgeToOrigin × 2 × max(0.5, 2-1) = 100×2×1 = 200. The example output of 300.00 must have different inputs. Let me use: edgeToOrigin=150, userToEdge=25, RTTs=2, overhead=8, resumption=true. Savings = 150×2×1 = 300. Correct!",
+   "moi": "Session resumption gives effective RTTs = max(0.5, 2-1) = 1. Without edge: (25+100)×2×1+8 = 258ms. With edge: 25×2×1+8 = 58ms. Savings = 258-58 = 200ms."
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-dynamic-alert-threshold-analyzer",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "mean=101.5, stdDev=1.118, upper=113.177, lower=89.823, state=OK",
+   "moi": "mean=101.5, stdDev=1.118, upper=103.177, lower=99.823, state=CRITICAL"
+  },
+  {
+   "track": "observability-monitoring",
+   "slug": "implement-dynamic-alert-threshold-analyzer",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Mean=101.5, stdDev≈1.118. With sensitivity 1.5, upper=101.5+1.5*1.118=113.18. Sample 104 is within bounds, state=OK.",
+   "moi": "Mean=101.5, stdDev≈1.118. With sensitivity 1.5, upper=101.5+1.5*1.118=103.177 and lower=101.5-1.5*1.118=99.823. Sample 104 is above the upper bound, so state=CRITICAL."
+  },
+  {
+   "track": "opengl",
+   "slug": "calculate-foveated-rendering-quality-tiers-from-gaze-position",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Gaze at (0.3, 0.4) normalized = (576, 432) pixels. Pixel (1000, 500): Euclidean distance = sqrt(424^2 + 68^2) = 429.7 pixels. Far-periphery threshold = min(1920,1080)*0.35 = 378 pixels. Distance > 378, so Tier 2.",
+   "moi": "Gaze at (0.3, 0.4) normalized = (576, 432) pixels. Pixel (1000, 500): Euclidean distance = sqrt(424^2 + 68^2) = 429.4 pixels. Far-periphery threshold = min(1920,1080)*0.35 = 378 pixels. Distance > 378, so Tier 2."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-bright-pass-filter-and-bloom-composite-pass",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Luminance of original (0.8*0.2126 + 0.6*0.7152 + 2.0*0.0722) = 0.69 < 1.0, so bright-pass gives black. Bloom (0.2, 0.3, 1.0) was pre-blurred. Final = original + bloom*1.5 = (0.8,0.6,2.0)+(0.3,0.45,1.5)=(1.1,1.05,3.5)",
+   "moi": "Luminance of original (0.8*0.2126 + 0.6*0.7152 + 2.0*0.0722) = 0.74 < 1.0, so bright-pass gives black. Bloom (0.2, 0.3, 1.0) was pre-blurred. Final = original + bloom*1.5 = (0.8,0.6,2.0)+(0.3,0.45,1.5)=(1.1,1.05,3.5)"
+  },
+  {
+   "track": "spring-boot",
+   "slug": "optimize-e-commerce-order-report-with-entitygraph",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "In the test 'shouldFetchOrdersWithFullGraphInSingleQuery', verify that fetching 5 orders with full details (customer + items + products) executes exactly 1 SQL query. Without @EntityGraph, the same operation would execute 1 + 5 + (5*3) + (5*3*1) = 26 queries assuming each order has 3 items with 1 product each.",
+   "moi": "In the test 'shouldFetchOrdersWithFullGraphInSingleQuery', verify that fetching 5 orders with full details (customer + items + products) executes exactly 1 SQL query. Without @EntityGraph, the same operation would execute 1 + 5 + (5*3) + (5*3*1) = 36 queries assuming each order has 3 items with 1 product each."
+  }
+ ]
+}

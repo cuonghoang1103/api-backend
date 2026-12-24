@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Code Lab — ví dụ ghi số sai, lời máy sinh đề lọt vào phần Giải thích (CLVIDU2412)
+- **Triệu chứng:** đề "Rectangle Geometry Calculator" ghi đường chéo 11.34 trong khi chương trình ra 11.33, diện tích 44.63 trong khi Python ra 44.62. Rà tiếp thấy nhiều đề khác cộng sai, hoặc để nguyên câu "Wait, let me recalculate".
+- **Nguyên nhân:** 7.471 đề do công cụ sinh hàng loạt ghi thẳng vào CSDL, không ai chạy lời giải với chính ví dụ; repo không có nguồn. Bộ kiểm của repo chỉ chạy ca kiểm, không đối chiếu phần ví dụ.
+- **Cách sửa:** `scripts/codelab-ra-vi-du.mjs` chạy lời giải với ví dụ và soát con số (thêm `--web`, `--csdl` cho đề CSDL). Ba đề trong repo sửa ở nguồn. 37 đề CSDL sửa qua `content/codelab/_sua-vi-du.json` + `scripts/codelab-sua-vi-du.mjs`, bước 3.12a' của `deploy.sh`, chỉ ghi khi ô cũ còn khớp từng chữ.
+- **Ảnh hưởng:** 115 đề trong CSDL và 3 đề trong repo; còn 79 đề CSDL phải viết lại bằng tay, chạy script với `--web` là ra danh sách.
+- **Bài học:** ví dụ cũng là dữ liệu kiểm, phải chạy thật trước khi đăng. Đề sai cả lập luận (đồ thị nối được mà ghi -1) thì soát con số không thấy, phải chạy lời giải trên bản sao CSDL.
+
 ### 24/12/2026 — Khoá học — hai "Chapter 10", mục lục 188 bài mà trong bài ghi 189 (SOCHUONG2412)
 - **Triệu chứng:** FER202 có "Progress Test 1" mang số Chapter 10 đứng trước Chapter 9, rồi lại có Chapter 10 thật; cột trái ghi 18/188 bài, trong bài ghi "Lesson 78 of 189".
 - **Nguyên nhân:** `MucLucHocV2.tsx` cho mục không ghi số trong tên lấy số theo vị trí (`so ?? idx + 1`), nên trùng số chương thật. Tổng 188 đã bỏ bài "Bộ công cụ", còn `NoiDungBaiV2.tsx` đếm cả bài đó. Mỗi trang (trang học, trang khoá, sơ đồ) đánh số một kiểu.

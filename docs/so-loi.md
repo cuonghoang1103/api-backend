@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — /courses — cuộn ở máy yếu có khung 60 tới 80 ms, kể cả khi tắt hiệu ứng (CUONKY2412)
+- **Triệu chứng:** web thật bản 23, CPU chậm 4 lần: 4,34% khung trên 25 ms khi bật hiệu ứng, 2,70% khi tắt.
+- **Nguyên nhân:** `useMucDangXem` gọi ở gốc `TrangV2.tsx`, nên mỗi lần cuộn sang học kỳ khác React dựng lại gần trăm thẻ (45 tới 50 ms); dòng đang chọn lại chuyển màu 120 ms trong cột không có lớp riêng, mỗi khung vẽ lại cả tài liệu.
+- **Cách sửa:** hook chuyển vào từng thanh học kỳ, đổi nhiều nhất 0,4 giây một lần lúc cuộn, thanh bị ẩn thì không theo dõi; cột có lớp riêng, chỉ chuyển màu khi rê chuột. Bông tuyết lúc cuộn còn 24 mẩu, chung một nhịp.
+- **Ảnh hưởng:** mọi người mở /courses. Thử ngay trên web thật bằng cách vá tệp JS: còn 0,67%, lúc tắt 0,34%.
+- **Bài học:** đo cả lúc TẮT hiệu ứng; nửa số khung giật là của chính trang. Trạng thái đổi theo cuộn phải nằm ở lá nhỏ nhất dùng nó.
+
 ### 24/12/2026 — /roadmap — khoá soạn xong vẫn ghi "khoá đang soạn" và mất link vào khoá (NHANSOAN2412)
 - **Triệu chứng:** 25 bước ở 6 lộ trình ghi "khoá đang soạn", trong đó có Python, RAG, AI Agents đã soạn đủ; bấm vào bước không có đường vào khoá.
 - **Nguyên nhân:** `src/services/roadmap.seed.trang-thai.ts` giữ một danh sách khoá đang soạn gõ tay, nối chữ đó vào mô tả lúc seed; bản EN (`content/roadmap/_en`) chép luôn câu ấy. Soạn xong khoá không ai nhớ xoá dòng.

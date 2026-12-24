@@ -188,7 +188,10 @@ export function chayTuyetDong(o: TuyChon): () => void {
   let cho = 0; const khiCuon = (e: Event) => { hoat = lucCuon = performance.now(); if (muc > 0) lunXuong(); const g = e.target; if (g instanceof HTMLElement && [...ds].some((d) => d.cuon === g) && !cho) cho = requestAnimationFrame(() => { cho = 0; capNhat((d) => !!d.cuon); }); clearTimeout(hen); hen = setTimeout(() => { if (!raf) quetMan(); else ban = true; }, 180); };
   const khiCo = () => { w = window.innerWidth; h = window.innerHeight; MAN.bo.day = h + 20; khiCuon(new Event('scroll')); lucCuon = -1e9; };
   const khiAn = () => { if (document.visibilityState === 'hidden') { cancelAnimationFrame(raf); raf = 0; truoc = 0; } else nhip(); };
-  const ro_ = new ResizeObserver(() => { clearTimeout(hen); hen = setTimeout(() => { if (!raf) quetMan(); else ban = true; }, 160); }), mo = new MutationObserver(() => { ban = true; });
+  const ro_ = new ResizeObserver(() => { clearTimeout(hen); hen = setTimeout(() => { if (!raf) quetMan(); else ban = true; }, 160); }), mo = new MutationObserver((ds2) => {
+    /* Robot và làng pixel cũng nằm trong trang, đổi hình vài lần mỗi giây: đó không phải nội dung mới, đừng quét lại cả trang vì chúng (đo 24/12/2026: 870 lần dò điểm trong 45 giây đứng yên ở trang chủ). */
+    if (!ban && ds2.some((m) => !(m.target instanceof Element && m.target.closest('.cmr, .cm-cho, .aw-scene, [data-lop-mua]')))) ban = true;
+  });
 
   quetMan(); const lai = setTimeout(() => { if (!raf) quetMan(); }, 1200), dinhKy = setInterval(nhip, 1500), P = { passive: true } as const; ro_.observe(document.body); mo.observe(document.querySelector('main') ?? document.body, { childList: true, subtree: true });
   window.addEventListener('scroll', khiCuon, { passive: true, capture: true }); window.addEventListener('resize', khiCo); document.addEventListener('visibilitychange', khiAn);

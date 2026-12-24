@@ -7,25 +7,51 @@ import { cn } from '@/lib/utils';
 import { chonNgonNgu, type BoChu, type NgonNgu } from '../chu';
 import v2s from './v2.module.css';
 
-/** Theo dõi phần (#ky-N, #khoa-moi, #tu-chon) đang nằm trong vùng nhìn. */
-export function useMucDangXem(ids: string[]): string | null {
+/** Đang cuộn thì đổi mục nhiều nhất chừng này một lần (ms); ngừng tay thì đổi ngay. */
+const NHIP_DOI = 400;
+/**
+ * Theo dõi phần (#ky-N, #khoa-moi, #tu-chon) đang nằm trong vùng nhìn.
+ * Gọi ở đúng thanh điều hướng cần nó, ĐỪNG gọi ở gốc trang: mỗi lần đổi mục là nơi gọi phải dựng lại, mà gốc trang có gần trăm thẻ
+ * (đo 24/12/2026 ở /courses, CPU chậm 4 lần: đổi mục lúc cuộn là nguồn khung giật lớn nhất, kể cả khi tắt hiệu ứng).
+ * `chiKhi`: chỉ theo dõi khi khớp truy vấn màn hình này, dành cho thanh bị CSS ẩn ở khổ khác.
+ */
+export function useMucDangXem(ids: string[], chiKhi?: string): string | null {
   const khoa = ids.join('|');
   const dsId = useMemo(() => (khoa ? khoa.split('|') : []), [khoa]);
   const [dangXem, setDangXem] = useState<string | null>(() => dsId[0] ?? null);
+  const [khop, setKhop] = useState(false);
+
+  useEffect(() => {
+    if (!chiKhi) return;
+    const mq = window.matchMedia(chiKhi);
+    const f = () => setKhop(mq.matches);
+    f();
+    mq.addEventListener('change', f);
+    return () => mq.removeEventListener('change', f);
+  }, [chiKhi]);
 
   useEffect(() => {
     setDangXem((cu) => (cu && dsId.includes(cu) ? cu : (dsId[0] ?? null)));
     if (dsId.length === 0 || typeof IntersectionObserver === 'undefined') return;
+    if (chiKhi && !khop) return;
 
     const dangGiao = new Set<string>();
+    let hen = 0;
+    let lucDoi = -NHIP_DOI;
+    let moi: string | undefined;
+    const doi = () => {
+      hen = 0;
+      lucDoi = performance.now();
+      if (moi) setDangXem(moi);
+    };
     const obs = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) dangGiao.add(e.target.id);
           else dangGiao.delete(e.target.id);
         }
-        const dau = dsId.find((id) => dangGiao.has(id));
-        if (dau) setDangXem(dau);
+        moi = dsId.find((id) => dangGiao.has(id)) ?? moi;
+        if (!hen) hen = window.setTimeout(doi, Math.max(0, lucDoi + NHIP_DOI - performance.now()));
       },
       { rootMargin: '-120px 0px -55% 0px' },
     );
@@ -35,8 +61,11 @@ export function useMucDangXem(ids: string[]): string | null {
       if (el) obs.observe(el);
     }
 
-    return () => obs.disconnect();
-  }, [dsId]);
+    return () => {
+      window.clearTimeout(hen);
+      obs.disconnect();
+    };
+  }, [dsId, chiKhi, khop]);
 
   return dangXem;
 }
@@ -46,7 +75,8 @@ export interface ThanhHocKyProps {
   kyGocMap: ReadonlyMap<number, MonChuongTrinh[]>;
   coKhoaMoi: boolean;
   soTuChon: number;
-  dangXem: string | null;
+  /** các mục theo thứ tự trên trang, để biết đang xem mục nào */
+  ids: string[];
   c: BoChu;
   nn: NgonNgu;
 }
@@ -57,11 +87,12 @@ export function ThanhHocKyDesktop({
   kyGocMap,
   coKhoaMoi,
   soTuChon,
-  dangXem,
+  ids,
   c,
   nn,
 }: ThanhHocKyProps) {
   const asideRef = useRef<HTMLElement | null>(null);
+  const dangXem = useMucDangXem(ids, '(min-width: 1024px)');
 
   useEffect(() => {
     const aside = asideRef.current;
@@ -118,7 +149,7 @@ export function ThanhHocKyDesktop({
                       title={tenKy}
                       aria-current={active ? 'location' : undefined}
                       className={cn(
-                        'ct-anim relative flex min-h-[34px] items-center gap-2.5 rounded-ct-sm px-2 py-1.5 text-ct-sm leading-snug transition-colors duration-[120ms]',
+                        'ct-anim relative flex min-h-[34px] items-center gap-2.5 rounded-ct-sm px-2 py-1.5 text-ct-sm leading-snug hover:transition-colors hover:duration-[120ms]',
                         'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
                         active
                           ? `${v2s.dongActive} bg-ct-accent-soft font-medium text-ct-text`
@@ -162,7 +193,7 @@ export function ThanhHocKyDesktop({
               title={c.khoaMoi}
               aria-current={dangXem === 'khoa-moi' ? 'location' : undefined}
               className={cn(
-                'ct-anim relative flex min-h-[34px] items-center gap-2.5 rounded-ct-sm px-2 py-1.5 text-ct-sm leading-snug transition-colors duration-[120ms]',
+                'ct-anim relative flex min-h-[34px] items-center gap-2.5 rounded-ct-sm px-2 py-1.5 text-ct-sm leading-snug hover:transition-colors hover:duration-[120ms]',
                 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
                 dangXem === 'khoa-moi'
                   ? `${v2s.dongActive} bg-ct-accent-soft font-medium text-ct-text`
@@ -189,7 +220,7 @@ export function ThanhHocKyDesktop({
               title={c.tuChonTieuDe}
               aria-current={dangXem === 'tu-chon' ? 'location' : undefined}
               className={cn(
-                'ct-anim relative flex min-h-[34px] items-center gap-2.5 rounded-ct-sm px-2 py-1.5 text-ct-sm leading-snug transition-colors duration-[120ms]',
+                'ct-anim relative flex min-h-[34px] items-center gap-2.5 rounded-ct-sm px-2 py-1.5 text-ct-sm leading-snug hover:transition-colors hover:duration-[120ms]',
                 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
                 dangXem === 'tu-chon'
                   ? `${v2s.dongActive} bg-ct-accent-soft font-medium text-ct-text`
@@ -222,11 +253,12 @@ export function ThanhHocKyMobile({
   nam,
   coKhoaMoi,
   soTuChon,
-  dangXem,
+  ids,
   c,
   nn,
 }: Omit<ThanhHocKyProps, 'kyGocMap'>) {
   const selectId = useId();
+  const dangXem = useMucDangXem(ids, '(max-width: 1023.98px)');
   const [ghim, setGhim] = useState<string | null>(null);
 
   useEffect(() => {

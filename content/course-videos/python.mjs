@@ -76,5 +76,9 @@ export default {
     'py-11-4-test-va-tong-ket': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/11-cong-cu-du-lieu-nho/11-04-test-tong-ket-1b265c72.mp4' }, defaultVideoTrack: 'VI' },
     'py-12-1-nhan-viec': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/12-du-an-cuoi/12-01-nhan-viec-3c30846d.mp4' }, defaultVideoTrack: 'VI' },
     'py-12-2-doc-gom': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/12-du-an-cuoi/12-02-doc-gom-141f4749.mp4' }, defaultVideoTrack: 'VI' },
+    'py-12-3-bao-cao-excel': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/12-du-an-cuoi/12-03-bao-cao-excel-8ed148a2.mp4' }, defaultVideoTrack: 'VI' },
+    'py-12-4-lich-chay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/12-du-an-cuoi/12-04-lich-chay-669c0882.mp4' }, defaultVideoTrack: 'VI' },
+    'py-12-5-van-hanh-ban-giao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/12-du-an-cuoi/12-05-van-hanh-23f8d834.mp4' }, defaultVideoTrack: 'VI' },
+    'py-12-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/12-du-an-cuoi/12-06-lab-cuoi-14024313.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

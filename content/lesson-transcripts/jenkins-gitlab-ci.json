@@ -3574,7 +3574,7 @@
         {"t":2530.82,"vi":"Bài sau, Bài 10.5: Kho artifact, làm việc với Nexus, Artifactory và GitLab Package Registry."}
       ]
     },
-    "jgc-10-5-kho-artifact": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-05-kho-artifact-1bce4332.mp4","durationSec":1728.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ec3b7c067e1470b5","etag":"b05b0adb152acdda8e9cbdd38a6d7557","kichThuoc":385363204,"giay":1733,"goc":1797978381000,"noiDung":"3465b5f7931f1e7d"},
+    "jgc-10-5-kho-artifact": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-05-kho-artifact-844f6207.mp4","durationSec":1728.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ec3b7c067e1470b5","etag":"478a81ff7a1d11c99e6c099419d75073","kichThuoc":384792321,"giay":1733,"goc":1798128298000,"noiDung":"994cd67712ad3f61"},
       "parts": [
         {"t":0,"den":107.72,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":107.72,"den":208.55,"ten":"Liên tưởng: kho trung chuyển siêu thị"},

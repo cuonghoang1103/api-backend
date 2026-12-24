@@ -1,7 +1,7 @@
 /**
  * 🗺️ Cảnh 3D lộ trình: con đường uốn lượn đi qua các ĐẢO BAY (mỗi chặng một đảo, cao dần lên), mỗi bài
  * là một bệ tròn trên đường; bài kiểm tra có cờ, thi thử có cổng (torii đỏ cho tiếng Nhật), đích có cúp.
- * Bài đã xong sáng vàng và đoạn đường đã đi được "thắp" vàng; bài đang học có gấu Bíp đứng.
+ * Bài đã xong sáng vàng và đoạn đường đã đi được "thắp" vàng; bài đang học có CuongMini đứng.
  *
  * Máy quay trượt theo tiến độ `datTienDo(p)` (trang cuộn danh sách 2D ⇒ p đổi) và kéo ngang để xoay nhẹ.
  * Nhãn chữ KHÔNG vẽ trong WebGL (mờ, tốn texture) — cảnh chiếu toạ độ ra màn hình mỗi khung hình qua
@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import type { ChangLoTrinh, NutLoTrinh } from './loTrinhData';
 
-/** `bx/by`: chân bệ (chỗ đặt gấu SVG overlay) — chỉ điền cho bài đang học. */
+/** `bx/by`: chân bệ (chỗ đặt CuongMini) — chỉ điền cho bài đang học. */
 export type ViTriNhan = { n: number; x: number; y: number; sau: number; an: boolean; bx: number; by: number };
 export type ViTriChang = { idx: number; x: number; y: number; an: boolean };
 
@@ -243,7 +243,7 @@ export function taoSanKhauLoTrinh(canvas: HTMLCanvasElement, o: {
   veMay(0);
   scene.add(may);
 
-  /* ── Vòng nhịp ở bài đang học (gấu Bíp là SVG overlay do React đặt theo `bx/by`) ── */
+  /* ── Vòng nhịp ở bài đang học (CuongMini là SVG overlay do React đặt theo `bx/by`) ── */
   const datGau = () => {
     const i = Math.max(0, nut.findIndex((x) => x.hienTai));
     vongHienTai.position.copy(viTri[i]); vongHienTai.position.y += 0.26;

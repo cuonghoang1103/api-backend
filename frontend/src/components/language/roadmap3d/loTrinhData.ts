@@ -129,7 +129,7 @@ export function dungLoTrinh(code: string, course: Course, done: string[], tenHie
     if (hienTai) daGapChuaXong = true;
     nut.push({ n: d.n, so: s, title: tieuDeBuoi(tenHien.days.find((x) => x.n === d.n) ?? d), loai, chang: ci, xong, sanSang, hienTai, nhan: c.nhan?.find((x) => x.bai === s)?.text });
   }
-  // Mọi bài xong ⇒ "hiện tại" là bài cuối (gấu đứng ở đích).
+  // Mọi bài xong ⇒ "hiện tại" là bài cuối (CuongMini đứng ở đích).
   if (!daGapChuaXong && nut.length) nut[nut.length - 1].hienTai = true;
 
   const chang: ChangLoTrinh[] = defs
@@ -146,18 +146,18 @@ export function dungLoTrinh(code: string, course: Course, done: string[], tenHie
   return { chang, nut, hienTai: nut.find((x) => x.hienTai) ?? null, xong, tong, pct: tong ? Math.round((xong / tong) * 100) : 0 };
 }
 
-/** Lời Bíp nói trên trang lộ trình theo tiến độ. */
-export function loiBip(lt: LoTrinh, donVi: string, nn: 'vi' | 'en' = 'vi'): string {
+/** Lời CuongMini nói trên trang lộ trình theo tiến độ. */
+export function loiCuongMini(lt: LoTrinh, donVi: string, nn: 'vi' | 'en' = 'vi'): string {
   const ht = lt.hienTai;
   if (nn === 'en') {
     const dv = donVi.toLowerCase();
     if (!lt.tong) return 'This roadmap is still being written. Please check back later!';
-    if (lt.xong === 0) return `Hi, I'm Bip! This roadmap has ${lt.tong} ${dv}${lt.tong === 1 ? '' : 's'}. Let's begin with ${donVi} ${lt.nut[0]?.so ?? 0} 🌱`;
-    if (lt.xong >= lt.tong) return 'You finished the whole roadmap. Bip is amazed! 🏆';
+    if (lt.xong === 0) return `Hi, I'm CuongMini! This roadmap has ${lt.tong} ${dv}${lt.tong === 1 ? '' : 's'}. Let's begin with ${donVi} ${lt.nut[0]?.so ?? 0} 🌱`;
+    if (lt.xong >= lt.tong) return 'You finished the whole roadmap. I am amazed! 🏆';
     return `${lt.xong}/${lt.tong} done! Up next today: ${donVi} ${ht?.so ?? ''} 💪`;
   }
   if (!lt.tong) return 'Lộ trình đang được soạn — quay lại sau nhé!';
-  if (lt.xong === 0) return `Chào bạn! Mình là Bíp. Lộ trình có ${lt.tong} ${donVi.toLowerCase()}, bắt đầu từ ${donVi} ${lt.nut[0]?.so ?? 0} nha 🌱`;
-  if (lt.xong >= lt.tong) return 'Bạn đi hết lộ trình rồi — Bíp phục sát đất! 🏆';
+  if (lt.xong === 0) return `Chào bạn! Mình là CuongMini. Lộ trình có ${lt.tong} ${donVi.toLowerCase()}, bắt đầu từ ${donVi} ${lt.nut[0]?.so ?? 0} nha 🌱`;
+  if (lt.xong >= lt.tong) return 'Bạn đi hết lộ trình rồi — mình phục sát đất! 🏆';
   return `Bạn xong ${lt.xong}/${lt.tong} rồi! Hôm nay học tiếp ${donVi} ${ht?.so ?? ''} nhé 💪`;
 }

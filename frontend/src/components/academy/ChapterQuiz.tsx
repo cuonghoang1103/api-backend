@@ -46,7 +46,7 @@ import { pickLang } from '@/lib/utils';
 import { useAuthStore } from '@/store/authStore';
 import { usePro } from '@/hooks/usePro';
 import { useHoiCauLuyenStore, type CauTomTat, type TrangThaiCau } from '@/store/hoiCauLuyenStore';
-import RobotAI from './RobotAI';
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import HoiAICauLuyen from './HoiAICauLuyen';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
 import { CHE_DO_HOI, useHoiCauLuyen } from './useHoiCauLuyen';
@@ -143,7 +143,7 @@ function CauHoi({ q, so, tong, L, chon, daCham, moAI, onChon, onKiemTra, onBatAI
             color: moAI ? 'var(--accent-color, #8b5cf6)' : 'var(--text-secondary)',
           }}
         >
-          <RobotAI size={24} />
+          <CuongMiniRobot size={24} tinh />
           {noi('Hỏi AI', 'Ask AI')}
         </button>
       </div>
@@ -208,7 +208,7 @@ function CauHoi({ q, so, tong, L, chon, daCham, moAI, onChon, onKiemTra, onBatAI
             <button type="button" onClick={onHoiViSao}
               className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-opacity hover:opacity-85"
               style={{ color: 'var(--accent-color, #8b5cf6)', background: 'var(--bg-card)' }}>
-              <RobotAI size={18} /> {dung ? noi('Giảng kỹ hơn', 'Explain more') : noi('Vì sao? Hỏi CuongMini', 'Why? Ask CuongMini')}
+              <CuongMiniRobot size={18} tinh /> {dung ? noi('Giảng kỹ hơn', 'Explain more') : noi('Vì sao? Hỏi CuongMini', 'Why? Ask CuongMini')}
             </button>
           </div>
           {q.explanation ? (
@@ -675,7 +675,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
           }}
         >
           <div className="flex items-start gap-4 p-5">
-            <RobotAI size={52} className="shrink-0" />
+            <CuongMiniRobot size={52} choi={false} className="shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent-color, #8b5cf6)' }}>
                 {noi('Quiz & thực hành chương · đề thật từ Phòng Thi', 'Chapter quiz & practice · real papers from the Exam Room')}

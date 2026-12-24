@@ -12,6 +12,7 @@ import { useTranslation } from '@/context/LocaleContext';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import type { Le, Mua } from '@/lib/chuDeMua/logic';
 import SanKhau from './SanKhau';
+import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { CO_GIAO_THUA, CO_NAM_MOI, CO_TET, CO_XUAN } from './coCanh';
 import { laDemGiaoThua } from './lichNamMoi';
 import type { CoCanh } from './timSan';
@@ -25,9 +26,9 @@ const CANH: Partial<Record<Le | Mua, { co: readonly CoCanh[]; /** cảnh có Cuo
 /** Trang có CuongMini riêng đang đi lại, nói chuyện (sảnh ngoại ngữ) thì không dựng cảnh có CuongMini thứ hai. */
 const CO_MINI_RIENG = /^\/language\/?$/;
 export default function LopCanh({ mua, le, yen }: { mua: Mua; le: Le | null; yen: boolean }) {
-  const duong = usePathname() || '/', en = useTranslation().locale !== 'vi', an = usePreferencesStore((x) => x.hienTroLy) === false, c = CANH[le ?? mua], muc = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const), [nhe, setNhe] = useState(() => docMuc() === 'nhe'), chu = useRef({});
+  const duong = usePathname() || '/', en = useTranslation().locale !== 'vi', an = usePreferencesStore((x) => x.hienTroLy) === false, nghi = useNutNoiStore((x) => x.manDay > 0), c = CANH[le ?? mua], muc = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const), [nhe, setNhe] = useState(() => docMuc() === 'nhe'), chu = useRef({});
   // Mức Nhẹ (người dùng chọn, hoặc máy chậm tự về): một khung hình đứng yên, vẫn bấm được. Đang cuộn thì đợi ngừng cuộn mới đổi.
   useEffect(() => { const c1 = chu.current; khiNgungCuon(c1, () => setNhe(muc === 'nhe')); return () => boCho(c1); }, [muc]);
-  if (!c || (an && c.mini) || (c.mini && CO_MINI_RIENG.test(duong))) return null; const { Ve } = c;
+  if (!c || nghi || (an && c.mini) || (c.mini && CO_MINI_RIENG.test(duong))) return null; const { Ve } = c;
   return <SanKhau duong={duong} co={le === 'namMoi' && laDemGiaoThua(new Date()) ? CO_GIAO_THUA : c.co} mini={c.mini} ve={({ bo, chay }) => <Ve bo={bo} chay={chay} en={en} yen={yen || nhe} />} />;
 }

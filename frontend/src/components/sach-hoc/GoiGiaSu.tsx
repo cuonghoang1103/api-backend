@@ -15,11 +15,12 @@
  *  - Kết thúc ⇒ tổng kết buổi (thời lượng, lượt, lỗi, từ mới, chuỗi ngày, ước lượng band).
  *
  * ⚠️ Chống nháy: mọi thứ hiện/ẩn ở đây KHÔNG được đổi chiều cao vùng sân khấu (dòng lỗi, dòng
- * "máy nhà bận" là lớp phủ tuyệt đối) — canvas 3D đổi cỡ là mất một khung hình (xem sanKhau3D.ts).
+ * "máy nhà bận" là lớp phủ tuyệt đối) — CuongMini đo cỡ theo vùng này, vùng đổi là con robot giật cỡ.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Mic, PhoneOff, RotateCcw, SkipForward, Volume2, Sparkles, Pause, Play, Shuffle, Subtitles } from 'lucide-react';
 import api from '@/lib/api';
+import { useManDay } from '@/components/cuongmini/nutNoiStore';
 import NhanVat3D, { type CamXuc } from './goi/NhanVat3D';
 import { play, stopAudio, tamDungAudio, tiepAudio, getRate, setRate, onRate, AI_TIMEOUT, type Clip } from './audio';
 import { blobToWav16k } from './wav';
@@ -70,7 +71,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
   /** Mã bài đang mở — khoá lưu vị trí câu của bộ câu bài này. */
   maBai?: string;
 }) {
-  const cx = useChuGoi();
+  const cx = useChuGoi(); useManDay();
   const ui = useNgonNgu();
   /** 🎯 đọc theo câu mẫu + chấm từng âm  ·  💬 nói tự do bằng ngôn ngữ đang học (05/10/2026). */
   const [cheDo, setCheDo] = useState<'phat-am' | 'tro-chuyen'>(cheDoDau);
@@ -679,7 +680,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
       <div className={s.goiKhung}>
         <section className={s.goiSanKhau}>
           {giongLui && <div className={s.goiGiongLui}>{cx.mayNhaBan}</div>}
-          <NhanVat3D camXuc={camXuc} mucRef={mucRef} />
+          {!tongKet && <NhanVat3D camXuc={camXuc} mucRef={mucRef} chuaTren={84} />}
           <div className={s.goiBongNoi} aria-live="polite">
             {loiCuoi ? (
               <>

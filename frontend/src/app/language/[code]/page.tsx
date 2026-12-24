@@ -37,7 +37,7 @@ import type { LanguageOverview } from '@/types/language';
 import type { PracticeStateDto } from '@/lib/language-api';
 import { EmptyState, useLangUser } from '@/components/language/primitives';
 import { useMotion, useCountUp } from '@/lib/motion';
-import { GauMua, skinTheoNgonNgu } from '@/components/linh-vat';
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './hub.module.css';
 import { maVung, tenTieng, useChu, useTieng } from '@/app/language/chu/chung';
@@ -267,15 +267,9 @@ export default function LanguageHomePage() {
         {/* ── Đầu trang: tiến độ của mình trước, rồi mới đến việc phải làm. ── */}
         <motion.header variants={m.childEnter} className={s.head}>
           <div className={s.chao}>
-            {/* Gấu CT vẫy chào: skin theo ngôn ngữ (ja yukata · zh lễ hội · en đồng phục), phụ kiện + hạt rơi theo mùa hiện tại. */}
-            <div className={s.chaoGau}>
-              <GauMua
-                bieuCam={st && st.streak > 0 ? 'cuoi' : 'vui'}
-                dang="vayChao"
-                skin={skinTheoNgonNgu(code)}
-                kichThuoc={148}
-                nhan={tx.gauChao(name)}
-              />
+            {/* CuongMini vẫy chào, đội đồ theo mùa như mọi nơi. */}
+            <div className={s.chaoMini}>
+              <CuongMiniRobot size={132} mood={st && st.streak > 0 ? 'vui' : 'vay'} title={tx.miniChao(name)} />
             </div>
             <div className="min-w-0">
               <p className={s.eyebrow}>{tx.khoaCuaBan(name)}</p>

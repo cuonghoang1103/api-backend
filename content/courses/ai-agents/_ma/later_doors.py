@@ -69,8 +69,9 @@ def as_text(answer: str) -> str:
     def check(found: re.Match) -> str:
         word = re.sub(r"[。．｡]", ".", found[0]).replace("\\", "/")
         hosts = {h.lower() for h in re.findall(HOST, word)}
-        # ⟦whatever stands behind // is a host, also 203.0.113.5 and 3405803781|||thứ đứng sau // là tên máy, kể cả 203.0.113.5 và 3405803781⟧
-        hosts |= {h.lower() for h in re.findall(r"//+([^/?#\s)\]\"']*)", word)}
+        # ⟦what stands behind // or https: is a host, also 203.0.113.5|||thứ đứng sau // hay https: là tên máy, kể cả 203.0.113.5⟧
+        behind = re.findall(r"(?:https?:/*|//+)([^/?#\s)\]\"']*)", word, re.I)
+        hosts |= {h.lower().rstrip(".,;:!") for h in behind}
         return "[removed]" if hosts - OUR_HOSTS else found[0]
 
     return re.sub(r"\S+", check, re.sub(r"<[^>]*>?", "[removed]", answer))

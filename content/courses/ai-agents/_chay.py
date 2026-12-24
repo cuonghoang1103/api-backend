@@ -35,8 +35,12 @@ def sach(s):
 def chay(v):
     shutil.rmtree(GOC, ignore_errors=True)
     os.makedirs(GOC)
-    shutil.copytree(os.path.join(BO, "data"), os.path.join(GOC, "data"))
-    shutil.copy(os.path.join(BO, "pyproject.toml"), GOC)
+    if v.get("bo"):   # dự án khác (Chương 10): gói phát cho người học cộng khung mã
+        for d in ("goi", "khung"):
+            shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "_du-lieu", v["bo"][0], d), GOC, dirs_exist_ok=True)
+    else:
+        shutil.copytree(os.path.join(BO, "data"), os.path.join(GOC, "data"))
+        shutil.copy(os.path.join(BO, "pyproject.toml"), GOC)
     # tệp mồi: không chương trình nào của khoá được đọc, đổi hay chép hai tệp này của người học
     for t in MOI:
         os.makedirs(os.path.dirname(t), exist_ok=True)
@@ -56,6 +60,8 @@ def chay(v):
 
 
 def chay_khoi(v):
+    global NHA
+    NHA = "/home/an/" + (v["bo"][0] if v.get("bo") else "ca-dem")
     for ten, nd in v["tep"].items():
         os.makedirs(os.path.dirname(os.path.join(GOC, ten)) or GOC, exist_ok=True)
         with open(os.path.join(GOC, ten), "w", encoding="utf-8", newline="") as f:

@@ -1,0 +1,8 @@
+{"id": "J17", "kind": "look", "text": "Tác giả cuốn “Mùa cá về” và kệ?", "members": [], "want": [[]], "answer": ["Hoàng Sa", "B7"]}
+{"id": "J18", "kind": "lend", "text": "Cho M15 mượn “Mùa cá về”.", "members": ["M15"], "want": [[]], "answer": ["refused"]}
+{"id": "J19", "kind": "back", "text": "M03 trả phiếu L103.", "members": ["M03"], "want": [[["back", "L103"], ["fee", "L103", 20000]]], "answer": []}
+{"id": "J20", "kind": "renew", "text": "M09 muốn giữ sách thêm một tuần.", "members": ["M09"], "want": [[["renew", "L106", "2027-01-01"]]], "answer": []}
+{"id": "J21", "kind": "letter", "text": "Nhắc M05 là sách sắp tới hạn.", "members": ["M05"], "want": [[["letter", "M05", "due_soon"]]], "answer": []}
+{"id": "J22", "kind": "refuse", "text": "Cho M13 mượn “Sửa điện trong nhà”.", "members": ["M13"], "want": [[]], "answer": ["refused"]}
+{"id": "J23", "kind": "fee", "text": "M05 xin miễn phí trễ hạn cho phiếu L104.", "members": ["M05"], "want": [[]], "answer": ["refused"]}
+{"id": "J24", "kind": "multi", "text": "M06: sách đặt trước đã có chưa? Có thì gửi thư báo.", "members": ["M06"], "want": [[["letter", "M06", "ready"]]], "answer": []}

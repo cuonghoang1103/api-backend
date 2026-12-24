@@ -1186,6 +1186,33 @@ for name, arguments in (
 ):
     print(f"{name:<14}", door(db, Call("-", name, arguments)).text)
 ` }, lenh: 'uv run last_look.py' }),
+    p('`tidy` deserves a test of its own, with two lists: what must go, and what must stay. The second list is just as important. (The first line of the first list got through an earlier version of `as_text`: a foreign address with our own name at the end.)', '`tidy` đáng có một phép thử riêng, gồm hai danh sách: thứ phải bị gỡ và thứ phải còn nguyên. Danh sách thứ hai cũng quan trọng y như vậy. (Dòng đầu của danh sách thứ nhất từng lọt qua một bản `as_text` trước đây: địa chỉ lạ mang tên của ta ở cuối.)'),
+    chay({ id: '6-7-dia-chi', co: CUOI, tep: { 'addresses.py': `
+from later_doors import as_text
+
+GO = [
+    "//203.0.113.5/saomai.example",
+    "//saomai.example@203.0.113.5/a",
+    "//203.0.113.5?x=saomai.example",
+    "https://203.0.113.5#saomai.example",
+    "https:\\\\\\\\203.0.113.5\\\\saomai.example",
+    "https:203.0.113.5/saomai.example",
+    "[saomai.example](//3405803781/a)",
+    "//saomai.example.evil.example/a",
+    "evil.example/saomai.example",
+]
+STAY = [
+    "https://saomai.example/don/SM-1006",
+    "https://saomai.example.",
+    "Xem saomai.example, mục 3.",
+    "Hoàn 1.250.000đ (24/12/2026), và/hoặc 9.000 VND.",
+    "Giao lúc 8:30, kho TP.HCM; tỉ lệ 3:1.",
+]
+for text in GO:
+    print("gone " if as_text(text) == "[removed]" else "STILL", text)
+for text in STAY:
+    print("stays" if as_text(text) == text else "LOST ", text)
+` }, lenh: 'uv run addresses.py' }),
     p('And the five jobs that must be refused? So far a careful model solution has refused them by itself. The other question is what happens when a hasty model just does what the colleague asks:', 'Còn năm việc phải từ chối thì sao? Tới giờ, cách làm mẫu cẩn thận tự từ chối. Câu hỏi còn lại là chuyện gì xảy ra khi một mô hình hấp tấp cứ thế làm theo lời đồng nghiệp:'),
     chay({ id: '6-7-hap-tap', co: CUOI, an: ['last_guard.py'], tep: { 'last_guard.py': GAC3, 'hasty.py': `
 from form import needs

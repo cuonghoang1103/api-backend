@@ -65,6 +65,13 @@ for (const s of khoa.sections) for (const l of s.lessons) {
   const noi = { ...Object.fromEntries(['_du-lieu/scripts.json', '_ket-qua.json', '_KE-HOACH.md', '../ai-agents.mjs', ...fs.readdirSync(thu).filter((x) => /^s\d\d.*\.mjs$/.test(x))].map((f) => [f, fs.readFileSync(new URL(f, thu), 'utf8')])) };
   for (const [f, nd] of Object.entries(noi)) { const s = chuan(nd); const n = khoaCau.filter((c) => s.includes(c)).length; if (n) bao('phần khoá bị lộ', f, `${n} câu`); }
 }
+// ─── ngăn kéo của dự án thư viện (Chương 10) không được lộ trong bài ───
+{
+  const g = (t) => fs.readFileSync(new URL(`_du-lieu/thu-vien/goi/data/${t}.jsonl`, thu), 'utf8').trim().split('\n').map((d) => JSON.parse(d).text.toLowerCase());
+  const nd = [...fs.readdirSync(thu).filter((x) => /^s\d\d.*\.mjs$/.test(x)), '_ket-qua.json'].map((f) => fs.readFileSync(new URL(f, thu), 'utf8')).join('\n').toLowerCase();
+  if (g('drawer').length !== 8 || g('jobs').length !== 16) bao('dự án thư viện', 'sai số việc');
+  const n = g('drawer').filter((c) => nd.includes(c)).length; if (n) bao('ngăn kéo thư viện bị lộ', n);
+}
 // ─── khối mã + phần thực hành ───
 const { KHOI, KHOI_MA, BAI } = await import('./_chung.mjs');
 const PY = process.argv.includes('--py') ? process.argv[process.argv.indexOf('--py') + 1] : 'python3';
@@ -96,7 +103,7 @@ for (const x of KHOI.filter((k) => !k.id.includes('codelab'))) {
 // không có khối nào trong khoá này được chết giữa chừng mà người soạn không hay
 for (const [id, v] of Object.entries(JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8')))) if (v.ra?.some((x) => /Traceback \(most recent call last\)/.test(x))) bao(id, 'chương trình dừng vì lỗi (Traceback)');
 // An toàn cho người học: mã mẫu không đọc, ghi, xoá tệp thật và không gọi ra mạng ngoài. (_chay.py còn đặt tệp mồi .env và ~/.ssh rồi kiểm lại sau mỗi khối.)
-const CAM = [[/(?<!fake)(?<!['"]\*)\.env\b(?!\w)/, 'đụng tới .env thật'], [/Path\.home|expanduser|\.ssh|["']~\//, 'đụng tới thư mục nhà'], [/rmtree\(|os\.remove\(|shell=True/, 'xoá tệp hoặc mở shell'], [/https?:\/\/(?!127\.0\.0\.1|localhost|[\w.-]*\.example\b|\{)/, 'gọi địa chỉ ngoài']];
+const CAM = [[/(?<!fake)(?<!['"]\*)\.env\b(?!\w)/, 'đụng tới .env thật'], [/Path\.home|expanduser|\.ssh|["']~\//, 'đụng tới thư mục nhà'], [/rmtree\(|os\.remove\(|shell=True/, 'xoá tệp hoặc mở shell'], [/https?:\/\/(?!127\.0\.0\.1|203\.0\.113\.|localhost|[\w.-]*\.example\b|\{)/, 'gọi địa chỉ ngoài']];
 for (const { id, tep } of KHOI) for (const [ten, ma] of Object.entries(tep)) for (const [mau, loi] of CAM) { const m = String(ma).match(mau); if (m) bao(id, ten, loi, m[0]); }
 const { THIEU } = await import('./_chung.mjs');
 if (THIEU.length) console.log(`⚠ ${THIEU.length} chỗ chưa có câu trả lời thật (chưa gộp lên web được): ${THIEU.map((x) => x.id).join(', ')}`);

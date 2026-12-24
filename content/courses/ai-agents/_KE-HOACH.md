@@ -43,7 +43,7 @@ Sao Mai Express (công ty bịa của khoá Python và RAG) có những đơn k�
 | 7 Bộ eval | 7.1 tới 7.4, +7.5 chạy lại thì khác, +7.6 lab, +7.7 quiz | tỉ lệ đúng một lần và đúng cả ba lần; khoảng tin cậy theo việc |
 | 8 Người chấm và vết chạy | 8.1 tới 8.4, +8.5 lab, +8.6 quiz | cây vết chạy của một lượt hỏng thật; người chấm bị thử trước khi tin |
 | 9 Tiền và độ trễ | 9.1 tới 9.4, +9.5 lab, +9.6 quiz | bảng 3 mô hình × đúng, đô mỗi việc xong, giây; bộ đệm lời hỏi |
-| 10 Dự án cuối khoá | 10.1 tới 10.4 | người học tự dựng agent trên việc của mình; bảng chấm 100 điểm |
+| 10 Dự án cuối khoá | 10.1 tới 10.4 | quầy thư viện phường từ khung trống: 7 mốc, máy chấm 70 điểm, người chấm 30; rồi làm lại trên việc của mình. Gói ở `_du-lieu/thu-vien/` (`goi/` + `khung/` phát cho người học, `giai/` lời giải, `khac/` lời giải kiểu khác, `thu.py` thử bộ chấm từ hai phía, `dong-goi.sh`). Sửa gói thì chạy `thu.py` rồi `dong-goi.sh`. Chưa chạy với mô hình thật |
 | +11 Agent chạy lâu | 11.1 lưu và chạy tiếp, 11.2 làm đúng một lần dù chạy lại, 11.3 chờ duyệt qua đêm, 11.4 lab, 11.5 quiz | rút điện giữa chừng 200 lần: không việc nào làm hai lần |
 | +12 Kết | 12.1 phỏng vấn 20 câu, 12.2 đề 40 câu, 12.3 mở phần khoá và viết bản báo cáo | con số cuối, dự đoán ghi trước |
 

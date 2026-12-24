@@ -329,10 +329,10 @@
   ]
  },
  "2-2-bang": {
-  "bam": "955429f97095e9",
+  "bam": "ebd4541ad5b8f8",
   "ra": [
-   "$ uv run types_table.py\nfloat         0.1                                  0.1\nDecimal       0.1                                  Decimal('0.1')\nDecimal       0.1                                  Decimal('0.1')\nint           True                                 1\nAnnotated     5                                    REFUSED: Input should be a valid integer\nAnnotated     5                                    5\ndate          2026-12-24                           datetime.date(2026, 12, 24)\ndate          2026-02-30                           REFUSED: Input should be a valid date or datetime, day value is \nAwareDatetime 2026-12-24T09:00:00+07:00            datetime.datetime(2026, 12, 24, 9, 0, tzinfo=TzInfo(25200))\nAwareDatetime 2026-12-24T09:00:00                  REFUSED: Input should have timezone info\nUUID          019b4d0e-7c1a-7000-8000-00000000000a UUID('019b4d0e-7c1a-7000-8000-00000000000a')\nUUID          42                                   REFUSED: Input should be a valid UUID, invalid length: found 2\nEmailStr      Lan@TraDon.example                   'Lan@tradon.example'\nEmailStr      lan@                                 REFUSED: value is not a valid email address: There must be somet\nHttpUrl       https://tradon.example               HttpUrl('https://tradon.example/')\nHttpUrl       javascript:alert(1)                  REFUSED: URL scheme should be 'http' or 'https'",
-   "$ uv run types_table.py\nfloat         0.1                                  0.1\nDecimal       0.1                                  Decimal('0.1')\nDecimal       0.1                                  Decimal('0.1')\nint           True                                 1\nAnnotated     5                                    REFUSED: Input should be a valid integer\nAnnotated     5                                    5\ndate          2026-12-24                           datetime.date(2026, 12, 24)\ndate          2026-02-30                           REFUSED: Input should be a valid date or datetime, day value is \nAwareDatetime 2026-12-24T09:00:00+07:00            datetime.datetime(2026, 12, 24, 9, 0, tzinfo=TzInfo(25200))\nAwareDatetime 2026-12-24T09:00:00                  REFUSED: Input should have timezone info\nUUID          019b4d0e-7c1a-7000-8000-00000000000a UUID('019b4d0e-7c1a-7000-8000-00000000000a')\nUUID          42                                   REFUSED: Input should be a valid UUID, invalid length: found 2\nEmailStr      Lan@TraDon.example                   'Lan@tradon.example'\nEmailStr      lan@                                 REFUSED: value is not a valid email address: There must be somet\nHttpUrl       https://tradon.example               HttpUrl('https://tradon.example/')\nHttpUrl       javascript:alert(1)                  REFUSED: URL scheme should be 'http' or 'https'"
+   "$ uv run types_table.py\nfloat         '0.1'                                  0.1\nDecimal       '0.1'                                  Decimal('0.1')\nDecimal       0.1                                    Decimal('0.1')\nint           True                                   1\nStrictInt     '5'                                    REFUSED: Input should be a valid integer\nStrictInt     5                                      5\ndate          '2026-12-24'                           datetime.date(2026, 12, 24)\ndate          '2026-02-30'                           REFUSED: Input should be a valid date or datetime, day value i\nAwareDatetime '2026-12-24T09:00:00+07:00'            datetime.datetime(2026, 12, 24, 9, 0, tzinfo=TzInfo(25200))\nAwareDatetime '2026-12-24T09:00:00'                  REFUSED: Input should have timezone info\nUUID          '019b4d0e-7c1a-7000-8000-00000000000a' UUID('019b4d0e-7c1a-7000-8000-00000000000a')\nUUID          '42'                                   REFUSED: Input should be a valid UUID, invalid length: found 2\nEmailStr      'Lan@TraDon.example'                   'Lan@tradon.example'\nEmailStr      'lan@'                                 REFUSED: value is not a valid email address: There must be som\nHttpUrl       'https://tradon.example'               HttpUrl('https://tradon.example/')\nHttpUrl       'javascript:alert(1)'                  REFUSED: URL scheme should be 'http' or 'https'",
+   "$ uv run types_table.py\nfloat         '0.1'                                  0.1\nDecimal       '0.1'                                  Decimal('0.1')\nDecimal       0.1                                    Decimal('0.1')\nint           True                                   1\nStrictInt     '5'                                    REFUSED: Input should be a valid integer\nStrictInt     5                                      5\ndate          '2026-12-24'                           datetime.date(2026, 12, 24)\ndate          '2026-02-30'                           REFUSED: Input should be a valid date or datetime, day value i\nAwareDatetime '2026-12-24T09:00:00+07:00'            datetime.datetime(2026, 12, 24, 9, 0, tzinfo=TzInfo(25200))\nAwareDatetime '2026-12-24T09:00:00'                  REFUSED: Input should have timezone info\nUUID          '019b4d0e-7c1a-7000-8000-00000000000a' UUID('019b4d0e-7c1a-7000-8000-00000000000a')\nUUID          '42'                                   REFUSED: Input should be a valid UUID, invalid length: found 2\nEmailStr      'Lan@TraDon.example'                   'Lan@tradon.example'\nEmailStr      'lan@'                                 REFUSED: value is not a valid email address: There must be som\nHttpUrl       'https://tradon.example'               HttpUrl('https://tradon.example/')\nHttpUrl       'javascript:alert(1)'                  REFUSED: URL scheme should be 'http' or 'https'"
   ]
  },
  "2-2-optional": {
@@ -364,28 +364,35 @@
   ]
  },
  "2-3-khai": {
-  "bam": "4b88185d20dcd6",
+  "bam": "38882b7e7ee468",
   "ra": [
    "$ uv run try_settings.py\ndoes not start:\n   TRADON_DATABASE_URL | Field required\n   TRADON_TOKEN_KEY | Field required\nstarts with database_url='postgresql://db/tradon' token_key=SecretStr('**********') page_size=10 show_docs=False depots=['HN', 'HUE', 'SG']\nstarts with database_url='postgresql://db/tradon' token_key=SecretStr('**********') page_size=10 show_docs=False depots=['HN', 'SG']\ndoes not start:\n   TRADON_TOKEN_KEY | Value should have at least 32 items after validation, not 6\n   TRADON_PAGE_SIZE | Input should be less than or equal to 50",
    "$ uv run try_settings.py\ndoes not start:\n   TRADON_DATABASE_URL | Field required\n   TRADON_TOKEN_KEY | Field required\nstarts with database_url='postgresql://db/tradon' token_key=SecretStr('**********') page_size=10 show_docs=False depots=['HN', 'HUE', 'SG']\nstarts with database_url='postgresql://db/tradon' token_key=SecretStr('**********') page_size=10 show_docs=False depots=['HN', 'SG']\ndoes not start:\n   TRADON_TOKEN_KEY | Value should have at least 32 items after validation, not 6\n   TRADON_PAGE_SIZE | Input should be less than or equal to 50"
   ]
  },
+ "2-3-lo": {
+  "bam": "49da69ffcd39e6",
+  "ra": [
+   "$ uv run leak.py\n--- the key is too short: Before\ntoken_key\n  Value should have at least 32 items after validation, not 10 [type=too_short, input_value='a-real-key', input_type=str]\n--- the key is too short: After\ntoken_key\n  Value should have at least 32 items after validation, not 10 [type=too_short]\n--- the key is fine, the address is missing: Before\ndatabase_url\n  Field required [type=missing, input_value={'token_key': 'realrealrealrealrealrealrealreal'}, input_type=dict]\n--- the key is fine, the address is missing: After\ndatabase_url\n  Field required [type=missing]",
+   "$ uv run leak.py\n--- the key is too short: Before\ntoken_key\n  Value should have at least 32 items after validation, not 10 [type=too_short, input_value='a-real-key', input_type=str]\n--- the key is too short: After\ntoken_key\n  Value should have at least 32 items after validation, not 10 [type=too_short]\n--- the key is fine, the address is missing: Before\ndatabase_url\n  Field required [type=missing, input_value={'token_key': 'realrealrealrealrealrealrealreal'}, input_type=dict]\n--- the key is fine, the address is missing: After\ndatabase_url\n  Field required [type=missing]"
+  ]
+ },
  "2-3-thu-tu": {
-  "bam": "6c0ca599db9d6b",
+  "bam": "4661ae27852d0a",
   "ra": [
    "$ uv run who_wins.py\nonly the file:              20\nfile and environment:       30\nand an argument in Python:  40\ntyping mistake, environment: 20\ntyping mistake, file:        Extra inputs are not permitted",
    "$ uv run who_wins.py\nonly the file:              20\nfile and environment:       30\nand an argument in Python:  40\ntyping mistake, environment: 20\ntyping mistake, file:        Extra inputs are not permitted"
   ]
  },
  "2-3-mot-lan": {
-  "bam": "c874f58064a0df",
+  "bam": "5357d03fc8a043",
   "ra": [
    "$ uv run ask.py /about\n200 OK\n{\n  \"page_size\": 10,\n  \"key\": \"**********\"\n}\n$ uv run pytest -q test_about.py\n.                                                                        [100%]\n1 passed in …s",
    "$ uv run ask.py /about\n200 OK\n{\n  \"page_size\": 10,\n  \"key\": \"**********\"\n}\n$ uv run pytest -q test_about.py\n.                                                                        [100%]\n1 passed in …s"
   ]
  },
  "2-3-lab": {
-  "bam": "0683af210d2567",
+  "bam": "3d63928030ecad",
   "ra": [
    "$ uv run try_sms.py\nSaoMai log 60  [0, 1, 2, 3, 4, 5, 6, 21, 22, 23]\nSaoMai log 5  [12, 13]\nSaoMai log 60  []\ndoes not start: ['Value error, sending needs a real key']\nSaoMai send 60 ********** [0, 1, 2, 3, 4, 5, 6, 21, 22, 23]\ndoes not start: ['String should have at least 2 characters', 'Input should be greater than or equal to 1', \"Input should be 'off', 'log' or 'send'\"]",
    "$ uv run try_sms.py\nSaoMai log 60  [0, 1, 2, 3, 4, 5, 6, 21, 22, 23]\nSaoMai log 5  [12, 13]\nSaoMai log 60  []\ndoes not start: ['Value error, sending needs a real key']\nSaoMai send 60 ********** [0, 1, 2, 3, 4, 5, 6, 21, 22, 23]\ndoes not start: ['String should have at least 2 characters', 'Input should be greater than or equal to 1', \"Input should be 'off', 'log' or 'send'\"]"
@@ -406,7 +413,7 @@
   ]
  },
  "2-4-tai-nan": {
-  "bam": "93536a2c99a56a",
+  "bam": "14b8958b160013",
   "ra": [
    "$ uv run accident.py\nsent: {'note': 'ring twice'}\n  everything:    {'note': 'ring twice', 'phone': None, 'receiver': 'Đỗ Thu Hà'}\n  without None:  {'note': 'ring twice', 'phone': '0000200500', 'receiver': 'Đỗ Thu Hà'}\n  exclude_unset: {'note': 'ring twice', 'phone': '0000200500', 'receiver': 'Đỗ Thu Hà'}\nsent: {'phone': None}\n  everything:    {'note': None, 'phone': None, 'receiver': 'Đỗ Thu Hà'}\n  without None:  {'note': '', 'phone': '0000200500', 'receiver': 'Đỗ Thu Hà'}\n  exclude_unset: {'note': '', 'phone': None, 'receiver': 'Đỗ Thu Hà'}",
    "$ uv run accident.py\nsent: {'note': 'ring twice'}\n  everything:    {'note': 'ring twice', 'phone': None, 'receiver': 'Đỗ Thu Hà'}\n  without None:  {'note': 'ring twice', 'phone': '0000200500', 'receiver': 'Đỗ Thu Hà'}\n  exclude_unset: {'note': 'ring twice', 'phone': '0000200500', 'receiver': 'Đỗ Thu Hà'}\nsent: {'phone': None}\n  everything:    {'note': None, 'phone': None, 'receiver': 'Đỗ Thu Hà'}\n  without None:  {'note': '', 'phone': '0000200500', 'receiver': 'Đỗ Thu Hà'}\n  exclude_unset: {'note': '', 'phone': None, 'receiver': 'Đỗ Thu Hà'}"
@@ -427,7 +434,7 @@
   ]
  },
  "2-5-cham": {
-  "bam": "e9c0d8c150811a",
+  "bam": "2cf5d7067aa0ea",
   "ra": [
    "$ uv run check_lab2.py\n  5  the card: nine fields, hidden phone, toPay\n  5  one field sent, one field changed\n  5  all fields, and none\n  5  null deletes\n  5  null is refused where nothing can be deleted\n  5  receiver, phone, note: tidy, both ends\n  5  cod: numbers and texts\n  5  window\n  5  ifAbsent: one error for one mistake\n  5  fields that are none of the customer's business\n  5  one mistake, and nothing is changed\n  5  404, 405, 409, 422 in the same form\n  5  no refusal quotes what was sent\n  5  /openapi.json tells the truth\n70 of 70 points\n$ uv run try_start.py\n{} starts\n{'TRADON_COD_MAX': 'many'} does not start\n{'TRADON_OPENS': '20'} does not start",
    "$ uv run check_lab2.py\n  5  the card: nine fields, hidden phone, toPay\n  5  one field sent, one field changed\n  5  all fields, and none\n  5  null deletes\n  5  null is refused where nothing can be deleted\n  5  receiver, phone, note: tidy, both ends\n  5  cod: numbers and texts\n  5  window\n  5  ifAbsent: one error for one mistake\n  5  fields that are none of the customer's business\n  5  one mistake, and nothing is changed\n  5  404, 405, 409, 422 in the same form\n  5  no refusal quotes what was sent\n  5  /openapi.json tells the truth\n70 of 70 points\n$ uv run try_start.py\n{} starts\n{'TRADON_COD_MAX': 'many'} does not start\n{'TRADON_OPENS': '20'} does not start"

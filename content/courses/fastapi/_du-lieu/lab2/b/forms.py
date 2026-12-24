@@ -53,6 +53,7 @@ class Change(BaseModel, extra="forbid", str_strip_whitespace=True):
     @field_validator("cod", mode="before")
     @classmethod
     def amount(cls, value):
+        value = value.strip() if isinstance(value, str) else value
         if isinstance(value, str) and re.fullmatch(r"[0-9]+|[0-9]{1,3}([ .][0-9]{3})+", value):
             value = int("".join(c for c in value if c.isdigit()))
         if type(value) is not int or not 0 <= value <= 20_000_000:

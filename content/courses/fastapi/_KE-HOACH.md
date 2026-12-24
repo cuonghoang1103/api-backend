@@ -5,7 +5,7 @@
 | Thế giới Tra Đơn, bộ chạy, bộ kiểm | xong |
 | 0 | xong, đã sửa theo bản soát 24/12 |
 | 1 | xong, đã sửa theo bản soát 24/12. Bộ chấm Lab 1: bộ lỗi của người soát, lần đầu 11/16; sau khi sửa 112/112 lỗi TỰ CÀI (`_du-lieu/thu-lab.py 1 <data>`), bộ của người soát không dùng để đo lại |
-| 2 | xong 24/12/2026, chưa ai soát. Bộ chấm Lab 2: hai lời giải trọn 70, 87/87 lỗi TỰ CÀI bị bắt (`_du-lieu/thu-lab.py 2 <data>`); chưa có bộ lỗi của người khác |
+| 2 | xong, đã sửa theo bản soát 24/12. Bộ chấm Lab 2: bộ lỗi của người soát, lần đầu 22/33 (9 lọt thật, 1 lỗi cài hỏng, 1 do hợp đồng mâu thuẫn); sau khi sửa 126/126 lỗi TỰ CÀI (`_du-lieu/thu-lab.py 2 <data>`). Bộ của người soát là bộ khoá, người soạn không mở |
 | 3 tới 14 | chưa soạn, đề cương đủ 88 bài đã vào khung |
 
 Chạy lại output: `FA_BO=<thư mục có data/ và pyproject.toml> node content/courses/fastapi/_chay.mjs --py <python 3.14 có đủ gói>` (thêm `--het` để chạy lại tất cả). Kiểm: `node content/courses/fastapi/_kiem.mjs --py <python> --link`. Dựng gói tải: `_du-lieu/dong-goi.sh`. **Làm theo đúng trang** (bắt trang thiếu tệp): `node content/courses/fastapi/_trang.mjs --goi <tra-don đã giải nén và uv sync> [--vi] [--bai 1.6]`, chừng 6 phút, chạy trước mỗi commit nội dung.

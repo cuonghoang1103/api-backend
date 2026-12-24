@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Khoá FastAPI 2.3 — bài dạy giữ bí mật lại làm lộ khoá trong nhật ký khởi động (LOKHOA2412)
+- **Triệu chứng:** người soát chạy đúng lớp `Settings` của bài: khoá ngắn, hoặc khoá đúng mà quên địa chỉ CSDL, thì `input_value` in nguyên khoá ra nhật ký.
+- **Nguyên nhân:** `SecretStr` chỉ che giá trị đã qua kiểm; câu báo lỗi của Pydantic giữ thứ vừa nhận. Trang không lộ ra điều này vì ví dụ chỉ in `msg`. Bài 2.1 còn khuyên dùng `SecretStr` để chặn `input` của số 422, cũng sai.
+- **Cách sửa:** `hide_input_in_errors=True` ở mọi lớp cấu hình; thêm ví dụ `leak.py` cho thấy trước và sau; sửa câu văn ở 2.1 và 2.3, cả EN và VI.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** dạy một cách che thì phải thử cả đường hỏng, và in nguyên câu báo lỗi ra xem.
+
+### 24/12/2026 — Khoá FastAPI Lab 2 — hợp đồng tự mâu thuẫn, bộ chấm bắt 22 trên 33 lỗi do người khác cài (FALAB22412)
+- **Triệu chứng:** làm theo từng chữ thì mất 15 trên 70 điểm; `" 250000 "` hợp lệ mà cả hai lời giải mẫu từ chối; 9 lỗi lọt thật.
+- **Nguyên nhân:** hợp đồng vừa cấm nhắc lại thứ đã gửi vừa đòi nêu tên trường lạ; bộ chấm thử nhiều cách viết đúng, ít cách viết sai gần giống cách đúng; 87 lỗi tự cài đều từ cùng một người.
+- **Cách sửa:** viết lại hợp đồng, sửa hai lời giải, `check_lab2.py` có danh sách `NO_PHONE`, `NO_AMOUNT`, `NO_CODE`, thử giới hạn ở mọi trường, gửi lại cùng trường lần hai; thêm 39 lỗi tự cài.
+- **Ảnh hưởng:** chưa lên web. Con số 22 trên 33 ghi thẳng trong bài 2.5.
+- **Bài học:** với mỗi câu "được phép", hỏi ngay thứ giống nó nhất mà không được phép. Chép một luật từ lab trước thì chép đủ.
+
 ### 24/12/2026 — Khoá FastAPI 2.3 — output trên trang có bốn dòng cảnh báo mà người học không thấy (MOITRUONGSOAN2412)
 - **Triệu chứng:** khối `pytest` của bài 2.3 in cảnh báo của `pytest-asyncio`, trong khi gói tải về không có thư viện đó.
 - **Nguyên nhân:** môi trường soạn bài cài sẵn thư viện cho các chương sau, nên khác `uv.lock` của gói; plugin pytest tự chạy khi chỉ mới được cài.

@@ -20,7 +20,9 @@ from world import parcels
 
 # ⟦--- what the operator may set ---|||--- thứ người vận hành được chỉnh ---⟧
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="TRADON_")
+    model_config = SettingsConfigDict(
+        env_prefix="TRADON_", hide_input_in_errors=True
+    )
 
     cod_max: Annotated[int, Field(ge=0)] = 20_000_000
     opens: Annotated[int, Field(ge=0, le=23)] = 7
@@ -51,9 +53,8 @@ def one_way(text: str) -> str:
 def digits_only(value: object) -> object:
     """⟦"1.200.000" becomes 1200000; everything else goes on as it is|||"1.200.000" thành 1200000; thứ khác đi tiếp y nguyên⟧"""
     amount = r"[0-9]+|[0-9]{1,3}([. ][0-9]{3})+"
-    if isinstance(value, str) and re.fullmatch(amount, value):
-        return int(re.sub(r"[. ]", "", value))
-    return value
+    text = value.strip() if isinstance(value, str) else ""
+    return int(re.sub(r"[. ]", "", text)) if re.fullmatch(amount, text) else value
 
 
 def text(low: int, high: int) -> StringConstraints:
@@ -161,10 +162,12 @@ def refused(request: Request, error: AnyHTTPException):
 
 @app.exception_handler(RequestValidationError)
 def bad_form(request: Request, error: RequestValidationError):
-    errors = [
-        {"field": ".".join(map(str, e["loc"][1:])), "message": MESSAGES[e["type"]]}
-        for e in error.errors()
-    ]
+    errors = []
+    for e in error.errors():
+        # ⟦if the body itself is broken, the way ends at once or is a position|||chính phần thân hỏng thì đường đi trống, hoặc chỉ là một vị trí⟧
+        way = [] if e["type"] == "json_invalid" else e["loc"][1:]
+        field = ".".join(map(str, way)) or "body"
+        errors.append({"field": field, "message": MESSAGES[e["type"]]})
     return problem(422, "some values do not fit", errors=errors)
 
 

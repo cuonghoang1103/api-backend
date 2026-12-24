@@ -156,7 +156,7 @@ def set_window(code: str, window: Window):
       [['raise `HTTPException`', 'ném `HTTPException`'], ['it breaks off at the first mistake, and the model then only works inside a web server', 'nó dừng ở lỗi đầu tiên, và model chỉ còn dùng được trong máy chủ web'], '`ValueError`'],
       [['use the clock without need', 'dùng đồng hồ khi không cần'], ['“the day must be in the future” makes yesterday’s stored data invalid today', '“ngày phải ở tương lai” khiến dữ liệu lưu hôm qua thành sai vào hôm nay'], ['only in the form for new things', 'chỉ đặt ở tờ khai cho cái mới']]),
     bay(['`assert` in a validator', '`assert` trong validator'], 'Pydantic also accepts `assert`. But with `python -O` Python throws all `assert` lines away, and your rule with them. Use `raise ValueError`.', 'Pydantic nhận cả `assert`. Nhưng chạy bằng `python -O` thì Python vứt mọi dòng `assert`, kéo theo cả luật của bạn. Hãy dùng `raise ValueError`.'),
-    kexau('Look at the second answer above: under `input` stands the **whole form**, because the rule belongs to the whole form. Put a password into such a form, and a wrong date sends it back in plain text, into the log of the web page and into every error collector between you and the user.\nDefence: the handler from Lesson 1.4 that never passes on `input`; and for secrets the type `SecretStr` (Lesson 2.3), which prints only stars.', 'Nhìn câu trả lời thứ hai ở trên: dưới `input` là **cả tờ khai**, vì luật này thuộc về cả tờ khai. Đặt một mật khẩu vào tờ khai như thế, và chỉ cần sai một cái ngày là mật khẩu bị gửi trả lại nguyên văn, vào nhật ký của trang web và vào mọi bộ gom lỗi nằm giữa bạn và người dùng.\nCách phòng: bộ xử lý lỗi ở Bài 1.4, không bao giờ chuyển `input` đi; và với bí mật thì dùng kiểu `SecretStr` (Bài 2.3), in ra chỉ thấy dấu sao.'),
+    kexau('Look at the second answer above: under `input` stands the **whole form**, because the rule belongs to the whole form. Put a password into such a form, and a wrong date sends it back in plain text, into the log of the web page and into every error collector between you and the user.\nDefence: the handler from Lesson 1.4 that never passes on `input`. A type like `SecretStr` (Lesson 2.3) does not help here: `input` is what came in, before any check.', 'Nhìn câu trả lời thứ hai ở trên: dưới `input` là **cả tờ khai**, vì luật này thuộc về cả tờ khai. Đặt một mật khẩu vào tờ khai như thế, và chỉ cần sai một cái ngày là mật khẩu bị gửi trả lại nguyên văn, vào nhật ký của trang web và vào mọi bộ gom lỗi nằm giữa bạn và người dùng.\nCách phòng: bộ xử lý lỗi ở Bài 1.4, không bao giờ chuyển `input` đi. Kiểu `SecretStr` (Bài 2.3) không giúp được ở đây: `input` là thứ vừa tới, trước mọi phép kiểm.'),
   ],
   lab: { phut: 35, viec: [
     ['Write `Cod`: whole dong from 0 to 20,000,000. A text may contain points or blanks between the digits (`"1.200.000"`, `"1 200 000"`), and a trailing `đ` or `đồng`. Numbers pass as they are.', 'Viết `Cod`: số đồng nguyên từ 0 tới 20.000.000. Nếu là chữ thì được có dấu chấm hoặc dấu cách giữa các chữ số (`"1.200.000"`, `"1 200 000"`), và chữ `đ` hoặc `đồng` ở cuối. Số thì để nguyên.'],
@@ -262,22 +262,22 @@ from pydantic import AwareDatetime, EmailStr, HttpUrl, StrictInt, TypeAdapter
 from pydantic import ValidationError
 
 TESTS = [
-    (float, "0.1"), (Decimal, "0.1"), (Decimal, 0.1),
-    (int, True), (StrictInt, "5"), (StrictInt, 5),
-    (date, "2026-12-24"), (date, "2026-02-30"),
-    (AwareDatetime, "2026-12-24T09:00:00+07:00"),
-    (AwareDatetime, "2026-12-24T09:00:00"),
-    (UUID, "019b4d0e-7c1a-7000-8000-00000000000a"), (UUID, "42"),
-    (EmailStr, "Lan@TraDon.example"), (EmailStr, "lan@"),
-    (HttpUrl, "https://tradon.example"), (HttpUrl, "javascript:alert(1)"),
+    ("float", float, "0.1"), ("Decimal", Decimal, "0.1"), ("Decimal", Decimal, 0.1),
+    ("int", int, True), ("StrictInt", StrictInt, "5"), ("StrictInt", StrictInt, 5),
+    ("date", date, "2026-12-24"), ("date", date, "2026-02-30"),
+    ("AwareDatetime", AwareDatetime, "2026-12-24T09:00:00+07:00"),
+    ("AwareDatetime", AwareDatetime, "2026-12-24T09:00:00"),
+    ("UUID", UUID, "019b4d0e-7c1a-7000-8000-00000000000a"), ("UUID", UUID, "42"),
+    ("EmailStr", EmailStr, "Lan@TraDon.example"), ("EmailStr", EmailStr, "lan@"),
+    ("HttpUrl", HttpUrl, "https://tradon.example"),
+    ("HttpUrl", HttpUrl, "javascript:alert(1)"),
 ]
-for kind, value in TESTS:
-    name = getattr(kind, "__name__", str(kind))
+for name, kind, value in TESTS:
     try:
         result = repr(TypeAdapter(kind).validate_python(value))
     except ValidationError as e:
         result = "REFUSED: " + e.errors()[0]["msg"]
-    print(f"{name:<14}{value!s:<37}{result[:64]}")
+    print(f"{name:<14}{value!r:<39}{result[:62]}")
 ` }, lenh: 'uv run types_table.py' }),
     ul(['**Money:** `Decimal`, or whole dong as `int`. Never `float`: the tenth cent gets lost, and somebody has to explain it to accounting.', '**Tiền:** `Decimal`, hoặc số đồng nguyên kiểu `int`. Không bao giờ `float`: phần lẻ rơi mất, và phải có người đi giải thích với kế toán.'],
       ['**Points in time:** `AwareDatetime`. It insists on the time zone. A plain `datetime` accepts nine o’clock without saying where.', '**Thời điểm:** `AwareDatetime`. Nó bắt phải có múi giờ. `datetime` thường thì nhận chín giờ mà không cần biết ở đâu.'],
@@ -366,7 +366,7 @@ for news in (
         for e in errors:
             print("    ", ".".join(map(str, e["loc"][1:])), "|", e["msg"][:62])
 ` }, lenh: 'uv run compare.py' }),
-    p('Without a label Pydantic tries both forms and reports why **each** does not fit. The caller has mistyped a telephone number and reads that his e-mail address is missing. With `discriminator="way"` the field `way` decides first, then only one form is checked, and there is one error, at the right place. In `/docs` the choice appears as a menu, too.', 'Không có nhãn thì Pydantic thử cả hai tờ khai và báo vì sao **từng tờ** không khớp. Bên gọi gõ sai số điện thoại mà lại đọc thấy mình thiếu địa chỉ email. Với `discriminator="way"`, trường `way` quyết trước, sau đó chỉ kiểm một tờ, và chỉ có một lỗi, đúng chỗ. Trong `/docs`, lựa chọn đó cũng hiện thành menu.'),
+    p('Without a label Pydantic tries both forms and reports why **each** does not fit. The caller has mistyped a telephone number and reads that his e-mail address is missing. With `discriminator="way"` the field `way` decides first, then only one form is checked, and there is one error, at the right place. In `/docs`, open Schema and you see both forms and the label of each.', 'Không có nhãn thì Pydantic thử cả hai tờ khai và báo vì sao **từng tờ** không khớp. Bên gọi gõ sai số điện thoại mà lại đọc thấy mình thiếu địa chỉ email. Với `discriminator="way"`, trường `way` quyết trước, sau đó chỉ kiểm một tờ, và chỉ có một lỗi, đúng chỗ. Trong `/docs`, mở Schema ra sẽ thấy cả hai tờ khai và nhãn của từng tờ.'),
     hinh(`
  {"way": "sms", "phone": "12"}
 
@@ -490,7 +490,7 @@ for values in (
 const B3 = bai({
   so: '2.3', slug: 'fa-2-3-settings', ten: ['Settings management with pydantic-settings', 'Quản lý cấu hình với pydantic-settings'],
   h2: ['A server that refuses to start', 'Máy chủ từ chối khởi động'],
-  moTa: 'Cấu hình là một tờ khai do người vận hành điền: khai bằng BaseSettings, sai thì chương trình chết ngay lúc khởi động chứ không phải lúc nửa đêm; ai thắng khi một giá trị nằm ở ba chỗ; biến môi trường gõ sai tên thì im lặng, tệp thì không; bí mật in ra chỉ thấy sao; nạp một lần bằng lru_cache, và thay được trong test.',
+  moTa: 'Cấu hình là một tờ khai do người vận hành điền: khai bằng BaseSettings, sai thì chương trình chết ngay lúc khởi động chứ không phải lúc nửa đêm; ai thắng khi một giá trị nằm ở ba chỗ; biến môi trường gõ sai tên thì im lặng, tệp thì không; bí mật in ra chỉ thấy sao, trừ khi nó bị từ chối: tự nhìn khoá nằm nguyên trong nhật ký khởi động, rồi chặn lại bằng một dòng; nạp một lần bằng lru_cache, và thay được trong test.',
   lead: ['In Lesson 0.2 we read one environment variable by hand, and it was enough to make a mistake: `bool("0")` is true. A real service has twenty of them. They are typed in by somebody at eleven at night, in a console, without an editor that helps. So treat them as what they are: a form, filled in by a tired person.', 'Ở Bài 0.2 ta đọc tay một biến môi trường, và chừng đó đã đủ để sai: `bool("0")` là đúng. Một dịch vụ thật có hai mươi biến như vậy. Chúng được gõ vào lúc mười một giờ đêm, trong một cửa sổ lệnh, không có trình soạn thảo nào giúp. Vậy hãy coi chúng đúng như bản chất: một tờ khai do người đang mệt điền.'],
   khoi: [
     h('1. The form of the operator', '1. Tờ khai của người vận hành'),
@@ -503,7 +503,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="TRADON_", env_file="local.env")
+    model_config = SettingsConfigDict(
+        env_prefix="TRADON_", env_file="local.env", hide_input_in_errors=True
+    )
 
     database_url: str
     token_key: Annotated[SecretStr, Field(min_length=32)]
@@ -539,13 +541,52 @@ start(**FINE | {"TRADON_TOKEN_KEY": "secret"}, TRADON_PAGE_SIZE="100")
 ` }, lenh: 'uv run try_settings.py' }),
     p('Names are searched without regard to capital letters, with the prefix in front, so that your `PAGE_SIZE` does not collide with that of another program. `off`, `0`, `no` and `false` are really false. Lists are written as JSON.', 'Tên biến được tìm không phân biệt hoa thường, có tiền tố đứng trước, để `PAGE_SIZE` của bạn không đụng với chương trình khác. `off`, `0`, `no` và `false` đều thật sự là sai. Danh sách thì viết bằng JSON.'),
     p('And look at the failures. The program does not start, and says **all** that is wrong at once. That is a gift: the new version never replaces the old one, and it happens while somebody is watching. With `os.environ.get("TOKEN_KEY", "")` it would have started, and the first login at half past six would have been the one to notice.', 'Và nhìn các lần hỏng. Chương trình không khởi động, và nói **hết** những chỗ sai trong một lần. Đó là một món quà: bản mới không bao giờ thay được bản cũ, và chuyện xảy ra trong lúc còn có người đang nhìn. Viết `os.environ.get("TOKEN_KEY", "")` thì nó vẫn khởi động, và người phát hiện sẽ là lượt đăng nhập đầu tiên lúc sáu giờ rưỡi sáng.'),
-    h('2. Who wins?', '2. Ai thắng?'),
+    h('2. The key in the log', '2. Khoá bí mật nằm trong nhật ký'),
+    p('`SecretStr` above printed stars. Now look at what stands in the log of the server when the start fails. Once without and once with the setting `hide_input_in_errors`, which you have seen in the class above:', '`SecretStr` ở trên in ra dấu sao. Giờ hãy nhìn thứ nằm trong nhật ký của máy chủ khi nó khởi động hỏng. Một lần không có, một lần có dòng `hide_input_in_errors` mà bạn đã thấy trong lớp ở trên:'),
+    chay({ id: '2-3-lo', o: '2-3-leak', tep: { 'leak.py': `
+import os
+from typing import Annotated
+
+from pydantic import Field, SecretStr, ValidationError
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Before(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="TRADON_")
+
+    database_url: str
+    token_key: Annotated[SecretStr, Field(min_length=32)]
+
+
+class After(Before):
+    model_config = SettingsConfigDict(hide_input_in_errors=True)
+
+
+URL = {"TRADON_DATABASE_URL": "postgresql://db/tradon"}
+for title, values in (
+    ("the key is too short", URL | {"TRADON_TOKEN_KEY": "a-real-key"}),
+    ("the key is fine, the address is missing", {"TRADON_TOKEN_KEY": "real" * 8}),
+):
+    for name in ("TRADON_DATABASE_URL", "TRADON_TOKEN_KEY"):
+        os.environ.pop(name, None)
+    os.environ |= values
+    for kind in (Before, After):
+        print(f"--- {title}: {kind.__name__}")
+        try:
+            kind()
+        except ValidationError as e:
+            print("\\n".join(str(e).splitlines()[1:3]))
+` }, lenh: 'uv run leak.py' }),
+    p('In the first case the key is refused, and `input_value` shows it in plain text. In the second case nothing is wrong with the key at all: the **address** is missing, and Pydantic shows everything it was given. This log goes to whoever may read logs, and often to a service outside the house. So: one line, in every settings class. The errors still say which field is wrong and why. Only the value is gone.', 'Trường hợp đầu, khoá bị từ chối, và `input_value` in nó ra nguyên văn. Trường hợp sau, khoá chẳng có gì sai: thiếu là thiếu **địa chỉ**, và Pydantic in ra mọi thứ nó nhận được. Nhật ký này tới tay bất cứ ai được đọc nhật ký, và thường tới cả một dịch vụ bên ngoài. Vậy thì: một dòng, trong mọi lớp cấu hình. Lỗi vẫn nói trường nào sai và vì sao. Chỉ có giá trị là biến mất.'),
+    h('3. Who wins?', '3. Ai thắng?'),
     chay({ id: '2-3-thu-tu', o: '2-3-order', tep: { 'settings.py': `
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="TRADON_", env_file="local.env")
+    model_config = SettingsConfigDict(
+        env_prefix="TRADON_", env_file="local.env", hide_input_in_errors=True
+    )
 
     page_size: int = 10
 `, 'local.env': `
@@ -573,7 +614,7 @@ except ValidationError as e:
     print("typing mistake, file:       ", e.errors()[0]["msg"])
 ` }, lenh: 'uv run who_wins.py' }),
     p('From weak to strong: default, file, environment, argument in Python. So the file is for your own computer, and on the server the real environment wins without anybody having to delete the file.', 'Từ yếu tới mạnh: mặc định, tệp, môi trường, tham số trong Python. Vậy tệp dành cho máy của bạn, còn trên máy chủ thì môi trường thật thắng, không ai phải đi xoá tệp.'),
-    p('The last two lines are worth remembering. In the file an unknown name is an error, because the file belongs to us. In the environment it **cannot** be one: there stand a hundred variables of other programs. A typing mistake there is silent, and the old value stays in force. That is why dangerous things need no default (`database_url`, `token_key`): if they are missing, the program stops.', 'Hai dòng cuối đáng nhớ. Trong tệp, tên lạ là lỗi, vì tệp là của ta. Trong môi trường thì **không thể** coi là lỗi: ở đó có cả trăm biến của chương trình khác. Gõ sai ở đó thì im lặng, và giá trị cũ vẫn có hiệu lực. Vì vậy những thứ nguy hiểm thì đừng cho giá trị mặc định (`database_url`, `token_key`): thiếu là chương trình dừng.'),
+    p('The last two lines are worth remembering. In the file an unknown name is an error, because the file belongs to us. That also holds for names without the prefix: put `POSTGRES_PASSWORD=x` for Docker Compose into the same file, and the server does not start. Keep two files. In the environment it **cannot** be one: there stand a hundred variables of other programs. A typing mistake there is silent, and the old value stays in force. That is why dangerous things need no default (`database_url`, `token_key`): if they are missing, the program stops.', 'Hai dòng cuối đáng nhớ. Trong tệp, tên lạ là lỗi, vì tệp là của ta. Tên không mang tiền tố cũng vậy: đặt thêm `POSTGRES_PASSWORD=x` của Docker Compose vào cùng tệp là máy chủ không khởi động. Hãy để thành hai tệp. Trong môi trường thì **không thể** coi là lỗi: ở đó có cả trăm biến của chương trình khác. Gõ sai ở đó thì im lặng, và giá trị cũ vẫn có hiệu lực. Vì vậy những thứ nguy hiểm thì đừng cho giá trị mặc định (`database_url`, `token_key`): thiếu là chương trình dừng.'),
     hinh(`
  Settings(page_size=40)      strongest
         │ not given?
@@ -603,7 +644,7 @@ except ValidationError as e:
         ▼
  chương trình không khởi động
 `),
-    h('3. Read once, replaceable in tests', '3. Đọc một lần, thay được trong test'),
+    h('4. Read once, replaceable in tests', '4. Đọc một lần, thay được trong test'),
     chay({ id: '2-3-mot-lan', o: '2-3-once', co: ['ask.py'], app: 'main:app', tep: { 'settings.py': `
 from functools import lru_cache
 
@@ -612,7 +653,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="TRADON_", env_file="local.env")
+    model_config = SettingsConfigDict(
+        env_prefix="TRADON_", env_file="local.env", hide_input_in_errors=True
+    )
 
     page_size: int = 10
     token_key: SecretStr
@@ -655,11 +698,11 @@ def test_small_pages():
 ` }, lenh: ['uv run ask.py /about', 'uv run pytest -q test_about.py'] }),
     p('`lru_cache` on a function without arguments means: the first call works, all others get the same object. `Depends(get_settings)` hands it to the route; Chapter 3 is about nothing else. For now one advantage is enough: a test can put other settings in its place, without touching the environment of your computer. And the single line `get_settings()` at the top of `main.py` makes sure that a mistake shows at the start.', '`lru_cache` trên một hàm không có tham số nghĩa là: lần gọi đầu làm thật, các lần sau nhận lại đúng đối tượng đó. `Depends(get_settings)` trao nó cho đường; cả Chương 3 chỉ nói về chuyện này. Giờ thì một cái lợi là đủ: test đặt cấu hình khác vào chỗ đó được mà không đụng tới môi trường của máy bạn. Và một dòng `get_settings()` ở đầu `main.py` bảo đảm rằng có sai thì lộ ra ngay lúc khởi động.'),
     bay(['the file in Git', 'tệp nằm trong Git'], 'Files like `local.env` belong into `.gitignore`, **before** the first commit. In Git you put a copy without values, `example.env`, so that a new colleague sees which names exist. A key that was in Git once is burnt: replace it, deleting is not enough.', 'Những tệp như `local.env` phải nằm trong `.gitignore`, **trước** commit đầu tiên. Trong Git thì để một bản không có giá trị, `example.env`, để đồng nghiệp mới thấy có những tên nào. Khoá đã từng nằm trong Git là khoá đã cháy: phải thay, xoá đi là chưa đủ.'),
-    kexau('`SecretStr` prints stars, also in `repr`, in logs and in JSON. It only opens with `.get_secret_value()`, and this word you can search for in the whole project. But it protects against accidents, not against a burglar: whoever can run code in your process reads the environment directly. And error messages of **other** programs know no stars: a wrong `database_url` ends up in the traceback of the database driver, with the password in it.\nDefence: the password as a separate `SecretStr`, the address put together only at the moment of connecting, and no traceback leaves the house (Lesson 1.4).', '`SecretStr` in ra dấu sao, cả trong `repr`, trong nhật ký và trong JSON. Nó chỉ mở bằng `.get_secret_value()`, và chữ đó thì tìm được trong cả dự án. Nhưng nó chống sơ ý, không chống kẻ trộm: ai chạy được mã trong tiến trình của bạn thì đọc thẳng môi trường. Và lời báo lỗi của chương trình **khác** thì không biết dấu sao: một `database_url` sai sẽ hiện trong traceback của trình điều khiển cơ sở dữ liệu, kèm cả mật khẩu.\nCách phòng: để mật khẩu riêng thành một `SecretStr`, tới lúc kết nối mới ghép địa chỉ, và không traceback nào được ra khỏi nhà (Bài 1.4).'),
+    kexau('`SecretStr` only hides a value that has passed the check: then it prints stars, in `repr`, in logs and in JSON. A key that is refused stands in the error message in plain text, and so in the log of the start. That is why every settings class gets `hide_input_in_errors=True`. A checked key only opens with `.get_secret_value()`, and this word you can search for in the whole project. But it protects against accidents, not against a burglar: whoever can run code in your process reads the environment directly. And error messages of **other** programs know no stars: a badly written `database_url` can end up in the traceback of the database driver, with the password in it.\nDefence: the password as a separate `SecretStr`, the address put together only at the moment of connecting, and no traceback leaves the house (Lesson 1.4).', '`SecretStr` chỉ che giá trị đã qua kiểm: khi đó nó in ra dấu sao, trong `repr`, trong nhật ký và trong JSON. Khoá bị từ chối thì nằm nguyên trong câu báo lỗi, tức là trong nhật ký khởi động. Vì vậy lớp cấu hình nào cũng đặt `hide_input_in_errors=True`. Khoá đã qua kiểm chỉ mở bằng `.get_secret_value()`, và chữ đó thì tìm được trong cả dự án. Nhưng nó chống sơ ý, không chống kẻ trộm: ai chạy được mã trong tiến trình của bạn thì đọc thẳng môi trường. Và lời báo lỗi của chương trình **khác** thì không biết dấu sao: một `database_url` viết sai dạng có thể hiện trong traceback của trình điều khiển cơ sở dữ liệu, kèm cả mật khẩu.\nCách phòng: để mật khẩu riêng thành một `SecretStr`, tới lúc kết nối mới ghép địa chỉ, và không traceback nào được ra khỏi nhà (Bài 1.4).'),
   ],
   lab: { phut: 30, viec: [
     ['Write `Settings` with the prefix `SMS_` and without a file: `sender` (2 to 11 letters), `key` (`SecretStr`), `per_minute` (1 to 600, default 60), `quiet_from` and `quiet_to` (hours 0 to 23, default 21 and 7), `mode` (`"off"`, `"log"`, `"send"`, default `"log"`).', 'Viết `Settings` với tiền tố `SMS_`, không dùng tệp: `sender` (2 tới 11 chữ), `key` (`SecretStr`), `per_minute` (1 tới 600, mặc định 60), `quiet_from` và `quiet_to` (giờ 0 tới 23, mặc định 21 và 7), `mode` (`"off"`, `"log"`, `"send"`, mặc định `"log"`).'],
-    ['Whoever sets `mode` to `"send"` needs a key with at least 16 letters; otherwise the program must not start (`sending needs a real key`). In the other modes `key` may be missing.', 'Ai đặt `mode` là `"send"` thì phải có khoá ít nhất 16 chữ; không thì chương trình không được khởi động (`sending needs a real key`). Ở các chế độ khác, `key` được phép thiếu.'],
+    ['The errors must not show a value (`hide_input_in_errors`). Whoever sets `mode` to `"send"` needs a key with at least 16 letters; otherwise the program must not start (`sending needs a real key`). In the other modes `key` may be missing.', 'Lỗi không được in giá trị (`hide_input_in_errors`). Ai đặt `mode` là `"send"` thì phải có khoá ít nhất 16 chữ; không thì chương trình không được khởi động (`sending needs a real key`). Ở các chế độ khác, `key` được phép thiếu.'],
     ['Write the method `is_quiet(hour)`. The quiet time may go over midnight.', 'Viết phương thức `is_quiet(hour)`. Giờ yên lặng có thể vắt qua nửa đêm.'],
   ], dat: ['your class gives the output below.', 'lớp của bạn ra đúng kết quả bên dưới.'],
   giai: [chay({ id: '2-3-lab', o: '2-3-lab', tep: { 'sms_settings.py': `
@@ -672,7 +715,7 @@ Hour = Annotated[int, Field(ge=0, le=23)]
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="SMS_")
+    model_config = SettingsConfigDict(env_prefix="SMS_", hide_input_in_errors=True)
 
     sender: Annotated[str, Field(min_length=2, max_length=11)]
     key: SecretStr = SecretStr("")
@@ -721,7 +764,7 @@ start(sender="SaoMai", mode="send", key="0123456789abcdef")
 start(sender="S", mode="loud", per_minute="0")
 ` }, lenh: 'uv run try_sms.py' })] },
   tu: [['environment variable', 'A text that a program gets from whoever starts it.', 'Đoạn chữ mà chương trình nhận từ bên khởi động nó.', 'biến môi trường'], ['fail fast', 'Stopping at the start instead of failing later.', 'Dừng ngay lúc khởi động thay vì hỏng về sau.', 'hỏng sớm']],
-  chot: [['Settings are a form: with types, limits and errors.', 'Cấu hình là một tờ khai: có kiểu, có giới hạn, có báo lỗi.'], ['No default for what is dangerous when forgotten.', 'Thứ gì quên là nguy hiểm thì đừng cho giá trị mặc định.'], ['Read at the start, and only once.', 'Đọc ngay lúc khởi động, và chỉ một lần.']],
+  chot: [['Settings are a form: with types, limits and errors.', 'Cấu hình là một tờ khai: có kiểu, có giới hạn, có báo lỗi.'], ['No default for what is dangerous when forgotten.', 'Thứ gì quên là nguy hiểm thì đừng cho giá trị mặc định.'], ['Read at the start, and only once.', 'Đọc ngay lúc khởi động, và chỉ một lần.'], ['A refused key is not covered: `hide_input_in_errors=True`.', 'Khoá bị từ chối thì không được che: `hide_input_in_errors=True`.']],
   nguon: [['Pydantic: Settings', ['Order of the sources, files, nested settings.', 'Thứ tự các nguồn, tệp, cấu hình lồng nhau.'], `${PYD}/concepts/pydantic_settings/`]],
   lien: [[['Web Security 7.1', 'Web Security 7.1'], ['Where secrets live, and where they must not.', 'Bí mật sống ở đâu, và không được ở đâu.'], '/courses/web-security/learn?lessonSlug=sec-7-1-env']],
 });
@@ -839,10 +882,11 @@ for sent in ({"note": "ring twice"}, {"phone": None}):
     print("sent:", sent)
     print("  everything:   ", parcel | change.model_dump())
     values = change.model_dump()
-    print("  without None: ", parcel | {k: v for k, v in values.items() if v})
+    given = {k: v for k, v in values.items() if v is not None}
+    print("  without None: ", parcel | given)
     print("  exclude_unset:", parcel | change.model_dump(exclude_unset=True))
 ` }, lenh: 'uv run accident.py' }),
-    p('“Everything” deletes the telephone number of somebody who has only changed the note. “Without None” can never delete anything again, and throws away an amount of 0 as well. `exclude_unset=True` is right: Pydantic remembers which fields were really sent. This was the answer for years, and it still works. It has two weaknesses. One must not forget it, in any route. And the type lies: `cod: int | None = None` allows a `null`, although an amount cannot be deleted.', '“Everything” xoá số điện thoại của người chỉ sửa ghi chú. “Without None” thì không bao giờ xoá được gì nữa, và vứt luôn cả số tiền bằng 0. `exclude_unset=True` là đúng: Pydantic nhớ trường nào thật sự được gửi. Nhiều năm nay đó là câu trả lời, và giờ vẫn dùng được. Nó có hai điểm yếu. Không được quên nó, ở bất kỳ đường nào. Và kiểu dữ liệu nói dối: `cod: int | None = None` cho phép `null`, trong khi số tiền thì không xoá được.'),
+    p('“Everything” deletes the telephone number of somebody who has only changed the note. “Without None” can never delete anything again. `exclude_unset=True` is right: Pydantic remembers which fields were really sent. This was the answer for years, and it still works. It has two weaknesses. One must not forget it, in any route. And the type lies: `cod: int | None = None` allows a `null`, although an amount cannot be deleted.', '“Everything” xoá số điện thoại của người chỉ sửa ghi chú. “Without None” thì không bao giờ xoá được gì nữa. `exclude_unset=True` là đúng: Pydantic nhớ trường nào thật sự được gửi. Nhiều năm nay đó là câu trả lời, và giờ vẫn dùng được. Nó có hai điểm yếu. Không được quên nó, ở bất kỳ đường nào. Và kiểu dữ liệu nói dối: `cod: int | None = None` cho phép `null`, trong khi số tiền thì không xoá được.'),
     p('Since version 2.14 Pydantic has a word of its own for “not sent”:', 'Từ bản 2.14, Pydantic có hẳn một từ riêng cho “không gửi”:'),
     chay({ id: '2-4-missing', o: '2-4-patch', co: TG, app: 'main:app', tep: { 'main.py': `
 from typing import Annotated
@@ -965,24 +1009,24 @@ const CHAM = chay({ id: '2-5-cham', o: '2-5-lab', co: ['world.py', 'check_lab2.p
 const B5 = bai({
   so: '2.5', slug: 'fa-2-5-lab', ten: ['Lab 2: the change form of a parcel', 'Lab 2: tờ sửa đơn hàng'],
   h2: ['One form, six fields, three kinds of nothing', 'Một tờ khai, sáu trường, ba kiểu không có gì'],
-  moTa: 'Dựng hai đường theo hợp đồng: xem thẻ đơn và sửa đơn bằng PATCH; tên camelCase, điện thoại che bớt, tiền viết ba kiểu, khung giờ, người nhận hộ có nhãn; không gửi, null và có giá trị là ba điều khác nhau; một lỗi là không sửa gì cả; không lời từ chối nào nhắc lại thứ được gửi. Bộ chấm hỏi từ bên ngoài, thử với hai lời giải khác kiểu.',
+  moTa: 'Dựng hai đường theo hợp đồng: xem thẻ đơn và sửa đơn bằng PATCH; tên camelCase, điện thoại che bớt, tiền viết ba kiểu, khung giờ, người nhận hộ có nhãn; không gửi, null và có giá trị là ba điều khác nhau; một lỗi là không sửa gì cả; không lời từ chối nào nhắc lại giá trị đã gửi. Bộ chấm hỏi từ bên ngoài, thử với hai lời giải khác kiểu, và bài kể thẳng nó từng bắt được 22 trong 33 lỗi do người khác cài.',
   lead: ['Every day thirty people call Sao Mai to say: a different number, come after nine, give it to my neighbour. From today they are to do it themselves on the web page. The page is already being built by somebody else, and she relies on every word of the contract below.', 'Mỗi ngày có ba mươi người gọi tới Sao Mai để nói: đổi số điện thoại, tới sau chín giờ, gửi giúp nhà bên cạnh. Từ hôm nay họ sẽ tự làm trên trang web. Trang đó đã có người khác đang dựng, và chị ấy dựa vào từng chữ trong hợp đồng dưới đây.'],
   khoi: [
     h('1. The contract', '1. Hợp đồng'),
     bang([['Question', 'Câu hỏi'], ['Good answer', 'Câu trả lời tốt'], ['Refusals', 'Từ chối']],
-      ['`GET /v1/parcels/{code}`', ['200, the card', '200, thẻ đơn'], ['422 if the code is not SM- and four digits, 404 if unknown', '422 nếu mã không phải SM- và bốn chữ số, 404 nếu không có']],
-      ['`PATCH /v1/parcels/{code}`', ['200, the card after the change', '200, thẻ đơn sau khi sửa'], ['the same two; 422 for a form that is not right; 409 unless the status is `waiting`, also for the empty form `{}`', 'như trên; 422 cho tờ khai không đúng; 409 nếu trạng thái khác `waiting`, kể cả với tờ khai rỗng `{}`']]),
+      ['`GET /v1/parcels/{code}`', ['200, the card', '200, thẻ đơn'], ['422 if the code is not exactly SM- and four digits from 0 to 9, 404 if unknown', '422 nếu mã không đúng là SM- và bốn chữ số từ 0 tới 9, 404 nếu không có']],
+      ['`PATCH /v1/parcels/{code}`', ['200, the card after the change', '200, thẻ đơn sau khi sửa'], ['the same two; 422 for a form that is not right, also for a body that is not a JSON object; 409 unless the status is `waiting`, also for the empty form `{}`', 'như trên; 422 cho tờ khai không đúng, kể cả phần thân không phải một đối tượng JSON; 409 nếu trạng thái khác `waiting`, kể cả với tờ khai rỗng `{}`']]),
     p('**The card** has exactly nine fields, in camelCase: `code`, `status`, `receiver`, `phone`, `cod`, `toPay`, `note`, `window`, `ifAbsent`. `phone` shows seven stars and the last three digits. `toPay` is `fee` plus `cod`. The last three are `null` as long as the customer has not written anything. (`internal_note` in the data belongs to the company and never goes out.)', '**Thẻ đơn** có đúng chín trường, tên kiểu camelCase: `code`, `status`, `receiver`, `phone`, `cod`, `toPay`, `note`, `window`, `ifAbsent`. `phone` hiện bảy dấu sao và ba số cuối. `toPay` là `fee` cộng `cod`. Ba trường cuối là `null` khi khách chưa viết gì. (`internal_note` trong dữ liệu là của công ty, không bao giờ được ra ngoài.)'),
-    p('**The form** knows six fields, and none of them is required. Texts are stripped of blanks at both ends first and counted afterwards.', '**Tờ khai** có sáu trường, không trường nào bắt buộc. Chữ thì cắt khoảng trắng hai đầu trước rồi mới đếm.'),
+    p('**The form** knows six fields, and none of them is required. Texts, also the amount as a text, are stripped of blanks at both ends first and checked and counted afterwards; blanks in the middle stay (except in `phone`). A letter is a letter: `ệ` counts as one.', '**Tờ khai** có sáu trường, không trường nào bắt buộc. Chữ, kể cả số tiền viết bằng chữ, thì cắt khoảng trắng hai đầu trước rồi mới kiểm và đếm; khoảng trắng ở giữa giữ nguyên (trừ `phone`). Chữ nào cũng là một chữ: `ệ` tính là một.'),
     bang([['Field', 'Trường'], ['Allowed', 'Được phép'], '`null`'],
       ['`receiver`', ['text, 1 to 80 letters', 'chữ, 1 tới 80 ký tự'], ['no', 'không']],
-      ['`phone`', ['text: ten digits from 0 to 9, the first is 0; blanks, points, hyphens and round brackets are dropped, `+84` in front becomes `0`', 'chữ: mười chữ số từ 0 tới 9, số đầu là 0; dấu cách, dấu chấm, gạch nối và ngoặc tròn thì bỏ đi, `+84` ở đầu đổi thành `0`'], ['no', 'không']],
-      ['`cod`', ['whole dong from 0 to 20,000,000; also as a text, with a point or a blank before every group of three digits (`"1.200.000"`) or without any (`"250000"`); `true`, `2.5` and `"2.5"` are not amounts', 'số đồng nguyên từ 0 tới 20.000.000; cũng nhận chữ, có dấu chấm hoặc dấu cách trước mỗi nhóm ba chữ số (`"1.200.000"`) hoặc viết liền (`"250000"`); `true`, `2.5` và `"2.5"` không phải số tiền'], ['no', 'không']],
-      ['`note`', ['text, at most 200 letters; nothing but blanks counts as `null`', 'chữ, tối đa 200 ký tự; toàn khoảng trắng thì coi như `null`'], ['deletes', 'xoá']],
-      ['`window`', ['`{"begin": 9, "end": 12}`: both needed, whole hours from 7 to 21, at least two hours', '`{"begin": 9, "end": 12}`: phải có cả hai, giờ tròn từ 7 tới 21, ít nhất hai tiếng'], ['deletes', 'xoá']],
-      ['`ifAbsent`', ['one of `{"kind": "guard"}`, `{"kind": "tomorrow"}`, `{"kind": "neighbour", "name": …, "house": …}`; name 1 to 80 letters, house 1 to 10, both needed', 'một trong `{"kind": "guard"}`, `{"kind": "tomorrow"}`, `{"kind": "neighbour", "name": …, "house": …}`; name 1 tới 80 ký tự, house 1 tới 10, phải có cả hai'], ['deletes', 'xoá']]),
+      ['`phone`', ['text: ten digits from 0 to 9, the first is 0; blanks, points, hyphens and round brackets are dropped, `+84` in front becomes `0`; nothing else is allowed in it', 'chữ: mười chữ số từ 0 tới 9, số đầu là 0; dấu cách, dấu chấm, gạch nối và ngoặc tròn thì bỏ đi, `+84` ở đầu đổi thành `0`; ngoài ra không được có gì khác'], ['no', 'không']],
+      ['`cod`', ['whole dong from 0 to 20,000,000; also as a text, with a point or a blank before every group of three digits (`"1.200.000"`) or without any (`"250000"`); `true`, `false`, `2.5` and `"2.5"` are not amounts, nor is anything written in another way (`"1,200,000"`)', 'số đồng nguyên từ 0 tới 20.000.000; cũng nhận chữ, có dấu chấm hoặc dấu cách trước mỗi nhóm ba chữ số (`"1.200.000"`) hoặc viết liền (`"250000"`); `true`, `false`, `2.5` và `"2.5"` không phải số tiền, viết kiểu khác (`"1,200,000"`) cũng không'], ['no', 'không']],
+      ['`note`', ['text, at most 200 letters; an empty text or nothing but blanks counts as `null`', 'chữ, tối đa 200 ký tự; chuỗi rỗng hoặc toàn khoảng trắng thì coi như `null`'], ['deletes', 'xoá']],
+      ['`window`', ['`{"begin": 9, "end": 12}`: both needed, whole numbers (no texts) from 7 to 21, at least two hours', '`{"begin": 9, "end": 12}`: phải có cả hai, số nguyên (không nhận chữ) từ 7 tới 21, ít nhất hai tiếng'], ['deletes', 'xoá']],
+      ['`ifAbsent`', ['one of `{"kind": "guard"}`, `{"kind": "tomorrow"}`, `{"kind": "neighbour", "name": …, "house": …}`; both are texts and both needed, name 1 to 80 letters, house 1 to 10', 'một trong `{"kind": "guard"}`, `{"kind": "tomorrow"}`, `{"kind": "neighbour", "name": …, "house": …}`; cả hai là chữ và phải có đủ, name 1 tới 80 ký tự, house 1 tới 10'], ['deletes', 'xoá']]),
     p('**What is not sent stays as it is.** Any other name is refused, at the top, inside `window` and inside `ifAbsent`, also `if_absent`. If one field is wrong, nothing at all is changed.', '**Thứ không gửi thì giữ nguyên.** Mọi tên khác đều bị từ chối, ở ngoài cùng, trong `window` và trong `ifAbsent`, kể cả `if_absent`. Một trường sai thì không sửa gì hết.'),
-    p('**Refusals** have the form from Lab 1 (`application/problem+json`, `title`, `status`, `detail`), also for a wrong method (405). A 422 for the form has `errors` with **one** entry `{field, message}` for each mistake. `field` is the way to it, with points, beginning with the name in the form: `window.begin`, `ifAbsent.house` (a word in between, as in `ifAbsent.neighbour.house`, does no harm). If the hours do not fit together, `window` is enough; if `kind` is wrong or missing, `ifAbsent`. Nothing of what was sent is repeated anywhere.', '**Lời từ chối** có dạng như Lab 1 (`application/problem+json`, `title`, `status`, `detail`), kể cả khi sai phương thức (405). Số 422 cho tờ khai có `errors`, mỗi chỗ sai đúng **một** mục `{field, message}`. `field` là đường tới chỗ đó, nối bằng dấu chấm, bắt đầu bằng tên trường trong tờ khai: `window.begin`, `ifAbsent.house` (có thêm một từ ở giữa như `ifAbsent.neighbour.house` cũng không sao). Hai giờ không khớp nhau thì ghi `window` là đủ; `kind` sai hoặc thiếu thì ghi `ifAbsent`. Không nhắc lại bất cứ thứ gì đã được gửi.'),
+    p('**Refusals** have the form from Lab 1 (`application/problem+json`, `title`, `status`, `detail`), also for a wrong method (405) and an unknown path. A 422 for the form has `errors` with **one** entry `{field, message}` for each mistake. `field` is the way to it, with points, beginning with the name in the form: `window.begin`, `ifAbsent.house` (a word in between, as in `ifAbsent.neighbour.house`, does no harm). If the hours do not fit together, `window` is enough; if `kind` is wrong or missing, `ifAbsent`; if the body itself is no JSON object, `body`. `field` gives the name of the field, also of an unknown one. Apart from that no refusal repeats a value that was sent; the code from the path is allowed.', '**Lời từ chối** có dạng như Lab 1 (`application/problem+json`, `title`, `status`, `detail`), kể cả khi sai phương thức (405) và khi đường không có. Số 422 cho tờ khai có `errors`, mỗi chỗ sai đúng **một** mục `{field, message}`. `field` là đường tới chỗ đó, nối bằng dấu chấm, bắt đầu bằng tên trường trong tờ khai: `window.begin`, `ifAbsent.house` (có thêm một từ ở giữa như `ifAbsent.neighbour.house` cũng không sao). Hai giờ không khớp nhau thì ghi `window` là đủ; `kind` sai hoặc thiếu thì ghi `ifAbsent`; chính phần thân không phải đối tượng JSON thì ghi `body`. `field` nêu tên trường, kể cả tên lạ. Ngoài ra, không câu báo nào nhắc lại giá trị đã được gửi; mã đơn trên đường dẫn thì được.'),
     p('**The paper** `/openapi.json` shows the nine fields of the card for both routes and the six of the form; none is required, others are not allowed, and only `note`, `window` and `ifAbsent` may be `null`. GET mentions 404, PATCH 404 and 409.', '**Tờ giấy** `/openapi.json` cho thấy chín trường của thẻ ở cả hai đường và sáu trường của tờ khai; không trường nào bắt buộc, không nhận trường khác, và chỉ `note`, `window`, `ifAbsent` được là `null`. GET có nêu 404, PATCH nêu 404 và 409.'),
     p('**The operator** may set `TRADON_COD_MAX` (20,000,000), `TRADON_OPENS` (7) and `TRADON_CLOSES` (21). With a value that makes no sense, or with less than two hours between the last two, the server does not start.', '**Người vận hành** được đặt `TRADON_COD_MAX` (20.000.000), `TRADON_OPENS` (7) và `TRADON_CLOSES` (21). Giá trị vô nghĩa, hoặc hai giờ cuối cách nhau chưa tới hai tiếng, thì máy chủ không khởi động.'),
     h('2. The way of one change', '2. Đường đi của một lần sửa'),
@@ -1032,7 +1076,7 @@ const B5 = bai({
       [['The three settings, and a server that refuses to start', 'Ba cấu hình, và máy chủ biết từ chối khởi động'], '`try_start.py`', '10'],
       [['Every rule stands at a type, once', 'Mỗi luật đứng cạnh một kiểu, và chỉ viết một lần'], ['a person', 'một người khác'], '5'],
       [['Half a page: what the marker cannot see', 'Nửa trang giấy: những gì bộ chấm không thấy'], ['a person', 'một người khác'], '15']),
-    p('How far to trust it: two solutions of different build (one with `MISSING`, one with `exclude_unset`) get all 70 points, and 87 mistakes planted one after the other all cost points. But we planted them ourselves. With Lab 1 a stranger’s 16 mistakes were the honest test, and 5 slipped through at the first try. Nobody else has tried this marker yet.', 'Tin nó tới đâu: hai lời giải dựng khác kiểu nhau (một dùng `MISSING`, một dùng `exclude_unset`) đều đủ 70 điểm, và 87 lỗi cài vào lần lượt từng cái đều mất điểm. Nhưng đó là lỗi do chính chúng tôi cài. Ở Lab 1, phép thử thành thật là 16 lỗi của người khác, và lần đầu lọt mất 5. Bộ chấm này thì chưa có người khác nào thử.'),
+    p('How far to trust it: two solutions of different build (one with `MISSING`, one with `exclude_unset`) get all 70 points, and 87 mistakes that we planted one after the other all cost points. Then somebody else read only the contract and planted 33 mistakes of his own. **At the first try the marker caught 22.** Of the other 11, one was no mistake after all, one came from a sentence of the contract that contradicted itself, and 9 had really slipped through. Six of the 11 were about telephone numbers and amounts that look almost right. After that we made the contract clearer, and we now ask, for everything that is allowed, about the thing most like it that is not. 39 more mistakes of our own are caught as well. But that is again our own count; the honest number remains 22 of 33.', 'Tin nó tới đâu: hai lời giải dựng khác kiểu nhau (một dùng `MISSING`, một dùng `exclude_unset`) đều đủ 70 điểm, và 87 lỗi chúng tôi cài vào lần lượt từng cái đều mất điểm. Rồi một người khác chỉ đọc hợp đồng, tự cài 33 lỗi của mình. **Lần chạy đầu, bộ chấm bắt được 22.** Trong 11 lỗi còn lại, một cái rốt cuộc không phải lỗi, một cái do một câu trong hợp đồng tự mâu thuẫn, còn 9 là lọt thật. Sáu trong 11 lỗi đó là chuyện số điện thoại và số tiền trông gần đúng. Sau đó chúng tôi viết lại hợp đồng cho rõ hơn, và giờ với mỗi thứ được phép, bộ chấm hỏi thêm thứ giống nó nhất mà không được phép. Thêm 39 lỗi tự cài nữa cũng bị bắt. Nhưng đó lại là con số do chính chúng tôi đếm; con số thành thật vẫn là 22 trên 33.'),
     phaiRa(CHAM),
     bay(['the sentences of Pydantic', 'câu báo lỗi của Pydantic'], 'You have thrown `input` out of the 422, and still the marker says that something is quoted. Look at the message of a wrong `kind` in Lesson 2.2: the wrong word stands in the **sentence** itself. Write sentences of your own, by the `type` of the error.', 'Bạn đã bỏ `input` khỏi số 422 mà bộ chấm vẫn bảo có chỗ trích lại. Xem câu báo khi `kind` sai ở Bài 2.2: chữ gõ sai nằm ngay trong **câu báo**. Hãy viết câu của mình, chọn theo `type` của lỗi.'),
     ma('text', `

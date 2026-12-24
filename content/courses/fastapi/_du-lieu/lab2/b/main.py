@@ -28,7 +28,9 @@ async def on_form(_, e):
     wrong = []
     for x in e.errors():
         way = [str(part) for part in x["loc"][1:] if part != "n"]
-        wrong.append({"field": ".".join(way), "message": x["type"]})
+        if x["type"] == "json_invalid":
+            way = []
+        wrong.append({"field": ".".join(way) or "body", "message": x["type"]})
     return refuse(422, f"{len(wrong)} fields are wrong", errors=wrong)
 
 
@@ -49,7 +51,7 @@ def show(code: str) -> Card:
 
 
 def known(code: str) -> str:
-    if len(code) != 7 or code[:3] != "SM-" or not code[3:].isdecimal():
+    if len(code) != 7 or code[:3] != "SM-" or not (code[3:].isascii() and code[3:].isdigit()):
         raise RequestValidationError([{"loc": ("path", "code"), "type": "code"}])
     if code not in HOUSE:
         raise HTTPException(404, "no such parcel")

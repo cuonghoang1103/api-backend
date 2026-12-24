@@ -61,7 +61,7 @@ export default {
     ]],
     ['Chapter 4 — Database with SQLModel/SQLAlchemy', 'Chương 4 — Cơ sở dữ liệu với SQLModel/SQLAlchemy', 'PostgreSQL, migration, và quan hệ dữ liệu.', [
       ['sqlmodel-co-ban', 'SQLModel: one model for API and database', 'SQLModel: một model dùng chung cho API và database', 'SQLModel = Pydantic + SQLAlchemy · table=True cho model DB · So với việc tách riêng schema và ORM model'],
-      ['sqlalchemy-async', 'Async SQLAlchemy 2.0 sessions', 'Session bất đồng bộ với SQLAlchemy 2.0', 'create_async_engine · AsyncSession · select() kiểu 2.0 thay vì Query cũ'],
+      ['sqlalchemy-async', 'Async SQLAlchemy 2.1 sessions', 'Session bất đồng bộ với SQLAlchemy 2.1', 'create_async_engine · AsyncSession · select() kiểu 2.0 thay vì Query cũ'],
       ['quan-he', 'Relationships and queries', 'Quan hệ dữ liệu và truy vấn', 'ForeignKey và Relationship · N+1 query và cách tránh (selectinload) · Transaction cơ bản'],
       ['alembic', 'Migrations with Alembic', 'Migration với Alembic', 'alembic init, revision --autogenerate · Review migration trước khi chạy · alembic upgrade head trong CI/CD'],
       ['hai-nguoi-cung-bam', 'Two people press at the same moment', 'Hai người cùng bấm một lúc', 'Hai mươi yêu cầu giành một suất: đo rồi sửa · Khoá dòng, cập nhật có điều kiện, số phiên bản · Khi nào trả 409'],

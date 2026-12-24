@@ -27,7 +27,7 @@ export default {
       outcomes: [
         'Design clear routes with path, query and body parameters that are validated automatically.',
         'Use Pydantic v2 for input and output models, and <code>Depends</code> to share DB sessions, auth and pagination.',
-        'Connect PostgreSQL through SQLModel/SQLAlchemy 2.0, with Alembic migrations.',
+        'Connect PostgreSQL through SQLModel/SQLAlchemy 2.1, with Alembic migrations.',
         'Build JWT authentication with OAuth2PasswordBearer, background tasks, and Server-Sent Events streaming for AI responses.',
         'Write async tests with pytest and package the app with Docker and Uvicorn for deployment.',
       ],
@@ -65,7 +65,7 @@ export default {
       outcomes: [
         'Thiết kế route rõ ràng với tham số path, query và body được validate tự động.',
         'Dùng Pydantic v2 cho model vào lẫn ra, và <code>Depends</code> để chia sẻ DB session, xác thực, phân trang.',
-        'Nối PostgreSQL qua SQLModel/SQLAlchemy 2.0, quản lý migration bằng Alembic.',
+        'Nối PostgreSQL qua SQLModel/SQLAlchemy 2.1, quản lý migration bằng Alembic.',
         'Dựng xác thực JWT với OAuth2PasswordBearer, tác vụ nền, và streaming Server-Sent Events cho phản hồi AI.',
         'Viết test async bằng pytest và đóng gói bằng Docker + Uvicorn để deploy.',
       ],

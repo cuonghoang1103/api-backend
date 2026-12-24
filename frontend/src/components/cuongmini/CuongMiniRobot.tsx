@@ -11,7 +11,7 @@ import './cuongMiniRobot.css';
 import { DANG, KICH_BAN, LAP, MUNG, TRANG_THAI, VUI, type Dang, type DangRobot, type KieuMat, type ViecRobot } from './dang';
 import { useRobot } from './dieuKhienRobot';
 import { CAM_DO, NGU_DO, useDo, type DoRobot } from './doDoi';
-import { khungChinh, layGiam, ngheGiam, useKichBan, type Nguon } from './kichBan';
+import { khungChinh, layGiam, ngheGiam, toiVach, useKichBan, type Nguon } from './kichBan';
 import { RobotKhop } from './RobotKhop';
 
 /**
@@ -65,7 +65,7 @@ export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuo
   const ranh = !dang && !n && mood === 'thuong'; const cam = (mac && (ranh ? CAM_DO[mac] : dangNgu ? NGU_DO[mac]?.cam : undefined)) || undefined; const mat2 = ranh && liec ? LIEC[liec] : null;
   const d = useMemo<Dang>(() => (cam || mat2 ? { ...goc, ...cam?.the, ...mat2 } : goc), [goc, cam, mat2]);
   const ms = dang ? chuyen : ranh ? (liec ? 160 : 320) : b?.ms ?? 260; const nhamMat = nhay && MO.has(d.mat); const hien2 = useMemo<Dang>(() => (nhamMat || net ? { ...d, ...(nhamMat && { mat: 'nham' as const }), ...net } : d), [d, nhamMat, net]);
-  const dong = !dungYen && hien && (d.nguc === 'den' || d.nguc === 'song'); const [dem, datDem] = useState(0); useEffect(() => { if (!dong) return undefined; const h = window.setInterval(() => datDem((x) => x + 1), 380); return () => window.clearInterval(h); }, [dong]);
+  const dong = !dungYen && hien && (d.nguc === 'den' || d.nguc === 'song'); const [dem, datDem] = useState(0); useEffect(() => { if (!dong) return undefined; let h = 0; const buoc = () => { h = window.setTimeout(() => { datDem((x) => x + 1); buoc(); }, toiVach(400)); }; buoc(); return () => window.clearTimeout(h); }, [dong]);
   return (
     <span ref={ref} className={`cmr ${className}`} data-mood={dang ? undefined : mood} data-viec={v ?? undefined} data-khung={n ? i : undefined} data-tinh={yen || undefined} data-mac={mac ?? undefined} style={{ width: size, height: Math.round(size * 0.98) }}
       onPointerDown={bam} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>

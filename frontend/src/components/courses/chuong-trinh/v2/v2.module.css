@@ -23,7 +23,9 @@
   background: var(--c-accent);
 }
 
+/* Lớp riêng cho cột học kỳ: đổi dòng đang xem chỉ vẽ lại cột này, không vẽ lại cả trang cao mấy chục nghìn px. */
 .thanhBen {
+  will-change: transform;
   scrollbar-width: thin;
   scrollbar-color: var(--c-border-strong) transparent;
 }

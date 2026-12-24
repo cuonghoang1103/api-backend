@@ -20,7 +20,8 @@ class Night:
 
     def take(self, what: str, n: int) -> bool:
         """⟦checks and counts in one step: only one run gets the last piece|||kiểm và đếm trong một bước: chỉ một lượt lấy được phần cuối⟧"""
-        if n > self.most[what]:
+        # ⟦a negative number would fill the pot up again|||số âm sẽ làm cái hũ đầy trở lại⟧
+        if n <= 0 or n > self.most[what]:
             return False
         done = self.db.execute(
             "INSERT INTO used VALUES (?, ?, ?) ON CONFLICT (day, what)"

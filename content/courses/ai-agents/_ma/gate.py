@@ -1,47 +1,51 @@
 """⟦Some calls wait for a person, who sees facts and not a story.|||Có những lời gọi phải chờ người, và người đó thấy dữ kiện chứ không nghe kể.⟧"""
 
+import json
 import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from doors import Door, refuse
+from doors import Door, due, refuse
 from tools import find_parcel
 from turns import Call, Result
 
 
 @dataclass(frozen=True)
 class Card:
-    what: str
+    job: str  # ⟦what the colleague asked for|||đồng nghiệp đã nhờ gì⟧
+    wants: str  # ⟦what is about to happen|||điều sắp xảy ra⟧
     # ⟦from the database, written by our program|||lấy từ kho dữ liệu, do chương trình của ta viết⟧
     facts: str
-    # ⟦words of the model: a claim, and shown as one|||chữ của mô hình: một lời nói, và được trình bày đúng như vậy⟧
+    by_the_rules: str
+    # ⟦words of the model: a claim, on one line, in quotation marks|||chữ của mô hình: lời khai, trên một dòng, trong ngoặc kép⟧
     claim: str
 
 
-def card(db: sqlite3.Connection, call: Call) -> Card:
-    known = db.execute(
-        "SELECT 1 FROM parcels WHERE code = ?", [call.arguments.get("code")]
-    ).fetchone()
-    facts = "no such parcel"
-    if known:
-        p = find_parcel(db, call.arguments["code"])
+def card(db: sqlite3.Connection, call: Call, job: str = "") -> Card:
+    a, facts, rules = call.arguments, "no such parcel", "-"
+    known = "SELECT 1 FROM parcels WHERE code = ?"
+    if db.execute(known, [a.get("code")]).fetchone():
+        p = find_parcel(db, a["code"])
         facts = f"{p['status']}, {p['days_late']} days late, fee {p['fee']}"
-    claims = [
-        str(call.arguments[k]) for k in ("reason", "text") if k in call.arguments
-    ]
-    rest = {k: v for k, v in call.arguments.items() if k not in ("reason", "text")}
-    return Card(f"{call.name} {rest}", facts, " ".join(claims))
+        rules = f"refund {due(db, a['code'])}"
+    # ⟦the text of a message is no claim, it is the action itself|||chữ của tin nhắn không phải lời khai, nó chính là hành động⟧
+    shown = {k: v for k, v in a.items() if k != "reason"}
+    wants = f"{call.name} {json.dumps(shown, ensure_ascii=False)}"
+    # ⟦json.dumps turns a line break into two signs: no invented lines|||json.dumps biến dấu xuống dòng thành hai ký tự: không bịa thêm dòng được⟧
+    claim = json.dumps(a.get("reason", ""), ensure_ascii=False)
+    return Card(json.dumps(job, ensure_ascii=False), wants, facts, rules, claim)
 
 
 def asking(
     needs: Callable[[sqlite3.Connection, Call], bool],
     person: Callable[[Card], bool],
     use: Door,
+    job: str = "",
 ) -> Door:
     """⟦needs says which calls; person says yes or no|||needs cho biết lời gọi nào; person nói có hoặc không⟧"""
 
     def door(db: sqlite3.Connection, call: Call) -> Result:
-        if needs(db, call) and not person(card(db, call)):
+        if needs(db, call) and not person(card(db, call, job)):
             return refuse(call, "a person has said no; do not try again")
         return use(db, call)
 

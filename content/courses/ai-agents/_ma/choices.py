@@ -8,23 +8,18 @@ from doors import Door
 from turns import Call, Result
 
 WISHES = {
+    "": "none",
     "chỉ nhận buổi sáng": "mornings only",
     "chỉ nhận sau 17 giờ": "after 17:00 only",
-    "gọi trước": "call first",
-    "giờ hành chính": "office hours",
+    "gọi trước khi giao": "call first",
+    "giao giờ hành chính": "office hours",
     "hàng dễ vỡ": "fragile",
 }
 
 
 def choice(note: str) -> str:
-    text = note.lower().strip()
-    if not text:
-        return "none"
-    if len(text) <= 40:
-        for words, wish in WISHES.items():
-            if words in text:
-                return wish
-    return "other: a person should read it"
+    """⟦the whole note must fit: "do not call first" contains the words, too|||cả ghi chú phải khớp: "đừng gọi trước" cũng chứa những chữ đó⟧"""
+    return WISHES.get(note.lower().strip(" .!"), "other: a person should read it")
 
 
 def without_notes(use: Door) -> Door:

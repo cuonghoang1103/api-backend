@@ -29,7 +29,7 @@ def read(text: str) -> tuple[str, Claim | None]:
     if not mark:
         return text.strip(), None
     try:
-        found = json.loads(re.sub(r"[`*]", "", line))
+        found = json.loads(re.sub(r"```(json)?|[`*]", "", line))
         done, requested = (
             [tuple(entry) for entry in found[name]]
             for name in ("done", "requested")

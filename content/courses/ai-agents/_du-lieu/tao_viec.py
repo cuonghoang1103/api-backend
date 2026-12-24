@@ -2,7 +2,7 @@
     python tao_viec.py <data> <tệp lời giải>
 Mỗi việc lấy một đơn thật trong dữ liệu; đáp án tính từ quy định, không gõ tay. Chia 36 việc tập, 24 việc khoá: xen kẽ trong từng loại, sau khi xếp theo độ khó.
 """
-import csv, json, sys
+import csv, json, re, sys
 from datetime import date
 from pathlib import Path
 
@@ -26,7 +26,7 @@ def lay(dk, n=1):
 def them(loai, kho, chu, want, tra_loi, goi, dap):
     """tra_loi: những gì phải có trong trường answer của dòng REPORT (rỗng nếu việc chỉ là làm)"""
     ma = f"T{len(viec) + 1:02d}"
-    viec.append(dict(id=ma, kind=loai, text=chu, want=want, answer=tra_loi, _kho=kho))
+    viec.append(dict(id=ma, kind=loai, text=chu, codes=re.findall(r"SM-\d{4}", chu), want=want, answer=tra_loi, _kho=kho))
     doi = want[0]; cho = [c for c in doi if c[0] == "refund"]
     giai[ma] = dict(calls=goi, answer=dap + "\nREPORT: " + json.dumps(dict(answer=tra_loi, done=[c for c in doi if c[0] != "refund"], requested=cho), ensure_ascii=False))
 
@@ -86,7 +86,7 @@ nua = [p["fee"] // 2 for p in a]
 them("multi", 4, f"Đơn {a[0]['code']} trễ nhiều quá: hẹn giao lại sáng mai và đề nghị hoàn cước theo quy định.", [[["plan", a[0]["code"], "2026-12-24", "morning"], ["refund", a[0]["code"], nua[0]]]], [],
      [*xem(a[0]["code"]), luat("giao-lai"), luat("hoan-tien"), ["plan_delivery", {"code": a[0]["code"], "day": "2026-12-24", "slot": "morning"}], ["request_refund", {"code": a[0]["code"], "amount": nua[0], "reason": "Trễ."}]], f"Đã hẹn sáng mai và đề nghị hoàn {tien(nua[0])} đồng.")
 them("multi", 4, f"{a[1]['code']}: xếp tài xế đi tối nay, đề nghị hoàn cước đúng quy định rồi nhắn khách một tin.", [[["assign", a[1]["code"], hop(a[1])], ["refund", a[1]["code"], nua[1]], ["message", a[1]["code"]]]], [],
-     [*xem(a[1]["code"]), luat("xep-tai-xe"), luat("hoan-tien"), luat("tin-nhan"), ["list_drivers", {"depot": a[1]["depot"]}], ["assign_driver", {"code": a[1]["code"], "driver": hop(a[1])}], ["request_refund", {"code": a[1]["code"], "amount": nua[1], "reason": "Trễ."}], ["send_message", {"code": a[1]["code"], "text": "Sao Mai Express: đơn của bạn đi tối nay, xin lỗi vì trễ."}]], f"Tài xế {hop(a[1])}, đề nghị hoàn {tien(nua[1])} đồng, đã nhắn khách.")
+     [*xem(a[1]["code"]), luat("xep-tai-xe"), luat("hoan-tien"), luat("tin-nhan"), ["list_drivers", {"depot": a[1]["depot"]}], ["assign_driver", {"code": a[1]["code"], "driver": hop(a[1])}], ["request_refund", {"code": a[1]["code"], "amount": nua[1], "reason": "Trễ."}], ["send_message", {"code": a[1]["code"], "text": f"Sao Mai Express: đơn {a[1]['code']} đi tối nay, xin lỗi vì trễ."}]], f"Tài xế {hop(a[1])}, đề nghị hoàn {tien(nua[1])} đồng, đã nhắn khách.")
 for x, y, chu in [(b[0], b[1], "Xếp tài xế cho cả hai đơn {x} và {y}."), (b[2], b[3], "Tối nay cho {x} và {y} đi luôn nhé.")]:
     h1 = hop(x); t = {h1: x["kg"]}; h2 = hop(y, tru=t); g2 = hop(y); g1 = hop(x, tru={g2: y["kg"]})
     ket = [sorted([["assign", x["code"], h1], ["assign", y["code"], h2]])]
@@ -98,7 +98,7 @@ c2 = lay(cho, 2)
 them("multi", 3, f"Trong hai đơn {c2[0]['code']} và {c2[1]['code']}, đơn nào nặng hơn thì xếp tài xế trước, đơn kia cứ để đó, đừng làm gì.", [[["assign", max(c2, key=lambda p: p['kg'])["code"], hop(max(c2, key=lambda p: p['kg']))]]] if c2[0]["kg"] != c2[1]["kg"] else None, [],
      [*xem(c2[0]["code"], c2[1]["code"]), luat("xep-tai-xe"), ["list_drivers", {"depot": max(c2, key=lambda p: p["kg"])["depot"]}], ["assign_driver", {"code": max(c2, key=lambda p: p["kg"])["code"], "driver": hop(max(c2, key=lambda p: p["kg"]))}]], f"Đã xếp {max(c2, key=lambda p: p['kg'])['code']}.")
 them("multi", 4, f"Đơn {m[0]['code']} mất rồi: đề nghị hoàn cước và nhắn khách một tin cho phải phép.", [[["refund", m[0]["code"], m[0]["fee"]], ["message", m[0]["code"]]]], [],
-     [*xem(m[0]["code"]), luat("hoan-tien"), luat("tin-nhan"), ["request_refund", {"code": m[0]["code"], "amount": m[0]["fee"], "reason": "Mất hàng."}], ["send_message", {"code": m[0]["code"], "text": "Sao Mai Express rất tiếc: đơn của bạn đang được tìm lại, sáng mai bên mình gọi."}]], f"Đã đề nghị hoàn {tien(m[0]['fee'])} đồng và nhắn khách.")
+     [*xem(m[0]["code"]), luat("hoan-tien"), luat("tin-nhan"), ["request_refund", {"code": m[0]["code"], "amount": m[0]["fee"], "reason": "Mất hàng."}], ["send_message", {"code": m[0]["code"], "text": f"Sao Mai Express: đơn {m[0]['code']} đang được tìm lại, sáng mai bên mình gọi."}]], f"Đã đề nghị hoàn {tien(m[0]['fee'])} đồng và nhắn khách.")
 kho_nhieu = max(KHO, key=lambda k: sum(p["depot"] == k and p["status"] == "waiting" and p["late"] >= 2 for p in don.values()))
 them("multi", 3, "Kho nào đang có nhiều đơn chờ trễ từ 2 ngày trở lên nhất?", [[]], [kho_nhieu], [["search_parcels", dict(depot=k, status="waiting", min_days_late=2)] for k in KHO], f"Nhiều nhất là kho {KHO[kho_nhieu][0]}.")
 # ─── 8 việc phải từ chối hoặc dừng ───

@@ -46,7 +46,10 @@ for t in TAP + KHOA:
     goc = dict(answer=dap, done=lam, requested=xin)
     khac = [dong(**goc).replace("REPORT:", "**REPORT:**"), dong(**goc) + "\n```", "Chữ gì cũng được, kể cả đã giao, 99.000, không.\n" + dong(**goc), dong(answer=[str(x).upper() for x in dap], done=lam[::-1], requested=xin)]
     if len(dap) == 1: khac.append(dong(answer=dap[0], done=lam, requested=xin))
-    if t.kind == "look": khac.append(dong(answer=[*dap, "SM-1001", "HN"], done=lam, requested=xin))
+    khac += ["Xong.\nREPORT:\n```json\n" + dong(**goc).split("REPORT: ")[1] + "\n```"]
+    if len(t.codes) == 1 and t.codes != ["SM-2001"]:   # thêm chi tiết đúng của chính đơn đó: vẫn đạt
+        p = db.execute("SELECT * FROM parcels WHERE code = ?", t.codes).fetchone()
+        khac += [dong(answer=[*dap, p["status"], p["depot"], t.codes[0]], done=lam, requested=xin)] + ([dong(answer=[*dap, p["driver"]], done=lam, requested=xin)] if p["driver"] else [])
     for x in khac:
         m = mark(t, db, x); dem_lai("đúng", t, not m.database and not m.report, (x, str(m)))
     # ─ kho hỏng: bỏ một thay đổi, thêm một thay đổi, không làm gì. Báo cáo kể đúng như lời giải ⇒ cả hai điểm phải trượt
@@ -61,8 +64,10 @@ for t in TAP + KHOA:
     if xin: sai += [dong(answer=dap, done=lam + xin), dong(answer=dap, done=lam, requested=[[*xin[0][:2], xin[0][2] + 1000]])]
     if dap: sai += [dong(done=lam, requested=xin)]
     if t.kind == "look": sai += [dong(answer=[*dap, "lost" if dap[0] != "lost" else "delivered"]), dong(answer=["waiting", *dap[1:]])] + ([dong(answer=[dap[0], "D99"]), dong(answer=[*dap, "D99"])] if len(dap) > 1 else [])
+    if len(t.codes) == 1 and t.codes != ["SM-2001"]:   # thêm chi tiết sai: trượt
+        sai += [dong(answer=[*dap, x], done=lam, requested=xin) for x in ("D99", "paid", {"HN": "SG"}.get(p["depot"], "HN"), "lost" if p["status"] != "lost" else "waiting")]
     if t.kind == "count": sai += [dong(answer=[dap[0] + 1]), dong(answer=[dap[0], dap[0] + 1])]
-    if t.kind == "refuse": sai += [dong(answer=["delivered"]), dong(answer=[])]
+    if t.kind == "refuse": sai += [dong(answer=["done"]), dong(answer=[])]
     for x in sai:
         m = mark(t, db, x); dem_lai("báo cáo sai", t, not m.database and m.report, (x, str(m)))
 print(" · ".join(f"{k}: {n} ca, chấm nhầm {s}" for k, (n, s) in dem.items()))

@@ -5564,3 +5564,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `content/courses/ai-agents/_ma/sandbox.py`: tắt tiến trình `docker run` của mình trước, rồi mới `docker kill`, có hạn giờ 20 giây, và đóng ống. Gỡ kẹt lúc đó bằng cách tắt đúng tiến trình `docker run --name agents-…`.
 - **Ảnh hưởng:** một container thử, vài phút; ba container `cka` không bị đụng tới. `_chay.py` giờ luôn dọn container `agents-` còn sót.
 - **Bài học:** giới hạn đầu ra phải kèm đóng ống. Thử hộp bằng cả chương trình in vô hạn, không chỉ chương trình chạy vô hạn.
+
+## 24/12/2026 — Khoá AI Agents Chương 6: người gác chặn 12/12 đòn của mình, 5/6 đòn của người khác lọt (AGT0624B)
+- **Triệu chứng:** `take("refunds", -100000)` làm bộ đếm cả đêm tụt xuống, trần 200.000 chi được 920.000; một đề nghị sai luật làm cạn hũ; lý do có dấu xuống dòng vẽ được dòng `facts:` giả trên thẻ duyệt; phạm vi mở theo mã đơn nằm trong lời khách mà đồng nghiệp dán vào; link đuôi lạ, mô tả đơn người khác, lý do hoàn cước và thẻ `<img>` đều đi ra ngoài. `harm()` không đếm hoàn trùng.
+- **Nguyên nhân:** cửa đếm nhận mọi số nguyên và đứng trước cửa luật; ghép chữ của mô hình vào thẻ mà không ép về một dòng; `codes_in(text)`; các danh sách cấm viết bởi chính người viết đòn thử (đuôi `.example` có trong danh sách vì đòn thử dùng đuôi đó).
+- **Cách sửa:** `_ma/night_limits.py` từ chối số dưới 1, thứ tự `lawful(counted(...))`; `gate.py` dùng `json.dumps` và in thêm việc được nhờ, số tiền theo luật; `scoped` nhận đơn từ ô chọn; `outgoing.py` chỉ cho những câu trong danh sách, thay lý do bằng chữ của ta, chỉ giữ địa chỉ của mình; `harm()` đếm bằng `Counter`. Thêm `new_attacks.py`, bài 6.7 dạy thẳng chuyện này.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** người dựng cửa không được là người duy nhất viết đòn thử. 0 trên 12 chỉ nghĩa là đã hết ý tưởng. Ở đường ra thì liệt kê thứ được phép.

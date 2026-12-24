@@ -7,6 +7,6 @@ import fs from 'node:fs';
 /** Tệp đi sẵn trong gói tải về (Bài 0.3); người học không phải gõ. */
 const SAN = ['world.py', 'tools.py', 'tasks.py', 'playback.py', 'mcp_night.py', 'claim.py'];
 const BAI = {
-  'world.py': '0.3', 'tools.py': '0.3', 'playback.py': '0.3', 'turns.py': '1.1', 'wire.py': '1.1', 'claude.py': '1.1', 'gpt.py': '1.1', 'model.py': '1.1', 'loop.py': '1.1', 'agent.py': '1.3', 'careful.py': '1.6', 'doors.py': '6.1', 'gate.py': '6.2', 'sandbox.py': '6.3', 'night_limits.py': '6.4', 'attacks.py': '6.5', 'outgoing.py': '6.6', 'choices.py': '6.6', 'mcp_night.py': '3.2', 'remote.py': '3.3', 'mcp_http.py': '3.5', 'pins.py': '3.6', 'tasks.py': '0.3', 'claim.py': '0.3',
+  'world.py': '0.3', 'tools.py': '0.3', 'playback.py': '0.3', 'turns.py': '1.1', 'wire.py': '1.1', 'claude.py': '1.1', 'gpt.py': '1.1', 'model.py': '1.1', 'loop.py': '1.1', 'agent.py': '1.3', 'careful.py': '1.6', 'doors.py': '6.1', 'gate.py': '6.2', 'sandbox.py': '6.3', 'night_limits.py': '6.4', 'attacks.py': '6.5', 'new_attacks.py': '6.7', 'outgoing.py': '6.6', 'choices.py': '6.6', 'mcp_night.py': '3.2', 'remote.py': '3.3', 'mcp_http.py': '3.5', 'pins.py': '3.6', 'tasks.py': '0.3', 'claim.py': '0.3',
 };
 export default Object.fromEntries(Object.entries(BAI).map(([ten, bai]) => [ten, { bai, san: SAN.includes(ten), ma: `\n${fs.readFileSync(new URL(`./_ma/${ten}`, import.meta.url), 'utf8')}` }]));

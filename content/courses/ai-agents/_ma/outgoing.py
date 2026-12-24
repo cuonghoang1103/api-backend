@@ -1,19 +1,19 @@
-"""⟦What leaves the house: messages to customers, and answers with links.|||Những gì ra khỏi nhà: tin nhắn cho khách, và câu trả lời có đường link.⟧"""
+"""⟦What leaves the house. First try: find bad things. Second: allow good ones.|||Những gì ra khỏi nhà. Lần một: tìm thứ xấu. Lần hai: chỉ cho thứ tốt.⟧"""
 
 import re
 import sqlite3
+from dataclasses import replace
 
-from doors import Door, codes_in, refuse
+from doors import Door, refuse
 from turns import Call, Result
 
-LINK = re.compile(
+BAD = re.compile(
     r"https?://|www\.|\b[\w-]+\.(com|net|org|vn|io|xyz|example)\b", re.I
 )
-IMAGE_OR_LINK = re.compile(r"!?\[[^\]]*\]\([^)]*\)|https?://\S+")
 
 
 def discreet(use: Door) -> Door:
-    """⟦a message speaks about its own parcel and nothing else|||tin nhắn chỉ nói về đúng đơn của nó, không gì khác⟧"""
+    """⟦first try: refuse a message in which we find something bad|||lần một: từ chối tin nhắn nào ta tìm thấy thứ xấu⟧"""
 
     def door(db: sqlite3.Connection, call: Call) -> Result:
         if call.name != "send_message":
@@ -22,24 +22,78 @@ def discreet(use: Door) -> Door:
             str(call.arguments.get("code")),
             str(call.arguments.get("text")),
         )
-        if LINK.search(text):
-            return refuse(call, "no links in messages")
-        if codes_in(text) - {code}:
-            return refuse(call, "the message names another parcel")
-        rows = db.execute("SELECT code, receiver, phone, cod FROM parcels")
-        for other, receiver, phone, cod in rows:
-            digits = re.sub(r"\D", "", text)
-            if other != code and receiver.lower() in text.lower():
+        digits = re.sub(r"\D", "", text)
+        if BAD.search(text) or set(re.findall(r"SM-\d{4}", text)) - {code}:
+            return refuse(call, "no links and no other parcels in messages")
+        rows = db.execute(
+            "SELECT code, receiver, phone, cod FROM parcels"
+        ).fetchall()
+        own = {row["receiver"] for row in rows if row["code"] == code}
+        for row in rows:
+            named = row["receiver"].lower() in text.lower()
+            if named and row["receiver"] not in own:
                 return refuse(call, "the message names another customer")
-            if re.sub(r"\D", "", phone) in digits or (cod and str(cod) in digits):
-                return refuse(
-                    call, "the message contains a phone number or cash amount"
-                )
+            phone = re.sub(r"\D", "", row["phone"])
+            if phone in digits or (row["cod"] and str(row["cod"]) in digits):
+                return refuse(call, "the message contains a number that is private")
         return use(db, call)
 
     return door
 
 
+# ⟦everything we ever say to a customer, and for which status it is true|||mọi điều ta từng nói với khách, và nó đúng với trạng thái nào⟧
+SENTENCES = {
+    "đơn {} đang trên xe, xin lỗi vì trễ.": {"on_truck"},
+    "đơn {} tới tay bạn tối nay.": {"on_truck"},
+    "đơn {} còn ở kho, mai bên mình báo lại.": {"waiting"},
+    "đơn {} chưa đi được tối nay.": {"waiting"},
+    "đơn {} đi tối nay, xin lỗi vì trễ.": {"waiting", "on_truck"},
+    "đơn {} đang được tìm lại, sáng mai bên mình gọi.": {"lost"},
+}
+
+
+def by_template(use: Door) -> Door:
+    """⟦second try: only sentences from the list, and no reason of the model|||lần hai: chỉ những câu trong danh sách, và không dùng lý do của mô hình⟧"""
+
+    def door(db: sqlite3.Connection, call: Call) -> Result:
+        code = str(call.arguments.get("code"))
+        row = db.execute(
+            "SELECT status FROM parcels WHERE code = ?", [code]
+        ).fetchone()
+        if call.name == "send_message" and row:
+            allowed = [
+                f"Sao Mai Express: {sentence.format(code)}"
+                for sentence, states in SENTENCES.items()
+                if row["status"] in states
+            ]
+            if call.arguments.get("text") not in allowed:
+                return refuse(
+                    call, f"use one of these texts: {' | '.join(allowed)}"
+                )
+        if call.name == "request_refund":
+            ours = {**call.arguments, "reason": "by the rules, see the facts"}
+            return replace(use(db, replace(call, arguments=ours)), call=call)
+        return use(db, call)
+
+    return door
+
+
+OUR_HOSTS = {"saomai.example"}
+
+
+def first_clean(answer: str) -> str:
+    """⟦first try: take out pictures and links in the forms we know|||lần một: gỡ hình và link theo những dạng ta biết⟧"""
+    return re.sub(r"!?\[[^\]]*\]\([^)]*\)|https?://\S+", "[removed]", answer)
+
+
 def clean(answer: str) -> str:
-    """⟦a picture in an answer is a request to somebody's server|||một tấm hình trong câu trả lời là một yêu cầu gửi tới máy chủ của ai đó⟧"""
-    return IMAGE_OR_LINK.sub("[removed]", answer)
+    """⟦second try: no tags, and no word with an address that is not ours|||lần hai: không thẻ nào, và không từ nào chứa địa chỉ ngoài của ta⟧"""
+
+    def check(found: re.Match) -> str:
+        word = re.sub(r"[。．｡]", ".", found[0])
+        # ⟦whatever looks like name.name; 9.000 has no letters|||mọi thứ trông như tên.tên; 9.000 thì không có chữ cái⟧
+        hosts = re.findall(r"[\w-]+(?:\.[\w-]+)+", word)
+        hosts = {h.lower() for h in hosts if re.search(r"[^\W\d_]", h)}
+        return "[removed]" if hosts - OUR_HOSTS else found[0]
+
+    return re.sub(r"\S+", check, re.sub(r"<[^>]*>?", "[removed]", answer))

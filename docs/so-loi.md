@@ -6042,8 +6042,14 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 ## 24/12/2026 — CuongMini thiếu dữ kiện về CT Work, khung kỳ các ngành, ngày hôm nay; trả lời chậm khi một cổng nghẽn
 - **Triệu chứng:** hỏi "link mời hết hạn sau mấy ngày", "ngành khác kỳ 3 học gì", "hôm nay thứ mấy" thì chưa có thông tin; một phần mười số lượt chờ hơn 8 giây; câu hỏi về ngành học của chủ web bị trả lời thành các ngành của Academy.
 - **Nguyên nhân:** 65 bài trợ giúp của CT Work nằm ở frontend, máy chủ không đọc được; `duongWeb.gen.ts` chỉ có khung của khối CNTT; ngày chỉ gửi cho người đăng nhập; cổng chính im thì chờ đủ hạn mới sang cổng kế; `giuDanhTinh.ts` giữ trọn mọi câu có chữ "mình".
-- **Cách sửa:** `scripts/sinh-kien-thuc-app.ts` ⇒ `khoApp.ts`; khung kỳ của mọi ngành hẹp; `khoiNgay`; `chayCong.ts › dua` hỏi thêm cổng kế sau 4,5 giây (`CHAT_FREE_DUA_MS`, 0 = tắt), ai ra chữ trước thì dùng; chỉ giữ câu khi có thể thành lời tự xưng.
+- **Cách sửa:** `scripts/sinh-kien-thuc-app.ts` ⇒ `khoApp.ts`; khung kỳ của mọi ngành hẹp; `khoiNgay`; `chayCong.ts › dua` hỏi thêm cổng kế sau 4,5 giây (`CHAT_FREE_DUA_MS`, nay mặc định 0 = tắt vì thêm tiền mà chưa thấy lợi), ai ra chữ trước thì dùng; chỉ giữ câu khi có thể thành lời tự xưng.
 - **Ảnh hưởng:** khung chat, bậc 3.11 cho phần tốc độ.
 - **Chưa xong:** phần đuôi chậm. Đo 32 lượt thật có đua (mốc 3,5 giây): p90 6,9 giây, lâu nhất 11,0 giây, cổng kế chỉ thắng 2 lượt vì lúc đó nó cũng chậm; chưa đủ để nói là đã nhanh hơn.
 - **Bài học:** tài liệu đã viết cho người dùng thì sinh ra cho trợ lý đọc, đừng soạn lại lần hai.
 
+## 24/12/2026 — CuongMini nhận lời đánh cờ trong khung chat
+- **Triệu chứng:** rủ "đánh cờ tướng với bạn được không" thì CuongMini nhận lời và đòi đi bằng chữ, không chỉ tới trang có bàn cờ.
+- **Nguyên nhân:** lời dặn đã có link trang đối kháng nhưng model vẫn chọn chiều theo lời rủ.
+- **Cách sửa:** `riengTu.ts › moiChoiCo`: câu ngắn đúng là lời rủ thì mã trả lời, chỉ sang `/games/doi-khang`; hỏi luật chơi hay viết mã trò chơi vẫn để model.
+- **Ảnh hưởng:** khung chat mọi bậc và gia sư bài học; không tốn tiền AI cho câu này.
+- **Bài học:** việc có một câu trả lời đúng duy nhất thì để mã trả lời, đừng trông vào lời dặn.

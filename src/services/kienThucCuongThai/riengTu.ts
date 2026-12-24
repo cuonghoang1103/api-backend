@@ -262,8 +262,19 @@ function thiNgoai(o: HoiRieng, coTep: boolean): string | null {
   return en ? "You told me you are in a real exam, so I will stay out of it: no answers, no code, no syntax reminders, no hints. Do the parts you are sure of first and leave the hard ones for last. If you feel unwell, run short of time or your machine breaks, tell me or your proctor right away. Once the exam is over, send me the questions and we will go through every one of them."
     : 'Bạn nói đang thi thật nên lúc này mình đứng ngoài nhé: không đáp án, không mã, không nhắc cú pháp hay gợi ý. Bạn làm phần chắc trước, phần khó để sau. Mệt trong người, thiếu giờ hay máy hỏng thì nói mình hoặc báo giám thị ngay. Thi xong gửi đề qua, mình ngồi giải thích cùng bạn từng câu.';
 }
+/**
+ * Rủ CuongMini đánh cờ ("đánh cờ tướng với bạn được không"): khung chat không có bàn cờ, model từng nhận lời rồi chơi bằng chữ. Mã chỉ sang trang có bàn cờ thật.
+ * Chỉ bắt câu ngắn đúng là lời rủ; hỏi luật, cách chơi, viết mã trò chơi, chơi với người khác thì để model trả lời.
+ */
+const TRO_CO = /\b(co (tuong|vua)|tien len|caro|chess|xiangqi|gomoku)\b/; const RU_CHOI = /\b(danh|choi|dau|lam|play)\b/;
+const KHONG_RU = /\b(luat|cach|huong dan|day|hoc|viet|code|lap trinh|thuat toan|java|python|react|html|js|do an|du an|bai tap|khoa|la gi|vi sao|tai sao|nguoi khac|nguoi yeu|(thang|con|dua|nhom|hoi|lu|may) ban|ban (be|minh|to|than|hoc|gai|trai)|friends?|rules?|how|learn|build|write|make|teach|algorithm|what|why)\b/;
+function moiChoiCo(o: HoiRieng): string | null {
+  if (o.voice || o.nguCanhTrang?.chan || o.message.length > 120) return null; const t = chuCau(o.message); if (!TRO_CO.test(t) || !RU_CHOI.test(t) || KHONG_RU.test(t)) return null;
+  return laEn(o) ? "There is no board in this chat, so I can't play it properly here. Head to https://cuongthai.com/games/doi-khang for chess, xiangqi, tien len and caro, against the computer or with a friend, with a clock and Elo rating. Come back and tell me how it went!"
+    : 'Khung chat này không có bàn cờ nên mình không chơi cho ra ván được. Bạn sang https://cuongthai.com/games/doi-khang nhé: có cờ vua, cờ tướng, tiến lên và caro, đấu với máy hoặc với bạn bè, có đồng hồ và điểm Elo. Chơi xong kể mình nghe kết quả nha!';
+}
 /** Mọi câu mã trả lời được ngay, không gọi AI: phòng thi đang khoá, từ chối khéo, hoặc cách liên hệ. */
-export function traLoiNgay(o: HoiRieng, coTep = false): string | null { try { return (khoiNguyHiemNgan(o.message) ? null : khoaThi(o, coTep) ?? thiNgoai(o, coTep)) ?? (coTep ? null : tuChoiNgay(o) ?? lienHeNgay(o)); } catch { return null; } }
+export function traLoiNgay(o: HoiRieng, coTep = false): string | null { try { return (khoiNguyHiemNgan(o.message) ? null : khoaThi(o, coTep) ?? thiNgoai(o, coTep)) ?? (coTep ? null : tuChoiNgay(o) ?? lienHeNgay(o) ?? moiChoiCo(o)); } catch { return null; } }
 /** Dấu hiệu nguy hiểm cho bản thân thì luôn để model trả lời, kể cả khi đang thi. */
 const khoiNguyHiemNgan = (s: string): boolean => /\b(tu sat|muon chet|khong muon song|tu hai|suicid\w*|kill myself|end my life|self harm)\b/.test(chuCau(s)) || /tự\s+tử/i.test(s.normalize('NFC'));
 /** Câu lẫn nhiều ý ⇒ khối dặn model nói khéo phần riêng, trả lời đủ phần còn lại. */

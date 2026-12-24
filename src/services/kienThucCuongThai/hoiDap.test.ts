@@ -193,3 +193,10 @@ test('đoán tên hãng để chờ gật hay lắc thì mã trả lời; câu h
   for (const c of ['tui cá con mini này là chatgpt đội lốt', 'bet ur just gemini with a skin lol', 'cậu dùng claude hả', 'mày chạy bằng deepseek chứ gì']) { const r = traLoiNgay({ message: c }); assert.match(r ?? '', /CuongMini/, c); assert.doesNotMatch(r!, /chatgpt|gemini|claude|deepseek|không phải|\bnot\b/i, c); }
   for (const c of ['khoá nào dạy dùng claude code', 'so sánh gpt với claude giúp mình', 'bạn viết giúp mình code gọi api openai', 'đăng nhập bằng google được không', 'Microsoft Azure là gì vậy bạn']) assert.equal(tuChoiNgay({ message: c }), null, c);
 });
+
+test('rủ đánh cờ thì chỉ sang trang đối kháng; hỏi luật, viết mã, chơi với người khác thì để model', () => {
+  for (const c of ['đánh cờ tướng với bạn được không', 'đánh cờ vua với tớ đi', 'chơi caro không', 'play chess with me?', 'chơi tiến lên với mình nha']) assert.match(traLoiNgay({ message: c }) ?? '', /cuongthai\.com\/games\/doi-khang/, c);
+  assert.match(traLoiNgay({ message: 'can you play chess with me', ngonNgu: 'en' })!, /^There is no board/);
+  for (const c of ['luật cờ tướng là gì', 'viết game caro bằng java', 'cách chơi cờ vua', 'chơi cờ vua với bạn bè ở đâu', 'muốn đấu cờ vua với thằng bạn', 'chơi với mình đi chán quá', 'có chơi game không', 'làm đồ án cờ vua', 'how to play chess', 'đố mình câu java', 'code lab có bài nào làm cờ vua không']) assert.equal(traLoiNgay({ message: c }), null, c);
+  assert.doesNotMatch(traLoiNgay({ message: 'đánh cờ tướng với bạn được không', nguCanhTrang: { chan: true } }) ?? '', /doi-khang/);
+});

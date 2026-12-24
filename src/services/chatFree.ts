@@ -13,8 +13,8 @@ import { modelTuGoi, suyLuanCho } from './llm/gateway.js';
 import { logger } from '../utils/logger.js';
 import { chayChuoi, type Diem, type DungThat, type TinChat } from './cuongMini/chayCong.js';
 
-/** Cổng chính im quá chừng này thì hỏi thêm cổng kế, ai ra chữ trước thì dùng. `CHAT_FREE_DUA_MS=0` ⇒ tắt. */
-export const duaSauMs = (): number => { const n = Number(process.env.CHAT_FREE_DUA_MS ?? 4500); return Number.isFinite(n) && n > 0 ? n : 0; };
+/** Cổng chính im quá chừng này thì hỏi thêm cổng kế, ai ra chữ trước thì dùng. MẶC ĐỊNH TẮT: đo 32 lượt chỉ thắng 2 mà tốn thêm một lần gọi. Bật: `CHAT_FREE_DUA_MS=4500`. */
+export const duaSauMs = (): number => { const n = Number(process.env.CHAT_FREE_DUA_MS || 0); return Number.isFinite(n) && n > 0 ? n : 0; };
 export const choChuDauMs = (): number => Number(process.env.CHAT_FREE_CHO_CHU_MS) || 15_000;
 
 /** Haiku có ở cả hai cổng: modelapi hay báo quá nhanh (429) cho cả nhóm Claude khi dồn câu, lúc đó gwai trả lời bằng đúng model ấy. Rồi mới tới GPT. */

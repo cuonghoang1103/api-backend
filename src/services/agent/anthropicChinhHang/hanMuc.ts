@@ -166,7 +166,7 @@ export async function xemHanMucChinhHang(userId: number, hang: HangChinhHang, lu
 const usd = (n: number) => `${n.toLocaleString('en-US', { maximumFractionDigits: 2 })} $`;
 
 export function loiHetHanMucChinhHang(h: HanMucChinhHang): string {
-  const ten = h.hang === 'free' ? 'CuongMini Free' : 'model Claude chính hãng';
+  const ten = h.hang === 'free' ? 'CuongMini Free' : 'CuongMini Pro 2, Max và Fable Max';
   const ngay = h.tranNgay !== null && h.daDungNgay >= h.tranNgay;
   return ngay
     ? `Bạn đã dùng hết hạn mức ${ten} hôm nay (${usd(h.daDungNgay)}/${usd(h.tranNgay!)}). Hạn mức làm mới lúc 0 giờ (giờ Việt Nam).`

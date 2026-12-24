@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Kiểm Code Lab trên bản ĐANG CHẠY (24/12/2026): Google đọc được đề, địa chỉ bịa trả 404, không lộ lời giải; kèm Academy + chân trang. CHỈ ĐỌC, giãn cách
+ * Kiểm Code Lab trên bản ĐANG CHẠY (24/12/2026): Google đọc được đề, địa chỉ bịa trả 404 ở MỌI loại trang chi tiết (WEB-59), không lộ lời giải; kèm Academy + chân trang. CHỈ ĐỌC, giãn cách
  * 2,6 giây mỗi yêu cầu, thoát mã 1 nếu có điều hỏng.
  *
  *   node scripts/kiem-codelab-seo.mjs                          # https://cuongthai.com
@@ -25,7 +25,7 @@ const api = async (d) => { const r = await lay(`/api/v1/code-lab/${d}`); try { r
 const boKhoi = (h) => h.replace(/<(script|style|header|footer|nav|head|template)\b[\s\S]*?<\/\1>/gi, ' ');
 const goi = (s) => String(s ?? '').replace(/&nbsp;|&#160;/g, ' ').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const chu = (h) => goi(h.replace(/<!--[\s\S]*?-->/g, '').replace(/<\/?[a-z][^>]*>/gi, ' '));
-/** Mọi thẻ robots: trang 404 của Next có cả `noindex` lẫn `index, follow` thừa từ layout gốc — Google theo thẻ chặt nhất. */
+/** Mọi thẻ robots, nối bằng " | " để thấy khi có hơn một thẻ. */
 const robots = (h) => [...h.matchAll(/<meta name="robots" content="([^"]*)"/g)].map((m) => m[1]).join(' | ');
 /** Chữ thấy được khi TẮT JavaScript: bỏ phần React gửi sau trong <div hidden id="S:…"> (chỉ hiện khi có JS). */
 const khongJs = (h) => { const i = h.search(/<div hidden id="S:/); return i < 0 ? h : h.slice(0, i); };
@@ -64,9 +64,18 @@ async function kiemBai(mon, slug, doanDe) {
 
 console.log(`Kiểm ${B}`);
 console.log('\nĐịa chỉ không tồn tại');
-for (const d of ['/code-lab/python/khong-co-that-123', '/code-lab/mon-khong-co-that', '/code-lab/mon-khong-co-that/bai-khong-co']) {
+const X = 'khong-co-that-xyz';
+const BIA = [
+  '/code-lab/python/khong-co-that-123', '/code-lab/mon-khong-co-that', '/code-lab/mon-khong-co-that/bai-khong-co', '/code-lab/su-co/99999999',
+  `/roadmap/${X}`, `/projects/${X}`, `/language/${X}`, `/language/${X}/vocab`, `/language/en/podcast/${X}`, `/language/en/so-chuyen-nganh/${X}`,
+  `/tu-dien-lenh/${X}`, `/tu-dien-lenh/nhom/${X}`, `/games/${X}`, `/tech-trends/${X}`, `/blog/${X}`, `/voice/${X}`, `/exp-hub/${X}`, `/kham-pha/${X}`, `/maker-lab/${X}`,
+  `/repos/${X}`, '/repos/00000000-0000-4000-8000-000000000000', `/repos/tag/${X}`, '/forum/99999999', `/forum/${X}`, `/shop/${X}`, `/books/${X}`, `/exam/${X}`,
+  `/courses/${X}`, `/courses/${X}/learn`, `/courses/${X}/gop-y`, `/academy/courses/${X}`, `/courses/postgresql/giao-trinh/${X}`, `/vi/courses/postgresql/giao-trinh/${X}`,
+  `/ai-templates/${X}`, `/ai-templates/agents/${X}/${X}`, `/about/quy-trinh/${X}`, `/about/studio/case/${X}`, `/users/${X}`, `/music/${X}`, `/${X}`,
+];
+for (const d of BIA) {
   const { ma, than } = await lay(d);
-  bao(ma === 404, `${d} trả 404`, String(ma)); bao(/noindex/.test(robots(than)), `${d} có noindex`, robots(than));
+  bao(ma === 404 && robots(than) === 'noindex', `${d} trả 404, đúng một thẻ noindex`, `${ma}, ${robots(than) || 'không có thẻ robots'}`);
 }
 const sai = await lay('/code-lab/python/anagram-checker-using-pointer-arithmetic?ref=/x');
 bao(sai.ma === 308 && sai.noi.includes('/code-lab/c/anagram-checker-using-pointer-arithmetic'), 'bài có thật mà sai môn ⇒ 308 về đúng môn', `${sai.ma} ${sai.noi}`);
@@ -89,6 +98,15 @@ for (const d of ['/academy', '/academy/so-do-mon-hoc', '/academy/so-do-mon-hoc?f
   const { ma, than } = await lay(d); const n = new Set([...than.matchAll(/href="\/courses\/([^"/]+)"/g)].map((m) => m[1])).size;
   console.log(`\n${d} — ${ma}, ${chu(boKhoi(than)).length} ký tự, link tới ${n} môn`);
   bao(ma === 200 && /<h1[\s>]/.test(than), 'có h1'); bao(chu(boKhoi(than)).length > 2000, 'có chữ'); bao(n > 300, 'có link tới các môn');
+}
+
+// Chiều ngược lại: mỗi loại trang lấy một địa chỉ CÓ THẬT từ sitemap ⇒ vẫn 200, không noindex.
+console.log('\nTrang có thật vẫn mở được'); const locTho = (x) => [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https:\/\/[^/]+/, ''));
+const coThat = locTho((await lay('/sitemap-trang.xml')).than);
+const nhomTrang = Map.groupBy(coThat.filter((u) => /^\/[^/]+\/[^/]+/.test(u)), (u) => u.split('/').slice(1, -1).join('/').replace(/^(ai-templates|code-lab|courses|language)\/.*/, '$1/…'));
+for (const [n, ds] of [...nhomTrang, ['them', []]]) for (const u of n === 'them' ? ['/language/en', '/language/ja', '/language/zh', '/exam/SWT301', '/books/01-react-from-zero-to-production', '/roadmap/sinh-vien-se', '/courses/docker/learn'] : [ds[Math.floor(Math.random() * ds.length)]]) {
+  const { ma, than } = await lay(u); const chi = u.endsWith('/learn') ? 'noindex, follow' : 'index, follow';
+  bao(ma === 200 && robots(than) === chi, `${u} (${n}) trả 200`, `${ma}, ${robots(than)}`);
 }
 
 console.log('\nChân trang'); const tr = await lay('/courses/docker');

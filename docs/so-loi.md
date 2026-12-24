@@ -12,6 +12,13 @@
 - **Ảnh hưởng:** ba khoá ngoại ngữ, lần mở đầu tiên trong ngày.
 - **Bài học:** thứ vẽ phủ cả trang phải biết khi nào có hộp thoại che kín; chữ Nhật, Trung cỡ lớn phải tự chọn chỗ xuống dòng.
 
+### 24/12/2026 — Web — địa chỉ chi tiết không tồn tại vẫn trả 200, trang 404 có hai thẻ robots ngược nhau (WEB-59)
+- **Triệu chứng:** thêm `khong-co-that-xyz` vào /roadmap, /projects, /language, /games, /blog, /repos, /voice… vẫn nhận 200, nhiều trang còn `index, follow`. Trang 404 thật có cả `noindex` lẫn `index, follow`.
+- **Nguyên nhân:** `app/loading.tsx` bọc mọi trang trong Suspense nên mã 200 đã gửi trước khi trang gọi `notFound()`; lần trước mới sửa cho khoá học và Code Lab. Thẻ thứ hai là `robots` của layout gốc, trang `not-found.tsx` thừa kế.
+- **Cách sửa:** một bảng `frontend/src/lib/trangTonTai.ts` để middleware hỏi backend trước khi vẽ (24 dòng luật); `robots: null` ở `not-found.tsx`. Bảy trang trước đây coi "máy chủ lỗi" là "không có" nay phân biệt hai việc.
+- **Ảnh hưởng:** chỉ mã trả về cho địa chỉ sai. Máy chủ dữ liệu lỗi, chậm hoặc 429 thì không bao giờ thành 404.
+- **Bài học:** `trangTonTai.test.ts` quét thư mục `app/`: thêm trang động công khai mà chưa khai trong bảng hoặc danh sách miễn thì test đỏ. Kiểm trên web thật: `node scripts/kiem-codelab-seo.mjs`.
+
 ### 24/12/2026 — Cài đặt — tắt "Hiện trợ lý ở góc màn hình" xong tải lại thì bật lại (WEB-58)
 - **Triệu chứng:** máy chủ trả 200, nhưng tải lại trang là công tắc về Bật và CuongMini hiện ra.
 - **Nguyên nhân:** `preferencesStore.ts › partialize` ghi mọi mục xuống trình duyệt trừ `hienTroLy`. Nạp lại thì nó về mặc định Bật, còn mốc giờ trên máy bằng mốc máy chủ nên web không kéo giá trị đã lưu về.
@@ -5642,3 +5649,31 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm ghi chú hai ngôn ngữ ở mục JDK của hai môn; video cài công cụ của hai môn có thêm đoạn riêng `cc-jdk8`: cài JDK 8 cạnh bản 21, đổi Java Platform của dự án, gõ thử `var` để thấy gạch đỏ.
 - **Ảnh hưởng:** hai môn đó, từ khi khối công cụ lên web (23/12/2026).
 - **Bài học:** danh sách công cụ của một môn phải đối chiếu với bài cài đặt của chính môn đó, nhất là phiên bản dùng trong phòng thi.
+
+## 24/12/2026 — Cổng gwai hết tiền hoặc trả 403 thì có chỗ người dùng nhận thẳng lỗi (GWAIHONG2412)
+- **Triệu chứng:** chưa có ai báo; lộ ra khi cho cổng giả hỏng đủ 14 kiểu rồi chạy từng tính năng. Phòng lab báo lỗi khi cổng trả 402, 403, 429, 5xx. AI Code Pro 2 và Max dừng ở lỗi 401, 403, 404. Cổng trả HTTP 200 kèm câu "Insufficient balance…" thì câu đó hiện ra như câu trả lời ở khung chat, gia sư và AI Code.
+- **Nguyên nhân:** `llm/gateway.ts › endpointFor` giữ phòng lab và gia sư phòng thi ở cổng đang hỏng (viết từ hồi modelapi chưa có model dùng được); `agent/turn.ts` coi 401/403/404 là lỗi của câu hỏi; chỉ CT Work, chấm thi và lồng tiếng nhận ra câu báo lỗi. Hết giờ thì `interview/llm/index.ts` thử lại đúng cổng đang treo nên chờ gấp đôi. Nút Tắt gwai của quản trị không có tác dụng khi máy chủ có khoá.
+- **Cách sửa:** `llm/cauLoiCong.ts` nhận ra câu báo lỗi và lỗi hết tiền ở một chỗ cho mọi đường; mọi việc lùi sang modelapi trong cùng lượt; hết tiền hoặc khoá hỏng thì nghỉ 10 phút thay vì 1; gãy giữa câu thì giữ phần đã hiện. Trang quản trị có bảng cổng nào vừa trả lời từng việc và lý do lần nghỉ gần nhất (`llm/soPhucVu.ts`).
+- **Ảnh hưởng:** không có số liệu cho các lượt trước đây vì log cũ không tách được. Test `llm/gwaiHong.test.ts` giữ lại đủ các kiểu hỏng.
+- **Bài học:** ngoại lệ "việc này không được lùi" phải ghi điều kiện hết hiệu lực. Đường lùi phải thử bằng cổng hỏng thật nhiều kiểu, không chỉ 500.
+
+## 24/12/2026 — Thẻ khoá học dưới câu trả lời của CuongMini hiện "Web Programming Foundations|||Nền tảng Lập trình Web" (WEB-62)
+- **Triệu chứng:** hỏi khoá nào nên học trước, thẻ khoá ở khung nhỏ và /chat ghi cả hai thứ tiếng cách nhau bằng "|||".
+- **Nguyên nhân:** `frontend/src/components/cuongmini/NoiRieng.tsx` lấy thẳng `title` của `GET /courses`. Rà ra thêm: danh sách khoá trong lời dặn (`kienThucCuongThai/index.ts`), tên khoá và tên bài của gia sư (`courseTutor.service.ts`), kế hoạch học (`hocTap/keHoachAI.ts`), đoạn RAG và tiêu đề trang gửi lên đều đưa nguyên chuỗi, nên model có thể chép lại dấu đó vào câu trả lời.
+- **Cách sửa:** tách theo ngôn ngữ ở từng chỗ; `utils/songNgu.ts › boDauGachDung` cho chữ tự do; phía trình duyệt lọc thêm một lớp trong `lienKetTraLoi.ts`, nên cuộc trò chuyện cũ cũng hết dấu. App máy tính dùng chung máy chủ nên câu chữ cũng sạch.
+- **Ảnh hưởng:** các khoá có tên khác nhau giữa hai thứ tiếng, từ khi có thẻ khoá.
+- **Bài học:** tên trong CSDL là dữ liệu hai thứ tiếng. Test giữ: đưa dữ liệu "EN|||VI" vào mọi nguồn rồi soát cả lời dặn, không soát từng hàm.
+
+## 24/12/2026 — CuongMini nói chưa biết khoá có mấy bài, thuộc kỳ mấy, trong khi trang đang ghi (WEB-63)
+- **Triệu chứng:** ở /courses hỏi "Khoá PostgreSQL có bao nhiêu bài học?", "Khoá Docker thuộc kỳ mấy?" thì trả lời chưa có thông tin chắc chắn; thẻ khoá ngay bên dưới ghi 121 bài.
+- **Nguyên nhân:** lời dặn chỉ có tên, mức và link của khoá (`kienThucCuongThai/index.ts`). Tìm khoá theo chủ đề tính độ phủ cả câu, nên câu hỏi có thêm vài chữ là không ra khoá nào. Môn Academy hỏi bằng mã (FER202) cũng không ra vì chỉ mục không có mã môn.
+- **Cách sửa:** `search/soLieuKhoa.ts` đọc số bài, chương, kỳ, giờ video, giá của mọi khoá từ đúng nguồn của thẻ khoá; đưa vào danh sách khoá, vào khoá khớp câu hỏi, vào khoá của trang đang mở và vào gia sư bài học. Hỏi con số thì tìm theo tên khoá và mã môn.
+- **Ảnh hưởng:** mọi bậc CuongMini, từ khi có khung chat.
+- **Bài học:** test giữ con số phải so với API mà trang đang đọc (`soLieuKhoa.db.test.ts`), không so với số chép tay.
+
+## 24/12/2026 — Tiêu đề khung gia sư trong bài học bị chồng chữ khi trang hiện tiếng Anh (WEB-61)
+- **Triệu chứng:** mở bài 8.1 FER202 ở khổ 1440, "CuongMini", "Lesson tutor" và "Watched the video" đè lên nhau.
+- **Nguyên nhân:** `frontend/src/components/chat/GiaSuTrongRobot.tsx` đặt hai huy hiệu không xuống dòng cạnh năm nút, trong khung rộng 420 px chỉ còn khoảng 130 px cho chữ. Tiếng Việt ngắn hơn nên ít lộ. Khung cuối bài (`CourseTutor.tsx`) ở 390 px cũng thiếu chỗ như vậy.
+- **Cách sửa:** `giaSu/DauGiaSu.tsx`: tên, rồi một dòng phụ tự cắt bằng dấu ba chấm; "đã xem video" thành biểu tượng có chữ giải thích. Khung cuối bài cho huy hiệu xuống dòng.
+- **Ảnh hưởng:** mọi bài có video, giao diện tiếng Anh, từ khi khung có thêm nút (24/12/2026).
+- **Bài học:** thêm nút vào một hàng thì phải đo lại chữ dài nhất của cả hai thứ tiếng. `dauGiaSu.test.ts` đo chồng chữ trong Chromium ở 1440, 1100, 390.

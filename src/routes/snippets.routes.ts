@@ -156,7 +156,7 @@ router.get('/slug/:slug', async (req, res: Response<ApiResponse>, next) => {
   try {
     const { slug } = req.params;
     const ip = getClientIp(req);
-    const snippet = await snippetsService.getSnippetBySlug(slug, ip);
+    const snippet = await snippetsService.getSnippetBySlug(slug, ip, req.query.dem !== '0');
     res.json({ success: true, data: snippet });
   } catch (error) { next(error); }
 });

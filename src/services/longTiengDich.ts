@@ -21,11 +21,11 @@
  */
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
-import { httpStatusCua, llmComplete } from './interview/llm/index.js';
+import { httpStatusCua, laLoiKhoaCua, llmComplete } from './interview/llm/index.js';
 import { checkBudget, budgetMessage } from './llm/budget.js';
 import { baoRamboHong, baoRamboOk, congRamboCauHinh, fallbackEndpoint, laLoiKhoaRambo, modelDuPhongModelapi, ramboDangNghi, type LlmEndpoint } from './llm/gateway.js';
 import { tachJson } from './voVietLai.service.js';
-import { laCauLoiCong } from './work/aiCong.js';
+import { laCauLoiCong } from './llm/cauLoiCong.js';
 
 export type BacDich = 'gwai' | 'chinh_hang' | 'modelapi';
 export const CHUOI_DICH: readonly BacDich[] = ['gwai', 'chinh_hang', 'modelapi'];
@@ -200,7 +200,7 @@ export async function goiChuoiDich<T>(o: GoiDichOpts, kiem: (json: Record<string
       const thong = (e as Error).message ?? '';
       const st = maHttp(e);
       // JSON hỏng không phải lỗi CỔNG ⇒ không ngắt cầu dao.
-      if (bac === 'gwai' && (e as { code?: string }).code !== 'LT_JSON_HONG') pt.baoGwai(false, laLoiKhoaRambo(st));
+      if (bac === 'gwai' && (e as { code?: string }).code !== 'LT_JSON_HONG') pt.baoGwai(false, laLoiKhoaCua(e) || laLoiKhoaRambo(st));
       if (bac === 'chinh_hang') {
         const { laLoiCongHong } = await import('./agent/bangModel.js');
         if (laLoiCongHong(thong, (e as { code?: string }).code)) pt.baoChinhHangHong();

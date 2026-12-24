@@ -782,7 +782,7 @@ router.get('/incidents', async (req, res: Response<ApiResponse>, next) => {
 
 router.get('/incidents/:id(\\d+)', async (req, res: Response<ApiResponse>, next) => {
   try {
-    res.json({ success: true, data: await incidents.getIncident(parseInt(req.params.id), { countView: true }) });
+    res.json({ success: true, data: await incidents.getIncident(parseInt(req.params.id), { countView: req.query.dem !== '0' }) });
   } catch (e) { next(e); }
 });
 

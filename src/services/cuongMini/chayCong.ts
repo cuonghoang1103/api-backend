@@ -7,6 +7,8 @@
  */
 import { toOpenAiContent, type ClaudeContentBlock } from '../claudeChat.js';
 import { baoRamboHong, baoRamboOk, congAgent, gatewayKeyFor, gatewayRoot, ramboDangNghi, type MucSuyLuan } from '../llm/gateway.js';
+import { GiuDauCau, laCauLoiTraLoiTuDo, laLoiTienHoacKhoa } from '../llm/cauLoiCong.js';
+import { ghiGwaiHong, ghiPhucVu } from '../llm/soPhucVu.js';
 import { logger } from '../../utils/logger.js';
 import { tienCuaLuot } from './giaCong.js';
 
@@ -26,10 +28,12 @@ export interface YeuCauChay {
   /** Hàm ⇒ dựng riêng cho từng điểm (vd PDF: gwai nhận tệp gốc, modelapi nhận chữ đã rút). */
   messages: TinChat[] | ((d: Diem) => Promise<TinChat[]> | TinChat[]); maxTokens: number; muc?: MucSuyLuan | null; nhietDo?: number;
   signal?: AbortSignal; choChuDauMs: number;
+  /** Tên đường cho bảng "cổng nào đang phục vụ" của quản trị. */
+  duong?: string;
   /** Gọi đúng một lần khi model ĐÃ nhả chữ (kể cả gãy giữa chừng): số token và tiền của lượt. */
   khiXong?: (d: DungThat) => void;
 }
-export class LoiCong extends Error { constructor(m: string, readonly http?: number, readonly choMs?: number) { super(m); } }
+export class LoiCong extends Error { constructor(m: string, readonly http?: number, readonly choMs?: number, readonly khoaHong = false) { super(m); } }
 
 const IM_LANG_MS = 20_000;
 const NGHI_MS = 60_000;
@@ -78,14 +82,17 @@ function yeuCau(d: Diem, o: YeuCauChay, tin: TinChat[]): { url: string; headers:
 export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, void, unknown> {
   const huy = new AbortController(); const theoKhach = () => huy.abort();
   o.signal?.addEventListener('abort', theoKhach, { once: true }); if (o.signal?.aborted) huy.abort();
-  let hen: NodeJS.Timeout | undefined; let quaHan = false; let kyTu = 0; let vao = 0; let ra = 0; let tin: TinChat[] = []; let ket = '';
+  let hen: NodeJS.Timeout | undefined; let quaHan = false; let kyTu = 0; let vao = 0; let ra = 0; let tin: TinChat[] = []; let ket = ''; let dauCau = ''; const giu = d.cong === 'gwai' ? new GiuDauCau() : null;
   const dat = (ms: number) => { clearTimeout(hen); hen = setTimeout(() => { quaHan = true; huy.abort(); }, ms); };
   try {
     tin = typeof o.messages === 'function' ? await o.messages(d) : o.messages;
     dat(d.choChuDauMs ?? o.choChuDauMs);
     const y = yeuCau(d, o, tin);
     const res = await fetch(y.url, { method: 'POST', headers: y.headers, body: y.body, signal: huy.signal });
-    if (!res.ok || !res.body) { await res.body?.cancel().catch(() => {}); throw new LoiCong(`HTTP ${res.status}`, res.status, res.status === 429 ? choTheoRetryAfter(res.headers.get('retry-after')) : undefined); }
+    if (!res.ok || !res.body) {
+      const thong = await res.text().catch(() => ''); const khoaHong = laLoiTienHoacKhoa(res.status, thong.slice(0, 600));
+      throw new LoiCong(`HTTP ${res.status}`, res.status, res.status === 429 && !khoaHong ? choTheoRetryAfter(res.headers.get('retry-after')) : undefined, khoaHong);
+    }
     const doc = new TextDecoder(); let dem = '';
     for await (const mau of res.body as unknown as AsyncIterable<Uint8Array>) {
       dem += doc.decode(mau, { stream: true });
@@ -94,7 +101,7 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
         const tho = l.trim(); if (!tho.startsWith('data:')) continue;
         const raw = tho.slice(5).trim(); if (!raw || raw === '[DONE]') continue;
         let e: any; try { e = JSON.parse(raw); } catch { continue; }
-        if (e.type === 'error' || e.error) throw new LoiCong(String(e.error?.message ?? 'cổng báo lỗi').slice(0, 200));
+        if (e.type === 'error' || e.error) { const m = String(e.error?.message ?? 'cổng báo lỗi').slice(0, 200); throw new LoiCong(m, undefined, undefined, laLoiTienHoacKhoa(null, m)); }
         const dung = e.usage ?? e.message?.usage;
         if (dung) {
           vao = Math.max(vao, Number(dung.prompt_tokens ?? 0), Number(dung.input_tokens ?? 0) + Number(dung.cache_read_input_tokens ?? 0) + Number(dung.cache_creation_input_tokens ?? 0));
@@ -102,16 +109,24 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
         }
         ket = e.choices?.[0]?.finish_reason || e.delta?.stop_reason || ket;
         const t: string = e.choices?.[0]?.delta?.content || (e.type === 'content_block_delta' && e.delta?.type === 'text_delta' ? e.delta.text : '') || '';
-        if (t) { kyTu += t.length; clearTimeout(hen); yield t; dat(IM_LANG_MS); }
+        if (t) {
+          clearTimeout(hen); if (dauCau.length <= 240) dauCau += t;
+          const ra = giu ? giu.day(t) : t; if (ra) { kyTu += ra.length; yield ra; }
+          dat(IM_LANG_MS);
+        }
         // Chưa có chữ thì giữ nguyên hạn chờ chữ đầu: khung rỗng tới đều không có nghĩa là model đang trả lời.
       }
     }
     if (quaHan || huy.signal.aborted) throw new LoiCong('ngắt');
+    if (giu && !kyTu && laCauLoiTraLoiTuDo(dauCau)) throw new LoiCong(`cổng trả câu báo lỗi: ${dauCau.trim().slice(0, 100)}`, undefined, undefined, laLoiTienHoacKhoa(null, dauCau));
+    const con = giu?.tha(); if (con) { kyTu += con.length; yield con; }
     if (!kyTu) throw new LoiCong('trả lời trống');
-    nghi.delete(khoa(d)); if (d.cong === 'gwai') baoRamboOk();
+    nghi.delete(khoa(d)); if (d.cong === 'gwai') baoRamboOk(); ghiPhucVu(o.duong, d.cong, d.model);
   } catch (err) {
+    const khoaHong = err instanceof LoiCong && err.khoaHong;
+    if (d.cong === 'gwai' && !o.signal?.aborted) ghiGwaiHong(o.duong, quaHan ? 'quá hạn chờ' : err);
     if (!o.signal?.aborted && !kyTu) {
-      if (err instanceof LoiCong && err.http === 429) {
+      if (err instanceof LoiCong && err.http === 429 && !khoaHong) {
         nhomNghi.set(nhom(d), Date.now() + err.choMs!);
         logger.warn('[cuongmini] cổng báo quá nhanh, cho nhóm model nghỉ', { nhom: nhom(d), model: d.model, nghiGiay: Math.round(err.choMs! / 1000), lanThu: ++so429 });
         throw err; // không phạt model và không tính cổng hỏng: chỉ là đi quá nhanh
@@ -119,7 +134,7 @@ export async function* chayDiem(d: Diem, o: YeuCauChay): AsyncGenerator<string, 
       const n = (nghi.get(khoa(d))?.lienTiep ?? 0) + 1;
       // Một lượt chậm chưa nói lên gì; lỗi thật từ cổng, hoặc hai lượt chậm liền nhau ⇒ nghỉ.
       nghi.set(khoa(d), { lienTiep: n, toi: !quaHan || n >= 2 ? Date.now() + NGHI_MS : 0 });
-      if (d.cong === 'gwai' && !quaHan) baoRamboHong();
+      if (d.cong === 'gwai' && !quaHan) baoRamboHong({ khoaHong, lyDo: err instanceof Error ? err.message : String(err) });
     }
     throw quaHan ? new LoiCong(kyTu ? 'im lặng giữa chừng' : 'quá hạn chờ chữ đầu') : err;
   } finally {

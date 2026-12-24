@@ -47,6 +47,7 @@ import { type ClaudeMessage, type ClaudeContentBlock, type ChatStreamPart } from
 import { kienThucChoChat } from './kienThucCuongThai/chatWeb.js';
 import type { NguonDong } from './kienThucCuongThai/index.js';
 import { khoiKhoaLienQuan, type NguonTim } from './search/khoaTheoChuDe.js';
+import { boDauGachDung } from '../utils/songNgu.js';
 import { ngonNguCauHoi } from '../utils/ngonNguCauHoi.js';
 import { chatChinhHangSanSang, modelChinhHangCuaBac, maxTokensCuaBac, streamChatChinhHang, type MaBacClaude } from './aiChatChinhHang.js';
 import { chayChatFree, ghiSoKhach } from './chatFree.js';
@@ -587,13 +588,17 @@ export async function dungPromptLuot(context: ChatContext, o: { ragContext?: str
   /* KỸ NĂNG (robot CuongMini gửi `kyNang`): khối luật theo việc — ảnh, code, toán, tiếng Anh/Nhật/Việt. Không gửi ⇒ rỗng. */
   const kn = luatKyNang(context.kyNang, message, !!context.images?.length, !!context.voice);
   if (kn.kyNang) context.banKyNang?.(kn.kyNang);
-  const en = context.ngonNgu ? context.ngonNgu === 'en' : ngonNguCauHoi(message) === 'en';
+  // Câu ngắn không đoán được thứ tiếng ⇒ theo thứ tiếng trang đang hiện.
+  const en = (context.ngonNgu ?? ngonNguCauHoi(message) ?? context.nguCanhTrang?.ngonNguTrang) === 'en';
   const [kienThuc, khoa] = await Promise.all([
     // Cốt lõi luôn kèm, câu hỏi về sản phẩm ⇒ bản đầy đủ (`kienThucCuongThai/chatWeb.ts`). Không ném.
     kienThucChoChat({ message, history: context.history, appIos: !!context.appIos, nguon: o.nguon }),
-    context.nguCanhTrang?.chan ? { chu: '' } : khoiKhoaLienQuan(message, { en, ...o.nguonTim }),
+    context.nguCanhTrang?.chan ? { chu: '' } : khoiKhoaLienQuan(message, {
+      en, boGia: !!context.appIos, trangKhoa: /^\/(?:vi\/|en\/)?(?:courses|academy)\/([\w-]+)/.exec(context.nguCanhTrang?.duongDan ?? '')?.[1],
+      cauTruoc: [...(context.history ?? [])].reverse().find((h) => h.role === 'user' && typeof h.content === 'string')?.content as string | undefined, ...o.nguonTim,
+    }),
   ]);
-  return buildSystemPrompt(o.ragContext ?? '', !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu)
+  return buildSystemPrompt(boDauGachDung(o.ragContext ?? '', en ? 'en' : 'vi'), !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu)
     + kn.luat
     + (o.nguCanhWeb ?? '')
     + (await nguCanhCode(context))
@@ -1468,7 +1473,7 @@ export class AIService {
         const loc1 = taoBoLocCheck();
         const g1 = chayChuoi(diemCuaBac(bac), {
           system: systemPrompt, messages: (d) => (d.cong === 'gwai' || !soTep ? claudeMessages : (giu.tinChu ??= tinCho(false))),
-          maxTokens: maxTokensCuaBac(bac), choChuDauMs: 60_000, signal: context.signal, khiXong: (d) => { giu.dung = d; },
+          maxTokens: maxTokensCuaBac(bac), choChuDauMs: 60_000, signal: context.signal, khiXong: (d) => { giu.dung = d; }, duong: `chat:${bac}`,
         }, (d, e, n) => logger.warn('[web-chat] cổng lỗi, lùi lớp kế', { bac, cong: d.cong, model: d.model, daChay: n, error: e instanceof Error ? e.message : String(e) }));
         let r1 = await g1.next();
         while (!r1.done) { streamed += r1.value; daNhaChu = true; const hien = loc1.day(r1.value); if (hien) yield hien; r1 = await g1.next(); }
@@ -1775,7 +1780,7 @@ export class AIService {
     // Vẽ lại đi đúng chuỗi cổng của bậc (23/12/2026; trước đó chỉ gọi cổng chính hãng, hết tiền là hình sai nằm nguyên).
     let traVe = '';
     for await (const t of chayChuoi(diemCuaBac(bac), {
-      system: systemPrompt, messages: [{ role: 'user', content: yeuCau }], maxTokens: 6000, choChuDauMs: 60_000, khiXong: (d) => themUsd?.(d.usd),
+      system: systemPrompt, messages: [{ role: 'user', content: yeuCau }], maxTokens: 6000, choChuDauMs: 60_000, khiXong: (d) => themUsd?.(d.usd), duong: `ve-lai-hinh:${bac}`,
     })) traVe += t;
 
     const m = /<svg[\s\S]*<\/svg>/.exec(traVe);

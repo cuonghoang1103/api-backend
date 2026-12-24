@@ -19,7 +19,7 @@
   .cmk .gsb-nut-tron { min-width: 44px; height: 44px; } .cmk .gsb-dau { padding: 6px 4px 6px 12px; gap: 8px; } .cmk .gsb-nut-rong { display: none; }
   .cmk .gsb-nut-anh, .cmk .gsb-nut-gui { width: 44px; height: 44px; } .cmk .gsb-o textarea { min-height: 44px; padding-top: 11px; font-size: 16px; }
 }
-.gsb-dau-ten { white-space: nowrap; }
+.cmk .gsb-dau-ten { flex-wrap: nowrap; white-space: nowrap; }
 
 /* Danh sách cuộc cũ */
 .cmk-su { flex-shrink: 0; max-height: 240px; overflow-y: auto; border-bottom: 1px solid var(--gsb-vien); padding: 6px; }

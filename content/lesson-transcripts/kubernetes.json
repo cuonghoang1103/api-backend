@@ -2534,7 +2534,7 @@
         {"t":1957.29,"vi":"Hẹn gặp lại bạn ở Bài 10.2: chi phí thật của Kubernetes, tính cả tiền hạ tầng lẫn công người vận hành."}
       ]
     },
-    "k8s-10-2-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-02-chi-phi-df115f72.mp4","durationSec":1597.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f15ee331b057c4a3","etag":"275e2ae736fa250fc09b0528a8110305","kichThuoc":106169078,"giay":1602,"noiDung":"1eb5745cce7828c4"},
+    "k8s-10-2-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-02-chi-phi-6aa79aa9.mp4","durationSec":1597.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f15ee331b057c4a3","etag":"8504ebb3a02d577aa5916117cde9427d","kichThuoc":106279829,"giay":1602,"goc":1798094032000,"noiDung":"6bc9965ea5122624"},
       "parts": [
         {"t":0,"den":114.4,"ten":"Ôn bài trước · hôm nay · TCO: giá mua xe và tiền nuôi xe"},
         {"t":114.4,"den":192.77,"ten":"Mua 4096Mi ≠ dùng hết 4096Mi"},

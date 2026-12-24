@@ -55,7 +55,7 @@ export default {
     'k8s-0-1-cum-cuc-bo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-03-cum-cuc-bo-8b8792f5.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-11-3-gitops': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-03-gitops-0d3d93f3.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-10-1-managed': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-01-managed-0d82fabb.mp4' }, defaultVideoTrack: 'VI' },
-    'k8s-10-2-chi-phi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-02-chi-phi-df115f72.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-10-2-chi-phi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-02-chi-phi-6aa79aa9.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-10-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-05-lab-ho-so-managed-c9889ef5.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-9-3-ephemeral': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-03-ephemeral-7b62d48b.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-11-1-chuyen-doi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-01-chuyen-doi-9c7e2e0f.mp4' }, defaultVideoTrack: 'VI' },

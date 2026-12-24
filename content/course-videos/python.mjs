@@ -19,5 +19,7 @@ export default {
     'py-2-3-module': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/02-ham-module-package/02-03-module-e6f850c8.mp4' }, defaultVideoTrack: 'VI' },
     'py-2-4-package': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/02-ham-module-package/02-04-package-d4145dd1.mp4' }, defaultVideoTrack: 'VI' },
     'py-2-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/02-ham-module-package/02-05-lab-4f229769.mp4' }, defaultVideoTrack: 'VI' },
+    'py-3-1-list-tuple': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-01-list-tuple-e62182f3.mp4' }, defaultVideoTrack: 'VI' },
+    'py-3-2-dict-set': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-02-dict-set-16895fbb.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -5,18 +5,20 @@
  */
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
+import { useLocaleContext } from '@/context/LocaleContext';
 import { usePreferencesStore } from '@/store/preferencesStore';
 import { dangCuon } from '../giacQuan';
 import { trangEm } from '../dieuKhienRobot';
 import { useNutNoiStore } from '../nutNoiStore';
-import { CACH_NHAU, MOI_PHIEN, RANH, VANG_MAT, YEN_KHI_DOC, trangCam, vuong } from './nhip';
+import { CACH_NHAU, MOI_PHIEN, RANH, VANG_MAT, YEN_KHI_DOC, boNgon, trangCam, vuong } from './nhip';
 import { boHomNay, docLan, tuLanTruoc, vangNgay } from './nhoLoi';
 import { coHopThoai, dangSoan, dangXem, timRobot } from './timCho';
 
 const BongLoiNhan = dynamic(() => import('./BongLoiNhan').catch(() => ({ default: () => null })), { ssr: false });
 const THU_LAI = 10_000;
 
-export default function CanhLoiNhan({ duong, banChat, en }: { duong: string; banChat: boolean; en: boolean }) {
+export default function CanhLoiNhan({ duong: diaChi, banChat }: { duong: string; banChat: boolean }) {
+  const duong = boNgon(diaChi); const en = useLocaleContext().locale === 'en'; // đúng nguồn mà cả trang đang dùng, đổi là đổi theo ngay
   const bat = usePreferencesStore((s) => s.loiNhan) !== false; const manDay = useNutNoiStore((s) => s.manDay > 0); const [mo, datMo] = useState(false); const luc = useRef({ banChat, manDay }); luc.current = { banChat, manDay };
   useEffect(() => { vangNgay(Date.now()); }, []);
   useEffect(() => {

@@ -16,6 +16,9 @@ export const HIEN = 6_000;
 const TRANG_CAM = /^\/(?:exam\/(?:phong|phong-chu|mo-phong|attempt|\d+)|voice|interview|vo|phong-video|nhung-video|feed\/video|playground|games\/[^/]+|checkout|cart|payment|messages|login|register|verify-otp|verify-email|forgot-password|reset-password|oauth-callback|dang-nhap-app|offline|xem-thu|creator|admin|(?:maker|net|cpu|os|dev)-lab)(?:\/|$)|^\/language$|^\/language\/[^/]+\/(?:roleplay|conversation|listening|tro-choi|viet-chu|ielts\/thi-may)(?:\/|$)|^\/code-lab\/phong-van\/[^/]+/;
 export const trangCam = (duong: string): boolean => TRANG_CAM.test(duong);
 
+/** Trang có hai địa chỉ (/courses và /vi/courses) là một trang: đổi ngôn ngữ không được coi là sang trang khác. */
+export const boNgon = (duong: string): string => duong.replace(/^\/vi(?=\/|$)/, '') || '/';
+
 export interface Canh {
   duong: string; bat: boolean; an: boolean; /** khung chat đang mở hay đang trả lời */ banChat: boolean; /** màn chào, cuộc gọi gia sư */ manDay: boolean; /** con trỏ đang ở ô nhập */ go: boolean; video: boolean; hopThoai: boolean; cuon: boolean; /** khách ghé chơi hay cảnh khác đang diễn trên nút */ dangTro: boolean;
   /** ms từ lần cuối động tới trang */ yen: number; /** ms từ lần cuộn gần nhất */ tuCuon: number; /** ms từ lời nhắn trước, null = chưa có */ tuLanTruoc: number | null; daHien: number; /** số lần bấm x hôm nay */ boHomNay: number;

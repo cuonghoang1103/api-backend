@@ -230,7 +230,7 @@ export default function FloatingAIAssistant() {
       </div>
 
       {/* Thỉnh thoảng nói một câu trên đầu: theo giờ, ngày lễ, trang đang mở. Kho câu và luật ở cuongmini/loiNhan. */}
-      <CanhLoiNhan duong={pathname || '/'} banChat={isOpen || isStreaming} en={locale === 'en'} />
+      <CanhLoiNhan duong={pathname || '/'} banChat={isOpen || isStreaming} />
 
       {KHACH_GHE_BAT && <KhachGhe duong={pathname || '/'} />}
 

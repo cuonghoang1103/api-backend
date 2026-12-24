@@ -6079,7 +6079,7 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Triệu chứng:** hỏi cách gọi API của OpenAI hay so sánh GPT với Gemini thì câu trả lời đổi tên hãng, đoạn mã theo đó cũng sai.
 - **Nguyên nhân:** cổng gwai sửa tên hãng ngay trong chữ trả về; `chayCong.ts` không biết câu nào phải tránh cổng này. Chat Pro truyền `messages` là hàm nên lớp soát danh tính cũng không nhận được câu hỏi.
 - **Cách sửa:** `cuongMini/hangKhac.ts`: câu nhắc hãng khác hoặc hỏi API của model AI thì chỉ đi modelapi, đang bị báo quá nhanh thì chờ hết giờ nghỉ (tối đa 25 giây) rồi thử lại; câu trả lời không còn tên hãng được hỏi thì gọi lại bằng điểm kia trước khi người đọc thấy; `llmComplete` nhận `tranhGwai` cho gia sư bài học; chat Pro truyền `cauHoi`, `truoc`.
-- **Ảnh hưởng:** khung chat mọi bậc, gia sư bài học. Phòng lab, Code Lab, gia sư phòng thi chưa áp.
+- **Ảnh hưởng:** khung chat mọi bậc, gia sư bài học, phòng lab, Code Lab, gia sư phòng thi (xét câu hỏi, bài làm và đề).
 - **Bài học:** đổi cổng thì phải thử cả những câu nói về chính các hãng AI, vì đó là chỗ cổng trung gian hay sửa chữ.
 
 ## 24/12/2026 — CuongMini chen câu giới thiệu vào giữa câu khác; phòng thi chặn nhầm người đang gặp sự cố

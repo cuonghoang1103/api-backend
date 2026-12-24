@@ -20,5 +20,9 @@ export function veHangKhac(cau: string, truoc: readonly string[] = []): VeHangKh
   const t = boDau(cau.slice(0, 4000)); const con = HANG.filter((h) => h.hoi.test(t)).map((h) => h.con);
   return { con, tranhGwai: con.length > 0 || GOI_API.test(t) || truoc.slice(-3).some((c) => { const x = boDau(c.slice(0, 2000)); return HANG.some((h) => h.hoi.test(x)); }) };
 }
+/** Bài làm, đề bài, đoạn mã có nhắc tới hãng khác không: dùng cho phòng lab, Code Lab, gia sư phòng thi. Chỉ xét tên hãng, không xét chữ "API". */
+export const nhacHangKhac = (...chu: Array<string | null | undefined>): boolean => chu.some((c) => { const t = c ? boDau(c.slice(0, 120_000)) : ''; return !!t && HANG.some((h) => h.hoi.test(t)); });
+/** Câu hỏi và các câu trước của người hỏi, cho `tranhGwai` của `llmComplete`. */
+export const hoiVeHangKhac = (cau: string, lichSu: ReadonlyArray<{ role: string; content: unknown }> = []): boolean => veHangKhac(cau, lichSu.filter((m) => m.role === 'user' && typeof m.content === 'string').map((m) => m.content as string)).tranhGwai;
 /** Hỏi về X mà câu trả lời không còn chữ X nào: nhiều khả năng tên đã bị đổi. */
 export const matTen = (con: readonly RegExp[], traLoi: string): boolean => con.length > 0 && !con.some((r) => r.test(traLoi));

@@ -159,3 +159,21 @@ describe('cầu dao, câu lỗi và bảng cho quản trị', () => {
     try { assert.equal(G.endpointFor('course_tutor').label, 'cong-agent'); G.datRamboBatAdmin(false); assert.equal(G.endpointFor('course_tutor').label, 'cong'); G.datRamboBatAdmin(true); assert.equal(G.endpointFor('course_tutor').label, 'cong-agent'); } finally { G.datRamboBatAdmin(null); }
   });
 });
+
+describe('câu nhắc hãng AI khác không đi gwai (cổng đó đổi tên hãng trong chữ trả về)', () => {
+  it('gia sư phòng thi, cả tự động lẫn chọn tay; câu khác vẫn vào gwai; không vì thế mà coi gwai là hỏng', async () => {
+    const { callTutor } = await import('../examTutor.service.js'); const hoi = async (q: string, p?: 'sol' | 'opus', truoc: Array<{ role: 'user' | 'assistant'; content: string }> = []) => { goi.length = 0; return (await callTutor('s', [...truoc, { role: 'user', content: q }], 0, p, () => {})).text; };
+    for (const p of [undefined, 'opus', 'sol'] as const) { assert.equal(await hoi('gọi API OpenAI bằng python sao', p), THUA, String(p)); assert.deepEqual([...new Set(nguon())], ['modelapi'], String(p)); }
+    await hoi('đổi sang model khác thì sửa dòng nào', undefined, [{ role: 'user', content: 'viết mã gọi Gemini' }, { role: 'assistant', content: 'đây' }]); assert.deepEqual([...new Set(nguon())], ['modelapi'], 'câu nối tiếp');
+    assert.equal(G.ramboDangNghi(), false); await hoi('deadlock là gì'); assert.deepEqual(nguon(), ['gwai']);
+  });
+  it('phòng lab, Code Lab qua llmComplete: cờ bật thì sang modelapi bằng đúng model của việc đó', async () => {
+    const { llmComplete } = await import('../interview/llm/index.js');
+    for (const purpose of ['lab_room', 'codelab_coach', 'course_tutor'] as const) for (const tranhGwai of [true, false]) { goi.length = 0; await llmComplete({ step: 'generation', feature: 'codelab', purpose, system: 's', messages: [{ role: 'user', content: 'x' }], userId: 0, tranhGwai }); assert.deepEqual(nguon(), [tranhGwai ? 'modelapi' : 'gwai'], purpose); assert.ok(goi[0]!.model); }
+  });
+  it('mọi lời gọi của phòng lab, Code Lab, gia sư phòng thi đều có cờ này', async () => {
+    const fs = await import('node:fs'); const goc = new URL('../', import.meta.url);
+    for (const f of ['labRoom/phongLab.service.ts', 'codeLab.coach.service.ts', 'codeLab.explain.service.ts', 'codeLab.lesson.service.ts', 'examTutor.service.ts']) for (const m of fs.readFileSync(new URL(f, goc), 'utf8').split('llmComplete({').slice(1)) if (/purpose: '(lab_room|codelab_coach)'|purpose,/.test(m.slice(0, 400))) assert.match(m.slice(0, 2600), /tranhGwai/, f);
+    const { nhacHangKhac } = await import('../cuongMini/hangKhac.js'); assert.ok(nhacHangKhac('đề', 'const c = new OpenAI()')); assert.ok(!nhacHangKhac('class Manager { }', null, 'gọi api thời tiết'));
+  });
+});

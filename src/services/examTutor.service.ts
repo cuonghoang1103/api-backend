@@ -37,6 +37,7 @@ import { logger } from '../utils/logger.js';
 import { baoRamboHong, congAgent, endpointFor } from './llm/gateway.js';
 import { batDauLuot, laAdminMien, uocToken } from './llm/giuCho.js';
 import { postAiAnswerComment, findCachedAiAnswer, khoaDungLai } from './examComment.service.js';
+import { hoiVeHangKhac } from './cuongMini/hangKhac.js';
 
 const MAX_QUESTION = 1500;
 const MAX_HISTORY = 12;
@@ -499,6 +500,8 @@ export async function callTutor(
   signal?: AbortSignal,
   onCho?: (dangCho: boolean) => void,
 ): Promise<{ text: string; biCat?: boolean; thieuKet?: boolean }> {
+  // Câu hỏi hay đề có nhắc hãng AI khác ⇒ đi modelapi (gwai đổi tên hãng trong chữ trả về, xem `cuongMini/hangKhac.ts`).
+  const cuoi = messages.at(-1)?.content; const tranhGwai = typeof cuoi === 'string' && hoiVeHangKhac(cuoi, messages.slice(0, -1));
   const call = (purpose: 'exam_tutor' | 'chat_max', timeoutMs: number, onTok?: (delta: string) => void, huy = signal, khiCho = onCho, khongLui = false) => llmComplete({
     step: 'generation',
     feature: 'exam',
@@ -515,13 +518,14 @@ export async function callTutor(
     signal: huy,
     onCho: khiCho,
     khongLui,
+    tranhGwai,
   });
 
   // Người dùng tự chọn tay — gọi thẳng, đợi đủ lâu (180s/lượt), không lùi
   // sang model khác (họ MUỐN đúng model này, không phải câu trả lời nhanh
   // nhất). Lỗi thật giờ đã lên log (xem interview/llm/index.ts) để soát.
   if (provider === 'sol') return call('chat_max', 180_000, onToken);
-  if (provider === 'opus') return call('exam_tutor', 180_000, onToken);
+  if (provider === 'opus' || tranhGwai) return call('exam_tutor', 180_000, onToken);
 
   // Tự động: rambo (opus) trước, trần THẬT 40s bất kể có chunk hay không —
   // quan sát thật opus/rambo trả chữ đầu trong ~5-7s khi khoẻ, 40s là rộng

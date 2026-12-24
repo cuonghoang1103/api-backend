@@ -80,26 +80,28 @@ export function cucTay(ben: 'T' | 'P', [x, y]: readonly [number, number]): [numb
 export const TAY_TREN = 19; /** cẳng tay 17 cộng nửa bàn tay 4,5: tính tới tâm bàn tay */ export const TAY_DUOI = 21.5; /** tay không giãn */ export const GIAN_TAY = 1;
 /** Tầm với xa nhất tính từ vai. Mốc nào khai bàn tay xa hơn thì bàn tay dừng ở tầm với: muốn chạm vật ở xa thì người phải nghiêng hay nhích lại. */
 export const TAM_TAY = TAY_TREN + TAY_DUOI; /** giơ tay thì vai nhấc lên chừng này, như người thật */ export const VAI_NHAC = 3.6;
+/** Nhân vật đầu to: tay KHÔNG cầm đồ mà giơ quá vai thì dài dần theo góc, tới 1,35 lần khi gần thẳng đứng (hoạt hình vẫn làm vậy để tay vượt được đầu). Chuyển mượt theo góc nên mắt không thấy giãn; bề dày tay giữ nguyên. */
+export const VUON_TAY = 1.35; export function heDaiTay(/** độ cao hướng tay so với phương ngang, tính bằng độ */ cao: number): number { const u = Math.max(0, Math.min(1, cao / 80)); return 1 + (VUON_TAY - 1) * u * u * (3 - 2 * u); }
 /** Bàn tay theo người lúc đứng thẳng. */
-export function choTay(ben: 'T' | 'P', a: number, n: number): [number, number] { const d = Math.max(4, Math.min(TAM_TAY, n)); const q = (a * Math.PI) / 180; return [VAI[ben][0] + Math.cos(q) * d * (ben === 'T' ? -1 : 1), VAI[ben][1] + Math.sin(q) * d]; }
+export function choTay(ben: 'T' | 'P', a: number, n: number): [number, number] { const d = Math.max(4, Math.min(TAM_TAY * VUON_TAY, n)); const q = (a * Math.PI) / 180; return [VAI[ben][0] + Math.cos(q) * d * (ben === 'T' ? -1 : 1), VAI[ben][1] + Math.sin(q) * d]; }
 
 /** Đi nghiêng thì hai vai dồn về giữa thân: vai gần vào chừng này, vai xa lùi chừng này (nhân với độ xoay). Nhờ vậy cả nhịp đánh tay nằm trong bóng người, không thành hai cánh đập. */
 export const VAI_GAN = 20; export const VAI_XA = 10;
-export interface KhopTay { vai: [number, number]; khuyu: [number, number]; tay: [number, number]; /** tay ở phía xa khi xoay người: vẽ sau thân và đầu */ xa: boolean; /** khuỷu lùi ra sau lưng (hay chìa về phía người xem) bao nhiêu: hình chiếu hai đoạn ngắn lại đúng bằng chừng đó, độ dài thật không đổi */ sau: number }
+export interface KhopTay { vai: [number, number]; khuyu: [number, number]; tay: [number, number]; /** tay ở phía xa khi xoay người: vẽ sau thân và đầu */ xa: boolean; /** hệ số dài đang áp (1 khi tay không vươn) */ dai: number; /** khuỷu lùi ra sau lưng (hay chìa về phía người xem) bao nhiêu: hình chiếu hai đoạn ngắn lại đúng bằng chừng đó, độ dài thật không đổi */ sau: number }
 const kep1 = (v: number) => Math.max(-1, Math.min(1, v));
 /**
  * Cánh tay từ vai tới bàn tay, theo người lúc đứng thẳng (cả nhóm tay đi theo thân). Hai đoạn dài cố định TRONG KHÔNG GIAN: khuỷu nằm trên vòng tròn quanh trục vai, bàn tay.
  * Tay đưa vào trước người thì khuỷu chìa hẳn ra ngoài; tay giơ ngang hay giơ lên thì khuỷu ở dưới; tay buông thì khuỷu lùi ra sau lưng nhiều hơn là chìa ra hai bên (không thành quai ấm).
  * Giữa các vùng đó khuỷu xoay dần quanh trục vai, bàn tay (đi vòng ra sau lưng), nên không bao giờ lật đột ngột; trên hình chỉ thấy hai đoạn ngắn lại rồi dài ra, bàn tay vẫn đúng chỗ.
  */
-export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false, /** động tác xoay hẳn người (đi, chạy): tay phía xa luôn ở sau thân */ luonXa = false, /** cả người đang đi nghiêng */ nghieng = false): KhopTay {
+export function khopTay(v: ArrayLike<number>, b: 'T' | 'P', dangXa = false, /** động tác xoay hẳn người (đi, chạy): tay phía xa luôn ở sau thân */ luonXa = false, /** cả người đang đi nghiêng */ nghieng = false, /** tay này không cầm, không chạm đồ: giơ quá vai thì được dài dần */ vuon = false): KhopTay {
   const q = Math.max(-1, Math.min(1, v[SO.q])); const gan = b === 'T' ? q > 0 : q < 0; const sx = VAI[b][0] + (nghieng ? (gan ? VAI_GAN : VAI_XA) * Math.abs(q) * (b === 'T' ? 1 : -1) : (gan ? 5 : 2) * q); const [tx, ty0] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const ty = ty0 + (v[SO[`go${b}`]] || 0);
   const m = b === 'T' ? -1 : 1; /* tính trong hệ đã lật gương: X dương là ra ngoài, Y dương là xuống */ let X = (tx - sx) * m; let Y = ty - VAI[b][1]; /* độ cao của hướng tay so với phương ngang ra ngoài: -90 buông thẳng, 0 ngang, 90 giơ thẳng lên */ const cao = (Math.atan2(-Y, X) * 180) / Math.PI;
-  /* giơ tay thì vai nhấc theo */ const nh = Math.max(0, Math.min(1, (Y < 0 ? -Y : 0) / 22)); const sy = VAI[b][1] - VAI_NHAC * nh * nh * (3 - 2 * nh); Y = ty - sy; let d = Math.hypot(X, Y); if (d < 0.01) { X = 0; Y = 1; d = 1; } const ux = X / d; const uy = Y / d; const L = TAY_TREN + TAY_DUOI;
-  let k = cao < 55 ? kep1((-42 - cao) / 62) : kep1((cao - 155) / 14); /* e âm: cố ý gập khuỷu vào trong */ k *= kep1(v[SO[`e${b}`]] * 4 + 1); /* đi, chạy nhìn ngang: khuỷu cả hai tay đều chĩa ra sau lưng, nằm trọn trên mặt hình */ if (nghieng) { k += (1 - k) * Math.min(1, Math.abs(q) / 0.3); if (!gan) k *= 1 - 2 * Math.max(0, Math.min(1, (Math.abs(q) - 0.3) / 0.25)); }
-  d = Math.max(TAY_TREN - TAY_DUOI + 2.5, Math.min(L, d)); const a = (TAY_TREN * TAY_TREN - TAY_DUOI * TAY_DUOI + d * d) / (2 * d); const h0 = Math.sqrt(Math.max(0, TAY_TREN * TAY_TREN - a * a)); const h = h0 * k; /* phía "+": pháp tuyến (Y, -X) */ const ex = a * ux + h * uy; const ey = a * uy - h * ux; const hx = sx + ux * d * m; const hy = sy + uy * d;
+  /* giơ tay thì vai nhấc theo */ const nh = Math.max(0, Math.min(1, (Y < 0 ? -Y : 0) / 22)); const sy = VAI[b][1] - VAI_NHAC * nh * nh * (3 - 2 * nh); Y = ty - sy; let d = Math.hypot(X, Y); if (d < 0.01) { X = 0; Y = 1; d = 1; } const ux = X / d; const uy = Y / d; const f = vuon ? heDaiTay((Math.atan2(-Y, Math.abs(X)) * 180) / Math.PI) : 1; const T1 = TAY_TREN * f; const T2 = TAY_DUOI * f; const L = T1 + T2;
+  /* tay giơ lên: khuỷu đổi phía theo chỗ bàn tay lấn vào trong vai bao nhiêu (theo khoảng cách, không theo góc: bàn tay ở sát vai nhích một chút thì góc đổi rất nhiều, khuỷu sẽ quất) */ let k = cao < 55 ? kep1((-42 - cao) / 62) : kep1((2 - X) / 9); /* e âm: cố ý gập khuỷu vào trong */ k *= kep1(v[SO[`e${b}`]] * 4 + 1); /* đi, chạy nhìn ngang: khuỷu cả hai tay đều chĩa ra sau lưng, nằm trọn trên mặt hình */ if (nghieng) { k += (1 - k) * Math.min(1, Math.abs(q) / 0.3); if (!gan) k *= 1 - 2 * Math.max(0, Math.min(1, (Math.abs(q) - 0.3) / 0.25)); }
+  d = Math.max(Math.abs(T1 - T2) + 2.5, Math.min(L, d)); const a = (T1 * T1 - T2 * T2 + d * d) / (2 * d); const h0 = Math.sqrt(Math.max(0, T1 * T1 - a * a)); const h = h0 * k; /* phía "+": pháp tuyến (Y, -X) */ const ex = a * ux + h * uy; const ey = a * uy - h * ux; const hx = sx + ux * d * m; const hy = sy + uy * d;
   /* Tay xa chỉ lùi ra sau khi bàn tay đã ở ngoài thân: đang ôm đồ trước bụng thì vẫn ở trước. */ const lech = Math.abs(q); const ngoaiThan = b === 'P' ? hx > 120 : hx < 48; const xa = !gan && (ngoaiThan || luonXa) && lech > (dangXa ? 0.2 : 0.32);
-  return { vai: [sx, sy], khuyu: [sx + ex * m, sy + ey], tay: [hx, hy], xa, sau: h0 * Math.sqrt(Math.max(0, 1 - k * k)) };
+  return { vai: [sx, sy], khuyu: [sx + ex * m, sy + ey], tay: [hx, hy], xa, dai: f, sau: h0 * Math.sqrt(Math.max(0, 1 - k * k)) };
 }
 /** Bề dày cánh tay. Hai tay dùng chung nên luôn bằng nhau; đầu ống ở vai nằm gọn giữa mép thân và màn hình ngực. */
 export const DAY_TAY = 15.8; /** cẳng tay thon hơn cánh trên một chút */ export const DAY_CANG = 13.8;
@@ -141,6 +143,7 @@ export interface DongTacSo { goc: DongTac; moc: MocSo[]; /** lúc mọi lò xo �
 const soHoa = (m: Moc): MocSo => ({ t: m.t, dai: m.dai ?? 0.4, nay: m.nay ?? 0, deu: m.kieu === 'deu' ? deu : m.kieu === 'thang' ? thang : null, den: moRong(m.den) });
 export function chuanBi(d: DongTac): DongTacSo {
   const moc = d.moc.map(soHoa).sort((a, b) => a.t - b.t); if (d.ket === 'nghi') moc.push(soHoa({ t: d.dai - 0.5, dai: 0.5, den: { ...NGHI, di: undefined } })); /* đã đi tới nơi thì ở lại đó */
+  /* Góc tay khai theo vòng tròn quanh vai: mốc sau cách mốc trước hơn 200 độ thì đi đường vòng ngắn hơn, bàn tay không quét cả vòng quanh vai. */ for (const k of [SO.aT, SO.aP]) { let truoc = DANG_NGHI[k]; for (const m of moc) for (const c of m.den) if (c[0] === k) { if (c[1] - truoc > 200) c[1] -= 360; else if (truoc - c[1] > 200) c[1] += 360; truoc = c[1]; } }
   const yen = Math.max(d.dai, ...moc.map((m) => m.t + 0.06 + yenSau(m)), ...(d.hat ?? []).map((h) => h.t + (h.dai ?? 0.9)), ...(d.nhay ?? []).map((n) => n.t + n.dai), ...(d.chop ?? []).map((c) => c + 0.3)); return { goc: d, moc, yen };
 }
 /** Động tác lặp: các mốc trong đoạn lặp hiện lại mỗi vòng. Trả cả những mốc đã tới ở giây `t`. */

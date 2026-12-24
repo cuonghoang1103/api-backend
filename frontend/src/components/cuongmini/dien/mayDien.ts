@@ -206,22 +206,22 @@ export function soNet(d: NetMat): NetSo { const thay = new Map<number, number>()
 const TAT = 15; // càng lớn phần chênh tắt càng nhanh
 /** Người điều khiển: giữ động tác đang diễn và phần chênh lúc chuyển. Không có đồng hồ riêng, nơi gọi đưa giờ vào. */
 export class NguoiDien {
-  dt: DongTacSo | null = null; tu = 0; private r0 = new Float64Array(KENH.length); private v0 = new Float64Array(KENH.length); private lucNoi = -9; private netMoi: NetSo | null = null; private netCu: NetSo | null = null; private tuNet = -9;
+  dt: DongTacSo | null = null; tu = 0; private r0 = new Float64Array(KENH.length); private v0 = new Float64Array(KENH.length); private lucNoi = -9; private tat = TAT; private netMoi: NetSo | null = null; private netCu: NetSo | null = null; private tuNet = -9;
   /** Đổi biểu cảm; null = trả mặt về cho động tác. */
   net(d: NetMat | null, gio: number): void { this.netCu = this.netMoi; this.netMoi = d ? soNet(d) : null; this.tuNet = gio; }
   /** Dáng tĩnh (giảm chuyển động): biểu cảm áp thẳng. */
   netTinh(v: Float64Array): Float64Array { const B = this.netMoi; if (B) { for (const i of MAT_MIENG) v[i] = B.thay.get(i) ?? v[i]; B.them.forEach((x, i) => { v[i] += x; }); } return v; }
   get tenNguc(): TenNguc | undefined { return this.netMoi?.nguc; }
   private de(gio: number): ((v: Float64Array) => void) | undefined { const { netCu: A, netMoi: B } = this; if (!A && !B) return undefined; const k = loXo(gio - this.tuNet, 0.34, 0.12); if (k >= 0.9995 && !B) return undefined; return (v) => { for (const i of MAT_MIENG) { const a = A?.thay.get(i) ?? v[i]; const b = B?.thay.get(i) ?? v[i]; v[i] = a + (b - a) * k; } A?.them.forEach((x, i) => { v[i] += x * (1 - k); }); B?.them.forEach((x, i) => { v[i] += x * k; }); }; }
-  /** Bắt đầu động tác mới ở giờ `gio`. */
-  dien(d: DongTacSo | null, gio: number): void {
+  /** Bắt đầu động tác mới ở giờ `gio`. `giay` = nối sang trong bao lâu (0 = đổi ngay); bỏ trống thì chừng 0,3 giây. */
+  dien(d: DongTacSo | null, gio: number, giay?: number): void {
     const nay = this.tinh(gio); const kia = this.tinh(gio - 1 / 120); this.dt = d; this.tu = gio; const de = this.de(gio); const cua = (t: number) => { if (d) return mau(d, t, undefined, de); const x = new Float64Array(DANG_NGHI); de?.(x); return x; }; const A = cua(0); const B = cua(1 / 120);
-    for (let i = 0; i < nay.length; i += 1) { this.r0[i] = nay[i] - A[i]; this.v0[i] = (nay[i] - kia[i] - (B[i] - A[i])) * 120; } /* tay vừa quay trọn một vòng (ném tuyết) thì góc lệch đúng 360 độ: cùng một chỗ, đừng quay ngược lại cả vòng */ for (const i of [SO.aT, SO.aP]) if (Math.abs(this.r0[i]) > 200) this.r0[i] -= Math.sign(this.r0[i]) * 360; this.lucNoi = gio;
+    for (let i = 0; i < nay.length; i += 1) { this.r0[i] = nay[i] - A[i]; this.v0[i] = (nay[i] - kia[i] - (B[i] - A[i])) * 120; } /* tay vừa quay trọn một vòng (ném tuyết) thì góc lệch đúng 360 độ: cùng một chỗ, đừng quay ngược lại cả vòng */ for (const i of [SO.aT, SO.aP]) if (Math.abs(this.r0[i]) > 200) this.r0[i] -= Math.sign(this.r0[i]) * 360; this.tat = giay ? 6 / giay : TAT; if (giay === 0) { this.r0.fill(0); this.v0.fill(0); } this.lucNoi = gio;
   }
   /** Tư thế ở giờ `gio`. */
   tinh(gio: number): Float64Array {
-    const de = this.de(gio); const v = this.dt ? mau(this.dt, Math.max(0, gio - this.tu), undefined, de) : new Float64Array(DANG_NGHI); if (!this.dt) de?.(v); const q = Math.max(0, gio - this.lucNoi); if (q < 0.8) { const e = Math.exp(-TAT * q); for (let i = 0; i < v.length; i += 1) v[i] += (this.r0[i] + (this.v0[i] + TAT * this.r0[i]) * q) * e; } giuNet(v); return v;
+    const de = this.de(gio); const v = this.dt ? mau(this.dt, Math.max(0, gio - this.tu), undefined, de) : new Float64Array(DANG_NGHI); if (!this.dt) de?.(v); const q = Math.max(0, gio - this.lucNoi); const { tat } = this; if (q < 12 / tat) { const e = Math.exp(-tat * q); for (let i = 0; i < v.length; i += 1) v[i] += (this.r0[i] + (this.v0[i] + tat * this.r0[i]) * q) * e; } giuNet(v); return v;
   }
   /** Còn gì đang động không. Hết thì nơi gọi DỪNG vòng lặp. */
-  conDien(gio: number): boolean { return gio - this.lucNoi < 0.8 || gio - this.tuNet < 0.8 || (!!this.dt && (!!this.dt.goc.lap || gio - this.tu < this.dt.yen)); }
+  conDien(gio: number): boolean { return gio - this.lucNoi < 12 / this.tat || gio - this.tuNet < 0.8 || (!!this.dt && (!!this.dt.goc.lap || gio - this.tu < this.dt.yen)); }
 }

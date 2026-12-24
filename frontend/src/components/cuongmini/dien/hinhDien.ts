@@ -64,6 +64,8 @@ const XOE = 'M-5.4 -5 L-8.4 -13 M0 -6 V-15.4 M5.4 -5 L8.2 -12.6';
 const hinhVat = (v: { ten: TenVat; mau?: number }): string => { const h = VAT[v.ten]!; return typeof h === 'function' ? h(v.mau ?? 0) : h; };
 const ngau = (i: number, s: number) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 
+/** Chỗ đeo: tay, giữa hai tay, đầu (mũ), thân (khăn), phủ giữa thân và đầu (chăn), dưới đất, chân, chỗ mắt. */
+export type ChoDeo = 'T' | 'P' | 'giua' | 'do' | 'than' | 'phu' | 'san' | 'chanT' | 'chanP' | 'nhin';
 let dem = 0;
 export class HinhDien {
   readonly svg: SVGSVGElement; private o: Record<string, Element[]> = {}; private cu = new Map<string | Element, M6>(); private so1 = new Map<string | Element, number>(); private hinhCu = new Map<string, Float64Array>(); private dt: DongTac | null = null; private vat: Array<{ e: SVGGElement; v: NonNullable<DongTac['vat']>[number] }> = []; private hat: Array<{ e: SVGGElement; h: HatDien; i: number }> = [];
@@ -169,6 +171,12 @@ export class HinhDien {
     if (ten === 'song') g.querySelectorAll('[data-song]').forEach((e, i) => { const cao = 3.4 + song * [7, 11, 14, 10, 6][i] * (0.55 + 0.45 * Math.sin(t * 17 + i * 1.9)); this.thuoc(e, 'height', cao); this.thuoc(e, 'y', 121.3 - cao / 2); });
     if (ten === 'tien') { const x = g.querySelector('[data-tien]'); if (x && this.moi(x, tien)) this.thuoc(x, 'width', 2 + 26 * tien); }
     if (ten === 'cham') g.querySelectorAll('[data-cham]').forEach((e, i) => { const p = ((t * 1.25 - i * 0.18) % 1 + 1) % 1; const h = p < 0.4 ? Math.sin((p / 0.4) * Math.PI) : 0; this.thuoc(e, 'cy', 121.3 - h * 4); this.moE(e, 0.45 + h * 0.55); });
+  }
+  /** Đeo thêm đồ ngoài động tác (mũ, khăn theo mùa, đồ của cảnh): mỗi món đi theo đúng bộ phận. Gọi lại thì thay hết đồ cũ. */
+  deo(ds: ReadonlyArray<{ o: ChoDeo; truoc?: boolean; html: string }>): void {
+    this.svg.querySelectorAll('[data-deo]').forEach((e) => e.remove()); for (const { o, truoc, html } of ds) { if (!html) continue; const e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); e.setAttribute('data-deo', ''); e.innerHTML = html;
+      if (o === 'T' || o === 'P') { if (truoc) this.o[`tr${o}`][0].append(e); else this.o[`h${o}`][0].prepend(e); /* bàn tay vẽ sau nên nắm đè lên cán */ } else if (o === 'giua') this.o.giua[truoc ? 1 : 0].append(e); else if (o === 'do') this.o.do[0].prepend(e); else if (o === 'than') this.o.nguc[0].parentElement!.append(e); else if (o === 'phu') this.o.dau[0].parentElement!.before(e); else if (o === 'san') this.o[truoc ? 'sanTruoc' : 'san'][0].append(e); else if (o === 'nhin') this.o.nhin[0].append(e); else this.o[o === 'chanT' ? 'cT' : 'cP'][0].append(e); }
+    this.nen?.docMau(); this.nen?.doiCay();
   }
   go() { this.svg.remove(); this.nen?.canvas.remove(); }
 }

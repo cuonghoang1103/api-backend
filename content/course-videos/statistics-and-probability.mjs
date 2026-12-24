@@ -103,5 +103,6 @@ export default {
     'mas291-d7-5-ci-ty-le': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-05-ci-ty-le-8986f1d5.mp4' }, defaultVideoTrack: 'VI'},
     'mas291-d11-2-computer-project-a-z': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/24-computer-project/24-02-computer-project-a-z-299d3fba.mp4' }, defaultVideoTrack: 'VI'},
     'mas291-d2-3-khong-gian-mau-bien-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-03-khong-gian-mau-bien-co-0983139b.mp4' }, defaultVideoTrack: 'VI' },
+    'mas291-d7-3-ci-biet-sigma': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-03-ci-biet-sigma-500277ec.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

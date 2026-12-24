@@ -68,5 +68,6 @@ export default {
     'azd-6-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/06-du-lieu-va-bi-mat/06-05-lab-kiem-ke-hoach-du-lieu-bi-mat-073daba1.mp4' }, defaultVideoTrack: 'VI' },
     'azd-4-4-functions': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-chay-ung-dung/04-04-functions-a884e8cb.mp4' }, defaultVideoTrack: 'VI' },
     'azd-0-9-bat-dau-khi-khong-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/00-bat-dau/00-02-bat-dau-khi-khong-co-df1397e3.mp4' }, defaultVideoTrack: 'VI' },
+    'azd-1-1-neu-da-hoc-aws': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/01-ban-do-va-nen-tang-azure/01-01-neu-da-hoc-aws-7f54d33f.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -6600,7 +6600,7 @@
         {"t":1778.82,"vi":"Bài sau, bài 2.4: gom mọi cờ khởi tạo như pod-network-cidr vào tệp cấu hình kubeadm-config để lưu sạch trong Git."}
       ]
     },
-    "cka-2-4-kubeadm-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/02-dung-cum-bang-kubeadm/02-04-kubeadm-config-868a54bf.mp4","durationSec":2068.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aadcb9b55391de54","etag":"0ce598da642fd32370c1da7f87260082","kichThuoc":141059555,"giay":2074,"goc":1797982703000,"noiDung":"5e3650f29bff01a3"},
+    "cka-2-4-kubeadm-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/02-dung-cum-bang-kubeadm/02-04-kubeadm-config-5148dec8.mp4","durationSec":2068.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aadcb9b55391de54","etag":"e01360e033a033bfd5df2986ae91af8c","kichThuoc":141117871,"giay":2074,"goc":1798071557000,"noiDung":"b46b8655b798aa38"},
       "parts": [
         {"t":0,"den":113.48,"ten":"Ôn bài trước · hôm nay · Tờ đơn đặt hàng và bản sao ở sảnh"},
         {"t":113.48,"den":204.28,"ten":"Một tệp YAML, nhiều tài liệu"},
@@ -8900,7 +8900,7 @@
         {"t":1402.46,"vi":"Bài sau, Bài 4.5: diễn tập thảm hoạ, giả lập mất node control plane và bấm giờ khôi phục thực tế."}
       ]
     },
-    "cka-4-5-dien-tap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-05-dien-tap-28f412c3.mp4","durationSec":1498.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"155bb76e74b30bf6","etag":"2ec15b956b2022061539867235f89996","kichThuoc":108428694,"giay":1504,"goc":1797973851000,"noiDung":"5a8b5ba36a3114c9"},
+    "cka-4-5-dien-tap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-05-dien-tap-7e49be45.mp4","durationSec":1498.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"155bb76e74b30bf6","etag":"eca026d4ff1964c9541256c655613192","kichThuoc":108486235,"giay":1504,"goc":1798071607000,"noiDung":"6e0b51d5ceb1658b"},
       "parts": [
         {"t":0,"den":85.37,"ten":"Ôn bài trước · hôm nay"},
         {"t":85.37,"den":172.76,"ten":"Đĩa cp1 hỏng: mất năm thứ và ba chân kiềng"},
@@ -9460,7 +9460,7 @@
         {"t":1481.41,"vi":"Hẹn gặp bạn ở bài sau, bài 5.2: kiểm tra hạn, gia hạn chứng chỉ và cơ chế tự xoay ở kubelet."}
       ]
     },
-    "cka-5-2-gia-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-02-gia-han-c2b5a1e0.mp4","durationSec":1631.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"554c7e3da5ddbef4","etag":"c53f538ffaec693e8c80dc9dfedfcc5f","kichThuoc":116398870,"giay":1636,"goc":1797986872000,"noiDung":"460f7a8dbc1bd654"},
+    "cka-5-2-gia-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/05-pki-va-bao-mat-control-plane/05-02-gia-han-c2b5a1e0.mp4","durationSec":1631.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"554c7e3da5ddbef4","etag":"c53f538ffaec693e8c80dc9dfedfcc5f","kichThuoc":116398870,"giay":1636,"noiDung":"460f7a8dbc1bd654"},
       "parts": [
         {"t":0,"den":96.13,"ten":"Ôn bài trước · hôm nay · Thẻ ra vào hết hạn cùng một giây"},
         {"t":96.13,"den":217.61,"ten":"Vì sao một năm, và ai gia hạn cái nào"},

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { it } from 'node:test';
-import { DANG_NGHI, DAY_TAY, KENH, MAT, NguoiDien, SO, TAM_TAY, TAY_DUOI, TAY_TREN, VAI, VAI_GAN, VAI_NHAC, VAI_XA, VUON_TOI_DA, choTay, chuanBi, dangTinh, duongHinh, heVuon, duongTay, khopTay, vuonCua, loXo, mau } from './mayDien';
+import { DANG_NGHI, DAY_TAY, KENH, MAT, NguoiDien, SO, TAM_TAY, TAY_DUOI, TAY_TREN, VAI, VAI_GAN, VAI_NHAC, VAI_XA, VUON_TOI_DA, LO_TAY, tamTay, choTay, chuanBi, dangTinh, duongHinh, heVuon, duongTay, khopTay, vuonCua, loXo, mau } from './mayDien';
 import type { DongTac, NetMat } from './kieu';
 import { execFileSync } from 'node:child_process';
 import { MA, MAN } from './maLenh';
@@ -56,6 +56,16 @@ it('động tác đã soát tay: khuỷu không lật đột ngột (khuỷu kh�
 it('đồ cầm tay nằm trong nhóm bàn tay và có ngón nắm đè lên, nên không trượt, không xuyên', () => {
   const ve = doc('./hinhDien.ts'); assert.match(ve, /<g data-o="h\$\{b\}">.*<circle r="9".*<g data-o="v\$\{b\}"><\/g><g data-o="tr\$\{b\}"><\/g><\/g>/); const nam = /const NAM[^=]*= \{([\s\S]*?)\n\};/.exec(ve)![1]; const lt = doc('./vatLapTrinh.ts'); const doi = doc('./vatDoi.ts'); const kep = /const KEP[^=]*= \{(.*)\};/.exec(ve)![1] + /KEP_LAP_TRINH[^=]*= \{(.*)\};/.exec(lt)![1] + /KEP_DOI[^=]*= \{(.*)\};/.exec(doi)![1]; const nam2 = nam + /NAM_LAP_TRINH[^=]*= \{([\s\S]*?)\n\};/.exec(lt)![1] + /NAM_DOI[^=]*= \{(.*)\};/.exec(doi)![1];
   for (const d of DS) for (const x of d.vat ?? []) if (x.ten !== 'ngon' && x.tay !== 'dau' && x.tay !== 'san' && x.tay !== 'lung' && x.tay !== 'vai' && !['conBo', 'denLong', 'chopSang'].includes(x.ten)) assert.ok(new RegExp(`\\b${x.ten}: `).test(x.tay === 'giua' || x.tay === 'nguc' ? kep : nam2), `${d.ten}: ${x.ten} chưa có ngón nắm`);
+});
+it('hình ống tay: gốc ống nằm trong thân ở mọi khung; đường tâm không gãy quá 25 độ mỗi 2 đơn vị; phần ống vẽ trên thân không đè màn hình ngực khi bàn tay không đưa vào ngực', () => {
+  const c = new Float64Array(30);
+  for (const d of DS) { const cam = (b: string) => !!d.go || (d.vat ?? []).some((x) => x.tay === b || x.tay === 'giua' || x.tay === 'nguc'); const s = chuanBi(d); const het = d.dai + (d.lap ? d.lap[1] - d.lap[0] : 0.6);
+    for (const b of ['T', 'P'] as const) for (let t = 0; t <= het; t += 1 / 60) { const v = mau(s, t); const k = khopTay(v, b, false, d.tayXa === b, !!d.tayXa, vuonCua(d, b)); tamTay(k, b, c); const o = `${d.ten} ${b} ${t.toFixed(2)}`;
+      /* thân (khung thân): x 50..118, y 95..143; gốc lùi vào ít nhất 3 */ assert.ok(c[0] >= 53 && c[0] <= 115 && c[1] >= 98 && c[1] <= 140, `${o}: gốc tay ${c[0].toFixed(1)}, ${c[1].toFixed(1)} ra ngoài thân`);
+      let dai = 0; for (let i = 1; i < 14; i += 1) { const ax = c[i * 2] - c[i * 2 - 2]; const ay = c[i * 2 + 1] - c[i * 2 - 1]; const bx = c[i * 2 + 2] - c[i * 2]; const by = c[i * 2 + 3] - c[i * 2 + 1]; const la = Math.hypot(ax, ay); const lb = Math.hypot(bx, by); if (la < 0.05 || lb < 0.05) continue; const goc = (Math.acos(Math.max(-1, Math.min(1, (ax * bx + ay * by) / (la * lb)))) * 180) / Math.PI; assert.ok((goc * 2) / ((la + lb) / 2) < 25, `${o}: ống tay gãy ${((goc * 2) / ((la + lb) / 2)).toFixed(0)} độ mỗi 2 đơn vị`); }
+      if (cam(b) || k.xa || (d.tayXa === b)) continue; const q = v[SO.q]; const tr = 61.5 + q * 13; const ph = 106.5 + q * 13; const trong = (x: number, y: number, le: number) => x > tr + le && x < ph - le && y > 110.5 + le && y < 132 - le; if (trong(k.tay[0], k.tay[1], -9)) continue;
+      for (let i = 1; i <= 14; i += 1) { dai += Math.hypot(c[i * 2] - c[i * 2 - 2], c[i * 2 + 1] - c[i * 2 - 1]); if (dai > LO_TAY) assert.ok(!trong(c[i * 2], c[i * 2 + 1], 3), `${o}: ống tay đè màn hình ngực`); } }
+  }
 });
 it('màn hình ngực không bị tay che, trừ động tác cố ý (cầm bảng, chống cằm, gõ cờ lê)', () => {
   for (const d of DS) { if (['hoi', 'dangNghi', 'goNguc', 'loiMayChu', 'docSach', 'vietBai', 'caCao', 'ngoiCaCao', 'di', 'gitCommit', 'goCode', 'goNhanh', 'saoChayDuoc', 'loiDo', 'vitCaoSu', 'chupAnh', 'bongBong', 'donDo', 'omDo', 'omGoi', 'matMang', 'xem', 'chay', 'diBaLo', 'diLachBach', 'chayMayBay'].includes(d.ten)) continue; let che = 0; let tong = 0; di(d, (v) => { tong += 1; for (const b of ['T', 'P'] as const) { const [x, y] = choTay(b, v[SO[`a${b}`]], v[SO[`n${b}`]]); const tr = 61.5 + v[SO.q] * 13; if (x + 9 > tr + 4 && x - 9 < 106.5 + v[SO.q] * 13 - 4 && y - 9 < 128 && y + 9 > 114) { che += 1; break; } } }, 0); assert.ok(che / tong < (d.goi ? 0.4 : 0.12), `${d.ten} ${((che / tong) * 100).toFixed(0)}% thời gian`); }

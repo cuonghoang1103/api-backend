@@ -16,14 +16,14 @@ export const DangMoi = memo(function DangMoi({ d, net = d, ms, mac, cam, size, u
   const truoc = useRef<{ d: Dang; net: Dang } | null>(null);
   const truc = useMemo(() => { const c = truoc.current; truoc.current = { d, net }; return tuDangCu(d, net, c && c.d === d && c.net !== net ? Math.min(ms, 90) : ms); }, [d, net, ms]);
   /* Đồ của dáng: [chỗ đeo, vẽ trước bàn tay, hình]. Đồ giữa hai tay nằm trong nhóm thân nên xoay ngược lại phần thân nghiêng. */
-  const lung = !!d.lung; const mu = d.khongMu ? null : mac; const ds = useMemo(() => {
+  const lung = !!d.lung; const mu = d.khongMu ? null : mac; const { vat, luoi } = d; const r = cam || vat?.some((v) => v.neo === 'giua') ? d.r : 0; const xoan = net.mat === 'chong'; const ds = useMemo(() => {
     const o: Array<[ChoDeo, boolean, React.ReactNode]> = [];
-    for (const v of d.vat ?? []) { if (v.ten === 'taiNghe') { o.push(['do', false, <TaiNghe key="tn" />]); continue; } const h = VAT[v.ten]; if (!h) continue; const x = v.x || v.y || v.r ? <g transform={`translate(${v.x ?? 0} ${v.y ?? 0}) rotate(${v.r ?? 0})`}>{h}</g> : h; if (v.neo === 'dat') o.push(['san', !!v.truoc, x]); else if (v.neo === 'giua') o.push(['giua', !!v.truoc, <g key="g" transform={`rotate(${-d.r})`}>{x}</g>]); else { o.push([v.neo, !!v.truoc, x]); if (NAM[v.ten]) o.push([v.neo, true, NAM[v.ten]]); } }
-    if (cam) o.push(cam.neo === 'P' ? ['P', false, cam.ve] : ['giua', false, <g key="c" transform={`rotate(${-d.r})`}>{cam.ve}</g>]); if (d.luoi) o.push(['chanT', false, LUOI], ['chanP', false, LUOI]); if (net.mat === 'chong') o.push(['nhin', false, <MatRobot key="x" k="chong" />]);
+    for (const v of vat ?? []) { if (v.ten === 'taiNghe') { o.push(['do', false, <TaiNghe key="tn" />]); continue; } const h = VAT[v.ten]; if (!h) continue; const x = v.x || v.y || v.r ? <g transform={`translate(${v.x ?? 0} ${v.y ?? 0}) rotate(${v.r ?? 0})`}>{h}</g> : h; if (v.neo === 'dat') o.push(['san', !!v.truoc, x]); else if (v.neo === 'giua') o.push(['giua', !!v.truoc, <g key="g" transform={`rotate(${-r})`}>{x}</g>]); else { o.push([v.neo, !!v.truoc, x]); if (NAM[v.ten]) o.push([v.neo, true, NAM[v.ten]]); } }
+    if (cam) o.push(cam.neo === 'P' ? ['P', false, cam.ve] : ['giua', false, <g key="c" transform={`rotate(${-r})`}>{cam.ve}</g>]); if (luoi) o.push(['chanT', false, LUOI], ['chanP', false, LUOI]); if (xoan) o.push(['nhin', false, <MatRobot key="x" k="chong" />]);
     if (mu) { o.push(['do', false, <DoDau key="d" d={mu} u={`${u}m`} lung={lung} />]); o.push(['than', false, <DoCo key="k" d={mu} lung={lung} tayCo={!!cam} />]); } return o;
-  }, [d, cam, net.mat, mu, lung, u]);
+  }, [vat, luoi, r, cam, xoan, mu, lung, u]);
   const kho = useRef<SVGSVGElement>(null); const [pk, datPk] = useState<PhuKien | null>(null); const co = ds.length > 0;
-  useLayoutEffect(() => { const s = kho.current; datPk(s ? ds.map(([o, truocTay], i) => ({ o, truoc: truocTay, html: s.children[i]?.innerHTML ?? '' })) : null); }, [ds]);
+  useLayoutEffect(() => { const s = kho.current; const moi = s ? ds.map(([o, truocTay], i) => ({ o, truoc: truocTay, html: s.children[i]?.innerHTML ?? '' })) : null; /* đồ không đổi thì để yên cây hình */ datPk((c) => (c && moi && c.length === moi.length && c.every((x, i) => x.o === moi[i].o && x.truoc === moi[i].truoc && x.html === moi[i].html) ? c : moi)); }, [ds]);
   /* Cảnh ném tuyết hỏi chỗ bàn tay ([data-k="hP"]) để biết quả cầu bay từ đâu. */ const k = size / 168;
   return <>{co && <svg ref={kho} aria-hidden style={{ display: 'none' }}>{ds.map(([o, t, h], i) => <g key={`${o}${t}${i}`}>{h}</g>)}</svg>}<i data-k="hP" style={{ position: 'absolute', left: d.tP[0] * k, top: d.tP[1] * k, width: 0, height: 0 }} />
     <DienVien trong size={size} truc={truc} phuKien={co ? pk : null} chop={false} veXong={veXong} /></>;

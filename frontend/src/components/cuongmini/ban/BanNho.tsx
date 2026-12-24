@@ -4,6 +4,7 @@ import { memo, useId, useSyncExternalStore } from 'react';
 import '../cuongMiniRobot.css';
 import { DANG, TRANG_THAI, type Dang, type DangRobot, type Khung } from '../dang';
 import { khungChinh, layGiam, ngheGiam, useKichBan } from '../kichBan';
+import { RobotDang } from '../RobotDang';
 import { RobotKhop } from '../RobotKhop';
 import { useDo } from '../doDoi';
 import { DA, type AiDienVien } from './daBan';
@@ -20,5 +21,5 @@ export const BanNho = memo(function BanNho({ ai, size = 64, emote, lan = 0, dang
   const u = `ban${useId().replace(/:/g, '')}`; const giam = useSyncExternalStore(ngheGiam, layGiam, () => false); const ds = dang ? null : kichBan ?? (emote && ai !== 'cuongmini' ? emoteCua(ai, emote) : null); const yen = tinh || giam; const theo = useDo(undefined);
   const { b } = useKichBan(ds && !yen ? { khoa: `${emote ?? 'canh'}-${lan}`, ds } : null, !nghi);
   const d: Dang = dang ? DANG[dang][Math.min(khung, DANG[dang].length - 1)] : b ? b.d : ds ? khungChinh(ds) : ai === 'cuongmini' ? TRANG_THAI.thuong : NGHI;
-  return <span className={`cmr ${className}`} style={{ width: size, height: Math.round(size * 0.98) }} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}><RobotKhop d={d} ms={giam ? 0 : dang ? chuyen : b?.ms ?? 260} u={u} mac={ai === 'cuongmini' ? theo : null} tinh={tinh} nho={nho ?? size < 100} net={nham && MO.has(d.mat) ? { ...d, mat: 'nham' } : undefined} da={ai === 'cuongmini' ? undefined : DA[ai]} /></span>;
+  return <span className={`cmr ${className}`} style={{ width: size, height: Math.round(size * 0.98) }} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>{ai === 'cuongmini' ? <RobotDang d={d} ms={giam ? 0 : dang ? chuyen : b?.ms ?? 260} u={u} mac={theo} tinh={tinh} nho={nho ?? size < 100} size={size} net={nham && MO.has(d.mat) ? { ...d, mat: 'nham' } : undefined} /> : <RobotKhop d={d} ms={giam ? 0 : dang ? chuyen : b?.ms ?? 260} u={u} mac={null} tinh={tinh} nho={nho ?? size < 100} net={nham && MO.has(d.mat) ? { ...d, mat: 'nham' } : undefined} da={DA[ai]} />}</span>;
 });

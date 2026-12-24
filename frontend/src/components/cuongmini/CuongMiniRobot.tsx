@@ -6,12 +6,12 @@
  * Số liệu dáng và kịch bản ở dang.ts, bản vẽ ở hinhRobot.tsx, máy chuyển dáng ở RobotKhop.tsx, đồ đội ở doDoi.tsx, nhịp sống ở dieuKhienRobot.ts và giacQuan.ts.
  * NHẸ MÁY: đứng yên thì không có vòng lặp nào; chỉ lúc đổi dáng mới ghi vài thuộc tính, chừng 25 lần một giây. SVG nội tuyến, không ảnh, không Lottie.
  */
-import { Component, memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import './cuongMiniRobot.css';
 import { DANG, KICH_BAN, LAP, MUNG, TRANG_THAI, VUI, type Dang, type DangRobot, type KieuMat, type ViecRobot } from './dang';
-import { datDaiViec, datNhanNhin, useRobot } from './dieuKhienRobot';
+import { datNhanNhin, useRobot } from './dieuKhienRobot';
 import { CAM_DO, NGU_DO, useDo, type DoRobot } from './doDoi';
-import { baoHong, docCo, ngheCo } from './gan/co';
+import { ChanLoi, useLopMoi } from './gan/lop';
 import { TINH_HUONG, useTinhHuong, type TinhHuong } from './gan/tinhHuong';
 import { khungChinh, layGiam, ngheGiam, toiVach, useKichBan, type Nguon } from './kichBan';
 import { RobotKhop } from './RobotKhop';
@@ -28,13 +28,6 @@ const nguonCua = (mood: CamXucCuongMini, v: ViecRobot | null): Nguon | null => {
   if (v) return { khoa: `v-${v}`, ds: KICH_BAN[v], tu: v === 'ngu' ? 1 : undefined };
   switch (mood) { case 'nghi': case 'noi': return { khoa: mood, ...LAP[mood] }; case 'vui': return { khoa: mood, ds: VUI }; case 'mung': return { khoa: mood, ds: MUNG }; case 'vay': return { khoa: mood, ds: KICH_BAN.vay }; case 'ngu': return { khoa: mood, ds: KICH_BAN.ngu, tu: 1 }; default: return null; }
 };
-/* ── Máy diễn mới, sau cờ tắt mặc định (gan/co.ts). Tắt thì không tải gì và mọi thứ dưới đây trả về đúng như bản cũ. ── */
-type LopMoi = typeof import('./gan/ThanMoi') & typeof import('./gan/anhXa') & typeof import('./gan/DangMoi'); let lopMoi: LopMoi | null = null; let dangTai = false; const choLop = new Set<() => void>();
-const taiLop = () => { if (lopMoi || dangTai) return; dangTai = true; Promise.all([import('./gan/ThanMoi'), import('./gan/anhXa'), import('./gan/DangMoi')]).then(([a, b, c]) => { lopMoi = { ...a, ...b, ...c }; datDaiViec(b.DAI_MOI); choLop.forEach((f) => f()); }).catch(baoHong); };
-const ngheLop = (f: () => void) => { const bo = ngheCo(f); choLop.add(f); if (docCo()) taiLop(); return () => { bo(); choLop.delete(f); }; };
-const useLopMoi = (): LopMoi | null => useSyncExternalStore(ngheLop, () => (docCo() ? lopMoi : null), () => null);
-/** Lớp mới lỗi khi vẽ thì cả trang về bản cũ, không để trống chỗ robot. */
-class ChanLoi extends Component<{ children: ReactNode }, { hong: boolean }> { state = { hong: false }; static getDerivedStateFromError() { return { hong: true }; } componentDidCatch(e: unknown) { baoHong(e); } render() { return this.state.hong ? null : this.props.children; } }
 export const CuongMiniRobot = memo(function CuongMiniRobot({ mood: mood0 = 'thuong', size = 64, hover = false, chopMat = true, className = '', title, tinh = false, choi, viecEp, dang, khung = 0, chuyen = 240, net, mu = false, do: doEp }: {
   mood?: CamXucCuongMini;
   /** Bề ngang (px). Cao ≈ 0,98 × ngang. */

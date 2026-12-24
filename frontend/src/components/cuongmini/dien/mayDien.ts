@@ -237,7 +237,7 @@ export class NguoiDien {
   /** Bắt đầu động tác mới ở giờ `gio`. `giay` = nối sang trong bao lâu (0 = đổi ngay); bỏ trống thì chừng 0,3 giây. */
   dien(d: DongTacSo | null, gio: number, giay?: number): void {
     const nay = this.tinh(gio); const kia = this.tinh(gio - 1 / 120); this.dt = d; this.tu = gio; const de = this.de(gio); const cua = (t: number) => { if (d) return mau(d, t, undefined, de); const x = new Float64Array(DANG_NGHI); de?.(x); return x; }; const A = cua(0); const B = cua(1 / 120);
-    for (let i = 0; i < nay.length; i += 1) { this.r0[i] = nay[i] - A[i]; this.v0[i] = (nay[i] - kia[i] - (B[i] - A[i])) * 120; } /* tay vừa quay trọn một vòng (ném tuyết) thì góc lệch đúng 360 độ: cùng một chỗ, đừng quay ngược lại cả vòng */ for (const i of [SO.aT, SO.aP]) if (Math.abs(this.r0[i]) > 200) this.r0[i] -= Math.sign(this.r0[i]) * 360; this.tat = giay ? 6 / giay : TAT; if (giay === 0) { this.r0.fill(0); this.v0.fill(0); } this.lucNoi = gio;
+    for (let i = 0; i < nay.length; i += 1) { this.r0[i] = nay[i] - A[i]; this.v0[i] = (nay[i] - kia[i] - (B[i] - A[i])) * 120; } /* tay vừa quay trọn một vòng (ném tuyết) thì góc lệch đúng 360 độ: cùng một chỗ, đừng quay ngược lại cả vòng */ for (const i of [SO.aT, SO.aP]) if (Math.abs(this.r0[i]) > 200) this.r0[i] -= Math.sign(this.r0[i]) * 360; this.tat = giay ? 6 / giay : TAT; if (giay === 0) { this.r0.fill(0); this.v0.fill(0); } this.lucNoi = giay === 0 ? gio - 99 : gio;
   }
   /** Tư thế ở giờ `gio`. */
   tinh(gio: number): Float64Array {

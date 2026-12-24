@@ -54,7 +54,7 @@ it('việc nào cũng có lấy đà, làm, rồi trở về dáng đứng; khô
   for (const [t, ds] of Object.entries(KICH_BAN)) { if (['toMo', 'bitMat', 'ngu'].includes(t)) continue; assert.ok(ds.length >= 3, t); assert.ok(['nghi', 'lim'].includes(ds[ds.length - 1].d.mat), t); for (const k of ds) assert.ok(k.ms >= 90, t); assert.ok(daiKichBan(ds) <= 9000, `${t} ${daiKichBan(ds)}`); }
 });
 it('nhẹ máy: CSS không còn hoạt hình cho thân robot, không vòng lặp vô hạn; máy chuyển dáng dừng khi cuộn', () => {
-  assert.deepEqual([...css.matchAll(/@keyframes ([\w-]+)/g)].map((m) => m[1]), ['cmr-fab-vao']); assert.ok(!/infinite/.test(css)); assert.match(khop, /dangCuon\(\)/); assert.match(khop, /cancelAnimationFrame/); assert.ok(!/setState|useState/.test(khop));
+  assert.deepEqual([...css.matchAll(/@keyframes ([\w-]+)/g)].map((m) => m[1]), ['cmr-fab-vao']); assert.ok(!/infinite/.test(css)); assert.match(khop, /dangCuon\(\)/); assert.match(khop, /clearTimeout\(h\)/); assert.ok(!/requestAnimationFrame\(/.test(khop)); assert.ok(!/setState|useState/.test(khop));
 });
 it('mặt lúc nghỉ: mắt nửa vầng phẳng chủ web đã chọn, không miệng; phần lớn thời gian có chớp, liếc, cúi hoặc nhắm mắt', () => {
   assert.match(hinh, /phang = .*h22 a2\.5 2\.5 0 0 1 2\.5 2\.5 v4 a13\.5 13\.5/); assert.deepEqual([TRANG_THAI.thuong.mat, TRANG_THAI.thuong.mieng], ['nghi', null]); assert.match(hinh, /return null; \/\/ lúc nghỉ không có miệng/);

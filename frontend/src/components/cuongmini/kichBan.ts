@@ -1,0 +1,19 @@
+/** Đi kịch bản theo khung chính, dùng chung cho CuongMini và các bạn ở làng. */
+import { useEffect, useState } from 'react';
+import type { Khung } from './dang';
+
+export interface Nguon { khoa: string; ds: readonly Khung[]; /** lặp lại từ khung này */ tu?: number }
+/** Khung đứng lâu nhất: hình thay cho cả kịch bản khi máy đặt giảm chuyển động hoặc avatar đứng yên. */
+export const khungChinh = (ds: readonly Khung[]) => ds.reduce((a, b) => (b.giu > a.giu ? b : a)).d;
+/** Đi hết kịch bản, từng khung một. Lặp thì tối đa chừng ba phút (ngủ quên), rồi đứng ở khung cuối. */
+export function useKichBan(n: Nguon | null, chay: boolean): { b: Khung | null; i: number } {
+  const [tt, datTt] = useState({ khoa: '', i: 0, dem: 0 }); const i = n && tt.khoa === n.khoa ? tt.i : 0; const dem = n && tt.khoa === n.khoa ? tt.dem : 0; const b = n ? n.ds[Math.min(i, n.ds.length - 1)] : null;
+  useEffect(() => {
+    if (!n || !b || !chay) return undefined; const cuoi = i >= n.ds.length - 1; if (cuoi && (n.tu === undefined || dem > 180_000)) return undefined;
+    const h = window.setTimeout(() => datTt({ khoa: n.khoa, i: cuoi ? n.tu ?? 0 : i + 1, dem: dem + b.ms + b.giu }), b.ms + b.giu); return () => window.clearTimeout(h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n?.khoa, i, dem, chay]);
+  return { b, i };
+}
+export const ngheGiam = (f: () => void) => { const m = window.matchMedia?.('(prefers-reduced-motion: reduce)'); m?.addEventListener?.('change', f); return () => m?.removeEventListener?.('change', f); };
+export const layGiam = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');

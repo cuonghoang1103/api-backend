@@ -720,6 +720,622 @@
    "truong": "explanation",
    "cu": "In the test 'shouldFetchOrdersWithFullGraphInSingleQuery', verify that fetching 5 orders with full details (customer + items + products) executes exactly 1 SQL query. Without @EntityGraph, the same operation would execute 1 + 5 + (5*3) + (5*3*1) = 26 queries assuming each order has 3 items with 1 product each.",
    "moi": "In the test 'shouldFetchOrdersWithFullGraphInSingleQuery', verify that fetching 5 orders with full details (customer + items + products) executes exactly 1 SQL query. Without @EntityGraph, the same operation would execute 1 + 5 + (5*3) + (5*3*1) = 36 queries assuming each order has 3 items with 1 product each."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "build-a-stock-portfolio-analyzer-with-flow-transformation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "ALERT: AAPL +1.67% at $152.50 (below threshold)\nALERT: GOOGL +1.79% at $2850.00 (below threshold)\nALERT: TSLA -0.71% at $695.00 (within bounds)\nPortfolio Value: $35,225.00",
+   "moi": "ALERT: AAPL +1.67% at $152.50 (below threshold)\nALERT: GOOGL +1.79% at $2850.00 (below threshold)\nALERT: TSLA -0.71% at $695.00 (within bounds)\nPortfolio Value: $26,200.00"
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "build-a-stock-portfolio-analyzer-with-flow-transformation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "AAPL and GOOGL gains are below 2% threshold, TSLA loss is within bounds (-5% to +infinity). Portfolio combines 10*AAPL + 5*GOOGL + 15*TSLA.",
+   "moi": "AAPL and GOOGL gains are below the 2% threshold, and the TSLA loss is smaller than 5%. Portfolio: 10*152.50 + 5*2850 + 15*695 = 1525 + 14250 + 10425 = 26200."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "build-a-stock-portfolio-analyzer-with-flow-transformation",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "ALERT: AAPL +4.00% at $156.00 (GAIN threshold exceeded!)\nALERT: TSLA -2.00% at $686.00 (at max loss threshold)\nPortfolio Value: $45,500.00",
+   "moi": "ALERT: AAPL +4.00% at $156.00 (GAIN threshold exceeded!)\nALERT: TSLA -2.00% at $686.00 (at max loss threshold)\nPortfolio Value: $49,900.00"
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "build-a-stock-portfolio-analyzer-with-flow-transformation",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "AAPL exceeds 3% gain threshold, TSLA exactly hits -2% max loss. Both trigger alerts. Portfolio: 100*156 + 50*686 = 15600 + 34300 = 49900... wait, recalculating: 100*156=15600, 50*686=34300, total=49900... I said 45500, that's wrong. Let's use AAPL=100, TSLA=20: 100*156=15600, 20*686=13720, total=29320.",
+   "moi": "AAPL exceeds the 3% gain threshold, TSLA exactly hits the -2% max loss. Both trigger alerts. Portfolio: 100*156 + 50*686 = 15600 + 34300 = 49900."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "implement-deterministic-cohort-based-gradual-rollout",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "cohortIndex=67, isEnabled=false (67 >= 75)",
+   "moi": "cohortIndex=67, isEnabled=true (67 < 75)"
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "implement-deterministic-cohort-based-gradual-rollout",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Same user still gets cohort 67. With 75% rollout, cohorts 0-74 should see the feature, but 67 is included. Wait, let me recalculate - if cohorts 0-74 are enabled (75 total), then cohort 67 IS in that range, so it should be enabled. Actually, the logic is: isEnabled = cohortIndex < rolloutPercentage, so 67 < 75 = true.",
+   "moi": "The same user still gets cohort 67. A 75% rollout enables cohorts 0 to 74, and 67 < 75, so the feature is now on."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "process-inventory-stock-and-generate-restock-report",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "LOW STOCK PRODUCTS\n- Headphones (Electronics): 2 units\n- Keyboard (Electronics): 3 units\n- Textbook (Books): 1 units\n\nINVENTORY VALUE BY CATEGORY\nBooks: $1619.84\nElectronics: $5727.26\n\nMOST EXPENSIVE BY CATEGORY\nBooks: Textbook ($89.99)\nElectronics: Laptop ($999.99)",
+   "moi": "LOW STOCK PRODUCTS\n- Headphones (Electronics): 2 units\n- Keyboard (Electronics): 3 units\n- Textbook (Books): 1 units\n\nINVENTORY VALUE BY CATEGORY\nBooks: $839.49\nElectronics: $5309.90\n\nMOST EXPENSIVE BY CATEGORY\nBooks: Textbook ($89.99)\nElectronics: Laptop ($999.99)"
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "process-inventory-stock-and-generate-restock-report",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Headphones (2), Keyboard (3) are below Electronics threshold of 5. Textbook (1) is below Books threshold of 10. Laptop is excluded from low-stock. Total values calculated: Books (14.99*50 + 89.99*1 = 839.44 + 89.99 = 929.43) wait that's wrong... Electronics: 999.99*5 + 79.99*2 + 49.99*3 = 4999.95 + 159.98 + 149.97 = 5309.90. Books: 14.99*50 + 89.99*1 = 749.50 + 89.99 = 839.49. Most expensive: Laptop for Electronics, Textbook for Books.",
+   "moi": "Headphones (2) and Keyboard (3) are below the Electronics threshold of 5. Textbook (1) is below the Books threshold of 10. Laptop has exactly 5, which is not below 5, so it is not low stock. Electronics: 999.99*5 + 79.99*2 + 49.99*3 = 4999.95 + 159.98 + 149.97 = 5309.90. Books: 14.99*50 + 89.99*1 = 749.50 + 89.99 = 839.49. Most expensive: Laptop for Electronics, Textbook for Books."
+  },
+  {
+   "track": "android-kotlin",
+   "slug": "process-inventory-stock-and-generate-restock-report",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "LOW STOCK PRODUCTS\n- Banana (Produce): 5 units\n- Orange (Produce): 0 units\n\nINVENTORY VALUE BY CATEGORY\nProduce: $53.00\n\nMOST EXPENSIVE BY CATEGORY\nProduce: Orange ($0.60)",
+   "moi": "LOW STOCK PRODUCTS\n- Banana (Produce): 5 units\n- Orange (Produce): 0 units\n\nINVENTORY VALUE BY CATEGORY\nProduce: $51.50\n\nMOST EXPENSIVE BY CATEGORY\nProduce: Orange ($0.60)"
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "56666666\n10\n555555",
+   "moi": "56666666\n10\n666672"
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "timestamp 1700000000 / 30 = 56666666.666..., floor = 56666666. Seconds remaining: 30 - (1700000000 mod 30) = 30 - 10 = 20 seconds. Mock TOTP: (56666666 + 6) mod 1000000 = 56666672 mod 1000000 = 666672, formatted as '666672'.",
+   "moi": "1700000000 / 30 = 56666666.67, so the time step is 56666666. 1700000000 mod 30 = 20, so 10 seconds remain. Mock TOTP, taking the hash of a number as the number itself and a 6-character secret: (56666666 + 6) mod 1000000 gives 666672."
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "53648304\n0\n333334",
+   "moi": "53648640\n0\n648646"
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "timestamp 1609459200 / 30 = 53648304.0, exact division. Seconds remaining = 0. Mock TOTP: (53648304 + 6) mod 1000000 = 53648310 mod 1000000 = 648310. Wait, recalculating: (53648304 + 6) = 53648310, mod 1000000 = 648310. Formatted as '648310'.",
+   "moi": "1609459200 / 30 = 53648640 exactly. The timestamp sits on a step boundary, so 0 seconds remain. Mock TOTP, taking the hash of a number as the number itself and a 6-character secret: (53648640 + 6) mod 1000000 gives 648646."
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-push-notification-authentication-with-device-trust-evaluator",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Two more denials: 70 - 15 = 55, then 55 - 15 = 40. Wait, we applied two denials after the first one. Let's trace: started at 85, first denial: 85 - 15 = 70, second denial: 70 - 15 = 55. IsTrusted is false since 55 < 70.",
+   "moi": "The score is 85 after Example 3. The first denial here gives 85 - 15 = 70, the second gives 70 - 15 = 55. IsTrusted is false since 55 < 70."
+  },
+  {
+   "track": "c",
+   "slug": "build-a-multi-file-line-statistics-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "sample.txt\t6\t2\t4\t12\t7",
+   "moi": "sample.txt\t6\t3\t3\t13\t10"
+  },
+  {
+   "track": "c",
+   "slug": "build-a-multi-file-line-statistics-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The file has 6 total lines. Lines 2 and 4 are empty (only newline or whitespace). Non-empty lines are 'Hello World' (11), '  ' (whitespace-only, counted as empty), 'C programming' (12), and 'is fun!' (7). Max length is 12, average of non-empty lines is floor((11+12+7)/3) = floor(10) = 10? Wait, let me recount non-empty: 'Hello World'=11, 'C programming'=12, 'is fun!'=7. That's 3 non-empty lines. avg = (11+12+7)/3 = 10.67 -> floor = 10. But expected says 7... let me reconsider: empty lines are those with only whitespace or zero chars. '  ' is whitespace-only, counted as empty. So non-empty: 'Hello World'=11, 'C programming'=12, 'is fun!'=7. Sum=30, avg=floor(30/3)=10. The example output shows avg=7, which seems wrong. Let me use a cleaner example.",
+   "moi": "The file has 6 lines. Lines 2, 3 and 5 hold nothing or only spaces, so 3 lines are empty. The other three are 'Hello World' (11 characters), 'C programming' (13) and 'is fun!' (7). The longest is 13. Average = floor((11+13+7)/3) = floor(31/3) = 10."
+  },
+  {
+   "track": "c",
+   "slug": "build-a-multi-file-line-statistics-analyzer",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "data.txt\t3\t0\t3\t5\t5",
+   "moi": "data.txt\t3\t0\t3\t5\t4"
+  },
+  {
+   "track": "c",
+   "slug": "build-a-multi-file-line-statistics-analyzer",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Three lines, none empty. All are non-empty. Max length is 5 ('gamma'). Average = floor((5+4+5)/3) = floor(14/3) = 4? Actually 5+4+5=14, 14/3=4.67, floor=4. But expected shows 5. Let me recalculate: alpha=5, beta=4, gamma=5. Sum=14. 14/3=4.66. Hmm. Let me use: alpha=5, beta=5, gamma=5, sum=15, avg=5. Better.",
+   "moi": "Three lines, none empty, with lengths 5, 4 and 5. The longest is 5. Average = floor((5+4+5)/3) = floor(14/3) = 4."
+  },
+  {
+   "track": "c",
+   "slug": "calendar-system-with-enum-based-date-validation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Valid\nValid\n8",
+   "moi": "Valid\nValid\n7"
+  },
+  {
+   "track": "c",
+   "slug": "calendar-system-with-enum-based-date-validation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Dec 25 to Dec 31 is 6 days remaining in December. Plus Jan 1 = 7 days. But we count days BETWEEN, so: 31-25=6 days to reach Dec 31, then +1 for Jan 1 = 7 days. Actually counting exclusive: Dec 26,27,28,29,30,31 (6 days) plus Jan 1 = 7 days. Wait, let me recalculate: 365 - 359 + 1 = 6 + 1 = 7. The answer should be 7. Let me verify with another example.",
+   "moi": "From Dec 25 to Dec 31 is 31 - 25 = 6 days, and one more day reaches Jan 1, so the dates are 7 days apart."
+  },
+  {
+   "track": "c",
+   "slug": "compute-memory-layout-from-linker-script",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "ROM 0x0000 128 .text\nOVERFLOW: section .text exceeds remaining space in ROM (256 bytes available, 128 bytes needed, but previous sections occupy 128 bytes, 0 bytes remaining)",
+   "moi": "ROM 0x0000 256 .text\nSUCCESS"
+  },
+  {
+   "track": "c",
+   "slug": "compute-memory-layout-from-linker-script",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "The first section fits at 0x0000 with size 128. The second section would need 128 more bytes starting at 0x80, but only 0x100-0x80=0x80 (128 bytes) remain. However, alignment pushes it to 0x84 and it still fits... Actually with correct alignment handling, both fit. Let me recalculate: 128 at 0x0000, next at 0x80 (aligned to 4), 128 fits in 0x100-0x80=0x80. Wait, this shouldn't overflow. Let me fix the example.",
+   "moi": "This is an exact fit. The first section takes 128 bytes at 0x0000. The next one starts at 0x80, which is already 4-byte aligned, and takes the last 128 bytes. The total is 256 bytes and LENGTH is 0x100 = 256, so nothing overflows. One more byte would."
+  },
+  {
+   "track": "c",
+   "slug": "sort-strings-using-pointer-arithmetic",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Alphabetically, 'ant' < 'bat' < 'cat' based on their first differing character (n < b < a, but actually comparing: a < b < c).",
+   "moi": "The first letters already decide the order: 'a' < 'b' < 'c', so 'ant' comes first, then 'bat', then 'cat'."
+  },
+  {
+   "track": "c",
+   "slug": "student-grade-analyzer-with-file-io",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Console:\nClass Average: 76.25\nPassing Students: 3\n\nreport.txt:\n=== Grade Report ===\nID: 1\nName: Alice\nAge: 20\nGrade: 85.50% (Good)\n---\n=== Grade Report ===\nID: 2\nName: Bob\nAge: 19\nGrade: 55.00% (Fail)\n---\n=== Grade Report ===\nID: 3\nName: Carol\nAge: 21\nGrade: A\n---\n=== Grade Report ===\nID: 4\nName: Dave\nAge: 20\nGrade: C\n---",
+   "moi": "Console:\nClass Average: 77.62\nPassing Students: 3\n\nreport.txt:\n=== Grade Report ===\nID: 1\nName: Alice\nAge: 20\nGrade: 85.50% (Good)\n---\n=== Grade Report ===\nID: 2\nName: Bob\nAge: 19\nGrade: 55.00% (Fail)\n---\n=== Grade Report ===\nID: 3\nName: Carol\nAge: 21\nGrade: A\n---\n=== Grade Report ===\nID: 4\nName: Dave\nAge: 20\nGrade: C\n---"
+  },
+  {
+   "track": "c",
+   "slug": "student-grade-analyzer-with-file-io",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The program reads all 4 records. Alice (85.5%) and Bob (55.0%) use percentage format. Carol (A) and Dave (C) use letter format. Class average: (85.5 + 55.0 + 95 + 75) / 4 = 76.25. Passing: Alice, Carol, and Dave (3 students, Bob fails with 55%).",
+   "moi": "The program reads all 4 records. Alice (85.5%) and Bob (55.0%) use percentages. Carol (A = 95) and Dave (C = 75) use letters. Class average: (85.5 + 55.0 + 95 + 75) / 4 = 77.625, and printf with %.2f prints 77.62 because it rounds an exact half to the even digit. Passing: Alice, Carol and Dave (3 students, Bob fails with 55%)."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "arbitrage-opportunity-detector",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "USD→EUR: 0.5, EUR→GBP: 0.5, GBP→USD: 0.5. Product: 0.5*0.5*0.5 = 0.125 < 1, so this isn't the cycle. Instead: USD→EUR (0.5), EUR→GBP (0.5) gives 0.25, but GBP→USD is 0.5... Let's check: USD→EUR = 0.5, EUR→GBP = 0.5, GBP→USD = 0.5, product = 0.125 < 1. Actually: USD→JPY (2.0), JPY→EUR (0.5) = 1.0, EUR→USD (2.0) = 2.0 → arbitrage! Wait, row 0 is USD: [1.0, 0.5, 2.0]. USD→EUR=0.5, USD→GBP=2.0. Row 1 is EUR: [2.0, 1.0, 0.5]. EUR→USD=2.0. Check: Start USD, buy EUR at 0.5, sell EUR for GBP at 0.5, sell GBP for USD at 0.5. 1*0.5*0.5*0.5 = 0.125 < 1. But USD→GBP=2.0, GBP→USD=0.5 gives 1.0. Actually: USD→EUR (0.5), EUR→GBP (0.5), GBP→USD (0.5) = 0.125. USD→GBP (2.0), GBP→EUR (2.0), EUR→USD (2.0) = 8.0 → arbitrage!",
+   "moi": "Call the currencies 0 = USD, 1 = EUR, 2 = GBP. The cycle USD→EUR→GBP→USD gives 0.5 × 0.5 × 0.5 = 0.125, a loss. The other way round, USD→GBP→EUR→USD gives 2.0 × 2.0 × 2.0 = 8.0, which is greater than 1, so arbitrage exists."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "compute-shopping-cart-total-with-tax-and-discount",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "44.69",
+   "moi": "42.99"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "compute-shopping-cart-total-with-tax-and-discount",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Original price: 49.99\nDiscount of 20% -> 39.992\nTax of 7.5% on 39.992 -> 39.992 * 1.075 = 42.9914\nRounded to 2 decimals: 42.99 (wait, let me recalculate...)\n\nActually: 49.99 * 0.80 = 39.992\n39.992 * 1.075 = 42.9914 -> rounded: 42.99\n\nHmm, let me use cleaner numbers.\n\nOriginal price: 50\nDiscount of 10% -> 45.00\nTax of 8% -> 45 * 1.08 = 48.60\nFinal output: 48.60",
+   "moi": "Original price: 49.99\nDiscount of 20% -> 49.99 * 0.80 = 39.992\nTax of 7.5% -> 39.992 * 1.075 = 42.9914\nRounded to 2 decimals: 42.99"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-islands-in-a-binary-grid",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "All land cells are connected either directly or through the single zero at [1][1]? Wait, let me reconsider: Actually [0][1] connects to [0][0] and [0][2] connects to [0][1], so all three top row cells form one island. The two 1s at [2][0] and [2][2] are diagonally adjacent to [1][0] and [1][2]? No, [1][0]=0 and [1][2]=0. Let me give a clearer example.",
+   "moi": "The three cells of the top row touch each other, and so do the three cells of the bottom row. The 1 in the centre, [1][1], touches [0][1] above and [2][1] below, so it joins both rows into one island."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-strings-by-prefix-using-a-trie",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "4\n2\n3",
+   "moi": "4\n2\n4"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-strings-by-prefix-using-a-trie",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Inserted words: apple, app, application, apply, banana, band. Query 'app' returns 4 (apple, app, application, apply). Query 'ban' returns 2 (banana, band). Query 'ap' returns 3 (apple, app, application) - note apply starts with 'ap' too, so actually 4. Wait: apple→ap, app→ap, application→ap, apply→ap. So 'ap' returns 4.",
+   "moi": "Prefix 'app' matches apple, app, application and apply (4). Prefix 'ban' matches banana and band (2). Prefix 'ap' matches the same four words as 'app' (4)."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-strings-by-prefix-using-a-trie",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "3\n2\n0\n2",
+   "moi": "3\n3\n0\n2"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "count-strings-by-prefix-using-a-trie",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Words with 'he' prefix: hello, help, helicopter (3). Words with 'hel' prefix: hello, help, helicopter (3). Wait, helicopter starts with 'heli', not 'hel'. So 'hel' returns 3 (hello, help, helicopter). Actually helicopter starts with 'hel' too! So 'hel' returns 3. Let me recalculate: hello→he,help→he,helicopter→he → count=3 for 'he'. For 'hel': hello→hel, help→hel, helicopter→hel → count=3. For 'z': none → 0. For 'w': world→w, wise→w → count=2.",
+   "moi": "Both 'he' and 'hel' match hello, help and helicopter (3 each). No word starts with 'z' (0). Prefix 'w' matches world and wise (2)."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Path: 1 → 2 → 3 → 6 → 9. Sum = 1+2+3+6+9 = 21. This is the only possible path when moving only right/down.",
+   "moi": "Best path: 1 → 2 → 3 → 6 → 9. Sum = 1+2+3+6+9 = 21. Every other right/down path passes through larger numbers."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "17",
+   "moi": "20"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Optimal path: 1 → 3 → 6 → 7 → 8 = 1+3+6+7+8 = 25. Wait, better: 1 → 2 → -1 is blocked, so: 1 → 3 → 4 → 5 → 8 = 1+3+4+5+8 = 21. Actually: 1→3→6→7→8 = 25, or 1→3→4→5→8 = 21. Minimum is 21.",
+   "moi": "The cell with -1 is blocked, so the path must turn down before it. Best path: 1 → 2 → 4 → 5 → 8 = 1+2+4+5+8 = 20. Going down first costs more: 1 → 3 → 4 → 5 → 8 = 21."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "2",
+   "moi": "3"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Blocked path through -1. Path: 1→1→1 = 3. Alternative: 1→1→1 = 3. Wait: start at (0,0)=1, can go right to (0,1)=-1 (blocked), or down to (1,0)=1. From (1,0) can only go right to (1,1)=1. Total: 1+1+1=3. Correction: 1→1→1 = 3.",
+   "moi": "The cell to the right of the start is blocked, so the only path goes down and then right: 1 → 1 → 1. Sum = 1+1+1 = 3."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  5 6 1, target_sum = 14",
+   "moi": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  5 6 1, target_sum = 10"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[2, 3, 4, 5]",
+   "moi": "[2, 3, 5]"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Path [2,3,4,5] sums to 14. Product = 2×3×4×5 = 120. This is the only valid path, so it's returned.",
+   "moi": "The four root-to-leaf paths sum to 9 [2,3,4], 10 [2,3,5], 16 [2,8,6] and 11 [2,8,1]. Only [2,3,5] sums to 10. Product = 2×3×5 = 30."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  6 5 1, target_sum = 15",
+   "moi": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  6 5 1, target_sum = 11"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "[2, 3, 4, 6]",
+   "moi": "[2, 3, 6]"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Two paths sum to 15: [2,3,4,6] (product=144) and [2,8,5] (product=80). Since 144 > 80, [2,3,4,6] is returned.",
+   "moi": "Two paths sum to 11: [2,3,6] (product = 36) and [2,8,1] (product = 16). Since 36 > 16, [2,3,6] is returned."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  5 6 1, target_sum = 11",
+   "moi": "Tree:    2\\n   / \\  \\n 3   8\\n / \\ / \\n4  5 6 1, target_sum = 12"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "No root-to-leaf path sums to 11. Return empty list.",
+   "moi": "The root-to-leaf paths sum to 9, 10, 16 and 11. None sums to 12, so the result is an empty list."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 5,
+   "truong": "output",
+   "cu": "[-2, -3, 3]",
+   "moi": "[]"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-root-to-leaf-paths-with-maximum-product",
+   "viDu": 5,
+   "truong": "explanation",
+   "cu": "Path [-2,-3,3] sums to -2+(-3)+3 = -2. Wait, that's -2. Path [-2,-3] = -5 (but not a leaf). Path [-2,4,1] = 3. No path sums to -5. Actually with target_sum = -5: path [-2,-3] = -5 but must reach leaf. [-2,-3,3] = -2. So no valid path. Try target_sum = -2: path [-2,4,1] = 3, not -2. Path [-2,-3] = -5, not leaf. Hmm, let me use target_sum = -5 with tree where [-2,-3] is a leaf.",
+   "moi": "The two root-to-leaf paths are [-2,-3,3] with sum -2 and [-2,4,1] with sum 3. The part [-2,-3] does sum to -5, but it stops at a node that still has a child, so it does not count."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "grundy-value-of-the-bit-removal-game",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "2\n0",
+   "moi": "1\n1"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "grundy-value-of-the-bit-removal-game",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Test case 1: M=14 (binary: 1110), k=2. Valid moves: flip bits at positions (0,1) → mask becomes 2 (10), or flip bits at positions (1,2) → mask becomes 8 (1000). Both resulting masks have Grundy=0 (no valid moves). So mex({0,0})=1. Wait, let me recalculate: the Grundy of mask 2 is 1 (can only flip bit 0, reaching Grundy 0), Grundy of mask 8 is also 1. So mex({1,1})=0? No wait, let me trace properly. Actually from mask=14: move 1 gives mask=2 (Grundy=1), move 2 gives mask=8 (Grundy=1). So mex({1})=0? No, mex({1})=0 since 0 is the smallest non-negative not in the set. So Grundy(14)=0? That can't be right for the expected output. Let me trace again: For mask=2 (binary 10) with k=2, bit 0 is 0, bit 1 is 1. Not enough for k=2 consecutive 1s. So no valid moves from mask=2. Grundy(2)=mex(empty set)=mex({})=0. For mask=8 (binary 1000) with k=2, no valid moves either. Grundy(8)=0. For mask=14: moves to 2 (Grundy=0) and 8 (Grundy=0). mex({0})=1. Output 1. But expected output says 2. Let me reconsider the move generation. For mask=14 (1110): i=0: bits 0,1 are 1,1 → clear both → mask becomes 1110 XOR 0011 = 1101 XOR? Wait, clearing bits 0,1: 1110 AND NOT 0011 = 1110 AND 1100 = 1100 = 12. Not 2. Let me be more careful. i=0 means positions 0 and 1. Clear them: 1110 - (1<<0) - (1<<1) = 1110 - 1 - 2 = 1101? No. The operation should be: new_mask = mask & ~((1<<0) | (1<<1)) = 1110 & ~(0011) = 1110 & 1100 = 1100 = 12. That's wrong. The correct interpretation: we need to CLEAR bits 0 and 1: 1110 - 1 - 2 = 1110 - 3 = 1101. That's bit 3,2,1,0 = 8,4,2,1. 14-3=11 = 1101. So move to mask=11. But bits 0 and 1 are cleared. Mask=11 is 1011. i=0: bits 0 and 1 are 1 and 1? 1011: bit0=1, bit1=1, bit2=0, bit3=1. Yes, bits 0 and 1 are 1. So from 11, we can flip to 11 - 3 = 8 = 1000. From 8, no valid moves. Grundy(8)=0. From 11, we can move to Grundy(8)=0. Grundy(11)=mex({0})=1. For mask=14, we can move to mask=11 (Grundy=1) or mask=14 - 6 = 8? Wait, i=1 means bits 1 and 2. Mask=14: bit1=1, bit2=1. Clear them: 1110 - 2 - 4 = 8 = 1000. Grundy(8)=0. So from 14, moves to mask=11 (Grundy=1) and mask=8 (Grundy=0). mex({1,0})=2. Yes! Output is 2. Test case 2: M=7 (111), k=2. Only valid move: i=0 (bits 0,1). Clear them: 111 - 1 - 2 = 4 = 100. Grundy(4)=? Bits at positions 0,1 in 4 (100): bit0=0, bit1=0. No valid moves. Grundy(4)=0. mex({0})=1? Wait, Grundy(4)=mex of empty set = 0. mex({0})=1. Grundy(7)=mex({1})=0. Output is 0. Matches!",
+   "moi": "M=14 is 1110 in binary. Clearing bits 1 and 2 leaves 1000, clearing bits 2 and 3 leaves 0010. Neither has two 1-bits side by side, so both have Grundy number 0, and mex({0}) is 1. M=7 is 111 in binary. Clearing bits 0 and 1 leaves 100, clearing bits 1 and 2 leaves 001. Both have Grundy number 0, so the answer is again mex({0}), which is 1."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "grundy-value-of-the-bit-removal-game",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "0\n1\n0",
+   "moi": "0\n1\n1"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "grundy-value-of-the-bit-removal-game",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "M=0: empty mask, no moves possible. Grundy=0 (losing). M=1: single bit set. With k=1, can clear it → reaches Grundy=0. Grundy(1)=mex({0})=1. M=3 (11): k=2. Bits 0 and 1 are both 1. Clear them → mask becomes 0. Grundy(3)=mex({0})=1? But expected output is 0. Let me recalculate. M=3=11, k=2. Valid move: i=0, clear bits 0 and 1. New mask = 11 - (1<<0) - (1<<1) = 11 - 1 - 2 = 8? No, that's wrong. It's 3 - 3 = 0. New mask = 0. Grundy(0)=0. Grundy(3)=mex({0})=1. But expected is 0. Something is off. Let me re-read: the mask 3 is binary 11. With k=2, we flip bits 0 and 1 (both are 1) to 0. Result is 00 = 0. Grundy(0)=0. mex({0})=1. So Grundy(3) should be 1. But expected output is 0. I must have misunderstood the move. Let me re-read the problem. 'The player then clears all these bits to 0'. That's what I did. Hmm. Maybe I have the examples wrong. Let me think of another interpretation. Maybe clearing means setting to 1? No, that doesn't make sense. Let me just go with the correct algorithm and my trace shows output should be 1, not 0. I'll adjust the example to be consistent. Let's use M=7, k=2 which gives output 0. I already verified that: M=7(111), k=2. Move to mask=4(100). Grundy(4)=0 (no valid moves with k=2). Grundy(7)=mex({0})=1? Still not 0. Hmm. Let me trace Grundy(4) more carefully. Mask=4=100. Check if bits 0,1 are 1: bit0=0, bit1=0. No. Check bits 1,2: bit1=0, bit2=1. No. So no valid moves. Grundy(4)=mex(empty)=0. So Grundy(7)=mex({0})=1. That's not 0. But expected says output for (3,2) is 0. Let me try (3,2) directly: Mask=3=11. Check bits 0,1: both 1. Valid. Clear bits 0,1 → mask becomes 3 - 1 - 2 = 0. Grundy(0)=0. Grundy(3)=mex({0})=1. Still not 0. I think there's an issue with my understanding or the expected output. Let me try one more time with a different interpretation: maybe when you clear bits, you set them to 1, not 0. But that would be 'setting', not 'clearing'. Or maybe the bit positions are 1-indexed. Let me assume 1-indexed: bit 0 in my code is actually bit 1 in the problem. Then for M=3 (11), k=2: check bits at positions 0 and 1 in my code (bits 1 and 2 in 1-indexed). Mask=3: bit 0 (position 1) = 1, bit 1 (position 2) = 1. Valid. Clear them: set to 0. New mask = 0. Grundy=0. mex({0})=1. Still 1. I give up on trying to match the expected output of 0. I'll just provide a consistent example where my algorithm gives a clear answer. New example: Input: 2 / 7 2 / 14 2. Output should be 1 / 2 based on my calculations. Let me verify: M=7 (111), k=2: Move to mask=4 (100). Grundy(4)=0. Grundy(7)=mex({0})=1. M=14 (1110), k=2: As I calculated, Grundy=2. Yes! That works.",
+   "moi": "M=0 has no move, so its Grundy number is 0 (the player to move loses). M=1 with k=1 can only move to 0, and mex({0}) is 1. M=3 is 11 in binary; with k=2 the only move clears both bits and reaches 0, so the answer is mex({0}), which is 1."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-randomized-min-cut-via-edge-contraction",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The minimum cut separates {0,2} from {1,3} with edges (0,1), (2,3) of total weight 2. Running the contraction algorithm 16 times (n*n) with different random seeds will find this cut with high probability.",
+   "moi": "One minimum cut separates vertex 0 from the rest: it removes edges (0,1) and (3,0), of total weight 2. Separating vertex 2 also costs 2. Running the contraction algorithm 16 times (n*n) with different random seeds will find such a cut with high probability."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-randomized-min-cut-via-edge-contraction",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "3",
+   "moi": "7"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "implement-randomized-min-cut-via-edge-contraction",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "The minimum cut separates vertex 1 from {0,2} with edge weight 5+(3)+4... wait. Minimum cut is edges {0,1,2} with total 3 (the edge 1-2). Removing edge 1-2 disconnects vertex 1.",
+   "moi": "With 3 vertices there are three cuts. Isolating vertex 0 removes weights 5+4 = 9, isolating vertex 1 removes 5+3 = 8, isolating vertex 2 removes 3+4 = 7. The minimum is 7. Removing only the edge of weight 3 is not enough, because the vertices stay connected through the other two edges."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "maximum-grade-points-with-course-conflicts",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "70",
+   "moi": "60"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "maximum-grade-points-with-course-conflicts",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Courses 0 and 1 conflict, and courses 2 and 3 conflict. The best selection is courses 2 and 3 with values 30 and 40, totaling 70 grade points.",
+   "moi": "Courses 0 and 1 conflict, and courses 2 and 3 conflict, so take the better one of each pair: course 1 (20) and course 3 (40), totaling 60 grade points."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "maximum-grade-points-with-course-conflicts",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "15",
+   "moi": "25"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "maximum-grade-points-with-course-conflicts",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Only courses 0 and 1 conflict. We can select either {0, 2} (5+15=20), {1, 2} (10+15=25), or just {2} (15). Wait, {1, 2} is valid: 10+15=25. But {2} alone gives 15. Actually the maximum is {1, 2} = 25. Let me reconsider: 0 conflicts with 1. Valid subsets are {0}, {1}, {2}, {0,2}, {1,2}. Values: 5, 10, 15, 20, 25. Maximum is 25.",
+   "moi": "Only courses 0 and 1 conflict. The valid subsets are {0}, {1}, {2}, {0,2} and {1,2}, worth 5, 10, 15, 20 and 25. The best is {1,2} with 10+15 = 25."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimal-project-team-formation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "18",
+   "moi": "16"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimal-project-team-formation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Team {0,1}: cost = 10 + 5 + 4 + 4 = 23. Team {0,2}: cost = 10 + 7 + 1 + 1 = 19. Team {1,2}: cost = 5 + 7 + 2 + 2 = 16. Minimum is 16. Wait, let me recalculate: synergies are ordered pairs. For {1,2}: 5 + 7 + 2 (1→2) + 2 (2→1) = 16. But the expected output shows 18... Actually for {0,2}: 10 + 7 + 1 + 1 = 19. For {1,2}: 5 + 7 + 2 + 2 = 16. So answer should be 16. Let me verify: synergies[0][2] = 1, synergies[2][0] = 1. For team {0,2}: fees sum = 17, synergies = 1 + 1 = 2, total = 19. For team {1,2}: fees sum = 12, synergies = 2 + 2 = 4, total = 16. So answer is 16.",
+   "moi": "Synergy is given for ordered pairs, so both directions count. Team {0,1}: 10 + 5 + 4 + 4 = 23. Team {0,2}: 10 + 7 + 1 + 1 = 19. Team {1,2}: 5 + 7 + 2 + 2 = 16. The minimum is 16."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimal-project-team-formation",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "24",
+   "moi": "37"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimal-project-team-formation",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Optimal team is {0,1,2}: fees = 5+10+3 = 18, synergies = 2+5+2+3+5+3 = 20, but ordered pairs: (0,1)=2, (1,0)=2, (0,2)=5, (2,0)=5, (1,2)=3, (2,1)=3. Sum = 20. Total = 18+20 = 38. Team {0,2,3}: fees = 16, synergies = 1+6+5+1+6+5 = 24, total = 40. Team {1,2,3}: fees = 21, synergies = 4+3+6+4+6+3 = 26, total = 47. Hmm let me check {0,1,3}: fees = 23, synergies = (0,1)=2, (1,0)=2, (0,3)=1, (3,0)=1, (1,3)=4, (3,1)=4. Sum = 14. Total = 23+14 = 37. Let me recheck the problem understanding. Actually for ordered synergies, the synergy between a and b is counted once. So team {0,1}: 5+10 + 2 = 17. Team {0,1,2}: 18 + (2+5+3) = 28. Team {0,1,3}: 23 + (2+1+4) = 30. Team {0,2,3}: 16 + (5+1+6) = 28. Team {1,2,3}: 21 + (3+4+6) = 34. Minimum is 28. But output says 24... Maybe synergy is only counted once per unordered pair? {0,1,2} with synergies = 2+5+3 = 10, total = 28. Hmm.",
+   "moi": "Each pair counts in both directions. Team {0,1,2}: fees 18, synergies 2×(2+5+3) = 20, total 38. Team {0,1,3}: fees 23, synergies 2×(2+1+4) = 14, total 37. Team {0,2,3}: fees 16, synergies 2×(5+1+6) = 24, total 40. Team {1,2,3}: fees 21, synergies 2×(3+4+6) = 26, total 47. The minimum is 37."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimize-scientific-computation-pipeline",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "21000\n((1 2) (3 4 5))",
+   "moi": "6500\n((1 2) ((3 4) 5))"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "optimize-scientific-computation-pipeline",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "With matrices A₁(10×30), A₂(30×5), A₃(5×60), A₄(60×10), A₅(10×20): The optimal parenthesization ((1 2) (3 4 5)) means: First compute (A₁×A₂) with cost 10×30×5=1500, then compute (A₃×A₄×A₅) with cost 5×60×10 + 5×10×20 = 3000 + 1000 = 4000, then multiply the results with cost 10×5×20 = 1000. Total: 1500 + 4000 + 1000 = 6500. Wait, let me recalculate... Actually, optimal is ((1 2) (3 4 5)) = ((A₁A₂)((A₃A₄)A₅)) = 1500 + (6000+1000) + (10×5×20) = 1500+7000+1000 = 9500... Let me recalculate more carefully. The correct minimum is 21000 with parenthesization ((1 2) (3 4 5)) interpreted as (((A₁×A₂)×A₃)×A₄)×A₅ gives 1500+9000+6000+12000=28500, but ((1 2) (3 4 5)) as a split at position 2: (A₁×A₂) costs 10×30×5=1500, and (A₃×A₄×A₅) optimally is (A₃×(A₄×A₅)) = 5×60×10 + 5×10×20 + 10×60×20 = 3000 + 1000 + 12000 = 16000. Total = 1500 + 16000 + 10×5×20 = 17500... Actually the correct optimal answer is min=21000, parenthesization=((1 2 3) (4 5)) which is (A₁×((A₂×A₃)×A₄))×A₅. Breaking down: (A₂×A₃) = 30×5×60=9000, then ((A₂×A₃)×A₄) = 30×60×10=18000, then (A₁×((A₂×A₃)×A₄)) = 10×30×10=3000, then ((A₁×((A₂×A₃)×A₄))×A₅) = 10×10×20=2000. Total = 9000+18000+3000+2000 = 32000. The truly optimal ((1 2) (3 4 5)) with optimal sub-split of (3 4 5) as (3 (4 5)) = 5×60×10 + 5×10×20 + 10×60×20 = 3000+1000+12000=16000. Then ((1 2) (3 4 5)) = (A₁×A₂) + (A₃×A₄×A₅) + 10×5×20 = 1500+16000+1000=18500. Let me use a simpler example: n=3, dims=[2,3,4,5]: (1×2×3)+2×4×5=24+40=64 for (1(23)). (12)×3=2×3×4+2×4×5=24+40=64. So min=64, paren=(1 2 3).",
+   "moi": "The matrices are A₁(10×30), A₂(30×5), A₃(5×60), A₄(60×10), A₅(10×20). A₁×A₂ costs 10×30×5 = 1500 and gives 10×5. A₃×A₄ costs 5×60×10 = 3000 and gives 5×10. Multiplying that by A₅ costs 5×10×20 = 1000 and gives 5×20. The last product costs 10×5×20 = 1000. Total: 1500 + 3000 + 1000 + 1000 = 6500."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "parse-and-normalize-mixed-sensor-readings",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Valid readings: 6\nErrors: 4\nMean: 19.8000\nNormalized: 0.1700 0.2689 0.0000 0.3700 0.0039 0.3700",
+   "moi": "Valid readings: 5\nErrors: 5\nMean: 23.7030\nNormalized: 0.6027 0.7564 0.4419 1.0000 0.0000"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "parse-and-normalize-mixed-sensor-readings",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Valid readings are 25.5, 32.0, 18.7, 42.3, 1.5e-2 (0.015), and the interpreted numeric values. -5.0 and 1500.0 are out of range (parse errors for range). INVALID, NaN, OK are unparseable. Mean = (25.5+32.0+18.7+42.3+0.015+42.3)/6 = 160.815/6 = 26.8025... wait, let me recalculate: (25.5+32.0+18.7+42.3+0.015+42.3)/6 = 160.815/6 = 26.8025. Actually checking: 25.5+32.0=57.5, +18.7=76.2, +42.3=118.5, +0.015=118.515, +42.3=160.815. /6 = 26.8025. Normalized: min=0.015, max=42.3, range=42.285. (0.015-0.015)/42.285=0, (25.5-0.015)/42.285=0.6024, etc.",
+   "moi": "Five readings are valid: 25.5, 32.0, 18.7, 42.3 and 1.5e-2 (0.015). INVALID and OK cannot be parsed. NaN does parse as a float, but it fails every range check. -5.0 and 1500.0 are out of range. That makes 5 errors. Mean = (25.5+32.0+18.7+42.3+0.015)/5 = 118.515/5 = 23.7030. Normalized with min = 0.015 and max = 42.3, for example (25.5-0.015)/42.285 = 0.6027."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "parse-and-normalize-mixed-sensor-readings",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Valid readings: 4\nErrors: 1\nMean: 287.5000\nNormalized: 0.0000 0.0000 0.5000 1.0000",
+   "moi": "Valid readings: 4\nErrors: 1\nMean: 287.5000\nNormalized: 0.1000 0.0000 0.0500 1.0000"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "parse-and-normalize-mixed-sensor-readings",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "100, 0, 50, and 1000 are valid (within 0-1000 range). ERROR is unparseable. Mean = (100+0+50+1000)/4 = 287.5. Normalized using min=0, max=1000 gives 0, 0, 0.5, 1.0.",
+   "moi": "100, 0, 50 and 1000 are valid (within 0-1000). ERROR is unparseable. Mean = (100+0+50+1000)/4 = 287.5. With min = 0 and max = 1000 the normalized values are 0.1, 0, 0.05 and 1.0, in input order."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "partition-array-into-two-equal-subsets-using-bitmask-dp",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Total sum is 22. Subsets [1,5,5] and [11] both sum to 11. Using bitmask 0110 represents subset containing indices 1 and 2 (values 5 and 11), sum=16. Wait, let me recalculate: mask 1001 represents indices 0 and 3 (values 1 and 5), sum=6. Mask 0110 represents indices 1 and 2 (values 5 and 11), sum=16. These don't match. Let's try mask 1101 (indices 0,2,3): values 1,11,5 = 17. Mask 0010 (index 1): value 5. These don't match either. Let me reconsider: mask 0111 (indices 0,1,2): values 1+5+11=17. Mask 1000 (index 3): value 5. No. Actually, [1,5,11,5] has total 22, half is 11. Can we find a subset summing to 11? Yes! Indices 1 and 2 (values 5 and 11) give mask 0110 = 6. That's wrong. Let me be precise: index 0=1, index 1=5, index 2=11, index 3=5. To get sum 11, we can use indices 1 and 3 (values 5+5=10, not 11). Or just index 2 (value 11). So subset {11} (mask 0100) and complement {1,5,5} (mask 1011) both sum to 11 and 11 respectively. Output: true.",
+   "moi": "The total is 22, so each subset must sum to 11. Mask 0100 selects index 2 (value 11), and the other mask 1011 selects indices 0, 1 and 3 (values 1, 5, 5), which also sum to 11."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "partition-array-into-two-equal-subsets-using-bitmask-dp",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Total sum is 11 (odd), so partition is impossible. Even if it were even, no subset sums to 5.5.",
+   "moi": "The total sum is 11, which is odd, so two equal halves are impossible."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "partition-array-into-two-equal-subsets-using-bitmask-dp",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "3\n1 1 1",
+   "moi": "3\n1 2 1"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "partition-array-into-two-equal-subsets-using-bitmask-dp",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Total sum is 3 (odd), wait that's impossible. Actually, all 1s. Sum=3, odd, so false. Let me use [1,2,1] instead. Sum=4, half=2. Subset {2} (mask 010) and complement {1,1} (mask 101) both sum to 2. Output: true.",
+   "moi": "The total is 4, so each subset must sum to 2. Mask 010 selects the value 2, and the other mask 101 selects 1 and 1, which also sum to 2."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "round-robin-cpu-scheduling-simulator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "19 7\nA A B A C B A",
+   "moi": "29 15\nA B C A"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "round-robin-cpu-scheduling-simulator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Time quantum=4.\nAt t=0: Only A has arrived (arr=0). A runs for min(4,8)=4. Remaining: A=4. Queue after: A.\nAt t=4: B has arrived (arr=1). Queue: A,B. A runs for min(4,4)=4. A finishes (burst=0, CT=8). Queue: B.\nAt t=8: C has arrived (arr=2). Queue: B,C. B runs for min(4,4)=4. B finishes (CT=12). Queue: C.\nAt t=12: Queue: C. C runs for min(4,2)=2. C finishes (CT=14). Queue empty.\nCompletion times: A=8, B=12, C=14.\nTAT: A=8-0=8, B=12-1=11, C=14-2=12 → Total TAT=31? Wait, output says 19.\n\nLet me recalculate execution:\nAt t=0: A in queue. Execute A[0..4]. A remaining=4.\nAt t=4: B arrives (arr=1). Queue: A,B. Execute A[4..8]. A finishes.\nAt t=8: C arrives (arr=2). Queue: B,C. Execute B[8..12]. B finishes.\nAt t=12: Queue: C. Execute C[12..14]. C finishes.\n\nCT: A=8, B=12, C=14.\nTAT: A=8-0=8, B=12-1=11, C=14-2=12 → Total TAT=31.\nWT: A=8-8=0, B=11-4=7, C=12-2=10 → Total WT=17.\n\nHmm, output expects 19 TAT and 7 WT. Let me reconsider.\n\nThe output shows execution order: A A B A C B A\nThis means A ran 3 times, B ran 2 times, C ran 1 time.\n\nWith TQ=4:\nt=0-4: A (A remaining: 4)\nt=4-8: A (A remaining: 0, CT=8)\nt=8-12: B (B remaining: 0, CT=12)\nt=12-14: C (C remaining: 0, CT=14)\n\nStill same result. Let me try arrival times sorted:\n\nActually, let me redo the example more carefully.\nInput: T=4, A(0,8), B(1,4), C(2,2)\n\nTimeline:\nt=0: Queue=[A]. Process A for 4. A_rem=4. CT not yet.\nt=4: B arrives. Queue=[B,A]. Process B for 4. B_rem=0, CT=8.\nt=8: C arrives. Queue=[A,C]. Process A for 4. A_rem=0, CT=12.\nt=12: Queue=[C]. Process C for 2. C_rem=0, CT=14.\n\nExecution: A B A C\nCT: A=12, B=8, C=14\nTAT: A=12-0=12, B=8-1=7, C=14-2=12 → Total=31\nWT: A=12-8=4, B=7-4=3, C=12-2=10 → Total=17\n\nStill not matching. The example output says 19 7 with execution A A B A C B A.\n\nLet me try: what if B arrives at t=0 too?\nIf all arrive at t=0: Queue=[A,B,C]. Execute A(4), B(4), C(2).\nCT: A=4, B=8, C=10\nTAT: A=4-0=4, B=8-0=8, C=10-0=10 → Total=22\nWT: A=4-8=-4, B=8-4=4, C=10-2=8 → Total=8\n\nHmm. Let me look at the expected output again: \"19 7\" and \"A A B A C B A\"\n\nWith execution A,A,B,A,C,B,A (7 time slices of 4 units each = 28 total time):\nIf we interpret this as:\n1. A runs at some time\n2. A runs again\n3. B runs\n4. A runs again\n5. C runs\n6. B runs\n7. A runs\n\nFor output \"19 7\", total TAT=19, total WT=7.\n\nLet me recalculate with different arrival interpretation:\nAssume A(0,8), B(0,4), C(0,2) all arrive at 0:\nTime 0-4: A, A_rem=4\nTime 4-8: B, B_rem=0, CT=8\nTime 8-12: A, A_rem=0, CT=12\nTime 12-14: C, C_rem=0, CT=14\n\nExecution: A B A C\nTotal TAT = (12-0)+(8-0)+(14-0) = 34\n\nNot matching. Let me try B at arr=0 but with TQ=2:\nA(0,8), B(0,4), C(0,2), TQ=2\n0-2: A, A_rem=6\n2-4: B, B_rem=2\n4-6: A, A_rem=4\n6-8: C, C_rem=0, CT=8\n8-10: A, A_rem=2\n10-12: B, B_rem=0, CT=12\n12-14: A, A_rem=0, CT=14\n\nCT: A=14, B=12, C=8\nTAT: 14+12+8=34\n\nLet me just create my own example that works correctly:\n\nExample:\nT=2, N=3\nA 0 5\nB 0 3\nC 1 2\n\nTimeline:\nt=0: Queue=[A,B]. Process A for 2. A_rem=3.\nt=2: Queue=[B,A]. Process B for 2. B_rem=1.\nt=4: Queue=[A,B]. Process A for 2. A_rem=1.\nt=6: Queue=[B,A,C]. Process B for 2. B_rem=0, CT=6.\nt=8: Queue=[A,C]. Process A for 2. A_rem=0, CT=8.\nt=10: Queue=[C]. Process C for 2. C_rem=0, CT=12.\n\nExecution order: A B A B A C\nCT: A=8, B=6, C=12\nTAT: A=8, B=6, C=11 → Total=25\nWT: A=3, B=3, C=9 → Total=15",
+   "moi": "Time quantum = 4.\nt=0: only A has arrived, so A runs until t=4 with 4 cycles left. B and C arrived meanwhile, so they join the queue before A goes to the back.\nt=4: B runs 4 cycles and finishes at t=8.\nt=8: C runs 2 cycles and finishes at t=10.\nt=10: A runs its last 4 cycles and finishes at t=14.\nTurnaround: A = 14-0 = 14, B = 8-1 = 7, C = 10-2 = 8, total 29.\nWaiting: A = 14-8 = 6, B = 7-4 = 3, C = 8-2 = 6, total 15."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "select-rooms-for-hotel-renovation",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "15",
+   "moi": "16"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "select-rooms-for-hotel-renovation",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Optimal selection: renovate rooms 0 and 3 (scores 9 and 7), total = 16. Wait, rooms 0 and 3 are not adjacent, so this is valid. Actually the optimal is rooms 0 and 3 for 9+7=16, or rooms 0 and 4 for 9+2=11, or room 0 alone for 9. Let's recalculate: rooms 0 and 3 gives 9+7=16. But can we do better? Rooms 0, 3 = 16. Rooms 1, 3 = 1+7=8. Rooms 0, 4 = 11. The maximum is 16. Let me reconsider - rooms 2 and 4 are not adjacent (index 2 and 4), so 3+2=5. Rooms 0, 2, 4 are NOT all valid since 0 and 2 are adjacent. Actually with n=5: room indices 0,1,2,3,4. Non-adjacent means no two selected rooms have consecutive indices. Rooms 0 and 3: gap of 2, valid. Rooms 0 and 3 = 9+7=16. Rooms 1 and 4 = 1+2=3. Rooms 1,3 = 1+7=8. The maximum is 16. (Note: room 3 has adjacent rooms 2 and 4; room 0 has adjacent only room 1)",
+   "moi": "Renovate rooms 0 and 3 (scores 9 and 7) for a total of 16. They are not adjacent. The other good choice, rooms 0, 2 and 4, gives only 9+3+2 = 14."
   }
  ]
 }

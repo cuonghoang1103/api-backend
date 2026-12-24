@@ -79,5 +79,12 @@ export default {
     'fde-10-2-co-dung-that-khong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/10-ban-giao-va-playbook/10-02-co-dung-92937cb2.mp4' }, defaultVideoTrack: 'VI' },
     'fde-10-3-ban-giao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/10-ban-giao-va-playbook/10-03-ban-giao-a3fbc1c2.mp4' }, defaultVideoTrack: 'VI' },
     'fde-10-4-playbook': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/10-ban-giao-va-playbook/10-04-playbook-4ac829c1.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-10-5-phan-hoi-san-pham': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/10-ban-giao-va-playbook/10-05-san-pham-a7775137.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-10-6-lab-ban-giao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/10-ban-giao-va-playbook/10-06-lab-ban-giao-3d890ecc.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-11-1-tan-cong-qua-phieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-01-tan-cong-6bf40ace.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-11-2-ro-ri': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-02-ro-ri-a10be544.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-11-3-luat-du-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-03-luat-7124637c.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-11-5-hop-dong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-05-hop-dong-5e4ee51b.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-11-6-lab-ra-soat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-06-lab-ra-soat-af355290.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -11,6 +11,7 @@
 - **Cách sửa:** `lib/cuonMuot.ts` phủ một lớp trong suốt trong lúc lăn chuột, chỉ ở /, /courses, /academy, /roadmap. Bông rơi vẽ ở luồng phụ (OffscreenCanvas), gỡ khỏi khung hình khi đang cuộn. `mucMay.ts` là một nguồn mức máy, tự đo lúc cuộn, nhớ một ngày, nghe theo Cài đặt.
 - **Ảnh hưởng:** bốn trang trên, chỉ với chuột; tuyết và mức máy ở mọi trang có lớp mùa.
 - **Bài học:** đo từng lớp trước khi đổ cho lớp mới thêm. Đo cuộn phải nhiều lượt xen kẽ: cùng một cấu hình dao động 16 tới 40%, ba lượt mà chênh dưới mười điểm thì chưa kết luận được.
+
 ### 24/12/2026 — CuongMini — đắp người tuyết "lệch cả tay", người đứng thẳng, sau lưng có mảng tím cắt cạnh (KHOP2412)
 - **Triệu chứng:** một tay vắt ngang bụng như gãy khớp, bàn tay không chạm quả tuyết, thân không cúi, mắt nhìn đi chỗ khác; đổi dáng thì nhảy hình.
 - **Nguyên nhân:** `hinhRobot.tsx` vẽ mỗi cánh tay bằng một đường viết tay riêng cho từng khung, không có vai, khuỷu hay điểm chạm chung; đồ vật đặt theo số khác (`doVat.tsx`, CSS). Mảng tím là `.cmr-fab-nen`, nền chuyển màu bị ô 80 px cắt.

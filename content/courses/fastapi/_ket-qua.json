@@ -1,0 +1,86 @@
+{
+ "0-1-tay": {
+  "bam": "ea2660d6660c47",
+  "ra": [
+   "$ uv run ask.py /parcels/SM-2001\n200 OK\n{\n  \"code\": \"SM-2001\",\n  \"sender\": \"C10\",\n  \"receiver\": \"Phạm Minh Quân\",\n  \"phone\": \"0000 200100\",\n  \"address\": \"143 phố Cây Bàng\",\n  \"district\": \"Tân Bình\",\n  \"depot\": \"SG\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"cod\": 250000,\n  \"status\": \"delivered\",\n  \"driver\": \"D09\",\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py DELETE /parcels/SM-2001\n…\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n$ uv run ask.py /invoices/SM-2001\n…\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\nGET /parcels/SM-2001 b''\nINFO:     127.0.0.1:… - \"GET /parcels/SM-2001 HTTP/1.1\" 200 OK\nGET /parcels/SM-1 b''\nINFO:     127.0.0.1:… - \"GET /parcels/SM-1 HTTP/1.1\" 404 Not Found\nDELETE /parcels/SM-2001 b''\nINFO:     127.0.0.1:… - \"DELETE /parcels/SM-2001 HTTP/1.1\" 200 OK\nGET /invoices/SM-2001 b''\nINFO:     127.0.0.1:… - \"GET /invoices/SM-2001 HTTP/1.1\" 200 OK",
+   "$ uv run ask.py /parcels/SM-2001\n200 OK\n{\n  \"code\": \"SM-2001\",\n  \"sender\": \"C10\",\n  \"receiver\": \"Phạm Minh Quân\",\n  \"phone\": \"0000 200100\",\n  \"address\": \"143 phố Cây Bàng\",\n  \"district\": \"Tân Bình\",\n  \"depot\": \"SG\",\n  \"weight_kg\": 2.5,\n  \"fee\": 21000,\n  \"cod\": 250000,\n  \"status\": \"delivered\",\n  \"driver\": \"D09\",\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py DELETE /parcels/SM-2001\n…\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n$ uv run ask.py /invoices/SM-2001\n…\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\nGET /parcels/SM-2001 b''\nINFO:     127.0.0.1:… - \"GET /parcels/SM-2001 HTTP/1.1\" 200 OK\nGET /parcels/SM-1 b''\nINFO:     127.0.0.1:… - \"GET /parcels/SM-1 HTTP/1.1\" 404 Not Found\nDELETE /parcels/SM-2001 b''\nINFO:     127.0.0.1:… - \"DELETE /parcels/SM-2001 HTTP/1.1\" 200 OK\nGET /invoices/SM-2001 b''\nINFO:     127.0.0.1:… - \"GET /invoices/SM-2001 HTTP/1.1\" 200 OK"
+  ]
+ },
+ "0-1-fastapi": {
+  "bam": "88afa40d07e454",
+  "ra": [
+   "$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}\n$ uv run ask.py DELETE /parcels/SM-2001\n405 Method Not Allowed\nallow: GET\n{\n  \"detail\": \"Method Not Allowed\"\n}\n$ uv run ask.py /invoices/SM-2001\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run ask.py /price weight_kg==heavy\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"float_parsing\",\n      \"loc\": [\n        \"query\",\n        \"weight_kg\"\n      ],\n      \"msg\": \"Input should be a valid number, unable to parse string as a number\",\n      \"input\": \"heavy\"\n    }\n  ]\n}",
+   "$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}\n$ uv run ask.py DELETE /parcels/SM-2001\n405 Method Not Allowed\nallow: GET\n{\n  \"detail\": \"Method Not Allowed\"\n}\n$ uv run ask.py /invoices/SM-2001\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run ask.py /price weight_kg==heavy\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"float_parsing\",\n      \"loc\": [\n        \"query\",\n        \"weight_kg\"\n      ],\n      \"msg\": \"Input should be a valid number, unable to parse string as a number\",\n      \"input\": \"heavy\"\n    }\n  ]\n}"
+  ]
+ },
+ "0-1-goi-thang": {
+  "bam": "f54048c4d7f349",
+  "ra": [
+   "$ uv run by_hand.py\n{'type': 'http.response.start', 'status': 200, 'headers': [(b'content-length', b'29'), (b'content-type', b'application/json')]}\n{'type': 'http.response.body', 'body': b'{\"weight_kg\":2.5,\"fee\":21000}'}",
+   "$ uv run by_hand.py\n{'type': 'http.response.start', 'status': 200, 'headers': [(b'content-length', b'29'), (b'content-type', b'application/json')]}\n{'type': 'http.response.body', 'body': b'{\"weight_kg\":2.5,\"fee\":21000}'}"
+  ]
+ },
+ "0-1-cong-ban": {
+  "bam": "23d0050bce1ee7",
+  "ra": [
+   "$ uv run uvicorn main:app --port 8000\n…\nERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8000): address already in use\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.",
+   "$ uv run uvicorn main:app --port 8000\n…\nERROR:    [Errno 48] error while attempting to bind on address ('127.0.0.1', 8000): address already in use\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete."
+  ]
+ },
+ "0-1-trung-ten": {
+  "bam": "cebfce0939dfa9",
+  "ra": [
+   "$ uv run python fastapi.py\n…\nImportError: cannot import name 'FastAPI' from 'fastapi' (consider renaming '/home/an/tra-don/fastapi.py' if it has the same name as a library you intended to import)",
+   "$ uv run python fastapi.py\n…\nImportError: cannot import name 'FastAPI' from 'fastapi' (consider renaming '/home/an/tra-don/fastapi.py' if it has the same name as a library you intended to import)"
+  ]
+ },
+ "0-1-lab-tay": {
+  "bam": "f5bba2c0d0a2d7",
+  "ra": [
+   "$ uv run ask.py DELETE /parcels/SM-2001\n405 Method Not Allowed\nallow: GET\n{\n  \"detail\": \"Method Not Allowed\"\n}\n$ uv run ask.py /invoices/SM-2001\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /parcels/SM-2001\n…\n  \"status\": \"delivered\",\n  \"driver\": \"D09\",\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}",
+   "$ uv run ask.py DELETE /parcels/SM-2001\n405 Method Not Allowed\nallow: GET\n{\n  \"detail\": \"Method Not Allowed\"\n}\n$ uv run ask.py /invoices/SM-2001\n404 Not Found\n{\n  \"detail\": \"Not Found\"\n}\n$ uv run ask.py /parcels/SM-2001\n…\n  \"status\": \"delivered\",\n  \"driver\": \"D09\",\n  \"promised\": \"2026-12-25\",\n  \"internal_note\": \"\"\n}"
+  ]
+ },
+ "0-1-lab-kho": {
+  "bam": "7e041dde99ad0c",
+  "ra": [
+   "$ uv run ask.py /depots/HN/waiting\n200 OK\n{\n  \"depot\": \"HN\",\n  \"waiting\": 2\n}\n$ uv run ask.py /depots/HUE/waiting\n200 OK\n{\n  \"depot\": \"HUE\",\n  \"waiting\": 2\n}\n$ uv run ask.py /depots/SG/waiting\n200 OK\n{\n  \"depot\": \"SG\",\n  \"waiting\": 9\n}\n$ uv run ask.py /depots/DN/waiting\n404 Not Found\n{\n  \"detail\": \"no depot DN\"\n}",
+   "$ uv run ask.py /depots/HN/waiting\n200 OK\n{\n  \"depot\": \"HN\",\n  \"waiting\": 2\n}\n$ uv run ask.py /depots/HUE/waiting\n200 OK\n{\n  \"depot\": \"HUE\",\n  \"waiting\": 2\n}\n$ uv run ask.py /depots/SG/waiting\n200 OK\n{\n  \"depot\": \"SG\",\n  \"waiting\": 9\n}\n$ uv run ask.py /depots/DN/waiting\n404 Not Found\n{\n  \"detail\": \"no depot DN\"\n}"
+  ]
+ },
+ "0-2-tach": {
+  "bam": "67eb7a4c42a01c",
+  "ra": [
+   "$ uv run routes.py\nGET    /parcels/{code}\nGET    /depots\nGET    /depots/{depot}/waiting\n$ uv run ask.py /depots\n200 OK\n[\n  \"HN\",\n  \"HUE\",\n  \"SG\"\n]\n$ uv run ask.py /depots/HUE/waiting\n200 OK\n{\n  \"depot\": \"HUE\",\n  \"waiting\": 2\n}\n$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}",
+   "$ uv run routes.py\nGET    /parcels/{code}\nGET    /depots\nGET    /depots/{depot}/waiting\n$ uv run ask.py /depots\n200 OK\n[\n  \"HN\",\n  \"HUE\",\n  \"SG\"\n]\n$ uv run ask.py /depots/HUE/waiting\n200 OK\n{\n  \"depot\": \"HUE\",\n  \"waiting\": 2\n}\n$ uv run ask.py /parcels/SM-1\n404 Not Found\n{\n  \"detail\": \"no parcel SM-1\"\n}"
+  ]
+ },
+ "0-2-vong": {
+  "bam": "9a73f44ad95e68",
+  "ra": [
+   "$ uv run python -c \"import main\"\n…\nImportError: cannot import name 'PARCELS' from 'main' (consider renaming '/home/an/tra-don/main.py' if it has the same name as a library you intended to import)",
+   "$ uv run python -c \"import main\"\n…\nImportError: cannot import name 'PARCELS' from 'main' (consider renaming '/home/an/tra-don/main.py' if it has the same name as a library you intended to import)"
+  ]
+ },
+ "0-2-hai-lan": {
+  "bam": "49e182416a9010",
+  "ra": [
+   "$ uv run routes.py\nGET    /parcels/parcels/{code}",
+   "$ uv run routes.py\nGET    /parcels/parcels/{code}"
+  ]
+ },
+ "0-2-bien": {
+  "bam": "d2cd44d2e5a457",
+  "ra": [
+   "$ uv run look.py\nSHOW_DOCS: True | the variable: None | bool: False\n$ SHOW_DOCS=0 uv run look.py\nSHOW_DOCS: False | the variable: '0' | bool: True",
+   "$ uv run look.py\nSHOW_DOCS: True | the variable: None | bool: False\n$ SHOW_DOCS=0 uv run look.py\nSHOW_DOCS: False | the variable: '0' | bool: True"
+  ]
+ },
+ "0-2-lab": {
+  "bam": "0dd69fa8a983c8",
+  "ra": [
+   "$ uv run python -c \"from price import fee; print(fee(2.5), fee(0.9))\"\n21000 15000\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run guard.py\n4 routes, all known\n$ uv run try_debug.py; echo \"exit code $?\"\nNEW  GET    /debug/people\nexit code 1",
+   "$ uv run python -c \"from price import fee; print(fee(2.5), fee(0.9))\"\n21000 15000\n$ uv run ask.py /price weight_kg==2.5\n200 OK\n{\n  \"weight_kg\": 2.5,\n  \"fee\": 21000\n}\n$ uv run guard.py\n4 routes, all known\n$ uv run try_debug.py; echo \"exit code $?\"\nNEW  GET    /debug/people\nexit code 1"
+  ]
+ }
+}

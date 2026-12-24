@@ -1,4 +1,12 @@
-# Khoá FastAPI: kế hoạch (chờ duyệt, 24/12/2026)
+# Khoá FastAPI: kế hoạch (đã duyệt 24/12/2026)
+
+| Chương | Trạng thái |
+|---|---|
+| Thế giới Tra Đơn, bộ chạy, bộ kiểm | xong |
+| 0 | xong, chờ soát |
+| 1 tới 14 | chưa soạn |
+
+Chạy lại output: `FA_BO=<thư mục có data/ và pyproject.toml> node content/courses/fastapi/_chay.mjs --py <python 3.14 có đủ gói>` (thêm `--het` để chạy lại tất cả). Kiểm: `node content/courses/fastapi/_kiem.mjs --py <python> --link`. Dựng gói tải: `_du-lieu/dong-goi.sh`.
 
 Làm theo cách của khoá RAG và AI Agents: output nào cũng chạy thật, không viết tay; mỗi phần một commit; người khác soát từng chương. Khoá này không gọi mô hình trả tiền ở bất cứ đâu.
 

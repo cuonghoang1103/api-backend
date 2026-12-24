@@ -5,6 +5,8 @@
  * Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { ghep } from './fastapi/_chung.mjs';
+import SOAN from './fastapi/_cac-chuong.mjs'; // bài đã soạn thật; bài còn lại hiện đề cương "Đang soạn". Xem fastapi/_KE-HOACH.md
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -20,7 +22,7 @@ export default {
     shortDescription: 'Build production APIs with FastAPI: routing, Pydantic v2, dependency injection, SQLModel + PostgreSQL, JWT auth, background tasks, SSE streaming for AI responses, testing and Docker deploy.|||Xây API production với FastAPI: routing, Pydantic v2, dependency injection, SQLModel + PostgreSQL, xác thực JWT, tác vụ nền, streaming SSE cho AI, testing và deploy Docker.',
     description: 'Khoá FastAPI đi từ route và Pydantic model tới một API production thật. Nội dung: định tuyến và tham số path/query/body, Pydantic v2 (validate, serialize, response_model), dependency injection với Depends, SQLModel/SQLAlchemy 2.0 + PostgreSQL cùng migration bằng Alembic, xác thực JWT với OAuth2PasswordBearer, background task, streaming Server-Sent Events cho phản hồi AI theo thời gian thực, xử lý lỗi và middleware, test với pytest + httpx.AsyncClient, và đóng gói Docker để deploy. Ví dụ xuyên suốt là một API có tích hợp gọi LLM streaming — đúng dạng backend đang cần cho các ứng dụng AI hiện nay.',
     whatYouLearn: 'Thiết kế route rõ ràng với path/query/body param được validate tự động; làm chủ Pydantic v2 cho input lẫn output; dùng Depends để chia sẻ logic (DB session, auth, phân trang) không lặp code; nối PostgreSQL qua SQLModel/SQLAlchemy 2.0 với Alembic quản lý migration; dựng xác thực JWT chuẩn OAuth2; chạy tác vụ nền không chặn response; trả lời dạng streaming (SSE) cho ứng dụng AI; viết test async đầy đủ; và đóng gói Docker + Uvicorn/Gunicorn để deploy.',
-    requirements: 'Biết Python ở mức khoá "Python for Backend & AI" trên trang này (hàm, class, type hint, async/await cơ bản). Nên biết SQL cơ bản. Có PostgreSQL chạy được, dùng Docker là nhanh nhất (khoá Docker của CuongThai bao phần đó).',
+    requirements: 'Biết Python ở mức khoá "Python for Backend & AI" trên trang này (hàm, class, type hint, async/await cơ bản). Nên biết SQL cơ bản. Không cần cài sẵn PostgreSQL hay Docker: tới Chương 4, một lệnh cài gói là có PostgreSQL thật. Docker chỉ cần từ Bài 10.2.',
     documentsNote: 'Tài liệu chính: fastapi.tiangolo.com • docs.pydantic.dev (v2) • docs.sqlalchemy.org (2.0) • sqlmodel.tiangolo.com • alembic.sqlalchemy.org • www.uvicorn.org.',
   },
   sections: khung('fa', [
@@ -29,6 +31,7 @@ export default {
       ['bat-dau-khi-khong-co', 'Start here (2/2) — APIs without validation, and how to study this course', 'Bắt đầu tại đây (2/2) — API không validate dữ liệu, và cách học khoá này', 'Tình huống: request sai kiểu làm sập service ở tầng dưới · Lộ trình: routing → data → auth → AI streaming → deploy · Đối chiếu nhanh với khoá Node.js/Express đã học'],
       ['cai-dat', 'Installing FastAPI and running your first server', 'Cài đặt FastAPI và chạy server đầu tiên', 'uv add fastapi "uvicorn[standard]" · uvicorn main:app --reload · Trang /docs tự sinh (Swagger UI)'],
       ['cau-truc-du-an', 'Project structure for a real API', 'Cấu trúc dự án cho một API thật', 'Tách routers/models/schemas/services · APIRouter và include_router · Nơi đặt cấu hình và biến môi trường'],
+      ['quiz', 'Section 0 quiz', 'Kiểm tra Mục 0', '10 câu có giải thích'],
     ]],
     ['Chapter 1 — Routing and Pydantic basics', 'Chương 1 — Routing và Pydantic căn bản', 'Path, query, body param — và validate tự động.', [
       ['path-query', 'Path and query parameters', 'Tham số path và query', '@app.get với kiểu param tự validate · Query optional với giá trị mặc định · Enum cho tham số giới hạn giá trị'],
@@ -36,6 +39,9 @@ export default {
       ['response-model', 'Response models and serialization', 'Response model và serialize dữ liệu', 'response_model lọc field trả về · model_config và alias · Trả danh sách và phân trang cơ bản'],
       ['http-status', 'Status codes and raising HTTPException', 'Mã trạng thái HTTP và HTTPException', 'status_code trên route · raise HTTPException(404, …) · Chuẩn hoá response lỗi'],
       ['openapi-versioning', 'OpenAPI in practice: the generated docs, API versioning and generating typed clients', 'OpenAPI trong thực tế: tài liệu tự sinh, đánh phiên bản API và sinh client có kiểu', 'Schema OpenAPI sinh từ type hint · Tag, mô tả, ví dụ trong docs · /v1 và /v2 chạy song song · Sinh client TypeScript cho frontend'],
+      ['def-hay-async', '`def` or `async def`: one wrong line, a hundred people waiting', '`def` hay `async def`: một dòng sai, một trăm người phải chờ', 'Vòng lặp sự kiện và 40 luồng · Đo: cùng việc chờ, ba cách viết · Tự tìm ra lời gọi chặn'],
+      ['lab', 'Lab 1: the tracking page of Sao Mai Express', 'Lab 1: trang tra đơn của Sao Mai Express', 'Hợp đồng cho sẵn, tự dựng, máy chấm từ bên ngoài'],
+      ['quiz', 'Chapter 1 quiz', 'Kiểm tra Chương 1', '10 câu có giải thích'],
     ]],
     ['Chapter 2 — Pydantic v2 in depth', 'Chương 2 — Pydantic v2 đào sâu', 'Validate, transform và serialize dữ liệu chính xác.', [
       ['validator', 'Field and model validators', 'Field validator và model validator', '@field_validator · @model_validator cho logic liên trường · Validate trước/sau khi Pydantic parse'],
@@ -56,8 +62,8 @@ export default {
       ['alembic', 'Migrations with Alembic', 'Migration với Alembic', 'alembic init, revision --autogenerate · Review migration trước khi chạy · alembic upgrade head trong CI/CD'],
     ]],
     ['Chapter 5 — Authentication', 'Chương 5 — Xác thực', 'OAuth2PasswordBearer và JWT theo chuẩn FastAPI.', [
-      ['oauth2-form', 'OAuth2PasswordBearer and the login endpoint', 'OAuth2PasswordBearer và endpoint đăng nhập', 'OAuth2PasswordRequestForm · Băm mật khẩu với passlib/argon2 · Trả access token theo chuẩn OAuth2'],
-      ['jwt-tao-doc', 'Creating and verifying JWTs', 'Tạo và xác minh JWT', 'python-jose hoặc pyjwt · Payload, thời hạn hết hạn · Verify trong dependency get_current_user'],
+      ['oauth2-form', 'OAuth2PasswordBearer and the login endpoint', 'OAuth2PasswordBearer và endpoint đăng nhập', 'OAuth2PasswordRequestForm · Băm mật khẩu với pwdlib và Argon2 · Trả access token theo chuẩn OAuth2'],
+      ['jwt-tao-doc', 'Creating and verifying JWTs', 'Tạo và xác minh JWT', 'pyjwt · Payload, thời hạn hết hạn · Verify trong dependency get_current_user'],
       ['phan-quyen', 'Scopes and role-based access', 'Scope và phân quyền theo vai trò', 'Security scopes trong OAuth2 · Kiểm vai trò trong dependency · 401 vs 403'],
       ['refresh-token', 'Refresh tokens and logout', 'Refresh token và đăng xuất', 'Access ngắn hạn, refresh dài hạn · Lưu refresh token ở đâu · Thu hồi token khi đăng xuất'],
       ['bola-idor', 'Broken object-level authorization (BOLA/IDOR): the most common API vulnerability', 'Lỗi phân quyền cấp đối tượng (BOLA/IDOR): lỗ hổng API phổ biến nhất', 'Đăng nhập rồi vẫn đọc được dữ liệu người khác · Kiểm quyền sở hữu trong dependency · Test tự động cho mọi endpoint có id · OWASP API Security Top 10'],
@@ -90,8 +96,8 @@ export default {
       ['test-stream', 'Testing streaming endpoints', 'Test endpoint streaming', 'Đọc từng chunk trong test · Kiểm định dạng SSE đúng · Test khi client ngắt giữa chừng'],
     ]],
     ['Chapter 10 — Docker and deployment', 'Chương 10 — Docker và deploy', 'Uvicorn/Gunicorn, Dockerfile, và đưa lên VPS.', [
-      ['uvicorn-gunicorn', 'Uvicorn workers vs Gunicorn + Uvicorn', 'Uvicorn nhiều worker vs Gunicorn + Uvicorn', '--workers cho Uvicorn · Gunicorn làm process manager với UvicornWorker · Chọn số worker theo CPU'],
-      ['dockerfile-fastapi', 'A production Dockerfile for FastAPI', 'Dockerfile production cho FastAPI', 'Base image python:3.13-slim · uv để cài dependency nhanh và có khoá phiên bản · Multi-stage build'],
+      ['uvicorn-gunicorn', 'Uvicorn workers vs Gunicorn + Uvicorn', 'Uvicorn nhiều worker vs Gunicorn + Uvicorn', '--workers cho Uvicorn · Gunicorn 27 có sẵn worker ASGI · Chọn số worker theo CPU'],
+      ['dockerfile-fastapi', 'A production Dockerfile for FastAPI', 'Dockerfile production cho FastAPI', 'Base image python:3.14-slim · uv để cài dependency nhanh và có khoá phiên bản · Multi-stage build'],
       ['bien-moi-truong-prod', 'Environment variables and secrets in production', 'Biến môi trường và secret ở production', 'pydantic-settings đọc từ env thật · Không commit .env · Healthcheck endpoint cho orchestrator'],
       ['checkpoint-deploy', 'Deploying to a VPS behind Nginx', 'Deploy lên VPS phía sau Nginx', 'docker compose với FastAPI + Postgres + Nginx · Nginx reverse proxy giữ nguyên header cho SSE · Kiểm production bằng curl'],
       ['opentelemetry', 'Observability for FastAPI: request IDs, structured logs, metrics and OpenTelemetry traces', 'Quan sát FastAPI: request id, log có cấu trúc, chỉ số và trace OpenTelemetry', 'Middleware gắn request id vào mọi dòng log · Log JSON · Tự đo bằng OpenTelemetry instrumentation · Theo một request qua API, CSDL và lời gọi LLM'],
@@ -102,5 +108,5 @@ export default {
       ['test-toan-dien', 'Testing the whole flow', 'Test toàn bộ luồng', 'Test tạo hội thoại, gửi tin, nhận stream (mock LLM) · Test phân quyền: user khác không đọc được hội thoại của người khác'],
       ['deploy-tong-ket', 'Deploying it and the final checklist', 'Deploy dự án và checklist cuối khoá', 'docker compose up production · Checklist năng lực cả khoá · Bước tiếp theo: khoá LLM Apps để đào sâu phần AI'],
     ]],
-  ]),
+  ]).map((sec, i) => (SOAN[i] ? ghep(sec, SOAN[i]) : sec)),
 };

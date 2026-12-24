@@ -1,0 +1,12 @@
+/**
+ * fastapi/_ma.mjs: mã dùng lại qua nhiều bài. Nguồn là tệp thật trong _ma/ (soạn, ruff, chạy thử ngay trên tệp đó).
+ * `bai` = bài đầu tiên cho người học xem tệp. Chú thích hai thứ tiếng viết ⟦EN|||VI⟧.
+ */
+import fs from 'node:fs';
+
+/** Tệp đi sẵn trong gói tải về (Bài 0.3); người học không phải gõ. */
+const SAN = ['world.py', 'ask.py', 'many.py'];
+const BAI = {
+  'world.py': '0.1', 'ask.py': '0.1', 'many.py': '1.6',
+};
+export default Object.fromEntries(Object.entries(BAI).map(([ten, bai]) => [ten, { bai, san: SAN.includes(ten), ma: `\n${fs.readFileSync(new URL(`./_ma/${ten}`, import.meta.url), 'utf8')}` }]));

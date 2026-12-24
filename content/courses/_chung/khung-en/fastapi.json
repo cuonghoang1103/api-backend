@@ -1,3 +1,7 @@
 {
- "fa-10-5-opentelemetry": "Middleware that puts a request id on every log line · JSON logs · Automatic measurement with OpenTelemetry instrumentation · Following one request through the API, the database and the LLM call"
+  "fa-10-5-opentelemetry": "Middleware that puts a request id on every log line · JSON logs · Automatic measurement with OpenTelemetry instrumentation · Following one request through the API, the database and the LLM call",
+  "fa-0-3-quiz": "10 questions with explanations",
+  "fa-1-6-def-hay-async": "The event loop and 40 threads · Measured: the same waiting, written in three ways · Finding a blocking call by yourself",
+  "fa-1-7-lab": "A contract is given, you build it, a machine marks it from outside",
+  "fa-1-8-quiz": "10 questions with explanations"
 }

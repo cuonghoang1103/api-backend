@@ -35,3 +35,22 @@ export function xepCanh(tro: TroNhom, o: { nguoi: readonly NguoiDay[]; k: readon
 }
 /** Trò kế tiếp, lần lượt; ném tuyết chỉ mùa đông. */
 export const troLang = (lan: number, dong: boolean): TroNhom => { const ds: TroNhom[] = dong ? ['dapTay', 'suoiLua', 'nemTuyet', 'nhay'] : ['dapTay', 'nhay', 'suoiLua']; return ds[lan % ds.length]; };
+
+export interface NhanTen { id: AgentKind; x: number; /** bề ngang nhãn (px) */ rong: number; lane: 0 | 1; /** số lớn = vẽ đè lên trên */ truoc: number }
+/** Nhãn được nép sang bên tối đa chừng này px, xa hơn thì không còn biết là tên của ai. */
+export const NEP = 22;
+/** Xếp nhãn tên cho khỏi đè nhau. Hai nhãn cùng hàng chạm nhau thì cùng nép sang hai bên; hết chỗ nép thì nhãn của bạn đứng SAU ẩn đi. `cu` = đang ẩn, phải dư chỗ mới hiện lại, cho khỏi chớp. */
+export function xepNhan(ds: readonly NhanTen[], cu: ReadonlySet<AgentKind>): { an: Set<AgentKind>; lech: Map<AgentKind, number> } {
+  const an = new Set<AgentKind>(); const lech = new Map<AgentKind, number>();
+  for (const lane of [0, 1] as const) {
+    let h = ds.filter((n) => n.lane === lane).sort((a, b) => a.x - b.x);
+    for (;;) {
+      const l = h.map(() => 0); const thieu = (i: number) => (h[i].rong + h[i + 1].rong) / 2 + (cu.has(h[i].id) || cu.has(h[i + 1].id) ? 16 : 6) - (h[i + 1].x + l[i + 1] - h[i].x - l[i]);
+      for (let v = 0; v < 6; v += 1) for (let i = 0; i + 1 < h.length; i += 1) { const t = thieu(i); if (t > 0) { l[i] = Math.max(-NEP, l[i] - t / 2); l[i + 1] = Math.min(NEP, l[i + 1] + t / 2); } }
+      let bo = -1; for (let i = 0; i + 1 < h.length; i += 1) if (thieu(i) > 3) { const sau = h[i].truoc < h[i + 1].truoc ? i : i + 1; if (bo < 0 || h[sau].truoc < h[bo].truoc) bo = sau; }
+      if (bo < 0) { h.forEach((n, i) => lech.set(n.id, Math.round(l[i]))); break; }
+      an.add(h[bo].id); h = h.filter((_, i) => i !== bo);
+    }
+  }
+  return { an, lech };
+}

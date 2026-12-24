@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { it } from 'node:test';
 import { daiKichBan } from '@/components/cuongmini/dang';
 import { AGENTS } from './agents';
-import { chaoVaKhoe, coHinh, emoteRanh, troLang, xepCanh, type NguoiDay } from './daoDien';
+import { chaoVaKhoe, coHinh, NEP, emoteRanh, troLang, xepCanh, xepNhan, type NguoiDay } from './daoDien';
 
 const doc = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8');
 const nguoi = (rong: number): NguoiDay[] => AGENTS.filter((a) => !a.minWidth || rong >= a.minWidth).map((a) => { const r = (rong < 640 && a.narrowRange) || a.range; return { id: a.id, x: ((r[0] + r[1]) / 2) * rong, lane: a.lane, ngoi: !!a.seated }; });
@@ -21,3 +21,11 @@ it('ai cũng có nghề và trò riêng; được chạm thì chào rồi khoe n
 it('làng dùng bản vẽ mới, giữ nhãn tên và lời gợi ý; không còn hoạt hình CSS chạy trên từng nhân vật', () => {
   const s = doc('./AgentScene.tsx'); assert.match(s, /<CuDan/); assert.match(s, /className="aw-name">\{a\.name\}/); assert.match(s, /aw-bubble-tip/); assert.doesNotMatch(s, /AgentSprite|CuongMiniPanda/); const css = doc('./agentWorld.css'); assert.doesNotMatch(css, /\.aw-(?:body|eyes|antenna|blade|wing|tread|lantern|panda)[^{]*\{[^}]*animation:/);
 });
+it('nhãn tên: chạm nhau thì nép sang hai bên, chồng hẳn thì nhãn của bạn đứng sau ẩn; khác hàng thì mặc kệ', () => {
+  type Id = (typeof AGENTS)[number]['id']; const n = (id: Id, x: number, truoc: number, lane: 0 | 1 = 0) => ({ id, x, rong: 60, lane, truoc }); const trong = new Set<Id>();
+  const a = xepNhan([n('panda', 100, 0), n('coder', 140, 1)], trong); assert.equal(a.an.size, 0); assert.equal(a.lech.get('panda'), -13); assert.equal(a.lech.get('coder'), 13);
+  const b = xepNhan([n('panda', 100, 0), n('coder', 104, 1)], trong); assert.deepEqual([...b.an], ['panda']); assert.equal(b.lech.get('coder'), 0);
+  assert.equal(xepNhan([n('panda', 100, 0), n('coder', 104, 1, 1)], trong).an.size, 0); assert.equal(xepNhan([n('panda', 100, 0), n('coder', 180, 1)], trong).lech.get('coder'), 0);
+  for (let t = 0; t < 400; t += 1) { const ds = AGENTS.map((x, i) => ({ id: x.id, x: 40 + ((t * 37 + i * i * 91 + i * t * 13) % 1100), rong: 50 + ((i * 17) % 40), lane: x.lane, truoc: i })); const r = xepNhan(ds, trong); const hien = ds.filter((d) => !r.an.has(d.id)); for (const p of hien) { assert.ok(Math.abs(r.lech.get(p.id)!) <= NEP); for (const q of hien) if (p !== q && p.lane === q.lane) assert.ok(Math.abs(p.x + r.lech.get(p.id)! - q.x - r.lech.get(q.id)!) >= (p.rong + q.rong) / 2 - 0.5, `${t} ${p.id} ${q.id}`); } }
+});
+it('làng chạy bằng một vòng hẹn giờ, không bắt trình duyệt dựng khung liên tục', () => { const s = doc('./AgentScene.tsx'); const code = s.replace(/\/\*[\s\S]*?\*\//g, ''); assert.equal((code.match(/hen = window\.setTimeout\(loop/g) ?? []).length, 2); assert.equal((code.match(/requestAnimationFrame\(/g) ?? []).length, 1); assert.match(code, /visibilitychange/); });

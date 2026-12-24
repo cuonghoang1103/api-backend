@@ -6,6 +6,7 @@ import { useLayoutEffect, useEffect, useMemo, useRef, type CSSProperties, type R
 import { canhTay, ongChan, tron, type Dang, type KieuMat, type The, type Vat } from './dang';
 import { DoCo, DoDau, type CamDo, type DoRobot } from './doDoi';
 import { dangCuon } from './giacQuan';
+import { toiVach } from './kichBan';
 import { MatRobot, MiengRobot, NgucRobot, TaiNghe, VAT } from './hinhRobot';
 
 const useVe = typeof window === 'undefined' ? useEffect : useLayoutEffect; const n = (v: number) => Math.round(v * 100) / 100;
@@ -42,9 +43,9 @@ export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da,
     const ghi = (t: The) => { nay.current = t; const a = thuoc(t); for (const x of ds) { const v = a[x.k]; if (v !== x.cu) { x.cu = v; x.e.setAttribute(x.t, v); } } };
     const tu = nay.current; if (ms <= 0) { ghi(d); return undefined; } ghi(tu);
     /* Hẹn giờ thay cho requestAnimationFrame: rAF bắt trình duyệt dựng khung 60 lần một giây dù chỉ vẽ 25 lần. */
-    let h = 0; let qua = 0; let truoc = performance.now(); const nhip = nho && ms >= 150 ? (ms > 900 ? 130 : 90) : ms > 900 ? 84 : 40; /* bước đi, dụi mắt: đổi dáng dưới 150 ms thì giữ nhịp dày */ const f = ms < 260 ? nhanh : muot;
-    /* Hình nhỏ nhích theo vạch chung của trang: hai khách, hay tám người ở làng, đổi hình trong cùng một khung thay vì mỗi người một khung (đo 24/12/2026: lúc có khách thêm 1,54 điểm). */
-    const doi = () => { if (!nho) return nhip; const con = nhip - (performance.now() % nhip); return con < 12 ? con + nhip : con; };
+    let h = 0; let qua = 0; let truoc = performance.now(); const nhip = nho ? (ms > 900 ? 135 : ms >= 150 ? 90 : 45) : ms > 900 ? 84 : 40; /* bước đi, dụi mắt: đổi dáng dưới 150 ms thì giữ nhịp dày */ const f = ms < 260 ? nhanh : muot;
+    /* Hình nhỏ nhích theo vạch chung (kichBan.ts, VACH): hai khách, hay tám người ở làng, đổi hình trong cùng một khung (đo 24/12/2026). */
+    const doi = () => (nho ? toiVach(12, nhip) : nhip);
     const lap = () => { const nayGio = performance.now(); if (!dangCuon()) qua += Math.min(nayGio - truoc, nhip * 2.5); truoc = nayGio; const k = Math.min(1, qua / ms); if (!dangCuon() || k >= 1) ghi(k >= 1 ? d : tron(tu, d, f(k))); if (k < 1) h = window.setTimeout(lap, doi()); };
     h = window.setTimeout(lap, nho ? doi() : 16); return () => window.clearTimeout(h);
   }, [d, ms, tinh, mac, cam, nho]);

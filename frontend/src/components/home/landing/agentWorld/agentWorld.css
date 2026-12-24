@@ -258,7 +258,6 @@ html[data-mua='dong'] .aw-c-snow { display: inline; }
 }
 
 /* ─── Mặt đất + đạo cụ ─── */
-.aw-far-light { animation: aw-flicker 3.4s steps(2, jump-none) infinite; }
 .aw-rope { fill: none; stroke: var(--aw-rope-c); stroke-width: 1.2; }
 .aw-flag { opacity: 0.92; }
 .aw-flag-0 { fill: oklch(64% 0.19 300); }
@@ -275,13 +274,7 @@ html[data-mua='dong'] .aw-c-snow { display: inline; }
   pointer-events: none;
 }
 .aw-prop-back { z-index: 2; }
-.aw-prop .aw-c-win { animation: aw-flicker 5.2s ease-in-out infinite; }
-@keyframes aw-flicker {
-  0%, 100% { opacity: 1; }
-  47% { opacity: 0.86; }
-  50% { opacity: 0.7; }
-  53% { opacity: 0.95; }
-}
+/* Đèn cửa sổ, ngọn lửa: AgentScene đổi bằng tay. ĐỪNG đặt `animation` lên phần tử trong <svg>. */
 
 .aw-lamp-glow,
 .aw-fire-glow {
@@ -298,10 +291,7 @@ html[data-mua='dong'] .aw-c-snow { display: inline; }
 }
 .aw-flames { position: absolute; left: 50%; bottom: calc(2 * var(--aw-px)); transform: translateX(-50%); }
 .aw-flame { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
-.aw-flame-a { animation: aw-frame-a 0.5s steps(1) infinite; }
-.aw-flame-b { animation: aw-frame-b 0.5s steps(1) infinite; }
-@keyframes aw-frame-a { 0% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes aw-frame-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+.aw-flame-b { opacity: 0; }
 /* ─── Lõi CuongMini + dây ─── */
 .aw-links { z-index: 1; }
 .aw-hub {
@@ -312,6 +302,7 @@ html[data-mua='dong'] .aw-c-snow { display: inline; }
   margin: -23px 0 0 -23px;
   pointer-events: none;
 }
+.aw-hub-core > svg { display: block; width: 100%; height: 100%; }
 .aw-hub-core { position: absolute; inset: 0; width: 100%; height: 100%; animation: aw-hub-float 5s ease-in-out infinite; }
 .aw-hub-halo {
   position: absolute;
@@ -408,6 +399,9 @@ html[data-mua='dong'] .aw-c-snow { display: inline; }
 .aw-agent-panda .aw-name { font-weight: 700; }
 .aw-agent[data-lane='1'] .aw-name { top: auto; bottom: calc(100% + 4px); opacity: 0.88; }
 .aw-agent-researcher .aw-name { bottom: calc(100% + 16px); }
+/* Hai bạn đi ngang nhau: nhãn nép sang bên, hết chỗ thì nhãn của bạn đứng sau ẩn (daoDien.ts, xepNhan). Đang được chạm hay chọn bằng bàn phím thì vẫn hiện. */
+.aw-name { transition: opacity 0.18s steps(4), translate 0.18s steps(4); }
+.aw-agent:not([data-open]) .aw-hit:not(:hover, :focus-visible) .aw-name[data-nhuong] { opacity: 0; }
 .aw-agent[data-open] .aw-name,
 .aw-hit:hover .aw-name { color: var(--accent); }
 .aw-agent[data-lane='1'][data-open] .aw-name { opacity: 0; }

@@ -28,6 +28,8 @@ export const dangCuon = () => cuon;
 const doiCuon = new Map<object, () => void>();
 /** Việc phải vẽ lại (đổi chỗ robot, bật tắt trò) thì đợi trang ngừng cuộn; cùng một chủ thì chỉ giữ việc mới nhất. */
 export function khiNgungCuon(chu: object, f: () => void) { if (cuon) doiCuon.set(chu, f); else { doiCuon.delete(chu); f(); } }
+/** Thôi không đợi nữa (chủ đã gỡ khỏi trang). */
+export const boCho = (chu: object) => { doiCuon.delete(chu); };
 const xaCuon = () => { const ds = [...doiCuon.values()]; doiCuon.clear(); ds.forEach((f) => f()); };
 
 /** Một hẹn giờ duy nhất: tới hạn mà vừa có người dùng robot thì hẹn tiếp phần còn thiếu. */

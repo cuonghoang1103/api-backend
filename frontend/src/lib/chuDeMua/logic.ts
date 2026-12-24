@@ -14,6 +14,8 @@
  * Chạy test từ gốc repo: npx tsx --test frontend/src/lib/chuDeMua/logic.test.ts
  */
 
+import { ngayTet } from './leHoi';
+
 export type Mua = 'xuan' | 'ha' | 'thu' | 'dong';
 export type ChuDe = 'macDinh' | 'tuDong' | Mua;
 
@@ -64,30 +66,12 @@ export function giaiMua(chuDe: ChuDe, ngay: Date = new Date()): Mua | null {
   return chuDe;
 }
 
-// ── Lễ (23/12/2026): Noel và Năm mới dương lịch, chồng lên lớp mùa ─────────────────────────────────
+// ── Lễ (23/12/2026, mở rộng 24/12/2026): chồng lên lớp mùa; danh sách và lịch ở ./leHoi ─────────────
 
-export type Le = 'noel' | 'namMoi';
-/** Admin đặt: theo ngày · tắt · bật sẵn một lễ (để xem trước hoặc kéo dài). */
-export type DatLe = 'tuDong' | 'tat' | Le;
-export const CAC_DAT_LE: readonly DatLe[] = ['tuDong', 'tat', 'noel', 'namMoi'];
+export { CAC_DAT_LE, CAC_LE, giaiLe, parseDatLe, type DatLe, type Le } from './leHoi';
 export const KHOA_LE_WEB = 'chuDeMua.le';
-export const TEN_LE: Record<DatLe, { ten: string; moTa: string }> = {
-  tuDong: { ten: 'Tự bật theo ngày', moTa: 'Noel 20–26/12, Năm mới 31/12–2/1' },
-  tat: { ten: 'Tắt', moTa: 'Chỉ có hiệu ứng của mùa' },
-  noel: { ten: 'Bật Noel ngay', moTa: 'Tuyết, CuongMini đội mũ Noel, xe tuần lộc' },
-  namMoi: { ten: 'Bật Năm mới ngay', moTa: 'Pháo hoa nhỏ ở góc trên' },
-};
-export function parseDatLe(raw: unknown): DatLe {
-  return typeof raw === 'string' && (CAC_DAT_LE as readonly string[]).includes(raw) ? (raw as DatLe) : 'tuDong';
-}
-export function giaiLe(dat: DatLe, ngay: Date = new Date()): Le | null {
-  if (dat === 'tat') return null;
-  if (dat !== 'tuDong') return dat;
-  const th = ngay.getMonth() + 1, n = ngay.getDate();
-  if (th === 12 && n >= 20 && n <= 26) return 'noel';
-  if ((th === 12 && n === 31) || (th === 1 && n <= 2)) return 'namMoi';
-  return null;
-}
+/** Lễ do chính người dùng chọn. Chưa có khoá này (người chọn mùa từ trước) ⇒ theo cài đặt của web, như cũ. */
+export const KHOA_LE_RIENG = 'chuDeMua.leRieng';
 
 /**
  * Lớp hạt rơi nào phải dựng. MỘT chỗ quyết, có test: ngày 06/12 lớp mùa bị tắt hẳn ở ui-v2 (`|| uiV2` trong ChuDeMuaHost)
@@ -177,17 +161,8 @@ export const CHU_DE_MUA_BOOT_SCRIPT =
 
 // ── Ngày lễ: lời chào / đếm ngược Noel–Tết (giống `NgayLe` bên iOS) ─────────────────────────────
 
-/** Mùng 1 Tết âm lịch theo giờ Việt Nam (bảng tay — lịch âm VN có năm lệch lịch Trung Quốc). [tháng, ngày] */
-export const MUNG_MOT_TET: Record<number, [number, number]> = {
-  2026: [2, 17], 2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 3],
-  2031: [1, 23], 2032: [2, 11], 2033: [1, 31], 2034: [2, 19], 2035: [2, 8],
-  2036: [1, 28], 2037: [2, 15], 2038: [2, 4], 2039: [1, 24], 2040: [2, 12],
-};
-
-export function tet(nam: number): Date | null {
-  const d = MUNG_MOT_TET[nam];
-  return d ? new Date(nam, d[0] - 1, d[1]) : null;
-}
+/** Mùng 1 Tết theo giờ Việt Nam, tính bằng ./amLich. */
+export const tet = (nam: number): Date => ngayTet(nam);
 
 export function canChi(nam: number): string {
   const can = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];

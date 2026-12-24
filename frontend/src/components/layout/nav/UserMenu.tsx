@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Crown } from '@phosphor-icons/react/dist/csr/Crown';
+import { FlowerTulip } from '@phosphor-icons/react/dist/csr/FlowerTulip';
 import { Key } from '@phosphor-icons/react/dist/csr/Key';
 import { SignOut } from '@phosphor-icons/react/dist/csr/SignOut';
 import { Moon } from '@phosphor-icons/react/dist/csr/Moon';
@@ -14,6 +15,7 @@ import { AnhNguoiDung, TenNguoiDung, type MucHoSo } from '@/components/nguoi-dun
 import { ACCOUNT_LINKS, isVisible, type Viewer } from './navTree';
 import { uiCopy } from './navLabels';
 import { logoutEverywhere } from './navActions';
+import { moBangChon } from '@/lib/chuDeMua/useChuDeMua';
 import s from './nav.module.css';
 import { EXIT, FADE, SPRING_OPEN } from './navMotion';
 
@@ -95,6 +97,9 @@ function UserMenuBody({ lang, user, viewer, isPro, muc, tinh, theme, onToggleThe
       <button type="button" role="menuitem" className={s.menuRow} onClick={() => { onToggleTheme(); onClose(); }}>
         {theme === 'dark' ? <Sun aria-hidden /> : <Moon aria-hidden />}
         {theme === 'dark' ? t.theme.light : t.theme.dark}
+      </button>
+      <button type="button" role="menuitem" className={s.menuRow} onClick={() => { onClose(); setTimeout(moBangChon, 0); }}>
+        <FlowerTulip aria-hidden /> {t.season}
       </button>
       <button type="button" role="menuitem" className={s.menuRow} onClick={() => { onClose(); onChangePassword(); }}>
         <Key aria-hidden /> {t.changePassword}

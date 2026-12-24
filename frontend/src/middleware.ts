@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { SHOP_ENABLED, CART_ENABLED, COMMERCE_ENABLED } from '@/lib/featureFlags';
 import { DUONG_KHONG_CO, coCookiePhien, kiemKhoa, slugTrangKhoa } from '@/lib/khoaTonTai';
 import { diaChiCodeLab, ipChuyenTiep, kiemCodeLab } from '@/lib/codelabTonTai';
+import { cauHoiCho, kiemTrang } from '@/lib/trangTonTai';
 import { chuyenPhongThi } from '@/lib/phongThi/duongCu';
 import { getServerApiBaseUrl } from '@/lib/server-api';
 
@@ -68,6 +69,14 @@ export async function middleware(request: NextRequest) {
   const dung = new URL(request.url); // giữ ?bai=, ?ref=…
   dung.pathname = `/code-lab/${encodeURIComponent(monDung)}/${encodeURIComponent(codeLab.bai!)}`;
   return NextResponse.redirect(dung, 308);
+ }
+
+ // Mọi trang chi tiết công khai khác (WEB-59, 24/12/2026): lib/trangTonTai.ts có bảng tuyến + lý do những tuyến được miễn.
+ const hoi = cauHoiCho(pathname);
+ if (hoi) {
+  if (coCookiePhien(request.headers.get('cookie') ?? '')) return NextResponse.next();
+  const kq = await kiemTrang(hoi, getServerApiBaseUrl(), `http://127.0.0.1:${process.env.PORT || 3000}`, ipChuyenTiep(request.headers));
+  return kq === 'khong-co' ? NextResponse.rewrite(new URL(DUONG_KHONG_CO, request.url)) : NextResponse.next();
  }
 
  // Phòng thi gộp (23/12/2026): đường cũ trả 308 thật. permanentRedirect() trong page.tsx chỉ ra 200 kèm thẻ meta vì trang đã bắt đầu chảy.
@@ -237,6 +246,15 @@ export const config = {
    { source: '/courses/:slug([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
    { source: '/code-lab/:mon([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
    { source: '/code-lab/:mon([^/.]+)/:bai([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
+   // Trang chi tiết công khai (lib/trangTonTai.ts). Next đọc matcher lúc dựng nên phải viết chữ thẳng, không sinh từ bảng được.
+   { source: '/:muc(blog|tech-trends|projects|games|voice|exp-hub|kham-pha|maker-lab|roadmap|repos|forum|tu-dien-lenh|exam|books|language)/:ma([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/:muc(repos/tag|code-lab/su-co|tu-dien-lenh/nhom|academy/courses)/:ma([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/language/:tieng([^/.]+)/:phan([^/.]+)/:ma([^/.]+)*', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/courses/:slug([^/.]+)/:trang(learn|gop-y)', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/academy/courses/:slug([^/.]+)/learn', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/courses/:slug([^/.]+)/giao-trinh/:bai([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/vi/courses/:slug([^/.]+)/giao-trinh/:bai([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
+   { source: '/ai-templates/:loai([^/.]+)/:nhom([^/.]+)/:ten([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
    '/admin/:path*', '/admin', '/creator/:path*', '/creator', '/learn/:path*',
    '/phong-video/:path*',
    '/my-courses',

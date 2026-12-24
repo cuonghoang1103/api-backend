@@ -36,17 +36,18 @@ interface DetailPayload {
   related: VoicePostCard[];
 }
 
-const getPost = cache(async (slug: string): Promise<DetailPayload | null> => {
+const getPost = cache(async (slug: string): Promise<DetailPayload | null | 'loi'> => {
   try {
     const res = await fetch(
       `${getServerApiBaseUrl()}/api/v1/voice/posts/${encodeURIComponent(slug)}?view=1`,
       { headers: { accept: 'application/json' }, cache: 'no-store' },
     );
-    if (!res.ok) return null;
+    // Chỉ 404 đúng nghĩa mới là "không có". Máy chủ dữ liệu lỗi tạm mà báo 404 / noindex thì Google gỡ trang thật (WEB-59).
+    if (!res.ok) return res.status === 404 ? null : 'loi';
     const json = await res.json();
     return (json?.data as DetailPayload) ?? null;
   } catch {
-    return null;
+    return 'loi';
   }
 });
 
@@ -57,7 +58,7 @@ function authorName(a: PublicVoicePost['author']): string {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const data = await getPost(params.slug);
-  if (!data) return { title: 'Voice | CuongThai' };
+  if (!data || data === 'loi') return { title: 'Voice | CuongThai' };
   const { post } = data;
   const meta = typeMeta(post.type);
   const title = `${post.title} | Voice | CuongThai`;
@@ -88,6 +89,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function VoiceDetailPage({ params }: PageProps) {
   const data = await getPost(params.slug);
+  if (data === 'loi') throw new Error('Máy chủ dữ liệu chưa trả lời, thử lại sau ít giây');
   if (!data) notFound();
 
   const { post, related } = data;

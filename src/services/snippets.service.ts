@@ -378,7 +378,7 @@ export async function getSnippetById(id: number, ip?: string) {
   return { ...normalized, hasUpvoted: false, hasBookmarked: false };
 }
 
-export async function getSnippetBySlug(slug: string, ip?: string) {
+export async function getSnippetBySlug(slug: string, ip?: string, dem = true) {
   const snippet = await prisma.snippet.findUnique({
     where: { slug },
     include: {
@@ -392,7 +392,7 @@ export async function getSnippetBySlug(slug: string, ip?: string) {
   });
 
   if (!snippet) throw new NotFoundError('Snippet not found');
-  await prisma.snippet.update({ where: { id: snippet.id }, data: { viewCount: { increment: 1 } } });
+  if (dem) await prisma.snippet.update({ where: { id: snippet.id }, data: { viewCount: { increment: 1 } } });
 
   const normalized = normalizeSnippet(snippet);
   if (ip) {

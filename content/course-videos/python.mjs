@@ -23,5 +23,8 @@ export default {
     'py-3-2-dict-set': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-02-dict-set-16895fbb.mp4' }, defaultVideoTrack: 'VI' },
     'py-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/00-vi-sao-python/00-01-bat-dau-tai-day-6fc58bdc.mp4' }, defaultVideoTrack: 'VI' },
     'py-0-9-bat-dau-khi-khong-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/00-vi-sao-python/00-02-bat-dau-khi-khong-co-217519a6.mp4' }, defaultVideoTrack: 'VI' },
+    'py-3-4-iterator-generator': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-04-iterator-generator-ea7fe384.mp4' }, defaultVideoTrack: 'VI' },
+    'py-3-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/03-cau-truc-du-lieu/03-05-lab-fc01fc31.mp4' }, defaultVideoTrack: 'VI' },
+    'py-4-1-class-co-ban': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/04-huong-doi-tuong/04-01-class-co-ban-0e408095.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

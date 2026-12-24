@@ -59,5 +59,12 @@ export default {
     'py-8-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/08-goi-http-api/08-06-lab-1e5f050a.mp4' }, defaultVideoTrack: 'VI' },
     'py-9-1-async-await': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/09-python-bat-dong-bo/09-01-async-await-afcf812e.mp4' }, defaultVideoTrack: 'VI' },
     'py-9-2-gather-task': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/09-python-bat-dong-bo/09-02-gather-task-deec8b63.mp4' }, defaultVideoTrack: 'VI' },
+    'py-9-3-sync-vs-async': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/09-python-bat-dong-bo/09-03-sync-vs-async-1f260623.mp4' }, defaultVideoTrack: 'VI' },
+    'py-9-4-loi-async': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/09-python-bat-dong-bo/09-04-loi-async-5f594283.mp4' }, defaultVideoTrack: 'VI' },
+    'py-9-5-thread-process-gil': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/09-python-bat-dong-bo/09-05-thread-process-gil-61717913.mp4' }, defaultVideoTrack: 'VI' },
+    'py-9-6-profiling': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/09-python-bat-dong-bo/09-06-profiling-95d17320.mp4' }, defaultVideoTrack: 'VI' },
+    'py-9-7-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/09-python-bat-dong-bo/09-07-lab-01c30a4f.mp4' }, defaultVideoTrack: 'VI' },
+    'py-10-2-pandas-doc-du-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/10-nen-du-lieu/10-02-doc-du-lieu-e7fe62bd.mp4' }, defaultVideoTrack: 'VI' },
+    'py-10-3-pandas-bien-doi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/10-nen-du-lieu/10-03-bien-doi-4f8fc640.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

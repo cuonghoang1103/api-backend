@@ -4443,7 +4443,7 @@
         {"t":1461.93,"vi":"Hẹn gặp bạn ở Bài 2.3: Managed identity, cách để ứng dụng Azure gọi Key Vault mà không cần giữ một mật khẩu nào."}
       ]
     },
-    "azd-2-3-managed-identity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-03-managed-identity-3c2ca03a.mp4","durationSec":1367.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b90e7e8f4297c9c7","etag":"b172f2c3b94d2c4eef196e38de272124","kichThuoc":125280889,"giay":1373,"noiDung":"ee0310e0dd567427"},
+    "azd-2-3-managed-identity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-03-managed-identity-62e96ea5.mp4","durationSec":1367.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b90e7e8f4297c9c7","etag":"3ac745fbe2c0a6f9e1fe6c91dc9ac3a2","kichThuoc":125571229,"giay":1373,"goc":1798115426000,"noiDung":"401f2614795adc65"},
       "parts": [
         {"t":0,"den":82.19,"ten":"Ôn bài trước · hôm nay · Tình huống tuần OJT thứ hai"},
         {"t":82.19,"den":208.93,"ten":"Thẻ hàn liền vào máy · 5 bước"},

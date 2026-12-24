@@ -62,7 +62,7 @@ export default {
     'azd-10-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/10-iac-tren-azure/10-04-lab-soat-xoa-dung-lai-iac-d8809adc.mp4' }, defaultVideoTrack: 'VI'},
     'azd-11-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/11-chung-chi-phong-van-ho-so/11-04-lab-soat-ho-so-resource-group-83e6807d.mp4' }, defaultVideoTrack: 'VI'},
     'azd-7-3-canh-bao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-van-hanh/07-03-canh-bao-action-group-runbook-1d78f40b.mp4' }, defaultVideoTrack: 'VI'},
-    'azd-2-3-managed-identity': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-03-managed-identity-3c2ca03a.mp4' }, defaultVideoTrack: 'VI' },
+    'azd-2-3-managed-identity': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-03-managed-identity-62e96ea5.mp4' }, defaultVideoTrack: 'VI' },
     'azd-4-3-app-service': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-chay-ung-dung/04-03-app-service-5bf91d3e.mp4' }, defaultVideoTrack: 'VI' },
     'azd-12-2-pipeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/12-du-an-cuoi-khoa/12-02-pipeline-7aa4f419.mp4' }, defaultVideoTrack: 'VI' },
     'azd-6-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/06-du-lieu-va-bi-mat/06-05-lab-kiem-ke-hoach-du-lieu-bi-mat-073daba1.mp4' }, defaultVideoTrack: 'VI' },

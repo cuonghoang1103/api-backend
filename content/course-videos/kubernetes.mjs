@@ -70,5 +70,6 @@ export default {
     'k8s-11-2-helm-chart': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-02-helm-chart-05116ff4.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-10-3-phong-van': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/10-kubernetes-duoc-quan-ly-va-phong-van/10-03-phong-van-b8a909eb.mp4' }, defaultVideoTrack: 'VI' },
     'k8s-9-2-log-metrics': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-02-log-metrics-29bfa5af.mp4' }, defaultVideoTrack: 'VI' },
+    'k8s-9-4-su-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-04-su-co-98dc86ea.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

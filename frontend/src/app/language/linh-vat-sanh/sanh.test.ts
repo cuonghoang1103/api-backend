@@ -47,7 +47,7 @@ test('tiếng thu sẵn: câu nào cũng có tệp, nhẹ', () => {
   for (const id of [...CAU_NOI.filter((c) => CO_TIENG[c.tieng]).map((c) => c.id), 'cua-en', 'cua-ja', 'cua-zh']) { assert.ok(co.has(`${id}.mp3`), `thiếu ${id}.mp3`); tong += statSync(`${d}${id}.mp3`).size; } assert.ok(tong < 3_200_000, `${tong}`);
 });
 test('phát giọng Nhật ở đâu thì ở đó có dòng ghi nguồn VOICEVOX', () => {
-  const D = 'frontend/src/app/language/'; assert.match(readFileSync(D + 'linh-vat-sanh/NguonGiong.tsx', 'utf8'), /VOICEVOX:春歌ナナ/); if (CO_TIENG.ja) for (const f of ['pho/ConPho.tsx', 'CoDienNgoaiNgu.tsx', '[code]/dekiru/layout.tsx']) assert.match(readFileSync(D + f, 'utf8'), /<NguonGiong/, f);
+  const D = 'frontend/src/app/language/'; assert.match(readFileSync(D + 'linh-vat-sanh/NguonGiong.tsx', 'utf8'), /VOICEVOX:春歌ナナ/); if (CO_TIENG.ja) for (const f of ['pho/ConPho.tsx', 'CoDienNgoaiNgu.tsx', '[code]/dekiru/layout.tsx']) assert.match(readFileSync(D + f, 'utf8'), /<NguonGiong/, f); assert.match(readFileSync(D + 'linh-vat-sanh/NguonGiong.tsx', 'utf8'), /Kokoro-82M/); // giọng Trung
 });
 test('toạ độ cửa khớp kịch bản xuất ảnh', () => {
   const x = readFileSync('scripts/hinh/pho-ngoai-ngu/xuat-anh.mjs', 'utf8'); for (const [ma, t] of [['en', 'anh'], ['zh', 'trung']] as const) assert.ok(x.includes(`${t}: [${CUA[ma].o.join(', ')}]`), t);

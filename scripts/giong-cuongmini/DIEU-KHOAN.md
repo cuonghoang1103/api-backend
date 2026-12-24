@@ -20,7 +20,8 @@ Không quy ước nào ở trên nhắc tới việc chỉnh tiếng; ở đây 
 Đang dùng: 春歌ナナ (chủ web chọn 24/12/2026). Dòng ghi nguồn: `linh-vat-sanh/NguonGiong.tsx`, có ở sảnh (hai phong cách) và trang khoá Dekiru; test giữ.
 
 ## Tiếng Trung: Kokoro v1.1-zh, giọng zf_038
-Mô hình ghi Apache-2.0 (https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), dữ liệu giọng Trung do LongMaoData góp. Ghi nguồn "Kokoro-82M (hexgrad), LongMaoData".
+Mô hình ghi Apache-2.0 (https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), dữ liệu giọng Trung do LongMaoData góp. Ghi nguồn "Kokoro-82M (hexgrad), LongMaoData". Mô hình nền có dữ liệu Koniwa (CC BY 3.0) và SIWIS (CC BY 4.0).
+45 câu ở sảnh ngoại ngữ: giọng thường, sinh từ pinyin soạn tay, nén 32 kHz 48 kbps. Bản gốc ở kho giọng của chủ web, tieng-trung-C/cau-o-sanh.
 
 ## Tiếng cảm thán dùng ở mọi trang (đọc lại 24/12/2026)
 - 春歌ナナ: dùng cho web có thu phí, app, và làm giọng cho nhân vật khác đều được; phải ghi nguồn ở nơi người dùng xem được. Có ở Cài đặt → Giao diện, trang Giới thiệu, sảnh ngoại ngữ, khoá Dekiru.

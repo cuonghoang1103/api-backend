@@ -1,4 +1,9 @@
 {
+  "khoa/front-end-web-development-with-react": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/front-end-web-development-with-react-46f54cac.mp4",
+    "giay": 213,
+    "day": ["nodejs", "vscode"]
+  },
   "tool-0-1": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/00-01-cong-cu-hay-terminal-2dc3ecac.mp4",
     "giay": 651,

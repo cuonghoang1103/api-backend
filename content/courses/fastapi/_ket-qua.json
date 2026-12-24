@@ -434,7 +434,7 @@
   ]
  },
  "2-5-cham": {
-  "bam": "2cf5d7067aa0ea",
+  "bam": "ebb940c8580877",
   "ra": [
    "$ uv run check_lab2.py\n  5  the card: nine fields, hidden phone, toPay\n  5  one field sent, one field changed\n  5  all fields, and none\n  5  null deletes\n  5  null is refused where nothing can be deleted\n  5  receiver, phone, note: tidy, both ends\n  5  cod: numbers and texts\n  5  window\n  5  ifAbsent: one error for one mistake\n  5  fields that are none of the customer's business\n  5  one mistake, and nothing is changed\n  5  404, 405, 409, 422 in the same form\n  5  no refusal quotes what was sent\n  5  /openapi.json tells the truth\n70 of 70 points\n$ uv run try_start.py\n{} starts\n{'TRADON_COD_MAX': 'many'} does not start\n{'TRADON_OPENS': '20'} does not start",
    "$ uv run check_lab2.py\n  5  the card: nine fields, hidden phone, toPay\n  5  one field sent, one field changed\n  5  all fields, and none\n  5  null deletes\n  5  null is refused where nothing can be deleted\n  5  receiver, phone, note: tidy, both ends\n  5  cod: numbers and texts\n  5  window\n  5  ifAbsent: one error for one mistake\n  5  fields that are none of the customer's business\n  5  one mistake, and nothing is changed\n  5  404, 405, 409, 422 in the same form\n  5  no refusal quotes what was sent\n  5  /openapi.json tells the truth\n70 of 70 points\n$ uv run try_start.py\n{} starts\n{'TRADON_COD_MAX': 'many'} does not start\n{'TRADON_OPENS': '20'} does not start"

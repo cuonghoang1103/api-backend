@@ -62,7 +62,7 @@ def text(low: int, high: int) -> StringConstraints:
 
 
 Name = Annotated[str, text(1, 80)]
-Phone = Annotated[str, Field(max_length=30), AfterValidator(one_way)]
+Phone = Annotated[str, text(0, 100), AfterValidator(one_way)]
 Amount = Field(ge=0, le=SETTINGS.cod_max)
 Cod = Annotated[StrictInt, BeforeValidator(digits_only), Amount]
 Note = Annotated[str, text(0, 200), AfterValidator(lambda note: note or None)]
@@ -157,6 +157,9 @@ def problem(status, detail, headers=None, **more):
 
 @app.exception_handler(AnyHTTPException)
 def refused(request: Request, error: AnyHTTPException):
+    if error.status_code == 400:  # ⟦FastAPI could not even read the bytes|||FastAPI không đọc nổi các byte⟧
+        errors = [{"field": "body", "message": MESSAGES["json_invalid"]}]
+        return problem(422, "the body cannot be read", errors=errors)
     return problem(error.status_code, error.detail, error.headers)
 
 

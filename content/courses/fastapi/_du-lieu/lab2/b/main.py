@@ -21,6 +21,9 @@ def refuse(status, detail, headers=None, **more):
 
 
 async def on_http(_, e):
+    if e.status_code == 400:
+        wrong = [{"field": "body", "message": "unreadable"}]
+        return refuse(422, "1 field is wrong", errors=wrong)
     return refuse(e.status_code, str(e.detail), e.headers)
 
 

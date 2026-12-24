@@ -18,6 +18,7 @@ import { KhoiLuyenChuong } from '@/components/academy/ChapterQuiz';
 import { useAuthStore } from '@/store/authStore';
 import { useSession } from 'next-auth/react';
 import { toast } from 'sonner';
+import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
 import { sanitizeHtml, stripInlineColors, pickLang } from '@/lib/utils';
 import { altAnhSlide } from '@/lib/altAnhSlide';
 import { useTranslation } from '@/context/LocaleContext';
@@ -503,7 +504,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       }]);
       setVideoCompleted(true);
       quenDiemCay();
-      toast.success('Lesson completed!');
+      toast.success('Lesson completed!'); phatTieng('xongBai');
     } catch {
       toast.error('Unable to save progress');
     } finally {

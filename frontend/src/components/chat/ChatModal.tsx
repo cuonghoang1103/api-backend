@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { dien, laCamOn } from '@/components/cuongmini/giacQuan';
+import { phatTieng } from '@/components/cuongmini/tieng/phatTieng';
 import { motion } from 'framer-motion';
 import { X, Loader2, Send, SquarePen, History, GraduationCap, Maximize2, Minimize2, MessageSquare, Paperclip, FileText, MapPin, EyeOff } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -393,7 +394,7 @@ finished: true,
   }, [isStreaming, modalMessages.length]);
 
   const handleSend = useCallback(async (text: string, lai?: { model: string; anh: string[]; taiLieu: Array<{ ten: string; dataUrl: string }> }) => {
-    if (text.length < 120 && laCamOn(text)) dien('ngai');
+    if (text.length < 120 && laCamOn(text)) { dien('ngai'); phatTieng('ngai'); }
     // Gửi được khi CHỈ có ảnh: dán ảnh xong bấm gửi là ý định rõ ràng, bắt gõ
     // thêm chữ chỉ để qua cửa này là bắt làm một việc vô nghĩa.
     if ((!text.trim() && !(lai?.anh ?? anh).length && !(lai?.taiLieu ?? taiLieu).length) || isStreaming || dangGoi) return;

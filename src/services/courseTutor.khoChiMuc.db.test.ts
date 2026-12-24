@@ -11,6 +11,7 @@ import { batDauQuiz, nopQuiz } from './course/nopQuiz.js';
 import { CHIP_BAI } from './courseTutor.cauMau.js';
 import { buildTutorCall, moLuotGiaSu, type TutorAskOpts } from './courseTutor.service.js';
 import { datKhoChuDe } from './search/khoaTheoChuDe.js';
+import { datSoLieu } from './search/soLieuKhoa.js';
 import { soLieuKho } from './courseTutor.khoChiMuc.js';
 
 async function coCsdl(): Promise<boolean> {
@@ -73,6 +74,10 @@ test('gia sư cả khoá: quyền, đáp án, làm mới, kho câu gợi ý', as
     const s = await prisma.courseSection.create({ data: { courseId: k2.id, title: 'Chương 1' } }); await bai(s.id, '1.1 — Zigbeex', `<p>${'Nội dung đủ dài để không bị coi là khung. '.repeat(400)}</p>`);
     datKhoChuDe(null); const x = await prompt(hoc, 'zigbeex là gì'); assert.match(x.cuoi, /GHI CHÚ TÌM KIẾM/); assert.match(x.cuoi, new RegExp(`\\[\\[khoa:zigbeex-${tag}\\]\\]`)); assert.ok(x.r.dich?.khoa.has(`zigbeex-${tag}`));
     await prisma.lesson.update({ where: { id: mo }, data: { content: '<p>Nội dung mở đầu, có nhắc zigbeex một câu.</p>' } }); assert.match((await prompt(hoc, 'có khoá nào dạy zigbeex không')).cuoi, new RegExp(`khoa:zigbeex-${tag}`));
+  });
+  await t.test('hỏi số bài, số chương của khoá đang học: có số thật, không bị ghi là khoá chưa dạy', async () => {
+    datSoLieu(null); await prisma.course.update({ where: { id: c }, data: { totalLessons: 77 } });
+    for (const [q, en, re] of [['khoá này có bao nhiêu bài, mấy chương', false, /KHOÁ ĐANG HỌC[^\n]*77 bài; 3 chương/], ['how many lessons are in this course', true, /THIS COURSE[^\n]*77 lessons; 3 chapters/]] as const) { const x = await prompt(hoc, q, { english: en }); assert.match(x.cuoi, re); assert.doesNotMatch(x.cuoi, /GHI CHÚ TÌM KIẾM|SEARCH NOTE/); }
   });
   await t.test('câu gợi ý: không trích bài khác; đổi tên một bài khác là hỏi mới', async () => {
     const o = { userId: hoc, question: CHIP_BAI.start[0]!, cacheKey: 'start', model: 'cuongmini-3.11' as const }; const l1 = await moLuotGiaSu(mo, o); assert.ok(l1.ck); assert.equal(l1.opts.cauMau, true);

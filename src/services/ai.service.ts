@@ -593,7 +593,10 @@ export async function dungPromptLuot(context: ChatContext, o: { ragContext?: str
   const [kienThuc, khoa] = await Promise.all([
     // Cốt lõi luôn kèm, câu hỏi về sản phẩm ⇒ bản đầy đủ (`kienThucCuongThai/chatWeb.ts`). Không ném.
     kienThucChoChat({ message, history: context.history, appIos: !!context.appIos, nguon: o.nguon }),
-    context.nguCanhTrang?.chan ? { chu: '' } : khoiKhoaLienQuan(message, { en, ...o.nguonTim }),
+    context.nguCanhTrang?.chan ? { chu: '' } : khoiKhoaLienQuan(message, {
+      en, boGia: !!context.appIos, trangKhoa: /^\/(?:vi\/|en\/)?(?:courses|academy)\/([\w-]+)/.exec(context.nguCanhTrang?.duongDan ?? '')?.[1],
+      cauTruoc: [...(context.history ?? [])].reverse().find((h) => h.role === 'user' && typeof h.content === 'string')?.content as string | undefined, ...o.nguonTim,
+    }),
   ]);
   return buildSystemPrompt(boDauGachDung(o.ragContext ?? '', en ? 'en' : 'vi'), !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu)
     + kn.luat

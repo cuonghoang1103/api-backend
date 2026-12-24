@@ -5642,3 +5642,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** tách theo ngôn ngữ ở từng chỗ; `utils/songNgu.ts › boDauGachDung` cho chữ tự do; phía trình duyệt lọc thêm một lớp trong `lienKetTraLoi.ts`, nên cuộc trò chuyện cũ cũng hết dấu. App máy tính dùng chung máy chủ nên câu chữ cũng sạch.
 - **Ảnh hưởng:** các khoá có tên khác nhau giữa hai thứ tiếng, từ khi có thẻ khoá.
 - **Bài học:** tên trong CSDL là dữ liệu hai thứ tiếng. Test giữ: đưa dữ liệu "EN|||VI" vào mọi nguồn rồi soát cả lời dặn, không soát từng hàm.
+
+## 24/12/2026 — CuongMini nói chưa biết khoá có mấy bài, thuộc kỳ mấy, trong khi trang đang ghi (WEB-63)
+- **Triệu chứng:** ở /courses hỏi "Khoá PostgreSQL có bao nhiêu bài học?", "Khoá Docker thuộc kỳ mấy?" thì trả lời chưa có thông tin chắc chắn; thẻ khoá ngay bên dưới ghi 121 bài.
+- **Nguyên nhân:** lời dặn chỉ có tên, mức và link của khoá (`kienThucCuongThai/index.ts`). Tìm khoá theo chủ đề tính độ phủ cả câu, nên câu hỏi có thêm vài chữ là không ra khoá nào. Môn Academy hỏi bằng mã (FER202) cũng không ra vì chỉ mục không có mã môn.
+- **Cách sửa:** `search/soLieuKhoa.ts` đọc số bài, chương, kỳ, giờ video, giá của mọi khoá từ đúng nguồn của thẻ khoá; đưa vào danh sách khoá, vào khoá khớp câu hỏi, vào khoá của trang đang mở và vào gia sư bài học. Hỏi con số thì tìm theo tên khoá và mã môn.
+- **Ảnh hưởng:** mọi bậc CuongMini, từ khi có khung chat.
+- **Bài học:** test giữ con số phải so với API mà trang đang đọc (`soLieuKhoa.db.test.ts`), không so với số chép tay.

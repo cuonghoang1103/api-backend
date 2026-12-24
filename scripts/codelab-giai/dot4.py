@@ -4,7 +4,7 @@ import re
 import sqlite3
 from collections import Counter
 
-from khung import de
+from khung import de, thay
 
 
 @de("rust/build-a-concurrent-number-pipeline-with-channels")
@@ -22,6 +22,9 @@ def _():
     c = giai("Test 123 numbers", "Mix3d W0rds")
     assert c == '[("d", 1), ("mix", 1), ("numbers", 1), ("rds", 1), ("test", 1), ("w", 1)]'
     return {
+        # test có sẵn trong mã mẫu đòi thứ tự world, of, rust: không phải thứ tự chữ cái mà đề yêu cầu
+        "maMau.1": thay(('            ("hello".to_string(), 1),\n            ("world".to_string(), 2),\n            ("of".to_string(), 1),\n            ("rust".to_string(), 1),\n',
+                         '            ("hello".to_string(), 1),\n            ("of".to_string(), 1),\n            ("rust".to_string(), 1),\n            ("world".to_string(), 2),\n')),
         "1.output": giai("Hello world!", "World of Rust"),
         "2.output": giai("Rust rocks! Rust rocks!"),
         "2.explanation": "The single chunk goes to one worker, and the other three have nothing to do. The words are rust, rocks, rust, rocks, so each appears twice. Sorted alphabetically, rocks comes before rust.",
@@ -43,6 +46,7 @@ def _():
     hi, lo = (raw << 4) >> 8, (raw << 4) & 255
     assert (raw, hi, lo) == (400, 0x19, 0) and ((hi << 8 | lo) >> 4) * 0.0625 == 25
     return {
+        "maMau.1": thay(("        // High byte: 0x01, Low byte: 0x90 (left-justified)\n        let bytes = [0x01, 0x90];", "        // Left-justified: 0x190 << 4 = 0x1900, so high byte 0x19, low byte 0x00\n        let bytes = [0x19, 0x00];")),
         "1.input": "Simulated I2C read returning bytes [0x19, 0x00] (representing 25.0°C)",
         "1.explanation": "The two bytes form 0x1900. The 12-bit value is left-justified, so shift right by 4 bits: 0x1900 >> 4 = 0x190, which is 400 in decimal. 400 * 0.0625 = 25.0°C.",
     }
@@ -56,11 +60,12 @@ def _():
     a, b, c = z([1, 2, 3, 100, 5, 4, 2], 100), z([1, 2, 50, 3, 1.5], 50), z([10, 11, 10.5, 10.2, 10.8], 11)
     assert [f"{x:.2f}" for x in a + b + c] == ["16.71", "34.02", "2.45", "11.50", "19.26", "2.00", "10.50", "0.37", "1.36"], a + b + c
     return {
+        "constraints": lambda cu: cu + "\n6. The examples use the population standard deviation (divide by n). Dividing by n - 1 is also accepted; the z-scores are then slightly smaller",
         "1.output": f'[\n  AnomalyReport {{ series_id: 1, series_name: "sensor_a", index: 3, value: 100.0, z_score: {a[2]:.2f} }}\n]',
         "1.explanation": f"Using the population standard deviation: mean ≈ {a[0]:.2f} and std_dev ≈ {a[1]:.2f}, so 100.0 has a z-score of about {a[2]:.2f}. That is above 2.0, so it is reported. Every other value is less than half a standard deviation from the mean.",
-        "2.input": 'series = [\n  TimeSeries { id: 1, name: "normal", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: "spiky", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 1.9',
+        "2.input": 'series = [\n  TimeSeries { id: 1, name: "normal", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: "spiky", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 1.7',
         "2.output": f'[\n  AnomalyReport {{ series_id: 2, series_name: "spiky", index: 2, value: 50.0, z_score: {b[2]:.2f} }}\n]',
-        "2.explanation": f"In 'spiky' the mean is {b[0]:.1f} and the population std_dev is about {b[1]:.2f}, so 50.0 has a z-score of about {b[2]:.2f}, above 1.9. In 'normal' the largest z-score is about {c[2]:.2f}, so nothing is reported. "
+        "2.explanation": f"In 'spiky' the mean is {b[0]:.1f} and the population std_dev is about {b[1]:.2f}, so 50.0 has a z-score of about {b[2]:.2f}, above 1.7. In 'normal' the largest z-score is about {c[2]:.2f}, so nothing is reported. "
                          "With only 5 values a z-score can never exceed 2, so a higher threshold would find nothing here.",
     }
 
@@ -163,14 +168,14 @@ def _():
 
 @de("typescript/build-an-employee-hierarchy-with-inheritance-and-polymorphism")
 def _():
-    m, d = 100000 + 100000 * .2 + 5 * 500, 75000 * 1.15
-    assert (m, round(d, 6), round(m + d, 6)) == (122500, 86250, 208750)
+    m, d, a = 100000 + 100000 * .2 + 5 * 500, 75000 * 1.15, 80000 * 1.15
+    assert (m, round(d, 6), round(a, 6), round(m + d + a, 6)) == (122500, 86250, 92000, 300750)
     return {
         "2.output": f'"Manager Bob leads a team of 6 (including self)"\n{m:.0f}',
         "2.explanation": "teamSize is 5, so with Bob the team has 6 people. Manager bonus = 100000 * 0.2 + (5 * 500) = 20000 + 2500 = 22500. Annual salary = 100000 + 22500 = 122500.",
-        "3.input": 'const company = new Company("TechCorp");\ncompany.hire(dev); // Charlie, from Example 2\ncompany.hire(mgr); // Bob, from Example 2\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole("Developer");',
-        "3.output": f"{m + d:.0f}\n[Developer Charlie]",
-        "3.explanation": "Charlie earns 75000 + 75000 * 0.15 = 86250 and Bob earns 122500, so the total payroll is 208750. getEmployeesByRole calls getRole() on each employee, and only Charlie is a Developer.",
+        "3.input": 'const company = new Company("TechCorp");\ncompany.hire(alice); // Alice, from Example 1\ncompany.hire(charlie); // Charlie, from Example 2\ncompany.hire(bob); // Bob, from Example 2\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole("Developer");',
+        "3.output": f"{m + d + a:.0f}\n[Developer Alice, Developer Charlie]",
+        "3.explanation": "Alice earns 92000, Charlie earns 75000 + 75000 * 0.15 = 86250 and Bob earns 122500, so the total payroll is 300750. getEmployeesByRole calls getRole() on each employee: Alice and Charlie are Developers, Bob is a Manager.",
     }
 
 
@@ -192,11 +197,12 @@ def _():
     k = [cach(p[0], p[1]), cach(p[0], p[2]), cach(p[1], p[2])]
     assert k == [12, 17, 12]
     return {
+        "maMau.1": thay(("system.AddRoom(new Room(1, 20, 0, 5, 5));", "system.AddRoom(new Room(1, 16, 0, 5, 5));")),
         "1.input": "System with 3 rooms: Room(0,0,4,4), Room(16,0,5,5), Room(10,15,4,4)",
         "1.output": f"Room 0-1: CanConnect=true (distance={k[0]}, within bounds)\nRoom 0-2: CanConnect=false (distance={k[1]}, above maximum)\nRoom 1-2: CanConnect=true (distance={k[2]}, within bounds)",
-        "1.explanation": "Add the gap on x and the gap on y between the nearest edges. Rooms 0 and 1: x gap 16-4 = 12, no y gap, distance 12. Rooms 0 and 2: x gap 10-4 = 6, y gap 15-4 = 11, distance 17, more than the maximum of 15. "
+        "1.explanation": "Add the gap on x and the gap on y, counted as the empty tiles between the two rooms. Rooms 0 and 1: x gap 16-4 = 12, no y gap, distance 12. Rooms 0 and 2: x gap 10-4 = 6, y gap 15-4 = 11, distance 17, more than the maximum of 15. "
                          "Rooms 1 and 2: x gap 16-14 = 2, y gap 15-5 = 10, distance 12. No third room lies in the way of the two valid connections.",
-        "2.explanation": "Room 0 covers x and y from 0 to 5, and the other room starts at (3,3), so they share the area from (3,3) to (5,5). They violate the non-overlap constraint and cannot be connected.",
+        "2.explanation": "The first room covers tiles 0 to 4 on both axes, and the other room starts at (3,3), so they share the tiles from (3,3) to (4,4). They violate the non-overlap constraint and cannot be connected.",
     }
 
 

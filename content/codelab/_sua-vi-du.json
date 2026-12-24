@@ -807,7 +807,10 @@
    "viDu": 1,
    "truong": "explanation",
    "cu": "timestamp 1700000000 / 30 = 56666666.666..., floor = 56666666. Seconds remaining: 30 - (1700000000 mod 30) = 30 - 10 = 20 seconds. Mock TOTP: (56666666 + 6) mod 1000000 = 56666672 mod 1000000 = 666672, formatted as '666672'.",
-   "moi": "1700000000 / 30 = 56666666.67, so the time step is 56666666. 1700000000 mod 30 = 20, so 10 seconds remain. Mock TOTP, taking the hash of a number as the number itself and a 6-character secret: (56666666 + 6) mod 1000000 gives 666672."
+   "cuKhac": [
+    "1700000000 / 30 = 56666666.67, so the time step is 56666666. 1700000000 mod 30 = 20, so 10 seconds remain. Mock TOTP, taking the hash of a number as the number itself and a 6-character secret: (56666666 + 6) mod 1000000 gives 666672."
+   ],
+   "moi": "1700000000 / 30 = 56666666.67, so the time step is 56666666. 1700000000 mod 30 = 20, so 10 seconds remain. Mock TOTP with a 6-character secret: (56666666 + 6) mod 1000000 gives 666672."
   },
   {
    "track": "authentication",
@@ -823,7 +826,10 @@
    "viDu": 2,
    "truong": "explanation",
    "cu": "timestamp 1609459200 / 30 = 53648304.0, exact division. Seconds remaining = 0. Mock TOTP: (53648304 + 6) mod 1000000 = 53648310 mod 1000000 = 648310. Wait, recalculating: (53648304 + 6) = 53648310, mod 1000000 = 648310. Formatted as '648310'.",
-   "moi": "1609459200 / 30 = 53648640 exactly. The timestamp sits on a step boundary, so 0 seconds remain. Mock TOTP, taking the hash of a number as the number itself and a 6-character secret: (53648640 + 6) mod 1000000 gives 648646."
+   "cuKhac": [
+    "1609459200 / 30 = 53648640 exactly. The timestamp sits on a step boundary, so 0 seconds remain. Mock TOTP, taking the hash of a number as the number itself and a 6-character secret: (53648640 + 6) mod 1000000 gives 648646."
+   ],
+   "moi": "1609459200 / 30 = 53648640 exactly. The timestamp sits on a step boundary, so 0 seconds remain. Mock TOTP with a 6-character secret: (53648640 + 6) mod 1000000 gives 648646."
   },
   {
    "track": "authentication",
@@ -1535,7 +1541,10 @@
    "viDu": 3,
    "truong": "output",
    "cu": "DOMAIN: expiring.net | ELIGIBLE: NO | Wait 14 days until 2024-06-29",
-   "moi": "DOMAIN: expiring.net | ELIGIBLE: NO | Transfer blocked: expires in 16 days, less than 60"
+   "cuKhac": [
+    "DOMAIN: expiring.net | ELIGIBLE: NO | Transfer blocked: expires in 16 days, less than 60"
+   ],
+   "moi": "DOMAIN: expiring.net | ELIGIBLE: NO | Wait 76 days until 2024-08-30"
   },
   {
    "track": "domains-dns-tls",
@@ -1543,7 +1552,10 @@
    "viDu": 3,
    "truong": "explanation",
    "cu": "Last transfer Jan 2023 satisfies 60-day rule. But expiration Jul 1 is only 16 days away (Jul 1 - Jun 15 = 16 days). 60-day rule blocks until 14 days after expiration when 60-day post-expiration window passes.",
-   "moi": "The last transfer in January 2023 is more than 60 days ago. But the domain expires on July 1, only 16 days after June 15, and a domain cannot transfer within 60 days of its expiration."
+   "cuKhac": [
+    "The last transfer in January 2023 is more than 60 days ago. But the domain expires on July 1, only 16 days after June 15, and a domain cannot transfer within 60 days of its expiration."
+   ],
+   "moi": "The last transfer in January 2023 is more than 60 days ago. But the domain expires on July 1, only 16 days after June 15, so it must wait until 60 days after the expiration: July 1 + 60 days = August 30, which is 76 days after June 15."
   },
   {
    "track": "domains-dns-tls",
@@ -1742,7 +1754,10 @@
    "viDu": 2,
    "truong": "output",
    "cu": "19",
-   "moi": "17"
+   "cuKhac": [
+    "17"
+   ],
+   "moi": "21"
   },
   {
    "track": "graphql",
@@ -1750,7 +1765,10 @@
    "viDu": 2,
    "truong": "explanation",
    "cu": "users: 1 + posts with limit: 3*5 = 15 + title: 1*5 = 5, total = 21... wait, let me recalculate. users: 1, posts(limit:5): 3*5=15, but title is a scalar so no multiplication: just 1. Total: 1 + 15 + 1 = 17",
-   "moi": "users costs 1. posts costs 3 and has limit 5, so it counts 3*5 = 15. Only the list field itself is multiplied by the limit, so title adds 1. Total: 1 + 15 + 1 = 17."
+   "cuKhac": [
+    "users costs 1. posts costs 3 and has limit 5, so it counts 3*5 = 15. Only the list field itself is multiplied by the limit, so title adds 1. Total: 1 + 15 + 1 = 17."
+   ],
+   "moi": "users costs 1. posts costs 3 and has limit 5, so it counts 3*5 = 15. title costs 1 and is read once for each of the 5 posts, so it adds 1*5 = 5. Total: 1 + 15 + 5 = 21."
   },
   {
    "track": "graphql",
@@ -1958,7 +1976,10 @@
    "viDu": 3,
    "truong": "explanation",
    "cu": "Filters to amounts with absolute value > 50, then sorts descending by amount",
-   "moi": "Keeps the amounts above 50 and sorts them from largest to smallest. The debits are negative, so they are not above 50."
+   "cuKhac": [
+    "Keeps the amounts above 50 and sorts them from largest to smallest. The debits are negative, so they are not above 50."
+   ],
+   "moi": "Keeps the transactions whose absolute amount is above 50. The debit of -80 counts, because |-80| = 80. The debit of -50 does not, because 50 is not above 50. The result is sorted by amount: 200, 100, -80."
   },
   {
    "track": "media-processing",
@@ -2150,7 +2171,10 @@
    "viDu": 2,
    "truong": "input",
    "cu": "operator=REINHARD_EXT, exposure=2.0, whitePoint=4.0, HDR=(4.0, 8.0, 16.0)",
-   "moi": "operator=REINHARD_EXT, exposure=2.0, whitePoint=4.0, HDR=(0.5, 1.0, 2.0)"
+   "cuKhac": [
+    "operator=REINHARD_EXT, exposure=2.0, whitePoint=4.0, HDR=(0.5, 1.0, 2.0)"
+   ],
+   "moi": "operator=REINHARD_EXT, exposure=1.0, whitePoint=4.0, HDR=(0.5, 1.0, 2.0)"
   },
   {
    "track": "opengl",
@@ -2166,7 +2190,10 @@
    "viDu": 2,
    "truong": "explanation",
    "cu": "First apply exposure: (8,16,32). Extended Reinhard: L*(1+L/W²)/(1+L). W²=16. Component 1: 8*(1+8/16)/(1+8)=8*1.5/9=0.667... Wait: exposure already applied gives 8,16,32. 8*(1+8/16)/(1+8)=8*1.5/9=1.333/9=0.148? Let me recalculate: should compute luminance first for Reinhard extended.",
-   "moi": "Exposure comes first: (0.5, 1, 2) × 2 = (1, 2, 4). Then L × (1 + L/W²) / (1 + L) with W² = 16. For 1: 1 × 1.0625 / 2 = 0.531. For 2: 2 × 1.125 / 3 = 0.750. For 4: 4 × 1.25 / 5 = 1.000, because 4 is exactly the white point."
+   "cuKhac": [
+    "Exposure comes first: (0.5, 1, 2) × 2 = (1, 2, 4). Then L × (1 + L/W²) / (1 + L) with W² = 16. For 1: 1 × 1.0625 / 2 = 0.531. For 2: 2 × 1.125 / 3 = 0.750. For 4: 4 × 1.25 / 5 = 1.000, because 4 is exactly the white point."
+   ],
+   "moi": "Exposure comes first: (0.5, 1, 2) × 2^1 = (1, 2, 4). Then L × (1 + L/W²) / (1 + L) with W² = 16. For 1: 1 × 1.0625 / 2 = 0.531. For 2: 2 × 1.125 / 3 = 0.750. For 4: 4 × 1.25 / 5 = 1.000, because 4 is exactly the white point."
   },
   {
    "track": "opengl",
@@ -2182,7 +2209,10 @@
    "viDu": 3,
    "truong": "explanation",
    "cu": "ACES maps middle gray (0.18) to approximately 0.735. A value of 1.0 in linear space is slightly above middle gray, resulting in 0.735 after filmic curve compression.",
-   "moi": "This uses the common fitted ACES curve x(2.51x + 0.03) / (x(2.43x + 0.59) + 0.14). For x = 1 it gives 2.54 / 3.16 = 0.804. Values are shown before gamma correction."
+   "cuKhac": [
+    "This uses the common fitted ACES curve x(2.51x + 0.03) / (x(2.43x + 0.59) + 0.14). For x = 1 it gives 2.54 / 3.16 = 0.804. Values are shown before gamma correction."
+   ],
+   "moi": "For x = 1 the ACES curve gives (2.51 + 0.03) / (2.43 + 0.59 + 0.14) = 2.54 / 3.16 = 0.804."
   },
   {
    "track": "opengl",
@@ -2190,7 +2220,10 @@
    "viDu": 4,
    "truong": "output",
    "cu": "(0.538, 0.538, 0.538)",
-   "moi": "(0.221, 0.221, 0.221)"
+   "cuKhac": [
+    "(0.221, 0.221, 0.221)"
+   ],
+   "moi": "(0.216, 0.216, 0.216)"
   },
   {
    "track": "opengl",
@@ -2198,7 +2231,10 @@
    "viDu": 4,
    "truong": "explanation",
    "cu": "Middle gray maps to approximately 0.538 in Uncharted 2's filmic curve, which is the perceptual reference for 18% gray.",
-   "moi": "This uses Hable's curve with A=0.15, B=0.50, C=0.10, D=0.20, E=0.02, F=0.30, divided by the curve at the white point. For 0.18 the curve gives about 0.0487, for the white point 1.0 it gives about 0.2207, and 0.0487 / 0.2207 ≈ 0.221."
+   "cuKhac": [
+    "This uses Hable's curve with A=0.15, B=0.50, C=0.10, D=0.20, E=0.02, F=0.30, divided by the curve at the white point. For 0.18 the curve gives about 0.0487, for the white point 1.0 it gives about 0.2207, and 0.0487 / 0.2207 ≈ 0.221."
+   ],
+   "moi": "For x = 0.18 the curve gives about 0.0866, for the white point 1.0 it gives about 0.4011, and 0.0866 / 0.4011 ≈ 0.216."
   },
   {
    "track": "opengl",
@@ -2429,7 +2465,10 @@
    "viDu": 1,
    "truong": "input",
    "cu": "5\n1.0\nALLOW 0\nALLOW 1\nALLOW 2\nTOKENS 3\nALLOW 4\nTOKENS 10",
-   "moi": "2\n1.0\nALLOW 0\nALLOW 0\nALLOW 0\nTOKENS 1\nALLOW 1\nTOKENS 10"
+   "cuKhac": [
+    "2\n1.0\nALLOW 0\nALLOW 0\nALLOW 0\nTOKENS 1\nALLOW 1\nTOKENS 10"
+   ],
+   "moi": "2\n1.0\n6\nALLOW 0\nALLOW 0\nALLOW 0\nTOKENS 1\nALLOW 1\nTOKENS 10"
   },
   {
    "track": "rest-apis",
@@ -2573,7 +2612,10 @@
    "viDu": 2,
    "truong": "input",
    "cu": "series = [\n  TimeSeries { id: 1, name: \"normal\", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: \"spiky\", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 2.5",
-   "moi": "series = [\n  TimeSeries { id: 1, name: \"normal\", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: \"spiky\", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 1.9"
+   "cuKhac": [
+    "series = [\n  TimeSeries { id: 1, name: \"normal\", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: \"spiky\", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 1.9"
+   ],
+   "moi": "series = [\n  TimeSeries { id: 1, name: \"normal\", values: vec![10.0, 11.0, 10.5, 10.2, 10.8] },\n  TimeSeries { id: 2, name: \"spiky\", values: vec![1.0, 2.0, 50.0, 3.0, 1.5] }\n]\nthreshold = 1.7"
   },
   {
    "track": "rust",
@@ -2589,7 +2631,10 @@
    "viDu": 2,
    "truong": "explanation",
    "cu": "The 'spiky' series has one value (50.0) that exceeds the 2.5 sigma threshold. The 'normal' series has no anomalies. Results are sorted by z_score descending.",
-   "moi": "In 'spiky' the mean is 11.5 and the population std_dev is about 19.26, so 50.0 has a z-score of about 2.00, above 1.9. In 'normal' the largest z-score is about 1.36, so nothing is reported. With only 5 values a z-score can never exceed 2, so a higher threshold would find nothing here."
+   "cuKhac": [
+    "In 'spiky' the mean is 11.5 and the population std_dev is about 19.26, so 50.0 has a z-score of about 2.00, above 1.9. In 'normal' the largest z-score is about 1.36, so nothing is reported. With only 5 values a z-score can never exceed 2, so a higher threshold would find nothing here."
+   ],
+   "moi": "In 'spiky' the mean is 11.5 and the population std_dev is about 19.26, so 50.0 has a z-score of about 2.00, above 1.7. In 'normal' the largest z-score is about 1.36, so nothing is reported. With only 5 values a z-score can never exceed 2, so a higher threshold would find nothing here."
   },
   {
    "track": "sql",
@@ -2781,7 +2826,10 @@
    "viDu": 3,
    "truong": "input",
    "cu": "const company = new Company(\"TechCorp\");\ncompany.hire(dev);\ncompany.hire(mgr);\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole(\"Developer\");",
-   "moi": "const company = new Company(\"TechCorp\");\ncompany.hire(dev); // Charlie, from Example 2\ncompany.hire(mgr); // Bob, from Example 2\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole(\"Developer\");"
+   "cuKhac": [
+    "const company = new Company(\"TechCorp\");\ncompany.hire(dev); // Charlie, from Example 2\ncompany.hire(mgr); // Bob, from Example 2\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole(\"Developer\");"
+   ],
+   "moi": "const company = new Company(\"TechCorp\");\ncompany.hire(alice); // Alice, from Example 1\ncompany.hire(charlie); // Charlie, from Example 2\ncompany.hire(bob); // Bob, from Example 2\ncompany.getTotalPayroll();\ncompany.getEmployeesByRole(\"Developer\");"
   },
   {
    "track": "typescript",
@@ -2789,7 +2837,10 @@
    "viDu": 3,
    "truong": "output",
    "cu": "202500\n[Developer Alice, Developer Charlie]",
-   "moi": "208750\n[Developer Charlie]"
+   "cuKhac": [
+    "208750\n[Developer Charlie]"
+   ],
+   "moi": "300750\n[Developer Alice, Developer Charlie]"
   },
   {
    "track": "typescript",
@@ -2797,7 +2848,10 @@
    "viDu": 3,
    "truong": "explanation",
    "cu": "Total payroll sums all annual salaries. getEmployeesByRole uses polymorphic getRole() method to filter.",
-   "moi": "Charlie earns 75000 + 75000 * 0.15 = 86250 and Bob earns 122500, so the total payroll is 208750. getEmployeesByRole calls getRole() on each employee, and only Charlie is a Developer."
+   "cuKhac": [
+    "Charlie earns 75000 + 75000 * 0.15 = 86250 and Bob earns 122500, so the total payroll is 208750. getEmployeesByRole calls getRole() on each employee, and only Charlie is a Developer."
+   ],
+   "moi": "Alice earns 92000, Charlie earns 75000 + 75000 * 0.15 = 86250 and Bob earns 122500, so the total payroll is 300750. getEmployeesByRole calls getRole() on each employee: Alice and Charlie are Developers, Bob is a Manager."
   },
   {
    "track": "unity-c",
@@ -2837,7 +2891,10 @@
    "viDu": 1,
    "truong": "explanation",
    "cu": "Room 0-1 has Manhattan edge distance of 12 (20-0-4=16... wait, let me recalculate: nearest edges are at x=4 and x=20, so distance=16-4=12. Within 3-15 range, so valid. Room 0-2 has nearest edges at y=4 and y=15, so distance=11, but we need to check x overlap too. Room 0 spans x=0-4, Room 2 spans x=10-14, no overlap, distance=6, valid. Actually Room 0-2: x=0-4, y=0-4; Room 2: x=10-14, y=15-19. Nearest x distance=6, nearest y distance=11, Manhattan=17, exceeds max.",
-   "moi": "Add the gap on x and the gap on y between the nearest edges. Rooms 0 and 1: x gap 16-4 = 12, no y gap, distance 12. Rooms 0 and 2: x gap 10-4 = 6, y gap 15-4 = 11, distance 17, more than the maximum of 15. Rooms 1 and 2: x gap 16-14 = 2, y gap 15-5 = 10, distance 12. No third room lies in the way of the two valid connections."
+   "cuKhac": [
+    "Add the gap on x and the gap on y between the nearest edges. Rooms 0 and 1: x gap 16-4 = 12, no y gap, distance 12. Rooms 0 and 2: x gap 10-4 = 6, y gap 15-4 = 11, distance 17, more than the maximum of 15. Rooms 1 and 2: x gap 16-14 = 2, y gap 15-5 = 10, distance 12. No third room lies in the way of the two valid connections."
+   ],
+   "moi": "Add the gap on x and the gap on y, counted as the empty tiles between the two rooms. Rooms 0 and 1: x gap 16-4 = 12, no y gap, distance 12. Rooms 0 and 2: x gap 10-4 = 6, y gap 15-4 = 11, distance 17, more than the maximum of 15. Rooms 1 and 2: x gap 16-14 = 2, y gap 15-5 = 10, distance 12. No third room lies in the way of the two valid connections."
   },
   {
    "track": "unity-c",
@@ -2845,7 +2902,10 @@
    "viDu": 2,
    "truong": "explanation",
    "cu": "Rooms share overlapping space (x=3-4, y=3-4), so they cannot be connected as they violate the non-overlap constraint.",
-   "moi": "Room 0 covers x and y from 0 to 5, and the other room starts at (3,3), so they share the area from (3,3) to (5,5). They violate the non-overlap constraint and cannot be connected."
+   "cuKhac": [
+    "Room 0 covers x and y from 0 to 5, and the other room starts at (3,3), so they share the area from (3,3) to (5,5). They violate the non-overlap constraint and cannot be connected."
+   ],
+   "moi": "The first room covers tiles 0 to 4 on both axes, and the other room starts at (3,3), so they share the tiles from (3,3) to (4,4). They violate the non-overlap constraint and cannot be connected."
   },
   {
    "track": "unity-c",
@@ -2941,6 +3001,590 @@
    "truong": "starterCodeJson",
    "cu": "/* This is a chaotic stylesheet - refactor into ITCSS layers */\n\n/* First we have some button styles? No wait... */\n.btn {\n  background: #3b82f6;\n  color: white;\n  padding: 0.75rem 1.5rem;\n  border: none;\n  border-radius: 0.375rem;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n/* Random margin resets */\n* {\n  margin: 0;\n  padding: 0;\n}\n\n/* Then some custom properties? */\n:root {\n  --color-primary: #3b82f6;\n  --color-bg: #ffffff;\n  --color-text: #1f2937;\n}\n\n/* h1 styles scattered here */\nh1 {\n  font-size: 1.5rem;\n  color: var(--color-text);\n  font-weight: 700;\n}\n\n/* Utility classes mixed in */\n.u-text-center {\n  text-align: center;\n}\n\n.u-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  border: 0;\n}\n\n/* Card component styles */\n.card {\n  background: var(--color-bg);\n  border: 1px solid #e5e7eb;\n  border-radius: 0.75rem;\n  padding: 1.5rem;\n  max-width: 320px;\n  margin: 1rem;\n}\n\n.card__header {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  margin-bottom: 1rem;\n}\n\n.card__avatar {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.card__name {\n  font-size: 1.25rem;\n  margin: 0;\n}\n\n.card__role {\n  color: #6b7280;\n  margin: 0.25rem 0 0 0;\n}\n\n.card__stats {\n  display: flex;\n  justify-content: space-between;\n  padding: 1rem 0;\n  border-top: 1px solid #e5e7eb;\n  border-bottom: 1px solid #e5e7eb;\n}\n\n.card__stat {\n  font-size: 0.875rem;\n  color: #6b7280;\n}\n\n.card__actions {\n  margin-top: 1rem;\n}\n\n/* Modifier for featured cards */\n.card--featured {\n  border-color: var(--color-primary);\n  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1);\n}\n\n/* More utilities */\n.u-mt-sm {\n  margin-top: 0.5rem;\n}\n\n/* Some spacing custom properties at the end? */\n:root {\n  --spacing-sm: 0.5rem;\n  --spacing-md: 1rem;\n  --spacing-lg: 1.5rem;\n}\n\n/* Image reset at the end? */\nimg {\n  max-width: 100%;\n  display: block;\n}\n\n/* box-sizing at the very end */\nhtml {\n  box-sizing: border-box;\n}\n\n*, *:before, *:after {\n  box-sizing: inherit;\n}\n\n/* body styles scattered */\nbody {\n  font-family: system-ui, -apple-system, sans-serif;\n  background: #f9fafb;\n  padding: 2rem;\n  line-height: 1.5;\n}",
    "moi": "/* This is a chaotic stylesheet - refactor into ITCSS layers */\n\n/* First we have some button styles */\n.btn {\n  background: #3b82f6;\n  color: white;\n  padding: 0.75rem 1.5rem;\n  border: none;\n  border-radius: 0.375rem;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n/* Random margin resets */\n* {\n  margin: 0;\n  padding: 0;\n}\n\n/* Then some custom properties? */\n:root {\n  --color-primary: #3b82f6;\n  --color-bg: #ffffff;\n  --color-text: #1f2937;\n}\n\n/* h1 styles scattered here */\nh1 {\n  font-size: 1.5rem;\n  color: var(--color-text);\n  font-weight: 700;\n}\n\n/* Utility classes mixed in */\n.u-text-center {\n  text-align: center;\n}\n\n.u-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  border: 0;\n}\n\n/* Card component styles */\n.card {\n  background: var(--color-bg);\n  border: 1px solid #e5e7eb;\n  border-radius: 0.75rem;\n  padding: 1.5rem;\n  max-width: 320px;\n  margin: 1rem;\n}\n\n.card__header {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  margin-bottom: 1rem;\n}\n\n.card__avatar {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.card__name {\n  font-size: 1.25rem;\n  margin: 0;\n}\n\n.card__role {\n  color: #6b7280;\n  margin: 0.25rem 0 0 0;\n}\n\n.card__stats {\n  display: flex;\n  justify-content: space-between;\n  padding: 1rem 0;\n  border-top: 1px solid #e5e7eb;\n  border-bottom: 1px solid #e5e7eb;\n}\n\n.card__stat {\n  font-size: 0.875rem;\n  color: #6b7280;\n}\n\n.card__actions {\n  margin-top: 1rem;\n}\n\n/* Modifier for featured cards */\n.card--featured {\n  border-color: var(--color-primary);\n  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1);\n}\n\n/* More utilities */\n.u-mt-sm {\n  margin-top: 0.5rem;\n}\n\n/* Some spacing custom properties at the end? */\n:root {\n  --spacing-sm: 0.5rem;\n  --spacing-md: 1rem;\n  --spacing-lg: 1.5rem;\n}\n\n/* Image reset at the end? */\nimg {\n  max-width: 100%;\n  display: block;\n}\n\n/* box-sizing at the very end */\nhtml {\n  box-sizing: border-box;\n}\n\n*, *:before, *:after {\n  box-sizing: inherit;\n}\n\n/* body styles scattered */\nbody {\n  font-family: system-ui, -apple-system, sans-serif;\n  background: #f9fafb;\n  padding: 2rem;\n  line-height: 1.5;\n}"
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "truong": "problemHtml",
+   "cu": "<p>Time-based One-Time Passwords (TOTP) are the standard used by authenticator apps like Google Authenticator. The TOTP algorithm generates a 6-digit code by computing a hash based on:</p><ol><li>A shared secret key</li><li>The current Unix timestamp</li></ol><p>The timestamp is divided into fixed <strong>time steps</strong> of <code>30 seconds</code> each. For example, at Unix timestamp <code>1700000000</code>, the time step is calculated as <code>floor(1700000000 / 30)</code>.</p><p>Your task is to implement a function <code>getTimeStep(timestamp: number): number</code> that returns the current TOTP time step, and a function <code>getSecondsRemaining(timestamp: number): number</code> that returns how many seconds remain until the next time step (always between 0 and 29).</p><p>Then implement <code>generateMockTOTP(timestamp: number, secret: string): string</code> that generates a <strong>6-digit mock TOTP code</strong> using the formula:</p><pre><code>code = (hash of (timeStep + secret.length)) mod 1000000</code></pre><p>The code must be zero-padded to 6 digits.</p>",
+   "moi": "<p>Time-based One-Time Passwords (TOTP) are the standard used by authenticator apps like Google Authenticator. The TOTP algorithm generates a 6-digit code by computing a hash based on:</p><ol><li>A shared secret key</li><li>The current Unix timestamp</li></ol><p>The timestamp is divided into fixed <strong>time steps</strong> of <code>30 seconds</code> each. For example, at Unix timestamp <code>1700000000</code>, the time step is calculated as <code>floor(1700000000 / 30)</code>.</p><p>Your task is to implement a function <code>getTimeStep(timestamp: number): number</code> that returns the current TOTP time step, and a function <code>getSecondsRemaining(timestamp: number): number</code> that returns how many seconds remain until the next time step (always between 0 and 29).</p><p>Then implement <code>generateMockTOTP(timestamp: number, secret: string): string</code> that generates a <strong>6-digit mock TOTP code</strong> using the formula:</p><pre><code>code = (timeStep + secret.length) mod 1000000</code></pre><p>This is a mock, so it skips the hash: a real TOTP code comes from HMAC-SHA1. The code must be zero-padded to 6 digits.</p>"
+  },
+  {
+   "track": "authentication",
+   "slug": "implement-a-totp-time-step-calculator",
+   "goiY": 3,
+   "truong": "hintsJson",
+   "cu": "For the mock TOTP code, first compute the hash value, then apply modulo 1000000, and finally use padStart(6, '0') to ensure 6 digits",
+   "moi": "For the mock TOTP code, add secret.length to the time step, then apply modulo 1000000, and finally use padStart(6, '0') to ensure 6 digits"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "find-minimum-path-sum-in-grid-with-obstacles",
+   "maMau": 1,
+   "truong": "starterCodeJson",
+   "cu": "from typing import List\n\ndef min_path_sum_with_obstacles(grid: List[List[int]]) -> int:\n    \"\"\"\n    Find the minimum path sum from top-left to bottom-right in a grid.\n    Movement: only right or down. Obstacles are -1 and cannot be traversed.\n    \n    Args:\n        grid: 2D list of non-negative integers, -1 indicates obstacle\n    \n    Returns:\n        Minimum path sum, or -1 if no valid path exists\n    \n    Must use BOTTOM-UP tabulation (iterative DP building table from base cases).\n    \"\"\"\n    # TODO: Handle edge cases (empty grid, blocked start/end)\n    # TODO: Initialize dp table with same dimensions as grid\n    # TODO: Set up base cases (first row and first column)\n    # TODO: Fill the DP table bottom-up using state transition\n    # TODO: Return result (handle unreachable case)\n    pass\n\n# Test your solution\nif __name__ == \"__main__\":\n    # Example tests\n    grid1 = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n    print(min_path_sum_with_obstacles(grid1))  # Expected: 21\n    \n    grid2 = [[1, -1, 3], [4, 5, 6], [7, 8, 9]]\n    print(min_path_sum_with_obstacles(grid2))  # Expected: 33\n    \n    grid3 = [[0, 0], [0, 0]]\n    print(min_path_sum_with_obstacles(grid3))  # Expected: 0",
+   "moi": "from typing import List\n\ndef min_path_sum_with_obstacles(grid: List[List[int]]) -> int:\n    \"\"\"\n    Find the minimum path sum from top-left to bottom-right in a grid.\n    Movement: only right or down. Obstacles are -1 and cannot be traversed.\n    \n    Args:\n        grid: 2D list of non-negative integers, -1 indicates obstacle\n    \n    Returns:\n        Minimum path sum, or -1 if no valid path exists\n    \n    Must use BOTTOM-UP tabulation (iterative DP building table from base cases).\n    \"\"\"\n    # TODO: Handle edge cases (empty grid, blocked start/end)\n    # TODO: Initialize dp table with same dimensions as grid\n    # TODO: Set up base cases (first row and first column)\n    # TODO: Fill the DP table bottom-up using state transition\n    # TODO: Return result (handle unreachable case)\n    pass\n\n# Test your solution\nif __name__ == \"__main__\":\n    # Example tests\n    grid1 = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n    print(min_path_sum_with_obstacles(grid1))  # Expected: 21\n    \n    grid2 = [[1, -1, 3], [4, 5, 6], [7, 8, 9]]\n    print(min_path_sum_with_obstacles(grid2))  # Expected: 25\n    \n    grid3 = [[0, 0], [0, 0]]\n    print(min_path_sum_with_obstacles(grid3))  # Expected: 0"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "parse-and-normalize-mixed-sensor-readings",
+   "truong": "problemHtml",
+   "cu": "<p>You are developing a data pipeline for an IoT monitoring system. The system receives raw sensor readings from multiple devices, but the data arrives in an inconsistent format with various edge cases that can cause parsing failures.</p><p><strong>Your task:</strong> Write a function that processes a list of sensor readings, handling all possible exceptions gracefully, and returns normalized valid data along with error statistics.</p><p>For each reading string, you must:</p><ol><li>Attempt to parse it as a numeric value (integer, float, or scientific notation like <code>1.5e-3</code>)</li><li>Validate that the parsed number is within acceptable sensor range (0.0 to 1000.0 inclusive)</li><li>Handle the following exception types: <code>ValueError</code>, <code>TypeError</code>, <code>KeyError</code>, <code>IndexError</code>, <code>OverflowError</code>, and <code>AttributeError</code></li><li>Classify errors into categories: <code>\"parse_error\"</code>, <code>\"range_error\"</code>, <code>\"type_error\"</code>, <code>\"unknown_error\"</code></li></ol><p><strong>Return a dictionary</strong> containing:</p><ul><li><code>valid_readings</code>: list of floats that passed parsing and validation</li><li><code>error_count</code>: total number of errors encountered</li><li><code>error_summary</code>: dictionary with counts per error type</li><li><code>statistics</code>: dictionary with <code>count</code>, <code>total</code>, <code>mean</code>, <code>minimum</code>, <code>maximum</code></li><li><code>normalized</code>: list of readings scaled to 0-100 range using <code>(x - min) / (max - min)</code> formula; if only one reading exists, return it as-is; if no valid readings, return empty list</li></ul><p><strong>You must use list comprehensions</strong> for at least 3 of the following operations: filtering valid readings, computing statistics, generating normalized values, or building error summaries.</p>",
+   "moi": "<p>You are developing a data pipeline for an IoT monitoring system. The system receives raw sensor readings from multiple devices, but the data arrives in an inconsistent format with various edge cases that can cause parsing failures.</p><p><strong>Your task:</strong> Write a function that processes a list of sensor readings, handling all possible exceptions gracefully, and returns normalized valid data along with error statistics.</p><p>For each reading string, you must:</p><ol><li>Attempt to parse it as a numeric value (integer, float, or scientific notation like <code>1.5e-3</code>)</li><li>Validate that the parsed number is within acceptable sensor range (0.0 to 1000.0 inclusive)</li><li>Handle the following exception types: <code>ValueError</code>, <code>TypeError</code>, <code>KeyError</code>, <code>IndexError</code>, <code>OverflowError</code>, and <code>AttributeError</code></li><li>Classify errors into categories: <code>\"parse_error\"</code>, <code>\"range_error\"</code>, <code>\"type_error\"</code>, <code>\"unknown_error\"</code></li></ol><p><strong>Return a dictionary</strong> containing:</p><ul><li><code>valid_readings</code>: list of floats that passed parsing and validation</li><li><code>error_count</code>: total number of errors encountered</li><li><code>error_summary</code>: dictionary with counts per error type</li><li><code>statistics</code>: dictionary with <code>count</code>, <code>total</code>, <code>mean</code>, <code>minimum</code>, <code>maximum</code></li><li><code>normalized</code>: list of readings scaled to the 0-1 range using <code>(x - min) / (max - min)</code> formula; if only one reading exists, return it as-is; if no valid readings, return empty list</li></ul><p><strong>You must use list comprehensions</strong> for at least 3 of the following operations: filtering valid readings, computing statistics, generating normalized values, or building error summaries.</p>"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-bipartite-property-in-social-network-groupings",
+   "truong": "constraints",
+   "cu": "1 ≤ n ≤ 100000, 0 ≤ m ≤ 200000. Graph may be disconnected. Self-loops and duplicate edges may exist but do not affect bipartiteness.",
+   "moi": "1 ≤ n ≤ 100000, 0 ≤ m ≤ 200000. Graph may be disconnected. Duplicate edges may exist and change nothing. A self-loop (u u) may exist too, and it makes the graph NOT BIPARTITE."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "truong": "problemHtml",
+   "cu": "<p>You are building a domain transfer eligibility checker for a registrar's internal tool. Given information about a domain's current status, determine:</p><ol><li><strong>Eligibility</strong>: Whether the domain can be transferred right now based on ICANN rules.</li><li><strong>Wait period</strong>: If ineligible, how many days until transfer becomes possible.</li><li><strong>Estimated completion</strong>: If eligible, the estimated transfer completion date (transfers typically take 5-7 days after initiation).</li></ol><p>Transfer eligibility rules:</p><ul><li>A domain <strong>must wait 60 days</strong> after registration or a previous transfer before it can be transferred again.</li><li>A domain <strong>cannot transfer</strong> within 60 days of an intended expiration date.</li><li>Transfers <strong>add one year</strong> to the domain's expiration (not the registration date).</li><li>If eligible, transfer completes in <strong>6 days</strong> (middle of the 5-7 day window).</li></ul><p>Given input lines in format: <code>domain|registration_date|last_transfer_date|expiration_date|is_locked</code></p><p>Output: For each domain, output eligibility status and relevant date information.</p>",
+   "moi": "<p>You are building a domain transfer eligibility checker for a registrar's internal tool. Given information about a domain's current status, determine:</p><ol><li><strong>Eligibility</strong>: Whether the domain can be transferred right now based on ICANN rules.</li><li><strong>Wait period</strong>: If ineligible, how many days until transfer becomes possible.</li><li><strong>Estimated completion</strong>: If eligible, the estimated transfer completion date (transfers typically take 5-7 days after initiation).</li></ol><p>Transfer eligibility rules:</p><ul><li>A domain <strong>must wait 60 days</strong> after registration or a previous transfer before it can be transferred again.</li><li>A domain <strong>cannot transfer</strong> within 60 days of an intended expiration date. If the expiration is less than 60 days away, the domain must wait until 60 days after the expiration date.</li><li>Transfers <strong>add one year</strong> to the domain's expiration (not the registration date).</li><li>If eligible, transfer completes in <strong>6 days</strong> (middle of the 5-7 day window).</li></ul><p>Given input lines in format: <code>domain|registration_date|last_transfer_date|expiration_date|is_locked</code></p><p>Output: For each domain, output eligibility status and relevant date information.</p>"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "debug-dmarc-alignment-failures-in-multi-domain-email-architectures",
+   "truong": "constraints",
+   "cu": "- Use relaxed alignment (adkim=r, aspf=r) as default unless specified otherwise\n- Organizational domain calculation matters: sub.example.com is its own organizational domain, example.com is the org domain for subdomains\n- When fo=1, DMARC passes if ANY mechanism passes with alignment\n- DKIM d= domain must exactly match or be a subdomain of From domain for alignment\n- SPF alignment checks MailFrom domain against From domain",
+   "moi": "- Use relaxed alignment (adkim=r, aspf=r) as default unless specified otherwise\n- Organizational domain: example.com is the organizational domain of itself and of all its subdomains, such as sub.example.com\n- Relaxed alignment: the two domains have the same organizational domain. Strict alignment: the two domains are identical\n- DMARC passes if at least one mechanism passes and is aligned. The fo tag only chooses when failure reports are sent, it does not change the result\n- DKIM alignment compares the d= domain with the From domain\n- SPF alignment checks MailFrom domain against From domain"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "debug-dmarc-alignment-failures-in-multi-domain-email-architectures",
+   "goiY": 4,
+   "truong": "hintsJson",
+   "cu": "When fo=1 (failover mode), DMARC passes if EITHER aligned SPF OR aligned DKIM passes - even if the other mechanism fails alignment entirely.",
+   "moi": "DMARC passes if EITHER aligned SPF OR aligned DKIM passes, even if the other mechanism fails. The fo tag does not take part in this decision: it only tells receivers when to send a failure report."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "simulate-stale-while-revalidate-cache-behavior",
+   "truong": "constraints",
+   "cu": "- cachedAt, requestTime, maxAge, swrValue, delta are all positive integers\n- 1 <= n <= 1000\n- swrValue > 0\n- Requests are given in chronological order\n- A revalidation, once started, runs to completion and cannot be cancelled\n- Only one revalidation can be in progress at a time",
+   "moi": "- cachedAt, requestTime, maxAge, swrValue, delta are all positive integers\n- 1 <= n <= 1000\n- swrValue > 0\n- Requests are given in chronological order\n- A revalidation, once started, runs to completion and cannot be cancelled\n- Only one revalidation can be in progress at a time\n- The two boundaries never move: they are always counted from cachedAt, even after a revalidation finishes. A request exactly at cachedAt + maxAge is STALE, a request exactly at cachedAt + maxAge + swrValue is MISS\n- A finished revalidation is reported once: the first STALE request after it prints \"revalidated\". The next STALE request starts a new revalidation"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-field-weighted-query-cost-scoring",
+   "truong": "problemHtml",
+   "cu": "<p>Implement a <strong>field-weighted query cost scoring system</strong> for a GraphQL API. Unlike simple depth limiting, this system assigns a numeric <em>cost weight</em> to each field in your schema based on its computational expense, then sums up the total cost of any incoming query.</p>\n\n<p>You must build a function <code>calculateQueryCost(queryString, schemaCostMap)</code> that:</p>\n<ul>\n<li>Parses a GraphQL query string into an AST</li>\n<li>Traverses the AST to collect all requested fields</li>\n<li>Looks up each field's cost from a provided cost map</li>\n<li>Multiplies field costs by their list sizes when arguments like <code>limit</code> or <code>first</code> are present</li>\n<li>Recursively accumulates costs for nested selection sets</li>\n<li>Returns the total cost as an integer</li>\n<li>Throws an error if the cost exceeds a configurable threshold</li>\n</ul>\n\n<p>For example, a <code>users</code> field might cost 1 point, while a <code>posts</code> field might cost 3 points (expensive database join). If a query requests <code>users { posts(limit: 10) }</code>, the cost is <code>1 + (3 * 10) = 31</code>.</p>\n\n<p>Your solution should handle:</p>\n<ol>\n<li><strong>Scalar fields</strong>: Base cost from the cost map</li>\n<li><strong>Object fields with selection sets</strong>: Sum of base cost plus costs of all selected subfields</li>\n<li><strong>List fields with limit arguments</strong>: Base cost multiplied by the limit value</li>\n<li><strong>Deeply nested queries</strong>: Recursive accumulation through the entire query tree</li>\n<li><strong>Multiple root operations</strong>: Sum costs across all operations</li>\n</ol>",
+   "moi": "<p>Implement a <strong>field-weighted query cost scoring system</strong> for a GraphQL API. Unlike simple depth limiting, this system assigns a numeric <em>cost weight</em> to each field in your schema based on its computational expense, then sums up the total cost of any incoming query.</p>\n\n<p>You must build a function <code>calculateQueryCost(queryString, schemaCostMap)</code> that:</p>\n<ul>\n<li>Parses a GraphQL query string into an AST</li>\n<li>Traverses the AST to collect all requested fields</li>\n<li>Looks up each field's cost from a provided cost map</li>\n<li>Multiplies field costs by their list sizes when arguments like <code>limit</code> or <code>first</code> are present</li>\n<li>Recursively accumulates costs for nested selection sets</li>\n<li>Returns the total cost as an integer</li>\n<li>Throws an error if the cost exceeds a configurable threshold</li>\n</ul>\n\n<p>For example, a <code>users</code> field might cost 1 point, while a <code>posts</code> field might cost 3 points (expensive database join). If a query requests <code>users { posts(limit: 10) }</code>, the cost is <code>1 + (3 * 10) = 31</code>.</p>\n\n<p>Your solution should handle:</p>\n<ol>\n<li><strong>Scalar fields</strong>: Base cost from the cost map</li>\n<li><strong>Object fields with selection sets</strong>: Sum of base cost plus costs of all selected subfields</li>\n<li><strong>List fields with limit arguments</strong>: Base cost multiplied by the limit value. The subfields selected inside the list are read once per item, so their cost is multiplied by the same limit</li>\n<li><strong>Deeply nested queries</strong>: Recursive accumulation through the entire query tree</li>\n<li><strong>Multiple root operations</strong>: Sum costs across all operations</li>\n</ol>"
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "truong": "problemHtml",
+   "cu": "<p>You are building a financial analytics module for a banking application. Your task is to implement several analysis functions using Kotlin's collection operations and higher-order functions.</p><p>Given a list of <code>Transaction</code> objects, each with an <code>amount</code>, <code>category</code>, and <code>isCredit</code> flag, implement the following:</p><ol><li><strong>totalByCategory</strong>: Returns a <code>Map&lt;String, Double&gt;</code> summing all transaction amounts grouped by category.</li><li><strong>balanceByAccount</strong>: Returns a <code>Map&lt;String, Double&gt;</code> calculating net balance (credits minus debits) per account ID.</li><li><strong>findLargeTransactions</strong>: Returns transactions above a threshold amount, sorted descending.</li><li><strong>topCategories</strong>: Returns the top N categories by total spending as a list of pairs.</li><li><strong>averageByCategory</strong>: Returns average transaction amount per category as a map.</li><li><strong>createFilter</strong>: A higher-order function that returns a filter predicate based on criteria parameters.</li></ol><p>All functions must use idiomatic Kotlin collection operations. Do not use explicit loops.</p>",
+   "moi": "<p>You are building a financial analytics module for a banking application. Your task is to implement several analysis functions using Kotlin's collection operations and higher-order functions.</p><p>Given a list of <code>Transaction</code> objects, each with an <code>amount</code>, <code>category</code>, and <code>isCredit</code> flag, implement the following:</p><ol><li><strong>totalByCategory</strong>: Returns a <code>Map&lt;String, Double&gt;</code> summing all transaction amounts grouped by category.</li><li><strong>balanceByAccount</strong>: Returns a <code>Map&lt;String, Double&gt;</code> calculating net balance (credits minus debits) per account ID. Debits are stored as negative amounts, so the balance is the sum of the signed amounts.</li><li><strong>findLargeTransactions</strong>: Returns transactions whose absolute amount is above a threshold, sorted by amount from largest to smallest.</li><li><strong>topCategories</strong>: Returns the top N categories by total spending as a list of pairs.</li><li><strong>averageByCategory</strong>: Returns average transaction amount per category as a map.</li><li><strong>createFilter</strong>: A higher-order function that returns a filter predicate based on criteria parameters.</li></ol><p>All functions must use idiomatic Kotlin collection operations. Do not use explicit loops.</p>"
+  },
+  {
+   "track": "kotlin",
+   "slug": "build-a-transaction-analytics-engine-with-higher-order-functions",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "[Transaction(acc2, 200.0, salary, true), Transaction(acc1, 100.0, groceries, true)]",
+   "moi": "[Transaction(acc2, 200.0, salary, true), Transaction(acc1, 100.0, groceries, true), Transaction(acc2, -80.0, entertainment, false)]"
+  },
+  {
+   "track": "opengl",
+   "slug": "force-edge-tessellation-parity-for-crack-free-adjacent-patches",
+   "truong": "problemHtml",
+   "cu": "<p>Implement a crack-free tessellation system where adjacent patches automatically synchronize their shared edge tessellation factors using a <strong>parity-enforcement</strong> algorithm.</p><p><strong>Background:</strong></p><p>When two neighboring patches have different tessellation levels on their shared edge, the resulting subdivision creates T-junctions because the edge vertices don't align. For example, if patch A requests TF=4 and patch B requests TF=8 on their shared edge, patch A creates 4 segments while patch B creates 8—the vertices don't match, causing visible cracks.</p><p><strong>Your Task:</strong></p><ul><li>Write a hull shader that examines all four edges of each quad patch and ensures shared edges have <strong>matching parity</strong> (both odd or both even subdivision counts)</li><li>Implement the algorithm: for each edge, if the neighbor's tessellation factor differs, <em>raise the lower factor</em> to the next value that shares the same parity as the higher factor</li><li>Pass the corrected tessellation factors to the tessellation primitive generation stage</li><li>Handle the special case of an odd TF needing elevation to the next even value (e.g., TF=3 elevates to TF=4)</li></ul><p><strong>Technical Requirements:</strong></p><ul><li>Use quad patches (gl_PatchParameteri(GL_PATCH_PATCHES, 4))</li><li>Access adjacent patch tessellation factors via <code>gl_MasterPatchIDNV</code> and <code>gl_PatchAdjacency</code></li><li>Output tessellation factors in the range [1, 64]</li><li>Ensure the inner tessellation factor is consistent with edge requirements</li></ul><p><strong>Expected Behavior:</strong></p><p>When two patches with different requested tessellation factors share an edge, the shared edge must use the same subdivision count on both sides, eliminating T-junctions and cracks.</p>",
+   "moi": "<p>Implement a crack-free tessellation system where adjacent patches automatically synchronize their shared edge tessellation factors using a <strong>parity-enforcement</strong> algorithm.</p><p><strong>Background:</strong></p><p>When two neighboring patches have different tessellation levels on their shared edge, the resulting subdivision creates T-junctions because the edge vertices don't align. For example, if patch A requests TF=4 and patch B requests TF=8 on their shared edge, patch A creates 4 segments while patch B creates 8—the vertices don't match, causing visible cracks.</p><p><strong>Your Task:</strong></p><ul><li>Write a hull shader that examines all four edges of each quad patch and ensures shared edges have <strong>matching parity</strong> (both odd or both even subdivision counts)</li><li>Implement the algorithm: for each edge, if the neighbor's tessellation factor differs, <em>raise the lower factor</em> to the next value that shares the same parity as the higher factor</li><li>Pass the corrected tessellation factors to the tessellation primitive generation stage</li><li>Handle the special case of an odd TF needing elevation to the next even value (e.g., TF=3 elevates to TF=4)</li></ul><p><strong>Technical Requirements:</strong></p><ul><li>Use quad patches (gl_PatchParameteri(GL_PATCH_PATCHES, 4))</li><li>Access adjacent patch tessellation factors via <code>gl_MasterPatchIDNV</code> and <code>gl_PatchAdjacency</code></li><li>Output tessellation factors in the range [1, 64]</li><li>Ensure the inner tessellation factor is consistent with edge requirements</li></ul><p><strong>Expected Behavior:</strong></p><p>When two patches with different requested tessellation factors share an edge, the two factors of that edge must have the same parity after the correction. Factors that already have the same parity are left alone.</p><p>Parity is only the first half of a crack-free edge: 3 and 5 are both odd, but they still split the edge differently. A real engine then gives both sides the same factor, for example the higher one. That second step is not part of this exercise.</p>"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "truong": "problemHtml",
+   "cu": "<p>Implement a complete <strong>HDR Tone Mapping System</strong> for physically based rendering that converts high dynamic range radiance values to displayable low dynamic range output.</p>\n\n<p>You must implement <strong>four distinct tone mapping operators</strong>:</p>\n<ul>\n<li><strong>Reinhard</strong> (simple): <code>Ldr = Ldr / (1.0 + Ldr)</code></li>\n<li><strong>Reinhard Extended</strong>: <code>Ldr = (Ldr * (1.0 + Ldr / white^2)) / (1.0 + Ldr)</code></li>\n<li><strong>ACES Filmic</strong> (Academy Color Encoding System): Industry-standard filmic curve</li>\n<li><strong>Uncharted 2</strong> (Hable): Cinematic filmic operator with shoulder and toe</li>\n</ul>\n\n<p>Your implementation must also include:</p>\n<ol>\n<li>An <strong>exposure-based luminance computation</strong> from HDR color</li>\n<li>A <strong>white point calibration</strong> system</li>\n<li><strong>Gamma correction</strong> (sRGB) applied after tone mapping</li>\n<li>A <strong>uniform interface</strong> that selects between operators</li>\n</ol>\n\n<p>The system should work on a per-pixel basis, processing <code>vec3</code> HDR color and producing a <code>vec3</code> LDR color suitable for display.</p>",
+   "moi": "<p>Implement a complete <strong>HDR Tone Mapping System</strong> for physically based rendering that converts high dynamic range radiance values to displayable low dynamic range output.</p>\n\n<p>You must implement <strong>four distinct tone mapping operators</strong>:</p>\n<ul>\n<li><strong>Reinhard</strong> (simple): <code>Ldr = Ldr / (1.0 + Ldr)</code></li>\n<li><strong>Reinhard Extended</strong>: <code>Ldr = (Ldr * (1.0 + Ldr / white^2)) / (1.0 + Ldr)</code></li>\n<li><strong>ACES Filmic</strong> (Academy Color Encoding System), the common fitted curve: <code>Ldr = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)</code></li>\n<li><strong>Uncharted 2</strong> (Hable): <code>f(x) = ((x * (A*x + C*B) + D*E) / (x * (A*x + B) + D*F)) - E/F</code> with A=0.22, B=0.30, C=0.10, D=0.20, E=0.01, F=0.30, then <code>Ldr = f(x) / f(white)</code></li>\n</ul>\n\n<p>Your implementation must also include:</p>\n<ol>\n<li>An <strong>exposure-based luminance computation</strong> from HDR color. Exposure is given in stops: <code>x = HDR * 2^exposure</code>, so exposure 0 changes nothing</li>\n<li>A <strong>white point calibration</strong> system</li>\n<li><strong>Gamma correction</strong> (sRGB) applied after tone mapping</li>\n<li>A <strong>uniform interface</strong> that selects between operators</li>\n</ol>\n\n<p>The system should work on a per-pixel basis, processing <code>vec3</code> HDR color and producing a <code>vec3</code> LDR color suitable for display.</p>"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "goiY": 3,
+   "truong": "hintsJson",
+   "cu": "ACES uses a specific filmic curve with S-curve characteristics. The formula involves R = (A*(x^2 + B*x)) / (x^2 + C*x + D) applied per-channel after finding mid-gray.",
+   "moi": "ACES uses a filmic curve with an S shape. Apply (x*(2.51*x + 0.03)) / (x*(2.43*x + 0.59) + 0.14) to each channel, then clamp the result."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "operator=REINHARD, exposure=1.0, whitePoint=1.0, HDR=(2.0, 4.0, 8.0)",
+   "moi": "operator=REINHARD, exposure=0.0, whitePoint=1.0, HDR=(2.0, 4.0, 8.0)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Reinhard: 2/(1+2)=0.667, 4/(1+4)=0.8, 8/(1+8)=0.889. Exposure 1.0 means no change. Each component normalized to [0,1].",
+   "moi": "Exposure 0 multiplies by 2^0 = 1, so nothing changes. Reinhard: 2/(1+2) = 0.667, 4/(1+4) = 0.800, 8/(1+8) = 0.889. All examples show the values before gamma correction."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 3,
+   "truong": "input",
+   "cu": "operator=ACES, exposure=1.0, whitePoint=1.0, HDR=(1.0, 1.0, 1.0)",
+   "moi": "operator=ACES, exposure=0.0, whitePoint=1.0, HDR=(1.0, 1.0, 1.0)"
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-hdr-tone-mapping-operators-for-pbr-rendering",
+   "viDu": 4,
+   "truong": "input",
+   "cu": "operator=UNCHARTED2, exposure=1.0, whitePoint=1.0, HDR=(0.18, 0.18, 0.18)",
+   "moi": "operator=UNCHARTED2, exposure=0.0, whitePoint=1.0, HDR=(0.18, 0.18, 0.18)"
+  },
+  {
+   "track": "payment-integration",
+   "slug": "implement-partial-refund-calculator-for-order-items",
+   "truong": "problemHtml",
+   "cu": "<p>You are building a refund processing system for an e-commerce platform. Your task is to implement a <strong>PartialRefundCalculator</strong> class that computes refund amounts when customers request partial refunds on orders.</p><p>The calculator must handle:</p><ul><li><strong>Partial quantity refunds</strong>: Customer returns only some items from a line item</li><li><strong>Proportional tax reversal</strong>: Tax must be refunded proportionally to the refunded amount</li><li><strong>Discount reversal</strong>: If original order had discounts, they must be proportionally reversed</li><li><strong>Rounding rules</strong>: All monetary values rounded to 2 decimal places using banker's rounding (round half to even)</li></ul><p>Implement the <code>PartialRefundCalculator</code> class with these methods:</p><ol><li><code>calculateItemRefund(orderItem, refundQuantity): RefundAmount</code> - Computes refund for returning <code>refundQuantity</code> items from an order item</li><li><code>calculateOrderRefund(orderItems, refundRequests): OrderRefund</code> - Computes total refund for multiple item refunds</li></ol><p>Data structures:</p><pre><code>interface OrderItem {\n  id: string;\n  name: string;\n  quantity: number;\n  unitPrice: number;      // price per unit before any discounts\n  taxRate: number;        // e.g., 0.08 for 8%\n  discountAmount: number; // total discount applied to this line item\n}\n\ninterface RefundRequest {\n  itemId: string;\n  refundQuantity: number;\n}\n\ninterface RefundAmount {\n  itemId: string;\n  refundedQuantity: number;\n  subtotalRefund: number;\n  taxRefund: number;\n  discountReversal: number;\n  totalRefund: number;\n}\n\ninterface OrderRefund {\n  itemRefunds: RefundAmount[];\n  totalSubtotalRefund: number;\n  totalTaxRefund: number;\n  totalDiscountReversal: number;\n  grandTotalRefund: number;\n}</code></pre>",
+   "moi": "<p>You are building a refund processing system for an e-commerce platform. Your task is to implement a <strong>PartialRefundCalculator</strong> class that computes refund amounts when customers request partial refunds on orders.</p><p>The calculator must handle:</p><ul><li><strong>Partial quantity refunds</strong>: Customer returns only some items from a line item</li><li><strong>Proportional tax reversal</strong>: Tax must be refunded proportionally to the refunded amount</li><li><strong>Discount reversal</strong>: If original order had discounts, they must be proportionally reversed</li><li><strong>Rounding rules</strong>: All monetary values rounded to 2 decimal places using banker's rounding (round half to even)</li></ul><p>Implement the <code>PartialRefundCalculator</code> class with these methods:</p><ol><li><code>calculateItemRefund(orderItem, refundQuantity): RefundAmount</code> - Computes refund for returning <code>refundQuantity</code> items from an order item</li><li><code>calculateOrderRefund(orderItems, refundRequests): OrderRefund</code> - Computes total refund for multiple item refunds</li></ol><p>Data structures:</p><pre><code>interface OrderItem {\n  id: string;\n  name: string;\n  quantity: number;\n  unitPrice: number;      // price per unit before any discounts\n  taxRate: number;        // e.g., 0.08 for 8%\n  discountAmount: number; // total discount applied to this line item\n}\n\ninterface RefundRequest {\n  itemId: string;\n  refundQuantity: number;\n}\n\ninterface RefundAmount {\n  itemId: string;\n  refundedQuantity: number;\n  subtotalRefund: number;\n  taxRefund: number;\n  discountReversal: number;\n  totalRefund: number;\n}\n\ninterface OrderRefund {\n  itemRefunds: RefundAmount[];\n  totalSubtotalRefund: number;\n  totalTaxRefund: number;\n  totalDiscountReversal: number;\n  grandTotalRefund: number;\n}</code></pre><p><code>discountReversal</code> is the share of the discount that belongs to the returned units. <code>subtotalRefund</code> is the price of the returned units minus that share. Tax is calculated on <code>subtotalRefund</code>, and <code>totalRefund = subtotalRefund + taxRefund</code>.</p>"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-a-token-bucket-rate-limiter-2",
+   "truong": "inputSpec",
+   "cu": "Three lines: capacity (int), refillRate (float), and operations as space-separated: operation_name current_time [tokens]. Operations: ALLOW timestamp, TOKENS timestamp.",
+   "moi": "Line 1: capacity (int). Line 2: refillRate (float). Line 3: the number of operations n. Then n lines, each one \"ALLOW timestamp\" or \"TOKENS timestamp\"."
+  },
+  {
+   "track": "rust",
+   "slug": "build-a-threaded-word-frequency-analyzer",
+   "maMau": 1,
+   "truong": "starterCodeJson",
+   "cu": "use std::collections::HashMap;\nuse std::sync::mpsc;\nuse std::thread;\n\n/// Counts word frequencies across multiple text chunks using parallel workers.\n/// \n/// # Arguments\n/// * `chunks` - A slice of text chunks to process\n/// * `num_workers` - Number of worker threads to spawn\n/// \n/// # Returns\n/// A vector of (word, count) tuples sorted alphabetically by word\npub fn count_words_parallel(chunks: &[&str], num_workers: usize) -> Vec<(String, usize)> {\n    // TODO: Set up channels for work distribution and result collection\n    // TODO: Spawn worker threads\n    // TODO: Distribute chunks among workers\n    // TODO: Collect results from workers\n    // TODO: Aggregate partial results and sort\n    \n    todo!(\"Implement parallel word counting with message passing\")\n}\n\n/// Counts word frequencies in a single text chunk.\n/// Returns a HashMap mapping each word to its count.\nfn count_words_in_chunk(chunk: &str) -> HashMap<String, usize> {\n    let mut counts = HashMap::new();\n    \n    // TODO: Extract words (contiguous alphabetic sequences)\n    // TODO: Convert to lowercase\n    // TODO: Count frequencies\n    \n    counts\n}\n\n/// Merges two HashMaps, adding counts together.\nfn merge_counts(base: &mut HashMap<String, usize>, additional: HashMap<String, usize>) {\n    // TODO: Merge additional into base (add values for matching keys)\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn test_basic_parallel_counting() {\n        let chunks = vec![\"Hello world!\", \"World of Rust\"];\n        let result = count_words_parallel(&chunks, 2);\n        \n        let expected: Vec<(String, usize)> = vec![\n            (\"hello\".to_string(), 1),\n            (\"world\".to_string(), 2),\n            (\"of\".to_string(), 1),\n            (\"rust\".to_string(), 1),\n        ];\n        \n        assert_eq!(result, expected);\n    }\n\n    #[test]\n    fn test_single_chunk_multiple_workers() {\n        let chunks = vec![\"Rust is awesome\"];\n        let result = count_words_parallel(&chunks, 4);\n        \n        assert_eq!(result.len(), 3);\n        assert!(result.contains(&(\"rust\".to_string(), 1)));\n        assert!(result.contains(&(\"is\".to_string(), 1)));\n        assert!(result.contains(&(\"awesome\".to_string(), 1)));\n    }\n\n    #[test]\n    fn test_empty_punctuation() {\n        let chunks = vec![\"Hello... World!!!\", \"123 Test 456\"];\n        let result = count_words_parallel(&chunks, 2);\n        \n        let mut result_map: HashMap<&str, usize> = result.iter()\n            .map(|(k, v)| (k.as_str(), *v))\n            .collect();\n        \n        assert_eq!(result_map.get(\"hello\"), Some(&1));\n        assert_eq!(result_map.get(\"world\"), Some(&1));\n        assert_eq!(result_map.get(\"test\"), Some(&1));\n        assert!(!result_map.contains_key(\"123\"));\n        assert!(!result_map.contains_key(\"456\"));\n    }\n}",
+   "moi": "use std::collections::HashMap;\nuse std::sync::mpsc;\nuse std::thread;\n\n/// Counts word frequencies across multiple text chunks using parallel workers.\n/// \n/// # Arguments\n/// * `chunks` - A slice of text chunks to process\n/// * `num_workers` - Number of worker threads to spawn\n/// \n/// # Returns\n/// A vector of (word, count) tuples sorted alphabetically by word\npub fn count_words_parallel(chunks: &[&str], num_workers: usize) -> Vec<(String, usize)> {\n    // TODO: Set up channels for work distribution and result collection\n    // TODO: Spawn worker threads\n    // TODO: Distribute chunks among workers\n    // TODO: Collect results from workers\n    // TODO: Aggregate partial results and sort\n    \n    todo!(\"Implement parallel word counting with message passing\")\n}\n\n/// Counts word frequencies in a single text chunk.\n/// Returns a HashMap mapping each word to its count.\nfn count_words_in_chunk(chunk: &str) -> HashMap<String, usize> {\n    let mut counts = HashMap::new();\n    \n    // TODO: Extract words (contiguous alphabetic sequences)\n    // TODO: Convert to lowercase\n    // TODO: Count frequencies\n    \n    counts\n}\n\n/// Merges two HashMaps, adding counts together.\nfn merge_counts(base: &mut HashMap<String, usize>, additional: HashMap<String, usize>) {\n    // TODO: Merge additional into base (add values for matching keys)\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn test_basic_parallel_counting() {\n        let chunks = vec![\"Hello world!\", \"World of Rust\"];\n        let result = count_words_parallel(&chunks, 2);\n        \n        let expected: Vec<(String, usize)> = vec![\n            (\"hello\".to_string(), 1),\n            (\"of\".to_string(), 1),\n            (\"rust\".to_string(), 1),\n            (\"world\".to_string(), 2),\n        ];\n        \n        assert_eq!(result, expected);\n    }\n\n    #[test]\n    fn test_single_chunk_multiple_workers() {\n        let chunks = vec![\"Rust is awesome\"];\n        let result = count_words_parallel(&chunks, 4);\n        \n        assert_eq!(result.len(), 3);\n        assert!(result.contains(&(\"rust\".to_string(), 1)));\n        assert!(result.contains(&(\"is\".to_string(), 1)));\n        assert!(result.contains(&(\"awesome\".to_string(), 1)));\n    }\n\n    #[test]\n    fn test_empty_punctuation() {\n        let chunks = vec![\"Hello... World!!!\", \"123 Test 456\"];\n        let result = count_words_parallel(&chunks, 2);\n        \n        let mut result_map: HashMap<&str, usize> = result.iter()\n            .map(|(k, v)| (k.as_str(), *v))\n            .collect();\n        \n        assert_eq!(result_map.get(\"hello\"), Some(&1));\n        assert_eq!(result_map.get(\"world\"), Some(&1));\n        assert_eq!(result_map.get(\"test\"), Some(&1));\n        assert!(!result_map.contains_key(\"123\"));\n        assert!(!result_map.contains_key(\"456\"));\n    }\n}"
+  },
+  {
+   "track": "rust",
+   "slug": "implement-an-i2c-temperature-sensor-driver",
+   "maMau": 1,
+   "truong": "starterCodeJson",
+   "cu": "#![no_std]\n\nuse embedded_hal::i2c::I2c;\n\n/// TMP102 I2C Temperature Sensor Device Address\npub const DEVICE_ADDRESS: u8 = 0x48;\n\n/// Register addresses for the TMP102 sensor\npub mod registers {\n    pub const TEMPERATURE: u8 = 0x00;\n    pub const CONFIGURATION: u8 = 0x01;\n    pub const T_LOW: u8 = 0x02;\n    pub const T_HIGH: u8 = 0x03;\n    pub const DEVICE_ID: u8 = 0x0F;\n}\n\n/// TMP102 Temperature Sensor Driver\npub struct Tmp102Driver<I2C> {\n    // TODO: Add fields: I2C peripheral reference and optionally the device address\n}\n\nimpl<I2C, E> Tmp102Driver<I2C>\nwhere\n    I2C: I2c<Error = E>,\n{\n    /// Creates a new Tmp102Driver instance\n    pub fn new(i2c: I2C) -> Self {\n        // TODO: Implement constructor\n        todo!(\"Return Tmp102Driver with the I2C peripheral\")\n    }\n\n    /// Initializes the sensor by verifying it's present and responsive\n    /// Returns Ok(()) if the sensor acknowledges at the expected address\n    pub fn init(&mut self) -> Result<(), E> {\n        // TODO: Verify sensor presence by reading the Device ID register (0x0F)\n        // It should return 0xFF\n        todo!(\"Read Device ID register to verify sensor is present\")\n    }\n\n    /// Reads the current temperature from the sensor\n    /// Returns the temperature in degrees Celsius\n    pub fn read_temperature(&mut self) -> Result<f32, E> {\n        // TODO: \n        // 1. Write the temperature register address (0x00) to the pointer register\n        // 2. Read 2 bytes of temperature data\n        // 3. Parse the 12-bit raw value (big-endian, left-justified)\n        // 4. Convert to Celsius using: temp_celsius = raw_value * 0.0625\n        // 5. Return the result\n        todo!(\"Implement temperature reading from TMP102\")\n    }\n}\n\n/// Consumes the driver and returns the I2C peripheral (for graceful shutdown)\nimpl<I2C, E> Drop for Tmp102Driver<I2C> {\n    fn drop(&mut self) {\n        // TODO: Optionally release/return the I2C peripheral if needed\n    }\n}\n\n// Add any helper functions you need below\n\n/// Parses the raw 12-bit temperature value from two bytes\n/// The TMP102 returns temperature in big-endian format with 12-bit resolution\n/// Lower 4 bits of the second byte are reserved/zero\nfn parse_temperature(bytes: [u8; 2]) -> f32 {\n    // TODO: Implement parsing logic\n    // Extract upper 12 bits: (byte0 << 4) | (byte1 >> 4)\n    // Convert to temperature using 0.0625°C per LSB\n    todo!(\"Parse raw bytes into temperature value\")\n}\n\n/// Converts a raw 12-bit value to temperature in Celsius\n/// The TMP102 uses 12-bit two's complement for the temperature value\nfn raw_to_celsius(raw: u16) -> f32 {\n    // TODO: Handle the two's complement conversion correctly\n    // For positive temperatures (bit 11 = 0): raw * 0.0625\n    // For negative temperatures, you need to sign-extend\n    todo!(\"Convert raw ADC value to Celsius temperature\")\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn test_parse_temperature_positive() {\n        // Bytes representing 25.0°C: raw value = 400 = 0x190\n        // High byte: 0x01, Low byte: 0x90 (left-justified)\n        let bytes = [0x01, 0x90];\n        let temp = parse_temperature(bytes);\n        assert!((temp - 25.0).abs() < 0.1);\n    }\n\n    #[test]\n    fn test_parse_temperature_zero() {\n        // Bytes representing 0.0°C: raw value = 0\n        let bytes = [0x00, 0x00];\n        let temp = parse_temperature(bytes);\n        assert!((temp - 0.0).abs() < 0.1);\n    }\n\n    #[test]\n    fn test_device_address() {\n        assert_eq!(DEVICE_ADDRESS, 0x48);\n    }\n}",
+   "moi": "#![no_std]\n\nuse embedded_hal::i2c::I2c;\n\n/// TMP102 I2C Temperature Sensor Device Address\npub const DEVICE_ADDRESS: u8 = 0x48;\n\n/// Register addresses for the TMP102 sensor\npub mod registers {\n    pub const TEMPERATURE: u8 = 0x00;\n    pub const CONFIGURATION: u8 = 0x01;\n    pub const T_LOW: u8 = 0x02;\n    pub const T_HIGH: u8 = 0x03;\n    pub const DEVICE_ID: u8 = 0x0F;\n}\n\n/// TMP102 Temperature Sensor Driver\npub struct Tmp102Driver<I2C> {\n    // TODO: Add fields: I2C peripheral reference and optionally the device address\n}\n\nimpl<I2C, E> Tmp102Driver<I2C>\nwhere\n    I2C: I2c<Error = E>,\n{\n    /// Creates a new Tmp102Driver instance\n    pub fn new(i2c: I2C) -> Self {\n        // TODO: Implement constructor\n        todo!(\"Return Tmp102Driver with the I2C peripheral\")\n    }\n\n    /// Initializes the sensor by verifying it's present and responsive\n    /// Returns Ok(()) if the sensor acknowledges at the expected address\n    pub fn init(&mut self) -> Result<(), E> {\n        // TODO: Verify sensor presence by reading the Device ID register (0x0F)\n        // It should return 0xFF\n        todo!(\"Read Device ID register to verify sensor is present\")\n    }\n\n    /// Reads the current temperature from the sensor\n    /// Returns the temperature in degrees Celsius\n    pub fn read_temperature(&mut self) -> Result<f32, E> {\n        // TODO: \n        // 1. Write the temperature register address (0x00) to the pointer register\n        // 2. Read 2 bytes of temperature data\n        // 3. Parse the 12-bit raw value (big-endian, left-justified)\n        // 4. Convert to Celsius using: temp_celsius = raw_value * 0.0625\n        // 5. Return the result\n        todo!(\"Implement temperature reading from TMP102\")\n    }\n}\n\n/// Consumes the driver and returns the I2C peripheral (for graceful shutdown)\nimpl<I2C, E> Drop for Tmp102Driver<I2C> {\n    fn drop(&mut self) {\n        // TODO: Optionally release/return the I2C peripheral if needed\n    }\n}\n\n// Add any helper functions you need below\n\n/// Parses the raw 12-bit temperature value from two bytes\n/// The TMP102 returns temperature in big-endian format with 12-bit resolution\n/// Lower 4 bits of the second byte are reserved/zero\nfn parse_temperature(bytes: [u8; 2]) -> f32 {\n    // TODO: Implement parsing logic\n    // Extract upper 12 bits: (byte0 << 4) | (byte1 >> 4)\n    // Convert to temperature using 0.0625°C per LSB\n    todo!(\"Parse raw bytes into temperature value\")\n}\n\n/// Converts a raw 12-bit value to temperature in Celsius\n/// The TMP102 uses 12-bit two's complement for the temperature value\nfn raw_to_celsius(raw: u16) -> f32 {\n    // TODO: Handle the two's complement conversion correctly\n    // For positive temperatures (bit 11 = 0): raw * 0.0625\n    // For negative temperatures, you need to sign-extend\n    todo!(\"Convert raw ADC value to Celsius temperature\")\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn test_parse_temperature_positive() {\n        // Bytes representing 25.0°C: raw value = 400 = 0x190\n        // Left-justified: 0x190 << 4 = 0x1900, so high byte 0x19, low byte 0x00\n        let bytes = [0x19, 0x00];\n        let temp = parse_temperature(bytes);\n        assert!((temp - 25.0).abs() < 0.1);\n    }\n\n    #[test]\n    fn test_parse_temperature_zero() {\n        // Bytes representing 0.0°C: raw value = 0\n        let bytes = [0x00, 0x00];\n        let temp = parse_temperature(bytes);\n        assert!((temp - 0.0).abs() < 0.1);\n    }\n\n    #[test]\n    fn test_device_address() {\n        assert_eq!(DEVICE_ADDRESS, 0x48);\n    }\n}"
+  },
+  {
+   "track": "rust",
+   "slug": "parallel-anomaly-detection-in-time-series-data",
+   "truong": "constraints",
+   "cu": "1. threshold must be positive (default 2.5)\n2. Series with fewer than 2 values cannot compute std_dev; treat entire series as non-anomalous\n3. Handle NaN and infinite values gracefully (skip those data points)\n4. Empty series list returns empty result\n5. Use at least 10,000 data points total for meaningful parallel speedup",
+   "moi": "1. threshold must be positive (default 2.5)\n2. Series with fewer than 2 values cannot compute std_dev; treat entire series as non-anomalous\n3. Handle NaN and infinite values gracefully (skip those data points)\n4. Empty series list returns empty result\n5. Use at least 10,000 data points total for meaningful parallel speedup\n6. The examples use the population standard deviation (divide by n). Dividing by n - 1 is also accepted; the z-scores are then slightly smaller"
+  },
+  {
+   "track": "unity-c",
+   "slug": "build-a-constraint-based-room-connection-system",
+   "maMau": 1,
+   "truong": "starterCodeJson",
+   "cu": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\n// Represents a 2D point on the grid\npublic class Point\n{\n    public int X { get; set; }\n    public int Y { get; set; }\n    \n    public Point(int x, int y) { X = x; Y = y; }\n    \n    public override bool Equals(object obj)\n    {\n        if (obj is Point other)\n            return X == other.X && Y == other.Y;\n        return false;\n    }\n    \n    public override int GetHashCode() => HashCode.Combine(X, Y);\n}\n\n// Represents a rectangular room\npublic class Room\n{\n    public int Id { get; }\n    public int X { get; }\n    public int Y { get; }\n    public int Width { get; }\n    public int Height { get; }\n    \n    public Room(int id, int x, int y, int width, int height)\n    {\n        Id = id;\n        X = x;\n        Y = y;\n        Width = width;\n        Height = height;\n    }\n    \n    // Returns the bounding box edges\n    public int Left => X;\n    public int Right => X + Width - 1;\n    public int Top => Y;\n    public int Bottom => Y + Height - 1;\n}\n\n// TODO: Implement the RoomConnectionSystem class\npublic class RoomConnectionSystem\n{\n    private List<Room> rooms = new List<Room>();\n    private List<Tuple<int, int, List<Point>>> corridors = new List<Tuple<int, int, List<Point>>>();\n    \n    public void AddRoom(Room room)\n    {\n        // TODO: Add room to the system\n    }\n    \n    public int GetRoomCount() => rooms.Count;\n    \n    public Room GetRoom(int id)\n    {\n        // TODO: Return room with given ID\n        return null;\n    }\n    \n    /// <summary>\n    /// Checks if two rooms can be connected based on all constraints:\n    /// 1. Both rooms exist with different IDs\n    /// 2. Manhattan edge distance between 3 and 15\n    /// 3. Rooms don't overlap or touch\n    /// 4. L-shaped corridor path is clear\n    /// </summary>\n    public bool CanConnect(int roomAId, int roomBId)\n    {\n        // TODO: Implement constraint validation\n        return false;\n    }\n    \n    /// <summary>\n    /// Returns L-shaped corridor path from roomA to roomB.\n    /// Horizontal movement first, then vertical.\n    /// Returns null if connection is invalid.\n    /// </summary>\n    public List<Point> GetCorridorPath(int roomAId, int roomBId)\n    {\n        // TODO: Implement L-shaped corridor path generation\n        return null;\n    }\n    \n    /// <summary>\n    /// Attempts to add a connection between two rooms.\n    /// Returns true if successful, false otherwise.\n    /// </summary>\n    public bool AddConnection(int roomAId, int roomBId)\n    {\n        // TODO: Validate and add connection\n        return false;\n    }\n    \n    /// <summary>\n    /// Checks if all rooms are reachable from any other room.\n    /// </summary>\n    public bool IsGraphFullyConnected()\n    {\n        // TODO: Implement connectivity check using BFS or Union-Find\n        return false;\n    }\n}\n\n// TODO: Implement the DungeonGenerator class\npublic class DungeonGenerator\n{\n    private Random random;\n    \n    public DungeonGenerator(int seed = 0)\n    {\n        random = new Random(seed);\n    }\n    \n    /// <summary>\n    /// Generates a dungeon with specified room count within bounds.\n    /// Uses minimum spanning tree to connect all rooms.\n    /// </summary>\n    public RoomConnectionSystem Generate(int width, int height, int roomCount)\n    {\n        // TODO: Implement dungeon generation\n        // 1. Create RoomConnectionSystem\n        // 2. Generate non-overlapping rooms\n        // 3. Connect rooms using MST approach\n        // 4. Return the connected system\n        return null;\n    }\n}\n\n// Test harness\npublic class Program\n{\n    public static void Main()\n    {\n        // Test 1: Basic constraint checking\n        var system = new RoomConnectionSystem();\n        system.AddRoom(new Room(0, 0, 0, 4, 4));\n        system.AddRoom(new Room(1, 20, 0, 5, 5));\n        system.AddRoom(new Room(2, 10, 15, 4, 4));\n        \n        Console.WriteLine($\"Room 0-1 CanConnect: {system.CanConnect(0, 1)}\");\n        Console.WriteLine($\"Room 0-2 CanConnect: {system.CanConnect(0, 2)}\");\n        Console.WriteLine($\"Room 1-2 CanConnect: {system.CanConnect(1, 2)}\");\n        \n        // Test 2: Overlapping rooms\n        var system2 = new RoomConnectionSystem();\n        system2.AddRoom(new Room(0, 0, 0, 5, 5));\n        system2.AddRoom(new Room(1, 3, 3, 4, 4));\n        Console.WriteLine($\"Overlapping rooms CanConnect: {system2.CanConnect(0, 1)}\");\n        \n        // Test 3: Full generation\n        var generator = new DungeonGenerator(42);\n        var dungeon = generator.Generate(50, 50, 8);\n        Console.WriteLine($\"Generated {dungeon.GetRoomCount()} rooms, fully connected: {dungeon.IsGraphFullyConnected()}\");\n    }\n}",
+   "moi": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\n// Represents a 2D point on the grid\npublic class Point\n{\n    public int X { get; set; }\n    public int Y { get; set; }\n    \n    public Point(int x, int y) { X = x; Y = y; }\n    \n    public override bool Equals(object obj)\n    {\n        if (obj is Point other)\n            return X == other.X && Y == other.Y;\n        return false;\n    }\n    \n    public override int GetHashCode() => HashCode.Combine(X, Y);\n}\n\n// Represents a rectangular room\npublic class Room\n{\n    public int Id { get; }\n    public int X { get; }\n    public int Y { get; }\n    public int Width { get; }\n    public int Height { get; }\n    \n    public Room(int id, int x, int y, int width, int height)\n    {\n        Id = id;\n        X = x;\n        Y = y;\n        Width = width;\n        Height = height;\n    }\n    \n    // Returns the bounding box edges\n    public int Left => X;\n    public int Right => X + Width - 1;\n    public int Top => Y;\n    public int Bottom => Y + Height - 1;\n}\n\n// TODO: Implement the RoomConnectionSystem class\npublic class RoomConnectionSystem\n{\n    private List<Room> rooms = new List<Room>();\n    private List<Tuple<int, int, List<Point>>> corridors = new List<Tuple<int, int, List<Point>>>();\n    \n    public void AddRoom(Room room)\n    {\n        // TODO: Add room to the system\n    }\n    \n    public int GetRoomCount() => rooms.Count;\n    \n    public Room GetRoom(int id)\n    {\n        // TODO: Return room with given ID\n        return null;\n    }\n    \n    /// <summary>\n    /// Checks if two rooms can be connected based on all constraints:\n    /// 1. Both rooms exist with different IDs\n    /// 2. Manhattan edge distance between 3 and 15\n    /// 3. Rooms don't overlap or touch\n    /// 4. L-shaped corridor path is clear\n    /// </summary>\n    public bool CanConnect(int roomAId, int roomBId)\n    {\n        // TODO: Implement constraint validation\n        return false;\n    }\n    \n    /// <summary>\n    /// Returns L-shaped corridor path from roomA to roomB.\n    /// Horizontal movement first, then vertical.\n    /// Returns null if connection is invalid.\n    /// </summary>\n    public List<Point> GetCorridorPath(int roomAId, int roomBId)\n    {\n        // TODO: Implement L-shaped corridor path generation\n        return null;\n    }\n    \n    /// <summary>\n    /// Attempts to add a connection between two rooms.\n    /// Returns true if successful, false otherwise.\n    /// </summary>\n    public bool AddConnection(int roomAId, int roomBId)\n    {\n        // TODO: Validate and add connection\n        return false;\n    }\n    \n    /// <summary>\n    /// Checks if all rooms are reachable from any other room.\n    /// </summary>\n    public bool IsGraphFullyConnected()\n    {\n        // TODO: Implement connectivity check using BFS or Union-Find\n        return false;\n    }\n}\n\n// TODO: Implement the DungeonGenerator class\npublic class DungeonGenerator\n{\n    private Random random;\n    \n    public DungeonGenerator(int seed = 0)\n    {\n        random = new Random(seed);\n    }\n    \n    /// <summary>\n    /// Generates a dungeon with specified room count within bounds.\n    /// Uses minimum spanning tree to connect all rooms.\n    /// </summary>\n    public RoomConnectionSystem Generate(int width, int height, int roomCount)\n    {\n        // TODO: Implement dungeon generation\n        // 1. Create RoomConnectionSystem\n        // 2. Generate non-overlapping rooms\n        // 3. Connect rooms using MST approach\n        // 4. Return the connected system\n        return null;\n    }\n}\n\n// Test harness\npublic class Program\n{\n    public static void Main()\n    {\n        // Test 1: Basic constraint checking\n        var system = new RoomConnectionSystem();\n        system.AddRoom(new Room(0, 0, 0, 4, 4));\n        system.AddRoom(new Room(1, 16, 0, 5, 5));\n        system.AddRoom(new Room(2, 10, 15, 4, 4));\n        \n        Console.WriteLine($\"Room 0-1 CanConnect: {system.CanConnect(0, 1)}\");\n        Console.WriteLine($\"Room 0-2 CanConnect: {system.CanConnect(0, 2)}\");\n        Console.WriteLine($\"Room 1-2 CanConnect: {system.CanConnect(1, 2)}\");\n        \n        // Test 2: Overlapping rooms\n        var system2 = new RoomConnectionSystem();\n        system2.AddRoom(new Room(0, 0, 0, 5, 5));\n        system2.AddRoom(new Room(1, 3, 3, 4, 4));\n        Console.WriteLine($\"Overlapping rooms CanConnect: {system2.CanConnect(0, 1)}\");\n        \n        // Test 3: Full generation\n        var generator = new DungeonGenerator(42);\n        var dungeon = generator.Generate(50, 50, 8);\n        Console.WriteLine($\"Generated {dungeon.GetRoomCount()} rooms, fully connected: {dungeon.IsGraphFullyConnected()}\");\n    }\n}"
+  },
+  {
+   "track": "java-core",
+   "slug": "prime-spiral-pattern-generator",
+   "truong": "problemHtml",
+   "cu": "<p>You are tasked with creating a program that generates a <strong>prime spiral pattern</strong>. Given a positive integer <code>n</code>, your program must:</p>\n\n<ol>\n<li>Check if each number from <code>1</code> to <code>n</code> (inclusive) is prime</li>\n<li>Print the pattern row by row where each row <code>i</code> contains exactly <code>i</code> numbers</li>\n<li>For each position, print <code>*</code> if the number is prime, otherwise print the number itself</li>\n</ol>\n\n<p>Example for <code>n = 6</code>:</p>\n<pre>\nRow 1: *\nRow 2: 2 3\nRow 3: 4 * 6\nRow 4: * 8 9 10\nRow 5: 11 12 13 14 15\nRow 6: 16 17 18 19 * 21\n</pre>\n\n<p>Your solution must use <strong>at least three methods</strong>:</p>\n<ul>\n<li><code>isPrime(int number)</code> - returns <code>true</code> if the number is prime, <code>false</code> otherwise</li>\n<li><code>printPattern(int n)</code> - generates and prints the pattern</li>\n<li><code>main(String[] args)</code> - reads input and calls <code>printPattern</code></li>\n</ul>",
+   "moi": "<p>You are tasked with creating a program that generates a <strong>prime spiral pattern</strong>. Given a positive integer <code>n</code>, your program must:</p>\n\n<ol>\n<li>Print <code>n</code> rows, where each row <code>i</code> contains exactly <code>i</code> numbers. The numbers count up from 1 and continue from one row to the next</li>\n<li>Check whether each number is prime. Remember that 1 is not prime</li>\n<li>For each position, print <code>*</code> if the number is prime, otherwise print the number itself</li>\n</ol>\n\n<p>Example for <code>n = 6</code>:</p>\n<pre>\nRow 1: 1\nRow 2: * *\nRow 3: 4 * 6\nRow 4: * 8 9 10\nRow 5: * 12 * 14 15\nRow 6: 16 * 18 * 20 21\n</pre>\n\n<p>Your solution must use <strong>at least three methods</strong>:</p>\n<ul>\n<li><code>isPrime(int number)</code> - returns <code>true</code> if the number is prime, <code>false</code> otherwise</li>\n<li><code>printPattern(int n)</code> - generates and prints the pattern</li>\n<li><code>main(String[] args)</code> - reads input and calls <code>printPattern</code></li>\n</ul>"
+  },
+  {
+   "track": "java-core",
+   "slug": "prime-spiral-pattern-generator",
+   "truong": "constraints",
+   "cu": "- 1 <= n <= 20\n- n=1 should output a single asterisk\n- Prime numbers are: 2, 3, 5, 7, 11, 13, 17, 19...",
+   "moi": "- 1 <= n <= 20\n- n=1 should output 1, because 1 is not prime\n- Prime numbers are: 2, 3, 5, 7, 11, 13, 17, 19..."
+  },
+  {
+   "track": "java-core",
+   "slug": "prime-spiral-pattern-generator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "*\n2 3\n4 * 6\n* 8 9 10\n11 12 13 14 15",
+   "moi": "1\n* *\n4 * 6\n* 8 9 10\n* 12 * 14 15"
+  },
+  {
+   "track": "java-core",
+   "slug": "prime-spiral-pattern-generator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "For n=5: Row 1 has 1 element (1, not prime), Row 2 has 2 elements (2 prime→*, 3 prime→*), Row 3 has 3 elements (4,5→*,6), Row 4 has 4 elements (7→*,8,9,10), Row 5 has 5 elements (11→*,12,13→*,14,15). Wait, let me recalculate: 1(not prime)→1, 2(prime)→*, 3(prime)→*, 4(not)→4, 5(prime)→*, 6(not)→6, 7(prime)→*, 8(not)→8, 9(not)→9, 10(not)→10. Row 4 starts at position 7 (index 6 in 0-based), so 7→*, 8→8, 9→9, 10→10. Row 5 starts at 11: 11→*, 12→12, 13→*, 14→14, 15→15.",
+   "moi": "The five rows hold the numbers 1 to 15. The primes among them are 2, 3, 5, 7, 11 and 13, and each of them becomes *. The number 1 is not prime, so row 1 prints 1."
+  },
+  {
+   "track": "java-core",
+   "slug": "prime-spiral-pattern-generator",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "*",
+   "moi": "1"
+  },
+  {
+   "track": "java-core",
+   "slug": "prime-spiral-pattern-generator",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "n=1: only number 1, which is not prime, so it becomes *. Wait, 1 is NOT prime by definition. Let me check again: isPrime(1) should return false, so 1 prints as itself. Correction: 1 is NOT prime, so output is '1' not '*'.",
+   "moi": "There is only one row, with the number 1. It is not prime, so it is printed as it is."
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-chainable-number-sequence-generator",
+   "truong": "problemHtml",
+   "cu": "<p>You will implement a <strong>ChainableNumberGenerator</strong> class that produces numeric sequences using JavaScript generators and supports method chaining. This class will leverage prototypal inheritance and closures to manage internal state.</p>\n\n<p>Your implementation must satisfy the following requirements:</p>\n<ul>\n<li>The class has a private internal counter (<code>#count</code>) and step size, both managed via closure.</li>\n<li>It must have a <code>generate()</code> method that returns a generator yielding numbers from the current state.</li>\n<li>It must have an <code>add(steps)</code> method that creates and returns a <strong>new instance</strong> with an incremented step (frozen prototype pattern).</li>\n<li>It must have a <code>multiply(factor)</code> method that creates and returns a new instance with a scaled step.</li>\n<li>It must have a <code>limit(n)</code> method that limits the generator to yield at most <code>n</code> values.</li>\n<li>It must have a <code>take(count)</code> method that consumes and returns an array of exactly <code>n</code> values from the generator.</li>\n<li>Instances must have a <code>toString()</code> method showing current state: <code>\"Generator { count: X, step: Y }\"</code>.</li>\n</ul>\n\n<p>Prototype requirements:</p>\n<ul>\n<li>Implement a shared <code>describe()</code> method on the prototype that returns a template string with instance info.</li>\n<li>Implement a static <code>from(start, step)</code> factory method that creates a new generator instance.</li>\n</ul>",
+   "moi": "<p>You will implement a <strong>ChainableNumberGenerator</strong> class that produces numeric sequences using JavaScript generators and supports method chaining. This class will leverage prototypal inheritance and closures to manage internal state.</p>\n\n<p>Your implementation must satisfy the following requirements:</p>\n<ul>\n<li>The class has a private internal counter (<code>#count</code>) and step size, both managed via closure.</li>\n<li>It must have a <code>generate()</code> method that returns a generator yielding numbers from the current state. Each time, it yields <code>count + step</code> and then stores that value as the new count, so the first value is <code>start + step</code>, not <code>start</code>.</li>\n<li>It must have an <code>add(steps)</code> method that creates and returns a <strong>new instance</strong> with an incremented step (frozen prototype pattern).</li>\n<li>It must have a <code>multiply(factor)</code> method that creates and returns a new instance with a scaled step.</li>\n<li>It must have a <code>limit(n)</code> method that limits the generator to yield at most <code>n</code> values. Its result can still be followed by <code>take(count)</code>, as in Example 1.</li>\n<li>It must have a <code>take(count)</code> method that consumes <code>count</code> values from the generator and returns them as an array. If a limit stops the generator earlier, the array is shorter.</li>\n<li>Instances must have a <code>toString()</code> method showing current state: <code>\"Generator { count: X, step: Y }\"</code>.</li>\n</ul>\n\n<p>Prototype requirements:</p>\n<ul>\n<li>Implement a shared <code>describe()</code> method on the prototype that returns a template string with instance info.</li>\n<li>Implement a static <code>from(start, step)</code> factory method that creates a new generator instance.</li>\n</ul>"
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-chainable-number-sequence-generator",
+   "truong": "outputSpec",
+   "cu": "The class should produce correct numeric sequences when methods are chained. Example: starting at 0 with step 1, calling add(2), then take(5) should yield [1, 3, 5, 7, 9].",
+   "moi": "The class should produce correct numeric sequences when methods are chained. Example: starting at 0 with step 1, calling add(2) makes the step 3, then take(5) should yield [3, 6, 9, 12, 15]."
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-chainable-number-sequence-generator",
+   "maMau": 1,
+   "truong": "starterCodeJson",
+   "cu": "/**\n * ChainableNumberGenerator - A generator class supporting method chaining\n * Uses closures for private state and prototypes for shared methods\n */\n\nclass ChainableNumberGenerator {\n  // TODO: Implement private state via closure\n  constructor(start, step) {\n    // Initialize private state here\n  }\n\n  // TODO: Implement generate() - a generator that yields numbers\n  generate() {\n    // Use function* syntax\n    // Yield current count + step, then increment count by step\n  }\n\n  // TODO: Implement add(steps) - returns NEW instance with increased step\n  add(steps) {\n    // Return a new ChainableNumberGenerator with updated step\n  }\n\n  // TODO: Implement multiply(factor) - returns NEW instance with scaled step\n  multiply(factor) {\n    // Return a new ChainableNumberGenerator with step *= factor\n  }\n\n  // TODO: Implement limit(n) - returns a generator that yields at most n values\n  limit(maxYields) {\n    // Return a new generator that wraps this.generate() and stops after maxYields\n  }\n\n  // TODO: Implement take(n) - consumes and returns array of n values\n  take(count) {\n    // Use the generator and collect values into an array\n  }\n\n  // TODO: Implement toString() - returns \"Generator { count: X, step: Y }\"\n  toString() {\n    // Return formatted string with current state\n  }\n\n  // TODO: Add static factory method from(start, step)\n  static from(start, step) {\n    // Create and return a new instance\n  }\n}\n\n// TODO: Add shared describe() method to the prototype\n// This should return a string describing the generator\n\n// --- Test your implementation ---\nconst gen = ChainableNumberGenerator.from(0, 1);\nconst result = gen.add(1).limit(5).take(5);\nconsole.log('Result:', result); // Expected: [1, 3, 5, 7, 9]\n\n// Test prototype sharing\nconst gen2 = ChainableNumberGenerator.from(5, 2);\nconsole.log(gen.describe());\nconsole.log(gen2.describe());\n\n// Export for testing\nif (typeof module !== 'undefined' && module.exports) {\n  module.exports = ChainableNumberGenerator;\n}",
+   "moi": "/**\n * ChainableNumberGenerator - A generator class supporting method chaining\n * Uses closures for private state and prototypes for shared methods\n */\n\nclass ChainableNumberGenerator {\n  // TODO: Implement private state via closure\n  constructor(start, step) {\n    // Initialize private state here\n  }\n\n  // TODO: Implement generate() - a generator that yields numbers\n  generate() {\n    // Use function* syntax\n    // Yield current count + step, then increment count by step\n  }\n\n  // TODO: Implement add(steps) - returns NEW instance with increased step\n  add(steps) {\n    // Return a new ChainableNumberGenerator with updated step\n  }\n\n  // TODO: Implement multiply(factor) - returns NEW instance with scaled step\n  multiply(factor) {\n    // Return a new ChainableNumberGenerator with step *= factor\n  }\n\n  // TODO: Implement limit(n) - returns a generator that yields at most n values\n  // The result must still support take(count)\n  limit(maxYields) {\n    // Return a new generator that wraps this.generate() and stops after maxYields\n  }\n\n  // TODO: Implement take(n) - consumes and returns array of n values\n  take(count) {\n    // Use the generator and collect values into an array\n  }\n\n  // TODO: Implement toString() - returns \"Generator { count: X, step: Y }\"\n  toString() {\n    // Return formatted string with current state\n  }\n\n  // TODO: Add static factory method from(start, step)\n  static from(start, step) {\n    // Create and return a new instance\n  }\n}\n\n// TODO: Add shared describe() method to the prototype\n// This should return a string describing the generator\n\n// --- Test your implementation ---\nconst gen = ChainableNumberGenerator.from(0, 1);\nconst result = gen.add(1).limit(5).take(5);\nconsole.log('Result:', result); // Expected: [2, 4, 6, 8, 10]\n\n// Test prototype sharing\nconst gen2 = ChainableNumberGenerator.from(5, 2);\nconsole.log(gen.describe());\nconsole.log(gen2.describe());\n\n// Export for testing\nif (typeof module !== 'undefined' && module.exports) {\n  module.exports = ChainableNumberGenerator;\n}"
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-chainable-number-sequence-generator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[1, 3, 5, 7, 9]",
+   "moi": "[2, 4, 6, 8, 10]"
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-chainable-number-sequence-generator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Start at 0, step 1. add(1) increases step to 2. limit(5) caps total yields to 5. take(5) consumes 5 values: 0+2=2, 4, 6, 8, 10. Wait, starting count is 0, so first yield is count + step = 0 + 2 = 2? Actually, generate() yields the current count, then increments by step. So yields are: 0, 2, 4, 6, 8 (5 values due to limit). The explanation in the example shows [1,3,5,7,9] which assumes generate() yields count + step on each iteration. Let me clarify: generate() starts by yielding count, then adds step. So starting count=0, step=2: yields 0, 2, 4, 6, 8. After add(1) on base: step becomes 1+1=2. Starting count 0. Take 5: 0, 2, 4, 6, 8. But expected shows 1,3,5,7,9. So generate() should yield count+step first, OR add(1) should start count at 1. Let's use: generate() yields count + step immediately (current value), then increments count by step.",
+   "moi": "Start at count 0 with step 1. add(1) returns a new instance with step 2. Each value is count + step: 2, 4, 6, 8, 10. limit(5) allows five values and take(5) collects all of them."
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-chainable-number-sequence-generator",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "[15, 30, 45]",
+   "moi": "[25, 40, 55]"
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-chainable-number-sequence-generator",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Start at count=10, step=5. multiply(3) creates new instance with step=15. limit(10) allows up to 10 yields. First yield: 10+15=25, then 40, 55. But output shows 15,30,45. This means generate() yields just the step value starting from 0. Let me re-read: generate() should yield the step value itself, starting from 0 offset. Or: start count at 10, step 5, generate yields 10+5=15 first, then increments count by step. So 15, 20, 25, 30... multiply(3): step becomes 5*3=15. Starting count 10. First yield: 10+15=25. Not 15. I need to reset count or the semantics are: the generator starts fresh. Let me define: generate() always starts yielding from count+step, and count represents the 'last yielded' value. So add(1) means: step = current_step + 1. generate() yields from count+step.",
+   "moi": "Start at count 10 with step 5. multiply(3) returns a new instance with step 15. The values are 25, 40, 55 and so on. limit(10) would allow ten of them, take(3) collects the first three."
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-chainable-number-sequence-generator",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "[0, 2, 4]",
+   "moi": "[2, 4, 6]"
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-chainable-number-sequence-generator",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "gen1 starts at 0 with step 2. gen2 inherits state but step becomes 3 (2+1). gen1 is unchanged. Each instance is independent.",
+   "moi": "gen1 starts at count 0 with step 2. gen2 gets step 3, but gen1 keeps its own step because every method returns a new instance. So gen1 yields 2, 4, 6."
+  },
+  {
+   "track": "nestjs",
+   "slug": "build-a-pricecalculator-with-configurable-pricing-strategies",
+   "truong": "problemHtml",
+   "cu": "<p>Create a pricing calculation system for an e-commerce platform using <code>useClass</code> and <code>useValue</code> providers in NestJS.</p><p>You need to implement:</p><ol><li><strong>BasePricingStrategy interface</strong> - defines a <code>calculate(price: number): number</code> method</li><li><strong>StandardPricingStrategy class</strong> - applies a flat 10% discount on any price</li><li><strong>PremiumPricingStrategy class</strong> - applies a 25% discount plus a $5 flat bonus credit (returns original price + 5)</li><li><strong>BulkPricingStrategy class</strong> - applies 40% discount but only on prices over $100</li><li><strong>PriceCalculatorService</strong> - depends on BasePricingStrategy via constructor injection, has a <code>processPrice(basePrice: number): PriceResult</code> method returning <code>{ finalPrice: number, discountApplied: number, strategy: string }</code></li><li><strong>PricingConfigService</strong> - uses <code>useValue</code> to inject configuration: <code>{ currency: 'USD', taxRate: 0.08, minimumOrderValue: 10 }</code></li></ol><p>Configure the module with:</p><ul><li>useClass to bind <code>PRICING_STRATEGY</code> token to <code>StandardPricingStrategy</code> as default</li><li>useValue to inject the pricing configuration</li></ul><p>The service should calculate final price by applying the strategy discount, then adding tax.</p>",
+   "moi": "<p>Create a pricing calculation system for an e-commerce platform using <code>useClass</code> and <code>useValue</code> providers in NestJS.</p><p>You need to implement:</p><ol><li><strong>BasePricingStrategy interface</strong> - defines a <code>calculate(price: number): number</code> method</li><li><strong>StandardPricingStrategy class</strong> - applies a flat 10% discount on any price</li><li><strong>PremiumPricingStrategy class</strong> - applies a 25% discount, then adds a $5 bonus credit to the discounted price (100 becomes 75, then 80)</li><li><strong>BulkPricingStrategy class</strong> - applies 40% discount but only on prices over $100</li><li><strong>PriceCalculatorService</strong> - depends on BasePricingStrategy via constructor injection, has a <code>processPrice(basePrice: number): PriceResult</code> method returning <code>{ finalPrice: number, discountApplied: number, strategy: string }</code></li><li><strong>PricingConfigService</strong> - uses <code>useValue</code> to inject configuration: <code>{ currency: 'USD', taxRate: 0.08, minimumOrderValue: 10 }</code></li></ol><p>Configure the module with:</p><ul><li>useClass to bind <code>PRICING_STRATEGY</code> token to <code>StandardPricingStrategy</code> as default</li><li>useValue to inject the pricing configuration</li></ul><p>The service should calculate final price by applying the strategy discount, then adding tax. <code>discountApplied</code> is the base price minus the price that the strategy returns, before tax.</p>"
+  },
+  {
+   "track": "nestjs",
+   "slug": "build-a-pricecalculator-with-configurable-pricing-strategies",
+   "maMau": 4,
+   "truong": "starterCodeJson",
+   "cu": "import { Module } from '@nestjs/common';\nimport { PriceCalculatorService } from './price-calculator.service';\nimport { \n  StandardPricingStrategy, \n  PremiumPricingStrategy, \n  BulkPricingStrategy,\n  PRICING_STRATEGY,\n  PRICING_CONFIG \n} from './pricing.interface';\n\n// TODO: Configure providers using useClass and useValue\nconst pricingConfig = {\n  currency: 'USD',\n  taxRate: 0.08,\n  minimumOrderValue: 10\n};\n\n@Module({\n  providers: [\n    // TODO: Add PriceCalculatorService\n    // TODO: Add PRICING_STRATEGY with useClass pointing to StandardPricingStrategy\n    // TODO: Add PRICING_CONFIG with useValue pointing to pricingConfig\n  ],\n  exports: [PriceCalculatorService]\n})\nexport class PricingModule {}\n\n// Bonus challenge: Export a second module that swaps to PremiumPricingStrategy",
+   "moi": "import { Module } from '@nestjs/common';\nimport { PriceCalculatorService } from './price-calculator.service';\nimport {\n  StandardPricingStrategy,\n  PremiumPricingStrategy,\n  BulkPricingStrategy\n} from './strategies.service';\nimport { PRICING_STRATEGY, PRICING_CONFIG } from './pricing.interface';\n\n// TODO: Configure providers using useClass and useValue\nconst pricingConfig = {\n  currency: 'USD',\n  taxRate: 0.08,\n  minimumOrderValue: 10\n};\n\n@Module({\n  providers: [\n    // TODO: Add PriceCalculatorService\n    // TODO: Add PRICING_STRATEGY with useClass pointing to StandardPricingStrategy\n    // TODO: Add PRICING_CONFIG with useValue pointing to pricingConfig\n  ],\n  exports: [PriceCalculatorService]\n})\nexport class PricingModule {}\n\n// Bonus challenge: Export a second module that swaps to PremiumPricingStrategy"
+  },
+  {
+   "track": "nestjs",
+   "slug": "build-a-pricecalculator-with-configurable-pricing-strategies",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{ finalPrice: 108.5, discountApplied: 25, strategy: 'Premium' }",
+   "moi": "{ finalPrice: 86.4, discountApplied: 20, strategy: 'Premium' }"
+  },
+  {
+   "track": "nestjs",
+   "slug": "build-a-pricecalculator-with-configurable-pricing-strategies",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "100 - 25% = 75, then 75 + 5 bonus = 80, then 80 * 1.08 = 86.4... Wait: PremiumStrategy returns basePrice + 5 before tax: 100 + 5 = 105, then 105 * 1.08 = 113.4",
+   "moi": "100 - 25% = 75, plus the $5 bonus credit = 80. The strategy returns 80, so discountApplied is 100 - 80 = 20. With 8% tax: 80 * 1.08 = 86.4."
+  },
+  {
+   "track": "nestjs",
+   "slug": "build-a-pricecalculator-with-configurable-pricing-strategies",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "{ finalPrice: 58.32, discountApplied: 0, strategy: 'Bulk' }",
+   "moi": "{ finalPrice: 54, discountApplied: 0, strategy: 'Bulk' }"
+  },
+  {
+   "track": "nestjs",
+   "slug": "build-a-pricecalculator-with-configurable-pricing-strategies",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "50 is under $100, so no bulk discount applies. 50 * 1.08 = 54, then round to 58.32? No: 50 * 1.08 = 54.00",
+   "moi": "50 is not over $100, so the bulk discount does not apply and discountApplied is 0. With 8% tax: 50 * 1.08 = 54."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "truong": "problemHtml",
+   "cu": "<p>Implement an <strong>Adaptive Rate Limiter</strong> that dynamically adjusts request handling capacity based on real-time server health metrics.</p><p>The system must monitor server load indicators (CPU usage, memory pressure, response latency) and automatically scale rate limits up or down to prevent system overload while maximizing throughput under normal conditions.</p><p><strong>Core Requirements:</strong></p><ul><li>Collect and track server health metrics: CPU load (0.0-1.0), Memory pressure (0.0-1.0), and average response latency (milliseconds)</li><li>Calculate a composite <code>loadFactor</code> using weighted averaging: <code>loadFactor = 0.4 * cpuLoad + 0.3 * memoryPressure + 0.3 * (latency / maxLatencyThreshold)</code></li><li>When <code>loadFactor</code> exceeds <code>0.7</code>, reduce the rate limit multiplicatively by the load severity</li><li>When <code>loadFactor</code> is below <code>0.3</code>, gradually increase rate limits to maximize throughput</li><li>Implement a <code>RequestThrottle</code> enum: <code>NORMAL</code> (1x), <code>THROTTLED</code> (0.5x), <code>SEVERELY_THROTTLED</code> (0.25x), <code>BLOCKED</code> (reject requests)</li><li>Track per-client request counts and apply throttling independently per client</li><li>Expose current throttling state and adjusted rate limits via a monitoring interface</li></ul><p><strong>Adaptive Algorithm:</strong></p><ul><li>Base rate limit: configurable (default 1000 requests/minute)</li><li>Calculate adjusted limit: <code>adjustedLimit = baseLimit * throttleMultiplier * (1 - loadFactor * 0.5)</code></li><li>Throttle state transitions: NORMAL → THROTTLED (loadFactor > 0.7), THROTTLED → SEVERELY_THROTTLED (loadFactor > 0.85), SEVERELY_THROTTLED → BLOCKED (loadFactor > 0.95)</li><li>Recovery requires sustained low load for 30 seconds (3 consecutive health checks below threshold)</li></ul><p><strong>Data Structures:</strong></p><ul><li><code>ServerMetrics</code>: stores current cpuLoad, memoryPressure, avgLatency, timestamp</li><li><code>AdaptiveLimiter</code>: manages per-client tracking and global health state</li><li><code>ThrottleState</code>: enum with current throttle level and recovery countdown</li><li><code>RateLimitResult</code>: contains allowed/rejected status, remaining quota, retry-after if throttled</li></ul>",
+   "moi": "<p>Implement an <strong>Adaptive Rate Limiter</strong> that dynamically adjusts request handling capacity based on real-time server health metrics.</p><p>The system must monitor server load indicators (CPU usage, memory pressure, response latency) and automatically scale rate limits up or down to prevent system overload while maximizing throughput under normal conditions.</p><p><strong>Core Requirements:</strong></p><ul><li>Collect and track server health metrics: CPU load (0.0-1.0), Memory pressure (0.0-1.0), and average response latency (milliseconds)</li><li>Calculate a composite <code>loadFactor</code> using weighted averaging: <code>loadFactor = 0.4 * cpuLoad + 0.3 * memoryPressure + 0.3 * (latency / maxLatencyThreshold)</code>, where <code>maxLatencyThreshold</code> is 1000 ms</li><li>When <code>loadFactor</code> exceeds <code>0.7</code>, reduce the rate limit multiplicatively by the load severity</li><li>When <code>loadFactor</code> is below <code>0.3</code>, gradually increase rate limits to maximize throughput</li><li>Implement a <code>RequestThrottle</code> enum: <code>NORMAL</code> (1x), <code>THROTTLED</code> (0.5x), <code>SEVERELY_THROTTLED</code> (0.25x), <code>BLOCKED</code> (reject requests)</li><li>Track per-client request counts and apply throttling independently per client</li><li>Expose current throttling state and adjusted rate limits via a monitoring interface</li></ul><p><strong>Adaptive Algorithm:</strong></p><ul><li>Base rate limit: configurable (default 1000 requests/minute)</li><li>Calculate adjusted limit: <code>adjustedLimit = baseLimit * throttleMultiplier * (1 - loadFactor * 0.5)</code></li><li>Throttle state transitions: NORMAL → THROTTLED (loadFactor > 0.7), THROTTLED → SEVERELY_THROTTLED (loadFactor > 0.85), SEVERELY_THROTTLED → BLOCKED (loadFactor > 0.95). A sudden overload may skip levels, for example from NORMAL straight to BLOCKED</li><li>Recovery requires sustained low load for 30 seconds (3 consecutive health checks below threshold)</li></ul><p><strong>Data Structures:</strong></p><ul><li><code>ServerMetrics</code>: stores current cpuLoad, memoryPressure, avgLatency, timestamp</li><li><code>AdaptiveLimiter</code>: manages per-client tracking and global health state</li><li><code>ThrottleState</code>: enum with current throttle level and recovery countdown</li><li><code>RateLimitResult</code>: contains allowed/rejected status, remaining quota, retry-after if throttled</li></ul>"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "truong": "constraints",
+   "cu": "Load factor must be clamped to [0.0, 1.0]. Throttle recovery requires 3 consecutive healthy checks. Maximum rate limit cannot exceed 2x base. Minimum rate limit is 10% of base. Client tracking expires after 5 minutes of inactivity.",
+   "moi": "Load factor must be clamped to [0.0, 1.0]. In the BLOCKED state every request is rejected with retryAfterMs = 5000. Throttle recovery requires 3 consecutive healthy checks. Maximum rate limit cannot exceed 2x base. Minimum rate limit is 10% of base. Client tracking expires after 5 minutes of inactivity."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "INIT 1000\nSET_METRICS 0.3 0.4 50\nREQUEST client1\nREQUEST client1\nGET_STATE client1",
+   "moi": "INIT 1000\nSET_METRICS 0.5 0.6 400\nGET_STATE client1"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Rate limit initialized to 1000 req/min\nMetrics updated: cpu=0.3 memory=0.4 latency=50ms\nRequest allowed: remaining=998 throttleLevel=NORMAL\nRequest allowed: remaining=997 throttleLevel=NORMAL\nState: currentLimit=1000 throttleLevel=NORMAL loadFactor=0.32 serverHealth={cpu:0.3 memory:0.4 latency:50}",
+   "moi": "Rate limit initialized to 1000 req/min\nMetrics updated: cpu=0.5 memory=0.6 latency=400.0ms\nState: currentLimit=750 throttleLevel=NORMAL loadFactor=0.50 serverHealth={cpu:0.5 memory:0.6 latency:400.0}"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Under normal load (loadFactor=0.32), rate limits remain at base (1000) and requests are allowed.",
+   "moi": "loadFactor = 0.4*0.5 + 0.3*0.6 + 0.3*(400/1000) = 0.20 + 0.18 + 0.12 = 0.50, which is not above 0.7, so the state is NORMAL. Adjusted limit = 1000 * 1 * (1 - 0.50*0.5) = 750."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "SET_METRICS 0.9 0.8 800\nREQUEST client1\nGET_STATE client1",
+   "moi": "SET_METRICS 0.9 0.8 800\nGET_STATE client1"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Metrics updated: cpu=0.9 memory=0.8 latency=800ms\nRequest allowed: remaining=124 throttleLevel=THROTTLED\nState: currentLimit=250 throttleLevel=THROTTLED loadFactor=0.85 serverHealth={cpu:0.9 memory:0.8 latency:800}",
+   "moi": "Metrics updated: cpu=0.9 memory=0.8 latency=800.0ms\nState: currentLimit=290 throttleLevel=THROTTLED loadFactor=0.84 serverHealth={cpu:0.9 memory:0.8 latency:800.0}"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "High load (loadFactor=0.85 > 0.7) triggers THROTTLED state. Adjusted limit = 1000 * 0.5 * (1 - 0.85 * 0.5) ≈ 250 req/min.",
+   "moi": "loadFactor = 0.36 + 0.24 + 0.24 = 0.84. It is above 0.7 but not above 0.85, so the state is THROTTLED (0.5x). Adjusted limit = 1000 * 0.5 * (1 - 0.84*0.5) = 290."
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Metrics updated: cpu=0.98 memory=0.95 latency=1200ms\nRequest rejected: throttleLevel=BLOCKED retryAfterMs=5000\nRequest rejected: throttleLevel=BLOCKED retryAfterMs=5000",
+   "moi": "Metrics updated: cpu=0.98 memory=0.95 latency=1200.0ms\nRequest rejected: throttleLevel=BLOCKED retryAfterMs=5000\nRequest rejected: throttleLevel=BLOCKED retryAfterMs=5000"
+  },
+  {
+   "track": "rest-apis",
+   "slug": "implement-adaptive-rate-limiter-with-server-load-feedback",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Severe overload (loadFactor=0.97 > 0.95) triggers BLOCKED state. All requests are rejected with retry-after guidance.",
+   "moi": "loadFactor = 0.392 + 0.285 + 0.36 = 1.037, clamped to 1.0. That is above 0.95, so the state is BLOCKED and every request is rejected."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "truong": "problemHtml",
+   "cu": "<p>You will build a <strong>Directory Tree Analyzer</strong> that models filesystem hierarchies as nested bash associative arrays and performs recursive queries on them.</p><p>The tree structure is represented using a convention where each directory node is an associative array containing:</p><ul><li><code>name</code>: the directory or file name</li><li><code>type</code>: either <code>\"dir\"</code> or <code>\"file\"</code></li><li><code>size</code>: size in bytes (0 for directories)</li><li><code>children</code>: indexed array of child node names (empty for files)</li></ul><p>A global associative array <code>TREE</code> serves as a registry mapping node names to their node data arrays.</p><p><strong>Your task:</strong> Implement the following recursive functions:</p><ol><li><code>build_tree parent children...</code> — Creates a tree from CLI args. Each child has format <code>type:name:size</code> or <code>type:name:child1+child2+...</code> for directories.</li><li><code>count_nodes node</code> — Returns total count of nodes (files + dirs) in subtree rooted at <code>node</code>.</li><li><code>count_files node</code> — Returns count of files only in subtree.</li><li><code>count_dirs node</code> — Returns count of directories only in subtree.</li><li><code>total_size node</code> — Returns sum of all file sizes in subtree.</li><li><code>max_depth node</code> — Returns maximum depth of subtree (leaf = 1).</li><li><code>find_by_name pattern node</code> — Prints all node names matching glob pattern, one per line.</li><li><code>find_by_size size_op size node</code> — Prints nodes matching size criteria. <code>size_op</code> is <code>+N</code> (greater than N), <code>-N</code> (less than N), or <code>N</code> (equals N).</li><li><code>list_by_depth depth node</code> — Prints all nodes at exactly that depth level.</li><li><code>compute_checksum node</code> — Computes a simple checksum: sum of (name char codes * size) for all files in subtree.</li></ol><p>All functions output only the computed value or matching names. No extra output. When no matches exist, output nothing.</p>",
+   "moi": "<p>You will build a <strong>Directory Tree Analyzer</strong> that models filesystem hierarchies as nested bash associative arrays and performs recursive queries on them.</p><p>The tree structure is represented using a convention where each directory node is an associative array containing:</p><ul><li><code>name</code>: the directory or file name</li><li><code>type</code>: either <code>\"dir\"</code> or <code>\"file\"</code></li><li><code>size</code>: size in bytes (0 for directories)</li><li><code>children</code>: indexed array of child node names (empty for files)</li></ul><p>A global associative array <code>TREE</code> serves as a registry mapping node names to their node data arrays.</p><p><strong>Your task:</strong> Implement the following recursive functions:</p><ol><li><code>build_tree parent children...</code> — Adds children to <code>parent</code>, and creates <code>parent</code> as a directory if it does not exist yet. A child is <code>file:NAME:SIZE</code>, <code>dir:NAME:0</code> for an empty directory, or <code>dir:NAME:CHILD1+CHILD2+...</code> for a directory that already contains empty directories with those names. Call it again with one of those names to fill that directory.</li><li><code>count_nodes node</code> — Returns total count of nodes (files + dirs) in subtree rooted at <code>node</code>.</li><li><code>count_files node</code> — Returns count of files only in subtree.</li><li><code>count_dirs node</code> — Returns count of directories only in subtree.</li><li><code>total_size node</code> — Returns sum of all file sizes in subtree.</li><li><code>max_depth node</code> — Returns maximum depth of subtree (a node without children = 1).</li><li><code>find_by_name pattern node</code> — Prints all node names matching glob pattern, one per line.</li><li><code>find_by_size op size node</code> — Prints the files matching the size criterion. <code>op</code> is <code>+</code> (greater than), <code>-</code> (less than) or <code>=</code> (equal). Directories are never printed.</li><li><code>list_by_depth depth node</code> — Prints all nodes at exactly that depth level. The starting node is level 1.</li><li><code>compute_checksum node</code> — Computes a simple checksum: sum of (name char codes * size) for all files in subtree.</li></ol><p>Node names are unique in the whole tree. Names are printed in tree order: a node first, then its children in the order they were added.</p><p>All functions output only the computed value or matching names. No extra output. When no matches exist, output nothing.</p>",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "truong": "inputSpec",
+   "cu": "The script reads from stdin: first line is an operation code, followed by lines for operation arguments. Operation codes: BUILD, COUNT_NODES, COUNT_FILES, COUNT_DIRS, TOTAL_SIZE, MAX_DEPTH, FIND_NAME, FIND_SIZE, LIST_DEPTH, CHECKSUM. For BUILD, subsequent lines contain: parent_name\\nchild1\\nchild2... For other ops, subsequent lines contain: node_name or node_name\\nadditional_args.",
+   "moi": "The script reads operations from stdin until the input ends, and the tree stays in memory between them. Each operation is one line with its code, one line with a node name, and sometimes one more argument line.\n- BUILD: the parent name, then one child per line, then an empty line\n- COUNT_NODES, COUNT_FILES, COUNT_DIRS, TOTAL_SIZE, MAX_DEPTH, CHECKSUM: the node name\n- FIND_NAME: the node name, then a glob pattern\n- FIND_SIZE: the node name, then +N (greater than N), -N (less than N) or N (equal to N)\n- LIST_DEPTH: the node name, then the depth",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "truong": "constraints",
+   "cu": "Maximum tree depth: 10 levels. Maximum 1000 nodes total. Node names contain only alphanumeric and dash characters (1-50 chars). Size values are non-negative integers fitting in bash arithmetic. Pattern matching uses bash glob (* and ?) syntax. Performance: each query must complete within 5 seconds even for large trees.",
+   "moi": "Maximum tree depth: 10 levels. Maximum 1000 nodes total. Node names are unique and contain only letters, digits, dots and dashes (1-50 chars). Size values are non-negative integers fitting in bash arithmetic. Pattern matching uses bash glob (* and ?) syntax. Performance: each query must complete within 5 seconds even for large trees.",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "goiY": 2,
+   "truong": "hintsJson",
+   "cu": "For BUILD, recursively process the child specifications. If a child has '+' it contains nested children and you must recurse to create those subtrees. Use IFS to parse the format strings.",
+   "moi": "For BUILD, read the type and the name of each child with IFS=:. A file ends with its size. A directory ends with 0 or with names joined by '+': split them with IFS=+ and call build_tree again to create those empty directories.",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "maMau": 1,
+   "truong": "starterCodeJson",
+   "cu": "#!/bin/bash\n# Directory Tree Analyzer with Recursive Nested Array Processing\n\n# Global tree registry: maps node names to their node arrays\ndeclare -A TREE\n\n# TODO: Implement build_tree function\n# Usage: build_tree parent children...\n# Each child format: type:name:size or type:name:child1+child2+...\nbuild_tree() {\n    local parent=\"$1\"\n    shift\n    # Your implementation here\n}\n\n# TODO: Implement count_nodes function\n# Returns total count of all nodes in subtree\ncount_nodes() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement count_files function\n# Returns count of files only in subtree\ncount_files() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement count_dirs function\n# Returns count of directories only in subtree\ncount_dirs() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement total_size function\n# Returns sum of all file sizes in subtree\ntotal_size() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement max_depth function\n# Returns maximum depth of subtree (leaf = 1)\nmax_depth() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement find_by_name function\n# Prints all node names matching glob pattern\nfind_by_name() {\n    local pattern=\"$1\"\n    local node=\"$2\"\n    # Your implementation here\n}\n\n# TODO: Implement find_by_size function\n# Prints nodes matching size criteria (+N, -N, or N)\nfind_by_size() {\n    local size_op=\"$1\"\n    local size=\"$2\"\n    local node=\"$3\"\n    # Your implementation here\n}\n\n# TODO: Implement list_by_depth function\n# Prints all nodes at exactly that depth level\nlist_by_depth() {\n    local target_depth=\"$1\"\n    local node=\"$2\"\n    local current_depth=\"${3:-1}\"\n    # Your implementation here\n}\n\n# TODO: Implement compute_checksum function\n# Returns sum of (char_code * size) for all files\ncompute_checksum() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# Main: read operation and dispatch\nread -r operation\ncase \"$operation\" in\n    BUILD)\n        read -r parent\n        local children=()\n        while read -r line; do\n            [[ -z \"$line\" ]] && break\n            children+=(\"$line\")\n        done\n        build_tree \"$parent\" \"${children[@]}\"\n        ;;\n    COUNT_NODES)\n        read -r node\n        count_nodes \"$node\"\n        ;;\n    COUNT_FILES)\n        read -r node\n        count_files \"$node\"\n        ;;\n    COUNT_DIRS)\n        read -r node\n        count_dirs \"$node\"\n        ;;\n    TOTAL_SIZE)\n        read -r node\n        total_size \"$node\"\n        ;;\n    MAX_DEPTH)\n        read -r node\n        max_depth \"$node\"\n        ;;\n    FIND_NAME)\n        read -r node\n        read -r pattern\n        find_by_name \"$pattern\" \"$node\"\n        ;;\n    FIND_SIZE)\n        read -r node\n        read -r size_op\n        read -r size\n        find_by_size \"$size_op\" \"$size\" \"$node\"\n        ;;\n    LIST_DEPTH)\n        read -r node\n        read -r depth\n        list_by_depth \"$depth\" \"$node\"\n        ;;\n    CHECKSUM)\n        read -r node\n        compute_checksum \"$node\"\n        ;;\nesac",
+   "moi": "#!/bin/bash\n# Directory Tree Analyzer with Recursive Nested Array Processing\n\n# Global tree registry: maps a node name to the name of its node array\ndeclare -A TREE\n\n# TODO: Implement build_tree function\n# Usage: build_tree parent children...\n# Child formats: file:NAME:SIZE   dir:NAME:0   dir:NAME:CHILD1+CHILD2+...\n# Creates the parent as a directory if it does not exist yet\nbuild_tree() {\n    local parent=\"$1\"\n    shift\n    # Your implementation here\n}\n\n# TODO: Implement count_nodes function\n# Prints the total count of all nodes in the subtree\ncount_nodes() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement count_files function\n# Prints the count of files only in the subtree\ncount_files() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement count_dirs function\n# Prints the count of directories only in the subtree\ncount_dirs() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement total_size function\n# Prints the sum of all file sizes in the subtree\ntotal_size() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement max_depth function\n# Prints the maximum depth of the subtree (a node without children = 1)\nmax_depth() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# TODO: Implement find_by_name function\n# Prints all node names matching the glob pattern\nfind_by_name() {\n    local pattern=\"$1\"\n    local node=\"$2\"\n    # Your implementation here\n}\n\n# TODO: Implement find_by_size function\n# op is \"+\" (greater than), \"-\" (less than) or \"=\" (equal). Files only.\nfind_by_size() {\n    local op=\"$1\"\n    local size=\"$2\"\n    local node=\"$3\"\n    # Your implementation here\n}\n\n# TODO: Implement list_by_depth function\n# Prints all nodes at exactly that depth level (the starting node = 1)\nlist_by_depth() {\n    local target_depth=\"$1\"\n    local node=\"$2\"\n    local current_depth=\"${3:-1}\"\n    # Your implementation here\n}\n\n# TODO: Implement compute_checksum function\n# Prints the sum of (character codes of the name * size) for all files\ncompute_checksum() {\n    local node=\"$1\"\n    # Your implementation here\n}\n\n# Main: read operations until the input ends. The tree stays in memory between them.\nmain() {\n    local operation node arg line\n    while read -r operation; do\n        [[ -z \"$operation\" ]] && continue\n        read -r node\n        case \"$operation\" in\n            BUILD)\n                local children=()\n                while read -r line && [[ -n \"$line\" ]]; do\n                    children+=(\"$line\")\n                done\n                build_tree \"$node\" \"${children[@]}\"\n                ;;\n            COUNT_NODES) count_nodes \"$node\" ;;\n            COUNT_FILES) count_files \"$node\" ;;\n            COUNT_DIRS)  count_dirs \"$node\" ;;\n            TOTAL_SIZE)  total_size \"$node\" ;;\n            MAX_DEPTH)   max_depth \"$node\" ;;\n            FIND_NAME)   read -r arg; find_by_name \"$arg\" \"$node\" ;;\n            FIND_SIZE)\n                read -r arg\n                case \"$arg\" in\n                    +*) find_by_size \"+\" \"${arg#+}\" \"$node\" ;;\n                    -*) find_by_size \"-\" \"${arg#-}\" \"$node\" ;;\n                    *)  find_by_size \"=\" \"$arg\" \"$node\" ;;\n                esac\n                ;;\n            LIST_DEPTH)  read -r arg; list_by_depth \"$arg\" \"$node\" ;;\n            CHECKSUM)    compute_checksum \"$node\" ;;\n        esac\n    done\n}\n\nmain\n",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "BUILD\nroot\ndir:usr:100\nfile:readme.txt:50\ndir:lib:0\nfile:core.so:200\ndir:bin:0\nfile:run.sh:30\nCOUNT_FILES\nroot\nTOTAL_SIZE\nroot\nMAX_DEPTH\nroot\nFIND_NAME\nroot\n*.txt",
+   "moi": "BUILD\nroot\ndir:usr:lib+bin\nfile:readme.txt:50\n\nBUILD\nlib\nfile:core.so:200\n\nBUILD\nbin\nfile:run.sh:30\n\nCOUNT_FILES\nroot\nTOTAL_SIZE\nroot\nMAX_DEPTH\nroot\nFIND_NAME\nroot\n*.txt",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "4\n280\n3\nreadme.txt",
+   "moi": "3\n280\n4\nreadme.txt",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Builds a tree: root (dir with usr, readme.txt) -> usr (dir with lib, bin) -> lib (file:core.so 200) -> bin (file:run.sh 30). readme.txt is 50 bytes. Total: 4 files, 280 bytes total size, max depth 3 (root->usr->lib->core.so), and readme.txt matches *.txt pattern.",
+   "moi": "The first BUILD creates root with the directory usr and the file readme.txt; usr already contains the empty directories lib and bin. The next two BUILD operations fill lib and bin. There are 3 files with 50 + 200 + 30 = 280 bytes. The deepest path is root → usr → lib → core.so, 4 levels. Only readme.txt matches *.txt.",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "BUILD\nroot\ndir:a:0\nfile:f1:10\ndir:b:0\nfile:f2:20\ndir:c:0\nfile:f3:30\nLIST_DEPTH\nroot\n2\nFIND_SIZE\nroot\n+25",
+   "moi": "BUILD\nroot\ndir:a:0\nfile:f1:10\ndir:b:0\nfile:f2:20\ndir:c:0\nfile:f3:30\n\nLIST_DEPTH\nroot\n2\nFIND_SIZE\nroot\n+25",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "a\nb\nc\nf2\nf3",
+   "moi": "a\nf1\nb\nf2\nc\nf3\nf3",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "linux-bash",
+   "slug": "build-a-directory-tree-analyzer-with-recursive-nested-array-processing",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "At depth 2 from root, we have directories a, b, c. Files greater than 25 bytes are f2 (20? no) wait - +25 means > 25, so f3 (30) matches. Actually let's correct: +25 means size > 25, so f2 (20) no, f3 (30) yes.",
+   "moi": "All six children hang directly under root, so LIST_DEPTH 2 prints them in the order they were added: a, f1, b, f2, c, f3. FIND_SIZE +25 then prints the files larger than 25 bytes: only f3 with 30.",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-transparency-sorting-for-forward-clustered-rendering",
+   "truong": "problemHtml",
+   "cu": "<p>Implement a transparency sorting system for a Forward+ (Tiled/Clustered) rendering pipeline. In Forward+ rendering, we first render opaque geometry with per-tile light culling, then need to render transparent objects sorted by depth to achieve correct compositing.</p><p>You must implement:</p><ul><li><strong>Cluster Assignment</strong>: Assign transparent objects to 3D clusters based on their bounding sphere center. A cluster is defined by tile-X, tile-Y, and tile-Z (depth slice). Each cluster stores a list of object indices.</li><li><strong>Per-Cluster Depth Sorting</strong>: For each cluster's transparent object list, sort objects by distance from the camera (far to near for back-to-front blending).</li><li><strong>Transparent Rendering Pass</strong>: Iterate through sorted clusters and render transparent objects with alpha blending enabled.</li></ul><p>Given input data for transparent objects (position, radius, alpha) and camera parameters, produce sorted cluster assignments ready for rendering.</p>",
+   "moi": "<p>Implement a transparency sorting system for a Forward+ (Tiled/Clustered) rendering pipeline. In Forward+ rendering, we first render opaque geometry with per-tile light culling, then need to render transparent objects sorted by depth to achieve correct compositing.</p><p>You must implement:</p><ul><li><strong>Cluster Assignment</strong>: Assign transparent objects to 3D clusters. A cluster is defined by tile-X, tile-Y, and tile-Z (depth slice). Tile <code>i</code> covers <code>i*TX</code> to <code>(i+1)*TX</code> pixels, and the same goes for Y. The depth range runs from 0 to the largest <code>z + radius</code> of all objects and is cut into <code>D</code> equal slices. An object belongs to every cluster that its bounding box, center ± radius on each axis, reaches. Indices are clamped to the screen and to the last slice. Each cluster stores a list of object indices.</li><li><strong>Per-Cluster Depth Sorting</strong>: For each cluster's transparent object list, sort objects by distance from the camera (far to near for back-to-front blending).</li><li><strong>Transparent Rendering Pass</strong>: Iterate through sorted clusters and render transparent objects with alpha blending enabled.</li></ul><p>Given input data for transparent objects (position, radius, alpha) and camera parameters, produce sorted cluster assignments ready for rendering.</p>",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-transparency-sorting-for-forward-clustered-rendering",
+   "truong": "outputSpec",
+   "cu": "For each cluster that contains objects, output: clusterTX clusterTY clusterTZ numObjectsInCluster, then on following lines: objID distance (object ID and its distance from camera). Clusters ordered by TX, then TY, then TZ. Output 'NO_TRANSPARENT_OBJECTS' if none.",
+   "moi": "For each cluster that contains objects, output one line \"Tile tx,ty,Z=tz: n object(s)\", then one line per object: objID distance (its distance from the camera with 1 decimal place), far to near; equal distances by smaller ID first. Clusters are ordered by TX, then TY, then TZ. Output 'NO_TRANSPARENT_OBJECTS' if there are no objects.",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-transparency-sorting-for-forward-clustered-rendering",
+   "truong": "constraints",
+   "cu": "1 <= W, H <= 4096, 1 <= D <= 32, 1 <= numObjects <= 10000, TX and TY are powers of 2, alpha is 0.0 to 1.0, objects may span multiple clusters if radius is large.",
+   "moi": "1 <= W, H <= 4096, 1 <= D <= 32, 0 <= numObjects <= 10000, TX and TY are powers of 2, alpha is 0.0 to 1.0, objects may span multiple clusters. Positions and distances are in the same unit as the screen pixels.",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-transparency-sorting-for-forward-clustered-rendering",
+   "goiY": 2,
+   "truong": "hintsJson",
+   "cu": "For Z-slice assignment, divide the view frustum depth range into D equal parts. Objects occupying multiple Z slices should be added to all affected clusters.",
+   "moi": "For Z-slice assignment, divide the range from 0 to the largest z + radius into D equal parts. Objects occupying multiple Z slices should be added to all affected clusters.",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-transparency-sorting-for-forward-clustered-rendering",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "1280 720 8\n32 32\n3\n0 100.0 100.0 50.0 10.0 0.5\n1 200.0 150.0 80.0 15.0 0.8\n2 640.0 360.0 60.0 20.0 0.3\n0 0 0",
+   "moi": "128 64 2\n32 32\n3\n0 20 20 10 4 0.5\n1 24 10 30 4 0.8\n2 32 16 40 4 0.3\n0 0 0",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-transparency-sorting-for-forward-clustered-rendering",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Tile 0,0,Z=0: 1 object(s)\n1 80.0\nTile 0,0,Z=0: 2 object(s)\n2 60.0\n0 71.4\nTile 0,0,Z=1: 1 object(s)\n1 80.0\nTile 1,1,Z=0: 2 object(s)\n2 60.0\n0 71.4",
+   "moi": "Tile 0,0,Z=0: 1 object(s)\n0 30.0\nTile 0,0,Z=1: 2 object(s)\n2 53.7\n1 39.7\nTile 1,0,Z=1: 1 object(s)\n2 53.7",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
+  },
+  {
+   "track": "opengl",
+   "slug": "implement-transparency-sorting-for-forward-clustered-rendering",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Three transparent spheres are assigned to clusters. Object 2 at z=60 is in front, Object 0 at z=50 is behind it (distance calc: sqrt(100^2+100^2+50^2)=153), Object 1 at z=80 is furthest. Sorting by distance (far to near) ensures correct back-to-front blending.",
+   "moi": "The largest z + radius is 40 + 4 = 44, so the two depth slices are 0 to 22 and 22 to 44. Object 0 covers x 16 to 24 and z 6 to 14: tile 0,0 in slice 0, at distance sqrt(20² + 20² + 10²) = 30.0. Object 1 covers z 26 to 34: tile 0,0 in slice 1, at distance 39.7. Object 2 covers x 28 to 36, so it reaches both tile 0,0 and tile 1,0 in slice 1, at distance 53.7. In tile 0,0 it comes before object 1 because it is farther away.",
+   "cho": "Đã viết lại xong đề và có lời giải mẫu chạy đúng ở scripts/codelab-giai/viet-lai/, nhưng lời giải đang khoá trên web chưa ai đối chiếu. Mở lời giải bằng tài khoản admin: khớp thì bỏ dòng cho=, không khớp thì thay lời giải bằng bản mẫu rồi bỏ."
   }
  ]
 }

@@ -6,6 +6,8 @@
  * Chữ mới từ LOIMAY2412 trở đi do scripts/codelab-giai/ tính ra: `python3 scripts/codelab-giai/chay.py` để kiểm lại.
  *   ô đang đúng từng chữ như `cu`   ⇒ ghi `moi`
  *   ô đã là `moi`                    ⇒ bỏ qua (chạy lại bao nhiêu lần cũng được)
+ *   ô đúng như một chữ trong `cuKhac` (bản vá trước) ⇒ cũng ghi `moi`
+ *   mục có `cho`                     ⇒ bỏ qua, đang chờ người quyết (lý do nằm ngay đó)
  *   khác cả hai (đã sửa tay ở admin) ⇒ KHÔNG ghi, in cảnh báo
  *
  *   node scripts/codelab-sua-vi-du.mjs            # chạy thử, chỉ đọc
@@ -17,7 +19,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const docDanhSach = (tep = path.join(GOC, 'content/codelab/_sua-vi-du.json')) => JSON.parse(fs.readFileSync(tep, 'utf8')).muc;
+const docHet = (tep = path.join(GOC, 'content/codelab/_sua-vi-du.json')) => JSON.parse(fs.readFileSync(tep, 'utf8')).muc;
+/** Các mục được áp. Mục còn chờ người quyết (`cho`) nằm riêng ở docDangCho(). */
+export const docDanhSach = (tep) => docHet(tep).filter((m) => !m.cho);
+export const docDangCho = (tep) => docHet(tep).filter((m) => m.cho);
 
 /** Cột được phép sửa ngoài ví dụ. Mục có `viDu` sửa một ô của ví dụ đó, có `goiY` sửa gợi ý thứ mấy, có `maMau` sửa tệp mã mẫu thứ mấy, không có thì sửa trọn cột. */
 export const COT = ['problemHtml', 'inputSpec', 'outputSpec', 'constraints'];
@@ -28,7 +33,7 @@ export function vaDe(de, muc) {
   const moi = structuredClone(de); const cot = new Set(); const kq = { sua: 0, daXong: 0, lech: [] };
   for (const m of muc) {
     const [c, o, k] = m.viDu ? ['examplesJson', moi.examplesJson?.[m.viDu - 1], m.truong] : m.goiY ? ['hintsJson', moi.hintsJson, m.goiY - 1] : m.maMau ? ['starterCodeJson', moi.starterCodeJson?.[m.maMau - 1], 'code'] : [m.truong, COT.includes(m.truong) ? moi : null, m.truong];
-    if (o && o[k] === m.cu) { o[k] = m.moi; cot.add(c); kq.sua += 1; } else if (o && o[k] === m.moi) kq.daXong += 1; else kq.lech.push(viTri(m));
+    if (o && (o[k] === m.cu || m.cuKhac?.includes(o[k]))) { o[k] = m.moi; cot.add(c); kq.sua += 1; } else if (o && o[k] === m.moi) kq.daXong += 1; else kq.lech.push(viTri(m));
   }
   return { moi, cot: [...cot], ...kq };
 }
@@ -36,6 +41,7 @@ export const vaViDu = (viDu, muc) => { const r = vaDe({ examplesJson: viDu ?? []
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1])) {
   const GHI = process.argv.includes('--apply'); const theoDe = Map.groupBy(docDanhSach(), (m) => m.slug);
+  for (const [slug, muc] of Map.groupBy(docDangCho(), (m) => m.slug)) console.log(`~ ${slug}: đang chờ, ${muc.length} ô chưa sửa. ${muc[0].cho}`);
   const { PrismaClient } = await import('@prisma/client'); const db = new PrismaClient();
   const tong = { de: 0, o: 0, daXong: 0, lech: 0, thieu: 0 };
   try {

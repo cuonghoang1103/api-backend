@@ -128,9 +128,11 @@ Mỗi chương một commit, soát xong mới sang chương sau; thứ tự so�
 | Bài mở đầu 0-8, 0-9 | sửa 24/12/2026 |
 | Dự án Ca Đêm, 60 việc, máy chấm, máy phát lại | xong 24/12/2026. `_du-lieu/tao_the_gioi.py`, `tao_viec.py` (đáp án tính từ quy định), `dong-goi.sh`; mã dùng chung là tệp thật trong `_ma/` |
 | Mục 0 | xong phần không cần mô hình, chờ soát; còn 2 chỗ thiếu câu trả lời thật |
+| Chương 1 | xong phần không cần mô hình, chờ soát; còn 2 chỗ thiếu. 1.5 chạy thật LangChain, LlamaIndex, OpenAI Agents SDK qua máy phát lại; Claude Agent SDK chỉ đọc mã, bài ghi rõ chưa chạy |
 
 ## Chạy lại và kiểm
 
+- `_du-lieu/ghi.py`: máy ghi câu trả lời thật, đứng ở cổng 8750 thay máy phát lại nên chương trình của bài chạy y nguyên. Trần lượt và trần đô tính tổng qua mọi lần chạy, khoá chỉ lấy từ biến môi trường. Mới thử với một máy chủ giả trên máy (24/12/2026): trần giữ được khi 8 câu tới cùng lúc và sau khi bật lại, lỗi của cổng không bị ghi thành câu trả lời. **Chưa gọi cổng thật lần nào.**
 - `AGT_BO=<thư mục có data/, pyproject.toml, uv.lock>  node content/courses/ai-agents/_chay.mjs --py <python 3.14 của môi trường> [--xem|--het]`, rồi `_kiem.mjs --py … --link`. Môi trường đã dùng: Python 3.14.11, `uv sync --all-groups`.
 - Chỗ cần câu trả lời thật mà chưa ghi được: `thieu(id, en, vi)`. `_kiem.mjs` liệt kê; còn chỗ nào thì chưa gộp chương đó lên web.
 - Máy chấm đã thử bằng lời giải mẫu của cả 60 việc và 163 cách làm hỏng (bỏ một hành động ghi, thêm một hành động thừa, chỉ nói mà không làm): lời giải đạt hết, bản hỏng trượt hết.

@@ -10,7 +10,7 @@ export type TenMat = 'nghi' | 'to' | 'lim' | 'cui' | 'nham' | 'cuoi' | 'vui' | '
 export type TenMieng = 'khong' | 'cuoi' | 'to' | 'o' | 'a' | 'e' | 'm' | 'lech' | 'buon' | 'mimLech' | 'ngap';
 export type TenNguc = 'dau' | 'hoi' | 'than' | 'dung' | 'tim' | 'song' | 'cham' | 'loi' | 'tat' | 'trang' | 'pin' | 'sao' | 'mua' | 'lan' | 'code' | 'lua' | 'tien' | 'nhanh' | 'phong' | 'mang' | 'mangCo';
 export type TenVat = 'bang' | 'but' | 'coLe' | 'denPin' | 'coc' | 'ngon' | 'bongDen' | 'sach' | 'vo' | 'taiNghe' | 'baLo' | 'quai' | 'quaiDuoi'
-  | 'laptop' | 'cuaSo' | 'kinhLup' | 'conBo' | 'lo' | 'loMat' | 'napLo' | 'vit' | 'be' | 'nut' | 'tenLua' | 'hopCommit' | 'hopA' | 'hopB'
+  | 'laptop' | 'cuaSo' | 'kinhLup' | 'conBo' | 'lo' | 'loMat' | 'napLo' | 'vit' | 'vitNham' | 'be' | 'nut' | 'tenLua' | 'hopCommit' | 'hopA' | 'hopB'
   | 'mayAnh' | 'chopSang' | 'loXaPhong' | 'que' | 'goi' | 'hopQua' | 'gay' | 'denLong' | 'phich' | 'oCam';
 export type TenHat = 'pixel' | 'sao' | 'tia' | 'hoi' | 'khoi' | 'bong' | 'zz' | /** đốm bụi dưới chân: ở lại trên đất khi người chạy tới, `xa` = quãng lùi lại */ 'bui';
 

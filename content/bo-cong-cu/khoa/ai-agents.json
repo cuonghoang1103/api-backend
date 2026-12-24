@@ -47,8 +47,8 @@
   ],
   "khongCai": [
     {
-      "vi": "Không cần tài khoản AI hay khoá API: phòng lab có sẵn một máy phát lại câu trả lời.",
-      "en": "No AI account and no API key: the lab comes with a machine that plays back answers."
+      "vi": "Không cần tài khoản AI hay khoá API: phòng lab có sẵn một máy đóng vai mô hình theo kịch bản.",
+      "en": "No AI account and no API key: the lab comes with a machine that plays the model from a script."
     },
     {
       "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",

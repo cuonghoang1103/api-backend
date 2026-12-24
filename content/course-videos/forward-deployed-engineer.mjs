@@ -33,5 +33,12 @@ export default {
     'fde-2-6-noi-chuyen-kho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-06-noi-chuyen-kho-fe8cc01e.mp4' }, defaultVideoTrack: 'VI' },
     'fde-2-7-lab-chot-pham-vi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/02-phan-ra-chot-pham-vi/02-07-lab-chot-pham-vi-4b661f11.mp4' }, defaultVideoTrack: 'VI' },
     'fde-3-1-vao-csdl-an-toan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/03-du-lieu-cua-khach/03-01-vao-csdl-an-toan-b9e3a172.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-4-2-thu-lai-chong-trung': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-02-thu-lai-chong-trung-827220a2.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-4-4-hang-doi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-04-hang-doi-d3812a22.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-4-5-dang-nhap-sso': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-05-dang-nhap-sso-d4721fbb.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-4-6-n8n-mcp': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-06-n8n-mcp-2f7ac17f.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-4-7-odoo-jira': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-07-odoo-jira-c12d3cd7.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-4-8-ke-toan-nhan-su': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-08-ke-toan-nhan-su-686d56c6.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-4-9-lab-noi-erp': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/04-noi-he-thong-cu/04-09-lab-noi-erp-9f5d1d9a.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

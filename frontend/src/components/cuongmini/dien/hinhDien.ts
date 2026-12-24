@@ -1,0 +1,110 @@
+/**
+ * BẢN VẼ CHO MÁY DIỄN. Dựng một `<svg>` một lần rồi mỗi hình chỉ ghi vài thuộc tính vị trí, xoay, co giãn. Không dùng React nên web, trang xem thử, video và
+ * khung web trong app dùng chung được. Thân, đầu, mặt giữ đúng từng nét của RobotKhop.tsx và hinhRobot.tsx (có test so từng con số).
+ */
+import { SO, VAI, choTay, duongHinh, giuNet, loXo, nguc, MIENG } from './mayDien';
+import type { DongTac, HatDien, TenHat, TenNguc, TenVat } from './kieu';
+
+const M = 'var(--cmr-eye)'; const SANG = 'var(--cmr-body-light)'; const NET = `stroke="${M}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+const n = (v: number) => Math.round(v * 100) / 100; const rad = Math.PI / 180;
+
+const NGUC: Record<TenNguc, string> = {
+  dau: `<path d="M71 116.4 l5.2 4.6 l-5.2 4.6" ${NET} stroke-width="3.4"/><rect x="81.5" y="123.2" width="14.5" height="3.4" rx="1.7" fill="${M}"/>`,
+  hoi: `<path d="M79.4 117.6 a4.6 4.6 0 1 1 6.6 4.1 q-2.2 1 -2.2 2.4" ${NET} stroke-width="3.3"/><circle cx="83.8" cy="128.3" r="1.9" fill="${M}"/>`,
+  than: `<path d="M84 114.6 v7.6" ${NET} stroke-width="4"/><circle cx="84" cy="127.6" r="2.3" fill="${M}"/>`,
+  dung: `<path d="M75.6 121.4 l5.6 5.4 l11 -11" ${NET} stroke-width="4"/>`,
+  tim: `<path d="M84 129 C73.4 121.6 76 113.6 80.8 114.2 q2.3 .3 3.2 2.7 q.9 -2.4 3.2 -2.7 C92 113.6 94.6 121.6 84 129 z" fill="#ff9db5"/>`,
+  song: [70, 77, 84, 91, 98].map((x) => `<rect data-song x="${x - 1.7}" y="118" width="3.4" height="6.6" rx="1.7" fill="${M}"/>`).join(''),
+  cham: [70, 80, 90].map((x) => `<circle data-cham cx="${x}" cy="121.3" r="3" fill="${M}"/>`).join(''),
+  loi: `<path d="M73 116 l4.6 4.6 m0 -4.6 l-4.6 4.6 M90.4 116 l4.6 4.6 m0 -4.6 l-4.6 4.6 M77 127.6 q3.5 -3.4 7 0 q3.5 3.4 7 0" stroke="#ff8f86" stroke-linecap="round" fill="none" stroke-width="2.8"/>`,
+  tat: `<rect x="77" y="120.4" width="14" height="2.2" rx="1.1" fill="${M}" opacity=".35"/>`,
+};
+/** Đồ vật. Gốc là chỗ bàn tay cầm. */
+const VAT: Record<TenVat, string> = {
+  bang: `<g transform="rotate(-7)"><rect x="-23" y="-19" width="46" height="37" rx="6.5" fill="#4a59cf"/><rect x="-19" y="-15" width="38" height="29" rx="3.6" fill="#1b2145"/><path data-viet="0" pathLength="1" d="M-13 -8.6 l3.6 3 l-3.6 3" ${NET} stroke-width="2.5"/><path data-viet="1" pathLength="1" d="M-4.6 -5.6 q3 -3 6 0 t6 0 h4.6" ${NET} stroke-width="2.4"/><path data-viet="2" pathLength="1" d="M-13 2 h10 q3 -3 6 0 h7" stroke="#ffb64a" stroke-linecap="round" fill="none" stroke-width="2.4"/><path data-viet="3" pathLength="1" d="M-13 8.6 h15" ${NET} stroke-width="2.4"/></g>`,
+  but: `<g transform="rotate(38)"><rect x="-4" y="-19" width="8" height="26" rx="3.4" fill="#ffb64a"/><rect x="-4" y="-19" width="8" height="7" rx="3.2" fill="#f2904a"/><path d="M-3.4 6 h6.8 l-1.5 5.4 h-3.8 z" fill="#fff3dc"/><path d="M-1.9 11.2 h3.8 l-1 3.8 h-1.8 z" fill="#3d3560"/></g>`,
+  coLe: `<g><rect x="-3.9" y="-26" width="7.8" height="36" rx="3.9" fill="#aab6e6"/><rect x="-3.9" y="-7" width="7.8" height="17" rx="3.9" fill="#ff9f5a"/><path d="M-4.2 -39.4 V-31.6 a4.2 4.2 0 0 0 8.4 0 V-39.4 A10 10 0 1 1 -4.2 -39.4 z" fill="#d3dcfb" stroke="#8f9de0" stroke-width="1.4" stroke-linejoin="round"/></g>`,
+  denPin: `<g><path data-den d="M21 -6 L112 -34 V38 L21 6 z" fill="url(#UDEN)"/><rect x="-9" y="-5.4" width="24" height="10.8" rx="4.4" fill="#ffb64a"/><path d="M13 -5.4 L22 -8.6 a2 2 0 0 1 2.4 2 V6.6 a2 2 0 0 1 -2.4 2 L13 5.4 z" fill="#f2904a"/><rect x="0" y="-7.2" width="7" height="3.6" rx="1.8" fill="#3d3560"/></g>`,
+  coc: `<path d="M16 -5 h3 a6.6 6.6 0 0 1 0 13.2 h-4.4" stroke="#ef6070" stroke-width="4.4" fill="none"/><path d="M-17 -11 h34 v16 a10 10 0 0 1 -10 10 h-14 a10 10 0 0 1 -10 -10 z" fill="#ef6070"/><path d="M-17 -11 h8.6 v26 a10 10 0 0 1 -8.6 -10 z" fill="#ff8590"/><ellipse cy="-11" rx="17" ry="4.2" fill="#7a4632"/><circle cx="-5" cy="-12" r="3.1" fill="#fff4e6"/><circle cx="4.4" cy="-11" r="2.6" fill="#fff4e6"/>`,
+  ngon: `<path d="M5 0 H19" stroke="${SANG}" stroke-width="7.4" stroke-linecap="round"/>`,
+};
+const MAU = ['#7fd3bd', '#ffb64a', '#ff9db5', '#9fb0ff']; const NGOI = 'M0 -6.4 Q1 -1 6.4 0 Q1 1 0 6.4 Q-1 1 -6.4 0 Q-1 -1 0 -6.4 z';
+const HAT: Record<TenHat, (i: number) => string> = { pixel: (i) => `<rect x="-3" y="-3" width="6" height="6" rx="1.7" fill="${MAU[i % 4]}"/>`, sao: (i) => `<path d="${NGOI}" fill="${MAU[(i * 3 + 1) % 4]}"/>`, tia: () => `<path d="M0 0 H7" stroke="#ffb64a" stroke-width="3.4" stroke-linecap="round"/>`, hoi: () => `<path d="M0 5 q-3.4 -4 0 -7 q3.4 -3 0 -7" stroke="#cdd6ff" stroke-width="2.6" stroke-linecap="round" fill="none"/>` };
+/** Ba ngón tay lúc xoè. */
+const XOE = 'M-5.4 -5 L-8.4 -13 M0 -6 V-15.4 M5.4 -5 L8.2 -12.6';
+const ngau = (i: number, s: number) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+
+let dem = 0;
+export class HinhDien {
+  readonly svg: SVGSVGElement; private o: Record<string, Element[]> = {}; private cu = new Map<Element, Record<string, string>>(); private dt: DongTac | null = null; private vat: Array<{ e: SVGGElement; v: NonNullable<DongTac['vat']>[number] }> = []; private hat: Array<{ e: SVGGElement; h: HatDien; i: number }> = [];
+  private ngucNay: TenNguc | '' = '';
+  /** đồ vật của động tác trước: không biến mất cái phụt mà thu nhỏ trong tay */ private dangCat: Array<{ e: SVGGElement; goc: string; k: number }> = []; private kVat = new Map<Element, number>();
+  constructor(noi: Element) {
+    const u = `cmd${(dem += 1)}`; const tay = (b: 'T' | 'P') => `<path data-o="t${b}" stroke="#3d489f" stroke-opacity=".5" stroke-width="19.5" stroke-linecap="round" fill="none"/><path data-o="t${b}" stroke="var(--cmr-tay)" stroke-width="16.5" stroke-linecap="round" fill="none"/>`; const chan = (b: 'T' | 'P') => `<path data-o="o${b}" stroke="var(--cmr-tay)" stroke-width="16" stroke-linecap="round"/><g data-o="c${b}"><rect x="-10" y="-8" width="20" height="19" rx="9" fill="${SANG}"/></g>`;
+    const mat = (b: 'T' | 'P', x: number) => `<g transform="translate(${x} 80)"><g data-o="xoay${b}"><path data-o="mat${b}" fill="${M}"/><g data-o="lap" opacity="0"><circle cx="-4.6" cy="1.4" r="3" fill="#f4fffb"/><circle cx="3.6" cy="7.6" r="1.6" fill="#f4fffb"/></g></g></g>`;
+    const khung = document.createElement('div');
+    khung.innerHTML = `<svg viewBox="0 0 168 165" focusable="false" aria-hidden="true" style="overflow:visible;display:block;width:100%;height:100%"><defs><linearGradient id="${u}may" x1="60" y1="8" x2="104" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b6c2ff"/><stop offset=".5" stop-color="#8f9ff7"/><stop offset="1" stop-color="#7384ef"/></linearGradient><linearGradient id="${u}man" x1="60" y1="47" x2="100" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#262f5e"/><stop offset="1" stop-color="#141937"/></linearGradient><linearGradient id="${u}than" x1="70" y1="100" x2="98" y2="142" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7c8cf6"/><stop offset="1" stop-color="#5a6ae4"/></linearGradient><clipPath id="${u}vien"><circle cx="50" cy="55" r="25"/><circle cx="84" cy="39" r="31"/><circle cx="118" cy="55" r="25"/><rect x="25" y="46" width="118" height="65" rx="31"/></clipPath><linearGradient id="${u}den" x1="20" y1="0" x2="112" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs>
+<g data-o="hatSau"></g><ellipse data-o="bong" rx="33" ry="4.6" fill="var(--cmr-outline)"/>${chan('T')}${chan('P')}
+<g data-o="than"><rect x="50.5" y="95" width="67" height="22" rx="6" fill="#7787f3"/><rect x="50" y="101" width="68" height="42" rx="19" fill="url(#${u}than)"/><g data-o="nguc"><rect x="61.5" y="110.5" width="45" height="21.5" rx="8.6" fill="#161b3a"/><g data-o="hinhNguc"></g></g></g>
+<g data-o="than"><g data-o="dau"><g fill="url(#${u}may)"><circle cx="50" cy="55" r="25"/><circle cx="84" cy="39" r="31"/><circle cx="118" cy="55" r="25"/><rect x="25" y="46" width="118" height="65" rx="31"/></g><path d="M34 50 Q38 37 51 35.4 Q55 24 66 18.6" stroke="#dfe5ff" stroke-width="5.4" stroke-linecap="round" fill="none" opacity=".75" clip-path="url(#${u}vien)"/>
+<g data-o="man"><rect x="35.5" y="46.5" width="97" height="58" rx="25" fill="url(#${u}man)" stroke="var(--cmr-outline)" stroke-width="3"/><g data-o="ma" fill="#ff9db5"><ellipse cx="48.5" cy="90.5" rx="6.4" ry="3.8"/><ellipse cx="119.5" cy="90.5" rx="6.4" ry="3.8"/></g><g data-o="nhin">${mat('T', 65)}${mat('P', 103)}</g><g data-o="mieng"><g data-o="xoayMieng"><path data-o="hinhMieng" fill="${M}"/></g></g></g><g data-o="do"></g></g></g>
+<g data-o="than"><g data-o="giua"></g>${tay('T')}<g data-o="hT"><g data-o="vT"></g><path data-o="xoeT" d="${XOE}" stroke="${SANG}" stroke-width="6.4" stroke-linecap="round"/><circle r="9" fill="${SANG}"/><g data-o="trT"></g></g>${tay('P')}<g data-o="hP"><g data-o="vP"></g><path data-o="xoeP" d="${XOE}" stroke="${SANG}" stroke-width="6.4" stroke-linecap="round"/><circle r="9" fill="${SANG}"/><g data-o="trP"></g></g></g><g data-o="hatTruoc"></g></svg>`;
+    this.svg = khung.firstElementChild as SVGSVGElement; this.u = u; noi.appendChild(this.svg); this.svg.querySelectorAll('[data-o]').forEach((e) => { const k = e.getAttribute('data-o')!; (this.o[k] ??= []).push(e); });
+  }
+  private u: string;
+  private ghi(e: Element, k: string, v: string) { let c = this.cu.get(e); if (!c) this.cu.set(e, (c = {})); if (c[k] !== v) { c[k] = v; e.setAttribute(k, v); } }
+  private dat(o: string, k: string, v: string) { for (const e of this.o[o]) this.ghi(e, k, v); }
+  /** Dựng sẵn đồ vật, hạt của một động tác. */
+  private nap(d: DongTac | null) {
+    if (d === this.dt) return; this.dt = d; for (const x of this.dangCat) x.e.remove(); this.dangCat = this.vat.filter(({ e }) => (this.kVat.get(e) ?? 0) > 0.05).map(({ e, v }) => ({ e, k: this.kVat.get(e)!, goc: `translate(${n(v.x ?? 0)} ${n(v.y ?? 0)}) rotate(${n(v.r ?? 0)})` })); const giu = new Set<Element>(this.dangCat.map((x) => x.e)); for (const { e } of this.vat) if (!giu.has(e)) e.remove(); for (const { e } of this.hat) e.remove(); this.kVat.clear(); this.vat = []; this.hat = []; if (!d) return; const g = (cha: Element, trong: string) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); e.innerHTML = trong; e.style.display = 'none'; cha.appendChild(e); return e; };
+    for (const v of d.vat ?? []) this.vat.push({ v, e: g(this.o[v.tay === 'giua' ? 'giua' : `${v.truoc ? 'tr' : 'v'}${v.tay}`][0], VAT[v.ten].replace('#UDEN', `#${this.u}den`)) });
+    for (const h of d.hat ?? []) for (let i = 0; i < h.so; i += 1) this.hat.push({ h, i, e: g(this.o[h.ten === 'pixel' ? 'hatSau' : 'hatTruoc'][0], HAT[h.ten](i)) });
+  }
+  /** Vẽ tư thế `v`; `t` là giây trong động tác `d`, `song` là độ lớn tiếng 0..1 cho màn hình ngực. */
+  ve(v: Float64Array, d: DongTac | null, t: number, song = 0): void {
+    this.nap(d); giuNet(v); const c = (k: keyof typeof SO) => v[SO[k]]; const q = Math.max(-1, Math.min(1, c('q'))); const s = c('s'); const sx = 1 + (1 - s) * 0.62; const y = c('y') + c('by'); const x = c('x'); const r = c('r'); const cao = Math.max(0, -c('by'));
+    this.dat('bong', 'transform', `translate(${n(84 + x * 0.6)} 158.5) scale(${n((1 - cao * 0.013) * (1 + (1 - s) * 0.5))} 1)`); /* bay thì rời đất hẳn: bóng tan đi, đáp xuống mới hiện lại */ this.dat('bong', 'opacity', `${n(0.24 * Math.max(0.35, 1 - cao * 0.02) * (1 - Math.max(0, Math.min(1, c('cung') / 34))))}`);
+    this.dat('than', 'transform', `translate(${n(x)} ${n(y)}) rotate(${n(r)} 84 150) translate(84 150) scale(${n(sx)} ${n(s)}) translate(-84 -150)`); this.dat('nguc', 'transform', `translate(${n(84 + q * 13)} 0) scale(${n(1 - Math.abs(q) * 0.09)} 1) translate(-84 0)`);
+    const hs = c('hs'); this.dat('dau', 'transform', `translate(${n(c('hx'))} ${n(c('hy'))}) rotate(${n(c('hr'))} 84 104) translate(84 106) scale(${n(1 + (1 - hs) * 0.6)} ${n(hs)}) translate(-84 -106)`);
+    this.dat('man', 'transform', `translate(${n(84 + q * 13)} 0) scale(${n(1 - Math.abs(q) * 0.15)} 1) translate(-84 0)`); this.dat('nhin', 'transform', `translate(${n(q * 8 + c('lx'))} ${n(c('ly'))})`); this.dat('do', 'transform', `translate(${n(q * 3)} 0)`);
+    for (const b of ['T', 'P'] as const) { const o = SO[`m${b}0`]; this.dat(`mat${b}`, 'd', duongHinh(v, o)); this.dat(`xoay${b}`, 'transform', `rotate(${n(v[o + 9])} 0 4)`); }
+    this.dat('lap', 'opacity', `${n(Math.max(0, Math.min(1, c('lap'))))}`); const ma = Math.max(0, c('ma')); this.dat('ma', 'opacity', `${n(0.3 + ma * 0.55)}`);
+    const hien = Math.max(0, Math.min(1.35, c('hien'))); const oM = SO.mi0; this.dat('hinhMieng', 'd', duongHinh(v, oM)); this.dat('xoayMieng', 'transform', `rotate(${n(v[oM + 9])})`); this.dat('mieng', 'transform', `translate(${n(84 + q * 7 + c('lx') * 0.4)} 94.8) scale(${n(hien)})`); this.dat('mieng', 'display', hien < 0.04 ? 'none' : 'inline');
+    /* chân: đứng yên trên đất khi thân nghiêng, chỉ rời đất khi cả người bật lên */
+    for (const b of ['T', 'P'] as const) {
+      const hx = 84 + (b === 'T' ? -12 : 12) * (1 - Math.abs(q) * 0.35); const yy = 150 + (136 - 150) * s; const dx = (hx - 84) * sx; const co = Math.cos(r * rad); const si = Math.sin(r * rad); const wx = 84 + dx * co - (yy - 150) * si + x; const wy = 150 + dx * si + (yy - 150) * co + y; const fx = c(`c${b}x`); const fy = c(`c${b}y`) + c('by');
+      this.dat(`o${b}`, 'd', `M${n(wx)} ${n(wy)} L${n(fx)} ${n(fy)}`); this.dat(`c${b}`, 'transform', `translate(${n(fx)} ${n(fy)}) rotate(${n(c(`c${b}r`))})`);
+      const vx = VAI[b][0] + (b === 'T' ? (q > 0 ? 30 : -11) : q < 0 ? 30 : -11) * q; const vy = VAI[b][1]; const [tx, ty] = choTay(b, c(`a${b}`), c(`n${b}`)); this.dat(`t${b}`, 'd', cungTay(b, vx, vy, tx, ty, c(`e${b}`))); this.dat(`h${b}`, 'transform', `translate(${n(tx)} ${n(ty)}) rotate(${n(c(`w${b}`))})`);
+      const xoe = Math.max(0, Math.min(1.1, c(`mo${b}`))); this.dat(`xoe${b}`, 'transform', `scale(${n(0.3 + xoe * 0.7)})`); this.dat(`xoe${b}`, 'display', xoe < 0.05 ? 'none' : 'inline');
+      if (b === 'P') { const [ax, ay] = choTay('T', c('aT'), c('nT')); this.dat('giua', 'transform', `translate(${n((ax + tx) / 2)} ${n((ay + ty) / 2)})`); }
+    }
+    for (const { e, v: p } of this.vat) { const k = loXo(t - p.vao, 0.3, 0.32) - (p.ra === undefined ? 0 : loXo(t - p.ra, 0.2)); const an = k < 0.02; this.kVat.set(e, an ? 0 : k); this.ghi(e, 'style', an ? 'display:none' : ''); if (an) continue; this.ghi(e, 'transform', `translate(${n(p.x ?? 0)} ${n(p.y ?? 0)}) rotate(${n(p.r ?? 0)}) scale(${n(k)})`); if (p.ten === 'bang') e.querySelectorAll<SVGPathElement>('[data-viet]').forEach((l, i) => { const w = Math.max(0, Math.min(1, c('viet') * 4 - i)); this.ghi(l, 'stroke-dasharray', `${n(w)} 1.2`); this.ghi(l, 'opacity', w > 0.01 ? '1' : '0'); }); if (p.ten === 'denPin') this.ghi(e.querySelector('[data-den]')!, 'opacity', `${n(Math.max(0, c('den')))}`); }
+    if (this.dangCat.length) { const k = 1 - loXo(t, 0.2); if (k < 0.03 || t > 0.4) { for (const x of this.dangCat) x.e.remove(); this.dangCat = []; } else for (const x of this.dangCat) this.ghi(x.e, 'transform', `${x.goc} scale(${n(x.k * k)})`); }
+    this.veHat(t); this.veNguc(d, t, song);
+  }
+  private veHat(t: number) {
+    for (const { e, h, i } of this.hat) {
+      const dai = h.dai ?? 0.9; const p = (t - h.t - ngau(i, 3) * 0.06) / dai; if (p <= 0 || p >= 1) { this.ghi(e, 'style', 'display:none'); continue; } this.ghi(e, 'style', ''); const ra = 1 - (1 - p) ** 2.6; const xa = (h.xa ?? 34) * (0.7 + 0.5 * ngau(i, 1)); let X = h.x; let Y = h.y; let g = 0; let k = 1; let o = p > 0.6 ? 1 - (p - 0.6) / 0.4 : 1;
+      if (h.ten === 'hoi') { X += Math.sin(p * 5 + i * 2) * 3 + (i - (h.so - 1) / 2) * 9; Y -= xa * p; o = Math.sin(p * Math.PI) * 0.85; k = 0.7 + p * 0.5; } else { const a = -Math.PI / 2 + ((i + 0.5) / h.so - 0.5) * (h.ten === 'tia' ? 1.9 : 2.9) + (ngau(i, 2) - 0.5) * 0.24; X += Math.cos(a) * xa * ra; Y += Math.sin(a) * xa * ra + (h.ten === 'pixel' ? 46 * p * p : 0); g = h.ten === 'tia' ? (a * 180) / Math.PI : (ngau(i, 5) - 0.5) * 320 * p; k = h.ten === 'sao' ? Math.sin(Math.min(1, p * 1.25) * Math.PI) * 1.1 : h.ten === 'tia' ? 1 - p * 0.5 : 1 - p * 0.35; }
+      this.ghi(e, 'transform', `translate(${n(X)} ${n(Y)}) rotate(${n(g)}) scale(${n(Math.max(0.01, k))})`); this.ghi(e, 'opacity', `${n(o)}`);
+    }
+  }
+  private veNguc(d: DongTac | null, t: number, song: number) {
+    const [ten, da] = d ? nguc(d, t) : (['dau', 9] as [TenNguc, number]); const g = this.o.hinhNguc[0]; if (ten !== this.ngucNay) { this.ngucNay = ten; g.innerHTML = NGUC[ten]; }
+    const k = loXo(da, 0.26, 0.4); this.ghi(g, 'transform', `translate(84 121.3) scale(${n(0.4 + 0.6 * k)} ${n(Math.max(0.05, k))}) translate(-84 -121.3)`);
+    if (ten === 'song') g.querySelectorAll('[data-song]').forEach((e, i) => { const cao = 3.4 + song * [7, 11, 14, 10, 6][i] * (0.55 + 0.45 * Math.sin(t * 17 + i * 1.9)); e.setAttribute('height', `${n(cao)}`); e.setAttribute('y', `${n(121.3 - cao / 2)}`); });
+    if (ten === 'cham') g.querySelectorAll('[data-cham]').forEach((e, i) => { const p = ((t * 1.25 - i * 0.18) % 1 + 1) % 1; const h = p < 0.4 ? Math.sin((p / 0.4) * Math.PI) : 0; e.setAttribute('cy', `${n(121.3 - h * 4)}`); e.setAttribute('opacity', `${n(0.45 + h * 0.55)}`); });
+  }
+  go() { this.svg.remove(); }
+}
+/** Cánh tay: cung mềm từ vai tới bàn tay, khuỷu gập ra ngoài và xuống dưới. Cùng công thức với dang.ts › canhTay. */
+function cungTay(b: 'T' | 'P', sx: number, sy: number, hx: number, hy: number, e: number): string {
+  const DAI = 37; const dx = hx - sx; const dy = hy - sy; const dai = Math.hypot(dx, dy) || 1; const cong = Math.max(2.5, dai < DAI ? Math.sqrt(DAI * DAI - dai * dai) * 0.62 : 2.5) * e; let nx = -dy / dai; let ny = dx / dai;
+  /* Khuỷu đổi bên thì đi qua số không, không lật đột ngột giữa chừng. */
+  const ngoai = (b === 'T' ? -1 : 1) * nx * 1.1 + ny * 0.8; const k = Math.max(-1, Math.min(1, ngoai * 3.2)); nx *= k; ny *= k; const c = (v: number) => Math.round(v * 10) / 10;
+  return `M${c(sx)} ${c(sy)} Q${c(sx + dx / 2 + nx * cong * 1.25)} ${c(sy + dy / 2 + ny * cong * 1.25)} ${c(hx)} ${c(hy)}`;
+}
+/** Miệng theo tiếng: `mo` mở to bao nhiêu, `tron` tròn môi (o, u), `be` bè ngang (i, e). Chỉ đè lên miệng, không đụng dáng. */
+export function nhepMieng(v: Float64Array, mo: number, tron = 0, be = 0): void {
+  const o = SO.mi0; const m = Math.max(0, Math.min(1, mo)); for (let i = 0; i < 10; i += 1) { let x = MIENG.m[i] + (MIENG.a[i] - MIENG.m[i]) * m; x += (MIENG.o[i] * (0.62 + 0.38 * m) - x) * tron * Math.min(1, m * 1.8); x += (MIENG.e[i] - x) * be * Math.min(1, m * 1.8); v[o + i] = x; } v[SO.hien] = 1 + 0.3 * m;
+}

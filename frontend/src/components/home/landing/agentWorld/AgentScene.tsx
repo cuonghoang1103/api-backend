@@ -4,12 +4,12 @@
  * Cảnh làng agent — phần nặng, chỉ tải khi người xem cuộn gần tới (xem AgentWorldLazy).
  *
  * ─── HIỆU NĂNG ──────────────────────────────────────────────────────────────
- * · MỘT vòng requestAnimationFrame duy nhất: đặt `transform` cho nhân vật + khinh khí cầu (chỉ GHI, không đọc
- *   layout) và vẽ dây nối + gói dữ liệu lên MỘT canvas. Không setState trong vòng lặp.
+ * · MỘT vòng hẹn giờ duy nhất, 45 ms một nhịp (không dùng requestAnimationFrame: nó bắt trình duyệt dựng khung 120 lần một giây): chỉ GHI, không đọc
+ *   layout; vẽ dây nối + gói dữ liệu lên MỘT canvas. Không setState trong vòng lặp.
  * · Mọi chuyển động còn lại là CSS transform/opacity (chạy trên compositor). Sao và bóng đèn gom thành vài
  *   NHÓM nhấp nháy lệch pha, thay vì hàng chục phần tử animate riêng.
  * · Cảnh tĩnh (đồi, mặt đất, dây cờ) vẽ một lần theo kích thước, chỉ vẽ lại khi đổi cỡ.
- * · Ra khỏi màn hình, hoặc trang đang cuộn ⇒ dừng vòng lặp + `data-paused` (CSS dừng mọi animation). Tab ẩn ⇒ rAF tự dừng.
+ * · Ra khỏi màn hình, hoặc trang đang cuộn ⇒ dừng vòng lặp + `data-paused` (CSS dừng mọi animation). Tab ẩn cũng vậy.
  * · `prefers-reduced-motion` (hoặc công tắc giảm chuyển động của web) ⇒ không chạy vòng lặp, nhân vật đứng
  *   yên ở chỗ của mình; bấm vào vẫn mở bong bóng như thường.
  */
@@ -17,9 +17,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AGENTS, WORLD_COPY, type AgentDef, type AgentKind } from './agents';
 import CuDan, { type TayCamCuDan } from './CuDan';
-import { chaoVaKhoe, coHinh, emoteRanh, troLang, xepCanh, type CanhLang } from './daoDien';
+import { chaoVaKhoe, coHinh, emoteRanh, troLang, xepCanh, xepNhan, type CanhLang } from './daoDien';
 import { LopDo } from '@/components/cuongmini/ban/CanhNhom';
 import { daiKichBan } from '@/components/cuongmini/dang';
+import { VACH, toiVach } from '@/components/cuongmini/kichBan';
+import { muonSan, traSan } from '@/components/cuongmini/dieuKhienRobot';
 import CodeBubble, { SNIPPETS_NARROW, SNIPPETS_WIDE, type CodeBubbleHandle } from './CodeBubble';
 import { BALLOON, BUSH, CABIN, FIRE_BASE, FLAME_A, FLAME_B, LAMP, MOON, PINE, Pix, SHED, SIGN, type PixelArt } from './pixel';
 
@@ -659,7 +661,10 @@ export default function AgentScene({ vi }: { vi: boolean }) {
           a.emoteUntil = 0;
           if (a.emote) a.emote.dataset.on = '0';
         }
-        if (a.banCanh) return;
+        if (a.banCanh) {
+          if (a.walking && a.seg) a.x = segX(a, now); // đang đi tới chỗ hẹn: nhãn tên và dây nối vẫn phải theo
+          return;
+        }
         if (now > a.chopLuc) {
           a.chopLuc = now + 2800 + Math.random() * 3600;
           a.cu?.chop();
@@ -741,16 +746,69 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       }
     };
 
-    let raf = 0;
+    /* Nhãn tên: hai bạn cùng hàng đi ngang nhau thì nhãn nép sang hai bên, chồng hẳn thì nhãn của bạn đứng sau ẩn đi. Đo bề ngang một lần, xét chừng năm lần mỗi giây, chỉ ghi khi đổi. */
+    const nhan = new Map<AgentKind, { el: HTMLElement; rong: number; lech: number }>();
+    let nhanAn = new Set<AgentKind>();
+    let xetNhan = 0;
+    const thuTu = visibleAgents.map((a) => a.id);
+    const capNhan = (now: number) => {
+      if (now < xetNhan) return;
+      xetNhan = now + 170;
+      if (!nhan.size) map.forEach((a, id) => { const el = a.el?.querySelector<HTMLElement>('.aw-name'); if (el) nhan.set(id, { el, rong: el.offsetWidth, lech: 0 }); });
+      const open = openRef.current;
+      const truoc = (id: AgentKind) => (open === id ? 200 : id === 'buddy' ? 100 : thuTu.indexOf(id)); // đúng thứ tự vẽ đè trong agentWorld.css
+      const { an, lech } = xepNhan(
+        Array.from(map.values()).filter((a) => nhan.has(a.def.id) && !(a.def.lane === 1 && open === a.def.id)).map((a) => ({ id: a.def.id, x: a.walking && a.seg ? segX(a, now + 130) : a.x /* người đang đi: xét chỗ sắp tới */, rong: nhan.get(a.def.id)!.rong, lane: a.def.lane, truoc: truoc(a.def.id) })),
+        nhanAn,
+      );
+      nhan.forEach((n, id) => {
+        if (an.has(id) !== nhanAn.has(id)) n.el.toggleAttribute('data-nhuong', an.has(id));
+        const l = lech.get(id) ?? n.lech;
+        if (Math.abs(l - n.lech) > 1 || (l === 0 && n.lech !== 0)) { n.lech = l; n.el.style.translate = l ? `${l}px 0` : ''; }
+      });
+      nhanAn = an;
+    };
+
+    /* Lửa và đèn cửa sổ nằm trong <svg>: hoạt hình CSS trên phần tử SVG không chạy được ở bộ ghép hình, chỉ một cái là cả trang phải dựng khung 120 lần một giây
+       (đo 24/12/2026). Đổi bằng tay, trong đúng nhịp của làng. */
+    const lua = Array.from(root.querySelectorAll<SVGElement>('.aw-flame'));
+    const den = Array.from(root.querySelectorAll<SVGElement>('.aw-c-win'));
+    let luaLuc = 0;
+    let denLuc = 0;
+    let luaK = 0;
+    const anhSang = (now: number) => {
+      if (now >= luaLuc) {
+        luaLuc = now + 250;
+        luaK ^= 1;
+        lua.forEach((e, i) => { e.style.opacity = i === luaK ? '1' : '0'; });
+      }
+      if (now >= denLuc && den.length) {
+        denLuc = now + 500 + Math.random() * 900;
+        const e = den[Math.floor(Math.random() * den.length)];
+        e.style.opacity = e.style.opacity === '0.72' ? '1' : '0.72';
+      }
+    };
+
+    /* Nhịp của cả làng: hẹn giờ theo vạch 45 ms, không dùng requestAnimationFrame. rAF bắt trình duyệt dựng khung 60 tới 120 lần một giây trong khi ở đây không có gì cần
+       nhanh thế: người đi và khinh khí cầu là hoạt ảnh của trình duyệt, dây nối và gõ mã 22 hình một giây là đủ, lúc có gói tin chạy trên dây thì 33. Vạch này chia hết nhịp 90 ms của robot (RobotKhop) nên vẽ chung khung. */
+    let hen = 0;
     let running = false;
-    let frame = 0;
-    const loop = (now: number) => {
+    /* Làng đang diễn trước mắt thì robot ở góc trang chỉ chớp mắt: trong làng đã có CuongMini rồi, hai con cùng bày trò vừa rối vừa tốn. Đi khỏi làng là trả sân. */
+    const san = {};
+    let coSan = false;
+    let hoiSan = 0;
+    const loop = () => {
+      const now = performance.now();
+      if (!coSan && now >= hoiSan) {
+        hoiSan = now + 1000;
+        coSan = muonSan(san);
+      }
       tick(now);
+      capNhan(now);
       codeRef.current?.tick(now);
-      // Canvas dây nối vẽ 30 khung/giây (nét đứt trôi chậm + gói dữ liệu — mắt không phân biệt được với 60),
-      // còn nhân vật vẫn di chuyển mượt 60 khung/giây.
-      if ((frame++ & 1) === 0) draw(now);
-      raf = requestAnimationFrame(loop);
+      anhSang(now);
+      draw(now);
+      hen = window.setTimeout(loop, toiVach(12, dispatch ? 30 : VACH));
     };
     // Khinh khí cầu: một animation compositor. Màn rộng chỉ lượn qua lại ở nửa phải (nửa trái là chữ);
     // màn hẹp bay ngang hẳn qua phía dưới chữ rồi vòng lại.
@@ -778,13 +836,15 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       root.removeAttribute('data-paused');
       map.forEach((a) => a.cu?.nghi(false));
       balloonAnim?.play();
-      raf = requestAnimationFrame(loop);
+      hen = window.setTimeout(loop, 16);
     };
     const stop = () => {
       running = false;
       thoiCanh(performance.now());
       map.forEach((a) => a.cu?.nghi(true));
-      cancelAnimationFrame(raf);
+      window.clearTimeout(hen);
+      if (coSan) traSan(san);
+      coSan = false;
       if (!root.hasAttribute('data-paused')) root.setAttribute('data-paused', '');
       balloonAnim?.pause();
     };
@@ -810,7 +870,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
        khung (đo 24/12/2026: 34 trong 45 khung chậm khi cuộn trang chủ là do làng). Ngừng tay 0,2 giây thì làng sống lại. */
     let trongMan = false;
     let henYen = 0;
-    const xet = () => (trongMan && !henYen ? start() : stop());
+    const xet = () => (trongMan && !henYen && !document.hidden ? start() : stop());
     const khiCuon = () => {
       window.clearTimeout(henYen);
       henYen = window.setTimeout(() => {
@@ -820,6 +880,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       if (running) stop();
     };
     window.addEventListener('scroll', khiCuon, { passive: true });
+    document.addEventListener('visibilitychange', xet);
     const io = new IntersectionObserver(
       ([e]) => {
         trongMan = e.isIntersecting;
@@ -831,6 +892,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
     io.observe(root);
     return () => {
       window.removeEventListener('scroll', khiCuon);
+      document.removeEventListener('visibilitychange', xet);
       window.clearTimeout(henYen);
       io.disconnect();
       mo.disconnect();
@@ -906,7 +968,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
           <svg className="aw-land" width={size.w} height={size.h} viewBox={`0 0 ${size.w} ${size.h}`} shapeRendering="crispEdges" aria-hidden>
             <path d={land.far} className="aw-c-hill-far" />
             {land.lights.map((p, i) => (
-              <rect key={i} x={p.x} y={p.y} width={L.px} height={L.px} className="aw-c-win aw-far-light" style={{ animationDelay: `${(i * 0.7).toFixed(1)}s` }} />
+              <rect key={i} x={p.x} y={p.y} width={L.px} height={L.px} className="aw-c-win aw-far-light" />
             ))}
             <path d={land.mid} className="aw-c-hill-mid" />
             <rect x="0" y={land.gTop} width={size.w} height={L.ground} className="aw-c-dirt" />
@@ -933,7 +995,8 @@ export default function AgentScene({ vi }: { vi: boolean }) {
             <span className="aw-hub-orbit">
               <span />
             </span>
-            <svg className="aw-hub-core" viewBox="0 0 40 40">
+            <span className="aw-hub-core">
+            <svg viewBox="0 0 40 40">
               <defs>
                 <radialGradient id="aw-hub-g" cx="40%" cy="35%" r="70%">
                   <stop offset="0%" stopColor="#ffffff" />
@@ -947,6 +1010,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
               <circle cx="25" cy="21" r="2.1" fill="#2a2640" />
               <path d="M17.6 26 Q20 28 22.4 26" stroke="#2a2640" strokeWidth="1.5" fill="none" strokeLinecap="round" />
             </svg>
+            </span>
           </div>
 
           {/* Đạo cụ */}

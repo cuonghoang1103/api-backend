@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Trang chủ — đứng ngắm làng tốn 14% luồng chính, nhãn tên đè nhau (LANGDEN2412)
+- **Triệu chứng:** đứng yên ở làng pixel, trình duyệt dựng khung 120 lần một giây dù cảnh chỉ nhích vài lần; hai bạn đi ngang nhau thì nhãn đọc thành "( Coder ni".
+- **Nguyên nhân:** hoạt hình CSS đặt trên phần tử trong `<svg>` (đèn cửa sổ, ngọn lửa, lõi trên trời) không chạy được ở bộ ghép hình; thêm vòng `requestAnimationFrame` và mỗi nhân vật một đồng hồ lệch nhau. Nhãn tên không ai xếp chỗ.
+- **Cách sửa:** `AgentScene.tsx` đổi lửa và đèn bằng tay trong một vòng hẹn giờ 45 ms; mọi nhịp của nhân vật là bội của vạch đó (`kichBan.ts`, `toiVach`). `daoDien.ts`, `xepNhan`: nhãn nép sang hai bên, chồng hẳn thì nhãn đứng sau ẩn.
+- **Ảnh hưởng:** ai dừng ở làng trên trang chủ. Sau khi sửa còn chừng 8%.
+- **Bài học:** chỉ một hoạt hình trên phần tử SVG là đủ kéo cả trang dựng khung liên tục; đếm số khung mỗi giây trước, rồi mới tối ưu từng khung.
+
 ### 24/12/2026 — Toàn web — cuộn thì tuyết rơi biến mất, dừng mới hiện lại (WEB-60)
 - **Triệu chứng:** ở / và /courses, vừa cuộn là các bông tuyết đang rơi mất hẳn.
 - **Nguyên nhân:** bản vá `802057899` giấu cả lớp bông khi cuộn, vì tấm vẽ kín màn chồng lên trang đang trượt bắt card đồ hoạ trộn lại cả màn ở mỗi khung.

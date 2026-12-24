@@ -31,5 +31,10 @@ export default {
     'py-4-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/04-huong-doi-tuong/04-06-lab-vong-doi-75636989.mp4' }, defaultVideoTrack: 'VI' },
     'py-5-1-exception': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-01-exception-3ea10fc3.mp4' }, defaultVideoTrack: 'VI' },
     'py-5-2-context-manager': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-02-context-manager-26d326e1.mp4' }, defaultVideoTrack: 'VI' },
+    'py-5-3-file-json': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-03-file-json-0fdd2f14.mp4' }, defaultVideoTrack: 'VI' },
+    'py-5-4-env-config': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-04-env-config-04ba36f1.mp4' }, defaultVideoTrack: 'VI' },
+    'py-5-5-logging': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-05-logging-a3d11c45.mp4' }, defaultVideoTrack: 'VI' },
+    'py-5-6-datetime-regex': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-06-datetime-regex-9319f517.mp4' }, defaultVideoTrack: 'VI' },
+    'py-5-7-csv-excel': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/05-loi-va-tep/05-07-csv-excel-aa7ba32d.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

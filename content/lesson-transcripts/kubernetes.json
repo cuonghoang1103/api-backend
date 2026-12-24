@@ -4082,7 +4082,7 @@
         {"t":1702.17,"vi":"Hẹn gặp bạn ở bài cuối chương, bài 11.4: tổng kết và diễn tập sự cố thực chiến trên cụm LabFlow."}
       ]
     },
-    "k8s-11-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-04-tong-ket-9b3a88e4.mp4","durationSec":1817.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d4179c7c82ffedb9","etag":"0ed5abbe5e93909f33d6db526d7c3f85","kichThuoc":119583487,"giay":1822,"noiDung":"aecc9ccb83aa0d29"},
+    "k8s-11-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/11-du-an-cuoi-khoa/11-04-tong-ket-723a5bcd.mp4","durationSec":1817.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d4179c7c82ffedb9","etag":"7df0b4b11422b3c7a3ca2e6c4948e7c8","kichThuoc":119516810,"giay":1822,"goc":1798103594000,"noiDung":"1f2a4596b28860ee"},
       "parts": [
         {"t":0,"den":108.68,"ten":"Ôn bài trước · hôm nay · Diễn tập sự cố là gì"},
         {"t":108.68,"den":250.71,"ten":"Bạn đang ở đâu trong cụm · Sân tập riêng và bốn luật an toàn"},
@@ -4346,7 +4346,7 @@
         {"t":1805.11,"vi":"Chặng tiếp theo là Chương 12 mở rộng: bài 12.1 về CRD và Operator, kèm lộ trình Kubernetes giúp bạn chọn hướng đi tiếp theo."}
       ]
     },
-    "k8s-12-1-crd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-01-crd-bbfedca1.mp4","durationSec":1649.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c80fcc7e132a02d4","etag":"5d82f052829baefb21ce44bfe3225231","kichThuoc":136423861,"giay":1655,"goc":1798018520000,"noiDung":"20a5f89540230dc3"},
+    "k8s-12-1-crd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-01-crd-bbfedca1.mp4","durationSec":1649.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c80fcc7e132a02d4","etag":"5d82f052829baefb21ce44bfe3225231","kichThuoc":136423861,"giay":1655,"noiDung":"20a5f89540230dc3"},
       "parts": [
         {"t":0,"den":133.43,"ten":"Ôn bài trước · hôm nay · Mẫu phiếu mới trong tủ hồ sơ"},
         {"t":133.43,"den":261.46,"ten":"ConfigMap nhận mọi thứ kể cả rác"},
@@ -4834,7 +4834,7 @@
         {"t":1718.86,"vi":"Bài sau, bài 12.3: Service mesh, khi nào lớp mạng cho dịch vụ thật sự đáng thêm vào cụm."}
       ]
     },
-    "k8s-12-3-service-mesh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-03-service-mesh-3b274fd2.mp4","durationSec":1508.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9a96b5279cae2dfd","etag":"1af17a005c24ac3ebe72037bfcb35121","kichThuoc":110004950,"giay":1514,"goc":1798018506000,"noiDung":"4f559d069545f879"},
+    "k8s-12-3-service-mesh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/12-mo-rong-kubernetes/12-03-service-mesh-3b274fd2.mp4","durationSec":1508.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9a96b5279cae2dfd","etag":"1af17a005c24ac3ebe72037bfcb35121","kichThuoc":110004950,"giay":1514,"noiDung":"4f559d069545f879"},
       "parts": [
         {"t":0,"den":121.5,"ten":"Ôn bài trước · hôm nay"},
         {"t":121.5,"den":197.5,"ten":"Sidecar hay ambient: proxy nằm ở đâu"},

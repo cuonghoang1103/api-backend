@@ -19,6 +19,11 @@
     "giay": 279,
     "day": ["wsl", "docker-desktop", "vscode"]
   },
+  "khoa/networking-for-developers": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/networking-for-developers-e367dacd.mp4",
+    "giay": 397,
+    "day": ["wsl", "docker-desktop", "curl", "wireshark", "packet-tracer"]
+  },
   "khoa/postgresql": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/postgresql-4ed5808e.mp4",
     "giay": 329,

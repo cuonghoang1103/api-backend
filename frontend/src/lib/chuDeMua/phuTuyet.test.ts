@@ -26,3 +26,7 @@ it('không CSS nào đặt :has() ở html, :root hoặc body: mỗi lần trang
   const goc = new URL('../../', import.meta.url).pathname; const xau: string[] = []; for (const f of readdirSync(goc, { recursive: true }) as string[]) if (f.endsWith('.css')) for (const m of readFileSync(goc + f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:^|[\s,{}()])(?:html|:root|body)[\w.\-]*\)?:has\(/g)) xau.push(`${f}: ${m[0].trim()}`); assert.deepEqual(xau, []);
   const css = readFileSync(new URL('../../app/ui-v2.css', import.meta.url), 'utf8') + readFileSync(new URL('../../app/globals.css', import.meta.url), 'utf8'); assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ''), /(html|:root)[^,{}]*:has\([^)]*\)\s*(::|\s\*|\s::)/);
 });
+it('đang cuộn thì cả lớp mùa đứng yên: bông rơi gỡ khỏi khung hình, xe tuần lộc dừng', () => {
+  const lop = readFileSync(new URL('../../components/chuDeMua/v2/LopMuaV2.tsx', import.meta.url), 'utf8'), css = readFileSync(new URL('../../components/chuDeMua/v2/muaV2.module.css', import.meta.url), 'utf8');
+  assert.match(lop, /setAttribute\('data-cuon', ''\)/); assert.match(lop, /removeAttribute\('data-cuon'\)/); assert.match(css, /\.goc\[data-cuon\] \.xe, \.goc\[data-cuon\] \.xeHinh \{ animation-play-state: paused; \}/);
+});

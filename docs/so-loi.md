@@ -8,7 +8,7 @@
 ### 24/12/2026 — Trang chủ — cuộn khựng ở máy yếu, có khung 324 ms (LANGCUON2412)
 - **Triệu chứng:** CPU chậm 4 lần, 7% số khung dài hơn 25 ms dù tắt tuyết và robot, một khung 324 ms ngay lúc bắt đầu cuộn.
 - **Nguyên nhân:** làng pixel (`agentWorld/AgentScene.tsx`) dựng cảnh chừng 600 phần tử đúng lúc người xem cuộn tới gần (150 tới 200 ms dàn trang), rồi lúc đi ngang thì nhân vật đi, gõ mã và hoạt hình bắt tính lại kiểu 300 tới 1.500 phần tử mỗi khung: 34 trong 45 khung chậm. Luật `body:has(...)`, `html:has(...)` làm mỗi lần tính lại lan ra cả trang. Lớp tuyết chuẩn bị thẻ lúc rảnh đọc và ghi xen nhau, 77 tới 123 ms một mạch (`dieuKhien.ts › chuanBi`).
-- **Cách sửa:** làng dựng khi trang yên, đứng im khi đang cuộn. Thay mọi `:has()` ở html, body bằng lớp do `useLopHtml` gắn; luật nhường chỗ dời từ CSS module về `ui-v2.css`. Tuyết đọc hết rồi mới ghi, mỗi lần rảnh dựng bốn đống.
+- **Cách sửa:** làng dựng khi trang yên, đứng im khi đang cuộn. Thay mọi `:has()` ở html, body bằng lớp do `useLopHtml` gắn; luật nhường chỗ dời từ CSS module về `ui-v2.css`. Tuyết đọc hết rồi mới ghi, mỗi lần rảnh dựng bốn đống. Thẻ trong danh sách dài dùng `common/LinkThe.tsx`: Next mặc định tải trước trang đích khi thẻ hiện ra, cuộn /courses một lượt là 60 yêu cầu. Xe tuần lộc dừng khi cuộn.
 - **Ảnh hưởng:** trang chủ; `:has()` ảnh hưởng mọi trang.
 - **Bài học:** cảnh dựng sẵn ngoài màn hình phải được đặt "đang nghỉ" ngay từ đầu. Bản vá đầu tiên quên điều đó: khung chậm giảm nhưng CPU tăng gấp đôi, chỉ thấy nhờ nhìn cả hai con số.
 

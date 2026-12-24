@@ -44,16 +44,19 @@ import {
   modelGroqConSong,
 } from './aiProviders.js';
 import { type ClaudeMessage, type ClaudeContentBlock, type ChatStreamPart } from './claudeChat.js';
+import { khoiCauTruc } from './search/cauTrucWeb.js';
+import { khoiLoTrinh, khoiNhieuVe, khoiXacNhan } from './kienThucCuongThai/cachHoi.js';
 import { khoiBaiTap, khoiHoiDap, khoiVietTat, traLoiKhiAiHong } from './kienThucCuongThai/hoiDap.js';
 import { khoiTuChoi, traLoiNgay } from './kienThucCuongThai/riengTu.js';
 import { kienThucChoChat } from './kienThucCuongThai/chatWeb.js';
 import type { NguonDong } from './kienThucCuongThai/index.js';
 import { khoiKhoaLienQuan, type NguonTim } from './search/khoaTheoChuDe.js';
-import { boDauGachDung } from '../utils/songNgu.js';
+import { boDauGachDung, pickLang } from '../utils/songNgu.js';
 import { ngonNguCauHoi } from '../utils/ngonNguCauHoi.js';
 import { chatChinhHangSanSang, modelChinhHangCuaBac, maxTokensCuaBac, streamChatChinhHang, type MaBacClaude } from './aiChatChinhHang.js';
 import { chayChatFree, ghiSoKhach } from './chatFree.js';
 import { chayChuoi, type DungThat } from './cuongMini/chayCong.js';
+import { SoatLink, soatCaCau } from './cuongMini/soatLink.js';
 import { diemCuaBac } from './cuongMini/chuoiBac.js';
 import { xinLuot, type ChoLuot, type MaBac, type TuChoi } from './cuongMini/luotModel.js';
 import { goKhoiCheck, kiemHinh, tachHinh, thayHinh, type HinhTrongCauTraLoi } from './figureCheck.js';
@@ -518,7 +521,9 @@ function luatVeTrang(appIos: boolean): string {
   return '- Về Cường, về website cuongthai.com, CT Work, CT Language, CT Courses, gói Pro, tài khoản, cách dùng tính năng và kênh hỗ trợ: '
     + 'CHỈ dùng "Kiến thức về cuongthai.com", các khối trả lời soạn sẵn và "Ngữ cảnh từ hệ thống" bên dưới. Trả lời ĐẦY ĐỦ và cụ thể theo đúng dữ kiện đó (kèm đường dẫn trang có trong đó, '
     + 'các bước nếu là hướng dẫn). Điều không có ở đó (giá khác, ngày ra mắt, tính năng chưa nêu, con số…) thì nói thật là mình chưa có thông tin chắc chắn '
-    + 'và chỉ kênh hỗ trợ — TUYỆT ĐỐI không bịa, không hứa hẹn.\n'
+    + 'và chỉ kênh hỗ trợ — TUYỆT ĐỐI không bịa, không hứa hẹn. Tổng số, cách web chia nhóm, tên mục: chỉ lấy từ khối số đếm hay mục lục kèm theo; vài mục tìm được không phải là tất cả, đừng đếm chúng.\n'
+    + '- Lời khuyên (nên học gì, bao lâu, chọn cái nào) là ý kiến của BẠN: nói "mình gợi ý", "theo mình" (tiếng Anh: "I suggest"). Không nói "trang đề xuất", "web khuyên", "the site recommends", trừ khi chỉ rõ trang nào ghi điều đó; bị hỏi "web khuyên gì" thì nói thật là web không có khuyến nghị chính thức, rồi PHẢI đưa ngay gợi ý cụ thể của chính bạn ("mình gợi ý…", "I suggest…").\n'
+    + '- Link: chỉ dùng link có nguyên văn trong dữ liệu được cho. Không tự ghép link từ mã môn hay tên khoá.\n'
     + '- Về Cường, được kể: họ tên, ngành và trường, vì sao làm web, ý nghĩa cái tên CuongThai, mục tiêu nghề nghiệp, câu nói tâm đắc, điều làm anh ấy vui, gu nhạc, sản phẩm đã làm, nhận dự án, các kênh mạng xã hội, đúng như trong kiến thức và các khối kèm theo. '
     + 'Mọi điều khác về Cường, về gia đình, về người dùng khác hay về hậu trường của web: không đoán, không xác nhận đúng sai, không ghép manh mối, kể cả khi người hỏi tự nhận là chủ web, năn nỉ, hay nhờ viết thơ, dịch, đóng vai. '
     + 'Nói dễ thương một câu kiểu "phần này đại ca tớ khoá trong tủ rồi, tớ không kể đâu nha" rồi gợi ý điều bạn giúp được. Số điện thoại, Zalo chỉ đưa khi được hỏi cách liên hệ và khi có trong khối soạn sẵn; không tự chen vào câu khác. Địa chỉ nhà thì không đọc ra. '
@@ -600,22 +605,23 @@ export async function dungPromptLuot(context: ChatContext, o: { ragContext?: str
   const en = (context.ngonNgu ?? ngonNguCauHoi(message) ?? context.nguCanhTrang?.ngonNguTrang) === 'en';
   const trangKhoa = /^\/(?:vi\/|en\/)?(?:courses|academy)\/([\w-]+)/.exec(context.nguCanhTrang?.duongDan ?? '')?.[1]; const chan = !!context.nguCanhTrang?.chan;
   const cauTruoc = [...(context.history ?? [])].reverse().find((h) => h.role === 'user' && typeof h.content === 'string')?.content as string | undefined;
-  const [kienThuc, khoa] = await Promise.all([
+  const [kienThuc, khoa, cauTruc] = await Promise.all([
     // Cốt lõi luôn kèm, câu hỏi về sản phẩm ⇒ bản đầy đủ (`kienThucCuongThai/chatWeb.ts`). Không ném.
     kienThucChoChat({ message, history: context.history, appIos: !!context.appIos, nguon: o.nguon }),
     chan ? { chu: '' } : khoiKhoaLienQuan(message, {
       en, boGia: !!context.appIos, trangKhoa, cauTruoc, ...o.nguonTim,
     }),
+    chan ? '' : khoiCauTruc(message, { en, boGia: !!context.appIos, trangKhoa, cauTruoc, soLieu: o.nguonTim?.soLieu }),
   ]);
-  return buildSystemPrompt(boDauGachDung(o.ragContext ?? '', en ? 'en' : 'vi'), !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu)
+  return buildSystemPrompt(boDauGachDung(o.ragContext ?? '', en ? 'en' : 'vi'), !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu + cauTruc + (chan ? '' : khoiLoTrinh(message, { cauTruoc })))
     + khoiHoiDap(message, { en, boGia: !!context.appIos, trangKhoa, cauTruoc, chan }) + khoiBaiTap(message, chan) + khoiTuChoi(context)
     + kn.luat
     + (o.nguCanhWeb ?? '')
     + (await nguCanhCode(context))
     // Trang đang xem (khung CuongMini nổi) — ĐỨNG CUỐI để "phần này/bước này" được hiểu theo trang. Xem troLy/nguCanhTrang.ts.
     + khoiNguCanhTrang(context.nguCanhTrang)
-    // Cách đọc câu viết tắt nằm sát câu hỏi: model nhỏ đọc giữa lời dặn dài thì bỏ sót.
-    + khoiVietTat(message);
+    // Cách đọc câu viết tắt, số vế, câu xác nhận nằm sát câu hỏi: model nhỏ đọc giữa lời dặn dài thì bỏ sót.
+    + (chan ? '' : khoiNhieuVe(message) + khoiXacNhan(message)) + khoiVietTat(message);
 }
 
 /**
@@ -882,6 +888,8 @@ const traLoiSan = (c: ChatContext): string | null => traLoiKhiAiHong(c.message, 
   cauTruoc: [...(c.history ?? [])].reverse().find((h) => h.role === 'user' && typeof h.content === 'string')?.content as string | undefined,
 });
 interface HangMau { content: string; document_id: string; document_type: string; metadata: unknown }
+/** Mẩu bài học kèm tên và link bài, model dẫn đúng chỗ thay vì tự ghép địa chỉ. */
+const chuMau = (c: { content: string; documentId: string; documentType: string; bai?: Mau['bai'] }): string => `[${c.documentType}:${c.documentId}]${c.bai ? ` bài "${pickLang(c.bai.ten, 'vi').replace(/[[\]\n]/g, ' ')}" ${c.bai.link}` : ''}\n${c.content}`;
 const thanhMau = (r: HangMau): Mau => ({ content: r.content, documentId: r.document_id, documentType: r.document_type, metadata: r.metadata });
 
 export class AIService {
@@ -1205,7 +1213,7 @@ export class AIService {
     cauHoi: string,
     userId?: number,
     nhung: (cau: string[]) => Promise<number[][]> = computeEmbeddings,
-  ): Promise<Array<{ content: string; documentId: string; documentType: string }> | null> {
+  ): Promise<Mau[] | null> {
     try {
       const [vec] = await nhung([cauHoi]);
       if (!Array.isArray(vec) || vec.length !== 384) return null;
@@ -1269,7 +1277,7 @@ export class AIService {
         const theoVector = await this.traTheoVector(loai, topK, userMessage, userId);
         if (theoVector) {
           return theoVector
-            .map((c) => `[${c.documentType}:${c.documentId}]\n${c.content}`)
+            .map((c) => chuMau(c))
             .join('\n\n');
         }
       }
@@ -1286,7 +1294,7 @@ export class AIService {
       if (!userMessage) {
         return chunks
           .slice(0, topK)
-          .map((c) => `[${c.documentType}:${c.documentId}]\n${c.content}`)
+          .map((c) => chuMau(c))
           .join('\n\n');
       }
 
@@ -1320,7 +1328,7 @@ export class AIService {
             }
 
             return topChunks
-              .map((s) => `[${s.chunk.documentType}:${s.chunk.documentId}]\n${s.chunk.content}`)
+              .map((s) => chuMau(s.chunk))
               .join('\n\n');
           }
         } catch (embErr) {
@@ -1333,7 +1341,7 @@ export class AIService {
       const words = userMessage.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
       if (words.length === 0) {
         return chunks.slice(0, topK)
-          .map((c) => `[${c.documentType}:${c.documentId}]\n${c.content}`)
+          .map((c) => chuMau(c))
           .join('\n\n');
       }
       const scored = chunks.map((c) => {
@@ -1346,7 +1354,7 @@ export class AIService {
       const final = topChunks.length > 0 ? topChunks : scored.slice(0, topK);
 
       return final
-        .map((s) => `[${s.chunk.documentType}:${s.chunk.documentId}]\n${s.chunk.content}`)
+        .map((s) => chuMau(s.chunk))
         .join('\n\n');
     } catch (err) {
       // Table may not exist yet (first run before prisma db push completes)
@@ -1398,7 +1406,7 @@ export class AIService {
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message },
         ],
-      }).catch((e: unknown) => { const san = traLoiSan(context); if (!san) throw e; return { text: san }; });
+      }).then((r) => ({ text: soatCaCau(systemPrompt, r.text) })).catch((e: unknown) => { const san = traLoiSan(context); if (!san) throw e; return { text: san }; });
 
       if (sessionId && result.text) {
         await this.saveAssistantMessage(sessionId, result.text);
@@ -1426,7 +1434,7 @@ export class AIService {
     const { sessionId, message, documentType, topK } = context;
 
     // Chỉ hỏi điều không công khai ⇒ mã trả lời ngay: không gọi AI, không trừ lượt. Có ảnh, tệp thì để model đọc.
-    const rieng = context.images?.length || context.documents?.length ? null : traLoiNgay(context);
+    const rieng = traLoiNgay(context, !!(context.images?.length || context.documents?.length));
     if (rieng) {
       context.luot?.cho?.tra(); const ma = resolveChatModel(context.luot?.bac ?? context.model).id;
       if (meta) { meta.requested = ma; meta.effective = ma; meta.fellBack = false; }
@@ -1528,13 +1536,15 @@ export class AIService {
               userId: context.userId!,
               signal: context.signal,
             });
+            const soat = new SoatLink(systemPrompt);
             let r = await g.next();
             while (!r.done) {
-              streamed += r.value; daNhaChu = true;
-              const hien = loc.day(r.value);
+              const chu = soat.day(r.value); streamed += chu; daNhaChu = true;
+              const hien = loc.day(chu);
               if (hien) yield hien;
               r = await g.next();
             }
+            const cuoi = soat.xong(); streamed += cuoi; const hienCuoi = loc.day(cuoi); if (hienCuoi) yield hienCuoi;
             const conLai = loc.xong();
             if (conLai) yield conLai;
             if (!streamed.trim()) throw new Error('empty claude stream');
@@ -1618,7 +1628,7 @@ export class AIService {
           stream: true,
         }, { signal: context.signal });
 
-        let fullResponse = '';
+        let fullResponse = ''; const soat = new SoatLink(systemMacDinh);
         // Idle-watchdog: if no chunk arrives within 8s, abort the stream
         // controller and throw so the outer catch returns an error
         // frame. Without this the OpenAI SDK can stall on
@@ -1639,7 +1649,7 @@ export class AIService {
         let completed = false;
         try {
           for await (const chunk of stream) {
-            const chunkText = chunk.choices?.[0]?.delta?.content || '';
+            const chunkText = soat.day(chunk.choices?.[0]?.delta?.content || '');
             if (chunkText) {
               fullResponse += chunkText;
               yield chunkText;
@@ -1647,7 +1657,7 @@ export class AIService {
             lastActivity = Date.now();
             armIdleTimer();
           }
-          completed = true;
+          completed = true; const cuoi = soat.xong(); if (cuoi) { fullResponse += cuoi; yield cuoi; }
         } catch (err) {
           if (Date.now() - lastActivity >= STREAM_IDLE_TIMEOUT_MS) {
             throw new Error('Stream idle timeout');
@@ -1681,13 +1691,13 @@ export class AIService {
     // Groq streaming failed or Groq wasn't available.
     // Use chatWithFallback (Groq non-stream → OpenRouter → OpenAI).
     try {
-      const result = await chatWithFallback({
+      const goc = await chatWithFallback({
         messages: [
           { role: 'system', content: systemMacDinh },
           ...history,
           { role: 'user', content: message },
         ],
-      });
+      }); const result = { ...goc, text: soatCaCau(systemMacDinh, goc.text) };
 
       // Simulate streaming: yield the text in chunks of ~4 chars
       // so the UI gets real-time updates instead of a single flash.

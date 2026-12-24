@@ -5934,3 +5934,25 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** chờ ghi hộp thư admin rồi mới trả lời khách; test tự tạo vai trò và không xoá thứ dùng chung; mỗi lượt chạy một IP riêng; giữ kết nối Redis cho tới khi đóng xong.
 - **Ảnh hưởng:** bước kiểm trước khi đẩy. Ở web thật: máy chủ tắt đúng lúc khách bấm chấp thuận thì có thể mất tin báo admin.
 - **Bài học:** test hỏng ngẫu nhiên thường có nhiều nguyên nhân chồng nhau, chạy lặp hàng chục lượt mới tách ra được. Dữ liệu dùng chung giữa các tệp test chạy song song thì chỉ tạo nếu thiếu, không xoá.
+
+## 24/12/2026 — CuongMini: đang thi tính giờ mà trạng thái khoá phụ thuộc model
+- **Triệu chứng:** trang báo đang thi tính giờ, model vẫn có lượt trả lời kiến thức nằm trong đề.
+- **Nguyên nhân:** việc giữ khoá chỉ nằm ở lời dặn (`hoiDap.ts › khoiBaiTap`), mà model nhỏ không phải lượt nào cũng theo.
+- **Cách sửa:** `riengTu.ts › khoaThi`: trang gửi `chan` thì mã trả lời ngay, không gọi AI; chỉ câu về cách dùng phòng thi, chào hỏi, tài khoản mới tới model. Trạng thái chỉ lấy từ trang, không lấy từ lời nhắn.
+- **Ảnh hưởng:** khung chat mở trong phòng thi tính giờ. Phòng "Ôn cùng CuongMini" không đổi.
+- **Bài học:** điều phải luôn đúng thì chặn bằng mã, lời dặn chỉ là lớp thứ hai.
+
+## 24/12/2026 — CuongMini tự ghép link, đếm nhầm, tự đoán cách web chia nhóm
+- **Triệu chứng:** link ghép từ mã môn dẫn tới trang không có; hỏi "có bao nhiêu bài", "chia thế nào", "chương 5 nói gì" thì chịu hoặc đoán.
+- **Nguyên nhân:** lời dặn chỉ có vài mục khớp nhất, không có số đếm, không có mục lục; đầu ra không có lớp soát link. Kiến thức soạn tay còn ghi Academy chỉ có một ngành.
+- **Cách sửa:** `search/cauTrucWeb.ts` (đếm trong CSDL, khối ngành, mục lục, môn theo mã và kỳ), `cuongMini/soatLink.ts` (link nội bộ phải có thật mới được ra, sinh từ `scripts/sinh-duong-web.ts`), `search/trieuChung.ts` (tìm bài theo triệu chứng), `kienThucCuongThai/loTrinh.ts`, `trangHoi.ts`.
+- **Ảnh hưởng:** khung chat và gia sư ở mọi bậc.
+- **Bài học:** không có dữ liệu thì model điền vào chỗ trống. Đưa số thật và danh sách thật vào, rồi soát lại ở đầu ra.
+
+## 24/12/2026 — Khung chat nhắc tới đề admin đã ẩn, và bỏ sót ~600 bài Code Lab mới nhất
+- **Triệu chứng:** đề đã ẩn ở trang quản trị không còn trong phòng thi nhưng vẫn có thể hiện trong gợi ý của CuongMini; bài Code Lab mới thêm thì không bao giờ được gợi ý.
+- **Nguyên nhân:** `khoaTheoChuDe.ts › docKhac` tự viết điều kiện riêng thay vì dùng `exam/deAn.ts › deHien`; phần Code Lab có `LIMIT 12000` trong khi web đã 12.664 bài, xếp theo mã tăng dần nên cắt đúng bài mới.
+- **Cách sửa:** dùng `deHien()`; nâng trần; `cauTrucWeb.db.test.ts` kiểm cả hai trên CSDL thật.
+- **Ảnh hưởng:** gợi ý trong khung chat. Nội dung đề không lộ, chỉ có tên và link.
+- **Bài học:** điều kiện "ai thấy gì" chỉ viết một chỗ rồi gọi lại; trần cứng thì phải có người canh khi dữ liệu lớn lên.
+

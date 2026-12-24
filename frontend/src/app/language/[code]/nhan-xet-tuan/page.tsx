@@ -6,6 +6,7 @@
  * nhận xét do model viết quanh các con số đó. Mở trang mà tuần đã khép gần nhất chưa có báo cáo ⇒ tự tạo một lần.
  * API: src/routes/ctlanguage.nhanXetTuan.routes.ts · app desktop dùng lại trang này (dinhTuyenWeb.ts).
  */
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -224,7 +225,7 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
       </section>
 
       <div className={s.msg}>
-        <span aria-hidden style={{ fontSize: 26 }}>🐻</span>
+        <CuongMiniRobot size={46} tinh />
         <div><div className={s.msgName}>{tx.cuongMiniNhan}</div><p className={s.lead} style={{ fontSize: 15 }}>{cauNhanXet(nx.loiNhan, nt)}</p></div>
       </div>
 

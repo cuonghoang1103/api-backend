@@ -11,10 +11,11 @@
  * NGỮ PHÁP (cài đặt "Ghép ngữ pháp", chế độ học + kiểm tra nhanh): 2–3 câu quiz của điểm ngữ pháp của bài (trường `nguPhap` của
  * lộ trình) — bài không kèm ⇒ điểm chưa luyện đầu tiên cùng cấp — rải trong hàng đợi (app `NguPhapPhienHTV`). Công khai,
  * tải sau khi phiên đã chạy (mạng chậm không chặn phiên).
- * Câu sai quay lại cuối phiên ở dạng khác (≤ 2 lần/từ). 5 tim, sai mất 1, đúng liền 5 câu hồi 1; hết tim ⇒ Gấu tặng 3 tim.
+ * Câu sai quay lại cuối phiên ở dạng khác (≤ 2 lần/từ). 5 tim, sai mất 1, đúng liền 5 câu hồi 1; hết tim ⇒ CuongMini tặng 3 tim.
  * Thẻ từ có "Nói theo" (chấm phát âm — `LuyenPhatAm.tsx`).
  * Phím: 1–4 chọn đáp án · Enter kiểm tra / tiếp tục · Esc thoát.
  */
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { BookOpenCheck, Check, Flame, Heart, Volume2, X } from 'lucide-react';
 import { GIONG_MAC_DINH, NutNghe, css as s, phat } from './chung';
@@ -347,7 +348,7 @@ export function PhienHoc({ nn, tenBai, baiId, tu, cheDo, dong, baiKe, daGap, ngu
             <div className={s.note} style={{ marginBottom: 8 }}>{tenCheDo} · {tenBai}</div>
             {hetTim ? (
               <div className={s.tongKet}>
-                <div style={{ fontSize: 54 }}>🐻</div>
+                <CuongMiniRobot size={96} mood="lo" />
                 <h2 className={s.h2}>{tx.hetTimRoi}</h2>
                 <p className={s.lede} style={{ margin: '10px auto 0' }}>{tx.tangTim}</p>
                 <button type="button" className={`${s.btn} ${s.btnLon}`} style={{ marginTop: 18 }} onClick={() => { setTim(3); setHetTim(false); sangKe(); }}>{tx.nhan3Tim}</button>

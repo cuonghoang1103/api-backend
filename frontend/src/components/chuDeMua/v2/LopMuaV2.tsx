@@ -71,7 +71,9 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   /** Người dùng đã ẩn CuongMini thì cũng không cho con chơi tuyết hiện ở chỗ khác. */
   const anRobot = usePreferencesStore((x) => x.hienTroLy) === false;
   /** Cảnh Năm mới đã có CuongMini đứng trong đó. */
-  const coSan = useNutNoiStore((x) => x.coSan);
+  const coSan = useNutNoiStore((x) => x.coSan || x.manDay > 0);
+  /** Màn chào hay cuộc gọi gia sư đang che kín trang: hạt rơi nằm trên mọi thứ nên sẽ đè lên chữ của nó, nghỉ hẳn. */
+  const nghi = useNutNoiStore((x) => x.manDay > 0);
   const muaVe: Mua = le === 'namMoi' ? 'dong' : mua;
 
   const duong = usePathname() || '/', duongRef = useRef(duong), may = useRef<AmMua | null>(null);
@@ -115,9 +117,9 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
   const datTieng = useNutNoiStore((x) => x.datTieng), doiAmRef = useRef(doiAm); doiAmRef.current = doiAm;
   useEffect(() => { if (!dong) return undefined; datTieng({ bat: am, doi: () => doiAmRef.current() }); return () => datTieng(null); }, [dong, am, datTieng]);
 
-  const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2;
+  const cheDo = dungYen ? 'yen' : giam || bac >= 2 ? 'cham' : 'chay', roi = !dungYen && bac < 2 && !nghi;
   return <>{dong && coNut && !coSan && !tinh && bac < 2 && mucMay === 'du' && <TroTrenNut duong={duong} />}{dong && !coNut && !coSan && !anRobot && <CuongMiniDong cho={cho} en={en} yen={tinh || bac >= 2} />}{createPortal(
-    <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
+    <div className={s.goc} hidden={nghi} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
       {dong && roi && <TuyetRoi toi={toi} cham={giam ? 2 : 1} />}
             {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setXe(0); }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
     </div>, document.body)}</>;

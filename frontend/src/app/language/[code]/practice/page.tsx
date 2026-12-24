@@ -21,7 +21,7 @@ import LessonPlayer from '@/components/language/practice/LessonPlayer';
 import { MascotRow, MascotScene } from '@/components/language/mascot/MascotScene';
 import { Mascot } from '@/components/language/mascot/mascot';
 import { useMotion } from '@/lib/motion';
-import { dailyMascot, mascotName } from '@/lib/mascotData';
+import { TEN_LINH_VAT } from '@/lib/mascotData';
 import { useChu, useTieng } from '@/app/language/chu/chung';
 import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
 import { CHU_LUYEN } from '@/app/language/chu/luyen';
@@ -79,20 +79,9 @@ const UNIT_THEMES = [
 
 /**
  * Today's coach — greets by progress: fresh day, mid-goal, or goal reached.
- *
- * The two moments worth celebrating get a specific mascot rather than whoever is
- * on rotation: finishing the daily goal brings out Sage (crown and star), and a
- * live streak brings out Zippy. Everything else is the rotating greeter, so the
- * special two stay special.
  */
 function PracticeGreeting({ dailyPct, streak }: { dailyPct: number; streak: number }) {
   const tx = useChu(CHU_LUYEN);
-  const nt = useTieng();
-  // Rotates daily so the cast takes turns greeting the learner. Resolved in an
-  // effect too: dailyMascot() reads the clock, and the server's day and the
-  // browser's day can differ — picking during SSR would hydrate-mismatch.
-  const [id, setId] = useState(() => dailyMascot());
-  useEffect(() => { setId(dailyMascot()); }, []);
 
   if (dailyPct >= 100) {
     return <MascotScene context="done" text={tx.vuaXong} size={64} className="mb-4" />;
@@ -101,12 +90,11 @@ function PracticeGreeting({ dailyPct, streak }: { dailyPct: number; streak: numb
     return <MascotScene context="streak" text={tx.chuoiChay(streak)} size={64} className="mb-4" />;
   }
 
-  const name = mascotName(id, nt);
   const text =
     dailyPct > 0
       ? tx.sapCham(dailyPct)
-      : tx.chaoLuyen(name);
-  return <MascotRow character={id} emotion="happy" text={text} size={64} className="mb-4" />;
+      : tx.chaoLuyen(TEN_LINH_VAT);
+  return <MascotRow emotion="happy" text={text} size={64} className="mb-4" />;
 }
 
 export default function PracticePage() {
@@ -352,7 +340,7 @@ export default function PracticePage() {
                                     className="pointer-events-none absolute top-1 hidden sm:block"
                                     style={offset > 0 ? { right: NODE + 18 } : { left: NODE + 18 }}
                                   >
-                                    <Mascot character="bip" emotion="happy" size={56} />
+                                    <Mascot emotion="happy" size={56} />
                                   </span>
                                 )}
 

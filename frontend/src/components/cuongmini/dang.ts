@@ -100,6 +100,16 @@ export const DANG = {
     d({ r: 5, hr: -2, q: 0.62, lx: 1, tT: [48, 133], tP: [134, 126], cT: [98, 145, 0], cP: [70, 145, 0], sau: 'P', mat: 'lim', mieng: 'cuoi' }),
     d({ y: -3, r: 5, hr: -1, q: 0.62, lx: 1, tT: [62, 134], tP: [116, 130], cT: [84, 145, 0], cP: [86, 138, 10], sau: 'P', mat: 'lim', mieng: 'cuoi' }),
   ],
+  /* Đứng nói chuyện (cuộc gọi gia sư, màn chào), nơi gọi tự nhép miệng qua `net`: 0 hai tay hờ trước bụng · 1 xoè tay phải · 2 xoè tay trái · 3 chỉ lên, nhấn ý */
+  noiChuyen: [
+    d({ hr: 1, tT: [66, 129], tP: [102, 129], eT: 1, eP: 1, mat: 'lim', mieng: 'nho' }), d({ r: 2, hr: 4, q: 0.14, lx: 1, tT: [60, 131], tP: [144, 112], eP: 0.8, mat: 'lim', mieng: 'nho' }),
+    d({ r: -2, hr: -4, q: -0.14, lx: -1, tT: [24, 112], tP: [108, 131], eT: 0.8, mat: 'lim', mieng: 'nho' }), d({ y: -2, r: 1, hr: -3, q: 0.08, tT: [58, 130], tP: [139, 92], eP: 0.7, mat: 'mo', mieng: 'nho' }),
+  ],
+  /* Lắng nghe người học nói: 0 nghiêng đầu, tay để sau tai · 1 nghe rõ, gật · 2 đổi bên, tay chắp */
+  langNghe: [
+    d({ x: 2, r: 3, hr: 7, q: 0.15, tP: [142, 88], eP: 0.8, mat: 'lim' }), d({ x: 2, y: 1, r: 4, hy: 3, hr: 8, q: 0.15, ly: 2, tP: [142, 90], eP: 0.8, mat: 'cuoi', mieng: 'cuoi' }),
+    d({ x: -1, r: -2, hr: -7, q: -0.12, tT: [70, 128], tP: [98, 128], eT: 1.1, eP: 1.1, mat: 'lim' }),
+  ],
   /* Quay lưng bước đi xa: 0 và 2 một chân nhấc 7 · 1 và 3 chạm đất, thân nhô 2 */
   vao: [
     d({ r: -2, tT: [40, 126], tP: [126, 133], cT: [70, 138, 0], cP: [98, 145, 0], lung: true, mat: 'nham' }), d({ y: -2, tT: [40, 130], tP: [128, 130], lung: true, mat: 'nham' }),

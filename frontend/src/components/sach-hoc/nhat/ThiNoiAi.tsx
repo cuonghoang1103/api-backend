@@ -8,6 +8,7 @@
  * model chấm thang 10): đúng/sai ngữ pháp & từ, câu đúng, câu nâng cao. Chưa đăng nhập vẫn tự luyện được bằng câu mẫu.
  * Điểm cao nhất mỗi câu lưu trên máy (localStorage) để thấy tiến bộ.
  */
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, Mic, Square, Keyboard, Send, Eye, EyeOff, ArrowRight, RotateCcw } from 'lucide-react';
 import api from '@/lib/api';
@@ -81,7 +82,7 @@ export default function ThiNoiAi({ b }: { b: Extract<Block, { t: 'thiNoiAi' }> }
   return (
     <section className={st.root} aria-label={b.title ?? cx.thiNoi}>
       <div className={st.head}>
-        <div className={st.title}>🤖🎤 {b.title ?? (b.kieu === 'tranh' ? cx.thiNoiTranh : cx.thiNoiMinh)}</div>
+        <div className={st.title}><CuongMiniRobot size={30} tinh className={st.mini} /> {b.title ?? (b.kieu === 'tranh' ? cx.thiNoiTranh : cx.thiNoiMinh)}</div>
         <div className={st.sub}>
           {b.kieu === 'tranh'
             ? cx.noiTranhMo

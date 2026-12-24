@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 24/12/2026 — Ngoại ngữ — màn chào mỗi ngày khó đọc: tuyết rơi đè lên chữ, câu Nhật tách "今日" và "も" (CHAOKHODOC2412)
+- **Triệu chứng:** ảnh chủ web chụp: hạt tuyết bay trên chữ, trang phía sau lộ mờ qua nền, dòng thứ hai bắt đầu bằng trợ từ も.
+- **Nguyên nhân:** lớp mùa vẽ trên `document.body` nên nằm trên hộp thoại đặt trong khung của khoá; nền chào chỉ đục 72 tới 86% cộng `backdrop-filter`; trình duyệt ngắt chữ Nhật ở bất kỳ ký tự nào.
+- **Cách sửa:** `useManDay()` (nutNoiStore): màn chào hay cuộc gọi mở thì hạt rơi, cảnh lễ, CuongMini ở góc và lời chào nhỏ đều nghỉ; nền 94%, bỏ lớp mờ; câu Nhật, Trung ghi sẵn ranh giới cụm (`chaoCau.ts`) và chỉ xuống dòng ở đó.
+- **Ảnh hưởng:** ba khoá ngoại ngữ, lần mở đầu tiên trong ngày.
+- **Bài học:** thứ vẽ phủ cả trang phải biết khi nào có hộp thoại che kín; chữ Nhật, Trung cỡ lớn phải tự chọn chỗ xuống dòng.
+
 ### 24/12/2026 — Code Lab — gợi ý hiện nguyên chữ `<code>` (GOIYMA2412)
 - **Triệu chứng:** khoảng 1.100 gợi ý ở tám bộ đề (Node.js, DSA, Python, PostgreSQL, RAG, FDE…) và 67 dòng ràng buộc in cả thẻ `<code>` ra màn hình.
 - **Nguyên nhân:** `ProblemCard.tsx` và `TrangBaiClient.tsx` in gợi ý như chữ thường, trong khi người soạn viết theo kiểu HTML như phần đề.

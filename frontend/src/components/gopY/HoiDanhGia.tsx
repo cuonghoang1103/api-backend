@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { X, Loader2, Send, CheckCircle2 } from 'lucide-react';
 import { gopYApi } from '@/lib/api';
 import { useLocale } from '@/hooks/useTranslation';
-import RobotAI from '@/components/academy/RobotAI';
+import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
 import { ChonSao } from './TrangGopY';
 import { hoanHoi, khongHoiNua } from './GacHoiDanhGia';
 
@@ -83,7 +83,7 @@ export default function HoiDanhGia({ trang, onDong }: { trang: string; onDong: (
           ) : (
             <>
               <div className="flex items-center gap-3">
-                <RobotAI size={44} className="shrink-0" />
+                <CuongMiniRobot size={48} choi={false} className="shrink-0" />
                 <div className="min-w-0">
                   <p className="font-semibold leading-snug text-[var(--text-primary)]">{vi ? 'Bạn thấy CuongThai thế nào?' : 'How is CuongThai for you?'}</p>
                   <p className="text-xs text-[var(--text-muted)]">{vi ? 'Mất 5 giây — giúp mình làm web tốt hơn.' : 'Takes 5 seconds — helps us improve.'}</p>

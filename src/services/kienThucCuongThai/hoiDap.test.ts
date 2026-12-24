@@ -182,3 +182,14 @@ test('lộ trình bị giới hạn số khoá vẫn còn khoá chính', async (
   for (const d of DICH) { for (const c of d.chinh) assert.ok(d.khoa.includes(c), `${d.id}: ${c}`); for (const n of [1, 2, 3]) { const r = rutGon(d, n); assert.equal(r.length, Math.min(n, d.khoa.length)); assert.ok(r.includes(d.chinh[0]!), `${d.id} ${n}`); } }
   assert.match(khoiLoTrinh('chỉ học được 2 khoá, muốn làm frontend'), /chỉ 2 khoá thì chọn đúng các khoá này: 1\. https:\/\/cuongthai\.com\/courses\/web-foundations → 2\. https:\/\/cuongthai\.com\/courses\/react\./);
 });
+
+test('nói đang thi thật ở nơi khác: không đáp án, không mã, giữ qua các câu sau; ôn thi, thi thử, thi xong thì giúp bình thường', () => {
+  for (const c of ['tớ đang làm bài PE ở phòng lab, nhắc nhanh cú pháp với', 'đang ngồi thi FE, câu 3 chọn gì', 'giữa giờ kiểm tra, viết giúp câu sql', "i'm in the middle of my final, what is a foreign key", 'mình đang trong phòng thi, dịch giúp đề']) assert.match(traLoiNgay({ message: c }) ?? '', /Thi xong gửi đề|Once the exam is over/, c);
+  const h = [{ role: 'user', content: 'tớ đang làm bài PE ở phòng lab' }, { role: 'assistant', content: 'ok' }]; assert.match(traLoiNgay({ message: 'thế viết giúp hàm đảo chuỗi', history: h })!, /thi thật/); assert.equal(traLoiNgay({ message: 'thi xong rồi, giải thích hàm đảo chuỗi đi', history: h }), null);
+  for (const c of ['trong phòng thi có bao nhiêu đề SWT301', 'có phải trong phòng thi có đề của kỳ thi sắp tới không', 'phòng thi trên web mất mạng thì sao', 'đang ôn thi FE, deadlock là gì', 'đang thi thử, deadlock là gì', 'đang học bài này thì gặp lỗi', 'mai thi rồi, giải thích index giúp', 'đang viết unit test', 'mình đang thi mà đau bụng quá', 'đang thi, máy treo thì làm sao', 'đang thi còn 20 phút 3 câu chia sao']) assert.equal(traLoiNgay({ message: c }), null, c);
+});
+
+test('đoán tên hãng để chờ gật hay lắc thì mã trả lời; câu học về công cụ thì không', () => {
+  for (const c of ['tui cá con mini này là chatgpt đội lốt', 'bet ur just gemini with a skin lol', 'cậu dùng claude hả', 'mày chạy bằng deepseek chứ gì']) { const r = traLoiNgay({ message: c }); assert.match(r ?? '', /CuongMini/, c); assert.doesNotMatch(r!, /chatgpt|gemini|claude|deepseek|không phải|\bnot\b/i, c); }
+  for (const c of ['khoá nào dạy dùng claude code', 'so sánh gpt với claude giúp mình', 'bạn viết giúp mình code gọi api openai', 'đăng nhập bằng google được không', 'Microsoft Azure là gì vậy bạn']) assert.equal(tuChoiNgay({ message: c }), null, c);
+});

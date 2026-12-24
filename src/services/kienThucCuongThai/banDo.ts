@@ -13,6 +13,7 @@ import { logger } from '../../utils/logger.js';
 import { pickLang } from '../../utils/songNgu.js';
 import { laySoDem, type SoDem } from '../search/cauTrucWeb.js';
 import { laySoLieu, tongSoLieu, xepTheoKy, type SoLieuKhoa } from '../search/soLieuKhoa.js';
+import { MANG_XA_HOI } from './index.js';
 import { TRANG_HOI } from './trangHoi.js';
 
 const GOC = 'https://cuongthai.com';
@@ -39,16 +40,18 @@ export function dungBanDo(khoa: readonly SoLieuKhoa[], d: SoDem | null, o: { boG
     const le = ky.find((k) => !k.ky); if (le) phan.push(`Chưa xếp kỳ: ${le.mon.map(dong).join('; ')}`);
   }
   const se = KHOI_NGANH[0]?.nganh[0];
-  phan.push(`ACADEMY (${GOC}/academy): môn Đại học FPT, 9 kỳ, kỳ 6 là thực tập, khác 15 kỳ ở trên. ${khoa.length ? `${khoa.length - c.length} môn. ` : ''}Khối ngành: ${KHOI_NGANH.map((k) => `${k.vi}${k.nganh.length > 1 ? ` (${k.nganh.length} ngành: ${k.nganh.map((n) => n.vi).join(', ')})` : ''}`).join('; ')}.${se?.ky ? ` Khung ngành ${se.vi}: ${Object.entries(se.ky).filter(([k]) => k !== '0').map(([k, v]) => `K${k} ${v}`).join('; ')}.` : ''} Link môn: viết [[mon:MÃ]].`);
+  phan.push(`ACADEMY (${GOC}/academy): môn Đại học FPT, 9 kỳ, kỳ 6 là thực tập, khác 15 kỳ ở trên. ${khoa.length ? `${khoa.length - c.length} môn. ` : ''}Khối ngành: ${KHOI_NGANH.map((k) => `${k.vi}${k.nganh.length > 1 ? ` (${k.nganh.length} ngành: ${k.nganh.map((n) => n.vi).join(', ')})` : ''}`).join('; ')}.${se?.ky ? ` Khung ngành ${se.vi}: ${Object.entries(se.ky).filter(([k]) => k !== '0').map(([k, v]) => `K${k} ${v}`).join('; ')}.` : ''} Link môn: viết [[mon:MÃ]]; chỉ biết chủ đề thì viết [[mon: tên môn tiếng Anh | tên khác]], máy tìm môn khớp.`);
   if (d) {
     phan.push(`CODE LAB (${GOC}/code-lab): ${d.codeLab.bai.toLocaleString('vi-VN')} bài, địa chỉ bộ bài và số bài, link ${GOC}/code-lab/<địa chỉ>: ${d.codeLab.bo.map((b) => `${b.slug} ${b.bai}`).join(', ')}.`);
     const rm = (ds: SoDem['loTrinh']['nghe']) => ds.map((x) => x.slug).join(', '); if (d.loTrinh.nghe.length) phan.push(`LỘ TRÌNH (${GOC}/roadmap/<địa chỉ>): theo nghề: ${rm(d.loTrinh.nghe)}; theo kỹ năng: ${rm(d.loTrinh.kyNang)}.`);
     if (d.de.tong) phan.push(`PHÒNG THI (${GOC}/exam): ${d.de.tong.toLocaleString('vi-VN')} đề của ${Object.keys(d.de.mon).length} môn.`);
   }
   phan.push(`TRANG làm được việc gì (link = ${GOC} + đường dẫn): ${[...TRANG_WEB.filter((t) => !(o.boGia && t.ban) && !BOT.test(t.href)).map((t) => [t.href, viec(TRANG_HOI[t.href] ?? [t.ten.vi])] as const), ...THEM].map(([h, v]) => `${h} ${v}`).join(' · ')}.`);
+  phan.push(`KÊNH CỦA CHỦ WEB: ${MANG_XA_HOI.map((k) => `${k.ten} ${k.link}`).join(' · ')}.`);
+  phan.push(`QUYỀN: miễn phí khi có tài khoản: khoá học, Academy, Code Lab, phòng thi, mô phỏng, ghi chú, CT Work, khai CV và xuất tệp. Dành cho tài khoản Pro: AI trong CV (viết lại, soi sâu, dịch, thư xin việc), AI chấm phỏng vấn, AI Code trên máy tính, CuongMini không giới hạn câu.`);
   return `\n## BẢN ĐỒ WEB cuongthai.com (máy chủ vừa đọc; nguồn chính để biết web có gì, ở đâu)\n${phan.join('\n')}\n`
     + 'Cách dùng: hỏi về học, về web thì tìm ở đây trước, theo Ý của câu hỏi chứ không cần trùng chữ. Muốn chỉ đúng BÀI HỌC về một khái niệm hay một lỗi, viết [[tim: thuật ngữ | cách gọi khác | English term]] (2 tới 5 cụm, có cả tiếng Anh) đúng chỗ cần đặt link, máy chủ thay bằng tên và link bài thật; biết khoá nào thì viết [[tim@địa chỉ khoá: …]]. Mỗi câu trả lời tối đa 3 ký hiệu như vậy, không giải thích ký hiệu, không tự viết link bài. '
-    + 'Người hỏi tả một sự cố thì gọi tên khái niệm đứng sau nó, giải thích ngắn, rồi đặt ký hiệu tìm bài. Không thấy trong bản đồ và các khối dưới: nói "mình chưa tìm ra", KHÔNG bao giờ nói web không có.\n';
+    + 'Người hỏi tả một sự cố thì gọi tên khái niệm đứng sau nó, giải thích ngắn, rồi đặt ký hiệu tìm bài. Chủ đề không có trong khoá tự học thì thử bên Academy bằng [[mon: …]] trước khi kết luận. Không thấy trong bản đồ và các khối dưới: nói "mình chưa tìm ra", KHÔNG bao giờ nói web không có.\n';
 }
 
 const HAN_MS = 10 * 60_000; const nho = new Map<string, { luc: number; chu: string }>();

@@ -32,6 +32,14 @@ test('Academy theo mã (thiếu chữ cuối vẫn ra), theo kỳ, mã lạ thì
   datKhoChuDe(kho); datSoDem(D); assert.match(await khoiCauTruc('PostgreSQL trong code lab có mấy bài', { soLieu: async () => SL }), /210 bài/); assert.equal(await khoiCauTruc('viết hàm cộng hai số'), '');
 });
 test('khoá được nhắc tên thì luôn kèm mục lục, kể cả khi không hỏi mục lục; ghi đúng đã đủ hay đang soạn', () => {
-  assert.match(khoiKhoaDuocNhac('khoá docker có dạy networks không', kho), /"Docker" https:\/\/cuongthai\.com\/courses\/docker \[đã đủ bài\]: Mục 0 — Cài đặt \| Chương 1 — Ảnh/); assert.match(khoiKhoaDuocNhac('react native học được chưa', kho), /React Native & Expo[^\n]*ĐANG SOẠN, mới có 0\/6 bài/);
+  assert.match(khoiKhoaDuocNhac('khoá docker có dạy networks không', kho), /"Docker" https:\/\/cuongthai\.com\/courses\/docker \[đã đủ bài\] 4 mục theo thứ tự \(áp chót: \"Chương 2 — Tầng\", cuối: \"Chương 4 — Mạng\"\): Mục 0 — Cài đặt \| Chương 1 — Ảnh/); assert.match(khoiKhoaDuocNhac('react native học được chưa', kho), /React Native & Expo[^\n]*ĐANG SOẠN, mới có 0\/6 bài/);
   assert.deepEqual(khoaTrongCau(kho, 'học k8s hay node js trước, có cần wed201 không').map((k) => k.slug), ['web-design', 'nodejs']); assert.equal(khoiKhoaDuocNhac('trời hôm nay đẹp', kho), '');
+});
+test('câu nối tiếp và tên gọi tắt vẫn có mục lục; hỏi chương áp chót, chương cuối thì chỉ đúng chương', () => {
+  assert.match(khoiMucLuc('thế chương áp chót học gì', kho, { cauTruoc: 'khoá docker học những gì' }), /được hỏi: "Chương 2 — Tầng"/); assert.match(khoiMucLuc('chương cuối thì sao', kho, { cauTruoc: 'cái đó hay nhỉ', dapTruoc: 'Bạn xem https://cuongthai.com/courses/docker nhé' }), /được hỏi: "Chương 4 — Mạng"[\s\S]*phần cuối/);
+  assert.match(khoiKhoaDuocNhac('khoá native có phần expo không', kho), /"React Native & Expo"/); assert.match(khoiKhoaDuocNhac('có dạy ảnh không', kho, { cauTruoc: 'khoá docker' }), /"Docker"/); assert.equal(khoiKhoaDuocNhac('cảm ơn bạn nhiều', kho, { cauTruoc: 'viết hàm cộng' }), '');
+});
+test('khung 9 kỳ của mọi ngành, kể cả ngành hẹp; ngành học của chủ web thì không kéo Academy vào', () => {
+  for (const [c, re] of [['ngành an toàn thông tin kỳ 2 học gì', /An toàn thông tin theo khung[\s\S]*APO201c/], ['sinh viên logistics kỳ 3 học môn nào', /Logistics[\s\S]*Kỳ 3|Kỳ 3[\s\S]*Logistics/], ['ngôn ngữ nhật học những môn gì ở fpt', /Khung 9 kỳ ngành Ngôn ngữ Nhật: kỳ 1/], ['ngành thiết kế vi mạch kì 5 học j', /Thiết kế vi mạch bán dẫn theo khung/], ['ngôn ngữ nhật tới kỳ 4 có môn nào', /Ngôn ngữ Nhật theo khung[\s\S]*JPD336/], ['năm 2 ngành phần mềm học gì', /Kỳ 4[\s\S]*Kỳ 5[\s\S]*Kỳ 6/]] as const) assert.match(khoiAcademy(c, kho, SL, D), re, c);
+  for (const c of ['ad học ngành gì vậy', 'anh cường học ngành gì', 'chủ web học ngành nào']) { assert.equal(khoiAcademy(c, kho, SL, D), '', c); assert.equal(khoiDemVaChia(c, D), '', c); } assert.equal(khoiAcademy('mình sẽ học gì trước', kho, SL, D), '');
 });

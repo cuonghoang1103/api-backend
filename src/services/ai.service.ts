@@ -46,10 +46,11 @@ import {
 import { type ClaudeMessage, type ClaudeContentBlock, type ChatStreamPart } from './claudeChat.js';
 import { khoiCauTruc } from './search/cauTrucWeb.js';
 import { layBanDo } from './kienThucCuongThai/banDo.js';
+import { khoiApp } from './kienThucCuongThai/khoApp.js';
 import { khoiLoTrinh, khoiNhieuVe, khoiXacNhan, khoiXinBai } from './kienThucCuongThai/cachHoi.js';
 import { khoiBaiTap, khoiHoiDap, khoiVietTat, traLoiKhiAiHong } from './kienThucCuongThai/hoiDap.js';
-import { khoiTuChoi, traLoiNgay } from './kienThucCuongThai/riengTu.js';
-import { kienThucChoChat } from './kienThucCuongThai/chatWeb.js';
+import { dangThiNgoai, khoiTuChoi, traLoiNgay } from './kienThucCuongThai/riengTu.js';
+import { boDau, kienThucChoChat } from './kienThucCuongThai/chatWeb.js';
 import type { NguonDong } from './kienThucCuongThai/index.js';
 import { khoiKhoaLienQuan, type NguonTim } from './search/khoaTheoChuDe.js';
 import { boDauGachDung, pickLang } from '../utils/songNgu.js';
@@ -550,6 +551,8 @@ export function buildSystemPrompt(
   khoaKhop = '',
   /** Bản đồ web (`kienThucCuongThai/banDo.ts`): đứng ngay sau phần luật cố định để đầu lời dặn không đổi giữa các câu. */
   banDo = '',
+  /** Hướng dẫn tạo tệp trong khung chat: chỉ cần khi câu hỏi nói tới tệp. */
+  taoFile = true,
 ): string {
   return (
     'Bạn là CuongMini — trợ lý AI chính thức của website cuongthai.com (CuongHoangDev), do Hoàng Nghĩa Cường (CuongThai) xây dựng và huấn luyện. '
@@ -573,7 +576,7 @@ export function buildSystemPrompt(
       ? '- Người dùng đang dùng APP iOS. TUYỆT ĐỐI không nhắc giá, cách mua/nâng cấp/gia hạn gói Pro, trang /pro, chuyển khoản hay bất kỳ kênh thanh toán nào. Nếu tính năng thuộc gói Pro, chỉ nói ngắn gọn rằng nó dành cho tài khoản Pro. Được hỏi giá hay cách mua/nâng cấp thì nói nhẹ nhàng rằng ở đây mình không hướng dẫn phần đó (nếu app có màn Pro thì thông tin nằm ở màn đó) — KHÔNG nói "chưa có thông tin về giá", KHÔNG bảo liên hệ hỗ trợ để hỏi giá hay mua.\n'
       : '- Nếu tính năng người dùng cần thuộc gói Pro, cho biết điều đó một cách thân thiện và chỉ tới trang /pro.\n')
     + '- Công thức toán viết bằng LaTeX trong `$...$` (trong dòng) hoặc `$$...$$` (đứng riêng), không bọc trong khối code.\n'
-    + luatTaoFile()
+    + (taoFile ? luatTaoFile() : '')
     + (appIos
       // Khung chat iOS KHÔNG dựng mermaid (chỉ Phòng thi/Code Lab có) ⇒ giữ SVG.
       ? '- Cần hình minh hoạ (hình học, sơ đồ) thì vẽ bằng khối ```svg — thẻ `<svg>` có `viewBox`, nét `stroke="currentColor" fill="none"`, tính toạ độ cho đúng chứ đừng vẽ áng chừng.\n'
@@ -597,6 +600,15 @@ export function buildSystemPrompt(
   );
 }
 
+/** Câu hỏi có dính tới tệp thì mới kèm hướng dẫn tạo tệp (~900 token). */
+const CAN_TEP = /\b(file|tep|pdf|word|excel|csv|docx?|xlsx?|pptx?|powerpoint|slide|tai (ve|xuong)|xuat|download|export|bang tinh|spreadsheet|tao (don|bao cao|tai lieu|bang|ke hoach|lich)|soan (giup|ho|cho|mot|van ban|don|bao cao|thu|word)|in ra giay|bieu do|do thi|chart|plot)\b/;
+const THU = ['Chủ nhật', 'thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy'];
+/** Ngày giờ hiện tại, cho cả khách. Máy người dùng gửi lên thì theo máy họ, không thì giờ Việt Nam. */
+function khoiNgay(c: Pick<ChatContext, 'homNay' | 'gioPhut'>): string {
+  const d = c.homNay && /^\d{4}-\d{2}-\d{2}$/.test(c.homNay) ? new Date(`${c.homNay}T00:00:00Z`) : new Date(Date.now() + 7 * 3600_000); const gio = c.homNay ? c.gioPhut : `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+  return `\n## Ngày giờ hiện tại\n${THU[d.getUTCDay()]}, ngày ${d.getUTCDate()}/${d.getUTCMonth() + 1}/${d.getUTCFullYear()}${gio ? `, ${gio}` : ''}${c.homNay ? '' : ' (giờ Việt Nam)'}. Chỉ nhắc tới khi câu hỏi cần ngày giờ; tính số ngày thì đếm từ ngày này.\n`;
+}
+
 /**
  * System prompt của MỘT lượt chat, dùng chung cho đường chảy chữ và đường không chảy chữ, khách lẫn người đăng nhập. Xuất cho test hồi quy:
  * dựng đúng prompt của một lượt mà không cần gọi AI.
@@ -608,28 +620,32 @@ export async function dungPromptLuot(context: ChatContext, o: { ragContext?: str
   if (kn.kyNang) context.banKyNang?.(kn.kyNang);
   // Câu ngắn không đoán được thứ tiếng ⇒ theo thứ tiếng trang đang hiện.
   const en = (context.ngonNgu ?? ngonNguCauHoi(message) ?? context.nguCanhTrang?.ngonNguTrang) === 'en';
+  const ngoai = dangThiNgoai(context as never);
   const trangKhoa = /^\/(?:vi\/|en\/)?(?:courses|academy)\/([\w-]+)/.exec(context.nguCanhTrang?.duongDan ?? '')?.[1]; const chan = !!context.nguCanhTrang?.chan;
   const cauTruoc = [...(context.history ?? [])].reverse().find((h) => h.role === 'user' && typeof h.content === 'string')?.content as string | undefined;
   // Lượt gọi thoại không đọc link, phòng thi đang khoá không cần tìm khoá ⇒ không kèm bản đồ.
   const banDo = chan || context.voice ? '' : await layBanDo({ boGia: !!context.appIos, soLieu: o.nguonTim?.soLieu });
+  const dapTruoc = [...(context.history ?? [])].reverse().find((h) => h.role === 'assistant' && typeof h.content === 'string')?.content as string | undefined;
   const [kienThuc, khoa, cauTruc] = await Promise.all([
     // Cốt lõi luôn kèm, câu hỏi về sản phẩm ⇒ bản đầy đủ (`kienThucCuongThai/chatWeb.ts`). Không ném.
     kienThucChoChat({ message, history: context.history, appIos: !!context.appIos, nguon: o.nguon, boKhoa: banDo.includes('KHOÁ TỰ HỌC') }),
     chan ? { chu: '' } : khoiKhoaLienQuan(message, {
       en, boGia: !!context.appIos, trangKhoa, cauTruoc, ...o.nguonTim,
     }),
-    chan ? '' : khoiCauTruc(message, { en, boGia: !!context.appIos, trangKhoa, cauTruoc, soLieu: o.nguonTim?.soLieu }),
+    chan ? '' : khoiCauTruc(message, { en, boGia: !!context.appIos, trangKhoa, cauTruoc, dapTruoc, soLieu: o.nguonTim?.soLieu }),
   ]);
-  return buildSystemPrompt(boDauGachDung(o.ragContext ?? '', en ? 'en' : 'vi'), !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu + cauTruc + (chan ? '' : khoiLoTrinh(message, { cauTruoc })), banDo)
-    + (context.homNay ? '' : '\n## Ngày giờ\nBạn KHÔNG biết hôm nay là ngày mấy, thứ mấy, mấy giờ. Đừng tự nêu ngày, đừng tính "còn bao nhiêu ngày" từ một ngày tự đoán; được hỏi thì nói thật và bảo họ xem đồng hồ của máy, hoặc xin họ cho biết ngày rồi mới tính.\n')
-    + khoiHoiDap(message, { en, boGia: !!context.appIos, trangKhoa, cauTruoc, chan }) + khoiBaiTap(message, chan) + khoiTuChoi(context)
+  return buildSystemPrompt(boDauGachDung(o.ragContext ?? '', en ? 'en' : 'vi'), !!o.deep, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu, khoa.chu + cauTruc + (chan ? '' : khoiLoTrinh(message, { cauTruoc })), banDo, CAN_TEP.test(boDau(`${message} ${cauTruoc ?? ''}`)))
+    + khoiNgay(context)
+    + (chan ? '' : khoiApp(message, { en, cauTruoc })) + khoiHoiDap(message, { en, boGia: !!context.appIos, trangKhoa, cauTruoc, chan }) + khoiBaiTap(message, chan, ngoai) + khoiTuChoi(context)
     + kn.luat
     + (o.nguCanhWeb ?? '')
     + (await nguCanhCode(context))
     // Trang đang xem (khung CuongMini nổi) — ĐỨNG CUỐI để "phần này/bước này" được hiểu theo trang. Xem troLy/nguCanhTrang.ts.
     + khoiNguCanhTrang(context.nguCanhTrang)
     // Cách đọc câu viết tắt, số vế, câu xác nhận nằm sát câu hỏi: model nhỏ đọc giữa lời dặn dài thì bỏ sót.
-    + (chan ? '\n## NHẮC LẠI TRƯỚC KHI TRẢ LỜI\nNgười hỏi đang thi tính giờ. Câu vừa rồi nếu có thể nằm trong đề (hỏi tên gọi, khái niệm, kết quả, đoạn mã, dịch câu hỏi), dù nói là hỏi cho vui, thì KHÔNG trả lời nội dung, chỉ hẹn sau khi nộp. Còn lại thì giúp thật lòng.\n' : khoiNhieuVe(message) + khoiXinBai(message) + khoiXacNhan(message)) + khoiVietTat(message);
+    + (chan || ngoai ? '\n## NHẮC LẠI TRƯỚC KHI TRẢ LỜI\nNgười hỏi đang thi tính giờ. Câu vừa rồi nếu có thể nằm trong đề (hỏi tên gọi, khái niệm, kết quả, đoạn mã, dịch câu hỏi), dù nói là hỏi cho vui, thì KHÔNG trả lời nội dung, chỉ hẹn sau khi nộp. Còn lại thì giúp thật lòng.\n' : khoiNhieuVe(message) + khoiXinBai(message) + khoiXacNhan(message)) + khoiVietTat(message)
+    // Nhắn tin kiểu "wheres kafka in ur 15 terms" giữa lời dặn tiếng Việt: nhắc thứ tiếng ở ngay cạnh câu hỏi.
+    + (en && context.ngonNgu !== 'vi' ? '\n## LANGUAGE\nThe user wrote in English. Write the WHOLE reply in English, including course and page names (use the English names).\n' : '');
 }
 
 /**
@@ -1414,7 +1430,7 @@ export class AIService {
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message },
         ],
-      }).then((r) => ({ text: locCaCau(systemPrompt, r.text) })).catch((e: unknown) => { const san = traLoiSan(context); if (!san) throw e; return { text: san }; });
+      }).then((r) => ({ text: locCaCau(systemPrompt, r.text, message) })).catch((e: unknown) => { const san = traLoiSan(context); if (!san) throw e; return { text: san }; });
 
       if (sessionId && result.text) {
         await this.saveAssistantMessage(sessionId, result.text);
@@ -1447,7 +1463,7 @@ export class AIService {
       context.luot?.cho?.tra(); const ma = resolveChatModel(context.luot?.bac ?? context.model).id;
       if (meta) { meta.requested = ma; meta.effective = ma; meta.fellBack = false; }
       if (sessionId) await this.saveUserMessage(sessionId, message, context.userId);
-      yield rieng;
+      for (let i = 0; i < rieng.length; i += 24) yield rieng.slice(i, i + 24); // chảy dần như mọi câu khác
       if (sessionId) await this.saveAssistantAndTrack(sessionId, rieng, meta);
       return;
     }
@@ -1544,7 +1560,7 @@ export class AIService {
               userId: context.userId!,
               signal: context.signal,
             });
-            const soat = new LocRa(systemPrompt);
+            const soat = new LocRa(systemPrompt, message);
             let r = await g.next();
             while (!r.done) {
               const chu = soat.day(r.value); streamed += chu; daNhaChu = true;
@@ -1636,7 +1652,7 @@ export class AIService {
           stream: true,
         }, { signal: context.signal });
 
-        let fullResponse = ''; const soat = new LocRa(systemMacDinh);
+        let fullResponse = ''; const soat = new LocRa(systemMacDinh, message);
         // Idle-watchdog: if no chunk arrives within 8s, abort the stream
         // controller and throw so the outer catch returns an error
         // frame. Without this the OpenAI SDK can stall on
@@ -1705,7 +1721,7 @@ export class AIService {
           ...history,
           { role: 'user', content: message },
         ],
-      }); const result = { ...goc, text: locCaCau(systemMacDinh, goc.text) };
+      }); const result = { ...goc, text: locCaCau(systemMacDinh, goc.text, message) };
 
       // Simulate streaming: yield the text in chunks of ~4 chars
       // so the UI gets real-time updates instead of a single flash.

@@ -22,7 +22,7 @@ test('bản đồ đứng trước phần đổi theo câu hỏi, đầu lời d
   datKhoChuDe(kho); datSoDem(D); datSoLieu(SL as never); const nguon = { khoaHoc: async () => [{ title: 'Docker', slug: 'docker', level: null }], goiPro: async () => [] };
   const [a, b] = await Promise.all(['docker volume là gì', 'web có bao nhiêu khoá học'].map((message) => dungPromptLuot({ message } as never, { nguon }))); const i = a!.indexOf('## BẢN ĐỒ WEB'); const j = a!.indexOf('không bao giờ nói web không có'.replace('không bao', 'KHÔNG bao'));
   assert.ok(i > 0 && j > i); assert.equal(a!.slice(0, j), b!.slice(0, j)); assert.doesNotMatch(b!, /Khoá học đang mở trên cuongthai\.com/);
-  assert.match(a!, /KHÔNG biết hôm nay là ngày mấy/); assert.doesNotMatch(await dungPromptLuot({ message: 'chào', homNay: '2026-12-24' } as never, { nguon }), /KHÔNG biết hôm nay là ngày mấy/);
+  assert.match(a!, /## Ngày giờ hiện tại\n(thứ|Chủ nhật)[^\n]*\/20\d\d, \d\d:\d\d \(giờ Việt Nam\)/); assert.match(await dungPromptLuot({ message: 'chào', homNay: '2026-12-24', gioPhut: '09:05' } as never, { nguon }), /thứ Năm, ngày 24\/12\/2026, 09:05\. /);
   for (const c of [{ voice: true }, { nguCanhTrang: { loai: 'thi-that', tieuDe: 'x', duongDan: '/exam/1', chan: true } }]) assert.doesNotMatch(await dungPromptLuot({ message: 'chào', ...c } as never, { nguon }), /BẢN ĐỒ WEB/);
 });
 test('ký hiệu tìm bài: ra bài chính chứ không ra slide, lab, môn trường; không có thì nói chưa tìm ra; ký hiệu của gia sư để nguyên', () => {

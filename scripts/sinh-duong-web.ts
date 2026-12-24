@@ -34,13 +34,13 @@ export function dungTepDuong(): string {
   const { tinh, dong } = duong();
   const khoi = CATALOG.map((f) => ({ vi: f.nameVi, en: f.name, nganh: f.majors.map((m) => ({
     vi: m.nameVi, en: m.name, ...(m.curriculumCode ? { ma: m.curriculumCode } : {}), hep: m.combos.map((c) => c.nameVi),
-    // Khối CNTT: khung chung của ngành. Khối khác: khung nằm ở từng ngành hẹp, lấy ngành hẹp đầu làm mẫu thì sai nên để trống.
-    ...(f.id === 'it' ? { ky: nganhHep(f.id, m.id, null) } : m.combos.length === 1 ? { ky: nganhHep(f.id, m.id, m.combos[0]!.id) } : {}),
+    // Khối CNTT: khung chung của ngành. Khối khác: khung nằm ở từng ngành hẹp.
+    ...(f.id === 'it' ? { ky: nganhHep(f.id, m.id, null) } : { khung: m.combos.map((c) => ({ ten: c.nameVi, ky: nganhHep(f.id, m.id, c.id) })) }),
   })) }));
   return '/* TỆP SINH TỰ ĐỘNG bằng `npx tsx scripts/sinh-duong-web.ts`. Đừng sửa tay. */\n'
     + `export const DUONG_TINH: readonly string[] = [\n${tinh.map((d) => `  ${JSON.stringify(d)},`).join('\n')}\n];\n`
     + `export const DUONG_DONG: readonly string[] = [\n${dong.map((d) => `  ${JSON.stringify(d)},`).join('\n')}\n];\n`
-    + 'export interface NganhHoc { vi: string; en: string; ma?: string; hep: string[]; ky?: Record<string, string> }\nexport interface KhoiNganh { vi: string; en: string; nganh: NganhHoc[] }\n'
+    + 'export interface NganhHoc { vi: string; en: string; ma?: string; hep: string[]; ky?: Record<string, string>; khung?: Array<{ ten: string; ky: Record<string, string> }> }\nexport interface KhoiNganh { vi: string; en: string; nganh: NganhHoc[] }\n'
     + `export const KHOI_NGANH: readonly KhoiNganh[] = [\n${khoi.map((k) => `  ${JSON.stringify(k)},`).join('\n')}\n];\n`;
 }
 

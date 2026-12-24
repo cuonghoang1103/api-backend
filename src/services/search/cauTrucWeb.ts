@@ -57,7 +57,9 @@ export const datSoDem = (d: SoDem | null): void => { bang = d ? { d, luc: Date.n
 
 // ─── Nhận diện (chữ đã bỏ dấu) ───────────────────────────────────────────────
 
-const chuan = (s: string) => boDauThuong(s.slice(0, 600)).replace(/[^\p{L}\p{N}+#.]+/gu, ' ').replace(/\s+/g, ' ').trim();
+const chuan = (s: string) => boDauThuong(s.slice(0, 600)).replace(/[^\p{L}\p{N}+#.]+/gu, ' ').replace(/\bki (?=\d|may|nao|dau|cuoi|thu|hoc)/g, 'ky ').replace(/\s+/g, ' ').trim();
+/** Câu hỏi về chủ web ("ad học ngành gì"): không phải hỏi cách Academy chia ngành. */
+const VE_CHU = /\b(cuong|chu (web|trang|cua)|dai ca|ad|admin|anh ay|anh chu|tac gia|nguoi (lam|tao)|owner|creator|founder|developer of|who (made|built))\b/;
 const DEM = /\b(bao nhieu|may (bai|cau|de|bo|khoa|lo trinh|mo phong|nhom|loai|mon|nganh|khoi|ky|cap)|co may|tong (so|cong)|so luong|how many|number of|total|count)\b/;
 const CHIA = /\b(chia|xep|sap|phan (loai|nhom)|nhom|danh muc|gom (nhung|may)|nhung (nhom|loai|khoi|nganh|bo|muc) (gi|nao)|(khoi )?nganh|chuyen nganh|to chuc|dat ten|(cap|muc) do|categor\w+|groups?|grouped|majors?|organi[sz]ed|divided|sections?)\b/;
 const VE = {
@@ -68,18 +70,28 @@ const so = (n: number) => n.toLocaleString('vi-VN');
 const LUAT = 'Tổng số, cách chia nhóm và tên nhóm: chỉ nói đúng như trên. Điều người hỏi muốn biết mà ở đây không có thì nói là bạn chưa có số liệu chắc chắn và đưa link trang để họ xem, KHÔNG tự đếm từ các mục tìm được, KHÔNG tự đặt ra nhóm, cấp độ hay tên gọi.\n';
 
 const dongNganh = (n: NganhHoc, en: boolean) => `${en ? n.en : n.vi}${n.hep.length ? ` (${en ? 'tracks' : 'ngành hẹp'}: ${n.hep.join(', ')})` : ''}`;
-/** Tên hay gọi ⇒ ngành. */
+/** Tên hay gọi ⇒ tên ngành hoặc ngành hẹp trong `KHOI_NGANH`. */
 const GOI_NGANH: ReadonlyArray<[RegExp, string]> = [
-  [/\b(ky thuat phan mem|ktpm|software engineering|nganh se|se)\b/, 'Software Engineering'], [/\b(an toan thong tin|attt|information assurance|nganh ia)\b/, 'Information Assurance'], [/\b(tri tue nhan tao|artificial intelligence|nganh ai)\b/, 'Artificial Intelligence'],
+  [/\b(ky thuat phan mem|ktpm|software engineering|(?:nganh|chuyen nganh|sv|sinh vien|dan|major) (?:se))\b/, 'Software Engineering'], [/\b(an toan thong tin|attt|an ninh mang|information assurance|cyber ?security|(?:nganh|chuyen nganh|sv|sinh vien|dan|major) (?:ia))\b/, 'Information Assurance'], [/\b(thiet ke do hoa|do hoa|my thuat so|digital art|(?:nganh|chuyen nganh|sv|sinh vien|dan|major) (?:gd)|graphic design)\b/, 'Digital Art'],
+  [/\b(he thong thong tin|information systems?)\b/, 'Information System'], [/\b(vi mach|ban dan|semiconductor|ic design)\b/, 'Integrated Circuit'], [/\b(o to|automotive)\b/, 'Automotive'], [/\b(robot\w*)\b/, 'Robotics'], [/\b(chuyen doi so|digital transformation)\b/, 'Digital Transformation'],
+  [/\bmarketing\b/, 'Marketing'], [/\b(logistics?|chuoi cung ung|supply chain)\b/, 'Logistics'], [/\b(kinh doanh quoc te|international business|(?:nganh|chuyen nganh|sv|sinh vien|dan|major) (?:ib))\b/, 'Kinh doanh quốc tế'], [/\b(khach san|hotel)\b/, 'Quản trị khách sạn'], [/\b(du lich|lu hanh|tourism)\b/, 'Du lịch'], [/\b(tai chinh|finance|fintech|ngan hang|banking)\b/, 'Tài chính'], [/\b(thuong mai dien tu|e ?commerce)\b/, 'Thương mại điện tử'],
+  [/\b(truyen thong da phuong tien|multimedia|(?:nganh|chuyen nganh|sv|sinh vien|dan|major) (?:mc))\b/, 'Truyền thông đa phương tiện'], [/\b(quan he cong chung|(?:nganh|chuyen nganh|sv|sinh vien|dan|major) (?:pr)|public relations)\b/, 'Quan hệ công chúng'], [/\b(ngon ngu anh|nganh anh|english (language|major))\b/, 'English Language'], [/\b(ngon ngu nhat|nganh nhat|japanese)\b/, 'Japanese Language'], [/\b(ngon ngu han|nganh han|korean)\b/, 'Korean Language'], [/\b(ngon ngu trung|nganh trung|chinese)\b/, 'Chinese Language'],
+  [/\b(khoa hoc may tinh|computer science|khmt|(?:nganh|chuyen nganh|sv|sinh vien|dan|major) (?:cs))\b/, 'Computer Science'], [/\b(quan tri kinh doanh|qtkd|business)\b/, 'Business Administration'], [/\b(truyen thong|communication)\b/, 'Communication Technology'],
 ];
-const timNganh = (t: string): NganhHoc | undefined => {
-  const ds = KHOI_NGANH.flatMap((k) => k.nganh); const g = GOI_NGANH.find(([re]) => re.test(t))?.[1];
-  return ds.find((n) => n.en === g) ?? ds.find((n) => { const v = chuan(n.vi); return t.includes(v) || t.includes(chuan(n.en)); });
-};
+interface Khung { ten: string; ky: Record<string, string>; khac?: string }
+/** Khung 9 kỳ của ngành (hoặc ngành hẹp) được nhắc. Ngành ngoài CNTT có khung riêng cho từng ngành hẹp. */
+export function khungCuaNganh(t: string, en = false): Khung | null {
+  const ds = KHOI_NGANH.flatMap((k) => k.nganh); const g = GOI_NGANH.filter(([re]) => re.test(t)).map(([, n]) => n); const so = (a: string, b: string) => chuan(a).includes(chuan(b));
+  const cua = (n: NganhHoc, h?: { ten: string; ky: Record<string, string> }): Khung | null => { const ky = h?.ky ?? n.ky ?? n.khung?.[0]?.ky; if (!ky) return null; const ten = en ? n.en : n.vi; const hep = h ?? (n.ky ? undefined : n.khung?.[0]); return { ten: hep && hep.ten !== ten ? `${ten}, ngành hẹp ${hep.ten}` : ten, ky, ...((n.khung?.length ?? 0) > 1 ? { khac: n.khung!.map((x) => x.ten).join(', ') } : {}) }; };
+  for (const n of ds) for (const h of n.khung ?? []) if (chuan(h.ten).length > 3 && t.includes(chuan(h.ten))) return cua(n, h);
+  for (const x of g) { for (const n of ds) if (so(n.en, x) || so(n.vi, x)) return cua(n); for (const n of ds) for (const h of n.khung ?? []) if (so(h.ten, x)) return cua(n, h); }
+  const n = ds.find((y) => t.includes(chuan(y.vi)) || t.includes(chuan(y.en))); return n ? cua(n) : null;
+}
 
 /** THUẦN: "bao nhiêu", "chia thế nào". */
 export function khoiDemVaChia(cau: string, d: SoDem | null, o: { en?: boolean } = {}): string {
   const t = chuan(cau); const hoiDem = DEM.test(t); const hoiChia = CHIA.test(t); if (!hoiDem && !hoiChia) return '';
+  const chu = VE_CHU.test(t) && !/\bacademy\b/.test(t);
   const en = !!o.en; const L = (s: string) => pickLang(s, en ? 'en' : 'vi'); const dong: string[] = []; let co = false;
   if (VE.codeLab.test(t)) {
     co = true; if (d) {
@@ -101,7 +113,7 @@ export function khoiDemVaChia(cau: string, d: SoDem | null, o: { en?: boolean } 
     co = true; const dem = new Map<string, number>(); for (const m of MO_PHONG) { const k = m.link.split('?')[0]!; dem.set(k, (dem.get(k) ?? 0) + 1); }
     dong.push(`- Mô phỏng chạy từng bước: ${MO_PHONG.length} cái, nằm ở ${[...dem].map(([k, n]) => `https://cuongthai.com${k} (${n})`).join(', ')}. Không có thông tin nào về cấp độ khó của mô phỏng.`);
   }
-  if (VE.academy.test(t) && (hoiChia || /\b(nganh|khoi|chuyen nganh|majors?)\b/.test(t))) {
+  if (chu) { /* ngành học của chủ web nằm ở phần kiến thức */ } else if ((KY.test(t) || NAM.test(t)) && khungCuaNganh(t)) { /* đã có khung kỳ của đúng ngành ở `khoiAcademy` */ } else if (VE.academy.test(t) && (hoiChia || /\b(nganh|khoi|chuyen nganh|majors?)\b/.test(t))) {
     co = true; dong.push(`- Academy (https://cuongthai.com/academy) theo chương trình Đại học FPT, chia ${KHOI_NGANH.length} khối ngành; mỗi khối có ngành, rồi ngành hẹp, rồi khung 9 kỳ (kỳ 6 là kỳ thực tập OJT):`);
     for (const k of KHOI_NGANH) dong.push(`  - ${en ? k.en : k.vi} (${k.nganh.length} ${en ? 'majors' : 'ngành'}): ${k.nganh.map((n) => dongNganh(n, en)).join('; ')}`);
   } else if (VE.academy.test(t) && /\bky\b|\bterms?\b|\bsemesters?\b/.test(t)) { co = true; dong.push('- Academy (https://cuongthai.com/academy) xếp môn theo 9 kỳ của Đại học FPT, kỳ 6 là kỳ thực tập (OJT). Đừng lẫn với 15 kỳ của trang Khoá học.'); }
@@ -113,13 +125,14 @@ const CHUNG = new Set('luyen tap practice cham that bai bo code lab va the and o
 // ─── Mục lục ─────────────────────────────────────────────────────────────────
 
 const SO_CHUONG = /\b(?:chuong|chapter|chap|section|phan|muc) (?:so |thu )?(\d{1,2})\b/;
-const HOI_MUC_LUC = /\b(muc luc|gom (nhung |may )?(chuong|phan|gi|noi dung)|co (nhung )?(chuong|phan) (gi|nao)|nhung (chuong|phan) (gi|nao)|(chuong|phan) (gi|nao)|day (nhung )?gi|hoc (nhung )?gi|hoc duoc gi|noi (ve )?(cai )?gi|noi dung (khoa|gi|ra sao|the nao)|syllabus|outline|table of contents|what chapters|which chapters|what does .{0,40}(cover|teach)|chuong (dau|cuoi|dau tien|cuoi cung)|(first|last) chapter|curriculum of)\b/;
+const HOI_MUC_LUC = /\b(muc luc|gom (nhung |may )?(chuong|phan|gi|noi dung)|co (nhung )?(chuong|phan) (gi|nao)|nhung (chuong|phan) (gi|nao)|(chuong|phan) (gi|nao)|day (nhung )?gi|hoc (nhung )?gi|hoc duoc gi|noi (ve )?(cai )?gi|noi dung (khoa|gi|ra sao|the nao)|syllabus|outline|table of contents|what chapters|which chapters|what does .{0,40}(cover|teach)|chuong (dau|cuoi|dau tien|cuoi cung|chot)|ap (chot|cuoi)|gan cuoi|(first|last) chapter|curriculum of)\b/;
+const AP_CHOT = /\b(ap (chot|cuoi)|gan cuoi|ke cuoi|second (to |from )?(the )?last|penultimate|next to last)\b/; const CUOI = /\b(chuong|bai|phan|muc) (cuoi|chot|sau cung|het)\b|\b(last|final) (chapter|section|lesson)\b/; const DAU_TIEN = /\b(chuong|bai|phan|muc) (dau( tien)?|mo dau)\b|\bfirst (chapter|section|lesson)\b/;
 const NAY = /\b(khoa|mon|bai) (nay|do|kia)\b|\bthis course\b/;
 const soCua = (ten: string): number | null => { const m = /\b(?:chuong|chapter|muc|section|phan|part|unit|bai|module)\s+(\d{1,2})\b/.exec(boDauThuong(ten)); return m ? Number(m[1]) : null; };
 const gon = (s: string, n = 140) => s.replace(/[[\]<>\n\r]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
 /** Khoá người hỏi nhắc tới: theo mã môn, theo tên (phải trúng trọn tên ngắn của khoá hoặc slug), rồi khoá của trang đang mở. */
-export function khoaDuocNhac(kho: KhoChuDe, cau: string, o: { trangKhoa?: string; cauTruoc?: string } = {}): Khoa[] {
+export function khoaDuocNhac(kho: KhoChuDe, cau: string, o: { trangKhoa?: string; cauTruoc?: string; dapTruoc?: string } = {}): Khoa[] {
   const ma = maMonTrong(cau); if (ma.length) return ma.flatMap((m) => kho.khoa.filter((k) => laMaMon(k, m)).slice(0, 2));
   const day = o.trangKhoa ? kho.khoa.find((k) => k.slug === o.trangKhoa) : undefined; if (day && NAY.test(chuan(cau))) return [day];
   const theo = (s: string) => {
@@ -129,6 +142,9 @@ export function khoaDuocNhac(kho: KhoChuDe, cau: string, o: { trangKhoa?: string
       .sort((a, b) => b.slug.length - a.slug.length);
     return (du.length ? du : ung).slice(0, 1);
   };
+  const chac = [...khoaTrongCau(kho, cau), ...khoaSauChu(kho, cau)].slice(0, 1); if (chac.length) return chac; if (day && NOI_TIEP.test(chuan(cau))) return [day];
+  // Câu nối tiếp: tên khoá nằm ở câu trước hoặc ở link câu trả lời trước, không đoán từ chữ lẻ của câu này.
+  const truoc = [...khoaTrongCau(kho, o.cauTruoc ?? ''), ...khoaSauChu(kho, o.cauTruoc ?? ''), ...khoaTuLink(kho, o.dapTruoc ?? '')].slice(0, 1); if (truoc.length && cau.split(/\s+/).length <= 14) return truoc;
   const ds = theo(cau); if (ds.length) return ds; if (day) return [day];
   return o.cauTruoc ? theo(o.cauTruoc) : [];
 }
@@ -149,25 +165,38 @@ export function khoaTrongCau(kho: KhoChuDe, cau: string, toiDa = 3): Khoa[] {
   return ra.sort((a, b) => b.d - a.d).slice(0, toiDa).map((x) => x.k);
 }
 /** THUẦN: mục lục gọn của khoá được nhắc tên, để trả lời được "khoá X có dạy Y không" dù câu không hỏi mục lục. */
-export function khoiKhoaDuocNhac(cau: string, kho: KhoChuDe, o: { en?: boolean; trangKhoa?: string } = {}): string {
-  const l = o.en ? 'en' : 'vi'; const day = o.trangKhoa ? kho.khoa.find((k) => k.slug === o.trangKhoa) : undefined; const ds = [...(day && NAY.test(chuan(cau)) ? [day] : []), ...khoaTrongCau(kho, cau)].filter((k, i, a) => k.mucLuc.length && a.indexOf(k) === i).slice(0, 3); if (!ds.length) return '';
+export function khoiKhoaDuocNhac(cau: string, kho: KhoChuDe, o: { en?: boolean; trangKhoa?: string; cauTruoc?: string; dapTruoc?: string } = {}): string {
+  const l = o.en ? 'en' : 'vi'; const day = o.trangKhoa ? kho.khoa.find((k) => k.slug === o.trangKhoa) : undefined; const t = chuan(cau); const noi = khoaTrongCau(kho, cau); const goi = noi.length ? [] : khoaSauChu(kho, cau);
+  // Câu nối tiếp ("thế chương áp chót học gì?"): khoá nằm ở câu trước, hoặc ở link trong câu trả lời trước.
+  const tiep = !noi.length && !goi.length && (NOI_TIEP.test(t) || cau.split(/\s+/).length <= 9) ? [...khoaTrongCau(kho, o.cauTruoc ?? ''), ...khoaSauChu(kho, o.cauTruoc ?? ''), ...khoaTuLink(kho, o.dapTruoc ?? '')].slice(0, 2) : [];
+  const ds = [...(day && (NAY.test(t) || (!noi.length && !goi.length && NOI_TIEP.test(t))) ? [day] : []), ...noi, ...goi, ...tiep].filter((k, i, a) => k.mucLuc.length && a.indexOf(k) === i).slice(0, 3); if (!ds.length) return '';
   const y = phanTichCauHoi(cau, BO_MUC_LUC).y; const ra = ds.map((k) => {
     const i = kho.khoa.indexOf(k); const con = y.filter((c) => !c.cach.some((x) => x.every((w) => k.tuTen.has(w)))); const bai = con.length ? kho.chiMuc.tim(con, 400).filter((r) => kho.tai[r.doc]!.khoa === i && kho.tai[r.doc]!.bai).slice(0, 4).map((r) => kho.tai[r.doc]!.bai!) : [];
-    return `- "${gon(pickLang(k.ten, l))}"${k.ma ? ` (${k.ma})` : ''} ${linkKhoa(k.slug)} [${k.dangSoan ? `ĐANG SOẠN, mới có ${k.soDaSoan}/${k.soBai} bài` : 'đã đủ bài'}]: ${k.mucLuc.slice(0, 40).map((c) => gon(pickLang(c.ten, l), 70)).join(' | ')}${bai.length ? `. Bài trong khoá có chữ của câu hỏi: ${bai.map((b) => `"${gon(pickLang(b.ten, l), 90)}" ${linkKhoa(k.slug)}/learn?lessonId=${b.id}`).join('; ')}` : ''}`;
+    return `- "${gon(pickLang(k.ten, l))}"${k.ma ? ` (${k.ma})` : ''} ${linkKhoa(k.slug)} [${k.dangSoan ? `ĐANG SOẠN, mới có ${k.soDaSoan}/${k.soBai} bài` : 'đã đủ bài'}] ${k.mucLuc.length} mục theo thứ tự (áp chót: "${gon(pickLang((k.mucLuc.at(-2) ?? k.mucLuc.at(-1)!).ten, l), 70)}", cuối: "${gon(pickLang(k.mucLuc.at(-1)!.ten, l), 70)}"): ${k.mucLuc.slice(0, 40).map((c) => gon(pickLang(c.ten, l), 70)).join(' | ')}${bai.length ? `. Bài trong khoá có chữ của câu hỏi: ${bai.map((b) => `"${gon(pickLang(b.ten, l), 90)}" ${linkKhoa(k.slug)}/learn?lessonId=${b.id}`).join('; ')}` : ''}`;
   });
   return `\n## Mục lục của khoá được nhắc tên\n${ra.join('\n')}\n"Khoá X có dạy Y không": đối chiếu Y (kể cả tên tiếng Anh, tên gọi khác) với mục lục trên. Có thì nói Có, nêu đúng chương hoặc bài; không thấy thì nói "mình chưa thấy phần này trong mục lục" rồi chỉ khoá khác hợp hơn trong bản đồ web. Khoá ghi ĐANG SOẠN thì vẫn trả lời theo mục lục và nói rõ là đang soạn; khoá ghi "đã đủ bài" thì đừng nói là đang soạn.\n`;
 }
+const NOI_TIEP = /\b(no|do|kia|ay|nay|the con|con|vay|tiep|sau do|chuong|bai|phan|muc|khoa|hoc xong|it|that|this|the (course|chapter|last|next|first)|chapters?|lessons?|then|and)\b/;
+/** "khoá email", "the kafka course": tên gọi tắt đứng cạnh chữ "khoá". */
+export function khoaSauChu(kho: KhoChuDe, cau: string): Khoa[] {
+  const t = chuan(cau); const m = /\b(?:khoa|mon) (?:hoc )?(?:ve |day )?((?:[\w+#.-]+ ?){1,4})/.exec(t)?.[1] ?? /\b((?:[\w+#.-]+ ){1,3})(?:course|class)\b/.exec(t)?.[1]; if (!m) return [];
+  const y = phanTichCauHoi(m, BO_MUC_LUC).y; if (!y.length) return []; const r = khoaTheoTen(kho, { y, hoiKhoa: true, hoiNghia: false, loai: [] }, { toiDa: 6 }).map((x) => kho.khoa.find((k) => k.slug === x.slug)!); const tu = r.filter((k) => !k.ma);
+  const chac = y.some((c) => c.cach.some((x) => x.every((w) => kho.chiMuc.idf(w) > Math.min(3, Math.log(kho.chiMuc.soDoc) * 0.5)))); return chac ? (tu.length ? tu : r).slice(0, 2) : [];
+}
+/** Khoá có link trong câu trả lời trước của CuongMini. */
+const khoaTuLink = (kho: KhoChuDe, s: string): Khoa[] => [...new Set([...s.matchAll(/\/courses\/([\w-]+)/g)].map((m) => m[1]!))].slice(0, 3).flatMap((x) => kho.khoa.find((k) => k.slug === x) ?? []);
 const TU_NOI = new Set('and va the for cho a of cua voi with to'.split(' ')); const BO_MUC_LUC = new Set('noi muc luc gom nhung chuong tiep theo sau ke roi toi phan dung duoc chua cai next comes come after chapter contents outline syllabus cover'.split(' '));
 
 /** THUẦN: chương được hỏi (và chương kế tiếp), hoặc cả mục lục. */
-export function khoiMucLuc(cau: string, kho: KhoChuDe, o: { en?: boolean; trangKhoa?: string; cauTruoc?: string } = {}): string {
+export function khoiMucLuc(cau: string, kho: KhoChuDe, o: { en?: boolean; trangKhoa?: string; cauTruoc?: string; dapTruoc?: string } = {}): string {
   const t = chuan(cau); const m = SO_CHUONG.exec(t); const hoi = HOI_MUC_LUC.test(t); if (!m && !hoi) return '';
   const ds = khoaDuocNhac(kho, cau, o).filter((k) => k.mucLuc.length).slice(0, 2); if (!ds.length) return '';
   const l = o.en ? 'en' : 'vi'; const ten = (s: string) => gon(pickLang(s, l)); const ra: string[] = [];
   for (const k of ds) {
     const ml = k.mucLuc; const bai = (i: number, n = 12) => ml[i]!.bai.slice(0, n).map((b) => gon(pickLang(b.ten, l), 90)).join(' · ') + (ml[i]!.bai.length > n ? ` … (${ml[i]!.bai.length} bài)` : '');
     ra.push(`Khoá "${ten(k.ten)}"${k.ma ? ` (${k.ma})` : ''} ${linkKhoa(k.slug)}: ${ml.length} mục, ${k.soBai} bài${k.dangSoan ? `. ĐANG SOẠN: mới có nội dung ở ${k.soDaSoan}/${k.soBai} bài, phần còn lại mới là khung; vẫn trả lời đúng mục lục dưới đây và nói rõ khoá đang soạn` : ''}.`);
-    const n = m ? Number(m[1]) : null; let i = n === null ? -1 : ml.findIndex((c) => soCua(c.ten) === n); if (i < 0 && n !== null && !ml.some((c) => soCua(c.ten) !== null)) i = n >= 1 && n <= ml.length ? n - 1 : -1;
+    const vt = AP_CHOT.test(t) ? ml.length - 2 : CUOI.test(t) ? ml.length - 1 : DAU_TIEN.test(t) ? Math.max(0, ml.findIndex((c) => soCua(c.ten) === 1)) : -1;
+    const n = m ? Number(m[1]) : null; let i = n === null ? -1 : ml.findIndex((c) => soCua(c.ten) === n); if (i < 0 && n !== null && !ml.some((c) => soCua(c.ten) !== null)) i = n >= 1 && n <= ml.length ? n - 1 : -1; if (i < 0 && n === null && vt >= 0) i = vt;
     if (i >= 0) {
       ra.push(`- Chương được hỏi: "${ten(ml[i]!.ten)}". Các bài: ${bai(i)}`, ml[i + 1] ? `- Chương KẾ TIẾP trong khoá: "${ten(ml[i + 1]!.ten)}". Các bài: ${bai(i + 1, 6)}` : '- Đây là phần cuối của khoá, không còn chương nào sau nó.');
       if (hoi && /\bmuc luc|nhung chuong|syllabus|outline/.test(t)) ra.push(`- Toàn bộ mục lục: ${ml.map((c) => ten(c.ten)).join(' | ')}`);
@@ -182,6 +211,7 @@ export function khoiMucLuc(cau: string, kho: KhoChuDe, o: { en?: boolean; trangK
 // ─── Academy theo mã môn, theo kỳ ────────────────────────────────────────────
 
 const KY = /\b(?:hoc ky|ky|term|semester|sem) (?:thu |so )?(\d{1,2})\b|\b(\d)(?:st|nd|rd|th) (?:term|semester)\b/;
+const NAM = /\b(?:nam|year) (?:thu )?(1|2|3|nhat|hai|ba|cuoi)\b/;
 const HOI_ACADEMY = /\b(academy|fptu?|o truong|nganh|mon (hoc )?(cua )?truong|dai hoc|subjects?)\b/;
 /** THUẦN. */
 export function khoiAcademy(cau: string, kho: KhoChuDe, soLieu: readonly SoLieuKhoa[], d: SoDem | null, o: { en?: boolean; boGia?: boolean } = {}): string {
@@ -194,22 +224,26 @@ export function khoiAcademy(cau: string, kho: KhoChuDe, soLieu: readonly SoLieuK
       ra.push(`- ${k.ma} "${gon(pickLang(k.ten, l))}": ${linkKhoa(k.slug)}${s ? ` · ${dongSoLieu(s, o)}` : ''}${k.moTa ? ` · ${gon(pickLang(k.moTa, l), 220)}` : ''}${de ? ` · phòng thi có ${Object.entries(de.loai).map(([a, n]) => `${n} đề ${a}`).join(', ')}` : ''}${bo ? ` · bài luyện: https://cuongthai.com/code-lab/${bo.slug} (${bo.bai} bài)` : ''}`);
     }
   }
-  const mk = KY.exec(t); const ky = mk ? Number(mk[1] ?? mk[2]) : null;
-  if (ky !== null && ky >= 1 && ky <= 9 && HOI_ACADEMY.test(t)) {
-    const nganh = timNganh(t) ?? KHOI_NGANH[0]!.nganh[0]!; const mon = soLieu.filter((x) => new RegExp(`(?:^|\\D)${ky}(?:\\D|$)`).test(x.hocKy ?? ''));
-    const ten = (ma: string) => { const k = theoMa(ma)[0]; return k ? `${k.ma} ${gon(pickLang(k.ten, l), 70)} ${linkKhoa(k.slug)}` : `${ma} (chưa có bài trên web)`; };
-    ra.push(`- Kỳ ${ky} của Academy${ky === 6 ? ' (kỳ thực tập OJT)' : ''}: ${mon.length} môn tính mọi ngành.${nganh.ky?.[ky] ? ` Riêng ngành ${en ? nganh.en : nganh.vi} theo khung chương trình: ${nganh.ky[ky]!.split(' ').map(ten).join('; ')}.` : ''}`);
-    if (!nganh.ky?.[ky] || mon.length <= 45) ra.push(`  Môn có trên web ở kỳ này: ${mon.slice(0, 60).map((x) => `${x.ma ?? ''} ${gon(pickLang(x.ten, l), 45)}`).join('; ')}${mon.length > 60 ? '; …' : ''}`);
-    ra.push(`  Nói rõ danh sách trên là của ngành ${en ? nganh.en : nganh.vi}; ngành khác xem https://cuongthai.com/academy/so-do-mon-hoc. Đây là kỳ của Academy (9 kỳ của trường), khác 15 kỳ của trang Khoá học.`);
-  }
+  const chu = VE_CHU.test(t) && !/\bacademy\b/.test(t); const mk = KY.exec(t); const nam = NAM.exec(t); const hoiNganh = !chu && /\b(nganh|chuyen nganh|hep|major|khoa|sinh vien|sv|hoc|mon|ky|nam|subjects?|courses?|study|terms?|semesters?|years?)\b/.test(t) ? khungCuaNganh(t, en) : null;
+  const ky = mk ? [Number(mk[1] ?? mk[2])] : nam ? (({ '1': [1, 2, 3], nhat: [1, 2, 3], '2': [4, 5, 6], hai: [4, 5, 6], '3': [7, 8, 9], ba: [7, 8, 9], cuoi: [7, 8, 9] } as Record<string, number[]>)[nam[1]!] ?? []) : [];
+  const theoTruong = !chu && (HOI_ACADEMY.test(t) || !!hoiNganh); const ten = (ma: string) => { const k = theoMa(ma)[0]; return k ? `${k.ma} ${gon(pickLang(k.ten, l), 60)} ${linkKhoa(k.slug)}` : ma; }; const ngan = (ma: string) => { const k = theoMa(ma)[0]; return k ? `${k.ma} ${gon(pickLang(k.ten, l), 45)}` : ma; };
+  if (theoTruong && ky.some((x) => x >= 1 && x <= 9)) {
+    const k0 = hoiNganh ?? khungCuaNganh('ky thuat phan mem', en)!;
+    for (const x of ky) {
+      const mon = soLieu.filter((y) => new RegExp(`(?:^|\\D)${x}(?:\\D|$)`).test(y.hocKy ?? '')); const cua = k0.ky[x];
+      ra.push(`- Kỳ ${x} của Academy${x === 6 ? ' (kỳ thực tập OJT)' : ''}: ${mon.length} môn tính mọi ngành.${cua ? ` Riêng ngành ${k0.ten} theo khung chương trình: ${cua.split(' ').map(ky.length > 1 ? ngan : ten).join('; ')}.` : ''}`);
+      if (ky.length === 1 && (!cua || mon.length <= 45)) ra.push(`  Môn có trên web ở kỳ này: ${mon.slice(0, 60).map((y) => `${y.ma ?? ''} ${gon(pickLang(y.ten, l), 45)}`).join('; ')}${mon.length > 60 ? '; …' : ''}`);
+    }
+    ra.push(`  Nói rõ danh sách trên là của ngành ${k0.ten}${k0.khac ? ` (các ngành hẹp khác cùng ngành: ${k0.khac})` : ''}; ngành khác xem https://cuongthai.com/academy/so-do-mon-hoc. Đây là kỳ của Academy (9 kỳ của trường), khác 15 kỳ của trang Khoá học.`);
+  } else if (theoTruong && hoiNganh && !/\b(thi|de|dap an)\b/.test(t)) ra.push(`- Khung 9 kỳ ngành ${hoiNganh.ten}: ${Object.entries(hoiNganh.ky).filter(([k]) => k !== '0').map(([k, v]) => `kỳ ${k}: ${v.split(' ').map(ngan).join(', ')}`).join(' | ')}.${hoiNganh.khac ? ` Các ngành hẹp khác: ${hoiNganh.khac}.` : ''} Xem đủ ở https://cuongthai.com/academy/so-do-mon-hoc.`);
   return ra.length ? `\n## Môn Academy khớp câu hỏi (máy chủ vừa đọc)\n${ra.join('\n')}\nTrả lời đúng thứ tiếng của người hỏi; link chép nguyên như trên, không tự ghép link từ mã môn.\n` : '';
 }
 
 export interface NguonCauTruc { soDem?: () => Promise<SoDem | null>; soLieu?: NguonTim['soLieu'] }
 /** Ghép mọi khối của tệp này cho một lượt hỏi. Không bao giờ ném. */
-export async function khoiCauTruc(cau: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string } & NguonCauTruc = {}): Promise<string> {
+export async function khoiCauTruc(cau: string, o: { en?: boolean; boGia?: boolean; trangKhoa?: string; cauTruoc?: string; dapTruoc?: string } & NguonCauTruc = {}): Promise<string> {
   try {
-    const t = chuan(cau); const canDem = DEM.test(t) || CHIA.test(t); const canMuc = SO_CHUONG.test(t) || HOI_MUC_LUC.test(t); const canMon = maMonTrong(cau).length > 0 || (KY.test(t) && HOI_ACADEMY.test(t));
+    const t = chuan(cau); const canDem = DEM.test(t) || CHIA.test(t); const canMuc = SO_CHUONG.test(t) || HOI_MUC_LUC.test(t); const canMon = maMonTrong(cau).length > 0 || ((KY.test(t) || NAM.test(t)) && HOI_ACADEMY.test(t)) || (!VE_CHU.test(t) && !!khungCuaNganh(t));
     const [d, kho, sl] = await Promise.all([canDem || canMon ? (o.soDem ?? laySoDem)() : null, layKhoChuDe(), canMon ? (o.soLieu ?? laySoLieu)() : []]);
     return khoiDemVaChia(cau, d, o) + (kho && canMon ? khoiAcademy(cau, kho, sl, d, o) : '') + (kho ? (canMuc && khoiMucLuc(cau, kho, o)) || khoiKhoaDuocNhac(cau, kho, o) : '');
   } catch (e) { logger.warn('cấu trúc web: bỏ qua', { error: e instanceof Error ? e.message : String(e) }); return ''; }

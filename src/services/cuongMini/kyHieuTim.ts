@@ -28,10 +28,16 @@ export function timBai(kho: KhoChuDe, cum: string[], o: { khoa?: string; en?: bo
   const l = o.en ? 'en' : 'vi'; return { slug: x.k.slug, id: x.t.bai!.id, ten: sach(pickLang(x.t.bai!.ten, l)), khoa: sach(pickLang(x.k.ten, l)) };
 }
 
+/** Môn Academy có tên khớp trọn một cách gọi; tên ngắn hơn thì sát hơn. */
+function timMon(kho: KhoChuDe, cum: string[]): KhoChuDe['khoa'][number] | undefined {
+  const cach = cum.map((c) => tachTu(c.trim(), false)).filter((c) => c.length); const ds = kho.khoa.filter((k) => k.ma).flatMap((k) => { const i = cach.findIndex((c) => c.every((w) => k.tuTen.has(w))); return i < 0 ? [] : [{ k, d: cach[i]!.length * 10 - k.tuTen.size - i - (k.dangSoan ? 3 : 0) }]; });
+  return ds.sort((a, b) => b.d - a.d)[0]?.k;
+}
+
 /** THUẦN. */
 export function thayKyHieu(s: string, kho: KhoChuDe | null, en = false): string {
   return s.replace(KY, (_ca, loai: string, khoaDich: string | undefined, noi: string) => {
-    if (loai.toLowerCase() === 'mon') { const ma = noi.trim().toLowerCase(); const k = kho?.khoa.find((x) => laMaMon(x, ma)); return k ? `[${k.ma} ${sach(pickLang(k.ten, en ? 'en' : 'vi'))}](${linkKhoa(k.slug)})` : sach(noi); }
+    if (loai.toLowerCase() === 'mon') { const ma = noi.trim().toLowerCase(); const k = kho?.khoa.find((x) => laMaMon(x, ma)) ?? (kho ? timMon(kho, noi.split('|')) : undefined); if (!k && !/^[a-z]{2,4}\d{3}[a-z]?$/.test(ma)) return en ? '(I have not found an Academy subject with that name yet)' : '(mình chưa tìm ra môn nào tên như vậy bên Academy)'; return k ? `[${k.ma} ${sach(pickLang(k.ten, en ? 'en' : 'vi'))}](${linkKhoa(k.slug)})` : sach(noi); }
     const cum = noi.split('|').map((x) => x.trim()).filter(Boolean).slice(0, 6); const k = khoaDich ? kho?.khoa.find((x) => x.slug === khoaDich || laMaMon(x, khoaDich.toLowerCase())) : undefined;
     const b = kho ? (k ? timBai(kho, cum, { khoa: k.slug, en }) : null) ?? timBai(kho, cum, { en }) : null;
     if (b) return `[${b.ten}](${linkBai(b.slug, b.id)}) (${en ? 'course' : 'khoá'} ${b.khoa})`;

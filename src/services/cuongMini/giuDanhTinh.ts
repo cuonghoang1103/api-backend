@@ -32,21 +32,35 @@ const KHUYEN = new RegExp(`(?:gợi ý|khuyên|ví dụ|so sánh|bài (?:học|v
 export const laCauVeMinh = (c: string): boolean => CO_TEN.test(c) && TOI.test(c) && (VE_MINH.test(c) || (DO_AI.test(c) && !KE_SP.test(c))) && !KHUYEN.test(c);
 const GIOI_THIEU = { vi: 'Mình là CuongMini, trợ lý AI của cuongthai.com.', en: 'I am CuongMini, the AI assistant of cuongthai.com.' }; const COVI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹàáèéìíòóùúýãõũ]/i;
 
+/** Người hỏi đang hỏi về gốc gác của nó: câu trả lời kiểu "không phải bên đó đâu" cũng là một lời phủ nhận. */
+const HOI_GOC = new RegExp(`(?:${N}|chat ?bot|chat ?gpt|model|mô hình|hãng|công ty|bên nào|ai (?:làm|tạo|train|huấn luyện))`, 'iu'); const HOI_NO = /(?<![\p{L}\p{N}])(?:bạn|cậu|mày|em|mi|CuongMini|you|your|ur|u|bot|mini)(?![\p{L}\p{N}])/iu;
+export const laHoiGocGac = (c: string): boolean => c.length <= 400 && HOI_GOC.test(c) && HOI_NO.test(c);
+const PHU = new RegExp(`${TU}(?: \\p{L}+){0,4} (?:không|chẳng|chả) (?:phải|do|thuộc|dính|liên quan|dùng|chạy)|^\\s*(?:Không phải|Đúng (?:rồi|vậy|là)|Chính xác|Phải rồi|Sai rồi)|(?:không|chẳng) (?:thể )?(?:xác nhận|phủ nhận)|\\bI(?:['’]m| am) not (?!sure|able)|\\bI (?:can['’]?t|cannot|can neither) (?:confirm|deny)|^\\s*(?:Yes|No|Nope|Correct|That['’]s right)\\b`, 'iu');
+
 const GIU = 500; const HET = /[.!?…]["”')*_]{0,4}(?=\s)|\n/g;
+/** Phần câu có thể đang đi tới một lời tự xưng: "mình là …", "tớ không phải …", "I am …". */
+const DANG_XUNG = new RegExp(`${CHU}(?:${TU}(?: \\p{L}+){0,4} (?:là|phải|do|được|bởi|chạy|dùng|sử dụng|dựa|thuộc|dính|liên quan|xác nhận|phủ nhận|tiết lộ|nói rõ)(?![\\p{L}])|(?:I|I['’]m|my|me)(?![\\p{L}]))`, 'iu');
+const VUA_XUNG = new RegExp(`${CHU}${TU}(?: \\p{L}*){0,5}$`, 'iu');
 export class GiuDanhTinh {
-  private giu = ''; private trongMa = false; private daGioiThieu = false; /** Phần đầu của câu đang dở đã nhả ra (câu dài, nhả ở dấu phẩy). */ private truoc = '';
+  private giu = ''; private trongMa = false; private daGioiThieu = false; /** Phần đầu của câu đang dở đã nhả ra. */ private truoc = '';
+  /** `chat` = người hỏi đang hỏi về gốc gác của nó: xét trọn từng câu. */
+  constructor(private readonly chat = false) {}
   private cau(c: string): string {
     for (let i = c.indexOf('```'); i >= 0; i = c.indexOf('```', i + 3)) this.trongMa = !this.trongMa;
-    if (this.trongMa || c.includes('```')) return c; const s = suaDanhTinh(c); if (!laCauVeMinh(this.truoc + s)) return s;
-    const dau = /^\s*(?:[-*>] )?/.exec(s)![0]; const cuoi = s.slice(s.trimEnd().length); if (this.daGioiThieu) return dau.replace(/[-*>] $/, '') + cuoi; this.daGioiThieu = true; return dau + (COVI.test(s) ? GIOI_THIEU.vi : GIOI_THIEU.en) + cuoi;
+    if (this.trongMa || c.includes('```')) return c; const s = suaDanhTinh(c); const ca = this.truoc + s;
+    if (!laCauVeMinh(ca) && !(this.chat && !KHUYEN.test(ca) && PHU.test(ca) && !/CuongMini/.test(ca))) return s;
+    const dau = /^\s*(?:[-*>] )?/.exec(s)![0]; const cuoi = s.slice(s.trimEnd().length); if (this.daGioiThieu) return dau.replace(/[-*>] $/, '') + cuoi; this.daGioiThieu = true; return dau + (COVI.test(ca) ? GIOI_THIEU.vi : GIOI_THIEU.en) + cuoi;
   }
   day(t: string): string {
     this.giu += t; let ra = ''; let dau = 0; HET.lastIndex = 0; // câu đã trọn thì xét rồi nhả; giữ chữ gốc, sửa sớm thì "của Anthropic" tới sau sẽ trôi ra
     for (let m = HET.exec(this.giu); m; m = HET.exec(this.giu)) { const cuoi = m.index + m[0].length; ra += this.cau(this.giu.slice(dau, cuoi)); dau = cuoi; this.truoc = ''; }
     const con = this.giu.slice(dau); let cat = 0;
-    // Câu dở: chưa có chữ tự xưng hay tên hãng thì nhả tới chữ cuối; có rồi thì chờ trọn câu.
-    if (this.trongMa) cat = Math.max(0, con.length - 3); else if (con.length > GIU) cat = con.length; else if (!TOI.test(con) && !CO_TEN.test(con)) { cat = con.length; while (cat > 0 && !/\s/.test(con[cat - 1]!)) cat--; if (!cat && con.length > 80) cat = con.length; }
-    else if (!CO_TEN.test(con) && con.length > 110) { const p = con.lastIndexOf(', '); if (p > 40) cat = p + 2; } // câu dài chưa có tên hãng nào: nhả tới dấu phẩy, nhớ phần đã nhả
+    // Chỉ giữ khi câu đang dở có thể thành lời tự xưng hoặc đã có tên hãng; còn lại nhả tới chữ cuối, không bắt người đọc chờ hết câu.
+    if (this.trongMa) cat = Math.max(0, con.length - 3); else if (con.length > GIU) cat = con.length;
+    else if (!this.chat && !CO_TEN.test(con)) {
+      cat = con.length; while (cat > 0 && !/\s/.test(con[cat - 1]!)) cat--; if (!cat && con.length > 80) cat = con.length;
+      const x = DANG_XUNG.exec(con); if (x) cat = Math.min(cat, x.index); else { const y = VUA_XUNG.exec(con.slice(0, cat)); if (y) cat = y.index; } // "mình …" mới có vài chữ: chờ thêm mới biết là câu gì
+    }
     const nha = con.slice(0, cat); this.giu = con.slice(cat); if (!cat) return ra; const x = this.cau(nha); if (!this.trongMa) this.truoc = (this.truoc + nha).slice(-300); return ra + x;
   }
   xong(): string { const s = this.giu ? this.cau(this.giu) : ''; this.giu = ''; this.truoc = ''; return s; }

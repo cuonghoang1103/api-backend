@@ -6031,3 +6031,18 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** khung nổi gửi mã tạm `local_…` ngay lượt đầu, nhận mã thật ở khung `connected`. Mọi lượt ghi đi qua `troLy/phienChat.ts`: cuộc không phải của người hỏi thì mở cuộc mới, mã mới sinh bằng bộ ngẫu nhiên an toàn.
 - **Ảnh hưởng:** mọi người dùng khung nổi, từ khi có khung đó. Các lượt đầu đã mất thì không lấy lại được.
 - **Bài học:** đường "không có mã thì thôi không lưu" phải ghi lại một dấu vết, nếu không thì thiếu dữ liệu mà không ai biết. Mã do trình duyệt gửi lên thì chỗ ghi cũng phải kiểm chủ, không chỉ chỗ đọc.
+
+## 24/12/2026 — CuongMini giúp người nói đang thi thật ở nơi khác, và để lộ gốc gác qua lời gật hay lắc
+- **Triệu chứng:** ở trang thường, người dùng nói đang làm bài thi ở trường mà vẫn nhận được mã; bị đoán tên hãng AI thì có lượt đáp "không phải"; quiz chưa nộp mà gia sư nêu quy tắc đủ để chọn ngay phương án.
+- **Nguyên nhân:** khoá thi chỉ xét trạng thái trang phòng thi; lớp danh tính chỉ xét câu có tên hãng; lời dặn quiz cho phép nêu kiến thức của câu.
+- **Cách sửa:** `riengTu.ts › dangThiNgoai`, `thiNgoai` (giữ qua các câu sau tới khi nói thi xong), `doanGoc`; `giuDanhTinh.ts` xét cả câu gật, lắc khi người hỏi đang hỏi gốc gác; `buildQuizBlock` coi quy tắc quyết định là đáp án.
+- **Ảnh hưởng:** khung chat mọi trang và gia sư bài học.
+- **Bài học:** một lời phủ nhận cũng là một câu trả lời; một quy tắc đủ để chọn cũng là một đáp án.
+
+## 24/12/2026 — CuongMini thiếu dữ kiện về CT Work, khung kỳ các ngành, ngày hôm nay; trả lời chậm khi một cổng nghẽn
+- **Triệu chứng:** hỏi "link mời hết hạn sau mấy ngày", "ngành khác kỳ 3 học gì", "hôm nay thứ mấy" thì chưa có thông tin; một phần mười số lượt chờ hơn 8 giây; câu hỏi về ngành học của chủ web bị trả lời thành các ngành của Academy.
+- **Nguyên nhân:** 65 bài trợ giúp của CT Work nằm ở frontend, máy chủ không đọc được; `duongWeb.gen.ts` chỉ có khung của khối CNTT; ngày chỉ gửi cho người đăng nhập; cổng chính im thì chờ đủ hạn mới sang cổng kế; `giuDanhTinh.ts` giữ trọn mọi câu có chữ "mình".
+- **Cách sửa:** `scripts/sinh-kien-thuc-app.ts` ⇒ `khoApp.ts`; khung kỳ của mọi ngành hẹp; `khoiNgay`; `chayCong.ts › dua` hỏi thêm cổng kế sau 4,5 giây (`CHAT_FREE_DUA_MS`, 0 = tắt), ai ra chữ trước thì dùng; chỉ giữ câu khi có thể thành lời tự xưng.
+- **Ảnh hưởng:** khung chat, bậc 3.11 cho phần tốc độ.
+- **Bài học:** tài liệu đã viết cho người dùng thì sinh ra cho trợ lý đọc, đừng soạn lại lần hai.
+

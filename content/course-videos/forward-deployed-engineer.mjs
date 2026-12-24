@@ -69,5 +69,10 @@ export default {
     'fde-8-6-giam-sat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/08-devops-o-cho-khach/08-06-giam-sat-94401c07.mp4' }, defaultVideoTrack: 'VI' },
     'fde-8-8-su-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/08-devops-o-cho-khach/08-08-su-co-5f369a37.mp4' }, defaultVideoTrack: 'VI' },
     'fde-9-1-demo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-01-demo-bb8c62bd.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-9-2-cap-nhat-tuan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-02-cap-nhat-016ec5b8.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-9-3-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-03-hai-phong-5ef150de.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-9-5-o-cho-khach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-05-ba-ngay-ff7f6f13.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-9-6-nguoi-khong-muon-doi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-06-khong-muon-82bcb021.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-9-7-lab-buoi-demo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-07-lab-demo-e87b72cd.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

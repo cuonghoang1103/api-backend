@@ -130,7 +130,7 @@ export class HinhDien {
   private veHat(t: number) {
     for (const { e, h, i } of this.hat) {
       const dai = h.dai ?? 0.9; const p = (t - h.t - ngau(i, 3) * 0.06) / dai; if (p <= 0 || p >= 1) { this.an(e, true); continue; } this.an(e, false); const ra = 1 - (1 - p) ** 2.6; const xa = (h.xa ?? 34) * (0.7 + 0.5 * ngau(i, 1)); let X = h.x; let Y = h.y; let g = 0; let k = 1; let o = p > 0.6 ? 1 - (p - 0.6) / 0.4 : 1;
-      if (h.ten === 'hoi') { X += Math.sin(p * 5 + i * 2) * 3 + (i - (h.so - 1) / 2) * 9; Y -= xa * p; o = Math.sin(p * Math.PI) * 0.85; k = 0.7 + p * 0.5; } else { const a = -Math.PI / 2 + ((i + 0.5) / h.so - 0.5) * (h.ten === 'tia' ? 1.9 : 2.9) + (ngau(i, 2) - 0.5) * 0.24; X += Math.cos(a) * xa * ra; Y += Math.sin(a) * xa * ra + (h.ten === 'pixel' ? 46 * p * p : 0); g = h.ten === 'tia' ? (a * 180) / Math.PI : (ngau(i, 5) - 0.5) * 320 * p; k = h.ten === 'sao' ? Math.sin(Math.min(1, p * 1.25) * Math.PI) * 1.1 : h.ten === 'tia' ? 1 - p * 0.5 : 1 - p * 0.35; }
+      if (h.ten === 'hoi') { X += Math.sin(p * 5 + i * 2) * 3 + (i - (h.so - 1) / 2) * 9; Y -= xa * p; o = Math.sin(p * Math.PI) * 0.85; k = 0.7 + p * 0.5; } else { const a = -Math.PI / 2 + ((i + 0.5) / h.so - 0.5) * (h.ten === 'tia' ? 1.9 : 2.9) + (ngau(i, 2) - 0.5) * 0.24; const tam = xa * (h.ten === 'tia' ? 0.6 + 0.4 * ra : ra); X += Math.cos(a) * tam; Y += Math.sin(a) * tam + (h.ten === 'pixel' ? 46 * p * p : 0); g = h.ten === 'tia' ? (a * 180) / Math.PI : (ngau(i, 5) - 0.5) * 320 * p; k = h.ten === 'sao' ? Math.sin(Math.min(1, p * 1.25) * Math.PI) * 1.1 : h.ten === 'tia' ? 1 - p * 0.5 : 1 - p * 0.35; }
       this.dat(e, this.D.dau(X, Y).xoay(g).gian(Math.max(0.01, k))); this.moE(e, o);
     }
   }

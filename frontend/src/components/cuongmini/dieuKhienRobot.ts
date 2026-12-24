@@ -8,9 +8,10 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { MAN_YEN, khopTienTo } from '../../lib/chuDeMua/logic';
 import { dangCuon, dungRobot, khiNgungCuon, laKhuya, themRobot, useGiacQuan } from './giacQuan';
 import { doMay, docMuc, ngheMuc } from './mucMay';
-import type { ViecRobot } from './hinhRobot';
+import { KICH_BAN, daiKichBan, type ViecRobot } from './dang';
 
-const DAI: Record<ViecRobot, number> = { vay: 2200, cacao: 4200, sach: 5200, taiNghe: 5200, tuyet: 3800, ngap: 2600, nhot: 1100, nhay: 1100, nhayMat: 1900, nhunNhay: 5200, chupAnh: 3800, bongBong: 5200, khuya: 5600, ngacNhien: 1500, doi: 3200, chong: 3200, coVu: 3200, ngai: 3200, ruHoc: 4800, toMo: 2600, bitMat: 2600, viet: 6000, ngu: 8000, giat: 700, dui: 1900 };
+/** Mỗi việc dài bằng đúng kịch bản của nó. */
+const DAI = Object.fromEntries(Object.entries(KICH_BAN).map(([k, ds]) => [k, daiKichBan(ds)])) as Record<ViecRobot, number>;
 export interface CanhQuanh { dong?: boolean; khuya?: boolean; nhac?: boolean; em?: boolean }
 /** Việc lúc rảnh, chọn ngẫu nhiên, không lặp lại việc vừa làm. Hứng tuyết chỉ có mùa đông; khuya thì buồn ngủ; đang có nhạc thì chủ yếu nhún nhảy; trang học và phòng ôn chỉ có trò êm. */
 export function chonViec(truoc: ViecRobot | null, { dong, khuya, nhac, em }: CanhQuanh, ngau = Math.random()): ViecRobot {
@@ -31,7 +32,7 @@ let troNgoai: TroNgoai | null = null; let luot = 0;
 /** Xen kẽ: một trò có cảnh, một việc nhỏ; các trò có cảnh đi lần lượt để trong một phút đầu ai cũng thấy đủ loại. */
 export const troKeTiep = (lan: number, ds: readonly string[]): string | null => (ds.length && lan % 2 === 0 ? ds[(lan / 2) % ds.length] : null);
 export const datTroNgoai = (x: TroNgoai | null) => { troNgoai = x; };
-/** Mắt lệch theo con trỏ, phần trăm bề ngang/cao của robot. Xa quá 520px thì nhìn thẳng. */
+/** Mắt lệch theo con trỏ, phần trăm bề ngang của robot. Xa quá 520px thì nhìn thẳng. */
 export function huongNhin(dx: number, dy: number): [number, number] {
   const d = Math.hypot(dx, dy); if (d < 1 || d > 520) return [0, 0]; const k = Math.min(1, d / 90);
   return [Math.round((dx / d) * 3 * k * 4) / 4, Math.round((dy / d) * 2.1 * k * 4) / 4];
@@ -44,8 +45,8 @@ const mat = new Set<HTMLElement>(); let raf = 0; let cx = 0; let cy = 0;
 const capNhat = () => {
   raf = 0;
   for (const el of mat) {
-    const n = el.querySelector<HTMLElement>('.cmr-nhin'); if (!n) continue; const b = el.getBoundingClientRect();
-    const dx = cx - (b.left + b.width / 2); const dy = cy - (b.top + b.height * 0.46); if (Math.hypot(dx, dy) < 150) dungRobot(); const [x, y] = huongNhin(dx, dy); const t = `translate(${x}%, ${y}%)`; if (n.style.transform !== t) n.style.transform = t;
+    const n = el.querySelector<SVGElement>('[data-nhin]'); if (!n) continue; const b = el.getBoundingClientRect();
+    const dx = cx - (b.left + b.width / 2); const dy = cy - (b.top + b.height * 0.46); if (Math.hypot(dx, dy) < 150) dungRobot(); const [x, y] = huongNhin(dx, dy); const t = giam() ? '' : `translate(${x * 1.7} ${y * 1.7})`; if (n.getAttribute('transform') !== t) n.setAttribute('transform', t);
   }
 };
 const chuot = (e: PointerEvent) => { if (e.pointerType === 'touch') return; cx = e.clientX; cy = e.clientY; if (!raf) raf = requestAnimationFrame(capNhat); };
@@ -105,5 +106,5 @@ export function useRobot({ bat, choi, chopMat, ranh }: { bat: boolean; choi: boo
   useEffect(() => () => window.clearTimeout(hen.current), []);
   /* Phản xạ với chuyện quanh trang, xếp theo thứ tự ưu tiên. `su` (được cảm ơn, làm đúng quiz) ngắt cả lúc đang nghĩ hoặc đang trả lời. */
   const phanXa: ViecRobot | null = gq.matKhau ? 'bitMat' : gq.giac !== 'thuc' ? gq.giac : gq.go ? 'toMo' : null;
-  return { ref, viec, nhay, liec, bam, su: gq.su, phanXa };
+  return { ref, viec, nhay, liec, bam, su: gq.su, phanXa, hien: hien || !bat };
 }

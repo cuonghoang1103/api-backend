@@ -9,14 +9,15 @@ import { createPortal } from 'react-dom';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import { datTroNgoai } from '@/components/cuongmini/dieuKhienRobot';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
+import { CHO_NGUOI } from './lichTro';
 import { TRO_NUT, buocNut, daiTro, gocVo, xNut, type TroNut } from './lichTroNut';
-import { BongTuyet, LuoiTruot, MatBang, NguoiTuyet, Vun } from './doVat';
+import { BongTuyet, MatBang, NguoiTuyet, Vun } from './doVat';
 import s from './troTrenNut.module.css';
 
 /** Quả cầu bay theo đường cong tới góc màn, vỡ thành mảng tuyết, trượt xuống rồi tan. Ba thẻ trong lớp riêng, tự dọn khi xong. */
 function nemCau(nut: Element) {
   const b = nut.getBoundingClientRect(); const w = window.innerWidth; const h = window.innerHeight; if (b.bottom < 0 || b.top > h) return;
-  const x0 = b.left + b.width * 0.3; const y0 = b.top + b.height * 0.3; const thanh = document.querySelector('.app-top-nav')?.getBoundingClientRect().bottom ?? 0; const [x1, y1] = gocVo(x0, y0, w, h, Math.max(0, thanh));
+  const tay = nut.querySelector('[data-tro-nut] [data-k="hP"]')?.getBoundingClientRect(); const x0 = tay ? tay.left + tay.width / 2 : b.left + b.width * 0.3; const y0 = tay ? tay.top + tay.height / 2 : b.top + b.height * 0.3; const thanh = document.querySelector('.app-top-nav')?.getBoundingClientRect().bottom ?? 0; const [x1, y1] = gocVo(x0, y0, w, h, Math.max(0, thanh));
   const lop = document.createElement('div'); lop.className = s.troi; lop.setAttribute('aria-hidden', 'true'); lop.dataset.lopMua = 'cau-tuyet';
   lop.innerHTML = `<span class="${s.ngang}"><span class="${s.doc}"><i class="${s.cau}"></i></span></span><span class="${s.vo}"><svg viewBox="0 0 80 80" width="80" height="80"><path d="M40 12c6 0 7 7 12 7s8-4 12 0-1 9 2 13 9 4 8 10-9 5-11 10 3 10-2 13-9-2-14 0-6 8-12 6-4-9-9-11-11 1-14-4 3-9 1-14-7-7-5-12 9-3 13-6 3-10 8-12 7 3 11 0z" fill="#fff" stroke="#bcd2f2" stroke-width="1.5"/><circle cx="12" cy="18" r="3" fill="#fff" stroke="#bcd2f2"/><circle cx="68" cy="14" r="2.4" fill="#fff" stroke="#bcd2f2"/><circle cx="70" cy="66" r="3.2" fill="#fff" stroke="#bcd2f2"/><circle cx="14" cy="64" r="2.4" fill="#fff" stroke="#bcd2f2"/></svg></span>`;
   const ngang = lop.children[0] as HTMLElement; const doc = ngang.children[0] as HTMLElement; const vo = lop.children[1] as HTMLElement; document.body.appendChild(lop);
@@ -24,7 +25,9 @@ function nemCau(nut: Element) {
   ngang.animate([{ transform: `translateX(${x0}px)` }, { transform: `translateX(${x1}px)` }], { ...o, easing: 'linear' });
   doc.animate([{ transform: `translateY(${y0}px)`, easing: 'cubic-bezier(.2,.6,.4,1)' }, { transform: `translateY(${dinh}px)`, offset: 0.45, easing: 'cubic-bezier(.6,0,.9,.6)' }, { transform: `translateY(${y1}px)` }], o);
   ngang.animate([{ opacity: 1 }, { opacity: 1, offset: 0.98 }, { opacity: 0 }], o);
-  vo.animate([{ opacity: 0, transform: `translate(${x1 - 40}px, ${y1 - 40}px) scale(.2)` }, { opacity: 1, transform: `translate(${x1 - 40}px, ${y1 - 40}px) scale(1)`, offset: 0.08 }, { opacity: 0.95, transform: `translate(${x1 - 40}px, ${y1 - 34}px) scale(1.02)`, offset: 0.55 }, { opacity: 0, transform: `translate(${x1 - 40}px, ${y1 - 14}px) scale(.96)` }], { duration: 2600, delay: T - 20, fill: 'both' }).onfinish = () => lop.remove();
+  /* Vỡ ra rồi nằm im, sau đó mới trượt và tan: đoạn nằm im không có hoạt hình nào chạy. */
+  const cho = `translate(${x1 - 40}px, ${y1 - 40}px)`; vo.animate([{ opacity: 0, transform: `${cho} scale(.2)` }, { opacity: 1, transform: `${cho} scale(1)` }], { duration: 200, delay: T - 20, fill: 'both', easing: 'ease-out' });
+  vo.animate([{ opacity: 1, transform: `${cho} scale(1)` }, { opacity: 0, transform: `translate(${x1 - 40}px, ${y1 - 18}px) scale(.97)` }], { duration: 650, delay: T + 1500, fill: 'forwards', easing: 'ease-in' }).onfinish = () => lop.remove();
   window.setTimeout(() => lop.remove(), T + 3400);
 }
 
@@ -48,10 +51,9 @@ export default function TroTrenNut({ duong }: { duong: string }) {
   return createPortal(
     <span className={s.canh} data-tro-nut={tro} aria-hidden="true">
       {tro === 'truot' && <span className={s.bang}><MatBang /></span>}
-      {tro === 'tuyet' && <span className={s.nguoi} data-an={b.muc === undefined || undefined}><NguoiTuyet muc={b.muc ?? 5} /></span>}
-      <span className={s.robot} style={{ transform: `translate(${xNut(tro, b.x)}px, 0px) rotate(${b.nghieng ?? 0}deg)`, transitionDuration: `${b.truot ?? 180}ms` }}>
-        <span className={s.lat} style={b.lat ? { transform: 'scaleX(-1)' } : undefined}><CuongMiniRobot size={52} dang={b.dang} khung={b.khung} mu /></span>
-        {tro === 'truot' && <span className={s.luoi}><LuoiTruot mot={b.khung === 1} /></span>}
+      {tro === 'tuyet' && <span className={s.nguoi} data-an={b.muc === undefined || undefined} style={{ transform: `translateX(${xNut(tro, b.c ?? CHO_NGUOI.c) - 23}px) scale(${b.k ?? CHO_NGUOI.k})`, transitionDuration: `${b.truot ?? 180}ms` }}><NguoiTuyet muc={b.muc ?? 5} /></span>}
+      <span className={s.robot} style={{ transform: `translate(${xNut(tro, b.x)}px, 0px)`, transitionDuration: `${b.truot ?? 180}ms` }}>
+        <span className={s.lat} style={b.lat ? { transform: 'scaleX(-1)' } : undefined}><CuongMiniRobot size={52} dang={b.dang} khung={b.khung} chuyen={b.chuyen} mu /></span>
       </span>
       {b.vat === 'bong' && <span key={`b${i}`} className={s.bong}><BongTuyet /></span>}
       {b.vat === 'vun' && <span key={`v${i}`} className={s.vun}><Vun /></span>}

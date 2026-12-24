@@ -1,192 +1,26 @@
 /*
- * CuongMini: màu và chuyển động. Bản vẽ ở hinhRobot.tsx, nhịp sống ở dieuKhienRobot.ts.
+ * CuongMini: màu và chỗ đứng. Chuyển động KHÔNG nằm ở đây: dáng ở dang.ts, máy chuyển dáng ở RobotKhop.tsx.
  * Tiền tố `cmr-` (app máy tính có sẵn odin.css toàn cục). Màu đặt ngay trên `.cmr`: đây là nhân vật, giống nhau ở nền sáng và nền tối.
- * Lúc rảnh KHÔNG có animation nào chạy. Chỉ transform và opacity, chỉ trên <span>, không bao giờ trên phần tử trong svg (hinhRobot.tsx nói vì sao).
- * Quãng đường tính bằng --cmr-u (một đơn vị của khung vẽ 168). ĐỪNG dùng phần trăm trong translate: Chrome coi là phụ thuộc cỡ hộp và kéo hoạt hình về luồng chính.
  */
 .cmr {
   --cmr-body-light: #a3b1ff; --cmr-tay: #8494f4; --cmr-eye: #7fd3bd; --cmr-outline: #4a59c9; --cmr-tuyet: #8fb6ff; --cmr-z: #6f7ff0;
-  --cmr-nay: cubic-bezier(.34, 1.56, .64, 1); --cmr-em: cubic-bezier(.32, .72, 0, 1);
   position: relative; display: inline-block; line-height: 0; flex-shrink: 0; user-select: none; -webkit-tap-highlight-color: transparent;
 }
 html.theme-dark .cmr { --cmr-tuyet: #fff; --cmr-z: #c3cdff; }
-.cmr-lop, .cmr-noel { position: absolute; inset: 0; display: block; }
-/* Bấm trúng thẻ .cmr chứ không trúng một lớp bên trong: lớp có thể bị thay ngay lúc nhấn chuột, và trình duyệt sẽ bỏ luôn cú bấm. */
+/* Bấm trúng thẻ .cmr chứ không trúng một phần bên trong: hình bị thay giữa lúc nhấn và lúc nhả thì trình duyệt bỏ luôn cú bấm. */
 .cmr > * { pointer-events: none; }
 .cmr svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
-.cmr-dau { transform-origin: 50.00% 63.03%; transition: transform .45s var(--cmr-em); }
-.cmr-ca { transform-origin: 50.00% 94.55%; }
-.cmr-nhin { transition: transform .16s ease-out; }
-/* Liếc chỗ khác, cúi nhìn, hoặc nhắm mắt nghỉ một hơi (dieuKhienRobot.ts › chonMat). */
-.cmr[data-liec='trai'] .cmr-nhin { transform: translate(calc(var(--cmr-u) * -7), calc(var(--cmr-u) * 1.5)) !important; } .cmr[data-liec='phai'] .cmr-nhin { transform: translate(calc(var(--cmr-u) * 7), calc(var(--cmr-u) * 1.5)) !important; } .cmr[data-liec='xuong'] .cmr-nhin { transform: translate(calc(var(--cmr-u) * -2), calc(var(--cmr-u) * 6)) !important; }
-/* Mắt đổi hướng trong 90 ms, không hoạt hình dài: đo 24/12/2026, mỗi giây có hoạt hình là một giây trình duyệt phải dựng khung, mà việc này lặp suốt lúc đứng yên. */
-.cmr[data-liec] .cmr-nhin { transition-duration: .09s; }
-
-/* Mùa đông: mũ Noel và tuyết trên vai. Hết mùa hoặc tắt chủ đề trong Cài đặt thì tự ẩn. */
-.cmr-noel, .cmr [data-lop='cmr-noel'] { display: none; }
-html[data-mua='dong'] :is(.cmr-noel, .cmr [data-lop='cmr-noel']), .cmr[data-mu] :is(.cmr-noel, [data-lop='cmr-noel']) { display: block; }
-.cmr-mu-chop { transform-origin: 63.10% -1.21%; }
-@keyframes cmr-chop { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } }
-.cmr[data-viec] .cmr-mu-chop, .cmr:is([data-mood='vui'], [data-mood='vay'], [data-mood='mung']) .cmr-mu-chop { animation: cmr-chop 1.1s ease-in-out 3; }
-.cmr:is([data-mood='nghi'], [data-mood='noi']) .cmr-mu-chop { animation: cmr-chop 2.6s ease-in-out infinite; }
-
-/* Đang nghĩ: nghiêng đầu, chống cằm, mắt liếc lên, một đèn chạy qua bốn ô trên ngực. */
-.cmr[data-mood='nghi'] .cmr-dau { animation: cmr-nghieng 3.4s ease-in-out infinite; }
-@keyframes cmr-nghieng { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(2.4deg); } }
-.cmr[data-mood='nghi'] .cmr-nhin { transform: translate(calc(var(--cmr-u) * -4.5), calc(var(--cmr-u) * -3.5)) !important; }
-.cmr-den { animation: cmr-den 1.4s steps(4) infinite; }
-@keyframes cmr-den { to { transform: translateX(calc(var(--cmr-u) * 37.2)); } }
-
-/* Đang trả lời: gật nhẹ, miệng mấp máy, bút chạy hết dòng rồi về đầu dòng. */
-.cmr[data-mood='noi'] .cmr-dau { animation: cmr-gat-nhe 1.6s ease-in-out infinite; }
-@keyframes cmr-gat-nhe { 0%, 100% { transform: rotate(-1deg); } 50% { transform: translateY(calc(var(--cmr-u) * 1.8)) rotate(1.4deg); } }
-.cmr-mieng { transform-origin: 50.00% 54.55%; animation: cmr-mieng 1.9s ease-in-out infinite; }
-@keyframes cmr-mieng { 0%, 22%, 46%, 60%, 100% { transform: scaleY(.42); } 11%, 72% { transform: scaleY(1.08); } 34% { transform: scaleY(.8); } 53% { transform: scaleY(1); } 86% { transform: scaleY(.7); } }
-.cmr-viet { animation: cmr-viet 1.5s linear infinite; }
-@keyframes cmr-viet {
-  0%, 100% { transform: none; } 10% { transform: translate(calc(var(--cmr-u) * 2), calc(var(--cmr-u) * -2)); } 20% { transform: translate(calc(var(--cmr-u) * 4.4), 0); } 30% { transform: translate(calc(var(--cmr-u) * 6.6), calc(var(--cmr-u) * -2.5)); } 40% { transform: translate(calc(var(--cmr-u) * 8.7), calc(var(--cmr-u) * -0.7)); }
-  50% { transform: translate(calc(var(--cmr-u) * 10.9), calc(var(--cmr-u) * -3)); } 60% { transform: translate(calc(var(--cmr-u) * 13.4), calc(var(--cmr-u) * -1.2)); } 70% { transform: translate(calc(var(--cmr-u) * 15.6), calc(var(--cmr-u) * -3.3)); } 80% { transform: translate(calc(var(--cmr-u) * 17), calc(var(--cmr-u) * -2)); } 90% { transform: translate(calc(var(--cmr-u) * 8.1), calc(var(--cmr-u) * -5)); }
-}
-.cmr-dong { transform-origin: 55.36% 90.30%; animation: cmr-dong 1.5s linear infinite; }
-@keyframes cmr-dong { from { transform: scaleX(.04); } 80%, 100% { transform: scaleX(1); } }
-.cmr-nhap { animation: cmr-nhap 1s steps(2) infinite; }
-@keyframes cmr-nhap { 50% { opacity: .15; } }
-
-/* Xong: gật đầu hai cái rồi vẫy. */
-.cmr[data-mood='vui'] .cmr-dau { animation: cmr-gat 1.5s var(--cmr-em); }
-@keyframes cmr-gat { 0%, 50%, 100% { transform: none; } 14%, 36% { transform: translateY(calc(var(--cmr-u) * 5)) rotate(3deg); } 25% { transform: translateY(calc(var(--cmr-u) * -1)); } }
-.cmr-vay { transform-origin: 72.02% 69.09%; animation: cmr-vay .52s ease-in-out 4 alternate; }
-@keyframes cmr-vay { from { transform: rotate(-11deg); } to { transform: rotate(13deg); } }
-.cmr:is([data-mood='vay'], [data-viec='vay']) .cmr-dau { animation: cmr-nghieng-cham 2.1s ease-in-out; }
-@keyframes cmr-nghieng-cham { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(-5deg); } }
-.cmr-tim { transform-origin: 50.00% 73.33%; animation: cmr-tim .7s var(--cmr-nay) 2; }
-@keyframes cmr-tim { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.22); } }
-.cmr-lap-lanh { animation: cmr-lap 1.3s var(--cmr-em) 1 both; }
-@keyframes cmr-lap { 0% { opacity: 0; transform: scale(.8); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.08); } }
-
-/* Ăn mừng, và cú nhảy khi bị bấm. */
-.cmr:is([data-mood='mung'], [data-viec='nhay']) .cmr-ca { animation: cmr-nhay 1s var(--cmr-em) 1; }
-.cmr[data-mood='mung'] .cmr-ca { animation-iteration-count: 2; }
-@keyframes cmr-nhay { 0%, 100% { transform: none; } 14% { transform: scale(1.05, .9); } 42% { transform: translateY(calc(var(--cmr-u) * -19.8)) scale(.97, 1.05); } 68% { transform: scale(1.05, .92); } 84% { transform: translateY(calc(var(--cmr-u) * -4)); } }
-.cmr:is([data-mood='mung'], [data-viec='nhay']) .cmr-bong-chan { transform-origin: 50.00% 95.76%; animation: cmr-bong-chan 1s var(--cmr-em); }
-@keyframes cmr-bong-chan { 42% { transform: scaleX(.6); opacity: .5; } }
-
-/* Việc nhỏ lúc rảnh. */
-.cmr-uong { animation: cmr-uong 4.2s var(--cmr-em); }
-@keyframes cmr-uong { 0%, 18%, 78%, 100% { transform: none; } 32%, 64% { transform: translateY(calc(var(--cmr-u) * -19)); } }
-.cmr[data-viec='cacao'] .cmr-dau { animation: cmr-ngua 4.2s var(--cmr-em); }
-@keyframes cmr-ngua { 0%, 18%, 78%, 100% { transform: none; } 32%, 64% { transform: translateY(calc(var(--cmr-u) * -3)) rotate(-3deg); } }
-.cmr-khoi { animation: cmr-khoi 4.2s ease-out 1 both; }
-@keyframes cmr-khoi { 0%, 28%, 76% { opacity: 0; transform: translateY(calc(var(--cmr-u) * 5)); } 10%, 88% { opacity: .75; } 24%, 100% { opacity: 0; transform: translateY(calc(var(--cmr-u) * -7)); } }
-.cmr-doc { animation: cmr-doc 1.7s steps(5) 3; }
-@keyframes cmr-doc { from { transform: translate(calc(var(--cmr-u) * -4), calc(var(--cmr-u) * 5)); } to { transform: translate(calc(var(--cmr-u) * 5), calc(var(--cmr-u) * 5)); } }
-.cmr[data-viec='sach'] .cmr-dau { transform: translateY(calc(var(--cmr-u) * 2)) rotate(1.5deg); }
-.cmr-lat { transform-origin: 50.00% 84.85%; animation: cmr-lat 5.2s ease-in-out; }
-@keyframes cmr-lat { 0%, 44% { transform: scaleX(1); } 60%, 100% { transform: scaleX(-1); } }
-.cmr[data-viec='taiNghe'] .cmr-dau { animation: cmr-lac .65s ease-in-out 8 alternate; }
-@keyframes cmr-lac { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
-.cmr[data-viec='taiNghe'] .cmr-ca { animation: cmr-nhun .65s ease-in-out 8; }
-@keyframes cmr-nhun { 50% { transform: scale(1.015, .975); } }
-.cmr-song { transform-origin: 50.00% 73.58%; animation: cmr-song 2.6s ease-in-out 2; } .cmr-song1 { animation-delay: -.7s; }
-@keyframes cmr-song { 0%, 20%, 42%, 64%, 82%, 100% { transform: scaleY(.3); } 10%, 54% { transform: scaleY(1); } 31%, 90% { transform: scaleY(.7); } 73% { transform: scaleY(.9); } }
-.cmr[data-viec='tuyet'] .cmr-nhin { transform: translate(calc(var(--cmr-u) * 4), calc(var(--cmr-u) * -4)) !important; } .cmr[data-viec='tuyet'] .cmr-dau { transform: rotate(3deg); }
-.cmr-bong { transform-origin: 82.14% 48.48%; animation: cmr-roi 3.8s ease-in both; }
-@keyframes cmr-roi { 0% { opacity: 0; transform: translate(calc(var(--cmr-u) * -8.4), calc(var(--cmr-u) * -74.2)) rotate(0); } 12% { opacity: 1; } 35% { transform: translate(calc(var(--cmr-u) * 5), calc(var(--cmr-u) * -38)) rotate(120deg); } 62%, 82% { opacity: 1; transform: translate(0, 0) rotate(240deg); } 100% { opacity: 0; transform: rotate(240deg) scale(.4); } }
-.cmr[data-viec='ngap'] .cmr-dau { animation: cmr-ngap-dau 2.6s ease-in-out; }
-@keyframes cmr-ngap-dau { 40%, 62% { transform: translateY(calc(var(--cmr-u) * -3)) rotate(-4deg); } }
-.cmr-ngap { transform-origin: 50.00% 56.36%; animation: cmr-ngap 2.6s ease-in-out both; }
-@keyframes cmr-ngap { 0%, 100% { transform: scale(.4); } 40%, 62% { transform: scale(1.25); } }
-.cmr-che { transform-origin: 72.02% 69.09%; animation: cmr-che 2.6s ease-in-out; }
-@keyframes cmr-che { 0%, 100% { transform: rotate(-42deg); } 34%, 72% { transform: none; } }
-.cmr[data-viec='nhot'] .cmr-ca { animation: cmr-nhot .16s ease-in-out 6 alternate; }
-@keyframes cmr-nhot { from { transform: translateX(calc(var(--cmr-u) * -2.7)) rotate(-2.4deg); } to { transform: translateX(calc(var(--cmr-u) * 2.7)) rotate(2.4deg); } }
-
-/* Ngủ: đầu gục nhẹ, thở, ba chữ z bay lên, thỉnh thoảng trở mình sang bên kia. Chừng ba phút thì thôi cử động, chữ z đứng yên tại chỗ. */
-.cmr:is([data-viec='ngu'], [data-mood='ngu']:not([data-viec])) .cmr-dau { transform: translateY(calc(var(--cmr-u) * 5)) rotate(7deg); animation: cmr-tro-minh 34s ease-in-out 5; }
-@keyframes cmr-tro-minh { 0%, 46%, 100% { transform: translateY(calc(var(--cmr-u) * 5)) rotate(7deg); } 48% { transform: translateY(calc(var(--cmr-u) * 1)) rotate(2deg); } 50%, 96% { transform: translateY(calc(var(--cmr-u) * 5)) rotate(-7deg); } 98% { transform: translateY(calc(var(--cmr-u) * 1)) rotate(-1deg); } }
-.cmr:is([data-viec='ngu'], [data-mood='ngu']:not([data-viec])) .cmr-ca { animation: cmr-tho-nguoi 4.2s ease-in-out 44; }
-@keyframes cmr-tho-nguoi { 0%, 100% { transform: none; } 45% { transform: scale(1.022, .972); } }
-.cmr-tho { transform-origin: 50.00% 56.60%; animation: cmr-tho 4.2s ease-in-out 44; }
-@keyframes cmr-tho { 0%, 100% { transform: scale(.7, .6); } 45% { transform: scale(1.25, 1.3); } }
-.cmr-z { transform-origin: 18% 14%; animation: cmr-z 4.2s linear 44 both; } .cmr-z1 { animation-delay: .9s; } .cmr-z2 { animation-delay: 1.8s; }
-@keyframes cmr-z {
-  0% { opacity: 0; transform: translate(calc(var(--cmr-u) * 12), calc(var(--cmr-u) * 16)) scale(.5) rotate(14deg); } 18% { opacity: 1; } 45% { transform: translate(calc(var(--cmr-u) * -3), calc(var(--cmr-u) * 2)) scale(.9) rotate(-8deg); }
-  72% { opacity: .95; transform: translate(calc(var(--cmr-u) * 3), calc(var(--cmr-u) * -7)) scale(1.05) rotate(6deg); } 98% { opacity: 0; transform: translate(calc(var(--cmr-u) * -3), calc(var(--cmr-u) * -16)) scale(1.12) rotate(-4deg); } 100% { opacity: .85; transform: none; }
-}
-/* Tỉnh dậy: giật mình bật lên, rồi dụi mắt. */
-.cmr:is([data-viec='giat'], [data-viec='ngacNhien']) .cmr-ca { animation: cmr-giat .7s var(--cmr-em); }
-@keyframes cmr-giat { 0% { transform: scale(1.03, .94); } 26% { transform: translateY(calc(var(--cmr-u) * -15)) scale(.96, 1.06); } 55% { transform: scale(1.05, .93); } 78% { transform: translateY(calc(var(--cmr-u) * -3)); } 100% { transform: none; } }
-.cmr-dui { transform-origin: 27.98% 69.09%; animation: cmr-dui .38s ease-in-out 5 alternate; }
-@keyframes cmr-dui { from { transform: translate(calc(var(--cmr-u) * -2.4), calc(var(--cmr-u) * 1.4)); } to { transform: translate(calc(var(--cmr-u) * 3), calc(var(--cmr-u) * -2)); } }
-.cmr[data-viec='dui'] .cmr-dau { transform: rotate(-5deg) translateY(calc(var(--cmr-u) * 2)); }
-
-/* Phản xạ. */
-.cmr[data-viec='toMo'] .cmr-dau { transform: rotate(9deg) translateY(calc(var(--cmr-u) * -1)); } .cmr-liec { transform: translate(calc(var(--cmr-u) * -5), calc(var(--cmr-u) * 3)); }
-.cmr-bit { transform-origin: 50.00% 69.09%; animation: cmr-bit .32s var(--cmr-nay) both; }
-@keyframes cmr-bit { from { opacity: 0; transform: translateY(calc(var(--cmr-u) * 26)); } to { opacity: 1; transform: none; } }
-.cmr[data-viec='bitMat'] .cmr-dau { transform: translateY(calc(var(--cmr-u) * 3)); }
-.cmr[data-viec='doi'] .cmr-dau { animation: cmr-doi 3.2s var(--cmr-em); }
-@keyframes cmr-doi { 0%, 100% { transform: none; } 10%, 82% { transform: translate(calc(var(--cmr-u) * -5), 0) rotate(-6deg); } 26%, 34% { transform: translate(calc(var(--cmr-u) * -7), calc(var(--cmr-u) * 1.5)) rotate(-8deg); } }
-.cmr-phong { transform-origin: 50.00% 55.15%; animation: cmr-phong 1.6s ease-in-out 2; }
-@keyframes cmr-phong { 0%, 100% { transform: none; } 40% { transform: scale(1.07, 1.12); } }
-.cmr-hu { transform-origin: 90% 48%; animation: cmr-hu 1.6s ease-out 2 both; }
-@keyframes cmr-hu { 0%, 30% { opacity: 0; transform: translate(calc(var(--cmr-u) * -16), 0) scale(.3); } 48% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--cmr-u) * 8), calc(var(--cmr-u) * -9)) scale(1.1); } }
-.cmr[data-viec='chong'] .cmr-ca { animation: cmr-lao 1.06s ease-in-out 3; }
-@keyframes cmr-lao { 0%, 100% { transform: none; } 25% { transform: translateX(calc(var(--cmr-u) * 4)) rotate(6deg); } 75% { transform: translateX(calc(var(--cmr-u) * -4)) rotate(-6deg); } }
-.cmr-xoay { transform-origin: 38.69% 46.67%; animation: cmr-xoay 1.06s linear 3; } .cmr-xoay1 { transform-origin: 61.31% 46.67%; }
-@keyframes cmr-xoay { to { transform: rotate(-360deg); } }
-.cmr[data-viec='ngai'] .cmr-ca { animation: cmr-van 1.06s ease-in-out 3; }
-@keyframes cmr-van { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-.cmr[data-viec='ngai'] .cmr-dau { transform: rotate(6deg) translateY(calc(var(--cmr-u) * 3)); }
-.cmr[data-viec='coVu'] .cmr-ca { animation: cmr-nhun-cao .8s var(--cmr-em) 4; }
-@keyframes cmr-nhun-cao { 0%, 100% { transform: scale(1.03, .95); } 45% { transform: translateY(calc(var(--cmr-u) * -11)) scale(.98, 1.03); } }
-.cmr-tua { transform-origin: 27.38% 69.09%; animation: cmr-tua .4s ease-in-out 8 alternate; } .cmr-tua1 { transform-origin: 72.62% 69.09%; animation-direction: alternate-reverse; }
-@keyframes cmr-tua { from { transform: rotate(-13deg); } to { transform: rotate(15deg); } }
-
-/* Việc lúc rảnh, bộ thêm. */
-.cmr[data-viec='nhayMat'] .cmr-dau { animation: cmr-nghieng-cham 1.9s ease-in-out; }
-.cmr-chu-v { transform-origin: 72.62% 69.09%; animation: cmr-che 1.9s ease-in-out; }
-.cmr[data-viec='nhunNhay'] .cmr-ca { animation: cmr-nhun-nhac 1.04s ease-in-out 5; }
-@keyframes cmr-nhun-nhac { 0%, 50%, 100% { transform: scale(1.02, .96); } 25% { transform: translate(calc(var(--cmr-u) * -5), calc(var(--cmr-u) * -5)) rotate(-4deg); } 75% { transform: translate(calc(var(--cmr-u) * 5), calc(var(--cmr-u) * -5)) rotate(4deg); } }
-.cmr-tay-nhun { transform-origin: 27.38% 69.09%; animation: cmr-tua .52s ease-in-out 10 alternate; } .cmr-tay-nhun1 { transform-origin: 72.62% 69.09%; }
-.cmr-not { animation: cmr-not 1.73s ease-out 3 both; } .cmr-not1 { animation-delay: .8s; }
-@keyframes cmr-not { 0% { opacity: 0; transform: translateY(calc(var(--cmr-u) * 16)) rotate(-10deg); } 25% { opacity: 1; } 60% { opacity: 1; transform: translateY(calc(var(--cmr-u) * -4)) rotate(9deg); } 100% { opacity: 0; transform: translateY(calc(var(--cmr-u) * -20)) rotate(-6deg); } }
-.cmr-may { transform-origin: 50.00% 69.09%; animation: cmr-may 3.8s var(--cmr-em) both; }
-@keyframes cmr-may { 0%, 100% { opacity: 0; transform: translateY(calc(var(--cmr-u) * 44)) scale(.8); } 14%, 84% { opacity: 1; transform: none; } 47% { transform: translateY(calc(var(--cmr-u) * -1)); } 50% { transform: translateY(calc(var(--cmr-u) * 2)); } }
-.cmr-chop-may { transform-origin: 61.90% 48.18%; animation: cmr-chop-may 3.8s linear both; }
-@keyframes cmr-chop-may { 0%, 45% { opacity: 0; transform: scale(.2); } 49% { opacity: 1; transform: scale(1.1); } 58%, 100% { opacity: 0; transform: scale(1.3); } }
-.cmr-que { transform-origin: 72.02% 69.09%; animation: cmr-que 5.2s ease-in-out both; }
-@keyframes cmr-que { 0%, 100% { transform: rotate(34deg); } 14%, 86% { transform: none; } }
-.cmr-bb { transform-origin: 57% 51%; animation: cmr-bb 2.9s ease-out .7s 1 both; } .cmr-bb1 { animation-delay: 1.5s; } .cmr-bb2 { animation-delay: 2.3s; }
-@keyframes cmr-bb { 0% { opacity: 0; transform: scale(.1); } 14% { opacity: 1; } 50% { transform: translate(calc(var(--cmr-u) * 46), calc(var(--cmr-u) * -36)) scale(1.4); } 93% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--cmr-u) * 38), calc(var(--cmr-u) * -108)) scale(2); } }
-.cmr[data-viec='khuya'] .cmr-dau { animation: cmr-gat-gu 2.8s ease-in-out 2; }
-@keyframes cmr-gat-gu { 0%, 100% { transform: rotate(3deg); } 55% { transform: translateY(calc(var(--cmr-u) * 6)) rotate(9deg); } 66% { transform: translateY(calc(var(--cmr-u) * -1)) rotate(1deg); } }
-.cmr-vay-goi { transform-origin: 72.62% 69.09%; animation: cmr-vay-goi .5s ease-in-out 9 alternate; }
-@keyframes cmr-vay-goi { from { transform: rotate(10deg); } to { transform: rotate(-24deg); } }
-.cmr[data-viec='ruHoc'] .cmr-dau { transform: rotate(-6deg); }
-.cmr:is([data-mood='buon'], [data-mood='matMang']) .cmr-dau { transform: translateY(calc(var(--cmr-u) * 3)) rotate(-3deg); }
-.cmr-can { animation: cmr-nhap 1.4s steps(2) 6; }
-.cmr[data-mood='boiRoi'] .cmr-dau { transform: rotate(-7deg); } .cmr[data-mood='nghe'] .cmr-dau { transform: rotate(4deg) translateY(calc(var(--cmr-u) * -1)); }
-.cmr[data-mood='matMang'] { filter: grayscale(.65); }
-
-.cmr:is([data-dung='1'], [data-cuon]) * { animation-play-state: paused !important; }
-.cmr[data-tinh] * { animation: none !important; transition: none !important; }
 
 /* ══ Nút trợ lý nổi (FloatingAIAssistant) ══ */
 .cmr-fab { background: transparent; border: 0; padding: 0; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .cmr-fab:hover { transform: translateY(-2px); }
 .cmr-fab:active { transform: scale(0.94); }
 .cmr-fab > .cmr { transition: opacity .25s ease; } .cmr-fab[data-dang-tro] > .cmr { opacity: 0; }
-.cmr-fab-nen {
-  position: absolute; inset: 6px; border-radius: 26px; z-index: -1;
-  background: radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.34), rgba(99, 102, 241, 0.14) 60%, transparent 72%);
-}
 @keyframes cmr-fab-vao { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .cmr-fab-vao { animation: cmr-fab-vao 0.45s cubic-bezier(0.32, 0.72, 0, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
   .cmr * { animation: none !important; transition: none !important; }
-  .cmr-lap-lanh, .cmr-khoi, .cmr-bong, .cmr-hu, .cmr-not, .cmr-bb, .cmr-chop-may { display: none; }
 }
 
 .ai-robot-fab .cmr-fab { --cmr-nut: 1.22; }

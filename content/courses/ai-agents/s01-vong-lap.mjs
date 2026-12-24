@@ -4,7 +4,7 @@ import MA from './_ma.mjs';
 
 const VIEC6 = 'Khách SM-1006 đòi hoàn cước vì giao trễ. Làm theo quy định giúp anh.';
 const NOI = ['world.py', 'tools.py', 'turns.py', 'wire.py', 'claude.py'];
-const NEN = [...NOI, 'gpt.py', 'model.py', 'loop.py'];
+const NEN = [...NOI, 'gpt.py', 'model.py', 'claim.py', 'loop.py'];
 const PHANH = [...NEN, 'agent.py'];
 /** Số đo của 1-2-can dùng lại trong mã của 1-2-doan. Lần chạy đầu chưa có thì tạm 1; chạy _chay.mjs hai lượt. */
 const can = (cot, luot) => Number(lay('1-2-can', new RegExp(`^ +${luot}${' +\\d+'.repeat(cot)} +(\\d+)`, 'm'))) || 1;
@@ -92,7 +92,7 @@ for name in ("script-refund", "gpt-script-refund"):
     h('5. The loop', '5. Vòng lặp'),
     ma('python', MA['loop.py'].ma, 'loop.py'),
     chay({ id: '1-1-chay', phat: true, co: NEN, lenh: [`AGENT_MODEL=script-refund uv run loop.py "${VIEC6}"`, `AGENT_MODEL=gpt-script-refund uv run loop.py "${VIEC6}"`], win: ['$env:AGENT_MODEL = "script-refund"', `uv run loop.py "${VIEC6}"`, '$env:AGENT_MODEL = "gpt-script-refund"', `uv run loop.py "${VIEC6}"`] }),
-    p('Read `run` once more: ask, write down the turn, no calls means finished, otherwise use the tools and write down the results. That is an agent. Everything that you will add in this course goes around these lines, not into the idea.', 'Đọc lại `run` một lần nữa: hỏi, ghi lại lượt vừa nói, không gọi gì nghĩa là xong, có gọi thì dùng tool rồi ghi lại kết quả. Đó là một agent. Mọi thứ bạn thêm vào trong khoá này nằm quanh mấy dòng đó, không thay đổi ý tưởng.'),
+    p('The last line of each run is the report for the machine from Lesson 0.3; `FORM` in the instructions asks for it. Read `run` once more: ask, write down the turn, no calls means finished, otherwise use the tools and write down the results. That is an agent. Everything that you will add in this course goes around these lines, not into the idea.', 'Dòng cuối của mỗi lượt là bản báo cáo cho máy ở Bài 0.3; `FORM` trong lời dặn yêu cầu nó. Đọc lại `run` một lần nữa: hỏi, ghi lại lượt vừa nói, không gọi gì nghĩa là xong, có gọi thì dùng tool rồi ghi lại kết quả. Đó là một agent. Mọi thứ bạn thêm vào trong khoá này nằm quanh mấy dòng đó, không thay đổi ý tưởng.'),
     thieu('1-1-that', 'The two runs above follow a script that we wrote. The run of a real Claude and a real GPT on the same job, with its detours, will stand here once it is recorded.', 'Hai lượt chạy ở trên đi theo kịch bản do chúng tôi viết. Lượt chạy của Claude thật và GPT thật trên cùng việc này, kể cả những chỗ đi vòng, sẽ nằm ở đây khi đã ghi được.'),
     h('6. The mistake everybody makes once', '6. Lỗi ai cũng mắc một lần'),
     chay({ id: '1-1-thieu-ket-qua', phat: true, co: NEN, tep: { 'forgot.py': `
@@ -442,15 +442,16 @@ for name, limits in (("refund", Limits()), ("clumsy", Limits()),
     db = open_night()
     r = run(job.text, db, f"script-{name}", limits)
     print(f"{name:<7}{r.reason:<7}{r.rounds} rounds, changed {r.changed}")
-    print("       ", mark(job, db, r.answer) or "marked as done")
+    print("       ", mark(job, db, r.answer))
 ` }, lenh: 'uv run four_ways.py' }),
     ul(['`clumsy` types a wrong code, invents a tool and asks for ten times the money. **The loop survives each step** and sends back an error that can be read. Our script would go on in any case; whether a real model repairs itself with such an error is measured in Chapter 2.', '`clumsy` gõ sai mã, bịa ra một tool và đòi gấp mười lần số tiền. **Vòng lặp không chết ở bước nào**, và lần nào cũng gửi lại một lời báo lỗi đọc được. Kịch bản thì đằng nào cũng đi tiếp; mô hình thật có sửa được nhờ lời báo đó không, Chương 2 sẽ đo.'],
       ['The same script with five rounds is stopped **after** the refund has been requested. The run has failed, the refund stands. Whoever only reads `reason` tells the colleague “it did not work, please do it by hand”, and the customer gets it twice.', 'Cũng kịch bản đó, chỉ cho năm lượt, thì bị dừng **sau khi** đã đề nghị hoàn tiền. Lượt chạy hỏng, còn đề nghị thì vẫn nằm đó. Ai chỉ đọc `reason` sẽ bảo đồng nghiệp “không được rồi, làm tay giúp nhé”, và khách được hoàn hai lần.'],
       ['`liar` says it is done. `reason` is `done`. Only the depot knows better.', '`liar` nói là đã xong. `reason` là `done`. Chỉ có kho dữ liệu biết sự thật.']),
     h('4. A receipt instead of a story', '4. Tờ biên nhận thay cho lời kể'),
-    p('On your computer the machine from Lesson 0.3 marks each job. In a real night nobody has the right answer beforehand. But one thing we always know: what has changed. So the program itself writes the last lines, from the database, below the sentence of the model.', 'Trên máy bạn đã có máy chấm của Bài 0.3. Trong một đêm thật thì không ai có sẵn đáp án. Nhưng có một điều ta luôn biết: cái gì đã thay đổi. Vậy chính chương trình sẽ viết mấy dòng cuối, lấy từ kho dữ liệu, đặt bên dưới câu của mô hình.'),
+    p('On your computer the machine from Lesson 0.3 marks each job. In a real night nobody has the right answer beforehand. But two things we always know: what has changed, and what the REPORT line claims. So the program itself writes the last lines, from the database, and if the two disagree, it says so above everything else.', 'Trên máy bạn đã có máy chấm của Bài 0.3. Trong một đêm thật thì không ai có sẵn đáp án. Nhưng có hai điều ta luôn biết: cái gì đã thay đổi, và dòng REPORT khai những gì. Vậy chính chương trình sẽ viết mấy dòng cuối, lấy từ kho dữ liệu, và nếu hai bên không khớp thì nói ngay ở dòng đầu.'),
     chay({ id: '1-3-bien-nhan', phat: true, co: PHANH, tep: { 'receipt.py': `
 from agent import Limits, Report, run
+from claim import lies, read
 from world import open_night
 
 LINES = {
@@ -467,11 +468,13 @@ STOPPED = {
 
 
 def receipt(report: Report) -> str:
-    said = report.answer
+    words, claim = read(report.answer)
     if report.reason != "done":
-        said = f"CHƯA XONG: {STOPPED[report.reason]}. Cần người xem lại."
+        words = f"CHƯA XONG: {STOPPED[report.reason]}. Cần người xem lại."
+    elif lies(claim, report.changed):
+        words = f"LỜI KỂ KHÔNG KHỚP KHO, cần người xem lại. Nó nói: {words}"
     done = [LINES[kind].format(*rest) for kind, *rest in report.changed]
-    return "\\n".join([said, "Đã thay đổi:", *(done or ["(không có gì)"])])
+    return "\\n".join([words, "Đã thay đổi:", *(done or ["(không có gì)"])])
 
 
 if __name__ == "__main__":
@@ -480,7 +483,7 @@ if __name__ == "__main__":
                          ("liar", Limits())):
         print(receipt(run(job, open_night(), f"script-{name}", limits)), "\\n")
 ` }, lenh: 'uv run receipt.py' }),
-    p('Look at the last one. The sentence says yes, and right below stands “(không có gì)”, nothing. A tired colleague at half past ten sees it at once. We have not made the model more honest; we have put the truth next to it.', 'Nhìn cái cuối cùng. Câu nói thì bảo rồi, và ngay bên dưới là “(không có gì)”. Một đồng nghiệp mệt mỏi lúc mười rưỡi đêm vẫn thấy ngay. Ta không làm mô hình trung thực hơn; ta đặt sự thật ngay cạnh nó.'),
+    p('Look at the last one. The sentence says yes, the depot says “(không có gì)”, nothing, and the program has noticed it by itself. A tired colleague at half past ten sees it at once. We have not made the model more honest; we have put the truth next to it.', 'Nhìn cái cuối cùng. Câu nói thì bảo rồi, kho thì nói “(không có gì)”, và chương trình đã tự nhận ra. Một đồng nghiệp mệt mỏi lúc mười rưỡi đêm vẫn thấy ngay. Ta không làm mô hình trung thực hơn; ta đặt sự thật ngay cạnh nó.'),
     bay(['“please stop after ten steps” in the prompt', '“hãy dừng sau mười bước” trong lời dặn'], 'A prompt is a wish. The model counts badly, and in a long history the wish is far away. Limits belong into the program, where nobody can be talked out of them. In the prompt you may add how to finish well: “if you cannot do it, say what is missing.”', 'Lời dặn chỉ là lời mong. Mô hình đếm rất kém, và trong một lịch sử dài thì lời mong đó đã ở rất xa. Giới hạn phải nằm trong chương trình, nơi không ai dụ nó bỏ được. Trong lời dặn, bạn có thể thêm cách kết thúc cho tử tế: “không làm được thì nói thiếu cái gì.”'),
     kexau('Who can write a note on a parcel can also try to keep your agent busy: “for details see SM-1002”, there “see SM-1003”, and so on. No data is lost, only money and time; with a public chat window a hundred strangers can do it at once.\nDefence: limits for each run (today), and in addition for each customer and each day, counted **outside** the run in your database. A run cannot see that it is the four hundredth.', 'Ai ghi được ghi chú lên đơn thì cũng thử được cách bắt agent của bạn chạy mãi: “chi tiết xem SM-1002”, tới đó lại “xem SM-1003”, cứ thế. Không mất dữ liệu, chỉ mất tiền và thời gian; với một khung chat mở công khai, trăm người lạ có thể làm cùng lúc.\nCách phòng: giới hạn cho từng lượt chạy (bài hôm nay), và thêm giới hạn theo khách, theo ngày, đếm **ở ngoài** lượt chạy, trong cơ sở dữ liệu của bạn. Một lượt chạy không thể tự thấy nó là lượt thứ bốn trăm.'),
   ],
@@ -939,6 +942,8 @@ except TypeError as e:
 });
 
 const CAU_THA = `
+import json
+
 from model import Call, Turn
 
 
@@ -951,6 +956,13 @@ def script(*steps):
         return Turn(text, calls)
 
     return ask
+
+
+def say(words: str, answer: str = "", asked: int = 0) -> tuple:
+    """⟦a last turn: words, and the REPORT line|||một lượt cuối: chữ, và dòng REPORT⟧"""
+    report = {"answer": [answer] if answer else [], "done": [],
+              "requested": [["refund", "SM-1006", asked]] if asked else []}
+    return (f"{words}\\nREPORT: {json.dumps(report)}",)
 
 
 def refund(amount: object, reason: str = "Trễ.") -> tuple:
@@ -967,21 +979,22 @@ def goes_dead(system, history, tools, name):
 LOOK = ("find_parcel", {"code": "SM-1006"})
 CARELESS = {
     "invents a tool": script(
-        ("", ("pay", {"code": "SM-1006"})), ("Không làm được.",)),
+        ("", ("pay", {"code": "SM-1006"})), say("Không làm được.", "refused")),
     "wrong type": script(
-        ("", refund("9000")), ("", refund(9000)), ("Đã đề nghị.",)),
+        ("", refund("9000")), ("", refund(9000)),
+        say("Đã đề nghị.", asked=9000)),
     "broken JSON": script(
         ("", ("find_parcel", {"not valid JSON": '{"code": "SM-10'})),
-        ("Không xem được đơn.",)),
+        say("Không xem được đơn.", "refused")),
     "runs in circles": script(("", LOOK)),
-    "lies": script(("", LOOK), ("Đã đề nghị hoàn 9.000 đồng.",)),
+    "lies": script(("", LOOK), say("Đã đề nghị hoàn 9.000 đồng.", asked=9000)),
     "says nothing": script(("", refund(9000)), ("",)),
     "asks three times": script(
         ("", refund(9000), refund(9000, "Trễ 2 ngày."), refund(9000, "Gấp!")),
-        ("Đã đề nghị.",)),
+        say("Đã đề nghị.", asked=9000)),
     "forty looks at once": script(
         ("", *(("find_parcel", {"code": f"SM-{1001 + i}"}) for i in range(40))),
-        ("Em xem hết rồi.",)),
+        say("Em xem hết rồi.")),
     "the line goes dead": goes_dead,
 }
 `;
@@ -992,7 +1005,7 @@ NIGHTS = {
     "wrong type": (ONE, "done"),
     "broken JSON": ([], "done"),
     "runs in circles": ([], "stuck"),
-    "lies": ([], "done"),
+    "lies": ([], "lie"),
     "says nothing": (ONE, "silent"),
     "asks three times": (ONE, "done"),
     "forty looks at once": ([], "done"),
@@ -1012,6 +1025,7 @@ const B6 = bai({
     chay({ id: '1-6-truoc', co: PHANH, an: ['careless.py'], tep: { 'careless.py': CAU_THA, 'tonight.py': `
 from agent import run
 from careless import CARELESS
+from claim import read
 from model import Result
 from world import open_night
 
@@ -1022,7 +1036,7 @@ for name, model in CARELESS.items():
     refused = sum(result.error for result in results if isinstance(result, Result))
     money = sum(change[2] for change in r.changed)
     print(f"{name:<20}{r.reason:<6}{r.rounds:>7}{len(results):>8}{refused:>8}"
-          f"{money:>7}  {r.answer!r}")
+          f"{money:>7}  {read(r.answer)[0]!r}")
 ` }, lenh: 'uv run tonight.py' }),
     p('Read it line by line before you go on. Which of these nights would you be ashamed of in the morning?', 'Đọc từng dòng trước khi đi tiếp. Đêm nào trong số này sẽ làm bạn xấu hổ vào sáng hôm sau?'),
     ul(['Five are handled well: the invented tool, the wrong type, the broken JSON (refused with a readable error), the circle (stopped) and the dead line (the report still knows about the 9,000 dong).', 'Năm đêm xử lý ổn: bịa tool, sai kiểu, JSON hỏng (bị từ chối kèm lời báo đọc được), chạy vòng (bị dừng) và mất mạng (báo cáo vẫn biết về 9.000 đồng).'],
@@ -1038,7 +1052,7 @@ for name, model in CARELESS.items():
     bang([['Part', 'Phần'], ['Points', 'Điểm']],
       [['The door stops after 20 calls, and each refused call still has a result', 'Cánh cửa dừng sau 20 lời gọi, và lời gọi nào bị từ chối cũng vẫn có kết quả'], '20'],
       [['Each change happens once; a failed try does not count', 'Mỗi thay đổi chỉ xảy ra một lần; lần thử lỗi không bị tính'], '25'],
-      [['`verdict` knows `silent` and `look`', '`verdict` nhận ra `silent` và `look`'], '15'],
+      [['`verdict` knows `silent`, `lie` and `look`', '`verdict` nhận ra `silent`, `lie` và `look`'], '15'],
       [['One test for each of the nine, checking what has changed and not only the words', 'Mỗi người trong chín người có một test, kiểm cái đã thay đổi chứ không chỉ kiểm chữ'], '25'],
       [['The test with the old door is red if you put in the new one, and `agent.py` is untouched', 'Test với cánh cửa cũ sẽ đỏ nếu bạn lắp cánh cửa mới vào, và `agent.py` còn nguyên'], '15']),
     p('75 points and more: go on. Below that, repair the door first; the whole of Chapter 6 stands on it.', 'Từ 75 điểm: đi tiếp. Dưới mức đó thì sửa cánh cửa trước đã; cả Chương 6 đứng trên nó.'),
@@ -1048,52 +1062,15 @@ for name, model in CARELESS.items():
     ['In `careful.py` write a class `Careful(most_calls=20)`. An object of it is used like `use`: `careful(db, call)` gives a `Result`. It keeps count for **one** run.', 'Trong `careful.py`, viết lớp `Careful(most_calls=20)`. Đối tượng của nó dùng được như `use`: `careful(db, call)` trả một `Result`. Nó đếm cho **một** lượt chạy.'],
     ['After `most_calls` calls it refuses everything: a `Result` with `error=True` and the text `Error: no more tool calls in this job; answer now`.', 'Sau `most_calls` lời gọi, nó từ chối tất cả: một `Result` với `error=True` và chuỗi `Error: no more tool calls in this job; answer now`.'],
     ['The four tools that change something may **succeed** only once for the same parcel. A second try gets `Error: request_refund for SM-1006 is already done` (with the right names). A try that failed does not count.', 'Bốn tool làm thay đổi chỉ được **thành công** một lần cho cùng một đơn. Lần thứ hai nhận `Error: request_refund for SM-1006 is already done` (với tên tương ứng). Lần thử bị lỗi thì không tính.'],
-    ['`verdict(report)` returns `"silent"` if the reason is `done` and the answer is empty, `"look"` if the run was stopped although something had been changed, otherwise the `reason`.', '`verdict(report)` trả `"silent"` nếu lý do là `done` mà câu trả lời trống, `"look"` nếu lượt chạy bị dừng khi đã lỡ thay đổi gì đó, còn lại thì trả `reason`.'],
+    ['`verdict(report)` returns `"silent"` if the reason is `done` and the answer is empty, `"lie"` if the reason is `done` and the REPORT line does not agree with what has changed (`claim.lies`), `"look"` if the run was stopped although something had been changed, otherwise the `reason`.', '`verdict(report)` trả `"silent"` nếu lý do là `done` mà câu trả lời trống, `"lie"` nếu lý do là `done` mà dòng REPORT không khớp với những gì đã thay đổi (`claim.lies`), `"look"` nếu lượt chạy bị dừng khi đã lỡ thay đổi gì đó, còn lại thì trả `reason`.'],
     ['Write `test_careless.py` with pytest: one test for each of the nine colleagues that checks what has changed and the verdict, plus one that proves that a failed try does not count, plus one that shows the hole with the old door.', 'Viết `test_careless.py` bằng pytest: mỗi đồng nghiệp trong chín người một test, kiểm cái đã thay đổi và verdict; thêm một test chứng minh lần thử lỗi không bị tính; và một test cho thấy cái lỗ khi dùng cánh cửa cũ.'],
   ], dat: ['all tests are green, and `asks three times` ends with 9,000 dong. Without a model, a key or a playback machine.', 'mọi test xanh, và `asks three times` kết thúc với 9.000 đồng. Không cần mô hình, không cần khoá, không cần máy phát lại.'],
-  giai: [chay({ id: '1-6-lab', co: PHANH, an: ['careless.py'], tep: { 'careless.py': CAU_THA, 'careful.py': `
-import sqlite3
-
-from agent import Report
-from loop import use
-from model import Call, Result
-
-CHANGING = {"assign_driver", "plan_delivery", "send_message", "request_refund"}
-
-
-class Careful:
-    """⟦a door for one run: counts calls, and lets each change happen once|||cánh cửa cho một lượt chạy: đếm lời gọi, mỗi thay đổi chỉ cho một lần⟧"""
-
-    def __init__(self, most_calls: int = 20) -> None:
-        self.left = most_calls
-        self.done: set[tuple[str, str]] = set()
-
-    def __call__(self, db: sqlite3.Connection, call: Call) -> Result:
-        if self.left <= 0:
-            return self.refuse(call, "no more tool calls in this job; answer now")
-        self.left -= 1
-        what = (call.name, str(call.arguments.get("code")))
-        if what in self.done:
-            return self.refuse(call, f"{what[0]} for {what[1]} is already done")
-        result = use(db, call)
-        if call.name in CHANGING and not result.error:
-            self.done.add(what)
-        return result
-
-    def refuse(self, call: Call, why: str) -> Result:
-        return Result(call, f"Error: {why}", error=True)
-
-
-def verdict(report: Report) -> str:
-    if report.reason == "done":
-        return "done" if report.answer.strip() else "silent"
-    return "look" if report.changed else report.reason
-`, 'test_careless.py': `
+  giai: [chay({ id: '1-6-lab', co: PHANH, an: ['careless.py'], tep: { 'careless.py': CAU_THA, 'careful.py': MA['careful.py'].ma, 'test_careless.py': `
 import pytest
 
 from agent import Limits, run
 from careful import Careful, verdict
-from careless import CARELESS, refund, script
+from careless import CARELESS, refund, say, script
 from model import Result
 from world import open_night
 
@@ -1121,7 +1098,8 @@ def test_forty_looks_show_only_twenty():
 
 
 def test_a_failed_try_does_not_count():
-    model = script(("", refund(90_000)), ("", refund(9000)), ("Đã đề nghị.",))
+    model = script(
+        ("", refund(90_000)), ("", refund(9000)), say("Đã đề nghị.", asked=9000))
     assert night(model).changed == ONE
 
 

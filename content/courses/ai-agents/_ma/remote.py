@@ -10,6 +10,9 @@ from mcp import Client
 
 from model import Call, Result
 
+# ⟦a server that says nothing for so long has failed|||máy chủ im lặng lâu chừng này thì coi như hỏng⟧
+PATIENCE = 20
+
 
 @dataclass(frozen=True)
 class RemoteTool:
@@ -46,10 +49,11 @@ class Remote:
 def connect(**servers: object) -> Iterator[Remote]:
     """⟦async work goes to a second thread; we call it like normal functions|||việc async chạy ở luồng thứ hai; ta gọi nó như hàm thường⟧"""
     with start_blocking_portal() as portal, ExitStack() as opened:
-        clients = {
-            name: opened.enter_context(
-                portal.wrap_async_context_manager(Client(server))
+        clients = {}
+        for name, server in servers.items():
+            client = Client(server, read_timeout_seconds=PATIENCE)
+            # ⟦open it now, and close it when the with block ends|||mở ngay, và đóng khi khối with kết thúc⟧
+            clients[name] = opened.enter_context(
+                portal.wrap_async_context_manager(client)
             )
-            for name, server in servers.items()
-        }
         yield Remote(portal, clients)

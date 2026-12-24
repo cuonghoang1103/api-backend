@@ -71,18 +71,19 @@ const tepHtml = (ten, src, n) => `<p><code>${esc(ten)}</code></p>\n<pre><code cl
  * `truoc: ['uv run …']` ⇒ lệnh chạy trước mà không hiện; hỏng thì khối hỏng.
  * `phat: true` ⇒ máy phát lại (playback.py) chạy nền ở cổng 8750 suốt khối. `nen: { lenh, cong }` ⇒ chương trình nền khác.
  * `motLan: true` ⇒ khối ĐO GIỜ: chỉ chạy một lần, bản EN và VI dùng chung một bộ số.
+ * `may: 'linux-nha'` ⇒ chạy ở máy đó qua ssh (chỉ thư viện chuẩn), dùng cho bài cần Docker.
  * `win` = lệnh tương ứng trên Windows, bắt buộc khi lệnh không chỉ là `python3 …` (0.2 dặn: Windows gõ `python`).
  * Lời giải của phần thực hành: dòng `#---` tách định nghĩa với phần thử; phần thử + kết quả hiện ngay trong đề (xem bai()).
  */
 export const KHOI = [];
-export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = false, win, phat, nen, motLan }) {
+export function chay({ id, tep = {}, co = [], truoc, lenh, go, an = [], chiMa = false, win, phat, nen, motLan, may }) {
   const tach = (b) => gon(b).split('#---\n');
   if (phat && !co.includes('playback.py')) co = [...co, 'playback.py'];
   const cu = Object.fromEntries(co.map((t) => { if (!MA[t]) throw new Error(`${id}: _ma.mjs chưa có ${t}`); return [t, gon(MA[t].ma)]; }));
   const xua = co.filter((t) => MA[t].bai !== id.split('-').slice(0, 2).join('.'));
   const san = xua.filter((t) => MA[t].san); const goLai = xua.filter((t) => !MA[t].san);
   const nhac = (n) => (san.length ? `\n<p class="muted">${n ? 'Có sẵn trong thư mục dự án (Bài 0.3)' : 'From the project folder (Lesson 0.3)'}: ${san.map((t) => `<code>${esc(t)}</code>`).join(', ')}.</p>` : '') + (goLai.length ? `\n<p class="muted">${n ? 'Dùng lại từ bài trước' : 'Files from earlier lessons'}: ${goLai.map((t) => `<code>${esc(t)}</code> (${MA[t].bai})`).join(', ')}.</p>` : '');
-  const spec = { tep: { ...cu, ...Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])) }, lenh: [lenh].flat(), ...(truoc ? { truoc } : {}), ...(go !== undefined ? { go } : {}), ...(phat ? { nen: { lenh: 'python playback.py', cong: 8750 } } : nen ? { nen } : {}), ...(motLan ? { motLan } : {}) };
+  const spec = { tep: { ...cu, ...Object.fromEntries(Object.entries(tep).map(([a, b]) => [a, tach(b).join('')])) }, lenh: [lenh].flat(), ...(truoc ? { truoc } : {}), ...(go !== undefined ? { go } : {}), ...(phat ? { nen: { lenh: 'python playback.py', cong: 8750 } } : nen ? { nen } : {}), ...(motLan ? { motLan } : {}), ...(may ? { may } : {}) };
   const ra = ketQua('chay', id, spec);
   KHOI.push({ id, tep: spec.tep, lenh: spec.lenh, win, an });
   const kq = (n) => `<div class="out">${esc(ra[n]).trimEnd()}</div>${win ? ([win].flat().length > 3 ? `\n<p>Windows:</p>\n<pre><code class="language-powershell">${[win].flat().map(esc).join('\n')}</code></pre>` : `\n<p>Windows: ${[win].flat().map((x) => `<code>${esc(x)}</code>`).join(n ? ' rồi ' : ' then ')}</p>`) : ''}`;

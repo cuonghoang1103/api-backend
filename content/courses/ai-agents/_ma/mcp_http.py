@@ -18,13 +18,17 @@ PEOPLE = {
 }
 
 
+HERE = f"http://127.0.0.1:{sys.argv[1]}/mcp"
+
+
 class Desk:
     async def verify_token(self, token: str) -> AccessToken | None:
         known = PEOPLE.get(sha256(token.encode()).hexdigest())
         if known is None:
             return None
         who, scopes = known
-        return AccessToken(token=token, client_id=who, scopes=scopes)
+        # ⟦our own tokens are made for this server; a real login service writes it|||token của ta được cấp cho máy chủ này; nơi đăng nhập thật sẽ ghi điều đó⟧
+        return AccessToken(token=token, client_id=who, scopes=scopes, resource=HERE)
 
 
 def offer() -> list[Tool]:
@@ -36,14 +40,14 @@ def offer() -> list[Tool]:
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1])
     settings = AuthSettings(
         issuer_url="https://login.saomai.example",
-        resource_server_url=f"http://127.0.0.1:{port}/mcp",
+        resource_server_url=HERE,
         required_scopes=["look"],
-        validate_token_resource=False,
+        validate_token_resource=True,
     )
-    app = build(shared_night(), offer).streamable_http_app(
+    night = shared_night(new="new" in sys.argv)
+    app = build(night, offer).streamable_http_app(
         json_response=True, token_verifier=Desk(), auth=settings
     )
-    uvicorn.run(app, port=port, log_level="error")
+    uvicorn.run(app, port=int(sys.argv[1]), log_level="error")

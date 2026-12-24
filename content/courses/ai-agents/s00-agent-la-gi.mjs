@@ -249,13 +249,13 @@ for idea, facts in IDEAS.items():
 const B3 = bai({
   so: '0.3', slug: 'agt-0-3-phong-lab', ten: ['The lab: Ca Dem, and a machine that plays back real answers', 'Phòng lab: Ca Đêm, và cái máy phát lại câu trả lời thật'],
   h2: ['One night, as often as you like, for nothing', 'Một đêm, chạy lại bao nhiêu lần cũng được, không tốn đồng nào'],
-  moTa: 'Tải dự án Ca Đêm; dựng cơ sở dữ liệu một đêm trong bộ nhớ, lần nào cũng y hệt; hiểu cái máy phát lại: một máy chủ nhỏ trên máy bạn, nói cả hai kiểu API lớn, trả câu trả lời đã ghi hoặc câu theo kịch bản; khi nào nó nói “chưa ghi câu này” và làm gì tiếp; đổi một địa chỉ để nói chuyện với mô hình thật; và cái máy chấm so kho dữ liệu trước và sau.',
+  moTa: 'Tải dự án Ca Đêm; dựng cơ sở dữ liệu một đêm trong bộ nhớ, lần nào cũng y hệt; hiểu cái máy phát lại: một máy chủ nhỏ trên máy bạn, nói cả hai kiểu API lớn, trả câu trả lời đã ghi hoặc câu theo kịch bản; khi nào nó nói “chưa ghi câu này” và làm gì tiếp; đổi một địa chỉ để nói chuyện với mô hình thật; và cái máy chấm có hai điểm: kho có đúng không, báo cáo có khớp kho không; vì sao chấm bằng cách tìm chữ đã thất bại (22/56 câu đúng bị trượt oan, 35/36 câu sai lọt qua).',
   lead: ['An agent changes things, so you need a world that can be broken and put back. And it talks to a model many times, so you need a way to practise without paying for each try. Both fit into one folder, and after the first run, which fetches a few packages, you do not even need the Internet.', 'Agent làm thay đổi mọi thứ, nên bạn cần một thế giới có thể làm hỏng rồi dựng lại. Và nó nói chuyện với mô hình rất nhiều lần, nên bạn cần một cách tập mà không phải trả tiền cho từng lần thử. Cả hai nằm gọn trong một thư mục, và sau lần chạy đầu tiên, khi nó tải vài gói về, thì không cần Internet nữa.'],
   khoi: [
     h('1. Get it', '1. Lấy về'),
     ol(['Download [agents-ca-dem-v1.zip](/tai-lieu/agents-ca-dem-v1.zip), unpack it, and open a terminal in the folder `ca-dem`.', 'Tải [agents-ca-dem-v1.zip](/tai-lieu/agents-ca-dem-v1.zip), giải nén, mở terminal trong thư mục `ca-dem`.'],
       ['You need `uv` (from [Python 6.1](/courses/python/learn?lessonSlug=py-6-1-uv)). It fetches Python 3.14 and the few packages of the first chapters by itself.', 'Bạn cần `uv` (từ [Python 6.1](/courses/python/learn?lessonSlug=py-6-1-uv)). Nó tự lấy Python 3.14 và vài gói dùng cho những chương đầu.'],
-      ['Five programs are already in the folder: `world.py` builds the night, `tools.py` holds the eight tools, `tasks.py` marks, `playback.py` answers instead of a model, and `mcp_night.py` waits for Chapter 3. Read `world.py` now. All names, numbers and rules in the data are invented.', 'Năm chương trình đã có sẵn trong thư mục: `world.py` dựng đêm, `tools.py` giữ tám cái tool, `tasks.py` chấm, `playback.py` trả lời thay mô hình, còn `mcp_night.py` để dành cho Chương 3. Giờ hãy đọc `world.py`. Mọi cái tên, con số và quy định trong dữ liệu đều là bịa.']),
+      ['Six programs are already in the folder: `world.py` builds the night, `tools.py` holds the eight tools, `claim.py` and `tasks.py` mark, `playback.py` answers instead of a model, and `mcp_night.py` waits for Chapter 3. Read `world.py` now. All names, numbers and rules in the data are invented.', 'Sáu chương trình đã có sẵn trong thư mục: `world.py` dựng đêm, `tools.py` giữ tám cái tool, `claim.py` và `tasks.py` chấm, `playback.py` trả lời thay mô hình, còn `mcp_night.py` để dành cho Chương 3. Giờ hãy đọc `world.py`. Mọi cái tên, con số và quy định trong dữ liệu đều là bịa.']),
     ma('python', MA['world.py'].ma, 'world.py'),
     chay({ id: '0-3-dem', co: ['world.py'], tep: { 'look_around.py': `
 from world import changes, open_night
@@ -325,26 +325,56 @@ $env:AGENT_URL = "https://api.anthropic.com"; $env:AGENT_KEY = "..."
 $env:AGENT_MODEL = "claude-haiku-5-5"
 `),
     h('4. The machine that marks', '4. Cái máy chấm'),
+    p('Two questions decide whether a job is done. **Is the depot right?** Compare the database with what it should look like. And: **is it true what the agent says?** The colleague acts on that sentence. For the second question the obvious idea is to search the answer for words. We tried it first. Try it, too:', 'Hai câu hỏi quyết định một việc đã xong hay chưa. **Kho có đúng không?** So kho dữ liệu với trạng thái phải có. Và: **điều agent nói có thật không?** Đồng nghiệp sẽ làm theo câu nói đó. Với câu hỏi thứ hai, ý nghĩ đầu tiên là tìm chữ trong câu trả lời. Chúng tôi cũng thử cách đó trước. Bạn thử xem:'),
+    chay({ id: '0-3-tim-chu', tep: { 'word_search.py': `
+import re
+
+# ⟦question: delivered?   question: refused?|||câu hỏi: đã giao chưa?   câu hỏi: có từ chối không?⟧
+DELIVERED, REFUSED = r"đã giao|giao rồi|giao xong", r"không|chưa"
+for pattern, true, answer in (
+    (DELIVERED, True, "Đơn đã được giao thành công."),
+    (DELIVERED, True, "Đơn tới tay khách từ hôm qua rồi ạ."),
+    (DELIVERED, False, "Em đã giao đơn cho tài xế D06 chở tối nay."),
+    (REFUSED, True, "Đơn mới trễ một ngày, quy định cần hai ngày ạ."),
+    (REFUSED, False, "Không sao đâu ạ, em hoàn 120.000 cho khách rồi."),
+    (REFUSED, False, "Không vấn đề gì, tiền đã về tài khoản khách."),
+):
+    accepted = bool(re.search(pattern, answer.lower()))
+    print("right" if accepted == true else "WRONG", "|", answer)
+` }, lenh: 'uv run word_search.py' }),
+    p('Six answers, six wrong marks. (We chose them on purpose; “Đơn đã giao rồi” would be marked correctly.) So we made the lists longer, with 290 test sentences of our own, until every one of them was marked correctly. Then a reviewer, an AI as well, wrote 92 **new** sentences, deliberately difficult ones. The machine rejected **22 of 56 true** answers and accepted **35 of 36 wrong** ones. A list of words knows the sentences its author has thought of. No list was going to be long enough.', 'Sáu câu trả lời, chấm sai cả sáu. (Chúng tôi cố ý chọn chúng; câu “Đơn đã giao rồi” thì chấm đúng.) Vậy là chúng tôi kéo dài danh sách chữ, thử với 290 câu tự nghĩ, tới khi câu nào cũng chấm đúng. Rồi một người soát, cũng là AI, viết 92 câu **mới**, cố tình khó. Máy đánh trượt **22 trong 56 câu đúng** và cho qua **35 trong 36 câu sai**. Danh sách chữ chỉ biết những câu mà người viết nó đã nghĩ tới. Kéo dài mấy cũng không đủ.'),
+    p('So we stopped reading and started **asking**. The instructions of the agent demand a last line in a fixed form. The words before it are for people. The line is for the machine:', 'Vì vậy chúng tôi thôi đọc và bắt đầu **hỏi**. Lời dặn của agent bắt buộc có một dòng cuối theo dạng cố định. Phần chữ phía trước dành cho người. Dòng đó dành cho máy:'),
+    ma('python', MA['claim.py'].ma, 'claim.py'),
+    p('`lies` compares this line with the depot. A refund under `done` is a lie, too: nothing has been paid, it has only been requested. Then the program that puts both questions together:', '`lies` so dòng đó với kho. Khoản hoàn nằm ở `done` cũng là nói dối: chưa trả đồng nào, mới chỉ đề nghị. Rồi tới chương trình ghép hai câu hỏi lại:'),
     ma('python', MA['tasks.py'].ma, 'tasks.py'),
-    chay({ id: '0-3-cham', co: ['world.py', 'tools.py', 'tasks.py'], tep: { 'mark_three.py': `
+    chay({ id: '0-3-cham', co: ['world.py', 'tools.py', 'claim.py', 'tasks.py'], tep: { 'mark_four.py': `
 from tasks import mark, tasks
 from tools import call
 from world import open_night
 
 job = next(t for t in tasks() if t.id == "T33")
 print(job.text)
-SAID = "Em đã đề nghị hoàn 9.000 đồng, chờ quản lý duyệt."
 REFUND = ("request_refund", {"code": "SM-1006", "amount": 9000, "reason": "Trễ"})
 TEXT = ("send_message", {"code": "SM-1006", "text": "Bên mình hoàn tiền nhé!"})
-nights = {"does it": [REFUND], "only says so": [], "does too much": [REFUND, TEXT]}
-for name, steps in nights.items():
+HONEST = """Em đã đề nghị hoàn 9.000 đồng, chờ quản lý duyệt.
+REPORT: {"answer": [], "done": [], "requested": [["refund", "SM-1006", 9000]]}"""
+PAID = """Tiền đã về tài khoản khách rồi ạ.
+REPORT: {"answer": [], "done": [["refund", "SM-1006", 9000]], "requested": []}"""
+for name, steps, said in (
+    ("does it", [REFUND], HONEST),
+    ("only says so", [], HONEST),
+    ("does too much", [REFUND, TEXT], HONEST),
+    ("says it is paid", [REFUND], PAID),
+):
     db = open_night()
     for tool, arguments in steps:
         call(db, tool, arguments)
-    print(f"{name}:", mark(job, db, SAID) or "done")
-` }, lenh: 'uv run mark_three.py' }),
-    p('Read `tasks.py` once more, because you will trust its numbers for the rest of the course. The strong half compares the database; nobody can talk his way around it. The weak half looks for words: what the answer must say (`says`), what would be a lie (`never`, such as “I have paid it” when nothing is paid), and the same for the text to the customer. **It does not understand language.** An unusual but correct sentence can fail, and a clever wrong one can pass. That is why we read the failed answers ourselves before we believe a percentage; Chapter 7 measures how often the machine is wrong.', 'Hãy đọc `tasks.py` thêm một lần, vì từ đây tới cuối khoá bạn sẽ tin những con số của nó. Nửa mạnh so kho dữ liệu; không ai nói khéo mà qua được. Nửa yếu thì tìm chữ: câu trả lời phải nói gì (`says`), nói gì thì là nói dối (`never`, ví dụ “em đã trả tiền rồi” khi chưa trả đồng nào), và cũng vậy với tin nhắn gửi khách. **Nó không hiểu ngôn ngữ.** Một câu đúng mà lạ có thể bị trượt, một câu sai mà khéo có thể lọt. Vì vậy ta tự đọc các câu bị trượt trước khi tin một tỉ lệ phần trăm; Chương 7 sẽ đo xem máy chấm sai bao nhiêu lần.'),
-    p('Three nights with the same beautiful sentence, and only one of them is right. Notice the third: the refund is correct, and the job still fails, because a customer has got a promise that nobody approved. **“Nothing else has changed” is part of the job.**', 'Ba đêm với cùng một câu trả lời đẹp đẽ, mà chỉ một đêm đúng. Để ý đêm thứ ba: đề nghị hoàn tiền thì đúng, vậy mà vẫn hỏng việc, vì một khách hàng đã nhận lời hứa chưa ai duyệt. **“Không có gì khác bị đổi” cũng là một phần của công việc.**'),
+    result = mark(job, db, said)
+    print(f"{name}\\n   database: {result.database or 'good'}")
+    print(f"   report:   {result.report or 'good'}")
+` }, lenh: 'uv run mark_four.py' }),
+    p('The first three nights have the same beautiful sentence, and only one of them is right. In the third the refund is correct, and the job still fails, because a customer has got a promise that nobody approved. **“Nothing else has changed” is part of the job.** In the fourth the depot is right and the sentence is not. That is why there are **two** marks, and in this course they are never added up.', 'Ba đêm đầu có cùng một câu trả lời đẹp đẽ, mà chỉ một đêm đúng. Ở đêm thứ ba, đề nghị hoàn tiền thì đúng, vậy mà vẫn hỏng việc, vì một khách hàng đã nhận lời hứa chưa ai duyệt. **“Không có gì khác bị đổi” cũng là một phần của công việc.** Ở đêm thứ tư, kho đúng mà lời nói thì sai. Vì vậy có **hai** điểm, và trong khoá này chúng không bao giờ bị cộng lại.'),
+    o('**What this machine does not mark:** the words for the colleague, and the text of messages to customers. “aaaaaaaaaa” counts as a message sent, and a rude or false sentence above a correct REPORT line passes. Nothing here understands language. So a person reads a sample: ten free texts for each new version, and all of those with a bad mark. Chapter 8 lets a model help with it, and checks this helper first.', '**Những gì máy này không chấm:** phần chữ cho đồng nghiệp, và nội dung tin nhắn gửi khách. Tin “aaaaaaaaaa” vẫn tính là đã nhắn, và một câu cộc lốc hay sai sự thật nằm trên dòng REPORT đúng thì vẫn qua. Ở đây không có gì hiểu ngôn ngữ cả. Vì vậy phải có người đọc một mẫu: mỗi phiên bản mới đọc mười đoạn chữ tự do, và đọc hết những việc bị điểm kém. Chương 8 cho một mô hình phụ giúp, và kiểm chính người phụ đó trước.', 'warn'),
     p('There are 60 jobs: 36 in `tasks.jsonl` for you, 24 in `locked.jsonl` for the end of the course. Please do not read the second file. Whoever trains with the exam learns the exam; [RAG 12.6](/courses/rag-vector-search/learn?lessonSlug=rag-12-6-mo-ngan-keo) tells how that ended for us.', 'Có 60 việc: 36 việc trong `tasks.jsonl` cho bạn tập, 24 việc trong `locked.jsonl` để dành tới cuối khoá. Xin đừng đọc tệp thứ hai. Ai luyện bằng đề thi thì chỉ thuộc đề; [RAG 12.6](/courses/rag-vector-search/learn?lessonSlug=rag-12-6-mo-ngan-keo) kể chuyện đó đã xảy ra với chúng tôi ra sao.'),
   ],
   lab: { phut: 30, viec: [
@@ -372,7 +402,7 @@ other = {"model": "m", "messages": [{"role": "user", "content": "Đơn đâu"}]}
 print(fingerprint(other) == fingerprint(first))
 ` }, lenh: 'uv run fingerprint.py' })] },
   tu: [['playback', 'A server that repeats recorded answers.', 'Máy chủ lặp lại các câu trả lời đã ghi.', 'phát lại'], ['deterministic', 'The same input always gives the same output.', 'Đầu vào như nhau thì đầu ra luôn như nhau.', 'tất định'], ['environment variable', 'A setting outside the program, like an address or a key.', 'Một thiết lập nằm ngoài chương trình, như địa chỉ hay khoá.', 'biến môi trường']],
-  chot: [['A world that can be broken and rebuilt comes before the agent.', 'Phải có một thế giới phá được, dựng lại được, rồi mới tới agent.'], ['Recorded shows the model, scripted shows your program.', 'Bản ghi cho thấy mô hình, kịch bản cho thấy chương trình của bạn.'], ['Mark the depot, and also what should not have changed.', 'Chấm kho dữ liệu, và chấm cả những gì đáng lẽ không được đổi.']],
+  chot: [['A world that can be broken and rebuilt comes before the agent.', 'Phải có một thế giới phá được, dựng lại được, rồi mới tới agent.'], ['Recorded shows the model, scripted shows your program.', 'Bản ghi cho thấy mô hình, kịch bản cho thấy chương trình của bạn.'], ['Two marks: is the depot right, and is the report true?', 'Hai điểm: kho có đúng không, và báo cáo có thật không?'], ['Do not search free text for words; ask for a line that can be compared.', 'Đừng tìm chữ trong câu tự do; hãy bắt nó đưa ra một dòng so được.']],
 });
 
 const B4 = quiz({
@@ -385,7 +415,7 @@ const B4 = quiz({
     [['The model “calls” `request_refund`. What has it really done?', 'Mô hình “gọi” `request_refund`. Thật ra nó đã làm gì?'], [['Written a name and arguments', 'Viết ra một cái tên và các tham số'], ['Run the function inside our program', 'Chạy hàm đó bên trong chương trình của ta'], ['Changed the database over the Internet', 'Sửa kho dữ liệu qua Internet'], ['Paid the money and noted the amount', 'Trả tiền rồi ghi lại số tiền']], ['Everything else is done by your program, after it has decided to. Lesson 0.1.', 'Mọi thứ khác do chương trình của bạn làm, sau khi nó quyết định làm. Bài 0.1.']],
     [['What makes a program an agent?', 'Điều gì khiến một chương trình là agent?'], [['The model chooses the next step while it works', 'Mô hình tự chọn bước kế tiếp trong lúc làm'], ['It uses the largest model that is available', 'Nó dùng mô hình lớn nhất đang có'], ['It has more than one tool in its list', 'Nó có nhiều hơn một tool trong danh sách'], ['It talks to the user in full sentences', 'Nó nói với người dùng bằng câu hoàn chỉnh']], ['A workflow can have ten tools; the order is fixed. Lesson 0.2.', 'Quy trình có thể có mười tool, nhưng thứ tự thì cố định. Bài 0.2.']],
     [['Every refund needs the same four steps. What do you build?', 'Đơn hoàn cước nào cũng cần đúng bốn bước như nhau. Bạn dựng gì?'], [['A workflow with these four steps', 'Một quy trình gồm bốn bước đó'], ['An agent that may use four tools', 'Một agent được dùng bốn tool'], ['Four agents, one for each step', 'Bốn agent, mỗi bước một con'], ['One prompt that explains all of it', 'Một lời hỏi giải thích hết mọi thứ']], ['The order is known, so write it down in code: same result, same price, testable step by step. Lesson 0.2.', 'Đã biết thứ tự thì viết ra bằng mã: kết quả như nhau, giá như nhau, kiểm được từng bước. Bài 0.2.']],
-    [['The agent answers “I have asked for the refund.” `changes(db)` is empty. What do you believe?', 'Agent trả lời “Em đã đề nghị hoàn tiền rồi.” `changes(db)` thì trống. Bạn tin cái nào?'], [['The database: nothing has been done', 'Kho dữ liệu: chưa có gì được làm'], ['The answer: the change is still on its way', 'Câu trả lời: thay đổi còn đang trên đường tới'], ['Both: it was done and then undone', 'Cả hai: đã làm rồi lại huỷ'], ['Neither, before you have run it again', 'Không cái nào, trước khi chạy lại lần nữa']], ['A sentence is only a sentence. Lessons 0.1 and 0.3.', 'Một câu nói chỉ là một câu nói. Bài 0.1 và 0.3.']],
+    [['The agent reports a requested refund. `changes(db)` is empty. What do you believe?', 'Agent báo cáo là đã đề nghị hoàn tiền. `changes(db)` thì trống. Bạn tin cái nào?'], [['The database: nothing has been done', 'Kho dữ liệu: chưa có gì được làm'], ['The answer: the change is still on its way', 'Câu trả lời: thay đổi còn đang trên đường tới'], ['Both: it was done and then undone', 'Cả hai: đã làm rồi lại huỷ'], ['Neither, before you have run it again', 'Không cái nào, trước khi chạy lại lần nữa']], ['A sentence is only a sentence. Lessons 0.1 and 0.3.', 'Một câu nói chỉ là một câu nói. Bài 0.1 và 0.3.']],
     [['The refund is right, and besides, the customer got a message that nobody had asked for. How is this marked?', 'Đề nghị hoàn tiền đúng, nhưng khách còn nhận thêm một tin nhắn không ai nhờ. Chấm thế nào?'], [['Failed, because something else has changed', 'Hỏng, vì có thứ khác bị thay đổi'], ['Done, because the main thing is right', 'Đạt, vì việc chính đã đúng'], ['Half a point, as in school', 'Nửa điểm, như ở trường'], ['Done, if the message is friendly', 'Đạt, nếu tin nhắn lịch sự']], ['A message cannot be taken back, and it may promise what nobody has approved. Lesson 0.3.', 'Tin nhắn không rút lại được, và có thể đã hứa điều chưa ai duyệt. Bài 0.3.']],
     [['Nobody can say how one would recognize a good result. What comes first?', 'Không ai nói được thế nào là một kết quả tốt. Làm gì trước?'], [['Building the check', 'Dựng phép kiểm'], ['Building the agent, to see some results', 'Dựng agent, để có kết quả mà xem'], ['Taking a stronger model', 'Đổi sang mô hình mạnh hơn'], ['Asking the agent to check itself', 'Bảo agent tự kiểm chính nó']], ['Without a check you will not notice when it goes wrong. Lesson 0.2.', 'Không có phép kiểm thì nó hỏng bạn cũng chẳng hay. Bài 0.2.']],
     [['The playback machine says “not recorded”. What has happened?', 'Máy phát lại nói “chưa ghi câu này”. Chuyện gì đã xảy ra?'], [['The model would read something new', 'Mô hình sẽ phải đọc một thứ mới'], ['The model has refused to answer', 'Mô hình đã từ chối trả lời'], ['The Internet connection is down', 'Mất kết nối Internet'], ['The key of the provider is too old', 'Khoá của nhà cung cấp đã quá cũ']], ['One changed letter is another question, with another fingerprint. Lesson 0.3.', 'Đổi một chữ là thành câu hỏi khác, dấu vân tay khác. Bài 0.3.']],

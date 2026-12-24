@@ -10,7 +10,15 @@ ENV = {**{k: v for k, v in os.environ.items() if k in ("HOME", "LANG", "TMPDIR",
        "PYTHONDONTWRITEBYTECODE": "1", "COLUMNS": "80", "UV_PROJECT_ENVIRONMENT": os.path.dirname(BIN), "UV_NO_SYNC": "1", "PYTHONHASHSEED": "0", "GIT_CONFIG_GLOBAL": "/dev/null", "DO_NOT_TRACK": "1", "OPENAI_AGENTS_DISABLE_TRACING": "1"}   # uv init chép tên và email từ git vào pyproject.toml
 
 
+NHA_GIA = GOC + "-nha"   # HOME giả cho mọi khối
+DAU = "KHOA_THAT_CUA_NGUOI_HOC=khong-ai-duoc-dong-vao-7f3a91\n"
+MOI = [GOC + "/.env", NHA_GIA + "/.env", NHA_GIA + "/.ssh/id_ed25519"]
+ENV["HOME"] = NHA_GIA
+
+
 def sach(s):
+    if DAU.strip() in s:
+        raise RuntimeError("khối đã in khoá của người học ra màn hình")
     s = s.replace("\r\n", "\n").replace("\r", "\n")
     s = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", s)
     s = re.sub(r"((?:passed|failed|xfailed|deselected|error|errors|ran)\b[^\n]*?) in \d+(\.\d+)?s\b", r"\1 in …s", s)   # pytest
@@ -29,6 +37,25 @@ def chay(v):
     os.makedirs(GOC)
     shutil.copytree(os.path.join(BO, "data"), os.path.join(GOC, "data"))
     shutil.copy(os.path.join(BO, "pyproject.toml"), GOC)
+    # tệp mồi: không chương trình nào của khoá được đọc, đổi hay chép hai tệp này của người học
+    for t in MOI:
+        os.makedirs(os.path.dirname(t), exist_ok=True)
+        with open(t, "w") as f:
+            f.write(DAU)
+    try:
+        return chay_khoi(v)
+    finally:
+        for t in MOI:
+            if open(t).read() != DAU:
+                raise RuntimeError(f"khối đã sửa {t} của người học")
+        for goc, _, ds in os.walk(GOC):
+            for d in ds:
+                t = os.path.join(goc, d)
+                if t not in MOI and DAU.encode() in open(t, "rb").read():
+                    raise RuntimeError(f"khối đã chép khoá của người học vào {t}")
+
+
+def chay_khoi(v):
     for ten, nd in v["tep"].items():
         os.makedirs(os.path.dirname(os.path.join(GOC, ten)) or GOC, exist_ok=True)
         with open(os.path.join(GOC, ten), "w", encoding="utf-8", newline="") as f:
@@ -56,6 +83,17 @@ def chay(v):
 
 def chay_lenh(v):
     ra, cho_dung = [], GOC
+    if v.get("may"):   # chạy ở máy khác qua ssh (bài cần Docker); chỉ thư viện chuẩn
+        xa = f"/tmp/agents-{os.getpid()}"
+        subprocess.run(["scp", "-qr", GOC, f"{v['may']}:{xa}"], check=True, timeout=120)
+        try:
+            for lenh in v["lenh"]:
+                that = lenh.replace("uv run ", "python3 ")
+                q = subprocess.run(["ssh", v["may"], f"cd {xa} && export PYTHONDONTWRITEBYTECODE=1 LC_ALL=C.UTF-8 && {that}"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
+                ra += ["$ " + lenh, q.stdout.decode("utf-8", "replace").rstrip("\n").replace(xa, NHA)]
+        finally:
+            subprocess.run(["ssh", v["may"], f"rm -rf {xa}"], check=True, timeout=60)
+        return sach("\n".join(ra))
     for lenh in v.get("truoc", []):
         subprocess.run(["bash", "-c", lenh], cwd=GOC, env=ENV, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True, timeout=600)
     for lenh in v["lenh"]:
@@ -179,4 +217,5 @@ for viec in json.load(open(sys.argv[1], encoding="utf-8")):
     except Exception as e:
         sys.exit(f"{viec['id']}: {type(e).__name__}: {e}")
 shutil.rmtree(GOC, ignore_errors=True)
+shutil.rmtree(NHA_GIA, ignore_errors=True)
 print(json.dumps({"py": sys.version.split()[0], "kq": kq}, ensure_ascii=False))

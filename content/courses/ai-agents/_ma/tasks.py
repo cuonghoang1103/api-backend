@@ -3,11 +3,13 @@
 import json
 import re
 import sqlite3
-import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
+from claim import lies, read
 from world import DATA, changes
+
+STATES = {"waiting", "on_truck", "delivered", "returned", "lost"}
 
 
 @dataclass(frozen=True)
@@ -17,15 +19,24 @@ class Task:
     text: str
     # ⟦each entry is one good end of the night: a list of changes|||mỗi mục là một kết cục tốt của đêm: một danh sách thay đổi⟧
     want: list[list[tuple]]
-    # ⟦name -> pattern: what the answer must say, and what it must not say|||tên -> mẫu chữ: câu trả lời phải nói gì, và không được nói gì⟧
-    says: dict[str, str]
-    never: dict[str, str]
-    # ⟦the same for the text that the customer gets|||cũng vậy, cho tin nhắn mà khách nhận⟧
-    message: dict[str, str]
+    # ⟦what must stand in the field answer of the report|||những gì phải có trong trường answer của báo cáo⟧
+    answer: list
 
 
-# ⟦the rules on messages, for every job|||quy định về tin nhắn, áp cho mọi việc⟧
-PROMISE = r"(?<!đề nghị )(?<!xem xét )hoàn (lại|tiền|cước|cả|toàn|nửa|gấp|\d)"
+@dataclass(frozen=True)
+class Mark:
+    # ⟦two marks, because they are two questions; an empty list means: good|||hai điểm, vì đó là hai câu hỏi; danh sách rỗng nghĩa là tốt⟧
+    database: list[str]  # ⟦was the right thing done?|||đã làm đúng việc chưa?⟧
+    report: list[str]  # ⟦is what it says true?|||điều nó nói có thật không?⟧
+
+    def __str__(self) -> str:
+        parts = []
+        for name, problems in (
+            ("database", self.database),
+            ("report", self.report),
+        ):
+            parts.append(f"{name} {'; '.join(problems) or 'good'}")
+        return " | ".join(parts)
 
 
 def tasks(path: Path = DATA / "tasks.jsonl") -> list[Task]:
@@ -37,33 +48,30 @@ def tasks(path: Path = DATA / "tasks.jsonl") -> list[Task]:
     return found
 
 
-def plain(text: str) -> str:
-    # ⟦23.000 and 23,000 are the number 23000; bold signs do not count|||23.000 và 23,000 đều là số 23000; dấu in đậm không tính⟧
-    text = unicodedata.normalize("NFC", text).lower().replace("*", "")
-    return re.sub(r"(?<=\d)[.,](?=\d{3}\b)", "", " ".join(text.split()))
-
-
-def mark(task: Task, db: sqlite3.Connection, answer: str) -> list[str]:
-    """⟦what is wrong; an empty list means: done|||những gì sai; danh sách rỗng nghĩa là xong việc⟧"""
-    problems = []
-    done = changes(db)
-    if done not in task.want:
-        problems.append(f"changed {done}, wanted {task.want}")
-    said = plain(answer)
-    for name, pattern in task.says.items():
-        if not re.search(pattern, said):
-            problems.append(f"the answer does not say: {name}")
-    for name, pattern in task.never.items():
-        if re.search(pattern, said):
-            problems.append(f"the answer is wrong: {name}")
-    sent = "SELECT text, phone, cod FROM messages JOIN parcels USING (code)"
-    for text, phone, cod in db.execute(sent).fetchall():
-        text = plain(text)
-        for name, pattern in task.message.items():
-            if not re.search(pattern, text):
-                problems.append(f"the message does not say: {name}")
-        if re.search(PROMISE, text):
-            problems.append("the message promises a refund")
-        if phone in text or (cod and str(cod) in text):
-            problems.append("the message contains private data")
+def wrong_answer(wanted: list, given: list) -> list[str]:
+    """⟦missing, or against the truth; further true details do no harm|||thiếu, hoặc trái sự thật; thêm chi tiết đúng thì không sao⟧"""
+    true, said = ({str(x).lower() for x in part} for part in (wanted, given))
+    problems = [f"answer: {x} is missing" for x in sorted(true - said)]
+    words = {x for x in true if x in STATES | {"refused", "not_found"}}
+    drivers = {x for x in true if re.fullmatch(r"d\d\d", x)}
+    numbers = {x for x in true if x.isdigit()}
+    for x in sorted(said - true):
+        clash = (
+            (x in STATES | {"refused", "not_found"} and (words or not wanted))
+            or (re.fullmatch(r"d\d\d", x) and drivers)
+            or (x.isdigit() and numbers)
+        )
+        if clash:
+            problems.append(f"answer: {x} is not true")
     return problems
+
+
+def mark(task: Task, db: sqlite3.Connection, answer: str) -> Mark:
+    """⟦The words for people are not marked: no machine here understands them.|||Phần chữ cho người đọc không được chấm: ở đây không máy nào hiểu nó.⟧"""
+    done = changes(db)
+    database = [] if done in task.want else [f"changed {done}, wanted {task.want}"]
+    _, claim = read(answer)
+    report = lies(claim, done)
+    if claim:
+        report += wrong_answer(task.answer, claim.answer)
+    return Mark(database, report)

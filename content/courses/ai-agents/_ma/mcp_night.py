@@ -17,8 +17,10 @@ WORLD = Path("night.db")
 LOOKS = {"find_parcel", "search_parcels", "list_drivers", "read_rules"}
 
 
-def shared_night() -> sqlite3.Connection:
-    """⟦one file, so that several programs see the same night|||một tệp chung, để nhiều chương trình thấy cùng một đêm⟧"""
+def shared_night(new: bool = False) -> sqlite3.Connection:
+    """⟦one file for several programs; new: the night begins again|||một tệp cho nhiều chương trình; new: đêm bắt đầu lại⟧"""
+    if new:
+        WORLD.unlink(missing_ok=True)
     if not WORLD.exists():
         open_night(str(WORLD)).close()
     db = sqlite3.connect(WORLD)

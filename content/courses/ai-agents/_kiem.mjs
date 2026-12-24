@@ -95,6 +95,9 @@ for (const x of KHOI.filter((k) => !k.id.includes('codelab'))) {
 }
 // không có khối nào trong khoá này được chết giữa chừng mà người soạn không hay
 for (const [id, v] of Object.entries(JSON.parse(fs.readFileSync(new URL('_ket-qua.json', thu), 'utf8')))) if (v.ra?.some((x) => /Traceback \(most recent call last\)/.test(x))) bao(id, 'chương trình dừng vì lỗi (Traceback)');
+// An toàn cho người học: mã mẫu không đọc, ghi, xoá tệp thật và không gọi ra mạng ngoài. (_chay.py còn đặt tệp mồi .env và ~/.ssh rồi kiểm lại sau mỗi khối.)
+const CAM = [[/(?<!fake)(?<!['"]\*)\.env\b(?!\w)/, 'đụng tới .env thật'], [/Path\.home|expanduser|\.ssh|["']~\//, 'đụng tới thư mục nhà'], [/rmtree\(|os\.remove\(|shell=True/, 'xoá tệp hoặc mở shell'], [/https?:\/\/(?!127\.0\.0\.1|localhost|[\w.-]*\.example\b|\{)/, 'gọi địa chỉ ngoài']];
+for (const { id, tep } of KHOI) for (const [ten, ma] of Object.entries(tep)) for (const [mau, loi] of CAM) { const m = String(ma).match(mau); if (m) bao(id, ten, loi, m[0]); }
 const { THIEU } = await import('./_chung.mjs');
 if (THIEU.length) console.log(`⚠ ${THIEU.length} chỗ chưa có câu trả lời thật (chưa gộp lên web được): ${THIEU.map((x) => x.id).join(', ')}`);
 console.log(`${KHOI.length} khối chạy · ${soan} bài đã soạn · ${cau} câu quiz · đúng là câu dài nhất ${dai} (${Math.round((100 * dai) / cau)}%) · vị trí ${vt} · ${links.size} liên kết`);

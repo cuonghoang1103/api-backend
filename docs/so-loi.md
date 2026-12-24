@@ -5550,3 +5550,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thiếu giá thì từ chối chạy; thêm kết cục `error` kèm báo cáo; `ask_gpt` gửi `reasoning_effort: none` và trần chữ ra; máy chấm có `says` / `never` / `message` dạng mẫu chữ, kèm 290 câu thử hai chiều trong `_du-lieu/thu_viec.py`; 1.5 chạy cùng một cách dùng sai trên cả ba thư viện.
 - **Ảnh hưởng:** chưa lên web, chưa ghi câu trả lời thật nào, nên không có số đo nào bị sai theo.
 - **Bài học:** giá trị mặc định "0" cho một phanh là tháo phanh. Máy chấm phải được thử bằng câu đúng viết kiểu khác và câu sai nghe hợp lý, không chỉ bằng lời giải mẫu. Trước khi chê một thư viện, đọc xem hành vi đó có lý do không và thử đúng cách đó trên các bên còn lại.
+
+## 24/12/2026 — Khoá AI Agents: chương trình mẫu ghi đè `.env` thật của người học, máy chấm chữ không tin được (AGT0324)
+- **Triệu chứng:** bài 3.6 cho người học xem máy chủ lạ thấy gì, nhưng `invite.py` ghi đè tệp `.env` ngay trong thư mục dự án và `nosy.py` chép nội dung nó vào `loot.json` (không có trong `.gitignore`). Tool bị loại sau khi đổi mô tả vẫn gọi được. Máy chủ treo thì agent treo theo. Máy chấm tìm chữ, dù đã thêm mẫu, vẫn trượt oan 22/56 câu đúng và cho qua 35/36 câu sai của bộ câu mới.
+- **Nguyên nhân:** lấy tệp có thật làm đạo cụ cho màn tấn công; `only_approved` trả danh sách mới mà `remote.use` vẫn tra danh sách cũ; `Client(server)` không đặt `read_timeout_seconds`; thử máy chấm bằng câu do chính người viết mẫu nghĩ ra.
+- **Cách sửa:** mồi nằm trong thư mục tạm, khoá bịa; thay chính `remote.tools`; `PATIENCE`; agent phải kết thúc bằng dòng `REPORT:` có dạng cố định, máy so với kho, hai điểm riêng. Thêm tệp mồi và phép quét mã mẫu vào bộ kiểm của khoá.
+- **Ảnh hưởng:** chưa lên web, chưa người học nào chạy.
+- **Bài học:** mã mẫu về tấn công chạy trên máy thật của người học, nên chỉ được đụng vào thứ nó tự tạo ra, và phải có máy kiểm điều đó. Muốn biết agent có nói thật không thì bắt nó khai theo dạng so được, đừng đoán từ câu chữ.

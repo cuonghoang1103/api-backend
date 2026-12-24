@@ -84,8 +84,8 @@ def run(
             break
         try:
             turn = ask(SYSTEM, history, tools, name)
-        except (RuntimeError, httpx.HTTPError) as e:
-            reason, problem = "error", str(e)
+        except (RuntimeError, httpx.HTTPError, KeyError) as e:
+            reason, problem = "error", f"{type(e).__name__}: {e}"
             break
         rounds += 1
         dollars += price(name, turn)

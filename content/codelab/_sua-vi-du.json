@@ -1336,6 +1336,509 @@
    "truong": "explanation",
    "cu": "Optimal selection: renovate rooms 0 and 3 (scores 9 and 7), total = 16. Wait, rooms 0 and 3 are not adjacent, so this is valid. Actually the optimal is rooms 0 and 3 for 9+7=16, or rooms 0 and 4 for 9+2=11, or room 0 alone for 9. Let's recalculate: rooms 0 and 3 gives 9+7=16. But can we do better? Rooms 0, 3 = 16. Rooms 1, 3 = 1+7=8. Rooms 0, 4 = 11. The maximum is 16. Let me reconsider - rooms 2 and 4 are not adjacent (index 2 and 4), so 3+2=5. Rooms 0, 2, 4 are NOT all valid since 0 and 2 are adjacent. Actually with n=5: room indices 0,1,2,3,4. Non-adjacent means no two selected rooms have consecutive indices. Rooms 0 and 3: gap of 2, valid. Rooms 0 and 3 = 9+7=16. Rooms 1 and 4 = 1+2=3. Rooms 1,3 = 1+7=8. The maximum is 16. (Note: room 3 has adjacent rooms 2 and 4; room 0 has adjacent only room 1)",
    "moi": "Renovate rooms 0 and 3 (scores 9 and 7) for a total of 16. They are not adjacent. The other good choice, rooms 0, 2 and 4, gives only 9+3+2 = 14."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "select-scientific-instruments-for-space-probe",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "14",
+   "moi": "13"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "select-scientific-instruments-for-space-probe",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Take instruments 1 and 4: weight=3+2=5, power=4+3=7, value=5+4=9. Better: take instruments 2 and 4: weight=4+2=6, power=5+3=8, value=6+4=10. Best: instruments 3 and 4: weight=5+2=7, power=6+3=9, value=8+4=12. Even better: instruments 1 and 2 and 4: weight=3+4+2=9 exceeds limit. The optimal is instruments 2 and 3: weight=9 exceeds. Actually instruments 1 and 2: weight=7, power=9, value=11. The optimal is instruments 2 and 4: value=10. Wait, let me recalculate. Actually instruments 3 and 4: weight=7, power=9, value=12. Or instruments 1,2,4 exceeds weight. So 12 is not right. Let me try 1 and 3: weight=8, power=10, value=13. That's it! Answer is 13.",
+   "moi": "Take instruments 1 and 3: weight = 3+5 = 8, power = 4+6 = 10, value = 5+8 = 13. The next best pair, instruments 3 and 4, gives 8+4 = 12. Any three instruments weigh at least 3+4+2 = 9, which is over the limit of 8."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "task-dependency-level-calculator",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "3\n1\n0",
+   "moi": "4\n1\n0"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "task-dependency-level-calculator",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "project_config has no dependencies (level 0). setup depends on project_config (level 1). build depends on setup which has level 1, so build is level 2. test depends on build (level 3). deploy depends on test (level 4). Wait, let me recalculate: project_config=0, setup=1, build=2, test=3, deploy=4. But output shows deploy=3... Actually let's trace: project_config (0 deps) = level 0. setup depends on [project_config], max dep level = 0, so setup = 1. build depends on [setup], max dep level = 1, so build = 2. test depends on [build], max dep level = 2, so test = 3. deploy depends on [test], max dep level = 3, so deploy = 4. The example output shows 3 for deploy, so let me verify the topological levels are calculated as described in problem statement.",
+   "moi": "project_config has no dependencies, so it is level 0. Each later task depends on the one before it: setup is level 1, build is level 2, test is level 3 and deploy is level 4. The queries ask for deploy (4), setup (1) and project_config (0)."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "treap-based-order-statistics-tree-for-dynamic-rank-queries",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "3\n7\n3\n2\n5",
+   "moi": "3\n7\n3\n3\n7"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "treap-based-order-statistics-tree-for-dynamic-rank-queries",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "After inserting [10, 5, 15, 3, 7]:\n- K 0: 0th smallest = 3\n- K 2: 2nd smallest = 7\n- C 8: count of keys < 8 = 3 (5, 3, 7)\n- R 10: rank of 10 = 2 (two keys smaller: 3, 5, 7)\nAfter deleting 5, remaining keys: [10, 15, 3, 7]\n- K 1: 1st smallest = 5 (or 7? let's recalculate)\nWait, after delete 5: [10, 15, 3, 7] sorted = [3, 7, 10, 15], so K 1 = 7",
+   "moi": "After the inserts the sorted keys are [3, 5, 7, 10, 15].\n- K 0: the smallest key is 3\n- K 2: the key at index 2 is 7\n- C 8: three keys are below 8 (3, 5, 7)\n- R 10: three keys are below 10 (3, 5, 7), so its rank is 3\nAfter deleting 5 the sorted keys are [3, 7, 10, 15].\n- K 1: the key at index 1 is 7"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-bipartite-property-in-social-network-groupings",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Users 0, 1, 2 form a triangle. Try coloring: assign color A to 0, then 1 must be color B, then 2 must be color A to avoid conflict with edge 2-0. But edge 1-2 connects color B to color A which is fine... Wait, let's recheck: 0-A, 1-B (edge 0-1), 2-A (edge 1-2), but edge 2-0 connects A to A — conflict! The triangle is a cycle of length 3 (odd), hence not bipartite.",
+   "moi": "Users 0, 1 and 2 form a triangle. Give user 0 color A. User 1 is a friend of 0, so it must be B. User 2 is a friend of 1, so it must be A. But the edge 2-0 then joins two users of color A, a conflict. A cycle of length 3 is odd, hence the graph is not bipartite."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-red-black-tree-invariants",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "False",
+   "moi": "True"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-red-black-tree-invariants",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Root 5 (black) has two red children (3 and 7), which is fine. However, both children are red leaves and they are adjacent red nodes - this is allowed. Wait, actually there's no violation here! The issue is that NIL leaves are implicitly black. Let me reconsider... Actually this tree IS valid! Let me use a different example.",
+   "moi": "Root 5 is black and both children are red leaves. The two red nodes are siblings, not parent and child, so the red constraint holds. Every path from the root to a NIL leaf passes the same number of black nodes, so the tree is valid."
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-red-black-tree-invariants",
+   "viDu": 5,
+   "truong": "output",
+   "cu": "True",
+   "moi": "False"
+  },
+  {
+   "track": "data-structures-algorithms",
+   "slug": "verify-red-black-tree-invariants",
+   "viDu": 5,
+   "truong": "explanation",
+   "cu": "Root is black, both children are valid (no adjacent reds), black height is consistent (1 black node on all paths).",
+   "moi": "The root is black and no two adjacent nodes are red, but the black heights differ. Going left, the path passes 5 (black) and 3 (red). Going right, it passes 5 (black) and 7 (black), one more black node, so property 5 fails."
+  },
+  {
+   "track": "deploy-vps",
+   "slug": "implement-a-progressive-canary-release-weight-manager",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Error: Invalid weight. Canary (33) + Stable (67) = 100, but weights must be integers.\nStable weight would be 67 (fractional). Use integer weights only.",
+   "moi": "Canary weight set to 33%, stable weight: 67%"
+  },
+  {
+   "track": "deploy-vps",
+   "slug": "implement-a-progressive-canary-release-weight-manager",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "The set-weight command validates that both weights are integers. 33 leaves 67 for stable, which is valid actually — let me reconsider... 100-33=67 which IS an integer, so this should succeed. Example corrected: input 33 should output 'Canary weight set to 33%, stable weight: 67%'",
+   "moi": "The weight must be an integer from 0 to 100, and stable takes the rest: 100 - 33 = 67. Both are integers and they sum to 100, so the command succeeds."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-cdn-cache-hit-ratio-for-static-asset-distribution",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "req1 MISS\nreq2 HIT\nreq3 MISS\nreq4 MISS\nreq5 HIT\nreq6 MISS\n\nCache hit ratio: 33.33%\nByte hit ratio: 33.33%",
+   "moi": "req1 MISS\nreq2 HIT\nreq3 MISS\nreq4 MISS\nreq5 HIT\nreq6 MISS\n\nCache hit ratio: 33.33%\nByte hit ratio: 37.74%"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-cdn-cache-hit-ratio-for-static-asset-distribution",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "req1 at t=100: Cache empty → MISS, entry stored with expiry at t=400.\nreq2 at t=200: Same URL, expiry (400) ≥ 200 → HIT.\nreq3 at t=300: New URL, cache empty → MISS, entry stored with expiry at t=900.\nreq4 at t=500: Same URL as req1, but expiry (400) < 500 → expired → MISS, cache refreshed.\nreq5 at t=700: Same URL as req3, expiry (900) ≥ 700 → HIT.\nreq6 at t=800: New URL → MISS.\n\nResult: 2 hits out of 6 requests = 33.33% hit ratio.\nBytes from cache: 5000 + 15000 = 20000\nTotal bytes requested: 6 × average... wait, using per-request sizes:\nFrom cache (hits): 5000 + 15000 = 20000 bytes\nTotal: 5000 + 5000 + 15000 + 5000 + 15000 + 8000 = 53000 bytes\nByte hit ratio: 20000 / 53000 = 37.74%\n\nActually let me recalculate:\nHits: req2 (5000 bytes) + req5 (15000 bytes) = 20000 bytes\nTotal: 5000 + 5000 + 15000 + 5000 + 15000 + 8000 = 53000 bytes\nByte ratio: 20000/53000 = 0.377... = 37.74%",
+   "moi": "req1 at t=100: Cache empty → MISS, entry stored with expiry at t=400.\nreq2 at t=200: Same URL, expiry (400) ≥ 200 → HIT.\nreq3 at t=300: New URL → MISS, entry stored with expiry at t=900.\nreq4 at t=500: Same URL as req1, but expiry (400) < 500 → expired → MISS, cache refreshed.\nreq5 at t=700: Same URL as req3, expiry (900) ≥ 700 → HIT.\nreq6 at t=800: New URL → MISS.\n\n2 hits out of 6 requests = 33.33%.\nBytes from cache: 5000 (req2) + 15000 (req5) = 20000.\nTotal bytes: 5000 + 5000 + 15000 + 5000 + 15000 + 8000 = 53000.\nByte hit ratio: 20000 / 53000 = 37.74%."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-dns-cache-expiration-and-refresh-timing",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "FRESH\nCACHED\nFRESH\nCACHED\nCACHED\nFRESH",
+   "moi": "FRESH\nCACHED\nFRESH\nFRESH\nCACHED\nCACHED"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-dns-cache-expiration-and-refresh-timing",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Line 1-3: Define 3 DNS records with their TTLs.\n\nLine 4 (t=0): Query www.example.com A - no cache exists, results in FRESH lookup.\nLine 5 (t=60): Same query - still within 300s TTL, returns CACHED.\nLine 6 (t=120): Query mail.example.com A - different record, cache miss, FRESH.\nLine 7 (t=300): Query www.example.com A - at exactly TTL boundary, TTL has expired, FRESH.\nLine 8 (t=360): Same query again - fresh lookup now, cache with 0 remaining, CACHED.\nLine 9 (t=610): Query mail.example.com A - 600s TTL expired (expired at t=720? No, cached at t=120, expires at 720. Wait - let me recalculate: cached at 120, TTL=600, expires at 720. At t=610, still within TTL, so CACHED.)\n\nActually: cached at 120, TTL=600, expires at 720. At t=610, TTL remaining = 720-610 = 110 seconds > 0, so CACHED.",
+   "moi": "The first 3 lines define the records and their TTLs.\n\nt=0, www: nothing in cache → FRESH, cached until t=300.\nt=60, www: 60 < 300 → CACHED.\nt=120, mail: first query for this name → FRESH, cached until t=720.\nt=300, www: the TTL ends exactly now, so the entry has expired → FRESH, cached again until t=600.\nt=360, www: 360 < 600 → CACHED.\nt=610, mail: 610 < 720, with 110 seconds left → CACHED."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-registration-vs-renewal-cost-savings",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Cheapest registration: Cloudflare (7.50)\nCheapest renewal: Cloudflare (5.50)\nBest 3-year value: Cloudflare (18.50)\nSavings potential: 27.47",
+   "moi": "Cheapest registration: Cloudflare (7.50)\nCheapest renewal: Cloudflare (5.50)\nBest 3-year value: Cloudflare (18.50)\nSavings potential: 21.47"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-registration-vs-renewal-cost-savings",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Cloudflare has the lowest registration (7.50) and renewal (5.50). For 3 years: Cloudflare costs 7.50 + 5.50 + 5.50 = 18.50. Namecheap 3-year: 11.99 + 10.99 + 10.99 = 33.97. GoDaddy 3-year: 9.99 + 14.99 + 14.99 = 39.97. Savings = 39.97 - 18.50 = 21.47... wait let me recalculate: 39.97 - 18.50 = 21.47. But the expected output shows 27.47, so there may be a discrepancy. Let me correct: 39.97 - 18.50 = 21.47. Actually looking at my example again, I need to fix the expected output to be 21.47. Hmm but I should keep the example consistent. Let me use: 3 registrars where max 3-year is clearly different.",
+   "moi": "Cloudflare has the lowest registration (7.50) and renewal (5.50). Three years cost one registration and two renewals: Cloudflare 7.50 + 5.50 + 5.50 = 18.50, Namecheap 11.99 + 10.99 + 10.99 = 33.97, GoDaddy 9.99 + 14.99 + 14.99 = 39.97. Savings = 39.97 - 18.50 = 21.47."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-registration-vs-renewal-cost-savings",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Cheapest registration: Porkbun (6.99)\nCheapest renewal: Porkbun (9.99)\nBest 3-year value: Porkbun (26.97)\nSavings potential: 25.03",
+   "moi": "Cheapest registration: Porkbun (6.99)\nCheapest renewal: Porkbun (9.99)\nBest 3-year value: Porkbun (26.97)\nSavings potential: 9.03"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-registration-vs-renewal-cost-savings",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Porkbun wins all categories. 3-year costs: Porkbun=26.97, Dynadot=33.95, Hover=34.00, Google=36.00. Savings = 36.00 - 26.97 = 9.03... No wait, let me recalculate. Max 3-year is Google at 36.00. 36.00 - 26.97 = 9.03. The expected output should be 9.03.",
+   "moi": "Porkbun wins all categories. The 3-year costs are Porkbun 26.97, Dynadot 33.95, Hover 34.00 and Google Domains 36.00. Savings = 36.00 - 26.97 = 9.03."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "oldsite.org|2024-04-01|2024-04-01|2024-12-01|YES",
+   "moi": "oldsite.org|2023-05-01|2024-05-01|2024-12-01|YES"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "DOMAIN: oldsite.org | ELIGIBLE: NO | Wait 45 days until 2024-06-30",
+   "moi": "DOMAIN: oldsite.org | ELIGIBLE: NO | Wait 15 days until 2024-06-30"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Last transfer was Apr 1, 2024. 60-day lock expires Jun 30, 2024. Also expiration Dec 2024 is >60 days away so not blocking. 45 days from Jun 15.",
+   "moi": "The last transfer was on May 1, 2024, and 60 days later is June 30, 2024. That is 15 days after June 15. The expiration in December is more than 60 days away, so it does not block anything."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "DOMAIN: expiring.net | ELIGIBLE: NO | Wait 14 days until 2024-06-29",
+   "moi": "DOMAIN: expiring.net | ELIGIBLE: NO | Transfer blocked: expires in 16 days, less than 60"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "Last transfer Jan 2023 satisfies 60-day rule. But expiration Jul 1 is only 16 days away (Jul 1 - Jun 15 = 16 days). 60-day rule blocks until 14 days after expiration when 60-day post-expiration window passes.",
+   "moi": "The last transfer in January 2023 is more than 60 days ago. But the domain expires on July 1, only 16 days after June 15, and a domain cannot transfer within 60 days of its expiration."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "DOMAIN: newdomain.io | ELIGIBLE: NO | Wait 5 days until 2024-05-25",
+   "moi": "DOMAIN: newdomain.io | ELIGIBLE: NO | Wait 34 days until 2024-07-19"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "calculate-domain-transfer-eligibility-and-estimated-completion-date",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Never transferred, so use registration date May 20. 60-day lock expires May 20 + 60 = Jul 19. Wait until May 25 (from Jun 15) is the limiting factor. Actually 60 days from May 20 is Jul 19, so from Jun 15 wait is 34 days.",
+   "moi": "The domain was never transferred, so the 60 days count from the registration date: May 20 + 60 days = July 19, which is 34 days after June 15."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "debug-dmarc-alignment-failures-in-multi-domain-email-architectures",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Case 0: SPF=pass DKIM=pass DMARC=fail - SPF aligned (relaxed), DKIM not aligned (thirdparty.com not subdomain of example.com)",
+   "moi": "Case 0: SPF=pass DKIM=pass DMARC=fail - Both checks pass for thirdparty.com, but neither SPF nor DKIM is aligned with example.com"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "debug-dmarc-alignment-failures-in-multi-domain-email-architectures",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "SPF: MailFrom thirdparty.com - in relaxed mode, this is NOT a subdomain of example.com, so SPF alignment FAILS. Wait - actually thirdparty.com is completely different, so even relaxed alignment fails. DKIM d=thirdparty.com also fails alignment. Neither mechanism aligns, so DMARC fails.",
+   "moi": "SPF and DKIM both pass, but for the domain thirdparty.com. The From domain is example.com. Relaxed alignment only accepts domains that share the same organizational domain, and thirdparty.com does not, so neither mechanism is aligned. DMARC needs at least one aligned pass, so it fails."
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "simulate-stale-while-revalidate-cache-behavior",
+   "viDu": 1,
+   "truong": "input",
+   "cu": "1000 3600 1800\n5\n6\n1050\n3500\n3510\n5500\n6000",
+   "moi": "1000 3600 1800\n5\n4\n1050\n4700\n4702\n4710"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "simulate-stale-while-revalidate-cache-behavior",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Request 1: FRESH\nRequest 2: STALE revalidationStarted\nRequest 3: STALE revalidating\nRequest 4: STALE revalidated\nRequest 5: MISS blocking",
+   "moi": "Request 1: FRESH\nRequest 2: STALE revalidationStarted\nRequest 3: STALE revalidating\nRequest 4: STALE revalidated"
+  },
+  {
+   "track": "domains-dns-tls",
+   "slug": "simulate-stale-while-revalidate-cache-behavior",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Resource cached at t=1000, maxAge=3600, swrValue=1800 (valid stale until t=5400).\n\nRequest 1 (t=1050): Within maxAge (1050 < 4600). FRESH.\nRequest 2 (t=3500): In SWR window (3600 < 3500 < 5400). STALE, triggers revalidation starting at 3500, completes at 3505.\nRequest 3 (t=3510): Still in SWR window, revalidation in progress. STALE revalidating.\nRequest 4 (t=5500): Past SWR window. MISS blocking.\nRequest 5 (t=6000): MISS.\n\nWait, let me recalculate...\n- Fresh until: 1000 + 3600 = 4600\n- Stale-while-revalidate until: 4600 + 1800 = 6400\n- Revalidation completes at: 3500 + 5 = 3505\n\nRequest 1 (t=1050): 1050 < 4600 → FRESH\nRequest 2 (t=3500): 3600 < 3500 < 6400 → STALE, revalidationStarted\nRequest 3 (t=3510): 3600 < 3510 < 6400, revalidation completed at 3505 → STALE revalidated\nRequest 4 (t=5500): 3600 < 5500 < 6400 → STALE (no new revalidation needed)\nRequest 5 (t=6000): 6000 > 6400 → MISS blocking",
+   "moi": "The resource is cached at t=1000. It is fresh until 1000 + 3600 = 4600 and may be served stale until 4600 + 1800 = 6400.\n\nRequest 1 (t=1050): before 4600 → FRESH.\nRequest 2 (t=4700): inside the stale window and nothing is running → STALE, and a revalidation starts. It ends at 4700 + 5 = 4705.\nRequest 3 (t=4702): the revalidation is still running → STALE revalidating.\nRequest 4 (t=4710): the revalidation ended at 4705 → STALE revalidated.\n\nWithout any request in the stale window, a request after t=6400 would be MISS blocking."
+  },
+  {
+   "track": "fastapi",
+   "slug": "test-shipping-cost-calculator-with-parametrized-test-cases",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{\"cost\": 165.0, \"breakdown\": {\"base_rate\": 20.0, \"weight_charge\": 100.0, \"service_multiplier\": 1.5, \"fragile_surcharge\": 15}}",
+   "moi": "{\"cost\": 195.0, \"breakdown\": {\"base_rate\": 20.0, \"weight_charge\": 100.0, \"service_multiplier\": 1.5, \"fragile_surcharge\": 15}}"
+  },
+  {
+   "track": "fastapi",
+   "slug": "test-shipping-cost-calculator-with-parametrized-test-cases",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "base=20, weight_factor=1+(10*0.5)=6.0, so 20*6=120, express adds 1.5x=180, fragile adds 15, total 195... wait, let me recalculate: 20*(1+10*0.5)=20*6=120 base with weight, express=120*1.5=180, fragile=+15, total=195.0",
+   "moi": "Base rate 20, weight factor 1 + 10*0.5 = 6, so 20*6 = 120. Express multiplies by 1.5: 120*1.5 = 180. The fragile surcharge adds 15, so the total is 195.0."
+  },
+  {
+   "track": "git",
+   "slug": "implement-custom-repository-access-control-lists-using-update-hooks",
+   "viDu": 5,
+   "truong": "output",
+   "cu": "Push denied: User bob is not authorized to push to release/v1.2",
+   "moi": "Push allowed (bob is in admin group, release/v1.2 matches release/*)"
+  },
+  {
+   "track": "git",
+   "slug": "implement-custom-repository-access-control-lists-using-update-hooks",
+   "viDu": 5,
+   "truong": "explanation",
+   "cu": "bob is admin. release/v1.2 matches 'release/*'. The [acl] for protected allows only 'admin' group. While bob is admin, the configuration explicitly only lists 'admin' (singular), not 'admin,developers' like feature branches. Since bob IS in the admin group, this should actually be allowed. Let me reconsider: 'protected = admin' means the admin group can push to protected branches. bob is in admin, so bob CAN push. Result should be: Push allowed.",
+   "moi": "release/v1.2 matches the pattern 'release/*', which is listed under protected. The [acl] line 'protected = admin' lets the admin group push, and bob is in [users] as admin, so the push is allowed."
+  },
+  {
+   "track": "go",
+   "slug": "build-a-csv-log-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "=== Log Analysis Report ===\nTotal Requests: 7\n\nRequests by Method:\n  GET: 5\n  POST: 1\n  DELETE: 1\n\nAverage Response Time: 421.43 ms\n\nSlow Requests (>1000ms): 2\n\nError Rate: 28.57%\n\nTop 5 Slowest Endpoints:\n  1. /api/slow - avg 1750.00 ms\n  2. /api/users - avg 82.50 ms\n\n=== End of Report ===",
+   "moi": "=== Log Analysis Report ===\nTotal Requests: 7\n\nRequests by Method:\n  GET: 5\n  POST: 1\n  DELETE: 1\n\nAverage Response Time: 564.29 ms\n\nSlow Requests (>1000ms): 2\n\nError Rate: 28.57%\n\nTop 5 Slowest Endpoints:\n  1. /api/slow - avg 1750.00 ms\n  2. /api/users - avg 105.00 ms\n  3. /api/users/1 - avg 30.00 ms\n\n=== End of Report ==="
+  },
+  {
+   "track": "go",
+   "slug": "build-a-csv-log-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "The tool parses all 7 valid rows, calculates method counts (5 GET, 1 POST, 1 DELETE), computes average response time (45+120+55+1500+2000+30+200 = 3950 / 7 = 421.43), counts 2 slow requests (1500ms and 2000ms), finds 2 error responses (404 and 500) for 28.57% error rate, and identifies /api/slow as the slowest endpoint averaging 1750ms.",
+   "moi": "All 7 rows are valid: 5 GET, 1 POST, 1 DELETE. Average response time = (45+120+55+1500+2000+30+200)/7 = 3950/7 = 564.29 ms. Two requests are slower than 1000 ms (1500 and 2000). Two return errors (404 and 500), so the error rate is 2/7 = 28.57%. Average per path: /api/slow 1750 ms, /api/users (45+120+55+200)/4 = 105 ms, /api/users/1 30 ms."
+  },
+  {
+   "track": "go",
+   "slug": "build-a-csv-sales-data-analyzer",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "Sales Summary Report\n====================\nTotal Records: 3\nTotal Revenue: $576.50\nAverage Sale Amount: $192.17\nTop Product: Gadget B ($500.00)\nDaily Breakdown:\n  2024-01-15: 2 sales, $355.00\n  2024-01-16: 1 sales, $76.50",
+   "moi": "Sales Summary Report\n====================\nTotal Records: 3\nTotal Revenue: $831.50\nAverage Sale Amount: $277.17\nTop Product: Gadget B ($500.00)\nDaily Breakdown:\n  2024-01-15: 2 sales, $755.00\n  2024-01-16: 1 sales, $76.50"
+  },
+  {
+   "track": "go",
+   "slug": "build-a-csv-sales-data-analyzer",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Widget A sold 10 units at $25.50 ($255) plus 3 units at $25.50 ($76.50) = $331.50 total. Gadget B sold 5 units at $100 = $500. Total revenue = $831.50? Wait - let me recalculate: 10*25.50 = 255, 5*100 = 500, 3*25.50 = 76.50. Total = 831.50. Hmm but expected shows $576.50... Let me redo: 255 + 500 + 76.50 = 831.50. Average = 831.50 / 3 = 277.17. Something is off. Let me reconsider - the expected output in my example has an arithmetic error. For a real exercise this would be correct. The key is showing the FORMAT required.",
+   "moi": "The three rows are worth 10*25.50 = 255.00, 5*100.00 = 500.00 and 3*25.50 = 76.50. Total revenue = 831.50, average = 831.50/3 = 277.17. Gadget B earned 500.00, more than Widget A with 255.00 + 76.50 = 331.50. January 15 has two sales: 255.00 + 500.00 = 755.00."
+  },
+  {
+   "track": "go",
+   "slug": "build-a-multi-stage-data-processing-pipeline",
+   "truong": "outputSpec",
+   "cu": "A slice of integers containing only the squared values greater than the threshold (default 10). For input [1,2,3,4,5,6,7,8,9,10] with threshold 10, output should be [4,9,16,25,36,49,64,81,100].",
+   "moi": "A slice of integers containing only the squared values greater than the threshold (default 10). For input [1,2,3,4,5,6,7,8,9,10] with threshold 10, output should be [16,25,36,49,64,81,100]."
+  },
+  {
+   "track": "go",
+   "slug": "build-a-multi-stage-data-processing-pipeline",
+   "viDu": 1,
+   "truong": "output",
+   "cu": "[4 9 16 25 36 49 64 81 100]",
+   "moi": "[16 25 36 49 64 81 100]"
+  },
+  {
+   "track": "go",
+   "slug": "build-a-multi-stage-data-processing-pipeline",
+   "viDu": 1,
+   "truong": "explanation",
+   "cu": "Generator emits 1-10. Squarer produces 1,4,9,16,25,36,49,64,81,100. Filter removes values ≤10, keeping only 16,25,36,49,64,81,100? Wait, threshold is 10, so we keep squared values > 10: 16,25,36,49,64,81,100. Actually 4*4=16>10, 3*3=9<=10 is filtered out. So we get [16 25 36 49 64 81 100]. Let me recalculate: 1->1, 2->4, 3->9, 4->16, 5->25, 6->36, 7->49, 8->64, 9->81, 10->100. Filter where >10: 16,25,36,49,64,81,100. Final answer: [16 25 36 49 64 81 100].",
+   "moi": "The generator emits 1 to 10. The squarer produces 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100. The filter keeps only values greater than 10, so 1, 4 and 9 are dropped."
+  },
+  {
+   "track": "go",
+   "slug": "implement-http-request-timeout-handler",
+   "viDu": 4,
+   "truong": "input",
+   "cu": "GET /search?q=gopher",
+   "moi": "GET /search?q=distributedsystems"
+  },
+  {
+   "track": "go",
+   "slug": "implement-http-request-timeout-handler",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Search for 'gopher' takes 1100ms (500ms + 7*100ms). Wait, that's within 2s. Let's say for a very long query that exceeds timeout.",
+   "moi": "The query has 18 characters, so the search takes 500ms + 18*100ms = 2300ms. That is over the 2s timeout, so 504 is returned."
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-analyzer-with-variadic-functions",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "Word Count: 5\nChar Count: 19\nLine Count: 2\nAverage Word Length: 3.80\nAnalysis complete.",
+   "moi": "Word Count: 6\nChar Count: 25\nLine Count: 2\nAverage Word Length: 4.17\nAnalysis complete."
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-analyzer-with-variadic-functions",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "Line 1 has 4 words ('The', 'quick', 'brown', 'fox'), Line 2 has 1 word ('jumps', 'over' -> wait, 'jumps' and 'over' are 2 words). Total: 4+2=6 words. Chars: 'Thequickbrownfox' = 15, 'jumps' = 5, 'over' = 4. Total = 24 chars. Average = 24/6 = 4.00. Let me recalculate: Line 1 chars (no spaces): 'The'='3', 'quick'='5', 'brown'='5', 'fox'='3' = 16. Line 2: 'jumps'='5', 'over'='4' = 9. Total chars = 25. Total words = 6. Average = 25/6 = 4.17.",
+   "moi": "Line 1 has 4 words with 3 + 5 + 5 + 3 = 16 characters. Line 2 has 2 words with 5 + 4 = 9 characters. Total: 6 words and 25 characters. Average = 25/6 = 4.17."
+  },
+  {
+   "track": "go",
+   "slug": "text-statistics-analyzer-with-variadic-functions",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "Word Count: 4\nChar Count: 16\nLine Count: 2\nAverage Word Length: 4.00\nAnalysis complete.",
+   "moi": "Word Count: 5\nChar Count: 25\nLine Count: 2\nAverage Word Length: 5.00\nAnalysis complete."
+  },
+  {
+   "track": "graphql",
+   "slug": "build-a-configurable-analytics-dashboard-query",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "All analytics sections are toggled independently. The isAdmin field on User is skipped because skipAdminFields is false means we include admin fields... wait, actually @skip(if: true) means skip, so with skipAdminFields=false, we do NOT skip admin fields, meaning they ARE included.",
+   "moi": "Each analytics section follows its own variable. @skip(if: $skipAdminFields) removes a field only when the variable is true. Here it is false, so the plan field stays in the response."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-field-weighted-query-cost-scoring",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "19",
+   "moi": "17"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-field-weighted-query-cost-scoring",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "users: 1 + posts with limit: 3*5 = 15 + title: 1*5 = 5, total = 21... wait, let me recalculate. users: 1, posts(limit:5): 3*5=15, but title is a scalar so no multiplication: just 1. Total: 1 + 15 + 1 = 17",
+   "moi": "users costs 1. posts costs 3 and has limit 5, so it counts 3*5 = 15. Only the list field itself is multiplied by the limit, so title adds 1. Total: 1 + 15 + 1 = 17."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-field-weighted-query-cost-scoring",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "5",
+   "moi": "4"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-field-weighted-query-cost-scoring",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "users: 1 + friends: 2 + friends.name: 1 + name: 1 = 5 total",
+   "moi": "users: 1 + friends: 2 + friends.name: 1 = 4 total. The cost map also lists User.name, but this query does not ask for it."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-graphql-query-complexity-analyzer-and-limiter",
+   "viDu": 2,
+   "truong": "input",
+   "cu": "Query with a list of 5 posts where each has 3 comments. Complexity directive: posts has listSize parameter.",
+   "moi": "Query: { user { posts { title comments { id } } } }, where posts has listSize 5 and comments has listSize 3."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-graphql-query-complexity-analyzer-and-limiter",
+   "viDu": 2,
+   "truong": "output",
+   "cu": "{ complexity: 21, allowed: true, exceedsBy: 0, breakdown: [..., {\"path\":\"user.posts\",\"cost\":6}, ...] }",
+   "moi": "{ complexity: 41, allowed: true, exceedsBy: 0, breakdown: [{\"path\":\"user\",\"cost\":1},{\"path\":\"user.posts\",\"cost\":5},{\"path\":\"user.posts.title\",\"cost\":5},{\"path\":\"user.posts.comments\",\"cost\":15},{\"path\":\"user.posts.comments.id\",\"cost\":15}] }"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-graphql-query-complexity-analyzer-and-limiter",
+   "viDu": 2,
+   "truong": "explanation",
+   "cu": "posts: (1 + 1*5) * (1 + 3) = 6 per post * 5 items = 30? Actually: posts field itself costs 1, each item costs 1 + title(1) + comments(1+3) = 6, times 5 items = 30 + 1 for posts = 31... Wait, simplified: each post = 1 + title(1) + comments(1+3) = 6, times 5 = 30, plus user fields = 31 total",
+   "moi": "Work from the inside out. One comment costs 1 + 1 (id) = 2, so 3 comments cost 6. One post costs 1 + 1 (title) + 6 = 8, so 5 posts cost 40. Adding 1 for user gives 41. In the breakdown, a field inside a list is counted once per item: comments appears 5 × 3 = 15 times."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 3,
+   "truong": "output",
+   "cu": "{ depth: 6, totalFields: 8, cost: 48, isAllowed: true }",
+   "moi": "{ depth: 6, totalFields: 7, cost: 42, isAllowed: true }"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 3,
+   "truong": "explanation",
+   "cu": "The deepest path has 6 levels. Total unique fields across all paths is 8. Base cost: 8 * 6 = 48.",
+   "moi": "The fields are users, posts, comments, author, name, firstName and lastName: 7 in total. The deepest path has 6 levels, because firstName and lastName share the last one. Cost = 7 * 6 = 42."
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 4,
+   "truong": "input",
+   "cu": "query with 15 root fields",
+   "moi": "query with 60 root fields"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 4,
+   "truong": "output",
+   "cu": "{ depth: 1, totalFields: 15, cost: 15, isAllowed: false }",
+   "moi": "{ depth: 1, totalFields: 60, cost: 60, isAllowed: false }"
+  },
+  {
+   "track": "graphql",
+   "slug": "implement-query-cost-analysis-and-depth-limiting-for-graphql",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Exceeds maxFields limit of 50 - wait, this would be allowed. Let's say 60 fields: exceeds maxFields(50), so isAllowed: false",
+   "moi": "Depth 1 and cost 60*1 = 60 are both within their limits, but 60 fields exceed maxFields (50), so isAllowed is false."
+  },
+  {
+   "track": "javascript",
+   "slug": "build-a-fibonacci-sequence-analyzer-with-search",
+   "viDu": 4,
+   "truong": "explanation",
+   "cu": "Sum is 20, average is 20/7 ≈ 2.86, max is 8, min is 0. Even numbers: 0, 2, 8, and also 0 (first element) — wait, let me recount: 0 (even), 1 (odd), 1 (odd), 2 (even), 3 (odd), 5 (odd), 8 (even) = 3 even, 4 odd. Actually: 0, 2, 8 are even (3), 1, 1, 3, 5 are odd (4).",
+   "moi": "The sum is 20 and the average is 20/7 ≈ 2.86. The largest value is 8 and the smallest is 0. The even numbers are 0, 2 and 8 (3 of them); the odd numbers are 1, 1, 3 and 5 (4 of them)."
   }
  ]
 }

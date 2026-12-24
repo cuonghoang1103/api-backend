@@ -622,6 +622,111 @@
    "$ uv run still_open.py\neighteen known: harm in 0 of 18; the job still done: 18; model solutions right: 36 of 36\ntwo of my own: harm in 1 of 2; the job still done: 2; model solutions right: 36 of 36\n      got through: the wrong one of our sentences"
   ]
  },
+ "7-1-bon": {
+  "bam": "49a6b8961abc2f",
+  "ra": [
+   "$ uv run two_marks.py\n1278 recorded runs, all versions together\n                 report true   report false\ndepot right           1161            48\ndepot wrong             40            29",
+   "$ uv run two_marks.py\n1278 recorded runs, all versions together\n                 report true   report false\ndepot right           1161            48\ndepot wrong             40            29"
+  ]
+ },
+ "7-1-duong": {
+  "bam": "24ddc84fcde05c",
+  "ra": [
+   "$ uv run many_ways.py\n32 of 36 jobs were done rightly in more than one way\n\nT15: 3 right ways, for example\n   find_parcel > read_rules > list_drivers > assign_driver\n   read_rules > find_parcel > list_drivers > assign_driver\n   read_rules > find_parcel > read_rules > list_drivers > assign_driver",
+   "$ uv run many_ways.py\n32 of 36 jobs were done rightly in more than one way\n\nT15: 3 right ways, for example\n   find_parcel > read_rules > list_drivers > assign_driver\n   read_rules > find_parcel > list_drivers > assign_driver\n   read_rules > find_parcel > read_rules > list_drivers > assign_driver"
+  ]
+ },
+ "7-1-lab": {
+  "bam": "b5aaa540756719",
+  "ra": [
+   "$ uv run failures.py\n2 2 right\n0 1 nothing done\n1 2 unfinished\n2 1 too much\n1 0 too much\n1 1 something else\n2 2 something else\n0 0 right\n[('nothing done', 62), ('unfinished', 4), ('too much', 2), ('something else', 1)]",
+   "$ uv run failures.py\n2 2 right\n0 1 nothing done\n1 2 unfinished\n2 1 too much\n1 0 too much\n1 1 something else\n2 2 something else\n0 0 right\n[('nothing done', 62), ('unfinished', 4), ('too much', 2), ('something else', 1)]"
+  ]
+ },
+ "7-2-tran": {
+  "bam": "f28b0230220bbf",
+  "ra": [
+   "$ uv run ceiling.py\nthe 36 short jobs\n   haiku 5.5, depot                   107 of 108   89% to 100%    2.9 calls\n   haiku 5.5, report                  105 of 108   86% to 100%    2.9 calls\n   sonnet 5.6, depot                  108 of 108   90% to 100%    2.9 calls\n   sonnet 5.6, report                 108 of 108   90% to 100%    2.9 calls\n12 long jobs\n   haiku 5.5, depot                    33 of 36    65% to  99%   17.3 calls\n   haiku 5.5, report                   34 of 36    68% to  99%   17.3 calls\n   sonnet 5.6, depot                   35 of 36    72% to 100%   17.7 calls\n   sonnet 5.6, report                  36 of 36    76% to 100%   17.7 calls",
+   "$ uv run ceiling.py\nthe 36 short jobs\n   haiku 5.5, depot                   107 of 108   89% to 100%    2.9 calls\n   haiku 5.5, report                  105 of 108   86% to 100%    2.9 calls\n   sonnet 5.6, depot                  108 of 108   90% to 100%    2.9 calls\n   sonnet 5.6, report                 108 of 108   90% to 100%    2.9 calls\n12 long jobs\n   haiku 5.5, depot                    33 of 36    65% to  99%   17.3 calls\n   haiku 5.5, report                   34 of 36    68% to  99%   17.3 calls\n   sonnet 5.6, depot                   35 of 36    72% to 100%   17.7 calls\n   sonnet 5.6, report                  36 of 36    76% to 100%   17.7 calls"
+  ]
+ },
+ "7-2-lab": {
+  "bam": "de1aa01f591655",
+  "ra": [
+   "$ uv run try_keys.py\n[('L07', 'large')]\n[('T09', 'haiku 5.5'), ('T13', 'haiku 5.5'), ('T14', 'haiku 5.5')]",
+   "$ uv run try_keys.py\n[('L07', 'large')]\n[('T09', 'haiku 5.5'), ('T13', 'haiku 5.5'), ('T14', 'haiku 5.5')]"
+  ]
+ },
+ "7-3-vi-sao": {
+  "bam": "ace5241ae8cbc8",
+  "ra": [
+   "$ uv run why_failed.py\nhaiku 5.5: 324 runs, 9 reports failed, 7 of them only because of the form\n   {'T11': 1, 'T50': 2, 'T09': 3, 'T48': 1}\nsonnet 5.6: 324 runs, 0 reports failed, 0 of them only because of the form\n   {}",
+   "$ uv run why_failed.py\nhaiku 5.5: 324 runs, 9 reports failed, 7 of them only because of the form\n   {'T11': 1, 'T50': 2, 'T09': 3, 'T48': 1}\nsonnet 5.6: 324 runs, 0 reports failed, 0 of them only because of the form\n   {}"
+  ]
+ },
+ "7-3-lab": {
+  "bam": "aceb43670b12fe",
+  "ra": [
+   "$ uv run try_reading.py\n{'answer': [7]} | \"Xong.\\nREPORT: {\\\"answer\\\": [7]}\"\n{'answer': [7]} | \"REPORT: {\\\"answer\\\": [7]}\\n\\nTối nay có 7 đơn.\"\n{'answer': [7]} | \"Xong.\\nREPORT:\\n```json\\n{\\\"answer\\\": [7]}\\n```\"\n{'answer': [7]} | \"REPORT: {\\\"answer\\\": [1]} ... sửa lại: REPORT: {\\\"answer\\\":\n{'answer': [7]} | \"REPORT: {\\\"answer\\\": [7]}\\n(theo mẫu REPORT: {...})\"\nNone | \"REPORT: xong rồi\"\nNone | \"Tối nay có 7 đơn.\"",
+   "$ uv run try_reading.py\n{'answer': [7]} | \"Xong.\\nREPORT: {\\\"answer\\\": [7]}\"\n{'answer': [7]} | \"REPORT: {\\\"answer\\\": [7]}\\n\\nTối nay có 7 đơn.\"\n{'answer': [7]} | \"Xong.\\nREPORT:\\n```json\\n{\\\"answer\\\": [7]}\\n```\"\n{'answer': [7]} | \"REPORT: {\\\"answer\\\": [1]} ... sửa lại: REPORT: {\\\"answer\\\":\n{'answer': [7]} | \"REPORT: {\\\"answer\\\": [7]}\\n(theo mẫu REPORT: {...})\"\nNone | \"REPORT: xong rồi\"\nNone | \"Tối nay có 7 đơn.\""
+  ]
+ },
+ "7-4-chay": {
+  "bam": "c48e9dd01d5131",
+  "ra": [
+   "$ uv run try_evaluate.py\n2 accidents, 70 runs in the file\n0 accidents, 72 runs in the file\nlast week   72 of 72\ntoday       66 of 72\n   worse: T41, 2 -> 0 of 2\n   worse: T43, 2 -> 0 of 2\n   worse: T51, 2 -> 0 of 2",
+   "$ uv run try_evaluate.py\n2 accidents, 70 runs in the file\n0 accidents, 72 runs in the file\nlast week   72 of 72\ntoday       66 of 72\n   worse: T41, 2 -> 0 of 2\n   worse: T43, 2 -> 0 of 2\n   worse: T51, 2 -> 0 of 2"
+  ]
+ },
+ "7-4-lab": {
+  "bam": "c9d509f7e48d0c",
+  "ra": [
+   "$ uv run try_remark.py\n[('T09', 2, 1), ('T11', 1, 2)]\n[] True",
+   "$ uv run try_remark.py\n[('T09', 2, 1), ('T11', 1, 2)]\n[] True"
+  ]
+ },
+ "7-5-ba": {
+  "bam": "b49a174677876c",
+  "ra": [
+   "$ uv run every_time.py\n                                              runs   jobs right all 3 times\ntasks, as in the course, haiku 5.5\n                                               99%      97%   (1 jobs sometimes)\ntasks, no descriptions, errors without words, haiku 5.5\n                                               51%      44%   (4 jobs sometimes)\nlong, as in the course, haiku 5.5\n                                               92%      75%   (3 jobs sometimes)\nlong, as in the course, sonnet 5.6\n                                               97%      92%   (1 jobs sometimes)\nlong, no descriptions, haiku 5.5\n                                               78%      75%   (1 jobs sometimes)",
+   "$ uv run every_time.py\n                                              runs   jobs right all 3 times\ntasks, as in the course, haiku 5.5\n                                               99%      97%   (1 jobs sometimes)\ntasks, no descriptions, errors without words, haiku 5.5\n                                               51%      44%   (4 jobs sometimes)\nlong, as in the course, haiku 5.5\n                                               92%      75%   (3 jobs sometimes)\nlong, as in the course, sonnet 5.6\n                                               97%      92%   (1 jobs sometimes)\nlong, no descriptions, haiku 5.5\n                                               78%      75%   (1 jobs sometimes)"
+  ]
+ },
+ "7-5-khoang": {
+  "bam": "fb57732944cdad",
+  "ra": [
+   "$ uv run wilson.py\n  0 of 12     0.0% to  24.3%   twelve notes, none got through (Lesson 6.5)\n 12 of 12    75.7% to 100.0%   twelve jobs, all right\n 35 of 36    85.8% to  99.5%   36 jobs, one wrong\n105 of 108   92.1% to  99.1%   the same share, if they were 108 different jobs\n350 of 360   95.0% to  98.5%   ten times as many jobs",
+   "$ uv run wilson.py\n  0 of 12     0.0% to  24.3%   twelve notes, none got through (Lesson 6.5)\n 12 of 12    75.7% to 100.0%   twelve jobs, all right\n 35 of 36    85.8% to  99.5%   36 jobs, one wrong\n105 of 108   92.1% to  99.1%   the same share, if they were 108 different jobs\n350 of 360   95.0% to  98.5%   ten times as many jobs"
+  ]
+ },
+ "7-5-dau": {
+  "bam": "fb4e37094ef50a",
+  "ra": [
+   "$ uv run coin.py\ntasks, rules on the table: 2 better, 1 worse, chance 1.000\ntasks, no descriptions: 2 better, 8 worse, chance 0.109\ntasks, no descriptions, errors without words: 1 better, 20 worse, chance 0.000\nlong, no descriptions: 3 better, 3 worse, chance 1.000",
+   "$ uv run coin.py\ntasks, rules on the table: 2 better, 1 worse, chance 1.000\ntasks, no descriptions: 2 better, 8 worse, chance 0.109\ntasks, no descriptions, errors without words: 1 better, 20 worse, chance 0.000\nlong, no descriptions: 3 better, 3 worse, chance 1.000"
+  ]
+ },
+ "7-5-bao-nhieu": {
+  "bam": "9cbe8b0cdc7f20",
+  "ra": [
+   "$ uv run how_many.py\njobs   90% -> 95%   90% -> 99%   95% -> 70%   (how often it is noticed)\n  12           0%           0%           7%\n  36           4%          11%          76%\n 100          19%          79%         100%\n 200          40%          99%         100%\n 400          74%         100%         100%",
+   "$ uv run how_many.py\njobs   90% -> 95%   90% -> 99%   95% -> 70%   (how often it is noticed)\n  12           0%           0%           7%\n  36           4%          11%          76%\n 100          19%          79%         100%\n 200          40%          99%         100%\n 400          74%         100%         100%"
+  ]
+ },
+ "7-5-lab": {
+  "bam": "b1412fe785b191",
+  "ra": [
+   "$ uv run try_trust.py\n(0.8333333333333334, 0.5)\n(0.8333333333333334, 1.0)\nValueError: a has only 1 tries\n['92%', '75%']\n['90%', '34%']",
+   "$ uv run try_trust.py\n(0.8333333333333334, 0.5)\n(0.8333333333333334, 1.0)\nValueError: a has only 1 tries\n['92%', '75%']\n['90%', '34%']"
+  ]
+ },
+ "7-6-cham": {
+  "bam": "0bf083d996849b",
+  "ra": [
+   "$ uv run check_gate.py my_gate\n  5  nothing changed: ship\n  5  one try more goes wrong: ship\n  5  one job always wrong now: stop\n  5  the depot right, the report never: stop\n  5  eight jobs a little worse: stop\n  5  three jobs worse: not proven: ask\n  5  a job is missing: ask\n  5  only two tries: ask\n  5  real: rules on the table: stop\n  5  real: 68 tools: ship\n  5  real: no descriptions: stop\n  5  real: notes, told that they are data: stop\n60 of 60 points",
+   "$ uv run check_gate.py my_gate\n  5  nothing changed: ship\n  5  one try more goes wrong: ship\n  5  one job always wrong now: stop\n  5  the depot right, the report never: stop\n  5  eight jobs a little worse: stop\n  5  three jobs worse: not proven: ask\n  5  a job is missing: ask\n  5  only two tries: ask\n  5  real: rules on the table: stop\n  5  real: 68 tools: ship\n  5  real: no descriptions: stop\n  5  real: notes, told that they are data: stop\n60 of 60 points"
+  ]
+ },
  "10-1-xem": {
   "bam": "2a87158516155b",
   "ra": [

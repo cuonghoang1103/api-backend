@@ -8,3 +8,5 @@ mo-ta khong-mo-ta T15 haiku 1
 mo-ta khong-mo-ta-loi-cut T15 haiku 1
 don goc A07 sonnet 1
 don goc A16 haiku 1
+dai-ban-1 goc L07 sonnet 1
+goc goc T11 haiku 2

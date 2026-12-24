@@ -123,6 +123,33 @@
 - **Cách sửa:** một tệp `frontend/src/lib/danhSoChuong.ts` cho cả ba nơi: chỉ tin số ghi trong tên, bài kiểm tra mang nhãn "Kiểm tra" và không có số, bài công cụ không có vị trí. 157 môn Academy có hai bộ chương cùng đếm từ 1: bộ sau mang nhãn "Học thêm". Máy chủ trả `lessonCount` cũng bỏ bài công cụ. Không đổi slug.
 - **Ảnh hưởng:** đo trên web 24/12: 465 trong 671 khoá trùng số chương ở trang học, 144 khoá lệch một bài.
 - **Bài học:** số thứ tự suy từ vị trí mà đứng cạnh số ghi trong tên thì sớm muộn cũng trùng; một con số hiện ở nhiều nơi phải ra từ một hàm. `scripts/courses-ra-so-chuong.mjs` rà lại được, thêm `--web` để đo web đang chạy.
+### 24/12/2026 — Khoá FastAPI 2.3 — bài dạy giữ bí mật lại làm lộ khoá trong nhật ký khởi động (LOKHOA2412)
+- **Triệu chứng:** người soát chạy đúng lớp `Settings` của bài: khoá ngắn, hoặc khoá đúng mà quên địa chỉ CSDL, thì `input_value` in nguyên khoá ra nhật ký.
+- **Nguyên nhân:** `SecretStr` chỉ che giá trị đã qua kiểm; câu báo lỗi của Pydantic giữ thứ vừa nhận. Trang không lộ ra điều này vì ví dụ chỉ in `msg`. Bài 2.1 còn khuyên dùng `SecretStr` để chặn `input` của số 422, cũng sai.
+- **Cách sửa:** `hide_input_in_errors=True` ở mọi lớp cấu hình; thêm ví dụ `leak.py` cho thấy trước và sau; sửa câu văn ở 2.1 và 2.3, cả EN và VI.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** dạy một cách che thì phải thử cả đường hỏng, và in nguyên câu báo lỗi ra xem.
+
+### 24/12/2026 — Khoá FastAPI Lab 2 — hợp đồng tự mâu thuẫn, bộ chấm bắt 22 trên 33 lỗi do người khác cài (FALAB22412)
+- **Triệu chứng:** làm theo từng chữ thì mất 15 trên 70 điểm; `" 250000 "` hợp lệ mà cả hai lời giải mẫu từ chối; 9 lỗi lọt thật.
+- **Nguyên nhân:** hợp đồng vừa cấm nhắc lại thứ đã gửi vừa đòi nêu tên trường lạ; bộ chấm thử nhiều cách viết đúng, ít cách viết sai gần giống cách đúng; 87 lỗi tự cài đều từ cùng một người.
+- **Cách sửa:** viết lại hợp đồng, sửa hai lời giải, `check_lab2.py` có danh sách `NO_PHONE`, `NO_AMOUNT`, `NO_CODE`, thử giới hạn ở mọi trường, gửi lại cùng trường lần hai; thêm 39 lỗi tự cài.
+- **Ảnh hưởng:** chưa lên web. Con số 22 trên 33 ghi thẳng trong bài 2.5.
+- **Bài học:** với mỗi câu "được phép", hỏi ngay thứ giống nó nhất mà không được phép. Chép một luật từ lab trước thì chép đủ.
+
+### 24/12/2026 — Khoá FastAPI 2.3 — output trên trang có bốn dòng cảnh báo mà người học không thấy (MOITRUONGSOAN2412)
+- **Triệu chứng:** khối `pytest` của bài 2.3 in cảnh báo của `pytest-asyncio`, trong khi gói tải về không có thư viện đó.
+- **Nguyên nhân:** môi trường soạn bài cài sẵn thư viện cho các chương sau, nên khác `uv.lock` của gói; plugin pytest tự chạy khi chỉ mới được cài.
+- **Cách sửa:** gỡ `pytest-asyncio` khỏi môi trường soạn, chạy lại khối; phép kiểm làm theo trang (`_trang.mjs`) dùng đúng gói tải về nên bắt được loại lệch này.
+- **Ảnh hưởng:** chưa lên web, thấy trước khi commit chương.
+- **Bài học:** output phải sinh từ đúng môi trường của người học. Thêm thư viện cho chương sau thì thêm vào gói trước, rồi mới cài ở máy soạn.
+
+### 24/12/2026 — Khoá FastAPI Mục 0 và Chương 1 — làm theo trang thì không ra kết quả, và bộ chấm lab để lọt (FAPI2412)
+- **Triệu chứng:** người soát gõ đúng theo trang: 1.6 ra "tính nặng chẳng sao cả" (ngược điều bài dạy), 1.5 thiếu hai tệp nên không chạy được, 0.2 có ví dụ hỏng đè lên dự án đang tốt. Bộ chấm Lab 1 bắt 11/16 lỗi do người khác cài và trừ oan hai kiểu làm hợp đồng cho phép. `guard.py` hứa thấy mọi đường đang mở nhưng không thấy `include_in_schema=False`.
+- **Nguyên nhân:** khối chạy có tham số `an` (tệp ẩn) nên máy soạn chạy được thứ mà trang không hiện; mọi ví dụ dùng chung một thư mục; `suspect.py` không xem mã trạng thái; phép kiểm chỉ thử một đầu của mỗi giới hạn.
+- **Cách sửa:** bỏ hẳn `an`; `fresh.py` tạo thư mục riêng cho từng ví dụ; `_trang.py` làm theo đúng HTML của trang từ gói tải về, thiếu tệp là đỏ; bộ chấm đi từng câu hợp đồng, thêm 45 lỗi cài (112/112), hợp đồng nói rõ JSON hỏng là 422; thêm `hidden.py`; `ask.py` nói rõ khi máy chủ im lặng.
+- **Ảnh hưởng:** khoá chưa lên web.
+- **Bài học:** output chạy thật chưa đủ, phải chạy từ đúng những gì người học nhìn thấy. Lỗi tự cài không đo được bộ chấm; con số đáng ghi là lần đầu của người khác.
 
 ### 24/12/2026 — Code Lab — gợi ý hiện nguyên chữ `<code>` (GOIYMA2412)
 - **Triệu chứng:** khoảng 1.100 gợi ý ở tám bộ đề (Node.js, DSA, Python, PostgreSQL, RAG, FDE…) và 67 dòng ràng buộc in cả thẻ `<code>` ra màn hình.

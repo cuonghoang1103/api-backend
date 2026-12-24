@@ -1,0 +1,12 @@
+[project]
+name = "tra-don"
+version = "1.0.0"
+description = "Tra Don: the parcel API of the course FastAPI"
+requires-python = ">=3.14"
+dependencies = ["fastapi[standard]>=0.168", "httpx2>=2.18"]
+
+[tool.fastapi]
+entrypoint = "main:app"
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17"]

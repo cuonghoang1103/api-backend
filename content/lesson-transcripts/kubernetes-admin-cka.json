@@ -13181,7 +13181,7 @@
         {"t":1448.56,"vi":"Bài sau, bài 8.3: Mẫu dùng chung cụm, ghép quota, LimitRange, NetworkPolicy và RBAC thành bộ khởi tạo chuẩn cho mỗi đội."}
       ]
     },
-    "cka-8-3-da-nguoi-thue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-03-da-nguoi-thue-f8cc3ae8.mp4","durationSec":1518.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5b3068e6c1116bda","etag":"e75457ba97c5098889b317be10f1d28b","kichThuoc":152709426,"giay":1524,"goc":1797897694000,"noiDung":"ea147fdb74e8bc1d"},
+    "cka-8-3-da-nguoi-thue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-03-da-nguoi-thue-33f00669.mp4","durationSec":1518.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5b3068e6c1116bda","etag":"2b3a35373ba4e587f76398a180ec4af7","kichThuoc":109421251,"giay":1524,"goc":1798087216000,"noiDung":"9e0e2c798f09e774"},
       "parts": [
         {"t":0,"den":106.23,"ten":"Ôn bài trước · hôm nay · Căn hộ có khoá: 6 mảnh ghép"},
         {"t":106.23,"den":233.4,"ten":"Hàng rào mềm: cô lập được gì? · Thang 5 bậc cô lập"},

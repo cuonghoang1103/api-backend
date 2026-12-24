@@ -54,7 +54,7 @@ export default {
     'cka-8-1-resource-quota': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-01-resource-quota-3dee6be2.mp4' }, defaultVideoTrack: 'VI'},
     'cka-6-2-calico-cilium': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/06-mang-cua-cum/06-02-calico-cilium-9746815d.mp4' }, defaultVideoTrack: 'VI'},
     'cka-7-4-priority': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/07-lap-lich/07-04-priority-1ce48201.mp4' }, defaultVideoTrack: 'VI'},
-    'cka-8-3-da-nguoi-thue': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-03-da-nguoi-thue-f8cc3ae8.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-8-3-da-nguoi-thue': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-03-da-nguoi-thue-33f00669.mp4' }, defaultVideoTrack: 'VI'},
     'cka-8-4-co-gian-cum': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/08-tai-nguyen-han-muc/08-04-co-gian-cum-53b59d23.mp4' }, defaultVideoTrack: 'VI'},
     'cka-9-1-storageclass-csi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-01-storageclass-csi-a0d482bf.mp4' }, defaultVideoTrack: 'VI'},
     'cka-9-3-mo-rong-snapshot': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/09-luu-tru/09-03-mo-rong-snapshot-8d1e4552.mp4' }, defaultVideoTrack: 'VI'},

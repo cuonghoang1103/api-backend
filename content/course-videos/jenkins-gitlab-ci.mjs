@@ -52,5 +52,9 @@ export default {
     'jgc-5-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-06-lab-jenkins-dam-xoa-dung-lai-292c0e8c.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-7-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-06-lab-pipeline-nhanh-van-chan-d26858f9.mp4' }, defaultVideoTrack: 'VI' },
     'jgc-10-1-sao-luu-nang-cap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/10-van-hanh-nen-ci/10-01-sao-luu-nang-cap-1e396117.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-6-1-neu-da-hoc-gha': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/06-gitlab-ci-can-ban/06-01-gitlab-ci-muoi-phut-f1e21944.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-6-4-rules': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/06-gitlab-ci-can-ban/06-04-rules-efcee7cb.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-7-1-needs-dag': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-01-needs-dag-71411acc.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-7-2-cache-artifacts': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/07-gitlab-ci-di-sau/07-02-cache-artifacts-30609857.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

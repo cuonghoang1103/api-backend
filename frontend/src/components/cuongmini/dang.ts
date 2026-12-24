@@ -89,6 +89,8 @@ export const DANG = {
   cam: [d({ r: -2, hr: 5, q: 0.35, lx: 2, ly: -3, tT: [42, 130], tP: [142, 82], eP: 0.6, mat: 'lim', mieng: 'cuoi' }), d({ q: 0.35, hr: 3, lx: 2, ly: 1, tT: [42, 130], tP: [134, 112], ...cui, mieng: 'cuoi' })],
   /* Hai tay ôm vật trước ngực, nơi gọi tự đặt vật vào giữa: 0 đứng · 1 cúi nhìn · 2 cười */
   omVat: [d({ r: -1, tT: [66, 127], tP: [102, 127], eT: 1.1, eP: 1.1, mat: 'lim' }), d({ hy: 2, hr: 3, ly: 4, tT: [66, 127], tP: [102, 127], eT: 1.1, eP: 1.1, ...cui }), d({ y: -1, hr: -4, tT: [66, 125], tP: [102, 125], eT: 1.1, eP: 1.1, mat: 'cuoi', mieng: 'cuoi' })],
+  /* Tưới cây ở bên PHẢI, nơi gọi tự vẽ bình (tay phải cầm quai, tay trái đỡ đáy): 0 cầm trước ngực · 1 nghiêng bình, nhìn xuống chỗ tưới · 2 như 1, cười */
+  tuoi: [d({ hr: 2, q: 0.25, ly: 2, tT: [76, 130], tP: [112, 122], ...cui }), d({ x: 2, y: 1, r: 8, hr: 5, hy: 1, q: 0.55, lx: 2, ly: 4, tT: [98, 128], tP: [134, 112], eP: 0.8, cT: [70, 145, 0], cP: [102, 145, 0], ...cui }), d({ x: 2, y: 1, r: 7, hr: 2, q: 0.5, lx: 2, ly: 2, tT: [98, 128], tP: [134, 111], eP: 0.8, cT: [70, 145, 0], cP: [102, 145, 0], mat: 'cuoi', mieng: 'cuoi' })],
   /* Quay sang PHẢI, đưa hai tay đón vật ngang ngực: 0 với tới · 1 rụt về, mắt cười */
   nhan: [d({ x: 4, y: 1, r: 9, hr: -2, q: 0.72, lx: 1, ly: 2, tT: [118, 121], tP: [139, 113], eT: 0.8, eP: 0.6, cT: [72, 145, 0], cP: [100, 145, 0], sau: 'P', ...cui }), d({ y: 0, r: 0, hr: 4, q: 0.4, ly: 2, tT: [78, 126], tP: [106, 125], mat: 'cuoi', mieng: 'cuoi', cT: [72, 145, 0], cP: [99, 145, 0] })],
   /* Đi sang PHẢI: 0 và 2 hai chân chạm đất cách nhau 28 · 1 và 3 hai chân qua nhau, thân nhô 3 */

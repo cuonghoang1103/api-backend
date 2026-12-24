@@ -754,5 +754,12 @@
    "$ uv run two_hundred.py\n201 power cuts in 80 nights: {'right': 80}\n$ SABOTAGE=early uv run two_hundred.py 2>&1 | tail -1\n200 power cuts in 81 nights: {'right': 80, 'WRONG': 1}\n$ SABOTAGE=\"no keys\" uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 80 nights: {'right': 79, 'WRONG': 1}\n$ ONLY=postman.py SABOTAGE=\"no keys\" uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 65 nights: {'right': 51, 'WRONG': 14}\n$ ONLY=postman.py uv run two_hundred.py\n201 power cuts in 65 nights: {'right': 65}",
    "$ uv run two_hundred.py\n201 power cuts in 80 nights: {'right': 80}\n$ SABOTAGE=early uv run two_hundred.py 2>&1 | tail -1\n200 power cuts in 81 nights: {'right': 80, 'WRONG': 1}\n$ SABOTAGE=\"no keys\" uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 80 nights: {'right': 79, 'WRONG': 1}\n$ ONLY=postman.py SABOTAGE=\"no keys\" uv run two_hundred.py 2>&1 | tail -1\n201 power cuts in 65 nights: {'right': 51, 'WRONG': 14}\n$ ONLY=postman.py uv run two_hundred.py\n201 power cuts in 65 nights: {'right': 65}"
   ]
+ },
+ "12-1-lab": {
+  "bam": "2788837dc0cb4d",
+  "ra": [
+   "$ uv run on_the_board.py\n('done', 'Chào bạn.', 1)\n('done', 'Đang chờ.', 2)\n('stuck', '', 3)\n('rounds', '', 4)\n('done', 'Không được.', 2) ['Trả tiền.', ['Error: no tool pay', 'SM-1006: waiting']]",
+   "$ uv run on_the_board.py\n('done', 'Chào bạn.', 1)\n('done', 'Đang chờ.', 2)\n('stuck', '', 3)\n('rounds', '', 4)\n('done', 'Không được.', 2) ['Trả tiền.', ['Error: no tool pay', 'SM-1006: waiting']]"
+  ]
  }
 }

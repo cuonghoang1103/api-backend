@@ -5,5 +5,6 @@ import S03 from './s03-mcp.mjs';
 import S06 from './s06-rao-chan.mjs';
 import S10 from './s10-du-an.mjs';
 import S11 from './s11-chay-lau.mjs';
+import S12 from './s12-ket.mjs';
 /** Chương chưa soạn để undefined: khung hiện "Đang soạn". */
-export default [S00, S01, undefined, S03, undefined, undefined, S06, undefined, undefined, undefined, S10, S11];
+export default [S00, S01, undefined, S03, undefined, undefined, S06, undefined, undefined, undefined, S10, S11, S12];

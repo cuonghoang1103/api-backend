@@ -33,7 +33,7 @@
  *              các mốc thời gian trong [ngoặc] ở trang đổi trả CHƯA chốt ⇒ cố ý không chép)
  *   [dong]     billing.service.ts › layBangGiaPro (bảng `pro_plans`) · course.routes.ts (lọc khoá công khai)
  *
- * ⛔ Về chủ trang CHỈ dùng đúng đoạn chủ trang cho phép (11/12/2026). Không thêm tuổi, nơi ở, số điện thoại, trường đang
+ * ⛔ Về chủ trang CHỈ dùng đúng đoạn chủ trang cho phép (11/12/2026, sửa theo phiếu 24/12/2026; chuyện kể thêm ở `tinhCach.ts`). Không thêm tuổi, nơi ở, số điện thoại, trường đang
  * học, mục tiêu cá nhân. Email hỗ trợ dưới đây chủ trang cho phép công khai.
  * ⛔ Không ghi tên model / nhà cung cấp AI (trang /pro có nhắc — trợ lý thì KHÔNG được nói, xem luật danh tính).
  */
@@ -74,6 +74,20 @@ export const LIEN_KET = {
   fanpage: 'https://facebook.com/cuonghoangtech',
 } as const;
 
+/** Mạng xã hội của chủ trang, xác nhận 24/12/2026. Đổi địa chỉ thì chỉ sửa ở đây (web: `about/aboutCopy.ts`, `nav/navLabels.ts`). */
+export const MANG_XA_HOI: ReadonlyArray<{ ten: string; en?: string; link: string }> = [
+  { ten: 'YouTube', link: 'https://www.youtube.com/@CuongHoangTech' },
+  { ten: 'Fanpage Cuong Hoang Tech', en: 'Cuong Hoang Tech page', link: LIEN_KET.fanpage },
+  { ten: 'Facebook cá nhân', en: 'Facebook', link: 'https://www.facebook.com/CuongThaiswit/' },
+  { ten: 'GitHub', link: 'https://github.com/cuonghoang1103' },
+  { ten: 'LinkedIn', link: 'https://www.linkedin.com/in/cuonghoang-dev/' },
+  { ten: 'Threads', link: 'https://www.threads.com/@hcg_03fu' },
+  { ten: 'X', link: 'https://x.com/Hncuong311' },
+];
+
+/** Số liên hệ, cũng là Zalo: đã công khai ở chân trang, chủ trang cho phép đưa khi khách HỎI CÁCH LIÊN HỆ (24/12/2026). Không đưa vào lời dặn chung, chỉ có trong mục `lien-he`. */
+export const SDT_LIEN_HE = '0399 360 938';
+
 /** Email hỗ trợ — chủ trang cho phép công khai (11/12/2026). */
 export const EMAIL_HO_TRO = 'cuongthaihnhe176322@gmail.com';
 
@@ -103,15 +117,15 @@ function dungCotLoi(boGia: boolean): string {
     '',
     '## Chủ trang',
     // ⛔ Đoạn đã duyệt — đừng thêm gì về đời tư.
-    `Hoàng Nghĩa Cường (Cuong Hoang) — developer, ngành Kỹ thuật phần mềm, từng học tại Đại học FPT; tự xây dựng và vận hành cuongthai.com, CT Work, CT Language; fanpage Cuong Hoang Tech (${L.fanpage}) — "learn and build together: software, AI, security & DevOps".`,
+    'Hoàng Nghĩa Cường (Cuong Hoang) — sinh viên Kỹ thuật phần mềm, Đại học FPT, chuyên Node.js và Spring Boot, đang hướng tới kỹ sư AI; tự xây dựng và vận hành cuongthai.com, CT Work, CT Language; fanpage Cuong Hoang Tech (' + L.fanpage + ').',
     '',
     '## cuongthai.com',
     // [about] [nav]
     `Trang của một developer, chia sẻ và cùng luyện: khoá học soạn cùng AI (lập trình, DevOps, AI) từ số 0 tới chuyên sâu, có video, lab, dự án (${L.khoaHoc}); Academy theo các môn ngành Kỹ thuật phần mềm Đại học FPT (${L.academy}); Code Lab chấm bài tự động (${L.codeLab}); phòng thi đề FE/PE các kỳ trước (${L.phongThi}); lộ trình (${L.lotrinh}); ngoại ngữ, luyện phỏng vấn, CV; trợ lý AI CuongMini (${L.chatAi}, VS Code/Cursor, CLI). Một tài khoản dùng chung cho web, app máy tính, CT Work, CT Language.`,
     // [pro]
     boGia
-      ? 'Một số tính năng (AI trong phòng thi/Code Lab, AI cho CV/phỏng vấn, CuongMini Pro/Max không giới hạn câu, mọi khoá Academy) dành cho tài khoản Pro; Pro dùng chung web và app.'
-      : `Gói Pro (${L.pro}): mở mọi khoá Academy, CuongMini Pro/Max không giới hạn câu, AI trong phòng thi và Code Lab, AI cho CV/phỏng vấn/ngoại ngữ; dùng chung web và app. Mua trên web bằng PayOS, chuyển khoản QR hoặc ví điểm; KHÔNG tự động gia hạn.`,
+      ? 'Một số tính năng (AI trong phòng thi/Code Lab, AI cho CV/phỏng vấn, CuongMini Pro/Max không giới hạn câu) dành cho tài khoản Pro; Pro dùng chung web và app.'
+      : `Gói Pro (${L.pro}): CuongMini Pro/Max không giới hạn câu, AI trong phòng thi và Code Lab, AI cho CV/phỏng vấn/ngoại ngữ; dùng chung web và app. Mua trên web bằng PayOS, chuyển khoản QR hoặc ví điểm; KHÔNG tự động gia hạn.`,
     '',
     '## Ứng dụng',
     // [about] [ctl] [ctc]
@@ -144,8 +158,8 @@ function dungChiTiet(boGia: boolean): string {
     '## Các trang trên cuongthai.com (đường dẫn tương đối từ https://cuongthai.com)',
     // [nav] — chỉ mục KHÔNG gate hoặc gate theo cờ đang bật; bỏ mục chỉ admin thấy (/bang-hoc, /admin).
     '- Học: /academy (môn Đại học FPT theo ngành và kỳ — slide, ghi chú, luyện đề) · /courses (khoá tự học xếp theo kỳ, từ dòng lệnh đầu tiên tới hệ thống thật) · /roadmap (lộ trình nghề: frontend, backend, DevOps, dữ liệu) · /hoc-tap (huấn luyện học kỳ: AI lập kế hoạch từng môn, báo nguy cơ trượt) · /my-courses (học tiếp) · /certificates/my (chứng nhận khi học xong khoá).',
-    // [ctc] hoiDap "CT Courses có miễn phí không?" — phần mở học miễn phí, Pro mở khoá toàn bộ.
-    `- Học miễn phí phần mở của Academy, khoá học, lộ trình và Code Lab; ${boGia ? 'tài khoản Pro' : 'gói Pro'} mở khoá toàn bộ bài học, đề luyện và nâng giới hạn AI.`,
+    // [ctc] hoiDap "CT Courses có miễn phí không?". Pro có mở thêm khoá hay không là do admin đặt ⇒ nói ở phần ĐỘNG (`dongQuyenHoc`), không ghi cứng.
+    `- Có tài khoản (miễn phí) là học Academy, khoá học, lộ trình và Code Lab; khoá nào có giá hoặc dành cho Pro thì thẻ khoá ghi rõ. ${boGia ? 'Tài khoản Pro' : 'Gói Pro'} nâng giới hạn AI và mở các tính năng AI chuyên sâu.`,
     '- Thi & đọc: /exam (chọn môn, thi thử FE trắc nghiệm và PE code/viết/nói với đề thật, chấm tự động và bằng AI; cần đăng nhập để làm bài) · /exam/<mã môn>, vd /exam/FER202 (đề của một môn; mỗi đề có hai lối: thi như thật, hoặc ôn cùng CuongMini với đề Anh Việt; luyện theo chương, tiến bộ) · /exam?muc=da-hoi (các câu đã hỏi CuongMini) · /books (thư viện sách) · /tu-dien-lenh (từ điển lệnh terminal Linux/macOS/Windows/git/docker/cloud) · /kham-pha (video 10–15 phút về máy tính, Internet, AI…).',
     '- Viết code: /code-lab (bài tập chấm ngay trong trình duyệt theo chương) · /algorithms (xem thuật toán chạy từng bước) · /simulation (hoạt hình REST, cache, JWT, WebSocket, Git, Docker) · /cpu-lab, /os-lab, /net-lab, /dev-lab (phòng lab trực quan; /dev-lab chạy từng bước JavaScript, SQL, Docker) · /maker-lab (robot AI tự làm) · /playground (sân chơi 3D).',
     '- Nghề nghiệp: /interview (luyện phỏng vấn kỹ thuật, đáp án mẫu, rubric, AI chấm) · /cv (CV Builder cho ngành IT) · /language (tiếng Anh, Nhật, Trung trên web: flashcard, quiz, gia sư AI).',
@@ -240,6 +254,8 @@ export interface GoiPro { name: string; months: number; priceVnd: number }
 export interface NguonDong {
   khoaHoc(): Promise<KhoaHocTomTat[]>;
   goiPro(): Promise<GoiPro[]>;
+  /** Pro có mở thêm khoá nào lúc này không (`cheDoQuyen.ts › quyenHocCongKhai`, cùng nguồn với trang /pro). */
+  proMoThemKhoa?(): Promise<boolean>;
 }
 
 /** Nguồn thật: Prisma, nạp lười (module khác import file này không kéo theo kết nối DB). */
@@ -266,7 +282,12 @@ export const nguonPrisma: NguonDong = {
       orderBy: [{ sortOrder: 'asc' }, { months: 'asc' }],
     });
   },
+  async proMoThemKhoa() { return (await (await import('../course/cheDoQuyen.js')).quyenHocCongKhai()).proMoThemKhoa; },
 };
+
+const dongQuyenHoc = (moThem: boolean): string => (moThem
+  ? 'Quyền học lúc này: một số khoá cần quyền riêng (tài khoản Pro, hoặc theo nhãn trên thẻ khoá); các khoá còn lại miễn phí khi có tài khoản.'
+  : 'Quyền học lúc này: MỌI khoá và môn đang mở đều miễn phí khi có tài khoản. Pro không phải để mở thêm khoá, đừng nói như vậy.');
 
 const CACHE_MS = 10 * 60 * 1000;
 /** Cache theo biến thể (thường / bỏ giá). */
@@ -318,8 +339,8 @@ export async function kienThucDayDu(opts: { nguon?: NguonDong; now?: number; boG
   let dong = '';
   let ok = true;
   try {
-    const [khoa, goi] = await Promise.all([nguon.khoaHoc(), boGia ? Promise.resolve([]) : nguon.goiPro()]);
-    dong = dungPhanDong(khoa, goi, { boGia });
+    const [khoa, goi, moThem] = await Promise.all([nguon.khoaHoc(), boGia ? Promise.resolve([]) : nguon.goiPro(), nguon.proMoThemKhoa?.().catch(() => null) ?? null]);
+    dong = [moThem === null ? '' : dongQuyenHoc(moThem), dungPhanDong(khoa, goi, { boGia })].filter(Boolean).join('\n');
   } catch (e) {
     ok = false;
     logger.warn('kienThucCuongThai: không đọc được phần động (DB) — dùng phần tĩnh', { err: (e as Error)?.message });

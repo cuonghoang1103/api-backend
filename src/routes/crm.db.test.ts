@@ -9,6 +9,7 @@
  * nhắc việc tới hạn đúng một lần, xuất + ẩn danh contact (giữ số liệu deal), chỉ ADMIN.
  */
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import type { AddressInfo } from 'node:net';
 import { after, before, describe, it } from 'node:test';
 import express from 'express';
@@ -35,7 +36,9 @@ async function coCsdl(): Promise<boolean> {
 }
 
 const RUN = await coCsdl();
-const tag = `crm${Date.now().toString(36)}`;
+const tag = `crm${Date.now().toString(36)}${randomBytes(3).toString('hex')}`;
+/** Khách của lượt chạy này: địa chỉ riêng (dải dành cho tài liệu). Bộ đếm chống spam nằm ở Redis và nhớ 15 phút, chạy lại vài lượt bằng cùng một IP là bị 429. */
+const IP_KHACH = `2001:db8:${randomBytes(2).toString('hex')}:${randomBytes(2).toString('hex')}::7`;
 const userIds: number[] = [];
 const requestIds: number[] = [];
 const dealIds: number[] = [];
@@ -57,7 +60,7 @@ describe('CRM S5b (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL' : false 
     const u = await prisma.user.create({ data: { username: `${tag}_${name}`, email } });
     userIds.push(u.id);
     if (isAdmin) {
-      const role = await prisma.role.findFirstOrThrow({ where: { name: 'ROLE_ADMIN' } });
+      const role = await prisma.role.upsert({ where: { name: 'ROLE_ADMIN' }, update: {}, create: { name: 'ROLE_ADMIN' } });
       await prisma.userRole.create({ data: { userId: u.id, roleId: role.id } });
     }
     const token = jwt.sign({ userId: u.id, username: u.username, email, roles: isAdmin ? ['ADMIN'] : [], roleVersion: Number(u.roleVersion ?? 0) }, config.jwtSecret);
@@ -67,7 +70,7 @@ describe('CRM S5b (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL' : false 
   async function call(u: U | null, method: string, path: string, body?: unknown, headers: Record<string, string> = {}) {
     const res = await fetch(`${base}/api/v1${path}`, {
       method,
-      headers: { 'Content-Type': 'application/json', ...(u ? { Authorization: `Bearer ${u.token}` } : {}), ...headers },
+      headers: { 'Content-Type': 'application/json', ...(u ? { Authorization: `Bearer ${u.token}` } : { 'X-Forwarded-For': IP_KHACH }), ...headers },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const json = (await res.json().catch(() => ({}))) as any;
@@ -224,13 +227,13 @@ describe('CRM S5b (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL' : false 
 
     const wrong = await call(null, 'POST', `/proposals/${token1}/respond`, { decision: 'ACCEPT', name: 'Nguyễn Thử', contentHash: '0'.repeat(64) });
     assert.equal(wrong.code, 'PROPOSAL_CHANGED');
-    const acc = await call(null, 'POST', `/proposals/${token1}/respond`, { decision: 'ACCEPT', name: 'Nguyễn Thử', note: 'Đồng ý', contentHash: hash1 }, { 'X-Forwarded-For': '203.0.113.7' });
+    const acc = await call(null, 'POST', `/proposals/${token1}/respond`, { decision: 'ACCEPT', name: 'Nguyễn Thử', note: 'Đồng ý', contentHash: hash1 });
     assert.equal(acc.status, 200, JSON.stringify(acc.raw));
     assert.equal(acc.data.status, 'ACCEPTED');
     const again = await call(null, 'POST', `/proposals/${token1}/respond`, { decision: 'DECLINE', name: 'Nguyễn Thử', contentHash: hash1 });
     assert.equal(again.code, 'PROPOSAL_ALREADY_RESPONDED');
     const row = await prisma.crmProposal.findUniqueOrThrow({ where: { id: p.data.id } });
-    assert.equal(row.responseIp, '203.0.113.7');
+    assert.equal(row.responseIp, IP_KHACH);
     assert.ok(row.respondedAt);
     assert.equal(row.contentHash, hash1);
     assert.equal((await prisma.crmDeal.findUniqueOrThrow({ where: { id: dealA } })).stage, 'NEGOTIATION');

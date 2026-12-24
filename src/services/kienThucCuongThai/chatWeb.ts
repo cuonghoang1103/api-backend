@@ -37,7 +37,7 @@ const MAU_SAN_PHAM: RegExp[] = [
   /cuong ?thai|cuong ?hoang|\bcuong\b|ct ?work|ct ?language|ct ?courses|cuong ?mini|chu trang|\badmin\b|fanpage|\bstudio\b/,
   /\b(web|website|trang|app|ung dung|he thong|nen tang)( web)? (nay|cua ban|cua minh|cua cuong)\b|(tren|o) (web|trang|app|website)\b|^(web|trang|website|app) (co|nay)\b|this (site|website|app)|your (site|website|app)/,
   // Gói, giá, thanh toán
-  /\bpro\b|goi (thanh vien|tra phi|nao)|\bgia\b.{0,20}(bao nhieu|the nao|ra sao|nhieu)|bao nhieu tien|mat phi|mien phi|tra phi|\bphi\b|thanh toan|chuyen khoan|payos|vi diem|nap (tien|diem)|gia han|hoan tien|\bmua\b.{0,20}(goi|khoa|o dau|the nao|duoc|bang)|\bshop\b|\bprice|pricing|\bcost|\bfree\b|subscription|refund|\bpay(ment)?\b/,
+  /\bpro\b|goi (thanh vien|tra phi|nao)|\bgia\b.{0,20}(bao nhieu|the nao|ra sao|nhieu)|bao nhieu tien|mat phi|mien phi|tra phi|\bphi\b|thanh toan|chuyen khoan|payos|vi diem|nap (tien|diem)|gia han|hoan tien|\bmua\b.{0,20}(goi|khoa|o dau|the nao|duoc|bang)|\bmua (pro |goi )?(o )?(dau|tren (web|app)|trong app)\b|\bshop\b|\bprice|pricing|\bcost|\bfree\b|subscription|refund|\bpay(ment)?\b/,
   // Tài khoản
   /dang ky|dang nhap|mat khau|tai khoan|xoa (tai khoan|tk)|\botp\b|ma xac (thuc|nhan)|xac thuc email|sign ?up|log ?in|password|account/,
   // App, nền tảng, công cụ

@@ -25,7 +25,6 @@ import { useChatStore, getContextualPrompts } from '@/store/chatStore';
 import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 import { api, aiApi } from '@/lib/api';
 import type { ChatFolder, ChatMessage, ChatSession, NguonWeb } from '@/types';
-import { findStaticResponse, getFallbackResponse } from '@/lib/ai-static-responses';
 import { useChatModelStore, DEFAULT_CHAT_MODEL_ID, getChatModel } from '@/lib/aiChatModels';
 import { useKeyboardInset } from '@/hooks/useKeyboardInset';
 import { usePro } from '@/hooks/usePro';
@@ -83,10 +82,10 @@ export default function ChatPage() {
   const isAuthenticated = mounted && (isBackendAuth || status === 'authenticated');
 
   const {
-    sessions, currentSessionId, messages, isStreaming, suggestedPrompts, limitedMode, contextResetAt,
+    sessions, currentSessionId, messages, isStreaming, suggestedPrompts, contextResetAt,
     setSessions, addSession, removeSession, setCurrentSessionId, addMessage, updateLastAssistantMessage,
     appendAssistantReasoning, datNguonChoLuotCuoi, setContextReset, removePendingMessage, setMessages,
-    setStreaming, setRobotEmotion, setSuggestedPrompts, setLimitedMode, clearMessages,
+    setStreaming, setRobotEmotion, setSuggestedPrompts, clearMessages,
   } = useChatStore();
 
   // ── Thanh bên: mở sẵn trên màn rộng (nhớ lựa chọn), đóng sẵn trên điện thoại ──
@@ -297,10 +296,9 @@ export default function ChatPage() {
     setCurrentSessionId(null);
     setSuggestedPrompts(getContextualPrompts(''));
     setRobotEmotion('idle');
-    setLimitedMode(false, '');
     dongNeuHep();
     requestAnimationFrame(() => composerRef.current?.focus());
-  }, [isStreaming, setCurrentSessionId, setSuggestedPrompts, setRobotEmotion, setLimitedMode, dongNeuHep]);
+  }, [isStreaming, setCurrentSessionId, setSuggestedPrompts, setRobotEmotion, dongNeuHep]);
 
   const xoaPhien = useCallback(async (sessionId: string) => {
     try {
@@ -363,7 +361,6 @@ export default function ChatPage() {
    */
   const sendMessage = useCallback(async (
     text: string,
-    forceStatic = false,
     attach?: CtcAttach,
     opts?: { voice?: boolean; model?: string },
   ): Promise<string> => {
@@ -437,22 +434,6 @@ export default function ChatPage() {
     };
 
     try {
-      if (forceStatic || limitedMode) {
-        const staticResp = findStaticResponse(text);
-        const responseContent = staticResp?.response || getFallbackResponse(text);
-        addMessage(sessionId, { id: tempId + 1, sessionId, role: 'assistant', content: '', createdAt: new Date().toISOString() });
-        let acc = '';
-        for (const w of responseContent.split(/(\s+)/)) {
-          await new Promise((r) => setTimeout(r, 5));
-          acc += w;
-          updateLastAssistantMessage(sessionId, acc);
-        }
-        if (isNewLocalSession) doiTieuDeLocal();
-        setRobotEmotion('idle');
-        setStreaming(false);
-        return responseContent;
-      }
-
       const controller = new AbortController();
       abortRef.current = controller;
       const res = await fetch('/api/v1/ai/chat', {
@@ -638,16 +619,10 @@ export default function ChatPage() {
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return '';
       console.error('Chat error:', err);
-      const staticResp = findStaticResponse(text);
-      if (staticResp) {
-        addMessage(sessionId, { id: tempId + 1, sessionId, role: 'assistant', content: staticResp.response, createdAt: new Date().toISOString() });
-        setLimitedMode(true, 'AI unavailable - Using cached answers');
-        toast.info(L('AI tạm thời không phản hồi — đang dùng câu trả lời có sẵn', 'The AI is not responding right now — using a saved answer'));
-      } else {
-        toast.error(L('Không kết nối được tới CuongMini. Thử lại sau giây lát.', 'Could not reach CuongMini. Try again in a moment.'));
-        setRobotEmotion('sad');
-        removePendingMessage(sessionId, tempId);
-      }
+      // Tới đây là không nói chuyện được với máy chủ. AI hỏng mà máy chủ còn sống thì chính máy chủ trả lời bằng kho soạn sẵn (`ai.service.ts`).
+      toast.error(L('Không kết nối được tới CuongMini. Thử lại sau giây lát.', 'Could not reach CuongMini. Try again in a moment.'));
+      setRobotEmotion('sad');
+      removePendingMessage(sessionId, tempId);
       return '';
     } finally {
       abortRef.current = null;
@@ -655,8 +630,8 @@ export default function ChatPage() {
       datBuocWeb([]);
     }
   }, [
-    addMessage, addSession, appendAssistantReasoning, datNguonChoLuotCuoi, limitedMode, removePendingMessage,
-    removeSession, setCurrentSessionId, setLimitedMode, setMessages, setRobotEmotion, setSessions, setStreaming,
+    addMessage, addSession, appendAssistantReasoning, datNguonChoLuotCuoi, removePendingMessage,
+    removeSession, setCurrentSessionId, setMessages, setRobotEmotion, setSessions, setStreaming,
     setSuggestedPrompts, updateLastAssistantMessage,
   ]);
 
@@ -679,7 +654,7 @@ export default function ChatPage() {
   const dungTiep = (model: string) => {
     const c = biChan; if (!c) return; useChatModelStore.getState().setModelId(model);
     const ds = useChatStore.getState().messages[c.phien] || []; if (ds[ds.length - 1]?.role === 'user') setMessages(c.phien, ds.slice(0, -1));
-    void sendMessage(c.text, false, c.attach, { model });
+    void sendMessage(c.text, c.attach, { model });
   };
 
   const suaTin = useCallback(async (idx: number, text: string) => {
@@ -687,7 +662,7 @@ export default function ChatPage() {
     if (!sid || isStreaming) return;
     const goc = (useChatStore.getState().messages[sid] || [])[idx];
     await catTu(sid, idx);
-    void sendMessage(text, false, goc?.images?.length ? { images: goc.images } : undefined);
+    void sendMessage(text, goc?.images?.length ? { images: goc.images } : undefined);
   }, [catTu, isStreaming, sendMessage]);
 
   const taoLai = useCallback(async (idx: number) => {
@@ -699,7 +674,7 @@ export default function ChatPage() {
     if (u < 0) return;
     const goc = msgs[u];
     await catTu(sid, u);
-    void sendMessage(goc.content, false, goc.images?.length ? { images: goc.images } : undefined);
+    void sendMessage(goc.content, goc.images?.length ? { images: goc.images } : undefined);
   }, [catTu, isStreaming, sendMessage]);
 
   // ── Menu tiêu đề (đổi tên / ghim / xoá) ───────────────────────────
@@ -805,7 +780,7 @@ export default function ChatPage() {
   const composer = (
     <CtcComposer
       ref={composerRef}
-      onSend={(t, a) => { setChuDe(null); void sendMessage(t, false, a); }}
+      onSend={(t, a) => { setChuDe(null); void sendMessage(t, a); }}
       onStop={stopStreaming}
       onVoice={() => setCallOpen(true)}
       isStreaming={isStreaming}
@@ -946,11 +921,6 @@ export default function ChatPage() {
             <span className="ctc-badge" title={L('Phiên CuongMini Code', 'CuongMini Code session')}>Code{phienCodeHienTai.kho ? ` · ${phienCodeHienTai.kho.ten}` : ''}</span>
           )}
           <span className="ctc-top-spacer" />
-          {limitedMode && (
-            <button type="button" className="ctc-badge" style={{ border: 0, cursor: 'pointer' }} onClick={() => setLimitedMode(false, '')} title={L('Thử lại AI', 'Retry the AI')}>
-              {L('Chế độ tiết kiệm · thử lại', 'Saver mode · retry')}
-            </button>
-          )}
           <QuotaIndicator />
         </header>
 
@@ -1064,7 +1034,7 @@ export default function ChatPage() {
             skin="studio"
             brand={<><CuongMiniPanda size={26} /><CuongMiniWordmark size={18} /></>}
             renderMascot={({ dangNghi, dangNoi }) => <CuongMiniRobot size={132} mood={dangNghi ? 'nghi' : dangNoi ? 'noi' : 'nghe'} title="CuongMini" />}
-            onAsk={(text) => sendMessage(text, false, undefined, { voice: true })}
+            onAsk={(text) => sendMessage(text, undefined, { voice: true })}
           />
         )}
       </AnimatePresence>

@@ -81,6 +81,9 @@ export async function pingRedis(): Promise<boolean> {
  */
 export async function closeRedis(): Promise<void> {
   if (_redis && _redis.isOpen) {
+    // Trong test, kết nối đã `unref`: nếu nó là thứ cuối cùng còn mở thì tiến trình hết việc trước khi QUIT được trả lời, và `node --test` báo
+    // "Promise resolution is still pending". Giữ lại cho tới khi đóng xong.
+    if (TRONG_TEST) _redis.ref();
     await _redis.quit();
     _redis = null;
   }

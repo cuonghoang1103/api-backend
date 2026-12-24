@@ -14,7 +14,6 @@ import { useChatStore, getContextualPrompts } from '@/store/chatStore';
 import { useAuthStore } from '@/store/authStore';
 import { useSession } from 'next-auth/react';
 import { api, aiApi } from '@/lib/api';
-import { findStaticResponse } from '@/lib/ai-static-responses';
 import { useChatModelStore, DEFAULT_CHAT_MODEL_ID, getChatModel } from '@/lib/aiChatModels';
 import ChonModel, { useModelCuongMini } from '@/components/cuongmini/ChonModel';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
@@ -633,19 +632,9 @@ finished: true,
       }
       datSoLoi((n) => n + 1);
       console.error('Chat error:', err);
-      const staticResp = err instanceof LoiMayChuChat ? null : findStaticResponse(text);
       if (err instanceof LoiMayChuChat) {
         toast.error(err.message);
         setRobotEmotion('sad');
-      } else if (staticResp) {
-        const fallbackMsg: ChatMessage = {
-          id: tempId + 2,
-          sessionId,
-          role: 'assistant',
-          content: staticResp.response,
-          createdAt: new Date().toISOString(),
-        };
-        addMessage(sessionId, fallbackMsg);
       } else {
         toast.error(L('Không kết nối được AI — kiểm tra mạng rồi thử lại.', 'Could not reach the AI — check your connection and try again.'));
         setRobotEmotion('sad');

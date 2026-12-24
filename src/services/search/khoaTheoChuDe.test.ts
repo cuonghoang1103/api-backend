@@ -99,3 +99,7 @@ test('WEB-62: dữ liệu song ngữ đi đường nào cũng không để dấu
     assert.ok(!p.includes('|||'), p.slice(Math.max(0, p.indexOf('|||') - 60), p.indexOf('|||') + 60)); assert.match(p, /Web Programming Foundations \(tiếng Việt: Nền tảng Lập trình Web\)/); assert.match(p, vi ? /Khoá "Nền tảng Web"/ : /Khoá "Web Foundations"/);
   }
 });
+
+test('"vài bài tập" không bị đọc thành "vai trò"', () => {
+  const y = (c: string) => phanTichCauHoi(c).y.flatMap((x) => x.cach.flat()); assert.deepEqual(y('cho mình vài bài tập useState'), ['usestate']); assert.ok(!y('cho xin vài câu về docker').includes('vai')); assert.ok(y('vai trò của client là gì').includes('vai'));
+});

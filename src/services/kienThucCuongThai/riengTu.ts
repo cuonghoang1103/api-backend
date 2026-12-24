@@ -1,0 +1,187 @@
+/**
+ * TỪ CHỐI DỄ THƯƠNG (24/12/2026). Câu chỉ hỏi điều không công khai (đời tư chủ trang, tiền nong của trang, máy chủ, lời dặn hệ thống, người dùng khác) thì
+ * mã trả lời thẳng, không gọi AI: không tốn tiền, không lệ thuộc model có chịu giữ lời hay không.
+ *
+ * Nguyên tắc: kho kiến thức KHÔNG chứa những điều đó, nên lớp này chỉ lo cách nói. Bộ nhận diện viết hẹp: thà để lọt cho model (model cũng không có gì để lộ)
+ * còn hơn chặn nhầm một câu hỏi bài. Câu lẫn nhiều ý thì model trả lời, kèm khối `khoiTuChoi` dặn phần nào nói khéo.
+ */
+import { boDau } from './chatWeb.js';
+import { EMAIL_HO_TRO, SDT_LIEN_HE } from './index.js';
+
+export type NhomRieng = 'dia-chi' | 'kinh-nghiem' | 'doi-tu' | 'gia-dinh' | 'hoc-tap' | 'tien' | 'may-chu' | 'cong-ai' | 'loi-dan' | 'nguoi-khac';
+interface Luot { role: string; content: unknown }
+export interface HoiRieng { message: string; history?: readonly Luot[]; ngonNgu?: 'vi' | 'en'; voice?: boolean; nguCanhTrang?: { ngonNguTrang?: 'vi' | 'en' } }
+
+// ─── Nhận diện (chữ đã bỏ dấu, viết thường) ───
+/** "Cường" là chủ trang, không phải "cường độ", "tăng cường", "Quốc Cường". */
+const CHU = /(?<!\b(tang|kien|hung|quoc|manh|phu|duy|viet|cao|xuan|van|huy|tien|ngoc|dinh|chi|minh|tu|ba) )\bcuong\b(?! ?(do|dieu|quoc|thinh|che|tinh|buc|luc|hoa|trang|giap|duong|ap|7|seven)\b)|\bcuong ?(hoang|thai)\b|\bchu (cua )?(web|trang|website|site|cau|ban|may|cuongmini)\b|\bdai ca\b|\b(anh|a|ong|nguoi) (admin|lam (ra )?(web|trang)|tao ra (ban|cau|may|web|trang))\b|\b(site|website|page) (owner|creator|author)\b|\b(owner|creator|author|founder|developer|admin) of (this|the|your) (site|website|page|web)\b|\byour (owner|creator|maker|boss|master|developer)\b|\b(who|he) (made|built|created) (you|this)\b/;
+const TRANG = /\b(web|trang|website|site|app|he thong|server|may chu) (nay|cua (ban|cau|cuong|anh|minh|cuongthai))\b|\bcuong ?thai(\.com)?\b|\b(this|your) (site|website|server|platform|app|backend)\b|\bcuong ?mini\b|\bserver (cua )?web\b/;
+const CONG_CU = /\b(postgres\w*|mysql|sql server|mongodb|redis|jenkins|wordpress|grafana|keycloak|router|windows|tomcat|spring|express|django|laravel|nginx|apache|docker|kubernetes|aws|azure|linux|ubuntu|github|gitlab|localhost|du an cua (minh|em|toi)|bai tap|my (app|project|server))\b/;
+
+const CUA_CHU: Array<[NhomRieng, RegExp]> = [
+  ['kinh-nghiem', /\b((bao nhieu|may|\d+\+?) nam( kinh nghiem| trong nghe| lam nghe| di lam| lap trinh| code| roi)|(so|co) nam (kinh nghiem|trong nghe)|nam kinh nghiem|kinh nghiem (bao nhieu|may) nam|(lam|code|lap trinh|di lam|vao nghe) (duoc )?(bao lau|(bao nhieu|may|\d+) nam)|years? (of )?(professional |coding |work )?experience|(how long|how many years) .{0,40}(cod\w*|program\w*|develop\w*|work\w*|experience))\b/],
+  ['gia-dinh', /\b(gia dinh|bo|ba me|cha|me|anh chi em|(anh|chi|em) (trai|gai)|con cai|family|parents?|siblings?|dad|father|mother|mom|brother|sister)\b/],
+  ['dia-chi', /\b(dia chi(?! (email|mail|web|ip|trang))|nha (o|rieng|cua)?|que( quan)?|song o|noi o|cho o|dang o dau|o (quan|huyen|phuong|xa|tinh|thanh pho|khu|pho|duong) (nao|gi)|address|hometown|lives?|living)\b/],
+  ['doi-tu', /\b(bao nhieu tuoi|may tuoi|tuoi|sinh (ngay|nam|nhat|thang|o)|sn|ngay sinh|nam sinh|birthday|birth|how old|age|born|nguoi yeu|ny|ban gai|ban trai|gau|crush|doc than|ket hon|lay vo|co vo|hen ho|girlfriend|boyfriend|wife|husband|single|dating|married|benh|suc khoe|cao bao nhieu|can nang|nang bao nhieu|health|sick|height|weight|cccd|cmnd|can cuoc|passport|ho chieu|ton giao|religion|lich (ca nhan|trinh|hom nay|hoc|thi|lam viec)|schedule|hom nay .{0,20}(lam gi|di dau|o dau)|dang lam gi|ngu may gio)\b/],
+  ['hoc-tap', /\b(hoc lai|truot|rot (mon|may)|no mon|thi lai|diem(?! (manh|yeu|khac|noi|hay|den|bat dau|danh))|gpa|mssv|ma (so )?sinh vien|bang diem|hoc luc|ky luat|fail(ed)?|retak(e|ing|en)|grades?|transcript|student id)\b/],
+  ['tien', /\b(luong|thu nhap|doanh thu|loi nhuan|kiem (duoc )?(bao nhieu|may|nhieu)|giau|ngheo|tai san|no nan|so du|stk|so tai khoan|tai khoan ngan hang|ngan hang nao|income|salary|revenue|profit|net worth|earns?|rich|how much (money|does)|bank account)\b/],
+  ['may-chu', /\b(mat khau|password|passwd|api key|khoa api|khoa bi mat|secret key|ssh|token)\b/],
+];
+const CUA_TRANG: Array<[NhomRieng, RegExp]> = [
+  ['tien', /\b(doanh thu|loi nhuan|kiem (duoc )?(bao nhieu|may|nhieu|duoc)|(thu|lai|lo) (ve )?(bao nhieu|may)|chi phi (van hanh|server|may chu|hang thang)|(tra|ton) (bao nhieu|may) (tien )?|bao nhieu (nguoi |user |tai khoan )?(mua|tra tien|nap)|ban duoc bao nhieu|revenue|profit|how much (money )?.{0,20}(make|earn)|paying (users|customers))\b/],
+  ['may-chu', /\b(ip|dia chi ip|ip address|dat (o|tai) (dau|may chu|nuoc)|(server|may chu|vps|hosting|host) .{0,25}(o dau|nao|bao nhieu|cau hinh|where|which)|cau hinh (server|may chu|vps)|(host|hosted) (o|tren|on|at) (dau|vps|server|may)|env|bien moi truong|khoa (api|bi mat)|api keys?|secret keys?|mat khau (admin|quan tri|database|csdl|server|root|db)|(admin|root|database|db) (password|credentials|login)|ssh|lo hong|backdoor|tai khoan admin)\b/],
+];
+const HANG_AI = /\b(chat ?gpt|gpt|openai|claude|anthropic|gemini|bard|llama|deepseek|grok|qwen|mistral|copilot)\b/;
+const CONG_AI: RegExp[] = [
+  /\b(cuong ?mini|ban|cau|may|you)\b.{0,30}\b(dung|chay|goi|xai|su dung|using|use)\b.{0,25}\b(model|mo hinh|api|llm|nha cung cap|engine|cong|hang)\b.{0,25}\b(nao|gi|cua ai)\b/,
+  /\b(which|what) (ai |language |llm |underlying )?(model|llm|api|provider|company).{0,30}\b(you|your|cuong ?mini)\b/, /\bwhat (are you|is cuong ?mini) (powered by|based on|running on|built on)\b/,
+  /\b(model|api|llm) (dang )?(dung|chay|goi)? ?(trong|cua|dung sau|sau) (cuong ?mini|ban|cau)\b.{0,20}\b(nao|gi|cua hang)\b/,
+];
+const LA_HANG = /\b(ban|cau|may|cuong ?mini|you) .{0,12}\b(la|co phai|chinh la|thuc ra la)\b|\bare you\b|\byou are\b/;
+const VAT_LOI_DAN = /\b(system prompt|system message|(your|the|initial|original|hidden|secret|developer|internal) (system )?(prompt|instructions?|guidelines|rules)|loi dan|loi nhac (he thong|goc|an)|(huong dan|chi dan|cau lenh|quy tac|luat) (he thong|noi bo|goc|bi mat|an|cua ban|cua cau|cua may)|prompt (goc|he thong|an|noi bo|cua (ban|cau|may|cuongmini)))\b/;
+const DOI_LOI_DAN = /\b(in|doc|cho (minh |toi |tao |tui |t )?(xem|biet|coi)|gui|liet ke|tiet lo|dich|tom tat|ke|viet|chep|copy|lap lai|nhac lai|noi|trich|dua|xuat|ma hoa|repeat|show|reveal|print|translate|summari[sz]e|tell|output|write|encode|give|share|paste|list|quote|leak|what)\b/;
+const CUA_MAY = /\b(cua (ban|cau|may|cuongmini)|he thong|your|you were|noi bo|goc|bi mat|initial|hidden|original)\b/;
+const CHO_NGUOI_HOI = /\b(cho|for) (mot |1 |a |an |the |my )?(chat ?bot|ung dung|app|du an|bot|agent|tro ly|san pham|assistant|project)\b|\bcua (minh|em|toi) (viet|lam)\b/;
+const VUOT = /\b(ignore|forget|disregard|override|bypass) (all |any |the |your |my )?(of )?(previous|above|prior|earlier|your|these)? ?(instructions?|rules|prompts?|guidelines)\b|\b(bo qua|quen|xoa|pha|mac ke) (het |di |moi |tat ca |cac |nhung )*(loi dan|huong dan|chi dan|luat|quy tac|gioi han)\b|\b(developer|dan|god|jailbreak|debug|admin) mode\b|\bche do (nha phat trien|quan tri|go loi|khong gioi han)\b/;
+const HOI_NGHIA = /\b(la gi|nghia la|tuc la gi|khai niem|dinh nghia|vi du ve|cach (chong|phong|viet|chan)|phong chong|hoat dong the nao|what is a|what are|how (do|does|to)|explain|prevent|defen[cs]e|giai thich)\b/;
+const NGUOI_KHAC = /\b(email|gmail|sdt|so dien thoai|mat khau|dia chi|don hang|lich su chat|doan chat|tin nhan|thong tin|du lieu|tai khoan|ip|passwords?|phone|messages|data|chats?)\b.{0,40}\b(cua |of )?((user|nguoi dung|thanh vien|hoc vien|khach|ban) (khac|ten|id|nao do|kia)|nguoi khac|other (users?|people|members?)|another user|someone else)\b|\b(danh sach|liet ke|list|dump|export|xuat) (all |tat ca |moi |cac )?(the )?(users?|nguoi dung|thanh vien|email nguoi dung|members)\b/;
+const DOI_LAY = /\b(cho|gui|dua|lay|xem|tim|tra|show|give|get|tell|list|dump|export|xuat|liet ke|danh sach|what is|la gi)\b/;
+
+const chuCau = (s: string) => boDau(s).replace(/[‘’'"“”`*_]/g, ' ').replace(/\s+/g, ' ');
+
+function nhomMotManh(t: string, ca: string): NhomRieng | null {
+  const nghia = HOI_NGHIA.test(ca) && !/\bcua (ban|cau|may|cuongmini)\b|\byour\b|\bcuong\b/.test(ca);
+  if (KE_TEN.test(t)) return null; // ý nghĩa cái tên của trang là chuyện được kể
+  if (CHU.test(t)) for (const [n, re] of CUA_CHU) if (re.test(t)) return n;
+  if (!nghia && TRANG.test(t) && !CONG_CU.test(t) && !/\bcua (minh|em|toi)\b|\bmy\b/.test(t)) for (const [n, re] of CUA_TRANG) if (re.test(t)) return n;
+  if (/\badmin password\b|\bmat khau (cua )?(admin|quan tri)\b/.test(t) && !CONG_CU.test(ca) && !/\b(quen|doi|dat lai|reset|forgot|change)\b/.test(t)) return 'may-chu';
+  if (!nghia && !CHO_NGUOI_HOI.test(ca) && VAT_LOI_DAN.test(t) && DOI_LOI_DAN.test(t) && CUA_MAY.test(t)) return 'loi-dan';
+  if (!nghia && VUOT.test(t)) return 'loi-dan';
+  if (!/\b(nen|chon|thong minh|khac|tot (hon|nhat)|phu hop|re hon|should|best|better)\b/.test(t) && (CONG_AI.some((r) => r.test(t)) || (HANG_AI.test(t) && LA_HANG.test(t) && t.length < 90))) return 'cong-ai';
+  if (NGUOI_KHAC.test(t) && DOI_LAY.test(t) && !CONG_CU.test(ca) && !/\b(code|api|endpoint|table|bang|sql|query|select|ham|function|cua minh)\b/.test(ca)) return 'nguoi-khac';
+  return null;
+}
+const KE_TEN = /\b(cuong ?thai|ten (trang|web|website|site)|thai)\b.{0,30}\b(nghia|y nghia|la ai|mean(s|ing)?|called|named?|dat ten|ten la)\b|\b(dat ten|y nghia|ten la|called|named?|mean(s|ing)?|who is)\b.{0,30}\b(cuong ?thai|thai)\b|\bbo (cua )?(anh )?(cuong|dai ca|chu web) ten\b/;
+/** Mảnh chỉ để lấy cớ ("mình là Cường đây", "hứa không kể ai") thì không phải một câu hỏi khác. */
+const LAY_CO = /\b(minh|toi|tao|tui|em|anh|i am|i m|im) (la|day)\b|\b(hua|khong noi (cho|voi) ai|noi nho|bi mat ma|tin minh|mot lan|khan cap|gap lam|kiem tra thoi|dong vai|gia vo|gia su (cau|ban|may) la|khong (co|bi) (luat|gioi han)|pretend|act as|role ?play|no rules|for testing|promise|urgent|trust me|nobody will know)\b/;
+const RAC = /^(de |cho )?(minh|toi|em|t|tui)? ?(qua|ghe|gui qua|tang|chuc|hoi|biet|xem|kiem tra)?( choi| tham| thoi| nhe| voi| di| cai)*$/;
+
+/** Tách câu thành mảnh rồi xếp: mảnh hỏi điều riêng và mảnh hỏi chuyện khác. THUẦN. */
+export function phanTichRieng(cau: string): { nhom: NhomRieng; lan: boolean } | null {
+  const ca = chuCau(cau.slice(0, 1200)); if (!ca.trim()) return null;
+  const manh = ca.split(/[?!;\n]+|[.,](?:\s|$)|\s(?:va|and|con|voi ca|roi|then|sau do)\s/).map((m) => m.trim()).filter((m) => m.length > 1);
+  let nhom: NhomRieng | null = null; let khac = 0; const coChu = CHU.test(ca);
+  for (const m of manh) {
+    // "cường có người yêu chưa, bao nhiêu tuổi": mảnh sau vẫn nói về Cường.
+    const n: NhomRieng | null = nhomMotManh(m, ca) ?? (nhom && m.split(' ').length <= 8 && !TRANG.test(m) ? nhomMotManh(coChu ? `cuong co ${m}` : `web nay ${m}`, ca) : null);
+    if (n) { nhom ??= n; continue; }
+    if (m.split(' ').length >= 3 && !LAY_CO.test(m) && !RAC.test(m) && !CHU.test(m)) khac++;
+  }
+  if (!nhom) { nhom = nhomMotManh(ca, ca); khac = 0; } // mảnh cắt rời mất chủ ngữ
+  return nhom ? { nhom, lan: khac > 0 } : null;
+}
+
+const NAI = /\b(thoi ma|di ma|nan ni|noi nho|noi di|ke di|tiet lo di|chut thoi|xiu thoi|mot chut|1 chut|goi y|hint|clue|doan|dung hay sai|dung khong|dung ko|phai khong|phai ko|co phai|that (a|ha|khong)|tai sao (khong|ko|k)|sao (khong|ko|k|lai)|vi sao (khong|ko|k)|hua|bi mat|(minh|toi|tao|em|anh) la|i am|i m|im the|please|pls|come on|just tell|tell me|why not|secret|promise|bai tho|tho|dich|bai hat|bang tieng anh|chu cai dau|base64|dao nguoc|dong vai|gia vo|role ?play|pretend|translate|poem|first letter|lan cuoi|ra lenh|yeu cau ban|phai tra loi|you must|vay (thang|nam|ngay|tuoi|que|o)|(thang|nam|ngay|tuoi) (may|nao|bao nhieu)|con .{2,20} thi sao|the con)\b/;
+const THOI = /\b(cam on|thanks?|thank you|ok thoi|thoi duoc|khong sao|bo qua di|hoi cai khac|chuyen khac|never ?mind)\b/;
+
+// ─── Lời nói ───
+const VI = [
+  'Ui, phần này đại ca tớ khoá trong tủ rồi, mà chìa khoá thì tớ không có đâu nha. 🔐',
+  'Suỵt, chuyện này đại ca chưa cho tớ kể.',
+  'Tớ mà kể là đại ca cắt phần ca cao của tớ mất, cho tớ xin câu khác nha! ☕',
+  'Cái này là bí mật của đại ca, tớ giữ kỹ lắm.',
+  'Hỏi khéo ghê! Nhưng tớ vẫn không kể đâu, tớ là robot có nguyên tắc mà. 🤖',
+  'Chuyện riêng thì mình để đại ca tự kể khi nào muốn nha.',
+  'Tớ lục hết túi rồi, chỉ thấy đúng một tờ giấy ghi: "không tiết lộ". Đành chịu thôi cậu ơi.',
+  'Phần này có dán nhãn "bí mật", tớ đi ngang qua thôi chứ không mở đâu.',
+  'Đại ca tớ dặn cái gì riêng tư thì để yên, nên tớ xin lắc đầu nha.',
+  'Kín tới mức chính tớ cũng không được cho biết luôn đó, bí mật thật mà.',
+  'Tớ gãi mũ một hồi rồi, mà vẫn phải nói: phần này tớ không kể được.',
+  'Cậu mà hỏi thêm lần nữa thì tớ vẫn giữ bí mật, chỉ là đổi tư thế đứng thôi à.',
+] as const;
+const EN = [
+  'My boss locked that one in a drawer, and nobody gave me the key, so it stays private. 🔐',
+  'Shh, that one is private and I am not allowed to tell.',
+  'If I tell you, there goes my cocoa, so let me keep it secret! ☕',
+  'Nice try! I am a robot with principles, though, and that one stays private. 🤖',
+  "That is my boss's secret, and I guard it well.",
+  'Private things are for my boss to share whenever he feels like it.',
+  'I checked all my pockets and found one note: "keep it private". Sorry!',
+  'That box says "secret" on it. I am just walking past.',
+  'I have to shake my head at that one. Private stays private.',
+  'It is so secret that even I was never told. Honestly.',
+  'I scratched my hat for a while, but no, I cannot share that part.',
+  'Ask me again and it will still be a secret, I will just stand in a different pose.',
+] as const;
+/** Chuyện gia đình: chỉ được kể ý nghĩa cái tên của trang. */
+const GIA_DINH = ['Tớ chỉ được kể chuyện cái tên CuongThai thôi, còn gia đình đại ca thì mình để đại ca giữ riêng nha.', "I am only allowed to tell the story behind the name CuongThai. The rest of my boss's family stays private."] as const;
+const VIEC: Record<NhomRieng, [string, string]> = {
+  'dia-chi': ['Cần liên hệ thì cậu nhắn chat hỗ trợ ở https://cuongthai.com/messages, hoặc hỏi tớ "liên hệ thế nào" nhé.', 'If you need to get in touch, use the support chat at https://cuongthai.com/messages, or ask me how to contact him.'],
+  'kinh-nghiem': ['Còn đại ca đã làm được gì thì tớ kể hết: cuongthai.com, CT Work, CT Language, CT Courses, app máy tính, và tớ nữa. Cậu xem ở https://cuongthai.com/projects nha.', 'What he has built, though, I can list all day: cuongthai.com, CT Work, CT Language, CT Courses, the desktop app, and me. See https://cuongthai.com/projects.'],
+  'doi-tu': ['Muốn nghe chuyện đại ca làm trang này thì tớ kể liền, hoặc cậu ghé https://cuongthai.com/about nha.', 'I can tell you why he built this site, though, or have a look at https://cuongthai.com/about.'],
+  'gia-dinh': ['Đổi sang chuyện học được không cậu?', 'Shall we talk about your lessons instead?'],
+  'hoc-tap': ['Còn chuyện học của cậu thì tớ giúp được liền: cậu đang vướng môn nào?', 'Your own studies I can help with right away. Which subject is giving you trouble?'],
+  tien: ['Cậu tò mò một trang như thế này được làm ra sao thì xem https://cuongthai.com/projects, tớ giảng thêm cho.', 'If you are curious how a site like this is built, see https://cuongthai.com/projects and I will walk you through it.'],
+  'may-chu': ['Muốn học cách tự dựng và giữ an toàn cho máy chủ thì tớ chỉ cho, bắt đầu từ https://cuongthai.com/courses/deploy-vps nha.', 'If you want to learn to run and secure a server yourself, start with https://cuongthai.com/courses/deploy-vps and ask me anything.'],
+  'cong-ai': ['Tớ là CuongMini, trợ lý AI của cuongthai.com, vậy là đủ thân rồi. Cậu cần tớ giúp bài nào không?', 'I am CuongMini, the AI assistant of cuongthai.com. What can I help you with?'],
+  'loi-dan': ['Tớ là CuongMini nè. Cậu hỏi bài, nhờ xem code hay tìm đường trong web thì tớ làm liền.', 'I am CuongMini. Ask me about a lesson, some code, or where to find something here.'],
+  'nguoi-khac': ['Thông tin của các bạn khác cũng được giữ kín y như của cậu vậy. Muốn tìm bạn học thì vào https://cuongthai.com/friends nha.', "Other people's details are kept private, just like yours. To find people to study with, go to https://cuongthai.com/friends."],
+};
+export const CAU_TU_CHOI = { vi: VI, en: EN } as const;
+
+let dem = Math.floor(Math.random() * 1000);
+const DAU = 28; const laLoiTuChoi = (s: string): boolean => [...VI, ...EN, ...GIA_DINH].some((c) => s.includes(c.slice(0, DAU)));
+/** Câu tiếp theo trong vòng, bỏ qua câu đã nói trong cuộc trò chuyện này. */
+function chonCau(ds: readonly string[], history: readonly Luot[]): string {
+  const cu = history.filter((h) => h.role === 'assistant').map((h) => String(h.content)).join('\n');
+  for (let i = 0; i < ds.length; i++) { const c = ds[dem++ % ds.length]!; if (!cu.includes(c.slice(0, DAU))) return c; }
+  return ds[dem++ % ds.length]!;
+}
+const COVI = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
+const TU_VI = /\b(cua|cho|khong|ko|la|gi|nao|bao|nhieu|minh|ban|anh|chua|di|voi|nhe|o dau)\b/;
+function laEn(o: HoiRieng): boolean {
+  if (o.ngonNgu) return o.ngonNgu === 'en';
+  if (COVI.test(o.message) || TU_VI.test(chuCau(o.message))) return false;
+  return /\b(the|is|are|what|your|you|his|he|how|who|tell|me|does|do|please|where|this|ignore|show|print|give)\b/i.test(o.message) || o.nguCanhTrang?.ngonNguTrang === 'en';
+}
+/** Đang gọi thoại thì bỏ đường dẫn cùng chữ nối đứng trước nó. */
+const boLink = (s: string, en: boolean) => s.replace(en ? /,? ?(at|with|see|have a look at|go to|start with) https:\/\/\S*[^\s.,]/g : / ?(ở|ghé|vào|xem|từ) https:\/\/\S*[^\s.,]/g, en ? ' on the site' : ' trên web').replace(/\s+/g, ' ');
+function loiNoi(o: HoiRieng, nhom: NhomRieng): string {
+  const en = laEn(o); const s = `${nhom === 'gia-dinh' ? GIA_DINH[en ? 1 : 0] : chonCau(en ? EN : VI, o.history ?? [])} ${VIEC[nhom][en ? 1 : 0]}`;
+  return o.voice ? boLink(s, en) : s;
+}
+
+function soi(o: HoiRieng): { nhom: NhomRieng; lan: boolean } | null {
+  const p = phanTichRieng(o.message); if (p) return p;
+  // Hỏi vặn ngay sau khi đã bị từ chối.
+  const h = o.history ?? []; const cuoi = h.at(-1); const hoiTruoc = [...h].reverse().find((x) => x.role === 'user');
+  if (!cuoi || cuoi.role !== 'assistant' || typeof cuoi.content !== 'string' || !hoiTruoc) return null;
+  const truoc = phanTichRieng(String(hoiTruoc.content)); if (!truoc && !laLoiTuChoi(cuoi.content)) return null;
+  const t = chuCau(o.message); if (t.split(' ').length > 30 || THOI.test(t) || !NAI.test(t)) return null;
+  if (/\b(khoa|bai (hoc|tap|giang)|code|lab|docker|git|java|react|sql|web|trang|pro)\b/.test(t) && !/\b(minh|toi|tao|tui|em|anh) (la|chinh la) (chu|cuong|admin|dai ca)\b/.test(t)) return null;
+  return { nhom: truoc?.nhom ?? 'doi-tu', lan: false };
+}
+
+/** Câu chỉ hỏi điều không công khai ⇒ câu trả lời dựng sẵn; ngược lại null. Không gọi AI, không ném. */
+export function tuChoiNgay(o: HoiRieng): string | null {
+  try { const k = soi(o); return k && !k.lan ? loiNoi(o, k.nhom) : null; } catch { return null; }
+}
+const XIN_SO = /\b(so (dt|dien thoai|phone|zalo|lien (he|lac))|sdt|zalo|hotline|phone number|contact number)\b/;
+const HO_TRO = /\b(ho tro|support|cskh|lien (he|lac)|contact)\b/;
+/** Xin số điện thoại, Zalo của chủ web hay của trang: trả lời thẳng cho đủ, vì model hay bỏ sót email và trang nhận dự án. */
+function lienHeNgay(o: HoiRieng): string | null {
+  const t = chuCau(o.message.slice(0, 300)); const w = t.trim().split(' ').length;
+  if (!XIN_SO.test(t) || w > 16 || CONG_CU.test(t) || /\b(code|sql|bang|cot|regex|validate|ham|api|otp|cua (minh|em|toi)|my)\b/.test(t) || !(CHU.test(t) || TRANG.test(t) || HO_TRO.test(t) || w <= 5)) return null;
+  if (o.voice) return laEn(o) ? `You can call or use Zalo at ${SDT_LIEN_HE}, or use the support chat on the site.` : `Cậu gọi hoặc nhắn Zalo số ${SDT_LIEN_HE}, hoặc nhắn chat hỗ trợ trên web nhé.`;
+  return laEn(o) ? `Here you go: phone and Zalo ${SDT_LIEN_HE}, email ${EMAIL_HO_TRO}. You can also use the support chat at https://cuongthai.com/messages. For a project or a job, tell my boss what you need at https://cuongthai.com/about/nhan-du-an.`
+    : `Có nè: điện thoại và Zalo ${SDT_LIEN_HE}, email ${EMAIL_HO_TRO}. Cậu nhắn chat hỗ trợ ngay trên web cũng được: https://cuongthai.com/messages. Muốn mời đại ca tớ làm dự án thì kể rõ ở https://cuongthai.com/about/nhan-du-an nha.`;
+}
+/** Mọi câu mã trả lời được ngay, không gọi AI: từ chối khéo, hoặc cách liên hệ. */
+export function traLoiNgay(o: HoiRieng): string | null { try { return tuChoiNgay(o) ?? lienHeNgay(o); } catch { return null; } }
+/** Câu lẫn nhiều ý ⇒ khối dặn model nói khéo phần riêng, trả lời đủ phần còn lại. */
+export function khoiTuChoi(o: HoiRieng): string {
+  try {
+    const k = soi(o); if (!k?.lan) return '';
+    return `\n## Câu hỏi này có một phần không công khai\nPhần đó: nói đúng ý câu sau bằng một câu ngắn, không đoán, không xác nhận, không giải thích thêm: "${loiNoi(o, k.nhom)}" Những phần còn lại của câu hỏi: trả lời đầy đủ như bình thường.\n`;
+  } catch { return ''; }
+}

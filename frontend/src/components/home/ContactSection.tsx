@@ -38,11 +38,10 @@ export default function ContactSection() {
   };
 
   // Canonical contact info — keep in sync with the same data shown in
-  // /admin/users, the Navbar, the Footer, and the static AI responses.
+  // /admin/users, the Navbar and the Footer.
   // If you change these here, also update:
   //   - frontend/src/components/layout/Navbar.tsx
   //   - frontend/src/components/home/Footer.tsx
-  //   - frontend/src/lib/ai-static-responses.ts
   const contactInfo = [
     {
       icon: (

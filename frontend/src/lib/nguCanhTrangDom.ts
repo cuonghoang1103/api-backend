@@ -64,7 +64,8 @@ export function docNguCanhTuDom(pathname: string, en = false): NguCanhTrang {
   }
   // Trang dựng bằng div (không p/li): lùi về innerText của vùng chính, cắt ngắn.
   let noiDung = doan.join('\n');
-  if (noiDung.length < 80) noiDung = chuCua(goc).slice(0, 2500);
+  // Bản sao đã bỏ chân trang, thanh menu: vùng chính có khi là cả <body>.
+  if (noiDung.length < 80) { const sao = goc.cloneNode(true) as HTMLElement; sao.querySelectorAll(BO_QUA).forEach((e) => e.remove()); noiDung = (sao.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 2500); }
 
   const nc: NguCanhTrang = { loai, tieuDe, duongDan, noiDung, ngonNguTrang: en ? 'en' : 'vi' };
   if (tieuDePhu.length) nc.muc = tieuDePhu.slice(0, 6);
@@ -86,7 +87,7 @@ export function ngheVungChon(): void {
       const sel = document.getSelection();
       if (!sel || sel.isCollapsed) return;
       const goc = sel.anchorNode instanceof Element ? sel.anchorNode : sel.anchorNode?.parentElement;
-      if (!goc || goc.closest('[data-cm-chat], textarea, input')) return;
+      if (!goc || goc.closest('[data-cm-chat], [data-cm-bo-qua], footer, textarea, input')) return;
       const t = sel.toString().trim();
       if (t.length >= 3) doanChonGanNhat = { chu: t.slice(0, TRAN.doanChon), luc: Date.now() };
     }, 250);

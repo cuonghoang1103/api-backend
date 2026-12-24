@@ -3,8 +3,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { docThoai, lamTron, loiChuCuaDe, phepTinhSai, soatViDu, thoaiTrongDe, tinh } from './lib/codelab-so-vi-du.mjs';
-import { COT, docDanhSach, vaDe, vaViDu } from './codelab-sua-vi-du.mjs';
+import { COT, docDangCho, docDanhSach, vaDe, vaViDu } from './codelab-sua-vi-du.mjs';
 
 const GOC = { input: '10.5\n4.25', output: 'Area: 44.62\nPerimeter: 29.50\nDiagonal: 11.34', explanation: 'Area = 10.5 × 4.25 = 44.625 → 44.63, Diagonal = √(110.25+18.0625) = √128.3125 ≈ 11.33' };
 
@@ -79,4 +81,22 @@ test('danh sách vá: đủ ô, không trùng, chữ mới không còn lỗi so�
 
 test('đáp án mới do mã tính ra, khớp với danh sách vá', { skip: spawnSync('python3', ['--version']).status !== 0 && 'máy không có python3' }, () => {
   const r = spawnSync('python3', [new URL('codelab-giai/chay.py', import.meta.url).pathname], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test('bản vá trước đã lên web thì vẫn vá tiếp được; mục đang chờ thì không áp', () => {
+  const m = [{ truong: 'outputSpec', cu: 'a', cuKhac: ['b'], moi: 'c' }]; for (const co of ['a', 'b']) assert.equal(vaDe({ outputSpec: co }, m).moi.outputSpec, 'c');
+  assert.equal(vaDe({ outputSpec: 'c' }, m).daXong, 1); assert.equal(vaDe({ outputSpec: 'z' }, m).lech.length, 1);
+  const cho = new Set(docDangCho().map((x) => x.slug)); assert.ok(docDangCho().every((x) => x.cho.length > 40)); assert.ok(docDanhSach().every((x) => !cho.has(x.slug)));
+  assert.deepEqual([...cho].sort(), JSON.parse(fs.readFileSync(new URL('../content/codelab/_de-mau-thuan.json', import.meta.url), 'utf8')).muc.map((x) => x.slug).sort());
+});
+
+const VL = new URL('codelab-giai/viet-lai/', import.meta.url).pathname; const raCua = (slug, vd) => docDangCho().find((m) => m.slug.startsWith(slug) && m.viDu === vd && m.truong === 'output').moi;
+const bash = ['bash', '/opt/homebrew/bin/bash'].find((b) => spawnSync(b, ['-c', '((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 403))']).status === 0);
+test('lời giải mẫu của đề cây thư mục ra đúng ví dụ mới', { skip: !bash && 'cần bash 4.3 trở lên' }, () => {
+  for (const i of [1, 2]) assert.equal(spawnSync(bash, [`${VL}tree_analyzer.sh`], { input: fs.readFileSync(`${VL}tree_analyzer.vd${i}.txt`), encoding: 'utf8' }).stdout.trimEnd(), raCua('build-a-directory-tree', i));
+});
+
+test('lời giải mẫu của đề sắp vật trong suốt biên dịch được, ra đúng ví dụ mới', { skip: spawnSync('c++', ['--version']).status !== 0 && 'máy không có c++' }, () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ct-ts-')); fs.writeFileSync(path.join(d, 'main.cpp'), '#include "transparent_sorter.h"\nint main() { parseAndProcess(); return 0; }\n');
+  try { const b = spawnSync('c++', ['-std=c++17', `-I${VL}`, '-o', 'may', 'main.cpp'], { cwd: d, encoding: 'utf8' }); assert.equal(b.status, 0, b.stderr); assert.equal(spawnSync(path.join(d, 'may'), { input: fs.readFileSync(`${VL}transparent_sorter.vd1.txt`), encoding: 'utf8' }).stdout.trimEnd(), raCua('implement-transparency', 1)); } finally { fs.rmSync(d, { recursive: true, force: true }); }
 });

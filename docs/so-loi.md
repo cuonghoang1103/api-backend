@@ -26,6 +26,20 @@
 - **Ảnh hưởng:** ai xem trang chủ bằng điện thoại.
 - **Bài học:** số đo dùng ở cả JS lẫn CSS phải sửa cùng lúc và ghi rõ chỗ kia.
 
+### 24/12/2026 — Code Lab — lời đề tự mâu thuẫn, ví dụ mới viết lệch với mã mẫu (DEMAUTHUAN2412)
+- **Triệu chứng:** 16 đề chỉ có trong CSDL có lời đề nói hai điều trái nhau hoặc thiếu công thức. Đối chiếu tiếp thì chín đề vừa có ví dụ viết lại ở LOIMAY2412 còn lệch hoặc chưa rõ so với gợi ý và mã mẫu của chính đề đó.
+- **Nguyên nhân:** lần trước chỉ đọc lời đề và ví dụ, không đọc gợi ý và mã mẫu, trong khi mã mẫu mới cho biết lời giải hiểu đề thế nào (hệ số Uncharted 2, giới hạn nhân cả trường con, dòng số lệnh n…).
+- **Cách sửa:** 14 đề sửa lời đề, gợi ý, mã mẫu theo đúng cách hiểu của mã mẫu; hai đề viết lại xong để `cho=` vì chưa đối chiếu được lời giải đang khoá. Bốn mã mẫu tự kiểm bằng số sai cũng sửa. `_sua-vi-du.json` có thêm `cuKhac` để vá tiếp lên bản vá trước.
+- **Ảnh hưởng:** người làm các đề đó. Bản vá trước có thể đã lên web cùng lượt 23, nên lần deploy sau phải chạy lại bước vá.
+- **Bài học:** một đề gồm lời đề, gợi ý, mã mẫu, ví dụ và lời giải; sửa một phần thì phải đọc cả năm.
+
+### 24/12/2026 — Code Lab — trang admin sinh đề bằng AI ghi thẳng vào CSDL, không soát chữ (LOICHUADMIN2412)
+- **Triệu chứng:** chốt chặn lời máy tự nói chỉ nằm ở kịch bản; đề sinh từ trang admin vẫn lọt.
+- **Nguyên nhân:** `commitExercises` trong `codeLab.ai.service.ts` lưu ngay từng đề; nút "Edit first" và nhập hàng loạt cũng không soát.
+- **Cách sửa:** `src/services/codeLabSoatChu.ts` dùng lại đúng luật của `scripts/lib/codelab-so-vi-du.mjs`. Ba lối ghi đều soát hết trước; có đề lỗi thì chưa lưu đề nào, và báo rõ đề thứ mấy, tên gì, chỗ nào.
+- **Ảnh hưởng:** admin lưu đề mới; sửa đề cũ không đổi.
+- **Bài học:** đặt chốt thì phải liệt kê hết các lối ghi vào cùng một bảng, không chỉ lối mình vừa thấy.
+
 ### 24/12/2026 — Code Lab, Cài đặt — còn tiếng Việt khi đang chọn tiếng Anh (WEB-65)
 - **Triệu chứng:** chọn EN mà Đề bài, Gợi ý, Chạy thử, Nộp, câu báo của máy chấm, tooltip, aria và toàn bộ /settings vẫn tiếng Việt.
 - **Nguyên nhân:** chữ viết cứng trong hơn 40 tệp; tệp chữ `app/code-lab/chu.ts` mới phủ trang chủ và trang tìm kiếm.

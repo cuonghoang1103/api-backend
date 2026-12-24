@@ -3,7 +3,7 @@ from datetime import date
 from itertools import combinations
 from math import prod
 
-from khung import de, tien
+from khung import de, thay, tien
 
 
 @de("android-kotlin/build-a-stock-portfolio-analyzer-with-flow-transformation")
@@ -53,8 +53,11 @@ def _():
     def giai(t, dai):
         return t // 30, (30 - t % 30) % 30, f"{(t // 30 + dai) % 1000000:06d}"
     a, b = giai(1700000000, 6), giai(1609459200, 6)
-    giong = "Mock TOTP, taking the hash of a number as the number itself and a 6-character secret: "
+    giong = "Mock TOTP with a 6-character secret: "
     return {
+        "problemHtml": thay(("code = (hash of (timeStep + secret.length)) mod 1000000", "code = (timeStep + secret.length) mod 1000000"),
+                            ("<p>The code must be zero-padded to 6 digits.</p>", "<p>This is a mock, so it skips the hash: a real TOTP code comes from HMAC-SHA1. The code must be zero-padded to 6 digits.</p>")),
+        "goiY.3": "For the mock TOTP code, add secret.length to the time step, then apply modulo 1000000, and finally use padStart(6, '0') to ensure 6 digits",
         "1.output": "\n".join(map(str, a)),
         "1.explanation": f"1700000000 / 30 = 56666666.67, so the time step is {a[0]}. 1700000000 mod 30 = 20, so {a[1]} seconds remain. "
                          f"{giong}({a[0]} + 6) mod 1000000 gives {a[2]}.",
@@ -191,8 +194,10 @@ def _():
                 dp[i][j] = x + truoc
         return dp[-1][-1] if dp[-1][-1] < vc else -1
     a, b, c = giai([[1, 2, 3], [4, 5, 6], [7, 8, 9]]), giai([[1, 2, -1], [3, 4, 5], [6, 7, 8]]), giai([[1, -1], [1, 1]])
-    assert (a, b, c) == (21, 20, 3)
+    mau = giai([[1, -1, 3], [4, 5, 6], [7, 8, 9]])
+    assert (a, b, c, mau) == (21, 20, 3, 25)
     return {
+        "maMau.1": thay(("print(min_path_sum_with_obstacles(grid2))  # Expected: 33", f"print(min_path_sum_with_obstacles(grid2))  # Expected: {mau}")),
         "1.explanation": f"Best path: 1 → 2 → 3 → 6 → 9. Sum = 1+2+3+6+9 = {a}. Every other right/down path passes through larger numbers.",
         "2.output": str(b),
         "2.explanation": f"The cell with -1 is blocked, so the path must turn down before it. Best path: 1 → 2 → 4 → 5 → 8 = 1+2+4+5+8 = {b}. Going down first costs more: 1 → 3 → 4 → 5 → 8 = 21.",
@@ -332,6 +337,7 @@ def _():
     _, b = giai("100 0 50 ERROR 1000".split())
     assert len(ok) == 5 and "23.7030" in a and "0.1000 0.0000 0.0500 1.0000" in b
     return {
+        "problemHtml": thay(("list of readings scaled to 0-100 range using", "list of readings scaled to the 0-1 range using")),
         "1.output": a,
         "1.explanation": "Five readings are valid: 25.5, 32.0, 18.7, 42.3 and 1.5e-2 (0.015). INVALID and OK cannot be parsed. NaN does parse as a float, but it fails every range check. "
                          "-5.0 and 1500.0 are out of range. That makes 5 errors. Mean = (25.5+32.0+18.7+42.3+0.015)/5 = 118.515/5 = 23.7030. "

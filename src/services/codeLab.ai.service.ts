@@ -20,6 +20,7 @@ import { QUY_TAC_LOI } from './labRoom/quyTacThay.js';
 import { llmComplete, checkTokenQuota, isAiAvailable, aiOffReason, circuitReopensInMs } from './interview/llm/index.js';
 import { looseJson } from './myLanguage.ai.service.js';
 import * as codeLab from './codeLab.service.js';
+import { chanDeLoiChu } from './codeLabSoatChu.js';
 import { sanitizeMermaid } from '../utils/mermaid.js';
 
 const LEVELS = ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'] as const;
@@ -395,15 +396,15 @@ export async function commitExercises(
   if (!mod) throw new NotFoundError('Module not found.');
   const list = Array.isArray(body?.exercises) ? body!.exercises! : [];
   if (!list.length) throw new BadRequestError('No exercises to save.');
+  const proposals = list.map((raw) => normalizeProposals([raw], mod.track.language)[0]).filter((p): p is ExerciseProposal => !!p);
+  await chanDeLoiChu(proposals); // soát hết trước, có đề lỗi thì chưa ghi đề nào
 
   // Append after the current max sortOrder in the module.
   const last = await prisma.codeExercise.findFirst({ where: { moduleId }, orderBy: { sortOrder: 'desc' }, select: { sortOrder: true } });
   let sortOrder = body?.startSortOrder != null ? Number(body.startSortOrder) : (last?.sortOrder ?? -1) + 1;
 
   const ids: number[] = [];
-  for (const raw of list) {
-    const p = normalizeProposals([raw], mod.track.language)[0];
-    if (!p) continue;
+  for (const p of proposals) {
     const created = await codeLab.createExercise(
       {
         moduleId,

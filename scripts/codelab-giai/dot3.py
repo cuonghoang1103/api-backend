@@ -6,7 +6,7 @@ import math
 import struct
 from datetime import date
 
-from khung import de
+from khung import de, thay
 
 
 @de("aspnet-core/implement-totp-two-factor-authentication-service")
@@ -72,12 +72,17 @@ def _():
     ds = [("acc1", 100.0, "groceries"), ("acc1", -50.0, "groceries"), ("acc2", 200.0, "salary"), ("acc2", -80.0, "entertainment"), ("acc1", -30.0, "entertainment")]
     so = {a: sum(x for b, x, _ in ds if a == b) for a in ("acc1", "acc2")}
     assert sum(x for *_, x, c in ds if c == "entertainment") == -110
+    lon = sorted((x for _, x, _ in ds if abs(x) > 50), reverse=True)
+    assert lon == [200, 100, -80]
     return {
+        "problemHtml": thay(("calculating net balance (credits minus debits) per account ID.", "calculating net balance (credits minus debits) per account ID. Debits are stored as negative amounts, so the balance is the sum of the signed amounts."),
+                            ("Returns transactions above a threshold amount, sorted descending.", "Returns transactions whose absolute amount is above a threshold, sorted by amount from largest to smallest.")),
         "1.input": 'val transactions = listOf(\n    Transaction("acc1", 100.0, "groceries", true),\n    Transaction("acc1", -50.0, "groceries", false),\n    Transaction("acc2", 200.0, "salary", true),\n'
                    '    Transaction("acc2", -80.0, "entertainment", false),\n    Transaction("acc1", -30.0, "entertainment", false)\n)\ntotalByCategory(transactions)',
         "2.output": "{acc1=%s, acc2=%s}" % (so["acc1"], so["acc2"]),
         "2.explanation": "Debits are stored as negative amounts, so the balance is a plain sum. acc1: 100 + (-50) + (-30) = 20; acc2: 200 + (-80) = 120.",
-        "3.explanation": "Keeps the amounts above 50 and sorts them from largest to smallest. The debits are negative, so they are not above 50.",
+        "3.output": "[Transaction(acc2, 200.0, salary, true), Transaction(acc1, 100.0, groceries, true), Transaction(acc2, -80.0, entertainment, false)]",
+        "3.explanation": "Keeps the transactions whose absolute amount is above 50. The debit of -80 counts, because |-80| = 80. The debit of -50 does not, because 50 is not above 50. The result is sorted by amount: 200, 100, -80.",
     }
 
 
@@ -167,6 +172,9 @@ def _():
     n = b + 1 if (a - b) % 2 else b
     assert n == a
     return {
+        "problemHtml": thay(("<p>When two patches with different requested tessellation factors share an edge, the shared edge must use the same subdivision count on both sides, eliminating T-junctions and cracks.</p>",
+                             "<p>When two patches with different requested tessellation factors share an edge, the two factors of that edge must have the same parity after the correction. Factors that already have the same parity are left alone.</p>"
+                             "<p>Parity is only the first half of a crack-free edge: 3 and 5 are both odd, but they still split the edge differently. A real engine then gives both sides the same factor, for example the higher one. That second step is not part of this exercise.</p>")),
         "1.input": "Patch A requests TF=[4,5,6,7] (edges 0-3), adjacent patch on edge 1 requests TF=4",
         "1.output": "Shared edge 1: the neighbor's TF=4 is raised to 5, patch A keeps TF=5, so both sides use 5 segments",
         "1.explanation": "Patch A asks for 5 on edge 1 (odd) and the neighbor asks for 4 (even). The lower factor goes up to the next value with the same parity as the higher one: 4 becomes 5. Both patches then split the edge into 5 segments, so their vertices line up.",
@@ -196,22 +204,33 @@ def _():
         return min(1, x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14))
 
     def hable(x):
-        a, b, c, d, e, f = 0.15, 0.50, 0.10, 0.20, 0.02, 0.30
+        a, b, c, d, e, f = 0.22, 0.30, 0.10, 0.20, 0.01, 0.30      # hệ số trong mã mẫu của đề
         return (x * (a * x + c * b) + d * e) / (x * (a * x + b) + d * f) - e / f
-    b = [rh(2 * x, 4) for x in (0.5, 1, 2)]
+    b = [rh(2 ** 1 * x, 4) for x in (0.5, 1, 2)]
     c, u = aces(1), hable(0.18) / hable(1)
-    assert [f"{x:.3f}" for x in b] == ["0.531", "0.750", "1.000"] and f"{c:.3f}" == "0.804" and f"{u:.3f}" == "0.221"
+    assert [f"{x:.3f}" for x in b] == ["0.531", "0.750", "1.000"] and f"{c:.3f}" == "0.804" and f"{u:.3f}" == "0.216", u
 
     def ba(*x):
         return "(" + ", ".join(f"{v:.3f}" for v in x) + ")"
     return {
-        "2.input": "operator=REINHARD_EXT, exposure=2.0, whitePoint=4.0, HDR=(0.5, 1.0, 2.0)",
+        "problemHtml": thay(("<li><strong>ACES Filmic</strong> (Academy Color Encoding System): Industry-standard filmic curve</li>",
+                             "<li><strong>ACES Filmic</strong> (Academy Color Encoding System), the common fitted curve: <code>Ldr = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)</code></li>"),
+                            ("<li><strong>Uncharted 2</strong> (Hable): Cinematic filmic operator with shoulder and toe</li>",
+                             "<li><strong>Uncharted 2</strong> (Hable): <code>f(x) = ((x * (A*x + C*B) + D*E) / (x * (A*x + B) + D*F)) - E/F</code> with A=0.22, B=0.30, C=0.10, D=0.20, E=0.01, F=0.30, then <code>Ldr = f(x) / f(white)</code></li>"),
+                            ("<li>An <strong>exposure-based luminance computation</strong> from HDR color</li>",
+                             "<li>An <strong>exposure-based luminance computation</strong> from HDR color. Exposure is given in stops: <code>x = HDR * 2^exposure</code>, so exposure 0 changes nothing</li>")),
+        "goiY.3": "ACES uses a filmic curve with an S shape. Apply (x*(2.51*x + 0.03)) / (x*(2.43*x + 0.59) + 0.14) to each channel, then clamp the result.",
+        "1.input": "operator=REINHARD, exposure=0.0, whitePoint=1.0, HDR=(2.0, 4.0, 8.0)",
+        "1.explanation": "Exposure 0 multiplies by 2^0 = 1, so nothing changes. Reinhard: 2/(1+2) = 0.667, 4/(1+4) = 0.800, 8/(1+8) = 0.889. All examples show the values before gamma correction.",
+        "2.input": "operator=REINHARD_EXT, exposure=1.0, whitePoint=4.0, HDR=(0.5, 1.0, 2.0)",
         "2.output": ba(*b),
-        "2.explanation": "Exposure comes first: (0.5, 1, 2) × 2 = (1, 2, 4). Then L × (1 + L/W²) / (1 + L) with W² = 16. For 1: 1 × 1.0625 / 2 = 0.531. For 2: 2 × 1.125 / 3 = 0.750. For 4: 4 × 1.25 / 5 = 1.000, because 4 is exactly the white point.",
+        "2.explanation": "Exposure comes first: (0.5, 1, 2) × 2^1 = (1, 2, 4). Then L × (1 + L/W²) / (1 + L) with W² = 16. For 1: 1 × 1.0625 / 2 = 0.531. For 2: 2 × 1.125 / 3 = 0.750. For 4: 4 × 1.25 / 5 = 1.000, because 4 is exactly the white point.",
+        "3.input": "operator=ACES, exposure=0.0, whitePoint=1.0, HDR=(1.0, 1.0, 1.0)",
         "3.output": ba(c, c, c),
-        "3.explanation": "This uses the common fitted ACES curve x(2.51x + 0.03) / (x(2.43x + 0.59) + 0.14). For x = 1 it gives 2.54 / 3.16 = 0.804. Values are shown before gamma correction.",
+        "3.explanation": "For x = 1 the ACES curve gives (2.51 + 0.03) / (2.43 + 0.59 + 0.14) = 2.54 / 3.16 = 0.804.",
+        "4.input": "operator=UNCHARTED2, exposure=0.0, whitePoint=1.0, HDR=(0.18, 0.18, 0.18)",
         "4.output": ba(u, u, u),
-        "4.explanation": "This uses Hable's curve with A=0.15, B=0.50, C=0.10, D=0.20, E=0.02, F=0.30, divided by the curve at the white point. For 0.18 the curve gives about 0.0487, for the white point 1.0 it gives about 0.2207, and 0.0487 / 0.2207 ≈ 0.221.",
+        "4.explanation": "For x = 0.18 the curve gives about 0.0866, for the white point 1.0 it gives about 0.4011, and 0.0866 / 0.4011 ≈ 0.216.",
     }
 
 
@@ -245,6 +264,8 @@ def _():
     a, b = giai("A1", 5, 20, 0.1, 5, 2), giai("B2", 4, 25, 0.08, 10, 1)
     assert "totalRefund:41.80" in a and "totalRefund:24.30" in b
     return {
+        "problemHtml": thay(("  grandTotalRefund: number;\n}</code></pre>", "  grandTotalRefund: number;\n}</code></pre><p><code>discountReversal</code> is the share of the discount that belongs to the returned units. "
+                             "<code>subtotalRefund</code> is the price of the returned units minus that share. Tax is calculated on <code>subtotalRefund</code>, and <code>totalRefund = subtotalRefund + taxRefund</code>.</p>")),
         "1.output": a,
         "1.explanation": "Two units cost 2 * 20 = 40.00. The discount of 5.00 covers 5 units, so 1.00 per unit and 2.00 for the two returned units. The customer really paid 40.00 - 2.00 = 38.00 for them, and that is subtotalRefund. Tax: 38.00 * 0.10 = 3.80. Total: 38.00 + 3.80 = 41.80.",
         "2.output": b,
@@ -365,7 +386,8 @@ def _():
             ra.append("rejected")
     assert ra == ["allowed", "allowed", "rejected", "1", "allowed", "2"]
     return {
-        "1.input": "2\n1.0\nALLOW 0\nALLOW 0\nALLOW 0\nTOKENS 1\nALLOW 1\nTOKENS 10",
+        "inputSpec": "Line 1: capacity (int). Line 2: refillRate (float). Line 3: the number of operations n. Then n lines, each one \"ALLOW timestamp\" or \"TOKENS timestamp\".",
+        "1.input": "2\n1.0\n6\nALLOW 0\nALLOW 0\nALLOW 0\nTOKENS 1\nALLOW 1\nTOKENS 10",
         "1.output": "\n".join(ra),
         "1.explanation": "The bucket starts full with 2 tokens.\n- Two requests at t=0 use both tokens: allowed, allowed.\n- The third request at t=0 finds an empty bucket: rejected.\n- At t=1 one second has passed, so 1 token was added: TOKENS prints 1.\n"
                          "- The request at t=1 uses it: allowed.\n- At t=10 nine seconds have passed. Nine tokens would be added, but the bucket holds at most 2: TOKENS prints 2.",

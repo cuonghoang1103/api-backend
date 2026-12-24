@@ -1,0 +1,32 @@
+/** SINH bởi scripts/giang-hai-tieng.mjs từ scripts/slides-src/py-09-1.mjs. Đừng sửa tay. */
+import { walk } from '../_slides.mjs';
+
+export default walk('py-09-1', 'async def, await, and the event loop', 'async def, await, và event loop', [
+  [1, 'async def, await, and the event loop', 'async def, await, và event loop',
+    '<p>The event loop itself you know from JavaScript: one thread, a queue, and everything that waits lets others go first. Python has the same loop and one difference that decides about nearly every mistake: a promise is already running, a coroutine is not.</p>',
+    '<p>Event loop thì bạn đã biết từ JavaScript: một luồng, một hàng đợi, việc nào đang chờ thì nhường việc khác. Python có cùng vòng lặp đó, chỉ khác một điểm, mà gần như mọi lỗi đều từ điểm này ra: promise thì đã chạy rồi, coroutine thì chưa.</p>'],
+  [2, '⏸ Calling is not running', '⏸ Gọi chưa phải là chạy',
+    '<p>Cover the output first: what is printed, and in which order?</p>',
+    '<p>Che phần kết quả trước: in ra gì, theo thứ tự nào?</p>'],
+  [3, 'One after the other, or overlapping', 'Lần lượt, hay chồng lên nhau',
+    '<p><code>await fetch(…)</code> says: run this now, and I wait. <code>create_task</code> says: start it as soon as you can, I go on. A list of awaits one below the other is always slow, however “async” it looks.</p>',
+    '<p><code>await fetch(…)</code> nghĩa là: chạy cái này đi, tôi đợi. <code>create_task</code> nghĩa là: lúc nào được thì bắt đầu, tôi đi tiếp. Một dãy await xếp dọc thì lúc nào cũng chậm, dù trông có vẻ “async”.</p>'],
+  [4, 'The forgotten await', 'Quên await',
+    '<p>The full warning is: coroutine “save” was never awaited.</p>',
+    '<p>Lời cảnh báo đầy đủ: coroutine “save” was never awaited, nghĩa là chưa ai await nó.</p>'],
+  [5, 'async with, async for', 'async with, async for',
+    '<p>The word <code>async</code> before <code>with</code> and <code>for</code> means: going in, going out or taking the next item may have to wait. An <code>async def</code> with <code>yield</code> is an asynchronous generator. The feed of 23 orders comes page by page, and the loop does not notice.</p>',
+    '<p>Chữ <code>async</code> đứng trước <code>with</code> và <code>for</code> nghĩa là lúc vào, lúc ra hay lúc lấy phần tử kế tiếp có thể phải chờ. <code>async def</code> có <code>yield</code> là generator bất đồng bộ. 23 đơn về theo từng trang, mà vòng lặp không hề hay biết.</p>'],
+  [6, 'JavaScript ↔ Python', 'JavaScript ↔ Python',
+    '<p>Trap: <code>asyncio.run</code> inside <code>async def</code> gives “cannot be called from a running event loop”.</p>',
+    '<p>Bẫy: <code>asyncio.run</code> bên trong <code>async def</code> thì báo “cannot be called from a running event loop”.</p>'],
+  [7, '🔐 The door that is always open', '🔐 Cánh cửa lúc nào cũng mở',
+    '<p>One missing word, and the lock is only painted on.</p>',
+    '<p>Thiếu một chữ, và ổ khoá chỉ còn là hình vẽ.</p>'],
+  [8, 'Practice, 20 minutes: breakfast', 'Thực hành, 20 phút: bữa sáng',
+    '<p>A surprise at the end: even with the task, “begin toast” comes before “begin tea”. A task only begins when the running coroutine has to wait for the first time.</p>',
+    '<p>Có một điều bất ngờ ở cuối: có task rồi mà “begin toast” vẫn đứng trước “begin tea”. Task chỉ bắt đầu khi coroutine đang chạy phải chờ lần đầu tiên.</p>'],
+  [9, 'Summary', 'Tóm tắt',
+    '<p>Next: start many, limit them, and stop them all when it matters.</p>',
+    '<p>Bài tiếp: khởi động nhiều, giới hạn chúng, và dừng tất cả khi cần.</p>'],
+]);

@@ -445,7 +445,8 @@ finished: true,
         },
         body: JSON.stringify({
           message: text.trim(),
-          sessionId: currentSessionId || undefined,
+          /* Chat mới cũng phải có mã, không thì máy chủ trả lời mà không lưu lượt đầu (WEB-67). Mã thật về ở khung `connected`. */
+          sessionId: currentSessionId || `local_${tempId}`,
           topK: 5,
           /* Có lượt theo model thì xin máy chủ HỎI LẠI khi hết lượt (hoiKhiHet) thay vì lặng lẽ hạ xuống 3.11. */
           ...((): Record<string, unknown> => { const k = useKhoLuotModel.getState(); const chon = useChatModelStore.getState().modelId; return k.co ? { model: lai?.model ?? modelGui(k.luot, true, chon, isPro), hoiKhiHet: true } : { model: lai?.model ?? chon }; })(),
@@ -531,7 +532,7 @@ finished: true,
 
             // Backend sends: {"type":"connected",...} | {"type":"chunk","text":"..."} | {"type":"done",...} | {"type":"error",...}
             if (data.type === 'connected') {
-              if (data.sessionId && !resolvedSessionId) {
+              if (data.sessionId && (!resolvedSessionId || resolvedSessionId.startsWith('local_'))) {
                 resolvedSessionId = data.sessionId;
                 setCurrentSessionId(resolvedSessionId);
               }
@@ -569,7 +570,7 @@ finished: true,
                 const newSession: ChatSession = {
                   id: Date.now(),
                   sessionId: resolvedSessionId,
-                  title: assistantContent.trim().slice(0, 50),
+                  title: userMsg.content.slice(0, 50),
                   createdAt: new Date().toISOString(),
                 };
                 addSession(newSession);
@@ -605,7 +606,7 @@ finished: true,
       if (idleTimer) clearTimeout(idleTimer);
 
       if (!resolvedSessionId) {
-        const finalId = Date.now().toString();
+        const finalId = `local_${tempId}`;
         const finalMsg = { ...assistantMsg, id: Date.now() + 1, sessionId: finalId, content: assistantContent };
         setMessages(finalId, [userMsg, finalMsg]);
         setCurrentSessionId(finalId);

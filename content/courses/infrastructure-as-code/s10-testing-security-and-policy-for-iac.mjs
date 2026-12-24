@@ -2963,7 +2963,6 @@ process.exit(failed ? 1 : 0);</code></pre>
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.3 · Testing, security and policy for IaC</span>
 <h2>Security scanning for Terraform: let a machine "inspector" read the blueprint and point at the dangerous spots before you build</h2>
-<div class="callout warn"><p>⚠️ <strong>Video correction.</strong> The video (in Vietnamese) has not been re-recorded yet. The text of this lesson is already right; trust it where the two differ.</p><ul><li><strong>At 5:14 · 6:16</strong>, the video says: the media S3 bucket is <em>not encrypted</em>.<br><strong>Correct:</strong> the code <strong>does not declare</strong> encryption. Since 5 January 2023 S3 encrypts every new object by itself (SSE-S3), so the data is still encrypted at rest. Declaring it is still worthwhile: the scanner and the reviewer see your intent, and it is where you choose a KMS key. The RDS part is right: <code>storage_encrypted = false</code> really does leave the disk unencrypted.</li></ul></div>
 <p class="lead">Lesson 10.1 checked that the text is written correctly, lesson 10.2 checked that the infrastructure behaves correctly. This lesson asks the third question: <strong>it is correct and it runs, but is it safe?</strong> You will watch a scanner catch a public bucket, ports 22 and 5432 open to the whole Internet and an unencrypted disk; fix them until green; see why "green" is not "safe"; write exceptions that have a reason and an expiry date; and finally hook the scanner into a pull request.</p>
 
 <h3>What a security scanner is: the fire inspector reading the blueprint</h3>
@@ -3594,7 +3593,6 @@ Plan: 0 to add, 1 to change, 0 to destroy.
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.3 · Kiểm thử, bảo mật và chính sách cho IaC</span>
 <h2>Quét bảo mật cho Terraform: để máy "thanh tra" đọc bản vẽ và chỉ ra chỗ nguy hiểm trước khi xây</h2>
-<div class="callout warn"><p>⚠️ <strong>Đính chính video.</strong> Video chưa được dựng lại. Phần chữ của bài đã đúng; chỗ nào hai bên khác nhau thì tin phần chữ.</p><ul><li><strong>Phút 5:14 · 6:16</strong>, video nói: bucket S3 chứa ảnh <em>không mã hoá</em>.<br><strong>Đúng là:</strong> mã <strong>không khai</strong> mã hoá. Từ 05/01/2023, S3 tự mã hoá mọi object mới (SSE-S3), nên dữ liệu vẫn được mã hoá khi lưu. Vẫn nên khai ra: máy quét và người duyệt thấy rõ ý định của bạn, và đó là chỗ chọn khoá KMS. Phần RDS thì video nói đúng: <code>storage_encrypted = false</code> là ổ đĩa không được mã hoá thật.</li></ul></div>
 <p class="lead">Bài 10.1 kiểm chữ viết đúng chưa, bài 10.2 kiểm hạ tầng chạy đúng chưa. Bài này hỏi câu thứ ba: <strong>đúng rồi, chạy được rồi, nhưng có an toàn không?</strong> Bạn sẽ thấy một máy quét bắt bucket công khai, cổng 22 và 5432 mở ra cả Internet, ổ đĩa không mã hoá; sửa cho xanh; hiểu vì sao "xanh" chưa phải "an toàn"; viết ngoại lệ có lý do và có hạn; rồi gắn máy quét vào pull request.</p>
 
 <h3>Máy quét bảo mật là gì: thanh tra phòng cháy duyệt bản vẽ</h3>

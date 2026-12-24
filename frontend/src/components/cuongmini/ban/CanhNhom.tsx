@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { layGiam, ngheGiam } from '../kichBan';
 import { BanNho } from './BanNho';
-import { canhNhom, type DoCanh, type TroNhom } from './troNhom';
+import { canhNhom, type Canh, type DoCanh, type TroNhom } from './troNhom';
 import type { AiDienVien } from './daBan';
 import './canhNhom.css';
 
@@ -15,6 +15,13 @@ function Do({ d, k }: { d: DoCanh; k: number }) {
   if (d.ten === 'cau') return <span className="cmb-do" style={o}><span className="cmb-ngang" style={{ '--cmb-x': `${(d.toi?.[0] ?? d.x) - d.x}px` } as CSSProperties}><span className="cmb-doc" style={{ '--cmb-dinh': '-34px', '--cmb-y': `${(d.toi?.[1] ?? d.y) - d.y}px` } as CSSProperties}><svg viewBox="-12 -12 24 24" width="24" height="24" style={{ margin: -12 }}><circle r="10" fill="#fff" stroke="#8dbdf0" strokeWidth="1.8" /></svg></span></span></span>;
   if (d.ten === 'not') return <span className="cmb-do" style={o}><span className="cmb-not" style={{ display: 'block' }}><svg viewBox="-14 -26 34 34" width="34" height="34"><path d="M-2 0 V-20 L14 -24 V-4" stroke="var(--cmr-z, #8f9ff7)" strokeWidth="3.6" fill="none" strokeLinejoin="round" /><circle cx="-6" cy="0" r="5" fill="#8f9ff7" /><circle cx="10" cy="-4" r="5" fill="#8f9ff7" /></svg></span></span>;
   return <span className="cmb-do" style={o}><span className="cmb-sang" style={{ display: 'block', width: 0, height: 0 }}><svg viewBox="-26 -26 52 52" width="52" height="52" style={{ margin: -26 }}><path d="M0 -24 V-12 M0 24 V12 M-24 0 H-12 M24 0 H12 M-17 -17 L-9 -9 M17 -17 L9 -9 M-17 17 L-9 9 M17 17 L9 9" stroke="#ffc548" strokeWidth="4.4" strokeLinecap="round" /></svg></span></span>;
+}
+
+/** Lớp đồ vật của một cảnh (ngôi sao, quả cầu, nốt nhạc): tự hiện, tự biến theo giờ. Dùng chung cho cảnh khách ghé và làng pixel. `boLua`: nơi đã có đống lửa thật. */
+export function LopDo({ c, k, boLua = false }: { c: Canh; k: number; boLua?: boolean }) {
+  const [hien, datHien] = useState<readonly number[]>([]);
+  useEffect(() => { datHien([]); const hs = c.do.flatMap((d, i) => (d.ten === 'lua' ? [] : [window.setTimeout(() => datHien((x) => [...x, i]), d.tu), window.setTimeout(() => datHien((x) => x.filter((y) => y !== i)), d.tu + d.dai)])); return () => hs.forEach((h) => window.clearTimeout(h)); }, [c]);
+  return <>{c.do.map((d, i) => ((d.ten === 'lua' ? !boLua : hien.includes(i)) ? <Do key={i} d={d} k={k} /> : null))}</>;
 }
 
 export function CanhNhom({ tro, ai, size = 96, xong, tinh = false, title }: { tro: TroNhom; /** từ trái sang phải */ ai: readonly AiDienVien[]; size?: number; xong?: () => void; tinh?: boolean; title?: string }) {

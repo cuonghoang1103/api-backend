@@ -217,31 +217,3 @@ export const SIGN = pixelArt(
   ['SSSSSSSSS', 'bbbbbbbbb', 'bkkbkbkkb', 'bbbbbbbbb', '....P....', '....P....', '....P....', '...PPP...'],
   { S: ['sign', 'snow'], b: 'sign', k: 'sign-k', P: 'post' },
 );
-
-/* ─── Code Buddy: viên tròn màu mật ong có hai râu ăng-ten, ngồi gõ laptop (nhìn nghiêng 3/4 sang phải) ───
-   Tay gõ phím + dòng code chạy trên màn hình là lớp riêng trong sprites.tsx (BuddySprite). */
-export const BUDDY = pixelArt(
-  [
-    '.g........g...............',
-    '.k........k...............',
-    '..k......k................',
-    '...LLLLLL.................',
-    '..LLLLLLLLL...............',
-    '.LLLaaaaaaaa..............',
-    '.LLaaaaaaaaaa...ffffffffff',
-    'LLaaaaaaaaaaaa..fssssssssf',
-    'LaaaaaaIWaIWaa..fssssssssf',
-    'LaaaaaaIIaIIaa..fssssssssf',
-    'LaaaaapaaoaapaE.fssssssssf',
-    'Laaabbbbbbaaa...fssssssssf',
-    'Laabbbbbbbbaa...fssssssssf',
-    '.aabbbbbbbbad...ffffffffff',
-    '.daabbbbbbadd.mmmmmmmmmmmm',
-    '..ddaaaaaadd..MMMMMMMMMMMM',
-    '...dddddddd...............',
-  ],
-  {
-    g: 'bud-g', k: 'bud-d', L: 'bud-l', a: 'bud-a', d: 'bud-d', b: 'bud-b', I: 'bud-eye', W: 'bud-glint',
-    p: 'bud-p', o: 'bud-ink', E: 'bud-a', f: 'lap-f', s: 'lap-s', m: 'lap-m', M: 'lap-M',
-  },
-);

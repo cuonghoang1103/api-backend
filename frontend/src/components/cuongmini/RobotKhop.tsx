@@ -1,6 +1,6 @@
 /**
  * Con robot có khớp: vẽ một dáng (dang.ts) và chuyển mềm sang dáng kế tiếp. Chỉ một svg. Lúc chuyển dáng thì ghi thẳng vài thuộc tính (tay, chân, đầu, thân)
- * 14 lần một giây ở cỡ nhỏ, 25 lần ở cỡ lớn, không qua React; đứng yên thì không có vòng lặp nào. Đang cuộn trang thì dừng lại, cuộn xong đi tiếp.
+ * 12 lần một giây ở cỡ nhỏ, 25 lần ở cỡ lớn, không qua React; đứng yên thì không có vòng lặp nào. Đang cuộn trang thì dừng lại, cuộn xong đi tiếp.
  */
 import { useLayoutEffect, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
 import { canhTay, ongChan, tron, type Dang, type KieuMat, type The, type Vat } from './dang';
@@ -31,7 +31,7 @@ export interface Da {
 }
 
 export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da, nho = false }: {
-  da?: Da; /** hiện ở cỡ nhỏ (góc trang): 14 khung một giây là đủ, nhẹ máy gần một nửa */ nho?: boolean;
+  da?: Da; /** hiện ở cỡ nhỏ (góc trang): 12 khung một giây là đủ, nhẹ máy gần một nửa */ nho?: boolean;
   d: Dang; /** nét mặt đang hiện, khác `d` khi chớp mắt: đổi mắt không làm lại chuyển động */ net?: Dang; /** thời gian chuyển sang dáng này; 0 = đổi ngay */ ms: number; u: string; mac: DoRobot | null; /** vẽ một lần, không chuyển động */ tinh: boolean;
   /** phủ lên thân lúc ngủ theo mùa */ phu?: ReactNode; /** đồ cầm tay của mùa */ cam?: CamDo; /** bước của đèn ngực */ dem?: number;
 }) {
@@ -42,7 +42,7 @@ export function RobotKhop({ d, net = d, ms, u, mac, tinh, phu, cam, dem = 0, da,
     const ghi = (t: The) => { nay.current = t; const a = thuoc(t); for (const x of ds) { const v = a[x.k]; if (v !== x.cu) { x.cu = v; x.e.setAttribute(x.t, v); } } };
     const tu = nay.current; if (ms <= 0) { ghi(d); return undefined; } ghi(tu);
     /* Hẹn giờ thay cho requestAnimationFrame: rAF bắt trình duyệt dựng khung 60 lần một giây dù chỉ vẽ 25 lần. */
-    let h = 0; let qua = 0; let truoc = performance.now(); const nhip = nho && ms >= 150 ? (ms > 900 ? 130 : 72) : ms > 900 ? 84 : 40; /* bước đi, dụi mắt: đổi dáng dưới 150 ms thì giữ nhịp dày */ const f = ms < 260 ? nhanh : muot;
+    let h = 0; let qua = 0; let truoc = performance.now(); const nhip = nho && ms >= 150 ? (ms > 900 ? 130 : 80) : ms > 900 ? 84 : 40; /* bước đi, dụi mắt: đổi dáng dưới 150 ms thì giữ nhịp dày */ const f = ms < 260 ? nhanh : muot;
     const lap = () => { const nayGio = performance.now(); if (!dangCuon()) qua += Math.min(nayGio - truoc, nhip * 2.5); truoc = nayGio; const k = Math.min(1, qua / ms); if (!dangCuon() || k >= 1) ghi(k >= 1 ? d : tron(tu, d, f(k))); if (k < 1) h = window.setTimeout(lap, nhip); };
     h = window.setTimeout(lap, 16); return () => window.clearTimeout(h);
   }, [d, ms, tinh, mac, cam, nho]);

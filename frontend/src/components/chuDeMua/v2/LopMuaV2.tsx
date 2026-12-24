@@ -16,6 +16,7 @@ import type { Le, Mua } from '@/lib/chuDeMua/logic';
 import { useMucHieuUng } from '@/lib/chuDeMua/useChuDeMua';
 import { KHOA_BAC, bacBanDau, type Bac } from '@/lib/chuDeMua/mucHieuUng';
 import { batAmMua, type AmMua } from './amMua';
+import { muonSan, traSan } from '@/components/cuongmini/dieuKhienRobot';
 import { khiNgungCuon } from '@/components/cuongmini/giacQuan';
 import { daChonMuc, doMay, docMuc, ngheMuc } from '@/components/cuongmini/mucMay';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
@@ -24,6 +25,7 @@ import TroTrenNut from './TroTrenNut';
 import { XeTuanLoc } from './hinhNoel';
 import { chayTuyetDong, type ChoDung } from './dieuKhien';
 import { chayCanvasMua } from './canvasMua';
+import { taoBongCuon, type BongCuon } from './bongCuon';
 import { chayLopRoi, chayRoiTho, veLopRoi } from './tuyetRoi';
 import s from './muaV2.module.css';
 
@@ -36,15 +38,20 @@ const docBac = () => { try { return sessionStorage.getItem(KHOA_BAC); } catch { 
 function TuyetRoi({ toi, cham }: { toi: boolean; cham: number }) {
   const goc = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const g = goc.current; if (!g) return undefined; const giamChuyen = cham > 1; const cv = document.createElement('canvas'); g.appendChild(cv); let hen: ReturnType<typeof setTimeout> | undefined, cuon: ReturnType<typeof setTimeout> | undefined, dang = false; let huy = () => undefined as void;
-    const tho = chayRoiTho(cv, window.innerWidth, window.innerHeight, toi, cham); let anim: (() => void) | null = null;
+    const g = goc.current; if (!g) return undefined; const cv = document.createElement('canvas'); g.appendChild(cv); let hen: ReturnType<typeof setTimeout> | undefined, cuon: ReturnType<typeof setTimeout> | undefined, dang = false; let huy = () => undefined as void;
+    let bong: BongCuon | null = null;
+    /* Lúc cuộn: trao từng bông cho mẩu nhỏ của nó rồi mới giấu tấm vẽ kín màn; ngừng cuộn thì luồng vẽ nhận lại đúng chỗ, vẽ xong mới giấu các mẩu. Chi tiết ở bongCuon.ts. */
+    const tho = chayRoiTho(cv, window.innerWidth, window.innerHeight, toi, cham, (t) => {
+      if (t.hinh) { bong?.huy(); bong = taoBongCuon(g, t.hinh, window.innerHeight, toi, cham); }
+      if (t.cho && dang && bong) { bong.hien(t.cho); cv.style.visibility = 'hidden'; }
+      if (t.san && !dang) requestAnimationFrame(() => { if (dang) return; cv.style.visibility = ''; requestAnimationFrame(() => { if (!dang) bong?.an(); }); });
+    }); let anim: (() => void) | null = null;
     const dungCu = () => { anim?.(); veLopRoi(cv, window.innerWidth, window.innerHeight, 1, toi); anim = chayLopRoi(cv, window.innerHeight, 1, cham); }; if (tho) cv.style.cssText = 'left:0;width:100%;height:100%;will-change:auto'; else dungCu();
     const nghi = (v: boolean) => { if (tho) tho.nghi(v); else for (const a of cv.getAnimations()) { if (v) a.pause(); else a.play(); } };
-    /* Đang cuộn thì gỡ hẳn lớp bông rơi khỏi khung hình: một lớp trong suốt kín màn chồng lên trang đang trượt vẫn bắt card đồ hoạ trộn cả màn ở mỗi khung (đo ở /courses: 8,4 ms thành 11,9 ms). Tuyết ĐỌNG vẫn trượt cùng trang như cũ. */
-    const khiCuon = () => { if (!dang) { dang = true; nghi(true); g.style.display = 'none'; g.parentElement?.setAttribute('data-cuon', ''); } clearTimeout(cuon); cuon = setTimeout(() => { dang = false; g.style.display = ''; g.parentElement?.removeAttribute('data-cuon'); nghi(document.visibilityState === 'hidden'); if (!giamChuyen) g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'steps(10)' }); }, 260); };
+    const khiCuon = () => { if (!dang) { dang = true; if (tho) tho.trao(); else nghi(true); g.parentElement?.setAttribute('data-cuon', ''); } clearTimeout(cuon); cuon = setTimeout(() => { dang = false; g.parentElement?.removeAttribute('data-cuon'); if (tho && bong) tho.nhan(bong.daRoi()); else nghi(false); if (document.visibilityState === 'hidden') nghi(true); }, 220); };
     const khiAn = () => nghi(document.visibilityState === 'hidden'); const khiCo = () => { clearTimeout(hen); hen = setTimeout(() => { if (tho) tho.co(window.innerWidth, window.innerHeight); else dungCu(); }, 220); };
     const C = { passive: true, capture: true } as const; window.addEventListener('scroll', khiCuon, C); window.addEventListener('resize', khiCo); document.addEventListener('visibilitychange', khiAn);
-    huy = () => { clearTimeout(hen); clearTimeout(cuon); window.removeEventListener('scroll', khiCuon, C); window.removeEventListener('resize', khiCo); document.removeEventListener('visibilitychange', khiAn); tho?.huy(); anim?.(); cv.remove(); }; return huy;
+    huy = () => { clearTimeout(hen); clearTimeout(cuon); window.removeEventListener('scroll', khiCuon, C); window.removeEventListener('resize', khiCo); document.removeEventListener('visibilitychange', khiAn); tho?.huy(); bong?.huy(); anim?.(); cv.remove(); }; return huy;
   }, [toi, cham]);
   return <div ref={goc} className={s.roi} aria-hidden="true" />;
 }
@@ -92,11 +99,13 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
     return chayTuyetDong({ le, toi, tinh, duongDan: () => duongRef.current, coNut: () => useGiaSuBaiStore.getState().robotSan || usePreferencesStore.getState().hienTroLy === false, nhacPhat: () => useMusicStore.getState().isPlaying, am: () => may.current, baoBien: setThanh, baoCho: setCho, baoBac: haThem });
   }, [dong, le, toi, tinh, haThem]);
 
-  // Xe tuần lộc: lần đầu sau 6 giây, rồi mỗi 50–80 giây.
+  /* Xe tuần lộc: lần đầu sau chừng hai mươi giây, rồi mỗi phút rưỡi. Xe mượn sân khấu của robot nên không bao giờ bay lúc robot đang diễn: hai thứ cùng cử động
+     thì mỗi lần robot đổi hình kéo theo cả chùm khung thừa (đo 24/12/2026). Đang bay thì robot chỉ chớp mắt. */
+  const sanXe = useRef({});
   useEffect(() => {
     if (le !== 'noel' || tinh || bac >= 1) return;
-    let h: ReturnType<typeof setTimeout>; const bay = () => { if (document.visibilityState !== 'hidden') setXe(Date.now()); h = setTimeout(bay, 50_000 + Math.random() * 30_000); };
-    h = setTimeout(bay, 6000); return () => clearTimeout(h);
+    const chu = sanXe.current; let h: ReturnType<typeof setTimeout>; const bay = () => { if (document.visibilityState !== 'hidden' && muonSan(chu)) { setXe(Date.now()); h = setTimeout(bay, 80_000 + Math.random() * 40_000); } else h = setTimeout(bay, 2500); };
+    h = setTimeout(bay, 20_000); return () => { clearTimeout(h); traSan(chu); };
   }, [le, tinh, bac]);
 
   // Âm thanh: mặc định tắt; nhớ lựa chọn; trình duyệt đòi một lần chạm trước khi phát.
@@ -124,6 +133,6 @@ export default function LopMuaV2({ mua, le, toi, giam, dungYen }: { mua: Mua; le
     <div className={s.goc} data-lop-mua={muaVe} data-le={le ?? ''} data-che-do={cheDo} style={{ '--thanh': `${thanh}px` } as React.CSSProperties}>
       {dong && roi && <TuyetRoi toi={toi} cham={giam ? 2 : 1} />}
       {roi && (!dong || (le === 'namMoi' && !giam)) && <CanvasMua mua={muaVe} toi={toi} phaoHoa={le === 'namMoi'} it={giam || bac >= 1} />}
-            {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) setXe(0); }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
+            {xe > 0 && <div key={xe} className={s.xe} aria-hidden="true" onAnimationEnd={(e) => { if (e.target === e.currentTarget) { setXe(0); traSan(sanXe.current); } }}><div className={s.xeHinh}><XeTuanLoc /></div></div>}
     </div>, document.body)}</>;
 }

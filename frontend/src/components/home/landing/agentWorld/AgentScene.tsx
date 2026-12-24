@@ -16,7 +16,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AGENTS, WORLD_COPY, type AgentDef, type AgentKind } from './agents';
-import { AgentSprite, WorldDefs } from './sprites';
+import CuDan, { type TayCamCuDan } from './CuDan';
+import { chaoVaKhoe, coHinh, emoteRanh, troLang, xepCanh, type CanhLang } from './daoDien';
+import { LopDo } from '@/components/cuongmini/ban/CanhNhom';
+import { daiKichBan } from '@/components/cuongmini/dang';
 import CodeBubble, { SNIPPETS_NARROW, SNIPPETS_WIDE, type CodeBubbleHandle } from './CodeBubble';
 import { BALLOON, BUSH, CABIN, FIRE_BASE, FLAME_A, FLAME_B, LAMP, MOON, PINE, Pix, SHED, SIGN, type PixelArt } from './pixel';
 
@@ -42,7 +45,6 @@ interface Layout {
   ground: number;
   hub: { x: number; y: number };
   sprite: number;
-  panda: number;
   narrow: boolean;
 }
 
@@ -52,16 +54,14 @@ function layoutFor({ w, h }: Size): Layout {
     px: narrow ? 3 : 4,
     ground: narrow ? 46 : 56,
     hub: narrow ? { x: w * 0.8, y: h * 0.47 } : { x: w * 0.82, y: h * 0.2 },
-    sprite: narrow ? 52 : 80,
-    panda: narrow ? 64 : 96,
+    sprite: narrow ? 60 : 92,
     narrow,
   };
 }
 
+/** Cùng hàng thì cùng cỡ: đập tay, ném tuyết mới chạm đúng nhau. */
 function sizeOf(def: AgentDef, L: Layout) {
-  if (def.id === 'panda') return L.panda;
-  if (def.id === 'buddy') return Math.round(L.panda * 1.2);
-  return Math.round(L.sprite * (def.lane === 1 ? 0.88 : 1));
+  return Math.round(L.sprite * (def.lane === 1 ? 0.86 : 1));
 }
 
 /* ─── Đạo cụ trên mặt đất (vị trí theo phần bề rộng) ─── */
@@ -169,6 +169,9 @@ interface Live {
   el: HTMLElement | null;
   flip: HTMLElement | null;
   emote: HTMLElement | null;
+  cu: TayCamCuDan | null;
+  /** đang trong trò nhóm: bộ máy thường để yên */ banCanh: boolean;
+  chopLuc: number;
   x: number;
   tx: number;
   min: number;
@@ -227,7 +230,8 @@ export default function AgentScene({ vi }: { vi: boolean }) {
   openRef.current = openId;
   const lastUser = useRef(-1e9);
   const lives = useRef<Map<AgentKind, Live>>(new Map());
-  const refs = useRef<Map<AgentKind, { el: HTMLElement | null; flip: HTMLElement | null; emote: HTMLElement | null }>>(new Map());
+  const refs = useRef<Map<AgentKind, { el: HTMLElement | null; flip: HTMLElement | null; emote: HTMLElement | null; cu: TayCamCuDan | null }>>(new Map());
+  const [lopDo, datLopDo] = useState<(CanhLang & { lan: number }) | null>(null);
 
   /* Đo sân khấu. */
   useEffect(() => {
@@ -301,7 +305,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       const max = Math.max(min, Math.min(w - edge, rg[1] * w));
       const prev = map.get(def.id);
       const sz = sizeOf(def, L);
-      const lift = def.id === 'researcher' ? (L.narrow ? 16 : 22) : 0;
+      const lift = def.id === 'researcher' ? (L.narrow ? 8 : 12) : 0;
       const laneOff = def.lane === 1 ? (L.narrow ? 8 : 12) : -2;
       const x = prev ? Math.min(max, Math.max(min, prev.x)) : min + (max - min) * (0.3 + 0.4 * R());
       map.set(def.id, {
@@ -309,16 +313,19 @@ export default function AgentScene({ vi }: { vi: boolean }) {
         el: rf?.el ?? null,
         flip: rf?.flip ?? null,
         emote: rf?.emote ?? null,
+        cu: rf?.cu ?? null,
+        banCanh: false,
+        chopLuc: now0 + 1500 + R() * 4000,
         x,
         tx: x,
         min,
         max,
-        dir: prev?.dir ?? (R() < 0.5 ? 1 : -1),
+        dir: def.seated ? 1 : prev?.dir ?? (R() < 0.5 ? 1 : -1),
         walking: false,
         until: now0 + 600 + R() * 2400,
         emoteUntil: 0,
         emoteCool: 0,
-        headY: gTop - laneOff - sz * (def.id === 'buddy' ? 0.62 : 0.92) - lift,
+        headY: gTop - laneOff - sz * 0.96 - lift,
         ping: 0,
         up: null,
         nextUp: now0 + 2000 + R() * 6000,
@@ -338,7 +345,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
     const apply = (a: Live) => {
       const w0 = written.get(a) ?? { tx: '', flip: '-', walk: '' };
       const tx = `translate3d(${a.x.toFixed(1)}px,0,0)`;
-      const flip = a.dir < 0 && !a.def.seated ? 'scaleX(-1)' : '';
+      const flip = a.dir < 0 ? 'scaleX(-1)' : '';
       const walk = a.walking ? '1' : '0';
       if (a.el && tx !== w0.tx) a.el.style.transform = tx;
       if (a.flip && flip !== w0.flip) a.flip.style.transform = flip;
@@ -350,12 +357,13 @@ export default function AgentScene({ vi }: { vi: boolean }) {
     // Bắt đầu / kết thúc một đoạn đi. Trong lúc đi KHÔNG ghi DOM mỗi khung: animation chạy trên compositor.
     // (Đo 10/11: ghi transform bằng JS mỗi khung làm Chrome xếp lại ~60 lớp compositor mỗi khung — "Layerize"
     // chiếm 1,3 s / 4 s ở CPU chậm 4×.)
-    const startWalk = (a: Live, tx: number, now: number) => {
-      const dur = (Math.abs(tx - a.x) / a.def.speed) * 1000;
+    const startWalk = (a: Live, tx: number, now: number, nhanh = 1) => {
+      const dur = (Math.abs(tx - a.x) / (a.def.speed * nhanh)) * 1000;
       a.seg = { x0: a.x, x1: tx, t0: now, dur };
       a.tx = tx;
       a.walking = true;
       a.dir = tx > a.x ? 1 : -1;
+      a.cu?.dat({ k: 'di' });
       apply(a);
       a.anim?.cancel();
       a.anim =
@@ -372,6 +380,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       apply(a);
       a.anim?.cancel();
       a.anim = null;
+      a.cu?.dat({ k: 'dung' });
     };
     const segX = (a: Live, now: number) => {
       const g = a.seg!;
@@ -565,24 +574,112 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       a.emoteCool = now + 7000;
     };
 
+    /* ── Đạo diễn: cứ chừng hai mươi giây một trò nhóm. Họ đi tới chỗ hẹn rồi mới diễn; ai bị chạm vào thì cả trò thôi. ── */
+    let canh: { c: CanhLang; pha: 'toi' | 'dien'; het: number } | null = null;
+    let hanCanh = now0 + 7000;
+    let lanCanh = 0;
+    const thoiCanh = (now: number) => {
+      if (!canh) return;
+      for (const v of canh.c.vai) {
+        const a = map.get(v.id);
+        if (!a) continue;
+        a.banCanh = false;
+        if (a.walking) {
+          a.x = segX(a, now);
+          endWalk(a);
+        }
+        a.dir = a.def.seated ? 1 : a.dir;
+        apply(a);
+        a.cu?.dat({ k: 'dung' });
+        a.until = now + 900 + Math.random() * 2600;
+      }
+      canh = null;
+      delete root.dataset.tro;
+      delete root.dataset.dien;
+      datLopDo(null);
+      hanCanh = now + 13_000 + Math.random() * 9000;
+    };
+    const daoDien = (now: number) => {
+      const open = openRef.current;
+      if (canh) {
+        if ((open && canh.c.vai.some((v) => v.id === open)) || now > canh.het) return thoiCanh(now);
+        if (canh.pha === 'toi') {
+          for (const v of canh.c.vai) {
+            const a = map.get(v.id);
+            if (a?.walking && a.seg && now - a.seg.t0 >= a.seg.dur) {
+              a.x = a.seg.x1;
+              endWalk(a);
+            }
+          }
+          if (canh.c.vai.some((v) => map.get(v.id)?.walking)) return;
+          canh.pha = 'dien';
+          root.dataset.dien = '';
+          canh.het = now + canh.c.canh.dai;
+          for (const v of canh.c.vai) {
+            const a = map.get(v.id);
+            if (!a) continue;
+            a.dir = v.lat ? -1 : 1;
+            apply(a);
+            a.cu?.dat({ k: 'dien', ds: v.ds });
+          }
+          if (canh.c.trai !== null || canh.c.tro === 'nhay') datLopDo({ ...canh.c, lan: lanCanh });
+        }
+        return;
+      }
+      if (now < hanCanh || document.hidden || dispatch || autoUntil || open) return;
+      const nguoi = Array.from(map.values()).filter((a) => a.def.id !== open).map((a) => ({ id: a.def.id, x: a.walking ? segX(a, now) : a.x, lane: a.def.lane, ngoi: !!a.def.seated }));
+      const kDon = (lane: 0 | 1) => coHinh(Math.round(L.sprite * (lane === 1 ? 0.86 : 1))) / 168;
+      const c = xepCanh(troLang(lanCanh, document.documentElement.dataset.mua === 'dong'), { nguoi, k: [kDon(0), kDon(1)], rong: w, le: L.narrow ? 30 : 46, lua: w * 0.535 });
+      if (!c) {
+        lanCanh++;
+        hanCanh = now + 2500;
+        return;
+      }
+      lanCanh++;
+      canh = { c, pha: 'toi', het: now + 12_000 };
+      root.dataset.tro = c.tro;
+      for (const v of c.vai) {
+        const a = map.get(v.id);
+        if (!a) continue;
+        if (a.walking) {
+          a.x = segX(a, now);
+          endWalk(a);
+        }
+        a.banCanh = true;
+        if (!v.taiCho && Math.abs(v.x - a.x) > 1.5) startWalk(a, v.x, now, 2.2);
+        else a.cu?.dat({ k: 'dung' });
+      }
+    };
+
     const tick = (now: number) => {
       const open = openRef.current;
+      daoDien(now);
       map.forEach((a) => {
         if (a.emoteUntil && now > a.emoteUntil) {
           a.emoteUntil = 0;
           if (a.emote) a.emote.dataset.on = '0';
+        }
+        if (a.banCanh) return;
+        if (now > a.chopLuc) {
+          a.chopLuc = now + 2800 + Math.random() * 3600;
+          a.cu?.chop();
         }
         if (open === a.def.id) {
           if (a.walking) {
             a.x = segX(a, now);
             endWalk(a);
           }
-          a.until = now + 1200;
+          a.until = Math.max(a.until, now + 1200);
           return;
         }
-        if (a.def.seated) {
-          // Code Buddy ngồi gõ phím — phần "gõ" nằm ở CodeBubble (gọi ngay dưới vòng tick).
-        } else if (!a.walking && now > a.until) {
+        if (!a.walking && now > a.until && (a.def.seated || Math.random() < 0.46)) {
+          // Làm nghề của mình, hoặc một trò riêng. Quay mặt ra trước: vài đồ vật có chữ (A, あ, 文, điểm 10) lật gương là sai.
+          const ds = emoteRanh(a.def.id);
+          a.dir = 1;
+          apply(a);
+          a.cu?.dat({ k: 'dien', ds });
+          a.until = now + daiKichBan(ds) + 700 + Math.random() * (a.def.seated ? 2600 : 1600);
+        } else if (!a.walking && !a.def.seated && now > a.until) {
           // Chọn đích mới, tránh đứng chồng lên bạn cùng hàng.
           let tx = a.x;
           for (let k = 0; k < 5; k++) {
@@ -623,7 +720,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       });
 
       // Điều phối tự động: tạm dừng khi người dùng đang tương tác.
-      const userBusy = now - lastUser.current < 8000 || (open !== null && open !== autoCur);
+      const userBusy = now - lastUser.current < 8000 || (open !== null && open !== autoCur) || canh !== null;
       if (dispatch) {
         if (now - dispatch.t0 >= 1000) {
           const a = map.get(dispatch.id);
@@ -637,7 +734,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       } else if (autoUntil && now > autoUntil) {
         autoUntil = 0;
         setAuto(null);
-        nextSpot = now + 2600;
+        nextSpot = now + 3400;
       } else if (!autoUntil && !userBusy && now > nextSpot && order.length) {
         const id = order[spotIdx++ % order.length];
         dispatch = { id, t0: now };
@@ -679,11 +776,14 @@ export default function AgentScene({ vi }: { vi: boolean }) {
       if (running || reduced) return;
       running = true;
       root.removeAttribute('data-paused');
+      map.forEach((a) => a.cu?.nghi(false));
       balloonAnim?.play();
       raf = requestAnimationFrame(loop);
     };
     const stop = () => {
       running = false;
+      thoiCanh(performance.now());
+      map.forEach((a) => a.cu?.nghi(true));
       cancelAnimationFrame(raf);
       if (!root.hasAttribute('data-paused')) root.setAttribute('data-paused', '');
       balloonAnim?.pause();
@@ -742,12 +842,13 @@ export default function AgentScene({ vi }: { vi: boolean }) {
   }, [size, L, visibleAgents, reduced, stars, lines]);
 
   const wave = (id: AgentKind) => {
-    const el = refs.current.get(id)?.el;
-    if (!el) return;
-    el.classList.remove('aw-waving');
-    void el.offsetWidth; // chạy lại animation vẫy tay
-    el.classList.add('aw-waving');
-    window.setTimeout(() => el.classList.remove('aw-waving'), 1400);
+    const a = lives.current.get(id);
+    if (!a || reduced) return;
+    const ds = chaoVaKhoe(id);
+    a.dir = 1;
+    if (a.flip) a.flip.style.transform = '';
+    a.cu?.dat({ k: 'dien', ds });
+    a.until = performance.now() + daiKichBan(ds) + 800;
   };
 
   const bubbleShift = (id: AgentKind) => {
@@ -773,7 +874,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
   const codeShift = () => {
     const b = lives.current.get('buddy');
     if (!b || !size || !L) return 0;
-    const bw = L.narrow ? Math.min(300, size.w - 20) : 340;
+    const bw = L.narrow ? 318 : 372; // khớp `.tc-lang .aw-code` ở ui-v2.css; lệch nhau là cửa sổ mã bị cắt mép phải trên điện thoại
     const want = L.narrow ? -bw / 2 : -36;
     const left = b.x + want;
     const clamped = Math.min(Math.max(left, 10), size.w - 10 - bw);
@@ -782,7 +883,6 @@ export default function AgentScene({ vi }: { vi: boolean }) {
 
   return (
     <div ref={rootRef} className="aw-scene" data-narrow={L?.narrow ? '' : undefined} aria-label={copy.scene} role="group">
-      <WorldDefs />
       {size && L && land && stars && lines && (
         <>
           {/* Bầu trời */}
@@ -871,6 +971,22 @@ export default function AgentScene({ vi }: { vi: boolean }) {
             </div>
           ))}
 
+          {/* Đồ vật của trò nhóm: ngôi sao đập tay, quả cầu tuyết, nốt nhạc */}
+          {lopDo && (
+            <span
+              key={lopDo.lan}
+              className="aw-do cmb-canh"
+              aria-hidden
+              style={(() => {
+                const co = coHinh(Math.round(L.sprite * (lopDo.lane === 1 ? 0.86 : 1)));
+                const trai = lopDo.trai ?? size.w * 0.3;
+                return { left: trai, bottom: (lopDo.lane === 1 ? L.ground + (L.narrow ? 8 : 12) : L.ground - 2) - (co * 9) / 168, width: (lopDo.canh.rong * co) / 168, height: co * 0.98 };
+              })()}
+            >
+              <LopDo c={lopDo.canh} k={coHinh(Math.round(L.sprite * (lopDo.lane === 1 ? 0.86 : 1))) / 168} boLua />
+            </span>
+          )}
+
           {/* Cư dân */}
           {visibleAgents.map((a) => {
             const open = openId === a.id;
@@ -880,7 +996,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
               <div
                 key={a.id}
                 ref={(el) => {
-                  const r = refs.current.get(a.id) ?? { el: null, flip: null, emote: null };
+                  const r = refs.current.get(a.id) ?? { el: null, flip: null, emote: null, cu: null };
                   r.el = el;
                   refs.current.set(a.id, r);
                   const live = lives.current.get(a.id);
@@ -936,7 +1052,7 @@ export default function AgentScene({ vi }: { vi: boolean }) {
                   className="aw-emote"
                   aria-hidden
                   ref={(el) => {
-                    const r = refs.current.get(a.id) ?? { el: null, flip: null, emote: null };
+                    const r = refs.current.get(a.id) ?? { el: null, flip: null, emote: null, cu: null };
                     r.emote = el;
                     refs.current.set(a.id, r);
                     const live = lives.current.get(a.id);
@@ -954,11 +1070,10 @@ export default function AgentScene({ vi }: { vi: boolean }) {
                     setSel((cur) => (cur?.id === a.id && cur.pinned ? null : { id: a.id, pinned: true }));
                   }}
                 >
-                  <span className="aw-shadow" aria-hidden />
                   <span
                     className="aw-flip"
                     ref={(el) => {
-                      const r = refs.current.get(a.id) ?? { el: null, flip: null, emote: null };
+                      const r = refs.current.get(a.id) ?? { el: null, flip: null, emote: null, cu: null };
                       r.flip = el;
                       refs.current.set(a.id, r);
                       const live = lives.current.get(a.id);
@@ -966,16 +1081,19 @@ export default function AgentScene({ vi }: { vi: boolean }) {
                     }}
                   >
                     <span className="aw-body">
-                      <AgentSprite kind={a.id} accent={a.accent} />
+                      <CuDan
+                        kind={a.id}
+                        size={coHinh(sz)}
+                        ref={(t) => {
+                          const r = refs.current.get(a.id) ?? { el: null, flip: null, emote: null, cu: null };
+                          r.cu = t;
+                          refs.current.set(a.id, r);
+                          const live = lives.current.get(a.id);
+                          if (live) live.cu = t;
+                        }}
+                      />
                     </span>
                   </span>
-                  {a.id === 'translator' && (
-                    <span className="aw-chip" aria-hidden>
-                      <i>A</i>
-                      <i>あ</i>
-                      <i>文</i>
-                    </span>
-                  )}
                   <span className="aw-name">{a.name}</span>
                 </button>
               </div>

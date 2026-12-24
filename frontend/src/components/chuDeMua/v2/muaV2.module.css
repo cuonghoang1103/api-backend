@@ -10,10 +10,10 @@
    hoạt ảnh như vậy là cả trang phải dựng khung liên tục, kéo mọi hoạt ảnh khác theo (đo 24/12/2026: 1,5% → 15,6% luồng chính). */
 .xeHinh svg { display: block; width: 100%; }
 /* Xe tuần lộc bay ngang phía trên */
-.xe { position: absolute; top: calc(var(--thanh) + 34px); left: 0; animation: bay 15s linear both; }
+.xe { position: absolute; top: calc(var(--thanh) + 34px); left: 0; animation: bay 15s steps(180) both; }
 /* Đang cuộn thì xe đứng lại: hoạt hình của nó bắt tính lại kiểu ở mọi khung (đo ở /courses: 10,8 ms thành 8,9 ms mỗi khung). */
 .goc[data-cuon] .xe, .goc[data-cuon] .xeHinh { animation-play-state: paused; }
-.xeHinh { width: 208px; display: block; animation: nhap 1.5s ease-in-out infinite alternate; }
+.xeHinh { width: 208px; display: block; animation: nhap 1.5s steps(6) infinite alternate; }
 @keyframes bay { from { transform: translate3d(-260px, 26px, 0); } to { transform: translate3d(calc(100vw + 40px), -8px, 0); } }
 @keyframes nhap { from { transform: translateY(-5px) rotate(-1.5deg); } to { transform: translateY(5px) rotate(1deg); } }
 

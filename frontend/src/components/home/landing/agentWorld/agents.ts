@@ -1,8 +1,8 @@
 /**
  * Dàn nhân vật của làng agent trên trang chủ (10/11/2026).
  *
- * Mọi nhân vật là thiết kế RIÊNG của CuongThai: gấu trúc CuongMini (đúng hình ở /chat) + sáu robot/sinh vật nhỏ
- * theo VAI. Không dùng linh vật, logo hay hình thương hiệu của công ty nào (Anthropic, OpenAI, Google, DeepSeek…).
+ * Mọi nhân vật là thiết kế RIÊNG của CuongThai: CuongMini và bảy người bạn theo VAI, bản vẽ mới do chủ web duyệt 24/12/2026
+ * (components/cuongmini/ban, cùng bộ xương với CuongMini). Không dùng linh vật, logo hay hình thương hiệu của công ty nào (Anthropic, OpenAI, Google, DeepSeek…).
  *
  * File này nhẹ, không kéo React — dùng chung cho phần SSR (danh sách "ai trực ở đâu") và phần cảnh tải lười.
  */

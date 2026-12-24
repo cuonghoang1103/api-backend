@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import { it } from 'node:test';
 import { TAM_VOI, daiKichBan, vai, type Khung } from '../dang';
 import { NGHE, RIENG, CAC_EMOTE, emoteCua } from './kichBanBan';
-import { CACH_NHAU, KHACH_GHE_BAT, LAN_DAU, MOI_PHIEN, khachCua, nenMoi, troKhach, type Canh } from './lichKhach';
+import { rongCan } from './choKhach';
+import { mayDuKhach, CACH_NHAU, KHACH_GHE_BAT, LAN_DAU, MOI_PHIEN, khachCua, nenMoi, troKhach, type Canh } from './lichKhach';
 import { CAC_TRO_NHOM, canhNhom } from './troNhom';
 
 const doc = (t: string) => fs.readFileSync(new URL(t, import.meta.url), 'utf8'); const da = doc('./daBan.tsx'); const hinh = doc('../hinhRobot.tsx');
@@ -32,6 +33,10 @@ it('khách đầu tiên là bạn phụ trách trang đang xem; sưởi lửa ch
   assert.equal(khachCua('/code-lab/two-sum', 0), 'coder'); assert.equal(khachCua('/roadmap', 0), 'researcher'); assert.ok(khachCua('/', 0)); assert.notEqual(khachCua('/', 1), khachCua('/', 2)); for (let i = 0; i < 6; i += 1) assert.notEqual(troKhach(i, false), 'suoiLua');
   for (const t of ['dapTay', 'nhay', 'suoiLua'] as const) { const c = canhNhom(t, 2); const x = ((c.cho[0].x - c.cho[1].x) * 66) / 168; assert.ok(x < -50 && x >= -150, `${t} ${x}`); }
 });
-it('khách ghé đang tắt cho tới khi chủ web duyệt hình; tắt thì trang không tải gì thêm', () => {
-  assert.equal(KHACH_GHE_BAT, false); const fab = doc('../../chat/FloatingAIAssistant.tsx'); assert.match(fab, /KHACH_GHE_BAT && <KhachGhe/); assert.doesNotMatch(fab, /from '@\/components\/cuongmini\/ban\/(?!lichKhach')/); assert.doesNotMatch(doc('./lichKhach.ts'), /import (?!type)/);
+it('khách ghé đã được chủ web duyệt; bản vẽ chỉ tải khi có khách, trang không tải sẵn', () => {
+  assert.equal(KHACH_GHE_BAT, true); const fab = doc('../../chat/FloatingAIAssistant.tsx'); assert.match(fab, /KHACH_GHE_BAT && <KhachGhe/); assert.doesNotMatch(fab, /from '@\/components\/cuongmini\/ban\/(?!lichKhach')/); assert.doesNotMatch(doc('./lichKhach.ts'), /import (?!type)/); assert.match(doc('./KhachGhe.tsx'), /dynamic\(\(\) => import\('\.\/CanhKhach'\)/); assert.doesNotMatch(doc('./KhachGhe.tsx') + doc('./choKhach.ts'), /import \{[^}]*\} from '\.\/(?:BanNho|daBan|CanhNhom)'/);
+  for (const t of ['dapTay', 'nhay', 'suoiLua'] as const) assert.ok(rongCan(t) <= 165 && rongCan(t) >= 100, `${t} ${rongCan(t)}`);
+});
+it('máy ít nhân, ít bộ nhớ hoặc bật tiết kiệm dữ liệu thì không có khách, trừ khi tự chọn Đầy đủ', () => {
+  assert.equal(mayDuKhach({ hardwareConcurrency: 8, deviceMemory: 8 }, false), true); assert.equal(mayDuKhach({}, false), true); for (const m of [{ hardwareConcurrency: 4 }, { deviceMemory: 4 }, { connection: { saveData: true } }]) { assert.equal(mayDuKhach(m, false), false); assert.equal(mayDuKhach(m, true), true); }
 });

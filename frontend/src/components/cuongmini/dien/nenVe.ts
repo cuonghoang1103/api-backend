@@ -14,7 +14,7 @@ export class Dat {
   nhan(A: number, B: number, C: number, D: number, E: number, F: number): this { this.doi(E, F); const { a, b, c, d } = this; this.a = a * A + c * B; this.b = b * A + d * B; this.c = a * C + c * D; this.d = b * C + d * D; return this; }
   ra(): M6 { return [this.a, this.b, this.c, this.d, this.e, this.f]; }
 }
-interface Son { fill: string; stroke: string; sw: number; cap: CanvasLineCap; join: CanvasLineJoin }
+interface Son { fill: string; stroke: string; /** fill-opacity, stroke-opacity */ fo: number; so: number; sw: number; cap: CanvasLineCap; join: CanvasLineJoin }
 interface Nut { ten: string; a: Record<string, string>; con: Nut[]; m: M6 | null; mo: number; an: boolean; p: Path2D | null; cat: boolean; /** khung [x, y, rộng, cao] của phần đứng yên: vẽ một lần thành ảnh, mỗi hình chỉ dán; có gì đổi bên trong thì vẽ lại */ nuong: number[] | null; anh: HTMLCanvasElement | null; /** đồ nướng chứa nút này */ lo: Nut | null; son: Son; dai: number; dut: number }
 interface Mau { /** thẳng: x1 y1 x2 y2; tròn: tâm, bán kính, tiêu điểm */ tron: boolean; x: M6; moc: Array<[number, string]>; m: M6 | null; g: CanvasGradient | null }
 
@@ -54,16 +54,16 @@ export class NenVe {
     const co = this.kho.get(e); if (co) return co; const ten = e.tagName; if (ten === 'defs') return null; const a: Record<string, string> = {}; for (const t of Array.from(e.attributes)) a[t.name] = t.value; /* vệt sáng cắt theo viền mây: vẽ ngay sau mây, nên "chỉ tô lên chỗ đã có màu" cho cùng kết quả mà rẻ hơn cắt khung */ const cat = !!a['clip-path'];
     const n: Nut = { ten, a, con: [], m: a.transform ? maTran(a.transform) : null, mo: so(a.opacity, 1), an: (e as SVGElement).style.display === 'none' || a.display === 'none', p: null, cat, nuong: a['data-nuong'] ? a['data-nuong'].split(' ').map(Number) : null, anh: null, lo: null, son: null as unknown as Son, dai: a.pathLength ? (e as SVGPathElement).getTotalLength() : 0, dut: -1 }; this.kho.set(e, n); return n;
   }
-  private dung(e: Element, cha: Son, lo: Nut | null = null): Nut | null {
-    const n = this.nut(e); if (!n) return null; n.lo = lo; const a = n.a; n.son = { fill: a.fill ? this.doi(a.fill) : cha.fill, stroke: a.stroke ? this.doi(a.stroke) : cha.stroke, sw: so(a['stroke-width'], cha.sw), cap: (a['stroke-linecap'] as CanvasLineCap) ?? cha.cap, join: (a['stroke-linejoin'] as CanvasLineJoin) ?? cha.join };
-    n.con = []; for (const c of Array.from(e.children)) { const k = this.dung(c, n.son, n.nuong ? n : lo); if (k) n.con.push(k); } return n;
+  private dung(e: Element, cha: Son, lo: Nut | null = null, cat = false): Nut | null {
+    const n = this.nut(e); if (!n || e.tagName === 'clipPath') return null; n.lo = lo; /* cắt theo khuôn áp cho cả nhóm con */ if (cat) n.cat = true; const a = n.a; n.son = { fill: a.fill ? this.doi(a.fill) : cha.fill, stroke: a.stroke ? this.doi(a.stroke) : cha.stroke, fo: so(a['fill-opacity'], cha.fo), so: so(a['stroke-opacity'], cha.so), sw: so(a['stroke-width'], cha.sw), cap: (a['stroke-linecap'] as CanvasLineCap) ?? cha.cap, join: (a['stroke-linejoin'] as CanvasLineJoin) ?? cha.join };
+    n.con = []; for (const c of Array.from(e.children)) { const k = this.dung(c, n.son, n.nuong ? n : lo, n.cat); if (k) n.con.push(k); } return n;
   }
   docMau(): void {
     for (const e of Array.from(this.svg.querySelectorAll('linearGradient, radialGradient'))) if (!this.mauCua.has(e)) { const g = (k: string) => Number(e.getAttribute(k)); const tron = e.tagName === 'radialGradient'; const m: Mau = { tron, x: tron ? [g('cx'), g('cy'), g('r'), g('fx'), g('fy'), 0] : [g('x1'), g('y1'), g('x2'), g('y2'), 0, 0], m: null, g: null, moc: Array.from(e.children).map((s) => [Number(s.getAttribute('offset')), s.getAttribute('stop-color')! + Math.round(so(s.getAttribute('stop-opacity') ?? undefined, 1) * 255).toString(16).padStart(2, '0')]) }; this.mauCua.set(e, m); this.mau.set(e.id, m); }
   }
   private boNuong(n: Nut | null): void { if (!n) return; n.anh = null; for (const c of n.con) this.boNuong(c); }
   private docCay(): void {
-    this.goc = this.dung(this.svg, { fill: '#000', stroke: 'none', sw: 1, cap: 'butt', join: 'miter' }); this.cayCu = false;
+    this.goc = this.dung(this.svg, { fill: '#000', stroke: 'none', fo: 1, so: 1, sw: 1, cap: 'butt', join: 'miter' }); this.cayCu = false;
   }
   private son(v: string): string | CanvasGradient {
     if (v[0] !== 'u') return v; const m = this.mau.get(v.slice(5, -1))!; if (m.g) return m.g; if (m.tron) { const [cx, cy, R, fx, fy] = m.x; const g = this.x.createRadialGradient(fx, fy, 0, cx, cy, R); for (const [t, c] of m.moc) g.addColorStop(t, c); m.g = g; return g; } let [x1, y1, x2, y2] = m.x; if (m.m) { const [a, b, c, d, e, f] = m.m; [x1, y1, x2, y2] = [a * x1 + c * y1 + e, b * x1 + d * y1 + f, a * x2 + c * y2 + e, b * x2 + d * y2 + f]; } const g = this.x.createLinearGradient(x1, y1, x2, y2); for (const [t, c] of m.moc) g.addColorStop(t, c); m.g = g; return g;
@@ -78,7 +78,7 @@ export class NenVe {
     if (n.ten === 'g' || n.ten === 'svg') { for (const k of n.con) this.veNut(k, a, b, c, d, e, f, o); return; }
     if (n.ten === 'text') { this.veChu(n, a, b, c, d, e, f, o); return; }
     n.p ??= hinhCua(n.ten, n.a); if (!n.p) return; const x = this.x; const s = n.son; x.setTransform(a, b, c, d, e, f); if (n.cat) x.globalCompositeOperation = 'source-atop'; x.globalAlpha = o;
-    if (s.fill !== 'none') { x.fillStyle = this.son(s.fill); x.fill(n.p); } if (s.stroke !== 'none') { x.strokeStyle = this.son(s.stroke); x.lineWidth = s.sw; x.lineCap = s.cap; x.lineJoin = s.join; if (n.dut >= 0) { x.setLineDash([n.dut * n.dai, 9999]); x.stroke(n.p); x.setLineDash([]); } else x.stroke(n.p); } if (n.cat) x.globalCompositeOperation = 'source-over';
+    if (s.fill !== 'none') { if (s.fo !== 1) x.globalAlpha = o * s.fo; x.fillStyle = this.son(s.fill); x.fill(n.p); } if (s.stroke !== 'none') { x.globalAlpha = o * s.so; x.strokeStyle = this.son(s.stroke); x.lineWidth = s.sw; x.lineCap = s.cap; x.lineJoin = s.join; if (n.dut >= 0) { x.setLineDash([n.dut * n.dai, 9999]); x.stroke(n.p); x.setLineDash([]); } else x.stroke(n.p); } if (n.cat) x.globalCompositeOperation = 'source-over';
   }
   /** Chữ đơn cách: ép mỗi ký tự đúng 0,6 cỡ chữ, nên máy nào có phông nào thì cột vẫn thẳng. `dut` = hiện mấy ký tự. */
   private rong = 0; private phong = false;

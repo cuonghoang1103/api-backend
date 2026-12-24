@@ -41,6 +41,19 @@ const TAI = {
   testXanh: () => import('./dongTac/testXanh.json'),
   deploy: () => import('./dongTac/deploy.json'),
   gitCommit: () => import('./dongTac/gitCommit.json'),
+  quayLung: () => import('./dongTac/quayLung.json'),
+  xem: () => import('./dongTac/xem.json'),
+  donDo: () => import('./dongTac/donDo.json'),
+  omDo: () => import('./dongTac/omDo.json'),
+  camDen: () => import('./dongTac/camDen.json'),
+  chupAnh: () => import('./dongTac/chupAnh.json'),
+  bongBong: () => import('./dongTac/bongBong.json'),
+  ngu: () => import('./dongTac/ngu.json'),
+  ngap: () => import('./dongTac/ngap.json'),
+  omGoi: () => import('./dongTac/omGoi.json'),
+  buon: () => import('./dongTac/buon.json'),
+  lo: () => import('./dongTac/lo.json'),
+  matMang: () => import('./dongTac/matMang.json'),
 } as const;
 export type TenNet = keyof typeof import('./netMat.json'); let netMat: Promise<Record<TenNet, NetMat>> | null = null;
 let khoTieng: Promise<KhoTieng> | null = null; export const layTieng = (): Promise<KhoTieng> => (khoTieng ??= import('./tiengNana.json').then((m) => ((m as { default?: unknown }).default ?? m) as unknown as KhoTieng));
@@ -49,6 +62,7 @@ export const layNet = (ten: TenNet): Promise<NetMat> => (netMat ??= import('./ne
 export type TenDongTac = keyof typeof TAI; export const TEN_DONG_TAC = Object.keys(TAI) as TenDongTac[];
 const nho = new Map<TenDongTac, DongTacSo>();
 let goiLT: Promise<void> | null = null; const taiLapTrinh = () => (goiLT ??= import('./vatLapTrinh').then((g) => themVat({ vat: g.VAT_LAP_TRINH, nam: g.NAM_LAP_TRINH, kep: g.KEP_LAP_TRINH, nguc: g.NGUC_LAP_TRINH, mau: g.MAU_LAP_TRINH })));
+let goiDoi: Promise<void> | null = null; const taiDoi = () => (goiDoi ??= import('./vatDoi').then((g) => themVat({ vat: g.VAT_DOI, nam: g.NAM_DOI, kep: g.KEP_DOI, nguc: g.NGUC_DOI, mau: g.MAU_DOI })));
 /** Còn trong kho nhưng không tự diễn ở đâu: chủ web chọn kiểu gõ ngực cho "đang nghĩ" (24/12/2026). */
 export const CAT_KHO: readonly TenDongTac[] = ['dangNghi'];
-export async function layDongTac(ten: TenDongTac): Promise<DongTacSo> { const co = nho.get(ten); if (co) return co; const m = (await TAI[ten]()) as unknown as { default?: DongTac } & DongTac; const d = m.default ?? m; if (d.goi === 'lapTrinh') await taiLapTrinh(); const s = chuanBi(d); nho.set(ten, s); return s; }
+export async function layDongTac(ten: TenDongTac): Promise<DongTacSo> { const co = nho.get(ten); if (co) return co; const m = (await TAI[ten]()) as unknown as { default?: DongTac } & DongTac; const d = m.default ?? m; if (d.goi === 'lapTrinh') await taiLapTrinh(); else if (d.goi === 'doi') await taiDoi(); const s = chuanBi(d); nho.set(ten, s); return s; }

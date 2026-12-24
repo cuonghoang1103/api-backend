@@ -41,6 +41,7 @@ export const MIENG: Record<TenMieng, HinhSo> = {
   m: [4, -1.5, 0, 1.5, 1.5, 0, 1.5, 0.83, U, 0],
   lech: [5.8, -2, -1.4, 1.5, 1.5, 0, 2.8, 1.5, 0.58, -9],
   buon: [5.6, -2, 0, 5.4, 4, 2.2, -2.4, 1.3, 0.66, 0],
+  ngap: [7.2, -6, 0, 7, 5.6, 0, 7.6, 4.2, U, 0],
   mimLech: [4.6, -1.5, 0.4, 1.5, 1.5, 0, 1.4, 0.8, U, 10],
 };
 const lam = (v: number) => Math.round(v * 100) / 100;
@@ -60,13 +61,13 @@ export function veHinh(p: But, h: ArrayLike<number>, o = 0): void {
 const NHOM = {
   than: ['x', 'y', 'r', 's', 'by'], dau: ['hx', 'hy', 'hr', 'hs', 'q'], nhin: ['lx', 'ly'],
   matT: ['mT0', 'mT1', 'mT2', 'mT3', 'mT4', 'mT5', 'mT6', 'mT7', 'mT8', 'mT9'], matP: ['mP0', 'mP1', 'mP2', 'mP3', 'mP4', 'mP5', 'mP6', 'mP7', 'mP8', 'mP9'], mieng: ['mi0', 'mi1', 'mi2', 'mi3', 'mi4', 'mi5', 'mi6', 'mi7', 'mi8', 'mi9', 'hien'], mau: ['lap', 'ma', 'may', 'mayY', 'mayR'],
-  tayT: ['aT', 'nT', 'eT', 'wT', 'moT'], tayP: ['aP', 'nP', 'eP', 'wP', 'moP'], chan: ['cTx', 'cTy', 'cTr', 'cPx', 'cPy', 'cPr'], khac: ['viet', 'den', 'di', 'cung', 'lat', 'tien'], ngoi: ['ngoi'], phim: ['goT', 'goP'],
+  tayT: ['aT', 'nT', 'eT', 'wT', 'moT'], tayP: ['aP', 'nP', 'eP', 'wP', 'moP'], chan: ['cTx', 'cTy', 'cTr', 'cPx', 'cPy', 'cPr'], khac: ['viet', 'den', 'di', 'cung', 'lat', 'tien'], lung: ['lung'], ngoi: ['ngoi'], phim: ['goT', 'goP'],
 } as const;
 export type Kenh = (typeof NHOM)[keyof typeof NHOM][number];
 export const KENH: readonly Kenh[] = Object.values(NHOM).flat() as Kenh[];
 export const SO: Record<Kenh, number> = Object.fromEntries(KENH.map((k, i) => [k, i])) as Record<Kenh, number>;
 /** Mắt đi trước, rồi đầu, rồi thân, tay theo sau cùng (giây). Đó là thứ làm cho người ta thấy "nó sống". */
-const TRE: Record<keyof typeof NHOM, number> = { nhin: 0, matT: 0, matP: 0, mieng: 0.02, mau: 0.02, dau: 0.025, than: 0.035, tayT: 0.055, tayP: 0.055, chan: 0.03, khac: 0, ngoi: 0.03, phim: 0 };
+const TRE: Record<keyof typeof NHOM, number> = { nhin: 0, matT: 0, matP: 0, mieng: 0.02, mau: 0.02, dau: 0.025, than: 0.035, tayT: 0.055, tayP: 0.055, chan: 0.03, khac: 0, ngoi: 0.03, phim: 0, lung: 0.03 };
 const TRE_KENH = new Float64Array(KENH.length); for (const [n, ds] of Object.entries(NHOM)) for (const k of ds) TRE_KENH[SO[k as Kenh]] = TRE[n as keyof typeof NHOM];
 
 /** Khớp vai lúc đứng thẳng: nằm TRONG thân (mép thân ở x = 50 và 118), nên tay giơ lên hay buông xuống cũng không hở. */
@@ -101,14 +102,14 @@ export function veTay(p: But, { vai: [a, b], khuyu: [c, d], tay: [e, f] }: KhopT
 /** Đổi lời khai trong JSON thành số cho từng kênh. */
 export function moRong(o: DoiKenh): Array<[number, number]> {
   const ra: Array<[number, number]> = []; const dat = (k: Kenh, v: number | undefined) => { if (v !== undefined) ra.push([SO[k], v]); };
-  for (const k of ['x', 'y', 'r', 's', 'hx', 'hy', 'hr', 'hs', 'q', 'lx', 'ly', 'lap', 'ma', 'may', 'mayY', 'mayR', 'eT', 'eP', 'wT', 'wP', 'moT', 'moP', 'viet', 'den', 'di', 'cung', 'lat', 'ngoi', 'tien'] as const) dat(k, o[k]);
+  for (const k of ['x', 'y', 'r', 's', 'hx', 'hy', 'hr', 'hs', 'q', 'lx', 'ly', 'lap', 'ma', 'may', 'mayY', 'mayR', 'eT', 'eP', 'wT', 'wP', 'moT', 'moP', 'viet', 'den', 'di', 'cung', 'lat', 'ngoi', 'tien', 'lung'] as const) dat(k, o[k]);
   if (o.mat) { const [t, p] = Array.isArray(o.mat) ? o.mat : [o.mat, o.mat]; MAT[t].forEach((v, i) => dat(`mT${i}` as Kenh, i === 9 ? -v : v)); MAT[p].forEach((v, i) => dat(`mP${i}` as Kenh, v)); }
   if (o.mieng) { MIENG[o.mieng].forEach((v, i) => dat(`mi${i}` as Kenh, v)); dat('hien', o.mieng === 'khong' ? 0 : 1); }
   for (const b of ['T', 'P'] as const) { const p = o[`t${b}`]; if (p) { const [a, n] = cucTay(b, p); dat(`a${b}`, a); dat(`n${b}`, n); } const c = o[`c${b}`]; if (c) { dat(`c${b}x`, c[0]); dat(`c${b}y`, c[1]); dat(`c${b}r`, c[2]); } }
   return ra;
 }
 /** Dáng nghỉ: đúng như con robot đang có trên web. */
-export const NGHI: Required<DoiKenh> = { x: 0, y: 0, r: 0, s: 1, hx: 0, hy: 0, hr: 0, hs: 1, q: 0, mat: 'nghi', lx: 0, ly: 0, lap: 0, mieng: 'khong', ma: 0, may: 0, mayY: 0, mayR: 0, tT: [41, 133], tP: [127, 133], eT: 0.5, eP: 0.5, wT: 0, wP: 0, moT: 0, moP: 0, cT: [70, 145, 0], cP: [98, 145, 0], viet: 0, den: 0, di: 0, cung: 0, lat: 0, ngoi: 0, tien: 0 };
+export const NGHI: Required<DoiKenh> = { x: 0, y: 0, r: 0, s: 1, hx: 0, hy: 0, hr: 0, hs: 1, q: 0, mat: 'nghi', lx: 0, ly: 0, lap: 0, mieng: 'khong', ma: 0, may: 0, mayY: 0, mayR: 0, tT: [41, 133], tP: [127, 133], eT: 0.5, eP: 0.5, wT: 0, wP: 0, moT: 0, moP: 0, cT: [70, 145, 0], cP: [98, 145, 0], viet: 0, den: 0, di: 0, cung: 0, lat: 0, ngoi: 0, tien: 0, lung: 0 };
 export const DANG_NGHI: Float64Array = (() => { const v = new Float64Array(KENH.length); for (const [i, x] of moRong(NGHI)) v[i] = x; return v; })();
 
 // ── Lò xo ──
@@ -160,7 +161,7 @@ export function nguc(d: DongTac, t: number): [TenNguc, number] { const g = gioLa
 
 // ── Có đáng vẽ lại không ──
 /** Mỗi kênh đổi một đơn vị thì điểm xa nhất nó kéo theo dời chừng bao nhiêu đơn vị trên hình. */
-const NANG: Float64Array = (() => { const w = new Float64Array(KENH.length).fill(1); const d: Partial<Record<Kenh, number>> = { r: 2.4, s: 130, hr: 1.2, hs: 90, q: 13, aT: 0.95, aP: 0.95, eT: 12, eP: 12, wT: 0.3, wP: 0.3, moT: 9, moP: 9, mT9: 0.24, mP9: 0.24, mi9: 0.12, mT8: 8, mP8: 8, mi8: 4, hien: 8, lap: 6, ma: 3, may: 8, mayR: 0.15, cTr: 0.2, cPr: 0.2, viet: 60, den: 14, di: 0, cung: 0.1, lat: 60, ngoi: 14, tien: 28 }; for (const [k, v] of Object.entries(d)) w[SO[k as Kenh]] = v; return w; })();
+const NANG: Float64Array = (() => { const w = new Float64Array(KENH.length).fill(1); const d: Partial<Record<Kenh, number>> = { r: 2.4, s: 130, hr: 1.2, hs: 90, q: 13, aT: 0.95, aP: 0.95, eT: 12, eP: 12, wT: 0.3, wP: 0.3, moT: 9, moP: 9, mT9: 0.24, mP9: 0.24, mi9: 0.12, mT8: 8, mP8: 8, mi8: 4, hien: 8, lap: 6, ma: 3, may: 8, mayR: 0.15, cTr: 0.2, cPr: 0.2, viet: 60, den: 14, di: 0, cung: 0.1, lat: 60, ngoi: 14, tien: 28, lung: 90 }; for (const [k, v] of Object.entries(d)) w[SO[k as Kenh]] = v; return w; })();
 /** Chỗ dời xa nhất giữa hai tư thế, theo đơn vị của hình (khung rộng 168). */
 export function doiXa(a: Float64Array, b: Float64Array): number { let m = 0; for (let i = 0; i < a.length; i += 1) { const x = Math.abs(a[i] - b[i]) * NANG[i]; if (x > m) m = x; } return m; }
 

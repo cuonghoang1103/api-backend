@@ -1398,5 +1398,19 @@
    "$ uv run on_the_board.py\n('done', 'Chào bạn.', 1)\n('done', 'Đang chờ.', 2)\n('stuck', '', 3)\n('rounds', '', 4)\n('done', 'Không được.', 2) ['Trả tiền.', ['Error: no tool pay', 'SM-1006: waiting']]",
    "$ uv run on_the_board.py\n('done', 'Chào bạn.', 1)\n('done', 'Đang chờ.', 2)\n('stuck', '', 3)\n('rounds', '', 4)\n('done', 'Không được.', 2) ['Trả tiền.', ['Error: no tool pay', 'SM-1006: waiting']]"
   ]
+ },
+ "12-3-khoa": {
+  "bam": "274f2f17282efc",
+  "ra": [
+   "$ uv run lock.py\n60 jobs, 20 locked: J012 J014 J015 J016 J017 J018 ...\nwith 20 new jobs nothing has moved: True",
+   "$ uv run lock.py\n60 jobs, 20 locked: J012 J014 J015 J016 J017 J018 ...\nwith 20 new jobs nothing has moved: True"
+  ]
+ },
+ "12-3-lab": {
+  "bam": "c352e6cb333b3b",
+  "ra": [
+   "$ uv run try_my_report.py\nas guessed: 70 of 72, 97%\nworse than guessed: 64 of 72, 89%\nbetter than guessed: 51 of 60, 85%\nas guessed: 0 of 5, 0%",
+   "$ uv run try_my_report.py\nas guessed: 70 of 72, 97%\nworse than guessed: 64 of 72, 89%\nbetter than guessed: 51 of 60, 85%\nas guessed: 0 of 5, 0%"
+  ]
  }
 }

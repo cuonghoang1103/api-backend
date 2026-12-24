@@ -69,6 +69,12 @@ test('tìm đúng mục; câu kiến thức chung không tốn chữ nào', () =
 
 test('viết tắt: mở ra cho model đọc', () => { assert.match(khoiVietTat('qmk r lm s'), /quen mat khau roi lam sao/); assert.match(khoiVietTat('dki tk ntn z'), /dang ky tai khoan the nao vay/); for (const c of ['docker là gì', 'for (i = 0; i < n; i++)', 'k8s là gì']) assert.equal(khoiVietTat(c), '', c); });
 
+test('không quảng cáo "Pro mở khoá" khi mọi khoá đang miễn phí; admin siết khoá thì câu tự đổi', async () => {
+  assert.doesNotMatch(MOI, /mở mọi khoá|mở khoá toàn bộ|mọi khoá Academy\)? dành cho/);
+  const voi = (b: boolean) => kienThucDayDu({ nguon: { ...NGUON, proMoThemKhoa: async () => b } }); assert.match(await voi(false), /MỌI khoá và môn đang mở đều miễn phí/); assert.match(await voi(true), /một số khoá cần quyền riêng/);
+  assert.doesNotMatch(await kienThucDayDu({ nguon: { ...NGUON, proMoThemKhoa: async () => { throw new Error('db'); } } }), /Quyền học lúc này/);
+});
+
 test('app iOS: không mục nào có giá, cách mua, trang /pro', () => {
   for (const c of ['pro bao nhiêu tiền', 'mua pro thế nào', 'mã giảm giá', 'chuyển khoản rồi mà chưa lên pro', 'học có mất tiền không', 'hết lượt cuongmini', 'cài cuongmini cli', 'app iphone', ...TINH_CACH.map((t) => t.tu[0]!)]) assert.doesNotMatch(khoiHoiDap(c, { boGia: true }), /₫|cuongthai\.com\/(pro|shop|wallet|my-orders|language\/app\/pro)\b|PayOS|chuyển khoản/, c);
 });

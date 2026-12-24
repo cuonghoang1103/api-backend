@@ -5823,3 +5823,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** xoá kho mẫu; liên quan và trước/sau tính từ danh sách API (`lib/duAnLienQuan.ts`); địa chỉ lạ trả 404 bằng middleware của WEB-59, trang gọi thêm `notFound()` khi API trả đúng 404.
 - **Ảnh hưởng:** mọi trang dự án, từ khi có API dự án.
 - **Bài học:** dữ liệu mẫu để dựng giao diện phải gỡ khi nối API; đường lùi về dữ liệu giả tệ hơn một trang báo lỗi. `duAnLienQuan.test.ts` giữ điều này.
+
+## 24/12/2026 — CuongMini nói Pro mở mọi khoá Academy trong khi mọi khoá đang miễn phí
+- **Triệu chứng:** hỏi về Pro hay học phí thì trả lời Pro mở mọi khoá Academy, Academy chỉ mở miễn phí một phần. Trang /pro không ghi quyền lợi đó, vì lúc này mọi khoá và môn đều miễn phí.
+- **Nguyên nhân:** `kienThucCuongThai/index.ts` ghi cứng từ lúc Academy còn khoá; việc mở hay siết khoá nay do admin đặt (`cheDoQuyen.ts`).
+- **Cách sửa:** bỏ câu ghi cứng; phần động đọc `quyenHocCongKhai().proMoThemKhoa`, cùng nguồn với trang /pro.
+- **Ảnh hưởng:** khung chat và bot Messenger, từ khi mọi khoá chuyển sang miễn phí.
+- **Bài học:** quyền lợi bán hàng phải đọc từ nơi quyết định quyền, không chép vào lời dặn. `hoiDap.test.ts` chặn câu ghi cứng.

@@ -1,8 +1,48 @@
 {
+  "khoa/docker": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/docker-d8241ba2.mp4",
+    "giay": 201,
+    "day": ["wsl", "docker-desktop"]
+  },
+  "khoa/forward-deployed-engineer": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/forward-deployed-engineer-3a8c676b.mp4",
+    "giay": 196,
+    "day": ["python", "vscode"]
+  },
   "khoa/front-end-web-development-with-react": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/front-end-web-development-with-react-46f54cac.mp4",
     "giay": 213,
     "day": ["nodejs", "vscode"]
+  },
+  "khoa/linux-bash": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/linux-bash-f2db34dc.mp4",
+    "giay": 279,
+    "day": ["wsl", "docker-desktop", "vscode"]
+  },
+  "khoa/postgresql": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/postgresql-4ed5808e.mp4",
+    "giay": 329,
+    "day": ["docker-desktop", "postgresql", "dbeaver", "pgadmin"]
+  },
+  "khoa/python": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/python-44eba5ea.mp4",
+    "giay": 246,
+    "day": ["python", "vscode", "uv"]
+  },
+  "khoa/rag-vector-search": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/rag-vector-search-e82a7ffa.mp4",
+    "giay": 183,
+    "day": ["uv", "vscode"]
+  },
+  "khoa/software-development-project": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/software-development-project-4eb532df.mp4",
+    "giay": 413,
+    "day": ["git", "jdk", "docker-desktop", "sql-server", "netbeans"]
+  },
+  "khoa/web-security": {
+    "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/91-theo-khoa/web-security-486be7d4.mp4",
+    "giay": 345,
+    "day": ["nodejs", "docker-desktop", "chrome", "curl"]
   },
   "tool-0-1": {
     "url": "https://media.cuongthai.com/videos/bai-giang/bo-cong-cu/00-bo-cong-cu/00-01-cong-cu-hay-terminal-2dc3ecac.mp4",

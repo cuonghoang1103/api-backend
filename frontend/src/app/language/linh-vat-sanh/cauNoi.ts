@@ -89,6 +89,7 @@ const CAU_ANH: readonly CauNoi[] = [
   c('ranh-26', 'ranh', 'Hello, hi, hey. They all say the same thing!', 'Hello, hi, hey. Đều là lời chào cả!', 'nghe'),
   c('ranh-27', 'ranh', 'Cute means lovely. Like me!', 'Cute là dễ thương. Giống mình đấy!', 'nghe'),
   c('ranh-28', 'ranh', 'Say thank you, and people smile.', 'Nói thank you là ai cũng cười.', 'nghe'),
+  c('ranh-29', 'ranh', 'Small words are big helpers!', 'Từ nhỏ mà giúp được nhiều lắm!', 'vui'),
   c('ranh-30', 'ranh', 'Water. Say it with me: water!', 'Water là nước. Đọc cùng mình: water!', 'nghe'),
   c('ranh-31', 'ranh', 'Good job means you did well.', 'Good job nghĩa là bạn làm tốt lắm.', 'nghe'),
   c('ranh-32', 'ranh', 'I love songs. Sing one line every day.', 'Mình mê bài hát. Mỗi ngày hát một câu nhé.', 'nghe'),

@@ -9,7 +9,7 @@ test('câu CuongMini nói: ngắn, đủ hai thứ tiếng, không có số ph�
   assert.equal(new Set(CAU_NOI.map((c) => c.id)).size, CAU_NOI.length);
   for (const c of CAU_NOI) { assert.ok(c.en.split(/\s+/).length <= 13, c.en); assert.doesNotMatch(c.en + chuTron(c.chu), /\d/, c.en); assert.doesNotMatch(c.en, c.tieng === 'en' ? /[À-ỹ]/ : /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệọỏốồổỗộớờởỡợụủứừửữựỳỷỹỵ]/i, c.en); assert.ok(c.vi.length > 4 && !/gấu|bear/i.test(c.vi + c.en), c.id); }
   for (const n of ['moi', 'quayLai', 'nho', 'nhoLam', 'on', 'chuoi', 'tiep', 'en', 'ja', 'zh', 'vao', 'vaoJa', 'vaoZh', 'chaoJa', 'chaoZh', 'bam', 'ranh', 'ranhJa', 'ranhZh', 'lai', 'laiJa', 'laiZh'] as NhomCau[]) assert.ok(CAU_NOI.filter((c) => c.nhom === n).length >= 2, n);
-  for (const t of ['en', 'ja', 'zh'] as TiengNoi[]) assert.equal(CAU_NOI.filter((c) => c.tieng === t).length, { en: 84, ja: 65, zh: 62 }[t]); assert.equal(chonCau('chaoEn', undefined, 0).tieng, 'en');
+  for (const t of ['en', 'ja', 'zh'] as TiengNoi[]) assert.equal(CAU_NOI.filter((c) => c.tieng === t).length, { en: 85, ja: 65, zh: 62 }[t]); assert.equal(chonCau('chaoEn', undefined, 0).tieng, 'en');
   assert.ok(CAU_NOI.every((c) => c.tieng === (/^(ja|vaoJa|chaoJa|ranhJa|laiJa)$/.test(c.nhom) ? 'ja' : /^(zh|vaoZh|chaoZh|ranhZh|laiZh)$/.test(c.nhom) ? 'zh' : 'en')));
 });
 test('tiếng Nhật: chữ Hán nào cũng có cách đọc; tiếng Trung: mỗi chữ một âm pinyin', () => {

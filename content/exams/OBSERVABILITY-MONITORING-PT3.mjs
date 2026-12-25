@@ -111,56 +111,56 @@ export default {
           ),
           options: [
             B(
-              'Route them all to a single channel with a digest at the top of each hour, so twelve notifications become one interruption; the alerts stay and the interruption count drops, which is what fatigue is actually about',
-              'Định tuyến hết vào một kênh duy nhất kèm một bản tóm tắt đầu mỗi giờ, để mười hai thông báo thành một lần bị cắt ngang; các cảnh báo vẫn giữ nguyên còn số lần bị cắt ngang thì giảm, và đó mới là bản chất của sự mệt mỏi',
+              'Route all twelve into one channel with an hourly digest so twelve notifications become one interruption; keeping every alert active while batching delivery lowers noise without losing any coverage',
+              'Định tuyến cả mười hai cảnh báo vào một kênh duy nhất kèm bản tóm tắt mỗi giờ để biến mười hai thông báo thành một lần bị cắt ngang; giữ nguyên mọi cảnh báo và gom đợt gửi sẽ giảm nhiễu mà không mất phạm vi theo dõi',
             ),
             B(
-              'Raise every threshold by a fixed factor derived from the last quarter\'s firing rate, so the total number of pages lands near a target you choose; tuning by a single global factor is faster than deriving twelve numbers separately',
-              'Nâng mọi ngưỡng lên một hệ số cố định suy ra từ tần suất kêu của quý vừa rồi, để tổng số lần gọi rơi gần một mục tiêu bạn chọn; chỉnh bằng một hệ số chung thì nhanh hơn suy ra mười hai con số riêng lẻ',
+              'Raise every threshold by a single factor based on last quarter\'s firing rate so total pages match a monthly target; scaling all twelve uniformly is faster and more consistent than revising each rule individually',
+              'Nâng mọi ngưỡng lên theo cùng một hệ số dựa trên tần suất kêu của quý trước để tổng số lần gọi khớp với mục tiêu hằng tháng; nhân đều cả mười hai ngưỡng sẽ nhanh và nhất quán hơn sửa từng luật riêng lẻ',
             ),
             B(
-              'MINIMISE rather than tune. There are three tiers and only one of them wakes anybody: PAGE (users are affected AND it is getting worse AND there is a nameable action), TICKET (the condition is real, the urgency is not) and DASHBOARD (nothing is sent; you look when you look). A team of five can afford twenty page-level alerts; a team of one can afford at most three, because the fourth displaces attention from the first three. If you have twelve, you have zero',
-              'GIẢM XUỐNG TỐI THIỂU chứ đừng chỉnh. Có ba tầng và chỉ một tầng đánh thức người: GỌI (người dùng đang bị ảnh hưởng VÀ nó đang xấu đi VÀ có một hành động gọi được tên), PHIẾU (điều kiện là có thật, còn tính cấp bách thì không) và BẢNG THEO DÕI (không gửi gì cả; bạn nhìn khi bạn nhìn). Một nhóm năm người kham được hai mươi cảnh báo mức gọi; một nhóm một người kham được nhiều nhất là BA, vì cái thứ tư sẽ lấy mất sự chú ý của ba cái đầu. Có mười hai thì tức là có KHÔNG cái nào',
+              'Cut most alerts from paging instead of tuning thresholds. Keep only user-impacting, worsening, actionable conditions as pages, and demote the rest to tickets or dashboards so one maintainer handles just two or three pages',
+              'Cắt bớt phần lớn khỏi tầng gọi trực thay vì chỉnh ngưỡng. Chỉ giữ mức gọi cho lỗi ảnh hưởng người dùng, đang xấu đi và xử lý được, còn lại hạ xuống phiếu hoặc bảng theo dõi để một người chỉ trực cỡ hai đến ba cảnh báo',
             ),
             B(
-              'Add a suppression window around every deploy and every cron schedule, since predictable events are the largest single source of pages; once the predictable ones are silenced the remaining twelve become manageable without changing any threshold',
-              'Thêm một cửa sổ dập tiếng quanh mọi lần deploy và mọi lịch cron, vì các sự kiện đoán trước được là nguồn gọi lớn nhất; khi đã dập được phần đoán trước được thì mười hai cái còn lại trở nên kham nổi mà không cần đổi ngưỡng nào',
+              'Add suppression windows around every deploy and scheduled cron job, since predictable maintenance creates most pages; silencing those windows makes all twelve phone alerts manageable without changing thresholds',
+              'Thêm cửa sổ dập tiếng quanh mọi lần deploy và lịch cron, vì các hoạt động bảo trì đoán trước được tạo ra phần lớn số lần gọi; tắt tiếng các khung giờ đó sẽ giúp cả mười hai cảnh báo điện thoại trở nên kham nổi mà không cần đổi ngưỡng',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'For this repository the whole page list is three: the site is unreachable from outside, the error budget is burning fast enough to matter, and Postgres is unreachable from the backend. Everything else — event-loop lag, memory, GC, pool waits, disk, certificate expiry — is a ticket or a dashboard, because none of them is both user-affecting and urgent at the moment it crosses a line. Option D is genuinely good advice and belongs in the same review; it just does not fix having twelve.',
-            'Với kho này thì cả danh sách mức gọi chỉ có ba: trang không với tới được từ bên ngoài, ngân sách lỗi đang bị đốt đủ nhanh để đáng bận tâm, và Postgres không với tới được từ backend. Mọi thứ khác — độ trễ vòng lặp, bộ nhớ, thu gom rác, chờ bể kết nối, đĩa, hạn chứng chỉ — đều là phiếu hoặc bảng theo dõi, vì không cái nào vừa ảnh hưởng người dùng vừa cấp bách ngay tại khoảnh khắc nó vượt một cái vạch. Lựa chọn D là lời khuyên tốt thật và thuộc về cùng buổi rà soát ấy; nó chỉ không sửa được việc bạn đang có mười hai cái.',
+            'Alerting has three tiers and only one should wake a person: PAGE (users are affected, it is getting worse, and there is a clear action), TICKET (real condition, not urgent right now), and DASHBOARD (context you check when investigating). As a rule of thumb, a small team can sustain a modest set of page alerts, while a solo maintainer can realistically pay attention to only a handful — often two or three — before alert fatigue turns twelve pages into zero effective alerts. For a small service, the page list is usually site unreachable from outside, fast error-budget burn, and database unreachable; metrics like event-loop lag, memory, GC, disk, or cert expiry belong in tickets or dashboards. Option D (maintenance silences) is helpful practice, but it does not solve having twelve page-level rules.',
+            'Cảnh báo có ba tầng và chỉ một tầng nên đánh thức con người: GỌI TRỰC (người dùng đang bị ảnh hưởng, tình hình đang xấu đi và có hành động xử lý rõ), PHIẾU (vấn đề có thật nhưng chưa cấp bách ngay lập tức) và BẢNG THEO DÕI (ngữ cảnh để xem khi điều tra). Theo kinh nghiệm thực tế, một đội nhỏ chỉ kham nổi một tập cảnh báo mức gọi vừa phải, còn một người duy trì đơn lẻ thường chỉ chú ý hiệu quả được vài cái — cỡ hai hoặc ba — trước khi mệt mỏi cảnh báo khiến mười hai cú gọi thành vô nghĩa. Với một dịch vụ nhỏ, danh sách gọi trực thường chỉ gồm trang không truy cập được từ bên ngoài, ngân sách lỗi đốt nhanh và cơ sở dữ liệu mất kết nối; những thứ như độ trễ vòng lặp, bộ nhớ, GC, đĩa hay hạn chứng chỉ nên để ở phiếu hoặc bảng theo dõi. Lựa chọn D (tắt tiếng khi bảo trì) có ích nhưng không giải quyết chuyện đang có tới mười hai cảnh báo mức gọi.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Every alert you have fires when a number goes UP. Which alert is missing, and why is the business version of it better than the traffic version?',
-            'Mọi cảnh báo bạn có đều kêu khi một con số ĐI LÊN. Cảnh báo nào đang thiếu, và vì sao bản NGHIỆP VỤ của nó tốt hơn bản theo lưu lượng?',
+            'Every alert you have fires when a number goes UP. Which alert is missing, and why is a business-metric version of it better than a raw HTTP traffic version?',
+            'Mọi cảnh báo bạn có đều kêu khi một con số ĐI LÊN. Cảnh báo nào đang thiếu, và vì sao bản theo CHỈ SỐ NGHIỆP VỤ lại tốt hơn bản theo lưu lượng HTTP thô?',
           ),
           options: [
             B(
-              'An alert on latency going DOWN, because p99 improving during an outage is the classic signature of requests failing fast instead of succeeding slowly; the business version is better because it is not affected by which routes are still answering, and the same reasoning applies to any latency panel',
-              'Một cảnh báo khi độ trễ ĐI XUỐNG, vì p99 tốt lên trong lúc có sự cố là dấu hiệu kinh điển của việc các request đang hỏng NHANH thay vì thành công CHẬM; bản nghiệp vụ tốt hơn vì nó không bị ảnh hưởng bởi việc route nào còn trả lời được, và cùng lối lập luận ấy áp cho mọi khung độ trễ',
+              'An alert on latency going DOWN, because p99 improving during an outage is the classic signature of requests failing fast instead of succeeding slowly; the business version is better because it stays independent of which routes still answer',
+              'Một cảnh báo khi độ trễ ĐI XUỐNG, vì p99 tốt lên trong lúc có sự cố là dấu hiệu kinh điển của việc các request đang hỏng NHANH thay vì thành công CHẬM; bản nghiệp vụ tốt hơn vì nó không phụ thuộc vào việc route nào còn trả lời được',
             ),
             B(
-              'An alert on the ratio of p99 to p50 falling, because a narrowing gap means the slow tail has stopped being served at all; the business version is better because a ratio has no units and therefore needs no threshold review, which is why the ratio belongs next to the raw lines',
-              'Một cảnh báo khi tỉ số p99 trên p50 GIẢM, vì khoảng cách thu hẹp nghĩa là cái đuôi chậm đã hoàn toàn không còn được phục vụ; bản nghiệp vụ tốt hơn vì một tỉ số thì không có đơn vị nên không cần rà lại ngưỡng, và đó là lý do cái tỉ số nên nằm cạnh hai đường thô',
+              'An alert on the p99-to-p50 ratio falling, because a narrowing gap means the slow tail has stopped being served; the business version is better because a unitless ratio needs no threshold review as traffic grows over time',
+              'Một cảnh báo khi tỉ số p99 trên p50 GIẢM, vì khoảng cách thu hẹp nghĩa là phần đuôi chậm không còn được phục vụ; bản nghiệp vụ tốt hơn vì một tỉ số không có đơn vị nên không bao giờ cần rà lại ngưỡng khi lưu lượng tăng',
             ),
             B(
-              'An alert on the scrape target disappearing, because <code>up</code> going to zero is the only signal that survives your own metrics stack failing; the business version is better because it is computed at the edge rather than inside the process being measured, so one expression covers both the metrics stack and the service',
-              'Một cảnh báo khi mục tiêu lấy mẫu biến mất, vì <code>up</code> về 0 là tín hiệu duy nhất sống sót khi chính hệ chỉ số của bạn hỏng; bản nghiệp vụ tốt hơn vì nó được tính ở biên chứ không phải bên trong cái tiến trình đang bị đo, nên một biểu thức phủ được cả hệ chỉ số lẫn dịch vụ',
+              'An alert on scrape targets disappearing, because <code>up == 0</code> is the only signal that survives your own metrics stack failing; the business version is better because it runs at the edge and covers both Prometheus and the app in one query',
+              'Một cảnh báo khi mục tiêu lấy mẫu biến mất, vì <code>up == 0</code> là tín hiệu duy nhất sống sót khi chính hệ chỉ số của bạn hỏng; bản nghiệp vụ tốt hơn vì nó được tính ở biên và phủ cả Prometheus lẫn ứng dụng trong một truy vấn',
             ),
             B(
-              'An alert that fires when a number goes to ZERO — because zero is exactly what a broken frontend, a DNS misconfiguration, an expired certificate and a Cloudflare origin failure all look like from inside your backend. ' + c('sum(rate(http_requests_total[5m])) < 0.1') + ' is the traffic version, and the login version ' + c('sum(rate(logins_total{outcome="success"}[15m])) == 0') + ' is better because a genuine quiet period at 4am trips the first one and not the second: fifteen minutes with zero successful logins is a real signal at any hour',
-              'Một cảnh báo kêu khi một con số về KHÔNG — vì con số không đúng là thứ mà một frontend hỏng, một cấu hình DNS sai, một chứng chỉ hết hạn và một cú Cloudflare đánh dấu nguồn là chết đều trông giống hệt nhau khi nhìn từ bên trong backend của bạn. ' + c('sum(rate(http_requests_total[5m])) < 0.1') + ' là bản theo lưu lượng, còn bản theo lượt đăng nhập ' + c('sum(rate(logins_total{outcome="success"}[15m])) == 0') + ' tốt hơn vì một quãng vắng THẬT lúc 4 giờ sáng sẽ làm cái thứ nhất kêu mà không làm cái thứ hai kêu: mười lăm phút không có lượt đăng nhập thành công nào là một tín hiệu thật ở bất kỳ giờ nào',
+              'An absence/drop-to-zero alert (using <code>absent()</code> or <code>or vector(0)</code> so missing series fire), catching DNS, TLS, or frontend failures that look like zero backend traffic. A business counter beats raw HTTP traffic because bots and health checks keep raw requests above zero',
+              'Một cảnh báo vắng mặt/về 0 (dùng <code>absent()</code> hoặc <code>or vector(0)</code> để mất chuỗi vẫn kêu), bắt lỗi DNS, TLS hay frontend khiến backend thấy lưu lượng bằng 0. Bộ đếm nghiệp vụ hơn HTTP thô vì bot và health check vẫn giữ request trên 0',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Option A describes something real and is a property of the latency panel rather than an alert: p99 improving during an outage is why the error rate must sit on the same panel as latency, since neither number means anything without the other. The zero alert is the one that catches the failure where every system metric goes green — the deploy that breaks the login form URL, where request rate drops 90%, errors are zero, latency is excellent, the loop is idle and memory is low.',
-            'Lựa chọn A mô tả một thứ có thật và nó là một thuộc tính của cái bảng độ trễ chứ không phải một cảnh báo: p99 TỐT LÊN trong lúc có sự cố chính là lý do tỉ lệ lỗi phải nằm trên cùng một khung với độ trễ, vì không con số nào trong hai cái có nghĩa nếu thiếu cái kia. Cảnh báo-về-không mới là cái bắt được kiểu hỏng mà mọi chỉ số hệ thống đều xanh — lần deploy làm hỏng URL của biểu mẫu đăng nhập, khi tốc độ request giảm 90%, lỗi bằng 0, độ trễ xuất sắc, vòng lặp nhàn rỗi và bộ nhớ thấp.',
+            'When a broken frontend, DNS misconfiguration, expired certificate, or CDN origin error blocks users before they reach your backend, every upward-threshold alert looks green: errors are zero, latency is low, and CPU is idle. Two technical details matter when writing the drop-to-zero alert in PromQL: first, if the backend is down or the series never appeared, <code>sum(rate(...))</code> returns an empty vector rather than <code>0</code>, so <code>== 0</code> alone stays silent — you need <code>absent()</code> or <code>(sum(rate(...)) or vector(0)) == 0</code>. Second, on a small service during genuinely quiet off-peak hours (like 4am), even real logins can legitimately drop to zero for 15 minutes, so pair business absence alerts with active-hour windows or an external synthetic uptime check. Option A describes a real phenomenon (fast failures lowering p99), which is why error rate belongs on the same panel as latency.',
+            'Khi frontend hỏng, DNS cấu hình sai, chứng chỉ hết hạn hay lỗi origin ở CDN chặn người dùng trước khi tới backend, mọi cảnh báo vượt ngưỡng trên đều xanh: lỗi bằng 0, độ trễ thấp, CPU rảnh. Có hai chi tiết kỹ thuật quan trọng khi viết cảnh báo về 0 bằng PromQL: thứ nhất, khi backend chết hoặc chuỗi không còn tồn tại, <code>sum(rate(...))</code> trả về tập rỗng chứ không phải <code>0</code>, nên viết <code>== 0</code> đứng một mình sẽ không kêu — cần dùng <code>absent()</code> hoặc <code>(sum(rate(...)) or vector(0)) == 0</code>. Thứ hai, với dịch vụ nhỏ vào giờ vắng thật sự (như 4 giờ sáng), ngay cả lượt đăng nhập thật cũng có thể bằng 0 suốt 15 phút, nên cần điều chỉnh cửa sổ theo giờ hoạt động hoặc kết hợp thêm phép kiểm giả lập từ bên ngoài. Lựa chọn A mô tả hiện tượng có thật (lỗi nhanh làm giảm p99), đó là lý do tỉ lệ lỗi phải đặt cạnh độ trễ trên cùng bảng.',
           ),
         }),
 
@@ -187,20 +187,20 @@ export default {
           ),
           options: [
             B(
-              'It costs the <code>for</code> duration plus one evaluation — about 35 seconds here against about 5 without it — and it buys the filtering of transients: the condition has to hold across EVERY evaluation in the window, so a single scrape that catches a deploy restart never reaches <code>firing</code>. One false evaluation resets the pending state and the clock starts again',
-              'Nó tốn đúng khoảng <code>for</code> cộng một lần đánh giá — cỡ 35 giây ở đây so với cỡ 5 giây nếu không có — và nó mua cho bạn khả năng lọc các cú thoáng qua: điều kiện phải đúng ở MỌI lần đánh giá trong cửa sổ đó, nên một lượt lấy mẫu đơn lẻ vô tình chộp trúng một lần khởi động lại khi deploy sẽ không bao giờ tới được trạng thái <code>firing</code>. Một lần đánh giá SAI là đặt lại trạng thái pending và đồng hồ chạy lại từ đầu',
+              'It costs the <code>for</code> window plus one evaluation (~35s vs ~5s here) and filters transients: the condition must hold across every check in that window, or a single false evaluation resets the timer',
+              'Nó tốn khoảng <code>for</code> cộng một lần đánh giá (cỡ 35 giây so với 5 giây ở đây) và lọc cú thoáng qua: điều kiện phải đúng ở mọi lượt kiểm trong cửa sổ, chỉ một lượt sai là đặt lại đồng hồ ngay',
             ),
             B(
-              'It costs nothing in detection time — <code>pending</code> is already delivered to Alertmanager, which applies its own <code>group_wait</code> before notifying — and it buys a cleaner rule list, since an alert that is pending rather than firing does not appear on the alerts page',
-              'Nó không tốn gì về thời gian phát hiện — trạng thái <code>pending</code> đã được gửi tới Alertmanager rồi, và Alertmanager áp <code>group_wait</code> của chính nó trước khi báo — và nó mua cho bạn một danh sách luật gọn hơn, vì một cảnh báo đang pending chứ chưa firing thì không hiện trên trang cảnh báo',
+              'It adds no detection delay — Prometheus forwards <code>pending</code> alerts straight to Alertmanager, which applies its own <code>group_wait</code> before notifying — and it keeps the rules UI cleaner by hiding pending alerts from the alerts page',
+              'Nó không tốn thêm thời gian phát hiện — Prometheus gửi thẳng trạng thái <code>pending</code> sang Alertmanager để bên đó áp <code>group_wait</code> trước khi báo — và giúp giao diện gọn hơn bằng cách ẩn các cảnh báo pending khỏi trang cảnh báo',
             ),
             B(
-              'It costs the <code>for</code> duration and it buys nothing that a longer range selector would not: <code>rate(...[30s])</code> smooths the same transients at the same delay, so <code>for:</code> is a convenience rather than a distinct mechanism',
-              'Nó tốn đúng khoảng <code>for</code> và không mua được gì mà một bộ chọn khoảng dài hơn không mua được: <code>rate(...[30s])</code> làm mượt đúng những cú thoáng qua ấy với đúng độ trễ ấy, nên <code>for:</code> là một thứ tiện tay chứ không phải một cơ chế riêng',
+              'It costs the <code>for</code> duration and buys nothing a longer range selector could not: wrapping the query in <code>rate(...[30s])</code> filters out the same short blips with the same delay, making <code>for:</code> pure syntactic sugar',
+              'Nó tốn đúng khoảng <code>for</code> và không mua được gì hơn một bộ chọn khoảng dài hơn: bọc truy vấn bằng <code>rate(...[30s])</code> lọc đúng những cú chớp ngắn ấy với cùng độ trễ, nên <code>for:</code> chỉ là cách viết tiện tay',
             ),
             B(
-              'It costs one evaluation interval regardless of the duration you write, because Prometheus evaluates the <code>for</code> window retroactively against samples it already has; it buys the guarantee that the condition was true for the whole window even before the rule existed',
-              'Nó tốn đúng một chu kỳ đánh giá bất kể bạn ghi khoảng bao lâu, vì Prometheus xét cửa sổ <code>for</code> HỒI TỐ trên những mẫu nó đã có sẵn; nó mua cho bạn bảo đảm rằng điều kiện đã đúng trong suốt cửa sổ, kể cả trước khi luật đó tồn tại',
+              'It costs only one evaluation interval no matter how long the <code>for</code> duration is, because Prometheus inspects past samples retroactively and fires immediately once it confirms the condition held before the rule loaded',
+              'Nó chỉ tốn một chu kỳ đánh giá bất kể bạn đặt <code>for</code> dài bao nhiêu, vì Prometheus xét hồi tố trên các mẫu cũ đã lưu và phát tín hiệu <code>firing</code> ngay khi thấy điều kiện đã đúng từ trước khi nạp luật',
             ),
           ],
           correct: 0,
@@ -212,61 +212,61 @@ export default {
 
         mcq({
           prompt: B(
-            'RSS climbing is normal, so "RSS above 400 MB" is meaningless without knowing the limit and the history. Which alert shape works, and what are its three properties?',
-            'RSS leo lên là chuyện bình thường, nên "RSS trên 400 MB" là vô nghĩa nếu không biết giới hạn và lịch sử. Hình dạng cảnh báo nào chạy được, và ba thuộc tính của nó là gì?',
+            'Memory climbing is normal, so "memory above 400 MB" is meaningless without knowing the limit and the history. Which alert shape works, and what are its three properties?',
+            'Bộ nhớ tăng dần là chuyện bình thường, nên "bộ nhớ trên 400 MB" là vô nghĩa nếu không biết giới hạn và lịch sử. Hình dạng cảnh báo nào hiệu quả, và ba thuộc tính của nó là gì?',
           ),
           options: [
             B(
-              'Alert on the DERIVATIVE crossing zero — <code>deriv(process_resident_memory_bytes[1h]) &gt; 0</code> — because any sustained positive slope is by definition a leak; it works without a limit, without a history and without a threshold, which is what makes it the only shape that needs no tuning',
-              'Cảnh báo khi ĐẠO HÀM vượt 0 — <code>deriv(process_resident_memory_bytes[1h]) &gt; 0</code> — vì mọi độ dốc dương kéo dài theo định nghĩa là một chỗ rò; nó chạy mà không cần giới hạn, không cần lịch sử và không cần ngưỡng, và chính vì thế nó là hình dạng duy nhất không phải chỉnh',
+              'Alert on the derivative crossing zero — <code>deriv(container_memory_working_set_bytes[1h]) &gt; 0</code> — because any sustained positive slope proves a memory leak; it works without a limit, history, or threshold and never needs tuning',
+              'Cảnh báo khi đạo hàm vượt 0 — <code>deriv(container_memory_working_set_bytes[1h]) &gt; 0</code> — vì mọi độ dốc dương kéo dài đều chứng tỏ có rò bộ nhớ; nó chạy không cần giới hạn, lịch sử hay ngưỡng và không bao giờ phải chỉnh',
             ),
             B(
-              'Alert on the TREND reaching the wall: <code>predict_linear(process_resident_memory_bytes[1h], 4*3600) &gt; container_memory_limit_bytes</code>. Three properties: it fires BEFORE the wall rather than at it, so four hours of warning is enough to restart deliberately instead of being OOM-killed mid-request; it works without knowing what "normal" is, because the threshold is the limit, which you already know; and it does not fire on a healthy sawtooth, whose slope over an hour is near zero',
-              'Cảnh báo khi XU HƯỚNG chạm tường: <code>predict_linear(process_resident_memory_bytes[1h], 4*3600) &gt; container_memory_limit_bytes</code>. Ba thuộc tính: nó kêu TRƯỚC bức tường chứ không phải ngay tại tường, nên bốn tiếng báo trước là đủ để khởi động lại một cách có chủ ý thay vì bị giết giữa một request; nó chạy được mà không cần biết "bình thường" là bao nhiêu, vì ngưỡng chính là cái giới hạn mà bạn vốn đã biết; và nó không kêu vì một hình răng cưa khoẻ mạnh, thứ có độ dốc gần 0 trên một giờ',
+              'Alert on the trend hitting the limit: <code>predict_linear(container_memory_working_set_bytes[1h], 4*3600) &gt; container_spec_memory_limit_bytes</code>. It warns hours before OOM, uses the known limit instead of a guess for "normal", and ignores healthy sawtooth GC cycles',
+              'Cảnh báo khi xu hướng sắp chạm trần: <code>predict_linear(container_memory_working_set_bytes[1h], 4*3600) &gt; container_spec_memory_limit_bytes</code>. Nó báo trước nhiều giờ trước khi OOM, dùng đúng giới hạn đã biết thay vì đoán mức "bình thường", và bỏ qua hình răng cưa GC khoẻ mạnh',
             ),
             B(
-              'Alert on the ratio to the previous day at the same hour, which removes both the limit and the trend from the expression; it works without a limit, compares like with like across the daily cycle, and its threshold is a percentage that never needs revisiting as traffic grows',
-              'Cảnh báo theo tỉ số so với cùng giờ ngày hôm trước, cách này bỏ được cả cái giới hạn lẫn cái xu hướng ra khỏi biểu thức; nó chạy mà không cần giới hạn, so cùng loại với cùng loại theo chu kỳ ngày, và ngưỡng của nó là một phần trăm chẳng bao giờ phải xem lại khi lưu lượng tăng',
+              'Alert on the ratio against the same hour yesterday, removing both the container limit and slope math from the rule; it compares like with like across daily traffic cycles, and a fixed percentage threshold never needs revisiting as load grows',
+              'Cảnh báo theo tỉ số so với cùng giờ hôm qua để bỏ cả giới hạn container lẫn phép tính độ dốc khỏi luật; nó so cùng khung giờ theo chu kỳ ngày và ngưỡng phần trăm cố định không bao giờ cần xem lại khi lưu lượng tăng',
             ),
             B(
-              'Alert on <code>heapUsed</code> measured at the daily MINIMUM rather than on RSS, since the bottom of the sawtooth is the live set; three properties: it ignores allocation churn, it needs no container limit, and it is the only expression that distinguishes a JavaScript leak from a native one',
-              'Cảnh báo trên <code>heapUsed</code> đo tại ĐÁY của ngày thay vì trên RSS, vì đáy hình răng cưa mới là tập đối tượng còn sống; ba thuộc tính: nó bỏ qua phần cấp phát lên xuống thường ngày, nó không cần giới hạn container, và nó là biểu thức duy nhất phân biệt được rò rỉ JavaScript với rò rỉ phía native',
+              'Alert on <code>heapUsed</code> at the daily minimum rather than container memory, since the bottom of the sawtooth is the live set; it ignores allocation churn, needs no container limit, and distinguishes JavaScript leaks from native ones on its own',
+              'Cảnh báo trên <code>heapUsed</code> tại đáy trong ngày thay vì bộ nhớ container vì đáy răng cưa là tập đối tượng sống; nó bỏ qua nhiễu cấp phát, không cần giới hạn container và tự nó phân biệt được rò rỉ JavaScript với rò rỉ phía native',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Option D is a real and recommended alert, and it answers a different question — "is the live set growing" — on a much longer timescale. The trend alert is what buys you a chosen restart instead of an OOM kill. Note the disk version of the same expression: <code>predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 24*3600) &lt; 0</code> would have caught the deploy that died with "no space left on device" the previous evening. <b>Suy luận theo tài liệu Prometheus, chưa chạy được</b> — no <code>predict_linear</code> query was executed for this exam.',
-            'Lựa chọn D là một cảnh báo có thật và được khuyến nghị, và nó trả lời một câu hỏi KHÁC — "tập đối tượng còn sống có đang phình không" — trên một thang thời gian dài hơn nhiều. Cảnh báo theo xu hướng mới là thứ mua cho bạn một lần khởi động lại DO BẠN CHỌN thay vì một cú bị giết vì hết bộ nhớ. Để ý bản dành cho đĩa của cùng biểu thức ấy: <code>predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 24*3600) &lt; 0</code> lẽ ra đã bắt được cái lần deploy chết với "no space left on device" từ tối hôm trước. <b>Suy luận theo tài liệu Prometheus, chưa chạy được</b> — không có truy vấn <code>predict_linear</code> nào được chạy cho đề này.',
+            'Using cAdvisor\'s matching series <code>container_memory_working_set_bytes</code> and <code>container_spec_memory_limit_bytes</code> (with <code>&gt; 0</code> to exclude unlimited containers) ensures both sides share the same label set so PromQL binary matching works; if you instead use <code>process_resident_memory_bytes</code> from the app process, you must compare against a literal byte limit or align labels with <code>on()</code>/<code>ignoring()</code>. The three properties buy you a planned restart instead of a mid-request OOM kill: hours of lead time, a threshold anchored to the actual limit, and near-zero hourly slope on a healthy GC sawtooth. Option D is a valid long-term live-set check, not a pre-OOM limit alert. The same shape works for disk space: <code>predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 24*3600) &lt; 0</code>. <b>Suy luận theo tài liệu Prometheus, chưa chạy được</b> — no <code>predict_linear</code> query was executed for this exam.',
+            'Dùng hai chuỗi cùng nguồn cAdvisor là <code>container_memory_working_set_bytes</code> và <code>container_spec_memory_limit_bytes</code> (kèm điều kiện <code>&gt; 0</code> để bỏ qua container không đặt giới hạn) bảo đảm hai vế cùng bộ nhãn để phép so sánh PromQL khớp được; nếu dùng <code>process_resident_memory_bytes</code> từ tiến trình ứng dụng thì phải so với hằng số byte hoặc ghép nhãn bằng <code>on()</code>/<code>ignoring()</code>. Ba thuộc tính ấy mua cho bạn một lần khởi động lại có chủ đích thay vì bị OOM-kill giữa chừng: báo trước nhiều giờ, ngưỡng bám vào đúng giới hạn có sẵn, và độ dốc theo giờ gần 0 trên hình răng cưa GC khoẻ mạnh. Lựa chọn D là cách theo dõi tập đối tượng sống dài hạn chứ không phải cảnh báo sắp chạm trần OOM. Hình dạng tương tự cũng dùng cho đĩa: <code>predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 24*3600) &lt; 0</code>. <b>Suy luận theo tài liệu Prometheus, chưa chạy được</b> — không có truy vấn <code>predict_linear</code> nào được chạy cho đề này.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Your alert is ' + c('error_rate > 1%') + '. It is silent on a busy afternoon and it fires at 4am. Why, and what does a correct expression add?',
-            'Cảnh báo của bạn là ' + c('error_rate > 1%') + '. Nó im lặng suốt một buổi chiều bận rộn và lại kêu lúc 4 giờ sáng. Vì sao, và một biểu thức ĐÚNG thì thêm cái gì?',
+            'Your alert is ' + c('error_rate > 1%') + '. On a busy afternoon, occasional errors stay well under 1%, yet at 4am just one or two failed requests cross 1% and wake you up. Why does a bare percentage behave this way, and what should a better expression add?',
+            'Cảnh báo của bạn là ' + c('error_rate > 1%') + '. Vào buổi chiều bận rộn, vài lỗi lác đác nằm xa dưới 1%, nhưng lúc 4 giờ sáng chỉ một hai request hỏng đã vượt 1% và đánh thức bạn. Vì sao một tỉ lệ phần trăm trần lại cư xử như vậy, và biểu thức tốt hơn cần thêm gì?',
           ),
           options: [
             B(
-              'Because the ratio is computed over a fixed 5-minute window, and at 4am fewer samples land in it, so the estimate is noisier; widening the window at low traffic — a range selector scaled by <code>$__rate_interval</code> — stabilises it without adding a second clause',
-              'Vì tỉ số được tính trên một cửa sổ 5 phút cố định, mà lúc 4 giờ sáng thì ít mẫu rơi vào đó nên ước lượng nhiễu hơn; nới cửa sổ khi lưu lượng thấp — một bộ chọn khoảng co theo <code>$__rate_interval</code> — sẽ ổn định nó mà không cần thêm mệnh đề thứ hai',
+              'Because the ratio uses a fixed 5-minute window and Prometheus collects fewer scrape samples at 4am, making the rate estimate noisy; replacing <code>[5m]</code> with Grafana\'s <code>$__rate_interval</code> stabilizes the alert rule without adding a second clause',
+              'Vì tỉ số dùng cửa sổ 5 phút cố định mà lúc 4 giờ sáng Prometheus lấy được ít mẫu hơn nên ước lượng tốc độ bị nhiễu; thay <code>[5m]</code> bằng biến <code>$__rate_interval</code> của Grafana sẽ làm ổn định luật cảnh báo mà không cần thêm mệnh đề thứ hai',
             ),
             B(
-              'Because a percentage compares errors to the traffic that happened to arrive, and overnight batch jobs count as traffic while the daytime web requests do not; excluding the job routes from both the numerator and the denominator restores the daytime sensitivity',
-              'Vì một tỉ lệ phần trăm so lỗi với lượng lưu lượng tình cờ tới, mà các việc chạy nền ban đêm được tính là lưu lượng còn các request web ban ngày thì không; loại các route của việc chạy nền khỏi cả tử số lẫn mẫu số là khôi phục được độ nhạy ban ngày',
+              'Because percentages compare errors against all incoming requests, and overnight batch jobs inflate the denominator differently from daytime web requests; excluding batch routes from both numerator and denominator stops the 4am pages',
+              'Vì tỉ lệ phần trăm so lỗi với toàn bộ request tới, mà các tác vụ chạy nền ban đêm làm lệch mẫu số so với request web ban ngày; loại các route chạy nền khỏi cả tử số lẫn mẫu số sẽ chặn được các cú gọi lúc 4 giờ sáng',
             ),
             B(
-              'Because 1% is the wrong number for this service and should be derived rather than copied: two weeks of history give you the worst NORMAL value, and one and a half times that is the threshold; the expression itself is fine and only the constant is wrong',
-              'Vì 1% là con số sai với dịch vụ này và phải được SUY RA chứ không phải chép về: hai tuần lịch sử cho bạn giá trị BÌNH THƯỜNG tệ nhất, và một phẩy năm lần con số đó là cái ngưỡng; bản thân biểu thức thì ổn và chỉ có hằng số là sai',
+              'Because 1% is simply the wrong constant for this service and should be derived from history: take the worst normal value over the past two weeks and multiply by 1.5; the bare percentage expression itself needs no structural change',
+              'Vì 1% đơn giản là hằng số sai với dịch vụ này và cần suy ra từ lịch sử: lấy giá trị bình thường tệ nhất trong hai tuần qua rồi nhân 1,5; bản thân biểu thức tỉ lệ phần trăm trần không cần thay đổi cấu trúc',
             ),
             B(
-              'Because the same percentage means opposite things at different volumes: at 500 requests per second it is 5 failures per second and serious, at 0.5 requests per second it is ONE request that failed and nothing. A correct expression requires BOTH a rate and a COUNT — the ratio above 1% AND ' + c('sum(rate(http_requests_total{code=~"5.."}[5m])) > 0.1') + ', which means at least six failures a minute. Below that the percentage is noise regardless of how large it looks',
-              'Vì cùng một tỉ lệ phần trăm mang ý nghĩa NGƯỢC NHAU ở hai mức lưu lượng: ở 500 request mỗi giây thì đó là 5 cú hỏng mỗi giây và rất nghiêm trọng, ở 0,5 request mỗi giây thì đó là MỘT request hỏng và chẳng là gì. Một biểu thức đúng đòi CẢ một tỉ lệ VÀ một SỐ ĐẾM — tỉ số trên 1% VÀ ' + c('sum(rate(http_requests_total{code=~"5.."}[5m])) > 0.1') + ', tức là ít nhất sáu cú hỏng mỗi phút. Dưới mức đó thì tỉ lệ phần trăm chỉ là nhiễu, bất kể nó trông to tới đâu',
+              'Because percentages hide traffic scale: at 500 req/s, 1% is 5 errors/s, while at 0.2 req/s over 5 minutes one failed request is 1.7%. Require BOTH the ratio and an error-rate floor like ' + c('sum(rate(http_requests_total{code=~"5.."}[5m])) > 0.1') + ' (>6/min)',
+              'Vì phần trăm che mất quy mô lưu lượng: ở 500 req/s thì 1% là 5 lỗi/giây, còn ở 0,2 req/s trong 5 phút một lỗi đã là 1,7%. Đòi CẢ tỉ lệ lẫn sàn tốc độ lỗi như ' + c('sum(rate(http_requests_total{code=~"5.."}[5m])) > 0.1') + ' (hơn 6 lỗi/phút)',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The low-traffic case is the one that does the damage, because it fires constantly at exactly the hour when nobody should be woken for one request — and a page that is wrong at 4am is how a person learns to reach for the mute button. Option C is good advice about a different failure (a copied threshold), and it does not fix this one: deriving 1% from history still leaves the expression blind to volume.',
-            'Ca lưu lượng thấp mới là ca gây hại, vì nó kêu liên tục đúng vào cái giờ mà không ai nên bị đánh thức vì một cái request — và một cú gọi SAI lúc 4 giờ sáng chính là cách một con người học được thói quen với tay tới nút tắt tiếng. Lựa chọn C là lời khuyên tốt về một kiểu hỏng KHÁC (một cái ngưỡng chép về), và nó không sửa được cái này: suy ra con số 1% từ lịch sử thì biểu thức vẫn mù trước khối lượng.',
+            'A bare percentage is blind to traffic volume: at 500 req/s over 5 minutes, a couple of random errors barely move the percentage, whereas at 0.2 req/s (60 requests in 5 minutes), a single 5xx is 1.7% and pages you at 4am. Adding an absolute rate floor with <code>AND</code> — such as <code>&gt; 0.1</code> errors/sec, which is strictly more than 6 failures per minute — suppresses low-traffic noise while still firing on genuine high-volume incidents. Option A confuses a Grafana dashboard variable (<code>$__rate_interval</code>, which does not exist in Prometheus alerting rules) with low request volume, and Option C still leaves the rule blind to traffic volume.',
+            'Một tỉ lệ phần trăm trần bị mù trước quy mô lưu lượng: ở 500 req/s trong 5 phút, vài lỗi ngẫu nhiên hầu như không làm nhúc nhích phần trăm, nhưng ở 0,2 req/s (60 request trong 5 phút), chỉ một lỗi 5xx đã là 1,7% và gọi bạn dậy lúc 4 giờ sáng. Thêm một ngưỡng sàn tuyệt đối bằng <code>AND</code> — chẳng hạn <code>&gt; 0.1</code> lỗi/giây, tức nhiều hơn 6 lỗi mỗi phút — sẽ chặn nhiễu lúc vắng khách mà vẫn kêu khi xảy ra sự cố lưu lượng lớn. Lựa chọn A nhầm biến bảng Grafana (<code>$__rate_interval</code>, không tồn tại trong luật cảnh báo Prometheus) với lưu lượng thấp, còn lựa chọn C vẫn để luật bị mù trước khối lượng request.',
           ),
         }),
 
@@ -277,56 +277,56 @@ export default {
           ),
           options: [
             B(
-              'It encodes whatever was BROKEN during those two weeks. The query is honest about what the system did, not about what it should do — so if a slow query was live for that fortnight, the "worst normal" already includes it, the threshold is set above it, and the alert will now never fire for that class of problem again. The failure is self-sealing: the worse your service was during the sampling window, the more permissive the alert you derive, and the derivation looks equally rigorous either way. Look at the graph over the same window and ask whether you would have been happy with it; if not, derive from a REQUIREMENT instead',
-              'Nó đóng gói luôn bất cứ thứ gì đang HỎNG trong hai tuần ấy. Truy vấn kia trung thực về việc hệ thống ĐÃ làm gì, chứ không phải về việc nó NÊN làm gì — nên nếu một truy vấn chậm sống suốt nửa tháng đó thì cái "bình thường tệ nhất" đã bao gồm nó, ngưỡng được đặt cao hơn nó, và cảnh báo từ nay sẽ không bao giờ kêu cho lớp vấn đề ấy nữa. Kiểu hỏng này TỰ BỊT MIỆNG: dịch vụ của bạn càng tệ trong cửa sổ lấy mẫu thì cảnh báo bạn suy ra càng dễ dãi, mà phép suy ra thì nhìn nghiêm túc như nhau ở cả hai đằng. Hãy nhìn đồ thị trên đúng cửa sổ ấy và tự hỏi bạn có hài lòng với nó không; nếu không thì hãy suy từ một YÊU CẦU',
+              'It bakes in anything already broken during those two weeks: "worst normal" absorbs a live slow query and puts the threshold above it, silencing future alerts. Check the graph first — if it is unacceptable, set the threshold from a user requirement',
+              'Nó đóng gói luôn lỗi đang tồn tại trong hai tuần đó: mức "bình thường tệ nhất" gộp cả truy vấn chậm đang chạy rồi đẩy ngưỡng lên cao hơn, làm cảnh báo im bặt về sau. Xem đồ thị trước — nếu chưa đạt thì đặt ngưỡng theo yêu cầu người dùng',
             ),
             B(
-              'It assumes the distribution is stationary, and latency is not: traffic patterns shift weekly, so a threshold derived on a fortnight that included a public holiday is biased low and will fire on the first ordinary Monday; deriving from a full quarter removes the seasonality, after which the same query can be re-run without changing the expression at all',
-              'Nó giả định phân bố là dừng, mà độ trễ thì không: khuôn lưu lượng dịch chuyển theo tuần, nên một ngưỡng suy ra từ nửa tháng có chứa một ngày lễ sẽ bị lệch xuống thấp và sẽ kêu vào ngày thứ Hai bình thường đầu tiên; suy ra từ trọn một quý là hết tính mùa vụ, sau đó vẫn truy vấn ấy chạy lại được mà không phải đổi biểu thức chút nào',
+              'It assumes latency is stationary when traffic shifts weekly, so a fortnight containing a public holiday biases the baseline low and triggers false pages on the next regular Monday; pulling a full quarter removes seasonality so the same query can run blindly afterward',
+              'Nó giả định độ trễ dừng theo thời gian trong khi lưu lượng biến đổi theo tuần, nên hai tuần có ngày lễ sẽ kéo nền xuống thấp và gây báo động giả vào thứ Hai bình thường; lấy đủ một quý sẽ khử tính mùa vụ để truy vấn chạy tự động mà không cần nhìn lại',
             ),
             B(
-              'It uses a percentile of a percentile, which is not a well-defined statistic: <code>quantile_over_time</code> over a series of <code>histogram_quantile</code> values compounds the interpolation error of both, so the number can be off by a factor that nothing reports, and the compounded error is what makes the number unusable as an alert threshold',
-              'Nó dùng một phân vị CỦA một phân vị, thứ không phải một đại lượng thống kê được định nghĩa rõ: <code>quantile_over_time</code> trên một chuỗi các giá trị <code>histogram_quantile</code> chồng sai số nội suy của cả hai, nên con số có thể lệch một hệ số mà chẳng có gì báo lại, và cái sai số chồng lên nhau ấy làm cho con số không dùng nổi làm ngưỡng cảnh báo',
+              'It takes a percentile of a percentile, which is statistically undefined: chaining <code>quantile_over_time</code> on <code>histogram_quantile</code> compounds interpolation error by an unbounded factor, making the resulting threshold completely unusable for alerting',
+              'Nó lấy phân vị của một phân vị, thứ không có định nghĩa thống kê rõ ràng: lồng <code>quantile_over_time</code> lên <code>histogram_quantile</code> làm chồng sai số nội suy theo hệ số không chặn, khiến con số thu được hoàn toàn vô dụng khi làm ngưỡng cảnh báo',
             ),
             B(
-              'It cannot see a regression that is slower than the sampling window: a service that degrades by 2% a week stays inside one and a half times the worst hour for months, so the alert never fires while the service becomes twice as slow; a rate-of-change expression is the other method, so the threshold has to be re-derived on a schedule rather than set once and left',
-              'Nó không nhìn thấy được một cú thoái lui chậm hơn cửa sổ lấy mẫu: một dịch vụ xấu đi 2% mỗi tuần sẽ nằm trong một phẩy năm lần giờ tệ nhất suốt nhiều tháng, nên cảnh báo không bao giờ kêu trong khi dịch vụ chậm đi gấp đôi; một biểu thức theo TỐC ĐỘ THAY ĐỔI mới là phương pháp kia, nên cái ngưỡng phải được suy lại theo lịch chứ không phải đặt một lần rồi để đó',
+              'It misses gradual regressions slower than the sampling window: a service degrading by 2% each week stays under 1.5× the worst hour for months while doubling its latency, so a rate-of-change rule is the other required method and every threshold must be re-derived on a schedule',
+              'Nó bỏ lọt sự chậm đi dần dần dài hơn cửa sổ lấy mẫu: dịch vụ tệ đi 2% mỗi tuần vẫn nằm dưới 1,5 lần giờ tệ nhất suốt nhiều tháng trong khi độ trễ tăng gấp đôi, nên luật theo tốc độ thay đổi mới là phương pháp kia và mọi ngưỡng phải tính lại theo lịch',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'The two methods answer different questions and the difference is worth naming out loud: "from data" means "alert me when this CHANGES", and "from users" means "alert me when this is WRONG". Use the second wherever you can state the requirement — "a note must save in under one second, or people type over the top of a save that has not landed" gives you a threshold of one second regardless of what p99 is today, and the fact that today\'s p99 is 989 ms then tells you something you needed to know.',
-            'Hai phương pháp trả lời hai câu hỏi khác nhau và khác biệt ấy đáng gọi thành lời: "suy từ dữ liệu" nghĩa là "báo tôi khi cái này ĐỔI", còn "suy từ người dùng" nghĩa là "báo tôi khi cái này SAI". Hãy dùng cái thứ hai ở bất cứ đâu bạn phát biểu được cái yêu cầu — "một ghi chú phải lưu xong dưới một giây, nếu không người ta sẽ gõ đè lên một lần lưu chưa kịp tới nơi" cho bạn một ngưỡng một giây bất kể hôm nay p99 là bao nhiêu, và việc p99 hôm nay là 989 ms khi ấy lại nói cho bạn một điều bạn cần biết.',
+            'The failure mode is self-sealing: the worse your service performed during the two-week window, the looser the threshold you derive, even though the math looks rigorous either way. The two methods answer different questions: deriving from data means "alert me when latency CHANGES", while deriving from users means "alert me when latency is UNACCEPTABLE". Use a user requirement whenever you can state one — for example, "a note must save in under one second so people do not type over an unsaved edit" gives you a 1s threshold regardless of what today\'s p99 happens to be.',
+            'Kiểu hỏng này tự bịt miệng: dịch vụ càng tệ trong cửa sổ hai tuần thì ngưỡng bạn suy ra càng lỏng, dù phép tính trông vẫn chặt chẽ như nhau. Hai phương pháp trả lời hai câu hỏi khác nhau: suy từ dữ liệu nghĩa là "báo tôi khi độ trễ ĐỔI", còn suy từ người dùng nghĩa là "báo tôi khi độ trễ KHÔNG CHẤP NHẬN ĐƯỢC". Hãy dùng yêu cầu người dùng bất cứ khi nào phát biểu được — ví dụ "lưu ghi chú phải dưới một giây để người dùng không gõ đè lên bản chưa kịp lưu" cho bạn ngay ngưỡng 1 giây bất kể p99 hiện tại là bao nhiêu.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Your error budget has been untouched for four months running: the SLO is met comfortably every month with room to spare. Your colleague calls it a success. What else could it mean?',
-            'Ngân sách lỗi của bạn không hề bị đụng tới suốt bốn tháng liền: SLO tháng nào cũng đạt thoải mái và còn dư. Đồng nghiệp của bạn gọi đó là một thành công. Nó CÒN có thể nghĩa là gì?',
+            'Assume your SLI accurately measures real user traffic (excluding health checks) and your budget tracking is healthy. Your error budget has barely been touched for four months running. Your colleague calls it an unqualified success. What else could it mean?',
+            'Giả sử SLI của bạn đo chính xác lưu lượng người dùng thật (đã loại health check) và hệ thống theo dõi ngân sách hoạt động bình thường. Ngân sách lỗi của bạn hầu như không bị đụng tới suốt bốn tháng liền. Đồng nghiệp gọi đó là thành công trọn vẹn. Nó CÒN có thể nghĩa là gì?',
           ),
           options: [
             B(
-              'That the SLI is measuring the wrong thing: an availability ratio that includes health-check traffic is dominated by requests that always succeed instantly, so the number describes your monitoring rather than your users and would look excellent through a real outage',
-              'Rằng SLI đang đo nhầm thứ: một tỉ lệ khả dụng có tính cả lưu lượng thăm dò sức khoẻ sẽ bị lấn át bởi những request luôn thành công tức thì, nên con số ấy mô tả hệ giám sát của bạn chứ không phải người dùng, và nó vẫn đẹp xuyên qua một cú sập thật',
+              'That you should switch the SLI from real user requests to synthetic health-check probes, because real traffic fluctuates too much to spend budget predictably while fixed-rate probes give a smooth, comparable availability curve',
+              'Rằng bạn nên đổi SLI từ request người dùng thật sang các lượt thăm dò health-check giả lập, vì lưu lượng thật biến động quá mạnh để tiêu ngân sách đều đặn trong khi lượt thăm dò cố định cho đường khả dụng mượt và dễ so sánh hơn',
             ),
             B(
-              'That the window is too long: a 30-day rolling window absorbs a bad day so thoroughly that a single incident never shows, so a shorter window would reveal spending that the monthly figure hides',
-              'Rằng cửa sổ quá dài: một cửa sổ trượt 30 ngày hấp thụ một ngày tồi kỹ tới mức một sự cố đơn lẻ không bao giờ lộ ra, nên một cửa sổ ngắn hơn sẽ phơi ra phần chi tiêu mà con số theo tháng đang che',
+              'That a 30-day rolling window is too long and erases bad days from the total, so a single outage gets averaged out of the monthly budget; switching to a 24-hour window would expose budget spending that a 30-day calculation hides',
+              'Rằng cửa sổ trượt 30 ngày quá dài nên làm biến mất các ngày tệ khỏi tổng số, khiến một sự cố đơn lẻ bị trung bình hoá khỏi ngân sách tháng; chuyển sang cửa sổ 24 giờ sẽ phơi bày phần tiêu hao mà phép tính 30 ngày che giấu',
             ),
             B(
-              'That the SLO is too LOOSE, or that you are being too conservative and could ship faster. An error budget you never spend is not a triumph — it is capacity you paid for and did not use. The point of a budget is to make "how much risk can we take" a NUMBER instead of an argument: with 38 of 43 minutes left you ship the risky refactor because you can afford a rollback, and with 4 left you freeze. Both of those are decisions the number makes for you, and neither is visible without it',
-              'Rằng SLO đang quá LỎNG, hoặc rằng bạn đang quá dè dặt và lẽ ra ship được nhanh hơn. Một ngân sách lỗi không bao giờ tiêu tới không phải một chiến thắng — nó là năng lực bạn đã trả tiền mà không dùng. Mục đích của một ngân sách là biến câu "chúng ta gánh được bao nhiêu rủi ro" thành một CON SỐ thay vì một cuộc tranh cãi: còn 38 trên 43 phút thì bạn ship cái tái cấu trúc mạo hiểm vì bạn kham nổi một lần quay lui, còn 4 phút thì bạn đóng băng. Cả hai đều là quyết định mà con số ấy làm hộ bạn, và không cái nào nhìn thấy được nếu thiếu nó',
+              'That the SLO is set too loose, or you are being overly conservative and could ship faster. An error budget you never spend is capacity you paid for without using — its job is to turn risk tolerance into a number',
+              'Rằng SLO đặt quá lỏng, hoặc bạn quá dè dặt và lẽ ra có thể ra tính năng nhanh hơn. Ngân sách lỗi không bao giờ đụng tới là năng lực đã trả giá mà không dùng — mục đích của nó là lượng hoá mức rủi ro chịu được',
             ),
             B(
-              'That the burn-rate alerts are misconfigured: if the two-window rule never fires then either the thresholds are above anything the service can produce, or the recording rules feeding them stopped updating and the budget graph is being drawn from stale data',
-              'Rằng các cảnh báo theo hệ số đốt bị cấu hình sai: nếu luật hai-cửa-sổ không bao giờ kêu thì hoặc là ngưỡng nằm trên mọi thứ dịch vụ có thể sinh ra, hoặc là các luật ghi nuôi chúng đã ngừng cập nhật và đồ thị ngân sách đang được vẽ từ dữ liệu cũ',
+              'That your burn-rate alerts are broken, because a properly tuned multi-window burn-rate rule is expected to fire at least once a month to verify the alerting path and confirm the error budget is actively being exercised',
+              'Rằng các cảnh báo hệ số đốt đang hỏng, vì một luật hai-cửa-sổ chỉnh đúng được kỳ vọng phải kêu ít nhất mỗi tháng một lần để kiểm chứng đường cảnh báo và xác nhận ngân sách lỗi thật sự đang được dùng tới',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'This is the case people miss, and it is the reason an SLO is a decision rather than a measurement. Note also the honest sizing for this repository: 99.9% is 43 minutes a month, and one bad deploy needing a ten-minute rollback spends nearly a quarter of that, so 99.5% (3.6 hours) is defensible for a one-VPS manual-deploy project and 99.99% (4 minutes, total, including every deploy and every Postgres restart) is decoration. An SLO you routinely miss tells you nothing when you miss it.',
-            'Đây là ca người ta hay bỏ sót, và nó là lý do một SLO là một QUYẾT ĐỊNH chứ không phải một phép đo. Cũng để ý cách chọn cỡ trung thực cho kho này: 99,9% là 43 phút mỗi tháng, và một lần deploy tồi cần quay lui mười phút đã tiêu gần một phần tư chỗ đó, nên 99,5% (3,6 giờ) là bảo vệ được với một dự án một-VPS deploy-bằng-tay, còn 99,99% (4 phút, tổng cộng, tính cả mọi lần deploy và mọi lần khởi động lại Postgres) chỉ là đồ trang trí. Một SLO mà bạn trượt đều đều thì lúc bạn trượt nó chẳng nói được gì.',
+            'When measurement bugs are ruled out, an untouched error budget is often a sign of over-caution or an overly loose target — not an automatic triumph. The point of an error budget is decision-making: with plenty of budget left you can ship riskier refactors because you can afford a rollback; when budget runs low you pause risky launches and focus on reliability. (In practice, always verify the SLI excludes health checks first, since including them is a separate common pitfall that inflates availability artificially.)',
+            'Khi đã loại trừ lỗi đo đạc, một ngân sách lỗi không bao giờ bị đụng tới thường báo hiệu sự quá dè dặt hoặc mục tiêu quá lỏng — không hẳn là chiến thắng tuyệt đối. Giá trị của ngân sách lỗi nằm ở việc ra quyết định: khi còn nhiều ngân sách bạn có thể tung bản tái cấu trúc mạo hiểm hơn vì kham nổi một lần quay lui; khi gần cạn thì tạm dừng thay đổi rủi ro để củng cố độ tin cậy. (Thực tế luôn phải kiểm chắc SLI đã loại health check trước, vì lẫn health check là cái bẫy phổ biến khác làm đẹp giả tạo số liệu khả dụng.)',
           ),
         }),
 
@@ -367,56 +367,56 @@ export default {
           ),
           options: [
             B(
-              'Panels are added faster than metrics are retired, so the ratio of panels to live series drifts; the fix is a quarterly audit that removes any panel whose query returns no data, which reliably clears about half of them, so a quarterly pass keeps the panel count from ever exceeding what one screen holds',
-              'Khung được thêm nhanh hơn tốc độ các chỉ số bị nghỉ hưu, nên tỉ lệ khung trên số chuỗi còn sống trôi dần; cách sửa là một buổi rà soát hằng quý gỡ bỏ mọi khung mà truy vấn của nó không trả về dữ liệu, và cách đó gạt được đều đặn khoảng một nửa, nên một lượt rà mỗi quý giữ cho số khung không bao giờ vượt quá cái mà một màn hình chứa được',
+              'Panels get added faster than old metrics are retired, so dead queries pile up across every row; the fix is a quarterly audit deleting any panel whose query returns no data, which reliably keeps the board within one screen',
+              'Khung được thêm nhanh hơn tốc độ loại bỏ chỉ số cũ nên các truy vấn rỗng tích tụ khắp các hàng; cách sửa là rà soát hằng quý để xoá mọi khung không trả về dữ liệu, cách đó luôn giữ bảng nằm gọn trong một màn hình',
             ),
             B(
-              'Every panel is added by someone solving a real problem and nobody ever deletes one, so it dies of CORRECT decisions, one at a time. The fix is not discipline but SCOPE: one audience, one question, and one TIME RANGE per dashboard. The time range is the test that separates them — the 3am dashboard is read at one hour, the investigation dashboard at six hours, the planning dashboard at thirty days — and a dashboard that tries to serve all three shows a 30-day view during an incident, where a four-second spike is one pixel wide and invisible',
-              'Mỗi cái khung đều do một người đang giải một vấn đề có thật thêm vào, và chẳng ai bao giờ xoá cái nào, nên nó chết vì những quyết định ĐÚNG, từng cái một. Cách sửa không phải kỷ luật mà là PHẠM VI: một khán giả, một câu hỏi, và một KHOẢNG THỜI GIAN cho mỗi bảng. Chính khoảng thời gian là phép thử tách chúng ra — bảng 3-giờ-sáng đọc ở mức một giờ, bảng điều tra ở mức sáu giờ, bảng lập kế hoạch ở mức ba mươi ngày — và một cái bảng cố phục vụ cả ba sẽ hiện ra khung nhìn 30 ngày ngay giữa một sự cố, nơi một cú vọt bốn giây rộng đúng một điểm ảnh và vô hình',
+              'Every panel solved a real issue and nobody deletes one, so it dies of reasonable decisions. Fix it with SCOPE: one audience, one question, and one time range per dashboard instead of mixing 1h, 6h, and 30d views',
+              'Mỗi khung đều từng giải một việc có thật nhưng không ai xoá bớt, nên bảng phình ra từ những quyết định hợp lý. Cách sửa là PHẠM VI: mỗi bảng một khán giả, một câu hỏi và một khung thời gian thay vì trộn 1 giờ, 6 giờ và 30 ngày',
             ),
             B(
-              'People add panels without understanding the metric behind them, so the dashboard accumulates numbers nobody can interpret; the fix is to require a written description on every panel before it can be saved, which forces the author to state what it is for, and the description then doubles as the panel title when the layout is exported',
-              'Người ta thêm khung mà không hiểu cái chỉ số đằng sau, nên bảng theo dõi tích lại những con số chẳng ai diễn giải nổi; cách sửa là bắt buộc mỗi khung phải có một mô tả bằng chữ trước khi lưu được, để buộc tác giả nói rõ nó dùng làm gì, và phần mô tả ấy khi xuất bố cục ra thì kiêm luôn vai trò tiêu đề khung',
+              'People add panels without knowing what the underlying metrics mean, filling the board with cryptic numbers; requiring a written description on every panel before saving stops clutter and doubles as the exported title',
+              'Người ta thêm khung mà không hiểu chỉ số phía sau, làm bảng đầy những con số khó hiểu; bắt buộc viết mô tả cho mỗi khung trước khi lưu sẽ chặn phình to và kiêm luôn tiêu đề khi xuất bố cục',
             ),
             B(
-              'The panels are fine and the layout is the problem: forty panels across three screens means the two you use are below the fold, so the fix is ordering — symptoms at the top, causes below — and no panel needs to be removed at all, so the same forty panels become readable without anyone having to agree on what to delete',
-              'Các khung thì ổn và bố cục mới là vấn đề: bốn mươi khung trải trên ba màn hình nghĩa là hai cái bạn hay dùng nằm dưới tầm nhìn, nên cách sửa là THỨ TỰ — triệu chứng lên trên, nguyên nhân xuống dưới — và không cần gỡ khung nào cả, nên vẫn bốn mươi khung ấy trở nên đọc được mà không ai phải thống nhất xem nên xoá cái nào',
+              'The panel count is fine and only the ordering is wrong: moving symptom panels above the fold and pushing cause panels below makes all forty panels readable without ever having to agree on deleting anything',
+              'Số lượng khung không có vấn đề mà chỉ thứ tự sắp xếp sai: đưa khung triệu chứng lên đầu màn hình và đẩy nguyên nhân xuống dưới giúp cả bốn mươi khung đều đọc được mà không cần thống nhất xoá khung nào',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'The investigation dashboard is the one with the most structure, and its layout IS the diagnostic order: row 1 symptoms (request rate, error rate by code, p50/p95/p99), row 2 this process (event-loop lag p99, RSS against the limit, major GC rate), row 3 dependencies (pool busy/idle/WAITING, db query p99, outbound by host), row 4 context (deploy annotations, uptime, log error rate). You read top to bottom and each row narrows the previous one — whether something is wrong, whether it is this process, whether it is something it waits on, whether you caused it.',
-            'Bảng điều tra là cái có cấu trúc nhất, và bố cục của nó CHÍNH LÀ thứ tự chẩn đoán: hàng 1 triệu chứng (tốc độ request, tỉ lệ lỗi theo mã, p50/p95/p99), hàng 2 chính tiến trình này (độ trễ vòng lặp p99, RSS so với giới hạn, tần suất thu gom rác lớn), hàng 3 các phụ thuộc (bể kết nối busy/idle/ĐANG CHỜ, p99 truy vấn, gọi ra ngoài theo host), hàng 4 ngữ cảnh (chú thích deploy, thời gian chạy, tỉ lệ lỗi trong log). Bạn đọc từ trên xuống và mỗi hàng thu hẹp hàng trước — có gì sai không, có phải tiến trình này không, có phải thứ nó đang chờ không, có phải bạn gây ra không.',
+            'Scope — specifically time range — is the clean test separating dashboards: a 3am triage board is read at ~1 hour, an investigation board at ~6 hours, and a capacity-planning board at ~30 days. Trying to serve all three on one board means opening a 30-day view during an incident, where each pixel spans tens of minutes and a brief 4-second spike is sub-pixel — averaged away or lost between step points. Structure the investigation dashboard in diagnostic order top-to-bottom: symptoms, this process, dependencies, and context (deploy markers, uptime, log errors).',
+            'Phạm vi — đặc biệt là khoảng thời gian — là phép thử rõ ràng để tách bảng: bảng trực 3 giờ sáng xem ở mức ~1 giờ, bảng điều tra ở mức ~6 giờ, còn bảng lập kế hoạch ở mức ~30 ngày. Cố nhồi cả ba vào một bảng khiến bạn mở khung nhìn 30 ngày giữa sự cố, nơi mỗi điểm ảnh đại diện cho hàng chục phút nên một cú vọt 4 giây nhỏ hơn nhiều so với một điểm ảnh — bị làm phẳng hoặc lọt giữa các bước lấy mẫu. Hãy xếp bảng điều tra theo thứ tự chẩn đoán từ trên xuống: triệu chứng, tiến trình này, các phụ thuộc, và ngữ cảnh (dấu deploy, uptime, lỗi log).',
           ),
         }),
 
         mcq({
           prompt: B(
-            'The 3am dashboard has four panels: is it up, error rate, p99 latency, budget remaining. It has NO graphs — just big numbers with colour thresholds. Why is that the right choice for that audience?',
+            'The 3am dashboard has four panels: is it up, error rate, p99 latency, budget remaining. It has NO graphs — just big numbers with color thresholds. Why is that the right choice for that audience?',
             'Bảng 3-giờ-sáng có bốn khung: còn sống không, tỉ lệ lỗi, độ trễ p99, ngân sách còn lại. Nó KHÔNG có đồ thị nào — chỉ là những con số to kèm ngưỡng màu. Vì sao đó là lựa chọn đúng cho khán giả ấy?',
           ),
           options: [
             B(
-              'Because a graph requires a range query, which is slower to render on a phone over a mobile connection than four instant queries; the four-panel layout is chosen for load time and the absence of graphs is a consequence of that rather than a design decision',
-              'Vì một đồ thị đòi một truy vấn theo khoảng, thứ dựng chậm hơn trên điện thoại qua kết nối di động so với bốn truy vấn tức thời; bố cục bốn khung được chọn vì thời gian tải và việc vắng đồ thị là hệ quả của điều đó chứ không phải một quyết định thiết kế',
+              'Because graphs require range queries that render too slowly over mobile connections compared to four instant queries; dropping graphs is purely a phone load-time optimization rather than a design choice for the reader',
+              'Vì đồ thị đòi truy vấn theo khoảng nên tải quá chậm trên mạng di động so với bốn truy vấn tức thời; bỏ đồ thị thuần tuý là tối ưu tốc độ mở trên điện thoại chứ không phải lựa chọn thiết kế cho người đọc',
             ),
             B(
-              'Because a graph invites you to start investigating, and the 3am dashboard exists to prevent that: it must be readable without waking up fully, so any element that rewards attention is removed on purpose and re-added on the investigation dashboard',
-              'Vì một cái đồ thị mời gọi bạn bắt đầu điều tra, mà bảng 3-giờ-sáng tồn tại để NGĂN chuyện đó: nó phải đọc được mà không cần tỉnh hẳn, nên mọi thành phần nào tưởng thưởng cho sự chú ý đều bị bỏ đi có chủ ý và được thêm lại ở bảng điều tra',
+              'Because stat panels automatically aggregate across every backend service without writing PromQL expressions, whereas time-series graphs require separate per-route queries that break whenever a new endpoint is deployed',
+              'Vì khung số liệu tự động tổng hợp trên mọi dịch vụ backend mà không cần viết biểu thức PromQL, còn đồ thị theo thời gian đòi truy vấn riêng cho từng route nên dễ hỏng mỗi khi triển khai thêm endpoint mới',
             ),
             B(
-              'Because a colour threshold can be evaluated by a machine and a graph cannot, so the four panels double as the alert definitions themselves; keeping them free of graphs is what lets one artefact serve both purposes without drifting apart',
-              'Vì một ngưỡng màu thì máy đánh giá được còn một cái đồ thị thì không, nên bốn khung ấy kiêm luôn vai trò định nghĩa cảnh báo; giữ chúng không có đồ thị chính là thứ cho phép một hiện vật phục vụ cả hai mục đích mà không trôi lệch khỏi nhau',
+              'Because color thresholds can be evaluated directly as alert rules whereas graphs cannot, so keeping those four panels graph-free lets one dashboard configuration serve as both the visual display and the alerting engine',
+              'Vì ngưỡng màu có thể được đánh giá trực tiếp làm luật cảnh báo còn đồ thị thì không, nên giữ bốn khung không có đồ thị giúp một cấu hình bảng duy nhất kiêm luôn phần hiển thị lẫn bộ máy phát cảnh báo',
             ),
             B(
-              'Because it answers exactly one question — do I need to get out of bed? — read in ten seconds, on a phone, half awake. At 3am a sparkline conveys LESS than a number and a colour, and this is the one dashboard where a red number beats an exact one. Save the graphs for the moment you have decided to actually investigate, which is a different dashboard read at a different time range',
-              'Vì nó trả lời đúng MỘT câu hỏi — tôi có cần ra khỏi giường không? — đọc trong mười giây, trên điện thoại, lúc còn nửa tỉnh nửa mê. Lúc 3 giờ sáng thì một đường sparkline truyền tải ÍT hơn một con số kèm một cái màu, và đây là cái bảng duy nhất mà một con số ĐỎ hơn hẳn một con số CHÍNH XÁC. Hãy để dành các đồ thị cho khoảnh khắc bạn đã quyết định thật sự đi điều tra, và đó là một cái bảng khác đọc ở một khoảng thời gian khác',
+              'Because it answers one question — "do I get out of bed?" — in ten seconds on a phone while half awake. A big colored number gives an instant verdict; save graphs for the investigation board',
+              'Vì nó trả lời đúng một câu hỏi — "có cần dậy ngay không?" — trong mười giây trên điện thoại lúc nửa tỉnh. Con số to có màu cho kết luận ngay; đồ thị để dành cho bảng điều tra',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The test that separates the three dashboards is what time range each is read at. A panel that is useful at all three ranges is rare, and the whole reason to split them is that the same graph cannot serve a ten-second glance and a thirty-day trend. Note that "budget remaining" is on the 3am board deliberately: it converts "is this bad" into "how much of the month does this cost", which is the question that decides whether to act now or in the morning.',
-            'Phép thử tách ba cái bảng ra là mỗi cái được đọc ở KHOẢNG THỜI GIAN nào. Một cái khung hữu ích ở cả ba khoảng thì hiếm, và toàn bộ lý do phải tách chúng ra là vì cùng một cái đồ thị không thể phục vụ được cả một cái liếc mười giây lẫn một xu hướng ba mươi ngày. Để ý rằng "ngân sách còn lại" nằm trên bảng 3-giờ-sáng là có chủ ý: nó biến câu "cái này có tệ không" thành câu "cái này tốn bao nhiêu phần của tháng", và đó mới là câu hỏi quyết định nên hành động ngay hay đợi tới sáng.',
+            'At 3am a sparkline conveys less than a single color-coded number: this is the one dashboard where a red status beats exact historical curves. Once you decide to get up and investigate, you switch to the investigation dashboard at a wider time range. Putting "budget remaining" on the 3am board is deliberate too — it turns "is something wrong?" into "how much of this month\'s budget is this burning right now?", which tells you whether to act immediately or wait until morning.',
+            'Lúc 3 giờ sáng, một đường đồ thị nhỏ truyền tải ít hơn một con số có mã màu: đây là bảng duy nhất mà trạng thái đỏ ăn đứt đường cong chi tiết. Khi đã quyết định thức dậy điều tra, bạn chuyển sang bảng điều tra ở khoảng thời gian rộng hơn. Đặt "ngân sách còn lại" lên bảng 3 giờ sáng cũng là có chủ ý — nó đổi câu hỏi "có gì sai không?" thành "lỗi này đang đốt bao nhiêu phần ngân sách tháng?", giúp bạn quyết định xử lý ngay hay đợi tới sáng.',
           ),
         }),
 
@@ -427,20 +427,20 @@ export default {
           ),
           options: [
             B(
-              'When you reason about the series as a SHAPE rather than as a magnitude — latency during an incident, where what matters is whether the curve is climbing, spiking or flat. For anything you reason about as a magnitude — error rates, percentages, counts — set an explicit minimum of zero, because otherwise the panel makes whatever variation exists fill the whole frame, and there is always some variation',
-              'Khi bạn suy nghĩ về chuỗi ấy như một HÌNH DẠNG chứ không phải như một độ lớn — độ trễ trong lúc có sự cố, khi thứ đáng kể là đường cong đang leo lên, đang vọt hay đang phẳng. Còn với bất cứ thứ gì bạn suy nghĩ như một ĐỘ LỚN — tỉ lệ lỗi, phần trăm, số đếm — hãy đặt cận dưới tường minh bằng 0, vì nếu không thì cái khung sẽ làm cho phần dao động dù nhỏ tới đâu cũng lấp đầy cả khuôn hình, mà dao động thì lúc nào cũng có',
+              'When you read the series as a SHAPE (like latency during an incident, where climbing, spiking, or staying flat matters). For magnitudes like error rates, percentages, or counts, pin the minimum to zero so noise stays small',
+              'Khi bạn đọc chuỗi theo HÌNH DẠNG (như độ trễ trong sự cố, nơi cần thấy rõ leo dốc, vọt đỉnh hay đi ngang). Với các độ lớn như tỉ lệ lỗi, phần trăm hay số đếm, hãy ghim cận dưới bằng 0 để nhiễu nhỏ không phóng đại',
             ),
             B(
-              'When the series has a known upper bound, because the axis can then be pinned to that bound and auto-scale becomes equivalent to a fixed axis; for unbounded series the automatic behaviour is the only one that keeps the line on screen',
-              'Khi chuỗi ấy có một cận trên đã biết, vì khi đó trục có thể ghim vào cận ấy và tự-co-trục trở thành tương đương với một trục cố định; còn với các chuỗi không có chặn thì hành vi tự động là cái duy nhất giữ được đường vẽ trong màn hình',
+              'When the series has a known upper bound like 100%, because Grafana pins the ceiling automatically and auto-scale behaves identically to a fixed axis; for unbounded metrics, auto-scale is mainly needed to keep lines from clipping off screen',
+              'Khi chuỗi có cận trên biết trước như 100%, vì Grafana tự ghim trần nên tự-co-trục hoạt động y hệt một trục cố định; còn với chỉ số không có cận trên, tự-co-trục chủ yếu chỉ cần để đường vẽ không bị cắt cụt khỏi màn hình',
             ),
             B(
-              'When the panel is on the 3am dashboard, where exaggerating small variation is a feature rather than a bug: a half-awake reader needs the change to be visible, and the exact magnitude is available from the alert that woke them',
-              'Khi cái khung nằm trên bảng 3-giờ-sáng, nơi phóng đại dao động nhỏ là một TÍNH NĂNG chứ không phải một lỗi: một người đọc nửa tỉnh cần thấy được sự thay đổi, còn độ lớn chính xác thì đã có sẵn trong cái cảnh báo đánh thức họ',
+              'When the panel sits on the 3am triage dashboard, where stretching tiny fluctuations across the full y-axis is a helpful feature that wakes up a tired responder, while the exact magnitude can always be checked in the alert text',
+              'Khi khung nằm trên bảng trực 3 giờ sáng, nơi kéo giãn những dao động nhỏ kín cả trục y là tính năng hữu ích giúp người trực đang buồn ngủ chú ý ngay, còn độ lớn chính xác có thể xem lại trong nội dung cảnh báo',
             ),
             B(
-              'Never on a shared dashboard: auto-scale is a per-viewer convenience because the range depends on what happens to be in view, so two people looking at the same panel at slightly different times reason from two different pictures and reach two different conclusions',
-              'Không bao giờ trên một bảng dùng chung: tự-co-trục là một tiện lợi cho từng người xem vì cái tầm ấy phụ thuộc vào thứ tình cờ đang nằm trong khung nhìn, nên hai người nhìn cùng một khung ở hai thời điểm hơi lệch nhau sẽ suy luận từ hai bức tranh khác nhau và đi tới hai kết luận khác nhau',
+              'Never on any shared dashboard, because auto-scale changes the axis bounds based on the current time window, guaranteeing that two engineers opening the same panel minutes apart will misread the chart and draw conflicting conclusions',
+              'Không bao giờ trên bất kỳ bảng dùng chung nào, vì tự-co-trục đổi biên trục theo khung thời gian đang xem, chắc chắn khiến hai kỹ sư mở cùng một khung cách nhau vài phút sẽ đọc sai đồ thị và rút ra hai kết luận trái ngược',
             ),
           ],
           correct: 0,
@@ -452,91 +452,91 @@ export default {
 
         mcq({
           prompt: B(
-            'A panel shows a line that only ever rises — a smooth, beautiful upward curve that never comes back down. What is it, and what is the tell?',
-            'Một cái khung hiện ra một đường chỉ đi lên — một đường cong mượt, đẹp, đi lên và không bao giờ quay xuống. Nó là gì, và dấu hiệu nhận ra là gì?',
+            'A request-traffic panel shows a line that only climbs between process restarts — a smooth upward curve that never dips even when traffic slows down. What is it, and what is the tell?',
+            'Một khung lưu lượng request hiện ra đường chỉ đi lên giữa các lần khởi động lại tiến trình — một đường cong mượt hướng lên mà không hề hạ xuống ngay cả khi lưu lượng giảm. Nó là gì, và dấu hiệu nhận ra là gì?',
           ),
           options: [
             B(
-              'A gauge with a stale <code>collect()</code> callback: the value was written once and never refreshed, so Prometheus carries the last sample forward and the line rises only because the axis is cumulative time; the tell is that <code>up</code> is 1 while the series has a single sample',
-              'Một gauge có callback <code>collect()</code> đã ôi: giá trị chỉ được ghi một lần rồi không bao giờ làm mới, nên Prometheus kéo mẫu cuối cùng đi tiếp và đường ấy đi lên chỉ vì trục là thời gian tích luỹ; dấu hiệu là <code>up</code> bằng 1 trong khi chuỗi chỉ có đúng một mẫu',
+              'A gauge with a stale <code>collect()</code> callback: the value was written once and never refreshed, so Prometheus carries the last sample forward and the line climbs only because the panel plots cumulative time; the tell is <code>up == 1</code> with a single sample',
+              'Một gauge có callback <code>collect()</code> bị kẹt: giá trị chỉ ghi một lần rồi không làm mới, nên Prometheus kéo tiếp mẫu cuối và đường đi lên chỉ vì khung vẽ thời gian tích luỹ; dấu hiệu là <code>up == 1</code> trong khi chỉ có một mẫu',
             ),
             B(
-              'A histogram\'s <code>_sum</code> series plotted directly, which is the most common version of this mistake because <code>_sum</code> looks like a duration and is actually an accumulator; the tell is that the units on the axis are seconds and the value is in the thousands',
-              'Chuỗi <code>_sum</code> của một histogram được vẽ thẳng, phiên bản thường gặp nhất của lỗi này vì <code>_sum</code> TRÔNG như một thời lượng mà thực chất là một bộ tích luỹ; dấu hiệu là đơn vị trên trục là giây còn giá trị thì lên tới hàng nghìn',
+              'A histogram\'s <code>_sum</code> series plotted directly, which is the only metric type that looks like a duration while acting as an accumulator; the tell is that the y-axis unit is seconds and values climb into the thousands',
+              'Chuỗi <code>_sum</code> của một histogram được vẽ thẳng, loại chỉ số duy nhất trông như thời lượng nhưng lại là bộ tích luỹ; dấu hiệu là đơn vị trục y tính bằng giây còn giá trị tăng lên tới hàng nghìn',
             ),
             B(
-              'A COUNTER drawn raw. It only ever goes up by definition, so the graph shows the same monotonic line whether traffic doubled or halved — the SLOPE is the information, and your eye is bad at slopes. The tell is exactly that: any graph that never comes back down is a counter someone forgot to wrap in <code>rate()</code>',
-              'Một COUNTER vẽ thô. Theo định nghĩa nó chỉ đi lên, nên đồ thị hiện ra vẫn đúng cái đường đơn điệu ấy dù lưu lượng tăng gấp đôi hay giảm một nửa — ĐỘ DỐC mới là thông tin, mà mắt người thì đọc độ dốc rất tệ. Dấu hiệu chính là như vậy: bất kỳ đồ thị nào không bao giờ quay xuống đều là một counter mà ai đó quên bọc trong <code>rate()</code>',
+              'A raw COUNTER plotted without <code>rate()</code>. Between restarts it only increases, so when traffic halves the curve still climbs with a flatter slope — a traffic line that only rises and resets on restarts is the tell',
+              'Một COUNTER vẽ thô thiếu <code>rate()</code>. Giữa các lần khởi động lại nó chỉ tăng, nên khi lưu lượng giảm một nửa đường vẫn leo với độ dốc thoải hơn — đường chỉ đi lên và chỉ về 0 lúc restart là dấu hiệu rõ nhất',
             ),
             B(
-              'An <code>increase()</code> over a range longer than the panel\'s time window, which accumulates across the whole selected period rather than per step; the tell is that zooming out makes the final value larger while the shape stays identical',
-              'Một phép <code>increase()</code> trên một khoảng dài hơn cửa sổ thời gian của khung, thứ tích luỹ trên cả quãng đã chọn thay vì theo từng bước; dấu hiệu là thu nhỏ khung nhìn thì giá trị cuối lớn hơn trong khi hình dạng vẫn y hệt',
+              'An <code>increase()</code> query whose range exceeds the panel time window, causing it to accumulate across the full dashboard span instead of per step; the tell is that zooming out raises the final number while leaving the curve shape identical',
+              'Một phép <code>increase()</code> có khoảng dài hơn cửa sổ thời gian của khung, khiến nó tích luỹ trên cả quãng đang xem thay vì theo từng bước; dấu hiệu là thu nhỏ khung nhìn thì giá trị cuối tăng lên trong khi hình dạng đường cong giữ nguyên',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'A counter\'s raw value means nothing on its own — it is "since this process started", and it resets when the process does. You never read a counter; you read its rate, and <code>rate()</code> knows that a decrease means a restart and handles it. That is why "counters only go up" is a rule rather than a suggestion: break it with a <code>dec()</code> and <code>rate()</code> reads your decrement as a restart and adds the pre-reset value back, growing spikes on your graph that never happened.',
-            'Giá trị thô của một counter tự nó chẳng nghĩa gì — nó là "kể từ lúc tiến trình này khởi động", và nó về 0 khi tiến trình khởi động lại. Bạn không bao giờ ĐỌC một counter; bạn đọc TỐC ĐỘ của nó, và <code>rate()</code> biết rằng một lần giảm nghĩa là một lần khởi động lại và xử lý được chuyện đó. Đó là lý do "counter chỉ đi lên" là một LUẬT chứ không phải một gợi ý: phá nó bằng một lời gọi <code>dec()</code> thì <code>rate()</code> đọc phép giảm của bạn thành một lần khởi động lại rồi cộng ngược giá trị trước đó vào, mọc lên trên đồ thị của bạn những cái đỉnh chưa từng xảy ra.',
+            'A counter\'s raw value only counts "since this process started" and resets to 0 on restart — it is not the only metric that can climb (unbounded disk or memory leaks climb too), which is why the reset-to-zero pattern on a traffic panel is the classic tell. You rarely read a raw counter; you wrap it in <code>rate()</code> (or <code>increase()</code>), which tracks the slope and handles counter resets automatically. That is also why counters must never be decremented: calling <code>dec()</code> makes <code>rate()</code> mistake the drop for a process restart and add the pre-drop value back, creating fake spikes.',
+            'Giá trị thô của counter chỉ đếm "từ lúc tiến trình khởi động" và về 0 khi khởi động lại — nó không phải loại đường duy nhất có thể đi lên (đĩa đầy dần hay rò bộ nhớ cũng đi lên), nên đường chỉ leo lên rồi rơi về 0 khi restart trên khung lưu lượng mới là dấu hiệu kinh điển. Ta hầu như không đọc counter thô mà bọc trong <code>rate()</code> (hoặc <code>increase()</code>) để lấy độ dốc và tự xử lý các lần về 0 khi restart. Đó cũng là lý do counter không bao giờ được giảm: gọi <code>dec()</code> khiến <code>rate()</code> tưởng là khởi động lại và cộng bù giá trị cũ, tạo ra đỉnh giả.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'The request-rate panel has a gap: the line stops, then resumes several minutes later. Which panel do you check first, and what do its two possible readings mean?',
-            'Khung tốc độ request có một chỗ thủng: đường vẽ dừng lại rồi vài phút sau tiếp tục. Bạn kiểm khung nào trước, và hai cách đọc có thể của nó nghĩa là gì?',
+            'The request-rate panel has a gap: the line stops, then resumes several minutes later. Which series do you check first, and how do you interpret its readings?',
+            'Khung tốc độ request có một chỗ thủng: đường vẽ dừng lại rồi vài phút sau tiếp tục. Bạn kiểm chuỗi nào trước, và đọc các trạng thái của nó ra sao?',
           ),
           options: [
             B(
-              'The deploy annotations, because a gap that lines up with a deploy is a container restart before the first scrape and needs no further investigation; a gap with no annotation is the one worth chasing, and that check is one glance',
-              'Các chú thích deploy, vì một chỗ thủng trùng với một lần deploy là một lần container khởi động lại trước lượt lấy mẫu đầu và không cần điều tra thêm; một chỗ thủng KHÔNG có chú thích mới là cái đáng đuổi theo, và phép kiểm ấy chỉ tốn một cái liếc',
+              'The deploy annotations, because any gap aligned with a deploy marker is automatically a benign container restart before the first scrape and needs no further check; only an unannotated gap can indicate a real scraping or availability failure',
+              'Các chú thích deploy, vì mọi chỗ thủng trùng với dấu deploy mặc nhiên là một lần container khởi động lại vô hại trước lượt lấy mẫu đầu và không cần kiểm thêm; chỉ chỗ thủng không có chú thích mới báo lỗi lấy mẫu hoặc mất khả dụng thật',
             ),
             B(
-              '<code>up{job="backend"}</code>. A gap far more often means you stopped RECEIVING data than that traffic stopped: a scrape timeout puts a gap in EVERY metric including the healthy ones, a container restart leaves one before its first scrape, and Prometheus itself may have been down. <code>up = 0</code> means the gap is YOURS; <code>up = 1</code> with a flat zero means traffic really stopped. It is the panel that tells you whether to trust the other fourteen',
-              '<code>up{job="backend"}</code>. Một chỗ thủng thường có nghĩa là bạn ngừng NHẬN dữ liệu hơn là lưu lượng ngừng chảy: một lượt lấy mẫu hết giờ để lại một chỗ thủng trên MỌI chỉ số, kể cả những cái đang khoẻ, một lần container khởi động lại để lại một chỗ thủng trước lượt lấy mẫu đầu của nó, và bản thân Prometheus cũng có thể đã chết. <code>up = 0</code> nghĩa là chỗ thủng ấy là CỦA BẠN; <code>up = 1</code> kèm một đường phẳng bằng 0 nghĩa là lưu lượng ngừng thật. Nó là cái khung nói cho bạn biết có nên tin mười bốn khung kia hay không',
+              '<code>up{job="backend"}</code>. <code>up = 1</code> with a flat zero means scrapes worked and traffic stopped; <code>up = 0</code> means the scrape failed (target down or timed out); a gap in <code>up</code> means Prometheus itself stopped',
+              '<code>up{job="backend"}</code>. <code>up = 1</code> kèm đường 0 nghĩa là lấy mẫu ổn và lưu lượng ngừng thật; <code>up = 0</code> nghĩa là lấy mẫu trượt (mục tiêu sập hoặc hết giờ); chính <code>up</code> thủng nghĩa là Prometheus đã dừng',
             ),
             B(
-              'The error-rate panel, because a genuine traffic stop and a scrape failure differ in exactly one way — the first is preceded by a spike in errors and the second is not; reading the two panels together is what disambiguates them',
-              'Khung tỉ lệ lỗi, vì một lần lưu lượng ngừng thật và một lần lấy mẫu hỏng khác nhau đúng ở một chỗ — cái thứ nhất có một cú vọt lỗi ngay trước, cái thứ hai thì không; đọc hai khung cùng nhau là phân biệt được',
+              'The error-rate panel, because a genuine traffic stop and a scrape failure differ in one reliable way — real traffic drops are always preceded by a 5xx spike while scrape failures happen silently without any prior error bump',
+              'Khung tỉ lệ lỗi, vì lưu lượng ngừng thật và lỗi lấy mẫu khác nhau ở một dấu hiệu chắc chắn — lưu lượng ngừng thật luôn có cú vọt 5xx ngay trước đó, còn lỗi lấy mẫu xảy ra im lặng mà không có đỉnh lỗi nào trước đấy',
             ),
             B(
-              'Nothing: a gap in a rate panel is always an artefact of the range selector being shorter than the scrape interval, so the fix is to use <code>$__rate_interval</code> and the gap disappears without telling you anything about the service',
-              'Chẳng cần kiểm gì: một chỗ thủng trên khung tốc độ luôn là hiện vật của việc bộ chọn khoảng ngắn hơn chu kỳ lấy mẫu, nên cách sửa là dùng <code>$__rate_interval</code> và chỗ thủng biến mất mà chẳng nói cho bạn điều gì về dịch vụ',
+              'Nothing else is needed: a gap on a rate panel is always caused by a range selector shorter than the scrape interval, so replacing the fixed range with <code>$__rate_interval</code> closes the gap and proves the service stayed healthy',
+              'Không cần kiểm thêm gì: chỗ thủng trên khung tốc độ luôn do bộ chọn khoảng ngắn hơn chu kỳ lấy mẫu, nên thay khoảng cố định bằng <code>$__rate_interval</code> sẽ lấp kín chỗ thủng và chứng minh dịch vụ vẫn khoẻ mạnh',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'The reason this one is worth a dedicated panel is that a gap looks exactly like the most alarming thing on the board — traffic went to zero — while usually meaning something much more boring and entirely about your monitoring. Getting that backwards during an incident sends you to investigate an outage that is not happening. <b>Suy luận theo tài liệu Prometheus và Grafana, chưa dựng lại</b> — the <code>up</code> series is generated by Prometheus itself, which is what makes it available even when the target is not.',
-            'Lý do cái này đáng dành hẳn một khung là vì một chỗ thủng trông y hệt thứ đáng báo động nhất trên cả cái bảng — lưu lượng về 0 — trong khi nó thường mang nghĩa buồn tẻ hơn nhiều và hoàn toàn nói về hệ giám sát của bạn. Đọc ngược chuyện đó trong lúc có sự cố sẽ đẩy bạn đi điều tra một cú sập không hề xảy ra. <b>Suy luận theo tài liệu Prometheus và Grafana, chưa dựng lại</b> — chuỗi <code>up</code> do chính Prometheus sinh ra, và đó là điều làm cho nó vẫn có mặt ngay cả khi mục tiêu thì không.',
+            'A missing line looks alarming — as if traffic vanished — yet often means you stopped collecting data rather than users stopping. Checking <code>up</code> first separates three distinct cases: <code>up = 1</code> (scrapes worked, so a flat zero really means zero requests), <code>up = 0</code> (Prometheus ran, but scraping failed — either a network/timeout issue or the backend actually crashed), and a gap in <code>up</code> itself (Prometheus itself was down or stalled, so no samples were written at all). That tells you whether to trust the rest of your dashboard before chasing a phantom outage. <b>Suy luận theo tài liệu Prometheus và Grafana, chưa dựng lại</b> — the <code>up</code> series is generated by Prometheus itself on each scrape attempt.',
+            'Một đường vẽ đứt quãng trông rất đáng lo — như thể lưu lượng biến mất — nhưng thường lại có nghĩa bạn ngừng thu thập dữ liệu chứ không phải người dùng biến mất. Kiểm tra <code>up</code> trước tách rõ ba tình huống: <code>up = 1</code> (lấy mẫu ổn, nên đường bằng 0 nghĩa là thật sự không có request), <code>up = 0</code> (Prometheus vẫn chạy nhưng lấy mẫu trượt — do mạng/hết giờ hoặc chính backend đã sập), và chính <code>up</code> cũng bị thủng (bản thân Prometheus đã dừng hoặc treo nên không ghi mẫu nào). Nhờ vậy bạn biết có nên tin phần còn lại của bảng theo dõi hay không trước khi đuổi theo một sự cố ảo. <b>Suy luận theo tài liệu Prometheus và Grafana, chưa dựng lại</b> — chuỗi <code>up</code> do chính Prometheus sinh ra ở mỗi lượt lấy mẫu.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A latency panel draws the p99 line correctly and shows a single number underneath it from the legend calculation. The default legend calculation is Mean. What is wrong, and what should it be set to?',
-            'Một khung độ trễ vẽ đúng đường p99 và hiện một con số duy nhất bên dưới, lấy từ phép tính chú giải. Phép tính chú giải mặc định là Mean (trung bình). Sai ở đâu, và nên đặt nó thành gì?',
+            'A latency panel draws the p99 line correctly and is configured to show a single summary number underneath using the Mean legend calculation. What is wrong with that setting, and what should you use instead?',
+            'Một khung độ trễ vẽ đúng đường p99 và đang được cấu hình hiện một con số tóm tắt bên dưới bằng phép tính chú giải Mean (trung bình). Thiết lập đó sai ở đâu, và nên dùng gì thay thế?',
           ),
           options: [
             B(
-              'The mean of a p99 series is a valid summary of the panel\'s own window, so nothing is wrong statistically; the setting to change is the DECIMAL PLACES, because a latency figure rendered to six digits reads as precision the histogram does not have',
-              'Trung bình của một chuỗi p99 là một tóm tắt hợp lệ cho cửa sổ của chính cái khung ấy, nên về mặt thống kê chẳng có gì sai; thứ cần đổi là SỐ CHỮ SỐ THẬP PHÂN, vì một con số độ trễ hiện tới sáu chữ số đọc ra thành một độ chính xác mà histogram không hề có',
+              'The mean of a p99 series is a valid summary of the panel window, so nothing is wrong mathematically; what needs changing is the decimal places setting, because showing six digits implies precision the histogram does not have',
+              'Trung bình của một chuỗi p99 là con số tóm tắt hợp lệ cho cửa sổ của khung nên không sai về toán học; thứ cần đổi là số chữ số thập phân, vì hiển thị sáu chữ số tạo cảm giác chính xác mà histogram không có',
             ),
             B(
-              'The mean is computed across all series in the panel rather than along the time axis, so with p50, p95 and p99 all drawn it silently averages three different percentiles together; splitting them into three panels is the fix',
-              'Phép trung bình được tính trên TẤT CẢ các chuỗi trong khung chứ không phải dọc theo trục thời gian, nên khi vẽ cả p50, p95 và p99 thì nó âm thầm lấy trung bình của ba phân vị khác nhau; tách chúng ra ba khung là cách sửa',
+              'Mean computes across all series on the panel rather than along the time axis, so plotting p50, p95, and p99 together silently averages three different percentiles into one figure; splitting them into three separate panels fixes it',
+              'Mean tính gộp trên mọi chuỗi trong khung chứ không tính dọc theo trục thời gian, nên vẽ chung p50, p95 và p99 sẽ âm thầm lấy trung bình ba phân vị khác nhau thành một số; tách chúng ra ba khung riêng sẽ sửa được',
             ),
             B(
-              'The mean discards the units, because a legend calculation is applied to the raw sample values before the panel\'s unit formatting; the number under a seconds-based latency line is therefore a bare float and should be set to Last, which preserves formatting',
-              'Phép trung bình làm mất đơn vị, vì một phép tính chú giải được áp lên các giá trị mẫu THÔ trước khi khung định dạng đơn vị; nên con số dưới một đường độ trễ tính bằng giây là một số thực trần trụi và nên đặt thành Last để giữ được định dạng',
+              'Mean strips the panel units because legend calculations run on raw samples before unit formatting; the headline number under a seconds-based latency line therefore renders as a bare float, so switching to Last restores units',
+              'Mean làm mất đơn vị của khung vì phép tính chú giải chạy trên mẫu thô trước bước định dạng đơn vị; con số dưới đường độ trễ tính bằng giây vì thế hiện thành số thực trần trụi, nên đổi sang Last mới khôi phục được đơn vị',
             ),
             B(
-              'The LINE is honest and the NUMBER under it is not, and people read the number. An average of a percentile series is the same mistake as the average this course started with — measured at 39.5 ms against a p50 of 15.2 and a p99 of 989, a number that described nobody. Set legend calculations to Max and Last on any latency or error panel: if a single number must appear, it should be the WORST one in view, because that is the number a reader will act on',
-              'ĐƯỜNG VẼ thì trung thực còn CON SỐ bên dưới thì không, mà người ta lại đọc con số. Lấy trung bình của một chuỗi phân vị chính là cái sai lầm mà khoá học này mở đầu bằng nó — đo được 39,5 ms trong khi p50 là 15,2 và p99 là 989, một con số chẳng mô tả được ai. Hãy đặt phép tính chú giải thành Max và Last trên mọi khung độ trễ hay tỉ lệ lỗi: nếu buộc phải hiện một con số duy nhất thì nó phải là con số TỆ NHẤT trong tầm nhìn, vì đó mới là con số mà người đọc sẽ hành động theo',
+              'The line is accurate, but Mean averages a percentile over time and hides sharp p99 spikes behind a calm summary number. Set legend calculations to Max and Last so peaks and current latency stay clear',
+              'Đường vẽ đúng nhưng Mean lại lấy trung bình phân vị theo thời gian, giấu các cú vọt p99 sau con số tóm tắt êm ả. Hãy đặt chú giải là Max và Last để đỉnh tệ nhất và độ trễ hiện tại luôn rõ',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'This is the subtlest of the family because both halves of the panel are drawn from the same correct series and only one of them lies. It is also the version of the averaging problem that survives after you have fixed the more famous one — computing the quantile last so that zooming out does not shrink an incident — because the legend is a separate setting that nobody thinks to change. <b>Suy luận theo tài liệu Grafana, chưa dựng.</b>',
-            'Đây là cái tinh vi nhất trong cả họ, vì cả hai nửa của cái khung đều vẽ ra từ cùng một chuỗi ĐÚNG và chỉ một nửa nói dối. Nó cũng là phiên bản của vấn đề lấy-trung-bình còn sống sót sau khi bạn đã sửa cái nổi tiếng hơn — tính phân vị SAU CÙNG để thu nhỏ khung nhìn không làm co lại một sự cố — vì phần chú giải là một thiết lập riêng mà chẳng ai nghĩ tới việc đổi. <b>Suy luận theo tài liệu Grafana, chưa dựng.</b>',
+            'Grafana time-series panels do not turn legend calculations on by default, and when someone enables Mean on a p99 line, both halves of the panel come from the same series yet only one tells the truth: a brief severe spike gets diluted across hours of calm traffic into a harmless-looking average. Setting legend calculations to Max and Last (not Null) surfaces the worst spike in view alongside the current state. <b>Suy luận theo tài liệu Grafana, chưa dựng.</b>',
+            'Khung Time series của Grafana mặc định không bật phép tính chú giải nào, và khi có người bật Mean cho đường p99 thì cả hai nửa khung dùng chung một chuỗi nhưng chỉ một nửa nói thật: một cú vọt nghiêm trọng ngắn bị pha loãng qua nhiều giờ bình yên thành con số trung bình trông vô hại. Đặt phép tính chú giải là Max và Last (not Null) giúp hiện rõ đỉnh tệ nhất trong khung nhìn cùng trạng thái hiện tại. <b>Suy luận theo tài liệu Grafana, chưa dựng.</b>',
           ),
         }),
 
@@ -547,20 +547,20 @@ export default {
           ),
           options: [
             B(
-              'Build the ids in the log lines FIRST — one line in <code>emit()</code> — because every other jump becomes possible after that even if you do it by copy-paste, and nothing else works without it',
-              'Hãy dựng phần id trong các dòng log TRƯỚC TIÊN — một dòng trong <code>emit()</code> — vì sau đó mọi bước nhảy khác đều KHẢ THI kể cả khi bạn làm bằng cách chép-dán, và không có nó thì chẳng thứ nào chạy',
+              'Add trace or request IDs to log lines FIRST in your shared logger, because every downstream jump becomes possible right away — even by copy-paste — and nothing else in the chain works without it',
+              'Thêm trace ID hoặc request ID vào các dòng log TRƯỚC TIÊN ngay trong lớp logger dùng chung, vì sau đó mọi bước nhảy đều làm được ngay — kể cả bằng chép-dán — và không có nó thì cả chuỗi phía sau đều đứt',
             ),
             B(
-              'Build exemplars first, because they save the most clicks and everything downstream of a trace is reachable from the trace view; the ids then only formalise a path the exemplar already opens',
-              'Hãy dựng exemplar trước, vì chúng tiết kiệm được nhiều cú bấm nhất và mọi thứ phía sau một trace đều với tới được từ giao diện trace; phần id sau đó chỉ chính thức hoá một con đường mà exemplar vốn đã mở ra',
+              'Build exemplars first, because they save the most clicks and everything downstream of a trace is reachable from the trace view; log IDs then only formalize a path the exemplar already opens',
+              'Hãy dựng exemplar trước, vì chúng tiết kiệm nhiều cú bấm nhất và mọi thứ phía sau một trace đều với tới được từ giao diện trace; phần ID trong log sau đó chỉ chính thức hoá con đường mà exemplar vốn đã mở ra',
             ),
             B(
-              'Most projects build exemplars first because it is the impressive one, and never do the ids — which is why theirs open traces whose logs cannot be found',
-              'Phần lớn dự án dựng exemplar trước vì đó là cái gây ấn tượng, rồi không bao giờ làm phần id — và đó là lý do exemplar của họ mở ra những cái trace mà không tìm được log nào',
+              'Building exemplars before putting IDs into logs is a common trap: latency points jump neatly into a trace, yet you still cannot query the matching log lines for that request',
+              'Dựng exemplar trước khi đưa ID vào log là cái bẫy hay gặp: điểm trên đồ thị độ trễ nhảy mượt vào trace, nhưng bạn vẫn không có cách nào truy vấn ra các dòng log tương ứng của request đó',
             ),
             B(
-              'Order does not matter because each link is independent; what matters is that all four exist before the next incident, since a partially wired chain is what produces the plausible wrong data described in the chapter',
-              'Thứ tự không quan trọng vì mỗi đường liên kết là độc lập; thứ quan trọng là cả bốn phải tồn tại trước sự cố tiếp theo, vì một chuỗi nối dở dang mới là thứ sinh ra loại dữ liệu SAI MÀ HỢP LÝ được mô tả trong chương',
+              'Order does not matter because each link is independent; what matters is that all four exist before the next incident, since a partially wired chain produces invalid data across every tool',
+              'Thứ tự không quan trọng vì mỗi đường liên kết là độc lập; thứ quan trọng là cả bốn phải tồn tại trước sự cố tiếp theo, vì một chuỗi nối dở dang sẽ sinh ra dữ liệu sai trên mọi công cụ',
             ),
           ],
           correct: [0, 2],
@@ -577,25 +577,25 @@ export default {
           ),
           options: [
             B(
-              'Because a change made before you understand the failure makes the failure HARDER to understand: after an untested rollback you can no longer tell whether the current state is the original problem or something the rollback caused. Read first — the precise start time is worth more than any action taken in minute one, because it converts "what is wrong" into "what happened at 14:03"',
-              'Vì một thay đổi thực hiện TRƯỚC khi bạn hiểu cú hỏng sẽ làm cú hỏng ấy KHÓ HIỂU HƠN: sau một lần quay lui chưa được kiểm chứng, bạn không còn phân biệt được trạng thái hiện tại là vấn đề ban đầu hay là thứ do chính lần quay lui gây ra. Hãy ĐỌC trước — thời điểm bắt đầu chính xác đáng giá hơn mọi hành động ở phút thứ nhất, vì nó biến câu "cái gì đang sai" thành câu "lúc 14:03 đã xảy ra chuyện gì"',
+              'Because changing things before understanding the failure muddies the evidence: after an untested rollback you cannot tell the original bug from rollback side effects. Read first — the exact start time points straight to what changed',
+              'Vì thay đổi hệ thống trước khi hiểu lỗi sẽ làm rối bằng chứng: sau cú quay lui chưa kiểm chứng, bạn không phân biệt được lỗi gốc với hệ quả của quay lui. Đọc trước — mốc bắt đầu chính xác trỏ thẳng tới thứ vừa đổi',
             ),
             B(
-              'Because most incidents resolve themselves within five minutes, so acting early means you cannot tell whether your change helped or whether the condition simply cleared; waiting out the window is the only way to attribute the recovery correctly',
-              'Vì phần lớn sự cố tự khỏi trong vòng năm phút, nên hành động sớm nghĩa là bạn không biết được thay đổi của mình có giúp gì không hay điều kiện đơn giản là tự hết; chờ hết cửa sổ ấy là cách duy nhất quy công đúng cho sự hồi phục',
+              'Because most production incidents clear themselves within five minutes, so intervening early makes it impossible to know whether your fix worked or the blip just passed; waiting out that window is the only way to attribute recovery accurately',
+              'Vì phần lớn sự cố production tự hết trong năm phút, nên can thiệp sớm khiến bạn không biết thay đổi của mình có tác dụng hay sự cố chỉ tự qua; chờ hết cửa sổ đó là cách duy nhất xác định chính xác nguyên nhân hồi phục',
             ),
             B(
-              'Because the metrics are unreliable in the first five minutes: a scrape interval of 15 seconds plus a rate window of 5 minutes means the graphs are still filling in, and a change made against a half-drawn graph is a change made against noise',
-              'Vì các chỉ số không đáng tin trong năm phút đầu: chu kỳ lấy mẫu 15 giây cộng cửa sổ tốc độ 5 phút nghĩa là các đồ thị vẫn đang được điền dần, và một thay đổi thực hiện dựa trên một đồ thị vẽ dở là một thay đổi thực hiện dựa trên nhiễu',
+              'Because Prometheus metrics are unusable in the first five minutes of an outage: a 15-second scrape interval combined with a 5-minute rate window leaves graphs half-empty, so any decision made early is reacting purely to incomplete noise',
+              'Vì các chỉ số Prometheus chưa dùng được trong năm phút đầu sự cố: chu kỳ lấy mẫu 15 giây cộng cửa sổ tốc độ 5 phút khiến đồ thị mới điền được nửa chừng, nên mọi hành động sớm đều chỉ là phản ứng theo nhiễu thiếu dữ liệu',
             ),
             B(
-              'Because a change during an active incident cannot be reviewed, and an unreviewed production change is the largest single source of second incidents; the five-minute rule is really a rule about getting a second pair of eyes before touching anything',
-              'Vì một thay đổi thực hiện giữa lúc sự cố đang diễn ra thì không rà soát được, mà một thay đổi production chưa rà soát là nguồn lớn nhất sinh ra sự cố THỨ HAI; luật năm phút thật ra là một luật về việc có thêm một cặp mắt nữa trước khi đụng vào bất cứ thứ gì',
+              'Because production changes made during an incident skip code review, and unreviewed changes are the single largest source of cascading outages; the five-minute rule exists primarily to wait for a second engineer to review your command',
+              'Vì mọi thay đổi production giữa lúc sự cố đều bỏ qua bước duyệt mã, mà thay đổi chưa duyệt là nguồn lớn nhất gây sự cố dây chuyền; luật năm phút thực chất là để chờ một kỹ sư thứ hai xem lại câu lệnh trước khi chạy',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'What happens without a fixed procedure is measurable: page at 0:00, "I deployed an hour ago" at 0:10, read the diff until 2:00, start a rollback at 3:00, rollback done at 6:00 and still broken, and only at 7:00 start looking at data — having changed the system underneath yourself. The rollback was not unreasonable; it was untested against any evidence. Your reasoning is measurably worse during the first minutes: adrenaline narrows attention, you jump to the most recent thing you touched, and you start typing before you have read anything. The defence is a checklist you wrote when you were calm.',
+            'What happens without a fixed procedure is measurable: page at 0:00, "I deployed an hour ago" at 0:10, read the diff until 2:00, start a rollback at 3:00, rollback done at 6:00 and still broken, and only at 7:00 start looking at data — having changed the system underneath yourself. The rollback was not unreasonable; it was untested against any evidence. Your reasoning is measurably worse during the first minutes: adrenaline narrows attention, you jump to the most recent thing you touched, and you start typing before you have read anything. The defense is a checklist you wrote when you were calm.',
             'Chuyện xảy ra khi không có một quy trình cố định là đo được: cú gọi lúc 0:00, "một tiếng trước mình vừa deploy" lúc 0:10, đọc diff tới 2:00, bắt đầu quay lui lúc 3:00, quay lui xong lúc 6:00 mà vẫn hỏng, và mãi tới 7:00 mới bắt đầu nhìn dữ liệu — sau khi đã tự tay đổi cái hệ thống dưới chân mình. Lần quay lui ấy không phải vô lý; nó chỉ là chưa được đối chiếu với bằng chứng nào. Khả năng suy luận của bạn tệ đi ĐO ĐƯỢC trong những phút đầu: adrenaline làm hẹp sự chú ý, bạn nhảy ngay tới thứ mình vừa động vào gần nhất, và bạn bắt đầu gõ trước khi đọc bất cứ thứ gì. Cái chống đỡ là một bảng kiểm bạn viết ra lúc còn bình tĩnh.',
           ),
         }),
@@ -603,40 +603,40 @@ export default {
         mcq({
           prompt: B(
             'Four commands, pasted in under a minute at the start of an incident:' + code(
-              '1  the layered curl from lesson 8.5, against the public hostname\n' +
+              "1  curl -s -o /dev/null -w 'dns=%{time_namelookup} tls=%{time_appconnect} ttfb=%{time_starttransfer} code=%{http_code}\\n' https://cuongthai.com\n" +
               "2  curl -s -o /dev/null -w '%{http_code}\\n' https://cuongthai.com/api/v1/notes\n" +
-              '3  curl -s https://cuongthai.com/health/live  ;  curl -s https://cuongthai.com/health\n' +
+              "3  curl -s -w ' %{http_code}\\n' https://cuongthai.com/health/live  ;  curl -s -w ' %{http_code}\\n' https://cuongthai.com/health\n" +
               "4  docker ps --format '{{.Names}}\\t{{.Status}}'",
             ) + 'What is the value of running all four before forming a hypothesis?',
             'Bốn câu lệnh, dán chạy trong chưa tới một phút ở đầu một sự cố:' + code(
-              '1  the layered curl from lesson 8.5, against the public hostname\n' +
+              "1  curl -s -o /dev/null -w 'dns=%{time_namelookup} tls=%{time_appconnect} ttfb=%{time_starttransfer} code=%{http_code}\\n' https://cuongthai.com\n" +
               "2  curl -s -o /dev/null -w '%{http_code}\\n' https://cuongthai.com/api/v1/notes\n" +
-              '3  curl -s https://cuongthai.com/health/live  ;  curl -s https://cuongthai.com/health\n' +
+              "3  curl -s -w ' %{http_code}\\n' https://cuongthai.com/health/live  ;  curl -s -w ' %{http_code}\\n' https://cuongthai.com/health\n" +
               "4  docker ps --format '{{.Names}}\\t{{.Status}}'",
             ) + 'Giá trị của việc chạy cả bốn TRƯỚC khi hình thành một giả thuyết là gì?',
           ),
           options: [
             B(
-              'They warm the caches and the connection pools before you start measuring, so the numbers you read afterwards are not distorted by cold-start effects; running them first is a measurement hygiene step rather than a diagnostic one, and the effect is largest on the first request after a quiet period, which is exactly when an incident tends to be noticed',
-              'Chúng làm nóng các bộ đệm và các bể kết nối trước khi bạn bắt đầu đo, để các con số bạn đọc sau đó không bị méo bởi hiệu ứng khởi động nguội; chạy chúng trước là một bước vệ sinh phép đo chứ không phải một bước chẩn đoán, và hiệu ứng ấy lớn nhất ở request đầu tiên sau một quãng vắng, đúng vào lúc người ta hay nhận ra một sự cố',
+              'They warm caches and connection pools before you begin measuring, preventing cold-start skew in the graphs you open next; running them upfront is a measurement-hygiene step rather than a diagnostic one, especially after quiet periods',
+              'Chúng làm nóng bộ đệm và bể kết nối trước khi bạn bắt đầu đo để tránh sai lệch khởi động nguội trên các đồ thị mở sau đó; chạy chúng trước là bước vệ sinh phép đo chứ không phải chẩn đoán, nhất là sau các quãng vắng khách',
             ),
             B(
-              'They produce a timestamped record you can paste into the incident note, which is what makes the post-incident timeline a copy-paste rather than a reconstruction; the diagnostic value is secondary to the record they leave, and the same record is what lets a second person join the investigation without repeating any of the steps already taken',
-              'Chúng tạo ra một bản ghi có dấu thời gian để bạn dán vào ghi chú sự cố, và đó là thứ biến dòng thời gian sau sự cố thành một thao tác chép-dán thay vì một cuộc dựng lại; giá trị chẩn đoán chỉ là thứ yếu so với cái bản ghi chúng để lại, và cũng chính bản ghi ấy cho phép một người thứ hai nhập cuộc điều tra mà không phải lặp lại bước nào đã làm',
+              'They create a timestamped log snippet you can paste straight into the incident report so the post-mortem timeline needs no reconstruction; their primary purpose is documentation so a second responder can skip repeating earlier checks',
+              'Chúng tạo ra đoạn nhật ký có dấu thời gian để dán thẳng vào báo cáo sự cố nhằm khỏi phải dựng lại dòng thời gian sau này; mục đích chính là ghi chép để người hỗ trợ thứ hai không phải lặp lại các bước kiểm tra ban đầu',
             ),
             B(
-              'They exercise every layer in order, so the first one that fails is by construction the layer at fault; that ordering is what makes the sequence faster than reading a dashboard, where the panels are arranged by data source rather than by layer, and a dashboard cannot offer that ordering because its panels are grouped by data source rather than by network layer',
-              'Chúng gõ vào từng tầng theo thứ tự, nên tầng đầu tiên trượt chính là tầng có lỗi theo cấu tạo; đúng thứ tự đó là thứ làm cho chuỗi lệnh này nhanh hơn đọc một bảng theo dõi, nơi các khung được xếp theo nguồn dữ liệu chứ không theo tầng, và một bảng theo dõi không đưa ra được thứ tự ấy vì các khung của nó nhóm theo nguồn dữ liệu chứ không theo tầng mạng',
+              'They probe every network hop in strict top-down order so the first failing command automatically names the single root cause; that makes the sequence strictly faster than any dashboard, since dashboards cannot group panels by layer',
+              'Chúng kiểm tra từng chặng mạng theo đúng thứ tự từ trên xuống để lệnh đầu tiên thất bại tự động chỉ ra nguyên nhân gốc duy nhất; nhờ đó chuỗi lệnh luôn nhanh hơn mọi bảng theo dõi vì bảng theo dõi không nhóm được khung theo tầng',
             ),
             B(
-              'Each one ELIMINATES an entire category rather than confirming a guess. A TLS failure means the certificate, not your code. A 404 means a stale build, not your logic. A 502 means nginx reached something that did not answer. <code>/health/live</code> passing while <code>/health</code> returns 503 means Postgres and an application that is fine and waiting. Uptime resetting every 30–45 seconds means a restart loop — and the restart may be CAUSING the database problem rather than reacting to it. Four commands tell you which of the previous ten chapters you are about to need',
-              'Mỗi lệnh LOẠI BỎ hẳn một phạm trù chứ không phải xác nhận một phỏng đoán. Trượt ở TLS nghĩa là chứng chỉ, không phải mã của bạn. Một mã 404 nghĩa là một bản dựng cũ, không phải logic của bạn. Một mã 502 nghĩa là nginx tới được một thứ mà thứ đó không trả lời. <code>/health/live</code> đậu trong khi <code>/health</code> trả 503 nghĩa là Postgres, còn ứng dụng thì vẫn ổn và đang chờ. Thời gian chạy cứ 30–45 giây lại về 0 nghĩa là một vòng lặp khởi động lại — và chính việc khởi động lại có thể đang GÂY RA vấn đề cơ sở dữ liệu chứ không phải phản ứng lại nó. Bốn câu lệnh nói cho bạn biết bạn sắp cần tới chương nào trong mười chương trước',
+              'Each command ELIMINATES an entire failure category instead of confirming a hunch: TLS timing isolates certs, 502 points to an unreachable upstream behind nginx, <code>/health/live</code> 200 vs <code>/health</code> 503 isolates a dependency like Postgres, and resetting uptime exposes a crash loop',
+              'Mỗi lệnh LOẠI BỎ hẳn một nhóm lỗi thay vì đi xác nhận phỏng đoán: mốc TLS khoanh vùng chứng chỉ, mã 502 chỉ ra upstream sau nginx không trả lời, <code>/health/live</code> 200 còn <code>/health</code> 503 cô lập phụ thuộc như Postgres, còn uptime tự đặt lại tố cáo vòng lặp khởi động lại',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'That is worth more than any single graph, because it tells you which body of knowledge to open. And the discipline it enforces is the antidote to the strongest bias of the first five minutes: the first thing you check is whatever you most recently touched, and a diff always contains something that could plausibly be the cause — enough to consume twenty minutes even when the real cause is a certificate that expired on its own schedule. Get the precise start time BEFORE forming the hypothesis: if the failure began at 14:03 and the deploy landed at 09:12, the diff is eliminated in one second by arithmetic.',
-            'Thứ đó đáng giá hơn bất kỳ đồ thị đơn lẻ nào, vì nó nói cho bạn biết phải mở khối kiến thức nào ra. Và cái kỷ luật nó áp đặt chính là thuốc giải cho thiên kiến mạnh nhất của năm phút đầu: thứ đầu tiên bạn đi kiểm luôn là thứ bạn vừa động vào gần nhất, mà một cái diff thì lúc nào cũng có một chỗ nghe có vẻ đúng là nguyên nhân — đủ để ngốn hai mươi phút ngay cả khi nguyên nhân thật là một chứng chỉ hết hạn theo đúng lịch của nó. Hãy lấy thời điểm bắt đầu chính xác TRƯỚC khi hình thành giả thuyết: nếu cú hỏng bắt đầu lúc 14:03 mà lần deploy đáp xuống lúc 09:12 thì cái diff bị loại trong một giây bằng phép trừ.',
+            'Running four quick probes in under a minute tells you which subsystem to inspect next — DNS/TLS, reverse proxy, routing or deployment mismatch (for example a 404), app liveness vs. database readiness, or a container crash loop — before confirmation bias sends you down the wrong rabbit hole. The strongest bias in the first five minutes is checking whatever you touched most recently, and a code diff always looks suspicious enough to waste twenty minutes even when a certificate simply expired. Notice also why command 3 uses <code>-w \' %{http_code}\\n\'</code>: bare <code>curl -s</code> prints only the body and would hide a 503 status code unless the body includes it.',
+            'Chạy bốn lệnh kiểm nhanh trong chưa tới một phút cho bạn biết ngay cần mở hệ con nào tiếp theo — DNS/TLS, reverse proxy, định tuyến hay lệch bản dựng (chẳng hạn mã 404), trạng thái sống của ứng dụng so với kết nối cơ sở dữ liệu, hay vòng lặp crash container — trước khi thiên kiến xác nhận kéo bạn đi sai hướng. Thiên kiến mạnh nhất trong năm phút đầu là kiểm ngay thứ mình vừa sửa, mà một cái diff thì lúc nào cũng có chỗ đáng nghi đủ để đốt hai mươi phút dù nguyên nhân thật chỉ là chứng chỉ hết hạn. Cũng để ý vì sao lệnh 3 dùng <code>-w \' %{http_code}\\n\'</code>: nếu chỉ chạy <code>curl -s</code> thì không in mã trạng thái HTTP nên sẽ không thấy được 503 nếu phần thân không ghi rõ.',
           ),
         }),
 
@@ -647,20 +647,20 @@ export default {
           ),
           options: [
             B(
-              'It means load is rising, because a ramp is the shape of a resource being consumed proportionally to traffic; plot errors against request rate and if the ratio is constant you have confirmed it in ten seconds',
-              'Nó nghĩa là tải đang tăng, vì một cái dốc là hình dạng của một tài nguyên bị tiêu thụ tỉ lệ với lưu lượng; hãy vẽ lỗi theo tốc độ request, và nếu tỉ số là hằng số thì bạn đã xác nhận được trong mười giây',
+              'It means incoming load is rising, because a ramp is always the shape of a resource consumed in proportion to traffic; plotting errors against request rate and seeing a constant ratio confirms it within ten seconds',
+              'Nó nghĩa là tải đầu vào đang tăng, vì một cái dốc luôn là hình dạng của tài nguyên bị tiêu thụ tỉ lệ thuận với lưu lượng; vẽ lỗi theo tốc độ request và thấy tỉ số không đổi sẽ xác nhận ngay trong mười giây',
             ),
             B(
-              'It means an automatic loop is fighting the failure — a restart or an OOM cycle — because a ramp is what a sawtooth looks like when the panel resolution is too coarse to show the teeth; zooming in to a one-minute step reveals the period',
-              'Nó nghĩa là một vòng lặp tự động đang vật lộn với cú hỏng — một chu kỳ khởi động lại hay một chu kỳ hết bộ nhớ — vì một cái dốc chính là hình dạng của một cái răng cưa khi độ phân giải của khung quá thô để hiện ra các cái răng; phóng to về bước một phút là lộ ra chu kỳ',
+              'It means an automatic restart or OOM loop is fighting the failure, because a ramp is simply how a sawtooth renders when the panel step is too coarse to show the teeth; zooming down to a one-minute step reveals the cycle',
+              'Nó nghĩa là một vòng lặp khởi động lại hay OOM tự động đang vật lộn với sự cố, vì cái dốc chỉ là hình ảnh của đường răng cưa khi bước khung quá thô nên mờ các răng; phóng to về bước một phút sẽ thấy rõ chu kỳ',
             ),
             B(
-              'It means something is ACCUMULATING — memory, connections that are not being released, a queue growing faster than it drains, a table growing past an index\'s usefulness. The next move is to extend the time range until the ramp STARTS, because a ramp has a beginning and that beginning is a cliff, which puts you back in the discrete-event shape with a far better timestamp',
-              'Nó nghĩa là có thứ gì đó đang TÍCH LẠI — bộ nhớ, các kết nối không được trả về, một hàng đợi phình nhanh hơn tốc độ rút, một cái bảng lớn quá mức hữu dụng của một chỉ mục. Nước đi tiếp theo là NỚI khoảng thời gian ra cho tới khi thấy cái dốc BẮT ĐẦU, vì một cái dốc thì có điểm khởi đầu và điểm khởi đầu ấy là một cái VÁCH, thứ đưa bạn về lại hình dạng sự-kiện-rời-rạc với một dấu thời gian tốt hơn hẳn',
+              'It means something is ACCUMULATING — memory, leaked connections, a growing queue, or an unindexed table. Next, zoom OUT until you see where the ramp began: its start is a discrete point with a sharper timestamp',
+              'Nó nghĩa là có thứ đang TÍCH TỤ — bộ nhớ, kết nối bị rò rỉ, hàng đợi phình dần hoặc bảng vượt chỉ mục. Tiếp theo, hãy NỚI khung thời gian để tìm điểm khởi đầu của cái dốc: đó là mốc rời rạc cho dấu thời gian rõ hơn',
             ),
             B(
-              'It means the measurement is drifting rather than the service: a histogram whose buckets were changed mid-window computes from different boundaries on each side, which bends a flat line into a ramp; check the deploy annotations for a metrics change before investigating the service at all',
-              'Nó nghĩa là PHÉP ĐO đang trôi chứ không phải dịch vụ: một histogram bị đổi bộ ô giữa chừng cửa sổ sẽ tính từ hai bộ ranh giới khác nhau ở hai bên, thứ bẻ một đường phẳng thành một cái dốc; hãy kiểm các chú thích deploy xem có thay đổi nào về chỉ số không trước khi điều tra dịch vụ',
+              'It means the metric definition drifted rather than the service: changing histogram bucket boundaries mid-window interpolates from two different grids, bending a flat latency line into a steady ramp; check deploy markers for metrics edits first',
+              'Nó nghĩa là phép đo đang trôi chứ không phải dịch vụ: đổi ranh giới các ô histogram giữa chừng khiến nội suy dùng hai lưới khác nhau, bẻ đường độ trễ phẳng thành cái dốc đều; hãy kiểm dấu deploy xem có sửa chỉ số không trước',
             ),
           ],
           correct: 2,
@@ -677,56 +677,56 @@ export default {
           ),
           options: [
             B(
-              'Correlate it with the request-rate panel, because a regular spike in latency with no matching spike in traffic is a capacity effect and one with a matching spike is a scheduling effect; the two need completely different fixes',
-              'Đối chiếu nó với khung tốc độ request, vì một cú vọt độ trễ đều đặn mà không có cú vọt lưu lượng tương ứng là một hiệu ứng công suất, còn cái có cú vọt tương ứng là một hiệu ứng lịch trình; hai thứ cần hai cách sửa hoàn toàn khác nhau',
+              'Correlate it with the request-rate panel first, because a regular latency spike without a traffic spike always points to a capacity limit while one with a traffic spike points to a scheduling bug; the two need completely different fixes',
+              'Đối chiếu với khung tốc độ request trước, vì cú vọt độ trễ đều không kèm cú vọt lưu lượng luôn là giới hạn công suất còn cái có kèm cú vọt lưu lượng là lỗi lập lịch; hai trường hợp đòi hỏi hai cách sửa hoàn toàn khác nhau',
             ),
             B(
-              'MATCH THE INTERVAL against your crontab and your <code>scrape_interval</code>. Brief, sharp, regular, normal in between is a scheduled job: cron, a cache expiring in unison so every request misses at once, or Prometheus scraping something expensive — a <code>collect()</code> callback that does real work on every scrape is exactly this shape. If the interval matches, it is not an incident, it is a SCHEDULE, and it should never have paged you',
-              'ĐỐI CHIẾU CHU KỲ ấy với crontab của bạn và với <code>scrape_interval</code>. Ngắn, gắt, đều, bình thường ở giữa là dấu hiệu của một việc chạy theo lịch: cron, một bộ đệm hết hạn đồng loạt khiến mọi request cùng lúc trượt đệm, hoặc Prometheus đang lấy mẫu một thứ đắt đỏ — một callback <code>collect()</code> làm việc thật ở mỗi lượt lấy mẫu chính là hình dạng này. Nếu chu kỳ khớp thì đó không phải một sự cố, đó là một LỊCH, và lẽ ra nó không bao giờ được phép gọi bạn dậy',
+              'Match the 5-minute interval against your crontabs, cache TTLs, and <code>scrape_interval</code>. Exact-period spikes point to a scheduled trigger (cron, synchronized cache expiry, or heavy scrape callback) to fix or stagger',
+              'Đối chiếu chu kỳ 5 phút đó với crontab, thời hạn cache TTL và <code>scrape_interval</code>. Các cú vọt đúng chu kỳ chỉ về tác vụ định kỳ (cron, cache hết hạn đồng loạt hay callback lấy mẫu nặng) để bạn xử lý hoặc rải lịch',
             ),
             B(
-              'Measure the WIDTH of each spike rather than the interval, because the duration tells you which subsystem is responsible: milliseconds is garbage collection, seconds is a query, tens of seconds is an external call; the period only tells you it is periodic',
-              'Hãy đo BỀ RỘNG của mỗi cú vọt thay vì chu kỳ, vì thời lượng nói cho bạn hệ con nào chịu trách nhiệm: cỡ mili-giây là thu gom rác, cỡ giây là một truy vấn, cỡ hàng chục giây là một lời gọi ra ngoài; còn chu kỳ chỉ nói cho bạn rằng nó có tính chu kỳ',
+              'Measure the width of each spike instead of its period, because spike duration alone uniquely names the subsystem: milliseconds is always GC, seconds is always SQL, and tens of seconds is always an external API call',
+              'Đo bề rộng mỗi cú vọt thay vì chu kỳ, vì chỉ riêng thời lượng cú vọt đã gọi tên duy nhất hệ con gây ra: mức mili-giây luôn là thu gom rác, mức giây luôn là truy vấn SQL, còn hàng chục giây luôn là lời gọi API ngoài',
             ),
             B(
-              'Check whether the spikes align with the boundaries of the rate window, because <code>rate()</code> over a 5-minute range produces exactly this artefact when the range and the panel step are equal; changing to <code>$__rate_interval</code> usually makes the spikes disappear entirely',
-              'Kiểm xem các cú vọt có trùng với biên của cửa sổ tốc độ không, vì <code>rate()</code> trên khoảng 5 phút tạo ra đúng hiện vật này khi khoảng và bước của khung bằng nhau; đổi sang <code>$__rate_interval</code> thường làm các cú vọt biến mất hoàn toàn',
+              'Check whether the spikes fall on the boundaries of the rate window, because <code>rate()</code> over 5 minutes always introduces periodic spikes whenever the range matches the panel step; switching to <code>$__rate_interval</code> removes them',
+              'Kiểm xem các cú vọt có rơi đúng biên cửa sổ tốc độ không, vì <code>rate()</code> trên khoảng 5 phút luôn tạo đỉnh định kỳ mỗi khi khoảng bằng bước khung; đổi sang <code>$__rate_interval</code> sẽ làm các đỉnh đó biến mất hoàn toàn',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'A regular period is machine-driven and identifies the machine — which is the same reasoning that names the 30-to-45-second sawtooth as this repo\'s healthcheck (interval 15s × 3 retries) rather than as a database problem. An IRREGULAR period means it is load-driven, not a loop, and you are really looking at the load-correlation shape instead. Option A is a good second step once the interval does not match anything you scheduled.',
-            'Một chu kỳ ĐỀU thì do máy móc điều khiển và nó gọi tên luôn cái máy móc ấy — cũng chính lối suy luận đó đặt tên cho cái răng cưa 30–45 giây là healthcheck của kho này (chu kỳ 15 giây × 3 lần thử) chứ không phải một vấn đề cơ sở dữ liệu. Một chu kỳ KHÔNG ĐỀU nghĩa là nó do tải điều khiển chứ không phải một vòng lặp, và thật ra bạn đang nhìn hình dạng tương-quan-với-tải. Lựa chọn A là một bước thứ hai tốt, sau khi cái chu kỳ không khớp với thứ gì bạn đã đặt lịch.',
+            'A strictly regular period is machine-driven and points directly to whatever runs on that clock — cron jobs, synchronized cache expirations (cache stampede), or an expensive Prometheus <code>collect()</code> callback. Matching the schedule does NOT mean it is harmless: a heavy scheduled job can still degrade user requests and cause a real incident, so identifying the clock lets you fix, offload, or stagger the job instead of hunting random traffic. An irregular period, by contrast, is load-driven. Option A is a useful second check if nothing is scheduled on that interval.',
+            'Một chu kỳ đều tăm tắp là do máy điều khiển và trỏ thẳng tới thứ chạy theo đồng hồ đó — tác vụ cron, bộ đệm hết hạn đồng loạt (cache stampede), hay một callback <code>collect()</code> tốn kém mỗi lần Prometheus lấy mẫu. Khớp lịch KHÔNG có nghĩa là vô hại: một việc chạy theo lịch quá nặng vẫn có thể làm chậm người dùng và gây sự cố thật, nên tìm ra đúng lịch chạy giúp bạn sửa, tách tải hoặc rải giờ chạy thay vì đi săn lưu lượng ngẫu nhiên. Ngược lại, chu kỳ không đều thường do tải điều khiển. Lựa chọn A là bước kiểm thứ hai tốt nếu không có gì chạy theo chu kỳ 5 phút.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'One route returns 100% errors. Every other route is clean, so the overall error rate reads about 3%. What is the shape, what is the next step, and which earlier decision made this visible at all?',
-            'Một route trả về 100% lỗi. Mọi route khác đều sạch, nên tỉ lệ lỗi tổng thể đọc ra khoảng 3%. Đây là hình dạng gì, bước tiếp theo là gì, và quyết định nào từ trước đã làm cho chuyện này nhìn thấy được?',
+            'One low-traffic route returns 100% errors while every other route stays clean, so the overall error rate reads about 0.3%. What failure pattern is this, what is the next step, and which instrumentation choice made it visible?',
+            'Một route ít lưu lượng trả về 100% lỗi trong khi mọi route khác đều sạch, nên tỉ lệ lỗi tổng thể chỉ đọc ra khoảng 0,3%. Đây là kiểu lỗi gì, bước tiếp theo là gì, và quyết định đo đạc nào giúp nhìn thấy nó?',
           ),
           options: [
             B(
-              'A cliff scoped to one route; the next step is to compare the route\'s deploy annotation against the others, since a partial rollout is the only mechanism that can affect one route and not its neighbours; what made it visible is the deploy annotation being drawn on every panel',
-              'Một cái vách thu hẹp trong một route; bước tiếp theo là so chú thích deploy của route ấy với các route khác, vì một lần triển khai từng phần là cơ chế duy nhất ảnh hưởng được một route mà không ảnh hưởng hàng xóm của nó; thứ làm nó nhìn thấy được là chú thích deploy được vẽ trên mọi khung',
+              'A cliff scoped to one route; the next step is comparing that route\'s deploy annotation against neighboring routes, because a partial rollout is the only mechanism that breaks one route alone; deploy annotations on every panel made it visible',
+              'Một cái vách gói gọn trong một route; bước tiếp theo là so dấu deploy của route đó với các route cạnh bên, vì triển khai từng phần là cơ chế duy nhất chỉ làm hỏng một route; dấu deploy trên mọi khung đã giúp nhìn thấy nó',
             ),
             B(
-              'A load correlation confined to one route; the next step is to plot that route\'s error ratio against its own request rate, because a route that is 100% broken and a route that is at capacity look identical in the aggregate; what made it visible is the histogram, which separates slow from failed',
-              'Một sự tương quan với tải giới hạn trong một route; bước tiếp theo là vẽ tỉ số lỗi của route ấy theo chính tốc độ request của nó, vì một route hỏng 100% và một route đã hết công suất trông giống hệt nhau khi gộp lại; thứ làm nó nhìn thấy được là cái histogram, thứ tách được "chậm" khỏi "hỏng"',
+              'A load correlation limited to one route; the next step is plotting that route\'s error ratio against its own request rate, because a broken route and an overloaded route look identical in aggregate; histogram buckets made it visible',
+              'Một sự tương quan với tải giới hạn ở một route; bước tiếp theo là vẽ tỉ lệ lỗi của route đó theo tốc độ request riêng của nó, vì route hỏng và route quá tải trông giống nhau khi gộp; các ô histogram đã giúp nhìn thấy nó',
             ),
             B(
-              'A silence, because a route returning 100% errors contributes no successful requests and therefore drops out of every ratio computed over successes; the next step is <code>up</code>, and what made it visible is that the error counter is incremented before the route label is resolved',
-              'Một sự IM LẶNG, vì một route trả 100% lỗi thì không đóng góp request thành công nào nên rơi ra khỏi mọi tỉ số tính trên phần thành công; bước tiếp theo là <code>up</code>, và thứ làm nó nhìn thấy được là bộ đếm lỗi được tăng TRƯỚC khi nhãn route được phân giải',
+              'A silence failure, because a route returning 100% errors emits zero successful requests and drops out of ratios computed over successes; the next step is checking <code>up</code>, and incrementing error counters before route resolution made it visible',
+              'Một sự im lặng, vì route trả 100% lỗi không tạo request thành công nào nên biến mất khỏi tỉ số tính trên lượt thành công; bước tiếp theo là kiểm <code>up</code>, và việc tăng bộ đếm lỗi trước khi phân giải route đã giúp nhìn thấy nó',
             ),
             B(
-              'The PARTIAL. The next step is to find the SMALLEST slice that fails: one user means the failure is data-shaped, one route means that route\'s dependencies, one container out of several means that container. And what made it visible is the route LABEL from chapter 4 — without it a 100% failure on one route looks like a 3% failure overall, which is inside normal variation and pages nobody',
-              'Hình dạng PHẦN. Bước tiếp theo là tìm ra LÁT CẮT NHỎ NHẤT bị hỏng: một người dùng nghĩa là cú hỏng mang hình dạng dữ liệu, một route nghĩa là các phụ thuộc của route ấy, một container trong nhiều container nghĩa là chính cái container đó. Còn thứ làm nó nhìn thấy được là cái NHÃN route từ chương 4 — không có nó thì một cú hỏng 100% trên một route trông như một cú hỏng 3% toàn cục, thứ nằm trong khoảng dao động bình thường và chẳng gọi ai dậy cả',
+              'A localized failure. Next, isolate the smallest failing slice (one user, route, or container) to narrow the cause. A bounded <code>route</code> label on HTTP metrics made it visible — without it, 0.3% hides below a 1% alert',
+              'Sự cố cục bộ. Tiếp theo, khoanh lát cắt nhỏ nhất đang hỏng (một người dùng, route hay container) để thu hẹp nguyên nhân. Nhãn <code>route</code> có chặn giúp thấy nó — thiếu nhãn này, mức 0,3% chìm dưới ngưỡng 1%',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'This shape is the strongest argument in the course for a bounded route label — and it is the same label that, done wrong with <code>req.path</code> instead of <code>req.route?.path</code>, lets anyone on the internet add permanent series to your Prometheus. Both facts are about the same line of middleware, which is why chapter 12 puts the metrics middleware in week one and the label choice in a warning next to it.',
-            'Hình dạng này là lý lẽ mạnh nhất trong cả khoá cho việc gắn một cái nhãn route CÓ CHẶN — và cũng chính cái nhãn đó, làm sai bằng <code>req.path</code> thay vì <code>req.route?.path</code>, sẽ cho phép bất kỳ ai trên internet thêm chuỗi vĩnh viễn vào Prometheus của bạn. Cả hai dữ kiện đều nói về cùng một dòng middleware, và đó là lý do chương 12 xếp middleware chỉ số vào tuần đầu tiên và đặt phần chọn nhãn thành một cảnh báo ngay cạnh nó.',
+            'A localized failure on one low-volume endpoint gets diluted in the aggregate error rate: 100% errors on a route carrying 0.3% of traffic reads as 0.3% overall, staying silently beneath a 1% global error alert. Finding the smallest failing slice points straight at the cause — one user suggests bad data, one route suggests that route\'s handler or dependency, one instance suggests a bad container. Tagging HTTP metrics with a bounded route template (never raw URL paths, which explode cardinality) is what makes per-route breakdowns possible.',
+            'Một lỗi cục bộ trên endpoint ít lưu lượng sẽ bị pha loãng trong tỉ lệ lỗi tổng: 100% lỗi ở một route chiếm 0,3% lưu lượng chỉ hiện ra là 0,3% toàn cục, lọt êm dưới ngưỡng cảnh báo 1%. Tìm lát cắt nhỏ nhất đang hỏng sẽ trỏ thẳng vào nguyên nhân — một người dùng gợi ý lỗi dữ liệu, một route gợi ý handler hoặc phụ thuộc của route đó, một container gợi ý lỗi riêng máy đó. Gắn nhãn route theo mẫu có chặn (không bao giờ dùng đường dẫn URL thô gây nổ lực lượng) chính là thứ giúp bóc tách được theo từng route.',
           ),
         }),
 
@@ -737,56 +737,56 @@ export default {
           ),
           options: [
             B(
-              'Discard the pattern library for this incident and reason from first principles, because a compound shape means the library has been exceeded; the shapes are a shortcut for simple cases and reaching for them on a mixed graph is what produces confident wrong answers',
-              'Bỏ thư viện hình dạng cho sự cố này và suy luận từ nguyên lý gốc, vì một hình dạng phức hợp nghĩa là thư viện đã bị vượt quá; các hình dạng là lối tắt cho những ca đơn giản, và cố dùng chúng trên một đồ thị pha trộn chính là thứ sinh ra những câu trả lời SAI mà TỰ TIN',
+              'Set aside chart patterns entirely for this incident and debug only from raw logs, because a compound curve means pattern recognition has failed; applying shape heuristics to any mixed graph inevitably leads to confident wrong diagnoses',
+              'Bỏ hẳn cách đọc hình dạng đồ thị cho sự cố này và chỉ dò từ log thô, vì đường cong phức hợp nghĩa là phân tích khuôn mẫu đã mất tác dụng; áp các hình dạng mẫu vào đồ thị pha trộn chắc chắn sẽ dẫn tới chẩn đoán sai mà quá tự tin',
             ),
             B(
-              'Look for the single cause that explains both halves, because a step plus a climb is the canonical signature of a configuration change that also altered an allocation path; identifying that one change resolves the whole graph at once',
-              'Đi tìm cái nguyên nhân DUY NHẤT giải thích được cả hai nửa, vì một bậc thang cộng một đoạn leo là dấu hiệu kinh điển của một thay đổi cấu hình đồng thời làm đổi một đường cấp phát; xác định được cái thay đổi ấy là giải quyết cả đồ thị cùng lúc',
+              'Search for a single runtime bottleneck that creates both shapes simultaneously, because a step followed by a climb is specifically the signature of a config flag changing an allocation pool; finding that flag explains the entire graph at once',
+              'Tìm một nút thắt runtime duy nhất đồng thời tạo ra cả hai hình dạng, vì bậc thang kèm đoạn leo là dấu hiệu đặc trưng của một cờ cấu hình đổi bể cấp phát; tìm ra cờ đó sẽ giải thích trọn vẹn cả đồ thị cùng lúc',
             ),
             B(
-              'SEPARATE THEM BY TIME rather than by cause: identify the shape of the FIRST five minutes and treat everything after as possibly a consequence. Most compound incidents are one trigger plus one automatic reaction, and the reaction is almost always the more VISIBLE half — which is exactly why it steals the investigation. Here the trigger is a cliff at a deploy and the reaction is a ramp, and only the first has a diff attached to it',
-              'TÁCH CHÚNG RA THEO THỜI GIAN chứ không theo nguyên nhân: xác định hình dạng của NĂM PHÚT ĐẦU và coi mọi thứ sau đó có thể là hệ quả. Phần lớn sự cố phức hợp là một cú kích hoạt cộng một phản ứng tự động, và cái phản ứng gần như luôn là nửa DỄ THẤY hơn — và đúng vì thế nó cướp mất cuộc điều tra. Ở đây cú kích hoạt là một cái vách ngay tại một lần deploy còn phản ứng là một cái dốc, và chỉ cái thứ nhất mới có một cái diff gắn kèm',
+              'Separate the graph by TIME: read the first few minutes (the 14:03 step) and treat the climb after as a downstream consequence. Compound graphs bury the trigger under louder effects — anchoring on 14:03 points to the deploy diff',
+              'Tách đồ thị theo THỜI GIAN: đọc vài phút đầu (bậc thang lúc 14:03) và coi đoạn leo sau là hệ quả kéo theo. Đồ thị phức hợp hay giấu tác nhân gốc sau hiệu ứng ồn hơn — bám mốc 14:03 sẽ trỏ thẳng vào bản diff deploy',
             ),
             B(
-              'Split the panel by version label, because the info-metric from chapter 5 lets you draw the same series once per app version; the step then resolves into two flat lines at different levels and the climb belongs to only one of them',
-              'Tách cái khung theo nhãn phiên bản, vì info-metric ở chương 5 cho phép bạn vẽ cùng một chuỗi tách theo từng phiên bản ứng dụng; khi đó cái bậc thang tách ra thành hai đường phẳng ở hai mức khác nhau và đoạn leo chỉ thuộc về một trong hai',
+              'Split the panel by an app-version info metric so Prometheus draws separate lines per release; that automatically turns every compound incident into two flat lines at different levels, even when no deploy or version change was involved',
+              'Tách khung theo chỉ số info mang nhãn phiên bản để Prometheus vẽ các đường riêng theo bản phát hành; cách đó tự động biến mọi sự cố phức hợp thành hai đường phẳng ở hai mức khác nhau ngay cả khi không có deploy hay đổi phiên bản',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'The same compounding happens when a real incident triggers an automatic response: an OOM loop layered on top of a load correlation gives you a sawtooth whose period tracks traffic, which looks like nothing at all. Option D is a genuinely useful technique and it works here because a deploy is involved; it does not generalise to the case where the reaction is an orchestrator loop with no version change behind it.',
-            'Đúng kiểu chồng lớp ấy cũng xảy ra khi một sự cố thật kích hoạt một phản ứng tự động: một vòng lặp hết-bộ-nhớ chồng lên một sự tương quan với tải sẽ cho bạn một hình răng cưa mà chu kỳ của nó bám theo lưu lượng, thứ trông chẳng giống hình dạng nào. Lựa chọn D là một kỹ thuật thật sự hữu ích và nó chạy được ở đây vì có một lần deploy dính vào; nó không tổng quát cho trường hợp mà cái phản ứng là một vòng lặp của bộ điều phối, phía sau chẳng có thay đổi phiên bản nào.',
+            'Separating a compound graph by time lets you isolate the initial trigger before secondary effects dominate the screen. Here the 14:03 deploy step is the trigger and the slow leak ramp is its ongoing consequence; in other incidents, a trigger sets off an automatic reaction such as an OOM restart loop or retry storm whose visual noise steals attention from the root event. Option D (splitting by version) can help when a deploy is involved, but it does not generalize to compound incidents driven by traffic or orchestrator loops without a version change.',
+            'Tách một đồ thị phức hợp theo thời gian giúp bạn cô lập cú kích hoạt ban đầu trước khi các hiệu ứng thứ cấp lấn át màn hình. Ở đây bậc thang lúc 14:03 là tác nhân khởi phát còn đoạn dốc rò bộ nhớ là hệ quả kéo theo; ở các sự cố khác, cú kích hoạt có thể kéo theo phản ứng tự động như vòng lặp khởi động lại do OOM hay bão retry khiến phần ồn ào che mất sự kiện gốc. Lựa chọn D (tách theo phiên bản) có ích khi có deploy liên quan, nhưng không tổng quát được cho các sự cố phức hợp do tải hay vòng lặp điều phối không gắn với thay đổi phiên bản.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'From this repository\'s own incident log: a page was stuck on its loading screen with NO error of any kind, for two sessions. The root cause was that Next.js fixes the list of files in <code>public/</code> at SERVER START, so a rebuild changed the bundle\'s content-hashed name and the running server returned 404 for a file that existed on disk. What is the most transferable lesson?',
-            'Từ chính nhật ký sự cố của kho này: một trang kẹt ở màn hình tải, KHÔNG có lỗi nào cả, suốt hai phiên làm việc. Nguyên nhân gốc là Next.js chốt danh sách file trong <code>public/</code> ngay lúc MÁY CHỦ KHỞI ĐỘNG, nên một lần dựng lại làm đổi cái tên có mã băm nội dung của gói JS và máy chủ đang chạy trả 404 cho một file CÓ THẬT trên đĩa. Bài học chuyển giao được nhất là gì?',
+            'In a local Next.js incident, a rebuild changed a content-hashed file in <code>public/</code> (which Next.js indexes only at server start), leaving a page stuck on its loading screen with 404s for a file on disk. The developer tried restarting the server with <code>pkill -f "next start"</code> and <code>pkill -f "standalone/server.js"</code>, saw no output, started a new server, and the bug still persisted for two sessions because the old process never stopped holding port 3000. What is the most transferable lesson about why the restarts failed?',
+            'Trong một sự cố Next.js ở máy cục bộ, lần dựng lại làm đổi tên file có mã băm trong <code>public/</code> (thư mục Next.js chỉ lập chỉ mục lúc khởi động máy chủ), khiến trang kẹt ở màn hình tải với lỗi 404 cho một file có sẵn trên đĩa. Người phát triển đã thử khởi động lại bằng <code>pkill -f "next start"</code> và <code>pkill -f "standalone/server.js"</code>, không thấy báo gì, chạy máy chủ mới, nhưng lỗi vẫn kéo dài hai phiên vì tiến trình cũ chưa từng nhả cổng 3000. Bài học dễ chuyển giao nhất về lý do các lần khởi động lại thất bại là gì?',
           ),
           options: [
             B(
-              'Kill by PORT, never by process name: <code>lsof -ti:3000 | xargs -r kill -9</code>. Both <code>pkill -f "next start"</code> and <code>pkill -f "standalone/server.js"</code> MISSED, because Node renames the process to <code>next-server</code> — so the new server died with EADDRINUSE while the old one kept serving, and the bug looked unfixable. A tool that reports success while matching nothing is the same failure as a green check that measures nothing',
-              'Hãy diệt theo CỔNG, đừng bao giờ theo tên tiến trình: <code>lsof -ti:3000 | xargs -r kill -9</code>. Cả <code>pkill -f "next start"</code> lẫn <code>pkill -f "standalone/server.js"</code> đều TRƯỢT, vì Node đổi tên tiến trình thành <code>next-server</code> — nên máy chủ mới chết vì EADDRINUSE trong khi máy chủ cũ vẫn phục vụ, và cái bug trông như bất trị. Một công cụ báo thành công trong khi chẳng khớp với cái gì cũng chính là kiểu hỏng của một phép kiểm xanh mà chẳng đo gì',
+              'Stop servers by PORT (e.g., <code>lsof -ti:3000 | xargs -r kill</code>) or a supervisor/PID file instead of guessing command strings with <code>pkill</code>. Next.js sets <code>process.title</code> to <code>next-server</code>, so <code>pkill -f</code> silently matched nothing while the old server kept serving and the new one failed with <code>EADDRINUSE</code>',
+              'Dừng máy chủ theo CỔNG (ví dụ <code>lsof -ti:3000 | xargs -r kill</code>) hoặc qua trình quản lý tiến trình/PID file thay vì đoán chuỗi lệnh với <code>pkill</code>. Next.js đổi <code>process.title</code> thành <code>next-server</code> nên <code>pkill -f</code> trượt trong im lặng, tiến trình cũ tiếp tục phục vụ còn tiến trình mới chết vì <code>EADDRINUSE</code>',
             ),
             B(
-              'Content-hashed filenames must be disabled for anything served from a directory the server enumerates at start-up, because a hash that changes on every build guarantees a mismatch between the manifest in memory and the files on disk',
-              'Phải tắt tên file có mã băm nội dung cho mọi thứ phục vụ từ một thư mục mà máy chủ liệt kê lúc khởi động, vì một mã băm đổi ở mọi lần dựng thì bảo đảm sẽ có một chỗ lệch giữa bản kê trong bộ nhớ và các file trên đĩa',
+              'Disable content-hashed filenames for everything served from directories enumerated at server start, because a changing hash guarantees the running manifest will drift from disk even after a clean process restart',
+              'Tắt tên file có mã băm nội dung cho mọi tệp phục vụ từ thư mục được liệt kê lúc khởi động, vì mã băm thay đổi luôn bảo đảm bản kê trong bộ nhớ sẽ lệch khỏi đĩa ngay cả sau khi khởi động lại tiến trình sạch sẽ',
             ),
             B(
-              'A loading screen must always have a timeout that renders an error state, because a spinner with no failure path converts every kind of breakage into the same symptom and removes the information a user could have reported',
-              'Một màn hình tải bắt buộc phải có một thời gian chờ để dựng ra một trạng thái lỗi, vì một vòng xoay không có đường thất bại sẽ biến mọi kiểu hỏng thành cùng một triệu chứng và xoá mất phần thông tin mà một người dùng lẽ ra đã báo lại được',
+              'Add a client-side timeout to the loading screen that triggers a hard browser reload, because a fresh reload forces the running Next.js server to re-scan <code>public/</code> and serve the new hashed bundle without needing a restart',
+              'Thêm thời gian chờ phía trình duyệt cho màn hình tải để tự tải lại trang, vì một lượt tải mới buộc máy chủ Next.js đang chạy phải quét lại thư mục <code>public/</code> và trả về gói mới mà không cần khởi động lại tiến trình',
             ),
             B(
-              'Production was never affected, so the transferable lesson is about the development environment only: the Dockerfile copies the source and then builds, and every deploy is a fresh container, which is why the class of bug cannot occur there and why local-only failures deserve less investigation time',
-              'Production chưa bao giờ bị ảnh hưởng, nên bài học chuyển giao được chỉ nói về môi trường phát triển: Dockerfile chép mã nguồn rồi mới dựng, và mỗi lần deploy là một container mới tinh, nên lớp bug này không xảy ra được ở đó, và vì thế các cú hỏng chỉ-có-ở-máy đáng được dành ít thời gian điều tra hơn',
+              'Ignore local restart failures like this because Docker builds in production copy source and start a fresh container every deploy, meaning silent no-op shutdown commands cannot cause stale-process incidents outside a developer laptop',
+              'Bỏ qua các lỗi khởi động lại kiểu này ở máy cục bộ vì Docker trên production luôn chép mã và chạy container mới mỗi lần deploy, nên các lệnh dừng tiến trình trượt trong im lặng không thể gây sự cố tiến trình cũ ngoài máy cá nhân',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Both halves of the incident are worth carrying: restart Next after changing anything in <code>public/</code>, and kill by port. But the second is the one that generalises, and note the shape it shares with the rest of the chapter — the <code>.ktx</code> preload requests still returned 200 because their names had not changed, so the Network tab looked healthy, which is worse than looking broken. Option C describes a real product improvement and would have changed the symptom without changing the diagnosis time.',
-            'Cả hai nửa của sự cố đều đáng mang theo: khởi động lại Next sau khi đổi bất cứ thứ gì trong <code>public/</code>, và diệt theo cổng. Nhưng cái thứ hai mới là cái tổng quát được, và để ý nó chung hình dạng với cả phần còn lại của chương — các lượt tải trước file <code>.ktx</code> vẫn trả về 200 vì tên chúng không đổi, nên tab Network nhìn KHOẺ MẠNH, thứ còn tệ hơn là nhìn thấy hỏng. Lựa chọn C mô tả một cải tiến sản phẩm có thật và nó sẽ đổi được TRIỆU CHỨNG mà không đổi được THỜI GIAN CHẨN ĐOÁN.',
+            'Both halves are worth remembering — restart Next.js after changing <code>public/</code>, and never trust name-based <code>pkill</code> without verifying the port is free. Next.js rewrites its own <code>process.title</code> to <code>next-server</code>, so <code>pkill -f "next start"</code> matches nothing and prints no output (and if run with <code>|| true</code> or without checking exit status, looks indistinguishable from success). Targeting the listening port or using a proper process supervisor prevents the silent no-op trap — the same failure class as a green health check that checks nothing.',
+            'Cả hai nửa đều đáng nhớ — khởi động lại Next.js sau khi sửa <code>public/</code>, và đừng tin lệnh <code>pkill</code> theo tên mà không kiểm tra cổng đã trống chưa. Chính Next.js ghi đè <code>process.title</code> thành <code>next-server</code>, nên <code>pkill -f "next start"</code> không khớp tiến trình nào và cũng không in gì ra màn hình (nếu đi kèm <code>|| true</code> hoặc không kiểm mã thoát thì trông y hệt thành công). Nhắm theo cổng đang nghe hoặc dùng trình quản lý tiến trình giúp tránh cái bẫy "lệnh chạy êm nhưng không làm gì" — cùng họ lỗi với một phép kiểm xanh nhưng không đo thứ gì.',
           ),
         }),
 
@@ -801,16 +801,16 @@ export default {
               'Chín phút từ 14:03 tới 14:12 đo thời gian thiết kế ra phương án giảm thiểu, con số mà một cuốn sổ tay vận hành cải thiện được; sổ tay dài hơn thì rút ngắn nó, và đó là thay đổi rẻ nhất có sau bất kỳ sự cố nào',
             ),
             B(
-              'TIME TO DETECT is 14:03 to 14:12, nine minutes — and a USER found it before any alert did, which is an ALERTING gap and a completely different fix from anything about the bug',
-              'THỜI GIAN PHÁT HIỆN là 14:03 tới 14:12, chín phút — và một NGƯỜI DÙNG tìm ra nó trước mọi cảnh báo, đó là một lỗ hổng CẢNH BÁO và là một cách sửa hoàn toàn khác với mọi thứ liên quan tới cái bug',
+              'A USER discovered the outage at 14:07 (4 minutes after the first 5xx) before any alert fired, and you did not engage until 14:12 (9 minutes total) — an ALERTING gap that requires fixing monitoring separately from the code bug',
+              'Một NGƯỜI DÙNG phát hiện sự cố lúc 14:07 (4 phút sau lỗi 5xx đầu tiên) trước mọi cảnh báo, còn bạn mãi tới 14:12 mới vào xem (tổng 9 phút) — một lỗ hổng CẢNH BÁO cần sửa riêng ở hệ thống giám sát chứ không chỉ sửa mã nguồn',
             ),
             B(
-              'The gap from 14:07 to 14:12 is the only one worth optimising, because the other two are bounded by human attention rather than by tooling; five minutes from report to acknowledgement is the metric an on-call rotation exists to reduce',
+              'The gap from 14:07 to 14:12 is the only one worth optimizing, because the other two are bounded by human attention rather than by tooling; five minutes from report to acknowledgement is the metric an on-call rotation exists to reduce',
               'Khoảng từ 14:07 tới 14:12 là khoảng duy nhất đáng tối ưu, vì hai khoảng kia bị chặn bởi sự chú ý của con người chứ không phải bởi công cụ; năm phút từ lúc được báo tới lúc xác nhận là chỉ số mà một ca trực tồn tại để giảm',
             ),
             B(
-              'TIME TO DIAGNOSE is 14:12 to 14:31, nineteen minutes — an OBSERVABILITY gap, and the question to ask is which single signal would have collapsed it',
-              'THỜI GIAN CHẨN ĐOÁN là 14:12 tới 14:31, mười chín phút — một lỗ hổng QUAN TRẮC, và câu hỏi cần đặt ra là TÍN HIỆU DUY NHẤT nào lẽ ra đã làm nó sụp xuống còn vài phút',
+              'TIME TO DIAGNOSE is 14:12 to 14:31 (19 minutes) — an OBSERVABILITY gap, and the post-incident question to ask is which single signal or dashboard link would have collapsed it',
+              'THỜI GIAN CHẨN ĐOÁN là 14:12 tới 14:31 (19 phút) — một lỗ hổng QUAN TRẮC, và câu hỏi cần đặt ra sau sự cố là tín hiệu hay đường dẫn bảng theo dõi nào lẽ ra đã rút ngắn nó xuống chỉ còn vài phút',
             ),
           ],
           correct: [1, 3],
@@ -827,26 +827,26 @@ export default {
           ),
           options: [
             B(
-              'The external check and the alert. Skipping the check leaves you blind to the four network layers below your process, and skipping the alert means the check is a dashboard nobody opens; both are cheap and both are usually postponed to month two',
-              'Phép kiểm bên ngoài và cái cảnh báo. Bỏ phép kiểm là để mù trước bốn tầng mạng nằm dưới tiến trình của bạn, còn bỏ cảnh báo nghĩa là phép kiểm ấy chỉ là một bảng theo dõi chẳng ai mở; cả hai đều rẻ và cả hai thường bị đẩy sang tháng thứ hai',
+              'The external check and the alert. Skipping the check leaves you blind to the network layers below your process, and skipping the alert turns the check into a dashboard nobody opens; both are cheap and usually get postponed to month two',
+              'Phép kiểm bên ngoài và cảnh báo. Bỏ phép kiểm là để mù trước các tầng mạng dưới tiến trình của bạn, còn bỏ cảnh báo khiến phép kiểm chỉ là bảng theo dõi không ai mở; cả hai đều rẻ nhưng hay bị đẩy sang tháng thứ hai',
             ),
             B(
-              'Choosing the buckets from YOUR data rather than accepting the defaults, and using <code>req.route?.path</code> rather than <code>req.path</code> for the route label. Skipping the first is the measured 69% error on an ordinary bimodal latency distribution — a p95 that reads 46.6 ms when the truth is 27.6 — and it is silent. Skipping the second lets anyone on the internet add permanent series to your Prometheus by requesting URLs that do not exist',
-              'Chọn các ô theo dữ liệu CỦA BẠN thay vì nhận bộ mặc định, và dùng <code>req.route?.path</code> chứ không phải <code>req.path</code> cho nhãn route. Bỏ cái thứ nhất là nhận sai số 69% đã đo được trên một phân bố độ trễ hai đỉnh bình thường — một p95 đọc ra 46,6 ms trong khi sự thật là 27,6 — và nó IM LẶNG. Bỏ cái thứ hai là để bất kỳ ai trên internet cũng thêm được chuỗi vĩnh viễn vào Prometheus của bạn chỉ bằng cách gọi tới những URL không tồn tại',
+              'Sizing histogram buckets from YOUR latency data instead of defaults, and labeling routes with <code>req.baseUrl + req.route.path</code> (plus an <code>"unmatched"</code> fallback) instead of raw <code>req.path</code> — avoiding skewed quantiles and unbounded series',
+              'Chọn các ô histogram từ dữ liệu độ trễ CỦA BẠN thay vì mặc định, và gắn nhãn route bằng <code>req.baseUrl + req.route.path</code> (kèm giá trị dự phòng <code>"unmatched"</code>) thay vì <code>req.path</code> thô — tránh méo phân vị và nổ chuỗi',
             ),
             B(
-              'Binding <code>/metrics</code> to the internal network, and setting a scrape timeout below the scrape interval. Skipping the first publishes an inventory of your system; skipping the second means a slow scrape overlaps the next one and both time out, so every metric goes stale at once',
-              'Buộc <code>/metrics</code> vào mạng nội bộ, và đặt thời gian chờ lấy mẫu thấp hơn chu kỳ lấy mẫu. Bỏ cái thứ nhất là công bố một bản kiểm kê hệ thống của bạn; bỏ cái thứ hai nghĩa là một lượt lấy mẫu chậm chồng lên lượt kế tiếp và cả hai cùng hết giờ, nên mọi chỉ số cùng lúc trở nên cũ',
+              'Binding <code>/metrics</code> to the internal network and setting a scrape timeout below the scrape interval. Skipping the first leaks an internal inventory; skipping the second lets slow scrapes overlap and stall every metric at once',
+              'Buộc <code>/metrics</code> vào mạng nội bộ và đặt thời gian chờ lấy mẫu nhỏ hơn chu kỳ lấy mẫu. Bỏ cái đầu là lộ bản kiểm kê nội bộ; bỏ cái sau khiến các lượt lấy mẫu chậm chồng lên nhau làm mọi chỉ số cùng bị cũ',
             ),
             B(
-              'The two business counters. Skipping them means every metric you have measures the SYSTEM and none measures whether it does its job, which is the failure where a broken login URL leaves every system metric green — several of them the greenest they have ever been',
-              'Hai cái counter nghiệp vụ. Bỏ chúng nghĩa là mọi chỉ số bạn có đều đo HỆ THỐNG và không cái nào đo xem nó có làm được việc của nó không, chính là kiểu hỏng mà một URL đăng nhập gãy để lại mọi chỉ số hệ thống đều xanh — vài cái còn xanh nhất từ trước tới nay',
+              'Adding two business counters alongside HTTP metrics. Skipping them means every chart measures system health rather than user outcomes, so a broken login URL leaves every infrastructure panel green while users cannot sign in',
+              'Thêm hai bộ đếm nghiệp vụ bên cạnh chỉ số HTTP. Bỏ chúng nghĩa là mọi đồ thị chỉ đo sức khoẻ hệ thống mà không đo kết quả người dùng, nên một URL đăng nhập gãy khiến mọi bảng hạ tầng đều xanh trong khi khách không vào được',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'All four options describe real items from the plan, and the two in the answer are the ones that are invisible when skipped. That is the pattern worth carrying out of the chapter: the mistakes that survive are the ones with no error attached. Note the ordering logic of week one as a whole — you can only choose buckets from your data because day one already gave you a request-completion line with <code>ms</code> in it, so one expensive log query, run once, produces the boundaries.',
-            'Cả bốn lựa chọn đều mô tả những hạng mục có thật trong kế hoạch, và hai cái trong đáp án là hai cái VÔ HÌNH khi bị bỏ. Đó là khuôn mẫu đáng mang ra khỏi chương này: những sai lầm sống sót là những sai lầm không có lỗi nào gắn kèm. Để ý luôn logic thứ tự của cả tuần đầu — bạn chọn được các ô từ dữ liệu của mình chỉ vì ngày đầu tiên đã cho bạn một dòng log hoàn tất request có <code>ms</code> trong đó, nên một truy vấn log đắt tiền, chạy đúng một lần, là sinh ra được các ranh giới.',
+            'Both items in the correct answer fail silently with no error message attached. Default histogram buckets are generic and can severely skew linear interpolation for p95/p99 whenever your real latencies fall inside a wide bucket. For the route label in Express, raw <code>req.path</code> lets arbitrary 404 probes or IDs create permanent cardinality explosion in Prometheus; using <code>req.route ? req.baseUrl + req.route.path : "unmatched"</code> handles both mounted sub-routers (preserving <code>baseUrl</code>) and unmatched 404 requests safely. You can choose buckets from real data because day-one request logs already record durations.',
+            'Cả hai chi tiết trong đáp án đều hỏng trong im lặng mà không báo lỗi. Bộ ô histogram mặc định mang tính chung chung và có thể làm lệch mạnh phép nội suy p95/p99 khi độ trễ thực của bạn rơi vào khoảng ô quá rộng. Với nhãn route trong Express, dùng <code>req.path</code> thô cho phép bất kỳ ai gọi URL 404 hoặc ID ngẫu nhiên làm nổ lực lượng chuỗi trong Prometheus; dùng <code>req.route ? req.baseUrl + req.route.path : "unmatched"</code> vừa giữ đủ tiền tố <code>baseUrl</code> của router lồng nhau vừa chặn an toàn các request 404 không khớp route. Bạn chọn được bộ ô từ dữ liệu thật nhờ log request của ngày đầu đã ghi sẵn thời lượng.',
           ),
         }),
 
@@ -857,26 +857,26 @@ export default {
           ),
           options: [
             B(
-              'That the free tiers are large enough to make the comparison moot: with the "5xx only" rule this repository would use a fraction of a typical monthly event allowance, so the cost being avoided is close to zero and the RAM is the only real number in the comparison',
-              'Rằng các gói miễn phí đủ lớn tới mức phép so sánh trở nên vô nghĩa: với luật "chỉ 5xx", kho này chỉ dùng một phần nhỏ hạn mức sự kiện hằng tháng thông thường, nên khoản chi phí né được gần bằng 0 và phần RAM là con số thật duy nhất trong phép so sánh',
+              'That hosted free tiers already cover unlimited log and error retention, so the avoided vendor bill is guaranteed to stay zero regardless of traffic growth and RAM usage is the only trade-off worth considering',
+              'Rằng các gói miễn phí của nhà cung cấp đã phủ trọn việc lưu log và lỗi không giới hạn, nên hoá đơn né được chắc chắn mãi bằng 0 bất kể lưu lượng tăng thế nào và chỉ còn phần RAM là đáng cân nhắc',
             ),
             B(
-              'That a self-hosted store needs its own database, its own backups and its own migrations, so the operational surface roughly doubles; the RAM is affordable and the maintenance is what actually makes it a bad trade on a one-person project',
-              'Rằng một kho tự dựng cần cơ sở dữ liệu riêng, bản sao lưu riêng và các lần migration riêng, nên bề mặt vận hành gần như tăng gấp đôi; phần RAM thì kham được và chính phần bảo trì mới làm cho đây là một cuộc đổi chác tồi với một dự án một người',
+              'That a self-hosted stack mainly adds extra backups and schema migrations, while RAM and disk on a 6 GB VPS already running seven services are still comfortably sufficient for an error tracker and log store',
+              'Rằng hệ thống tự dựng chủ yếu chỉ thêm việc sao lưu và chạy migration, còn phần RAM và dung lượng đĩa trên một VPS 6 GB đang gánh bảy dịch vụ vẫn thừa sức chạy thêm bộ theo dõi lỗi lẫn kho log',
             ),
             B(
-              'That the ingest path competes with the request path for the event loop, since both run on the same host: a burst of errors during an incident is exactly when the tracker is busiest, so self-hosting couples your error volume to your request latency',
-              'Rằng đường nạp dữ liệu tranh vòng lặp sự kiện với đường request, vì cả hai chạy trên cùng một máy: một trận lũ lỗi trong lúc có sự cố đúng là lúc bộ theo dõi bận nhất, nên tự dựng là ghép lượng lỗi của bạn vào độ trễ request của bạn',
+              'That the error tracker\'s ingest path directly shares the backend\'s Node.js event loop because both containers sit on the same VPS, coupling error-burst ingestion straight to HTTP request latency',
+              'Rằng đường nạp dữ liệu của bộ theo dõi lỗi dùng chung trực tiếp vòng lặp sự kiện Node.js với backend vì cả hai container nằm trên cùng một VPS, ghép thẳng bão lỗi vào độ trễ request HTTP',
             ),
             B(
-              'That your MONITORING dies during the incident that fills its disk. About a gigabyte of RAM across two containers, a second Postgres to back up and migrate, and event storage on the SAME disk that already had a disk-full outage — the one a weekly cleanup job exists to prevent. It is exactly when you need the tracker that it is most likely to be down. Self-host when data residency is non-negotiable, when volume makes a hosted plan genuinely expensive, or when it runs on DIFFERENT hardware from the thing it watches',
-              'Rằng HỆ GIÁM SÁT của bạn sẽ chết trong đúng cái sự cố làm đầy đĩa của nó. Cỡ một gigabyte RAM cho hai container, một Postgres thứ hai phải sao lưu và migration, và chỗ lưu sự kiện nằm trên CHÍNH cái đĩa đã từng có một cú sập vì hết chỗ — cái đĩa mà một việc dọn dẹp hằng tuần tồn tại để bảo vệ. Đúng vào lúc bạn cần bộ theo dõi ấy nhất thì nó lại nhiều khả năng chết nhất. Chỉ tự dựng khi việc dữ liệu phải nằm trong lãnh thổ là điều không thương lượng được, khi khối lượng làm cho một gói có người vận hành đắt thật, hoặc khi nó chạy trên PHẦN CỨNG KHÁC với thứ nó canh chừng',
+              'Shared fate and resource contention: running monitoring on the same tight 6 GB host means a disk-full, OOM, or host crash knocks out your tracker and log store right when you need them; self-host only on separate hardware',
+              'Chung điểm chết và tranh tài nguyên: chạy giám sát trên chính VPS 6 GB chật chội khiến đầy đĩa, OOM hay sập máy hạ gục luôn bộ theo dõi lỗi và kho log đúng lúc cần nhất; chỉ nên tự dựng trên phần cứng riêng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The rule about not running your monitoring on the machine it monitors is not a preference — it is the one property that decides whether the tool is there when it matters. Options A and B are both true and both secondary; they argue about cost and maintenance, and the failure mode above is about availability at the exact moment of need. The same reasoning is why the external uptime check runs on GitHub\'s infrastructure rather than on the VPS.',
-            'Cái luật không chạy hệ giám sát trên chính cái máy nó giám sát không phải một sở thích — nó là thuộc tính DUY NHẤT quyết định công cụ ấy có mặt hay không vào lúc cần. Lựa chọn A và B đều đúng và đều thứ yếu; chúng bàn về chi phí và bảo trì, còn kiểu hỏng ở trên là chuyện CÓ MẶT vào đúng khoảnh khắc cần. Cùng lối suy luận ấy là lý do phép kiểm sống-chết từ bên ngoài chạy trên hạ tầng của GitHub chứ không chạy trên VPS.',
+            'Running observability on the same machine it observes creates a shared failure domain: when an incident spikes error logs, fills the disk, or triggers OOM kills on an already crowded 6 GB VPS (seven services running), the monitoring tools compete for memory and disk and often go down right alongside the app. Self-hosted stacks also vary widely in footprint (from lightweight tools like GlitchTip or Loki up to full Sentry clusters requiring 16+ GB RAM), but regardless of tool choice, monitoring should live on independent infrastructure unless data residency or high volume justifies dedicated separate hardware. That is the same reason external uptime probes run outside the VPS.',
+            'Chạy hệ thống quan trắc ngay trên cái máy nó đang giám sát tạo ra điểm chết chung: khi sự cố làm bão log lỗi, đầy đĩa hoặc gây OOM trên chiếc VPS 6 GB vốn đã gánh bảy dịch vụ, công cụ giám sát vừa tranh RAM/đĩa vừa dễ chết cùng lúc với ứng dụng. Chi phí tài nguyên của công cụ tự dựng cũng rất khác nhau (từ bộ gọn như GlitchTip hay Loki cho tới cụm Sentry đầy đủ cần từ 16 GB RAM trở lên), nhưng dù chọn công cụ nào thì hệ giám sát vẫn nên nằm trên hạ tầng độc lập trừ khi quy định dữ liệu hoặc lưu lượng lớn đòi hỏi dựng riêng trên máy khác. Đó cũng là lý do phép kiểm sống-chết chạy từ hạ tầng bên ngoài VPS.',
           ),
         }),
 
@@ -887,20 +887,20 @@ export default {
           ),
           options: [
             B(
-              'EACH STAGE IS USEFUL ALONE. A project abandoned at week two should leave you better off than not starting, and this ordering guarantees that — whereas an ordering that goes collector, then tracing, then dashboards, and eventually correlation leaves you with infrastructure and no answers',
-              'MỖI GIAI ĐOẠN TỰ NÓ ĐÃ CÓ ÍCH. Một dự án bỏ dở ở tuần thứ hai vẫn phải để bạn ở trạng thái tốt hơn là không bắt đầu, và thứ tự này bảo đảm được điều đó — trong khi một thứ tự đi theo lối bộ thu gom, rồi trace, rồi bảng theo dõi, rồi mãi sau mới tới việc nối ngữ cảnh sẽ để lại cho bạn một đống hạ tầng mà không có câu trả lời nào',
+              'EACH STAGE IS USEFUL ALONE: even if you stop after week two, you are still far better off than not starting — unlike building collectors, tracing, and dashboards first with no correlated answers yet',
+              'MỖI GIAI ĐOẠN TỰ NÓ ĐÃ CÓ ÍCH: dù dừng lại ở tuần thứ hai, bạn vẫn ở trạng thái tốt hơn nhiều so với chưa làm gì — trái ngược với kiểu dựng bộ thu gom, trace và bảng theo dõi trước nhưng chưa nối ra câu trả lời nào',
             ),
             B(
-              'It front-loads the cheapest items so the total cost is spread evenly, which is what makes it possible to schedule against feature work; the ordering is a budgeting device rather than a technical dependency chain',
-              'Nó dồn các hạng mục rẻ nhất lên trước để tổng chi phí được trải đều, và chính điều đó cho phép xếp lịch song song với việc làm tính năng; thứ tự này là một công cụ phân bổ ngân sách chứ không phải một chuỗi phụ thuộc kỹ thuật',
+              'It front-loads the cheapest items so cloud bills stay evenly spread across quarters, making observability easy to schedule next to features; the ordering is purely a budgeting technique rather than an engineering choice',
+              'Nó dồn các hạng mục rẻ nhất lên trước để chi phí hạ tầng trải đều theo quý, giúp công việc quan trắc dễ xếp lịch cạnh tính năng; thứ tự này thuần tuý là mẹo chia ngân sách chứ không phải lựa chọn kỹ thuật',
             ),
             B(
-              'It matches the order in which the chapters were written, so each stage can be completed by re-reading exactly one chapter; the pedagogical alignment is what keeps the plan followable without a second reference document',
-              'Nó khớp với thứ tự các chương được viết ra, nên mỗi giai đoạn hoàn thành được chỉ bằng cách đọc lại đúng một chương; sự khớp về mặt sư phạm ấy là thứ giữ cho kế hoạch đi theo được mà không cần một tài liệu tham chiếu thứ hai',
+              'It mirrors the textbook chapter sequence so each milestone maps one-to-one to a single chapter; keeping that pedagogical alignment is the main reason teams can execute the plan without writing a separate runbook',
+              'Nó chép đúng thứ tự chương sách để mỗi cột mốc tương ứng một-một với một chương duy nhất; giữ đúng mạch sư phạm đó là lý do chính giúp nhóm thực thi kế hoạch mà không cần viết thêm sổ tay vận hành riêng',
             ),
             B(
-              'It defers every decision that requires data until data exists, so no stage can be started before its inputs are available; the ordering is derived mechanically from the dependency graph rather than chosen',
-              'Nó hoãn mọi quyết định cần dữ liệu lại cho tới khi dữ liệu tồn tại, nên không giai đoạn nào bắt đầu được trước khi có đầu vào của nó; thứ tự này được suy ra một cách máy móc từ đồ thị phụ thuộc chứ không phải được chọn',
+              'It strictly defers every stage until prior data exists, so no later step could even be started out of order; the schedule is forced mechanically by hard technical dependencies rather than chosen for incremental value',
+              'Nó hoãn chặt mọi giai đoạn cho tới khi có dữ liệu của bước trước, khiến không bước nào phía sau bắt đầu sớm hơn được; lịch trình này bị ép máy móc bởi phụ thuộc kỹ thuật cứng chứ không phải chọn theo giá trị tăng dần',
             ),
           ],
           correct: 0,
@@ -912,61 +912,61 @@ export default {
 
         mcq({
           prompt: B(
-            'A team adopts OpenTelemetry before adding request ids to their log lines. What do they end up with?',
-            'Một nhóm áp dụng OpenTelemetry trước khi thêm request id vào các dòng log của họ. Cuối cùng họ có được gì?',
+            'A team adopts OpenTelemetry tracing for HTTP and database spans while leaving their application logs without request or trace IDs (no SDK log-injection instrumentation enabled). What do they end up with?',
+            'Một nhóm áp dụng OpenTelemetry tracing cho các span HTTP và cơ sở dữ liệu nhưng vẫn để các dòng log ứng dụng không có request ID hay trace ID (không bật instrumentation chèn ID tự động vào log). Cuối cùng họ nhận được gì?',
           ),
           options: [
             B(
-              'A duplicated correlation mechanism, because the SDK generates its own trace id per request and the log lines will eventually carry a second one; the two ids then have to be reconciled, which is more work than adding the log field would have been',
-              'Một cơ chế nối ngữ cảnh bị trùng lặp, vì SDK tự sinh trace id riêng cho mỗi request và các dòng log rồi cũng sẽ mang thêm một cái thứ hai; hai cái id sau đó phải được hoà giải với nhau, tốn công hơn là thêm cái trường log ngay từ đầu',
+              'A duplicated correlation mechanism, because the tracing SDK generates a trace ID per request and logs automatically receive a conflicting second ID; reconciling the two IDs takes more work than skipping tracing altogether',
+              'Một cơ chế nối ngữ cảnh bị trùng lặp, vì SDK tracing sinh trace ID cho mỗi request còn log tự động nhận một ID thứ hai xung đột với nó; hoà giải hai ID này tốn công hơn hẳn việc bỏ luôn tracing',
             ),
             B(
-              'A working system with a gap only at the queue boundary, because auto-instrumentation covers HTTP and the database but cannot follow a job that outlives its request; that gap is the one thing log ids would have covered and everything else works',
-              'Một hệ thống chạy được với đúng một chỗ hổng ở ranh giới hàng đợi, vì đo tự động phủ được HTTP và cơ sở dữ liệu nhưng không theo nổi một việc sống lâu hơn cái request sinh ra nó; chỗ hổng ấy là thứ duy nhất mà id trong log lẽ ra đã phủ, còn mọi thứ khác đều chạy',
+              'A complete debugging workflow with a gap only at async job queues, because auto-instrumentation covers HTTP and SQL spans while only background jobs that outlive a request need log IDs to diagnose what went wrong',
+              'Một quy trình gỡ lỗi trọn vẹn chỉ hổng đúng ở ranh giới hàng đợi bất đồng bộ, vì đo tự động đã phủ HTTP và SQL còn chỉ những tác vụ nền sống lâu hơn request mới cần ID trong log để tìm ra chuyện gì xảy ra',
             ),
             B(
-              'A waterfall with no explanation attached. A trace tells you WHICH span was slow; it cannot tell you what that span was doing, because that is in the logs — and without an id in the log line there is no query that finds them. You need all three pillars and in a specific order: a metric says something is wrong and how often, a trace says WHERE, a log says WHY',
-              'Một biểu đồ thác không kèm lời giải thích nào. Một trace nói cho bạn span NÀO chậm; nó không nói được span ấy đang LÀM GÌ, vì điều đó nằm trong log — và không có id trong dòng log thì chẳng có truy vấn nào tìm ra chúng. Bạn cần cả ba trụ cột và theo một thứ tự cụ thể: một chỉ số nói rằng có gì đó sai và sai bao lâu một lần, một trace nói SAI Ở ĐÂU, một dòng log nói VÌ SAO',
+              'A waterfall with no explanation attached: a trace shows WHICH span was slow, not what your code did inside it, and without a trace or request ID in logs no query can pull up matching lines',
+              'Biểu đồ thác thiếu lời giải thích: trace chỉ cho biết span NÀO chậm chứ không nói mã làm gì bên trong, và thiếu trace ID hay request ID trong log thì không truy vấn nào kéo ra được dòng khớp',
             ),
             B(
-              'A more expensive but otherwise equivalent system, since a trace already carries the timing and the attributes that a structured log line would have carried; the log ids are a convenience for people who prefer text, and the real cost of skipping them is only ergonomic',
-              'Một hệ thống đắt hơn nhưng ngoài ra thì tương đương, vì một trace vốn đã mang theo phần thời gian và các thuộc tính mà một dòng log có cấu trúc lẽ ra mang; các id trong log là một tiện lợi cho những người thích đọc chữ, và cái giá thật của việc bỏ chúng chỉ là về mặt tiện dụng',
+              'A pricier but functionally equivalent setup, since trace spans already record every structured business attribute and error detail that logs hold; putting IDs in text logs is purely a personal preference for grep users',
+              'Một hệ thống đắt hơn nhưng tương đương về chức năng, vì các span của trace vốn đã lưu đủ mọi thuộc tính nghiệp vụ và chi tiết lỗi mà log có; đưa ID vào log văn bản chỉ là sở thích cá nhân của người quen dùng grep',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'This is why "tracing before correlation" is on the do-not-build list, and it is the same failure the cross-tool link ordering warns about: build the ids first, because every other jump becomes possible afterwards even by copy-paste, and nothing else works without them. Option B is wrong on a detail worth knowing — the queue boundary is handled in tracing by a span LINK rather than a parent, because the work is caused-by but not contained-in the request.',
-            'Đây là lý do "trace trước khi nối ngữ cảnh" nằm trong danh sách ĐỪNG DỰNG, và nó cũng chính là kiểu hỏng mà phần thứ tự nối các công cụ đã cảnh báo: hãy dựng các id trước, vì sau đó mọi bước nhảy khác đều khả thi kể cả bằng chép-dán, và không có chúng thì chẳng thứ nào chạy. Lựa chọn B sai ở một chi tiết đáng biết — ranh giới hàng đợi trong tracing được xử lý bằng một span LINK chứ không phải một quan hệ cha-con, vì phần việc ấy được GÂY RA BỞI request chứ không NẰM TRONG request.',
+            'You need all three pillars working together: metrics tell you something is wrong and how often, traces tell you WHERE time was spent, and logs tell you WHY. Note that OpenTelemetry does offer logger instrumentation (for pino, winston, bunyan, etc.) that injects <code>trace_id</code> and <code>span_id</code> automatically — if you skip both manual request IDs and that log-injection hook, you end up with traces that cannot jump to logs. Option B is also worth clarifying: async queue boundaries in tracing use a span LINK rather than a parent-child span because the job is triggered by, not contained inside, the HTTP request.',
+            'Bạn cần cả ba trụ cột nối với nhau: chỉ số báo có gì sai và tần suất bao nhiêu, trace chỉ rõ chậm Ở ĐÂU, còn log giải thích VÌ SAO. Lưu ý rằng OpenTelemetry có sẵn bộ instrumentation cho logger (như pino, winston, bunyan) để tự động chèn <code>trace_id</code> và <code>span_id</code> — nếu bạn bỏ qua cả request ID thủ công lẫn phần chèn ID của SDK đó, bạn sẽ có những trace không tìm được log tương ứng. Về lựa chọn B: ranh giới hàng đợi bất đồng bộ trong tracing được nối bằng span LINK chứ không phải quan hệ cha-con, vì tác vụ nền được kích hoạt bởi request chứ không nằm bên trong vòng đời request.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'The four hour-one fixes take under two hours together. A colleague frames the work as "quality versus speed" and schedules it after the current feature. What is the accurate framing, and why does the quality framing fail in a specific way?',
-            'Bốn khiếm khuyết cần sửa trong giờ đầu cộng lại tốn chưa tới hai tiếng. Một đồng nghiệp đóng khung việc đó thành "chất lượng đối lại tốc độ" rồi xếp nó sau tính năng đang làm. Cách đóng khung CHÍNH XÁC là gì, và vì sao cách đóng khung theo chất lượng lại hỏng theo một kiểu rất cụ thể?',
+            'Four quick fixes — pointing container liveness checks away from the database, forwarding nginx\'s <code>$request_id</code>, logging that ID automatically, and setting Docker log-rotation limits — take under two hours total. A colleague frames this as "quality versus speed" and defers it until after the current feature. What is the more accurate framing, and why does the "quality" framing fail?',
+            'Bốn việc sửa nhanh — tách liveness check của container khỏi cơ sở dữ liệu, chuyển tiếp <code>$request_id</code> từ nginx, tự động ghi ID đó vào log, và đặt giới hạn xoay vòng log Docker — cộng lại tốn chưa tới hai tiếng. Một đồng nghiệp gọi đây là "chất lượng đối lại tốc độ" rồi đẩy ra sau tính năng đang làm. Cách nhìn CHÍNH XÁC hơn là gì, và vì sao cách đóng khung "chất lượng" lại hỏng?',
           ),
           options: [
             B(
-              'The accurate framing is that these are BUGS with names and line numbers, each removing a specific failure that has already happened to this repository or is one Postgres hiccup away — and the measured difference on one incident was six steps and about twenty-five minutes against one query and about forty seconds. The quality framing fails specifically: it invites the work to lose to the next feature permanently, and then it only gets prioritised AFTER an incident, when it is done under pressure, badly, and only for the thing that just broke',
-              'Cách đóng khung chính xác là: đây là những cái BUG có tên và có số dòng, mỗi cái gỡ bỏ một cú hỏng cụ thể đã từng xảy ra với kho này hoặc chỉ cách một cú nấc của Postgres — và chênh lệch đo được trên MỘT sự cố là sáu bước và cỡ hai mươi lăm phút so với một truy vấn và cỡ bốn mươi giây. Cách đóng khung theo chất lượng hỏng rất cụ thể: nó mời gọi phần việc ấy thua tính năng kế tiếp một cách VĨNH VIỄN, rồi nó chỉ được ưu tiên SAU một sự cố, lúc bị làm dưới áp lực, làm ẩu, và chỉ làm cho đúng cái vừa hỏng',
+              'They are concrete operational bugs and incident-response speedups, not optional polish. Calling them "quality vs. speed" makes them lose to features indefinitely until an outage forces hurried, partial fixes under pressure',
+              'Đây là các lỗi vận hành cụ thể và cách rút ngắn xử lý sự cố, không phải trau chuốt tuỳ chọn. Gọi là "chất lượng đổi tốc độ" khiến chúng mãi xếp sau tính năng cho đến khi sự cố nổ ra mới phải vá vội dưới áp lực',
             ),
             B(
-              'The accurate framing is risk transfer: two hours now buys down the probability of a long outage later, so the decision is an expected-value calculation and should be made with the same arithmetic as any insurance purchase rather than as a values statement',
-              'Cách đóng khung chính xác là chuyển giao rủi ro: hai tiếng bây giờ mua rẻ đi xác suất một cú sập dài về sau, nên quyết định này là một phép tính kỳ vọng và nên được ra bằng đúng thứ số học của một hợp đồng bảo hiểm chứ không phải bằng một tuyên bố về giá trị',
+              'They are pure financial risk transfer: two hours upfront lowers the expected probability of future outages, so the decision should be resolved solely through an insurance expected-value formula rather than engineering triage',
+              'Đây thuần tuý là bài toán chuyển giao rủi ro tài chính: bỏ hai giờ lúc này để giảm xác suất kỳ vọng của sự cố tương lai, nên quyết định chỉ cần giải bằng công thức kỳ vọng bảo hiểm thay vì đánh giá kỹ thuật',
             ),
             B(
-              'The accurate framing is that the four fixes are prerequisites for the rest of the plan, so scheduling them later does not defer two hours, it defers every stage that depends on them; the quality framing fails because it treats a dependency as a preference',
-              'Cách đóng khung chính xác là bốn cái sửa ấy là điều kiện tiên quyết cho phần còn lại của kế hoạch, nên xếp chúng ra sau không phải hoãn hai tiếng mà là hoãn MỌI giai đoạn phụ thuộc vào chúng; cách đóng khung theo chất lượng hỏng vì nó coi một quan hệ phụ thuộc như một sở thích',
+              'They are strict technical prerequisites for every later observability stage, so deferring them blocks deploying Prometheus metrics or external uptime checks; the quality framing fails because it treats a hard build dependency as optional',
+              'Chúng là điều kiện kỹ thuật bắt buộc cho mọi giai đoạn quan trắc sau đó, nên trì hoãn chúng sẽ chặn luôn việc dựng chỉ số Prometheus hay phép kiểm sống-chết ngoài; cách gọi "chất lượng" sai vì coi phụ thuộc cứng như tuỳ chọn',
             ),
             B(
-              'The accurate framing is that three of the four are one-line changes and the fourth is twelve lines, so the comparison is not with the current feature at all but with a coffee break; the quality framing fails because it implies a trade-off where the cost is too small to trade',
-              'Cách đóng khung chính xác là ba trong bốn cái chỉ là thay đổi một dòng còn cái thứ tư là mười hai dòng, nên phép so sánh không phải với tính năng đang làm mà là với một lần nghỉ uống cà phê; cách đóng khung theo chất lượng hỏng vì nó ngụ ý một cuộc đánh đổi trong khi chi phí quá nhỏ để đem ra đổi',
+              'They are trivial one-line config tweaks whose total effort equals a short coffee break rather than a scheduled task, so the quality framing fails simply because the work is too tiny to track on a sprint board',
+              'Chúng chỉ là vài dòng cấu hình vụn vặt tốn công ngang một cữ nghỉ giải lao chứ không phải đầu việc cần lên lịch, nên cách gọi "chất lượng" sai đơn giản vì khối lượng quá bé không đáng đưa vào bảng công việc',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Two hours of work pays back on the third incident, and there will be a third incident. The four items are worth naming again because none of them is speculative: point the compose healthcheck at <code>/health/live</code> so a twenty-second Postgres stall stops restarting healthy containers; forward and log nginx\'s <code>$request_id</code>; read the request context inside <code>emit()</code> so all 370 existing logger calls gain an id without being touched; and set <code>max-size</code> and <code>max-file</code> on all seven services, on the disk that holds Postgres.',
-            'Hai tiếng làm việc hoàn vốn ở sự cố thứ ba, và sẽ có một sự cố thứ ba. Bốn hạng mục ấy đáng gọi tên lại vì không cái nào là suy đoán: trỏ healthcheck trong compose vào <code>/health/live</code> để một cú đứng hai mươi giây của Postgres thôi khởi động lại những container khoẻ mạnh; chuyển tiếp và ghi log <code>$request_id</code> của nginx; đọc ngữ cảnh request ngay bên trong <code>emit()</code> để cả 370 lời gọi logger đang có đều có id mà không phải sửa cái nào; và đặt <code>max-size</code> cùng <code>max-file</code> cho cả bảy dịch vụ, trên chính cái đĩa đang chứa Postgres.',
+            'None of those four items is speculative polish — each removes a concrete failure mode or slashes debugging time: pointing Compose healthchecks at <code>/health/live</code> stops brief database hiccups from triggering container restart loops; forwarding nginx\'s <code>$request_id</code> and reading request context in your shared logger turns multi-step log archaeology into one query; and setting <code>max-size</code>/<code>max-file</code> keeps container logs from filling the host disk. Framing concrete operational fixes as "quality vs. speed" almost always pushes them behind feature deadlines until a real incident forces rushed work on only the single piece that just broke.',
+            'Không mục nào trong bốn việc đó là tô vẽ lý thuyết — mỗi mục gỡ một kiểu hỏng cụ thể hoặc rút mạnh thời gian điều tra: trỏ healthcheck Compose vào <code>/health/live</code> ngăn một cú khựng ngắn của DB làm container khởi động lại liên tục; chuyển tiếp <code>$request_id</code> từ nginx và tự đọc ngữ cảnh request trong logger dùng chung biến việc lục log nhiều bước thành một truy vấn; còn đặt <code>max-size</code>/<code>max-file</code> ngăn log container làm đầy đĩa máy chủ. Đóng khung những lỗi vận hành cụ thể thành "chất lượng đổi tốc độ" gần như luôn khiến chúng xếp sau tính năng mới cho tới khi sự cố nổ ra mới phải vá vội đúng chỗ vừa gãy.',
           ),
         }),
 
@@ -977,56 +977,56 @@ export default {
           ),
           options: [
             B(
-              'Filter to the backend container at ingest and promote <code>msg</code> to a label. The first keeps the ingest bill proportional to the service you care about; the second makes the most common query — find every occurrence of one event — an index lookup rather than a scan',
-              'Lọc về riêng container backend ngay lúc nạp và nâng <code>msg</code> lên thành một nhãn. Cái thứ nhất giữ hoá đơn nạp dữ liệu tỉ lệ với đúng cái dịch vụ bạn quan tâm; cái thứ hai biến truy vấn thường gặp nhất — tìm mọi lần xảy ra của một sự kiện — thành một phép tra chỉ mục thay vì một phép quét',
+              'Filter to the backend container at ingest and promote <code>msg</code> to a label. The first keeps ingest volume tied only to your app code; the second turns searching for a specific log event into a fast index lookup rather than a scan',
+              'Lọc riêng container backend ngay lúc nạp và nâng <code>msg</code> lên thành nhãn. Cái đầu giữ lượng dữ liệu nạp chỉ gắn với mã ứng dụng của bạn; cái sau biến việc tìm một sự kiện log cụ thể thành phép tra chỉ mục nhanh thay vì quét',
             ),
             B(
-              'Ship EVERY container and filter at QUERY time, and do NOT promote <code>msg</code> to a label. The first prevents the blind spot where nginx returns 502, the backend log is clean because the backend never received the request, and the only evidence lives in the container the shipper was told to ignore. The second prevents 325 distinct message values turning 28 streams into 9,100 — a 325× increase that lands within 10% of the default active-stream limit before a single new log statement is written',
-              'Đẩy MỌI container ra ngoài và lọc lúc TRUY VẤN, và ĐỪNG nâng <code>msg</code> lên thành nhãn. Cái thứ nhất ngăn được điểm mù mà nginx trả 502, log backend thì sạch bong vì backend chưa từng nhận được request ấy, và bằng chứng duy nhất nằm trong đúng cái container mà trình thu gom được bảo là hãy bỏ qua. Cái thứ hai ngăn 325 giá trị thông điệp riêng biệt biến 28 luồng thành 9.100 — tăng 325 lần và chạm tới trong vòng 10% của trần luồng-đang-hoạt-động mặc định trước khi có thêm một câu lệnh log mới nào',
+              'Ship EVERY container and filter at query time, and never promote <code>msg</code> to a label — catching nginx 502s that never reach the backend while avoiding a stream-cardinality explosion',
+              'Đẩy log MỌI container rồi lọc lúc truy vấn, và không nâng <code>msg</code> thành nhãn — bắt được lỗi nginx 502 chưa từng tới backend đồng thời tránh bùng nổ số lượng luồng log',
             ),
             B(
-              'Ship every container but promote <code>level</code> and <code>msg</code> together, because the pair is what makes an error-rate graph possible without parsing; the cardinality cost is bounded by the number of distinct messages that ever appear at error level, which is small',
-              'Đẩy mọi container ra ngoài nhưng nâng CẢ <code>level</code> lẫn <code>msg</code> lên thành nhãn, vì chính cặp đó làm cho một đồ thị tỉ lệ lỗi khả thi mà không cần phân giải; chi phí lực lượng bị chặn bởi số thông điệp riêng biệt từng xuất hiện ở mức error, và con số đó thì nhỏ',
+              'Ship every container while promoting both <code>level</code> and <code>msg</code> to labels so error-rate graphs work without parsing; cardinality stays small because only distinct messages that appear at error level create new streams',
+              'Đẩy mọi container nhưng nâng cả <code>level</code> lẫn <code>msg</code> thành nhãn để vẽ đồ thị tỉ lệ lỗi không cần phân giải; lực lượng vẫn nhỏ vì chỉ những thông điệp riêng biệt xuất hiện ở mức error mới tạo luồng mới',
             ),
             B(
-              'Filter at ingest and tighten rotation at the same time, because the two changes are what let the local disk and the retention window stop fighting; promoting labels is a separate question that only matters once you exceed the free tier of the store',
-              'Lọc lúc nạp và siết xoay vòng cùng lúc, vì hai thay đổi đó là thứ làm cho đĩa cục bộ và cửa sổ giữ log thôi đánh nhau; chuyện nâng nhãn là một câu hỏi riêng và chỉ đáng bận tâm khi bạn vượt quá gói miễn phí của cái kho',
+              'Filter at ingest and shrink local log rotation at the same time so disk usage and cloud retention stay aligned; label promotion is purely a billing question that only matters once you exceed a log store\'s free-tier quota',
+              'Lọc ngay lúc nạp và thu hẹp xoay vòng log cục bộ cùng lúc để dung lượng đĩa và thời hạn lưu khớp nhau; chuyện nâng nhãn thuần tuý là vấn đề chi phí chỉ đáng lo sau khi vượt hạn mức gói miễn phí của kho log',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'A filtered pipeline is invisible by construction: it looks perfectly healthy, because everything it does collect arrives fine. That is what makes ingest-time filtering the more dangerous of the two mistakes — a wrong filter at QUERY time costs you one re-run, and a wrong filter at ingest costs you the evidence itself. Note also the ordering inside month one: tighten <code>max-size</code> to something small only AFTER shipping exists, because until then <code>docker logs</code> IS your history.',
-            'Một đường ống có lọc thì vô hình theo cấu tạo: nó nhìn hoàn toàn khoẻ mạnh, vì mọi thứ nó CÓ thu thì đều tới nơi ổn thoả. Chính điều đó làm cho việc lọc ngay lúc NẠP là cái nguy hiểm hơn trong hai sai lầm — một bộ lọc sai lúc TRUY VẤN tốn của bạn một lần chạy lại, còn một bộ lọc sai lúc nạp tốn của bạn chính cái bằng chứng. Cũng để ý thứ tự bên trong tháng đầu: chỉ siết <code>max-size</code> xuống nhỏ SAU KHI đã có trình thu gom, vì trước đó thì <code>docker logs</code> CHÍNH LÀ lịch sử của bạn.',
+            'Ingest-time filtering fails silently: everything you do collect arrives cleanly, so you only discover the gap during an outage when nginx returned 502 and the backend never saw the request — filtering at query time costs a re-run, whereas dropping logs at ingest loses the evidence permanently. Likewise, promoting high-cardinality fields like <code>msg</code> to labels multiplies streams across every container and label combination, quickly hitting active-stream limits (for example, Grafana Loki\'s default <code>max_global_streams_per_user</code> is 5,000, and hosted tiers enforce strict stream caps too). Keep labels low-cardinality (container, service, level) and filter <code>msg</code> with LogQL line filters or JSON parsing at query time. Tighten local Docker <code>max-size</code> only after remote shipping is confirmed working.',
+            'Lọc ngay lúc nạp hỏng trong im lặng: mọi thứ có thu đều tới nơi đầy đủ nên bạn chỉ nhận ra điểm mù giữa sự cố khi nginx trả 502 còn backend chưa từng nhận request — lọc sai lúc truy vấn chỉ tốn chạy lại, còn bỏ log lúc nạp là mất vĩnh viễn bằng chứng. Tương tự, nâng trường có lực lượng lớn như <code>msg</code> lên thành nhãn sẽ nhân bội số luồng theo từng tổ hợp container và nhãn, nhanh chóng vượt trần luồng hoạt động (ví dụ mặc định <code>max_global_streams_per_user</code> của Grafana Loki là 5.000, còn các gói hosted cũng có hạn mức chặt). Hãy giữ nhãn có lực lượng nhỏ (container, service, level) và lọc <code>msg</code> bằng bộ lọc dòng hoặc phân giải JSON lúc truy vấn. Chỉ siết <code>max-size</code> cục bộ của Docker sau khi chắc chắn đã đẩy log ra ngoài ổn định.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'You are a one-person project. Your realistic response time to a night-time page is "next morning". Which SLO can you honestly hold, and what does the response time do to the choice?',
-            'Bạn là một dự án một người. Thời gian phản hồi thực tế của bạn với một cú gọi ban đêm là "sáng hôm sau". SLO nào bạn giữ được một cách trung thực, và thời gian phản hồi ấy tác động thế nào tới lựa chọn?',
+            'You are a one-person project. Your realistic response time to a night-time outage is "next morning" (about 8 hours). How does that response time constrain the monthly SLO you can honestly commit to?',
+            'Bạn duy trì một dự án một người. Thời gian phản hồi thực tế của bạn với một cú sập ban đêm là "sáng hôm sau" (khoảng 8 giờ). Thời gian phản hồi ấy ràng buộc thế nào tới mức SLO hằng tháng bạn có thể cam kết trung thực?',
           ),
           options: [
             B(
-              '99.9%, because the SLO measures the SERVICE rather than the responder: an outage that self-heals in four minutes spends four minutes of budget whether you were awake or not, and most night-time failures are transient by nature, and a self-healing outage is by far the most common kind on a service of this size',
-              '99,9%, vì SLO đo DỊCH VỤ chứ không đo người trực: một cú sập tự khỏi trong bốn phút thì tiêu bốn phút ngân sách bất kể bạn có thức hay không, và phần lớn các cú hỏng ban đêm vốn dĩ là thoáng qua, và một cú sập tự khỏi là kiểu phổ biến nhất trên một dịch vụ cỡ này',
+              '99.9% is still realistic, because an SLO measures the service rather than the responder: most overnight failures self-heal within minutes, so an 8-hour human sleep window rarely impacts the monthly error budget',
+              '99,9% vẫn thực tế, vì SLO đo dịch vụ chứ không đo người trực: phần lớn sự cố ban đêm tự hồi phục trong vài phút, nên khoảng ngủ 8 giờ của con người hiếm khi làm ảnh hưởng tới ngân sách lỗi hằng tháng',
             ),
             B(
-              '99.99%, provided the three page-level alerts are wired to something that rings, because the arithmetic that matters is the DETECTION time rather than the repair time; a four-minute budget is achievable as long as nothing goes unnoticed, so the budget is spent by the repair rather than by the wait, which is a different constraint entirely',
-              '99,99%, miễn là ba cảnh báo mức gọi được nối vào một thứ biết reo, vì phần số học đáng kể là thời gian PHÁT HIỆN chứ không phải thời gian sửa; một ngân sách bốn phút vẫn đạt được miễn là không có gì bị bỏ sót, nên ngân sách bị tiêu bởi việc SỬA chứ không phải bởi việc CHỜ, một ràng buộc hoàn toàn khác',
+              '99.99% is achievable as long as your critical alerts fire within a minute, because the monthly error budget is determined by automated detection speed rather than how long it takes a human to wake up and mitigate',
+              '99,99% vẫn đạt được miễn là các cảnh báo quan trọng kêu trong vòng một phút, vì ngân sách lỗi hằng tháng phụ thuộc vào tốc độ phát hiện tự động chứ không phụ thuộc vào thời gian con người thức dậy xử lý',
             ),
             B(
-              '99.5% — 3.6 hours a month — is defensible for a one-VPS manual-deploy project, and 99.9% is ambitious. And the response time settles it arithmetically: 99.9% is 43 minutes a month, which an eight-hour response time cannot meet. Either route the three page-level alerts to something that rings against Do Not Disturb, or state the response time plainly and set the SLO to match. Routing them to Slack and calling it paging produces the specific belief that the review records "we were alerted at 02:14" when a message was WRITTEN at 02:14 and READ at 09:30',
-              '99,5% — 3,6 giờ mỗi tháng — là bảo vệ được với một dự án một-VPS deploy-bằng-tay, còn 99,9% là tham vọng. Và thời gian phản hồi giải quyết chuyện này bằng số học: 99,9% là 43 phút mỗi tháng, thứ mà một thời gian phản hồi tám tiếng không thể đáp ứng. Hoặc là nối ba cảnh báo mức gọi vào một thứ reo được xuyên qua chế độ Không Làm Phiền, hoặc là nói thẳng thời gian phản hồi ra và đặt SLO cho khớp. Định tuyến chúng vào Slack rồi gọi đó là "gọi trực" sẽ sinh ra đúng cái niềm tin mà bản rà soát chép lại thành "chúng ta được báo lúc 02:14", trong khi thật ra một tin nhắn được VIẾT lúc 02:14 và được ĐỌC lúc 09:30',
+              'Arithmetic sets a hard ceiling: one 8-hour (480-min) outage exceeds the 30-day budget of 99.9% (43m), 99.5% (3.6h), and 99% (7.2h). Wire real wake-up paging or auto-recovery, or lower/scope the SLO honestly instead of silent Slack',
+              'Số học đặt trần cứng: một cú sập 8 giờ (480 phút) đã vượt cả ngân sách 30 ngày của 99,9% (43 phút), 99,5% (3,6 giờ) và 99% (7,2 giờ). Hãy nối gọi trực thật hoặc tự phục hồi, hoặc hạ/giới hạn giờ SLO thay vì đẩy Slack im lặng',
             ),
             B(
-              '99%, 7.2 hours a month, because that is the only tier whose budget survives a single overnight outage; anything tighter is decoration on a project with no rotation, and the response time is the only input that should decide the number, and every tighter tier then has to be justified by an actual user requirement rather than by ambition',
-              '99%, 7,2 giờ mỗi tháng, vì đó là bậc duy nhất mà ngân sách của nó sống sót qua MỘT cú sập qua đêm; chặt hơn thế là đồ trang trí với một dự án không có ca trực, và thời gian phản hồi là đầu vào DUY NHẤT nên quyết định con số ấy, và mọi bậc chặt hơn sau đó phải được biện minh bằng một yêu cầu thật của người dùng chứ không phải bằng tham vọng',
+              '99.5% (3.6 hours/month) is the exact tier designed for a solo maintainer who responds next morning, because 3.6 hours comfortably absorbs one overnight delay while leaving margin for daytime deploys without night paging',
+              '99,5% (3,6 giờ/tháng) là bậc khớp vừa vặn cho một người duy trì phản hồi sáng hôm sau, vì 3,6 giờ đủ chứa thoải mái một lần trễ qua đêm mà vẫn còn dư cho các lần deploy ban ngày mà không cần gọi trực đêm',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'The gap between "notified" and "noticed" is invisible in every tool, and it is the entire difference between having paging and thinking you do. Being honest about it is not defeatism — it is what makes the SLO a number you can hold, and an SLO you routinely miss tells you nothing when you miss it. Note also what "on-call" can honestly mean for a team of one: you are not on-call, you are REACHABLE sometimes, and everything that is not one of the three pages becomes a morning queue — a single daily digest saying what fired overnight and what recovered on its own.',
-            'Khoảng cách giữa "được báo" và "nhận ra" thì vô hình trong mọi công cụ, và nó chính là toàn bộ khác biệt giữa việc CÓ hệ thống gọi trực và việc TƯỞNG rằng mình có. Trung thực về chuyện đó không phải là bi quan — nó là thứ làm cho cái SLO trở thành một con số bạn giữ được, còn một SLO bạn trượt đều đều thì lúc trượt nó chẳng nói được gì. Cũng để ý "trực" có thể mang nghĩa trung thực nào với một nhóm một người: bạn không trực, bạn chỉ LIÊN LẠC ĐƯỢC đôi lúc, và mọi thứ không nằm trong ba cú gọi ấy đều trở thành một hàng đợi buổi sáng — một bản tóm tắt mỗi ngày nói cái gì đã kêu trong đêm và cái gì đã tự khỏi.',
+            'Over a 30-day month (43,200 minutes), the total error budgets are: 99.99% = 4.3 minutes, 99.9% = 43.2 minutes, 99.5% = 216 minutes (3.6 hours), and 99% = 432 minutes (7.2 hours). A single unrecovered 8-hour (480-minute) overnight outage breaks EVERY one of those tiers — which is why Options A, B, and D all fail basic arithmetic. If you want a high 24/7 SLO on a solo project, you need automated self-healing/failover or real paging that breaks through Do Not Disturb; otherwise, state your realistic response hours plainly and set a matching SLO (or business-hours SLO). Routing critical alerts to Slack overnight creates the illusion of paging when a message written at 02:14 is not read until 09:30.',
+            'Trên một tháng 30 ngày (43.200 phút), tổng ngân sách lỗi lần lượt là: 99,99% = 4,3 phút, 99,9% = 43,2 phút, 99,5% = 216 phút (3,6 giờ) và 99% = 432 phút (7,2 giờ). Chỉ một cú sập kéo dài 8 giờ (480 phút) qua đêm đã phá vỡ TẤT CẢ các bậc đó — đó là lý do các lựa chọn A, B và D đều sai số học cơ bản. Nếu muốn giữ SLO 24/7 cao trên dự án một người, bạn cần cơ chế tự phục hồi/failover tự động hoặc hệ thống gọi trực xuyên qua chế độ Không Làm Phiền; nếu không, hãy nói thẳng khung giờ phản hồi thực tế và chọn SLO tương xứng (hoặc chỉ tính trong giờ hoạt động). Đẩy cảnh báo khẩn vào Slack ban đêm chỉ tạo ảo giác "có trực" khi tin nhắn gửi lúc 02:14 tới 09:30 mới được đọc.',
           ),
         }),
 

@@ -382,7 +382,7 @@ export default {
             ),
             B(
               'It decides step 1 — <em>which bytes ship</em>: a working tree is not an artifact, so anything you happen to be typing travels. It does not decide the transport, because you can build a committed artifact and then rsync it',
-              'Nó quyết định BƯỚC 1 — NHỮNG BYTE NÀO được gửi đi: cây làm việc không phải là một tạo tác, nên bất cứ thứ gì bạn đang gõ dở đều đi theo. Nó KHÔNG quyết định đường vận chuyển, vì bạn hoàn toàn có thể dựng một tạo tác từ mã đã commit rồi rsync chính nó',
+              'Nó quyết định bước 1 — những byte nào được gửi đi: cây làm việc không phải tạo tác, nên mọi thứ đang gõ dở đều đi theo. Nó không quyết định vận chuyển, vì bạn vẫn có thể dựng tạo tác từ mã đã commit rồi rsync nó',
             ),
             B(
               'It decides that the developer should have run <code>node --check</code> before deploying; with a pre-deploy syntax gate both transports behave identically, so the difference disappears once the checklist is right',
@@ -428,8 +428,8 @@ export default {
               'Khối đầu phẳng vì cây thư mục đủ nhỏ để lọt vào một cửa sổ TCP, nên cả ba lần đều là một vòng đi-về; ghép kênh chỉ giúp với tải lớn hơn cửa sổ ấy, còn con số 8 ms là tạo tác đo đạc của một page cache đang ấm',
             ),
             B(
-              'At this size the payload is free and the SSH handshake — key exchange, authentication, session setup — is the whole cost, so it is paid once per connection regardless of what is sent. <code>ControlMaster</code> pays it once and runs every later command down the same connection',
-              'Ở cỡ này thì phần tải là miễn phí và cái BẮT TAY SSH — trao khoá, xác thực, dựng phiên — mới là toàn bộ chi phí, nên nó phải trả một lần cho mỗi KẾT NỐI bất kể gửi gì. <code>ControlMaster</code> trả nó đúng một lần rồi cho mọi lệnh sau đi chung một kết nối',
+              'At this size the payload is free and the SSH handshake is the whole cost, paid once per connection no matter what is sent. <code>ControlMaster</code> pays that handshake once and sends every later command down the same connection',
+              'Ở cỡ này phần tải coi như miễn phí và cái bắt tay SSH mới là toàn bộ chi phí, phải trả cho mỗi kết nối bất kể gửi gì. <code>ControlMaster</code> trả nó một lần rồi chạy mọi lệnh sau chung một kết nối',
             ),
             B(
               'The first block is flat because rsync always sends the whole tree and 176 KB is too small to measure; the second block is faster because <code>ControlMaster</code> compresses the eight commands into one batch and sends them together',
@@ -524,8 +524,8 @@ export default {
               'Vì rsync sẽ lật ngược quyền sở hữu lại ở lần chạy sau, nên cách chữa không bám: <code>--chown</code> được áp TRƯỚC khi truyền, và tệp nào rsync quyết định bỏ qua thì giữ nguyên chủ cũ, làm trạng thái đảo qua đảo lại giữa các lần deploy',
             ),
             B(
-              'Because reading still works — the files are world-readable, so the site comes up and almost every route is fine. Only the paths that WRITE break: a log file, a cache directory, an upload folder, a build cache — hours later, on one code path, after a deploy that reported success',
-              'Vì việc ĐỌC vẫn chạy — tệp ai cũng đọc được, nên trang web lên bình thường và gần như mọi tuyến đều ổn. Chỉ những đường có GHI mới vỡ: một tệp log, một thư mục cache, một chỗ chứa tệp tải lên, một bộ đệm dựng — vài giờ sau, trên đúng một nhánh mã, sau một lần deploy đã báo thành công',
+              'Because the files are world-readable, so the site boots and read routes pass every check. Only write paths — logs, caches, uploads — fail hours later on one code path, after a deploy that reported success',
+              'Vì tệp ai cũng đọc được nên trang web vẫn lên và mọi tuyến đọc đều ổn. Chỉ những đường ghi — log, cache, tệp tải lên — mới vỡ nhiều giờ sau trên đúng một nhánh mã, sau một lần deploy đã báo thành công',
             ),
           ],
           correct: 3,
@@ -561,8 +561,8 @@ export default {
               'Máy khách đang lưu lại danh sách phương thức xác thực từ lần kết nối đầu; xoá <code>~/.ssh/known_hosts</code> trên máy khách thì cái ngoặc sẽ cập nhật, vì bản thân sshd đã đúng rồi',
             ),
             B(
-              'A later line in an <code>Include</code>d file (or a second directive further down) is overriding it, so the file is a wish and not the truth. <code>sshd -T</code> prints the values the daemon will actually use, and that is the only reading worth believing',
-              'Một dòng ĐỨNG SAU trong một tệp được <code>Include</code> (hoặc một chỉ thị thứ hai ở phía dưới) đang đè lên nó, nên tệp cấu hình chỉ là một NGUYỆN VỌNG chứ không phải sự thật. <code>sshd -T</code> in ra đúng những giá trị mà daemon SẼ dùng, và đó là bản đọc duy nhất đáng tin',
+              'An earlier line — such as an <code>Include</code>d file near the top of <code>sshd_config</code> — wins because sshd uses the first match for each keyword; <code>sshd -T</code> prints the values the daemon actually uses',
+              'Một dòng đứng TRƯỚC — chẳng hạn tệp được <code>Include</code> ở đầu <code>sshd_config</code> — sẽ thắng vì sshd lấy giá trị đầu tiên gặp cho mỗi từ khoá; <code>sshd -T</code> mới in ra cấu hình thực sự có hiệu lực',
             ),
             B(
               'The parenthesis lists compiled-in methods rather than enabled ones, so it never changes; the only way to confirm the setting took effect is to try a password login and see it rejected without a prompt',
@@ -575,8 +575,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Do not read <code>/etc/ssh/sshd_config</code> to find out what SSH allows. It has commented-out defaults, <code>Include sshd_config.d/*.conf</code> pulling in files you did not write, and settings a later line silently overrides. <code>sshd -T | grep -iE &#39;permitroot|password|pubkey|maxauth&#39;</code> prints the effective values. And there is a second half to this: <code>PasswordAuthentication no</code> without <code>KbdInteractiveAuthentication no</code> is a half-closed door, because keyboard-interactive is a separate mechanism that on many distributions asks for the same password through PAM — a configuration that reads as hardened and measures as open. That parenthesis is reconnaissance: <code>(publickey,password)</code> tells a scanner guessing is worth its time, and the three prompts tell it how many guesses it gets per connection.',
-            'Đừng đọc <code>/etc/ssh/sshd_config</code> để biết SSH cho phép cái gì. Nó đầy giá trị mặc định bị chú thích, có <code>Include sshd_config.d/*.conf</code> kéo vào những tệp bạn không hề viết, và có những thiết lập bị một dòng đứng sau âm thầm đè lên. <code>sshd -T | grep -iE &#39;permitroot|password|pubkey|maxauth&#39;</code> in ra các giá trị THỰC SỰ có hiệu lực. Và còn nửa sau: <code>PasswordAuthentication no</code> mà thiếu <code>KbdInteractiveAuthentication no</code> là một cánh cửa khép hờ, vì keyboard-interactive là một cơ chế RIÊNG, trên nhiều bản phân phối nó hỏi đúng cái mật khẩu ấy qua PAM — một cấu hình ĐỌC ra thì đã gia cố mà ĐO ra thì vẫn mở. Cái ngoặc kia là thông tin do thám: <code>(publickey,password)</code> nói với máy quét rằng đoán mò là đáng công, còn ba lần hỏi thì nói cho nó biết mỗi kết nối được đoán mấy lượt.',
+            'Do not read <code>/etc/ssh/sshd_config</code> to find out what SSH allows. It has commented-out defaults, and sshd uses the <em>first</em> value it encounters for each keyword — so an earlier directive, such as one pulled in by <code>Include sshd_config.d/*.conf</code> at the top of the file, silently beats anything appended lower down. <code>sshd -T | grep -iE &#39;permitroot|password|pubkey|maxauth&#39;</code> prints the effective values. And there is a second half to this: <code>PasswordAuthentication no</code> without <code>KbdInteractiveAuthentication no</code> is a half-closed door, because keyboard-interactive is a separate mechanism that on many distributions asks for the same password through PAM — a configuration that reads as hardened and measures as open. That parenthesis is reconnaissance: <code>(publickey,password)</code> tells a scanner guessing is worth its time, and the three prompts tell it how many guesses it gets per connection.',
+            'Đừng đọc <code>/etc/ssh/sshd_config</code> để biết SSH cho phép cái gì. Nó đầy giá trị mặc định bị chú thích, và sshd lấy giá trị ĐẦU TIÊN nó gặp cho mỗi từ khoá — nên một chỉ thị đứng trước, chẳng hạn từ <code>Include sshd_config.d/*.conf</code> ở đầu tệp, âm thầm thắng mọi dòng bạn thêm ở phía dưới. <code>sshd -T | grep -iE &#39;permitroot|password|pubkey|maxauth&#39;</code> in ra các giá trị THỰC SỰ có hiệu lực. Và còn nửa sau: <code>PasswordAuthentication no</code> mà thiếu <code>KbdInteractiveAuthentication no</code> là một cánh cửa khép hờ, vì keyboard-interactive là một cơ chế RIÊNG, trên nhiều bản phân phối nó hỏi đúng cái mật khẩu ấy qua PAM — một cấu hình ĐỌC ra thì đã gia cố mà ĐO ra thì vẫn mở. Cái ngoặc kia là thông tin do thám: <code>(publickey,password)</code> nói với máy quét rằng đoán mò là đáng công, còn ba lần hỏi thì nói cho nó biết mỗi kết nối được đoán mấy lượt.',
           ),
         }),
 
@@ -645,8 +645,8 @@ export default {
               'Rằng 590 ms đã là một khoảng gián đoạn không chấp nhận được với một trang production, nên bố trí symlink là cách duy nhất đáp ứng yêu cầu không-gián-đoạn; dưới khoảng 100 ms thì cách nào cũng bênh được',
             ),
             B(
-              'That re-extracting needs the old artifact to still exist somewhere — a tarball, a git tag, a registry image, the network to fetch it — while a symlink move needs only a directory already on the disk. The moment you most need to roll back is often the moment something else is also broken',
-              'Rằng giải nén lại đòi bản tạo tác CŨ vẫn còn tồn tại ở đâu đó — một tệp nén, một thẻ git, một ảnh trong registry, và cả đường mạng để lấy về — còn dời symlink thì chỉ cần một thư mục ĐÃ nằm sẵn trên đĩa. Khoảnh khắc bạn cần lùi bản nhất thường cũng là khoảnh khắc có thứ khác đang hỏng',
+              'Re-extracting depends on the old artifact still existing — a tarball, git tag, or registry over the network — while a symlink swap only needs a directory already on disk, right when other things may also be broken',
+              'Giải nén lại đòi bản tạo tác cũ vẫn còn lấy được từ tệp nén, thẻ git hay registry qua mạng, trong khi dời symlink chỉ cần một thư mục đã nằm sẵn trên đĩa, đúng lúc những thứ khác cũng có thể đang hỏng',
             ),
             B(
               'That the two numbers measure different things and cannot be compared: the symlink move does not restart the process, so a fair comparison would have to add the start-up time to the left-hand column and the two would then be within noise of each other',
@@ -694,8 +694,8 @@ export default {
           ),
           options: [
             B(
-              'The version you tested is not the version you shipped, and nothing says so: <code>npm install</code> resolved the conflict, installed a different major, rewrote the lockfile inside the release directory, and exited 0 — so the deploy continued and reported success',
-              'Phiên bản bạn đã kiểm thử không phải phiên bản bạn gửi đi, và chẳng có gì nói ra điều đó: <code>npm install</code> tự giải quyết mâu thuẫn, cài một bản major khác, ghi lại tệp khoá NGAY TRONG thư mục bản phát hành, rồi thoát 0 — nên lần deploy đi tiếp và báo thành công',
+              'You ship a different version than you tested without warning: <code>npm install</code> resolves the mismatch to a newer major, rewrites the lockfile in the release directory, and exits 0 so the deploy reports success',
+              'Bản bạn gửi đi khác bản đã kiểm thử mà không hề có cảnh báo: <code>npm install</code> tự cài một bản major mới hơn, ghi đè tệp khoá trong thư mục bản phát hành rồi thoát 0 để lần deploy báo thành công',
             ),
             B(
               'The danger is speed: <code>npm ci</code> deletes <code>node_modules</code> and reinstalls everything, so on a large tree it turns a two-second step into a two-minute one, which is why people reach for <code>npm install</code> on servers in the first place',
@@ -724,25 +724,25 @@ export default {
             code('── A ──                      ── B ──\n' +
                  'false                        ( set -e; false; echo X ) || echo "nhanh ||"\n' +
                  'echo "DI TIEP"               echo "chay tiep"\n' +
-                 '  → ma thoat 1                 → in "X", "nhanh ||", "chay tiep"; ma thoat 0\n\n' +
+                 '  → ma thoat 1                 → in "X", "chay tiep"; ma thoat 0\n\n' +
                  '── C ──                      ── D ──\n' +
                  'hong() { false; echo Y; }    kq=$(false; echo "gia-tri")\n' +
                  'hong || echo "nhanh ||"      echo "kq=$kq"\n' +
                  'echo "chay tiep"               → in "kq=gia-tri"; ma thoat 0\n' +
-                 '  → in "Y", "nhanh ||",\n' +
-                 '     "chay tiep"; ma thoat 0') +
+                 '  → in "Y", "chay tiep";\n' +
+                 '     ma thoat 0') +
             'A deploy script is full of <code>lenh || echo "canh bao"</code>. What has it done to itself?',
             'Bốn script, đều mở đầu bằng <code>set -euo pipefail</code>, đo trên bash 5.2.15:' +
             code('── A ──                      ── B ──\n' +
                  'false                        ( set -e; false; echo X ) || echo "nhanh ||"\n' +
                  'echo "DI TIEP"               echo "chay tiep"\n' +
-                 '  → ma thoat 1                 → in "X", "nhanh ||", "chay tiep"; ma thoat 0\n\n' +
+                 '  → ma thoat 1                 → in "X", "chay tiep"; ma thoat 0\n\n' +
                  '── C ──                      ── D ──\n' +
                  'hong() { false; echo Y; }    kq=$(false; echo "gia-tri")\n' +
                  'hong || echo "nhanh ||"      echo "kq=$kq"\n' +
                  'echo "chay tiep"               → in "kq=gia-tri"; ma thoat 0\n' +
-                 '  → in "Y", "nhanh ||",\n' +
-                 '     "chay tiep"; ma thoat 0') +
+                 '  → in "Y", "chay tiep";\n' +
+                 '     ma thoat 0') +
             'Một script deploy đầy những dòng <code>lenh || echo "canh bao"</code>. Nó đã tự làm gì với chính mình?',
           ),
           options: [
@@ -759,14 +759,14 @@ export default {
               'Nó làm cho script thoát 0 khi hỏng nhưng vẫn dừng ngay tại dòng hỏng, nên không có gì sau lỗi được chạy; thiệt hại chỉ giới hạn ở mã thoát, và vì thế CI báo thành công trong khi lần deploy rõ ràng còn dở dang',
             ),
             B(
-              'It has turned off its own safety: <code>set -e</code> is suspended for everything on the left of a <code>&amp;&amp;</code> or <code>||</code> — including several commands deep inside a function or a subshell — so every step after the first failure runs against a half-built release',
-              'Nó đã TẮT chính cái phanh của mình: <code>set -e</code> bị treo cho mọi thứ nằm bên TRÁI một dấu <code>&amp;&amp;</code> hay <code>||</code> — kể cả những lệnh nằm sâu vài tầng trong một hàm hay một subshell — nên mọi bước sau cú hỏng đầu tiên đều chạy trên một bản phát hành dựng nửa vời',
+              'It disabled its own safety net: <code>set -e</code> is suspended across the entire left side of <code>&amp;&amp;</code> or <code>||</code> — even inside functions and subshells — so later steps keep running on a broken release',
+              'Nó đã tự tắt phanh của mình: <code>set -e</code> bị treo trên toàn bộ vế trái của <code>&amp;&amp;</code> hay <code>||</code> — kể cả bên trong hàm và subshell — nên các bước sau cứ chạy tiếp trên một bản phát hành hỏng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Case A is the baseline: a bare failing command aborts. Cases B and C are the same rule seen twice — the moment a command is part of a <code>&amp;&amp;</code> or <code>||</code> list, errexit is suspended <em>throughout</em> it, so the <code>false</code> inside the function did not stop the function and <code>Y</code> printed. That is documented behaviour (<code>if grep -q x file; then</code> would be unusable otherwise) and it is exactly why <code>lenh || echo "canh bao"</code> is dangerous: it looks defensive and it disables the guard for everything inside <code>lenh</code>. Case D is the counter-folklore: <code>x=$(cmd)</code> at top level <em>does</em> propagate the failure — but the assignment succeeded here because the last command in the substitution was the <code>echo</code>. The case with no flag at all is <code>local x=$(cmd)</code>, because <code>local</code> is itself a command whose own status wins.',
-            'Ca A là mốc đối chiếu: một lệnh hỏng đứng trơ thì dừng script. Ca B và ca C là cùng một quy tắc nhìn hai lần — hễ một lệnh nằm trong danh sách <code>&amp;&amp;</code> hay <code>||</code> thì errexit bị treo TRÊN TOÀN BỘ nó, nên lệnh <code>false</code> bên trong hàm không dừng được hàm và chữ <code>Y</code> vẫn in ra. Đó là hành vi có ghi trong tài liệu (không thì <code>if grep -q x file; then</code> đã không dùng được) và đó chính là lý do <code>lenh || echo "canh bao"</code> nguy hiểm: nó TRÔNG như đang phòng thủ, trong khi thực chất tắt phanh cho mọi thứ bên trong <code>lenh</code>. Ca D lật lại một lời đồn: <code>x=$(cmd)</code> ở cấp cao nhất CÓ truyền lỗi ra — nhưng ở đây phép gán thành công vì lệnh cuối trong phần thay thế là <code>echo</code>. Ca không cờ nào bắt được là <code>local x=$(cmd)</code>, vì <code>local</code> tự nó là một lệnh và trạng thái của chính nó mới thắng.',
+            'Case A is the baseline: a bare failing command aborts. Cases B and C are the same rule seen twice — the moment a command is part of a <code>&amp;&amp;</code> or <code>||</code> list, errexit is suspended <em>throughout</em> it, so the <code>false</code> inside the subshell or function did not stop it, <code>X</code>/<code>Y</code> printed, and because <code>echo</code> exited 0, the right-hand <code>||</code> warning never even ran. That is documented behaviour (<code>if grep -q x file; then</code> would be unusable otherwise) and it is exactly why <code>lenh || echo "canh bao"</code> is dangerous: it looks defensive and it disables the guard for everything inside <code>lenh</code>. Case D is the counter-folklore: <code>x=$(cmd)</code> at top level <em>does</em> propagate the failure — but the assignment succeeded here because the last command in the substitution was the <code>echo</code>. The case with no flag at all is <code>local x=$(cmd)</code>, because <code>local</code> is itself a command whose own status wins.',
+            'Ca A là mốc đối chiếu: một lệnh hỏng đứng trơ thì dừng script. Ca B và ca C là cùng một quy tắc nhìn hai lần — hễ một lệnh nằm trong danh sách <code>&amp;&amp;</code> hay <code>||</code> thì errexit bị treo TRÊN TOÀN BỘ nó, nên lệnh <code>false</code> bên trong subshell hay hàm không dừng được, chữ <code>X</code>/<code>Y</code> vẫn in ra, và vì <code>echo</code> thoát 0 nên nhánh cảnh báo sau <code>||</code> thậm chí không chạy. Đó là hành vi có ghi trong tài liệu (không thì <code>if grep -q x file; then</code> đã không dùng được) và đó chính là lý do <code>lenh || echo "canh bao"</code> nguy hiểm: nó TRÔNG như đang phòng thủ, trong khi thực chất tắt phanh cho mọi thứ bên trong <code>lenh</code>. Ca D lật lại một lời đồn: <code>x=$(cmd)</code> ở cấp cao nhất CÓ truyền lỗi ra — nhưng ở đây phép gán thành công vì lệnh cuối trong phần thay thế là <code>echo</code>. Ca không cờ nào bắt được là <code>local x=$(cmd)</code>, vì <code>local</code> tự nó là một lệnh và trạng thái của chính nó mới thắng.',
           ),
         }),
 
@@ -898,8 +898,8 @@ export default {
           ),
           options: [
             B(
-              '"If this were deleted on the server, would I lose anything?" — no for source (it comes from git) and for derived files (rebuild them), yes for runtime state and for configuration. Anything you answered yes for must not live inside the thing a deploy overwrites',
-              '"Nếu thứ này bị xoá trên máy chủ, tôi có mất gì không?" — KHÔNG với mã nguồn (nó có sẵn trong git) và với thứ dựng ra được (dựng lại là xong), CÓ với trạng thái lúc chạy và với cấu hình. Cái gì bạn trả lời CÓ thì không được nằm bên trong thứ mà một lần deploy sẽ ghi đè',
+              '"If this were deleted on the server, would I lose anything?" — no for source (from git) and derived files (rebuildable), yes for runtime state and config, which must stay outside any directory a deploy overwrites',
+              '"Nếu xoá thứ này trên máy chủ, tôi có mất gì không?" — không với mã nguồn (có trong git) và thứ dựng lại được, có với trạng thái lúc chạy và cấu hình, những thứ không được nằm trong thư mục deploy ghi đè',
             ),
             B(
               '"Is it in <code>.gitignore</code>?" — everything ignored by git is by definition not source, so the ignore file already encodes the classification and the deploy can simply reuse it with <code>rsync --exclude-from=.gitignore</code>',
@@ -961,8 +961,8 @@ export default {
               'Rằng "giữ 3 bản mới nhất" là con số lưu giữ sai — với năm bản và một cú lùi hai bước, chính sách phải giữ ít nhất năm bản, và bất kỳ chính sách nào nhỏ hơn khoảng lùi đều đẻ ra trạng thái này',
             ),
             B(
-              'That the target of <code>hien-tai</code> was deleted without any error at delete time, and that <code>[ -e ]</code> is FALSE on the resulting dangling link while <code>[ -L ]</code> is TRUE — so a pruner must read the symlink first and skip its target, and a check written with <code>-e</code> will not even notice the link exists',
-              'Rằng đích của <code>hien-tai</code> bị xoá mà lúc xoá KHÔNG có lỗi nào, và rằng <code>[ -e ]</code> là SAI trên cái liên kết treo còn <code>[ -L ]</code> lại ĐÚNG — nên script dọn phải ĐỌC symlink trước rồi bỏ qua đích của nó, và một phép kiểm viết bằng <code>-e</code> thậm chí không nhận ra là cái liên kết vẫn còn đó',
+              'Removing <code>hien-tai</code>\'s target raises no error, and <code>[ -e ]</code> is false while <code>[ -L ]</code> is true on the dangling link — so a pruner must resolve and skip the current target, and link checks need <code>-L</code>',
+              'Xoá đích của <code>hien-tai</code> không báo lỗi, và trên liên kết treo thì <code>[ -e ]</code> sai còn <code>[ -L ]</code> đúng — nên script dọn phải bỏ qua đích của symlink và phép kiểm liên kết phải dùng <code>-L</code>',
             ),
           ],
           correct: 3,
@@ -976,14 +976,14 @@ export default {
         mcq({
           prompt: B(
             'Five releases created with <code>cp -al</code> from an 8 MB source, measured on ext4 with coreutils 9.1:' +
-            code('du -sh /d/v1 … /d/v5 : 8.1M 8.1M 8.1M 8.1M 8.1M\n' +
-                 'du -sh /d            : 8.1M\n' +
-                 'du -s --count-links /d: 41M') +
+            code('for d in /d/v1 … /d/v5; do du -sh "$d"; done  → 8.1M 8.1M 8.1M 8.1M 8.1M\n' +
+                 'du -sh /d                                     → 8.1M\n' +
+                 'du -s --count-links /d                        → 41M') +
             'A monitoring script sums the per-release figures and alerts at 40 MB. What is wrong with it?',
             'Năm bản phát hành tạo bằng <code>cp -al</code> từ một nguồn 8 MB, đo trên ext4 với coreutils 9.1:' +
-            code('du -sh /d/v1 … /d/v5 : 8.1M 8.1M 8.1M 8.1M 8.1M\n' +
-                 'du -sh /d            : 8.1M\n' +
-                 'du -s --count-links /d: 41M') +
+            code('for d in /d/v1 … /d/v5; do du -sh "$d"; done  → 8.1M 8.1M 8.1M 8.1M 8.1M\n' +
+                 'du -sh /d                                     → 8.1M\n' +
+                 'du -s --count-links /d                        → 41M') +
             'Một script giám sát cộng các con số theo từng bản rồi báo động ở mức 40 MB. Nó sai ở đâu?',
           ),
           options: [
@@ -992,8 +992,8 @@ export default {
               'Script chẳng sai gì; lỗi nằm ở <code>cp -al</code>, thứ báo mỗi bản ở kích thước đầy đủ vì liên kết cứng bị tính vào MỌI cái tên — phép cộng là đúng, và con số ở thư mục cha mới là con số đánh lừa',
             ),
             B(
-              'It is summing figures that each count the shared blocks once, so the parts add up to 41 MB while the whole is 8.1 MB — <code>du</code> counts a shared inode once per invocation, and the alert will fire at five releases that cost the disk almost nothing',
-              'Nó đang cộng những con số mà mỗi con số đã tính khối dùng chung MỘT lần, nên các phần cộng lại thành 41 MB trong khi cái toàn thể chỉ 8,1 MB — <code>du</code> đếm một inode dùng chung một lần cho MỖI LƯỢT GỌI, và cái báo động sẽ nổ ở năm bản mà thật ra gần như chẳng tốn đĩa gì',
+              'Each separate <code>du</code> call counts the shared blocks once, so summing them totals 41 MB for an 8.1 MB tree — firing false alerts on hard-linked releases that barely consume extra disk',
+              'Mỗi lượt gọi <code>du</code> riêng lẻ đều tính khối dùng chung một lần, nên cộng lại thành 41 MB cho cây chỉ chiếm 8,1 MB — làm báo động nổ oan trên các bản liên kết cứng gần như không tốn thêm đĩa',
             ),
             B(
               'It should be reading <code>df</code> rather than <code>du</code>, because <code>du</code> never counts sparse files or filesystem metadata; on a releases directory the difference is exactly the 33 MB seen here',
@@ -1014,8 +1014,8 @@ export default {
         // q15 · đáp án C
         mcq({
           prompt: B(
-            'A deploy copies <code>node_modules</code> from a developer laptop up to the server, because "the lockfile pins everything, so the tree is identical". What is the flaw, in the words this repository\'s own incident log uses?',
-            'Một quy trình deploy chép <code>node_modules</code> từ máy lập trình viên lên máy chủ, với lý lẽ "tệp khoá đã ghim hết rồi nên cây thư viện y hệt nhau". Sai lầm nằm ở đâu, nói theo đúng chữ trong nhật ký sự cố của chính kho mã này?',
+            'A deploy copies <code>node_modules</code> from a developer laptop up to the server, because "the lockfile pins everything, so the tree is identical". What is the flaw in that argument?',
+            'Một quy trình deploy chép <code>node_modules</code> từ máy lập trình viên lên máy chủ, với lý lẽ "tệp khoá đã ghim hết rồi nên cây thư viện y hệt nhau". Sai lầm của lý lẽ đó nằm ở đâu?',
           ),
           options: [
             B(
@@ -1027,8 +1027,8 @@ export default {
               'Cây thì y hệt nhưng các đường dẫn bên trong thì không: npm ghi đường dẫn tuyệt đối vào <code>.package-lock.json</code> nằm trong <code>node_modules</code>, nên cây được chép trỏ vào một thư mục nhà không tồn tại trên máy chủ',
             ),
             B(
-              'The lockfile pins the version and the integrity hash — not the platform. Any dependency with a compiled component resolves to a different binary on a different OS, architecture or libc, and the build is green right up to the moment the process starts',
-              'Tệp khoá ghim phiên bản và mã băm toàn vẹn — chứ KHÔNG ghim nền tảng. Bất kỳ phụ thuộc nào có phần biên dịch sẽ giải ra một tệp nhị phân KHÁC trên một hệ điều hành, kiến trúc hay libc khác, và bản dựng vẫn xanh cho tới đúng khoảnh khắc tiến trình khởi động',
+              'The lockfile pins versions and integrity hashes, not the platform — any dependency with a compiled component resolves to a different binary on another OS, architecture, or libc, failing at start-up',
+              'Tệp khoá ghim phiên bản và mã băm toàn vẹn chứ không ghim nền tảng — bất kỳ phụ thuộc nào có phần biên dịch sẽ ra nhị phân khác trên hệ điều hành, kiến trúc hay libc khác và vỡ lúc khởi động',
             ),
             B(
               'Copying is fine for pure-JavaScript dependencies and the real problem is size: 780 entries and 3.1 MB across the wire on every deploy, which is what the delta algorithm was supposed to avoid',
@@ -1068,8 +1068,8 @@ export default {
           ),
           options: [
             B(
-              'That it does two jobs at once: it keeps a path out of the transfer AND it protects the matching path at the destination from <code>--delete</code>. <code>cu/bo-di.js</code> and <code>roi-rac.txt</code> were removed because nothing protected them; <code>--delete-excluded</code> is the flag that revokes the protection',
-              'Rằng nó làm HAI việc cùng lúc: vừa giữ một đường dẫn ra khỏi lượt truyền, VỪA che chở đường dẫn tương ứng ở ĐÍCH khỏi <code>--delete</code>. <code>cu/bo-di.js</code> và <code>roi-rac.txt</code> bị xoá vì chẳng có gì che chở chúng; <code>--delete-excluded</code> chính là cờ rút lại sự che chở ấy',
+              'It does two jobs at once: keeping matched paths out of the transfer and protecting matching destination paths from <code>--delete</code>; unmatched files are removed, and <code>--delete-excluded</code> revokes that shield',
+              'Nó làm hai việc cùng lúc: vừa loại đường dẫn khỏi lượt truyền vừa che chở đường dẫn trùng ở đích khỏi <code>--delete</code>; tệp không khớp bị xoá, còn <code>--delete-excluded</code> rút lại lớp che chở ấy',
             ),
             B(
               'That <code>--delete</code> only removes files whose parent directory exists in the source, so <code>tai-len/</code> and <code>logs/</code> survived because the source has no such directories, and the exclude patterns had no effect at all on this run',
@@ -1095,40 +1095,40 @@ export default {
         mcq({
           prompt: B(
             'Four ways of getting a release onto a server. Three of them appear in this chapter as reasonable choices for different situations; one is listed as a shape to avoid outright:' +
-            code('A) rsync vao mot thu muc phat hanh MOI, roi doi symlink\n' +
-                 'B) git push vao mot kho TRAN, hook checkout ra thu muc moi\n' +
-                 'C) docker pull theo DIGEST, roi compose up -d\n' +
-                 'D) git pull trong mot BAN CLONE dang lam viec tren may chu') +
+            code('1) rsync vao mot thu muc phat hanh MOI, roi doi symlink\n' +
+                 '2) git push vao mot kho TRAN, hook checkout ra thu muc moi\n' +
+                 '3) docker pull theo DIGEST, roi compose up -d\n' +
+                 '4) git pull trong mot BAN CLONE dang lam viec tren may chu') +
             'Which is the one to avoid, and what exactly is the surface it adds?',
             'Bốn cách đưa một bản phát hành lên máy chủ. Ba cách xuất hiện trong chương này như những lựa chọn hợp lý cho các tình huống khác nhau; một cách bị liệt vào loại nên tránh hẳn:' +
-            code('A) rsync vao mot thu muc phat hanh MOI, roi doi symlink\n' +
-                 'B) git push vao mot kho TRAN, hook checkout ra thu muc moi\n' +
-                 'C) docker pull theo DIGEST, roi compose up -d\n' +
-                 'D) git pull trong mot BAN CLONE dang lam viec tren may chu') +
+            code('1) rsync vao mot thu muc phat hanh MOI, roi doi symlink\n' +
+                 '2) git push vao mot kho TRAN, hook checkout ra thu muc moi\n' +
+                 '3) docker pull theo DIGEST, roi compose up -d\n' +
+                 '4) git pull trong mot BAN CLONE dang lam viec tren may chu') +
             'Cách nào là cách nên tránh, và chính xác thì nó thêm vào cái BỀ MẶT gì?',
           ),
           options: [
             B(
-              'C, because pulling by digest pins the bytes but not the compose file, so a stale <code>docker-compose.yml</code> on the server can start the wrong service definition against the right image',
-              'C, vì kéo theo mã băm nội dung thì ghim được các byte nhưng không ghim cái tệp compose, nên một <code>docker-compose.yml</code> cũ trên máy chủ có thể khởi động sai định nghĩa dịch vụ với đúng cái ảnh',
+              'Way 3 — pulling by digest pins the image bytes but not the compose file, so a stale <code>docker-compose.yml</code> on the server can still start the wrong service definition against the right image',
+              'Cách 3 — kéo theo mã băm nội dung thì ghim được các byte ảnh nhưng không ghim tệp compose, nên một <code>docker-compose.yml</code> cũ trên máy chủ vẫn có thể chạy sai định nghĩa dịch vụ với đúng ảnh',
             ),
             B(
-              'D. A working clone on the server can develop local changes — an edited config, a hotfix somebody applied at 2 a.m., a merge conflict — so a deploy fails with a message about uncommitted work on a machine nobody was editing. A bare repository plus a checkout into a FRESH directory has none of that surface',
-              'D. Một bản clone đang làm việc trên máy chủ có thể sinh ra thay đổi CỤC BỘ — một tệp cấu hình bị sửa, một bản vá nóng ai đó áp lúc 2 giờ sáng, một xung đột gộp — nên một lần deploy hỏng với thông báo về "công việc chưa commit" trên một cái máy chẳng ai ngồi sửa. Một kho TRẦN cộng một lượt checkout ra thư mục MỚI TINH thì không có cái bề mặt ấy',
+              'Way 4 — a working clone on the server accumulates local edits, hotfixes, or merge conflicts that break future pulls, whereas a bare repo checked out into a fresh directory has no such state',
+              'Cách 4 — bản clone đang làm việc trên máy chủ dễ tích tụ sửa đổi cục bộ, bản vá nóng hay xung đột gộp làm hỏng các lần pull sau, còn kho trần checkout ra thư mục mới tinh thì không có trạng thái ấy',
             ),
             B(
-              'A, because rsync into a new directory doubles the disk requirement at the moment of the deploy, which is the peak that fills a small VPS; the other three all replace in place and never need two copies at once',
-              'A, vì rsync vào một thư mục mới làm nhu cầu đĩa tăng gấp đôi ĐÚNG vào lúc deploy, và đó chính là cái đỉnh làm đầy một cái VPS nhỏ; ba cách còn lại đều thay tại chỗ và không bao giờ cần hai bản cùng lúc',
+              'Way 1 — rsync into a new directory doubles disk usage right at deploy time, which is the peak that fills a small VPS; the other three all update in place and never need two full copies at once',
+              'Cách 1 — rsync vào thư mục mới làm nhu cầu đĩa tăng gấp đôi đúng lúc deploy, là cái đỉnh dễ làm đầy một VPS nhỏ; ba cách còn lại đều cập nhật tại chỗ và không bao giờ cần hai bản đầy đủ cùng lúc',
             ),
             B(
-              'B, because a hook runs as whoever pushed and therefore with that user\'s permissions, so a deploy from a second developer creates files the first cannot overwrite — the ownership problem from Chapter 0 arriving by a different route',
-              'B, vì một hook chạy dưới danh nghĩa người vừa push và do đó mang quyền của người ấy, nên một lần deploy từ lập trình viên thứ hai tạo ra những tệp mà người thứ nhất không ghi đè được — đúng vấn đề quyền sở hữu ở Chương 0, tới bằng một con đường khác',
+              'Way 2 — a hook runs as whoever pushed and therefore with that user\'s permissions, so a deploy from a second developer creates files the first cannot overwrite — the Chapter 0 ownership bug returning by another route',
+              'Cách 2 — hook chạy dưới danh nghĩa người vừa push nên mang quyền của người ấy, khiến lần deploy từ lập trình viên thứ hai tạo ra những tệp mà người đầu không ghi đè được — đúng lỗi quyền sở hữu ở Chương 0',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'The three good options differ in what they suit — rsync when the artifact is already built, <code>git push</code> when the artifact is source and the repository is modest, a registry when the runtime is part of what you ship or there is more than one server — and they share one property: the deploy writes to a name nothing else is using, so retrying is always correct. A working clone on the server breaks that. It is a directory with state that somebody can change, and every one of its failure modes is a mystery: <code>git pull</code> refusing because of local modifications nobody made deliberately, a hotfix that exists on exactly one machine and nowhere else, a merge conflict resolved by whoever was on call. Option D in the list also loses the property that makes the other three safe — there is no moment where the new version exists complete and untouched before it becomes live, so an interrupted pull leaves the live directory mid-update, which is the mixed-release state this chapter measures. Option A names a real cost that the releases layout answers with hard links, and option D-as-an-answer names a real hazard that the forced-command key from Chapter 0 and a single deploy user both address.',
-            'Ba lựa chọn tốt khác nhau ở chỗ chúng HỢP với cái gì — rsync khi tạo tác đã dựng sẵn, <code>git push</code> khi tạo tác là mã nguồn và kho vừa phải, một registry khi runtime là một phần của thứ bạn gửi đi hoặc khi có nhiều hơn một máy chủ — và chúng chia sẻ một tính chất: lần deploy GHI vào một cái tên mà không thứ gì khác đang dùng, nên chạy lại lúc nào cũng đúng. Một bản clone đang làm việc trên máy chủ phá vỡ điều đó. Nó là một thư mục CÓ TRẠNG THÁI mà ai đó thay đổi được, và mọi kiểu hỏng của nó đều là một bí ẩn: <code>git pull</code> từ chối vì những sửa đổi cục bộ chẳng ai cố ý tạo ra, một bản vá nóng chỉ tồn tại trên đúng một cái máy và không ở đâu khác, một xung đột gộp do người trực ca giải quyết. Phương án D trong danh sách còn đánh mất luôn cái tính chất làm ba cách kia an toàn — không hề có một khoảnh khắc nào mà bản mới tồn tại ĐẦY ĐỦ và chưa bị đụng tới trước khi nó lên sóng, nên một lượt pull bị đứt để lại chính cái thư mục đang phục vụ ở trạng thái cập nhật dở, tức là trạng thái pha trộn hai bản phát hành mà chương này đo. Phương án A gọi tên một cái giá CÓ THẬT mà cách bố trí bản phát hành trả lời bằng liên kết cứng, còn phương án D-với-tư-cách-đáp-án gọi tên một mối nguy CÓ THẬT mà cả cái khoá ép-lệnh ở Chương 0 lẫn việc dùng một người dùng deploy duy nhất đều xử lý được.',
+            'The three good options differ in what they suit — rsync when the artifact is already built, <code>git push</code> when the artifact is source and the repository is modest, a registry when the runtime is part of what you ship or there is more than one server — and they share one property: the deploy writes to a name nothing else is using, so retrying is always correct. A working clone on the server (Way 4) breaks that. It is a directory with state that somebody can change, and every one of its failure modes is a mystery: <code>git pull</code> refusing because of local modifications nobody made deliberately, a hotfix that exists on exactly one machine and nowhere else, a merge conflict resolved by whoever was on call. Way 4 also loses the property that makes the other three safe — there is no moment where the new version exists complete and untouched before it becomes live, so an interrupted pull leaves the live directory mid-update, which is the mixed-release state this chapter measures. Way 1\'s disk cost is real and answered by hard links in the releases layout, and the objection about Way 2 names a real hazard that a single deploy user or forced-command key from Chapter 0 addresses.',
+            'Ba lựa chọn tốt khác nhau ở chỗ chúng HỢP với cái gì — rsync khi tạo tác đã dựng sẵn, <code>git push</code> khi tạo tác là mã nguồn và kho vừa phải, một registry khi runtime là một phần của thứ bạn gửi đi hoặc khi có nhiều hơn một máy chủ — và chúng chia sẻ một tính chất: lần deploy GHI vào một cái tên mà không thứ gì khác đang dùng, nên chạy lại lúc nào cũng đúng. Một bản clone đang làm việc trên máy chủ (Cách 4) phá vỡ điều đó. Nó là một thư mục CÓ TRẠNG THÁI mà ai đó thay đổi được, và mọi kiểu hỏng của nó đều là một bí ẩn: <code>git pull</code> từ chối vì những sửa đổi cục bộ chẳng ai cố ý tạo ra, một bản vá nóng chỉ tồn tại trên đúng một cái máy và không ở đâu khác, một xung đột gộp do người trực ca giải quyết. Cách 4 còn đánh mất luôn cái tính chất làm ba cách kia an toàn — không hề có một khoảnh khắc nào mà bản mới tồn tại ĐẦY ĐỦ và chưa bị đụng tới trước khi nó lên sóng, nên một lượt pull bị đứt để lại chính cái thư mục đang phục vụ ở trạng thái cập nhật dở, tức là trạng thái pha trộn hai bản phát hành mà chương này đo. Cái giá đĩa của Cách 1 là có thật và được bố trí bản phát hành trả lời bằng liên kết cứng, còn mối lo về Cách 2 cũng có thật và được giải quyết bằng khoá ép-lệnh ở Chương 0 hoặc dùng một người dùng deploy duy nhất.',
           ),
         }),
 
@@ -1165,7 +1165,7 @@ export default {
           options: [
             B(
               'That the hook should exit 0 explicitly and report failures over a side channel, since git treats any non-zero status from <code>post-receive</code> as a protocol error and may leave the ref half-written',
-              'Rằng hook nên thoát 0 một cách tường minh và báo lỗi qua một kênh phụ, vì git coi mọi mã khác 0 từ <code>post-receive</code> là lỗi giao thức và có thể để cái ref ghi dở dang',
+              'Rằng hook nên thoát 0 một cách tường minh và báo lỗi qua kênh phụ, vì git coi mọi mã thoát khác 0 từ <code>post-receive</code> là lỗi giao thức và có thể để lại cái ref trên kho trần ở trạng thái ghi dở',
             ),
             B(
               'That <code>set -euo pipefail</code> at the top of the hook is what makes the push fail, so adding it converts the first result into the second without moving the hook',
@@ -1176,8 +1176,8 @@ export default {
               'Rằng hai hook thay thế cho nhau được và khác biệt chỉ là hình thức: cả hai đều chạy, đều in ra, và cái ref rốt cuộc đều ở đúng trạng thái mà người push mong muốn trong cả hai ca',
             ),
             B(
-              'That a broken deploy leaves you with a push that looked fine: <code>post-receive</code> runs AFTER the objects are stored, so its exit code cannot undo anything. <code>set -euo pipefail</code> stops the damage spreading but cannot reverse the push, and rejecting a push requires <code>pre-receive</code>',
-              'Rằng một lần deploy hỏng giữa chừng để lại cho bạn một cú push TRÔNG có vẻ ổn: <code>post-receive</code> chạy SAU khi các đối tượng đã được lưu, nên mã thoát của nó không hoàn tác được gì. <code>set -euo pipefail</code> ngăn thiệt hại lan ra nhưng không đảo ngược nổi cú push, và muốn TỪ CHỐI một cú push thì phải dùng <code>pre-receive</code>',
+              'A failed deploy still looks like a clean push: <code>post-receive</code> runs after objects are stored, so its exit code cannot revert anything, and rejecting a push requires <code>pre-receive</code>',
+              'Một lần deploy hỏng vẫn trông như một cú push sạch: <code>post-receive</code> chạy sau khi đối tượng đã được lưu nên mã thoát của nó không hoàn tác được gì, và muốn từ chối push phải dùng <code>pre-receive</code>',
             ),
           ],
           correct: 3,
@@ -1225,14 +1225,14 @@ export default {
               'Vòng lặp đọc từ stdin — một cú push có thể cập nhật NHIỀU ref và git đưa cho hook mỗi ref một dòng <code>&lt;cu&gt; &lt;moi&gt; &lt;ref&gt;</code>, nên một lệnh <code>read</code> đơn lẻ sẽ âm thầm chỉ xử lý cái đầu tiên',
             ),
             B(
-              '<code>checkout -f</code> — the <code>-f</code> is what lets a bare repository write files at all; without it git refuses to operate on a repository that has no index, and the hook fails on the first push',
-              '<code>checkout -f</code> — chữ <code>-f</code> mới là thứ cho phép một kho TRẦN ghi được tệp ra; thiếu nó thì git từ chối thao tác trên một kho không có index, và hook hỏng ngay ở cú push đầu tiên',
+              '<code>echo " bo qua $ref"</code> — git expects the hook to print one status line on stdout for every ref read from stdin; omitting output on skipped refs leaves the push hanging',
+              '<code>echo " bo qua $ref"</code> — git đòi hook phải in ra stdout một dòng trạng thái cho mỗi ref đọc từ stdin; nếu bỏ qua không in gì cho các ref không deploy thì lệnh push sẽ bị treo',
             ),
           ],
           correct: [1, 3],
           explanation: EX(
-            'The branch filter and the stdin loop are the two that change the outcome. A <code>post-receive</code> hook is given one line per updated ref, so a single <code>read</code> handles the first and drops the rest — and the old and new hashes on those lines are exactly what you need to compute what changed. Without the filter, <code>git push vps</code> with <code>push.default</code> set to <code>matching</code> sends every branch that exists on both sides, and each one deploys. The others are plausible and wrong in instructive ways: the short-hash length is a naming convenience, not a guarantee (git\'s abbreviation length grows with the repository, which is why the timestamp is what makes the name sort). <code>mkdir -p</code> here is harmless rather than load-bearing, because the timestamp makes the directory name new every time. And <code>-f</code> discards whatever is in the target directory — safe <em>only</em> because the directory is brand new; pointed at a shared directory it would silently overwrite local changes.',
-            'Bộ lọc nhánh và vòng lặp đọc stdin là hai thứ làm đổi kết cục. Một hook <code>post-receive</code> được đưa cho MỖI ref được cập nhật một dòng, nên một lệnh <code>read</code> đơn lẻ xử lý cái đầu rồi bỏ rơi phần còn lại — mà chính hai mã băm cũ/mới trên các dòng ấy là thứ bạn cần để tính xem cái gì đã đổi. Thiếu bộ lọc, lệnh <code>git push vps</code> với <code>push.default</code> đặt là <code>matching</code> sẽ gửi MỌI nhánh có ở cả hai bên, và mỗi nhánh đều được deploy. Mấy phương án còn lại nghe hợp lý và sai theo cách dạy được điều gì đó: độ dài mã băm ngắn là chuyện tiện đặt tên chứ không phải một bảo đảm (độ dài viết tắt của git TĂNG theo cỡ kho, và chính vì thế cái dấu thời gian mới là thứ làm cái tên sắp được). <code>mkdir -p</code> ở đây là vô hại chứ không chịu lực, vì dấu thời gian làm tên thư mục mới tinh ở mỗi lượt. Còn <code>-f</code> thì VỨT BỎ bất cứ thứ gì đang có trong thư mục đích — an toàn CHỈ vì thư mục ấy mới toanh; chĩa nó vào một thư mục dùng chung là âm thầm đè lên thay đổi của người khác.',
+            'The branch filter and the stdin loop are the two that change the outcome. A <code>post-receive</code> hook is given one line per updated ref, so a single <code>read</code> handles the first and drops the rest — and the old and new hashes on those lines are exactly what you need to compute what changed. Without the filter, <code>git push vps</code> with <code>push.default</code> set to <code>matching</code> sends every branch that exists on both sides, and each one deploys. The others are plausible and wrong in instructive ways: the short-hash length is a naming convenience, not a guarantee (git\'s abbreviation length grows with the repository, which is why the timestamp is what makes the name sort). <code>mkdir -p</code> here is harmless rather than load-bearing, because the timestamp makes the directory name new every time. And <code>echo " bo qua $ref"</code> is pure logging — git simply relays whatever the hook prints with a <code>remote:</code> prefix and never requires output for a push to finish. (Note that <code>checkout -f</code> in the snippet <em>is</em> genuinely needed from the second deploy onward, because a bare repository reuses one shared index across checkouts into new empty directories.)',
+            'Bộ lọc nhánh và vòng lặp đọc stdin là hai thứ làm đổi kết cục. Một hook <code>post-receive</code> được đưa cho MỖI ref được cập nhật một dòng, nên một lệnh <code>read</code> đơn lẻ xử lý cái đầu rồi bỏ rơi phần còn lại — mà chính hai mã băm cũ/mới trên các dòng ấy là thứ bạn cần để tính xem cái gì đã đổi. Thiếu bộ lọc, lệnh <code>git push vps</code> với <code>push.default</code> đặt là <code>matching</code> sẽ gửi MỌI nhánh có ở cả hai bên, và mỗi nhánh đều được deploy. Mấy phương án còn lại nghe hợp lý và sai theo cách dạy được điều gì đó: độ dài mã băm ngắn là chuyện tiện đặt tên chứ không phải một bảo đảm (độ dài viết tắt của git TĂNG theo cỡ kho, và chính vì thế cái dấu thời gian mới là thứ làm cái tên sắp được). <code>mkdir -p</code> ở đây là vô hại chứ không chịu lực, vì dấu thời gian làm tên thư mục mới tinh ở mỗi lượt. Còn <code>echo " bo qua $ref"</code> chỉ để ghi log cho người đọc — git chỉ chuyển tiếp đầu ra của hook kèm tiền tố <code>remote:</code> chứ không đòi hook phải in gì để kết thúc lệnh push. (Lưu ý rằng <code>checkout -f</code> trong đoạn mã thật ra CÓ chịu lực từ lần deploy thứ hai trở đi, vì kho trần dùng chung một tệp index giữa các lần checkout ra thư mục mới rỗng.)',
           ),
         }),
 
@@ -1268,8 +1268,8 @@ export default {
               'Rằng <code>latest</code> được giải trên máy khách, nên hai máy chủ kéo cùng một giây có thể nhận hai ảnh khác nhau tuỳ vào bản sao registry nào trả lời; dùng một thẻ cố định là làm phép giải trở nên tất định',
             ),
             B(
-              'That a tag is a mutable pointer: two servers pulling <code>app:v2</code> a week apart can legitimately be running different code, and so can the same server after a restart. A digest names exactly one set of bytes forever — so tag for humans and deploy by digest',
-              'Rằng một cái thẻ là một CON TRỎ có thể đổi: hai máy chủ kéo <code>app:v2</code> cách nhau một tuần hoàn toàn có thể đang chạy hai đoạn mã khác nhau, và cùng một máy chủ sau khi khởi động lại cũng vậy. Một mã băm nội dung gọi tên đúng một tập byte, vĩnh viễn — nên hãy ĐẶT THẺ cho người đọc và DEPLOY THEO MÃ BĂM',
+              'A tag is a mutable pointer: two servers pulling <code>app:v2</code> a week apart — or the same server after a fresh pull — can run different code, while a digest names one exact set of bytes forever',
+              'Thẻ chỉ là con trỏ có thể đổi: hai máy chủ kéo <code>app:v2</code> cách nhau một tuần — hoặc cùng máy sau một lượt pull mới — có thể chạy mã khác nhau, còn mã băm ghim đúng một tập byte vĩnh viễn',
             ),
             B(
               'That <code>latest</code> is only a convention and carries no risk on a single-server deployment; the real problem in the transcript is the shared dependency layer, which means deleting <code>v1</code> would corrupt <code>v2</code>',
@@ -1303,8 +1303,8 @@ export default {
           ),
           options: [
             B(
-              'It never fails — it hangs, holding the deploy lock, until somebody notices. A deploy that fails clearly after thirty seconds is a better outcome, so bound the attempts, bound the total time, and make the final failure loud',
-              'Nó KHÔNG BAO GIỜ hỏng — nó TREO, ôm khư khư cái khoá deploy, cho tới khi có người để ý. Một lần deploy hỏng dứt khoát sau ba mươi giây là một kết cục tốt hơn, nên hãy giới hạn số lượt, giới hạn tổng thời gian, và làm cho cú hỏng cuối cùng thật ỒN ÀO',
+              'It never fails — it loops forever, tying up the deploy runner (and any lock wrapping it) until someone intervenes. Bounding attempts and total time so a real outage fails clearly is safer',
+              'Nó không bao giờ báo hỏng mà cứ lặp mãi, giữ kẹt tiến trình deploy (và mọi khoá bọc ngoài nó nếu có) tới khi có người can thiệp; giới hạn số lượt và thời gian để hỏng dứt khoát mới an toàn hơn',
             ),
             B(
               'It corrupts the destination, because <code>--partial</code> keeps the half-transferred file at its real name; each retry resumes into a file another retry is still writing, so the release directory ends up with interleaved content',
@@ -1335,44 +1335,44 @@ export default {
                  '  [A] xong, hien-tai → A\n' +
                  '  KET QUA: hien-tai → A   ← ban CU hon dang chay\n' +
                  '  ca hai script deu thoat 0 va deu in mot dong thanh cong') +
-            'A colleague adds <code>flock /var/lock/deploy.lock bash trien-khai.sh</code> to the front of the deploy command. Why is that not the same as <code>exec 9&gt;/var/lock/deploy.lock; flock -w 30 9</code> inside the script?',
+            'A colleague wraps the deploy command as <code>flock -w 30 /var/lock/deploy.lock bash trien-khai.sh</code>. Does that protect a different lock scope than putting <code>exec 9&gt;/var/lock/deploy.lock; flock -w 30 9</code> at the top of the script?',
             'Hai lần deploy hai phiên bản khác nhau, khởi động cách nhau 150 ms. B chạy sau mà xong trước:' +
             code('════ KHONG co khoa ════\n' +
                  '  [B] xong, hien-tai → B\n' +
                  '  [A] xong, hien-tai → A\n' +
                  '  KET QUA: hien-tai → A   ← ban CU hon dang chay\n' +
                  '  ca hai script deu thoat 0 va deu in mot dong thanh cong') +
-            'Một đồng nghiệp thêm <code>flock /var/lock/deploy.lock bash trien-khai.sh</code> vào trước lệnh deploy. Vì sao thế KHÔNG giống với <code>exec 9&gt;/var/lock/deploy.lock; flock -w 30 9</code> đặt bên trong script?',
+            'Một đồng nghiệp bọc lệnh deploy thành <code>flock -w 30 /var/lock/deploy.lock bash trien-khai.sh</code>. Cách đó có khác về phạm vi giữ khoá so với đặt <code>exec 9&gt;/var/lock/deploy.lock; flock -w 30 9</code> ở đầu script không?',
           ),
           options: [
             B(
-              'Because the command form takes a shared lock while the descriptor form takes an exclusive one; two deploys can hold a shared lock simultaneously, so the race in the transcript is unchanged',
-              'Vì dạng lệnh lấy khoá CHIA SẺ còn dạng mô tả tệp lấy khoá ĐỘC QUYỀN; hai lần deploy có thể cùng giữ một khoá chia sẻ, nên cuộc đua trong đoạn terminal chẳng đổi gì',
+              'Yes, because the command form takes a shared lock while the descriptor form takes an exclusive one; two deploys can hold a shared lock simultaneously, so the race in the transcript is unchanged',
+              'Có, vì dạng bọc lệnh chỉ lấy khoá chia sẻ còn dạng mô tả tệp mới lấy khoá độc quyền; hai lần deploy có thể cùng giữ khoá chia sẻ nên cuộc đua ghi đè trong đoạn terminal vẫn xảy ra y nguyên',
             ),
             B(
-              'They differ in one respect that matters here — nothing, in this case: <code>flock file cmd</code> holds the lock for the whole of <code>cmd</code>, which is the entire script. The form that is genuinely broken is <code>flock file step1; flock file step2</code>, where each step locks and unlocks and the gaps between them are unprotected',
-              'Ở đúng một điểm quan trọng thì chúng KHÔNG khác nhau: <code>flock file cmd</code> giữ khoá suốt cả <code>cmd</code>, mà <code>cmd</code> ở đây là cả cái script. Dạng thật sự hỏng là <code>flock file buoc1; flock file buoc2</code>, nơi mỗi bước tự khoá rồi tự mở, và các khoảng hở giữa chúng không được bảo vệ',
+              'No — for lock scope they are equivalent, since <code>flock -w 30 file cmd</code> holds the lock across the whole script; locking each step separately (<code>flock file step1; flock file step2</code>) is what leaves gaps',
+              'Không — về phạm vi giữ khoá thì hai cách như nhau, vì <code>flock -w 30 file cmd</code> giữ khoá suốt cả script; dạng hỏng là khoá riêng từng bước (<code>flock file b1; flock file b2</code>), để lại khe hở ở giữa',
             ),
             B(
-              'Because the command form creates the lock file with the caller\'s umask and deletes it on exit, so a second deploy starting in that window creates a new file and locks a different inode',
-              'Vì dạng lệnh tạo tệp khoá theo umask của người gọi rồi XOÁ nó lúc thoát, nên một lần deploy thứ hai bắt đầu trúng khoảng đó sẽ tạo một tệp mới và khoá một inode khác',
+              'Yes, because the command form creates the lock file with the caller\'s umask and deletes it on exit, so a second deploy starting in that window creates a new file and locks a different inode',
+              'Có, vì dạng bọc lệnh tạo tệp khoá theo umask của người gọi rồi xoá nó ngay lúc thoát, nên lần deploy thứ hai bắt đầu trúng khoảng đó sẽ tạo tệp mới và khoá nhầm sang một inode khác',
             ),
             B(
-              'Because the command form runs the script in a subshell whose exit code is discarded, so a refusal cannot be distinguished from a success by whoever called the deploy',
-              'Vì dạng lệnh chạy script trong một subshell mà mã thoát bị vứt bỏ, nên bên gọi lần deploy không phân biệt được một lời từ chối với một lần thành công',
+              'Yes, because the command form runs the script in a subshell whose exit code is discarded, so a lock refusal cannot be distinguished from a successful deploy by the caller',
+              'Có, vì dạng bọc lệnh chạy script trong một subshell mà mã thoát bị vứt bỏ, nên bên gọi lệnh deploy không phân biệt được một lần bị từ chối khoá với một lần chạy thành công',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'This is a question about a real distinction stated precisely rather than approximately. <code>flock file cmd</code> holds the lock for the duration of <code>cmd</code> — if <code>cmd</code> is the whole deploy script, that is exactly what you want, and it is a perfectly good form. The broken pattern is per-step locking, where each command acquires and releases and the gaps in between are unprotected; the file-descriptor form exists so a multi-step deploy holds one lock for the life of the shell. Two properties worth carrying either way: the lock is held on a file descriptor, so the kernel drops it when the process exits — including a crash, a kill or a dropped SSH session, which a hand-made lock file does not give you; and it must live on the machine being deployed to (<code>/var/lock</code> or <code>/run</code>, never inside the release directory you are about to replace), because a lock on your laptop knows nothing about the deploy running from CI. The flag then chooses the semantics: <code>-n</code> makes the second deploy refuse and exit non-zero, <code>-w 30</code> makes it wait — and waiting is usually what you want, because the newest change wins.',
-            'Đây là câu hỏi về một phân biệt CÓ THẬT, phát biểu cho chính xác thay vì đại khái. <code>flock file cmd</code> giữ khoá suốt thời gian chạy của <code>cmd</code> — nếu <code>cmd</code> chính là cả cái script deploy thì đó đúng là thứ bạn muốn, và nó là một dạng hoàn toàn tốt. Dạng HỎNG là khoá theo từng bước, khi mỗi lệnh tự lấy rồi tự trả khoá và các khoảng hở ở giữa không được bảo vệ; dạng mô tả tệp sinh ra để một lần deploy nhiều bước giữ MỘT cái khoá suốt đời cái shell. Hai tính chất đáng mang theo trong cả hai dạng: khoá được giữ trên một MÔ TẢ TỆP nên nhân hệ điều hành tự thả nó khi tiến trình thoát — kể cả khi sập, bị giết, hay đứt phiên SSH, thứ mà một tệp khoá làm tay không cho bạn; và nó phải nằm trên chính MÁY ĐƯỢC DEPLOY TỚI (<code>/var/lock</code> hoặc <code>/run</code>, không bao giờ nằm trong thư mục bản phát hành mà bạn sắp thay), vì một cái khoá trên laptop của bạn chẳng biết gì về lần deploy đang chạy từ CI. Còn cái cờ mới chọn ngữ nghĩa: <code>-n</code> làm lần deploy thứ hai TỪ CHỐI và thoát khác 0, <code>-w 30</code> làm nó CHỜ — và chờ thường mới là thứ bạn muốn, vì thay đổi mới nhất nên thắng.',
+            'This is a question about a real distinction stated precisely rather than approximately. <code>flock -w 30 file cmd</code> holds the lock for the duration of <code>cmd</code> — if <code>cmd</code> is the whole deploy script, that covers the exact same scope as acquiring the lock on a file descriptor at the top of the script. The broken pattern is per-step locking, where each command acquires and releases and the gaps in between are unprotected; the file-descriptor form exists so a multi-step deploy holds one lock for the life of the shell (and note that omitting <code>-w 30</code> on the command form would make it wait indefinitely instead of timing out after 30 seconds). Two properties worth carrying either way: the lock is held on a file descriptor, so the kernel drops it when the process exits — including a crash, a kill or a dropped SSH session, which a hand-made lock file does not give you; and it must live on the machine being deployed to (<code>/var/lock</code> or <code>/run</code>, never inside the release directory you are about to replace), because a lock on your laptop knows nothing about the deploy running from CI. The flag then chooses the semantics: <code>-n</code> makes the second deploy refuse and exit non-zero, <code>-w 30</code> makes it wait — and waiting is usually what you want, because the newest change wins.',
+            'Đây là câu hỏi về một phân biệt CÓ THẬT, phát biểu cho chính xác thay vì đại khái. <code>flock -w 30 file cmd</code> giữ khoá suốt thời gian chạy của <code>cmd</code> — nếu <code>cmd</code> chính là cả cái script deploy thì phạm vi giữ khoá giống hệt cách lấy khoá trên mô tả tệp ở đầu script. Dạng HỎNG là khoá theo từng bước, khi mỗi lệnh tự lấy rồi tự trả khoá và các khoảng hở ở giữa không được bảo vệ; dạng mô tả tệp sinh ra để một lần deploy nhiều bước giữ MỘT cái khoá suốt đời cái shell (và lưu ý rằng nếu bỏ <code>-w 30</code> ở dạng bọc lệnh thì nó sẽ chờ vô hạn thay vì bỏ cuộc sau 30 giây). Hai tính chất đáng mang theo trong cả hai dạng: khoá được giữ trên một MÔ TẢ TỆP nên nhân hệ điều hành tự thả nó khi tiến trình thoát — kể cả khi sập, bị giết, hay đứt phiên SSH, thứ mà một tệp khoá làm tay không cho bạn; và nó phải nằm trên chính MÁY ĐƯỢC DEPLOY TỚI (<code>/var/lock</code> hoặc <code>/run</code>, không bao giờ nằm trong thư mục bản phát hành mà bạn sắp thay), vì một cái khoá trên laptop của bạn chẳng biết gì về lần deploy đang chạy từ CI. Còn cái cờ mới chọn ngữ nghĩa: <code>-n</code> làm lần deploy thứ hai TỪ CHỐI và thoát khác 0, <code>-w 30</code> làm nó CHỜ — và chờ thường mới là thứ bạn muốn, vì thay đổi mới nhất nên thắng.',
           ),
         }),
 
         // q23 · đáp án D
         mcq({
           prompt: B(
-            'A first attempt at benchmarking two transports, and the corrected version:' +
+            'A first attempt at benchmarking two transports on a project with gitignored <code>node_modules</code> — <code>rsync</code> ran on the working tree without <code>--exclude</code>, while <code>git push</code> sent only tracked commits — and the corrected version:' +
             code('════ LAN DAU ════\n' +
                  '  rsync    310 ms  1,497,754 byte\n' +
                  '  git push 293 ms        586 byte\n\n' +
@@ -1380,7 +1380,7 @@ export default {
                  '  rsync (dich DA co) 295 ms  15,499 byte\n' +
                  '  git push           305 ms     565 byte') +
             'The corrected table is still not apples to apples. Which statement is the honest reading of it?',
-            'Một lần đo thử đầu tiên giữa hai đường vận chuyển, và bản đã sửa lại:' +
+            'Một lần đo thử đầu tiên giữa hai đường vận chuyển trên dự án có <code>node_modules</code> bị gitignore — <code>rsync</code> chạy trên cây làm việc không có <code>--exclude</code>, còn <code>git push</code> chỉ gửi các commit được theo dõi — và bản đã sửa lại:' +
             code('════ LAN DAU ════\n' +
                  '  rsync    310 ms  1.497.754 byte\n' +
                  '  git push 293 ms        586 byte\n\n' +
@@ -1403,8 +1403,8 @@ export default {
               'Khiếm khuyết còn lại là bảng thứ hai đo một bên có bộ đệm ấm còn bên kia thì không, nên chạy lượt thứ ba nữa sẽ kéo hai con số byte về chênh nhau chưa tới hai lần',
             ),
             B(
-              'The two sides are still shipping different artifacts — rsync is syncing 800 gitignored <code>node_modules</code> files that git is not — so the byte ratio is measuring the exclude list rather than the transport. What the table does establish is that both took about 300 ms, because the SSH handshake dominates at this size',
-              'Hai bên vẫn đang gửi hai TẠO TÁC KHÁC NHAU — rsync đang đồng bộ 800 tệp <code>node_modules</code> bị gitignore mà git thì không — nên tỉ lệ byte đang đo CÁI DANH SÁCH LOẠI TRỪ chứ không đo đường vận chuyển. Thứ bảng này thật sự xác lập được là cả hai đều tốn khoảng 300 ms, vì cái bắt tay SSH mới chi phối ở cỡ này',
+              'They still ship different artifacts — rsync syncs gitignored <code>node_modules</code> that git skips — so the byte gap measures the exclude list, while both took ~300 ms because of the SSH handshake',
+              'Hai bên vẫn gửi hai tạo tác khác nhau — rsync đồng bộ cả <code>node_modules</code> mà git bỏ qua — nên chênh lệch byte đang đo danh sách loại trừ, còn cả hai đều tốn khoảng 300 ms vì cái bắt tay SSH',
             ),
           ],
           correct: 3,
@@ -1442,8 +1442,8 @@ export default {
               'Nó bác bỏ kế hoạch, vì 168 cú hỏng là các phản hồi 5xx từ một tiến trình đã lên mà chưa sẵn sàng — khởi động nhanh hơn chỉ làm chúng tới SỚM hơn chứ không ít đi, và chỉ một phép thăm dò sẵn sàng mới xoá được chúng',
             ),
             B(
-              'It makes the plan an improvement rather than a fix: the fast-starting run still dropped a request, so the difference between one and 168 is only how long you were unlucky for. The window where nothing is listening has to be removed structurally, by starting the new version before stopping the old one',
-              'Nó biến kế hoạch thành một CẢI THIỆN chứ không phải một cách CHỮA: lượt chạy khởi động tức thì vẫn rơi một request, nên khác biệt giữa 1 và 168 chỉ là bạn xui trong bao lâu. Cái cửa sổ mà KHÔNG AI đang lắng nghe phải được xoá bằng CẤU TRÚC, tức là khởi động bản mới trước khi dừng bản cũ',
+              'It is an improvement, not a fix: even instant start-up dropped a request, so faster boot only shrinks the window. Removing the dead gap structurally requires starting the new version before stopping the old one',
+              'Đó chỉ là cải thiện chứ không phải cách chữa: bản khởi động tức thì vẫn rơi một request, nên khởi động nhanh hơn chỉ thu hẹp khe hở. Muốn xoá hẳn khoảng trống đó phải khởi động bản mới trước khi dừng bản cũ',
             ),
             B(
               'It says nothing either way: the measurement has 50 ms resolution, so a single dropped request could represent anywhere from a moment to 100 ms, and 168 failures out of 514 is within the error bars of the fast-start run',
@@ -1460,8 +1460,8 @@ export default {
         // q25 · đáp án A
         mcq({
           prompt: B(
-            'A graceful shutdown is implemented correctly: <code>server.close()</code> on SIGTERM, in-flight requests answered unchanged, <code>Connection: close</code> added to the responses. In production, <code>docker stop</code> still takes the full grace period every single time, and then the container exits 137. The application log ends with <code>dang cho request xong</code> and nothing else. What is the most likely cause?',
-            'Một cú tắt tử tế được cài đặt đúng: gọi <code>server.close()</code> khi nhận SIGTERM, các request đang bay được trả lời nguyên vẹn, thêm <code>Connection: close</code> vào phản hồi. Trên production, <code>docker stop</code> vẫn tốn trọn thời gian ân hạn ở MỌI lần, rồi container thoát 137. Log ứng dụng kết thúc ở dòng <code>dang cho request xong</code> và không có gì nữa. Nguyên nhân khả dĩ nhất là gì?',
+            'A Node 18 service implements graceful shutdown correctly: <code>server.close()</code> on SIGTERM, in-flight requests answered unchanged, <code>Connection: close</code> added to the responses. In production, <code>docker stop</code> still takes the full grace period every single time, and then the container exits 137. The application log ends with <code>dang cho request xong</code> and nothing else. What is the most likely cause?',
+            'Một dịch vụ chạy Node 18 cài đặt tắt tử tế đúng: gọi <code>server.close()</code> khi nhận SIGTERM, các request đang bay được trả lời nguyên vẹn, thêm <code>Connection: close</code> vào phản hồi. Trên production, <code>docker stop</code> vẫn tốn trọn thời gian ân hạn ở MỌI lần, rồi container thoát 137. Log ứng dụng kết thúc ở dòng <code>dang cho request xong</code> và không có gì nữa. Nguyên nhân khả dĩ nhất là gì?',
           ),
           options: [
             B(
@@ -1483,8 +1483,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'This is the failure mode that survives a correct implementation, which is why it is worth recognising by its signature: the handler <em>did</em> run (the log line proves it), everything already accepted was served, and the process still would not exit. <code>server.close()</code> waits for connections rather than for requests, and an idle keepalive connection is a connection. <code>server.closeIdleConnections()</code> exists for exactly this, and <code>Connection: close</code> on the responses is the polite half of the same fix — it stops a client with a keepalive connection sending another request down it. Option B is a real and common failure and it is ruled out by the log line: a process that never received the signal cannot have written it. Two numbers to set deliberately alongside this: <code>docker stop</code> kills after 10 seconds by default, so a 30-second shutdown deadline inside a container is silently a 10-second one unless you pass <code>--time</code> or set <code>stop_grace_period</code>; and under systemd, <code>TimeoutStopSec</code> should be slightly more than your own deadline so your code decides what gets abandoned.',
-            'Đây là kiểu hỏng SỐNG SÓT qua một cài đặt đúng, và vì thế đáng nhận diện qua chữ ký của nó: trình xử lý ĐÃ chạy (dòng log là bằng chứng), mọi thứ đã nhận đều được phục vụ xong, mà tiến trình vẫn không chịu thoát. <code>server.close()</code> chờ các KẾT NỐI chứ không chờ các REQUEST, mà một kết nối keepalive đang rỗi thì vẫn là một kết nối. <code>server.closeIdleConnections()</code> sinh ra đúng cho việc này, còn <code>Connection: close</code> trên các phản hồi là nửa lịch sự của cùng cách chữa — nó bảo một máy khách đang giữ kết nối keepalive đừng gửi thêm request xuống đó nữa. Phương án B là một cú hỏng có thật và rất phổ biến, và nó bị loại bởi chính dòng log: một tiến trình chưa hề nhận tín hiệu thì không thể đã viết ra nó. Hai con số nên đặt có chủ đích đi kèm: <code>docker stop</code> mặc định giết sau 10 giây, nên một hạn tắt 30 giây bên trong container âm thầm chỉ còn 10 giây trừ khi bạn truyền <code>--time</code> hoặc đặt <code>stop_grace_period</code>; còn dưới systemd thì <code>TimeoutStopSec</code> nên nhỉnh hơn hạn của chính bạn một chút, để MÃ CỦA BẠN quyết định thứ gì bị bỏ dở.',
+            'This is the failure mode that survives a correct implementation, which is why it is worth recognising by its signature: the handler <em>did</em> run (the log line proves it), everything already accepted was served, and the process still would not exit. On Node 18 (and many other HTTP/TCP servers), <code>server.close()</code> waits for open connections rather than only for in-flight requests, and an idle keepalive connection is still open. <code>server.closeIdleConnections()</code> exists for exactly this (starting in Node 19, <code>server.close()</code> calls it automatically, though connections that are open with partial or pending requests can still hold the server), and <code>Connection: close</code> on the responses is the polite half of the same fix — it stops a client with a keepalive connection sending another request down it. Option B is a real and common failure and it is ruled out by the log line: a process that never received the signal cannot have written it. Two numbers to set deliberately alongside this: <code>docker stop</code> kills after 10 seconds by default, so a 30-second shutdown deadline inside a container is silently a 10-second one unless you pass <code>--time</code> or set <code>stop_grace_period</code>; and under systemd, <code>TimeoutStopSec</code> should be slightly more than your own deadline so your code decides what gets abandoned.',
+            'Đây là kiểu hỏng SỐNG SÓT qua một cài đặt đúng, và vì thế đáng nhận diện qua chữ ký của nó: trình xử lý ĐÃ chạy (dòng log là bằng chứng), mọi thứ đã nhận đều được phục vụ xong, mà tiến trình vẫn không chịu thoát. Trên Node 18 (và nhiều máy chủ HTTP/TCP khác), <code>server.close()</code> chờ các KẾT NỐI đang mở chứ không chỉ chờ các REQUEST đang bay, mà một kết nối keepalive đang rỗi thì vẫn đang mở. <code>server.closeIdleConnections()</code> sinh ra đúng cho việc này (từ Node 19 trở đi <code>server.close()</code> tự gọi bước đóng kết nối rỗi này, dù kết nối mở mà chưa gửi xong request vẫn có thể giữ máy chủ lại), còn <code>Connection: close</code> trên các phản hồi là nửa lịch sự của cùng cách chữa — nó bảo một máy khách đang giữ kết nối keepalive đừng gửi thêm request xuống đó nữa. Phương án B là một cú hỏng có thật và rất phổ biến, và nó bị loại bởi chính dòng log: một tiến trình chưa hề nhận tín hiệu thì không thể đã viết ra nó. Hai con số nên đặt có chủ đích đi kèm: <code>docker stop</code> mặc định giết sau 10 giây, nên một hạn tắt 30 giây bên trong container âm thầm chỉ còn 10 giây trừ khi bạn truyền <code>--time</code> hoặc đặt <code>stop_grace_period</code>; còn dưới systemd thì <code>TimeoutStopSec</code> nên nhỉnh hơn hạn của chính bạn một chút, để MÃ CỦA BẠN quyết định thứ gì bị bỏ dở.',
           ),
         }),
 
@@ -1518,8 +1518,8 @@ export default {
               'Rằng cách dùng proxy đã lỗi thời một khi runtime hỗ trợ tuỳ chọn ấy, nên hành động đúng là ghim một bản Node mới hơn trong ảnh nền rồi xoá phần cấu hình upstream khỏi script deploy',
             ),
             B(
-              'That an option accepted without complaint and then silently ignored is worse than one that errors — and that a deploy strategy depending on a runtime feature you have not verified <em>on your runtime</em> is a strategy that fails on the first real deploy. The proxy has no such dependency: it works on every runtime and every language',
-              'Rằng một tuỳ chọn được NHẬN mà không kêu ca rồi âm thầm bị phớt lờ còn tệ hơn một tuỳ chọn báo lỗi — và rằng một chiến lược deploy phụ thuộc vào một tính năng runtime mà bạn CHƯA kiểm chứng TRÊN CHÍNH RUNTIME CỦA MÌNH là một chiến lược sẽ hỏng ngay ở lần deploy thật đầu tiên. Cách dùng proxy không có phụ thuộc ấy: nó chạy trên mọi runtime, mọi ngôn ngữ',
+              'An option silently ignored is worse than an error, and relying on unverified runtime behavior breaks real deploys. A reverse proxy avoids that dependency and works across every runtime and language',
+              'Tuỳ chọn được nhận rồi âm thầm phớt lờ còn tệ hơn báo lỗi, và dựa vào tính năng runtime chưa kiểm chứng sẽ làm vỡ deploy thật. Dùng reverse proxy thì không phụ thuộc runtime và chạy với mọi ngôn ngữ',
             ),
           ],
           correct: 3,
@@ -1549,12 +1549,12 @@ export default {
           ),
           options: [
             B(
-              'The wrong path, because a unit that cannot start is an outage from the first boot; the misplaced key is harmless since systemd falls back to the documented defaults for any directive it cannot parse',
-              'Đường dẫn sai, vì một unit không khởi động nổi là một sự cố ngay từ lần khởi động đầu; còn cái khoá đặt nhầm chỗ thì vô hại vì systemd quay về giá trị mặc định có ghi trong tài liệu cho mọi chỉ thị nó không phân tích được',
+              'The wrong path, because a unit that cannot start fails silently at boot; the misplaced key is harmless since systemd automatically relocates known restart directives into <code>[Unit]</code> at load time',
+              'Đường dẫn sai, vì một unit không khởi động nổi sẽ hỏng âm thầm lúc bật máy; còn khoá đặt nhầm chỗ thì vô hại vì systemd tự động dời các chỉ thị giới hạn khởi động lại quen thuộc sang mục <code>[Unit]</code> khi nạp',
             ),
             B(
-              'The misplaced key, because a directive in the wrong section is IGNORED rather than rejected: systemd loads the unit, starts the service, and simply does not apply the setting — so a crash-looping service restarts forever instead of giving up, generating thousands of log lines that bury the original error',
-              'Cái khoá đặt nhầm mục, vì một chỉ thị nằm sai mục thì bị PHỚT LỜ chứ không bị TỪ CHỐI: systemd nạp unit, khởi động dịch vụ, và đơn giản là không áp thiết lập ấy — nên một dịch vụ đang lặp-sập cứ khởi động lại mãi thay vì bỏ cuộc, sinh ra hàng nghìn dòng log chôn vùi lỗi gốc',
+              'The misplaced key: systemd ignores <code>StartLimitIntervalSec</code> in <code>[Service]</code> instead of rejecting the unit, silently falling back to its 10s default so a slower crash loop can keep restarting past your intended limit',
+              'Khoá đặt nhầm mục: systemd bỏ qua <code>StartLimitIntervalSec</code> trong <code>[Service]</code> thay vì từ chối unit, âm thầm quay về mặc định 10 giây nên một vòng lặp sập chậm hơn có thể cứ khởi động lại vượt giới hạn bạn định đặt',
             ),
             B(
               'Neither is dangerous, because <code>systemd-analyze verify</code> refuses to let the unit be enabled while any diagnostic is outstanding; both problems are caught before the service ever runs',
@@ -1567,8 +1567,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The wrong path is prosaic and loud: the service fails at start with a message people routinely misread as "node is not installed" (<code>ExecStart</code> requires an absolute path — there is no <code>PATH</code> lookup). The misplaced key is the expensive one because nothing about a running service tells you the line was ignored. The rate limiting you thought you had configured is simply absent, so a service in a crash loop restarts every two seconds forever — exactly the state where a broken deploy generates thousands of log lines and hides the original error. Chapter 8 has the same shape from the other side: <code>Restart=always</code> plus an OOM turns a spike into a loop, where every restart drops connections and rebuilds caches, so each cycle is more expensive than the last. Run <code>systemd-analyze verify</code> on every unit before enabling it — it is the <code>nginx -t</code> of service files, and like <code>nginx -t</code> it proves the file loads and not that the service works.',
-            'Đường dẫn sai thì tầm thường và ỒN ÀO: dịch vụ hỏng ngay lúc khởi động với một thông báo mà người ta thường xuyên đọc nhầm thành "chưa cài node" (<code>ExecStart</code> đòi đường dẫn TUYỆT ĐỐI — không hề có bước tra <code>PATH</code>). Cái khoá đặt nhầm mục mới là cái đắt tiền, vì không có gì ở một dịch vụ đang chạy nói cho bạn biết dòng ấy đã bị bỏ qua. Cái van giới hạn nhịp mà bạn tưởng đã cấu hình thì đơn giản là KHÔNG CÓ, nên một dịch vụ đang lặp-sập sẽ khởi động lại mỗi hai giây, mãi mãi — đúng cái trạng thái mà một lần deploy hỏng sinh ra hàng nghìn dòng log và chôn mất lỗi gốc. Chương 8 có cùng hình dạng ấy nhìn từ phía kia: <code>Restart=always</code> cộng với một cú OOM biến một đợt tăng vọt thành một vòng lặp, mà mỗi lần khởi động lại là rớt kết nối và dựng lại bộ đệm, nên mỗi vòng lại đắt hơn vòng trước. Hãy chạy <code>systemd-analyze verify</code> trên MỌI unit trước khi bật nó — nó là <code>nginx -t</code> của các tệp dịch vụ, và giống <code>nginx -t</code>, nó chứng minh tệp NẠP ĐƯỢC chứ không chứng minh dịch vụ CHẠY ĐƯỢC.',
+            'The wrong path is prosaic and loud: the service fails immediately at start with a message people routinely misread as "node is not installed" (<code>ExecStart</code> requires an absolute path — there is no <code>PATH</code> lookup). The misplaced key is the expensive one because nothing about a running service tells you the line was ignored. <code>StartLimitIntervalSec</code> belongs in <code>[Unit]</code> (while <code>StartLimitBurst</code> in <code>[Service]</code> is only accepted for legacy compatibility); placed in <code>[Service]</code>, <code>StartLimitIntervalSec</code> is silently ignored and systemd falls back to its built-in 10-second default window instead of the longer window you configured. Whenever each crash cycle takes longer than that 10-second window allows for the burst count (for instance with <code>RestartSec</code> or a few seconds of boot time), the burst limit never trips and the service crash-loops endlessly, burying the original error in logs. Chapter 8 has the same shape from the other side: <code>Restart=always</code> plus an OOM turns a spike into a loop, where every restart drops connections and rebuilds caches, so each cycle is more expensive than the last. Run <code>systemd-analyze verify</code> on every unit before enabling it — it is the <code>nginx -t</code> of service files, and like <code>nginx -t</code> it proves the file loads and not that the service works.',
+            'Đường dẫn sai thì tầm thường và ỒN ÀO: dịch vụ hỏng ngay lúc khởi động với một thông báo mà người ta thường xuyên đọc nhầm thành "chưa cài node" (<code>ExecStart</code> đòi đường dẫn TUYỆT ĐỐI — không hề có bước tra <code>PATH</code>). Cái khoá đặt nhầm mục mới là cái đắt tiền, vì không có gì ở một dịch vụ đang chạy nói cho bạn biết dòng ấy đã bị bỏ qua. <code>StartLimitIntervalSec</code> thuộc về mục <code>[Unit]</code> (còn <code>StartLimitBurst</code> trong <code>[Service]</code> chỉ được chấp nhận để tương thích cũ); đặt trong <code>[Service]</code> thì <code>StartLimitIntervalSec</code> bị phớt lờ và systemd quay về cửa sổ mặc định 10 giây thay vì khoảng thời gian dài hơn mà bạn đã cấu hình. Hễ mỗi chu kỳ sập kéo dài đủ để số lần sập không chạm ngưỡng trong 10 giây (chẳng hạn do <code>RestartSec</code> hay vài giây khởi động), giới hạn burst không bao giờ kích hoạt và dịch vụ cứ lặp-sập mãi, sinh ra hàng nghìn dòng log chôn vùi lỗi gốc. Chương 8 có cùng hình dạng ấy nhìn từ phía kia: <code>Restart=always</code> cộng với một cú OOM biến một đợt tăng vọt thành một vòng lặp, mà mỗi lần khởi động lại là rớt kết nối và dựng lại bộ đệm, nên mỗi vòng lại đắt hơn vòng trước. Hãy chạy <code>systemd-analyze verify</code> trên MỌI unit trước khi bật nó — nó là <code>nginx -t</code> của các tệp dịch vụ, và giống <code>nginx -t</code>, nó chứng minh tệp NẠP ĐƯỢC chứ không chứng minh dịch vụ CHẠY ĐƯỢC.',
           ),
         }),
 
@@ -1588,16 +1588,16 @@ export default {
           ),
           options: [
             B(
-              '<code>Type=</code> — choosing <code>simple</code> instead of <code>exec</code> makes systemd report the service as started before the binary has been executed, so a unit with a wrong <code>ExecStart</code> path is reported as active and the crash is attributed to the application',
-              '<code>Type=</code> — chọn <code>simple</code> thay vì <code>exec</code> làm systemd báo dịch vụ đã khởi động TRƯỚC khi tệp nhị phân được thực thi, nên một unit có <code>ExecStart</code> sai đường dẫn vẫn được báo là active và cú sập bị quy cho ứng dụng',
+              '<code>Type=</code> — choosing <code>simple</code> instead of <code>forking</code> prevents systemd from tracking the main application PID, so when the process crashes with an unhandled exception, systemd never detects the exit and never restarts it',
+              '<code>Type=</code> — chọn <code>simple</code> thay vì <code>forking</code> khiến systemd không theo dõi được PID chính của ứng dụng, nên khi tiến trình sập vì ngoại lệ không bắt, systemd không nhận ra nó đã thoát và chẳng bao giờ khởi động lại',
             ),
             B(
               '<code>StandardOutput=journal</code> — sending logs to the journal without setting <code>SystemMaxUse=</code> is what fills the disk, which is the failure Chapter 8 measures; writing to a file with <code>logrotate</code> is the safer default',
               '<code>StandardOutput=journal</code> — đẩy log vào journal mà không đặt <code>SystemMaxUse=</code> chính là thứ làm đầy đĩa, đúng cú hỏng mà Chương 8 đo; ghi ra tệp rồi dùng <code>logrotate</code> mới là mặc định an toàn hơn',
             ),
             B(
-              '<code>Restart=</code> — <code>always</code> restarts even after a deliberate <code>systemctl stop</code>, which turns a maintenance window into a fight with the service manager; <code>on-failure</code> restarts on a crash or a non-zero exit and leaves a clean exit alone',
-              '<code>Restart=</code> — đặt <code>always</code> thì nó khởi động lại kể cả sau một lệnh <code>systemctl stop</code> có chủ đích, biến một cửa sổ bảo trì thành một trận vật lộn với trình quản lý dịch vụ; <code>on-failure</code> chỉ khởi động lại khi sập hoặc thoát khác 0, còn thoát sạch thì để yên',
+              '<code>Restart=</code> — <code>always</code> restarts even when the process exits cleanly with code 0 on its own, turning a deliberate self-exit into a loop; <code>on-failure</code> restarts on crashes or non-zero exits and leaves clean exits alone',
+              '<code>Restart=</code> — <code>always</code> khởi động lại cả khi tiến trình tự thoát sạch với mã 0, biến một cú tự dừng có chủ đích thành vòng lặp; <code>on-failure</code> chỉ khởi động lại khi sập hoặc thoát khác 0, còn thoát sạch thì để yên',
             ),
             B(
               '<code>WorkingDirectory=</code> — pointing it at the release symlink means a restart picks up whichever release the link currently names, so a rollback that moved the link is undone the next time the service restarts for an unrelated reason',
@@ -1606,8 +1606,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            '<code>nohup</code> detaches a process from a terminal and has no opinion about whether it should be running: one unhandled exception and the port stayed closed indefinitely. The same applies to a reboot, which is the more common case — machines restart for kernel updates, hosts migrate, and out-of-memory kills happen. In the replacement unit, <code>Restart=on-failure</code> is the choice that matters, because <code>always</code> makes <code>systemctl stop</code> a suggestion. Option D inverts the design: pointing <code>WorkingDirectory</code> at <code>hien-tai</code> is <em>correct</em> and deliberate — it makes the swap and the service manager the same mechanism rather than two competing ones, and a restart after a rollback picks up the release the link names, which is the release you rolled back to. One line worth adding to a dashboard: <code>systemctl show app -p NRestarts</code>. A service that is up but has restarted forty times today is a service in trouble, and every other check reports it as healthy between crashes.',
-            '<code>nohup</code> tách một tiến trình khỏi terminal và chẳng có ý kiến gì về việc nó CÓ NÊN đang chạy hay không: một ngoại lệ không bắt là cái cổng đóng vô thời hạn. Chuyện tương tự với việc khởi động lại máy, mà đó mới là ca phổ biến hơn — máy khởi động lại để vá nhân, máy chủ vật lý được di dời, và những cú giết vì hết bộ nhớ vẫn xảy ra. Trong cái unit thay thế, <code>Restart=on-failure</code> mới là lựa chọn có trọng lượng, vì <code>always</code> biến <code>systemctl stop</code> thành một lời ĐỀ NGHỊ. Phương án D lộn ngược thiết kế: chĩa <code>WorkingDirectory</code> vào <code>hien-tai</code> là ĐÚNG và có chủ đích — nó làm cho bước tráo và trình quản lý dịch vụ trở thành CÙNG một cơ chế thay vì hai cơ chế cạnh tranh, và một lần khởi động lại sau khi lùi bản sẽ lấy đúng bản mà liên kết đang gọi tên, tức là bản bạn vừa lùi về. Một dòng đáng đưa lên bảng điều khiển: <code>systemctl show app -p NRestarts</code>. Một dịch vụ đang "lên" mà hôm nay đã khởi động lại bốn mươi lần là một dịch vụ đang có vấn đề, và mọi phép kiểm khác đều báo nó khoẻ trong những quãng giữa hai lần sập.',
+            '<code>nohup</code> detaches a process from a terminal and has no opinion about whether it should be running: one unhandled exception and the port stayed closed indefinitely. The same applies to a reboot, which is the more common case — machines restart for kernel updates, hosts migrate, and out-of-memory kills happen. In the replacement unit, <code>Restart=on-failure</code> is usually the cleaner choice over <code>Restart=always</code>: while neither restarts after an explicit <code>systemctl stop</code>, <code>always</code> restarts the process even when it exits cleanly with code 0 on its own (such as a deliberate graceful self-exit), whereas <code>on-failure</code> restarts on crashes, signals, or non-zero exits and lets a clean exit stay stopped. Option A gets <code>Type=</code> backwards: <code>simple</code> is the standard choice for a foreground Node process and systemd tracks its PID directly, whereas <code>forking</code> is for legacy daemons that detach themselves. Option D inverts the design: pointing <code>WorkingDirectory</code> at <code>hien-tai</code> is <em>correct</em> and deliberate — it makes the swap and the service manager the same mechanism rather than two competing ones, and a restart after a rollback picks up the release the link names, which is the release you rolled back to. One line worth adding to a dashboard: <code>systemctl show app -p NRestarts</code>. A service that is up but has restarted forty times today is a service in trouble, and every other check reports it as healthy between crashes.',
+            '<code>nohup</code> tách một tiến trình khỏi terminal và chẳng có ý kiến gì về việc nó CÓ NÊN đang chạy hay không: một ngoại lệ không bắt là cái cổng đóng vô thời hạn. Chuyện tương tự với việc khởi động lại máy, mà đó mới là ca phổ biến hơn — máy khởi động lại để vá nhân, máy chủ vật lý được di dời, và những cú giết vì hết bộ nhớ vẫn xảy ra. Trong cái unit thay thế, <code>Restart=on-failure</code> thường là lựa chọn sạch hơn <code>Restart=always</code>: dù cả hai đều không khởi động lại sau lệnh <code>systemctl stop</code> có chủ đích, <code>always</code> vẫn khởi động lại tiến trình ngay cả khi chính nó tự thoát sạch với mã 0 (chẳng hạn tự dừng có chủ đích), trong khi <code>on-failure</code> chỉ khởi động lại khi sập, trúng tín hiệu hay thoát khác 0, còn thoát sạch thì để yên. Phương án đầu hiểu ngược <code>Type=</code>: <code>simple</code> là lựa chọn chuẩn cho tiến trình Node chạy tiền cảnh và systemd theo dõi trực tiếp PID của nó, còn <code>forking</code> chỉ dùng cho daemon kiểu cũ tự tách nền. Phương án cuối lộn ngược thiết kế: chĩa <code>WorkingDirectory</code> vào <code>hien-tai</code> là ĐÚNG và có chủ đích — nó làm cho bước tráo và trình quản lý dịch vụ trở thành CÙNG một cơ chế thay vì hai cơ chế cạnh tranh, và một lần khởi động lại sau khi lùi bản sẽ lấy đúng bản mà liên kết đang gọi tên, tức là bản bạn vừa lùi về. Một dòng đáng đưa lên bảng điều khiển: <code>systemctl show app -p NRestarts</code>. Một dịch vụ đang "lên" mà hôm nay đã khởi động lại bốn mươi lần là một dịch vụ đang có vấn đề, và mọi phép kiểm khác đều báo nó khoẻ trong những quãng giữa hai lần sập.',
           ),
         }),
 
@@ -1664,36 +1664,36 @@ export default {
         mcq({
           prompt: B(
             'Step 4 of the complete swap script verifies the deploy. Two candidate lines:' +
-            code('A)  curl -s -o /dev/null -w %{http_code} http://127.0.0.1:3102/health\n' +
-                 'B)  curl -s -o /dev/null -w %{http_code} http://127.0.0.1/health') +
+            code('1)  curl -s -o /dev/null -w %{http_code} http://127.0.0.1:3102/health\n' +
+                 '2)  curl -s -o /dev/null -w %{http_code} http://127.0.0.1/health') +
             'The application is on 3102 and nginx is on port 80. Which line belongs in the script, and what does the other one fail to see?',
             'Bước 4 của script tráo hoàn chỉnh làm nhiệm vụ kiểm chứng lần deploy. Hai dòng ứng cử:' +
-            code('A)  curl -s -o /dev/null -w %{http_code} http://127.0.0.1:3102/health\n' +
-                 'B)  curl -s -o /dev/null -w %{http_code} http://127.0.0.1/health') +
+            code('1)  curl -s -o /dev/null -w %{http_code} http://127.0.0.1:3102/health\n' +
+                 '2)  curl -s -o /dev/null -w %{http_code} http://127.0.0.1/health') +
             'Ứng dụng nằm ở cổng 3102 còn nginx ở cổng 80. Dòng nào thuộc về script, và dòng kia không nhìn thấy được cái gì?',
           ),
           options: [
             B(
-              'A, because checking through the proxy measures the proxy rather than the deploy, and a 502 from nginx would abort a deploy whose application is perfectly healthy — the backend port is the only address that isolates the thing you just changed',
-              'A, vì kiểm qua proxy là đang đo PROXY chứ không đo lần deploy, và một cú 502 từ nginx sẽ huỷ một lần deploy mà ứng dụng hoàn toàn khoẻ mạnh — cổng backend là địa chỉ duy nhất cô lập được đúng thứ bạn vừa đổi',
+              'Line 1, because checking through the proxy measures the proxy rather than the deploy, and a 502 from nginx would abort a deploy whose application is perfectly healthy — the backend port is the only address that isolates what you changed',
+              'Dòng 1, vì kiểm qua proxy là đang đo proxy chứ không đo lần deploy, và một cú 502 từ nginx sẽ huỷ một lần deploy mà ứng dụng hoàn toàn khoẻ — cổng backend là địa chỉ duy nhất cô lập đúng thứ bạn vừa đổi',
             ),
             B(
-              'Both, in that order: A confirms the new release is up before the switch, and B confirms the switch afterwards, so a script that runs only one of them can never distinguish a bad release from a bad reload',
-              'Cả hai, theo đúng thứ tự ấy: A xác nhận bản mới đã lên TRƯỚC khi chuyển, còn B xác nhận cú chuyển SAU đó, nên một script chỉ chạy một trong hai thì không bao giờ phân biệt nổi một bản phát hành hỏng với một lần reload hỏng',
+              'Both lines, in that order: line 1 confirms the new release is up before the switch, and line 2 confirms the switch afterwards, so a script running only one of them can never separate a bad release from a bad reload',
+              'Cả hai dòng, theo đúng thứ tự ấy: dòng 1 xác nhận bản mới đã lên trước khi chuyển, còn dòng 2 xác nhận cú chuyển sau đó, nên một script chỉ chạy một trong hai sẽ không phân biệt nổi bản hỏng với lần reload hỏng',
             ),
             B(
-              'A, because B goes through a cache: nginx may answer <code>/health</code> from <code>proxy_cache</code> and report the previous release as healthy, which is the exact failure Chapter 6 measures — so the backend port is the only trustworthy address',
-              'A, vì B đi qua một bộ đệm: nginx có thể trả lời <code>/health</code> từ <code>proxy_cache</code> và báo bản TRƯỚC là khoẻ, đúng cú hỏng mà Chương 6 đo — nên cổng backend mới là địa chỉ duy nhất đáng tin',
+              'Line 1, because line 2 goes through a cache: nginx may answer <code>/health</code> from <code>proxy_cache</code> and report the previous release as healthy, which is the exact failure Chapter 6 measures — so the backend port is safer',
+              'Dòng 1, vì dòng 2 đi qua bộ đệm: nginx có thể trả lời <code>/health</code> từ <code>proxy_cache</code> và báo bản trước là khoẻ, đúng cú hỏng mà Chương 6 đo — nên gọi thẳng cổng backend mới đáng tin hơn',
             ),
             B(
-              'B — it goes through the front door, so it catches a proxy that reloaded into a broken state, an upstream pointing at the wrong port, or a config the swap wrote incorrectly. A backend check cannot see any of those: the application is fine and the users are not',
-              'B — nó đi qua CỬA TRƯỚC, nên nó bắt được một con proxy nạp lại vào một trạng thái hỏng, một upstream trỏ nhầm cổng, hay một cấu hình mà bước tráo ghi sai. Một phép kiểm ở backend không nhìn thấy cái nào trong số đó: ứng dụng thì ổn còn người dùng thì không',
+              'Line 2 — it goes through the front door, so it catches a proxy reloaded into a broken state, an upstream on the wrong port, or a bad config written by the swap, while a backend check only sees the app',
+              'Dòng 2 — nó đi qua cửa trước nên bắt được proxy nạp lại vào trạng thái hỏng, upstream trỏ nhầm cổng hay cấu hình bước tráo ghi sai, những lỗi mà kiểm thẳng backend không thấy vì ứng dụng vẫn ổn',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Both checks exist in the complete script and they answer different questions — but only one of them belongs at step 4. The readiness poll before the switch <em>must</em> hit the backend port, because at that moment the proxy is still pointing at the old release; the verification after the switch <em>must</em> go through the front door, because that is the first moment anything can be wrong with the switch itself. Option B is the closest wrong answer and it inverts the order it describes. Chapter 9 measures the failure that makes this concrete: an application answering 200 on every route, behind an nginx whose <code>location /health</code> was correct and whose <code>location /</code> pointed at a port nobody was listening on — the health check green, through the real proxy, on the real port, while the homepage returned 502. And option C names a real hazard from the other direction: a front-door check on a cached path can report the previous version as healthy, which is why the final check should compare the <em>version served</em> rather than the status code.',
-            'Cả hai phép kiểm đều có mặt trong script hoàn chỉnh và chúng trả lời hai câu hỏi khác nhau — nhưng chỉ một cái thuộc về BƯỚC 4. Vòng chờ sẵn sàng TRƯỚC khi chuyển thì BẮT BUỘC phải gọi vào cổng backend, vì lúc ấy proxy vẫn còn trỏ vào bản cũ; còn phép kiểm chứng SAU khi chuyển thì BẮT BUỘC phải đi qua cửa trước, vì đó mới là khoảnh khắc đầu tiên mà bản thân cú chuyển có thể sai. Phương án B là đáp án sai gần đúng nhất, và nó ĐẢO NGƯỢC chính cái thứ tự mà nó mô tả. Chương 9 đo ra cú hỏng làm chuyện này thành cụ thể: một ứng dụng trả 200 trên mọi tuyến, đứng sau một nginx có <code>location /health</code> đúng và <code>location /</code> trỏ vào một cổng chẳng ai lắng nghe — chốt kiểm sức khoẻ XANH, qua đúng con proxy thật, trên đúng cổng thật, trong khi trang chủ trả 502. Còn phương án C gọi tên một mối nguy có thật theo chiều ngược lại: một phép kiểm ở cửa trước trên một đường có cache có thể báo bản TRƯỚC là khoẻ, và chính vì thế phép kiểm cuối cùng phải so PHIÊN BẢN ĐANG ĐƯỢC PHỤC VỤ chứ không so mã trạng thái.',
+            'Both checks exist in the complete script and they answer different questions — but only Line 2 belongs at step 4. The readiness poll before the switch <em>must</em> hit the backend port (Line 1), because at that moment the proxy is still pointing at the old release; the verification after the switch <em>must</em> go through the front door (Line 2), because that is the first moment anything can be wrong with the switch itself. Running both at step 4 is the closest wrong answer because it puts the pre-switch check inside the post-switch verification step. Chapter 9 measures the failure that makes this concrete: an application answering 200 on every route, behind an nginx whose <code>location /health</code> was correct and whose <code>location /</code> pointed at a port nobody was listening on — the health check green, through the real proxy, on the real port, while the homepage returned 502. And the caching objection names a real hazard from the other direction: a front-door check on a cached path can report the previous version as healthy, which is why the final check should compare the <em>version served</em> rather than the status code.',
+            'Cả hai phép kiểm đều có mặt trong script hoàn chỉnh và chúng trả lời hai câu hỏi khác nhau — nhưng chỉ Dòng 2 thuộc về BƯỚC 4. Vòng chờ sẵn sàng TRƯỚC khi chuyển thì BẮT BUỘC phải gọi vào cổng backend (Dòng 1), vì lúc ấy proxy vẫn còn trỏ vào bản cũ; còn phép kiểm chứng SAU khi chuyển thì BẮT BUỘC phải đi qua cửa trước (Dòng 2), vì đó mới là khoảnh khắc đầu tiên mà bản thân cú chuyển có thể sai. Phương án chạy cả hai ở bước 4 là đáp án sai gần đúng nhất vì nó nhét phép kiểm trước-khi-chuyển vào bước kiểm chứng sau-khi-chuyển. Chương 9 đo ra cú hỏng làm chuyện này thành cụ thể: một ứng dụng trả 200 trên mọi tuyến, đứng sau một nginx có <code>location /health</code> đúng và <code>location /</code> trỏ vào một cổng chẳng ai lắng nghe — chốt kiểm sức khoẻ XANH, qua đúng con proxy thật, trên đúng cổng thật, trong khi trang chủ trả 502. Còn lý lẽ về bộ đệm gọi tên một mối nguy có thật theo chiều ngược lại: một phép kiểm ở cửa trước trên một đường có cache có thể báo bản TRƯỚC là khoẻ, và chính vì thế phép kiểm cuối cùng phải so PHIÊN BẢN ĐANG ĐƯỢC PHỤC VỤ chứ không so mã trạng thái.',
           ),
         }),
 

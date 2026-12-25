@@ -146,8 +146,8 @@ export default {
               'Phép (b) cộng phép (c), vì một tiến trình có tồn tại và một cổng đã được gắn chính là định nghĩa chuẩn của "dịch vụ đang lên", còn thêm một request HTTP thì chỉ lặp lại điều mà phép kiểm cổng đã xác lập',
             ),
             B(
-              'Check (d), a real request to a route the application serves with the answer inspected, because it is the only one of the four that this transcript shows failing — and a gate whose result nothing acts on is decoration rather than a gate',
-              'Phép (d), một request thật vào một tuyến mà ứng dụng thật sự phục vụ và có SOI câu trả lời, vì nó là phép duy nhất trong bốn phép mà đoạn terminal này cho thấy đã bắt được lỗi — và một cái chốt mà không ai hành động theo kết quả thì là đồ trang trí chứ không phải chốt',
+              'Check (d), a real request to a route the app serves with the response inspected, because it is the only check that caught the failure here — and it must actually block the deploy when it fails',
+              'Phép (d), một request thật vào tuyến mà ứng dụng phục vụ kèm soi câu trả lời, vì đây là phép duy nhất trong bốn phép bắt được lỗi ở đoạn terminal này — và kết quả hỏng phải chặn được lần deploy',
             ),
             B(
               'None of them: the four checks all describe the machine, so the only reliable gate is a human opening the site in a browser after every deploy and confirming the pages render',
@@ -246,8 +246,8 @@ export default {
               'Rằng yêu cầu của client bị vứt đi trước khi tới máy chủ, nên không ghi lại được gì về việc một cái khoá bị trộm đã thử làm cái gì và dấu vết kiểm toán buộc phải dừng ở mức "khoá đã được dùng"',
             ),
             B(
-              'That this key can only ever run that one program, whatever the client asks for — and the request is not thrown away, it arrives in <code>$SSH_ORIGINAL_COMMAND</code>, which is both how the script can offer a small menu and how you log what a stolen key tried',
-              'Rằng khoá này chỉ chạy được đúng một chương trình đó, bất kể client xin cái gì — và yêu cầu ấy KHÔNG bị vứt đi, nó tới nơi trong <code>$SSH_ORIGINAL_COMMAND</code>, thứ vừa cho phép script mở một cái thực đơn nhỏ vừa là cách bạn ghi lại một cái khoá bị trộm đã thử làm gì',
+              'The key can only run that one program regardless of what the client requests, while the requested string arrives in <code>$SSH_ORIGINAL_COMMAND</code> so the script can branch or log it',
+              'Khoá này chỉ chạy được đúng một chương trình đó bất kể client xin gì, còn chuỗi lệnh client yêu cầu vẫn tới trong <code>$SSH_ORIGINAL_COMMAND</code> để script phân nhánh hoặc ghi log',
             ),
           ],
           correct: 3,
@@ -289,8 +289,8 @@ export default {
               'Với một máy chủ riêng thì thật ra không phải vấn đề; phản đối thực tế là chênh lệch kích thước 275 lần, và một khi gói đã dưới một megabyte thì cái <code>.env</code> nằm trong đó chẳng tốn gì để gửi đi',
             ),
             B(
-              'Because the artifact now contains the credential and an artifact gets copied — to a CI cache, a build log, a registry, a laptop, a backup — and because your local values will land on top of the server\'s own, pointing production at whatever your machine was configured for',
-              'Vì TẠO TÁC bây giờ chứa thông tin đăng nhập, mà một tạo tác thì bị SAO CHÉP đi khắp nơi — vào cache của CI, vào nhật ký dựng, vào registry, vào một cái laptop, vào một bản sao lưu — và vì các giá trị cục bộ của bạn sẽ đè lên chính cấu hình của máy chủ, trỏ production vào bất cứ thứ gì máy bạn đang được cấu hình cho',
+              'The credential is now baked into an artifact that gets copied across caches, logs, and backups, and shipping your local <code>.env</code> overwrites the server\'s own settings with dev values',
+              'Thông tin đăng nhập bị đóng vào tạo tác rồi nhân bản qua cache, nhật ký và bản sao lưu, đồng thời tệp <code>.env</code> cục bộ sẽ ghi đè cấu hình máy chủ bằng giá trị môi trường phát triển',
             ),
             B(
               'Because a <code>.env</code> inside a tarball is stored with mode <code>0644</code> rather than <code>0600</code>, and the fix is to correct the permissions after extracting rather than to keep the file out of the package',
@@ -333,7 +333,7 @@ export default {
             ),
             B(
               'That it governs what <em>git</em> tracks and nothing else: a raw <code>rsync</code> or <code>tar</code> never consults it, so the files nobody has ever reviewed — precisely because git was told to ignore them — are the ones that ship',
-              'Rằng nó chỉ chi phối thứ mà GIT theo dõi, không gì khác: một lệnh <code>rsync</code> hay <code>tar</code> trần không bao giờ ngó tới nó, nên đúng những tệp chưa ai từng rà soát — chính vì git được bảo là hãy lờ chúng đi — lại là những tệp được gửi đi',
+              'Nó chỉ chi phối thứ <em>git</em> theo dõi: <code>rsync</code> hay <code>tar</code> trần không bao giờ đọc nó, nên đúng các tệp chưa ai từng rà soát — vì git vốn lờ đi — lại bị gửi lên máy chủ',
             ),
             B(
               'That the deploy should have used <code>git pull</code> on the server instead, since a working clone is the only transport that applies ignore rules at both ends and therefore removes this class of mistake entirely',
@@ -372,8 +372,8 @@ export default {
           ),
           options: [
             B(
-              'Bytes 5–8 of a gzip stream are the MTIME field: compressing a <em>named file</em> records that file\'s modification time, while reading from a pipe there is no file to take a time from and gzip writes four zero bytes. <code>gzip -n</code> stops it storing the name and the timestamp',
-              'Byte 5–8 của một luồng gzip là trường MTIME: nén một TỆP CÓ TÊN thì ghi lại thời điểm sửa của chính tệp đó, còn khi đọc từ một ống dẫn thì không có tệp nào để lấy thời gian nên gzip ghi bốn byte không. <code>gzip -n</code> bảo nó đừng lưu tên lẫn dấu thời gian',
+              'Bytes 5–8 hold gzip\'s MTIME header: compressing a named file records its modification time, while reading from a pipe writes four zero bytes; <code>gzip -n</code> omits filename and timestamp',
+              'Byte 5–8 là trường MTIME của gzip: nén tệp có tên sẽ ghi thời điểm sửa của tệp, còn đọc từ ống dẫn thì ghi bốn byte 0; cờ <code>gzip -n</code> bỏ lưu tên lẫn dấu thời gian để kết quả khớp nhau',
             ),
             B(
               'Because compressing a named file lets gzip choose a larger dictionary window than it can when streaming, so the two outputs use different compression levels; passing <code>gzip -6</code> explicitly makes both paths agree',
@@ -427,8 +427,8 @@ export default {
               'Vì <code>git rev-parse --short</code> trả về một mã băm rút gọn có độ dài tăng theo kích thước kho, nên hai giá trị đó là cùng một commit hiển thị ở hai độ dài khác nhau và cú lệch chỉ là hình thức',
             ),
             B(
-              'Because writing the file requires knowing the hash, and the hash is not decided until the file is committed — so a version file inside the repository can only ever name its own parent, on every commit, forever',
-              'Vì muốn ghi tệp thì phải biết mã băm, mà mã băm chỉ được quyết định KHI tệp đã được commit — nên một tệp phiên bản nằm trong kho chỉ có thể gọi tên chính cái CHA của nó, ở mọi commit, mãi mãi',
+              'Writing the file requires knowing the hash, which is not computed until the commit is created — so a committed version file can at best name its parent or an older commit, never the commit itself',
+              'Mã băm chỉ được tính sau khi tệp đã nằm trong commit, nên tệp phiên bản trong kho cùng lắm chỉ ghi được commit cha hoặc tổ tiên cũ hơn, không bao giờ gọi tên được chính commit chứa nó',
             ),
           ],
           correct: 3,
@@ -456,12 +456,12 @@ export default {
           ),
           options: [
             B(
-              'Never use hard links between releases: the inode numbers show the sharing is unreliable, and the 6.5-fold disk saving is not worth a layout where two different releases can disagree about the contents of the same path',
-              'Đừng bao giờ dùng liên kết cứng giữa các bản phát hành: các số inode cho thấy việc dùng chung là không đáng tin, và khoản tiết kiệm đĩa 6,5 lần không đáng đổi lấy một bố cục mà hai bản phát hành khác nhau có thể bất đồng về nội dung của cùng một đường dẫn',
+              'Never use hard links between releases: the inode numbers show the sharing is unreliable, and saving thousands of times the disk space (26M down to 4.0K) is not worth two releases disagreeing on the same path',
+              'Đừng bao giờ dùng liên kết cứng giữa các bản phát hành: các số inode cho thấy việc dùng chung là không đáng tin, và khoản tiết kiệm đĩa hàng nghìn lần (26M xuống 4.0K) không đáng đổi lấy hai bản bất đồng ở cùng một đường dẫn',
             ),
             B(
-              'Treat a release directory as read-only once created, and keep everything writable outside the releases entirely — because <code>cp</code> truncates in place and keeps the inode, so editing one file rewrites it inside every release that shares it, including your rollback target',
-              'Coi một thư mục bản phát hành là CHỈ ĐỌC ngay khi nó được tạo ra, và giữ mọi thứ ghi được hoàn toàn ở NGOÀI các bản phát hành — vì <code>cp</code> cắt cụt TẠI CHỖ và giữ nguyên inode, nên sửa một tệp là ghi lại nó bên trong MỌI bản phát hành đang dùng chung nó, kể cả cái đích lùi bản của bạn',
+              'Treat release directories as read-only and keep writable state outside them — because <code>cp</code> truncates in place on the same inode, editing one file silently rewrites it in every release sharing it, including rollback targets',
+              'Coi thư mục bản phát hành là chỉ-đọc và đặt mọi thứ ghi được ra ngoài — vì <code>cp</code> cắt cụt tại chỗ trên cùng inode, nên sửa một tệp sẽ âm thầm ghi đè nó ở mọi bản dùng chung, kể cả bản đích để lùi',
             ),
             B(
               'Always edit release files with <code>cp</code> rather than an editor, since the transcript shows <code>cp</code> is the only one of the four that keeps the inode stable and therefore preserves the link count the layout depends on',
@@ -474,8 +474,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'A hard link is not a copy: two names, one inode, one set of blocks. The inode column is the whole story. <code>cp</code> opens the destination and truncates it <em>in place</em> — both names still read <code>1652427</code>, so every other release sharing that file now contains your edit. <code>mv</code> and default <code>rsync</code> replace the directory entry instead (<code>1652456</code>, <code>1652463</code>), which breaks the link and leaves the other names holding the original. <code>rsync --inplace</code> deliberately does what <code>cp</code> does, and exists for cases where you want that. In a releases layout the practical consequence is that a "quick fix in production" inside the current release silently rewrites the same file inside every older release — so your rollback target is now carrying the change you were rolling back from, and nothing anywhere reports it. Two rules make the layout safe: a release directory is read-only once created, and everything that changes at run time (uploads, logs, caches, a SQLite file) lives outside the releases and is symlinked in. Option 1 throws away a real 6.5× saving over a hazard that two rules close; options 3 and 4 recommend precisely the two forms that cause the damage.',
-            'Một liên kết cứng KHÔNG phải một bản sao: hai cái tên, MỘT inode, MỘT bộ khối dữ liệu. Cột inode là toàn bộ câu chuyện. <code>cp</code> mở tệp đích rồi cắt cụt nó TẠI CHỖ — cả hai tên vẫn đọc ra <code>1652427</code>, nên mọi bản phát hành khác đang dùng chung tệp đó giờ chứa cú sửa của bạn. <code>mv</code> và <code>rsync</code> mặc định thì thay MỤC THƯ MỤC (<code>1652456</code>, <code>1652463</code>), việc đó cắt đứt liên kết và để các tên còn lại giữ nguyên bản gốc. <code>rsync --inplace</code> cố ý làm đúng cái mà <code>cp</code> làm, và nó tồn tại cho những ca người ta MUỐN thế. Trong một bố cục bản phát hành, hệ quả thực tế là một cú "sửa nhanh trên production" bên trong bản hiện hành sẽ âm thầm ghi lại đúng tệp đó bên trong mọi bản cũ hơn — nên cái đích lùi bản của bạn giờ mang theo đúng cái thay đổi bạn định lùi khỏi, và không chỗ nào báo cả. Hai luật làm cho bố cục này an toàn: một thư mục bản phát hành là chỉ-đọc ngay khi được tạo, và mọi thứ thay đổi lúc chạy (tệp tải lên, log, cache, một tệp SQLite) sống ở NGOÀI các bản phát hành rồi được liên kết mềm vào. Phương án 1 vứt bỏ khoản tiết kiệm 6,5 lần có thật để né một mối nguy mà hai cái luật đã đóng lại; phương án 3 và 4 khuyên đúng hai dạng gây ra thiệt hại.',
+            'A hard link is not a copy: two names, one inode, one set of blocks. The inode column is the whole story. <code>cp</code> opens the destination and truncates it <em>in place</em> — both names still read <code>1652427</code>, so every other release sharing that file now contains your edit. <code>mv</code> and default <code>rsync</code> replace the directory entry instead (<code>1652456</code>, <code>1652463</code>), which breaks the link and leaves the other names holding the original. <code>rsync --inplace</code> deliberately does what <code>cp</code> does, and exists for cases where you want that. In a releases layout the practical consequence is that a "quick fix in production" inside the current release silently rewrites the same file inside every older release — so your rollback target is now carrying the change you were rolling back from, and nothing anywhere reports it. Two rules make the layout safe: a release directory is read-only once created, and everything that changes at run time (uploads, logs, caches, a SQLite file) lives outside the releases and is symlinked in. Option 1 throws away a real disk saving (26M down to 4.0K) over a hazard that two rules close; options 3 and 4 recommend precisely the two forms that cause the damage.',
+            'Một liên kết cứng KHÔNG phải một bản sao: hai cái tên, MỘT inode, MỘT bộ khối dữ liệu. Cột inode là toàn bộ câu chuyện. <code>cp</code> mở tệp đích rồi cắt cụt nó TẠI CHỖ — cả hai tên vẫn đọc ra <code>1652427</code>, nên mọi bản phát hành khác đang dùng chung tệp đó giờ chứa cú sửa của bạn. <code>mv</code> và <code>rsync</code> mặc định thì thay MỤC THƯ MỤC (<code>1652456</code>, <code>1652463</code>), việc đó cắt đứt liên kết và để các tên còn lại giữ nguyên bản gốc. <code>rsync --inplace</code> cố ý làm đúng cái mà <code>cp</code> làm, và nó tồn tại cho những ca người ta MUỐN thế. Trong một bố cục bản phát hành, hệ quả thực tế là một cú "sửa nhanh trên production" bên trong bản hiện hành sẽ âm thầm ghi lại đúng tệp đó bên trong mọi bản cũ hơn — nên cái đích lùi bản của bạn giờ mang theo đúng cái thay đổi bạn định lùi khỏi, và không chỗ nào báo cả. Hai luật làm cho bố cục này an toàn: một thư mục bản phát hành là chỉ-đọc ngay khi được tạo, và mọi thứ thay đổi lúc chạy (tệp tải lên, log, cache, một tệp SQLite) sống ở NGOÀI các bản phát hành rồi được liên kết mềm vào. Phương án 1 vứt bỏ khoản tiết kiệm đĩa có thật (từ 26M xuống 4.0K) để né một mối nguy mà hai cái luật đã đóng lại; phương án 3 và 4 khuyên đúng hai dạng gây ra thiệt hại.',
           ),
         }),
 
@@ -517,8 +517,8 @@ export default {
               'rsync từ chối chuyển vì tệp đích mới hơn tệp nguồn ở độ chính xác dưới giây; thêm <code>--update</code> sẽ làm rõ chiều và cho ra cùng kết quả như <code>-c</code>',
             ),
             B(
-              'rsync\'s default quick check compares size and whole-second mtime, so a same-size change inside one second looks unchanged and is skipped; the deploy exits 0 having transferred nothing and the server keeps the old file until <code>-c</code> or <code>--checksum</code> forces a content comparison',
-              'Phép kiểm nhanh mặc định của rsync so KÍCH THƯỚC và mtime tính theo GIÂY TRÒN, nên một thay đổi cùng kích thước trong vòng một giây trông như không đổi và bị bỏ qua; lần deploy thoát ra 0 mà không chuyển gì và máy chủ giữ nguyên tệp cũ cho tới khi <code>-c</code> hay <code>--checksum</code> ép một phép so nội dung',
+              'rsync\'s default quick check compares size and whole-second mtime, so a same-size edit within one second is skipped with exit 0; passing <code>-c</code> (<code>--checksum</code>) compares file contents instead',
+              'Phép kiểm nhanh mặc định của rsync chỉ so kích thước và mtime theo giây tròn, nên cú sửa cùng cỡ trong một giây bị bỏ qua với mã 0; phải thêm <code>-c</code> (<code>--checksum</code>) để so nội dung',
             ),
             B(
               'The <code>-i</code> flag suppresses transfers so that changes can be itemized without applying them, so the first command was a dry run by construction and the file was never going to be updated by it',
@@ -552,8 +552,8 @@ export default {
           ),
           options: [
             B(
-              'rsync is atomic per file but not per deploy, so every file is valid and the directory is a mixture of two releases that was never tested; the fix is structural — transfer into a new release directory nothing is serving from, then move the symlink',
-              'rsync nguyên tử theo TỪNG TỆP chứ không theo cả lần deploy, nên mọi tệp đều hợp lệ còn cả thư mục là một hỗn hợp của hai bản phát hành chưa từng được kiểm thử; cách chữa mang tính cấu trúc — chuyển vào một thư mục bản phát hành MỚI mà không ai đang phục vụ từ đó, rồi mới dời symlink',
+              'rsync is atomic per file, not per deploy, leaving an untested mix of two releases live; the fix is structural — sync into a new release directory nothing serves from, then swap the symlink',
+              'rsync chỉ nguyên tử theo từng tệp chứ không theo cả lần deploy, để lại hỗn hợp hai bản chưa từng kiểm thử; cách chữa cấu trúc là đồng bộ vào thư mục bản mới chưa ai dùng, rồi mới dời symlink',
             ),
             B(
               'rsync left 18 partially written files that happen to start with valid version-2 content, so the count is misleading; the fix is <code>--partial-dir</code>, which keeps incomplete files out of the destination path',
@@ -611,12 +611,12 @@ export default {
               'Ảnh cuối cùng to ra, vì <code>COPY . .</code> mang cả cây làm việc vào ảnh trong khi bản có thứ tự chỉ chép hai tệp mà bước phụ thuộc cần',
             ),
             B(
-              'The build lost its cache but the transport did not, because a registry deduplicates by content rather than by digest, so the 30 MB dependency layer is still uploaded only once no matter how many times it is rebuilt',
-              'Bản dựng mất cache nhưng đường vận chuyển thì không, vì registry khử trùng lặp theo NỘI DUNG chứ không theo digest, nên tầng phụ thuộc 30 MB vẫn chỉ được tải lên một lần dù nó bị dựng lại bao nhiêu lần',
+              'The build lost its cache but the transport did not, because a registry deduplicates by content rather than by digest, so the dependency layer is still uploaded only once no matter how many times it is rebuilt',
+              'Bản dựng mất cache nhưng đường vận chuyển thì không, vì registry khử trùng lặp theo nội dung chứ không theo digest, nên tầng phụ thuộc vẫn chỉ được tải lên một lần dù nó bị dựng lại bao nhiêu lần',
             ),
             B(
-              'Every deploy now moves the 30 MB dependency layer instead of the small source layer: in the ordered version v1 and v2 share three identical digests so both images package to the same 75 MB as one, while in the reordered version the dependency digest changed too, only one step was cached, and the rebuild took 7,172 ms',
-              'Bây giờ mỗi lần deploy phải chuyển tầng phụ thuộc 30 MB thay vì tầng mã nguồn bé xíu: ở bản có thứ tự, v1 và v2 dùng chung ba digest y hệt nên đóng gói cả hai ảnh vẫn ra đúng 75 MB như một ảnh, còn ở bản đảo thứ tự thì digest của tầng phụ thuộc cũng đổi, chỉ có một bước được cache, và lần dựng lại tốn 7.172 ms',
+              'Every deploy now rebuilds and ships the dependency layer too: the ordered images shared three identical digests (75 MB combined), whereas reordering invalidated the dependency layer and took 7,172 ms',
+              'Mỗi lần deploy giờ phải dựng và chuyển lại cả tầng phụ thuộc: bản có thứ tự dùng chung ba digest (gộp hai ảnh vẫn 75 MB), còn bản đảo thứ tự làm đổi digest tầng phụ thuộc và mất 7.172 ms',
             ),
           ],
           correct: 3,
@@ -629,10 +629,10 @@ export default {
         // q12 · đáp án 1
         mcq({
           prompt: B(
-            'Two deploys overlap. B is started second and finishes first; A then overwrites it, and production ends up running A — the older change — with both scripts exiting 0 and both printing a success line. A lock is added, and with it two overlapping runs measured in a scratch container serialised correctly: A took the lock, B waited, and the front door ended on B.' +
+            'Two deploys overlap. B is started second and finishes first; A then overwrites it, and production ends up running A — the older change — with both scripts exiting 0 and both printing a success line. To serialize overlapping runs, a lock is added:' +
             code('exec 9>/var/lock/deploy.lock\nflock -n 9 || { echo "co lan deploy khac dang chay" >&2; exit 1; }') +
             'What changes if <code>-n</code> is replaced by <code>-w 30</code>, and which do you usually want?',
-            'Hai lần deploy chồng lên nhau. B khởi động SAU nhưng xong TRƯỚC; rồi A ghi đè lên nó, và production rốt cuộc chạy A — thay đổi CŨ hơn — trong khi cả hai script đều thoát ra 0 và cùng in ra một dòng báo thành công. Người ta thêm một cái khoá, và với nó thì hai lượt chạy chồng nhau đo trong một container nháp đã tuần tự hoá đúng: A lấy được khoá, B CHỜ, và cửa trước kết thúc ở B:' +
+            'Hai lần deploy chồng lên nhau. B khởi động SAU nhưng xong TRƯỚC; rồi A ghi đè lên nó, và production rốt cuộc chạy A — thay đổi CŨ hơn — trong khi cả hai script đều thoát ra 0 và cùng in ra một dòng báo thành công. Để tuần tự hoá các lượt chạy chồng nhau, người ta thêm một cái khoá:' +
             code('exec 9>/var/lock/deploy.lock\nflock -n 9 || { echo "co lan deploy khac dang chay" >&2; exit 1; }') +
             'Thay <code>-n</code> bằng <code>-w 30</code> thì đổi cái gì, và bạn thường muốn cái nào?',
           ),
@@ -689,8 +689,8 @@ export default {
           ),
           options: [
             B(
-              'Only the order of the four steps: start the new version alongside the old, wait until it genuinely answers, move traffic in one atomic action, and stop the old one last — the naive deploy does exactly these four in reverse',
-              'Chỉ có THỨ TỰ của bốn bước: khởi động bản mới BÊN CẠNH bản cũ, chờ tới khi nó thật sự trả lời được, chuyển lưu lượng bằng một thao tác nguyên tử, rồi mới dừng bản cũ SAU CÙNG — quy trình ngây thơ làm đúng bốn bước ấy theo chiều ngược lại',
+              'The deploy sequence: start version B on a second port while A still serves, wait until B answers, switch the upstream atomically, and stop A last — instead of stopping A before B is actually ready',
+              'Trình tự triển khai: chạy bản B ở cổng thứ hai trong khi A vẫn phục vụ, chờ B thật sự trả lời, chuyển upstream nguyên tử, rồi mới dừng A sau cùng — thay vì dừng A trước khi B sẵn sàng',
             ),
             B(
               'The second run used a proxy, and a proxy retries a refused connection against the same backend until it succeeds, so the 103 failures became 103 retries that are invisible in the success count',
@@ -801,14 +801,14 @@ export default {
               'Vì container không gắn TTY nào, nên tín hiệu được phát tới một trưởng phiên không còn tồn tại; thêm <code>-t</code> vào <code>docker run</code> khôi phục nhóm tiến trình và tín hiệu tới được nơi cần tới',
             ),
             B(
-              'Because PID 1 in a namespace ignores signals that have a default action unless it installed a handler, so <code>SIGTERM</code> is discarded, Docker waits out the timeout and sends <code>SIGKILL</code> — 128+9 = 137; a real handler exits at once, and <code>--init</code> inserts a process that forwards the signal, giving 128+15 = 143',
-              'Vì PID 1 trong một namespace LỜ ĐI những tín hiệu chỉ có hành vi mặc định trừ khi nó tự cài một trình xử lý, nên <code>SIGTERM</code> bị vứt bỏ, Docker chờ hết hạn rồi gửi <code>SIGKILL</code> — 128+9 = 137; một trình xử lý thật thì thoát ngay, còn <code>--init</code> chèn vào một tiến trình biết chuyển tiếp tín hiệu, cho ra 128+15 = 143',
+              'PID 1 in a namespace ignores signals with default actions, so <code>SIGTERM</code> is dropped until Docker sends <code>SIGKILL</code> (128+9 = 137); a custom handler exits cleanly, and <code>--init</code> forwards signals (128+15 = 143)',
+              'PID 1 trong namespace lờ đi tín hiệu có hành vi mặc định nên <code>SIGTERM</code> bị bỏ qua tới khi Docker gửi <code>SIGKILL</code> (137); trình xử lý tự cài thì thoát gọn, còn <code>--init</code> chuyển tiếp tín hiệu (143)',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The kernel treats PID 1 specially: signals whose disposition is the default action are simply not delivered to it. <code>sleep</code> installs no handler, so as PID 1 it never sees <code>SIGTERM</code>; Docker waits the whole <code>-t 5</code>, gives up, sends <code>SIGKILL</code>, and the exit code is 128+9 = <b>137</b>. Row three is the same thing wearing a shell: <code>bash -c "sleep 300"</code> without <code>exec</code> leaves bash as PID 1 with the real work in a child, and bash in non-interactive mode does not forward the signal either. Row two is the same image with an explicit <code>trap … TERM</code> — 153 ms and a clean exit. Row four is the standard fix: <code>--init</code> inserts a tiny init as PID 1 that forwards signals to the real process, so the exit code becomes 128+15 = <b>143</b>, the signature of a process that was asked politely and agreed. The diagnostic value is the pair 137/143: <code>143</code> means your shutdown handler ran and the process chose to exit; <code>137</code> means it was removed between one instruction and the next, with no chance to drain connections or flush anything. And "<code>docker stop</code> takes exactly ten seconds every time" is this bug, not a slow application.',
-            'Nhân hệ điều hành đối xử đặc biệt với PID 1: những tín hiệu mà cách xử lý là HÀNH VI MẶC ĐỊNH thì đơn giản là không được phát tới nó. <code>sleep</code> không cài trình xử lý nào, nên khi làm PID 1 nó không bao giờ thấy <code>SIGTERM</code>; Docker chờ hết cả <code>-t 5</code>, bỏ cuộc, gửi <code>SIGKILL</code>, và mã thoát là 128+9 = <b>137</b>. Dòng ba là đúng chuyện đó khoác áo shell: <code>bash -c "sleep 300"</code> mà không có <code>exec</code> để bash làm PID 1 còn việc thật nằm ở tiến trình con, và bash ở chế độ không tương tác cũng chẳng chuyển tiếp tín hiệu. Dòng hai là cùng cái ảnh đó nhưng có <code>trap … TERM</code> tường minh — 153 ms và một cú thoát sạch. Dòng bốn là cách chữa chuẩn: <code>--init</code> chèn một init tí hon làm PID 1, và nó chuyển tiếp tín hiệu tới tiến trình thật, nên mã thoát thành 128+15 = <b>143</b>, chữ ký của một tiến trình được hỏi lịch sự và đã đồng ý. Giá trị chẩn đoán nằm ở cặp 137/143: <code>143</code> nghĩa là trình xử lý tắt máy của bạn ĐÃ CHẠY và tiến trình tự CHỌN việc thoát; <code>137</code> nghĩa là nó bị gỡ đi giữa hai lệnh máy, không có cơ hội xả kết nối hay đẩy nốt thứ gì ra. Còn câu "<code>docker stop</code> lần nào cũng tốn đúng mười giây" chính là con bọ này, không phải một ứng dụng chậm.',
+            'The kernel treats PID 1 specially: signals whose disposition is the default action are simply not delivered to it. <code>sleep</code> installs no handler, so as PID 1 it never sees <code>SIGTERM</code>; Docker waits the whole <code>-t 5</code>, gives up, sends <code>SIGKILL</code>, and the exit code is 128+9 = <b>137</b>. Row three is the same thing wearing a shell: <code>bash -c "sleep 300"</code> without <code>exec</code> leaves bash as PID 1 with the real work in a child, and bash in non-interactive mode does not forward the signal either. Row two is the same image with an explicit <code>trap … TERM</code> — 153 ms and a clean exit <b>0</b>. Row four is the standard fix: <code>--init</code> inserts a tiny init as PID 1 that forwards signals to the real process, so <code>sleep</code> dies on <code>SIGTERM</code> via its default action and exits 128+15 = <b>143</b>. The diagnostic value is the exit code: <code>0</code> (with a shutdown handler) or <code>143</code> (terminated by catchable <code>SIGTERM</code>) means the process received and stopped on <code>SIGTERM</code>; <code>137</code> means it was killed abruptly by <code>SIGKILL</code>, with no chance to drain connections or flush anything. And "<code>docker stop</code> takes exactly ten seconds every time" is this bug, not a slow application.',
+            'Nhân hệ điều hành đối xử đặc biệt với PID 1: những tín hiệu mà cách xử lý là HÀNH VI MẶC ĐỊNH thì đơn giản là không được phát tới nó. <code>sleep</code> không cài trình xử lý nào, nên khi làm PID 1 nó không bao giờ thấy <code>SIGTERM</code>; Docker chờ hết cả <code>-t 5</code>, bỏ cuộc, gửi <code>SIGKILL</code>, và mã thoát là 128+9 = <b>137</b>. Dòng ba là đúng chuyện đó khoác áo shell: <code>bash -c "sleep 300"</code> mà không có <code>exec</code> để bash làm PID 1 còn việc thật nằm ở tiến trình con, và bash ở chế độ không tương tác cũng chẳng chuyển tiếp tín hiệu. Dòng hai là cùng cái ảnh đó nhưng có <code>trap … TERM</code> tường minh — 153 ms và một cú thoát sạch với mã <b>0</b>. Dòng bốn là cách chữa chuẩn: <code>--init</code> chèn một init tí hon làm PID 1, và nó chuyển tiếp tín hiệu tới tiến trình thật, nên <code>sleep</code> dừng theo hành vi mặc định của <code>SIGTERM</code> với mã thoát 128+15 = <b>143</b>. Giá trị chẩn đoán nằm ở mã thoát: <code>0</code> (khi có trình xử lý tắt máy) hay <code>143</code> (dừng bởi tín hiệu <code>SIGTERM</code> có thể bắt được) nghĩa là tiến trình thật sự đã nhận <code>SIGTERM</code>; còn <code>137</code> nghĩa là nó bị giết đột ngột bởi <code>SIGKILL</code>, không có cơ hội xả kết nối hay đẩy nốt thứ gì ra. Còn câu "<code>docker stop</code> lần nào cũng tốn đúng mười giây" chính là con bọ này, không phải một ứng dụng chậm.',
           ),
         }),
 
@@ -838,8 +838,8 @@ export default {
               'Rằng cú dời symlink không nguyên tử, nên tiến trình vẫn giữ một tham chiếu tới đích trước khi dời; dùng <code>mv -Tf</code> thay cho <code>ln -sfn</code> sẽ làm thay đổi đó hiện ra với tiến trình đang chạy mà không cần khởi động lại',
             ),
             B(
-              'That a running process does not follow a symlink that changes — it resolved the path when it opened its files — so restoring the pointer is only half a rollback: the handler must also stop the bad process and start the target release, then wait for it to answer',
-              'Rằng một tiến trình ĐANG CHẠY không đi theo một symlink bị đổi — nó đã phân giải đường dẫn ngay lúc mở tệp — nên khôi phục con trỏ mới chỉ là NỬA cú lùi: trình xử lý còn phải dừng tiến trình hỏng, khởi động bản phát hành đích, rồi CHỜ nó trả lời được',
+              'A running process does not follow a changed symlink after opening its files, so moving the pointer is half a rollback: you must stop the bad process, start the target release, and wait for it',
+              'Tiến trình đang chạy không đi theo symlink bị đổi vì đã phân giải đường dẫn lúc mở tệp, nên dời con trỏ mới là nửa cú lùi: phải dừng tiến trình hỏng, chạy bản đích và chờ nó trả lời',
             ),
             B(
               'That the symlink should point at a file rather than a directory, since the kernel caches directory symlinks for the lifetime of the mount while file symlinks are re-resolved on every open',
@@ -861,38 +861,38 @@ export default {
         mcq({
           prompt: B(
             'Step 2 of a blue-green swap is written three ways. The application takes 1.5 s to become ready; the measured line was <code>ban B san sang sau 1556ms</code>. Which form is right, and why do the other two fail differently?' +
-            code('# A\nsleep 1\n\n# B\nsleep 10\n\n# C\nfor i in $(seq 1 60); do\n' +
+            code('# 1\nsleep 1\n\n# 2\nsleep 10\n\n# 3\nfor i in $(seq 1 60); do\n' +
                  '  [ "$(curl -s -o /dev/null -w \'%{http_code}\' --max-time 1 \\\n' +
                  '        http://127.0.0.1:$MOI/health)" = "200" ] && break\n' +
                  '  sleep 0.1\ndone'),
-            'Bước 2 của một cú tráo xanh-lam được viết theo ba cách. Ứng dụng mất 1,5 giây để sẵn sàng; dòng đo được là <code>ban B san sang sau 1556ms</code>. Dạng nào đúng, và hai dạng kia hỏng theo những kiểu khác nhau ra sao?' +
-            code('# A\nsleep 1\n\n# B\nsleep 10\n\n# C\nfor i in $(seq 1 60); do\n' +
+            'Bước 2 của một cú tráo xanh-lam được viết theo ba cách. Ứng dụng mất 1,5 giây để sẵn sàng; dòng đo được là <code>ban B san sang sau 1556ms</code>. Cách nào đúng, và hai cách kia hỏng theo những kiểu khác nhau ra sao?' +
+            code('# 1\nsleep 1\n\n# 2\nsleep 10\n\n# 3\nfor i in $(seq 1 60); do\n' +
                  '  [ "$(curl -s -o /dev/null -w \'%{http_code}\' --max-time 1 \\\n' +
                  '        http://127.0.0.1:$MOI/health)" = "200" ] && break\n' +
                  '  sleep 0.1\ndone'),
           ),
           options: [
             B(
-              'C. A switches traffic to a process that is listening but not ready, so the failures come back as 502s from the proxy instead of connection refusals; B works and makes every deploy 8 seconds slower for no reason; C adapts to whatever the startup time turns out to be and gives up after a bounded number of attempts',
-              'C. Dạng A chuyển lưu lượng sang một tiến trình đã lắng nghe nhưng CHƯA sẵn sàng, nên các cú hỏng quay lại dưới dạng 502 từ proxy thay vì lỗi từ chối kết nối; dạng B thì chạy được nhưng làm mỗi lần deploy chậm thêm 8 giây chẳng vì cái gì; dạng C tự thích ứng với bất kỳ thời gian khởi động nào và bỏ cuộc sau một số lượt có giới hạn',
+              'Form 3: Form 1 switches before the app is ready (502 if not yet listening, or 5xx while initializing); Form 2 wastes ~8 s on every deploy; Form 3 adapts to actual startup time with a bounded ceiling',
+              'Cách 3: Cách 1 chuyển trước khi bản mới sẵn sàng (502 nếu chưa mở cổng, hoặc lỗi 5xx khi đang khởi tạo); Cách 2 lãng phí ~8 giây mỗi lần deploy; Cách 3 dò theo thời gian thực có giới hạn',
             ),
             B(
-              'B. A fixed wait is the only form that is deterministic, and determinism is what a deploy script needs; C introduces a dependency on the health endpoint being correct, which the course has already shown to be an unreliable signal',
-              'B. Một khoảng chờ cố định là dạng DUY NHẤT tất định, mà tất định đúng là thứ một script deploy cần; dạng C đưa vào một sự phụ thuộc rằng endpoint sức khoẻ phải đúng, mà khoá học đã cho thấy đó là một tín hiệu không đáng tin',
+              'Form 2: a fixed wait is the only deterministic form a deploy script can rely on; Form 3 introduces a dependency on the health endpoint being correct, which the course has already shown to be an unreliable signal',
+              'Cách 2: một khoảng chờ cố định là dạng duy nhất tất định mà script deploy trông cậy được; Cách 3 đưa vào sự phụ thuộc vào endpoint sức khoẻ, thứ mà khoá học đã chỉ ra là tín hiệu không đáng tin',
             ),
             B(
-              'A. One second is enough because the proxy will retry any request that arrives too early against the other backend, so a short wait plus <code>proxy_next_upstream</code> covers the gap at no cost in deploy time',
-              'A. Một giây là đủ vì proxy sẽ thử lại bất kỳ request nào tới quá sớm vào backend còn lại, nên một khoảng chờ ngắn cộng với <code>proxy_next_upstream</code> lấp được cái khe mà không tốn thêm thời gian deploy',
+              'Form 1: one second is enough because the proxy will retry any request that arrives too early against the other backend, so a short wait plus <code>proxy_next_upstream</code> covers the gap at no cost in deploy time',
+              'Cách 1: một giây là đủ vì proxy sẽ thử lại bất kỳ request nào tới quá sớm vào backend còn lại, nên một khoảng chờ ngắn cộng với <code>proxy_next_upstream</code> lấp được cái khe mà không tốn thêm thời gian deploy',
             ),
             B(
               'Neither: the readiness of the new version is irrelevant as long as the old one is still running, so step 2 can be removed entirely and traffic switched immediately after the new process is started',
-              'Không dạng nào cả: mức sẵn sàng của bản mới là không liên quan chừng nào bản cũ vẫn còn chạy, nên bước 2 bỏ được hoàn toàn và chuyển lưu lượng ngay sau khi tiến trình mới được khởi động',
+              'Không cách nào cả: mức sẵn sàng của bản mới là không liên quan chừng nào bản cũ vẫn còn chạy, nên bước 2 bỏ được hoàn toàn và chuyển lưu lượng ngay sau khi tiến trình mới được khởi động',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'The three windows in a swap need three different fixes, and this step closes the third one: the port is open, connections are accepted, and the application cannot answer them properly yet — half-initialised pools, empty caches, config not read. <code>sleep 1</code> switches traffic into exactly that state; the failures do not disappear, they change shape from connection refusals to 502s, which is harder to attribute. <code>sleep 10</code> is correct and wasteful: it works, and it taxes every future deploy by the difference between your guess and the truth. The polling loop is the only form that costs what it needs to — the measurement shows 1,556 ms, which is the application\'s real startup — and it keeps working unchanged when a future release starts in 300 ms or in 30 seconds. Two details make the loop production-grade: bound it (<code>seq 1 60</code> plus <code>sleep 0.1</code> is a 6-second ceiling) so a version that never comes up fails the deploy instead of hanging it, and give the failure its own exit code so the caller can tell "did not come up" from "smoke test failed". Option 4 misses that the switch is the moment the old version stops receiving traffic — after it, an unready backend is the only backend.',
-            'Ba cửa sổ trong một cú tráo cần ba cách chữa khác nhau, và bước này đóng cửa sổ THỨ BA: cổng đã mở, kết nối được nhận, nhưng ứng dụng chưa trả lời chúng cho tử tế được — hồ kết nối mới khởi tạo một nửa, bộ đệm rỗng, cấu hình chưa đọc xong. <code>sleep 1</code> chuyển lưu lượng vào ĐÚNG trạng thái đó; các cú hỏng không biến mất, chúng chỉ đổi hình dạng từ lỗi từ chối kết nối thành 502, thứ khó quy trách nhiệm hơn. <code>sleep 10</code> thì đúng mà lãng phí: nó chạy được, và nó đánh thuế lên mọi lần deploy tương lai đúng bằng phần chênh giữa con số bạn đoán với sự thật. Vòng lặp dò là dạng DUY NHẤT tốn đúng thứ nó cần — phép đo cho thấy 1.556 ms, tức thời gian khởi động THẬT của ứng dụng — và nó tiếp tục chạy đúng mà không cần sửa khi một bản phát hành tương lai khởi động trong 300 mili giây hay trong 30 giây. Hai chi tiết làm cho vòng lặp ấy đủ chuẩn production: hãy CHẶN nó lại (<code>seq 1 60</code> cộng <code>sleep 0.1</code> là một cái trần 6 giây) để một bản không bao giờ lên được sẽ làm HỎNG lần deploy chứ không treo nó, và hãy cho cú hỏng ấy một mã thoát riêng để phía gọi phân biệt được "không lên được" với "kiểm khói hỏng". Phương án 4 bỏ sót rằng cú chuyển CHÍNH LÀ khoảnh khắc bản cũ ngừng nhận lưu lượng — sau nó thì một backend chưa sẵn sàng là backend DUY NHẤT.',
+            'The three windows in a swap need three different fixes, and this step closes the startup-to-ready gap. Switching after <code>sleep 1</code> when readiness takes 1.56 s routes traffic before version B can serve: if the socket is not bound yet (or drops connections), the proxy returns <code>502</code> on <code>ECONNREFUSED</code>; if the port is already open while pools, caches, or config are still initialising, requests fail with 5xx errors (such as <code>500</code> or <code>503</code>) or timeouts. <code>sleep 10</code> (Form 2) works here and is wasteful: it taxes every deploy by the gap between your guess and reality, and still breaks if startup ever exceeds 10 s. The polling loop (Form 3) costs only what startup actually needs — 1,556 ms in the measurement — and keeps working whether a future release starts in 300 ms or 5 s. Two details make the loop production-grade: bound it (<code>seq 1 60</code> plus <code>sleep 0.1</code> is a 6-second ceiling) so a version that never comes up fails the deploy instead of hanging it, and give the failure its own exit code so the caller can tell "did not come up" from "smoke test failed". Option 4 misses that the switch is the moment the old version stops receiving traffic — after it, an unready backend is the only backend.',
+            'Ba cửa sổ trong một cú tráo cần ba cách chữa khác nhau, và bước này đóng khe từ lúc khởi chạy tới lúc sẵn sàng. Chuyển lưu lượng sau <code>sleep 1</code> khi bản B cần 1,56 giây để sẵn sàng sẽ đẩy người dùng vào backend chưa phục vụ được: nếu cổng chưa lắng nghe (hoặc đứt kết nối), proxy trả về <code>502</code> vì <code>ECONNREFUSED</code>; còn nếu cổng đã mở trong khi hồ kết nối, bộ đệm hay cấu hình chưa khởi tạo xong, request sẽ hỏng với lỗi 5xx (như <code>500</code>/<code>503</code>) hoặc hết giờ. <code>sleep 10</code> (Cách 2) chạy được nhưng lãng phí: nó đánh thuế lên mọi lần deploy bằng phần chênh giữa con số đoán với sự thật, và vẫn vỡ nếu một ngày nào đó bản mới khởi động quá 10 giây. Vòng lặp dò (Cách 3) tốn đúng thời gian thực tế — 1.556 ms như phép đo — và tiếp tục chạy đúng dù bản sau khởi động trong 300 ms hay 5 giây. Hai chi tiết làm vòng lặp đủ chuẩn production: hãy CHẶN nó lại (<code>seq 1 60</code> cộng <code>sleep 0.1</code> là trần 6 giây) để một bản không bao giờ lên được sẽ làm HỎNG lần deploy chứ không treo nó, và cho cú hỏng ấy một mã thoát riêng để phía gọi phân biệt "không lên được" với "kiểm khói hỏng". Phương án 4 bỏ sót rằng cú chuyển CHÍNH LÀ khoảnh khắc bản cũ ngừng nhận lưu lượng — sau nó thì một backend chưa sẵn sàng là backend DUY NHẤT.',
           ),
         }),
 
@@ -965,14 +965,14 @@ export default {
               'Hãy giữ bí mật hoàn toàn ra ngoài <code>.env</code> và truyền chúng làm tham số dòng lệnh cho dịch vụ, vì tham số không bị phương ngữ nào phân tích và vì thế miễn nhiễm với cả lớp vấn đề này',
             ),
             B(
-              'Quote every value, never rely on interpolation, no spaces around <code>=</code>, nothing multi-line — and accept that double quotes do <em>not</em> stop the shell expanding <code>$</code>, so a value that must contain a literal dollar sign should not travel in a file something might <code>source</code>',
-              'Đặt nháy cho MỌI giá trị, đừng bao giờ dựa vào nội suy, không có dấu cách quanh <code>=</code>, không có gì nhiều dòng — và hãy chấp nhận rằng nháy KÉP KHÔNG chặn được shell khai triển <code>$</code>, nên một giá trị buộc phải chứa dấu đô-la nguyên văn thì đừng đi trong một tệp mà thứ gì đó có thể <code>source</code>',
+              'Avoid interpolation, spaces around <code>=</code>, and multi-line values; double quotes still let <code>source</code> expand <code>$</code>, so use single quotes for literal <code>$</code> (if all loaders strip them) or avoid <code>source</code>',
+              'Tránh nội suy, dấu cách quanh <code>=</code> và nhiều dòng; nháy kép vẫn để <code>source</code> mở rộng <code>$</code>, nên dùng nháy đơn cho <code>$</code> nguyên văn (khi bộ nạp bỏ nháy) hoặc tránh <code>source</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Under <code>source</code>, <code>$HOME/duong-dan</code> became <code>/root/duong-dan</code> and <code>${DON_GIAN}-them</code> became <code>abc-them</code>; under Node both stayed literal. A generated password containing <code>$</code> is therefore silently rewritten into something else — or into nothing, if the name after it is undefined — and a value composed from another works on your machine and not on the server, or the reverse. The four rules in the correct answer are the ones that make every dialect agree, and the fourth clause is the honest caveat that option 1 gets wrong: <b>double quotes do not stop shell expansion</b>. <code>"$HOME/x"</code> still becomes <code>/root/x</code> under <code>source</code> — that is what double quotes <em>mean</em> in shell. Only single quotes prevent it, and single quotes are handled differently again elsewhere. So if a value must carry a literal <code>$</code>, the honest answer is to stop putting it in a <code>.env</code>. This matters concretely because the same file often has three readers: systemd\'s <code>EnvironmentFile</code> in production (a fourth dialect, with no shell expansion at all), <code>node --env-file</code> in development, and a developer typing <code>source .env</code> by hand. Option 3 trades one problem for a worse one — command-line arguments are visible in <code>ps</code> to every user on the machine.',
-            'Dưới <code>source</code>, <code>$HOME/duong-dan</code> thành <code>/root/duong-dan</code> và <code>${DON_GIAN}-them</code> thành <code>abc-them</code>; dưới Node thì cả hai giữ nguyên văn. Một mật khẩu sinh ra có chứa <code>$</code> vì thế bị âm thầm viết lại thành thứ khác — hoặc thành rỗng, nếu cái tên đứng sau nó chưa được định nghĩa — còn một giá trị ghép từ giá trị khác thì chạy trên máy bạn mà không chạy trên máy chủ, hoặc ngược lại. Bốn cái luật trong đáp án đúng là những luật làm cho mọi phương ngữ đồng ý với nhau, và mệnh đề thứ tư là lời nói thẳng mà phương án 1 hiểu sai: <b>nháy kép KHÔNG chặn được khai triển của shell</b>. <code>"$HOME/x"</code> dưới <code>source</code> vẫn thành <code>/root/x</code> — đó chính là Ý NGHĨA của nháy kép trong shell. Chỉ nháy ĐƠN mới chặn được, mà nháy đơn thì lại được xử lý theo kiểu khác ở chỗ khác. Nên nếu một giá trị buộc phải mang dấu <code>$</code> nguyên văn, câu trả lời thật thà là đừng đặt nó vào <code>.env</code> nữa. Điều này cụ thể quan trọng vì cùng một tệp thường có BA người đọc: <code>EnvironmentFile</code> của systemd trên production (một phương ngữ thứ tư, hoàn toàn không khai triển shell), <code>node --env-file</code> lúc phát triển, và một lập trình viên gõ tay <code>source .env</code>. Phương án 3 đổi một vấn đề lấy một vấn đề tệ hơn — tham số dòng lệnh thì mọi người dùng trên máy đều thấy được qua <code>ps</code>.',
+            'Under <code>source</code>, <code>$HOME/duong-dan</code> became <code>/root/duong-dan</code> and <code>${DON_GIAN}-them</code> became <code>abc-them</code>; under Node both stayed literal. A generated password containing <code>$</code> is therefore silently rewritten into something else — or into nothing, if the name after it is undefined — and a value composed from another works on your machine and not on the server, or the reverse. The rules in the correct answer keep dialects aligned, and the caveat is what option 1 gets wrong: <b>double quotes do not stop shell expansion</b>. <code>"$HOME/x"</code> still becomes <code>/root/x</code> under <code>source</code> — that is what double quotes <em>mean</em> in shell. Single quotes <em>do</em> keep <code>$</code> literal in both <code>source</code> and <code>node --env-file</code> (and systemd\'s <code>EnvironmentFile</code>), but some loaders such as <code>docker run --env-file</code> keep quote characters verbatim as part of the value — so either verify every loader in your stack strips single quotes, or stop <code>source</code>ing <code>.env</code> files. Option 3 trades one problem for a worse one — command-line arguments are visible in <code>ps</code> to every user on the machine.',
+            'Dưới <code>source</code>, <code>$HOME/duong-dan</code> thành <code>/root/duong-dan</code> và <code>${DON_GIAN}-them</code> thành <code>abc-them</code>; dưới Node thì cả hai giữ nguyên văn. Một mật khẩu sinh ra có chứa <code>$</code> vì thế bị âm thầm viết lại thành thứ khác — hoặc thành rỗng, nếu cái tên đứng sau nó chưa được định nghĩa — còn một giá trị ghép từ giá trị khác thì chạy trên máy bạn mà không chạy trên máy chủ, hoặc ngược lại. Các luật trong đáp án đúng giúp mọi phương ngữ đồng nhất, và chỗ phương án 1 hiểu sai là: <b>nháy kép KHÔNG chặn được khai triển của shell</b>. <code>"$HOME/x"</code> dưới <code>source</code> vẫn thành <code>/root/x</code> — đó chính là Ý NGHĨA của nháy kép trong shell. Nháy ĐƠN thì giữ nguyên <code>$</code> ở cả <code>source</code>, <code>node --env-file</code> lẫn <code>EnvironmentFile</code> của systemd, nhưng một số bộ nạp như <code>docker run --env-file</code> lại giữ nguyên cả dấu nháy như một phần giá trị — nên hoặc kiểm chắc mọi bộ nạp trong hệ thống đều bỏ nháy đơn, hoặc bỏ hẳn thói quen <code>source</code> tệp <code>.env</code>. Phương án 3 đổi một vấn đề lấy một vấn đề tệ hơn — tham số dòng lệnh thì mọi người dùng trên máy đều thấy được qua <code>ps</code>.',
           ),
         }),
 
@@ -1006,8 +1006,8 @@ export default {
               'Giá trị mới có hiệu lực ngay ở request kế tiếp, vì framework đọc lại các biến <code>NEXT_PUBLIC_*</code> ở mỗi lần dựng phía máy chủ và chỉ nhớ đệm chúng trong vòng đời của một request',
             ),
             B(
-              'Nothing whatsoever happens: the value is a string already written into a JavaScript file the browser downloads, so it is no longer reading an environment variable at all — changing it requires a rebuild and a redeploy, not a restart',
-              'Chẳng có gì xảy ra hết: giá trị đó là một chuỗi ĐÃ được viết sẵn vào một tệp JavaScript mà trình duyệt tải về, nên nó không còn ĐỌC một biến môi trường nào nữa — đổi nó đòi hỏi DỰNG LẠI rồi deploy lại, chứ không phải khởi động lại',
+              'Nothing changes: the value was already inlined into the browser\'s JavaScript bundle at build time, so it is no longer read from the environment and requires a rebuild and redeploy',
+              'Chẳng có gì đổi: giá trị đã bị nhúng cứng vào gói JavaScript tải về trình duyệt từ lúc dựng, nên không còn đọc từ biến môi trường nữa và bắt buộc phải dựng lại rồi deploy lại',
             ),
             B(
               'The application fails to start, because the framework validates that every <code>NEXT_PUBLIC_*</code> variable matches the value baked into the bundle and refuses to serve a mismatched pair',
@@ -1045,8 +1045,8 @@ export default {
           ),
           options: [
             B(
-              'That <code>ARG</code> keeps the value out of the container\'s environment but not out of the image\'s build history, so anyone who can pull the image can read the token — <code>--build-arg</code> is not a secret mechanism, and a build that genuinely needs a credential should use <code>RUN --mount=type=secret</code>',
-              'Rằng <code>ARG</code> giữ được giá trị ra ngoài MÔI TRƯỜNG của container nhưng không giữ được nó ra ngoài LỊCH SỬ DỰNG của ảnh, nên ai kéo được ảnh về là đọc được token — <code>--build-arg</code> KHÔNG phải một cơ chế bí mật, và một lần dựng thật sự cần thông tin xác thực thì nên dùng <code>RUN --mount=type=secret</code>',
+              '<code>ARG</code> stays out of container env vars but remains in image build history for anyone who pulls it; <code>--build-arg</code> is not for secrets — use <code>RUN --mount=type=secret</code> instead',
+              '<code>ARG</code> không vào biến môi trường container nhưng vẫn lưu nguyên trong lịch sử ảnh cho ai kéo ảnh về; <code>--build-arg</code> không phải cơ chế bí mật — hãy dùng <code>RUN --mount=type=secret</code>',
             ),
             B(
               'That the token was correctly scrubbed, because the check that matters is <code>Config.Env</code> and it returned zero; <code>docker history</code> shows the build instructions as written rather than the values they resolved to at build time',
@@ -1098,8 +1098,8 @@ export default {
               'Thêm đường dẫn đó vào <code>.gitignore</code> trên mọi nhánh rồi xoá nhánh từ xa đã đưa nó vào, vì một blob không còn ref nào trỏ tới sẽ bị thu gom rác và vì thế không với tới được nữa trong khoảng ân hạn mặc định',
             ),
             B(
-              'Rotate the credential, then verify the old value is refused — a leaked credential stops being dangerous when it stops being valid, not when it stops being visible, and every clone, fork, CI cache and backup already has the blob that a rewrite cannot reach',
-              'XOAY thông tin xác thực, rồi kiểm chứng rằng giá trị cũ đã bị TỪ CHỐI — một thông tin xác thực bị lộ chỉ hết nguy hiểm khi nó hết HIỆU LỰC, không phải khi nó hết HIỆN RA, và mọi bản sao, bản rẽ nhánh, cache của CI và bản sao lưu đều đã có sẵn cái blob mà một lần viết lại không với tới được',
+              'Rotate the credential and verify the old value is rejected: a leaked secret stops being dangerous when it becomes invalid, not merely hidden, because clones, forks, and caches already hold the blob',
+              'Xoay thông tin xác thực rồi kiểm chứng giá trị cũ đã bị từ chối: bí mật lộ chỉ hết nguy hiểm khi hết hiệu lực chứ không phải khi giấu đi, vì các bản sao và cache đã giữ sẵn cái blob',
             ),
             B(
               'Open an incident and preserve the repository unchanged for forensics, because rewriting or rotating destroys the evidence needed to determine whether the credential was used before it was noticed',
@@ -1166,8 +1166,8 @@ export default {
               'Vì <code>uuid</code> là kiểu rộng hơn <code>text</code> và việc nới rộng một dòng buộc PostgreSQL đóng gói lại mọi trang; thêm cột dưới dạng <code>text</code> rồi ép kiểu sau sẽ giữ cho thao tác chỉ đụng siêu dữ liệu',
             ),
             B(
-              'Because a <em>volatile</em> default has to produce a different value for every row, so every row is rewritten — while a constant default is recorded in the catalogue once and applied on read, which is why table size is irrelevant to the first two',
-              'Vì một giá trị mặc định BIẾN THIÊN phải sinh ra một giá trị khác nhau cho MỖI dòng, nên mọi dòng đều bị ghi lại — còn một mặc định HẰNG thì chỉ được ghi vào danh mục một lần rồi áp lúc ĐỌC, và đó là lý do kích thước bảng không liên quan gì tới hai câu đầu',
+              'A <em>volatile</em> default must generate a unique value per row and rewrite the entire table, whereas a constant default is stored once in the catalogue and applied on read regardless of table size',
+              'Mặc định biến thiên phải sinh giá trị riêng cho từng dòng nên ghi lại cả bảng, còn mặc định hằng chỉ lưu một lần trong danh mục rồi áp lúc đọc nên kích thước bảng không còn ảnh hưởng',
             ),
             B(
               'Because <code>gen_random_uuid()</code> lives in an extension, so the first call has to load <code>pgcrypto</code> into the backend; the cost is a one-off initialisation and a second identical statement would measure in microseconds',
@@ -1209,8 +1209,8 @@ export default {
           ),
           options: [
             B(
-              'Because two of three statements already applied, so the database is in a shape no version of the schema ever intended; the re-run fails at statement one on a <em>different</em> error, which sends the investigation somewhere unhelpful, and the ledger says neither applied nor rolled back so every later deploy is blocked too',
-              'Vì hai trên ba câu lệnh ĐÃ áp rồi, nên cơ sở dữ liệu đang ở một hình dạng mà không phiên bản lược đồ nào từng dự định; lượt chạy lại hỏng ngay câu ĐẦU với một lỗi KHÁC, thứ đẩy cuộc điều tra đi sai hướng, còn cuốn sổ thì ghi là chưa-áp-cũng-chưa-lùi nên mọi lần deploy sau cũng bị chặn theo',
+              'Two of three statements already ran, leaving an unintended half-applied schema; re-running fails on a different error at statement one, while the ledger marks it unfinished and blocks later deploys',
+              'Hai trên ba câu lệnh đã áp nên lược đồ rơi vào trạng thái dở dang; chạy lại sẽ vấp lỗi khác ngay câu đầu, còn sổ migration ghi chưa xong nên chặn luôn mọi lần deploy sau',
             ),
             B(
               'Because <code>psql</code> exited 0, which means the migration is recorded as successful and re-running it would double-apply the two statements that did work, inserting the three rows a second time',
@@ -1262,7 +1262,7 @@ export default {
               'Rằng cú lùi chỉ chạy được vì cú hỏng đến từ việc dựng chỉ mục, thứ mà PostgreSQL thực hiện trong bộ nhớ trước khi commit bất cứ gì; một cú hỏng bên trong <code>INSERT</code> hẳn đã để lại các dòng đã chèn y như lượt chạy không giao dịch',
             ),
             B(
-              'That wrapping is the default protection — the same failure left no trace at all and the file can be corrected and re-run at once — but the two statements that refuse a transaction must each live alone in their own file, made idempotent by hand',
+              'Wrapping is the default protection — the same failure left no trace and the file can be fixed and re-run immediately — while the two statements refusing a transaction must each live alone in their own idempotent file',
               'Rằng BỌC GIAO DỊCH là lớp bảo vệ mặc định — đúng cú hỏng đó không để lại dấu vết nào và tệp có thể sửa rồi chạy lại ngay — nhưng hai câu lệnh từ chối giao dịch thì mỗi cái phải nằm MỘT MÌNH trong tệp riêng của nó, và được làm cho idempotent bằng tay',
             ),
             B(
@@ -1280,11 +1280,11 @@ export default {
         // q27 · đáp án 3
         mcq({
           prompt: B(
-            'Phase 2 of an expand-and-contract rename has to copy several hundred thousand rows from the old column to the new one. A deploy script contains this line, and the deploy times out:' +
-            code('UPDATE bai_viet SET tom_tat = left(tieu_de, 297) || \'...\';') +
+            'Phase 2 of an expand-and-contract migration has to backfill a new <code>tom_tat</code> summary column from <code>tieu_de</code> across several hundred thousand rows. A deploy script contains this line, and the deploy times out:' +
+            code('UPDATE bai_viet SET tom_tat = CASE WHEN length(tieu_de) > 300 THEN left(tieu_de, 297) || \'...\' ELSE tieu_de END;') +
             'What is wrong, and what replaces it?',
-            'Giai đoạn 2 của một cú đổi tên kiểu mở-rộng-rồi-thu-hẹp phải chép vài trăm nghìn dòng từ cột cũ sang cột mới. Một script deploy chứa dòng này, và lần deploy hết giờ:' +
-            code('UPDATE bai_viet SET tom_tat = left(tieu_de, 297) || \'...\';') +
+            'Giai đoạn 2 của một migration mở-rộng-rồi-thu-hẹp phải lấp dữ liệu cho cột tóm tắt <code>tom_tat</code> mới từ <code>tieu_de</code> trên vài trăm nghìn dòng. Một script deploy chứa dòng này, và lần deploy hết giờ:' +
+            code('UPDATE bai_viet SET tom_tat = CASE WHEN length(tieu_de) > 300 THEN left(tieu_de, 297) || \'...\' ELSE tieu_de END;') +
             'Sai ở đâu, và cái gì thay thế nó?',
           ),
           options: [
@@ -1301,14 +1301,14 @@ export default {
               'Câu lệnh chẳng có gì sai; cú hết giờ là triệu chứng của việc thiếu chỉ mục trên <code>tieu_de</code>, và một khi chỉ mục đó tồn tại thì lệnh cập nhật hoàn tất trong khung thời gian deploy mà không cần đổi gì thêm',
             ),
             B(
-              'A single statement holds row locks and an open transaction for its whole duration and blocks <code>VACUUM</code> everywhere, so it belongs outside the deploy: batch it a few thousand rows at a time with <code>FOR UPDATE SKIP LOCKED</code>, run it as its own resumable job, and let the new code tolerate both the filled and unfilled shape until it finishes',
-              'Một câu lệnh đơn giữ khoá dòng và một giao dịch mở suốt cả thời gian nó chạy, đồng thời chặn <code>VACUUM</code> ở khắp nơi, nên chỗ của nó là NGOÀI lần deploy: hãy chia lô vài nghìn dòng một lượt kèm <code>FOR UPDATE SKIP LOCKED</code>, chạy nó như một tác vụ riêng có thể tiếp tục được, và để mã mới chịu được cả hình dạng đã lấp lẫn chưa lấp cho tới khi nó xong',
+              'One statement holds row locks and an open transaction throughout, preventing <code>VACUUM</code> from reclaiming dead rows; run it outside the deploy in resumable batches with <code>FOR UPDATE SKIP LOCKED</code>',
+              'Một câu lệnh đơn giữ khoá dòng và giao dịch mở suốt lúc chạy, ngăn <code>VACUUM</code> dọn dòng chết; hãy tách khỏi deploy thành tác vụ chia lô vài nghìn dòng dùng <code>FOR UPDATE SKIP LOCKED</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Total time is what you pay; longest lock is what your users feel, and those are different numbers. One statement over the whole table holds row locks and an open transaction for its entire duration — and an open transaction prevents <code>VACUUM</code> from cleaning up <em>anywhere</em> in the database, so a long backfill degrades tables it never mentions. It also rewrites a row version per update, which grows the table until vacuum can reclaim the dead tuples, which it cannot while the transaction is open. Batching costs more wall-clock and holds each lock for a fraction of a second, with the database completely free between batches; a batch can be paused, and it is naturally resumable because it selects rows that are still null. <code>FOR UPDATE SKIP LOCKED</code> is what makes it safe alongside live traffic: without it, a batch that meets a row locked by a user\'s transaction waits behind ordinary traffic and the backfill stalls. The structural point is the last clause: a thirty-minute backfill inside a deploy script is a thirty-minute deploy holding the deploy lock, the health check times out, the orchestrator kills the deploy halfway, and you now have a partially backfilled table and a half-swapped release — with the log blaming the health check. Ship the schema change in the deploy, run the backfill afterwards as its own job. Option 2 is half right and dangerous: <code>WHERE tom_tat IS NULL</code> genuinely makes it resumable, and leaving it in the deploy is exactly the mistake being described.',
-            'Tổng thời gian là thứ bạn TRẢ; cái khoá dài nhất mới là thứ người dùng CẢM THẤY, và đó là hai con số khác nhau. Một câu lệnh chạy trên cả bảng giữ khoá dòng và một giao dịch mở suốt cả thời gian nó chạy — mà một giao dịch mở thì ngăn <code>VACUUM</code> dọn dẹp ở KHẮP NƠI trong cơ sở dữ liệu, nên một lượt lấp dữ liệu dài làm suy giảm cả những bảng nó chẳng hề nhắc tới. Nó cũng ghi ra một phiên bản dòng mới cho mỗi lần cập nhật, làm bảng phình ra cho tới khi vacuum thu hồi được các tuple chết, mà vacuum thì không làm được chừng nào giao dịch còn mở. Chia lô thì tốn thêm thời gian đồng hồ và giữ mỗi cái khoá trong một phần nhỏ của giây, giữa các lô thì cơ sở dữ liệu hoàn toàn rảnh; một lượt chia lô có thể TẠM DỪNG, và nó tự nhiên TIẾP TỤC ĐƯỢC vì nó chọn đúng những dòng còn null. <code>FOR UPDATE SKIP LOCKED</code> là thứ làm nó an toàn khi chạy cạnh lưu lượng thật: không có nó, một lô gặp phải dòng đang bị giao dịch của người dùng khoá sẽ xếp hàng sau lưu lượng thường và cả lượt lấp đứng lại. Điểm mang tính cấu trúc nằm ở mệnh đề cuối: một lượt lấp ba mươi phút nằm trong script deploy là một lần deploy ba mươi phút đang giữ cái khoá deploy, chốt kiểm sức khoẻ hết giờ, bộ điều phối giết lần deploy giữa chừng, và bạn có một cái bảng lấp dở cộng một bản phát hành tráo dở — trong khi nhật ký thì đổ lỗi cho chốt kiểm sức khoẻ. Hãy gửi thay đổi lược đồ trong lần deploy, còn lượt lấp dữ liệu thì chạy sau như một tác vụ riêng. Phương án 2 đúng một nửa và nguy hiểm: <code>WHERE tom_tat IS NULL</code> thật sự làm nó tiếp tục được, còn việc GIỮ NÓ trong lần deploy đúng là cái sai lầm đang được mô tả.',
+            'Total time is what you pay; longest lock is what your users feel, and those are different numbers. One statement over the whole table holds row locks and an open transaction for its entire duration — and an open transaction prevents <code>VACUUM</code> from reclaiming dead tuples <em>anywhere</em> in the database (VACUUM can still run, it just cannot clean up rows newer than the open transaction\'s snapshot), so a long backfill degrades tables it never mentions. It also rewrites a row version per update, which grows the table until vacuum can reclaim the dead tuples, which it cannot while the transaction is open. Batching costs more wall-clock and holds each lock for a fraction of a second, with the database completely free between batches; a batch can be paused, and it is naturally resumable because it selects rows that are still null, while the new application code tolerates both filled and unfilled rows until the backfill finishes. <code>FOR UPDATE SKIP LOCKED</code> is what makes it safe alongside live traffic: without it, a batch that meets a row locked by a user\'s transaction waits behind ordinary traffic and the backfill stalls. The structural point is the last clause: a thirty-minute backfill inside a deploy script is a thirty-minute deploy holding the deploy lock, the health check times out, the orchestrator kills the deploy halfway, and you now have a partially backfilled table and a half-swapped release — with the log blaming the health check. Ship the schema change in the deploy, run the backfill afterwards as its own job. Option 2 is half right and dangerous: <code>WHERE tom_tat IS NULL</code> genuinely makes it resumable, and leaving it in the deploy is exactly the mistake being described.',
+            'Tổng thời gian là thứ bạn TRẢ; cái khoá dài nhất mới là thứ người dùng CẢM THẤY, và đó là hai con số khác nhau. Một câu lệnh chạy trên cả bảng giữ khoá dòng và một giao dịch mở suốt cả thời gian nó chạy — mà một giao dịch mở thì ngăn <code>VACUUM</code> dọn các dòng chết ở KHẮP NƠI trong cơ sở dữ liệu (VACUUM vẫn chạy được, chỉ là không thể thu hồi các tuple chết mới hơn snapshot của giao dịch đang mở), nên một lượt lấp dữ liệu dài làm suy giảm cả những bảng nó chẳng hề nhắc tới. Nó cũng ghi ra một phiên bản dòng mới cho mỗi lần cập nhật, làm bảng phình ra cho tới khi vacuum thu hồi được các tuple chết, mà vacuum thì không làm được chừng nào giao dịch còn mở. Chia lô thì tốn thêm thời gian đồng hồ và giữ mỗi cái khoá trong một phần nhỏ của giây, giữa các lô thì cơ sở dữ liệu hoàn toàn rảnh; một lượt chia lô có thể TẠM DỪNG, và nó tự nhiên TIẾP TỤC ĐƯỢC vì nó chọn đúng những dòng còn null, trong khi mã ứng dụng mới chịu được cả dòng đã lấp lẫn chưa lấp cho tới khi xong. <code>FOR UPDATE SKIP LOCKED</code> là thứ làm nó an toàn khi chạy cạnh lưu lượng thật: không có nó, một lô gặp phải dòng đang bị giao dịch của người dùng khoá sẽ xếp hàng sau lưu lượng thường và cả lượt lấp đứng lại. Điểm mang tính cấu trúc là: một lượt lấp ba mươi phút nằm trong script deploy là một lần deploy ba mươi phút đang giữ cái khoá deploy, chốt kiểm sức khoẻ hết giờ, bộ điều phối giết lần deploy giữa chừng, và bạn có một cái bảng lấp dở cộng một bản phát hành tráo dở — trong khi nhật ký thì đổ lỗi cho chốt kiểm sức khoẻ. Hãy gửi thay đổi lược đồ trong lần deploy, còn lượt lấp dữ liệu thì chạy sau như một tác vụ riêng. Phương án 2 đúng một nửa và nguy hiểm: <code>WHERE tom_tat IS NULL</code> thật sự làm nó tiếp tục được, còn việc GIỮ NÓ trong lần deploy đúng là cái sai lầm đang được mô tả.',
           ),
         }),
 
@@ -1342,8 +1342,8 @@ export default {
               'Nó thấy được nếu cấu hình đúng: endpoint nên trả về phiên bản lược đồ kèm theo trạng thái, để một cú lệch giữa con số đó với mã định danh bản phát hành làm phép kiểm tự động hỏng',
             ),
             B(
-              'It answers before touching anything — deliberately, so a five-second database blip does not get the process killed and turned into a restart loop — so a shallow check cannot see a schema mismatch; making it run <code>SELECT 1</code> still misses this, because <code>SELECT 1</code> succeeds perfectly against a schema your code cannot read',
-              'Nó trả lời TRƯỚC khi chạm vào bất cứ thứ gì — có chủ đích, để một cú nấc năm giây của cơ sở dữ liệu không làm tiến trình bị giết rồi biến thành một vòng lặp khởi động lại — nên một phép kiểm NÔNG không thấy được lệch lược đồ; bắt nó chạy <code>SELECT 1</code> thì vẫn trượt, vì <code>SELECT 1</code> chạy ngon lành trên một lược đồ mà mã của bạn không đọc nổi',
+              'Liveness checks stay shallow on purpose so brief database blips do not trigger restart loops, and even adding <code>SELECT 1</code> still passes against a schema the rolled-back code cannot read',
+              'Chốt kiểm sự sống cố ý làm nông để cú nấc ngắn của CSDL không gây vòng lặp khởi động lại, và thêm <code>SELECT 1</code> vẫn đạt trên một lược đồ mà mã vừa lùi không đọc nổi',
             ),
             B(
               'The health check was cached by the proxy from before the rollback, which is why it still reports the previous state; purging the cache would have made it return 500 alongside the other two routes',
@@ -1369,8 +1369,8 @@ export default {
           ),
           options: [
             B(
-              'As far back as the oldest release that still works against <em>today\'s</em> schema — which is set by the gap between the expand and contract phases, not by disk retention; rename a column in place and the answer is zero, and the ten directories are decoration',
-              'Xa tới đúng bản CŨ NHẤT còn chạy được với lược đồ của NGÀY HÔM NAY — con số đó do khoảng cách giữa giai đoạn mở rộng và giai đoạn thu hẹp quyết định, không phải do luật giữ bản trên đĩa; đổi tên một cột tại chỗ thì đáp số là KHÔNG, và mười cái thư mục kia là đồ trang trí',
+              'Only back to the oldest release compatible with <em>today\'s</em> schema, which depends on the expand-to-contract gap rather than disk retention — rename a column in place and the real answer is zero',
+              'Chỉ tới bản cũ nhất còn chạy được với lược đồ <em>hiện tại</em>, do khoảng cách mở rộng–thu hẹp quyết định chứ không phải số bản trên đĩa — đổi tên cột tại chỗ thì đáp số thực tế là không',
             ),
             B(
               'Ten, by construction: each directory is a complete release that can be pointed at and started, and the schema is a separate axis that is rolled back with its own down-migrations when needed',
@@ -1434,8 +1434,8 @@ export default {
               'Rằng dữ liệu sống sót trong heap, nên một cột đã bỏ vẫn lấy lại được bằng <code>pageinspect</code> và thao tác đó trên thực tế là lùi được với bất kỳ bảng nào chưa bị vacuum kể từ lúc ấy',
             ),
             B(
-              'That duration says nothing about damage: this is a catalogue edit — the column is marked dropped and hidden from SQL, the table does not shrink, and re-adding the same name produces a different column with no data — so a migration finishing instantly is no evidence it did little',
-              'Rằng thời gian chẳng nói lên gì về mức thiệt hại: đây là một lần sửa DANH MỤC — cột bị đánh dấu đã bỏ và bị giấu khỏi SQL, bảng KHÔNG co lại, và thêm lại cùng cái tên thì ra một cột KHÁC không có dữ liệu — nên một migration xong tức thì hoàn toàn không phải bằng chứng rằng nó làm được ít',
+              'Duration says nothing about damage: <code>DROP COLUMN</code> only updates the catalogue without shrinking the table, and re-adding the name creates a new empty column — fast does not mean harmless',
+              'Thời gian không phản ánh thiệt hại: <code>DROP COLUMN</code> chỉ sửa danh mục mà không thu nhỏ bảng, còn thêm lại cùng tên sẽ tạo một cột rỗng mới — chạy xong tức thì không có nghĩa là vô hại',
             ),
             B(
               'That the table should be vacuumed immediately after every <code>DROP COLUMN</code>, because the drop from 20 MB to 19 MB shows the reclaimed space is real and most of a table is dead space and reclaiming it is what makes subsequent queries fast',
@@ -1526,8 +1526,8 @@ export default {
               'Rằng endpoint sức khoẻ trả 200 HAI lần, cách nhau vài giây, để một response đã đệm từ trước cú lùi hết hạn giữa hai lần lấy mẫu và lần đọc thứ hai phản ánh trạng thái mới',
             ),
             B(
-              'A final check made through the address users actually use, comparing the <em>version served</em> rather than the status code — and its failure has to carry its own exit code, so a forgotten cache purge fails the rollback instead of being invisible',
-              'Một phép kiểm CUỐI đi qua đúng địa chỉ mà người dùng dùng, so PHIÊN BẢN ĐƯỢC PHỤC VỤ chứ không so mã trạng thái — và cú hỏng của nó phải mang mã thoát riêng, để một bước dọn bộ đệm bị quên làm HỎNG cú lùi thay vì trở nên vô hình',
+              'Check the real user-facing URL at the end and verify the <em>version served</em> rather than just status 200, exiting with a distinct code if a missed cache purge still serves the old release',
+              'Kiểm tra qua đúng địa chỉ người dùng truy cập và đối chiếu <em>phiên bản phục vụ</em> thay vì mã 200, thoát mã lỗi riêng nếu quên dọn bộ đệm khiến người dùng vẫn thấy bản cũ',
             ),
             B(
               'That the release symlink and the running process agree, since the discrepancy here is between the pointer and the process and comparing the two is cheaper than an HTTP request',
@@ -1641,20 +1641,20 @@ export default {
           ),
           options: [
             B(
-              'A, because exiting 1 on a prompt that simply could not be answered is indistinguishable from a real deploy failure, so an operator investigating the run looks for a broken step that does not exist',
-              'A, vì thoát ra 1 trên một lời hỏi đơn giản là không thể trả lời được thì không phân biệt nổi với một cú hỏng deploy thật, nên người vận hành đi soi lần chạy ấy sẽ tìm một bước hỏng không hề tồn tại',
+              'Variant A: exiting 1 on a prompt that simply could not be answered is indistinguishable from a real deploy failure, so an operator investigating the run looks for a broken step that does not exist',
+              'Biến thể A: thoát ra 1 trên một lời hỏi đơn giản là không thể trả lời được thì không phân biệt nổi với một cú hỏng deploy thật, nên người vận hành đi soi lần chạy ấy sẽ tìm một bước hỏng không tồn tại',
             ),
             B(
-              'C, because a refusal with a bespoke exit code has to be understood by every caller, and a script that invents its own numbering forces whoever wraps it to parse English out of the error message',
-              'C, vì một lời từ chối kèm mã thoát tự chế thì mọi phía gọi đều phải hiểu được, và một script tự bịa hệ đánh số riêng sẽ buộc kẻ bọc ngoài nó phải đi phân tích tiếng Anh trong thông báo lỗi',
+              'Variant C: a refusal with a bespoke exit code has to be understood by every caller, and a script that invents its own numbering forces whoever wraps it to parse English out of the error message',
+              'Biến thể C: một lời từ chối kèm mã thoát tự chế thì mọi phía gọi đều phải hiểu được, và một script tự bịa hệ đánh số riêng sẽ buộc kẻ bọc ngoài nó phải đi phân tích tiếng Anh trong thông báo lỗi',
             ),
             B(
               'None of them: all three refuse to deploy, which is the correct behaviour when nobody can confirm, and the exit code only affects how the run is displayed rather than what was done to the machine',
               'Không cái nào cả: cả ba đều TỪ CHỐI deploy, đó là hành vi đúng khi không ai xác nhận được, và mã thoát chỉ ảnh hưởng tới cách lần chạy hiện ra chứ không ảnh hưởng tới thứ đã làm với cái máy',
             ),
             B(
-              'B, because it exits <b>0</b> without deploying: run from cron, CI, a background job or an agent, the deploy never happens while every indicator says it did — and the fix is to test <code>[ ! -t 0 ]</code> first and refuse with a distinct code, with an explicit flag for automation to state its intent',
-              'B, vì nó thoát ra <b>0</b> mà KHÔNG deploy: chạy từ cron, từ CI, từ một tác vụ nền hay từ một tác nhân, lần deploy chẳng bao giờ xảy ra trong khi mọi chỉ báo đều nói là đã xảy ra — và cách chữa là kiểm <code>[ ! -t 0 ]</code> trước rồi từ chối bằng một mã riêng, kèm một cái cờ tường minh để phía tự động hoá phát biểu ý định của nó',
+              'Variant B: it exits <b>0</b> without deploying, so cron or CI reports success while shipping nothing; test <code>[ ! -t 0 ]</code>, return a refusal code, and require an explicit flag for automation',
+              'Biến thể B: nó thoát <b>0</b> dù không deploy, khiến cron hay CI báo thành công trong khi chẳng gì lên máy; hãy kiểm <code>[ ! -t 0 ]</code>, thoát mã riêng và yêu cầu cờ tường minh cho tự động hoá',
             ),
           ],
           correct: 3,
@@ -1698,8 +1698,8 @@ export default {
               'Nó không tệ hơn, chỉ ồn hơn: năm dòng <code>PATH</code> y hệt là vô hại vì shell dùng kết quả khớp đầu tiên, nên sự trùng lặp chỉ là luộm thuộm chứ không phải khuyết tật, và cú sập mới là con bọ thật',
             ),
             B(
-              'The crash told the truth and changed nothing; the silent version reported success five times while corrupting a config file, and nothing surfaces it until something downstream chokes — a duplicated nginx block, a cron entry that now runs five times, a <code>PATH</code> long enough to hit <code>E2BIG</code>',
-              'Cú sập nói THẬT và không đổi gì cả; bản im lặng báo thành công năm lần trong khi làm hỏng một tệp cấu hình, và chẳng gì phơi nó ra cho tới lúc có thứ ở phía sau nghẹn vì nó — một khối nginx bị nhân bản, một dòng cron giờ chạy năm lần, một <code>PATH</code> dài đủ để đâm vào <code>E2BIG</code>',
+              'The crash failed honestly and changed nothing; the silent run reported exit 0 five times while corrupting config, hiding damage until something downstream chokes on duplicate entries or hits <code>E2BIG</code>',
+              'Cú sập báo thật và không đổi gì; bản im lặng báo mã 0 năm lần trong khi làm hỏng cấu hình, giấu lỗi cho tới khi hệ thống phía sau nghẹn vì mục trùng lặp hoặc đâm vào <code>E2BIG</code>',
             ),
             B(
               'Because <code>mkdir -p</code> hides a real precondition failure: if the release directory already exists, the artifact from a previous attempt is still in it, so the deploy silently ships a mixture and the append is only a symptom',
@@ -1788,8 +1788,8 @@ export default {
               'Chỉ trong mã thoát, vì cả 137 lẫn 143 đều nghĩa là runtime đã dừng container và khác biệt chỉ là Docker chọn đường tắt nào dựa trên <code>stop_grace_period</code>',
             ),
             B(
-              'In the kernel ring buffer — <code>dmesg</code> or <code>journalctl -k</code> — because <code>SIGKILL</code> cannot be caught, so the process ran no code at all; 137 is 128+9 and means it was removed between two instructions, while 143 is 128+15 and means the shutdown handler ran and the process chose to exit',
-              'Trong vòng đệm log của nhân — <code>dmesg</code> hay <code>journalctl -k</code> — vì <code>SIGKILL</code> KHÔNG bắt được, nên tiến trình không chạy được một dòng mã nào; 137 là 128+9 và nghĩa là nó bị gỡ đi giữa hai lệnh máy, còn 143 là 128+15 và nghĩa là trình xử lý tắt máy ĐÃ chạy và tiến trình tự CHỌN việc thoát',
+              'In the kernel log (<code>dmesg</code> or <code>journalctl -k</code>), since <code>SIGKILL</code> cannot be caught so the app logs nothing; 137 (128+9) is a forced kill, while 143 (128+15) is termination by catchable <code>SIGTERM</code>',
+              'Trong nhật ký nhân (<code>dmesg</code> hay <code>journalctl -k</code>), vì <code>SIGKILL</code> không bắt được nên ứng dụng không kịp ghi gì; 137 (128+9) là bị giết cưỡng bức, còn 143 (128+15) là dừng bởi <code>SIGTERM</code> có thể bắt được',
             ),
             B(
               'In <code>docker inspect</code>, whose <code>State.Error</code> field carries the reason; here it is empty because the container was limited by a cgroup rather than by the host, and a host-level kill would have populated it',
@@ -1798,8 +1798,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'A shell reports a process killed by signal <em>N</em> as exit code 128+N. Signal 9 is <code>SIGKILL</code>, which cannot be caught, blocked or handled — so the process does not get to run any code: no flush, no close, no log line. That is why the last thing in the application log is whatever it happened to be doing, and why "the app just disappeared" is such a common bug report: if you go looking for the cause in the application log, the answer is not there and never will be. It is in the kernel ring buffer, which names the pid, the resident set, the <code>oom_score_adj</code>, and — the field that decides what you do next — the constraint: <code>CONSTRAINT_MEMCG</code> means a cgroup or container limit was hit and the machine may have gigabytes free, while <code>CONSTRAINT_NONE</code> means the machine genuinely ran out. The 137/143 pair is the diagnosis in two numbers, and option 2 erases exactly the distinction that matters: <code>143</code> means your handler ran, connections drained, the process exited on its own terms; <code>137</code> means none of that happened. One caveat: <code>dmesg</code> is a ring buffer with a fixed size, so on a busy machine this morning\'s OOM record can simply be gone by the afternoon, leaving a mystery restart with no explanation — <code>journalctl -k</code> reads the persisted copy where systemd is present.',
-            'Một shell báo lại một tiến trình bị giết bởi tín hiệu N thành mã thoát 128+N. Tín hiệu 9 là <code>SIGKILL</code>, thứ không bắt được, không chặn được, không xử lý được — nên tiến trình không được chạy một dòng mã nào: không đẩy đệm ra, không đóng gì, không một dòng log. Đó là lý do thứ cuối cùng trong nhật ký ứng dụng là bất cứ việc gì nó tình cờ đang làm, và cũng là lý do "ứng dụng tự nhiên biến mất" là một báo cáo lỗi phổ biến đến thế: nếu bạn đi tìm nguyên nhân trong nhật ký ứng dụng thì câu trả lời không ở đó và sẽ không bao giờ ở đó. Nó nằm trong vòng đệm log của nhân, nơi gọi tên pid, kích thước bộ nhớ thường trú, giá trị <code>oom_score_adj</code>, và — cái trường quyết định bạn làm gì tiếp theo — RÀNG BUỘC: <code>CONSTRAINT_MEMCG</code> nghĩa là một giới hạn cgroup hay container bị chạm tới và cái máy có thể còn trống hàng gigabyte, còn <code>CONSTRAINT_NONE</code> nghĩa là cái máy thật sự hết bộ nhớ. Cặp 137/143 là cả một chẩn đoán gói trong hai con số, và phương án 2 xoá đúng cái phân biệt đáng giá: <code>143</code> nghĩa là trình xử lý của bạn ĐÃ chạy, kết nối đã xả xong, tiến trình thoát theo điều kiện của chính nó; <code>137</code> nghĩa là không điều nào trong số đó xảy ra. Một lời dặn: <code>dmesg</code> là một vòng đệm có kích thước cố định, nên trên một cái máy bận thì bản ghi OOM sáng nay có thể đơn giản là biến mất vào buổi chiều, để lại một cú khởi động lại bí ẩn không lời giải thích — <code>journalctl -k</code> đọc bản đã lưu bền ở những nơi có systemd.',
+            'A shell reports a process killed by signal <em>N</em> as exit code 128+N. Signal 9 is <code>SIGKILL</code>, which cannot be caught, blocked or handled — so the process does not get to run any code: no flush, no close, no log line. That is why the last thing in the application log is whatever it happened to be doing, and why "the app just disappeared" is such a common bug report: if you go looking for the cause in the application log, the answer is not there and never will be. It is in the kernel ring buffer, which names the pid, the resident set, the <code>oom_score_adj</code>, and — the field that decides what you do next — the constraint: <code>CONSTRAINT_MEMCG</code> means a cgroup or container limit was hit and the machine may have gigabytes free, while <code>CONSTRAINT_NONE</code> means the machine genuinely ran out. The 137/143 pair separates the two signals, and option 2 blurs that distinction: <code>143</code> (128+15) means the process died from catchable <code>SIGTERM</code> (typically its default action when no custom handler overrides it, whereas a custom handler that traps <code>SIGTERM</code> and drains cleanly usually exits <code>0</code>); <code>137</code> (128+9) means an uncatchable <code>SIGKILL</code> removed it abruptly with no chance to run shutdown code. One caveat: <code>dmesg</code> is a ring buffer with a fixed size, so on a busy machine this morning\'s OOM record can simply be gone by the afternoon, leaving a mystery restart with no explanation — <code>journalctl -k</code> reads the persisted copy where systemd is present.',
+            'Một shell báo lại một tiến trình bị giết bởi tín hiệu N thành mã thoát 128+N. Tín hiệu 9 là <code>SIGKILL</code>, thứ không bắt được, không chặn được, không xử lý được — nên tiến trình không được chạy một dòng mã nào: không đẩy đệm ra, không đóng gì, không một dòng log. Đó là lý do thứ cuối cùng trong nhật ký ứng dụng là bất cứ việc gì nó tình cờ đang làm, và cũng là lý do "ứng dụng tự nhiên biến mất" là một báo cáo lỗi phổ biến đến thế: nếu bạn đi tìm nguyên nhân trong nhật ký ứng dụng thì câu trả lời không ở đó và sẽ không bao giờ ở đó. Nó nằm trong vòng đệm log của nhân, nơi gọi tên pid, kích thước bộ nhớ thường trú, giá trị <code>oom_score_adj</code>, và — cái trường quyết định bạn làm gì tiếp theo — RÀNG BUỘC: <code>CONSTRAINT_MEMCG</code> nghĩa là một giới hạn cgroup hay container bị chạm tới và cái máy có thể còn trống hàng gigabyte, còn <code>CONSTRAINT_NONE</code> nghĩa là cái máy thật sự hết bộ nhớ. Cặp 137/143 tách bạch hai tín hiệu, và phương án 2 xoá nhoà phân biệt đó: <code>143</code> (128+15) nghĩa là tiến trình dừng bởi <code>SIGTERM</code> có thể bắt được (thường là hành vi mặc định khi không cài trình xử lý riêng, còn trình xử lý tự cài bắt <code>SIGTERM</code> để xả kết nối rồi thoát sạch thì thường thoát mã <code>0</code>); <code>137</code> (128+9) nghĩa là <code>SIGKILL</code> không bắt được đã gỡ nó đi đột ngột mà không chạy dòng mã tắt máy nào. Một lời dặn: <code>dmesg</code> là một vòng đệm có kích thước cố định, nên trên một cái máy bận thì bản ghi OOM sáng nay có thể đơn giản là biến mất vào buổi chiều, để lại một cú khởi động lại bí ẩn không lời giải thích — <code>journalctl -k</code> đọc bản đã lưu bền ở những nơi có systemd.',
           ),
         }),
 
@@ -1847,13 +1847,13 @@ export default {
               'Vì bản dựng đã thoát xong từ trước lúc nhóm hết bộ nhớ, nên nó không phải một ứng viên; dòng đó làm nó nằm lại trong bộ nhớ cho tới khi lượt cấp phát hoàn tất, và đó là thứ đưa nó trở lại danh sách',
             ),
             B(
-              'The OOM killer optimises for freeing the most pages at once, so it picks the <em>largest</em> process rather than the one that caused the shortage; <code>echo 1000 &gt; /proc/self/oom_score_adj</code> puts the build\'s thumb on its own side of the scale, needs no privilege, and converts "the database died" into "the batch job died"',
-              'OOM killer tối ưu cho việc giải phóng NHIỀU TRANG NHẤT trong một lần, nên nó chọn tiến trình LỚN NHẤT chứ không phải kẻ gây ra sự thiếu hụt; <code>echo 1000 &gt; /proc/self/oom_score_adj</code> đặt ngón tay cái của bản dựng lên đúng phía của chính nó, không cần đặc quyền nào, và biến "cơ sở dữ liệu chết" thành "tác vụ lô chết"',
+              'The OOM killer picks the <em>largest</em> resident process to free the most pages at once, not the trigger; writing <code>1000</code> to <code>/proc/self/oom_score_adj</code> needs no privilege and makes the build the victim instead',
+              'OOM killer chọn tiến trình lớn nhất để giải phóng nhiều trang nhớ nhất, không phải kẻ kích nổ; ghi <code>1000</code> vào <code>/proc/self/oom_score_adj</code> không cần đặc quyền và chuyển nạn nhân sang chính bản dựng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Read the two lines of the first block together: the build <b>succeeded</b> — exit 0, it got its memory, it finished its job — and the database was <b>killed</b>. The process that triggered the shortage walked away clean, and the process doing its job correctly, using memory exactly the way a database is supposed to, was the one removed. Nothing about that is a bug; it is the OOM killer working as designed, because when the kernel needs pages <em>now</em> it optimises for freeing the most at once, and that means the biggest resident set. On a small server the biggest process is almost always the database, so "somebody ran a build on the production box, their script exited 0, and twenty seconds later the site was down" is a complete and common incident with no obvious connection between cause and effect. The fix costs one line and no privileges, because raising your own score is always allowed while <em>lowering</em> another process\'s requires <code>CAP_SYS_RESOURCE</code> — which is why the database\'s protection belongs in its systemd unit (<code>OOMScoreAdjust=-500</code>) and the build\'s belongs in the build script. The measurement confirms the reversal exactly: the same cgroup, the same two workloads, the same single OOM kill in <code>memory.events</code> â and the victim swapped from the 170 MB database to the smaller build, purely because of that one number. Note the database’s <code>oom_score</code> of 679 against an <code>oom_score_adj</code> of 0: the score is derived mostly from how much memory a process uses as a proportion of what is available to it, and the adjustment is the only thumb you get on that scale. Worth pairing with <code>MemoryHigh=</code>, the gentle ceiling that throttles a process over the line instead of killing it, and with <code>StartLimitBurst</code>, because <code>Restart=always</code> plus an OOM turns a spike into a loop that degrades with every cycle.',
+            'Read the two lines of the first block together: the build <b>succeeded</b> — exit 0, it got its memory, it finished its job — and the database was <b>killed</b>. The process that triggered the shortage walked away clean, and the process doing its job correctly, using memory exactly the way a database is supposed to, was the one removed. Nothing about that is a bug; it is the OOM killer working as designed, because when the kernel needs pages <em>now</em> it optimises for freeing the most at once, and that means the biggest resident set. On a small server the biggest process is almost always the database, so "somebody ran a build on the production box, their script exited 0, and twenty seconds later the site was down" is a complete and common incident with no obvious connection between cause and effect. The fix costs one line and no privileges, because raising your own score is always allowed while <em>lowering</em> another process\'s requires <code>CAP_SYS_RESOURCE</code> — which is why the database\'s protection belongs in its systemd unit (<code>OOMScoreAdjust=-500</code>) and the build\'s belongs in the build script. The measurement confirms the reversal exactly: the same cgroup, the same two workloads, the same single OOM kill in <code>memory.events</code> — and the victim swapped from the 170 MB database to the smaller build, purely because of that one number. Note the database\'s <code>oom_score</code> of 679 against an <code>oom_score_adj</code> of 0: the score is derived mostly from how much memory a process uses as a proportion of what is available to it, and the adjustment is the only thumb you get on that scale. Worth pairing with <code>MemoryHigh=</code>, the gentle ceiling that throttles a process over the line instead of killing it, and with <code>StartLimitBurst</code>, because <code>Restart=always</code> plus an OOM turns a spike into a loop that degrades with every cycle.',
             'Hãy đọc hai dòng của khối đầu cùng nhau: bản dựng THÀNH CÔNG — mã thoát 0, nó xin được bộ nhớ, nó làm xong việc — còn cơ sở dữ liệu thì BỊ GIẾT. Kẻ gây ra sự thiếu hụt bước đi sạch sẽ, còn kẻ đang làm đúng việc của mình, dùng bộ nhớ đúng theo cách một cơ sở dữ liệu phải dùng, lại là kẻ bị gỡ bỏ. Chuyện đó chẳng có gì là con bọ cả; đó là OOM killer chạy đúng thiết kế, vì khi nhân cần trang nhớ NGAY BÂY GIỜ thì nó tối ưu cho việc giải phóng nhiều nhất trong một lần, và điều đó nghĩa là bộ nhớ thường trú lớn nhất. Trên một máy chủ nhỏ thì tiến trình lớn nhất gần như luôn là cơ sở dữ liệu, nên "có người chạy một lần dựng trên máy production, script của họ thoát ra 0, và hai mươi giây sau website chết" là một sự cố trọn vẹn và phổ biến mà không có mối liên hệ hiển nhiên nào giữa nguyên nhân với hậu quả. Cách chữa tốn một dòng và không cần đặc quyền, vì tự NÂNG điểm của chính mình thì luôn được phép còn HẠ điểm của tiến trình khác thì cần <code>CAP_SYS_RESOURCE</code> — và đó là lý do lớp bảo vệ cho cơ sở dữ liệu thuộc về unit systemd của nó (<code>OOMScoreAdjust=-500</code>) còn lớp của bản dựng thì thuộc về chính script dựng. Phép đo xác nhận cú đảo ngược chính xác: cùng một cgroup, cùng hai khối việc, cùng đúng MỘT lần giết trong <code>memory.events</code> — và nạn nhân đổi từ cơ sở dữ liệu 170 MB sang bản dựng NHỎ HƠN, thuần tuý vì một con số ấy. Hãy để ý <code>oom_score</code> 679 của cơ sở dữ liệu đi cùng <code>oom_score_adj</code> bằng 0: điểm số ấy suy chủ yếu từ việc một tiến trình dùng bao nhiêu bộ nhớ so với phần nó được phép dùng, và cái điều chỉnh kia là ngón tay cái DUY NHẤT bạn đặt được lên cán cân đó. Đáng ghép với <code>MemoryHigh=</code>, cái trần nhẹ nhàng bóp cho một tiến trình vượt vạch chậm lại thay vì giết nó, và với <code>StartLimitBurst</code>, vì <code>Restart=always</code> cộng một cú OOM biến một cơn tăng vọt thành một vòng lặp mà mỗi chu kỳ lại tệ hơn.',
           ),
         }),
@@ -1886,8 +1886,8 @@ export default {
               'Một cái đĩa đầy chặn MỌI lệnh ghi cùng một lúc, còn lệnh nối thêm thành công chỉ là ảo giác do shell đệm đầu ra — các byte đó chưa tới hệ tệp khi mã thoát được báo về, và chúng đã mất',
             ),
             B(
-              'Not a clean stop but an arbitrary boundary: some writes succeed and some do not depending on size and where they land, so a full disk produces a scattering of unrelated-looking errors across every program on the machine — and it is recoverable in milliseconds, because deleting a directory entry needs no new block',
-              'Không phải một cú dừng gọn ghẽ mà là một ranh giới TUỲ TIỆN: có lệnh ghi thành công có lệnh không, tuỳ vào kích thước và chỗ nó rơi vào, nên một cái đĩa đầy sinh ra một chùm lỗi trông chẳng liên quan gì nhau rải khắp mọi chương trình trên máy — và nó khôi phục được trong vài mili giây, vì xoá một mục thư mục thì không cần cấp khối mới',
+              'A ragged boundary rather than a clean stop: small appends inside existing blocks can succeed while larger writes fail with <code>ENOSPC</code> across unrelated tools — yet <code>rm</code> recovers space in milliseconds',
+              'Ranh giới tuỳ tiện chứ không dừng gọn: lệnh nối nhỏ vừa khối sẵn có vẫn thành công trong khi lệnh ghi lớn hỏng với <code>ENOSPC</code> rải khắp máy — nhưng <code>rm</code> giải phóng chỗ chỉ trong vài mili giây',
             ),
             B(
               'The filesystem entered read-only mode after the first <code>ENOSPC</code>, which is why the 1 MB write failed; the <code>rm</code> succeeded because remounting happens automatically once free space is detected by the kernel',
@@ -1935,8 +1935,8 @@ export default {
           ),
           options: [
             B(
-              'A is a deleted file a process still holds open, so the inode survives with no name and <code>du</code> cannot see it; B is inode exhaustion, where 152 MB is free and every block is available but no file can be created. <code>df -h</code>, <code>df -i</code> and <code>lsof -nP +L1</code> separate all three cases in three lines',
-              'A là một tệp ĐÃ XOÁ mà một tiến trình vẫn đang MỞ, nên inode sống tiếp mà không còn tên và <code>du</code> không thấy nó; B là cạn INODE, nơi còn trống 152 MB và mọi khối đều sẵn sàng mà không tạo nổi một tệp nào. <code>df -h</code>, <code>df -i</code> và <code>lsof -nP +L1</code> tách được cả ba ca trong ba dòng',
+              'Case A is a deleted file still held open (invisible to <code>du</code>); Case B is inode exhaustion with 152 MB still free — <code>df -h</code>, <code>df -i</code>, and <code>lsof -nP +L1</code> separate blocks, inodes, and deleted open files',
+              'Ca A là tệp đã xoá nhưng còn tiến trình mở (<code>du</code> không thấy); Ca B là cạn inode dù còn trống 152 MB — <code>df -h</code>, <code>df -i</code> và <code>lsof -nP +L1</code> tách rạch ròi cạn khối, cạn inode và tệp xoá còn mở',
             ),
             B(
               'Both are the same problem seen twice: a process holding a deleted file also holds the inodes that file used, so B is the later stage of A and truncating through <code>/proc</code> resolves either one',
@@ -1986,8 +1986,8 @@ export default {
               'Đọc tệp một lần rồi trừ trường idle khỏi tổng, đúng như hai dòng đo được cho thấy; <code>/proc/loadavg</code> sai vì nó chỉ được cập nhật khi có tiến trình được xếp lịch và có thể cũ tới vài phút trên một cái máy đang rảnh',
             ),
             B(
-              'Take <em>two</em> readings and compute <code>100 × (Δtotal − Δidle) / Δtotal</code>, because every field is a counter cumulative since boot and a single reading is meaningless; <code>/proc/loadavg</code> is an exponentially-weighted moving average over 1, 5 and 15 minutes, so by construction it describes the past',
-              'Lấy HAI lần đọc rồi tính <code>100 × (Δtổng − Δidle) / Δtổng</code>, vì mọi trường ở đó là bộ đếm CỘNG DỒN từ lúc khởi động và một lần đọc đơn lẻ thì vô nghĩa; <code>/proc/loadavg</code> là một trung bình động có trọng số mũ trên 1, 5 và 15 phút, nên theo cấu tạo nó mô tả QUÁ KHỨ',
+              'Take <em>two</em> readings and compute <code>100 × (Δtotal − Δidle) / Δtotal</code>, because <code>/proc/stat</code> counts cumulative ticks since boot; <code>/proc/loadavg</code> is a 1/5/15-minute moving average of the past',
+              'Lấy hai lần đọc rồi tính <code>100 × (Δtổng − Δidle) / Δtổng</code>, vì <code>/proc/stat</code> là bộ đếm cộng dồn từ lúc khởi động; còn <code>/proc/loadavg</code> là trung bình động 1/5/15 phút phản ánh quá khứ',
             ),
             B(
               'Read <code>/proc/pressure/cpu</code> instead, since it reports a percentage directly and needs no arithmetic; <code>/proc/stat</code> and <code>/proc/loadavg</code> are both legacy interfaces kept only for compatibility with older tooling',
@@ -2027,8 +2027,8 @@ export default {
               'Đó là sai số phép đo ở cỡ này: 0,4 ms xấp xỉ độ phân giải của chính bộ đếm thời gian trong shell, nên hai con số ấy là cùng một con số do hai công cụ có mức tốn khác nhau báo lại, và không con số nào đáng để dẫn tới một quyết định thiết kế',
             ),
             B(
-              'It is <code>fork</code> and <code>exec</code>: reading the file is essentially free and spawning a process to do it is not, so a shell loop that spawns a dozen processes every few seconds spends more effort on the measurement than on anything it measures — read the files from one long-lived process instead',
-              'Đó là <code>fork</code> và <code>exec</code>: đọc cái tệp thì gần như miễn phí còn đẻ ra một tiến trình để làm việc đó thì không, nên một vòng lặp shell đẻ cả tá tiến trình mỗi vài giây sẽ tốn công cho PHÉP ĐO nhiều hơn cho thứ nó đo — hãy đọc các tệp ấy từ MỘT tiến trình sống lâu',
+              'The cost of <code>fork</code> and <code>exec</code>: reading <code>/proc</code> is nearly free while spawning processes is not, so a shell loop wastes CPU on measurement — read those files from one long-lived process instead',
+              'Chi phí <code>fork</code> và <code>exec</code>: đọc <code>/proc</code> gần như miễn phí còn tạo tiến trình thì không, nên vòng lặp shell tốn công cho phép đo hơn thứ nó đo — hãy đọc các tệp ấy từ một tiến trình sống lâu',
             ),
           ],
           correct: 3,
@@ -2113,8 +2113,8 @@ export default {
           ),
           options: [
             B(
-              'That a check only proves the exact path it exercises works: the check and the failure lived in different location blocks, so no amount of checking harder on <code>/health</code> finds it — the external check has to request a real page, inspect its <em>content</em>, use the real hostname, and run from another machine',
-              'Rằng một phép kiểm chỉ chứng minh ĐÚNG cái đường nó đi qua là chạy được: phép kiểm và cú hỏng sống ở hai khối location KHÁC NHAU, nên kiểm <code>/health</code> kỹ tới đâu cũng không tìm ra — phép kiểm từ bên ngoài phải xin một TRANG THẬT, soi NỘI DUNG của nó, dùng tên miền thật, và chạy từ một cái máy khác',
+              'A check only proves the exact path it hits: <code>/health</code> and <code>/</code> used different location blocks, so external checks must fetch a real page over the real hostname, inspect its content, and run from another host',
+              'Phép kiểm chỉ chứng minh đúng đường nó đi qua: <code>/health</code> và <code>/</code> ở hai khối location khác nhau, nên kiểm ngoài phải gọi trang thật qua tên miền thật, soi nội dung và chạy từ máy khác',
             ),
             B(
               'That the check was too shallow and should exercise the database, since a deep health check is what distinguishes a process that is merely alive from one that can actually serve the pages users request',
@@ -2166,8 +2166,8 @@ export default {
               'Vì <code>psql</code> không phục hồi được vào một cơ sở dữ liệu vốn đã có đối tượng bên trong, còn <code>pg_restore</code> thì trộn được, và đó chính là thứ làm cho việc phục hồi có chọn lọc trở nên khả thi',
             ),
             B(
-              'Because nobody waits on a backup and everybody waits on a restore: the custom format has a table of contents, so it restores in parallel (<code>-j4</code> cut 828 ms to 584) and selectively (<code>-t</code> one table into a scratch database), neither of which a single ordered stream of SQL statements can do',
-              'Vì chẳng ai chờ một bản SAO LƯU còn ai cũng chờ một cú PHỤC HỒI: định dạng custom có một mục lục, nên nó phục hồi SONG SONG được (<code>-j4</code> kéo 828 ms xuống 584) và CÓ CHỌN LỌC được (<code>-t</code> lấy một bảng vào một cơ sở dữ liệu nháp), hai thứ mà một dòng chảy SQL có thứ tự thì không làm nổi',
+              'Nobody waits on a backup, everybody waits on a restore: custom format carries a table of contents enabling parallel (<code>-j4</code>) and single-table (<code>-t</code>) restores, unlike plain SQL',
+              'Chẳng ai chờ sao lưu nhưng ai cũng chờ phục hồi: định dạng custom có mục lục giúp phục hồi song song (<code>-j4</code>) và chọn từng bảng (<code>-t</code>), điều mà luồng SQL thuần không làm nổi',
             ),
             B(
               'Because the plain format stores no checksums, so a truncated plain dump is undetectable, while the custom format verifies its own integrity on restore and refuses a damaged archive outright',
@@ -2192,7 +2192,7 @@ export default {
                  '$ psql -v ON_ERROR_STOP=1 -f sl-cut.sql   ma thoat: 3\n' +
                  '$ pg_restore --list sl-cut.dump           ma thoat: 0  (41 dong muc luc)\n' +
                  '$ pg_restore -d ph3 sl-cut.dump           ma thoat: 1  end of file') +
-            'Which check is the only one that told the truth, and what follows from that?',
+            'Two commands exited 0 on the truncated backup, while <code>ON_ERROR_STOP=1</code> and <code>pg_restore</code> caught the truncation. Why is an exit code alone still not enough to verify a backup, and what actually proves the data came back?',
             'Một tệp sao lưu bị cắt cụt (đĩa đầy, một lượt tải lên bị ngắt, một lượt đồng bộ chép nhầm tệp đang được ghi dở). Đo thật:' +
             code('$ psql -d ph1 -f sl-cut.sql            ma thoat: 0\n' +
                  '  loi cuoi: ERROR:  missing data for column "email"\n' +
@@ -2201,7 +2201,7 @@ export default {
                  '$ psql -v ON_ERROR_STOP=1 -f sl-cut.sql   ma thoat: 3\n' +
                  '$ pg_restore --list sl-cut.dump           ma thoat: 0  (41 dong muc luc)\n' +
                  '$ pg_restore -d ph3 sl-cut.dump           ma thoat: 1  end of file') +
-            'Phép kiểm nào là phép DUY NHẤT nói thật, và từ đó suy ra điều gì?',
+            'Hai lệnh thoát ra 0 trên bản sao lưu bị cắt cụt, còn <code>ON_ERROR_STOP=1</code> và <code>pg_restore</code> đã bắt được lỗi. Vì sao chỉ dựa vào mã thoát vẫn chưa đủ để kiểm chứng bản sao lưu, và điều gì mới thật sự chứng minh dữ liệu đã về?',
           ),
           options: [
             B(
@@ -2217,8 +2217,8 @@ export default {
               '<code>pg_restore --list</code>, vì nó đọc kho lưu từ đầu tới cuối và cho ra một mục lục đầy đủ, đó là bằng chứng rẻ nhất rằng tệp còn nguyên vẹn về mặt cấu trúc',
             ),
             B(
-              'Counting rows against the source. <code>psql</code> exited <b>0</b> having lost 600,000 rows across two tables, and <code>--list</code> exited 0 on a half-missing file because the table of contents sits at the front of the archive — so a backup file is a claim, and only a restore compared against what should be there verifies it',
-              'Đếm số DÒNG rồi đối chiếu với nguồn. <code>psql</code> thoát ra <b>0</b> sau khi làm mất 600.000 dòng ở hai bảng, còn <code>--list</code> thoát ra 0 trên một tệp mất một nửa vì cái mục lục nằm ở ĐẦU kho lưu — nên một tệp sao lưu là một LỜI KHẲNG ĐỊNH, và chỉ một cú phục hồi rồi đối chiếu với thứ ĐÁNG LẼ phải có mới kiểm chứng được nó',
+              'Restoring and comparing source tables and row counts: <code>psql</code> and <code>--list</code> both exited 0 on a broken dump, and even error-checking restore flags cannot catch a valid dump of the wrong database',
+              'Phục hồi thử rồi đối chiếu danh sách bảng và số dòng với nguồn: <code>psql</code> và <code>--list</code> đều thoát 0 trên tệp hỏng, còn cờ dừng khi lỗi cũng không phát hiện được bản dump hợp lệ của nhầm CSDL',
             ),
           ],
           correct: 3,
@@ -2256,8 +2256,8 @@ export default {
               'Rằng số dòng được đếm quá sớm, trước khi <code>pg_restore</code> phát lại xong các lệnh cấp quyền; chỉ so số dòng SAU KHI tiến trình thoát là gỡ được cú lệch đó và phép kiểm vẫn là đủ',
             ),
             B(
-              'That it answers a narrower question than the one you have: <code>pg_dump</code> dumps one database while roles live at the cluster level, so it captured the grant and not the role — restore <code>pg_dumpall --roles-only</code> first, and remember that a check counting only rows passes this backup with a clean bill of health',
-              'Rằng nó trả lời một câu hỏi HẸP hơn câu bạn thật sự có: <code>pg_dump</code> đổ MỘT cơ sở dữ liệu còn vai trò thì sống ở cấp CỤM, nên nó bắt được lệnh cấp quyền mà không bắt được vai trò — hãy phục hồi <code>pg_dumpall --roles-only</code> TRƯỚC, và hãy nhớ rằng một phép kiểm chỉ đếm dòng sẽ cho bản sao lưu này một giấy chứng nhận sức khoẻ sạch sẽ',
+              'Row counts only prove data returned, not that the service works: <code>pg_dump</code> skips cluster-level roles, so it dumped the grant without the role — restore <code>pg_dumpall --roles-only</code> first',
+              'Đếm dòng chỉ chứng minh dữ liệu đã về chứ không chứng minh dịch vụ chạy được: <code>pg_dump</code> bỏ qua vai trò cấp cụm nên có lệnh cấp quyền mà thiếu vai trò — cần phục hồi <code>pg_dumpall --roles-only</code> trước',
             ),
             B(
               'That <code>pg_restore</code> should always be run with <code>--no-owner --no-privileges</code>, since ownership is a property of the target machine rather than of the backup and reproducing it is what caused the failure',
@@ -2303,8 +2303,8 @@ export default {
               'Rằng cú 502 được phục vụ từ bộ đệm, vì 0,33 ms nhanh hơn mọi lượt đi-về qua mạng; ba cú kia đều tới được upstream và chỉ cú được đệm là không, và đó là lý do nó là dòng lạc loài',
             ),
             B(
-              'That a 502 in a third of a millisecond is a refused connection — nothing was attempted, so nothing is listening on the upstream port — while a 504 landing on exactly the configured timeout means the connection was accepted and the upstream then said nothing; a number matching a timeout you set is never a coincidence',
-              'Rằng một cú 502 trong một phần ba mili giây là một kết nối BỊ TỪ CHỐI — chẳng có gì được thử cả, nên chẳng ai đang lắng nghe ở cổng upstream — còn một cú 504 rơi ĐÚNG vào hạn giờ đã cấu hình thì nghĩa là kết nối ĐÃ được chấp nhận rồi upstream im lặng; một con số trùng khớp với một hạn giờ bạn tự đặt thì không bao giờ là trùng hợp',
+              'A 502 in 0.3 ms means connection refused (nothing is listening on the upstream port), while a 504 landing right on your configured timeout means the connection succeeded and the upstream then hung',
+              'Cú 502 trong 0,3 ms là kết nối bị từ chối ngay (chưa ai lắng nghe ở cổng upstream), còn cú 504 rơi đúng hạn giờ bạn cấu hình nghĩa là kết nối đã thành công nhưng upstream im lặng không trả lời',
             ),
             B(
               'That the application is CPU-bound: three of the four responses arrived in around a millisecond, which is the scheduling quantum, so the 504 is the only one that actually did work and the others were queued',

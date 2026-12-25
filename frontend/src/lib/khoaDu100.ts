@@ -30,8 +30,8 @@
  * Vẫn CHƯA gắn dù đủ video: aws-devops-pro (59/60 bài chữ là đề cương), cloud-aws (25/98 bài chữ là đề cương), discrete-mathematics (31 bài chữ chưa có video).
  * 25/12/2026 lên XANH python và forward-deployed-engineer, đếm trên cây lượt 27: đủ video giọng mới, mọi chương nội dung có quiz và Code Lab
  * (Chương 11 của Python là dự án, không có quiz riêng), đủ đề PT1–3 / PE / FE (đề có lượt giải độc lập không thấy đáp án).
- * 25/12/2026 (chiều): docker, github-actions, linux-bash, spring-boot lên XANH. Code Lab là bộ chung theo công nghệ (cách tính như khoá git). Đề thi được
- * giải lại độc lập, sửa câu sai, cân độ dài phương án; spring-boot có thêm đủ đề PT1–3 / PE / FE.
+ * 25/12/2026 (chiều): docker, github-actions, linux-bash, spring-boot, kubernetes-admin-cka lên XANH. Code Lab là bộ chung theo công nghệ (cách tính như khoá git). Đề thi được
+ * giải lại độc lập, sửa câu sai, cân độ dài phương án; spring-boot và kubernetes-admin-cka có thêm đủ đề PT1–3 / PE / FE.
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -70,6 +70,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'github-actions': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '89/89 bài có video giọng mới · Code Lab 130 đề · quiz 16 chương · đề FE/PE/PT' },
   'linux-bash': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '97/97 bài giảng có video giọng mới · Code Lab 180 đề · quiz 19 chương · đề FE/PE/PT' },
   'spring-boot': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '122/122 bài giảng có video giọng mới · Code Lab 169 đề · quiz 22 chương · đề FE/PE/PT' },
+  'kubernetes-admin-cka': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '54/54 bài giảng có video giọng mới · Code Lab Kubernetes 160 đề · quiz 13 chương · đề FE/PE/PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
@@ -82,7 +83,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'internet-of-things': { mau: 'do', ngay: '23/12/2026', ghiChu: '37/37 bài giảng có video giọng mới' },
   'interview-prep': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'java-web-application-development': { mau: 'do', ngay: '23/12/2026', ghiChu: '104/104 bài giảng có video giọng mới' },
-  'kubernetes-admin-cka': { mau: 'do', ngay: '23/12/2026', ghiChu: '54/54 bài giảng có video giọng mới' },
   'multiplatform-mobile-app-development': { mau: 'do', ngay: '23/12/2026', ghiChu: '32/32 bài giảng có video giọng mới' },
   'software-development-project': { mau: 'do', ngay: '23/12/2026', ghiChu: '67/67 bài giảng có video giọng mới' },
   'web-development-project': { mau: 'do', ngay: '23/12/2026', ghiChu: '31/31 bài giảng có video giọng mới' },

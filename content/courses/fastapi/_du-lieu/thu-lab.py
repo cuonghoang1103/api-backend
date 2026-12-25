@@ -13,9 +13,13 @@ def cham(viec):
     bo, ten, tep, cu, moi = viec
     with tempfile.TemporaryDirectory(prefix="fa-lab-") as t:
         t = Path(t); shutil.copytree(DAY / bo, t, dirs_exist_ok=True); shutil.copytree(DATA, t / "data")
-        for f in ("world", "label", CHAM): (t / f"{f}.py").write_text(mot((MA / f"{f}.py").read_text(encoding="utf-8")), encoding="utf-8")
+        for f in ("world", "label", "desk", CHAM): (t / f"{f}.py").write_text(mot((MA / f"{f}.py").read_text(encoding="utf-8")), encoding="utf-8")
         if tep:
             s = (t / tep).read_text(encoding="utf-8"); assert s.count(cu) >= 1, f"không thấy chỗ cài: {ten}"; (t / tep).write_text(s.replace(cu, moi, 1), encoding="utf-8")
+        if "TestClient" in (t / f"{CHAM}.py").read_text(encoding="utf-8"):   # bộ chấm tự nạp main.py, không cần máy chủ
+            r = [subprocess.run([sys.executable, CHAM + ".py"], cwd=t, env=os.environ | {"PYTHONDONTWRITEBYTECODE": "1"}, capture_output=True, text=True, timeout=300) for _ in range(1 if tep else 2)]
+            m = [re.search(r"(\d+) of (\d+)", x.stdout) for x in r]
+            return viec, min(int(x[1]) - int(x[2]) for x in m) if all(m) else None, r[0].stdout + r[0].stderr[-500:]
         with socket.socket() as k: k.bind(("127.0.0.1", 0)); cong = k.getsockname()[1]
         env = os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "API": f"http://127.0.0.1:{cong}"}
         may = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app", "--port", str(cong), "--log-level", "critical"], cwd=t, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -36,7 +40,7 @@ def cham(viec):
 if LOC and not any(LOC in x[1] for x in LOI): sys.exit(f"không có lỗi nào mang tên {LOC!r}")
 viec = [(b, "lời giải " + b, "", "", "") for b in "ab"] + [x for x in LOI if LOC in x[1]]
 hong = 0
-with ThreadPoolExecutor(3) as nhom:
+with ThreadPoolExecutor(int(os.environ.get("SONG", 1))) as nhom:   # mặc định từng cái một: máy chủ web dùng cùng máy
     for (bo, ten, tep, *_), diem, ra in nhom.map(cham, viec):
         dung = (diem == 0) if not tep else (diem is not None and diem < 0)
         hong += not dung

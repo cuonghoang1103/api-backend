@@ -439,5 +439,138 @@
    "$ uv run check_lab2.py\n  5  the card: nine fields, hidden phone, toPay\n  5  one field sent, one field changed\n  5  all fields, and none\n  5  null deletes\n  5  null is refused where nothing can be deleted\n  5  receiver, phone, note: tidy, both ends\n  5  cod: numbers and texts\n  5  window\n  5  ifAbsent: one error for one mistake\n  5  fields that are none of the customer's business\n  5  one mistake, and nothing is changed\n  5  404, 405, 409, 422 in the same form\n  5  no refusal quotes what was sent\n  5  /openapi.json tells the truth\n70 of 70 points\n$ uv run try_start.py\n{} starts\n{'TRADON_COD_MAX': 'many'} does not start\n{'TRADON_OPENS': '20'} does not start",
    "$ uv run check_lab2.py\n  5  the card: nine fields, hidden phone, toPay\n  5  one field sent, one field changed\n  5  all fields, and none\n  5  null deletes\n  5  null is refused where nothing can be deleted\n  5  receiver, phone, note: tidy, both ends\n  5  cod: numbers and texts\n  5  window\n  5  ifAbsent: one error for one mistake\n  5  fields that are none of the customer's business\n  5  one mistake, and nothing is changed\n  5  404, 405, 409, 422 in the same form\n  5  no refusal quotes what was sent\n  5  /openapi.json tells the truth\n70 of 70 points\n$ uv run try_start.py\n{} starts\n{'TRADON_COD_MAX': 'many'} does not start\n{'TRADON_OPENS': '20'} does not start"
   ]
+ },
+ "3-1-tim-don": {
+  "bam": "db670b1edbaeac",
+  "ra": [
+   "$ uv run ask.py /parcels/SM-2002/status\n200 OK\n{\n  \"code\": \"SM-2002\",\n  \"status\": \"returned\"\n}\n$ uv run ask.py /parcels/SM-2002/story\n200 OK\n[\n  \"created\",\n  \"picked_up\",\n  \"returned\"\n]\n$ uv run ask.py /parcels/SM-0001/story\n404 Not Found\n{\n  \"detail\": \"no parcel SM-0001\"\n}\n$ uv run ask.py /parcels/2002/status\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"string_pattern_mismatch\",\n      \"loc\": [\n        \"path\",\n        \"code\"\n      ],\n      \"msg\": \"String should match pattern '^SM-[0-9]{4}$'\",\n      \"input\": \"2002\",\n      \"ctx\": {\n        \"pattern\": \"^SM-[0-9]{4}$\"\n      }\n    }\n  ]\n}",
+   "$ uv run ask.py /parcels/SM-2002/status\n200 OK\n{\n  \"code\": \"SM-2002\",\n  \"status\": \"returned\"\n}\n$ uv run ask.py /parcels/SM-2002/story\n200 OK\n[\n  \"created\",\n  \"picked_up\",\n  \"returned\"\n]\n$ uv run ask.py /parcels/SM-0001/story\n404 Not Found\n{\n  \"detail\": \"no parcel SM-0001\"\n}\n$ uv run ask.py /parcels/2002/status\n422 Unprocessable Content\n{\n  \"detail\": [\n    {\n      \"type\": \"string_pattern_mismatch\",\n      \"loc\": [\n        \"path\",\n        \"code\"\n      ],\n      \"msg\": \"String should match pattern '^SM-[0-9]{4}$'\",\n      \"input\": \"2002\",\n      \"ctx\": {\n        \"pattern\": \"^SM-[0-9]{4}$\"\n      }\n    }\n  ]\n}"
+  ]
+ },
+ "3-1-cay": {
+  "bam": "86a68370ab3118",
+  "ra": [
+   "$ uv run tree.py\n/shared\n  somebody looks at the clock\n  ['shift begun at 1', 'stamped at 1']\n/shared\n  somebody looks at the clock\n  ['shift begun at 2', 'stamped at 2']\n/apart\n  somebody looks at the clock\n  somebody looks at the clock\n  ['shift begun at 3', 'stamped at 4']",
+   "$ uv run tree.py\n/shared\n  somebody looks at the clock\n  ['shift begun at 1', 'stamped at 1']\n/shared\n  somebody looks at the clock\n  ['shift begun at 2', 'stamped at 2']\n/apart\n  somebody looks at the clock\n  somebody looks at the clock\n  ['shift begun at 3', 'stamped at 4']"
+  ]
+ },
+ "3-1-hanh-lang": {
+  "bam": "a0868d45b187b4",
+  "ra": [
+   "$ uv run ask.py /office/takings\n403 Forbidden\n{\n  \"detail\": \"only for the office\"\n}\n$ uv run ask.py /office/takings X-Desk:office\n200 OK\n{\n  \"today\": 41250000\n}\n$ uv run ask.py /office/new-one\n403 Forbidden\n{\n  \"detail\": \"only for the office\"\n}",
+   "$ uv run ask.py /office/takings\n403 Forbidden\n{\n  \"detail\": \"only for the office\"\n}\n$ uv run ask.py /office/takings X-Desk:office\n200 OK\n{\n  \"today\": 41250000\n}\n$ uv run ask.py /office/new-one\n403 Forbidden\n{\n  \"detail\": \"only for the office\"\n}"
+  ]
+ },
+ "3-1-lab": {
+  "bam": "792b20c5a41f25",
+  "ra": [
+   "$ uv run try_shelves.py\n200 /depots/HUE/parcels {'total': 21, 'codes': ['SM-2011', 'SM-2015', 'SM-2016']}\n200 /depots/HUE/parcels?limit=2&offset=1 {'total': 21, 'codes': ['SM-2015', 'SM-2016']}\n200 /depots/HN/parcels?offset=500 {'total': 45, 'codes': []}\n200 /depots/SG/heaviest SM-2098\n200 /depots/HUE/heaviest SM-2115\n404 /depots/DN/parcels {'detail': 'no depot DN'}\n404 /depots/DN/heaviest {'detail': 'no depot DN'}\n422 /depots/HN/parcels?limit=0 ['query', 'limit']",
+   "$ uv run try_shelves.py\n200 /depots/HUE/parcels {'total': 21, 'codes': ['SM-2011', 'SM-2015', 'SM-2016']}\n200 /depots/HUE/parcels?limit=2&offset=1 {'total': 21, 'codes': ['SM-2015', 'SM-2016']}\n200 /depots/HN/parcels?offset=500 {'total': 45, 'codes': []}\n200 /depots/SG/heaviest SM-2098\n200 /depots/HUE/heaviest SM-2115\n404 /depots/DN/parcels {'detail': 'no depot DN'}\n404 /depots/DN/heaviest {'detail': 'no depot DN'}\n422 /depots/HN/parcels?limit=0 ['query', 'limit']"
+  ]
+ },
+ "3-2-ro-ri": {
+  "bam": "1783c45a089c4b",
+  "ra": [
+   "$ uv run ask.py /parcels/SM-2002\n200 OK\n{\n  \"status\": \"returned\",\n  \"free desks\": 3\n}\n$ uv run ask.py /parcels/SM-0001\n404 Not Found\n{\n  \"detail\": \"no parcel SM-0001\"\n}\n$ uv run ask.py /parcels/SM-0001\n404 Not Found\n{\n  \"detail\": \"no parcel SM-0001\"\n}\n$ uv run ask.py /parcels/SM-0001\n404 Not Found\n{\n  \"detail\": \"no parcel SM-0001\"\n}\n$ uv run ask.py /parcels/SM-2002\n503 Service Unavailable\nretry-after: 1\n{\n  \"detail\": \"every desk is taken\"\n}",
+   "$ uv run ask.py /parcels/SM-2002\n200 OK\n{\n  \"status\": \"returned\",\n  \"free desks\": 3\n}\n$ uv run ask.py /parcels/SM-0001\n404 Not Found\n{\n  \"detail\": \"no parcel SM-0001\"\n}\n$ uv run ask.py /parcels/SM-0001\n404 Not Found\n{\n  \"detail\": \"no parcel SM-0001\"\n}\n$ uv run ask.py /parcels/SM-0001\n404 Not Found\n{\n  \"detail\": \"no parcel SM-0001\"\n}\n$ uv run ask.py /parcels/SM-2002\n503 Service Unavailable\nretry-after: 1\n{\n  \"detail\": \"every desk is taken\"\n}"
+  ]
+ },
+ "3-2-ba-cach": {
+  "bam": "7f5402ae273410",
+  "ra": [
+   "$ uv run three_ways.py\ncareless fine    200   free desks: 3\ncareless missing 404   free desks: 2\ncareless crash   500   free desks: 1\ncareful  fine    200   free desks: 3\ncareful  missing 404   free desks: 3\ncareful  crash   500   free desks: 3\nshort    fine    200   free desks: 3\nshort    missing 404   free desks: 3\nshort    crash   500   free desks: 3",
+   "$ uv run three_ways.py\ncareless fine    200   free desks: 3\ncareless missing 404   free desks: 2\ncareless crash   500   free desks: 1\ncareful  fine    200   free desks: 3\ncareful  missing 404   free desks: 3\ncareful  crash   500   free desks: 3\nshort    fine    200   free desks: 3\nshort    missing 404   free desks: 3\nshort    crash   500   free desks: 3"
+  ]
+ },
+ "3-2-nhat-ky": {
+  "bam": "d33afc099999ff",
+  "ra": [
+   "$ uv run ask.py /late/SM-2002\n200 OK\n\"returned\"\n$ uv run ask.py /early/SM-2002\n200 OK\n\"returned\"\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\ndesk 1: taken\nINFO:     127.0.0.1:… - \"GET /late/SM-2002 HTTP/1.1\" 200 OK\ndesk 1: closed\ndesk 2: taken\ndesk 2: closed\nINFO:     127.0.0.1:… - \"GET /early/SM-2002 HTTP/1.1\" 200 OK",
+   "$ uv run ask.py /late/SM-2002\n200 OK\n\"returned\"\n$ uv run ask.py /early/SM-2002\n200 OK\n\"returned\"\n\n# ⟦in the first terminal|||ở cửa sổ thứ nhất⟧\ndesk 1: taken\nINFO:     127.0.0.1:… - \"GET /late/SM-2002 HTTP/1.1\" 200 OK\ndesk 1: closed\ndesk 2: taken\ndesk 2: closed\nINFO:     127.0.0.1:… - \"GET /early/SM-2002 HTTP/1.1\" 200 OK"
+  ]
+ },
+ "3-2-commit": {
+  "bam": "a0dcdc8071da27",
+  "ra": [
+   "$ uv run ask.py POST /after/SM-2006/lost\n200 OK\n\"saved\"\n$ uv run ask.py /parcels/SM-2006\n200 OK\n\"waiting\"\n$ uv run ask.py POST /before/SM-2006/lost\n500 Internal Server Error\nInternal Server Error\n$ uv run ask.py POST /inside/SM-2006/lost\n500 Internal Server Error\nInternal Server Error",
+   "$ uv run ask.py POST /after/SM-2006/lost\n200 OK\n\"saved\"\n$ uv run ask.py /parcels/SM-2006\n200 OK\n\"waiting\"\n$ uv run ask.py POST /before/SM-2006/lost\n500 Internal Server Error\nInternal Server Error\n$ uv run ask.py POST /inside/SM-2006/lost\n500 Internal Server Error\nInternal Server Error"
+  ]
+ },
+ "3-2-lab": {
+  "bam": "c5c473462b2b4d",
+  "ra": [
+   "$ uv run try_lost.py\nSM-2014 200 4 lost lost   free desks: 3\nSM-2014 409 {\"detail\":\"SM-2014 is lost\"} lost lost   free desks: 3\nSM-0001 404 {\"detail\":\"no parcel SM-0001\"} None None   free desks: 3\nSM-2018 500 Internal Server Error on_truck on_truck   free desks: 3\nSM-2019 500 Internal Server Error on_truck on_truck   free desks: 3\nSM-2020 500 Internal Server Error on_truck on_truck   free desks: 3\nSM-2028 500 Internal Server Error on_truck on_truck   free desks: 3\nSM-2018 200 4 lost lost   free desks: 3",
+   "$ uv run try_lost.py\nSM-2014 200 4 lost lost   free desks: 3\nSM-2014 409 {\"detail\":\"SM-2014 is lost\"} lost lost   free desks: 3\nSM-0001 404 {\"detail\":\"no parcel SM-0001\"} None None   free desks: 3\nSM-2018 500 Internal Server Error on_truck on_truck   free desks: 3\nSM-2019 500 Internal Server Error on_truck on_truck   free desks: 3\nSM-2020 500 Internal Server Error on_truck on_truck   free desks: 3\nSM-2028 500 Internal Server Error on_truck on_truck   free desks: 3\nSM-2018 200 4 lost lost   free desks: 3"
+  ]
+ },
+ "3-3-ai": {
+  "bam": "43610d5fd592a5",
+  "ra": [
+   "$ uv run ask.py /me\n401 Unauthorized\n{\n  \"detail\": \"please say who you are\"\n}\n$ uv run ask.py /me X-User:D06\n200 OK\n{\n  \"id\": \"D06\",\n  \"name\": \"Nguyễn Thị Vy\",\n  \"role\": \"driver\",\n  \"depot\": \"SG\"\n}\n$ uv run ask.py /me X-User:X99\n401 Unauthorized\n{\n  \"detail\": \"please say who you are\"\n}",
+   "$ uv run ask.py /me\n401 Unauthorized\n{\n  \"detail\": \"please say who you are\"\n}\n$ uv run ask.py /me X-User:D06\n200 OK\n{\n  \"id\": \"D06\",\n  \"name\": \"Nguyễn Thị Vy\",\n  \"role\": \"driver\",\n  \"depot\": \"SG\"\n}\n$ uv run ask.py /me X-User:X99\n401 Unauthorized\n{\n  \"detail\": \"please say who you are\"\n}"
+  ]
+ },
+ "3-3-vai": {
+  "bam": "d00c9dfd65e039",
+  "ra": [
+   "$ uv run ask.py /takings\n401 Unauthorized\n{\n  \"detail\": \"please say who you are\"\n}\n$ uv run ask.py /takings X-User:C01\n403 Forbidden\n{\n  \"detail\": \"not for a customer\"\n}\n$ uv run ask.py /takings X-User:P01\n200 OK\n{\n  \"asked by\": \"Vũ Minh Ngọc\",\n  \"today\": 41250000\n}\n$ uv run ask.py DELETE /customers/C01 X-User:P01\n403 Forbidden\n{\n  \"detail\": \"not for a dispatcher\"\n}",
+   "$ uv run ask.py /takings\n401 Unauthorized\n{\n  \"detail\": \"please say who you are\"\n}\n$ uv run ask.py /takings X-User:C01\n403 Forbidden\n{\n  \"detail\": \"not for a customer\"\n}\n$ uv run ask.py /takings X-User:P01\n200 OK\n{\n  \"asked by\": \"Vũ Minh Ngọc\",\n  \"today\": 41250000\n}\n$ uv run ask.py DELETE /customers/C01 X-User:P01\n403 Forbidden\n{\n  \"detail\": \"not for a dispatcher\"\n}"
+  ]
+ },
+ "3-3-don-cua-ai": {
+  "bam": "dfb9c91845ee74",
+  "ra": [
+   "$ uv run mine.py\n                SM-2001 SM-2005 SM-2011 SM-0001\nC10 customer    200     404     404     404    \nC08 customer    404     200     200     404    \nD09 driver      200     404     404     404    \nD07 driver      404     200     404     404    \nP01 dispatcher  404     200     404     404    \nP02 dispatcher  404     404     200     404    \nP03 dispatcher  200     404     404     404    \nQ01 manager     200     200     200     404    ",
+   "$ uv run mine.py\n                SM-2001 SM-2005 SM-2011 SM-0001\nC10 customer    200     404     404     404    \nC08 customer    404     200     200     404    \nD09 driver      200     404     404     404    \nD07 driver      404     200     404     404    \nP01 dispatcher  404     200     404     404    \nP02 dispatcher  404     404     200     404    \nP03 dispatcher  200     404     404     404    \nQ01 manager     200     200     200     404    "
+  ]
+ },
+ "3-3-lab": {
+  "bam": "f47cc35b143a5d",
+  "ra": [
+   "$ uv run try_gate.py\nP01 HN\n   /depots/HN/drivers    200  ['D01', 'D04', 'D07']\n   /depots/HUE/waiting   403  {'detail': 'not your depot'}\n   /my/parcels           403  {'detail': 'not for a dispatcher'}\nP02 HUE\n   /depots/HN/drivers    403  {'detail': 'not your depot'}\n   /depots/HUE/waiting   200  2\n   /my/parcels           403  {'detail': 'not for a dispatcher'}\nQ01 None\n   /depots/HN/drivers    200  ['D01', 'D04', 'D07']\n   /depots/HUE/waiting   200  2\n   /my/parcels           403  {'detail': 'not for a manager'}\nC08 None\n   /depots/HN/drivers    403  {'detail': 'not your depot'}\n   /depots/HUE/waiting   403  {'detail': 'not your depot'}\n   /my/parcels           200  10\nD09 SG\n   /depots/HN/drivers    403  {'detail': 'not your depot'}\n   /depots/HUE/waiting   403  {'detail': 'not your depot'}\n   /my/parcels           200  14\nX99 \n   /depots/HN/drivers    401  {'detail': 'please say who you are'}\n   /depots/HUE/waiting   401  {'detail': 'please say who you are'}\n   /my/parcels           401  {'detail': 'please say who you are'}",
+   "$ uv run try_gate.py\nP01 HN\n   /depots/HN/drivers    200  ['D01', 'D04', 'D07']\n   /depots/HUE/waiting   403  {'detail': 'not your depot'}\n   /my/parcels           403  {'detail': 'not for a dispatcher'}\nP02 HUE\n   /depots/HN/drivers    403  {'detail': 'not your depot'}\n   /depots/HUE/waiting   200  2\n   /my/parcels           403  {'detail': 'not for a dispatcher'}\nQ01 None\n   /depots/HN/drivers    200  ['D01', 'D04', 'D07']\n   /depots/HUE/waiting   200  2\n   /my/parcels           403  {'detail': 'not for a manager'}\nC08 None\n   /depots/HN/drivers    403  {'detail': 'not your depot'}\n   /depots/HUE/waiting   403  {'detail': 'not your depot'}\n   /my/parcels           200  10\nD09 SG\n   /depots/HN/drivers    403  {'detail': 'not your depot'}\n   /depots/HUE/waiting   403  {'detail': 'not your depot'}\n   /my/parcels           200  14\nX99 \n   /depots/HN/drivers    401  {'detail': 'please say who you are'}\n   /depots/HUE/waiting   401  {'detail': 'please say who you are'}\n   /my/parcels           401  {'detail': 'please say who you are'}"
+  ]
+ },
+ "3-4-gac-cua": {
+  "bam": "c06dabe307a46d",
+  "ra": [
+   "$ uv run ask.py /quote X-User:C01\n200 OK\n{\n  \"fee\": 21000\n}\n$ uv run ask.py /quote X-User:C01\n200 OK\n{\n  \"fee\": 21000\n}\n$ uv run ask.py /quote X-User:C01\n200 OK\n{\n  \"fee\": 21000\n}\n$ uv run ask.py /quote X-User:C01\n429 Too Many Requests\nretry-after: 60\n{\n  \"detail\": \"slowly, please\"\n}\n$ uv run ask.py /quote X-User:C02\n200 OK\n{\n  \"fee\": 21000\n}",
+   "$ uv run ask.py /quote X-User:C01\n200 OK\n{\n  \"fee\": 21000\n}\n$ uv run ask.py /quote X-User:C01\n200 OK\n{\n  \"fee\": 21000\n}\n$ uv run ask.py /quote X-User:C01\n200 OK\n{\n  \"fee\": 21000\n}\n$ uv run ask.py /quote X-User:C01\n429 Too Many Requests\nretry-after: 60\n{\n  \"detail\": \"slowly, please\"\n}\n$ uv run ask.py /quote X-User:C02\n200 OK\n{\n  \"fee\": 21000\n}"
+  ]
+ },
+ "3-4-test": {
+  "bam": "400b187956e5cd",
+  "ra": [
+   "$ uv run pytest -q\n..                                                                       [100%]\n2 passed in …s",
+   "$ uv run pytest -q\n..                                                                       [100%]\n2 passed in …s"
+  ]
+ },
+ "3-4-ca-doi": {
+  "bam": "2d9c50b0aeffe9",
+  "ra": [
+   "$ uv run a_day.py\nthe archive opens\ndelivered, read at desk 1\nreturned, read at desk 2\nthe archive closes\ndelivered, read at desk 1 of the small archive",
+   "$ uv run a_day.py\nthe archive opens\ndelivered, read at desk 1\nreturned, read at desk 2\nthe archive closes\ndelivered, read at desk 1 of the small archive"
+  ]
+ },
+ "3-4-dong-nguoi": {
+  "bam": "170a24d057267b",
+  "ra": [
+   "$ uv run crowd.py\n/crowded  {200: 2, 503: 6}\n/in-line  {200: 8}",
+   "$ uv run crowd.py\n/crowded  {200: 2, 503: 6}\n/in-line  {200: 8}"
+  ]
+ },
+ "3-4-lab": {
+  "bam": "f14103729b407a",
+  "ra": [
+   "$ uv run try_post.py\n2026-12-24 /parcels C01 200 {'left': 1}\n2026-12-24 /parcels C01 200 {'left': 0}\n2026-12-24 /parcels C01 429 {'detail': 'enough for today'}\n2026-12-24 /labels C01 200 {'left': 0}\n2026-12-24 /labels C01 429 {'detail': 'enough for today'}\n2026-12-24 /parcels C02 200 {'left': 1}\n2026-12-24 /parcels  422 who?\n2026-12-25 /parcels C01 200 {'left': 1}\nkept in memory: {'C01': 1}",
+   "$ uv run try_post.py\n2026-12-24 /parcels C01 200 {'left': 1}\n2026-12-24 /parcels C01 200 {'left': 0}\n2026-12-24 /parcels C01 429 {'detail': 'enough for today'}\n2026-12-24 /labels C01 200 {'left': 0}\n2026-12-24 /labels C01 429 {'detail': 'enough for today'}\n2026-12-24 /parcels C02 200 {'left': 1}\n2026-12-24 /parcels  422 who?\n2026-12-25 /parcels C01 200 {'left': 1}\nkept in memory: {'C01': 1}"
+  ]
+ },
+ "3-5-cham": {
+  "bam": "8db18d782346f4",
+  "ra": [
+   "$ uv run check_lab3.py\n  5  health needs nobody and no desk\n  5  /v1/me for everybody\n  5  401 without a tag, with a wrong one, before all else\n  5  the card\n  5  everybody sees his own parcels, nothing betrays the others\n  5  403 for the wrong role, before the form is read\n  5  lost: status, event, time, name\n  5  a round of deliveries\n  5  forms that make no sense\n  5  all or nothing\n  5  one commit, and only when something was done\n  5  the stamp is missing, the pencil breaks\n  5  no desk free: 503; a crowd at two desks\n65 of 65 points",
+   "$ uv run check_lab3.py\n  5  health needs nobody and no desk\n  5  /v1/me for everybody\n  5  401 without a tag, with a wrong one, before all else\n  5  the card\n  5  everybody sees his own parcels, nothing betrays the others\n  5  403 for the wrong role, before the form is read\n  5  lost: status, event, time, name\n  5  a round of deliveries\n  5  forms that make no sense\n  5  all or nothing\n  5  one commit, and only when something was done\n  5  the stamp is missing, the pencil breaks\n  5  no desk free: 503; a crowd at two desks\n65 of 65 points"
+  ]
  }
 }

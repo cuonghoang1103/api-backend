@@ -79,6 +79,26 @@ const CAU_ANH: readonly CauNoi[] = [
   c('ranh-23', 'ranh', "Let's play! Find something blue and say its name.", 'Chơi nào! Tìm một thứ màu xanh dương rồi gọi tên nó.', 'vui'),
   c('ranh-24', 'ranh', "I'm a little robot, and I love to listen.", 'Mình là robot nhỏ, và mình rất thích lắng nghe.', 'nghe'),
   c('ranh-25', 'ranh', "Choose a door. I'll go with you!", 'Chọn một cánh cửa đi. Mình đi cùng bạn!', 'vay'),
+  // Gặp lại ở tiệm, và mỗi câu dạy một từ hay một mẹo nhỏ (25/12/2026).
+  c('lai-1', 'lai', 'Oh, you came back!', 'Ơ, bạn quay lại rồi!', 'vay'),
+  c('lai-2', 'lai', 'Welcome back to the English shop!', 'Mừng bạn quay lại tiệm tiếng Anh!', 'vay'),
+  c('lai-3', 'lai', 'English again? Yay!', 'Lại tiếng Anh à? Thích quá!', 'vay'),
+  c('lai-4', 'lai', 'I saved this spot for you.', 'Mình giữ chỗ này cho bạn đó.', 'vay'),
+  c('lai-5', 'lai', 'You and me, one more time!', 'Mình với bạn, thêm lần nữa nào!', 'vay'),
+  c('lai-6', 'lai', 'Hello again, my friend!', 'Chào lại nhé, bạn của mình!', 'vay'),
+  c('ranh-26', 'ranh', 'Hello, hi, hey. They all say the same thing!', 'Hello, hi, hey. Đều là lời chào cả!', 'nghe'),
+  c('ranh-27', 'ranh', 'Cute means lovely. Like me!', 'Cute là dễ thương. Giống mình đấy!', 'nghe'),
+  c('ranh-28', 'ranh', 'Say thank you, and people smile.', 'Nói thank you là ai cũng cười.', 'nghe'),
+  c('ranh-30', 'ranh', 'Water. Say it with me: water!', 'Water là nước. Đọc cùng mình: water!', 'nghe'),
+  c('ranh-31', 'ranh', 'Good job means you did well.', 'Good job nghĩa là bạn làm tốt lắm.', 'nghe'),
+  c('ranh-32', 'ranh', 'I love songs. Sing one line every day.', 'Mình mê bài hát. Mỗi ngày hát một câu nhé.', 'nghe'),
+  c('ranh-33', 'ranh', 'Read the sign on a door. That is English, too!', 'Đọc biển trên cửa đi. Đó cũng là tiếng Anh!', 'nghe'),
+  c('ranh-34', 'ranh', "Happy, happier, happiest. That's you today!", 'Vui, vui hơn, vui nhất. Là bạn hôm nay đó!', 'nghe'),
+  c('ranh-35', 'ranh', 'See you soon means we meet again.', 'See you soon nghĩa là mình sẽ sớm gặp lại.', 'nghe'),
+  c('ranh-36', 'ranh', 'Count your steps in English. Ready?', 'Đếm bước chân bằng tiếng Anh nhé. Sẵn sàng chưa?', 'nghe'),
+  c('ranh-37', 'ranh', 'Point at a cup and say: cup!', 'Chỉ vào cái cốc và nói: cup!', 'nghe'),
+  c('ranh-38', 'ranh', 'Little by little means step by step.', 'Little by little nghĩa là từng chút một.', 'nghe'),
+  c('ranh-39', 'ranh', 'Ask me why. Why is a great word!', 'Hỏi mình tại sao đi. Why là một từ rất hay!', 'nghe'),
 ];
 /** Câu chào lúc vừa vào khoá tiếng Anh dùng lại các câu đã thu ở trên. */
 const CHAO_ANH = ['quaylai-1', 'tiep-1', 'moi-3', 'bam-2', 'bam-8'];

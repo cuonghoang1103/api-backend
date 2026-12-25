@@ -80,5 +80,6 @@ export default {
     'py-12-4-lich-chay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/12-du-an-cuoi/12-04-lich-chay-669c0882.mp4' }, defaultVideoTrack: 'VI' },
     'py-12-5-van-hanh-ban-giao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/12-du-an-cuoi/12-05-van-hanh-23f8d834.mp4' }, defaultVideoTrack: 'VI' },
     'py-12-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/12-du-an-cuoi/12-06-lab-cuoi-14024313.mp4' }, defaultVideoTrack: 'VI' },
+    'py-2-1-ham': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/python/02-ham-module-package/02-01-ham-9be54b3b.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

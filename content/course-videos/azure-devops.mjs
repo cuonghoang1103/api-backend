@@ -57,7 +57,7 @@ export default {
     'azd-2-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-05-lab-khoa-cua-labflow-moc-du-an-2-95920760.mp4' }, defaultVideoTrack: 'VI'},
     'azd-3-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-tren-azure/03-05-lab-ve-mang-labflow-moc-du-an-3-e4bdcd45.mp4' }, defaultVideoTrack: 'VI'},
     'azd-4-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/04-chay-ung-dung/04-06-lab-4-moc-du-an-4-fb927ccf.mp4' }, defaultVideoTrack: 'VI'},
-    'azd-5-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/05-container-acr-aks/05-04-lab-5-kiem-ke-hoach-acr-aks-22225010.mp4' }, defaultVideoTrack: 'VI'},
+    'azd-5-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/05-container-acr-aks/05-04-lab-5-kiem-ke-hoach-acr-aks-f8def574.mp4' }, defaultVideoTrack: 'VI'},
     'azd-8-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-boards-repos-truy-vet/08-05-lab-soat-bang-viec-chinh-sach-truy-vet-ba56175e.mp4' }, defaultVideoTrack: 'VI'},
     'azd-10-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/10-iac-tren-azure/10-04-lab-soat-xoa-dung-lai-iac-d8809adc.mp4' }, defaultVideoTrack: 'VI'},
     'azd-11-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/11-chung-chi-phong-van-ho-so/11-04-lab-soat-ho-so-resource-group-83e6807d.mp4' }, defaultVideoTrack: 'VI'},

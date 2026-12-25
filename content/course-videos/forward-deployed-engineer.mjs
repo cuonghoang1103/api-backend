@@ -89,5 +89,13 @@ export default {
     'fde-11-4-bao-gia-chay-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/11-bao-mat-luat-gia/11-04-bao-gia-b8e92056.mp4' }, defaultVideoTrack: 'VI' },
     'fde-9-4-tieng-anh-tai-cho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/09-lam-viec-voi-nguoi/09-04-tieng-anh-544ce849.mp4' }, defaultVideoTrack: 'VI' },
     'fde-8-7-runbook': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/08-devops-o-cho-khach/08-07-runbook-18c0a690.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-0-1-vai-tro': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/00-nghe-fde/00-03-vai-tro-7a4e26d8.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-6-1-muc-tu-chu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/06-agent-co-kiem-soat/06-01-muc-tu-chu-85c312f3.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-12-1-vong-phong-van': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/12-xin-viec-khach-that/12-01-vong-phong-van-9a093d76.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-12-2-case-phan-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/12-xin-viec-khach-that/12-02-phan-ra-aea08954.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-12-3-take-home': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/12-xin-viec-khach-that/12-03-take-home-f4c94ffa.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-12-4-dong-vai-khach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/12-xin-viec-khach-that/12-04-dong-vai-3de5602f.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-12-5-sau-cau-chuyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/12-xin-viec-khach-that/12-05-sau-chuyen-eadf8c7d.mp4' }, defaultVideoTrack: 'VI' },
+    'fde-12-6-khach-that': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/forward-deployed-engineer/12-xin-viec-khach-that/12-06-khach-that-72df9f36.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -3822,7 +3822,7 @@
         {"t":1717.95,"vi":"Hẹn gặp bạn ở bài 10.6: Lab 10, phân tích năm script vận hành trông có vẻ ổn nhưng ẩn chứa nhiều bẫy."}
       ]
     },
-    "jgc-11-1-cau-hoi-jenkins": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-01-cau-hoi-jenkins-35a59061.mp4","durationSec":1992.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0e9a319c5d0c1707","etag":"082c9490d3b472a37bcc80883e8fd648","kichThuoc":400485345,"giay":1998,"goc":1798000031000,"noiDung":"65d32f442668f31a"},
+    "jgc-11-1-cau-hoi-jenkins": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-01-cau-hoi-jenkins-0c1f6274.mp4","durationSec":1992.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0e9a319c5d0c1707","etag":"3688149d5e404bc01a89dd054643648f","kichThuoc":392364952,"giay":1998,"goc":1798173226000,"noiDung":"19f53356ddfe0d12"},
       "parts": [
         {"t":0,"den":83.39,"ten":"Ôn chương trước · hôm nay · Bài này mang về gì"},
         {"t":83.39,"den":222.89,"ten":"Người phỏng vấn đang đo cái gì"},
@@ -4098,7 +4098,7 @@
         {"t":1980.74,"vi":"Hẹn gặp bạn ở bài 11.2: Câu hỏi phỏng vấn GitLab CI, tiếp nối sang bài 11.3 về cách trình bày dự án trong hai phút."}
       ]
     },
-    "jgc-11-2-cau-hoi-gitlab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-02-cau-hoi-gitlab-871d32b7.mp4","durationSec":1676.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d8ad5845c2454125","etag":"6aa5ac9a3621546a321654e5ec8003bd","kichThuoc":316477445,"giay":1682,"goc":1797997390000,"noiDung":"c65c20d72585b264"},
+    "jgc-11-2-cau-hoi-gitlab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-02-cau-hoi-gitlab-491b02b7.mp4","durationSec":1676.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d8ad5845c2454125","etag":"fbb1fee8baf161e6cf18db252dad24b2","kichThuoc":316262936,"giay":1682,"goc":1798166981230,"noiDung":"fa03b48abe42a27d"},
       "parts": [
         {"t":0,"den":81.75,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":81.75,"den":167.62,"ten":"Năm câu hỏi đi theo đời một job"},
@@ -4351,7 +4351,7 @@
         {"t":1668.16,"vi":"Hẹn gặp ở bài 11.3: kể câu chuyện pipeline của bạn thật gọn trong hai phút phỏng vấn."}
       ]
     },
-    "jgc-11-3-cau-chuyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-03-cau-chuyen-15b0af64.mp4","durationSec":1960.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3ab8e79d51a34b02","etag":"a07ed066c1ecc076ea247b19451d7aff","kichThuoc":404156096,"giay":1966,"goc":1797997333000,"noiDung":"91c07a8619850470"},
+    "jgc-11-3-cau-chuyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/11-phong-van/11-03-cau-chuyen-07bf16e0.mp4","durationSec":1960.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3ab8e79d51a34b02","etag":"33f7c37929693a85a8ffffd4f7525d21","kichThuoc":403795924,"giay":1966,"goc":1798164597000,"noiDung":"d8c264faa1e2635b"},
       "parts": [
         {"t":0,"den":146.62,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":146.62,"den":254.11,"ten":"Một ứng dụng, ba lớp vỏ, một bộ script"},
@@ -5350,7 +5350,7 @@
         {"t":1672.1,"vi":"Bài sau, bài 12.3: nghiệm thu hoàn chỉnh, cố tình làm hỏng, đo thời gian và viết tài liệu bàn giao."}
       ]
     },
-    "jgc-12-3-nghiem-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-03-nghiem-thu-6ad72cc6.mp4","durationSec":1755.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5f220f60c3366a2a","etag":"a63f6c8cf8926628f06499acddd93617","kichThuoc":386889373,"giay":1761,"goc":1798003330000,"noiDung":"f139c37a159a6498"},
+    "jgc-12-3-nghiem-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/12-du-an-cuoi-khoa/12-03-nghiem-thu-02aa68e4.mp4","durationSec":1755.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5f220f60c3366a2a","etag":"af8094e1ec7586136c3b549d22eff2e2","kichThuoc":386714345,"giay":1761,"goc":1798174481000,"noiDung":"50fb9b736d2ab2dc"},
       "parts": [
         {"t":0,"den":104.1,"ten":"Ôn bài trước · hôm nay · Chiều nay bàn giao · diễn tập cháy"},
         {"t":104.1,"den":200.5,"ten":"Sáu tiêu chuẩn nghiệm thu · Dựng thư mục làm việc"},
@@ -10101,7 +10101,7 @@
         {"t":1977.71,"vi":"Hẹn gặp bạn ở bài 5.4: thông báo và giao diện Jenkins."}
       ]
     },
-    "jgc-5-4-thong-bao-giao-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-04-thong-bao-giao-dien-73c9f54f.mp4","durationSec":1898.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b82add08bc4a296","etag":"7d47b214a0f8d6ff3035cfe41952bafb","kichThuoc":373985949,"giay":1904,"goc":1798028581000,"noiDung":"8ace772cb862ae38"},
+    "jgc-5-4-thong-bao-giao-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-04-thong-bao-giao-dien-7ac01456.mp4","durationSec":1898.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b82add08bc4a296","etag":"03e3b25e3cd4083ba4cefe3b53a0900e","kichThuoc":374615093,"giay":1904,"goc":1798177325000,"noiDung":"102d35b5cfb76543"},
       "parts": [
         {"t":0,"den":117.75,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":117.75,"den":195.88,"ten":"changed, fixed, regression so với cái gì"},
@@ -10373,7 +10373,7 @@
         {"t":1887.23,"vi":"Hẹn gặp bạn ở bài 5.5: xác thực và phân quyền trong Jenkins với matrix security, folder-based auth và RBAC."}
       ]
     },
-    "jgc-5-5-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-05-quyen-477ac3a1.mp4","durationSec":1625.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"09f556c99659a9de","etag":"cc23e8acccbc396c1f608881483434e6","kichThuoc":345442605,"giay":1630,"goc":1798025076000,"noiDung":"f8eb38d7b72fe726"},
+    "jgc-5-5-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-05-quyen-a94a55ec.mp4","durationSec":1625.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"09f556c99659a9de","etag":"eded3531af8a1145853c3b8c8d6b0da5","kichThuoc":346762543,"giay":1630,"goc":1798169459431,"noiDung":"d56717edef65d4cb"},
       "parts": [
         {"t":0,"den":93.24,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":93.24,"den":212.43,"ten":"Hai ổ khoá: security realm và authorization strategy"},

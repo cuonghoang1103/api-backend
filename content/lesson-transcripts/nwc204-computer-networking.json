@@ -11363,7 +11363,7 @@
         {"t":1777.47,"vi":"Bài sau, 6.3: Lab 1.4, Wireshark, MAC của thiết bị, và bảng MAC của switch."}
       ]
     },
-    "nwc204-6-3-lab-1-4-wireshark-va-bang-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/07-chuyen-mach-ethernet/07-03-lab-1-4-wireshark-va-bang-mac-7e947cb2.mp4","durationSec":1543.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"aa095c12138213ed","etag":"0ad35e1047bff6683a5745eeebeec91e","kichThuoc":157544188,"giay":1549,"goc":1796288561534,"noiDung":"df541bc24d04042a"},
+    "nwc204-6-3-lab-1-4-wireshark-va-bang-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/07-chuyen-mach-ethernet/07-03-lab-1-4-wireshark-va-bang-mac-7a3b5d8f.mp4","durationSec":1543.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"aa095c12138213ed","etag":"185c4cdcd4ab2c4258e46d3636b1d3e8","kichThuoc":131287612,"giay":1549,"goc":1798190131023,"noiDung":"06bce7c47d30f9cd"},
       "parts": [
         {"t":0,"den":184.03,"ten":"Mở đầu · bài này học gì"},
         {"t":184.03,"den":362.13,"ten":"Bài lab thành công khi cả ba góc…"},

@@ -65,20 +65,20 @@ export default {
           ),
           options: [
             B(
-              'None of them — a clone downloads the current files and asks the server for anything older',
-              'Không lệnh nào — clone chỉ tải các file hiện tại và phải hỏi máy chủ mỗi khi cần thứ cũ hơn',
+              'None of them — a clone downloads only the working files and contacts the server for any older history',
+              'Không lệnh nào — clone chỉ tải các file làm việc hiện tại và phải hỏi máy chủ mỗi khi cần lịch sử cũ',
             ),
             B(
-              'Only <code>git status</code> and <code>git diff</code>, because those look at your disk; history needs the server',
-              'Chỉ <code>git status</code> và <code>git diff</code>, vì hai lệnh đó nhìn vào đĩa; còn lịch sử thì cần máy chủ',
+              'Only <code>git status</code> and <code>git diff</code>, because they inspect local disk while history and tags stay on the server',
+              'Chỉ <code>git status</code> và <code>git diff</code>, vì chúng kiểm tra đĩa cục bộ còn lịch sử và tag nằm ở máy chủ',
             ),
             B(
-              '<code>git log</code>, <code>git diff v1.0.0 v2.0.0</code>, <code>git branch</code>, <code>git commit</code> — a clone contains every version of every file plus all branches and tags',
-              '<code>git log</code>, <code>git diff v1.0.0 v2.0.0</code>, <code>git branch</code>, <code>git commit</code> — một bản clone chứa mọi phiên bản của mọi file, kèm tất cả nhánh và tag',
+              '<code>git log</code>, <code>git diff v1.0.0 v2.0.0</code>, <code>git branch</code>, and <code>git commit</code> — the full history is local',
+              '<code>git log</code>, <code>git diff v1.0.0 v2.0.0</code>, <code>git branch</code> và <code>git commit</code> — toàn bộ lịch sử nằm cục bộ',
             ),
             B(
-              'Everything except <code>git commit</code>, which has to reserve the new revision number on the server first',
-              'Mọi thứ trừ <code>git commit</code>, vì lệnh này phải xin số hiệu bản sửa đổi mới từ máy chủ trước',
+              'Everything except <code>git commit</code>, which has to contact the server to reserve the next revision number',
+              'Mọi thứ trừ <code>git commit</code>, vì lệnh này phải hỏi máy chủ để cấp số hiệu bản sửa đổi tiếp theo',
             ),
           ],
           correct: 2,
@@ -95,20 +95,20 @@ export default {
           ),
           options: [
             B(
-              'Nothing technically — it is only slower than a proper remote, because Dropbox re-uploads the whole folder',
-              'Về kỹ thuật thì không sao — chỉ chậm hơn một remote đúng nghĩa, vì Dropbox tải lại cả thư mục',
+              'Nothing technically — it only runs slower than a Git remote because Dropbox re-uploads changed files',
+              'Về kỹ thuật thì không sao — chỉ chậm hơn remote Git bình thường vì Dropbox phải tải lại file thay đổi',
             ),
             B(
-              'Dropbox and Git both write into <code>.git/</code> without knowing those files must change together, so you get a corrupted index or a half-written packfile on a schedule nobody can reproduce',
-              'Dropbox và Git cùng ghi vào <code>.git/</code> mà không biết những file đó phải đổi cùng nhau, nên bạn nhận được index hỏng hoặc packfile viết dở, theo một lịch không ai tái hiện nổi',
+              'Dropbox syncs <code>.git/</code> files piecemeal while Git writes them as a set, causing corrupt indexes or packfiles',
+              'Dropbox đồng bộ rời rạc các file trong <code>.git/</code> khi Git ghi theo bộ, gây hỏng index hoặc packfile',
             ),
             B(
-              'Git refuses to initialise a repository inside a synced folder and prints <code>fatal: unsafe repository</code>',
-              'Git từ chối khởi tạo kho mã trong một thư mục được đồng bộ và in ra <code>fatal: unsafe repository</code>',
+              'Git detects the cloud-sync directory during <code>git init</code> and refuses to run with <code>fatal: unsafe repository</code>',
+              'Git phát hiện thư mục đồng bộ đám mây khi chạy <code>git init</code> và từ chối chạy với lỗi <code>fatal: unsafe repository</code>',
             ),
             B(
-              'Merge conflicts become impossible to resolve, because Dropbox strips the conflict markers when it syncs the file',
-              'Xung đột merge trở nên không thể giải quyết, vì Dropbox gỡ mất các dấu xung đột khi nó đồng bộ file',
+              'Merge conflicts become unresolvable because Dropbox strips conflict markers whenever it finishes syncing a file',
+              'Xung đột merge không thể giải quyết vì Dropbox tự gỡ mất các dấu xung đột mỗi khi nó đồng bộ xong file',
             ),
           ],
           correct: 1,
@@ -196,20 +196,20 @@ export default {
           ),
           options: [
             B(
-              'Nothing — the file is ignored now, so Git stops reporting it',
-              'Không gì cả — file đã bị bỏ qua rồi, nên Git thôi báo về nó',
+              'Nothing — adding <code>.env</code> to <code>.gitignore</code> makes Git stop reporting any future edits to it',
+              'Không gì cả — thêm <code>.env</code> vào <code>.gitignore</code> khiến Git ngừng báo mọi lần sửa về sau',
             ),
             B(
-              '<code>!! .env</code>, the status code Git uses for a tracked file that has become ignored',
-              '<code>!! .env</code>, mã trạng thái Git dùng cho một file đang được theo dõi mà chuyển thành bị bỏ qua',
+              '<code>!! .env</code> — the status code Git shows for a tracked file that now matches an ignore rule',
+              '<code>!! .env</code> — mã trạng thái Git dùng cho một file đang được theo dõi nhưng mới khớp luật bỏ qua',
             ),
             B(
-              '<code> M .env</code> — <code>.gitignore</code> only decides whether <b>untracked</b> files are offered to you; a file already in the index stays tracked',
-              '<code> M .env</code> — <code>.gitignore</code> chỉ quyết định các file <b>chưa được theo dõi</b> có được gợi ý hay không; file đã nằm trong index thì vẫn được theo dõi tiếp',
+              '<code> M .env</code> — <code>.gitignore</code> only applies to untracked files, so <code>.env</code> stays tracked',
+              '<code> M .env</code> — <code>.gitignore</code> chỉ áp dụng cho file chưa theo dõi, nên <code>.env</code> vẫn được theo dõi',
             ),
             B(
-              '<code>?? .env</code> — adding the rule untracks the file automatically at the next commit',
-              '<code>?? .env</code> — thêm luật vào là file tự động thôi được theo dõi ở commit kế tiếp',
+              '<code>?? .env</code> — committing the <code>.gitignore</code> rule automatically untracks the file on disk',
+              '<code>?? .env</code> — commit luật trong <code>.gitignore</code> sẽ tự động ngừng theo dõi file trên đĩa',
             ),
           ],
           correct: 2,
@@ -274,37 +274,37 @@ export default {
           ),
           options: [
             B(
-              'It fails: <code>fatal: ambiguous argument &#x27;HEAD^2&#x27;: unknown revision or path not in the working tree.</code> — <code>^2</code> selects the <em>second parent</em>, which only a merge commit has',
-              'Nó thất bại: <code>fatal: ambiguous argument &#x27;HEAD^2&#x27;: unknown revision or path not in the working tree.</code> — <code>^2</code> chọn <em>commit cha thứ hai</em>, thứ mà chỉ commit merge mới có',
+              'It fails with an unknown revision error — <code>^2</code> asks for a second parent, which only merge commits have',
+              'Lệnh báo lỗi không nhận diện được revision — <code>^2</code> chọn cha thứ hai, vốn chỉ có ở commit merge',
             ),
             B(
-              'It shows the grandparent, exactly like <code>HEAD~2</code> — <code>^</code> and <code>~</code> are two spellings of the same thing',
-              'Nó hiện commit ông, y hệt <code>HEAD~2</code> — <code>^</code> và <code>~</code> là hai cách viết của cùng một thứ',
+              'It shows the grandparent commit, identical to <code>HEAD~2</code>, because <code>^</code> and <code>~</code> are interchangeable',
+              'Nó hiện commit ông giống hệt <code>HEAD~2</code>, vì <code>^</code> và <code>~</code> chỉ là hai cách viết cho cùng một phép lùi',
             ),
             B(
-              'It shows the current commit twice, because <code>^2</code> is read as "apply <code>^</code> zero times, then take entry 2"',
-              'Nó hiện commit hiện tại hai lần, vì <code>^2</code> được hiểu là "áp dụng <code>^</code> không lần nào, rồi lấy mục số 2"',
+              'It prints the current commit twice because <code>^2</code> applies <code>^</code> zero times and repeats entry two',
+              'Nó in commit hiện tại hai lần vì <code>^2</code> được hiểu là áp dụng <code>^</code> không lần rồi lặp lại mục thứ hai',
             ),
             B(
-              'It shows the second-most-recent commit on the branch, i.e. the same as <code>HEAD~1</code>',
-              'Nó hiện commit mới thứ nhì trên nhánh, tức là giống <code>HEAD~1</code>',
+              'It shows the commit right before <code>HEAD</code> on the branch, matching <code>HEAD~1</code> on any linear history',
+              'Nó hiện commit đứng ngay trước <code>HEAD</code> trên nhánh, khớp với <code>HEAD~1</code> trên mọi lịch sử thẳng',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Verified by running it — that is the exact message git 2.51.1 printed. Lesson 1.2 draws the line clearly: <code>~</code> means <b>walk back N generations</b>, always following the first parent, so <code>HEAD~2</code> is the grandparent; <code>^</code> means <b>choose which parent</b>, so <code>HEAD^1</code> is the first parent (identical to <code>HEAD~1</code>) and <code>HEAD^2</code> is the second — the branch that was merged in. An ordinary commit has one parent, so there is no second one to name and Git errors out. The course calls the mix-up "harmless with <code>show</code> and expensive with <code>reset</code>", which is exactly right: on a merge commit, <code>reset --hard HEAD^2</code> throws you onto the wrong side of the merge.',
-            'Đã chạy thật — đó đúng là thông báo git 2.51.1 in ra. Bài 1.2 vạch ranh giới rất rõ: <code>~</code> nghĩa là <b>lùi N thế hệ</b>, luôn đi theo commit cha thứ nhất, nên <code>HEAD~2</code> là commit ông; <code>^</code> nghĩa là <b>chọn commit cha nào</b>, nên <code>HEAD^1</code> là cha thứ nhất (y hệt <code>HEAD~1</code>) còn <code>HEAD^2</code> là cha thứ hai — nhánh đã được merge vào. Một commit thường chỉ có một cha, nên không có cha thứ hai để gọi tên và Git báo lỗi. Giáo trình gọi vụ nhầm này là "vô hại với <code>show</code> và đắt đỏ với <code>reset</code>", và đúng thế: trên một commit merge, <code>reset --hard HEAD^2</code> ném bạn sang đúng phía sai của phép merge.',
+            'Verified by running it — git 2.51.1 prints <code>fatal: ambiguous argument &#x27;HEAD^2&#x27;: unknown revision or path not in the working tree.</code> Lesson 1.2 draws the line clearly: <code>~</code> means <b>walk back N generations</b>, always following the first parent, so <code>HEAD~2</code> is the grandparent; <code>^</code> means <b>choose which parent</b>, so <code>HEAD^1</code> is the first parent (identical to <code>HEAD~1</code>) and <code>HEAD^2</code> is the second — the branch that was merged in. An ordinary commit has one parent, so there is no second one to name and Git errors out. The course calls the mix-up "harmless with <code>show</code> and expensive with <code>reset</code>", which is exactly right: on a merge commit, <code>reset --hard HEAD^2</code> throws you onto the wrong side of the merge.',
+            'Đã chạy thật — git 2.51.1 in ra <code>fatal: ambiguous argument &#x27;HEAD^2&#x27;: unknown revision or path not in the working tree.</code> Bài 1.2 vạch ranh giới rất rõ: <code>~</code> nghĩa là <b>lùi N thế hệ</b>, luôn đi theo commit cha thứ nhất, nên <code>HEAD~2</code> là commit ông; <code>^</code> nghĩa là <b>chọn commit cha nào</b>, nên <code>HEAD^1</code> là cha thứ nhất (y hệt <code>HEAD~1</code>) còn <code>HEAD^2</code> là cha thứ hai — nhánh đã được merge vào. Một commit thường chỉ có một cha, nên không có cha thứ hai để gọi tên và Git báo lỗi. Giáo trình gọi vụ nhầm này là "vô hại với <code>show</code> và đắt đỏ với <code>reset</code>", và đúng thế: trên một commit merge, <code>reset --hard HEAD^2</code> ném bạn sang đúng phía sai của phép merge.',
           ),
         }),
 
         // ── Chương 2 — Đọc lịch sử ──────────────────────────────────────
         mcq({
           prompt: B(
-            'A file went through five commits: C1 adds <code>alpha()</code>; C2 adds <code>calcTax()</code>; C3 edits the body of <code>calcTax()</code>; C4 removes <code>calcTax()</code>; C5 adds <code>beta()</code>. How many commits does each of the two searches list?' + code(
+            'A file went through five commits: C1 adds <code>alpha()</code>; C2 adds <code>calcTax()</code>; C3 edits the line defining <code>calcTax()</code>; C4 removes <code>calcTax()</code>; C5 adds <code>beta()</code>. How many commits does each of the two searches list?' + code(
               'git log -S"calcTax" --oneline\n' +
               'git log -G"calcTax" --oneline',
             ),
-            'Một file đi qua năm commit: C1 thêm <code>alpha()</code>; C2 thêm <code>calcTax()</code>; C3 sửa thân hàm <code>calcTax()</code>; C4 xoá <code>calcTax()</code>; C5 thêm <code>beta()</code>. Mỗi phép tìm sau liệt kê bao nhiêu commit?' + code(
+            'Một file đi qua năm commit: C1 thêm <code>alpha()</code>; C2 thêm <code>calcTax()</code>; C3 sửa chính dòng khai báo <code>calcTax()</code>; C4 xoá <code>calcTax()</code>; C5 thêm <code>beta()</code>. Mỗi phép tìm sau liệt kê bao nhiêu commit?' + code(
               'git log -S"calcTax" --oneline\n' +
               'git log -G"calcTax" --oneline',
             ),
@@ -317,8 +317,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Verified by building exactly that history and running both commands. <b><code>-S</code> is the pickaxe</b>: it reports only commits where the <em>number of occurrences</em> of the string changed — so it finds the commit that introduced <code>calcTax</code> and the commit that deleted it, and stays silent about C3, which merely edited the body while leaving one occurrence on each side. <b><code>-G</code> is looser</b>: it reports every commit whose diff contains a line matching the pattern, so it also catches C3. That difference is the whole reason both exist. Lesson 2.3 recommends <code>-S</code> for the question "when did this appear or vanish?", which is the archaeology question you usually have; reach for <code>-G</code> when you also want the edits in between.',
-            'Đã chạy thật: dựng đúng lịch sử đó rồi chạy cả hai lệnh. <b><code>-S</code> là cái cuốc chim</b>: nó chỉ báo những commit làm <em>số lần xuất hiện</em> của chuỗi thay đổi — nên nó tìm ra commit khai sinh <code>calcTax</code> và commit xoá nó, và im lặng với C3, cái chỉ sửa thân hàm mà hai bên vẫn còn đúng một lần xuất hiện. <b><code>-G</code> lỏng hơn</b>: nó báo mọi commit có dòng nào trong diff khớp mẫu, nên bắt luôn C3. Khác biệt đó chính là lý do cả hai cùng tồn tại. Bài 2.3 khuyên dùng <code>-S</code> cho câu hỏi "thứ này xuất hiện hay biến mất lúc nào?", vốn là câu hỏi khảo cổ bạn hay gặp; dùng <code>-G</code> khi muốn thấy cả những lần sửa ở giữa.',
+            'Verified by building exactly that history and running both commands. <b><code>-S</code> is the pickaxe</b>: it reports only commits where the <em>number of occurrences</em> of the string changed — so it finds C2 (added) and C4 (removed), and stays silent about C3, which edited the line containing <code>calcTax()</code> while leaving one occurrence on each side. <b><code>-G</code> is looser</b>: it reports every commit whose diff has an added or removed line matching the pattern, so it also catches C3 (note that if C3 only changed another line inside a multi-line body without touching <code>calcTax</code>, <code>-G</code> would skip C3 too). Lesson 2.3 recommends <code>-S</code> for "when did this appear or vanish?", and <code>-G</code> when you also want edits to lines matching the pattern.',
+            'Đã chạy thật: dựng đúng lịch sử đó rồi chạy cả hai lệnh. <b><code>-S</code> là cái cuốc chim</b>: nó chỉ báo những commit làm <em>số lần xuất hiện</em> của chuỗi thay đổi — nên nó tìm ra C2 (thêm) và C4 (xoá), và im lặng với C3, commit sửa chính dòng chứa <code>calcTax()</code> nhưng hai bên vẫn còn đúng một lần xuất hiện. <b><code>-G</code> lỏng hơn</b>: nó báo mọi commit có dòng thêm hoặc xoá trong diff khớp mẫu, nên bắt luôn C3 (lưu ý: nếu C3 chỉ sửa một dòng khác trong thân hàm nhiều dòng mà không đụng tới chữ <code>calcTax</code>, thì <code>-G</code> cũng bỏ qua C3). Bài 2.3 khuyên dùng <code>-S</code> cho câu hỏi "thứ này xuất hiện hay biến mất lúc nào?", và dùng <code>-G</code> khi muốn thấy cả những lần sửa trên các dòng khớp mẫu.',
           ),
         }),
 
@@ -413,20 +413,20 @@ export default {
           ),
           options: [
             B(
-              'Because Git only keeps two commits per path; <code>git log --all -- new.txt</code> prints the rest',
-              'Vì Git chỉ giữ hai commit cho mỗi đường dẫn; <code>git log --all -- new.txt</code> in ra phần còn lại',
+              'Git caps path logs at two commits by default; pass <code>git log --all -- new.txt</code> to list earlier ones',
+              'Git mặc định giới hạn log theo đường dẫn ở hai commit; chạy <code>git log --all -- new.txt</code> để xem phần trước',
             ),
             B(
-              'Because <code>git mv</code> broke the link; <code>git log --oneline -- old.txt new.txt</code> is the only way to see all four',
-              'Vì <code>git mv</code> làm đứt liên kết; <code>git log --oneline -- old.txt new.txt</code> là cách duy nhất thấy đủ bốn',
+              '<code>git mv</code> breaks history links; passing both names via <code>git log --oneline -- old.txt new.txt</code> is the only fix',
+              '<code>git mv</code> làm đứt liên kết lịch sử; liệt kê cả hai tên bằng <code>git log --oneline -- old.txt new.txt</code> là cách duy nhất',
             ),
             B(
-              'Because Git stores snapshots and never recorded a rename, so a path filter stops at the name change; <code>git log --oneline --follow -- new.txt</code> infers it and prints all four',
-              'Vì Git lưu ảnh chụp và chưa từng ghi lại một phép đổi tên nào, nên bộ lọc theo đường dẫn dừng lại ở chỗ đổi tên; <code>git log --oneline --follow -- new.txt</code> suy ra được và in đủ bốn',
+              'Git stores snapshots, not renames, so path logs stop there; add <code>--follow</code> to print all four',
+              'Git lưu ảnh chụp chứ không ghi đổi tên nên log dừng ở đó; thêm <code>--follow</code> để in đủ bốn',
             ),
             B(
-              'Because the two commits before the rename are on a different branch; <code>git log --oneline --graph --all</code> shows them',
-              'Vì hai commit trước lúc đổi tên nằm trên một nhánh khác; <code>git log --oneline --graph --all</code> sẽ hiện chúng',
+              'The two commits before the rename stay on an older branch; <code>git log --graph --all</code> shows them',
+              'Hai commit trước lúc đổi tên nằm ở nhánh khác; <code>git log --graph --all</code> sẽ hiện ra',
             ),
           ],
           correct: 2,
@@ -444,20 +444,20 @@ export default {
           ),
           options: [
             B(
-              'Four lines: A, the two feature commits, and a merge commit created to join them',
-              'Bốn dòng: A, hai commit của nhánh feat, và một commit merge được tạo ra để nối chúng lại',
+              'Four lines: A, both feature commits, and a two-parent merge commit created to combine the histories',
+              'Bốn dòng: A, cả hai commit của nhánh feat, và một commit merge hai cha được tạo để gộp hai nhánh',
             ),
             B(
-              'Three lines, straight and with no merge commit — Git printed <code>Fast-forward</code> and simply slid the <code>main</code> pointer to the tip of <code>feat</code>',
-              'Ba dòng, thẳng tắp và không có commit merge — Git in <code>Fast-forward</code> rồi chỉ trượt con trỏ <code>main</code> tới đầu nhánh <code>feat</code>',
+              'Three lines and no merge commit — Git fast-forwards by sliding <code>main</code> to the tip of <code>feat</code>',
+              'Ba dòng, không có commit merge — Git fast-forward bằng cách trượt <code>main</code> tới đầu <code>feat</code>',
             ),
             B(
-              'One line — the two feature commits are squashed into A because they share its tree',
-              'Một dòng — hai commit của nhánh feat bị gộp vào A vì chúng dùng chung tree của A',
+              'One line — the two feature commits are squashed into A because both share the same root tree',
+              'Một dòng — hai commit của nhánh feat bị gộp vào A vì cả hai dùng chung một tree gốc',
             ),
             B(
-              'It refuses with <code>Already up to date.</code> because <code>main</code> is an ancestor of <code>feat</code>',
-              'Nó từ chối với <code>Already up to date.</code> vì <code>main</code> là tổ tiên của <code>feat</code>',
+              'It refuses with <code>Already up to date.</code> because <code>main</code> is already an ancestor of <code>feat</code>',
+              'Lệnh từ chối với <code>Already up to date.</code> vì <code>main</code> vốn đã là tổ tiên của <code>feat</code>',
             ),
           ],
           correct: 1,
@@ -486,20 +486,20 @@ export default {
           ),
           options: [
             B(
-              'Yours — <code>HEAD</code> always means the branch you typed the command on, which is <code>feat</code>',
-              'Của bạn — <code>HEAD</code> luôn nghĩa là nhánh bạn đang gõ lệnh, tức <code>feat</code>',
+              'Yours — <code>HEAD</code> always points to the branch where you ran the command, which is <code>feat</code>',
+              'Của bạn — <code>HEAD</code> luôn trỏ vào nhánh nơi bạn gõ lệnh, tức là nhánh <code>feat</code>',
             ),
             B(
-              'Neither — the top block is always the merge base, i.e. the common ancestor',
-              'Không của ai — khối trên luôn là điểm tách nhánh, tức tổ tiên chung',
+              'Neither — during a conflict, the top block always shows the common ancestor from the merge base',
+              'Không của ai — khi có xung đột, khối trên luôn hiện bản ở tổ tiên chung tại điểm tách nhánh',
             ),
             B(
-              '<code>main</code>’s — during a rebase the labels invert: <code>HEAD</code> is the branch you are replaying <b>onto</b>, and your own commit is the one under the arrows',
-              'Của <code>main</code> — trong lúc rebase các nhãn bị đảo: <code>HEAD</code> là nhánh bạn đang phát lại <b>lên trên</b>, còn commit của chính bạn nằm dưới các mũi tên',
+              '<code>main</code>’s — rebase replays onto <code>main</code>, so <code>HEAD</code> is <code>main</code> and your commit is below',
+              'Của <code>main</code> — rebase phát lại lên <code>main</code>, nên <code>HEAD</code> là <code>main</code> còn commit của bạn ở dưới',
             ),
             B(
-              'Impossible to tell without <code>merge.conflictStyle=zdiff3</code>, which is the only way to label the sides',
-              'Không thể biết nếu chưa bật <code>merge.conflictStyle=zdiff3</code>, vốn là cách duy nhất để dán nhãn hai phía',
+              'Impossible to tell without <code>merge.conflictStyle=zdiff3</code>, which is the only mode that labels sides',
+              'Không thể biết nếu chưa bật <code>merge.conflictStyle=zdiff3</code>, vốn là chế độ duy nhất có nhãn',
             ),
           ],
           correct: 2,
@@ -511,43 +511,43 @@ export default {
 
         mcq({
           prompt: B(
-            '<code>main</code> and <code>feat</code> diverged: <code>main</code> has 1 extra commit, <code>feat</code> has 2. Starting from the same repository, one developer runs <code>git merge feat</code> on <code>main</code>; another runs <code>git rebase main</code> on <code>feat</code>. How many commits does <code>git rev-list --count HEAD</code> report in each case?',
-            '<code>main</code> và <code>feat</code> đã rẽ nhau: <code>main</code> có thêm 1 commit, <code>feat</code> có thêm 2. Xuất phát từ cùng một kho mã, một người chạy <code>git merge feat</code> trên <code>main</code>; người kia chạy <code>git rebase main</code> trên <code>feat</code>. <code>git rev-list --count HEAD</code> báo bao nhiêu commit trong mỗi trường hợp?',
+            'After 2 shared commits, <code>main</code> and <code>feat</code> diverged: <code>main</code> has 1 extra commit, <code>feat</code> has 2. Starting from the same repository, one developer runs <code>git merge feat</code> on <code>main</code>; another runs <code>git rebase main</code> on <code>feat</code>. How many commits does <code>git rev-list --count HEAD</code> report in each case?',
+            'Sau 2 commit chung, <code>main</code> và <code>feat</code> rẽ nhau: <code>main</code> có thêm 1 commit, <code>feat</code> có thêm 2. Xuất phát từ cùng một kho mã, một người chạy <code>git merge feat</code> trên <code>main</code>; người kia chạy <code>git rebase main</code> trên <code>feat</code>. <code>git rev-list --count HEAD</code> báo bao nhiêu commit trong mỗi trường hợp?',
           ),
           options: [
-            B('Merge 5, rebase 5 — both integrate the same work, so the count must match', 'Merge 5, rebase 5 — cả hai gộp cùng một khối việc, nên số phải bằng nhau'),
-            B('Merge 6, rebase 5 — the merge adds a merge commit, the rebase replays the two commits with new hashes and adds nothing', 'Merge 6, rebase 5 — merge thêm một commit merge, còn rebase phát lại hai commit với mã băm mới và không thêm gì'),
-            B('Merge 5, rebase 6 — the rebase keeps the originals and adds copies', 'Merge 5, rebase 6 — rebase giữ lại bản gốc và thêm bản sao'),
-            B('Merge 6, rebase 3 — the rebase discards the commits that came from <code>main</code>', 'Merge 6, rebase 3 — rebase vứt bỏ những commit đến từ <code>main</code>'),
+            B('Merge 5, rebase 5 — both combine the exact same commits, so the reachable count stays identical', 'Merge 5, rebase 5 — cả hai gộp đúng chừng ấy commit, nên số commit đếm được phải bằng nhau'),
+            B('Merge 6, rebase 5 — merge adds a merge commit, while rebase replays the two commits linearly', 'Merge 6, rebase 5 — merge thêm một commit merge, còn rebase phát lại hai commit thẳng hàng'),
+            B('Merge 5, rebase 6 — rebase keeps the original commits on the branch and appends replayed copies', 'Merge 5, rebase 6 — rebase giữ lại các commit gốc trên nhánh rồi nối thêm bản sao đã phát lại'),
+            B('Merge 6, rebase 3 — rebase discards the commits from <code>main</code> and counts only <code>feat</code>', 'Merge 6, rebase 3 — rebase bỏ qua các commit từ <code>main</code> và chỉ giữ lại các commit của <code>feat</code>'),
           ],
           correct: 1,
           explanation: EX(
-            'Verified by running both on identical copies of the same repository: the merge history counted 6, the rebased history counted 5. The merge produced a commit with <b>two parents</b> and left both original lines intact. The rebase produced a straight line — but the two feature commits are <b>not the same commits any more</b>: their hashes changed, because a commit hash covers its parent, so changing the parent changes the child. Option 3 misreads that: the originals still exist in the object database and in the reflog, but the branch no longer points at them, so <code>rev-list</code> from <code>HEAD</code> cannot see them. That hash change is the entire risk profile of rebase, and the reason for the golden rule in 3.4.',
-            'Đã chạy thật trên hai bản sao y hệt của cùng một kho: lịch sử sau merge đếm được 6, lịch sử sau rebase đếm được 5. Phép merge đẻ ra một commit có <b>hai cha</b> và giữ nguyên cả hai đường lịch sử. Phép rebase cho ra một đường thẳng — nhưng hai commit của nhánh feat <b>không còn là hai commit cũ nữa</b>: mã băm của chúng đã đổi, vì mã băm của một commit bao gồm cả mã băm của cha nó, nên đổi cha là đổi con. Phương án 3 hiểu sai chỗ đó: bản gốc vẫn còn trong kho đối tượng và trong reflog, nhưng nhánh không còn trỏ vào chúng nữa, nên <code>rev-list</code> đi từ <code>HEAD</code> không thấy. Chính việc đổi mã băm ấy là toàn bộ mức rủi ro của rebase, và là lý do có luật vàng ở bài 3.4.',
+            'Verified by running both on identical copies of the same repository: starting from 2 shared commits plus 1 on <code>main</code> and 2 on <code>feat</code> (5 total), the merge adds 1 merge commit (6) while the rebase keeps the history linear (5). The merge produced a commit with <b>two parents</b> and left both original lines intact. The rebase produced a straight line — but the two feature commits are <b>not the same commits any more</b>: their hashes changed, because a commit hash covers its parent, so changing the parent changes the child. Option 3 misreads that: the originals still exist in the object database and in the reflog, but the branch no longer points at them, so <code>rev-list</code> from <code>HEAD</code> cannot see them. That hash change is the entire risk profile of rebase, and the reason for the golden rule in 3.4.',
+            'Đã chạy thật trên hai bản sao y hệt của cùng một kho: từ 2 commit chung cộng 1 commit trên <code>main</code> và 2 commit trên <code>feat</code> (tổng 5), phép merge thêm 1 commit merge (6) còn rebase giữ lịch sử thẳng hàng (5). Phép merge đẻ ra một commit có <b>hai cha</b> và giữ nguyên cả hai đường lịch sử. Phép rebase cho ra một đường thẳng — nhưng hai commit của nhánh feat <b>không còn là hai commit cũ nữa</b>: mã băm của chúng đã đổi, vì mã băm của một commit bao gồm cả mã băm của cha nó, nên đổi cha là đổi con. Phương án 3 hiểu sai chỗ đó: bản gốc vẫn còn trong kho đối tượng và trong reflog, nhưng nhánh không còn trỏ vào chúng nữa, nên <code>rev-list</code> đi từ <code>HEAD</code> không thấy. Chính việc đổi mã băm ấy là toàn bộ mức rủi ro của rebase, và là lý do có luật vàng ở bài 3.4.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A branch has four commits: <code>feat: add login</code>, <code>fix typo</code>, <code>fix typo again</code>, on top of a base. You run <code>git rebase -i HEAD~3</code> and mark the last two lines <code>fixup</code> instead of <code>squash</code>. What is the resulting commit message?',
-            'Một nhánh có bốn commit: <code>feat: add login</code>, <code>fix typo</code>, <code>fix typo again</code>, nằm trên một commit nền. Bạn chạy <code>git rebase -i HEAD~3</code> và đánh dấu hai dòng cuối là <code>fixup</code> thay vì <code>squash</code>. Lời nhắn của commit thu được là gì?',
+            'A branch has four commits: a base commit followed by <code>feat: add login</code>, <code>fix typo</code>, and <code>fix typo again</code>. You run <code>git rebase -i HEAD~3</code> and mark the last two lines <code>fixup</code> instead of <code>squash</code>. What is the resulting commit message?',
+            'Một nhánh có bốn commit: một commit nền, tiếp theo là <code>feat: add login</code>, <code>fix typo</code> và <code>fix typo again</code>. Bạn chạy <code>git rebase -i HEAD~3</code> và đánh dấu hai dòng cuối là <code>fixup</code> thay vì <code>squash</code>. Lời nhắn của commit thu được là gì?',
           ),
           options: [
             B(
-              'All three messages concatenated, with <code>fix typo</code> and <code>fix typo again</code> in the body',
-              'Cả ba lời nhắn nối lại, với <code>fix typo</code> và <code>fix typo again</code> nằm trong phần thân',
+              'All three commit messages concatenated, placing <code>fix typo</code> and <code>fix typo again</code> in the body',
+              'Cả ba lời nhắn nối lại với nhau, đặt <code>fix typo</code> và <code>fix typo again</code> xuống phần thân',
             ),
             B(
-              'The last one, <code>fix typo again</code>, because <code>fixup</code> keeps the newest message',
-              'Cái cuối cùng, <code>fix typo again</code>, vì <code>fixup</code> giữ lời nhắn mới nhất',
+              'Only the last one, <code>fix typo again</code>, because <code>fixup</code> keeps the newest message',
+              'Chỉ lời nhắn cuối <code>fix typo again</code>, vì <code>fixup</code> giữ lại tiêu đề mới nhất',
             ),
             B(
-              'An empty message, which is why <code>fixup</code> always opens an editor',
-              'Một lời nhắn rỗng, và vì thế <code>fixup</code> luôn mở trình soạn thảo',
+              'An empty commit message, because <code>fixup</code> clears all subjects and opens your editor to write one',
+              'Một lời nhắn rỗng, vì <code>fixup</code> xoá hết tiêu đề cũ và mở trình soạn thảo để bạn tự viết',
             ),
             B(
-              'Just <code>feat: add login</code> — <code>fixup</code> melds into the commit above it in the list and <b>discards</b> its own message',
-              'Chỉ còn <code>feat: add login</code> — <code>fixup</code> gộp vào commit nằm TRÊN nó trong danh sách và <b>vứt bỏ</b> lời nhắn của chính nó',
+              'Just <code>feat: add login</code> — <code>fixup</code> folds into the line above and drops its own message',
+              'Chỉ <code>feat: add login</code> — <code>fixup</code> gộp vào dòng ở trên và bỏ lời nhắn của chính nó',
             ),
           ],
           correct: 3,
@@ -564,20 +564,20 @@ export default {
           ),
           options: [
             B(
-              'Rebasing onto a branch that has a merge commit in it — Git cannot replay a commit with two parents and aborts',
-              'Rebase lên một nhánh có commit merge bên trong — Git không phát lại được commit có hai cha nên nó huỷ giữa chừng',
+              'Rebasing onto a branch that contains merge commits — Git cannot replay two-parent commits and aborts immediately',
+              'Rebase lên một nhánh có chứa commit merge — Git không phát lại được commit hai cha và lập tức dừng lại',
             ),
             B(
-              'Rebasing commits other people already have — the replay replaces them with new hashes, so a colleague’s next pull merges the old copies with the new ones and produces duplicate commits nobody can explain',
-              'Rebase những commit mà người khác đã có — phép phát lại thay chúng bằng commit mới có mã băm khác, nên lần pull kế tiếp của đồng nghiệp sẽ merge bản cũ với bản mới và đẻ ra những commit trùng lặp không ai giải thích nổi',
+              'Rebasing commits others already pulled — new hashes split history and create duplicate commits on pull',
+              'Rebase các commit người khác đã pull — mã băm mới tách lịch sử và sinh commit trùng khi họ pull',
             ),
             B(
-              'Rebasing more than about twenty commits at once — the replay applies them one by one and conflicts compound past that point',
-              'Rebase quá khoảng hai mươi commit một lúc — phép phát lại áp từng cái một và xung đột dồn lại quá mức đó',
+              'Rebasing more than twenty commits at once — conflicts compound step by step and abort the replay',
+              'Rebase quá hai mươi commit một lúc — xung đột cộng dồn từng bước và làm hỏng thứ tự phát lại',
             ),
             B(
-              'Rebasing a branch that has an upstream set — Git refuses because the upstream would immediately be out of date',
-              'Rebase một nhánh đã đặt upstream — Git từ chối vì upstream sẽ lạc hậu ngay lập tức',
+              'Rebasing any branch that tracks an upstream — Git blocks it because the remote branch would fall out of sync',
+              'Rebase bất kỳ nhánh nào đã gắn upstream — Git chặn lại vì nhánh trên remote sẽ lệch pha ngay lập tức',
             ),
           ],
           correct: 1,
@@ -594,20 +594,20 @@ export default {
           ),
           options: [
             B(
-              'A semantic conflict — Git merges text, not meaning, so the only defence is running the tests <b>after</b> every merge, never just before',
-              'Xung đột ngữ nghĩa — Git hợp nhất văn bản chứ không hợp nhất ý nghĩa, nên cách phòng duy nhất là chạy test <b>SAU</b> mỗi lần merge, không phải chỉ trước đó',
+              'A semantic conflict — Git merges text, not code meaning, so run tests after every merge',
+              'Xung đột ngữ nghĩa — Git gộp văn bản chứ không hiểu ý nghĩa, nên phải chạy test sau khi merge',
             ),
             B(
-              'A rename conflict — Git should have detected it, and <code>git merge -M</code> turns rename detection on',
-              'Xung đột đổi tên — lẽ ra Git phải phát hiện được, và <code>git merge -M</code> bật tính năng dò đổi tên',
+              'A rename conflict — Git missed the rename, and <code>git merge -M</code> enables tracking it',
+              'Xung đột đổi tên — Git bỏ sót hàm bị đổi tên, và <code>git merge -M</code> bật tính năng dò ký hiệu',
             ),
             B(
-              'A fast-forward error — merging two branches into the same base without <code>--no-ff</code> loses one side',
-              'Lỗi fast-forward — merge hai nhánh vào cùng một nền mà không dùng <code>--no-ff</code> thì mất một phía',
+              'A fast-forward error — merging two branches without <code>--no-ff</code> drops calls on the other side',
+              'Lỗi fast-forward — merge hai nhánh mà không dùng <code>--no-ff</code> làm mất lời gọi ở nhánh bên kia',
             ),
             B(
-              'A stale index — the merge used cached blobs, and <code>git merge --renormalize</code> is the fix',
-              'Index lạc hậu — phép merge dùng blob trong bộ nhớ đệm, và <code>git merge --renormalize</code> là cách sửa',
+              'A stale index — the merge reused cached blobs, and running <code>git merge --renormalize</code> resolves it',
+              'Index lạc hậu — phép merge dùng lại blob trong đệm, và chạy <code>git merge --renormalize</code> sẽ sửa được',
             ),
           ],
           correct: 0,
@@ -699,20 +699,20 @@ export default {
           ),
           options: [
             B(
-              'It reverts only the first file listed in the merge, in the order Git printed them; afterwards you repeat the command with 2, 3 and so on until every file the merge touched has been undone one at a time',
-              'Nó chỉ hoàn tác file đầu tiên trong phép merge, theo đúng thứ tự Git đã in ra; sau đó bạn lặp lại lệnh với 2, 3 và cứ thế cho tới khi mọi file mà phép merge đụng vào đều đã được hoàn tác từng cái một',
+              'It reverts only the first file in the merge; you then repeat with <code>-m 2</code> and <code>-m 3</code> to undo the rest',
+              'Nó chỉ hoàn tác file đầu tiên của phép merge; sau đó bạn lặp lại với <code>-m 2</code>, <code>-m 3</code> để gỡ từng file còn lại',
             ),
             B(
-              'It sets how many parents the revert keeps, so <code>-m 1</code> keeps one of the two; afterwards the merge commit itself is deleted from history and the graph becomes linear again, as though the branch had never been merged',
-              'Nó đặt số commit cha mà phép hoàn tác giữ lại, nên <code>-m 1</code> giữ một trong hai; sau đó chính commit merge bị xoá khỏi lịch sử và đồ thị trở lại thẳng hàng, như thể nhánh kia chưa từng được merge',
+              'It keeps only one parent of the merge commit; afterwards the merge commit itself is removed from history and the graph turns linear again, as if the branch was never merged',
+              'Nó chỉ giữ một cha của commit merge; sau đó chính commit merge bị xoá khỏi lịch sử và đồ thị trở lại thẳng hàng, như thể nhánh kia chưa từng được merge',
             ),
             B(
-              'It names <b>parent 1 as the mainline</b> — keep the branch you were on, undo what was merged in; afterwards Git still considers those commits "already in main", so merging the branch again brings in only the newer commits and the feature ships half-missing unless you revert the revert',
-              'Nó chỉ định <b>commit cha số 1 là dòng chính</b> — giữ nhánh bạn đang đứng, hoàn tác phần được merge vào; sau đó Git vẫn coi các commit ấy là "đã có trong main", nên merge lại nhánh đó chỉ mang về những commit mới hơn và tính năng lên thiếu một nửa, trừ khi bạn hoàn tác chính cái hoàn tác',
+              'It picks parent 1 as the mainline to keep; afterwards Git still treats those commits as merged, so re-merging skips them unless you revert the revert',
+              'Nó chọn cha 1 làm dòng chính để giữ; sau đó Git vẫn coi các commit kia đã merge, nên merge lại sẽ bỏ sót trừ khi bạn revert chính commit revert',
             ),
             B(
-              'It reverts one commit inside the merged branch, the one at position 1 counting from the merge base; afterwards nothing special applies and you can merge the branch again at any time to bring the rest of it in',
-              'Nó hoàn tác một commit bên trong nhánh đã merge, cái ở vị trí số 1 tính từ điểm tách nhánh; sau đó không có gì đặc biệt và bạn merge lại nhánh đó lúc nào cũng được để mang phần còn lại vào',
+              'It reverts only the first commit inside the merged branch counting from the merge base; afterwards nothing changes and you can merge the branch again anytime to include the rest',
+              'Nó chỉ hoàn tác commit đầu tiên trong nhánh đã merge tính từ điểm tách; sau đó không có gì đặc biệt và bạn có thể merge lại nhánh đó để lấy phần còn lại',
             ),
           ],
           correct: 2,
@@ -747,20 +747,20 @@ export default {
           ),
           options: [
             B(
-              'Both were stashed; the working directory is clean and switching is safe',
-              'Cả hai đã vào stash; thư mục làm việc sạch và việc chuyển nhánh là an toàn',
+              'Both changes were stashed together; the working tree is clean and switching branches is safe',
+              'Cả hai thay đổi đều đã vào stash; thư mục làm việc sạch và việc chuyển nhánh hoàn toàn an toàn',
             ),
             B(
-              'Neither was stashed — plain <code>git stash</code> refuses to run while an untracked file is present',
-              'Không cái nào vào stash — <code>git stash</code> trần từ chối chạy khi còn file chưa được theo dõi',
+              'Neither was stashed — plain <code>git stash</code> aborts whenever any untracked file sits in the repo',
+              'Không cái nào vào stash — <code>git stash</code> trần sẽ huỷ chạy ngay khi có file chưa theo dõi',
             ),
             B(
-              'Only <code>new.txt</code> was stashed; tracked modifications stay in place so you do not lose them',
-              'Chỉ <code>new.txt</code> vào stash; các sửa đổi trên file đang theo dõi ở nguyên chỗ để bạn khỏi mất',
+              'Only <code>new.txt</code> was stashed; edits to tracked files stay on disk so you do not lose them',
+              'Chỉ <code>new.txt</code> vào stash; sửa đổi trên file đang theo dõi giữ nguyên trên đĩa khỏi mất',
             ),
             B(
-              'Only the edit to <code>a.txt</code> was stashed; <code>new.txt</code> is untracked, so it stayed on disk and <b>came with you onto the other branch</b> — you needed <code>git stash -u</code>',
-              'Chỉ sửa đổi trong <code>a.txt</code> vào stash; <code>new.txt</code> chưa được theo dõi nên nó ở lại trên đĩa và <b>đi theo bạn sang nhánh kia</b> — lẽ ra phải dùng <code>git stash -u</code>',
+              'Only <code>a.txt</code> was stashed; <code>new.txt</code> stayed on disk and came along — use <code>git stash -u</code>',
+              'Chỉ <code>a.txt</code> vào stash; <code>new.txt</code> vẫn ở trên đĩa và đi theo bạn — cần <code>git stash -u</code>',
             ),
           ],
           correct: 3,
@@ -846,26 +846,26 @@ export default {
           ),
           options: [
             B(
-              'A tag is a separate ref and is <b>never</b> pushed along with commits — you need <code>git push origin v1.5.0</code>, or <code>git push --follow-tags</code>',
-              'Tag là một ref riêng và <b>không bao giờ</b> được đẩy lên kèm với commit — bạn cần <code>git push origin v1.5.0</code>, hoặc <code>git push --follow-tags</code>',
+              'Tags are not pushed with branches by default — push <code>v1.5.0</code> directly or use <code>--follow-tags</code>',
+              'Tag mặc định không đẩy kèm commit — cần push riêng <code>v1.5.0</code> hoặc dùng <code>--follow-tags</code>',
             ),
             B(
-              'Annotated tags are pushed but lightweight ones are not; <code>-a</code> was the mistake',
-              'Tag có chú giải thì được đẩy còn tag nhẹ thì không; sai lầm nằm ở chữ <code>-a</code>',
+              'Lightweight tags are pushed automatically, while annotated tags created with <code>-a</code> stay local only',
+              'Tag nhẹ được tự động đẩy theo nhánh, còn tag có chú giải tạo bằng <code>-a</code> chỉ nằm ở máy cục bộ',
             ),
             B(
-              'The tag was pushed, but GitHub Actions ignores tag pushes made in the same operation as a branch push',
-              'Tag đã được đẩy lên, nhưng GitHub Actions bỏ qua các lượt đẩy tag nằm chung một thao tác với lượt đẩy nhánh',
+              'The tag arrived on GitHub, but Actions skips tag triggers whenever a tag is pushed alongside a branch',
+              'Tag đã lên GitHub, nhưng Actions bỏ qua trigger tag nếu tag được đẩy chung thao tác với nhánh',
             ),
             B(
-              'The pattern is wrong: <code>v*.*.*</code> does not match <code>v1.5.0</code>, and it should be <code>v*</code>',
-              'Mẫu bị sai: <code>v*.*.*</code> không khớp <code>v1.5.0</code>, phải viết là <code>v*</code>',
+              'The workflow pattern <code>v*.*.*</code> cannot match three-part versions like <code>v1.5.0</code>; it needs <code>v*</code>',
+              'Mẫu <code>v*.*.*</code> trong workflow không khớp phiên bản ba phần như <code>v1.5.0</code>; phải đổi thành <code>v*</code>',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Lessons 5.3 and 7.2 both call this the most common release-day confusion: you tagged, you pushed, and nothing happened, because the tag never left your machine. Tags live under <code>refs/tags/</code>, entirely separate from <code>refs/heads/</code>, and a branch push moves exactly one ref. Three ways forward: <code>git push origin v1.5.0</code> for one tag, <code>git push origin --tags</code> for every local tag including the junk ones, and <code>git push --follow-tags</code>, which the course calls the sane default for a release workflow — it pushes the annotated tags that point into what you are already pushing, and ignores stray local ones. Option 2 inverts a real fact: <code>--follow-tags</code> does only carry annotated tags, but a plain branch push carries neither kind.',
-            'Bài 5.3 và 7.2 đều gọi đây là nhầm lẫn phổ biến nhất trong ngày phát hành: bạn đã tag, đã push, mà không có gì xảy ra, vì cái tag chưa hề rời khỏi máy bạn. Tag sống dưới <code>refs/tags/</code>, tách hẳn khỏi <code>refs/heads/</code>, và một lượt push nhánh chỉ dời đúng một ref. Ba cách đi tiếp: <code>git push origin v1.5.0</code> cho một tag, <code>git push origin --tags</code> cho mọi tag cục bộ kể cả rác, và <code>git push --follow-tags</code>, thứ giáo trình gọi là mặc định tỉnh táo cho quy trình phát hành — nó đẩy những tag có chú giải trỏ vào phần bạn đang push, và bỏ qua các tag lạc. Phương án 2 nói ngược một sự thật có thật: <code>--follow-tags</code> đúng là chỉ mang tag có chú giải, nhưng một lượt push nhánh trần thì không mang loại nào cả.',
+            'Lessons 5.3 and 7.2 both call this the most common release-day confusion: you tagged, you pushed, and nothing happened, because the tag never left your machine. Tags live under <code>refs/tags/</code>, separate from <code>refs/heads/</code>, so a plain branch push does not send them unless you enable <code>git config push.followTags true</code>. Three ways forward: <code>git push origin v1.5.0</code> for one tag, <code>git push origin --tags</code> for every local tag including the junk ones, and <code>git push --follow-tags</code>, which the course calls the sane default for a release workflow — it pushes the annotated tags that point into what you are already pushing, and ignores stray local ones. Option 2 inverts a real fact: <code>--follow-tags</code> does only carry annotated tags, but a plain branch push carries neither kind by default.',
+            'Bài 5.3 và 7.2 đều gọi đây là nhầm lẫn phổ biến nhất trong ngày phát hành: bạn đã tag, đã push, mà không có gì xảy ra, vì cái tag chưa hề rời khỏi máy bạn. Tag sống dưới <code>refs/tags/</code>, tách hẳn khỏi <code>refs/heads/</code>, nên một lượt push nhánh mặc định không đẩy tag đi trừ khi bạn bật <code>git config push.followTags true</code>. Ba cách đi tiếp: <code>git push origin v1.5.0</code> cho một tag, <code>git push origin --tags</code> cho mọi tag cục bộ kể cả rác, và <code>git push --follow-tags</code>, thứ giáo trình gọi là mặc định tỉnh táo cho quy trình phát hành — nó đẩy những tag có chú giải trỏ vào phần bạn đang push, và bỏ qua các tag lạc. Phương án 2 nói ngược một sự thật có thật: <code>--follow-tags</code> đúng là chỉ mang tag có chú giải, nhưng một lượt push nhánh trần mặc định không mang loại nào cả.',
           ),
         }),
 
@@ -907,26 +907,26 @@ export default {
           ),
           options: [
             B(
-              'One commit whose message is <b>Fixes</b> — the PR title becomes the permanent commit message, and the six branch commits do not survive on <code>main</code>',
-              'Một commit có lời nhắn là <b>Fixes</b> — tiêu đề PR trở thành lời nhắn commit vĩnh viễn, và sáu commit của nhánh không sống sót trên <code>main</code>',
+              'One commit titled <b>Fixes</b> (with the PR number); the six commits are squashed off <code>main</code>',
+              'Một commit mang tiêu đề <b>Fixes</b> (kèm số PR); sáu commit kia bị gộp và biến mất khỏi <code>main</code>',
             ),
             B(
-              'One commit whose message is the first commit’s subject, with the other five listed in the body',
-              'Một commit có lời nhắn là tiêu đề commit đầu tiên, năm cái còn lại liệt kê trong phần thân',
+              'One commit taking the first commit’s subject as its title, with the remaining five listed in the body',
+              'Một commit lấy tiêu đề của commit đầu tiên làm tiêu đề chính, năm commit còn lại liệt kê ở phần thân',
             ),
             B(
-              'Six commits replayed onto <code>main</code>, plus a merge commit titled <b>Fixes</b>',
-              'Sáu commit được phát lại lên <code>main</code>, cộng thêm một commit merge tên là <b>Fixes</b>',
+              'All six branch commits replayed onto <code>main</code>, followed by a merge commit titled <b>Fixes</b>',
+              'Cả sáu commit của nhánh được phát lại lên <code>main</code>, theo sau là một commit merge tên <b>Fixes</b>',
             ),
             B(
-              'One commit with an empty message, because GitHub refuses to reuse a title that is not a Conventional Commit',
-              'Một commit có lời nhắn rỗng, vì GitHub từ chối dùng lại một tiêu đề không đúng chuẩn Conventional Commits',
+              'One commit with a blank title, because GitHub rejects any PR title that breaks Conventional Commits',
+              'Một commit có tiêu đề rỗng, vì GitHub từ chối mọi tiêu đề PR không theo chuẩn Conventional Commits',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Lesson 6.3. Squash-merge collapses the branch into a single new commit on <code>main</code> and takes its message from the <b>pull request title</b>, with the PR number appended — so a PR called "Fixes" becomes a commit called "Fixes (#431)" that nobody will ever be able to interpret. The lesson’s prescription follows directly: if your team squashes, enforce Conventional Commits on <b>PR titles</b>, which is a ten-line CI check that pays for itself. The trade-off is worth knowing in both directions. Squash gives the cleanest <code>main</code> — one commit per reviewed change, and every commit on <code>main</code> passed CI as a unit, which is the best possible case for <code>git bisect</code>. The cost is that a 900-line PR becomes one 900-line commit that <code>blame</code> and <code>bisect</code> cannot narrow any further.',
-            'Bài 6.3. Squash-merge nén cả nhánh thành một commit mới trên <code>main</code> và lấy lời nhắn từ <b>tiêu đề pull request</b>, có thêm số hiệu PR ở cuối — nên một PR tên "Fixes" thành một commit tên "Fixes (#431)" mà sau này không ai hiểu nổi. Đơn thuốc của bài suy ra ngay từ đó: nếu nhóm bạn squash thì hãy ép chuẩn Conventional Commits lên <b>tiêu đề PR</b>, một phép kiểm CI mười dòng và tự nó trả đủ vốn. Đánh đổi đáng biết theo cả hai chiều. Squash cho <code>main</code> sạch nhất — mỗi thay đổi đã review là một commit, và mọi commit trên <code>main</code> đều từng qua CI trọn gói, tức là điều kiện tốt nhất cho <code>git bisect</code>. Cái giá là một PR 900 dòng thành một commit 900 dòng mà <code>blame</code> lẫn <code>bisect</code> không thu hẹp thêm được nữa.',
+            'Lesson 6.3. Squash-merge collapses the branch into a single new commit on <code>main</code> and takes its title from the <b>pull request title</b> with the PR number appended (e.g., "Fixes (#431)") — and depending on repository settings, GitHub may also list the branch commit subjects in the body. The lesson’s prescription follows directly: if your team squashes, enforce Conventional Commits on <b>PR titles</b>, which is a ten-line CI check that pays for itself. The trade-off is worth knowing in both directions. Squash gives the cleanest <code>main</code> — one commit per reviewed change, and every commit on <code>main</code> passed CI as a unit, which is the best possible case for <code>git bisect</code>. The cost is that a 900-line PR becomes one 900-line commit that <code>blame</code> and <code>bisect</code> cannot narrow any further.',
+            'Bài 6.3. Squash-merge nén cả nhánh thành một commit mới trên <code>main</code> và lấy tiêu đề từ <b>tiêu đề pull request</b> kèm số hiệu PR ở cuối (vd "Fixes (#431)") — và tuỳ cài đặt kho, GitHub có thể liệt kê thêm danh sách commit của nhánh trong phần thân. Đơn thuốc của bài suy ra ngay từ đó: nếu nhóm bạn squash thì hãy ép chuẩn Conventional Commits lên <b>tiêu đề PR</b>, một phép kiểm CI mười dòng và tự nó trả đủ vốn. Đánh đổi đáng biết theo cả hai chiều. Squash cho <code>main</code> sạch nhất — mỗi thay đổi đã review là một commit, và mọi commit trên <code>main</code> đều từng qua CI trọn gói, tức là điều kiện tốt nhất cho <code>git bisect</code>. Cái giá là một PR 900 dòng thành một commit 900 dòng mà <code>blame</code> lẫn <code>bisect</code> không thu hẹp thêm được nữa.',
           ),
         }),
 
@@ -937,20 +937,20 @@ export default {
           ),
           options: [
             B(
-              'The pull request loses its link to the issue, because rebased commits no longer carry the <code>Closes #412</code> keyword',
-              'Pull request mất liên kết với issue, vì các commit đã rebase không còn mang từ khoá <code>Closes #412</code>',
+              'The pull request loses its link to the issue, because rebased commits drop any <code>Closes #412</code> keyword',
+              'Pull request mất liên kết với issue, vì các commit sau khi rebase sẽ mất từ khoá <code>Closes #412</code>',
             ),
             B(
-              'Each branch commit lands on <code>main</code> having <b>never been tested in that position</b> — CI tested only the branch tip — so <code>git bisect</code> can stop at a commit that fails for an unrelated reason',
-              'Từng commit của nhánh rơi xuống <code>main</code> mà <b>chưa từng được kiểm thử ở vị trí đó</b> — CI chỉ kiểm đầu nhánh — nên <code>git bisect</code> có thể dừng ở một commit gãy vì lý do chẳng liên quan',
+              'Intermediate commits land on <code>main</code> untested since CI checks the tip, breaking <code>git bisect</code>',
+              'Commit trung gian vào <code>main</code> chưa qua CI vì chỉ kiểm đầu nhánh, dễ làm lệch <code>git bisect</code>',
             ),
             B(
-              'The merge cannot be reverted at all, because there is no merge commit to pass to <code>git revert -m 1</code>',
-              'Phép merge không hoàn tác được, vì không có commit merge nào để đưa cho <code>git revert -m 1</code>',
+              'The merged work cannot be reverted at all, because there is no merge commit to pass to <code>git revert -m 1</code>',
+              'Phần việc đã merge không thể hoàn tác, vì không có commit merge nào để truyền vào <code>git revert -m 1</code>',
             ),
             B(
-              'It rewrites <code>main</code>, so everyone on the team has to force-pull after every merged pull request',
-              'Nó viết lại <code>main</code>, nên cả nhóm phải pull cưỡng bức sau mỗi pull request được merge',
+              'It rewrites history on <code>main</code>, forcing everyone to force-pull after every merged PR',
+              'Nó viết lại lịch sử <code>main</code>, buộc cả nhóm phải pull cưỡng bức sau mỗi PR được merge',
             ),
           ],
           correct: 1,
@@ -967,20 +967,20 @@ export default {
           ),
           options: [
             B(
-              'The check ran and failed silently; re-running it with <code>gh run rerun --failed</code> clears the block',
-              'Phép kiểm đã chạy và hỏng âm thầm; chạy lại bằng <code>gh run rerun --failed</code> là hết chặn',
+              'The check ran and failed silently; running <code>gh run rerun --failed</code> clears the block',
+              'Phép kiểm đã chạy và lỗi ngầm; chạy lại bằng <code>gh run rerun --failed</code> sẽ gỡ trạng thái bị chặn',
             ),
             B(
-              'Documentation-only pull requests are exempt from checks, so GitHub is waiting for a human override',
-              'Pull request chỉ sửa tài liệu được miễn kiểm, nên GitHub đang chờ một người bấm bỏ qua',
+              'Documentation-only pull requests skip required checks by default, leaving GitHub waiting for a manual override',
+              'Pull request chỉ sửa tài liệu mặc định bỏ qua kiểm tra, khiến GitHub chờ một người bấm bỏ qua thủ công',
             ),
             B(
-              'Branch protection only applies to branches that changed code, so the rule is misconfigured and must be deleted',
-              'Bảo vệ nhánh chỉ áp dụng cho nhánh có đổi mã, nên luật đang bị cấu hình sai và phải xoá đi',
+              'Branch protection only supports branches with code changes, so the rule is misconfigured and must be removed',
+              'Bảo vệ nhánh chỉ áp dụng cho nhánh có sửa mã nguồn, nên luật đang cấu hình sai và phải xoá bỏ',
             ),
             B(
-              'The workflow has a path filter such as <code>paths: [&#x27;src/**&#x27;]</code>, so the job never runs — and a required check that never runs never reports, so GitHub waits for a result that will not arrive',
-              'Workflow có bộ lọc đường dẫn kiểu <code>paths: [&#x27;src/**&#x27;]</code>, nên job không chạy — mà một phép kiểm bắt buộc không chạy thì không báo cáo gì, nên GitHub cứ chờ một kết quả sẽ không bao giờ tới',
+              'A path filter like <code>paths: [&#x27;src/**&#x27;]</code> skips the workflow, so the required check never reports back',
+              'Bộ lọc <code>paths: [&#x27;src/**&#x27;]</code> khiến workflow không chạy, nên phép kiểm bắt buộc không bao giờ báo về',
             ),
           ],
           correct: 3,
@@ -1034,20 +1034,20 @@ export default {
           ),
           options: [
             B(
-              '<code>tag</code> then <code>tag</code> — both are tag objects; <code>-a</code> only adds a message to one of them',
-              '<code>tag</code> rồi <code>tag</code> — cả hai đều là đối tượng tag; <code>-a</code> chỉ thêm lời nhắn cho một cái',
+              '<code>tag</code> then <code>tag</code> — both create tag objects, and <code>-a</code> simply attaches a release message',
+              '<code>tag</code> rồi <code>tag</code> — cả hai đều tạo đối tượng tag, còn <code>-a</code> chỉ gắn thêm lời nhắn',
             ),
             B(
-              '<code>commit</code> then <code>commit</code> — a tag is a ref, never an object, so both resolve straight through to the commit',
-              '<code>commit</code> rồi <code>commit</code> — tag là một ref chứ không bao giờ là một đối tượng, nên cả hai đều dẫn thẳng tới commit',
+              '<code>commit</code> then <code>commit</code> — tags are always refs rather than objects, so both resolve to the commit',
+              '<code>commit</code> rồi <code>commit</code> — tag luôn là ref chứ không phải đối tượng, nên cả hai đều trỏ ra commit',
             ),
             B(
-              '<code>tag</code> then <code>commit</code> — the lightweight one is the real object and <code>-a</code> creates only a shortcut',
-              '<code>tag</code> rồi <code>commit</code> — cái tag nhẹ mới là đối tượng thật còn <code>-a</code> chỉ tạo một lối tắt',
+              '<code>tag</code> then <code>commit</code> — lightweight tags write a tag object, while <code>-a</code> creates a ref alias',
+              '<code>tag</code> rồi <code>commit</code> — tag nhẹ ghi đối tượng tag thật, còn <code>-a</code> chỉ tạo một bí danh ref',
             ),
             B(
-              '<code>commit</code> then <code>tag</code> — the lightweight tag is just a ref holding a commit hash, while <code>-a</code> writes a real tag object carrying tagger, date and message',
-              '<code>commit</code> rồi <code>tag</code> — tag nhẹ chỉ là một ref giữ mã băm commit, còn <code>-a</code> ghi ra một đối tượng tag thật mang theo người tag, ngày và lời nhắn',
+              '<code>commit</code> then <code>tag</code> — lightweight is just a ref to the commit; <code>-a</code> writes a tag object',
+              '<code>commit</code> rồi <code>tag</code> — tag nhẹ chỉ là ref trỏ tới commit; <code>-a</code> tạo đối tượng tag thật',
             ),
           ],
           correct: 3,
@@ -1064,26 +1064,26 @@ export default {
           ),
           options: [
             B(
-              'Bare <code>git tag</code> sorts alphabetically, so <code>v1.10.0</code> comes before <code>v1.8.4</code> and the script picks <code>v1.9.2</code>; <code>git tag --sort=-version:refname</code> sorts by version number instead',
-              '<code>git tag</code> trần sắp theo thứ tự chữ cái, nên <code>v1.10.0</code> đứng trước <code>v1.8.4</code> và script chọn nhầm <code>v1.9.2</code>; <code>git tag --sort=-version:refname</code> sắp theo số hiệu phiên bản',
+              'Alphabetical sort puts <code>v1.10.0</code> first so the last line is <code>v1.9.2</code>; use <code>git tag --sort=version:refname</code>',
+              'Sắp chữ cái đẩy <code>v1.10.0</code> lên đầu nên dòng cuối là <code>v1.9.2</code>; dùng <code>git tag --sort=version:refname</code>',
             ),
             B(
-              'Bare <code>git tag</code> sorts by creation date, so a tag added later to an old commit lands last; <code>git tag --contains HEAD</code> restricts it to the current line',
-              '<code>git tag</code> trần sắp theo ngày tạo, nên một tag gắn muộn vào commit cũ lại nằm cuối; <code>git tag --contains HEAD</code> giới hạn về đúng dòng hiện tại',
+              'Bare <code>git tag</code> sorts by creation date, so a tag added later to an old commit lands last; add <code>--contains HEAD</code>',
+              '<code>git tag</code> trần sắp theo ngày tạo nên tag gắn muộn vào commit cũ đứng cuối; thêm <code>--contains HEAD</code> để lọc',
             ),
             B(
-              'Nothing goes wrong — <code>git tag</code> has understood semantic versioning natively since Git 2.0, and the last line is already <code>v1.10.0</code>',
-              'Không hỏng gì cả — <code>git tag</code> đã hiểu đánh phiên bản ngữ nghĩa từ Git 2.0, và dòng cuối vốn đã là <code>v1.10.0</code>',
+              'Nothing goes wrong — <code>git tag</code> has sorted semantic versions natively since Git 2.0, so the last line is <code>v1.10.0</code>',
+              'Không hỏng gì cả — <code>git tag</code> đã hiểu số phiên bản ngữ nghĩa từ Git 2.0, nên dòng cuối vốn đã là <code>v1.10.0</code>',
             ),
             B(
-              'The script picks a lightweight tag that <code>git describe</code> cannot see; adding <code>-a</code> to every tag makes the ordering correct',
-              'Script chọn phải một tag nhẹ mà <code>git describe</code> không thấy; thêm <code>-a</code> vào mọi tag là thứ tự sẽ đúng',
+              'The script hits a lightweight tag that <code>git describe</code> ignores; creating every tag with <code>-a</code> fixes the order',
+              'Script dính phải một tag nhẹ mà <code>git describe</code> bỏ qua; tạo mọi tag bằng <code>-a</code> là thứ tự sẽ đúng',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Verified by creating exactly those five tags. Bare <code>git tag</code> printed <code>v1.10.0</code> first, then <code>v1.8.4</code>, <code>v1.9.0</code>, <code>v1.9.1</code>, <code>v1.9.2</code> — because it is a plain alphabetical sort and the character "1" comes before "9". With <code>--sort=-version:refname</code> the order became <code>v1.10.0</code>, <code>v1.9.2</code>, <code>v1.9.1</code>, <code>v1.9.0</code>, <code>v1.8.4</code>, which is what a release script needs. Lesson 7.2 says this detail "has broken more release scripts than any other single detail here", and the reason it is so easy to miss is that everything looks fine for the first nine minor releases. The robust alternative is not to compute the latest tag by hand at all: <code>npm version minor</code> creates the commit and the tag together.',
-            'Đã chạy thật: tạo đúng năm tag đó. <code>git tag</code> trần in <code>v1.10.0</code> trước, rồi <code>v1.8.4</code>, <code>v1.9.0</code>, <code>v1.9.1</code>, <code>v1.9.2</code> — vì đó là phép sắp theo chữ cái thuần tuý và ký tự "1" đứng trước "9". Với <code>--sort=-version:refname</code>, thứ tự thành <code>v1.10.0</code>, <code>v1.9.2</code>, <code>v1.9.1</code>, <code>v1.9.0</code>, <code>v1.8.4</code>, đúng thứ một script phát hành cần. Bài 7.2 nói chi tiết này "đã làm hỏng nhiều script phát hành hơn bất kỳ chi tiết đơn lẻ nào khác ở đây", và lý do nó dễ lọt là suốt chín bản minor đầu tiên mọi thứ trông vẫn ổn. Cách chắc chắn hơn là đừng tự tính tag mới nhất bằng tay: <code>npm version minor</code> tạo cả commit lẫn tag cùng lúc.',
+            'Verified by creating exactly those five tags. Bare <code>git tag</code> printed <code>v1.10.0</code> first, then <code>v1.8.4</code>, <code>v1.9.0</code>, <code>v1.9.1</code>, <code>v1.9.2</code> — because it is a plain alphabetical sort and the character "1" comes before "9". With <code>--sort=version:refname</code> (ascending), the order becomes <code>v1.8.4</code> … <code>v1.9.2</code>, <code>v1.10.0</code>, so the last line is <code>v1.10.0</code>. (If you use descending <code>--sort=-version:refname</code>, take the <b>first</b> line instead — taking its last line would pick the oldest tag, <code>v1.8.4</code>.) Lesson 7.2 says this detail "has broken more release scripts than any other single detail here", because everything looks fine for the first nine minor releases. The robust alternative is not to compute the latest tag by hand at all: <code>npm version minor</code> creates the commit and the tag together.',
+            'Đã chạy thật: tạo đúng năm tag đó. <code>git tag</code> trần in <code>v1.10.0</code> trước, rồi <code>v1.8.4</code>, <code>v1.9.0</code>, <code>v1.9.1</code>, <code>v1.9.2</code> — vì đó là phép sắp theo chữ cái thuần tuý và ký tự "1" đứng trước "9". Với <code>--sort=version:refname</code> (tăng dần), thứ tự thành <code>v1.8.4</code> … <code>v1.9.2</code>, <code>v1.10.0</code> nên dòng cuối đúng là <code>v1.10.0</code>. (Nếu dùng giảm dần <code>--sort=-version:refname</code> thì phải lấy <b>dòng đầu</b> — lấy dòng cuối sẽ chọn nhầm bản cũ nhất là <code>v1.8.4</code>.) Bài 7.2 nói chi tiết này "đã làm hỏng nhiều script phát hành hơn bất kỳ chi tiết đơn lẻ nào khác ở đây", vì suốt chín bản minor đầu tiên mọi thứ trông vẫn ổn. Cách chắc chắn hơn là đừng tự tính tag mới nhất bằng tay: <code>npm version minor</code> tạo cả commit lẫn tag cùng lúc.',
           ),
         }),
 
@@ -1112,26 +1112,26 @@ export default {
           ),
           options: [
             B(
-              'Fix on <code>main</code>, cut <code>v1.6.0</code> from it and ship — releasing everything at once is fewer moving parts during an incident',
-              'Sửa trên <code>main</code>, cắt <code>v1.6.0</code> từ đó rồi phát hành — ra một lượt tất cả thì ít thứ phải lo hơn trong lúc có sự cố',
+              'Fix on <code>main</code>, cut <code>v1.6.0</code> from it, and ship — bundling everything means fewer moving parts during an incident',
+              'Sửa trực tiếp trên <code>main</code>, cắt <code>v1.6.0</code> rồi phát hành — gom chung sẽ ít đầu mối hơn trong sự cố',
             ),
             B(
-              'Fix on <code>main</code>, then <code>git revert</code> the three unreleased features, ship, then revert the reverts afterwards',
-              'Sửa trên <code>main</code>, rồi <code>git revert</code> ba tính năng chưa phát hành, phát hành, xong hoàn tác lại các phép hoàn tác',
+              'Fix on <code>main</code>, <code>git revert</code> the three unreleased features, ship, then revert all three reverts later',
+              'Sửa trên <code>main</code>, dùng <code>git revert</code> gỡ ba tính năng chưa phát hành, ra bản, rồi revert lại sau',
             ),
             B(
-              'Branch from <code>main</code> but tag the result <code>v1.5.1</code>, so the version number reflects that only one fix was intended',
-              'Tách nhánh từ <code>main</code> nhưng gắn tag <code>v1.5.1</code>, để số hiệu phiên bản phản ánh rằng chỉ có một bản vá được dự tính',
+              'Branch from <code>main</code> and tag the release <code>v1.5.1</code> so the version number signals a single targeted fix',
+              'Tách nhánh từ <code>main</code> nhưng gắn tag <code>v1.5.1</code> để số hiệu phiên bản báo hiệu chỉ có một bản vá',
             ),
             B(
-              'Branch from the <b>released tag</b> — <code>git switch -c hotfix/payment-timeout v1.5.0</code> — make the smallest possible fix, tag <code>v1.5.1</code>, ship, and then <b>merge the hotfix back into <code>main</code></b>',
-              'Tách nhánh từ <b>tag đã phát hành</b> — <code>git switch -c hotfix/payment-timeout v1.5.0</code> — sửa nhỏ nhất có thể, gắn tag <code>v1.5.1</code>, phát hành, rồi <b>merge nhánh hotfix ngược lại vào <code>main</code></b>',
+              'Branch from tag <code>v1.5.0</code>, make the minimal fix, tag <code>v1.5.1</code>, ship, and merge back to <code>main</code>',
+              'Tách từ tag <code>v1.5.0</code>, sửa gọn nhất, gắn tag <code>v1.5.1</code>, phát hành rồi merge ngược vào <code>main</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Lesson 7.3, and it names two mistakes at once. First, hotfixing from <code>main</code> means your one-line emergency fix arrives bundled with three unreleased, production-untested features — if <em>they</em> break you are now debugging two incidents at the same time. Branching from the tag that is actually live keeps the change to exactly the line you meant. Option 3 makes it worse, not better: the tag would be a lie, since the code contains far more than <code>v1.5.0</code> plus one fix. Second, the last step is the one people skip, and lesson 7.1 calls the missing back-merge "the single most common post-incident regression": without it the fix lives only on the hotfix branch and the tag, and the next release cut from <code>main</code> silently ships without it — so the outage repeats. Put "merged back to main" on the incident checklist; human memory is not a mechanism.',
-            'Bài 7.3, và nó gọi tên hai sai lầm cùng lúc. Một, sửa nóng từ <code>main</code> nghĩa là bản vá một dòng khẩn cấp của bạn đi kèm ba tính năng chưa phát hành và chưa được thử trên production — nếu <em>chúng</em> gãy thì bạn đang gỡ hai sự cố cùng một lúc. Tách nhánh từ đúng cái tag đang sống giữ thay đổi gọn đúng dòng bạn định sửa. Phương án 3 còn tệ hơn chứ không khá hơn: cái tag sẽ nói dối, vì mã trong đó chứa nhiều hơn hẳn <code>v1.5.0</code> cộng một bản vá. Hai, bước cuối là thứ người ta hay bỏ, và bài 7.1 gọi việc quên merge ngược là "hồi quy sau sự cố phổ biến nhất": thiếu nó thì bản vá chỉ sống trên nhánh hotfix và cái tag, còn bản phát hành kế tiếp cắt từ <code>main</code> sẽ âm thầm đi mà không có nó — và sự cố lặp lại. Hãy đưa "đã merge ngược vào main" vào danh mục kiểm sau sự cố; trí nhớ con người không phải một cơ chế.',
+            'Lesson 7.3, and it names two mistakes at once. First, hotfixing from <code>main</code> means your one-line emergency fix arrives bundled with three unreleased, production-untested features — if <em>they</em> break you are now debugging two incidents at the same time. Branching from the tag that is actually live (<code>git switch -c hotfix/payment-timeout v1.5.0</code>) keeps the change to exactly the line you meant. Option 3 makes it worse, not better: the tag would be a lie, since the code contains far more than <code>v1.5.0</code> plus one fix. Second, the last step is the one people skip, and lesson 7.1 calls the missing back-merge "the single most common post-incident regression": without it the fix lives only on the hotfix branch and the tag, and the next release cut from <code>main</code> silently ships without it — so the outage repeats. Put "merged back to main" on the incident checklist; human memory is not a mechanism.',
+            'Bài 7.3, và nó gọi tên hai sai lầm cùng lúc. Một, sửa nóng từ <code>main</code> nghĩa là bản vá một dòng khẩn cấp của bạn đi kèm ba tính năng chưa phát hành và chưa được thử trên production — nếu <em>chúng</em> gãy thì bạn đang gỡ hai sự cố cùng một lúc. Tách nhánh từ đúng cái tag đang sống (<code>git switch -c hotfix/payment-timeout v1.5.0</code>) giữ thay đổi gọn đúng dòng bạn định sửa. Phương án 3 còn tệ hơn chứ không khá hơn: cái tag sẽ nói dối, vì mã trong đó chứa nhiều hơn hẳn <code>v1.5.0</code> cộng một bản vá. Hai, bước cuối là thứ người ta hay bỏ, và bài 7.1 gọi việc quên merge ngược là "hồi quy sau sự cố phổ biến nhất": thiếu nó thì bản vá chỉ sống trên nhánh hotfix và cái tag, còn bản phát hành kế tiếp cắt từ <code>main</code> sẽ âm thầm đi mà không có nó — và sự cố lặp lại. Hãy đưa "đã merge ngược vào main" vào danh mục kiểm sau sự cố; trí nhớ con người không phải một cơ chế.',
           ),
         }),
 
@@ -1153,20 +1153,20 @@ export default {
           ),
           options: [
             B(
-              'It does not edit the old commit: it builds a <b>new</b> commit with the same parent and moves the branch to it, so there is still one commit on the branch while the original survives in the database, unreferenced, findable through the reflog',
-              'Nó không sửa commit cũ: nó dựng một commit <b>mới</b> có cùng commit cha rồi dời nhánh sang đó, nên nhánh vẫn chỉ có một commit trong khi bản gốc còn sống trong kho, không ai trỏ tới, và tìm lại được qua reflog',
+              'It builds a new commit with the same parent and moves the branch; the old commit stays unreferenced in the database',
+              'Nó tạo commit mới có cùng cha rồi dời nhánh; commit cũ vẫn nằm trong kho đối tượng không ai trỏ tới',
             ),
             B(
               'It edits the commit in place, and <code>ee5aa97</code> still resolves because a commit hash covers only the tree, not the message',
-              'Nó sửa commit tại chỗ, và <code>ee5aa97</code> vẫn tra được vì mã băm của commit chỉ bao gồm tree chứ không gồm lời nhắn',
+              'Nó sửa commit tại chỗ, và <code>ee5aa97</code> vẫn tra được vì mã băm của commit chỉ gồm tree chứ không gồm lời nhắn',
             ),
             B(
-              'It created a second commit that the count does not show because <code>rev-list</code> ignores amended commits by default',
-              'Nó đã tạo commit thứ hai mà phép đếm không hiện ra vì <code>rev-list</code> mặc định bỏ qua các commit đã amend',
+              'It created a second commit on the branch that <code>rev-list</code> hides because amended commits are excluded by default',
+              'Nó đã tạo commit thứ hai trên nhánh mà <code>rev-list</code> ẩn đi vì mặc định bỏ qua commit đã amend',
             ),
             B(
-              'The old hash resolving proves nothing was rewritten, so amending a pushed commit is safe as long as the message is the only change',
-              'Việc mã băm cũ vẫn tra được chứng minh không có gì bị viết lại, nên amend một commit đã push là an toàn miễn là chỉ đổi lời nhắn',
+              'Because <code>ee5aa97</code> still resolves, nothing was rewritten, so amending a pushed commit’s message is completely safe',
+              'Việc <code>ee5aa97</code> vẫn tra được chứng tỏ không có gì bị viết lại, nên amend lời nhắn đã push là hoàn toàn an toàn',
             ),
           ],
           correct: 0,
@@ -1195,8 +1195,8 @@ export default {
               'Chính phép rebase đã fetch, và rebase luôn làm mới các ref theo dõi từ xa; hãy dùng <code>git rebase --no-fetch</code> để cơ chế "lease" còn ý nghĩa',
             ),
             B(
-              'The lease compares against your <b>remote-tracking ref</b>, not the server. Anything that quietly fetches — an IDE polling, a shell prompt — updates that ref without you seeing the commits, so the check compares the server against itself and passes. Add <code>--force-if-includes</code>',
-              'Cơ chế "lease" so với <b>ref theo dõi từ xa của bạn</b> chứ không so trực tiếp với máy chủ. Bất cứ thứ gì lặng lẽ fetch — một IDE tự dò, một dấu nhắc shell — đều cập nhật ref ấy mà bạn chưa hề thấy commit mới, nên phép kiểm đem máy chủ so với chính nó và cho qua. Hãy thêm <code>--force-if-includes</code>',
+              'A quiet background fetch updated your tracking ref so the lease matched the server; add <code>--force-if-includes</code>',
+              'Một lượt fetch nền đã cập nhật ref theo dõi khiến lease khớp với máy chủ; hãy thêm <code>--force-if-includes</code>',
             ),
           ],
           correct: 3,
@@ -1213,20 +1213,20 @@ export default {
           ),
           options: [
             B(
-              'Delete the line, commit, and force-push over the bad commit before anyone fetches it',
-              'Xoá dòng đó, commit, rồi force-push đè lên commit hỏng trước khi có ai kịp fetch',
+              'Delete the line, commit, and force-push over the bad commit before anyone fetches',
+              'Xoá dòng đó, commit rồi force-push đè lên commit hỏng trước khi ai kịp fetch',
             ),
             B(
-              '<b>Rotate the credential</b> — revoke it at the provider and issue a new one; bots scrape public GitHub for credential patterns continuously and act within minutes, so cleaning history on a still-valid key is theatre',
-              '<b>Đổi khoá</b> — thu hồi ở nhà cung cấp và phát khoá mới; các bot quét GitHub công khai tìm mẫu thông tin xác thực liên tục và ra tay trong vài phút, nên dọn lịch sử trên một khoá còn hiệu lực chỉ là diễn trò',
+              'Revoke the key at the provider and issue a new one — bots scrape public GitHub within minutes',
+              'Thu hồi khoá ở nhà cung cấp và cấp khoá mới — bot quét GitHub công khai chỉ trong vài phút',
             ),
             B(
-              'Run <code>git filter-repo --invert-paths --path .env</code> on a mirror clone and force-push, then tell the team to re-clone',
-              'Chạy <code>git filter-repo --invert-paths --path .env</code> trên một bản clone gương rồi force-push, xong bảo cả nhóm clone lại',
+              'Run <code>git filter-repo --invert-paths --path .env</code> on a mirror clone, force-push, and ask everyone to re-clone',
+              'Chạy <code>git filter-repo --invert-paths --path .env</code> trên bản clone gương, force-push rồi bảo cả nhóm clone lại',
             ),
             B(
-              'Make the repository private, which removes it from search indexes and from the bots’ reach',
-              'Chuyển kho mã thành riêng tư, việc đó gỡ nó khỏi các chỉ mục tìm kiếm và khỏi tầm với của bot',
+              'Switch the repository to private immediately, removing the commit from search indexes and from bots’ reach',
+              'Chuyển kho mã sang riêng tư ngay lập tức để gỡ commit khỏi chỉ mục tìm kiếm và khỏi tầm với của bot',
             ),
           ],
           correct: 1,
@@ -1252,20 +1252,20 @@ export default {
           ),
           options: [
             B(
-              'Git hashes a header — the object <b>type</b> and <b>size</b>, a NUL byte, then the content — which is why a blob and a commit with identical bytes get different ids, and why <code>cat-file -t</code> can report a type with no lookup table',
-              'Git băm một phần đầu — <b>loại</b> và <b>kích thước</b> của đối tượng, một byte NUL, rồi mới tới nội dung — vì thế một blob và một commit có cùng dãy byte vẫn ra hai mã khác nhau, và vì thế <code>cat-file -t</code> báo được loại mà không cần bảng tra',
+              'Git prepends a header (type, size, and a NUL byte) before hashing, so different types get different ids',
+              'Git ghép phần đầu (loại, kích thước và một byte NUL) trước khi băm, nên khác loại sẽ ra mã khác',
             ),
             B(
-              'Git hashes the file path together with the content, which is how it detects that two files differ despite identical bytes',
-              'Git băm đường dẫn file cùng với nội dung, và đó là cách nó phát hiện hai file khác nhau dù dãy byte y hệt',
+              'Git hashes the file path together with the content, which is how it tells two files apart despite identical bytes',
+              'Git băm đường dẫn file cùng với nội dung, và đó là cách nó phân biệt hai file có dãy byte y hệt',
             ),
             B(
-              'Git hashes the zlib-compressed bytes, so the compression level is part of the object id and must never be changed',
-              'Git băm phần byte đã nén zlib, nên mức nén là một phần của mã định danh đối tượng và không bao giờ được thay đổi',
+              'Git hashes the zlib-compressed bytes, so the compression level is part of the object id and must never change',
+              'Git băm phần byte đã nén zlib, nên mức nén là một phần của mã định danh đối tượng và không được đổi',
             ),
             B(
-              'Git hashes the content alone; the prefix in the second command is only there to make the two byte streams the same length',
-              'Git chỉ băm mỗi nội dung; phần tiền tố ở lệnh thứ hai chỉ để hai luồng byte có cùng độ dài',
+              'Git hashes the content alone; the prefix only pads both byte streams to the same length',
+              'Git chỉ băm mỗi nội dung; tiền tố ở lệnh thứ hai chỉ để đệm hai luồng cùng độ dài',
             ),
           ],
           correct: 0,
@@ -1290,12 +1290,12 @@ export default {
               'Index, và vì thế <code>git ls-files --stage</code> liệt kê được đường dẫn còn kho đối tượng thì không',
             ),
             B(
-              'The <b>tree</b> — a blob is bytes with no name — so a rename writes a new tree that reuses the identical blob, and Git never records a rename at all; every "rename detection" is a similarity heuristic computed on demand',
-              '<b>Tree</b> — blob chỉ là các byte không tên — nên đổi tên là ghi ra một tree mới dùng lại đúng blob cũ, và Git chưa bao giờ ghi lại một phép đổi tên nào; mọi "phát hiện đổi tên" đều là một phép đoán độ giống nhau tính tại chỗ',
+              'The <b>tree</b> — blobs hold unnamed bytes, so a rename reuses the blob and rename detection is inferred later',
+              '<b>Tree</b> — blob chỉ lưu byte không tên, nên đổi tên dùng lại blob cũ và việc dò đổi tên chỉ là suy luận',
             ),
             B(
-              'The commit, alongside the author and the message, which is why <code>git show --stat</code> can list file names without reading any tree',
-              'Commit, nằm cạnh tác giả và lời nhắn, và vì thế <code>git show --stat</code> liệt kê được tên file mà không phải đọc tree nào',
+              'The commit, alongside the author and message, which is why <code>git show --stat</code> needs no tree lookup',
+              'Commit, nằm cạnh tác giả và lời nhắn, nên <code>git show --stat</code> liệt kê được file mà không đọc tree',
             ),
           ],
           correct: 2,
@@ -1307,31 +1307,31 @@ export default {
 
         mcq({
           prompt: B(
-            'You just destroyed a branch with <code>reset --hard</code> and are about to recover it from the reflog. Someone suggests running <code>git gc --prune=now</code> first "to tidy up". What happens?',
-            'Bạn vừa phá một nhánh bằng <code>reset --hard</code> và sắp cứu nó lại từ reflog. Có người bảo chạy <code>git gc --prune=now</code> trước "cho gọn". Chuyện gì xảy ra?',
+            'You just destroyed a branch with <code>reset --hard</code> and are about to recover it from the reflog. Someone suggests running <code>git reflog expire --expire=now --all &amp;&amp; git gc --prune=now</code> first "to tidy up". What happens?',
+            'Bạn vừa phá một nhánh bằng <code>reset --hard</code> và sắp cứu nó lại từ reflog. Có người bảo chạy <code>git reflog expire --expire=now --all &amp;&amp; git gc --prune=now</code> trước "cho gọn". Chuyện gì xảy ra?',
           ),
           options: [
             B(
-              'Nothing harmful — <code>gc</code> only repacks loose objects into a packfile, and packed objects are still reachable by hash',
-              'Không có gì hại — <code>gc</code> chỉ gói các đối tượng rời vào một packfile, và đối tượng đã gói vẫn với tới được bằng mã băm',
+              'Nothing harmful — it only repacks loose objects into a packfile while keeping old commits reachable by hash',
+              'Không có gì hại — lệnh chỉ gói các đối tượng rời vào packfile, còn mọi commit cũ vẫn truy được bằng mã băm',
             ),
             B(
-              'The recovery gets faster, because <code>gc</code> also rebuilds the reflog index that <code>HEAD@{n}</code> reads',
-              'Việc cứu sẽ nhanh hơn, vì <code>gc</code> dựng lại luôn chỉ mục reflog mà <code>HEAD@{n}</code> đọc',
+              'Recovery gets faster because expiring compacts the reflog index that <code>HEAD@{n}</code> reads from disk',
+              'Việc cứu sẽ nhanh hơn vì lệnh nén lại chỉ mục reflog mà <code>HEAD@{n}</code> cần đọc trên đĩa',
             ),
             B(
-              'Git refuses, printing a warning that unreachable objects are still referenced by the reflog',
-              'Git từ chối và in cảnh báo rằng các đối tượng không với tới được vẫn đang được reflog tham chiếu',
+              'Git refuses to prune and warns that unreachable commits from the recent <code>reset --hard</code> still exist',
+              'Git từ chối xoá và cảnh báo rằng các commit vừa rời khỏi nhánh sau <code>reset --hard</code> vẫn còn',
             ),
             B(
-              'It deletes unreachable objects <b>immediately, with no grace period</b> — including the very commits you were about to recover, since the safety net is exactly that expiry window',
-              'Nó xoá các đối tượng không với tới được <b>ngay lập tức, không có thời gian ân hạn</b> — kể cả đúng những commit bạn sắp cứu, vì tấm lưới an toàn chính là cái khoảng ân hạn ấy',
+              'Reflog pointers are wiped and <code>--prune=now</code> deletes those commits right away, with no grace period',
+              'Con trỏ reflog bị xoá sạch và <code>--prune=now</code> huỷ ngay những commit ấy, không còn thời gian ân hạn',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Lesson 9.3 attaches a danger callout to this and says it plainly: never run <code>--prune=now</code> while you are trying to rescue something, because that is exactly backwards. Normal <code>git gc</code> does four things — pack loose objects, pack refs, expire reflog entries (reachable after 90 days, unreachable after 30), and delete objects that no ref and no reflog entry can reach. That last step is when a "deleted" commit truly disappears, and the two expiry windows are the whole reason chapter 4 can promise that anything committed is recoverable. <code>--prune=now</code> removes the grace period, so an object that is unreachable this second is gone this second. Option 1 describes the harmless half of <code>gc</code> correctly, which is why the suggestion sounds reasonable — repacking really is safe; it is the pruning that is not.',
-            'Bài 9.3 gắn một khối cảnh báo đỏ vào đây và nói thẳng: đừng bao giờ chạy <code>--prune=now</code> trong lúc đang cố cứu thứ gì đó, vì làm thế là ngược hoàn toàn. <code>git gc</code> bình thường làm bốn việc — gói các đối tượng rời, gói các ref, cho hết hạn các mục reflog (với tới được thì 90 ngày, không với tới được thì 30 ngày), và xoá những đối tượng mà không ref nào và không mục reflog nào với tới. Bước cuối chính là lúc một commit "đã xoá" thật sự biến mất, và hai khoảng hết hạn ấy là toàn bộ lý do chương 4 dám hứa rằng thứ gì đã commit thì cứu được. <code>--prune=now</code> gỡ bỏ thời gian ân hạn, nên một đối tượng không với tới được vào giây này là mất luôn ở giây này. Phương án 1 mô tả đúng nửa vô hại của <code>gc</code>, và vì thế lời gợi ý nghe rất hợp lý — gói lại thì thật sự an toàn; chỉ có phần xoá là không.',
+            'Verified on git 2.51.1, and lesson 9.3 attaches a danger callout to this: never expire reflogs and prune while you are trying to rescue something. Normal <code>git gc</code> keeps objects that are still referenced by any reflog entry (reachable entries stay 90 days, unreachable 30 days) — in fact, running <code>git gc --prune=now</code> <em>alone</em> still spares commits pointed to by an unexpired reflog. Once you run <code>git reflog expire --expire=now --all</code> first, however, those reflog pointers are gone immediately, and <code>git gc --prune=now</code> removes the grace period and deletes the unreachable commits on the spot. Option 1 describes only the harmless repacking half of <code>gc</code>.',
+            'Đã kiểm trên git 2.51.1, và bài 9.3 gắn cảnh báo đỏ cho đúng chỗ này: đừng bao giờ xoá hạn reflog rồi prune khi đang cố cứu dữ liệu. <code>git gc</code> bình thường vẫn giữ mọi đối tượng còn được reflog trỏ tới (mục với tới được giữ 90 ngày, không với tới được giữ 30 ngày) — thực tế chỉ chạy riêng <code>git gc --prune=now</code> thì commit còn nằm trong reflog vẫn sống. Nhưng khi chạy <code>git reflog expire --expire=now --all</code> trước, các con trỏ reflog bị xoá sạch ngay, rồi <code>git gc --prune=now</code> bỏ luôn thời gian ân hạn và huỷ thẳng các commit không còn ai trỏ tới. Phương án 1 chỉ mô tả nửa vô hại là đóng gói lại của <code>gc</code>.',
           ),
         }),
 
@@ -1347,20 +1347,20 @@ export default {
           ),
           options: [
             B(
-              'Each worktree has its own HEAD and index but they share refs, so two directories committing to one branch would leave it in a state neither of them expects — the refusal is protection, and <code>--detach</code> or another branch is the way round it',
-              'Mỗi worktree có HEAD và index riêng nhưng dùng chung các ref, nên hai thư mục cùng commit lên một nhánh sẽ để nhánh ở một trạng thái mà không thư mục nào lường trước — lời từ chối là để bảo vệ, và lối đi vòng là <code>--detach</code> hoặc một nhánh khác',
+              'Worktrees share refs, so two checkouts of one branch would collide; use <code>--detach</code> or another branch',
+              'Các worktree dùng chung ref nên hai nơi cùng trỏ một nhánh sẽ xung đột; dùng <code>--detach</code> hoặc nhánh khác',
             ),
             B(
-              'Because the two worktrees have separate object databases, and checking out the same branch twice would duplicate every object on disk',
-              'Vì hai worktree có hai kho đối tượng riêng, và checkout cùng một nhánh hai lần sẽ nhân đôi mọi đối tượng trên đĩa',
+              'Each worktree keeps its own separate object database, so checking out one branch twice would duplicate every object',
+              'Mỗi worktree có kho đối tượng riêng nên checkout cùng một nhánh hai lần sẽ nhân đôi toàn bộ đối tượng trên đĩa',
             ),
             B(
-              'Because a branch is a 41-byte file and a file cannot be opened by two processes at once, which is what <code>cannot lock ref</code> means',
-              'Vì một nhánh là một file 41 byte và một file thì không thể được hai tiến trình mở cùng lúc, đó chính là ý nghĩa của <code>cannot lock ref</code>',
+              'A branch is a 41-byte file that only one process can lock at a time, which is why Git blocks concurrent checkouts',
+              'Một nhánh là file 41 byte chỉ cho một tiến trình giữ khoá một lúc, nên Git chặn mở cùng nhánh ở hai chỗ',
             ),
             B(
-              'It is a licensing restriction of the worktree feature, lifted by setting <code>worktree.allowSharedCheckout</code>',
-              'Đó là một hạn chế về giấy phép của tính năng worktree, gỡ được bằng cách đặt <code>worktree.allowSharedCheckout</code>',
+              'It is a default guard on worktrees that you can turn off with <code>worktree.allowSharedCheckout</code>',
+              'Đây là chốt chặn mặc định của worktree liên kết và có thể tắt đi bằng cài đặt <code>worktree.allowSharedCheckout</code>',
             ),
           ],
           correct: 0,
@@ -1377,26 +1377,26 @@ export default {
           ),
           options: [
             B(
-              'Parent first — the parent’s gitlink reserves the commit id on the server, and pushing the submodule afterwards fills in the objects behind it, which is why the parent is the one that must arrive first',
-              'Kho cha trước — gitlink của kho cha giữ chỗ cho mã commit trên máy chủ, rồi push submodule sau sẽ điền các đối tượng nằm sau nó vào, và vì thế kho cha là thứ phải tới trước',
+              'Parent first — the parent’s gitlink reserves the commit id on the server, and pushing the submodule afterward fills in the objects behind it',
+              'Kho cha trước — gitlink của kho cha giữ chỗ cho mã commit trên máy chủ, rồi push submodule sau sẽ điền các đối tượng vào',
             ),
             B(
-              'The order does not matter as long as both are pushed before anyone runs <code>git submodule update</code>, because that command fetches from both remotes and resolves whatever it finds',
-              'Thứ tự không quan trọng, miễn cả hai được push trước khi có ai chạy <code>git submodule update</code>, vì lệnh đó fetch từ cả hai remote và tự phân giải bất cứ thứ gì nó tìm thấy',
+              'Order does not matter as long as both are pushed before anyone runs <code>git submodule update</code>, which fetches from both remotes',
+              'Thứ tự không quan trọng miễn cả hai được push trước khi ai đó chạy <code>git submodule update</code> để fetch cả hai remote',
             ),
             B(
-              '<b>Submodule first, then the parent</b> — the parent stores only a commit id (a gitlink, mode <code>160000</code>), so pushing it first pins a commit that exists only on your machine and colleagues get <code>fatal: reference is not a tree</code>',
-              '<b>Submodule trước, rồi mới tới kho cha</b> — kho cha chỉ lưu một mã commit (một gitlink, chế độ <code>160000</code>), nên push nó trước là ghim vào một commit chỉ tồn tại trên máy bạn, và đồng nghiệp nhận <code>fatal: reference is not a tree</code>',
+              '<b>Submodule first, then the parent</b> — the parent stores only a commit id, so pushing it first breaks colleagues’ fetch of that commit',
+              '<b>Submodule trước, kho cha sau</b> — kho cha chỉ lưu mã commit (gitlink), nên push trước sẽ khiến đồng nghiệp fetch lỗi',
             ),
             B(
-              'Only the parent needs pushing — <code>git push</code> follows the gitlink and pushes the submodule automatically',
-              'Chỉ cần push kho cha — <code>git push</code> đi theo gitlink và tự đẩy submodule lên',
+              'Only the parent needs pushing — <code>git push</code> follows the gitlink and pushes any new submodule commits automatically',
+              'Chỉ cần push kho cha — <code>git push</code> tự đi theo gitlink và đẩy luôn các commit mới của submodule lên máy chủ',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'Lesson 10.2. What makes submodules feel strange is exactly what makes this rule necessary: the parent repository does not contain the library’s code, it contains <b>forty characters</b>. <code>git ls-files --stage</code> shows mode <code>160000</code> for the path, which is neither a blob nor a tree but a <em>gitlink</em> — a pointer to one specific commit in another repository. Push the parent first and that pointer names a commit the server has never heard of, so every colleague’s <code>git submodule update</code> fails with an error that never mentions ordering. The course offers a way to stop having to remember: <code>git push --recurse-submodules=check</code> makes Git refuse the parent push while a pinned submodule commit is missing upstream. Option 4 describes <code>=on-demand</code>, which is a different setting and not the default.',
-            'Bài 10.2. Cái làm submodule có cảm giác kỳ quặc chính là cái khiến luật này cần thiết: kho cha không chứa mã của thư viện, nó chứa <b>bốn mươi ký tự</b>. <code>git ls-files --stage</code> hiện chế độ <code>160000</code> cho đường dẫn đó — không phải blob cũng không phải tree, mà là một <em>gitlink</em>, con trỏ tới một commit cụ thể trong một kho khác. Push kho cha trước thì con trỏ ấy gọi tên một commit mà máy chủ chưa từng nghe tới, nên lệnh <code>git submodule update</code> của mọi đồng nghiệp đều gãy với một lỗi không hề nhắc gì tới thứ tự. Giáo trình đưa ra cách để khỏi phải nhớ: <code>git push --recurse-submodules=check</code> khiến Git từ chối lượt push kho cha chừng nào commit submodule được ghim còn thiếu ở trên máy chủ. Phương án 4 mô tả <code>=on-demand</code>, một thiết lập khác và không phải mặc định.',
+            'Lesson 10.2. What makes submodules feel strange is exactly what makes this rule necessary: the parent repository does not contain the library’s code, it contains <b>forty characters</b>. <code>git ls-files --stage</code> shows mode <code>160000</code> for the path, which is neither a blob nor a tree but a <em>gitlink</em> — a pointer to one specific commit in another repository. Push the parent first and that pointer names a commit the server has never heard of, so every colleague’s <code>git submodule update</code> fails (on git 2.51.1: <code>upload-pack: not our ref … Direct fetching of that commit failed</code>; older Git printed <code>fatal: reference is not a tree</code>). The course offers a way to stop having to remember: <code>git push --recurse-submodules=check</code> makes Git refuse the parent push while a pinned submodule commit is missing upstream. Option 4 describes <code>=on-demand</code>, which is a different setting and not the default.',
+            'Bài 10.2. Cái làm submodule có cảm giác kỳ quặc chính là cái khiến luật này cần thiết: kho cha không chứa mã của thư viện, nó chứa <b>bốn mươi ký tự</b>. <code>git ls-files --stage</code> hiện chế độ <code>160000</code> cho đường dẫn đó — không phải blob cũng không phải tree, mà là một <em>gitlink</em>, con trỏ tới một commit cụ thể trong một kho khác. Push kho cha trước thì con trỏ ấy gọi tên một commit mà máy chủ chưa từng nghe tới, nên lệnh <code>git submodule update</code> của mọi đồng nghiệp đều gãy (trên git 2.51.1 báo <code>upload-pack: not our ref … Direct fetching of that commit failed</code>; các bản Git cũ hơn in <code>fatal: reference is not a tree</code>). Giáo trình đưa ra cách để khỏi phải nhớ: <code>git push --recurse-submodules=check</code> khiến Git từ chối lượt push kho cha chừng nào commit submodule được ghim còn thiếu ở trên máy chủ. Phương án 4 mô tả <code>=on-demand</code>, một thiết lập khác và không phải mặc định.',
           ),
         }),
 
@@ -1444,20 +1444,20 @@ export default {
           ),
           options: [
             B(
-              'Masking is a <b>string match</b> on the log output, so any transformation defeats it — <code>echo $SECRET | base64</code> prints the value in a form the masker does not recognise',
-              'Che là một phép <b>so khớp chuỗi</b> trên đầu ra log, nên bất kỳ phép biến đổi nào cũng vô hiệu hoá nó — <code>echo $SECRET | base64</code> in ra giá trị dưới dạng mà bộ che không nhận ra',
+              'Masking does a literal string match on logs, so transforming it (e.g., <code>echo $SECRET | base64</code>) leaks it',
+              'Bộ che chỉ so khớp chuỗi nguyên văn trên log, nên biến đổi đi (vd <code>echo $SECRET | base64</code>) sẽ làm lộ',
             ),
             B(
-              'Masking is applied at the process level, so a secret cannot leave the runner in any encoding, including through a network call',
-              'Che được áp ở mức tiến trình, nên một secret không thể rời khỏi runner dưới bất kỳ mã hoá nào, kể cả qua một lời gọi mạng',
+              'Masking is enforced at the process level, so a secret cannot leave the runner in any encoding, even over the network',
+              'Bộ che áp ở mức tiến trình nên secret không thể rời khỏi runner dưới bất kỳ mã hoá nào, kể cả qua kết nối mạng',
             ),
             B(
-              'Masking covers everything under <code>secrets.</code> plus anything derived from it, because Actions tracks data flow through the shell',
-              'Che bao trùm mọi thứ dưới <code>secrets.</code> cộng mọi thứ dẫn xuất từ đó, vì Actions theo dõi được luồng dữ liệu qua shell',
+              'Masking covers <code>secrets.</code> plus derived values by tracking data flow in the shell',
+              'Bộ che phủ mọi thứ dưới <code>secrets.</code> và dữ liệu dẫn xuất nhờ theo dõi luồng shell',
             ),
             B(
-              'Masking only applies to workflows triggered by <code>push</code>; on <code>pull_request</code> secrets are not available at all, so nothing needs masking',
-              'Che chỉ áp dụng cho workflow chạy bởi <code>push</code>; với <code>pull_request</code> thì secret không hề khả dụng nên không có gì cần che',
+              'Masking only runs on <code>push</code> workflows; on <code>pull_request</code> secrets are unavailable so nothing needs masking',
+              'Bộ che chỉ chạy trên workflow <code>push</code>; với <code>pull_request</code> thì secret không khả dụng nên không cần che',
             ),
           ],
           correct: 0,
@@ -1475,20 +1475,20 @@ export default {
           ),
           options: [
             B(
-              'Their Git is older than 2.9 and ignores hooks written in bash; ask them to upgrade Git',
-              'Git của họ cũ hơn bản 2.9 nên bỏ qua các hook viết bằng bash; bảo họ nâng cấp Git',
+              'Their Git client is older than 2.9 and skips hooks written in bash; upgrading Git fixes it immediately',
+              'Bản Git của họ cũ hơn 2.9 nên bỏ qua các hook viết bằng bash; nâng cấp Git sẽ chạy được ngay',
             ),
             B(
-              'The hook ran but exited 0 because their staged diff was empty at the time; add <code>--diff-filter=ACM</code> and it will catch it',
-              'Hook có chạy nhưng thoát 0 vì lúc đó diff trong index của họ rỗng; thêm <code>--diff-filter=ACM</code> là bắt được',
+              'The hook ran and exited 0 because their staged diff was empty; adding <code>--diff-filter=ACM</code> catches the secret',
+              'Hook có chạy nhưng thoát 0 vì diff trong index của họ rỗng; thêm <code>--diff-filter=ACM</code> sẽ bắt được bí mật',
             ),
             B(
-              '<code>.git/</code> is not part of the repository, so hooks are <b>never cloned</b> — the fix is a committed <code>.githooks/</code> directory plus <code>core.hooksPath</code>, or husky whose <code>prepare</code> script installs on <code>npm install</code>',
-              '<code>.git/</code> không phải một phần của kho mã, nên hook <b>không bao giờ được clone theo</b> — cách sửa là một thư mục <code>.githooks/</code> có commit cộng với <code>core.hooksPath</code>, hoặc dùng husky với script <code>prepare</code> tự cài lúc <code>npm install</code>',
+              '<code>.git/</code> is never cloned — commit hooks in <code>.githooks/</code> with <code>core.hooksPath</code> or install them via husky',
+              '<code>.git/</code> không được clone theo — hãy commit hook vào <code>.githooks/</code> với <code>core.hooksPath</code> hoặc dùng husky',
             ),
             B(
-              'Hooks are cloned but arrive without the executable bit; a single <code>chmod +x .git/hooks/pre-commit</code> on their machine fixes it permanently',
-              'Hook có được clone theo nhưng về mà mất bit thực thi; một lệnh <code>chmod +x .git/hooks/pre-commit</code> trên máy họ là xong vĩnh viễn',
+              'Hooks are cloned without the executable bit; running <code>chmod +x .git/hooks/pre-commit</code> once fixes it permanently',
+              'Hook có được clone về nhưng bị mất bit thực thi; chạy <code>chmod +x .git/hooks/pre-commit</code> một lần sẽ sửa vĩnh viễn',
             ),
           ],
           correct: 2,
@@ -1505,26 +1505,26 @@ export default {
           ),
           options: [
             B(
-              'The commit hash — it is computed over the author and committer fields as well as the tree, so a forged name produces a hash that no longer matches what the server recomputes, and the push is rejected as corrupt',
-              'Mã băm của commit — nó được tính trên cả trường tác giả và trường người commit lẫn tree, nên một cái tên giả sẽ cho ra mã băm không khớp với thứ máy chủ tính lại, và lượt push bị từ chối vì hỏng',
+              'The commit hash — because it covers the author and committer fields alongside the tree, a forged name produces a mismatched hash and the server rejects the push',
+              'Mã băm commit — vì nó tính trên cả trường tác giả lẫn tree, một cái tên giả sẽ tạo mã băm sai lệch và máy chủ từ chối lượt push',
             ),
             B(
-              'Pushing over SSH, since the key you authenticate with is registered to your GitHub account and the server stamps each commit it receives with the identity of the connection that delivered it',
-              'Việc push qua SSH, vì cái khoá bạn dùng để xác thực đã đăng ký với tài khoản GitHub của bạn và máy chủ đóng dấu lên mỗi commit nó nhận được bằng danh tính của kết nối đã chuyển commit đó tới',
+              'Pushing over SSH — your SSH key belongs to your GitHub account, so the server stamps every incoming commit with that verified identity',
+              'Push qua SSH — khoá xác thực đã gắn với tài khoản GitHub của bạn, nên máy chủ đóng dấu danh tính tài khoản đó lên từng commit gửi lên',
             ),
             B(
-              'Branch protection with required reviews, which records who approved each commit that reached <code>main</code> and therefore ties every merged change to at least two named accounts in the audit log',
-              'Bảo vệ nhánh kèm review bắt buộc, thứ ghi lại ai đã duyệt từng commit đi vào <code>main</code> và nhờ đó buộc mọi thay đổi được merge vào ít nhất hai tài khoản có tên trong nhật ký kiểm toán',
+              'Branch protection with required reviews — it records who approved each commit reaching <code>main</code>, tying every merged change to two accounts in the audit log',
+              'Bảo vệ nhánh kèm review bắt buộc — hệ thống ghi lại ai duyệt từng commit vào <code>main</code>, gắn mọi thay đổi với ít nhất hai tài khoản trong nhật ký',
             ),
             B(
-              'A <b>signature</b> — with <code>gpg.format ssh</code>, <code>user.signingkey</code> and <code>commit.gpgsign true</code>, the commit carries cryptographic proof that the holder of a specific private key produced that exact content; <code>git log --format=&#x27;%h %G? %s&#x27;</code> shows <code>G</code>, <code>U</code>, <code>B</code> or <code>N</code> per commit',
-              'Một <b>chữ ký</b> — với <code>gpg.format ssh</code>, <code>user.signingkey</code> và <code>commit.gpgsign true</code>, commit mang theo bằng chứng mật mã rằng người giữ một khoá riêng cụ thể đã tạo ra đúng nội dung ấy; <code>git log --format=&#x27;%h %G? %s&#x27;</code> hiện <code>G</code>, <code>U</code>, <code>B</code> hay <code>N</code> cho từng commit',
+              'A cryptographic <b>signature</b> (e.g., <code>gpg.format ssh</code> with <code>commit.gpgsign true</code>) proving a private key signed the commit, checked with <code>%G?</code>',
+              '<b>Chữ ký</b> mật mã (vd <code>gpg.format ssh</code> và <code>commit.gpgsign true</code>) chứng minh một khoá riêng cụ thể đã ký commit đó, kiểm tra qua <code>%G?</code>',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Lesson 12.2. The author field is whatever <code>user.name</code> and <code>user.email</code> say, and Git cannot verify it — a distributed system has no central authority to ask. Option 1 mistakes integrity for identity: the hash does cover the author field, so it proves the <em>content</em> was not altered, and proves nothing about who wrote it. Option 2 confuses the two uses of one key: authenticating a push says who opened the connection, not who authored each commit, which is why GitHub makes you register the same public key a <b>second</b> time with type "Signing Key" — registering it only as an Authentication key is why the badge says <em>Unverified</em> rather than nothing at all. Know the limits too: rebase and squash create new commits, so the original signature does not survive them, and a Verified badge is an identity signal, not a quality one. If you sign only one thing, sign release tags.',
-            'Bài 12.2. Trường tác giả là bất cứ thứ gì <code>user.name</code> và <code>user.email</code> ghi, và Git không kiểm chứng được — một hệ phân tán không có cơ quan trung ương nào để hỏi. Phương án 1 nhầm toàn vẹn với danh tính: mã băm đúng là bao gồm trường tác giả, nên nó chứng minh <em>nội dung</em> không bị sửa, và không chứng minh gì về việc ai viết. Phương án 2 lẫn hai công dụng của một cái khoá: xác thực lúc push cho biết ai mở kết nối, chứ không cho biết ai là tác giả từng commit — và vì thế GitHub bắt bạn đăng ký đúng cái khoá công khai ấy <b>lần thứ hai</b> với loại "Signing Key"; chỉ đăng ký nó như khoá xác thực chính là lý do phù hiệu ghi <em>Unverified</em> chứ không phải không hiện gì. Cũng nên biết giới hạn: rebase và squash tạo ra commit mới nên chữ ký gốc không sống sót, và phù hiệu Verified là tín hiệu về danh tính chứ không phải về chất lượng. Nếu chỉ ký được một thứ, hãy ký tag phát hành.',
+            'Lesson 12.2. The author field is whatever <code>user.name</code> and <code>user.email</code> say, and Git cannot verify it — a distributed system has no central authority to ask. Configuring <code>gpg.format ssh</code>, <code>user.signingkey</code>, and <code>commit.gpgsign true</code> embeds a cryptographic signature; <code>git log --format=&#x27;%h %G? %s&#x27;</code> reports its status per commit (<code>G</code> good, <code>B</code> bad, <code>U</code> unknown validity, <code>X</code> expired signature, <code>Y</code> expired key, <code>R</code> revoked key, <code>E</code> cannot be checked, <code>N</code> none). Option 1 mistakes integrity for identity: the hash covers the author field, so it proves the <em>content</em> was not altered, not who wrote it. Option 2 confuses the two uses of one key: authenticating a push says who opened the connection, not who authored each commit, which is why GitHub makes you register the same public key a <b>second</b> time as a "Signing Key". Know the limits too: rebase and squash create new commits, so the original signature does not survive them, and a Verified badge is an identity signal, not a quality one. If you sign only one thing, sign release tags.',
+            'Bài 12.2. Trường tác giả là bất cứ thứ gì <code>user.name</code> và <code>user.email</code> ghi, và Git không kiểm chứng được — một hệ phân tán không có cơ quan trung ương nào để hỏi. Cấu hình <code>gpg.format ssh</code>, <code>user.signingkey</code> và <code>commit.gpgsign true</code> gắn chữ ký mật mã vào commit; <code>git log --format=&#x27;%h %G? %s&#x27;</code> báo trạng thái từng commit (<code>G</code> hợp lệ, <code>B</code> hỏng, <code>U</code> chưa rõ độ tin cậy, <code>X</code> chữ ký hết hạn, <code>Y</code> khoá hết hạn, <code>R</code> khoá bị thu hồi, <code>E</code> không kiểm được, <code>N</code> không ký). Phương án 1 nhầm toàn vẹn với danh tính: mã băm bao gồm trường tác giả nên chứng minh <em>nội dung</em> không bị sửa, chứ không chứng minh ai viết. Phương án 2 lẫn hai công dụng của một cái khoá: xác thực lúc push cho biết ai mở kết nối, chứ không cho biết ai là tác giả từng commit — vì thế GitHub bắt đăng ký đúng khoá công khai ấy <b>lần thứ hai</b> với loại "Signing Key". Cũng nên biết giới hạn: rebase và squash tạo commit mới nên chữ ký gốc không sống sót, và phù hiệu Verified là tín hiệu về danh tính chứ không phải chất lượng. Nếu chỉ ký được một thứ, hãy ký tag phát hành.',
           ),
         }),
 
@@ -1536,20 +1536,20 @@ export default {
           ),
           options: [
             B(
-              'You committed on a detached <code>HEAD</code>, so no branch pointer moved and nothing refers to those commits now — they are alive and unreferenced; <code>git reflog</code> lists them and <code>git switch -c rescue &lt;hash&gt;</code> parks them on a branch',
-              'Bạn đã commit khi <code>HEAD</code> lìa cành, nên không con trỏ nhánh nào nhúc nhích và giờ không có gì trỏ tới ba commit ấy — chúng còn sống và không ai tham chiếu; <code>git reflog</code> liệt kê chúng và <code>git switch -c rescue &lt;mã băm&gt;</code> neo chúng vào một nhánh',
+              'You committed on detached <code>HEAD</code>, leaving them unreferenced; recover via <code>git reflog</code> and <code>git switch -c</code>',
+              'Bạn commit khi <code>HEAD</code> lìa cành nên chúng không còn nhánh trỏ tới; cứu bằng <code>git reflog</code> và <code>git switch -c</code>',
             ),
             B(
-              'Switching branches with uncommitted work discarded them; <code>git stash list</code> holds the automatic stash Git made',
-              'Chuyển nhánh khi còn việc chưa commit đã làm mất chúng; <code>git stash list</code> đang giữ bản stash tự động mà Git tạo ra',
+              'Switching branches with uncommitted work discarded them; <code>git stash list</code> holds the automatic stash Git created for them',
+              'Chuyển nhánh khi còn việc chưa commit làm mất chúng; <code>git stash list</code> giữ bản stash tự động mà Git đã tạo sẵn',
             ),
             B(
-              'They went to the commit you checked out, which now has three children; <code>git log --all</code> shows them under that hash',
-              'Chúng đi vào commit bạn đã checkout, và commit đó giờ có ba con; <code>git log --all</code> hiện chúng dưới mã băm ấy',
+              'They remain attached to the commit you checked out, which now has three children; <code>git log --all</code> prints them under that hash',
+              'Chúng vẫn gắn vào commit bạn đã checkout và commit đó giờ có ba con; <code>git log --all</code> sẽ hiện chúng dưới mã băm ấy',
             ),
             B(
-              'Git garbage-collected them on the switch, because a detached <code>HEAD</code> is explicitly excluded from the reflog',
-              'Git đã dọn rác chúng ngay lúc chuyển nhánh, vì <code>HEAD</code> lìa cành bị loại trừ khỏi reflog một cách tường minh',
+              'Git garbage-collected them on the switch, because detached <code>HEAD</code> commits are skipped by reflog',
+              'Git đã dọn rác chúng ngay lúc chuyển nhánh, vì commit tạo khi <code>HEAD</code> lìa cành bị loại trừ khỏi reflog',
             ),
           ],
           correct: 0,
@@ -1566,20 +1566,20 @@ export default {
           ),
           options: [
             B(
-              'Step 1, the commit list, because a stray "wip" subject is the clearest sign a branch is not ready for review',
-              'Bước 1, danh sách commit, vì một tiêu đề "wip" sót lại là dấu hiệu rõ nhất cho thấy nhánh chưa sẵn sàng để review',
+              'Step 1, the commit list, because a leftover "wip" subject is the clearest signal that a branch is not ready for review',
+              'Bước 1, danh sách commit, vì một tiêu đề "wip" sót lại là dấu hiệu rõ nhất cho thấy nhánh chưa sẵn sàng review',
             ),
             B(
-              'Step 3, reading the full diff as a stranger would, because it is the only step that can catch a logic error',
-              'Bước 3, đọc diff đầy đủ bằng con mắt người lạ, vì đó là bước duy nhất bắt được lỗi logic',
+              'Step 3, reading the full diff with fresh eyes, because it is the only step that catches a logic error',
+              'Bước 3, đọc diff đầy đủ bằng con mắt người lạ, vì đó là bước duy nhất bắt được một lỗi logic tinh vi',
             ),
             B(
-              'Step 4, <code>git diff --check</code>, because it is the only mechanical check and mechanical checks beat human attention',
-              'Bước 4, <code>git diff --check</code>, vì nó là phép kiểm máy móc duy nhất và kiểm máy móc thì hơn sự chú ý của con người',
+              'Step 4, <code>git diff --check</code>, because it is the only automated check and automated checks beat human attention',
+              'Bước 4, <code>git diff --check</code>, vì nó là phép kiểm tự động duy nhất và kiểm tự động luôn hơn mắt người',
             ),
             B(
-              'Step 2, the <b>file list</b> — an unexpected file is almost always a secret, a build artefact or a lockfile you did not mean to regenerate, and ten seconds of reading it has caught more problems than any linter in the course',
-              'Bước 2, <b>danh sách file</b> — một file lạ xuất hiện gần như luôn là một bí mật, một sản phẩm build, hoặc một lockfile bạn không định sinh lại, và mười giây đọc nó đã bắt được nhiều vấn đề hơn bất kỳ linter nào trong khoá',
+              'Step 2, the <b>file list</b> — an unexpected path is usually a leaked secret, build artifact, or accidental lockfile',
+              'Bước 2, <b>danh sách file</b> — một đường dẫn lạ thường là bí mật bị lộ, file build, hoặc lockfile tạo nhầm',
             ),
           ],
           correct: 3,

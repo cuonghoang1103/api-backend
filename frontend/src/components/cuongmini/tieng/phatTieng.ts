@@ -23,7 +23,7 @@ export function ganTieng(): void {
   /* Biết trang nào đang dùng micro mà không phải sửa từng nơi thu âm: ghi nhớ track lúc xin quyền, còn sống là đang thu. */
   const m = navigator.mediaDevices; if (m?.getUserMedia) { const goc = m.getUserMedia.bind(m); try { m.getUserMedia = async (r) => { const s = await goc(r); s.getAudioTracks().forEach((x) => micro.add(x)); return s; }; } catch { /* trình duyệt không cho bọc: vẫn còn luật theo trang */ } }
 }
-const dangThu = () => { for (const x of micro) if (x.readyState !== 'live') micro.delete(x); return micro.size > 0; };
+export const dangThuAm = () => { for (const x of micro) if (x.readyState !== 'live') micro.delete(x); return micro.size > 0; };
 const hoanNgu = () => { window.clearTimeout(nguDi); nguDi = window.setTimeout(() => { if (!dang) void ctx?.suspend(); }, 4000); };
 const coTiengKhac = () => useNutNoiStore.getState().manDay > 0 || !!window.speechSynthesis?.speaking || [...document.querySelectorAll('audio')].some((a) => !a.paused && !a.muted) || tiengSanh();
 let tiengSanh = () => false; /** Sảnh ngoại ngữ tự báo lúc đang nói câu dài, để hai giọng không chồng nhau. */
@@ -40,8 +40,10 @@ export function dungTieng(boTai = true): void { if (boTai) lan += 1; const s = d
 /** Kêu một tiếng nếu đúng lúc. Trả về false khi im. Không bao giờ ném lỗi: tiếng là phần thêm vào, hỏng thì thôi. */
 export function phatTieng(ten: TenTieng): boolean {
   if (typeof window === 'undefined') return false; const p = usePreferencesStore.getState(); if (p.tiengRobot === false) return false; const nay = performance.now(); const duong = boNgon(window.location.pathname); const tu = (x: number | undefined) => (x ? nay - x : null);
-  const im = imVi(ten, { bat: true, duong, daCham: daCham || !!navigator.userActivation?.hasBeenActive, an: document.hidden, video: dangXem(), nhac: useMusicStore.getState().isPlaying, ghiAm: dangThu(), dangNoi: coTiengKhac(), tuTruoc: tu(truoc), tuCung: tu(cung.get(ten)), tuChat: tu(truocChat) }); if (im) return false;
+  const im = imVi(ten, { bat: true, duong, daCham: daCham || !!navigator.userActivation?.hasBeenActive, an: document.hidden, video: dangXem(), nhac: useMusicStore.getState().isPlaying, ghiAm: dangThuAm(), dangNoi: coTiengKhac(), tuTruoc: tu(truoc), tuCung: tu(cung.get(ten)), tuChat: tu(truocChat) }); if (im) return false;
   truoc = nay; cung.set(ten, nay); if (laTiengChat(ten)) truocChat = nay; void keu(giongCho(duong, docGiong(p.giongRobot)), ten, doTo(p.amRobot ?? AM_MAC_DINH, new Date().getHours())); return true;
 }
 /** Nghe thử trong Cài đặt: người dùng bấm để nghe nên bỏ qua luật giãn cách và giờ khuya. */
 export const ngheThu = (g: GiongRobot, t: TenTieng = 'chao'): Promise<boolean> => keu(g, t, doTo(usePreferencesStore.getState().amRobot ?? AM_MAC_DINH, 12));
+/** Sảnh ngoại ngữ: robot vừa chạy vừa reo. Sảnh tự lo lúc nào được kêu và to bao nhiêu. */
+export const keuSanh = (g: GiongRobot, t: TenTieng, to: number): void => { void keu(g, t, to * 0.6); };

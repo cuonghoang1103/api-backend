@@ -5,17 +5,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { dangCuon } from '@/components/cuongmini/giacQuan';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
 import { useMusicStore } from '@/store/musicStore';
-import { chonCau, chonCauRanh, CO_TIENG, NHO_SANH, nhomTheoTinhHinh, tiengLuot, type CauNoi, type NhomCau, type TiengNoi, type TinhHinhSanh } from './cauNoi';
-import { daChamTrang, dangTat, datTat, dung, phat } from './tiengCuongMini';
+import { usePreferencesStore } from '@/store/preferencesStore';
+import { chonCau, chonCauRanh, chonCauTiem, CO_TIENG, NHO_SANH, nghiSanh, nhomTheoTinhHinh, tiengLuot, type CauNoi, type NhomCau, type TiengNoi, type TinhHinhSanh } from './cauNoi';
+import { daChamTrang, dangTat, datTat, dung, dungEm, keuDuongDi, phat } from './tiengCuongMini';
 
-/** nói xong nghỉ chừng này rồi nói câu khác */ const NGHI = 17_000; const NGHI_THEM = 9_000; /** không ai động tới trang lâu quá thì thôi nói một mình */ const VANG = 120_000;
 const thayRobot = () => { const r = document.querySelector('[data-cm-sanh]')?.getBoundingClientRect(); return !!r && r.bottom > 40 && r.top < window.innerHeight - 40; };
 
 /** `dangO`: robot đang đứng ở tiệm nào. `dangBan`: đang bước vào cửa thì đừng nói chen. */
 export function useCuongMiniSanh(tinhHinh: TinhHinhSanh | null, dangO?: () => TiengNoi | null, dangBan?: () => boolean) {
   const gan = useRef<string[]>([]); const lanRanh = useRef(0); const hoiO = useRef({ dangO, dangBan }); hoiO.current = { dangO, dangBan };
-  const [cau, datCau] = useState<CauNoi | null>(null); const [dangNoi, datDangNoi] = useState(false); const [tat, datTatLoa] = useState(false); const truoc = useRef<string | undefined>(undefined); const hen = useRef(0); const chuaChao = useRef<CauNoi | null>(null); const dangQuaCua = useRef(false);
-  useEffect(() => { datTatLoa(dangTat()); return () => { window.clearTimeout(hen.current); if (!dangQuaCua.current) dung(); }; }, []); // đang qua cửa thì để câu mời nói nốt trong lúc trang học hiện ra
+  const [cau, datCau] = useState<CauNoi | null>(null); const [dangNoi, datDangNoi] = useState(false); const tat = usePreferencesStore((x) => x.tiengRobot) === false; const coNhac = useMusicStore((x) => x.isPlaying); const cuoiCham = useRef(0); const truoc = useRef<string | undefined>(undefined); const hen = useRef(0); const chuaChao = useRef<CauNoi | null>(null); const dangQuaCua = useRef(false);
+  useEffect(() => () => { window.clearTimeout(hen.current); if (!dangQuaCua.current) dung(); }, []); // đang qua cửa thì để câu mời nói nốt trong lúc trang học hiện ra
 
   const noiCau = useCallback((c: CauNoi, imLang = false, nen?: string) => {
     truoc.current = c.id; gan.current = [...gan.current.filter((x) => x !== c.id), c.id].slice(-NHO_SANH); dangQuaCua.current = c.nhom.startsWith('vao'); datCau(c); window.clearTimeout(hen.current); datDangNoi(true); chuaChao.current = null;
@@ -34,17 +34,20 @@ export function useCuongMiniSanh(tinhHinh: TinhHinhSanh | null, dangO?: () => Ti
   }, [noiCau]);
 
   /** Bấm vào robot: một câu lúc rảnh, không trùng câu gần đây. */
-  const noiRanh = useCallback((tieng: TiengNoi) => noiCau(chonCauRanh(tieng, gan.current)), [noiCau]);
+  const noiRanh = useCallback((tieng: TiengNoi) => noiCau(chonCauRanh(tieng, gan.current, Math.random(), true)), [noiCau]);
+  /** Sang tiệm khác: rời đi thì dừng êm câu đang nói rồi reo một tiếng, tới nơi thì nói câu của tiệm đó. Lần nào cũng nói. Đang có nhạc thì chỉ đổi chữ. */
+  const lanDi = useRef(0); const sangTiem = useCallback((tieng: TiengNoi) => { dungEm(); if (!useMusicStore.getState().isPlaying) keuDuongDi(tieng, lanDi.current++); }, []);
+  const toiTiem = useCallback((tieng: TiengNoi) => { const c = chonCauTiem(tieng, gan.current); if (!noiCau(c, useMusicStore.getState().isPlaying) && !daChamTrang()) chuaChao.current = c; }, [noiCau]);
   /* Nói đều đều lúc rảnh: câu trước nói xong mới hẹn câu sau nên không bao giờ chồng tiếng. Đang có nhạc thì chỉ đổi chữ. */
   useEffect(() => {
-    if (!cau || dangNoi) return undefined; let h = 0; let cuoi = Date.now(); const cham = () => { cuoi = Date.now(); if (!h) hen(4000); };
+    if (!cau || dangNoi) return undefined; let h = 0; cuoiCham.current ||= Date.now(); /* giữ qua từng câu: nếu tính lại mỗi câu thì không bao giờ biết là đã vắng người */ const yen = () => Date.now() - cuoiCham.current; const cham = () => { const vang = yen(); cuoiCham.current = Date.now(); if (!h || vang > 90_000) { window.clearTimeout(h); hen(vang > 90_000 ? 1500 : 4000); } };
     const hen = (ms: number) => { h = window.setTimeout(() => {
-      h = 0; if (Date.now() - cuoi > VANG) return; const k = useNutNoiStore.getState(); if (document.hidden || k.ban || k.manDay || dangCuon() || hoiO.current.dangBan?.() || !thayRobot()) { hen(5000); return; }
+      h = 0; if (nghiSanh(yen()) === null) return; const k = useNutNoiStore.getState(); if (document.hidden || k.ban || k.manDay || dangCuon() || hoiO.current.dangBan?.() || !thayRobot()) { hen(5000); return; }
       const c = chonCauRanh(tiengLuot(lanRanh.current++, hoiO.current.dangO?.() ?? null), gan.current); if (!noiCau(c, useMusicStore.getState().isPlaying) && !daChamTrang()) chuaChao.current = c;
     }, ms); };
-    hen(NGHI + Math.random() * NGHI_THEM); const P = { passive: true } as const; const DS = ['pointermove', 'pointerdown', 'keydown', 'scroll'] as const; DS.forEach((t) => window.addEventListener(t, cham, P)); return () => { window.clearTimeout(h); DS.forEach((t) => window.removeEventListener(t, cham)); };
+    const nghi = nghiSanh(yen()); if (nghi !== null) hen(nghi); const P = { passive: true } as const; const DS = ['pointermove', 'pointerdown', 'keydown', 'scroll'] as const; DS.forEach((t) => window.addEventListener(t, cham, P)); return () => { window.clearTimeout(h); DS.forEach((t) => window.removeEventListener(t, cham)); };
   }, [cau, dangNoi, noiCau]);
 
-  const doiLoa = useCallback(() => { const m = !dangTat(); datTat(m); datTatLoa(m); if (m) datDangNoi(false); else if (cau) noiCau(cau); }, [cau, noiCau]);
-  return { cau, dangNoi, tat, noi, noiCau, noiRanh, doiLoa, im: dung };
+  const doiLoa = useCallback(() => { const m = !dangTat(); datTat(m); if (m) datDangNoi(false); else if (cau) noiCau(cau); }, [cau, noiCau]);
+  return { cau, dangNoi, tat, coNhac, noi, noiCau, noiRanh, sangTiem, toiTiem, doiLoa, im: dung };
 }

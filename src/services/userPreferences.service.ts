@@ -73,7 +73,7 @@ export const NOTIFY_TYPES = [
 export type NotifyType = (typeof NOTIFY_TYPES)[number];
 
 /** Giọng CuongMini người dùng được chọn. Trùng CAC_GIONG ở frontend/src/components/cuongmini/tieng/boTieng.ts (có test). */
-export const GIONG_ROBOT = ['nana', 'mochi', 'trung', 'trung-robot'] as const;
+export const GIONG_ROBOT = ['nana', 'viet', 'mochi', 'trung', 'trung-robot'] as const;
 export type GiongRobot = (typeof GIONG_ROBOT)[number];
 
 export interface UserPreferences {

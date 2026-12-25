@@ -1,7 +1,7 @@
 'use client';
 
 /** Trang /language, phong cách Cổ điển: trang giấy ấm, chữ là chính. Đủ mọi thứ của Con phố, không ảnh. */
-import { useMemo, useRef, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, type PointerEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/context/LocaleContext';
 import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
@@ -10,6 +10,7 @@ import { NutPhongCach } from '@/components/language/vo/NutPhongCach';
 import { SpeakerButton } from '@/components/language/primitives';
 import { CHU } from './chuNgoaiNgu';
 import { DanhSach } from './DanhSach';
+import type { TiengNoi } from './linh-vat-sanh/cauNoi';
 import { LoiCuongMini } from './linh-vat-sanh/LoiCuongMini';
 import { NguonGiong } from './linh-vat-sanh/NguonGiong';
 import { useChoCuaTrang } from './linh-vat-sanh/useChoCuaTrang';
@@ -25,7 +26,10 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
   const { tiem, tiep, sanSang, sapMo, dangNhap, loi, vangNgay, streak } = useNgoaiNgu();
   const code = tiep?.code ?? 'en';
   const w = useTuCuaNgay(code);
-  const cm = useCuongMiniSanh(useMemo(() => (sanSang ? { vangNgay, due: tiep?.due ?? 0, streak, dangHoc: !!tiep } : null), [sanSang, vangNgay, tiep, streak]));
+  const dangO = useRef<TiengNoi | null>(null); const henRe = useRef(0); useEffect(() => () => window.clearTimeout(henRe.current), []);
+  const cm = useCuongMiniSanh(useMemo(() => (sanSang ? { vangNgay, due: tiep?.due ?? 0, streak, dangHoc: !!tiep } : null), [sanSang, vangNgay, tiep, streak]), () => dangO.current);
+  /** Rê sang cột của tiếng khác thì CuongMini đổi sang nói tiếng đó, như ở Con phố. */
+  const re = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; const t = (e.target as Element).closest<HTMLElement>('section[data-tieng]')?.dataset.tieng as TiengNoi | undefined; window.clearTimeout(henRe.current); if (!t || t === dangO.current) return; henRe.current = window.setTimeout(() => { dangO.current = t; cm.sangTiem(t); henRe.current = window.setTimeout(() => cm.toiTiem(t), 650); }, 250); };
   const hoi = useNutNoiStore((x) => x.mo); const cho = useRef<HTMLDivElement>(null); useChoCuaTrang(cho);
   return (
     <div className={s.trang} data-vo-noi="" data-co-dien>
@@ -41,11 +45,11 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
             </div>
           </div>
           <div ref={cho} className={s.cuongMini}>
-            <button type="button" data-cm-sanh onClick={() => cm.noiRanh('en')} aria-label={c.bamRobot} title={c.bamRobot}><CuongMiniRobot size={132} mood={cm.dangNoi ? cm.cau?.mat ?? 'vui' : 'thuong'} /></button>
-            <LoiCuongMini cau={cm.cau} nn={nn} tat={cm.tat} onLoa={cm.doiLoa} onHoi={hoi} />
+            <button type="button" data-cm-sanh onClick={() => cm.noiRanh(dangO.current ?? 'en')} aria-label={c.bamRobot} title={c.bamRobot}><CuongMiniRobot size={132} mood={cm.dangNoi ? cm.cau?.mat ?? 'vui' : 'thuong'} /></button>
+            <LoiCuongMini cau={cm.cau} nn={nn} tat={cm.tat} coNhac={cm.coNhac} onLoa={cm.doiLoa} onHoi={hoi} />
           </div>
         </header>
-        <DanhSach tiem={tiem} c={c} nn={nn} />
+        <div onPointerOver={re}><DanhSach tiem={tiem} c={c} nn={nn} /></div>
         <div className={s.cuoi}>
           {w && (
             <section aria-label={c.tuNgay}>

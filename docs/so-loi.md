@@ -12,6 +12,13 @@
 - **Ảnh hưởng:** người dùng máy ảo, máy cũ, trình duyệt tắt tăng tốc phần cứng, ở mọi trang.
 - **Bài học:** đo cả khi không có card đồ hoạ (`scripts/do-muot.mjs`), chậm CPU thôi không lộ ra loại lỗi này. Giấu từng thứ một rồi đo, đừng đoán: thứ ai cũng nghi là tuyết, thủ phạm lại là thanh menu.
 
+### 25/12/2026 — CuongMini ở sảnh ngoại ngữ mất tiếng khi đi qua lại giữa các tiệm
+- **Triệu chứng:** chủ web báo đang nói dễ thương bỗng im. Trên iPhone, iPad có thể câm từ đầu.
+- **Nguyên nhân:** (1) `pho/ConPho.tsx` cố ý chỉ phát tiếng lần đầu ở mỗi tiệm, lần sau chỉ đổi chữ; (2) `tiengCuongMini.ts` mở khoá thẻ audio bằng `data:audio/wav`, bị `media-src` của CSP chặn; (3) biểu tượng loa đọc trạng thái một lần lúc mở trang nên có thể hiện "đang bật" khi loa chung đã tắt; (4) câu Trung chưa có tệp tiếng.
+- **Cách sửa:** lần nào sang tiệm cũng nói, dừng êm câu cũ 120 ms; mở khoá bằng tệp thật `/sounds/cuongmini/im.mp3`; loa đọc theo kho chung và khi tắt thì ghi rõ "Đang tắt tiếng, chạm để bật"; đang có nhạc cũng báo.
+- **Ảnh hưởng:** từ lượt 21 tới lượt 25, trang /language.
+- **Bài học:** im lặng có chủ ý mà không nói lý do thì người dùng thấy là hỏng. Thử tiếng phải thử dưới CSP thật và trên WebKit, máy chủ thử không có CSP thì không lộ ra.
+
 ### 25/12/2026 — Trang chủ — lúc ông Noel thả quà luồng chính bận gấp mấy lần, đỉnh chừng 9% trong 5 giây (QUANHIP2512)
 - **Triệu chứng:** đo web thật, 40 giây có cảnh quà thêm 1,9 điểm luồng chính (mốc 1,5), dồn hết vào lúc vẫy và lúc quà rơi: 82 khung một giây.
 - **Nguyên nhân:** robot, hộp quà, mười lăm ngôi sao và xe tuần lộc mỗi thứ một nhịp riêng nên số khung cộng dồn; hễ robot vẽ lại thì hoạt hình CSS của xe bị kéo về luồng chính, đòi khung liên tiếp.

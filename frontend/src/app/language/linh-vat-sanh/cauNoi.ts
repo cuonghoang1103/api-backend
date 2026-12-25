@@ -6,7 +6,7 @@
 import type { CamXucCuongMini } from '@/components/cuongmini/CuongMiniRobot';
 import { CAU_NHAT_TRUNG } from './cauNhatTrung';
 
-export type NhomCau = 'moi' | 'quayLai' | 'nho' | 'nhoLam' | 'on' | 'chuoi' | 'tiep' | 'en' | 'ja' | 'zh' | 'vao' | 'vaoJa' | 'vaoZh' | 'chaoEn' | 'chaoJa' | 'chaoZh' | 'bam' | 'ranh' | 'ranhJa' | 'ranhZh';
+export type NhomCau = 'moi' | 'quayLai' | 'nho' | 'nhoLam' | 'on' | 'chuoi' | 'tiep' | 'en' | 'ja' | 'zh' | 'vao' | 'vaoJa' | 'vaoZh' | 'chaoEn' | 'chaoJa' | 'chaoZh' | 'bam' | 'ranh' | 'ranhJa' | 'ranhZh' | 'lai' | 'laiJa' | 'laiZh';
 export type TiengNoi = 'en' | 'ja' | 'zh';
 /** `chu`: câu nói, ghi cách đọc dạng {日本語|にほんご}. `latin`: romaji hoặc pinyin cả câu. `vi`, `en`: nghĩa (câu tiếng Anh thì `en` chính là câu nói). */
 export interface CauNoi { id: string; nhom: NhomCau; tieng: TiengNoi; chu: string; latin?: string; en: string; vi: string; mat: CamXucCuongMini }
@@ -105,9 +105,14 @@ export function nhomTheoTinhHinh({ vangNgay: v, due, streak, dangHoc }: TinhHinh
 export function chonCau(nhom: NhomCau, truoc?: string, ngau = Math.random()): CauNoi {
   const ds = CAU_NOI.filter((x) => (nhom === 'chaoEn' ? CHAO_ANH.includes(x.id) : x.nhom === nhom) && x.id !== truoc); return ds[Math.min(ds.length - 1, Math.floor(ngau * ds.length))];
 }
+/** Đứng một chỗ thì bao lâu nói câu kế tiếp (ms). `yen`: người dùng đã thôi động tay bao lâu. Quá 90 giây thì thưa dần, quá bốn phút thì thôi (null), động lại là nói tiếp. */
+export const nghiSanh = (yen: number, ngau = Math.random()): number | null => (yen > 240_000 ? null : yen > 150_000 ? 45_000 : yen > 90_000 ? 24_000 : 8_000 + ngau * 6_000);
 /** nhớ bao nhiêu câu gần nhất để không lặp */ export const NHO_SANH = 24;
-/** Một câu lúc rảnh, không trùng các câu gần đây; nói hết rồi thì lấy câu đã lâu nhất. */
-export function chonCauRanh(tieng: TiengNoi, gan: readonly string[], ngau = Math.random()): CauNoi {
-  const ds = CAU_NOI.filter((x) => NHOM_RANH[tieng].includes(x.nhom)); const con = ds.filter((x) => !gan.includes(x.id)); if (con.length) return con[Math.min(con.length - 1, Math.floor(ngau * con.length))];
+/** Tới tiệm: câu mời của tiệm và câu gặp lại trước, hết câu mới thì lấy sang câu lúc rảnh. */
+export const NHOM_TIEM: Record<TiengNoi, readonly NhomCau[]> = { en: ['en', 'lai'], ja: ['ja', 'laiJa'], zh: ['zh', 'laiZh'] };
+export function chonCauTiem(tieng: TiengNoi, gan: readonly string[], ngau = Math.random()): CauNoi { const con = CAU_NOI.filter((x) => NHOM_TIEM[tieng].includes(x.nhom) && !gan.includes(x.id)); return con.length ? con[Math.min(con.length - 1, Math.floor(ngau * con.length))] : chonCauRanh(tieng, gan, ngau); }
+/** Một câu lúc rảnh, không trùng các câu gần đây; nói hết rồi thì lấy câu đã lâu nhất. `dai`: người học vừa chạm vào robot, chọn trong nửa câu dài hơn cho nó nói nhiều. */
+export function chonCauRanh(tieng: TiengNoi, gan: readonly string[], ngau = Math.random(), dai = false): CauNoi {
+  let ds = CAU_NOI.filter((x) => NHOM_RANH[tieng].includes(x.nhom)); if (dai) { const giua = ds.map((x) => x.en.length).sort((a, b) => a - b)[ds.length >> 1]; const lon = ds.filter((x) => x.en.length >= giua); if (lon.some((x) => !gan.includes(x.id))) ds = lon; } const con = ds.filter((x) => !gan.includes(x.id)); if (con.length) return con[Math.min(con.length - 1, Math.floor(ngau * con.length))];
   return ds.reduce((a, b) => (gan.lastIndexOf(b.id) < gan.lastIndexOf(a.id) ? b : a));
 }

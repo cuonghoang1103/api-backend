@@ -122,8 +122,8 @@ export default {
           ),
           options: [
             B(
-              'Tier C does not ride a CDN at all — media flows between endpoints as packets, never as cacheable files, so the cost scales PER PARTICIPANT and a 50-person room is 50 inbound streams and up to 2,450 outbound forwards. That is the cell that turns an easy scaling story into a hard one, and it is the one people carry over from the tier above by habit',
-              'Tầng C hoàn toàn không đi trên CDN — media chảy giữa các đầu cuối dưới dạng gói tin, không bao giờ dưới dạng file cache được, nên chi phí co giãn THEO TỪNG NGƯỜI THAM GIA và một phòng 50 người là 50 luồng vào cùng tới 2.450 lượt chuyển tiếp ra. Đó là cái ô biến một câu chuyện co giãn dễ thành một câu chuyện khó, và cũng là cái ô người ta hay mang theo từ tầng trên xuống theo thói quen',
+              'Tier C does not ride a CDN at all: WebRTC sends live packets between endpoints, not cacheable files, so SFU bandwidth scales per participant',
+              'Tầng C không dùng CDN: WebRTC truyền gói tin trực tiếp giữa các đầu cuối chứ không phát file cache được, nên băng thông SFU tăng theo từng người tham gia',
             ),
             B(
               'Tier A\'s latency is wrong — 15-45 s describes DASH, while HLS with the standard 6-second segments lands at 8-12 s, and the gap is what makes Tier B unnecessary for most products',
@@ -140,8 +140,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Tiers A and B both put files on a CDN and inherit its economics; Tier C has no files, so there is nothing to cache and nothing to fan out cheaply. That single property is what makes WebRTC an order of magnitude more expensive and what makes capacity something you plan in advance rather than something that just works — plus a TURN relay for the 10-20% of connections that cannot reach each other directly and whose bandwidth you pay for. Option D is close to a fair objection: the encoder does write the playlist, but it is the encoder, not a separate scaled tier, and the distinction the table is drawing is about what has to SCALE.',
-            'Tầng A và B đều đặt file lên một CDN và thừa hưởng kinh tế học của nó; tầng C thì không có file nào, nên chẳng có gì để cache và chẳng có gì để nhân bản ra rẻ tiền. Đúng một tính chất ấy làm cho WebRTC đắt hơn một bậc độ lớn và làm cho năng lực trở thành thứ phải dự trù trước chứ không phải thứ tự nhiên chạy được — cộng thêm một TURN relay cho 10-20% số kết nối không tự tìm được tới nhau và bạn phải trả băng thông cho chúng. Lựa chọn D gần với một phản biện công bằng: bộ encode đúng là có ghi playlist, nhưng đó là bộ encode chứ không phải một tầng riêng phải co giãn, và điều mà cái bảng đang phân biệt là thứ gì phải CO GIÃN.',
+            'Tiers A and B both put files on a CDN and inherit its economics; Tier C has no files, so there is nothing to cache and nothing to fan out cheaply. A 50-person WebRTC room means 50 inbound streams and up to 2,450 outbound forwards through the SFU, turning an easy scaling story into one you must plan in advance — plus a TURN relay for the 10-20% of connections that cannot reach each other directly and whose bandwidth you pay for. Option D is close to a fair objection: the encoder does write the playlist, but it is the encoder, not a separate scaled tier, and the distinction the table is drawing is about what has to SCALE.',
+            'Tầng A và B đều đặt file lên một CDN và thừa hưởng kinh tế học của nó; tầng C thì không có file nào, nên chẳng có gì để cache và chẳng có gì để nhân bản ra rẻ tiền. Một phòng WebRTC 50 người là 50 luồng vào cùng tới 2.450 lượt chuyển tiếp ra qua SFU, biến câu chuyện co giãn dễ thành bài toán năng lực phải dự trù trước — cộng thêm một TURN relay cho 10-20% số kết nối không tự tìm được tới nhau và bạn phải trả băng thông cho chúng. Lựa chọn D gần với một phản biện công bằng: bộ encode đúng là có ghi playlist, nhưng đó là bộ encode chứ không phải một tầng riêng phải co giãn, và điều mà cái bảng đang phân biệt là thứ gì phải CO GIÃN.',
           ),
         }),
 
@@ -153,19 +153,19 @@ export default {
               'upload the segment to the origin    0.5 s\n' +
               'CDN pull on first request           0.3 s\n' +
               "player buffers N segments           N × hls_time",
-            ) + 'Which term dominates, and what is the only way to reduce it without a protocol change?',
+            ) + 'Assuming the player keeps a typical fixed buffer (such as <code>N = 3</code>), which term dominates, and which pipeline setting reduces it without a protocol change?',
             'Một đường ống HLS tầng 1 được dự trù bằng những con số này (độ dài segment và độ sâu bộ đệm của player là cấu hình; phần còn lại là giả thiết thiết kế):' + code(
               'thu + mã hoá                        0,5 s\n' +
               'lấp đầy một segment                 hls_time\n' +
               'đẩy segment lên origin              0,5 s\n' +
               'CDN kéo về ở lượt xin đầu tiên      0,3 s\n' +
               "player đệm N segment                N × hls_time",
-            ) + 'Số hạng nào chi phối, và cách duy nhất để giảm nó mà không đổi giao thức là gì?',
+            ) + 'Giả sử player giữ một bộ đệm cố định phổ biến (như <code>N = 3</code>), số hạng nào chi phối, và cấu hình đường ống nào giảm được nó mà không đổi giao thức?',
           ),
           options: [
             B(
-              'The segment upload, because it is serial with the fill and therefore adds directly; moving the origin closer to the encoder is the standard fix',
-              'Lượt đẩy segment lên origin, vì nó nối tiếp với việc lấp đầy nên cộng thẳng vào; đưa origin lại gần bộ encode hơn là cách sửa tiêu chuẩn',
+              'The segment upload, because it runs serially after the fill completes; placing the origin closer to the encoder removes the largest share of end-to-end latency',
+              'Lượt đẩy segment lên origin, vì nó chạy nối tiếp sau khi lấp đầy segment; đưa origin lại gần bộ encode hơn sẽ cắt đi phần lớn nhất của độ trễ đầu-cuối',
             ),            B(
               'The CDN pull, because it happens once per segment per edge and there are many edges; pre-warming the CDN removes it entirely',
               'Lượt CDN kéo về, vì nó xảy ra một lần cho mỗi segment ở mỗi edge và edge thì nhiều; làm nóng CDN trước sẽ khử hẳn nó',
@@ -175,8 +175,8 @@ export default {
               'Lượt mã hoá, vì <code>-tune zerolatency</code> là thứ khử được độ trễ do nhìn trước nhiều frame, và không thứ nào khác trong danh sách nằm trong tầm kiểm soát của bạn',
             ),
             B(
-              'The player buffer, because it is <code>N × hls_time</code> and N is typically 3 — shortening the segment shrinks BOTH that term and the fill term, at the price of tripling the object count and the manifest refresh rate',
-              'Bộ đệm của player, vì nó là <code>N × hls_time</code> và N thường bằng 3 — rút ngắn segment sẽ co CẢ số hạng đó LẪN số hạng lấp đầy, với cái giá là gấp ba số object và gấp ba tần suất làm mới manifest',
+              'The player buffer (<code>N × hls_time</code>); shortening <code>hls_time</code> shrinks both buffer and fill, trading latency for more objects and manifest reloads',
+              'Bộ đệm player (<code>N × hls_time</code>); rút ngắn <code>hls_time</code> giảm cả đệm lẫn lấp đầy, đổi lại nhiều object hơn và tần suất tải manifest cao hơn',
             ),
 
           ],
@@ -202,8 +202,8 @@ export default {
               'Chẳng đòi hỏi gì về cấu trúc — rút <code>-hls_time</code> xuống 1 hay 2 giây và giảm bộ đệm của player là toàn bộ thay đổi, và đó là lý do LL-HLS được mô tả như một cấu hình chứ không phải một giao thức',
             ),
             B(
-              'An ORIGIN that can serve PARTIAL segments — a piece of a segment that is still being written — because below a few seconds you cannot wait for a segment to be complete before publishing it; the CDN still works, but the origin is no longer just a bucket',
-              'Một ORIGIN phục vụ được segment TỪNG PHẦN — một mẩu của segment còn đang được ghi — vì dưới vài giây thì bạn không thể chờ một segment hoàn tất rồi mới công bố; CDN thì vẫn dùng được, nhưng origin không còn chỉ là một cái bucket nữa',
+              'An origin that can serve partial segments while a segment is still being written — the CDN still caches them, so a static bucket alone is no longer enough',
+              'Một origin phục vụ được segment từng phần ngay khi segment còn đang được ghi — CDN vẫn cache được, nên chỉ dùng một bucket tĩnh là không còn đủ',
             ),
             B(
               'A second encoder, because the low-latency ladder must be produced in parallel with the standard one so players that do not support LL-HLS can fall back',
@@ -234,16 +234,16 @@ export default {
               'B-frame lớn hơn P-frame, nên bỏ chúng đi làm mỗi segment nhỏ lại và segment nhỏ hơn thì đẩy lên nhanh hơn — phần tiết kiệm độ trễ chính là phần tiết kiệm băng thông',
             ),
             B(
-              'A B-frame is predicted from frames on BOTH sides of it, so the encoder must hold future frames before it can emit the current one — <code>has_b_frames=2</code> is literally a two-frame delay built into the encode, and zerolatency trades it away',
-              'Một B-frame được dự đoán từ các frame ở CẢ HAI PHÍA của nó, nên encoder phải giữ lại các frame tương lai trước khi phát ra được frame hiện tại — <code>has_b_frames=2</code> đúng nghĩa là một độ trễ hai frame nằm sẵn trong lượt encode, và zerolatency đánh đổi nó đi',
+              'B-frames reference future frames, forcing the encoder to buffer ahead — <code>has_b_frames=2</code> is a two-frame reordering delay that zerolatency drops',
+              'B-frame dựa vào các frame tương lai nên encoder phải giữ trước mới phát ra được — <code>has_b_frames=2</code> là độ trễ sắp thứ tự hai frame mà zerolatency bỏ đi',
             ),
             B(
               'B-frames cannot start a segment, so a stream containing them needs more keyframes, and more keyframes is what costs the extra latency',
               'B-frame không mở đầu được một segment, nên một luồng có chúng cần nhiều frame khoá hơn, và nhiều frame khoá hơn chính là thứ tốn thêm độ trễ',
             ),
             B(
-              'The counts show the encoder switched to a different profile; the latency saving comes from the profile change and the B-frame count is a side effect of it',
-              'Các con số cho thấy encoder đã chuyển sang một profile khác; phần tiết kiệm độ trễ đến từ việc đổi profile còn số B-frame chỉ là hệ quả phụ',
+              'The counts show the encoder switched from High profile to Baseline; the latency saving comes from simpler entropy coding, with zero B-frames as a side effect',
+              'Các con số cho thấy encoder đã đổi từ High profile sang Baseline; độ trễ giảm nhờ bộ mã hoá entropy đơn giản hơn, còn mất B-frame chỉ là hệ quả phụ',
             ),
           ],
           correct: 1,
@@ -264,8 +264,8 @@ export default {
               'Cả hai đều tăng dần: mỗi tầng là tầng trước với segment ngắn hơn và bộ đệm nhỏ hơn, nên mỗi cuộc di trú là một lần đổi cấu hình cộng một lần nâng cấp player',
             ),
             B(
-              'Tier 1 → Tier 2 is a re-encode plus an origin change, because the shape of the delivery is the same and only the origin gains a new capability; Tier 2 → Tier 3 is a rewrite, because there stop being files at all — different transport, different server, different cost model, and a CDN that no longer applies',
-              'Tầng 1 sang tầng 2 là encode lại cộng đổi origin, vì hình dạng của việc phân phối vẫn thế và chỉ origin có thêm một khả năng mới; tầng 2 sang tầng 3 là viết lại, vì từ đó không còn file nào nữa — khác vận chuyển, khác máy chủ, khác mô hình chi phí, và một CDN không còn áp dụng được',
+              'Tier 1 → Tier 2 is a re-encode plus an origin upgrade on the same HTTP/CDN delivery model; Tier 2 → Tier 3 is a rewrite because files disappear along with the CDN, changing transport, server, and cost model',
+              'Tầng 1 sang tầng 2 là encode lại kèm nâng cấp origin trên cùng mô hình phân phối HTTP/CDN; tầng 2 sang tầng 3 là viết lại vì không còn file lẫn CDN, kéo theo đổi hoàn toàn vận chuyển, máy chủ và mô hình chi phí',
             ),
             B(
               'Both are rewrites: HTTP delivery and peer delivery share no components, and LL-HLS is a peer protocol wearing an HTTP costume, which is why partial segments need a persistent connection',
@@ -278,7 +278,7 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Option D is the interesting near-miss: an SFU transcoding out to LL-HLS is exactly the hybrid the chapter recommends for live commerce — host on Tier 3, audience on Tier 2 — but that is a system you BUILD alongside, not a migration path that carries your Tier 2 stack forward. The asymmetry is worth internalising before you choose a tier: within the HTTP tiers you are changing configuration and one component; crossing into WebRTC you are giving up files, and with them the CDN, the flat cost, and the ability to be surprised by 100,000 viewers.',
+            'Option D is the interesting near-miss: an SFU transcoding out to LL-HLS is exactly the hybrid the chapter recommends for live commerce — host on Tier 3, audience on Tier 2 — but that is a system you BUILD alongside, not a migration path that carries your Tier 2 stack forward. The asymmetry is worth internalizing before you choose a tier: within the HTTP tiers you are changing configuration and one component; crossing into WebRTC you are giving up files, and with them the CDN, the flat cost, and the ability to be surprised by 100,000 viewers.',
             'Lựa chọn D là cái suýt đúng thú vị: một SFU transcode ra LL-HLS đúng là kiến trúc lai mà chương này khuyến nghị cho bán hàng trực tiếp — người dẫn ở tầng 3, khán giả ở tầng 2 — nhưng đó là một hệ thống bạn DỰNG THÊM bên cạnh, không phải một đường di trú mang được ngăn xếp tầng 2 của bạn đi tiếp. Tính bất đối xứng ấy đáng ghi nhớ TRƯỚC khi chọn tầng: trong phạm vi các tầng HTTP thì bạn đang đổi cấu hình và một thành phần; bước sang WebRTC là bạn từ bỏ file, và cùng với file là CDN, là chi phí phẳng, và là khả năng bị bất ngờ bởi 100.000 người xem.',
           ),
         }),
@@ -300,20 +300,20 @@ export default {
           ),
           options: [
             B(
-              'Without the flag <code>hls_list_size</code> keeps its default of 5, so the playlist is a sliding window even though the source was finite — twenty of the thirty seconds are simply not listed, while all 15 segment files sit on disk unreferenced',
-              'Không có cờ đó thì <code>hls_list_size</code> giữ mặc định là 5, nên playlist là một cửa sổ trượt dù nguồn là hữu hạn — hai mươi trong ba mươi giây đơn giản là KHÔNG được liệt kê, trong khi cả 15 file segment nằm trên đĩa mà không ai tham chiếu',
+              'Without the flag, <code>hls_list_size</code> stays at its default of 5, turning the playlist into a sliding window that drops the first 20 seconds while all 15 files remain on disk',
+              'Không có cờ đó, <code>hls_list_size</code> giữ mặc định là 5 nên playlist thành cửa sổ trượt, bỏ mất 20 giây đầu dù cả 15 file segment vẫn nằm trên đĩa',
             ),
             B(
               'The failure would not have shown up on a 10-second source at this segment length, because five segments is exactly what the default window holds — a shorter test file hides the whole effect',
               'Kiểu hỏng này sẽ KHÔNG lộ ra trên một nguồn 10 giây ở cùng độ dài segment, vì năm segment đúng bằng sức chứa của cửa sổ mặc định — một file thử ngắn hơn che mất toàn bộ hiện tượng',
             ),
             B(
-              'Since both playlists end with <code>#EXT-X-ENDLIST</code>, the flag has no effect on this build of ffmpeg and can be dropped from the VOD recipe',
-              'Vì cả hai playlist đều kết thúc bằng <code>#EXT-X-ENDLIST</code>, cái cờ ấy không có tác dụng gì trên bản dựng ffmpeg này và bỏ khỏi công thức VOD được',
+              'Since both playlists end with <code>#EXT-X-ENDLIST</code> and keep all 15 <code>.ts</code> files on disk, the flag has no practical effect on this build and can be dropped from the VOD recipe',
+              'Vì cả hai playlist đều kết thúc bằng <code>#EXT-X-ENDLIST</code> và giữ đủ 15 file <code>.ts</code> trên đĩa, cái cờ này không còn tác dụng thực tế và bỏ khỏi công thức VOD được',
             ),
             B(
-              'The unflagged playlist is what a player would treat as live, so it will poll the manifest forever waiting for segments that will never arrive',
-              'Playlist không có cờ là thứ mà player sẽ coi là luồng trực tiếp, nên nó sẽ hỏi lại manifest mãi mãi để chờ những segment không bao giờ tới',
+              'Without <code>PLAYLIST-TYPE:VOD</code>, any HLS player treats the unflagged file as an active live stream and polls the manifest forever waiting for new segments to arrive',
+              'Vì thiếu dòng <code>PLAYLIST-TYPE:VOD</code>, mọi player HLS sẽ coi file không có cờ là luồng trực tiếp đang chạy và hỏi lại manifest mãi mãi để chờ segment mới',
             ),
           ],
           correct: [0, 1],
@@ -340,8 +340,8 @@ export default {
           ),
           options: [
             B(
-              'Because the input was a finite 30-second file, so the muxer reached the end and closed cleanly — writing ENDLIST is what a clean close DOES. A real live source never ends, so the muxer never closes and the tag never appears; the flag\'s absence is about not DECLARING the playlist a complete VOD, not about suppressing a tag on shutdown',
-              'Vì đầu vào là một file hữu hạn dài 30 giây, nên muxer chạm tới cuối và đóng lại sạch sẽ — ghi ENDLIST chính là VIỆC mà một lượt đóng sạch sẽ làm. Một nguồn trực tiếp thật thì không bao giờ kết thúc, nên muxer không bao giờ đóng và cái thẻ ấy không bao giờ xuất hiện; việc thiếu cái cờ kia nói về chuyện không KHAI playlist là một bản VOD hoàn chỉnh, chứ không phải chuyện chặn một cái thẻ lúc tắt',
+              'The 30-second input hit EOF and closed cleanly, writing <code>ENDLIST</code>; a live encoder leaves it out while running, and writes it on clean shutdown unless <code>omit_endlist</code> is set',
+              'Đầu vào 30 giây chạm cuối file và đóng sạch nên muxer ghi <code>ENDLIST</code>; luồng trực tiếp không ghi thẻ này khi đang chạy, và sẽ ghi khi dừng sạch trừ phi bật <code>omit_endlist</code>',
             ),
             B(
               'Because <code>-hls_flags delete_segments</code> implies a finite stream — a window that discards segments is by definition bounded — so ffmpeg writes ENDLIST to tell players the discarded segments will not return',
@@ -358,32 +358,32 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The measurement is real and the inference people draw from it usually is not. ENDLIST means "this playlist will not grow", and a muxer that has consumed its whole input knows that to be true — a camera or an RTMP push does not, so it keeps appending and the tag never gets written. Option D over-generalises exactly the way the course warns about elsewhere: the tag DOES still distinguish live from VOD in production, because in production the live input has not ended. The way to test a live pipeline honestly is to interrupt it while it is running, not to feed it a file and read the tombstone.',
-            'Phép đo là thật còn suy luận mà người ta thường rút ra từ nó thì thường không. ENDLIST nghĩa là "playlist này sẽ không dài thêm nữa", và một muxer đã ngốn hết đầu vào của nó thì biết điều đó là đúng — một cái camera hay một luồng RTMP đẩy vào thì không, nên nó cứ nối thêm và cái thẻ ấy không bao giờ được ghi. Lựa chọn D khái quát hoá quá tay đúng theo kiểu mà giáo trình cảnh báo ở chỗ khác: cái thẻ ấy VẪN phân biệt được trực tiếp với VOD ở production, vì ở production thì đầu vào trực tiếp chưa kết thúc. Cách kiểm một đường ống trực tiếp một cách thật thà là NGẮT nó giữa chừng, chứ không phải cho nó ăn một cái file rồi đi đọc bia mộ.',
+            'The measurement is real and the usual inference from it is wrong. <code>ENDLIST</code> means "this playlist will not grow", and FFmpeg writes it whenever the muxer closes cleanly — whether a finite test file hits EOF or a live run is stopped with <code>q</code> or <code>SIGINT</code> (unless <code>-hls_flags omit_endlist</code> is set). While a camera or RTMP push is actively streaming, the muxer stays open and the tag is absent, so the tag still separates live from VOD in production. Option D over-generalizes from a finished test run. To inspect a live playlist honestly, read it while the encoder is still running rather than after it exits.',
+            'Phép đo là thật còn suy luận quen thuộc rút ra từ nó thì sai. <code>ENDLIST</code> nghĩa là "playlist này sẽ không dài thêm nữa", và FFmpeg ghi nó mỗi khi muxer đóng sạch sẽ — bất kể do file thử hữu hạn chạm cuối hay do dừng phiên chạy trực tiếp bằng <code>q</code> hoặc <code>SIGINT</code> (trừ khi đặt <code>-hls_flags omit_endlist</code>). Trong lúc camera hay luồng RTMP đang phát thật, muxer vẫn mở nên không có thẻ đó, vì vậy thẻ này vẫn phân biệt được trực tiếp với VOD ở production. Lựa chọn D khái quát hoá quá tay từ một lượt chạy thử đã kết thúc. Cách kiểm một playlist trực tiếp thật thà là đọc nó NGAY KHI encoder đang chạy, chứ không phải đợi nó thoát rồi mới xem.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Below roughly two seconds of latency, HTTP segment delivery stops working and WebRTC becomes the only option. What does that switch cost you, in the SHAPE of the system rather than in dollars?',
-            'Dưới khoảng hai giây độ trễ thì việc giao segment qua HTTP hết chạy được và WebRTC thành lựa chọn duy nhất. Cú chuyển ấy tốn của bạn cái gì, xét theo HÌNH DẠNG của hệ thống chứ không phải theo tiền?',
+            'When a product needs sub-second conversational latency and moves from HTTP segment delivery to WebRTC, what does that switch cost you in the SHAPE of the system rather than in dollars?',
+            'Khi một sản phẩm cần độ trễ hội thoại dưới một giây và chuyển từ giao segment qua HTTP sang WebRTC, cú chuyển ấy tốn của bạn cái gì xét theo HÌNH DẠNG của hệ thống chứ không phải theo tiền?',
           ),
           options: [
             B(
-              'You lose the ability to record, since there is no segment on disk at any point and the stream exists only in transit',
-              'Bạn mất khả năng ghi lại, vì không có segment nào nằm trên đĩa ở bất kỳ thời điểm nào và luồng chỉ tồn tại trong lúc truyền',
+              'You lose server-side recording, because WebRTC streams exist only as transient packets in flight and never produce segments you can archive later',
+              'Bạn mất khả năng ghi lại ở phía máy chủ, vì luồng WebRTC chỉ tồn tại như các gói tin thoáng qua trên đường truyền chứ không có segment nào để lưu trữ về sau',
             ),
             B(
-              'You lose adaptive bitrate, because WebRTC sends a single encoding and the receiver cannot switch renditions mid-call',
-              'Bạn mất khả năng thích ứng bitrate, vì WebRTC gửi một bản mã hoá duy nhất và bên nhận không đổi bản giữa cuộc gọi được',
+              'You lose adaptive bitrate switching, because each WebRTC sender encodes a single fixed stream and receivers cannot drop quality when bandwidth falls',
+              'Bạn mất thích ứng bitrate, vì mỗi đầu gửi WebRTC chỉ mã hoá một luồng cố định duy nhất và đầu nhận không hạ chất lượng được khi mạng yếu',
             ),
             B(
-              'You lose reliability, because UDP retransmits lost packets at the application layer and the retransmission budget is what sets the latency floor',
+              'You lose reliability, because UDP retransmits every lost packet at the application layer and that retry loop is what sets the latency floor',
               'Bạn mất tính tin cậy, vì UDP gửi lại gói mất ở tầng ứng dụng và ngân sách gửi lại chính là thứ định ra sàn độ trễ',
             ),
             B(
-              'You lose the CDN entirely — a CDN caches files and there are no files — so you now run and scale a stateful media server whose cost grows with participants, plus a TURN relay for the connections that cannot reach each other directly',
-              'Bạn mất hẳn CDN — CDN cache file mà ở đây không có file nào — nên giờ bạn phải chạy và co giãn một máy chủ media có trạng thái, chi phí của nó tăng theo số người tham gia, cộng thêm một TURN relay cho những kết nối không tự tìm được tới nhau',
+              'You lose the CDN because there are no cacheable files — you must scale stateful media servers per participant plus TURN relays for blocked peers',
+              'Bạn mất CDN vì không còn file để cache — bạn phải co giãn máy chủ media có trạng thái theo số người tham gia, kèm TURN relay cho kết nối bị chặn',
             ),
           ],
           correct: 3,
@@ -400,12 +400,12 @@ export default {
           ),
           options: [
             B(
-              'Because chat messages are timestamped and the client delays rendering them to match the video position, which is what makes the two feel synchronous',
-              'Vì tin nhắn chat có dấu thời gian và client trì hoãn việc hiển thị để khớp với vị trí video, đó là thứ khiến hai bên cảm thấy đồng bộ',
+              'Because chat messages carry presentation timestamps and the client buffers them to match the exact video playback clock, making both streams look synchronous',
+              'Vì tin nhắn chat mang dấu thời gian phát và client đệm lại để khớp chính xác đồng hồ video, khiến hai luồng hiển thị đồng bộ tuyệt đối với nhau',
             ),
             B(
-              'Because chat and video do not have to match exactly — only closely enough that reactions still make sense; two to four seconds is tolerable and twenty-five is not, which is the whole reason the audience gets LL-HLS rather than plain HLS',
-              'Vì chat và video KHÔNG cần khớp chính xác — chỉ cần đủ gần để các phản ứng vẫn có nghĩa; hai tới bốn giây thì chịu được còn hai mươi lăm giây thì không, và đó chính là lý do khán giả nhận LL-HLS chứ không phải HLS thường',
+              'Because reactions only need to feel close enough to make sense — 2-4 seconds works while 25 seconds breaks it, which is why audiences get LL-HLS',
+              'Vì chat và video chỉ cần đủ gần để phản ứng còn hợp lý — 2-4 giây thì chấp nhận được còn 25 giây thì không, nên khán giả mới cần LL-HLS',
             ),
             B(
               'Because the audience is passive, so the ordering of chat relative to video has no observable consequence for anyone except the host',
@@ -418,21 +418,15 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The requirement is not synchronisation, it is plausibility: a viewer must not read "he just held up the red one" before seeing the red one. That is what makes the combination — not the video alone — push the design from Tier 1 to Tier 2. Option A describes a real technique that some products use, but it is not why the architecture is acceptable; it is one way to improve it. Option D is simply untrue — a WebSocket to your own server does not ride the HLS CDN path.',
+            'The requirement is not synchronization, it is plausibility: a viewer must not read "he just held up the red one" before seeing the red one. That is what makes the combination — not the video alone — push the design from Tier 1 to Tier 2. Option A describes a real technique that some products use, but it is not why the architecture is acceptable; it is one way to improve it. Option D is simply untrue — a WebSocket to your own server does not ride the HLS CDN path.',
             'Yêu cầu ở đây không phải là ĐỒNG BỘ, mà là HỢP LÝ: một người xem không được đọc "anh ấy vừa giơ cái màu đỏ lên" trước khi thấy cái màu đỏ. Chính điều đó — chứ không phải riêng video — đẩy thiết kế từ tầng 1 sang tầng 2. Lựa chọn A mô tả một kỹ thuật có thật mà vài sản phẩm dùng, nhưng nó không phải lý do kiến trúc này chấp nhận được; nó là một cách để cải thiện. Lựa chọn D thì đơn giản là sai — một WebSocket tới máy chủ của chính bạn không đi qua đường CDN của HLS.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'The live command pairs <code>-g 60 -keyint_min 60 -sc_threshold 0</code> with <code>-hls_time 2</code> on a 30 fps source. Measured on a comparable encode:' + code(
-              'pinned  (-g 60 -keyint_min 60 -sc_threshold 0)  keyframes at 0  2  4  6  8\n' +
-              'free    (no GOP flags)                          keyframes at 0  8,333',
-            ) + 'What is <code>-sc_threshold 0</code> specifically doing that the other two flags are not?',
-            'Câu lệnh trực tiếp ghép <code>-g 60 -keyint_min 60 -sc_threshold 0</code> với <code>-hls_time 2</code> trên một nguồn 30 fps. Đo trên một lượt encode tương đương:' + code(
-              'ghim  (-g 60 -keyint_min 60 -sc_threshold 0)  frame khoá tại 0  2  4  6  8\n' +
-              'tự do (không cờ GOP nào)                      frame khoá tại 0  8,333',
-            ) + '<code>-sc_threshold 0</code> làm cụ thể việc gì mà hai cờ kia không làm?',
+            'The live HLS command pairs <code>-g 60 -keyint_min 60 -sc_threshold 0</code> with <code>-hls_time 2</code> on a 30 fps source. On real footage with scene cuts, what is <code>-sc_threshold 0</code> specifically doing that the other two flags do not?',
+            'Câu lệnh HLS trực tiếp ghép <code>-g 60 -keyint_min 60 -sc_threshold 0</code> với <code>-hls_time 2</code> trên nguồn 30 fps. Với video thật có cảnh cắt, <code>-sc_threshold 0</code> làm cụ thể việc gì mà hai cờ kia không làm?',
           ),
           options: [
             B(
@@ -448,14 +442,14 @@ export default {
               'Nó tắt việc nhìn trước của bộ điều khiển tốc độ, thứ cho phép encoder đặt frame khoá hồi tố sau khi nó đã thấy GOP kế tiếp',
             ),
             B(
-              'It disables scene-change detection, which would otherwise insert EXTRA keyframes at unpredictable moments — <code>-g</code> and <code>-keyint_min</code> only pin the regular interval, they do not stop the encoder adding more',
-              'Nó tắt việc dò đổi cảnh, thứ mà nếu bật sẽ chèn THÊM frame khoá vào những thời điểm không đoán trước được — <code>-g</code> và <code>-keyint_min</code> chỉ ghim khoảng cách đều đặn, chúng không ngăn encoder chèn thêm',
+              'It disables scene-cut keyframes so the encoder cannot insert off-grid IDR frames — <code>-g</code> and <code>-keyint_min</code> alone do not stop scene cuts',
+              'Nó tắt việc chèn frame khoá khi đổi cảnh để encoder không tự đặt IDR lệch mốc 2 giây — chỉ <code>-g</code> và <code>-keyint_min</code> không chặn được cảnh cắt',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Three flags, one goal, and they attack different halves of it. <code>-g</code> and <code>-keyint_min</code> squeeze the regular interval to exactly 60 frames from both ends; <code>-sc_threshold 0</code> stops the encoder from being helpful and inserting an extra keyframe when the picture changes a lot. Leave it out and the interval is right but not exclusive, so segments in different renditions can still begin at different places — which is the thing that only shows up on a bad network, in production, months later.',
-            'Ba cờ, một mục tiêu, và chúng đánh vào hai nửa khác nhau của mục tiêu ấy. <code>-g</code> và <code>-keyint_min</code> siết khoảng cách đều về đúng 60 frame từ cả hai phía; <code>-sc_threshold 0</code> ngăn encoder tỏ ra hữu ích mà chèn thêm một frame khoá khi hình đổi nhiều. Bỏ nó ra thì khoảng cách vẫn đúng nhưng không còn độc quyền, nên segment ở các bản khác nhau vẫn có thể bắt đầu ở những chỗ khác nhau — và đó là thứ chỉ lộ ra trên một đường mạng tệ, ở production, vài tháng sau.',
+            'Three flags, one goal, and they handle different parts of it. <code>-g 60</code> caps the maximum GOP at 60 frames (without it, libx264 defaults to 250 frames, or 8.333 s at 30 fps) and <code>-keyint_min 60</code> raises the minimum (which libx264 still caps at <code>keyint/2 + 1</code>). On a cut-free synthetic source like <code>testsrc2</code>, dropping <code>-sc_threshold 0</code> still yields keyframes at 0, 2, 4, 6, 8 s — but on real video with scene cuts, libx264 inserts extra scene-cut IDR frames and resets the GOP grid, so renditions diverge and ABR switches stall.',
+            'Ba cờ, một mục tiêu, và chúng xử lý những phần khác nhau của mục tiêu ấy. <code>-g 60</code> chặn độ dài GOP tối đa ở 60 frame (bỏ nó đi thì libx264 mặc định là 250 frame, tức 8,333 s ở 30 fps) còn <code>-keyint_min 60</code> nâng mức tối thiểu (dù libx264 vẫn chặn trần ở <code>keyint/2 + 1</code>). Trên nguồn tổng hợp không có cảnh cắt như <code>testsrc2</code>, bỏ <code>-sc_threshold 0</code> vẫn ra frame khoá tại 0, 2, 4, 6, 8 s — nhưng trên video thật có đổi cảnh, libx264 sẽ chèn thêm IDR tại chỗ cắt và làm lệch lưới GOP, khiến các bản ABR lệch ranh giới segment.',
           ),
         }),
 
@@ -467,13 +461,13 @@ export default {
               "2  ffprobe -v trace -i IN 2>&1 | grep -m1 -o 'type:.moov.*'\n" +
               '3  node -e "…sharp(f).metadata()…"\n' +
               '4  curl -sI URL | grep -iE \'content-type|accept-ranges|cache-control\'',
-            ) + 'A report says "the feed shows a black rectangle where a video should be, and it never starts playing". Which command comes FIRST and what would settle it?',
+            ) + 'A report includes only the video URL and says "the feed shows a black rectangle where a video should be, and it never starts playing". Following the cookbook\'s diagnostic order, which command do you run FIRST, and why?',
             'Sách công thức rút gọn lại còn bốn câu lệnh:' + code(
               '1  ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt … -of json IN\n' +
               "2  ffprobe -v trace -i IN 2>&1 | grep -m1 -o 'type:.moov.*'\n" +
               '3  node -e "…sharp(f).metadata()…"\n' +
               '4  curl -sI URL | grep -iE \'content-type|accept-ranges|cache-control\'',
-            ) + 'Một báo cáo nói "feed hiện một hình chữ nhật đen ở chỗ đáng lẽ là video, và nó không bao giờ bắt đầu phát". Câu lệnh nào chạy TRƯỚC và nó chốt được điều gì?',
+            ) + 'Một báo cáo chỉ gửi kèm URL video và nói "feed hiện một hình chữ nhật đen ở chỗ đáng lẽ là video, và nó không bao giờ bắt đầu phát". Theo thứ tự chẩn đoán của sách công thức, bạn chạy câu lệnh nào TRƯỚC, và vì sao?',
           ),
           options: [
             B(
@@ -481,16 +475,16 @@ export default {
               'Câu lệnh 2, vì một hình chữ nhật đen không bao giờ bắt đầu là triệu chứng kinh điển của <code>moov</code> nằm ở cuối, và tìm thấy cái atom ấy gần đuôi file là chốt xong trong một dòng',
             ),
             B(
-              'Command 4, because "never starts playing" is compatible with a correct file served with the wrong <code>Content-Type</code> or without <code>Accept-Ranges</code>, and a header check is cheaper than fetching the object at all',
-              'Câu lệnh 4, vì "không bao giờ bắt đầu phát" hoàn toàn có thể xảy ra với một file đúng đắn nhưng được phục vụ sai <code>Content-Type</code> hoặc thiếu <code>Accept-Ranges</code>, và kiểm header thì rẻ hơn cả việc tải object về',
+              'Command 4, because checking headers is cheaper than downloading the file and rules out a wrong <code>Content-Type</code> or missing <code>Accept-Ranges</code> first',
+              'Câu lệnh 4, vì kiểm header rẻ hơn tải file về và giúp loại trừ sớm lỗi sai <code>Content-Type</code> hoặc thiếu <code>Accept-Ranges</code> trước khi soi byte',
             ),
             B(
               'Command 4 — but only to confirm the object exists; the symptom names a rendering problem, so the real answer comes from reproducing it in a browser with the network tab open',
               'Câu lệnh 4 — nhưng chỉ để xác nhận object có tồn tại; triệu chứng nói về một vấn đề hiển thị, nên câu trả lời thật đến từ việc tái hiện nó trên trình duyệt với tab Network mở sẵn',
             ),
             B(
-              'Command 1, because the black rectangle is a decode failure and <code>pix_fmt</code> is the field that explains a black frame',
-              'Câu lệnh 1, vì hình chữ nhật đen là một lỗi giải mã và <code>pix_fmt</code> là trường giải thích được một khung hình đen',
+              'Command 1, skipping headers to download the file right away, because a black rectangle can only be a <code>pix_fmt</code> or codec decode failure',
+              'Câu lệnh 1, bỏ qua header để tải file về ngay, vì hình chữ nhật đen chắc chắn chỉ có thể do lỗi giải mã <code>pix_fmt</code> hoặc codec',
             ),
           ],
           correct: 1,
@@ -502,29 +496,31 @@ export default {
 
         mcq({
           prompt: B(
-            'Four symptoms from the cookbook. Which one is NOT explained by a response header?' + code(
-              'A  a live stream freezes after ~12 s for every viewer, origin healthy\n' +
-              'B  a video takes 40 seconds to start playing\n' +
-              'C  seeking re-downloads the video from the beginning\n' +
-              'D  a .png key renders in Chrome and is refused by a stricter client',
-            ),
-            'Bốn triệu chứng trong sách công thức. Cái nào KHÔNG được giải thích bởi một header phản hồi?' + code(
-              'A  một luồng trực tiếp đứng hình sau ~12 s với mọi người xem, origin vẫn khoẻ\n' +
-              'B  một video mất 40 giây mới bắt đầu phát\n' +
-              'C  tua thì tải lại video từ đầu\n' +
-              'D  một key .png hiện được trên Chrome và bị một client nghiêm ngặt hơn từ chối',
-            ),
+            'Four symptoms from the cookbook. Which one is NOT explained by the HTTP response head (status line or headers)?',
+            'Bốn triệu chứng trong sách công thức. Cái nào KHÔNG được giải thích bởi phần đầu phản hồi HTTP (dòng trạng thái hoặc header)?',
           ),
           options: [
-            B('A — that one is the <code>Cache-Control</code> on the live manifest, which a CDN honours by pinning a playlist that changes every two seconds', 'A — cái đó là <code>Cache-Control</code> trên manifest trực tiếp, thứ mà CDN tôn trọng bằng cách ghim cứng một playlist vốn đổi sau mỗi hai giây'),
-            B('C — that one is a <code>200</code> where a <code>206</code> and a matching <code>Content-Range</code> belonged, and a status line is part of the response head', 'C — cái đó là một mã <code>200</code> ở chỗ đáng lẽ phải là <code>206</code> kèm một <code>Content-Range</code> khớp, và dòng trạng thái là một phần của phần đầu phản hồi'),
-            B('B — that one is the <code>moov</code> atom at the end of the file, which is inside the bytes rather than in any header, and the fix is <code>-movflags +faststart</code> at encode time', 'B — cái đó là atom <code>moov</code> nằm ở cuối file, thứ nằm TRONG đám byte chứ không nằm ở header nào, và cách sửa là <code>-movflags +faststart</code> lúc encode'),
-            B('D — that one is a key-naming decision in the upload service, which surfaces as the <code>Content-Type</code> the object store derives from the extension', 'D — cái đó là một quyết định đặt tên key trong dịch vụ upload, và nó lộ ra ở <code>Content-Type</code> mà kho object suy từ phần mở rộng'),
+            B(
+              'A live HLS stream freezing for every viewer after about 12 seconds even though the origin is still publishing new segments',
+              'Một luồng HLS trực tiếp đứng hình với mọi người xem sau khoảng 12 giây dù máy chủ origin vẫn đang xuất đều segment mới',
+            ),
+            B(
+              'Clicking midway through a hosted MP4 timeline forces the browser to re-download the video from the beginning before playing',
+              'Nhấn tua tới giữa thanh thời gian của một file MP4 khiến trình duyệt phải tải lại video từ đầu trước khi phát tiếp',
+            ),
+            B(
+              'A large MP4 video taking roughly 40 seconds to begin playback even though the download starts right away on a fast link',
+              'Một video MP4 lớn mất khoảng 40 giây mới bắt đầu phát dù tệp bắt đầu tải về ngay lập tức trên một đường truyền nhanh',
+            ),
+            B(
+              'An object stored under a <code>.png</code> key rendering fine in Chrome while being rejected outright by a stricter client',
+              'Một object lưu dưới key đuôi <code>.png</code> hiện bình thường trên Chrome nhưng lại bị một client nghiêm ngặt hơn từ chối',
+            ),
           ],
           correct: 2,
           explanation: EX(
-            'A is <code>Cache-Control</code>, C is the <code>206</code>-versus-<code>200</code> pair with its <code>Content-Range</code>, and D shows up as the served <code>Content-Type</code> — <code>curl -I</code> reveals all three. B is the one that lives in the file: the browser has to reach the index before it can decode anything, and no header can move it. That is why the diagnosis order is headers first (they are cheaper) but the file probe is what settles the residue.',
-            'A là <code>Cache-Control</code>, C là cặp <code>206</code> so với <code>200</code> cùng cái <code>Content-Range</code> của nó, còn D lộ ra ở <code>Content-Type</code> được phục vụ — <code>curl -I</code> phơi bày cả ba. B mới là cái nằm trong chính cái file: trình duyệt phải chạm tới chỉ mục rồi mới giải mã được gì, và không header nào dời nó đi được. Đó là lý do thứ tự chẩn đoán là kiểm header trước (vì rẻ hơn) nhưng lượt probe file mới là thứ chốt phần còn lại.',
+            'Three of these symptoms show up in <code>curl -I</code>: the ~12 s live freeze is <code>Cache-Control</code> pinning a rolling manifest on the CDN; seeking from the start is an HTTP <code>200</code> where <code>206</code> with <code>Accept-Ranges</code> / <code>Content-Range</code> belonged; and the rejected <code>.png</code> key is a mismatched <code>Content-Type</code> derived from the extension when the bytes are another format. Only the 40-second startup lives inside the file bytes — the <code>moov</code> index is at the tail, so the browser must download toward the end before decoding, and no header can move it.',
+            'Ba trong bốn triệu chứng lộ ra ngay qua <code>curl -I</code>: đứng hình live sau ~12 s là do <code>Cache-Control</code> ghim cứng manifest đang trượt trên CDN; tua mà tải lại từ đầu là do máy chủ trả <code>200</code> thay vì <code>206</code> kèm <code>Accept-Ranges</code> / <code>Content-Range</code>; còn key <code>.png</code> bị từ chối là do <code>Content-Type</code> suy từ đuôi file bị lệch so với đám byte thật. Chỉ lỗi chờ 40 giây mới nằm trong byte của file — chỉ mục <code>moov</code> ở cuối file nên trình duyệt phải tải gần tới cuối mới giải mã được, và không header nào dời nó lên đầu được.',
           ),
         }),
 
@@ -546,8 +542,8 @@ export default {
               'Nó cho phép bạn gắn trình gỡ lỗi và chạy từng bước qua phép biến đổi, thứ không làm được khi phần việc đã chuyển vào một tiến trình worker xếp hàng trên một máy khác',
             ),
             B(
-              'It removes the pipeline from the equation: a bug that reproduces in a one-line script is a bug you can fix in minutes, while the same bug observed only through the full upload path mixes in multer, the storage provider, the CDN and the browser',
-              'Nó gạt đường ống ra khỏi bài toán: một con bug tái hiện được trong một script một dòng là con bug bạn sửa trong vài phút, còn cũng con bug ấy mà chỉ quan sát qua toàn bộ đường upload thì trộn lẫn cả multer, storage provider, CDN và trình duyệt',
+              'It cuts out the pipeline: a bug reproduced in a one-line script takes minutes to fix, without multer, storage, CDN, and browser noise',
+              'Nó tách đường ống ra khỏi bài toán: lỗi tái hiện được trong script một dòng sẽ sửa trong vài phút, không lẫn nhiễu từ multer, storage, CDN hay trình duyệt',
             ),
 
           ],
@@ -573,18 +569,18 @@ export default {
               'Rằng kho object sẽ phục vụ nó dưới dạng <code>image/png</code>, và bấy nhiêu đủ để biết trình duyệt sẽ đối xử với nó ra sao dù đám byte là thứ khác',
             ),
             B(
-              'That it was not produced by <code>uploadImage()</code>, which always writes <code>.webp</code> — so the extension is a reliable signal about the code path even though it says nothing about the pixels',
-              'Rằng nó không do <code>uploadImage()</code> sinh ra, vì hàm đó luôn ghi <code>.webp</code> — nên phần mở rộng là một tín hiệu đáng tin về NHÁNH MÃ dù nó chẳng nói gì về đám pixel',
+              'That the image passed through a lossless PNG transform rather than the WebP pipeline, so you already know which encoder ran without probing the object',
+              'Rằng ảnh đã đi qua nhánh xử lý PNG không mất dữ liệu thay vì đường ống WebP, nên bạn biết sẵn encoder nào đã chạy mà không cần probe object',
             ),
             B(
-              'Nothing about the bytes at all: a <code>.png</code> key can hold WebP, a <code>.jpg</code> can be a mislabelled video, a <code>.mp4</code> can be a MOV. Every diagnosis starts by asking the file what it is, not by reading its name',
-              'Chẳng kết luận được gì về đám byte: một key <code>.png</code> có thể chứa WebP, một file <code>.jpg</code> có thể là một video dán nhãn sai, một file <code>.mp4</code> có thể là MOV. Mọi lượt chẩn đoán bắt đầu bằng việc HỎI file xem nó là gì, không phải bằng việc đọc tên nó',
+              'Nothing about the actual bytes: a <code>.png</code> key can hold WebP, a <code>.jpg</code> can be a video, and a <code>.mp4</code> can be a MOV — always probe the file',
+              'Chẳng kết luận được gì về đám byte: key <code>.png</code> có thể chứa WebP, <code>.jpg</code> có thể là video, <code>.mp4</code> có thể là MOV — luôn probe chính file đó',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Option B is the more dangerous half-truth: the store really will serve what the key implies, and that is precisely the failure — bytes and label disagree and the label wins on the wire. Option C reasons from one function to the whole system and is the kind of inference that breaks the moment any route bypasses the door. The habit that never lets you down is the probe: <code>metadata()</code> or <code>ffprobe</code> on the actual object.',
-            'Lựa chọn B là nửa sự thật nguy hiểm hơn: kho object đúng là sẽ phục vụ theo thứ mà cái key ngụ ý, và đó CHÍNH LÀ kiểu hỏng — đám byte và cái nhãn nói khác nhau, và cái nhãn thắng trên đường truyền. Lựa chọn C suy từ một hàm ra cả hệ thống, và đó là kiểu suy luận vỡ ngay khi có một route đi vòng qua cái cửa. Thói quen không bao giờ phụ bạn là lượt probe: <code>metadata()</code> hoặc <code>ffprobe</code> trên chính cái object đó.',
+            'Option B is a dangerous half-truth: object stores often serve a <code>Content-Type</code> matching the key extension (if set that way on upload), and when bytes and label disagree, browsers may sniff bytes while stricter clients reject it. Option C is also false: a bug, direct upload, manual copy, or legacy route can attach <code>.png</code> to WebP or JPEG bytes, so the suffix alone never tells you which transform actually ran. Always probe the actual object with <code>metadata()</code> or <code>ffprobe</code>.',
+            'Lựa chọn B là nửa sự thật nguy hiểm: kho object thường phục vụ <code>Content-Type</code> theo đuôi key (nếu lúc upload gán như vậy), và khi đám byte lệch nhãn thì trình duyệt có thể tự đoán byte còn client nghiêm ngặt sẽ từ chối. Lựa chọn C cũng sai: một lỗi lập trình, lượt upload trực tiếp, chép tay hay route cũ đều có thể gắn đuôi <code>.png</code> cho dữ liệu WebP hay JPEG, nên riêng phần mở rộng không bao giờ cho biết phép biến đổi nào đã thật sự chạy. Luôn probe chính object bằng <code>metadata()</code> hoặc <code>ffprobe</code>.',
           ),
         }),
 
@@ -595,8 +591,8 @@ export default {
           ),
           options: [
             B(
-              'Because you cannot know which file is "known-good" until you have a reproduction to compare it against — the reproduction is what defines the symptom precisely enough for a second file to be a control rather than just another file',
-              'Vì bạn không thể biết file nào là "biết là tốt" cho tới khi có một ca tái hiện để đem so — chính ca tái hiện mới định nghĩa triệu chứng đủ chính xác để một file thứ hai trở thành một đối chứng chứ không phải chỉ là một file khác',
+              'Reproducing on one isolated file narrows down what actually fails, so you can pick a matching control instead of drowning in irrelevant diff noise',
+              'Tái hiện trên một file cô lập giúp khoanh vùng đúng chỗ hỏng, nhờ đó chọn được file đối chứng phù hợp thay vì chìm trong hàng loạt khác biệt vô can',
             ),
             B(
               'Because a diff of two <code>ffprobe</code> outputs is only meaningful when both files came from the same encoder version, and the reproduction step is where you pin the version',
@@ -607,14 +603,14 @@ export default {
               'Vì phép diff đắt: chạy <code>ffprobe</code> trên hai file lớn còn chậm hơn chính phép biến đổi, nên chỉ đáng làm khi các bước rẻ hơn đã không giải thích được triệu chứng',
             ),
             B(
-              'Because a known-good file proves nothing on its own — the same output on both files would only mean the bug is in the pipeline, and by that point the reproduction has already told you that',
-              'Vì một file biết là tốt tự nó chẳng chứng minh gì — cùng một kết quả trên cả hai file chỉ nghĩa là con bug nằm trong đường ống, mà tới lúc đó thì ca tái hiện đã nói cho bạn điều ấy rồi',
+              'Because if a known-good file gives the same <code>ffprobe</code> output as the broken one, the symptom must be a browser bug rather than anything in your headers, CDN, or pipeline',
+              'Vì nếu một file biết là tốt cho cùng kết quả <code>ffprobe</code> với file hỏng, triệu chứng chắc chắn là lỗi trình duyệt chứ không thể nằm ở header, CDN hay đường ống',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'The rule is doing something subtler than "get more data". A diff is only informative if the two files differ in exactly the way you care about; grab a random working file first and the output differs in a dozen irrelevant fields — different duration, different bitrate, different profile — and you are back to reasoning about which difference matters. Reproducing first tells you what the symptom depends on, which is what lets you choose a control that differs in one thing. Option D is a real limitation and it is why the rule reads "compare", not "prove": the diff narrows the search, and something still has to decide which line in it is the answer.',
-            'Quy tắc này làm một việc tinh tế hơn là "lấy thêm dữ liệu". Một phép diff chỉ có thông tin khi hai file khác nhau đúng theo cái cách bạn quan tâm; vớ đại một file chạy được rồi đem so thì kết quả sẽ khác nhau ở cả chục trường vô can — khác thời lượng, khác bitrate, khác profile — và bạn lại quay về việc lập luận xem khác biệt nào mới đáng kể. Tái hiện trước sẽ cho bạn biết triệu chứng phụ thuộc vào cái gì, và đó là thứ giúp bạn chọn được một đối chứng chỉ khác đúng một thứ. Lựa chọn D nêu một hạn chế có thật và đó là lý do quy tắc viết là "đối chiếu" chứ không phải "chứng minh": phép diff thu hẹp phạm vi tìm kiếm, còn việc quyết định dòng nào trong đó là câu trả lời thì vẫn cần ai đó làm.',
+            'A diff is only informative when the two files differ in the way you care about. Grab a random working file before isolating the failure and the output differs in a dozen irrelevant fields — duration, bitrate, profile — leaving you guessing which line matters. Reproducing on one file first confirms the failure is in the file itself and lets you choose a close control whose diff points straight at the cause. Option D is false: matching <code>ffprobe</code> outputs only rule out a difference in those probed stream fields — the problem can still be in HTTP headers, CDN caching, range responses, or the upload pipeline.',
+            'Một phép diff chỉ có giá trị khi hai file khác nhau đúng ở chỗ bạn quan tâm. Vớ đại một file chạy được trước khi cô lập lỗi thì kết quả sẽ lệch ở cả chục trường vô can — thời lượng, bitrate, profile — khiến bạn vẫn phải đoán dòng nào mới là thủ phạm. Tái hiện trên một file trước xác nhận lỗi nằm ở bản thân file và giúp bạn chọn một đối chứng sát nghĩa để diff chỉ thẳng vào nguyên nhân. Lựa chọn D sai: hai kết quả <code>ffprobe</code> giống nhau chỉ loại trừ khác biệt ở các trường stream đã soi — lỗi vẫn có thể nằm ở header HTTP, cache CDN, phản hồi Range hoặc đường ống upload.',
           ),
         }),
 
@@ -623,38 +619,38 @@ export default {
             'The loudness feature is re-checked by measuring the OUTPUT of both code paths:' + code(
               'ffmpeg -i <output>.mp3 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=summary -f null -\n' +
               '\n' +
-              'two-pass with measured values   Input Integrated: -14,2 LUFS\n' +
-              'the fallback re-encode          Input Integrated: -46,4 LUFS',
-            ) + 'Why is this check worth more than the one the feature already had?',
+              'two-pass with measured values   Input Integrated: -14.2 LUFS\n' +
+              'the fallback re-encode          Input Integrated: -46.4 LUFS',
+            ) + 'Why is this output check worth more than relying on pass 1\'s loudness measurement of the input?',
             'Tính năng độ to được kiểm lại bằng cách đo BẢN RA của cả hai nhánh mã:' + code(
               'ffmpeg -i <bản ra>.mp3 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=summary -f null -\n' +
               '\n' +
               'hai pass có truyền giá trị đo   Input Integrated: -14,2 LUFS\n' +
               'đường dự phòng encode lại       Input Integrated: -46,4 LUFS',
-            ) + 'Vì sao phép kiểm này giá trị hơn phép kiểm mà tính năng vốn đã có?',
+            ) + 'Vì sao phép đo đầu ra này giá trị hơn việc chỉ dựa vào kết quả đo độ to đầu vào ở pass 1?',
           ),
           options: [
             B(
-              'Because it runs after the upload rather than during it, so it cannot slow the request path down',
-              'Vì nó chạy sau lượt upload chứ không phải trong lúc upload, nên nó không làm chậm đường request',
+              'Because it runs asynchronously after the upload completes rather than inline, so it never adds latency to the user\'s request path',
+              'Vì nó chạy bất đồng bộ sau khi lượt upload hoàn tất thay vì chặn ngay luồng chính, nên không làm tăng độ trễ request của người dùng',
             ),
             B(
               'Because it uses the same filter as pass 1, so any bug in the filter itself would cancel out between the two runs and only a real difference survives',
               'Vì nó dùng cùng bộ lọc với pass 1, nên mọi con bug nằm trong chính bộ lọc sẽ triệt tiêu giữa hai lượt và chỉ một khác biệt thật mới sống sót',
             ),
             B(
-              'Because it spans the whole pipeline including the parts that swallowed an error: pass 1 measured the INPUT correctly and told you nothing about whether pass 2 ran, whereas re-reading the artifact you produced is 32 LU away from the failure',
-              'Vì nó trải khắp đường ống, kể cả những đoạn đã nuốt mất lỗi: pass 1 đo ĐẦU VÀO hoàn toàn đúng và chẳng nói gì về việc pass 2 có chạy hay không, còn đọc lại chính hiện vật mình vừa tạo thì cách kiểu hỏng ấy tới 32 LU',
+              'Because it spans the whole pipeline even when errors are swallowed — pass 1 only measured the input, while probing the output reveals a 32 LU gap',
+              'Vì nó phủ cả đường ống kể cả đoạn nuốt lỗi — pass 1 chỉ đo đầu vào, còn đo lại hiện vật đầu ra phơi bày mức chênh 32 LU giữa hai nhánh',
             ),
             B(
-              'Because <code>print_format=summary</code> reports <code>Normalization Type</code>, which is the field that distinguishes a two-pass run from a fallback',
-              'Vì <code>print_format=summary</code> có báo <code>Normalization Type</code>, và đó là trường phân biệt được một lượt hai pass với một lượt dự phòng',
+              'Because <code>print_format=summary</code> prints <code>Normalization Type</code>, which reliably tells you whether the MP3 was built by two-pass loudnorm or a fallback',
+              'Vì <code>print_format=summary</code> in ra <code>Normalization Type</code>, trường cho biết chính xác file MP3 trước đó được tạo bằng hai pass hay nhánh dự phòng',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'The feature already measured something — pass 1 produced correct LUFS numbers that went into the API response, so anyone asking "is the measurement working?" got a yes. The numbers were simply never applied. Only a property of the OUTPUT can span a pipeline whose middle swallowed an error, and here the two paths are 32 LU apart, which no threshold discussion can blur. Option D is a trap this deck has already sprung: <code>Normalization Type</code> reads <code>Dynamic</code> in plenty of correct two-pass runs, so an alert built on it fires on healthy files.',
-            'Tính năng ấy vốn đã đo một thứ gì đó — pass 1 cho ra những con số LUFS đúng đắn và chúng đi vào phản hồi API, nên ai hỏi "phép đo có chạy không?" đều nhận được câu trả lời có. Chỉ là những con số ấy chưa bao giờ được ÁP vào. Chỉ một thuộc tính của BẢN RA mới trải được qua một đường ống mà khúc giữa đã nuốt mất lỗi, và ở đây hai nhánh cách nhau 32 LU, một khoảng cách mà không cuộc tranh luận về ngưỡng nào làm mờ đi được. Lựa chọn D là cái bẫy mà bộ đề này đã bung ra rồi: <code>Normalization Type</code> báo <code>Dynamic</code> trong khối lượt hai pass hoàn toàn đúng đắn, nên một cảnh báo dựng trên nó sẽ nổ trên cả file khoẻ mạnh.',
+            'Pass 1 already produced accurate LUFS numbers for the INPUT and even returned them in the API response, so checking pass 1 only proved the measurement ran — not that pass 2 applied it. Measuring the produced MP3 spans the whole pipeline (including any swallowed failure in pass 2) and exposes a 32 LU difference between the normalized output (-14.2 LUFS) and the unnormalized fallback (-46.4 LUFS). Option D is wrong for two reasons: when you run this single-pass summary check on <code>&lt;output&gt;.mp3</code>, <code>Normalization Type</code> describes the measurement pass itself (typically <code>Dynamic</code>), not how the MP3 was previously encoded — and even during an actual two-pass encode, <code>Dynamic</code> appears on healthy files.',
+            'Pass 1 vốn đã cho ra các con số LUFS chính xác cho ĐẦU VÀO và còn trả về trong API, nên kiểm pass 1 chỉ chứng minh phép đo có chạy chứ không chứng minh pass 2 đã áp được vào file. Đo chính file MP3 đầu ra phủ trọn cả đường ống (kể cả chỗ pass 2 nuốt lỗi) và phơi bày độ chênh 32 LU giữa bản đã chuẩn hoá (-14,2 LUFS) với nhánh dự phòng chưa chuẩn hoá (-46,4 LUFS). Lựa chọn D sai ở hai điểm: khi chạy lệnh đo một pass này trên <code>&lt;bản ra&gt;.mp3</code>, trường <code>Normalization Type</code> chỉ mô tả chính lượt đo đó (thường là <code>Dynamic</code>) chứ không cho biết file MP3 trước đó được tạo thế nào — và ngay cả trong lượt encode hai pass thật, <code>Dynamic</code> vẫn xuất hiện ở rất nhiều file khoẻ mạnh.',
           ),
         }),
 
@@ -669,8 +665,8 @@ export default {
               'Nó nên ném lại sau khi ghi log, vì nuốt lỗi chính là thứ tạo ra cả hai con bug trong kho, và khối catch đúng duy nhất là khối chỉ bổ sung ngữ cảnh',
             ),
             B(
-              'Non-fatal is often exactly right — a missing thumbnail should not cost the user their upload — but then the fallback must be COUNTED, because a path expected to be rare that fires on 100% of requests is only a signal if something is counting',
-              'Không-gây-chết thường là đúng — một thumbnail bị thiếu không nên làm người dùng mất luôn lượt upload — nhưng khi đó đường dự phòng phải được ĐẾM, vì một nhánh lẽ ra hiếm mà nổ trên 100% số request thì chỉ thành tín hiệu khi có thứ gì đó đang đếm',
+              'Non-fatal fallback is often right (don\'t fail an upload over a missing thumbnail), provided you count it so a 100% fallback rate shows up',
+              'Hạ cấp không-gây-chết thường là đúng (đừng huỷ upload chỉ vì thiếu thumbnail), miễn là phải đếm nó để tỉ lệ dự phòng 100% hiện rõ',
             ),
             B(
               'It should convert the error into an HTTP 4xx so the client can retry, since a media failure is almost always caused by the input',
@@ -703,8 +699,8 @@ export default {
               'Nó nghĩa là module ấy cần thêm log, và người review nên yêu cầu một dòng log ở mỗi nhánh để nhánh mã trở nên truy vết được',
             ),
             B(
-              'It is the finding itself: the question is a detector, and "nothing" is a positive result — it says this code can fail without anything anywhere going red, so the review has located a place where a bug could live indefinitely and the next step is to make ONE property of the output observable',
-              'Chính nó là PHÁT HIỆN: câu hỏi ấy là một cái máy dò, và "chẳng có gì" là một kết quả DƯƠNG TÍNH — nó nói rằng đoạn mã này hỏng được mà chẳng có gì ở đâu chuyển đỏ, nên buổi review vừa định vị được một chỗ mà một con bug sống vô thời hạn, và bước tiếp theo là làm cho MỘT thuộc tính của đầu ra trở nên quan sát được',
+              'It is a positive finding: the code can fail silently without anything turning red, so the next step is to assert one observable property of the output',
+              'Chính nó là phát hiện dương tính: đoạn mã có thể hỏng âm thầm mà chẳng gì báo đỏ, nên bước tiếp theo là khẳng định một thuộc tính quan sát được của đầu ra',
             ),
             B(
               'It means the failure mode is already handled elsewhere, since a silent difference implies a fallback is absorbing it — the reviewer should go find that fallback and confirm it is correct',
@@ -713,7 +709,7 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The question is phrased as a hypothetical and used as an instrument: you are not asking whether the code is wrong, you are asking whether wrongness would be visible. Every defect in this course answers "nothing" — the sideways photo, the flattened GIF, the unnormalised track, the exploited thumbnail — and each one then lived in production. Option B is the reflex the chapter argues against: more logging does not help if nobody compares the log to the intent, and the fix is one assertion on the artefact, not ten lines of trace.',
+            'The question is phrased as a hypothetical and used as an instrument: you are not asking whether the code is wrong, you are asking whether wrongness would be visible. Every defect in this course answers "nothing" — the sideways photo, the flattened GIF, the unnormalized track, the exploited thumbnail — and each one then lived in production. Option B is the reflex the chapter argues against: more logging does not help if nobody compares the log to the intent, and the fix is one assertion on the artifact, not ten lines of trace.',
             'Câu hỏi được viết dưới dạng giả định và được dùng như một dụng cụ đo: bạn không hỏi đoạn mã có sai không, bạn hỏi rằng nếu nó sai thì cái sai ấy có NHÌN THẤY ĐƯỢC không. Mọi khiếm khuyết trong khoá này đều trả lời "chẳng có gì" — tấm ảnh nằm nghiêng, cái GIF bị dẹp, bài hát chưa chuẩn hoá, cái thumbnail bị khai thác — và rồi từng cái một sống ở production. Lựa chọn B là phản xạ mà chương này phản đối: thêm log không cứu được nếu chẳng ai đem log so với ý định, và cách sửa là MỘT phép khẳng định trên hiện vật, không phải mười dòng vết chạy.',
           ),
         }),
@@ -733,12 +729,12 @@ export default {
               'DevTools không hiện được vị trí atom <code>moov</code>, thứ là nguyên nhân phổ biến nhất của các triệu chứng ở nửa video của cái bảng',
             ),
             B(
-              '"It looks wrong in Chrome" conflates four systems — the file, the served headers, the CDN and the renderer — so the observation cannot distinguish between them; downloading the object and probing it separates four systems into one',
-              '"Nhìn trên Chrome thấy sai" gộp chung bốn hệ thống — cái file, các header được phục vụ, CDN và bộ dựng hình — nên quan sát ấy không phân biệt được chúng với nhau; tải object về rồi probe nó sẽ tách bốn hệ thống thành một',
+              '"Looks wrong in Chrome" bundles file, headers, CDN, and renderer together; downloading and probing the object isolates the bytes alone',
+              '"Nhìn trên Chrome thấy sai" gộp chung file, header, CDN và trình dựng hình; tải object về rồi probe mới tách riêng được phần byte',
             ),
             B(
               'Chrome is more permissive than Safari, so a file that renders there may still fail elsewhere — the conclusion is too optimistic rather than too pessimistic',
-              'Chrome dễ tính hơn Safari, nên một file hiện được ở đó vẫn có thể hỏng chỗ khác — kết luận ấy lạc quan quá chứ không phải bi quan quá',
+              'Chrome dễ tính hơn Safari khi đọc định dạng và metadata, nên một file hiện tốt ở đó vẫn có thể hỏng chỗ khác — kết luận ấy lạc quan quá chứ không bi quan quá',
             ),
           ],
           correct: 2,
@@ -755,8 +751,8 @@ export default {
           ),
           options: [
             B(
-              '<code>sharp(f).metadata()</code> on a failing INPUT: an <code>orientation</code> of 5, 6, 7 or 8 says the pixels are stored turned, which combined with an output that is wider than it is tall pins it on a missing <code>.rotate()</code>',
-              '<code>sharp(f).metadata()</code> trên một file ĐẦU VÀO bị lỗi: giá trị <code>orientation</code> bằng 5, 6, 7 hay 8 nói rằng đám pixel được lưu ở trạng thái đã xoay, và kết hợp với một bản ra rộng hơn cao thì chốt được là thiếu <code>.rotate()</code>',
+              '<code>sharp(f).metadata()</code> on a failing input: an <code>orientation</code> of 5-8 paired with a landscape output points to a missing <code>.rotate()</code>',
+              '<code>sharp(f).metadata()</code> trên đầu vào bị lỗi: <code>orientation</code> từ 5-8 đi kèm bản ra nằm ngang chốt ngay lỗi thiếu <code>.rotate()</code>',
             ),
             B(
               '<code>sharp(out).metadata()</code> on the OUTPUT: an <code>orientation</code> of <code>undefined</code> proves the tag was stripped, which is the defect',
@@ -781,16 +777,16 @@ export default {
         // ── Chương 10 — Tổng kết cả khoá ────────────────────────────────
         mcq({
           prompt: B(
-            'One rule in the RECEIVING block reads "never derive a filesystem path from a user-supplied filename". Compared with sanitising the filename, what does that rule buy?',
+            'One rule in the RECEIVING block reads "never derive a filesystem path from a user-supplied filename". Compared with sanitizing the filename, what does that rule buy?',
             'Một luật trong nhóm NHẬN FILE viết "đừng bao giờ suy một đường dẫn hệ thống file từ tên file do người dùng cung cấp". So với việc làm sạch tên file, luật ấy mua về cái gì?',
           ),
           options: [
             B(
-              'It is a fix you cannot get subtly wrong. Every denylist of shell metacharacters is missing something — a newline, <code>$()</code>, a backtick, a locale-dependent character — so each sanitiser is correct until the next payload; generating the path from <code>randomUUID()</code> removes the user\'s bytes from the path entirely and there is nothing left to be incomplete about',
-              'Đó là một cách sửa mà bạn không thể làm sai một cách tinh vi. Mọi danh sách cấm ký tự đặc biệt của shell đều thiếu thứ gì đó — một dấu xuống dòng, <code>$()</code>, một dấu huyền ngược, một ký tự phụ thuộc locale — nên mỗi bộ lọc đều đúng cho tới payload kế tiếp; sinh đường dẫn bằng <code>randomUUID()</code> gỡ hẳn byte của người dùng ra khỏi đường dẫn và chẳng còn gì để mà thiếu sót nữa',
+              'It cannot be gotten subtly wrong: every shell-metacharacter denylist eventually misses a payload (newlines, <code>$()</code>, backticks), whereas generating the path with <code>randomUUID()</code> keeps user bytes out of the path completely',
+              'Bạn không thể làm sai một cách tinh vi: mọi danh sách cấm ký tự đặc biệt rồi cũng sót payload (xuống dòng, <code>$()</code>, dấu huyền ngược), còn dùng <code>randomUUID()</code> loại hẳn byte của người dùng khỏi đường dẫn',
             ),
             B(
-              'It is faster and more predictable: a UUID is one call of constant cost while a sanitiser has to scan a name of unbounded length, and on an upload path that already reads a header and a pixel budget per file, every constant-time step you can substitute for a scan is worth taking',
+              'It is faster and more predictable: a UUID is one call of constant cost while a sanitizer has to scan a name of unbounded length, and on an upload path that already reads a header and a pixel budget per file, every constant-time step you can substitute for a scan is worth taking',
               'Nó nhanh hơn và đoán trước được hơn: một UUID là một lời gọi có chi phí hằng số còn một bộ lọc phải quét một cái tên dài không giới hạn, và trên một đường upload vốn đã phải đọc một header cùng một ngân sách pixel cho mỗi file thì mỗi bước hằng số mà bạn thay được cho một lượt quét đều đáng lấy',
             ),
             B(
@@ -798,7 +794,7 @@ export default {
               'Nó khử được nhu cầu dùng mảng argv, vì một đường dẫn chứng minh được là không chứa ký tự đặc biệt thì nội suy vào một chuỗi shell là an toàn — hai luật ấy phủ cùng một vùng từ hai đầu ngược nhau, nên một nhóm đã theo luật này thì bỏ luật kia đi mà vẫn giữ nguyên bảo đảm',
             ),
             B(
-              'It preserves a usable extension, which FFmpeg needs in order to choose a demuxer for the input and a muxer for the output — a sanitiser that strips too aggressively can leave a name that FFmpeg refuses to open at all, turning a security fix into a functional regression',
+              'It preserves a usable extension, which FFmpeg needs in order to choose a demuxer for the input and a muxer for the output — a sanitizer that strips too aggressively can leave a name that FFmpeg refuses to open at all, turning a security fix into a functional regression',
               'Nó giữ lại một phần mở rộng dùng được, thứ mà FFmpeg cần để chọn demuxer cho đầu vào và muxer cho đầu ra — một bộ lọc gọt quá tay có thể để lại một cái tên mà FFmpeg từ chối mở, biến một bản vá bảo mật thành một bước lùi về chức năng',
             ),
           ],
@@ -828,8 +824,8 @@ export default {
               'Vì những con số chỉ được lập luận là kém tin cậy nhất, nên đánh dấu chúng là để nói cho người đọc biết phần nào nên bỏ qua',
             ),
             B(
-              'Because a reader who knows which figures were run knows which ones to re-derive on their own corpus, and which ones to re-check against the linked source because they change over time',
-              'Vì một người đọc biết con số nào đã được chạy thật thì biết con số nào cần tự dựng lại trên kho ảnh của mình, và con số nào cần kiểm lại theo nguồn đã dẫn vì chúng thay đổi theo thời gian',
+              'So readers know which measured figures to re-run on their own corpus, which reasoned claims to verify after deploy, and which cited numbers to re-check at the source',
+              'Để người đọc biết số đo nào cần chạy lại trên kho dữ liệu của mình, lập luận nào cần xác minh sau deploy, và số trích dẫn nào cần kiểm lại tại nguồn gốc',
             ),
           ],
           correct: 3,
@@ -860,8 +856,8 @@ export default {
               'Rằng việc tinh chỉnh là vô nghĩa một khi đã chọn format, vì dòng ba và dòng bốn chỉ chênh 2% — cài đặt của encoder chỉ là nhiễu và quyết định duy nhất có ý nghĩa là JPEG hay WebP',
             ),
             B(
-              'That the best result available INSIDE JPEG (63,613 B, and that already costs a different encoder) is still 29% worse than an untuned WebP at the same quality number — so choose the container first, then tune inside it, because tuning cannot cross the gap the format creates',
-              'Rằng kết quả tốt nhất có thể đạt được BÊN TRONG JPEG (63.613 B, và con số ấy đã phải đổi hẳn encoder mới có) vẫn tệ hơn 29% so với một file WebP chưa tinh chỉnh ở cùng con số quality — nên hãy chọn container trước rồi mới tinh chỉnh bên trong nó, vì việc tinh chỉnh không vượt qua nổi khoảng cách mà format tạo ra',
+              'Encoder tweaks inside JPEG or WebP save far less than switching from JPEG to WebP at typical <code>q=80</code> presets — pick the format first, then tune inside it',
+              'Tinh chỉnh encoder trong JPEG hay WebP tiết kiệm ít hơn nhiều so với chuyển sang WebP ở mức <code>q=80</code> chuẩn — hãy chọn format trước rồi mới tinh chỉnh bên trong',
             ),
             B(
               'That the quality numbers are comparable across formats, since both rows use q=80 and the difference is therefore purely a property of the two compression algorithms',
@@ -874,28 +870,28 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Read it as a ceiling: JPEG at its best here is still above WebP at its laziest. That is what "the format decides more" means operationally — you can spend a different encoder and a chunk of CPU inside JPEG and not reach where WebP starts. Option C makes the mistake the course warns about twice: quality scales are per-format and mean nothing across them, which is the same trap as copying WebP\'s 80 onto AVIF. Option D overreaches on a course that measured a screenshot where lossless PNG competes and an already-optimised source where re-encoding came out larger. And option A discards a real 22% spread across the effort dial measured earlier — tuning still pays, it just cannot rescue the wrong format.',
-            'Hãy đọc nó như một cái TRẦN: JPEG ở mức tốt nhất tại đây vẫn nằm trên WebP ở mức lười nhất. Đó là ý nghĩa vận hành của câu "format quyết định nhiều hơn" — bạn có thể đổi hẳn encoder và tiêu một mớ CPU bên trong JPEG mà vẫn không chạm tới chỗ WebP bắt đầu. Lựa chọn C mắc đúng sai lầm mà giáo trình cảnh báo hai lần: thang quality là của riêng từng format và chẳng có nghĩa gì khi so chéo, cùng một cái bẫy với việc chép số 80 của WebP sang AVIF. Lựa chọn D nói quá trong một khoá đã đo được một ảnh chụp màn hình nơi PNG không mất dữ liệu cạnh tranh được, và một nguồn vốn đã tối ưu nơi encode lại ra to hơn. Còn lựa chọn A thì vứt bỏ một khoảng chênh 22% có thật trên núm effort đã đo trước đó — tinh chỉnh vẫn có lãi, nó chỉ không cứu nổi một format sai.',
+            'Within a single format at <code>q=80</code>, switching to MozJPEG trims ~14% (74,164 → 63,613 B) and bumping WebP <code>effort</code> from 4 to 6 trims ~2% (49,246 → 48,194 B), whereas switching from JPEG to WebP at standard <code>q=80</code> presets produces a much bigger drop — so pick the format first, then tune inside it. Note the caveat that also rules out Option C: quality scales are per-format and not directly equivalent across codecs (just like copying WebP\'s 80 onto AVIF), so byte comparisons at the same <code>q</code> number must still be checked visually. Option D overreaches (screenshots can favor lossless PNG, and already-optimized files can grow on re-encode), and Option A dismisses real tuning gains across the effort dial.',
+            'Trong cùng một format ở <code>q=80</code>, đổi sang MozJPEG giảm ~14% (74.164 → 63.613 B) còn tăng WebP <code>effort</code> từ 4 lên 6 giảm ~2% (49.246 → 48.194 B), trong khi chuyển từ JPEG sang WebP ở mức <code>q=80</code> phổ biến tạo ra mức giảm lớn hơn hẳn — nên hãy chọn format trước rồi mới tinh chỉnh bên trong. Lưu ý cũng là điểm loại Lựa chọn C: thang quality là riêng cho từng format và không tương đương trực tiếp giữa các codec (giống như chép mức 80 của WebP sang AVIF), nên so byte ở cùng con số <code>q</code> vẫn cần kiểm mắt về chất lượng hình. Lựa chọn D nói quá (ảnh chụp màn hình có thể hợp PNG không mất dữ liệu, còn file đã tối ưu sẵn có thể phình to khi encode lại), và Lựa chọn A phủ nhận phần tiết kiệm thật khi chỉnh effort.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Two habits are prescribed as the remedies for the two real defects. Choose <b>TWO</b> statements that correctly describe what each habit does.',
-            'Hai thói quen được kê ra làm phương thuốc cho hai khiếm khuyết có thật. Chọn <b>HAI</b> phát biểu mô tả ĐÚNG việc mà từng thói quen làm được.',
+            'Chapter 10 prescribes two habits — passing an argv array instead of a shell string, and counting fallbacks instead of only logging them — in response to the repo\'s two real defects (the broken <code>loudnorm</code> pass 2 and the thumbnail shell injection). Choose <b>TWO</b> statements that accurately describe what these habits do.',
+            'Chương 10 kê hai thói quen — truyền mảng argv thay vì ghép chuỗi shell, và đếm đường dự phòng thay vì chỉ ghi log — ứng với hai khiếm khuyết có thật trong kho (pass 2 của <code>loudnorm</code> bị hỏng và lỗi tiêm lệnh ở bước tạo thumbnail). Chọn <b>HAI</b> phát biểu mô tả ĐÚNG tác dụng của các thói quen này.',
           ),
           options: [
             B(
-              'Passing an argv array does not merely fix the loudnorm filter string — it makes that bug UNREPRESENTABLE, because the argument boundary stops being an invisible space and becomes a comma a reviewer can see',
-              'Truyền một mảng argv không chỉ sửa cái chuỗi bộ lọc loudnorm — nó làm cho con bug ấy KHÔNG DIỄN ĐẠT ĐƯỢC nữa, vì ranh giới giữa các tham số thôi là một dấu cách vô hình và trở thành một dấu phẩy mà người review nhìn thấy',
+              'Passing an argv array makes the <code>loudnorm</code> string-splitting bug unrepresentable: argument boundaries become explicit array elements instead of invisible spaces',
+              'Truyền mảng argv làm lỗi tách chuỗi ở bộ lọc <code>loudnorm</code> không còn diễn đạt được: ranh giới tham số là phần tử mảng rõ ràng thay vì dấu cách vô hình',
             ),
             B(
-              'Counting a fallback rather than logging it converts "the primary path never ran" from an archaeology project into a number on a dashboard — the fallback itself was the right design in both cases, and the missing piece was the counter',
-              'Đếm một đường dự phòng thay vì chỉ ghi log biến "nhánh chính chưa từng chạy" từ một cuộc khai quật thành một con số trên bảng theo dõi — bản thân đường dự phòng là thiết kế ĐÚNG trong cả hai ca, và mảnh còn thiếu là cái bộ đếm',
+              'Counting fallbacks turns silent degradation like the <code>loudnorm</code> bug ("the primary path never ran") into a dashboard metric, while keeping non-fatal fallbacks intact',
+              'Đếm đường dự phòng biến kiểu hỏng âm thầm như lỗi <code>loudnorm</code> ("nhánh chính chưa từng chạy") thành chỉ số theo dõi, mà vẫn giữ cơ chế dự phòng không-gây-chết',
             ),
             B(
-              'Passing an argv array would also have prevented the command injection from producing a valid thumbnail, which is what made the exploited request indistinguishable from a normal one',
-              'Truyền một mảng argv cũng sẽ ngăn được việc con bug tiêm lệnh vẫn tạo ra một cái thumbnail hợp lệ, và chính điều đó khiến một request bị khai thác không phân biệt được với một request bình thường',
+              'Passing an argv array forces uploads with shell metacharacters in the filename to fail thumbnail generation loudly instead of producing a valid thumbnail, alerting you to the attack',
+              'Truyền một mảng argv sẽ làm lượt upload có ký tự đặc biệt của shell trong tên file tạo thumbnail thất bại ầm ĩ thay vì ra thumbnail hợp lệ, giúp báo động cuộc tấn công',
             ),
             B(
               'Counting the fallback would have surfaced the injection too, since an exploited upload takes the <code>catch { return null }</code> branch and would have shown up as an elevated fallback rate',
@@ -904,8 +900,8 @@ export default {
           ],
           correct: [0, 1],
           explanation: EX(
-            'Each remedy is precise about which defect it addresses, and the two wrong options blur exactly that. Option C confuses removing the shell with changing the output: argv stops the injected command from running, and the thumbnail is still produced correctly — that is the point, FFmpeg was doing its job either way. Option D is the sharper trap: an exploited request SUCCEEDS. FFmpeg ran, the injected command ran, both returned, and nothing took the <code>catch</code>. A fallback counter is a fine instrument for the loudnorm class and blind to this one, which is why the course also says that from the application\'s perspective nothing went wrong.',
-            'Mỗi phương thuốc nói rất chính xác nó chữa cho khiếm khuyết nào, và hai lựa chọn sai làm mờ đúng chỗ đó. Lựa chọn C nhầm việc bỏ shell với việc đổi đầu ra: argv chặn không cho câu lệnh bị tiêm chạy, còn cái thumbnail thì vẫn được tạo ra đúng đắn — và đó chính là điểm mấu chốt, FFmpeg vẫn làm đúng việc của nó trong cả hai trường hợp. Lựa chọn D là cái bẫy sắc hơn: một request bị khai thác THÀNH CÔNG. FFmpeg chạy, câu lệnh bị tiêm cũng chạy, cả hai đều trả về, và chẳng có gì rơi vào <code>catch</code>. Một bộ đếm đường dự phòng là dụng cụ tốt cho họ lỗi loudnorm và mù tịt trước họ lỗi này, và đó là lý do giáo trình còn nói thêm rằng đứng từ góc nhìn của ứng dụng thì chẳng có gì sai cả.',
+            'Each habit plays a specific role, and the two wrong options blur those boundaries. Passing an argv array eliminates the shell (blocking command injection) and makes space-splitting bugs like the broken <code>loudnorm</code> filter unrepresentable; counting fallbacks keeps non-fatal fallback paths intact while immediately surfacing silent degradations like <code>loudnorm</code> when the fallback rate spikes. Option C confuses eliminating the shell with failing the upload: argv passes the literal filename straight to FFmpeg without invoking a shell, so the injected command never runs and FFmpeg still produces a normal thumbnail with no attack alert. Option D is the sharper trap: an exploited request SUCCEEDS — FFmpeg ran, the injected command ran, both returned, and nothing took the <code>catch</code>. A fallback counter catches silent fallbacks like <code>loudnorm</code>, not silent command injection.',
+            'Mỗi thói quen giữ một vai trò riêng, và hai lựa chọn sai cố tình làm mờ ranh giới đó. Truyền mảng argv bỏ hẳn shell (chặn lỗi tiêm lệnh) và làm lỗi tách chuỗi theo dấu cách như ở bộ lọc <code>loudnorm</code> không còn diễn đạt được; đếm đường dự phòng giữ nguyên các nhánh dự phòng không-gây-chết đồng thời làm lộ ngay kiểu hỏng âm thầm như <code>loudnorm</code> khi tỉ lệ dự phòng tăng vọt. Lựa chọn C nhầm việc bỏ shell với việc làm lỗi upload: argv truyền nguyên văn tên file thẳng cho FFmpeg mà không gọi shell, nên câu lệnh bị tiêm không bao giờ chạy còn FFmpeg vẫn tạo thumbnail bình thường mà chẳng phát cảnh báo nào. Lựa chọn D là cái bẫy sắc hơn: một request bị khai thác THÀNH CÔNG — FFmpeg chạy, câu lệnh bị tiêm cũng chạy, cả hai đều trả về, và chẳng có gì rơi vào <code>catch</code>. Bộ đếm đường dự phòng bắt được họ lỗi dự phòng âm thầm như <code>loudnorm</code> chứ không bắt được lỗi tiêm lệnh.',
           ),
         }),
 
@@ -934,8 +930,8 @@ export default {
               'Vì hai cổng ấy chỉ mang tính khuyến nghị: chúng ghi lại ý định còn việc thi hành thật thì vốn dĩ được giao cho storage provider',
             ),
             B(
-              'Because neither gate was ever designed to sanitise a filename for SHELL use — they answer "is this active content?" — and that is the right call: filenames should never reach a shell in the first place',
-              'Vì không cổng nào được thiết kế để làm sạch một tên file cho việc dùng trong SHELL — chúng trả lời câu hỏi "đây có phải nội dung chạy được không?" — và đó là quyết định đúng: tên file lẽ ra không bao giờ được chạm tới một cái shell',
+              'Neither gate was meant to sanitize filenames for a shell — they block active content, and filenames should never reach a shell at all',
+              'Không cổng nào được thiết kế để lọc tên file cho shell — chúng chặn nội dung thực thi, còn tên file vốn không bao giờ được đi vào shell',
             ),
             B(
               'Because the payload was a valid video and both gates correctly accepted valid videos; the failure was in <code>path.extname</code>, which should not return a string containing a quote character',
@@ -964,8 +960,8 @@ export default {
               'medium ở mọi nơi, vì đó là mặc định của libx264 và mọi sai lệch khỏi nó là đánh đổi một mức chất lượng đã biết lấy một khoản lợi chưa đo',
             ),
             B(
-              'ultrafast when the encode must keep up with real time or will be replaced later, veryfast for user-facing background queues (within about 14% of medium\'s size at a fraction of the CPU, so the worker pool clears a backlog several times faster), and slow only for content that ships enough times to repay ten minutes of CPU',
-              'ultrafast khi lượt encode phải theo kịp thời gian thực hoặc sẽ bị thay bằng bản khác về sau, veryfast cho hàng đợi nền phục vụ người dùng (kích thước chỉ hơn medium chừng 14% với một phần nhỏ CPU, nên pool worker rút hết tồn đọng nhanh hơn nhiều lần), và slow chỉ dành cho nội dung được phát đủ nhiều lần để hoàn lại mười phút CPU',
+              'ultrafast for real-time or throwaway encodes, veryfast for user queues (near medium\'s size on typical video for far less CPU), and slow only when views repay the CPU',
+              'ultrafast khi cần theo kịp thời gian thực hoặc encode tạm, veryfast cho hàng đợi người dùng (gần cỡ medium trên video thường nhưng ít CPU), và slow khi lượt xem đủ bù CPU',
             ),
             B(
               'veryslow for everything that is stored, since storage is cumulative and CPU is spent once — the 10% size saving compounds every month while the encode cost does not',
@@ -974,8 +970,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Option A inverts the reasoning: a user waiting on a queue wants their video to APPEAR, and a size difference in the teens is invisible to them while a four-fold difference in queue-clearing rate is not. Option D is the most interesting wrong answer because its premise is one the course itself argues — storage is cumulative, CPU is not — and it still lands wrong: <code>veryslow</code> buys about 10% for many times the CPU, so on a fixed VPS you would be trading throughput you do not have for storage you can buy. That trade only pays when the bytes ship often enough, which is why the rule names the condition rather than the preset.',
-            'Lựa chọn A lật ngược lập luận: một người dùng đang chờ hàng đợi thì muốn video của họ XUẤT HIỆN, và một khoảng chênh kích thước cỡ mười mấy phần trăm thì họ không thấy, còn một khoảng chênh gấp bốn lần về tốc độ rút hàng đợi thì họ thấy. Lựa chọn D là câu trả lời sai thú vị nhất vì tiền đề của nó là thứ chính giáo trình lập luận — dung lượng là tích luỹ, CPU thì không — vậy mà nó vẫn sai: <code>veryslow</code> mua về chừng 10% với cái giá gấp nhiều lần CPU, nên trên một VPS cố định thì bạn đang đem đổi thông lượng mà bạn không có để lấy dung lượng mà bạn mua được. Phép đổi ấy chỉ có lãi khi số byte được phát đi đủ thường xuyên, và đó là lý do quy tắc gọi tên ĐIỀU KIỆN chứ không gọi tên preset.',
+            'Option A inverts the reasoning: a user waiting on a queue wants their video to APPEAR, and a modest size difference is invisible to them while a multi-fold jump in queue-clearing speed is not. (On the course\'s real-video sample clip, <code>veryfast</code> landed within about 14% of <code>medium</code>\'s size for a fraction of the CPU — though the exact ratio depends on content; on synthetic <code>testsrc2</code> at the same CRF, <code>veryfast</code> can even come out slightly smaller.) Option D has a true premise — storage is cumulative, CPU is not — yet still lands wrong: <code>veryslow</code> buys roughly 10% for many times the CPU, so on a fixed VPS you trade throughput you lack for cheap storage. That trade only pays when the bytes ship often enough.',
+            'Lựa chọn A lật ngược lập luận: người dùng đang chờ hàng đợi muốn video của họ XUẤT HIỆN, và chênh lệch kích thước nhỏ thì họ không thấy, còn tốc độ rút hàng đợi nhanh gấp nhiều lần thì họ thấy. (Trên clip video mẫu thật của khoá, <code>veryfast</code> chỉ lớn hơn <code>medium</code> chừng 14% với một phần nhỏ CPU — dù tỉ lệ cụ thể phụ thuộc nội dung; thử trên nguồn tổng hợp <code>testsrc2</code> cùng CRF thì <code>veryfast</code> thậm chí có thể nhỏ hơn một chút.) Lựa chọn D xuất phát từ tiền đề đúng — dung lượng tích luỹ còn CPU chỉ tiêu một lần — nhưng vẫn sai: <code>veryslow</code> đổi gấp nhiều lần CPU chỉ lấy chừng 10% dung lượng, nên trên VPS cố định bạn đang đánh đổi thông lượng quý lấy dung lượng rẻ. Phép đổi ấy chỉ có lãi khi video được phát đủ nhiều lần.',
           ),
         }),
 
@@ -1030,18 +1026,18 @@ export default {
               'Vứt bỏ tên file loại được một kênh lộ thông tin: một URL công khai chứa tiêu đề tài liệu sẽ làm lộ nội dung cho bất kỳ ai nhìn thấy đường dẫn',
             ),
             B(
-              'The twelve hex characters exist purely to avoid two uploads colliding in the same millisecond; nothing else in the design depends on them',
-              'Mười hai ký tự hex tồn tại thuần tuý để hai lượt upload trong cùng một mili giây không đụng nhau; không thứ gì khác trong thiết kế phụ thuộc vào chúng',
+              'The <code>&lt;timestamp&gt;-&lt;random&gt;</code> suffix only prevents upload collisions, so retryable worker jobs can safely reuse the same key builder',
+              'Phần đuôi <code>&lt;dấu-thời-gian&gt;-&lt;ngẫu-nhiên&gt;</code> chỉ tránh trùng lúc upload, nên các job worker có thể chạy lại cứ dùng chung hàm dựng key này là an toàn',
             ),
             B(
-              'The scheme is the one thing you cannot change later without rewriting every URL you have handed out, which is why it lives in its own file with its rules at the top',
-              'Khuôn key là thứ duy nhất bạn không đổi được về sau nếu không viết lại mọi URL đã phát ra, và đó là lý do nó nằm trong một file riêng với các luật ghi ngay đầu file',
+              'Migrating existing objects to a new key scheme breaks or forces rewriting every URL already handed out, which is why the rules live in one file',
+              'Đổi khuôn key ngược lại cho các object cũ sẽ làm gãy hoặc buộc viết lại mọi URL đã phát ra, nên các luật này được gom và ghi rõ trong một file riêng',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'That is the trap from chapter 5. The builder is deliberately non-deterministic — <code>Date.now()</code> plus <code>crypto.randomBytes(6)</code> — which is exactly right for user uploads and exactly wrong inside a retryable job: a redelivered job writes a second complete set of variants under fresh keys, the database points at the newest, and the earlier set becomes storage nothing references. Worker outputs must be derived from the INPUT key so a retry overwrites rather than duplicates. The other three statements are all correct.',
-            'Đó chính là cái bẫy của chương 5. Hàm dựng key CỐ Ý không xác định — <code>Date.now()</code> cộng <code>crypto.randomBytes(6)</code> — và đó đúng cho ảnh người dùng upload, sai đúng chỗ khi nằm trong một job có thể chạy lại: một job được giao lại sẽ ghi ra một bộ variant hoàn chỉnh thứ hai dưới những key mới, cơ sở dữ liệu trỏ vào bộ mới nhất, còn bộ cũ trở thành dung lượng không ai tham chiếu. Bản ra của worker phải được suy từ key ĐẦU VÀO để một lượt chạy lại GHI ĐÈ chứ không nhân đôi. Ba phát biểu còn lại đều đúng.',
+            'That is the trap from chapter 5. The builder is deliberately non-deterministic — <code>Date.now()</code> plus <code>crypto.randomBytes(6)</code> — which is right for user uploads and wrong inside a retryable worker job: a redelivered job writes a second complete set of variants under fresh keys, the database points at the newest, and the earlier set becomes orphaned storage. Worker outputs must be derived deterministically from the INPUT key so a retry overwrites rather than duplicates. Note on Option D: you can adopt a new scheme for future uploads, but migrating existing objects retroactively breaks or forces rewriting every URL already handed out.',
+            'Đó chính là cái bẫy của chương 5. Hàm dựng key CỐ Ý không xác định — <code>Date.now()</code> cộng <code>crypto.randomBytes(6)</code> — và đó đúng cho ảnh người dùng upload, sai đúng chỗ khi nằm trong một job worker có thể chạy lại: một job được giao lại sẽ ghi ra một bộ variant hoàn chỉnh thứ hai dưới những key mới, cơ sở dữ liệu trỏ vào bộ mới nhất, còn bộ cũ trở thành dung lượng mồ côi không ai tham chiếu. Bản ra của worker phải được suy tất định từ key ĐẦU VÀO để một lượt chạy lại GHI ĐÈ chứ không nhân đôi. Lưu ý về Lựa chọn D: bạn có thể dùng khuôn mới cho file mới, nhưng đổi khuôn ngược lại cho các object đã lưu sẽ làm gãy hoặc buộc viết lại mọi URL đã phát ra.',
           ),
         }),
 
@@ -1063,8 +1059,8 @@ export default {
               'Vì năm chủ đề ấy là những chỗ mà cách cài đặt trong kho đã biết là sai, nên danh sách ấy kiêm luôn vai trò một danh mục bug cần sửa',
             ),
             B(
-              'Because a reader who mistakes the covered ground for the whole field will apply a rule outside the conditions it was measured under — the course has no data on those topics, and saying so is what stops its numbers being quoted where they do not apply',
-              'Vì một người đọc nhầm phần đã bao phủ là toàn bộ lĩnh vực sẽ áp một quy tắc ra ngoài điều kiện mà nó được đo — khoá này không có dữ liệu về những chủ đề ấy, và nói thẳng ra chính là thứ ngăn các con số của nó bị trích dẫn ở chỗ chúng không áp dụng được',
+              'So readers know where the course\'s measurements stop and do not stretch its rules or numbers to topics where it collected no data',
+              'Để người đọc biết phạm vi phép đo của khoá dừng ở đâu và không kéo các quy tắc hay con số sang những chủ đề chưa hề có dữ liệu đo đạc',
             ),
 
           ],
@@ -1094,8 +1090,8 @@ export default {
               'Hãy kiểm PIXEL chứ đừng kiểm byte, vì đó là ngân sách duy nhất dự báo được bộ nhớ và là ngân sách duy nhất kẻ tấn công không lách được',
             ),
             B(
-              'Assert a property of the OUTPUT rather than trusting that the function returned — it is what both real bugs needed, what a green exit code cannot give you, and what every measurement in the course was ultimately doing',
-              'Hãy khẳng định một thuộc tính của BẢN RA thay vì tin rằng hàm đã trả về — đó là thứ mà cả hai con bug thật đều cần, là thứ một mã thoát bằng 0 không cho bạn được, và là thứ mà mọi phép đo trong khoá này rốt cuộc đều đang làm',
+              'Assert a property of the output instead of trusting a zero exit code or successful return — the habit both real bugs needed',
+              'Khẳng định một thuộc tính của bản ra thay vì tin mã thoát bằng 0 hay lượt trả về thành công — thói quen cả hai con bug thật đều cần',
             ),
           ],
           correct: 3,

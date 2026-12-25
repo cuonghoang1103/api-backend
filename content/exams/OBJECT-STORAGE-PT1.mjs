@@ -183,7 +183,7 @@ export default {
             B('The value was silently dropped because user metadata may only hold lowercase ASCII, so the fix is to base64-encode both the name and the value before sending them', 'Giá trị bị vứt âm thầm vì user metadata chỉ chứa được ASCII chữ thường, nên cách sửa là mã hoá base64 cả tên lẫn giá trị trước khi gửi'),
             B('HeadObject never returns user metadata at all — the object above only looks right because the values happen to be cached from the PutObject response', 'HeadObject không bao giờ trả user metadata — object ở trên trông có vẻ đúng chỉ vì các giá trị tình cờ được cache lại từ phản hồi của PutObject'),
             B('The SDK strips any metadata key containing a hyphen, so renaming it to <code>NguoiTai</code> would round-trip with its capitalisation intact', 'SDK cắt bỏ mọi khoá metadata có dấu gạch ngang, nên đổi tên thành <code>NguoiTai</code> là nó sẽ đi về nguyên vẹn cả kiểu hoa thường'),
-            B('Metadata names travel as HTTP headers, which are case-insensitive and come back lowercased, so read them with a lowercase name — or keep the field in your database instead, which is what this repo does', 'Tên metadata đi trên dây dưới dạng header HTTP, mà header thì không phân biệt hoa thường và quay về ở dạng chữ thường, nên hãy đọc bằng tên viết thường — hoặc giữ hẳn trường ấy trong cơ sở dữ liệu, đúng như kho này đang làm')
+            B('Metadata names travel as HTTP headers and come back lowercased, so read them in lowercase — or store the field in your database instead', 'Tên metadata đi dưới dạng header HTTP nên quay về thành chữ thường; hãy đọc bằng tên chữ thường, hoặc lưu trường đó trong cơ sở dữ liệu')
           ],
           correct: 3,
           explanation: EX(
@@ -208,7 +208,7 @@ export default {
             ) + 'Cách đọc nào ĐÚNG với đoạn transcript này?',
           ),
           options: [
-            B('An empty object is legal (size runs from 0 to 5 TB) and that hash is simply the MD5 of zero bytes, so seeing it means the upload wrote nothing at all', 'Object rỗng là hợp lệ (kích thước chạy từ 0 tới 5 TB) và cái mã băm ấy chỉ là MD5 của không byte nào, nên thấy nó nghĩa là lượt tải lên đã ghi vào con số không'),
+            B('A zero-byte object is valid in S3-compatible storage, and that hash is the MD5 of empty data — seeing it means nothing was written', 'Object 0 byte là hợp lệ, và mã băm đó chỉ là MD5 của dữ liệu rỗng — thấy nó nghĩa là lượt tải lên đã không ghi byte nào'),
             B('The upload failed and the service returned a placeholder ETag, which is why the object cannot be read back with GetObject afterwards', 'Lượt tải lên hỏng nên máy chủ trả về một ETag giữ chỗ, và đó là lý do sau đó không GetObject lại được object này'),
             B('Zero-byte objects are rejected by every S3-compatible service; the 200 here comes from MinIO being more permissive than R2 or S3', 'Object 0 byte bị mọi máy chủ S3-compatible từ chối; cái 200 ở đây là do MinIO dễ dãi hơn R2 hay S3'),
             B('That ETag is a per-bucket constant assigned to the first object ever written, so a second empty upload would receive a different one', 'ETag ấy là hằng số riêng của từng bucket, gán cho object đầu tiên từng được ghi, nên một lượt tải rỗng thứ hai sẽ nhận mã khác'),
@@ -239,7 +239,7 @@ export default {
           ),
           options: [
             B('1025 characters, and it applies to the visible characters of the key after the bucket name and any URL encoding have been stripped away', '1025 ký tự, và nó áp lên phần ký tự nhìn thấy được của key sau khi đã bỏ tên bucket và mọi phép mã hoá URL'),
-            B('1024 bytes for the whole key, measured in UTF-8 bytes rather than characters — so accented Vietnamese and emoji eat the budget several times faster than ASCII does', '1024 byte cho cả key, đếm bằng byte UTF-8 chứ không bằng ký tự — nên chữ Việt có dấu và emoji ngốn ngân sách nhanh hơn ASCII vài lần'),
+            B('1024 UTF-8 bytes for the whole key, not characters — so accented Vietnamese and emoji use up the limit faster than ASCII', '1024 byte UTF-8 cho toàn bộ key, không đếm theo ký tự — nên chữ Việt có dấu và emoji tốn nhiều byte hơn số ký tự'),
             B('1024 bytes per path segment between two slashes, so a key with five segments can safely reach 5120 bytes in total', '1024 byte cho mỗi đoạn nằm giữa hai dấu gạch chéo, nên một key năm đoạn có thể lên tới 5120 byte mà vẫn an toàn'),
             B('There is no protocol limit; 1024 is a soft quota per bucket that Cloudflare support can raise on request', 'Không có giới hạn nào ở tầng giao thức; 1024 chỉ là hạn mức mềm theo từng bucket mà bộ phận hỗ trợ Cloudflare nâng được khi có yêu cầu'),
           ],
@@ -256,15 +256,15 @@ export default {
             'Chọn HAI phát biểu ĐÚNG với object storage nhưng SAI với một filesystem POSIX.',
           ),
           options: [
-            B('Listing a "folder" is a prefix scan whose cost grows with the number of matching keys, so it is fine for hundreds and painful for millions', 'Liệt kê một "thư mục" là một lượt quét theo tiền tố, chi phí lớn dần theo số key khớp, nên ổn với hàng trăm và khổ sở với hàng triệu'),
+            B('Listing a "folder" is a flat prefix scan over all nested keys sharing that string, rather than reading entries from a real directory node', 'Liệt kê một "thư mục" thực chất là quét phẳng theo tiền tố trên mọi key lồng bên dưới khớp chuỗi đó, chứ không đọc mục từ một nút thư mục thật'),
             B('Permissions are set per object with an owner, a group and a mode, and a parent entry can revoke access to everything beneath it', 'Quyền được đặt cho từng object với chủ sở hữu, nhóm và chế độ, và một mục cha có thể thu hồi quyền truy cập vào mọi thứ bên dưới nó'),
             B('Changing one byte in the middle of a stored blob requires sending the whole new version, because there is no offset write', 'Đổi một byte ở giữa một blob đã lưu thì phải gửi lại cả bản mới, vì không có phép ghi theo độ lệch'),
             B('Moving an entry to a new name is a metadata-only operation that completes in constant time regardless of how much data sits under it', 'Chuyển một mục sang tên mới là thao tác chỉ đụng metadata, xong trong thời gian hằng số bất kể bên dưới có bao nhiêu dữ liệu'),
           ],
           correct: [0, 2],
           explanation: EX(
-            'These are two of the three differences from Lesson 0.1. Option B describes POSIX <code>chmod</code>/<code>chown</code>, which object storage replaces with bucket policies and signed URLs. Option D describes a filesystem <code>mv</code>, which is exactly what object storage cannot do — a rename is COPY every object then DELETE every original, and its cost is proportional to the data underneath. The three differences produce three habits: keep keys in your database instead of listing, version by writing a new key instead of editing, and authorise with signed URLs instead of per-user permissions.',
-            'Đây là hai trong ba khác biệt ở bài 0.1. Lựa chọn B mô tả <code>chmod</code>/<code>chown</code> của POSIX, thứ mà object storage thay bằng bucket policy và signed URL. Lựa chọn D mô tả lệnh <code>mv</code> của filesystem, đúng thứ object storage không làm được — đổi tên là COPY từng object rồi DELETE từng bản gốc, và chi phí tỉ lệ với lượng dữ liệu bên dưới. Ba khác biệt sinh ra ba thói quen: giữ key trong cơ sở dữ liệu thay vì liệt kê, đánh phiên bản bằng cách ghi key mới thay vì sửa, và cấp quyền bằng signed URL thay vì quyền theo từng người dùng.',
+            'These are two of the three differences from Lesson 0.1. Because object storage has no directory nodes, listing a "folder" is a flat prefix scan across all nested keys sharing that string (unlike POSIX <code>readdir</code>, which reads entries from a real directory inode). Option B describes POSIX <code>chmod</code>/<code>chown</code>, which object storage replaces with bucket policies and signed URLs. Option D describes a filesystem <code>mv</code>, which is exactly what object storage cannot do — a rename is COPY every object then DELETE every original, and its cost is proportional to the data underneath. The three differences produce three habits: keep keys in your database instead of listing, version by writing a new key instead of editing, and authorize with signed URLs instead of per-user permissions.',
+            'Đây là hai trong ba khác biệt ở bài 0.1. Vì object storage không có nút thư mục thật, liệt kê một "thư mục" thực chất là quét phẳng theo tiền tố trên mọi key lồng bên dưới khớp chuỗi đó (khác với <code>readdir</code> của POSIX đọc mục từ một inode thư mục thật). Lựa chọn B mô tả <code>chmod</code>/<code>chown</code> của POSIX, thứ mà object storage thay bằng bucket policy và signed URL. Lựa chọn D mô tả lệnh <code>mv</code> của filesystem, đúng thứ object storage không làm được — đổi tên là COPY từng object rồi DELETE từng bản gốc, và chi phí tỉ lệ với lượng dữ liệu bên dưới. Ba khác biệt sinh ra ba thói quen: giữ key trong cơ sở dữ liệu thay vì liệt kê, đánh phiên bản bằng cách ghi key mới thay vì sửa, và cấp quyền bằng signed URL thay vì quyền theo từng người dùng.',
           ),
         }),
 
@@ -293,7 +293,7 @@ export default {
           options: [
             B('The delimiter deleted it: asking for a grouped listing promotes the placeholder into a real folder entity and removes the underlying object', 'Delimiter đã xoá nó: xin một lượt liệt kê có gom nhóm sẽ nâng cái giữ chỗ thành một thư mục thật và bỏ object nằm dưới đi'),
             B('Zero-byte objects are hidden from Contents by default, and the delimiter merely turned on the grouped view that reveals them', 'Object 0 byte mặc định bị ẩn khỏi Contents, và delimiter chỉ bật lên chế độ xem gom nhóm để lộ chúng ra'),
-            B('The delimiter groups every key whose remainder after the prefix contains a slash, and this key\'s remainder is exactly "/", so it is reported as a group name rather than as an object', 'Delimiter gom mọi key mà phần còn lại sau tiền tố có chứa dấu gạch chéo, và phần còn lại của key này đúng bằng "/", nên nó được báo dưới dạng tên nhóm chứ không phải một object'),
+            B('The delimiter groups any key with a slash after the prefix; here the remainder is "/", so it is listed as a group, not an object', 'Delimiter gom mọi key có "/" sau tiền tố; phần còn lại ở đây là "/", nên nó bị báo thành tên nhóm chứ không vào Contents'),
             B('The second call read a stale cache; running it again a few seconds later returns the object in Contents alongside the common prefix', 'Lượt gọi thứ hai đọc phải cache cũ; chạy lại vài giây sau sẽ thấy object nằm trong Contents cùng với common prefix'),
           ],
           correct: 2,
@@ -320,7 +320,7 @@ export default {
           ),
           options: [
             B('The bucket happens to hold exactly 1000 readable keys and the other six are in a state the listing skips, so raising MaxKeys further would return all 1006', 'Bucket tình cờ chỉ có đúng 1000 key đọc được, sáu cái còn lại đang ở trạng thái mà lượt liệt kê bỏ qua, nên nâng MaxKeys thêm nữa là đủ cả 1006'),
-            B('The service caps a page at 1000 no matter what you ask for; it echoes your MaxKeys back but sets IsTruncated, so any code that trusts a single call silently loses everything past the first page', 'Máy chủ chốt mỗi trang ở 1000 dù bạn xin bao nhiêu; nó vọng lại MaxKeys của bạn nhưng bật IsTruncated, nên mọi đoạn mã tin vào một lượt gọi duy nhất đều âm thầm mất sạch phần sau trang đầu'),
+            B('The server caps each page at 1000 keys no matter what MaxKeys asks; it echoes 1500 with IsTruncated true, so a single call silently misses the rest', 'Máy chủ chốt mỗi trang ở 1000 key dù MaxKeys xin bao nhiêu; nó vẫn vọng lại 1500 kèm IsTruncated true, nên gọi một lượt sẽ sót phần sau'),
             B('MaxKeys above 1000 is invalid and the request was rejected; KeyCount 1000 is a stale value left over from a previous successful call on the same client', 'MaxKeys lớn hơn 1000 là không hợp lệ nên request đã bị từ chối; KeyCount 1000 là giá trị cũ còn sót lại từ một lượt gọi thành công trước đó trên cùng client'),
             B('MaxKeys counts megabytes of response body rather than keys, so 1500 means "up to 1500 MB" and the 1000 keys already filled that budget', 'MaxKeys đếm megabyte thân phản hồi chứ không đếm key, nên 1500 nghĩa là "tối đa 1500 MB" và 1000 key đã lấp đầy ngân sách ấy'),
           ],
@@ -351,7 +351,7 @@ export default {
           options: [
             B('Only the entries in Contents, which is why it should have been 0; the 2 shown is a quirk of this particular server and other services report 0', 'Chỉ đếm các mục trong Contents, nên đáng lẽ phải là 0; con số 2 ở đây là nét riêng của máy chủ này, dịch vụ khác báo 0'),
             B('The number of distinct buckets touched by the request, which is 2 because the delimiter split the scan across two internal partitions', 'Số bucket khác nhau mà request chạm vào, bằng 2 vì delimiter chia lượt quét ra hai phân vùng nội bộ'),
-            B('Contents plus CommonPrefixes together, so a grouped listing can fill an entire page with group names and return not one object', 'Contents cộng CommonPrefixes lại, nên một lượt liệt kê có gom nhóm có thể lấp đầy cả một trang bằng tên nhóm mà không trả về nổi một object nào'),
+            B('Contents plus CommonPrefixes together, so a grouped listing can fill an entire page with group names and return not one object', 'Cả Contents lẫn CommonPrefixes cộng lại, nên một trang gom nhóm có thể kín tên nhóm mà không có object nào'),
             B('The number of keys the server had to read internally to build the answer, which is why it is larger than the two arrays combined would suggest', 'Số key máy chủ phải đọc bên trong để dựng ra câu trả lời, và vì thế nó lớn hơn con số mà hai mảng cộng lại gợi ra'),
           ],
           correct: 2,
@@ -374,7 +374,7 @@ export default {
           ),
           options: [
             B('They are the same field under two names kept for backwards compatibility, so either value can be passed to either parameter with identical results', 'Hai cái là cùng một trường mang hai tên, giữ lại để tương thích ngược, nên truyền giá trị nào vào tham số nào cũng cho kết quả y hệt'),
-            B('<code>StartAfter</code> is a KEY you choose, so a crashed scan resumes from the last key it finished; <code>ContinuationToken</code> is an opaque value the server issues, valid only for continuing that exact listing', '<code>StartAfter</code> là một KEY do bạn chọn, nên một lượt quét chết có thể đi tiếp từ key cuối cùng nó xử lý xong; <code>ContinuationToken</code> là một giá trị mờ do máy chủ cấp, chỉ dùng được để đi tiếp đúng lượt liệt kê ấy'),
+            B('<code>StartAfter</code> is a key you choose so a crashed scan can resume; <code>ContinuationToken</code> is an opaque server token only for that listing', '<code>StartAfter</code> là key bạn tự chọn để quét tiếp sau sự cố; <code>ContinuationToken</code> là token mờ do máy chủ cấp chỉ dùng cho lượt liệt kê đó'),
             B('<code>StartAfter</code> skips a number of keys given as a count, so passing a key name works only because the server parses it as a numeric offset', '<code>StartAfter</code> bỏ qua một số lượng key cho dưới dạng con số, nên truyền vào một tên key chỉ chạy được vì máy chủ diễn giải nó thành một độ lệch dạng số'),
             B('<code>StartAfter</code> is inclusive of the key you name while <code>ContinuationToken</code> is exclusive, which is why the transcript above starts at 0500 rather than 0501', '<code>StartAfter</code> bao gồm cả key bạn nêu tên còn <code>ContinuationToken</code> thì loại trừ, và đó là lý do đoạn transcript trên bắt đầu từ 0500 chứ không phải 0501'),
           ],
@@ -491,7 +491,7 @@ export default {
             ) + 'Một job khử trùng lặp dựa trên "ETag bằng MD5 ta tính được" giờ bỏ sót file này. Bài học đúng là gì?',
           ),
           options: [
-            B('Even a single-part multipart upload gets the <code>-N</code> suffix and a hash-of-hashes, so "the object is small" never guarantees ETag equals MD5 — compute your own digest and store it', 'Ngay cả một lượt multipart chỉ có đúng một phần cũng nhận hậu tố <code>-N</code> và một mã băm của các mã băm, nên "object này nhỏ" không bao giờ bảo đảm ETag bằng MD5 — hãy tự tính mã tóm tắt của bạn và lưu lại'),
+            B('Even a one-part multipart upload produces a <code>-N</code> hash-of-hashes ETag, so small size never guarantees ETag equals MD5 — store your own digest', 'Ngay cả lượt multipart một phần vẫn ra ETag dạng <code>-N</code> băm hai lớp, nên file nhỏ không đảm bảo ETag bằng MD5 — hãy tự băm và lưu lại'),
             B('The suffix appears only because the part was under 5 MiB; uploading the same bytes as a single 5 MiB-plus part through multipart would have produced a plain MD5', 'Hậu tố xuất hiện chỉ vì phần này dưới 5 MiB; tải đúng chỗ byte ấy thành một phần từ 5 MiB trở lên qua multipart thì sẽ ra một MD5 thuần'),
             B('The part ETag and the object ETag disagree because the SDK compressed the body on the wire, so disabling compression restores the equality', 'ETag của phần và ETag của object lệch nhau vì SDK nén thân dữ liệu trên đường truyền, tắt nén là hai cái bằng nhau trở lại'),
             B('The object ETag is a random identifier for multipart objects and carries no information at all, so a dedup job should compare Content-Length instead', 'ETag của object multipart là một mã định danh ngẫu nhiên, không mang thông tin gì, nên một job khử trùng lặp nên so Content-Length thay vào đó'),
@@ -532,40 +532,40 @@ export default {
         // ── Chương 2 — R2 specifics ─────────────────────────────────────
         mcq({
           prompt: B(
-            'This repo builds its client lazily. Which line in the snippet is the R2-specific one, and what does it do?' + code(
+            'This repo reuses AWS\'s <code>@aws-sdk/client-s3</code> to talk to Cloudflare R2:' + code(
               'cachedClient = new S3Client({\n' +
               "  region: 'auto',\n" +
               '  endpoint: config.r2.endpoint,\n' +
               '  credentials: { accessKeyId, secretAccessKey },\n' +
               '  forcePathStyle: false,\n' +
               '});',
-            ),
-            'Kho này dựng client theo kiểu lười. Dòng nào trong đoạn mã là dòng riêng của R2, và nó làm gì?' + code(
+            ) + 'Which statement accurately explains how this configuration adapts the AWS SDK for R2?',
+            'Kho này dùng lại <code>@aws-sdk/client-s3</code> của AWS để làm việc với Cloudflare R2:' + code(
               'cachedClient = new S3Client({\n' +
               "  region: 'auto',\n" +
               '  endpoint: config.r2.endpoint,\n' +
               '  credentials: { accessKeyId, secretAccessKey },\n' +
               '  forcePathStyle: false,\n' +
               '});',
-            ),
+            ) + 'Phát biểu nào giải thích đúng cách cấu hình này điều chỉnh AWS SDK cho R2?',
           ),
           options: [
-            B('<code>credentials</code> — R2 tokens are long-lived while S3 uses rotating STS credentials, so this field must be re-read from the environment on every single call', '<code>credentials</code> — token R2 sống lâu còn S3 dùng thông tin xác thực STS xoay vòng, nên trường này phải được đọc lại từ biến môi trường ở mỗi lượt gọi'),
-            B('<code>endpoint</code> — setting it switches the SDK into R2 mode, which is what makes <code>region</code> optional and enables custom domains', '<code>endpoint</code> — đặt nó là chuyển SDK sang chế độ R2, và chính điều đó làm <code>region</code> thành tuỳ chọn và bật được custom domain'),
-            B('<code>forcePathStyle: false</code> — it asks for virtual-hosted addressing (<code>bucket.endpoint/key</code> rather than <code>endpoint/bucket/key</code>), which is the form a custom domain can be mapped onto', '<code>forcePathStyle: false</code> — nó xin kiểu địa chỉ virtual-hosted (<code>bucket.endpoint/key</code> thay vì <code>endpoint/bucket/key</code>), đúng dạng mà một custom domain ánh xạ vào được'),
-            B('<code>region: &quot;auto&quot;</code> — it makes the SDK skip signing entirely, which is why R2 does not need a region in the credential scope', '<code>region: &quot;auto&quot;</code> — nó làm SDK bỏ hẳn bước ký, và đó là lý do R2 không cần region trong phạm vi thông tin xác thực'),
+            B('<code>credentials</code> must be rebuilt on every call because R2 API tokens expire every few minutes like short-lived AWS STS sessions, so caching the client breaks auth', '<code>credentials</code> phải tạo lại ở mỗi lượt gọi vì token API của R2 hết hạn sau vài phút giống phiên STS ngắn hạn của AWS, nên cache client sẽ làm hỏng xác thực'),
+            B('<code>forcePathStyle: false</code> is an R2-only flag that enables custom domains; AWS S3 defaults to path-style addressing and rejects virtual-hosted URLs', '<code>forcePathStyle: false</code> là cờ riêng của R2 để bật custom domain; AWS S3 mặc định dùng kiểu path-style và từ chối URL dạng virtual-hosted'),
+            B('<code>endpoint</code> targets your R2 account instead of AWS, and <code>region: \'auto\'</code> satisfies SigV4 signing while letting R2 handle routing', '<code>endpoint</code> trỏ SDK sang tài khoản R2 thay vì AWS, còn <code>region: \'auto\'</code> đáp ứng bước ký SigV4 để R2 tự định tuyến request'),
+            B('<code>region: \'auto\'</code> turns off SigV4 signing completely, because R2 accepts unsigned requests on its account endpoint', '<code>region: \'auto\'</code> tắt hẳn bước ký SigV4, vì R2 không dùng region trong phạm vi thông tin xác thực khi gọi qua endpoint riêng'),
           ],
           correct: 2,
           explanation: EX(
-            'Lesson 2.2 names both quirks, and this question is about the second. Path style puts the bucket in the path (<code>endpoint/bucket/key</code>); virtual-hosted puts it in the hostname (<code>bucket.endpoint/key</code>), and only the hostname form can be replaced by <code>media.cuongthai.com</code>. <code>region: &quot;auto&quot;</code> is the other quirk, but it does not disable signing — the region string still goes into the SigV4 credential scope, which is precisely why an S3 client copied over with <code>us-east-1</code> keeps working against R2 and then confuses everyone.',
-            'Bài 2.2 nêu cả hai nét riêng, và câu này hỏi cái thứ hai. Path style đặt bucket trong đường dẫn (<code>endpoint/bucket/key</code>); virtual-hosted đặt nó trong tên máy chủ (<code>bucket.endpoint/key</code>), và chỉ dạng tên máy chủ mới thay được bằng <code>media.cuongthai.com</code>. <code>region: &quot;auto&quot;</code> là nét riêng còn lại, nhưng nó không tắt bước ký — chuỗi region vẫn đi vào phạm vi thông tin xác thực của SigV4, và chính vì thế một client S3 chép sang với <code>us-east-1</code> vẫn chạy được với R2 rồi làm mọi người bối rối.',
+            'Lesson 2.2 highlights the two R2-specific client settings: <code>endpoint</code> points <code>@aws-sdk/client-s3</code> at your Cloudflare R2 account endpoint (instead of AWS), and <code>region: \'auto\'</code> fills the region string that SigV4 signing requires without pinning you to an AWS region (R2 also accepts <code>us-east-1</code> for compatibility, and SigV4 signing still runs on every request). By contrast, <code>forcePathStyle: false</code> is already the AWS SDK default for virtual-hosted addressing, and custom domains like <code>media.cuongthai.com</code> are configured on Cloudflare for public reads rather than controlled by an SDK flag. R2 API tokens remain valid until revoked or until their optional TTL expires, which is why caching the client lazily works.',
+            'Bài 2.2 nhấn mạnh hai thiết lập riêng cho R2 của client: <code>endpoint</code> trỏ <code>@aws-sdk/client-s3</code> về tài khoản Cloudflare R2 của bạn (thay vì AWS), còn <code>region: \'auto\'</code> điền chuỗi region mà bước ký SigV4 đòi hỏi mà không khoá bạn vào một vùng AWS nào (R2 cũng chấp nhận <code>us-east-1</code> để tương thích, và bước ký SigV4 vẫn chạy trên mọi request). Ngược lại, <code>forcePathStyle: false</code> vốn đã là mặc định của AWS SDK cho kiểu địa chỉ virtual-hosted, còn custom domain như <code>media.cuongthai.com</code> được cấu hình phía Cloudflare cho lượt đọc công khai chứ không phụ thuộc cờ của SDK. Token API của R2 còn hiệu lực tới khi bị thu hồi hoặc hết TTL (nếu đặt), nên việc cache client theo kiểu lười vẫn chạy tốt.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A feed serves 240 million image reads a month through the custom domain. The Cloudflare cache hit ratio measured on that hostname is 95%. Using the published R2 rate of $0.36 per million Class B operations, what does the read side cost, and why?',
-            'Một bảng tin phục vụ 240 triệu lượt đọc ảnh mỗi tháng qua custom domain. Tỉ lệ trúng cache Cloudflare đo trên tên miền ấy là 95%. Dùng đơn giá công bố của R2 là 0,36 $ mỗi triệu thao tác Class B, phía đọc tốn bao nhiêu, và vì sao?',
+            'A feed serves 240 million image reads a month through the custom domain. The Cloudflare cache hit ratio measured on that hostname is 95%. Using the published R2 rate of $0.36 per million Class B operations (ignoring the monthly free tier), what does the read side cost, and why?',
+            'Một bảng tin phục vụ 240 triệu lượt đọc ảnh mỗi tháng qua custom domain. Tỉ lệ trúng cache Cloudflare đo trên tên miền ấy là 95%. Dùng đơn giá công bố của R2 là 0,36 $ mỗi triệu thao tác Class B (không tính hạn mức miễn phí hằng tháng), phía đọc tốn bao nhiêu, và vì sao?',
           ),
           options: [
             B('$86.40 — every read is a Class B operation regardless of caching, because the CDN still has to revalidate each object against the bucket before serving it', '86,40 $ — mọi lượt đọc đều là một thao tác Class B bất kể cache, vì CDN vẫn phải kiểm lại từng object với bucket trước khi phục vụ'),
@@ -575,8 +575,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'The arithmetic: 240M × 5% = 12M misses, 12 / 1 × $0.36 = $4.32, and Lesson 2.1 states the mechanism — "90% Class B via CDN cache HIT anyway = $0" — because a hit is answered at the edge and never becomes a bucket operation. Two of the wrong answers are worth naming. Option A assumes revalidation, which is exactly what <code>immutable</code> and a long <code>max-age</code> are for. Option B overshoots in the other direction: caching is not total, misses are real operations, and this is why the cache hit ratio is a cost metric and not just a latency metric.',
-            'Phép tính: 240 triệu × 5% = 12 triệu lượt trượt, 12 / 1 × 0,36 $ = 4,32 $, và bài 2.1 nêu đúng cơ chế — "90% Class B qua CDN cache HIT anyway = 0 $" — vì một lượt trúng cache được trả lời ngay tại biên và không bao giờ thành một thao tác lên bucket. Hai đáp án sai đáng gọi tên. Lựa chọn A giả định có revalidate, mà đó đúng là thứ <code>immutable</code> và một <code>max-age</code> dài sinh ra để khỏi phải làm. Lựa chọn B thì bắn quá đà theo chiều ngược lại: cache không phủ hết, các lượt trượt là thao tác thật, và đó là lý do tỉ lệ trúng cache là một chỉ số CHI PHÍ chứ không chỉ là chỉ số độ trễ.',
+            'The arithmetic (before any free tier): 240M × 5% = 12M misses, 12 / 1 × $0.36 = $4.32, and Lesson 2.1 states the mechanism — "90% Class B via CDN cache HIT anyway = $0" — because a hit is answered at the edge and never becomes a bucket operation. (In practice, R2\'s monthly free tier covers the first 10M Class B operations, leaving 2M billable or $0.72.) Two of the wrong answers are worth naming. Option A assumes revalidation, which is exactly what <code>immutable</code> and a long <code>max-age</code> are for. Option B overshoots in the other direction: caching is not total, misses are real operations, and this is why the cache hit ratio is a cost metric and not just a latency metric.',
+            'Phép tính (chưa trừ gói miễn phí): 240 triệu × 5% = 12 triệu lượt trượt, 12 / 1 × 0,36 $ = 4,32 $, và bài 2.1 nêu đúng cơ chế — "90% Class B qua CDN cache HIT anyway = 0 $" — vì một lượt trúng cache được trả lời ngay tại biên và không bao giờ thành một thao tác lên bucket. (Thực tế, hạn mức miễn phí hằng tháng của R2 bao gồm 10 triệu thao tác Class B đầu tiên, nên chỉ còn 2 triệu bị tính phí tức 0,72 $.) Hai đáp án sai đáng gọi tên. Lựa chọn A giả định có revalidate, mà đó đúng là thứ <code>immutable</code> và một <code>max-age</code> dài sinh ra để khỏi phải làm. Lựa chọn B thì bắn quá đà theo chiều ngược lại: cache không phủ hết, các lượt trượt là thao tác thật, và đó là lý do tỉ lệ trúng cache là một chỉ số CHI PHÍ chứ không chỉ là chỉ số độ trễ.',
           ),
         }),
 
@@ -607,7 +607,7 @@ export default {
             B('Because a revoked token cannot be recreated with the same permissions, so revoking first would force you to rebuild the permission scope by hand', 'Vì một token đã thu hồi thì không tạo lại được với cùng bộ quyền, nên thu hồi trước sẽ buộc bạn dựng lại phạm vi quyền bằng tay'),
             B('Because objects written with a token become unreadable once that token is revoked, so the old data must be re-uploaded under the new credentials first', 'Vì object được ghi bằng một token sẽ không đọc được nữa khi token ấy bị thu hồi, nên dữ liệu cũ phải được tải lại dưới thông tin xác thực mới trước'),
             B('Because Cloudflare enforces a mandatory 24-hour cooling period between revoking a token and issuing a replacement for the same bucket', 'Vì Cloudflare bắt buộc một khoảng nguội 24 giờ giữa lúc thu hồi một token và lúc cấp token thay thế cho cùng bucket'),
-            B('Because the deploy is not instantaneous: old containers, in-flight uploads and any worker that has not restarted are still signing with the old token, and revoking first turns a security fix into an outage', 'Vì lượt triển khai không tức thì: container cũ, các lượt tải lên đang dở và mọi worker chưa khởi động lại vẫn đang ký bằng token cũ, và thu hồi trước là biến một lượt vá bảo mật thành một sự cố ngừng dịch vụ')
+            B('Because deploys are not instant: old containers, un-restarted workers, and in-flight uploads still use the old token, causing an outage', 'Vì triển khai không tức thì: container cũ, worker chưa khởi động lại và lượt tải đang chạy vẫn dùng token cũ, thu hồi trước sẽ gây sập dịch vụ')
           ],
           correct: 3,
           explanation: EX(
@@ -641,7 +641,7 @@ export default {
           ),
           options: [
             B('The same 46× saving the course quotes, because that ratio is a property of R2 versus S3 rather than of any particular workload', 'Vẫn khoản tiết kiệm 46 lần mà khoá học nêu, vì tỉ lệ ấy là tính chất của R2 so với S3 chứ không phải của một tải công việc cụ thể nào'),
-            B('A modest saving driven by the storage rate alone ($0.015 versus $0.023 per GB-month), because the egress line — the thing that makes R2 dramatic — is already zero for them', 'Một khoản tiết kiệm khiêm tốn, do một mình đơn giá lưu trữ tạo ra (0,015 $ so với 0,023 $ mỗi GB-tháng), vì dòng egress — thứ làm R2 thành ngoạn mục — với họ vốn đã bằng không'),
+            B('Only a modest storage saving ($0.015 vs. $0.023 per GB-month), because their egress is already zero and drives none of the bill', 'Chỉ tiết kiệm khiêm tốn ở đơn giá lưu trữ (0,015 $ so với 0,023 $/GB-tháng), vì khoản egress của họ vốn đã bằng không'),
             B('A significant increase, because R2 charges an internal-transfer fee that S3 waives for traffic that never leaves the provider network', 'Một khoản tăng đáng kể, vì R2 thu phí truyền nội bộ mà S3 miễn cho lưu lượng không rời khỏi mạng của nhà cung cấp'),
             B('No change at all, because storage is priced identically on the two services and only egress and request rates differ', 'Không đổi gì cả, vì lưu trữ có giá y hệt nhau trên hai dịch vụ và chỉ egress với đơn giá request là khác'),
           ],
@@ -720,7 +720,7 @@ export default {
           ),
           options: [
             B('Cache-Control is a property of the CDN configuration, so the deploy did take effect and the old header seen in the browser is a stale preflight cache', 'Cache-Control là thuộc tính của cấu hình CDN, nên lượt triển khai đã có hiệu lực và cái header cũ nhìn thấy trên trình duyệt chỉ là cache preflight cũ'),
-            B('Cache-Control is stored ON the object at upload time, so changing the code only affects future uploads; rewriting the header on existing objects needs a copy-onto-itself with MetadataDirective REPLACE', 'Cache-Control được lưu TRÊN object ngay lúc tải lên, nên sửa mã chỉ ảnh hưởng những lượt tải sau; muốn ghi lại header cho object cũ thì phải copy đè lên chính nó với MetadataDirective REPLACE'),
+            B('Cache-Control is saved on the object at upload time, so code changes only affect new uploads; old objects need a self-copy with MetadataDirective REPLACE', 'Cache-Control được lưu trên object lúc tải lên nên sửa mã chỉ áp cho file mới; object cũ cần tự copy đè với MetadataDirective REPLACE'),
             B('The first call failed because a bucket cannot be both source and destination; the fix is to copy to a temporary key and back, and MetadataDirective is unrelated', 'Lượt gọi đầu hỏng vì một bucket không thể vừa là nguồn vừa là đích; cách sửa là copy sang một key tạm rồi copy về, còn MetadataDirective không liên quan'),
             B('Existing objects cannot have their headers changed at all; the only way is to re-upload the bytes, and the 200 above merely updated an internal index', 'Object có sẵn thì không đổi header được; cách duy nhất là tải lại số byte, và cái 200 ở trên chỉ cập nhật một chỉ mục nội bộ'),
           ],
@@ -750,7 +750,7 @@ export default {
             B('Because an expired URL reports <code>SignatureDoesNotMatch</code>, so seeing <code>AccessDenied</code> instead rules expiry out and points at the bucket policy', 'Vì một URL hết hạn báo <code>SignatureDoesNotMatch</code>, nên thấy <code>AccessDenied</code> thay vào đó là loại được khả năng hết hạn và chỉ thẳng vào bucket policy'),
             B('Because the first fetch consumed the URL: a presigned URL is single-use, and the second 403 is replay protection rather than expiry', 'Vì lượt fetch đầu đã tiêu thụ URL: presigned URL chỉ dùng được một lần, và cái 403 thứ hai là chống phát lại chứ không phải hết hạn'),
             B('Because an expired presigned URL returns 404 rather than 403, so the 403 here proves the object was deleted between the two fetches', 'Vì một presigned URL hết hạn trả 404 chứ không phải 403, nên cái 403 ở đây chứng minh object bị xoá giữa hai lượt fetch'),
-            B('Because expiry reports the code <code>AccessDenied</code> — the same code a policy denial uses — and only the Message distinguishes them, so reading the status code alone sends you to the wrong layer', 'Vì hết hạn báo mã <code>AccessDenied</code> — đúng mã mà một lượt từ chối theo chính sách dùng — và chỉ có trường Message phân biệt được hai thứ, nên chỉ đọc mã trạng thái là đi nhầm tầng')
+            B('Expiry uses the same <code>AccessDenied</code> code as a policy denial; only the Message tells them apart, so status alone sends you wrong', 'Hết hạn trả cùng mã <code>AccessDenied</code> như bị chặn chính sách; chỉ trường Message phân biệt được, nên nhìn mã lỗi sẽ đi nhầm tầng')
           ],
           correct: 3,
           explanation: EX(
@@ -779,7 +779,7 @@ export default {
             ) + 'Ba lượt này gộp lại xác lập điều gì?',
           ),
           options: [
-            B('That the signature is checked before existence and covers the key and the query parameters — so a 404 from a signed URL means the signature was fine and the object is genuinely absent', 'Rằng chữ ký được kiểm trước sự tồn tại và nó bao trùm cả key lẫn các tham số truy vấn — nên một cái 404 từ một URL đã ký nghĩa là chữ ký không sao và object thật sự không có'),
+            B('The signature covers the key and query params and is checked before existence, so a 404 means the signature passed and the key is missing', 'Chữ ký bao gồm cả key và tham số truy vấn, được kiểm trước sự tồn tại, nên 404 nghĩa là chữ ký đúng còn key không có'),
             B('That existence is checked first, which is why B returned 404 — had the key existed, B would have failed on the signature just like A did', 'Rằng sự tồn tại được kiểm trước, và đó là lý do B trả 404 — nếu key ấy có thật thì B đã hỏng ở chữ ký y như A'),
             B('That the query string is not part of the signature, since removing a parameter in C produced a parameter error rather than a signature error', 'Rằng chuỗi truy vấn không nằm trong chữ ký, vì bỏ đi một tham số ở C cho ra lỗi tham số chứ không phải lỗi chữ ký'),
             B('That all three are the same failure reported inconsistently, and the status codes carry no diagnostic value on a presigned URL', 'Rằng cả ba là cùng một lỗi được báo không nhất quán, và mã trạng thái không mang giá trị chẩn đoán nào trên một presigned URL'),
@@ -807,7 +807,7 @@ export default {
           options: [
 
             B('Permission to read the object once, after which the URL is bound to the returned ETag and any change invalidates it', 'Quyền đọc object một lần, sau đó URL bị ràng vào ETag đã trả về và mọi thay đổi đều làm nó vô hiệu'),
-            B('Permission to read the exact bytes present at signing time, snapshotted by the ETag embedded in the signature, so the second fetch should have failed', 'Quyền đọc đúng số byte có mặt lúc ký, được chốt lại bằng ETag nhúng trong chữ ký, nên lượt fetch thứ hai đáng lẽ phải hỏng'),            B('Permission to read whatever lives at that path for the life of the signature — it binds the path, not the bytes, and it can be signed before the object exists', 'Quyền đọc bất cứ thứ gì nằm ở đường dẫn ấy trong suốt thời gian chữ ký còn hiệu lực — nó ràng buộc đường dẫn, không ràng buộc số byte, và ký được cả khi object chưa tồn tại'),
+            B('Permission to read the exact bytes present at signing time, snapshotted by the ETag embedded in the signature, so the second fetch should have failed', 'Quyền đọc đúng số byte có mặt lúc ký, được chốt lại bằng ETag nhúng trong chữ ký, nên lượt fetch thứ hai đáng lẽ phải hỏng'),            B('Permission to read whatever is at that key while the signature is valid — it binds the path, not the bytes, even before upload', 'Quyền đọc bất cứ gì ở key đó khi chữ ký còn hạn — ràng đường dẫn chứ không chốt nội dung, ký trước khi tải lên vẫn chạy'),
             B('Nothing until the object exists — the 200 on the first fetch shows the signature was silently re-issued by the server at read time', 'Không gì cả cho tới khi object tồn tại — cái 200 ở lượt fetch đầu cho thấy chữ ký đã được máy chủ âm thầm cấp lại lúc đọc')
           ],
           correct: 2,
@@ -819,7 +819,7 @@ export default {
 
         mcq({
           prompt: B(
-            'A paid invoice is stored at <code>rieng-tu/hoa-don.pdf</code> with <code>ContentType: application/pdf</code>. Product wants the browser to save it as <code>hoa-don-thang-8.pdf</code> instead of opening it inline, without re-uploading anything. Measured:' + code(
+            'A receipt scan is stored at <code>anh.jpg</code> with <code>ContentType: image/jpeg</code>. Product wants the browser to download it as <code>hoa-don.jpg</code> instead of opening it inline, without re-uploading anything. Measured:' + code(
               'getSignedUrl(GetObjectCommand({\n' +
               '  Bucket, Key,\n' +
               "  ResponseContentDisposition: 'attachment; filename=\"hoa-don.jpg\"',\n" +
@@ -829,7 +829,7 @@ export default {
               '  content-disposition: attachment; filename="hoa-don.jpg"\n' +
               '  content-type: application/octet-stream',
             ) + 'What is happening?',
-            'Một hoá đơn trả phí nằm ở <code>rieng-tu/hoa-don.pdf</code> với <code>ContentType: application/pdf</code>. Bên sản phẩm muốn trình duyệt lưu nó thành <code>hoa-don-thang-8.pdf</code> thay vì mở ngay trong tab, mà không phải tải lại gì. Đo thật:' + code(
+            'Một bản chụp hoá đơn được lưu ở <code>anh.jpg</code> với <code>ContentType: image/jpeg</code>. Bên sản phẩm muốn trình duyệt lưu nó thành <code>hoa-don.jpg</code> thay vì mở ngay trong tab, mà không phải tải lại gì. Đo thật:' + code(
               'getSignedUrl(GetObjectCommand({\n' +
               '  Bucket, Key,\n' +
               "  ResponseContentDisposition: 'attachment; filename=\"hoa-don.jpg\"',\n" +
@@ -848,7 +848,7 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Measured. The override lives in the signed query string, so it is per-URL, tamper-proof (change it and the signature fails) and leaves the object untouched — the same key fetched through a plain presigned URL in the same session still returned <code>content-type: image/jpeg</code> and its stored <code>cache-control</code>. That makes this the right tool for "download with a friendly filename" and the wrong tool for "fix the content type of 4000 objects": for that you want the copy-onto-itself with <code>MetadataDirective: REPLACE</code>. One caution — the filename in a Content-Disposition header is attacker-influencable if you build it from user input, so sanitise it.',
+            'Measured. The override lives in the signed query string, so it is per-URL, tamper-proof (change it and the signature fails) and leaves the object untouched — the same key fetched through a plain presigned URL in the same session still returned <code>content-type: image/jpeg</code> and its stored <code>cache-control</code>. That makes this the right tool for "download with a friendly filename" and the wrong tool for "fix the content type of 4000 objects": for that you want the copy-onto-itself with <code>MetadataDirective: REPLACE</code>. One caution — the filename in a Content-Disposition header is attacker-influenceable if you build it from user input, so sanitize it.',
             'Đo thật. Phép ghi đè nằm trong chuỗi truy vấn đã ký, nên nó theo từng URL, chống sửa (đổi nó là chữ ký hỏng) và không đụng tới object — cùng key ấy fetch qua một presigned URL thường trong cùng buổi đo vẫn trả về <code>content-type: image/jpeg</code> và <code>cache-control</code> đã lưu của nó. Điều đó làm nó thành công cụ đúng cho việc "tải về với tên file dễ nhìn" và là công cụ sai cho việc "sửa content type của 4000 object": việc ấy cần lượt copy đè lên chính nó với <code>MetadataDirective: REPLACE</code>. Một lưu ý — phần filename trong header Content-Disposition chịu ảnh hưởng của kẻ tấn công nếu bạn dựng nó từ dữ liệu người dùng nhập, nên nhớ làm sạch.',
           ),
         }),
@@ -857,27 +857,27 @@ export default {
           prompt: B(
             'Four assets, four cache policies. Which pairing follows Lesson 3.2?' + code(
               '1. thumbnail-<hash>.webp   (URL changes when the image changes)\n' +
-              '2. avatar-user-42.jpg      (stable URL, replaced when the user edits it)\n' +
+              '2. avatar-user-42.jpg      (stable URL, edited rarely; up to 1 day staleness OK)\n' +
               '3. a signed URL for a paid PDF\n' +
-              '4. an audio stream',
+              '4. a public audio stream',
             ),
             'Bốn loại tài nguyên, bốn chính sách cache. Cặp ghép nào bám đúng bài 3.2?' + code(
               '1. thumbnail-<hash>.webp   (URL doi khi anh doi)\n' +
-              '2. avatar-user-42.jpg      (URL co dinh, bi thay khi nguoi dung sua)\n' +
+              '2. avatar-user-42.jpg      (URL co dinh, it sua; chap nhan cu toi da 1 ngay)\n' +
               '3. mot signed URL cho PDF tra phi\n' +
-              '4. mot luong audio',
+              '4. mot luong audio cong khai',
             ),
           ),
           options: [
-            B('1 <code>public, max-age=31536000, immutable</code> · 2 <code>public, max-age=86400</code> · 3 nothing worth setting, the signature keeps it out of shared caches anyway · 4 <code>public, max-age=3600</code>', '1 <code>public, max-age=31536000, immutable</code> · 2 <code>public, max-age=86400</code> · 3 không cần đặt gì, chữ ký vốn đã giữ nó ngoài các cache dùng chung · 4 <code>public, max-age=3600</code>'),
+            B('1 <code>public, max-age=31536000, immutable</code> · 2 <code>public, max-age=86400</code> · 3 <code>private, no-store</code> · 4 <code>public, max-age=3600</code>', '1 <code>public, max-age=31536000, immutable</code> · 2 <code>public, max-age=86400</code> · 3 <code>private, no-store</code> · 4 <code>public, max-age=3600</code>'),
             B('1 <code>no-store</code> · 2 <code>public, max-age=31536000, immutable</code> · 3 <code>public, max-age=604800</code> · 4 <code>private, max-age=0</code>', '1 <code>no-store</code> · 2 <code>public, max-age=31536000, immutable</code> · 3 <code>public, max-age=604800</code> · 4 <code>private, max-age=0</code>'),
             B('All four get <code>public, max-age=31536000, immutable</code>, because a long TTL is always cheaper and the CDN purge API handles the exceptions', 'Cả bốn đều nhận <code>public, max-age=31536000, immutable</code>, vì TTL dài luôn rẻ hơn và API purge của CDN lo phần ngoại lệ'),
             B('All four get <code>no-cache</code>, because any cached copy of user content is a privacy risk and origin reads are cheap on R2', 'Cả bốn đều nhận <code>no-cache</code>, vì mọi bản cache của nội dung người dùng đều là rủi ro riêng tư và đọc từ gốc thì rẻ trên R2'),
           ],
           correct: 0,
           explanation: EX(
-            'Lesson 3.2 sets the policy from one question: can the bytes at this URL ever change? A content-hashed thumbnail cannot, so it earns the year plus <code>immutable</code>, which tells the browser not even to revalidate. A stable avatar URL can change, so it gets a day — and the lesson\'s real advice is to stop having that problem by putting a version in the key. A signed URL is unique per issue, so no shared cache will hold it regardless of the header. Option C is the trap the lesson names: a year on mutable content means a user sees their old avatar for a year, and the Cloudflare free plan gives you 30 purges a day to dig out with.',
-            'Bài 3.2 đặt chính sách từ đúng một câu hỏi: số byte ở URL này có bao giờ đổi không? Một thumbnail đặt tên theo mã băm nội dung thì không, nên nó xứng đáng một năm cộng <code>immutable</code>, thứ bảo trình duyệt đừng cả revalidate. Một URL avatar cố định thì có thể đổi, nên nó được một ngày — và lời khuyên thật của bài là hãy thôi có vấn đề đó bằng cách đưa số phiên bản vào key. Một signed URL là duy nhất mỗi lần cấp, nên không cache dùng chung nào giữ nó, bất kể header. Lựa chọn C chính là cái bẫy bài học gọi tên: một năm áp lên nội dung có thể đổi nghĩa là người dùng nhìn cái avatar cũ suốt một năm, và gói miễn phí của Cloudflare cho bạn 30 lượt purge mỗi ngày để đào ra.',
+            'Lesson 3.2 sets the policy from two questions: can the bytes at this URL change, and is the file private? A content-hashed thumbnail never changes at that URL, so it earns a year plus <code>immutable</code>, telling browsers not even to revalidate. A stable avatar URL can change, so it gets a bounded TTL (one day here, never <code>immutable</code>) — and the best long-term fix is to put a version in the key when immediate updates matter. A signed URL for a paid PDF should carry <code>private, no-store</code>: a signature only changes the query string and does NOT stop a shared proxy or browser cache from storing the response and serving it even after the signature expires. Option C is the trap the lesson names: a year on mutable content means a user sees their old avatar for a year, and the Cloudflare free plan gives you only 30 purges a day to dig out with.',
+            'Bài 3.2 đặt chính sách từ hai câu hỏi: số byte ở URL này có đổi không, và file có riêng tư không? Một thumbnail đặt tên theo mã băm nội dung không bao giờ đổi ở URL đó, nên nó xứng đáng một năm cộng <code>immutable</code>, bảo trình duyệt khỏi cần revalidate. Một URL avatar cố định thì có thể đổi, nên nó chỉ nhận TTL hữu hạn (một ngày ở đây, tuyệt đối không gắn <code>immutable</code>) — còn cách tốt nhất nếu cần cập nhật tức thì là đưa số phiên bản vào key. Một signed URL cho PDF trả phí nên đặt <code>private, no-store</code>: chữ ký chỉ làm chuỗi truy vấn khác nhau chứ KHÔNG ngăn proxy dùng chung hay trình duyệt lưu phản hồi rồi phục vụ lại cả sau khi chữ ký hết hạn. Lựa chọn C chính là cái bẫy bài học gọi tên: một năm áp lên nội dung có thể đổi nghĩa là người dùng nhìn cái avatar cũ suốt một năm, còn gói miễn phí của Cloudflare chỉ cho 30 lượt purge mỗi ngày để gỡ ra.',
           ),
         }),
 
@@ -902,7 +902,7 @@ export default {
             B('Because streaming through the API would expose the bucket key to the client, and the whole purpose of the signed URL is to keep the key secret from the browser', 'Vì đẩy dòng byte qua API sẽ để lộ key của bucket cho client, và toàn bộ mục đích của signed URL là giấu cái key ấy khỏi trình duyệt'),
             B('Because the entitlement check has to happen on the storage side, and only a signed URL can carry the caller\'s identity from your API through to the bucket for that check', 'Vì phép kiểm quyền phải diễn ra ở phía kho lưu trữ, và chỉ một signed URL mới mang được danh tính người gọi từ API của bạn sang tới bucket cho phép kiểm ấy'),
             B('Because a streamed response cannot be resumed, whereas a signed URL supports Range requests, which is the only way a large PDF can be downloaded reliably', 'Vì một phản hồi dạng dòng thì không tiếp tục được khi đứt, còn signed URL hỗ trợ request theo Range, và đó là cách duy nhất để tải một file PDF lớn một cách đáng tin cậy'),
-            B('Because your server would otherwise carry every byte of every download — the check is cheap and stays on your API, while the transfer moves to the bucket, which also removes the proxy body limit and the memory pressure', 'Vì nếu không thì máy chủ của bạn phải cõng từng byte của từng lượt tải — phép kiểm thì rẻ và vẫn nằm ở API của bạn, còn phần truyền dữ liệu chuyển sang bucket, và điều đó cũng gỡ luôn trần dung lượng của proxy lẫn áp lực bộ nhớ')
+            B('Otherwise your API carries every byte of every download — keeping the cheap auth check on your server and letting the bucket serve the file saves bandwidth and memory', 'Nếu không thì máy chủ API phải gánh từng byte của mọi lượt tải — giữ phép kiểm quyền nhẹ ở API và để bucket truyền dữ liệu sẽ tiết kiệm băng thông lẫn bộ nhớ')
           ],
           correct: 3,
           explanation: EX(

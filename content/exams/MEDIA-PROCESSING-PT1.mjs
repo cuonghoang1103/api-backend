@@ -133,12 +133,12 @@ export default {
               'PNG lớn hơn vì Sharp phải thêm kênh alpha mà nguồn JPEG không có, và bốn kênh thay vì ba chính là chỗ số byte dôi ra',
             ),
             B(
-              'The PNG row is an artefact of the synthetic source; on a real camera photo PNG lands within about 20% of JPEG because real sensor noise compresses the same way in both encoders',
+              'The PNG row is an artifact of the synthetic source; on a real camera photo PNG lands within about 20% of JPEG because real sensor noise compresses the same way in both encoders',
               'Dòng PNG là hệ quả của việc nguồn là ảnh tổng hợp; trên ảnh máy ảnh thật thì PNG chỉ hơn JPEG chừng 20% vì nhiễu cảm biến thật nén giống nhau ở cả hai encoder',
             ),
             B(
-              'PNG is lossless, so it must describe every one of the 1200×900 pixels exactly; on a photograph, where almost no two neighbouring pixels are identical, that is 21× the WebP file. PNG belongs to exact-pixel graphics, not to photos',
-              'PNG là nén không mất dữ liệu, nên nó phải mô tả chính xác từng pixel trong 1200×900; trên một tấm ảnh chụp, nơi gần như không có hai pixel cạnh nhau giống hệt, con số đó là 21 lần file WebP. PNG dành cho đồ hoạ đúng-từng-pixel, không dành cho ảnh chụp',
+              'PNG is lossless, so it must preserve every pixel in the 1200×900 photo exactly; with continuous tonal variation, that costs 21× the WebP file. PNG fits exact-pixel graphics, not photos',
+              'PNG nén không mất dữ liệu nên phải giữ đúng từng pixel trong ảnh 1200×900; với độ chuyển sắc liên tục của ảnh chụp, file nặng gấp 21 lần WebP. PNG hợp đồ họa hơn ảnh chụp',
             ),
           ],
           correct: 3,
@@ -169,12 +169,12 @@ export default {
               'Chẳng nói lên gì hữu ích — <code>metadata()</code> chỉ đọc header, mà header thì giả mạo dễ ngang MIME type, nên câu trả lời vẫn phải đến từ lượt decode đầy đủ',
             ),
             B(
-              'Both the MIME type and the filename are client-controlled and both are wrong here; Sharp sniffed the actual bytes. The upload guard therefore cannot rely on either signal alone, and this particular file is an SVG arriving under a PNG disguise',
-              'Cả MIME type lẫn tên file đều do client đặt và ở đây cả hai đều sai; Sharp đọc chính đám byte. Nên chốt chặn upload không thể tin riêng tín hiệu nào, và cái file cụ thể này là một SVG đội lốt PNG',
+              'Both the MIME header and filename are client-controlled and false; Sharp inspected the actual bytes and found an SVG disguised as a PNG',
+              'Cả header MIME lẫn tên file đều do client gửi và sai sự thật; Sharp đọc thẳng byte gốc và phát hiện đây là một SVG đội lốt PNG',
             ),
             B(
               'The file is a PNG that happens to contain an embedded SVG preview thumbnail, which is what Sharp latched onto; the outer container is still a legitimate PNG and is safe to store',
-              'File là một PNG có nhúng sẵn một ảnh xem trước dạng SVG, và Sharp bắt trúng cái đó; lớp vỏ ngoài vẫn là PNG hợp lệ và lưu lại là an toàn',
+              'File là một ảnh PNG hợp lệ có nhúng thêm bản xem trước dạng SVG khiến Sharp nhận nhầm; lớp vỏ ngoài vẫn là PNG thật và hoàn toàn an toàn để lưu',
             ),
           ],
           correct: 2,
@@ -199,12 +199,12 @@ export default {
               'On-demand không áp được phép xoay EXIF, vì phép xoay phải xảy ra trước khi lưu file, mà on-demand thì lưu bản gốc nguyên vẹn',
             ),
             B(
-              'The cache-miss encode lands on a real user for every variant that has not been generated yet, so on a hot feed nearly every first view pays the encode latency instead of nearly none of them',
-              'Lượt encode khi cache trượt rơi trúng một người dùng thật với mọi variant chưa được sinh, nên trên một feed nóng thì gần như MỌI lượt xem đầu tiên phải trả độ trễ encode, thay vì gần như không lượt nào',
+              'Every uncached variant encodes on its first request, so on a hot feed nearly every upload pushes encode latency onto a real user',
+              'Mọi variant chưa có trong cache đều encode ở request đầu, nên trên feed nóng hầu như ảnh nào cũng đẩy độ trễ sang người dùng',
             ),
             B(
               'The pixel budget from Chapter 1 stops working, because the guard runs at upload time and on-demand has no upload-time step at all',
-              'Ngân sách pixel của chương 1 hết tác dụng, vì chốt chặn chạy lúc upload mà on-demand thì không có bước lúc upload nào cả',
+              'Ngân sách pixel của chương 1 hết tác dụng, vì chốt chặn chạy lúc upload mà on-demand không hề có bước xử lý nào khi tải lên',
             ),
           ],
           correct: 2,
@@ -235,8 +235,8 @@ export default {
               'Xử lý lúc upload và job nền sinh ra đúng cùng một tập variant; chuyển sang hàng đợi chỉ đổi AI phải chờ, không đổi KHỐI LƯỢNG việc phải làm',
             ),
             B(
-              'The 440,000 variants nobody asks for cost storage every month forever, whereas the CPU that produced them was spent once — so skipping a variant is worth more over time than encoding it faster',
-              '440.000 variant không ai xin tốn dung lượng lưu trữ mỗi tháng, vĩnh viễn, trong khi CPU sinh ra chúng chỉ tốn một lần — nên bỏ hẳn một variant có giá trị theo thời gian lớn hơn là encode nó nhanh hơn',
+              'Under this viewing pattern, pre-generating creates 440,000 unused variants that take upfront encode CPU and ongoing storage — work and space on-demand avoids',
+              'Với tỷ lệ xem này, tạo sẵn sẽ sinh ra 440.000 variant không ai mở, tốn thêm CPU encode ban đầu lẫn dung lượng lưu trữ — phần việc mà on-demand tránh được',
             ),
             B(
               'On-demand is therefore the correct architecture for this workload regardless of the traffic shape, since 60,000 is smaller than 500,000 under every possible viewing pattern',
@@ -245,28 +245,28 @@ export default {
           ],
           correct: [1, 2],
           explanation: EX(
-            'The queue moves the wait off the request; it does not make the work smaller — both rows still generate 500,000 variants, and a worker cannot know in advance which will be requested. What the numbers really argue is the asymmetry from Chapter 6: CPU is spent once, storage is charged every month, so the variant you never generate keeps paying you back. And the last option overreaches — the 30%-viewed figure is an input, and the previous question is the case where it is 100%.',
-            'Hàng đợi đẩy phần chờ ra khỏi request; nó không làm việc nhỏ đi — cả hai dòng vẫn sinh 500.000 variant, và worker thì không thể biết trước cái nào sẽ có người xin. Thứ mà những con số này thật sự nói là tính bất đối xứng của chương 6: CPU tiêu một lần, dung lượng tính tiền mỗi tháng, nên cái variant bạn không bao giờ sinh ra cứ trả lại tiền mãi. Còn lựa chọn cuối thì nói quá — con số 30% là một GIẢ THIẾT đầu vào, và câu ngay trước đó chính là trường hợp nó bằng 100%.',
+            'The queue moves the wait off the request; it does not make the work smaller — both rows still generate 500,000 variants, and a worker cannot know in advance which will be requested. The comparison directly shows 440,000 unused variants of upfront encode work and storage avoided by on-demand; Chapter 6 adds the economic reason this matters even more over time: CPU is spent once, whereas object storage recurs every month as long as those files remain stored. And the last option overreaches — the 30%-viewed figure is an input, and the previous question is the case where it is 100%.',
+            'Hàng đợi đẩy phần chờ ra khỏi request; nó không làm việc nhỏ đi — cả hai dòng vẫn sinh 500.000 variant, và worker không thể biết trước cái nào sẽ có người xin. Bảng so sánh cho thấy trực tiếp 440.000 variant không ai dùng tốn CPU encode ban đầu và dung lượng lưu trữ mà on-demand tránh được; chương 6 bổ sung thêm lý do kinh tế khiến khoản tiết kiệm này càng lớn theo thời gian: CPU chỉ tốn một lần, trong khi lưu trữ đối tượng tính tiền hằng tháng chừng nào file còn tồn tại. Còn lựa chọn cuối thì nói quá — con số 30% là GIẢ THIẾT đầu vào, và câu ngay trước đó chính là trường hợp nó bằng 100%.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'The repo sends synthesised speech to an ESP32 robot. TTS returns MP3 (~6 KB a sentence); the code decodes it to raw 16 kHz mono PCM (~120 KB a sentence) and ships the PCM over WiFi. Twenty times the bytes, on purpose. What makes that the right call?',
-            'Kho này gửi giọng nói tổng hợp xuống một robot ESP32. TTS trả về MP3 (~6 KB một câu); mã giải mã nó thành PCM thô 16 kHz mono (~120 KB một câu) rồi đẩy PCM qua WiFi. Gấp hai mươi lần số byte, một cách cố ý. Điều gì làm cho lựa chọn đó là đúng?',
+            'The repo sends synthesized speech to an ESP32 robot. TTS returns a 32 kbps MP3 (~15 KB for a ~3.75 s sentence); the code decodes it to raw 16 kHz 16-bit mono PCM (~120 KB) and ships the PCM over WiFi. Eight times the bytes, on purpose. What makes that the right call?',
+            'Kho này gửi giọng nói tổng hợp xuống một robot ESP32. TTS trả về MP3 32 kbps (~15 KB cho một câu ~3,75 s); mã giải mã nó thành PCM thô 16 kHz 16-bit mono (~120 KB) rồi đẩy PCM qua WiFi. Gấp tám lần số byte, một cách cố ý. Điều gì làm cho lựa chọn đó là đúng?',
           ),
           options: [
             B(
-              'PCM at 16 kHz is higher fidelity than the MP3 it came from, so the extra bytes buy audible quality on the robot speaker',
-              'PCM ở 16 kHz trung thực hơn cái MP3 mà nó được giải ra, nên số byte dôi thêm mua được chất lượng nghe thấy được trên loa robot',
+              'Uncompressed 16 kHz PCM recovers high-frequency detail discarded by MP3 encoding, so the extra bytes noticeably improve voice clarity on the robot speaker',
+              'PCM 16 kHz không nén khôi phục lại các dải tần cao đã bị nén MP3 cắt bỏ, nên lượng byte dôi thêm giúp giọng nói phát ra loa robot rõ ràng hơn hẳn',
             ),
             B(
-              'The 120 KB is about 0.1 s over WiFi, while an MP3 decoder on the microcontroller means a library, a ring buffer in PSRAM, and a class of timing bug — the metric that mattered was engineering time on the device, not bandwidth',
-              '120 KB tương đương chừng 0,1 s qua WiFi, trong khi một bộ giải mã MP3 trên vi điều khiển nghĩa là thêm một thư viện, một ring buffer trong PSRAM, và cả một họ lỗi định thời — chỉ số thật sự quyết định là thời gian kỹ thuật trên thiết bị, không phải băng thông',
+              '120 KB over WiFi takes ~0.1 s, whereas an MP3 decoder on the ESP32 adds firmware complexity and timing bugs — device engineering time mattered more than bytes',
+              '120 KB qua WiFi chỉ mất ~0,1 s, còn giải mã MP3 trên ESP32 kéo theo độ phức tạp và lỗi định thời — thời gian kỹ thuật quan trọng hơn số byte',
             ),
             B(
               'The ESP32 cannot receive a file larger than a few kilobytes over HTTP, so MP3 would have to be chunked while PCM can be streamed straight to I2S',
-              'ESP32 không nhận nổi file lớn hơn vài kilobyte qua HTTP, nên MP3 sẽ phải cắt thành nhiều mẩu còn PCM thì chảy thẳng vào I2S được',
+              'ESP32 không nhận nổi file lớn hơn vài kilobyte qua HTTP, nên MP3 phải cắt thành nhiều mảnh nhỏ còn PCM thì đẩy thẳng vào bus I2S được',
             ),
             B(
               'MP3 is patent-encumbered on embedded devices, so shipping a decoder in the firmware would have been a licensing problem',
@@ -275,8 +275,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Decoding never adds information — the PCM carries exactly what the MP3 carried, at 20× the size. The comment in <code>src/services/makerlab/audio.ts</code> says the quiet part out loud: 120 KB over WiFi is about a tenth of a second, and one MP3-decoder bug cost an entire evening. Format choice is a trade across several axes, and bytes is only one of them. The upgrade path was deliberately left open — both ends already negotiate an <code>audio</code> field in the <code>hello</code> packet.',
-            'Giải mã không bao giờ thêm thông tin — đám PCM mang đúng thứ mà MP3 mang, với kích thước gấp 20 lần. Comment trong <code>src/services/makerlab/audio.ts</code> nói thẳng phần ít ai nói: 120 KB qua WiFi là chừng một phần mười giây, còn một con bug của bộ giải mã MP3 đã ngốn trọn một buổi tối. Chọn format là một phép đánh đổi trên nhiều trục, và số byte chỉ là một trục. Đường nâng cấp thì cố ý để ngỏ — hai đầu vốn đã thoả thuận sẵn một trường <code>audio</code> trong gói <code>hello</code>.',
+            'Decoding never adds information — the PCM carries exactly what the MP3 carried, at 8× the size (32 KB/s for 16 kHz 16-bit mono PCM vs 4 KB/s for 32 kbps MP3). The comment in <code>src/services/makerlab/audio.ts</code> says the quiet part out loud: 120 KB over WiFi is about a tenth of a second, while running an MP3 decoder on the microcontroller means adding a library, a PSRAM ring buffer, and a class of timing bugs where one bug cost an entire evening. Format choice is a trade across several axes, and bytes is only one of them. The upgrade path was deliberately left open — both ends already negotiate an <code>audio</code> field in the <code>hello</code> packet.',
+            'Giải mã không bao giờ thêm thông tin — đám PCM mang đúng thứ mà MP3 mang, với kích thước gấp 8 lần (32 KB/s cho PCM 16 kHz 16-bit mono so với 4 KB/s của MP3 32 kbps). Comment trong <code>src/services/makerlab/audio.ts</code> nói thẳng phần ít ai nói: 120 KB qua WiFi chỉ chừng một phần mười giây, trong khi chạy bộ giải mã MP3 trên vi điều khiển nghĩa là thêm thư viện, ring buffer trong PSRAM và cả một họ lỗi định thời mà riêng một con bug đã ngốn trọn buổi tối. Chọn format là một phép đánh đổi trên nhiều trục, và số byte chỉ là một trục. Đường nâng cấp thì cố ý để ngỏ — hai đầu vốn đã thỏa thuận sẵn một trường <code>audio</code> trong gói <code>hello</code>.',
           ),
         }),
 
@@ -320,8 +320,8 @@ export default {
               '<code>size</code> nghĩa là kích thước của ảnh ĐÃ GIẢI MÃ trong bộ nhớ, mà thứ đó chỉ tính được khi đã có một Buffer; từ đường dẫn thì lượt giải mã chưa xảy ra',
             ),
             B(
-              '<code>size</code> is the length of the input Sharp was handed. Given a Buffer, that is <code>buffer.length</code> and is free; given a path, Sharp did not receive the bytes and does not <code>stat()</code> the file for you — so the field is simply absent',
-              '<code>size</code> là độ dài của đầu vào mà Sharp được đưa cho. Khi đầu vào là Buffer thì đó chính là <code>buffer.length</code>, miễn phí; khi đầu vào là đường dẫn thì Sharp không nhận đám byte và cũng không <code>stat()</code> file hộ bạn — nên trường đó đơn giản là không có',
+              '<code>size</code> is the byte length of the input passed to Sharp: free from <code>buffer.length</code>, but absent for a file path because Sharp does not <code>stat()</code> the file for you',
+              '<code>size</code> là độ dài byte của đầu vào đưa cho Sharp: có sẵn từ <code>buffer.length</code>, nhưng vắng mặt với đường dẫn vì Sharp không tự gọi <code>stat()</code> hộ bạn',
             ),
           ],
           correct: 3,
@@ -333,7 +333,7 @@ export default {
 
         mcq({
           prompt: B(
-            'A multi-variant helper decodes once and forks per size:' + code(
+            'A multi-variant helper clones one input and forks per size:' + code(
               'const SIZES = [400, 800, 1600]\n' +
               'const base = sharp(input, { limitInputPixels: 100_000_000 })\n' +
               'const meta = await base.metadata()\n' +
@@ -342,8 +342,8 @@ export default {
               'await Promise.all(wanted.map((width) => base.clone()\n' +
               '  .resize({ width, withoutEnlargement: true })\n' +
               '  .rotate().webp({ quality: 80 }).toBuffer()))',
-            ) + 'On a 600-px-wide source, what would change if the filter line were deleted?',
-            'Một hàm sinh nhiều variant giải mã một lần rồi rẽ nhánh theo từng cỡ:' + code(
+            ) + 'On a 600×450 source, what would change if the filter line were deleted?',
+            'Một hàm sinh nhiều variant nhân bản một đầu vào rồi rẽ nhánh theo từng cỡ:' + code(
               'const SIZES = [400, 800, 1600]\n' +
               'const base = sharp(input, { limitInputPixels: 100_000_000 })\n' +
               'const meta = await base.metadata()\n' +
@@ -352,30 +352,30 @@ export default {
               'await Promise.all(wanted.map((width) => base.clone()\n' +
               '  .resize({ width, withoutEnlargement: true })\n' +
               '  .rotate().webp({ quality: 80 }).toBuffer()))',
-            ) + 'Trên một nguồn rộng 600 px, xoá dòng lọc đó đi thì có gì thay đổi?',
+            ) + 'Trên một nguồn 600×450, xóa dòng lọc đó đi thì có gì thay đổi?',
           ),
           options: [
             B(
-              'Two extra 600×450 files would be produced and stored under 800 and 1600 keys — <code>withoutEnlargement</code> stops the BLUR but it does not stop the FILE, so you pay storage and a write operation for two duplicates of a variant you already have',
-              'Sẽ có thêm hai file 600×450 được sinh ra và lưu dưới key 800 và 1600 — <code>withoutEnlargement</code> chặn được ĐỘ MỜ nhưng không chặn được CÁI FILE, nên bạn trả tiền lưu trữ và một thao tác ghi cho hai bản sao của một variant vốn đã có',
+              'Two identical 600×450 files are encoded and stored under the 800 and 1600 keys — <code>withoutEnlargement</code> prevents upscaling, not writing source-sized duplicates',
+              'Hai file 600×450 giống hệt nhau sẽ được ghi dưới key 800 và 1600 — <code>withoutEnlargement</code> chỉ chặn phóng to chứ không chặn việc sinh bản trùng cỡ nguồn',
             ),
             B(
               'Two extra files would be produced at 800×600 and 1600×1200, visibly soft, because <code>withoutEnlargement</code> only applies when both a width and a height are given',
-              'Sẽ có thêm hai file ở 800×600 và 1600×1200, mờ trông thấy, vì <code>withoutEnlargement</code> chỉ có tác dụng khi nêu cả chiều rộng lẫn chiều cao',
+              'Hai file mới sẽ được tạo ở cỡ 800×600 và 1600×1200, bị mờ trông thấy, vì <code>withoutEnlargement</code> chỉ có tác dụng khi truyền cả chiều rộng lẫn chiều cao',
             ),
             B(
               'Nothing at all: <code>withoutEnlargement</code> makes the two oversized entries no-ops, so <code>Promise.all</code> resolves with one buffer instead of three',
               'Không có gì cả: <code>withoutEnlargement</code> làm hai mục quá cỡ trở thành lệnh rỗng, nên <code>Promise.all</code> trả về một buffer thay vì ba',
             ),
             B(
-              'The <code>clone()</code> calls would start competing for the same decoded input, so the second and third variants would read a pipeline that has already been consumed and throw',
-              'Các lời gọi <code>clone()</code> sẽ tranh nhau cùng một đầu vào đã giải mã, nên variant thứ hai và thứ ba sẽ đọc một pipeline đã bị tiêu thụ rồi và ném lỗi',
+              'The <code>clone()</code> calls would start competing for the same input instance, so the second and third variants would read a pipeline that has already been consumed and throw',
+              'Các lời gọi <code>clone()</code> sẽ tranh nhau cùng một đối tượng đầu vào, nên variant thứ hai và thứ ba sẽ đọc phải pipeline đã bị tiêu thụ hết rồi ném lỗi ra ngoài',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Two guards that sound alike and do different jobs. <code>withoutEnlargement</code> is about the PIXELS: it refuses to interpolate, so the output stays 600×450 and stays sharp. The <code>SIZES.filter</code> is about the WORK: it refuses to run the encode at all. Without it you spend CPU on two encodes, a write operation on two objects, and monthly storage on two files that are byte-for-byte the same picture as the 400 variant is derived from — and any code that later picks "the 1600 variant" gets a 600-px image. Filter the list against <code>metadata.width</code> before the loop, which is one line and costs a header read you were already doing.',
-            'Hai chốt chặn nghe giống nhau mà làm hai việc khác nhau. <code>withoutEnlargement</code> nói về PIXEL: nó từ chối nội suy, nên bản ra giữ nguyên 600×450 và giữ được độ nét. Còn <code>SIZES.filter</code> nói về CÔNG VIỆC: nó từ chối chạy lượt encode ngay từ đầu. Không có nó thì bạn tiêu CPU cho hai lượt encode, một thao tác ghi cho hai object, và tiền lưu trữ hằng tháng cho hai file mà về mặt hình ảnh chẳng khác gì nhau — rồi bất kỳ đoạn mã nào về sau chọn "bản 1600" đều nhận về một tấm ảnh rộng 600 px. Hãy lọc danh sách theo <code>metadata.width</code> TRƯỚC vòng lặp, chỉ một dòng, và nó tốn đúng một lượt đọc header mà bạn vốn đã làm.',
+            'Two guards that sound alike and do different jobs. <code>withoutEnlargement</code> is about the PIXELS: it refuses to interpolate, so the output stays 600×450 and stays sharp. The <code>SIZES.filter</code> is about the WORK: it skips running those encodes at all (so with the filter, only the 400×300 variant is produced). Without it, each <code>clone().toBuffer()</code> runs its own pipeline, spending CPU on two extra encodes, two writes, and monthly storage on two identical 600×450 copies at source size — and any code that later picks "the 1600 variant" gets a 600-px image. Filter the list against <code>metadata.width</code> before the loop, which is one line and reuses a header read you were already doing.',
+            'Hai chốt chặn nghe giống nhau mà làm hai việc khác nhau. <code>withoutEnlargement</code> nói về PIXEL: nó từ chối nội suy, nên bản ra giữ nguyên 600×450 và giữ được độ nét. Còn <code>SIZES.filter</code> nói về CÔNG VIỆC: nó bỏ hẳn các lượt encode thừa (có dòng lọc thì chỉ sinh đúng bản 400×300). Không có nó, mỗi lệnh <code>clone().toBuffer()</code> chạy một pipeline riêng, tốn CPU cho hai lượt encode thừa, hai thao tác ghi và tiền lưu trữ hằng tháng cho hai bản 600×450 trùng hệt nhau ở đúng cỡ nguồn — rồi đoạn mã chọn "bản 1600" về sau cũng chỉ nhận ảnh rộng 600 px. Hãy lọc danh sách theo <code>metadata.width</code> TRƯỚC vòng lặp, chỉ một dòng và dùng lại đúng lượt đọc header bạn vốn đã gọi.',
           ),
         }),
 
@@ -394,8 +394,8 @@ export default {
               '<code>concurrency()</code> đếm số Node worker thread, nên 8 cái cộng với cái chốt nghĩa là event loop bị chặn bởi tối đa 4 lượt giải mã cùng lúc',
             ),
             B(
-              'They multiply: <code>concurrency()</code> is native libvips threads used <i>per operation</i>, the gate is how many operations run at once, so the worst case is 4 × 8 = 32 threads competing for CPU',
-              'Chúng NHÂN với nhau: <code>concurrency()</code> là số luồng libvips gốc dùng cho MỖI phép, còn cái chốt là số phép chạy cùng lúc, nên ca xấu nhất là 4 × 8 = 32 luồng tranh CPU',
+              'They multiply: <code>concurrency()</code> is libvips threads per operation, so 4 concurrent calls can spin up 4 × 8 = 32 CPU threads',
+              'Chúng nhân với nhau: <code>concurrency()</code> là số luồng libvips mỗi phép, nên 4 lượt đồng thời có thể tạo 4 × 8 = 32 luồng CPU',
             ),
             B(
               'The gate is redundant: because libvips threads are native and do not block the event loop, unbounded concurrent decodes cost nothing extra',
@@ -411,17 +411,17 @@ export default {
 
         mcq({
           prompt: B(
-            'A thumbnail pipeline uses <code>resize(800, 800, { fit: &quot;cover&quot; })</code> and support keeps reporting portraits with the subject\'s head cut off. Which change addresses it, and what does it cost?',
-            'Một đường ống sinh thumbnail dùng <code>resize(800, 800, { fit: &quot;cover&quot; })</code> và bộ phận hỗ trợ liên tục báo có những tấm ảnh dọc bị cắt mất đầu người trong ảnh. Thay đổi nào xử lý được, và nó tốn gì?',
+            'A thumbnail pipeline uses <code>resize(800, 800, { fit: &quot;cover&quot; })</code> for a full-bleed square grid (no letterbox bars allowed), and support keeps reporting portraits with the subject\'s head cut off. Which change fixes this, and what does it cost?',
+            'Một pipeline sinh thumbnail dùng <code>resize(800, 800, { fit: &quot;cover&quot; })</code> cho lưới ô vuông kín khung (không được có viền đệm), và bộ phận hỗ trợ liên tục báo ảnh chân dung bị cắt mất đầu. Thay đổi nào xử lý được, và nó tốn gì?',
           ),
           options: [
             B(
-              'Switch to <code>fit: &quot;contain&quot;</code>, which never crops — the cost is letterbox bars whose colour you control with <code>background</code>, and an output that is mostly empty for a tall portrait',
-              'Chuyển sang <code>fit: &quot;contain&quot;</code>, thứ không bao giờ cắt — cái giá là viền đệm mà bạn chọn màu bằng <code>background</code>, và một bản ra phần lớn là chỗ trống với một tấm ảnh dọc cao',
+              'Switch to <code>fit: &quot;contain&quot;</code>, which preserves the entire subject without cropping — the cost is adding letterbox bars along the sides using <code>background</code>, so portraits no longer fill the square',
+              'Chuyển sang <code>fit: &quot;contain&quot;</code> để giữ trọn chủ thể mà không cắt xén — cái giá là thêm hai dải viền đệm theo màu <code>background</code> ở hai bên, khiến ảnh dọc không còn lấp kín khung vuông',
             ),
             B(
-              'Add <code>position</code>: <code>&quot;top&quot;</code> is the cheap fix for portraits because heads sit near the top, and <code>sharp.strategy.attention</code> is the general one for unpredictable user photos — it costs extra CPU per image because libvips scans for the most salient region before cropping',
-              'Thêm <code>position</code>: <code>&quot;top&quot;</code> là cách sửa rẻ cho ảnh chân dung vì đầu người nằm gần mép trên, còn <code>sharp.strategy.attention</code> là cách tổng quát cho ảnh người dùng khó đoán — nó tốn thêm CPU cho mỗi ảnh vì libvips phải quét tìm vùng nổi bật nhất trước khi cắt',
+              'Set <code>position</code>: <code>&quot;top&quot;</code> is cheap for portraits, while <code>sharp.strategy.attention</code> handles mixed photos at extra CPU cost to scan for the salient region',
+              'Thêm <code>position</code>: <code>&quot;top&quot;</code> rẻ cho ảnh chân dung, còn <code>sharp.strategy.attention</code> xử lý ảnh đa dạng nhưng tốn thêm CPU để quét vùng nổi bật trước khi cắt',
             ),
             B(
               'Add <code>withoutEnlargement: true</code>, which stops <code>cover</code> scaling the portrait up before it crops and therefore keeps the head inside the frame',
@@ -434,8 +434,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'The default crop is centred, which is right about four times out of five and wrong in a specific, predictable way on portraits. <code>position</code> takes a named edge or a strategy: <code>attention</code> biases toward luminance frequency and saturation (faces, subjects) and <code>entropy</code> toward the region with the most detail, which suits landscapes and textures better than people. Option A is a real alternative with a real cost and is the right answer for a slot where nothing may be lost; option C confuses a guard against upscaling with a choice about WHERE to crop; option D describes a genuine bug that produces sideways photos, not decapitated ones.',
-            'Phép cắt mặc định lấy chính giữa, đúng chừng bốn trên năm lần và sai theo một kiểu cụ thể, đoán trước được với ảnh chân dung. <code>position</code> nhận một mép có tên hoặc một chiến lược: <code>attention</code> nghiêng về tần số độ sáng và độ bão hoà (khuôn mặt, chủ thể) còn <code>entropy</code> nghiêng về vùng nhiều chi tiết nhất, hợp với phong cảnh và bề mặt hơn là hợp với người. Lựa chọn A là một phương án thay thế có thật với cái giá có thật và là đáp án đúng cho một ô mà không được phép mất gì; lựa chọn C nhầm một chốt chặn chống phóng to với một lựa chọn về việc cắt Ở ĐÂU; lựa chọn D mô tả một con bug có thật nhưng nó tạo ra ảnh nằm nghiêng, không phải ảnh mất đầu.',
+            'The default crop is centered, which is right about four times out of five and wrong in a specific, predictable way on portraits. <code>position</code> keeps the full-bleed 800×800 square and takes a named edge or a strategy: <code>attention</code> biases toward luminance frequency and saturation (faces, subjects) and <code>entropy</code> toward the region with the most detail, which suits landscapes and textures better than people. Option A avoids cropping, but its letterbox bars violate the full-bleed square requirement (it belongs in slots where nothing may be lost). Option C confuses a guard against upscaling with a choice about WHERE to crop; option D describes a genuine bug that produces sideways photos, not decapitated ones.',
+            'Phép cắt mặc định lấy chính giữa, đúng chừng bốn trên năm lần và sai theo một kiểu cụ thể, đoán trước được với ảnh chân dung. <code>position</code> vẫn giữ khung vuông 800×800 kín mép và nhận một cạnh có tên hoặc một chiến lược: <code>attention</code> nghiêng về tần số độ sáng và độ bão hòa (khuôn mặt, chủ thể) còn <code>entropy</code> nghiêng về vùng nhiều chi tiết nhất, hợp với phong cảnh và bề mặt hơn là người. Lựa chọn A tránh cắt xén nhưng viền đệm của nó vi phạm yêu cầu kín khung (nó hợp với ô hiển thị không được phép mất chi tiết nào). Lựa chọn C nhầm chốt chặn chống phóng to với việc chọn vị trí cắt; lựa chọn D mô tả lỗi tạo ảnh nằm nghiêng chứ không phải cắt mất đầu.',
           ),
         }),
 
@@ -498,8 +498,8 @@ export default {
               'Rằng cái cờ bị bỏ qua mỗi khi có nêu <code>fit</code> tường minh, đó là lý do 500×360 vẫn ra kết quả đã co lại',
             ),
             B(
-              'That with both dimensions given, the flag clamps each AXIS independently — the width shrinks to 500 because 500 &lt; 640, the height stays 360 because 500 &gt; 360 — rather than cancelling the resize outright',
-              'Rằng khi nêu cả hai chiều, cái cờ kẹp TỪNG TRỤC một cách độc lập — chiều rộng co về 500 vì 500 &lt; 640, chiều cao giữ 360 vì 500 &gt; 360 — chứ không huỷ hẳn phép resize',
+              'With both dimensions given, the flag clamps each axis independently (width to 500, height stays 360) instead of canceling the resize',
+              'Khi nêu cả hai chiều, cờ này kẹp từng trục độc lập (rộng co về 500, cao giữ 360) thay vì hủy hẳn phép resize',
             ),
             B(
               'That <code>cover</code> refuses to crop when the flag is present, so the output keeps the source aspect ratio and 500×360 is simply 640×360 scaled by 500/640',
@@ -519,13 +519,13 @@ export default {
 
         mcq({
           prompt: B(
-            'Four runs on the same photo, whose EXIF Orientation tag is 1 (the "no transform needed" value, about 55% of real uploads):' + code(
+            'Four runs across three inputs — the same photo tagged EXIF Orientation 1 ("no transform needed", about 55% of real uploads) and Orientation 6, plus an EXIF-free PNG:' + code(
               "sharp('orient-1.jpg').rotate()      → 4032x3024\n" +
               "sharp('orient-1.jpg').rotate(90)    → 3024x4032\n" +
               "sharp('orient-6.jpg').rotate()      → 3024x4032\n" +
               "sharp('avatar-400.png').rotate()    → 400x400   (PNG, no EXIF at all)",
             ) + 'A colleague proposes <code>.rotate(90)</code> "so the sideways photos get fixed". What happens?',
-            'Bốn lượt chạy trên cùng tấm ảnh, có thẻ EXIF Orientation bằng 1 (giá trị "không cần biến đổi gì", chiếm chừng 55% ảnh upload thật):' + code(
+            'Bốn lượt chạy trên ba file — cùng một tấm ảnh gắn thẻ EXIF Orientation 1 ("không cần biến đổi", chiếm chừng 55% ảnh upload thật) và Orientation 6, cộng thêm một file PNG không có EXIF:' + code(
               "sharp('orient-1.jpg').rotate()      → 4032x3024\n" +
               "sharp('orient-1.jpg').rotate(90)    → 3024x4032\n" +
               "sharp('orient-6.jpg').rotate()      → 3024x4032\n" +
@@ -538,8 +538,8 @@ export default {
               'Nó sửa được orientation 6 và không đụng những cái còn lại, vì <code>rotate(90)</code> chỉ được áp khi có mặt một thẻ EXIF orientation nào đó',
             ),
             B(
-              'It turns every image 90° regardless of its tag, so the 55% that were already upright — and the PNGs, which have no tag to consult — all land sideways. A fixed angle can never be the fix for "some photos are rotated"',
-              'Nó xoay MỌI tấm ảnh 90° bất kể thẻ của tấm ấy, nên 55% vốn đã đứng đúng — cùng các file PNG, thứ chẳng có thẻ nào để tra — đều nằm nghiêng hết. Một góc cố định không bao giờ là cách sửa cho "một số ảnh bị xoay"',
+              'It turns every image 90° regardless of its tag, flipping the 55% already upright — and EXIF-free PNGs — onto their side; a fixed angle cannot fix mixed inputs',
+              'Nó xoay mọi ảnh 90° bất kể thẻ EXIF, làm 55% ảnh vốn đúng chiều và cả file PNG đều nằm nghiêng; góc cố định không sửa được dữ liệu lẫn lộn',
             ),
             B(
               'It does nothing on files whose orientation is 1, because Sharp compares the requested angle against the tag and skips the rotation when they disagree',
@@ -570,8 +570,8 @@ export default {
           ),
           options: [
             B(
-              'Because the tag is gone from the output, the instruction to rotate no longer exists anywhere — the sideways pixels are now the whole truth, and no viewer, CSS rule or later re-encode can recover the intended orientation',
-              'Vì cái thẻ đã biến mất khỏi bản ra, chỉ dẫn "hãy xoay" không còn tồn tại ở đâu nữa — đám pixel nằm nghiêng giờ là toàn bộ sự thật, và không trình xem, quy tắc CSS hay lượt encode lại nào về sau lấy lại được hướng đúng',
+              'Sharp stripped the EXIF tag, so the rotation instruction is permanently lost — no viewer, CSS rule, or later re-encode can tell it was rotated',
+              'Sharp đã xóa thẻ EXIF nên chỉ dẫn xoay mất vĩnh viễn — không trình xem, quy tắc CSS hay lượt encode nào về sau biết ảnh từng cần xoay',
             ),
             B(
               'Because WebP stores orientation in a different tag than JPEG, so the value 6 was silently rewritten as 1 and will now actively fight any correction you apply',
@@ -614,8 +614,8 @@ export default {
           ),
           options: [
             B(
-              'The option is enforced while the HEADER is read, not only during the decode: row one never reaches a pixel, which is why a budget on the constructor is not merely a backstop for the explicit check',
-              'Tuỳ chọn này được thi hành ngay khi ĐỌC HEADER, không chỉ trong lúc giải mã: dòng một chưa hề chạm tới một pixel nào, và đó là lý do một ngân sách đặt ở constructor không đơn thuần là lưới đỡ cho phép kiểm tường minh',
+              'The limit is enforced while reading the header, not only during decode: row one fails before touching any pixel, so it acts as a fast gate',
+              'Giới hạn được áp ngay lúc đọc header chứ không đợi đến lúc giải mã: dòng một báo lỗi trước khi chạm pixel nào, nên nó hoạt động như cổng chặn sớm',
             ),
             B(
               'The budget counts INPUT pixels, so <code>resize(200)</code> cannot rescue it — however small you ask the output to be, the source has to be decoded before it can be shrunk',
@@ -659,26 +659,26 @@ export default {
           ),
           options: [
             B(
-              'It proves Sharp is a sanitiser for SVG: once the file has passed through <code>.png()</code>, the stored object is pixels and the upload path is safe by construction',
+              'It proves Sharp is a sanitizer for SVG: once the file has passed through <code>.png()</code>, the stored object is pixels and the upload path is safe by construction',
               'Nó chứng minh Sharp là một bộ làm sạch cho SVG: một khi file đã đi qua <code>.png()</code>, object được lưu là pixel và đường upload an toàn theo thiết kế',
             ),
             B(
-              'It proves nothing about safety, because Sharp rasterises through librsvg, and running librsvg on untrusted XML is itself the risk — entity expansion, XXE, and remote references',
-              'Nó chẳng chứng minh gì về an toàn, vì Sharp raster hoá thông qua librsvg, mà chạy librsvg trên XML không đáng tin CHÍNH LÀ rủi ro — bung entity, XXE, và tham chiếu từ xa',
+              "It proves nothing about the PNG, because <code>&lt;script&gt;</code> can be zlib-compressed inside PNG IDAT or zTXt chunks where <code>includes('script')</code> misses it and browsers still run it",
+              "Không chứng minh được PNG an toàn, vì <code>&lt;script&gt;</code> có thể bị nén zlib trong khối IDAT hoặc zTXt khiến <code>includes('script')</code> không khớp nhưng trình duyệt vẫn chạy",
             ),
             B(
-              'The 1,124-byte PNG genuinely is safe — the script is gone from those pixels — but that only helps if the original <code>.svg</code> is DESTROYED; keeping it on the CDN "just in case" leaves the attack surface exactly as it was',
-              'Cái PNG 1.124 byte đúng là an toàn — script đã biến mất khỏi đám pixel đó — nhưng điều ấy chỉ có ích nếu bản <code>.svg</code> gốc bị XOÁ HẲN; giữ nó trên CDN "phòng khi cần" thì bề mặt tấn công vẫn nguyên như cũ',
+              'The 1,124-byte PNG itself is inert — the script is gone from its pixels — but that only helps if you delete the original <code>.svg</code> instead of storing it on the CDN',
+              'File PNG 1.124 byte đúng là vô hại vì script đã biến mất khỏi pixel, nhưng điều đó chỉ có ích nếu xóa hẳn bản <code>.svg</code> gốc thay vì vẫn giữ nó trên CDN',
             ),
             B(
-              'It proves the file was never dangerous: a script inside an SVG cannot execute in any modern browser, which is why the rasterisation found nothing to remove',
-              'Nó chứng minh file chưa từng nguy hiểm: một script nằm trong SVG không chạy được ở bất kỳ trình duyệt hiện đại nào, đó là lý do lượt raster hoá chẳng tìm thấy gì để gỡ',
+              'It proves the file was never dangerous: a script inside an SVG cannot execute in any modern browser, which is why the rasterization found nothing to remove',
+              'Nó chứng minh file chưa từng nguy hiểm: một script nằm trong SVG không chạy được ở bất kỳ trình duyệt hiện đại nào, đó là lý do lượt raster hóa chẳng tìm thấy gì để gỡ',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'The rasterised PNG really is inert; that part is measured. The gap is elsewhere: rasterising is not sanitising unless the source stops existing, because the attack is a victim navigating <i>directly</i> to the stored <code>.svg</code> URL on your media origin. Option B is a real concern and the course lists it, but it is a reason to be careful about rasterising, not a description of what this transcript shows. This repo takes the option with no bypass: reject SVG at two independent gates.',
-            'Cái PNG đã raster hoá đúng là vô hại; phần đó đã đo. Lỗ hổng nằm chỗ khác: raster hoá không phải làm sạch trừ khi bản nguồn thôi tồn tại, vì đòn tấn công là một nạn nhân điều hướng THẲNG tới URL <code>.svg</code> đang lưu trên media origin của bạn. Lựa chọn B là một lo ngại có thật và giáo trình có nêu, nhưng đó là lý do phải cẩn thận khi raster hoá, không phải điều đoạn transcript này cho thấy. Kho này chọn phương án không có đường vòng: từ chối SVG ở hai cổng độc lập.',
+            'The rasterized PNG really is inert; that part is measured, and browsers never execute JavaScript from PNG IDAT or zTXt chunks (they render <code>image/png</code> as raster pixels, not executable markup). The gap is elsewhere: rasterizing is not sanitizing unless the original <code>.svg</code> stops existing, because the attack is a victim navigating <i>directly</i> to the stored <code>.svg</code> URL on your media origin. (Server-side SVG parsing also brings its own backend attack surface, covered in Q18.) This repo takes the option with no bypass: reject SVG at two independent gates.',
+            'File PNG đã raster hóa đúng là vô hại; phần đó đã đo, và trình duyệt không bao giờ thực thi JavaScript từ khối IDAT hay zTXt của PNG (vì <code>image/png</code> chỉ được dựng thành pixel, không phải markup chạy script). Lỗ hổng nằm ở chỗ khác: raster hóa không phải làm sạch trừ khi bản <code>.svg</code> gốc bị xóa hẳn, vì đòn tấn công là nạn nhân mở THẲNG URL <code>.svg</code> còn lưu trên media origin của bạn. (Bản thân việc phân tích SVG phía máy chủ cũng mang theo rủi ro riêng, được hỏi ở câu 18.) Kho này chọn phương án không có đường vòng: từ chối SVG ở hai cổng độc lập.',
           ),
         }),
 
@@ -697,8 +697,8 @@ export default {
               'Raster hoá lúc upload rồi chỉ lưu bản PNG, sau đó vector hoá lại khi cần — cách này giữ được tính co giãn mà khách hàng yêu cầu mà không bao giờ lưu markup, và đó là tổ hợp duy nhất không có đường vòng',
             ),
             B(
-              'Sanitise with DOMPurify on write (and again on read if you ever inline it), serve from a cookie-less origin under <code>Content-Security-Policy: default-src &quot;none&quot;</code>, and keep the sanitiser current — the sanitiser is the primary control and the origin plus CSP is defence in depth, never the other way round',
-              'Làm sạch bằng DOMPurify lúc GHI (và lúc ĐỌC nữa nếu có khi nào bạn nhúng thẳng vào trang), phục vụ từ một origin không có cookie kèm <code>Content-Security-Policy: default-src &quot;none&quot;</code>, và giữ cho bộ làm sạch luôn mới — bộ làm sạch là chốt chặn CHÍNH còn origin cùng CSP là phòng thủ theo lớp, không bao giờ ngược lại',
+              "Sanitize with DOMPurify on write (and on read if inlined), keep it updated, and serve from a cookie-less origin with <code>Content-Security-Policy: default-src 'none'</code> — sanitizer primary, origin/CSP as defense in depth",
+              "Làm sạch bằng DOMPurify lúc ghi (và lúc đọc nếu nhúng inline), cập nhật thư viện thường xuyên, và phục vụ từ origin không cookie kèm <code>Content-Security-Policy: default-src 'none'</code> — làm sạch là chính, origin/CSP là lớp phụ",
             ),
             B(
               'Keep the <code>DANGEROUS_MIME</code> entry but drop <code>DANGEROUS_EXT</code>, so a correctly-declared <code>image/svg+xml</code> is refused while a file the client mislabels still gets through and can be rasterised safely on the server',
@@ -714,73 +714,77 @@ export default {
 
         mcq({
           prompt: B(
-            'The repo\'s guard skips the per-bucket family check when the MIME is empty or <code>application/octet-stream</code>:' + code(
+            'The repo\'s upload guard checks a blocklist first, then skips the per-bucket family check when the MIME is empty or <code>application/octet-stream</code>:' + code(
+              'if (DANGEROUS_MIME.has(mime) || DANGEROUS_EXT.has(ext)) throw new UploadError(…)\n' +
               "const unknownMime = mime === '' || mime === 'application/octet-stream'\n" +
               'if (!unknownMime) {\n' +
               "  const family = bucket.split('/')[0]\n" +
               "  if (family === 'images' && !mime.startsWith('image/')) throw new UploadError(…)\n" +
-              '}',
-            ) + 'Does that hole let an SVG through, and why is the tension resolved this way?',
-            'Chốt chặn của kho này bỏ qua phép kiểm họ-theo-bucket khi MIME rỗng hoặc là <code>application/octet-stream</code>:' + code(
+              '}\n' +
+              '// Later: stored Content-Type is derived from ext, never from mime',
+            ) + 'Why is the family check skipped here, and what stops a declared <code>.svg</code> upload or active HTML response from slipping through?',
+            'Chốt chặn upload của kho này kiểm danh sách cấm trước, rồi bỏ qua phép kiểm họ-theo-bucket khi MIME rỗng hoặc là <code>application/octet-stream</code>:' + code(
+              'if (DANGEROUS_MIME.has(mime) || DANGEROUS_EXT.has(ext)) throw new UploadError(…)\n' +
               "const unknownMime = mime === '' || mime === 'application/octet-stream'\n" +
               'if (!unknownMime) {\n' +
               "  const family = bucket.split('/')[0]\n" +
               "  if (family === 'images' && !mime.startsWith('image/')) throw new UploadError(…)\n" +
-              '}',
-            ) + 'Cái lỗ đó có cho SVG lọt không, và vì sao mâu thuẫn lại được giải quyết theo cách này?',
+              '}\n' +
+              '// Về sau: Content-Type lưu lại được suy từ ext, không lấy từ mime',
+            ) + 'Vì sao phép kiểm họ được bỏ qua ở đây, và điều gì vẫn chặn một file khai <code>.svg</code> hoặc ngăn file bị phục vụ như HTML?',
           ),
           options: [
             B(
-              'Yes, and it is a known accepted risk — the team decided a rejected mobile upload is worse than an occasional stored SVG, and compensates with a strict CSP on the media origin',
-              'Có, và đó là một rủi ro được chấp nhận có ý thức — nhóm quyết rằng từ chối nhầm một lượt upload từ điện thoại còn tệ hơn thỉnh thoảng lưu một file SVG, và bù lại bằng một CSP nghiêm ngặt trên media origin',
+              'It skips the family check for convenience and accepts the risk of storing <code>.svg</code> uploads from mobile clients, relying solely on a strict CDN Content-Security-Policy to neutralize them',
+              'Nó bỏ qua phép kiểm họ vì tiện dụng và chấp nhận rủi ro lưu nhầm file <code>.svg</code> từ thiết bị di động, chỉ dựa vào một Content-Security-Policy chặt trên CDN để vô hiệu hóa chúng',
             ),
             B(
-              'Yes, but only for buckets outside <code>images/</code>; the images family is checked separately by Sharp, which rejects any input it identifies as SVG',
-              'Có, nhưng chỉ với những bucket ngoài <code>images/</code>; họ images được kiểm riêng bởi Sharp, thứ từ chối mọi đầu vào mà nó nhận ra là SVG',
+              'It skips the family check only for non-image buckets; <code>images/</code> is safe because Sharp rejects any SVG input automatically during processing',
+              'Chỉ các bucket ngoài <code>images/</code> mới bỏ qua phép kiểm họ; còn họ ảnh an toàn vì Sharp tự động từ chối mọi đầu vào SVG khi xử lý',
             ),
             B(
-              'No, because <code>application/octet-stream</code> is itself in <code>DANGEROUS_MIME</code>, so the branch is unreachable in practice',
-              'Không, vì bản thân <code>application/octet-stream</code> nằm trong <code>DANGEROUS_MIME</code>, nên nhánh này thực tế không bao giờ chạy tới',
+              '<code>application/octet-stream</code> is itself in <code>DANGEROUS_MIME</code>, so the unknown-MIME branch is unreachable and only empty MIME strings reach it',
+              'Bản thân <code>application/octet-stream</code> nằm trong <code>DANGEROUS_MIME</code>, nên nhánh này thực tế không chạy tới và chỉ chuỗi MIME rỗng mới qua được',
             ),
             B(
-              'No: the unconditional dangerous-MIME and dangerous-extension block runs BEFORE this code and is never skipped, so only the family check is relaxed — and the stored Content-Type is later derived from the extension, so an octet-stream upload can never be served as HTML',
-              'Không: khối chặn MIME-nguy-hiểm và phần-mở-rộng-nguy-hiểm chạy TRƯỚC đoạn này và không bao giờ bị bỏ qua, nên chỉ có phép kiểm họ được nới — và Content-Type lưu lại về sau được suy từ phần mở rộng, nên một file octet-stream không bao giờ được phục vụ dưới dạng HTML',
+              'Mobile clients like iOS Safari send <code>octet-stream</code> for real photos; <code>DANGEROUS_MIME</code>/<code>EXT</code> still block <code>.svg</code> first, and deriving <code>Content-Type</code> from <code>ext</code> prevents serving HTML',
+              'Client di động như iOS Safari hay gửi <code>octet-stream</code> cho ảnh thật; <code>DANGEROUS_MIME</code>/<code>EXT</code> vẫn chặn <code>.svg</code> trước, và suy <code>Content-Type</code> từ <code>ext</code> ngăn phục vụ dưới dạng HTML',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Three separate decisions make this safe. The dangerous list is unconditional, so <code>image/svg+xml</code> and <code>*.svg</code> die regardless of what else the client claimed. Only the softer "does the MIME match the bucket family" check is skipped, because mobile Safari genuinely sends <code>application/octet-stream</code> for real photos and rejecting those would break the product. And the stored Content-Type comes from the extension rather than the client\'s claim, so the file can never be served back as active content.',
-            'Ba quyết định riêng biệt làm cho chỗ này an toàn. Danh sách nguy hiểm là vô điều kiện, nên <code>image/svg+xml</code> và <code>*.svg</code> chết bất kể client khai gì thêm. Chỉ phép kiểm mềm hơn "MIME có khớp họ của bucket không" mới bị bỏ qua, vì Safari trên điện thoại thật sự gửi <code>application/octet-stream</code> cho ảnh thật và từ chối chúng là làm hỏng sản phẩm. Còn Content-Type được lưu thì lấy từ phần mở rộng chứ không lấy từ lời khai của client, nên file không bao giờ được trả về dưới dạng nội dung chạy được.',
+            'Three separate decisions make this work. The blocklist is unconditional, so <code>image/svg+xml</code> and <code>*.svg</code> are rejected before the family check runs. Only the softer "does the MIME match the bucket family" check is skipped, because mobile Safari genuinely sends <code>application/octet-stream</code> (or an empty MIME) for real photos and rejecting those would break uploads. Finally, the stored <code>Content-Type</code> is derived from the extension rather than the client\'s MIME header, so an <code>octet-stream</code> upload cannot be served as HTML or SVG. Note that this guard only inspects metadata — SVG bytes disguised as <code>logo.png</code> with <code>octet-stream</code> (as in Q2) still need byte-sniffing such as <code>sharp(buf).metadata()</code> to be caught at upload.',
+            'Ba quyết định riêng biệt phối hợp với nhau ở đây. Danh sách cấm chạy vô điều kiện, nên <code>image/svg+xml</code> và <code>*.svg</code> bị chặn trước khi tới phép kiểm họ. Chỉ phép kiểm mềm "MIME có khớp họ bucket không" mới được bỏ qua, vì Safari trên di động thật sự gửi <code>application/octet-stream</code> (hoặc MIME rỗng) cho ảnh hợp lệ và chặn nó sẽ làm hỏng trải nghiệm upload. Cuối cùng, <code>Content-Type</code> lưu lại được suy từ phần mở rộng chứ không tin header MIME của client, nên file <code>octet-stream</code> không bị phục vụ thành HTML hay SVG. Lưu ý chốt chặn này chỉ đọc metadata — byte SVG đội lốt <code>logo.png</code> kèm <code>octet-stream</code> (như ở câu 2) vẫn cần kiểm tra byte thật như <code>sharp(buf).metadata()</code> để phát hiện.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A team decides to accept SVG after all, and rasterise it server-side rather than storing the vector. Which risk does that decision INTRODUCE rather than remove?',
-            'Một nhóm rốt cuộc quyết định vẫn nhận SVG, và raster hoá phía máy chủ thay vì lưu bản vector. Quyết định ấy THÊM VÀO rủi ro nào, chứ không phải gỡ bỏ?',
+            'A team decides to accept SVG after all, and rasterize it server-side rather than storing the vector. Which security risk does that decision INTRODUCE rather than remove?',
+            'Một nhóm rốt cuộc quyết định vẫn nhận SVG, và raster hóa phía máy chủ thay vì lưu bản vector. Quyết định ấy THÊM VÀO rủi ro bảo mật nào, chứ không phải gỡ bỏ?',
           ),
           options: [
             B(
-              'Stored XSS on the media origin, because the rasterised PNG inherits the SVG\'s Content-Type',
-              'Stored XSS trên media origin, vì bản PNG raster hoá thừa hưởng Content-Type của SVG',
+              'Stored XSS on the media origin, because Sharp copies the SVG\'s <code>image/svg+xml</code> Content-Type onto the rasterized PNG output',
+              'Stored XSS trên media origin, vì Sharp sao chép nguyên Content-Type <code>image/svg+xml</code> của file gốc sang bản PNG sau khi raster hóa',
             ),
             B(
-              'Loss of scalability, since a rasterised icon no longer scales — which is real, but is a product problem rather than a security one',
-              'Mất tính co giãn, vì một icon đã raster hoá thì không phóng to được nữa — điều này có thật, nhưng là vấn đề sản phẩm chứ không phải bảo mật',
+              'Loss of scalability, since a rasterized icon no longer scales — which is real, but is a product problem rather than a security one',
+              'Mất tính co giãn, vì một icon đã raster hóa thì không phóng to được nữa — điều này có thật, nhưng là vấn đề sản phẩm chứ không phải bảo mật',
             ),
             B(
-              'A decompression bomb, because an SVG declaring <code>width=&quot;100000&quot;</code> will rasterise to 10 gigapixels and no pixel budget can see it in advance',
-              'Một quả bom giải nén, vì một SVG khai <code>width=&quot;100000&quot;</code> sẽ raster hoá thành 10 gigapixel và không ngân sách pixel nào nhìn thấy trước được',
-            ),            B(
-              'You now run librsvg, cairo and pango — C code with a CVE history — over attacker-controlled XML, which brings entity expansion, XXE and remote-reference SSRF onto your server\'s network position',
-              'Bạn giờ chạy librsvg, cairo và pango — mã C từng có lịch sử CVE — trên XML do kẻ tấn công điều khiển, kéo theo bung entity, XXE và SSRF qua tham chiếu từ xa ngay tại vị trí mạng của máy chủ bạn',
+              'A decompression bomb from an SVG declaring <code>width=&quot;100000&quot;</code>, because vector markup has no header dimensions so Sharp\'s pixel budget cannot catch it beforehand',
+              'Một quả bom giải nén từ SVG khai <code>width=&quot;100000&quot;</code>, vì markup vector không có kích thước trong header nên ngân sách pixel của Sharp không thể chặn trước được',
             ),
-
+            B(
+              'Server-side parsing of untrusted XML/SVG through librsvg and C layers (libxml2, cairo, pango), adding parser CVEs and CPU/memory DoS risk',
+              'Phân tích XML/SVG lạ phía máy chủ qua librsvg và các lớp C (libxml2, cairo, pango), thêm nguy cơ lỗ hổng CVE và cạn kiệt CPU/bộ nhớ',
+            ),
           ],
           correct: 3,
           explanation: EX(
-            'Rejecting the file means the XML is never parsed. Rasterising means it is, by a stack of C libraries, on your server, with your network access and your environment variables — which on this deployment include database credentials and R2 keys. A <code>&lt;!ENTITY&gt;</code> chain expands 1 KB into gigabytes; <code>&lt;image xlink:href="http://internal-service/"&gt;</code> is SSRF if the rasteriser fetches it. Modern librsvg blocks the worst of these by default, and "by default" is a thing you verify in your own build rather than assume. Option C is wrong on the last clause: an SVG\'s declared width IS in the header, so a pixel budget sees it exactly as it sees a PNG\'s.',
-            'Từ chối file nghĩa là XML không bao giờ được phân tích. Raster hoá nghĩa là nó ĐƯỢC phân tích, bởi một chồng thư viện C, trên máy chủ của bạn, với quyền truy cập mạng và biến môi trường của bạn — mà trên bản triển khai này thì bao gồm cả thông tin đăng nhập cơ sở dữ liệu lẫn khoá R2. Một chuỗi <code>&lt;!ENTITY&gt;</code> bung 1 KB thành hàng gigabyte; <code>&lt;image xlink:href="http://internal-service/"&gt;</code> là SSRF nếu bộ raster hoá đi tải nó. librsvg hiện đại chặn phần tệ nhất theo mặc định, và "theo mặc định" là thứ phải KIỂM trên chính bản dựng của mình chứ không phải mặc nhiên tin. Lựa chọn C sai ở vế cuối: chiều rộng khai trong SVG NẰM trong header, nên ngân sách pixel nhìn thấy nó y như nhìn thấy của một file PNG.',
+            'Rejecting SVG means untrusted XML is never parsed on your server. Rasterizing runs attacker-controlled XML/SVG through <code>librsvg</code> (written in Rust) and underlying native C libraries (<code>libxml2</code>, <code>cairo</code>, <code>pango</code>) inside your backend process — which holds your credentials and environment. Modern <code>librsvg</code> blocks network fetches (preventing remote-reference SSRF) and restricts external entities by default, but parsing untrusted SVG still widens your server attack surface to native C parser/renderer CVEs and CPU/memory exhaustion (DoS via pathological filters or deeply nested <code>&lt;use&gt;</code> elements). Option C is wrong on the last clause: an SVG\'s declared dimensions ARE read in the header, so <code>limitInputPixels</code> catches them.',
+            'Từ chối SVG nghĩa là XML lạ không bao giờ được phân tích trên máy chủ. Raster hóa thì đẩy XML/SVG do kẻ tấn công kiểm soát qua <code>librsvg</code> (viết bằng Rust) cùng các thư viện C bên dưới (<code>libxml2</code>, <code>cairo</code>, <code>pango</code>) ngay trong tiến trình backend đang giữ thông tin đăng nhập và biến môi trường của bạn. <code>librsvg</code> hiện đại chặn tải qua mạng (ngăn SSRF từ xa) và hạn chế entity ngoài theo mặc định, nhưng việc phân tích SVG lạ vẫn mở rộng bề mặt tấn công cho các lỗ hổng CVE ở tầng C và tấn công cạn kiệt CPU/bộ nhớ (DoS qua bộ lọc nặng hoặc thẻ <code>&lt;use&gt;</code> lồng sâu). Lựa chọn C sai ở vế cuối: kích thước khai trong SVG ĐƯỢC đọc ở header nên <code>limitInputPixels</code> vẫn chặn được.',
           ),
         }),
 
@@ -810,8 +814,8 @@ export default {
               'Cả hai đều giữ đủ 48 frame nhưng ghi chúng thành một trang đã ghép chồng, nên <code>pages</code> báo 1 trong khi về mặt kỹ thuật hình động vẫn còn trong file',
             ),
             B(
-              'Both wrote frame 1 only and produced byte-identical output, because the option belongs to the CONSTRUCTOR — passing it to the encoder is accepted without complaint and does nothing, which makes the "fix" indistinguishable from the bug',
-              'Cả hai đều chỉ ghi frame 1 và cho ra kết quả giống hệt nhau từng byte, vì option đó thuộc về CONSTRUCTOR — truyền nó cho encoder thì được nhận không một lời phàn nàn và chẳng làm gì, khiến "bản vá" trông không khác gì con bug',
+              'Both wrote only frame 1 (byte-identical): <code>animated: true</code> belongs on the constructor, so passing it to <code>webp()</code> is silently ignored',
+              'Cả hai đều chỉ ghi frame 1 (giống hệt từng byte): <code>animated: true</code> thuộc về constructor, nên truyền vào <code>webp()</code> bị bỏ qua trong im lặng',
             ),
 
           ],
@@ -845,12 +849,12 @@ export default {
               'Phép đo này không có giá trị vì nguồn tình cờ có nhịp gần như đều, mà "đều" đúng là thứ giá trị mặc định sẽ tạo ra — hai bên ở đây không phân biệt được',
             ),
             B(
-              'On this version the textbook is out of date: both <code>loop</code> and per-frame <code>delay</code> survive the re-encode untouched. Passing them explicitly is still harmless, but it is no longer the thing that keeps the timing correct',
-              'Trên phiên bản này thì giáo trình đã lỗi thời: cả <code>loop</code> lẫn <code>delay</code> từng frame đều sống sót qua lượt encode lại mà không suy suyển. Truyền tay vẫn vô hại, nhưng nó không còn là thứ giữ cho nhịp chạy đúng',
+              'On this Sharp version the lesson is outdated: <code>loop</code> and per-frame <code>delay</code> survive automatically, so passing them is harmless but no longer required',
+              'Trên bản Sharp này giáo trình đã cũ: cả <code>loop</code> lẫn <code>delay</code> từng frame đều tự được giữ nguyên, nên truyền tay vẫn vô hại nhưng không còn bắt buộc',
             ),
             B(
-              'Sharp preserved them only because the output format is also WebP; converting to animated GIF or AVIF would reset both fields to their defaults',
-              'Sharp giữ được chúng chỉ vì format đầu ra cũng là WebP; chuyển sang GIF động hay AVIF sẽ đặt lại cả hai trường về giá trị mặc định',
+              'Sharp preserved them only because the output format is WebP; converting to animated GIF or AVIF would reset both fields to their defaults',
+              'Sharp giữ được chúng chỉ vì format đầu ra là WebP; chuyển sang GIF động hay AVIF sẽ đặt lại cả hai trường về giá trị mặc định',
             ),
             B(
               'The fields were preserved because <code>{ animated: true }</code> implies <code>withMetadata()</code>, so the whole metadata block including EXIF and ICC came across as well',
@@ -883,8 +887,8 @@ export default {
           ),
           options: [
             B(
-              'Going 80 → 95 costs 2× the bytes; the interval where each extra point of quality is cheap ends around 80–85, and above it the curve turns steeply upward for differences that are hard to see on a phone',
-              'Đi từ 80 lên 95 tốn gấp 2 lần số byte; khoảng mà mỗi điểm quality tăng thêm còn rẻ kết thúc quanh 80–85, và trên đó đường cong dựng đứng lên để đổi lấy khác biệt khó thấy trên màn hình điện thoại',
+              'Going 80 → 95 doubles file size; cheap quality gains taper off around 80–85, above which bytes surge for barely visible differences',
+              'Tăng từ 80 lên 95 làm file nặng gấp đôi; vùng tăng chất lượng giá rẻ dừng quanh 80–85, trên đó dung lượng vọt mạnh mà mắt khó phân biệt',
             ),
             B(
               'q=95 is defensible because the jump from 95 to 100 is far larger than the jump from 80 to 95, so 95 is the last point before the real cliff',
@@ -908,14 +912,14 @@ export default {
 
         mcq({
           prompt: B(
-            'The same 1200-px-wide output encoded as JPEG four ways on this machine:' + code(
-              'jpeg q=80  (default encoder)   74,164 B\n' +
+            'The same 1200-px-wide output encoded four ways on this machine:' + code(
+              'jpeg q=80  (default)           74,164 B\n' +
               'jpeg q=80  mozjpeg: true       63,613 B\n' +
               'jpeg q=85  mozjpeg: true       74,166 B\n' +
               'webp q=80  effort: 4           49,246 B',
             ) + 'What do the first three rows argue for, and what does the fourth add?',
-            'Cùng một bản ra rộng 1200 px được encode thành JPEG theo bốn cách trên máy này:' + code(
-              'jpeg q=80  (encoder mặc định)  74.164 B\n' +
+            'Cùng một bản ra rộng 1200 px được encode theo bốn cách trên máy này:' + code(
+              'jpeg q=80  (mặc định)          74.164 B\n' +
               'jpeg q=80  mozjpeg: true       63.613 B\n' +
               'jpeg q=85  mozjpeg: true       74.166 B\n' +
               'webp q=80  effort: 4           49.246 B',
@@ -923,12 +927,12 @@ export default {
           ),
           options: [
             B(
-              '<code>mozjpeg: true</code> is a different encoder for the same format: measured 14% smaller at identical quality, and row three shows what that buys — you can spend the saving on quality instead and land back at the original size with a better picture. Row four is the separate, larger decision: the format itself is worth more than any tuning inside it',
-              '<code>mozjpeg: true</code> là một encoder KHÁC cho cùng một format: đo được nhỏ hơn 14% ở cùng quality, và dòng ba cho thấy phần tiết kiệm ấy mua được gì — bạn tiêu nó vào chất lượng và quay lại đúng kích thước ban đầu với một tấm ảnh đẹp hơn. Dòng bốn là quyết định riêng và lớn hơn: bản thân FORMAT đáng giá hơn mọi phép tinh chỉnh bên trong nó',
+              '<code>mozjpeg: true</code> enables mozjpeg\'s compression defaults (trellis, deringing, scan optimization, table 3), cutting 14% at q=80 — room to shrink files or try q=85; WebP saves more than JPEG tuning',
+              '<code>mozjpeg: true</code> bật bộ tối ưu JPEG của mozjpeg (trellis, deringing, tối ưu scan, bảng 3), giảm 14% ở q=80 để nhỏ hơn hoặc nâng lên q=85; dòng bốn cho thấy đổi sang WebP tiết kiệm hơn hẳn',
             ),
             B(
-              '<code>mozjpeg: true</code> is a quality preset, not an encoder — rows two and three are the same encoder at two quality points, and the 14% gap is simply the quality curve between 80 and 85 read backwards',
-              '<code>mozjpeg: true</code> là một preset chất lượng chứ không phải một encoder — dòng hai và dòng ba là cùng một encoder ở hai mức quality, và khoảng cách 14% chỉ là đường cong quality giữa 80 và 85 đọc ngược lại',
+              '<code>mozjpeg: true</code> simply subtracts 5 from the requested quality behind the scenes, so row two equals default q=75 and row three matches row one only because 85 − 5 = 80',
+              '<code>mozjpeg: true</code> thực chất chỉ trừ ngầm 5 điểm quality bên dưới, nên dòng hai giống JPEG mặc định ở q=75 còn dòng ba trùng dòng một chỉ vì 85 − 5 = 80',
             ),
             B(
               'Rows one and two differ because mozjpeg writes progressive JPEG by default, so the saving is a container-layout effect and disappears once both are written baseline',
@@ -941,8 +945,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'mozjpeg is Mozilla\'s JPEG encoder wired in behind one boolean; it produces a file any JPEG decoder reads, and the course puts the saving at 5–10% while this measurement came out at 14.2% — a reminder that published ratios are content-dependent in both directions. Row three is the reframing worth remembering: 63,613 B at q80 and 74,166 B at q85 means the option can be spent as bytes OR as quality. Option D misreads the two-byte coincidence: a lossy encoder is deterministic, so re-running row one gives 74,164 B every time — row three is not noise, it is a different quality setting that happens to land two bytes away.',
-            'mozjpeg là bộ encode JPEG của Mozilla được đấu vào sau đúng một giá trị boolean; nó cho ra một file mà mọi bộ giải mã JPEG đều đọc được, và giáo trình đặt phần tiết kiệm ở mức 5–10% trong khi phép đo này ra 14,2% — một lời nhắc rằng tỉ lệ được công bố phụ thuộc nội dung theo cả hai chiều. Dòng ba là cách nhìn lại đáng nhớ: 63.613 B ở q80 và 74.166 B ở q85 nghĩa là tuỳ chọn ấy tiêu được thành BYTE HOẶC thành CHẤT LƯỢNG. Lựa chọn D đọc sai sự trùng hợp hai byte: một encoder có mất dữ liệu là tất định, nên chạy lại dòng một lần nào cũng ra 74.164 B — dòng ba không phải nhiễu, nó là một mức quality khác mà tình cờ rơi cách đó hai byte.',
+            'Prebuilt Sharp binaries already link against the mozjpeg library for JPEG; passing <code>mozjpeg: true</code> does not swap to a separate binary — it turns on mozjpeg\'s stronger compression defaults (<code>trellisQuantisation</code>, <code>overshootDeringing</code>, <code>optimiseScans</code>, and <code>quantisationTable: 3</code>). Here that shrank the q=80 file by 14.2% (63,613 B vs 74,164 B), giving you room to either keep smaller files or raise the quality setting to q=85 within the original byte budget (74,166 B). Because changing the quantization table changes what a nominal <code>q</code> number means visually, verify perceptual quality (visually or with SSIM) on your own images rather than assuming identical quality from the number alone. Row four makes the bigger point: switching format to WebP saves far more than any JPEG tuning. Option D misreads the two-byte coincidence: JPEG encoding is deterministic, so re-running row one gives 74,164 B every time.',
+            'Bản Sharp dựng sẵn vốn đã liên kết với thư viện mozjpeg cho JPEG; bật <code>mozjpeg: true</code> không đổi sang một bộ mã hóa khác mà kích hoạt bộ tùy chọn nén mạnh hơn của mozjpeg (<code>trellisQuantisation</code>, <code>overshootDeringing</code>, <code>optimiseScans</code> và <code>quantisationTable: 3</code>). Trên ảnh này nó giảm file q=80 đi 14,2% (63.613 B so với 74.164 B), tạo dư địa để giữ file nhỏ hơn hoặc nâng mức quality lên q=85 trong cùng ngân sách byte cũ (74.166 B). Vì đổi bảng lượng tử làm thay đổi ý nghĩa thị giác của cùng một con số <code>q</code>, hãy kiểm chất lượng bằng mắt hoặc bằng SSIM trên chính kho ảnh của mình thay vì suy ra chỉ từ số <code>q</code>. Dòng bốn nêu bài học lớn hơn: đổi sang WebP tiết kiệm nhiều hơn mọi tinh chỉnh trong JPEG. Lựa chọn D hiểu nhầm sự trùng hợp hai byte: encode JPEG là tất định, chạy lại dòng một lần nào cũng ra đúng 74.164 B.',
           ),
         }),
 
@@ -970,7 +974,7 @@ export default {
             B('Row A — <code>exec</code> does not use a shell on Linux, only on Windows', 'Dòng A — <code>exec</code> không dùng shell trên Linux, chỉ dùng trên Windows'),
             B('Row B — <code>execFile</code> streams rather than buffering, which is why it is the recommended default', 'Dòng B — <code>execFile</code> chảy dòng chứ không gom, đó là lý do nó là mặc định được khuyến nghị'),
             B('Row C — <code>spawn</code> takes a single string, exactly like <code>exec</code>', 'Dòng C — <code>spawn</code> nhận một chuỗi duy nhất, y hệt <code>exec</code>'),
-            B('Row D — <code>shell: true</code> puts a shell back in, which is the entire point of the option and the reason it is the worst of both worlds', 'Dòng D — <code>shell: true</code> đặt shell trở lại, đó chính là mục đích của tuỳ chọn ấy và là lý do nó gộp cái dở của cả hai phía'),
+            B('Row D — <code>shell: true</code> puts a shell back in, which is the whole point of that option', 'Dòng D — <code>shell: true</code> bật lại shell, đúng mục đích tồn tại của tùy chọn này'),
           ],
           correct: 3,
           explanation: EX(
@@ -1000,12 +1004,12 @@ export default {
           ),
           options: [
             B(
-              'It exists because FFmpeg is a SYSTEM dependency rather than an npm one — present in the dev image and absent from a slim production image unless someone added it to the Dockerfile — and the result belongs in a loud startup probe, because as a per-upload check it only ever produces a warning nobody reads',
-              'Nó tồn tại vì FFmpeg là phụ thuộc của HỆ ĐIỀU HÀNH chứ không phải của npm — có trong ảnh dev và vắng trong một ảnh production tinh gọn trừ khi có ai đó thêm nó vào Dockerfile — và kết quả của nó thuộc về một lượt thăm dò lúc khởi động có ghi log to rõ, vì nếu chỉ kiểm theo từng lượt upload thì nó chỉ sinh ra một cảnh báo không ai đọc',
+              'FFmpeg is a system binary, not an npm package, so slim prod images often omit it — run this probe at startup and log loudly instead of failing quietly per upload',
+              'FFmpeg là nhị phân hệ thống chứ không thuộc npm nên ảnh production tinh gọn dễ thiếu — hãy chạy hàm này lúc khởi động và log rõ thay vì im lặng theo từng upload',
             ),
             B(
               'It exists to detect a version mismatch, since <code>-version</code> is the only flag whose output is stable across builds, and the result should gate which argv shape the service uses',
-              'Nó tồn tại để phát hiện lệch phiên bản, vì <code>-version</code> là cờ duy nhất có đầu ra ổn định giữa các bản dựng, và kết quả nên dùng để chọn dạng argv mà dịch vụ sẽ dùng',
+              'Nó tồn tại để phát hiện lệch phiên bản, vì <code>-version</code> là cờ duy nhất có đầu ra ổn định giữa các bản dựng, và kết quả dùng để chọn dạng argv phù hợp',
             ),
             B(
               'It exists as a health check for the container orchestrator, and the result should fail the readiness probe so a node without FFmpeg never receives traffic',
@@ -1062,8 +1066,8 @@ export default {
               'Rằng <code>execFileAsync</code> đã thoát các dấu nháy và chấm phẩy trước khi truyền tiếp, đó là việc mảng argv làm và là điều làm cho chúng an toàn',
             ),
             B(
-              'FFmpeg echoed the name back verbatim, semicolons and quotes included, and reported it as a missing FILE. There was no shell to parse it, so the metacharacters were just characters — and no <code>INJECTION_PROOF</code> was created',
-              'FFmpeg lặp lại nguyên văn cái tên, kèm cả dấu chấm phẩy lẫn dấu nháy, và báo nó là một FILE không tồn tại. Không có shell nào để phân tích nó, nên các ký tự đặc biệt chỉ là ký tự — và không có <code>INJECTION_PROOF</code> nào được tạo ra',
+              'Without a shell, FFmpeg treated the quotes and semicolons as a literal missing filename — no <code>INJECTION_PROOF</code> was created',
+              'Không có shell nên FFmpeg coi dấu nháy và chấm phẩy là tên file không tồn tại, và <code>INJECTION_PROOF</code> không hề được tạo',
             ),
           ],
           correct: 3,
@@ -1098,8 +1102,8 @@ export default {
               'Bom giải nén: hạn chế giao thức cũng hạn chế những demuxer mà FFmpeg sẽ nạp, và họ container độc hại đi qua đúng các demuxer lạ ấy',
             ),
             B(
-              'Server-side request forgery and local file disclosure: FFmpeg speaks <code>file:</code>, <code>http:</code>, <code>concat:</code> and dozens more, so an attacker-influenced input string could otherwise be pointed at <code>file:///etc/passwd</code> or at an internal service from your server\'s network position',
-              'Giả mạo yêu cầu phía máy chủ và lộ file cục bộ: FFmpeg nói được <code>file:</code>, <code>http:</code>, <code>concat:</code> và hàng chục giao thức khác, nên một chuỗi đầu vào chịu ảnh hưởng của kẻ tấn công có thể bị trỏ vào <code>file:///etc/passwd</code> hoặc vào một dịch vụ nội bộ ngay từ vị trí mạng của máy chủ bạn',
+              'SSRF and local file disclosure: FFmpeg supports <code>file:</code>, <code>http:</code>, <code>concat:</code>, and more, so an untrusted input URL could read <code>file:///etc/passwd</code> or hit internal services',
+              'SSRF và lộ file cục bộ: FFmpeg hỗ trợ <code>file:</code>, <code>http:</code>, <code>concat:</code> và nhiều giao thức khác, nên URL lạ có thể đọc <code>file:///etc/passwd</code> hoặc gọi dịch vụ nội bộ',
             ),
             B(
               'Expired presigned URLs: whitelisting <code>https</code> makes FFmpeg retry a 403 over TLS instead of failing immediately, which is what the <code>tls</code> entry is for',
@@ -1136,8 +1140,8 @@ export default {
               'Không sai gì cả — 2 đúng là mức nén mạnh nhất, chỉ là phần lợi so với 5 nhỏ tới mức không đáng đổi',
             ),
             B(
-              'The scale runs the other way: for MJPEG output <code>-q:v</code> is a quantiser where 2 is the BEST quality and 31 the worst, so "raising it to 2" is lowering it, and it makes the file four times larger',
-              'Thang chạy ngược lại: với đầu ra MJPEG thì <code>-q:v</code> là một hệ số lượng tử hoá mà 2 là chất lượng TỐT NHẤT còn 31 là tệ nhất, nên "đẩy lên 2" thực ra là hạ xuống, và nó làm file to gấp bốn lần',
+              'The MJPEG <code>-q:v</code> scale is inverted (2 is highest quality, 31 is lowest), so moving to 2 makes the thumbnail larger instead of smaller',
+              'Thang <code>-q:v</code> của MJPEG chạy ngược (2 là chất lượng cao nhất, 31 là thấp nhất), nên chuyển về 2 sẽ làm thumbnail to hơn chứ không nhỏ hơn',
             ),
             B(
               '<code>-q:v</code> only applies to video streams; for a single extracted frame the correct flag is <code>-qscale</code>, and the numbers above came from an ignored option',
@@ -1180,8 +1184,8 @@ export default {
               'Vì <code>-b:v</code> đã bị loại bỏ trong ffmpeg 8 và giờ in ra một cảnh báo làm bẩn đúng cái stderr mà bạn phải rút cạn',
             ),
             B(
-              'Because CRF pins the QUALITY and lets the bitrate float, so a static scene is cheap and a complex one gets the bits it needs — whereas a constant bitrate wastes bits on the static parts and starves the complex ones',
-              'Vì CRF ghim CHẤT LƯỢNG và để bitrate trôi, nên một cảnh tĩnh thì rẻ còn một cảnh phức tạp được cấp đủ bit — trong khi bitrate cố định thì phí bit ở đoạn tĩnh và bỏ đói đoạn phức tạp',
+              'CRF targets constant quality and lets bitrate vary by scene complexity, whereas constant bitrate wastes bits on still frames and starves motion',
+              'CRF giữ chất lượng ổn định và để bitrate đổi theo độ phức tạp cảnh, còn bitrate cố định thì lãng phí ở cảnh tĩnh và thiếu bit ở cảnh động',
             ),
             B(
               'Because CRF is the only mode that guarantees the output will be under a known size, which is what a storage budget needs',
@@ -1210,12 +1214,12 @@ export default {
           ),
           options: [
             B(
-              'Because a 360p frame has a ninth of the pixels of 1080p, so compression artifacts are physically smaller on screen and far less visible — spending crf 22 there buys detail the resolution has already thrown away',
-              'Vì một frame 360p chỉ có một phần chín số pixel của 1080p, nên vết nén nhỏ hơn về mặt vật lý trên màn hình và khó thấy hơn nhiều — tiêu crf 22 ở đó là mua lấy chi tiết mà chính độ phân giải đã vứt đi',
+              '360p is the low-bandwidth fallback (often in small players), so keeping bitrate low beats crisp detail, while 1080p serves fast links and large screens',
+              '360p là mức dự phòng mạng yếu (thường mở khung nhỏ) nên ưu tiên bitrate thấp hơn độ nét, còn 1080p dành cho mạng nhanh và màn hình lớn',
             ),
             B(
-              'Because the 360p rung is served to mobile clients, where bandwidth is the binding constraint, and the CRF gradient is the only place to express that preference',
-              'Vì bậc 360p được phục vụ cho client di động, nơi băng thông là ràng buộc quyết định, và độ dốc CRF là chỗ duy nhất để nói lên ưu tiên ấy',
+              'Because CRF scales inversely with pixel count: 360p has fewer pixels, so libx264 needs a higher CRF number just to reach the same target bitrate as 1080p',
+              'Vì CRF tỉ lệ nghịch với số pixel trong khung hình: 360p ít pixel hơn nhiều, nên libx264 cần số CRF cao hơn mới đẩy được bitrate lên ngang mức 1080p',
             ),
             B(
               'Because libx264 interprets CRF relative to the frame size, so crf 26 at 360p and crf 22 at 1080p ask the encoder for the same absolute quality',
@@ -1228,8 +1232,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'CRF is a perceptual target, and perception depends on how large an artifact is on the retina. The same blocking that is obvious across a 1080p frame is a few pixels across at 360p and vanishes. Option C sounds plausible and is false — CRF is not normalised by resolution; the gradient is a human decision, not an encoder behaviour. Option D is false too: HLS has no such requirement, though 1.5–2× spacing between rungs is a common authoring guideline for a different reason (so the adaptation algorithm has a meaningful step to take).',
-            'CRF là một mục tiêu cảm nhận, và cảm nhận phụ thuộc vào việc một vết nén to bao nhiêu trên võng mạc. Cùng một vết vỡ khối rõ mồn một trên khung 1080p thì ở 360p chỉ rộng vài pixel và biến mất. Lựa chọn C nghe hợp lý và sai — CRF KHÔNG được chuẩn hoá theo độ phân giải; độ dốc kia là một quyết định của con người, không phải hành vi của encoder. Lựa chọn D cũng sai: HLS không có yêu cầu đó, dù khoảng cách 1,5–2 lần giữa các bậc là một hướng dẫn soạn thảo phổ biến vì một lý do khác (để thuật toán thích ứng có một bước nhảy đủ nghĩa).',
+            'Higher CRF means stronger compression and lower bitrate. Upscaling 360p to a big screen actually magnifies compression artifacts rather than shrinking them, so the reason 360p gets CRF 26 is its role in the ABR ladder: it is the low-bandwidth fallback (often viewed in smaller viewports) where keeping bitrate low to avoid rebuffering matters more than fine detail, while 1080p targets fast connections and large screens (production ladders also pair CRF with VBV <code>-maxrate</code>/<code>-bufsize</code> caps). Option B gets the CRF scale backwards (higher CRF lowers bitrate, not raises it). Option C is false — CRF is not normalized by resolution to equalize quality across rungs. Option D is false too: HLS has no hard 2× rejection rule, though 1.5–2× spacing between rungs is a common authoring guideline so ABR switching has meaningful steps.',
+            'Số CRF càng cao nghĩa là nén càng mạnh và bitrate càng thấp. Khi phóng 360p lên màn hình lớn thì vết nén thật ra còn TO hơn chứ không nhỏ đi, nên lý do bậc 360p nhận CRF 26 nằm ở vai trò của nó trong bậc thang ABR: đây là mức dự phòng cho mạng yếu (và thường xem trong khung nhỏ), nơi ưu tiên bitrate thấp để tránh đứng hình quan trọng hơn giữ chi tiết mịn, còn 1080p phục vụ kết nối nhanh và màn hình lớn (trong production còn kết hợp thêm trần VBV <code>-maxrate</code>/<code>-bufsize</code>). Lựa chọn B hiểu ngược chiều CRF (CRF cao làm GIẢM bitrate chứ không tăng). Lựa chọn C sai — CRF không tự chuẩn hóa theo độ phân giải. Lựa chọn D cũng sai: HLS không có luật cứng bắt cách nhau 2 lần, dù khoảng 1,5–2 lần là khuyến nghị soạn thảo phổ biến để thuật toán ABR chuyển bậc có ý nghĩa.',
           ),
         }),
 
@@ -1256,12 +1260,12 @@ export default {
           ),
           options: [
             B(
-              'Returning <code>null</code> rather than throwing, so a codec FFmpeg cannot handle costs the user a thumbnail and not their upload; and cleaning up in <code>finally</code> behind boolean flags, so every path — success, FFmpeg failure and timeout — unlinks, without <code>unlink</code> on a file that was never created throwing over the original error',
-              'Trả về <code>null</code> thay vì ném lỗi, để một codec mà FFmpeg không xử lý được chỉ làm người dùng mất cái thumbnail chứ không mất lượt upload; và dọn dẹp trong <code>finally</code> có cờ boolean canh, để MỌI nhánh — thành công, FFmpeg hỏng và quá hạn — đều xoá file, mà không để <code>unlink</code> trên một file chưa từng được tạo ném đè lên lỗi gốc',
+              'Returning <code>null</code> so a bad codec only drops the thumbnail instead of the upload; and unlinking temp files inside <code>finally</code> with guarded <code>try/catch</code> so every exit cleans up without overriding the result',
+              'Trả về <code>null</code> để lỗi codec chỉ mất thumbnail chứ không hỏng lượt upload; và dọn file tạm trong <code>finally</code> bọc <code>try/catch</code> để mọi nhánh đều xóa file mà không làm đè kết quả',
             ),
             B(
-              'Logging at <code>warn</code> rather than <code>error</code>, which keeps the alerting quiet for an expected failure; and swallowing the <code>unlink</code> errors, which guarantees the <code>finally</code> block itself can never change the return value',
-              'Ghi log ở mức <code>warn</code> thay vì <code>error</code>, giữ cho hệ cảnh báo im lặng với một kiểu hỏng vốn được dự liệu; và nuốt các lỗi của <code>unlink</code>, bảo đảm rằng chính khối <code>finally</code> không bao giờ đổi được giá trị trả về',
+              'Logging at <code>warn</code> specifically so alerts stay silent even if FFmpeg breaks for every upload; and relying on the OS to delete temp files whenever <code>catch</code> returns before <code>finally</code>',
+              'Ghi log mức <code>warn</code> cốt để tắt hẳn cảnh báo ngay cả khi FFmpeg hỏng ở mọi lượt upload; và nhờ hệ điều hành tự dọn file tạm mỗi khi nhánh <code>catch</code> kịp <code>return</code> trước khi vào <code>finally</code>',
             ),
             B(
               'Attaching the original filename to the log line, which is what makes the failure reproducible; and unlinking the INPUT before the output, so a full disk cannot block the cleanup of the larger of the two files',
@@ -1274,8 +1278,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Non-fatal is the right semantics for a cosmetic artefact, and the <code>finally</code> shape is what makes temp files an invariant rather than a habit. The two <code>try {} catch {}</code> wrappers inside it are load-bearing for a specific reason: an <code>unlink</code> that throws because the file was never written would replace the real error with a much less useful one. Option B describes true mechanics and draws the wrong conclusion from the first half — chapter 9 argues that a <code>warn</code> nobody counts is exactly where a 100%-broken primary path can live, so the log level is the part of this design that still needs a metric next to it.',
-            'Không-gây-chết là ngữ nghĩa đúng cho một hiện vật mang tính thẩm mỹ, và hình dạng của khối <code>finally</code> là thứ biến việc dọn file tạm thành một bất biến chứ không phải một thói quen. Hai lớp bọc <code>try {} catch {}</code> bên trong nó chịu lực vì một lý do cụ thể: một lệnh <code>unlink</code> ném lỗi vì file chưa từng được ghi sẽ thay thế lỗi thật bằng một lỗi vô dụng hơn nhiều. Lựa chọn B mô tả đúng cơ chế nhưng rút ra kết luận sai từ nửa đầu — chương 9 lập luận rằng một dòng <code>warn</code> không ai đếm chính là chỗ mà một nhánh chính hỏng 100% có thể sống lâu dài, nên mức log lại đúng là phần của thiết kế này còn thiếu một chỉ số bên cạnh.',
+            'Non-fatal is the right semantics for a cosmetic artifact, and the <code>finally</code> block makes temp-file cleanup an invariant across every exit path (success, failure, timeout, and even after <code>return null</code> in <code>catch</code>). The boolean flags skip paths that were never created, while the empty <code>try {} catch {}</code> wrappers are what prevent an <code>unlink</code> error from overriding the return value or masking an error. Option B is wrong on both counts: silencing all alerts on <code>warn</code> without a metric lets a 100%-broken FFmpeg binary go unnoticed (Chapter 9), and <code>finally</code> still runs even when <code>catch</code> executes <code>return null</code>.',
+            'Không-gây-chết là ngữ nghĩa đúng cho một hiện vật mang tính thẩm mỹ, còn khối <code>finally</code> biến việc dọn file tạm thành bất biến trên mọi nhánh thoát (thành công, hỏng, quá hạn, kể cả sau khi <code>catch</code> chạy <code>return null</code>). Các cờ boolean giúp bỏ qua đường dẫn chưa từng tạo, còn chính hai lớp bọc <code>try {} catch {}</code> rỗng mới bảo đảm lỗi <code>unlink</code> không ném đè lên giá trị trả về hay lỗi gốc. Lựa chọn B sai cả hai vế: tắt cảnh báo chỉ vì ghi mức <code>warn</code> mà không có chỉ số đếm sẽ bỏ lọt ca FFmpeg hỏng 100% (chương 9), và khối <code>finally</code> vẫn luôn chạy dù <code>catch</code> đã gọi <code>return null</code>.',
           ),
         }),
 

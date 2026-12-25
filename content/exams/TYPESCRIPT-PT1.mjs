@@ -187,7 +187,7 @@ export default {
           ),
           options: [
             B('<code>tsc --noEmit</code>, the command CI runs', '<code>tsc --noEmit</code>, lệnh mà CI chạy'),
-            B('<code>tsx</code> / <code>ts-node</code>, which run a <code>.ts</code> file directly', '<code>tsx</code> / <code>ts-node</code>, thứ chạy thẳng một file <code>.ts</code>'),
+            B('<code>tsx</code> / <code>node file.ts</code>, which run a <code>.ts</code> file directly', '<code>tsx</code> / <code>node file.ts</code>, thứ chạy thẳng một file <code>.ts</code>'),
             B('The editor language service — the same checker, running as you type', 'Language service của trình soạn thảo — cùng bộ kiểm đó, chạy ngay khi bạn gõ'),
             B('<code>esbuild</code> / <code>swc</code>, the bundlers that strip types at high speed', '<code>esbuild</code> / <code>swc</code>, những bộ đóng gói xoá kiểu với tốc độ rất cao'),
           ],
@@ -230,8 +230,8 @@ export default {
               'A: TS2339 (thuộc tính không tồn tại) · B: TS2345 (tham số không gán được) · C: TS2365 (không áp dụng được toán tử)',
             ),
             B(
-              'A: TS2551 with a "Did you mean &#39;email&#39;?" suggestion · B: TS2554 Expected 2 arguments, but got 1 · C: TS2322 Type &#39;string&#39; is not assignable to type &#39;number&#39;',
-              'A: TS2551 kèm gợi ý "Did you mean &#39;email&#39;?" · B: TS2554 Expected 2 arguments, but got 1 · C: TS2322 Type &#39;string&#39; is not assignable to type &#39;number&#39;',
+              'A: TS2551 (typo suggestion for email) · B: TS2554 (expected 2 args, got 1) · C: TS2322 (string not assignable to number)',
+              'A: TS2551 (gợi ý sửa thành email) · B: TS2554 (cần 2 đối số, nhận 1) · C: TS2322 (string không gán được cho number)',
             ),
             B(
               'A: TS2551 (did you mean) · B: TS7006 (parameter implicitly has an any type) · C: TS18048 (value is possibly undefined)',
@@ -276,8 +276,8 @@ export default {
               'TS7006 dưới strict, còn không strict thì vẫn lỗi — implicit any là quy tắc cú pháp chứ không phải một cờ',
             ),
             B(
-              'TS7006 "Parameter &#39;name&#39; implicitly has an &#39;any&#39; type" under strict; without strict it silently becomes <code>any</code> and all checking on it is off',
-              'TS7006 "Parameter &#39;name&#39; implicitly has an &#39;any&#39; type" dưới strict; không strict thì nó âm thầm thành <code>any</code> và mọi phép kiểm trên nó tắt hết',
+              'TS7006 (implicit <code>any</code>) under strict; without strict, <code>name</code> silently becomes <code>any</code> and skips type checks',
+              'TS7006 (ngầm kiểu <code>any</code>) dưới strict; tắt strict thì <code>name</code> âm thầm thành <code>any</code> và tắt kiểm kiểu',
             ),
           ],
           correct: 3,
@@ -371,8 +371,8 @@ export default {
           ),
           options: [
             B(
-              'TS18047 "&#39;s&#39; is possibly &#39;null&#39;" — add a guard such as <code>if (s === null) return &#39;&#39;;</code> before the indexing',
-              'TS18047 "&#39;s&#39; is possibly &#39;null&#39;" — thêm một chốt kiểu <code>if (s === null) return &#39;&#39;;</code> trước khi lấy phần tử',
+              'TS18047 (<code>s</code> is possibly <code>null</code>) — guard against <code>null</code> before indexing, e.g. <code>if (s === null) return "";</code>',
+              'TS18047 (<code>s</code> có thể là <code>null</code>) — kiểm <code>null</code> trước khi lấy phần tử, như <code>if (s === null) return "";</code>',
             ),
             B(
               'TS2322, because indexing a string returns <code>string | undefined</code> and the function promised a plain <code>string</code>',
@@ -421,8 +421,8 @@ export default {
               'Không dòng nào — <code>String</code> và <code>string</code> là hai tên gọi thay thế nhau, nên chỉ linter mới bắt chứ trình biên dịch thì không',
             ),
             B(
-              'Line 2 — TS2322 "Type &#39;String&#39; is not assignable to type &#39;string&#39;", with the hint that <code>string</code> is the primitive and <code>String</code> the wrapper object',
-              'Dòng 2 — TS2322 "Type &#39;String&#39; is not assignable to type &#39;string&#39;", kèm gợi ý rằng <code>string</code> là primitive còn <code>String</code> là object bao ngoài',
+              'Line 2 — TS2322: <code>String</code> is not assignable to <code>string</code>, with a note that <code>String</code> is a wrapper object, not a primitive',
+              'Dòng 2 — TS2322: <code>String</code> không gán được cho <code>string</code>, kèm gợi ý <code>String</code> là object bao ngoài chứ không phải primitive',
             ),
           ],
           correct: 3,
@@ -473,20 +473,20 @@ export default {
           ),
           options: [
             B(
-              'One, on line 2 only — destructuring is always allowed to ask for more names than the value has',
-              'Một lỗi, chỉ ở dòng 2 — phép rã luôn được phép xin nhiều tên hơn số phần tử của giá trị',
+              'One, on line 2 only — array destructuring can always bind extra variables to <code>undefined</code> without error',
+              'Một lỗi, chỉ ở dòng 2 — phép rã mảng luôn được phép gán thêm biến nhận <code>undefined</code> mà không báo lỗi',
             ),
             B(
               'One, on line 3 only — line 2 is fine because a tuple accepts any array whose elements all match',
               'Một lỗi, chỉ ở dòng 3 — dòng 2 không sao vì tuple nhận mọi mảng có phần tử khớp kiểu',
             ),
             B(
-              'Two: TS2322 on line 2 ("Source has 3 element(s) but target allows only 2") and TS2493 on line 3 (no element at index 2)',
-              'Hai lỗi: TS2322 ở dòng 2 ("Source has 3 element(s) but target allows only 2") và TS2493 ở dòng 3 (không có phần tử ở chỉ số 2)',
+              'Two: TS2322 on line 2 (3 elements assigned to a 2-tuple) and TS2493 on line 3 (no index 2)',
+              'Hai lỗi: TS2322 ở dòng 2 (gán 3 phần tử cho tuple 2 chỗ) và TS2493 ở dòng 3 (không có chỉ số 2)',
             ),
             B(
-              'None: a tuple type only constrains the element types, and the length is checked at runtime instead',
-              'Không lỗi nào: kiểu tuple chỉ ràng buộc kiểu phần tử, còn độ dài thì được kiểm lúc chạy',
+              'None: a tuple type only constrains element types at compile time, while length is checked at runtime',
+              'Không lỗi nào: kiểu tuple chỉ kiểm kiểu phần tử lúc biên dịch, còn độ dài chỉ được kiểm lúc chạy',
             ),
           ],
           correct: 2,
@@ -543,8 +543,8 @@ export default {
           ),
           options: [
             B(
-              'TS18046 "&#39;data&#39; is of type &#39;unknown&#39;" — the <code>typeof</code> check narrows it to <code>string</code>, and only inside that branch is the method available',
-              'TS18046 "&#39;data&#39; is of type &#39;unknown&#39;" — phép <code>typeof</code> thu hẹp nó về <code>string</code>, và chỉ trong nhánh đó phương thức mới dùng được',
+              'TS18046 (<code>data</code> has type <code>unknown</code>) — inside the <code>if</code> block, <code>typeof</code> narrows <code>data</code> to <code>string</code> so the call compiles',
+              'TS18046 (<code>data</code> mang kiểu <code>unknown</code>) — trong nhánh <code>if</code>, <code>typeof</code> thu hẹp <code>data</code> về <code>string</code> nên gọi được',
             ),
             B(
               'TS2339 "Property &#39;toUpperCase&#39; does not exist" — the <code>if</code> works because it re-declares <code>data</code> with a new type',
@@ -630,8 +630,8 @@ export default {
               'TS2554, vì lời gọi bỏ qua tham số tuỳ chọn vẫn phải truyền <code>undefined</code> một cách tường minh',
             ),
             B(
-              'TS18048 "&#39;title&#39; is possibly &#39;undefined&#39;" — inside the body its type is <code>string | undefined</code>',
-              'TS18048 "&#39;title&#39; is possibly &#39;undefined&#39;" — bên trong thân hàm kiểu của nó là <code>string | undefined</code>',
+              'TS18048 (<code>title</code> is possibly <code>undefined</code>), since its type inside the body is <code>string | undefined</code>',
+              'TS18048 (<code>title</code> có thể là <code>undefined</code>), vì trong thân hàm kiểu của nó là <code>string | undefined</code>',
             ),
             B(
               'TS7006, because an optional parameter with no default value is inferred as implicit <code>any</code>',
@@ -692,8 +692,8 @@ export default {
           ),
           options: [
             B(
-              'On the third argument: TS2345 "Argument of type &#39;string&#39; is not assignable to parameter of type &#39;number&#39;"',
-              'Ngay tham số thứ ba: TS2345 "Argument of type &#39;string&#39; is not assignable to parameter of type &#39;number&#39;"',
+              'On the third argument: TS2345 — <code>string</code> is not assignable to parameter type <code>number</code>',
+              'Ngay tham số thứ ba: TS2345 — <code>string</code> không gán được cho kiểu tham số <code>number</code>',
             ),
             B(
               'On the whole call: TS2554, because a rest parameter fixes the arity at whatever the first call used',
@@ -778,12 +778,12 @@ export default {
               'Không gì cả — chữ ký thứ ba cũng là chữ ký công khai, và <code>number</code> gán được cho <code>string | unknown[]</code> nhờ nới kiểu',
             ),
             B(
-              'TS2554 "Expected 1 arguments, but got 1" pointing at the implementation signature',
-              'TS2554 "Expected 1 arguments, but got 1" chỉ vào chữ ký cài đặt',
+              'TS2554 "Expected 1 arguments, but got 1" pointing directly at the implementation signature',
+              'TS2554 "Expected 1 arguments, but got 1" chỉ thẳng vào chữ ký cài đặt của hàm',
             ),
             B(
-              'TS2769 "No overload matches this call", then one indented block per overload: "Overload 1 of 2, &#39;(x: string): number&#39;, gave the following error." and the same for overload 2',
-              'TS2769 "No overload matches this call", rồi một khối thụt lề cho mỗi overload: "Overload 1 of 2, &#39;(x: string): number&#39;, gave the following error." và tương tự cho overload 2',
+              'TS2769 ("No overload matches this call"), with separate error blocks for Overload 1 of 2 and 2 of 2',
+              'TS2769 ("No overload matches this call"), kèm hai khối lỗi riêng cho Overload 1 of 2 và 2 of 2',
             ),
             B(
               'TS2345 naming only the implementation signature, because that is the one the compiler actually calls',
@@ -832,8 +832,8 @@ export default {
               'A: TS2683 · B: TS2684, nhưng chỉ khi bật thêm <code>strictBindCallApply</code> ngoài <code>strict</code>',
             ),
             B(
-              'A: TS2683 "&#39;this&#39; implicitly has type &#39;any&#39;…" · B: TS2684 "The &#39;this&#39; context of type &#39;void&#39; is not assignable to method&#39;s &#39;this&#39; of type &#39;Box&#39;"',
-              'A: TS2683 "&#39;this&#39; implicitly has type &#39;any&#39;…" · B: TS2684 "The &#39;this&#39; context of type &#39;void&#39; is not assignable to method&#39;s &#39;this&#39; of type &#39;Box&#39;"',
+              'A: TS2683 (<code>this</code> implicitly has type <code>any</code>) · B: TS2684 (<code>void</code> context not assignable to <code>Box</code>)',
+              'A: TS2683 (<code>this</code> ngầm mang kiểu <code>any</code>) · B: TS2684 (ngữ cảnh <code>void</code> không gán được cho <code>Box</code>)',
             ),
           ],
           correct: 3,
@@ -901,12 +901,12 @@ export default {
           ),
           options: [
             B(
-              'Three: A, B and C — a <code>readonly</code> property cannot even be set in the initialiser',
+              'Three: A, B and C — a <code>readonly</code> property cannot even be set in the initializer',
               'Ba lỗi: A, B và C — thuộc tính <code>readonly</code> đến cả lúc khởi tạo cũng không đặt được',
             ),
             B(
-              'Two: TS18048 on A ("&#39;n.summary&#39; is possibly &#39;undefined&#39;") and TS2540 on C ("Cannot assign to &#39;id&#39; because it is a read-only property")',
-              'Hai lỗi: TS18048 ở A ("&#39;n.summary&#39; is possibly &#39;undefined&#39;") và TS2540 ở C ("Cannot assign to &#39;id&#39; because it is a read-only property")',
+              'Two: TS18048 on A (<code>n.summary</code> is possibly <code>undefined</code>) and TS2540 on C (cannot assign to read-only <code>id</code>)',
+              'Hai lỗi: TS18048 ở A (<code>n.summary</code> có thể <code>undefined</code>) và TS2540 ở C (không gán được cho <code>id</code> chỉ đọc)',
             ),
             B(
               'One, on C only — an optional property is simply absent, so reading <code>.length</code> off it is allowed',
@@ -943,8 +943,8 @@ export default {
               'TS2300 "Duplicate identifier" — interface này âm thầm hợp nhất với khai báo <code>ID</code> có sẵn',
             ),
             B(
-              'A syntax error: TS1005 "&#39;{&#39; expected" — an interface body is braces, and only <code>type</code> can name a union',
-              'Lỗi cú pháp: TS1005 "&#39;{&#39; expected" — thân interface là cặp ngoặc nhọn, và chỉ <code>type</code> mới đặt tên được cho union',
+              'Syntax error TS1005 (<code>{</code> expected): an interface needs braces; only <code>type</code> can name a union',
+              'Lỗi cú pháp TS1005 (thiếu <code>{</code>): interface cần ngoặc nhọn, chỉ <code>type</code> đặt được tên union',
             ),
             B(
               'It compiles but <code>ID</code> resolves to <code>unknown</code>, because an interface has no way to represent a union',
@@ -975,16 +975,16 @@ export default {
               'Không lỗi gì — <code>extends</code> cho phép con thu hẹp thuộc tính của cha về bất kỳ kiểu nào nó thích',
             ),
             B(
-              'TS2320 at the first place a <code>B</code> is constructed, which is the same behaviour the intersection gives',
-              'TS2320 tại chỗ đầu tiên có ai đó tạo ra một <code>B</code>, tức hành vi giống hệt phép giao',
+              'TS2320 at the first place a <code>B</code> is constructed, which is the same behavior an intersection gives',
+              'TS2320 ở chỗ đầu tiên có ai đó dựng một giá trị kiểu <code>B</code>, hành vi giống hệt khi dùng phép giao',
             ),
             B(
               'TS2322 at the declaration, saying that <code>id</code> resolves to <code>never</code> and can therefore never be filled',
-              'TS2322 ngay tại khai báo, nói rằng <code>id</code> ra <code>never</code> nên không bao giờ điền được',
+              'TS2322 ngay tại khai báo, báo rằng thuộc tính <code>id</code> thành <code>never</code> nên không bao giờ gán được',
             ),
             B(
-              'TS2430 on the declaration line — "Interface &#39;B&#39; incorrectly extends interface &#39;A&#39;" — so the conflict is reported where it was written, not at some innocent call site later',
-              'TS2430 ngay dòng khai báo — "Interface &#39;B&#39; incorrectly extends interface &#39;A&#39;" — nên xung đột được báo ở đúng chỗ viết ra nó, chứ không phải ở một chỗ gọi vô tội nào đó sau này',
+              'TS2430 on the declaration, flagging the conflict where it is defined rather than at a use site',
+              'TS2430 ngay tại dòng khai báo, báo xung đột ở chỗ định nghĩa thay vì chờ tới nơi sử dụng',
             ),
           ],
           correct: 3,
@@ -1013,8 +1013,8 @@ export default {
           ),
           options: [
             B(
-              'B — TS2322. Line C compiles: an index signature makes every string key readable, so <code>x</code> is typed <code>number</code> while being <code>undefined</code> at runtime',
-              'B — TS2322. Dòng C biên dịch được: index signature khiến mọi khoá chuỗi đều đọc được, nên <code>x</code> mang kiểu <code>number</code> trong khi lúc chạy là <code>undefined</code>',
+              'B (TS2322); C compiles because any string key reads as <code>number</code> even when <code>undefined</code> at runtime',
+              'B (TS2322); C biên dịch được vì mọi khoá chuỗi đều đọc ra <code>number</code> dù lúc chạy là <code>undefined</code>',
             ),
             B(
               'C — TS2339, because <code>spelledWrong</code> was never one of the declared keys of <code>Scores</code>',
@@ -1053,11 +1053,11 @@ export default {
           options: [
             B(
               'TS2551 with a "Did you mean &#39;toLocaleUpperCase&#39;?" suggestion, then the location of the declaration',
-              'TS2551 kèm gợi ý "Did you mean &#39;toLocaleUpperCase&#39;?", rồi vị trí của khai báo',
+              'TS2551 kèm gợi ý "Did you mean &#39;toLocaleUpperCase&#39;?", rồi dòng thứ hai chỉ tới nơi khai báo tham số',
             ),
             B(
-              'TS2339 "Property &#39;toUpperCase&#39; does not exist on type &#39;string | number&#39;", then "Property &#39;toUpperCase&#39; does not exist on type &#39;number&#39;" — naming the member of the union that fails',
-              'TS2339 "Property &#39;toUpperCase&#39; does not exist on type &#39;string | number&#39;", rồi "Property &#39;toUpperCase&#39; does not exist on type &#39;number&#39;" — nêu đích danh thành viên nào của union hỏng',
+              'TS2339 on <code>string | number</code>, then a second line on <code>number</code> naming the union member that lacks the method',
+              'TS2339 trên <code>string | number</code>, rồi dòng thứ hai chỉ vào <code>number</code> để nêu đích danh nhánh thiếu phương thức',
             ),
             B(
               'TS2345, then a note that the union should have been written as an intersection instead',
@@ -1146,8 +1146,8 @@ export default {
               'Thu hẹp bằng so sánh <code>u.role</code> — nó hỏng bất cứ khi nào trường phân biệt được khai là <code>string</code>',
             ),
             B(
-              'The <code>in</code> operator keeps only the union members that declare that key — it is fragile because adding a second variant with a <code>permissions</code> field makes the branch silently catch two things',
-              'Toán tử <code>in</code> chỉ giữ lại những thành viên union có khai khoá đó — nó mong manh vì thêm một biến thể nữa cũng có trường <code>permissions</code> là nhánh ấy âm thầm bắt luôn hai thứ',
+              '<code>in</code> narrowing — fragile if another union member later adds <code>permissions</code> and silently enters the branch',
+              'Thu hẹp bằng <code>in</code> — mong manh nếu biến thể mới cũng có <code>permissions</code> và âm thầm lọt vào nhánh này',
             ),
           ],
           correct: 3,
@@ -1180,8 +1180,8 @@ export default {
           ),
           options: [
             B(
-              'TS2339 "Property &#39;r&#39; does not exist on type &#39;Shape&#39;", then "Property &#39;r&#39; does not exist on type &#39;{ kind: &quot;square&quot;; side: number; }&#39;"',
-              'TS2339 "Property &#39;r&#39; does not exist on type &#39;Shape&#39;", rồi "Property &#39;r&#39; does not exist on type &#39;{ kind: &quot;square&quot;; side: number; }&#39;"',
+              'TS2339: <code>r</code> does not exist on <code>Shape</code>, then a second line on <code>{ kind: "square"; side: number }</code>',
+              'TS2339: <code>r</code> không tồn tại trên <code>Shape</code>, rồi dòng thứ hai chỉ vào <code>{ kind: "square"; side: number }</code>',
             ),
             B(
               'TS2551 "Property &#39;r&#39; does not exist… Did you mean &#39;side&#39;?", because the two variants are structurally close enough to suggest',
@@ -1228,8 +1228,8 @@ export default {
               'Cả ba — hễ một union mọc thêm thành viên thì mọi <code>switch</code> trên nó đều bị kiểm lại xem đã đủ chưa',
             ),
             B(
-              'Only B, with TS2322 "Type &#39;{ kind: &quot;tri&quot;; base: number; }&#39; is not assignable to type &#39;never&#39;" — A and C compile in silence',
-              'Chỉ B, với TS2322 "Type &#39;{ kind: &quot;tri&quot;; base: number; }&#39; is not assignable to type &#39;never&#39;" — A và C biên dịch im lặng',
+              'Only B (TS2322: the <code>tri</code> variant is not assignable to <code>never</code>); A and C compile silently',
+              'Chỉ B bị bắt lỗi (TS2322: biến thể <code>tri</code> không gán được cho kiểu <code>never</code>), còn A và C biên dịch im lặng',
             ),
             B(
               'B and C — throwing in the default is enough, because an unreachable throw makes the value <code>never</code> as well',

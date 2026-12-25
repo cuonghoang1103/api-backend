@@ -99,17 +99,17 @@ export default {
               'interface ButtonProps { label: string; onClick: () => void; disabled?: boolean }\n' +
               'function Button({ label, onClick, disabled }: ButtonProps) { /* … */ }\n' +
               '\n' +
-              'const a = <Button label={42} onClick={() =&gt; {}} />;              // A\n' +
-              'const b = <Button onClick={() =&gt; {}} />;                         // B\n' +
-              'const c = <Button label="ok" onClick={() =&gt; {}} size="lg" />;    // C',
+              'const a = <Button label={42} onClick={() => {}} />;              // A\n' +
+              'const b = <Button onClick={() => {}} />;                         // B\n' +
+              'const c = <Button label="ok" onClick={() => {}} size="lg" />;    // C',
             ),
             'Ba cách dùng một component đã gõ kiểu. Bao nhiêu lỗi, và là những lỗi gì?' + code(
               'interface ButtonProps { label: string; onClick: () => void; disabled?: boolean }\n' +
               'function Button({ label, onClick, disabled }: ButtonProps) { /* … */ }\n' +
               '\n' +
-              'const a = <Button label={42} onClick={() =&gt; {}} />;              // A\n' +
-              'const b = <Button onClick={() =&gt; {}} />;                         // B\n' +
-              'const c = <Button label="ok" onClick={() =&gt; {}} size="lg" />;    // C',
+              'const a = <Button label={42} onClick={() => {}} />;              // A\n' +
+              'const b = <Button onClick={() => {}} />;                         // B\n' +
+              'const c = <Button label="ok" onClick={() => {}} size="lg" />;    // C',
             ),
           ),
           options: [
@@ -122,12 +122,12 @@ export default {
               'Hai lỗi, ở A và B. Một thuộc tính lạ như <code>size</code> được chuyển thẳng xuống DOM, nên C được phép',
             ),
             B(
-              'Three: TS2322 on A (number for a string), TS2741 on B (<code>label</code> missing), and TS2322 on C naming <code>IntrinsicAttributes &amp; ButtonProps</code> because <code>size</code> is not a prop',
-              'Ba lỗi: TS2322 ở A (số cho một chuỗi), TS2741 ở B (thiếu <code>label</code>), và TS2322 ở C nêu <code>IntrinsicAttributes &amp; ButtonProps</code> vì <code>size</code> không phải một prop',
+              'Three: TS2322 on A (number for string), TS2741 on B (missing <code>label</code>), and TS2322 on C (unknown <code>size</code> prop)',
+              'Ba lỗi: TS2322 ở A (số cho chuỗi), TS2741 ở B (thiếu <code>label</code>), và TS2322 ở C (thuộc tính <code>size</code> không thuộc props)',
             ),
             B(
               'Three, but all of them are TS2559 — JSX compares the whole attribute object against the props type in one go and reports the same code each time',
-              'Ba lỗi, nhưng đều là TS2559 — JSX so cả object thuộc tính với kiểu props một lượt và báo cùng một mã lỗi mỗi lần',
+              'Ba lỗi, nhưng tất cả đều mang mã TS2559 — JSX so cả object thuộc tính với kiểu props một lượt và báo cùng mã lỗi mỗi lần',
             ),
           ],
           correct: 2,
@@ -156,20 +156,20 @@ export default {
           ),
           options: [
             B(
-              'Nothing — <code>children</code> is supplied by React itself, so it never has to appear in the JSX',
-              'Không lỗi — <code>children</code> do chính React cung cấp nên nó không bao giờ cần xuất hiện trong JSX',
+              'No error — React always injects <code>children</code> automatically at runtime, so JSX never requires passing it explicitly',
+              'Không lỗi — React luôn tự tiêm <code>children</code> lúc chạy nên JSX không bao giờ đòi truyền thuộc tính này tường minh',
             ),
             B(
-              'TS2322, because <code>ReactNode</code> cannot describe "nothing" and an empty element has no renderable value',
-              'TS2322, vì <code>ReactNode</code> không mô tả được "không có gì" và một phần tử rỗng thì không có giá trị nào để render',
+              'TS2322, because <code>ReactNode</code> excludes empty content and a self-closing tag passes no renderable value to the component',
+              'TS2322, vì <code>ReactNode</code> loại trừ nội dung rỗng và thẻ tự đóng không truyền giá trị render được nào cho component',
             ),
             B(
               'A runtime warning only — React logs "Card expected children" and renders an empty section',
               'Chỉ là cảnh báo lúc chạy — React ghi log "Card expected children" rồi render một section rỗng',
             ),
             B(
-              'TS2741 "Property &#39;children&#39; is missing in type &#39;{ title: string; }&#39; but required in type &#39;CardProps&#39;" — <code>children</code> is an ordinary required prop',
-              'TS2741 "Property &#39;children&#39; is missing in type &#39;{ title: string; }&#39; but required in type &#39;CardProps&#39;" — <code>children</code> là một prop bắt buộc bình thường',
+              'TS2741 (missing required property <code>children</code>) — <code>children</code> is checked like any other required prop',
+              'TS2741 (thiếu thuộc tính bắt buộc <code>children</code>) — <code>children</code> được kiểm như mọi prop bắt buộc khác',
             ),
           ],
           correct: 3,
@@ -184,22 +184,22 @@ export default {
             'The course warns that <code>React.FC</code> silently accepts <code>children</code> even when the component ignores them. Compiled here against <b>@types/react 18.3.31</b>, what actually happens?' + code(
               "import { FC } from 'react';\n" +
               'interface CardProps { title: string }\n' +
-              'const Card: FC<CardProps> = ({ title }) =&gt; <h2>{title}</h2>;\n' +
+              'const Card: FC<CardProps> = ({ title }) => <h2>{title}</h2>;\n' +
               '\n' +
               'const a = <Card title="Hi">oops</Card>;',
             ),
             'Giáo trình cảnh báo <code>React.FC</code> âm thầm nhận <code>children</code> kể cả khi component bỏ qua chúng. Biên dịch ở đây với <b>@types/react 18.3.31</b> thì thực tế ra sao?' + code(
               "import { FC } from 'react';\n" +
               'interface CardProps { title: string }\n' +
-              'const Card: FC<CardProps> = ({ title }) =&gt; <h2>{title}</h2>;\n' +
+              'const Card: FC<CardProps> = ({ title }) => <h2>{title}</h2>;\n' +
               '\n' +
               'const a = <Card title="Hi">oops</Card>;',
             ),
           ),
           options: [
             B(
-              'It is an error: TS2322 … "Property &#39;children&#39; does not exist on type &#39;IntrinsicAttributes &amp; CardProps&#39;" — React 18\'s types dropped the implicit <code>children</code>, so the trap no longer reproduces here',
-              'Đó là lỗi: TS2322 … "Property &#39;children&#39; does not exist on type &#39;IntrinsicAttributes &amp; CardProps&#39;" — bộ kiểu React 18 đã bỏ <code>children</code> ngầm, nên cái bẫy ấy không còn tái hiện trên máy này',
+              'TS2322 (<code>children</code> does not exist on <code>IntrinsicAttributes &amp; CardProps</code>) — React 18&#39;s types dropped implicit <code>children</code>',
+              'TS2322 (<code>children</code> không tồn tại trên <code>IntrinsicAttributes &amp; CardProps</code>) — kiểu React 18 đã bỏ <code>children</code> ngầm',
             ),
             B(
               'It compiles and the text renders anyway, because <code>FC</code> forwards unknown props straight to the returned element',
@@ -210,8 +210,8 @@ export default {
               'Nó biên dịch im lặng và đoạn chữ không bao giờ hiện — đúng cái bẫy giáo trình mô tả, không đổi ở React 18',
             ),
             B(
-              'It is an error, but a different one: TS2559, because <code>FC</code> requires the props type to declare <code>children</code> explicitly in every version',
-              'Đó là lỗi, nhưng lỗi khác: TS2559, vì <code>FC</code> đòi kiểu props phải khai <code>children</code> tường minh ở mọi phiên bản',
+              'TS2559, because <code>FC</code> requires every props interface to declare <code>children</code> explicitly across all versions of <code>@types/react</code>',
+              'TS2559, vì <code>FC</code> đòi mọi interface props phải khai <code>children</code> tường minh ở mọi phiên bản <code>@types/react</code>',
             ),
           ],
           correct: 0,
@@ -227,16 +227,16 @@ export default {
               "import { useRef } from 'react';\n" +
               'const inputRef = useRef<HTMLInputElement>(null);\n' +
               '\n' +
-              'const a = () =&gt; inputRef.current?.focus();          // A\n' +
-              'const b = () =&gt; inputRef.current.focus();           // B\n' +
+              'const a = () => inputRef.current?.focus();          // A\n' +
+              'const b = () => inputRef.current.focus();           // B\n' +
               'const el: HTMLInputElement = inputRef.current;      // C',
             ),
             'Hai trong ba dòng sau là lỗi. Hai dòng nào, và kiểu của <code>inputRef.current</code> là gì?' + code(
               "import { useRef } from 'react';\n" +
               'const inputRef = useRef<HTMLInputElement>(null);\n' +
               '\n' +
-              'const a = () =&gt; inputRef.current?.focus();          // A\n' +
-              'const b = () =&gt; inputRef.current.focus();           // B\n' +
+              'const a = () => inputRef.current?.focus();          // A\n' +
+              'const b = () => inputRef.current.focus();           // B\n' +
               'const el: HTMLInputElement = inputRef.current;      // C',
             ),
           ),
@@ -298,8 +298,8 @@ export default {
               'TS18047 "&#39;theme&#39; is possibly &#39;null&#39;". Sửa bằng cách cho <code>createContext</code> một object mặc định hợp lý thay vì <code>null</code>, làm biến mất cái union',
             ),
             B(
-              'TS18047 "&#39;theme&#39; is possibly &#39;null&#39;" — the <code>null</code> default is the "no provider above me" state. Wrap <code>useContext</code> in a hook that throws when it is <code>null</code>; the throw narrows the type for every caller',
-              'TS18047 "&#39;theme&#39; is possibly &#39;null&#39;" — giá trị mặc định <code>null</code> chính là trạng thái "phía trên tôi không có provider nào". Hãy bọc <code>useContext</code> trong một hook ném lỗi khi nó là <code>null</code>; lệnh throw thu hẹp kiểu cho mọi người gọi',
+              'TS18047 (<code>theme</code> may be <code>null</code> when no provider wraps it); fix by wrapping <code>useContext</code> in a hook that throws on <code>null</code>',
+              'TS18047 (<code>theme</code> có thể là <code>null</code> khi thiếu provider); sửa bằng cách bọc <code>useContext</code> trong một hook ném lỗi nếu là <code>null</code>',
             ),
             B(
               'TS2339 — a context created with a <code>null</code> default has no members at all until a provider mounts and supplies the shape',
@@ -348,16 +348,16 @@ export default {
               'A — <code>e.target.value</code> là <code>string | null</code> trên một controlled input nên cần một chốt kiểm',
             ),
             B(
-              'B — <code>currentTarget</code> is the broad <code>EventTarget</code>, and only <code>target</code> is typed by the generic argument',
-              'B — <code>currentTarget</code> là <code>EventTarget</code> rộng, chỉ có <code>target</code> mới được gõ kiểu bởi tham số generic',
+              'B — <code>currentTarget</code> is always typed as the broad <code>EventTarget</code>; only <code>target</code> receives the generic <code>HTMLInputElement</code> parameter',
+              'B — <code>currentTarget</code> luôn mang kiểu <code>EventTarget</code> rộng; chỉ có <code>target</code> nhận tham số generic <code>HTMLInputElement</code>',
             ),
             B(
-              'C — a <code>MouseEvent</code> on a <code>div</code> has no <code>currentTarget</code>; that member only exists on form events',
-              'C — một <code>MouseEvent</code> trên <code>div</code> không có <code>currentTarget</code>; thành viên đó chỉ tồn tại ở sự kiện form',
+              'C — a <code>MouseEvent</code> on a <code>div</code> omits <code>currentTarget</code> because React only populates that property on form and input events',
+              'C — một <code>MouseEvent</code> trên <code>div</code> không có <code>currentTarget</code> vì React chỉ điền thuộc tính đó cho các sự kiện form và input',
             ),
             B(
-              'D — TS2339 "Property &#39;className&#39; does not exist on type &#39;EventTarget&#39;": <code>target</code> is whatever was actually clicked, which may be any child, so React types it broadly',
-              'D — TS2339 "Property &#39;className&#39; does not exist on type &#39;EventTarget&#39;": <code>target</code> là thứ THẬT SỰ bị bấm, có thể là một phần tử con bất kỳ, nên React gõ kiểu nó rất rộng',
+              'D — TS2339 on <code>EventTarget</code>: <code>target</code> may be any clicked child element, so React does not narrow it to <code>HTMLDivElement</code>',
+              'D — TS2339 trên <code>EventTarget</code>: <code>target</code> có thể là phần tử con bất kỳ bị bấm nên React không thu hẹp nó về <code>HTMLDivElement</code>',
             ),
           ],
           correct: 3,
@@ -370,24 +370,24 @@ export default {
         mcq({
           prompt: B(
             'One of these two elements fails. Which, and what does that show about a generic component?' + code(
-              'interface ListProps<T> { items: T[]; render: (item: T) =&gt; ReactNode }\n' +
+              'interface ListProps<T> { items: T[]; render: (item: T) => ReactNode }\n' +
               'function List<T>({ items, render }: ListProps<T>) { /* … */ }\n' +
               '\n' +
-              'const a = <List items={[1, 2, 3]} render={(n) =&gt; n.toFixed(0)} />;      // A\n' +
-              'const b = <List items={[1, 2, 3]} render={(n) =&gt; n.toUpperCase()} />;  // B',
+              'const a = <List items={[1, 2, 3]} render={(n) => n.toFixed(0)} />;      // A\n' +
+              'const b = <List items={[1, 2, 3]} render={(n) => n.toUpperCase()} />;  // B',
             ),
             'Một trong hai phần tử sau hỏng. Cái nào, và điều đó cho thấy gì về một component generic?' + code(
-              'interface ListProps<T> { items: T[]; render: (item: T) =&gt; ReactNode }\n' +
+              'interface ListProps<T> { items: T[]; render: (item: T) => ReactNode }\n' +
               'function List<T>({ items, render }: ListProps<T>) { /* … */ }\n' +
               '\n' +
-              'const a = <List items={[1, 2, 3]} render={(n) =&gt; n.toFixed(0)} />;      // A\n' +
-              'const b = <List items={[1, 2, 3]} render={(n) =&gt; n.toUpperCase()} />;  // B',
+              'const a = <List items={[1, 2, 3]} render={(n) => n.toFixed(0)} />;      // A\n' +
+              'const b = <List items={[1, 2, 3]} render={(n) => n.toUpperCase()} />;  // B',
             ),
           ),
           options: [
             B(
-              'B — TS2339 "Property &#39;toUpperCase&#39; does not exist on type &#39;number&#39;". <code>T</code> was inferred as <code>number</code> from <code>items</code>, and that inference flows into the <code>render</code> callback',
-              'B — TS2339 "Property &#39;toUpperCase&#39; does not exist on type &#39;number&#39;". <code>T</code> được suy ra là <code>number</code> từ <code>items</code>, và phép suy luận ấy chảy vào callback <code>render</code>',
+              'B — TS2339 (<code>toUpperCase</code> does not exist on <code>number</code>): <code>T</code> is inferred as <code>number</code> from <code>items</code> and flows into <code>render</code>',
+              'B — TS2339 (<code>toUpperCase</code> không tồn tại trên <code>number</code>): <code>T</code> được suy là <code>number</code> từ <code>items</code> và chảy vào <code>render</code>',
             ),
             B(
               'A — a generic component cannot infer <code>T</code> from JSX attributes, so <code>T</code> falls back to <code>unknown</code> and no method call is allowed on it',
@@ -395,7 +395,7 @@ export default {
             ),
             B(
               'Both — a component may not declare a type parameter; only plain functions can, which is why <code>ListProps&lt;T&gt;</code> has to be used with an explicit argument',
-              'Cả hai — component không được khai tham số kiểu; chỉ hàm thường mới được, nên <code>ListProps&lt;T&gt;</code> buộc phải dùng với đối số tường minh',
+              'Cả hai — component không được khai tham số kiểu; chỉ hàm thường mới được, nên <code>ListProps&lt;T&gt;</code> buộc phải truyền đối số kiểu tường minh khi dùng',
             ),
             B(
               'Neither — <code>render</code> returns <code>ReactNode</code>, and every value is assignable to <code>ReactNode</code>, so the callback body is never checked',
@@ -431,12 +431,12 @@ export default {
               'Hai cái thay thế nhau được: <code>safeParse</code> chỉ là <code>parse</code> bọc trong try/catch, nên dùng cái nào đọc thuận hơn ở chỗ gọi',
             ),
             B(
-              'A returns <code>T</code> or throws a <code>ZodError</code> — right for startup config, where bad input should kill the process loudly. B returns a discriminated union you narrow on <code>success</code> — right for a request body, where a 400 is an expected outcome, not an exception',
-              'A trả về <code>T</code> hoặc ném <code>ZodError</code> — hợp cho cấu hình lúc khởi động, nơi dữ liệu sai nên giết tiến trình một cách ồn ào. B trả về một union có trường phân biệt để bạn thu hẹp theo <code>success</code> — hợp cho thân request, nơi một mã 400 là kết quả dự kiến chứ không phải ngoại lệ',
+              'A returns <code>T</code> or throws (good for startup config); B returns a <code>success</code> union you narrow (good for request bodies)',
+              'A trả về <code>T</code> hoặc ném lỗi (hợp cho cấu hình khởi động); B trả về union theo <code>success</code> để thu hẹp (hợp cho thân request)',
             ),
             B(
-              'A is for objects and B is for primitives; a <code>z.object</code> schema only supports <code>parse</code>',
-              'A dành cho object còn B dành cho primitive; một schema <code>z.object</code> chỉ hỗ trợ <code>parse</code>',
+              'A validates plain objects and nested schemas while B is only for primitives; a <code>z.object</code> schema does not support <code>safeParse</code>',
+              'A dùng cho object và schema lồng nhau còn B chỉ cho kiểu nguyên thuỷ; một schema <code>z.object</code> không hỗ trợ <code>safeParse</code>',
             ),
             B(
               'B is always preferable: <code>parse</code> is deprecated because throwing on invalid input loses the field-level detail that <code>error.issues</code> carries',
@@ -559,8 +559,8 @@ export default {
           ),
           options: [
             B(
-              'TS2322 "Type &#39;string | null&#39; is not assignable to type &#39;string&#39;" — an optional column becomes <code>T | null</code> in the generated client, so the strict-null discipline reaches the database boundary',
-              'TS2322 "Type &#39;string | null&#39; is not assignable to type &#39;string&#39;" — một cột tuỳ chọn thành <code>T | null</code> trong client sinh ra, nên kỷ luật strict-null vươn tới tận ranh giới cơ sở dữ liệu',
+              'TS2322 (<code>string | null</code> is not assignable to <code>string</code>) — Prisma maps optional columns to <code>T | null</code>',
+              'TS2322 (<code>string | null</code> không gán được cho <code>string</code>) — Prisma ánh xạ cột tuỳ chọn thành <code>T | null</code>',
             ),
             B(
               'TS18048 "&#39;user.fullName&#39; is possibly &#39;undefined&#39;" — <code>String?</code> maps to an optional property, not to a nullable one',
@@ -626,31 +626,45 @@ export default {
 
         mcq({
           prompt: B(
-            'This repo renamed the Prisma enum value <code>ContentType.CODE</code> to <code>CODE_REVIEW</code>. <code>tsc --noEmit</code> passed, the whole pre-push checklist passed, and the database seed still broke on production. What were the two failures that had to line up?',
-            'Repo này từng đổi tên giá trị enum Prisma <code>ContentType.CODE</code> thành <code>CODE_REVIEW</code>. <code>tsc --noEmit</code> qua, cả bộ kiểm trước khi push qua, mà seed cơ sở dữ liệu vẫn vỡ trên production. Hai chỗ hỏng phải trùng nhau là gì?',
+            'After renaming Prisma enum <code>ContentType.CODE</code> to <code>CODE_REVIEW</code>, running <code>prisma generate</code>, and migrating the database, <code>tsc --noEmit</code> still passes — yet <code>prisma/seed.ts</code> fails at runtime on <code>&#39;CODE&#39;</code>. Given the files below, what are the two problems, and what fixes both?' + code(
+              '// tsconfig.json\n' +
+              '{ "compilerOptions": { "rootDir": "./src" }, "include": ["src"], "exclude": ["prisma"] }\n' +
+              '\n' +
+              '// prisma/seed.ts\n' +
+              "type ContentKind = 'VLOG' | 'CODE';\n" +
+              "const kind: ContentKind = 'CODE';",
+            ),
+            'Sau khi đổi tên enum Prisma <code>ContentType.CODE</code> thành <code>CODE_REVIEW</code>, chạy <code>prisma generate</code> và chạy migration, <code>tsc --noEmit</code> vẫn qua — nhưng <code>prisma/seed.ts</code> lại lỗi lúc chạy vì <code>&#39;CODE&#39;</code>. Với hai file dưới đây, hai vấn đề là gì và cách sửa cả hai?' + code(
+              '// tsconfig.json\n' +
+              '{ "compilerOptions": { "rootDir": "./src" }, "include": ["src"], "exclude": ["prisma"] }\n' +
+              '\n' +
+              '// prisma/seed.ts\n' +
+              "type ContentKind = 'VLOG' | 'CODE';\n" +
+              "const kind: ContentKind = 'CODE';",
+            ),
           ),
           options: [
             B(
-              'A migration was applied out of order, so the enum value existed in the database under its old name while the generated client already used the new one — and the seed inserted rows the client could no longer represent',
-              'Một migration được áp sai thứ tự, nên giá trị enum tồn tại trong cơ sở dữ liệu dưới tên cũ trong khi client sinh ra đã dùng tên mới — và seed chèn vào những dòng mà client không còn biểu diễn nổi',
+              '<code>prisma generate</code> only updates table models, not enums; you must clear <code>node_modules/.prisma</code> and re-run migrations to drop <code>CODE</code>',
+              '<code>prisma generate</code> chỉ cập nhật model bảng, không cập nhật enum; phải xoá <code>node_modules/.prisma</code> rồi chạy lại migration',
             ),
             B(
-              'The rename was applied to <code>schema.prisma</code> and <code>prisma generate</code> was never run, so <code>@prisma/client</code> kept exporting the old member and every file in the project — the seed included — went on compiling happily against the stale generated types',
-              'Việc đổi tên được áp vào <code>schema.prisma</code> mà không ai chạy <code>prisma generate</code>, nên <code>@prisma/client</code> vẫn export thành viên cũ và mọi file trong dự án — kể cả seed — cứ thế biên dịch vui vẻ với bộ kiểu sinh ra đã cũ',
+              'Adding <code>"prisma"</code> to <code>include</code> in this same <code>tsconfig.json</code> fixes everything, because <code>tsc</code> will automatically match <code>ContentKind</code> against the schema',
+              'Thêm <code>"prisma"</code> vào <code>include</code> trong chính <code>tsconfig.json</code> này là xong, vì <code>tsc</code> sẽ tự đối chiếu <code>ContentKind</code> với schema',
             ),
             B(
-              'The seed script carried a HAND-WRITTEN copy of the union instead of importing it from <code>@prisma/client</code> — so it type-checked against its own stale definition — and the file was outside the tsconfig that ran, sitting in <code>exclude</code> because <code>rootDir</code> is <code>./src</code>',
-              'Script seed mang một bản CHÉP TAY của union thay vì import từ <code>@prisma/client</code> — nên nó tự kiểm với chính định nghĩa cũ của mình — và file ấy lại nằm ngoài tsconfig đang chạy, ngồi trong <code>exclude</code> vì <code>rootDir</code> là <code>./src</code>',
+              '<code>seed.ts</code> uses a hand-written union instead of <code>@prisma/client</code>, and <code>prisma</code> sits in <code>exclude</code>; import the generated enum and add a separate tsconfig for <code>prisma/</code>',
+              '<code>seed.ts</code> dùng union viết tay thay vì <code>@prisma/client</code> và <code>prisma</code> nằm trong <code>exclude</code>; hãy import enum sinh sẵn và kiểm <code>prisma/</code> bằng tsconfig riêng',
             ),
             B(
-              'The seed ran inside a stale Docker image built before the rename, so the container still held the previous seed script and the previous generated client — the enum rename needed a rebuild and a redeploy rather than any change to the code',
-              'Seed chạy bên trong một ảnh Docker cũ dựng từ trước khi đổi tên, nên container vẫn giữ script seed cũ và client sinh ra cũ — việc đổi tên enum cần dựng lại ảnh và deploy lại chứ không cần sửa dòng mã nào',
+              'Importing <code>ContentType</code> from <code>@prisma/client</code> in <code>seed.ts</code> is enough on its own, because <code>tsc --noEmit</code> automatically checks every file that imports from <code>node_modules</code>',
+              'Chỉ cần import <code>ContentType</code> từ <code>@prisma/client</code> trong <code>seed.ts</code> là đủ, vì <code>tsc --noEmit</code> tự duyệt mọi file có import từ <code>node_modules</code>',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'Both halves were needed, and either alone would have been caught. The seed file declared its own union — <code>&#39;VLOG&#39; | … | &#39;CODE&#39; | …</code> — so it was checking itself against itself and could not notice the rename. And the main <code>tsconfig.json</code> sets <code>rootDir: &quot;./src&quot;</code>, which is precisely why <code>prisma/**</code> could not be in its <code>include</code> and ended up in <code>exclude</code> instead — so <code>tsc --noEmit</code> never opened the file at all. The two fixes are the two lessons: import generated types instead of copying them (a hand-written duplicate is not a type check, it is a second declaration that agrees until it does not), and make sure the file you care about is actually inside a tsconfig that runs — this repo added a second config and a <code>typecheck:seed</code> script for exactly that.',
-            'Cần cả hai nửa, và riêng một nửa thì đã bị bắt. File seed tự khai union của nó — <code>&#39;VLOG&#39; | … | &#39;CODE&#39; | …</code> — nên nó tự kiểm với chính mình và không thể nhận ra việc đổi tên. Còn <code>tsconfig.json</code> chính đặt <code>rootDir: &quot;./src&quot;</code>, và đó đúng là lý do <code>prisma/**</code> không thể nằm trong <code>include</code> của nó mà rơi vào <code>exclude</code> — nên <code>tsc --noEmit</code> chưa từng mở file đó ra. Hai cách sửa chính là hai bài học: import kiểu do bộ sinh mã tạo ra thay vì chép nó (một bản chép tay không phải một phép kiểm kiểu, nó là một khai báo thứ hai đồng ý với bản gốc cho tới khi hết đồng ý), và phải chắc chắn file bạn quan tâm thật sự nằm trong một tsconfig ĐANG CHẠY — repo này đã thêm hẳn một config thứ hai và một script <code>typecheck:seed</code> cho đúng chuyện đó.',
+            'Both problems must be fixed. First, <code>prisma/seed.ts</code> declares its own hand-written union <code>ContentKind</code> instead of importing <code>ContentType</code> from <code>@prisma/client</code>, so it checks itself against its own stale definition and never notices the schema rename. Second, the main <code>tsconfig.json</code> sets <code>rootDir: &quot;./src&quot;</code> and puts <code>prisma</code> in <code>exclude</code>, so <code>tsc --noEmit</code> never opens <code>prisma/seed.ts</code> at all — and simply adding <code>&quot;prisma&quot;</code> to <code>include</code> would violate <code>rootDir</code> (TS6059). Import generated types from <code>@prisma/client</code> instead of hand-copying them, and type-check <code>prisma/</code> with its own tsconfig (for example, via a <code>typecheck:seed</code> script).',
+            'Phải sửa cả hai chỗ. Thứ nhất, <code>prisma/seed.ts</code> tự khai union viết tay <code>ContentKind</code> thay vì import <code>ContentType</code> từ <code>@prisma/client</code>, nên nó tự kiểm với định nghĩa cũ của mình và không nhận ra schema đã đổi tên. Thứ hai, <code>tsconfig.json</code> chính đặt <code>rootDir: &quot;./src&quot;</code> và đưa <code>prisma</code> vào <code>exclude</code>, nên <code>tsc --noEmit</code> chưa từng mở <code>prisma/seed.ts</code> — và chỉ thêm <code>&quot;prisma&quot;</code> vào <code>include</code> sẽ vi phạm <code>rootDir</code> (TS6059). Hãy import kiểu sinh sẵn từ <code>@prisma/client</code> thay vì chép tay, và kiểm kiểu <code>prisma/</code> bằng một tsconfig riêng (chẳng hạn qua script <code>typecheck:seed</code>).',
           ),
         }),
 
@@ -694,8 +708,8 @@ export default {
               'Ba lỗi — <code>deposit</code> cũng lỗi, vì một phương thức không được ghi vào một trường <code>private</code> đã khai kèm giá trị khởi tạo',
             ),
             B(
-              'Two: TS2341 on A ("Property &#39;balance&#39; is private and only accessible within class &#39;BankAccount&#39;") and TS2540 on B ("Cannot assign to &#39;owner&#39; because it is a read-only property")',
-              'Hai lỗi: TS2341 ở A ("Property &#39;balance&#39; is private and only accessible within class &#39;BankAccount&#39;") và TS2540 ở B ("Cannot assign to &#39;owner&#39; because it is a read-only property")',
+              'Two: TS2341 on A (<code>balance</code> is <code>private</code> inside <code>BankAccount</code>) and TS2540 on B (cannot reassign <code>readonly</code> <code>owner</code>)',
+              'Hai lỗi: TS2341 ở A (<code>balance</code> là <code>private</code> trong <code>BankAccount</code>) và TS2540 ở B (không gán lại được <code>readonly</code> <code>owner</code>)',
             ),
           ],
           correct: 3,
@@ -732,8 +746,8 @@ export default {
           ),
           options: [
             B(
-              'A is TS18013 ("not accessible outside class … because it has a private identifier"), B prints <code>S1</code>, and C prints <code>undefined</code> — only <code>#</code> survives a cast',
-              'A là TS18013 ("not accessible outside class … because it has a private identifier"), B in ra <code>S1</code>, còn C in ra <code>undefined</code> — chỉ <code>#</code> mới sống sót qua một phép ép kiểu',
+              'A is TS18013 (private identifier), B prints <code>S1</code>, and C prints <code>undefined</code> — only <code>#</code> survives a cast',
+              'A là TS18013 (định danh private), B in <code>S1</code>, còn C in <code>undefined</code> — chỉ <code>#</code> trụ được qua phép ép kiểu',
             ),
             B(
               'A is TS2341, the same code as a TypeScript <code>private</code>, and both B and C print <code>undefined</code>',
@@ -744,7 +758,7 @@ export default {
               'A biên dịch được — <code>#</code> chỉ là quy ước đặt tên — và cả B lẫn C đều in ra giá trị của mình',
             ),
             B(
-              'A is TS18013, and both B and C print <code>undefined</code>, because a cast cannot resurrect a field the compiler removed',
+              'A is TS18013, and both B and C print <code>undefined</code>, because a type cast cannot restore a private field the compiler stripped',
               'A là TS18013, và cả B lẫn C đều in <code>undefined</code>, vì một phép ép kiểu không thể làm sống lại một trường mà trình biên dịch đã gỡ bỏ',
             ),
           ],
@@ -788,8 +802,8 @@ export default {
               'TS2420 ở class — <code>implements</code> đòi chữ ký phương thức phải khớp về mặt văn bản, còn object literal thì thoát khỏi luật đó',
             ),
             B(
-              'Two TS7006 errors on the class ("Parameter &#39;key&#39;/&#39;body&#39; implicitly has an &#39;any&#39; type") — <code>implements</code> VERIFIES the class against the interface but does not infer from it, while a contextual annotation on a variable does flow inward',
-              'Hai lỗi TS7006 ở class ("Parameter &#39;key&#39;/&#39;body&#39; implicitly has an &#39;any&#39; type") — <code>implements</code> KIỂM class với interface chứ không suy kiểu từ nó, còn một chú thích ngữ cảnh trên biến thì chảy vào bên trong',
+              'Two TS7006 errors on the class (implicit <code>any</code>) — <code>implements</code> only checks the class, while a variable annotation flows inward',
+              'Hai lỗi TS7006 ở class (ngầm <code>any</code>) — <code>implements</code> chỉ kiểm class, còn chú thích kiểu trên biến chảy vào trong',
             ),
             B(
               'Nothing in either case — <code>implements</code> supplies the parameter types exactly like a contextual annotation does',
@@ -890,8 +904,8 @@ export default {
               'A: TS2515 · B: TS2420, vì <code>new Base()</code> bị đối chiếu với interface chứ không phải với class',
             ),
             B(
-              'A: TS2515 "Non-abstract class &#39;Square&#39; does not implement inherited abstract member area from class &#39;Base&#39;" · B: TS2511 "Cannot create an instance of an abstract class"',
-              'A: TS2515 "Non-abstract class &#39;Square&#39; does not implement inherited abstract member area from class &#39;Base&#39;" · B: TS2511 "Cannot create an instance of an abstract class"',
+              'A: TS2515 (<code>Square</code> does not implement abstract <code>area</code>) · B: TS2511 (cannot instantiate an abstract class)',
+              'A: TS2515 (<code>Square</code> chưa cài phương thức abstract <code>area</code>) · B: TS2511 (không khởi tạo được lớp abstract)',
             ),
           ],
           correct: 3,
@@ -908,8 +922,8 @@ export default {
           ),
           options: [
             B(
-              'Someone turned on <code>experimentalDecorators</code> (for a NestJS or TypeORM dependency), which compiles every decorator in the project under the legacy rules — the two systems have incompatible signatures and the flag is per-project, not per-file. Decorators run once, at class-definition time, not per call',
-              'Có người bật <code>experimentalDecorators</code> (vì một dependency NestJS hay TypeORM), và thế là MỌI decorator trong dự án bị biên dịch theo luật cũ — hai hệ thống có chữ ký không tương thích, và cái cờ ấy áp cho cả dự án chứ không theo từng file. Decorator chạy một lần, lúc class được định nghĩa, chứ không phải mỗi lời gọi',
+              'Someone enabled <code>experimentalDecorators</code>, applying incompatible legacy signatures across the project. Decorators run once at class definition',
+              'Có người bật <code>experimentalDecorators</code>, áp chữ ký decorator cũ không tương thích cho cả dự án. Decorator chạy một lần khi định nghĩa class',
             ),
             B(
               'Someone removed <code>emitDecoratorMetadata</code>, which every decorator needs in order to receive its context object. Decorators run once per instance, in the constructor',
@@ -951,12 +965,12 @@ export default {
           ),
           options: [
             B(
-              'Emitting JavaScript is the expensive half of a build, so the fix for a slow project is always to reduce what gets written to <code>outDir</code>',
-              'Xuất JavaScript mới là nửa tốn kém của một build, nên cách sửa cho một dự án chậm luôn là giảm thứ được ghi vào <code>outDir</code>',
+              'Emitting JavaScript is the slow half of this run, so shrinking what gets written to <code>outDir</code> is the main lever for cutting <code>Total time</code>',
+              'Xuất JavaScript là nửa chậm của lượt chạy này, nên giảm lượng mã ghi vào <code>outDir</code> mới là cách chính để hạ <code>Total time</code>',
             ),
             B(
-              'Type-checking, not emit, is the expensive part — and 64 files and 51k lines of library for one small source file shows how much of a build is dependency declarations rather than your own code',
-              'Kiểm kiểu, chứ không phải xuất mã, mới là phần tốn kém — và 64 file cùng 51 nghìn dòng thư viện cho MỘT file nguồn bé cho thấy phần lớn một build là khai báo của dependency chứ không phải mã của bạn',
+              '<code>Check time</code> dominates <code>Parse time</code>, and 51k library lines for one tiny file shows how much work is checking library declarations',
+              '<code>Check time</code> áp đảo <code>Parse time</code>, còn 51 nghìn dòng thư viện cho một file bé cho thấy phần lớn công sức là kiểm khai báo thư viện',
             ),
             B(
               '"Lines of Library" counts the lines of your own project, so 51126 means the file pulled in an unusually large local module graph',
@@ -969,38 +983,38 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'That block is a real run, and the shape is the lesson: one tiny source file still loaded 64 files and 51,126 lines of library declarations, and <code>Check time</code> is three times <code>Parse time</code>. Type-checking — comparing structures, resolving generics, walking every <code>.d.ts</code> you depend on — is what makes <code>tsc</code> slow; emitting JavaScript barely registers. Read the SHAPE rather than the absolute numbers, because they vary run to run: <code>Check time</code> dominating with a huge library figure points at dependency declarations (<code>skipLibCheck</code>, a tight <code>types</code> array); <code>Check time</code> dominating on your own code points at your types — deep conditional types, large unions, recursive mapped types, the clever type that costs the whole team on every build. For the hard cases, <code>tsc --generateTrace</code> emits a trace you can open in a profiler and see which instantiation is expensive, by name.',
-            'Khối đó là một lượt chạy thật, và HÌNH DẠNG của nó mới là bài học: một file nguồn bé tí vẫn nạp 64 file và 51.126 dòng khai báo thư viện, và <code>Check time</code> gấp ba <code>Parse time</code>. Kiểm kiểu — so sánh cấu trúc, phân giải generic, đi khắp mọi <code>.d.ts</code> bạn phụ thuộc — mới là thứ làm <code>tsc</code> chậm; xuất JavaScript gần như không đáng kể. Hãy đọc HÌNH DẠNG chứ đừng đọc con số tuyệt đối, vì chúng đổi qua từng lượt chạy: <code>Check time</code> áp đảo kèm con số thư viện khổng lồ là chỉ vào khai báo của dependency (<code>skipLibCheck</code>, một mảng <code>types</code> gọn); <code>Check time</code> áp đảo trên chính mã của bạn là chỉ vào KIỂU của bạn — conditional type sâu, union to, mapped type đệ quy, cái kiểu thông minh bắt cả đội trả giá ở mọi lần build. Với ca khó, <code>tsc --generateTrace</code> xuất ra một trace mở được bằng profiler để thấy đích danh phép khởi tạo kiểu nào đắt.',
+            'That block is a real <code>--noEmit</code> run (so no JavaScript was emitted here), and the shape is the lesson: one tiny source file still loaded 64 files and 51,126 lines of standard library declarations, and <code>Check time</code> is more than three times <code>Parse time</code>. Even in full builds that do emit JS, type-checking — comparing structures, resolving generics, walking <code>.d.ts</code> declarations — is usually what makes <code>tsc</code> slow. Read the SHAPE rather than absolute numbers, because they vary run to run: <code>Check time</code> dominating with huge library/definition counts points at <code>.d.ts</code> declarations (<code>skipLibCheck</code>, a tight <code>types</code> array); <code>Check time</code> dominating on your own code points at expensive types — deep conditional types, large unions, recursive mapped types. For hard cases, <code>tsc --generateTrace</code> emits a trace you can open in a profiler to see which type instantiation is slow by name.',
+            'Khối đó là một lượt chạy thật với <code>--noEmit</code> (nên không có bước xuất JavaScript ở đây), và HÌNH DẠNG của nó mới là bài học: một file nguồn bé tí vẫn nạp 64 file và 51.126 dòng khai báo thư viện chuẩn, và <code>Check time</code> gấp hơn ba lần <code>Parse time</code>. Ngay cả trong bản build đầy đủ có xuất JS, kiểm kiểu — so sánh cấu trúc, phân giải generic, duyệt các khai báo <code>.d.ts</code> — thường mới là thứ làm <code>tsc</code> chậm. Hãy đọc HÌNH DẠNG chứ đừng bám con số tuyệt đối, vì chúng đổi qua từng lượt chạy: <code>Check time</code> áp đảo kèm lượng dòng thư viện/khai báo khổng lồ là chỉ vào các file <code>.d.ts</code> (<code>skipLibCheck</code>, một mảng <code>types</code> gọn); <code>Check time</code> áp đảo trên chính mã của bạn là chỉ vào kiểu đắt — conditional type sâu, union to, mapped type đệ quy. Với ca khó, <code>tsc --generateTrace</code> xuất ra trace mở được bằng profiler để thấy đích danh phép khởi tạo kiểu nào chậm.',
           ),
         }),
 
         mcq({
           prompt: B(
-            'A CI build goes green on code you know is broken. <code>incremental: true</code> is on. What is the most likely cause, and what are the two rules that prevent it?',
-            'Một build CI ra xanh trên đoạn mã mà bạn BIẾT là hỏng. <code>incremental: true</code> đang bật. Nguyên nhân khả dĩ nhất là gì, và hai quy tắc nào ngăn được nó?',
+            'A CI build running <code>tsc -b</code> goes green on code you know is broken. What is the most likely cache-related cause, and how do you prevent it?',
+            'Một build CI chạy <code>tsc -b</code> ra xanh trên đoạn mã mà bạn BIẾT là hỏng. Nguyên nhân liên quan tới bộ nhớ đệm khả dĩ nhất là gì, và phòng tránh thế nào?',
           ),
           options: [
             B(
-              '<code>incremental</code> disables type-checking after the first run by design; the rules are to pass <code>--force</code> in CI and never enable it outside watch mode',
-              '<code>incremental</code> vốn được thiết kế để TẮT kiểm kiểu sau lượt chạy đầu; hai quy tắc là truyền <code>--force</code> trong CI và không bao giờ bật nó ngoài chế độ watch',
+              '<code>tsc -b</code> skips type-checking after the first run by design, only emitting JS; the fix is to disable <code>composite</code> and run plain <code>tsc</code> twice in CI',
+              '<code>tsc -b</code> vốn bỏ qua kiểm kiểu sau lượt chạy đầu và chỉ xuất JS; cách sửa là tắt <code>composite</code> rồi chạy <code>tsc</code> trơn hai lần trong CI',
             ),
             B(
-              'The <code>.tsbuildinfo</code> stores the previous run\'s exit code, so a green build is replayed verbatim; the rules are to set <code>noEmitOnError</code> and to run <code>tsc</code> twice',
-              'File <code>.tsbuildinfo</code> lưu mã thoát của lượt chạy trước nên một build xanh được phát lại nguyên văn; hai quy tắc là đặt <code>noEmitOnError</code> và chạy <code>tsc</code> hai lượt',
+              '<code>.tsbuildinfo</code> caches the previous run&#39;s exit code and replays a green build verbatim; the fix is to set <code>noEmitOnError</code> and pass <code>--noEmit</code>',
+              'File <code>.tsbuildinfo</code> lưu mã thoát lượt trước nên phát lại nguyên văn build xanh; cách sửa là bật <code>noEmitOnError</code> và truyền <code>--noEmit</code>',
             ),
             B(
-              'A stale <code>.tsbuildinfo</code>: the cache keys on file timestamps and sizes, so a checkout restoring an older version byte-for-byte, or a Docker layer copying files with a fixed mtime, leaves the build convinced nothing changed. Keep <code>*.tsbuildinfo</code> out of git, never copy it into an image, and delete it before debugging an inexplicable result',
-              'Một <code>.tsbuildinfo</code> cũ: bộ nhớ đệm khoá theo dấu thời gian và kích thước file, nên một lần checkout khôi phục bản cũ y hệt từng byte, hay một lớp Docker chép file với mtime cố định, để lại một build tin chắc là chẳng có gì đổi. Hãy giữ <code>*.tsbuildinfo</code> ngoài git, đừng bao giờ chép nó vào ảnh, và xoá nó trước khi đi gỡ một kết quả khó hiểu',
+              'Stale outputs or <code>.tsbuildinfo</code> look newer than sources so <code>tsc -b</code> skips them; keep them out of git/images, or delete them and run <code>--force</code>',
+              'Đầu ra hay <code>.tsbuildinfo</code> cũ có mtime mới hơn mã nguồn khiến <code>tsc -b</code> bỏ qua; giữ chúng ngoài git/ảnh Docker, hoặc xoá đi rồi chạy <code>--force</code>',
             ),
             B(
-              'Nothing to do with the cache — <code>incremental</code> only affects emit, so the type errors were genuinely absent and the code is fine',
-              'Không liên quan gì tới bộ nhớ đệm — <code>incremental</code> chỉ ảnh hưởng tới việc xuất mã, nên các lỗi kiểu thật sự không có và đoạn mã ổn cả',
+              'Nothing to do with the cache — build mode only caches emitted JS, so every run still re-checks all types from scratch and the code is valid',
+              'Không liên quan bộ nhớ đệm — chế độ build chỉ đệm JS đã xuất, nên mọi lượt chạy vẫn kiểm lại toàn bộ kiểu từ đầu và mã chắc chắn hợp lệ',
             ),
           ],
           correct: 2,
           explanation: EX(
-            '<code>incremental: true</code> writes a <code>.tsbuildinfo</code> recording what it already checked, and the next run skips the unchanged parts — the cheapest speedup available, and why <code>tsc --watch</code> feels instant after the first pass. The catch is how it decides "unchanged": timestamps and sizes. Anything that changes a file\'s MEANING without changing those defeats it, and you get a green build of the previous code, which is worse than a red one. Commit one to git and you poison every clone. Copy one into a Docker image and every build inherits it. The habit worth forming: when a build result is inexplicable, delete the <code>.tsbuildinfo</code> and re-run before you debug anything else.',
-            '<code>incremental: true</code> ghi ra một file <code>.tsbuildinfo</code> lưu lại những gì nó đã kiểm, và lượt chạy sau bỏ qua phần không đổi — cách tăng tốc rẻ nhất hiện có, và cũng là lý do <code>tsc --watch</code> cảm giác tức thì sau lượt đầu. Cái bẫy nằm ở cách nó quyết định thế nào là "không đổi": dấu thời gian và kích thước. Bất cứ thứ gì đổi Ý NGHĨA của một file mà không đổi hai thứ đó đều qua mặt được nó, và bạn nhận một build xanh của đoạn mã cũ — còn tệ hơn một build đỏ. Commit nó vào git là đầu độc mọi bản clone. Chép nó vào ảnh Docker là mọi lần build đều thừa kế. Thói quen đáng tập: khi một kết quả build khó hiểu, hãy xoá <code>.tsbuildinfo</code> rồi chạy lại TRƯỚC khi đi gỡ bất cứ thứ gì khác.',
+            'Build mode (<code>tsc -b</code>, which implicitly uses <code>.tsbuildinfo</code>) performs a fast timestamp (<code>mtime</code>) check first: if the newest input file is older than the outputs and <code>.tsbuildinfo</code>, it declares the project up to date and exits without re-reading or type-checking the sources. (By contrast, plain <code>tsc --incremental</code> hashes file contents rather than relying on timestamps and sizes.) A committed <code>.tsbuildinfo</code>, a restored CI cache, or a Docker layer with pinned timestamps can therefore leave <code>tsc -b</code> green on broken code. Keep <code>*.tsbuildinfo</code> out of git and Docker images, and delete it — or run <code>tsc -b --force</code> — before debugging an inexplicable build result.',
+            'Chế độ build (<code>tsc -b</code>, vốn ngầm dùng <code>.tsbuildinfo</code>) kiểm nhanh dấu thời gian (<code>mtime</code>) trước: nếu file nguồn mới nhất vẫn cũ hơn đầu ra và <code>.tsbuildinfo</code>, nó kết luận dự án đã cập nhật và thoát luôn mà không đọc lại hay kiểm kiểu mã nguồn. (Ngược lại, <code>tsc --incremental</code> trơn so hash nội dung file chứ không dựa vào mtime và kích thước.) Vì vậy một file <code>.tsbuildinfo</code> bị commit vào git, cache CI khôi phục lệch thời gian, hay lớp Docker cố định mtime có thể làm <code>tsc -b</code> báo xanh trên mã hỏng. Hãy giữ <code>*.tsbuildinfo</code> ngoài git và ảnh Docker, và xoá nó — hoặc chạy <code>tsc -b --force</code> — trước khi đi gỡ một kết quả build khó hiểu.',
           ),
         }),
 
@@ -1023,8 +1037,8 @@ export default {
           ),
           options: [
             B(
-              'They make plain <code>tsc</code> type-check the referenced projects too, which is the whole point — <code>tsc -b</code> is only an alias kept for older versions',
-              'Chúng làm <code>tsc</code> trơn kiểm kiểu luôn các dự án được tham chiếu, và đó là toàn bộ ý nghĩa — <code>tsc -b</code> chỉ là tên gọi khác giữ lại cho các bản cũ',
+              'They make plain <code>tsc</code> compile and type-check referenced projects too — <code>tsc -b</code> is just an older alias kept for backwards compatibility',
+              'Chúng làm <code>tsc</code> trơn tự biên dịch và kiểm kiểu luôn các dự án tham chiếu — <code>tsc -b</code> chỉ là bí danh cũ giữ lại để tương thích ngược',
             ),
             B(
               'They merge the two projects into one program so a single <code>tsc --noEmit</code> checks both from source, which is what makes it fast',
@@ -1035,14 +1049,14 @@ export default {
               'Chúng chỉ ảnh hưởng tới cách bố trí thư mục đầu ra; việc kiểm kiểu không đổi, nên phần tăng tốc hoàn toàn đến từ <code>incremental</code>',
             ),
             B(
-              'Each referenced project emits its own <code>.d.ts</code> and dependents check against THAT instead of re-checking its source. <code>tsc -b</code> (build mode) walks the reference graph in dependency order and rebuilds only stale projects; plain <code>tsc</code> ignores <code>references</code> entirely',
-              'Mỗi dự án được tham chiếu tự xuất ra <code>.d.ts</code> của nó, và các dự án phụ thuộc kiểm với CHÍNH file đó thay vì kiểm lại mã nguồn. <code>tsc -b</code> (chế độ build) đi qua đồ thị tham chiếu theo thứ tự phụ thuộc và chỉ dựng lại những dự án đã cũ; còn <code>tsc</code> trơn bỏ qua <code>references</code> hoàn toàn',
+              'Dependents check against referenced <code>.d.ts</code> outputs; <code>tsc -b</code> builds stale references in order, while plain <code>tsc</code> will not build them',
+              'Dự án phụ thuộc kiểm với <code>.d.ts</code> đã xuất; <code>tsc -b</code> dựng các tham chiếu cũ theo thứ tự, còn <code>tsc</code> trơn không tự dựng chúng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Verified by building a two-project sample for real: <code>tsc -b backend</code> built <code>shared</code> first, then <code>backend</code>, leaving <code>shared/dist/index.d.ts</code>, <code>backend/dist/main.d.ts</code> and a <code>tsconfig.tsbuildinfo</code> beside each. A second run reported both projects "up to date because newest input … is older than output" — dependency order plus staleness, in one command. <code>composite: true</code> is what makes a project consumable that way: it forces declaration emit and a <code>rootDir</code>, so a dependent can check against the emitted <code>.d.ts</code> rather than re-reading the sources. It also implies <code>incremental</code>, which is why the <code>.tsbuildinfo</code> appears without asking. This repo applies the same idea at a coarser grain: the backend and frontend are separate TypeScript projects, and the pre-push checklist runs <code>tsc --noEmit</code> in each, so a backend-only change never pays to re-check the frontend.',
-            'Đã kiểm bằng cách dựng thật một mẫu hai dự án: <code>tsc -b backend</code> dựng <code>shared</code> trước, rồi tới <code>backend</code>, để lại <code>shared/dist/index.d.ts</code>, <code>backend/dist/main.d.ts</code> và một <code>tsconfig.tsbuildinfo</code> cạnh mỗi cái. Lượt chạy thứ hai báo cả hai dự án "up to date because newest input … is older than output" — thứ tự phụ thuộc cộng với việc phát hiện đã cũ, gói trong một lệnh. <code>composite: true</code> chính là thứ làm một dự án dùng lại được theo cách đó: nó ép xuất khai báo và ép có <code>rootDir</code>, nhờ vậy một dự án phụ thuộc kiểm với file <code>.d.ts</code> đã xuất thay vì đọc lại mã nguồn. Nó cũng kéo theo <code>incremental</code>, và đó là lý do file <code>.tsbuildinfo</code> tự hiện ra. Repo này áp dụng đúng ý tưởng ấy ở mức thô hơn: backend và frontend là hai dự án TypeScript riêng, và bộ kiểm trước khi push chạy <code>tsc --noEmit</code> ở từng cái, nên một thay đổi chỉ ở backend không bao giờ phải trả giá cho việc kiểm lại frontend.',
+            'Verified by building a two-project sample for real: <code>tsc -b backend</code> built <code>shared</code> first, then <code>backend</code>, leaving <code>shared/dist/index.d.ts</code>, <code>backend/dist/main.d.ts</code> and a <code>tsconfig.tsbuildinfo</code> beside each. A second run reported both projects "up to date because newest input … is older than output" — dependency order plus staleness, in one command. Note that plain <code>tsc</code> does not ignore <code>references</code>: it still resolves imports against the referenced project\'s <code>.d.ts</code> outputs and fails with <code>TS6305</code> if they have not been built yet — it simply does not build referenced projects for you. <code>composite: true</code> forces declaration emit and a <code>rootDir</code> so dependents check against emitted <code>.d.ts</code> files instead of re-checking source, and implies <code>incremental</code>.',
+            'Đã kiểm bằng cách dựng thật một mẫu hai dự án: <code>tsc -b backend</code> dựng <code>shared</code> trước, rồi tới <code>backend</code>, để lại <code>shared/dist/index.d.ts</code>, <code>backend/dist/main.d.ts</code> và một <code>tsconfig.tsbuildinfo</code> cạnh mỗi cái. Lượt chạy thứ hai báo cả hai dự án "up to date because newest input … is older than output" — thứ tự phụ thuộc cộng với phát hiện dự án cũ, gói trong một lệnh. Lưu ý <code>tsc</code> trơn không bỏ qua <code>references</code>: nó vẫn chuyển import sang <code>.d.ts</code> của dự án được tham chiếu và báo <code>TS6305</code> nếu chưa dựng — chỉ là nó không tự dựng các dự án tham chiếu giúp bạn. <code>composite: true</code> ép xuất file khai báo và ép có <code>rootDir</code> để bên phụ thuộc kiểm với <code>.d.ts</code> thay vì kiểm lại mã nguồn, đồng thời kéo theo <code>incremental</code>.',
           ),
         }),
 
@@ -1053,8 +1067,8 @@ export default {
           ),
           options: [
             B(
-              'A fast transpiler erases types WITHOUT checking a single one — that is why it is fast — so type errors ship silently and nothing in the output says so. Put the check in the same script as the build (<code>tsc --noEmit &amp;&amp; vite build</code>) so it cannot be skipped, and run it in CI on every push',
-              'Một bộ transpile nhanh XOÁ kiểu mà KHÔNG kiểm lấy một cái — chính vì thế nó mới nhanh — nên lỗi kiểu lên production trong im lặng và không gì trong đầu ra nói ra điều đó. Hãy đặt phép kiểm vào CÙNG một script với lệnh build (<code>tsc --noEmit &amp;&amp; vite build</code>) để không bỏ sót được, và chạy nó trong CI ở mọi lần push',
+              'Fast transpilers strip types without checking them, so errors ship silently; run <code>tsc --noEmit</code> before <code>esbuild</code> in the build script and CI',
+              'Bộ transpile nhanh xoá kiểu mà không kiểm, nên lỗi kiểu lên production im lặng; hãy chạy <code>tsc --noEmit</code> trước <code>esbuild</code> trong script build và CI',
             ),
             B(
               'esbuild type-checks but only the files it happens to reach from the entry point, so the fix is to list every file explicitly in its config',
@@ -1131,11 +1145,11 @@ export default {
           options: [
             B(
               'A is the error: a value that sets both <code>data</code> and <code>error</code> contradicts <code>loading: true</code>, and the compiler rejects the combination',
-              'A là lỗi: một giá trị đặt cả <code>data</code> lẫn <code>error</code> mâu thuẫn với <code>loading: true</code>, và trình biên dịch từ chối tổ hợp ấy',
+              'A là lỗi: một giá trị đặt đồng thời cả <code>data</code> lẫn <code>error</code> mâu thuẫn với <code>loading: true</code>, nên trình biên dịch từ chối tổ hợp đó',
             ),
             B(
-              'B is the error (TS2322, <code>string | undefined</code> not assignable to <code>string</code>) — and A compiling is the point: "loading with both data and an error" is a state the type happily allows you to construct',
-              'B là lỗi (TS2322, <code>string | undefined</code> không gán được cho <code>string</code>) — và việc A biên dịch được mới là điểm mấu chốt: "đang tải mà có cả data lẫn lỗi" là một trạng thái kiểu này vui vẻ cho bạn dựng ra',
+              'B is TS2322 (<code>string | undefined</code> for <code>string</code>), while A compiling shows the type allows impossible flag combinations',
+              'B là TS2322 (<code>string | undefined</code> cho <code>string</code>), còn A biên dịch được cho thấy kiểu này cho phép tổ hợp cờ vô lý',
             ),
             B(
               'Both are errors — optional properties may not be set at all in an object literal, only assigned later',
@@ -1172,8 +1186,8 @@ export default {
               'TS2322 "Type &#39;5&#39; is not assignable to type &#39;never&#39;", và nó chỉ hữu ích làm kiểu trả về của một hàm luôn ném lỗi',
             ),
             B(
-              'TS2322 "Type &#39;5&#39; is not assignable to type &#39;never&#39;" — <code>never</code> is the EMPTY type, and that emptiness is exactly what makes the exhaustiveness check work: a slot that only accepts a value the compiler has proved cannot exist',
-              'TS2322 "Type &#39;5&#39; is not assignable to type &#39;never&#39;" — <code>never</code> là kiểu RỖNG, và chính sự rỗng ấy làm phép kiểm tính đầy đủ chạy được: một ô chỉ nhận giá trị mà trình biên dịch đã chứng minh là không thể tồn tại',
+              'TS2322 (<code>5</code> is not assignable to <code>never</code>) — <code>never</code> is the empty type, used to verify exhaustiveness on branches that cannot exist',
+              'TS2322 (<code>5</code> không gán được cho <code>never</code>) — <code>never</code> là kiểu rỗng, dùng để kiểm tính đầy đủ ở nhánh không thể xảy ra',
             ),
             B(
               'TS2322, but the fix is <code>const n: never = 5 as never</code>, which is the intended way to build a <code>never</code> value',
@@ -1198,8 +1212,8 @@ export default {
               '<code>any</code> cho một thân JSON đã parse (nó chứa được mọi thứ), <code>unknown</code> cho một hàm luôn ném lỗi, <code>never</code> cho một giá trị bạn sẽ ép kiểu sau',
             ),
             B(
-              '<code>unknown</code> for a caught <code>error</code> and a parsed JSON body, <code>never</code> for the <code>default</code> branch of an exhausted switch, <code>any</code> only as a deliberate, temporary escape hatch during a migration',
-              '<code>unknown</code> cho một <code>error</code> bắt được và một thân JSON đã parse, <code>never</code> cho nhánh <code>default</code> của một switch đã đủ nhánh, <code>any</code> chỉ dùng như một lối thoát cố ý và tạm thời trong lúc di trú',
+              '<code>unknown</code> for caught errors and parsed JSON, <code>never</code> for an exhausted switch&#39;s <code>default</code>, and <code>any</code> only as a temporary migration hatch',
+              '<code>unknown</code> cho <code>error</code> bắt được và JSON đã parse, <code>never</code> cho <code>default</code> của switch đủ nhánh, <code>any</code> chỉ làm lối thoát tạm khi di trú',
             ),
             B(
               '<code>never</code> at the boundary because it rejects malformed input, <code>unknown</code> inside the application, <code>any</code> for third-party callbacks',
@@ -1221,27 +1235,35 @@ export default {
           prompt: B(
             'A service models its result as a discriminated union, then the route flattens it to keep an old client working. What is lost?' + code(
               '// inside the service\n' +
-              "type Result = { ok: true; data: Note } | { ok: false; message: string };\n" +
+              'type Result = { ok: true; data: Note } | { ok: false; message: string };\n' +
               '\n' +
               '// at the route\n' +
-              'res.json({ loading: false, data: result.data, error: result.message });',
+              'res.json({\n' +
+              '  loading: false,\n' +
+              '  data: result.ok ? result.data : null,\n' +
+              '  error: result.ok ? null : result.message,\n' +
+              '});',
             ),
             'Một service mô hình hoá kết quả bằng union có trường phân biệt, rồi route lại làm phẳng nó ra để giữ cho một client cũ chạy được. Mất gì?' + code(
               '// bên trong service\n' +
-              "type Result = { ok: true; data: Note } | { ok: false; message: string };\n" +
+              'type Result = { ok: true; data: Note } | { ok: false; message: string };\n' +
               '\n' +
               '// ở route\n' +
-              'res.json({ loading: false, data: result.data, error: result.message });',
+              'res.json({\n' +
+              '  loading: false,\n' +
+              '  data: result.ok ? result.data : null,\n' +
+              '  error: result.ok ? null : result.message,\n' +
+              '});',
             ),
           ),
           options: [
             B(
-              'Everything the union bought, at the narrowest point it passes through: the client is back to guessing which combination of flags it received, with no compiler on that side to help. Keep the discriminated shape across the wire — the <code>ok: true</code> / <code>ok: false</code> envelope IS this pattern',
-              'Mất tất cả những gì union mang lại, ngay tại chỗ hẹp nhất nó đi qua: phía client quay về đoán xem mình vừa nhận tổ hợp cờ nào, mà bên ấy không có trình biên dịch nào giúp. Hãy giữ hình dạng có trường phân biệt xuyên qua đường truyền — cái phong bì <code>ok: true</code> / <code>ok: false</code> CHÍNH LÀ mẫu này',
+              'Everything the union gave you at the boundary: the client is back to guessing flag combinations without compiler help. Keep the discriminated <code>ok: true</code> / <code>ok: false</code> shape across the wire',
+              'Mất toàn bộ lợi ích của union ngay ở ranh giới: client lại phải đoán tổ hợp cờ mà không có trình biên dịch giúp. Hãy giữ hình dạng phân biệt <code>ok: true</code> / <code>ok: false</code> xuyên qua đường truyền',
             ),
             B(
-              'Nothing meaningful — the union already did its job inside the service, and what crosses the wire is JSON, which carries no types at all, so no compile-time guarantee could have survived that hop whichever shape you had chosen',
-              'Chẳng mất gì đáng kể — union đã làm xong việc của nó bên trong service, còn thứ đi qua đường truyền là JSON, thứ không mang theo kiểu nào cả, nên không bảo đảm lúc-biên-dịch nào sống sót nổi qua bước nhảy ấy dù bạn chọn hình dạng gì',
+              'Nothing meaningful — the union already did its job inside the service, and since JSON carries no types over the wire, no type safety could have crossed that boundary anyway',
+              'Chẳng mất gì đáng kể — union đã làm xong việc bên trong service, còn JSON đi qua đường truyền không mang kiểu nên bảo đảm kiểu vốn không thể vượt qua ranh giới đó',
             ),
             B(
               'Only performance: the flattened object carries three keys where the union carried two, so the response takes measurably longer to serialise and parse, and on a list endpoint that per-item overhead is what shows up in the latency numbers',
@@ -1270,16 +1292,16 @@ export default {
               'Không gì cả — một barrel chỉ re-export kiểu thì bị xoá cùng với chính các kiểu ấy, nên nó không thêm file nào vào chương trình lúc biên dịch và không sinh ra module nào lúc chạy, và đó đúng là lý do mẫu này được khuyến nghị cho các hình dạng dùng chung',
             ),
             B(
-              'Every file that touches one type pulls the whole graph into the program — slower <code>tsc</code>, defeated tree-shaking, and import cycles that surface as <code>undefined</code> at runtime depending on which module happened to load first. Import from the specific module; if a barrel must exist, at least make its re-exports <code>export type</code>',
-              'Mọi file chạm vào MỘT kiểu đều kéo cả đồ thị vào chương trình — <code>tsc</code> chậm đi, tree-shaking mất tác dụng, và sinh ra vòng import lộ ra thành <code>undefined</code> lúc chạy, tuỳ module nào tình cờ nạp trước. Hãy import từ đúng module cụ thể; nếu buộc phải có barrel thì ít nhất cho các re-export của nó là <code>export type</code>',
+              'Every file importing one type pulls the whole graph into the program — slower <code>tsc</code>, broken tree-shaking, and load-order cycles yielding <code>undefined</code>; import from specific modules or use <code>export type</code>',
+              'Mọi file chạm vào một kiểu đều kéo cả đồ thị vào chương trình — <code>tsc</code> chậm, hỏng tree-shaking, và vòng import gây <code>undefined</code> lúc chạy; hãy import trực tiếp hoặc dùng <code>export type</code>',
             ),
             B(
               'Only a stylistic cost — the compiler resolves a barrel lazily and loads just the names actually referenced, and the bundler follows the same path, so a file importing three names never pulls in the several hundred it did not ask for',
               'Chỉ tốn về mặt phong cách — trình biên dịch phân giải barrel một cách lười và chỉ nạp đúng những tên thật sự được tham chiếu, còn bộ đóng gói cũng đi theo đường đó, nên một file import ba cái tên không bao giờ kéo theo mấy trăm cái nó không hề xin',
             ),
             B(
-              'It breaks <code>isolatedModules</code> outright — a per-file transpiler cannot follow a re-export chain to decide whether a name is a type or a value, so every barrel import becomes ambiguous and the fix is to turn that flag off for the project',
-              'Nó phá vỡ hẳn <code>isolatedModules</code> — một bộ transpile theo từng file không lần được chuỗi re-export để quyết định một cái tên là kiểu hay là giá trị, nên mọi lệnh import qua barrel đều thành nhập nhằng và cách sửa là tắt cờ đó cho cả dự án',
+              'It breaks <code>isolatedModules</code> outright, because a per-file transpiler cannot trace re-export chains to distinguish types from values, forcing you to turn that flag off',
+              'Nó làm hỏng hẳn <code>isolatedModules</code>, vì bộ transpile theo từng file không lần được chuỗi re-export để phân biệt kiểu với giá trị, buộc phải tắt cờ đó',
             ),
           ],
           correct: 1,
@@ -1308,8 +1330,8 @@ export default {
               'Nó chứng minh dữ liệu lúc chạy khớp với chú thích kiểu của bạn, vì <code>strict</code> biến mọi chú thích thành một hợp đồng được cưỡng chế ở cả lúc biên dịch lẫn lúc chạy',
             ),
             B(
-              'It proves your files are consistent WITH EACH OTHER, and nothing about the bytes arriving at runtime, the database\'s actual contents, the version of a library installed, or whether the deployed image is the one you built',
-              'Nó chứng minh các file của bạn nhất quán VỚI NHAU, và không chứng minh gì về những byte đến lúc chạy, nội dung thật của cơ sở dữ liệu, phiên bản thư viện đang cài, hay chuyện ảnh đã deploy có đúng là ảnh bạn dựng ra không',
+              'It proves your files are internally consistent, nothing about runtime bytes, real database rows, installed packages, or the deployed image',
+              'Nó chứng minh các file nhất quán với nhau, không chứng minh gì về byte lúc chạy, dữ liệu thật trong DB, bản thư viện hay ảnh đã deploy',
             ),
           ],
           correct: 3,

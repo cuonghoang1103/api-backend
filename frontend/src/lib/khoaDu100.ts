@@ -28,6 +28,8 @@
  * 24/12/2026 (lượt hai ba), đếm trên cây đã gộp: THÊM bốn khoá đỏ vừa đủ video giọng mới: kubernetes (52), azure-devops (53),
  * statistics-and-probability (65, theo ngoại lệ trên) và introduction-to-computer-science (44). linux-bash đếm lại 97 bài. Không khoá nào phải gỡ.
  * Vẫn CHƯA gắn dù đủ video: aws-devops-pro (59/60 bài chữ là đề cương), cloud-aws (25/98 bài chữ là đề cương), discrete-mathematics (31 bài chữ chưa có video).
+ * 25/12/2026 lên XANH python và forward-deployed-engineer, đếm trên cây lượt 27: đủ video giọng mới, mọi chương nội dung có quiz và Code Lab
+ * (Chương 11 của Python là dự án, không có quiz riêng), đủ đề PT1–3 / PE / FE (đề có lượt giải độc lập không thấy đáp án).
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -60,6 +62,8 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '68/68 bài có video giọng mới · Code Lab 60 bài · quiz 13 chương · đề FE/PE/PT' },
   'api-design': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 78 bài · quiz 13 chương · đề FE/PE/PT' },
   'operating-systems': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '94/94 bài có video giọng mới · OSG202 · Code Lab 56 bài, 208 đề · quiz 23 · 29 đề FE, 4 đề PE' },
+  'python': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 63 bài, 110 đề · quiz 12 chương · đề FE/PE/PT' },
+  'forward-deployed-engineer': { mau: 'xanh', ngay: '25/12/2026', ghiChu: '93/93 bài có video giọng mới · Code Lab 48 bài, 68 đề · quiz 13 chương · đề FE/PE/PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },

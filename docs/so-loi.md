@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 25/12/2026 — Cả web — máy không dùng card đồ hoạ thì cuộn giật, dù tuyết và robot rất nhẹ (LOPMO2512)
+- **Triệu chứng:** chủ web lướt trên máy khác thấy "lag lag giật giật". Giả lập Chrome vẽ bằng phần mềm: 12 tới 35% khung trên 25 ms khi cuộn; mọi loại máy có card đồ hoạ, kể cả CPU chậm 4 lần, đều gần 0%.
+- **Nguyên nhân:** `backdrop-filter: blur()` của thanh trên cùng (`layout/nav/nav.module.css`) và tám nhãn tên ở làng (`agentWorld.css`): lớp mờ phải tính lại ở mỗi khung khi trang trượt. Tuyết hay robot chỉ làm nặng thêm vì nằm phía sau lớp đó.
+- **Cách sửa:** bộ điều tiết chung bốn nấc (`cuongmini/mucMay.ts`, `luatMuot.ts`); từ nấc 1 bỏ lớp mờ, thay nền đặc cùng màu. Máy vẽ bằng phần mềm nhận ra từ tên bộ vẽ WebGL nên vào nấc 1 ngay. Kèm: thay `.app-main:has([data-nen-tran])` bằng lớp trên `<html>`.
+- **Ảnh hưởng:** người dùng máy ảo, máy cũ, trình duyệt tắt tăng tốc phần cứng, ở mọi trang.
+- **Bài học:** đo cả khi không có card đồ hoạ (`scripts/do-muot.mjs`), chậm CPU thôi không lộ ra loại lỗi này. Giấu từng thứ một rồi đo, đừng đoán: thứ ai cũng nghi là tuyết, thủ phạm lại là thanh menu.
+
 ### 25/12/2026 — Trang chủ — lúc ông Noel thả quà luồng chính bận gấp mấy lần, đỉnh chừng 9% trong 5 giây (QUANHIP2512)
 - **Triệu chứng:** đo web thật, 40 giây có cảnh quà thêm 1,9 điểm luồng chính (mốc 1,5), dồn hết vào lúc vẫy và lúc quà rơi: 82 khung một giây.
 - **Nguyên nhân:** robot, hộp quà, mười lăm ngôi sao và xe tuần lộc mỗi thứ một nhịp riêng nên số khung cộng dồn; hễ robot vẽ lại thì hoạt hình CSS của xe bị kéo về luồng chính, đòi khung liên tiếp.

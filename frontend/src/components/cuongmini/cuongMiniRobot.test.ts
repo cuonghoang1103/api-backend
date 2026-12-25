@@ -5,7 +5,7 @@ import { it } from 'node:test';
 import { DANG, KICH_BAN, TAM_VOI, TAY, TRANG_THAI, canhTay, daiKichBan, moiDang, vai } from './dang';
 import { chonMat, chonViec, huongNhin, nghiGiua, trangEm, viecKhiBam } from './dieuKhienRobot';
 import { NGU_SAU, laCamOn, laKhuya } from './giacQuan';
-import { docNho, quyetNac } from './mucMay';
+import { quyetNac } from './mucMay';
 
 const css = fs.readFileSync(new URL('./cuongMiniRobot.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const hinh = fs.readFileSync(new URL('./hinhRobot.tsx', import.meta.url), 'utf8');
@@ -25,7 +25,7 @@ it('nhận ra lời cảm ơn và giờ khuya', () => {
   const g = (h: number) => laKhuya(new Date(2026, 11, 24, h, 30)); assert.deepEqual([22, 23, 0, 4, 5, 12].map(g), [false, true, true, true, false, false]);
 });
 it('mặc định đủ hiệu ứng cho mọi máy; người dùng chọn thì theo họ, kể cả khi phiên này đã bị hạ; không đoán theo cấu hình máy', () => {
-  assert.equal(quyetNac(null, 0), 0); assert.equal(quyetNac(null, 2), 2); assert.equal(quyetNac('du', 3), 0); assert.equal(quyetNac('nhe', 0), 3); assert.deepEqual([docNho(null), docNho('2,1'), docNho('9,x')], [[0, 0], [2, 1], [0, 0]]);
+  assert.equal(quyetNac(null, 0), 0); assert.equal(quyetNac(null, 2), 2); assert.equal(quyetNac('du', 3), 0); assert.equal(quyetNac('nhe', 0), 3);
   for (const t of ['./mucMay.ts', './luatMuot.ts']) assert.doesNotMatch(fs.readFileSync(new URL(t, import.meta.url), 'utf8'), /hardwareConcurrency|deviceMemory|saveData|setInterval/);
 });
 it('mắt nhìn theo chuột trong khoảng nhỏ, xa quá thì nhìn thẳng', () => { assert.deepEqual(huongNhin(2000, 0), [0, 0]); const [x, y] = huongNhin(300, -300); assert.ok(x > 0 && x <= 3 && y < 0 && y >= -2.1); });

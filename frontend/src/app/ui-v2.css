@@ -885,3 +885,6 @@ html.ui-v2 .ct-the-hs__dong {
 /* /code-lab (.cl-root): đã có thiết kế riêng — chỉ gộp màu phụ về tím chính + bo nhỏ lại */
 :root.ui-v2 .cl-root { --cl-accent-2: var(--c-accent); }
 :root.ui-v2 .cl-hero { border-radius: 14px; }
+
+/* Bộ điều tiết (cuongmini/mucMay.ts) thấy trang giật thì thôi lớp mờ của nút phát phủ trên khung video bài học: nền nút đã là đen 40%. */
+html[data-nac]:not([data-nac='0']) .app-main .backdrop-blur-sm.bg-black\/40 { backdrop-filter: none; -webkit-backdrop-filter: none; }

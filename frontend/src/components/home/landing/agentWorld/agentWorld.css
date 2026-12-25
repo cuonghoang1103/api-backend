@@ -396,6 +396,8 @@ html[data-mua='dong'] .aw-c-snow { display: inline; }
   -webkit-backdrop-filter: blur(4px);
   transition: color 0.2s ease;
 }
+/* Tám lớp mờ nhỏ này một mình làm 9% khung giật khi cuộn trang chủ ở máy không card đồ hoạ (đo 25/12/2026). Trang giật thì thôi, xem cuongmini/mucMay.ts. */
+html[data-nac]:not([data-nac='0']) .aw-name { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .aw-agent-panda .aw-name { font-weight: 700; }
 .aw-agent[data-lane='1'] .aw-name { top: auto; bottom: calc(100% + 4px); opacity: 0.88; }
 .aw-agent-researcher .aw-name { bottom: calc(100% + 16px); }

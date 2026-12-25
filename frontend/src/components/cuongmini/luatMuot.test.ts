@@ -1,7 +1,7 @@
 /** npx tsx --test frontend/src/components/cuongmini/luatMuot.test.ts */
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
-import { BAT_DAU, CUON_NAC, EM_BAO_LAU, NHIP_NAC, THU_NANG, TUYET_NAC, buoc, doDoan, khungCham, xepHang, type TrangThai } from './luatMuot';
+import { BAT_DAU, CUON_NAC, EM_BAO_LAU, NHIP_NAC, THU_NANG, TUYET_NAC, buoc, doDoan, khungCham, moDau, veBangPhanMem, vietNho, xepHang, HAN_NHO, type TrangThai } from './luatMuot';
 
 const D = (giat: number) => ({ giat, max: giat ? 60 : 17, so: 80 });
 const chay = (t: TrangThai, ds: ReadonlyArray<readonly [number, number]>) => ds.reduce((a, [g, luc]) => buoc(a, D(g), luc), t);
@@ -26,4 +26,13 @@ it('máy bận việc khác hoặc trang tự nặng: hạ hai lần không đ�
 });
 it('nấc nào cũng còn tuyết và robot; thưa dần chứ không bỏ', () => {
   for (const b of [TUYET_NAC, CUON_NAC]) { assert.equal(b.length, 4); assert.ok(b.every((x) => x > 0)); for (let i = 1; i < 4; i += 1) assert.ok(b[i] <= b[i - 1]); } for (let i = 1; i < 4; i += 1) assert.ok(NHIP_NAC[i] > NHIP_NAC[i - 1]); assert.ok(khungCham(30, 1) && khungCham(0, 8) && !khungCham(10, 3));
+});
+it('máy vẽ bằng phần mềm vào nấc 1 ngay và không thử lên lại lớp mờ; máy có card đồ hoạ bắt đầu đủ', () => {
+  for (const x of ['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)', 'llvmpipe (LLVM 17.0.6, 256 bits)', 'Microsoft Basic Render Driver', null]) assert.ok(veBangPhanMem(x), String(x));
+  for (const x of ['ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)', 'ANGLE (NVIDIA, NVIDIA GeForce GTX 1650)', 'Mesa Intel(R) UHD Graphics 620 (KBL GT2)', 'Adreno (TM) 640', 'Mozilla', '']) assert.ok(!veBangPhanMem(x), x);
+  assert.deepEqual([moDau(null, true, 0).nac, moDau(null, true, 0).san], [1, 1]); assert.deepEqual([moDau(null, false, 0).nac, moDau(null, false, 0).san], [0, 0]); let t = moDau(null, true, 0); for (let i = 0; i < 20; i += 1) t = buoc(t, D(0), i * 30_000); assert.equal(t.nac, 1);
+});
+it('nhớ nấc cho lần mở sau, và luôn có đường lên: êm thì nâng dần, sàn cũ quá bảy ngày thì bỏ', () => {
+  const t = { ...BAT_DAU(2, 1) }; const s = vietNho(t, 1000); assert.equal(s, '2,1,1000'); assert.deepEqual([moDau(s, false, 2000).nac, moDau(s, false, 2000).san], [2, 1]); assert.equal(moDau(s, false, 1001 + HAN_NHO).san, 0); for (const x of ['x', '9,0,1', '1,1']) assert.equal(moDau(x, false, 5).nac, 0);
+  let u = moDau(s, false, 2 * HAN_NHO); for (let i = 0; i < 12; i += 1) u = buoc(u, D(0), i * 20_000); assert.equal(u.nac, 0);
 });

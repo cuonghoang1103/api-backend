@@ -2,7 +2,7 @@
  * Luật của bộ điều tiết hiệu ứng (25/12/2026). Thuần, không đụng trình duyệt, có test (luatMuot.test.ts). Phần đo và báo ở mucMay.ts.
  *
  * Bốn nấc, hạ theo thứ tự ít ai nhận ra. Nấc nào cũng còn CuongMini, tuyết và quà Noel:
- *   0 đủ hết · 1 robot và tuyết thưa nhịp hơn, lúc cuộn ít bông hơn · 2 bớt số bông, bớt lớp mờ của khung · 3 tuyết đọng nằm yên, chỉ vài bông rơi, robot bày trò êm.
+ *   0 đủ hết · 1 bỏ lớp mờ của thanh trên (thứ tốn nhất ở máy không card đồ hoạ, layout/nav/nav.module.css), robot và tuyết thưa nhịp hơn · 2 bớt số bông · 3 tuyết đọng nằm yên, chỉ vài bông rơi, robot bày trò êm.
  * Hạ nhanh, nâng chậm. Nâng lên mà giật lại thì coi như máy này chỉ hợp nấc dưới, giữ tới hết phiên: không nhấp nháy giữa hai nấc.
  */
 export type Nac = 0 | 1 | 2 | 3;
@@ -27,6 +27,20 @@ export interface TrangThai {
   /** đoạn giật ngay trước lần hạ gần nhất, để biết hạ có đỡ không */ truocHa: number | null; /** hạ rồi mà không đỡ bao nhiêu lần: lỗi không ở hiệu ứng (máy đang bận, hoặc chính trang nặng) */ khongDo: number;
 }
 export const BAT_DAU = (nac: Nac = 0, san: Nac = 0): TrangThai => ({ nac, san, lien: 0, emTu: null, lucNang: null, truocHa: null, khongDo: 0 });
+/** Nấc đã học được thì nhớ cho lần mở sau, viết gọn "nấc,sàn,lúc nào". Quá hạn này thì bỏ sàn, để máy đã khoẻ lại có đường lên. */
+export const HAN_NHO = 7 * 86_400_000;
+export const vietNho = (t: TrangThai, luc: number): string => `${t.nac},${t.san},${Math.round(luc)}`;
+/**
+ * Bắt đầu một lần mở trang. `mem`: máy vẽ trang bằng phần mềm (không dùng card đồ hoạ), thì vào nấc 1 ngay và không thử lên nấc 0: thứ nấc 1 bỏ là lớp mờ,
+ * máy loại này không kham nổi (đo web thật: 5 tới 35% khung giật vì nó).
+ */
+export function moDau(tho: string | null, mem: boolean, nay: number): TrangThai {
+  const m = /^([0-3]),([0-3]),(\d{1,15})$/.exec(tho ?? ''); const nen: Nac = mem ? 1 : 0; const lon = (a: number): Nac => Math.max(a, nen) as Nac; if (!m) return BAT_DAU(nen, nen);
+  const cu = nay - Number(m[3]); return BAT_DAU(lon(Number(m[1])), lon(cu >= 0 && cu < HAN_NHO ? Number(m[2]) : 0));
+}
+/** Tên bộ vẽ WebGL cho biết đang vẽ bằng phần mềm. Không có WebGL cũng coi là vậy. */
+export const veBangPhanMem = (ten: string | null): boolean => ten === null || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(ten);
+
 const ha = (t: TrangThai, giat: number, nay: number): TrangThai => {
   if (t.nac >= NAC_CUOI) return { ...t, lien: 0, emTu: null }; const nac = (t.nac + 1) as Nac; const vuaNang = t.lucNang !== null && nay - t.lucNang < THU_NANG;
   return { ...t, nac, san: vuaNang ? nac : t.san, lien: 0, emTu: null, lucNang: null, truocHa: giat };

@@ -513,8 +513,8 @@ export default {
               '22 nghiêm trọng hơn. Mã thoát 6 nghĩa là curl lùi về một địa chỉ đã lưu tạm rồi chạy tiếp, còn 22 nghĩa là cuộc truyền bị bỏ dở giữa phần thân và file tải về không trọn vẹn.',
             ),
             B(
-              '6 never reached the network: the name could not be resolved, so this is DNS or a typo in the hostname and the remote application is not implicated at all. 22 means the connection worked end to end and the application answered with a 4xx or 5xx — a real HTTP error that <code>-f</code> turned into a non-zero exit.',
-              '6 chưa hề chạm tới mạng: cái tên không phân giải được, nên đây là chuyện DNS hoặc gõ sai tên máy và ứng dụng ở xa hoàn toàn vô can. 22 nghĩa là kết nối chạy suốt từ đầu tới cuối và ứng dụng trả lời bằng 4xx hoặc 5xx — một lỗi HTTP thật mà <code>-f</code> đã biến thành mã thoát khác 0.',
+              '6 never reached the application server: DNS resolution failed (a bad DNS server or a hostname typo), so the app is not at fault. 22 means the server replied with 4xx or 5xx, which <code>-f</code> turned into a non-zero exit.',
+              '6 chưa hề chạm tới máy chủ ứng dụng: phân giải DNS thất bại (máy chủ DNS lỗi hoặc gõ sai tên miền), nên ứng dụng vô can. 22 nghĩa là máy chủ đã trả về 4xx hoặc 5xx, và <code>-f</code> biến nó thành mã thoát khác 0.',
             ),
             B(
               'Neither should stop the script. <code>-S</code> makes curl print the message but keep the exit status at 0, which is the point of combining it with <code>-s</code>, so the script continues in both cases and the numbers shown are diagnostic only.',
@@ -523,8 +523,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Both were measured. The five exit codes map onto the four layers from Lesson 9.1, which is what lets a health-check script report WHICH layer broke instead of "the check failed": 6 = DNS, 7 = nothing listening or a firewall, 22 = the application said no, 28 = it connected and then stalled, 35 and 60 = TLS. Retrying is right for 7 and 28 and pointless for 6 and 22 — a 404 will still be a 404 in five seconds. Note also what <code>-S</code> actually does: it restores the error MESSAGE that <code>-s</code> suppressed. It changes no exit status.',
-            'Cả hai đều đã đo thật. Năm mã thoát ánh xạ vào bốn tầng của bài 9.1, và đó là thứ cho phép một script kiểm sức khoẻ báo TẦNG NÀO hỏng thay vì "phép kiểm thất bại": 6 = DNS, 7 = không có gì lắng nghe hoặc có tường lửa, 22 = ứng dụng nói không, 28 = kết nối được rồi đứng im, 35 và 60 = TLS. Thử lại là đúng với 7 và 28 nhưng vô nghĩa với 6 và 22 — một mã 404 thì năm giây nữa vẫn là 404. Cũng để ý <code>-S</code> thật ra làm gì: nó trả lại THÔNG BÁO lỗi mà <code>-s</code> đã dập đi. Nó không đổi mã thoát nào cả.',
+            'Both were measured. The five exit codes map onto the four layers from Lesson 9.1, which is what lets a health-check script report WHICH layer broke instead of "the check failed": 6 = DNS, 7 = nothing listening or a firewall, 22 = the application said no, 28 = it connected and then stalled, 35 and 60 = TLS. Retrying makes sense for transient 7 and 28 failures (and sometimes a brief DNS hiccup in 6), but is pointless for a misspelled hostname in 6 or a 404 in 22 — a missing URL will still be 404 five seconds later. Note also what <code>-S</code> actually does: it restores the error MESSAGE that <code>-s</code> suppressed. It changes no exit status.',
+            'Cả hai đều đã đo thật. Năm mã thoát ánh xạ vào bốn tầng của bài 9.1, và đó là thứ cho phép một script kiểm sức khoẻ báo TẦNG NÀO hỏng thay vì "phép kiểm thất bại": 6 = DNS, 7 = không có gì lắng nghe hoặc có tường lửa, 22 = ứng dụng nói không, 28 = kết nối được rồi đứng im, 35 và 60 = TLS. Thử lại hợp lý với lỗi tạm thời ở 7 và 28 (và đôi khi với trục trặc DNS thoáng qua ở 6), nhưng vô nghĩa với lỗi gõ sai tên miền ở 6 hay mã 404 ở 22 — một URL không tồn tại thì năm giây nữa vẫn là 404. Cũng để ý <code>-S</code> thật ra làm gì: nó trả lại THÔNG BÁO lỗi mà <code>-s</code> đã dập đi. Nó không đổi mã thoát nào cả.',
           ),
         }),
 
@@ -607,37 +607,41 @@ export default {
         // q7 · đáp án 2
         mcq({
           prompt: B(
-            'You start a twenty-minute build on a server and then close the laptop lid:' + code(
-              "ssh vps '/srv/app/build.sh &'\n" +
-              '# ssh returns immediately, exit 0',
+            'You SSH into a server, start a twenty-minute build in the background so you can keep using the prompt, and ten minutes later close your laptop lid (dropping the SSH connection):' + code(
+              '$ ssh vps\n' +
+              'vps$ /srv/app/build.sh &\n' +
+              '[1] 4821\n' +
+              '# 10 minutes later: laptop sleeps, SSH connection drops',
             ) + 'What happens to the build, and what should have been used?',
-            'Bạn khởi động một lượt dựng hai mươi phút trên máy chủ rồi gập laptop lại:' + code(
-              "ssh vps '/srv/app/build.sh &'\n" +
-              '# ssh trả về ngay, mã thoát 0',
+            'Bạn SSH vào một máy chủ, đẩy một lượt dựng hai mươi phút xuống nền để tiếp tục gõ lệnh, rồi mười phút sau gập laptop lại (làm đứt kết nối SSH):' + code(
+              '$ ssh vps\n' +
+              'vps$ /srv/app/build.sh &\n' +
+              '[1] 4821\n' +
+              '# 10 phút sau: laptop ngủ, kết nối SSH đứt',
             ) + 'Chuyện gì xảy ra với lượt dựng đó, và đáng lẽ phải dùng gì?',
           ),
           options: [
             B(
-              'It completes normally. The <code>&amp;</code> detaches the process from the terminal, which is the whole purpose of backgrounding, so the build outlives the SSH session and writes its output to <code>nohup.out</code>.',
-              'Nó chạy xong bình thường. Dấu <code>&amp;</code> tách tiến trình khỏi terminal, và đó chính là mục đích của việc đẩy xuống nền, nên lượt dựng sống lâu hơn phiên SSH và ghi kết quả vào <code>nohup.out</code>.',
+              'It finishes normally. The trailing <code>&amp;</code> detaches the job from the SSH session and its terminal, so the build ignores the dropped connection and redirects its remaining output into <code>nohup.out</code> automatically.',
+              'Nó chạy xong bình thường. Dấu <code>&amp;</code> ở cuối tách job khỏi phiên SSH và terminal, nên lượt dựng bỏ qua việc đứt kết nối và tự động chuyển hướng phần đầu ra còn lại vào <code>nohup.out</code>.',
             ),
             B(
-              'It is killed the moment <code>ssh</code> returns, before doing anything at all, because a non-interactive SSH command runs with no controlling terminal and a backgrounded job cannot be scheduled without one.',
-              'Nó bị giết ngay khoảnh khắc <code>ssh</code> trả về, trước khi kịp làm gì, vì một lệnh SSH không tương tác chạy mà không có terminal điều khiển và một job nền không thể được lập lịch nếu thiếu terminal.',
+              'It is killed the moment the shell prints <code>[1] 4821</code> and returns the prompt, because an interactive SSH shell cannot keep a background job scheduled once the foreground prompt is ready for the next command.',
+              'Nó bị giết ngay khoảnh khắc shell in ra <code>[1] 4821</code> và trả lại dấu nhắc lệnh, vì một shell SSH tương tác không thể duy trì job nền một khi tiền cảnh đã sẵn sàng nhận lệnh mới.',
             ),
             B(
-              'The build dies partway through when the session ends and SIGHUP is delivered, while <code>ssh</code> has already reported success — so the failure is silent. Detach it from the session properly: <code>ssh vps \'tmux new -d -s build /srv/app/build.sh\'</code>, or wrap it in <code>nohup</code>, or make it a systemd unit.',
-              'Lượt dựng chết giữa chừng khi phiên kết thúc và SIGHUP được gửi tới, trong khi <code>ssh</code> thì đã báo thành công rồi — nên chỗ hỏng là im lặng. Hãy tách nó khỏi phiên cho đúng: <code>ssh vps \'tmux new -d -s build /srv/app/build.sh\'</code>, hoặc bọc bằng <code>nohup</code>, hoặc biến nó thành một unit của systemd.',
+              'It dies partway through: <code>&amp;</code> keeps the job in the SSH session, so when the PTY closes, <code>SIGHUP</code> kills the shell and its jobs. Use <code>tmux new -d</code>, <code>nohup</code> with redirected I/O, or a systemd unit.',
+              'Nó chết giữa chừng: <code>&amp;</code> vẫn giữ job trong phiên SSH, nên khi PTY đóng lại, <code>SIGHUP</code> giết shell cùng các job. Hãy dùng <code>tmux new -d</code>, <code>nohup</code> kèm chuyển hướng I/O, hoặc một unit systemd.',
             ),
             B(
-              'Nothing runs at all: <code>ssh</code> refuses to execute a command ending in <code>&amp;</code> because the trailing ampersand is stripped by the remote shell before parsing, leaving an incomplete command line that fails with a syntax error.',
-              'Không có gì chạy cả: <code>ssh</code> từ chối thực thi một lệnh kết thúc bằng <code>&amp;</code> vì dấu và ở cuối bị shell ở xa gỡ đi trước khi phân tích, để lại một dòng lệnh dở dang hỏng với lỗi cú pháp.',
+              'It pauses when the SSH connection drops and automatically resumes the next time you run <code>ssh vps</code>, because OpenSSH freezes background jobs in the user\'s session until the same account reconnects.',
+              'Nó tạm dừng khi kết nối SSH đứt và tự động chạy tiếp lần sau khi bạn gõ <code>ssh vps</code>, vì OpenSSH đóng băng các job nền trong phiên người dùng cho tới khi đúng tài khoản đó kết nối lại.',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'Backgrounding with <code>&amp;</code> removes the job from the shell\'s foreground; it does not remove it from the session. When the SSH connection ends, SIGHUP goes to the session\'s processes and the build dies — typically minutes in, with a half-written artefact and an <code>ssh</code> that exited 0 an hour ago. <code>tmux new -d</code> is the best of the three answers because you can attach later and see what actually happened; <code>nohup</code> only redirects the signal and the output. And anything that must also survive a reboot belongs in a systemd unit, which is Chapter 11.',
-            'Đẩy xuống nền bằng <code>&amp;</code> chỉ gỡ job khỏi tiền cảnh của shell; nó không gỡ job khỏi phiên. Khi kết nối SSH kết thúc, SIGHUP đi tới các tiến trình của phiên và lượt dựng chết — thường là chết giữa chừng, để lại một hiện vật viết dở và một lệnh <code>ssh</code> đã thoát 0 từ một tiếng trước. <code>tmux new -d</code> là câu trả lời tốt nhất trong ba cách vì bạn gắn lại được sau đó để xem chuyện gì thật sự xảy ra; <code>nohup</code> chỉ chuyển hướng tín hiệu và đầu ra. Còn thứ gì phải sống qua cả một lần khởi động lại máy thì thuộc về một unit của systemd, tức chương 11.',
+            'Backgrounding with <code>&amp;</code> only takes the job out of the shell\'s foreground; it does not detach it from the interactive session. When the SSH connection drops, the pseudo-terminal (PTY) closes, sending <code>SIGHUP</code> to the interactive shell, which forwards <code>SIGHUP</code> to its jobs — killing the build partway through and leaving a half-written artifact. (Non-interactive <code>ssh vps \'/srv/app/build.sh &amp;\'</code> is a separate trap: without redirecting stdout and stderr, <code>ssh</code> hangs waiting for those descriptors to close instead of returning immediately.) <code>tmux new -d</code> is the cleanest answer because you can reattach later and inspect the output; <code>nohup</code> needs redirected I/O (<code>&gt;build.log 2&gt;&amp;1 &lt;/dev/null</code>) and only shields against <code>SIGHUP</code>. Anything that must also survive a reboot belongs in a systemd unit (Chapter 11).',
+            'Đẩy xuống nền bằng <code>&amp;</code> chỉ gỡ job khỏi tiền cảnh của shell; nó không tách job khỏi phiên tương tác. Khi kết nối SSH đứt, pseudo-terminal (PTY) đóng lại và gửi <code>SIGHUP</code> tới shell tương tác, rồi shell chuyển tiếp <code>SIGHUP</code> tới các job của nó — giết lượt dựng giữa chừng và để lại một bản dựng dở dang. (Lệnh không tương tác <code>ssh vps \'/srv/app/build.sh &amp;\'</code> lại là một cái bẫy khác: nếu không chuyển hướng stdout và stderr thì <code>ssh</code> sẽ treo chờ các bộ mô tả file đó đóng chứ không trả về ngay.) <code>tmux new -d</code> là cách gọn nhất vì bạn gắn lại sau đó để xem kết quả được; <code>nohup</code> cần chuyển hướng I/O (<code>&gt;build.log 2&gt;&amp;1 &lt;/dev/null</code>) và chỉ chặn <code>SIGHUP</code>. Còn thứ gì phải sống qua cả lần khởi động lại máy thì đưa vào unit systemd (Chương 11).',
           ),
         }),
 
@@ -661,12 +665,12 @@ export default {
           ),
           options: [
             B(
-              'rsync did exactly what it was told — make the destination match the source — so a build that failed and left <code>dist/</code> empty erases production, and it reports success. Guard it: refuse to sync when the source is empty, and add <code>--max-delete=50</code> so an unexpected mass deletion aborts.',
-              'rsync làm đúng thứ nó được bảo — làm cho đích khớp với nguồn — nên một lượt dựng hỏng để lại <code>dist/</code> rỗng sẽ xoá trắng production, và nó báo thành công. Hãy chốt lại: từ chối đồng bộ khi nguồn rỗng, và thêm <code>--max-delete=50</code> để một lần xoá hàng loạt bất thường bị bỏ dở.',
+              'rsync mirrored an empty source and wiped production with exit 0. Guard deploy scripts by refusing an empty source, and add <code>--max-delete=50</code> to cap larger wipes at 50 deletions (exit 25).',
+              'rsync sao gương đúng nguồn rỗng và xoá sạch production với mã thoát 0. Hãy chốt bằng cách từ chối nguồn rỗng, và thêm <code>--max-delete=50</code> để giới hạn các vụ xoá lớn ở tối đa 50 mục (mã 25).',
             ),
             B(
-              'The trailing slash on the source is what caused the deletion; without it rsync would have created <code>dst/empty/</code> and left the two files alone, so removing that one character is the fix.',
-              'Dấu gạch chéo cuối ở nguồn mới là thứ gây ra việc xoá; không có nó thì rsync đã tạo <code>dst/empty/</code> và để yên hai file kia, nên bỏ đúng một ký tự đó là cách chữa.',
+              'The trailing slash on the source tells <code>--delete</code> to wipe the destination; removing it still syncs the build contents directly into <code>dst/</code> while keeping existing files safe when the source is empty.',
+              'Dấu gạch chéo cuối ở nguồn bảo <code>--delete</code> xoá sạch đích; bỏ ký tự đó vẫn đồng bộ thẳng nội dung build vào <code>dst/</code> trong khi giữ nguyên file cũ nếu nguồn rỗng.',
             ),
             B(
               'This is a bug in <code>--delete</code>: it is documented to skip the deletion pass entirely when the source contains no files, and an exit status of 0 with an emptied destination means the rsync build on this machine needs upgrading.',
@@ -679,16 +683,16 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Measured: exit 0, destination emptied, no warning of any kind. This is not a bug — it is the definition of a mirror, and it is why <code>--delete</code> deserves the same respect as <code>rm -rf</code>. Three cheap defences, all from Lesson 9.4: run it once with <code>--dry-run</code> and read the <code>*deleting</code> lines; use <code>--delete-after</code> so deletions happen only once the transfer has succeeded; and cap the damage with <code>--max-delete=50</code>. The line that matters most in a deploy script is the precondition — <code>[ -n "$(ls -A "$src")" ] || die "source is empty, refusing to sync"</code> — because it turns "the build failed and rsync then emptied production" into a refusal with a clear message.',
-            'Đo thật: mã thoát 0, đích bị dọn sạch, không một lời cảnh báo nào. Đây không phải lỗi — đó là định nghĩa của một bản sao gương, và vì thế <code>--delete</code> xứng đáng được kính trọng ngang <code>rm -rf</code>. Ba lá chắn rẻ tiền, đều lấy từ bài 9.4: chạy một lượt với <code>--dry-run</code> rồi đọc các dòng <code>*deleting</code>; dùng <code>--delete-after</code> để việc xoá chỉ diễn ra sau khi truyền xong; và chặn thiệt hại bằng <code>--max-delete=50</code>. Dòng quan trọng nhất trong một script deploy là điều kiện tiên quyết — <code>[ -n "$(ls -A "$src")" ] || die "nguồn rỗng, từ chối đồng bộ"</code> — vì nó biến "lượt dựng hỏng rồi rsync dọn sạch production" thành một lời từ chối kèm thông báo rõ ràng.',
+            'Measured: exit 0, destination emptied, no warning of any kind. This is not a bug — it is the definition of a mirror, and it is why <code>--delete</code> deserves the same respect as <code>rm -rf</code>. Three cheap defenses, all from Lesson 9.4: run it once with <code>--dry-run</code> and read the <code>*deleting</code> lines; use <code>--delete-after</code> so deletions happen only once the transfer has succeeded; and cap the blast radius with <code>--max-delete=50</code> (note it still deletes up to 50 items before skipping the rest and exiting 25, rather than canceling before deleting anything). That is why the precondition matters most in a deploy script — <code>[ -n "$(ls -A "$src")" ] || die "source is empty, refusing to sync"</code> — because it refuses before a single file is touched.',
+            'Đo thật: mã thoát 0, đích bị dọn sạch, không một lời cảnh báo nào. Đây không phải lỗi — đó là định nghĩa của một bản sao gương, và vì thế <code>--delete</code> xứng đáng được kính trọng ngang <code>rm -rf</code>. Ba lá chắn rẻ tiền, đều lấy từ bài 9.4: chạy một lượt với <code>--dry-run</code> rồi đọc các dòng <code>*deleting</code>; dùng <code>--delete-after</code> để việc xoá chỉ diễn ra sau khi truyền xong; và giới hạn thiệt hại bằng <code>--max-delete=50</code> (lưu ý nó vẫn xoá tới tối đa 50 mục rồi mới bỏ qua phần còn lại và thoát mã 25, chứ không huỷ trước khi xoá). Vì thế điều kiện tiên quyết mới là dòng quan trọng nhất trong script deploy — <code>[ -n "$(ls -A "$src")" ] || die "nguồn rỗng, từ chối đồng bộ"</code> — vì nó từ chối ngay trước khi đụng tới bất kỳ file nào.',
           ),
         }),
 
         // q9 · đáp án 1
         mcq({
           prompt: B(
-            'A client cannot reach port 3000 on your VPS. You run <code>tcpdump</code> on the server while the client retries, and it prints nothing at all — not one packet. What has that single observation ruled out?',
-            'Một trình khách không với tới được cổng 3000 trên VPS của bạn. Bạn chạy <code>tcpdump</code> trên máy chủ trong lúc trình khách thử lại, và nó không in ra gì cả — không một gói tin nào. Chỉ một quan sát đó đã loại trừ được những gì?',
+            'A client cannot reach port 3000 on your VPS. You run <code>tcpdump -ni any port 3000</code> on the server while the client retries, and it prints nothing at all — not one packet. What has that single observation ruled out?',
+            'Một trình khách không với tới được cổng 3000 trên VPS của bạn. Bạn chạy <code>tcpdump -ni any port 3000</code> trên máy chủ trong lúc trình khách thử lại, và nó không in ra gì cả — không một gói tin nào. Chỉ một quan sát đó đã loại trừ được những gì?',
           ),
           options: [
             B(
@@ -696,22 +700,22 @@ export default {
               'Nó loại trừ DNS. Một gói tin không bao giờ tới nghĩa là trình khách phân giải tên ra một địa chỉ không tồn tại, và bước tiếp theo là chạy <code>dig +short</code> ở phía trình khách trước khi đụng lại vào máy chủ.',
             ),
             B(
-              'It rules out both the host firewall and the bind address, because neither can stop a packet from being SEEN arriving. The block is upstream of the machine — a cloud security group, a network ACL, or the wrong IP entirely — and no amount of <code>ufw</code> configuration will change it.',
-              'Nó loại trừ cả tường lửa của máy lẫn địa chỉ gắn, vì không cái nào ngăn được việc THẤY một gói tin đi tới. Chỗ chặn nằm phía trên cái máy — một nhóm bảo mật của đám mây, một ACL mạng, hoặc hoàn toàn sai địa chỉ IP — và cấu hình <code>ufw</code> bao nhiêu cũng không đổi được.',
+              'Both the host firewall and the bind address — neither can stop a packet from being SEEN arriving. The block is before the server (client outbound rule, cloud security group, network ACL, or wrong IP), so changing <code>ufw</code> will not help.',
+              'Cả tường lửa của máy lẫn địa chỉ gắn — không cái nào ngăn được việc THẤY gói tin đi tới. Chỗ chặn nằm trước máy chủ (tường lửa chiều đi ở trình khách, nhóm bảo mật đám mây, ACL mạng, hoặc sai IP), nên chỉnh <code>ufw</code> vô ích.',
             ),
             B(
               'It rules out the cloud security group. Provider firewalls drop traffic after it reaches the network interface, so a dropped packet still appears in <code>tcpdump</code> — an empty capture means the packet was never sent, which points at the client.',
               'Nó loại trừ nhóm bảo mật của đám mây. Tường lửa của nhà cung cấp vứt lưu lượng sau khi nó tới card mạng, nên gói bị vứt vẫn hiện trong <code>tcpdump</code> — bản chụp rỗng nghĩa là gói chưa bao giờ được gửi, và điều đó chĩa vào trình khách.',
             ),
             B(
-              'It rules out nothing useful. <code>tcpdump</code> only captures traffic on the interface named with <code>-i</code>, and since a service on 3000 is usually behind a proxy, the packets are travelling on the loopback interface where a capture on <code>eth0</code> cannot see them.',
-              'Nó không loại trừ được gì hữu ích. <code>tcpdump</code> chỉ bắt lưu lượng trên giao diện chỉ định bằng <code>-i</code>, và vì một dịch vụ ở cổng 3000 thường nằm sau proxy nên gói tin đi trên giao diện loopback, chỗ mà một bản chụp trên <code>eth0</code> không thấy được.',
+              'It rules out nothing useful. Even with <code>-i any</code>, <code>tcpdump</code> skips the loopback interface and captures packets only after <code>ufw</code> finishes filtering, so a host firewall rule or local proxy could still be dropping the traffic.',
+              'Nó không loại trừ được gì hữu ích. Kể cả với <code>-i any</code>, <code>tcpdump</code> vẫn bỏ qua giao diện loopback và chỉ bắt gói tin sau khi <code>ufw</code> lọc xong, nên một luật tường lửa của máy hay proxy cục bộ vẫn có thể đang vứt lưu lượng.',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'A host firewall drops the packet AFTER the kernel has received it, so <code>tcpdump</code> still sees the SYN — that is the whole reason the tool settles this question. Seeing the SYN with no reply means the packet arrived and this machine rejected it, which points at <code>ufw</code> or at nothing listening. Seeing NOTHING means the traffic died before it reached you. That single distinction saves the most commonly wasted hour in the whole chapter, and it is why <code>tcpdump -i any</code> comes before <code>ufw status</code> in the ladder — <code>-i any</code> also covers the loopback objection in option D.',
-            'Tường lửa của máy vứt gói tin SAU khi nhân đã nhận, nên <code>tcpdump</code> vẫn thấy gói SYN — đó chính là lý do công cụ này giải quyết được câu hỏi. Thấy SYN mà không có ai trả lời nghĩa là gói tin ĐÃ tới nơi và chính máy này từ chối nó, và điều đó chĩa vào <code>ufw</code> hoặc vào chuyện không có gì lắng nghe. Không thấy GÌ CẢ nghĩa là lưu lượng đã chết trước khi tới được bạn. Đúng một chỗ phân biệt ấy tiết kiệm cái giờ bị phí phổ biến nhất của cả chương, và đó là lý do <code>tcpdump -i any</code> đứng trước <code>ufw status</code> trong cái thang — cờ <code>-i any</code> cũng vô hiệu luôn lý lẽ về loopback ở phương án D.',
+            'A host firewall drops incoming packets AFTER the kernel receives them on the interface, so <code>tcpdump -ni any port 3000</code> still sees the SYN — that is the whole reason the tool settles this question. Seeing the SYN with no reply means the packet arrived and this machine rejected it, which points at <code>ufw</code> or at nothing listening. Seeing NOTHING across all interfaces (including loopback) means the traffic never reached this host — blocked at the client, a cloud security group, a network ACL, or sent to the wrong IP. That single distinction saves the most commonly wasted hour in the whole chapter, and it is why <code>tcpdump -ni any</code> comes before <code>ufw status</code> in the ladder.',
+            'Tường lửa của máy vứt gói tin đi vào SAU khi nhân đã nhận ở card mạng, nên <code>tcpdump -ni any port 3000</code> vẫn thấy gói SYN — đó chính là lý do công cụ này giải quyết được câu hỏi. Thấy SYN mà không ai trả lời nghĩa là gói tin ĐÃ tới nơi và chính máy này từ chối nó, chĩa vào <code>ufw</code> hoặc chuyện không có gì lắng nghe. Không thấy GÌ CẢ trên mọi giao diện (kể cả loopback) nghĩa là lưu lượng chưa hề tới máy này — bị chặn ở phía trình khách, nhóm bảo mật đám mây, ACL mạng, hoặc gửi nhầm IP. Đúng một chỗ phân biệt ấy tiết kiệm cái giờ bị phí phổ biến nhất của cả chương, và đó là lý do <code>tcpdump -ni any</code> đứng trước <code>ufw status</code> trong cái thang.',
           ),
         }),
 
@@ -762,7 +766,7 @@ export default {
         // q11 · đáp án 3
         mcq({
           prompt: B(
-            'Real run on Linux: a small ext4 filesystem, created with a deliberately tiny inode table, filled with directories until writes started failing.' + code(
+            'Real run on Linux: a small ext4 filesystem, created with a deliberately tiny inode table, filled with directories until creating new files started failing.' + code(
               "$ touch newfile\n" +
               "touch: cannot touch 'newfile': No space left on device\n" +
               '\n' +
@@ -773,8 +777,8 @@ export default {
               '$ df -i /tmp/mnt\n' +
               'Filesystem     Inodes IUsed IFree IUse% Mounted on\n' +
               '/dev/loop0         64    64     0  100% /tmp/mnt',
-            ) + 'On a real server in this state, which action actually restores the ability to write?',
-            'Chạy thật trên Linux: một hệ thống file ext4 nhỏ, tạo với bảng inode cố ý làm bé, rồi nhồi thư mục vào tới khi các lệnh ghi bắt đầu hỏng.' + code(
+            ) + 'On a real server in this state, which action actually restores the ability to create new files?',
+            'Chạy thật trên Linux: một hệ thống file ext4 nhỏ, tạo với bảng inode cố ý làm bé, rồi nhồi thư mục vào tới khi việc tạo file mới bắt đầu hỏng.' + code(
               "$ touch newfile\n" +
               "touch: cannot touch 'newfile': No space left on device\n" +
               '\n' +
@@ -785,7 +789,7 @@ export default {
               '$ df -i /tmp/mnt\n' +
               'Filesystem     Inodes IUsed IFree IUse% Mounted on\n' +
               '/dev/loop0         64    64     0  100% /tmp/mnt',
-            ) + 'Trên một máy chủ thật ở trạng thái này, hành động nào THỰC SỰ khôi phục được khả năng ghi?',
+            ) + 'Trên một máy chủ thật ở trạng thái này, hành động nào THỰC SỰ khôi phục được khả năng tạo file mới?',
           ),
           options: [
             B(
@@ -801,27 +805,27 @@ export default {
               'Gắn lại hệ thống file ở chế độ đọc-ghi. Lỗi <code>No space left on device</code> trên một hệ thống file mà <code>df -h</code> báo mới dùng 1% là cách nhân nói rằng ổ đã bị gắn lại ở chế độ chỉ-đọc sau một lỗi vào-ra, và <code>dmesg</code> sẽ cho thấy điều đó.',
             ),
             B(
-              'Deleting a LARGE NUMBER of files, or recreating the filesystem with more inodes. The inode table is fixed at <code>mkfs</code> time and is exhausted here; since bytes are irrelevant, removing a few huge files frees space nobody needed and leaves every write still failing.',
-              'Xoá THẬT NHIỀU file, hoặc dựng lại hệ thống file với nhiều inode hơn. Bảng inode được ấn định ngay lúc <code>mkfs</code> và ở đây đã cạn; vì số byte không liên quan, xoá vài file khổng lồ chỉ giải phóng chỗ chẳng ai cần và mọi lệnh ghi vẫn hỏng.',
+              'Deleting a LARGE NUMBER of files, or recreating the filesystem with more inodes. The inode table is fixed at <code>mkfs</code> time and is exhausted here; deleting a few huge files only frees a few inodes, so new-file creation runs out again right away.',
+              'Xoá THẬT NHIỀU file, hoặc dựng lại hệ thống file với nhiều inode hơn. Bảng inode được ấn định ngay lúc <code>mkfs</code> và ở đây đã cạn; xoá vài file khổng lồ chỉ trả lại vài inode, nên việc tạo file mới lại cạn ngay sau đó.',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured inside a throwaway privileged container: <code>mkfs.ext4 -N 64</code> on a 16 MB image, then directories created until <code>touch</code> failed. One inode per file or directory, allocated once when the filesystem is made — so the two numbers are independent, and a machine can be 1% full of bytes and 100% full of files at the same time. Real-world causes are always the same shape: millions of tiny files in a session directory, a mail spool, a cache, or one <code>node_modules</code> per release. <code>tune2fs -m</code> and a read-only remount are real things, but neither creates inodes.',
-            'Đo trong một container đặc quyền dùng một lần rồi xoá: <code>mkfs.ext4 -N 64</code> trên một ảnh 16 MB, rồi tạo thư mục cho tới khi <code>touch</code> hỏng. Mỗi file hoặc thư mục tốn một inode, và số inode được cấp một lần duy nhất lúc tạo hệ thống file — nên hai con số đó độc lập nhau, và một cái máy có thể vừa đầy 1% theo byte vừa đầy 100% theo file. Nguyên nhân ngoài đời luôn cùng một hình dạng: hàng triệu file tí hon trong một thư mục phiên, một hàng đợi thư, một bộ đệm, hay một <code>node_modules</code> cho mỗi bản phát hành. <code>tune2fs -m</code> và chuyện gắn lại chế độ chỉ-đọc là những thứ có thật, nhưng không cái nào tạo ra inode.',
+            'Measured inside a throwaway privileged container: <code>mkfs.ext4 -N 64</code> on a 16 MB image, then directories created until <code>touch</code> failed. One inode per file or directory, allocated once when the filesystem is made — so the two numbers are independent, and a machine can be 1% full of bytes and 100% full of files at the same time (appending to existing files still works while blocks remain free, whereas creating new files fails; deleting three huge files only returns three inodes). Real-world causes are always the same shape: millions of tiny files in a session directory, a mail spool, a cache, or one <code>node_modules</code> per release. <code>tune2fs -m</code> and a read-only remount are real things, but neither creates inodes.',
+            'Đo trong một container đặc quyền dùng một lần rồi xoá: <code>mkfs.ext4 -N 64</code> trên một ảnh 16 MB, rồi tạo thư mục cho tới khi <code>touch</code> hỏng. Mỗi file hoặc thư mục tốn một inode, và số inode được cấp một lần duy nhất lúc tạo hệ thống file — nên hai con số đó độc lập nhau, và một cái máy có thể vừa đầy 1% theo byte vừa đầy 100% theo file (ghi nối vào file có sẵn vẫn được khi còn khối trống, nhưng tạo file mới thì hỏng; xoá ba file khổng lồ cũng chỉ trả lại đúng ba inode). Nguyên nhân ngoài đời luôn cùng một hình dạng: hàng triệu file tí hon trong một thư mục phiên, một hàng đợi thư, một bộ đệm, hay một <code>node_modules</code> cho mỗi bản phát hành. <code>tune2fs -m</code> và chuyện gắn lại chế độ chỉ-đọc là những thứ có thật, nhưng không cái nào tạo ra inode.',
           ),
         }),
 
         // q12 · đáp án 0
         mcq({
           prompt: B(
-            'A server is at 96% disk. Somebody suggests the one-liner that "always frees the most space":' + code('docker system prune -a --volumes') + 'Why does the course tell you to run something narrower first?',
-            'Một máy chủ đang ở 96% đĩa. Có người đề xuất câu lệnh một dòng "bao giờ cũng giải phóng được nhiều nhất":' + code('docker system prune -a --volumes') + 'Vì sao giáo trình bảo bạn chạy thứ gì đó hẹp hơn trước?',
+            'A server is at 96% disk. Somebody suggests the one-liner that "always frees the most space":' + code('docker system prune -a --volumes') + 'Why should you run something narrower first?',
+            'Một máy chủ đang ở 96% đĩa. Có người đề xuất câu lệnh một dòng "bao giờ cũng giải phóng được nhiều nhất":' + code('docker system prune -a --volumes') + 'Vì sao bạn nên chạy thứ gì đó hẹp hơn trước?',
           ),
           options: [
             B(
-              'Because <code>--volumes</code> removes volumes that no RUNNING container is using — which includes the database volume of any container that happens to be stopped at that moment. <code>docker image prune -a</code> and <code>docker builder prune</code> reclaim most of the same space and cannot touch a volume.',
-              'Vì <code>--volumes</code> xoá những volume không được container nào ĐANG CHẠY dùng tới — trong đó có cả volume cơ sở dữ liệu của bất kỳ container nào tình cờ đang dừng lúc ấy. <code>docker image prune -a</code> và <code>docker builder prune</code> đòi lại gần như cùng lượng chỗ đó mà không thể đụng tới volume nào.',
+              '<code>system prune</code> deletes stopped containers first, unreferencing their volumes, which <code>--volumes</code> then removes (anonymous on Docker 23+, named too on older Docker). <code>image prune -a</code> and <code>builder prune</code> spare volumes.',
+              '<code>system prune</code> xoá container đang dừng trước khiến volume thành mồ côi, rồi <code>--volumes</code> xoá luôn (ẩn danh ở Docker 23+, cả có tên ở bản cũ). <code>image prune -a</code> và <code>builder prune</code> không đụng tới volume.',
             ),
             B(
               'Because <code>prune</code> holds a global lock on the Docker daemon for as long as it runs, so every container on the machine is paused until it finishes — on a 96% full disk that can take long enough to trip the health checks and restart the whole stack.',
@@ -838,8 +842,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The dangerous word is <code>--volumes</code>, and the reason it is dangerous is subtle: "unused" means "not attached to a running container", not "not needed". Stop a database for two minutes during an incident, run this, and the data is gone. The safe order from Lesson 10.1 is measure first (<code>df -h</code>, <code>df -i</code>, <code>du --max-depth=1</code>), then reclaim things that regenerate (<code>apt clean</code>, <code>docker builder prune</code>, a journal vacuum), then truncate logs, then <code>docker image prune -a</code> — and only touch volumes after <code>docker volume ls</code> has told you what is in them.',
-            'Chữ nguy hiểm là <code>--volumes</code>, và lý do nó nguy hiểm khá tinh vi: "không dùng" nghĩa là "không gắn với container nào đang chạy", chứ không phải "không cần tới". Dừng một cơ sở dữ liệu hai phút trong lúc xử lý sự cố, chạy lệnh này, và dữ liệu biến mất. Thứ tự an toàn của bài 10.1 là đo trước (<code>df -h</code>, <code>df -i</code>, <code>du --max-depth=1</code>), rồi đòi lại những thứ tự sinh lại được (<code>apt clean</code>, <code>docker builder prune</code>, hút bớt journal), rồi cắt cụt log, rồi <code>docker image prune -a</code> — và chỉ đụng vào volume sau khi <code>docker volume ls</code> đã nói cho bạn biết trong đó có gì.',
+            'The dangerous word is <code>--volumes</code>, and the hazard has two steps: <code>docker system prune</code> removes stopped containers FIRST, which leaves their volumes unreferenced, and <code>--volumes</code> then deletes unused volumes. On Docker 23+, <code>--volumes</code> prunes only anonymous volumes by default (still dangerous if a stopped database container relied on an image\'s implicit <code>VOLUME</code> without a named volume); on Docker versions before 23, it deletes unused named volumes too. The safe order from Lesson 10.1 is measure first (<code>df -h</code>, <code>df -i</code>, <code>du --max-depth=1</code>), then reclaim things that regenerate (<code>apt clean</code>, <code>docker builder prune</code>, a journal vacuum), then truncate logs, then <code>docker image prune -a</code> — and only touch volumes after <code>docker volume ls</code> has shown you what is in them.',
+            'Chữ nguy hiểm là <code>--volumes</code>, và cái bẫy diễn ra qua hai bước: <code>docker system prune</code> xoá các container đang dừng TRƯỚC, khiến volume của chúng thành mồ côi, rồi <code>--volumes</code> mới xoá những volume không còn được tham chiếu đó. Từ Docker 23 trở lên, <code>--volumes</code> mặc định chỉ xoá volume ẩn danh (vẫn rất nguy hiểm nếu một container CSDL đang dừng dùng <code>VOLUME</code> ngầm của image mà không gắn volume có tên); còn ở bản Docker cũ hơn 23 thì nó xoá luôn cả volume có tên. Thứ tự an toàn của bài 10.1 là đo trước (<code>df -h</code>, <code>df -i</code>, <code>du --max-depth=1</code>), rồi đòi lại những thứ tự sinh lại được (<code>apt clean</code>, <code>docker builder prune</code>, hút bớt journal), rồi cắt cụt log, rồi <code>docker image prune -a</code> — và chỉ đụng vào volume sau khi <code>docker volume ls</code> đã cho bạn thấy trong đó có gì.',
           ),
         }),
 
@@ -910,8 +914,8 @@ export default {
               'Lần <code>apt upgrade</code> kế tiếp hỏng thẳng, vì phiên bản bị ghim rồi cũng rời kho lưu trữ và apt không thoả mãn được cái ghim — phiền thật nhưng ít ra là ồn ào, nên trong vòng một chu kỳ phát hành sẽ có người để ý.',
             ),
             B(
-              'The package stops receiving SECURITY updates as well, and <code>unattended-upgrades</code> skips it silently — so a workaround placed in March is quietly accumulating vulnerabilities in December, with nothing anywhere reporting it. <code>apt-mark showhold</code> is the audit.',
-              'Gói đó cũng thôi nhận luôn bản vá BẢO MẬT, và <code>unattended-upgrades</code> bỏ qua nó trong im lặng — nên một cách né lỗi đặt hồi tháng Ba đang lặng lẽ tích vun lỗ hổng tới tháng Mười Hai, mà chẳng chỗ nào báo cáo gì. <code>apt-mark showhold</code> chính là phép rà.',
+              'The package stops receiving SECURITY updates as well, and <code>unattended-upgrades</code> skips it without alerting anyone — so a March workaround quietly accumulates vulnerabilities by December. Check holds with <code>apt-mark showhold</code>.',
+              'Gói đó cũng ngừng nhận cả bản vá BẢO MẬT, và <code>unattended-upgrades</code> bỏ qua nó mà không cảnh báo ai — nên cách né lỗi từ tháng Ba lặng lẽ tích luỹ lỗ hổng tới tháng Mười Hai. Kiểm tra gói bị ghim bằng <code>apt-mark showhold</code>.',
             ),
             B(
               'The hold expires on its own after ninety days, so the real risk is the opposite one: the package was silently upgraded back in June and the bug the hold was working around has been present in production ever since.',
@@ -920,8 +924,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'A hold is a promise to yourself that you will revisit it, and the failure mode is that nothing ever reminds you. <code>apt upgrade</code> keeps working and simply leaves the package where it is; <code>unattended-upgrades</code> honours the hold too. Record the reason in a comment or a ticket, and put <code>apt-mark showhold</code> in whatever five-minute audit you run on a server — alongside <code>ls /etc/apt/sources.list.d/</code>, <code>[ -f /var/run/reboot-required ]</code> and <code>systemctl --failed</code>.',
-            'Một cái ghim là lời hứa với chính mình rằng sẽ quay lại xem xét, và kiểu hỏng của nó là chẳng có gì nhắc bạn cả. <code>apt upgrade</code> vẫn chạy bình thường và chỉ để yên gói đó tại chỗ; <code>unattended-upgrades</code> cũng tôn trọng cái ghim. Hãy ghi lý do vào một dòng chú thích hay một phiếu công việc, và đưa <code>apt-mark showhold</code> vào bất cứ phép rà năm phút nào bạn chạy trên máy chủ — cạnh <code>ls /etc/apt/sources.list.d/</code>, <code>[ -f /var/run/reboot-required ]</code> và <code>systemctl --failed</code>.',
+            'A hold is a promise to yourself that you will revisit it, and the failure mode is that nothing ever reminds you automatically. Manual <code>apt upgrade</code> keeps working and only prints the package under "kept back"; <code>unattended-upgrades</code> honours the hold quietly without alerting you. Record the reason in a comment or a ticket, and put <code>apt-mark showhold</code> in whatever five-minute audit you run on a server — alongside <code>ls /etc/apt/sources.list.d/</code>, <code>[ -f /var/run/reboot-required ]</code> and <code>systemctl --failed</code>.',
+            'Một cái ghim là lời hứa với chính mình rằng sẽ quay lại xem xét, và kiểu hỏng của nó là chẳng có gì tự động nhắc bạn cả. Chạy tay <code>apt upgrade</code> vẫn trôi qua và chỉ liệt kê gói đó ở mục giữ lại ("kept back"); <code>unattended-upgrades</code> cũng âm thầm tôn trọng cái ghim mà không cảnh báo. Hãy ghi lý do vào một dòng chú thích hay một phiếu công việc, và đưa <code>apt-mark showhold</code> vào bất cứ phép rà năm phút nào bạn chạy trên máy chủ — cạnh <code>ls /etc/apt/sources.list.d/</code>, <code>[ -f /var/run/reboot-required ]</code> và <code>systemctl --failed</code>.',
           ),
         }),
 
@@ -929,16 +933,16 @@ export default {
         mcq({
           prompt: B(
             'During an incident you leave this running and it prints nothing for four minutes, then dumps a screenful at once:' + code(
-              'journalctl -u myapp -f | grep ERROR',
+              'journalctl -u myapp -f | grep ERROR | tee errors.log',
             ) + 'What is happening, and what is the fix?',
             'Trong lúc xử lý sự cố bạn để lệnh này chạy, và nó không in gì suốt bốn phút rồi đổ ra một màn hình cùng một lúc:' + code(
-              'journalctl -u myapp -f | grep ERROR',
+              'journalctl -u myapp -f | grep ERROR | tee errors.log',
             ) + 'Chuyện gì đang xảy ra, và cách chữa là gì?',
           ),
           options: [
             B(
-              '<code>grep</code> writing into a pipe switches from line buffering to block buffering, so it holds output until it has several kilobytes. Add <code>--line-buffered</code> — and note the symptom is indistinguishable from "there are no errors", which is the worst possible ambiguity during an incident.',
-              '<code>grep</code> khi ghi vào một ống dẫn thì chuyển từ đệm theo dòng sang đệm theo khối, nên nó giữ đầu ra lại cho tới khi gom đủ vài kilobyte. Hãy thêm <code>--line-buffered</code> — và để ý rằng triệu chứng này không phân biệt được với "không có lỗi nào", chỗ nhập nhằng tệ nhất có thể có giữa một sự cố.',
+              '<code>grep</code> switches from line buffering to block buffering when writing into a pipe, holding output until several kilobytes accumulate. Add <code>--line-buffered</code> so a quiet screen does not look like "no errors".',
+              '<code>grep</code> chuyển từ đệm theo dòng sang đệm theo khối khi ghi vào ống dẫn, giữ đầu ra tới khi đủ vài kilobyte. Hãy thêm <code>--line-buffered</code> để màn hình im ắng không bị nhầm là "không có lỗi".',
             ),
             B(
               '<code>journalctl -f</code> polls the journal on a fixed interval and only wakes up every few minutes when the unit is idle; passing <code>--follow --no-tail</code> makes it watch the file descriptor directly and emit each entry as it lands.',
@@ -986,14 +990,14 @@ export default {
               'Vì log đang được ghi thẳng vào <code>/var/log/syslog</code>, nơi không còn mang các trường có cấu trúc — nên <code>journalctl _PID=</code> và các bộ lọc theo trường khác âm thầm không khớp gì cả và trông như đã chứng minh tiến trình chưa hề ghi log.',
             ),
             B(
-              'Because journald then keeps everything in <code>/run</code> — memory — so the entire log history disappears on reboot. The standard response of "reboot it, then investigate" destroys the evidence, and you must copy the journal out first: <code>journalctl -b &gt; /tmp/boot.log</code>.',
-              'Vì khi đó journald giữ mọi thứ trong <code>/run</code> — tức bộ nhớ — nên toàn bộ lịch sử log biến mất khi khởi động lại. Phản xạ tiêu chuẩn "khởi động lại rồi hẵng điều tra" sẽ phá huỷ chứng cứ, và bạn phải chép journal ra trước: <code>journalctl -b &gt; /tmp/boot.log</code>.',
+              'Under default <code>Storage=auto</code>, journald stores logs in memory under <code>/run/log/journal</code>, so the journal vanishes on reboot. Export it to persistent disk first, e.g. <code>journalctl -b &gt; /root/boot.log</code>.',
+              'Với mặc định <code>Storage=auto</code>, journald lưu trong RAM tại <code>/run/log/journal</code>, nên nhật ký journal mất sạch khi khởi động lại. Cần xuất ra đĩa bền vững trước, ví dụ <code>journalctl -b &gt; /root/boot.log</code>.',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'A volatile journal is the default in many container images and some minimal installs, and it is a nasty surprise precisely because everything looks normal until the moment you restart to fix something and then cannot investigate what happened. <code>sudo mkdir -p /var/log/journal &amp;&amp; sudo systemctl restart systemd-journald</code> makes it persistent. While you are there, set a size cap too — journald uses up to 10% of the filesystem by default, which is 8 GB on an 80 GB disk shared with a database.',
-            'Journal dạng bay hơi là mặc định trong nhiều ảnh container và vài bản cài tối giản, và nó là bất ngờ khó chịu chính vì mọi thứ trông vẫn bình thường cho tới đúng khoảnh khắc bạn khởi động lại để sửa một thứ gì đó rồi không điều tra được chuyện đã xảy ra. Chạy <code>sudo mkdir -p /var/log/journal &amp;&amp; sudo systemctl restart systemd-journald</code> là nó thành bền vững. Nhân tiện hãy đặt luôn trần dung lượng — mặc định journald dùng tới 10% hệ thống file, tức 8 GB trên một cái đĩa 80 GB đang chia chung với cơ sở dữ liệu.',
+            'A volatile journal is the default in many container images and some minimal installs, and it is a nasty surprise precisely because everything looks normal until the moment you restart to fix something and then cannot investigate what happened. Save pre-reboot output to a persistent directory like <code>/root</code> or <code>/var/tmp</code> (not <code>/tmp</code>, which is often a <code>tmpfs</code> or wiped at boot). To make the journal persistent going forward, run <code>sudo mkdir -p /var/log/journal &amp;&amp; sudo systemctl restart systemd-journald</code>. While you are there, set a size cap too — journald uses up to 10% of the filesystem by default, which is 8 GB on an 80 GB disk shared with a database.',
+            'Journal dạng bay hơi là mặc định trong nhiều ảnh container và vài bản cài tối giản, và nó là bất ngờ khó chịu chính vì mọi thứ trông vẫn bình thường cho tới đúng khoảnh khắc bạn khởi động lại để sửa một thứ gì đó rồi không điều tra được chuyện đã xảy ra. Hãy lưu đầu ra trước khi khởi động lại vào thư mục bền vững như <code>/root</code> hoặc <code>/var/tmp</code> (đừng lưu vào <code>/tmp</code>, nơi thường là <code>tmpfs</code> hoặc bị dọn lúc boot). Để journal bền vững về sau, chạy <code>sudo mkdir -p /var/log/journal &amp;&amp; sudo systemctl restart systemd-journald</code>. Nhân tiện hãy đặt luôn trần dung lượng — mặc định journald dùng tới 10% hệ thống file, tức 8 GB trên một cái đĩa 80 GB đang chia chung với cơ sở dữ liệu.',
           ),
         }),
 
@@ -1104,7 +1108,7 @@ export default {
               '    Next elapse: Thu 2026-09-10 00:45:00 UTC\n' +
               '       Iter. #2: Thu 2026-09-10 01:00:00 UTC\n' +
               '       Iter. #3: Thu 2026-09-10 01:15:00 UTC',
-            ) + 'You write <code>backup.service</code> (<code>Type=oneshot</code>) and <code>backup.timer</code>, then run <code>systemctl enable --now backup.service</code>. What happens?',
+            ) + 'You write <code>backup.service</code> (<code>Type=oneshot</code>, copied from a service template so it still has <code>[Install] WantedBy=multi-user.target</code>) and <code>backup.timer</code> (with <code>WantedBy=timers.target</code>), then run <code>systemctl enable --now backup.service</code>. What happens?',
             'Chạy thật trên Linux, systemd 252:' + code(
               "$ systemd-analyze calendar 'weekly'\n" +
               '  Original form: weekly\n' +
@@ -1116,7 +1120,7 @@ export default {
               '    Next elapse: Thu 2026-09-10 00:45:00 UTC\n' +
               '       Iter. #2: Thu 2026-09-10 01:00:00 UTC\n' +
               '       Iter. #3: Thu 2026-09-10 01:15:00 UTC',
-            ) + 'Bạn viết <code>backup.service</code> (<code>Type=oneshot</code>) và <code>backup.timer</code>, rồi chạy <code>systemctl enable --now backup.service</code>. Chuyện gì xảy ra?',
+            ) + 'Bạn viết <code>backup.service</code> (<code>Type=oneshot</code>, chép từ mẫu service cũ nên vẫn có <code>[Install] WantedBy=multi-user.target</code>) và <code>backup.timer</code> (có <code>WantedBy=timers.target</code>), rồi chạy <code>systemctl enable --now backup.service</code>. Chuyện gì xảy ra?',
           ),
           options: [
             B(
@@ -1132,14 +1136,14 @@ export default {
               'Bản sao lưu chạy mỗi 15 phút. Vì timer chưa bao giờ được bật, systemd lùi về khoảng ngắn nhất nó tìm được trong các unit timer đã nạp, và đó là lý do biểu thức <code>*:0/15</code> ở trên xuất hiện trong journal.',
             ),
             B(
-              'The backup runs ONCE at every boot and never again. You enabled the wrong half of the pair: <code>enable</code> belongs on the <code>.timer</code>, which is the unit with the <code>[Install]</code> section pointing at <code>timers.target</code>. Check with <code>systemctl is-enabled backup.service</code> and <code>systemctl list-timers</code>.',
-              'Bản sao lưu chạy MỘT LẦN mỗi lần khởi động máy rồi thôi. Bạn đã bật nhầm nửa của cặp: <code>enable</code> thuộc về <code>.timer</code>, cái unit mang khối <code>[Install]</code> trỏ vào <code>timers.target</code>. Hãy kiểm bằng <code>systemctl is-enabled backup.service</code> và <code>systemctl list-timers</code>.',
+              'The backup runs now and ONCE at every boot, never on schedule. You enabled the wrong unit: remove <code>[Install]</code> from the service, enable <code>backup.timer</code> instead, and check <code>systemctl list-timers</code>.',
+              'Bản sao lưu chạy ngay lúc đó và MỘT LẦN mỗi khi khởi động máy, chứ không chạy theo lịch. Bạn bật nhầm unit: hãy bỏ <code>[Install]</code> khỏi service, bật <code>backup.timer</code> và kiểm bằng <code>systemctl list-timers</code>.',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'A timer is two units, and only the <code>.timer</code> carries <code>[Install] WantedBy=timers.target</code>. Enable the service instead and you have asked for it at boot — which is exactly the symptom "it seems to run once after a reboot and then stop forever". The calendar output above is the other half of the lesson: never guess what an <code>OnCalendar=</code> expression means, ask. Note <code>weekly</code> normalises to Monday 00:00, not "seven days from now", and <code>*:0/15</code> to the quarter-hours. Two directives have no cron equivalent and are the reason to prefer timers: <code>Persistent=true</code> catches up a run the machine slept through, and <code>RandomizedDelaySec=</code> stops fifty servers hitting the database in the same second.',
-            'Một timer là hai unit, và chỉ <code>.timer</code> mang khối <code>[Install] WantedBy=timers.target</code>. Bật nhầm service thì bạn đã yêu cầu chạy nó lúc khởi động máy — đúng cái triệu chứng "hình như nó chạy một lần sau khi khởi động lại rồi thôi hẳn". Phần đầu ra calendar ở trên là nửa còn lại của bài học: đừng bao giờ đoán một biểu thức <code>OnCalendar=</code> nghĩa là gì, hãy hỏi. Để ý <code>weekly</code> chuẩn hoá thành thứ Hai 00:00, không phải "bảy ngày kể từ bây giờ", và <code>*:0/15</code> thành các mốc mười lăm phút. Hai chỉ thị không có tương đương bên cron chính là lý do nên chọn timer: <code>Persistent=true</code> chạy bù lượt mà máy đã ngủ qua, còn <code>RandomizedDelaySec=</code> ngăn năm mươi máy chủ cùng đập vào cơ sở dữ liệu trong một giây.',
+            'A timer is two units, and only the <code>.timer</code> should carry <code>[Install] WantedBy=timers.target</code>. Leaving <code>WantedBy=multi-user.target</code> in <code>backup.service</code> and enabling the service instead of the timer schedules it for boot — producing the classic symptom "it runs once after a reboot and then never on schedule" (omitting <code>[Install]</code> from the service prevents accidentally enabling it). The calendar output above is the other half of the lesson: never guess what an <code>OnCalendar=</code> expression means, ask. Note <code>weekly</code> normalizes to Monday 00:00, not "seven days from now", and <code>*:0/15</code> to the quarter-hours. Two directives have no cron equivalent and are the reason to prefer timers: <code>Persistent=true</code> catches up a run the machine slept through, and <code>RandomizedDelaySec=</code> stops fifty servers from hitting the database in the same second.',
+            'Một timer là hai unit, và chỉ <code>.timer</code> mới nên mang khối <code>[Install] WantedBy=timers.target</code>. Để lại <code>WantedBy=multi-user.target</code> trong <code>backup.service</code> rồi bật nhầm service thay vì timer sẽ khiến nó chỉ chạy lúc khởi động máy — đúng cái triệu chứng "chạy một lần sau khi khởi động lại rồi không bao giờ chạy theo lịch" (bỏ hẳn <code>[Install]</code> khỏi service giúp tránh bật nhầm). Phần đầu ra calendar ở trên là nửa còn lại của bài học: đừng bao giờ đoán một biểu thức <code>OnCalendar=</code> nghĩa là gì, hãy hỏi. Để ý <code>weekly</code> chuẩn hoá thành thứ Hai 00:00, không phải "bảy ngày kể từ bây giờ", và <code>*:0/15</code> thành các mốc mười lăm phút. Hai chỉ thị không có tương đương bên cron chính là lý do nên chọn timer: <code>Persistent=true</code> chạy bù lượt mà máy đã ngủ qua, còn <code>RandomizedDelaySec=</code> ngăn năm mươi máy chủ cùng đập vào cơ sở dữ liệu trong một giây.',
           ),
         }),
 
@@ -1349,45 +1353,45 @@ export default {
         // q24 · đáp án 3
         mcq({
           prompt: B(
-            'The sixty-second sweep on a machine you have never seen returns four findings:' + code(
+            'The sixty-second sweep on a machine you have never seen returns these findings:' + code(
               'load average: 6.84, 4.11, 2.07        (nproc = 2)\n' +
               'backend.service   loaded failed failed Node API\n' +
-              'kernel: Out of memory: Killed process 3401 (postgres)\n' +
-              '/dev/vda1  79G  72G  3.1G  96% /\n' +
+              'postgres: FATAL: could not write to file "pg_wal/00000001000000000000001A": No space left on device\n' +
+              '/dev/vda1  79G  75G  0  100% /\n' +
               'Swap:  0B  0B  0B\n' +
               '/var/log/app/debug.log   41G',
             ) + 'Which of these is the ROOT cause, and how do you decide?',
-            'Lượt quét sáu mươi giây trên một cái máy bạn chưa từng thấy trả về bốn phát hiện:' + code(
+            'Lượt quét sáu mươi giây trên một cái máy bạn chưa từng thấy trả về những phát hiện sau:' + code(
               'load average: 6.84, 4.11, 2.07        (nproc = 2)\n' +
               'backend.service   loaded failed failed Node API\n' +
-              'kernel: Out of memory: Killed process 3401 (postgres)\n' +
-              '/dev/vda1  79G  72G  3.1G  96% /\n' +
+              'postgres: FATAL: could not write to file "pg_wal/00000001000000000000001A": No space left on device\n' +
+              '/dev/vda1  79G  75G  0  100% /\n' +
               'Swap:  0B  0B  0B\n' +
               '/var/log/app/debug.log   41G',
             ) + 'Cái nào trong số này là nguyên nhân GỐC, và bạn quyết định bằng cách nào?',
           ),
           options: [
             B(
-              'The failed <code>backend.service</code>, because it is the only line that names the application the users are complaining about; restart it first and then work backwards through the other three findings while the service is up.',
-              '<code>backend.service</code> hỏng, vì đó là dòng duy nhất gọi tên đúng ứng dụng mà người dùng đang than phiền; hãy khởi động lại nó trước rồi vừa để dịch vụ chạy vừa lần ngược qua ba phát hiện còn lại.',
+              'The failed <code>backend.service</code>, because it is the only line that names the application the users are complaining about; restart it first and then work backwards through the other findings while the service is up.',
+              '<code>backend.service</code> hỏng, vì đó là dòng duy nhất gọi tên đúng ứng dụng mà người dùng đang than phiền; hãy khởi động lại nó trước rồi vừa để dịch vụ chạy vừa lần ngược qua các phát hiện còn lại.',
             ),
             B(
-              'The load average of 6.84 on two cores, since it is the only measurement that is rising left to right; everything else in the sweep is a snapshot with no trend and therefore cannot establish causality.',
-              'Load average 6,84 trên hai nhân, vì đó là số đo duy nhất tăng dần từ trái sang phải; mọi thứ khác trong lượt quét chỉ là ảnh chụp không có xu hướng nên không thiết lập được quan hệ nhân quả.',
+              'The load average of 6.84 on two cores, since <code>6.84, 4.11, 2.07</code> shows load climbing sharply over the last fifteen minutes; everything else in the sweep is a single snapshot and therefore cannot establish causality.',
+              'Load average 6,84 trên hai nhân, vì dãy <code>6.84, 4.11, 2.07</code> cho thấy tải đang tăng vọt trong mười lăm phút qua; mọi thứ khác trong lượt quét chỉ là ảnh chụp tức thời nên không thiết lập được quan hệ nhân quả.',
             ),
             B(
-              'The absent swap. With <code>Swap: 0B</code> the kernel has nowhere to park cold pages, so it must kill a process the moment memory tightens — adding a 2 GB swapfile removes the OOM kill and everything downstream of it resolves itself.',
-              'Chuyện không có swap. Với <code>Swap: 0B</code> thì nhân không có chỗ nào để gửi tạm các trang nguội, nên nó buộc phải giết một tiến trình ngay khi bộ nhớ căng — thêm một swapfile 2 GB là hết OOM và mọi thứ ở hạ nguồn tự giải quyết.',
+              'The absent swap. With <code>Swap: 0B</code> the kernel has nowhere to move cold pages under load, so services crash as soon as pressure builds — creating a 2 GB swapfile on <code>/</code> resolves the failures downstream.',
+              'Chuyện không có swap. Với <code>Swap: 0B</code> thì nhân không có chỗ chuyển các trang nguội khi tải cao, nên dịch vụ sập ngay khi áp lực tăng — tạo một swapfile 2 GB trên <code>/</code> sẽ giải quyết các lỗi ở hạ nguồn.',
             ),
             B(
-              'The 41 GB <code>debug.log</code>. For each finding, ask "could this be caused by one of the others?" — the failed backend is caused by postgres dying, postgres dying is the OOM kill, the OOM kill and the 96% disk both trace back to the log, and nothing upstream explains the log. Missing swap is a contributing condition, not the cause.',
-              'Cái <code>debug.log</code> 41 GB. Với từng phát hiện, hãy hỏi "cái này có thể do một trong những cái kia gây ra không?" — backend hỏng là do postgres chết, postgres chết là do OOM, OOM và cái đĩa 96% đều lần ngược về file log, và không có gì ở thượng nguồn giải thích được file log ấy. Thiếu swap là điều kiện góp phần, không phải nguyên nhân.',
+              'The 41 GB <code>debug.log</code>. Ask "could another finding cause this?" — a full <code>/</code> breaks postgres and services like the backend, while over half of <code>/</code> is filled by that single log.',
+              'File <code>debug.log</code> 41 GB. Hãy hỏi "phát hiện khác có gây ra cái này không?" — <code>/</code> đầy 100% làm postgres và các dịch vụ như backend hỏng theo, còn hơn nửa <code>/</code> bị chiếm bởi đúng file log này.',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Four findings, and only one has nothing upstream of it. The habit that prevents fixing the wrong thing is exactly that question — "could this be caused by one of the others?" — asked once per finding; anything that answers yes is a consequence. Restarting the backend "fixes" it for ninety seconds. Note that the two things you would naturally reach for, a restart and a swapfile, are both legitimate FOLLOW-UPS: swap turns a future memory spike into thirty seconds of slowness instead of a killed database, and the incident log should also carry a logrotate rule for <code>debug.log</code> and an alert at 80% disk. They are just not the cause.',
-            'Bốn phát hiện, và chỉ một cái không có gì ở thượng nguồn. Thói quen ngăn bạn sửa nhầm thứ chính là câu hỏi ấy — "cái này có thể do một trong những cái kia gây ra không?" — hỏi một lần cho mỗi phát hiện; cái nào trả lời có thì nó là hệ quả. Khởi động lại backend chỉ "sửa" được chín mươi giây. Để ý rằng hai thứ bạn theo bản năng sẽ với tới, khởi động lại và thêm swap, đều là những VIỆC THEO SAU chính đáng: swap biến một cơn tăng bộ nhớ trong tương lai thành ba mươi giây chậm chạp thay vì một cơ sở dữ liệu bị giết, và nhật ký sự cố cũng nên ghi thêm một luật logrotate cho <code>debug.log</code> và một cảnh báo ở mức 80% đĩa. Chúng chỉ không phải là nguyên nhân.',
+            'Multiple symptoms, and only one has nothing upstream of it. The habit that keeps you from fixing the wrong thing is asking "could this be caused by one of the others?" for each finding; anything that answers yes is a consequence. Restarting the backend fails right away while Postgres cannot write WAL on a 100% full disk, and the rising load (<code>2.07 -&gt; 4.11 -&gt; 6.84</code> from 15-minute to 1-minute average) reflects crash-loops and retries piling up. <code>Swap: 0B</code> is unrelated to disk exhaustion — you could not even create a swapfile on a full <code>/</code> — though adding swap, checking <code>logrotate</code> and log verbosity for <code>debug.log</code>, and adding an 80% disk alert are all good follow-ups once space is reclaimed.',
+            'Nhiều triệu chứng, nhưng chỉ một cái không có gì ở thượng nguồn. Thói quen ngăn bạn sửa nhầm thứ là hỏi "cái này có thể do một trong những cái kia gây ra không?" cho từng phát hiện; cái nào trả lời có thì nó là hệ quả. Khởi động lại backend sẽ hỏng ngay lập tức khi Postgres còn không ghi nổi WAL trên một cái đĩa đầy 100%, còn tải đang tăng (<code>2.07 -&gt; 4.11 -&gt; 6.84</code> từ trung bình 15 phút tới 1 phút) phản ánh các vòng lặp khởi động lại và thử lại chồng chất. <code>Swap: 0B</code> không liên quan tới chuyện cạn đĩa — bạn thậm chí chẳng tạo nổi swapfile trên một phân vùng <code>/</code> đã đầy — dù việc thêm swap, kiểm tra <code>logrotate</code> cùng mức ghi log cho <code>debug.log</code>, và đặt cảnh báo ở mức 80% đĩa đều là những việc theo sau rất đáng làm khi đã giải phóng được chỗ trống.',
           ),
         }),
 
@@ -1415,12 +1419,12 @@ export default {
               'Rằng upstream đang quá tải. <code>Connection refused</code> là thứ một backend trả về khi hàng đợi lắng nghe của nó đầy, nên cách chữa là nâng hàng đợi chấp nhận và thêm tiến trình thợ chứ không phải đi xem tiến trình còn sống không.',
             ),
             B(
-              'That nginx is working perfectly — it tried, and the machine actively said "nothing is listening on 127.0.0.1:3000". The backend is down or bound elsewhere, so this is Recipe 1 (a failed service), and restarting nginx changes nothing. Confirm with <code>ss -tlnp | grep :3000</code> and <code>systemctl status backend</code>.',
-              'Rằng nginx đang chạy hoàn hảo — nó đã thử, và cái máy chủ động nói "không có gì lắng nghe ở 127.0.0.1:3000". Backend đang chết hoặc gắn ở chỗ khác, nên đây là công thức 1 (một dịch vụ hỏng), và khởi động lại nginx chẳng thay đổi gì. Hãy xác nhận bằng <code>ss -tlnp | grep :3000</code> và <code>systemctl status backend</code>.',
+              'That nginx is working fine — it tried to connect, and the host actively replied that nothing is listening on <code>127.0.0.1:3000</code>. The backend is down or bound elsewhere, so restarting nginx changes nothing. Confirm with <code>ss -tlnp | grep :3000</code> and <code>systemctl status backend</code>.',
+              'Rằng nginx đang chạy bình thường — nó đã thử kết nối, và máy chủ động báo không có gì lắng nghe ở <code>127.0.0.1:3000</code>. Backend đang chết hoặc gắn ở địa chỉ khác, nên khởi động lại nginx chẳng thay đổi gì. Hãy xác nhận bằng <code>ss -tlnp | grep :3000</code> và <code>systemctl status backend</code>.',
             ),
             B(
-              'That the request timed out. 502 is nginx\'s status for an upstream that did not answer within <code>proxy_read_timeout</code>, and error 111 is the internal code for that expiry, so the backend is alive but slow and Recipe "it is slow" applies.',
-              'Rằng yêu cầu đã hết giờ. 502 là mã nginx dùng cho một upstream không trả lời trong <code>proxy_read_timeout</code>, và lỗi 111 là mã nội bộ của lần hết hạn đó, nên backend vẫn sống nhưng chậm và phải áp công thức "nó chậm".',
+              'That the request timed out. 502 is nginx\'s status for an upstream that did not answer within <code>proxy_read_timeout</code>, and error 111 is the internal code for that expiry, so the backend is alive but slow and you should raise the timeout.',
+              'Rằng yêu cầu đã hết giờ. 502 là mã nginx dùng cho một upstream không trả lời trong <code>proxy_read_timeout</code>, và lỗi 111 là mã nội bộ của lần hết hạn đó, nên backend vẫn sống nhưng chậm và bạn cần tăng timeout.',
             ),
           ],
           correct: 2,
@@ -1433,19 +1437,21 @@ export default {
         // q26 · đáp án 1
         mcq({
           prompt: B(
-            'A dual-stack server. <code>curl http://127.0.0.1:3000/health</code> from the same box returns 200, yet every request through nginx is a 502. The error log line is:' + code(
+            'A dual-stack server. <code>curl http://127.0.0.1:3000/health</code> from the same box returns 200, yet requests through nginx intermittently fail with 502, repeating this error log line every few seconds:' + code(
               'connect() failed (111: Connection refused) while connecting to upstream,\n' +
               '  upstream: "http://[::1]:3000/health"\n' +
               '\n' +
               '# nginx.conf\n' +
-              'proxy_pass http://localhost:3000;',
+              'proxy_pass http://localhost:3000;\n' +
+              'proxy_next_upstream off;',
             ) + 'What is going on?',
-            'Một máy chủ chạy cả hai ngăn xếp. Chạy <code>curl http://127.0.0.1:3000/health</code> ngay trên máy đó trả về 200, vậy mà mọi yêu cầu đi qua nginx đều là 502. Dòng log lỗi là:' + code(
+            'Một máy chủ chạy cả hai ngăn xếp. Chạy <code>curl http://127.0.0.1:3000/health</code> ngay trên máy đó trả về 200, vậy mà yêu cầu qua nginx cứ cách vài giây lại dính 502, lặp lại dòng log lỗi này:' + code(
               'connect() failed (111: Connection refused) while connecting to upstream,\n' +
               '  upstream: "http://[::1]:3000/health"\n' +
               '\n' +
               '# nginx.conf\n' +
-              'proxy_pass http://localhost:3000;',
+              'proxy_pass http://localhost:3000;\n' +
+              'proxy_next_upstream off;',
             ) + 'Chuyện gì đang xảy ra?',
           ),
           options: [
@@ -1454,8 +1460,8 @@ export default {
               'nginx đang giữ một câu trả lời DNS cũ cho <code>localhost</code> từ trước khi ứng dụng khởi động lại; một <code>proxy_pass</code> dùng tên máy chỉ được phân giải một lần lúc khởi động, nên chạy <code>systemctl reload nginx</code> sau mỗi lần khởi động lại backend là cách né tiêu chuẩn.',
             ),
             B(
-              '<code>localhost</code> resolves to <code>::1</code> first on a dual-stack machine, so nginx is knocking on the IPv6 loopback while the application listens only on IPv4. Write <code>127.0.0.1</code> explicitly in <code>proxy_pass</code>, or make the app bind <code>::</code>. The evidence is the <code>[::1]</code> in the log line.',
-              '<code>localhost</code> trên một máy chạy cả hai ngăn xếp thì phân giải ra <code>::1</code> trước, nên nginx đang gõ cửa loopback IPv6 trong khi ứng dụng chỉ lắng nghe trên IPv4. Hãy ghi thẳng <code>127.0.0.1</code> trong <code>proxy_pass</code>, hoặc cho ứng dụng gắn vào <code>::</code>. Bằng chứng nằm ở chuỗi <code>[::1]</code> trong dòng log.',
+              '<code>localhost</code> resolves to both <code>::1</code> and <code>127.0.0.1</code>, so nginx periodically tries IPv6 while the app listens only on IPv4; with <code>proxy_next_upstream off</code>, that returns 502 instead of failing over. Put <code>127.0.0.1</code> directly in <code>proxy_pass</code>, or bind the app to <code>::</code>.',
+              '<code>localhost</code> phân giải ra cả <code>::1</code> lẫn <code>127.0.0.1</code>, nên nginx định kỳ thử IPv6 trong khi ứng dụng chỉ nghe trên IPv4; vì có <code>proxy_next_upstream off</code> nên nó trả 502 thay vì chuyển sang địa chỉ còn lại. Hãy ghi thẳng <code>127.0.0.1</code> trong <code>proxy_pass</code>, hoặc cho ứng dụng gắn vào <code>::</code>.',
             ),
             B(
               'The application is bound to <code>0.0.0.0</code>, which on a dual-stack kernel deliberately excludes IPv6, and nginx prefers IPv6 for loopback traffic; the fix is to disable IPv6 on the machine with <code>sysctl net.ipv6.conf.all.disable_ipv6=1</code>.',
@@ -1468,15 +1474,15 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'This is the trap that makes people distrust the machine: the app is up, <code>curl</code> proves it, and nginx still cannot reach it. The whole answer is in the log — the upstream nginx tried is written <code>[::1]</code>, not <code>127.0.0.1</code>. <code>localhost</code> is a name with two addresses, and on a dual-stack box the IPv6 one is tried first. Write the address you mean in <code>proxy_pass</code>; the same reasoning applies to database URLs, health-check scripts and anything else where "localhost" quietly means two different endpoints. And note the general habit this rewards: read the exact string in the error, including the brackets, instead of pattern-matching the first four words.',
-            'Đây đúng là cái bẫy làm người ta mất niềm tin vào cái máy: ứng dụng vẫn chạy, <code>curl</code> chứng minh rồi, mà nginx vẫn không với tới được. Toàn bộ câu trả lời nằm trong log — cái upstream mà nginx thử được ghi là <code>[::1]</code>, không phải <code>127.0.0.1</code>. <code>localhost</code> là một cái tên có hai địa chỉ, và trên máy chạy cả hai ngăn xếp thì địa chỉ IPv6 được thử trước. Hãy ghi đúng địa chỉ bạn muốn vào <code>proxy_pass</code>; cùng lý lẽ ấy áp cho URL cơ sở dữ liệu, script kiểm sức khoẻ và mọi chỗ khác mà chữ "localhost" âm thầm mang nghĩa hai điểm cuối khác nhau. Và để ý thói quen chung mà câu này thưởng cho: hãy đọc đúng từng ký tự trong thông báo lỗi, kể cả cặp ngoặc vuông, thay vì nhận dạng theo bốn chữ đầu.',
+            'This is the trap that makes people distrust the machine: the app is up, <code>curl</code> proves it, and nginx still logs failures. The answer is right in the log — the upstream nginx tried is <code>[::1]</code>, not <code>127.0.0.1</code>. On a dual-stack box, <code>localhost</code> resolves to both <code>::1</code> and <code>127.0.0.1</code>, so nginx builds an upstream list with both peers. With default <code>proxy_next_upstream error timeout</code>, nginx logs this error every <code>fail_timeout</code> (10s) and quietly fails over to <code>127.0.0.1</code>; with <code>proxy_next_upstream off</code>, every attempt against <code>[::1]</code> returns 502 directly. Write the exact IP you mean in <code>proxy_pass</code> — the same habit applies to database URLs and health-check scripts — and read the exact address string in the error, brackets and all.',
+            'Đây đúng là cái bẫy làm người ta mất niềm tin vào cái máy: ứng dụng vẫn chạy, <code>curl</code> chứng minh rồi, mà nginx vẫn báo lỗi. Toàn bộ câu trả lời nằm trong log — cái upstream mà nginx thử là <code>[::1]</code>, không phải <code>127.0.0.1</code>. Trên máy chạy cả hai ngăn xếp, <code>localhost</code> phân giải ra cả <code>::1</code> lẫn <code>127.0.0.1</code>, nên nginx đưa cả hai địa chỉ vào danh sách upstream. Với mặc định <code>proxy_next_upstream error timeout</code>, nginx vẫn ghi lỗi này mỗi lần hết <code>fail_timeout</code> (10 giây) rồi âm thầm chuyển sang <code>127.0.0.1</code>; còn khi có <code>proxy_next_upstream off</code>, mỗi lần gõ vào <code>[::1]</code> trả thẳng 502. Hãy ghi đúng địa chỉ IP bạn muốn vào <code>proxy_pass</code> — thói quen này cũng áp cho URL cơ sở dữ liệu và script kiểm sức khoẻ — và đọc chính xác từng ký tự địa chỉ trong log lỗi, kể cả cặp ngoặc vuông.',
           ),
         }),
 
         // q27 · đáp án 0
         mcq({
           prompt: B(
-            'Requests take eight seconds. CPU is 4%, the disk is idle, memory is fine. Then:' + code(
+            'On the app server (PostgreSQL runs on a separate DB host), requests take eight seconds. CPU is 4%, the disk is idle, memory is fine. Then:' + code(
               '$ ss -tanp state established | grep -c 5432\n' +
               '100\n' +
               '\n' +
@@ -1484,8 +1490,8 @@ export default {
               'State  Recv-Q Send-Q Local Address:Port Peer Address:Port\n' +
               'LISTEN 511    511          0.0.0.0:3000      0.0.0.0:*\n' +
               'LISTEN 0      511          0.0.0.0:80        0.0.0.0:*',
-            ) + 'What do those two numbers say?',
-            'Yêu cầu mất tám giây. CPU 4%, đĩa rảnh, bộ nhớ ổn. Rồi:' + code(
+            ) + 'What do these two readings point to?',
+            'Trên máy chủ ứng dụng (PostgreSQL chạy trên một máy CSDL riêng), mỗi yêu cầu mất tám giây. CPU 4%, đĩa rảnh, bộ nhớ ổn. Rồi:' + code(
               '$ ss -tanp state established | grep -c 5432\n' +
               '100\n' +
               '\n' +
@@ -1493,12 +1499,12 @@ export default {
               'State  Recv-Q Send-Q Local Address:Port Peer Address:Port\n' +
               'LISTEN 511    511          0.0.0.0:3000      0.0.0.0:*\n' +
               'LISTEN 0      511          0.0.0.0:80        0.0.0.0:*',
-            ) + 'Hai con số đó nói lên điều gì?',
+            ) + 'Hai kết quả đó chỉ ra điều gì?',
           ),
           options: [
             B(
-              'Exactly 100 database connections is a suspiciously round number — a configured pool limit, not a coincidence — and on the LISTEN row for :3000 the accept queue is completely full (<code>Recv-Q</code> has reached <code>Send-Q</code>). New connections are queuing in the kernel while every worker waits for a database connection that will not come. The machine is idle because it is deadlocked on a pool.',
-              'Đúng 100 kết nối cơ sở dữ liệu là một con số tròn đáng ngờ — một hạn mức pool được cấu hình chứ không phải trùng hợp — và ở dòng LISTEN của cổng :3000 thì hàng đợi chấp nhận đã đầy hoàn toàn (<code>Recv-Q</code> đã chạm <code>Send-Q</code>). Kết nối mới đang xếp hàng trong nhân trong khi mọi thợ đều chờ một kết nối cơ sở dữ liệu sẽ không bao giờ tới. Cái máy rảnh vì nó đang kẹt cứng ở một cái pool.',
+              'Exactly 100 DB connections points to a configured limit (a pool cap or DB connection limit), and on <code>:3000</code> the accept queue is full (<code>Recv-Q</code> equals <code>Send-Q</code>). Requests queue in the kernel while workers wait on the DB.',
+              'Đúng 100 kết nối CSDL gợi ý đã chạm giới hạn cấu hình (trần pool hoặc trần kết nối CSDL), và ở <code>:3000</code> hàng đợi chấp nhận đã đầy (<code>Recv-Q</code> bằng <code>Send-Q</code>). Yêu cầu xếp hàng trong nhân trong lúc các worker chờ CSDL.',
             ),
             B(
               'The database is the bottleneck and needs more memory: 100 established connections on port 5432 is far beyond what PostgreSQL can serve, and the full queue on :3000 is the application politely refusing new work until the database catches up.',
@@ -1515,8 +1521,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'On a LISTEN socket the two columns mean something different from an established one: <code>Recv-Q</code> is how many connections are waiting to be accepted and <code>Send-Q</code> is the backlog limit — so equal values mean the queue is full, and users are waiting before the application has even seen their request. That is why the symptom is felt one layer downstream of where it starts. The method is the point: when nothing is busy but everything is slow, stop looking at resources and start counting connections. A round number is a configured limit, a growing number is a leak, and zero to the database is the answer on its own. Then time the dependency directly, outside your app, and see whether the investigation has already moved elsewhere.',
-            'Trên một socket LISTEN thì hai cột ấy mang nghĩa khác hẳn so với một socket đã thiết lập: <code>Recv-Q</code> là số kết nối đang chờ được nhận còn <code>Send-Q</code> là trần của hàng đợi — nên hai giá trị bằng nhau nghĩa là hàng đợi đã đầy, và người dùng đang chờ từ trước khi ứng dụng kịp nhìn thấy yêu cầu của họ. Đó là lý do triệu chứng được cảm nhận ở một tầng dưới chỗ nó bắt đầu. Điều đáng nhớ là phương pháp: khi chẳng có gì bận mà mọi thứ đều chậm, hãy thôi nhìn tài nguyên và bắt đầu đếm kết nối. Một con số tròn là một hạn mức được cấu hình, một con số tăng dần là một chỗ rò, còn con số không tới cơ sở dữ liệu thì tự nó đã là câu trả lời. Sau đó hãy bấm giờ trực tiếp cái phụ thuộc đó, bên ngoài ứng dụng của bạn, xem cuộc điều tra đã chuyển sang chỗ khác chưa.',
+            'On a LISTEN socket the two columns mean something different from an established one: <code>Recv-Q</code> is how many connections are waiting to be accepted and <code>Send-Q</code> is the backlog limit — so equal values mean the queue is full, and users are waiting before the application has even seen their request. That is why the symptom is felt one layer downstream of where it starts. The method is the point: when nothing is busy but everything is slow, stop looking at resources and start counting connections. A round number points to a configured limit (either the app\'s pool cap or PostgreSQL\'s default <code>max_connections=100</code>), a growing number is a leak, and zero to the database is the answer on its own. Then time the dependency directly, outside your app, and see whether the investigation has already moved elsewhere.',
+            'Trên một socket LISTEN thì hai cột ấy mang nghĩa khác hẳn so với một socket đã thiết lập: <code>Recv-Q</code> là số kết nối đang chờ được nhận còn <code>Send-Q</code> là trần của hàng đợi — nên hai giá trị bằng nhau nghĩa là hàng đợi đã đầy, và người dùng đang chờ từ trước khi ứng dụng kịp nhìn thấy yêu cầu của họ. Đó là lý do triệu chứng được cảm nhận ở một tầng dưới chỗ nó bắt đầu. Điều đáng nhớ là phương pháp: khi chẳng có gì bận mà mọi thứ đều chậm, hãy thôi nhìn tài nguyên và bắt đầu đếm kết nối. Một con số tròn gợi ý một hạn mức được cấu hình (trần pool của ứng dụng hoặc <code>max_connections=100</code> mặc định của PostgreSQL), một con số tăng dần là một chỗ rò, còn con số không tới cơ sở dữ liệu thì tự nó đã là câu trả lời. Sau đó hãy bấm giờ trực tiếp cái phụ thuộc đó, bên ngoài ứng dụng của bạn, xem cuộc điều tra đã chuyển sang chỗ khác chưa.',
           ),
         }),
 
@@ -1524,22 +1530,24 @@ export default {
         mcq({
           prompt: B(
             'Two machines, two readings of <code>free -h</code> and <code>vmstat 1</code>:' + code(
-              'MACHINE A                                MACHINE B\n' +
+              'MACHINE A (free -h):\n' +
               '        total  used  free  buff/cache  available\n' +
               'Mem:    7.8Gi  2.1Gi 197Mi 5.5Gi       5.3Gi\n' +
               'Swap:   2.0Gi  0B    2.0Gi\n' +
               '\n' +
-              '  r  b   swpd   free  si   so    bi    bo  us sy id wa\n' +
-              'B: 3  6  2010112 61204 4812 5104  9822 11044 12  9  6 73',
+              'MACHINE B (vmstat 1 — live 1s samples repeating like this):\n' +
+              ' r  b    swpd   free   si   so    bi    bo us sy id wa\n' +
+              ' 3  6 2010112  61204 4812 5104  9822 11044 12  9  6 73',
             ) + 'Which machine needs attention, and what is the correct action?',
             'Hai cái máy, hai lần đọc <code>free -h</code> và <code>vmstat 1</code>:' + code(
-              'MÁY A                                    MÁY B\n' +
+              'MÁY A (free -h):\n' +
               '        total  used  free  buff/cache  available\n' +
               'Mem:    7.8Gi  2.1Gi 197Mi 5.5Gi       5.3Gi\n' +
               'Swap:   2.0Gi  0B    2.0Gi\n' +
               '\n' +
-              '  r  b   swpd   free  si   so    bi    bo  us sy id wa\n' +
-              'B: 3  6  2010112 61204 4812 5104  9822 11044 12  9  6 73',
+              'MÁY B (vmstat 1 — các dòng mẫu từng giây lặp lại như sau):\n' +
+              ' r  b    swpd   free   si   so    bi    bo us sy id wa\n' +
+              ' 3  6 2010112  61204 4812 5104  9822 11044 12  9  6 73',
             ) + 'Máy nào cần được để ý, và hành động đúng là gì?',
           ),
           options: [
@@ -1552,8 +1560,8 @@ export default {
               'Máy B, và hành động là thêm swap. Con số <code>swpd</code> 2 GB cho thấy swapfile hiện có đã đầy hoàn toàn, nên nới nó ra là nhân có chỗ và phần chờ vào-ra sẽ dịu xuống.',
             ),
             B(
-              'Machine B. Sustained <code>si</code>/<code>so</code> around 5 MB/s with six blocked processes and 73% I/O wait is thrashing — it is spending its time moving memory to and from disk instead of working. More swap does not fix that; less memory usage or more RAM does. Machine A is healthy: read <code>available</code>, not <code>free</code>.',
-              'Máy B. Hai cột <code>si</code>/<code>so</code> duy trì quanh 5 MB/giây kèm sáu tiến trình bị chặn và 73% thời gian chờ vào-ra là hiện tượng thrashing — nó đang dành thời gian chuyển bộ nhớ ra vào đĩa thay vì làm việc. Thêm swap không chữa được; giảm mức dùng bộ nhớ hoặc thêm RAM mới chữa được. Máy A khoẻ mạnh: hãy đọc <code>available</code>, đừng đọc <code>free</code>.',
+              'Machine B. Sustained <code>si</code>/<code>so</code> around 5 MB/s with six blocked processes and 73% I/O wait is thrashing — fix it with less memory use or more RAM, not more swap. Machine A is healthy: read <code>available</code>, not <code>free</code>.',
+              'Máy B. <code>si</code>/<code>so</code> duy trì quanh 5 MB/giây kèm 6 tiến trình bị chặn và 73% chờ vào-ra là thrashing — cần giảm dùng RAM hoặc thêm RAM, không phải thêm swap. Máy A ổn: hãy đọc <code>available</code>, đừng đọc <code>free</code>.',
             ),
             B(
               'Both are fine. Machine A has 5.3Gi available and machine B has an active swapfile doing exactly its job — a swapfile in use is a swapfile earning its keep, and the 73% figure is idle time rather than wait time.',

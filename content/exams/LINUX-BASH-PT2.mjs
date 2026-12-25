@@ -418,31 +418,31 @@ export default {
 
         mcq({
           prompt: B(
-            'You are an hour into a build you started with <code>./build.sh &amp;</code> over SSH. You now need to close the laptop, and it is far too late to have used <code>nohup</code>. Which sequence rescues the running job?',
-            'Bạn đã chạy được một tiếng một bản dựng khởi động bằng <code>./build.sh &amp;</code> qua SSH. Giờ bạn cần gập laptop lại, và đã quá muộn để dùng <code>nohup</code>. Chuỗi thao tác nào cứu được job đang chạy?',
+            'You are an hour into a build you started in the foreground with <code>./build.sh &gt; build.log 2&gt;&amp;1</code> over SSH, without <code>nohup</code> or <code>tmux</code>. You now need to close your laptop. Which sequence keeps the running job from being killed by <code>SIGHUP</code> when SSH disconnects?',
+            'Bạn đã chạy được một tiếng một bản dựng ở tiền cảnh bằng <code>./build.sh &gt; build.log 2&gt;&amp;1</code> qua SSH, không dùng <code>nohup</code> hay <code>tmux</code>. Giờ bạn cần gập laptop lại. Chuỗi thao tác nào giữ job đang chạy không bị <code>SIGHUP</code> giết khi phiên SSH ngắt?',
           ),
           options: [
             B(
-              '<code>Ctrl-Z</code> to suspend it, <code>bg</code> to resume it in the background, then <code>disown -h %1</code> — which removes the job from the shell\'s SIGHUP list, so the shell never forwards the signal when the terminal goes away. <code>disown</code> is the only one of the three tools that works on something already running',
-              '<code>Ctrl-Z</code> để treo nó lại, <code>bg</code> để cho nó chạy tiếp ở nền, rồi <code>disown -h %1</code> — thao tác gỡ job khỏi danh sách nhận SIGHUP của shell, nên shell không bao giờ chuyển tiếp tín hiệu đó khi terminal biến mất. <code>disown</code> là công cụ DUY NHẤT trong ba cái làm được việc với thứ đang chạy dở',
+              'Press <code>Ctrl-Z</code> to suspend it, run <code>bg</code> to resume it in the background, then run <code>disown -h %1</code> so the shell will not send <code>SIGHUP</code> when the terminal closes',
+              'Bấm <code>Ctrl-Z</code> để tạm dừng, chạy <code>bg</code> để chạy tiếp ở nền, rồi chạy <code>disown -h %1</code> để shell không gửi <code>SIGHUP</code> khi terminal đóng',
             ),
             B(
-              '<code>Ctrl-Z</code> to suspend it, then <code>nohup %1 &amp;</code> to restart it under <code>nohup</code>, which re-attaches the running process to a new session that ignores SIGHUP',
-              '<code>Ctrl-Z</code> để treo nó lại, rồi <code>nohup %1 &amp;</code> để cho nó chạy lại dưới <code>nohup</code>, lệnh này gắn tiến trình đang chạy vào một phiên mới có lờ SIGHUP',
+              'Press <code>Ctrl-Z</code> to suspend it, then run <code>nohup %1 &amp;</code> to resume it under <code>nohup</code>, moving the running process into a new session that ignores <code>SIGHUP</code>',
+              'Bấm <code>Ctrl-Z</code> để tạm dừng, rồi chạy <code>nohup %1 &amp;</code> để chạy tiếp dưới <code>nohup</code>, đưa tiến trình sang một phiên mới biết lờ <code>SIGHUP</code>',
             ),
             B(
-              '<code>tmux attach</code> to move the running job into a tmux session, then <code>Ctrl-B D</code> to detach — tmux adopts any job of the current shell when you attach',
-              '<code>tmux attach</code> để chuyển job đang chạy vào một phiên tmux, rồi <code>Ctrl-B D</code> để tách ra — tmux nhận nuôi mọi job của shell hiện tại khi bạn gắn vào',
+              'Run <code>tmux attach</code> to pull the running job into a tmux session, then press <code>Ctrl-B D</code> to detach — tmux adopts active jobs from the current shell when you attach',
+              'Chạy <code>tmux attach</code> để kéo job đang chạy vào một phiên tmux, rồi bấm <code>Ctrl-B D</code> để tách ra — tmux nhận nuôi các job đang chạy của shell hiện tại khi gắn vào',
             ),
             B(
-              'Nothing is needed: <code>&amp;</code> already detached the job from the terminal, so closing the laptop cannot affect it; the only real risk would be a reboot of the server',
-              'Không cần làm gì cả: dấu <code>&amp;</code> đã tách job khỏi terminal rồi, nên gập laptop lại không ảnh hưởng gì; rủi ro thật sự chỉ là máy chủ khởi động lại',
+              'Press <code>Ctrl-Z</code> to suspend it, then run <code>bg</code> to move it to the background — background jobs are detached from the terminal, so closing SSH cannot send them <code>SIGHUP</code>',
+              'Bấm <code>Ctrl-Z</code> để tạm dừng, rồi chạy <code>bg</code> để đẩy nó xuống nền — job nền vốn đã tách khỏi terminal nên khi đóng SSH nó không thể nhận <code>SIGHUP</code>',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'The three tools solve the same problem at different moments. <code>nohup cmd &amp;</code> is decided <em>before</em> you start; <code>setsid</code> starts the process in a brand-new session with no controlling terminal; <code>disown -h %1</code> is the only one that works <em>after the fact</em>, which is exactly the situation here. All three share one flaw, though: once you disconnect you can read the log file but you can never get back to the program to answer a prompt or scroll its output. That is why the habit worth building is <code>tmux attach || tmux new</code> as the first command after every SSH login — and why anything that must survive a <b>reboot</b> belongs in a systemd unit instead, since all three of these die with the machine.',
-            'Ba công cụ giải cùng một bài toán nhưng ở ba thời điểm khác nhau. <code>nohup cmd &amp;</code> phải quyết định TRƯỚC khi khởi động; <code>setsid</code> khởi động tiến trình trong một phiên hoàn toàn mới, không có terminal điều khiển; còn <code>disown -h %1</code> là cái DUY NHẤT dùng được SAU KHI mọi thứ đã chạy, đúng tình huống ở đây. Cả ba đều chung một khuyết điểm: sau khi ngắt kết nối bạn đọc được file log nhưng không bao giờ quay lại được với chương trình để trả lời một câu hỏi của nó hay cuộn lại output. Vì thế thói quen đáng xây là gõ <code>tmux attach || tmux new</code> ngay sau mỗi lần đăng nhập SSH — và thứ gì phải sống sót qua một lần KHỞI ĐỘNG LẠI MÁY thì thuộc về một unit của systemd, vì cả ba công cụ trên đều chết theo máy.',
+            '<code>Ctrl-Z</code> suspends a foreground job (if the job had already been started with <code>&amp;</code>, <code>Ctrl-Z</code> and <code>bg</code> would be unnecessary and you would run <code>disown -h %1</code> directly). <code>bg</code> resumes it in the background, and <code>disown -h %1</code> marks it so the shell will not forward <code>SIGHUP</code> on exit. Unlike <code>nohup</code> and <code>setsid</code>, which must be used before starting a command, <code>disown</code> works on a job that is already running. Note that <code>disown</code> does not redirect file descriptors: redirecting stdout and stderr to <code>build.log</code> beforehand is what prevents the build from failing with an I/O error once the SSH terminal closes. Better yet, start SSH work inside <code>tmux attach || tmux new</code> so you can reattach later — and anything that must survive a <b>reboot</b> belongs in a systemd unit.',
+            '<code>Ctrl-Z</code> tạm dừng một job ở tiền cảnh (nếu job đã chạy nền sẵn bằng <code>&amp;</code> thì <code>Ctrl-Z</code> và <code>bg</code> là thừa, chỉ cần chạy thẳng <code>disown -h %1</code>). <code>bg</code> cho nó chạy tiếp ở nền, còn <code>disown -h %1</code> đánh dấu để shell không chuyển tiếp <code>SIGHUP</code> khi thoát. Khác với <code>nohup</code> và <code>setsid</code> vốn phải dùng ngay từ lúc khởi chạy, <code>disown</code> dùng được cho job đang chạy dở. Lưu ý rằng <code>disown</code> không chuyển hướng các bộ mô tả file: việc đã chuyển stdout/stderr sang <code>build.log</code> từ trước mới giúp bản dựng không hỏng vì lỗi I/O khi terminal SSH đóng lại. Tốt hơn nữa, hãy mở <code>tmux attach || tmux new</code> ngay sau khi SSH để còn quay lại xem được — còn thứ gì cần sống sót qua lần <b>khởi động lại máy</b> thì phải đặt trong một unit của systemd.',
           ),
         }),
 
@@ -487,39 +487,39 @@ export default {
 
         mcq({
           prompt: B(
-            'Real output with <code>files=("report one.txt" "report two.txt" "notes.md")</code>. Which line is which?' + code(
-              'A:  for f in "${files[@]}"; do printf "[%s]" "$f"; done\n' +
+            'Real output with <code>files=("report one.txt" "report two.txt" "notes.md")</code>. Which form is right for looping over the array, and why do the other two go wrong?' + code(
+              '1:  for f in "${files[@]}"; do printf "[%s]" "$f"; done\n' +
               '    [report one.txt][report two.txt][notes.md]\n' +
-              'B:  for f in "${files[*]}"; do printf "[%s]" "$f"; done\n' +
+              '2:  for f in "${files[*]}"; do printf "[%s]" "$f"; done\n' +
               '    [report one.txt report two.txt notes.md]\n' +
-              'C:  for f in ${files[@]};   do printf "[%s]" "$f"; done\n' +
+              '3:  for f in ${files[@]};   do printf "[%s]" "$f"; done\n' +
               '    [report][one.txt][report][two.txt][notes.md]',
             ),
-            'Output thật với <code>files=("report one.txt" "report two.txt" "notes.md")</code>. Dòng nào ra dòng nào?' + code(
-              'A:  for f in "${files[@]}"; do printf "[%s]" "$f"; done\n' +
+            'Output thật với <code>files=("report one.txt" "report two.txt" "notes.md")</code>. Dạng nào đúng để lặp qua mảng, và vì sao hai dạng kia sai?' + code(
+              '1:  for f in "${files[@]}"; do printf "[%s]" "$f"; done\n' +
               '    [report one.txt][report two.txt][notes.md]\n' +
-              'B:  for f in "${files[*]}"; do printf "[%s]" "$f"; done\n' +
+              '2:  for f in "${files[*]}"; do printf "[%s]" "$f"; done\n' +
               '    [report one.txt report two.txt notes.md]\n' +
-              'C:  for f in ${files[@]};   do printf "[%s]" "$f"; done\n' +
+              '3:  for f in ${files[@]};   do printf "[%s]" "$f"; done\n' +
               '    [report][one.txt][report][two.txt][notes.md]',
             ),
           ),
           options: [
             B(
-              'B is correct for looping: <code>*</code> keeps the array intact as one safe string, and the loop then splits it back into the original three elements on the array separator rather than on whitespace',
-              'B mới là dạng đúng để lặp: <code>*</code> giữ mảng nguyên vẹn thành một chuỗi an toàn, rồi vòng lặp tách nó trở lại đúng ba phần tử ban đầu theo dấu phân cách của mảng chứ không theo khoảng trắng',
+              'Form 2 is right for looping: <code>*</code> keeps the array intact as one safe string, and the loop then splits it back into the original three elements on the array separator rather than on whitespace',
+              'Dạng 2 mới đúng để lặp: <code>*</code> giữ mảng nguyên vẹn thành một chuỗi an toàn, rồi vòng lặp tách nó trở lại đúng ba phần tử ban đầu theo dấu phân cách của mảng chứ không theo khoảng trắng',
             ),
             B(
-              'C is correct for looping: dropping the quotes is what lets the loop see the elements separately, and A only works because those particular filenames happen to be short',
-              'C mới là dạng đúng để lặp: bỏ dấu nháy đi chính là thứ giúp vòng lặp nhìn thấy từng phần tử riêng, còn A chỉ chạy được vì mấy cái tên file cụ thể đó tình cờ ngắn',
+              'Form 3 is right for looping: dropping the quotes is what lets the loop see the elements separately, and form 1 only works here because those particular filenames happen to be short',
+              'Dạng 3 mới đúng để lặp: bỏ dấu nháy đi chính là thứ giúp vòng lặp nhìn thấy từng phần tử riêng, còn dạng 1 chỉ chạy được ở đây vì mấy cái tên file cụ thể đó tình cờ ngắn',
             ),
             B(
-              'A is the only correct form: quoted, with <code>@</code>, one iteration per element with spaces preserved. <code>"${files[*]}"</code> joins everything into a single string separated by the first character of <code>IFS</code>, so the loop runs once; unquoted <code>${files[@]}</code> re-splits every element on whitespace, so two filenames become four words and the count is wrong',
-              'A là dạng đúng DUY NHẤT: có nháy, dùng <code>@</code>, mỗi phần tử một vòng lặp và dấu cách được giữ nguyên. <code>"${files[*]}"</code> nối tất cả thành một chuỗi duy nhất, ngăn nhau bằng ký tự đầu tiên của <code>IFS</code>, nên vòng lặp chạy đúng một lần; còn <code>${files[@]}</code> không nháy thì cắt lại từng phần tử theo khoảng trắng, nên hai tên file thành bốn từ và số lượng sai bét',
+              'Form 1 is the only right form: quoted <code>@</code> runs once per element with spaces intact. <code>"${files[*]}"</code> joins everything into one string using the first <code>IFS</code> character, and unquoted <code>${files[@]}</code> re-splits elements on whitespace',
+              'Dạng 1 là cách đúng duy nhất: dùng <code>@</code> trong nháy kép giúp lặp đúng từng phần tử và giữ nguyên dấu cách. <code>"${files[*]}"</code> nối hết thành một chuỗi bằng ký tự đầu của <code>IFS</code>, còn <code>${files[@]}</code> không nháy bị cắt lại theo khoảng trắng',
             ),
             B(
-              'All three are equivalent in bash 5 and the difference shown here comes from <code>printf</code> reusing its format string, not from the expansions themselves',
-              'Cả ba đều tương đương trong bash 5, và khác biệt thấy ở đây đến từ việc <code>printf</code> dùng lại chuỗi định dạng của nó chứ không phải từ bản thân các phép khai triển',
+              'All three forms are equivalent in bash 5 and the difference shown here comes from <code>printf</code> reusing its format string across arguments, not from the array expansions themselves',
+              'Cả ba dạng đều tương đương trong bash 5, và khác biệt thấy ở đây đến từ việc <code>printf</code> dùng lại chuỗi định dạng qua các tham số chứ không phải từ bản thân các phép khai triển mảng',
             ),
           ],
           correct: 2,
@@ -636,22 +636,22 @@ export default {
               '<code>IFS</code> được export sang <code>read</code> dưới dạng biến môi trường nên nó vẫn đổi cho tới hết script; <code>_</code> là một từ khoá của bash nghĩa là "dừng gán từ đây", và đó là lý do chỉ bốn trong bảy cái tên nhận được giá trị',
             ),
             B(
-              'It sets the separator globally, and <code>_</code> holds the last argument of the previous command — so reusing it here would have clobbered that value if the script had needed it',
-              'Nó đặt dấu phân cách ở phạm vi toàn cục, còn <code>_</code> giữ tham số cuối cùng của lệnh trước — nên dùng lại nó ở đây sẽ đè mất giá trị ấy nếu script có cần tới',
+              '<code>IFS=\':\'</code> changes the separator globally for the rest of the script, and <code>_</code> is a built-in discard token that prevents <code>read</code> from assigning a variable — reusing any normal name twice would be an error',
+              '<code>IFS=\':\'</code> đổi dấu phân cách toàn cục cho phần còn lại của script, còn <code>_</code> là ký hiệu bỏ qua có sẵn khiến <code>read</code> không gán biến — lặp lại một tên biến thường hai lần sẽ gây lỗi',
             ),
             B(
               'The prefix tells <code>read</code> to keep reading until it has seen a colon, which is why the empty fifth field did not shift the remaining values; <code>_</code> marks a field that is allowed to be empty',
               'Tiền tố đó bảo <code>read</code> đọc tiếp cho tới khi gặp một dấu hai chấm, và đó là lý do trường thứ năm rỗng không làm lệch các giá trị còn lại; <code>_</code> đánh dấu một trường được phép rỗng',
             ),
             B(
-              '<code>IFS=\':\'</code> is a per-command assignment, so the field separator is a colon for this <code>read</code> only and the shell\'s own <code>IFS</code> is untouched afterwards; <code>_</code> is nothing special to bash, just the conventional name for a field you are discarding, and it is written twice here because two fields are unwanted',
-              '<code>IFS=\':\'</code> là một phép gán chỉ dành cho lệnh này, nên dấu phân cách trường là dấu hai chấm CHỈ với lệnh <code>read</code> đó, còn <code>IFS</code> của chính shell thì không hề bị đụng tới; <code>_</code> chẳng có gì đặc biệt với bash cả, chỉ là cái tên quy ước cho một trường bạn muốn vứt đi, và nó được viết hai lần vì có hai trường không cần dùng',
+              '<code>IFS=\':\'</code> applies only to this <code>read</code>, leaving the shell\'s <code>IFS</code> untouched; <code>read</code> has no discard syntax — <code>_</code> is just a conventional throwaway name (bash overwrites <code>$_</code> after each command anyway)',
+              '<code>IFS=\':\'</code> chỉ áp dụng cho lệnh <code>read</code> này, không đụng tới <code>IFS</code> của shell; <code>read</code> không có cú pháp bỏ trường — <code>_</code> chỉ là tên quy ước để bỏ đi (dù sao bash cũng tự ghi đè <code>$_</code> sau mỗi lệnh)',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured. A <code>KEY=value</code> prefix applies to exactly one command, which is the clean way to change <code>IFS</code> without breaking everything downstream — setting it globally is a known way to make a script fail in confusing places. Two related habits from the same line: always <code>read -r</code>, because without it a backslash in the data is silently eaten; and when reading <em>lines</em> rather than fields, write <code>while IFS= read -r line</code> with <code>IFS</code> set to nothing, which is what preserves leading and trailing whitespace — measured on the same box, a line of <code>"    indented line  "</code> came back intact with <code>IFS=</code> and trimmed to <code>indented line</code> without it.',
-            'Đã đo thật. Một tiền tố <code>KEY=value</code> chỉ áp dụng cho đúng một lệnh, và đó là cách sạch sẽ để đổi <code>IFS</code> mà không phá mọi thứ phía sau — đặt nó ở phạm vi toàn cục là một cách nổi tiếng làm script hỏng ở những chỗ khó hiểu. Hai thói quen liên quan từ chính dòng lệnh đó: luôn dùng <code>read -r</code>, vì thiếu nó thì một dấu gạch chéo ngược trong dữ liệu bị nuốt mất trong im lặng; và khi đọc TỪNG DÒNG chứ không phải từng trường thì viết <code>while IFS= read -r line</code> với <code>IFS</code> đặt rỗng, chính nó mới giữ được khoảng trắng ở đầu và cuối dòng — đo trên cùng cái máy, một dòng <code>"    indented line  "</code> trở về nguyên vẹn khi có <code>IFS=</code> và bị xén thành <code>indented line</code> khi không có.',
+            'Measured. A <code>KEY=value</code> prefix applies to just that one command, which is the clean way to change <code>IFS</code> without breaking everything downstream — setting it globally is a known way to make a script fail in confusing places. As for <code>_</code>, bash actually treats <code>$_</code> as a special parameter holding the last argument of the previous command, so it is overwritten right after <code>read</code> anyway; writing <code>_</code> is simply a human convention for "discard this field" (repeating any dummy variable name works the same way). Two related habits from the same line: always use <code>read -r</code>, because without it a backslash in the data is silently eaten; and when reading <em>lines</em> rather than fields, write <code>while IFS= read -r line</code> with <code>IFS</code> empty so leading and trailing whitespace is preserved — measured on the same box, <code>"    indented line  "</code> came back intact with <code>IFS=</code> and trimmed to <code>indented line</code> without it.',
+            'Đã đo thật. Một tiền tố <code>KEY=value</code> chỉ áp dụng cho đúng một lệnh, và đó là cách sạch sẽ để đổi <code>IFS</code> mà không phá mọi thứ phía sau — đặt nó ở phạm vi toàn cục là cách nổi tiếng làm script hỏng ở những chỗ khó hiểu. Còn với <code>_</code>, bash thật ra coi <code>$_</code> là tham số đặc biệt giữ đối số cuối của lệnh trước, nên ngay sau <code>read</code> nó cũng bị ghi đè; dùng <code>_</code> chỉ là quy ước của người viết để đánh dấu "trường bỏ đi" (dùng lặp lại bất kỳ biến nháp nào cũng chạy y hệt). Hai thói quen liên quan từ chính dòng lệnh đó: luôn dùng <code>read -r</code>, vì thiếu nó thì dấu gạch chéo ngược trong dữ liệu bị nuốt mất trong im lặng; và khi đọc từng dòng chứ không phải từng trường thì viết <code>while IFS= read -r line</code> với <code>IFS</code> rỗng để giữ khoảng trắng đầu và cuối dòng — đo trên cùng cái máy, dòng <code>"    indented line  "</code> trở về nguyên vẹn khi có <code>IFS=</code> và bị xén thành <code>indented line</code> khi không có.',
           ),
         }),
 
@@ -730,8 +730,8 @@ export default {
           ),
           options: [
             B(
-              'Every stage of a pipeline runs in its own <b>subshell</b>, so the loop incremented a copy of <code>count</code> that vanished when the subshell exited. Process substitution <code>&lt; &lt;(cmd)</code> makes the command the loop\'s <em>input file</em> instead, leaving the loop itself in the current shell — so the variable survives',
-              'Mọi chặng của một ống dẫn đều chạy trong <b>shell con</b> của riêng nó, nên vòng lặp đã tăng một BẢN SAO của <code>count</code>, và bản sao đó biến mất khi shell con thoát. Thay thế tiến trình <code>&lt; &lt;(cmd)</code> biến câu lệnh thành FILE ĐẦU VÀO của vòng lặp, để bản thân vòng lặp nằm lại trong shell hiện tại — nhờ đó biến sống sót',
+              'By default, every stage of a pipeline runs in a <b>subshell</b>, so the loop incremented a copy of <code>count</code> that vanished on exit. <code>&lt; &lt;(cmd)</code> feeds the loop as an input file instead, keeping it in the current shell',
+              'Mặc định mọi chặng ống dẫn đều chạy trong một <b>shell con</b>, nên vòng lặp tăng một bản sao của <code>count</code> rồi biến mất khi thoát. <code>&lt; &lt;(cmd)</code> đưa lệnh vào như file đầu vào, giữ vòng lặp ở shell hiện tại',
             ),
             B(
               'The pipe delivered the lines too late: <code>grep</code> had not finished writing when <code>echo</code> ran, so the count was read before the loop had processed anything. Adding <code>wait</code> after the pipeline would fix it',
@@ -748,8 +748,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Measured. The subshell is invisible — no error, no warning, just a counter that stays at its initial value — and it is the single most common reason a shell loop "does not work". The three correct shapes to memorise are: <code>done &lt; file</code> for a file, <code>done &lt; &lt;(cmd)</code> for a command, and <code>for f in *.log</code> for files in a directory. Anything of the form <code>cmd | while read</code> puts the loop in a child process. (A tidy alternative when you only need the number is to let the tool count: <code>count=$(grep -c ERROR app.log)</code>.)',
-            'Đã đo thật. Cái shell con đó vô hình — không lỗi, không cảnh báo, chỉ có một bộ đếm nằm im ở giá trị ban đầu — và nó là lý do phổ biến số một khiến một vòng lặp shell "không chạy". Ba dạng đúng cần thuộc là: <code>done &lt; file</code> cho một file, <code>done &lt; &lt;(cmd)</code> cho một câu lệnh, và <code>for f in *.log</code> cho các file trong một thư mục. Bất cứ thứ gì có dạng <code>cmd | while read</code> đều đẩy vòng lặp vào một tiến trình con. (Một cách gọn hơn khi bạn chỉ cần con số là để chính công cụ đếm: <code>count=$(grep -c ERROR app.log)</code>.)',
+            'Measured. The subshell is invisible — no error, no warning, just a counter that stays at its initial value — and it is the single most common reason a shell loop "does not work". The three safe shapes to keep in mind are: <code>done &lt; file</code> for a file, <code>done &lt; &lt;(cmd)</code> for a command, and <code>for f in *.log</code> for files in a directory. By default in bash, <code>cmd | while read</code> puts the loop in a child process (you can override this in non-interactive scripts with <code>shopt -s lastpipe</code>, though process substitution avoids relying on shell options). A tidy alternative when you only need the number is to let the tool count: <code>count=$(grep -c ERROR app.log)</code>.',
+            'Đã đo thật. Cái shell con đó vô hình — không lỗi, không cảnh báo, chỉ có một bộ đếm nằm im ở giá trị ban đầu — và nó là lý do phổ biến số một khiến một vòng lặp shell "không chạy". Ba dạng an toàn nên thuộc là: <code>done &lt; file</code> cho một file, <code>done &lt; &lt;(cmd)</code> cho một câu lệnh, và <code>for f in *.log</code> cho các file trong một thư mục. Mặc định trong bash, <code>cmd | while read</code> đẩy vòng lặp vào một tiến trình con (bạn có thể đổi ngoại lệ này trong script không tương tác bằng <code>shopt -s lastpipe</code>, nhưng dùng thay thế tiến trình thì không phải lệ thuộc vào tuỳ chọn shell). Một cách gọn hơn khi bạn chỉ cần con số là để chính công cụ đếm: <code>count=$(grep -c ERROR app.log)</code>.',
           ),
         }),
 
@@ -794,8 +794,8 @@ export default {
               'Cả hai dòng đều sai và cả hai đều đáng lẽ phải đặt biến trong nháy; sở dĩ chỉ dòng 3 kêu ca là vì <code>[[ ]]</code> ghi thông báo của nó ra stdout, chúng bị trộn vào output bình thường và không nhìn thấy được trong đoạn ghi này',
             ),
             B(
-              '<code>[</code> is an ordinary command whose arguments the shell builds first, so an unquoted empty variable simply disappears and <code>[</code> receives only <code>= yes</code> — two arguments, which it reads as a unary test with a missing operand. Inside <code>[[ ]]</code> bash does no word splitting at all, so the empty value stays one (empty) operand and the test is just false',
-              '<code>[</code> là một câu lệnh bình thường mà shell dựng tham số cho nó trước, nên một biến rỗng không đặt trong nháy đơn giản là biến mất và <code>[</code> chỉ nhận được <code>= yes</code> — hai tham số, và nó đọc thành một phép kiểm một ngôi bị thiếu toán hạng. Bên trong <code>[[ ]]</code> thì bash không cắt từ chút nào, nên giá trị rỗng vẫn là một toán hạng (rỗng) và phép kiểm chỉ đơn giản là sai',
+              '<code>[</code> is an ordinary command, so unquoted empty <code>$answer</code> disappears and <code>[</code> gets only <code>= yes</code> — two arguments, where it expects a unary operator instead of <code>=</code>. Inside <code>[[ ]]</code> bash skips word splitting, keeping the empty operand intact so the test is simply false',
+              '<code>[</code> là lệnh thường nên <code>$answer</code> rỗng không nháy biến mất, khiến <code>[</code> chỉ nhận <code>= yes</code> — hai tham số, nên nó chờ một toán tử một ngôi ở vị trí đầu thay vì <code>=</code>. Trong <code>[[ ]]</code> bash không cắt từ, giữ nguyên toán hạng rỗng nên phép kiểm chỉ đơn giản là sai',
             ),
           ],
           correct: 3,
@@ -883,8 +883,8 @@ export default {
               'Ba thất bại đầu chứng tỏ dash là một shell khác, nhưng cái thứ tư chứng tỏ nó là bash trá hình: chỉ bash mới cài đặt <code>local</code>, nên Debian hẳn đã trỏ <code>/bin/sh</code> vào một bản bash rút gọn chứ không phải một chương trình riêng',
             ),
             B(
-              'Writing <code>#!/bin/sh</code> on top of a bash script really does cost you <code>[[ ]]</code>, arrays and <code>${var^^}</code> — but <b>not</b> <code>local</code>: dash supports it as a non-POSIX extension and the scoping works, as the <code>inside</code> / <code>outside</code> pair shows. The lesson text lists <code>local</code> among the missing features; the machine disagrees, and the exam follows the machine',
-              'Viết <code>#!/bin/sh</code> lên đầu một script bash đúng là làm bạn mất <code>[[ ]]</code>, mảng và <code>${var^^}</code> — nhưng <b>KHÔNG</b> mất <code>local</code>: dash có hỗ trợ nó như một phần mở rộng ngoài POSIX và phạm vi hoạt động đúng, như cặp <code>inside</code> / <code>outside</code> cho thấy. Bài học liệt kê <code>local</code> vào nhóm tính năng thiếu; máy thì nói ngược lại, và đề bám theo MÁY',
+              'Using <code>#!/bin/sh</code> on a bash script really does cost you <code>[[ ]]</code>, arrays, and <code>${var^^}</code> — but <b>not</b> <code>local</code>: dash supports it as a non-POSIX extension, and its scoping works as the <code>inside</code> / <code>outside</code> output shows',
+              'Dùng <code>#!/bin/sh</code> cho một script bash đúng là làm bạn mất <code>[[ ]]</code>, mảng và <code>${var^^}</code> — nhưng <b>không</b> mất <code>local</code>: dash hỗ trợ nó như một phần mở rộng ngoài POSIX, và phạm vi hoạt động đúng như kết quả <code>inside</code> / <code>outside</code>',
             ),
             B(
               'The probes say nothing about dash: <code>sh -c</code> always runs the string through <code>/bin/sh</code> in POSIX mode, so the same four lines would fail identically if <code>/bin/sh</code> pointed at bash',
@@ -998,7 +998,7 @@ export default {
 
         mcq({
           prompt: B(
-            'Two scripts differ only in the quotes around the trap handler. Both were run for real; the failing command is on the last line of each.' + code(
+            'Two scripts register an <code>ERR</code> trap — <code>e1.sh</code> with single quotes and <code>e3.sh</code> with double quotes. Both were run for real (counting the <code># e1.sh</code> / <code># e3.sh</code> comment as line 1); the failing command is on the last line of each.' + code(
               '# e1.sh                                    # e3.sh\n' +
               'set -e                                     set -e\n' +
               "trap 'echo \"ERR at line $LINENO\"' ERR      trap \"echo ERR at line $LINENO\" ERR\n" +
@@ -1009,7 +1009,7 @@ export default {
               '$ bash e1.sh   ->  ERR at line 5\n' +
               '$ bash e3.sh   ->  ERR at line 3',
             ),
-            'Hai script chỉ khác nhau ở loại nháy bao quanh thân trap. Cả hai đều đã chạy thật; lệnh gây lỗi nằm ở dòng cuối của mỗi file.' + code(
+            'Hai script cùng đặt trap <code>ERR</code> — <code>e1.sh</code> dùng nháy đơn, còn <code>e3.sh</code> dùng nháy kép. Cả hai đều đã chạy thật (tính dòng chú thích <code># e1.sh</code> / <code># e3.sh</code> là dòng 1); lệnh gây lỗi nằm ở dòng cuối của mỗi file.' + code(
               '# e1.sh                                    # e3.sh\n' +
               'set -e                                     set -e\n' +
               "trap 'echo \"ERR at line $LINENO\"' ERR      trap \"echo ERR at line $LINENO\" ERR\n" +
@@ -1031,8 +1031,8 @@ export default {
               'e3 báo 3 vì thân trap trong nháy kép được đăng ký thành một chuỗi mà bash phân tích lại ở mỗi lần có tín hiệu, và việc phân tích lại đó khởi động <code>LINENO</code> từ chính câu lệnh trap mỗi lần',
             ),
             B(
-              'The handler body is an ordinary string argument, so double quotes let the shell expand <code>$LINENO</code> <b>once</b> — when the <code>trap</code> line itself runs, which is line 3. Single quotes keep the text unexpanded until the trap actually fires, so <code>$LINENO</code> is then the line that failed. Handler bodies belong in single quotes for exactly this reason',
-              'Thân bộ xử lý là một tham số chuỗi bình thường, nên nháy kép để shell khai triển <code>$LINENO</code> <b>một lần duy nhất</b> — vào lúc chính dòng <code>trap</code> chạy, tức dòng 3. Nháy đơn giữ nguyên văn bản chưa khai triển cho tới khi trap thật sự nổ, và lúc đó <code>$LINENO</code> mới là dòng bị hỏng. Thân bộ xử lý phải nằm trong nháy ĐƠN đúng vì lý do này',
+              'Double quotes expand <code>$LINENO</code> <b>once</b> when the <code>trap</code> line itself runs (line 3), while single quotes defer expansion until the trap actually fires — which is why trap handlers belong in single quotes',
+              'Nháy kép khai triển <code>$LINENO</code> <b>một lần</b> ngay lúc dòng <code>trap</code> chạy (dòng 3), còn nháy đơn hoãn khai triển tới lúc trap thật sự nổ — đó là lý do thân trap phải đặt trong nháy đơn',
             ),
             B(
               'The two files simply have their failing lines in different places — 5 and 3 — and the quoting makes no difference at all; the transcript shows two correct reports of two different scripts',
@@ -1310,8 +1310,8 @@ export default {
               'Có ba chương trình <code>echo</code> riêng biệt và bash chạy cái xuất hiện trước nhất trong <code>PATH</code>, nên <code>/usr/bin/echo</code> mới là thứ thật sự thực thi; <code>type -t</code> nói <code>builtin</code> chỉ vì nó báo LOẠI của cái tên lệnh chứ không phải của cái thắng cuộc',
             ),
             B(
-              '<code>type -a</code> lists every candidate in lookup order, and the builtin is listed first because a builtin beats any file on <code>PATH</code> — so the builtin is what runs. <code>command -v</code> confirms it by printing the bare word <code>echo</code> rather than a path, which is exactly how it reports a builtin, a function or an alias',
-              '<code>type -a</code> liệt kê mọi ứng viên theo THỨ TỰ TRA CỨU, và lệnh dựng sẵn đứng đầu vì một lệnh dựng sẵn thắng mọi file nằm trên <code>PATH</code> — nên thứ chạy là lệnh dựng sẵn. <code>command -v</code> xác nhận điều đó bằng cách in ra chữ <code>echo</code> trơ trọi thay vì một đường dẫn, đúng như cách nó báo một lệnh dựng sẵn, một hàm hay một bí danh',
+              '<code>type -a</code> lists candidates in lookup order, and the builtin comes first because a builtin beats any file on <code>PATH</code> — so the builtin runs. <code>command -v</code> confirms this by printing the bare name <code>echo</code> rather than a path, as it does for builtins, functions, and shell keywords',
+              '<code>type -a</code> liệt kê các ứng viên theo thứ tự tra cứu, và lệnh dựng sẵn đứng đầu vì nó thắng mọi file trên <code>PATH</code> — nên lệnh dựng sẵn mới chạy. <code>command -v</code> xác nhận điều đó khi in tên trơ trọi <code>echo</code> thay vì đường dẫn, đúng như cách nó báo lệnh dựng sẵn, hàm hay từ khoá',
             ),
             B(
               'The listing is alphabetical rather than ordered, and <code>command -v</code> printed <code>echo</code> because the command was not found on <code>PATH</code> at all — the two files shown are hardlinks that <code>type</code> found by scanning the filesystem directly',
@@ -1324,8 +1324,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Measured. The full order is alias, then function, then builtin, then the hash table of previously resolved paths, then a left-to-right <code>PATH</code> search. Because the builtin wins, a portable script cannot rely on <code>echo</code>\'s flags — bash\'s builtin and <code>/usr/bin/echo</code> disagree about <code>-e</code> and <code>-n</code>, and dash\'s <code>echo</code> disagrees with both, which is why <code>printf</code> is the portable choice. The tool habit is worth stating flatly: <code>type</code> for humans because it tells the whole truth including aliases and functions, <code>command -v</code> in scripts because it is a builtin that works everywhere, and never <code>which</code> — an external program that cannot see aliases or functions and has inconsistent exit codes between distributions.',
-            'Đã đo thật. Thứ tự đầy đủ là bí danh, rồi hàm, rồi lệnh dựng sẵn, rồi bảng băm các đường dẫn đã phân giải trước đó, rồi mới tới việc quét <code>PATH</code> từ trái sang phải. Vì lệnh dựng sẵn thắng, một script mang tính khả chuyển không thể trông cậy vào các cờ của <code>echo</code> — lệnh dựng sẵn của bash và <code>/usr/bin/echo</code> bất đồng về <code>-e</code> và <code>-n</code>, còn <code>echo</code> của dash thì bất đồng với cả hai, và đó là lý do <code>printf</code> mới là lựa chọn khả chuyển. Thói quen công cụ đáng nói thẳng: <code>type</code> cho con người vì nó nói toàn bộ sự thật kể cả bí danh và hàm, <code>command -v</code> trong script vì nó là lệnh dựng sẵn và chạy được ở mọi nơi, và đừng bao giờ dùng <code>which</code> — một chương trình ngoài không nhìn thấy bí danh lẫn hàm và có mã thoát không nhất quán giữa các bản phân phối.',
+            'Measured. The full lookup order is alias, then function, then builtin, then the hash table of previously resolved paths, then a left-to-right <code>PATH</code> search. For <code>command -v</code>, external binaries print their full path, builtins/functions/keywords print the bare name, and aliases print their full definition (<code>alias name=\'…\'</code>). Because the builtin wins, a portable script cannot rely on <code>echo</code>\'s flags — bash\'s builtin and <code>/usr/bin/echo</code> disagree about <code>-e</code> and <code>-n</code>, and dash\'s <code>echo</code> disagrees with both, which is why <code>printf</code> is the portable choice. The tool habit is worth stating flatly: <code>type</code> for humans because it tells the whole truth including aliases and functions, <code>command -v</code> in scripts because it is a builtin that works everywhere, and never <code>which</code> — an external program that cannot see aliases or functions and has inconsistent exit codes across distributions.',
+            'Đã đo thật. Thứ tự tra cứu đầy đủ là bí danh, rồi hàm, rồi lệnh dựng sẵn, rồi bảng băm các đường dẫn đã phân giải trước đó, rồi mới quét <code>PATH</code> từ trái sang phải. Với <code>command -v</code>, lệnh ngoài in ra đường dẫn đầy đủ, lệnh dựng sẵn/hàm/từ khoá in tên trơ trọi, còn bí danh in nguyên định nghĩa (<code>alias name=\'…\'</code>). Vì lệnh dựng sẵn thắng, một script mang tính khả chuyển không thể trông cậy vào các cờ của <code>echo</code> — lệnh dựng sẵn của bash và <code>/usr/bin/echo</code> bất đồng về <code>-e</code> và <code>-n</code>, còn <code>echo</code> của dash thì bất đồng với cả hai, nên <code>printf</code> mới là lựa chọn khả chuyển. Thói quen công cụ đáng nói thẳng: <code>type</code> cho con người vì nó nói toàn bộ sự thật kể cả bí danh và hàm, <code>command -v</code> trong script vì nó là lệnh dựng sẵn chạy ở mọi nơi, và đừng bao giờ dùng <code>which</code> — một chương trình ngoài không nhìn thấy bí danh lẫn hàm và có mã thoát không nhất quán giữa các bản phân phối.',
           ),
         }),
 
@@ -1422,8 +1422,8 @@ export default {
               'Một tiền tố <code>KEY=value</code> đưa biến vào môi trường của <b>đúng một câu lệnh đó</b> và không gì khác — shell cha chưa bao giờ có nó, và đó là điều làm cho đây là cách an toàn nhất để thử một thiết lập. <code>env -u TÊN</code> là hình ảnh phản chiếu: nó GỠ một biến cho đúng một lệnh, còn phần export của shell cha vẫn nguyên vẹn, như dòng cuối chứng minh',
             ),
             B(
-              'Both forms edit the parent\'s environment permanently; the parent appeared to be unset only because <code>${FOO:-<unset>}</code> substitutes the fallback whenever the value came from a prefix rather than from <code>export</code>',
-              'Cả hai dạng đều sửa môi trường của shell cha vĩnh viễn; shell cha có VẺ chưa đặt chỉ vì <code>${FOO:-<unset>}</code> thay giá trị dự phòng vào mỗi khi giá trị đó đến từ một tiền tố chứ không phải từ <code>export</code>',
+              'Both forms edit the parent\'s environment permanently; the parent appeared to be unset only because <code>${FOO:-&lt;unset&gt;}</code> substitutes the fallback whenever the value came from a prefix rather than from <code>export</code>',
+              'Cả hai dạng đều sửa môi trường của shell cha vĩnh viễn; shell cha có VẺ chưa đặt chỉ vì <code>${FOO:-&lt;unset&gt;}</code> thay giá trị dự phòng vào mỗi khi giá trị đó đến từ một tiền tố chứ không phải từ <code>export</code>',
             ),
           ],
           correct: 2,
@@ -1441,6 +1441,7 @@ export default {
               'mkdir: missing operand\n' +
               "Try 'mkdir --help' for more information.\n" +
               '\n' +
+              '$ unalias mkcd\n' +
               '$ mkcd() { mkdir -p -- "$1" && cd -- "$1"; }\n' +
               "$ mkcd 'new dir'\n" +
               '$ pwd\n' +
@@ -1452,6 +1453,7 @@ export default {
               'mkdir: missing operand\n' +
               "Try 'mkdir --help' for more information.\n" +
               '\n' +
+              '$ unalias mkcd\n' +
               '$ mkcd() { mkdir -p -- "$1" && cd -- "$1"; }\n' +
               "$ mkcd 'new dir'\n" +
               '$ pwd\n' +
@@ -1464,8 +1466,8 @@ export default {
               'Bí danh hỏng vì nó dùng nháy đơn: <code>$1</code> không bao giờ khai triển, nên <code>mkdir</code> nhận đúng hai ký tự nguyên văn. Đổi sang nháy kép quanh thân bí danh là nó chạy y hệt cái hàm',
             ),
             B(
-              'An alias is plain text substitution at the <b>start</b> of a command and has no parameters at all: <code>$1</code> is empty, so <code>mkdir -p</code> ran with no operand and the word <code>newdir</code> was appended to the very end of the expanded line. Anything that needs <code>$1</code>, a conditional or more than one command has to be a function',
-              'Bí danh là phép thay văn bản thuần ở <b>ĐẦU</b> một câu lệnh và hoàn toàn không có tham số: <code>$1</code> là rỗng, nên <code>mkdir -p</code> chạy mà không có toán hạng nào, còn chữ <code>newdir</code> bị nối vào tận cuối dòng lệnh sau khi khai triển. Bất cứ thứ gì cần <code>$1</code>, một điều kiện, hay nhiều hơn một câu lệnh, đều phải là một HÀM',
+              'An alias is plain text substitution at the <b>start</b> of a command with no parameters: <code>$1</code> is empty, so <code>mkdir -p</code> got no operand and <code>newdir</code> landed at the very end. Anything that needs positional arguments like <code>$1</code> or arguments placed mid-command requires a function',
+              'Bí danh chỉ thay văn bản thuần ở <b>đầu</b> lệnh và không có tham số: <code>$1</code> rỗng, nên <code>mkdir -p</code> thiếu toán hạng còn <code>newdir</code> rơi xuống tận cuối dòng. Bất cứ thứ gì cần tham số vị trí như <code>$1</code> hay chèn tham số vào giữa lệnh đều phải viết thành hàm',
             ),
             B(
               'The alias failed because <code>&amp;&amp;</code> is not allowed inside an alias body — bash stops the substitution at the first control operator, so only <code>mkdir -p</code> survived and everything after it was dropped',
@@ -1520,8 +1522,8 @@ export default {
           ),
           options: [
             B(
-              'Only the <code>xargs</code> form is broken, as the lesson says; the <code>set -a</code> form failed here purely because it was run inside a subshell, and removing the surrounding parentheses would make it work on the unquoted file too. The parentheses are what threw the assignment away before <code>bash -c</code> could inherit it',
-              'Chỉ dạng <code>xargs</code> là hỏng, đúng như bài học nói; dạng <code>set -a</code> hỏng ở đây thuần tuý vì nó chạy bên trong một shell con, bỏ cặp ngoặc bao quanh đi là nó chạy được cả với file không nháy. Chính cặp ngoặc đó đã vứt phép gán đi trước khi <code>bash -c</code> kịp thừa kế nó',
+              'Only the <code>xargs</code> form is broken; the <code>set -a</code> form failed here purely because it was run inside a subshell, and removing the surrounding parentheses would make it work on the unquoted file too. The parentheses are what threw the assignment away before <code>bash -c</code> could inherit it',
+              'Chỉ dạng <code>xargs</code> là hỏng; dạng <code>set -a</code> hỏng ở đây thuần tuý vì nó chạy bên trong một shell con, bỏ cặp ngoặc bao quanh đi là nó chạy được cả với file không nháy. Chính cặp ngoặc đó đã vứt phép gán đi trước khi <code>bash -c</code> kịp thừa kế nó',
             ),
             B(
               '<code>set -a</code> only exports variables that were already defined before it was turned on, so <code>GREETING</code> was never exported; the quoted file worked because quoting a value also marks it for export, which is the behaviour the <code>allexport</code> option is named after',
@@ -1532,14 +1534,14 @@ export default {
               'Cả hai thất bại đều do <code>grep</code>: nó bóc dấu nháy khỏi giá trị trong lúc lọc chú thích, và dạng <code>set -a</code> thừa hưởng cái dòng đã hỏng đó vì <code>source</code> đọc lại thứ mà <code>grep</code> vừa tạo ra; đưa thẳng file cho <code>source</code> mà không qua bộ lọc thì hai chữ đã dính liền nhau',
             ),
             B(
-              'Both forms break on the same file, for two different reasons. The <code>xargs</code> form goes through word splitting, so <code>hello</code> and <code>world</code> arrive as separate arguments and <code>env</code> tries to run <code>world</code>. And <code>source</code> does not parse key–value pairs at all — it executes the file as <b>shell code</b>, so <code>GREETING=hello world</code> is an assignment <em>plus a command</em>. Neither is safe unless the file itself quotes the value, as <code>q.env</code> does',
-              'Cả hai dạng đều vỡ trên cùng một file, vì hai lý do khác nhau. Dạng <code>xargs</code> đi qua phép cắt từ, nên <code>hello</code> và <code>world</code> tới nơi thành hai tham số riêng và <code>env</code> cố chạy <code>world</code>. Còn <code>source</code> thì hoàn toàn không phân tích cặp khoá–giá trị — nó THỰC THI file như <b>mã shell</b>, nên <code>GREETING=hello world</code> là một phép gán CỘNG THÊM một câu lệnh. Không dạng nào an toàn trừ phi chính cái file đặt giá trị trong nháy, như <code>q.env</code> làm',
+              'Both break on <code>u.env</code> for different reasons: unquoted <code>$(... | xargs)</code> word-splits <code>hello world</code> so <code>env</code> tries to run <code>world</code> (and still breaks on <code>q.env</code> because <code>xargs</code> strips quotes), while <code>source</code> runs the file as <b>shell code</b> so <code>GREETING=hello world</code> invokes <code>world</code> — only <code>source</code> works once the value is quoted',
+              'Cả hai đều vỡ với <code>u.env</code> vì hai lý do khác nhau: <code>$(... | xargs)</code> không nháy bị cắt từ nên <code>env</code> cố chạy <code>world</code> (và với <code>q.env</code> vẫn vỡ vì <code>xargs</code> bóc nháy), còn <code>source</code> thực thi file như <b>mã shell</b> nên <code>GREETING=hello world</code> gọi lệnh <code>world</code> — chỉ <code>source</code> chạy đúng khi file có đặt nháy',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured — and this is a place where the lesson text is too generous: it calls <code>set -a; source .env; set +a</code> "the correct incantation" and only warns about the <code>xargs</code> form. On an unquoted value with a space, <b>both</b> fail, and the <code>source</code> version fails in the more alarming way — it printed an error and then carried on with <code>GREETING</code> empty. That last point is the security half of the same fact: <code>source</code> runs the file, so a <code>.env</code> that arrived from a colleague, a CI artefact or an unfamiliar repository is code you are about to execute as yourself. A line of <code>rm -rf /tmp/important</code> in it simply runs. The safe answer is to let the application parse the file — dotenv, Prisma and Compose all read it themselves and handle quoting and <code>#</code> properly.',
-            'Đã đo thật — và đây là chỗ giáo trình rộng lượng quá tay: nó gọi <code>set -a; source .env; set +a</code> là "cách đọc đúng" và chỉ cảnh báo về dạng <code>xargs</code>. Với một giá trị không nháy có dấu cách thì <b>CẢ HAI</b> đều hỏng, và bản <code>source</code> hỏng theo kiểu đáng lo hơn — nó in ra một lỗi rồi vẫn chạy tiếp với <code>GREETING</code> rỗng. Ý cuối đó chính là nửa an ninh của cùng một sự thật: <code>source</code> CHẠY cái file, nên một file <code>.env</code> đến từ đồng nghiệp, từ một hiện vật CI hay từ một kho mã lạ là mã mà bạn sắp thực thi với danh nghĩa của chính mình. Một dòng <code>rm -rf /tmp/important</code> nằm trong đó sẽ cứ thế chạy. Câu trả lời an toàn là để chính ứng dụng phân tích file — dotenv, Prisma và Compose đều tự đọc và xử lý đúng cả dấu nháy lẫn dấu <code>#</code>.',
+            'Measured. On an unquoted value with a space, <b>both</b> forms fail — and even when the file quotes the value like <code>q.env</code>, <code>env $(grep -v \'^#\' q.env | xargs)</code> still breaks because <code>xargs</code> strips the quotes and unquoted <code>$(...)</code> word-splits on the space again. Only <code>set -a; . ./q.env; set +a</code> succeeds on <code>q.env</code>, yet on <code>u.env</code> it fails in the more alarming way: it prints an error and carries on with <code>GREETING</code> empty. That points to the security half of the same fact: <code>source</code> runs the file as shell code, so a <code>.env</code> from a colleague, a CI artifact, or an unfamiliar repository executes as you — a line like <code>rm -rf /tmp/important</code> simply runs. The safe answer is to let the application parse the file: dotenv, Prisma, and Compose all read it themselves and handle quoting and <code>#</code> properly.',
+            'Đã đo thật. Với một giá trị không nháy có dấu cách thì <b>cả hai</b> dạng đều hỏng — và ngay cả khi file đã đặt nháy như <code>q.env</code>, <code>env $(grep -v \'^#\' q.env | xargs)</code> vẫn vỡ vì <code>xargs</code> bóc dấu nháy đi rồi <code>$(...)</code> không nháy lại cắt từ theo dấu cách. Chỉ dạng <code>set -a; . ./q.env; set +a</code> chạy đúng với <code>q.env</code>, nhưng trên <code>u.env</code> nó hỏng theo kiểu đáng lo hơn: in ra một lỗi rồi vẫn chạy tiếp với <code>GREETING</code> rỗng. Điều đó dẫn tới nửa an ninh của cùng một sự thật: <code>source</code> chạy file như mã shell, nên một file <code>.env</code> từ đồng nghiệp, hiện vật CI hay kho mã lạ sẽ được thực thi với quyền của bạn — một dòng <code>rm -rf /tmp/important</code> nằm trong đó sẽ cứ thế chạy. Cách an toàn là để chính ứng dụng phân tích file: dotenv, Prisma và Compose đều tự đọc và xử lý đúng cả dấu nháy lẫn dấu <code>#</code>.',
           ),
         }),
 
@@ -1570,14 +1572,14 @@ export default {
               'Nó chỉ quan trọng với job chạy nền: một tiến trình ở tiền cảnh giữ môi trường của nó riêng tư vì <code>/proc/&lt;pid&gt;/environ</code> chỉ được ghi khi tiến trình bị tách khỏi terminal, và đó là lý do đoạn ghi phải đẩy job xuống nền bằng dấu <code>&amp;</code> thì mới đọc lại được bí mật',
             ),
             B(
-              'The environment is readable by the process owner and by root, and it is inherited by every child the process starts — a crash reporter, a build tool, a package\'s postinstall script. So environment variables protect a secret from <em>other users</em>, not from <em>other code running as you</em>. They are still far better than committing a key to git; the point is to know the exposure and prefer a mode-600 file, a systemd <code>EnvironmentFile</code>, or a secrets manager where it matters',
-              'Môi trường đọc được bởi chủ sở hữu tiến trình và bởi root, và nó được thừa kế bởi mọi tiến trình con mà tiến trình đó khởi động — một trình báo lỗi, một công cụ dựng, một script postinstall của một gói nào đó. Vậy biến môi trường bảo vệ bí mật khỏi <em>người dùng khác</em>, chứ không bảo vệ khỏi <em>mã khác đang chạy với danh nghĩa của bạn</em>. Chúng vẫn tốt hơn hẳn việc commit một cái khoá vào git; vấn đề là biết rõ mức phơi bày và ưu tiên một file mode 600, một <code>EnvironmentFile</code> của systemd, hoặc một trình quản lý bí mật ở những chỗ thật sự quan trọng',
+              '<code>/proc/&lt;pid&gt;/environ</code> is readable by the owner and root, and inherited by every child (crash reporters, build tools, postinstall scripts). Env vars hide secrets from <em>other users</em>, not from code running as the same user — still better than git, though dedicated service users, direct mode-600 secret files, or a secrets manager narrow exposure further',
+              '<code>/proc/&lt;pid&gt;/environ</code> đọc được bởi chủ tiến trình và root, lại được mọi tiến trình con (trình báo lỗi, công cụ dựng, script postinstall) thừa kế. Biến môi trường chỉ giấu bí mật khỏi <em>người dùng khác</em> chứ không khỏi mã chạy cùng tài khoản — vẫn hơn commit lên git, còn muốn thu hẹp hơn thì tách user riêng cho dịch vụ, đọc thẳng file mode 600, hoặc dùng trình quản lý bí mật',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured. Two neighbouring exposures are worse and worth naming. A credential on a <b>command line</b> is visible to <em>every</em> user on the machine through <code>ps</code> — which is why <code>mysql -p&lt;password&gt;</code> is a mistake and why database clients read <code>~/.my.cnf</code> or <code>~/.pgpass</code> instead. And <code>set -x</code> left on in a service prints <em>expanded</em> values to stderr, so a token lands in the journal or in a cron email on every run, in plain text, and is then backed up. The practical shape for one server is a file owned by the service user with mode 600, kept <em>outside</em> the deployment directory so a deploy cannot overwrite it, referenced from the unit with <code>EnvironmentFile=</code>.',
-            'Đã đo thật. Có hai mức phơi bày lân cận còn tệ hơn và đáng gọi tên. Một thông tin đăng nhập nằm trên <b>dòng lệnh</b> thì MỌI người dùng trên máy đều nhìn thấy qua <code>ps</code> — đó là lý do <code>mysql -p&lt;mật khẩu&gt;</code> là một sai lầm và là lý do các client cơ sở dữ liệu đọc <code>~/.my.cnf</code> hay <code>~/.pgpass</code> thay vào đó. Và <code>set -x</code> để quên trên một dịch vụ sẽ in các giá trị ĐÃ KHAI TRIỂN ra stderr, nên một token rơi vào journal hoặc vào email của cron ở mỗi lần chạy, dưới dạng chữ thường, rồi được sao lưu lại. Dạng thực dụng cho một máy chủ đơn lẻ là một file thuộc sở hữu của người dùng chạy dịch vụ với mode 600, đặt NGOÀI thư mục triển khai để một lần deploy không ghi đè được nó, và được unit tham chiếu tới bằng <code>EnvironmentFile=</code>.',
+            'Measured. Two neighbouring exposures are worse and worth naming. A credential on a <b>command line</b> is visible to <em>every</em> user on the machine through <code>ps</code> — which is why <code>mysql -p&lt;password&gt;</code> is a mistake and why database clients read <code>~/.my.cnf</code> or <code>~/.pgpass</code> instead. And <code>set -x</code> left on in a service prints <em>expanded</em> values to stderr, so a token lands in the journal or in a cron email on every run, in plain text, and is then backed up. The practical shape for one server is a mode-600 file owned by a dedicated service user, kept <em>outside</em> the deployment directory so a deploy cannot overwrite it — read directly by the app so child processes do not inherit it in their environment (or loaded via <code>EnvironmentFile=</code>, keeping in mind that still places the values in the service\'s environment, so the separate service user is what isolates it).',
+            'Đã đo thật. Có hai mức phơi bày lân cận còn tệ hơn và đáng gọi tên. Một thông tin đăng nhập nằm trên <b>dòng lệnh</b> thì MỌI người dùng trên máy đều nhìn thấy qua <code>ps</code> — đó là lý do <code>mysql -p&lt;mật khẩu&gt;</code> là một sai lầm và là lý do các client cơ sở dữ liệu đọc <code>~/.my.cnf</code> hay <code>~/.pgpass</code> thay vào đó. Và <code>set -x</code> để quên trên một dịch vụ sẽ in các giá trị ĐÃ KHAI TRIỂN ra stderr, nên một token rơi vào journal hoặc vào email của cron ở mỗi lần chạy, dưới dạng chữ thường, rồi được sao lưu lại. Dạng thực dụng cho một máy chủ đơn lẻ là một file mode 600 thuộc sở hữu của một tài khoản riêng cho dịch vụ, đặt <em>ngoài</em> thư mục triển khai để lần deploy không ghi đè được — cho ứng dụng đọc trực tiếp để tiến trình con không thừa kế qua môi trường (hoặc nạp qua <code>EnvironmentFile=</code>, nhưng nhớ rằng cách đó vẫn đưa giá trị vào môi trường của dịch vụ, nên chính tài khoản dịch vụ riêng mới là thứ cô lập bí mật).',
           ),
         }),
 

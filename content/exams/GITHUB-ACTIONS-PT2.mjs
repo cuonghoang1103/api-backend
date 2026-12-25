@@ -123,16 +123,16 @@ export default {
         // q1 · đáp án C (2)
         mcq({
           prompt: B(
-            'A workflow pins its toolchain like this, and the build silently uses the wrong Node version for weeks:' + code(
+            'A workflow pins its toolchain like this, and the build keeps using the wrong Node version for weeks without failing:' + code(
               '- uses: actions/setup-node@v4\n' +
               '  with:\n' +
               "    node_version: '22'",
-            ) + 'What happened, and why was there no error?',
-            'Một workflow ghim bộ công cụ như sau, và bản dựng âm thầm dùng sai phiên bản Node suốt nhiều tuần:' + code(
+            ) + 'What happened, and why did the job stay green?',
+            'Một workflow ghim bộ công cụ như sau, và bản dựng vẫn dùng sai phiên bản Node suốt nhiều tuần mà không hề báo lỗi:' + code(
               '- uses: actions/setup-node@v4\n' +
               '  with:\n' +
               "    node_version: '22'",
-            ) + 'Chuyện gì đã xảy ra, và vì sao không có lỗi nào?',
+            ) + 'Chuyện gì đã xảy ra, và vì sao job vẫn xanh?',
           ),
           options: [
             B(
@@ -144,8 +144,8 @@ export default {
               'Action không khởi động được và job vẫn chạy tiếp vì các bước <code>uses:</code> mang sẵn một <code>continue-on-error</code> ngầm định, nên không có gì được báo cáo',
             ),
             B(
-              'The correct key is <code>node-version</code>. Every <code>with:</code> key just becomes an <code>INPUT_&lt;KEY&gt;</code> environment variable, so a misspelled key is simply an unused variable — the action reads nothing and falls back to its DEFAULT version',
-              'Khoá đúng là <code>node-version</code>. Mỗi khoá <code>with:</code> chỉ trở thành một biến môi trường <code>INPUT_&lt;KHOÁ&gt;</code>, nên một khoá gõ sai chỉ là một biến không ai dùng — action không đọc được gì và rơi về phiên bản MẶC ĐỊNH của nó',
+              'The right key is <code>node-version</code>. An unknown <code>with:</code> key only logs a warning and becomes an unused <code>INPUT_*</code> variable, so the job uses the runner\'s preinstalled Node',
+              'Khoá đúng là <code>node-version</code>. Khoá <code>with:</code> lạ chỉ hiện cảnh báo rồi thành biến <code>INPUT_*</code> không ai đọc, nên job dùng bản Node cài sẵn trên runner',
             ),
             B(
               'GitHub validates <code>with:</code> against the action\'s <code>action.yml</code> at parse time and rewrote the key to the closest legal name, which happened to be a different input',
@@ -154,8 +154,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Lesson 4.1 spells out the whole mechanism: a <code>with:</code> key becomes <code>INPUT_&lt;KEY&gt;</code>, upper-cased, in the environment of that step. That is all it is. Nothing validates the name, so a typo is <b>silently ignored</b> — no error, no warning — and you get whatever the action does when the input is absent. The symptom is a green build on the wrong toolchain, which surfaces weeks later as a runtime difference nobody can place. The same mechanism is the reason <code>with:</code> is safe against shell injection: the action receives the value as DATA in an environment variable, never as text spliced into a script. Read <code>action.yml</code>, not the README.',
-            'Bài 4.1 nói rõ toàn bộ cơ chế: một khoá <code>with:</code> trở thành <code>INPUT_&lt;KHOÁ&gt;</code>, viết hoa, trong môi trường của bước ấy. Chỉ có thế. Không gì kiểm tên cả, nên một chỗ gõ sai bị <b>BỎ QUA im lặng</b> — không lỗi, không cảnh báo — và bạn nhận về bất cứ thứ gì action làm khi thiếu input. Triệu chứng là một bản dựng xanh trên sai bộ công cụ, và nó lộ ra vài tuần sau dưới dạng một khác biệt lúc chạy mà chẳng ai đặt tên được. Cũng chính cơ chế ấy là lý do <code>with:</code> an toàn trước shell injection: action nhận giá trị dưới dạng DỮ LIỆU trong một biến môi trường, không bao giờ dưới dạng chữ ghép vào một script. Hãy đọc <code>action.yml</code>, đừng đọc README.',
+            'Lesson 4.1 explains how <code>with:</code> works under the hood: each key becomes an upper-cased <code>INPUT_&lt;KEY&gt;</code> environment variable for that step. The runner does check <code>action.yml</code> and emits an <code>Unexpected input(s)</code> <b>warning</b>, not an error — so the step does not fail and the job stays green. Because <code>actions/setup-node</code> has no default <code>node-version</code>, omitting the real input leaves whatever Node version is preinstalled on the runner\'s <code>PATH</code> untouched. If nobody checks the annotations, a green build quietly runs on the wrong toolchain for weeks. The same mechanism is why <code>with:</code> is safe against shell injection: inputs arrive as environment data, never spliced into a shell script. Read <code>action.yml</code>, not just the README.',
+            'Bài 4.1 giải thích cách <code>with:</code> hoạt động bên dưới: mỗi khoá trở thành một biến môi trường <code>INPUT_&lt;KHOÁ&gt;</code> viết hoa trong bước ấy. Runner có đối chiếu với <code>action.yml</code> và phát một <b>cảnh báo</b> <code>Unexpected input(s)</code>, chứ không báo lỗi — nên bước không hỏng và job vẫn xanh. Vì <code>actions/setup-node</code> không có <code>node-version</code> mặc định, khi thiếu input thật nó không cài Node mà để nguyên bản Node có sẵn trên <code>PATH</code> của runner. Nếu không ai mở xem cảnh báo, bản dựng xanh vẫn chạy nhầm bộ công cụ suốt nhiều tuần. Cũng chính cơ chế này giúp <code>with:</code> an toàn trước shell injection: input đi vào dưới dạng dữ liệu trong biến môi trường, không bao giờ ghép thẳng vào script. Hãy đọc <code>action.yml</code>, đừng chỉ đọc README.',
           ),
         }),
 
@@ -270,8 +270,8 @@ export default {
           ),
           options: [
             B(
-              'There is no merge base, so <code>git diff origin/main...HEAD</code> fails with <code>unknown revision</code> — the usual reason a hand-written "which files changed" step does not work first time',
-              'Không có merge base, nên <code>git diff origin/main...HEAD</code> hỏng với <code>unknown revision</code> — lý do thường gặp nhất khiến một bước "file nào đã đổi" viết tay không chạy được ngay lần đầu',
+              'Other branches and shared history are not fetched, so <code>git diff origin/main...HEAD</code> fails (<code>unknown revision</code>, or <code>no merge base</code> after a shallow fetch of <code>main</code>)',
+              'Nhánh khác và lịch sử chung không được kéo về, nên <code>git diff origin/main...HEAD</code> hỏng (<code>unknown revision</code>, hoặc <code>no merge base</code> nếu chỉ fetch nông <code>main</code>)',
             ),
             B(
               'The working tree is incomplete: only files touched by the last commit are written to disk, so a build that reads an untouched file fails with a missing-file error',
@@ -282,14 +282,14 @@ export default {
               'Bản checkout là chỉ-đọc, nên một bước <code>git push</code> phía sau hỏng với lỗi quyền cho tới khi bạn đặt <code>persist-credentials: true</code>',
             ),
             B(
-              'Submodules are skipped SILENTLY — you get empty directories with no error — and tags are absent, so <code>git describe</code> is useless',
-              'Submodule bị bỏ qua ÂM THẦM — bạn nhận về những thư mục rỗng mà không có lỗi nào — và tag cũng vắng mặt, nên <code>git describe</code> vô dụng',
+              'Tags are not fetched and history is cut to one commit, so <code>git log</code> shows only that commit while <code>git describe</code> and version tools that read history fail',
+              'Tag không được kéo về và lịch sử bị cắt còn một commit, nên <code>git log</code> chỉ thấy đúng commit đó, còn <code>git describe</code> và các công cụ tính phiên bản từ lịch sử bị hỏng',
             ),
           ],
           correct: [0, 3],
           explanation: EX(
-            'A shallow clone gives you the full working tree at one commit — the FILES are all there, which is why option B is wrong. What is missing is HISTORY: no merge base, no other branches, no tags, and no submodules (that last one is a separate default, and it fails by leaving empty directories rather than by raising). Cures: <code>fetch-depth: 0</code>, or <code>fetch-tags: true</code>, or <code>submodules: recursive</code>. Lesson 4.3 also measured that on this repository the full history costs only about two seconds and forty megabytes, because a 440 MB working tree dwarfs 2,515 commits of history — so "shallow is faster" is a rule worth measuring rather than assuming.',
-            'Một bản clone nông cho bạn trọn cây làm việc tại một commit — các TỆP đều có đủ, và đó là lý do phương án B sai. Thứ thiếu là LỊCH SỬ: không merge base, không nhánh nào khác, không tag, và không submodule (cái cuối là một mặc định riêng, và nó hỏng bằng cách để lại thư mục rỗng chứ không bằng cách báo lỗi). Cách chữa: <code>fetch-depth: 0</code>, hoặc <code>fetch-tags: true</code>, hoặc <code>submodules: recursive</code>. Bài 4.3 cũng đo được rằng trên kho này trọn lịch sử chỉ tốn khoảng hai giây và bốn mươi megabyte, vì một cây làm việc 440 MB át hẳn 2.515 commit lịch sử — nên "nông thì nhanh hơn" là một quy tắc đáng ĐO chứ không đáng giả định.',
+            'A shallow clone gives you the full working tree at one commit — all the files are there, which is why the incomplete working tree option is wrong. What <code>fetch-depth: 1</code> leaves out is HISTORY: no other branches (so <code>git diff origin/main...HEAD</code> fails with <code>unknown revision</code>, and even after shallow-fetching <code>origin/main</code> it fails with <code>no merge base</code>), only one commit for <code>git log</code> (it still succeeds, just with one entry), and no tags for <code>git describe</code>. Fixes: <code>fetch-depth: 0</code> for full history, or <code>fetch-tags: true</code> if you only need tags. (Empty submodule directories are a separate default, <code>submodules: false</code>, fixed with <code>submodules: recursive</code> — not caused by <code>fetch-depth: 1</code>.) Lesson 4.3 also measured that on this repository full history costs only about two seconds and 40 MB, because a 440 MB working tree dwarfs 2,515 commits — so "shallow is faster" is worth measuring rather than assuming.',
+            'Một bản clone nông vẫn cho bạn trọn cây làm việc tại một commit — mọi tệp đều có đủ, nên phương án nói cây làm việc thiếu tệp là sai. Thứ <code>fetch-depth: 1</code> bỏ lại là LỊCH SỬ: không có nhánh khác (nên <code>git diff origin/main...HEAD</code> báo <code>unknown revision</code>, và kể cả khi fetch nông <code>origin/main</code> vẫn báo <code>no merge base</code>), <code>git log</code> vẫn chạy nhưng chỉ thấy một commit, và không có tag cho <code>git describe</code>. Cách chữa: <code>fetch-depth: 0</code> để lấy trọn lịch sử, hoặc <code>fetch-tags: true</code> nếu chỉ cần tag. (Thư mục submodule rỗng là do mặc định riêng <code>submodules: false</code>, sửa bằng <code>submodules: recursive</code> — không phải do <code>fetch-depth: 1</code>.) Bài 4.3 cũng đo được rằng trên kho này trọn lịch sử chỉ tốn khoảng hai giây và 40 MB, vì cây làm việc 440 MB át hẳn 2.515 commit — nên "clone nông thì nhanh hơn" đáng để đo thay vì mặc nhiên tin.',
           ),
         }),
 
@@ -327,55 +327,49 @@ export default {
         // q7 · đáp án A (0)
         mcq({
           prompt: B(
-            'The course tried to reproduce the cache key that <code>actions/setup-node</code> generates. Eight candidate algorithms were computed and compared with the key in a real run log:' + code(
-              'khoa THAT trong log:\n' +
-              '  node-cache-Linux-x64-npm-699ec67c02f94027efff6b4cd1c7f842cbaa689063c4d900c963e39ac11c4c6a\n' +
-              '\n' +
-              '8 ung vien tinh ngoai tuyen  ->  0 cai khop',
-            ) + 'What is the usable conclusion?',
-            'Khoá học đã thử tái lập khoá cache mà <code>actions/setup-node</code> sinh ra. Tám thuật toán ứng viên được tính rồi so với khoá trong một log chạy thật:' + code(
-              'khoa THAT trong log:\n' +
-              '  node-cache-Linux-x64-npm-699ec67c02f94027efff6b4cd1c7f842cbaa689063c4d900c963e39ac11c4c6a\n' +
-              '\n' +
-              '8 ung vien tinh ngoai tuyen  ->  0 cai khop',
-            ) + 'Kết luận dùng được là gì?',
+            'A workflow uses <code>actions/setup-node@v4</code> with <code>cache: \'npm\'</code>, and the run log shows this generated cache key:' + code(
+              'node-cache-Linux-x64-npm-699ec67c02f94027efff6b4cd1c7f842cbaa689063c4d900c963e39ac11c4c6a',
+            ) + 'When should you replace this built-in cache with an explicit <code>actions/cache</code> step?',
+            'Một workflow dùng <code>actions/setup-node@v4</code> với <code>cache: \'npm\'</code>, và log chạy thật in ra khoá cache sau:' + code(
+              'node-cache-Linux-x64-npm-699ec67c02f94027efff6b4cd1c7f842cbaa689063c4d900c963e39ac11c4c6a',
+            ) + 'Khi nào bạn nên thay cache dựng sẵn này bằng một bước <code>actions/cache</code> tường minh?',
           ),
           options: [
             B(
-              'A key you write yourself is predictable — you can compute it offline and check it exactly — while a built-in key is OPAQUE and only visible in the log AFTER a run; so reach for an explicit <code>actions/cache</code> when the caching behaviour is itself the question',
-              'Khoá bạn TỰ viết thì đoán trước được — tính ngoại tuyến và đối chiếu chính xác được — còn khoá dựng sẵn thì ĐỤC và chỉ thấy trong log SAU khi chạy; vậy nên hãy với tay tới một <code>actions/cache</code> tường minh khi chính hành vi cache là câu hỏi',
+              'When you need custom keys, a <code>restore-keys</code> ladder, or extra cached paths — <code>setup-node</code> owns the built-in key format and caches only the package manager store',
+              'Khi cần tự đặt khoá, thêm thang <code>restore-keys</code> hoặc cache thêm thư mục khác — <code>setup-node</code> tự định định dạng khoá và chỉ cache kho tải gói',
             ),
             B(
-              'The reproduction of <code>hashFiles()</code> used in the experiment must be wrong, because a 64-character hex string that does not match can only mean the hashing step differs',
-              'Bản tái lập <code>hashFiles()</code> dùng trong thí nghiệm chắc chắn sai, vì một chuỗi hex 64 ký tự không khớp thì chỉ có thể nghĩa là bước băm khác nhau',
+              'Whenever you need a predictable key, because <code>setup-node</code> mixes a per-repository secret salt into the hash so the key can never be computed offline',
+              'Bất cứ khi nào cần biết trước khoá, vì <code>setup-node</code> trộn thêm hạt muối bí mật theo kho vào mã băm nên không bao giờ tính ngoại tuyến được',
             ),
             B(
-              'Built-in keys include a per-repository salt, which is why they cannot be computed anywhere else; adding the repository name to a candidate would have matched',
-              'Khoá dựng sẵn có kèm một hạt muối riêng theo kho, và đó là lý do không tính được ở nơi khác; thêm tên kho vào một ứng viên là sẽ khớp',
+              'In every production workflow, because the built-in <code>cache: \'npm\'</code> option uses a separate 2 GB storage quota and skips <code>zstd</code> compression',
+              'Trong mọi workflow production, vì tuỳ chọn <code>cache: \'npm\'</code> dựng sẵn bị tách vào hạn mức 2 GB riêng và không dùng nén <code>zstd</code> khi tải lên',
             ),
             B(
-              'Nothing usable: an unmatched key is a null result, and a null result is exactly the kind of finding that should be dropped from a course rather than written up',
-              'Không có gì dùng được: một khoá không khớp là một kết quả rỗng, và kết quả rỗng đúng là loại phát hiện nên bỏ khỏi một khoá học chứ không nên viết ra',
+              'Whenever a matrix spans Linux, macOS, and Windows, because the built-in key omits the operating system and CPU architecture and causes cross-platform collisions',
+              'Bất cứ khi nào ma trận chạy trên Linux, macOS và Windows, vì khoá dựng sẵn bỏ qua hệ điều hành và kiến trúc CPU nên gây đụng cache giữa các nền tảng',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'The <code>hashFiles()</code> reimplementation is not in doubt — lesson 3.4 matched a real <code>actions/cache</code> key with it, all 64 characters. So the difference is not in the hashing; <code>setup-node</code> simply builds its key some other way. That is a null result, and the course writes it up rather than hiding it, because the conclusion is practical: <b>predictability is a property of the key you wrote</b>. When you need to reason about hits and misses — the three-run rule, a restore-key ladder, an eviction question — use an explicit <code>actions/cache</code> whose key you can compute on your own machine.',
-            'Bản tái lập <code>hashFiles()</code> thì không có gì phải nghi ngờ — bài 3.4 đã khớp một khoá <code>actions/cache</code> thật bằng nó, đủ cả 64 ký tự. Vậy khác biệt không nằm ở phép băm; <code>setup-node</code> đơn giản là dựng khoá của nó theo cách khác. Đó là một kết quả rỗng, và khoá học viết nó ra thay vì giấu đi, vì kết luận thì rất thực dụng: <b>tính đoán trước được là tính chất của cái khoá BẠN viết</b>. Khi cần lập luận về trúng và trượt — quy tắc ba lần chạy, một thang restore-key, một câu hỏi về thu hồi — hãy dùng một <code>actions/cache</code> tường minh mà bạn tính được khoá của nó ngay trên máy mình.',
+            '<code>actions/setup-node</code>\'s built-in cache key is NOT salted or secret — in its open-source <code>cache-restore.ts</code> it builds <code>node-cache-&lt;OS&gt;-&lt;arch&gt;-npm-&lt;hashFiles(lockfile)&gt;</code>, using the same double-SHA-256 <code>hashFiles</code> algorithm as GitHub Actions itself, and you can see <code>Linux-x64</code> right inside the key above. It also uses the exact same <code>@actions/cache</code> backend (10 GB repo limit, <code>zstd</code> compression). The real reason to reach for an explicit <code>actions/cache</code> step is <b>control</b>: <code>setup-node</code> owns the key formula (which can even change across major action versions), offers no custom <code>restore-keys</code> fallback ladder, and only caches the package manager\'s download store (<code>~/.npm</code>), not build outputs or other directories.',
+            'Khoá cache dựng sẵn của <code>actions/setup-node</code> KHÔNG trộn muối bí mật — trong mã nguồn mở <code>cache-restore.ts</code>, nó dựng khoá xác định <code>node-cache-&lt;OS&gt;-&lt;arch&gt;-npm-&lt;hashFiles(lockfile)&gt;</code> bằng đúng thuật toán <code>hashFiles</code> (SHA-256 hai lớp) của GitHub Actions, và bạn thấy ngay <code>Linux-x64</code> trong khoá ở đề. Nó cũng dùng chung hạ tầng <code>@actions/cache</code> (giới hạn 10 GB mỗi kho, nén <code>zstd</code>). Lý do thật sự để dùng bước <code>actions/cache</code> tường minh là <b>quyền kiểm soát</b>: <code>setup-node</code> tự quản công thức khoá (có thể đổi giữa các bản major của action), không cho đặt thang <code>restore-keys</code> riêng, và chỉ cache thư mục tải về của trình quản lý gói (<code>~/.npm</code>) chứ không cache đầu ra dựng hay thư mục khác.',
           ),
         }),
 
         // q8 · đáp án D (3)
         mcq({
           prompt: B(
-            'A deploy job is factored into a reusable workflow and called like this. The deploy then fails somewhere deep inside an SSH step, with a message about something else entirely.' + code(
+            'A deploy job that relies on repository secrets for its SSH host and key is factored into a reusable workflow and called like this. The deploy then fails somewhere deep inside an SSH step, with a message about something else entirely.' + code(
               'jobs:\n' +
               '  goi:\n' +
               '    uses: ./.github/workflows/dung-chung.yml\n' +
               '    with:\n' +
               '      moi_truong: production',
             ) + 'What is wrong?',
-            'Một job deploy được rút thành một workflow dùng lại và được gọi như sau. Cuộc deploy rồi hỏng ở đâu đó sâu trong một bước SSH, với một thông báo về một chuyện hoàn toàn khác.' + code(
+            'Một job deploy dùng bí mật ở mức kho cho host và khoá SSH được rút thành một workflow dùng lại và được gọi như sau. Cuộc deploy rồi hỏng ở đâu đó sâu trong một bước SSH, với một thông báo về một chuyện hoàn toàn khác.' + code(
               'jobs:\n' +
               '  goi:\n' +
               '    uses: ./.github/workflows/dung-chung.yml\n' +
@@ -397,14 +391,14 @@ export default {
               'Khối <code>with:</code> chỉ mang được chuỗi, nên <code>moi_truong</code> tới nơi dưới dạng chữ <code>production</code> chứ không phân giải thành environment mang tên ấy',
             ),
             B(
-              'There is no <code>secrets:</code> block, so the called workflow receives NO secrets — and it receives them as EMPTY STRINGS rather than as an error, so the deploy runs with a blank host and a blank key and fails later',
-              'Không có khối <code>secrets:</code>, nên workflow được gọi KHÔNG nhận bí mật nào — và nó nhận chúng dưới dạng CHUỖI RỖNG chứ không phải một lỗi, nên cuộc deploy chạy với host trống và khoá trống rồi hỏng ở đâu đó phía sau',
+              'There is no <code>secrets:</code> block, so the called workflow gets NO repository secrets — missing secrets evaluate to empty strings rather than an error, so the SSH step runs with a blank host and key',
+              'Không có khối <code>secrets:</code>, nên workflow được gọi không nhận được bí mật mức kho — bí mật thiếu tính ra chuỗi rỗng thay vì báo lỗi, nên bước SSH chạy với host và khoá trống rồi hỏng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'A reusable workflow does not inherit <code>secrets</code>. It gets what you pass under <code>secrets:</code>, or everything with <code>secrets: inherit</code> — and passing nothing is not an error, because a missing context evaluates to an empty string. That is what makes the failure so hard to read: the SSH step runs, with no host and no key, and reports a problem about something else. Lesson 4.5 recommends listing the secrets explicitly rather than using <code>inherit</code>, on the grounds that the explicit list is a DECLARATION of what the workflow needs. Local paths are legal here: <code>uses: ./.github/workflows/x.yml</code> at job level works, and unlike a local composite action it does not need a prior checkout — but a reusable workflow does take its own runner, which is the real cost difference against a composite.',
-            'Một workflow dùng lại KHÔNG thừa kế <code>secrets</code>. Nó nhận thứ bạn truyền dưới <code>secrets:</code>, hoặc nhận tất cả với <code>secrets: inherit</code> — và truyền-không-gì thì KHÔNG phải một lỗi, vì một context vắng mặt tính ra chuỗi rỗng. Đó là thứ làm cú hỏng khó đọc đến thế: bước SSH có chạy, với host trống và khoá trống, rồi báo về một vấn đề khác. Bài 4.5 khuyên liệt kê bí mật tường minh thay vì dùng <code>inherit</code>, với lý lẽ rằng danh sách tường minh chính là bản KHAI RA workflow ấy cần gì. Đường dẫn cục bộ thì hợp lệ ở đây: <code>uses: ./.github/workflows/x.yml</code> ở mức job chạy được, và khác với một composite action cục bộ, nó không cần checkout trước — nhưng một workflow dùng lại thì nhận một runner riêng, và đó mới là khác biệt chi phí thật so với composite.',
+            'A reusable workflow does not inherit <b>repository or organization</b> secrets automatically. It only gets what the caller passes under <code>secrets:</code>, or everything via <code>secrets: inherit</code> — and passing nothing is not an error, because a missing secret evaluates to an empty string. That is why the failure is so misleading: the SSH step still runs with an empty host and key and reports an unrelated error. (Note the scope distinction: if a job inside a local reusable workflow declares <code>environment:</code>, it CAN still read that environment\'s own secrets without a caller <code>secrets:</code> block — which is why repository secrets are the ones affected here.) Lesson 4.5 recommends listing secrets explicitly instead of <code>inherit</code> so the caller declares exactly what the workflow needs. Local paths like <code>uses: ./.github/workflows/x.yml</code> are valid at job level without a prior checkout, though unlike a composite action, a reusable workflow allocates its own runner.',
+            'Một workflow dùng lại KHÔNG tự thừa kế <b>bí mật mức kho hay mức tổ chức</b>. Nó chỉ nhận thứ bên gọi truyền dưới <code>secrets:</code>, hoặc nhận tất cả qua <code>secrets: inherit</code> — và không truyền gì thì không báo lỗi, vì bí mật vắng mặt tính ra chuỗi rỗng. Đó là lý do cú hỏng khó đọc đến thế: bước SSH vẫn chạy với host và khoá trống rồi báo một lỗi chẳng ăn nhập gì. (Lưu ý sự khác biệt phạm vi: nếu một job trong workflow dùng lại cục bộ khai <code>environment:</code>, nó VẪN đọc được bí mật của chính environment đó mà bên gọi không cần <code>secrets:</code> — nên vấn đề ở đây rơi đúng vào bí mật mức kho.) Bài 4.5 khuyên liệt kê bí mật tường minh thay vì <code>inherit</code> để khai rõ workflow cần gì. Đường dẫn cục bộ như <code>uses: ./.github/workflows/x.yml</code> hợp lệ ở mức job mà không cần checkout trước, nhưng khác với composite action, một workflow dùng lại chạy trên runner riêng.',
           ),
         }),
 
@@ -477,29 +471,29 @@ export default {
           prompt: B(
             'Three cache log lines, from three different workflows:' + code(
               'A. Cache hit occurred on the primary key nextjs-..., not saving cache.\n' +
-              'B. Cache not found for input keys: build-a1b2c3, build-\n' +
+              'B. Cache not found for input keys: build-a1b2c3\n' +
               'C. [warning]Path Validation Error: Path(s) specified in the action\n' +
               '   for caching do(es) not exist, hence no cache is being saved.',
-            ) + 'Line B appears on EVERY run of its workflow, never once followed by a hit. Which reading is correct?',
+            ) + 'A line like B (with a different suffix each run) appears on EVERY run of its workflow, never once followed by a hit. Which reading is correct?',
             'Ba dòng log cache, từ ba workflow khác nhau:' + code(
               'A. Cache hit occurred on the primary key nextjs-..., not saving cache.\n' +
-              'B. Cache not found for input keys: build-a1b2c3, build-\n' +
+              'B. Cache not found for input keys: build-a1b2c3\n' +
               'C. [warning]Path Validation Error: Path(s) specified in the action\n' +
               '   for caching do(es) not exist, hence no cache is being saved.',
-            ) + 'Dòng B xuất hiện ở MỌI lần chạy của workflow ấy, không lần nào theo sau là một cú trúng. Cách đọc nào ĐÚNG?',
+            ) + 'Một dòng kiểu B (với hậu tố đổi ở mỗi lần chạy) xuất hiện ở MỌI lần chạy của workflow ấy, không lần nào theo sau là một cú trúng. Cách đọc nào ĐÚNG?',
           ),
           options: [
             B(
-              'B is worse than C in one respect: the key changes every run — a commit SHA or a timestamp in it — so the job pays to UPLOAD a new entry every time and never restores one, and unlike C it prints nothing that looks abnormal',
-              'B tệ hơn C ở một điểm: khoá đổi mỗi lần chạy — có mã commit hay dấu thời gian trong đó — nên job trả tiền TẢI LÊN một mục mới mỗi lần mà không bao giờ khôi phục được cái nào, và khác với C, nó chẳng in ra thứ gì trông bất thường',
+              'B is worse than C in one respect: a key that changes every run (e.g. a commit SHA or timestamp) pays to UPLOAD a new entry every time and never restores one, with no warning in the log',
+              'B tệ hơn C ở một điểm: khoá đổi ở mỗi lần chạy (như dính mã commit hay dấu thời gian) nên job trả chi phí TẢI LÊN mục mới mỗi lần mà chẳng bao giờ khôi phục được, và log không có cảnh báo nào',
             ),
             B(
               'B is normal and self-correcting: a miss on run N is always followed by a hit on run N+1, so a run of misses only means the workflow has not been triggered twice on the same branch yet',
               'B là bình thường và tự chữa: trượt ở lần N thì luôn có trúng ở lần N+1, nên một chuỗi trượt chỉ nghĩa là workflow chưa được kích hoạt hai lần trên cùng một nhánh',
             ),
             B(
-              'B means the <code>restore-keys</code> ladder is misconfigured; the fix is to remove the prefix entry, because listing a prefix that also misses suppresses the save in the post phase',
-              'B nghĩa là thang <code>restore-keys</code> bị cấu hình sai; cách sửa là bỏ mục tiền tố đi, vì liệt kê một tiền tố cũng trượt sẽ chặn lượt lưu ở pha post',
+              'B means a <code>restore-keys</code> prefix is mandatory: without at least one fallback prefix, <code>actions/cache</code> refuses to save a new entry during the post phase',
+              'B nghĩa là bắt buộc phải khai tiền tố <code>restore-keys</code>: thiếu ít nhất một tiền tố dự phòng thì <code>actions/cache</code> từ chối lưu mục mới ở pha post',
             ),
             B(
               'B is the healthiest of the three, because a miss is the only state in which the post phase writes a fresh entry; A and C both end with nothing saved and are therefore equivalent',
@@ -508,8 +502,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'A is a cache that is WORKING — the key is stable and the content has not changed, so there is nothing to save. C is a cache that is DEAD and at least says so in a warning. B is the quiet one: a key that changes on every run misses on every run, saves on every run, and prints a line that is completely normal the first time you see it. That is why lesson 5.3 gives the <b>three-run rule</b>: after adding or changing a cache, read the logs of three consecutive runs on the same branch. Run one should miss then save; runs two and three should hit. Any other shape is a defect.',
-            'A là một cache ĐANG CHẠY — khoá ổn định, nội dung không đổi nên chẳng có gì để lưu. C là một cache đã CHẾT và ít nhất còn nói ra bằng một cảnh báo. B mới là cái im lặng: một khoá đổi ở mọi lần chạy thì trượt ở mọi lần chạy, lưu ở mọi lần chạy, và in ra một dòng hoàn toàn bình thường nếu bạn mới thấy nó lần đầu. Đó là lý do bài 5.3 đưa ra <b>quy tắc ba lần chạy</b>: sau khi thêm hoặc đổi một cache, hãy đọc log của ba lần chạy LIÊN TIẾP trên cùng một nhánh. Lần một phải trượt rồi lưu; lần hai và ba phải trúng. Mọi khuôn hình khác đều là lỗi.',
+            'A is a cache that is WORKING — the key is stable and the content has not changed, so there is nothing to save. C is a cache that is DEAD and at least says so in a warning. B is the quiet trap: with no <code>restore-keys</code> prefix and a primary key that changes on every run (such as embedding <code>github.sha</code> or a timestamp), every run misses, pays to upload a fresh archive in the post phase, and prints a line that looks completely normal on its own. (Had a <code>build-</code> restore-key been configured and entries saved on the same branch, later runs would have restored a previous prefix match instead of logging "Cache not found".) That is why lesson 5.3 gives the <b>three-run rule</b>: after adding or changing a cache, read the logs of three consecutive runs on the same branch. Run one should miss then save; runs two and three should hit. Any other shape is a defect.',
+            'A là một cache ĐANG CHẠY — khoá ổn định, nội dung không đổi nên chẳng có gì để lưu. C là một cache đã CHẾT và ít nhất còn nói ra bằng một cảnh báo. B mới là cái bẫy im lặng: không có tiền tố <code>restore-keys</code> và khoá chính lại đổi ở mỗi lần chạy (chẳng hạn nhúng <code>github.sha</code> hay dấu thời gian), nên lần nào cũng trượt, pha post lần nào cũng tốn công tải lên một bản nén mới, còn dòng log nhìn riêng thì hoàn toàn bình thường. (Nếu có cấu hình tiền tố <code>build-</code> và đã lưu được trên cùng nhánh, các lần chạy sau đã khôi phục trúng tiền tố chứ không báo "Cache not found".) Đó là lý do bài 5.3 đưa ra <b>quy tắc ba lần chạy</b>: sau khi thêm hoặc đổi một cache, hãy đọc log của ba lần chạy LIÊN TIẾP trên cùng một nhánh. Lần một phải trượt rồi lưu; lần hai và ba phải trúng. Mọi khuôn hình khác đều là lỗi.',
           ),
         }),
 
@@ -640,8 +634,8 @@ export default {
           ),
           options: [
             B(
-              'The repository cache limit is 10 GB and GitHub evicts the LEAST RECENTLY USED entries to stay under it, so a large per-branch cache quietly pushes out the small caches that were hitting all the time',
-              'Giới hạn cache của một kho là 10 GB và GitHub thu hồi những mục ÍT DÙNG NHẤT để nằm dưới nó, nên một cache lớn theo từng nhánh âm thầm đẩy ra ngoài những cache nhỏ vốn vẫn trúng liên tục',
+              'The repository cache limit defaults to 10 GB and GitHub evicts the LEAST RECENTLY USED entries to stay under it, so a large per-branch cache quietly pushes out the small caches that were hitting all the time',
+              'Giới hạn cache mặc định của một kho là 10 GB và GitHub thu hồi những mục ÍT DÙNG NHẤT để nằm dưới nó, nên một cache lớn theo từng nhánh âm thầm đẩy ra ngoài những cache nhỏ vốn vẫn trúng liên tục',
             ),
             B(
               'Caches above 2 GB are stored on slower cold storage, so every workflow that shares the repository\'s cache service inherits the higher latency of the largest entry',
@@ -658,8 +652,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The limit is a repository total, not a per-entry ceiling, and eviction is LRU. So the failure mode is displacement: nothing errors, nothing warns, and the caches that were quietly earning their keep stop hitting. Lesson 5.5 names this the symptom to recognise — <b>other workflows get slower after someone optimises ONE</b> — precisely because no single log line connects cause to effect. The second eviction rule is time-based: an entry unused for seven days is removed, which means a monthly workflow effectively never has a cache no matter how well its key is designed. Both limits come from GitHub\'s documentation rather than from a measurement, and GitHub can change them.',
-            'Giới hạn là TỔNG của một kho chứ không phải trần của từng mục, và phép thu hồi là LRU. Nên kiểu hỏng ở đây là sự CHÈN ÉP: không có lỗi nào, không có cảnh báo nào, và những cache vốn lặng lẽ làm tốt việc của mình thì thôi trúng. Bài 5.5 gọi tên đúng cái triệu chứng cần nhận ra — <b>các workflow khác chậm đi sau khi có người tối ưu MỘT cái</b> — chính vì không dòng log nào nối nguyên nhân với kết quả. Luật thu hồi thứ hai thì theo thời gian: một mục không dùng suốt bảy ngày sẽ bị gỡ, nghĩa là một workflow chạy hằng tháng thực tế KHÔNG BAO GIỜ có cache, dù khoá của nó thiết kế khéo tới đâu. Cả hai giới hạn đều lấy từ tài liệu của GitHub chứ không từ một phép đo, và GitHub đổi được chúng.',
+            'The default limit (10 GB unless raised in settings) is a repository total, not a per-entry ceiling, and eviction is LRU. So the failure mode is displacement: nothing errors, nothing warns, and the caches that were quietly earning their keep stop hitting. Lesson 5.5 names this the symptom to recognise — <b>other workflows get slower after someone optimises ONE</b> — precisely because no single log line connects cause to effect. The second eviction rule is time-based: an entry unused for seven days is removed, which means a monthly workflow effectively never has a cache no matter how well its key is designed. Both limits come from GitHub\'s documentation rather than from a measurement, and GitHub can change them.',
+            'Giới hạn mặc định (10 GB nếu không nâng trong thiết lập) là TỔNG của một kho chứ không phải trần của từng mục, và phép thu hồi là LRU. Nên kiểu hỏng ở đây là sự CHÈN ÉP: không có lỗi nào, không có cảnh báo nào, và những cache vốn lặng lẽ làm tốt việc của mình thì thôi trúng. Bài 5.5 gọi tên đúng cái triệu chứng cần nhận ra — <b>các workflow khác chậm đi sau khi có người tối ưu MỘT cái</b> — chính vì không dòng log nào nối nguyên nhân với kết quả. Luật thu hồi thứ hai thì theo thời gian: một mục không dùng suốt bảy ngày sẽ bị gỡ, nghĩa là một workflow chạy hằng tháng thực tế KHÔNG BAO GIỜ có cache, dù khoá của nó thiết kế khéo tới đâu. Cả hai giới hạn đều lấy từ tài liệu của GitHub chứ không từ một phép đo, và GitHub đổi được chúng.',
           ),
         }),
 
@@ -713,31 +707,31 @@ export default {
         // q17 · đáp án B (1)
         mcq({
           prompt: B(
-            'A step decodes a secret and wants the decoded value masked too:' + code(
+            'A step decodes a single-line API token stored in base64 and wants the decoded value masked too:' + code(
               '- run: |\n' +
-              '    KHOA=$(echo "$B64" | base64 -d)\n' +
-              '    echo "dang dung khoa: $KHOA"\n' +
-              '    echo "::add-mask::$KHOA"\n' +
+              '    TOKEN=$(printf \'%s\' "$B64" | base64 -d)\n' +
+              '    echo "dang goi API voi: $TOKEN"\n' +
+              '    echo "::add-mask::$TOKEN"\n' +
               '  env:\n' +
-              '    B64: ${{ secrets.VPS_SSH_PRIVATE_KEY }}',
+              '    B64: ${{ secrets.API_TOKEN_B64 }}',
             ) + 'What is wrong, and what is the general rule about <code>::add-mask::</code>?',
-            'Một bước giải mã một bí mật và muốn giá trị đã giải mã cũng được che:' + code(
+            'Một bước giải mã một API token một dòng được lưu dạng base64 và muốn giá trị đã giải mã cũng được che:' + code(
               '- run: |\n' +
-              '    KHOA=$(echo "$B64" | base64 -d)\n' +
-              '    echo "dang dung khoa: $KHOA"\n' +
-              '    echo "::add-mask::$KHOA"\n' +
+              '    TOKEN=$(printf \'%s\' "$B64" | base64 -d)\n' +
+              '    echo "dang goi API voi: $TOKEN"\n' +
+              '    echo "::add-mask::$TOKEN"\n' +
               '  env:\n' +
-              '    B64: ${{ secrets.VPS_SSH_PRIVATE_KEY }}',
+              '    B64: ${{ secrets.API_TOKEN_B64 }}',
             ) + 'Sai ở đâu, và luật chung về <code>::add-mask::</code> là gì?',
           ),
           options: [
             B(
-              '<code>::add-mask::</code> cannot be used on a multi-line value, so the key is registered as one line and the rest of it stays in the clear regardless of ordering',
-              '<code>::add-mask::</code> không dùng được cho một giá trị nhiều dòng, nên khoá chỉ được đăng ký một dòng còn phần còn lại vẫn nằm phơi ra bất kể thứ tự',
+              '<code>::add-mask::</code> only works when emitted by a JavaScript action through <code>@actions/core</code>; printing it from a shell <code>run:</code> step writes the literal command to the log without masking anything',
+              '<code>::add-mask::</code> chỉ có tác dụng khi phát ra từ action JavaScript qua <code>@actions/core</code>; in nó từ bước shell <code>run:</code> sẽ chỉ ghi nguyên văn câu lệnh ra log mà không che gì cả',
             ),
             B(
-              'The two lines are in the wrong order: the mask only protects output printed AFTER it runs and never scans backwards, so the key is already in the log — the rule is compute, then mask, then use, and the registration does not survive into another job',
-              'Hai dòng bị đảo thứ tự: phép che chỉ bảo vệ đầu ra in ra SAU khi nó chạy và không bao giờ quét ngược lại, nên cái khoá đã nằm trong log rồi — luật là tính, rồi che, rồi dùng, và lượt đăng ký ấy không sống sót sang một job khác',
+              'The two lines are reversed: <code>::add-mask::</code> only hides output printed AFTER it runs and never scans backwards — the rule is compute, mask, then use, and the mask does not carry to other jobs',
+              'Hai dòng bị đảo thứ tự: <code>::add-mask::</code> chỉ che đầu ra in ra SAU khi nó chạy và không bao giờ quét ngược — luật là tính, rồi che, rồi dùng, và phép che không theo sang job khác',
             ),
             B(
               'Nothing is wrong: the runner buffers a step\'s output and applies every mask registered during that step before writing the log, so the ordering inside one step does not matter',
@@ -750,8 +744,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Masking covers the STORED value byte for byte, and every transformation of a secret produces a value outside that cover — decoding base64, parsing JSON, taking a substring, changing case, URL-encoding. <code>::add-mask::</code> is how you bring a derived value back under it, and it is strictly forward-looking: it does not re-scan output already written, and a value masked in one job is not masked in the next. That last point has a design consequence worth keeping: <b>derive a secret at the point of use</b> rather than passing a derived value between jobs. And remember masking is a display filter on the LOG — it does not cover a file you wrote, an artifact you uploaded, or a request you sent.',
-            'Phép che phủ giá trị ĐÃ LƯU, từng byte một, và mọi phép BIẾN ĐỔI một bí mật đều đẻ ra một giá trị nằm ngoài vùng phủ ấy — giải mã base64, phân tích JSON, cắt chuỗi con, đổi hoa thường, mã hoá URL. <code>::add-mask::</code> là cách đưa một giá trị suy ra quay lại dưới vùng phủ, và nó chỉ nhìn về phía TRƯỚC: nó không quét lại đầu ra đã ghi, và một giá trị được che ở job này thì không được che ở job kế. Điểm cuối ấy có một hệ quả thiết kế đáng giữ: <b>hãy SUY RA bí mật ngay tại chỗ dùng</b> thay vì truyền một giá trị đã suy ra giữa các job. Và nhớ rằng che là một bộ lọc HIỂN THỊ trên LOG — nó không phủ một tệp bạn vừa ghi, một artifact bạn vừa tải lên, hay một request bạn vừa gửi.',
+            'Masking covers the STORED value byte for byte, and any transformation of a secret produces a value outside that cover — decoding base64, parsing JSON, taking a substring, changing case, URL-encoding. <code>::add-mask::</code> is a workflow command parsed from stdout in any <code>run:</code> step (it is what <code>@actions/core</code>\'s <code>setSecret</code> prints under the hood), and it is strictly forward-looking: it never re-scans lines already written, and a mask registered in one job does not carry into the next. That gives a clean design rule: <b>compute, mask, then use</b>, and derive secrets at the point of use rather than passing derived values between jobs. (Note too that for a multi-line secret such as an SSH key, you must mask each line separately or URL-encode newlines as <code>%0A</code>, because workflow commands are parsed line by line.) Finally, masking is only a display filter on logs — not on files, artifacts, or network requests.',
+            'Phép che phủ giá trị ĐÃ LƯU từng byte một, và mọi phép biến đổi bí mật đều tạo ra một giá trị nằm ngoài vùng phủ ấy — giải mã base64, phân tích JSON, cắt chuỗi con, đổi hoa thường, mã hoá URL. <code>::add-mask::</code> là một lệnh workflow đọc từ stdout của mọi bước <code>run:</code> (bên dưới <code>setSecret</code> của <code>@actions/core</code> cũng chỉ in dòng đó), và nó chỉ nhìn về phía TRƯỚC: không bao giờ quét lại những dòng đã ghi, và phép che đăng ký ở job này không theo sang job kế. Điều đó cho ra luật thiết kế gọn: <b>tính, rồi che, rồi dùng</b>, và suy ra bí mật ngay tại chỗ dùng thay vì truyền giá trị đã suy ra giữa các job. (Cũng lưu ý: với bí mật nhiều dòng như khoá SSH, phải che từng dòng riêng hoặc mã hoá xuống dòng thành <code>%0A</code> vì lệnh workflow được đọc từng dòng.) Cuối cùng, che chỉ là bộ lọc hiển thị trên log — không phủ tệp ghi ra đĩa, artifact hay request gửi đi.',
           ),
         }),
 
@@ -789,31 +783,31 @@ export default {
         // q19 · đáp án A (0)
         mcq({
           prompt: B(
-            'Of 44 secret references in this repository, 27 are interpolated directly into <code>run:</code> — for example <code>ssh-keyscan -H "${{ secrets.VPS_HOST }}"</code> — while the SSH private key goes through <code>env:</code>. Is the direct form a defect, and what is the underlying rule?',
-            'Trong 44 lượt tham chiếu bí mật của kho này, 27 lượt được nội suy thẳng vào <code>run:</code> — ví dụ <code>ssh-keyscan -H "${{ secrets.VPS_HOST }}"</code> — trong khi khoá riêng SSH thì đi qua <code>env:</code>. Dạng nội suy thẳng có phải một khuyết tật không, và luật nằm dưới là gì?',
+            'Of 44 secret references in this repository, 27 are interpolated directly into <code>run:</code> — for example <code>ssh-keyscan -H "${{ secrets.VPS_HOST }}"</code> — while the SSH private key goes through <code>env:</code>. Is the direct form an injection vulnerability, and what is the underlying rule?',
+            'Trong 44 lượt tham chiếu bí mật của kho này, 27 lượt được nội suy thẳng vào <code>run:</code> — ví dụ <code>ssh-keyscan -H "${{ secrets.VPS_HOST }}"</code> — trong khi khoá riêng SSH thì đi qua <code>env:</code>. Dạng nội suy thẳng có phải lỗ hổng tiêm lệnh không, và luật nằm dưới là gì?',
           ),
           options: [
             B(
-              'It is not a defect. The rule is about CONTROL, not secrecy: never interpolate a value SOMEBODY ELSE controls. A host name the repository owner typed is safe; a pull request title is not, whether or not it is a secret',
-              'Không phải khuyết tật. Luật nói về QUYỀN KIỂM SOÁT chứ không nói về sự bí mật: đừng bao giờ nội suy một giá trị do NGƯỜI KHÁC kiểm soát. Một tên host do chủ kho gõ vào thì an toàn; một tiêu đề pull request thì không, dù nó có phải bí mật hay không',
+              'No — injection depends on CONTROL, not secrecy: never interpolate values SOMEBODY ELSE controls. Owner-set hosts are trusted (<code>env:</code> avoids quoting bugs); PR titles are not',
+              'Không — luật dựa trên QUYỀN KIỂM SOÁT, không phải bí mật: đừng nội suy thứ NGƯỜI KHÁC kiểm soát. Host chủ kho nhập đáng tin (<code>env:</code> tránh lỗi dấu nháy); tiêu đề PR thì không',
             ),
             B(
-              'It is a defect in all 27 cases: any <code>secrets.*</code> reference inside <code>run:</code> is spliced into the script as text and can therefore be read out of the expanded command in the log',
-              'Là khuyết tật ở cả 27 chỗ: bất kỳ tham chiếu <code>secrets.*</code> nào bên trong <code>run:</code> đều bị ghép vào script dưới dạng chữ nên đọc ra được từ câu lệnh đã nở trong log',
+              'Yes, in all 27 cases: any <code>secrets.*</code> reference inside <code>run:</code> is spliced into the script as text and can therefore be read out of the expanded command in the log',
+              'Có, ở cả 27 chỗ: bất kỳ tham chiếu <code>secrets.*</code> nào bên trong <code>run:</code> đều bị ghép vào script dưới dạng chữ nên đọc ra được từ câu lệnh đã nở trong log',
             ),
             B(
-              'It is a defect only for the 9 references inside a <code>printf</code>, because a format string is re-parsed by the shell and a secret containing a percent sign would be reinterpreted',
-              'Chỉ là khuyết tật với 9 lượt nằm trong một <code>printf</code>, vì chuỗi định dạng bị shell phân giải lại và một bí mật chứa dấu phần trăm sẽ bị hiểu lại',
+              'Only for the 9 references inside a <code>printf</code>, because a format string is re-parsed by the shell and a secret containing a percent sign would be reinterpreted',
+              'Chỉ với 9 lượt nằm trong một <code>printf</code>, vì chuỗi định dạng bị shell phân giải lại và một bí mật chứa dấu phần trăm sẽ bị hiểu lại',
             ),
             B(
-              'It is not a defect because secrets are masked, and masking is what makes interpolation into <code>run:</code> safe — which is why the private key could have used the same form',
-              'Không phải khuyết tật vì bí mật đã được che, và chính phép che khiến việc nội suy vào <code>run:</code> trở nên an toàn — nên khoá riêng lẽ ra cũng dùng được cùng dạng ấy',
+              'No, because secrets are masked, and masking is what makes interpolation into <code>run:</code> safe — which is why the private key could have used the same form',
+              'Không, vì bí mật đã được che, và chính phép che khiến việc nội suy vào <code>run:</code> trở nên an toàn — nên khoá riêng lẽ ra cũng dùng được cùng dạng ấy',
             ),
           ],
           correct: 0,
           explanation: EX(
-            'Expressions are substituted into the script before the shell exists, so an interpolated value is CODE. The danger is therefore a function of who writes the value, not of how sensitive it is. A host name and a user name chosen by the repository owner cannot be turned into a command by anyone else; a pull request title can, and that is the case chapter 3 measured. Lesson 6.1 is blunt about the cost of getting this backwards: <b>the sloppy version of the rule teaches a wrong reflex</b> — people route harmless configuration through <code>env:</code> while cheerfully interpolating attacker-controlled text. Masking is irrelevant to the question: the expanded script does appear in the log group header, and secrets in it show as <code>***</code>, but that is a display filter and not what makes anything safe.',
-            'Biểu thức bị thay vào script TRƯỚC khi shell tồn tại, nên một giá trị được nội suy là MÃ. Vì thế mức nguy hiểm là hàm của việc AI viết ra giá trị ấy, không phải của việc nó nhạy cảm tới đâu. Một tên host và một tên người dùng do chủ kho chọn thì không ai khác biến thành câu lệnh được; một tiêu đề pull request thì có, và đó chính là ca chương 3 đã đo. Bài 6.1 nói thẳng cái giá của việc hiểu ngược: <b>bản luộm thuộm của quy tắc dạy ra một PHẢN XẠ SAI</b> — người ta vòng cấu hình vô hại qua <code>env:</code> trong khi vẫn vui vẻ nội suy chữ do kẻ tấn công kiểm soát. Phép che không liên quan tới câu hỏi: script đã nở CÓ hiện trong tiêu đề nhóm của log và bí mật trong đó hiện là <code>***</code>, nhưng đó là một bộ lọc hiển thị chứ không phải thứ làm cho cái gì trở nên an toàn.',
+            'Expressions are substituted into the script before the shell exists, so an interpolated value is CODE. The injection risk is therefore a function of who writes the value, not of how sensitive it is. A host name and a user name chosen by the repository owner cannot be turned into an attacker command; a pull request title can, and that is the case chapter 3 measured. Routing secrets through <code>env:</code> is still good hygiene when a value can contain shell metacharacters or multiple lines (such as an SSH private key) so it cannot break quoting, as GitHub\'s hardening docs recommend — but Lesson 6.1 is blunt about the cost of conflating that with injection: <b>the sloppy version of the rule teaches a wrong reflex</b>, where people route harmless configuration through <code>env:</code> while cheerfully interpolating attacker-controlled text. Masking is irrelevant: the expanded script appears in the log group header with secrets shown as <code>***</code>, which is a display filter and not a security boundary.',
+            'Biểu thức bị thay vào script TRƯỚC khi shell tồn tại, nên một giá trị được nội suy là MÃ. Vì thế rủi ro tiêm lệnh là hàm của việc AI viết ra giá trị ấy, không phải của việc nó nhạy cảm tới đâu. Một tên host và một tên người dùng do chủ kho chọn không thể bị người ngoài biến thành câu lệnh; một tiêu đề pull request thì có, và đó chính là ca chương 3 đã đo. Đưa bí mật qua <code>env:</code> vẫn là thói quen tốt khi giá trị có thể chứa ký tự đặc biệt của shell hoặc nhiều dòng (như khoá riêng SSH) để tránh vỡ trích dẫn, như tài liệu gia cố của GitHub khuyên — nhưng bài 6.1 nói thẳng cái giá của việc đánh đồng chuyện đó với tiêm lệnh: <b>bản luộm thuộm của quy tắc dạy ra một PHẢN XẠ SAI</b>, khiến người ta vòng cấu hình vô hại qua <code>env:</code> trong khi vẫn vui vẻ nội suy chữ do kẻ tấn công kiểm soát. Phép che không liên quan: script đã nở CÓ hiện trong tiêu đề nhóm của log với bí mật hiển thị là <code>***</code>, nhưng đó chỉ là bộ lọc hiển thị chứ không phải ranh giới bảo mật.',
           ),
         }),
 
@@ -882,8 +876,8 @@ export default {
         // q22 · đáp án C (2)
         mcq({
           prompt: B(
-            'The chapter models three actors around a workflow: a stranger opening a pull request from a fork, a third-party action, and a person with write access to the repository. Which one is bounded by NO Actions setting?',
-            'Chương này mô hình hoá ba nhân vật quanh một workflow: một người lạ mở pull request từ một fork, một action bên thứ ba, và một người có quyền ghi vào kho. Nhân vật nào KHÔNG bị bất kỳ thiết lập nào của Actions ràng buộc?',
+            'The chapter models three actors around a workflow: a stranger opening a pull request from a fork, a third-party action, and a person with write access who can edit workflow files. Which one is NOT bounded by the controls written inside the workflow file itself?',
+            'Chương này mô hình hoá ba nhân vật quanh một workflow: một người lạ mở pull request từ một fork, một action bên thứ ba, và một người có quyền ghi sửa được tệp workflow. Nhân vật nào KHÔNG bị các biện pháp viết trong chính tệp workflow ràng buộc?',
           ),
           options: [
             B(
@@ -895,18 +889,18 @@ export default {
               'Action bên thứ ba, vì <code>uses:</code> chạy mã bạn không viết và biện pháp duy nhất sẵn có là một cái thẻ phiên bản, mà cái đó thì không phải một biện pháp',
             ),
             B(
-              'The person with write access, because they control the workflow FILE — masking, permissions and environments all assume the workflow author is trusted',
-              'Người có quyền ghi, vì họ kiểm soát chính TỆP workflow — che bí mật, quyền và environment đều giả định rằng tác giả workflow là ĐÁNG TIN',
+              'The person with write access, because they control the workflow FILE — in-file <code>permissions:</code>, SHA pinning, and log masking all assume the author is trusted',
+              'Người có quyền ghi, vì họ kiểm soát chính TỆP workflow — <code>permissions:</code>, ghim SHA và che log viết trong tệp đều giả định rằng tác giả workflow là ĐÁNG TIN',
             ),
             B(
-              'None of the three: branch protection plus required reviews plus a restricted default token together bound all three actors, which is why the repository scores four green rows',
-              'Không nhân vật nào: branch protection cộng required review cộng một token mặc định hạn chế, ba cái đó ràng buộc được cả ba, và đó là lý do kho này đạt bốn hàng xanh',
+              'None of the three: writing <code>permissions:</code>, SHA pins, and <code>::add-mask::</code> inside the workflow file is enough on its own to bound all three actors',
+              'Không nhân vật nào: chỉ cần viết <code>permissions:</code>, ghim SHA và <code>::add-mask::</code> ngay trong tệp workflow là tự nó đã ràng buộc đủ cả ba nhân vật',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'The fork contributor is the best-bounded of the three: measured in chapter 1, a pull_request run from a fork sees no secrets and gets a read-only token. A third-party action is genuinely dangerous but it IS bounded — by <code>permissions:</code>, by what you pass in <code>with:</code> and <code>env:</code>, and by pinning. The person with write access is bounded by none of it, because every one of those controls is written in the file they can edit. That moves the real question out of Actions settings entirely and into branch protection and review. Worth adding: almost every real incident is a second-actor problem, or a mistake that PROMOTES a first-actor into a second — which is what <code>pull_request_target</code> plus <code>ref: head.sha</code> does in one line.',
-            'Người đóng góp từ fork lại là nhân vật bị ràng buộc chặt nhất trong ba: đo ở chương 1, một lần chạy pull_request từ fork không thấy bí mật nào và nhận một token chỉ-đọc. Một action bên thứ ba thì nguy hiểm thật nhưng nó CÓ bị ràng buộc — bởi <code>permissions:</code>, bởi những gì bạn truyền trong <code>with:</code> và <code>env:</code>, và bởi việc ghim. Người có quyền ghi thì chẳng bị cái nào ràng buộc, vì mọi biện pháp trong số đó đều được VIẾT trong cái tệp mà họ sửa được. Điều đó đưa câu hỏi thật ra hẳn khỏi phần thiết lập Actions và vào branch protection với review. Đáng nói thêm: gần như mọi sự cố thật đều là chuyện của nhân vật hàng hai, hoặc là một sai lầm NÂNG một nhân vật hàng một lên hàng hai — và đó đúng là thứ <code>pull_request_target</code> cộng <code>ref: head.sha</code> làm trong một dòng.',
+            'The fork contributor is bounded by GitHub itself: a <code>pull_request</code> run from a fork sees no secrets and receives a read-only token. A third-party action is dangerous but IS bounded by what you write in the workflow file — <code>permissions:</code>, what you pass in <code>with:</code> and <code>env:</code>, and SHA pinning. None of those in-file controls bound a person with write access who can edit the workflow file, because they can simply change or remove those lines (and trivially bypass log masking by transforming a secret before printing it). Bounding a write-access contributor requires <b>gates outside the workflow file</b>: branch protection with required reviews, protected environments (required reviewers and deployment branch rules), or org/repo Actions allowlists. Worth adding: almost every real incident is a second-actor problem, or a mistake that promotes a first-actor into a second — which is what <code>pull_request_target</code> plus <code>ref: head.sha</code> does in one line.',
+            'Người đóng góp từ fork bị chính GitHub ràng buộc: một lần chạy <code>pull_request</code> từ fork không thấy bí mật nào và nhận một token chỉ-đọc. Một action bên thứ ba thì nguy hiểm nhưng CÓ bị ràng buộc bởi những gì bạn viết trong tệp workflow — <code>permissions:</code>, những gì truyền qua <code>with:</code> và <code>env:</code>, cùng việc ghim SHA. Không biện pháp viết-trong-tệp nào ràng buộc được người có quyền ghi sửa tệp workflow, vì họ chỉ việc đổi hoặc gỡ những dòng ấy (và dễ dàng vượt qua phép che log bằng cách biến đổi bí mật trước khi in). Để ràng buộc người có quyền ghi, cần các <b>cổng nằm ngoài tệp workflow</b>: branch protection có required review, protected environment (required reviewers và giới hạn nhánh deploy), hoặc allowlist action ở mức tổ chức/kho. Đáng nói thêm: gần như mọi sự cố thật đều là chuyện của nhân vật thứ hai, hoặc sai lầm nâng nhân vật thứ nhất lên thứ hai — đúng thứ <code>pull_request_target</code> cộng <code>ref: head.sha</code> làm trong một dòng.',
           ),
         }),
 
@@ -994,8 +988,8 @@ export default {
               'Job thượng nguồn có nhanh hơn job hạ nguồn không: một cạnh đi từ một job ngắn tới một job dài là miễn phí, vì job dài dù sao cũng át đường tới hạn',
             ),
             B(
-              'Whether job B would still produce the RIGHT RESULT if job A failed. If it would, the edge is not a data dependency, and it is costing you the whole of A on every run, forever',
-              'Job B có còn cho ra KẾT QUẢ ĐÚNG không nếu job A hỏng. Nếu có thì cạnh ấy không phải một phụ thuộc DỮ LIỆU, và nó đang tốn của bạn trọn cái A ở MỌI lần chạy, vĩnh viễn',
+              'Whether B needs A\'s output or an intentional pass gate (like deploy); otherwise the edge needlessly delays B and adds all of A whenever that chain sits on the critical path',
+              'Job B có cần đầu ra của A hay một cổng chặn có chủ ý (như deploy) không; nếu không, cạnh đó chỉ làm chậm B vô ích và cộng trọn A mỗi khi chuỗi ấy nằm trên đường tới hạn',
             ),
             B(
               'Whether the downstream job reads an artifact: if it does not download anything, the edge is free because GitHub schedules the two jobs concurrently anyway',
@@ -1004,8 +998,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'A <code>needs:</code> edge is a promise that job B consumes something job A produced. Added for tidiness, it turns two parallel jobs into a chain and adds the full duration of the first one to the critical path on every run from then on. Lesson 7.4 measured exactly this in the release workflow: the check job costs 72 seconds and everything waits for it, so moving it off the chain is the single largest speed-up available — 543 down to 471 seconds, 13% of the run, with no code changed and no machine-seconds saved or spent. The course puts it as a slogan worth keeping: <b>restructuring beats optimising</b>, and the question is never "which step is slowest" but "which job sits on the longest chain".',
-            'Một cạnh <code>needs:</code> là một LỜI HỨA rằng job B tiêu thụ thứ job A sinh ra. Thêm vào cho ngăn nắp thì nó biến hai job song song thành một chuỗi và cộng trọn thời lượng của cái đầu vào đường tới hạn ở mọi lần chạy từ đó về sau. Bài 7.4 đo đúng chuyện này trong workflow phát hành: job kiểm tốn 72 giây và mọi thứ đợi nó, nên nhấc nó ra khỏi chuỗi là phép tăng tốc lớn nhất sẵn có — 543 xuống 471 giây, 13% lần chạy, không đổi dòng mã nào và không tiết kiệm cũng không tiêu thêm máy-giây nào. Khoá học đóng nó thành một câu đáng giữ: <b>TÁI CẤU TRÚC thắng TỐI ƯU</b>, và câu hỏi không bao giờ là "bước nào chậm nhất" mà là "job nào nằm trên chuỗi dài nhất".',
+            'A <code>needs:</code> edge belongs for two reasons: a <b>data dependency</b> (job B consumes an output or artifact job A produced) or an <b>intentional gate</b> before an external side effect (such as <code>deploy</code> or <code>publish</code> waiting for <code>test</code> to pass). Adding <code>needs: lint</code> to a <code>build</code> job merely so the graph reads tidily is neither: <code>build</code> produces the same result in parallel, while the extra edge always delays <code>build</code> by <code>lint</code> and adds the full duration of <code>lint</code> to wall-clock time whenever that chain sits on the critical path. Lesson 7.4 measured this in the release workflow: moving the 72-second check job off the chain cuts the critical path from 543 down to 471 seconds (13% of the run) with no code changed and no extra machine-seconds spent. The course sums it up as: <b>restructuring beats optimising</b>, and the real question is which job sits on the longest chain.',
+            'Một cạnh <code>needs:</code> đáng nằm đó vì hai lý do: <b>phụ thuộc dữ liệu</b> (job B tiêu thụ đầu ra hay artifact do job A tạo ra) hoặc <b>cổng chặn có chủ ý</b> trước một tác động ra bên ngoài (như <code>deploy</code> hay <code>publish</code> đợi <code>test</code> qua). Thêm <code>needs: lint</code> vào job <code>build</code> chỉ cho thứ tự đọc lên gọn mắt không thuộc loại nào: <code>build</code> chạy song song vẫn ra đúng kết quả đó, trong khi cạnh thừa luôn làm <code>build</code> chờ trọn <code>lint</code> và cộng cả thời lượng của <code>lint</code> vào thời gian đồng hồ mỗi khi chuỗi ấy nằm trên đường tới hạn. Bài 7.4 đo đúng chuyện này trong workflow phát hành: nhấc job kiểm 72 giây ra khỏi chuỗi giúp cắt đường tới hạn từ 543 xuống 471 giây (13% lần chạy) mà không đổi dòng mã nào và không tốn thêm máy-giây nào. Khoá học gói gọn lại: <b>tái cấu trúc thắng tối ưu</b>, và câu hỏi thật sự là job nào đang nằm trên chuỗi dài nhất.',
           ),
         }),
 
@@ -1103,8 +1097,8 @@ export default {
               'Workflow phát hành mới là cái nhiễu hơn, vì độ lệch chuẩn của nó lớn hơn ba lần; hãy đo các phép tối ưu trên workflow lint, ở đó một hiệu ứng 15 giây đã nhìn thấy được',
             ),
             B(
-              'The SHORTER workflow is noisier in relative terms — 1.60× against 1.38× — so a shorter workflow needs MORE runs to say anything; and on <code>ci-lint</code> a saving under about 30 seconds is indistinguishable from noise in a single run',
-              'Workflow NGẮN hơn thì nhiễu hơn theo TỈ LỆ — 1,60× so với 1,38× — nên một workflow càng ngắn càng cần NHIỀU lần chạy mới nói được điều gì; và trên <code>ci-lint</code> thì một khoản tiết kiệm dưới khoảng 30 giây không phân biệt được với tiếng ồn nếu chỉ chạy một lần',
+              'Both workflows show ~10–11% relative noise with nothing changed, so on <code>ci-lint</code> a saving under ~30 seconds (~2 SD) is lost in a single run — verify small gains via multiple runs or step timings',
+              'Cả hai workflow đều nhiễu ~10–11% dù không đổi gì, nên trên <code>ci-lint</code> khoản tiết kiệm dưới ~30 giây (~2 độ lệch chuẩn) lẫn vào nhiễu của một lần chạy — cần đo nhiều lần hoặc bấm giờ từng bước',
             ),
             B(
               'The 100-second run in the lint series is an outlier caused by a change that was later reverted, so it should be dropped before computing the spread',
@@ -1117,19 +1111,19 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Absolute spread and relative spread rank the two workflows in opposite directions, and the relative one is what governs whether you can see an effect. The consequence is uncomfortable: chapter 5 measured the <code>cache: \'npm\'</code> saving at 12.6 seconds, which on <code>ci-lint</code> is under one standard deviation — so the honest way to confirm it is to time the STEP, not the run. Step timings drop the queueing, the image variation and the inter-job gaps, and they are much quieter. And the 100-second run is not an outlier to discard; it happened with nothing changed, which is exactly the point — "this run was fast, so the fix worked" is the conclusion the data forbids.',
-            'Độ phân tán tuyệt đối và độ phân tán tương đối xếp hạng hai workflow theo hai chiều ngược nhau, và cái tương đối mới là thứ quyết định bạn có thấy được một hiệu ứng hay không. Hệ quả thì khó chịu: chương 5 đo khoản tiết kiệm của <code>cache: \'npm\'</code> là 12,6 giây, mà trên <code>ci-lint</code> thì con số ấy chưa tới một độ lệch chuẩn — nên cách trung thực để xác nhận nó là bấm giờ cái BƯỚC chứ không bấm giờ cả lần chạy. Nhịp thời gian theo bước loại được phần xếp hàng, biến thiên ảnh máy và các khoảng giao giữa job, nên nó lặng hơn hẳn. Còn lần chạy 100 giây không phải một ngoại lai để vứt đi; nó xảy ra mà chẳng có gì thay đổi, và đó đúng là trọng tâm — "lần này chạy nhanh, vậy bản vá có tác dụng" là kết luận mà dữ liệu cấm bạn rút ra.',
+            'In absolute seconds, <code>desktop-release</code> has a larger standard deviation (48.3 s vs 15.2 s), but in relative terms both workflows are almost equally noisy: <code>15.2 / 141 ≈ 10.8%</code> against <code>48.3 / 458 ≈ 10.5%</code> (the wider 1.60× max/min on <code>ci-lint</code> comes mostly from a single 100-second run). Either way, neither series is quiet enough to judge a small change from one before/after run: chapter 5 measured the <code>cache: \'npm\'</code> saving at 12.6 seconds, which on <code>ci-lint</code> is under one standard deviation, and anything under ~30 seconds (~2 SD) blends right into normal variance. The honest way to verify small wins is to repeat runs or time the target <b>step</b> — step timings drop queueing, runner image variation, and inter-job gaps. And the 100-second run is not an outlier to discard; it happened with nothing changed, which is exactly why "this run was faster, so the tweak worked" is invalid.',
+            'Tính theo giây tuyệt đối thì <code>desktop-release</code> có độ lệch chuẩn lớn hơn (48,3 s so với 15,2 s), nhưng tính theo tỉ lệ thì hai workflow nhiễu gần như nhau: <code>15,2 / 141 ≈ 10,8%</code> so với <code>48,3 / 458 ≈ 10,5%</code> (biên độ 1,60× của <code>ci-lint</code> chủ yếu do một lần chạy 100 giây). Dù nhìn cách nào, không dãy nào đủ êm để kết luận một thay đổi nhỏ chỉ sau một lần chạy trước/sau: chương 5 đo khoản tiết kiệm của <code>cache: \'npm\'</code> là 12,6 giây, chưa tới một độ lệch chuẩn của <code>ci-lint</code>, và mọi khoản dưới ~30 giây (~2 độ lệch chuẩn) đều lẫn vào dao động thường ngày. Cách trung thực để kiểm chứng các khoản tối ưu nhỏ là chạy lặp nhiều lần hoặc bấm giờ đúng <b>bước</b> mục tiêu — thời gian từng bước loại được phần xếp hàng, biến thiên ảnh runner và khoảng giao giữa các job. Còn lần chạy 100 giây không phải ngoại lai để vứt đi; nó xảy ra khi chẳng có gì thay đổi, và đó đúng là lý do không thể kết luận "lần này nhanh hơn nên bản sửa có tác dụng".',
           ),
         }),
 
         // q29 · đáp án B (1)
         mcq({
           prompt: B(
-            'The release workflow has five jobs: check 72 s (Linux), build Linux 241 s, build macOS 437 s, build Windows 323 s, publish 34 s. Compare two proposals.' + code(
+            'The release workflow has five jobs: check (72 s, Linux) runs first; build Linux (241 s), build macOS (437 s), and build Windows (323 s) run in parallel after it; and publish (34 s) waits for all three. Compare two proposals.' + code(
               'de xuat 1: lam ban dung Linux nhanh gap doi (241 -> 120s)\n' +
               'de xuat 2: lam ban dung macOS nhanh hon 20%  (437 -> 350s)',
             ),
-            'Workflow phát hành có năm job: kiểm 72 s (Linux), dựng Linux 241 s, dựng macOS 437 s, dựng Windows 323 s, công bố 34 s. So sánh hai đề xuất.' + code(
+            'Workflow phát hành có năm job: kiểm (72 s, Linux) chạy trước; dựng Linux (241 s), dựng macOS (437 s) và dựng Windows (323 s) chạy song song sau nó; và công bố (34 s) đợi cả ba. So sánh hai đề xuất.' + code(
               'de xuat 1: lam ban dung Linux nhanh gap doi (241 -> 120s)\n' +
               'de xuat 2: lam ban dung macOS nhanh hon 20%  (437 -> 350s)',
             ),
@@ -1162,12 +1156,12 @@ export default {
         // q30 · đáp án D (3)
         mcq({
           prompt: B(
-            'This repository is public, so its runs bill zero. Modelled as if it were private, over its whole history:' + code(
+            'This repository is public, so its runs bill zero. Each <code>desktop-release</code> run has five jobs — check 72 s (Linux), build Linux 241 s, build macOS 437 s, build Windows 323 s, publish 34 s (Linux) — taking 555 s wall-clock (1,107 machine-seconds). Modelled as if it were private using included-minutes multipliers (Linux 1×, Windows 2×, macOS 10×), over its whole history:' + code(
               'ci-lint          526 lan chay  x    5 phut-tinh-tien  =  2,630 phut\n' +
               'desktop-release   85 lan chay  x  100 phut-tinh-tien  =  8,500 phut\n' +
               '                                              TONG    = 11,130 phut',
             ) + 'Where do the 100 minutes per release run come from, and how should the total be read?',
-            'Kho này là công khai nên các lần chạy tính tiền bằng không. Mô hình hoá như thể nó riêng tư, trên trọn lịch sử của nó:' + code(
+            'Kho này là công khai nên các lần chạy tính tiền bằng không. Mỗi lần chạy <code>desktop-release</code> gồm năm job — kiểm 72 s (Linux), dựng Linux 241 s, dựng macOS 437 s, dựng Windows 323 s, công bố 34 s (Linux) — mất 555 s đồng hồ (1.107 máy-giây). Mô hình hoá như thể kho riêng tư theo hệ số phút kèm gói (Linux 1×, Windows 2×, macOS 10×), trên trọn lịch sử kho:' + code(
               'ci-lint          526 lan chay  x    5 phut-tinh-tien  =  2.630 phut\n' +
               'desktop-release   85 lan chay  x  100 phut-tinh-tien  =  8.500 phut\n' +
               '                                              TONG    = 11.130 phut',
@@ -1187,14 +1181,14 @@ export default {
               'Hệ số macOS áp cho cả lần chạy chứ không cho một job, nên lần chạy 555 giây thành 10 phút ở mức 10× — các job khác đã được tính bên trong đó rồi',
             ),
             B(
-              'Each JOB is rounded up to the minute and multiplied by its platform factor — the 437-second macOS job becomes 8 minutes at 10× = 80, and everything else adds 20 — and the total spans the repository\'s whole history rather than a month, so it is a SHAPE (one workflow carrying 76% of the bill), not a bill',
-              'MỖI JOB được làm tròn lên phút rồi nhân hệ số nền tảng của nó — job macOS 437 giây thành 8 phút ở mức 10× = 80, và mọi thứ còn lại cộng thêm 20 — và con số tổng trải TRỌN lịch sử kho chứ không phải một tháng, nên nó là một HÌNH DẠNG (một workflow gánh 76% hoá đơn), không phải một hoá đơn',
+              'Each JOB rounds up to the minute at its own factor (macOS: 8×10 = 80; rest add 20), and the total covers full history, not one month — showing a SHAPE (76%), not a bill',
+              'MỖI JOB làm tròn lên phút và nhân hệ số riêng (macOS 8×10 = 80; phần còn lại +20), còn tổng là trọn lịch sử chứ không theo tháng — cho thấy HÌNH DẠNG (76%), không phải hoá đơn',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Two mechanics do all the work here: rounding is per JOB, and the multiplier is per platform (Linux 1×, Windows 2×, macOS 10×). So a macOS job that runs 437 seconds bills 8 minutes at 10× = 80, while check, Linux, Windows and publish together add 20. The consequence to carry is that a SHORT macOS job is disproportionately expensive — a 30-second macOS step still bills a whole minute at 10× — which makes lifting platform-independent work out of a matrix the largest cost lever available. And read the total honestly: lesson 7.5 says outright that it is an estimate spanning the repository\'s whole history, so it does not compare with a monthly allowance. What survives is the shape.',
-            'Hai cơ chế làm hết việc ở đây: phép làm tròn là theo TỪNG JOB, và hệ số là theo nền tảng (Linux 1×, Windows 2×, macOS 10×). Nên một job macOS chạy 437 giây tính 8 phút ở mức 10× = 80, còn kiểm, Linux, Windows và công bố cộng lại thêm 20. Hệ quả cần mang theo là một job macOS NGẮN thì đắt không cân xứng — một bước macOS 30 giây vẫn tính trọn một phút ở mức 10× — điều đó khiến việc nhấc phần việc không phụ thuộc nền tảng ra khỏi một ma trận trở thành đòn bẩy chi phí lớn nhất sẵn có. Và hãy đọc con số tổng cho trung thực: bài 7.5 nói thẳng rằng đó là một ƯỚC LƯỢNG trải trọn lịch sử của kho, nên nó không so được với một hạn mức hằng tháng. Thứ sống sót là cái HÌNH DẠNG.',
+            'Two mechanics do all the work here: rounding is per JOB, and the multiplier is per platform (in Lesson 7.5\'s included-minutes model: Linux 1×, Windows 2×, macOS 10×; exact pricing and multipliers are a GitHub policy that can change over time, while the structural mechanics stay). So a macOS job that runs 437 seconds bills 8 minutes at 10× = 80, while check (2), Linux (5), Windows (6 × 2 = 12) and publish (1) together add 20. The consequence to carry is that a SHORT macOS job is disproportionately expensive — a 30-second macOS step still bills a whole minute at 10× — which makes lifting platform-independent work out of a matrix the largest cost lever available. And read the total honestly: lesson 7.5 says outright that it is an estimate spanning the repository\'s whole history, so it does not compare with a monthly allowance. What survives is the shape.',
+            'Hai cơ chế làm hết việc ở đây: phép làm tròn là theo TỪNG JOB, và hệ số là theo nền tảng (trong mô hình phút kèm gói của bài 7.5: Linux 1×, Windows 2×, macOS 10×; bảng giá và hệ số cụ thể là chính sách của GitHub có thể đổi theo thời gian, còn cơ chế cấu trúc thì giữ nguyên). Nên một job macOS chạy 437 giây tính 8 phút ở mức 10× = 80, còn kiểm (2), Linux (5), Windows (6 × 2 = 12) và công bố (1) cộng lại thêm 20. Hệ quả cần mang theo là một job macOS NGẮN thì đắt không cân xứng — một bước macOS 30 giây vẫn tính trọn một phút ở mức 10× — điều đó khiến việc nhấc phần việc không phụ thuộc nền tảng ra khỏi một ma trận trở thành đòn bẩy chi phí lớn nhất sẵn có. Và hãy đọc con số tổng cho trung thực: bài 7.5 nói thẳng rằng đó là một ƯỚC LƯỢNG trải trọn lịch sử của kho, nên nó không so được với một hạn mức hằng tháng. Thứ sống sót là cái HÌNH DẠNG.',
           ),
         }),
 

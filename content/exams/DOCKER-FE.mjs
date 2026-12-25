@@ -213,7 +213,7 @@ export default {
         // q5 · đáp án 0
         mcq({
           prompt: B(
-            'Two Dockerfiles write the same 20MB file and then remove it. Measured with <code>docker images</code> on a machine where <code>alpine:3.20</code> is 13.7MB:' + code(
+            'Two Dockerfiles write the same 20MB file and then remove it. Measured with <code>docker images</code> (using the containerd image store) on a machine where <code>alpine:3.20</code> is 13.7MB:' + code(
               '# A                                   # B\n' +
               'FROM alpine:3.20                      FROM alpine:3.20\n' +
               'RUN dd if=/dev/urandom of=/blob \\     RUN dd if=/dev/urandom of=/blob \\\n' +
@@ -222,7 +222,7 @@ export default {
               '\n' +
               'A -> 55.5MB          B -> 13.6MB',
             ) + '<p>Why is A so much larger?</p>',
-            'Hai Dockerfile cùng ghi một file 20MB rồi xoá nó đi. Đo bằng <code>docker images</code> trên một máy mà <code>alpine:3.20</code> nặng 13,7MB:' + code(
+            'Hai Dockerfile cùng ghi một file 20MB rồi xoá nó đi. Đo bằng <code>docker images</code> (dùng kho ảnh containerd) trên một máy mà <code>alpine:3.20</code> nặng 13,7MB:' + code(
               '# A                                   # B\n' +
               'FROM alpine:3.20                      FROM alpine:3.20\n' +
               'RUN dd if=/dev/urandom of=/blob \\     RUN dd if=/dev/urandom of=/blob \\\n' +
@@ -252,8 +252,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Measured, not guessed: 55.5MB against 13.6MB for the same finished filesystem. A read-only layer is immutable by definition, so overlayfs records a deletion by writing a tiny <b>whiteout</b> marker into the layer above — the original bytes stay below it forever and are still downloaded by everyone who pulls the image. B nets the write and the delete out inside <em>one</em> layer, so the diff for that step is empty and the image comes back to the base size. This is also why a secret you ' + c('COPY') + 'ed and then deleted is still extractable with ' + c('docker save img | tar -x') + '. Option 2 invents a deduplication pass BuildKit does not perform. Option 3 is refuted by the same measurement: instructions like ' + c('ENV') + ' and ' + c('LABEL') + ' show 0B. Option 4 would show the file present in the running container, and it is not.',
-            'Đo thật, không đoán: 55,5MB so với 13,6MB cho cùng một hệ thống file cuối cùng. Một tầng chỉ-đọc theo định nghĩa là bất biến, nên overlayfs ghi lại phép xoá bằng một dấu <b>WHITEOUT</b> tí hon đặt ở tầng bên trên — những byte gốc nằm lại bên dưới mãi mãi và vẫn bị tải về bởi mọi người kéo cái ảnh đó. B thì bù trừ phép ghi và phép xoá ngay bên trong MỘT tầng, nên phần khác biệt của bước đó rỗng và ảnh quay về đúng kích thước nền. Đây cũng là lý do một bí mật bạn ' + c('COPY') + ' vào rồi xoá đi vẫn moi ra được bằng ' + c('docker save img | tar -x') + '. Phương án 2 bịa ra một lượt khử trùng lặp mà BuildKit không hề làm. Phương án 3 bị chính phép đo đó bác bỏ: những chỉ thị như ' + c('ENV') + ' và ' + c('LABEL') + ' hiện 0B. Phương án 4 thì sẽ khiến file còn nguyên trong container đang chạy, mà thực tế không có.',
+            'Measured, not guessed: 55.5MB against 13.6MB for the same finished filesystem. A read-only layer is immutable by definition, so overlayfs records a deletion by writing a tiny <b>whiteout</b> marker into the layer above — the original bytes stay below it forever and are still downloaded by everyone who pulls the image. B cancels out the write and delete inside <em>one</em> layer, so the diff for that step is empty and the image returns to the base size. (With the containerd image store, <code>docker images</code> counts both the stored compressed blob and the unpacked snapshot, so an incompressible 20 MiB random file adds ~42MB; meanwhile single-platform local build B drops the ~0.1MB multi-arch index metadata of pulled <code>alpine:3.20</code>.) This is also why a secret you ' + c('COPY') + ' and then delete is still extractable with ' + c('docker save img | tar -x') + '. Option 2 invents a deduplication pass BuildKit does not perform. Option 3 is refuted by the same measurement: instructions like ' + c('ENV') + ' and ' + c('LABEL') + ' show 0B. Option 4 would leave the file present in the running container, and it is not.',
+            'Đo thật, không đoán: 55,5MB so với 13,6MB cho cùng một hệ thống file cuối cùng. Một tầng chỉ-đọc theo định nghĩa là bất biến, nên overlayfs ghi lại phép xoá bằng một dấu <b>WHITEOUT</b> tí hon đặt ở tầng bên trên — những byte gốc nằm lại bên dưới mãi mãi và vẫn bị tải về bởi mọi người kéo cái ảnh đó. B thì triệt tiêu phép ghi và phép xoá ngay bên trong MỘT tầng, nên phần khác biệt của bước đó rỗng và ảnh quay về kích thước nền. (Với kho ảnh containerd, <code>docker images</code> tính cả blob nén lẫn lớp đã giải nén, nên file ngẫu nhiên 20 MiB không nén được làm tổng dung lượng tăng ~42MB; còn bản dựng cục bộ một kiến trúc B không mang ~0,1MB siêu dữ liệu index đa kiến trúc của <code>alpine:3.20</code> vừa kéo về.) Đây cũng là lý do một bí mật bạn ' + c('COPY') + ' vào rồi xoá đi vẫn moi ra được bằng ' + c('docker save img | tar -x') + '. Phương án 2 bịa ra một lượt khử trùng lặp mà BuildKit không hề làm. Phương án 3 bị chính phép đo đó bác bỏ: những chỉ thị như ' + c('ENV') + ' và ' + c('LABEL') + ' hiện 0B. Phương án 4 thì sẽ khiến file còn nguyên trong container đang chạy, mà thực tế không có.',
           ),
         }),
 
@@ -283,8 +283,8 @@ export default {
               'Trình ghi log của container này bị cấu hình sai, nên phần output được ghi vào một chỗ mà <code>docker logs</code> không đọc ngược lại được',
             ),
             B(
-              'The <code>sleep</code> command produces no output by design, so the logs would still be empty even after the container had finished running normally',
-              'Câu lệnh <code>sleep</code> vốn không in ra gì, nên log vẫn sẽ rỗng kể cả sau khi container đã chạy xong bình thường',
+              'The container already ran and exited cleanly — logs are empty only because <code>sleep</code> prints nothing, and <code>Created</code> means it finished with code 0',
+              'Container đã chạy xong và thoát bình thường — log rỗng chỉ vì <code>sleep</code> không in gì, còn <code>Created</code> nghĩa là nó đã kết thúc với mã 0',
             ),
             B(
               'Nothing is broken: <code>docker create</code> only makes the container, it never starts it — the status <code>Created</code> means no process has run, so there is nothing to log',
@@ -297,16 +297,16 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Verified by running it. ' + c('docker run') + ' is three operations glued together — <b>pull</b>, <b>create</b>, <b>start</b> — and ' + c('docker create') + ' stops after the second. The container fully exists at that point: it has an ID, a name, a writable layer, a network configuration and its port mapping, and no process. Empty logs are the correct output. The habit this teaches is worth more than the command: run ' + c('docker ps -a') + ' <em>before</em> ' + c('docker logs') + ', because the <code>STATUS</code> column separates <code>Created</code> (never started) from <code>Exited (1)</code> (ran and failed) from <code>Restarting</code> (a loop), and each sends you to a different place. Option 2 is true about <code>sleep</code> but does not explain <code>Created</code>. Options 1 and 4 both invent behaviour: the driver is fine, and no command needs a TTY to have its stdout captured.',
-            'Đã chạy thật. ' + c('docker run') + ' là ba thao tác dán vào nhau — <b>pull</b>, <b>create</b>, <b>start</b> — và ' + c('docker create') + ' dừng lại sau cái thứ hai. Ở thời điểm đó container tồn tại đầy đủ: có ID, có tên, có tầng ghi được, có cấu hình mạng và ánh xạ cổng, và không có tiến trình nào. Log rỗng chính là kết quả đúng. Thói quen rút ra được còn đáng giá hơn câu lệnh: hãy chạy ' + c('docker ps -a') + ' TRƯỚC ' + c('docker logs') + ', vì cột <code>STATUS</code> tách được <code>Created</code> (chưa từng khởi chạy) khỏi <code>Exited (1)</code> (đã chạy rồi hỏng) và khỏi <code>Restarting</code> (một vòng lặp), mà mỗi cái dẫn bạn tới một chỗ khác nhau. Phương án 2 đúng về <code>sleep</code> nhưng không giải thích được chữ <code>Created</code>. Phương án 1 và 4 đều bịa hành vi: trình ghi log không sao cả, và không câu lệnh nào cần TTY thì stdout mới được ghi lại.',
+            'Verified by running it. ' + c('docker run') + ' is three operations glued together — <b>pull</b>, <b>create</b>, <b>start</b> — and ' + c('docker create') + ' stops after the second. The container fully exists at that point: it has an ID, a name, a writable layer, a network configuration and its port mapping, and no process. Empty logs are the expected output. The habit this teaches is worth more than the command: run ' + c('docker ps -a') + ' <em>before</em> ' + c('docker logs') + ', because the <code>STATUS</code> column separates <code>Created</code> (never started) from <code>Exited (1)</code> (ran and failed) from <code>Restarting</code> (a loop), and each sends you to a different place. Option 2 is false about the status: a container that ran and exited cleanly shows <code>Exited (0)</code>, not <code>Created</code> — here <code>sleep 60</code> never started. Options 1 and 4 both invent behavior: the driver is fine, and no command needs a TTY to have its stdout captured.',
+            'Đã chạy thật. ' + c('docker run') + ' là ba thao tác dán vào nhau — <b>pull</b>, <b>create</b>, <b>start</b> — và ' + c('docker create') + ' dừng lại sau cái thứ hai. Ở thời điểm đó container tồn tại đầy đủ: có ID, có tên, có tầng ghi được, có cấu hình mạng và ánh xạ cổng, và không có tiến trình nào. Log rỗng chính là kết quả đúng. Thói quen rút ra được còn đáng giá hơn câu lệnh: hãy chạy ' + c('docker ps -a') + ' TRƯỚC ' + c('docker logs') + ', vì cột <code>STATUS</code> tách được <code>Created</code> (chưa từng khởi chạy) khỏi <code>Exited (1)</code> (đã chạy rồi hỏng) và khỏi <code>Restarting</code> (một vòng lặp), mà mỗi cái dẫn bạn tới một chỗ khác nhau. Phương án 2 sai về trạng thái: container đã chạy xong bình thường sẽ hiện <code>Exited (0)</code> chứ không phải <code>Created</code> — ở đây <code>sleep 60</code> chưa hề khởi chạy. Phương án 1 và 4 đều bịa hành vi: trình ghi log không sao cả, và không câu lệnh nào cần TTY thì stdout mới được ghi lại.',
           ),
         }),
 
         // q7 · đáp án 3
         mcq({
           prompt: B(
-            'A PostgreSQL container has data you care about. Which of these operations destroys it?',
-            'Một container PostgreSQL đang giữ dữ liệu bạn cần. Thao tác nào dưới đây huỷ mất nó?',
+            'A container writes data you care about directly to its writable layer (no volume mounted). Which of these operations destroys it?',
+            'Một container ghi dữ liệu bạn cần trực tiếp vào tầng ghi được của nó (không gắn volume). Thao tác nào dưới đây huỷ mất dữ liệu đó?',
           ),
           options: [
             B(
@@ -322,14 +322,14 @@ export default {
               '<code>docker pause</code> — bộ đông lạnh xả sạch tầng ghi được trước khi treo các tiến trình, nên thứ gì chưa ghi xuống là mất',
             ),
             B(
-              '<code>docker rm</code> — and therefore every deploy, every flag change and every <code>docker compose down</code>, unless the data path is on a volume',
-              '<code>docker rm</code> — và do đó là mọi bản deploy, mọi lần đổi cờ và mọi lệnh <code>docker compose down</code>, trừ khi đường dẫn dữ liệu nằm trên một volume',
+              '<code>docker rm</code> — removing the container deletes its writable layer permanently, as happens on <code>docker compose down</code> or when recreating it',
+              '<code>docker rm</code> — xoá container là xoá vĩnh viễn tầng ghi được của nó, như khi chạy <code>docker compose down</code> hoặc gỡ đi tạo lại',
             ),
           ],
           correct: 3,
           explanation: EX(
-            '<code>stop</code>, <code>start</code>, <code>restart</code> and <code>pause</code> all keep the same container object and therefore the same writable layer on disk — data survives all four. <code>rm</code> deletes that layer, permanently, immediately, with no prompt. The uncomfortable part is how often <code>rm</code> happens without anyone typing it: changing any ' + c('docker run') + ' flag forces a recreate, ' + c('docker compose down') + ' removes containers, and every deploy that pulls a new image necessarily builds a new container. That is exactly why a database path belongs on a named volume — the volume lives outside the container lifecycle, so the container goes back to being disposable, which was always the point. Options 1, 2 and 3 each attribute destruction to an operation that provably preserves the layer.',
-            '<code>stop</code>, <code>start</code>, <code>restart</code> và <code>pause</code> đều giữ nguyên cùng một đối tượng container, và do đó giữ nguyên tầng ghi được trên đĩa — dữ liệu sống sót qua cả bốn. <code>rm</code> thì xoá tầng đó, vĩnh viễn, ngay lập tức, không hỏi một câu. Chỗ khó chịu là <code>rm</code> xảy ra thường xuyên đến mức nào mà không ai gõ nó: đổi bất cứ cờ nào của ' + c('docker run') + ' là buộc phải tạo lại, ' + c('docker compose down') + ' thì xoá container, và mọi bản deploy kéo về ảnh mới đều tất yếu dựng ra một container mới. Đó chính xác là lý do đường dẫn dữ liệu của cơ sở dữ liệu phải nằm trên một volume có tên — volume sống ngoài vòng đời container, nên container quay về đúng bản chất vứt-đi-được của nó. Phương án 1, 2 và 3 mỗi cái đều gán việc huỷ dữ liệu cho một thao tác mà thực tế chứng minh được là giữ nguyên tầng ghi.',
+            '<code>stop</code>, <code>start</code>, <code>restart</code> and <code>pause</code> all keep the same container object and therefore the same writable layer on disk — data survives all four. <code>rm</code> deletes that layer permanently, immediately, with no prompt. The catch is how often container removal happens implicitly: ' + c('docker compose down') + ' removes containers, and upgrading to a new image or changing most ' + c('docker run') + ' flags requires removing and recreating the container. That is why stateful data belongs on an explicit named volume (note: even official images like <code>postgres</code> declare an anonymous <code>VOLUME</code> so <code>rm</code> leaves the volume orphaned rather than deleted, which still breaks continuity unless you mount a named volume). Options 1, 2 and 3 each attribute destruction to an operation that provably preserves the writable layer.',
+            '<code>stop</code>, <code>start</code>, <code>restart</code> và <code>pause</code> đều giữ nguyên cùng một đối tượng container, và do đó giữ nguyên tầng ghi được trên đĩa — dữ liệu sống sót qua cả bốn. <code>rm</code> thì xoá tầng đó vĩnh viễn, ngay lập tức, không hỏi một câu. Chỗ đáng ngại là việc gỡ container diễn ra ngầm thường xuyên đến mức nào: ' + c('docker compose down') + ' xoá container, còn nâng cấp sang ảnh mới hay đổi hầu hết cờ của ' + c('docker run') + ' đều buộc phải gỡ container cũ để tạo lại. Đó là lý do dữ liệu cần giữ lâu dài phải nằm trên một volume có tên tường minh (lưu ý: ngay cả ảnh chính thức như <code>postgres</code> khai sẵn <code>VOLUME</code> vô danh nên <code>rm</code> chỉ bỏ mồ côi chứ không xoá ngay, nhưng bạn vẫn mất đường gắn ổn định nếu không dùng volume có tên). Phương án 1, 2 và 3 mỗi cái đều gán việc huỷ dữ liệu cho một thao tác thực tế giữ nguyên tầng ghi.',
           ),
         }),
 
@@ -479,7 +479,7 @@ export default {
           options: [
             B(
               'Docker strips the quotes but does not expand variables, which is why only the second line still shows its placeholder',
-              'Docker bóc dấu nháy nhưng không khai triển biến, và đó là lý do chỉ dòng thứ hai còn giữ chỗ giữ chỗ của nó',
+              'Docker bóc dấu nháy nhưng không khai triển biến, và đó là lý do chỉ dòng thứ hai còn hiện nguyên phần giữ chỗ của nó',
             ),
             B(
               'Values containing a space must be quoted, and the quotes are consumed as delimiters exactly as a shell would consume them',
@@ -496,8 +496,8 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'All three lines came back verbatim, and that is the whole rule: there is no shell anywhere in this path. The quote characters are <em>part of the password</em>, which is the most common cause of "the credentials are definitely right but authentication fails" in Compose setups — the database receives ' + c('"p@ss word"') + ' with two extra characters nobody can see. ' + c('${USER}') + ' arrives as six literal characters because nothing was there to expand it. And <code>GREETING</code> proves quoting was never needed for the space in the first place. Write values bare, and verify with ' + c('docker exec c env') + '. Options 1 and 2 both claim quote stripping the output disproves. Option 3 invents a sourcing step: if a shell had read the file, <code>$USER</code> would have become an empty string rather than surviving intact.',
-            'Cả ba dòng trở về nguyên văn, và đó là toàn bộ luật: trên đường đi này không có shell nào cả. Hai ký tự nháy là MỘT PHẦN CỦA MẬT KHẨU, và đây là nguyên nhân phổ biến nhất của cảnh "thông tin đăng nhập chắc chắn đúng mà xác thực vẫn hỏng" trong các thiết lập Compose — cơ sở dữ liệu nhận được ' + c('"p@ss word"') + ' kèm hai ký tự thừa mà không ai nhìn thấy. ' + c('${USER}') + ' về đúng sáu ký tự nguyên vẹn vì chẳng có gì ở đó để khai triển nó. Còn <code>GREETING</code> chứng minh rằng ngay từ đầu cũng không cần bọc nháy cho dấu cách. Hãy viết giá trị trần, và kiểm lại bằng ' + c('docker exec c env') + '. Phương án 1 và 2 đều khẳng định có bóc nháy, điều mà chính kết quả bác bỏ. Phương án 3 bịa ra một bước source: nếu có shell đọc file thì <code>$USER</code> đã thành chuỗi rỗng chứ không còn nguyên.',
+            'All three lines came back verbatim, and that is the whole rule: there is no shell anywhere in this path. The quote characters are <em>part of the password</em>, which is a common cause of "the credentials are right but authentication fails" with <code>docker run --env-file</code> — the database receives ' + c('"p@ss word"') + ' with two extra characters nobody expects. ' + c('${USER}') + ' arrives as seven literal characters because nothing was there to expand it. And <code>GREETING</code> proves quoting was never needed for the space in the first place. Write values bare, and verify with ' + c('docker exec c env') + '. Options 1 and 2 both claim quote stripping the output disproves. Option 3 invents a sourcing step: if a shell had read the file, <code>$USER</code> would have become an empty string rather than surviving intact.',
+            'Cả ba dòng trở về nguyên văn, và đó là toàn bộ luật: trên đường đi này không có shell nào cả. Hai ký tự nháy là MỘT PHẦN CỦA MẬT KHẨU, và đây là nguyên nhân hay gặp của cảnh "thông tin đăng nhập chắc chắn đúng mà xác thực vẫn hỏng" khi dùng <code>docker run --env-file</code> — cơ sở dữ liệu nhận được ' + c('"p@ss word"') + ' kèm hai ký tự thừa không ai ngờ. ' + c('${USER}') + ' về đúng bảy ký tự nguyên vẹn vì chẳng có gì ở đó để khai triển nó. Còn <code>GREETING</code> chứng minh rằng ngay từ đầu cũng không cần bọc nháy cho dấu cách. Hãy viết giá trị trần, và kiểm lại bằng ' + c('docker exec c env') + '. Phương án 1 và 2 đều khẳng định có bóc nháy, điều mà chính kết quả bác bỏ. Phương án 3 bịa ra một bước source: nếu có shell đọc file thì <code>$USER</code> đã thành chuỗi rỗng chứ không còn nguyên.',
           ),
         }),
 
@@ -605,8 +605,8 @@ export default {
           ),
           options: [
             B(
-              'Still on disk, but it has lost that name: a tag is a mutable pointer, and an image with no tag left pointing at it is called dangling',
-              'Vẫn nằm trên đĩa, nhưng nó mất cái tên đó: một tag là con trỏ thay đổi được, và một ảnh không còn tag nào trỏ tới thì gọi là dangling',
+              'Still on disk under <code>alpine:3.20</code>, just without <code>demo:v1</code> — a tag is a mutable pointer, and only an image with no tags left is dangling',
+              'Vẫn nằm trên đĩa dưới tag <code>alpine:3.20</code>, chỉ mất tên <code>demo:v1</code> — tag là con trỏ đổi được, và chỉ ảnh không còn tag nào mới thành dangling',
             ),
             B(
               'Deleted — retagging replaces the old image, which is why the second listing shows only one entry for <code>demo</code>',
@@ -623,8 +623,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Same tag, different image, no warning — because a tag is a name in a table, not an identity. The alpine image is untouched on disk; it simply has nothing pointing at it any more, so it shows up as ' + c('<none>:<none>') + ' in ' + c('docker images -f dangling=true') + ' and is where most of the reclaimable space in ' + c('docker system df') + ' comes from. Upstream maintainers move tags deliberately every time they ship a patch, which is exactly why ' + c('postgres:latest') + ' can cross a major version between two clones of the same Compose file. The immutable alternative is a digest: ' + c('nginx@sha256:...') + ' names the content and cannot be repointed. Option 2 confuses losing a name with being deleted. Options 3 and 4 both invent behaviour — layers are never merged across images, and a tag maps to exactly one image at a time.',
-            'Cùng một tag, khác ảnh, không một lời cảnh báo — vì một tag là một cái tên trong bảng, không phải một danh tính. Ảnh alpine vẫn nguyên trên đĩa; nó chỉ không còn gì trỏ tới nữa, nên hiện ra dạng ' + c('<none>:<none>') + ' trong ' + c('docker images -f dangling=true') + ' và là nơi phần lớn dung lượng lấy lại được trong ' + c('docker system df') + ' đến từ. Nhóm bảo trì thượng nguồn chủ động dịch tag mỗi lần ra bản vá, và đó chính xác là lý do ' + c('postgres:latest') + ' có thể nhảy qua một phiên bản lớn giữa hai lần clone cùng một file Compose. Lựa chọn bất biến là digest: ' + c('nginx@sha256:...') + ' gọi tên chính nội dung và không trỏ lại được. Phương án 2 nhầm việc mất tên với việc bị xoá. Phương án 3 và 4 đều bịa hành vi — tầng ảnh không bao giờ bị trộn giữa hai ảnh, và một tag tại một thời điểm ánh xạ tới đúng một ảnh.',
+            'Same tag, different image, no warning — because a tag is a name in a table, not an identity. The alpine image is untouched on disk and still tagged <code>alpine:3.20</code>; it simply lost the <code>demo:v1</code> pointer. When moving a tag leaves an image with <em>no</em> tags pointing at it (for instance, rebuilding the same tag repeatedly), that untagged image becomes dangling and shows up as ' + c('<none>:<none>') + ' in ' + c('docker images -f dangling=true') + ', where much of the reclaimable space in ' + c('docker system df') + ' comes from. Upstream maintainers move tags deliberately every time they ship a patch, which is why ' + c('postgres:latest') + ' can cross a major version between two clones of the same Compose file. The immutable alternative is a digest: ' + c('nginx@sha256:...') + ' names the content and cannot be repointed. Option 2 confuses losing a tag with being deleted. Options 3 and 4 both invent behavior — layers are never merged across images, and a tag maps to one image at a time.',
+            'Cùng một tag, khác ảnh, không một lời cảnh báo — vì một tag là một cái tên trong bảng, không phải một danh tính. Ảnh alpine vẫn nguyên trên đĩa và vẫn mang tag <code>alpine:3.20</code>; nó chỉ mất con trỏ <code>demo:v1</code>. Khi việc dịch tag khiến một ảnh KHÔNG còn tag nào trỏ tới nữa (chẳng hạn dựng lại cùng một tag nhiều lần), ảnh mất hết tag đó mới thành dangling và hiện dạng ' + c('<none>:<none>') + ' trong ' + c('docker images -f dangling=true') + ', nguồn chính của dung lượng lấy lại được trong ' + c('docker system df') + '. Nhóm bảo trì thượng nguồn chủ động dịch tag mỗi lần ra bản vá, và đó là lý do ' + c('postgres:latest') + ' có thể nhảy qua một phiên bản lớn giữa hai lần clone cùng một file Compose. Lựa chọn bất biến là digest: ' + c('nginx@sha256:...') + ' gọi tên chính nội dung và không trỏ lại được. Phương án 2 nhầm việc mất tag với việc bị xoá. Phương án 3 và 4 đều bịa hành vi — tầng ảnh không bao giờ bị trộn giữa hai ảnh, và một tag tại một thời điểm chỉ ánh xạ tới đúng một ảnh.',
           ),
         }),
 
@@ -650,18 +650,18 @@ export default {
               '<code>docker pull --no-cache</code> và một mã kiểm của file tar tầng ảnh — thông báo đó nghĩa là một tầng về tới nơi bị hỏng',
             ),
             B(
-              '<code>ls -l</code> on the entrypoint and <code>file</code> on the script — the message means the executable bit or the shebang is wrong',
-              '<code>ls -l</code> trên entrypoint và <code>file</code> trên script — thông báo đó nghĩa là bit thực thi hoặc dòng shebang bị sai',
+              '<code>ls -l</code> and <code>chmod +x</code> on the binary — the message means the execute permission bit was stripped during the build',
+              '<code>ls -l</code> và <code>chmod +x</code> trên tệp nhị phân — thông báo đó nghĩa là bit quyền thực thi đã bị tước mất trong lúc dựng',
             ),
             B(
-              '<code>docker image inspect --format \'{{.Os}}/{{.Architecture}}\'</code> against <code>uname -m</code> on the host — the message always means wrong CPU architecture',
-              '<code>docker image inspect --format \'{{.Os}}/{{.Architecture}}\'</code> đối chiếu với <code>uname -m</code> trên máy chủ — thông báo đó LUÔN nghĩa là sai kiến trúc CPU',
+              '<code>docker image inspect --format \'{{.Os}}/{{.Architecture}}\'</code> and host <code>uname -m</code> — for a binary like <code>node</code>, this points to a CPU architecture mismatch',
+              '<code>docker image inspect --format \'{{.Os}}/{{.Architecture}}\'</code> và <code>uname -m</code> trên máy chủ — với tệp nhị phân như <code>node</code>, lỗi này chỉ về sai kiến trúc CPU',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The kernel is saying the ELF header belongs to another machine. Nothing is corrupted and the image is fine — it is just for a different instruction set. On the machine these answers were verified, ' + c('docker image inspect --format \'{{.Os}}/{{.Architecture}}\' alpine:3.20') + ' reports <code>linux/arm64</code> while ' + c('uname -m') + ' inside reports <code>aarch64</code>: the same thing under two naming schemes, exactly as <code>amd64</code> and <code>x86_64</code> are. The classic way to produce this is building on an Apple Silicon laptop and deploying to an x86 VPS — build green, push green, deploy green, service dead. Option 1 fails because the process never ran, so there are no application logs. Option 2 would give a digest mismatch during the pull, not an exec error. Option 3 describes exit code 126, a genuinely different failure.',
-            'Nhân đang nói rằng phần đầu ELF thuộc về một cái máy khác. Không có gì hỏng và cái ảnh vẫn lành — nó chỉ dành cho một tập lệnh khác. Trên chính cái máy dùng để kiểm chứng những đáp án này, ' + c('docker image inspect --format \'{{.Os}}/{{.Architecture}}\' alpine:3.20') + ' báo <code>linux/arm64</code> còn ' + c('uname -m') + ' bên trong báo <code>aarch64</code>: cùng một thứ dưới hai lối đặt tên, y như <code>amd64</code> và <code>x86_64</code>. Cách kinh điển để tạo ra cảnh này là dựng trên laptop Apple Silicon rồi triển khai lên một VPS x86 — dựng xanh, đẩy xanh, deploy xanh, dịch vụ chết. Phương án 1 hỏng vì tiến trình chưa từng chạy, nên không có log ứng dụng nào. Phương án 2 sẽ cho lỗi lệch digest ngay lúc kéo về chứ không phải lỗi exec. Phương án 3 mô tả mã thoát 126, một cú hỏng hoàn toàn khác.',
+            'The kernel returned <code>ENOEXEC</code> (<code>exec format error</code>). While a script missing a <code>#!</code> shebang or a malformed binary can also trigger <code>ENOEXEC</code>, for a standard compiled binary like <code>/usr/local/bin/node</code> in a pulled image the classic cause is an ELF header built for another CPU architecture. On the machine these answers were verified, ' + c('docker image inspect --format \'{{.Os}}/{{.Architecture}}\' alpine:3.20') + ' reports <code>linux/arm64</code> while ' + c('uname -m') + ' inside reports <code>aarch64</code>: the same thing under two naming schemes, just like <code>amd64</code> and <code>x86_64</code>. Building on an Apple Silicon laptop and deploying to an x86 VPS produces this exact error — build green, push green, deploy green, service dead. Option 1 fails because the process never ran, so there are no application logs. Option 2 would give a digest mismatch during the pull, not an exec error. Option 3 confuses <code>exec format error</code> with a missing execute bit, which produces <code>permission denied</code> instead.',
+            'Nhân trả về <code>ENOEXEC</code> (<code>exec format error</code>). Dù một script thiếu dòng shebang <code>#!</code> hay tệp nhị phân hỏng cũng có thể gây <code>ENOEXEC</code>, với một tệp nhị phân biên dịch sẵn như <code>/usr/local/bin/node</code> trong ảnh kéo về thì nguyên nhân kinh điển là phần đầu ELF dành cho kiến trúc CPU khác. Trên chính cái máy dùng để kiểm chứng những đáp án này, ' + c('docker image inspect --format \'{{.Os}}/{{.Architecture}}\' alpine:3.20') + ' báo <code>linux/arm64</code> còn ' + c('uname -m') + ' bên trong báo <code>aarch64</code>: cùng một thứ dưới hai lối đặt tên, y như <code>amd64</code> và <code>x86_64</code>. Dựng trên laptop Apple Silicon rồi triển khai lên một VPS x86 tạo ra đúng lỗi này — dựng xanh, đẩy xanh, deploy xanh, dịch vụ chết. Phương án 1 hỏng vì tiến trình chưa từng chạy, nên không có log ứng dụng nào. Phương án 2 sẽ cho lỗi lệch digest ngay lúc kéo về chứ không phải lỗi exec. Phương án 3 nhầm <code>exec format error</code> với thiếu bit thực thi, vốn trả ra <code>permission denied</code>.',
           ),
         }),
 
@@ -673,8 +673,8 @@ export default {
           ),
           options: [
             B(
-              'It clears the build cache, so the next deploy has to rebuild every layer from scratch instead of reusing the warm cache',
-              'Nó xoá bộ đệm dựng, nên bản deploy kế tiếp phải dựng lại mọi tầng từ đầu thay vì dùng lại cache đang ấm',
+              'It deletes all user-defined networks even while containers are attached, breaking service-to-service DNS until the stack is recreated',
+              'Nó xoá mọi mạng tự tạo kể cả khi đang có container gắn vào, làm gãy DNS giữa các dịch vụ cho tới khi dựng lại cả stack',
             ),
             B(
               'It removes every image no RUNNING container uses — including the previous release, turning a ten-second rollback into a registry pull',
@@ -691,8 +691,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Without <code>-a</code>, ' + c('docker image prune') + ' removes only dangling images — ones no tag points at, which nothing can reference by name. With <code>-a</code> it removes every image not attached to a running container, and that set includes the release you were running an hour ago. Suddenly a rollback means pulling from the registry, which is fine right up until the registry is the thing that is down, or the network is slow, or it is three in the morning. The safe ladder is ' + c('docker builder prune') + ', then ' + c('docker image prune') + ' with no <code>-a</code>, then ' + c('docker container prune') + ', checking <code>df</code> between each — that recovers most of the space with nothing at risk. Option 1 describes ' + c('builder prune') + ', which is the safest step, not the dangerous one. Option 3 invents a config reset. Option 4 is false: running containers and their images are never touched.',
-            'Không có <code>-a</code> thì ' + c('docker image prune') + ' chỉ gỡ những ảnh dangling — những ảnh không tag nào trỏ tới, thứ mà không gì gọi tên được. Có <code>-a</code> thì nó gỡ mọi ảnh không gắn với một container đang chạy, và tập đó bao gồm cả bản phát hành bạn đang chạy một tiếng trước. Bỗng nhiên quay lui nghĩa là phải kéo từ registry, chuyện vốn không sao cho tới khi chính registry là thứ đang chết, hoặc mạng chậm, hoặc lúc đó là ba giờ sáng. Thang an toàn là ' + c('docker builder prune') + ', rồi ' + c('docker image prune') + ' không kèm <code>-a</code>, rồi ' + c('docker container prune') + ', kiểm <code>df</code> giữa mỗi bước — cách đó lấy lại phần lớn dung lượng mà không đặt gì vào thế rủi ro. Phương án 1 mô tả ' + c('builder prune') + ', vốn là bước an toàn nhất chứ không phải bước nguy hiểm. Phương án 3 bịa ra một lần đặt lại cấu hình. Phương án 4 sai: container đang chạy và ảnh của chúng không bao giờ bị đụng tới.',
+            'Without <code>-a</code>, ' + c('docker image prune') + ' removes only dangling images — ones no tag points at, which nothing can reference by name. With <code>-a</code> on ' + c('docker system prune') + ' (which also removes stopped containers), it removes every image not attached to a running container, and that set includes the release you were running an hour ago. Suddenly a rollback means pulling from the registry, which is fine right up until the registry is down, the network is slow, or it is three in the morning. The safe ladder is ' + c('docker builder prune') + ', then ' + c('docker image prune') + ' with no <code>-a</code>, then ' + c('docker container prune') + ', checking <code>df</code> between each — that recovers most of the space without wiping rollback images. Option 1 is false: prune only removes unused networks, never networks with running containers attached. Option 3 invents a config reset. Option 4 is false: running containers and their images are never touched.',
+            'Không có <code>-a</code> thì ' + c('docker image prune') + ' chỉ gỡ những ảnh dangling — những ảnh không tag nào trỏ tới, thứ mà không gì gọi tên được. Có <code>-a</code> trên ' + c('docker system prune') + ' (lệnh cũng xoá luôn các container đã dừng), nó gỡ mọi ảnh không gắn với một container đang chạy, và tập đó bao gồm cả bản phát hành bạn đang chạy một tiếng trước. Bỗng nhiên quay lui nghĩa là phải kéo từ registry, chuyện vốn không sao cho tới khi chính registry đang chết, hoặc mạng chậm, hoặc lúc đó là ba giờ sáng. Thang an toàn là ' + c('docker builder prune') + ', rồi ' + c('docker image prune') + ' không kèm <code>-a</code>, rồi ' + c('docker container prune') + ', kiểm <code>df</code> giữa mỗi bước — cách đó lấy lại phần lớn dung lượng mà không xoá mất ảnh quay lui. Phương án 1 sai: lệnh prune chỉ xoá mạng không dùng tới, không bao giờ xoá mạng đang có container chạy gắn vào. Phương án 3 bịa ra một lần đặt lại cấu hình. Phương án 4 sai: container đang chạy và ảnh của chúng không bao giờ bị đụng tới.',
           ),
         }),
 
@@ -706,8 +706,8 @@ export default {
           ),
           options: [
             B(
-              'The BUILD CONTEXT — a directory packaged and sent to the daemon, and the only place <code>COPY</code> and <code>ADD</code> can read from',
-              'NGỮ CẢNH DỰNG — một thư mục được đóng gói rồi gửi tới tiến trình nền, và là nơi DUY NHẤT mà <code>COPY</code> với <code>ADD</code> đọc được',
+              'The BUILD CONTEXT — the local directory sent to the builder as the root for plain <code>COPY</code> and <code>ADD</code> paths',
+              'NGỮ CẢNH DỰNG — thư mục cục bộ gửi tới bộ dựng làm thư mục gốc cho các đường dẫn của <code>COPY</code> và <code>ADD</code> thông thường',
             ),
             B(
               'The path to the Dockerfile, which <code>-f</code> then overrides for this particular build',
@@ -724,8 +724,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Before a single instruction runs, the CLI packages that directory and ships it to the daemon — which might be on another machine and cannot read your disk. Two consequences follow, and both surprise people once. First, ' + c('COPY ../shared /app') + ' can never work: the parent directory is not in the context, and no path outside it ever will be. Second, the size of that directory is a cost you pay on every build, which is why a stray <code>node_modules</code> shows up as ' + c('transferring context: 61.44MB') + ' and three wasted seconds before anything happens — and why ' + c('.dockerignore') + ' is worth writing before the Dockerfile. Option 2 gets the roles backwards: <code>-f</code> names the Dockerfile, the dot names the context, and they are chosen independently. Options 3 and 4 describe things Docker does not take from the command line at all.',
-            'Trước khi một chỉ thị nào kịp chạy, CLI đóng gói cái thư mục đó rồi chuyển tới tiến trình nền — thứ có thể đang nằm trên một máy khác và không đọc được đĩa của bạn. Hai hệ quả đi kèm, và cả hai đều làm người ta bất ngờ đúng một lần. Một, ' + c('COPY ../shared /app') + ' không bao giờ chạy được: thư mục cha không nằm trong ngữ cảnh, và không đường dẫn nào ngoài nó sẽ nằm trong đó. Hai, kích thước thư mục ấy là cái giá bạn trả ở MỌI lượt dựng, và đó là lý do một cái <code>node_modules</code> lạc chỗ hiện ra thành ' + c('transferring context: 61.44MB') + ' cùng ba giây phí phạm trước khi có gì xảy ra — và là lý do nên viết ' + c('.dockerignore') + ' TRƯỚC cả Dockerfile. Phương án 2 đảo ngược hai vai: <code>-f</code> gọi tên Dockerfile, dấu chấm gọi tên ngữ cảnh, và hai thứ được chọn độc lập. Phương án 3 và 4 mô tả những thứ Docker hoàn toàn không lấy từ dòng lệnh.',
+            'Before a single instruction runs, the CLI makes that local directory available to the builder/daemon — which might be on another machine and cannot read your disk directly. Two consequences follow, and both surprise people once. First, ' + c('COPY ../shared /app') + ' cannot work: plain local <code>COPY</code> and <code>ADD</code> paths stay inside this context directory (to pull from elsewhere, you need another stage or image via ' + c('COPY --from') + ', a remote URL/Git source, inline heredocs, or an extra ' + c('--build-context') + '). Second, the size of that directory is a cost you pay on every build, which is why a stray <code>node_modules</code> shows up as ' + c('transferring context: 61.44MB') + ' and three wasted seconds before anything happens — and why ' + c('.dockerignore') + ' is worth writing before the Dockerfile. Option 2 gets the roles backwards: <code>-f</code> names the Dockerfile, the dot names the context, and they are chosen independently. Options 3 and 4 describe things Docker does not take from the command line at all.',
+            'Trước khi một chỉ thị nào kịp chạy, CLI cung cấp cái thư mục cục bộ đó cho bộ dựng/tiến trình nền — thứ có thể đang nằm trên một máy khác và không đọc trực tiếp được đĩa của bạn. Hai hệ quả đi kèm, và cả hai đều làm người ta bất ngờ đúng một lần. Một, ' + c('COPY ../shared /app') + ' không chạy được: các đường dẫn cục bộ của <code>COPY</code> và <code>ADD</code> thông thường chỉ nằm trong thư mục ngữ cảnh này (muốn lấy từ chỗ khác phải dùng stage/ảnh khác qua ' + c('COPY --from') + ', URL/Git từ xa, heredoc hoặc thêm ' + c('--build-context') + '). Hai, kích thước thư mục ấy là cái giá bạn trả ở MỌI lượt dựng, và đó là lý do một cái <code>node_modules</code> lạc chỗ hiện ra thành ' + c('transferring context: 61.44MB') + ' cùng ba giây phí phạm trước khi có gì xảy ra — và là lý do nên viết ' + c('.dockerignore') + ' TRƯỚC cả Dockerfile. Phương án 2 đảo ngược hai vai: <code>-f</code> gọi tên Dockerfile, dấu chấm gọi tên ngữ cảnh, và hai thứ được chọn độc lập. Phương án 3 và 4 mô tả những thứ Docker hoàn toàn không lấy từ dòng lệnh.',
           ),
         }),
 
@@ -1047,8 +1047,8 @@ export default {
         // q25 · đáp án 2
         mcq({
           prompt: B(
-            'Someone writes <code>RUN --mount=type=cache,target=/app/node_modules npm ci</code> to speed up builds. What happens to the resulting image?',
-            'Ai đó viết <code>RUN --mount=type=cache,target=/app/node_modules npm ci</code> để dựng cho nhanh. Cái ảnh sinh ra sẽ ra sao?',
+            'In a Dockerfile with <code>WORKDIR /app</code>, someone writes <code>RUN --mount=type=cache,target=/app/node_modules npm ci</code> to speed up builds. What happens to the resulting image?',
+            'Trong một Dockerfile có <code>WORKDIR /app</code>, ai đó viết <code>RUN --mount=type=cache,target=/app/node_modules npm ci</code> để dựng cho nhanh. Cái ảnh sinh ra sẽ ra sao?',
           ),
           options: [
             B(
@@ -1156,8 +1156,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            '389MB of difference, from a mechanism with no cleverness in it. A later <code>FROM</code> starts a completely fresh filesystem, and only the last stage\'s layers are exported as the image. ' + c('COPY --from=build') + ' reaches back and takes exactly what you name. Everything else — <code>python3 make g++</code>, the source tree, the package cache, any secret you needed for one step — is simply not in the result. That is also why this is the <em>only</em> reliable way to not ship something: deleting in a later layer leaves the bytes below plus a whiteout, so it makes the image slightly larger, not smaller. Option 2 describes a real property (identical layers are stored once) that does not apply here, since the toolchain layer is in one stage only. Options 3 and 4 both invent an automatic step Docker does not perform.',
-            '389MB chênh lệch, từ một cơ chế chẳng có gì khôn khéo. Một <code>FROM</code> về sau khởi đầu một hệ thống file hoàn toàn mới, và chỉ các tầng của stage cuối được xuất ra thành cái ảnh. ' + c('COPY --from=build') + ' với ngược về lấy đúng thứ bạn gọi tên. Mọi thứ còn lại — <code>python3 make g++</code>, cây mã nguồn, bộ đệm gói, bất cứ bí mật nào bạn cần cho một bước — đơn giản là không nằm trong kết quả. Đó cũng là lý do đây là cách DUY NHẤT đáng tin để KHÔNG đem theo một thứ gì: xoá ở một tầng sau chỉ để lại số byte ở dưới cộng một dấu whiteout, nên nó làm ảnh to hơn một chút chứ không nhỏ đi. Phương án 2 mô tả một tính chất có thật (tầng giống hệt nhau chỉ lưu một lần) nhưng không áp được ở đây, vì tầng chứa bộ công cụ chỉ có trong một stage. Phương án 3 và 4 đều bịa ra một bước tự động mà Docker không làm.',
+            '389MB of difference, from a mechanism with no cleverness in it. A later <code>FROM</code> starts a completely fresh filesystem, and only the last stage\'s layers are exported as the image. ' + c('COPY --from=build') + ' reaches back and takes exactly what you name. Everything else — <code>python3 make g++</code>, the source tree, the package cache, any secret you needed for one step — is simply not in the result. (With the containerd image store, the ~1MB dip below pulled <code>node:22-alpine</code> is just the multi-arch index metadata that a single-platform local build drops.) That is also why this is the <em>only</em> reliable way to not ship something: deleting in a later layer leaves the bytes below plus a whiteout, so it makes the image slightly larger, not smaller. Option 2 describes a real property (identical layers are stored once) that does not apply here, since the toolchain layer is in one stage only. Options 3 and 4 both invent an automatic step Docker does not perform.',
+            '389MB chênh lệch, từ một cơ chế chẳng có gì khôn khéo. Một <code>FROM</code> về sau khởi đầu một hệ thống file hoàn toàn mới, và chỉ các tầng của stage cuối được xuất ra thành cái ảnh. ' + c('COPY --from=build') + ' với ngược về lấy đúng thứ bạn gọi tên. Mọi thứ còn lại — <code>python3 make g++</code>, cây mã nguồn, bộ đệm gói, bất cứ bí mật nào bạn cần cho một bước — đơn giản là không nằm trong kết quả. (Với kho ảnh containerd, mức chênh ~1MB thấp hơn <code>node:22-alpine</code> vừa kéo về chỉ là phần siêu dữ liệu index đa kiến trúc mà bản dựng cục bộ một kiến trúc không mang theo.) Đó cũng là lý do đây là cách DUY NHẤT đáng tin để KHÔNG đem theo một thứ gì: xoá ở một tầng sau chỉ để lại số byte ở dưới cộng một dấu whiteout, nên nó làm ảnh to hơn một chút chứ không nhỏ đi. Phương án 2 mô tả một tính chất có thật (tầng giống hệt nhau chỉ lưu một lần) nhưng không áp được ở đây, vì tầng chứa bộ công cụ chỉ có trong một stage. Phương án 3 và 4 đều bịa ra một bước tự động mà Docker không làm.',
           ),
         }),
 
@@ -1279,8 +1279,8 @@ export default {
               'Nó bảo đảm container không mất dữ liệu khi sập, vì mọi phép ghi giờ đi qua bộ nhớ và được xả đồng bộ',
             ),
             B(
-              'Most attacks need to write something — a web shell, a downloaded binary, a modified config — and a read-only root blocks all of it, at the cost of listing the few paths the app genuinely writes',
-              'Phần lớn các cuộc tấn công đều cần ghi một thứ gì đó — một web shell, một tệp tải về, một cấu hình bị sửa — và một hệ thống file gốc chỉ-đọc chặn hết, đổi lại bạn phải liệt kê vài đường dẫn mà ứng dụng thật sự ghi vào',
+              'It blocks writing dropped binaries, web shells or config edits to the root filesystem, leaving only the few paths you explicitly mount writable',
+              'Nó chặn việc thả web shell, tệp tải về hay sửa cấu hình lên hệ thống file gốc, chỉ mở ghi cho vài đường dẫn bạn gắn tường minh',
             ),
             B(
               'It makes the container immutable, so a <code>docker restart</code> is guaranteed to reproduce the exact state the image describes',
@@ -1302,24 +1302,24 @@ export default {
             'An EMPTY named volume was mounted over <code>/etc/nginx</code>, a directory the image already populates. This is what happened:' + code(
               '$ docker volume create demo-etc\n' +
               '$ docker run --rm -v demo-etc:/etc/nginx nginx:1.27-alpine ls /etc/nginx\n' +
-              'conf.d  fastcgi.conf  fastcgi_params  mime.types\n' +
+              'conf.d  fastcgi.conf  fastcgi_params  mime.types  ...\n' +
               '\n' +
               '$ docker run --rm -v demo-etc:/mnt alpine:3.20 ls /mnt\n' +
-              'conf.d  fastcgi.conf  fastcgi_params  mime.types',
+              'conf.d  fastcgi.conf  fastcgi_params  mime.types  ...',
             ) + '<p>What rule does this demonstrate?</p>',
             'Một volume có tên còn RỖNG được gắn đè lên <code>/etc/nginx</code>, thư mục mà cái ảnh vốn đã có sẵn nội dung. Kết quả:' + code(
               '$ docker volume create demo-etc\n' +
               '$ docker run --rm -v demo-etc:/etc/nginx nginx:1.27-alpine ls /etc/nginx\n' +
-              'conf.d  fastcgi.conf  fastcgi_params  mime.types\n' +
+              'conf.d  fastcgi.conf  fastcgi_params  mime.types  ...\n' +
               '\n' +
               '$ docker run --rm -v demo-etc:/mnt alpine:3.20 ls /mnt\n' +
-              'conf.d  fastcgi.conf  fastcgi_params  mime.types',
+              'conf.d  fastcgi.conf  fastcgi_params  mime.types  ...',
             ) + '<p>Nó minh hoạ luật nào?</p>',
           ),
           options: [
             B(
-              'An empty volume mounted over a populated image directory receives a copy of the image\'s files, once, on first use — which is how a fresh postgres container initialises its data directory',
-              'Một volume rỗng gắn đè lên một thư mục có sẵn nội dung trong ảnh sẽ được chép nội dung của ảnh vào, một lần, ở lần dùng đầu — và đó là cách một container postgres mới tinh khởi tạo thư mục dữ liệu của nó',
+              'Mounted while empty over a populated image directory, a named volume receives a copy of the image\'s files by default — unlike a bind mount, which hides them',
+              'Khi được gắn lúc còn rỗng đè lên thư mục có sẵn file trong ảnh, volume có tên mặc định nhận bản chép các file đó — khác với bind mount vốn che khuất chúng',
             ),
             B(
               'Docker resolves the mount lazily, so <code>ls</code> falls through to the image layers whenever the volume has no entry for a path',
@@ -1336,8 +1336,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The second command is the proof: a completely unrelated Alpine container reads the same files, so they are genuinely <em>in the volume</em> now, not being resolved from the nginx image. This copy-on-first-use behaviour is what makes ' + c('-v pgdata:/var/lib/postgresql/data') + ' work on a brand-new volume — <code>initdb</code> runs, and its output lands in the volume rather than the doomed writable layer. It also has a sharp edge: it happens <b>once</b>. Fix a config file inside the image later and the volume still holds the old copy, and the new version never appears. That is why volumes are for data, and a config file belongs in the image or on a read-only bind mount. Options 2 and 3 both invent a fall-through mechanism; the mount fully replaces the path. Option 4 misattributes the copy to ' + c('docker volume create') + ', which creates an empty directory and nothing else.',
-            'Câu lệnh thứ hai chính là bằng chứng: một container Alpine hoàn toàn không liên quan đọc được đúng những file đó, nghĩa là chúng thật sự ĐANG NẰM TRONG VOLUME chứ không phải được phân giải từ ảnh nginx. Hành vi chép-ở-lần-dùng-đầu này là thứ khiến ' + c('-v pgdata:/var/lib/postgresql/data') + ' chạy được trên một volume mới toanh — <code>initdb</code> chạy, và kết quả của nó rơi vào volume chứ không phải cái tầng ghi được đã cầm chắc số phận. Nó cũng có một cạnh sắc: chuyện đó xảy ra ĐÚNG MỘT LẦN. Về sau bạn sửa một file cấu hình bên trong ảnh thì volume vẫn ôm bản cũ, và bản mới không bao giờ xuất hiện. Đó là lý do volume dành cho DỮ LIỆU, còn một file cấu hình thì thuộc về cái ảnh hoặc một bind mount chỉ-đọc. Phương án 2 và 3 đều bịa ra một cơ chế rơi-xuyên; phép gắn thay thế hoàn toàn đường dẫn đó. Phương án 4 gán nhầm phép chép cho ' + c('docker volume create') + ', thứ chỉ tạo ra một thư mục rỗng và không làm gì khác.',
+            'The second command is the proof: a completely unrelated Alpine container reads the same files, so they are genuinely <em>in the volume</em> now, not being resolved from the nginx image. Docker copies pre-existing image files into a named volume whenever it is mounted <b>empty</b> (unless <code>nocopy</code> is set) — unlike a bind mount, which simply hides the image directory, and unlike <code>postgres</code>, whose data directory is empty in the image and populated at runtime by <code>initdb</code>. Once populated, Docker never overwrites it: fix a config file inside the image later and the volume still holds the old copy, so the new version never appears. That is why volumes are for data, and a config file belongs in the image or on a read-only bind mount. Options 2 and 3 both invent a fall-through mechanism; the mount fully replaces the path. Option 4 misattributes the copy to ' + c('docker volume create') + ', which creates an empty directory and nothing else.',
+            'Câu lệnh thứ hai chính là bằng chứng: một container Alpine hoàn toàn không liên quan đọc được đúng những file đó, nghĩa là chúng thật sự ĐANG NẰM TRONG VOLUME chứ không phải được phân giải từ ảnh nginx. Docker chép các file có sẵn trong ảnh vào một volume có tên mỗi khi nó được gắn trong trạng thái <b>RỖNG</b> (trừ khi bật <code>nocopy</code>) — khác với bind mount chỉ che khuất thư mục của ảnh, và cũng khác với <code>postgres</code>, nơi thư mục dữ liệu trong ảnh vốn rỗng và được entrypoint chạy <code>initdb</code> tạo ra lúc khởi động. Một khi volume đã có dữ liệu, Docker không bao giờ chép đè lại: về sau bạn sửa một file cấu hình bên trong ảnh thì volume vẫn ôm bản cũ, và bản mới không bao giờ xuất hiện. Đó là lý do volume dành cho DỮ LIỆU, còn một file cấu hình thì thuộc về cái ảnh hoặc một bind mount chỉ-đọc. Phương án 2 và 3 đều bịa ra một cơ chế rơi-xuyên; phép gắn thay thế hoàn toàn đường dẫn đó. Phương án 4 gán nhầm phép chép cho ' + c('docker volume create') + ', thứ chỉ tạo ra một thư mục rỗng và không làm gì khác.',
           ),
         }),
 
@@ -1412,8 +1412,8 @@ export default {
               'Kích thước quyết định dữ liệu sống được bao lâu sau khi container dừng, và một phép gắn không giới hạn thì bị vứt ngay lập tức',
             ),
             B(
-              'A tmpfs spends the container\'s memory budget, so an uncapped one grows until the memory limit is hit and the OOM killer takes the main process instead — a cap turns that into an immediate ENOSPC',
-              'Một tmpfs tiêu vào chính hạn mức bộ nhớ của container, nên nếu không có trần nó phình tới khi chạm hạn mức và bộ giết OOM lấy mất tiến trình chính — đặt trần biến chuyện đó thành một lỗi ENOSPC tức thì',
+              'A tmpfs uses RAM counted against the container (or host), so an uncapped one can exhaust memory and trigger OOM kills instead of failing cleanly with ENOSPC',
+              'Một tmpfs dùng RAM tính vào bộ nhớ của container (hoặc máy chủ), nên không có trần nó có thể cạn RAM và gây OOM kill thay vì báo lỗi ENOSPC ngay',
             ),
             B(
               'Without a cap the mount falls back to disk once it exceeds a threshold, which silently removes the guarantee that nothing sensitive is written to storage',
@@ -1422,8 +1422,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'A tmpfs is memory pretending to be a directory, and that memory is charged to the same cgroup as the process. So a container with ' + c('-m 512m') + ' and an uncapped tmpfs can be OOM-killed by <em>writing files</em> — and the kernel kills the main process, not the files, so what you see is exit 137 on a service that was doing nothing unusual. A cap converts that mystery into ' + c('No space left on device') + ' at the exact write that went too far, which is a diagnosis rather than a puzzle. Budget the two together: a 512MB container with a 256MB tmpfs really only has 256MB for the application. Option 1 is testable and false — the mount is created happily without a size. Option 2 confuses the cap with the lifetime; a tmpfs is gone on stop regardless. Option 4 invents a swap-to-disk fallback that would defeat the entire purpose of using tmpfs for secrets.',
-            'Một tmpfs là bộ nhớ giả dạng một thư mục, và phần bộ nhớ đó bị tính vào đúng cái cgroup của tiến trình. Nên một container có ' + c('-m 512m') + ' cùng một tmpfs không trần hoàn toàn có thể bị OOM giết chỉ vì GHI FILE — và nhân giết tiến trình chính chứ không giết đám file, nên thứ bạn thấy là mã thoát 137 trên một dịch vụ chẳng làm gì bất thường. Đặt trần biến điều bí ẩn đó thành ' + c('No space left on device') + ' ngay tại phép ghi đi quá đà, tức là một chẩn đoán chứ không phải một câu đố. Hãy tính hai thứ cùng nhau: một container 512MB kèm tmpfs 256MB thật ra chỉ còn 256MB cho ứng dụng. Phương án 1 kiểm được và sai — phép gắn vẫn được tạo ngon lành khi thiếu size. Phương án 2 lẫn cái trần với vòng đời; tmpfs biến mất khi dừng bất kể thế nào. Phương án 4 bịa ra một cơ chế lùi-xuống-đĩa mà nếu có thì sẽ phá sạch lý do người ta dùng tmpfs cho bí mật.',
+            'A tmpfs is memory pretending to be a directory, and that memory is charged to the container\'s cgroup (or up to half of host RAM if no memory limit is set). So a container with ' + c('-m 512m') + ' and an uncapped tmpfs can hit OOM just by <em>writing files</em> — and the kernel kills a process (often the container\'s main process), not the files, leaving you staring at exit 137 on a service doing nothing unusual. A cap converts that mystery into ' + c('No space left on device') + ' at the exact write that went too far, which is a diagnosis rather than a puzzle. Budget the two together: a 512MB container with a 256MB tmpfs really only has 256MB for the application. Option 1 is testable and false — the mount is created happily without a size. Option 2 confuses the cap with the lifetime; a tmpfs is gone on stop regardless. Option 4 invents a swap-to-disk fallback that would defeat the entire purpose of using tmpfs for secrets.',
+            'Một tmpfs là bộ nhớ giả dạng một thư mục, và phần bộ nhớ đó bị tính vào chính cgroup của container (hoặc ăn tới nửa RAM máy chủ nếu không đặt hạn mức bộ nhớ). Nên một container có ' + c('-m 512m') + ' cùng một tmpfs không trần hoàn toàn có thể dính OOM chỉ vì GHI FILE — và nhân giết tiến trình (thường là tiến trình chính của container) chứ không xoá đám file, nên thứ bạn thấy là mã thoát 137 trên một dịch vụ chẳng làm gì bất thường. Đặt trần biến điều bí ẩn đó thành ' + c('No space left on device') + ' ngay tại phép ghi đi quá đà, tức là một chẩn đoán chứ không phải một câu đố. Hãy tính hai thứ cùng nhau: một container 512MB kèm tmpfs 256MB thật ra chỉ còn 256MB cho ứng dụng. Phương án 1 kiểm được và sai — phép gắn vẫn được tạo ngon lành khi thiếu size. Phương án 2 lẫn cái trần với vòng đời; tmpfs biến mất khi dừng bất kể thế nào. Phương án 4 bịa ra một cơ chế lùi-xuống-đĩa mà nếu có thì sẽ phá sạch lý do người ta dùng tmpfs cho bí mật.',
           ),
         }),
 
@@ -1512,22 +1512,22 @@ export default {
         // q36 · đáp án 3
         mcq({
           prompt: B(
-            'An <code>nginx</code> container was started on a user-defined network with NO <code>-p</code> flag. Measured:' + code(
+            'An <code>nginx</code> container was started on a user-defined network with NO <code>-p</code> or <code>-P</code> flag. Measured:' + code(
               '$ docker image inspect nginx:1.27-alpine --format \'{{json .Config.ExposedPorts}}\'\n' +
               '{"80/tcp":{}}\n' +
               '\n' +
               '$ curl --max-time 3 http://localhost:80/          # from the host\n' +
-              '(no route)\n' +
+              '(connection refused)\n' +
               '\n' +
               '$ docker run --rm --network app-net alpine:3.20 wget -qO- http://web/ | head -1\n' +
               '<!DOCTYPE html>',
             ) + '<p>What does <code>EXPOSE</code> actually do?</p>',
-            'Một container <code>nginx</code> được khởi chạy trên một mạng tự tạo mà KHÔNG có cờ <code>-p</code>. Đo được:' + code(
+            'Một container <code>nginx</code> được khởi chạy trên một mạng tự tạo mà KHÔNG có cờ <code>-p</code> hay <code>-P</code>. Đo được:' + code(
               '$ docker image inspect nginx:1.27-alpine --format \'{{json .Config.ExposedPorts}}\'\n' +
               '{"80/tcp":{}}\n' +
               '\n' +
               '$ curl --max-time 3 http://localhost:80/          # từ máy chủ\n' +
-              '(không có đường tới)\n' +
+              '(kết nối bị từ chối)\n' +
               '\n' +
               '$ docker run --rm --network app-net alpine:3.20 wget -qO- http://web/ | head -1\n' +
               '<!DOCTYPE html>',
@@ -1547,14 +1547,14 @@ export default {
               'Nó gắn tiến trình container vào <code>0.0.0.0:80</code>, và chính điều đó mới cho phép một container cùng mạng kết nối được',
             ),
             B(
-              'Nothing but record metadata that the image listens on 80: only <code>-p</code> creates a host mapping, and container-to-container traffic never needed one',
-              'Không gì ngoài ghi lại siêu dữ liệu rằng cái ảnh nghe ở cổng 80: chỉ <code>-p</code> mới tạo ánh xạ ra máy chủ, còn lưu lượng giữa các container thì chưa bao giờ cần tới nó',
+              'Nothing but record port metadata (used by <code>-P</code> and docs): publishing to the host requires <code>-p</code> or <code>-P</code>, and peer containers never needed it',
+              'Chỉ ghi siêu dữ liệu cổng (cho <code>-P</code> và tài liệu): muốn ánh xạ ra máy chủ phải dùng <code>-p</code> hoặc <code>-P</code>, còn container cùng mạng chưa bao giờ cần',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Two separate boundaries, and the transcript separates them cleanly. Publishing with <code>-p</code> is about the <b>host</b> boundary: it writes an iptables DNAT rule so traffic arriving on a host port is forwarded inside. Nothing was published here, so the host has no route — correct. Container-to-container traffic crosses no such boundary: they share a bridge, the port was never hidden from the network, and <code>wget</code> from a peer succeeds. <code>EXPOSE</code> contributed nothing to either result; it records a port in the image config so ' + c('docker run -P') + ' can pick random host ports and Compose can document intent. This is exactly the shape a backend service should have — reachable by the things that need it, invisible from outside the host. Option 2 is the most tempting and is disproved by the fact that <code>EXPOSE</code> is metadata: remove it and the second command still works. Options 1 and 3 attribute host routing and socket binding to an instruction that does neither.',
-            'Hai ranh giới khác nhau, và đoạn terminal tách chúng ra rất gọn. Công bố bằng <code>-p</code> là chuyện của ranh giới với <b>MÁY CHỦ</b>: nó ghi một luật DNAT trong iptables để lưu lượng tới một cổng của máy chủ được chuyển vào trong. Ở đây không có gì được công bố, nên máy chủ không có đường tới — đúng như vậy. Lưu lượng giữa hai container thì không vượt qua ranh giới đó: chúng chung một cây cầu, cổng chưa từng bị giấu khỏi mạng, và lệnh <code>wget</code> từ một container cùng mạng thành công. <code>EXPOSE</code> chẳng đóng góp gì vào cả hai kết quả; nó ghi một cổng vào cấu hình ảnh để ' + c('docker run -P') + ' chọn được cổng ngẫu nhiên trên máy chủ và để Compose ghi lại ý định. Đây đúng là hình dạng mà một dịch vụ backend nên có — với tới được bởi những thứ cần nó, vô hình từ bên ngoài máy chủ. Phương án 2 hấp dẫn nhất và bị bác bởi chính việc <code>EXPOSE</code> chỉ là siêu dữ liệu: bỏ nó đi thì câu lệnh thứ hai vẫn chạy. Phương án 1 và 3 gán việc định tuyến ở máy chủ và việc gắn socket cho một chỉ thị không làm cả hai.',
+            'Two separate boundaries, and the transcript separates them cleanly. Publishing with <code>-p</code> (or <code>-P</code> / <code>--publish-all</code>) is about the <b>host</b> boundary: it maps a host port into the container. Nothing was published here, so nothing is listening on host port 80 and <code>curl</code> gets connection refused — as expected. Container-to-container traffic crosses no such boundary: they share a bridge, the port was never hidden from the network, and <code>wget</code> from a peer succeeds. <code>EXPOSE</code> did not open any port by itself; it records port metadata in the image config so ' + c('docker run -P') + ' knows which ports to map randomly and tools or teammates can see intent. This is the shape a backend service should have — reachable by the things that need it, invisible from outside the host. Option 2 is the most tempting and is disproved by the fact that <code>EXPOSE</code> is metadata: remove it and the second command still works. Options 1 and 3 attribute host publishing and socket binding to an instruction that does neither.',
+            'Hai ranh giới khác nhau, và đoạn terminal tách chúng ra rất gọn. Công bố bằng <code>-p</code> (hoặc <code>-P</code> / <code>--publish-all</code>) là chuyện của ranh giới với <b>MÁY CHỦ</b>: nó ánh xạ một cổng máy chủ vào container. Ở đây không có gì được công bố, nên chẳng có gì nghe ở cổng 80 của máy chủ và <code>curl</code> bị từ chối kết nối — đúng như dự kiến. Lưu lượng giữa hai container thì không vượt qua ranh giới đó: chúng chung một cây cầu, cổng chưa từng bị giấu khỏi mạng, và lệnh <code>wget</code> từ một container cùng mạng thành công. Bản thân <code>EXPOSE</code> không tự mở cổng nào; nó ghi siêu dữ liệu cổng vào cấu hình ảnh để ' + c('docker run -P') + ' biết cần ánh xạ cổng nào lên cổng ngẫu nhiên trên máy chủ và để công cụ hay đồng đội đọc được ý định. Đây đúng là hình dạng một dịch vụ backend nên có — với tới được bởi những thứ cần nó, vô hình từ bên ngoài máy chủ. Phương án 2 hấp dẫn nhất và bị bác bởi chính việc <code>EXPOSE</code> chỉ là siêu dữ liệu: bỏ nó đi thì câu lệnh thứ hai vẫn chạy. Phương án 1 và 3 gán việc mở cổng máy chủ và gắn socket cho một chỉ thị không làm cả hai.',
           ),
         }),
 
@@ -1566,12 +1566,12 @@ export default {
           ),
           options: [
             B(
-              'ufw only filters traffic addressed to the host itself, and traffic destined for a container is forwarded rather than delivered locally',
-              'ufw chỉ lọc lưu lượng gửi tới chính máy chủ, còn lưu lượng nhắm tới một container thì được chuyển tiếp chứ không giao tại chỗ',
+              '<code>ufw</code> only filters IPv6 by default, so IPv4 connections to published container ports pass through unless IPv4 filtering is enabled separately',
+              '<code>ufw</code> mặc định chỉ lọc IPv6, nên các kết nối IPv4 tới cổng container đã công bố đi qua trừ khi bạn bật lọc IPv4 riêng',
             ),
             B(
-              'Docker writes DNAT rules into the nat table\'s PREROUTING chain, which is evaluated BEFORE the filter table where ufw\'s rules live — so ufw is never consulted at all',
-              'Docker ghi luật DNAT vào chuỗi PREROUTING của bảng nat, và bảng đó được duyệt TRƯỚC bảng filter nơi luật của ufw nằm — nên ufw hoàn toàn không được hỏi tới',
+              'Docker DNATs the packet in <code>PREROUTING</code> so it routes through <code>FORWARD</code> instead of <code>INPUT</code>, and puts its own <code>ACCEPT</code> rules ahead of <code>ufw</code>\'s chains',
+              'Docker DNAT gói tin ở <code>PREROUTING</code> khiến nó đi qua <code>FORWARD</code> thay vì <code>INPUT</code>, rồi đặt sẵn luật <code>ACCEPT</code> của mình trước các chuỗi của <code>ufw</code>',
             ),
             B(
               'The rule takes effect only after <code>ufw reload</code>, and starting a container does not trigger one, so the firewall is running a stale rule set',
@@ -1584,8 +1584,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'This is not a bug; it is Docker doing exactly what you asked, through a mechanism that runs earlier in the packet path than your firewall. The consequence is that a published port is open <em>regardless of what</em> ' + c('ufw status') + ' <em>says</em>, and internet-wide scanners find an open 5432, 6379 or 27017 within hours. Three fixes, in order of preference: bind to loopback (' + c('-p 127.0.0.1:5432:5432') + ') and reach it through an SSH tunnel; do not publish at all and let the API reach the database by service name on a private network; or, if you must publish, write rules into <code>DOCKER-USER</code>, the one chain Docker guarantees not to overwrite. The two-second audit is ' + c('ss -lntp | grep docker-proxy') + ' — anything showing <code>0.0.0.0:</code> for a database or an admin UI is reachable from the internet. Options 1 and 4 invent exemptions. Option 3 blames staleness for a rule ordering that would still lose after any reload.',
-            'Đây không phải một con bọ; đây là Docker làm đúng thứ bạn yêu cầu, qua một cơ chế nằm sớm hơn tường lửa của bạn trên đường đi của gói tin. Hệ quả là một cổng đã công bố thì MỞ, BẤT KỂ ' + c('ufw status') + ' NÓI GÌ, và các máy quét toàn Internet tìm ra một cổng 5432, 6379 hay 27017 đang mở chỉ trong vài giờ. Ba cách chữa, theo thứ tự ưu tiên: gắn vào loopback (' + c('-p 127.0.0.1:5432:5432') + ') rồi với tới qua một đường hầm SSH; đừng công bố gì cả và để API gọi cơ sở dữ liệu bằng tên dịch vụ trên một mạng riêng; hoặc nếu buộc phải công bố thì ghi luật vào <code>DOCKER-USER</code>, cái chuỗi duy nhất Docker bảo đảm không ghi đè. Phép rà hai giây là ' + c('ss -lntp | grep docker-proxy') + ' — thứ nào hiện <code>0.0.0.0:</code> cho một cơ sở dữ liệu hay một giao diện quản trị thì đang với tới được từ Internet. Phương án 1 và 4 bịa ra những trường hợp miễn trừ. Phương án 3 đổ cho luật cũ, trong khi thứ tự luật đó vẫn thua sau bất kỳ lần reload nào.',
+            'This is not a bug; it is how Docker\'s iptables rules interact with <code>ufw</code>. In the <code>nat</code> table\'s <code>PREROUTING</code> chain, Docker DNATs the destination to the container\'s IP, so the kernel routes the packet through <code>filter/FORWARD</code> rather than <code>filter/INPUT</code> (where standard <code>ufw allow</code> rules live) — and Docker inserts its <code>DOCKER</code> <code>ACCEPT</code> rules at the top of <code>FORWARD</code>, ahead of <code>ufw</code>\'s forward chains. The consequence is that a published port is open <em>regardless of what</em> ' + c('ufw status') + ' <em>says</em>, and internet-wide scanners find an open 5432, 6379 or 27017 within hours. Three fixes, in order of preference: bind to loopback (' + c('-p 127.0.0.1:5432:5432') + ') and reach it through an SSH tunnel; do not publish at all and let the API reach the database by service name on a private network; or, if you must publish, write rules into <code>DOCKER-USER</code>, the one chain Docker guarantees not to overwrite. The two-second audit is ' + c('ss -lntp | grep docker-proxy') + ' — anything showing <code>0.0.0.0:</code> for a database or an admin UI is reachable from the internet. Options 1 and 4 invent bogus IPv6 defaults and firewall exemptions. Option 3 blames staleness for a rule ordering that would still lose after any reload.',
+            'Đây không phải một con bọ; đây là cách luật iptables của Docker tương tác với <code>ufw</code>. Ở chuỗi <code>PREROUTING</code> của bảng <code>nat</code>, Docker DNAT đích gói tin sang IP của container nên nhân định tuyến nó đi qua <code>filter/FORWARD</code> thay vì <code>filter/INPUT</code> (nơi các luật <code>ufw allow</code> thường nằm) — và Docker chèn chuỗi <code>DOCKER</code> với luật <code>ACCEPT</code> lên đầu <code>FORWARD</code>, trước cả các chuỗi forward của <code>ufw</code>. Hệ quả là một cổng đã công bố thì MỞ, BẤT KỂ ' + c('ufw status') + ' NÓI GÌ, và các máy quét toàn Internet tìm ra một cổng 5432, 6379 hay 27017 đang mở chỉ trong vài giờ. Ba cách chữa, theo thứ tự ưu tiên: gắn vào loopback (' + c('-p 127.0.0.1:5432:5432') + ') rồi với tới qua một đường hầm SSH; đừng công bố gì cả và để API gọi cơ sở dữ liệu bằng tên dịch vụ trên một mạng riêng; hoặc nếu buộc phải công bố thì ghi luật vào <code>DOCKER-USER</code>, chuỗi duy nhất Docker bảo đảm không ghi đè. Phép rà hai giây là ' + c('ss -lntp | grep docker-proxy') + ' — thứ nào hiện <code>0.0.0.0:</code> cho một cơ sở dữ liệu hay giao diện quản trị thì đang với tới được từ Internet. Phương án 1 và 4 bịa ra mặc định IPv6 và chuyện miễn trừ tường lửa. Phương án 3 đổ cho luật cũ, trong khi thứ tự luật đó vẫn thua sau bất kỳ lần reload nào.',
           ),
         }),
 
@@ -1764,12 +1764,12 @@ export default {
         // q42 · đáp án 2
         mcq({
           prompt: B(
-            'A service lists <code>env_file: [./api.env]</code>, and <code>api.env</code> contains <code>TAG=1.4.2</code>. The compose file then says <code>image: ghcr.io/me/api:${TAG}</code>. What does <code>docker compose config</code> show?',
-            'Một dịch vụ khai <code>env_file: [./api.env]</code>, và <code>api.env</code> chứa <code>TAG=1.4.2</code>. File compose sau đó ghi <code>image: ghcr.io/me/api:${TAG}</code>. Lệnh <code>docker compose config</code> cho thấy gì?',
+            'A service lists <code>env_file: [./api.env]</code>, and <code>api.env</code> contains <code>TAG=1.4.2</code>. The compose file says <code>image: ghcr.io/me/api:${TAG}</code>, and <code>TAG</code> is not set in the shell or any project <code>.env</code> file. What does <code>docker compose config</code> show?',
+            'Một dịch vụ khai <code>env_file: [./api.env]</code>, và <code>api.env</code> chứa <code>TAG=1.4.2</code>. File compose ghi <code>image: ghcr.io/me/api:${TAG}</code>, còn <code>TAG</code> không được đặt trong shell hay file <code>.env</code> của dự án. Lệnh <code>docker compose config</code> cho thấy gì?',
           ),
           options: [
             B(
-              '<code>image: ghcr.io/me/api:1.4.2</code> — <code>env_file</code> values are loaded before interpolation so that a service can parameterise its own image tag',
+              '<code>image: ghcr.io/me/api:1.4.2</code> — <code>env_file</code> values are loaded before interpolation so that a service can parameterize its own image tag',
               '<code>image: ghcr.io/me/api:1.4.2</code> — giá trị trong <code>env_file</code> được nạp trước khi nội suy để một dịch vụ tham số hoá được chính tag ảnh của nó',
             ),
             B(
@@ -1777,8 +1777,8 @@ export default {
               'Một lỗi, vì một biến được tham chiếu trong YAML mà chỉ do <code>env_file</code> cung cấp thì bị từ chối ngay lúc phân tích cú pháp',
             ),
             B(
-              '<code>image: ghcr.io/me/api:</code> with a warning — <code>env_file</code> is read by the CONTAINER, and only the project <code>.env</code> or the shell feeds <code>${...}</code> in the YAML',
-              '<code>image: ghcr.io/me/api:</code> kèm một cảnh báo — <code>env_file</code> do CONTAINER đọc, và chỉ file <code>.env</code> của dự án hoặc shell mới nuôi <code>${...}</code> trong YAML',
+              '<code>image: ghcr.io/me/api:</code> with a warning — <code>env_file</code> only sets variables inside the container; YAML <code>${...}</code> reads from the shell or project <code>.env</code>',
+              '<code>image: ghcr.io/me/api:</code> kèm một cảnh báo — <code>env_file</code> chỉ đặt biến bên trong container; <code>${...}</code> trong YAML lấy từ shell hoặc file <code>.env</code> của dự án',
             ),
             B(
               '<code>image: ghcr.io/me/api:latest</code> — an unresolved variable falls back to the default tag rather than producing an empty reference',
@@ -1787,8 +1787,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'There are two completely different things called <code>.env</code> in Compose, and confusing them causes most "the variable is empty" reports. The <b>project <code>.env</code></b> sits next to the compose file, is read by Compose itself, and its values are substituted into <code>${...}</code> anywhere in the YAML. A service\'s <b>env_file</b> is read by the container and its values become environment variables inside it — they are never available for interpolation. The failure is quiet: Compose warns once and carries on, so you get an invalid image reference, or ' + c('ports: [":3000"]') + ' silently publishing on a random port. Two defences: run ' + c('docker compose config') + ' whenever a value is not what you expected, and write anything required as ' + c('${VAR:?set it in .env}') + ', which fails loudly at <code>up</code> with your own message instead of starting a container with an empty secret. Options 1 and 4 both invent resolution behaviour. Option 2 is close in spirit but wrong in fact — plain <code>${VAR}</code> warns rather than errors, and that silence is the whole problem.',
-            'Trong Compose có HAI thứ hoàn toàn khác nhau cùng mang tên <code>.env</code>, và việc lẫn lộn chúng gây ra phần lớn những lời than "biến bị rỗng". File <b><code>.env</code> của dự án</b> nằm cạnh file compose, do chính Compose đọc, và giá trị của nó được thay vào <code>${...}</code> ở bất cứ đâu trong YAML. Còn <b>env_file</b> của một dịch vụ thì do CONTAINER đọc và giá trị của nó thành biến môi trường bên trong đó — chúng không bao giờ dùng được cho phép nội suy. Cú hỏng diễn ra rất êm: Compose cảnh báo một lần rồi đi tiếp, nên bạn nhận được một tham chiếu ảnh không hợp lệ, hoặc ' + c('ports: [":3000"]') + ' âm thầm công bố lên một cổng ngẫu nhiên. Hai lớp phòng vệ: chạy ' + c('docker compose config') + ' mỗi khi một giá trị không như bạn nghĩ, và viết mọi thứ bắt buộc thành ' + c('${VAR:?set it in .env}') + ', thứ sẽ hỏng to tiếng ngay ở lệnh <code>up</code> kèm đúng thông điệp của bạn thay vì khởi chạy một container với một bí mật rỗng. Phương án 1 và 4 đều bịa ra hành vi phân giải. Phương án 2 gần đúng về tinh thần nhưng sai về sự thật — một <code>${VAR}</code> trần thì cảnh báo chứ không báo lỗi, và chính sự im lặng đó mới là vấn đề.',
+            'There are two completely different things called <code>.env</code> in Compose, and confusing them causes most "the variable is empty" reports. The <b>project <code>.env</code></b> sits next to the compose file, is read by Compose itself, and its values (along with your shell environment) are substituted into <code>${...}</code> anywhere in the YAML. A service\'s <b>env_file</b> only injects environment variables into the container — its entries are never available for YAML interpolation. The failure is quiet: Compose warns once and carries on, so you get an invalid image reference, or ' + c('ports: [":3000"]') + ' silently publishing on a random port. Two defenses: run ' + c('docker compose config') + ' whenever a value is not what you expected, and write anything required as ' + c('${VAR:?set it in .env}') + ', which fails loudly at <code>up</code> with your own message instead of starting a container with an empty secret. Options 1 and 4 both invent resolution behavior. Option 2 is close in spirit but wrong in fact — plain <code>${VAR}</code> warns rather than errors, and that silence is the whole problem.',
+            'Trong Compose có HAI thứ hoàn toàn khác nhau cùng mang tên <code>.env</code>, và việc lẫn lộn chúng gây ra phần lớn những lời than "biến bị rỗng". File <b><code>.env</code> của dự án</b> nằm cạnh file compose, do chính Compose đọc, và giá trị của nó (cùng môi trường shell) được thay vào <code>${...}</code> ở bất cứ đâu trong YAML. Còn <b>env_file</b> của một dịch vụ chỉ truyền biến môi trường vào bên trong container — các mục trong đó không bao giờ dùng được cho phép nội suy YAML. Cú hỏng diễn ra rất êm: Compose cảnh báo một lần rồi đi tiếp, nên bạn nhận được một tham chiếu ảnh không hợp lệ, hoặc ' + c('ports: [":3000"]') + ' âm thầm công bố lên một cổng ngẫu nhiên. Hai lớp phòng vệ: chạy ' + c('docker compose config') + ' mỗi khi một giá trị không như bạn nghĩ, và viết mọi thứ bắt buộc thành ' + c('${VAR:?set it in .env}') + ', thứ sẽ hỏng to tiếng ngay ở lệnh <code>up</code> kèm đúng thông điệp của bạn thay vì khởi chạy một container với một bí mật rỗng. Phương án 1 và 4 đều bịa ra hành vi phân giải. Phương án 2 gần đúng về tinh thần nhưng sai về sự thật — một <code>${VAR}</code> trần thì cảnh báo chứ không báo lỗi, và chính sự im lặng đó mới là vấn đề.',
           ),
         }),
 
@@ -1832,14 +1832,14 @@ export default {
               'Compose kiểm tra phép hợp nhất và từ chối mọi khoá có mặt ở cả hai file trừ khi nó được gắn thẻ <code>!override</code>',
             ),
             B(
-              'Scalars are replaced, maps merge key by key, and sequences APPEND — which is why <code>KEEP_ME</code> survived and both ports ended up published',
-              'Giá trị đơn thì bị thay thế, map thì hợp nhất theo từng khoá, còn dãy thì NỐI THÊM — và đó là lý do <code>KEEP_ME</code> sống sót còn cả hai cổng đều được công bố',
+              'Scalars and <code>command</code> are replaced, maps merge by key, and lists like <code>ports</code> APPEND — keeping <code>KEEP_ME</code> and both ports',
+              'Giá trị đơn và <code>command</code> bị thay thế, map hợp nhất theo từng khoá, còn danh sách như <code>ports</code> thì NỐI THÊM — giữ lại <code>KEEP_ME</code> và cả hai cổng',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Three different behaviours in one merge, which is why guessing is a bad strategy. <code>command</code> is a scalar-ish field and is replaced outright — there is no appending. <code>environment</code> is a map, so keys present in both take the later value while keys present in only one survive, which is exactly what lets an override change <code>NODE_ENV</code> without repeating every other variable. <code>ports</code> is a sequence and sequences concatenate, so you end up publishing both — occasionally what you want and often not. When appending is wrong, the escape hatches are ' + c('ports: !override ["127.0.0.1:3000:3000"]') + ' and ' + c('volumes: !reset []') + '. And when a merged file surprises you, do not reason about it: run ' + c('docker compose -f a.yaml -f b.yaml config') + ' and read what Compose actually produced. Option 1 would have dropped <code>KEEP_ME</code>. Option 2 would have produced two <code>NODE_ENV</code> entries, which a map cannot hold. Option 3 invents a validation step that would make overrides impossible.',
-            'Ba hành vi khác nhau trong cùng một phép hợp nhất, và đó là lý do đoán mò là chiến lược tồi. <code>command</code> thuộc nhóm giá trị đơn nên bị thay thế thẳng — không có chuyện nối thêm. <code>environment</code> là một map, nên khoá có ở cả hai thì lấy giá trị của file sau còn khoá chỉ có ở một bên thì sống sót, và chính điều đó cho phép một file ghi đè đổi <code>NODE_ENV</code> mà không phải chép lại mọi biến khác. <code>ports</code> là một dãy, mà dãy thì nối vào nhau, nên bạn kết thúc bằng việc công bố cả hai — thỉnh thoảng đúng ý bạn và thường thì không. Khi nối thêm là sai, hai lối thoát là ' + c('ports: !override ["127.0.0.1:3000:3000"]') + ' và ' + c('volumes: !reset []') + '. Còn khi một file đã hợp nhất làm bạn bất ngờ thì đừng ngồi suy luận: hãy chạy ' + c('docker compose -f a.yaml -f b.yaml config') + ' và đọc thứ Compose thật sự tạo ra. Phương án 1 sẽ làm mất <code>KEEP_ME</code>. Phương án 2 sẽ tạo ra hai mục <code>NODE_ENV</code>, thứ mà một map không chứa nổi. Phương án 3 bịa ra một bước kiểm tra mà nếu có thì việc ghi đè trở thành bất khả.',
+            'Three different behaviors in one merge, which is why guessing is a bad strategy. Single-value fields — plus <code>command</code> and <code>entrypoint</code> even when written as YAML arrays — are replaced outright rather than appended. <code>environment</code> is a map, so keys present in both take the later value while keys present in only one survive, which lets an override change <code>NODE_ENV</code> without repeating every other variable. Multi-value list fields like <code>ports</code> and <code>volumes</code> concatenate, so you end up publishing both — occasionally what you want and often not. When appending is wrong, the escape hatches are ' + c('ports: !override ["127.0.0.1:3000:3000"]') + ' and ' + c('volumes: !reset []') + '. And when a merged file surprises you, do not reason about it: run ' + c('docker compose -f a.yaml -f b.yaml config') + ' and read what Compose actually produced. Option 1 would have dropped <code>KEEP_ME</code>. Option 2 would have produced two <code>NODE_ENV</code> entries, which a map cannot hold. Option 3 invents a validation step that would make overrides impossible.',
+            'Ba hành vi khác nhau trong cùng một phép hợp nhất, và đó là lý do đoán mò là chiến lược tồi. Các trường giá trị đơn — cộng thêm ngoại lệ <code>command</code> và <code>entrypoint</code> dù viết dạng mảng YAML — đều bị thay thế thẳng chứ không nối thêm. <code>environment</code> là một map, nên khoá có ở cả hai thì lấy giá trị của file sau còn khoá chỉ có ở một bên thì sống sót, giúp một file ghi đè đổi <code>NODE_ENV</code> mà không phải chép lại mọi biến khác. Các trường danh sách đa trị như <code>ports</code> hay <code>volumes</code> thì nối vào nhau, nên bạn kết thúc bằng việc công bố cả hai — thỉnh thoảng đúng ý bạn và thường thì không. Khi nối thêm là sai, hai lối thoát là ' + c('ports: !override ["127.0.0.1:3000:3000"]') + ' và ' + c('volumes: !reset []') + '. Còn khi một file đã hợp nhất làm bạn bất ngờ thì đừng ngồi suy luận: hãy chạy ' + c('docker compose -f a.yaml -f b.yaml config') + ' và đọc thứ Compose thật sự tạo ra. Phương án 1 sẽ làm mất <code>KEEP_ME</code>. Phương án 2 sẽ tạo ra hai mục <code>NODE_ENV</code>, thứ mà một map không chứa nổi. Phương án 3 bịa ra một bước kiểm tra mà nếu có thì việc ghi đè trở thành bất khả.',
           ),
         }),
 
@@ -1853,8 +1853,8 @@ export default {
           ),
           options: [
             B(
-              'Nothing — it has no interface on that network, so the name does not even resolve and there is no route to try',
-              'Không gì cả — nó không có giao diện nào trên mạng đó, nên cái tên thậm chí không phân giải được và cũng chẳng có đường nào để thử',
+              'Nothing directly — it has no interface on that network, so <code>db</code> does not even resolve and there is no route to try',
+              'Không kết nối trực tiếp được — nó không có giao diện nào trên mạng đó, nên tên <code>db</code> thậm chí không phân giải được và cũng chẳng có đường nào để thử',
             ),
             B(
               'Reach it, but only on port 5432, because an internal network still permits traffic to ports the target image declares with <code>EXPOSE</code>',
@@ -1871,8 +1871,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'This is the strongest structural decision available in a small deployment, and it costs one extra ' + c('docker network create') + '. A network is a real isolation boundary: <code>nginx</code> has no interface on <code>private</code>, so Docker\'s embedded resolver does not answer for <code>db</code> from inside it, and there is no route even if an attacker guesses an IP. Not "is blocked from" — cannot name, cannot reach. Two related decisions complete the shape: exactly one service publishes ports (the proxy), so there is no database port to forget about; and <code>internal: true</code> on the private network also removes the route <em>outward</em>, so a compromised database container cannot exfiltrate. Write the <code>networks:</code> lines before the services and read them as an access-control policy, because that is what they are. Option 3 invents transitive routing, which would defeat the entire design. Options 2 and 4 misread <code>EXPOSE</code> and <code>internal</code>.',
-            'Đây là quyết định cấu trúc mạnh nhất mà một hệ thống triển khai nhỏ có được, và nó tốn thêm đúng một lệnh ' + c('docker network create') + '. Một mạng là một ranh giới cô lập THẬT: <code>nginx</code> không có giao diện nào trên <code>private</code>, nên bộ phân giải nhúng của Docker không trả lời cho <code>db</code> từ bên trong nó, và cũng chẳng có đường đi nào kể cả khi kẻ tấn công đoán trúng một địa chỉ IP. Không phải "bị chặn khỏi" — mà là không gọi nổi tên, không với tới được. Hai quyết định liên quan hoàn thiện hình dạng đó: đúng MỘT dịch vụ công bố cổng (cái proxy), nên chẳng có cổng cơ sở dữ liệu nào để mà quên; và <code>internal: true</code> trên mạng riêng còn gỡ luôn đường ĐI RA, nên một container cơ sở dữ liệu bị chiếm cũng không tuồn dữ liệu ra ngoài được. Hãy viết các dòng <code>networks:</code> TRƯỚC các dịch vụ và đọc chúng như một chính sách kiểm soát truy cập, vì bản chất chúng đúng là như vậy. Phương án 3 bịa ra định tuyến bắc cầu, thứ mà nếu có thì phá sạch cả thiết kế. Phương án 2 và 4 đọc nhầm <code>EXPOSE</code> và <code>internal</code>.',
+            'This is the strongest structural decision available in a small deployment, and it costs one extra ' + c('docker network create') + '. A network is a real isolation boundary: <code>nginx</code> has no interface on <code>private</code>, so Docker\'s embedded resolver does not answer for <code>db</code> from inside it, and there is no route even if an attacker guesses an IP. Not "is blocked from" — cannot name, cannot reach directly; any interaction with data still has to go through <code>api</code>\'s own endpoints. Two related decisions complete the shape: exactly one service publishes ports (the proxy), so there is no database port to forget about; and <code>internal: true</code> on the private network also removes the route <em>outward</em>, so a compromised database container cannot exfiltrate. Write the <code>networks:</code> lines before the services and read them as an access-control policy, because that is what they are. Option 3 invents transitive routing, which would defeat the entire design. Options 2 and 4 misread <code>EXPOSE</code> and <code>internal</code>.',
+            'Đây là quyết định cấu trúc mạnh nhất mà một hệ thống triển khai nhỏ có được, và nó tốn thêm đúng một lệnh ' + c('docker network create') + '. Một mạng là một ranh giới cô lập THẬT: <code>nginx</code> không có giao diện nào trên <code>private</code>, nên bộ phân giải nhúng của Docker không trả lời cho <code>db</code> từ bên trong nó, và cũng chẳng có đường đi nào kể cả khi kẻ tấn công đoán trúng một địa chỉ IP. Không phải "bị chặn khỏi" — mà là không gọi nổi tên, không với tới trực tiếp được; mọi tương tác với dữ liệu vẫn buộc phải đi qua các endpoint của chính <code>api</code>. Hai quyết định liên quan hoàn thiện hình dạng đó: đúng MỘT dịch vụ công bố cổng (cái proxy), nên chẳng có cổng cơ sở dữ liệu nào để mà quên; và <code>internal: true</code> trên mạng riêng còn gỡ luôn đường ĐI RA, nên một container cơ sở dữ liệu bị chiếm cũng không tuồn dữ liệu ra ngoài được. Hãy viết các dòng <code>networks:</code> TRƯỚC các dịch vụ và đọc chúng như một chính sách kiểm soát truy cập, vì bản chất chúng đúng là như vậy. Phương án 3 bịa ra định tuyến bắc cầu, thứ mà nếu có thì phá sạch cả thiết kế. Phương án 2 và 4 đọc nhầm <code>EXPOSE</code> và <code>internal</code>.',
           ),
         }),
 
@@ -2027,14 +2027,14 @@ export default {
         // q49 · đáp án 2
         mcq({
           prompt: B(
-            'Triage on a container that will not run. Which layer is broken, and where is the real message?' + code(
+            'After <code>docker run --name job ...</code> fails, you inspect the container. Where did the failure happen, and where is the real error message?' + code(
               '$ docker ps -a --format \'table {{.Names}}\\t{{.Status}}\'\n' +
               'NAMES   STATUS\n' +
               'job     Created\n' +
               '$ docker logs job\n' +
               '$',
             ),
-            'Phân loại nhanh một container không chạy được. Tầng nào đang hỏng, và thông báo thật nằm ở đâu?' + code(
+            'Sau khi lệnh <code>docker run --name job ...</code> báo lỗi, bạn kiểm tra container. Cú hỏng xảy ra ở đâu, và thông báo lỗi thật nằm ở chỗ nào?' + code(
               '$ docker ps -a --format \'table {{.Names}}\\t{{.Status}}\'\n' +
               'NAMES   STATUS\n' +
               'job     Created\n' +
@@ -2044,26 +2044,26 @@ export default {
           ),
           options: [
             B(
-              'Layer 3, the process: the application crashed during initialisation before it could flush anything to stdout',
-              'Tầng 3, tiến trình: ứng dụng sập trong lúc khởi tạo trước khi kịp xả gì ra stdout',
+              'Inside the app process: the application crashed during initialization before it could flush anything to stdout',
+              'Bên trong tiến trình ứng dụng: ứng dụng sập trong lúc khởi tạo trước khi kịp xả gì ra stdout',
             ),
             B(
-              'Layer 4, the environment: a dependency is unreachable, and the container is waiting rather than failing',
-              'Tầng 4, môi trường: một phụ thuộc không với tới được, và container đang chờ chứ không phải hỏng',
+              'In the runtime environment: a dependency is unreachable, and the container is waiting rather than failing',
+              'Ở môi trường chạy: một phụ thuộc không với tới được, và container đang chờ chứ không phải hỏng',
             ),
             B(
-              'Layer 1 or 2 — the image or the container configuration; your code never ran, so the real message went to the CLI\'s stderr at creation time, not into the logs',
-              'Tầng 1 hoặc 2 — cái ảnh hoặc cấu hình container; mã của bạn chưa từng chạy, nên thông báo thật đã đi ra stderr của CLI lúc tạo container chứ không vào log',
+              'Before the app started (image or config): your code never ran, so the error is on start stderr or in <code>.State.Error</code>, not in logs',
+              'Trước khi ứng dụng kịp chạy (ảnh hoặc cấu hình): mã chưa từng chạy, nên lỗi nằm ở stderr lúc start hoặc <code>.State.Error</code>, không vào log',
             ),
             B(
-              'The logging driver: <code>Created</code> is a normal running state, and empty logs mean the driver failed to attach to the container\'s streams',
-              'Trình ghi log: <code>Created</code> là một trạng thái chạy bình thường, và log rỗng nghĩa là trình đó gắn không được vào các luồng của container',
+              'In the logging driver: <code>Created</code> is a normal running state, and empty logs mean the driver failed to attach to the container\'s streams',
+              'Ở trình ghi log: <code>Created</code> là một trạng thái chạy bình thường, và log rỗng nghĩa là trình đó gắn không được vào các luồng của container',
             ),
           ],
           correct: 2,
           explanation: EX(
-            'The single most useful triage habit is running ' + c('docker ps -a') + ' before ' + c('docker logs') + ', because the <code>STATUS</code> column separates three completely different situations before you read a line: <code>Created</code> means no process has ever run, <code>Exited (1)</code> means your code ran and failed, and <code>Restarting</code> means a loop. Empty logs on a <code>Created</code> container are correct output, not a broken driver — the failure happened at layer 1 (the image: not found, wrong architecture) or layer 2 (the configuration: a command that is not executable, a bad mount, a name conflict), and the daemon reported it on stderr when you typed the command. The exit codes narrow it further: 125 is Docker itself, 126 is found-but-not-executable, 127 is not found. Options 1 and 2 both put the fault inside a process that never started. Option 4 mislabels <code>Created</code> as a running state and blames a driver that is working exactly as designed.',
-            'Thói quen phân loại hữu ích nhất là chạy ' + c('docker ps -a') + ' TRƯỚC ' + c('docker logs') + ', vì cột <code>STATUS</code> tách được ba tình huống hoàn toàn khác nhau trước khi bạn đọc một dòng nào: <code>Created</code> nghĩa là chưa tiến trình nào từng chạy, <code>Exited (1)</code> nghĩa là mã của bạn đã chạy rồi hỏng, còn <code>Restarting</code> nghĩa là một vòng lặp. Log rỗng trên một container <code>Created</code> là kết quả ĐÚNG chứ không phải một trình ghi log hỏng — cú hỏng nằm ở tầng 1 (cái ảnh: không tìm thấy, sai kiến trúc) hoặc tầng 2 (cấu hình: một câu lệnh không thực thi được, một phép gắn sai, một cái tên trùng), và tiến trình nền đã báo nó ra stderr ngay lúc bạn gõ câu lệnh. Các mã thoát thu hẹp thêm: 125 là chính Docker, 126 là tìm thấy nhưng không chạy được, 127 là không tìm thấy. Phương án 1 và 2 đều đặt lỗi vào bên trong một tiến trình chưa từng khởi động. Phương án 4 gán nhầm <code>Created</code> thành trạng thái đang chạy và đổ lỗi cho một trình ghi log đang làm việc đúng như thiết kế.',
+            'The single most useful triage habit is running ' + c('docker ps -a') + ' before ' + c('docker logs') + ', because the <code>STATUS</code> column separates three completely different situations before you read a line: <code>Created</code> means no process has ever started, <code>Exited (1)</code> means your code ran and failed, and <code>Restarting</code> means a crash loop. Empty logs on a <code>Created</code> container are expected, not a broken driver — the container object was created, then failed at start (wrong CPU architecture, missing or non-executable command, bad bind mount, port conflict), so the daemon reported the error on the CLI\'s stderr and saved it in <code>.State.Error</code> (checkable via ' + c('docker inspect') + '). Exit codes narrow it further: 125 is Docker itself, 126 is found-but-not-executable, 127 is not found. Options 1 and 2 both blame an application process that never started. Option 4 mislabels <code>Created</code> as a running state and blames a driver that is working as designed.',
+            'Thói quen phân loại hữu ích nhất là chạy ' + c('docker ps -a') + ' TRƯỚC ' + c('docker logs') + ', vì cột <code>STATUS</code> tách được ba tình huống hoàn toàn khác nhau trước khi bạn đọc một dòng nào: <code>Created</code> nghĩa là chưa tiến trình nào từng khởi chạy, <code>Exited (1)</code> nghĩa là mã của bạn đã chạy rồi hỏng, còn <code>Restarting</code> nghĩa là một vòng lặp sập liên tục. Log rỗng trên một container <code>Created</code> là kết quả ĐÚNG chứ không phải trình ghi log hỏng — container đã được tạo rồi hỏng ngay bước khởi chạy (sai kiến trúc CPU, lệnh không tồn tại hoặc không thực thi được, bind mount sai, trùng cổng), nên tiến trình nền báo lỗi ra stderr của CLI và lưu vào <code>.State.Error</code> (xem bằng ' + c('docker inspect') + '). Các mã thoát thu hẹp thêm: 125 là chính Docker, 126 là tìm thấy nhưng không chạy được, 127 là không tìm thấy. Phương án 1 và 2 đều đổ lỗi cho một tiến trình ứng dụng chưa từng khởi động. Phương án 4 gán nhầm <code>Created</code> thành trạng thái đang chạy và đổ lỗi cho trình ghi log đang làm việc đúng như thiết kế.',
           ),
         }),
 

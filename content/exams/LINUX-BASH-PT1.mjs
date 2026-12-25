@@ -409,8 +409,8 @@ export default {
 
         mcq({
           prompt: B(
-            'You run <code>man tar</code>. The screen fills with text and the bottom line shows a single colon. Keys do nothing useful and the terminal seems frozen. What is happening?',
-            'Bạn chạy <code>man tar</code>. Màn hình đầy chữ và dòng dưới cùng hiện đúng một dấu hai chấm. Gõ phím thì chẳng thấy gì hữu ích và terminal như bị treo. Chuyện gì đang xảy ra?',
+            'You run <code>man tar</code>. The screen fills with text and the bottom line stops at a colon (<code>:</code>) or a status line like <code>Manual page tar(1) line 1 ...</code>. Your shell prompt is gone, typing commands does nothing useful, and the terminal seems frozen. What is happening?',
+            'Bạn chạy <code>man tar</code>. Màn hình đầy chữ và dòng dưới cùng dừng lại ở một dấu hai chấm (<code>:</code>) hoặc một dòng trạng thái như <code>Manual page tar(1) line 1 ...</code>. Dấu nhắc shell biến mất, gõ lệnh chẳng có tác dụng gì và terminal như bị treo. Chuyện gì đang xảy ra?',
           ),
           options: [
             B(
@@ -418,22 +418,22 @@ export default {
               'Trang tài liệu lớn hơn vùng nhớ cuộn của terminal nên bộ phân trang khựng lại chờ bộ nhớ; hãy đổi kích thước cửa sổ hoặc đặt <code>MANWIDTH</code> để nó dựng xong trang',
             ),
             B(
-              'Nothing is frozen: <code>man</code> is showing the page through the pager <code>less</code>, and the colon is its prompt waiting for you. Press <kbd>q</kbd> to quit, <kbd>/</kbd> to search, <kbd>n</kbd> for the next match',
-              'Không có gì treo cả: <code>man</code> đang hiện trang qua bộ phân trang <code>less</code>, và dấu hai chấm là dấu nhắc của nó đang chờ bạn. Bấm <kbd>q</kbd> để thoát, <kbd>/</kbd> để tìm, <kbd>n</kbd> để tới chỗ khớp kế tiếp',
+              'Nothing is frozen: <code>man</code> is displaying the page through the pager <code>less</code>, and that bottom line is its prompt waiting for a key. Press <kbd>q</kbd> to quit, <kbd>/</kbd> to search, <kbd>n</kbd> for the next match',
+              'Không có gì treo cả: <code>man</code> đang mở trang qua bộ phân trang <code>less</code>, và dòng dưới cùng đó là dấu nhắc đang chờ phím. Bấm <kbd>q</kbd> để thoát, <kbd>/</kbd> để tìm, <kbd>n</kbd> để tới chỗ khớp kế tiếp',
             ),
             B(
               'The <code>man</code> process is blocked reading from stdin because it was started without a controlling terminal; press <kbd>Ctrl-D</kbd> to send end-of-input, which is the only way to release it cleanly',
               'Tiến trình <code>man</code> đang kẹt vì đọc stdin trong khi nó khởi động mà không có terminal điều khiển; bấm <kbd>Ctrl-D</kbd> để gửi dấu hết đầu vào, đó là cách duy nhất giải phóng nó sạch sẽ',
             ),
             B(
-              'The colon means the manual database is being rebuilt in the background by <code>mandb</code>; the page will appear on its own once indexing finishes, and interrupting it corrupts the index',
-              'Dấu hai chấm nghĩa là cơ sở dữ liệu tài liệu đang được <code>mandb</code> dựng lại ở nền; trang sẽ tự hiện ra khi lập chỉ mục xong, và cắt ngang sẽ làm hỏng chỉ mục',
+              'That bottom line means the manual database is being rebuilt in the background by <code>mandb</code>; the shell prompt will return once indexing finishes, and interrupting it corrupts the index',
+              'Dòng dưới cùng đó nghĩa là cơ sở dữ liệu tài liệu đang được <code>mandb</code> dựng lại ở nền; dấu nhắc shell sẽ tự quay lại khi lập chỉ mục xong, và cắt ngang sẽ làm hỏng chỉ mục',
             ),
           ],
           correct: 1,
           explanation: EX(
-            'Lesson 0.4. <code>man</code> does not draw anything itself — it hands the formatted page to a pager, normally <code>less</code>, and the lone colon is that pager\'s prompt. The same keys therefore work everywhere a page of text appears: <code>git log</code>, <code>systemctl status</code>, <code>journalctl</code>. Knowing that <kbd>q</kbd> quits and <kbd>/</kbd> searches turns "the terminal is stuck" into a non-event, and it is the reason the lesson lists escape routes (<kbd>Ctrl-C</kbd>, <kbd>Ctrl-D</kbd>, <kbd>q</kbd>, <kbd>:q!</kbd>) before it lists any command.',
-            'Bài 0.4. <code>man</code> không tự vẽ gì cả — nó giao trang đã định dạng cho một bộ phân trang, thường là <code>less</code>, và dấu hai chấm trơ trọi kia là dấu nhắc của bộ phân trang ấy. Vì thế đúng những phím đó dùng được ở mọi chỗ hiện ra một trang chữ: <code>git log</code>, <code>systemctl status</code>, <code>journalctl</code>. Biết <kbd>q</kbd> để thoát và <kbd>/</kbd> để tìm là biến "terminal bị kẹt" thành chuyện không có gì, và đó là lý do bài học liệt kê các lối thoát (<kbd>Ctrl-C</kbd>, <kbd>Ctrl-D</kbd>, <kbd>q</kbd>, <kbd>:q!</kbd>) trước khi liệt kê bất kỳ câu lệnh nào.',
+            'Lesson 0.4. <code>man</code> does not draw anything itself — it hands the formatted page to a pager, normally <code>less</code>, and that bottom line is the pager\'s prompt (a lone <code>:</code> in plain <code>less</code>, or a status line like <code>Manual page tar(1) line 1 (press h for help or q to quit)</code> when Debian\'s <code>man-db</code> customizes it). The same keys therefore work everywhere a page of text appears: <code>git log</code>, <code>systemctl status</code>, <code>journalctl</code>. Knowing that <kbd>q</kbd> quits and <kbd>/</kbd> searches turns "the terminal is stuck" into a non-event, and it is the reason the lesson lists escape routes (<kbd>Ctrl-C</kbd>, <kbd>Ctrl-D</kbd>, <kbd>q</kbd>, <kbd>:q!</kbd>) before it lists any command.',
+            'Bài 0.4. <code>man</code> không tự vẽ gì cả — nó giao trang đã định dạng cho một bộ phân trang, thường là <code>less</code>, và dòng dưới cùng đó là dấu nhắc của bộ phân trang ấy (một dấu <code>:</code> trơ trọi trong <code>less</code> mặc định, hoặc một dòng trạng thái như <code>Manual page tar(1) line 1 (press h for help or q to quit)</code> khi <code>man-db</code> trên Debian tuỳ biến nó). Vì thế đúng những phím đó dùng được ở mọi chỗ hiện ra một trang chữ: <code>git log</code>, <code>systemctl status</code>, <code>journalctl</code>. Biết <kbd>q</kbd> để thoát và <kbd>/</kbd> để tìm là biến "terminal bị kẹt" thành chuyện không có gì, và đó là lý do bài học liệt kê các lối thoát (<kbd>Ctrl-C</kbd>, <kbd>Ctrl-D</kbd>, <kbd>q</kbd>, <kbd>:q!</kbd>) trước khi liệt kê bất kỳ câu lệnh nào.',
           ),
         }),
 
@@ -579,8 +579,8 @@ export default {
           ),
           options: [
             B(
-              '<code>/usr/local/bin</code> — it is already in <code>PATH</code> on every distribution and the package manager never writes there, so no upgrade can overwrite or delete what you put in it',
-              '<code>/usr/local/bin</code> — nó vốn đã nằm trong <code>PATH</code> ở mọi bản phân phối và trình quản lý gói không bao giờ ghi vào đó, nên không lần nâng cấp nào ghi đè hay xoá mất thứ bạn đặt vào',
+              '<code>/usr/local/bin</code> — it is usually in <code>PATH</code> by default and the distro\'s package manager does not write there, so system upgrades will not overwrite or delete what you install',
+              '<code>/usr/local/bin</code> — nó thường có sẵn trong <code>PATH</code> và trình quản lý gói của bản phân phối không ghi vào đó, nên nâng cấp hệ thống không ghi đè hay xoá mất thứ bạn cài',
             ),
             B(
               '<code>/bin</code> — because it is only a symlink these days, writing there is really writing to <code>/usr/bin</code>, which is the directory the shell searches first and therefore the fastest to resolve',
@@ -597,8 +597,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Measured on the lab container: on Debian 12 the three historical directories are symlinks into <code>/usr</code>, so <code>/bin</code> and <code>/usr/bin</code> are one place. That place belongs to the package manager, which will happily replace or remove a file you dropped in during an upgrade, without a warning — the trap lesson 1.3 names. <code>/usr/local</code> exists precisely so that locally installed software has somewhere the package manager never touches; <code>/opt</code> is for large third-party trees that ship their own directory, not for single scripts.',
-            'Đo thật trong container: trên Debian 12, ba thư mục lịch sử ấy là liên kết tượng trưng trỏ vào <code>/usr</code>, nên <code>/bin</code> và <code>/usr/bin</code> là cùng một chỗ. Chỗ đó thuộc về trình quản lý gói, và nó sẽ vui vẻ thay hoặc gỡ mất file bạn thả vào trong một lần nâng cấp, không hề cảnh báo — đúng cái bẫy bài 1.3 nêu tên. <code>/usr/local</code> sinh ra chính là để phần mềm cài tại chỗ có một nơi mà trình quản lý gói không bao giờ đụng tới; còn <code>/opt</code> dành cho các cây thư mục lớn của bên thứ ba mang theo thư mục riêng, không dành cho script lẻ.',
+            'Measured on the lab container: on Debian 12 the three historical directories are symlinks into <code>/usr</code>, so <code>/bin</code> and <code>/usr/bin</code> are one place. That place belongs to the distro\'s package manager, which will happily replace or remove a file you dropped in during an upgrade, without a warning — the trap lesson 1.3 names. <code>/usr/local</code> exists precisely so that locally installed software has somewhere the distro\'s package manager leaves untouched (though note that some restricted environments such as RHEL\'s default <code>sudo secure_path</code> omit <code>/usr/local/bin</code> from <code>PATH</code>, and language-level tools like <code>pip</code> or <code>npm -g</code> may write there); <code>/opt</code> is for large third-party trees that ship their own directory, not for single scripts.',
+            'Đo thật trong container: trên Debian 12, ba thư mục lịch sử ấy là liên kết tượng trưng trỏ vào <code>/usr</code>, nên <code>/bin</code> và <code>/usr/bin</code> là cùng một chỗ. Chỗ đó thuộc về trình quản lý gói của bản phân phối, và nó sẽ vui vẻ thay hoặc gỡ mất file bạn thả vào trong một lần nâng cấp, không hề cảnh báo — đúng cái bẫy bài 1.3 nêu tên. <code>/usr/local</code> sinh ra chính là để phần mềm cài tại chỗ có một nơi mà trình quản lý gói của bản phân phối không đụng tới (dù cần lưu ý vài môi trường bị siết như <code>sudo secure_path</code> mặc định trên RHEL không có <code>/usr/local/bin</code> trong <code>PATH</code>, và các công cụ cấp ngôn ngữ như <code>pip</code> hay <code>npm -g</code> vẫn có thể ghi vào đó); còn <code>/opt</code> dành cho các cây thư mục lớn của bên thứ ba mang theo thư mục riêng, không dành cho script lẻ.',
           ),
         }),
 
@@ -621,8 +621,8 @@ export default {
               'Con số đó là số khối mà danh sách chiếm, nên nó chỉ tăng khi thư mục cần thêm một khối 4 KB — file là các mục nhỏ và ba thư mục con vừa hay làm nó vượt ranh giới',
             ),
             B(
-              'It counts names pointing at this directory\'s inode: its own entry in the parent, its own <code>.</code>, and one <code>..</code> from each subdirectory — so it is 2 plus the number of subdirectories, and plain files contribute nothing',
-              'Nó đếm số cái tên trỏ vào inode của thư mục này: mục của chính nó trong thư mục cha, dấu <code>.</code> của chính nó, và một dấu <code>..</code> từ mỗi thư mục con — nên nó bằng 2 cộng số thư mục con, còn file thường không đóng góp gì',
+              'On ext4/XFS, it counts links to this inode: its entry in the parent, its own <code>.</code>, and one <code>..</code> per subdirectory (2 + subdirs), while plain files add nothing',
+              'Trên ext4/XFS, nó đếm liên kết tới inode này: mục ở thư mục cha, dấu <code>.</code>, và mỗi thư mục con một <code>..</code> (2 + số thư mục con), nên file thường không cộng thêm',
             ),
             B(
               'It is the number of entries the directory can hold before it must be rehashed; an empty directory starts at 2 and each subdirectory reserves one more slot, while files reuse existing slots',
@@ -635,8 +635,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Measured. Lesson 1.4 states the rule — for a directory the link count is 2 + the number of subdirectories — and this run shows both ends of it: an empty directory is 2, and adding three subdirectories makes it 5. The reason is the inode model from lesson 2.4: a name is a link, and each subdirectory\'s <code>..</code> is a real link back to its parent. It is a genuinely useful reading: <code>ls -ld</code> tells you how many subdirectories are inside without listing anything, which matters on a directory holding a hundred thousand files.',
-            'Đã đo. Bài 1.4 nêu quy tắc — với thư mục thì số liên kết bằng 2 cộng số thư mục con — và lần chạy này cho thấy cả hai đầu của nó: thư mục rỗng là 2, thêm ba thư mục con thành 5. Lý do nằm ở mô hình inode của bài 2.4: một cái tên là một liên kết, và dấu <code>..</code> trong mỗi thư mục con là một liên kết thật trỏ ngược về cha. Đây là cách đọc thật sự hữu ích: <code>ls -ld</code> cho biết bên trong có bao nhiêu thư mục con mà không cần liệt kê gì, điều đáng giá với một thư mục chứa trăm nghìn file.',
+            'Measured. Lesson 1.4 states the rule for traditional Linux filesystems such as ext4 and XFS — a directory\'s link count is 2 + the number of subdirectories — and this run shows both ends of it: an empty directory is 2, and adding three subdirectories makes it 5. The reason is the inode model from lesson 2.4: a name is a link, and each subdirectory\'s <code>..</code> is a real link back to its parent. Note that not every filesystem tracks subdirectory link counts this way (Btrfs always reports 1 for directories, and ext4 switches to 1 past 65,000 subdirectories). Where supported, <code>ls -ld</code> tells you how many subdirectories are inside without listing anything, which matters on a directory holding a hundred thousand files.',
+            'Đã đo. Bài 1.4 nêu quy tắc trên các hệ thống file Linux truyền thống như ext4 hay XFS — số liên kết của thư mục bằng 2 cộng số thư mục con — và lần chạy này cho thấy cả hai đầu: thư mục rỗng là 2, thêm ba thư mục con thành 5. Lý do nằm ở mô hình inode của bài 2.4: một cái tên là một liên kết, và dấu <code>..</code> trong mỗi thư mục con là một liên kết thật trỏ ngược về cha. Lưu ý không phải hệ thống file nào cũng đếm kiểu này (Btrfs luôn báo 1 cho thư mục, còn ext4 chuyển sang 1 khi vượt quá 65.000 thư mục con). Ở nơi được hỗ trợ, <code>ls -ld</code> cho biết bên trong có bao nhiêu thư mục con mà không cần liệt kê gì, điều đáng giá với một thư mục chứa trăm nghìn file.',
           ),
         }),
 
@@ -781,14 +781,14 @@ export default {
               '$ shopt -u globskipdots\n' +
               '$ echo .*\n' +
               '. .. .env .gitignore',
-            ) + 'Older material — including this course — shows the second result as the default. What changed?',
+            ) + 'Older material shows the second result as the default. What changed?',
             'Chạy thật trên BASH 5.2.15, trong thư mục chứa <code>app.js</code>, <code>.env</code> và <code>.gitignore</code>:' + code(
               '$ echo .*\n' +
               '.env .gitignore\n' +
               '$ shopt -u globskipdots\n' +
               '$ echo .*\n' +
               '. .. .env .gitignore',
-            ) + 'Tài liệu cũ — kể cả giáo trình khoá này — hiện kết quả thứ hai như là mặc định. Điều gì đã thay đổi?',
+            ) + 'Tài liệu cũ hiện kết quả thứ hai như là mặc định. Điều gì đã thay đổi?',
           ),
           options: [
             B(
@@ -796,8 +796,8 @@ export default {
               'Bash không thay đổi gì; <code>shopt -u</code> chỉ tắt bộ nhớ đệm thư mục nên lần chạy thứ hai dựng lại danh sách mục từ bảng inode gốc và nhặt được hai cái tên mà nó đã cất vào đệm',
             ),
             B(
-              'bash 5.2 added the shell option <code>globskipdots</code>, on by default, which makes <code>*</code> and <code>.*</code> never match <code>.</code> or <code>..</code>. Turning it off restores the pre-5.2 behaviour the course describes',
-              'bash 5.2 thêm tuỳ chọn shell <code>globskipdots</code>, MẶC ĐỊNH BẬT, khiến <code>*</code> và <code>.*</code> không bao giờ khớp <code>.</code> hay <code>..</code>. Tắt nó đi thì hành vi trước 5.2 mà giáo trình mô tả quay lại',
+              'bash 5.2 added the shell option <code>globskipdots</code>, on by default, which makes <code>*</code> and <code>.*</code> never match <code>.</code> or <code>..</code>. Turning it off restores the older pre-5.2 behavior',
+              'bash 5.2 thêm tuỳ chọn shell <code>globskipdots</code>, MẶC ĐỊNH BẬT, khiến <code>*</code> và <code>.*</code> không bao giờ khớp <code>.</code> hay <code>..</code>. Tắt nó đi thì hành vi cũ trước bản 5.2 quay lại',
             ),
             B(
               'The filesystem changed: modern ext4 no longer stores real <code>.</code> and <code>..</code> entries, synthesising them only when a program calls <code>readdir</code> with the legacy flag that <code>shopt -u</code> sets',
@@ -991,8 +991,8 @@ export default {
               'Mã thoát 127 là cách bash báo rằng nó vừa cắt trắng một file mà nó không giao được cho chương trình nào; mọi mã khác 0 ở giai đoạn tra cứu đều cuộn phép chuyển hướng về một file rỗng',
             ),
             B(
-              'The shell sets up every redirection <em>before</em> it looks for the program, and <code>&gt;</code> truncates the target to zero bytes at that moment. The failure of the lookup afterwards changes nothing that has already happened',
-              'Shell dựng mọi phép chuyển hướng TRƯỚC khi nó đi tìm chương trình, và <code>&gt;</code> cắt file đích về 0 byte ngay lúc đó. Việc tra cứu thất bại sau đó không thay đổi được điều đã xảy ra rồi',
+              'The shell sets up every redirection <em>before</em> running the program (or reporting it missing), and <code>&gt;</code> truncates the target to zero bytes right then. Failing afterwards cannot undo what already happened',
+              'Shell dựng mọi phép chuyển hướng TRƯỚC khi chạy chương trình (hoặc báo không tìm thấy), và <code>&gt;</code> cắt file đích về 0 byte ngay lúc đó. Lỗi xảy ra sau đó không hoàn tác được điều đã diễn ra',
             ),
             B(
               'The error message itself was written to the file: <code>&gt;</code> captures stderr as well as stdout when the command cannot be found, and the message happened to be shorter than the original content',
@@ -1005,8 +1005,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Measured. The ordering is the whole lesson (3.1): redirections are the shell\'s work and they happen first. The same ordering explains the classic <code>sort names.txt &gt; names.txt</code>, which was also measured here and left the file at 0 lines — the shell empties the file, then <code>sort</code> reads an empty file and writes nothing. Use <code>sort -o names.txt names.txt</code>, or write to a temporary file and <code>mv</code> it into place. <code>set -o noclobber</code> makes <code>&gt;</code> refuse an existing target, which is a reasonable seatbelt to keep on.',
-            'Đã đo. Thứ tự chính là toàn bộ bài học (3.1): chuyển hướng là việc của shell và nó xảy ra trước. Cùng thứ tự đó giải thích ca kinh điển <code>sort names.txt &gt; names.txt</code>, cũng đã đo ở đây và để lại file 0 dòng — shell làm rỗng file, rồi <code>sort</code> đọc một file rỗng và chẳng ghi ra gì. Hãy dùng <code>sort -o names.txt names.txt</code>, hoặc ghi ra file tạm rồi <code>mv</code> đè vào. <code>set -o noclobber</code> làm <code>&gt;</code> từ chối một file đích đã có, một cái dây an toàn đáng để bật.',
+            'Measured. The ordering is the whole lesson (3.1): redirections are the shell\'s work, and bash applies them before executing the program (or reporting that it was not found, even if it already checked <code>PATH</code>). The same ordering explains the classic <code>sort names.txt &gt; names.txt</code>, which was also measured here and left the file at 0 lines — the shell empties the file, then <code>sort</code> reads an empty file and writes nothing. Use <code>sort -o names.txt names.txt</code>, or write to a temporary file and <code>mv</code> it into place. <code>set -o noclobber</code> makes <code>&gt;</code> refuse an existing target, which is a reasonable seatbelt to keep on.',
+            'Đã đo. Thứ tự chính là toàn bộ bài học (3.1): chuyển hướng là việc của shell, và bash thực hiện nó trước khi chạy chương trình (hoặc báo không tìm thấy lệnh, dù trước đó đã tra <code>PATH</code>). Cùng thứ tự đó giải thích ca kinh điển <code>sort names.txt &gt; names.txt</code>, cũng đã đo ở đây và để lại file 0 dòng — shell làm rỗng file, rồi <code>sort</code> đọc một file rỗng và chẳng ghi ra gì. Hãy dùng <code>sort -o names.txt names.txt</code>, hoặc ghi ra file tạm rồi <code>mv</code> đè vào. <code>set -o noclobber</code> làm <code>&gt;</code> từ chối một file đích đã có, một cái dây an toàn đáng để bật.',
           ),
         }),
 
@@ -1249,13 +1249,13 @@ export default {
               'a=x1y\n' +
               '$ echo "a=1" | sed "s/1/x\\&y/"\n' +
               'a=x&y',
-            ) + 'What is the rule, and why does the lesson call it a trap rather than a syntax error?',
+            ) + 'What is the rule, and why is this a trap rather than a syntax error?',
             'Chạy thật trên GNU sed 4.9:' + code(
               '$ echo "a=1" | sed "s/1/x&y/"\n' +
               'a=x1y\n' +
               '$ echo "a=1" | sed "s/1/x\\&y/"\n' +
               'a=x&y',
-            ) + 'Quy tắc ở đây là gì, và vì sao bài học gọi nó là một cái BẪY chứ không phải một lỗi cú pháp?',
+            ) + 'Quy tắc ở đây là gì, và vì sao đây là một cái BẪY chứ không phải một lỗi cú pháp?',
           ),
           options: [
             B(
@@ -1271,8 +1271,8 @@ export default {
               '<code>&amp;</code> chỉ đặc biệt khi cái mẫu có nhóm bắt giữ; ở đây không có nhóm nào, nên kết quả đầu là một điểm lạ của GNU sed mà BSD sed không tái hiện',
             ),
             B(
-              'In the replacement text <code>&amp;</code> stands for the <em>whole match</em>, so it inserted <code>1</code>. It is a trap because a replacement containing a literal ampersand — a URL query string, an HTML entity — produces plausible-looking wrong output instead of an error',
-              'Trong phần thay thế, <code>&amp;</code> đại diện cho TOÀN BỘ chỗ khớp, nên nó chèn vào chữ <code>1</code>. Đó là cái bẫy vì một chuỗi thay thế có chứa dấu và nguyên văn — chuỗi truy vấn URL, một thực thể HTML — sẽ cho ra kết quả sai mà nhìn vẫn hợp lý, thay vì báo lỗi',
+              'In the replacement, <code>&amp;</code> stands for the <em>whole match</em>, so it inserted <code>1</code>. A URL or HTML string with a literal <code>&amp;</code> therefore gives wrong output instead of an error',
+              'Trong phần thay thế, <code>&amp;</code> đại diện cho TOÀN BỘ chỗ khớp nên nó chèn <code>1</code>. Một URL hay chuỗi HTML chứa <code>&amp;</code> nguyên văn vì thế cho kết quả sai chứ không báo lỗi',
             ),
           ],
           correct: 3,
@@ -1325,7 +1325,8 @@ export default {
         // ── Chương 4 — Quyền, người dùng & sudo ─────────────────────────
         mcq({
           prompt: B(
-            'Real run on Linux as the unprivileged user <code>alice</code>. The file itself is world-readable:' + code(
+            'Real run on Linux. Inspecting the path as <code>root</code> shows the file itself is world-readable, yet the unprivileged user <code>alice</code> cannot open it:' + code(
+              '# as root\n' +
               '$ namei -l /srv/app/config/db.yml\n' +
               'f: /srv/app/config/db.yml\n' +
               'drwxr-xr-x root root /\n' +
@@ -1334,10 +1335,12 @@ export default {
               'drwxr-x--- root root config\n' +
               '-rw-r--r-- root root db.yml\n' +
               '\n' +
+              '# as alice\n' +
               '$ cat /srv/app/config/db.yml\n' +
               'cat: /srv/app/config/db.yml: Permission denied',
             ) + 'What is blocking her, and what would fix it?',
-            'Chạy thật trên Linux bằng người dùng thường <code>alice</code>. Bản thân cái file thì cả thế giới đọc được:' + code(
+            'Chạy thật trên Linux. Kiểm tra đường dẫn bằng <code>root</code> cho thấy bản thân file cả thế giới đọc được, nhưng người dùng thường <code>alice</code> lại không mở được:' + code(
+              '# bằng root\n' +
               '$ namei -l /srv/app/config/db.yml\n' +
               'f: /srv/app/config/db.yml\n' +
               'drwxr-xr-x root root /\n' +
@@ -1346,6 +1349,7 @@ export default {
               'drwxr-x--- root root config\n' +
               '-rw-r--r-- root root db.yml\n' +
               '\n' +
+              '# bằng alice\n' +
               '$ cat /srv/app/config/db.yml\n' +
               'cat: /srv/app/config/db.yml: Permission denied',
             ) + 'Cái gì đang chặn cô ấy, và sửa thế nào cho đúng?',
@@ -1356,8 +1360,8 @@ export default {
               'File thuộc về <code>root</code>, và file do root sở hữu thì chỉ root đọc được bất kể các bit chế độ của nó; cách sửa là <code>sudo chown alice db.yml</code>',
             ),
             B(
-              'The directory <code>config</code> is <code>drwxr-x---</code>, so "other" has no <code>x</code> and alice cannot traverse it. Every component of a path needs <code>x</code>, and the walk stops there — so <code>chmod</code> on <code>db.yml</code> would change nothing. Grant traversal on that one directory, or use a group',
-              'Thư mục <code>config</code> mang quyền <code>drwxr-x---</code> nên lớp "other" không có <code>x</code> và alice không đi xuyên qua được. Mọi thành phần của một đường dẫn đều cần <code>x</code>, và cuộc đi dừng ngay ở đó — nên <code>chmod</code> lên <code>db.yml</code> sẽ chẳng thay đổi gì. Hãy cấp quyền đi xuyên cho đúng thư mục đó, hoặc dùng một nhóm',
+              '<code>config</code> is <code>drwxr-x---</code>, so "other" lacks <code>x</code> and cannot traverse it; every directory on the path needs <code>x</code>. Fix by granting <code>x</code> on <code>config</code> or using a shared group',
+              'Thư mục <code>config</code> mang <code>drwxr-x---</code> nên "other" thiếu <code>x</code> để đi xuyên qua; mọi thư mục trên đường dẫn đều cần <code>x</code>. Hãy cấp <code>x</code> cho <code>config</code> hoặc dùng nhóm chung',
             ),
             B(
               'The file lacks the <code>x</code> bit, and <code>cat</code> needs execute permission to open a file for reading on a filesystem mounted without <code>relatime</code>; <code>chmod +x db.yml</code> is the fix',
@@ -1370,8 +1374,8 @@ export default {
           ],
           correct: 1,
           explanation: EX(
-            'Measured with a real unprivileged account — <code>ls -l</code> on the same path also failed, with exit status 2. This is the single most important idea in chapter 4: <code>x</code> on a directory means "you may pass through", and the kernel checks it on <em>every</em> component before the file\'s own mode is ever consulted. That is why a world-readable file can be unreadable, and why people conclude permissions are broken and reach for <code>chmod -R 777</code>. <code>namei -l</code> ends the argument by printing the mode of each component, so the failing one is visible rather than inferred. The correct repair is one directory: <code>chmod o+x /srv/app/config</code>, or better, a group both sides belong to.',
-            'Đo bằng một tài khoản thường thật — <code>ls -l</code> trên cùng đường dẫn cũng hỏng, mã thoát 2. Đây là ý quan trọng nhất của chương 4: <code>x</code> trên thư mục nghĩa là "được phép đi xuyên qua", và kernel kiểm tra nó ở TỪNG thành phần trước khi ngó tới chế độ của chính cái file. Vì thế một file cả thế giới đọc được vẫn có thể không đọc nổi, và vì thế người ta kết luận là quyền hỏng rồi vớ lấy <code>chmod -R 777</code>. <code>namei -l</code> chấm dứt tranh cãi bằng cách in chế độ của từng thành phần, nên chỗ hỏng hiện ra chứ không phải đoán. Cách chữa đúng chỉ đụng một thư mục: <code>chmod o+x /srv/app/config</code>, hoặc tốt hơn là một nhóm mà cả hai bên cùng thuộc về.',
+            'Measured with a real unprivileged account — <code>ls -l</code> on the same path also failed, with exit status 2. This is the single most important idea in chapter 4: <code>x</code> on a directory means "you may pass through", and the kernel checks it on <em>every</em> component before the file\'s own mode is ever consulted. That is why a world-readable file can be unreadable, and why people conclude permissions are broken and reach for <code>chmod -R 777</code>. Running <code>namei -l</code> as root (or with <code>sudo</code>) prints the mode of every component including <code>db.yml</code>, while running it as <code>alice</code> would stop at <code>config</code> with Permission denied — either way, the failing directory is immediately visible. The correct repair is one directory: <code>chmod o+x /srv/app/config</code>, or better, a group both sides belong to.',
+            'Đo bằng một tài khoản thường thật — <code>ls -l</code> trên cùng đường dẫn cũng hỏng, mã thoát 2. Đây là ý quan trọng nhất của chương 4: <code>x</code> trên thư mục nghĩa là "được phép đi xuyên qua", và kernel kiểm tra nó ở TỪNG thành phần trước khi ngó tới chế độ của chính cái file. Vì thế một file cả thế giới đọc được vẫn có thể không đọc nổi, và vì thế người ta kết luận là quyền hỏng rồi vớ lấy <code>chmod -R 777</code>. Chạy <code>namei -l</code> bằng root (hoặc với <code>sudo</code>) in ra chế độ của từng thành phần kể cả <code>db.yml</code>, còn chạy bằng <code>alice</code> sẽ dừng ngay sau <code>config</code> với lỗi Permission denied — kiểu nào thì thư mục gây chặn cũng lộ ra ngay. Cách chữa đúng chỉ đụng một thư mục: <code>chmod o+x /srv/app/config</code>, hoặc tốt hơn là một nhóm mà cả hai bên cùng thuộc về.',
           ),
         }),
 
@@ -1468,20 +1472,20 @@ export default {
               'Vì chỉ đổi được sở hữu khi file còn rỗng và chưa ai mở; một file 0 byte vừa tạo vẫn đang bị chính shell tạo ra nó giữ mở, và điều đó chặn cả hai lời gọi',
             ),
             B(
-              '<code>chown</code> always requires root — deliberately, because on a system with disk quotas being able to hand a file to someone else would let you dump your storage onto their account. <code>chgrp</code> is allowed without root, but only to a group you belong to',
-              '<code>chown</code> luôn đòi quyền root — một cách CỐ Ý, vì trên hệ thống có hạn ngạch đĩa, việc đẩy được file sang người khác đồng nghĩa với việc trút dung lượng của mình vào tài khoản họ. <code>chgrp</code> thì không cần root, nhưng chỉ được đổi sang nhóm mà bạn là thành viên',
+              'Changing a file\'s owner to someone else requires root, so you cannot dump storage onto another user\'s disk quota. Changing the group works without root only for a group you belong to',
+              'Đổi chủ sở hữu file sang người khác đòi quyền root, để bạn không thể trút dung lượng vào hạn ngạch đĩa của họ. Đổi nhóm không cần root, nhưng chỉ sang nhóm mà bạn là thành viên',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'Measured as <code>alice</code> in a world-writable directory, so nothing else could be blocking her. Lesson 4.2 gives both halves of the rule and the quota reasoning behind the first. The second half is the practically useful one: <code>chgrp devs f</code> would have worked if alice were in <code>devs</code>, which is why the shared-directory recipe is built on group membership rather than on ownership transfers. Note also that "Operation not permitted" here is <code>EPERM</code>, not <code>EACCES</code> — the same wording appears for the immutable attribute and inside containers missing a capability, which is why lesson 4.5 lists it separately from "Permission denied".',
-            'Đo bằng tài khoản <code>alice</code> trong một thư mục cả thế giới ghi được, nên không có thứ gì khác chặn cô ấy. Bài 4.2 nêu cả hai nửa của quy tắc và lý lẽ hạn ngạch đằng sau nửa đầu. Nửa sau mới là phần dùng được: <code>chgrp devs f</code> sẽ chạy được nếu alice ở trong <code>devs</code>, và đó là lý do công thức thư mục dùng chung dựng trên tư cách thành viên nhóm chứ không dựng trên việc chuyển quyền sở hữu. Cũng lưu ý "Operation not permitted" ở đây là <code>EPERM</code> chứ không phải <code>EACCES</code> — đúng câu chữ đó cũng xuất hiện với thuộc tính immutable và bên trong container thiếu capability, nên bài 4.5 mới liệt kê nó tách khỏi "Permission denied".',
+            'Measured as <code>alice</code> in a world-writable directory, so nothing else could be blocking her. Lesson 4.2 gives both halves of the rule and the quota reasoning behind the first: transferring ownership to another user requires root (<code>CAP_CHOWN</code>), though an owner can still use <code>chown :group</code> or <code>chgrp</code> to switch to a group they belong to. That second half is the practically useful one: <code>chgrp devs f</code> (or <code>chown :devs f</code>) would have worked if alice were in <code>devs</code>, which is why the shared-directory recipe is built on group membership rather than on ownership transfers. Note also that "Operation not permitted" here is <code>EPERM</code>, not <code>EACCES</code> — the same wording appears for the immutable attribute and inside containers missing a capability, which is why lesson 4.5 lists it separately from "Permission denied".',
+            'Đo bằng tài khoản <code>alice</code> trong một thư mục cả thế giới ghi được, nên không có thứ gì khác chặn cô ấy. Bài 4.2 nêu cả hai nửa của quy tắc và lý lẽ hạn ngạch đằng sau nửa đầu: chuyển quyền sở hữu sang người khác đòi quyền root (<code>CAP_CHOWN</code>), còn chủ file vẫn dùng được <code>chown :nhóm</code> hoặc <code>chgrp</code> để đổi sang nhóm mà mình là thành viên. Nửa sau mới là phần dùng được: <code>chgrp devs f</code> (hoặc <code>chown :devs f</code>) sẽ chạy được nếu alice ở trong <code>devs</code>, và đó là lý do công thức thư mục dùng chung dựng trên tư cách thành viên nhóm chứ không dựng trên việc chuyển quyền sở hữu. Cũng lưu ý "Operation not permitted" ở đây là <code>EPERM</code> chứ không phải <code>EACCES</code> — đúng câu chữ đó cũng xuất hiện với thuộc tính immutable và bên trong container thiếu capability, nên bài 4.5 mới liệt kê nó tách khỏi "Permission denied".',
           ),
         }),
 
         mcq({
           prompt: B(
-            'Real run. Two directories, same group <code>devs</code>, differing only in the leading digit. <code>alice</code> (primary group <code>alice</code>) creates one file in each, with the default <code>umask 022</code>:' + code(
+            'Real run. Two directories, same group <code>devs</code>, differing only in the leading digit. <code>alice</code> (primary group <code>alice</code>, a member of <code>devs</code>) creates one file in each, with the default <code>umask 022</code>:' + code(
               '$ ls -ld plain shared\n' +
               'drwxrwxr-x 2 root devs 4096 plain      <- chmod 775\n' +
               'drwxrwsr-x 2 root devs 4096 shared     <- chmod 2775\n' +
@@ -1490,7 +1494,7 @@ export default {
               '-rw-r--r-- 1 alice alice 0 plain/a.txt\n' +
               '-rw-r--r-- 1 alice devs  0 shared/a.txt',
             ) + 'The group is now right in <code>shared</code>. Is that enough for a team to edit each other\'s files?',
-            'Chạy thật. Hai thư mục, cùng nhóm <code>devs</code>, chỉ khác nhau ở chữ số đứng đầu. <code>alice</code> (nhóm chính là <code>alice</code>) tạo một file trong mỗi thư mục, với <code>umask 022</code> mặc định:' + code(
+            'Chạy thật. Hai thư mục, cùng nhóm <code>devs</code>, chỉ khác nhau ở chữ số đứng đầu. <code>alice</code> (nhóm chính là <code>alice</code>, thuộc nhóm <code>devs</code>) tạo một file trong mỗi thư mục, với <code>umask 022</code> mặc định:' + code(
               '$ ls -ld plain shared\n' +
               'drwxrwxr-x 2 root devs 4096 plain      <- chmod 775\n' +
               'drwxrwsr-x 2 root devs 4096 shared     <- chmod 2775\n' +
@@ -1502,8 +1506,8 @@ export default {
           ),
           options: [
             B(
-              'No. setgid fixed the <em>group</em>, but the new file is still <code>rw-r--r--</code>: <code>umask 022</code> strips group write before setgid ever applies. The complete recipe is chgrp + chmod 2775 + <code>umask 002</code>',
-              'Chưa. setgid đã sửa đúng cái NHÓM, nhưng file mới vẫn là <code>rw-r--r--</code>: <code>umask 022</code> bóc mất quyền ghi của nhóm trước khi setgid kịp áp dụng. Công thức đầy đủ là chgrp + chmod 2775 + <code>umask 002</code>',
+              'No. setgid only sets the new file\'s <em>group</em>; <code>umask 022</code> independently clears group write, leaving <code>rw-r--r--</code>. The complete recipe is chgrp + chmod 2775 + <code>umask 002</code>',
+              'Chưa. setgid chỉ quyết định NHÓM của file mới; <code>umask 022</code> độc lập bóc mất quyền ghi của nhóm, để lại <code>rw-r--r--</code>. Công thức đầy đủ là chgrp + chmod 2775 + <code>umask 002</code>',
             ),
             B(
               'Yes. Once the group is inherited, the directory\'s own <code>rwxrwsr-x</code> mode is what governs writes to the files inside it, so any member of <code>devs</code> can already edit <code>shared/a.txt</code>',

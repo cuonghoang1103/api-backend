@@ -97,8 +97,8 @@ export default {
               'Bước <code>COPY</code> đã bị lượt dựng trước bỏ qua rồi, và một bước đã CACHED một lần thì cứ CACHED cho tới khi chính file Dockerfile bị sửa trên đĩa',
             ),
             B(
-              'A COPY step is keyed on the CONTENTS of the files it copies (plus their path and mode), and <code>touch</code> changes only the modification time — BuildKit ignores mtime, unlike the old builder',
-              'Một bước COPY lấy khoá theo NỘI DUNG những file nó chép (cộng đường dẫn và quyền), còn <code>touch</code> chỉ đổi mốc thời gian sửa đổi — BuildKit bỏ qua mtime, khác với trình dựng cũ',
+              'A COPY step is keyed on the CONTENTS of the files it copies (plus their path and mode), and <code>touch</code> changes only the modification time, which Docker ignores in the checksum',
+              'Một bước COPY lấy khoá theo NỘI DUNG các file nó chép (cộng đường dẫn và quyền), còn <code>touch</code> chỉ đổi mốc thời gian sửa đổi mà Docker bỏ qua khi tính tổng kiểm',
             ),
             B(
               'The file lives under <code>src/</code>, and BuildKit hashes a directory once when it first appears in the context rather than re-hashing it on every build',
@@ -107,8 +107,8 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'There are two key rules and this is the second: RUN is keyed on the command STRING, COPY and ADD on the file CONTENTS. Knowing that <code>touch</code> is free matters more than it sounds, because generated files, formatters and editors rewrite timestamps constantly — under the old builder that was enough to throw away a dependency install.',
-            'Có hai quy tắc khoá cache và đây là quy tắc thứ hai: RUN lấy khoá theo CHUỖI câu lệnh, còn COPY và ADD lấy theo NỘI DUNG file. Biết rằng <code>touch</code> không tốn gì quan trọng hơn nghe tưởng, vì file sinh tự động, trình định dạng và trình soạn thảo viết lại mốc thời gian liên tục — với trình dựng cũ chừng đó là đủ để vứt cả một lượt cài thư viện.',
+            'There are two key rules and this is the second: RUN is keyed on the command STRING, COPY and ADD on the file CONTENTS (plus path and mode, not timestamps). Knowing that <code>touch</code> is free matters more than it sounds, because generated files, formatters, editors, and <code>git checkout</code> rewrite modification times constantly without changing a single byte.',
+            'Có hai quy tắc khoá cache và đây là quy tắc thứ hai: RUN lấy khoá theo CHUỖI câu lệnh, còn COPY và ADD lấy theo NỘI DUNG file (cộng đường dẫn và quyền, không tính mốc thời gian). Biết rằng <code>touch</code> không làm trượt cache quan trọng hơn tưởng tượng, vì file sinh tự động, trình định dạng, trình soạn thảo và <code>git checkout</code> đổi mốc thời gian liên tục mà không sửa byte nào.',
           ),
         }),
 
@@ -187,8 +187,8 @@ export default {
           ),
           options: [
             B(
-              'An ARG value is an input to the cache key, so changing it invalidates from its declaration downward — which is why <code>--build-arg BUILD_DATE=$(date)</code> near the top of a Dockerfile disables the cache for the whole file',
-              'Giá trị của một ARG là đầu vào của khoá cache, nên đổi nó làm mất hiệu lực từ dòng khai báo trở xuống — và đó là lý do <code>--build-arg BUILD_DATE=$(date)</code> đặt gần đầu Dockerfile tắt luôn cache của cả file',
+              'Changing an ARG misses the cache from its first use downward — and every later <code>RUN</code> implicitly uses it — so a new <code>BUILD_DATE</code> near the top invalidates the steps below',
+              'Đổi giá trị một ARG làm trượt cache từ lần dùng đầu tiên trở xuống — và mọi lệnh <code>RUN</code> sau đó đều ngầm dùng nó — nên đổi <code>BUILD_DATE</code> ở gần đầu file làm mất hiệu lực các bước bên dưới',
             ),
             B(
               'Passing any <code>--build-arg</code> at all switches BuildKit into a no-cache mode for the whole build, whatever the value is and wherever the ARG is declared',
@@ -205,15 +205,15 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Only <code>FROM</code> survived, because it sits above the ARG. This is a surprisingly common accident: a pipeline that stamps a build date or a commit SHA as a build arg at the top of the file, and then wonders why CI never gets a cache hit. If you need such a value, declare the ARG as late as possible — below the expensive steps — or bake it in as a LABEL at the very end.',
-            'Chỉ có <code>FROM</code> sống sót, vì nó nằm phía trên dòng ARG. Đây là một tai nạn phổ biến đến bất ngờ: một quy trình đóng dấu ngày dựng hay mã commit vào một build arg ở đầu file, rồi thắc mắc vì sao CI chẳng bao giờ trúng cache. Nếu bạn cần một giá trị như thế, hãy khai ARG càng muộn càng tốt — dưới các bước tốn kém — hoặc nướng nó vào một LABEL ở tận cuối.',
+            'A changed <code>ARG</code> does not invalidate the cache at its declaration line; it triggers a miss at its first use (and every subsequent <code>RUN</code> implicitly gets all in-scope <code>ARG</code>s in its environment). Here <code>RUN</code> sits right below <code>ARG</code>, so only <code>FROM</code> survived. This is a common CI trap: stamping a build date or commit SHA at the top of the file wipes out the cache on every run. Declare such an <code>ARG</code> as late as possible — below the expensive steps — or bake it into a <code>LABEL</code> at the end.',
+            'Đổi một <code>ARG</code> không làm trượt cache ngay tại dòng khai báo mà ở lần dùng đầu tiên (và mọi lệnh <code>RUN</code> phía sau đều ngầm nhận các <code>ARG</code> đang có hiệu lực trong môi trường của nó). Ở đây <code>RUN</code> nằm ngay dưới <code>ARG</code>, nên chỉ <code>FROM</code> sống sót. Đây là cái bẫy CI hay gặp: đóng dấu ngày dựng hay mã commit ở đầu file khiến mọi lượt dựng đều trượt cache. Hãy khai những <code>ARG</code> như vậy càng muộn càng tốt — dưới các bước tốn kém — hoặc đưa vào một <code>LABEL</code> ở cuối.',
           ),
         }),
 
         // q4 · đáp án 1
         mcq({
           prompt: B(
-            'Real build failure, then the fix, both measured. What is the one-word difference?' + code(
+            'Real build failure, then the fix, both measured. What made the difference?' + code(
               'FROM alpine:3.20\n' +
               'RUN adduser -D -u 1000 app\n' +
               'USER app\n' +
@@ -244,8 +244,8 @@ export default {
               'Cache mount chỉ dùng được bởi root; <code>uid=1000</code> bảo BuildKit chạy riêng chỉ thị đó bằng root rồi hạ lại về <code>app</code> sau đó',
             ),
             B(
-              'A cache mount is created owned by root by default, so a step running under <code>USER app</code> cannot write into it — <code>uid=</code>/<code>gid=</code> set the ownership of the mounted directory, and this is the most common reason a cache mount appears to do nothing',
-              'Cache mount mặc định được tạo với chủ sở hữu là root, nên một bước chạy dưới <code>USER app</code> không ghi vào đó được — <code>uid=</code>/<code>gid=</code> đặt quyền sở hữu cho thư mục được gắn, và đây là lý do phổ biến nhất khiến một cache mount trông như chẳng làm gì',
+              'A cache mount defaults to root ownership, so <code>USER app</code> cannot write to it — <code>uid=</code>/<code>gid=</code> set the mounted directory\'s ownership, fixing a common cause of silent cache misses',
+              'Cache mount mặc định thuộc quyền sở hữu của root, nên <code>USER app</code> không ghi vào được — <code>uid=</code>/<code>gid=</code> đặt quyền sở hữu cho thư mục gắn, tránh lỗi cache mount bị bỏ qua âm thầm',
             ),
             B(
               'The <code>USER</code> instruction must always come after every <code>RUN --mount</code> in a Dockerfile, and <code>uid=1000</code> is a compatibility shim for files that break that ordering rule',
@@ -283,8 +283,8 @@ export default {
               'Git clone nhánh mặc định, và nhánh đó bị ghim vào thứ mà HEAD ở phía xa trỏ tới lúc kho được máy này đọc lần đầu',
             ),
             B(
-              'A RUN step is keyed on the command STRING and nothing else — BuildKit has no idea what the command does, so the key is identical every day and the cached result is reused forever',
-              'Một bước RUN lấy khoá theo CHUỖI câu lệnh và chỉ thế thôi — BuildKit không hề biết câu lệnh đó làm gì, nên khoá mỗi ngày đều y hệt và kết quả đã đệm được dùng lại mãi mãi',
+              'Given the same parent layer and env, a RUN step is keyed on its command STRING — BuildKit never checks the remote repo, so the key stays identical and the cached layer is reused',
+              'Khi tầng cha và môi trường không đổi, một bước RUN lấy khoá theo CHUỖI câu lệnh — BuildKit không kiểm tra kho ở xa, nên khoá giữ nguyên và tầng đã đệm được dùng lại mãi',
             ),
             B(
               'The clone writes into <code>/opt</code>, which is outside the build context, and BuildKit does not track changes to paths that no COPY instruction mentions',
@@ -340,8 +340,8 @@ export default {
               'Một báo cáo về kích thước các tầng của lượt dựng trước, hữu ích để phát hiện một chỉ thị thêm vào ảnh nhiều byte hơn tác giả định',
             ),
             B(
-              'BuildKit\'s linter: it parses the Dockerfile without executing anything and reports legacy syntax, undefined variables, COPY sources excluded by <code>.dockerignore</code> and stage names that do not exist — it costs nothing and belongs in CI as its own step',
-              'Bộ soi lỗi của BuildKit: nó phân tích Dockerfile mà không chạy gì và báo cú pháp cũ, biến chưa khai, nguồn COPY bị <code>.dockerignore</code> loại ra và tên stage không tồn tại — nó chẳng tốn gì và nên là một bước riêng trong CI',
+              'BuildKit\'s linter: it checks the Dockerfile without running steps, flagging legacy syntax, undefined vars, ignored COPY files, or duplicate stages — ideal in CI',
+              'Bộ soi lỗi của BuildKit: kiểm Dockerfile không cần chạy, báo cú pháp cũ, biến chưa khai, file COPY bị loại hay stage trùng tên — rất hợp cho CI',
             ),
           ],
           correct: 3,
@@ -354,7 +354,7 @@ export default {
         // q7 · đáp án 0
         mcq({
           prompt: B(
-            'Measured three times on this machine: 4s, 4s, 3s. Two stages that each sleep three seconds, and the whole build finishes in under four. What is happening?' + code(
+            'Measured three times on this machine: 4s, 4s, 3s. Two stages each sleep three seconds, yet the whole build finishes in about four seconds instead of six+. What is happening?' + code(
               'FROM alpine:3.20 AS one\n' +
               'RUN sleep 3 && echo one > /o\n' +
               '\n' +
@@ -365,7 +365,7 @@ export default {
               'COPY --from=one /o /o\n' +
               'COPY --from=two /t /t',
             ),
-            'Đo ba lượt trên máy này: 4s, 4s, 3s. Hai stage mỗi cái ngủ ba giây, mà cả lượt dựng xong dưới bốn giây. Chuyện gì đang xảy ra?' + code(
+            'Đo ba lượt trên máy này: 4s, 4s, 3s. Hai stage mỗi cái ngủ ba giây, mà cả lượt dựng chỉ mất khoảng bốn giây thay vì hơn sáu giây. Chuyện gì đang xảy ra?' + code(
               'FROM alpine:3.20 AS one\n' +
               'RUN sleep 3 && echo one > /o\n' +
               '\n' +
@@ -379,8 +379,8 @@ export default {
           ),
           options: [
             B(
-              'BuildKit builds a graph rather than a list, so stages that do not depend on each other run CONCURRENTLY with no configuration — which is why a well-structured multi-stage Dockerfile is often faster than the single-stage one it replaced',
-              'BuildKit dựng một đồ thị chứ không phải một danh sách, nên những stage không phụ thuộc nhau chạy ĐỒNG THỜI mà không cần cấu hình gì — và đó là lý do một Dockerfile nhiều tầng được sắp xếp tốt thường nhanh hơn bản một tầng mà nó thay thế',
+              'BuildKit builds a dependency graph rather than a list, so independent stages run CONCURRENTLY by default — often making a multi-stage build faster than a single-stage one',
+              'BuildKit dựng theo đồ thị phụ thuộc chứ không chạy tuần tự, nên các stage độc lập chạy ĐỒNG THỜI mặc định — thường khiến bản dựng nhiều tầng còn nhanh hơn bản một tầng',
             ),
             B(
               'Both <code>sleep</code> calls resolve against the same kernel timer, so the second one inherits the first one\'s remaining time instead of starting a new interval',
@@ -397,7 +397,7 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The corollary matters as much as the fact: adding an unnecessary <code>COPY --from</code> between two stages serialises them, so keep stage dependencies to what you actually need. You can see the parallelism in <code>--progress=plain</code> as interleaved step numbers. The other half of the same property is that unused stages are skipped entirely — <code>--target dev</code> never runs the test or production stages, so extra stages cost nothing when you do not ask for them.',
+            'The corollary matters as much as the fact: adding an unnecessary <code>COPY --from</code> between two stages serializes them, so keep stage dependencies to what you actually need. You can see the parallelism in <code>--progress=plain</code> as interleaved step numbers. The other half of the same property is that unused stages are skipped entirely — <code>--target dev</code> never runs the test or production stages, so extra stages cost nothing when you do not ask for them.',
             'Hệ quả cũng quan trọng ngang sự thật: thêm một lệnh <code>COPY --from</code> không cần thiết giữa hai stage là biến chúng thành tuần tự, nên hãy giữ phụ thuộc giữa các stage đúng ở mức bạn thật sự cần. Bạn nhìn thấy sự song song đó trong <code>--progress=plain</code> qua các số bước đan xen nhau. Nửa còn lại của cùng tính chất là stage không dùng thì bị bỏ qua hoàn toàn — <code>--target dev</code> không hề chạy stage kiểm thử hay stage production, nên thêm stage không tốn gì khi bạn không gọi tới.',
           ),
         }),
@@ -438,13 +438,13 @@ export default {
         // q9 · đáp án 2
         mcq({
           prompt: B(
-            'Two ways to pin the same base image. Why is the second one better, given that both name Node 22?' + code(
+            'Two ways to pin a Node 22 base image. Why do teams often choose the second tag over the first (paired with regular tag bumps)?' + code(
               'FROM node:22-alpine\n' +
-              'FROM node:22-alpine3.20',
+              'FROM node:22-alpine3.22',
             ),
-            'Hai cách ghim cùng một ảnh nền. Vì sao cách thứ hai tốt hơn, khi cả hai đều gọi tên Node 22?' + code(
+            'Hai cách ghim cùng một ảnh nền Node 22. Vì sao nhiều nhóm chọn tag thứ hai thay vì tag thứ nhất (đi kèm việc chủ động nâng tag định kỳ)?' + code(
               'FROM node:22-alpine\n' +
-              'FROM node:22-alpine3.20',
+              'FROM node:22-alpine3.22',
             ),
           ),
           options: [
@@ -457,8 +457,8 @@ export default {
               'Chỉ tag nào gọi tên hai thành phần mới đủ điều kiện nhận bản vá bảo mật tự động; một tag hai phần như <code>22-alpine</code> thôi nhận chúng khi đã có một phiên bản lớn mới hơn',
             ),
             B(
-              'It pins the OS release as well as the language version: <code>node:22-alpine</code> silently moved from Alpine 3.19 to 3.20 to 3.21 over a year, and each move changes the system libraries underneath you — the longer tag turns "our build broke and nothing changed" into a decision you make on purpose',
-              'Nó ghim cả bản phát hành hệ điều hành chứ không chỉ phiên bản ngôn ngữ: <code>node:22-alpine</code> lặng lẽ dịch từ Alpine 3.19 sang 3.20 rồi 3.21 trong một năm, và mỗi lần dịch là đổi thư viện hệ thống bên dưới chân bạn — cái tag dài hơn biến "lượt dựng hỏng mà chẳng ai đổi gì" thành một quyết định bạn tự đưa ra',
+              'It pins the Alpine release along with Node: <code>node:22-alpine</code> silently moves to newer Alpine versions and swaps system libraries underneath you, while the longer tag makes OS upgrades an explicit choice',
+              'Nó ghim cả bản Alpine cùng với Node: <code>node:22-alpine</code> lặng lẽ nhảy sang các bản Alpine mới và đổi thư viện hệ thống bên dưới, còn tag dài hơn biến mỗi lần nâng hệ điều hành thành lựa chọn chủ động',
             ),
             B(
               'The longer tag selects a build made specifically for the platform you are on, whereas the shorter one always resolves to the linux/amd64 image and needs emulation on ARM hardware',
@@ -467,22 +467,22 @@ export default {
           ],
           correct: 2,
           explanation: EX(
-            'Three levels of pinning, each a deliberate trade. <code>node:22-alpine</code> keeps receiving patches, including base-OS bumps you did not ask for. <code>node:22-alpine3.20</code> keeps the OS stable until you choose otherwise. <code>node:22-alpine3.20@sha256:…</code> is the same bytes forever, which is what production wants — paired with Renovate or a scheduled rebuild, or you have frozen your security patches along with your versions.',
-            'Ba mức ghim, mỗi mức là một đánh đổi có chủ ý. <code>node:22-alpine</code> vẫn nhận bản vá, kể cả những lần nhảy hệ điều hành nền mà bạn không hề yêu cầu. <code>node:22-alpine3.20</code> giữ hệ điều hành đứng yên tới khi bạn quyết định khác. <code>node:22-alpine3.20@sha256:…</code> là đúng những byte đó mãi mãi, tức thứ mà production cần — kèm theo Renovate hoặc một lượt dựng lại định kỳ, không thì bạn đã đóng băng luôn các bản vá bảo mật cùng với phiên bản.',
+            'Three levels of pinning, each a deliberate trade-off. <code>node:22-alpine</code> keeps receiving patches, including base-OS jumps you did not ask for. <code>node:22-alpine3.22</code> keeps the OS stable until you bump it — just do not forget to bump it, because once an Alpine release ages out of the official image\'s supported window or hits EOL, that tag stops getting security updates. <code>node:22-alpine3.22@sha256:…</code> locks the exact bytes for production, paired with Renovate or a scheduled rebuild so you do not freeze patches along with versions.',
+            'Ba mức ghim, mỗi mức là một đánh đổi có chủ ý. <code>node:22-alpine</code> vẫn nhận bản vá, kể cả những lần nhảy hệ điều hành nền mà bạn không hề yêu cầu. <code>node:22-alpine3.22</code> giữ hệ điều hành đứng yên tới khi bạn chủ động nâng — chỉ cần nhớ nâng định kỳ, vì khi một bản Alpine hết vòng hỗ trợ của ảnh chính thức hoặc hết đời (EOL), tag đó sẽ ngừng nhận bản vá bảo mật. <code>node:22-alpine3.22@sha256:…</code> khoá đúng từng byte cho production, đi kèm Renovate hoặc lịch dựng lại để không đóng băng luôn các bản vá cùng với phiên bản.',
           ),
         }),
 
         // q10 · đáp án 3
         mcq({
           prompt: B(
-            'Measured on this machine (linux/arm64). A Python service is moved from <code>python:3.12-slim</code> to an Alpine base "to save space". The install step now takes ten minutes instead of twenty seconds and sometimes fails outright. What is the mechanism?' + code(
+            'Measured on this machine (linux/arm64). A Node.js service with native C/C++ addons is moved from <code>node:22-slim</code> to <code>node:22-alpine</code> "to save space". <code>npm ci</code> now takes minutes instead of seconds and sometimes fails outright. What is the mechanism?' + code(
               '$ docker run --rm node:22-slim   sh -c \'ldd --version | head -1\'\n' +
               'ldd (Debian GLIBC 2.36-9+deb12u14) 2.36\n' +
               '\n' +
               '$ docker run --rm node:22-alpine sh -c \'ldd 2>&1 | head -1\'\n' +
               'musl libc (aarch64)',
             ),
-            'Đo trên máy này (linux/arm64). Một dịch vụ Python được chuyển từ <code>python:3.12-slim</code> sang nền Alpine "cho nhẹ". Bước cài giờ mất mười phút thay vì hai mươi giây và thỉnh thoảng hỏng hẳn. Cơ chế là gì?' + code(
+            'Đo trên máy này (linux/arm64). Một dịch vụ Node.js dùng addon gốc C/C++ được chuyển từ <code>node:22-slim</code> sang <code>node:22-alpine</code> "cho nhẹ". Lệnh <code>npm ci</code> giờ mất nhiều phút thay vì vài giây và thỉnh thoảng hỏng hẳn. Cơ chế là gì?' + code(
               '$ docker run --rm node:22-slim   sh -c \'ldd --version | head -1\'\n' +
               'ldd (Debian GLIBC 2.36-9+deb12u14) 2.36\n' +
               '\n' +
@@ -492,26 +492,26 @@ export default {
           ),
           options: [
             B(
-              'Alpine\'s package index is served from fewer mirrors, so every download is slower and occasionally times out during a large dependency tree',
-              'Danh mục gói của Alpine được phục vụ từ ít máy gương hơn, nên mỗi lượt tải đều chậm và thỉnh thoảng hết giờ khi cây phụ thuộc lớn',
+              'Alpine\'s package index is served from fewer mirrors, so every download is slower and occasionally times out during a large dependency install',
+              'Danh mục gói của Alpine được phục vụ từ ít máy gương hơn, nên mỗi lượt tải đều chậm và thỉnh thoảng hết giờ khi cài cây phụ thuộc lớn',
             ),
             B(
-              'Alpine ships a Python interpreter compiled without optimisation, so anything that runs during installation — including setup scripts — executes several times slower',
-              'Alpine giao một trình thông dịch Python biên dịch không tối ưu, nên mọi thứ chạy trong lúc cài — kể cả script cài đặt — đều chạy chậm hơn vài lần',
+              'Alpine ships a Node.js runtime compiled without optimization, so install scripts and lifecycle hooks run several times slower than on Debian',
+              'Alpine giao một bản Node.js biên dịch không tối ưu, nên các script cài đặt và lifecycle hook chạy chậm hơn vài lần so với trên Debian',
             ),
             B(
-              'Alpine mounts <code>/tmp</code> on a small tmpfs, so pip has to spill its work to the writable layer and the extra I/O is what costs the minutes',
-              'Alpine gắn <code>/tmp</code> lên một tmpfs nhỏ, nên pip phải đổ phần việc dở sang tầng ghi được, và chính lượng I/O phụ đó ngốn mất mấy phút',
+              'Alpine mounts <code>/tmp</code> on a tiny tmpfs, so npm has to spill temporary files to the writable layer and the extra disk I/O adds minutes',
+              'Alpine gắn <code>/tmp</code> lên một tmpfs nhỏ, nên npm phải đổ file tạm sang tầng ghi được và lượng I/O đĩa thêm ra ngốn mất nhiều phút',
             ),
             B(
-              'PyPI wheels are built as <code>manylinux</code>, which means glibc. Alpine uses musl — a different C library, not binary-compatible — so pip finds no usable wheel and compiles numpy, pandas and psycopg2 from source instead',
-              'Wheel trên PyPI được dựng theo chuẩn <code>manylinux</code>, tức là glibc. Alpine dùng musl — một thư viện C khác, không tương thích nhị phân — nên pip không tìm được wheel dùng được và phải biên dịch numpy, pandas, psycopg2 từ mã nguồn',
+              '<code>-slim</code> uses glibc while Alpine uses musl (binary-incompatible) — packages with only glibc prebuilds find no match and must compile from source',
+              '<code>-slim</code> dùng glibc còn Alpine dùng musl (không tương thích nhị phân) — gói chỉ có bản dựng sẵn cho glibc không khớp nên phải biên dịch từ mã nguồn',
             ),
           ],
           correct: 3,
           explanation: EX(
-            'The same mechanism explains the whole family of Alpine surprises: npm packages that ship prebuilt <code>linux-x64-glibc</code> binaries, Prisma engines that need <code>binaryTargets = ["linux-musl-openssl-3.0.x"]</code>, and musl\'s DNS resolver behaving differently under load. The honest rule is that <code>-slim</code> is the safe default for a final image — a few tens of megabytes more and none of the surprises — and distroless is the better production answer once the app is stable.',
-            'Cũng cơ chế đó giải thích cả họ những bất ngờ của Alpine: gói npm giao sẵn tệp nhị phân <code>linux-x64-glibc</code>, engine Prisma cần <code>binaryTargets = ["linux-musl-openssl-3.0.x"]</code>, và bộ phân giải DNS của musl hành xử khác đi khi tải nặng. Quy tắc thật thà là <code>-slim</code> mới là mặc định an toàn cho ảnh cuối — nặng hơn vài chục megabyte và không kèm bất ngờ nào — còn distroless là câu trả lời tốt hơn cho production khi ứng dụng đã ổn định.',
+            'The same mechanism explains the whole family of Alpine surprises: Node packages shipping prebuilt glibc native binaries (falling back to <code>node-gyp</code>, which fails without Python/make/g++), Python packages that only publish <code>manylinux</code> (glibc) wheels without a <code>musllinux</code> wheel, Prisma engines needing explicit <code>linux-musl</code> binary targets, and musl\'s DNS resolver behaving differently under load. The practical rule is that <code>-slim</code> is the safe default for a final image — a few tens of megabytes more with none of those surprises — and distroless is a strong production option once the app is stable.',
+            'Cũng cơ chế đó giải thích cả họ những bất ngờ của Alpine: gói Node giao sẵn tệp nhị phân gốc cho glibc (buộc lùi về <code>node-gyp</code>, và hỏng hẳn nếu thiếu Python/make/g++), gói Python chỉ phát hành wheel <code>manylinux</code> (glibc) mà chưa có wheel <code>musllinux</code>, engine Prisma cần khai rõ đích nhị phân <code>linux-musl</code>, và bộ phân giải DNS của musl hành xử khác đi khi tải nặng. Quy tắc thực tế là <code>-slim</code> là mặc định an toàn cho ảnh cuối — nặng hơn vài chục megabyte nhưng tránh trọn đám bất ngờ này — còn distroless là lựa chọn gọn tốt cho production khi ứng dụng đã ổn định.',
           ),
         }),
 
@@ -614,7 +614,7 @@ export default {
         // q13 · đáp án 2
         mcq({
           prompt: B(
-            'A team converts a 1.24GB single-stage image to multi-stage and the result is 612MB — a real saving, and far less than expected. This is what is inside:' + code(
+            'A team converts a 1.24GB single-stage image for a TypeScript app (build tools in <code>devDependencies</code>) to multi-stage and the result is 612MB — a real saving, and far less than expected. This is what is inside:' + code(
               '$ docker run --rm app:1.0 sh -c \'du -sh node_modules/* | sort -hr | head -5\'\n' +
               '118M  node_modules/@swc\n' +
               '64M   node_modules/typescript\n' +
@@ -625,7 +625,7 @@ export default {
               '# the final stage does:\n' +
               'COPY --from=build /app/node_modules ./node_modules',
             ),
-            'Một nhóm chuyển một ảnh một tầng 1,24GB sang nhiều tầng và ra 612MB — tiết kiệm thật, và ít hơn kỳ vọng nhiều. Bên trong nó là thế này:' + code(
+            'Một nhóm chuyển ảnh một tầng 1,24GB của một ứng dụng TypeScript (công cụ dựng nằm trong <code>devDependencies</code>) sang nhiều tầng và ra 612MB — tiết kiệm thật, và ít hơn kỳ vọng nhiều. Bên trong nó là thế này:' + code(
               '$ docker run --rm app:1.0 sh -c \'du -sh node_modules/* | sort -hr | head -5\'\n' +
               '118M  node_modules/@swc\n' +
               '64M   node_modules/typescript\n' +
@@ -647,8 +647,8 @@ export default {
               'Stage cuối nên chép <code>node_modules</code> kèm <code>--link</code>, cách đó lưu thư mục thành một tầng độc lập và để registry khử trùng lặp mấy gói trình biên dịch với stage dựng',
             ),
             B(
-              'The build stage installed EVERYTHING, so copying its <code>node_modules</code> wholesale carries 223MB of compiler into production — run <code>npm prune --omit=dev</code> at the end of the build stage, or keep a separate deps stage that only ever ran <code>npm ci --omit=dev</code> and copy from that one',
-              'Stage dựng đã cài TẤT CẢ, nên chép nguyên cả <code>node_modules</code> của nó là mang 223MB trình biên dịch vào production — hãy chạy <code>npm prune --omit=dev</code> ở cuối stage dựng, hoặc giữ một stage deps riêng chỉ từng chạy <code>npm ci --omit=dev</code> rồi chép từ stage đó',
+              'The build stage installed everything, so copying <code>node_modules</code> wholesale ships 223MB of compilers — run <code>npm prune --omit=dev</code> first, or copy from a separate stage that ran <code>npm ci --omit=dev</code>',
+              'Stage dựng đã cài tất cả, nên chép nguyên <code>node_modules</code> mang 223MB trình biên dịch vào production — chạy <code>npm prune --omit=dev</code> trước, hoặc chép từ stage riêng chỉ chạy <code>npm ci --omit=dev</code>',
             ),
             B(
               'The <code>prisma</code> and <code>@prisma</code> directories are duplicates of one another, and removing the duplicate is where the missing saving is hiding',
@@ -700,8 +700,8 @@ export default {
               'Cả hai bị <code>--cap-drop=ALL</code> vô hiệu, cờ này tước đi những capability mà nếu không thì đám thiết bị thêm và cái socket của tiến trình nền sẽ cho một tiến trình dùng tới — vì thế bỏ bớt capability là bước gia cố đầu tiên nên làm và là bước duy nhất có ý nghĩa ở đây',
             ),
             B(
-              'Each is root on the host with extra steps: <code>--privileged</code> hands over every capability and every device (167 of them here, including the raw disk), and anything that can talk to the daemon socket can start a container that mounts <code>/</code> and give itself a root shell — as the second transcript does',
-              'Mỗi cái là quyền root trên máy chủ, chỉ thêm vài bước: <code>--privileged</code> trao đi mọi capability và mọi thiết bị (ở đây là 167 cái, kể cả đĩa thô), còn thứ gì nói chuyện được với socket của tiến trình nền thì khởi chạy được một container gắn <code>/</code> vào rồi tự cho mình một shell root — đúng như đoạn thứ hai làm',
+              'Each is root on the host with extra steps: <code>--privileged</code> hands over every capability and every device (167 entries under <code>/dev</code> here, including the raw disk), and anything that can talk to the daemon socket can start a container that mounts <code>/</code> and give itself a root shell — as the second transcript does',
+              'Mỗi cái là quyền root trên máy chủ, chỉ thêm vài bước: <code>--privileged</code> trao đi mọi capability và mọi thiết bị (ở đây có 167 mục trong <code>/dev</code>, kể cả đĩa thô), còn thứ gì nói chuyện được với socket của tiến trình nền thì khởi chạy được một container gắn <code>/</code> vào rồi tự cho mình một shell root — đúng như đoạn thứ hai làm',
             ),
           ],
           correct: 3,
@@ -714,7 +714,7 @@ export default {
         // q15 · đáp án 0
         mcq({
           prompt: B(
-            'Real output for a container started with the whole hardening set. Which line is doing the most work, and why?' + code(
+            'Real output for a container started with the whole hardening set. Which setting is doing the most work, and why?' + code(
               '$ docker inspect hardened --format \\\n' +
               '  \'user={{.Config.User}} ro={{.HostConfig.ReadonlyRootfs}} caps={{.HostConfig.CapDrop}} opts={{.HostConfig.SecurityOpt}} pids={{.HostConfig.PidsLimit}}\'\n' +
               'user=10001:10001 ro=true caps=[ALL] opts=[no-new-privileges:true] pids=200\n' +
@@ -722,7 +722,7 @@ export default {
               '$ docker exec hardened id\n' +
               'uid=10001 gid=10001 groups=10001',
             ),
-            'Output thật của một container khởi chạy với trọn bộ gia cố. Dòng nào gánh nhiều việc nhất, và vì sao?' + code(
+            'Output thật của một container khởi chạy với trọn bộ gia cố. Thiết lập nào gánh nhiều việc nhất, và vì sao?' + code(
               '$ docker inspect hardened --format \\\n' +
               '  \'user={{.Config.User}} ro={{.HostConfig.ReadonlyRootfs}} caps={{.HostConfig.CapDrop}} opts={{.HostConfig.SecurityOpt}} pids={{.HostConfig.PidsLimit}}\'\n' +
               'user=10001:10001 ro=true caps=[ALL] opts=[no-new-privileges:true] pids=200\n' +
@@ -817,12 +817,12 @@ export default {
           ),
           options: [
             B(
-              'A bind mount NEVER copies and the host always wins, so the second run shows an empty host directory. The third adds an anonymous VOLUME at the deeper path — mounts apply in order of path depth, and a volume over a populated image directory does get the image\'s files copied in on first use',
-              'Bind mount KHÔNG BAO GIỜ chép và phía máy chủ luôn thắng, nên lượt thứ hai thấy một thư mục máy chủ rỗng. Lượt thứ ba thêm một VOLUME vô danh ở đường dẫn sâu hơn — các phép gắn áp theo độ sâu đường dẫn, và một volume đè lên một thư mục ảnh có sẵn nội dung thì ĐƯỢC chép file của ảnh vào ở lần dùng đầu',
+              'A bind mount NEVER copies and the host always wins, so the second run sees the host directory (no <code>node_modules</code>). The third adds an anonymous VOLUME at the deeper path — mounts apply by path depth, and a new volume copies the image\'s files in on first use',
+              'Bind mount KHÔNG BAO GIỜ chép và máy chủ luôn thắng, nên lượt thứ hai thấy thư mục máy chủ (không có <code>node_modules</code>). Lượt thứ ba thêm một VOLUME vô danh ở đường dẫn sâu hơn — phép gắn áp theo độ sâu đường dẫn, và volume mới chép file của ảnh vào ở lần dùng đầu',
             ),
             B(
-              'The second run deleted the directory because the bind mount is read-write and the host directory was empty, so the container synchronised the deletion back into the image layer',
-              'Lượt thứ hai đã xoá cái thư mục vì bind mount là đọc-ghi còn thư mục máy chủ thì rỗng, nên container đồng bộ phép xoá đó ngược vào tầng ảnh',
+              'The second run deleted the directory because the bind mount is read-write and the host directory lacked it, so the container synchronised the deletion back into the image layer',
+              'Lượt thứ hai đã xoá thư mục vì bind mount là đọc-ghi còn thư mục máy chủ không có nó, nên container đồng bộ phép xoá đó ngược vào tầng ảnh',
             ),
             B(
               'The third run works because a second <code>-v</code> flag disables the first one for any path underneath it, leaving the image\'s own filesystem visible again at every level',
@@ -843,7 +843,7 @@ export default {
         // q18 · đáp án 1
         mcq({
           prompt: B(
-            'Real transcript, and the reason the long form belongs in anything committed to a repository.' + code(
+            'Real transcript, and the reason the long form belongs in anything committed to a repository. Why did the two commands behave differently?' + code(
               '$ docker run --rm -v "$PWD/does-not-exist-typo:/conf" alpine:3.20 ls -la /conf\n' +
               'total 4\n' +
               'drwxr-xr-x    2 root     root            64 Sep  9 23:36 .\n' +
@@ -854,7 +854,7 @@ export default {
               'docker: Error response from daemon: invalid mount config for type "bind":\n' +
               'bind source path does not exist: …/another-typo',
             ),
-            'Đoạn terminal thật, và lý do dạng viết dài nên nằm trong mọi thứ được commit vào kho.' + code(
+            'Đoạn terminal thật, và lý do dạng viết dài nên nằm trong mọi thứ được commit vào kho. Vì sao hai lệnh lại hành xử khác nhau?' + code(
               '$ docker run --rm -v "$PWD/does-not-exist-typo:/conf" alpine:3.20 ls -la /conf\n' +
               'total 4\n' +
               'drwxr-xr-x    2 root     root            64 Sep  9 23:36 .\n' +
@@ -1090,22 +1090,22 @@ export default {
         // q23 · đáp án 2
         mcq({
           prompt: B(
-            'Measured. Both containers hold the same password. What did the second arrangement actually change?' + code(
-              '$ docker run -d --env-file app.env -e API_KEY=sk-live-abc123 alpine:3.20 sleep 120\n' +
+            'Measured on two minimal test containers (<code>c1</code> and <code>c2</code>). Suppose a real service needs the same database password: the first setup passes the secret directly via env vars, while the second mounts a tmpfs for secret files (where the orchestrator or entrypoint places <code>/run/secrets/db</code>) and passes only the path in <code>DB_PASSWORD_FILE</code>. What did the second arrangement actually change?' + code(
+              '$ docker run -d --name c1 --env-file app.env -e API_KEY=sk-live-abc123 alpine:3.20 sleep 120\n' +
               "$ docker inspect c1 --format '{{json .Config.Env}}'\n" +
               '["DB_PASSWORD=hunter2","API_KEY=sk-live-abc123", …]\n' +
               '\n' +
-              '$ docker run -d --tmpfs /run/secrets:rw,size=1m,mode=0700 \\\n' +
+              '$ docker run -d --name c2 --tmpfs /run/secrets:rw,size=1m,mode=0700 \\\n' +
               '    -e DB_PASSWORD_FILE=/run/secrets/db alpine:3.20 sleep 120\n' +
               "$ docker inspect c2 --format '{{json .Config.Env}}'\n" +
               '["DB_PASSWORD_FILE=/run/secrets/db", …]',
             ),
-            'Đo thật. Cả hai container đều nắm cùng một mật khẩu. Cách sắp xếp thứ hai thật ra đổi được gì?' + code(
-              '$ docker run -d --env-file app.env -e API_KEY=sk-live-abc123 alpine:3.20 sleep 120\n' +
+            'Đo thật trên hai container thử tối giản (<code>c1</code> và <code>c2</code>). Giả sử một dịch vụ thật cần cùng một mật khẩu cơ sở dữ liệu: cách thứ nhất truyền thẳng bí mật qua biến môi trường, còn cách thứ hai gắn một tmpfs chứa file bí mật (nơi công cụ điều phối hoặc entrypoint đặt <code>/run/secrets/db</code>) và chỉ truyền đường dẫn qua <code>DB_PASSWORD_FILE</code>. Cách sắp xếp thứ hai thật ra đổi được gì?' + code(
+              '$ docker run -d --name c1 --env-file app.env -e API_KEY=sk-live-abc123 alpine:3.20 sleep 120\n' +
               "$ docker inspect c1 --format '{{json .Config.Env}}'\n" +
               '["DB_PASSWORD=hunter2","API_KEY=sk-live-abc123", …]\n' +
               '\n' +
-              '$ docker run -d --tmpfs /run/secrets:rw,size=1m,mode=0700 \\\n' +
+              '$ docker run -d --name c2 --tmpfs /run/secrets:rw,size=1m,mode=0700 \\\n' +
               '    -e DB_PASSWORD_FILE=/run/secrets/db alpine:3.20 sleep 120\n' +
               "$ docker inspect c2 --format '{{json .Config.Env}}'\n" +
               '["DB_PASSWORD_FILE=/run/secrets/db", …]',
@@ -1121,8 +1121,8 @@ export default {
               'Dạng thứ hai giấu giá trị khỏi chính tiến trình, nên một ứng dụng bị chiếm không đọc nổi mật khẩu nữa dù cơ sở dữ liệu thì vẫn đọc được',
             ),
             B(
-              'The value is now a PATH rather than a value, so it no longer appears in <code>docker inspect</code>, in <code>docker compose config</code>, in crash reports that dump the environment, or in the environment inherited by every child process — and the file lives on a tmpfs, so it never touches a disk that outlives the container',
-              'Giá trị bây giờ là một ĐƯỜNG DẪN chứ không phải một giá trị, nên nó không còn hiện trong <code>docker inspect</code>, trong <code>docker compose config</code>, trong báo cáo sự cố có kết xuất môi trường, hay trong môi trường mà mọi tiến trình con thừa hưởng — và cái file nằm trên tmpfs nên nó không bao giờ chạm vào một cái đĩa sống lâu hơn container',
+              'The env var holds only a PATH, so the secret stays out of <code>docker inspect</code>, <code>compose config</code>, error-report env dumps, and child processes — and on tmpfs it never hits persistent disk',
+              'Biến môi trường chỉ giữ ĐƯỜNG DẪN, nên mật khẩu không lộ trong <code>docker inspect</code>, <code>compose config</code>, báo cáo lỗi in biến môi trường hay tiến trình con — và trên tmpfs nó không chạm đĩa bền vững',
             ),
             B(
               'The <code>mode=0700</code> on the tmpfs restricts the mount to the root user, which is what removes the value from <code>docker inspect</code> output for non-root callers',
@@ -1201,8 +1201,8 @@ export default {
           ),
           options: [
             B(
-              'In host mode there is no network namespace at all, so there is nothing to map from and nothing to map to — the container binds host ports directly, which also means two containers cannot both take 8080 and a compromised one sits on the host\'s interfaces',
-              'Ở chế độ host thì hoàn toàn không có network namespace, nên không có gì để ánh xạ từ đâu và không có gì để ánh xạ tới — container gắn thẳng vào cổng của máy chủ, tức là hai container không cùng lấy được 8080 và một container bị chiếm thì nằm ngay trên các giao diện của máy chủ',
+              'In host mode the container shares the host\'s network namespace instead of getting its own, so port mapping is meaningless: it binds host ports directly, two containers cannot both take 8080, and a compromised one sits on the host\'s interfaces',
+              'Ở chế độ host, container dùng chung network namespace của máy chủ thay vì có namespace riêng, nên ánh xạ cổng vô nghĩa: nó gắn thẳng vào cổng máy chủ, hai container không cùng lấy được 8080, và một container bị chiếm nằm ngay trên các giao diện của máy chủ',
             ),
             B(
               'The mapping is deferred until the container publishes something itself, so <code>-p</code> takes effect only after the process inside calls <code>listen()</code> on the matching port',
@@ -1230,7 +1230,7 @@ export default {
             'Both containers were run against the same nginx container on the same network. Why does one see the site on <code>localhost</code> and the other does not?' + code(
               '$ docker run --rm --network container:pt2_app alpine:3.20 \\\n' +
               '    sh -c \'wget -qO- http://localhost/ | head -1\'\n' +
-              '&lt;!DOCTYPE html&gt;\n' +
+              '<!DOCTYPE html>\n' +
               '\n' +
               '$ docker run --rm --network pt2-net alpine:3.20 \\\n' +
               '    sh -c \'wget -T2 -qO- http://localhost/\'\n' +
@@ -1239,7 +1239,7 @@ export default {
             'Hai container cùng chạy nhắm vào một container nginx trên cùng một mạng. Vì sao một cái thấy trang web ở <code>localhost</code> còn cái kia thì không?' + code(
               '$ docker run --rm --network container:pt2_app alpine:3.20 \\\n' +
               '    sh -c \'wget -qO- http://localhost/ | head -1\'\n' +
-              '&lt;!DOCTYPE html&gt;\n' +
+              '<!DOCTYPE html>\n' +
               '\n' +
               '$ docker run --rm --network pt2-net alpine:3.20 \\\n' +
               '    sh -c \'wget -T2 -qO- http://localhost/\'\n' +
@@ -1252,8 +1252,8 @@ export default {
               'Container thứ nhất thừa hưởng ánh xạ cổng đã công bố của nginx, nên <code>localhost</code> tới được phía máy chủ của ánh xạ đó còn cái thứ hai thì không có ánh xạ nào của riêng nó',
             ),
             B(
-              '<code>--network container:X</code> puts the new container INSIDE the target\'s network namespace — same interfaces, same sockets, same <code>localhost</code>. Merely being on the same network gives you your own namespace, where <code>localhost</code> is your own loopback and nobody is listening',
-              '<code>--network container:X</code> đặt container mới VÀO BÊN TRONG network namespace của mục tiêu — cùng giao diện, cùng socket, cùng <code>localhost</code>. Còn chỉ ở chung một mạng thì bạn có namespace riêng, nơi <code>localhost</code> là loopback của chính bạn và chẳng ai nghe ở đó',
+              '<code>--network container:X</code> puts the new container INSIDE the target\'s network namespace — sharing its interfaces and <code>localhost</code> — whereas joining the same bridge gives you your own empty loopback',
+              '<code>--network container:X</code> đặt container mới VÀO BÊN TRONG network namespace của mục tiêu — dùng chung giao diện và <code>localhost</code> — còn chỉ ở chung mạng bridge thì bạn có loopback riêng chẳng ai nghe',
             ),
             B(
               'The second command used <code>-T2</code>, which sets a two-second timeout that expires before Docker\'s embedded resolver has answered, and the timeout is reported as a refusal',
@@ -1376,12 +1376,12 @@ export default {
         // q29 · đáp án 0
         mcq({
           prompt: B(
-            'A service runs on the host machine, not in Docker, and a container needs to reach it. Which pair of conditions has to hold?' + code(
+            'On a Linux host, a service runs directly on the host machine (not in Docker), and a bridged container needs to reach it. Which pair of conditions has to hold?' + code(
               'docker run --rm --add-host=host.docker.internal:host-gateway alpine:3.20 \\\n' +
               '  sh -c \'getent hosts host.docker.internal\'\n' +
               '172.17.0.1      host.docker.internal',
             ),
-            'Một dịch vụ chạy trên chính máy chủ chứ không trong Docker, và một container cần với tới nó. Cặp điều kiện nào phải đúng?' + code(
+            'Trên một máy chủ Linux, một dịch vụ chạy trực tiếp trên máy chủ (không nằm trong Docker), và một container ở chế độ bridge cần với tới nó. Cặp điều kiện nào phải đúng?' + code(
               'docker run --rm --add-host=host.docker.internal:host-gateway alpine:3.20 \\\n' +
               '  sh -c \'getent hosts host.docker.internal\'\n' +
               '172.17.0.1      host.docker.internal',
@@ -1389,8 +1389,8 @@ export default {
           ),
           options: [
             B(
-              'The container needs a name for the host — <code>host.docker.internal</code> mapped to <code>host-gateway</code>, which Docker Desktop provides automatically and Linux needs the flag for — AND the host service must listen on <code>0.0.0.0</code>, because the container arrives via the bridge interface, not via the host\'s loopback',
-              'Container cần một cái tên để gọi máy chủ — <code>host.docker.internal</code> ánh xạ tới <code>host-gateway</code>, thứ mà Docker Desktop cấp sẵn còn Linux thì phải thêm cờ — VÀ dịch vụ trên máy chủ phải nghe ở <code>0.0.0.0</code>, vì container đi vào qua giao diện bridge chứ không qua loopback của máy chủ',
+              'Map <code>host.docker.internal</code> to <code>host-gateway</code>, AND bind the host service to the bridge IP or <code>0.0.0.0</code> instead of <code>127.0.0.1</code> only, because traffic arrives on the bridge',
+              'Ánh xạ <code>host.docker.internal</code> tới <code>host-gateway</code>, VÀ cho dịch vụ máy chủ nghe ở IP của bridge hoặc <code>0.0.0.0</code> thay vì chỉ <code>127.0.0.1</code>, vì lưu lượng đi vào qua bridge',
             ),
             B(
               'The container must be started with <code>--network host</code> and the service must listen on a port above 1024, because a bridged container cannot reach any privileged port on the host side',
@@ -1407,15 +1407,15 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'The second half is where people get stuck: a host Postgres on <code>127.0.0.1:5432</code> refuses the container exactly as it refuses any other machine, because from the host\'s point of view the container IS another machine on a small private network. Using one portable name rather than the bridge gateway address means the same compose file runs on a Mac and on a Linux CI runner. And the better answer, where it is available, is to put the service in a container too — then it is just a name on a network.',
-            'Nửa sau mới là chỗ người ta hay mắc: một Postgres của máy chủ nghe ở <code>127.0.0.1:5432</code> từ chối container y hệt cách nó từ chối mọi cỗ máy khác, vì dưới góc nhìn của máy chủ thì container LÀ một cỗ máy khác trên một mạng riêng nhỏ. Dùng một cái tên đi được khắp nơi thay cho địa chỉ gateway của bridge nghĩa là cùng một file compose chạy được trên Mac và trên một máy CI Linux. Còn câu trả lời tốt hơn, ở đâu làm được, là đưa luôn dịch vụ đó vào một container — khi ấy nó chỉ là một cái tên trên một mạng.',
+            'On native Linux, <code>host-gateway</code> resolves to the Docker bridge IP (<code>172.17.0.1</code> here), so a host Postgres bound only to <code>127.0.0.1:5432</code> refuses the container just like any other external client — you need it bound to the bridge IP (safer than <code>0.0.0.0</code> on a public host) and allowed by the host firewall. Note that Docker Desktop on macOS/Windows is different: it maps <code>host.docker.internal</code> automatically and its host proxy can reach services listening only on <code>127.0.0.1</code>. Using one portable hostname lets the same compose file work on both, and where possible, putting the service in a container too is even cleaner.',
+            'Trên Linux trần, <code>host-gateway</code> phân giải về IP của bridge Docker (ở đây là <code>172.17.0.1</code>), nên một Postgres trên máy chủ chỉ nghe ở <code>127.0.0.1:5432</code> sẽ từ chối container y như từ chối mọi máy ngoài khác; bạn cần cho nó nghe ở IP của bridge (an toàn hơn <code>0.0.0.0</code> trên máy có mạng công khai) và được tường lửa máy chủ cho qua. Lưu ý Docker Desktop trên macOS/Windows lại khác: nó tự cấp sẵn <code>host.docker.internal</code> và proxy phía máy chủ của nó với tới được cả dịch vụ chỉ nghe <code>127.0.0.1</code>. Dùng một tên máy thống nhất giúp cùng một file compose chạy được ở cả hai nơi, và khi làm được thì đưa luôn dịch vụ vào container còn gọn hơn nữa.',
           ),
         }),
 
         // q30 · đáp án 1
         mcq({
           prompt: B(
-            'Three commands, and the whole topology of a stack on screen. Which failure does this immediately rule in or out?' + code(
+            'Two commands, and the whole topology of a stack on screen. Which failure does this immediately rule in or out?' + code(
               "$ docker inspect -f '{{ .Name }} → {{ range $n, $v := .NetworkSettings.Networks }}{{ $n }} {{ $v.IPAddress }} {{ end }}' $(docker ps -q)\n" +
               '/proxy   → public 172.20.0.3\n' +
               '/backend → private 172.21.0.2 public 172.20.0.2\n' +
@@ -1426,7 +1426,7 @@ export default {
               'backend   3000/tcp\n' +
               'db        5432/tcp',
             ),
-            'Ba câu lệnh, và cả topo của một stack hiện lên màn hình. Nó loại ngay hoặc xác nhận ngay kiểu hỏng nào?' + code(
+            'Hai câu lệnh, và cả topo của một stack hiện lên màn hình. Nó loại ngay hoặc xác nhận ngay kiểu hỏng nào?' + code(
               "$ docker inspect -f '{{ .Name }} → {{ range $n, $v := .NetworkSettings.Networks }}{{ $n }} {{ $v.IPAddress }} {{ end }}' $(docker ps -q)\n" +
               '/proxy   → public 172.20.0.3\n' +
               '/backend → private 172.21.0.2 public 172.20.0.2\n' +
@@ -1444,8 +1444,8 @@ export default {
               'Chuyện cơ sở dữ liệu gắn vào <code>0.0.0.0</code> hay vào <code>127.0.0.1</code> bên trong namespace của chính nó, điều mà dòng <code>5432/tcp</code> nói thẳng ra',
             ),
             B(
-              'Whether two containers even share a network — <code>proxy</code> and <code>db</code> do not, so a name lookup from the proxy cannot resolve <code>db</code> at all, and no amount of port or firewall debugging would explain it',
-              'Chuyện hai container có chung mạng hay không — <code>proxy</code> và <code>db</code> thì không, nên một lượt tra tên từ proxy không thể phân giải nổi <code>db</code>, và có gỡ lỗi cổng hay tường lửa bao nhiêu cũng không giải thích được',
+              'Whether two containers even share a network — <code>proxy</code> and <code>db</code> do not, so <code>proxy</code> cannot resolve <code>db</code> at all, no matter what ports or firewalls allow',
+              'Chuyện hai container có chung mạng hay không — <code>proxy</code> và <code>db</code> thì không, nên <code>proxy</code> không thể phân giải nổi <code>db</code>, bất kể cổng hay tường lửa mở thế nào',
             ),
             B(
               'Whether the proxy\'s published ports are reachable from the internet, which the <code>0.0.0.0</code> prefix answers for both 80 and 443 without any further checking',

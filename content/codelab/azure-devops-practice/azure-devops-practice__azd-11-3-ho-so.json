@@ -1,0 +1,727 @@
+{
+  "trackSlug": "azure-devops-practice",
+  "moduleSlug": "azd-11-3-ho-so",
+  "lesson": {
+    "course": "azure-devops",
+    "slug": "azd-11-3-ho-so"
+  },
+  "exercises": [
+    {
+      "title": "Does the diagram match your Bicep?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 11,
+      "points": 10,
+      "concepts": [
+        "set difference",
+        "normalization",
+        "sorting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>In the LabFlow Azure portfolio repo (<code>labflow-azure</code>), <code>docs/architecture.json</code> lists the node types drawn in the Mermaid diagram and <code>infra/</code> declares the Azure resources in Bicep. Before sharing the repo, you check whether the diagram and the Bicep code still tell the same story. This is a <strong>simplified model</strong> of that check: it compares resource type names only (without compiling Bicep, evaluating conditions or loops, or inspecting properties). Consistent with Azure Resource Manager, resource type comparisons are case-insensitive.</p><p>You are given three lists of strings:</p><ul><li><code>diagramTypes</code>: the <code>type</code> field of every node in <code>docs/architecture.json</code>. Entries starting with <code>microsoft.</code> (case-insensitive) are Azure resources; non-Azure entries such as <code>actor</code> or <code>cicd</code> are ignored.</li><li><code>bicepTypes</code>: Azure resource type names declared across your Bicep files (duplicates are possible if two resources share a type).</li><li><code>ignoredTypes</code>: supporting Azure resource types (such as <code>Microsoft.Authorization/roleAssignments</code> or <code>Microsoft.Insights/diagnosticSettings</code>) that are intentionally omitted from the high-level diagram.</li></ul><p>Report every unique mismatch in lowercase:</p><ul><li><code>'diagram-only:' + type</code> for each unique Azure resource type in <code>diagramTypes</code> that does not appear in <code>bicepTypes</code>.</li><li><code>'bicep-only:' + type</code> for each unique type in <code>bicepTypes</code> that does not appear in <code>diagramTypes</code> and is not in <code>ignoredTypes</code>.</li></ul><p>Return all mismatch strings sorted in ascending ASCII order, or <code>[]</code> if there is no drift.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>If all arrays are empty or everything matches, return <code>[]</code>.</li>\n  <li>Compare all strings case-insensitively and emit every resource type in lowercase.</li>\n  <li>If a type in <code>ignoredTypes</code> is drawn in <code>diagramTypes</code> anyway but missing from <code>bicepTypes</code>, still report it as <code>diagram-only:</code>.</li>\n  <li>Report each mismatched type at most once, even if it appears multiple times in the input.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong repo hồ sơ LabFlow trên Azure (<code>labflow-azure</code>), tệp <code>docs/architecture.json</code> liệt kê loại các nút vẽ trên sơ đồ Mermaid còn thư mục <code>infra/</code> khai báo tài nguyên thật bằng Bicep. Trước khi gửi đường dẫn repo, bạn kiểm xem sơ đồ và mã Bicep có còn nói cùng một chuyện không. Đây là <strong>mô hình rút gọn</strong> của phép kiểm đó: chỉ so tên loại tài nguyên (không biên dịch Bicep, không xét điều kiện hay vòng lặp, không so thuộc tính). Đúng với Azure Resource Manager, việc so tên loại tài nguyên không phân biệt chữ hoa chữ thường.</p><p>Cho ba mảng chuỗi:</p><ul><li><code>diagramTypes</code>: trường <code>type</code> của mọi nút trong <code>docs/architecture.json</code>. Mục bắt đầu bằng <code>microsoft.</code> (không phân biệt hoa thường) là tài nguyên Azure; các mục ngoài Azure như <code>actor</code> hay <code>cicd</code> được bỏ qua.</li><li><code>bicepTypes</code>: tên loại tài nguyên Azure khai báo trong các tệp Bicep (có thể lặp nếu có nhiều tài nguyên cùng loại).</li><li><code>ignoredTypes</code>: các loại tài nguyên hỗ trợ (như <code>Microsoft.Authorization/roleAssignments</code> hay <code>Microsoft.Insights/diagnosticSettings</code>) cố ý không vẽ trên sơ đồ tổng quan.</li></ul><p>Báo mọi sai lệch không trùng nhau bằng chữ thường:</p><ul><li><code>'diagram-only:' + type</code> với mỗi loại tài nguyên Azure trong <code>diagramTypes</code> nhưng không có trong <code>bicepTypes</code>.</li><li><code>'bicep-only:' + type</code> với mỗi loại trong <code>bicepTypes</code> nhưng không có trong <code>diagramTypes</code> và không nằm trong <code>ignoredTypes</code>.</li></ul><p>Trả về danh sách các chuỗi sai lệch sắp tăng dần theo thứ tự ASCII, hoặc <code>[]</code> nếu khớp hoàn toàn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Nếu các mảng đều rỗng hoặc khớp hết, trả về <code>[]</code>.</li>\n  <li>So sánh mọi chuỗi không phân biệt hoa thường và xuất tên loại tài nguyên bằng chữ thường.</li>\n  <li>Nếu một loại trong <code>ignoredTypes</code> vẫn được vẽ ở <code>diagramTypes</code> nhưng thiếu trong <code>bicepTypes</code>, vẫn báo là <code>diagram-only:</code>.</li>\n  <li>Mỗi loại bị lệch chỉ báo một lần, dù xuất hiện nhiều lần ở đầu vào.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "architectureDrift([\"actor\",\"cicd\",\"Microsoft.Web/serverfarms\",\"Microsoft.Web/sites\",\"Microsoft.KeyVault/vaults\",\"Microsoft.Storage/storageAccounts\",\"Microsoft.OperationalInsights/workspaces\"], [\"Microsoft.Web/serverfarms\",\"Microsoft.Web/sites\",\"Microsoft.KeyVault/vaults\",\"Microsoft.Storage/storageAccounts\",\"Microsoft.OperationalInsights/workspaces\",\"Microsoft.Authorization/roleAssignments\",\"Microsoft.Insights/diagnosticSettings\"], [\"Microsoft.Authorization/roleAssignments\",\"Microsoft.Insights/diagnosticSettings\"])",
+          "output": "[]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Normalize every string with <code>.toLowerCase()</code> and store unique entries in three <code>Set</code>s: <code>diag</code> (only those starting with <code>'microsoft.'</code>), <code>bicep</code>, and <code>ignored</code>.|||Chuẩn hoá mọi chuỗi bằng <code>.toLowerCase()</code> và lưu các mục duy nhất vào ba <code>Set</code>: <code>diag</code> (chỉ giữ mục bắt đầu bằng <code>'microsoft.'</code>), <code>bicep</code> và <code>ignored</code>.",
+        "Add <code>'diagram-only:' + t</code> when <code>t</code> is in <code>diag</code> and not in <code>bicep</code>; add <code>'bicep-only:' + t</code> when <code>t</code> is in <code>bicep</code>, not in <code>diag</code>, and not in <code>ignored</code>.|||Thêm <code>'diagram-only:' + t</code> khi <code>t</code> thuộc <code>diag</code> mà không thuộc <code>bicep</code>; thêm <code>'bicep-only:' + t</code> khi <code>t</code> thuộc <code>bicep</code>, không thuộc <code>diag</code> và không thuộc <code>ignored</code>.",
+        "Sort the final list with standard lexicographical order before returning.|||Sắp danh sách kết quả theo thứ tự từ điển chuẩn trước khi trả về."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns sorted lowercase drift entries ('bicep-only:...' / 'diagram-only:...'). */\nfunction architectureDrift(diagramTypes, bicepTypes, ignoredTypes) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function architectureDrift(diagramTypes, bicepTypes, ignoredTypes) {\n  const diag = new Set();\n  for (let i = 0; i < diagramTypes.length; i++) {\n    const t = diagramTypes[i].toLowerCase();\n    if (t.startsWith('microsoft.')) diag.add(t);\n  }\n  const bicep = new Set();\n  for (let i = 0; i < bicepTypes.length; i++) {\n    bicep.add(bicepTypes[i].toLowerCase());\n  }\n  const ignored = new Set();\n  for (let i = 0; i < ignoredTypes.length; i++) {\n    ignored.add(ignoredTypes[i].toLowerCase());\n  }\n  const drift = [];\n  for (const t of diag) {\n    if (!bicep.has(t)) drift.push('diagram-only:' + t);\n  }\n  for (const t of bicep) {\n    if (!diag.has(t) && !ignored.has(t)) drift.push('bicep-only:' + t);\n  }\n  drift.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));\n  return drift;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Running an automated diagram-versus-IaC check in CI catches architecture drift as soon as someone removes a module or adds a resource, keeping handover docs truthful during on-call incidents.</p>",
+      "solutionExplanationHtmlVi": "<p>Chạy bước tự động so sơ đồ với mã hạ tầng trong CI giúp bắt lệch kiến trúc ngay khi có người xoá module hoặc thêm tài nguyên, giữ tài liệu bàn giao luôn đúng sự thật lúc trực sự cố.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: architectureDrift([\"actor\",\"cicd\",\"Microsoft.Web/serverfarms\",\"Microsoft.Web/sites\",\"Mi...",
+              "vi": "Ca 1"
+            },
+            "goi": "architectureDrift([\"actor\",\"cicd\",\"Microsoft.Web/serverfarms\",\"Microsoft.Web/sites\",\"Microsoft.KeyVault/vaults\",\"Microsoft.Storage/storageAccounts\",\"Microsoft.OperationalInsights/workspaces\"], [\"Microsoft.Web/serverfarms\",\"Microsoft.Web/sites\",\"Microsoft.KeyVault/vaults\",\"Microsoft.Storage/storageAccounts\",\"Microsoft.OperationalInsights/workspaces\",\"Microsoft.Authorization/roleAssignments\",\"Microsoft.Insights/diagnosticSettings\"], [\"Microsoft.Authorization/roleAssignments\",\"Microsoft.Insights/diagnosticSettings\"])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  "actor",
+                  "cicd",
+                  "Microsoft.Web/serverfarms",
+                  "Microsoft.Web/sites",
+                  "Microsoft.KeyVault/vaults",
+                  "Microsoft.Storage/storageAccounts",
+                  "Microsoft.OperationalInsights/workspaces"
+                ],
+                [
+                  "Microsoft.Web/serverfarms",
+                  "Microsoft.Web/sites",
+                  "Microsoft.KeyVault/vaults",
+                  "Microsoft.Storage/storageAccounts",
+                  "Microsoft.OperationalInsights/workspaces",
+                  "Microsoft.Authorization/roleAssignments",
+                  "Microsoft.Insights/diagnosticSettings"
+                ],
+                [
+                  "Microsoft.Authorization/roleAssignments",
+                  "Microsoft.Insights/diagnosticSettings"
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: architectureDrift([\"actor\",\"Microsoft.Web/sites\",\"Microsoft.KeyVault/vaults\",\"Microsoft...",
+              "vi": "Ca 2"
+            },
+            "goi": "architectureDrift([\"actor\",\"Microsoft.Web/sites\",\"Microsoft.KeyVault/vaults\",\"Microsoft.Cache/redis\"], [\"Microsoft.Web/sites\"], [\"Microsoft.Authorization/roleAssignments\"])",
+            "mongDoi": [
+              "diagram-only:microsoft.cache/redis",
+              "diagram-only:microsoft.keyvault/vaults"
+            ],
+            "du": {
+              "args": [
+                [
+                  "actor",
+                  "Microsoft.Web/sites",
+                  "Microsoft.KeyVault/vaults",
+                  "Microsoft.Cache/redis"
+                ],
+                [
+                  "Microsoft.Web/sites"
+                ],
+                [
+                  "Microsoft.Authorization/roleAssignments"
+                ]
+              ],
+              "mong": [
+                "diagram-only:microsoft.cache/redis",
+                "diagram-only:microsoft.keyvault/vaults"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: architectureDrift([\"Microsoft.Web/sites\",\"Microsoft.Cache/redis\"], [\"microsoft.web/site...",
+              "vi": "Ca 3"
+            },
+            "goi": "architectureDrift([\"Microsoft.Web/sites\",\"Microsoft.Cache/redis\"], [\"microsoft.web/sites\",\"Microsoft.Storage/storageAccounts\",\"Microsoft.Storage/storageAccounts\"], [])",
+            "mongDoi": [
+              "bicep-only:microsoft.storage/storageaccounts",
+              "diagram-only:microsoft.cache/redis"
+            ],
+            "du": {
+              "args": [
+                [
+                  "Microsoft.Web/sites",
+                  "Microsoft.Cache/redis"
+                ],
+                [
+                  "microsoft.web/sites",
+                  "Microsoft.Storage/storageAccounts",
+                  "Microsoft.Storage/storageAccounts"
+                ],
+                []
+              ],
+              "mong": [
+                "bicep-only:microsoft.storage/storageaccounts",
+                "diagram-only:microsoft.cache/redis"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "architectureDrift([], [], [])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "architectureDrift([\"actor\",\"cicd\",\"external\"], [\"Microsoft.Authorization/roleAssignments\",\"Microsoft.Insights/diagnosticSettings\"], [\"microsoft.authorization/roleassignments\",\"MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS\"])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "actor",
+                  "cicd",
+                  "external"
+                ],
+                [
+                  "Microsoft.Authorization/roleAssignments",
+                  "Microsoft.Insights/diagnosticSettings"
+                ],
+                [
+                  "microsoft.authorization/roleassignments",
+                  "MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS"
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "architectureDrift([\"Microsoft.Authorization/roleAssignments\",\"Microsoft.KeyVault/vaults\"], [\"microsoft.keyvault/vaults\"], [\"Microsoft.Authorization/roleAssignments\"])",
+            "mongDoi": [
+              "diagram-only:microsoft.authorization/roleassignments"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Microsoft.Authorization/roleAssignments",
+                  "Microsoft.KeyVault/vaults"
+                ],
+                [
+                  "microsoft.keyvault/vaults"
+                ],
+                [
+                  "Microsoft.Authorization/roleAssignments"
+                ]
+              ],
+              "mong": [
+                "diagram-only:microsoft.authorization/roleassignments"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "architectureDrift([\"Microsoft.Web/sites\",\"Microsoft.Web/sites\",\"Microsoft.Sql/servers\",\"cicd\"], [\"Microsoft.Storage/storageAccounts\",\"Microsoft.Network/virtualNetworks\",\"Microsoft.Network/virtualNetworks\",\"Microsoft.Insights/diagnosticSettings\"], [\"Microsoft.Insights/diagnosticSettings\"])",
+            "mongDoi": [
+              "bicep-only:microsoft.network/virtualnetworks",
+              "bicep-only:microsoft.storage/storageaccounts",
+              "diagram-only:microsoft.sql/servers",
+              "diagram-only:microsoft.web/sites"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Microsoft.Web/sites",
+                  "Microsoft.Web/sites",
+                  "Microsoft.Sql/servers",
+                  "cicd"
+                ],
+                [
+                  "Microsoft.Storage/storageAccounts",
+                  "Microsoft.Network/virtualNetworks",
+                  "Microsoft.Network/virtualNetworks",
+                  "Microsoft.Insights/diagnosticSettings"
+                ],
+                [
+                  "Microsoft.Insights/diagnosticSettings"
+                ]
+              ],
+              "mong": [
+                "bicep-only:microsoft.network/virtualnetworks",
+                "bicep-only:microsoft.storage/storageaccounts",
+                "diagram-only:microsoft.sql/servers",
+                "diagram-only:microsoft.web/sites"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "architectureDrift",
+          "kieu": "(string[] diagramTypes, string[] bicepTypes, string[] ignoredTypes) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] architectureDrift(String[] diagramTypes, String[] bicepTypes, String[] ignoredTypes) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def architectureDrift(self, diagramTypes: List[str], bicepTypes: List[str], ignoredTypes: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Forgetting to filter out non-Azure nodes (<code>actor</code>, <code>cicd</code>) from <code>diagramTypes</code>, causing false <code>diagram-only:</code> errors.|||Quên lọc bỏ các nút ngoài Azure (<code>actor</code>, <code>cicd</code>) trong <code>diagramTypes</code>, gây báo sai <code>diagram-only:</code>."
+        },
+        {
+          "loi": "Forgetting to exclude <code>ignoredTypes</code> when checking <code>bicepTypes</code>, which flags helper resources like <code>roleAssignments</code>.|||Quên loại trừ <code>ignoredTypes</code> khi kiểm <code>bicepTypes</code>, làm báo nhầm các tài nguyên hỗ trợ như <code>roleAssignments</code>."
+        },
+        {
+          "loi": "Comparing strings case-sensitively: <code>Microsoft.KeyVault/vaults</code> and <code>microsoft.keyvault/vaults</code> are the same ARM type.|||So sánh phân biệt hoa thường: <code>Microsoft.KeyVault/vaults</code> và <code>microsoft.keyvault/vaults</code> là cùng một loại ARM."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "architecture drift",
+          "vi": "lệch kiến trúc"
+        },
+        {
+          "en": "resource type",
+          "vi": "loại tài nguyên"
+        }
+      ]
+    },
+    {
+      "title": "Which leaked secrets still need action?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "state tracking",
+        "hash map",
+        "set",
+        "sorting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Before switching the <code>labflow-azure</code> portfolio repo to Public on GitHub, you inspect a chronological log of secret-scanner events across commits. This is a <strong>simplified model</strong> of <code>gitleaks git</code> and <code>gitleaks dir</code>: a real repo can have multiple findings per file, multiple branches, and a <code>.gitleaksignore</code> file, whereas here we track a single linear branch with at most one synthetic finding label per file version (no real credentials are used). Consistent with real <code>gitleaks</code>, a <code>gitleaks:allow</code> comment suppresses a finding on that commit's version of the file, and deleting or editing a file in a later commit does <strong>not</strong> erase an earlier un-suppressed finding from git history.</p><p>Each entry in <code>commits</code> (ordered from oldest to newest) is a 4-string record <code>[filePath, action, findingId, allowFlag]</code>:</p><ul><li><code>filePath</code>: non-empty repository file path (such as <code>infra/deploy.env</code>).</li><li><code>action</code>: either <code>'set'</code> (file added or overwritten) or <code>'delete'</code> (file removed from the working tree).</li><li><code>findingId</code>: synthetic finding label (such as <code>pat-demo-01</code> or <code>role-kv-user</code>), or <code>\"\"</code> when clean (always <code>\"\"</code> for <code>'delete'</code>).</li><li><code>allowFlag</code>: <code>'allow'</code> if that line carries a <code>gitleaks:allow</code> annotation, or <code>\"\"</code> otherwise (always <code>\"\"</code> when <code>findingId</code> is <code>\"\"</code>).</li></ul><p>Replay all commits in order. A <code>findingId</code> is considered <strong>exposed in history</strong> if it ever appeared in a <code>'set'</code> entry with <code>findingId !== \"\"</code> and <code>allowFlag !== 'allow'</code>. After the last commit, a <code>findingId</code> is <strong>active</strong> if at least one file still present in the working tree currently holds that <code>findingId</code> with <code>allowFlag !== 'allow'</code>.</p><p>For every unique <code>findingId</code> that was exposed in history, emit:</p><ul><li><code>'active:' + findingId</code> if it is currently active in the working tree.</li><li><code>'history-only:' + findingId</code> otherwise (it is gone from the current files or suppressed there, but still in git history so it must be rotated and scrubbed).</li></ul><p>Return the list sorted in ascending ASCII order.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>If <code>commits</code> is empty or every finding was always marked <code>'allow'</code>, return <code>[]</code>.</li>\n  <li>Deleting a file that is not currently in the working tree is a harmless no-op.</li>\n  <li>If the same <code>findingId</code> is committed to two files and only one file is later deleted, it is still <code>active:</code> because the other file still holds it.</li>\n  <li>Adding <code>'allow'</code> in a later commit suppresses the finding on the current working tree, but does not remove the earlier un-annotated commit from git history (so it becomes <code>history-only:</code>).</li>\n</ul>",
+      "problemHtmlVi": "<p>Trước khi chuyển repo hồ sơ <code>labflow-azure</code> sang công khai trên GitHub, bạn đọc nhật ký các sự kiện quét bí mật theo thứ tự commit. Đây là <strong>mô hình rút gọn</strong> của <code>gitleaks git</code> và <code>gitleaks dir</code>: repo thật có thể có nhiều phát hiện trên một tệp, nhiều nhánh và tệp <code>.gitleaksignore</code>, còn ở đây ta xét một nhánh thẳng với tối đa một nhãn phát hiện giả lập trên mỗi phiên bản tệp (không dùng khoá thật). Đúng với cách <code>gitleaks</code> thật chạy, chú thích <code>gitleaks:allow</code> bỏ qua phát hiện ở phiên bản tệp trong commit đó, còn việc xoá hay sửa tệp ở commit sau <strong>không</strong> xoá phát hiện chưa được bỏ qua khỏi lịch sử git.</p><p>Mỗi phần tử trong <code>commits</code> (theo thứ tự từ cũ tới mới) là mảng 4 chuỗi <code>[filePath, action, findingId, allowFlag]</code>:</p><ul><li><code>filePath</code>: đường dẫn tệp khác rỗng trong repo (như <code>infra/deploy.env</code>).</li><li><code>action</code>: <code>'set'</code> (thêm mới hoặc ghi đè tệp) hoặc <code>'delete'</code> (xoá tệp khỏi cây làm việc).</li><li><code>findingId</code>: nhãn phát hiện giả lập (như <code>pat-demo-01</code> hay <code>role-kv-user</code>), hoặc <code>\"\"</code> nếu sạch (luôn là <code>\"\"</code> khi <code>action</code> là <code>'delete'</code>).</li><li><code>allowFlag</code>: <code>'allow'</code> nếu dòng đó có chú thích <code>gitleaks:allow</code>, ngược lại là <code>\"\"</code> (luôn là <code>\"\"</code> khi <code>findingId</code> rỗng).</li></ul><p>Chạy lại mọi commit theo thứ tự. Một <code>findingId</code> được coi là <strong>đã lộ trong lịch sử</strong> nếu nó từng xuất hiện ở một mục <code>'set'</code> với <code>findingId !== \"\"</code> và <code>allowFlag !== 'allow'</code>. Sau commit cuối, một <code>findingId</code> đang <strong>còn hiện diện</strong> (<code>active</code>) nếu còn ít nhất một tệp trong cây làm việc hiện tại giữ <code>findingId</code> đó với <code>allowFlag !== 'allow'</code>.</p><p>Với mỗi <code>findingId</code> duy nhất đã lộ trong lịch sử, xuất:</p><ul><li><code>'active:' + findingId</code> nếu nó vẫn đang hiện diện trong cây làm việc.</li><li><code>'history-only:' + findingId</code> trong trường hợp ngược lại (đã mất hoặc đã che ở tệp hiện tại, nhưng vẫn còn trong lịch sử git nên phải xoay khoá và dọn lịch sử).</li></ul><p>Trả về danh sách sắp tăng dần theo thứ tự ASCII.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Nếu <code>commits</code> rỗng hoặc mọi phát hiện đều luôn có <code>'allow'</code>, trả về <code>[]</code>.</li>\n  <li>Xoá một tệp không có trong cây làm việc hiện tại thì bỏ qua bình thường.</li>\n  <li>Nếu cùng một <code>findingId</code> nằm ở hai tệp và chỉ xoá một tệp, nó vẫn là <code>active:</code> vì tệp kia còn giữ nó.</li>\n  <li>Thêm <code>'allow'</code> ở commit sau bỏ báo phát hiện ở cây làm việc hiện tại nhưng không xoá commit trước đó khỏi lịch sử (nên thành <code>history-only:</code>).</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "triageRepoLeaks([[\"infra/deploy.env\",\"set\",\"pat-demo-01\",\"\"],[\"infra/deploy.env\",\"delete\",\"\",\"\"],[\"infra/modules/keyvault.bicep\",\"set\",\"role-kv-user\",\"allow\"]])",
+          "output": "[\"history-only:pat-demo-01\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Use a <code>Map</code> from <code>filePath</code> to the file's latest active <code>findingId</code> (store <code>\"\"</code> when the file is clean or marked <code>'allow'</code>) and a <code>Set</code> for <code>exposedInHistory</code>.|||Dùng một <code>Map</code> từ <code>filePath</code> tới <code>findingId</code> hiện hoạt của tệp (lưu <code>\"\"</code> khi tệp sạch hoặc có <code>'allow'</code>) và một <code>Set</code> cho <code>exposedInHistory</code>.",
+        "On <code>'set'</code>, compute <code>activeId = (findingId !== '' &amp;&amp; allowFlag !== 'allow') ? findingId : ''</code>, update the map, and if <code>activeId !== ''</code> add it to <code>exposedInHistory</code>. On <code>'delete'</code>, remove <code>filePath</code> from the map.|||Khi gặp <code>'set'</code>, tính <code>activeId = (findingId !== '' &amp;&amp; allowFlag !== 'allow') ? findingId : ''</code>, cập nhật map, và nếu <code>activeId !== ''</code> thì thêm vào <code>exposedInHistory</code>. Khi gặp <code>'delete'</code>, xoá <code>filePath</code> khỏi map.",
+        "After the loop, collect all non-empty values left in the map into an <code>activeNow</code> set, then format each ID in <code>exposedInHistory</code> and sort.|||Sau vòng lặp, gom mọi giá trị khác rỗng còn lại trong map vào tập <code>activeNow</code>, rồi định dạng từng mã trong <code>exposedInHistory</code> và sắp xếp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** commits[i] = [filePath, action, findingId, allowFlag]. Returns sorted 'active:...' / 'history-only:...' list. */\nfunction triageRepoLeaks(commits) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function triageRepoLeaks(commits) {\n  const workingTree = new Map();\n  const exposedInHistory = new Set();\n  for (let i = 0; i < commits.length; i++) {\n    const [filePath, action, findingId, allowFlag] = commits[i];\n    if (action === 'delete') {\n      workingTree.delete(filePath);\n    } else {\n      const unallowed = findingId !== '' && allowFlag !== 'allow' ? findingId : '';\n      workingTree.set(filePath, unallowed);\n      if (unallowed !== '') exposedInHistory.add(unallowed);\n    }\n  }\n  const activeNow = new Set();\n  for (const id of workingTree.values()) {\n    if (id !== '') activeNow.add(id);\n  }\n  const result = [];\n  for (const id of exposedInHistory) {\n    result.push((activeNow.has(id) ? 'active:' : 'history-only:') + id);\n  }\n  result.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));\n  return result;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>When triaging secret-scanner alerts before opening a repo or during a security incident, separating findings still flagged on the current working tree from findings only flagged in git history reminds you that both exposed credentials must be rotated while showing which ones still trigger current-tree alerts.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi phân loại cảnh báo từ máy quét bí mật trước lúc công khai repo hay lúc xử lý sự cố bảo mật, tách phát hiện mà bản hiện tại còn báo với phát hiện chỉ còn bị báo trong lịch sử nhắc bạn rằng cả hai đều phải xoay khoá, đồng thời thấy rõ phát hiện nào vẫn còn bật cảnh báo ở bản hiện tại.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: triageRepoLeaks([[\"infra/deploy.env\",\"set\",\"pat-demo-01\",\"\"],[\"infra/deploy.env\",\"delet...",
+              "vi": "Ca 1"
+            },
+            "goi": "triageRepoLeaks([[\"infra/deploy.env\",\"set\",\"pat-demo-01\",\"\"],[\"infra/deploy.env\",\"delete\",\"\",\"\"],[\"infra/modules/keyvault.bicep\",\"set\",\"role-kv-user\",\"allow\"]])",
+            "mongDoi": [
+              "history-only:pat-demo-01"
+            ],
+            "du": {
+              "args": [
+                [
+                  [
+                    "infra/deploy.env",
+                    "set",
+                    "pat-demo-01",
+                    ""
+                  ],
+                  [
+                    "infra/deploy.env",
+                    "delete",
+                    "",
+                    ""
+                  ],
+                  [
+                    "infra/modules/keyvault.bicep",
+                    "set",
+                    "role-kv-user",
+                    "allow"
+                  ]
+                ]
+              ],
+              "mong": [
+                "history-only:pat-demo-01"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: triageRepoLeaks([[\"infra/deploy.env\",\"set\",\"pat-demo-01\",\"\"],[\"infra/app.env\",\"set\",\"co...",
+              "vi": "Ca 2"
+            },
+            "goi": "triageRepoLeaks([[\"infra/deploy.env\",\"set\",\"pat-demo-01\",\"\"],[\"infra/app.env\",\"set\",\"conn-demo-02\",\"\"],[\"infra/deploy.env\",\"set\",\"\",\"\"],[\"infra/modules/keyvault.bicep\",\"set\",\"role-kv-user\",\"allow\"]])",
+            "mongDoi": [
+              "active:conn-demo-02",
+              "history-only:pat-demo-01"
+            ],
+            "du": {
+              "args": [
+                [
+                  [
+                    "infra/deploy.env",
+                    "set",
+                    "pat-demo-01",
+                    ""
+                  ],
+                  [
+                    "infra/app.env",
+                    "set",
+                    "conn-demo-02",
+                    ""
+                  ],
+                  [
+                    "infra/deploy.env",
+                    "set",
+                    "",
+                    ""
+                  ],
+                  [
+                    "infra/modules/keyvault.bicep",
+                    "set",
+                    "role-kv-user",
+                    "allow"
+                  ]
+                ]
+              ],
+              "mong": [
+                "active:conn-demo-02",
+                "history-only:pat-demo-01"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: triageRepoLeaks([[\"infra/a.env\",\"set\",\"pat-demo-03\",\"\"],[\"infra/b.env\",\"set\",\"pat-demo-...",
+              "vi": "Ca 3"
+            },
+            "goi": "triageRepoLeaks([[\"infra/a.env\",\"set\",\"pat-demo-03\",\"\"],[\"infra/b.env\",\"set\",\"pat-demo-03\",\"\"],[\"infra/a.env\",\"delete\",\"\",\"\"]])",
+            "mongDoi": [
+              "active:pat-demo-03"
+            ],
+            "du": {
+              "args": [
+                [
+                  [
+                    "infra/a.env",
+                    "set",
+                    "pat-demo-03",
+                    ""
+                  ],
+                  [
+                    "infra/b.env",
+                    "set",
+                    "pat-demo-03",
+                    ""
+                  ],
+                  [
+                    "infra/a.env",
+                    "delete",
+                    "",
+                    ""
+                  ]
+                ]
+              ],
+              "mong": [
+                "active:pat-demo-03"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "triageRepoLeaks([])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "triageRepoLeaks([[\"infra/main.bicep\",\"set\",\"pat-demo-04\",\"\"],[\"infra/main.bicep\",\"set\",\"pat-demo-04\",\"allow\"]])",
+            "mongDoi": [
+              "history-only:pat-demo-04"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    "infra/main.bicep",
+                    "set",
+                    "pat-demo-04",
+                    ""
+                  ],
+                  [
+                    "infra/main.bicep",
+                    "set",
+                    "pat-demo-04",
+                    "allow"
+                  ]
+                ]
+              ],
+              "mong": [
+                "history-only:pat-demo-04"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "triageRepoLeaks([[\"scripts/run.sh\",\"set\",\"tok-a\",\"\"],[\"scripts/run.sh\",\"set\",\"tok-b\",\"\"],[\"scripts/run.sh\",\"delete\",\"\",\"\"],[\"scripts/run.sh\",\"set\",\"tok-a\",\"\"]])",
+            "mongDoi": [
+              "active:tok-a",
+              "history-only:tok-b"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    "scripts/run.sh",
+                    "set",
+                    "tok-a",
+                    ""
+                  ],
+                  [
+                    "scripts/run.sh",
+                    "set",
+                    "tok-b",
+                    ""
+                  ],
+                  [
+                    "scripts/run.sh",
+                    "delete",
+                    "",
+                    ""
+                  ],
+                  [
+                    "scripts/run.sh",
+                    "set",
+                    "tok-a",
+                    ""
+                  ]
+                ]
+              ],
+              "mong": [
+                "active:tok-a",
+                "history-only:tok-b"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "triageRepoLeaks([[\"ghost.env\",\"delete\",\"\",\"\"],[\"infra/keyvault.bicep\",\"set\",\"role-kv-user\",\"allow\"],[\"README.md\",\"set\",\"\",\"\"]])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    "ghost.env",
+                    "delete",
+                    "",
+                    ""
+                  ],
+                  [
+                    "infra/keyvault.bicep",
+                    "set",
+                    "role-kv-user",
+                    "allow"
+                  ],
+                  [
+                    "README.md",
+                    "set",
+                    "",
+                    ""
+                  ]
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "triageRepoLeaks([[\"z.env\",\"set\",\"key-z\",\"\"],[\"a.env\",\"set\",\"key-a\",\"\"],[\"m.env\",\"set\",\"key-m\",\"\"],[\"m.env\",\"delete\",\"\",\"\"],[\"b.env\",\"set\",\"key-b\",\"\"],[\"b.env\",\"set\",\"\",\"\"],[\"z.env\",\"set\",\"key-z\",\"\"]])",
+            "mongDoi": [
+              "active:key-a",
+              "active:key-z",
+              "history-only:key-b",
+              "history-only:key-m"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    "z.env",
+                    "set",
+                    "key-z",
+                    ""
+                  ],
+                  [
+                    "a.env",
+                    "set",
+                    "key-a",
+                    ""
+                  ],
+                  [
+                    "m.env",
+                    "set",
+                    "key-m",
+                    ""
+                  ],
+                  [
+                    "m.env",
+                    "delete",
+                    "",
+                    ""
+                  ],
+                  [
+                    "b.env",
+                    "set",
+                    "key-b",
+                    ""
+                  ],
+                  [
+                    "b.env",
+                    "set",
+                    "",
+                    ""
+                  ],
+                  [
+                    "z.env",
+                    "set",
+                    "key-z",
+                    ""
+                  ]
+                ]
+              ],
+              "mong": [
+                "active:key-a",
+                "active:key-z",
+                "history-only:key-b",
+                "history-only:key-m"
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "triageRepoLeaks",
+          "kieu": "(string[][] commits) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] triageRepoLeaks(String[][] commits) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def triageRepoLeaks(self, commits: List[List[str]]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only the final working tree and forgetting <code>exposedInHistory</code>, which misses every secret that was committed and then deleted.|||Chỉ kiểm cây làm việc cuối cùng mà quên <code>exposedInHistory</code>, bỏ sót mọi bí mật từng commit rồi mới xoá tệp."
+        },
+        {
+          "loi": "Ignoring <code>allowFlag === 'allow'</code>, which turns annotated public constants like built-in Azure role IDs into false alarms.|||Bỏ qua <code>allowFlag === 'allow'</code>, biến các hằng công khai có chú thích như mã role dựng sẵn của Azure thành báo động giả."
+        },
+        {
+          "loi": "Marking a <code>findingId</code> inactive as soon as one file is deleted, even though a second file still contains that same secret.|||Đánh dấu một <code>findingId</code> hết hiện diện ngay khi xoá một tệp, dù tệp thứ hai vẫn đang chứa bí mật đó."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "false positive",
+          "vi": "báo nhầm"
+        },
+        {
+          "en": "secret rotation",
+          "vi": "xoay bí mật"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,912 @@
+{
+  "trackSlug": "jenkins-gitlab-ci-practice",
+  "moduleSlug": "jgc-9-4-bang-doi-chieu",
+  "lesson": {
+    "course": "jenkins-gitlab-ci",
+    "slug": "jgc-9-4-bang-doi-chieu"
+  },
+  "exercises": [
+    {
+      "title": "Estimate monthly hosted runner minutes",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "integer ceiling",
+        "filtering",
+        "cost modeling"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>To estimate LabFlow’s monthly CI bill on a private repository, you measure how many seconds each job takes and decide which jobs run on provider-hosted runners versus your own self-hosted runner. Under a simplified per-job round-up billing model (matching GitHub Actions’ rule of rounding each hosted job up to the next whole minute and excluding self-hosted runners, while omitting runner size multipliers, storage fees, and retries), compute the total hosted compute minutes consumed in a month.</p><p>Each job <em>i</em> is described by four parallel arrays:</p><ul><li><code>seconds[i]</code>: duration in whole seconds of one run of one matrix branch (<code>0</code> to <code>3600</code>).</li><li><code>branches[i]</code>: number of matrix branches for job <em>i</em> (e.g., <code>2</code> for Node 22 and 24; at least <code>1</code>).</li><li><code>mainOnly[i]</code>: <code>true</code> if job <em>i</em> runs only on pushes to <code>main</code> (<code>mainRuns</code> times); <code>false</code> if it runs on both pull/merge requests and pushes to <code>main</code> (<code>prRuns + mainRuns</code> times).</li><li><code>selfHosted[i]</code>: <code>true</code> if job <em>i</em> runs on your own runner (consumes <code>0</code> hosted minutes); <code>false</code> if it runs on a provider-hosted runner.</li></ul><p>For each hosted matrix branch execution, a duration of <code>0</code> seconds bills <code>0</code> minutes, and any positive duration <code>s</code> seconds bills <code>ceil(s / 60)</code> whole minutes.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>All four job arrays have the same length (up to 50). If they are empty, return <code>0</code>.</li>\n  <li><code>prRuns</code> and <code>mainRuns</code> are non-negative integers (at most <code>5000</code>), and <code>1 &lt;= branches[i] &lt;= 10</code>, so the total fits safely in a 32-bit integer.</li>\n  <li>Round up <strong>per individual branch execution</strong> before multiplying by <code>branches[i]</code> and run count: use exact integer ceiling <code>Math.floor((s + 59) / 60)</code> (or <code>0</code> when <code>s === 0</code>).</li>\n</ul>",
+      "problemHtmlVi": "<p>Để ước lượng hoá đơn CI mỗi tháng cho repo riêng của LabFlow, bạn đo số giây mỗi job chạy và chọn job nào chạy trên runner thuê của nhà cung cấp, job nào đưa về runner tự nuôi. Theo mô hình rút gọn làm tròn lên theo từng job (đúng luật GitHub Actions làm tròn lên phút nguyên cho từng job trên runner thuê và không tính phút cho self-hosted runner, đồng thời bỏ qua hệ số máy lớn, phí lưu trữ và lượt chạy lại), hãy tính tổng số phút chạy trên runner thuê trong một tháng.</p><p>Mỗi job <em>i</em> được mô tả bởi bốn mảng song song:</p><ul><li><code>seconds[i]</code>: thời lượng tính bằng giây nguyên của một nhánh ma trận trong một lượt chạy (từ <code>0</code> tới <code>3600</code>).</li><li><code>branches[i]</code>: số nhánh ma trận của job <em>i</em> (ví dụ <code>2</code> cho Node 22 và 24; ít nhất là <code>1</code>).</li><li><code>mainOnly[i]</code>: <code>true</code> nếu job <em>i</em> chỉ chạy khi push lên <code>main</code> (<code>mainRuns</code> lượt); <code>false</code> nếu chạy trên cả pull/merge request lẫn push lên <code>main</code> (<code>prRuns + mainRuns</code> lượt).</li><li><code>selfHosted[i]</code>: <code>true</code> nếu job <em>i</em> chạy trên runner của bạn (tốn <code>0</code> phút thuê); <code>false</code> nếu chạy trên runner nhà cung cấp cấp.</li></ul><p>Với mỗi lượt chạy của một nhánh trên runner thuê, thời lượng <code>0</code> giây tính <code>0</code> phút, còn mọi thời lượng dương <code>s</code> giây được làm tròn lên thành <code>ceil(s / 60)</code> phút nguyên.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Cả bốn mảng job có cùng độ dài (tối đa 50). Nếu mảng rỗng, trả về <code>0</code>.</li>\n  <li><code>prRuns</code> và <code>mainRuns</code> là số nguyên không âm (tối đa <code>5000</code>), và <code>1 &lt;= branches[i] &lt;= 10</code>, nên tổng luôn nằm gọn trong số nguyên 32-bit.</li>\n  <li>Làm tròn lên trên <strong>từng nhánh chạy riêng lẻ</strong> trước khi nhân với <code>branches[i]</code> và số lượt: dùng phép làm tròn lên nguyên chính xác <code>Math.floor((s + 59) / 60)</code> (bằng <code>0</code> khi <code>s === 0</code>).</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "monthlyHostedMinutes([144,270,78,72], [2,1,1,1], [false,true,true,true], [false,false,false,false], 200, 60)",
+          "output": "2100",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Skip any job where <code>selfHosted[i]</code> is <code>true</code> because self-hosted runners do not consume hosted compute minutes.|||Bỏ qua mọi job có <code>selfHosted[i]</code> là <code>true</code> vì self-hosted runner không trừ phút tính toán thuê.",
+        "For each hosted job, compute <code>billedMins = Math.floor((seconds[i] + 59) / 60)</code> and <code>runs = mainOnly[i] ? mainRuns : prRuns + mainRuns</code>, then add <code>billedMins * branches[i] * runs</code>.|||Với mỗi job thuê máy, tính <code>billedMins = Math.floor((seconds[i] + 59) / 60)</code> và <code>runs = mainOnly[i] ? mainRuns : prRuns + mainRuns</code>, rồi cộng <code>billedMins * branches[i] * runs</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns total monthly provider-hosted minutes rounded up per hosted job branch execution */\nfunction monthlyHostedMinutes(seconds, branches, mainOnly, selfHosted, prRuns, mainRuns) {\n  // Write your solution here\n  return -1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function monthlyHostedMinutes(seconds, branches, mainOnly, selfHosted, prRuns, mainRuns) {\n  let total = 0;\n  for (let i = 0; i < seconds.length; i++) {\n    if (selfHosted[i]) continue;\n    const billedMins = seconds[i] === 0 ? 0 : Math.floor((seconds[i] + 59) / 60);\n    const runs = mainOnly[i] ? mainRuns : prRuns + mainRuns;\n    total += billedMins * branches[i] * runs;\n  }\n  return total;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Run this estimate before committing to a CI plan or moving heavy jobs like matrix tests onto a self-hosted runner so the monthly bill never surprises the team.</p>",
+      "solutionExplanationHtmlVi": "<p>Chạy ước lượng này trước khi chốt gói CI hoặc chuyển các job nặng như test ma trận sang self-hosted runner để hoá đơn cuối tháng không làm cả đội bất ngờ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: monthlyHostedMinutes([144,270,78,72], [2,1,1,1], [false,true,true,true], [false,false,f...",
+              "vi": "Ca 1"
+            },
+            "goi": "monthlyHostedMinutes([144,270,78,72], [2,1,1,1], [false,true,true,true], [false,false,false,false], 200, 60)",
+            "mongDoi": 2100,
+            "du": {
+              "args": [
+                [
+                  144,
+                  270,
+                  78,
+                  72
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  false,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                200,
+                60
+              ],
+              "mong": 2100
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: monthlyHostedMinutes([144,270,78,72], [2,1,1,1], [false,true,true,true], [true,false,fa...",
+              "vi": "Ca 2"
+            },
+            "goi": "monthlyHostedMinutes([144,270,78,72], [2,1,1,1], [false,true,true,true], [true,false,false,true], 200, 60)",
+            "mongDoi": 420,
+            "du": {
+              "args": [
+                [
+                  144,
+                  270,
+                  78,
+                  72
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  false,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  false,
+                  false,
+                  true
+                ],
+                200,
+                60
+              ],
+              "mong": 420
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: monthlyHostedMinutes([60,61,1], [1,2,1], [false,true,false], [false,false,false], 10, 5)",
+              "vi": "Ca 3"
+            },
+            "goi": "monthlyHostedMinutes([60,61,1], [1,2,1], [false,true,false], [false,false,false], 10, 5)",
+            "mongDoi": 50,
+            "du": {
+              "args": [
+                [
+                  60,
+                  61,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  false,
+                  false
+                ],
+                10,
+                5
+              ],
+              "mong": 50
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "monthlyHostedMinutes([], [], [], [], 100, 50)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                [],
+                [],
+                100,
+                50
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "monthlyHostedMinutes([0,120,121], [3,1,2], [false,false,true], [false,false,false], 10, 0)",
+            "mongDoi": 20,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  120,
+                  121
+                ],
+                [
+                  3,
+                  1,
+                  2
+                ],
+                [
+                  false,
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  false,
+                  false
+                ],
+                10,
+                0
+              ],
+              "mong": 20
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "monthlyHostedMinutes([180,300], [2,1], [false,true], [true,true], 50, 20)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  180,
+                  300
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  true
+                ],
+                50,
+                20
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "monthlyHostedMinutes([20,20,20,65], [3,2,1,1], [false,false,true,true], [false,false,false,false], 0, 10)",
+            "mongDoi": 80,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  20,
+                  20,
+                  20,
+                  65
+                ],
+                [
+                  3,
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  false,
+                  false,
+                  true,
+                  true
+                ],
+                [
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                0,
+                10
+              ],
+              "mong": 80
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "monthlyHostedMinutes",
+          "kieu": "(int[] seconds, int[] branches, bool[] mainOnly, bool[] selfHosted, int prRuns, int mainRuns) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int monthlyHostedMinutes(int[] seconds, int[] branches, boolean[] mainOnly, boolean[] selfHosted, int prRuns, int mainRuns) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def monthlyHostedMinutes(self, seconds: List[int], branches: List[int], mainOnly: List[bool], selfHosted: List[bool], prRuns: int, mainRuns: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Summing all seconds across jobs or matrix branches first and rounding up once at the end, which undercounts short jobs like <code>scan</code> (78s) and <code>deploy</code> (72s).|||Cộng hết số giây của mọi job hoặc nhánh ma trận trước rồi mới làm tròn lên một lần ở cuối, làm thiếu phút ở các job ngắn như <code>scan</code> (78 giây) và <code>deploy</code> (72 giây)."
+        },
+        {
+          "loi": "Forgetting that jobs with <code>mainOnly[i] === false</code> run on <code>main</code> pushes as well as pull requests (using <code>prRuns</code> instead of <code>prRuns + mainRuns</code>).|||Quên rằng job có <code>mainOnly[i] === false</code> chạy cả khi push lên <code>main</code> chứ không chỉ trên PR (dùng <code>prRuns</code> thay vì <code>prRuns + mainRuns</code>)."
+        },
+        {
+          "loi": "Charging hosted minutes for jobs with <code>selfHosted[i] === true</code>, or rounding down with <code>Math.floor(s / 60)</code>.|||Tính luôn phút thuê cho job có <code>selfHosted[i] === true</code>, hoặc làm tròn xuống bằng <code>Math.floor(s / 60)</code>."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "compute minutes",
+          "vi": "phút tính toán"
+        },
+        {
+          "en": "self-hosted runner",
+          "vi": "runner tự host"
+        }
+      ]
+    },
+    {
+      "title": "Shortlist CI platforms by hard constraints first",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "constraint filtering",
+        "weighted scoring",
+        "multi-key sorting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>When writing an ADR to choose a CI platform for LabFlow, you filter by <strong>hard constraints</strong> first and compare weighted trade-offs only among the platforms that survive. Capabilities you have not checked yet (<code>\"unknown\"</code>) must never be treated as confirmed <code>\"yes\"</code> — they stay in the shortlist flagged with <code>\" (?)\"</code> so the team verifies them before signing a contract.</p><p>This is a simplified model of ADR platform screening: real choices also inspect pricing tiers, compliance contracts, and a pilot run. Given <code>platforms</code> (length <em>P</em>) with parallel arrays:</p><ul><li><code>caps[i]</code> (length <em>C</em>): capability status for constraint <em>c</em> — <code>\"yes\"</code>, <code>\"no\"</code>, or <code>\"unknown\"</code>.</li><li><code>maxSeats[i]</code>: seat cap for platform <em>i</em> (<code>0</code> means <strong>unlimited</strong>; a positive number means <code>teamSize &lt;= maxSeats[i]</code> is required).</li><li><code>scores[i]</code> (length <em>K</em>): non-negative integer scores on trade-off criteria.</li><li><code>required</code> (length <em>C</em>): <code>true</code> if constraint <em>c</em> is a hard constraint for this project; <code>false</code> constraints are ignored.</li><li><code>teamSize</code> (<code>&gt;= 1</code>) and <code>weights</code> (length <em>K</em>, non-negative integers): platform <em>i</em>’s weighted score is the sum of <code>scores[i][k] * weights[k]</code> (or <code>0</code> if <code>weights</code> is empty).</li></ul><p>Eliminate platform <em>i</em> if <code>maxSeats[i] &gt; 0 &amp;&amp; teamSize &gt; maxSeats[i]</code>, or if any constraint <em>c</em> with <code>required[c] === true</code> has <code>caps[i][c] === \"no\"</code>. Return the surviving platforms ordered by:</p><ul><li><strong>Confirmed</strong> platforms (every required constraint is <code>\"yes\"</code>, formatted as <code>platforms[i]</code>) come before <strong>needs-verification</strong> platforms (no required constraint is <code>\"no\"</code>, at least one required constraint is <code>\"unknown\"</code>, formatted as <code>platforms[i] + \" (?)\"</code>).</li><li>Within each group, higher weighted score comes first.</li><li>Ties in weighted score keep their original order in <code>platforms</code>.</li></ul>\n<h4>Requirements</h4>\n<ul>\n  <li>If <code>platforms</code> is empty or every platform is eliminated, return <code>[]</code>.</li>\n  <li>A platform with one required <code>\"unknown\"</code> and another required <code>\"no\"</code> must be <strong>eliminated</strong>, not flagged with <code>\" (?)\"</code>.</li>\n  <li><code>maxSeats[i] === 0</code> means unlimited seats; when <code>maxSeats[i] &gt; 0</code>, a team with <code>teamSize === maxSeats[i]</code> is allowed.</li>\n  <li>All scores are at most <code>100</code>, weights at most <code>100</code>, and <em>K</em> at most <code>50</code>, so weighted scores fit in a 32-bit integer.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khi viết ADR chọn nền CI cho LabFlow, bạn lọc theo <strong>ràng buộc cứng</strong> trước rồi mới so điểm đánh đổi trên những phương án còn lại. Các tính năng chưa kiểm chứng (<code>\"unknown\"</code>) không được coi là đã chắc chắn <code>\"yes\"</code> — chúng vẫn ở trong danh sách rút gọn nhưng gắn nhãn <code>\" (?)\"</code> để đội hỏi lại trước khi chốt hợp đồng.</p><p>Đây là mô hình rút gọn của bước sàng lọc nền tảng cho ADR; quyết định thật còn xem bảng giá, hợp đồng bảo mật và chạy thử trên một repo nhỏ. Cho <code>platforms</code> (độ dài <em>P</em>) cùng các mảng song song:</p><ul><li><code>caps[i]</code> (độ dài <em>C</em>): trạng thái đáp ứng ở ràng buộc <em>c</em> — <code>\"yes\"</code>, <code>\"no\"</code> hoặc <code>\"unknown\"</code>.</li><li><code>maxSeats[i]</code>: giới hạn số người của nền <em>i</em> (<code>0</code> nghĩa là <strong>không giới hạn</strong>; số dương nghĩa là cần <code>teamSize &lt;= maxSeats[i]</code>).</li><li><code>scores[i]</code> (độ dài <em>K</em>): các điểm nguyên không âm trên từng tiêu chí đánh đổi.</li><li><code>required</code> (độ dài <em>C</em>): <code>true</code> nếu ràng buộc <em>c</em> là ràng buộc cứng của dự án; các ràng buộc <code>false</code> được bỏ qua.</li><li><code>teamSize</code> (<code>&gt;= 1</code>) và <code>weights</code> (độ dài <em>K</em>, số nguyên không âm): tổng điểm có trọng số của nền <em>i</em> là tổng <code>scores[i][k] * weights[k]</code> (bằng <code>0</code> nếu <code>weights</code> rỗng).</li></ul><p>Loại nền <em>i</em> nếu <code>maxSeats[i] &gt; 0 &amp;&amp; teamSize &gt; maxSeats[i]</code>, hoặc tồn tại ràng buộc <em>c</em> có <code>required[c] === true</code> mà <code>caps[i][c] === \"no\"</code>. Trả về các nền còn lại theo thứ tự:</p><ul><li>Các nền <strong>đã xác nhận</strong> (mọi ràng buộc cứng đều là <code>\"yes\"</code>, ghi nguyên <code>platforms[i]</code>) đứng trước các nền <strong>cần hỏi lại</strong> (không có ràng buộc cứng nào là <code>\"no\"</code>, có ít nhất một ràng buộc cứng là <code>\"unknown\"</code>, ghi <code>platforms[i] + \" (?)\"</code>).</li><li>Trong cùng nhóm, nền có tổng điểm có trọng số cao hơn đứng trước.</li><li>Nếu bằng điểm nhau, giữ nguyên thứ tự ban đầu trong <code>platforms</code>.</li></ul>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Nếu <code>platforms</code> rỗng hoặc mọi nền đều bị loại, trả về <code>[]</code>.</li>\n  <li>Một nền vừa có ràng buộc cứng <code>\"unknown\"</code> vừa có ràng buộc cứng <code>\"no\"</code> phải bị <strong>loại</strong>, không được giữ lại với nhãn <code>\" (?)\"</code>.</li>\n  <li><code>maxSeats[i] === 0</code> nghĩa là không giới hạn người; khi <code>maxSeats[i] &gt; 0</code>, đội có <code>teamSize === maxSeats[i]</code> vẫn hợp lệ.</li>\n  <li>Mọi điểm không quá <code>100</code>, trọng số không quá <code>100</code> và <em>K</em> không quá <code>50</code>, nên điểm có trọng số luôn gọn trong số nguyên 32-bit.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "shortlistCiPlatforms([\"GitHub.com Team\",\"GitHub Enterprise Server\",\"GitLab Self-Managed Premium\",\"Jenkins (self-hosted)\"], [[\"no\",\"no\",\"yes\"],[\"yes\",\"unknown\",\"no\"],[\"yes\",\"yes\",\"no\"],[\"yes\",\"yes\",\"no\"]], [0,0,0,0], [[3,5,4],[4,2,5],[3,4,5],[5,1,2]], [true,true,false], 40, [6,1,1])",
+          "output": "[\"Jenkins (self-hosted)\",\"GitLab Self-Managed Premium\",\"GitHub Enterprise Server (?)\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "For each platform <em>i</em>, first check the seat cap (<code>maxSeats[i] &gt; 0 &amp;&amp; teamSize &gt; maxSeats[i]</code>), then scan all constraints <em>c</em> where <code>required[c]</code> is <code>true</code> to detect any <code>\"no\"</code> (eliminate) and any <code>\"unknown\"</code> (needs verification).|||Với từng nền <em>i</em>, kiểm tra giới hạn số người trước (<code>maxSeats[i] &gt; 0 &amp;&amp; teamSize &gt; maxSeats[i]</code>), rồi quét mọi ràng buộc <em>c</em> có <code>required[c]</code> là <code>true</code> để xem có <code>\"no\"</code> (loại) hay <code>\"unknown\"</code> (cần hỏi lại) không.",
+        "Keep confirmed and needs-verification candidates in separate lists (or attach a <code>tier</code> of 0 vs 1) and compute each survivor’s weighted score with a loop over <code>weights</code>.|||Tách các nền đã xác nhận và cần hỏi lại thành hai nhóm (hoặc gắn <code>tier</code> 0 và 1) rồi tính điểm có trọng số bằng một vòng lặp qua <code>weights</code>.",
+        "Sort by <code>tier</code> ascending, then <code>totalScore</code> descending, then original index ascending.|||Sắp theo <code>tier</code> tăng dần, rồi <code>totalScore</code> giảm dần, rồi chỉ số ban đầu tăng dần."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Returns surviving platforms: confirmed first, then \" (?)\" needs-verification, sorted by weighted score desc then input order */\nfunction shortlistCiPlatforms(platforms, caps, maxSeats, scores, required, teamSize, weights) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function shortlistCiPlatforms(platforms, caps, maxSeats, scores, required, teamSize, weights) {\n  const kept = [];\n  for (let i = 0; i < platforms.length; i++) {\n    if (maxSeats[i] > 0 && teamSize > maxSeats[i]) continue;\n    let rejected = false;\n    let unknown = false;\n    for (let c = 0; c < required.length; c++) {\n      if (!required[c]) continue;\n      if (caps[i][c] === 'no') {\n        rejected = true;\n        break;\n      }\n      if (caps[i][c] === 'unknown') unknown = true;\n    }\n    if (rejected) continue;\n    let total = 0;\n    for (let k = 0; k < weights.length; k++) total += scores[i][k] * weights[k];\n    kept.push({ i, tier: unknown ? 1 : 0, total, label: unknown ? platforms[i] + ' (?)' : platforms[i] });\n  }\n  kept.sort((a, b) => (a.tier - b.tier) || (b.total - a.total) || (a.i - b.i));\n  return kept.map((x) => x.label);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Use this filter before drafting an architecture decision record so every rejected option cites the exact constraint it failed and every open vendor question is called out explicitly.</p>",
+      "solutionExplanationHtmlVi": "<p>Dùng bộ lọc này trước khi viết bản ghi quyết định kiến trúc (ADR) để mọi phương án bị loại đều chỉ rõ ràng buộc nào không đạt và mọi điểm chưa kiểm với nhà cung cấp đều được đánh dấu rõ ràng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: shortlistCiPlatforms([\"GitHub.com Team\",\"GitHub Enterprise Server\",\"GitLab Self-Managed...",
+              "vi": "Ca 1"
+            },
+            "goi": "shortlistCiPlatforms([\"GitHub.com Team\",\"GitHub Enterprise Server\",\"GitLab Self-Managed Premium\",\"Jenkins (self-hosted)\"], [[\"no\",\"no\",\"yes\"],[\"yes\",\"unknown\",\"no\"],[\"yes\",\"yes\",\"no\"],[\"yes\",\"yes\",\"no\"]], [0,0,0,0], [[3,5,4],[4,2,5],[3,4,5],[5,1,2]], [true,true,false], 40, [6,1,1])",
+            "mongDoi": [
+              "Jenkins (self-hosted)",
+              "GitLab Self-Managed Premium",
+              "GitHub Enterprise Server (?)"
+            ],
+            "du": {
+              "args": [
+                [
+                  "GitHub.com Team",
+                  "GitHub Enterprise Server",
+                  "GitLab Self-Managed Premium",
+                  "Jenkins (self-hosted)"
+                ],
+                [
+                  [
+                    "no",
+                    "no",
+                    "yes"
+                  ],
+                  [
+                    "yes",
+                    "unknown",
+                    "no"
+                  ],
+                  [
+                    "yes",
+                    "yes",
+                    "no"
+                  ],
+                  [
+                    "yes",
+                    "yes",
+                    "no"
+                  ]
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  [
+                    3,
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    2,
+                    5
+                  ],
+                  [
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ]
+                ],
+                [
+                  true,
+                  true,
+                  false
+                ],
+                40,
+                [
+                  6,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                "Jenkins (self-hosted)",
+                "GitLab Self-Managed Premium",
+                "GitHub Enterprise Server (?)"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: shortlistCiPlatforms([\"GitLab.com Free\",\"GitHub.com Free\",\"GitLab.com Premium\"], [[\"yes...",
+              "vi": "Ca 2"
+            },
+            "goi": "shortlistCiPlatforms([\"GitLab.com Free\",\"GitHub.com Free\",\"GitLab.com Premium\"], [[\"yes\"],[\"yes\"],[\"yes\"]], [5,0,0], [[4,5],[5,4],[4,5]], [true], 6, [1,2])",
+            "mongDoi": [
+              "GitLab.com Premium",
+              "GitHub.com Free"
+            ],
+            "du": {
+              "args": [
+                [
+                  "GitLab.com Free",
+                  "GitHub.com Free",
+                  "GitLab.com Premium"
+                ],
+                [
+                  [
+                    "yes"
+                  ],
+                  [
+                    "yes"
+                  ],
+                  [
+                    "yes"
+                  ]
+                ],
+                [
+                  5,
+                  0,
+                  0
+                ],
+                [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                [
+                  true
+                ],
+                6,
+                [
+                  1,
+                  2
+                ]
+              ],
+              "mong": [
+                "GitLab.com Premium",
+                "GitHub.com Free"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: shortlistCiPlatforms([\"GitLab CI\",\"GitHub Actions\",\"Jenkins\"], [[\"yes\"],[\"yes\"],[\"yes\"]...",
+              "vi": "Ca 3"
+            },
+            "goi": "shortlistCiPlatforms([\"GitLab CI\",\"GitHub Actions\",\"Jenkins\"], [[\"yes\"],[\"yes\"],[\"yes\"]], [0,0,0], [[3,4,5],[3,5,4],[5,1,2]], [true], 5, [6,1,1])",
+            "mongDoi": [
+              "Jenkins",
+              "GitLab CI",
+              "GitHub Actions"
+            ],
+            "du": {
+              "args": [
+                [
+                  "GitLab CI",
+                  "GitHub Actions",
+                  "Jenkins"
+                ],
+                [
+                  [
+                    "yes"
+                  ],
+                  [
+                    "yes"
+                  ],
+                  [
+                    "yes"
+                  ]
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  [
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    3,
+                    5,
+                    4
+                  ],
+                  [
+                    5,
+                    1,
+                    2
+                  ]
+                ],
+                [
+                  true
+                ],
+                5,
+                [
+                  6,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                "Jenkins",
+                "GitLab CI",
+                "GitHub Actions"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "shortlistCiPlatforms([], [], [], [], [true], 5, [1])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                [],
+                [],
+                [
+                  true
+                ],
+                5,
+                [
+                  1
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "shortlistCiPlatforms([\"Free-5\",\"Free-4\"], [[\"yes\"],[\"yes\"]], [5,4], [[2],[5]], [true], 5, [1])",
+            "mongDoi": [
+              "Free-5"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Free-5",
+                  "Free-4"
+                ],
+                [
+                  [
+                    "yes"
+                  ],
+                  [
+                    "yes"
+                  ]
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  [
+                    2
+                  ],
+                  [
+                    5
+                  ]
+                ],
+                [
+                  true
+                ],
+                5,
+                [
+                  1
+                ]
+              ],
+              "mong": [
+                "Free-5"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "shortlistCiPlatforms([\"MixedFail\",\"NonReqIgnore\",\"UnkLow\",\"UnkHigh\"], [[\"unknown\",\"no\",\"yes\"],[\"yes\",\"yes\",\"unknown\"],[\"unknown\",\"yes\",\"no\"],[\"yes\",\"unknown\",\"no\"]], [0,0,0,0], [[5],[1],[2],[4]], [true,true,false], 10, [1])",
+            "mongDoi": [
+              "NonReqIgnore",
+              "UnkHigh (?)",
+              "UnkLow (?)"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "MixedFail",
+                  "NonReqIgnore",
+                  "UnkLow",
+                  "UnkHigh"
+                ],
+                [
+                  [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ],
+                  [
+                    "yes",
+                    "yes",
+                    "unknown"
+                  ],
+                  [
+                    "unknown",
+                    "yes",
+                    "no"
+                  ],
+                  [
+                    "yes",
+                    "unknown",
+                    "no"
+                  ]
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  [
+                    5
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    4
+                  ]
+                ],
+                [
+                  true,
+                  true,
+                  false
+                ],
+                10,
+                [
+                  1
+                ]
+              ],
+              "mong": [
+                "NonReqIgnore",
+                "UnkHigh (?)",
+                "UnkLow (?)"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "shortlistCiPlatforms([\"Alpha\",\"Beta\",\"Gamma\"], [[],[],[]], [3,0,5], [[],[],[]], [], 5, [])",
+            "mongDoi": [
+              "Beta",
+              "Gamma"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Alpha",
+                  "Beta",
+                  "Gamma"
+                ],
+                [
+                  [],
+                  [],
+                  []
+                ],
+                [
+                  3,
+                  0,
+                  5
+                ],
+                [
+                  [],
+                  [],
+                  []
+                ],
+                [],
+                5,
+                []
+              ],
+              "mong": [
+                "Beta",
+                "Gamma"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "shortlistCiPlatforms([\"GitHub.com Free\",\"GitLab.com Free\"], [[\"no\",\"yes\"],[\"yes\",\"yes\"]], [0,5], [[5],[5]], [true,false], 8, [1])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "GitHub.com Free",
+                  "GitLab.com Free"
+                ],
+                [
+                  [
+                    "no",
+                    "yes"
+                  ],
+                  [
+                    "yes",
+                    "yes"
+                  ]
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  [
+                    5
+                  ],
+                  [
+                    5
+                  ]
+                ],
+                [
+                  true,
+                  false
+                ],
+                8,
+                [
+                  1
+                ]
+              ],
+              "mong": []
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "shortlistCiPlatforms",
+          "kieu": "(string[] platforms, string[][] caps, int[] maxSeats, int[][] scores, bool[] required, int teamSize, int[] weights) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] shortlistCiPlatforms(String[] platforms, String[][] caps, int[] maxSeats, int[][] scores, boolean[] required, int teamSize, int[] weights) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def shortlistCiPlatforms(self, platforms: List[str], caps: List[List[str]], maxSeats: List[int], scores: List[List[int]], required: List[bool], teamSize: int, weights: List[int]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating <code>maxSeats[i] === 0</code> as zero seats instead of unlimited, which eliminates every unlimited platform.|||Hiểu <code>maxSeats[i] === 0</code> là 0 chỗ thay vì không giới hạn, làm loại sạch mọi nền không giới hạn người."
+        },
+        {
+          "loi": "Sorting purely by weighted score and letting an unverified <code>\" (?)\"</code> platform rank above a confirmed one.|||Chỉ sắp theo tổng điểm, để một nền chưa xác nhận <code>\" (?)\"</code> nhảy lên trước nền đã chắc chắn đáp ứng."
+        },
+        {
+          "loi": "Checking constraints where <code>required[c]</code> is <code>false</code>, or rejecting a team when <code>teamSize === maxSeats[i]</code>.|||Kiểm luôn các ràng buộc có <code>required[c]</code> là <code>false</code>, hoặc loại nhầm đội có <code>teamSize === maxSeats[i]</code>."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "hard constraint",
+          "vi": "ràng buộc cứng"
+        },
+        {
+          "en": "trade-off",
+          "vi": "đánh đổi"
+        },
+        {
+          "en": "ADR",
+          "vi": "bản ghi quyết định kiến trúc"
+        }
+      ]
+    }
+  ]
+}

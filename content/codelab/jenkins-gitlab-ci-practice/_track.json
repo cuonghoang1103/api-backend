@@ -1,0 +1,163 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "jenkins-gitlab-ci-practice",
+  "name": "Jenkins và GitLab CI: bài luyện đọc pipeline",
+  "language": "javascript",
+  "color": "#D33833",
+  "docsUrl": "https://www.jenkins.io/doc/book/pipeline/",
+  "status": "PUBLISHED",
+  "level": "INTERMEDIATE",
+  "description": "Bài luyện chấm tự động đi kèm khoá Jenkins và GitLab CI. Mỗi đề là một câu hỏi thật khi đọc pipeline: stage nào chạy, build nào bị xoá, rules nào khớp, cache nào trúng, bí mật nào lộ. Luật trong đề là mô hình rút gọn của công cụ thật, viết bằng JavaScript, Python hoặc Java, chạy ngay trong trình duyệt.",
+  "modules": [
+    {
+      "slug": "jgc-0-1-lab",
+      "name": "0.1 Lab setup: Jenkins, agent, and GitLab Runner",
+      "level": "BEGINNER",
+      "description": "Luyện: Dựng lab: Jenkins trong Docker, một project GitLab.com và GitLab Runner tại máy"
+    },
+    {
+      "slug": "jgc-1-2-controller-agent",
+      "name": "1.2 Controller, agents, executors and labels",
+      "level": "BEGINNER",
+      "description": "Luyện: Controller, agent, executor và label"
+    },
+    {
+      "slug": "jgc-1-4-freestyle-vs-pipeline",
+      "name": "1.4 Freestyle jobs vs Pipeline as code",
+      "level": "BEGINNER",
+      "description": "Luyện: Freestyle job vs Pipeline dưới dạng code"
+    },
+    {
+      "slug": "jgc-2-2-dieu-kien",
+      "name": "2.2 Conditions and build limits",
+      "level": "BEGINNER",
+      "description": "Luyện: when, environment, parameters và options"
+    },
+    {
+      "slug": "jgc-2-4-trigger",
+      "name": "2.4 Triggers, polling, and cron",
+      "level": "BEGINNER",
+      "description": "Luyện: Trigger: webhook, SCM polling, cron, job thượng nguồn, multibranch và build cho pull request"
+    },
+    {
+      "slug": "jgc-3-2-k8s-agent",
+      "name": "3.2 Kubernetes agents: pod templates",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Agent trên Kubernetes: pod template"
+    },
+    {
+      "slug": "jgc-3-3-bao-mat-agent",
+      "name": "3.3 Agent security",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Bảo mật agent: không build trên controller, cô lập build không tin cậy"
+    },
+    {
+      "slug": "jgc-4-2-credentials",
+      "name": "4.2 Credential types, scopes and withCredentials",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Loại credential, phạm vi và withCredentials"
+    },
+    {
+      "slug": "jgc-4-3-ro-ri",
+      "name": "4.3 How secrets leak in Jenkins",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Bí mật rò thế nào trong Jenkins: echo, nội suy chuỗi Groovy, log build, script console"
+    },
+    {
+      "slug": "jgc-5-3-plugin",
+      "name": "5.3 Plugins and security advisories",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Plugin: sức mạnh, địa ngục phụ thuộc và cảnh báo bảo mật"
+    },
+    {
+      "slug": "jgc-5-5-quyen",
+      "name": "5.5 Authentication and authorization",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Xác thực và phân quyền: matrix security, folder, SSO"
+    },
+    {
+      "slug": "jgc-6-3-runner",
+      "name": "6.3 Runners and executors",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Runner: shared, group, project; executor shell, docker, kubernetes"
+    },
+    {
+      "slug": "jgc-6-4-rules",
+      "name": "6.4 Rules, workflow:rules, and MR pipelines",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: rules, workflow:rules và merge request pipeline"
+    },
+    {
+      "slug": "jgc-7-1-needs-dag",
+      "name": "7.1 needs and DAG pipelines, parallel and matrix",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: needs và pipeline dạng DAG, parallel và matrix"
+    },
+    {
+      "slug": "jgc-7-2-cache-artifacts",
+      "name": "7.2 cache vs artifacts, and why builds are slow",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: cache vs artifacts, và vì sao build chậm"
+    },
+    {
+      "slug": "jgc-8-1-registry",
+      "name": "8.1 Container registry and image builds",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Build ảnh và đẩy lên container registry của GitLab"
+    },
+    {
+      "slug": "jgc-8-3-deploy-vps",
+      "name": "8.3 Deploying to a VPS over SSH",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Deploy lên VPS qua SSH từ GitLab CI"
+    },
+    {
+      "slug": "jgc-9-1-ban-goc",
+      "name": "9.1 Reference pipeline on GitHub Actions",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Pipeline gốc trên GitHub Actions: test, build, quét, deploy có duyệt"
+    },
+    {
+      "slug": "jgc-9-4-bang-doi-chieu",
+      "name": "9.4 Side-by-side table and choosing a platform",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Bảng đối chiếu và cách chọn nền tảng"
+    },
+    {
+      "slug": "jgc-10-1-sao-luu-nang-cap",
+      "name": "10.1 Backing up and upgrading Jenkins",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Sao lưu và nâng cấp Jenkins mà không mất cuối tuần"
+    },
+    {
+      "slug": "jgc-10-4-su-co",
+      "name": "10.4 Runbook: five CI incidents",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Runbook: năm sự cố CI bạn sẽ gặp đầu tiên"
+    },
+    {
+      "slug": "jgc-11-1-cau-hoi-jenkins",
+      "name": "11.1 Jenkins interview questions",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Câu hỏi phỏng vấn Jenkins"
+    },
+    {
+      "slug": "jgc-11-3-cau-chuyen",
+      "name": "11.3 Telling your pipeline story",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Kể câu chuyện pipeline của bạn: repo hồ sơ và phần trình bày hai phút"
+    },
+    {
+      "slug": "jgc-12-1-jenkins",
+      "name": "12.1 Jenkins capstone: JCasC, agents, and pipelines",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Jenkins: controller dựng bằng JCasC, agent Docker, shared library, Jenkinsfile đầy đủ"
+    },
+    {
+      "slug": "jgc-12-2-gitlab",
+      "name": "12.2 GitLab CI capstone: DAG, scoped keys, and gates",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: GitLab CI: pipeline DAG, registry, environment có bảo vệ, review app"
+    }
+  ]
+}

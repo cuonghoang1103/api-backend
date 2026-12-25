@@ -1,0 +1,163 @@
+{
+  "groupSlug": "cuongthai",
+  "slug": "azure-devops-practice",
+  "name": "Azure DevOps: bài luyện vận hành",
+  "language": "javascript",
+  "color": "#0078D4",
+  "docsUrl": "https://learn.microsoft.com/azure/devops/",
+  "status": "PUBLISHED",
+  "level": "INTERMEDIATE",
+  "description": "Bài luyện chấm tự động đi kèm khoá Azure DevOps. Mỗi đề là một quyết định của người trực vận hành: quyền nào thắng, thẻ ảnh nào giữ, slot nào nhận khách, bản nào phải lùi. Luật trong đề là mô hình rút gọn của Azure thật, viết bằng JavaScript, Python hoặc Java, chạy ngay trong trình duyệt, không cần tài khoản cloud.",
+  "modules": [
+    {
+      "slug": "azd-0-1-lab",
+      "name": "0.1 Lab setup",
+      "level": "BEGINNER",
+      "description": "Luyện: Dựng lab: tài khoản miễn phí, ngân sách và cảnh báo trước tiên, Azure CLI, tổ chức Azure DevOps"
+    },
+    {
+      "slug": "azd-1-2-phan-cap",
+      "name": "1.2 Resource hierarchy",
+      "level": "BEGINNER",
+      "description": "Luyện: Tenant, management group, subscription, resource group"
+    },
+    {
+      "slug": "azd-1-4-chi-phi",
+      "name": "1.4 Pricing, budgets, and cost analysis",
+      "level": "BEGINNER",
+      "description": "Luyện: Tính tiền, gói miễn phí, ngân sách và phân tích chi phí"
+    },
+    {
+      "slug": "azd-2-2-rbac",
+      "name": "2.2 Azure RBAC: roles, scopes and assignments",
+      "level": "BEGINNER",
+      "description": "Luyện: Azure RBAC: role, phạm vi và gán quyền"
+    },
+    {
+      "slug": "azd-2-4-su-co-danh-tinh",
+      "name": "2.4 Identity incidents: Storm-0558 and Midnight Blizzard",
+      "level": "BEGINNER",
+      "description": "Luyện: Sự cố danh tính có nguồn: Storm-0558 (2023) và Midnight Blizzard (2024)"
+    },
+    {
+      "slug": "azd-3-1-vnet",
+      "name": "3.1 VNets, subnets, NSGs, and peering",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: VNet, subnet, NSG so với VPC và security group"
+    },
+    {
+      "slug": "azd-3-4-dns-bastion-vpn",
+      "name": "3.4 Azure DNS, Bastion, and hybrid connectivity",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Azure DNS, Bastion và kết nối lai (VPN Gateway, ExpressRoute) nhìn tổng thể"
+    },
+    {
+      "slug": "azd-4-2-vmss",
+      "name": "4.2 Availability and scale: VM Scale Sets",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Sẵn sàng và mở rộng: availability zone, availability set, VM Scale Sets"
+    },
+    {
+      "slug": "azd-4-3-app-service",
+      "name": "4.3 App Service: plans, settings, and slots",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: App Service: deploy Node và Spring Boot không quản lý server"
+    },
+    {
+      "slug": "azd-5-1-acr",
+      "name": "5.1 Azure Container Registry",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Azure Container Registry: push, pull bằng managed identity, ACR Tasks"
+    },
+    {
+      "slug": "azd-5-2-aks",
+      "name": "5.2 Azure Kubernetes Service",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: AKS: Azure quản lý gì và cái gì vẫn là của bạn"
+    },
+    {
+      "slug": "azd-6-1-storage",
+      "name": "6.1 Storage accounts and Blob Storage",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Storage account và Blob Storage: tầng lưu, SAS token, truy cập công khai"
+    },
+    {
+      "slug": "azd-6-2-du-phong-files",
+      "name": "6.2 Redundancy, access tiers, and lifecycle",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Dự phòng và các kiểu lưu trữ khác: LRS/ZRS/GRS, tầng truy cập, Azure Files, vòng đời"
+    },
+    {
+      "slug": "azd-7-3-canh-bao",
+      "name": "7.3 Alerts, action groups and a first runbook",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Cảnh báo, action group và runbook đầu tiên"
+    },
+    {
+      "slug": "azd-7-4-backup-dr",
+      "name": "7.4 Azure Backup and Site Recovery",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Azure Backup và Site Recovery: bản sao lưu bạn đã thật sự khôi phục"
+    },
+    {
+      "slug": "azd-8-1-boards",
+      "name": "8.1 Azure Boards: work items, sprints, queries",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Azure Boards: work item, backlog, sprint, truy vấn"
+    },
+    {
+      "slug": "azd-8-2-repos",
+      "name": "8.2 Azure Repos: branch policies and pull requests",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Azure Repos: chính sách nhánh, pull request, người review bắt buộc"
+    },
+    {
+      "slug": "azd-9-3-agent",
+      "name": "9.3 Agents and agent pools",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Agent của Microsoft vs agent tự host và agent pool"
+    },
+    {
+      "slug": "azd-9-6-artifacts",
+      "name": "9.6 Azure Artifacts",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Azure Artifacts: feed gói cho npm, Maven và NuGet, nguồn upstream và thời hạn giữ"
+    },
+    {
+      "slug": "azd-10-2-terraform-azurerm",
+      "name": "10.2 Terraform azurerm and remote state",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Terraform với provider azurerm và state từ xa trên Blob Storage"
+    },
+    {
+      "slug": "azd-10-3-pipeline-iac",
+      "name": "10.3 IaC pipelines with approval and policy",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Chạy Bicep hoặc Terraform từ Azure Pipelines có duyệt"
+    },
+    {
+      "slug": "azd-11-1-chung-chi",
+      "name": "11.1 Azure certifications",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: AZ-900, AZ-104 và AZ-400: phạm vi, thứ tự, có đáng với sinh viên không"
+    },
+    {
+      "slug": "azd-11-3-ho-so",
+      "name": "11.3 A portfolio project that proves it",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Một dự án hồ sơ chứng minh được"
+    },
+    {
+      "slug": "azd-12-2-pipeline",
+      "name": "12.2 Azure Pipelines: deploy, verify, and roll back",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Azure Pipelines: build, test, quét, deploy staging, duyệt production"
+    },
+    {
+      "slug": "azd-12-3-van-hanh",
+      "name": "12.3 Operate and hand over",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Vận hành và bàn giao: dashboard, cảnh báo, runbook, báo cáo chi phí"
+    }
+  ]
+}

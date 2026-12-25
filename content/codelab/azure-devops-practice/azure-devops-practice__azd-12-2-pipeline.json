@@ -1,0 +1,841 @@
+{
+  "trackSlug": "azure-devops-practice",
+  "moduleSlug": "azd-12-2-pipeline",
+  "lesson": {
+    "course": "azure-devops",
+    "slug": "azd-12-2-pipeline"
+  },
+  "exercises": [
+    {
+      "title": "LabFlow post-deploy smoke test",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "early exit",
+        "retry budget",
+        "deployment verification"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>After deploying LabFlow to the staging slot or swapping into production, the pipeline runs <code>smoke.sh</code> in three strict steps: retry <code>/healthz</code> until it returns HTTP <code>200</code>, verify <code>/version</code> reports the deployed commit SHA, and check core routes such as <code>/api/v1/rooms</code> and <code>/api/v1/gifs</code>.</p><p>This is a simplified model of <code>smoke.sh</code>: instead of running live <code>curl</code> calls with sleep delays, you receive pre-recorded HTTP status codes and the extracted SHA, and apply the exact same fail-fast order:</p><ul><li><strong>Step 1 — Health:</strong> inspect up to the first <code>maxTries</code> status codes in <code>healthCodes</code>. If at least one of them is <code>200</code>, this step passes; otherwise return <code>\"FAIL_HEALTH\"</code>.</li><li><strong>Step 2 — Version:</strong> only checked if Step 1 passes. This step passes if and only if <code>versionCode</code> is <code>200</code> and <code>gotSha</code> equals <code>expectedSha</code>; otherwise return <code>\"FAIL_VERSION\"</code>.</li><li><strong>Step 3 — Core routes:</strong> only checked if Steps 1 and 2 pass. Every status code in <code>routeCodes</code> must be <code>200</code>; otherwise return <code>\"FAIL_ROUTE\"</code>.</li></ul><p>If all three steps pass, return <code>\"PASS\"</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li><code>maxTries</code> is a positive integer (<code>&gt;= 1</code>) and <code>expectedSha</code> is a non-empty string.</li>\n  <li>If <code>healthCodes</code> is empty, Step 1 fails and you must return <code>\"FAIL_HEALTH\"</code>. If <code>healthCodes</code> has fewer than <code>maxTries</code> entries, inspect all available entries.</li>\n  <li>If <code>routeCodes</code> is empty and Steps 1 and 2 pass, Step 3 passes and you return <code>\"PASS\"</code>.</li>\n  <li>Return the first failing step in order (<code>FAIL_HEALTH</code> before <code>FAIL_VERSION</code> before <code>FAIL_ROUTE</code>).</li>\n</ul>",
+      "problemHtmlVi": "<p>Sau khi đưa LabFlow lên slot staging hoặc swap sang production, pipeline chạy <code>smoke.sh</code> theo đúng ba bước: thử lại <code>/healthz</code> tới khi trả HTTP <code>200</code>, kiểm <code>/version</code> khai đúng SHA của bản vừa deploy, và gọi các route cốt lõi như <code>/api/v1/rooms</code> và <code>/api/v1/gifs</code>.</p><p>Đây là mô hình rút gọn của <code>smoke.sh</code>: thay vì gọi <code>curl</code> thật và chờ giữa các lần thử, bạn nhận sẵn các mã HTTP cùng SHA đọc được, và áp đúng thứ tự dừng sớm như script thật:</p><ul><li><strong>Bước 1 — Sống:</strong> chỉ xem tối đa <code>maxTries</code> mã đầu tiên trong <code>healthCodes</code>. Nếu có ít nhất một mã bằng <code>200</code> thì đạt; ngược lại trả về <code>\"FAIL_HEALTH\"</code>.</li><li><strong>Bước 2 — Đúng bản:</strong> chỉ kiểm khi Bước 1 đạt. Bước này đạt khi và chỉ khi <code>versionCode</code> bằng <code>200</code> và <code>gotSha</code> bằng <code>expectedSha</code>; ngược lại trả về <code>\"FAIL_VERSION\"</code>.</li><li><strong>Bước 3 — Route cốt lõi:</strong> chỉ kiểm khi Bước 1 và 2 đạt. Mọi mã trong <code>routeCodes</code> đều phải bằng <code>200</code>; ngược lại trả về <code>\"FAIL_ROUTE\"</code>.</li></ul><p>Nếu cả ba bước đều đạt, trả về <code>\"PASS\"</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li><code>maxTries</code> là số nguyên dương (<code>&gt;= 1</code>) và <code>expectedSha</code> là chuỗi khác rỗng.</li>\n  <li>Nếu <code>healthCodes</code> rỗng, Bước 1 không đạt và phải trả về <code>\"FAIL_HEALTH\"</code>. Nếu <code>healthCodes</code> có ít hơn <code>maxTries</code> phần tử, xem hết các phần tử hiện có.</li>\n  <li>Nếu <code>routeCodes</code> rỗng và Bước 1, 2 đều đạt thì Bước 3 đạt và trả về <code>\"PASS\"</code>.</li>\n  <li>Trả về lỗi của bước đầu tiên không đạt theo đúng thứ tự (<code>FAIL_HEALTH</code> trước <code>FAIL_VERSION</code> trước <code>FAIL_ROUTE</code>).</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "smokeTestVerdict([200], 5, 200, \"a1b2c3d\", \"a1b2c3d\", [200,200])",
+          "output": "\"PASS\"",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Loop <code>i</code> from <code>0</code> up to <code>Math.min(healthCodes.length, maxTries) - 1</code> to see whether <code>200</code> appears within the retry budget.|||Duyệt <code>i</code> từ <code>0</code> tới <code>Math.min(healthCodes.length, maxTries) - 1</code> để xem có mã <code>200</code> nào trong hạn mức thử lại không.",
+        "Check <code>versionCode !== 200 || gotSha !== expectedSha</code> only after the health loop succeeds.|||Chỉ kiểm <code>versionCode !== 200 || gotSha !== expectedSha</code> sau khi vòng lặp kiểm sức khoẻ đã đạt.",
+        "Finally, loop through <code>routeCodes</code> and return <code>\"FAIL_ROUTE\"</code> on the first code not equal to <code>200</code>; return <code>\"PASS\"</code> if the loop finishes.|||Cuối cùng, duyệt <code>routeCodes</code> và trả <code>\"FAIL_ROUTE\"</code> ngay khi gặp mã khác <code>200</code>; nếu hết mảng thì trả <code>\"PASS\"</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** Evaluates LabFlow smoke test results: PASS, FAIL_HEALTH, FAIL_VERSION, or FAIL_ROUTE */\nfunction smokeTestVerdict(healthCodes, maxTries, versionCode, gotSha, expectedSha, routeCodes) {\n  // Write your solution here\n  return '';\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function smokeTestVerdict(healthCodes, maxTries, versionCode, gotSha, expectedSha, routeCodes) {\n  const limit = Math.min(healthCodes.length, maxTries);\n  let healthy = false;\n  for (let i = 0; i < limit; i++) {\n    if (healthCodes[i] === 200) {\n      healthy = true;\n      break;\n    }\n  }\n  if (!healthy) return 'FAIL_HEALTH';\n  if (versionCode !== 200 || gotSha !== expectedSha) return 'FAIL_VERSION';\n  for (let i = 0; i < routeCodes.length; i++) {\n    if (routeCodes[i] !== 200) return 'FAIL_ROUTE';\n  }\n  return 'PASS';\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>During on-call releases, a fast three-step smoke check separates a slow startup from a dead container, a stale image, or an unmounted API route before traffic stays on a broken build.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi trực phát hành, bộ smoke test ba bước giúp phân biệt nhanh ứng dụng khởi động chậm với container hỏng, ảnh cũ chưa cập nhật, hay route API bị thiếu trước khi giữ lưu lượng trên bản lỗi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: smokeTestVerdict([200], 5, 200, \"a1b2c3d\", \"a1b2c3d\", [200,200])",
+              "vi": "Ca 1"
+            },
+            "goi": "smokeTestVerdict([200], 5, 200, \"a1b2c3d\", \"a1b2c3d\", [200,200])",
+            "mongDoi": "PASS",
+            "du": {
+              "args": [
+                [
+                  200
+                ],
+                5,
+                200,
+                "a1b2c3d",
+                "a1b2c3d",
+                [
+                  200,
+                  200
+                ]
+              ],
+              "mong": "PASS"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: smokeTestVerdict([503,503,503,200], 5, 200, \"a1b2c3d\", \"a1b2c3d\", [200,200])",
+              "vi": "Ca 2"
+            },
+            "goi": "smokeTestVerdict([503,503,503,200], 5, 200, \"a1b2c3d\", \"a1b2c3d\", [200,200])",
+            "mongDoi": "PASS",
+            "du": {
+              "args": [
+                [
+                  503,
+                  503,
+                  503,
+                  200
+                ],
+                5,
+                200,
+                "a1b2c3d",
+                "a1b2c3d",
+                [
+                  200,
+                  200
+                ]
+              ],
+              "mong": "PASS"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: smokeTestVerdict([200], 5, 200, \"a1b2c3d\", \"a1b2c3d\", [200,404])",
+              "vi": "Ca 3"
+            },
+            "goi": "smokeTestVerdict([200], 5, 200, \"a1b2c3d\", \"a1b2c3d\", [200,404])",
+            "mongDoi": "FAIL_ROUTE",
+            "du": {
+              "args": [
+                [
+                  200
+                ],
+                5,
+                200,
+                "a1b2c3d",
+                "a1b2c3d",
+                [
+                  200,
+                  404
+                ]
+              ],
+              "mong": "FAIL_ROUTE"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "smokeTestVerdict([503,503,503,200], 3, 200, \"a1b2c3d\", \"a1b2c3d\", [200,200])",
+            "mongDoi": "FAIL_HEALTH",
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  503,
+                  503,
+                  503,
+                  200
+                ],
+                3,
+                200,
+                "a1b2c3d",
+                "a1b2c3d",
+                [
+                  200,
+                  200
+                ]
+              ],
+              "mong": "FAIL_HEALTH"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "smokeTestVerdict([200], 5, 200, \"old0000\", \"a1b2c3d\", [200,404])",
+            "mongDoi": "FAIL_VERSION",
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  200
+                ],
+                5,
+                200,
+                "old0000",
+                "a1b2c3d",
+                [
+                  200,
+                  404
+                ]
+              ],
+              "mong": "FAIL_VERSION"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "smokeTestVerdict([503,200], 2, 500, \"a1b2c3d\", \"a1b2c3d\", [200])",
+            "mongDoi": "FAIL_VERSION",
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  503,
+                  200
+                ],
+                2,
+                500,
+                "a1b2c3d",
+                "a1b2c3d",
+                [
+                  200
+                ]
+              ],
+              "mong": "FAIL_VERSION"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "smokeTestVerdict([], 5, 200, \"\", \"a1b2c3d\", [])",
+            "mongDoi": "FAIL_HEALTH",
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                5,
+                200,
+                "",
+                "a1b2c3d",
+                []
+              ],
+              "mong": "FAIL_HEALTH"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "smokeTestVerdict([502,200], 2, 200, \"f9e8d7c\", \"f9e8d7c\", [])",
+            "mongDoi": "PASS",
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  502,
+                  200
+                ],
+                2,
+                200,
+                "f9e8d7c",
+                "f9e8d7c",
+                []
+              ],
+              "mong": "PASS"
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "smokeTestVerdict",
+          "kieu": "(int[] healthCodes, int maxTries, int versionCode, string gotSha, string expectedSha, int[] routeCodes) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String smokeTestVerdict(int[] healthCodes, int maxTries, int versionCode, String gotSha, String expectedSha, int[] routeCodes) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def smokeTestVerdict(self, healthCodes: List[int], maxTries: int, versionCode: int, gotSha: str, expectedSha: str, routeCodes: List[int]) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Scanning the entire <code>healthCodes</code> array and ignoring <code>maxTries</code>, which accepts a <code>200</code> that arrived after the retry budget ran out.|||Duyệt hết mảng <code>healthCodes</code> mà bỏ qua <code>maxTries</code>, vô tình chấp nhận mã <code>200</code> đến sau khi đã hết số lần thử."
+        },
+        {
+          "loi": "Checking only <code>healthCodes[0] === 200</code>, which rejects a slow-starting Node app that returns <code>503</code> during its first few seconds.|||Chỉ kiểm <code>healthCodes[0] === 200</code>, làm đỏ oan ứng dụng Node khởi động chậm trả <code>503</code> vài giây đầu."
+        },
+        {
+          "loi": "Comparing <code>gotSha === expectedSha</code> without checking <code>versionCode === 200</code>, or checking routes before verifying the version.|||Chỉ so <code>gotSha === expectedSha</code> mà quên kiểm <code>versionCode === 200</code>, hoặc kiểm route trước khi kiểm phiên bản."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "smoke test",
+          "vi": "kiểm tra khói"
+        },
+        {
+          "en": "retry budget",
+          "vi": "hạn mức thử lại"
+        }
+      ]
+    },
+    {
+      "title": "Trace LabFlow slot deployments and rollbacks",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 16,
+      "points": 20,
+      "concepts": [
+        "state machine",
+        "pipeline conditions",
+        "slot swap",
+        "rollback"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>LabFlow deploys through three Azure Pipelines stages: <code>Build</code>, <code>DeployStaging</code> (only for <code>refs/heads/main</code>), and <code>DeployProd</code> (manual approval on <code>labflow-production</code>, then <code>swap</code>, <code>verify</code>, and conditional <code>rollback</code>). You start with commit SHA <code>initialProd</code> in the <code>production</code> slot and <code>initialStaging</code> in the <code>staging</code> slot (either may be <code>\"\"</code>).</p><p>This is a simplified model of Azure Pipelines and App Service slot swaps: slot settings, warm-up pings, and cancellation states are omitted, while keeping the real condition and swap rules. Process each run in <code>runs</code> in order, where <code>runs[i]</code> is <code>[branch, sha, build, stagingSmoke, approval, swap, prodSmoke]</code>:</p><ul><li>If <code>build !== \"pass\"</code>, both deploy stages are skipped and slots stay unchanged: record <code>[\"BUILD_FAILED\", prod, staging]</code>.</li><li>Else if <code>branch !== \"refs/heads/main\"</code> (exact match), both deploy stages are skipped and slots stay unchanged: record <code>[\"SKIPPED_BRANCH\", prod, staging]</code>.</li><li>Else the artifact is uploaded to staging (<code>staging</code> becomes <code>sha</code>, while <code>prod</code> stays unchanged). If <code>stagingSmoke !== \"pass\"</code>, <code>DeployProd</code> is skipped: record <code>[\"STAGING_FAILED\", prod, staging]</code>.</li><li>Else if <code>approval !== \"approved\"</code> (for example <code>\"rejected\"</code> or <code>\"timeout\"</code>), <code>DeployProd</code> stops before swapping: record <code>[\"NOT_APPROVED\", prod, staging]</code>.</li><li>Else if <code>swap !== \"pass\"</code>, App Service cancels the swap so slots are <strong>not</strong> exchanged, and both <code>verify</code> and <code>rollback</code> are skipped: record <code>[\"SWAP_FAILED\", prod, staging]</code>.</li><li>Else <code>swap</code> succeeds and exchanges <code>prod</code> and <code>staging</code>. If <code>prodSmoke === \"pass\"</code>, <code>rollback</code> is skipped: record <code>[\"DEPLOYED\", prod, staging]</code>. Otherwise <code>rollback</code> runs and swaps the two slots back: record <code>[\"ROLLED_BACK\", prod, staging]</code>.</li></ul><p>Return the list of <code>[outcome, prod, staging]</code> records, one per run.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>If <code>runs</code> is empty, return <code>[]</code>.</li>\n  <li>Each run starts from the <code>prod</code> and <code>staging</code> SHAs left by the previous run.</li>\n  <li>Branch matching is exact: <code>\"main\"</code> or <code>\"refs/heads/main-fix\"</code> does not match <code>\"refs/heads/main\"</code>.</li>\n  <li>Do not mutate the input array <code>runs</code>.</li>\n</ul>",
+      "problemHtmlVi": "<p>LabFlow triển khai qua ba stage Azure Pipelines: <code>Build</code>, <code>DeployStaging</code> (chỉ cho <code>refs/heads/main</code>), và <code>DeployProd</code> (duyệt tay ở <code>labflow-production</code>, rồi <code>swap</code>, <code>verify</code>, và <code>rollback</code> có điều kiện). Ban đầu slot <code>production</code> đang chạy SHA <code>initialProd</code> và slot <code>staging</code> đang giữ <code>initialStaging</code> (một trong hai có thể là <code>\"\"</code>).</p><p>Đây là mô hình rút gọn của Azure Pipelines và App Service slot swap: bỏ qua chi tiết slot setting, warm-up và trạng thái hủy giữa chừng, nhưng giữ đúng quy tắc điều kiện stage/job và quy tắc hoán đổi slot thật. Xử lý lần lượt từng phần tử trong <code>runs</code>, trong đó <code>runs[i]</code> là <code>[branch, sha, build, stagingSmoke, approval, swap, prodSmoke]</code>:</p><ul><li>Nếu <code>build !== \"pass\"</code>, bỏ qua cả hai stage deploy và không đổi slot: ghi <code>[\"BUILD_FAILED\", prod, staging]</code>.</li><li>Ngược lại, nếu <code>branch !== \"refs/heads/main\"</code> (khớp chính xác), bỏ qua cả hai stage deploy và không đổi slot: ghi <code>[\"SKIPPED_BRANCH\", prod, staging]</code>.</li><li>Ngược lại, gói dựng được đẩy lên staging (<code>staging</code> đổi thành <code>sha</code>, còn <code>prod</code> giữ nguyên). Nếu <code>stagingSmoke !== \"pass\"</code>, bỏ qua <code>DeployProd</code>: ghi <code>[\"STAGING_FAILED\", prod, staging]</code>.</li><li>Ngược lại, nếu <code>approval !== \"approved\"</code> (ví dụ <code>\"rejected\"</code> hoặc <code>\"timeout\"</code>), <code>DeployProd</code> dừng trước khi swap: ghi <code>[\"NOT_APPROVED\", prod, staging]</code>.</li><li>Ngược lại, nếu <code>swap !== \"pass\"</code>, App Service hủy swap nên hai slot <strong>không</strong> hoán đổi, đồng thời bỏ qua cả <code>verify</code> lẫn <code>rollback</code>: ghi <code>[\"SWAP_FAILED\", prod, staging]</code>.</li><li>Ngược lại, <code>swap</code> thành công và hoán đổi <code>prod</code> với <code>staging</code>. Nếu <code>prodSmoke === \"pass\"</code>, bỏ qua <code>rollback</code>: ghi <code>[\"DEPLOYED\", prod, staging]</code>. Ngược lại, <code>rollback</code> chạy và hoán đổi hai slot ngược lại: ghi <code>[\"ROLLED_BACK\", prod, staging]</code>.</li></ul><p>Trả về mảng các bản ghi <code>[outcome, prod, staging]</code> tương ứng từng lần chạy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Nếu <code>runs</code> rỗng, trả về <code>[]</code>.</li>\n  <li>Mỗi lần chạy tiếp nối trạng thái <code>prod</code> và <code>staging</code> còn lại từ lần chạy trước đó.</li>\n  <li>So nhánh theo đúng chuỗi nguyên văn: <code>\"main\"</code> hay <code>\"refs/heads/main-fix\"</code> đều không khớp <code>\"refs/heads/main\"</code>.</li>\n  <li>Không sửa mảng đầu vào <code>runs</code>.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "traceSlotDeployments(\"v1\", \"\", [[\"refs/heads/main\",\"v2\",\"pass\",\"pass\",\"approved\",\"pass\",\"pass\"]])",
+          "output": "[[\"DEPLOYED\",\"v2\",\"v1\"]]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep two variables <code>prod</code> and <code>staging</code> initialized from <code>initialProd</code> and <code>initialStaging</code>, and walk through <code>runs</code> in order.|||Giữ hai biến <code>prod</code> và <code>staging</code> khởi tạo từ <code>initialProd</code> và <code>initialStaging</code>, rồi duyệt lần lượt từng phần tử của <code>runs</code>.",
+        "Update <code>staging = sha</code> as soon as both <code>build === \"pass\"</code> and <code>branch === \"refs/heads/main\"</code> hold, before checking <code>stagingSmoke</code> and <code>approval</code>.|||Cập nhật <code>staging = sha</code> ngay khi <code>build === \"pass\"</code> và <code>branch === \"refs/heads/main\"</code>, trước khi kiểm <code>stagingSmoke</code> và <code>approval</code>.",
+        "Only swap <code>prod</code> and <code>staging</code> when <code>swap === \"pass\"</code>. If <code>prodSmoke !== \"pass\"</code> after a successful swap, swap them a second time for rollback.|||Chỉ hoán đổi <code>prod</code> và <code>staging</code> khi <code>swap === \"pass\"</code>. Nếu sau khi swap thành công mà <code>prodSmoke !== \"pass\"</code>, hoán đổi lần nữa để quay lui."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/** runs[i] = [branch, sha, build, stagingSmoke, approval, swap, prodSmoke]. Returns [outcome, prod, staging] per run */\nfunction traceSlotDeployments(initialProd, initialStaging, runs) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "function traceSlotDeployments(initialProd, initialStaging, runs) {\n  let prod = initialProd;\n  let staging = initialStaging;\n  const out = [];\n  for (let i = 0; i < runs.length; i++) {\n    const [branch, sha, build, stagingSmoke, approval, swap, prodSmoke] = runs[i];\n    if (build !== 'pass') {\n      out.push(['BUILD_FAILED', prod, staging]);\n      continue;\n    }\n    if (branch !== 'refs/heads/main') {\n      out.push(['SKIPPED_BRANCH', prod, staging]);\n      continue;\n    }\n    staging = sha;\n    if (stagingSmoke !== 'pass') {\n      out.push(['STAGING_FAILED', prod, staging]);\n      continue;\n    }\n    if (approval !== 'approved') {\n      out.push(['NOT_APPROVED', prod, staging]);\n      continue;\n    }\n    if (swap !== 'pass') {\n      out.push(['SWAP_FAILED', prod, staging]);\n      continue;\n    }\n    let tmp = prod;\n    prod = staging;\n    staging = tmp;\n    if (prodSmoke === 'pass') {\n      out.push(['DEPLOYED', prod, staging]);\n    } else {\n      tmp = prod;\n      prod = staging;\n      staging = tmp;\n      out.push(['ROLLED_BACK', prod, staging]);\n    }\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>When a production release fails mid-pipeline, tracing which slot holds which commit prevents the classic mistake of triggering a rollback swap after a swap that never happened.</p>",
+      "solutionExplanationHtmlVi": "<p>Khi một đợt phát hành production trục trặc giữa chừng, lần đúng xem slot nào đang giữ commit nào giúp tránh lỗi kinh điển là bấm swap quay lui khi cú swap ban đầu chưa hề diễn ra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: traceSlotDeployments(\"v1\", \"\", [[\"refs/heads/main\",\"v2\",\"pass\",\"pass\",\"approved\",\"pass\"...",
+              "vi": "Ca 1"
+            },
+            "goi": "traceSlotDeployments(\"v1\", \"\", [[\"refs/heads/main\",\"v2\",\"pass\",\"pass\",\"approved\",\"pass\",\"pass\"]])",
+            "mongDoi": [
+              [
+                "DEPLOYED",
+                "v2",
+                "v1"
+              ]
+            ],
+            "du": {
+              "args": [
+                "v1",
+                "",
+                [
+                  [
+                    "refs/heads/main",
+                    "v2",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "pass"
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  "DEPLOYED",
+                  "v2",
+                  "v1"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: traceSlotDeployments(\"v1\", \"\", [[\"refs/heads/main\",\"v2\",\"pass\",\"pass\",\"approved\",\"pass\"...",
+              "vi": "Ca 2"
+            },
+            "goi": "traceSlotDeployments(\"v1\", \"\", [[\"refs/heads/main\",\"v2\",\"pass\",\"pass\",\"approved\",\"pass\",\"fail\"],[\"refs/heads/feat/rooms\",\"v3\",\"pass\",\"pass\",\"approved\",\"pass\",\"pass\"]])",
+            "mongDoi": [
+              [
+                "ROLLED_BACK",
+                "v1",
+                "v2"
+              ],
+              [
+                "SKIPPED_BRANCH",
+                "v1",
+                "v2"
+              ]
+            ],
+            "du": {
+              "args": [
+                "v1",
+                "",
+                [
+                  [
+                    "refs/heads/main",
+                    "v2",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "fail"
+                  ],
+                  [
+                    "refs/heads/feat/rooms",
+                    "v3",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "pass"
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  "ROLLED_BACK",
+                  "v1",
+                  "v2"
+                ],
+                [
+                  "SKIPPED_BRANCH",
+                  "v1",
+                  "v2"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: traceSlotDeployments(\"v1\", \"v0\", [[\"refs/heads/main\",\"v2\",\"pass\",\"pass\",\"approved\",\"fai...",
+              "vi": "Ca 3"
+            },
+            "goi": "traceSlotDeployments(\"v1\", \"v0\", [[\"refs/heads/main\",\"v2\",\"pass\",\"pass\",\"approved\",\"fail\",\"fail\"]])",
+            "mongDoi": [
+              [
+                "SWAP_FAILED",
+                "v1",
+                "v2"
+              ]
+            ],
+            "du": {
+              "args": [
+                "v1",
+                "v0",
+                [
+                  [
+                    "refs/heads/main",
+                    "v2",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "fail",
+                    "fail"
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  "SWAP_FAILED",
+                  "v1",
+                  "v2"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "traceSlotDeployments(\"v1\", \"v0\", [])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                "v1",
+                "v0",
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "traceSlotDeployments(\"v1\", \"\", [[\"refs/heads/main\",\"v2\",\"fail\",\"pass\",\"approved\",\"pass\",\"pass\"],[\"refs/heads/main-fix\",\"v3\",\"pass\",\"pass\",\"approved\",\"pass\",\"pass\"],[\"main\",\"v4\",\"pass\",\"pass\",\"approved\",\"pass\",\"pass\"],[\"refs/heads/main\",\"v5\",\"pass\",\"fail\",\"approved\",\"pass\",\"pass\"],[\"refs/heads/main\",\"v6\",\"pass\",\"pass\",\"timeout\",\"pass\",\"pass\"]])",
+            "mongDoi": [
+              [
+                "BUILD_FAILED",
+                "v1",
+                ""
+              ],
+              [
+                "SKIPPED_BRANCH",
+                "v1",
+                ""
+              ],
+              [
+                "SKIPPED_BRANCH",
+                "v1",
+                ""
+              ],
+              [
+                "STAGING_FAILED",
+                "v1",
+                "v5"
+              ],
+              [
+                "NOT_APPROVED",
+                "v1",
+                "v6"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                "v1",
+                "",
+                [
+                  [
+                    "refs/heads/main",
+                    "v2",
+                    "fail",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "pass"
+                  ],
+                  [
+                    "refs/heads/main-fix",
+                    "v3",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "pass"
+                  ],
+                  [
+                    "main",
+                    "v4",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "pass"
+                  ],
+                  [
+                    "refs/heads/main",
+                    "v5",
+                    "pass",
+                    "fail",
+                    "approved",
+                    "pass",
+                    "pass"
+                  ],
+                  [
+                    "refs/heads/main",
+                    "v6",
+                    "pass",
+                    "pass",
+                    "timeout",
+                    "pass",
+                    "pass"
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  "BUILD_FAILED",
+                  "v1",
+                  ""
+                ],
+                [
+                  "SKIPPED_BRANCH",
+                  "v1",
+                  ""
+                ],
+                [
+                  "SKIPPED_BRANCH",
+                  "v1",
+                  ""
+                ],
+                [
+                  "STAGING_FAILED",
+                  "v1",
+                  "v5"
+                ],
+                [
+                  "NOT_APPROVED",
+                  "v1",
+                  "v6"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "traceSlotDeployments(\"v1\", \"\", [[\"refs/heads/main\",\"v2\",\"pass\",\"pass\",\"approved\",\"pass\",\"pass\"],[\"refs/heads/main\",\"v3\",\"pass\",\"pass\",\"approved\",\"pass\",\"pass\"],[\"refs/heads/main\",\"v4\",\"pass\",\"pass\",\"approved\",\"pass\",\"fail\"]])",
+            "mongDoi": [
+              [
+                "DEPLOYED",
+                "v2",
+                "v1"
+              ],
+              [
+                "DEPLOYED",
+                "v3",
+                "v2"
+              ],
+              [
+                "ROLLED_BACK",
+                "v3",
+                "v4"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                "v1",
+                "",
+                [
+                  [
+                    "refs/heads/main",
+                    "v2",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "pass"
+                  ],
+                  [
+                    "refs/heads/main",
+                    "v3",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "pass"
+                  ],
+                  [
+                    "refs/heads/main",
+                    "v4",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "fail"
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  "DEPLOYED",
+                  "v2",
+                  "v1"
+                ],
+                [
+                  "DEPLOYED",
+                  "v3",
+                  "v2"
+                ],
+                [
+                  "ROLLED_BACK",
+                  "v3",
+                  "v4"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "traceSlotDeployments(\"\", \"\", [[\"refs/heads/main\",\"v1\",\"pass\",\"pass\",\"approved\",\"pass\",\"pass\"],[\"refs/heads/main\",\"v2\",\"pass\",\"pass\",\"rejected\",\"pass\",\"pass\"],[\"refs/heads/main\",\"v3\",\"pass\",\"pass\",\"approved\",\"fail\",\"fail\"],[\"refs/heads/main\",\"v4\",\"pass\",\"pass\",\"approved\",\"pass\",\"fail\"]])",
+            "mongDoi": [
+              [
+                "DEPLOYED",
+                "v1",
+                ""
+              ],
+              [
+                "NOT_APPROVED",
+                "v1",
+                "v2"
+              ],
+              [
+                "SWAP_FAILED",
+                "v1",
+                "v3"
+              ],
+              [
+                "ROLLED_BACK",
+                "v1",
+                "v4"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                "",
+                "",
+                [
+                  [
+                    "refs/heads/main",
+                    "v1",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "pass"
+                  ],
+                  [
+                    "refs/heads/main",
+                    "v2",
+                    "pass",
+                    "pass",
+                    "rejected",
+                    "pass",
+                    "pass"
+                  ],
+                  [
+                    "refs/heads/main",
+                    "v3",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "fail",
+                    "fail"
+                  ],
+                  [
+                    "refs/heads/main",
+                    "v4",
+                    "pass",
+                    "pass",
+                    "approved",
+                    "pass",
+                    "fail"
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  "DEPLOYED",
+                  "v1",
+                  ""
+                ],
+                [
+                  "NOT_APPROVED",
+                  "v1",
+                  "v2"
+                ],
+                [
+                  "SWAP_FAILED",
+                  "v1",
+                  "v3"
+                ],
+                [
+                  "ROLLED_BACK",
+                  "v1",
+                  "v4"
+                ]
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "traceSlotDeployments",
+          "kieu": "(string initialProd, string initialStaging, string[][] runs) -> string[][]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[][] traceSlotDeployments(String initialProd, String initialStaging, String[][] runs) {\n        // Write your solution here\n        return new String[0][];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def traceSlotDeployments(self, initialProd: str, initialStaging: str, runs: List[List[str]]) -> List[List[str]]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running rollback whenever <code>prodSmoke !== \"pass\"</code> even if <code>swap</code> failed — that swaps the unverified staging build into production.|||Chạy rollback mỗi khi <code>prodSmoke !== \"pass\"</code> kể cả khi <code>swap</code> hỏng — làm vậy sẽ đẩy nhầm bản staging chưa qua kiểm lên production."
+        },
+        {
+          "loi": "Using <code>branch.includes(\"main\")</code> instead of exact equality with <code>\"refs/heads/main\"</code>, which lets branches like <code>refs/heads/main-fix</code> deploy.|||Dùng <code>branch.includes(\"main\")</code> thay vì so bằng với <code>\"refs/heads/main\"</code>, khiến nhánh như <code>refs/heads/main-fix</code> lọt qua cửa deploy."
+        },
+        {
+          "loi": "Setting <code>prod = sha</code> on swap without moving the previous <code>prod</code> into <code>staging</code>, which breaks rollback and subsequent runs.|||Chỉ gán <code>prod = sha</code> lúc swap mà không chuyển bản <code>prod</code> cũ sang <code>staging</code>, làm sai trạng thái quay lui và các lần chạy sau."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "slot swap",
+          "vi": "hoán đổi slot"
+        },
+        {
+          "en": "conditional rollback",
+          "vi": "quay lui có điều kiện"
+        }
+      ]
+    }
+  ]
+}

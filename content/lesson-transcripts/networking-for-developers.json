@@ -2477,7 +2477,7 @@
         {"t":511.91,"vi":"Cảm ơn bạn đã đi cùng mình hết khoá Networking for Developers. Hẹn gặp ở những khoá tiếp theo."}
       ]
     },
-    "netdev-14-1-wifi-truong-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/networking-for-developers/14-mang-thuc-chien/14-01-wifi-truong-mac-802a8643.mp4","durationSec":1051.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4009170be207c287","etag":"22e4ccdc3cd65ac18574642cd9d0004c","kichThuoc":153632510,"giay":1057,"goc":1795093304569,"noiDung":"e77e69c9855221e5"},
+    "netdev-14-1-wifi-truong-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/networking-for-developers/14-mang-thuc-chien/14-01-wifi-truong-mac-c87a10c9.mp4","durationSec":1051.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4009170be207c287","etag":"9ccb3f7e6e8095480bdb1025228b5d76","kichThuoc":211296780,"giay":1057,"goc":1798201999000,"noiDung":"3f6228e95805f323"},
       "parts": [
         {"t":0,"den":97.78,"ten":"Chào chương mới · Bìa · Wi-Fi trường thực chiến"},
         {"t":97.78,"den":199.11,"ten":"MAC và IP: hai địa chỉ · Chiếc Mac thật: hai MAC khác nhau"},
@@ -2611,7 +2611,7 @@
         {"t":1043.62,"vi":"Bài sau, 14.2: mạng trường chặn những gì, và chặn bằng cách nào."}
       ]
     },
-    "netdev-14-2-mang-truong-chan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/networking-for-developers/14-mang-thuc-chien/14-02-mang-truong-chan-3a8d390f.mp4","durationSec":826.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"531688c7fc35ff79","etag":"6cd60e2d4e3fb87a9acf46ae90bf728f","kichThuoc":124809909,"giay":832,"goc":1795093137931,"noiDung":"4690b6ca24b432a3"},
+    "netdev-14-2-mang-truong-chan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/networking-for-developers/14-mang-thuc-chien/14-02-mang-truong-chan-23a67d65.mp4","durationSec":826.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"531688c7fc35ff79","etag":"95796b86b61b3803d1753d4d73bec7a3","kichThuoc":177526001,"giay":832,"goc":1798191316140,"noiDung":"5724e1fcbccf43df"},
       "parts": [
         {"t":0,"den":83.34,"ten":"Ôn nhanh · hôm nay · Bìa · mạng trường chặn gì"},
         {"t":83.34,"den":170.26,"ten":"Năm trạm kiểm soát · Mô phỏng: request chết ở trạm nào"},

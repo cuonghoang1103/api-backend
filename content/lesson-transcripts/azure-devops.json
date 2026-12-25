@@ -7775,7 +7775,7 @@
         {"t":1814.03,"vi":"Hẹn gặp lại bạn ở bài 6.4 về Azure Key Vault đầy đủ với soft delete, purge protection và chứng chỉ."}
       ]
     },
-    "azd-5-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/05-container-acr-aks/05-04-lab-5-kiem-ke-hoach-acr-aks-22225010.mp4","durationSec":1642.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"050dd318633f9152","etag":"c1db5f293868f1318ef39a38bcbcbfc7","kichThuoc":125898299,"giay":1648,"goc":1797462073710,"noiDung":"0c3eaab6cc4280be"},
+    "azd-5-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/05-container-acr-aks/05-04-lab-5-kiem-ke-hoach-acr-aks-f8def574.mp4","durationSec":1642.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"050dd318633f9152","etag":"77975c29df55208cc1ef956a21a9329f","kichThuoc":125288921,"giay":1648,"goc":1798205262000,"noiDung":"66cedfb2899c2fd6"},
       "parts": [
         {"t":0,"den":102.95,"ten":"Ôn chương 5 · hôm nay · Bối cảnh · quản lý đi kiểm toà nhà"},
         {"t":102.95,"den":190.77,"ten":"Ba loại nội dung · AWS sang Azure"},
